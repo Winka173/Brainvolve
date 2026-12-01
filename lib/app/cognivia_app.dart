@@ -20,6 +20,9 @@ import '../games/math/quick_addition_screen.dart';
 import '../games/math/quick_addition_session.dart';
 import '../games/memory/memory_grid_screen.dart';
 import '../games/memory/memory_session_store.dart';
+import '../games/problem_solving/water_sort_rules.dart';
+import '../games/problem_solving/water_sort_screen.dart';
+import '../games/problem_solving/water_sort_session.dart';
 import '../games/spatial/mental_rotation_rules.dart';
 import '../games/spatial/mental_rotation_screen.dart';
 import '../games/spatial/mental_rotation_session.dart';
@@ -38,6 +41,7 @@ class CogniviaApp extends StatefulWidget {
     required this.rotationStore,
     required this.reactionStore,
     required this.wordStore,
+    required this.waterStore,
     required this.backupStore,
     required this.backupFiles,
   });
@@ -49,6 +53,7 @@ class CogniviaApp extends StatefulWidget {
   final RotationSessionStore rotationStore;
   final ReactionSessionStore reactionStore;
   final WordSessionStore wordStore;
+  final WaterSessionStore waterStore;
   final ProgressBackupStore backupStore;
   final BackupFiles backupFiles;
 
@@ -77,6 +82,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
         rotationStore: widget.rotationStore,
         reactionStore: widget.reactionStore,
         wordStore: widget.wordStore,
+        waterStore: widget.waterStore,
         openBackup: (context) => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => ProgressBackupScreen(
@@ -101,6 +107,7 @@ class _Home extends StatelessWidget {
     required this.rotationStore,
     required this.reactionStore,
     required this.wordStore,
+    required this.waterStore,
     required this.openBackup,
   });
 
@@ -112,6 +119,7 @@ class _Home extends StatelessWidget {
   final RotationSessionStore rotationStore;
   final ReactionSessionStore reactionStore;
   final WordSessionStore wordStore;
+  final WaterSessionStore waterStore;
   final ValueChanged<BuildContext> openBackup;
 
   @override
@@ -206,6 +214,18 @@ class _Home extends StatelessWidget {
       icon: const Icon(Icons.abc_rounded),
       label: Text(copy.wordPlay),
     );
+    final waterButton = OutlinedButton.icon(
+      onPressed: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => WaterSortScreen(
+            initialSeed: Random().nextInt(WaterPuzzle.maxSeed) + 1,
+            store: waterStore,
+          ),
+        ),
+      ),
+      icon: const Icon(Icons.water_drop_outlined),
+      label: Text(copy.waterPlay),
+    );
 
     return Scaffold(
       body: SafeArea(
@@ -287,6 +307,8 @@ class _Home extends StatelessWidget {
                           const SizedBox(height: 10),
                           wordButton,
                           const SizedBox(height: 10),
+                          waterButton,
+                          const SizedBox(height: 10),
                           backupButton,
                         ],
                       ],
@@ -323,6 +345,8 @@ class _Home extends StatelessWidget {
                               reactionButton,
                               const SizedBox(height: 10),
                               wordButton,
+                              const SizedBox(height: 10),
+                              waterButton,
                               const SizedBox(height: 10),
                               backupButton,
                             ],

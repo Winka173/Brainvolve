@@ -15,8 +15,8 @@
     "gitRevision": null
   },
   "current": {
-    "playableGames": 7,
-    "freePlayableGames": 7,
+    "playableGames": 8,
+    "freePlayableGames": 8,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -98,11 +98,22 @@
       "generatorVersion": 1,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000
+    },
+    {
+      "id": "PRB02",
+      "access": "free",
+      "status": "playable_reference",
+      "productionAccepted": false,
+      "source": "lib/games/problem_solving/",
+      "evidence": "GAME_REGISTRY.md#prb02-water-sort",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralBoardsValidated": 3000
     }
   ],
   "verification": {
-    "automatedTestsPassed": 82,
-    "generatedBoardsChecked": 9000,
+    "automatedTestsPassed": 89,
+    "generatedBoardsChecked": 12000,
     "generatedDecksChecked": 6000,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
@@ -153,7 +164,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Seven free titles are independently playable. 148 games and the full mode matrix remain. No game has production acceptance.",
+      "evidence": "Eight free titles are independently playable. 147 games and the full mode matrix remain. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -161,7 +172,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Checked 3,000 cases each for the first six games and 6,000 bilingual Word Builder racks. All seven have deterministic replay CLIs and score tests.",
+      "evidence": "Checked 3,000 cases per game across seven references, plus 6,000 bilingual Word Builder racks. All eight have deterministic replay CLIs and score tests.",
       "report": "PRODUCTION_AUDIT.md#aud-003"
     },
     {
@@ -169,7 +180,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All seven playable games recovered incomplete and completed sessions. Backup v4 covers those games. Wider storage and physical-device coverage remain open.",
+      "evidence": "All eight playable games recovered incomplete and completed sessions. Backup v4 covers those games. Wider storage and physical-device coverage remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -193,7 +204,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Rendered and inspected Memory Grid on Android and Chrome. Full navigation, physical accessibility and input timing remain.",
+      "evidence": "Eight games have Chrome and Android rendered play evidence. Full navigation, physical accessibility and input timing remain.",
       "report": "PRODUCTION_AUDIT.md#aud-007"
     },
     {
@@ -209,7 +220,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Memory Grid and landing UI localized with ARB. Language content and native-speaker review remain.",
+      "evidence": "The app shell and eight games have typed English and Vietnamese UI. Independent review of language content remains.",
       "report": "PRODUCTION_AUDIT.md#aud-009"
     },
     {
@@ -225,7 +236,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Eighty-two tests pass and seven games have Chrome and Android rendered evidence. Full catalog coverage and hardware profiling remain.",
+      "evidence": "Eighty-nine tests pass and eight games have Chrome and Android rendered evidence. Full catalog coverage and hardware profiling remain.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -299,12 +310,28 @@
       "verification": "verified_in_reference_slice",
       "evidence": "Verified glyphs, format and solvability for a bounded 243-entry English and 307-entry Vietnamese compilation. Native-speaker review and production lexicon breadth remain.",
       "report": "PRODUCTION_AUDIT.md#aud-020"
+    },
+    {
+      "id": "AUD-021",
+      "priority": "P0",
+      "status": "resolved",
+      "verification": "reproduced_and_retested",
+      "evidence": "Chrome and Android restored the exact arrangement and saved result. Chrome recovered undo. Android DocumentsUI exported and merged a scoped v4 file with completed sessions across all eight games.",
+      "report": "PRODUCTION_AUDIT.md#aud-021"
+    },
+    {
+      "id": "AUD-022",
+      "priority": "P2",
+      "status": "resolved",
+      "verification": "reproduced_and_retested",
+      "evidence": "The Vietnamese move headline now wraps in the 320 px widget test at 200% text scale. The narrow dark Chrome screen was also inspected.",
+      "report": "PRODUCTION_AUDIT.md#aud-022"
     }
   ],
   "nextTask": {
     "id": "AUD-002",
-    "title": "Finish and verify the Water Sort reference",
-    "details": "Connect deterministic reverse-generated solvable arrangements to playable boards, exact score, undo, and accessible labeled tube controls. Verify the rendered Android and Web flow.",
+    "title": "Implement and verify Pattern Matrix",
+    "details": "Apply a versioned visual rule grammar, verify unique answers against an independent oracle, and run actual Chrome and Android play and recovery before proceeding to Dual Task.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

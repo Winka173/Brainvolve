@@ -19,6 +19,7 @@ void main() {
       rotationStore: store,
       reactionStore: store,
       wordStore: store,
+      waterStore: store,
       backupStore: store,
       backupFiles: platformBackupFiles(),
     ),

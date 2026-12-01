@@ -291,3 +291,29 @@ Word Builder raised the count to **7 playable, 7 free, 0 production-accepted**. 
 - **Expected** A licensed, versioned lexicon for each supported language with native-speaker review for word forms, accent conventions, sensitive terms and vocabulary depth (§10, §12 and §20).
 - **Actual** LAN01 has an original finite reference compilation of 243 English and 307 Vietnamese entries. Automated checks verify encoding, glyphs and tile fit. Independent human review and production breadth are outstanding.
 - **Remediation** Commission and record independent reviewers for both languages. Publish admission rules for inflected forms, Vietnamese monosyllables and regional spellings, then expand and regression-test the dataset before content acceptance.
+
+
+## PRB02 verification
+
+Water Sort raised the verified count to **8 playable, 8 free and 0 production-accepted**. All 89 automated tests passed. An independent replay conserved all liquid units and solved 3,000 generated arrangements across three tiers. A separate breadth-first oracle found shortest solutions for 20 starter boards during tests and solved the rendered release puzzles through the real tube controls. Chrome and Android reopened a 100/100 result. The recorded construction path sets the scoring allowance. A shorter solution also earns full points. Tap/click, keyboard controls, localized tube contents, per-layer symbols and a reset confirmation were exercised. [Rules checks](../test/water_sort_rules_test.dart) ? [Chrome active board](audit-evidence/web-water-sort-active-en.png) ? [Vietnamese dark board](audit-evidence/web-water-sort-vi-dark.png) ? [Android result](audit-evidence/android-water-sort-result.png)
+
+<a id="aud-021"></a>
+
+### AUD-021 ? P0 ? Water Sort loses the arrangement and result on restart
+
+- **Evidence and reproduction** On the initial playable build, open Water Sort, make a legal pour and reload or force-stop. Reopen Water Sort. Repeat after solving. [Initial result](audit-evidence/web-water-sort-result-en.png)
+- **Affected files** [Game flow](../lib/games/problem_solving/water_sort_screen.dart), [session validation](../lib/games/problem_solving/water_sort_session.dart), [transactional storage](../lib/core/storage/reference_progress_sql.dart) and [backup format](../lib/core/storage/progress_backup.dart).
+- **Expected** The game recovers the exact current arrangement, move count, undo state and completed score after process termination. Scoped export and import preserve those records.
+- **Actual** The original arrangement, moves and result existed only within the live route.
+- **Remediation** Save a versioned generation seed and legal action history. Replay and validate every action, enforce stale-write protection, and verify the exact state after restart and backup recovery.
+- **Verified fix** Chrome and the Android emulator restored the same arrangement after one pour. Chrome also restored undo and kept the spent pour in the counter. Both reopened the 100/100 score. Android DocumentsUI exported and merged ten sessions with completed runs from all eight games. Automated checks rejected forged completion, invalid move history and stale writes. [Chrome recovery](audit-evidence/web-water-sort-recovery-en.png) ? [Android recovery](audit-evidence/android-water-sort-recovery.png) ? [Saved result](audit-evidence/web-water-sort-persisted-result-en.png) ? [Eight-game backup](audit-evidence/android-backup-eight-games.png)
+
+<a id="aud-022"></a>
+
+### AUD-022 ? P2 ? Water Sort move counter overflows with enlarged Vietnamese text
+
+- **Evidence and reproduction** Run the focused widget test with Vietnamese at 200% text scale in a 320 px viewport with one hundred or more pours. The original setup rendered a horizontal overflow of 60 px once the count message grew.
+- **Affected files** [Water Sort content and counter](../lib/games/problem_solving/water_sort_screen.dart) and [layout regression](../test/water_sort_screen_test.dart).
+- **Expected** The move count can wrap, and all tubes and interactions remain reachable.
+- **Actual** A fixed headline row allowed the localized count to extend past its available width.
+- **Remediation and retest** Use a wrapping headline with adaptive height. The focused test and complete suite passed, and the Vietnamese dark screen was inspected in a narrow Chrome viewport. [Vietnamese screen](audit-evidence/web-water-sort-vi-dark.png)

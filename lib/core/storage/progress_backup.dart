@@ -14,6 +14,8 @@ import '../../games/math/quick_addition_rules.dart';
 import '../../games/math/quick_addition_session.dart';
 import '../../games/memory/memory_grid_rules.dart';
 import '../../games/memory/memory_session_store.dart';
+import '../../games/problem_solving/water_sort_rules.dart';
+import '../../games/problem_solving/water_sort_session.dart';
 import '../../games/spatial/mental_rotation_rules.dart';
 import '../../games/spatial/mental_rotation_session.dart';
 import '../../games/speed/reaction_tap_rules.dart';
@@ -50,6 +52,7 @@ final class ProgressBackup {
     Iterable<RotationSession>? rotationSessions,
     Iterable<ReactionSession>? reactionSessions,
     Iterable<WordSession>? wordSessions,
+    Iterable<WaterSession>? waterSessions,
   }) : this._(
          entries,
          logicSessions,
@@ -58,11 +61,13 @@ final class ProgressBackup {
          rotationSessions,
          reactionSessions,
          wordSessions,
+         waterSessions,
          scoped:
              additionSessions != null ||
              rotationSessions != null ||
              reactionSessions != null ||
-             wordSessions != null,
+             wordSessions != null ||
+             waterSessions != null,
        );
 
   ProgressBackup._(
@@ -72,7 +77,8 @@ final class ProgressBackup {
     Iterable<AdditionSession>? additionSessions,
     Iterable<RotationSession>? rotationSessions,
     Iterable<ReactionSession>? reactionSessions,
-    Iterable<WordSession>? wordSessions, {
+    Iterable<WordSession>? wordSessions,
+    Iterable<WaterSession>? waterSessions, {
     required bool scoped,
   }) : entries = List.unmodifiable(entries),
        _scoped = scoped,
@@ -93,7 +99,10 @@ final class ProgressBackup {
            : List.unmodifiable(reactionSessions),
        wordSessions = wordSessions == null
            ? null
-           : List.unmodifiable(wordSessions) {
+           : List.unmodifiable(wordSessions),
+       waterSessions = waterSessions == null
+           ? null
+           : List.unmodifiable(waterSessions) {
     if (!scoped && colorSessions != null && logicSessions == null) {
       throw ArgumentError('Version 3 backup must describe Logic Grid.');
     }
@@ -146,6 +155,7 @@ final class ProgressBackup {
     RotationPuzzle.gameId,
     ReactionPlan.gameId,
     WordBoard.gameId,
+    WaterPuzzle.gameId,
   };
 
   final List<ProgressEntry> entries;
@@ -155,6 +165,7 @@ final class ProgressBackup {
   final List<RotationSession>? rotationSessions;
   final List<ReactionSession>? reactionSessions;
   final List<WordSession>? wordSessions;
+  final List<WaterSession>? waterSessions;
   final bool _scoped;
   late final Map<String, List<ReferenceSession>> _referenceGames = {
     LogicPuzzle.gameId: ?logicSessions,
@@ -163,6 +174,7 @@ final class ProgressBackup {
     RotationPuzzle.gameId: ?rotationSessions,
     ReactionPlan.gameId: ?reactionSessions,
     WordBoard.gameId: ?wordSessions,
+    WaterPuzzle.gameId: ?waterSessions,
   };
 
   int get version => _scoped
@@ -288,6 +300,7 @@ final class ProgressBackup {
     final rotation = <RotationSession>[];
     final reaction = <ReactionSession>[];
     final words = <WordSession>[];
+    final water = <WaterSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -314,6 +327,10 @@ final class ProgressBackup {
       }
       if (value['game'] == WordBoard.gameId) {
         words.add(WordSession.decode(value));
+        continue;
+      }
+      if (value['game'] == WaterPuzzle.gameId) {
+        water.add(WaterSession.decode(value));
         continue;
       }
       final row = _record(value, const {
@@ -361,6 +378,7 @@ final class ProgressBackup {
       games.contains(RotationPuzzle.gameId) ? rotation : null,
       games.contains(ReactionPlan.gameId) ? reaction : null,
       games.contains(WordBoard.gameId) ? words : null,
+      games.contains(WaterPuzzle.gameId) ? water : null,
       scoped: scoped,
     );
   }

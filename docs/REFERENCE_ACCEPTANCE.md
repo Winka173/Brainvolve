@@ -11,7 +11,7 @@ The production directive requires ten reviewed reference games before catalog ex
 | SPA01 Mental Rotation | Independent rotation and reflection oracle | Reflection rejection and rotated reveal | EN and VI renders, reduced motion and localized coordinate descriptions | Chrome and Android verified | Physical screen readers, tactile/audio alternatives, adaptation and modes |
 | SPD01 Reaction Tap | Deterministic wait corpus, exact deadlines and monotonic-clock tests | Untimed practice cue | EN and VI renders, keyboard, touch and shape/text signal | Chrome and Android verified | Hardware input-to-display timing, screen readers, audio cue and modes |
 | LAN01 Word Builder | Independent tile-count oracle on 6,000 English and Vietnamese trays | Unscored localized tray and solution examples | EN and VI rendered play, positional labels and 200% text | Chrome and Android verified | Lexicon breadth, independent native-speaker review, audio and device QA |
-| PRB02 Water Sort | Pending implementation and solvability evidence | Pending | Pending | Pending | All reference gates |
+| PRB02 Water Sort | Reverse generation replayed on 3,000 boards, independent breadth-first solves and score checks | Fixed unscored puzzle with legal-pour guidance | EN and VI renders, symbolic layers, positional labels and 200% text | Chrome and Android verified | Physical screen readers, audio, device playtesting, adaptation and modes |
 | PAT01 Pattern Matrix | Pending implementation and unique-answer evidence | Pending | Pending | Pending | All reference gates |
 | MUL01 Dual Task | Pending implementation and independent channel scoring | Pending | Pending | Pending | All reference gates |
 

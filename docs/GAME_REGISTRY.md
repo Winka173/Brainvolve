@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. The supplied workspace had zero playable games. Seven free reference games now play end to end. Zero games have passed the production acceptance gates. The remaining 148 mechanics are specified in the production directive. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. The supplied workspace had zero playable games. Eight free reference games now play end to end. Zero games have passed the production acceptance gates. The remaining 147 mechanics are specified in the production directive. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -11,6 +11,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | SPA01 | Spatial | Mental Rotation | Free | One unscored example, three self-paced tiers, exact scoring, saved results and feedback respecting reduced motion. |
 | SPD01 | Speed | Reaction Tap | Free | Untimed practice, scored timing tiers, keyboard/touch cues, and recovery of outcomes and measured times. |
 | LAN01 | Language | Word Builder | Free | English and Vietnamese tile construction, unscored tutorial, three scored tiers and saved words and results. |
+| PRB02 | Problem solving | Water Sort | Free | Shape-coded tubes, reversible legal pours, a fixed practice board, three tiers and saved board and undo history. |
 
 ## MEM01 Memory Grid
 
@@ -67,3 +68,10 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - English and Vietnamese word lists are selected independently of the interface language. The reference corpus contains 243 English entries and 307 Vietnamese single-syllable entries. Diacritics are required when present. The rules use grapheme boundaries and exact tile counts. Entries are held to the game's disclosed list. [Content source](../lib/games/language/word_builder_content.dart) · [Provenance](../assets/manifest.json)
 - Generator v1 uses bounded seeded rack selection and shuffling from solvability-checked candidates. The three tiers use 5, 7 and 8 tiles, with a target of 3, 4 and 5 words per tray. Score v1 is the rounded percentage of the total word target reached. An independent oracle verified 3,000 trays per language. Replay with `dart run tools/validation/replay_word_builder.dart 7 vietnamese starter`. [Rules](../lib/games/language/word_builder_rules.dart) · [Solvability tests](../test/word_builder_rules_test.dart)
 - Chrome and Android each found 12 English words in the visible four-tray session at 100/100. Chrome also rejected a duplicate and accepted the Vietnamese word `bà` from distinct rendered tiles. Both recovered the first accepted word and reopened the persisted result. Independent native-speaker review, production vocabulary breadth, full history browsing and physical assistive-technology verification remain open. [Recovery](PRODUCTION_AUDIT.md#aud-019) · [Vietnamese board](audit-evidence/web-word-builder-vi-dark.png)
+
+
+## PRB02 Water Sort
+
+- Pour the contiguous top layer into an empty tube or onto a matching top layer, up to available capacity. Illegal actions leave the arrangement unchanged. Undo restores the previous arrangement and retains the spent pour. Resetting the current arrangement requires confirmation after a move.
+- Starter uses three colors at capacity three. Standard and Advanced use four and five colors at capacity four. All tiers have two spare tubes. Generator v1 reverses legal steps from a completed arrangement and retains a proven solution route. Score v1 starts at 100 and subtracts two points for each valid pour beyond the recorded route length, with a lower limit of zero. [Rules and score](../lib/games/problem_solving/water_sort_rules.dart)
+- The independent checker replayed every solution across 3,000 boards and used breadth-first search on 20 starter boards. Chrome and the Android emulator solved live boards and reopened their scores. Reproduce with `dart run tools/validation/replay_water_sort.dart 12 starter`. [Independent tests](../test/water_sort_rules_test.dart) ? [Live solver harness](../tools/qa/water_sort_smoke.py) ? [Recovery evidence](PRODUCTION_AUDIT.md#aud-021)

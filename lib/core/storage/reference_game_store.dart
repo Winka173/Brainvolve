@@ -7,7 +7,8 @@ mixin _ReferenceGameStore
         AdditionSessionStore,
         RotationSessionStore,
         ReactionSessionStore,
-        WordSessionStore {
+        WordSessionStore,
+        WaterSessionStore {
   Future<_SessionDatabase> _connect();
   Future<T> _transaction<T>(Future<T> Function(_SessionDatabase) action);
 
@@ -271,4 +272,38 @@ mixin _ReferenceGameStore
   @override
   Future<void> discardWords(WordSession session) =>
       _transaction((db) => _wordSessions.discard(db, session));
+
+  @override
+  Future<WaterSession?> activeWater() async =>
+      _waterSessions.active(await _connect());
+
+  @override
+  Future<WaterSession?> latestWaterResult() async =>
+      _waterSessions.latest(await _connect());
+
+  @override
+  Future<WaterSession> startWater({
+    required int seed,
+    required WaterTier tier,
+  }) => _transaction(
+    (db) => _waterSessions.begin(
+      db,
+      (id) => WaterSession.start(id: id, seed: seed, tier: tier),
+    ),
+  );
+
+  @override
+  Future<WaterSession> saveWater(WaterSession previous, WaterAction action) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+    );
+    return _transaction(
+      (db) => _waterSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardWater(WaterSession session) =>
+      _transaction((db) => _waterSessions.discard(db, session));
 }
