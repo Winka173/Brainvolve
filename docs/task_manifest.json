@@ -172,7 +172,8 @@
     },
     "renderedEvidence": "audit-evidence/",
     "generatedDualSchedulesChecked": 3000,
-    "gameLibrary": "actual_chrome_and_android_navigation_all_ten_titles"
+    "gameLibrary": "actual_chrome_and_android_navigation_all_ten_titles",
+    "playBilling": "isolated_android_emulator_connectivity_verified"
   },
   "findings": [
     {
@@ -210,9 +211,9 @@
     {
       "id": "AUD-005",
       "priority": "P0",
-      "status": "open",
-      "verification": "verified_at_intake",
-      "evidence": "No store adapters, live products, restore or authenticated entitlement persistence.",
+      "status": "in_progress",
+      "verification": "android_connectivity_probe_only",
+      "evidence": "An isolated Android release compiled and reached Play Billing on the API 35 emulator using Flutter in_app_purchase 3.3.1. Product setup, authenticated verification, purchase, restore and entitlement persistence remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-005"
     },
     {

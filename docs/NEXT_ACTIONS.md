@@ -40,6 +40,7 @@ python tools/qa/water_sort_smoke.py --emulator emulator-5558
 python tools/qa/pattern_matrix_smoke.py --emulator emulator-5558
 python tools/qa/dual_task_smoke.py --emulator emulator-5558
 python tools/qa/game_library_smoke.py --emulator emulator-5558
+python tools/qa/probe_native_billing.py --emulator emulator-5558
 python tools/qa/android_backup_smoke.py --emulator emulator-5558 --require-completed MEM01 LOG01 ATT02 MAT01 SPA01 SPD01 LAN01 PRB02 PAT01 MUL01
 python tools/build_web.py
 python tools/qa/web_smoke.py
