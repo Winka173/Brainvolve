@@ -15,8 +15,8 @@
     "gitRevision": null
   },
   "current": {
-    "playableGames": 2,
-    "freePlayableGames": 2,
+    "playableGames": 3,
+    "freePlayableGames": 3,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -42,11 +42,23 @@
       "generatorVersion": 1,
       "scoreVersion": 1,
       "proceduralBoardsValidated": 3000
+    },
+    {
+      "id": "ATT02",
+      "access": "free",
+      "status": "playable_reference",
+      "productionAccepted": false,
+      "source": "lib/games/attention/",
+      "evidence": "GAME_REGISTRY.md#att02-color-conflict",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
     }
   ],
   "verification": {
-    "automatedTestsPassed": 36,
+    "automatedTestsPassed": 44,
     "generatedBoardsChecked": 6000,
+    "generatedDecksChecked": 3000,
     "pureDomainCoverage": {
       "file": "lib/games/memory/memory_grid_rules.dart",
       "linesHit": 46,
@@ -54,8 +66,13 @@
     },
     "logicDomainCoverage": {
       "file": "lib/games/logic/logic_grid_rules.dart",
-      "linesHit": 123,
-      "linesFound": 124
+      "linesHit": 113,
+      "linesFound": 114
+    },
+    "attentionDomainCoverage": {
+      "file": "lib/games/attention/color_conflict_rules.dart",
+      "linesHit": 69,
+      "linesFound": 69
     },
     "platforms": {
       "android": "release_build_offline_play_checkpoint_recovery_and_document_backup",
@@ -79,7 +96,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "MEM01 and LOG01 are playable and free. 153 games and the full mode matrix remain. No game has production acceptance.",
+      "evidence": "MEM01, LOG01 and ATT02 are playable and free. 152 games and the full mode matrix remain. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -87,7 +104,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "MEM01 checked on 3,000 boards, and a separate exhaustive oracle proved one solution for each of 3,000 LOG01 boards. Both have replay CLIs and score tests.",
+      "evidence": "MEM01 checked on 3,000 boards, LOG01 exhaustively validated on 3,000 unique-solution boards, and ATT02 checked on 3,000 stimulus decks. All three have replay CLIs and score tests.",
       "report": "PRODUCTION_AUDIT.md#aud-003"
     },
     {
@@ -95,7 +112,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Both reference games recovered working and completed sessions in Chrome and Android. Backup v2 includes both games and preserves LOG01 on v1 import. SQLite migration to v3, quota rollback and disconnected Chrome relaunch passed. Broader storage coverage and physical-device recovery remain.",
+      "evidence": "Memory Grid and Logic Grid recovered working and completed sessions in Chrome and Android. Backup v2 includes both games and preserves LOG01 on v1 import. SQLite migration to v3, quota rollback and disconnected Chrome relaunch passed. ATT02 and broader storage coverage remain.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -151,7 +168,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Thirty-six focused tests pass, and both playable games have browser and Android rendered evidence. Full catalog coverage, hardware profiling, and wider device matrix remain.",
+      "evidence": "Forty-four focused tests pass, and three playable games have browser and Android rendered evidence. Full catalog coverage, hardware profiling, and wider device matrix remain.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -169,12 +186,20 @@
       "verification": "reproduced_and_retested",
       "evidence": "Widget regression and Android release semantic-bounds comparison confirm stable tile coordinates.",
       "report": "PRODUCTION_AUDIT.md#aud-013"
+    },
+    {
+      "id": "AUD-014",
+      "priority": "P0",
+      "status": "open",
+      "verification": "verified_in_reference_slice",
+      "evidence": "ATT02 preserves a card during in-app pause. Its screen owns the run, and the result explains that it lasts only for that session. Backup v2 excludes ATT02.",
+      "report": "PRODUCTION_AUDIT.md#aud-014"
     }
   ],
   "nextTask": {
-    "id": "AUD-002",
-    "title": "Continue the ATT02 Color Conflict reference game",
-    "details": "Build timed and self-paced play, an interactive tutorial, independent scoring metrics and redundant visual and semantic cues. Verify the rendered EN and VI flow against the reference acceptance gates.",
+    "id": "AUD-014",
+    "title": "Persist ATT02 checkpoints and results",
+    "details": "Extend reference-session transactions to store validated ATT02 inputs and mode. Restore across restart, replay an uncommitted card, protect against stale writes and include ATT02 in portable backup. Then build MAT01 Quick Addition with an integer oracle.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

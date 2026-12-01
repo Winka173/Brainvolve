@@ -1,3 +1,5 @@
+import '../framework/seeded_random.dart';
+
 enum MemoryTier {
   starter(side: 3, targets: 3, exposure: Duration(milliseconds: 2800)),
   standard(side: 4, targets: 5, exposure: Duration(milliseconds: 3200)),
@@ -18,18 +20,15 @@ final class MemoryBoard {
   const MemoryBoard._(this.tier, this.targets);
 
   static const generatorVersion = 1;
-  static const maxSeed = 2147483646;
+  static const maxSeed = SeededRandom.maxSeed;
 
   factory MemoryBoard.generate({required MemoryTier tier, required int seed}) {
     RangeError.checkValueInInterval(seed, 1, maxSeed, 'seed');
 
-    // Park–Miller with fixed parameters. Intermediate integer products stay
-    // below 2^53, giving the same sequence on native Dart and JavaScript.
-    var state = seed;
+    final random = SeededRandom(seed);
     final positions = List.generate(tier.side * tier.side, (index) => index);
     for (var index = 0; index < tier.targets; index++) {
-      state = (state * 48271) % 2147483647;
-      final swap = index + state % (positions.length - index);
+      final swap = index + random.next(positions.length - index);
       final position = positions[index];
       positions[index] = positions[swap];
       positions[swap] = position;

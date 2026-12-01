@@ -1,3 +1,5 @@
+import '../framework/seeded_random.dart';
+
 enum LogicTier {
   starter(3),
   standard(4),
@@ -99,11 +101,11 @@ final class LogicPuzzle {
   static const gameId = 'LOG01';
   static const generatorVersion = 1;
   static const scoreVersion = 1;
-  static const maxSeed = 2147483646;
+  static const maxSeed = SeededRandom.maxSeed;
 
   factory LogicPuzzle.generate({required int seed, required LogicTier tier}) {
     RangeError.checkValueInInterval(seed, 1, maxSeed, 'seed');
-    final random = _LogicRandom(seed);
+    final random = SeededRandom(seed);
     final count = tier.count;
     final inputs = LogicGridSolver._assignments[count]!;
     final target = _target(tier, random);
@@ -167,10 +169,10 @@ final class LogicPuzzle {
     required LogicPlacement answer,
   }) {
     RangeError.checkValueInInterval(seed, 1, maxSeed, 'seed');
-    return _score(tier, _target(tier, _LogicRandom(seed)), answer);
+    return _score(tier, _target(tier, SeededRandom(seed)), answer);
   }
 
-  static LogicPlacement _target(LogicTier tier, _LogicRandom random) {
+  static LogicPlacement _target(LogicTier tier, SeededRandom random) {
     final candidates = LogicGridSolver._assignments[tier.count]!;
     return candidates[random.next(candidates.length)];
   }
@@ -242,25 +244,5 @@ final class LogicPuzzle {
       }
     }
     return clues;
-  }
-}
-
-final class _LogicRandom {
-  _LogicRandom(this._state);
-
-  int _state;
-
-  int next(int bound) {
-    _state = (_state * 48271) % 2147483647;
-    return _state % bound;
-  }
-
-  void shuffle<T>(List<T> items) {
-    for (var index = items.length - 1; index > 0; index--) {
-      final other = next(index + 1);
-      final value = items[index];
-      items[index] = items[other];
-      items[other] = value;
-    }
   }
 }

@@ -1,0 +1,478 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+
+import '../../l10n/generated/app_localizations.dart';
+import 'color_conflict_board.dart';
+import 'color_conflict_rules.dart';
+
+enum _Stage { setup, example, prompt, pause, result }
+
+class ColorConflictScreen extends StatefulWidget {
+  const ColorConflictScreen({super.key, required this.initialSeed, this.now});
+
+  final int initialSeed;
+  final Duration Function()? now;
+
+  @override
+  State<ColorConflictScreen> createState() => _ColorConflictScreenState();
+}
+
+class _ColorConflictScreenState extends State<ColorConflictScreen> {
+  static const _examples = <ColorPrompt>[
+    (rule: ColorConflictRule.ink, word: ColorInk.blue, ink: ColorInk.red),
+    (rule: ColorConflictRule.word, word: ColorInk.green, ink: ColorInk.blue),
+  ];
+
+  late int _seed = widget.initialSeed;
+  late final AppLifecycleListener _lifecycle;
+  late final ColorConflictClock _clock;
+  final _scroll = ScrollController();
+  final _remaining = ValueNotifier(1.0);
+  Timer? _deadline;
+  Timer? _meter;
+  ColorConflictTier _tier = ColorConflictTier.starter;
+  bool _timed = false;
+  bool _shapeCue = false;
+  bool _answerVisible = false;
+  bool _timingEligible = true;
+  bool _confirming = false;
+  int _exposure = 0;
+  int _exampleIndex = 0;
+  _Stage _stage = _Stage.setup;
+  _Stage _pausedFrom = _Stage.prompt;
+  ColorConflictRun? _run;
+  ColorRoundResult? _feedback;
+
+  bool get _inProgress => switch (_stage) {
+    _Stage.example || _Stage.prompt || _Stage.pause => true,
+    _Stage.setup || _Stage.result => false,
+  };
+
+  @override
+  void initState() {
+    super.initState();
+    final stopwatch = Stopwatch()..start();
+    _clock = ColorConflictClock(widget.now ?? () => stopwatch.elapsed);
+    _lifecycle = AppLifecycleListener(onInactive: _pause, onHide: _pause);
+  }
+
+  @override
+  void dispose() {
+    _meter?.cancel();
+    _deadline?.cancel();
+    _lifecycle.dispose();
+    _remaining.dispose();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _show(_Stage stage) {
+    setState(() => _stage = stage);
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+  }
+
+  void _example() {
+    _exampleIndex = 0;
+    _feedback = null;
+    _show(_Stage.example);
+  }
+
+  void _start({bool nextSeed = false}) {
+    if (nextSeed) _seed = (_seed - 1 + 104729) % ColorConflictDeck.maxSeed + 1;
+    final deck = ColorConflictDeck.generate(seed: _seed, tier: _tier);
+    _run = ColorConflictRun(deck, timed: _timed);
+    _beginPrompt();
+  }
+
+  void _beginPrompt() {
+    _clock.reset();
+    _remaining.value = 1;
+    _timingEligible = true;
+    _feedback = null;
+    _show(_Stage.prompt);
+    _exposePrompt();
+  }
+
+  void _exposePrompt() {
+    final exposure = ++_exposure;
+    _answerVisible = false;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _stage != _Stage.prompt || _exposure != exposure) return;
+      _answerVisible = true;
+      if (!_timed) return;
+      _clock.resume();
+      _scheduleDeadline();
+      _meter = Timer.periodic(const Duration(milliseconds: 100), (_) {
+        final ratio =
+            _clock.elapsed.inMicroseconds / _tier.deadline.inMicroseconds;
+        _remaining.value = (1 - ratio).clamp(0, 1);
+      });
+    });
+  }
+
+  void _scheduleDeadline() {
+    _deadline = Timer(_tier.deadline - _clock.elapsed, () {
+      if (_clock.elapsed < _tier.deadline) {
+        _scheduleDeadline();
+      } else {
+        _answer(null);
+      }
+    });
+  }
+
+  void _stopExposure() {
+    _answerVisible = false;
+    _clock.pause();
+    _deadline?.cancel();
+    _meter?.cancel();
+  }
+
+  void _pick(ColorInk option) {
+    if (_feedback != null) return;
+    if (_stage == _Stage.example) {
+      final correct = option == _examples[_exampleIndex].correct;
+      setState(
+        () => _feedback = (
+          response: option,
+          correct: correct,
+          timedOut: false,
+          correctResponseTime: null,
+        ),
+      );
+    } else {
+      _answer(option);
+    }
+  }
+
+  void _answer(ColorInk? choice) {
+    if (_stage != _Stage.prompt || !_answerVisible || _feedback != null) return;
+    _stopExposure();
+    final result = _run!.submit(
+      choice,
+      elapsed: _timed ? _clock.elapsed : null,
+      timingEligible: _timingEligible,
+    );
+    setState(() => _feedback = result);
+  }
+
+  void _next() {
+    if (_feedback == null) return;
+    if (_stage == _Stage.example) {
+      if (_exampleIndex == _examples.length - 1) {
+        _show(_Stage.setup);
+      } else {
+        setState(() {
+          _exampleIndex++;
+          _feedback = null;
+        });
+      }
+    } else if (_stage == _Stage.prompt) {
+      if (_run!.complete) {
+        _show(_Stage.result);
+      } else {
+        _beginPrompt();
+      }
+    }
+  }
+
+  void _pause() {
+    if (_stage != _Stage.prompt && _stage != _Stage.example) return;
+    _pausedFrom = _stage;
+    if (_answerVisible) _timingEligible = false;
+    _stopExposure();
+    _show(_Stage.pause);
+  }
+
+  void _resume() {
+    _show(_pausedFrom);
+    if (_pausedFrom == _Stage.prompt && _feedback == null) _exposePrompt();
+  }
+
+  Future<void> _confirmLeave(AppLocalizations copy) async {
+    if (!_inProgress || _confirming) return;
+    _confirming = true;
+    final pausedAlready = _stage == _Stage.pause;
+    _pause();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(copy.quitTitle),
+        content: Text(copy.quitBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(copy.keepPlaying),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(copy.quit),
+          ),
+        ],
+      ),
+    );
+    if (!mounted) return;
+    _confirming = false;
+    if (confirmed == true) {
+      Navigator.pop(context);
+    } else if (!pausedAlready &&
+        WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+      _resume();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    return PopScope<void>(
+      canPop: !_inProgress,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _confirmLeave(copy);
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(copy.colorTitle),
+          actions: [
+            if (_stage == _Stage.prompt || _stage == _Stage.example)
+              IconButton(
+                tooltip: copy.pause,
+                onPressed: _pause,
+                icon: const Icon(Icons.pause_rounded),
+              ),
+          ],
+        ),
+        body: SafeArea(
+          top: false,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 626),
+              child: SingleChildScrollView(
+                controller: _scroll,
+                padding: const EdgeInsets.fromLTRB(24, 14, 24, 26),
+                child: switch (_stage) {
+                  _Stage.setup => _setup(copy),
+                  _Stage.example => _board(copy, example: true),
+                  _Stage.prompt => _board(copy, example: false),
+                  _Stage.pause => _pausePanel(copy),
+                  _Stage.result => _result(copy),
+                },
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _setup(AppLocalizations copy) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        DecoratedBox(
+          decoration: BoxDecoration(
+            color: colors.secondaryContainer,
+            borderRadius: BorderRadius.circular(24),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const ExcludeSemantics(
+                  child: Icon(Icons.palette_outlined, size: 31),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  copy.colorIntro,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: colors.onSecondaryContainer,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 18),
+        Text(copy.difficulty, style: theme.textTheme.titleMedium),
+        const SizedBox(height: 6),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final tier in ColorConflictTier.values)
+              ChoiceChip(
+                label: Text(switch (tier) {
+                  ColorConflictTier.starter => copy.starter,
+                  ColorConflictTier.standard => copy.standard,
+                  ColorConflictTier.advanced => copy.advanced,
+                }),
+                selected: _tier == tier,
+                onSelected: (_) => setState(() => _tier = tier),
+              ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(copy.colorTimed),
+          subtitle: Text(
+            _timed
+                ? copy.colorTimedHelp(_tier.deadlineMs / 1000)
+                : copy.colorUntimedHelp,
+          ),
+          value: _timed,
+          onChanged: (value) => setState(() => _timed = value),
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(copy.colorShapeCues),
+          subtitle: Text(copy.colorShapeHelp),
+          value: _shapeCue,
+          onChanged: (value) => setState(() => _shapeCue = value),
+        ),
+        const SizedBox(height: 12),
+        FilledButton(onPressed: _start, child: Text(copy.colorStart)),
+        const SizedBox(height: 8),
+        OutlinedButton(onPressed: _example, child: Text(copy.colorExamples)),
+      ],
+    );
+  }
+
+  Widget _board(AppLocalizations copy, {required bool example}) {
+    final run = _run;
+    final feedback = _feedback;
+    final index = example
+        ? _exampleIndex
+        : run!.answered - (feedback == null ? 0 : 1);
+    final total = example ? _examples.length : run!.deck.prompts.length;
+    final prompt = example ? _examples[index] : run!.deck.prompts[index];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          example
+              ? copy.colorExampleRound(index + 1, total)
+              : copy.colorRound(index + 1, total),
+        ),
+        const SizedBox(height: 8),
+        if (!example && _timed) ...[
+          ExcludeSemantics(
+            child: ValueListenableBuilder<double>(
+              valueListenable: _remaining,
+              builder: (context, value, _) =>
+                  LinearProgressIndicator(value: feedback == null ? value : 0),
+            ),
+          ),
+          const SizedBox(height: 10),
+        ],
+        ColorConflictBoard(
+          prompt: prompt,
+          palette: example
+              ? const [ColorInk.red, ColorInk.blue, ColorInk.green]
+              : run!.deck.palette,
+          shapeCue: _shapeCue,
+          onAnswer: feedback == null ? _pick : null,
+          feedback: feedback,
+        ),
+        if (feedback != null) ...[
+          const SizedBox(height: 12),
+          FilledButton(
+            onPressed: _next,
+            child: Text(
+              example
+                  ? (index + 1 == total ? copy.done : copy.colorNextExample)
+                  : (index + 1 == total
+                        ? copy.colorShowResults
+                        : copy.colorNext),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _pausePanel(AppLocalizations copy) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      const ExcludeSemantics(
+        child: Icon(Icons.pause_circle_outline_rounded, size: 45),
+      ),
+      const SizedBox(height: 14),
+      Text(
+        copy.paused,
+        textAlign: TextAlign.center,
+        style: Theme.of(context).textTheme.headlineMedium,
+      ),
+      const SizedBox(height: 8),
+      Text(copy.pauseHelp, textAlign: TextAlign.center),
+      const SizedBox(height: 20),
+      FilledButton(onPressed: _resume, child: Text(copy.resume)),
+    ],
+  );
+
+  Widget _result(AppLocalizations copy) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final run = _run!;
+    final median = run.medianCorrect;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(copy.colorResults, style: theme.textTheme.headlineMedium),
+        ),
+        const SizedBox(height: 12),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            color: colors.primaryContainer,
+            borderRadius: BorderRadius.circular(22),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  copy.colorInAppScore(run.points),
+                  style: theme.textTheme.headlineMedium?.copyWith(
+                    color: colors.onPrimaryContainer,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  copy.colorAccuracy(run.correct, run.deck.prompts.length),
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: colors.onPrimaryContainer,
+                  ),
+                ),
+                if (_timed) ...[
+                  const SizedBox(height: 10),
+                  Text(copy.colorTimeouts(run.timeouts)),
+                  Text(
+                    median == null
+                        ? copy.colorNoTime
+                        : copy.colorMedian(median.inMilliseconds),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        Text(copy.colorResultLocal),
+        const SizedBox(height: 16),
+        FilledButton(
+          onPressed: () => _start(nextSeed: true),
+          child: Text(copy.colorPlayAgain),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton(
+          onPressed: () => _show(_Stage.setup),
+          child: Text(copy.colorSetup),
+        ),
+      ],
+    );
+  }
+}

@@ -1,7 +1,7 @@
 # Brainvolve production quality audit
 
 - **Baseline date** 2026-12-01 (Asia/Saigon)
-- **Release decision** No-go after the first remediation increment
+- **Release decision** No-go
 - **Audit target** `C:/Users/Winka/Projects/Brainvolve` as supplied at session start
 
 ## Scope and evidence
@@ -64,7 +64,7 @@ P0 blocks release. P1 denotes a critical quality gap. P2 denotes a significant i
 - **Actual** No store, session checkpoint, completion transaction, or recovery path was present. Corruption, interruption, and duplicate rewards could not be exercised.
 - **Pre-fix reproduction** In the Android release-mode build, complete scored round one, open round two, then force-stop and relaunch `com.example.cognivia`. Reopening the game returned to setup and discarded the run held in widget memory.
 - **Remediation** Establish a local storage capability and a transaction contract. Prove offline cold launch, completion, restart, repeated completion, export/import, and migration with fault-injection tests.
-- **Verified since the audit** Memory Grid commits a SQLite checkpoint with each scored answer. Android recovered the same next board and reopened its result after force-stop while offline. Chrome rejected a stale second tab's answer. Android and Chrome exercised checksummed file backup and restore. A v1 fixture migrated to v2 without changing sessions. Chrome cold-opened from the Web release cache with the origin down and wrote another scored round. Storage for the rest of the catalog, wider platform coverage, and physical-device recovery keep AUD-004 open. [Storage design and tests](STORAGE_AND_MIGRATIONS.md)
+- **Verified since the audit** Memory Grid and Logic Grid commit local checkpoints and reopen their completed results. Chrome rejected a stale Memory Grid answer from a second tab. Android and Chrome exercised checksummed file backup and restore. A v1 fixture migrated to the current schema without changing sessions. Chrome cold-opened from the release cache with the origin down and wrote another round. Storage for the remaining games, wider platform coverage, and physical-device recovery keep AUD-004 open. [Storage design and tests](STORAGE_AND_MIGRATIONS.md)
 
 <a id="aud-005"></a>
 
@@ -189,8 +189,22 @@ The backup increment passed 28 tests. The new tests reject malformed, modified, 
 
 ## LOG01 verification
 
-Logic Grid raised the catalog to **2 playable, 2 free, 0 production-accepted**. It uses assignment deduction and displays the clues throughout the puzzle. The latest automated run passed 33 tests. An independently implemented oracle proved a unique solution for 3,000 Logic Grid seeds across the three tiers, in addition to the 3,000 existing Memory Grid cases. LCOV recorded 116 of 117 executed domain lines for Logic Grid. Chrome and Android solved independently parsed visible clues through the game controls and scored 100/100. Chrome also rendered the narrow Vietnamese dark board. Memory Grid's Chrome recovery, backup and disconnected-origin smoke tests still passed after adding the new game. Durable LOG01 checkpoints, audio, physical-device QA, and full production acceptance remain open. [Chrome proof](audit-evidence/web-logic-grid-solved-en.png) · [Android proof](audit-evidence/android-logic-grid-solved.png) · [Vietnamese board](audit-evidence/web-logic-grid-vi-dark.png)
+Logic Grid raised the catalog to **2 playable, 2 free, 0 production-accepted**. It uses assignment deduction and displays the clues throughout the puzzle. That increment passed 33 tests. An independently implemented oracle proved a unique solution for 3,000 Logic Grid seeds across the three tiers, in addition to the 3,000 existing Memory Grid cases. LCOV recorded 116 of 117 executed domain lines for that Logic Grid implementation. Chrome and Android solved independently parsed visible clues through the game controls and scored 100/100. Chrome also rendered the narrow Vietnamese dark board. Memory Grid's Chrome recovery, backup and disconnected-origin smoke tests still passed after adding the new game. [Chrome proof](audit-evidence/web-logic-grid-solved-en.png) · [Android proof](audit-evidence/android-logic-grid-solved.png) · [Vietnamese board](audit-evidence/web-logic-grid-vi-dark.png)
 
 ## LOG01 recovery and version 2 backup verification
 
 The LOG01 follow-up passed 36 automated tests. Close Chrome during a started puzzle or force-stop the Android app after entering one house and one pet. Open Logic Grid, select **Resume**, then verify both assignments. The integration harness solved the remaining visible clues, restarted again and saw 100/100 under **View last result** on both platforms. The Android document picker exported a v2 file containing sessions from both reference games and merged it back without duplicate writes. The Chrome Memory Grid recovery, backup and disconnected-origin flows also passed. Test fixtures cover upgrading v1 to v3, preserving Logic Grid on a v1 backup replace, rejecting stale writes, restoring partial grades, recomputing earned scores and rolling back SQLite quota failures. Checkpoint storage for future games and the platform matrix remain open under AUD-004. [Chrome recovered assignment](audit-evidence/web-logic-grid-restored-en.png) · [Android recovered assignment](audit-evidence/android-logic-grid-restored.png) · [Migration and backup](STORAGE_AND_MIGRATIONS.md)
+
+## ATT02 verification
+
+Color Conflict raised the count to **3 playable, 3 free, 0 production-accepted**. Its rule alternates between choosing the ink color and reading the written word. Timed play uses a per-card deadline and reports a median correct-response time separately from accuracy. The automated suite passed 44 tests, including 1,000 decks per tier, exact deadline ties, duplicate input, app lifecycle pause, contrast in both themes, keyboard interaction and Vietnamese at 200% text size. LCOV hit all 69 executable lines of the pure ATT02 rules. Chrome followed both tutorial rules, solved 12 scored cards at 100/100, exercised an actual timeout and rendered a dark narrow Vietnamese shape-cue example. Android paused and resumed the same card and solved the 12-card session at 100/100. These runs use Chrome desktop emulation and an Android emulator. [Web result](audit-evidence/web-color-conflict-result-en.png) · [Timed feedback](audit-evidence/web-color-conflict-timeout-en.png) · [Vietnamese shape cues](audit-evidence/web-color-conflict-shape-vi-dark.png) · [Android result](audit-evidence/android-color-conflict-result.png)
+
+<a id="aud-014"></a>
+
+### AUD-014 · P0 · Color Conflict loses progress after process termination
+
+- **Evidence and reproduction** In Color Conflict, answer a card and advance. Reload Chrome or force-stop the Android application and reopen Color Conflict from Home. The run resides in widget state. The rendered result identifies its current-session retention scope. [Result evidence](audit-evidence/web-color-conflict-result-en.png)
+- **Affected files** [Game screen](../lib/games/attention/color_conflict_screen.dart), [rules and response evaluation](../lib/games/attention/color_conflict_rules.dart) and [backup format](../lib/core/storage/progress_backup.dart).
+- **Expected** Committed answers, selected mode and completed results survive a restart. A timed card interrupted before commitment is presented again with a new active exposure budget (§05, §08, §18 and §24).
+- **Actual** In-app pause preserves the prompt. Process termination discards the run and result. Version 2 backup covers only Memory Grid and Logic Grid.
+- **Remediation** Commit each checked response and the completed run atomically in SQLite. Revalidate the seed and raw answer and timing records on open, protect against concurrent writers, add versioned backup coverage and verify process-death recovery in both timed and self-paced play.
