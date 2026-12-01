@@ -21,6 +21,7 @@ Future<void> openGame(WidgetTester tester, MemorySqlStore store) async {
     CogniviaApp(
       sessionStore: store,
       logicStore: store,
+      colorStore: store,
       backupStore: store,
       backupFiles: platformBackupFiles(),
     ),
@@ -253,6 +254,7 @@ void main() {
         CogniviaApp(
           sessionStore: store,
           logicStore: store,
+          colorStore: store,
           backupStore: store,
           backupFiles: platformBackupFiles(),
         ),

@@ -56,7 +56,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 44,
+    "automatedTestsPassed": 48,
     "generatedBoardsChecked": 6000,
     "generatedDecksChecked": 3000,
     "pureDomainCoverage": {
@@ -71,8 +71,8 @@
     },
     "attentionDomainCoverage": {
       "file": "lib/games/attention/color_conflict_rules.dart",
-      "linesHit": 69,
-      "linesFound": 69
+      "linesHit": 70,
+      "linesFound": 70
     },
     "platforms": {
       "android": "release_build_offline_play_checkpoint_recovery_and_document_backup",
@@ -112,7 +112,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Memory Grid and Logic Grid recovered working and completed sessions in Chrome and Android. Backup v2 includes both games and preserves LOG01 on v1 import. SQLite migration to v3, quota rollback and disconnected Chrome relaunch passed. ATT02 and broader storage coverage remain.",
+      "evidence": "All three reference games recovered working and completed sessions in Chrome and Android. Backup v3 includes all three and older versions preserve games outside their scope. SQLite migration to v3, quota rollback and disconnected Chrome relaunch passed. Wider storage and physical-device coverage remain.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -168,7 +168,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Forty-four focused tests pass, and three playable games have browser and Android rendered evidence. Full catalog coverage, hardware profiling, and wider device matrix remain.",
+      "evidence": "Forty-eight focused tests pass, and three playable games have browser and Android rendered evidence. Full catalog coverage, hardware profiling, and wider device matrix remain.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -190,16 +190,16 @@
     {
       "id": "AUD-014",
       "priority": "P0",
-      "status": "open",
-      "verification": "verified_in_reference_slice",
-      "evidence": "ATT02 preserves a card during in-app pause. Its screen owns the run, and the result explains that it lasts only for that session. Backup v2 excludes ATT02.",
+      "status": "resolved",
+      "verification": "reproduced_and_retested",
+      "evidence": "Chrome and Android recovered an incomplete ATT02 run and reopened the persisted 100/100 result. Chrome recovered timed play after a deadline. Android DocumentsUI exported and merged a checksummed v3 file including ATT02.",
       "report": "PRODUCTION_AUDIT.md#aud-014"
     }
   ],
   "nextTask": {
-    "id": "AUD-014",
-    "title": "Persist ATT02 checkpoints and results",
-    "details": "Extend reference-session transactions to store validated ATT02 inputs and mode. Restore across restart, replay an uncommitted card, protect against stale writes and include ATT02 in portable backup. Then build MAT01 Quick Addition with an integer oracle.",
+    "id": "AUD-002",
+    "title": "Build MAT01 Quick Addition",
+    "details": "Implement carry and magnitude profiles with an independent integer oracle, clear numeric input, a practice flow and verification on Android and Web in the supported locales.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

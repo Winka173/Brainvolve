@@ -6,7 +6,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | --- | --- | --- | --- | --- |
 | MEM01 | Memory | Memory Grid | Free | One practice round and five-round Free Play in a timed or self-paced variant. |
 | LOG01 | Logic | Logic Grid | Free | Self-paced Free Play with three tiers, generated clues, persistently saved assignments and grades, and manual backup support. |
-| ATT02 | Attention | Color Conflict | Free | Separate two-example tutorial, timed and self-paced Free Play, three difficulty tiers, optional shape cues and in-app results. |
+| ATT02 | Attention | Color Conflict | Free | Separate two-example tutorial, timed and self-paced Free Play, three difficulty tiers, optional shape cues, saved responses and results. |
 
 ## MEM01 Memory Grid
 
@@ -34,4 +34,4 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Generator v1 uses the same Park–Miller RNG as the first two games. Score v1 gives `round(100 × correct / card count)`. A deadline tie is a timeout. Median time uses uninterrupted correct responses only and appears separately. A manually paused or backgrounded card consumes only active exposure time. [Rules](../lib/games/attention/color_conflict_rules.dart) · [Property tests](../test/color_conflict_rules_test.dart)
 - The optional shape cue identifies ink independently from hue. All answer controls have text labels, keyboard activation and distinct shapes. Localized stimulus semantics include the word and ink separately. Both brightness palettes passed a 4.5:1 ink contrast check against the two tested surfaces. Actual screen reader behavior and physical-device input timing require verification. [Localized narrow shape example](audit-evidence/web-color-conflict-shape-vi-dark.png)
 - Reproduce a deck with `dart run tools/validation/replay_color_conflict.dart 81 starter`. The Chrome harness exercises both tutorial rules and a real timeout. Chrome and Android completed a self-paced run at 100/100 by reading the rendered instructions and stimulus. [Browser and emulator harness](../tools/qa/color_conflict_smoke.py)
-- Current results and responses remain scoped to the running game. Process recovery, portable backups, audio and haptics, adaptive integration and broader platform QA are pending. [AUD-014](PRODUCTION_AUDIT.md#aud-014)
+- The app saves each committed response and the completed result. Android and Chrome reopen the next unanswered card after a restart. Chrome also restored a recorded timeout with the selected timed mode. Version 3 backup includes ATT02. Audio and haptics, adaptive integration, broader platform QA and hardware timing remain pending. [Recovery evidence](PRODUCTION_AUDIT.md#aud-014)

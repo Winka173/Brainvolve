@@ -8,6 +8,7 @@ import '../core/storage/progress_backup.dart';
 import '../features/backup/progress_backup_screen.dart';
 import '../games/attention/color_conflict_rules.dart';
 import '../games/attention/color_conflict_screen.dart';
+import '../games/attention/color_conflict_session.dart';
 import '../games/logic/logic_grid_rules.dart';
 import '../games/logic/logic_grid_screen.dart';
 import '../games/logic/logic_session.dart';
@@ -20,12 +21,14 @@ class CogniviaApp extends StatefulWidget {
     super.key,
     required this.sessionStore,
     required this.logicStore,
+    required this.colorStore,
     required this.backupStore,
     required this.backupFiles,
   });
 
   final MemorySessionStore sessionStore;
   final LogicSessionStore logicStore;
+  final ColorSessionStore colorStore;
   final ProgressBackupStore backupStore;
   final BackupFiles backupFiles;
 
@@ -49,6 +52,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
       home: _Home(
         sessionStore: widget.sessionStore,
         logicStore: widget.logicStore,
+        colorStore: widget.colorStore,
         openBackup: (context) => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => ProgressBackupScreen(
@@ -68,12 +72,14 @@ class _Home extends StatelessWidget {
     required this.onLocaleChanged,
     required this.sessionStore,
     required this.logicStore,
+    required this.colorStore,
     required this.openBackup,
   });
 
   final ValueChanged<Locale> onLocaleChanged;
   final MemorySessionStore sessionStore;
   final LogicSessionStore logicStore;
+  final ColorSessionStore colorStore;
   final ValueChanged<BuildContext> openBackup;
 
   @override
@@ -113,6 +119,7 @@ class _Home extends StatelessWidget {
         MaterialPageRoute<void>(
           builder: (_) => ColorConflictScreen(
             initialSeed: Random().nextInt(ColorConflictDeck.maxSeed) + 1,
+            store: colorStore,
           ),
         ),
       ),

@@ -120,6 +120,7 @@ final class ColorConflictRun {
   final _results = <ColorRoundResult>[];
 
   int get answered => _results.length;
+  ColorRoundResult? get lastResult => _results.lastOrNull;
   bool get complete => answered == deck.prompts.length;
   ColorPrompt get prompt => deck.prompts[answered];
   int get correct => _results.where((result) => result.correct).length;

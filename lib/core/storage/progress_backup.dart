@@ -3,6 +3,9 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 
+import '../../games/attention/color_conflict_rules.dart';
+import '../../games/attention/color_conflict_session.dart';
+import '../../games/framework/reference_session.dart';
 import '../../games/logic/logic_grid_rules.dart';
 import '../../games/logic/logic_session.dart';
 import '../../games/memory/memory_grid_rules.dart';
@@ -34,12 +37,20 @@ final class ProgressBackup {
   ProgressBackup(
     Iterable<ProgressEntry> entries, {
     Iterable<LogicSession>? logicSessions,
+    Iterable<ColorSession>? colorSessions,
   }) : entries = List.unmodifiable(entries),
        logicSessions = logicSessions == null
            ? null
-           : List.unmodifiable(logicSessions) {
+           : List.unmodifiable(logicSessions),
+       colorSessions = colorSessions == null
+           ? null
+           : List.unmodifiable(colorSessions) {
     final logic = this.logicSessions ?? const <LogicSession>[];
-    if (this.entries.length + logic.length > maxSessions) {
+    final color = this.colorSessions ?? const <ColorSession>[];
+    if (colorSessions != null && logicSessions == null) {
+      throw ArgumentError('Version 3 backup must describe Logic Grid.');
+    }
+    if (this.entries.length + logic.length + color.length > maxSessions) {
       throw const BackupTooLarge();
     }
     final ids = <String>{};
@@ -59,27 +70,36 @@ final class ProgressBackup {
         throw const FormatException('Invalid session state.');
       }
     }
-    var activeLogic = false;
-    final logicIds = <String>{};
-    for (final entry in logic) {
-      if (!logicIds.add(entry.id) ||
-          (entry.completedMs == null && activeLogic)) {
-        throw const FormatException('Invalid Logic Grid backup rows.');
+    _validateReference(logic);
+    _validateReference(color);
+  }
+
+  static void _validateReference(List<ReferenceSession> sessions) {
+    var active = false;
+    final ids = <String>{};
+    for (final entry in sessions) {
+      if (!ids.add(entry.id) || (entry.completedMs == null && active)) {
+        throw const FormatException('Invalid reference backup rows.');
       }
-      if (entry.completedMs == null) activeLogic = true;
+      if (entry.completedMs == null) active = true;
     }
   }
 
   static const format = 'cognivia-progress';
-  static const latestVersion = 2;
+  static const latestVersion = 3;
   static const maxBytes = 4 * 1024 * 1024;
   static const maxSessions = 10000;
   static const fileName = 'cognivia-progress.json';
 
   final List<ProgressEntry> entries;
   final List<LogicSession>? logicSessions;
+  final List<ColorSession>? colorSessions;
 
-  int get version => logicSessions == null ? 1 : latestVersion;
+  int get version => colorSessions != null
+      ? latestVersion
+      : logicSessions != null
+      ? 2
+      : 1;
 
   ProgressEntry? get active =>
       entries.where((entry) => entry.completedMs == null).firstOrNull;
@@ -87,10 +107,15 @@ final class ProgressBackup {
   int get activeCount =>
       (active == null ? 0 : 1) +
       (logicSessions?.where((session) => session.completedMs == null).length ??
+          0) +
+      (colorSessions?.where((session) => session.completedMs == null).length ??
           0);
 
   int get completedCount =>
-      entries.length + (logicSessions?.length ?? 0) - activeCount;
+      entries.length +
+      (logicSessions?.length ?? 0) +
+      (colorSessions?.length ?? 0) -
+      activeCount;
 
   Uint8List encode() {
     final payload = jsonEncode([
@@ -110,6 +135,8 @@ final class ProgressBackup {
           'completedMs': entry.completedMs,
         },
       for (final session in logicSessions ?? const <LogicSession>[])
+        session.toRow(),
+      for (final session in colorSessions ?? const <ColorSession>[])
         session.toRow(),
     ]);
     final bytes = utf8.encode(
@@ -136,7 +163,8 @@ final class ProgressBackup {
     final version = envelope['version'];
     if (envelope['format'] != format ||
         version is! int ||
-        (version != 1 && version != latestVersion) ||
+        version < 1 ||
+        version > latestVersion ||
         payload is! String) {
       throw const FormatException('Unsupported backup format.');
     }
@@ -149,11 +177,18 @@ final class ProgressBackup {
 
     final memory = <ProgressEntry>[];
     final logic = <LogicSession>[];
+    final color = <ColorSession>[];
     for (final value in data) {
-      if (version == latestVersion &&
+      if (version >= 2 &&
           value is Map<String, dynamic> &&
           value['game'] == LogicPuzzle.gameId) {
         logic.add(LogicSession.decode(value));
+        continue;
+      }
+      if (version >= 3 &&
+          value is Map<String, dynamic> &&
+          value['game'] == ColorConflictDeck.gameId) {
+        color.add(ColorSession.decode(value));
         continue;
       }
       final row = _record(value, const {
@@ -195,7 +230,8 @@ final class ProgressBackup {
     }
     return ProgressBackup(
       memory,
-      logicSessions: version == latestVersion ? logic : null,
+      logicSessions: version >= 2 ? logic : null,
+      colorSessions: version >= 3 ? color : null,
     );
   }
 

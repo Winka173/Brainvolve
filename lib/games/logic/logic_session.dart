@@ -1,3 +1,4 @@
+import '../framework/reference_session.dart';
 import 'logic_grid_rules.dart';
 
 abstract interface class LogicSessionStore {
@@ -17,7 +18,7 @@ final class LogicSessionConflict implements Exception {
   const LogicSessionConflict();
 }
 
-final class LogicSession {
+final class LogicSession implements ReferenceSession {
   LogicSession({
     required this.id,
     required this.revision,
@@ -101,13 +102,16 @@ final class LogicSession {
     );
   }
 
+  @override
   final String id;
+  @override
   final int revision;
   final int seed;
   final LogicTier tier;
   final List<int?> houses;
   final List<int?> pets;
   final bool checked;
+  @override
   final int? completedMs;
 
   late final LogicScore? score = checked
@@ -155,6 +159,7 @@ final class LogicSession {
     );
   }
 
+  @override
   Map<String, Object?> toRow() => {
     'game': LogicPuzzle.gameId,
     'id': id,

@@ -1,13 +1,18 @@
 import 'package:cognivia/core/design/cognivia_theme.dart';
+import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/games/attention/color_conflict_board.dart';
 import 'package:cognivia/games/attention/color_conflict_rules.dart';
 import 'package:cognivia/games/attention/color_conflict_screen.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  late MemorySqlStore store;
+  setUp(() => store = MemorySqlStore(NativeDatabase.memory()));
+  tearDown(() => store.close());
   Future<void> load(
     WidgetTester tester, {
     Locale locale = const Locale('en'),
@@ -22,7 +27,7 @@ void main() {
         theme: cogniviaTheme(
           locale.languageCode == 'vi' ? Brightness.dark : Brightness.light,
         ),
-        home: ColorConflictScreen(initialSeed: 81, now: now),
+        home: ColorConflictScreen(initialSeed: 81, store: store, now: now),
       ),
     );
     await tester.pumpAndSettle();

@@ -14,6 +14,7 @@ void main() {
     CogniviaApp(
       sessionStore: store,
       logicStore: store,
+      colorStore: store,
       backupStore: store,
       backupFiles: platformBackupFiles(),
     ),

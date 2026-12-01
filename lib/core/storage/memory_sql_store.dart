@@ -3,16 +3,20 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 
+import '../../games/attention/color_conflict_rules.dart';
+import '../../games/attention/color_conflict_session.dart';
+import '../../games/framework/reference_session.dart';
 import '../../games/logic/logic_grid_rules.dart';
 import '../../games/logic/logic_session.dart';
 import '../../games/memory/memory_grid_rules.dart';
 import '../../games/memory/memory_session_store.dart';
 import 'progress_backup.dart';
 
-part 'logic_progress_sql.dart';
+part 'reference_game_store.dart';
+part 'reference_progress_sql.dart';
 
 final class MemorySqlStore
-    with _LogicProgressSql
+    with _ReferenceGameStore
     implements MemorySessionStore, ProgressBackupStore {
   MemorySqlStore(QueryExecutor executor) : this.open(() => executor);
 
@@ -63,7 +67,8 @@ final class MemorySqlStore
     if (rows.length > ProgressBackup.maxSessions) throw const BackupTooLarge();
     return ProgressBackup(
       rows.map(_backupEntry),
-      logicSessions: await _exportLogic(db),
+      logicSessions: await _logicSessions.export(db),
+      colorSessions: await _colorSessions.export(db),
     );
   });
 
@@ -73,11 +78,25 @@ final class MemorySqlStore
     RestoreMode mode,
   ) => _transaction((db) async {
     final memory = await _restoreMemory(db, backup, mode);
-    final logic = await _restoreLogic(db, backup.logicSessions, mode);
+    final logic = await _logicSessions.restore(
+      db,
+      backup.logicSessions,
+      mode,
+      _shouldAdvanceLogic,
+    );
+    final color = await _colorSessions.restore(
+      db,
+      backup.colorSessions,
+      mode,
+      _shouldAdvanceColor,
+    );
     return (
-      added: memory.added + logic.added,
-      updated: memory.updated + logic.updated,
-      keptLocalActive: memory.keptLocalActive || logic.keptLocalActive,
+      added: memory.added + logic.added + color.added,
+      updated: memory.updated + logic.updated + color.updated,
+      keptLocalActive:
+          memory.keptLocalActive ||
+          logic.keptLocalActive ||
+          color.keptLocalActive,
     );
   });
 

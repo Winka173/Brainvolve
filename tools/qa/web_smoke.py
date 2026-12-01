@@ -67,6 +67,7 @@ def button(page, label):
 def press(page, label):
     control = button(page, label)
     expect(control).to_be_visible()
+    expect(control).to_be_enabled()
     control.scroll_into_view_if_needed()
     box = control.bounding_box()
     if not box:

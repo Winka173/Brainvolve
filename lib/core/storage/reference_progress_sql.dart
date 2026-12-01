@@ -1,0 +1,246 @@
+part of 'memory_sql_store.dart';
+
+final class _ReferenceSessions<T extends ReferenceSession> {
+  const _ReferenceSessions(this.game, this.decode, this.conflict);
+
+  final String game;
+  final T Function(Map<String, dynamic>) decode;
+  final Exception conflict;
+
+  Future<T?> active(_SessionDatabase db) => _read(db, 'completed_ms IS NULL');
+
+  Future<T?> latest(_SessionDatabase db) => _read(
+    db,
+    'completed_ms IS NOT NULL ORDER BY completed_ms DESC, sequence DESC LIMIT 1',
+  );
+
+  Future<T> begin(_SessionDatabase db, T Function(String) create) async {
+    final id =
+        (await db
+                .customSelect('SELECT lower(hex(randomblob(16))) AS id')
+                .getSingle())
+            .read<String>('id');
+    final newSession = create(id);
+    await db.customInsert(
+      '''
+      INSERT INTO reference_sessions (id, game, revision, snapshot, completed_ms)
+      VALUES (?, ?, ?, ?, ?) ON CONFLICT DO NOTHING
+      ''',
+      variables: [
+        Variable<String>(id),
+        Variable<String>(game),
+        Variable<int>(newSession.revision),
+        Variable<String>(jsonEncode(newSession.toRow())),
+        Variable<int>(newSession.completedMs),
+      ],
+    );
+    return (await active(db))!;
+  }
+
+  Future<T> save(
+    _SessionDatabase db,
+    T previous,
+    T next,
+    bool Function(T saved) sameRetry,
+  ) async {
+    final updated = await db.customUpdate(
+      '''
+      UPDATE reference_sessions SET revision = ?, snapshot = ?, completed_ms = ?
+      WHERE id = ? AND game = ? AND revision = ? AND snapshot = ? AND completed_ms IS NULL
+      ''',
+      variables: [
+        Variable<int>(next.revision),
+        Variable<String>(jsonEncode(next.toRow())),
+        Variable<int>(next.completedMs),
+        ..._match(previous),
+      ],
+    );
+    if (updated == 1) return next;
+    final saved = await _byId(db, previous.id);
+    if (saved != null && saved.revision == next.revision && sameRetry(saved)) {
+      return saved;
+    }
+    throw conflict;
+  }
+
+  Future<void> discard(_SessionDatabase db, T session) async {
+    final removed = await db.customUpdate(
+      '''
+      DELETE FROM reference_sessions WHERE id = ? AND game = ? AND revision = ?
+        AND snapshot = ? AND completed_ms IS NULL
+      ''',
+      variables: _match(session),
+      updateKind: UpdateKind.delete,
+    );
+    if (removed == 0 && await _byId(db, session.id) != null) throw conflict;
+  }
+
+  List<Variable> _match(T session) => [
+    Variable<String>(session.id),
+    Variable<String>(game),
+    Variable<int>(session.revision),
+    Variable<String>(jsonEncode(session.toRow())),
+  ];
+
+  Future<T?> _byId(_SessionDatabase db, String id) =>
+      _read(db, 'id = ?', [Variable<String>(id)]);
+
+  Future<T?> _read(
+    _SessionDatabase db,
+    String clause, [
+    List<Variable> values = const [],
+  ]) async {
+    final row = await db
+        .customSelect(
+          'SELECT * FROM reference_sessions WHERE game = ? AND $clause',
+          variables: [Variable<String>(game), ...values],
+        )
+        .getSingleOrNull();
+    return row == null ? null : _decodeRow(row);
+  }
+
+  T _decodeRow(QueryRow row) {
+    final snapshot = row.read<String>('snapshot');
+    if (snapshot.length > 4096) {
+      throw const FormatException('Invalid reference checkpoint.');
+    }
+    final value = jsonDecode(snapshot);
+    if (value is! Map<String, dynamic>) {
+      throw const FormatException('Invalid reference checkpoint.');
+    }
+    final result = decode(value);
+    if (result.id != row.read<String>('id') ||
+        result.revision != row.read<int>('revision') ||
+        result.completedMs != row.readNullable<int>('completed_ms')) {
+      throw const FormatException('Inconsistent reference checkpoint.');
+    }
+    return result;
+  }
+
+  Future<List<T>> export(_SessionDatabase db) async {
+    final rows = await db
+        .customSelect(
+          'SELECT * FROM reference_sessions WHERE game = ? ORDER BY sequence LIMIT ?',
+          variables: [
+            Variable<String>(game),
+            const Variable<int>(ProgressBackup.maxSessions + 1),
+          ],
+        )
+        .get();
+    if (rows.length > ProgressBackup.maxSessions) throw const BackupTooLarge();
+    return rows.map(_decodeRow).toList();
+  }
+
+  Future<RestoreReport> restore(
+    _SessionDatabase db,
+    List<T>? incoming,
+    RestoreMode mode,
+    bool Function(T current, T incoming) shouldAdvance,
+  ) async {
+    if (incoming == null) return (added: 0, updated: 0, keptLocalActive: false);
+    if (mode == RestoreMode.replace) {
+      await db.customStatement(
+        'DELETE FROM reference_sessions WHERE game = ?',
+        [game],
+      );
+      await _write(db, incoming);
+      return (added: incoming.length, updated: 0, keptLocalActive: false);
+    }
+
+    final rows = await db
+        .customSelect(
+          '''
+      SELECT * FROM reference_sessions WHERE game = ?
+        AND (completed_ms IS NULL OR id IN (SELECT value FROM json_each(?)))
+      ''',
+          variables: [
+            Variable<String>(game),
+            Variable<String>(
+              jsonEncode(incoming.map((session) => session.id).toList()),
+            ),
+          ],
+        )
+        .get();
+    final local = {
+      for (final row in rows) row.read<String>('id'): _decodeRow(row),
+    };
+    var active = local.values
+        .where((session) => session.completedMs == null)
+        .firstOrNull
+        ?.id;
+    var added = 0;
+    var updated = 0;
+    var kept = false;
+    final writes = <T>[];
+    for (final entry in [
+      ...incoming.where((session) => session.completedMs != null),
+      ...incoming.where((session) => session.completedMs == null),
+    ]) {
+      final current = local[entry.id];
+      if (current == null) {
+        if (entry.completedMs == null && active != null) {
+          kept = true;
+          continue;
+        }
+        added++;
+      } else {
+        if (!shouldAdvance(current, entry)) continue;
+        if (entry.completedMs != null && active == entry.id) active = null;
+        updated++;
+      }
+      writes.add(entry);
+    }
+    await _write(db, writes);
+    return (added: added, updated: updated, keptLocalActive: kept);
+  }
+
+  Future<void> _write(_SessionDatabase db, Iterable<T> sessions) =>
+      db.batch((batch) {
+        for (final session in sessions) {
+          batch.customStatement(
+            '''
+        INSERT INTO reference_sessions (id, game, revision, snapshot, completed_ms)
+        VALUES (?, ?, ?, ?, ?) ON CONFLICT(game, id) DO UPDATE SET revision = excluded.revision,
+          snapshot = excluded.snapshot, completed_ms = excluded.completed_ms
+        ''',
+            [
+              session.id,
+              game,
+              session.revision,
+              jsonEncode(session.toRow()),
+              session.completedMs,
+            ],
+          );
+        }
+      });
+}
+
+final _logicSessions = _ReferenceSessions(
+  LogicPuzzle.gameId,
+  LogicSession.decode,
+  const LogicSessionConflict(),
+);
+final _colorSessions = _ReferenceSessions(
+  ColorConflictDeck.gameId,
+  ColorSession.decode,
+  const ColorSessionConflict(),
+);
+
+bool _shouldAdvanceLogic(LogicSession current, LogicSession incoming) {
+  if (current.seed != incoming.seed || current.tier != incoming.tier) {
+    throw const BackupConflict();
+  }
+  if ((current.sameAssignments(incoming) &&
+          current.checked == incoming.checked) ||
+      incoming.revision == 0) {
+    return false;
+  }
+  if (current.revision != 0) throw const BackupConflict();
+  return true;
+}
+
+bool _shouldAdvanceColor(ColorSession current, ColorSession incoming) {
+  if (incoming.isPrefixOf(current)) return false;
+  if (current.isPrefixOf(incoming)) return true;
+  throw const BackupConflict();
+}
