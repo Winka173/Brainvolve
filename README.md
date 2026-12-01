@@ -1,6 +1,6 @@
 # Cognivia
 
-Cognivia is the product specified in the Brainvolve workspace. The first playable reference game is Memory Grid.
+Cognivia is the product specified in the Brainvolve workspace. Memory Grid and Logic Grid are playable reference games.
 
 Use Flutter 3.44.9 and Dart 3.12.2 for the verified development baseline.
 

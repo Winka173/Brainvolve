@@ -15,8 +15,8 @@
     "gitRevision": null
   },
   "current": {
-    "playableGames": 1,
-    "freePlayableGames": 1,
+    "playableGames": 2,
+    "freePlayableGames": 2,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -31,15 +31,31 @@
       "generatorVersion": 1,
       "scoreVersion": 1,
       "proceduralBoardsValidated": 3000
+    },
+    {
+      "id": "LOG01",
+      "access": "free",
+      "status": "playable_reference",
+      "productionAccepted": false,
+      "source": "lib/games/logic/",
+      "evidence": "GAME_REGISTRY.md#log01-logic-grid",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralBoardsValidated": 3000
     }
   ],
   "verification": {
-    "automatedTestsPassed": 28,
-    "generatedBoardsChecked": 3000,
+    "automatedTestsPassed": 33,
+    "generatedBoardsChecked": 6000,
     "pureDomainCoverage": {
       "file": "lib/games/memory/memory_grid_rules.dart",
       "linesHit": 46,
       "linesFound": 46
+    },
+    "logicDomainCoverage": {
+      "file": "lib/games/logic/logic_grid_rules.dart",
+      "linesHit": 116,
+      "linesFound": 117
     },
     "platforms": {
       "android": "release_build_offline_play_checkpoint_recovery_and_document_backup",
@@ -63,7 +79,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "MEM01 is playable and free. 154 games and the full mode matrix remain. No game has production acceptance.",
+      "evidence": "MEM01 and LOG01 are playable and free. 153 games and the full mode matrix remain. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -71,7 +87,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "MEM01 generator v1 and score v1 exercised across 3,000 boards. Replay CLI and rule coverage recorded.",
+      "evidence": "MEM01 checked on 3,000 boards, and a separate exhaustive oracle proved one solution for each of 3,000 LOG01 boards. Both have replay CLIs and score tests.",
       "report": "PRODUCTION_AUDIT.md#aud-003"
     },
     {
@@ -79,7 +95,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Memory Grid recovery, checksummed file backup and restore, v1 to v2 migration, SQLite quota rollback, and disconnected Chrome relaunch passed. Broader storage coverage and physical-device recovery remain.",
+      "evidence": "Memory Grid recovery, checksummed file backup and restore, v1 to v2 migration, SQLite quota rollback, and disconnected Chrome relaunch passed. LOG01 persistence, broader storage coverage, and physical-device recovery remain.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -135,7 +151,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Twenty-eight focused tests pass. Full catalog coverage, hardware profiling and wider device matrix remain.",
+      "evidence": "Thirty-three focused tests pass, and both playable games have browser and Android rendered evidence. Full catalog coverage, hardware profiling, and wider device matrix remain.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -157,8 +173,8 @@
   ],
   "nextTask": {
     "id": "AUD-002",
-    "title": "Implement the LOG01 Logic Grid reference game",
-    "details": "Build a deterministic assignment generator and independent uniqueness solver, then verify the localized playable clue board and scoring.",
+    "title": "Persist LOG01 and continue the ATT02 Color Conflict reference game",
+    "details": "Add LOG01 checkpoint and history storage with backup compatibility. Continue the ATT02 reference without relying on hue alone. Track both against the reference acceptance gates.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

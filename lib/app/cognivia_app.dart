@@ -6,6 +6,8 @@ import '../core/design/cognivia_theme.dart';
 import '../core/storage/backup_files.dart';
 import '../core/storage/progress_backup.dart';
 import '../features/backup/progress_backup_screen.dart';
+import '../games/logic/logic_grid_rules.dart';
+import '../games/logic/logic_grid_screen.dart';
 import '../games/memory/memory_grid_screen.dart';
 import '../games/memory/memory_session_store.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -86,6 +88,17 @@ class _Home extends StatelessWidget {
       icon: const Icon(Icons.inventory_2_outlined),
       label: Text(copy.backupTitle),
     );
+    final logicButton = OutlinedButton.icon(
+      onPressed: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => LogicGridScreen(
+            initialSeed: Random().nextInt(LogicPuzzle.maxSeed) + 1,
+          ),
+        ),
+      ),
+      icon: const Icon(Icons.grid_view_rounded),
+      label: Text(copy.logicPlay),
+    );
 
     return Scaffold(
       body: SafeArea(
@@ -155,6 +168,8 @@ class _Home extends StatelessWidget {
                         if (wide) ...[
                           playButton,
                           const SizedBox(height: 10),
+                          logicButton,
+                          const SizedBox(height: 10),
                           backupButton,
                         ],
                       ],
@@ -179,6 +194,8 @@ class _Home extends StatelessWidget {
                               illustration,
                               const SizedBox(height: 22),
                               playButton,
+                              const SizedBox(height: 10),
+                              logicButton,
                               const SizedBox(height: 10),
                               backupButton,
                             ],

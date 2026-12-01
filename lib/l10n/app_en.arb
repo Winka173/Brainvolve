@@ -158,6 +158,149 @@
   "storageWriteFailed": "Couldn’t update saved progress. Try again.",
   "storageChanged": "Your saved session changed. Reload it to continue.",
   "reloadSession": "Reload saved session",
+  "logicTitle": "Logic Grid",
+  "logicPlay": "Play Logic Grid",
+  "logicPremise": "Each neighbor lives in a different numbered house and cares for a different pet. Use the clues to work out every pairing.",
+  "logicStart": "Start puzzle",
+  "logicClues": "Clues",
+  "logicAssignments": "Your assignments",
+  "logicSwapHelp": "Choose a house and a pet for each person. Selecting an assigned option moves or swaps it.",
+  "logicChoose": "Choose",
+  "logicClear": "Clear selection",
+  "logicClueMismatch": "This clue conflicts with your answer.",
+  "logicHouse": "House {number}",
+  "@logicHouse": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "logicHouseFor": "House for {person}",
+  "@logicHouseFor": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "logicPetFor": "Pet for {person}",
+  "@logicPetFor": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "logicAvery": "Avery",
+  "logicKai": "Kai",
+  "logicLinh": "Linh",
+  "logicMinh": "Minh",
+  "logicCat": "Cat",
+  "logicDog": "Dog",
+  "logicRabbit": "Rabbit",
+  "logicBird": "Bird",
+  "logicChoiceLabel": "{field}, {value}",
+  "@logicChoiceLabel": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "logicClueAt": "{personOrPet} lives at {house}.",
+  "@logicClueAt": {
+    "placeholders": {
+      "personOrPet": {
+        "type": "String"
+      },
+      "house": {
+        "type": "String"
+      }
+    }
+  },
+  "logicClueElsewhere": "{personOrPet} lives elsewhere than {house}.",
+  "@logicClueElsewhere": {
+    "placeholders": {
+      "personOrPet": {
+        "type": "String"
+      },
+      "house": {
+        "type": "String"
+      }
+    }
+  },
+  "logicClueSame": "{left} and {right} share the same house.",
+  "@logicClueSame": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      }
+    }
+  },
+  "logicClueDifferent": "{left} and {right} are in different houses.",
+  "@logicClueDifferent": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      }
+    }
+  },
+  "logicClueBefore": "{left} is at a lower house number than {right}.",
+  "@logicClueBefore": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      }
+    }
+  },
+  "logicClueBeside": "{left} and {right} are next door to each other.",
+  "@logicClueBeside": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      }
+    }
+  },
+  "logicScore": "{correct} of {total} correct · {points}/100",
+  "@logicScore": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "logicSolved": "Puzzle solved · {points}/100",
+  "@logicSolved": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "logicNext": "Next puzzle",
+  "logicSetup": "Change difficulty",
   "backupTitle": "Progress backup",
   "backupPrivacy": "Backup files contain your unencrypted play history and saved rounds. Keep them somewhere private.",
   "backupPrepare": "Prepare backup file",
