@@ -5,8 +5,9 @@ import 'package:drift/drift.dart';
 
 import '../../games/memory/memory_grid_rules.dart';
 import '../../games/memory/memory_session_store.dart';
+import 'progress_backup.dart';
 
-final class MemorySqlStore implements MemorySessionStore {
+final class MemorySqlStore implements MemorySessionStore, ProgressBackupStore {
   MemorySqlStore(QueryExecutor executor) : this.open(() => executor);
 
   MemorySqlStore.open(this._open);
@@ -39,8 +40,131 @@ final class MemorySqlStore implements MemorySessionStore {
   Future<MemorySession?> active() => _read('WHERE completed_ms IS NULL');
 
   @override
-  Future<MemorySession?> latestResult() =>
-      _read('WHERE completed_ms IS NOT NULL ORDER BY sequence DESC LIMIT 1');
+  Future<MemorySession?> latestResult() => _read(
+    'WHERE completed_ms IS NOT NULL ORDER BY completed_ms DESC, sequence DESC LIMIT 1',
+  );
+
+  @override
+  Future<ProgressBackup> exportProgress() async {
+    final db = await _connect();
+    final rows = await db
+        .customSelect(
+          'SELECT * FROM memory_sessions ORDER BY sequence LIMIT ?',
+          variables: [const Variable<int>(ProgressBackup.maxSessions + 1)],
+        )
+        .get();
+    if (rows.length > ProgressBackup.maxSessions) throw const BackupTooLarge();
+    return ProgressBackup(rows.map(_backupEntry));
+  }
+
+  @override
+  Future<RestoreReport> restoreProgress(
+    ProgressBackup backup,
+    RestoreMode mode,
+  ) => _transaction((db) async {
+    if (mode == RestoreMode.replace) {
+      await db.customStatement('DELETE FROM memory_sessions');
+      await _writeBackupEntries(db, backup.entries);
+      return (added: backup.entries.length, updated: 0, keptLocalActive: false);
+    }
+
+    final rows = await db
+        .customSelect(
+          '''
+          SELECT * FROM memory_sessions WHERE completed_ms IS NULL
+            OR id IN (SELECT value FROM json_each(?))
+          ''',
+          variables: [
+            Variable<String>(
+              jsonEncode(
+                backup.entries.map((entry) => entry.session.id).toList(),
+              ),
+            ),
+          ],
+        )
+        .get();
+    final existing = <String, ProgressEntry>{};
+    String? activeId;
+    for (final row in rows) {
+      final entry = _backupEntry(row);
+      existing[entry.session.id] = entry;
+      if (entry.completedMs == null) activeId = entry.session.id;
+    }
+
+    var added = 0;
+    var updated = 0;
+    var keptLocalActive = false;
+    final writes = <ProgressEntry>[];
+    // Complete any matching local checkpoint before adding an imported one.
+    final active = backup.active;
+    for (final entry in [
+      ...backup.entries.where((entry) => entry.completedMs != null),
+      ?active,
+    ]) {
+      final incoming = entry.session;
+      final stored = existing[incoming.id]?.session;
+      if (stored != null) {
+        if (!_compatible(stored, incoming)) throw const BackupConflict();
+        if (stored.completedRounds >= incoming.completedRounds) continue;
+        if (incoming.isComplete && activeId == incoming.id) activeId = null;
+        updated++;
+      } else {
+        if (!incoming.isComplete && activeId != null) {
+          keptLocalActive = true;
+          continue;
+        }
+        added++;
+      }
+      writes.add(entry);
+    }
+
+    await _writeBackupEntries(db, writes);
+    return (added: added, updated: updated, keptLocalActive: keptLocalActive);
+  });
+
+  static bool _compatible(MemorySession a, MemorySession b) {
+    if (a.seed != b.seed || a.tier != b.tier || a.selfPaced != b.selfPaced) {
+      return false;
+    }
+    final shorter = a.completedRounds <= b.completedRounds ? a : b;
+    final longer = identical(shorter, a) ? b : a;
+    return _encodeRounds(shorter.rounds) ==
+        _encodeRounds(longer.rounds.take(shorter.completedRounds));
+  }
+
+  static Future<void> _writeBackupEntries(
+    _SessionDatabase db,
+    Iterable<ProgressEntry> entries,
+  ) => db.batch((batch) {
+    for (final entry in entries) {
+      final session = entry.session;
+      batch.customStatement(
+        '''
+        INSERT INTO memory_sessions
+          (id, seed, generator_version, score_version, tier, self_paced, rounds, round_count, completed_ms)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(id) DO UPDATE SET rounds = excluded.rounds,
+          round_count = excluded.round_count, completed_ms = excluded.completed_ms
+        ''',
+        [
+          session.id,
+          session.seed,
+          MemoryBoard.generatorVersion,
+          MemoryRoundResult.scoreVersion,
+          session.tier.name,
+          session.selfPaced ? 1 : 0,
+          _encodeRounds(session.rounds),
+          session.completedRounds,
+          entry.completedMs,
+        ],
+      );
+    }
+  });
+
+  static ProgressEntry _backupEntry(QueryRow row) => (
+    session: _decodeRow(row),
+    completedMs: row.readNullable<int>('completed_ms'),
+  );
 
   @override
   Future<MemorySession> start({
@@ -155,49 +279,28 @@ final class MemorySqlStore implements MemorySessionStore {
     return row == null ? null : _decodeRow(row);
   }
 
-  static String _encodeRounds(List<Set<int>> rounds) =>
+  static String _encodeRounds(Iterable<Set<int>> rounds) =>
       jsonEncode([for (final answer in rounds) (answer.toList()..sort())]);
 
   static MemorySession _decodeRow(QueryRow row) {
-    final id = row.read<String>('id');
-    final version = row.read<int>('generator_version');
-    final scoreVersion = row.read<int>('score_version');
     final roundCount = row.read<int>('round_count');
     final encoded = row.read<String>('rounds');
-    if (!RegExp(r'^[0-9a-f]{32}$').hasMatch(id) ||
-        version != MemoryBoard.generatorVersion ||
-        scoreVersion != MemoryRoundResult.scoreVersion ||
-        encoded.length > 512) {
+    if (encoded.length > 512) {
       throw const FormatException('Unsupported Memory Grid checkpoint.');
     }
     final decoded = jsonDecode(encoded);
-    if (decoded is! List ||
-        decoded.length != roundCount ||
-        roundCount > MemoryRun.roundCount) {
+    if (decoded is! List || decoded.length != roundCount) {
       throw const FormatException('Invalid saved round count.');
     }
-    final rounds = <Set<int>>[];
-    for (final answer in decoded) {
-      if (answer is! List || answer.any((cell) => cell is! int)) {
-        throw const FormatException('Invalid saved selection.');
-      }
-      final cells = answer.cast<int>().toSet();
-      if (cells.length != answer.length) {
-        throw const FormatException('Duplicate cell in saved selection.');
-      }
-      rounds.add(cells);
-    }
-    try {
-      return MemorySession(
-        id: id,
-        seed: row.read<int>('seed'),
-        tier: MemoryTier.values.byName(row.read<String>('tier')),
-        selfPaced: row.read<int>('self_paced') == 1,
-        rounds: rounds,
-      );
-    } on ArgumentError {
-      throw const FormatException('Invalid saved Memory Grid session.');
-    }
+    return MemorySession.decode(
+      id: row.read<String>('id'),
+      seed: row.read<int>('seed'),
+      tier: row.read<String>('tier'),
+      selfPaced: row.read<int>('self_paced') == 1,
+      generatorVersion: row.read<int>('generator_version'),
+      scoreVersion: row.read<int>('score_version'),
+      rounds: decoded,
+    );
   }
 }
 
@@ -205,7 +308,12 @@ final class _SessionDatabase extends GeneratedDatabase {
   _SessionDatabase(super.executor);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  static const _createCompletionIndex = '''
+    CREATE INDEX memory_completed_by_time ON memory_sessions (completed_ms DESC, sequence DESC)
+    WHERE completed_ms IS NOT NULL
+  ''';
 
   @override
   Iterable<TableInfo<Table, dynamic>> get allTables => const [];
@@ -232,10 +340,14 @@ final class _SessionDatabase extends GeneratedDatabase {
         CREATE UNIQUE INDEX memory_one_active ON memory_sessions ((1))
         WHERE completed_ms IS NULL
       ''');
-      await customStatement('''
-        CREATE INDEX memory_completed_by_sequence ON memory_sessions (sequence DESC)
-        WHERE completed_ms IS NOT NULL
-      ''');
+      await customStatement(_createCompletionIndex);
+    }),
+    onUpgrade: (_, from, to) => transaction(() async {
+      if (from != 1 || to != 2) {
+        throw StateError('Unsupported progress database schema.');
+      }
+      await customStatement('DROP INDEX memory_completed_by_sequence');
+      await customStatement(_createCompletionIndex);
     }),
   );
 }

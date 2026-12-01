@@ -3,14 +3,24 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../core/design/cognivia_theme.dart';
+import '../core/storage/backup_files.dart';
+import '../core/storage/progress_backup.dart';
+import '../features/backup/progress_backup_screen.dart';
 import '../games/memory/memory_grid_screen.dart';
 import '../games/memory/memory_session_store.dart';
 import '../l10n/generated/app_localizations.dart';
 
 class CogniviaApp extends StatefulWidget {
-  const CogniviaApp({super.key, required this.sessionStore});
+  const CogniviaApp({
+    super.key,
+    required this.sessionStore,
+    required this.backupStore,
+    required this.backupFiles,
+  });
 
   final MemorySessionStore sessionStore;
+  final ProgressBackupStore backupStore;
+  final BackupFiles backupFiles;
 
   @override
   State<CogniviaApp> createState() => _CogniviaAppState();
@@ -31,6 +41,14 @@ class _CogniviaAppState extends State<CogniviaApp> {
       darkTheme: cogniviaTheme(Brightness.dark),
       home: _Home(
         sessionStore: widget.sessionStore,
+        openBackup: (context) => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => ProgressBackupScreen(
+              store: widget.backupStore,
+              files: widget.backupFiles,
+            ),
+          ),
+        ),
         onLocaleChanged: (locale) => setState(() => _locale = locale),
       ),
     );
@@ -38,10 +56,15 @@ class _CogniviaAppState extends State<CogniviaApp> {
 }
 
 class _Home extends StatelessWidget {
-  const _Home({required this.onLocaleChanged, required this.sessionStore});
+  const _Home({
+    required this.onLocaleChanged,
+    required this.sessionStore,
+    required this.openBackup,
+  });
 
   final ValueChanged<Locale> onLocaleChanged;
   final MemorySessionStore sessionStore;
+  final ValueChanged<BuildContext> openBackup;
 
   @override
   Widget build(BuildContext context) {
@@ -57,6 +80,11 @@ class _Home extends StatelessWidget {
       label: Text(copy.play),
       icon: const Icon(Icons.arrow_forward_rounded),
       iconAlignment: IconAlignment.end,
+    );
+    final backupButton = TextButton.icon(
+      onPressed: () => openBackup(context),
+      icon: const Icon(Icons.inventory_2_outlined),
+      label: Text(copy.backupTitle),
     );
 
     return Scaffold(
@@ -124,7 +152,11 @@ class _Home extends StatelessWidget {
                         const SizedBox(height: 12),
                         Text(copy.homeIntro, style: theme.textTheme.bodyLarge),
                         const SizedBox(height: 22),
-                        if (wide) playButton,
+                        if (wide) ...[
+                          playButton,
+                          const SizedBox(height: 10),
+                          backupButton,
+                        ],
                       ],
                     );
                     final illustration = AspectRatio(
@@ -147,6 +179,8 @@ class _Home extends StatelessWidget {
                               illustration,
                               const SizedBox(height: 22),
                               playButton,
+                              const SizedBox(height: 10),
+                              backupButton,
                             ],
                           );
                     return SliverToBoxAdapter(

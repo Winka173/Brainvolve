@@ -2,6 +2,8 @@
 
 import argparse
 import functools
+import hashlib
+import json
 import re
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -83,6 +85,54 @@ def resume_round(page, number):
     expect(page.get_by_text(f"Round {number} of 5", exact=True)).to_be_visible()
 
 
+def backup_round_trip(desktop, browser, url, output):
+    press(desktop, "Done")
+    press(desktop, "Progress backup")
+    press(desktop, "Prepare backup file")
+    with desktop.expect_download() as started:
+        press(desktop, "Save backup file")
+    download = started.value
+    assert download.suggested_filename == "cognivia-progress.json"
+    data = download.path().read_bytes()
+    decoded = json.loads(data)
+    assert decoded["sha256"] == hashlib.sha256(decoded["payload"].encode()).hexdigest()
+
+    restored, external, errors = start_page(
+        browser, url, viewport={"width": 900, "height": 800}, locale="en-US",
+    )
+    press(restored, "Progress backup")
+
+    def pick(content):
+        with restored.expect_file_chooser() as opened:
+            press(restored, "Open backup file")
+        opened.value.set_files({
+            "name": "cognivia-progress.json", "mimeType": "application/json", "buffer": content,
+        })
+
+    pick(data.replace(decoded["sha256"].encode(), b"0" * 64))
+    invalid = restored.locator("flt-semantics span").filter(
+        has_text=re.compile(r"^This file is damaged or uses an unsupported backup format\.$")
+    )
+    expect(invalid).to_be_visible()
+    expect(button(restored, "Merge with local progress")).to_have_count(0)
+    pick(data)
+    expect(restored.get_by_role("heading", name=re.compile(r"^Backup preview 1 completed session\b"))).to_be_visible()
+    capture(restored, button(restored, "Merge with local progress"), "web-backup-preview-en", output)
+    press(restored, "Replace local progress")
+    expect(button(restored, "Replace progress")).to_be_visible()
+    press(restored, "Cancel")
+    press(restored, "Merge with local progress")
+    summary = restored.locator("flt-semantics span").filter(has_text="Imported 1 · Updated 0")
+    expect(summary).to_be_visible()
+    press(restored, "Back")
+    press(restored, "Play Memory Grid")
+    press(restored, "View last result")
+    expect(restored.get_by_text("500 / 500", exact=True)).to_be_visible()
+    assert not external, external
+    assert not errors, errors
+    print("Chrome backup: real download, damaged-file rejection, replace cancellation, and merge onto a fresh profile.")
+
+
 def run(browser, url, output):
     desktop, external, errors = start_page(
         browser, url, viewport={"width": 1280, "height": 800}, locale="en-US"
@@ -151,6 +201,9 @@ def run(browser, url, output):
     assert not external, external
     assert not errors, errors
     print("Chrome desktop EN: five rounds, reload recovery, stale-tab protection, score 500 / 500, zero external requests or runtime errors.")
+    backup_round_trip(desktop, browser, url, output)
+    assert not external, external
+    assert not errors, errors
 
     narrow, external, errors = start_page(
         browser, url, viewport={"width": 393, "height": 796}, locale="vi-VN",

@@ -158,6 +158,45 @@
   "storageWriteFailed": "Couldn’t update saved progress. Try again.",
   "storageChanged": "Your saved session changed. Reload it to continue.",
   "reloadSession": "Reload saved session",
+  "backupTitle": "Progress backup",
+  "backupPrivacy": "Backup files contain your unencrypted play history and saved rounds. Keep them somewhere private.",
+  "backupPrepare": "Prepare backup file",
+  "backupSave": "Save backup file",
+  "backupOpen": "Open backup file",
+  "backupWorking": "Working with your backup",
+  "backupPreview": "Backup preview",
+  "backupCompleted": "{count, plural, =0{No completed sessions} =1{1 completed session} other{{count} completed sessions}}",
+  "@backupCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupIncludesActive": "Includes an unfinished session",
+  "backupMergeHelp": "Merging keeps any different unfinished session already on this device.",
+  "backupMerge": "Merge with local progress",
+  "backupReplace": "Replace local progress",
+  "backupReplaceTitle": "Replace your local progress?",
+  "backupReplaceBody": "This replaces all saved rounds and results on this device with the contents of this backup file.",
+  "backupReplaceConfirm": "Replace progress",
+  "backupRestored": "Imported {added} · Updated {updated}",
+  "@backupRestored": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "updated": {
+        "type": "int"
+      }
+    }
+  },
+  "backupLocalKept": "The unfinished session on this device was kept.",
+  "backupExported": "Backup export complete.",
+  "backupInvalid": "This file is damaged or uses an unsupported backup format.",
+  "backupTooLarge": "The backup exceeds the supported size.",
+  "backupConflict": "The same session has different saved answers. Review the backup before replacing your local progress.",
+  "backupUnavailable": "Couldn’t access the backup or saved progress. Try again.",
   "@restoredRound": {
     "placeholders": {
       "current": {

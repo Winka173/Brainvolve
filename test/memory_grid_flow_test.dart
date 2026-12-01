@@ -1,4 +1,5 @@
 import 'package:cognivia/app/cognivia_app.dart';
+import 'package:cognivia/core/storage/backup_files_native.dart';
 import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/games/memory/memory_board_view.dart';
 import 'package:drift/native.dart';
@@ -16,7 +17,13 @@ Future<void> press(WidgetTester tester, String label) async {
 
 Future<void> openGame(WidgetTester tester, MemorySqlStore store) async {
   tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-  await tester.pumpWidget(CogniviaApp(sessionStore: store));
+  await tester.pumpWidget(
+    CogniviaApp(
+      sessionStore: store,
+      backupStore: store,
+      backupFiles: platformBackupFiles(),
+    ),
+  );
   await tester.pumpAndSettle();
   await press(tester, 'Play Memory Grid');
 }
@@ -241,7 +248,13 @@ void main() {
       addTearDown(() => tester.binding.setSurfaceSize(null));
       tester.platformDispatcher.textScaleFactorTestValue = 2;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-      await tester.pumpWidget(CogniviaApp(sessionStore: store));
+      await tester.pumpWidget(
+        CogniviaApp(
+          sessionStore: store,
+          backupStore: store,
+          backupFiles: platformBackupFiles(),
+        ),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Language'));
       await tester.pumpAndSettle();

@@ -1,0 +1,238 @@
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+
+import '../../core/storage/backup_files.dart';
+import '../../core/storage/progress_backup.dart';
+import '../../l10n/generated/app_localizations.dart';
+
+enum _Message { exported, invalid, tooLarge, conflict, unavailable }
+
+class ProgressBackupScreen extends StatefulWidget {
+  const ProgressBackupScreen({
+    super.key,
+    required this.store,
+    required this.files,
+  });
+
+  final ProgressBackupStore store;
+  final BackupFiles files;
+
+  @override
+  State<ProgressBackupScreen> createState() => _ProgressBackupScreenState();
+}
+
+class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
+  bool _busy = false;
+  Uint8List? _prepared;
+  ProgressBackup? _preview;
+  RestoreReport? _report;
+  _Message? _message;
+
+  Future<void> _perform(Future<void> Function() action) async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _message = null;
+      _report = null;
+    });
+    try {
+      await action();
+    } on BackupTooLarge {
+      _show(_Message.tooLarge);
+    } on BackupConflict {
+      _show(_Message.conflict);
+    } on FormatException {
+      _show(_Message.invalid);
+    } on Exception {
+      _show(_Message.unavailable);
+    } on StateError {
+      _show(_Message.unavailable);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  void _show(_Message message) {
+    if (mounted) setState(() => _message = message);
+  }
+
+  Future<void> _prepare() => _perform(() async {
+    final encoded = (await widget.store.exportProgress()).encode();
+    if (mounted) setState(() => _prepared = encoded);
+  });
+
+  Future<void> _save() => _perform(() async {
+    if (await widget.files.save(_prepared!)) {
+      if (mounted) setState(() => _prepared = null);
+      _show(_Message.exported);
+    }
+  });
+
+  Future<void> _pick() => _perform(() async {
+    final previous = _preview;
+    setState(() => _preview = null);
+    final bytes = await widget.files.pick();
+    if (!mounted) return;
+    final backup = bytes == null ? previous : ProgressBackup.decode(bytes);
+    setState(() => _preview = backup);
+  });
+
+  Future<void> _restore(RestoreMode mode) async {
+    if (mode == RestoreMode.replace) {
+      final copy = AppLocalizations.of(context);
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: Text(copy.backupReplaceTitle),
+          content: Text(copy.backupReplaceBody),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: Text(
+                MaterialLocalizations.of(dialogContext).cancelButtonLabel,
+              ),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dialogContext, true),
+              child: Text(copy.backupReplaceConfirm),
+            ),
+          ],
+        ),
+      );
+      if (!mounted || confirmed != true) return;
+    }
+    await _perform(() async {
+      final report = await widget.store.restoreProgress(_preview!, mode);
+      if (mounted) {
+        setState(() {
+          _preview = null;
+          _prepared = null;
+          _report = report;
+        });
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final backup = _preview;
+    final report = _report;
+    final message = _message;
+    return PopScope(
+      canPop: !_busy,
+      child: Scaffold(
+        appBar: AppBar(title: Text(copy.backupTitle)),
+        body: SafeArea(
+          top: false,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 620),
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(24, 20, 24, 28),
+                children: [
+                  Text(copy.backupPrivacy, style: theme.textTheme.bodyLarge),
+                  const SizedBox(height: 20),
+                  if (_prepared == null)
+                    OutlinedButton.icon(
+                      onPressed: _busy ? null : _prepare,
+                      icon: const Icon(Icons.download_rounded),
+                      label: Text(copy.backupPrepare),
+                    )
+                  else
+                    FilledButton.icon(
+                      onPressed: _busy ? null : _save,
+                      icon: const Icon(Icons.save_alt_rounded),
+                      label: Text(copy.backupSave),
+                    ),
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    onPressed: _busy ? null : _pick,
+                    icon: const Icon(Icons.folder_open_rounded),
+                    label: Text(copy.backupOpen),
+                  ),
+                  if (_busy) ...[
+                    const SizedBox(height: 16),
+                    LinearProgressIndicator(semanticsLabel: copy.backupWorking),
+                  ],
+                  if (backup != null) ...[
+                    const SizedBox(height: 24),
+                    Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: colors.secondaryContainer,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Semantics(
+                            header: true,
+                            child: Text(
+                              copy.backupPreview,
+                              style: theme.textTheme.titleLarge,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(copy.backupCompleted(backup.completedCount)),
+                          if (backup.active != null)
+                            Text(copy.backupIncludesActive),
+                          const SizedBox(height: 12),
+                          Text(copy.backupMergeHelp),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    FilledButton(
+                      onPressed: _busy
+                          ? null
+                          : () => _restore(RestoreMode.merge),
+                      child: Text(copy.backupMerge),
+                    ),
+                    const SizedBox(height: 10),
+                    OutlinedButton(
+                      onPressed: _busy
+                          ? null
+                          : () => _restore(RestoreMode.replace),
+                      child: Text(copy.backupReplace),
+                    ),
+                  ],
+                  if (message != null || report != null) ...[
+                    const SizedBox(height: 18),
+                    Semantics(
+                      liveRegion: true,
+                      child: Text(
+                        report != null
+                            ? copy.backupRestored(report.added, report.updated)
+                            : _messageText(copy, message!),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: report != null || message == _Message.exported
+                              ? colors.primary
+                              : colors.error,
+                        ),
+                      ),
+                    ),
+                    if (report?.keptLocalActive ?? false)
+                      Text(copy.backupLocalKept),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  String _messageText(AppLocalizations copy, _Message message) =>
+      switch (message) {
+        _Message.exported => copy.backupExported,
+        _Message.invalid => copy.backupInvalid,
+        _Message.tooLarge => copy.backupTooLarge,
+        _Message.conflict => copy.backupConflict,
+        _Message.unavailable => copy.backupUnavailable,
+      };
+}

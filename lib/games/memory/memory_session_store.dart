@@ -26,6 +26,7 @@ final class MemorySession {
     required this.selfPaced,
     required Iterable<Set<int>> rounds,
   }) : rounds = List.unmodifiable(rounds.map(Set<int>.unmodifiable)) {
+    if (!_validId.hasMatch(id)) throw ArgumentError.value(id, 'id');
     RangeError.checkValueInInterval(seed, 1, MemoryBoard.maxSeed, 'seed');
     RangeError.checkValueInInterval(
       this.rounds.length,
@@ -36,6 +37,50 @@ final class MemorySession {
       for (final cell in answer) {
         RangeError.checkValueInInterval(cell, 0, tier.side * tier.side - 1);
       }
+    }
+  }
+
+  static const gameId = 'MEM01';
+  static final _validId = RegExp(r'^[0-9a-f]{32}$');
+
+  factory MemorySession.decode({
+    required String id,
+    required int seed,
+    required String tier,
+    required bool selfPaced,
+    required Object? generatorVersion,
+    required Object? scoreVersion,
+    required Object? rounds,
+  }) {
+    if (generatorVersion != MemoryBoard.generatorVersion ||
+        scoreVersion != MemoryRoundResult.scoreVersion ||
+        rounds is! List ||
+        rounds.length > MemoryRun.roundCount) {
+      throw const FormatException('Unsupported Memory Grid checkpoint.');
+    }
+    final selections = <Set<int>>[];
+    for (final answer in rounds) {
+      if (answer is! List ||
+          answer.length > 25 ||
+          answer.any((cell) => cell is! int)) {
+        throw const FormatException('Invalid saved selection.');
+      }
+      final cells = answer.cast<int>().toSet();
+      if (cells.length != answer.length) {
+        throw const FormatException('Duplicate cell in saved selection.');
+      }
+      selections.add(cells);
+    }
+    try {
+      return MemorySession(
+        id: id,
+        seed: seed,
+        tier: MemoryTier.values.byName(tier),
+        selfPaced: selfPaced,
+        rounds: selections,
+      );
+    } on ArgumentError {
+      throw const FormatException('Invalid saved Memory Grid session.');
     }
   }
 

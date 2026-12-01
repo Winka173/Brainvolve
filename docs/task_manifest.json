@@ -34,7 +34,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 19,
+    "automatedTestsPassed": 28,
     "generatedBoardsChecked": 3000,
     "pureDomainCoverage": {
       "file": "lib/games/memory/memory_grid_rules.dart",
@@ -42,9 +42,9 @@
       "linesFound": 46
     },
     "platforms": {
-      "android": "release_build_offline_play_and_checkpoint_recovery",
+      "android": "release_build_offline_play_checkpoint_recovery_and_document_backup",
       "ios": "runner_generated_build_unverified",
-      "web": "release_build_chrome_reload_recovery_and_stale_tab_protection",
+      "web": "release_build_chrome_backup_restore_stale_tab_protection_and_disconnected_relaunch",
       "windows": "release_build_and_native_window_creation"
     },
     "renderedEvidence": "audit-evidence/"
@@ -79,7 +79,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Memory Grid checkpoints and completed results survive Android process termination and Chrome reload. Stale writes and an aborted final commit were tested. Export/import, migration fixtures, broader progress storage and Web offline relaunch remain.",
+      "evidence": "Memory Grid recovery, checksummed file backup and restore, v1 to v2 migration, SQLite quota rollback, and disconnected Chrome relaunch passed. Broader storage coverage and physical-device recovery remain.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -135,7 +135,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Nineteen focused tests pass. Full catalog coverage, hardware profiling and wider device matrix remain.",
+      "evidence": "Twenty-eight focused tests pass. Full catalog coverage, hardware profiling and wider device matrix remain.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -156,9 +156,9 @@
     }
   ],
   "nextTask": {
-    "id": "AUD-004",
-    "title": "Implement local backup and restore for saved progress",
-    "details": "Build the versioned, checksummed backup format and validate it before import. Test transaction rollback, idempotent merge, and schema compatibility. Continue reference-game work in parallel where independent.",
+    "id": "AUD-002",
+    "title": "Implement the LOG01 Logic Grid reference game",
+    "details": "Build a deterministic assignment generator and independent uniqueness solver, then verify the localized playable clue board and scoring.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

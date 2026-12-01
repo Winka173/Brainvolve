@@ -13,3 +13,5 @@ flutter run -d chrome
 ```
 
 See the [production audit](docs/PRODUCTION_AUDIT.md), [game registry](docs/GAME_REGISTRY.md), and [handoff](docs/NEXT_ACTIONS.md) for verified scope, platform build commands, and release blockers.
+
+Use `python tools/build_web.py` to create the offline Web release in `build/web`. Its first visit caches the bundled application assets. From Home, **Progress backup** exports or restores saved Memory Grid sessions. [Storage and offline Web](docs/STORAGE_AND_MIGRATIONS.md)

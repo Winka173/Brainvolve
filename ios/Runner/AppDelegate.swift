@@ -1,8 +1,10 @@
 import Flutter
 import UIKit
+import UniformTypeIdentifiers
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
+  private let backupPicker = BackupDocumentPicker()
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
@@ -12,6 +14,9 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    let backupChannel = FlutterMethodChannel(
+      name: "cognivia/backup", binaryMessenger: engineBridge.applicationRegistrar.messenger())
+    backupChannel.setMethodCallHandler(backupPicker.handle)
     let channel = FlutterMethodChannel(
       name: "cognivia/storage",
       binaryMessenger: engineBridge.applicationRegistrar.messenger())
@@ -34,5 +39,122 @@ import UIKit
         result(FlutterError(code: "storage_unavailable", message: nil, details: nil))
       }
     }
+  }
+}
+
+private final class BackupDocumentPicker: NSObject, UIDocumentPickerDelegate {
+  private static let maxBytes = 4 * 1024 * 1024
+  private var reply: FlutterResult?
+  private var exportDirectory: URL?
+  private var readLimit = 0
+
+  func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+    guard call.method == "pick" || call.method == "save" else {
+      result(FlutterMethodNotImplemented)
+      return
+    }
+    guard reply == nil, let presenter = UIApplication.shared.connectedScenes
+      .compactMap({ $0 as? UIWindowScene })
+      .flatMap(\.windows)
+      .first(where: \.isKeyWindow)?.rootViewController else {
+      result(FlutterError(code: "file_unavailable", message: nil, details: nil))
+      return
+    }
+
+    let args = call.arguments as? [String: Any]
+    let picker: UIDocumentPickerViewController
+    if call.method == "save" {
+      guard let bytes = (args?["bytes"] as? FlutterStandardTypedData)?.data,
+        bytes.count <= Self.maxBytes else {
+        result(FlutterError(code: "too_large", message: nil, details: nil))
+        return
+      }
+      let directory = FileManager.default.temporaryDirectory.appendingPathComponent(
+        UUID().uuidString, isDirectory: true)
+      let file = directory.appendingPathComponent("cognivia-progress.json")
+      do {
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try bytes.write(to: file, options: .atomic)
+        exportDirectory = directory
+      } catch {
+        try? FileManager.default.removeItem(at: directory)
+        result(FlutterError(code: "file_unavailable", message: nil, details: nil))
+        return
+      }
+      if #available(iOS 14.0, *) {
+        picker = UIDocumentPickerViewController(forExporting: [file], asCopy: true)
+      } else {
+        picker = UIDocumentPickerViewController(url: file, in: .exportToService)
+      }
+    } else {
+      guard let limit = args?["limit"] as? Int, (1...Self.maxBytes).contains(limit) else {
+        result(FlutterError(code: "file_unavailable", message: nil, details: nil))
+        return
+      }
+      readLimit = limit
+      if #available(iOS 14.0, *) {
+        picker = UIDocumentPickerViewController(forOpeningContentTypes: [.json], asCopy: false)
+      } else {
+        picker = UIDocumentPickerViewController(documentTypes: ["public.json"], in: .open)
+      }
+    }
+    reply = result
+    picker.delegate = self
+    presenter.present(picker, animated: true)
+  }
+
+  func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+    finish(exportDirectory == nil ? nil : false)
+  }
+
+  func documentPicker(
+    _ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]
+  ) {
+    if exportDirectory != nil {
+      finish(true)
+      return
+    }
+    guard let file = urls.first else {
+      finish(nil)
+      return
+    }
+    let limit = readLimit
+    DispatchQueue.global(qos: .userInitiated).async {
+      let access = file.startAccessingSecurityScopedResource()
+      defer { if access { file.stopAccessingSecurityScopedResource() } }
+      var coordinationError: NSError?
+      var outcome: Any = FlutterError(code: "file_unavailable", message: nil, details: nil)
+      NSFileCoordinator().coordinate(readingItemAt: file, options: [], error: &coordinationError) { url in
+        do {
+          let handle = try FileHandle(forReadingFrom: url)
+          defer { try? handle.close() }
+          var data = Data()
+          while let chunk = try handle.read(upToCount: min(limit - data.count + 1, 8192)),
+            !chunk.isEmpty {
+            data.append(chunk)
+            if data.count > limit {
+              outcome = FlutterError(code: "too_large", message: nil, details: nil)
+              return
+            }
+          }
+          outcome = FlutterStandardTypedData(bytes: data)
+        } catch {
+          outcome = FlutterError(code: "file_unavailable", message: nil, details: nil)
+        }
+      }
+      let answer = coordinationError == nil ? outcome :
+        FlutterError(code: "file_unavailable", message: nil, details: nil)
+      DispatchQueue.main.async { self.finish(answer) }
+    }
+  }
+
+  private func finish(_ value: Any?) {
+    if let directory = exportDirectory {
+      try? FileManager.default.removeItem(at: directory)
+      exportDirectory = nil
+    }
+    let result = reply
+    reply = nil
+    result?(value)
   }
 }
