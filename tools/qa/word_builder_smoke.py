@@ -12,7 +12,7 @@ from xml.etree import ElementTree
 
 from playwright.sync_api import expect, sync_playwright
 
-from web_smoke import QuietHandler, button, capture, press, start_page
+from web_smoke import QuietHandler, button, capture, enable_semantics, press, start_page
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -76,6 +76,14 @@ def chrome(build, evidence):
                         expect(page.get_by_text(f"{offset + 1} of 3 words found", exact=True)).to_be_visible()
                         if index == 0 and offset == 0:
                             capture(page, button(page, "Finish this tray"), "web-word-builder-active-en", evidence)
+                            page.reload(wait_until="networkidle")
+                            enable_semantics(page)
+                            press(page, "Play Word Builder")
+                            expect(page.get_by_text("Tray 1 restored with one saved word.", exact=True)).to_be_visible()
+                            capture(page, button(page, "Resume"), "web-word-builder-recovery-en", evidence)
+                            press(page, "Resume")
+                            expect(page.get_by_text("1 of 3 words found", exact=True)).to_be_visible()
+                            assert available(page, TILE) == labels
                             build_word(page, labels, TILE, steps, "Check word")
                             expect(page.locator("flt-semantics span").filter(has_text="You already found that word.")).to_be_visible()
                             press(page, "Clear word")
@@ -83,8 +91,13 @@ def chrome(build, evidence):
                 expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
                 expect(page.get_by_text("12 of 12 words found", exact=True)).to_be_visible()
                 capture(page, button(page, "Play another session"), "web-word-builder-result-en", evidence)
+                page.reload(wait_until="networkidle")
+                enable_semantics(page)
+                press(page, "Play Word Builder")
+                press(page, "View last result")
+                expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
                 assert not external and not errors, (external, errors)
-                print("Chrome EN: independently built 12 accepted words, rejected a duplicate, and scored 100/100.")
+                print("Chrome EN: recovered an accepted word in the same tray after reload, rejected a duplicate and reopened a persisted 100/100 result.")
 
                 narrow, external, errors = start_page(browser, url, viewport={"width": 393, "height": 824}, locale="vi-VN", color_scheme="dark")
                 press(narrow, "Chơi Ghép từ")
@@ -128,9 +141,15 @@ def android(serial, evidence):
                 adb("shell", "input", "swipe", "510", "1780", "510", "1050", "300")
         raise AssertionError(f"Control unavailable: {label}")
 
-    adb("shell", "am", "force-stop", package)
-    adb("shell", "am", "start", "-W", "-n", f"{package}/.MainActivity")
-    tap("Play Word Builder", scroll=True)
+    def open_game():
+        adb("shell", "am", "force-stop", package)
+        adb("shell", "am", "start", "-W", "-n", f"{package}/.MainActivity")
+        tap("Play Word Builder", scroll=True)
+
+    open_game()
+    if any(caption(row) == "Discard saved session" for row in nodes()):
+        tap("Discard saved session")
+        tap("Discard saved session")
     tap("Start session")
     for index in range(4):
         rendered = nodes()
@@ -138,14 +157,26 @@ def android(serial, evidence):
         tiles = {int(match[1]): row for row in rendered if (match := TILE.fullmatch(caption(row)))}
         assert len(tiles) == 5, [caption(row) for row in rendered]
         candidates = solution([caption(row) for row in tiles.values()], TILE, "english", 3)
-        for _, steps in candidates[:3]:
+        for offset, (_, steps) in enumerate(candidates[:3]):
             for position in steps:
                 click(tiles[position])
             tap("Check word")
+            if index == 0 and offset == 0:
+                assert any("1 of 3 words found" in caption(row) for row in nodes())
+                open_game()
+                assert any("Tray 1 restored with one saved word." in caption(row) for row in nodes())
+                (evidence / "android-word-builder-recovery.png").write_bytes(adb("exec-out", "screencap", "-p"))
+                tap("Resume")
+                restored = nodes()
+                assert any("1 of 3 words found" in caption(row) for row in restored)
+                tiles = {int(match[1]): row for row in restored if (match := TILE.fullmatch(caption(row)))}
         tap("See results" if index == 3 else "Next round", scroll=True)
     assert any("100 / 100" in caption(row) for row in nodes())
     (evidence / "android-word-builder-result.png").write_bytes(adb("exec-out", "screencap", "-p"))
-    print("Android emulator: independently built twelve words from all four native trays at 100/100.")
+    open_game()
+    tap("View last result")
+    assert any("100 / 100" in caption(row) for row in nodes())
+    print("Android emulator: kept the accepted word after force-stop and reopened the persisted 100/100 result.")
 
 
 def main():

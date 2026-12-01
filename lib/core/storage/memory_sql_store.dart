@@ -6,6 +6,8 @@ import 'package:drift/drift.dart';
 import '../../games/attention/color_conflict_rules.dart';
 import '../../games/attention/color_conflict_session.dart';
 import '../../games/framework/reference_session.dart';
+import '../../games/language/word_builder_rules.dart';
+import '../../games/language/word_builder_session.dart';
 import '../../games/logic/logic_grid_rules.dart';
 import '../../games/logic/logic_session.dart';
 import '../../games/math/quick_addition_rules.dart';
@@ -78,6 +80,7 @@ final class MemorySqlStore
       additionSessions: await _additionSessions.export(db),
       rotationSessions: await _rotationSessions.export(db),
       reactionSessions: await _reactionSessions.export(db),
+      wordSessions: await _wordSessions.export(db),
     );
   });
 
@@ -117,7 +120,13 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<ReactionSession>,
     );
-    final reports = [memory, logic, color, addition, rotation, reaction];
+    final words = await _wordSessions.restore(
+      db,
+      backup.wordSessions,
+      mode,
+      _shouldAdvanceOrdered<WordSession>,
+    );
+    final reports = [memory, logic, color, addition, rotation, reaction, words];
     return (
       added: reports.fold(0, (sum, report) => sum + report.added),
       updated: reports.fold(0, (sum, report) => sum + report.updated),

@@ -2,13 +2,21 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import 'word_builder_rules.dart';
+import 'word_builder_session.dart';
 
 enum _Stage { setup, tray, review, paused, result }
 
+enum _SaveStatus { unavailable, failed, changed }
+
 class WordBuilderScreen extends StatefulWidget {
-  const WordBuilderScreen({super.key, required this.initialSeed});
+  const WordBuilderScreen({
+    super.key,
+    required this.initialSeed,
+    required this.store,
+  });
 
   final int initialSeed;
+  final WordSessionStore store;
 
   @override
   State<WordBuilderScreen> createState() => _WordBuilderScreenState();
@@ -26,14 +34,24 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
   WordGuess? _message;
   final _selected = <int>[];
   bool _confirming = false;
+  bool _busy = false;
+  bool _temporary = false;
+  bool _restored = false;
+  WordSession? _session;
+  WordSession? _lastResult;
+  _SaveStatus? _saveStatus;
+  ({String? word})? _pending;
 
-  bool get _practice => _run == null;
+  bool get _locked => _busy || _saveStatus == _SaveStatus.changed;
+  bool get _practice => _run == null && _session == null;
+  int get _answered => _session?.rounds.length ?? _run?.answered ?? 0;
   bool get _inProgress => _stage != _Stage.setup && _stage != _Stage.result;
 
   @override
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(onInactive: _pause, onHide: _pause);
+    _load();
   }
 
   @override
@@ -50,14 +68,106 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
     super.dispose();
   }
 
-  void _start({bool practice = false, bool freshSeed = false}) {
-    if (freshSeed) _seed = (_seed - 1 + 104729) % WordBoard.maxSeed + 1;
+  Future<void> _load() => _storageAction(() async {
+    final active = await widget.store.activeWords();
+    final latest = await widget.store.latestWordsResult();
+    if (!mounted) return;
     setState(() {
-      _run = practice
-          ? null
-          : WordRun(seed: _seed, tier: _tier, language: _language!);
-      _round = _run?.round ?? WordRound(WordBoard.practice(_language!));
-      _beginTray();
+      _session = null;
+      _pending = null;
+      _lastResult = latest;
+      _temporary = false;
+      if (active == null) {
+        _stage = _Stage.setup;
+      } else {
+        _openSession(active, paused: true);
+      }
+    });
+  }, opening: true);
+
+  Future<void> _storageAction(
+    Future<void> Function() action, {
+    bool opening = false,
+  }) async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _saveStatus = null;
+    });
+    try {
+      await action();
+    } on WordSessionConflict {
+      if (mounted) setState(() => _saveStatus = _SaveStatus.changed);
+    } on Exception {
+      if (!mounted) return;
+      setState(() {
+        _saveStatus = opening ? _SaveStatus.unavailable : _SaveStatus.failed;
+        if (opening) {
+          _session = null;
+          _pending = null;
+          _stage = _Stage.setup;
+        }
+      });
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  void _openSession(WordSession session, {required bool paused}) {
+    _session = session;
+    _seed = session.seed;
+    _tier = session.tier;
+    _language = session.language;
+    _run = null;
+    if (session.completedMs != null) {
+      _lastResult = session;
+      _stage = _Stage.result;
+      return;
+    }
+    final round = WordRound(session.board);
+    for (final word in session.draft) {
+      round.add(word);
+    }
+    _round = round;
+    _beginTray();
+    if (round.complete) _stage = _Stage.review;
+    if (paused) {
+      _restored = true;
+      _pausedFrom = _stage;
+      _stage = _Stage.paused;
+    }
+  }
+
+  Future<void> _start({bool practice = false, bool freshSeed = false}) async {
+    final seed = freshSeed
+        ? (_seed - 1 + 104729) % WordBoard.maxSeed + 1
+        : _seed;
+    if (practice || _temporary) {
+      setState(() {
+        _session = null;
+        _seed = seed;
+        _run = practice
+            ? null
+            : WordRun(seed: seed, tier: _tier, language: _language!);
+        _round = _run?.round ?? WordRound(WordBoard.practice(_language!));
+        _beginTray();
+      });
+      return;
+    }
+    await _storageAction(() async {
+      final session = await widget.store.startWords(
+        seed: seed,
+        tier: _tier,
+        language: _language!,
+      );
+      if (!mounted) return;
+      final restored =
+          session.revision != 0 ||
+          session.seed != seed ||
+          session.tier != _tier ||
+          session.language != _language ||
+          WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed;
+      setState(() => _openSession(session, paused: restored));
     });
   }
 
@@ -65,10 +175,16 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
     _selected.clear();
     _message = null;
     _stage = _Stage.tray;
+    _restored = false;
   }
 
   void _pick(int tile) {
-    if (_stage != _Stage.tray || _selected.contains(tile)) return;
+    if (_stage != _Stage.tray ||
+        _selected.contains(tile) ||
+        _locked ||
+        _pending != null) {
+      return;
+    }
     setState(() {
       _selected.add(tile);
       _message = null;
@@ -86,32 +202,78 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
   });
 
   void _submit() {
-    if (_stage != _Stage.tray || _selected.isEmpty) return;
+    if (_stage != _Stage.tray ||
+        _selected.isEmpty ||
+        _locked ||
+        _pending != null) {
+      return;
+    }
     final round = _round!;
-    final result = round.submit(_selected);
+    final (word, guess) = round.inspect(_selected);
+    if (guess == WordGuess.accepted && _session != null) {
+      _pending = (word: word);
+      _save();
+    } else {
+      setState(() {
+        _message = guess;
+        if (guess == WordGuess.accepted) _append(word);
+      });
+    }
+  }
+
+  void _append(String word) {
+    _round!.add(word);
+    _message = WordGuess.accepted;
+    _selected.clear();
+    if (_round!.complete) {
+      if (_stage == _Stage.paused) {
+        _pausedFrom = _Stage.review;
+      } else {
+        _stage = _Stage.review;
+      }
+    }
+  }
+
+  Future<void> _save() => _storageAction(() async {
+    final word = _pending!.word;
+    final saved = await widget.store.saveWords(_session!, word: word);
+    if (!mounted) return;
     setState(() {
-      _message = result;
-      if (result == WordGuess.accepted) {
-        _selected.clear();
-        if (round.complete) _stage = _Stage.review;
+      _pending = null;
+      if (word == null) {
+        _openSession(
+          saved,
+          paused: _stage == _Stage.paused && saved.completedMs == null,
+        );
+      } else {
+        _session = saved;
+        _append(word);
+      }
+    });
+  });
+
+  void _next() {
+    if (_stage != _Stage.review || _locked || _pending != null) return;
+    if (_session != null) {
+      _pending = (word: null);
+      _save();
+      return;
+    }
+    setState(() {
+      final run = _run;
+      if (run == null) {
+        _stage = _Stage.setup;
+      } else {
+        run.advance();
+        if (run.complete) {
+          _stage = _Stage.result;
+        } else {
+          _round = run.round;
+          _beginTray();
+        }
       }
     });
   }
-
-  void _next() => setState(() {
-    final run = _run;
-    if (run == null) {
-      _stage = _Stage.setup;
-    } else {
-      run.advance();
-      if (run.complete) {
-        _stage = _Stage.result;
-      } else {
-        _round = run.round;
-        _beginTray();
-      }
-    }
-  });
 
   void _pause() {
     if (_stage != _Stage.tray && _stage != _Stage.review) return;
@@ -119,10 +281,13 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
     setState(() => _stage = _Stage.paused);
   }
 
-  void _resume() => setState(() => _stage = _pausedFrom);
+  void _resume() => setState(() {
+    _stage = _pausedFrom;
+    _restored = false;
+  });
 
   Future<void> _leave(AppLocalizations copy) async {
-    if (!_inProgress || _confirming) return;
+    if (!_inProgress || _confirming || _busy || _session != null) return;
     _confirming = true;
     final alreadyPaused = _stage == _Stage.paused;
     _pause();
@@ -153,11 +318,43 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
     }
   }
 
+  Future<void> _discard(AppLocalizations copy) async {
+    final session = _session;
+    if (session == null || _locked) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(copy.discardTitle),
+        content: Text(copy.quitBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(copy.discardSession),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || confirmed != true) return;
+    await _storageAction(() async {
+      await widget.store.discardWords(session);
+      if (!mounted) return;
+      setState(() {
+        _session = null;
+        _pending = null;
+        _stage = _Stage.setup;
+      });
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return PopScope<void>(
-      canPop: !_inProgress,
+      canPop: !_busy && (!_inProgress || _session != null),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _leave(copy);
       },
@@ -183,13 +380,26 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
               constraints: const BoxConstraints(maxWidth: 660),
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(24, 14, 24, 28),
-                child: switch (_stage) {
-                  _Stage.setup => _setup(copy),
-                  _Stage.tray => _tray(copy),
-                  _Stage.review => _review(copy),
-                  _Stage.paused => _paused(copy),
-                  _Stage.result => _result(copy),
-                },
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (_saveStatus case final status?) _notice(copy, status),
+                    if (_busy && _stage == _Stage.setup)
+                      Center(
+                        child: CircularProgressIndicator(
+                          semanticsLabel: copy.loadingSession,
+                        ),
+                      )
+                    else
+                      switch (_stage) {
+                        _Stage.setup => _setup(copy),
+                        _Stage.tray => _tray(copy),
+                        _Stage.review => _review(copy),
+                        _Stage.paused => _paused(copy),
+                        _Stage.result => _result(copy),
+                      },
+                  ],
+                ),
               ),
             ),
           ),
@@ -197,6 +407,33 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
       ),
     );
   }
+
+  Widget _notice(AppLocalizations copy, _SaveStatus status) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          liveRegion: true,
+          child: Text(switch (status) {
+            _SaveStatus.unavailable => copy.storageUnavailable,
+            _SaveStatus.failed => copy.storageWriteFailed,
+            _SaveStatus.changed => copy.storageChanged,
+          }),
+        ),
+        if (status != _SaveStatus.failed)
+          TextButton(
+            onPressed: _busy ? null : _load,
+            child: Text(copy.reloadSession),
+          )
+        else if (_pending != null)
+          TextButton(
+            onPressed: _busy ? null : _save,
+            child: Text(copy.retrySaveAnswer),
+          ),
+      ],
+    ),
+  );
 
   String _languageLabel(AppLocalizations copy, WordLanguage language) =>
       language == WordLanguage.english ? copy.english : copy.vietnamese;
@@ -237,7 +474,9 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
               ChoiceChip(
                 label: Text(_languageLabel(copy, language)),
                 selected: language == _language,
-                onSelected: (_) => setState(() => _language = language),
+                onSelected: _locked
+                    ? null
+                    : (_) => setState(() => _language = language),
               ),
           ],
         ),
@@ -255,32 +494,56 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
                   WordTier.advanced => copy.advanced,
                 }),
                 selected: tier == _tier,
-                onSelected: (_) => setState(() => _tier = tier),
+                onSelected: _locked
+                    ? null
+                    : (_) => setState(() => _tier = tier),
               ),
           ],
         ),
         const SizedBox(height: 7),
         Text(copy.wordGoal(_tier.goal, _tier.minimum(_language!))),
         const SizedBox(height: 12),
-        FilledButton(onPressed: _start, child: Text(copy.start)),
+        if (_saveStatus == _SaveStatus.unavailable || _temporary)
+          FilledButton(
+            onPressed: _locked
+                ? null
+                : () {
+                    _temporary = true;
+                    _saveStatus = null;
+                    _start();
+                  },
+            child: Text(copy.logicTemporary),
+          )
+        else
+          FilledButton(
+            onPressed: _locked ? null : _start,
+            child: Text(copy.start),
+          ),
         const SizedBox(height: 8),
         OutlinedButton(
-          onPressed: () => _start(practice: true),
+          onPressed: _locked ? null : () => _start(practice: true),
           child: Text(copy.tutorial),
         ),
+        if (_lastResult case final result?)
+          TextButton(
+            onPressed: _locked
+                ? null
+                : () => setState(() => _openSession(result, paused: false)),
+            child: Text(copy.lastResult),
+          ),
       ],
     );
   }
 
-  String _roundLabel(AppLocalizations copy) => _practice
-      ? copy.practice
-      : copy.roundLabel(_run!.answered + 1, _run!.tier.rounds);
+  String _roundLabel(AppLocalizations copy) =>
+      _practice ? copy.practice : copy.roundLabel(_answered + 1, _tier.rounds);
 
   Widget _tray(AppLocalizations copy) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final round = _round!;
     final board = round.board;
+    final blocked = _locked || _pending != null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -317,7 +580,7 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
                           index + 1,
                           board.tiles[index].toUpperCase(),
                         ),
-                        onDeleted: () => _remove(index),
+                        onDeleted: blocked ? null : () => _remove(index),
                       ),
                   ],
                 ),
@@ -330,7 +593,7 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
             for (final (index, value) in board.tiles.indexed)
               OutlinedButton(
                 key: ValueKey('word-tile-$index'),
-                onPressed: _selected.contains(index)
+                onPressed: blocked || _selected.contains(index)
                     ? null
                     : () => _pick(index),
                 style: OutlinedButton.styleFrom(
@@ -357,18 +620,20 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
         ),
         const SizedBox(height: 12),
         FilledButton(
-          onPressed: _selected.isEmpty ? null : _submit,
+          onPressed: blocked || _selected.isEmpty ? null : _submit,
           child: Text(copy.wordSubmit),
         ),
         Wrap(
           alignment: WrapAlignment.spaceBetween,
           children: [
             TextButton(
-              onPressed: _selected.isEmpty ? null : _clear,
+              onPressed: blocked || _selected.isEmpty ? null : _clear,
               child: Text(copy.wordClear),
             ),
             TextButton(
-              onPressed: () => setState(() => _stage = _Stage.review),
+              onPressed: blocked
+                  ? null
+                  : () => setState(() => _stage = _Stage.review),
               child: Text(copy.wordReview),
             ),
           ],
@@ -438,11 +703,11 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
         ],
         const SizedBox(height: 18),
         FilledButton(
-          onPressed: _next,
+          onPressed: _locked || _pending != null ? null : _next,
           child: Text(
             _practice
                 ? copy.practiceDone
-                : _run!.answered + 1 == _run!.tier.rounds
+                : _answered + 1 == _tier.rounds
                 ? copy.viewResults
                 : copy.next,
           ),
@@ -464,16 +729,31 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
         style: Theme.of(context).textTheme.headlineMedium,
       ),
       const SizedBox(height: 6),
-      Text(copy.pauseHelp, textAlign: TextAlign.center),
+      Text(
+        _restored
+            ? copy.wordRestored(_answered + 1, _round!.words.length)
+            : copy.pauseHelp,
+        textAlign: TextAlign.center,
+      ),
       const SizedBox(height: 20),
-      FilledButton(onPressed: _resume, child: Text(copy.resume)),
+      FilledButton(
+        onPressed: _locked ? null : _resume,
+        child: Text(copy.resume),
+      ),
+      if (_session != null && _session!.completedMs == null)
+        TextButton(
+          onPressed: _locked ? null : () => _discard(copy),
+          child: Text(copy.discardSession),
+        ),
     ],
   );
 
   Widget _result(AppLocalizations copy) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final run = _run!;
+    final session = _session;
+    final points = session?.points ?? _run!.points;
+    final found = session?.found ?? _run!.found;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -493,26 +773,33 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
             children: [
               Text(copy.sessionScore, style: theme.textTheme.titleMedium),
               Text(
-                copy.scoreCount(run.points, 100),
+                copy.scoreCount(points, 100),
                 style: theme.textTheme.displaySmall?.copyWith(
                   color: colors.onSecondaryContainer,
                 ),
               ),
               const SizedBox(height: 8),
-              Text(copy.wordFound(run.found, run.tier.goal * run.tier.rounds)),
+              Text(copy.wordFound(found, _tier.goal * _tier.rounds)),
             ],
           ),
         ),
         const SizedBox(height: 14),
-        Text(copy.sessionOnlyResult),
-        const SizedBox(height: 16),
+        if (_temporary) ...[
+          Text(copy.sessionOnlyResult),
+          const SizedBox(height: 16),
+        ],
         FilledButton(
-          onPressed: () => _start(freshSeed: true),
+          onPressed: _locked ? null : () => _start(freshSeed: true),
           child: Text(copy.playAnotherSession),
         ),
         const SizedBox(height: 8),
         OutlinedButton(
-          onPressed: () => setState(() => _stage = _Stage.setup),
+          onPressed: _locked
+              ? null
+              : () => setState(() {
+                  _session = null;
+                  _stage = _Stage.setup;
+                }),
           child: Text(copy.changeDifficulty),
         ),
       ],

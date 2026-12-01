@@ -87,6 +87,7 @@
   "wordUnknown": "Từ này nằm ngoài danh sách hiện tại của trò chơi.",
   "wordFound": "Đã tìm {count}/{goal} từ",
   "wordOtherWords": "Các từ khác từ bộ chữ này",
+  "wordRestored": "Đã khôi phục bộ chữ {round} với {count} từ đã lưu.",
   "reactionPlay": "Chơi Chạm phản xạ",
   "reactionIntro": "Hãy chờ biểu tượng phát xuất hiện rồi chạm ngay. Chạm trước tín hiệu sẽ tính là chạm sớm.",
   "reactionTierInfo": "{rounds} lượt thử, mỗi tín hiệu có {seconds} giây để phản hồi.",

@@ -11,6 +11,7 @@ import '../games/attention/color_conflict_screen.dart';
 import '../games/attention/color_conflict_session.dart';
 import '../games/language/word_builder_rules.dart';
 import '../games/language/word_builder_screen.dart';
+import '../games/language/word_builder_session.dart';
 import '../games/logic/logic_grid_rules.dart';
 import '../games/logic/logic_grid_screen.dart';
 import '../games/logic/logic_session.dart';
@@ -36,6 +37,7 @@ class CogniviaApp extends StatefulWidget {
     required this.additionStore,
     required this.rotationStore,
     required this.reactionStore,
+    required this.wordStore,
     required this.backupStore,
     required this.backupFiles,
   });
@@ -46,6 +48,7 @@ class CogniviaApp extends StatefulWidget {
   final AdditionSessionStore additionStore;
   final RotationSessionStore rotationStore;
   final ReactionSessionStore reactionStore;
+  final WordSessionStore wordStore;
   final ProgressBackupStore backupStore;
   final BackupFiles backupFiles;
 
@@ -73,6 +76,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
         additionStore: widget.additionStore,
         rotationStore: widget.rotationStore,
         reactionStore: widget.reactionStore,
+        wordStore: widget.wordStore,
         openBackup: (context) => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => ProgressBackupScreen(
@@ -96,6 +100,7 @@ class _Home extends StatelessWidget {
     required this.additionStore,
     required this.rotationStore,
     required this.reactionStore,
+    required this.wordStore,
     required this.openBackup,
   });
 
@@ -106,6 +111,7 @@ class _Home extends StatelessWidget {
   final AdditionSessionStore additionStore;
   final RotationSessionStore rotationStore;
   final ReactionSessionStore reactionStore;
+  final WordSessionStore wordStore;
   final ValueChanged<BuildContext> openBackup;
 
   @override
@@ -193,6 +199,7 @@ class _Home extends StatelessWidget {
         MaterialPageRoute<void>(
           builder: (_) => WordBuilderScreen(
             initialSeed: Random().nextInt(WordBoard.maxSeed) + 1,
+            store: wordStore,
           ),
         ),
       ),

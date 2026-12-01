@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../core/storage/backup_files.dart';
 import '../../core/storage/progress_backup.dart';
 import '../../games/attention/color_conflict_rules.dart';
+import '../../games/language/word_builder_rules.dart';
 import '../../games/logic/logic_grid_rules.dart';
 import '../../games/math/quick_addition_rules.dart';
 import '../../games/memory/memory_session_store.dart';
@@ -210,6 +211,7 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
                                       RotationPuzzle.gameId =>
                                         copy.rotationTitle,
                                       ReactionPlan.gameId => copy.reactionTitle,
+                                      WordBoard.gameId => copy.wordTitle,
                                       _ => id,
                                     },
                                   )

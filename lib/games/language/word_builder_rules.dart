@@ -74,8 +74,9 @@ final class WordBoard {
     required WordLanguage language,
     required List<String> words,
   }) {
-    if (words.length > tier.goal || words.toSet().length != words.length)
+    if (words.length > tier.goal || words.toSet().length != words.length) {
       return false;
+    }
     if (words.isEmpty) return true;
     final catalogue = _catalogues[language]!;
     final available = _Catalogue._frequencies(_tiles(seed, tier, catalogue));
@@ -196,6 +197,12 @@ final class WordRound {
   bool get complete => _words.length == board.tier.goal;
 
   WordGuess submit(List<int> indices) {
+    final (word, guess) = inspect(indices);
+    if (guess == WordGuess.accepted) _words.add(word);
+    return guess;
+  }
+
+  (String, WordGuess) inspect(List<int> indices) {
     final distinct = indices.toSet();
     if (distinct.length != indices.length) {
       throw ArgumentError('A tile can be used once per word.');
@@ -203,15 +210,21 @@ final class WordRound {
     for (final index in distinct) {
       RangeError.checkValidIndex(index, board.tiles, 'index');
     }
-    if (indices.length < board.minimum) return WordGuess.tooShort;
-    return add(indices.map((index) => board.tiles[index]).join());
+    final word = indices.map((index) => board.tiles[index]).join();
+    if (indices.length < board.minimum) return (word, WordGuess.tooShort);
+    return (word, _grade(word));
   }
 
   WordGuess add(String word) {
+    final guess = _grade(word);
+    if (guess == WordGuess.accepted) _words.add(word);
+    return guess;
+  }
+
+  WordGuess _grade(String word) {
     if (!board.solutions.contains(word)) return WordGuess.unknown;
     if (_words.contains(word)) return WordGuess.repeated;
     if (complete) throw StateError('This word round is complete.');
-    _words.add(word);
     return WordGuess.accepted;
   }
 }

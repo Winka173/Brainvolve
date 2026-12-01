@@ -244,6 +244,12 @@ final _reactionSessions = _ReferenceSessions(
   const ReactionSessionConflict(),
 );
 
+final _wordSessions = _ReferenceSessions(
+  WordBoard.gameId,
+  WordSession.decode,
+  const WordSessionConflict(),
+);
+
 bool _shouldAdvanceLogic(LogicSession current, LogicSession incoming) {
   if (current.seed != incoming.seed || current.tier != incoming.tier) {
     throw const BackupConflict();

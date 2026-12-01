@@ -280,6 +280,7 @@ Word Builder raised the count to **7 playable, 7 free, 0 production-accepted**. 
 - **Expected** Preserve accepted words, completed trays and scores across offline restarts, keep the selected content language, and include saved progress in portable backup (§08, §18 and §24).
 - **Actual** The route owns the run and accepted words. Process termination discards them. Backups cover the six earlier games.
 - **Remediation** Commit each accepted word and finished tray. Validate stored words against the original generated tiles and versioned lexicon before rendering, and preserve Word Builder when replacing from an older backup scope.
+- **Verified fix** Chrome and the Android emulator restored the exact next tray state with one accepted word. Both reopened the 100/100 result after another restart. Android exported and merged a v4 backup with completed sessions across all seven games. Eighty-two tests passed, including locale, accepted words, stale writes and wrong-spelling or duplicate import checks. [Chrome recovery](audit-evidence/web-word-builder-recovery-en.png) · [Android recovery](audit-evidence/android-word-builder-recovery.png) · [Saved result](audit-evidence/web-word-builder-persisted-result-en.png) · [Seven-game backup](audit-evidence/android-backup-seven-games.png)
 
 <a id="aud-020"></a>
 

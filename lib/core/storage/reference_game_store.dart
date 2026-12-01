@@ -6,7 +6,8 @@ mixin _ReferenceGameStore
         ColorSessionStore,
         AdditionSessionStore,
         RotationSessionStore,
-        ReactionSessionStore {
+        ReactionSessionStore,
+        WordSessionStore {
   Future<_SessionDatabase> _connect();
   Future<T> _transaction<T>(Future<T> Function(_SessionDatabase) action);
 
@@ -231,4 +232,43 @@ mixin _ReferenceGameStore
   @override
   Future<void> discardReaction(ReactionSession session) =>
       _transaction((db) => _reactionSessions.discard(db, session));
+
+  @override
+  Future<WordSession?> activeWords() async =>
+      _wordSessions.active(await _connect());
+
+  @override
+  Future<WordSession?> latestWordsResult() async =>
+      _wordSessions.latest(await _connect());
+
+  @override
+  Future<WordSession> startWords({
+    required int seed,
+    required WordTier tier,
+    required WordLanguage language,
+  }) => _transaction(
+    (db) => _wordSessions.begin(
+      db,
+      (id) => WordSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        language: language,
+        rounds: const [],
+        draft: const [],
+      ),
+    ),
+  );
+
+  @override
+  Future<WordSession> saveWords(WordSession previous, {String? word}) {
+    final next = previous.advance(word, DateTime.now().millisecondsSinceEpoch);
+    return _transaction(
+      (db) => _wordSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardWords(WordSession session) =>
+      _transaction((db) => _wordSessions.discard(db, session));
 }

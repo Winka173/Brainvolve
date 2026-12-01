@@ -101,7 +101,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 80,
+    "automatedTestsPassed": 82,
     "generatedBoardsChecked": 9000,
     "generatedDecksChecked": 6000,
     "generatedReactionPlansChecked": 3000,
@@ -169,7 +169,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Six of seven playable games recovered incomplete and completed sessions. Backup v4 covers those six. Word Builder persistence remains open.",
+      "evidence": "All seven playable games recovered incomplete and completed sessions. Backup v4 covers those games. Wider storage and physical-device coverage remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -225,7 +225,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Eighty focused tests pass and seven games have Chrome and Android rendered evidence. Full catalog coverage and hardware profiling remain.",
+      "evidence": "Eighty-two tests pass and seven games have Chrome and Android rendered evidence. Full catalog coverage and hardware profiling remain.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -287,9 +287,9 @@
     {
       "id": "AUD-019",
       "priority": "P0",
-      "status": "open",
-      "verification": "verified_in_reference_slice",
-      "evidence": "LAN01 keeps accepted words and scoring in its active screen. Backup v4 covers the six earlier games.",
+      "status": "resolved",
+      "verification": "reproduced_and_retested",
+      "evidence": "Chrome and Android retained the draft word and exact tray through restart, and reopened saved 100/100 results. Android backup v4 included all seven games.",
       "report": "PRODUCTION_AUDIT.md#aud-019"
     },
     {
@@ -302,9 +302,9 @@
     }
   ],
   "nextTask": {
-    "id": "AUD-019",
-    "title": "Persist accepted Word Builder words and trays",
-    "details": "Validate versioned spellings from exact generated tiles, persist each accepted word and tray end, extend scoped backup, and prove restart and result recovery before Water Sort.",
+    "id": "AUD-002",
+    "title": "Finish and verify the Water Sort reference",
+    "details": "Connect deterministic reverse-generated solvable arrangements to playable boards, exact score, undo, and accessible labeled tube controls. Verify the rendered Android and Web flow.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

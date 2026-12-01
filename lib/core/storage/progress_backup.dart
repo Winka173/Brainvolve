@@ -6,6 +6,8 @@ import 'package:crypto/crypto.dart';
 import '../../games/attention/color_conflict_rules.dart';
 import '../../games/attention/color_conflict_session.dart';
 import '../../games/framework/reference_session.dart';
+import '../../games/language/word_builder_rules.dart';
+import '../../games/language/word_builder_session.dart';
 import '../../games/logic/logic_grid_rules.dart';
 import '../../games/logic/logic_session.dart';
 import '../../games/math/quick_addition_rules.dart';
@@ -47,6 +49,7 @@ final class ProgressBackup {
     Iterable<AdditionSession>? additionSessions,
     Iterable<RotationSession>? rotationSessions,
     Iterable<ReactionSession>? reactionSessions,
+    Iterable<WordSession>? wordSessions,
   }) : this._(
          entries,
          logicSessions,
@@ -54,10 +57,12 @@ final class ProgressBackup {
          additionSessions,
          rotationSessions,
          reactionSessions,
+         wordSessions,
          scoped:
              additionSessions != null ||
              rotationSessions != null ||
-             reactionSessions != null,
+             reactionSessions != null ||
+             wordSessions != null,
        );
 
   ProgressBackup._(
@@ -66,7 +71,8 @@ final class ProgressBackup {
     Iterable<ColorSession>? colorSessions,
     Iterable<AdditionSession>? additionSessions,
     Iterable<RotationSession>? rotationSessions,
-    Iterable<ReactionSession>? reactionSessions, {
+    Iterable<ReactionSession>? reactionSessions,
+    Iterable<WordSession>? wordSessions, {
     required bool scoped,
   }) : entries = List.unmodifiable(entries),
        _scoped = scoped,
@@ -84,7 +90,10 @@ final class ProgressBackup {
            : List.unmodifiable(rotationSessions),
        reactionSessions = reactionSessions == null
            ? null
-           : List.unmodifiable(reactionSessions) {
+           : List.unmodifiable(reactionSessions),
+       wordSessions = wordSessions == null
+           ? null
+           : List.unmodifiable(wordSessions) {
     if (!scoped && colorSessions != null && logicSessions == null) {
       throw ArgumentError('Version 3 backup must describe Logic Grid.');
     }
@@ -136,6 +145,7 @@ final class ProgressBackup {
     AdditionDeck.gameId,
     RotationPuzzle.gameId,
     ReactionPlan.gameId,
+    WordBoard.gameId,
   };
 
   final List<ProgressEntry> entries;
@@ -144,6 +154,7 @@ final class ProgressBackup {
   final List<AdditionSession>? additionSessions;
   final List<RotationSession>? rotationSessions;
   final List<ReactionSession>? reactionSessions;
+  final List<WordSession>? wordSessions;
   final bool _scoped;
   late final Map<String, List<ReferenceSession>> _referenceGames = {
     LogicPuzzle.gameId: ?logicSessions,
@@ -151,6 +162,7 @@ final class ProgressBackup {
     AdditionDeck.gameId: ?additionSessions,
     RotationPuzzle.gameId: ?rotationSessions,
     ReactionPlan.gameId: ?reactionSessions,
+    WordBoard.gameId: ?wordSessions,
   };
 
   int get version => _scoped
@@ -275,6 +287,7 @@ final class ProgressBackup {
     final addition = <AdditionSession>[];
     final rotation = <RotationSession>[];
     final reaction = <ReactionSession>[];
+    final words = <WordSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -297,6 +310,10 @@ final class ProgressBackup {
       }
       if (value['game'] == ReactionPlan.gameId) {
         reaction.add(ReactionSession.decode(value));
+        continue;
+      }
+      if (value['game'] == WordBoard.gameId) {
+        words.add(WordSession.decode(value));
         continue;
       }
       final row = _record(value, const {
@@ -343,6 +360,7 @@ final class ProgressBackup {
       games.contains(AdditionDeck.gameId) ? addition : null,
       games.contains(RotationPuzzle.gameId) ? rotation : null,
       games.contains(ReactionPlan.gameId) ? reaction : null,
+      games.contains(WordBoard.gameId) ? words : null,
       scoped: scoped,
     );
   }

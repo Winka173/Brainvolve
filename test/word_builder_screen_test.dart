@@ -1,10 +1,15 @@
+import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/games/language/word_builder_rules.dart';
 import 'package:cognivia/games/language/word_builder_screen.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  late MemorySqlStore store;
+  setUp(() => store = MemorySqlStore(NativeDatabase.memory()));
+  tearDown(() => store.close());
   Future<void> open(
     WidgetTester tester, [
     Locale locale = const Locale('en'),
@@ -15,7 +20,7 @@ void main() {
         locale: locale,
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
-        home: const WordBuilderScreen(initialSeed: 19),
+        home: WordBuilderScreen(initialSeed: 19, store: store),
       ),
     );
     await tester.pumpAndSettle();

@@ -186,6 +186,8 @@
   "wordFound": "{count} of {goal} words found",
   "@wordFound": {"placeholders": {"count": {"type": "int"}, "goal": {"type": "int"}}},
   "wordOtherWords": "Other words from this tray",
+  "wordRestored": "Tray {round} restored with {count, plural, =0{no saved words} =1{one saved word} other{{count} saved words}}.",
+  "@wordRestored": {"placeholders": {"round": {"type": "int"}, "count": {"type": "int"}}},
   "reactionPlay": "Play Reaction Tap",
   "reactionIntro": "Wait for the play symbol and tap as soon as it appears. A response before the signal counts as a false start.",
   "reactionTierInfo": "{rounds} trials with {seconds} seconds to respond to each signal.",
