@@ -17,6 +17,8 @@ import '../games/math/quick_addition_screen.dart';
 import '../games/math/quick_addition_session.dart';
 import '../games/memory/memory_grid_screen.dart';
 import '../games/memory/memory_session_store.dart';
+import '../games/spatial/mental_rotation_rules.dart';
+import '../games/spatial/mental_rotation_screen.dart';
 import '../l10n/generated/app_localizations.dart';
 
 class CogniviaApp extends StatefulWidget {
@@ -146,6 +148,17 @@ class _Home extends StatelessWidget {
       icon: const Icon(Icons.calculate_outlined),
       label: Text(copy.addPlay),
     );
+    final rotationButton = OutlinedButton.icon(
+      onPressed: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => MentalRotationScreen(
+            initialSeed: Random().nextInt(RotationPuzzle.maxSeed) + 1,
+          ),
+        ),
+      ),
+      icon: const Icon(Icons.rotate_right_rounded),
+      label: Text(copy.rotationPlay),
+    );
 
     return Scaffold(
       body: SafeArea(
@@ -221,6 +234,8 @@ class _Home extends StatelessWidget {
                           const SizedBox(height: 10),
                           additionButton,
                           const SizedBox(height: 10),
+                          rotationButton,
+                          const SizedBox(height: 10),
                           backupButton,
                         ],
                       ],
@@ -251,6 +266,8 @@ class _Home extends StatelessWidget {
                               colorButton,
                               const SizedBox(height: 10),
                               additionButton,
+                              const SizedBox(height: 10),
+                              rotationButton,
                               const SizedBox(height: 10),
                               backupButton,
                             ],

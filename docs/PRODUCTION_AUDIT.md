@@ -236,3 +236,17 @@ The multi-ABI Android QA APK measured 40,892,402 bytes. The assembled Windows re
 - **Actual** The game holds scores in widget-owned memory and version 3 backups cover the other three reference games.
 - **Remediation** Add a typed reference-session snapshot for MAT01, retain skips and answer order, recompute results on restore, and add versioned backup scope. Test a reload, a completed-result reopen and stale writes before marking the finding resolved.
 - **Verified fix** Chrome and Android recovered the exact next expression and reopened the 100/100 result after another restart. Chrome restored keyboard focus on resume. The Android document picker exported and merged a v4 file holding completed sessions from all four games. Fifty-seven automated tests passed. Scope tests preserved Quick Addition when replacing from a v3 or Memory-only scoped backup, rejected undeclared or duplicate game rows, and validated skip recovery and stale writes. [Chrome recovery](audit-evidence/web-quick-addition-recovery-en.png) · [Android recovery](audit-evidence/android-quick-addition-recovery.png) · [Persisted result](audit-evidence/web-quick-addition-persisted-result-en.png) · [Scoped backup](audit-evidence/android-backup-v4-preview.png)
+
+## SPA01 verification
+
+Mental Rotation raised the catalog to **5 playable, 5 free, 0 production-accepted**. It asks the player to distinguish rotation from reflection in original connected tile shapes. An independent geometry oracle checked 3,000 cases across three difficulty tiers for one exact rotation match, one reflection decoy, legal shapes and distinct alternatives. The automated suite passed 62 tests. Chrome selected the verified reflection in the tutorial and displayed the correct option with an animated turn. The image at the end of the turn matched the designated shape. The widget suite checked the static reveal when reduced motion is enabled. Chrome and Android each solved all eight scored shapes at 100/100, and Chrome rendered the narrow dark Vietnamese practice board. Windows compiled and opened the native window. [Rotation feedback](audit-evidence/web-mental-rotation-reveal-en.png) · [Vietnamese practice](audit-evidence/web-mental-rotation-vi-dark.png) · [Android result](audit-evidence/android-mental-rotation-result.png)
+
+<a id="aud-017"></a>
+
+### AUD-017 · P0 · Mental Rotation results are held in the active game screen
+
+- **Evidence and reproduction** Open Mental Rotation, answer a scored puzzle and close or reload the app. Setup opens without an unfinished session. The result screen labels its current-session retention scope. [Result evidence](audit-evidence/web-mental-rotation-result-en.png)
+- **Affected files** [Mental Rotation screen](../lib/games/spatial/mental_rotation_screen.dart), [rule engine](../lib/games/spatial/mental_rotation_rules.dart) and [backup handler](../lib/core/storage/progress_backup.dart).
+- **Expected** The next puzzle and any committed choices or result survive a process restart and can be exported and restored (§08, §18 and §24).
+- **Actual** Pause preserves the current puzzle while its route is open. The widget owns the run. The backup scope covers four games and excludes SPA01.
+- **Remediation** Register SPA01 with the existing reference-session table and scoped backup structure. Persist its seed, tier and ordered option indexes. Replay and verify a resumed puzzle and completed result on Chrome and Android before closing this finding.

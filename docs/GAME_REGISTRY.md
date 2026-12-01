@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. The supplied workspace had zero playable games. Four free reference games now play end to end. Zero games have passed the production acceptance gates. The remaining 151 mechanics are specified in the production directive. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. The supplied workspace had zero playable games. Five free reference games now play end to end. Zero games have passed the production acceptance gates. The remaining 150 mechanics are specified in the production directive. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -8,6 +8,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LOG01 | Logic | Logic Grid | Free | Self-paced Free Play with three tiers, generated clues, persistently saved assignments and grades, and manual backup support. |
 | ATT02 | Attention | Color Conflict | Free | Separate two-example tutorial, timed and self-paced Free Play, three difficulty tiers, optional shape cues, saved responses and results. |
 | MAT01 | Math | Quick Addition | Free | One unscored example, three self-paced tiers, numeric entry, saved responses, skip counts and results. |
+| SPA01 | Spatial | Mental Rotation | Free | One unscored example, three self-paced tiers, exact rotation scoring, original shapes and feedback respecting reduced motion. |
 
 ## MEM01 Memory Grid
 
@@ -43,3 +44,10 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Three tiers use 12 single-digit, 16 two-digit and 20 three-digit questions. The generator builds valid digit pairs for preselected carry profiles, then avoids repeating an unordered operand pair within a session. An independent integer oracle verified the operand sizes, carry counts, distinct pairs and results on 3,000 decks. [Rules](../lib/games/math/quick_addition_rules.dart) · [Independent tests](../test/quick_addition_rules_test.dart)
 - Score v1 gives `round(100 × correct / question count)`. Wrong answers and skips earn zero. Decimal, signed, alphabetic and out-of-format answers keep the question open. The game renders a localized spoken expression and exposes a numeric answer field. The browser check used keyboard events, including correction without clicking the field again. [Practice review](audit-evidence/web-quick-addition-practice-en.png) · [Vietnamese dark theme](audit-evidence/web-quick-addition-vi-dark.png)
 - Reproduce a deck with `dart run tools/validation/replay_quick_addition.dart 85 advanced`. Chrome and Android solved the visible equations at 100/100, restored the next question after restart and reopened the completed result. Backup version 4 includes the saved raw input and relevant game scope. Full history browsing, adaptive integration, audio, haptics and hardware validation remain open. [Chrome saved result](audit-evidence/web-quick-addition-persisted-result-en.png) · [Android recovery](audit-evidence/android-quick-addition-recovery.png)
+
+## SPA01 Mental Rotation
+
+- Select the option that can be rotated to match the reference. The examples use a genuine mirrored shape and alternatives with one relocated tile. Starter, Standard and Advanced use 5, 7 and 9 tiles, and 8, 10 and 12 scored puzzles. Starter uses ninety-degree turns. The other presets include half turns.
+- Generator v1 grows connected integer shapes from a seed, rejects a reflection that can also be rotated into the shape and checks unique rotation classes for the alternatives. Score v1 assigns the rounded percentage of correctly identified shapes. The independent oracle proved one exact match in each of 3,000 generated cases. [Rules](../lib/games/spatial/mental_rotation_rules.dart) · [Independent geometry tests](../test/mental_rotation_rules_test.dart)
+- The tutorial reveals the rotation and names the right option. Reduced motion displays the final orientation immediately. Shapes use the same scale in a given round, along with localized row-and-column semantics. Chrome and Android each completed eight visible puzzles at 100/100. Run `dart run tools/validation/replay_mental_rotation.dart 23 starter` for a replay. [Feedback](audit-evidence/web-mental-rotation-reveal-en.png) · [Vietnamese dark theme](audit-evidence/web-mental-rotation-vi-dark.png)
+- The round and result stay available during the open session. Durable recovery, backup, auditory/tactile alternatives and testing with physical-device assistive technology remain open. [AUD-017](PRODUCTION_AUDIT.md#aud-017)

@@ -15,8 +15,8 @@
     "gitRevision": null
   },
   "current": {
-    "playableGames": 4,
-    "freePlayableGames": 4,
+    "playableGames": 5,
+    "freePlayableGames": 5,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -55,6 +55,17 @@
       "proceduralDecksValidated": 3000
     },
     {
+      "id": "SPA01",
+      "access": "free",
+      "status": "playable_reference",
+      "productionAccepted": false,
+      "source": "lib/games/spatial/",
+      "evidence": "GAME_REGISTRY.md#spa01-mental-rotation",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralBoardsValidated": 3000
+    },
+    {
       "id": "MAT01",
       "access": "free",
       "status": "playable_reference",
@@ -67,8 +78,8 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 57,
-    "generatedBoardsChecked": 6000,
+    "automatedTestsPassed": 62,
+    "generatedBoardsChecked": 9000,
     "generatedDecksChecked": 6000,
     "pureDomainCoverage": {
       "file": "lib/games/memory/memory_grid_rules.dart",
@@ -89,6 +100,11 @@
       "file": "lib/games/math/quick_addition_rules.dart",
       "linesHit": 77,
       "linesFound": 80
+    },
+    "spatialDomainCoverage": {
+      "file": "lib/games/spatial/mental_rotation_rules.dart",
+      "linesHit": 98,
+      "linesFound": 105
     },
     "platforms": {
       "android": "release_build_offline_play_checkpoint_recovery_and_document_backup",
@@ -112,7 +128,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "MEM01, LOG01, ATT02 and MAT01 are playable and free. 151 games and the full mode matrix remain. No game has production acceptance.",
+      "evidence": "Five free titles are independently playable. 150 games and the full mode matrix remain. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -120,7 +136,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Checked 3,000 cases per implemented game, including LOG01 unique solutions and a separate MAT01 integer carry oracle. All four have deterministic replay CLIs and score tests.",
+      "evidence": "Checked 3,000 cases per implemented game, including LOG01 unique solutions, a MAT01 carry oracle and a SPA01 rotation/reflection oracle. All five have replay CLIs and score tests.",
       "report": "PRODUCTION_AUDIT.md#aud-003"
     },
     {
@@ -128,7 +144,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All four playable games recovered in-progress and completed sessions in Chrome and Android. Backup v4 covers those games. Older versions and partial v4 scopes preserve undeclared games. SQLite migration, quota rollback and disconnected Chrome relaunch passed.",
+      "evidence": "MEM01, LOG01, ATT02 and MAT01 recovered active and completed sessions. Backup v4 covers those games. SQLite migration, quota rollback and disconnected Chrome relaunch passed. SPA01 still needs recovery.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -184,7 +200,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Fifty-seven focused tests pass and four playable games have Chrome and Android rendered evidence. Local artifact sizes were recorded. Full catalog coverage and hardware profiling remain.",
+      "evidence": "Sixty-two focused tests pass and five games have Chrome and Android rendered evidence. Full catalog coverage and hardware profiling remain.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -226,12 +242,20 @@
       "verification": "reproduced_and_retested",
       "evidence": "Chrome and Android restored the next exact expression and saved result after restarts. Android exported and merged all four games using a v4 checksummed file. Automated coverage verifies scope, skips, stale writes and older backups.",
       "report": "PRODUCTION_AUDIT.md#aud-016"
+    },
+    {
+      "id": "AUD-017",
+      "priority": "P0",
+      "status": "open",
+      "verification": "verified_in_reference_slice",
+      "evidence": "SPA01 uses the open screen for its run and completed result. The retention scope appears in the result. Backup v4 currently covers the prior four games.",
+      "report": "PRODUCTION_AUDIT.md#aud-017"
     }
   ],
   "nextTask": {
-    "id": "AUD-002",
-    "title": "Build and verify Mental Rotation",
-    "details": "Complete the SPA01 reference against an exact orientation oracle. Verify correct choices, mirror distractors, independent rendered play and localized shape semantics.",
+    "id": "AUD-017",
+    "title": "Persist Mental Rotation checkpoints and results",
+    "details": "Connect the typed SPA01 snapshot to the reference transaction layer and v4 backup scope. Verify old v4 imports preserve newer games, and prove process recovery before advancing to Reaction Tap.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

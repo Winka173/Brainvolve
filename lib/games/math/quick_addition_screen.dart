@@ -673,12 +673,12 @@ class _QuickAdditionScreenState extends State<QuickAdditionScreen> {
         ),
         const SizedBox(height: 14),
         if (_temporary) ...[
-          Text(copy.addSessionOnly),
+          Text(copy.sessionOnlyResult),
           const SizedBox(height: 16),
         ],
         FilledButton(
           onPressed: _locked ? null : () => _start(freshSeed: true),
-          child: Text(copy.addAgain),
+          child: Text(copy.playAnotherSession),
         ),
         const SizedBox(height: 8),
         OutlinedButton(
@@ -688,7 +688,7 @@ class _QuickAdditionScreenState extends State<QuickAdditionScreen> {
                   _session = null;
                   _stage = _Stage.setup;
                 }),
-          child: Text(copy.addSetup),
+          child: Text(copy.changeDifficulty),
         ),
       ],
     );
