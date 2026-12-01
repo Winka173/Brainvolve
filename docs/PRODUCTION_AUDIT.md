@@ -295,25 +295,50 @@ Word Builder raised the count to **7 playable, 7 free, 0 production-accepted**. 
 
 ## PRB02 verification
 
-Water Sort raised the verified count to **8 playable, 8 free and 0 production-accepted**. All 89 automated tests passed. An independent replay conserved all liquid units and solved 3,000 generated arrangements across three tiers. A separate breadth-first oracle found shortest solutions for 20 starter boards during tests and solved the rendered release puzzles through the real tube controls. Chrome and Android reopened a 100/100 result. The recorded construction path sets the scoring allowance. A shorter solution also earns full points. Tap/click, keyboard controls, localized tube contents, per-layer symbols and a reset confirmation were exercised. [Rules checks](../test/water_sort_rules_test.dart) ? [Chrome active board](audit-evidence/web-water-sort-active-en.png) ? [Vietnamese dark board](audit-evidence/web-water-sort-vi-dark.png) ? [Android result](audit-evidence/android-water-sort-result.png)
+Water Sort raised the verified count to **8 playable, 8 free and 0 production-accepted**. All 89 automated tests passed. An independent replay conserved all liquid units and solved 3,000 generated arrangements across three tiers. A separate breadth-first oracle found shortest solutions for 20 starter boards during tests and solved the rendered release puzzles through the real tube controls. Chrome and Android reopened a 100/100 result. The recorded construction path sets the scoring allowance. A shorter solution also earns full points. Tap/click, keyboard controls, localized tube contents, per-layer symbols and a reset confirmation were exercised. [Rules checks](../test/water_sort_rules_test.dart) · [Chrome active board](audit-evidence/web-water-sort-active-en.png) · [Vietnamese dark board](audit-evidence/web-water-sort-vi-dark.png) · [Android result](audit-evidence/android-water-sort-result.png)
 
 <a id="aud-021"></a>
 
-### AUD-021 ? P0 ? Water Sort loses the arrangement and result on restart
+### AUD-021 · P0 · Water Sort loses the arrangement and result on restart
 
 - **Evidence and reproduction** On the initial playable build, open Water Sort, make a legal pour and reload or force-stop. Reopen Water Sort. Repeat after solving. [Initial result](audit-evidence/web-water-sort-result-en.png)
 - **Affected files** [Game flow](../lib/games/problem_solving/water_sort_screen.dart), [session validation](../lib/games/problem_solving/water_sort_session.dart), [transactional storage](../lib/core/storage/reference_progress_sql.dart) and [backup format](../lib/core/storage/progress_backup.dart).
 - **Expected** The game recovers the exact current arrangement, move count, undo state and completed score after process termination. Scoped export and import preserve those records.
 - **Actual** The original arrangement, moves and result existed only within the live route.
 - **Remediation** Save a versioned generation seed and legal action history. Replay and validate every action, enforce stale-write protection, and verify the exact state after restart and backup recovery.
-- **Verified fix** Chrome and the Android emulator restored the same arrangement after one pour. Chrome also restored undo and kept the spent pour in the counter. Both reopened the 100/100 score. Android DocumentsUI exported and merged ten sessions with completed runs from all eight games. Automated checks rejected forged completion, invalid move history and stale writes. [Chrome recovery](audit-evidence/web-water-sort-recovery-en.png) ? [Android recovery](audit-evidence/android-water-sort-recovery.png) ? [Saved result](audit-evidence/web-water-sort-persisted-result-en.png) ? [Eight-game backup](audit-evidence/android-backup-eight-games.png)
+- **Verified fix** Chrome and the Android emulator restored the same arrangement after one pour. Chrome also restored undo and kept the spent pour in the counter. Both reopened the 100/100 score. Android DocumentsUI exported and merged ten sessions with completed runs from all eight games. Automated checks rejected forged completion, invalid move history and stale writes. [Chrome recovery](audit-evidence/web-water-sort-recovery-en.png) · [Android recovery](audit-evidence/android-water-sort-recovery.png) · [Saved result](audit-evidence/web-water-sort-persisted-result-en.png) · [Eight-game backup](audit-evidence/android-backup-eight-games.png)
 
 <a id="aud-022"></a>
 
-### AUD-022 ? P2 ? Water Sort move counter overflows with enlarged Vietnamese text
+### AUD-022 · P2 · Water Sort move counter overflows with enlarged Vietnamese text
 
 - **Evidence and reproduction** Run the focused widget test with Vietnamese at 200% text scale in a 320 px viewport with one hundred or more pours. The original setup rendered a horizontal overflow of 60 px once the count message grew.
 - **Affected files** [Water Sort content and counter](../lib/games/problem_solving/water_sort_screen.dart) and [layout regression](../test/water_sort_screen_test.dart).
 - **Expected** The move count can wrap, and all tubes and interactions remain reachable.
 - **Actual** A fixed headline row allowed the localized count to extend past its available width.
 - **Remediation and retest** Use a wrapping headline with adaptive height. The focused test and complete suite passed, and the Vietnamese dark screen was inspected in a narrow Chrome viewport. [Vietnamese screen](audit-evidence/web-water-sort-vi-dark.png)
+
+
+## PAT01 verification
+
+Pattern Matrix raised the count to **9 playable, 9 free and 0 production-accepted**. A separate oracle exhausted all candidate cells for 3,000 matrices across three tiers and both axes. Each matrix had exactly one solution within its published grammar. The Chrome release build solved ten advanced matrices from the rendered clues and the Android emulator solved six starter matrices. Both restored the next board and option order after restart and reopened 100/100. The Android document picker exported and merged eleven sessions, including completed runs from all nine games. An unscored example, explanations per attribute, positional semantics and Vietnamese text at 200% were exercised. All 95 checkpoint tests passed. A fresh Windows release also opened the native app window. [Oracle](../test/pattern_matrix_rules_test.dart) · [Browser and Android harness](../tools/qa/pattern_matrix_smoke.py) · [Chrome board](audit-evidence/web-pattern-matrix-active-en.png) · [Chrome explanation](audit-evidence/web-pattern-matrix-review-en.png) · [Android recovery](audit-evidence/android-pattern-matrix-recovery.png) · [Nine-game backup](audit-evidence/android-backup-nine-games.png)
+
+<a id="aud-023"></a>
+
+### AUD-023 · P1 · Pattern Matrix was unreachable in the narrow layout
+
+- **Evidence and reproduction** Open the first PAT01 build on the Android emulator. Scroll the home screen through Progress backup. The accessibility tree contained the other eight game launches and the backup button. On desktop Chrome the same build exposed Pattern Matrix.
+- **Affected files** [Home layout](../lib/app/cognivia_app.dart) and [real runtime launch checks](../tools/qa/pattern_matrix_smoke.py).
+- **Expected** Every playable title is reachable in each supported viewport.
+- **Actual** Wide and narrow home layouts carried duplicate button lists. The first PAT01 implementation added its button to the wide list.
+- **Remediation and retest** Build the controls from one ordered list consumed by both layouts. The Android emulator launched and finished the game. A narrow Chrome viewport also opened the Vietnamese board. [Android board](audit-evidence/android-pattern-matrix-active.png) · [Vietnamese board](audit-evidence/web-pattern-matrix-vi-dark.png)
+
+<a id="aud-024"></a>
+
+### AUD-024 · P1 · Pattern Matrix had corrupt Vietnamese labels and incomplete Web button names
+
+- **Evidence and reproduction** On the first rendered PAT01 release builds, inspect the Vietnamese route strings and the English Web accessibility tree. The Android tree contained strings such as `Row 1, column 1: 2 ? triangle`. After correcting the localization literals, a Chrome inspection still found no named button roles for the four choices until the labels were attached inside the buttons.
+- **Affected files** [English strings](../lib/l10n/app_en.arb), [Vietnamese strings](../lib/l10n/app_vi.arb), [option semantics](../lib/games/patterns/pattern_matrix_screen.dart) and [locale regressions](../test/pattern_matrix_screen_test.dart).
+- **Expected** Both languages display valid glyphs and expose a named, actionable choice for every option.
+- **Actual** A Windows text-writing step replaced new non-ASCII characters with question marks. Web option descriptions were exposed separately from their button role.
+- **Remediation and retest** Preserve UTF-8 in localization writes and test representative Vietnamese literals. Place labels on the existing Material buttons' contents so the role and name merge. Chrome used the named buttons to solve the advanced run and exposed localized Vietnamese option names. Android exposed the same English descriptions. [Chrome board](audit-evidence/web-pattern-matrix-active-en.png) · [Vietnamese board](audit-evidence/web-pattern-matrix-vi-dark.png)

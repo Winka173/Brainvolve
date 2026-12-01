@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. The supplied workspace had zero playable games. Eight free reference games now play end to end. Zero games have passed the production acceptance gates. The remaining 147 mechanics are specified in the production directive. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. The supplied workspace had zero playable games. Nine free reference games now play end to end. Zero games have passed the production acceptance gates. The remaining 146 mechanics are specified in the production directive. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -12,6 +12,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | SPD01 | Speed | Reaction Tap | Free | Untimed practice, scored timing tiers, keyboard/touch cues, and recovery of outcomes and measured times. |
 | LAN01 | Language | Word Builder | Free | English and Vietnamese tile construction, unscored tutorial, three scored tiers and saved words and results. |
 | PRB02 | Problem solving | Water Sort | Free | Shape-coded tubes, reversible legal pours, a fixed practice board, three tiers and saved board and undo history. |
+| PAT01 | Patterns | Pattern Matrix | Free | Three fixed tiers, independently unique shape, quantity and fill matrices, per-attribute explanations and saved answers. |
 
 ## MEM01 Memory Grid
 
@@ -75,3 +76,10 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Pour the contiguous top layer into an empty tube or onto a matching top layer, up to available capacity. Illegal actions leave the arrangement unchanged. Undo restores the previous arrangement and retains the spent pour. Resetting the current arrangement requires confirmation after a move.
 - Starter uses three colors at capacity three. Standard and Advanced use four and five colors at capacity four. All tiers have two spare tubes. Generator v1 reverses legal steps from a completed arrangement and retains a proven solution route. Score v1 starts at 100 and subtracts two points for each valid pour beyond the recorded route length, with a lower limit of zero. [Rules and score](../lib/games/problem_solving/water_sort_rules.dart)
 - The independent checker replayed every solution across 3,000 boards and used breadth-first search on 20 starter boards. Chrome and the Android emulator solved live boards and reopened their scores. Reproduce with `dart run tools/validation/replay_water_sort.dart 12 starter`. [Independent tests](../test/water_sort_rules_test.dart) ? [Live solver harness](../tools/qa/water_sort_smoke.py) ? [Recovery evidence](PRODUCTION_AUDIT.md#aud-021)
+
+
+## PAT01 Pattern Matrix
+
+- Complete a 3 × 3 matrix by finding a rule per attribute on a common axis. Starter uses shape and quantity. Standard adds fill. Advanced can also combine or subtract positions within a three-value cycle. The UI explains the possible rules during play and reveals one consistent derivation after each choice.
+- Generator v1 checks every rule against the existing clues for both axes and rejects matrices with a different possible answer. Options vary individual traits to test the relevant deductions. Score v1 awards the rounded percentage of correct selections across six, eight or ten rounds. The example is excluded. [Rules](../lib/games/patterns/pattern_matrix_rules.dart) · [Exhaustive independent test](../test/pattern_matrix_rules_test.dart)
+- Reproduce with `dart run tools/validation/replay_pattern_matrix.dart 37 advanced`. Both Chrome and Android scored 100/100, restored exact options after restart and opened their saved result. The in-game description and geometry were inspected in a narrow Vietnamese dark viewport. [Chrome saved result](audit-evidence/web-pattern-matrix-result-en.png) · [Vietnamese board](audit-evidence/web-pattern-matrix-vi-dark.png)

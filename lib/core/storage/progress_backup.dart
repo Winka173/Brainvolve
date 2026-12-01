@@ -14,6 +14,8 @@ import '../../games/math/quick_addition_rules.dart';
 import '../../games/math/quick_addition_session.dart';
 import '../../games/memory/memory_grid_rules.dart';
 import '../../games/memory/memory_session_store.dart';
+import '../../games/patterns/pattern_matrix_rules.dart';
+import '../../games/patterns/pattern_matrix_session.dart';
 import '../../games/problem_solving/water_sort_rules.dart';
 import '../../games/problem_solving/water_sort_session.dart';
 import '../../games/spatial/mental_rotation_rules.dart';
@@ -53,6 +55,7 @@ final class ProgressBackup {
     Iterable<ReactionSession>? reactionSessions,
     Iterable<WordSession>? wordSessions,
     Iterable<WaterSession>? waterSessions,
+    Iterable<PatternSession>? patternSessions,
   }) : this._(
          entries,
          logicSessions,
@@ -62,12 +65,14 @@ final class ProgressBackup {
          reactionSessions,
          wordSessions,
          waterSessions,
+         patternSessions,
          scoped:
              additionSessions != null ||
              rotationSessions != null ||
              reactionSessions != null ||
              wordSessions != null ||
-             waterSessions != null,
+             waterSessions != null ||
+             patternSessions != null,
        );
 
   ProgressBackup._(
@@ -78,7 +83,8 @@ final class ProgressBackup {
     Iterable<RotationSession>? rotationSessions,
     Iterable<ReactionSession>? reactionSessions,
     Iterable<WordSession>? wordSessions,
-    Iterable<WaterSession>? waterSessions, {
+    Iterable<WaterSession>? waterSessions,
+    Iterable<PatternSession>? patternSessions, {
     required bool scoped,
   }) : entries = List.unmodifiable(entries),
        _scoped = scoped,
@@ -102,7 +108,10 @@ final class ProgressBackup {
            : List.unmodifiable(wordSessions),
        waterSessions = waterSessions == null
            ? null
-           : List.unmodifiable(waterSessions) {
+           : List.unmodifiable(waterSessions),
+       patternSessions = patternSessions == null
+           ? null
+           : List.unmodifiable(patternSessions) {
     if (!scoped && colorSessions != null && logicSessions == null) {
       throw ArgumentError('Version 3 backup must describe Logic Grid.');
     }
@@ -156,6 +165,7 @@ final class ProgressBackup {
     ReactionPlan.gameId,
     WordBoard.gameId,
     WaterPuzzle.gameId,
+    PatternPuzzle.gameId,
   };
 
   final List<ProgressEntry> entries;
@@ -166,6 +176,7 @@ final class ProgressBackup {
   final List<ReactionSession>? reactionSessions;
   final List<WordSession>? wordSessions;
   final List<WaterSession>? waterSessions;
+  final List<PatternSession>? patternSessions;
   final bool _scoped;
   late final Map<String, List<ReferenceSession>> _referenceGames = {
     LogicPuzzle.gameId: ?logicSessions,
@@ -175,6 +186,7 @@ final class ProgressBackup {
     ReactionPlan.gameId: ?reactionSessions,
     WordBoard.gameId: ?wordSessions,
     WaterPuzzle.gameId: ?waterSessions,
+    PatternPuzzle.gameId: ?patternSessions,
   };
 
   int get version => _scoped
@@ -301,6 +313,7 @@ final class ProgressBackup {
     final reaction = <ReactionSession>[];
     final words = <WordSession>[];
     final water = <WaterSession>[];
+    final patterns = <PatternSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -331,6 +344,10 @@ final class ProgressBackup {
       }
       if (value['game'] == WaterPuzzle.gameId) {
         water.add(WaterSession.decode(value));
+        continue;
+      }
+      if (value['game'] == PatternPuzzle.gameId) {
+        patterns.add(PatternSession.decode(value));
         continue;
       }
       final row = _record(value, const {
@@ -379,6 +396,7 @@ final class ProgressBackup {
       games.contains(ReactionPlan.gameId) ? reaction : null,
       games.contains(WordBoard.gameId) ? words : null,
       games.contains(WaterPuzzle.gameId) ? water : null,
+      games.contains(PatternPuzzle.gameId) ? patterns : null,
       scoped: scoped,
     );
   }

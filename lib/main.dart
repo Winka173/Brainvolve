@@ -20,6 +20,7 @@ void main() {
       reactionStore: store,
       wordStore: store,
       waterStore: store,
+      patternStore: store,
       backupStore: store,
       backupFiles: platformBackupFiles(),
     ),

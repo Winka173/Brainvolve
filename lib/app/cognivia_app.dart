@@ -20,6 +20,9 @@ import '../games/math/quick_addition_screen.dart';
 import '../games/math/quick_addition_session.dart';
 import '../games/memory/memory_grid_screen.dart';
 import '../games/memory/memory_session_store.dart';
+import '../games/patterns/pattern_matrix_rules.dart';
+import '../games/patterns/pattern_matrix_screen.dart';
+import '../games/patterns/pattern_matrix_session.dart';
 import '../games/problem_solving/water_sort_rules.dart';
 import '../games/problem_solving/water_sort_screen.dart';
 import '../games/problem_solving/water_sort_session.dart';
@@ -42,6 +45,7 @@ class CogniviaApp extends StatefulWidget {
     required this.reactionStore,
     required this.wordStore,
     required this.waterStore,
+    required this.patternStore,
     required this.backupStore,
     required this.backupFiles,
   });
@@ -54,6 +58,7 @@ class CogniviaApp extends StatefulWidget {
   final ReactionSessionStore reactionStore;
   final WordSessionStore wordStore;
   final WaterSessionStore waterStore;
+  final PatternSessionStore patternStore;
   final ProgressBackupStore backupStore;
   final BackupFiles backupFiles;
 
@@ -83,6 +88,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
         reactionStore: widget.reactionStore,
         wordStore: widget.wordStore,
         waterStore: widget.waterStore,
+        patternStore: widget.patternStore,
         openBackup: (context) => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => ProgressBackupScreen(
@@ -108,6 +114,7 @@ class _Home extends StatelessWidget {
     required this.reactionStore,
     required this.wordStore,
     required this.waterStore,
+    required this.patternStore,
     required this.openBackup,
   });
 
@@ -120,6 +127,7 @@ class _Home extends StatelessWidget {
   final ReactionSessionStore reactionStore;
   final WordSessionStore wordStore;
   final WaterSessionStore waterStore;
+  final PatternSessionStore patternStore;
   final ValueChanged<BuildContext> openBackup;
 
   @override
@@ -226,6 +234,37 @@ class _Home extends StatelessWidget {
       icon: const Icon(Icons.water_drop_outlined),
       label: Text(copy.waterPlay),
     );
+    final patternButton = OutlinedButton.icon(
+      onPressed: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => PatternMatrixScreen(
+            initialSeed: Random().nextInt(PatternPuzzle.maxSeed) + 1,
+            store: patternStore,
+          ),
+        ),
+      ),
+      icon: const Icon(Icons.dashboard_outlined),
+      label: Text(copy.patternPlay),
+    );
+
+    final actions = [
+      playButton,
+      logicButton,
+      colorButton,
+      additionButton,
+      rotationButton,
+      reactionButton,
+      wordButton,
+      waterButton,
+      patternButton,
+      backupButton,
+    ];
+    final launchControls = [
+      for (final (index, action) in actions.indexed) ...[
+        if (index > 0) const SizedBox(height: 10),
+        action,
+      ],
+    ];
 
     return Scaffold(
       body: SafeArea(
@@ -292,25 +331,7 @@ class _Home extends StatelessWidget {
                         const SizedBox(height: 12),
                         Text(copy.homeIntro, style: theme.textTheme.bodyLarge),
                         const SizedBox(height: 22),
-                        if (wide) ...[
-                          playButton,
-                          const SizedBox(height: 10),
-                          logicButton,
-                          const SizedBox(height: 10),
-                          colorButton,
-                          const SizedBox(height: 10),
-                          additionButton,
-                          const SizedBox(height: 10),
-                          rotationButton,
-                          const SizedBox(height: 10),
-                          reactionButton,
-                          const SizedBox(height: 10),
-                          wordButton,
-                          const SizedBox(height: 10),
-                          waterButton,
-                          const SizedBox(height: 10),
-                          backupButton,
-                        ],
+                        if (wide) ...launchControls,
                       ],
                     );
                     final illustration = AspectRatio(
@@ -332,23 +353,7 @@ class _Home extends StatelessWidget {
                               text,
                               illustration,
                               const SizedBox(height: 22),
-                              playButton,
-                              const SizedBox(height: 10),
-                              logicButton,
-                              const SizedBox(height: 10),
-                              colorButton,
-                              const SizedBox(height: 10),
-                              additionButton,
-                              const SizedBox(height: 10),
-                              rotationButton,
-                              const SizedBox(height: 10),
-                              reactionButton,
-                              const SizedBox(height: 10),
-                              wordButton,
-                              const SizedBox(height: 10),
-                              waterButton,
-                              const SizedBox(height: 10),
-                              backupButton,
+                              ...launchControls,
                             ],
                           );
                     return SliverToBoxAdapter(

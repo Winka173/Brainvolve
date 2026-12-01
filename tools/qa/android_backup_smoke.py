@@ -64,7 +64,7 @@ def run(serial, evidence, required_games):
     assert details["format"] == "cognivia-progress" and details["version"] == 4
     assert details["sha256"] == hashlib.sha256(details["payload"].encode()).hexdigest()
     payload = json.loads(details["payload"])
-    assert set(payload["games"]) == {"MEM01", "LOG01", "ATT02", "MAT01", "SPA01", "SPD01", "LAN01", "PRB02"}
+    assert set(payload["games"]) == {"MEM01", "LOG01", "ATT02", "MAT01", "SPA01", "SPD01", "LAN01", "PRB02", "PAT01"}
     sessions = payload["sessions"]
     assert any(session["game"] == "MEM01" for session in sessions)
     assert all(session["game"] in payload["games"] for session in sessions)

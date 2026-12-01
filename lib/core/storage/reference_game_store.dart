@@ -8,7 +8,8 @@ mixin _ReferenceGameStore
         RotationSessionStore,
         ReactionSessionStore,
         WordSessionStore,
-        WaterSessionStore {
+        WaterSessionStore,
+        PatternSessionStore {
   Future<_SessionDatabase> _connect();
   Future<T> _transaction<T>(Future<T> Function(_SessionDatabase) action);
 
@@ -306,4 +307,39 @@ mixin _ReferenceGameStore
   @override
   Future<void> discardWater(WaterSession session) =>
       _transaction((db) => _waterSessions.discard(db, session));
+
+  @override
+  Future<PatternSession?> activePattern() async =>
+      _patternSessions.active(await _connect());
+
+  @override
+  Future<PatternSession?> latestPatternResult() async =>
+      _patternSessions.latest(await _connect());
+
+  @override
+  Future<PatternSession> startPattern({
+    required int seed,
+    required PatternTier tier,
+  }) => _transaction(
+    (db) => _patternSessions.begin(
+      db,
+      (id) =>
+          PatternSession(id: id, seed: seed, tier: tier, selections: const []),
+    ),
+  );
+
+  @override
+  Future<PatternSession> savePattern(PatternSession previous, int selection) {
+    final next = previous.advance(
+      selection,
+      DateTime.now().millisecondsSinceEpoch,
+    );
+    return _transaction(
+      (db) => _patternSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardPattern(PatternSession session) =>
+      _transaction((db) => _patternSessions.discard(db, session));
 }

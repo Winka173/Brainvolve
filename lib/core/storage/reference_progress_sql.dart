@@ -256,6 +256,12 @@ final _waterSessions = _ReferenceSessions(
   const WaterSessionConflict(),
 );
 
+final _patternSessions = _ReferenceSessions(
+  PatternPuzzle.gameId,
+  PatternSession.decode,
+  const PatternSessionConflict(),
+);
+
 bool _shouldAdvanceLogic(LogicSession current, LogicSession incoming) {
   if (current.seed != incoming.seed || current.tier != incoming.tier) {
     throw const BackupConflict();

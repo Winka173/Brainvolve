@@ -14,6 +14,8 @@ import '../../games/math/quick_addition_rules.dart';
 import '../../games/math/quick_addition_session.dart';
 import '../../games/memory/memory_grid_rules.dart';
 import '../../games/memory/memory_session_store.dart';
+import '../../games/patterns/pattern_matrix_rules.dart';
+import '../../games/patterns/pattern_matrix_session.dart';
 import '../../games/problem_solving/water_sort_rules.dart';
 import '../../games/problem_solving/water_sort_session.dart';
 import '../../games/spatial/mental_rotation_rules.dart';
@@ -84,6 +86,7 @@ final class MemorySqlStore
       reactionSessions: await _reactionSessions.export(db),
       wordSessions: await _wordSessions.export(db),
       waterSessions: await _waterSessions.export(db),
+      patternSessions: await _patternSessions.export(db),
     );
   });
 
@@ -135,6 +138,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<WaterSession>,
     );
+    final pattern = await _patternSessions.restore(
+      db,
+      backup.patternSessions,
+      mode,
+      _shouldAdvanceOrdered<PatternSession>,
+    );
     final reports = [
       memory,
       logic,
@@ -144,6 +153,7 @@ final class MemorySqlStore
       reaction,
       words,
       water,
+      pattern,
     ];
     return (
       added: reports.fold(0, (sum, report) => sum + report.added),

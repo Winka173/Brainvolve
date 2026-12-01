@@ -536,5 +536,132 @@
         "type": "int"
       }
     }
+  },
+  "patternTitle": "Pattern Matrix",
+  "patternPlay": "Play Pattern Matrix",
+  "patternIntro": "Read the shapes across each row or down each column. Choose the tile that completes the matrix.",
+  "patternStart": "Start matrices",
+  "patternChoose": "Which tile completes the matrix?",
+  "patternRules": "Rules to look for",
+  "patternMissing": "Missing tile",
+  "patternSame": "Same value in all three cells",
+  "patternForward": "Move one step forward in the cycle",
+  "patternBackward": "Move one step backward in the cycle",
+  "patternAdd": "Third value is first plus second, wrapping after 2",
+  "patternSubtract": "Third value is first minus second, wrapping below 0",
+  "patternSymbolCycle": "Shape: circle → triangle → square",
+  "patternCountCycle": "Quantity: one → two → three",
+  "patternMarkCycle": "Fill: outline → solid → dots",
+  "patternNumberNote": "For plus and minus, the three positions in each cycle have values 0, 1 and 2.",
+  "patternCircle": "circle",
+  "patternTriangle": "triangle",
+  "patternSquare": "square",
+  "patternOutline": "outline",
+  "patternSolid": "solid",
+  "patternDotted": "dotted",
+  "patternSymbol": "Shape",
+  "patternCount": "Quantity",
+  "patternMark": "Fill",
+  "patternAcross": "Read across the rows",
+  "patternDown": "Read down the columns",
+  "patternCorrect": "That tile completes the matrix.",
+  "patternTier": "{rounds} matrices · {attributes, plural, =2{shape and quantity} other{shape, quantity and fill}}",
+  "@patternTier": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "attributes": {
+        "type": "int"
+      }
+    }
+  },
+  "patternDetail": "{count} × {symbol}",
+  "@patternDetail": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "patternFilledDetail": "{count} × {symbol}, {fill}",
+  "@patternFilledDetail": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "symbol": {
+        "type": "String"
+      },
+      "fill": {
+        "type": "String"
+      }
+    }
+  },
+  "patternOption": "Option {letter}: {detail}",
+  "@patternOption": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "patternClue": "Row {row}, column {column}: {detail}",
+  "@patternClue": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "patternAnswer": "Option {letter} completes the matrix.",
+  "@patternAnswer": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "patternScore": "{correct} of {total} matrices completed correctly",
+  "@patternScore": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "patternRestored": "Saved answers: {count}.",
+  "@patternRestored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "patternRuleLine": "{attribute}: {rule}",
+  "@patternRuleLine": {
+    "placeholders": {
+      "attribute": {
+        "type": "String"
+      },
+      "rule": {
+        "type": "String"
+      }
+    }
   }
 }

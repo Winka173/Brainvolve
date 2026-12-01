@@ -1,0 +1,99 @@
+import 'package:cognivia/core/storage/memory_sql_store.dart';
+import 'package:cognivia/games/patterns/pattern_matrix_rules.dart';
+import 'package:cognivia/games/patterns/pattern_matrix_screen.dart';
+import 'package:cognivia/l10n/generated/app_localizations.dart';
+import 'package:drift/native.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  late MemorySqlStore store;
+  setUp(() => store = MemorySqlStore(NativeDatabase.memory()));
+  tearDown(() => store.close());
+
+  Future<void> open(
+    WidgetTester tester, {
+    Locale locale = const Locale('en'),
+  }) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: PatternMatrixScreen(initialSeed: 15, store: store),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> click(WidgetTester tester, Finder target) async {
+    await tester.ensureVisible(target);
+    await tester.pump();
+    await tester.tap(target);
+    await tester.pumpAndSettle();
+  }
+
+  Finder option(int index) => find.byKey(ValueKey('pattern-option-$index'));
+
+  testWidgets(
+    'practice does not save and the scored run explains a wrong answer',
+    (tester) async {
+      final copy = lookupAppLocalizations(const Locale('en'));
+      await open(tester);
+      await click(tester, find.text(copy.practice));
+      expect(find.text(copy.patternSymbolCycle), findsOneWidget);
+      await click(tester, option(0));
+      await click(tester, find.text(copy.practiceDone));
+      expect(await store.activePattern(), isNull);
+      await click(tester, find.text(copy.patternStart));
+      final run = PatternRun(seed: 15, tier: PatternTier.starter);
+      while (!run.complete) {
+        final first = run.answered == 0;
+        final answer = run.puzzle.answerIndex;
+        final selection = first ? (answer + 1) % 4 : answer;
+        await click(tester, option(selection));
+        if (first) {
+          expect(
+            find.text(copy.patternAnswer(String.fromCharCode(65 + answer))),
+            findsOneWidget,
+          );
+        }
+        run.submit(selection);
+        await click(
+          tester,
+          find.text(run.complete ? copy.viewResults : copy.next),
+        );
+      }
+      expect(find.text('83 / 100'), findsOneWidget);
+    },
+  );
+
+  testWidgets('Vietnamese advanced board and feedback fit at 200% text', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(320, 700));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final handle = tester.ensureSemantics();
+    const locale = Locale('vi');
+    final copy = lookupAppLocalizations(locale);
+    expect(copy.patternTitle, 'Ma trận quy luật');
+    expect(
+      copy.patternClue(3, 3, copy.patternMissing),
+      'Hàng 3, cột 3: Ô còn thiếu',
+    );
+    await open(tester, locale: locale);
+    await click(tester, find.text(copy.advanced));
+    await click(tester, find.text(copy.patternStart));
+    expect(
+      find.bySemanticsLabel(copy.patternClue(3, 3, copy.patternMissing)),
+      findsOneWidget,
+    );
+    await click(tester, option(3));
+    await tester.ensureVisible(find.text(copy.next));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    handle.dispose();
+  });
+}
