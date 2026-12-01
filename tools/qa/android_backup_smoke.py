@@ -13,7 +13,7 @@ DUMP = "/data/local/tmp/cognivia-backup-qa.xml"
 DOWNLOADS = "/sdcard/Download"
 
 
-def run(serial, evidence):
+def run(serial, evidence, require_logic=False):
     def adb(*args):
         return subprocess.run(
             ["adb", "-s", serial, *args], check=True, capture_output=True,
@@ -50,10 +50,13 @@ def run(serial, evidence):
     assert re.fullmatch(r"cognivia-progress(?: \(\d+\))?\.json", filename), filename
     # Pass the generated document name as a single shell argument, even with an SAF suffix.
     details = json.loads(adb("shell", "cat", f"'{DOWNLOADS}/{filename}'"))
-    assert details["format"] == "cognivia-progress" and details["version"] == 1
+    assert details["format"] == "cognivia-progress" and details["version"] == 2
     assert details["sha256"] == hashlib.sha256(details["payload"].encode()).hexdigest()
     sessions = json.loads(details["payload"])
-    assert sessions and all(session["game"] == "MEM01" for session in sessions)
+    assert any(session["game"] == "MEM01" for session in sessions)
+    assert all(session["game"] in {"MEM01", "LOG01"} for session in sessions)
+    if require_logic:
+        assert any(session["game"] == "LOG01" and session["completedMs"] is not None for session in sessions)
 
     tap("Open backup file")
     tap(filename, "text")
@@ -70,12 +73,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--emulator", required=True)
     parser.add_argument("--evidence", default="build/audit-evidence")
+    parser.add_argument("--require-logic", action="store_true")
     args = parser.parse_args()
     if not re.fullmatch(r"emulator-\d+", args.emulator):
         raise SystemExit("Specify a dedicated Android emulator.")
     evidence = Path(args.evidence)
     evidence.mkdir(parents=True, exist_ok=True)
-    run(args.emulator, evidence)
+    run(args.emulator, evidence, args.require_logic)
 
 
 if __name__ == "__main__":

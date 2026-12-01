@@ -198,19 +198,22 @@ void main() {
   test(
     'SQLite quota exhaustion rolls back a replace without losing progress',
     () async {
+      late void Function() restrictQuota;
       target = MemorySqlStore(
         NativeDatabase.memory(
           setup: (db) {
+            restrictQuota = () {
+              final pages = db.select('PRAGMA page_count').single['page_count'];
+              db.execute('PRAGMA max_page_count = $pages');
+            };
             db.execute(
               File('test/fixtures/memory_storage_v1.sql').readAsStringSync(),
             );
-            final pages =
-                db.select('PRAGMA page_count').single['page_count'] as int;
-            db.execute('PRAGMA max_page_count = $pages');
           },
         ),
       );
       final original = (await target.exportProgress()).encode();
+      restrictQuota();
       final bigger = ProgressBackup([
         for (var i = 1; i <= 500; i++)
           (

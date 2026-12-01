@@ -45,7 +45,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 33,
+    "automatedTestsPassed": 36,
     "generatedBoardsChecked": 6000,
     "pureDomainCoverage": {
       "file": "lib/games/memory/memory_grid_rules.dart",
@@ -54,8 +54,8 @@
     },
     "logicDomainCoverage": {
       "file": "lib/games/logic/logic_grid_rules.dart",
-      "linesHit": 116,
-      "linesFound": 117
+      "linesHit": 123,
+      "linesFound": 124
     },
     "platforms": {
       "android": "release_build_offline_play_checkpoint_recovery_and_document_backup",
@@ -95,7 +95,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Memory Grid recovery, checksummed file backup and restore, v1 to v2 migration, SQLite quota rollback, and disconnected Chrome relaunch passed. LOG01 persistence, broader storage coverage, and physical-device recovery remain.",
+      "evidence": "Both reference games recovered working and completed sessions in Chrome and Android. Backup v2 includes both games and preserves LOG01 on v1 import. SQLite migration to v3, quota rollback and disconnected Chrome relaunch passed. Broader storage coverage and physical-device recovery remain.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -151,7 +151,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Thirty-three focused tests pass, and both playable games have browser and Android rendered evidence. Full catalog coverage, hardware profiling, and wider device matrix remain.",
+      "evidence": "Thirty-six focused tests pass, and both playable games have browser and Android rendered evidence. Full catalog coverage, hardware profiling, and wider device matrix remain.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -173,8 +173,8 @@
   ],
   "nextTask": {
     "id": "AUD-002",
-    "title": "Persist LOG01 and continue the ATT02 Color Conflict reference game",
-    "details": "Add LOG01 checkpoint and history storage with backup compatibility. Continue the ATT02 reference without relying on hue alone. Track both against the reference acceptance gates.",
+    "title": "Continue the ATT02 Color Conflict reference game",
+    "details": "Build timed and self-paced play, an interactive tutorial, independent scoring metrics and redundant visual and semantic cues. Verify the rendered EN and VI flow against the reference acceptance gates.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

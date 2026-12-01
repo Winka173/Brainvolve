@@ -20,6 +20,7 @@ Future<void> openGame(WidgetTester tester, MemorySqlStore store) async {
   await tester.pumpWidget(
     CogniviaApp(
       sessionStore: store,
+      logicStore: store,
       backupStore: store,
       backupFiles: platformBackupFiles(),
     ),
@@ -251,6 +252,7 @@ void main() {
       await tester.pumpWidget(
         CogniviaApp(
           sessionStore: store,
+          logicStore: store,
           backupStore: store,
           backupFiles: platformBackupFiles(),
         ),

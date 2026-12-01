@@ -13,6 +13,7 @@ void main() {
   runApp(
     CogniviaApp(
       sessionStore: store,
+      logicStore: store,
       backupStore: store,
       backupFiles: platformBackupFiles(),
     ),

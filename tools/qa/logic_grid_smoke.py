@@ -12,7 +12,7 @@ from xml.etree import ElementTree
 
 from playwright.sync_api import expect, sync_playwright
 
-from web_smoke import QuietHandler, button, capture, press, start_page
+from web_smoke import QuietHandler, button, capture, enable_semantics, press, start_page
 
 PEOPLE = ("Avery", "Kai", "Linh")
 PETS = ("Cat", "Dog", "Rabbit")
@@ -64,7 +64,20 @@ def chrome(build, evidence):
                 expect(page.get_by_role("heading", name=re.compile("^Clues"))).to_be_visible()
                 solution = solve_visible_clues(page.locator("body").aria_snapshot())
                 capture(page, button(page, "House for Avery, Choose"), "web-logic-grid-en", evidence)
-                for person, house, pet in solution:
+                person, house, pet = solution[0]
+                press(page, f"House for {person}, Choose")
+                option(page, house)
+                press(page, f"Pet for {person}, Choose")
+                option(page, pet)
+                expect(button(page, f"Pet for {person}, {pet}")).to_be_enabled()
+                page.reload(wait_until="networkidle")
+                enable_semantics(page)
+                press(page, "Play Logic Grid")
+                press(page, "Resume")
+                expect(button(page, f"House for {person}, {house}")).to_be_enabled()
+                expect(button(page, f"Pet for {person}, {pet}")).to_be_enabled()
+                capture(page, button(page, f"House for {person}, {house}"), "web-logic-grid-restored-en", evidence)
+                for person, house, pet in solution[1:]:
                     press(page, f"House for {person}, Choose")
                     option(page, house)
                     press(page, f"Pet for {person}, Choose")
@@ -73,9 +86,14 @@ def chrome(build, evidence):
                 result = page.locator("flt-semantics span").filter(has_text="Puzzle solved · 100/100")
                 expect(result).to_be_visible()
                 capture(page, button(page, "Next puzzle"), "web-logic-grid-solved-en", evidence)
+                page.reload(wait_until="networkidle")
+                enable_semantics(page)
+                press(page, "Play Logic Grid")
+                press(page, "View last result")
+                expect(result).to_be_visible()
                 assert not external, external
                 assert not errors, errors
-                print("Chrome: solved an independently enumerated visible clue set through the actual dropdown controls, score 100/100.")
+                print("Chrome: both assigned values survived reload. Solved the visible clues at 100/100 and reopened the persisted result after another reload.")
 
                 narrow, external, errors = start_page(
                     browser, url, viewport={"width": 393, "height": 824}, locale="vi-VN",
@@ -115,7 +133,10 @@ def android(serial, evidence):
         adb("shell", "uiautomator", "dump", dump)
         return list(ElementTree.fromstring(adb("shell", "cat", dump)).iter("node"))
 
-    def tap(label, scroll=False):
+    def label_exists(label):
+        return any(label in (node.get("content-desc"), node.get("text")) for node in elements())
+
+    def reach(label, scroll=False, click=False):
         for _ in range(5 if scroll else 1):
             candidates = [
                 node for node in elements()
@@ -123,25 +144,46 @@ def android(serial, evidence):
             ]
             if candidates:
                 x1, y1, x2, y2 = map(int, re.findall(r"\d+", candidates[-1].get("bounds")))
-                adb("shell", "input", "tap", str((x1+x2)//2), str((y1+y2)//2))
+                if click:
+                    adb("shell", "input", "tap", str((x1+x2)//2), str((y1+y2)//2))
                 return
             if scroll:
                 adb("shell", "input", "swipe", "510", "1780", "510", "1000", "300")
         raise AssertionError(f"Control unavailable: {label}")
 
+    def tap(label, scroll=False):
+        reach(label, scroll=scroll, click=True)
+
     def screenshot(name):
         (evidence / name).write_bytes(adb("exec-out", "screencap", "-p"))
 
-    adb("shell", "am", "force-stop", package)
-    adb("shell", "am", "start", "-W", "-n", f"{package}/.MainActivity")
-    tap("Play Logic Grid")
+    def open_logic():
+        adb("shell", "am", "force-stop", package)
+        adb("shell", "am", "start", "-W", "-n", f"{package}/.MainActivity")
+        tap("Play Logic Grid")
+
+    open_logic()
+    if label_exists("Resume"):
+        tap("Discard saved session")
+        tap("Discard saved session")
     tap("Start puzzle")
     clues = "\n".join(
         filter(None, (node.get("content-desc") or node.get("text") for node in elements()))
     )
     solution = solve_visible_clues(clues)
     screenshot("android-logic-grid.png")
-    for person, house, pet in solution:
+    person, house, pet = solution[0]
+    tap(f"House for {person}, Choose", scroll=True)
+    tap(house)
+    tap(f"Pet for {person}, Choose", scroll=True)
+    tap(pet)
+    reach(f"Pet for {person}, {pet}")
+    open_logic()
+    tap("Resume")
+    reach(f"House for {person}, {house}", scroll=True)
+    reach(f"Pet for {person}, {pet}", scroll=True)
+    screenshot("android-logic-grid-restored.png")
+    for person, house, pet in solution[1:]:
         tap(f"House for {person}, Choose", scroll=True)
         tap(house)
         tap(f"Pet for {person}, Choose", scroll=True)
@@ -150,7 +192,11 @@ def android(serial, evidence):
     tap_label = "Puzzle solved · 100/100"
     assert any(tap_label in (node.get("content-desc") or "") for node in elements())
     screenshot("android-logic-grid-solved.png")
-    print("Android emulator: solved the visible clue set using the native app controls, score 100/100.")
+    open_logic()
+    tap("View last result")
+    reach("Next puzzle", scroll=True)
+    assert any(tap_label in (node.get("content-desc") or "") for node in elements())
+    print("Android emulator: both selections survived a force-stop. Solved the visible clues at 100/100 and reopened the persisted result after a second force-stop.")
 
 
 def main():

@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+import 'dart:ui' show Size;
 
 import 'package:cognivia/app/cognivia_app.dart';
 import 'package:cognivia/core/storage/backup_files.dart';
@@ -13,6 +14,8 @@ void main() {
   testWidgets(
     'backup UI requires confirmation for replace and exports the restored record',
     (tester) async {
+      await tester.binding.setSurfaceSize(const Size(800, 850));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
       final store = MemorySqlStore(NativeDatabase.memory());
       addTearDown(store.close);
       final session = MemorySession(
@@ -40,6 +43,7 @@ void main() {
       await tester.pumpWidget(
         CogniviaApp(
           sessionStore: store,
+          logicStore: store,
           backupStore: store,
           backupFiles: files,
         ),
@@ -66,7 +70,10 @@ void main() {
 
       await tap('Prepare backup file');
       await tap('Save backup file');
-      expect(files.output, valid);
+      final exported = ProgressBackup.decode(files.output!);
+      expect(exported.version, 2);
+      expect(exported.active!.session.id, session.id);
+      expect(exported.active!.session.rounds, session.rounds);
     },
   );
 }

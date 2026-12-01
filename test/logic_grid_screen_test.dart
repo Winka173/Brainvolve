@@ -1,10 +1,15 @@
+import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/games/logic/logic_grid_rules.dart';
 import 'package:cognivia/games/logic/logic_grid_screen.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:drift/native.dart';
 
 void main() {
+  late MemorySqlStore store;
+  setUp(() => store = MemorySqlStore(NativeDatabase.memory()));
+  tearDown(() => store.close());
   Future<void> load(WidgetTester tester, Locale locale) async {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpWidget(
@@ -12,7 +17,7 @@ void main() {
         locale: locale,
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
-        home: const LogicGridScreen(initialSeed: 23),
+        home: LogicGridScreen(initialSeed: 23, store: store),
       ),
     );
     await tester.pumpAndSettle();
@@ -34,7 +39,7 @@ void main() {
   ) async {
     final dropdown = find.byKey(ValueKey('logic-$field-$row'));
     tester.widget<DropdownButton<int>>(dropdown).onChanged!(value);
-    await tester.pump();
+    await tester.pumpAndSettle();
   }
 
   testWidgets(

@@ -5,7 +5,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
 | MEM01 | Memory | Memory Grid | Free | One practice round and five-round Free Play in a timed or self-paced variant. |
-| LOG01 | Logic | Logic Grid | Free | Self-paced Free Play with three tiers, generated clues, interactive assignments, replay feedback, and per-puzzle scores. |
+| LOG01 | Logic | Logic Grid | Free | Self-paced Free Play with three tiers, generated clues, persistently saved assignments and grades, and manual backup support. |
 
 ## MEM01 Memory Grid
 
@@ -24,4 +24,4 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Starter uses three houses and two direct anchor clues. Standard uses four houses and a mixture of absolute and relational clues. Advanced uses four houses and relational clues without named house anchors. Final gameplay difficulty still needs human playtesting.
 - Generator v1 selects a seeded permutation, filters a bounded clue pool, and checks the remaining assignments exhaustively. An independent test enumerates all possible assignments against each of 1,000 seeds per tier. Score v1 awards the rounded percentage of correct house and pet entries. Full scoring requires a complete legal assignment. [Rules and solver](../lib/games/logic/logic_grid_rules.dart) · [Independent solver tests](../test/logic_grid_rules_test.dart)
 - Reproduce with `dart run tools/validation/replay_logic_grid.dart 23 advanced`. Chrome and the Android emulator scored 100/100 by solving the displayed clues and using the actual controls. Chrome also rendered a narrow dark Vietnamese board. [Chrome board](audit-evidence/web-logic-grid-en.png) · [Android solved board](audit-evidence/android-logic-grid-solved.png) · [Vietnamese board](audit-evidence/web-logic-grid-vi-dark.png)
-- Working assignments survive an in-app pause. Process-death recovery, saved history and backup integration, a separate interactive tutorial, audio and haptics, and physical-device accessibility and playtesting remain open for production acceptance.
+- Chrome page reload and Android force-stop recovered the exact pair of saved assignments and reopened the 100/100 result after a subsequent restart. Both games share the version 2 backup format. Full history, interactive tutorial, audio and haptics, and physical-device accessibility and playtesting remain open for production acceptance. [Recovery and backup](STORAGE_AND_MIGRATIONS.md)

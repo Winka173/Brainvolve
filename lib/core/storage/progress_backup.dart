@@ -3,6 +3,8 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 
+import '../../games/logic/logic_grid_rules.dart';
+import '../../games/logic/logic_session.dart';
 import '../../games/memory/memory_grid_rules.dart';
 import '../../games/memory/memory_session_store.dart';
 
@@ -29,9 +31,17 @@ abstract interface class ProgressBackupStore {
 }
 
 final class ProgressBackup {
-  ProgressBackup(Iterable<ProgressEntry> entries)
-    : entries = List.unmodifiable(entries) {
-    if (this.entries.length > maxSessions) throw const BackupTooLarge();
+  ProgressBackup(
+    Iterable<ProgressEntry> entries, {
+    Iterable<LogicSession>? logicSessions,
+  }) : entries = List.unmodifiable(entries),
+       logicSessions = logicSessions == null
+           ? null
+           : List.unmodifiable(logicSessions) {
+    final logic = this.logicSessions ?? const <LogicSession>[];
+    if (this.entries.length + logic.length > maxSessions) {
+      throw const BackupTooLarge();
+    }
     final ids = <String>{};
     var activeCount = 0;
     for (final entry in this.entries) {
@@ -49,20 +59,38 @@ final class ProgressBackup {
         throw const FormatException('Invalid session state.');
       }
     }
+    var activeLogic = false;
+    final logicIds = <String>{};
+    for (final entry in logic) {
+      if (!logicIds.add(entry.id) ||
+          (entry.completedMs == null && activeLogic)) {
+        throw const FormatException('Invalid Logic Grid backup rows.');
+      }
+      if (entry.completedMs == null) activeLogic = true;
+    }
   }
 
   static const format = 'cognivia-progress';
-  static const version = 1;
+  static const latestVersion = 2;
   static const maxBytes = 4 * 1024 * 1024;
   static const maxSessions = 10000;
   static const fileName = 'cognivia-progress.json';
 
   final List<ProgressEntry> entries;
+  final List<LogicSession>? logicSessions;
+
+  int get version => logicSessions == null ? 1 : latestVersion;
 
   ProgressEntry? get active =>
       entries.where((entry) => entry.completedMs == null).firstOrNull;
 
-  int get completedCount => entries.length - (active == null ? 0 : 1);
+  int get activeCount =>
+      (active == null ? 0 : 1) +
+      (logicSessions?.where((session) => session.completedMs == null).length ??
+          0);
+
+  int get completedCount =>
+      entries.length + (logicSessions?.length ?? 0) - activeCount;
 
   Uint8List encode() {
     final payload = jsonEncode([
@@ -81,6 +109,8 @@ final class ProgressBackup {
           ],
           'completedMs': entry.completedMs,
         },
+      for (final session in logicSessions ?? const <LogicSession>[])
+        session.toRow(),
     ]);
     final bytes = utf8.encode(
       jsonEncode({
@@ -103,8 +133,10 @@ final class ProgressBackup {
       'payload',
     });
     final payload = envelope['payload'];
+    final version = envelope['version'];
     if (envelope['format'] != format ||
-        envelope['version'] != version ||
+        version is! int ||
+        (version != 1 && version != latestVersion) ||
         payload is! String) {
       throw const FormatException('Unsupported backup format.');
     }
@@ -115,45 +147,55 @@ final class ProgressBackup {
     if (data is! List) throw const FormatException('Invalid backup rows.');
     if (data.length > maxSessions) throw const BackupTooLarge();
 
+    final memory = <ProgressEntry>[];
+    final logic = <LogicSession>[];
+    for (final value in data) {
+      if (version == latestVersion &&
+          value is Map<String, dynamic> &&
+          value['game'] == LogicPuzzle.gameId) {
+        logic.add(LogicSession.decode(value));
+        continue;
+      }
+      final row = _record(value, const {
+        'game',
+        'id',
+        'seed',
+        'tier',
+        'selfPaced',
+        'generatorVersion',
+        'scoreVersion',
+        'rounds',
+        'completedMs',
+      });
+      final id = row['id'];
+      final seed = row['seed'];
+      final tier = row['tier'];
+      final selfPaced = row['selfPaced'];
+      final completedMs = row['completedMs'];
+      if (row['game'] != MemorySession.gameId ||
+          id is! String ||
+          seed is! int ||
+          tier is! String ||
+          selfPaced is! bool ||
+          (completedMs != null && completedMs is! int)) {
+        throw const FormatException('Invalid backup session fields.');
+      }
+      memory.add((
+        session: MemorySession.decode(
+          id: id,
+          seed: seed,
+          tier: tier,
+          selfPaced: selfPaced,
+          generatorVersion: row['generatorVersion'],
+          scoreVersion: row['scoreVersion'],
+          rounds: row['rounds'],
+        ),
+        completedMs: completedMs as int?,
+      ));
+    }
     return ProgressBackup(
-      data.map((value) {
-        final row = _record(value, const {
-          'game',
-          'id',
-          'seed',
-          'tier',
-          'selfPaced',
-          'generatorVersion',
-          'scoreVersion',
-          'rounds',
-          'completedMs',
-        });
-        final id = row['id'];
-        final seed = row['seed'];
-        final tier = row['tier'];
-        final selfPaced = row['selfPaced'];
-        final completedMs = row['completedMs'];
-        if (row['game'] != MemorySession.gameId ||
-            id is! String ||
-            seed is! int ||
-            tier is! String ||
-            selfPaced is! bool ||
-            (completedMs != null && completedMs is! int)) {
-          throw const FormatException('Invalid backup session fields.');
-        }
-        return (
-          session: MemorySession.decode(
-            id: id,
-            seed: seed,
-            tier: tier,
-            selfPaced: selfPaced,
-            generatorVersion: row['generatorVersion'],
-            scoreVersion: row['scoreVersion'],
-            rounds: row['rounds'],
-          ),
-          completedMs: completedMs as int?,
-        );
-      }),
+      memory,
+      logicSessions: version == latestVersion ? logic : null,
     );
   }
 

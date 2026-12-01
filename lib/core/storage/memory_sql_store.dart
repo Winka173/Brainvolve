@@ -3,11 +3,17 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 
+import '../../games/logic/logic_grid_rules.dart';
+import '../../games/logic/logic_session.dart';
 import '../../games/memory/memory_grid_rules.dart';
 import '../../games/memory/memory_session_store.dart';
 import 'progress_backup.dart';
 
-final class MemorySqlStore implements MemorySessionStore, ProgressBackupStore {
+part 'logic_progress_sql.dart';
+
+final class MemorySqlStore
+    with _LogicProgressSql
+    implements MemorySessionStore, ProgressBackupStore {
   MemorySqlStore(QueryExecutor executor) : this.open(() => executor);
 
   MemorySqlStore.open(this._open);
@@ -16,6 +22,7 @@ final class MemorySqlStore implements MemorySessionStore, ProgressBackupStore {
   _SessionDatabase? _database;
   Future<_SessionDatabase>? _opening;
 
+  @override
   Future<_SessionDatabase> _connect() async {
     if (_database case final database?) return database;
     final opening = _opening ??= Future.sync(_open).then(_SessionDatabase.new);
@@ -31,6 +38,7 @@ final class MemorySqlStore implements MemorySessionStore, ProgressBackupStore {
     await database?.close();
   }
 
+  @override
   Future<T> _transaction<T>(Future<T> Function(_SessionDatabase) action) async {
     final db = await _connect();
     return db.transaction(() => action(db));
@@ -45,8 +53,7 @@ final class MemorySqlStore implements MemorySessionStore, ProgressBackupStore {
   );
 
   @override
-  Future<ProgressBackup> exportProgress() async {
-    final db = await _connect();
+  Future<ProgressBackup> exportProgress() => _transaction((db) async {
     final rows = await db
         .customSelect(
           'SELECT * FROM memory_sessions ORDER BY sequence LIMIT ?',
@@ -54,14 +61,31 @@ final class MemorySqlStore implements MemorySessionStore, ProgressBackupStore {
         )
         .get();
     if (rows.length > ProgressBackup.maxSessions) throw const BackupTooLarge();
-    return ProgressBackup(rows.map(_backupEntry));
-  }
+    return ProgressBackup(
+      rows.map(_backupEntry),
+      logicSessions: await _exportLogic(db),
+    );
+  });
 
   @override
   Future<RestoreReport> restoreProgress(
     ProgressBackup backup,
     RestoreMode mode,
   ) => _transaction((db) async {
+    final memory = await _restoreMemory(db, backup, mode);
+    final logic = await _restoreLogic(db, backup.logicSessions, mode);
+    return (
+      added: memory.added + logic.added,
+      updated: memory.updated + logic.updated,
+      keptLocalActive: memory.keptLocalActive || logic.keptLocalActive,
+    );
+  });
+
+  static Future<RestoreReport> _restoreMemory(
+    _SessionDatabase db,
+    ProgressBackup backup,
+    RestoreMode mode,
+  ) async {
     if (mode == RestoreMode.replace) {
       await db.customStatement('DELETE FROM memory_sessions');
       await _writeBackupEntries(db, backup.entries);
@@ -120,7 +144,7 @@ final class MemorySqlStore implements MemorySessionStore, ProgressBackupStore {
 
     await _writeBackupEntries(db, writes);
     return (added: added, updated: updated, keptLocalActive: keptLocalActive);
-  });
+  }
 
   static bool _compatible(MemorySession a, MemorySession b) {
     if (a.seed != b.seed || a.tier != b.tier || a.selfPaced != b.selfPaced) {
@@ -308,7 +332,7 @@ final class _SessionDatabase extends GeneratedDatabase {
   _SessionDatabase(super.executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   static const _createCompletionIndex = '''
     CREATE INDEX memory_completed_by_time ON memory_sessions (completed_ms DESC, sequence DESC)
@@ -341,13 +365,40 @@ final class _SessionDatabase extends GeneratedDatabase {
         WHERE completed_ms IS NULL
       ''');
       await customStatement(_createCompletionIndex);
+      await _createReferenceSessions();
     }),
     onUpgrade: (_, from, to) => transaction(() async {
-      if (from != 1 || to != 2) {
+      if ((from != 1 && from != 2) || to != 3) {
         throw StateError('Unsupported progress database schema.');
       }
-      await customStatement('DROP INDEX memory_completed_by_sequence');
-      await customStatement(_createCompletionIndex);
+      if (from == 1) {
+        await customStatement('DROP INDEX memory_completed_by_sequence');
+        await customStatement(_createCompletionIndex);
+      }
+      await _createReferenceSessions();
     }),
   );
+
+  Future<void> _createReferenceSessions() async {
+    await customStatement('''
+      CREATE TABLE reference_sessions (
+        sequence INTEGER PRIMARY KEY,
+        id TEXT NOT NULL,
+        game TEXT NOT NULL,
+        revision INTEGER NOT NULL CHECK (revision BETWEEN 0 AND 2147483647),
+        snapshot TEXT NOT NULL CHECK (length(snapshot) <= 4096 AND json_valid(snapshot)),
+        completed_ms INTEGER,
+        UNIQUE (game, id)
+      ) STRICT
+    ''');
+    await customStatement('''
+      CREATE UNIQUE INDEX reference_one_active ON reference_sessions (game)
+      WHERE completed_ms IS NULL
+    ''');
+    await customStatement('''
+      CREATE INDEX reference_completed_by_time
+      ON reference_sessions (game, completed_ms DESC, sequence DESC)
+      WHERE completed_ms IS NOT NULL
+    ''');
+  }
 }

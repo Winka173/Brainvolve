@@ -106,7 +106,7 @@ final class LogicPuzzle {
     final random = _LogicRandom(seed);
     final count = tier.count;
     final inputs = LogicGridSolver._assignments[count]!;
-    final target = inputs[random.next(inputs.length)];
+    final target = _target(tier, random);
     final deck = _pool(count, target, tier);
     random.shuffle(deck);
 
@@ -159,7 +159,27 @@ final class LogicPuzzle {
   final List<LogicClue> clues;
   final LogicPlacement solution;
 
-  LogicScore score(LogicPlacement answer) {
+  LogicScore score(LogicPlacement answer) => _score(tier, solution, answer);
+
+  static LogicScore gradeSeeded({
+    required int seed,
+    required LogicTier tier,
+    required LogicPlacement answer,
+  }) {
+    RangeError.checkValueInInterval(seed, 1, maxSeed, 'seed');
+    return _score(tier, _target(tier, _LogicRandom(seed)), answer);
+  }
+
+  static LogicPlacement _target(LogicTier tier, _LogicRandom random) {
+    final candidates = LogicGridSolver._assignments[tier.count]!;
+    return candidates[random.next(candidates.length)];
+  }
+
+  static LogicScore _score(
+    LogicTier tier,
+    LogicPlacement solution,
+    LogicPlacement answer,
+  ) {
     final count = tier.count;
     if (answer.houses.length != count) {
       throw ArgumentError('The assignment must match the puzzle size.');

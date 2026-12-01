@@ -85,7 +85,11 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
         context: context,
         builder: (dialogContext) => AlertDialog(
           title: Text(copy.backupReplaceTitle),
-          content: Text(copy.backupReplaceBody),
+          content: Text(
+            _preview!.version == 1
+                ? copy.backupReplaceLegacy
+                : copy.backupReplaceBody,
+          ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
@@ -178,8 +182,13 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
                           ),
                           const SizedBox(height: 8),
                           Text(copy.backupCompleted(backup.completedCount)),
-                          if (backup.active != null)
+                          if (backup.activeCount == 1)
                             Text(copy.backupIncludesActive),
+                          if (backup.activeCount > 1)
+                            Text(
+                              copy.backupUnfinishedCount(backup.activeCount),
+                            ),
+                          if (backup.version == 1) Text(copy.backupLegacyScope),
                           const SizedBox(height: 12),
                           Text(copy.backupMergeHelp),
                         ],
