@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. The supplied workspace had zero playable games. Six free reference games now play end to end. Zero games have passed the production acceptance gates. The remaining 149 mechanics are specified in the production directive. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. The supplied workspace had zero playable games. Seven free reference games now play end to end. Zero games have passed the production acceptance gates. The remaining 148 mechanics are specified in the production directive. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -10,6 +10,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MAT01 | Math | Quick Addition | Free | One unscored example, three self-paced tiers, numeric entry, saved responses, skip counts and results. |
 | SPA01 | Spatial | Mental Rotation | Free | One unscored example, three self-paced tiers, exact scoring, saved results and feedback respecting reduced motion. |
 | SPD01 | Speed | Reaction Tap | Free | Untimed practice, scored timing tiers, keyboard/touch cues, and recovery of outcomes and measured times. |
+| LAN01 | Language | Word Builder | Free | English and Vietnamese tile construction, unscored tutorial, three scored tiers and live validation of accepted words. |
 
 ## MEM01 Memory Grid
 
@@ -59,3 +60,10 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Starter, Standard and Advanced use 8, 10 and 12 trials. The version 1 seeded plan varies waits within 1.3–3.1, 1.1–3.7 and 0.8–4.1 seconds. Response budgets are 2.2, 1.6 and 1.2 seconds. A deadline tie is a miss. Backgrounding aborts the current measurement without consuming a round. A retry uses a different wait. [Rules](../lib/games/speed/reaction_tap_rules.dart) · [Timing tests](../test/reaction_tap_rules_test.dart)
 - Score v1 gives `round(100 × on-time responses / trial count)`. The result reports the median of valid measured responses separately. Generator replay is available through `dart run tools/validation/replay_reaction_tap.dart 25 starter`. Chrome and Android completed eight live responses at 100/100. The automated response times represent the harness and cannot establish device timing fairness or any personal norm. [Chrome result](audit-evidence/web-reaction-tap-result-en.png) · [Android cue](audit-evidence/android-reaction-tap-go.png)
 - Localized text and a shape identify the signal without relying on hue. Reload and force-stop tests reopened the committed result and unchanged median. The interrupted trial was presented with a fresh wait. Device rotation, physical assistive technology, audio cues and hardware timing still need verification. [Recovery evidence](PRODUCTION_AUDIT.md#aud-018)
+
+## LAN01 Word Builder
+
+- Choose tiles in order to form a word from the selected language. Tile indexes distinguish repeated letters. Each tile can be selected once per word. Accepted words count once per tray. Players can remove any selected tile, clear a guess or review the tray early.
+- English and Vietnamese word lists are selected independently of the interface language. The reference corpus contains 243 English entries and 307 Vietnamese single-syllable entries. Diacritics are required when present. The rules use grapheme boundaries and exact tile counts. Entries are held to the game's disclosed list. [Content source](../lib/games/language/word_builder_content.dart) · [Provenance](../assets/manifest.json)
+- Generator v1 uses bounded seeded rack selection and shuffling from solvability-checked candidates. The three tiers use 5, 7 and 8 tiles, with a target of 3, 4 and 5 words per tray. Score v1 is the rounded percentage of the total word target reached. An independent oracle verified 3,000 trays per language. Replay with `dart run tools/validation/replay_word_builder.dart 7 vietnamese starter`. [Rules](../lib/games/language/word_builder_rules.dart) · [Solvability tests](../test/word_builder_rules_test.dart)
+- Chrome and Android each found 12 English words in the visible four-tray session at 100/100. Chrome also rejected a duplicate and accepted the Vietnamese word `bà` from distinct rendered tiles. The result and accepted-word draft currently live in the open session. Independent native-speaker review, production vocabulary breadth, durable history and physical assistive-technology verification remain open. [English result](audit-evidence/web-word-builder-result-en.png) · [Vietnamese board](audit-evidence/web-word-builder-vi-dark.png) · [Android result](audit-evidence/android-word-builder-result.png)

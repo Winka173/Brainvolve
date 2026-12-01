@@ -9,6 +9,8 @@ import '../features/backup/progress_backup_screen.dart';
 import '../games/attention/color_conflict_rules.dart';
 import '../games/attention/color_conflict_screen.dart';
 import '../games/attention/color_conflict_session.dart';
+import '../games/language/word_builder_rules.dart';
+import '../games/language/word_builder_screen.dart';
 import '../games/logic/logic_grid_rules.dart';
 import '../games/logic/logic_grid_screen.dart';
 import '../games/logic/logic_session.dart';
@@ -186,6 +188,17 @@ class _Home extends StatelessWidget {
       icon: const Icon(Icons.bolt_outlined),
       label: Text(copy.reactionPlay),
     );
+    final wordButton = OutlinedButton.icon(
+      onPressed: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => WordBuilderScreen(
+            initialSeed: Random().nextInt(WordBoard.maxSeed) + 1,
+          ),
+        ),
+      ),
+      icon: const Icon(Icons.abc_rounded),
+      label: Text(copy.wordPlay),
+    );
 
     return Scaffold(
       body: SafeArea(
@@ -265,6 +278,8 @@ class _Home extends StatelessWidget {
                           const SizedBox(height: 10),
                           reactionButton,
                           const SizedBox(height: 10),
+                          wordButton,
+                          const SizedBox(height: 10),
                           backupButton,
                         ],
                       ],
@@ -299,6 +314,8 @@ class _Home extends StatelessWidget {
                               rotationButton,
                               const SizedBox(height: 10),
                               reactionButton,
+                              const SizedBox(height: 10),
+                              wordButton,
                               const SizedBox(height: 10),
                               backupButton,
                             ],

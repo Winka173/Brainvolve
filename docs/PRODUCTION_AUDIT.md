@@ -266,3 +266,27 @@ Reaction Tap raised the catalog to **6 playable, 6 free, 0 production-accepted**
 - **Actual** Backgrounding cancels and re-arms the current trial while the route stays open. Process termination discards the in-memory run. Backup v4 covers the five previous games.
 - **Remediation** Persist seeded, versioned raw outcomes with validated sub-deadline durations, guard repeated writes and check Android and Chrome restart with the same scored result.
 - **Verified fix** Chrome reload and Android force-stop during an uncommitted trial recovered exactly one completed trial and re-armed the second. Both reopened the same 100/100 score and exact median after a second restart. Android exported and merged a scoped v4 file with completed sessions from all six games. The 74-test suite covered stale-write rejection, out-of-range latencies, older v4 restore scope and median replay. [Chrome recovery](audit-evidence/web-reaction-tap-recovery-en.png) · [Android recovery](audit-evidence/android-reaction-tap-recovery.png) · [Saved score](audit-evidence/web-reaction-tap-persisted-result-en.png) · [Six-game backup](audit-evidence/android-backup-six-games.png)
+
+## LAN01 verification
+
+Word Builder raised the count to **7 playable, 7 free, 0 production-accepted**. The complete suite passed 80 tests. Independent tile counting checked 6,000 seeded trays for valid grapheme multiplicities, repeatability and reachable goals, with 3,000 checks per language. Chrome and Android used the rendered tiles to build 12 valid English words at 100/100. Chrome also rejected a duplicate and verified `bà` in narrow dark Vietnamese practice. The glyph validation checked all lower- and uppercase spellings against the bundled font. Language content is recorded in the asset manifest. [English board](audit-evidence/web-word-builder-active-en.png) · [Vietnamese board](audit-evidence/web-word-builder-vi-dark.png) · [Android result](audit-evidence/android-word-builder-result.png) · [Reference acceptance](REFERENCE_ACCEPTANCE.md)
+
+<a id="aud-019"></a>
+
+### AUD-019 · P0 · Word Builder loses accepted words and results after restart
+
+- **Evidence and reproduction** In the initial Word Builder build, find an accepted word in a scored tray and reload or force-stop. Reopening the game returns to setup. A completed result is available during the open session. [Initial result](audit-evidence/web-word-builder-result-en.png)
+- **Affected files** [Word Builder screen](../lib/games/language/word_builder_screen.dart), [word validation](../lib/games/language/word_builder_rules.dart) and [scoped backup](../lib/core/storage/progress_backup.dart).
+- **Expected** Preserve accepted words, completed trays and scores across offline restarts, keep the selected content language, and include saved progress in portable backup (§08, §18 and §24).
+- **Actual** The route owns the run and accepted words. Process termination discards them. Backups cover the six earlier games.
+- **Remediation** Commit each accepted word and finished tray. Validate stored words against the original generated tiles and versioned lexicon before rendering, and preserve Word Builder when replacing from an older backup scope.
+
+<a id="aud-020"></a>
+
+### AUD-020 · P1 · Word Builder vocabulary lacks independent language review
+
+- **Evidence and reproduction** Select English or Vietnamese independently, build a word from visible tiles and compare its eligibility to the bounded lists in the source. `dart run tools/validation/replay_word_builder.dart 7 vietnamese starter` shows the exact rule vocabulary for a deterministic run. The automated oracle checks spelling representation and tile fit.
+- **Affected files** [Bilingual content](../lib/games/language/word_builder_content.dart), [provenance manifest](../assets/manifest.json) and [reference acceptance](REFERENCE_ACCEPTANCE.md).
+- **Expected** A licensed, versioned lexicon for each supported language with native-speaker review for word forms, accent conventions, sensitive terms and vocabulary depth (§10, §12 and §20).
+- **Actual** LAN01 has an original finite reference compilation of 243 English and 307 Vietnamese entries. Automated checks verify encoding, glyphs and tile fit. Independent human review and production breadth are outstanding.
+- **Remediation** Commission and record independent reviewers for both languages. Publish admission rules for inflected forms, Vietnamese monosyllables and regional spellings, then expand and regression-test the dataset before content acceptance.

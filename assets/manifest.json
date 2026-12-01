@@ -35,6 +35,16 @@
       "usedBy": ["app"]
     },
     {
+      "id": "content.word-builder.lexicon.v1",
+      "path": "lib/games/language/word_builder_content.dart",
+      "author": "Cognivia project",
+      "source": "Original reference rack and word selection authored for this repository",
+      "license": "Project-owned source compilation",
+      "provenance": "Bilingual list of common spellings and original starter racks with no imported dictionary dataset",
+      "review": "Automated NFC, multiplicity, rack solvability and glyph checks. Independent native-speaker content review is pending.",
+      "usedBy": ["LAN01"]
+    },
+    {
       "id": "runtime.drift.worker",
       "path": "web/drift_worker.js",
       "sha256": "48c950cd8e3bc3cddb34816c860e228be8832bef07a297c27e9907c057ff8162",

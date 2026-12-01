@@ -15,12 +15,24 @@
     "gitRevision": null
   },
   "current": {
-    "playableGames": 6,
-    "freePlayableGames": 6,
+    "playableGames": 7,
+    "freePlayableGames": 7,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "LAN01",
+      "access": "free",
+      "status": "playable_reference",
+      "productionAccepted": false,
+      "source": "lib/games/language/",
+      "evidence": "GAME_REGISTRY.md#lan01-word-builder",
+      "generatorVersion": 1,
+      "lexiconVersion": 1,
+      "scoreVersion": 1,
+      "proceduralRacksValidated": 6000
+    },
     {
       "id": "SPD01",
       "access": "free",
@@ -89,10 +101,11 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 74,
+    "automatedTestsPassed": 80,
     "generatedBoardsChecked": 9000,
     "generatedDecksChecked": 6000,
     "generatedReactionPlansChecked": 3000,
+    "generatedWordRacksChecked": 6000,
     "pureDomainCoverage": {
       "file": "lib/games/memory/memory_grid_rules.dart",
       "linesHit": 46,
@@ -140,7 +153,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Six free titles are independently playable. 149 games and the full mode matrix remain. No game has production acceptance.",
+      "evidence": "Seven free titles are independently playable. 148 games and the full mode matrix remain. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -148,7 +161,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Checked 3,000 cases per implemented game, including unique logic solutions, carry profiles, rotation equivalence and bounded reaction plans. All six have replay CLIs and score tests.",
+      "evidence": "Checked 3,000 cases each for the first six games and 6,000 bilingual Word Builder racks. All seven have deterministic replay CLIs and score tests.",
       "report": "PRODUCTION_AUDIT.md#aud-003"
     },
     {
@@ -156,7 +169,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All six playable games recovered working and completed sessions. Backup v4 covers those games and preserves undeclared games. SQLite migration, quota rollback and disconnected Chrome relaunch passed.",
+      "evidence": "Six of seven playable games recovered incomplete and completed sessions. Backup v4 covers those six. Word Builder persistence remains open.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -212,7 +225,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Seventy-four focused tests pass and six games have Chrome and Android rendered evidence. Full catalog coverage and hardware profiling remain.",
+      "evidence": "Eighty focused tests pass and seven games have Chrome and Android rendered evidence. Full catalog coverage and hardware profiling remain.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -270,12 +283,28 @@
       "verification": "reproduced_and_retested",
       "evidence": "Chrome and Android recovered the same trial index, saved score and exact median. Android exported and imported six scoped games. Old v4 scopes and malformed timing cases passed automated checks.",
       "report": "PRODUCTION_AUDIT.md#aud-018"
+    },
+    {
+      "id": "AUD-019",
+      "priority": "P0",
+      "status": "open",
+      "verification": "verified_in_reference_slice",
+      "evidence": "LAN01 keeps accepted words and scoring in its active screen. Backup v4 covers the six earlier games.",
+      "report": "PRODUCTION_AUDIT.md#aud-019"
+    },
+    {
+      "id": "AUD-020",
+      "priority": "P1",
+      "status": "open",
+      "verification": "verified_in_reference_slice",
+      "evidence": "Verified glyphs, format and solvability for a bounded 243-entry English and 307-entry Vietnamese compilation. Native-speaker review and production lexicon breadth remain.",
+      "report": "PRODUCTION_AUDIT.md#aud-020"
     }
   ],
   "nextTask": {
-    "id": "AUD-002",
-    "title": "Build Word Builder with validated bilingual content",
-    "details": "Verify locale-specific grapheme counts and accepted words, provide accessible tile input and test the full playable flow before counting LAN01. Native-speaker review remains a production gate.",
+    "id": "AUD-019",
+    "title": "Persist accepted Word Builder words and trays",
+    "details": "Validate versioned spellings from exact generated tiles, persist each accepted word and tray end, extend scoped backup, and prove restart and result recovery before Water Sort.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }
