@@ -226,6 +226,12 @@ final _colorSessions = _ReferenceSessions(
   const ColorSessionConflict(),
 );
 
+final _additionSessions = _ReferenceSessions(
+  AdditionDeck.gameId,
+  AdditionSession.decode,
+  const AdditionSessionConflict(),
+);
+
 bool _shouldAdvanceLogic(LogicSession current, LogicSession incoming) {
   if (current.seed != incoming.seed || current.tier != incoming.tier) {
     throw const BackupConflict();
@@ -240,6 +246,12 @@ bool _shouldAdvanceLogic(LogicSession current, LogicSession incoming) {
 }
 
 bool _shouldAdvanceColor(ColorSession current, ColorSession incoming) {
+  if (incoming.isPrefixOf(current)) return false;
+  if (current.isPrefixOf(incoming)) return true;
+  throw const BackupConflict();
+}
+
+bool _shouldAdvanceAddition(AdditionSession current, AdditionSession incoming) {
   if (incoming.isPrefixOf(current)) return false;
   if (current.isPrefixOf(incoming)) return true;
   throw const BackupConflict();

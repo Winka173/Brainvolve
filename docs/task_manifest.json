@@ -67,7 +67,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 53,
+    "automatedTestsPassed": 57,
     "generatedBoardsChecked": 6000,
     "generatedDecksChecked": 6000,
     "pureDomainCoverage": {
@@ -87,8 +87,8 @@
     },
     "mathDomainCoverage": {
       "file": "lib/games/math/quick_addition_rules.dart",
-      "linesHit": 75,
-      "linesFound": 78
+      "linesHit": 77,
+      "linesFound": 80
     },
     "platforms": {
       "android": "release_build_offline_play_checkpoint_recovery_and_document_backup",
@@ -128,7 +128,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "MEM01, LOG01 and ATT02 recovered working and completed sessions in Chrome and Android. Backup v3 covers those games and older versions preserve games outside their scope. SQLite migration, quota rollback and disconnected Chrome relaunch passed. MAT01 persistence is open under AUD-016.",
+      "evidence": "All four playable games recovered in-progress and completed sessions in Chrome and Android. Backup v4 covers those games. Older versions and partial v4 scopes preserve undeclared games. SQLite migration, quota rollback and disconnected Chrome relaunch passed.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -184,7 +184,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Fifty-three focused tests pass and four playable games have Chrome and Android rendered evidence. Local artifact sizes were recorded. Full catalog coverage and hardware profiling remain.",
+      "evidence": "Fifty-seven focused tests pass and four playable games have Chrome and Android rendered evidence. Local artifact sizes were recorded. Full catalog coverage and hardware profiling remain.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -222,16 +222,16 @@
     {
       "id": "AUD-016",
       "priority": "P0",
-      "status": "open",
-      "verification": "verified_in_reference_slice",
-      "evidence": "MAT01 responses live in the screen and the result states its session-only retention scope. Backup v3 excludes MAT01.",
+      "status": "resolved",
+      "verification": "reproduced_and_retested",
+      "evidence": "Chrome and Android restored the next exact expression and saved result after restarts. Android exported and merged all four games using a v4 checksummed file. Automated coverage verifies scope, skips, stale writes and older backups.",
       "report": "PRODUCTION_AUDIT.md#aud-016"
     }
   ],
   "nextTask": {
-    "id": "AUD-016",
-    "title": "Persist Quick Addition sessions and continue Mental Rotation",
-    "details": "Add MAT01 checkpoints and result recovery with ordered responses and skips. Add an explicit backup game scope and verify legacy imports. Then build the Mental Rotation reference game against exact rotation equivalence tests.",
+    "id": "AUD-002",
+    "title": "Build and verify Mental Rotation",
+    "details": "Complete the SPA01 reference against an exact orientation oracle. Verify correct choices, mirror distractors, independent rendered play and localized shape semantics.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

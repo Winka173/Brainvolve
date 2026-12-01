@@ -3,13 +3,21 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import 'quick_addition_rules.dart';
+import 'quick_addition_session.dart';
 
 enum _Stage { setup, question, paused, results }
 
+enum _SaveStatus { unavailable, failed, changed }
+
 class QuickAdditionScreen extends StatefulWidget {
-  const QuickAdditionScreen({super.key, required this.initialSeed});
+  const QuickAdditionScreen({
+    super.key,
+    required this.initialSeed,
+    required this.store,
+  });
 
   final int initialSeed;
+  final AdditionSessionStore store;
 
   @override
   State<QuickAdditionScreen> createState() => _QuickAdditionScreenState();
@@ -28,6 +36,15 @@ class _QuickAdditionScreenState extends State<QuickAdditionScreen> {
   bool _invalid = false;
   bool _practice = false;
   bool _leaving = false;
+  bool _busy = false;
+  bool _temporary = false;
+  bool _restored = false;
+  _SaveStatus? _saveStatus;
+  AdditionSession? _session;
+  AdditionSession? _lastResult;
+  ({int? answer})? _pending;
+
+  bool get _locked => _busy || _saveStatus == _SaveStatus.changed;
 
   bool get _inProgress => _stage == _Stage.question || _stage == _Stage.paused;
   bool get _keyboardFirst =>
@@ -43,6 +60,7 @@ class _QuickAdditionScreenState extends State<QuickAdditionScreen> {
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(onInactive: _pause, onHide: _pause);
+    _load();
   }
 
   @override
@@ -53,13 +71,97 @@ class _QuickAdditionScreenState extends State<QuickAdditionScreen> {
     super.dispose();
   }
 
-  void _start({bool practice = false, bool freshSeed = false}) {
-    if (freshSeed) _seed = (_seed - 1 + 104729) % AdditionDeck.maxSeed + 1;
-    _practice = practice;
-    _run = practice
-        ? null
-        : AdditionRun(AdditionDeck.generate(seed: _seed, tier: _tier));
-    _newQuestion();
+  Future<void> _load() => _storageAction(() async {
+    final active = await widget.store.activeAddition();
+    final latest = await widget.store.latestAdditionResult();
+    if (!mounted) return;
+    _lastResult = latest;
+    _session = null;
+    _pending = null;
+    _temporary = false;
+    if (active == null) {
+      setState(() => _stage = _Stage.setup);
+    } else {
+      _restore(active);
+    }
+  }, opening: true);
+
+  Future<void> _storageAction(
+    Future<void> Function() action, {
+    bool opening = false,
+  }) async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _saveStatus = null;
+    });
+    try {
+      await action();
+    } on AdditionSessionConflict {
+      if (mounted) setState(() => _saveStatus = _SaveStatus.changed);
+    } on Exception {
+      if (mounted) {
+        setState(() {
+          _saveStatus = opening ? _SaveStatus.unavailable : _SaveStatus.failed;
+          if (opening) {
+            _stage = _Stage.setup;
+            _pending = null;
+            _session = null;
+          }
+        });
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  void _apply(AdditionSession session) {
+    _session = session;
+    _seed = session.seed;
+    _tier = session.tier;
+    _run = session.replay();
+    _practice = false;
+    if (session.completedMs != null) _lastResult = session;
+  }
+
+  void _restore(AdditionSession session) {
+    _input.clear();
+    setState(() {
+      _apply(session);
+      _invalid = false;
+      _graded = null;
+      _restored = true;
+      _stage = _Stage.paused;
+    });
+  }
+
+  Future<void> _start({bool practice = false, bool freshSeed = false}) async {
+    final seed = freshSeed
+        ? (_seed - 1 + 104729) % AdditionDeck.maxSeed + 1
+        : _seed;
+    if (practice || _temporary) {
+      _seed = seed;
+      _session = null;
+      _practice = practice;
+      _run = practice
+          ? null
+          : AdditionRun(AdditionDeck.generate(seed: seed, tier: _tier));
+      _newQuestion();
+      return;
+    }
+    await _storageAction(() async {
+      final session = await widget.store.startAddition(seed: seed, tier: _tier);
+      if (!mounted) return;
+      if (session.revision != 0 ||
+          session.seed != seed ||
+          session.tier != _tier ||
+          WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
+        _restore(session);
+      } else {
+        _apply(session);
+        _newQuestion();
+      }
+    });
   }
 
   void _newQuestion() {
@@ -68,31 +170,72 @@ class _QuickAdditionScreenState extends State<QuickAdditionScreen> {
       _stage = _Stage.question;
       _graded = null;
       _invalid = false;
+      _restored = false;
+    });
+    _focusAnswerAfterFrame();
+  }
+
+  void _focusAnswerAfterFrame() {
+    if (!_keyboardFirst) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted &&
+          _stage == _Stage.question &&
+          _graded == null &&
+          _pending == null) {
+        _inputFocus.requestFocus();
+      }
     });
   }
 
+  void _resume() {
+    setState(() {
+      _stage = _Stage.question;
+      _restored = false;
+    });
+    _focusAnswerAfterFrame();
+  }
+
   void _respond({bool skip = false}) {
-    if (_stage != _Stage.question || _graded != null) return;
+    if (_stage != _Stage.question ||
+        _graded != null ||
+        _pending != null ||
+        _locked) {
+      return;
+    }
     final run = _run;
     try {
-      final result = run == null
-          ? AdditionRun.grade(
-              _practiceQuestion,
-              skip ? null : AdditionRun.parseAnswer(_input.text),
-            )
-          : skip
-          ? run.skip()
-          : run.answer(_input.text);
-      _inputFocus.unfocus();
-      setState(() {
-        _invalid = false;
-        _graded = result;
-      });
+      final answer = skip ? null : AdditionRun.parseAnswer(_input.text);
+      if (_session == null) {
+        _showGrade(
+          run == null
+              ? AdditionRun.grade(_practiceQuestion, answer)
+              : run.record(answer),
+        );
+      } else {
+        _pending = (answer: answer);
+        _saveAnswer();
+      }
     } on FormatException {
       setState(() => _invalid = true);
       _inputFocus.requestFocus();
     }
   }
+
+  void _showGrade(AdditionResult result) {
+    _inputFocus.unfocus();
+    setState(() {
+      _invalid = false;
+      _graded = result;
+    });
+  }
+
+  Future<void> _saveAnswer() => _storageAction(() async {
+    final saved = await widget.store.saveAddition(_session!, _pending!.answer);
+    if (!mounted) return;
+    _apply(saved);
+    _pending = null;
+    _showGrade(_run!.lastResult!);
+  });
 
   void _next() {
     if (_graded == null) return;
@@ -112,7 +255,7 @@ class _QuickAdditionScreenState extends State<QuickAdditionScreen> {
   }
 
   Future<void> _leave(AppLocalizations copy) async {
-    if (!_inProgress || _leaving) return;
+    if (!_inProgress || _leaving || _busy || _session != null) return;
     _leaving = true;
     final wasPaused = _stage == _Stage.paused;
     _pause();
@@ -143,11 +286,41 @@ class _QuickAdditionScreenState extends State<QuickAdditionScreen> {
     }
   }
 
+  Future<void> _discard(AppLocalizations copy) async {
+    final session = _session;
+    if (session == null || _locked) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(copy.discardTitle),
+        content: Text(copy.quitBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(copy.discardSession),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || confirmed != true) return;
+    await _storageAction(() async {
+      await widget.store.discardAddition(session);
+      if (!mounted) return;
+      _session = null;
+      _pending = null;
+      setState(() => _stage = _Stage.setup);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return PopScope<void>(
-      canPop: !_inProgress,
+      canPop: !_busy && (!_inProgress || _session != null),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _leave(copy);
       },
@@ -170,12 +343,25 @@ class _QuickAdditionScreenState extends State<QuickAdditionScreen> {
               constraints: const BoxConstraints(maxWidth: 570),
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(24, 14, 24, 28),
-                child: switch (_stage) {
-                  _Stage.setup => _setup(copy),
-                  _Stage.question => _question(copy),
-                  _Stage.paused => _pauseView(copy),
-                  _Stage.results => _results(copy),
-                },
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (_saveStatus case final status?) _notice(copy, status),
+                    if (_busy && _stage == _Stage.setup)
+                      Center(
+                        child: CircularProgressIndicator(
+                          semanticsLabel: copy.loadingSession,
+                        ),
+                      )
+                    else
+                      switch (_stage) {
+                        _Stage.setup => _setup(copy),
+                        _Stage.question => _question(copy),
+                        _Stage.paused => _pauseView(copy),
+                        _Stage.results => _results(copy),
+                      },
+                  ],
+                ),
               ),
             ),
           ),
@@ -183,6 +369,33 @@ class _QuickAdditionScreenState extends State<QuickAdditionScreen> {
       ),
     );
   }
+
+  Widget _notice(AppLocalizations copy, _SaveStatus status) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          liveRegion: true,
+          child: Text(switch (status) {
+            _SaveStatus.unavailable => copy.storageUnavailable,
+            _SaveStatus.failed => copy.storageWriteFailed,
+            _SaveStatus.changed => copy.storageChanged,
+          }),
+        ),
+        if (_pending != null && status == _SaveStatus.failed)
+          TextButton(
+            onPressed: _busy ? null : _saveAnswer,
+            child: Text(copy.retrySaveAnswer),
+          ),
+        if (status != _SaveStatus.failed)
+          TextButton(
+            onPressed: _busy ? null : _load,
+            child: Text(copy.reloadSession),
+          ),
+      ],
+    ),
+  );
 
   Widget _setup(AppLocalizations copy) {
     final theme = Theme.of(context);
@@ -226,19 +439,46 @@ class _QuickAdditionScreenState extends State<QuickAdditionScreen> {
                   AdditionTier.advanced => copy.advanced,
                 }),
                 selected: _tier == tier,
-                onSelected: (_) => setState(() => _tier = tier),
+                onSelected: _locked
+                    ? null
+                    : (_) => setState(() => _tier = tier),
               ),
           ],
         ),
         const SizedBox(height: 8),
         Text(copy.addDifficultyHint(_tier.digits, _tier.rounds)),
         const SizedBox(height: 16),
-        FilledButton(onPressed: _start, child: Text(copy.start)),
+        if (_saveStatus == _SaveStatus.unavailable || _temporary)
+          FilledButton(
+            onPressed: _locked
+                ? null
+                : () {
+                    _temporary = true;
+                    _saveStatus = null;
+                    _start();
+                  },
+            child: Text(copy.logicTemporary),
+          )
+        else
+          FilledButton(
+            onPressed: _locked ? null : _start,
+            child: Text(copy.start),
+          ),
         const SizedBox(height: 8),
         OutlinedButton(
-          onPressed: () => _start(practice: true),
+          onPressed: _locked ? null : () => _start(practice: true),
           child: Text(copy.tutorial),
         ),
+        if (_lastResult case final result?)
+          TextButton(
+            onPressed: _locked
+                ? null
+                : () => setState(() {
+                    _apply(result);
+                    _stage = _Stage.results;
+                  }),
+            child: Text(copy.lastResult),
+          ),
       ],
     );
   }
@@ -293,6 +533,7 @@ class _QuickAdditionScreenState extends State<QuickAdditionScreen> {
             autofocus: _keyboardFirst,
             controller: _input,
             focusNode: _inputFocus,
+            readOnly: _locked || _pending != null,
             keyboardType: TextInputType.number,
             textInputAction: TextInputAction.done,
             onEditingComplete: _respond,
@@ -306,10 +547,15 @@ class _QuickAdditionScreenState extends State<QuickAdditionScreen> {
             ),
           ),
           const SizedBox(height: 14),
-          FilledButton(onPressed: _respond, child: Text(copy.check)),
+          FilledButton(
+            onPressed: _locked || _pending != null ? null : _respond,
+            child: Text(copy.check),
+          ),
           if (!_practice)
             TextButton(
-              onPressed: () => _respond(skip: true),
+              onPressed: _locked || _pending != null
+                  ? null
+                  : () => _respond(skip: true),
               child: Text(copy.addSkip),
             ),
         ] else ...[
@@ -364,12 +610,20 @@ class _QuickAdditionScreenState extends State<QuickAdditionScreen> {
         style: Theme.of(context).textTheme.headlineMedium,
       ),
       const SizedBox(height: 8),
-      Text(copy.pauseHelp, textAlign: TextAlign.center),
+      Text(
+        _restored ? copy.addRestored(_run!.answered) : copy.pauseHelp,
+        textAlign: TextAlign.center,
+      ),
       const SizedBox(height: 18),
       FilledButton(
-        onPressed: () => setState(() => _stage = _Stage.question),
+        onPressed: _locked ? null : _resume,
         child: Text(copy.resume),
       ),
+      if (_session != null && _session!.completedMs == null)
+        TextButton(
+          onPressed: _locked ? null : () => _discard(copy),
+          child: Text(copy.discardSession),
+        ),
     ],
   );
 
@@ -418,15 +672,22 @@ class _QuickAdditionScreenState extends State<QuickAdditionScreen> {
           ),
         ),
         const SizedBox(height: 14),
-        Text(copy.addSessionOnly),
-        const SizedBox(height: 16),
+        if (_temporary) ...[
+          Text(copy.addSessionOnly),
+          const SizedBox(height: 16),
+        ],
         FilledButton(
-          onPressed: () => _start(freshSeed: true),
+          onPressed: _locked ? null : () => _start(freshSeed: true),
           child: Text(copy.addAgain),
         ),
         const SizedBox(height: 8),
         OutlinedButton(
-          onPressed: () => setState(() => _stage = _Stage.setup),
+          onPressed: _locked
+              ? null
+              : () => setState(() {
+                  _session = null;
+                  _stage = _Stage.setup;
+                }),
           child: Text(copy.addSetup),
         ),
       ],

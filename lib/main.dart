@@ -15,6 +15,7 @@ void main() {
       sessionStore: store,
       logicStore: store,
       colorStore: store,
+      additionStore: store,
       backupStore: store,
       backupFiles: platformBackupFiles(),
     ),

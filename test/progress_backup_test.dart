@@ -94,14 +94,25 @@ void main() {
       final envelope =
           jsonDecode(utf8.decode((await sample()).encode()))
               as Map<String, dynamic>;
-      final rows = jsonDecode(envelope['payload'] as String) as List<dynamic>;
+      final payload =
+          jsonDecode(envelope['payload'] as String) as Map<String, dynamic>;
+      final rows = payload['sessions'] as List<dynamic>;
       expect(
-        () => decodePayload(envelope, [...rows, rows.first]),
+        () => decodePayload(envelope, {
+          ...payload,
+          'sessions': [...rows, rows.first],
+        }),
         throwsFormatException,
       );
       final first = Map<String, dynamic>.from(rows.first as Map);
       first['premium'] = true;
-      expect(() => decodePayload(envelope, [first]), throwsFormatException);
+      expect(
+        () => decodePayload(envelope, {
+          ...payload,
+          'sessions': [first],
+        }),
+        throwsFormatException,
+      );
       first.remove('premium');
       first['rounds'] = [
         [999],
@@ -110,7 +121,13 @@ void main() {
         [],
         [],
       ];
-      expect(() => decodePayload(envelope, [first]), throwsFormatException);
+      expect(
+        () => decodePayload(envelope, {
+          ...payload,
+          'sessions': [first],
+        }),
+        throwsFormatException,
+      );
     },
   );
 
@@ -291,7 +308,7 @@ ProgressBackup decodeMap(Map<String, dynamic> envelope) =>
       Uint8List.fromList(utf8.encode(jsonEncode(envelope))),
     );
 
-ProgressBackup decodePayload(Map<String, dynamic> base, List<dynamic> rows) {
+ProgressBackup decodePayload(Map<String, dynamic> base, Object rows) {
   final payload = jsonEncode(rows);
   return decodeMap({
     ...base,

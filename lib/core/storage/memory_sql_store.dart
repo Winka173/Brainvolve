@@ -8,6 +8,8 @@ import '../../games/attention/color_conflict_session.dart';
 import '../../games/framework/reference_session.dart';
 import '../../games/logic/logic_grid_rules.dart';
 import '../../games/logic/logic_session.dart';
+import '../../games/math/quick_addition_rules.dart';
+import '../../games/math/quick_addition_session.dart';
 import '../../games/memory/memory_grid_rules.dart';
 import '../../games/memory/memory_session_store.dart';
 import 'progress_backup.dart';
@@ -69,6 +71,7 @@ final class MemorySqlStore
       rows.map(_backupEntry),
       logicSessions: await _logicSessions.export(db),
       colorSessions: await _colorSessions.export(db),
+      additionSessions: await _additionSessions.export(db),
     );
   });
 
@@ -90,13 +93,21 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceColor,
     );
+    final addition = await _additionSessions.restore(
+      db,
+      backup.additionSessions,
+      mode,
+      _shouldAdvanceAddition,
+    );
     return (
-      added: memory.added + logic.added + color.added,
-      updated: memory.updated + logic.updated + color.updated,
+      added: memory.added + logic.added + color.added + addition.added,
+      updated:
+          memory.updated + logic.updated + color.updated + addition.updated,
       keptLocalActive:
           memory.keptLocalActive ||
           logic.keptLocalActive ||
-          color.keptLocalActive,
+          color.keptLocalActive ||
+          addition.keptLocalActive,
     );
   });
 

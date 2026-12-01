@@ -11,7 +11,7 @@ from xml.etree import ElementTree
 
 from playwright.sync_api import expect, sync_playwright
 
-from web_smoke import QuietHandler, button, capture, press, start_page
+from web_smoke import QuietHandler, button, capture, enable_semantics, press, start_page
 
 
 EQUATION = re.compile(r"Calculate (\d+) plus (\d+)")
@@ -52,14 +52,27 @@ def chrome(build, evidence):
                     expect(equation).to_be_visible()
                     if index == 0:
                         capture(page, equation, "web-quick-addition-active-en", evidence)
+                    if index == 1:
+                        original = EQUATION.search(equation.aria_snapshot()).group()
+                        page.reload(wait_until="networkidle")
+                        enable_semantics(page)
+                        press(page, "Play Quick Addition")
+                        capture(page, button(page, "Resume"), "web-quick-addition-recovery-en", evidence)
+                        press(page, "Resume")
+                        expect(equation).to_have_accessible_name(original)
                     expect(field).to_be_focused()
                     page.keyboard.type(solve(equation.aria_snapshot()))
                     page.keyboard.press("Enter")
                     press(page, "See results" if index == 11 else "Next round")
                 expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
                 capture(page, button(page, "Play another session"), "web-quick-addition-result-en", evidence)
+                page.reload(wait_until="networkidle")
+                enable_semantics(page)
+                press(page, "Play Quick Addition")
+                press(page, "View last result")
+                expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
                 assert not external and not errors, (external, errors)
-                print("Chrome EN: rejected decimal entry and solved all 12 rendered equations using keyboard input at 100/100.")
+                print("Chrome EN: corrected invalid input by keyboard, recovered the exact next expression after reload and reopened the persisted 100/100 result.")
 
                 narrow, external, errors = start_page(browser, url, viewport={"width": 393, "height": 824}, locale="vi-VN", color_scheme="dark")
                 press(narrow, "Chơi Cộng nhanh")
@@ -101,15 +114,27 @@ def android(serial, evidence):
     def capture_android(name):
         (evidence / f"{name}.png").write_bytes(adb("exec-out", "screencap", "-p"))
 
-    adb("shell", "am", "force-stop", package)
-    adb("shell", "am", "start", "-W", "-n", f"{package}/.MainActivity")
-    tap("Play Quick Addition", scroll=True)
+    def open_game():
+        adb("shell", "am", "force-stop", package)
+        adb("shell", "am", "start", "-W", "-n", f"{package}/.MainActivity")
+        tap("Play Quick Addition", scroll=True)
+
+    open_game()
+    if "Discard saved session" in snapshot():
+        tap("Discard saved session")
+        tap("Discard saved session")
     tap("Start session")
     for index in range(12):
         rendered = snapshot()
         assert f"Round {index+1} of 12" in rendered, rendered
         if index == 0:
             capture_android("android-quick-addition-active")
+        if index == 1:
+            open_game()
+            assert "Your saved session has one completed question." in snapshot()
+            capture_android("android-quick-addition-recovery")
+            tap("Resume")
+            assert EQUATION.search(snapshot()).group() == EQUATION.search(rendered).group()
         tap("Your answer", class_name="android.widget.EditText")
         adb("shell", "input", "text", solve(rendered))
         adb("shell", "input", "keyevent", "4")
@@ -117,7 +142,10 @@ def android(serial, evidence):
         tap("See results" if index == 11 else "Next round", scroll=True)
     assert "100 / 100" in snapshot()
     capture_android("android-quick-addition-result")
-    print("Android emulator: solved and entered the exact integer sum for all 12 rendered equations at 100/100.")
+    open_game()
+    tap("View last result")
+    assert "100 / 100" in snapshot()
+    print("Android emulator: restored the next expression after force-stop and reopened the persisted 100/100 result after a second process restart.")
 
 
 def main():

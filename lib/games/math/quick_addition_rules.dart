@@ -141,6 +141,7 @@ final class AdditionRun {
   final _results = <AdditionResult>[];
 
   int get answered => _results.length;
+  AdditionResult? get lastResult => _results.lastOrNull;
   bool get complete => answered == deck.questions.length;
   AdditionQuestion get question => deck.questions[answered];
   int get correct => _results.where((result) => result.correct).length;
@@ -161,12 +162,15 @@ final class AdditionRun {
     correct: response == question.answer,
   );
 
-  AdditionResult answer(String text) => _record(parseAnswer(text));
+  AdditionResult answer(String text) => record(parseAnswer(text));
 
-  AdditionResult skip() => _record(null);
+  AdditionResult skip() => record(null);
 
-  AdditionResult _record(int? response) {
+  AdditionResult record(int? response) {
     if (complete) throw StateError('This run is complete.');
+    if (response != null) {
+      RangeError.checkValueInInterval(response, 0, 9999, 'response');
+    }
     final result = grade(question, response);
     _results.add(result);
     return result;

@@ -1,10 +1,15 @@
+import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/games/math/quick_addition_rules.dart';
 import 'package:cognivia/games/math/quick_addition_screen.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  late MemorySqlStore store;
+  setUp(() => store = MemorySqlStore(NativeDatabase.memory()));
+  tearDown(() => store.close());
   Future<void> open(WidgetTester tester, Locale locale) async {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpWidget(
@@ -12,7 +17,7 @@ void main() {
         locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: const QuickAdditionScreen(initialSeed: 85),
+        home: QuickAdditionScreen(initialSeed: 85, store: store),
       ),
     );
     await tester.pumpAndSettle();

@@ -45,6 +45,7 @@ void main() {
           sessionStore: store,
           logicStore: store,
           colorStore: store,
+          additionStore: store,
           backupStore: store,
           backupFiles: files,
         ),
@@ -72,7 +73,7 @@ void main() {
       await tap('Prepare backup file');
       await tap('Save backup file');
       final exported = ProgressBackup.decode(files.output!);
-      expect(exported.version, 3);
+      expect(exported.version, 4);
       expect(exported.active!.session.id, session.id);
       expect(exported.active!.session.rounds, session.rounds);
     },

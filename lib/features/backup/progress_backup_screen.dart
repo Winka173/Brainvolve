@@ -4,6 +4,10 @@ import 'package:flutter/material.dart';
 
 import '../../core/storage/backup_files.dart';
 import '../../core/storage/progress_backup.dart';
+import '../../games/attention/color_conflict_rules.dart';
+import '../../games/logic/logic_grid_rules.dart';
+import '../../games/math/quick_addition_rules.dart';
+import '../../games/memory/memory_session_store.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 enum _Message { exported, invalid, tooLarge, conflict, unavailable }
@@ -81,13 +85,19 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
   Future<void> _restore(RestoreMode mode) async {
     if (mode == RestoreMode.replace) {
       final copy = AppLocalizations.of(context);
+      final preview = _preview!;
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (dialogContext) => AlertDialog(
           title: Text(copy.backupReplaceTitle),
-          content: Text(switch (_preview!.version) {
+          content: Text(switch (preview.version) {
             1 => copy.backupReplaceLegacy,
             2 => copy.backupReplaceV2,
+            3 => copy.backupReplaceV3,
+            _
+                when preview.coveredGames.length <
+                    ProgressBackup.supportedGames.length =>
+              copy.backupReplaceScoped,
             _ => copy.backupReplaceBody,
           }),
           actions: [
@@ -190,6 +200,27 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
                             ),
                           if (backup.version == 1) Text(copy.backupLegacyScope),
                           if (backup.version == 2) Text(copy.backupV2Scope),
+                          if (backup.version == 3) Text(copy.backupV3Scope),
+                          if (backup.version == 4 &&
+                              backup.coveredGames.length <
+                                  ProgressBackup.supportedGames.length) ...[
+                            const SizedBox(height: 8),
+                            Text(copy.backupGameScope),
+                            Text(
+                              backup.coveredGames
+                                  .map(
+                                    (id) => switch (id) {
+                                      MemorySession.gameId => copy.memory,
+                                      LogicPuzzle.gameId => copy.logicTitle,
+                                      ColorConflictDeck.gameId =>
+                                        copy.colorTitle,
+                                      AdditionDeck.gameId => copy.addTitle,
+                                      _ => id,
+                                    },
+                                  )
+                                  .join(', '),
+                            ),
+                          ],
                           const SizedBox(height: 12),
                           Text(copy.backupMergeHelp),
                         ],

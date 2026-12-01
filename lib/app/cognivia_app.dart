@@ -14,6 +14,7 @@ import '../games/logic/logic_grid_screen.dart';
 import '../games/logic/logic_session.dart';
 import '../games/math/quick_addition_rules.dart';
 import '../games/math/quick_addition_screen.dart';
+import '../games/math/quick_addition_session.dart';
 import '../games/memory/memory_grid_screen.dart';
 import '../games/memory/memory_session_store.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -24,6 +25,7 @@ class CogniviaApp extends StatefulWidget {
     required this.sessionStore,
     required this.logicStore,
     required this.colorStore,
+    required this.additionStore,
     required this.backupStore,
     required this.backupFiles,
   });
@@ -31,6 +33,7 @@ class CogniviaApp extends StatefulWidget {
   final MemorySessionStore sessionStore;
   final LogicSessionStore logicStore;
   final ColorSessionStore colorStore;
+  final AdditionSessionStore additionStore;
   final ProgressBackupStore backupStore;
   final BackupFiles backupFiles;
 
@@ -55,6 +58,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
         sessionStore: widget.sessionStore,
         logicStore: widget.logicStore,
         colorStore: widget.colorStore,
+        additionStore: widget.additionStore,
         openBackup: (context) => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => ProgressBackupScreen(
@@ -75,6 +79,7 @@ class _Home extends StatelessWidget {
     required this.sessionStore,
     required this.logicStore,
     required this.colorStore,
+    required this.additionStore,
     required this.openBackup,
   });
 
@@ -82,6 +87,7 @@ class _Home extends StatelessWidget {
   final MemorySessionStore sessionStore;
   final LogicSessionStore logicStore;
   final ColorSessionStore colorStore;
+  final AdditionSessionStore additionStore;
   final ValueChanged<BuildContext> openBackup;
 
   @override
@@ -133,6 +139,7 @@ class _Home extends StatelessWidget {
         MaterialPageRoute<void>(
           builder: (_) => QuickAdditionScreen(
             initialSeed: Random().nextInt(AdditionDeck.maxSeed) + 1,
+            store: additionStore,
           ),
         ),
       ),

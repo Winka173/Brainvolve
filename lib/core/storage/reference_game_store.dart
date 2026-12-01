@@ -1,6 +1,7 @@
 part of 'memory_sql_store.dart';
 
-mixin _ReferenceGameStore implements LogicSessionStore, ColorSessionStore {
+mixin _ReferenceGameStore
+    implements LogicSessionStore, ColorSessionStore, AdditionSessionStore {
   Future<_SessionDatabase> _connect();
   Future<T> _transaction<T>(Future<T> Function(_SessionDatabase) action);
 
@@ -112,4 +113,42 @@ mixin _ReferenceGameStore implements LogicSessionStore, ColorSessionStore {
   @override
   Future<void> discardColor(ColorSession session) =>
       _transaction((db) => _colorSessions.discard(db, session));
+
+  @override
+  Future<AdditionSession?> activeAddition() async =>
+      _additionSessions.active(await _connect());
+
+  @override
+  Future<AdditionSession?> latestAdditionResult() async =>
+      _additionSessions.latest(await _connect());
+
+  @override
+  Future<AdditionSession> startAddition({
+    required int seed,
+    required AdditionTier tier,
+  }) => _transaction(
+    (db) => _additionSessions.begin(
+      db,
+      (id) =>
+          AdditionSession(id: id, seed: seed, tier: tier, answers: const []),
+    ),
+  );
+
+  @override
+  Future<AdditionSession> saveAddition(
+    AdditionSession previous,
+    int? response,
+  ) {
+    final next = previous.advance(
+      response,
+      DateTime.now().millisecondsSinceEpoch,
+    );
+    return _transaction(
+      (db) => _additionSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardAddition(AdditionSession session) =>
+      _transaction((db) => _additionSessions.discard(db, session));
 }

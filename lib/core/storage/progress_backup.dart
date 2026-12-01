@@ -8,6 +8,8 @@ import '../../games/attention/color_conflict_session.dart';
 import '../../games/framework/reference_session.dart';
 import '../../games/logic/logic_grid_rules.dart';
 import '../../games/logic/logic_session.dart';
+import '../../games/math/quick_addition_rules.dart';
+import '../../games/math/quick_addition_session.dart';
 import '../../games/memory/memory_grid_rules.dart';
 import '../../games/memory/memory_session_store.dart';
 
@@ -38,19 +40,40 @@ final class ProgressBackup {
     Iterable<ProgressEntry> entries, {
     Iterable<LogicSession>? logicSessions,
     Iterable<ColorSession>? colorSessions,
+    Iterable<AdditionSession>? additionSessions,
+  }) : this._(
+         entries,
+         logicSessions,
+         colorSessions,
+         additionSessions,
+         scoped: additionSessions != null,
+       );
+
+  ProgressBackup._(
+    Iterable<ProgressEntry> entries,
+    Iterable<LogicSession>? logicSessions,
+    Iterable<ColorSession>? colorSessions,
+    Iterable<AdditionSession>? additionSessions, {
+    required bool scoped,
   }) : entries = List.unmodifiable(entries),
+       _scoped = scoped,
        logicSessions = logicSessions == null
            ? null
            : List.unmodifiable(logicSessions),
        colorSessions = colorSessions == null
            ? null
-           : List.unmodifiable(colorSessions) {
+           : List.unmodifiable(colorSessions),
+       additionSessions = additionSessions == null
+           ? null
+           : List.unmodifiable(additionSessions) {
     final logic = this.logicSessions ?? const <LogicSession>[];
     final color = this.colorSessions ?? const <ColorSession>[];
-    if (colorSessions != null && logicSessions == null) {
+    final addition = this.additionSessions ?? const <AdditionSession>[];
+    if (!scoped && colorSessions != null && logicSessions == null) {
       throw ArgumentError('Version 3 backup must describe Logic Grid.');
     }
-    if (this.entries.length + logic.length + color.length > maxSessions) {
+    if (this.entries.length + logic.length + color.length + addition.length >
+        maxSessions) {
       throw const BackupTooLarge();
     }
     final ids = <String>{};
@@ -72,6 +95,7 @@ final class ProgressBackup {
     }
     _validateReference(logic);
     _validateReference(color);
+    _validateReference(addition);
   }
 
   static void _validateReference(List<ReferenceSession> sessions) {
@@ -86,20 +110,37 @@ final class ProgressBackup {
   }
 
   static const format = 'cognivia-progress';
-  static const latestVersion = 3;
+  static const latestVersion = 4;
   static const maxBytes = 4 * 1024 * 1024;
   static const maxSessions = 10000;
   static const fileName = 'cognivia-progress.json';
+  static const supportedGames = {
+    MemorySession.gameId,
+    LogicPuzzle.gameId,
+    ColorConflictDeck.gameId,
+    AdditionDeck.gameId,
+  };
 
   final List<ProgressEntry> entries;
   final List<LogicSession>? logicSessions;
   final List<ColorSession>? colorSessions;
+  final List<AdditionSession>? additionSessions;
+  final bool _scoped;
 
-  int get version => colorSessions != null
+  int get version => _scoped
       ? latestVersion
+      : colorSessions != null
+      ? 3
       : logicSessions != null
       ? 2
       : 1;
+
+  Set<String> get coveredGames => {
+    MemorySession.gameId,
+    if (logicSessions != null) LogicPuzzle.gameId,
+    if (colorSessions != null) ColorConflictDeck.gameId,
+    if (additionSessions != null) AdditionDeck.gameId,
+  };
 
   ProgressEntry? get active =>
       entries.where((entry) => entry.completedMs == null).firstOrNull;
@@ -109,16 +150,21 @@ final class ProgressBackup {
       (logicSessions?.where((session) => session.completedMs == null).length ??
           0) +
       (colorSessions?.where((session) => session.completedMs == null).length ??
+          0) +
+      (additionSessions
+              ?.where((session) => session.completedMs == null)
+              .length ??
           0);
 
   int get completedCount =>
       entries.length +
       (logicSessions?.length ?? 0) +
-      (colorSessions?.length ?? 0) -
+      (colorSessions?.length ?? 0) +
+      (additionSessions?.length ?? 0) -
       activeCount;
 
   Uint8List encode() {
-    final payload = jsonEncode([
+    final rows = [
       for (final entry in entries)
         {
           'game': MemorySession.gameId,
@@ -138,7 +184,12 @@ final class ProgressBackup {
         session.toRow(),
       for (final session in colorSessions ?? const <ColorSession>[])
         session.toRow(),
-    ]);
+      for (final session in additionSessions ?? const <AdditionSession>[])
+        session.toRow(),
+    ];
+    final payload = jsonEncode(
+      _scoped ? {'games': coveredGames.toList(), 'sessions': rows} : rows,
+    );
     final bytes = utf8.encode(
       jsonEncode({
         'format': format,
@@ -171,24 +222,51 @@ final class ProgressBackup {
     if (sha256.convert(utf8.encode(payload)).toString() != envelope['sha256']) {
       throw const FormatException('Backup checksum mismatch.');
     }
-    final data = _decodeJson(payload);
+    final decoded = _decodeJson(payload);
+    final scoped = version == latestVersion;
+    final Set<String> games;
+    final Object? data;
+    if (scoped) {
+      final scope = _record(decoded, const {'games', 'sessions'});
+      final listed = scope['games'];
+      if (listed is! List ||
+          listed.length > supportedGames.length ||
+          !listed.every(supportedGames.contains) ||
+          listed.toSet().length != listed.length ||
+          !listed.contains(MemorySession.gameId)) {
+        throw const FormatException('Invalid backup game scope.');
+      }
+      games = listed.cast<String>().toSet();
+      data = scope['sessions'];
+    } else {
+      games = {
+        MemorySession.gameId,
+        if (version >= 2) LogicPuzzle.gameId,
+        if (version >= 3) ColorConflictDeck.gameId,
+      };
+      data = decoded;
+    }
     if (data is! List) throw const FormatException('Invalid backup rows.');
     if (data.length > maxSessions) throw const BackupTooLarge();
 
     final memory = <ProgressEntry>[];
     final logic = <LogicSession>[];
     final color = <ColorSession>[];
+    final addition = <AdditionSession>[];
     for (final value in data) {
-      if (version >= 2 &&
-          value is Map<String, dynamic> &&
-          value['game'] == LogicPuzzle.gameId) {
+      if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
+        throw const FormatException('Backup row is outside the game scope.');
+      }
+      if (value['game'] == LogicPuzzle.gameId) {
         logic.add(LogicSession.decode(value));
         continue;
       }
-      if (version >= 3 &&
-          value is Map<String, dynamic> &&
-          value['game'] == ColorConflictDeck.gameId) {
+      if (value['game'] == ColorConflictDeck.gameId) {
         color.add(ColorSession.decode(value));
+        continue;
+      }
+      if (value['game'] == AdditionDeck.gameId) {
+        addition.add(AdditionSession.decode(value));
         continue;
       }
       final row = _record(value, const {
@@ -228,10 +306,12 @@ final class ProgressBackup {
         completedMs: completedMs as int?,
       ));
     }
-    return ProgressBackup(
+    return ProgressBackup._(
       memory,
-      logicSessions: version >= 2 ? logic : null,
-      colorSessions: version >= 3 ? color : null,
+      games.contains(LogicPuzzle.gameId) ? logic : null,
+      games.contains(ColorConflictDeck.gameId) ? color : null,
+      games.contains(AdditionDeck.gameId) ? addition : null,
+      scoped: scoped,
     );
   }
 
@@ -245,7 +325,7 @@ final class ProgressBackup {
   }
 
   static Object? _decodeJson(String text) {
-    // The format uses at most four levels. Bound nesting before invoking JSON.
+    // The scoped payload adds one level to the legacy sessions array.
     var depth = 0;
     var inString = false;
     var escaped = false;
@@ -262,7 +342,7 @@ final class ProgressBackup {
       } else if (code == 34) {
         inString = true;
       } else if (code == 123 || code == 91) {
-        if (++depth > 4) {
+        if (++depth > 5) {
           throw const FormatException('Backup nesting exceeds limit.');
         }
       } else if (code == 125 || code == 93) {

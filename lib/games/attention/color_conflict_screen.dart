@@ -488,7 +488,7 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
         else if (_pending != null)
           TextButton(
             onPressed: _busy ? null : _saveAnswer,
-            child: Text(copy.colorRetrySave),
+            child: Text(copy.retrySaveAnswer),
           ),
       ],
     ),

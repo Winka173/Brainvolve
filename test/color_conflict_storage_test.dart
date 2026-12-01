@@ -146,8 +146,13 @@ void main() {
         elapsed: initial.tier.deadline,
         timingEligible: true,
       );
+      final exported = await source.exportProgress();
       final v3 = ProgressBackup.decode(
-        (await source.exportProgress()).encode(),
+        ProgressBackup(
+          exported.entries,
+          logicSessions: exported.logicSessions,
+          colorSessions: exported.colorSessions,
+        ).encode(),
       );
       expect(v3.version, 3);
       expect(v3.colorSessions!.single.replay().timeouts, 1);
