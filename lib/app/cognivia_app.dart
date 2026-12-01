@@ -12,6 +12,8 @@ import '../games/attention/color_conflict_session.dart';
 import '../games/logic/logic_grid_rules.dart';
 import '../games/logic/logic_grid_screen.dart';
 import '../games/logic/logic_session.dart';
+import '../games/math/quick_addition_rules.dart';
+import '../games/math/quick_addition_screen.dart';
 import '../games/memory/memory_grid_screen.dart';
 import '../games/memory/memory_session_store.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -126,6 +128,17 @@ class _Home extends StatelessWidget {
       icon: const Icon(Icons.palette_outlined),
       label: Text(copy.colorPlay),
     );
+    final additionButton = OutlinedButton.icon(
+      onPressed: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => QuickAdditionScreen(
+            initialSeed: Random().nextInt(AdditionDeck.maxSeed) + 1,
+          ),
+        ),
+      ),
+      icon: const Icon(Icons.calculate_outlined),
+      label: Text(copy.addPlay),
+    );
 
     return Scaffold(
       body: SafeArea(
@@ -199,6 +212,8 @@ class _Home extends StatelessWidget {
                           const SizedBox(height: 10),
                           colorButton,
                           const SizedBox(height: 10),
+                          additionButton,
+                          const SizedBox(height: 10),
                           backupButton,
                         ],
                       ],
@@ -227,6 +242,8 @@ class _Home extends StatelessWidget {
                               logicButton,
                               const SizedBox(height: 10),
                               colorButton,
+                              const SizedBox(height: 10),
+                              additionButton,
                               const SizedBox(height: 10),
                               backupButton,
                             ],

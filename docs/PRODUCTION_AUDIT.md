@@ -209,3 +209,29 @@ Color Conflict raised the count to **3 playable, 3 free, 0 production-accepted**
 - **Actual** In-app pause preserves the prompt. Process termination discards the run and result. Version 2 backup covers only Memory Grid and Logic Grid.
 - **Remediation** Commit each checked response and the completed run atomically in SQLite. Revalidate the seed and raw answer and timing records on open, protect against concurrent writers, add versioned backup coverage and verify process-death recovery in both timed and self-paced play.
 - **Verified fix** Chrome and Android reopened the exact next unanswered card, then reopened the saved 100/100 result after a second restart. Chrome also recorded a timed deadline and showed card two with the deadline still active after reload. The Android document picker exported and merged a version 3 file containing all three games without duplicate writes. Forty-eight tests passed, including stale writes, safe retry, v1 and v2 restore scope, invalid timing records and rollback across games. Windows compiled and opened a native window. [Chrome recovery](audit-evidence/web-color-conflict-recovery-en.png) · [Android recovery](audit-evidence/android-color-conflict-recovery.png) · [Saved result](audit-evidence/web-color-conflict-persisted-result-en.png) · [Android backup v3](audit-evidence/android-backup-v3-preview.png)
+
+## MAT01 verification
+
+Quick Addition raised the catalog to **4 playable, 4 free, 0 production-accepted**. Its mechanic requires constructing an exact numeric answer. The 53-test suite includes a separate integer carry oracle, 3,000 generated decks, keyboard entry, invalid input, skip accounting, pause and a Vietnamese widget at 200% text size. Chrome rejected decimal input and entered exact sums on 12 rendered questions through keyboard events. Android entered independently computed sums through the native text field. Both saw 100/100. Chrome rendered the Vietnamese practice screen in narrow dark mode. The Windows release process opened a native window. [Chrome practice feedback](audit-evidence/web-quick-addition-practice-en.png) · [Chrome result](audit-evidence/web-quick-addition-result-en.png) · [Android result](audit-evidence/android-quick-addition-result.png) · [Vietnamese practice](audit-evidence/web-quick-addition-vi-dark.png)
+
+The multi-ABI Android QA APK measured 40,892,402 bytes. The assembled Windows release directory measured 32,965,132 bytes. The versioned Web offline manifest covered 36 resources totaling 36,174,993 uncompressed bytes. These local artifact sizes accompany the platform evidence. Device install footprint, cold-start distributions, frame times, memory growth and battery behavior remain open under AUD-011.
+
+<a id="aud-015"></a>
+
+### AUD-015 · P2 · Keyboard focus was lost after invalid Quick Addition entry
+
+- **Evidence and pre-fix reproduction** In Chrome, open Quick Addition practice, type `4.5` and press Enter. After the validation error, press Ctrl+A and type `45`. The active editor still displayed `4.5` and the correction did not reach the input.
+- **Affected files** [Quick Addition screen](../lib/games/math/quick_addition_screen.dart) and [browser smoke](../tools/qa/quick_addition_smoke.py).
+- **Expected** Reject the invalid format and keep keyboard focus in the current answer editor so the player can correct it without reaching for a pointer.
+- **Actual** Flutter's default editing-complete action moved focus before the game handled invalid input.
+- **Remediation and verification** Handle the editing-complete action explicitly and relinquish focus after a valid answer. The Chrome release-build test verifies that the field stays focused after Enter rejects `4.5`, then uses Ctrl+A, `45` and Enter to show the correct result. [Rendered feedback](audit-evidence/web-quick-addition-practice-en.png)
+
+<a id="aud-016"></a>
+
+### AUD-016 · P0 · Quick Addition history is scoped to the open session
+
+- **Evidence and reproduction** Play two scored questions in Quick Addition and reload or relaunch. Opening Quick Addition starts at the setup screen. The result screen explicitly describes its retention scope. [Current result](audit-evidence/web-quick-addition-result-en.png)
+- **Affected files** [Quick Addition screen](../lib/games/math/quick_addition_screen.dart), [game rules](../lib/games/math/quick_addition_rules.dart) and [backup scope](../lib/core/storage/progress_backup.dart).
+- **Expected** Retain committed answers and completed results across an offline restart and include the game in export and restore (§08, §18 and §24).
+- **Actual** The game holds scores in widget-owned memory and version 3 backups cover the other three reference games.
+- **Remediation** Add a typed reference-session snapshot for MAT01, retain skips and answer order, recompute results on restore, and add versioned backup scope. Test a reload, a completed-result reopen and stale writes before marking the finding resolved.

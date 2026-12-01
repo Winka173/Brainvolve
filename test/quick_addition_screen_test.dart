@@ -1,0 +1,113 @@
+import 'package:cognivia/games/math/quick_addition_rules.dart';
+import 'package:cognivia/games/math/quick_addition_screen.dart';
+import 'package:cognivia/l10n/generated/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  Future<void> open(WidgetTester tester, Locale locale) async {
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const QuickAdditionScreen(initialSeed: 85),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> press(WidgetTester tester, String label) async {
+    final text = find.text(label);
+    await tester.ensureVisible(text);
+    await tester.pump();
+    await tester.tap(text);
+    await tester.pumpAndSettle();
+  }
+
+  final input = find.byKey(const ValueKey('addition-answer'));
+
+  testWidgets('practice explains a carry and malformed input never commits', (
+    tester,
+  ) async {
+    await open(tester, const Locale('en'));
+    await press(tester, 'Try a practice round');
+    await tester.enterText(input, '4.5');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Enter a whole number with 1 to 4 digits.'),
+      findsOneWidget,
+    );
+    expect(find.text('28 + 17'), findsOneWidget);
+    await tester.enterText(input, '45');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(find.text('Correct. The sum is 45.'), findsOneWidget);
+    expect(find.textContaining('Split 17 into 10 and 7'), findsOneWidget);
+    await press(tester, 'Done with practice');
+    await press(tester, 'Start session');
+    expect(find.text('Round 1 of 12'), findsOneWidget);
+  });
+
+  testWidgets(
+    'pause hides the expression and preserves input; scored run counts skips',
+    (tester) async {
+      await open(tester, const Locale('en'));
+      await press(tester, 'Start session');
+      final questions = AdditionDeck.generate(
+        seed: 85,
+        tier: AdditionTier.starter,
+      ).questions;
+      await tester.enterText(input, '${questions.first.answer}');
+      await tester.tap(find.byTooltip('Pause'));
+      await tester.pumpAndSettle();
+      expect(input, findsNothing);
+      await press(tester, 'Resume');
+      expect(
+        tester.widget<TextField>(input).controller!.text,
+        '${questions.first.answer}',
+      );
+      for (final (index, question) in questions.indexed) {
+        if (index == 2) {
+          await press(tester, 'Skip this question');
+        } else {
+          await tester.enterText(input, '${question.answer}');
+          await press(tester, 'Check answer');
+        }
+        await press(tester, index == 11 ? 'See results' : 'Next round');
+      }
+      expect(find.text('92 / 100'), findsOneWidget);
+      expect(find.text('11 of 12 correct · 1 skipped'), findsOneWidget);
+      await press(tester, 'Play another session');
+      expect(find.text('Round 1 of 12'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Vietnamese advanced question remains usable on a narrow large-text display',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(345, 770));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await open(tester, const Locale('vi'));
+      final copy = lookupAppLocalizations(const Locale('vi'));
+      await press(tester, copy.advanced);
+      await press(tester, copy.start);
+      final question = AdditionDeck.generate(
+        seed: 85,
+        tier: AdditionTier.advanced,
+      ).questions.first;
+      expect(
+        find.text('${question.first} + ${question.second}'),
+        findsOneWidget,
+      );
+      await tester.enterText(input, '${question.answer}');
+      await press(tester, copy.check);
+      expect(find.text(copy.addCorrect(question.answer)), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+}

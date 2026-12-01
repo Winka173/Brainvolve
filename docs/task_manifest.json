@@ -15,8 +15,8 @@
     "gitRevision": null
   },
   "current": {
-    "playableGames": 3,
-    "freePlayableGames": 3,
+    "playableGames": 4,
+    "freePlayableGames": 4,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -53,12 +53,23 @@
       "generatorVersion": 1,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000
+    },
+    {
+      "id": "MAT01",
+      "access": "free",
+      "status": "playable_reference",
+      "productionAccepted": false,
+      "source": "lib/games/math/",
+      "evidence": "GAME_REGISTRY.md#mat01-quick-addition",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
     }
   ],
   "verification": {
-    "automatedTestsPassed": 48,
+    "automatedTestsPassed": 53,
     "generatedBoardsChecked": 6000,
-    "generatedDecksChecked": 3000,
+    "generatedDecksChecked": 6000,
     "pureDomainCoverage": {
       "file": "lib/games/memory/memory_grid_rules.dart",
       "linesHit": 46,
@@ -73,6 +84,11 @@
       "file": "lib/games/attention/color_conflict_rules.dart",
       "linesHit": 70,
       "linesFound": 70
+    },
+    "mathDomainCoverage": {
+      "file": "lib/games/math/quick_addition_rules.dart",
+      "linesHit": 75,
+      "linesFound": 78
     },
     "platforms": {
       "android": "release_build_offline_play_checkpoint_recovery_and_document_backup",
@@ -96,7 +112,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "MEM01, LOG01 and ATT02 are playable and free. 152 games and the full mode matrix remain. No game has production acceptance.",
+      "evidence": "MEM01, LOG01, ATT02 and MAT01 are playable and free. 151 games and the full mode matrix remain. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -104,7 +120,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "MEM01 checked on 3,000 boards, LOG01 exhaustively validated on 3,000 unique-solution boards, and ATT02 checked on 3,000 stimulus decks. All three have replay CLIs and score tests.",
+      "evidence": "Checked 3,000 cases per implemented game, including LOG01 unique solutions and a separate MAT01 integer carry oracle. All four have deterministic replay CLIs and score tests.",
       "report": "PRODUCTION_AUDIT.md#aud-003"
     },
     {
@@ -112,7 +128,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All three reference games recovered working and completed sessions in Chrome and Android. Backup v3 includes all three and older versions preserve games outside their scope. SQLite migration to v3, quota rollback and disconnected Chrome relaunch passed. Wider storage and physical-device coverage remain.",
+      "evidence": "MEM01, LOG01 and ATT02 recovered working and completed sessions in Chrome and Android. Backup v3 covers those games and older versions preserve games outside their scope. SQLite migration, quota rollback and disconnected Chrome relaunch passed. MAT01 persistence is open under AUD-016.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -168,7 +184,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Forty-eight focused tests pass, and three playable games have browser and Android rendered evidence. Full catalog coverage, hardware profiling, and wider device matrix remain.",
+      "evidence": "Fifty-three focused tests pass and four playable games have Chrome and Android rendered evidence. Local artifact sizes were recorded. Full catalog coverage and hardware profiling remain.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -194,12 +210,28 @@
       "verification": "reproduced_and_retested",
       "evidence": "Chrome and Android recovered an incomplete ATT02 run and reopened the persisted 100/100 result. Chrome recovered timed play after a deadline. Android DocumentsUI exported and merged a checksummed v3 file including ATT02.",
       "report": "PRODUCTION_AUDIT.md#aud-014"
+    },
+    {
+      "id": "AUD-015",
+      "priority": "P2",
+      "status": "resolved",
+      "verification": "reproduced_and_retested",
+      "evidence": "Chrome retained focus after an invalid Enter submission and accepted a keyboard correction without pointer input.",
+      "report": "PRODUCTION_AUDIT.md#aud-015"
+    },
+    {
+      "id": "AUD-016",
+      "priority": "P0",
+      "status": "open",
+      "verification": "verified_in_reference_slice",
+      "evidence": "MAT01 responses live in the screen and the result states its session-only retention scope. Backup v3 excludes MAT01.",
+      "report": "PRODUCTION_AUDIT.md#aud-016"
     }
   ],
   "nextTask": {
-    "id": "AUD-002",
-    "title": "Build MAT01 Quick Addition",
-    "details": "Implement carry and magnitude profiles with an independent integer oracle, clear numeric input, a practice flow and verification on Android and Web in the supported locales.",
+    "id": "AUD-016",
+    "title": "Persist Quick Addition sessions and continue Mental Rotation",
+    "details": "Add MAT01 checkpoints and result recovery with ordered responses and skips. Add an explicit backup game scope and verify legacy imports. Then build the Mental Rotation reference game against exact rotation equivalence tests.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

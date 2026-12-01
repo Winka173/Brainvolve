@@ -23,6 +23,12 @@ def run(serial, evidence, require_logic=False, require_color=False):
         adb("shell", "uiautomator", "dump", DUMP)
         return list(ElementTree.fromstring(adb("shell", "cat", DUMP)).iter("node"))
 
+    def wait_for_description(label):
+        for _ in range(6):
+            if any(row.get("content-desc") == label for row in nodes()):
+                return
+        raise AssertionError(f"Missing confirmation {label!r}.")
+
     def tap(label, field="content-desc"):
         matches = [row for row in nodes() if row.get(field) == label]
         assert matches, f"Missing UI control {label!r}."
@@ -43,7 +49,7 @@ def run(serial, evidence, require_logic=False, require_color=False):
     tap("Save backup file")
     assert any(row.get("text") == "Downloads" for row in nodes()), "Select Downloads on this QA emulator."
     tap("SAVE", "text")
-    assert any(row.get("content-desc") == "Backup export complete." for row in nodes())
+    wait_for_description("Backup export complete.")
     created_files = backups() - previous_files
     assert len(created_files) == 1, created_files
     filename = created_files.pop()
@@ -67,7 +73,7 @@ def run(serial, evidence, require_logic=False, require_color=False):
     assert capture.startswith(b"\x89PNG\r\n\x1a\n")
     (evidence / "android-backup-preview.png").write_bytes(capture)
     tap("Merge with local progress")
-    assert any(row.get("content-desc") == "Imported 0 · Updated 0" for row in nodes())
+    wait_for_description("Imported 0 · Updated 0")
     print(f"Android DocumentsUI exported and reopened {len(sessions)} checksummed sessions with no duplicate writes.")
 
 

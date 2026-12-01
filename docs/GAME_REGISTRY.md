@@ -1,12 +1,13 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. The supplied workspace had zero playable games. Three free reference games now play end to end. Zero games have passed the production acceptance gates. The remaining 152 mechanics are specified in the production directive. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. The supplied workspace had zero playable games. Four free reference games now play end to end. Zero games have passed the production acceptance gates. The remaining 151 mechanics are specified in the production directive. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
 | MEM01 | Memory | Memory Grid | Free | One practice round and five-round Free Play in a timed or self-paced variant. |
 | LOG01 | Logic | Logic Grid | Free | Self-paced Free Play with three tiers, generated clues, persistently saved assignments and grades, and manual backup support. |
 | ATT02 | Attention | Color Conflict | Free | Separate two-example tutorial, timed and self-paced Free Play, three difficulty tiers, optional shape cues, saved responses and results. |
+| MAT01 | Math | Quick Addition | Free | One unscored example, three self-paced tiers, numeric entry and integer scoring. |
 
 ## MEM01 Memory Grid
 
@@ -35,3 +36,10 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - The optional shape cue identifies ink independently from hue. All answer controls have text labels, keyboard activation and distinct shapes. Localized stimulus semantics include the word and ink separately. Both brightness palettes passed a 4.5:1 ink contrast check against the two tested surfaces. Actual screen reader behavior and physical-device input timing require verification. [Localized narrow shape example](audit-evidence/web-color-conflict-shape-vi-dark.png)
 - Reproduce a deck with `dart run tools/validation/replay_color_conflict.dart 81 starter`. The Chrome harness exercises both tutorial rules and a real timeout. Chrome and Android completed a self-paced run at 100/100 by reading the rendered instructions and stimulus. [Browser and emulator harness](../tools/qa/color_conflict_smoke.py)
 - The app saves each committed response and the completed result. Android and Chrome reopen the next unanswered card after a restart. Chrome also restored a recorded timeout with the selected timed mode. Version 3 backup includes ATT02. Audio and haptics, adaptive integration, broader platform QA and hardware timing remain pending. [Recovery evidence](PRODUCTION_AUDIT.md#aud-014)
+
+## MAT01 Quick Addition
+
+- Enter an exact whole-number sum. Each review identifies the correct total and can explain a split into tens and ones. **Skip this question** records a distinct skip. A separate `28 + 17` practice item teaches the carry without affecting scores.
+- Three tiers use 12 single-digit, 16 two-digit and 20 three-digit questions. The generator builds valid digit pairs for preselected carry profiles, then avoids repeating an unordered operand pair within a session. An independent integer oracle verified the operand sizes, carry counts, distinct pairs and results on 3,000 decks. [Rules](../lib/games/math/quick_addition_rules.dart) · [Independent tests](../test/quick_addition_rules_test.dart)
+- Score v1 gives `round(100 × correct / question count)`. Wrong answers and skips earn zero. Decimal, signed, alphabetic and out-of-format answers keep the question open. The game renders a localized spoken expression and exposes a numeric answer field. The browser check used keyboard events, including correction without clicking the field again. [Practice review](audit-evidence/web-quick-addition-practice-en.png) · [Vietnamese dark theme](audit-evidence/web-quick-addition-vi-dark.png)
+- Reproduce a deck with `dart run tools/validation/replay_quick_addition.dart 85 advanced`. Chrome and Android each solved the 12 visible starter equations using raw numeric inputs at 100/100. The result belongs to the running session. Durable history, manual backup, adaptive integration, audio, haptics and hardware validation remain open. [Chrome result](audit-evidence/web-quick-addition-result-en.png) · [Android result](audit-evidence/android-quick-addition-result.png)
