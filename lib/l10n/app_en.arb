@@ -781,5 +781,24 @@
         "type": "String"
       }
     }
-  }
+  },
+  "gameLibrary": "Games",
+  "gameSearch": "Search by game or skill",
+  "gameSearchClear": "Clear search",
+  "gameSkillFilter": "Skill",
+  "gameAllSkills": "All skills",
+  "gameUntimedFilter": "Untimed scoring",
+  "gamePracticeFilter": "Practice available",
+  "gameSearchEmpty": "No games match these filters.",
+  "gameClearFilters": "Clear filters",
+  "skillMemory": "Memory",
+  "skillLogic": "Logic",
+  "skillAttention": "Attention",
+  "skillMath": "Math",
+  "skillSpatial": "Spatial reasoning",
+  "skillSpeed": "Processing speed",
+  "skillLanguage": "Language",
+  "skillProblemSolving": "Problem solving",
+  "skillPatterns": "Pattern recognition",
+  "skillMultitasking": "Multitasking"
 }

@@ -357,3 +357,14 @@ Dual Task completes the playable reference set at **10 playable, 10 free and 0 p
 - **Expected** The choices look actionable in the same rendered frame as their cues. Timed scoring starts from each cue's rendered frame and ignores paused time.
 - **Actual** Cue visibility and Material's enabled-state fade updated independently. The cue was visible with controls still styled as disabled.
 - **Remediation and retest** Derive cue and choice visibility from the same state and remove the visual enable animation in both response panels. Keep post-frame domain validation and the separate time windows. The new render shows both active controls at full contrast, and the timed-pause test preserves the pre-pause latency while excluding the interrupted sample. [Corrected screen](audit-evidence/web-dual-task-active-en.png) · [Timed feedback](audit-evidence/web-dual-task-timed-review-en.png)
+
+
+<a id="aud-026"></a>
+
+### AUD-026 · P1 · Runtime catalog and filters depended on duplicated screen configuration
+
+- **Evidence and reproduction** At revision 0bd2944, inspect the hand-wired launches in the app shell and the separate game-name switch in the backup preview. The home listed direct launches. There was no searchable Games route or shared skill and mode metadata. The earlier missed narrow PAT01 route shows the runtime impact of catalog drift.
+- **Affected files** [App navigation](../lib/app/cognivia_app.dart), [game definitions](../lib/games/framework/game_definition.dart), [localized names](../lib/l10n/game_copy.dart), [Games screen](../lib/features/library/game_library_screen.dart) and [scoped backup preview](../lib/features/backup/progress_backup_screen.dart).
+- **Expected** A stable typed game registry drives navigable games and accurately reports their metadata and availability (§05, §08 and §09).
+- **Actual** The earlier app repeated game labels between screens, passed every store separately through the home presentation layer, and offered no search or capability filters.
+- **Remediation in place** Registered the ten verified IDs with skills, free access, input and cue types, version information and relevant modes. An exhaustive route switch now binds their existing implementations. Home, the library and backup names share the definitions. Chrome verified all ten unique titles, the untimed filter and an accent-insensitive Vietnamese search that opened Pattern Matrix. The Android emulator also reached all ten titles and launched Dual Task. All 106 automated tests passed. Duration and difficulty search, favorites and recent play, the rest of the catalog and supported modes remain open. [Desktop library](audit-evidence/web-game-library-en.png) · [Vietnamese search](audit-evidence/web-game-library-search-vi-dark.png) · [Android library](audit-evidence/android-game-library.png)

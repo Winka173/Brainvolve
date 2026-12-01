@@ -1,0 +1,162 @@
+import '../attention/color_conflict_rules.dart';
+import '../language/word_builder_rules.dart';
+import '../logic/logic_grid_rules.dart';
+import '../math/quick_addition_rules.dart';
+import '../memory/memory_grid_rules.dart';
+import '../memory/memory_session_store.dart';
+import '../multitasking/dual_task_rules.dart';
+import '../patterns/pattern_matrix_rules.dart';
+import '../problem_solving/water_sort_rules.dart';
+import '../spatial/mental_rotation_rules.dart';
+import '../speed/reaction_tap_rules.dart';
+
+enum SkillAxis {
+  memory,
+  logic,
+  attention,
+  math,
+  spatial,
+  speed,
+  language,
+  problemSolving,
+  patterns,
+  multitasking,
+}
+
+enum GameAccess { free, premium }
+
+enum GameMode { freePlay, practice }
+
+enum GameInput { touch, pointer, keyboard, text }
+
+enum GameCue { position, icon, glyph, number, word, shape, color }
+
+const _buttonInput = {GameInput.touch, GameInput.pointer, GameInput.keyboard};
+
+enum GameDefinition {
+  memory(
+    MemorySession.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.memory,
+    secondary: {SkillAxis.spatial},
+    generatorVersion: MemoryBoard.generatorVersion,
+    scoreVersion: MemoryRoundResult.scoreVersion,
+    cues: {GameCue.position, GameCue.shape},
+  ),
+  logic(
+    LogicPuzzle.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.logic,
+    secondary: {SkillAxis.problemSolving},
+    generatorVersion: LogicPuzzle.generatorVersion,
+    scoreVersion: LogicPuzzle.scoreVersion,
+    cues: {GameCue.word, GameCue.position},
+    practice: false,
+  ),
+  color(
+    ColorConflictDeck.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.attention,
+    secondary: {SkillAxis.speed},
+    generatorVersion: ColorConflictDeck.generatorVersion,
+    scoreVersion: ColorConflictRun.scoreVersion,
+    cues: {GameCue.word, GameCue.color, GameCue.shape},
+  ),
+  addition(
+    AdditionDeck.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.math,
+    generatorVersion: AdditionDeck.generatorVersion,
+    scoreVersion: AdditionRun.scoreVersion,
+    cues: {GameCue.number},
+    inputs: {..._buttonInput, GameInput.text},
+  ),
+  rotation(
+    RotationPuzzle.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.spatial,
+    secondary: {SkillAxis.patterns},
+    generatorVersion: RotationPuzzle.generatorVersion,
+    scoreVersion: RotationRun.scoreVersion,
+    cues: {GameCue.position, GameCue.shape},
+  ),
+  reaction(
+    ReactionPlan.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.speed,
+    secondary: {SkillAxis.attention},
+    generatorVersion: ReactionPlan.generatorVersion,
+    scoreVersion: ReactionRun.scoreVersion,
+    cues: {GameCue.word, GameCue.icon},
+    untimedScored: false,
+  ),
+  words(
+    WordBoard.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.language,
+    secondary: {SkillAxis.problemSolving},
+    generatorVersion: WordBoard.generatorVersion,
+    scoreVersion: WordRun.scoreVersion,
+    cues: {GameCue.glyph, GameCue.word},
+  ),
+  water(
+    WaterPuzzle.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.problemSolving,
+    secondary: {SkillAxis.logic},
+    generatorVersion: WaterPuzzle.generatorVersion,
+    scoreVersion: WaterRun.scoreVersion,
+    cues: {GameCue.color, GameCue.shape, GameCue.position},
+  ),
+  matrix(
+    PatternPuzzle.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.patterns,
+    secondary: {SkillAxis.logic},
+    generatorVersion: PatternPuzzle.generatorVersion,
+    scoreVersion: PatternRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.position, GameCue.number},
+  ),
+  dual(
+    DualRun.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.multitasking,
+    secondary: {SkillAxis.attention, SkillAxis.spatial, SkillAxis.math},
+    generatorVersion: DualRun.generatorVersion,
+    scoreVersion: DualRun.scoreVersion,
+    cues: {GameCue.position, GameCue.shape, GameCue.number},
+  );
+
+  const GameDefinition(
+    this.id, {
+    required this.primary,
+    required this.generatorVersion,
+    required this.scoreVersion,
+    required this.cues,
+    required this.access,
+    this.secondary = const {},
+    this.inputs = _buttonInput,
+    this.practice = true,
+    this.untimedScored = true,
+  });
+
+  final String id;
+  final SkillAxis primary;
+  final Set<SkillAxis> secondary;
+  final int generatorVersion;
+  final int scoreVersion;
+  final GameAccess access;
+  final Set<GameInput> inputs;
+  final Set<GameCue> cues;
+  final bool practice;
+  final bool untimedScored;
+
+  bool supports(GameMode mode) => switch (mode) {
+    GameMode.freePlay => true,
+    GameMode.practice => practice,
+  };
+
+  static final Map<String, GameDefinition> byId = Map.unmodifiable({
+    for (final game in values) game.id: game,
+  });
+}

@@ -3,12 +3,15 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../core/design/cognivia_theme.dart';
+import '../core/design/game_icons.dart';
 import '../core/storage/backup_files.dart';
 import '../core/storage/progress_backup.dart';
 import '../features/backup/progress_backup_screen.dart';
+import '../features/library/game_library_screen.dart';
 import '../games/attention/color_conflict_rules.dart';
 import '../games/attention/color_conflict_screen.dart';
 import '../games/attention/color_conflict_session.dart';
+import '../games/framework/game_definition.dart';
 import '../games/language/word_builder_rules.dart';
 import '../games/language/word_builder_screen.dart';
 import '../games/language/word_builder_session.dart';
@@ -35,6 +38,7 @@ import '../games/spatial/mental_rotation_session.dart';
 import '../games/speed/reaction_tap_rules.dart';
 import '../games/speed/reaction_tap_screen.dart';
 import '../games/speed/reaction_tap_session.dart';
+import '../l10n/game_copy.dart';
 import '../l10n/generated/app_localizations.dart';
 
 class CogniviaApp extends StatefulWidget {
@@ -85,16 +89,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
       theme: cogniviaTheme(Brightness.light),
       darkTheme: cogniviaTheme(Brightness.dark),
       home: _Home(
-        sessionStore: widget.sessionStore,
-        logicStore: widget.logicStore,
-        colorStore: widget.colorStore,
-        additionStore: widget.additionStore,
-        rotationStore: widget.rotationStore,
-        reactionStore: widget.reactionStore,
-        wordStore: widget.wordStore,
-        waterStore: widget.waterStore,
-        patternStore: widget.patternStore,
-        dualStore: widget.dualStore,
+        openGame: _screenForGame,
         openBackup: (context) => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => ProgressBackupScreen(
@@ -107,35 +102,61 @@ class _CogniviaAppState extends State<CogniviaApp> {
       ),
     );
   }
+
+  int _seed(int maximum) => Random().nextInt(maximum) + 1;
+
+  Widget _screenForGame(GameDefinition game) => switch (game) {
+    GameDefinition.memory => MemoryGridScreen(
+      sessionStore: widget.sessionStore,
+    ),
+    GameDefinition.logic => LogicGridScreen(
+      initialSeed: _seed(LogicPuzzle.maxSeed),
+      store: widget.logicStore,
+    ),
+    GameDefinition.color => ColorConflictScreen(
+      initialSeed: _seed(ColorConflictDeck.maxSeed),
+      store: widget.colorStore,
+    ),
+    GameDefinition.addition => QuickAdditionScreen(
+      initialSeed: _seed(AdditionDeck.maxSeed),
+      store: widget.additionStore,
+    ),
+    GameDefinition.rotation => MentalRotationScreen(
+      initialSeed: _seed(RotationPuzzle.maxSeed),
+      store: widget.rotationStore,
+    ),
+    GameDefinition.reaction => ReactionTapScreen(
+      initialSeed: _seed(ReactionPlan.maxSeed),
+      store: widget.reactionStore,
+    ),
+    GameDefinition.words => WordBuilderScreen(
+      initialSeed: _seed(WordBoard.maxSeed),
+      store: widget.wordStore,
+    ),
+    GameDefinition.water => WaterSortScreen(
+      initialSeed: _seed(WaterPuzzle.maxSeed),
+      store: widget.waterStore,
+    ),
+    GameDefinition.matrix => PatternMatrixScreen(
+      initialSeed: _seed(PatternPuzzle.maxSeed),
+      store: widget.patternStore,
+    ),
+    GameDefinition.dual => DualTaskScreen(
+      initialSeed: _seed(DualRun.maxSeed),
+      store: widget.dualStore,
+    ),
+  };
 }
 
 class _Home extends StatelessWidget {
   const _Home({
     required this.onLocaleChanged,
-    required this.sessionStore,
-    required this.logicStore,
-    required this.colorStore,
-    required this.additionStore,
-    required this.rotationStore,
-    required this.reactionStore,
-    required this.wordStore,
-    required this.waterStore,
-    required this.patternStore,
-    required this.dualStore,
+    required this.openGame,
     required this.openBackup,
   });
 
   final ValueChanged<Locale> onLocaleChanged;
-  final MemorySessionStore sessionStore;
-  final LogicSessionStore logicStore;
-  final ColorSessionStore colorStore;
-  final AdditionSessionStore additionStore;
-  final RotationSessionStore rotationStore;
-  final ReactionSessionStore reactionStore;
-  final WordSessionStore wordStore;
-  final WaterSessionStore waterStore;
-  final PatternSessionStore patternStore;
-  final DualSessionStore dualStore;
+  final Widget Function(GameDefinition) openGame;
   final ValueChanged<BuildContext> openBackup;
 
   @override
@@ -143,143 +164,14 @@ class _Home extends StatelessWidget {
     final copy = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final playButton = FilledButton.icon(
-      onPressed: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => MemoryGridScreen(sessionStore: sessionStore),
-        ),
-      ),
-      label: Text(copy.play),
-      icon: const Icon(Icons.arrow_forward_rounded),
-      iconAlignment: IconAlignment.end,
-    );
-    final backupButton = TextButton.icon(
-      onPressed: () => openBackup(context),
-      icon: const Icon(Icons.inventory_2_outlined),
-      label: Text(copy.backupTitle),
-    );
-    final logicButton = OutlinedButton.icon(
-      onPressed: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => LogicGridScreen(
-            initialSeed: Random().nextInt(LogicPuzzle.maxSeed) + 1,
-            store: logicStore,
-          ),
-        ),
-      ),
-      icon: const Icon(Icons.grid_view_rounded),
-      label: Text(copy.logicPlay),
-    );
-    final colorButton = OutlinedButton.icon(
-      onPressed: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => ColorConflictScreen(
-            initialSeed: Random().nextInt(ColorConflictDeck.maxSeed) + 1,
-            store: colorStore,
-          ),
-        ),
-      ),
-      icon: const Icon(Icons.palette_outlined),
-      label: Text(copy.colorPlay),
-    );
-    final additionButton = OutlinedButton.icon(
-      onPressed: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => QuickAdditionScreen(
-            initialSeed: Random().nextInt(AdditionDeck.maxSeed) + 1,
-            store: additionStore,
-          ),
-        ),
-      ),
-      icon: const Icon(Icons.calculate_outlined),
-      label: Text(copy.addPlay),
-    );
-    final rotationButton = OutlinedButton.icon(
-      onPressed: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => MentalRotationScreen(
-            initialSeed: Random().nextInt(RotationPuzzle.maxSeed) + 1,
-            store: rotationStore,
-          ),
-        ),
-      ),
-      icon: const Icon(Icons.rotate_right_rounded),
-      label: Text(copy.rotationPlay),
-    );
-    final reactionButton = OutlinedButton.icon(
-      onPressed: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => ReactionTapScreen(
-            initialSeed: Random().nextInt(ReactionPlan.maxSeed) + 1,
-            store: reactionStore,
-          ),
-        ),
-      ),
-      icon: const Icon(Icons.bolt_outlined),
-      label: Text(copy.reactionPlay),
-    );
-    final wordButton = OutlinedButton.icon(
-      onPressed: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => WordBuilderScreen(
-            initialSeed: Random().nextInt(WordBoard.maxSeed) + 1,
-            store: wordStore,
-          ),
-        ),
-      ),
-      icon: const Icon(Icons.abc_rounded),
-      label: Text(copy.wordPlay),
-    );
-    final waterButton = OutlinedButton.icon(
-      onPressed: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => WaterSortScreen(
-            initialSeed: Random().nextInt(WaterPuzzle.maxSeed) + 1,
-            store: waterStore,
-          ),
-        ),
-      ),
-      icon: const Icon(Icons.water_drop_outlined),
-      label: Text(copy.waterPlay),
-    );
-    final patternButton = OutlinedButton.icon(
-      onPressed: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => PatternMatrixScreen(
-            initialSeed: Random().nextInt(PatternPuzzle.maxSeed) + 1,
-            store: patternStore,
-          ),
-        ),
-      ),
-      icon: const Icon(Icons.dashboard_outlined),
-      label: Text(copy.patternPlay),
-    );
-
-    final dualButton = OutlinedButton.icon(
-      onPressed: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => DualTaskScreen(
-            initialSeed: Random().nextInt(DualRun.maxSeed) + 1,
-            store: dualStore,
-          ),
-        ),
-      ),
-      icon: const Icon(Icons.splitscreen_outlined),
-      label: Text(copy.dualPlay),
-    );
-
     final actions = [
-      playButton,
-      logicButton,
-      colorButton,
-      additionButton,
-      rotationButton,
-      reactionButton,
-      wordButton,
-      waterButton,
-      patternButton,
-      dualButton,
-      backupButton,
+      for (final game in GameDefinition.values)
+        _launchButton(context, copy, game),
+      TextButton.icon(
+        onPressed: () => openBackup(context),
+        icon: const Icon(Icons.inventory_2_outlined),
+        label: Text(copy.backupTitle),
+      ),
     ];
     final launchControls = [
       for (final (index, action) in actions.indexed) ...[
@@ -306,6 +198,16 @@ class _Home extends StatelessWidget {
                           child: Text(
                             copy.brand,
                             style: theme.textTheme.titleLarge,
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: copy.gameLibrary,
+                          icon: const Icon(Icons.apps_rounded),
+                          onPressed: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) =>
+                                  GameLibraryScreen(openGame: openGame),
+                            ),
                           ),
                         ),
                         PopupMenuButton<Locale>(
@@ -400,6 +302,30 @@ class _Home extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _launchButton(
+    BuildContext context,
+    AppLocalizations copy,
+    GameDefinition game,
+  ) {
+    void launch() => Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => openGame(game)));
+    final label = Text(game.playLabel(copy));
+    if (game == GameDefinition.memory) {
+      return FilledButton.icon(
+        onPressed: launch,
+        label: label,
+        icon: const Icon(Icons.arrow_forward_rounded),
+        iconAlignment: IconAlignment.end,
+      );
+    }
+    return OutlinedButton.icon(
+      onPressed: launch,
+      icon: Icon(game.primary.icon),
+      label: label,
     );
   }
 }

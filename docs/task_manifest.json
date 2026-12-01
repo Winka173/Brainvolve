@@ -134,7 +134,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 103,
+    "automatedTestsPassed": 106,
     "generatedBoardsChecked": 15000,
     "generatedDecksChecked": 6000,
     "generatedReactionPlansChecked": 3000,
@@ -171,7 +171,8 @@
       "windows": "release_build_and_native_window_creation"
     },
     "renderedEvidence": "audit-evidence/",
-    "generatedDualSchedulesChecked": 3000
+    "generatedDualSchedulesChecked": 3000,
+    "gameLibrary": "actual_chrome_and_android_navigation_all_ten_titles"
   },
   "findings": [
     {
@@ -259,7 +260,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "103 tests passed and ten games have Chrome and Android rendered evidence. Full catalog coverage and hardware profiling remain.",
+      "evidence": "106 tests passed and ten games have Chrome and Android rendered evidence. Full catalog coverage and hardware profiling remain.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -373,12 +374,20 @@
       "verification": "reproduced_and_retested",
       "evidence": "The first Chrome Dual Task frame showed faded response choices after the cues appeared. Choice visibility and styling now match both cues, with independent timing tested through pause.",
       "report": "PRODUCTION_AUDIT.md#aud-025"
+    },
+    {
+      "id": "AUD-026",
+      "priority": "P1",
+      "status": "in_progress",
+      "verification": "reproduced_and_retested",
+      "evidence": "A typed ten-game registry drives the home and searchable library. Chrome and Android verified discovery of all ten titles and actual launch through the new route. Full game framework metadata and modes remain.",
+      "report": "PRODUCTION_AUDIT.md#aud-026"
     }
   ],
   "nextTask": {
     "id": "AUD-002",
-    "title": "Close reference acceptance gaps and establish the shared registry",
-    "details": "Continue the shared framework and independent infrastructure. Verify audio, accessibility, billing feasibility and adaptive training before expanding beyond the ten references.",
+    "title": "Persist app settings and continue reference verification",
+    "details": "Implement saved language, theme, readable text and motion preferences. Keep independent platform billing, audio, adaptive training and reference acceptance in view.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

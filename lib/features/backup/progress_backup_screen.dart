@@ -4,16 +4,8 @@ import 'package:flutter/material.dart';
 
 import '../../core/storage/backup_files.dart';
 import '../../core/storage/progress_backup.dart';
-import '../../games/attention/color_conflict_rules.dart';
-import '../../games/language/word_builder_rules.dart';
-import '../../games/logic/logic_grid_rules.dart';
-import '../../games/math/quick_addition_rules.dart';
-import '../../games/memory/memory_session_store.dart';
-import '../../games/multitasking/dual_task_rules.dart';
-import '../../games/patterns/pattern_matrix_rules.dart';
-import '../../games/problem_solving/water_sort_rules.dart';
-import '../../games/spatial/mental_rotation_rules.dart';
-import '../../games/speed/reaction_tap_rules.dart';
+import '../../games/framework/game_definition.dart';
+import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 enum _Message { exported, invalid, tooLarge, conflict, unavailable }
@@ -205,21 +197,9 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
                             Text(
                               backup.coveredGames
                                   .map(
-                                    (id) => switch (id) {
-                                      MemorySession.gameId => copy.memory,
-                                      LogicPuzzle.gameId => copy.logicTitle,
-                                      ColorConflictDeck.gameId =>
-                                        copy.colorTitle,
-                                      AdditionDeck.gameId => copy.addTitle,
-                                      RotationPuzzle.gameId =>
-                                        copy.rotationTitle,
-                                      ReactionPlan.gameId => copy.reactionTitle,
-                                      WordBoard.gameId => copy.wordTitle,
-                                      WaterPuzzle.gameId => copy.waterTitle,
-                                      PatternPuzzle.gameId => copy.patternTitle,
-                                      DualRun.gameId => copy.dualTitle,
-                                      _ => id,
-                                    },
+                                    (id) =>
+                                        GameDefinition.byId[id]?.title(copy) ??
+                                        id,
                                   )
                                   .join(', '),
                             ),

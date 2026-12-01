@@ -1,0 +1,45 @@
+import '../games/framework/game_definition.dart';
+import 'generated/app_localizations.dart';
+
+extension LocalizedGameCopy on GameDefinition {
+  String title(AppLocalizations copy) => switch (this) {
+    GameDefinition.memory => copy.memory,
+    GameDefinition.logic => copy.logicTitle,
+    GameDefinition.color => copy.colorTitle,
+    GameDefinition.addition => copy.addTitle,
+    GameDefinition.rotation => copy.rotationTitle,
+    GameDefinition.reaction => copy.reactionTitle,
+    GameDefinition.words => copy.wordTitle,
+    GameDefinition.water => copy.waterTitle,
+    GameDefinition.matrix => copy.patternTitle,
+    GameDefinition.dual => copy.dualTitle,
+  };
+
+  String playLabel(AppLocalizations copy) => switch (this) {
+    GameDefinition.memory => copy.play,
+    GameDefinition.logic => copy.logicPlay,
+    GameDefinition.color => copy.colorPlay,
+    GameDefinition.addition => copy.addPlay,
+    GameDefinition.rotation => copy.rotationPlay,
+    GameDefinition.reaction => copy.reactionPlay,
+    GameDefinition.words => copy.wordPlay,
+    GameDefinition.water => copy.waterPlay,
+    GameDefinition.matrix => copy.patternPlay,
+    GameDefinition.dual => copy.dualPlay,
+  };
+}
+
+extension LocalizedSkillCopy on SkillAxis {
+  String label(AppLocalizations copy) => switch (this) {
+    SkillAxis.memory => copy.skillMemory,
+    SkillAxis.logic => copy.skillLogic,
+    SkillAxis.attention => copy.skillAttention,
+    SkillAxis.math => copy.skillMath,
+    SkillAxis.spatial => copy.skillSpatial,
+    SkillAxis.speed => copy.skillSpeed,
+    SkillAxis.language => copy.skillLanguage,
+    SkillAxis.problemSolving => copy.skillProblemSolving,
+    SkillAxis.patterns => copy.skillPatterns,
+    SkillAxis.multitasking => copy.skillMultitasking,
+  };
+}
