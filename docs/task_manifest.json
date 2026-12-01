@@ -15,8 +15,8 @@
     "gitRevision": null
   },
   "current": {
-    "playableGames": 9,
-    "freePlayableGames": 9,
+    "playableGames": 10,
+    "freePlayableGames": 10,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -120,10 +120,21 @@
       "generatorVersion": 1,
       "scoreVersion": 1,
       "proceduralBoardsValidated": 3000
+    },
+    {
+      "id": "MUL01",
+      "access": "free",
+      "status": "playable_reference",
+      "productionAccepted": false,
+      "source": "lib/games/multitasking/",
+      "evidence": "GAME_REGISTRY.md#mul01-dual-task",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralSchedulesValidated": 3000
     }
   ],
   "verification": {
-    "automatedTestsPassed": 95,
+    "automatedTestsPassed": 103,
     "generatedBoardsChecked": 15000,
     "generatedDecksChecked": 6000,
     "generatedReactionPlansChecked": 3000,
@@ -159,7 +170,8 @@
       "web": "release_build_chrome_backup_restore_stale_tab_protection_and_disconnected_relaunch",
       "windows": "release_build_and_native_window_creation"
     },
-    "renderedEvidence": "audit-evidence/"
+    "renderedEvidence": "audit-evidence/",
+    "generatedDualSchedulesChecked": 3000
   },
   "findings": [
     {
@@ -175,7 +187,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Nine free titles are independently playable. 146 games and the full mode matrix remain. No game has production acceptance.",
+      "evidence": "Ten free references are independently playable. 145 games and the full mode matrix remain. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -183,7 +195,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Checked 3,000 cases per game across eight references, plus 6,000 bilingual Word Builder racks. All nine have deterministic replay CLIs and score tests.",
+      "evidence": "Checked 3,000 cases per game across nine references, plus 6,000 bilingual Word Builder racks. All ten have deterministic replay CLIs and score tests.",
       "report": "PRODUCTION_AUDIT.md#aud-003"
     },
     {
@@ -191,7 +203,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All nine playable games recovered incomplete and completed sessions. Backup v4 covers those games. Wider storage and physical-device coverage remain open.",
+      "evidence": "All ten playable references recovered incomplete and completed sessions. Backup v4 covers those games. Dual Task commits completed pairs atomically.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -215,7 +227,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Nine games have Chrome and Android rendered play evidence. Full navigation, physical accessibility and input timing remain.",
+      "evidence": "Ten games have Chrome and Android rendered play evidence. Full navigation, physical accessibility and input timing remain.",
       "report": "PRODUCTION_AUDIT.md#aud-007"
     },
     {
@@ -231,7 +243,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "The app shell and nine games have typed English and Vietnamese UI. Independent review of language content remains.",
+      "evidence": "The app shell and ten games have typed English and Vietnamese UI. Independent review of language content remains.",
       "report": "PRODUCTION_AUDIT.md#aud-009"
     },
     {
@@ -247,7 +259,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Ninety-five tests pass and nine games have Chrome and Android rendered evidence. Full catalog coverage and hardware profiling remain.",
+      "evidence": "103 tests passed and ten games have Chrome and Android rendered evidence. Full catalog coverage and hardware profiling remain.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -353,12 +365,20 @@
       "verification": "reproduced_and_retested",
       "evidence": "UTF-8 Vietnamese and correct button names were verified on the rendered Chrome and Android builds. Regression tests exercise Vietnamese literals and large text.",
       "report": "PRODUCTION_AUDIT.md#aud-024"
+    },
+    {
+      "id": "AUD-025",
+      "priority": "P2",
+      "status": "resolved",
+      "verification": "reproduced_and_retested",
+      "evidence": "The first Chrome Dual Task frame showed faded response choices after the cues appeared. Choice visibility and styling now match both cues, with independent timing tested through pause.",
+      "report": "PRODUCTION_AUDIT.md#aud-025"
     }
   ],
   "nextTask": {
     "id": "AUD-002",
-    "title": "Finish and verify Dual Task",
-    "details": "Exercise two simultaneously actionable, independently scored channels with safe timing, durable pairs and actual rendered Android and Web play.",
+    "title": "Close reference acceptance gaps and establish the shared registry",
+    "details": "Continue the shared framework and independent infrastructure. Verify audio, accessibility, billing feasibility and adaptive training before expanding beyond the ten references.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

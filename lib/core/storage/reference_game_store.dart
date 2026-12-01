@@ -9,7 +9,8 @@ mixin _ReferenceGameStore
         ReactionSessionStore,
         WordSessionStore,
         WaterSessionStore,
-        PatternSessionStore {
+        PatternSessionStore,
+        DualSessionStore {
   Future<_SessionDatabase> _connect();
   Future<T> _transaction<T>(Future<T> Function(_SessionDatabase) action);
 
@@ -342,4 +343,45 @@ mixin _ReferenceGameStore
   @override
   Future<void> discardPattern(PatternSession session) =>
       _transaction((db) => _patternSessions.discard(db, session));
+
+  @override
+  Future<DualSession?> activeDual() async =>
+      _dualSessions.active(await _connect());
+
+  @override
+  Future<DualSession?> latestDualResult() async =>
+      _dualSessions.latest(await _connect());
+
+  @override
+  Future<DualSession> startDual({
+    required int seed,
+    required DualTier tier,
+    required bool timed,
+  }) => _transaction(
+    (db) => _dualSessions.begin(
+      db,
+      (id) => DualSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        timed: timed,
+        rounds: const [],
+      ),
+    ),
+  );
+
+  @override
+  Future<DualSession> saveDual(DualSession previous, DualResult result) {
+    final next = previous.advance(
+      result,
+      DateTime.now().millisecondsSinceEpoch,
+    );
+    return _transaction(
+      (db) => _dualSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardDual(DualSession session) =>
+      _transaction((db) => _dualSessions.discard(db, session));
 }

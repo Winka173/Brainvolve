@@ -342,3 +342,18 @@ Pattern Matrix raised the count to **9 playable, 9 free and 0 production-accepte
 - **Expected** Both languages display valid glyphs and expose a named, actionable choice for every option.
 - **Actual** A Windows text-writing step replaced new non-ASCII characters with question marks. Web option descriptions were exposed separately from their button role.
 - **Remediation and retest** Preserve UTF-8 in localization writes and test representative Vietnamese literals. Place labels on the existing Material buttons' contents so the role and name merge. Chrome used the named buttons to solve the advanced run and exposed localized Vietnamese option names. Android exposed the same English descriptions. [Chrome board](audit-evidence/web-pattern-matrix-active-en.png) · [Vietnamese board](audit-evidence/web-pattern-matrix-vi-dark.png)
+
+
+## MUL01 verification
+
+Dual Task completes the playable reference set at **10 playable, 10 free and 0 production-accepted**. An independent check verified target and parity balance and overlapping cue windows across 3,000 seeded schedules. The automated suite passed 103 tests. Chrome and the Android emulator each solved eight pairs at 100/100, recovered the exact next pair after restart, and reopened the completed result. Chrome additionally exercised two actionable staggered cues with an actual timing window, rendered the Vietnamese dark view, and relaunched offline with its origin stopped. The v4 Android round-trip included all ten games. [Rules tests](../test/dual_task_rules_test.dart) · [Runtime harness](../tools/qa/dual_task_smoke.py) · [Timed review](audit-evidence/web-dual-task-timed-review-en.png) · [Vietnamese board](audit-evidence/web-dual-task-vi-dark.png) · [Android result](audit-evidence/android-dual-task-result.png) · [Ten-game backup](audit-evidence/android-backup-ten-games.png)
+
+<a id="aud-025"></a>
+
+### AUD-025 · P2 · Dual Task cues initially appeared while their choices looked disabled
+
+- **Evidence and reproduction** Load a self-paced Dual Task pair and capture the first frame where the number and spatial signal appear. The first Chrome implementation rendered both cues with low-contrast disabled buttons during their visual transition. [First implementation](audit-evidence/web-dual-task-initial-en.png)
+- **Affected files** [Dual Task cue controls](../lib/games/multitasking/dual_task_panels.dart), [frame timing](../lib/games/multitasking/dual_task_screen.dart) and [timing and layout tests](../test/dual_task_screen_test.dart).
+- **Expected** The choices look actionable in the same rendered frame as their cues. Timed scoring starts from each cue's rendered frame and ignores paused time.
+- **Actual** Cue visibility and Material's enabled-state fade updated independently. The cue was visible with controls still styled as disabled.
+- **Remediation and retest** Derive cue and choice visibility from the same state and remove the visual enable animation in both response panels. Keep post-frame domain validation and the separate time windows. The new render shows both active controls at full contrast, and the timed-pause test preserves the pre-pause latency while excluding the interrupted sample. [Corrected screen](audit-evidence/web-dual-task-active-en.png) · [Timed feedback](audit-evidence/web-dual-task-timed-review-en.png)

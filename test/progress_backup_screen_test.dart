@@ -51,6 +51,7 @@ void main() {
           wordStore: store,
           waterStore: store,
           patternStore: store,
+          dualStore: store,
           backupStore: store,
           backupFiles: files,
         ),

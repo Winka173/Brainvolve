@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. The supplied workspace had zero playable games. Nine free reference games now play end to end. Zero games have passed the production acceptance gates. The remaining 146 mechanics are specified in the production directive. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. The supplied workspace had zero playable games. Ten free reference games now play end to end. Zero games have passed the production acceptance gates. The remaining 145 mechanics are specified in the production directive. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -13,6 +13,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LAN01 | Language | Word Builder | Free | English and Vietnamese tile construction, unscored tutorial, three scored tiers and saved words and results. |
 | PRB02 | Problem solving | Water Sort | Free | Shape-coded tubes, reversible legal pours, a fixed practice board, three tiers and saved board and undo history. |
 | PAT01 | Patterns | Pattern Matrix | Free | Three fixed tiers, independently unique shape, quantity and fill matrices, per-attribute explanations and saved answers. |
+| MUL01 | Multitasking | Dual Task | Free | Concurrent spatial matching and parity, separate accuracy, misses and timing metrics, untimed practice and saved pairs. |
 
 ## MEM01 Memory Grid
 
@@ -83,3 +84,11 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Complete a 3 × 3 matrix by finding a rule per attribute on a common axis. Starter uses shape and quantity. Standard adds fill. Advanced can also combine or subtract positions within a three-value cycle. The UI explains the possible rules during play and reveals one consistent derivation after each choice.
 - Generator v1 checks every rule against the existing clues for both axes and rejects matrices with a different possible answer. Options vary individual traits to test the relevant deductions. Score v1 awards the rounded percentage of correct selections across six, eight or ten rounds. The example is excluded. [Rules](../lib/games/patterns/pattern_matrix_rules.dart) · [Exhaustive independent test](../test/pattern_matrix_rules_test.dart)
 - Reproduce with `dart run tools/validation/replay_pattern_matrix.dart 37 advanced`. Both Chrome and Android scored 100/100, restored exact options after restart and opened their saved result. The in-game description and geometry were inspected in a narrow Vietnamese dark viewport. [Chrome saved result](audit-evidence/web-pattern-matrix-result-en.png) · [Vietnamese board](audit-evidence/web-pattern-matrix-vi-dark.png)
+
+
+## MUL01 Dual Task
+
+- Compare the two spatial positions while deciding whether a two-digit number is even or odd. Both responses are independently actionable. Timed Starter, Standard and Advanced run eight, ten and twelve pairs with independent 5.2, 4.1 and 3.2 second windows. The leading channel alternates, and the trailing cue is staggered with a seeded interval. Untimed play shows both cues together and is the default.
+- Score v1 is the rounded fraction of correct answers across both channels. Misses score zero. Results show separate correct and missed counts with the median of uninterrupted correct latencies for each timed channel. Accuracy and latency remain separate.
+- The timed clock starts after cue rendering and freezes during an in-app or background pause. Resuming preserves the current pair in the open process. Process termination restores the next unanswered pair after the last durable checkpoint. A pair with only one answer is replayed in full. [Rules](../lib/games/multitasking/dual_task_rules.dart) · [Storage](STORAGE_AND_MIGRATIONS.md)
+- Replay with `dart run tools/validation/replay_dual_task.dart 79 standard`. Chrome and the Android emulator independently solved the displayed cues and reopened 100/100. [Rendered play](audit-evidence/web-dual-task-active-en.png) · [Chrome recovery](audit-evidence/web-dual-task-recovery-en.png) · [Android recovery](audit-evidence/android-dual-task-recovery.png)

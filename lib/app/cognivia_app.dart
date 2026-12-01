@@ -20,6 +20,9 @@ import '../games/math/quick_addition_screen.dart';
 import '../games/math/quick_addition_session.dart';
 import '../games/memory/memory_grid_screen.dart';
 import '../games/memory/memory_session_store.dart';
+import '../games/multitasking/dual_task_rules.dart';
+import '../games/multitasking/dual_task_screen.dart';
+import '../games/multitasking/dual_task_session.dart';
 import '../games/patterns/pattern_matrix_rules.dart';
 import '../games/patterns/pattern_matrix_screen.dart';
 import '../games/patterns/pattern_matrix_session.dart';
@@ -46,6 +49,7 @@ class CogniviaApp extends StatefulWidget {
     required this.wordStore,
     required this.waterStore,
     required this.patternStore,
+    required this.dualStore,
     required this.backupStore,
     required this.backupFiles,
   });
@@ -59,6 +63,7 @@ class CogniviaApp extends StatefulWidget {
   final WordSessionStore wordStore;
   final WaterSessionStore waterStore;
   final PatternSessionStore patternStore;
+  final DualSessionStore dualStore;
   final ProgressBackupStore backupStore;
   final BackupFiles backupFiles;
 
@@ -89,6 +94,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
         wordStore: widget.wordStore,
         waterStore: widget.waterStore,
         patternStore: widget.patternStore,
+        dualStore: widget.dualStore,
         openBackup: (context) => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => ProgressBackupScreen(
@@ -115,6 +121,7 @@ class _Home extends StatelessWidget {
     required this.wordStore,
     required this.waterStore,
     required this.patternStore,
+    required this.dualStore,
     required this.openBackup,
   });
 
@@ -128,6 +135,7 @@ class _Home extends StatelessWidget {
   final WordSessionStore wordStore;
   final WaterSessionStore waterStore;
   final PatternSessionStore patternStore;
+  final DualSessionStore dualStore;
   final ValueChanged<BuildContext> openBackup;
 
   @override
@@ -247,6 +255,19 @@ class _Home extends StatelessWidget {
       label: Text(copy.patternPlay),
     );
 
+    final dualButton = OutlinedButton.icon(
+      onPressed: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => DualTaskScreen(
+            initialSeed: Random().nextInt(DualRun.maxSeed) + 1,
+            store: dualStore,
+          ),
+        ),
+      ),
+      icon: const Icon(Icons.splitscreen_outlined),
+      label: Text(copy.dualPlay),
+    );
+
     final actions = [
       playButton,
       logicButton,
@@ -257,6 +278,7 @@ class _Home extends StatelessWidget {
       wordButton,
       waterButton,
       patternButton,
+      dualButton,
       backupButton,
     ];
     final launchControls = [

@@ -14,6 +14,8 @@ import '../../games/math/quick_addition_rules.dart';
 import '../../games/math/quick_addition_session.dart';
 import '../../games/memory/memory_grid_rules.dart';
 import '../../games/memory/memory_session_store.dart';
+import '../../games/multitasking/dual_task_rules.dart';
+import '../../games/multitasking/dual_task_session.dart';
 import '../../games/patterns/pattern_matrix_rules.dart';
 import '../../games/patterns/pattern_matrix_session.dart';
 import '../../games/problem_solving/water_sort_rules.dart';
@@ -56,6 +58,7 @@ final class ProgressBackup {
     Iterable<WordSession>? wordSessions,
     Iterable<WaterSession>? waterSessions,
     Iterable<PatternSession>? patternSessions,
+    Iterable<DualSession>? dualSessions,
   }) : this._(
          entries,
          logicSessions,
@@ -66,13 +69,15 @@ final class ProgressBackup {
          wordSessions,
          waterSessions,
          patternSessions,
+         dualSessions,
          scoped:
              additionSessions != null ||
              rotationSessions != null ||
              reactionSessions != null ||
              wordSessions != null ||
              waterSessions != null ||
-             patternSessions != null,
+             patternSessions != null ||
+             dualSessions != null,
        );
 
   ProgressBackup._(
@@ -84,7 +89,8 @@ final class ProgressBackup {
     Iterable<ReactionSession>? reactionSessions,
     Iterable<WordSession>? wordSessions,
     Iterable<WaterSession>? waterSessions,
-    Iterable<PatternSession>? patternSessions, {
+    Iterable<PatternSession>? patternSessions,
+    Iterable<DualSession>? dualSessions, {
     required bool scoped,
   }) : entries = List.unmodifiable(entries),
        _scoped = scoped,
@@ -111,7 +117,10 @@ final class ProgressBackup {
            : List.unmodifiable(waterSessions),
        patternSessions = patternSessions == null
            ? null
-           : List.unmodifiable(patternSessions) {
+           : List.unmodifiable(patternSessions),
+       dualSessions = dualSessions == null
+           ? null
+           : List.unmodifiable(dualSessions) {
     if (!scoped && colorSessions != null && logicSessions == null) {
       throw ArgumentError('Version 3 backup must describe Logic Grid.');
     }
@@ -166,6 +175,7 @@ final class ProgressBackup {
     WordBoard.gameId,
     WaterPuzzle.gameId,
     PatternPuzzle.gameId,
+    DualRun.gameId,
   };
 
   final List<ProgressEntry> entries;
@@ -177,6 +187,7 @@ final class ProgressBackup {
   final List<WordSession>? wordSessions;
   final List<WaterSession>? waterSessions;
   final List<PatternSession>? patternSessions;
+  final List<DualSession>? dualSessions;
   final bool _scoped;
   late final Map<String, List<ReferenceSession>> _referenceGames = {
     LogicPuzzle.gameId: ?logicSessions,
@@ -187,6 +198,7 @@ final class ProgressBackup {
     WordBoard.gameId: ?wordSessions,
     WaterPuzzle.gameId: ?waterSessions,
     PatternPuzzle.gameId: ?patternSessions,
+    DualRun.gameId: ?dualSessions,
   };
 
   int get version => _scoped
@@ -314,6 +326,7 @@ final class ProgressBackup {
     final words = <WordSession>[];
     final water = <WaterSession>[];
     final patterns = <PatternSession>[];
+    final dual = <DualSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -348,6 +361,10 @@ final class ProgressBackup {
       }
       if (value['game'] == PatternPuzzle.gameId) {
         patterns.add(PatternSession.decode(value));
+        continue;
+      }
+      if (value['game'] == DualRun.gameId) {
+        dual.add(DualSession.decode(value));
         continue;
       }
       final row = _record(value, const {
@@ -397,6 +414,7 @@ final class ProgressBackup {
       games.contains(WordBoard.gameId) ? words : null,
       games.contains(WaterPuzzle.gameId) ? water : null,
       games.contains(PatternPuzzle.gameId) ? patterns : null,
+      games.contains(DualRun.gameId) ? dual : null,
       scoped: scoped,
     );
   }

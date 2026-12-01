@@ -9,6 +9,7 @@ import '../../games/language/word_builder_rules.dart';
 import '../../games/logic/logic_grid_rules.dart';
 import '../../games/math/quick_addition_rules.dart';
 import '../../games/memory/memory_session_store.dart';
+import '../../games/multitasking/dual_task_rules.dart';
 import '../../games/patterns/pattern_matrix_rules.dart';
 import '../../games/problem_solving/water_sort_rules.dart';
 import '../../games/spatial/mental_rotation_rules.dart';
@@ -216,6 +217,7 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
                                       WordBoard.gameId => copy.wordTitle,
                                       WaterPuzzle.gameId => copy.waterTitle,
                                       PatternPuzzle.gameId => copy.patternTitle,
+                                      DualRun.gameId => copy.dualTitle,
                                       _ => id,
                                     },
                                   )

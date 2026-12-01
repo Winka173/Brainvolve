@@ -663,5 +663,123 @@
         "type": "String"
       }
     }
+  },
+  "dualTitle": "Dual Task",
+  "dualPlay": "Play Dual Task",
+  "dualIntro": "Track a position and classify a number at the same time. Answer each panel in either order.",
+  "dualStart": "Start dual task",
+  "dualSpatial": "Position match",
+  "dualNumber": "Number parity",
+  "dualWaiting": "Waiting for cue",
+  "dualMatch": "Same position",
+  "dualDifferent": "Different positions",
+  "dualOdd": "Odd",
+  "dualEven": "Even",
+  "dualAnswered": "Answer recorded",
+  "dualMissed": "Time expired",
+  "dualRight": "Correct",
+  "dualWrong": "Incorrect",
+  "dualTarget": "Target",
+  "dualSignal": "Signal",
+  "dualTargetPosition": "Target at row {row}, column {column}",
+  "@dualTargetPosition": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "dualSignalPosition": "Signal at row {row}, column {column}",
+  "@dualSignalPosition": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "dualShownNumber": "Number {number}",
+  "@dualShownNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "dualNumberHelp": "Decide whether the number is even or odd.",
+  "dualSpatialHelp": "Compare the position of the outlined target with the solid signal in the other grid.",
+  "dualReview": "Pair review",
+  "dualTimingHelp": "The cues appear in quick succession. Each has its own timer.",
+  "dualUntimedHelp": "Both cues stay visible until you answer.",
+  "dualTimed": "Timed cues",
+  "dualTier": "{rounds} pairs · up to {seconds} seconds per cue",
+  "@dualTier": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "dualUntimedTier": "{rounds} pairs · no deadline",
+  "@dualUntimedTier": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "dualPractice": "Both cues are visible in this practice pair.",
+  "dualRestored": "Saved pairs: {count}.",
+  "@dualRestored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dualMissCount": "Missed: {count}",
+  "@dualMissCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dualChannelCorrect": "Correct: {correct} / {total}",
+  "@dualChannelCorrect": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dualMedian": "Median correct response: {ms} ms",
+  "@dualMedian": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "dualNoMedian": "No uninterrupted correct timing samples.",
+  "dualReviewCorrect": "Correct answer: {answer}",
+  "@dualReviewCorrect": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
   }
 }

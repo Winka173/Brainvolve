@@ -262,6 +262,12 @@ final _patternSessions = _ReferenceSessions(
   const PatternSessionConflict(),
 );
 
+final _dualSessions = _ReferenceSessions(
+  DualRun.gameId,
+  DualSession.decode,
+  const DualSessionConflict(),
+);
+
 bool _shouldAdvanceLogic(LogicSession current, LogicSession incoming) {
   if (current.seed != incoming.seed || current.tier != incoming.tier) {
     throw const BackupConflict();

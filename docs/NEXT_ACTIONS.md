@@ -2,14 +2,14 @@
 
 ## Current state
 
-The supplied workspace contained two identical copies of the Cognivia directive and no application. Nine free reference games are playable and have durable checkpoints, verified restart and manual backups. Word Builder has rendered English and Vietnamese evidence and awaits independent vocabulary review. Zero games are production-accepted. The release decision is no-go. [Audit](PRODUCTION_AUDIT.md) · [Task manifest](task_manifest.json) · [Reference acceptance](REFERENCE_ACCEPTANCE.md)
+The supplied workspace contained two identical copies of the Cognivia directive and no application. Ten free reference games are playable and have durable checkpoints, verified restart and manual backups. Word Builder has rendered English and Vietnamese evidence and awaits independent vocabulary review. Zero games are production-accepted. The release decision is no-go. [Audit](PRODUCTION_AUDIT.md) · [Task manifest](task_manifest.json) · [Reference acceptance](REFERENCE_ACCEPTANCE.md)
 
 Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Grid rules and rendering live in `lib/games/memory/`. EN and VI catalogs live in `lib/l10n/`. Flutter generates the ignored `lib/l10n/generated/` files from the checked-in ARB files. Original launcher artwork is reproducible with `python tools/asset_pipeline/render_app_icons.py`. [Asset provenance](../assets/manifest.json)
 
-## Resume with Dual Task
+## Advance the shared framework and reference acceptance
 
 1. Run `flutter pub get --offline`, `flutter gen-l10n`, and `flutter test --no-pub --coverage --reporter expanded` at the workspace root. Use ordinary `flutter pub get` if the pub cache is empty. The verified versions are Flutter 3.44.9 and Dart 3.12.2. Keep the Windows release build and the Flutter native test run sequential because both use the SQLite native asset staging directory.
-2. Finish MUL01 Dual Task with independently scored concurrent channels, fair timing, scoped checkpoints and live Chrome and Android verification.
+2. Connect the verified titles to a typed registry for navigation and localized names. Keep platform billing feasibility, audio, accessibility and adaptive training moving under the reference gate.
 3. Review the playable games against the §23 reference acceptance gates before expanding beyond the ten reference titles. [Reference review matrix](REFERENCE_ACCEPTANCE.md)
 
 ## Reproduce verified checks
@@ -26,6 +26,7 @@ dart run tools/validation/replay_reaction_tap.dart 25 starter
 dart run tools/validation/replay_word_builder.dart 7 vietnamese starter
 dart run tools/validation/replay_water_sort.dart 12 starter
 dart run tools/validation/replay_pattern_matrix.dart 37 advanced
+dart run tools/validation/replay_dual_task.dart 79 standard
 flutter build apk --release --no-pub --target-platform android-arm64,android-x64
 adb -s emulator-5558 install -r build/app/outputs/flutter-apk/app-release.apk
 python tools/qa/android_smoke.py --emulator emulator-5558
@@ -37,7 +38,8 @@ python tools/qa/reaction_tap_smoke.py --emulator emulator-5558
 python tools/qa/word_builder_smoke.py --emulator emulator-5558
 python tools/qa/water_sort_smoke.py --emulator emulator-5558
 python tools/qa/pattern_matrix_smoke.py --emulator emulator-5558
-python tools/qa/android_backup_smoke.py --emulator emulator-5558 --require-completed MEM01 LOG01 ATT02 MAT01 SPA01 SPD01 LAN01 PRB02 PAT01
+python tools/qa/dual_task_smoke.py --emulator emulator-5558
+python tools/qa/android_backup_smoke.py --emulator emulator-5558 --require-completed MEM01 LOG01 ATT02 MAT01 SPA01 SPD01 LAN01 PRB02 PAT01 MUL01
 python tools/build_web.py
 python tools/qa/web_smoke.py
 python tools/qa/web_offline_smoke.py
@@ -49,6 +51,7 @@ python tools/qa/reaction_tap_smoke.py
 python tools/qa/word_builder_smoke.py
 python tools/qa/water_sort_smoke.py
 python tools/qa/pattern_matrix_smoke.py
+python tools/qa/dual_task_smoke.py
 flutter build windows --release --no-pub
 ```
 
@@ -56,7 +59,7 @@ Chromium smoke needs Chrome and Python Playwright 1.64.0. Art regeneration needs
 
 ## Release blockers still open
 
-- Catalog and modes are incomplete. Nine playable games leave 146 required mechanics and 16 more free games.
-- Nine games passed backup and recovery. Migration to schema v3, scoped backup v4 and Chrome offline relaunch passed. Broader browser and physical-device coverage remains open.
+- Catalog and modes are incomplete. Ten playable games leave 145 required mechanics and 15 more free games.
+- Ten games passed backup and recovery. Migration to schema v3, scoped backup v4 and Chrome offline relaunch passed. Broader browser and physical-device coverage remains open.
 - Subscription products, sandbox accounts, owner-approved identifiers, production signing, trademark/legal materials, and store submissions remain external release steps. The project uses the Flutter template's local debug signing path for Android QA.
 - Physical device audio, screen readers, input timing, frame profiles, native-speaker review, end-to-end progression and garden verification, and the production coverage matrix are pending.
