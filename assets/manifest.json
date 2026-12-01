@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "font.roboto.variable",
+      "path": "assets/fonts/Roboto-Variable.ttf",
+      "sha256": "d7598e12c5dbef095ff8272cfc55da0250bd07fbdecbac8a530b9b277872a134",
+      "author": "The Roboto Project Authors",
+      "source": "https://github.com/google/fonts/blob/3be84ecb1cb6f259e6766badc72d86fcb28f5232/ofl/roboto/Roboto%5Bwdth%2Cwght%5D.ttf",
+      "license": "OFL-1.1",
+      "licensePath": "assets/fonts/OFL-Roboto.txt",
+      "licenseSha256": "061402327a96aadb0bfb694a960ed289ecd38d383e396243831ab81feb109c41",
+      "provenance": "Unmodified upstream variable font",
+      "review": "Verified source, license, binary hashes and coverage of all code points used in the Vietnamese UI catalog",
+      "usedBy": ["app", "MEM01"]
+    },
+    {
+      "id": "art.memory-grid.hero",
+      "path": "lib/app/cognivia_app.dart",
+      "author": "Cognivia project",
+      "source": "_MemoryIllustration.paint",
+      "license": "Project-owned source",
+      "provenance": "Original procedural Flutter canvas illustration with no external artwork",
+      "review": "Rendered review in the production audit",
+      "usedBy": ["app", "MEM01"]
+    },
+    {
+      "id": "art.cognivia.launcher",
+      "path": "tools/asset_pipeline/render_app_icons.py",
+      "author": "Cognivia project",
+      "source": "Original geometric raster generator",
+      "license": "Project-owned source",
+      "provenance": "Generated PNG and ICO variants for Android, iOS, Windows and Web",
+      "review": "Visual review pending on each OS launcher",
+      "usedBy": ["app"]
+    }
+  ]
+}

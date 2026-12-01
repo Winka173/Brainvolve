@@ -1,0 +1,179 @@
+# Brainvolve production quality audit
+
+- **Baseline date** 2026-12-01 (Asia/Saigon)
+- **Release decision** No-go after the first remediation increment
+- **Audit target** `C:/Users/Winka/Projects/Brainvolve` as supplied at session start
+
+## Scope and evidence
+
+The workspace name is Brainvolve. The only supplied product specification calls the product Cognivia and declares its authority in §01. This audit uses Cognivia as the in-app brand under §02. The two supplied specification copies were byte-for-byte identical (SHA-256 `04A1DD7A3D0330142A113FE9412990B9DB49CC473A4515B7BA75BD4CE9A52BA3`). The baseline had no Git metadata, application source, build artifacts, tests, screenshots, task manifest, completion claims, or previous reports. The absence findings below apply to this workspace. Any separate implementation requires its own audit against the same directive. [Production directive](../COGNIVIA_MASTER_PROMPT.md)
+
+The catalog was counted from the directive’s table rows using `^\| ([A-Z]{3}\d{2}) .*? \|`. It has 155 rows, 155 unique IDs, 25 `[F]` markers, and the family totals 20, 20, 15, 20, 15, 10, 15, 15, 15, 10. At intake the observed playable count was **0** and the verified production-accepted count was **0**. The audit found no available implementation in which to identify reskins, fake controls, or fabricated evidence.
+
+| Baseline verification | Observed result |
+| --- | --- |
+| `Get-ChildItem -Force -Recurse` | Exactly `COGNIVIA_MASTER_PROMPT.md` and `COGNIVIA_MASTER_PROMPT.txt`. |
+| `git rev-parse --show-toplevel` and `git worktree list` | Both reported that the directory was outside a Git repository. |
+| `flutter --version` | Stable Flutter 3.44.9 and Dart 3.12.2. |
+| `flutter analyze` | Printed “No issues found!” after scanning an empty application source tree. This gives no source-quality evidence. |
+| `flutter test` | Reported that the `test` directory was missing. No tests executed. |
+| `flutter run -d emulator-5558`, `flutter build web` | Both stopped because `pubspec.yaml` was missing. No baseline screen rendered. |
+| `flutter devices`, `adb devices -l` | Android 15 API 35 x86_64 emulator, Windows, Chrome and Edge available. No physical mobile device or iOS host observed. |
+
+P0 blocks release. P1 denotes a critical quality gap. P2 denotes a significant improvement. P3 denotes minor polish. The empty baseline gives no reliable evidence for P2 or P3 screen-level defects. Missing-file references in findings identify affected paths required or proposed by the directive.
+
+## Prioritized findings
+
+<a id="aud-001"></a>
+
+### AUD-001 · P0 · No runnable application or source provenance
+
+- **Evidence and reproduction** Run the baseline inventory, Git, Flutter launch, and web build commands above from the workspace root.
+- **Affected paths** `.git/`, `pubspec.yaml`, `lib/main.dart`, platform runners, lockfile, build scripts, and `docs/ARCHITECTURE.md` were absent.
+- **Expected** A reproducible app build from identifiable source with pure Dart game logic, explicit application and platform boundaries, and maintainable dependency setup (§07, §08, §24–25).
+- **Actual** There was no app to compile and no revision to identify. Architectural maintainability could not be evaluated.
+- **Remediation** Bootstrap a clean Flutter project as §01 directs. Verify real builds and an end-to-end gameplay slice. Preserve the intake inventory and record source provenance for subsequent audits.
+
+<a id="aud-002"></a>
+
+### AUD-002 · P0 · The required playable catalog and mode matrix are absent
+
+- **Evidence and reproduction** Compare the verified §10 table count with the source tree and attempt to launch a game via the baseline app command.
+- **Affected paths** `lib/games/`, `docs/GAME_REGISTRY.md`, and the per-game specs and mode compatibility matrix were absent.
+- **Expected** At least 155 distinct, complete, playable mechanics across ten families, exactly 25 free at launch, verified tutorials and results, meaningful difficulty, and supported training/play modes (§08–10, §23–24).
+- **Actual** Zero runnable games, zero verified accepted games, and no game actions or modes to compare for depth or duplication.
+- **Remediation** Build and review the ten reference games before expanding the registry. Require stable IDs, per-game specifications, executable mechanics, tutorials, and acceptance evidence before counting a title.
+
+<a id="aud-003"></a>
+
+### AUD-003 · P0 · Procedural correctness, solvability, and scoring lack executable evidence
+
+- **Evidence and reproduction** Inventory `lib/games/`, `lib/domain/`, `tools/`, and `test/`. Try `flutter test` and inspect for a generator replay command and failing-seed corpus.
+- **Affected paths** Game rules, generators, independent solvers and oracles, score policies, replay tools, and the regression corpus were absent.
+- **Expected** Bounded, versioned deterministic generation, acceptable solution sets, uniqueness where required, bounded and versioned per-game scoring, and release validation across at least 1,000 seeds per procedural game (§08, §11–13, §22, §24).
+- **Actual** No challenges or scores could be produced, validated, replayed, or checked for impossible or ambiguous states.
+- **Remediation** Implement rules and scoring independently of rendering. Add seed replay, property tests, independent validators, and failure fixtures alongside each mechanic.
+
+<a id="aud-004"></a>
+
+### AUD-004 · P0 · Offline persistence, data integrity, backup, and recovery are absent
+
+- **Evidence and reproduction** Inventory persistence and migration paths. Try to start a session, complete it, and relaunch offline using the baseline application command. The launch command fails before those scenarios can start.
+- **Affected paths** `lib/core/storage/`, `docs/STORAGE_AND_MIGRATIONS.md`, persistence schema, migration fixtures, backup/import, and recovery integration tests were absent.
+- **Expected** Offline play and progress, atomic idempotent completion/rewards, versioned migrations, safe validated backup/restore, and free data access (§08, §18, §24).
+- **Actual** No store, session checkpoint, completion transaction, or recovery path was present. Corruption, interruption, and duplicate rewards could not be exercised.
+- **Current evidence** In the Android release-mode build, complete scored round one, open round two, then force-stop and relaunch `com.example.cognivia`. The app returned to the landing screen and discarded the session. The current run is in widget memory. [Gameplay state](../lib/games/memory/memory_grid_screen.dart)
+- **Remediation** Establish a local storage capability and a transaction contract. Prove offline cold launch, completion, restart, repeated completion, export/import, and migration with fault-injection tests.
+
+<a id="aud-005"></a>
+
+### AUD-005 · P0 · Purchase and entitlement capability is absent
+
+- **Evidence and reproduction** Inspect dependencies, platform runners, entitlement modules, and release configuration. The baseline lacks even the project manifest required to reach a purchase flow.
+- **Affected paths** `pubspec.yaml`, Android and iOS configuration, `lib/features/purchases/`, entitlement policy, and store test evidence were absent.
+- **Expected** Native billing and StoreKit, localized live pricing, truthful introductory offers, restore/manage, explicit failure states, verified offline expiry and documented free desktop/Web editions (§19, §24).
+- **Actual** No checkout, adapter, entitlement cache, or free/premium behavior exists in the baseline. There is no evidence of fake checkout either.
+- **Remediation** Implement adapter contracts and local state tests first. Verify commercial purchase and restore with approved store configuration and sandbox credentials before launch.
+
+<a id="aud-006"></a>
+
+### AUD-006 · P0 · Platform and commercial release gates lack evidence
+
+- **Evidence and reproduction** Run the baseline build commands and inventory platform runners, distribution assets, and legal/release documentation. Enumerate available devices with `flutter devices`.
+- **Affected paths** `android/`, `ios/`, `windows/`, `web/`, `docs/RELEASE_CHECKLIST.md`, release scripts, and platform evidence were absent.
+- **Expected** Separately evidenced builds and checks for Android/iOS and Windows/Web, plus signed release readiness, privacy/terms, store disclosures, original app icon, age rating, attribution, and rollback (§02, §21, §24–25).
+- **Actual** No build artifacts or release materials were supplied. The host cannot establish iOS signing, StoreKit, physical touch/audio, or screen-reader results.
+- **Remediation** Build and exercise the platforms available locally, document the capability matrix, and obtain owner-approved identifiers, legal materials, signing, and macOS/physical-device checks before commercial release.
+
+<a id="aud-007"></a>
+
+### AUD-007 · P1 · No app UI, accessibility, or interaction baseline
+
+- **Evidence and reproduction** Attempt to launch the app and inventory mockups, design tokens, locale resources, and accessibility tests. The absent project manifest prevents rendering any screen.
+- **Affected paths** `lib/app/`, feature screens, `lib/core/design/`, `lib/l10n/`, mockups, `docs/DESIGN_SYSTEM.md`, and `docs/ACCESSIBILITY_MATRIX.md` were absent.
+- **Expected** A coherent Playful Intelligence system with complete navigation and states, responsive layouts, immediate input feedback, semantics, keyboard access, reduced motion, and non-color cues (§05–06, §08, §15, §20, §24).
+- **Actual** UI/UX, visual consistency, animation quality, hit targets, input latency, focus, accessibility, and recovery could not be observed.
+- **Remediation** Build and render reference screens. Exercise gameplay, navigation, semantics, narrow/expanded layouts, text scale, keyboard focus, and physical touch. Record visual review for every game before acceptance.
+
+<a id="aud-008"></a>
+
+### AUD-008 · P1 · Adaptive training, insights, progression, and Mind Garden are absent
+
+- **Evidence and reproduction** Inventory training, scoring aggregation, progression and garden modules. Attempt play-to-reward and the garden flow after launch.
+- **Affected paths** `lib/domain/training/`, `lib/domain/progression/`, `lib/features/insights/`, `lib/features/garden/`, and corresponding architecture and economy docs were absent.
+- **Expected** Bounded per-game adaptation, explainable varied plans, truthful local insights, ten mastery tracks, earned idempotent progression, and editable persistent garden layouts with accessible controls (§09, §12–14, §24).
+- **Actual** No promotion algorithm, history, reward ledger, decor, inventory, placement, or layout restoration could be inspected or executed.
+- **Remediation** Wire real attempts into per-game estimates and persisted results before exposing metrics. Verify difficult-player simulations, reward idempotency, placement rules, undo, inventory consistency, and restart restoration.
+
+<a id="aud-009"></a>
+
+### AUD-009 · P1 · Localization and language content have no implementation or review trail
+
+- **Evidence and reproduction** Search for `*.arb`, localization configuration, locale datasets, lexical asset licenses, and review records. Attempt a locale switch in the baseline app.
+- **Affected paths** `l10n.yaml`, `lib/l10n/`, `assets/content/`, `docs/LOCALIZATION_GUIDE.md`, and locale tests were absent.
+- **Expected** Complete typed EN and VI localization, independently reviewed native language games, locale-aware grapheme and spelling handling, text expansion, and actual locale visual QA (§11, §20, §24).
+- **Actual** Zero localization keys, datasets, or native-speaker reviews were supplied. Clipping and answer quality could not be evaluated.
+- **Remediation** Generate typed localization from the first reachable screen. Establish locale-specific review and license metadata, compare screenshots, and test Unicode normalization and answer acceptance.
+
+<a id="aud-010"></a>
+
+### AUD-010 · P1 · Art, audio quality, and redistribution rights are unevidenced
+
+- **Evidence and reproduction** Inventory runtime assets, sources, production manifests, and licenses. Attempt to inspect a contact sheet or play audio in the baseline app.
+- **Affected paths** `assets/`, `assets/manifest.json`, attribution, asset tools, audio source files, and `docs/AUDIO_GUIDE.md` were absent.
+- **Expected** Original reviewed art and audio, documented source and redistribution rights, audio lifecycle and independent controls, and physical listening tests (§15–17, §24–25).
+- **Actual** No assets, licenses, playback behavior, or listening results were available. There was no evidence of a license violation in the supplied files.
+- **Remediation** Start with owned vector artwork and original sounds. Record provenance before bundling and test clarity, overlap, timing, audio interruption, and sensory alternatives.
+
+<a id="aud-011"></a>
+
+### AUD-011 · P1 · Automated coverage and performance verification are missing
+
+- **Evidence and reproduction** Run `flutter test` and inspect `test/`, `integration_test/`, profiling scripts, and reports. Baseline `flutter analyze` does not execute tests.
+- **Affected paths** `test/`, `integration_test/`, `tools/qa/`, CI configuration, coverage outputs, profiles, and `docs/QA_REPORT.md` were absent.
+- **Expected** Rule/property/widget/integration coverage, approximately 85% line coverage for pure domain logic as a planning gate, and representative device evidence including p95 frame duration, memory, cold launch, and bundle size (§21–22, §24).
+- **Actual** Zero automated tests ran, coverage was unmeasurable, and no hardware-validated performance evidence existed.
+- **Remediation** Gate each new feature on targeted regression tests and run the whole suite at milestones. Profile a real workload in profile/release mode on representative mobile hardware with reproducible procedures.
+
+## Findings from the first runnable increment
+
+<a id="aud-012"></a>
+
+### AUD-012 · P1 · Web cold launch fetched a third-party font
+
+- **Evidence and reproduction** In the first release Web build, serve `build/web` on localhost and block external requests. Chrome recorded a request to `fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2` even with `--no-web-resources-cdn`. Flutter's CanvasKit font loader initiates this request if its `FontManifest` lacks a family named Roboto.
+- **Affected files** [Dependency and asset configuration](../pubspec.yaml), [theme](../lib/core/design/cognivia_theme.dart), and [Chrome regression](../tools/qa/web_smoke.py).
+- **Expected** The served build renders the inspected EN/VI paths using only locally served resources. The font carries redistribution and attribution documentation.
+- **Actual** The first build depended on an external font fetch for its default text rendering.
+- **Remediation and verification** Bundled an unmodified Roboto variable font and its OFL notice. Verified all 90 distinct Vietnamese catalog code points against the font cmap. The Chrome smoke test exercises both locales and fails if it observes any external request. [Font provenance and hashes](../assets/manifest.json)
+
+<a id="aud-013"></a>
+
+### AUD-013 · P2 · Memory Grid changed position between phases
+
+- **Evidence and reproduction** On the first Android build, start a self-paced round and hide the marks. The board's first tile row moved from about y=768 to y=796 physical pixels, then to y=749 on feedback. A focused widget test at 390 × 820 reproduced the preview-to-recall jump from y=284 to y=294 logical pixels.
+- **Affected files** [Memory Grid screen](../lib/games/memory/memory_grid_screen.dart), [Flutter regression](../test/memory_grid_flow_test.dart), and [Android smoke check](../tools/qa/android_smoke.py).
+- **Expected** Every tile on a displayed board keeps its viewport position when marks disappear or the answer is graded, at unchanged viewport and scroll offset.
+- **Actual** Centering the entire phase and letting instruction copy determine its height moved the board when the phase changed.
+- **Remediation and verification** Anchored the game area to the viewport and reserved the measured maximum height of the localized phase instructions. The geometric regression now passes. The Android harness compares semantic tile bounds for the preview, recall and feedback in each round.
+
+## Verified remediation
+
+The first increment created a Flutter application under the directive's Cognivia brand and added one free reference game, MEM01 Memory Grid. The current count is **1 playable, 1 free, 0 production-accepted**. The other 154 mechanics, the 25-game free tier, and all commercial gates remain part of the acceptance criteria. AUD-001, AUD-012, and AUD-013 are resolved within their stated scope. Five P0 findings remain open or in progress.
+
+| Verification | Observed result |
+| --- | --- |
+| `flutter analyze --no-pub` and Dart format check | Clean. |
+| `flutter test --no-pub --coverage --reporter expanded` | 11 passed. Tests check 1,000 seeds per tier, unique in-range targets, exact and imperfect scoring, invalid input, five-round completion, practice, pause/resume, stable tile geometry, keyboard selection, and large-text Vietnamese. LCOV reported 46/46 covered executable lines in the Memory Grid rules file. |
+| `dart run tools/validation/replay_memory_grid.dart 1 starter` | Deterministically printed five boards and 500 points for exact answers. Seed `0` returned usage and exit status 64. |
+| `flutter build apk --release --no-pub --target-platform android-arm64,android-x64` | Built a 33,771,643-byte APK. Local build uses the generated debug signing configuration. |
+| `python tools/qa/android_smoke.py --emulator emulator-5558` | Android 15 API 35 x86_64 emulator showed `Active default network: none`. Release-mode cold launch, five perfect rounds, stable semantic tile bounds, score 500/500, and normal background/resume passed. The smoke harness restored emulator network settings. |
+| `flutter build web --no-pub --no-web-resources-cdn` and `python tools/qa/web_smoke.py` | Chrome 158.0.8127.88. Desktop EN keyboard launch and all five rounds passed with score 500/500. Dark VI at 393 × 796 rendered and played practice with localized cell labels. Zero external requests or runtime errors on both paths. Compilation emitted a Cupertino icon-family notice. The served flow and an offline relaunch are separate checks. |
+| `flutter build windows --release --no-pub` | Build passed on Windows 11. The executable created a native Cognivia window with a 1265 × 682 client area under a hidden-window probe. Native gameplay and desktop display scaling remain unverified. |
+| iOS | Runner files generated, including EN and VI declarations and launcher graphics. Build, render, VoiceOver, and StoreKit remain unverified on this Windows host. |
+
+Visual review covered the landing page, preview, recall, answer feedback, and results. The tested boards have distinct marked, selected, missed, and extra states with shape cues. Audio and haptics are absent, so audio quality, animation polish beyond platform transitions, real-device frame times, touch latency, and assistive technology remain open. The pace selector and three manual tiers work. Adaptive estimation remains open. [Android landing](audit-evidence/android-home.png) · [Android preview](audit-evidence/android-preview.png) · [Android recall](audit-evidence/android-recall.png) · [Android feedback](audit-evidence/android-feedback.png) · [Android results](audit-evidence/android-results.png) · [Chrome desktop](audit-evidence/web-home-en.png) · [Chrome Vietnamese dark practice](audit-evidence/web-mobile-practice-vi-dark.png)
+
+The platform runners use provisional `com.example.cognivia` mobile identifiers and generated launch resources. Android release-mode QA used debug signing. The license notice and font binary were both present in the built APK. The screenshot evidence covers the single reference game. The production catalog and architecture, licensed asset libraries, legal materials, subscription sandbox cases, device performance profiles, and full acceptance matrix remain open. [Asset provenance](../assets/manifest.json) · [Game registry](GAME_REGISTRY.md)
+
+The [task manifest](task_manifest.json) preserves intake and current counts and finding status. The [handoff](NEXT_ACTIONS.md) gives the next implementation task, exact verification commands, and missing release evidence.

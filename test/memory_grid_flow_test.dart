@@ -1,0 +1,204 @@
+import 'package:cognivia/app/cognivia_app.dart';
+import 'package:cognivia/games/memory/memory_board_view.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+Future<void> press(WidgetTester tester, String label) async {
+  final button = find.text(label);
+  await tester.ensureVisible(button);
+  await tester.pump();
+  await tester.tap(button);
+  await tester.pumpAndSettle();
+}
+
+Future<void> openGame(WidgetTester tester) async {
+  tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+  await tester.pumpWidget(const CogniviaApp());
+  await tester.pumpAndSettle();
+  await press(tester, 'Play Memory Grid');
+}
+
+List<int> readTargets(int count) => [
+  for (var index = 0; index < count; index++)
+    if (find.byKey(ValueKey('memory-target-$index')).evaluate().isNotEmpty)
+      index,
+];
+
+Future<void> selectCell(WidgetTester tester, int index) async {
+  final cell = find.byKey(ValueKey('memory-cell-$index'));
+  await tester.ensureVisible(cell);
+  await tester.pump();
+  await tester.tap(cell);
+  await tester.pump();
+}
+
+void main() {
+  testWidgets('keyboard focus can select and clear a recall cell', (
+    tester,
+  ) async {
+    await openGame(tester);
+    await press(tester, 'Try a practice round');
+    await press(tester, 'Hide marks');
+    const firstKey = ValueKey('memory-cell-0');
+    Key? focusedCell() => FocusManager.instance.primaryFocus?.context
+        ?.findAncestorWidgetOfExactType<InkWell>()
+        ?.key;
+
+    for (
+      var attempt = 0;
+      attempt < 14 && focusedCell() != firstKey;
+      attempt++
+    ) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+    }
+    expect(focusedCell(), firstKey);
+    final selected = find.descendant(
+      of: find.byKey(firstKey),
+      matching: find.byIcon(Icons.check_rounded),
+    );
+    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    await tester.pump();
+    expect(selected, findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    await tester.pump();
+    expect(selected, findsNothing);
+  });
+
+  testWidgets('board stays fixed from preview through feedback', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(390, 820));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await openGame(tester);
+    await press(tester, 'Try a practice round');
+    final board = find.byType(MemoryBoardView);
+    final preview = tester.getRect(board);
+    await press(tester, 'Hide marks');
+    expect(tester.getRect(board), preview);
+    await selectCell(tester, 0);
+    await press(tester, 'Check answer');
+    expect(tester.getRect(board), preview);
+  });
+
+  testWidgets('self-paced session scores exactly five perfect answers', (
+    tester,
+  ) async {
+    await openGame(tester);
+    await press(tester, 'Self-paced preview');
+    await press(tester, 'Start session');
+    for (var round = 1; round <= 5; round++) {
+      expect(find.text('Round $round of 5'), findsOneWidget);
+      final targets = readTargets(9);
+      expect(targets, hasLength(3));
+      await press(tester, 'Hide marks');
+      expect(readTargets(9), isEmpty);
+      await selectCell(tester, targets.first);
+      await selectCell(tester, targets.first);
+      for (final target in targets) {
+        await selectCell(tester, target);
+      }
+      await press(tester, 'Check answer');
+      expect(find.text('All marks found'), findsOneWidget);
+      await press(tester, round == 5 ? 'See results' : 'Next round');
+    }
+    expect(find.text('Session complete'), findsOneWidget);
+    expect(find.text('500 / 500'), findsOneWidget);
+    expect(find.text('15 / 15'), findsOneWidget);
+    await press(tester, 'Done');
+    expect(find.text('Play Memory Grid'), findsOneWidget);
+  });
+
+  testWidgets('practice gives explanations and returns to setup', (
+    tester,
+  ) async {
+    await openGame(tester);
+    await press(tester, 'Try a practice round');
+    expect(
+      find.text('This round stays out of your session score.'),
+      findsOneWidget,
+    );
+    final wrong = List.generate(
+      9,
+      (i) => i,
+    ).firstWhere((i) => !readTargets(9).contains(i));
+    await press(tester, 'Hide marks');
+    await selectCell(tester, wrong);
+    await press(tester, 'Check answer');
+    expect(find.text('0/3 found · 1 extra'), findsOneWidget);
+    expect(find.text('Review your answer'), findsOneWidget);
+    await press(tester, 'Done with practice');
+    expect(find.text('Start session'), findsOneWidget);
+    expect(find.text('Session complete'), findsNothing);
+  });
+
+  testWidgets('timed preview is hidden and suspended while app is paused', (
+    tester,
+  ) async {
+    await openGame(tester);
+    await press(tester, 'Start session');
+    expect(readTargets(9), hasLength(3));
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    await tester.pump();
+    expect(find.text('Session paused'), findsOneWidget);
+    expect(readTargets(9), isEmpty);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await tester.pump(const Duration(seconds: 10));
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+    await press(tester, 'Resume');
+    expect(readTargets(9), hasLength(3));
+    await tester.pump(const Duration(seconds: 4));
+    expect(find.text('Find the marked tiles'), findsOneWidget);
+    expect(readTargets(9), isEmpty);
+  });
+
+  testWidgets('leaving a session requires explicit confirmation', (
+    tester,
+  ) async {
+    await openGame(tester);
+    await press(tester, 'Try a practice round');
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Your current session will be discarded.'),
+      findsOneWidget,
+    );
+    await press(tester, 'Keep playing');
+    expect(find.text('Remember these tiles'), findsOneWidget);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    final confirm = find.descendant(
+      of: find.byType(AlertDialog),
+      matching: find.text('Leave'),
+    );
+    await tester.tap(confirm);
+    await tester.pumpAndSettle();
+    expect(find.text('Play Memory Grid'), findsOneWidget);
+  });
+
+  testWidgets(
+    'Vietnamese practice renders with navigation at large text on a narrow screen',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(320, 640));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await tester.pumpWidget(const CogniviaApp());
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Language'));
+      await tester.pumpAndSettle();
+      await press(tester, 'Tiếng Việt');
+      await press(tester, 'Chơi Ô nhớ vị trí');
+      await press(tester, 'Thử một lượt tập');
+      expect(find.text('Ghi nhớ các ô này'), findsOneWidget);
+      await press(tester, 'Ẩn dấu');
+      expect(find.text('Tìm các ô đã có dấu'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+}

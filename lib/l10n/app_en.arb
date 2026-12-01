@@ -1,0 +1,150 @@
+{
+  "@@locale": "en",
+  "brand": "Cognivia",
+  "language": "Language",
+  "english": "English",
+  "vietnamese": "Tiếng Việt",
+  "homeSection": "Free play",
+  "memory": "Memory Grid",
+  "homeIntro": "A short exercise in remembering where things are.",
+  "memoryRule": "Study the marked tiles. When the marks disappear, select every tile you remember.",
+  "start": "Start session",
+  "play": "Play Memory Grid",
+  "difficulty": "Difficulty",
+  "starter": "Starter",
+  "standard": "Standard",
+  "advanced": "Advanced",
+  "selfPaced": "Self-paced preview",
+  "selfPacedDescription": "Hide the marks when you’re ready.",
+  "tutorial": "Try a practice round",
+  "practice": "Practice",
+  "practiceNote": "This round stays out of your session score.",
+  "roundLabel": "Round {current} of {total}",
+  "@roundLabel": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "memorize": "Remember these tiles",
+  "recall": "Find the marked tiles",
+  "previewHelp": "Look at the positions of the diamond marks.",
+  "recallHelp": "Tap tiles to select or deselect them, then check your answer.",
+  "hide": "Hide marks",
+  "check": "Check answer",
+  "next": "Next round",
+  "viewResults": "See results",
+  "perfect": "All marks found",
+  "review": "Review your answer",
+  "reviewHelp": "Check marks show correct picks. Diamonds show missed marks. Crosses show extra picks.",
+  "roundPerformance": "{hits}/{targets} found · {extra} extra",
+  "@roundPerformance": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "targets": {
+        "type": "int"
+      },
+      "extra": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceDone": "Done with practice",
+  "summary": "Session complete",
+  "sessionScore": "In-app performance",
+  "scoreCount": "{score} / {maximum}",
+  "@scoreCount": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryFound": "Marks found",
+  "summaryExtras": "Extra picks",
+  "outOf": "{hits} / {targets}",
+  "@outOf": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "targets": {
+        "type": "int"
+      }
+    }
+  },
+  "repeat": "Play again",
+  "pause": "Pause",
+  "paused": "Session paused",
+  "resume": "Resume",
+  "pauseHelp": "Resume when you’re ready.",
+  "cell": "Row {row}, column {column}",
+  "@cell": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "markedCell": "Row {row}, column {column}, marked",
+  "@markedCell": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "correctCell": "Row {row}, column {column}, correct",
+  "@correctCell": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "missedCell": "Row {row}, column {column}, missed",
+  "@missedCell": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "extraCell": "Row {row}, column {column}, extra pick",
+  "@extraCell": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "quitTitle": "Leave this round?",
+  "quitBody": "Your current session will be discarded.",
+  "keepPlaying": "Keep playing",
+  "quit": "Leave",
+  "done": "Done"
+}

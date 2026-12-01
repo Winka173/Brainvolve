@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "auditDate": "2026-12-01",
+  "authority": "COGNIVIA_MASTER_PROMPT.md",
+  "expected": {
+    "playableGames": 155,
+    "freeGames": 25,
+    "families": 10
+  },
+  "baseline": {
+    "playableGames": 0,
+    "acceptedGames": 0,
+    "testCasesExecuted": 0,
+    "renderedScreens": 0,
+    "gitRevision": null
+  },
+  "current": {
+    "playableGames": 1,
+    "freePlayableGames": 1,
+    "acceptedGames": 0,
+    "releaseDecision": "no-go"
+  },
+  "verifiedGames": [
+    {
+      "id": "MEM01",
+      "access": "free",
+      "status": "playable_reference",
+      "productionAccepted": false,
+      "source": "lib/games/memory/",
+      "evidence": "GAME_REGISTRY.md#mem01-memory-grid",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralBoardsValidated": 3000
+    }
+  ],
+  "verification": {
+    "automatedTestsPassed": 11,
+    "generatedBoardsChecked": 3000,
+    "pureDomainCoverage": {
+      "file": "lib/games/memory/memory_grid_rules.dart",
+      "linesHit": 46,
+      "linesFound": 46
+    },
+    "platforms": {
+      "android": "release_build_and_offline_emulator_play",
+      "ios": "runner_generated_build_unverified",
+      "web": "release_build_and_chrome_play",
+      "windows": "release_build_and_native_window_creation"
+    },
+    "renderedEvidence": "audit-evidence/"
+  },
+  "findings": [
+    {
+      "id": "AUD-001",
+      "priority": "P0",
+      "status": "resolved",
+      "verification": "verified_at_intake",
+      "evidence": "Runnable app and local Git baseline established. Android, Web and Windows artifacts built.",
+      "report": "PRODUCTION_AUDIT.md#aud-001"
+    },
+    {
+      "id": "AUD-002",
+      "priority": "P0",
+      "status": "in_progress",
+      "verification": "verified_at_intake",
+      "evidence": "MEM01 is playable and free. 154 games and the full mode matrix remain. No game has production acceptance.",
+      "report": "PRODUCTION_AUDIT.md#aud-002"
+    },
+    {
+      "id": "AUD-003",
+      "priority": "P0",
+      "status": "in_progress",
+      "verification": "verified_at_intake",
+      "evidence": "MEM01 generator v1 and score v1 exercised across 3,000 boards. Replay CLI and rule coverage recorded.",
+      "report": "PRODUCTION_AUDIT.md#aud-003"
+    },
+    {
+      "id": "AUD-004",
+      "priority": "P0",
+      "status": "in_progress",
+      "verification": "verified_at_intake",
+      "evidence": "Android Memory Grid works with no active network. Force-stopping after one scored round lost the session. Durable history, backup and migrations are absent.",
+      "report": "PRODUCTION_AUDIT.md#aud-004"
+    },
+    {
+      "id": "AUD-005",
+      "priority": "P0",
+      "status": "open",
+      "verification": "verified_at_intake",
+      "evidence": "No store adapters, live products, restore or authenticated entitlement persistence.",
+      "report": "PRODUCTION_AUDIT.md#aud-005"
+    },
+    {
+      "id": "AUD-006",
+      "priority": "P0",
+      "status": "in_progress",
+      "verification": "verified_at_intake",
+      "evidence": "Android, Web and Windows local builds verified. iOS, signing and all commercial gates remain.",
+      "report": "PRODUCTION_AUDIT.md#aud-006"
+    },
+    {
+      "id": "AUD-007",
+      "priority": "P1",
+      "status": "in_progress",
+      "verification": "verified_at_intake",
+      "evidence": "Rendered and inspected Memory Grid on Android and Chrome. Full navigation, physical accessibility and input timing remain.",
+      "report": "PRODUCTION_AUDIT.md#aud-007"
+    },
+    {
+      "id": "AUD-008",
+      "priority": "P1",
+      "status": "open",
+      "verification": "verified_at_intake",
+      "evidence": "Adaptive training, insights, progression and Mind Garden remain absent.",
+      "report": "PRODUCTION_AUDIT.md#aud-008"
+    },
+    {
+      "id": "AUD-009",
+      "priority": "P1",
+      "status": "in_progress",
+      "verification": "verified_at_intake",
+      "evidence": "Memory Grid and landing UI localized with ARB. Language content and native-speaker review remain.",
+      "report": "PRODUCTION_AUDIT.md#aud-009"
+    },
+    {
+      "id": "AUD-010",
+      "priority": "P1",
+      "status": "in_progress",
+      "verification": "verified_at_intake",
+      "evidence": "Original launcher art and verified locally bundled font. The audio and complete asset libraries remain absent.",
+      "report": "PRODUCTION_AUDIT.md#aud-010"
+    },
+    {
+      "id": "AUD-011",
+      "priority": "P1",
+      "status": "in_progress",
+      "verification": "verified_at_intake",
+      "evidence": "Eleven focused tests pass. Full catalog coverage, hardware profiling and wider device matrix remain.",
+      "report": "PRODUCTION_AUDIT.md#aud-011"
+    },
+    {
+      "id": "AUD-012",
+      "priority": "P1",
+      "status": "resolved",
+      "verification": "reproduced_and_retested",
+      "evidence": "Chrome served game assets locally in both tested locales with zero external requests after bundling Roboto.",
+      "report": "PRODUCTION_AUDIT.md#aud-012"
+    },
+    {
+      "id": "AUD-013",
+      "priority": "P2",
+      "status": "resolved",
+      "verification": "reproduced_and_retested",
+      "evidence": "Widget regression and Android release semantic-bounds comparison confirm stable tile coordinates.",
+      "report": "PRODUCTION_AUDIT.md#aud-013"
+    }
+  ],
+  "nextTask": {
+    "id": "AUD-004",
+    "title": "Persist and recover Memory Grid sessions offline",
+    "details": "Add a versioned transaction-backed attempt and checkpoint store with idempotent completion. Verify restart and failure recovery before connecting rewards.",
+    "handoff": "NEXT_ACTIONS.md"
+  }
+}
