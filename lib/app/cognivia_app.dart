@@ -20,6 +20,8 @@ import '../games/memory/memory_session_store.dart';
 import '../games/spatial/mental_rotation_rules.dart';
 import '../games/spatial/mental_rotation_screen.dart';
 import '../games/spatial/mental_rotation_session.dart';
+import '../games/speed/reaction_tap_rules.dart';
+import '../games/speed/reaction_tap_screen.dart';
 import '../l10n/generated/app_localizations.dart';
 
 class CogniviaApp extends StatefulWidget {
@@ -166,6 +168,17 @@ class _Home extends StatelessWidget {
       icon: const Icon(Icons.rotate_right_rounded),
       label: Text(copy.rotationPlay),
     );
+    final reactionButton = OutlinedButton.icon(
+      onPressed: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => ReactionTapScreen(
+            initialSeed: Random().nextInt(ReactionPlan.maxSeed) + 1,
+          ),
+        ),
+      ),
+      icon: const Icon(Icons.bolt_outlined),
+      label: Text(copy.reactionPlay),
+    );
 
     return Scaffold(
       body: SafeArea(
@@ -243,6 +256,8 @@ class _Home extends StatelessWidget {
                           const SizedBox(height: 10),
                           rotationButton,
                           const SizedBox(height: 10),
+                          reactionButton,
+                          const SizedBox(height: 10),
                           backupButton,
                         ],
                       ],
@@ -275,6 +290,8 @@ class _Home extends StatelessWidget {
                               additionButton,
                               const SizedBox(height: 10),
                               rotationButton,
+                              const SizedBox(height: 10),
+                              reactionButton,
                               const SizedBox(height: 10),
                               backupButton,
                             ],

@@ -15,12 +15,23 @@
     "gitRevision": null
   },
   "current": {
-    "playableGames": 5,
-    "freePlayableGames": 5,
+    "playableGames": 6,
+    "freePlayableGames": 6,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "SPD01",
+      "access": "free",
+      "status": "playable_reference",
+      "productionAccepted": false,
+      "source": "lib/games/speed/",
+      "evidence": "GAME_REGISTRY.md#spd01-reaction-tap",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralPlansValidated": 3000
+    },
     {
       "id": "MEM01",
       "access": "free",
@@ -78,9 +89,10 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 64,
+    "automatedTestsPassed": 72,
     "generatedBoardsChecked": 9000,
     "generatedDecksChecked": 6000,
+    "generatedReactionPlansChecked": 3000,
     "pureDomainCoverage": {
       "file": "lib/games/memory/memory_grid_rules.dart",
       "linesHit": 46,
@@ -128,7 +140,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Five free titles are independently playable. 150 games and the full mode matrix remain. No game has production acceptance.",
+      "evidence": "Six free titles are independently playable. 149 games and the full mode matrix remain. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -136,7 +148,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Checked 3,000 cases per implemented game, including LOG01 unique solutions, a MAT01 carry oracle and a SPA01 rotation/reflection oracle. All five have replay CLIs and score tests.",
+      "evidence": "Checked 3,000 cases per implemented game, including unique logic solutions, carry profiles, rotation equivalence and bounded reaction plans. All six have replay CLIs and score tests.",
       "report": "PRODUCTION_AUDIT.md#aud-003"
     },
     {
@@ -144,7 +156,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All five playable games recovered working and completed sessions. Backup v4 covers the five games and preserves undeclared games when replacing. SQLite migration, quota rollback and disconnected Chrome relaunch passed.",
+      "evidence": "The first five playable games recovered working and completed sessions. Backup v4 covers those games and preserves undeclared games. SQLite migration, quota rollback and disconnected Chrome relaunch passed. Reaction Tap persistence is open.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -200,7 +212,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Sixty-four focused tests pass and five games have Chrome and Android rendered evidence. Full catalog coverage and hardware profiling remain.",
+      "evidence": "Seventy-two focused tests pass and six games have Chrome and Android rendered evidence. Full catalog coverage and hardware profiling remain.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -250,12 +262,20 @@
       "verification": "reproduced_and_retested",
       "evidence": "Chrome and Android restored the same next puzzle and reopened a 100/100 result. Android backup round-trip included all five games. Earlier v4 coverage preserves undeclared rotation sessions.",
       "report": "PRODUCTION_AUDIT.md#aud-017"
+    },
+    {
+      "id": "AUD-018",
+      "priority": "P0",
+      "status": "open",
+      "verification": "verified_in_reference_slice",
+      "evidence": "SPD01 retains timed outcomes in the active widget. Its result describes the session-only scope. Backup v4 covers the prior five games.",
+      "report": "PRODUCTION_AUDIT.md#aud-018"
     }
   ],
   "nextTask": {
-    "id": "AUD-002",
-    "title": "Build and verify Reaction Tap",
-    "details": "Connect deterministic foreperiods and monotonic measurement to the visual cue and real input paths. Exercise false starts, latencies, interruption behavior, keyboard/touch, and both locales. Keep measured latency scoped to in-app performance.",
+    "id": "AUD-018",
+    "title": "Persist Reaction Tap trials and continue Word Builder",
+    "details": "Commit ordered trial outcomes and raw latency bounds, preserve old v4 scopes, and verify platform restart before advancing to the language reference.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

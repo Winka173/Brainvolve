@@ -1,0 +1,154 @@
+"""Verify the rendered Reaction Tap cue and actual input on Chrome and Android."""
+
+import argparse
+import functools
+import re
+import subprocess
+import threading
+import time
+from http.server import ThreadingHTTPServer
+from io import BytesIO
+from pathlib import Path
+from xml.etree import ElementTree
+
+from PIL import Image
+from playwright.sync_api import expect, sync_playwright
+
+from web_smoke import QuietHandler, button, capture, press, start_page
+
+
+def chrome(build, evidence):
+    handler = functools.partial(QuietHandler, directory=str(build))
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            with sync_playwright() as playwright:
+                browser = playwright.chromium.launch(channel="chrome", headless=True)
+                url = f"http://127.0.0.1:{server.server_port}/"
+                page, external, errors = start_page(browser, url, viewport={"width": 1260, "height": 850}, locale="en-US")
+                press(page, "Play Reaction Tap")
+                press(page, "Try a practice round")
+                press(page, "Begin trial")
+                press(page, "Wait for the signal")
+                expect(page.locator("flt-semantics span").filter(has_text=re.compile(r"^False start$"))).to_be_visible()
+                capture(page, button(page, "Done with practice"), "web-reaction-tap-early-en", evidence)
+                press(page, "Done with practice")
+                press(page, "Start session")
+                for index in range(8):
+                    expect(page.get_by_text(f"Round {index + 1} of 8", exact=True)).to_be_visible()
+                    press(page, "Begin trial")
+                    if index == 0:
+                        capture(page, button(page, "Wait for the signal"), "web-reaction-tap-wait-en", evidence)
+                        press(page, "Pause")
+                        assert button(page, "Tap now").count() == 0
+                        press(page, "Resume")
+                        expect(page.get_by_text("Start this trial again", exact=True)).to_be_visible()
+                        press(page, "Begin trial")
+                    cue = button(page, "Tap now")
+                    expect(cue).to_be_visible(timeout=5000)
+                    if index == 0:
+                        capture(page, cue, "web-reaction-tap-go-en", evidence)
+                    if index % 2 == 0:
+                        page.keyboard.press("Space")
+                    else:
+                        press(page, "Tap now")
+                    expect(page.locator("flt-semantics span").filter(has_text=re.compile(r"^Response in [\d,]+ ms$"))).to_be_visible()
+                    press(page, "See results" if index == 7 else "Next round")
+                expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
+                expect(page.get_by_text("8 on time · 0 false starts · 0 missed", exact=True)).to_be_visible()
+                capture(page, button(page, "Play another session"), "web-reaction-tap-result-en", evidence)
+                assert not external and not errors, (external, errors)
+                print("Chrome EN: immediate pointer false start, pause/re-arm, and eight live keyboard or pointer responses scored 100/100.")
+
+                narrow, external, errors = start_page(browser, url, viewport={"width": 393, "height": 824}, locale="vi-VN", color_scheme="dark")
+                press(narrow, "Chơi Chạm phản xạ")
+                press(narrow, "Thử một lượt tập")
+                press(narrow, "Bắt đầu lượt thử")
+                expect(button(narrow, "Chạm ngay")).to_be_visible(timeout=5000)
+                capture(narrow, button(narrow, "Chạm ngay"), "web-reaction-tap-vi-dark", evidence)
+                press(narrow, "Chạm ngay")
+                expect(narrow.get_by_role("button", name="Kết thúc luyện tập", exact=False)).to_be_visible()
+                assert not external and not errors, (external, errors)
+                print("Chrome narrow dark VI: localized untimed cue rendered and accepted a pointer response.")
+        finally:
+            server.shutdown()
+
+
+def android(serial, evidence):
+    package = "com.example.cognivia"
+    dump = "/data/local/tmp/cognivia-reaction-qa.xml"
+
+    def adb(*args):
+        return subprocess.run(["adb", "-s", serial, *args], check=True, capture_output=True).stdout
+
+    def nodes():
+        adb("shell", "uiautomator", "dump", dump)
+        return list(ElementTree.fromstring(adb("shell", "cat", dump)).iter("node"))
+
+    def captions(node):
+        return node.get("content-desc") or node.get("text") or ""
+
+    def bounds(node):
+        return tuple(map(int, re.findall(r"\d+", node.get("bounds"))))
+
+    def click(rect):
+        x1, y1, x2, y2 = rect
+        adb("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+
+    def tap(label, scroll=False):
+        for _ in range(5 if scroll else 1):
+            for row in nodes():
+                if captions(row) == label:
+                    click(bounds(row))
+                    return
+            if scroll:
+                adb("shell", "input", "swipe", "510", "1780", "510", "1050", "300")
+        raise AssertionError(f"Control unavailable: {label}")
+
+    adb("shell", "am", "force-stop", package)
+    adb("shell", "am", "start", "-W", "-n", f"{package}/.MainActivity")
+    tap("Play Reaction Tap", scroll=True)
+    tap("Start session")
+    target = None
+    for index in range(8):
+        tap("Begin trial")
+        if target is None:
+            target = next(bounds(node) for node in nodes() if captions(node) in ("Wait for the signal", "Tap now"))
+        x1, y1, x2, y2 = target
+        sample = (x1 + (x2 - x1) // 5, y1 + (y2 - y1) // 4)
+        end = time.monotonic() + 5.5
+        while time.monotonic() < end:
+            shot = adb("exec-out", "screencap", "-p")
+            with Image.open(BytesIO(shot)) as bitmap:
+                pixel = bitmap.getpixel(sample)[:3]
+            if pixel in {(35, 88, 68), (169, 216, 197)}:
+                if index == 0:
+                    (evidence / "android-reaction-tap-go.png").write_bytes(shot)
+                click(target)
+                break
+        else:
+            raise AssertionError(f"Rendered Go cue not observed for round {index + 1}: {pixel}")
+        tap("See results" if index == 7 else "Next round")
+    assert any("100 / 100" in captions(row) for row in nodes())
+    (evidence / "android-reaction-tap-result.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    print("Android emulator: eight responses triggered by the real rendered cue scored 100/100.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--build", default="build/web")
+    parser.add_argument("--emulator")
+    parser.add_argument("--evidence", default="build/audit-evidence")
+    args = parser.parse_args()
+    evidence = Path(args.evidence).resolve()
+    evidence.mkdir(parents=True, exist_ok=True)
+    if args.emulator:
+        if not re.fullmatch(r"emulator-\d+", args.emulator):
+            raise SystemExit("Use a dedicated Android emulator serial.")
+        android(args.emulator, evidence)
+    else:
+        chrome(Path(args.build).resolve(), evidence)
+
+
+if __name__ == "__main__":
+    main()
