@@ -34,7 +34,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 11,
+    "automatedTestsPassed": 19,
     "generatedBoardsChecked": 3000,
     "pureDomainCoverage": {
       "file": "lib/games/memory/memory_grid_rules.dart",
@@ -42,9 +42,9 @@
       "linesFound": 46
     },
     "platforms": {
-      "android": "release_build_and_offline_emulator_play",
+      "android": "release_build_offline_play_and_checkpoint_recovery",
       "ios": "runner_generated_build_unverified",
-      "web": "release_build_and_chrome_play",
+      "web": "release_build_chrome_reload_recovery_and_stale_tab_protection",
       "windows": "release_build_and_native_window_creation"
     },
     "renderedEvidence": "audit-evidence/"
@@ -79,7 +79,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Android Memory Grid works with no active network. Force-stopping after one scored round lost the session. Durable history, backup and migrations are absent.",
+      "evidence": "Memory Grid checkpoints and completed results survive Android process termination and Chrome reload. Stale writes and an aborted final commit were tested. Export/import, migration fixtures, broader progress storage and Web offline relaunch remain.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -135,7 +135,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Eleven focused tests pass. Full catalog coverage, hardware profiling and wider device matrix remain.",
+      "evidence": "Nineteen focused tests pass. Full catalog coverage, hardware profiling and wider device matrix remain.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -157,8 +157,8 @@
   ],
   "nextTask": {
     "id": "AUD-004",
-    "title": "Persist and recover Memory Grid sessions offline",
-    "details": "Add a versioned transaction-backed attempt and checkpoint store with idempotent completion. Verify restart and failure recovery before connecting rewards.",
+    "title": "Implement local backup and restore for saved progress",
+    "details": "Build the versioned, checksummed backup format and validate it before import. Test transaction rollback, idempotent merge, and schema compatibility. Continue reference-game work in parallel where independent.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

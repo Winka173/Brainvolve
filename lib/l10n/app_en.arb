@@ -146,5 +146,26 @@
   "quitBody": "Your current session will be discarded.",
   "keepPlaying": "Keep playing",
   "quit": "Leave",
-  "done": "Done"
+  "done": "Done",
+  "loadingSession": "Loading saved session",
+  "savingSession": "Saving progress",
+  "restoredRound": "Saved session · Round {current} of {total}",
+  "leaveSavedBody": "Your saved rounds will be available when you return.",
+  "discardTitle": "Discard this saved session?",
+  "discardSession": "Discard saved session",
+  "lastResult": "View last result",
+  "storageUnavailable": "Saved progress couldn’t be opened. You can try again or play a practice round.",
+  "storageWriteFailed": "Couldn’t update saved progress. Try again.",
+  "storageChanged": "Your saved session changed. Reload it to continue.",
+  "reloadSession": "Reload saved session",
+  "@restoredRound": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

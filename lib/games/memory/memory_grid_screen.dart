@@ -6,11 +6,16 @@ import 'package:flutter/material.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'memory_board_view.dart';
 import 'memory_grid_rules.dart';
+import 'memory_session_store.dart';
 
-enum _Phase { setup, preview, recall, feedback, results }
+enum _Phase { loading, setup, preview, recall, feedback, results }
+
+enum _StorageNotice { unavailable, writeFailed, changed }
 
 class MemoryGridScreen extends StatefulWidget {
-  const MemoryGridScreen({super.key});
+  const MemoryGridScreen({super.key, required this.sessionStore});
+
+  final MemorySessionStore sessionStore;
 
   @override
   State<MemoryGridScreen> createState() => _MemoryGridScreenState();
@@ -20,9 +25,11 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
   final _clock = Stopwatch();
   final _selected = <int>{};
   late final AppLifecycleListener _lifecycle;
-  _Phase _phase = _Phase.setup;
+  _Phase _phase = _Phase.loading;
   MemoryTier _tier = MemoryTier.starter;
   MemoryRun? _run;
+  MemorySession? _session;
+  MemorySession? _lastResult;
   MemoryBoard? _board;
   MemoryRoundResult? _feedback;
   Timer? _timer;
@@ -31,9 +38,18 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
   bool _selfPaced = false;
   bool _practice = false;
   bool _paused = false;
+  bool _restored = false;
   bool _confirmingExit = false;
+  bool _saving = false;
+  _StorageNotice? _storageNotice;
 
-  bool get _isPlaying => _phase != _Phase.setup && _phase != _Phase.results;
+  bool get _isPlaying => switch (_phase) {
+    _Phase.preview || _Phase.recall || _Phase.feedback => true,
+    _ => false,
+  };
+  bool get _appInForeground =>
+      WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
+  bool get _canEdit => !_saving && _storageNotice != _StorageNotice.changed;
   bool get _timed => !_practice && !_selfPaced;
 
   @override
@@ -44,6 +60,7 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
         if (state != AppLifecycleState.resumed) _pause();
       },
     );
+    unawaited(_load());
   }
 
   @override
@@ -53,19 +70,92 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
     super.dispose();
   }
 
-  void _begin({required bool practice}) {
+  Future<void> _load() async {
+    _timer?.cancel();
+    _clock.stop();
+    _previewGeneration++;
     setState(() {
-      _practice = practice;
-      _run = practice
-          ? null
-          : MemoryRun(
-              seed: Random().nextInt(MemoryBoard.maxSeed) + 1,
-              tier: _tier,
-            );
-      _prepareBoard();
+      _phase = _Phase.loading;
+      _paused = false;
+      _storageNotice = null;
     });
-    _schedulePreview();
+    try {
+      final session = await widget.sessionStore.active();
+      final latest = session == null
+          ? await widget.sessionStore.latestResult()
+          : null;
+      if (!mounted) return;
+      setState(() {
+        _lastResult = latest;
+        if (session != null) {
+          _openSession(session, restored: true);
+        } else {
+          _phase = _Phase.setup;
+        }
+      });
+    } on Exception {
+      _onLoadError();
+    } on StateError {
+      _onLoadError();
+    }
   }
+
+  void _onLoadError() {
+    if (!mounted) return;
+    setState(() {
+      _storageNotice = _StorageNotice.unavailable;
+      _phase = _Phase.setup;
+    });
+  }
+
+  void _openSession(MemorySession session, {required bool restored}) {
+    _practice = false;
+    _session = session;
+    _run = session.toRun();
+    _tier = session.tier;
+    _selfPaced = session.selfPaced;
+    _restored = restored;
+    _paused = restored || !_appInForeground;
+    _prepareBoard();
+  }
+
+  Future<void> _write(Future<void> Function() operation) async {
+    if (!_canEdit) return;
+    setState(() {
+      _saving = true;
+      _storageNotice = null;
+    });
+    try {
+      await operation();
+    } on MemorySessionConflict {
+      if (mounted) setState(() => _storageNotice = _StorageNotice.changed);
+    } on Exception {
+      if (mounted) setState(() => _storageNotice = _StorageNotice.writeFailed);
+    } on StateError {
+      if (mounted) setState(() => _storageNotice = _StorageNotice.writeFailed);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _startSession() => _write(() async {
+    final session = await widget.sessionStore.start(
+      seed: Random().nextInt(MemoryBoard.maxSeed) + 1,
+      tier: _tier,
+      selfPaced: _selfPaced,
+    );
+    if (!mounted) return;
+    setState(
+      () => _openSession(session, restored: session.completedRounds > 0),
+    );
+    _schedulePreview();
+  });
+
+  void _startPractice() => setState(() {
+    _practice = true;
+    _restored = false;
+    _prepareBoard();
+  });
 
   void _prepareBoard() {
     _board = _practice
@@ -78,7 +168,7 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
   }
 
   void _schedulePreview() {
-    if (!_timed) return;
+    if (!_timed || _paused) return;
     final generation = ++_previewGeneration;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted ||
@@ -115,16 +205,20 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
   }
 
   void _resume() {
-    setState(() => _paused = false);
+    setState(() {
+      _paused = false;
+      _restored = false;
+    });
     if (_phase == _Phase.preview) _schedulePreview();
   }
 
-  Future<void> _leave() async {
-    if (_confirmingExit) return;
-    if (!_isPlaying) {
+  Future<void> _leave({bool discard = false}) async {
+    if (_confirmingExit || _saving) return;
+    if (!_isPlaying || (!_practice && _run!.isComplete)) {
       Navigator.of(context).pop();
       return;
     }
+    final removesSession = discard || _practice;
     final alreadyPaused = _paused;
     _pause();
     _confirmingExit = true;
@@ -132,8 +226,8 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
     final leave = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(copy.quitTitle),
-        content: Text(copy.quitBody),
+        title: Text(discard ? copy.discardTitle : copy.quitTitle),
+        content: Text(removesSession ? copy.quitBody : copy.leaveSavedBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -141,7 +235,7 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(copy.quit),
+            child: Text(discard ? copy.discardSession : copy.quit),
           ),
         ],
       ),
@@ -149,27 +243,46 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
     if (!mounted) return;
     _confirmingExit = false;
     if (leave == true) {
-      Navigator.of(context).pop();
-    } else if (!alreadyPaused &&
-        WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+      if (discard) {
+        await _write(() async {
+          await widget.sessionStore.discard(_session!);
+          if (mounted) Navigator.of(context).pop();
+        });
+      } else {
+        Navigator.of(context).pop();
+      }
+    } else if (!alreadyPaused && _appInForeground) {
       _resume();
     }
   }
 
   void _toggle(int index) {
-    if (_phase != _Phase.recall || _paused) return;
+    if (_phase != _Phase.recall || _paused || !_canEdit) return;
     setState(() {
       if (!_selected.remove(index)) _selected.add(index);
     });
   }
 
-  void _submit() {
-    if (_phase != _Phase.recall || _paused) return;
-    setState(() {
-      _feedback = _practice
-          ? _board!.score(_selected)
-          : _run!.submit(_selected);
-      _phase = _Phase.feedback;
+  Future<void> _submit() async {
+    if (_phase != _Phase.recall || _paused || !_canEdit) return;
+    final feedback = _board!.score(_selected);
+    if (_practice) {
+      setState(() {
+        _feedback = feedback;
+        _phase = _Phase.feedback;
+      });
+      return;
+    }
+    await _write(() async {
+      final saved = await widget.sessionStore.saveAnswer(_session!, _selected);
+      if (!mounted) return;
+      setState(() {
+        _session = saved;
+        _run = saved.toRun();
+        if (saved.isComplete) _lastResult = saved;
+        _feedback = feedback;
+        _phase = _Phase.feedback;
+      });
     });
   }
 
@@ -188,7 +301,7 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
     final copy = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
     return PopScope(
-      canPop: !_isPlaying,
+      canPop: !_isPlaying && !_saving,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) unawaited(_leave());
       },
@@ -226,6 +339,11 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
                     child: _paused
                         ? _pausedBody(copy)
                         : switch (_phase) {
+                            _Phase.loading => Center(
+                              child: CircularProgressIndicator(
+                                semanticsLabel: copy.loadingSession,
+                              ),
+                            ),
                             _Phase.setup => _setup(copy),
                             _Phase.preview ||
                             _Phase.recall ||
@@ -285,15 +403,30 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
           onChanged: (value) => setState(() => _selfPaced = value),
         ),
         const SizedBox(height: 20),
+        _storageStatus(copy),
         FilledButton(
-          onPressed: () => _begin(practice: false),
+          onPressed: _canEdit && _storageNotice != _StorageNotice.unavailable
+              ? _startSession
+              : null,
           child: Text(copy.start),
         ),
         const SizedBox(height: 10),
         OutlinedButton(
-          onPressed: () => _begin(practice: true),
+          onPressed: _saving ? null : _startPractice,
           child: Text(copy.tutorial),
         ),
+        if (_lastResult != null) ...[
+          const SizedBox(height: 10),
+          TextButton(
+            onPressed: _saving
+                ? null
+                : () => setState(() {
+                    _run = _lastResult!.toRun();
+                    _phase = _Phase.results;
+                  }),
+            child: Text(copy.lastResult),
+          ),
+        ],
       ],
     );
   }
@@ -375,7 +508,7 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
                 _Phase.recall => MemoryBoardPhase.recall,
                 _ => MemoryBoardPhase.feedback,
               },
-              onToggle: _toggle,
+              onToggle: _canEdit ? _toggle : null,
             ),
           ),
         ),
@@ -383,7 +516,11 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
         if (_phase == _Phase.preview && !_timed)
           FilledButton(onPressed: _hide, child: Text(copy.hide)),
         if (_phase == _Phase.recall)
-          FilledButton(onPressed: _submit, child: Text(copy.check)),
+          FilledButton(
+            onPressed: _canEdit ? _submit : null,
+            child: Text(copy.check),
+          ),
+        if (!_practice) _storageStatus(copy),
         if (_phase == _Phase.feedback) ...[
           Semantics(
             liveRegion: true,
@@ -437,15 +574,67 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
         ),
         const SizedBox(height: 8),
         Text(
-          copy.pauseHelp,
+          _restored
+              ? copy.restoredRound(
+                  _run!.completedRounds + 1,
+                  MemoryRun.roundCount,
+                )
+              : copy.pauseHelp,
           textAlign: TextAlign.center,
           style: theme.textTheme.bodyLarge,
         ),
         const SizedBox(height: 24),
-        FilledButton(onPressed: _resume, child: Text(copy.resume)),
+        _storageStatus(copy),
+        FilledButton(
+          onPressed: _canEdit ? _resume : null,
+          child: Text(copy.resume),
+        ),
         const SizedBox(height: 10),
-        OutlinedButton(onPressed: _leave, child: Text(copy.quit)),
+        OutlinedButton(
+          onPressed: _saving ? null : _leave,
+          child: Text(copy.quit),
+        ),
+        if (!_practice && !_run!.isComplete) ...[
+          const SizedBox(height: 8),
+          TextButton(
+            onPressed: _canEdit ? () => _leave(discard: true) : null,
+            child: Text(copy.discardSession),
+          ),
+        ],
       ],
+    );
+  }
+
+  Widget _storageStatus(AppLocalizations copy) {
+    if (_saving) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: LinearProgressIndicator(semanticsLabel: copy.savingSession),
+      );
+    }
+    final notice = _storageNotice;
+    if (notice == null) return const SizedBox.shrink();
+    final message = switch (notice) {
+      _StorageNotice.unavailable => copy.storageUnavailable,
+      _StorageNotice.writeFailed => copy.storageWriteFailed,
+      _StorageNotice.changed => copy.storageChanged,
+    };
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              message,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+          ),
+          if (notice != _StorageNotice.writeFailed)
+            TextButton(onPressed: _load, child: Text(copy.reloadSession)),
+        ],
+      ),
     );
   }
 

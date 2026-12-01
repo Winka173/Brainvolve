@@ -42,6 +42,12 @@ def run(serial, evidence):
             raise AssertionError(f"Expected a PNG capture for {filename}")
         (evidence / f"android-{filename}.png").write_bytes(data)
 
+    def cold_open():
+        adb("shell", "am", "force-stop", PACKAGE)
+        launch = adb("shell", "am", "start", "-W", "-n", COMPONENT).decode()
+        assert "LaunchState: COLD" in launch, launch
+        return ui()
+
     original_airplane = adb("shell", "settings", "get", "global", "airplane_mode_on").strip()
     original_wifi = adb("shell", "cmd", "wifi", "status").startswith(b"Wifi is enabled")
     changed_airplane = original_airplane != b"1"
@@ -61,13 +67,13 @@ def run(serial, evidence):
         else:
             raise AssertionError(f"Emulator still has a default network: {default_network}")
 
-        adb("shell", "am", "force-stop", PACKAGE)
-        print(adb("shell", "am", "start", "-W", "-n", COMPONENT).decode().strip(), flush=True)
+        home = cold_open()
         print(default_network[0], flush=True)
-        home = ui()
         take("home")
         tap(home, "Play Memory Grid")
         controls = ui()
+        if "Discard saved session" in controls:
+            raise AssertionError("Use a clean QA profile or finish its saved session before running this check.")
         toggle = next(label for label in controls if label.startswith("Self-paced preview"))
         tap(controls, toggle)
         tap(ui(), "Start session")
@@ -96,11 +102,26 @@ def run(serial, evidence):
             if number == 1:
                 take("feedback")
             tap(grade, "See results" if number == 5 else "Next round")
+            if number == 1:
+                before_kill = ui()
+                expected = {label for label in before_kill if label.endswith(", marked")}
+                assert len(expected) == 3, list(before_kill)
+                tap(cold_open(), "Play Memory Grid")
+                paused = ui()
+                assert "Saved session · Round 2 of 5" in paused, list(paused)
+                take("saved-session")
+                tap(paused, "Resume")
+                resumed = ui()
+                assert {label for label in resumed if label.endswith(", marked")} == expected
 
         results = ui()
         assert any("500 / 500" in label for label in results), list(results)
         assert any("15 / 15" in label for label in results), list(results)
         take("results")
+        tap(cold_open(), "Play Memory Grid")
+        tap(ui(), "View last result")
+        results = ui()
+        assert any("500 / 500" in label for label in results), list(results)
         tap(results, "Play again")
         tap(ui(), "Try a practice round")
         adb("shell", "input", "keyevent", "KEYCODE_HOME")
@@ -109,7 +130,7 @@ def run(serial, evidence):
         assert "Session paused" in paused, list(paused)
         tap(paused, "Resume")
         assert "Remember these tiles" in ui()
-        print("Android emulator: offline cold launch, five stable-board rounds, score 500 / 500, background/resume pass.", flush=True)
+        print("Android emulator: five offline rounds, force-stop checkpoint and result recovery, score 500 / 500, background/resume pass.", flush=True)
     finally:
         if changed_airplane:
             adb("shell", "cmd", "connectivity", "airplane-mode", "disable")

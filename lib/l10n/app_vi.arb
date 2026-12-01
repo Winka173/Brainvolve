@@ -53,5 +53,16 @@
   "quitBody": "Buổi chơi hiện tại sẽ bị hủy.",
   "keepPlaying": "Chơi tiếp",
   "quit": "Rời đi",
-  "done": "Xong"
+  "done": "Xong",
+  "loadingSession": "Đang tải buổi chơi đã lưu",
+  "savingSession": "Đang lưu tiến độ",
+  "restoredRound": "Buổi chơi đã lưu · Lượt {current}/{total}",
+  "leaveSavedBody": "Khi quay lại, bạn có thể tiếp tục từ vòng gần nhất đã lưu.",
+  "discardTitle": "Xóa buổi chơi đã lưu này?",
+  "discardSession": "Xóa buổi chơi đã lưu",
+  "lastResult": "Xem kết quả gần nhất",
+  "storageUnavailable": "Không thể mở tiến độ đã lưu. Bạn có thể thử lại hoặc chơi một lượt tập.",
+  "storageWriteFailed": "Không thể cập nhật tiến độ đã lưu. Hãy thử lại.",
+  "storageChanged": "Buổi chơi đã lưu đã thay đổi. Hãy tải lại để tiếp tục.",
+  "reloadSession": "Tải lại buổi chơi đã lưu"
 }

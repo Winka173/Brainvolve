@@ -62,8 +62,9 @@ P0 blocks release. P1 denotes a critical quality gap. P2 denotes a significant i
 - **Affected paths** `lib/core/storage/`, `docs/STORAGE_AND_MIGRATIONS.md`, persistence schema, migration fixtures, backup/import, and recovery integration tests were absent.
 - **Expected** Offline play and progress, atomic idempotent completion/rewards, versioned migrations, safe validated backup/restore, and free data access (§08, §18, §24).
 - **Actual** No store, session checkpoint, completion transaction, or recovery path was present. Corruption, interruption, and duplicate rewards could not be exercised.
-- **Current evidence** In the Android release-mode build, complete scored round one, open round two, then force-stop and relaunch `com.example.cognivia`. The app returned to the landing screen and discarded the session. The current run is in widget memory. [Gameplay state](../lib/games/memory/memory_grid_screen.dart)
+- **Pre-fix reproduction** In the Android release-mode build, complete scored round one, open round two, then force-stop and relaunch `com.example.cognivia`. Reopening the game returned to setup and discarded the run held in widget memory.
 - **Remediation** Establish a local storage capability and a transaction contract. Prove offline cold launch, completion, restart, repeated completion, export/import, and migration with fault-injection tests.
+- **Verified since the audit** Memory Grid now commits a versioned SQLite checkpoint with each scored answer. Android recovered the same next board and reopened the 500/500 result after force-stop while offline. Chrome recovered after reload and rejected a stale second tab's answer. Tests exercised an aborted final write, retry, and malformed stored selections. Backup/import, complete progress coverage, migration fixtures, and Web offline relaunch keep AUD-004 open. [Storage design and tests](STORAGE_AND_MIGRATIONS.md)
 
 <a id="aud-005"></a>
 
@@ -177,3 +178,7 @@ Visual review covered the landing page, preview, recall, answer feedback, and re
 The platform runners use provisional `com.example.cognivia` mobile identifiers and generated launch resources. Android release-mode QA used debug signing. The license notice and font binary were both present in the built APK. The screenshot evidence covers the single reference game. The production catalog and architecture, licensed asset libraries, legal materials, subscription sandbox cases, device performance profiles, and full acceptance matrix remain open. [Asset provenance](../assets/manifest.json) · [Game registry](GAME_REGISTRY.md)
 
 The [task manifest](task_manifest.json) preserves intake and current counts and finding status. The [handoff](NEXT_ACTIONS.md) gives the next implementation task, exact verification commands, and missing release evidence.
+
+## Checkpoint remediation verification
+
+The follow-up increased coverage to 19 unit and widget tests. The Memory Grid rules and original 3,000-board generator corpus remain exercised. Fresh Android, Web, and Windows release-mode builds succeeded. Android and Chrome both reopened the completed 500/500 result. Windows packaged the SQLite runtime and created its native window. iOS runtime verification remains open. There is still one playable title and zero production-accepted titles. [Android recovery screen](audit-evidence/android-saved-session.png) · [Chrome recovery screen](audit-evidence/web-saved-session-en.png)

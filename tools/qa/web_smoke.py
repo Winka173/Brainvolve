@@ -15,13 +15,15 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
-def start_page(browser, url, *, viewport, locale, color_scheme="light"):
+def start_page(browser, url, *, viewport, locale, color_scheme="light", disable_shared_worker=False):
     context = browser.new_context(
         viewport=viewport,
         locale=locale,
         color_scheme=color_scheme,
         service_workers="block",
     )
+    if disable_shared_worker:
+        context.add_init_script("delete globalThis.SharedWorker;")
     external = []
     errors = []
     page = context.new_page()
@@ -34,6 +36,13 @@ def start_page(browser, url, *, viewport, locale, color_scheme="light"):
             route.abort()
 
     context.route("http*://**/*", route_request)
+    observe_errors(page, errors)
+    page.goto(url, wait_until="networkidle")
+    enable_semantics(page)
+    return page, external, errors
+
+
+def observe_errors(page, errors):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on(
         "response",
@@ -42,10 +51,11 @@ def start_page(browser, url, *, viewport, locale, color_scheme="light"):
     )
     page.on("console", lambda message: errors.append(message.text)
             if message.type == "error" else None)
-    page.goto(url, wait_until="networkidle")
+
+
+def enable_semantics(page):
     page.locator("flt-semantics-placeholder").wait_for(state="attached")
     page.locator("flt-semantics-placeholder").dispatch_event("click")
-    return page, external, errors
 
 
 def button(page, label):
@@ -67,6 +77,12 @@ def capture(page, target, label, output):
     page.screenshot(path=output / f"{label}.png", animations="disabled")
 
 
+def resume_round(page, number):
+    expect(page.get_by_text(f"Saved session · Round {number} of 5", exact=True)).to_be_visible()
+    press(page, "Resume")
+    expect(page.get_by_text(f"Round {number} of 5", exact=True)).to_be_visible()
+
+
 def run(browser, url, output):
     desktop, external, errors = start_page(
         browser, url, viewport={"width": 1280, "height": 800}, locale="en-US"
@@ -78,6 +94,7 @@ def run(browser, url, output):
     expect(button(desktop, "Start session")).to_be_visible()
     desktop.get_by_role("switch", name=re.compile("Self-paced preview")).click()
     press(desktop, "Start session")
+    sibling = None
     for number in range(1, 6):
         expect(desktop.get_by_text(f"Round {number} of 5", exact=True)).to_be_visible()
         # Flutter's CanvasKit exposes the board through its semantics DOM.
@@ -93,10 +110,47 @@ def run(browser, url, output):
         press(desktop, "Check answer")
         expect(desktop.get_by_text("All marks found", exact=True)).to_be_visible()
         press(desktop, "See results" if number == 5 else "Next round")
+        if number == 1:
+            expect(desktop.get_by_text("Round 2 of 5", exact=True)).to_be_visible()
+            same_board = set(chosen.all_text_contents())
+            assert len(same_board) == 3, same_board
+            desktop.reload(wait_until="networkidle")
+            enable_semantics(desktop)
+            press(desktop, "Play Memory Grid")
+            capture(desktop, button(desktop, "Resume"), "web-saved-session-en", output)
+            sibling = desktop.context.new_page()
+            observe_errors(sibling, errors)
+            sibling.goto(url, wait_until="networkidle")
+            enable_semantics(sibling)
+            press(sibling, "Play Memory Grid")
+            expect(button(sibling, "Resume")).to_be_visible()
+            desktop.bring_to_front()
+            resume_round(desktop, 2)
+            assert set(chosen.all_text_contents()) == same_board
+        if number == 2:
+            sibling.bring_to_front()
+            resume_round(sibling, 2)
+            press(sibling, "Hide marks")
+            press(sibling, "Check answer")
+            conflict = sibling.locator("flt-semantics span").filter(
+                has_text=re.compile(r"^Your saved session changed\. Reload it to continue\.$")
+            )
+            expect(conflict).to_be_visible()
+            press(sibling, "Reload saved session")
+            expect(sibling.get_by_text("Saved session · Round 3 of 5", exact=True)).to_be_visible()
+            sibling.close()
+            desktop.bring_to_front()
+            if button(desktop, "Resume").is_visible():
+                press(desktop, "Resume")
     capture(desktop, desktop.get_by_text("500 / 500", exact=True), "web-results-en", output)
+    desktop.reload(wait_until="networkidle")
+    enable_semantics(desktop)
+    press(desktop, "Play Memory Grid")
+    press(desktop, "View last result")
+    expect(desktop.get_by_text("500 / 500", exact=True)).to_be_visible()
     assert not external, external
     assert not errors, errors
-    print("Chrome desktop EN: keyboard launch, five rounds, score 500 / 500, zero external requests or runtime errors.")
+    print("Chrome desktop EN: five rounds, reload recovery, stale-tab protection, score 500 / 500, zero external requests or runtime errors.")
 
     narrow, external, errors = start_page(
         browser, url, viewport={"width": 393, "height": 796}, locale="vi-VN",
@@ -112,6 +166,22 @@ def run(browser, url, output):
     assert not external, external
     assert not errors, errors
     print("Chrome narrow dark VI: launch and practice, localized cell labels, zero external requests or runtime errors.")
+
+    limited, external, errors = start_page(
+        browser, url, viewport={"width": 900, "height": 800}, locale="en-US",
+        disable_shared_worker=True,
+    )
+    press(limited, "Play Memory Grid")
+    notice = limited.locator("flt-semantics span").filter(
+        has_text=re.compile(r"^Saved progress couldn’t be opened")
+    )
+    expect(notice).to_be_visible()
+    expect(button(limited, "Start session")).to_be_disabled()
+    press(limited, "Try a practice round")
+    expect(button(limited, "Hide marks")).to_be_visible()
+    assert not external, external
+    assert not errors, errors
+    print("Chrome without shared storage: practice remains available and scored play is disabled.")
 
 
 def main():

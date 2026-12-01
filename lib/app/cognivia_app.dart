@@ -4,10 +4,13 @@ import 'package:flutter/material.dart';
 
 import '../core/design/cognivia_theme.dart';
 import '../games/memory/memory_grid_screen.dart';
+import '../games/memory/memory_session_store.dart';
 import '../l10n/generated/app_localizations.dart';
 
 class CogniviaApp extends StatefulWidget {
-  const CogniviaApp({super.key});
+  const CogniviaApp({super.key, required this.sessionStore});
+
+  final MemorySessionStore sessionStore;
 
   @override
   State<CogniviaApp> createState() => _CogniviaAppState();
@@ -27,6 +30,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
       theme: cogniviaTheme(Brightness.light),
       darkTheme: cogniviaTheme(Brightness.dark),
       home: _Home(
+        sessionStore: widget.sessionStore,
         onLocaleChanged: (locale) => setState(() => _locale = locale),
       ),
     );
@@ -34,9 +38,10 @@ class _CogniviaAppState extends State<CogniviaApp> {
 }
 
 class _Home extends StatelessWidget {
-  const _Home({required this.onLocaleChanged});
+  const _Home({required this.onLocaleChanged, required this.sessionStore});
 
   final ValueChanged<Locale> onLocaleChanged;
+  final MemorySessionStore sessionStore;
 
   @override
   Widget build(BuildContext context) {
@@ -44,9 +49,11 @@ class _Home extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final playButton = FilledButton.icon(
-      onPressed: () => Navigator.of(
-        context,
-      ).push(MaterialPageRoute<void>(builder: (_) => const MemoryGridScreen())),
+      onPressed: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => MemoryGridScreen(sessionStore: sessionStore),
+        ),
+      ),
       label: Text(copy.play),
       icon: const Icon(Icons.arrow_forward_rounded),
       iconAlignment: IconAlignment.end,

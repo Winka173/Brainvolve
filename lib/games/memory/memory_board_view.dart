@@ -19,7 +19,7 @@ class MemoryBoardView extends StatelessWidget {
   final MemoryBoard board;
   final Set<int> selected;
   final MemoryBoardPhase phase;
-  final ValueChanged<int> onToggle;
+  final ValueChanged<int>? onToggle;
 
   @override
   Widget build(BuildContext context) {
@@ -57,8 +57,9 @@ class MemoryBoardView extends StatelessWidget {
             _Mark.extra => copy.extraCell(row, column),
             _ => copy.cell(row, column),
           };
-          final action = phase == MemoryBoardPhase.recall
-              ? () => onToggle(index)
+          final toggle = onToggle;
+          final action = phase == MemoryBoardPhase.recall && toggle != null
+              ? () => toggle(index)
               : null;
           final (background, foreground, icon) = switch (mark) {
             _Mark.blank => (

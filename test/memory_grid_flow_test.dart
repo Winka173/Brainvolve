@@ -1,5 +1,7 @@
 import 'package:cognivia/app/cognivia_app.dart';
+import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/games/memory/memory_board_view.dart';
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,9 +14,9 @@ Future<void> press(WidgetTester tester, String label) async {
   await tester.pumpAndSettle();
 }
 
-Future<void> openGame(WidgetTester tester) async {
+Future<void> openGame(WidgetTester tester, MemorySqlStore store) async {
   tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-  await tester.pumpWidget(const CogniviaApp());
+  await tester.pumpWidget(CogniviaApp(sessionStore: store));
   await tester.pumpAndSettle();
   await press(tester, 'Play Memory Grid');
 }
@@ -34,10 +36,58 @@ Future<void> selectCell(WidgetTester tester, int index) async {
 }
 
 void main() {
+  late MemorySqlStore store;
+  setUp(() => store = MemorySqlStore(NativeDatabase.memory()));
+  tearDown(() => store.close());
+
+  testWidgets(
+    'an unavailable store allows practice and offers a working retry',
+    (tester) async {
+      var opens = 0;
+      store = MemorySqlStore.open(() {
+        if (++opens == 1) throw StateError('temporary open failure');
+        return NativeDatabase.memory();
+      });
+      await openGame(tester, store);
+      final start = find.widgetWithText(FilledButton, 'Start session');
+      expect(tester.widget<FilledButton>(start).onPressed, isNull);
+      await press(tester, 'Try a practice round');
+      await press(tester, 'Hide marks');
+      await press(tester, 'Check answer');
+      await press(tester, 'Done with practice');
+      await press(tester, 'Reload saved session');
+      expect(tester.widget<FilledButton>(start).onPressed, isNotNull);
+      expect(opens, 2);
+    },
+  );
+
+  testWidgets(
+    'reopening the game offers the saved round and keeps preview mode',
+    (tester) async {
+      await openGame(tester, store);
+      await press(tester, 'Self-paced preview');
+      await press(tester, 'Start session');
+      final targets = readTargets(9);
+      await press(tester, 'Hide marks');
+      for (final target in targets) {
+        await selectCell(tester, target);
+      }
+      await press(tester, 'Check answer');
+      expect(find.text('All marks found'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await openGame(tester, store);
+      expect(find.text('Saved session · Round 2 of 5'), findsOneWidget);
+      expect(readTargets(9), isEmpty);
+      await press(tester, 'Resume');
+      expect(find.text('Round 2 of 5'), findsOneWidget);
+      expect(find.text('Hide marks'), findsOneWidget);
+    },
+  );
+
   testWidgets('keyboard focus can select and clear a recall cell', (
     tester,
   ) async {
-    await openGame(tester);
+    await openGame(tester, store);
     await press(tester, 'Try a practice round');
     await press(tester, 'Hide marks');
     const firstKey = ValueKey('memory-cell-0');
@@ -71,7 +121,7 @@ void main() {
   ) async {
     await tester.binding.setSurfaceSize(const Size(390, 820));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await openGame(tester);
+    await openGame(tester, store);
     await press(tester, 'Try a practice round');
     final board = find.byType(MemoryBoardView);
     final preview = tester.getRect(board);
@@ -85,7 +135,7 @@ void main() {
   testWidgets('self-paced session scores exactly five perfect answers', (
     tester,
   ) async {
-    await openGame(tester);
+    await openGame(tester, store);
     await press(tester, 'Self-paced preview');
     await press(tester, 'Start session');
     for (var round = 1; round <= 5; round++) {
@@ -108,12 +158,15 @@ void main() {
     expect(find.text('15 / 15'), findsOneWidget);
     await press(tester, 'Done');
     expect(find.text('Play Memory Grid'), findsOneWidget);
+    await press(tester, 'Play Memory Grid');
+    await press(tester, 'View last result');
+    expect(find.text('500 / 500'), findsOneWidget);
   });
 
   testWidgets('practice gives explanations and returns to setup', (
     tester,
   ) async {
-    await openGame(tester);
+    await openGame(tester, store);
     await press(tester, 'Try a practice round');
     expect(
       find.text('This round stays out of your session score.'),
@@ -136,7 +189,7 @@ void main() {
   testWidgets('timed preview is hidden and suspended while app is paused', (
     tester,
   ) async {
-    await openGame(tester);
+    await openGame(tester, store);
     await press(tester, 'Start session');
     expect(readTargets(9), hasLength(3));
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
@@ -160,7 +213,7 @@ void main() {
   testWidgets('leaving a session requires explicit confirmation', (
     tester,
   ) async {
-    await openGame(tester);
+    await openGame(tester, store);
     await press(tester, 'Try a practice round');
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
@@ -188,7 +241,7 @@ void main() {
       addTearDown(() => tester.binding.setSurfaceSize(null));
       tester.platformDispatcher.textScaleFactorTestValue = 2;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-      await tester.pumpWidget(const CogniviaApp());
+      await tester.pumpWidget(CogniviaApp(sessionStore: store));
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Language'));
       await tester.pumpAndSettle();

@@ -33,6 +33,28 @@
       "provenance": "Generated PNG and ICO variants for Android, iOS, Windows and Web",
       "review": "Visual review pending on each OS launcher",
       "usedBy": ["app"]
+    },
+    {
+      "id": "runtime.drift.worker",
+      "path": "web/drift_worker.js",
+      "sha256": "48c950cd8e3bc3cddb34816c860e228be8832bef07a297c27e9907c057ff8162",
+      "author": "Drift contributors",
+      "source": "https://github.com/simolus3/drift/releases/download/drift-2.35.4/drift_worker.js",
+      "license": "MIT",
+      "licensePath": "web/storage-licenses.txt",
+      "provenance": "Unmodified release worker for the pinned Drift package",
+      "usedBy": ["MEM01"]
+    },
+    {
+      "id": "runtime.drift.sqlite_wasm",
+      "path": "web/sqlite3.wasm",
+      "sha256": "e7451780e78c56ff864fe9317a0fbcd6aeb2e8de3beba7f5efd963202f7ec3d9",
+      "author": "SQLite and sqlite3.dart contributors",
+      "source": "https://github.com/simolus3/drift/releases/download/drift-2.35.4/sqlite3.wasm",
+      "license": "Public domain (SQLite), MIT (Dart bindings)",
+      "licensePath": "web/storage-licenses.txt",
+      "provenance": "Unmodified WASM artifact distributed with the pinned Drift release",
+      "usedBy": ["MEM01"]
     }
   ]
 }

@@ -1,3 +1,4 @@
 /COGNIVIA_MASTER_PROMPT.md -text
 /COGNIVIA_MASTER_PROMPT.txt -text
 /assets/fonts/OFL-Roboto.txt -text whitespace=-blank-at-eol
+/web/drift_worker.js -text
