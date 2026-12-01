@@ -5,7 +5,8 @@ mixin _ReferenceGameStore
         LogicSessionStore,
         ColorSessionStore,
         AdditionSessionStore,
-        RotationSessionStore {
+        RotationSessionStore,
+        ReactionSessionStore {
   Future<_SessionDatabase> _connect();
   Future<T> _transaction<T>(Future<T> Function(_SessionDatabase) action);
 
@@ -193,4 +194,41 @@ mixin _ReferenceGameStore
   @override
   Future<void> discardRotation(RotationSession session) =>
       _transaction((db) => _rotationSessions.discard(db, session));
+
+  @override
+  Future<ReactionSession?> activeReaction() async =>
+      _reactionSessions.active(await _connect());
+
+  @override
+  Future<ReactionSession?> latestReactionResult() async =>
+      _reactionSessions.latest(await _connect());
+
+  @override
+  Future<ReactionSession> startReaction({
+    required int seed,
+    required ReactionTier tier,
+  }) => _transaction(
+    (db) => _reactionSessions.begin(
+      db,
+      (id) => ReactionSession(id: id, seed: seed, tier: tier, trials: const []),
+    ),
+  );
+
+  @override
+  Future<ReactionSession> saveReaction(
+    ReactionSession previous,
+    ReactionResult result,
+  ) {
+    final next = previous.advance(
+      result,
+      DateTime.now().millisecondsSinceEpoch,
+    );
+    return _transaction(
+      (db) => _reactionSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardReaction(ReactionSession session) =>
+      _transaction((db) => _reactionSessions.discard(db, session));
 }

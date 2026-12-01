@@ -1,11 +1,16 @@
+import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/games/speed/reaction_tap_rules.dart';
 import 'package:cognivia/games/speed/reaction_tap_screen.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  late MemorySqlStore store;
+  setUp(() => store = MemorySqlStore(NativeDatabase.memory()));
+  tearDown(() => store.close());
   Future<void> open(
     WidgetTester tester,
     Duration Function() now, {
@@ -17,7 +22,7 @@ void main() {
         locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: ReactionTapScreen(initialSeed: 25, now: now),
+        home: ReactionTapScreen(initialSeed: 25, store: store, now: now),
       ),
     );
     await tester.pumpAndSettle();

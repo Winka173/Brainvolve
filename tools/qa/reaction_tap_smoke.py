@@ -14,7 +14,7 @@ from xml.etree import ElementTree
 from PIL import Image
 from playwright.sync_api import expect, sync_playwright
 
-from web_smoke import QuietHandler, button, capture, press, start_page
+from web_smoke import QuietHandler, button, capture, enable_semantics, press, start_page
 
 
 def chrome(build, evidence):
@@ -44,6 +44,16 @@ def chrome(build, evidence):
                         press(page, "Resume")
                         expect(page.get_by_text("Start this trial again", exact=True)).to_be_visible()
                         press(page, "Begin trial")
+                    if index == 1:
+                        expect(button(page, "Wait for the signal")).to_be_visible()
+                        page.reload(wait_until="networkidle")
+                        enable_semantics(page)
+                        press(page, "Play Reaction Tap")
+                        expect(page.get_by_text("Your saved session has one recorded trial.", exact=True)).to_be_visible()
+                        capture(page, button(page, "Resume"), "web-reaction-tap-recovery-en", evidence)
+                        press(page, "Resume")
+                        expect(page.get_by_text("Round 2 of 8", exact=True)).to_be_visible()
+                        press(page, "Begin trial")
                     cue = button(page, "Tap now")
                     expect(cue).to_be_visible(timeout=5000)
                     if index == 0:
@@ -56,9 +66,18 @@ def chrome(build, evidence):
                     press(page, "See results" if index == 7 else "Next round")
                 expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
                 expect(page.get_by_text("8 on time · 0 false starts · 0 missed", exact=True)).to_be_visible()
+                time_label = page.get_by_text(re.compile(r"^Median response time: [\d,]+ ms$"))
+                expect(time_label).to_be_visible()
+                original_time = time_label.inner_text()
                 capture(page, button(page, "Play another session"), "web-reaction-tap-result-en", evidence)
+                page.reload(wait_until="networkidle")
+                enable_semantics(page)
+                press(page, "Play Reaction Tap")
+                press(page, "View last result")
+                expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
+                expect(time_label).to_have_text(original_time)
                 assert not external and not errors, (external, errors)
-                print("Chrome EN: immediate pointer false start, pause/re-arm, and eight live keyboard or pointer responses scored 100/100.")
+                print("Chrome EN: retained one committed outcome and re-armed the interrupted trial after reload. Persisted the 100/100 result and exact median.")
 
                 narrow, external, errors = start_page(browser, url, viewport={"width": 393, "height": 824}, locale="vi-VN", color_scheme="dark")
                 press(narrow, "Chơi Chạm phản xạ")
@@ -105,13 +124,25 @@ def android(serial, evidence):
                 adb("shell", "input", "swipe", "510", "1780", "510", "1050", "300")
         raise AssertionError(f"Control unavailable: {label}")
 
-    adb("shell", "am", "force-stop", package)
-    adb("shell", "am", "start", "-W", "-n", f"{package}/.MainActivity")
-    tap("Play Reaction Tap", scroll=True)
+    def open_game():
+        adb("shell", "am", "force-stop", package)
+        adb("shell", "am", "start", "-W", "-n", f"{package}/.MainActivity")
+        tap("Play Reaction Tap", scroll=True)
+
+    open_game()
+    if any(captions(node) == "Discard saved session" for node in nodes()):
+        tap("Discard saved session")
+        tap("Discard saved session")
     tap("Start session")
     target = None
     for index in range(8):
         tap("Begin trial")
+        if index == 1:
+            open_game()
+            assert any("Your saved session has one recorded trial." in captions(row) for row in nodes())
+            (evidence / "android-reaction-tap-recovery.png").write_bytes(adb("exec-out", "screencap", "-p"))
+            tap("Resume")
+            tap("Begin trial")
         if target is None:
             target = next(bounds(node) for node in nodes() if captions(node) in ("Wait for the signal", "Tap now"))
         x1, y1, x2, y2 = target
@@ -129,9 +160,16 @@ def android(serial, evidence):
         else:
             raise AssertionError(f"Rendered Go cue not observed for round {index + 1}: {pixel}")
         tap("See results" if index == 7 else "Next round")
-    assert any("100 / 100" in captions(row) for row in nodes())
+    result = list(map(captions, nodes()))
+    assert any("100 / 100" in label for label in result)
+    original_time = next(label for label in result if "Median response time" in label)
     (evidence / "android-reaction-tap-result.png").write_bytes(adb("exec-out", "screencap", "-p"))
-    print("Android emulator: eight responses triggered by the real rendered cue scored 100/100.")
+    open_game()
+    tap("View last result")
+    persisted = list(map(captions, nodes()))
+    assert any("100 / 100" in label for label in persisted)
+    assert original_time in persisted
+    print("Android emulator: re-armed the interrupted trial after force-stop. Persisted the rendered 100/100 result and exact median.")
 
 
 def main():

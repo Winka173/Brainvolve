@@ -14,6 +14,8 @@ import '../../games/memory/memory_grid_rules.dart';
 import '../../games/memory/memory_session_store.dart';
 import '../../games/spatial/mental_rotation_rules.dart';
 import '../../games/spatial/mental_rotation_session.dart';
+import '../../games/speed/reaction_tap_rules.dart';
+import '../../games/speed/reaction_tap_session.dart';
 import 'progress_backup.dart';
 
 part 'reference_game_store.dart';
@@ -75,6 +77,7 @@ final class MemorySqlStore
       colorSessions: await _colorSessions.export(db),
       additionSessions: await _additionSessions.export(db),
       rotationSessions: await _rotationSessions.export(db),
+      reactionSessions: await _reactionSessions.export(db),
     );
   });
 
@@ -108,7 +111,13 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<RotationSession>,
     );
-    final reports = [memory, logic, color, addition, rotation];
+    final reaction = await _reactionSessions.restore(
+      db,
+      backup.reactionSessions,
+      mode,
+      _shouldAdvanceOrdered<ReactionSession>,
+    );
+    final reports = [memory, logic, color, addition, rotation, reaction];
     return (
       added: reports.fold(0, (sum, report) => sum + report.added),
       updated: reports.fold(0, (sum, report) => sum + report.updated),

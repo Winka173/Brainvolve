@@ -22,6 +22,7 @@ import '../games/spatial/mental_rotation_screen.dart';
 import '../games/spatial/mental_rotation_session.dart';
 import '../games/speed/reaction_tap_rules.dart';
 import '../games/speed/reaction_tap_screen.dart';
+import '../games/speed/reaction_tap_session.dart';
 import '../l10n/generated/app_localizations.dart';
 
 class CogniviaApp extends StatefulWidget {
@@ -32,6 +33,7 @@ class CogniviaApp extends StatefulWidget {
     required this.colorStore,
     required this.additionStore,
     required this.rotationStore,
+    required this.reactionStore,
     required this.backupStore,
     required this.backupFiles,
   });
@@ -41,6 +43,7 @@ class CogniviaApp extends StatefulWidget {
   final ColorSessionStore colorStore;
   final AdditionSessionStore additionStore;
   final RotationSessionStore rotationStore;
+  final ReactionSessionStore reactionStore;
   final ProgressBackupStore backupStore;
   final BackupFiles backupFiles;
 
@@ -67,6 +70,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
         colorStore: widget.colorStore,
         additionStore: widget.additionStore,
         rotationStore: widget.rotationStore,
+        reactionStore: widget.reactionStore,
         openBackup: (context) => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => ProgressBackupScreen(
@@ -89,6 +93,7 @@ class _Home extends StatelessWidget {
     required this.colorStore,
     required this.additionStore,
     required this.rotationStore,
+    required this.reactionStore,
     required this.openBackup,
   });
 
@@ -98,6 +103,7 @@ class _Home extends StatelessWidget {
   final ColorSessionStore colorStore;
   final AdditionSessionStore additionStore;
   final RotationSessionStore rotationStore;
+  final ReactionSessionStore reactionStore;
   final ValueChanged<BuildContext> openBackup;
 
   @override
@@ -173,6 +179,7 @@ class _Home extends StatelessWidget {
         MaterialPageRoute<void>(
           builder: (_) => ReactionTapScreen(
             initialSeed: Random().nextInt(ReactionPlan.maxSeed) + 1,
+            store: reactionStore,
           ),
         ),
       ),

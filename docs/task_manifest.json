@@ -89,7 +89,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 72,
+    "automatedTestsPassed": 74,
     "generatedBoardsChecked": 9000,
     "generatedDecksChecked": 6000,
     "generatedReactionPlansChecked": 3000,
@@ -156,7 +156,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "The first five playable games recovered working and completed sessions. Backup v4 covers those games and preserves undeclared games. SQLite migration, quota rollback and disconnected Chrome relaunch passed. Reaction Tap persistence is open.",
+      "evidence": "All six playable games recovered working and completed sessions. Backup v4 covers those games and preserves undeclared games. SQLite migration, quota rollback and disconnected Chrome relaunch passed.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -212,7 +212,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Seventy-two focused tests pass and six games have Chrome and Android rendered evidence. Full catalog coverage and hardware profiling remain.",
+      "evidence": "Seventy-four focused tests pass and six games have Chrome and Android rendered evidence. Full catalog coverage and hardware profiling remain.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -266,16 +266,16 @@
     {
       "id": "AUD-018",
       "priority": "P0",
-      "status": "open",
-      "verification": "verified_in_reference_slice",
-      "evidence": "SPD01 retains timed outcomes in the active widget. Its result describes the session-only scope. Backup v4 covers the prior five games.",
+      "status": "resolved",
+      "verification": "reproduced_and_retested",
+      "evidence": "Chrome and Android recovered the same trial index, saved score and exact median. Android exported and imported six scoped games. Old v4 scopes and malformed timing cases passed automated checks.",
       "report": "PRODUCTION_AUDIT.md#aud-018"
     }
   ],
   "nextTask": {
-    "id": "AUD-018",
-    "title": "Persist Reaction Tap trials and continue Word Builder",
-    "details": "Commit ordered trial outcomes and raw latency bounds, preserve old v4 scopes, and verify platform restart before advancing to the language reference.",
+    "id": "AUD-002",
+    "title": "Build Word Builder with validated bilingual content",
+    "details": "Verify locale-specific grapheme counts and accepted words, provide accessible tile input and test the full playable flow before counting LAN01. Native-speaker review remains a production gate.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

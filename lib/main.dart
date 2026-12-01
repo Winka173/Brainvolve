@@ -17,6 +17,7 @@ void main() {
       colorStore: store,
       additionStore: store,
       rotationStore: store,
+      reactionStore: store,
       backupStore: store,
       backupFiles: platformBackupFiles(),
     ),

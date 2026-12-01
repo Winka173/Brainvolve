@@ -75,6 +75,7 @@
   "reactionTierInfo": "{rounds} lượt thử, mỗi tín hiệu có {seconds} giây để phản hồi.",
   "reactionReady": "Chuẩn bị",
   "reactionRestarted": "Bắt đầu lại lượt thử này",
+  "reactionRestored": "Đã khôi phục lượt chơi với {count} lượt thử đã ghi nhận.",
   "reactionControls": "Chạm vào bảng hoặc nhấn phím cách hay Enter khi bảng hiện Chạm ngay.",
   "reactionPracticeHelp": "Tín hiệu tập sẽ hiện đến khi bạn phản hồi. Lượt này không tính điểm.",
   "reactionBegin": "Bắt đầu lượt thử",

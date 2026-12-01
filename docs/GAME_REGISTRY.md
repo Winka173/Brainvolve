@@ -9,7 +9,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | ATT02 | Attention | Color Conflict | Free | Separate two-example tutorial, timed and self-paced Free Play, three difficulty tiers, optional shape cues, saved responses and results. |
 | MAT01 | Math | Quick Addition | Free | One unscored example, three self-paced tiers, numeric entry, saved responses, skip counts and results. |
 | SPA01 | Spatial | Mental Rotation | Free | One unscored example, three self-paced tiers, exact scoring, saved results and feedback respecting reduced motion. |
-| SPD01 | Speed | Reaction Tap | Free | Untimed practice, three scored timing tiers, visual cue, keyboard and touch input, and false-start feedback. |
+| SPD01 | Speed | Reaction Tap | Free | Untimed practice, scored timing tiers, keyboard/touch cues, and recovery of outcomes and measured times. |
 
 ## MEM01 Memory Grid
 
@@ -58,4 +58,4 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Press the response panel when the play symbol and **Tap now** appear. Pressing during the wait or before signal presentation records a false start. The untimed practice cue stays visible until the player responds.
 - Starter, Standard and Advanced use 8, 10 and 12 trials. The version 1 seeded plan varies waits within 1.3–3.1, 1.1–3.7 and 0.8–4.1 seconds. Response budgets are 2.2, 1.6 and 1.2 seconds. A deadline tie is a miss. Backgrounding aborts the current measurement without consuming a round. A retry uses a different wait. [Rules](../lib/games/speed/reaction_tap_rules.dart) · [Timing tests](../test/reaction_tap_rules_test.dart)
 - Score v1 gives `round(100 × on-time responses / trial count)`. The result reports the median of valid measured responses separately. Generator replay is available through `dart run tools/validation/replay_reaction_tap.dart 25 starter`. Chrome and Android completed eight live responses at 100/100. The automated response times represent the harness and cannot establish device timing fairness or any personal norm. [Chrome result](audit-evidence/web-reaction-tap-result-en.png) · [Android cue](audit-evidence/android-reaction-tap-go.png)
-- Localized text and a shape identify the signal without relying on hue. Rotation of the device interface and physical assistive-technology use still need review. Durable results, audio cues and broader platform tests are pending. [AUD-018](PRODUCTION_AUDIT.md#aud-018)
+- Localized text and a shape identify the signal without relying on hue. Reload and force-stop tests reopened the committed result and unchanged median. The interrupted trial was presented with a fresh wait. Device rotation, physical assistive technology, audio cues and hardware timing still need verification. [Recovery evidence](PRODUCTION_AUDIT.md#aud-018)

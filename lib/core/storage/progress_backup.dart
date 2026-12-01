@@ -14,6 +14,8 @@ import '../../games/memory/memory_grid_rules.dart';
 import '../../games/memory/memory_session_store.dart';
 import '../../games/spatial/mental_rotation_rules.dart';
 import '../../games/spatial/mental_rotation_session.dart';
+import '../../games/speed/reaction_tap_rules.dart';
+import '../../games/speed/reaction_tap_session.dart';
 
 typedef ProgressEntry = ({MemorySession session, int? completedMs});
 
@@ -44,13 +46,18 @@ final class ProgressBackup {
     Iterable<ColorSession>? colorSessions,
     Iterable<AdditionSession>? additionSessions,
     Iterable<RotationSession>? rotationSessions,
+    Iterable<ReactionSession>? reactionSessions,
   }) : this._(
          entries,
          logicSessions,
          colorSessions,
          additionSessions,
          rotationSessions,
-         scoped: additionSessions != null || rotationSessions != null,
+         reactionSessions,
+         scoped:
+             additionSessions != null ||
+             rotationSessions != null ||
+             reactionSessions != null,
        );
 
   ProgressBackup._(
@@ -58,7 +65,8 @@ final class ProgressBackup {
     Iterable<LogicSession>? logicSessions,
     Iterable<ColorSession>? colorSessions,
     Iterable<AdditionSession>? additionSessions,
-    Iterable<RotationSession>? rotationSessions, {
+    Iterable<RotationSession>? rotationSessions,
+    Iterable<ReactionSession>? reactionSessions, {
     required bool scoped,
   }) : entries = List.unmodifiable(entries),
        _scoped = scoped,
@@ -73,7 +81,10 @@ final class ProgressBackup {
            : List.unmodifiable(additionSessions),
        rotationSessions = rotationSessions == null
            ? null
-           : List.unmodifiable(rotationSessions) {
+           : List.unmodifiable(rotationSessions),
+       reactionSessions = reactionSessions == null
+           ? null
+           : List.unmodifiable(reactionSessions) {
     if (!scoped && colorSessions != null && logicSessions == null) {
       throw ArgumentError('Version 3 backup must describe Logic Grid.');
     }
@@ -124,6 +135,7 @@ final class ProgressBackup {
     ColorConflictDeck.gameId,
     AdditionDeck.gameId,
     RotationPuzzle.gameId,
+    ReactionPlan.gameId,
   };
 
   final List<ProgressEntry> entries;
@@ -131,12 +143,14 @@ final class ProgressBackup {
   final List<ColorSession>? colorSessions;
   final List<AdditionSession>? additionSessions;
   final List<RotationSession>? rotationSessions;
+  final List<ReactionSession>? reactionSessions;
   final bool _scoped;
   late final Map<String, List<ReferenceSession>> _referenceGames = {
     LogicPuzzle.gameId: ?logicSessions,
     ColorConflictDeck.gameId: ?colorSessions,
     AdditionDeck.gameId: ?additionSessions,
     RotationPuzzle.gameId: ?rotationSessions,
+    ReactionPlan.gameId: ?reactionSessions,
   };
 
   int get version => _scoped
@@ -260,6 +274,7 @@ final class ProgressBackup {
     final color = <ColorSession>[];
     final addition = <AdditionSession>[];
     final rotation = <RotationSession>[];
+    final reaction = <ReactionSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -278,6 +293,10 @@ final class ProgressBackup {
       }
       if (value['game'] == RotationPuzzle.gameId) {
         rotation.add(RotationSession.decode(value));
+        continue;
+      }
+      if (value['game'] == ReactionPlan.gameId) {
+        reaction.add(ReactionSession.decode(value));
         continue;
       }
       final row = _record(value, const {
@@ -323,6 +342,7 @@ final class ProgressBackup {
       games.contains(ColorConflictDeck.gameId) ? color : null,
       games.contains(AdditionDeck.gameId) ? addition : null,
       games.contains(RotationPuzzle.gameId) ? rotation : null,
+      games.contains(ReactionPlan.gameId) ? reaction : null,
       scoped: scoped,
     );
   }

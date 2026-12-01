@@ -238,6 +238,12 @@ final _rotationSessions = _ReferenceSessions(
   const RotationSessionConflict(),
 );
 
+final _reactionSessions = _ReferenceSessions(
+  ReactionPlan.gameId,
+  ReactionSession.decode,
+  const ReactionSessionConflict(),
+);
+
 bool _shouldAdvanceLogic(LogicSession current, LogicSession incoming) {
   if (current.seed != incoming.seed || current.tier != incoming.tier) {
     throw const BackupConflict();

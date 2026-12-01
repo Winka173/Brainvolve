@@ -13,7 +13,7 @@ DUMP = "/data/local/tmp/cognivia-backup-qa.xml"
 DOWNLOADS = "/sdcard/Download"
 
 
-def run(serial, evidence, require_logic=False, require_color=False, require_addition=False, require_rotation=False):
+def run(serial, evidence, require_logic=False, require_color=False, require_addition=False, require_rotation=False, require_reaction=False):
     def adb(*args):
         return subprocess.run(
             ["adb", "-s", serial, *args], check=True, capture_output=True,
@@ -64,7 +64,7 @@ def run(serial, evidence, require_logic=False, require_color=False, require_addi
     assert details["format"] == "cognivia-progress" and details["version"] == 4
     assert details["sha256"] == hashlib.sha256(details["payload"].encode()).hexdigest()
     payload = json.loads(details["payload"])
-    assert set(payload["games"]) == {"MEM01", "LOG01", "ATT02", "MAT01", "SPA01"}
+    assert set(payload["games"]) == {"MEM01", "LOG01", "ATT02", "MAT01", "SPA01", "SPD01"}
     sessions = payload["sessions"]
     assert any(session["game"] == "MEM01" for session in sessions)
     assert all(session["game"] in payload["games"] for session in sessions)
@@ -76,6 +76,8 @@ def run(serial, evidence, require_logic=False, require_color=False, require_addi
         assert any(session["game"] == "MAT01" and session["completedMs"] is not None for session in sessions)
     if require_rotation:
         assert any(session["game"] == "SPA01" and session["completedMs"] is not None for session in sessions)
+    if require_reaction:
+        assert any(session["game"] == "SPD01" and session["completedMs"] is not None for session in sessions)
 
     tap("Open backup file")
     tap(filename, "text")
@@ -96,12 +98,13 @@ def main():
     parser.add_argument("--require-color", action="store_true")
     parser.add_argument("--require-addition", action="store_true")
     parser.add_argument("--require-rotation", action="store_true")
+    parser.add_argument("--require-reaction", action="store_true")
     args = parser.parse_args()
     if not re.fullmatch(r"emulator-\d+", args.emulator):
         raise SystemExit("Specify a dedicated Android emulator.")
     evidence = Path(args.evidence)
     evidence.mkdir(parents=True, exist_ok=True)
-    run(args.emulator, evidence, args.require_logic, args.require_color, args.require_addition, args.require_rotation)
+    run(args.emulator, evidence, args.require_logic, args.require_color, args.require_addition, args.require_rotation, args.require_reaction)
 
 
 if __name__ == "__main__":

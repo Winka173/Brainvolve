@@ -9,6 +9,7 @@ import '../../games/logic/logic_grid_rules.dart';
 import '../../games/math/quick_addition_rules.dart';
 import '../../games/memory/memory_session_store.dart';
 import '../../games/spatial/mental_rotation_rules.dart';
+import '../../games/speed/reaction_tap_rules.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 enum _Message { exported, invalid, tooLarge, conflict, unavailable }
@@ -208,6 +209,7 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
                                       AdditionDeck.gameId => copy.addTitle,
                                       RotationPuzzle.gameId =>
                                         copy.rotationTitle,
+                                      ReactionPlan.gameId => copy.reactionTitle,
                                       _ => id,
                                     },
                                   )

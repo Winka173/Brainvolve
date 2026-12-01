@@ -169,6 +169,8 @@
   "@reactionTierInfo": {"placeholders": {"rounds": {"type": "int"}, "seconds": {"type": "num", "format": "decimalPattern"}}},
   "reactionReady": "Get ready",
   "reactionRestarted": "Start this trial again",
+  "reactionRestored": "Your saved session has {count, plural, =0{no recorded trials} =1{one recorded trial} other{{count} recorded trials}}.",
+  "@reactionRestored": {"placeholders": {"count": {"type": "int"}}},
   "reactionControls": "Tap the panel or press Space or Enter when it says Tap now.",
   "reactionPracticeHelp": "The practice signal stays on until you respond. This trial stays out of your session score.",
   "reactionBegin": "Begin trial",

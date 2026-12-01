@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -6,13 +7,22 @@ import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import 'reaction_tap_rules.dart';
+import 'reaction_tap_session.dart';
 
-enum _Stage { setup, ready, trial, feedback, paused, result }
+enum _Stage { setup, ready, trial, saving, feedback, paused, result }
+
+enum _SaveStatus { unavailable, failed, changed }
 
 class ReactionTapScreen extends StatefulWidget {
-  const ReactionTapScreen({super.key, required this.initialSeed, this.now});
+  const ReactionTapScreen({
+    super.key,
+    required this.initialSeed,
+    required this.store,
+    this.now,
+  });
 
   final int initialSeed;
+  final ReactionSessionStore store;
   final Duration Function()? now;
 
   @override
@@ -35,6 +45,15 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
   bool _practice = false;
   bool _focused = false;
   bool _confirming = false;
+  bool _busy = false;
+  bool _temporary = false;
+  bool _restored = false;
+  _SaveStatus? _saveStatus;
+  ReactionSession? _session;
+  ReactionSession? _lastResult;
+  ReactionResult? _pending;
+
+  bool get _locked => _busy || _saveStatus == _SaveStatus.changed;
 
   bool get _inProgress => _stage != _Stage.setup && _stage != _Stage.result;
 
@@ -44,6 +63,7 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
     final stopwatch = Stopwatch()..start();
     _now = widget.now ?? () => stopwatch.elapsed;
     _lifecycle = AppLifecycleListener(onInactive: _pause, onHide: _pause);
+    _load();
   }
 
   @override
@@ -54,15 +74,103 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
     super.dispose();
   }
 
-  void _start({bool practice = false, bool freshSeed = false}) {
-    if (freshSeed) _seed = (_seed - 1 + 104729) % ReactionPlan.maxSeed + 1;
+  Future<void> _load() => _storageAction(() async {
+    final active = await widget.store.activeReaction();
+    final latest = await widget.store.latestReactionResult();
+    if (!mounted) return;
     setState(() {
-      _practice = practice;
-      _run = practice
-          ? null
-          : ReactionRun(ReactionPlan(seed: _seed, tier: _tier));
-      _attempt = 0;
-      _stage = _Stage.ready;
+      _session = null;
+      _lastResult = latest;
+      _temporary = false;
+      _pending = null;
+      if (active == null) {
+        _stage = _Stage.setup;
+      } else {
+        _restore(active);
+      }
+    });
+  }, opening: true);
+
+  Future<void> _storageAction(
+    Future<void> Function() action, {
+    bool opening = false,
+  }) async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _saveStatus = null;
+    });
+    try {
+      await action();
+    } on ReactionSessionConflict {
+      if (mounted) setState(() => _saveStatus = _SaveStatus.changed);
+    } on Exception {
+      if (!mounted) return;
+      setState(() {
+        _saveStatus = opening ? _SaveStatus.unavailable : _SaveStatus.failed;
+        if (opening) {
+          _pending = null;
+          _session = null;
+          _stage = _Stage.setup;
+        }
+      });
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  void _apply(ReactionSession session) {
+    _session = session;
+    _seed = session.seed;
+    _tier = session.tier;
+    _run = session.replay();
+    _practice = false;
+    if (session.completedMs != null) _lastResult = session;
+  }
+
+  void _restore(ReactionSession session) {
+    _apply(session);
+    _attempt = 1 + Random().nextInt(1000);
+    _restored = true;
+    _pausedFrom = _Stage.ready;
+    _stage = _Stage.paused;
+  }
+
+  Future<void> _start({bool practice = false, bool freshSeed = false}) async {
+    final seed = freshSeed
+        ? (_seed - 1 + 104729) % ReactionPlan.maxSeed + 1
+        : _seed;
+    if (practice || _temporary) {
+      setState(() {
+        _session = null;
+        _seed = seed;
+        _practice = practice;
+        _run = practice
+            ? null
+            : ReactionRun(ReactionPlan(seed: seed, tier: _tier));
+        _attempt = 0;
+        _restored = false;
+        _stage = _Stage.ready;
+      });
+      return;
+    }
+    await _storageAction(() async {
+      final session = await widget.store.startReaction(seed: seed, tier: _tier);
+      if (!mounted) return;
+      setState(() {
+        if (session.revision != 0 ||
+            session.seed != seed ||
+            session.tier != _tier ||
+            WidgetsBinding.instance.lifecycleState !=
+                AppLifecycleState.resumed) {
+          _restore(session);
+        } else {
+          _apply(session);
+          _attempt = 0;
+          _restored = false;
+          _stage = _Stage.ready;
+        }
+      });
     });
   }
 
@@ -133,10 +241,34 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
 
   void _finish(ReactionResult result) {
     _timer?.cancel();
+    if (_session != null) {
+      _pending = result;
+      setState(() => _stage = _Stage.saving);
+      _commit();
+      return;
+    }
+    _showFeedback(result);
+  }
+
+  Future<void> _commit() => _storageAction(() async {
+    final result = _pending!;
+    final saved = await widget.store.saveReaction(_session!, result);
+    if (!mounted) return;
+    _session = saved;
+    _pending = null;
+    if (saved.completedMs != null) _lastResult = saved;
+    _showFeedback(result);
+  });
+
+  void _showFeedback(ReactionResult result) {
     _run?.record(result);
     setState(() {
       _feedback = result;
-      _stage = _Stage.feedback;
+      if (_stage == _Stage.paused) {
+        _pausedFrom = _Stage.feedback;
+      } else {
+        _stage = _Stage.feedback;
+      }
     });
   }
 
@@ -154,6 +286,7 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
 
   void _pause() {
     if (_stage != _Stage.trial &&
+        _stage != _Stage.saving &&
         _stage != _Stage.ready &&
         _stage != _Stage.feedback) {
       return;
@@ -169,10 +302,13 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
     setState(() => _stage = _Stage.paused);
   }
 
-  void _resume() => setState(() => _stage = _pausedFrom);
+  void _resume() => setState(() {
+    _stage = _pausedFrom;
+    _restored = false;
+  });
 
   Future<void> _leave(AppLocalizations copy) async {
-    if (!_inProgress || _confirming) return;
+    if (!_inProgress || _confirming || _busy || _session != null) return;
     _confirming = true;
     final alreadyPaused = _stage == _Stage.paused;
     _pause();
@@ -203,11 +339,43 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
     }
   }
 
+  Future<void> _discard(AppLocalizations copy) async {
+    final session = _session;
+    if (session == null || _locked) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(copy.discardTitle),
+        content: Text(copy.quitBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(copy.discardSession),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || confirmed != true) return;
+    await _storageAction(() async {
+      await widget.store.discardReaction(session);
+      if (!mounted) return;
+      setState(() {
+        _session = null;
+        _pending = null;
+        _stage = _Stage.setup;
+      });
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return PopScope<void>(
-      canPop: !_inProgress,
+      canPop: !_busy && (!_inProgress || _session != null),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _leave(copy);
       },
@@ -230,14 +398,31 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
               constraints: const BoxConstraints(maxWidth: 552),
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(24, 14, 24, 28),
-                child: switch (_stage) {
-                  _Stage.setup => _setup(copy),
-                  _Stage.ready => _ready(copy),
-                  _Stage.trial => _target(copy),
-                  _Stage.feedback => _response(copy),
-                  _Stage.paused => _paused(copy),
-                  _Stage.result => _result(copy),
-                },
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (_saveStatus case final status?) _notice(copy, status),
+                    if (_busy &&
+                        (_stage == _Stage.setup || _stage == _Stage.saving))
+                      Center(
+                        child: CircularProgressIndicator(
+                          semanticsLabel: _stage == _Stage.saving
+                              ? copy.savingSession
+                              : copy.loadingSession,
+                        ),
+                      )
+                    else
+                      switch (_stage) {
+                        _Stage.setup => _setup(copy),
+                        _Stage.ready => _ready(copy),
+                        _Stage.trial => _target(copy),
+                        _Stage.saving => const SizedBox.shrink(),
+                        _Stage.feedback => _response(copy),
+                        _Stage.paused => _paused(copy),
+                        _Stage.result => _result(copy),
+                      },
+                  ],
+                ),
               ),
             ),
           ),
@@ -245,6 +430,33 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
       ),
     );
   }
+
+  Widget _notice(AppLocalizations copy, _SaveStatus status) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          liveRegion: true,
+          child: Text(switch (status) {
+            _SaveStatus.unavailable => copy.storageUnavailable,
+            _SaveStatus.failed => copy.storageWriteFailed,
+            _SaveStatus.changed => copy.storageChanged,
+          }),
+        ),
+        if (status != _SaveStatus.failed)
+          TextButton(
+            onPressed: _busy ? null : _load,
+            child: Text(copy.reloadSession),
+          )
+        else if (_pending != null)
+          TextButton(
+            onPressed: _busy ? null : _commit,
+            child: Text(copy.retrySaveAnswer),
+          ),
+      ],
+    ),
+  );
 
   Widget _setup(AppLocalizations copy) {
     final theme = Theme.of(context);
@@ -288,19 +500,46 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
                   ReactionTier.advanced => copy.advanced,
                 }),
                 selected: tier == _tier,
-                onSelected: (_) => setState(() => _tier = tier),
+                onSelected: _locked
+                    ? null
+                    : (_) => setState(() => _tier = tier),
               ),
           ],
         ),
         const SizedBox(height: 6),
         Text(copy.reactionTierInfo(_tier.rounds, _tier.windowMs / 1000)),
         const SizedBox(height: 12),
-        FilledButton(onPressed: _start, child: Text(copy.start)),
+        if (_saveStatus == _SaveStatus.unavailable || _temporary)
+          FilledButton(
+            onPressed: _locked
+                ? null
+                : () {
+                    _temporary = true;
+                    _saveStatus = null;
+                    _start();
+                  },
+            child: Text(copy.logicTemporary),
+          )
+        else
+          FilledButton(
+            onPressed: _locked ? null : _start,
+            child: Text(copy.start),
+          ),
         const SizedBox(height: 8),
         OutlinedButton(
-          onPressed: () => _start(practice: true),
+          onPressed: _locked ? null : () => _start(practice: true),
           child: Text(copy.tutorial),
         ),
+        if (_lastResult case final result?)
+          TextButton(
+            onPressed: _locked
+                ? null
+                : () => setState(() {
+                    _apply(result);
+                    _stage = _Stage.result;
+                  }),
+            child: Text(copy.lastResult),
+          ),
       ],
     );
   }
@@ -325,7 +564,10 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
         Text(copy.reactionPracticeHelp),
       ],
       const SizedBox(height: 16),
-      FilledButton(onPressed: _arm, child: Text(copy.reactionBegin)),
+      FilledButton(
+        onPressed: _locked ? null : _arm,
+        child: Text(copy.reactionBegin),
+      ),
     ],
   );
 
@@ -464,9 +706,20 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
         style: Theme.of(context).textTheme.headlineMedium,
       ),
       const SizedBox(height: 8),
-      Text(copy.pauseHelp, textAlign: TextAlign.center),
+      Text(
+        _restored ? copy.reactionRestored(_run!.answered) : copy.pauseHelp,
+        textAlign: TextAlign.center,
+      ),
       const SizedBox(height: 20),
-      FilledButton(onPressed: _resume, child: Text(copy.resume)),
+      FilledButton(
+        onPressed: _locked ? null : _resume,
+        child: Text(copy.resume),
+      ),
+      if (_session != null && _session!.completedMs == null)
+        TextButton(
+          onPressed: _locked ? null : () => _discard(copy),
+          child: Text(copy.discardSession),
+        ),
     ],
   );
 
@@ -510,15 +763,22 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
           ),
         ),
         const SizedBox(height: 14),
-        Text(copy.sessionOnlyResult),
-        const SizedBox(height: 14),
+        if (_temporary) ...[
+          Text(copy.sessionOnlyResult),
+          const SizedBox(height: 14),
+        ],
         FilledButton(
-          onPressed: () => _start(freshSeed: true),
+          onPressed: _locked ? null : () => _start(freshSeed: true),
           child: Text(copy.playAnotherSession),
         ),
         const SizedBox(height: 8),
         OutlinedButton(
-          onPressed: () => setState(() => _stage = _Stage.setup),
+          onPressed: _locked
+              ? null
+              : () => setState(() {
+                  _session = null;
+                  _stage = _Stage.setup;
+                }),
           child: Text(copy.changeDifficulty),
         ),
       ],
