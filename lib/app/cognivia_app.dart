@@ -19,6 +19,7 @@ import '../games/memory/memory_grid_screen.dart';
 import '../games/memory/memory_session_store.dart';
 import '../games/spatial/mental_rotation_rules.dart';
 import '../games/spatial/mental_rotation_screen.dart';
+import '../games/spatial/mental_rotation_session.dart';
 import '../l10n/generated/app_localizations.dart';
 
 class CogniviaApp extends StatefulWidget {
@@ -28,6 +29,7 @@ class CogniviaApp extends StatefulWidget {
     required this.logicStore,
     required this.colorStore,
     required this.additionStore,
+    required this.rotationStore,
     required this.backupStore,
     required this.backupFiles,
   });
@@ -36,6 +38,7 @@ class CogniviaApp extends StatefulWidget {
   final LogicSessionStore logicStore;
   final ColorSessionStore colorStore;
   final AdditionSessionStore additionStore;
+  final RotationSessionStore rotationStore;
   final ProgressBackupStore backupStore;
   final BackupFiles backupFiles;
 
@@ -61,6 +64,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
         logicStore: widget.logicStore,
         colorStore: widget.colorStore,
         additionStore: widget.additionStore,
+        rotationStore: widget.rotationStore,
         openBackup: (context) => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => ProgressBackupScreen(
@@ -82,6 +86,7 @@ class _Home extends StatelessWidget {
     required this.logicStore,
     required this.colorStore,
     required this.additionStore,
+    required this.rotationStore,
     required this.openBackup,
   });
 
@@ -90,6 +95,7 @@ class _Home extends StatelessWidget {
   final LogicSessionStore logicStore;
   final ColorSessionStore colorStore;
   final AdditionSessionStore additionStore;
+  final RotationSessionStore rotationStore;
   final ValueChanged<BuildContext> openBackup;
 
   @override
@@ -153,6 +159,7 @@ class _Home extends StatelessWidget {
         MaterialPageRoute<void>(
           builder: (_) => MentalRotationScreen(
             initialSeed: Random().nextInt(RotationPuzzle.maxSeed) + 1,
+            store: rotationStore,
           ),
         ),
       ),

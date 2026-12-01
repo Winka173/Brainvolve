@@ -12,6 +12,8 @@ import '../../games/math/quick_addition_rules.dart';
 import '../../games/math/quick_addition_session.dart';
 import '../../games/memory/memory_grid_rules.dart';
 import '../../games/memory/memory_session_store.dart';
+import '../../games/spatial/mental_rotation_rules.dart';
+import '../../games/spatial/mental_rotation_session.dart';
 import 'progress_backup.dart';
 
 part 'reference_game_store.dart';
@@ -72,6 +74,7 @@ final class MemorySqlStore
       logicSessions: await _logicSessions.export(db),
       colorSessions: await _colorSessions.export(db),
       additionSessions: await _additionSessions.export(db),
+      rotationSessions: await _rotationSessions.export(db),
     );
   });
 
@@ -91,23 +94,25 @@ final class MemorySqlStore
       db,
       backup.colorSessions,
       mode,
-      _shouldAdvanceColor,
+      _shouldAdvanceOrdered<ColorSession>,
     );
     final addition = await _additionSessions.restore(
       db,
       backup.additionSessions,
       mode,
-      _shouldAdvanceAddition,
+      _shouldAdvanceOrdered<AdditionSession>,
     );
+    final rotation = await _rotationSessions.restore(
+      db,
+      backup.rotationSessions,
+      mode,
+      _shouldAdvanceOrdered<RotationSession>,
+    );
+    final reports = [memory, logic, color, addition, rotation];
     return (
-      added: memory.added + logic.added + color.added + addition.added,
-      updated:
-          memory.updated + logic.updated + color.updated + addition.updated,
-      keptLocalActive:
-          memory.keptLocalActive ||
-          logic.keptLocalActive ||
-          color.keptLocalActive ||
-          addition.keptLocalActive,
+      added: reports.fold(0, (sum, report) => sum + report.added),
+      updated: reports.fold(0, (sum, report) => sum + report.updated),
+      keptLocalActive: reports.any((report) => report.keptLocalActive),
     );
   });
 

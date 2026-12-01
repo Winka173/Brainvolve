@@ -8,7 +8,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LOG01 | Logic | Logic Grid | Free | Self-paced Free Play with three tiers, generated clues, persistently saved assignments and grades, and manual backup support. |
 | ATT02 | Attention | Color Conflict | Free | Separate two-example tutorial, timed and self-paced Free Play, three difficulty tiers, optional shape cues, saved responses and results. |
 | MAT01 | Math | Quick Addition | Free | One unscored example, three self-paced tiers, numeric entry, saved responses, skip counts and results. |
-| SPA01 | Spatial | Mental Rotation | Free | One unscored example, three self-paced tiers, exact rotation scoring, original shapes and feedback respecting reduced motion. |
+| SPA01 | Spatial | Mental Rotation | Free | One unscored example, three self-paced tiers, exact scoring, saved results and feedback respecting reduced motion. |
 
 ## MEM01 Memory Grid
 
@@ -50,4 +50,4 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Select the option that can be rotated to match the reference. The examples use a genuine mirrored shape and alternatives with one relocated tile. Starter, Standard and Advanced use 5, 7 and 9 tiles, and 8, 10 and 12 scored puzzles. Starter uses ninety-degree turns. The other presets include half turns.
 - Generator v1 grows connected integer shapes from a seed, rejects a reflection that can also be rotated into the shape and checks unique rotation classes for the alternatives. Score v1 assigns the rounded percentage of correctly identified shapes. The independent oracle proved one exact match in each of 3,000 generated cases. [Rules](../lib/games/spatial/mental_rotation_rules.dart) · [Independent geometry tests](../test/mental_rotation_rules_test.dart)
 - The tutorial reveals the rotation and names the right option. Reduced motion displays the final orientation immediately. Shapes use the same scale in a given round, along with localized row-and-column semantics. Chrome and Android each completed eight visible puzzles at 100/100. Run `dart run tools/validation/replay_mental_rotation.dart 23 starter` for a replay. [Feedback](audit-evidence/web-mental-rotation-reveal-en.png) · [Vietnamese dark theme](audit-evidence/web-mental-rotation-vi-dark.png)
-- The round and result stay available during the open session. Durable recovery, backup, auditory/tactile alternatives and testing with physical-device assistive technology remain open. [AUD-017](PRODUCTION_AUDIT.md#aud-017)
+- Chrome and Android restored the next shape and every option after restart, then reopened the saved result. A v4 backup includes Mental Rotation when it appears in the declared scope. Auditory/tactile alternatives and testing with physical-device assistive technology remain open. [Recovery verification](PRODUCTION_AUDIT.md#aud-017)

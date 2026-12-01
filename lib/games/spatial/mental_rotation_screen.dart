@@ -5,13 +5,21 @@ import 'package:flutter/material.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'mental_rotation_board.dart';
 import 'mental_rotation_rules.dart';
+import 'mental_rotation_session.dart';
 
 enum _Stage { setup, puzzle, paused, result }
 
+enum _SaveStatus { unavailable, failed, changed }
+
 class MentalRotationScreen extends StatefulWidget {
-  const MentalRotationScreen({super.key, required this.initialSeed});
+  const MentalRotationScreen({
+    super.key,
+    required this.initialSeed,
+    required this.store,
+  });
 
   final int initialSeed;
+  final RotationSessionStore store;
 
   @override
   State<MentalRotationScreen> createState() => _MentalRotationScreenState();
@@ -30,6 +38,15 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
   RotationRun? _run;
   RotationResult? _grade;
   bool _confirming = false;
+  bool _busy = false;
+  bool _temporary = false;
+  bool _restored = false;
+  _SaveStatus? _saveStatus;
+  RotationSession? _session;
+  RotationSession? _lastResult;
+  int? _pendingSelection;
+
+  bool get _locked => _busy || _saveStatus == _SaveStatus.changed;
 
   bool get _inProgress => _stage == _Stage.puzzle || _stage == _Stage.paused;
   bool get _practice => _run == null;
@@ -38,6 +55,7 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(onInactive: _pause, onHide: _pause);
+    _load();
   }
 
   @override
@@ -46,19 +64,129 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
     super.dispose();
   }
 
-  void _start({bool practice = false, bool freshSeed = false}) => setState(() {
-    if (freshSeed) _seed = (_seed - 1 + 104729) % RotationPuzzle.maxSeed + 1;
-    _run = practice ? null : RotationRun(seed: _seed, tier: _tier);
+  Future<void> _load() => _storageAction(() async {
+    final active = await widget.store.activeRotation();
+    final latest = await widget.store.latestRotationResult();
+    if (!mounted) return;
+    setState(() {
+      _session = null;
+      _lastResult = latest;
+      _pendingSelection = null;
+      _temporary = false;
+      if (active == null) {
+        _stage = _Stage.setup;
+      } else {
+        _restore(active);
+      }
+    });
+  }, opening: true);
+
+  Future<void> _storageAction(
+    Future<void> Function() action, {
+    bool opening = false,
+  }) async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _saveStatus = null;
+    });
+    try {
+      await action();
+    } on RotationSessionConflict {
+      if (mounted) setState(() => _saveStatus = _SaveStatus.changed);
+    } on Exception {
+      if (!mounted) return;
+      setState(() {
+        _saveStatus = opening ? _SaveStatus.unavailable : _SaveStatus.failed;
+        if (opening) {
+          _pendingSelection = null;
+          _session = null;
+          _stage = _Stage.setup;
+        }
+      });
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  void _apply(RotationSession session) {
+    _session = session;
+    _seed = session.seed;
+    _tier = session.tier;
+    _run = session.replay();
+    if (session.completedMs != null) _lastResult = session;
+  }
+
+  void _restore(RotationSession session) {
+    _apply(session);
     _grade = null;
-    _stage = _Stage.puzzle;
-  });
+    _restored = true;
+    _stage = _Stage.paused;
+  }
+
+  Future<void> _start({bool practice = false, bool freshSeed = false}) async {
+    final seed = freshSeed
+        ? (_seed - 1 + 104729) % RotationPuzzle.maxSeed + 1
+        : _seed;
+    if (practice || _temporary) {
+      setState(() {
+        _session = null;
+        _seed = seed;
+        _run = practice ? null : RotationRun(seed: seed, tier: _tier);
+        _grade = null;
+        _restored = false;
+        _stage = _Stage.puzzle;
+      });
+      return;
+    }
+    await _storageAction(() async {
+      final session = await widget.store.startRotation(seed: seed, tier: _tier);
+      if (!mounted) return;
+      setState(() {
+        if (session.revision != 0 ||
+            session.seed != seed ||
+            session.tier != _tier ||
+            WidgetsBinding.instance.lifecycleState !=
+                AppLifecycleState.resumed) {
+          _restore(session);
+        } else {
+          _apply(session);
+          _grade = null;
+          _restored = false;
+          _stage = _Stage.puzzle;
+        }
+      });
+    });
+  }
 
   void _choose(int index) {
-    if (_grade != null || _stage != _Stage.puzzle) return;
+    if (_grade != null ||
+        _stage != _Stage.puzzle ||
+        _locked ||
+        _pendingSelection != null) {
+      return;
+    }
+    if (_session != null) {
+      _pendingSelection = index;
+      _saveSelection();
+      return;
+    }
     setState(
       () => _grade = _run?.submit(index) ?? RotationRun.grade(_example, index),
     );
   }
+
+  Future<void> _saveSelection() => _storageAction(() async {
+    final index = _pendingSelection!;
+    final saved = await widget.store.saveRotation(_session!, index);
+    if (!mounted) return;
+    setState(() {
+      _session = saved;
+      _pendingSelection = null;
+      _grade = _run!.submit(index);
+      if (saved.completedMs != null) _lastResult = saved;
+    });
+  });
 
   void _next() => setState(() {
     if (_practice) {
@@ -73,10 +201,13 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
     if (_stage == _Stage.puzzle) setState(() => _stage = _Stage.paused);
   }
 
-  void _resume() => setState(() => _stage = _Stage.puzzle);
+  void _resume() => setState(() {
+    _stage = _Stage.puzzle;
+    _restored = false;
+  });
 
   Future<void> _confirmLeave(AppLocalizations copy) async {
-    if (!_inProgress || _confirming) return;
+    if (!_inProgress || _confirming || _busy || _session != null) return;
     _confirming = true;
     final wasPaused = _stage == _Stage.paused;
     _pause();
@@ -107,11 +238,43 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
     }
   }
 
+  Future<void> _discard(AppLocalizations copy) async {
+    final session = _session;
+    if (session == null || _locked) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(copy.discardTitle),
+        content: Text(copy.quitBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(copy.discardSession),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || confirmed != true) return;
+    await _storageAction(() async {
+      await widget.store.discardRotation(session);
+      if (!mounted) return;
+      setState(() {
+        _session = null;
+        _pendingSelection = null;
+        _stage = _Stage.setup;
+      });
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return PopScope<void>(
-      canPop: !_inProgress,
+      canPop: !_busy && (!_inProgress || _session != null),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _confirmLeave(copy);
       },
@@ -134,12 +297,25 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
               constraints: const BoxConstraints(maxWidth: 648),
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 26),
-                child: switch (_stage) {
-                  _Stage.setup => _setup(copy),
-                  _Stage.puzzle => _board(copy),
-                  _Stage.paused => _paused(copy),
-                  _Stage.result => _result(copy),
-                },
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (_saveStatus case final status?) _notice(copy, status),
+                    if (_busy && _stage == _Stage.setup)
+                      Center(
+                        child: CircularProgressIndicator(
+                          semanticsLabel: copy.loadingSession,
+                        ),
+                      )
+                    else
+                      switch (_stage) {
+                        _Stage.setup => _setup(copy),
+                        _Stage.puzzle => _board(copy),
+                        _Stage.paused => _paused(copy),
+                        _Stage.result => _result(copy),
+                      },
+                  ],
+                ),
               ),
             ),
           ),
@@ -147,6 +323,33 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
       ),
     );
   }
+
+  Widget _notice(AppLocalizations copy, _SaveStatus status) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          liveRegion: true,
+          child: Text(switch (status) {
+            _SaveStatus.unavailable => copy.storageUnavailable,
+            _SaveStatus.failed => copy.storageWriteFailed,
+            _SaveStatus.changed => copy.storageChanged,
+          }),
+        ),
+        if (status != _SaveStatus.failed)
+          TextButton(
+            onPressed: _busy ? null : _load,
+            child: Text(copy.reloadSession),
+          )
+        else if (_pendingSelection != null)
+          TextButton(
+            onPressed: _busy ? null : _saveSelection,
+            child: Text(copy.retrySaveAnswer),
+          ),
+      ],
+    ),
+  );
 
   Widget _setup(AppLocalizations copy) {
     final theme = Theme.of(context);
@@ -190,19 +393,46 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
                   RotationTier.advanced => copy.advanced,
                 }),
                 selected: _tier == tier,
-                onSelected: (_) => setState(() => _tier = tier),
+                onSelected: _locked
+                    ? null
+                    : (_) => setState(() => _tier = tier),
               ),
           ],
         ),
         const SizedBox(height: 6),
         Text(copy.rotationDifficulty(_tier.rounds, _tier.cells)),
         const SizedBox(height: 16),
-        FilledButton(onPressed: _start, child: Text(copy.start)),
+        if (_saveStatus == _SaveStatus.unavailable || _temporary)
+          FilledButton(
+            onPressed: _locked
+                ? null
+                : () {
+                    _temporary = true;
+                    _saveStatus = null;
+                    _start();
+                  },
+            child: Text(copy.logicTemporary),
+          )
+        else
+          FilledButton(
+            onPressed: _locked ? null : _start,
+            child: Text(copy.start),
+          ),
         const SizedBox(height: 8),
         OutlinedButton(
-          onPressed: () => _start(practice: true),
+          onPressed: _locked ? null : () => _start(practice: true),
           child: Text(copy.tutorial),
         ),
+        if (_lastResult case final result?)
+          TextButton(
+            onPressed: _locked
+                ? null
+                : () => setState(() {
+                    _apply(result);
+                    _stage = _Stage.result;
+                  }),
+            child: Text(copy.lastResult),
+          ),
       ],
     );
   }
@@ -385,7 +615,9 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
         : colors.onSurface;
     return OutlinedButton(
       key: ValueKey('rotation-option-$index'),
-      onPressed: grade == null ? () => _choose(index) : null,
+      onPressed: grade == null && !_locked && _pendingSelection == null
+          ? () => _choose(index)
+          : null,
       style: OutlinedButton.styleFrom(
         padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
         backgroundColor: background,
@@ -427,9 +659,20 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
         style: Theme.of(context).textTheme.headlineMedium,
       ),
       const SizedBox(height: 8),
-      Text(copy.pauseHelp, textAlign: TextAlign.center),
+      Text(
+        _restored ? copy.rotationRestored(_run!.answered) : copy.pauseHelp,
+        textAlign: TextAlign.center,
+      ),
       const SizedBox(height: 20),
-      FilledButton(onPressed: _resume, child: Text(copy.resume)),
+      FilledButton(
+        onPressed: _locked ? null : _resume,
+        child: Text(copy.resume),
+      ),
+      if (_session != null && _session!.completedMs == null)
+        TextButton(
+          onPressed: _locked ? null : () => _discard(copy),
+          child: Text(copy.discardSession),
+        ),
     ],
   );
 
@@ -467,15 +710,22 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
           ),
         ),
         const SizedBox(height: 14),
-        Text(copy.sessionOnlyResult),
-        const SizedBox(height: 14),
+        if (_temporary) ...[
+          Text(copy.sessionOnlyResult),
+          const SizedBox(height: 14),
+        ],
         FilledButton(
-          onPressed: () => _start(freshSeed: true),
+          onPressed: _locked ? null : () => _start(freshSeed: true),
           child: Text(copy.playAnotherSession),
         ),
         const SizedBox(height: 8),
         OutlinedButton(
-          onPressed: () => setState(() => _stage = _Stage.setup),
+          onPressed: _locked
+              ? null
+              : () => setState(() {
+                  _session = null;
+                  _stage = _Stage.setup;
+                }),
           child: Text(copy.changeDifficulty),
         ),
       ],

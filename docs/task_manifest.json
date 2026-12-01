@@ -78,7 +78,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 62,
+    "automatedTestsPassed": 64,
     "generatedBoardsChecked": 9000,
     "generatedDecksChecked": 6000,
     "pureDomainCoverage": {
@@ -144,7 +144,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "MEM01, LOG01, ATT02 and MAT01 recovered active and completed sessions. Backup v4 covers those games. SQLite migration, quota rollback and disconnected Chrome relaunch passed. SPA01 still needs recovery.",
+      "evidence": "All five playable games recovered working and completed sessions. Backup v4 covers the five games and preserves undeclared games when replacing. SQLite migration, quota rollback and disconnected Chrome relaunch passed.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -200,7 +200,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Sixty-two focused tests pass and five games have Chrome and Android rendered evidence. Full catalog coverage and hardware profiling remain.",
+      "evidence": "Sixty-four focused tests pass and five games have Chrome and Android rendered evidence. Full catalog coverage and hardware profiling remain.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -246,16 +246,16 @@
     {
       "id": "AUD-017",
       "priority": "P0",
-      "status": "open",
-      "verification": "verified_in_reference_slice",
-      "evidence": "SPA01 uses the open screen for its run and completed result. The retention scope appears in the result. Backup v4 currently covers the prior four games.",
+      "status": "resolved",
+      "verification": "reproduced_and_retested",
+      "evidence": "Chrome and Android restored the same next puzzle and reopened a 100/100 result. Android backup round-trip included all five games. Earlier v4 coverage preserves undeclared rotation sessions.",
       "report": "PRODUCTION_AUDIT.md#aud-017"
     }
   ],
   "nextTask": {
-    "id": "AUD-017",
-    "title": "Persist Mental Rotation checkpoints and results",
-    "details": "Connect the typed SPA01 snapshot to the reference transaction layer and v4 backup scope. Verify old v4 imports preserve newer games, and prove process recovery before advancing to Reaction Tap.",
+    "id": "AUD-002",
+    "title": "Build and verify Reaction Tap",
+    "details": "Connect deterministic foreperiods and monotonic measurement to the visual cue and real input paths. Exercise false starts, latencies, interruption behavior, keyboard/touch, and both locales. Keep measured latency scoped to in-app performance.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

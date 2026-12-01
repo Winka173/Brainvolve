@@ -11,7 +11,7 @@ from xml.etree import ElementTree
 
 from playwright.sync_api import expect, sync_playwright
 
-from web_smoke import QuietHandler, button, capture, press, start_page
+from web_smoke import QuietHandler, button, capture, enable_semantics, press, start_page
 
 
 REFERENCE = re.compile(r"^Reference shape\.")
@@ -82,12 +82,29 @@ def chrome(build, evidence):
                     expect(page.get_by_text(f"Round {index + 1} of 8", exact=True)).to_be_visible()
                     if index == 0:
                         capture(page, reference, "web-mental-rotation-active-en", evidence)
+                    if index == 1:
+                        expect(reference).to_be_visible()
+                        original = reference.aria_snapshot()
+                        original_options = [item.aria_snapshot() for item in options.all()]
+                        page.reload(wait_until="networkidle")
+                        enable_semantics(page)
+                        press(page, "Play Mental Rotation")
+                        capture(page, button(page, "Resume"), "web-mental-rotation-recovery-en", evidence)
+                        press(page, "Resume")
+                        expect(reference).to_be_visible()
+                        assert reference.aria_snapshot() == original
+                        assert [item.aria_snapshot() for item in options.all()] == original_options
                     choose()
                     press(page, "See results" if index == 7 else "Next round")
                 expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
                 capture(page, button(page, "Play another session"), "web-mental-rotation-result-en", evidence)
+                page.reload(wait_until="networkidle")
+                enable_semantics(page)
+                press(page, "Play Mental Rotation")
+                press(page, "View last result")
+                expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
                 assert not external and not errors, (external, errors)
-                print("Chrome EN: rejected the geometrically verified reflection in practice and solved eight rendered rotations at 100/100.")
+                print("Chrome EN: recovered the same reference and options after reload, solved the rendered rotations at 100/100 and reopened the persisted result.")
 
                 narrow, external, errors = start_page(browser, url, viewport={"width": 393, "height": 824}, locale="vi-VN", color_scheme="dark")
                 press(narrow, "Chơi Xoay hình")
@@ -130,9 +147,15 @@ def android(serial, evidence):
     def capture_android(name):
         (evidence / f"{name}.png").write_bytes(adb("exec-out", "screencap", "-p"))
 
-    adb("shell", "am", "force-stop", package)
-    adb("shell", "am", "start", "-W", "-n", f"{package}/.MainActivity")
-    tap("Play Mental Rotation", scroll=True)
+    def open_game():
+        adb("shell", "am", "force-stop", package)
+        adb("shell", "am", "start", "-W", "-n", f"{package}/.MainActivity")
+        tap("Play Mental Rotation", scroll=True)
+
+    open_game()
+    if any(caption(node) == "Discard saved session" for node in nodes()):
+        tap("Discard saved session")
+        tap("Discard saved session")
     tap("Start session")
     for index in range(8):
         rendered = nodes()
@@ -142,12 +165,25 @@ def android(serial, evidence):
         assert len(options) == 3, [caption(node) for node in rendered]
         if index == 0:
             capture_android("android-mental-rotation-active")
+        if index == 1:
+            original_options = list(map(caption, options))
+            open_game()
+            assert any("Your saved session has one completed puzzle." in caption(node) for node in nodes())
+            capture_android("android-mental-rotation-recovery")
+            tap("Resume")
+            rendered = nodes()
+            assert any(caption(node) == reference for node in rendered)
+            options = [node for node in rendered if OPTION.match(caption(node))]
+            assert list(map(caption, options)) == original_options
         correct = solve(reference, list(map(caption, options)))
         click(options[correct])
         tap("See results" if index == 7 else "Next round", scroll=True)
     assert any("100 / 100" in caption(node) for node in nodes())
     capture_android("android-mental-rotation-result")
-    print("Android emulator: independently identified all eight exact rotations through rendered controls and scored 100/100.")
+    open_game()
+    tap("View last result")
+    assert any("100 / 100" in caption(node) for node in nodes())
+    print("Android emulator: recovered the exact next puzzle after a force-stop and reopened the persisted 100/100 result.")
 
 
 def main():

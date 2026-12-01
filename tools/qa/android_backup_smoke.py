@@ -13,7 +13,7 @@ DUMP = "/data/local/tmp/cognivia-backup-qa.xml"
 DOWNLOADS = "/sdcard/Download"
 
 
-def run(serial, evidence, require_logic=False, require_color=False, require_addition=False):
+def run(serial, evidence, require_logic=False, require_color=False, require_addition=False, require_rotation=False):
     def adb(*args):
         return subprocess.run(
             ["adb", "-s", serial, *args], check=True, capture_output=True,
@@ -29,11 +29,16 @@ def run(serial, evidence, require_logic=False, require_color=False, require_addi
                 return
         raise AssertionError(f"Missing confirmation {label!r}.")
 
-    def tap(label, field="content-desc"):
-        matches = [row for row in nodes() if row.get(field) == label]
-        assert matches, f"Missing UI control {label!r}."
-        x1, y1, x2, y2 = map(int, re.findall(r"\d+", matches[0].get("bounds")))
-        adb("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+    def tap(label, field="content-desc", scroll=False):
+        for _ in range(4 if scroll else 1):
+            matches = [row for row in nodes() if row.get(field) == label]
+            if matches:
+                x1, y1, x2, y2 = map(int, re.findall(r"\d+", matches[0].get("bounds")))
+                adb("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+                return
+            if scroll:
+                adb("shell", "input", "swipe", "510", "1780", "510", "1050", "300")
+        raise AssertionError(f"Missing UI control {label!r}.")
 
     def backups():
         return {
@@ -44,7 +49,7 @@ def run(serial, evidence, require_logic=False, require_color=False, require_addi
     previous_files = backups()
     adb("shell", "am", "force-stop", PACKAGE)
     adb("shell", "am", "start", "-W", "-n", f"{PACKAGE}/.MainActivity")
-    tap("Progress backup")
+    tap("Progress backup", scroll=True)
     tap("Prepare backup file")
     tap("Save backup file")
     assert any(row.get("text") == "Downloads" for row in nodes()), "Select Downloads on this QA emulator."
@@ -59,7 +64,7 @@ def run(serial, evidence, require_logic=False, require_color=False, require_addi
     assert details["format"] == "cognivia-progress" and details["version"] == 4
     assert details["sha256"] == hashlib.sha256(details["payload"].encode()).hexdigest()
     payload = json.loads(details["payload"])
-    assert set(payload["games"]) == {"MEM01", "LOG01", "ATT02", "MAT01"}
+    assert set(payload["games"]) == {"MEM01", "LOG01", "ATT02", "MAT01", "SPA01"}
     sessions = payload["sessions"]
     assert any(session["game"] == "MEM01" for session in sessions)
     assert all(session["game"] in payload["games"] for session in sessions)
@@ -69,6 +74,8 @@ def run(serial, evidence, require_logic=False, require_color=False, require_addi
         assert any(session["game"] == "ATT02" and session["completedMs"] is not None for session in sessions)
     if require_addition:
         assert any(session["game"] == "MAT01" and session["completedMs"] is not None for session in sessions)
+    if require_rotation:
+        assert any(session["game"] == "SPA01" and session["completedMs"] is not None for session in sessions)
 
     tap("Open backup file")
     tap(filename, "text")
@@ -88,12 +95,13 @@ def main():
     parser.add_argument("--require-logic", action="store_true")
     parser.add_argument("--require-color", action="store_true")
     parser.add_argument("--require-addition", action="store_true")
+    parser.add_argument("--require-rotation", action="store_true")
     args = parser.parse_args()
     if not re.fullmatch(r"emulator-\d+", args.emulator):
         raise SystemExit("Specify a dedicated Android emulator.")
     evidence = Path(args.evidence)
     evidence.mkdir(parents=True, exist_ok=True)
-    run(args.emulator, evidence, args.require_logic, args.require_color, args.require_addition)
+    run(args.emulator, evidence, args.require_logic, args.require_color, args.require_addition, args.require_rotation)
 
 
 if __name__ == "__main__":

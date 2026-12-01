@@ -25,7 +25,7 @@ final class ColorSessionConflict implements Exception {
 
 typedef ColorResponse = ({ColorInk? choice, int? elapsedUs, bool eligible});
 
-final class ColorSession implements ReferenceSession {
+final class ColorSession implements OrderedReferenceSession<ColorSession> {
   ColorSession({
     required this.id,
     required this.seed,
@@ -193,6 +193,7 @@ final class ColorSession implements ReferenceSession {
     );
   }
 
+  @override
   bool isPrefixOf(ColorSession other) {
     if (id != other.id ||
         seed != other.seed ||

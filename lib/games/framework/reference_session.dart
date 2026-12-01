@@ -4,3 +4,8 @@ abstract interface class ReferenceSession {
   int? get completedMs;
   Map<String, Object?> toRow();
 }
+
+abstract interface class OrderedReferenceSession<T>
+    implements ReferenceSession {
+  bool isPrefixOf(T other);
+}

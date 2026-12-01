@@ -232,6 +232,12 @@ final _additionSessions = _ReferenceSessions(
   const AdditionSessionConflict(),
 );
 
+final _rotationSessions = _ReferenceSessions(
+  RotationPuzzle.gameId,
+  RotationSession.decode,
+  const RotationSessionConflict(),
+);
+
 bool _shouldAdvanceLogic(LogicSession current, LogicSession incoming) {
   if (current.seed != incoming.seed || current.tier != incoming.tier) {
     throw const BackupConflict();
@@ -245,13 +251,10 @@ bool _shouldAdvanceLogic(LogicSession current, LogicSession incoming) {
   return true;
 }
 
-bool _shouldAdvanceColor(ColorSession current, ColorSession incoming) {
-  if (incoming.isPrefixOf(current)) return false;
-  if (current.isPrefixOf(incoming)) return true;
-  throw const BackupConflict();
-}
-
-bool _shouldAdvanceAddition(AdditionSession current, AdditionSession incoming) {
+bool _shouldAdvanceOrdered<T extends OrderedReferenceSession<T>>(
+  T current,
+  T incoming,
+) {
   if (incoming.isPrefixOf(current)) return false;
   if (current.isPrefixOf(incoming)) return true;
   throw const BackupConflict();

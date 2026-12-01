@@ -8,6 +8,7 @@ import '../../games/attention/color_conflict_rules.dart';
 import '../../games/logic/logic_grid_rules.dart';
 import '../../games/math/quick_addition_rules.dart';
 import '../../games/memory/memory_session_store.dart';
+import '../../games/spatial/mental_rotation_rules.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 enum _Message { exported, invalid, tooLarge, conflict, unavailable }
@@ -90,16 +91,11 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
         context: context,
         builder: (dialogContext) => AlertDialog(
           title: Text(copy.backupReplaceTitle),
-          content: Text(switch (preview.version) {
-            1 => copy.backupReplaceLegacy,
-            2 => copy.backupReplaceV2,
-            3 => copy.backupReplaceV3,
-            _
-                when preview.coveredGames.length <
-                    ProgressBackup.supportedGames.length =>
-              copy.backupReplaceScoped,
-            _ => copy.backupReplaceBody,
-          }),
+          content: Text(
+            preview.coversAllGames
+                ? copy.backupReplaceBody
+                : copy.backupReplaceScoped,
+          ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
@@ -198,12 +194,7 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
                             Text(
                               copy.backupUnfinishedCount(backup.activeCount),
                             ),
-                          if (backup.version == 1) Text(copy.backupLegacyScope),
-                          if (backup.version == 2) Text(copy.backupV2Scope),
-                          if (backup.version == 3) Text(copy.backupV3Scope),
-                          if (backup.version == 4 &&
-                              backup.coveredGames.length <
-                                  ProgressBackup.supportedGames.length) ...[
+                          if (!backup.coversAllGames) ...[
                             const SizedBox(height: 8),
                             Text(copy.backupGameScope),
                             Text(
@@ -215,6 +206,8 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
                                       ColorConflictDeck.gameId =>
                                         copy.colorTitle,
                                       AdditionDeck.gameId => copy.addTitle,
+                                      RotationPuzzle.gameId =>
+                                        copy.rotationTitle,
                                       _ => id,
                                     },
                                   )

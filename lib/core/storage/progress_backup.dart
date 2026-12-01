@@ -12,6 +12,8 @@ import '../../games/math/quick_addition_rules.dart';
 import '../../games/math/quick_addition_session.dart';
 import '../../games/memory/memory_grid_rules.dart';
 import '../../games/memory/memory_session_store.dart';
+import '../../games/spatial/mental_rotation_rules.dart';
+import '../../games/spatial/mental_rotation_session.dart';
 
 typedef ProgressEntry = ({MemorySession session, int? completedMs});
 
@@ -41,19 +43,22 @@ final class ProgressBackup {
     Iterable<LogicSession>? logicSessions,
     Iterable<ColorSession>? colorSessions,
     Iterable<AdditionSession>? additionSessions,
+    Iterable<RotationSession>? rotationSessions,
   }) : this._(
          entries,
          logicSessions,
          colorSessions,
          additionSessions,
-         scoped: additionSessions != null,
+         rotationSessions,
+         scoped: additionSessions != null || rotationSessions != null,
        );
 
   ProgressBackup._(
     Iterable<ProgressEntry> entries,
     Iterable<LogicSession>? logicSessions,
     Iterable<ColorSession>? colorSessions,
-    Iterable<AdditionSession>? additionSessions, {
+    Iterable<AdditionSession>? additionSessions,
+    Iterable<RotationSession>? rotationSessions, {
     required bool scoped,
   }) : entries = List.unmodifiable(entries),
        _scoped = scoped,
@@ -65,15 +70,14 @@ final class ProgressBackup {
            : List.unmodifiable(colorSessions),
        additionSessions = additionSessions == null
            ? null
-           : List.unmodifiable(additionSessions) {
-    final logic = this.logicSessions ?? const <LogicSession>[];
-    final color = this.colorSessions ?? const <ColorSession>[];
-    final addition = this.additionSessions ?? const <AdditionSession>[];
+           : List.unmodifiable(additionSessions),
+       rotationSessions = rotationSessions == null
+           ? null
+           : List.unmodifiable(rotationSessions) {
     if (!scoped && colorSessions != null && logicSessions == null) {
       throw ArgumentError('Version 3 backup must describe Logic Grid.');
     }
-    if (this.entries.length + logic.length + color.length + addition.length >
-        maxSessions) {
+    if (_sessionCount > maxSessions) {
       throw const BackupTooLarge();
     }
     final ids = <String>{};
@@ -93,9 +97,9 @@ final class ProgressBackup {
         throw const FormatException('Invalid session state.');
       }
     }
-    _validateReference(logic);
-    _validateReference(color);
-    _validateReference(addition);
+    for (final sessions in _referenceGames.values) {
+      _validateReference(sessions);
+    }
   }
 
   static void _validateReference(List<ReferenceSession> sessions) {
@@ -119,13 +123,21 @@ final class ProgressBackup {
     LogicPuzzle.gameId,
     ColorConflictDeck.gameId,
     AdditionDeck.gameId,
+    RotationPuzzle.gameId,
   };
 
   final List<ProgressEntry> entries;
   final List<LogicSession>? logicSessions;
   final List<ColorSession>? colorSessions;
   final List<AdditionSession>? additionSessions;
+  final List<RotationSession>? rotationSessions;
   final bool _scoped;
+  late final Map<String, List<ReferenceSession>> _referenceGames = {
+    LogicPuzzle.gameId: ?logicSessions,
+    ColorConflictDeck.gameId: ?colorSessions,
+    AdditionDeck.gameId: ?additionSessions,
+    RotationPuzzle.gameId: ?rotationSessions,
+  };
 
   int get version => _scoped
       ? latestVersion
@@ -137,31 +149,29 @@ final class ProgressBackup {
 
   Set<String> get coveredGames => {
     MemorySession.gameId,
-    if (logicSessions != null) LogicPuzzle.gameId,
-    if (colorSessions != null) ColorConflictDeck.gameId,
-    if (additionSessions != null) AdditionDeck.gameId,
+    ..._referenceGames.keys,
   };
+
+  bool get coversAllGames => coveredGames.length == supportedGames.length;
 
   ProgressEntry? get active =>
       entries.where((entry) => entry.completedMs == null).firstOrNull;
 
   int get activeCount =>
       (active == null ? 0 : 1) +
-      (logicSessions?.where((session) => session.completedMs == null).length ??
-          0) +
-      (colorSessions?.where((session) => session.completedMs == null).length ??
-          0) +
-      (additionSessions
-              ?.where((session) => session.completedMs == null)
-              .length ??
-          0);
+      _referenceGames.values
+          .where(
+            (sessions) =>
+                sessions.any((session) => session.completedMs == null),
+          )
+          .length;
 
-  int get completedCount =>
-      entries.length +
-      (logicSessions?.length ?? 0) +
-      (colorSessions?.length ?? 0) +
-      (additionSessions?.length ?? 0) -
-      activeCount;
+  int get _sessionCount => _referenceGames.values.fold(
+    entries.length,
+    (total, sessions) => total + sessions.length,
+  );
+
+  int get completedCount => _sessionCount - activeCount;
 
   Uint8List encode() {
     final rows = [
@@ -180,12 +190,8 @@ final class ProgressBackup {
           ],
           'completedMs': entry.completedMs,
         },
-      for (final session in logicSessions ?? const <LogicSession>[])
-        session.toRow(),
-      for (final session in colorSessions ?? const <ColorSession>[])
-        session.toRow(),
-      for (final session in additionSessions ?? const <AdditionSession>[])
-        session.toRow(),
+      for (final list in _referenceGames.values)
+        for (final session in list) session.toRow(),
     ];
     final payload = jsonEncode(
       _scoped ? {'games': coveredGames.toList(), 'sessions': rows} : rows,
@@ -253,6 +259,7 @@ final class ProgressBackup {
     final logic = <LogicSession>[];
     final color = <ColorSession>[];
     final addition = <AdditionSession>[];
+    final rotation = <RotationSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -267,6 +274,10 @@ final class ProgressBackup {
       }
       if (value['game'] == AdditionDeck.gameId) {
         addition.add(AdditionSession.decode(value));
+        continue;
+      }
+      if (value['game'] == RotationPuzzle.gameId) {
+        rotation.add(RotationSession.decode(value));
         continue;
       }
       final row = _record(value, const {
@@ -311,6 +322,7 @@ final class ProgressBackup {
       games.contains(LogicPuzzle.gameId) ? logic : null,
       games.contains(ColorConflictDeck.gameId) ? color : null,
       games.contains(AdditionDeck.gameId) ? addition : null,
+      games.contains(RotationPuzzle.gameId) ? rotation : null,
       scoped: scoped,
     );
   }

@@ -16,7 +16,8 @@ final class AdditionSessionConflict implements Exception {
   const AdditionSessionConflict();
 }
 
-final class AdditionSession implements ReferenceSession {
+final class AdditionSession
+    implements OrderedReferenceSession<AdditionSession> {
   AdditionSession({
     required this.id,
     required this.seed,
@@ -115,6 +116,7 @@ final class AdditionSession implements ReferenceSession {
     );
   }
 
+  @override
   bool isPrefixOf(AdditionSession other) {
     if (id != other.id ||
         seed != other.seed ||

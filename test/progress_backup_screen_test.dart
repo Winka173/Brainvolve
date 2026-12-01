@@ -46,6 +46,7 @@ void main() {
           logicStore: store,
           colorStore: store,
           additionStore: store,
+          rotationStore: store,
           backupStore: store,
           backupFiles: files,
         ),

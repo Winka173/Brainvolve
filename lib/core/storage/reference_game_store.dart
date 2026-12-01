@@ -1,7 +1,11 @@
 part of 'memory_sql_store.dart';
 
 mixin _ReferenceGameStore
-    implements LogicSessionStore, ColorSessionStore, AdditionSessionStore {
+    implements
+        LogicSessionStore,
+        ColorSessionStore,
+        AdditionSessionStore,
+        RotationSessionStore {
   Future<_SessionDatabase> _connect();
   Future<T> _transaction<T>(Future<T> Function(_SessionDatabase) action);
 
@@ -151,4 +155,42 @@ mixin _ReferenceGameStore
   @override
   Future<void> discardAddition(AdditionSession session) =>
       _transaction((db) => _additionSessions.discard(db, session));
+
+  @override
+  Future<RotationSession?> activeRotation() async =>
+      _rotationSessions.active(await _connect());
+
+  @override
+  Future<RotationSession?> latestRotationResult() async =>
+      _rotationSessions.latest(await _connect());
+
+  @override
+  Future<RotationSession> startRotation({
+    required int seed,
+    required RotationTier tier,
+  }) => _transaction(
+    (db) => _rotationSessions.begin(
+      db,
+      (id) =>
+          RotationSession(id: id, seed: seed, tier: tier, selections: const []),
+    ),
+  );
+
+  @override
+  Future<RotationSession> saveRotation(
+    RotationSession previous,
+    int selection,
+  ) {
+    final next = previous.advance(
+      selection,
+      DateTime.now().millisecondsSinceEpoch,
+    );
+    return _transaction(
+      (db) => _rotationSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardRotation(RotationSession session) =>
+      _transaction((db) => _rotationSessions.discard(db, session));
 }
