@@ -2,7 +2,7 @@
 
 ## Current behavior
 
-All 25 free games are available. Mobile lists the implemented Object Recall mechanic with an explicit locked status while verified access is unavailable. The Web and Windows catalogs expose the free edition. The Android connectivity spike is an isolated QA build with a separate application ID. It checks whether the native billing connection is available. On the Android API 35 emulator, the x64 release built with Flutter in_app_purchase 3.3.1, installed and returned available in two sequential executions. The first concurrent emulator attempt timed out. [Probe and reproduction](../tools/qa/probe_native_billing.py) · [Rendered probe](audit-evidence/android-play-billing-probe.png) · [Mobile lock](audit-evidence/android-object-recall-locked.png) · [Flutter plugin](https://pub.dev/packages/in_app_purchase)
+All 25 free games are available. Mobile lists the implemented premium games with an explicit locked status while verified access is unavailable. The Web and Windows catalogs expose the free edition. The Android connectivity spike is an isolated QA build with a separate application ID. It checks whether the native billing connection is available. On the Android API 35 emulator, the x64 release built with Flutter in_app_purchase 3.3.1, installed and returned available in two sequential executions. The first concurrent emulator attempt timed out. [Probe and reproduction](../tools/qa/probe_native_billing.py) · [Rendered probe](audit-evidence/android-play-billing-probe.png) · [Mobile lock](audit-evidence/android-number-recall-locked.png) · [Flutter plugin](https://pub.dev/packages/in_app_purchase)
 
 | Platform | Verified capability | Open inputs |
 | --- | --- | --- |

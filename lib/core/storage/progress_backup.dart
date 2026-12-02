@@ -30,6 +30,8 @@ import '../../games/math/quick_addition_session.dart';
 import '../../games/math/quick_subtraction_rules.dart';
 import '../../games/math/quick_subtraction_session.dart';
 import '../../games/memory/card_match_rules.dart';
+import '../../games/memory/number_recall_rules.dart';
+import '../../games/memory/number_recall_session.dart';
 import '../../games/memory/object_recall_rules.dart';
 import '../../games/memory/object_recall_session.dart';
 import '../../games/memory/card_match_session.dart';
@@ -110,6 +112,7 @@ final class ProgressBackup {
     Iterable<TaskSwitchingSession>? taskSwitchingSessions,
     Iterable<AnagramSession>? anagramSessions,
     Iterable<ObjectRecallSession>? objectRecallSessions,
+    Iterable<NumberRecallSession>? numberRecallSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -140,6 +143,7 @@ final class ProgressBackup {
          taskSwitchingSessions,
          anagramSessions,
          objectRecallSessions,
+         numberRecallSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -167,6 +171,7 @@ final class ProgressBackup {
              taskSwitchingSessions != null ||
              anagramSessions != null ||
              objectRecallSessions != null ||
+             numberRecallSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -198,7 +203,8 @@ final class ProgressBackup {
     Iterable<ShapeSequenceSession>? shapeSequenceSessions,
     Iterable<TaskSwitchingSession>? taskSwitchingSessions,
     Iterable<AnagramSession>? anagramSessions,
-    Iterable<ObjectRecallSession>? objectRecallSessions, {
+    Iterable<ObjectRecallSession>? objectRecallSessions,
+    Iterable<NumberRecallSession>? numberRecallSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -208,6 +214,9 @@ final class ProgressBackup {
            ? null
            : List.unmodifiable(additionAssessments),
        _scoped = scoped,
+       numberRecallSessions = numberRecallSessions == null
+           ? null
+           : List.unmodifiable(numberRecallSessions),
        objectRecallSessions = objectRecallSessions == null
            ? null
            : List.unmodifiable(objectRecallSessions),
@@ -370,6 +379,7 @@ final class ProgressBackup {
     SwitchingDeck.gameId,
     AnagramDeck.gameId,
     ObjectRecallDeck.gameId,
+    NumberRecallDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -411,6 +421,7 @@ final class ProgressBackup {
   final List<TaskSwitchingSession>? taskSwitchingSessions;
   final List<AnagramSession>? anagramSessions;
   final List<ObjectRecallSession>? objectRecallSessions;
+  final List<NumberRecallSession>? numberRecallSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -462,6 +473,7 @@ final class ProgressBackup {
     SwitchingDeck.gameId: ?taskSwitchingSessions,
     AnagramDeck.gameId: ?anagramSessions,
     ObjectRecallDeck.gameId: ?objectRecallSessions,
+    NumberRecallDeck.gameId: ?numberRecallSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -688,6 +700,7 @@ final class ProgressBackup {
     final switches = <TaskSwitchingSession>[];
     final anagrams = <AnagramSession>[];
     final recallObjects = <ObjectRecallSession>[];
+    final recalledNumbers = <NumberRecallSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -823,6 +836,10 @@ final class ProgressBackup {
         recallObjects.add(ObjectRecallSession.decode(value));
         continue;
       }
+      if (value['game'] == NumberRecallDeck.gameId) {
+        recalledNumbers.add(NumberRecallSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -929,6 +946,7 @@ final class ProgressBackup {
       games.contains(SwitchingDeck.gameId) ? switches : null,
       games.contains(AnagramDeck.gameId) ? anagrams : null,
       games.contains(ObjectRecallDeck.gameId) ? recallObjects : null,
+      games.contains(NumberRecallDeck.gameId) ? recalledNumbers : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

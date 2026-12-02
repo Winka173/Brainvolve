@@ -520,6 +520,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _objectRecall.discard(db, session));
 
   @override
+  Future<NumberRecallSession?> activeNumberRecall() async =>
+      _numberRecall.active(await _connect());
+
+  @override
+  Future<NumberRecallSession?> latestNumberRecall() async =>
+      _numberRecall.latest(await _connect());
+
+  @override
+  Future<NumberRecallSession> startNumberRecall({
+    required int seed,
+    required NumberRecallTier tier,
+  }) => _transaction(
+    (db) => _numberRecall.begin(
+      db,
+      (id) => NumberRecallSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<NumberRecallSession> saveNumberRecall(
+    NumberRecallSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _numberRecall.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<NumberRecallSession> saveNumberRecallTime(
+    NumberRecallSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _numberRecall.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardNumberRecall(NumberRecallSession session) =>
+      _transaction((db) => _numberRecall.discard(db, session));
+
+  @override
   Future<AnagramSession?> activeAnagram() async =>
       _anagrams.active(await _connect());
 

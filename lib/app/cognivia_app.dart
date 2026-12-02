@@ -431,9 +431,8 @@ class _CogniviaAppState extends State<CogniviaApp> {
       initialSeed: _seed(AnagramDeck.maxSeed),
       store: widget.expansionStore,
     ),
-    GameDefinition.objectRecall => const PremiumGameLockedScreen(
-      game: GameDefinition.objectRecall,
-    ),
+    GameDefinition.objectRecall ||
+    GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
     GameDefinition.taskSwitching => TaskSwitchingScreen(
       initialSeed: _seed(SwitchingDeck.maxSeed),
       store: widget.expansionStore,

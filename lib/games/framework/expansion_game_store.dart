@@ -7,6 +7,7 @@ import '../math/multiplication_rush_session.dart';
 import '../language/anagram_session.dart';
 import '../math/quick_subtraction_session.dart';
 import '../memory/card_match_session.dart';
+import '../memory/number_recall_session.dart';
 import '../memory/object_recall_session.dart';
 import '../memory/sequence_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
@@ -32,4 +33,5 @@ abstract interface class ExpansionGameStore
         ShapeSequenceStore,
         TaskSwitchingStore,
         AnagramStore,
-        ObjectRecallStore {}
+        ObjectRecallStore,
+        NumberRecallStore {}

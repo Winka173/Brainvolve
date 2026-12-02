@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Object Recall has verified gameplay in a debug preview and a locked mobile release route. The remaining 129 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Object Recall and Number Recall have verified gameplay in the debug preview and locked mobile release routes. The remaining 128 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -28,6 +28,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MUL09 | Multitasking | Task Switching | Free | Classify numbers under two explicitly cued rules with separate accuracy for changed and repeated rules. |
 | LAN02 | Language | Anagram | Free | Rearrange every letter in a scrambled tray and accept each intended word of the same grapheme multiset. |
 | MEM04 | Memory | Object Recall | Premium, locked | Study exact illustrated objects, then select them from a mix of familiar and near-match choices. |
+| MEM05 | Memory | Number Recall | Premium, locked | Memorize a briefly exposed grouped number and enter the full digit string, including any leading zero. |
 | PAT01 | Patterns | Pattern Matrix | Free | Three fixed tiers, independently unique shape, quantity and fill matrices, per-attribute explanations and saved answers. |
 | MUL01 | Multitasking | Dual Task | Free | Concurrent spatial matching and parity, separate accuracy, misses and timing metrics, untimed practice and saved pairs. |
 
@@ -194,6 +195,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Study three, four or five objects and hide them. The required delay is one, two or three seconds, after which the player selects the studied identities. Look-alikes share the same silhouette and differ in high-contrast marks. Original line illustrations cover eight object types. [Game rules](../lib/games/memory/object_recall_rules.dart) · [Illustrations](../lib/games/memory/object_recall_art.dart)
 - Score v1 is the rounded fraction of targets recognized across the whole session. Exact concealment and selections survive replay. Reopening a concealed round restarts its short wait with the objects still hidden. [Independent oracle](../test/object_recall_rules_test.dart) · [SQLite and v18 transfer](../test/object_recall_storage_test.dart)
 - Chrome debug preview verified 100/100, concealed and partial selection recovery, and dark Vietnamese practice. Android release verified the mobile catalog lock. [Debug result](audit-evidence/preview-object-recall-result-en.png) · [Vietnamese practice](audit-evidence/preview-object-recall-practice-vi-dark.png) · [Android lock](audit-evidence/android-object-recall-locked.png)
+
+## MEM05 Number Recall
+
+- Study a complete grouped string for 4.6, 4.2 or 3.8 seconds. Starter, Standard and Advanced use 5, 6 and 7 rounds and spans of 4–6, 6–8 and 8–11 digits. Every deck contains a leading zero. Input uses ordinary text semantics and the numeric keyboard. [Generator](../lib/games/memory/number_recall_rules.dart)
+- Credit is per digit in the original position. Exact rounds are reported separately. A paused study restarts exposure to the same cue upon resuming. A committed concealment or answer survives interruption. In-app pause preserves the draft for the current process. [Oracle](../test/number_recall_rules_test.dart) · [Pause and enlarged text](../test/number_recall_screen_test.dart) · [Archive proof](../test/number_recall_storage_test.dart)
+- Chrome debug preview recovered the hidden and graded states, scored 96/100 from one wrong position, and entered 0472 in Vietnamese practice. Android verified the locked release entry. [Grouped cue](audit-evidence/preview-number-recall-exposure-en.png) · [Recovered grade](audit-evidence/preview-number-recall-recovered-en.png) · [Mobile lock](audit-evidence/android-number-recall-locked.png)
 
 ## MUL01 Dual Task
 

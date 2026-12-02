@@ -90,7 +90,7 @@ def chrome(build, evidence):
             server.shutdown()
 
 
-def android(serial, evidence):
+def android(serial, evidence, *, game_id="MEM04", title="Object Recall", slug="object-recall"):
     package = "com.example.cognivia"
     dump = "/data/local/tmp/cognivia-object-recall-state.xml"
 
@@ -122,23 +122,23 @@ def android(serial, evidence):
     adb("shell", "am", "start", "-W", "-n", f"{package}/.MainActivity")
     tap("Games")
     tap("Game search")
-    adb("shell", "input", "text", "MEM04")
+    adb("shell", "input", "text", game_id)
     adb("shell", "input", "keyevent", "4")
     catalog = nodes()
-    assert "Object Recall" in catalog and "Premium · Locked" in catalog, list(catalog)
-    tap("Object Recall", catalog)
+    assert title in catalog and "Premium · Locked" in catalog, list(catalog)
+    tap(title, catalog)
     locked = nodes()
     assert "Premium access is unavailable in this build. The free games remain available." in locked
     assert "Start session" not in locked
-    (evidence / "android-object-recall-locked.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    (evidence / f"android-{slug}-locked.png").write_bytes(adb("exec-out", "screencap", "-p"))
     tap("Back to games", locked)
-    assert "Object Recall" in nodes()
-    print("Android release: found MEM04, opened the truthful locked state and returned to the catalog.")
+    assert title in nodes()
+    print(f"Android release: found {game_id}, opened the truthful locked state and returned to the catalog.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--build", type=Path, default=ROOT / "build" / "qa-object-recall-web")
+    parser.add_argument("--build", type=Path, default=ROOT / "build" / "qa-memory-preview-web")
     parser.add_argument("--emulator")
     parser.add_argument("--evidence", type=Path, default=ROOT / "build" / "qa-object-recall")
     args = parser.parse_args()

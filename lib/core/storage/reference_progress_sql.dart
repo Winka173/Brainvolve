@@ -296,6 +296,12 @@ final _waterSessions = _ReferenceSessions(
   const WaterSessionConflict(),
 );
 
+final _numberRecall = _ReferenceSessions(
+  NumberRecallDeck.gameId,
+  NumberRecallSession.decode,
+  const NumberRecallConflict(),
+);
+
 final _objectRecall = _ReferenceSessions(
   ObjectRecallDeck.gameId,
   ObjectRecallSession.decode,

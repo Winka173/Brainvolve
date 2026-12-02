@@ -17,7 +17,8 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
-def start_page(browser, url, *, viewport, locale, color_scheme="light", disable_shared_worker=False):
+def start_page(browser, url, *, viewport, locale, color_scheme="light",
+               disable_shared_worker=False, entry=""):
     context = browser.new_context(
         viewport=viewport,
         locale=locale,
@@ -41,7 +42,7 @@ def start_page(browser, url, *, viewport, locale, color_scheme="light", disable_
     observe_errors(page, errors)
     # Readiness comes from Flutter semantics and enabled controls. The SQLite
     # worker can keep Chromium from reporting a page-wide network-idle event.
-    page.goto(url, wait_until="domcontentloaded")
+    page.goto(url + entry, wait_until="domcontentloaded")
     enable_semantics(page)
     return page, external, errors
 

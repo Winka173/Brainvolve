@@ -11,6 +11,7 @@ import '../math/multiplication_rush_rules.dart';
 import '../math/quick_addition_rules.dart';
 import '../math/quick_subtraction_rules.dart';
 import '../memory/card_match_rules.dart';
+import '../memory/number_recall_rules.dart';
 import '../memory/memory_grid_rules.dart';
 import '../memory/memory_session_store.dart';
 import '../memory/sequence_recall_rules.dart';
@@ -299,6 +300,17 @@ enum GameDefinition {
     generatorVersion: ObjectRecallDeck.generatorVersion,
     scoreVersion: ObjectRecallRun.scoreVersion,
     cues: {GameCue.shape, GameCue.icon},
+    dailyTraining: false,
+  ),
+  numberRecall(
+    NumberRecallDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.memory,
+    secondary: {SkillAxis.attention},
+    generatorVersion: NumberRecallDeck.generatorVersion,
+    scoreVersion: NumberRecallRun.scoreVersion,
+    cues: {GameCue.number, GameCue.position},
+    inputs: {..._buttonInput, GameInput.text},
     dailyTraining: false,
   );
 
