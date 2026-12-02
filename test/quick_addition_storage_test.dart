@@ -2,15 +2,123 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:cognivia/core/storage/game_history.dart';
 import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/core/storage/progress_backup.dart';
 import 'package:cognivia/games/math/quick_addition_rules.dart';
 import 'package:cognivia/games/math/quick_addition_session.dart';
+import 'package:cognivia/games/memory/memory_grid_rules.dart';
 import 'package:crypto/crypto.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test(
+    'measured practice survives a v9 transfer without measuring assessment',
+    () async {
+      final store = MemorySqlStore(NativeDatabase.memory());
+      addTearDown(store.close);
+      final initial = await store.startAddition(
+        seed: 87,
+        tier: AdditionTier.starter,
+        measureActiveTime: true,
+      );
+      final paused = await store.saveAdditionActiveTime(initial, 1600);
+      expect(
+        (await store.saveAdditionActiveTime(initial, 1600)).activeMs,
+        1600,
+      );
+      await expectLater(
+        store.saveAdditionActiveTime(initial, 2000),
+        throwsA(isA<AdditionSessionConflict>()),
+      );
+      expect((await store.activeAddition())!.activeMs, 1600);
+      var practice = paused;
+      while (practice.completedMs == null) {
+        practice = await store.saveAddition(
+          practice,
+          practice.replay().question.answer,
+          activeMs: practice.activeMs! + 500,
+        );
+      }
+      var attempt = await store.additionAssessment.startAddition(
+        seed: 87,
+        tier: AdditionTier.starter,
+      );
+      while (attempt.completedMs == null) {
+        attempt = await store.additionAssessment.saveAddition(attempt, null);
+      }
+      expect(practice.activeMs, 7600);
+      expect(practice.replay().points, 100);
+      expect(attempt.activeMs, isNull);
+      var memory = await store.start(
+        seed: 1,
+        tier: MemoryTier.starter,
+        selfPaced: true,
+        measureActiveTime: true,
+      );
+      while (!memory.isComplete) {
+        memory = await store.saveAnswer(
+          memory,
+          memory.toRun().board.targets,
+          activeMs: 1000,
+        );
+      }
+      final backup = ProgressBackup.decode(
+        (await store.exportProgress()).encode(),
+      );
+      expect(backup.version, 9);
+      expect(backup.additionAssessments!.single.activeMs, isNull);
+      final archive =
+          jsonDecode(utf8.decode(backup.encode())) as Map<String, dynamic>;
+      void checkInvalid(void Function(Map<String, dynamic>) edit) {
+        final body =
+            jsonDecode(archive['payload'] as String) as Map<String, dynamic>;
+        edit(body);
+        final payload = jsonEncode(body);
+        final bytes = utf8.encode(
+          jsonEncode({
+            ...archive,
+            'payload': payload,
+            'sha256': sha256.convert(utf8.encode(payload)).toString(),
+          }),
+        );
+        expect(() => ProgressBackup.decode(bytes), throwsFormatException);
+      }
+
+      checkInvalid((body) {
+        final rows = body['sessions'] as List<dynamic>;
+        final math = rows.singleWhere(
+          (row) => row['game'] == AdditionDeck.gameId,
+        );
+        math['activeMs'] = 86400001;
+      });
+      checkInvalid((body) {
+        final rows = body['assessment']['sessions'] as List<dynamic>;
+        rows.single['activeMs'] = 1;
+      });
+      final fresh = MemorySqlStore(NativeDatabase.memory());
+      addTearDown(fresh.close);
+      await fresh.restoreProgress(backup, RestoreMode.merge);
+      expect(
+        (await fresh.restoreProgress(backup, RestoreMode.merge)).updated,
+        0,
+      );
+      expect(
+        (await fresh.historyForExport()).map((entry) => entry.activeMs),
+        unorderedEquals([1000, 7600]),
+      );
+      final today = (await fresh.historyActivity(
+        HistoryWindow.week,
+        asOf: DateTime.now(),
+      )).first;
+      expect(
+        (today.completions, today.measuredSessions, today.activeMs),
+        (2, 2, 8600),
+      );
+    },
+  );
+
   test(
     'explicit scope preserves undeclared games and rejects mis-scoped rows',
     () async {

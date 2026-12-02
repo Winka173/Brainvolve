@@ -1,6 +1,14 @@
 part of 'memory_sql_store.dart';
 
 mixin _CompletedGameHistoryStore implements GameHistoryStore {
+  static const _referenceActiveMs =
+      '''
+    CASE WHEN game = '${AdditionDeck.gameId}'
+      AND json_type(snapshot, '\$.activeMs') = 'integer'
+      AND json_extract(snapshot, '\$.activeMs') BETWEEN 0 AND ${ActiveTrainingClock.maxMilliseconds}
+    THEN json_extract(snapshot, '\$.activeMs') END
+  ''';
+
   Future<_SessionDatabase> _connect();
   Future<T> _transaction<T>(Future<T> Function(_SessionDatabase) action);
 
@@ -29,17 +37,28 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
           '''
       WITH day_bounds(day_index, start_ms, end_ms) AS (
         VALUES ${bounds.join(', ')}
+      ), memory_by_day AS (
+        SELECT day_index, count(completed_ms) AS completions,
+          count(active_ms) AS measured_sessions, sum(active_ms) AS active_ms
+        FROM day_bounds
+        LEFT JOIN memory_sessions ON completed_ms >= start_ms AND completed_ms < end_ms
+        GROUP BY day_index
+      ), reference_rows AS (
+        SELECT day_index, completed_ms, $_referenceActiveMs AS active_ms
+        FROM day_bounds
+        LEFT JOIN reference_sessions ON completed_ms >= start_ms AND completed_ms < end_ms
+      ), reference_by_day AS (
+        SELECT day_index, count(completed_ms) AS completions,
+          count(active_ms) AS measured_sessions, sum(active_ms) AS active_ms
+        FROM reference_rows GROUP BY day_index
       )
       SELECT
-        count(memory_sessions.completed_ms) +
-        (SELECT count(*) FROM reference_sessions
-         WHERE completed_ms >= start_ms AND completed_ms < end_ms) AS completions,
-        count(memory_sessions.active_ms) AS measured_sessions,
-        sum(memory_sessions.active_ms) AS active_ms
-      FROM day_bounds
-      LEFT JOIN memory_sessions
-        ON memory_sessions.completed_ms >= start_ms AND memory_sessions.completed_ms < end_ms
-      GROUP BY day_index ORDER BY day_index
+        m.completions + r.completions AS completions,
+        m.measured_sessions + r.measured_sessions AS measured_sessions,
+        CASE WHEN m.active_ms IS NOT NULL OR r.active_ms IS NOT NULL
+          THEN coalesce(m.active_ms, 0) + coalesce(r.active_ms, 0) END AS active_ms
+      FROM memory_by_day m JOIN reference_by_day r USING (day_index)
+      ORDER BY day_index
       ''',
           variables: [
             for (var index = 0; index < days.length; index++) ...[
@@ -92,10 +111,11 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
         round_count, NULL AS snapshot, 0 AS revision, active_ms
       FROM memory_sessions WHERE completed_ms IS NOT NULL
     ''';
-    const referenceProjection = '''
+    const referenceProjection =
+        '''
       SELECT 1 AS source, sequence, game, id, completed_ms,
         NULL, NULL, NULL, NULL, NULL, NULL, NULL, snapshot, revision,
-        NULL AS active_ms
+        $_referenceActiveMs AS active_ms
       FROM reference_sessions WHERE completed_ms IS NOT NULL
     ''';
     final sources = [

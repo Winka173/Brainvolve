@@ -244,7 +244,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All ten references recover saved play and results. Scoped v6 and v7 archives carry progression and independent assessments. A real v8 file carried measured Memory Grid time into a fresh Chrome profile. Schema v13 retained v12 game results and checkpoints. Production-wide storage remains open.",
+      "evidence": "All ten references recover saved play and results. Scoped v6 and v7 archives carry progression and independent assessments. Real v8 and v9 files transported active time for Memory Grid and Quick Addition. Android ingested both measured games and a separate assessment through a real v9 archive with no duplicate writes. Schema v13 retained v12 results and checkpoints. Production-wide storage remains open.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -436,7 +436,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "reproduced_and_retested",
-      "evidence": "Indexed history reports measured Memory Grid time across 7, 30 and 365 days. Chrome matched measured milliseconds across the v8 backup, offline Insights and real CSV/JSON v2 downloads. Android DocumentsUI saved 14 matching rows with 25,241 ms for the measured session and explicit unknown values for the others. The Windows release imported the Chrome result and exported the same measured time. Further game coverage, comparable score trends, heatmaps and broader metrics remain.",
+      "evidence": "Indexed history reports measured time for Memory Grid and Quick Addition across 7, 30 and 365 days. Chrome matched measured milliseconds across v8 or v9 backup, offline Insights and real CSV and JSON downloads. Android DocumentsUI saved the measured records and preserved unknown durations. The Windows release round-tripped a real Chrome Memory Grid result and its duration. Other games, comparable score trends, heatmaps and broader metrics remain.",
       "report": "PRODUCTION_AUDIT.md#aud-028"
     },
     {
@@ -508,7 +508,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_in_reference_slice",
-      "evidence": "All ten reference screens share checkpoint serialization and recovery. Memory Grid uses a shared monotonic clock and saves absolute time on pause and answer. A deterministic widget test excluded paused, background and feedback time and retained exactly 13,000 ms. Android recovered the same board and a scored completion after backgrounding and force-stop. Setup, pause and result orchestration and time coverage for the other nine games remain open.",
+      "evidence": "All ten reference screens share checkpoint serialization and recovery. Memory Grid and ordinary Quick Addition use a shared monotonic clock and save absolute time on pause and answer. Deterministic tests excluded paused, background and feedback intervals. Chrome and Android resumed exact boards or questions and reopened unchanged scores. Shared setup and result orchestration and time coverage for eight games remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-037"
     },
     {
@@ -546,8 +546,8 @@
   ],
   "nextTask": {
     "id": "AUD-037",
-    "title": "Extend the active-time contract to ordinary Quick Addition play",
-    "details": "Start with normal Quick Addition and keep its separate arithmetic assessment out of practice metrics. Reuse the monotonic clock, integrate it with generic reference persistence, preserve old snapshots and test lifecycle recovery, backup, Insights and CSV/JSON without changing accuracy or scoring.",
+    "title": "Measure active play across Logic Grid assignment checkpoints",
+    "details": "Reuse the monotonic clock and the measured reference snapshot contract for regular Logic Grid. Preserve time across assignment writes, navigation, feedback and process interruption. Keep guided practice unmeasured and preserve the puzzle, raw score and existing backup contracts. Verify mixed game totals and comparable scope.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

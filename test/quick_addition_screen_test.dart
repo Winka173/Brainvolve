@@ -14,6 +14,7 @@ void main() {
     WidgetTester tester,
     Locale locale, {
     bool assessment = false,
+    int Function()? elapsedMilliseconds,
   }) async {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpWidget(
@@ -25,6 +26,7 @@ void main() {
           initialSeed: 85,
           store: assessment ? store.additionAssessment : store,
           assessment: assessment,
+          elapsedMilliseconds: elapsedMilliseconds,
         ),
       ),
     );
@@ -40,6 +42,83 @@ void main() {
   }
 
   final input = find.byKey(const ValueKey('addition-answer'));
+
+  testWidgets('leaving a scored question checkpoints visible time', (
+    tester,
+  ) async {
+    var ticks = 0;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(
+              onPressed: () => Navigator.push<void>(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => QuickAdditionScreen(
+                    initialSeed: 85,
+                    store: store,
+                    elapsedMilliseconds: () => ticks,
+                  ),
+                ),
+              ),
+              child: const Text('Open Quick Addition'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await press(tester, 'Open Quick Addition');
+    await press(tester, 'Start session');
+    ticks += 1700;
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    expect(find.text('Open Quick Addition'), findsOneWidget);
+    expect((await store.activeAddition())!.activeMs, 1700);
+    expect((await store.activeAddition())!.revision, 0);
+  });
+
+  testWidgets('ordinary active time stops on pause, feedback and background', (
+    tester,
+  ) async {
+    var ticks = 0;
+    await open(tester, const Locale('en'), elapsedMilliseconds: () => ticks);
+    await press(tester, 'Start session');
+    ticks += 1200;
+    await tester.tap(find.byTooltip('Pause'));
+    await tester.pumpAndSettle();
+    expect((await store.activeAddition())!.activeMs, 1200);
+    ticks += 30000;
+    await press(tester, 'Resume');
+    ticks += 800;
+    final answer = (await store.activeAddition())!.replay().question.answer;
+    await tester.enterText(input, '$answer');
+    await press(tester, 'Check answer');
+    ticks += 45000;
+    await press(tester, 'Next round');
+    ticks += 400;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    ticks += 60000;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    final saved = (await store.activeAddition())!;
+    expect(saved.answers, [answer]);
+    expect(saved.activeMs, 2400);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await open(tester, const Locale('en'), elapsedMilliseconds: () => ticks);
+    await press(tester, 'Resume');
+    ticks += 600;
+    await tester.tap(find.byTooltip('Pause'));
+    await tester.pumpAndSettle();
+    expect((await store.activeAddition())!.activeMs, 3000);
+  });
 
   testWidgets(
     'Vietnamese assessment records a response without grading hints at large text',
@@ -74,6 +153,10 @@ void main() {
       expect((await store.additionAssessment.activeAddition())!.answers, [
         answer,
       ]);
+      expect(
+        (await store.additionAssessment.activeAddition())!.activeMs,
+        isNull,
+      );
       expect(await store.activeAddition(), isNull);
       expect(tester.takeException(), isNull);
     },

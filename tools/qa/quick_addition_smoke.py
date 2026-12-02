@@ -2,15 +2,22 @@
 
 import argparse
 import functools
+import hashlib
+import json
 import re
 import subprocess
 import threading
+import time
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from xml.etree import ElementTree
 
 from playwright.sync_api import expect, sync_playwright
 
+from history_smoke import verify_files
+from primary_navigation_smoke import tab
+from settings_smoke import click
+from training_setup_smoke import reveal, snapshot
 from web_smoke import QuietHandler, button, capture, enable_semantics, press, start_page
 
 
@@ -21,7 +28,59 @@ def solve(text):
     return str(sum(map(int, EQUATION.search(text).groups())))
 
 
-def chrome(build, evidence):
+def verify_measured_result(page, browser, url, evidence, elapsed_ms):
+    press(page, "Back")
+    reveal(page, button(page, "Progress backup"))
+    press(page, "Progress backup")
+    press(page, "Prepare backup file")
+    with page.expect_download() as download:
+        press(page, "Save backup file")
+    raw = download.value.path().read_bytes()
+    archive = json.loads(raw)
+    assert archive["version"] == 9
+    assert archive["sha256"] == hashlib.sha256(archive["payload"].encode()).hexdigest()
+    completed, = json.loads(archive["payload"])["sessions"]
+    assert completed["game"] == "MAT01" and completed["completedMs"] is not None
+    assert 800 <= completed["activeMs"] <= elapsed_ms - 3500, (completed, elapsed_ms)
+    minutes, seconds = divmod(completed["activeMs"] // 1000, 60)
+
+    restored, requests, errors = start_page(
+        browser, url, viewport={"width": 1100, "height": 850}, locale="en-US",
+    )
+    reveal(restored, button(restored, "Progress backup"))
+    press(restored, "Progress backup")
+    with restored.expect_file_chooser() as chooser:
+        press(restored, "Open backup file")
+    chooser.value.set_files({"name": "cognivia-progress.json", "mimeType": "application/json", "buffer": raw})
+    press(restored, "Merge with local progress")
+    expect(restored.get_by_text("Imported 1 · Updated 0", exact=True).last).to_be_visible()
+    press(restored, "Back")
+    click(restored, tab(restored, "Insights"))
+    score = restored.get_by_role("heading", name=re.compile(r"^Quick Addition.*100 \/ 100", re.S))
+    expect(score).to_be_visible()
+    press(restored, "Export history")
+    downloads = {}
+    for extension in ("csv", "json"):
+        with restored.expect_download() as saved:
+            press(restored, f"Save {extension.upper()}")
+        downloads[extension] = saved.value.path().read_bytes()
+    exported, = verify_files(downloads["csv"], downloads["json"], None)
+    assert exported["session_id"] == completed["id"]
+    assert exported["active_ms"] == completed["activeMs"]
+    press(restored, "Back")
+    press(restored, "Training activity")
+    restored.context.set_offline(True)
+    window = restored.get_by_role("checkbox", name="Last 365 days")
+    click(restored, window)
+    expect(window).to_be_checked()
+    activity = f"- text: /Active time · {minutes} min {seconds} sec Measured in 1 of 1 completed session\\./"
+    expect(restored.locator("body")).to_match_aria_snapshot(activity)
+    snapshot(restored, restored.get_by_role("heading", name="Training activity"), "web-quick-addition-time-restored", evidence)
+    assert not requests and not errors, (requests, errors)
+    print(f"Chrome: measured {completed['activeMs']} ms across {elapsed_ms} ms wall time and restored it alongside 100/100 from the real v9 file.")
+
+
+def chrome(build, evidence, observe_active_time=False):
     handler = functools.partial(QuietHandler, directory=str(build))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -46,6 +105,7 @@ def chrome(build, evidence):
                 page.keyboard.press("Enter")
                 capture(page, button(page, "Done with practice"), "web-quick-addition-practice-en", evidence)
                 press(page, "Done with practice")
+                started = time.monotonic()
                 press(page, "Start session")
                 for index in range(12):
                     expect(page.get_by_text(f"Round {index+1} of 12", exact=True)).to_be_visible()
@@ -54,6 +114,11 @@ def chrome(build, evidence):
                         capture(page, equation, "web-quick-addition-active-en", evidence)
                     if index == 1:
                         original = EQUATION.search(equation.aria_snapshot()).group()
+                        if observe_active_time:
+                            page.wait_for_timeout(900)
+                            press(page, "Pause")
+                            expect(button(page, "Resume")).to_be_enabled()
+                            page.wait_for_timeout(4000)
                         page.reload(wait_until="domcontentloaded")
                         enable_semantics(page)
                         press(page, "Play Quick Addition")
@@ -65,6 +130,7 @@ def chrome(build, evidence):
                     page.keyboard.press("Enter")
                     press(page, "See results" if index == 11 else "Next round")
                 expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
+                elapsed_ms = round((time.monotonic() - started) * 1000)
                 capture(page, button(page, "Play another session"), "web-quick-addition-result-en", evidence)
                 page.reload(wait_until="domcontentloaded")
                 enable_semantics(page)
@@ -73,6 +139,8 @@ def chrome(build, evidence):
                 expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
                 assert not external and not errors, (external, errors)
                 print("Chrome EN: corrected invalid input by keyboard, recovered the exact next expression after reload and reopened the persisted 100/100 result.")
+                if observe_active_time:
+                    verify_measured_result(page, browser, url, evidence, elapsed_ms)
 
                 narrow, external, errors = start_page(browser, url, viewport={"width": 393, "height": 824}, locale="vi-VN", color_scheme="dark")
                 press(narrow, "Chơi Cộng nhanh")
@@ -84,7 +152,7 @@ def chrome(build, evidence):
             server.shutdown()
 
 
-def android(serial, evidence, assessment=False):
+def android(serial, evidence, assessment=False, observe_active_time=False):
     package = "com.example.cognivia"
     dump = "/data/local/tmp/cognivia-addition-qa.xml"
 
@@ -127,6 +195,8 @@ def android(serial, evidence, assessment=False):
 
     open_game()
     if "Discard saved session" in snapshot():
+        if observe_active_time:
+            raise AssertionError("Use a QA emulator with no unfinished Quick Addition practice session.")
         tap("Discard saved session")
         tap("Discard saved session")
     tap("Start assessment" if assessment else "Start session")
@@ -136,6 +206,9 @@ def android(serial, evidence, assessment=False):
         if index == 0:
             capture_android(f"{evidence_prefix}-active")
         if index == 1:
+            if observe_active_time:
+                adb("shell", "input", "keyevent", "KEYCODE_HOME")
+                time.sleep(7)
             open_game()
             assert "Your saved session has one completed question." in snapshot()
             capture_android(f"{evidence_prefix}-recovery")
@@ -165,6 +238,7 @@ def main():
     parser.add_argument("--build", default="build/web")
     parser.add_argument("--emulator")
     parser.add_argument("--assessment", action="store_true", help="Use the native Train assessment route.")
+    parser.add_argument("--observe-active-time", action="store_true")
     parser.add_argument("--evidence", default="build/audit-evidence")
     args = parser.parse_args()
     evidence = Path(args.evidence).resolve()
@@ -172,11 +246,11 @@ def main():
     if args.emulator:
         if not re.fullmatch(r"emulator-\d+", args.emulator):
             raise SystemExit("Use a dedicated Android emulator serial.")
-        android(args.emulator, evidence, assessment=args.assessment)
+        android(args.emulator, evidence, assessment=args.assessment, observe_active_time=args.observe_active_time)
     elif args.assessment:
         parser.error("--assessment needs --emulator. Use addition_assessment_smoke.py for Chrome.")
     else:
-        chrome(Path(args.build).resolve(), evidence)
+        chrome(Path(args.build).resolve(), evidence, args.observe_active_time)
 
 
 if __name__ == "__main__":

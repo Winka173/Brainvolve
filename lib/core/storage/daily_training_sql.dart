@@ -207,6 +207,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.addition => (await startAddition(
         seed: seed,
         tier: AdditionTier.starter,
+        measureActiveTime: true,
       )).id,
       GameDefinition.rotation => (await startRotation(
         seed: seed,

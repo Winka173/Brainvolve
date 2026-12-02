@@ -4,7 +4,7 @@ mixin _ReferenceGameStore
     implements
         LogicSessionStore,
         ColorSessionStore,
-        AdditionSessionStore,
+        AdditionTrainingSessionStore,
         RotationSessionStore,
         ReactionSessionStore,
         WordSessionStore,
@@ -140,25 +140,49 @@ mixin _ReferenceGameStore
   Future<AdditionSession> startAddition({
     required int seed,
     required AdditionTier tier,
+    bool measureActiveTime = false,
   }) => _transaction(
     (db) => _additionSessions.begin(
       db,
-      (id) =>
-          AdditionSession(id: id, seed: seed, tier: tier, answers: const []),
+      (id) => AdditionSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        answers: const [],
+        activeMs: measureActiveTime ? 0 : null,
+      ),
     ),
   );
 
   @override
   Future<AdditionSession> saveAddition(
     AdditionSession previous,
-    int? response,
-  ) {
+    int? response, {
+    int? activeMs,
+  }) {
     final next = previous.advance(
       response,
       DateTime.now().millisecondsSinceEpoch,
+      measuredMs: activeMs,
     );
     return _transaction(
       (db) => _additionSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<AdditionSession> saveAdditionActiveTime(
+    AdditionSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _additionSessions.save(
+        db,
+        previous,
+        next,
+        (saved) => next.isPrefixOf(saved) && saved.activeMs == activeMs,
+      ),
     );
   }
 

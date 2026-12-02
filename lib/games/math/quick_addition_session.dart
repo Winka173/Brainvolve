@@ -1,3 +1,4 @@
+import '../framework/active_training_clock.dart';
 import '../framework/reference_session.dart';
 import 'quick_addition_rules.dart';
 
@@ -13,14 +14,36 @@ abstract interface class AdditionSessionStore {
   Future<void> discardAddition(AdditionSession session);
 }
 
+abstract interface class AdditionTrainingSessionStore
+    implements AdditionSessionStore {
+  @override
+  Future<AdditionSession> startAddition({
+    required int seed,
+    required AdditionTier tier,
+    bool measureActiveTime = false,
+  });
+  @override
+  Future<AdditionSession> saveAddition(
+    AdditionSession previous,
+    int? response, {
+    int? activeMs,
+  });
+  Future<AdditionSession> saveAdditionActiveTime(
+    AdditionSession previous,
+    int activeMs,
+  );
+}
+
 abstract final class AdditionAssessment {
   static const version = 1;
   static const tier = AdditionTier.starter;
 
   static AdditionSession decode(Map<String, dynamic> row) {
     final session = AdditionSession.decode(row);
-    if (session.tier != tier) {
-      throw const FormatException('Unsupported arithmetic assessment tier.');
+    if (session.tier != tier || session.activeMs != null) {
+      throw const FormatException(
+        'Unsupported arithmetic assessment checkpoint.',
+      );
     }
     return session;
   }
@@ -38,12 +61,16 @@ final class AdditionSession
     required this.tier,
     required Iterable<int?> answers,
     this.completedMs,
+    this.activeMs,
   }) : answers = List.unmodifiable(answers) {
     final completion = completedMs;
     if (!_id.hasMatch(id) ||
         seed < 1 ||
         seed > AdditionDeck.maxSeed ||
         revision > tier.rounds ||
+        (activeMs != null &&
+            (activeMs! < 0 ||
+                activeMs! > ActiveTrainingClock.maxMilliseconds)) ||
         (revision == tier.rounds) != (completion != null) ||
         (completion != null &&
             (completion < 0 || completion > 253402300799999)) ||
@@ -76,8 +103,11 @@ final class AdditionSession
     final revision = row['revision'];
     final answers = row['answers'];
     final completion = row['completedMs'];
-    if (row.length != _fields.length ||
-        !row.keys.every(_fields.contains) ||
+    final hasActiveTime = row.containsKey('activeMs');
+    final activeMs = row['activeMs'];
+    if (row.length != _fields.length + (hasActiveTime ? 1 : 0) ||
+        !_fields.every(row.containsKey) ||
+        (hasActiveTime && activeMs is! int) ||
         row['game'] != AdditionDeck.gameId ||
         row['generatorVersion'] != AdditionDeck.generatorVersion ||
         row['scoreVersion'] != AdditionRun.scoreVersion ||
@@ -98,6 +128,7 @@ final class AdditionSession
       tier: tier,
       answers: answers.cast<int?>(),
       completedMs: completion as int?,
+      activeMs: activeMs as int?,
     );
   }
 
@@ -108,6 +139,7 @@ final class AdditionSession
   final List<int?> answers;
   @override
   final int? completedMs;
+  final int? activeMs;
   @override
   int get revision => answers.length;
 
@@ -119,7 +151,26 @@ final class AdditionSession
     return run;
   }
 
-  AdditionSession advance(int? answer, int nowMs) {
+  int _checkedTime(int measuredMs) {
+    final baseline = activeMs;
+    if (baseline == null || measuredMs < baseline) {
+      throw const AdditionSessionConflict();
+    }
+    return measuredMs;
+  }
+
+  AdditionSession withActiveTime(int measuredMs) {
+    if (completedMs != null) throw const AdditionSessionConflict();
+    return AdditionSession(
+      id: id,
+      seed: seed,
+      tier: tier,
+      answers: answers,
+      activeMs: _checkedTime(measuredMs),
+    );
+  }
+
+  AdditionSession advance(int? answer, int nowMs, {int? measuredMs}) {
     if (completedMs != null) throw const AdditionSessionConflict();
     return AdditionSession(
       id: id,
@@ -127,6 +178,7 @@ final class AdditionSession
       tier: tier,
       answers: [...answers, answer],
       completedMs: revision + 1 == tier.rounds ? nowMs : null,
+      activeMs: measuredMs == null ? activeMs : _checkedTime(measuredMs),
     );
   }
 
@@ -155,5 +207,6 @@ final class AdditionSession
     'scoreVersion': AdditionRun.scoreVersion,
     'answers': answers,
     'completedMs': completedMs,
+    'activeMs': ?activeMs,
   };
 }

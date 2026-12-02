@@ -167,8 +167,13 @@ final class ProgressBackup {
     }
     if (this.additionAssessments case final sessions?) {
       _validateReference(sessions);
-      if (sessions.any((session) => session.tier != AdditionAssessment.tier)) {
-        throw const FormatException('Invalid arithmetic assessment tier.');
+      if (sessions.any(
+        (session) =>
+            session.tier != AdditionAssessment.tier || session.activeMs != null,
+      )) {
+        throw const FormatException(
+          'Invalid arithmetic assessment checkpoint.',
+        );
       }
     }
   }
@@ -185,7 +190,8 @@ final class ProgressBackup {
   }
 
   static const format = 'cognivia-progress';
-  static const latestVersion = 8;
+  static const latestVersion = 9;
+  static const memoryTimeVersion = 8;
   static const assessmentVersion = 7;
   static const progressionVersion = 6;
   static const gardenVersion = 5;
@@ -220,9 +226,11 @@ final class ProgressBackup {
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
   final bool _scoped;
-  late final bool _hasActiveTime = entries.any(
+  late final bool _hasMemoryTime = entries.any(
     (entry) => entry.session.activeMs != null,
   );
+  late final bool _hasAdditionTime =
+      additionSessions?.any((session) => session.activeMs != null) ?? false;
   late final Map<String, List<ReferenceSession>> _referenceGames = {
     LogicPuzzle.gameId: ?logicSessions,
     ColorConflictDeck.gameId: ?colorSessions,
@@ -235,8 +243,10 @@ final class ProgressBackup {
     DualRun.gameId: ?dualSessions,
   };
 
-  int get version => _hasActiveTime
+  int get version => _hasAdditionTime
       ? latestVersion
+      : _hasMemoryTime
+      ? memoryTimeVersion
       : additionAssessments != null
       ? assessmentVersion
       : progression != null
@@ -293,7 +303,7 @@ final class ProgressBackup {
               (selection.toList()..sort()),
           ],
           'completedMs': entry.completedMs,
-          if (_hasActiveTime) 'activeMs': entry.session.activeMs,
+          if (version >= memoryTimeVersion) 'activeMs': entry.session.activeMs,
         },
       for (final list in _referenceGames.values)
         for (final session in list) session.toRow(),
@@ -366,7 +376,7 @@ final class ProgressBackup {
               decoded.containsKey('progression'));
       final hasAssessment =
           version == assessmentVersion ||
-          (version == latestVersion &&
+          (version >= memoryTimeVersion &&
               decoded is Map &&
               decoded.containsKey('assessment'));
       final scope = _record(decoded, {
@@ -432,6 +442,11 @@ final class ProgressBackup {
         continue;
       }
       if (value['game'] == AdditionDeck.gameId) {
+        if (version < latestVersion && value.containsKey('activeMs')) {
+          throw const FormatException(
+            'Unsupported Quick Addition time in backup.',
+          );
+        }
         addition.add(AdditionSession.decode(value));
         continue;
       }
@@ -469,7 +484,7 @@ final class ProgressBackup {
         'scoreVersion',
         'rounds',
         'completedMs',
-        if (version == latestVersion) 'activeMs',
+        if (version >= memoryTimeVersion) 'activeMs',
       });
       final id = row['id'];
       final seed = row['seed'];
@@ -498,9 +513,13 @@ final class ProgressBackup {
         completedMs: completedMs as int?,
       ));
     }
-    if (version == latestVersion &&
+    if (version == memoryTimeVersion &&
         !memory.any((entry) => entry.session.activeMs != null)) {
       throw const FormatException('Missing measured session time.');
+    }
+    if (version == latestVersion &&
+        !addition.any((session) => session.activeMs != null)) {
+      throw const FormatException('Missing measured Quick Addition time.');
     }
     return ProgressBackup._(
       memory,

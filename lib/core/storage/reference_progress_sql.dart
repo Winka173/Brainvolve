@@ -323,3 +323,13 @@ bool _shouldAdvanceOrdered<T extends OrderedReferenceSession<T>>(
   if (current.isPrefixOf(incoming)) return true;
   throw const BackupConflict();
 }
+
+bool _shouldAdvanceAddition(AdditionSession current, AdditionSession incoming) {
+  if (current.revision == incoming.revision &&
+      current.completedMs == incoming.completedMs &&
+      current.isPrefixOf(incoming)) {
+    final incomingTime = incoming.activeMs;
+    return incomingTime != null && incomingTime > (current.activeMs ?? -1);
+  }
+  return _shouldAdvanceOrdered(current, incoming);
+}
