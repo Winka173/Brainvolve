@@ -1,3 +1,4 @@
+import '../framework/active_training_clock.dart';
 import '../framework/reference_session.dart';
 import 'word_builder_rules.dart';
 
@@ -8,8 +9,14 @@ abstract interface class WordSessionStore {
     required int seed,
     required WordTier tier,
     required WordLanguage language,
+    bool measureActiveTime = false,
   });
-  Future<WordSession> saveWords(WordSession previous, {String? word});
+  Future<WordSession> saveWords(
+    WordSession previous, {
+    String? word,
+    int? activeMs,
+  });
+  Future<WordSession> saveWordsActiveTime(WordSession previous, int activeMs);
   Future<void> discardWords(WordSession session);
 }
 
@@ -17,7 +24,8 @@ final class WordSessionConflict implements Exception {
   const WordSessionConflict();
 }
 
-final class WordSession implements OrderedReferenceSession<WordSession> {
+final class WordSession
+    implements OrderedReferenceSession<WordSession>, MeasuredReferenceSession {
   WordSession({
     required this.id,
     required this.seed,
@@ -26,6 +34,7 @@ final class WordSession implements OrderedReferenceSession<WordSession> {
     required Iterable<List<String>> rounds,
     required Iterable<String> draft,
     this.completedMs,
+    this.activeMs,
   }) : rounds = List.unmodifiable(rounds.map(List<String>.unmodifiable)),
        draft = List.unmodifiable(draft) {
     final completion = completedMs;
@@ -33,6 +42,9 @@ final class WordSession implements OrderedReferenceSession<WordSession> {
         seed < 1 ||
         seed > WordBoard.maxSeed ||
         this.rounds.length > tier.rounds ||
+        (activeMs != null &&
+            (activeMs! < 0 ||
+                activeMs! > ActiveTrainingClock.maxMilliseconds)) ||
         (this.rounds.length == tier.rounds) != (completion != null) ||
         (completion != null &&
             (completion < 0 ||
@@ -81,8 +93,11 @@ final class WordSession implements OrderedReferenceSession<WordSession> {
     final revision = row['revision'];
     final rounds = row['rounds'];
     final completion = row['completedMs'];
-    if (row.length != _fields.length ||
-        !row.keys.every(_fields.contains) ||
+    final hasActiveTime = row.containsKey('activeMs');
+    final activeMs = row['activeMs'];
+    if (row.length != _fields.length + (hasActiveTime ? 1 : 0) ||
+        !_fields.every(row.containsKey) ||
+        (hasActiveTime && activeMs is! int) ||
         row['game'] != WordBoard.gameId ||
         row['generatorVersion'] != WordBoard.generatorVersion ||
         row['lexiconVersion'] != WordBoard.lexiconVersion ||
@@ -105,6 +120,7 @@ final class WordSession implements OrderedReferenceSession<WordSession> {
       rounds: rounds.map((words) => _decodeTray(words, tier.goal)),
       draft: _decodeTray(row['draft'], tier.goal),
       completedMs: completion as int?,
+      activeMs: activeMs as int?,
     );
     if (session.revision != revision) {
       throw const FormatException('Inconsistent Word Builder revision.');
@@ -130,6 +146,8 @@ final class WordSession implements OrderedReferenceSession<WordSession> {
   final List<String> draft;
   @override
   final int? completedMs;
+  @override
+  final int? activeMs;
   int get found => rounds.fold(0, (sum, tray) => sum + tray.length);
   int get points => (100 * found / (tier.rounds * tier.goal)).round();
   @override
@@ -141,7 +159,7 @@ final class WordSession implements OrderedReferenceSession<WordSession> {
     language: language,
   );
 
-  WordSession advance(String? word, int nowMs) {
+  WordSession advance(String? word, int nowMs, {int? measuredMs}) {
     if (completedMs != null) throw const WordSessionConflict();
     return WordSession(
       id: id,
@@ -153,7 +171,29 @@ final class WordSession implements OrderedReferenceSession<WordSession> {
       completedMs: word == null && rounds.length + 1 == tier.rounds
           ? nowMs
           : null,
+      activeMs: measuredMs == null ? activeMs : _checkedTime(measuredMs),
     );
+  }
+
+  WordSession withActiveTime(int measuredMs) {
+    if (completedMs != null) throw const WordSessionConflict();
+    return WordSession(
+      id: id,
+      seed: seed,
+      tier: tier,
+      language: language,
+      rounds: rounds,
+      draft: draft,
+      activeMs: _checkedTime(measuredMs),
+    );
+  }
+
+  int _checkedTime(int measuredMs) {
+    final baseline = activeMs;
+    if (baseline == null || measuredMs < baseline) {
+      throw const WordSessionConflict();
+    }
+    return measuredMs;
   }
 
   @override
@@ -199,5 +239,6 @@ final class WordSession implements OrderedReferenceSession<WordSession> {
     'rounds': rounds,
     'draft': draft,
     'completedMs': completedMs,
+    'activeMs': ?activeMs,
   };
 }

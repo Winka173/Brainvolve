@@ -2,9 +2,12 @@
 
 import argparse
 import functools
+import hashlib
+import json
 import re
 import subprocess
 import threading
+import time
 from collections import Counter
 from http.server import ThreadingHTTPServer
 from pathlib import Path
@@ -12,6 +15,9 @@ from xml.etree import ElementTree
 
 from playwright.sync_api import expect, sync_playwright
 
+from primary_navigation_smoke import tab
+from settings_smoke import click
+from training_setup_smoke import reveal, snapshot
 from web_smoke import QuietHandler, button, capture, enable_semantics, press, start_page
 
 
@@ -43,7 +49,37 @@ def solution(labels, pattern, language, minimum):
     return [(word, path(word)) for word in eligible]
 
 
-def chrome(build, evidence):
+def observe_active_time(page, evidence, wall_ms):
+    press(page, "Back")
+    reveal(page, button(page, "Progress backup"))
+    press(page, "Progress backup")
+    press(page, "Prepare backup file")
+    with page.expect_download() as saved:
+        press(page, "Save backup file")
+    archive = json.loads(saved.value.path().read_bytes())
+    payload = archive["payload"]
+    assert archive["version"] == 14
+    assert archive["sha256"] == hashlib.sha256(payload.encode()).hexdigest()
+    row, = json.loads(payload)["sessions"]
+    assert row["game"] == "LAN01" and row["language"] == "english"
+    assert [len(tray) for tray in row["rounds"]] == [3, 3, 3, 3] and not row["draft"]
+    active_ms = row["activeMs"]
+    assert 700 <= active_ms <= wall_ms - 4000, (active_ms, wall_ms)
+    press(page, "Back")
+    click(page, tab(page, "Insights"))
+    press(page, "Training activity")
+    page.context.set_offline(True)
+    year = page.get_by_role("checkbox", name="Last 365 days")
+    click(page, year)
+    expect(year).to_be_checked()
+    minutes, seconds = divmod(active_ms // 1000, 60)
+    summary = f"- text: /Active time · {minutes} min {seconds} sec Measured in 1 of 1 completed session\\./"
+    expect(page.locator("body")).to_match_aria_snapshot(summary)
+    snapshot(page, year, "web-word-builder-active-time-insights", evidence)
+    print(f"Chrome: v14 saved {active_ms} ms across {wall_ms} ms wall time and matched offline Insights.")
+
+
+def chrome(build, evidence, measure):
     handler = functools.partial(QuietHandler, directory=str(build))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -65,6 +101,7 @@ def chrome(build, evidence):
                     press(target, submit)
 
                 press(page, "Play Word Builder")
+                started = time.monotonic()
                 press(page, "Start session")
                 for index in range(4):
                     expect(page.get_by_text(f"Round {index + 1} of 4", exact=True)).to_be_visible()
@@ -76,6 +113,11 @@ def chrome(build, evidence):
                         expect(page.get_by_text(f"{offset + 1} of 3 words found", exact=True)).to_be_visible()
                         if index == 0 and offset == 0:
                             capture(page, button(page, "Finish this tray"), "web-word-builder-active-en", evidence)
+                            if measure:
+                                page.wait_for_timeout(700)
+                                press(page, "Pause")
+                                expect(button(page, "Resume")).to_be_enabled()
+                                page.wait_for_timeout(2200)
                             page.reload(wait_until="domcontentloaded")
                             enable_semantics(page)
                             press(page, "Play Word Builder")
@@ -87,8 +129,11 @@ def chrome(build, evidence):
                             build_word(page, labels, TILE, steps, "Check word")
                             expect(page.locator("flt-semantics span").filter(has_text="You already found that word.")).to_be_visible()
                             press(page, "Clear word")
+                    if measure and index == 0:
+                        page.wait_for_timeout(2200)
                     press(page, "See results" if index == 3 else "Next round")
                 expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
+                wall_ms = round((time.monotonic() - started) * 1000)
                 expect(page.get_by_text("12 of 12 words found", exact=True)).to_be_visible()
                 capture(page, button(page, "Play another session"), "web-word-builder-result-en", evidence)
                 page.reload(wait_until="domcontentloaded")
@@ -98,6 +143,8 @@ def chrome(build, evidence):
                 expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
                 assert not external and not errors, (external, errors)
                 print("Chrome EN: recovered an accepted word in the same tray after reload, rejected a duplicate and reopened a persisted 100/100 result.")
+                if measure:
+                    observe_active_time(page, evidence, wall_ms)
 
                 narrow, external, errors = start_page(browser, url, viewport={"width": 393, "height": 824}, locale="vi-VN", color_scheme="dark")
                 press(narrow, "Chơi Ghép từ")
@@ -156,20 +203,21 @@ def android(serial, evidence):
         assert any(f"Round {index + 1} of 4" in caption(row) for row in rendered)
         tiles = {int(match[1]): row for row in rendered if (match := TILE.fullmatch(caption(row)))}
         assert len(tiles) == 5, [caption(row) for row in rendered]
-        candidates = solution([caption(row) for row in tiles.values()], TILE, "english", 3)
+        tile_labels = {index: caption(row) for index, row in tiles.items()}
+        candidates = solution(tile_labels.values(), TILE, "english", 3)
         for offset, (_, steps) in enumerate(candidates[:3]):
             for position in steps:
-                click(tiles[position])
+                tap(tile_labels[position])
             tap("Check word")
+            assert any(f"{offset + 1} of 3 words found" in caption(row) for row in nodes())
             if index == 0 and offset == 0:
-                assert any("1 of 3 words found" in caption(row) for row in nodes())
                 open_game()
                 assert any("Tray 1 restored with one saved word." in caption(row) for row in nodes())
                 (evidence / "android-word-builder-recovery.png").write_bytes(adb("exec-out", "screencap", "-p"))
                 tap("Resume")
                 restored = nodes()
                 assert any("1 of 3 words found" in caption(row) for row in restored)
-                tiles = {int(match[1]): row for row in restored if (match := TILE.fullmatch(caption(row)))}
+                assert {int(match[1]): caption(row) for row in restored if (match := TILE.fullmatch(caption(row)))} == tile_labels
         tap("See results" if index == 3 else "Next round", scroll=True)
     assert any("100 / 100" in caption(row) for row in nodes())
     (evidence / "android-word-builder-result.png").write_bytes(adb("exec-out", "screencap", "-p"))
@@ -183,6 +231,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", default="build/web")
     parser.add_argument("--emulator")
+    parser.add_argument("--observe-active-time", action="store_true")
     parser.add_argument("--evidence", default="build/audit-evidence")
     args = parser.parse_args()
     evidence = Path(args.evidence).resolve()
@@ -192,7 +241,7 @@ def main():
             raise SystemExit("Use a dedicated Android emulator serial.")
         android(args.emulator, evidence)
     else:
-        chrome(Path(args.build).resolve(), evidence)
+        chrome(Path(args.build).resolve(), evidence, args.observe_active_time)
 
 
 if __name__ == "__main__":

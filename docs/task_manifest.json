@@ -244,7 +244,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All ten references recover saved play and results. Scoped v6 and v7 carry progression and independent assessments. Verified v8 through v13 carry active time for Memory Grid, Quick Addition, Logic Grid, Color Conflict, Mental Rotation and Reaction Tap. Schema v13 retains earlier checkpoints. Production-wide storage remains open.",
+      "evidence": "All ten references recover saved play and results. Scoped v6 and v7 carry progression and independent assessments. Verified v8 through v14 carry active time for seven games, including the exact accepted Vietnamese Word Builder draft. Schema v13 retains earlier checkpoints. Production-wide storage remains open.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -300,7 +300,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "182 automated tests passed. Coverage hit 917 of 942 reference rules lines. Desktop Chrome and Edge evidence and native backup and migration checks are available. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "183 automated tests passed. Coverage hit 917 of 942 reference rules lines. Desktop Chrome and Edge evidence and native backup and migration checks are available. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -436,7 +436,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "reproduced_and_retested",
-      "evidence": "Indexed history reports time for six games across 7, 30 and 365 days. Chrome verified comparable scores and matched v13 Reaction Tap duration to offline Insights. Android merged 19 completions with no duplicates and matched 237589 ms in actual CSV and JSON and the after-restart Insights summary. Additional games, advanced metrics and heatmaps remain.",
+      "evidence": "Indexed history reports time for seven games across 7, 30 and 365 days. Chrome verified comparable scores and matched Word Builder v14 to offline Insights. On Android, native v13 backup and history exports matched 237589 measured ms through force-stop. Additional games, advanced metrics and heatmaps remain.",
       "report": "PRODUCTION_AUDIT.md#aud-028"
     },
     {
@@ -508,7 +508,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_in_reference_slice",
-      "evidence": "All ten reference screens share checkpoint serialization and recovery. Six games use the monotonic active clock. Reaction Tap saves interrupted foreground time with no scored sample, re-arms the trial and preserves the original latency rules. Shared setup and result orchestration and time coverage for four games remain open.",
+      "evidence": "All ten reference screens share checkpoint serialization and recovery. Seven games use the monotonic active clock. Word Builder keeps the same tray and accepted words through a pause checkpoint while omitting review time. Shared setup and result orchestration and time coverage for three games remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-037"
     },
     {
@@ -563,8 +563,8 @@
   ],
   "nextTask": {
     "id": "AUD-037",
-    "title": "Extend active training measurement to Word Builder",
-    "details": "Use the active clock while the scored tray is available. Preserve language, same-tray submissions, score replay and unscored practice. Verify pause, process recovery and exact duration in Insights, history and backup files.",
+    "title": "Extend active training measurement to Water Sort",
+    "details": "Use the active clock while the scored puzzle is interactive. Preserve legal pours, undo penalties, replay and practice isolation. Verify restart and consistency in Insights, history and backup files. Pattern Matrix and Dual Task remain after Water Sort.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

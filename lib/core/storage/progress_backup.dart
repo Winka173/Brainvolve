@@ -190,7 +190,8 @@ final class ProgressBackup {
   }
 
   static const format = 'cognivia-progress';
-  static const latestVersion = 13;
+  static const latestVersion = 14;
+  static const reactionTimeVersion = 13;
   static const rotationTimeVersion = 12;
   static const colorTimeVersion = 11;
   static const logicTimeVersion = 10;
@@ -243,6 +244,8 @@ final class ProgressBackup {
       rotationSessions?.any((session) => session.activeMs != null) ?? false;
   late final bool _hasReactionTime =
       reactionSessions?.any((session) => session.activeMs != null) ?? false;
+  late final bool _hasWordTime =
+      wordSessions?.any((session) => session.activeMs != null) ?? false;
   late final Map<String, List<ReferenceSession>> _referenceGames = {
     LogicPuzzle.gameId: ?logicSessions,
     ColorConflictDeck.gameId: ?colorSessions,
@@ -255,8 +258,10 @@ final class ProgressBackup {
     DualRun.gameId: ?dualSessions,
   };
 
-  int get version => _hasReactionTime
+  int get version => _hasWordTime
       ? latestVersion
+      : _hasReactionTime
+      ? reactionTimeVersion
       : _hasRotationTime
       ? rotationTimeVersion
       : _hasColorTime
@@ -486,13 +491,16 @@ final class ProgressBackup {
         continue;
       }
       if (value['game'] == ReactionPlan.gameId) {
-        if (version < latestVersion && value.containsKey('activeMs')) {
+        if (version < reactionTimeVersion && value.containsKey('activeMs')) {
           throw const FormatException('Unexpected Reaction Tap time scope.');
         }
         reaction.add(ReactionSession.decode(value));
         continue;
       }
       if (value['game'] == WordBoard.gameId) {
+        if (version < latestVersion && value.containsKey('activeMs')) {
+          throw const FormatException('Unexpected Word Builder time scope.');
+        }
         words.add(WordSession.decode(value));
         continue;
       }
@@ -567,9 +575,13 @@ final class ProgressBackup {
         !rotation.any((session) => session.activeMs != null)) {
       throw const FormatException('Missing Mental Rotation time scope.');
     }
-    if (version == latestVersion &&
+    if (version == reactionTimeVersion &&
         !reaction.any((session) => session.activeMs != null)) {
       throw const FormatException('Missing Reaction Tap time scope.');
+    }
+    if (version == latestVersion &&
+        !words.any((session) => session.activeMs != null)) {
+      throw const FormatException('Missing Word Builder time scope.');
     }
     return ProgressBackup._(
       memory,

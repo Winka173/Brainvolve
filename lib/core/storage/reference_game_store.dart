@@ -345,6 +345,7 @@ mixin _ReferenceGameStore
     required int seed,
     required WordTier tier,
     required WordLanguage language,
+    bool measureActiveTime = false,
   }) => _transaction(
     (db) => _wordSessions.begin(
       db,
@@ -355,13 +356,30 @@ mixin _ReferenceGameStore
         language: language,
         rounds: const [],
         draft: const [],
+        activeMs: measureActiveTime ? 0 : null,
       ),
     ),
   );
 
   @override
-  Future<WordSession> saveWords(WordSession previous, {String? word}) {
-    final next = previous.advance(word, DateTime.now().millisecondsSinceEpoch);
+  Future<WordSession> saveWords(
+    WordSession previous, {
+    String? word,
+    int? activeMs,
+  }) {
+    final next = previous.advance(
+      word,
+      DateTime.now().millisecondsSinceEpoch,
+      measuredMs: activeMs,
+    );
+    return _transaction(
+      (db) => _wordSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<WordSession> saveWordsActiveTime(WordSession previous, int activeMs) {
+    final next = previous.withActiveTime(activeMs);
     return _transaction(
       (db) => _wordSessions.save(db, previous, next, next.isPrefixOf),
     );

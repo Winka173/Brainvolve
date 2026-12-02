@@ -13,6 +13,7 @@ void main() {
   Future<void> open(
     WidgetTester tester, [
     Locale locale = const Locale('en'),
+    int Function()? elapsedMilliseconds,
   ]) async {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpWidget(
@@ -20,7 +21,11 @@ void main() {
         locale: locale,
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
-        home: WordBuilderScreen(initialSeed: 19, store: store),
+        home: WordBuilderScreen(
+          initialSeed: 19,
+          store: store,
+          elapsedMilliseconds: elapsedMilliseconds,
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -78,7 +83,8 @@ void main() {
   testWidgets('four trays award exactly 100 for twelve accepted words', (
     tester,
   ) async {
-    await open(tester);
+    var elapsed = 0;
+    await open(tester, const Locale('en'), () => elapsed);
     await press(tester, find.text('Start session'));
     final run = WordRun(
       seed: 19,
@@ -88,10 +94,23 @@ void main() {
     while (!run.complete) {
       final board = run.round.board;
       for (final word in board.solutions.take(board.tier.goal)) {
+        elapsed += 300;
         await buildWord(tester, board, word);
         await press(tester, find.text('Check word'));
+        if (elapsed == 300) {
+          elapsed += 600;
+          await press(tester, find.byTooltip('Pause'));
+          expect((await store.activeWords())!.draft, [word]);
+          expect((await store.activeWords())!.activeMs, 900);
+          elapsed += 10000;
+          await tester.pumpWidget(const SizedBox.shrink());
+          await open(tester, const Locale('en'), () => elapsed);
+          await press(tester, find.text('Resume'));
+          expect(find.text('1 of 3 words found'), findsOneWidget);
+        }
       }
       run.advance();
+      elapsed += 3000;
       await press(
         tester,
         find.text(run.complete ? 'See results' : 'Next round'),
@@ -99,6 +118,7 @@ void main() {
     }
     expect(find.text('100 / 100'), findsOneWidget);
     expect(find.text('12 of 12 words found'), findsOneWidget);
+    expect((await store.latestWordsResult())!.activeMs, 4200);
   });
 
   testWidgets(

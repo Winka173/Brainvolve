@@ -95,6 +95,8 @@ Version 12 adds optional `activeMs` to Mental Rotation snapshots in either unfin
 
 Backup version 13 adds optional `activeMs` to Reaction Tap. An interrupted trial can add measured time at the same decision revision. This uses the existing SQLite schema v13 and leaves the response delay, point scale and outcome representation intact. [Reaction Tap backup and replay](../test/reaction_tap_storage_test.dart)
 
+Backup version 14 adds optional `activeMs` to Word Builder. Pause can update the measured time while retaining the same draft and revision. Acceptance continues to be validated against the stored language, tiles and lexicon version. [Vietnamese time transfer](../test/word_builder_storage_test.dart)
+
 For any measured reference checkpoint, an exact write retry matches both the game decision and committed time. The store rejects a stale elapsed total through the same typed conflict as a stale answer. [Measured retry finding](PRODUCTION_AUDIT.md#aud-043)
 
 An identical merge can be retried without inserting duplicate sessions. Memory Grid, Color Conflict, Quick Addition, Mental Rotation and Reaction Tap keep the more advanced checkpoint when the ordered input history matches. A Logic Grid edit can advance a matching untouched puzzle. Two Logic Grid copies with different edits cannot establish which choices were overwritten and abort the merge. A different unfinished local session takes precedence within its game. Replace deletes the covered local rows and imports all validated rows in one SQLite transaction. Tests recovered the previous snapshot after a write failure, an inter-game restore conflict and a controlled SQLite page quota failure. [Restore tests](../test/progress_backup_test.dart)

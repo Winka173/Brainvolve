@@ -4,6 +4,7 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/active_training_clock.dart';
 import '../framework/session_storage_state.dart';
 import 'word_builder_rules.dart';
 import 'word_builder_session.dart';
@@ -15,10 +16,12 @@ class WordBuilderScreen extends StatefulWidget {
     super.key,
     required this.initialSeed,
     required this.store,
+    this.elapsedMilliseconds,
   });
 
   final int initialSeed;
   final WordSessionStore store;
+  final int Function()? elapsedMilliseconds;
 
   @override
   State<WordBuilderScreen> createState() => _WordBuilderScreenState();
@@ -28,6 +31,9 @@ class _WordBuilderScreenState
     extends SessionStorageState<WordBuilderScreen, WordSessionConflict> {
   late int _seed = widget.initialSeed;
   late final AppLifecycleListener _lifecycle;
+  late final _trainingTime = ActiveTrainingClock(
+    elapsedMilliseconds: widget.elapsedMilliseconds,
+  );
   WordLanguage? _language;
   WordTier _tier = WordTier.starter;
   _Stage _stage = _Stage.setup;
@@ -41,7 +47,7 @@ class _WordBuilderScreenState
   bool _restored = false;
   WordSession? _session;
   WordSession? _lastResult;
-  ({String? word})? _pending;
+  ({String? word, int? activeMs})? _pending;
 
   bool get _practice => _run == null && _session == null;
   int get _answered => _session?.rounds.length ?? _run?.answered ?? 0;
@@ -65,10 +71,12 @@ class _WordBuilderScreenState
   @override
   void dispose() {
     _lifecycle.dispose();
+    _trainingTime.stop();
     super.dispose();
   }
 
   Future<void> _load() => storeSession(() async {
+    _trainingTime.restore(null);
     final active = await widget.store.activeWords();
     final latest = await widget.store.latestWordsResult();
     if (!mounted) return;
@@ -94,6 +102,7 @@ class _WordBuilderScreenState
 
   void _openSession(WordSession session, {required bool paused}) {
     _session = session;
+    _trainingTime.restore(session.activeMs);
     _seed = session.seed;
     _tier = session.tier;
     _language = session.language;
@@ -115,6 +124,7 @@ class _WordBuilderScreenState
       _pausedFrom = _stage;
       _stage = _Stage.paused;
     }
+    _startTrayTime();
   }
 
   Future<void> _start({bool practice = false, bool freshSeed = false}) async {
@@ -122,6 +132,7 @@ class _WordBuilderScreenState
         ? (_seed - 1 + 104729) % WordBoard.maxSeed + 1
         : _seed;
     if (practice || _temporary) {
+      _trainingTime.restore(null);
       setState(() {
         _session = null;
         _seed = seed;
@@ -138,6 +149,7 @@ class _WordBuilderScreenState
         seed: seed,
         tier: _tier,
         language: _language!,
+        measureActiveTime: true,
       );
       if (!mounted) return;
       final restored =
@@ -155,6 +167,10 @@ class _WordBuilderScreenState
     _message = null;
     _stage = _Stage.tray;
     _restored = false;
+  }
+
+  void _startTrayTime() {
+    if (_stage == _Stage.tray && _pending == null) _trainingTime.start();
   }
 
   void _pick(int tile) {
@@ -190,7 +206,7 @@ class _WordBuilderScreenState
     final round = _round!;
     final (word, guess) = round.inspect(_selected);
     if (guess == WordGuess.accepted && _session != null) {
-      _pending = (word: word);
+      _pending = (word: word, activeMs: _trainingTime.stop());
       _save();
     } else {
       setState(() {
@@ -215,8 +231,13 @@ class _WordBuilderScreenState
   }
 
   Future<void> _save() => storeSession(() async {
-    final word = _pending!.word;
-    final saved = await widget.store.saveWords(_session!, word: word);
+    final pending = _pending!;
+    final word = pending.word;
+    final saved = await widget.store.saveWords(
+      _session!,
+      word: word,
+      activeMs: pending.activeMs,
+    );
     if (!mounted) return;
     setState(() {
       _pending = null;
@@ -228,6 +249,7 @@ class _WordBuilderScreenState
       } else {
         _session = saved;
         _append(word);
+        _startTrayTime();
       }
     });
     if (_stage == _Stage.result) {
@@ -240,7 +262,7 @@ class _WordBuilderScreenState
   void _next() {
     if (_stage != _Stage.review || storageLocked || _pending != null) return;
     if (_session != null) {
-      _pending = (word: null);
+      _pending = (word: null, activeMs: _trainingTime.stop());
       _save();
       return;
     }
@@ -263,22 +285,48 @@ class _WordBuilderScreenState
     }
   }
 
-  void _pause() {
+  Future<void> _pause() async {
     if (_stage != _Stage.tray && _stage != _Stage.review) return;
+    final activeMs = _trainingTime.stop();
     _pausedFrom = _stage;
     setState(() => _stage = _Stage.paused);
+    final session = _session;
+    if (session == null ||
+        activeMs == null ||
+        activeMs == session.activeMs ||
+        storageLocked ||
+        _pending != null) {
+      return;
+    }
+    await storeSession(() async {
+      final saved = await widget.store.saveWordsActiveTime(session, activeMs);
+      if (mounted) _session = saved;
+    }, retainForRetry: true);
   }
 
-  void _resume() => setState(() {
-    _stage = _pausedFrom;
-    _restored = false;
-  });
+  void _resume() {
+    if (storageLocked ||
+        WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
+      return;
+    }
+    setState(() {
+      _stage = _pausedFrom;
+      _restored = false;
+      _startTrayTime();
+    });
+  }
 
   Future<void> _leave(AppLocalizations copy) async {
-    if (!_inProgress || _confirming || storageBusy || _session != null) return;
+    if (!_inProgress || _confirming || storageBusy) return;
     _confirming = true;
     final alreadyPaused = _stage == _Stage.paused;
-    _pause();
+    await _pause();
+    if (!mounted) return;
+    if (_session != null) {
+      _confirming = false;
+      if (saveStatus == null) Navigator.pop(context);
+      return;
+    }
     final leave = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -332,6 +380,7 @@ class _WordBuilderScreenState
       if (!mounted) return;
       setState(() {
         _session = null;
+        _trainingTime.restore(null);
         _pending = null;
         _stage = _Stage.setup;
       });
@@ -342,7 +391,11 @@ class _WordBuilderScreenState
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return PopScope<void>(
-      canPop: !storageBusy && (!_inProgress || _session != null),
+      canPop:
+          !storageLocked &&
+          (!_inProgress ||
+              (_session != null &&
+                  (_stage == _Stage.paused || _session!.activeMs == null))),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _leave(copy);
       },
@@ -418,6 +471,11 @@ class _WordBuilderScreenState
           TextButton(
             onPressed: storageBusy ? null : _save,
             child: Text(copy.retrySaveAnswer),
+          )
+        else
+          TextButton(
+            onPressed: storageBusy ? null : retryStoredSession,
+            child: Text(copy.retrySavingProgress),
           ),
       ],
     ),
@@ -621,7 +679,10 @@ class _WordBuilderScreenState
             TextButton(
               onPressed: blocked
                   ? null
-                  : () => setState(() => _stage = _Stage.review),
+                  : () => setState(() {
+                      _trainingTime.stop();
+                      _stage = _Stage.review;
+                    }),
               child: Text(copy.wordReview),
             ),
           ],

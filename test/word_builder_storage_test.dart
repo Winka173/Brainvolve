@@ -9,6 +9,52 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test(
+    'v14 merges measured Vietnamese drafts without changing their words',
+    () async {
+      final source = MemorySqlStore(NativeDatabase.memory());
+      final target = MemorySqlStore(NativeDatabase.memory());
+      addTearDown(source.close);
+      addTearDown(target.close);
+      final started = await source.startWords(
+        seed: 7,
+        tier: WordTier.starter,
+        language: WordLanguage.vietnamese,
+        measureActiveTime: true,
+      );
+      await target.restoreProgress(
+        await source.exportProgress(),
+        RestoreMode.merge,
+      );
+      final word = started.board.solutions.firstWhere(
+        (word) => !word.runes.every((rune) => rune < 128),
+      );
+      final answered = await source.saveWords(
+        started,
+        word: word,
+        activeMs: 570,
+      );
+      await source.saveWordsActiveTime(answered, 1400);
+      final backup = ProgressBackup.decode(
+        (await source.exportProgress()).encode(),
+      );
+      expect(backup.version, 14);
+      expect(
+        (await target.restoreProgress(backup, RestoreMode.merge)).updated,
+        1,
+      );
+      expect(
+        (await target.restoreProgress(backup, RestoreMode.merge)).updated,
+        0,
+      );
+      final resumed = (await target.activeWords())!;
+      expect(resumed.language, WordLanguage.vietnamese);
+      expect(resumed.draft, [word]);
+      expect(resumed.board.tiles, started.board.tiles);
+      expect(resumed.activeMs, 1400);
+    },
+  );
+
+  test(
     'accepted words, selected language and final score survive reopening',
     () async {
       final folder = await Directory.systemTemp.createTemp('cognivia-word-');

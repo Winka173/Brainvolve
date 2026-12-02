@@ -222,6 +222,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
         language: vietnameseWords
             ? WordLanguage.vietnamese
             : WordLanguage.english,
+        measureActiveTime: true,
       )).id,
       GameDefinition.water => (await startWater(
         seed: seed,
