@@ -12,6 +12,7 @@ import '../math/quick_addition_rules.dart';
 import '../math/quick_subtraction_rules.dart';
 import '../memory/card_match_rules.dart';
 import '../memory/color_recall_rules.dart';
+import '../memory/face_name_rules.dart';
 import '../memory/number_recall_rules.dart';
 import '../memory/memory_grid_rules.dart';
 import '../memory/memory_session_store.dart';
@@ -322,6 +323,16 @@ enum GameDefinition {
     generatorVersion: ColorRecallDeck.generatorVersion,
     scoreVersion: ColorRecallRun.scoreVersion,
     cues: {GameCue.color, GameCue.shape, GameCue.word},
+    dailyTraining: false,
+  ),
+  faceName(
+    FaceNameDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.memory,
+    secondary: {SkillAxis.language, SkillAxis.attention},
+    generatorVersion: FaceNameDeck.generatorVersion,
+    scoreVersion: FaceNameRun.scoreVersion,
+    cues: {GameCue.icon, GameCue.word},
     dailyTraining: false,
   );
 

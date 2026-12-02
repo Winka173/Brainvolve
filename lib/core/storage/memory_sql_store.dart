@@ -34,6 +34,8 @@ import '../../games/math/quick_subtraction_session.dart';
 import '../../games/memory/card_match_rules.dart';
 import '../../games/memory/color_recall_rules.dart';
 import '../../games/memory/color_recall_session.dart';
+import '../../games/memory/face_name_rules.dart';
+import '../../games/memory/face_name_session.dart';
 import '../../games/memory/number_recall_rules.dart';
 import '../../games/memory/number_recall_session.dart';
 import '../../games/memory/object_recall_rules.dart';
@@ -267,6 +269,7 @@ final class MemorySqlStore
       objectRecallSessions: await _objectRecall.export(db),
       numberRecallSessions: await _numberRecall.export(db),
       colorRecallSessions: await _colorRecall.export(db),
+      faceNameSessions: await _faceNames.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -334,6 +337,12 @@ final class MemorySqlStore
       backup.waterSessions,
       mode,
       _shouldAdvanceOrdered<WaterSession>,
+    );
+    final faceNames = await _faceNames.restore(
+      db,
+      backup.faceNameSessions,
+      mode,
+      _shouldAdvanceOrdered<FaceNameSession>,
     );
     final colorRecall = await _colorRecall.restore(
       db,
@@ -498,6 +507,7 @@ final class MemorySqlStore
       objectRecall,
       numberRecall,
       colorRecall,
+      faceNames,
       dual,
       assessment,
     ];

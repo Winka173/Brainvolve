@@ -690,6 +690,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _anagrams.discard(db, session));
 
   @override
+  Future<FaceNameSession?> activeFaceName() async =>
+      _faceNames.active(await _connect());
+
+  @override
+  Future<FaceNameSession?> latestFaceName() async =>
+      _faceNames.latest(await _connect());
+
+  @override
+  Future<FaceNameSession> startFaceName({
+    required int seed,
+    required FaceNameTier tier,
+    required WordLanguage language,
+  }) => _transaction(
+    (db) => _faceNames.begin(
+      db,
+      (id) => FaceNameSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        language: language,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<FaceNameSession> saveFaceName(
+    FaceNameSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _faceNames.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<FaceNameSession> saveFaceNameTime(
+    FaceNameSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _faceNames.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardFaceName(FaceNameSession session) =>
+      _transaction((db) => _faceNames.discard(db, session));
+
+  @override
   Future<NumberSequenceSession?> activeNumberSequence() async =>
       _numberSequences.active(await _connect());
 

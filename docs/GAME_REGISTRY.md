@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Object Recall, Number Recall and Color Recall have verified gameplay in the debug preview and locked mobile release routes. The remaining 127 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Four premium memory games have verified gameplay in the debug preview and locked mobile release routes. The remaining 126 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -30,6 +30,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MEM04 | Memory | Object Recall | Premium, locked | Study exact illustrated objects, then select them from a mix of familiar and near-match choices. |
 | MEM05 | Memory | Number Recall | Premium, locked | Memorize a briefly exposed grouped number and enter the full digit string, including any leading zero. |
 | MEM06 | Memory | Color Recall | Premium, locked | Reconstruct an automatically paced color-and-symbol stream using a shuffled response pad. |
+| MEM07 | Memory | Face & Name | Premium, locked | Study fictional portraits and names, then assign each name once after the portraits are hidden. |
 | PAT01 | Patterns | Pattern Matrix | Free | Three fixed tiers, independently unique shape, quantity and fill matrices, per-attribute explanations and saved answers. |
 | MUL01 | Multitasking | Dual Task | Free | Concurrent spatial matching and parity, separate accuracy, misses and timing metrics, untimed practice and saved pairs. |
 
@@ -208,6 +209,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Watch a stream of named colored symbols with a short blank between cues. The three tiers use 4, 5 and 6 symbols, 3–7 positions, and 1.15, 0.95 and 0.75 second per-cue exposure. The pad order changes between generated boards. Each color has a distinct shape and text label. [Rules](../lib/games/memory/color_recall_rules.dart)
 - Position-accurate symbols earn one hit. Exact rounds are reported separately. Undo removes the last picked symbol. Resume starts the same persisted cue from its beginning or restores the ordered choices. [Oracle](../test/color_recall_rules_test.dart) · [Pause and enlarged text](../test/color_recall_screen_test.dart) · [Archive proof](../test/color_recall_storage_test.dart)
 - Chrome debug preview recovered an interrupted cue and a selected symbol and scored 93/100 from one wrong position. Android verified the locked release entry. [Cue](audit-evidence/preview-color-recall-cue-en.png) · [Result](audit-evidence/preview-color-recall-result-en.png) · [Mobile lock](audit-evidence/android-color-recall-locked.png)
+
+## MEM07 Face & Name
+
+- Pair three, four or five fictional portraits with names across four, five or six rounds. The recall order is shuffled, with one to three seconds of concealment. Higher tiers add one or two look-alike pairs with the same hairstyle. The original portrait components combine five silhouettes and four accessories. [Rules](../lib/games/memory/face_name_rules.dart) · [Artwork](../lib/games/memory/face_name_art.dart)
+- Score v1 is the rounded fraction of correct pair assignments. A name can be assigned once per round. The game preserves locale, generated names and assignments in an ordered checkpoint. [Bilingual oracle](../test/face_name_rules_test.dart) · [Portable checkpoint](../test/face_name_storage_test.dart)
+- Chrome debug preview recovered the exact next portrait and locked-out prior name and verified 92/100 from one wrong assignment. Android verified the release lock. [Study](audit-evidence/preview-face-name-study-en.png) · [Recovered round](audit-evidence/preview-face-name-recovered-en.png) · [Mobile lock](audit-evidence/android-face-name-locked.png)
 
 ## MUL01 Dual Task
 

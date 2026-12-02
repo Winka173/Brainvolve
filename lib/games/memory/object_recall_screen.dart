@@ -1,9 +1,8 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/hidden_study_interval.dart';
 import 'object_recall_art.dart';
 import 'object_recall_rules.dart';
 import 'object_recall_session.dart';
@@ -79,9 +78,13 @@ List<Widget> _board(
       ),
     ],
     ObjectRecallPhase.delay => [
-      _Delay(
+      HiddenStudyInterval(
         duration: run.deck.delay,
-        show: act == null ? null : () => act(ObjectRecallRun.revealAction),
+        heading: copy.objectRecallHidden,
+        waiting: copy.objectRecallWait,
+        ready: copy.objectRecallReady,
+        revealLabel: copy.objectRecallReveal,
+        reveal: act == null ? null : () => act(ObjectRecallRun.revealAction),
       ),
     ],
     ObjectRecallPhase.recognition || ObjectRecallPhase.review => [
@@ -250,60 +253,6 @@ class _ObjectCard extends StatelessWidget {
               ),
               child: artwork,
             ),
-    );
-  }
-}
-
-class _Delay extends StatefulWidget {
-  const _Delay({required this.duration, required this.show});
-
-  final Duration duration;
-  final VoidCallback? show;
-
-  @override
-  State<_Delay> createState() => _DelayState();
-}
-
-class _DelayState extends State<_Delay> {
-  late final Timer _timer;
-  bool _ready = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _timer = Timer(widget.duration, () => setState(() => _ready = true));
-  }
-
-  @override
-  void dispose() {
-    _timer.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const SizedBox(height: 16),
-        const Icon(Icons.visibility_off_outlined, size: 46),
-        const SizedBox(height: 12),
-        Center(child: ChoiceHeading(copy.objectRecallHidden)),
-        const SizedBox(height: 8),
-        Semantics(
-          liveRegion: true,
-          child: Text(
-            _ready ? copy.objectRecallReady : copy.objectRecallWait,
-            textAlign: TextAlign.center,
-          ),
-        ),
-        const SizedBox(height: 20),
-        FilledButton(
-          onPressed: _ready ? widget.show : null,
-          child: Text(copy.objectRecallReveal),
-        ),
-      ],
     );
   }
 }

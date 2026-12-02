@@ -18,11 +18,22 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 3,
+    "implementedPremiumGamesAwaitingAccess": 4,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "MEM07",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "source": "lib/games/memory/face_name_screen.dart",
+      "evidence": "GAME_REGISTRY.md#mem07-face--name",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 6000
+    },
     {
       "id": "MEM06",
       "access": "premium",
@@ -335,10 +346,10 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 272,
+    "automatedTestsPassed": 277,
     "latestVerificationDate": "2026-12-02",
     "generatedBoardsChecked": 15225,
-    "generatedDecksChecked": 57000,
+    "generatedDecksChecked": 63000,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
@@ -369,7 +380,8 @@
       "LAN02": {"hit": 104, "found": 105},
       "MEM04": {"hit": 88, "found": 88},
       "MEM05": {"hit": 67, "found": 68},
-      "MEM06": {"hit": 74, "found": 75}
+      "MEM06": {"hit": 74, "found": 75},
+      "MEM07": {"hit": 111, "found": 111}
     },
     "pureDomainCoverage": {
       "file": "lib/games/memory/memory_grid_rules.dart",
@@ -423,6 +435,7 @@
     "objectRecall": "chrome_debug_preview_five_boards_100_hidden_and_selection_reload_vi_practice_and_native_release_android_locked_state",
     "numberRecall": "chrome_debug_preview_24_of_25_digits_leading_zero_hidden_and_graded_recovery_vi_0472_practice_and_native_release_android_locked_state",
     "colorRecall": "chrome_debug_preview_13_of_14_positions_93_paced_cue_and_partial_input_recovery_vi_repeat_practice_and_native_release_android_locked_state",
+    "faceName": "chrome_debug_preview_11_of_12_at_92_durable_assignment_two_vietnamese_matches_and_native_release_android_locked_state",
     "playBilling": "isolated_android_emulator_connectivity_verified",
     "settingsRecovery": "verified_chrome_reload_android_force_stop_and_sqlite_v4_upgrade",
     "memoryDifficultySuggestion": "live_chrome_opt_in_after_three_real_completed_self_paced_results",
@@ -464,7 +477,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All 25 required free games are playable with Free Play and Practice. Object Recall, Number Recall and Color Recall pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. Gameplay implementation remains for 127 premium games. Local Daily Training supports nine. No game has production acceptance.",
+      "evidence": "All 25 required free games are playable with Free Play and Practice. Four premium memory games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. Gameplay implementation remains for 126 premium games. Local Daily Training supports nine. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -536,7 +549,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "272 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Three premium games passed debug runtime and mobile release lock checks. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "277 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Four premium games passed debug runtime and mobile release lock checks. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
