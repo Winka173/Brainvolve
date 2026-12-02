@@ -26,6 +26,7 @@ mixin _ReferenceGameStore
   Future<LogicSession> startLogic({
     required int seed,
     required LogicTier tier,
+    bool measureActiveTime = false,
   }) => _transaction(
     (db) => _logicSessions.begin(
       db,
@@ -37,6 +38,7 @@ mixin _ReferenceGameStore
         houses: List.filled(tier.count, null),
         pets: List.filled(tier.count, null),
         checked: false,
+        activeMs: measureActiveTime ? 0 : null,
       ),
     ),
   );
@@ -47,6 +49,7 @@ mixin _ReferenceGameStore
     required List<int?> houses,
     required List<int?> pets,
     required bool checked,
+    int? activeMs,
   }) {
     if (previous.completedMs != null) throw const LogicSessionConflict();
     final next = previous.advance(
@@ -54,6 +57,7 @@ mixin _ReferenceGameStore
       pets: pets,
       checked: checked,
       nowMs: DateTime.now().millisecondsSinceEpoch,
+      measuredMs: activeMs,
     );
     return _transaction(
       (db) => _logicSessions.save(
@@ -64,6 +68,24 @@ mixin _ReferenceGameStore
             saved.seed == next.seed &&
             saved.tier == next.tier &&
             saved.checked == next.checked &&
+            saved.sameAssignments(next),
+      ),
+    );
+  }
+
+  @override
+  Future<LogicSession> saveLogicActiveTime(LogicSession session, int activeMs) {
+    final next = session.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _logicSessions.save(
+        db,
+        session,
+        next,
+        (saved) =>
+            saved.seed == next.seed &&
+            saved.tier == next.tier &&
+            saved.checked == next.checked &&
+            saved.activeMs == activeMs &&
             saved.sameAssignments(next),
       ),
     );

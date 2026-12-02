@@ -197,6 +197,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.logic => (await startLogic(
         seed: seed,
         tier: LogicTier.starter,
+        measureActiveTime: true,
       )).id,
       GameDefinition.color => (await startColor(
         seed: seed,

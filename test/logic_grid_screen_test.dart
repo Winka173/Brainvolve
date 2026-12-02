@@ -10,14 +10,22 @@ void main() {
   late MemorySqlStore store;
   setUp(() => store = MemorySqlStore(NativeDatabase.memory()));
   tearDown(() => store.close());
-  Future<void> load(WidgetTester tester, Locale locale) async {
+  Future<void> load(
+    WidgetTester tester,
+    Locale locale, {
+    int Function()? elapsedMilliseconds,
+  }) async {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpWidget(
       MaterialApp(
         locale: locale,
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
-        home: LogicGridScreen(initialSeed: 23, store: store),
+        home: LogicGridScreen(
+          initialSeed: 23,
+          store: store,
+          elapsedMilliseconds: elapsedMilliseconds,
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -88,11 +96,13 @@ void main() {
     (tester) async {
       await tester.binding.setSurfaceSize(const Size(1100, 850));
       addTearDown(() => tester.binding.setSurfaceSize(null));
-      await load(tester, const Locale('en'));
+      var tick = 0;
+      await load(tester, const Locale('en'), elapsedMilliseconds: () => tick);
       await press(tester, 'Standard');
       await press(tester, 'Start puzzle');
       final puzzle = LogicPuzzle.generate(seed: 23, tier: LogicTier.standard);
       for (var row = 0; row < 4; row++) {
+        tick += 600;
         await choose(tester, 'house', row, puzzle.solution.houses[row]);
         final pet = puzzle.solution.pets[row == 0 ? 1 : (row == 1 ? 0 : row)];
         await choose(tester, 'pet', row, pet);
@@ -100,13 +110,21 @@ void main() {
 
       await tester.tap(find.byTooltip('Pause'));
       await tester.pumpAndSettle();
+      expect((await store.activeLogic())!.activeMs, 2400);
+      tick += 30000;
       await press(tester, 'Resume');
+      tick += 300;
       await press(tester, 'Check answer');
       expect(find.text('6 of 8 correct · 75/100'), findsOneWidget);
       expect(find.byIcon(Icons.error_outline_rounded), findsWidgets);
+      tick += 15000;
+      final correction = find.byKey(const ValueKey('logic-pet-0'));
+      tester.widget<DropdownButton<int>>(correction).onTap!();
+      tick += 400;
       await choose(tester, 'pet', 0, puzzle.solution.pets[0]);
       await press(tester, 'Check answer');
       expect(find.text('Puzzle solved · 100/100'), findsOneWidget);
+      expect((await store.latestLogicResult())!.activeMs, 3100);
       await press(tester, 'Next puzzle');
       expect(
         tester

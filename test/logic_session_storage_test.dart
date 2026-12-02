@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:cognivia/core/storage/game_history.dart';
 import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/core/storage/progress_backup.dart';
 import 'package:cognivia/games/logic/logic_grid_rules.dart';
@@ -8,6 +9,64 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test(
+    'measured Logic Grid assignments and pause transfer without changing score',
+    () async {
+      final source = MemorySqlStore(NativeDatabase.memory());
+      final restored = MemorySqlStore(NativeDatabase.memory());
+      addTearDown(source.close);
+      addTearDown(restored.close);
+      final initial = await source.startLogic(
+        seed: 72,
+        tier: LogicTier.starter,
+        measureActiveTime: true,
+      );
+      final board = LogicPuzzle.generate(
+        seed: initial.seed,
+        tier: initial.tier,
+      );
+      final draft = await source.saveLogic(
+        initial,
+        houses: [board.solution.houses.first, null, null],
+        pets: [null, null, null],
+        checked: false,
+        activeMs: 1500,
+      );
+      await source.saveLogicActiveTime(draft, 4100);
+      expect((await source.saveLogicActiveTime(draft, 4100)).activeMs, 4100);
+      final file = ProgressBackup.decode(
+        (await source.exportProgress()).encode(),
+      );
+      expect(file.version, 10);
+      await restored.restoreProgress(file, RestoreMode.merge);
+      final resumed = (await restored.activeLogic())!;
+      expect(resumed.revision, 1);
+      expect(resumed.houses, draft.houses);
+      expect(resumed.activeMs, 4100);
+      final complete = await restored.saveLogic(
+        resumed,
+        houses: board.solution.houses,
+        pets: board.solution.pets,
+        checked: true,
+        activeMs: 7250,
+      );
+      expect(complete.score!.points, 100);
+      await expectLater(
+        restored.saveLogicActiveTime(resumed, 5000),
+        throwsA(isA<LogicSessionConflict>()),
+      );
+      final day = (await restored.historyActivity(
+        HistoryWindow.week,
+        asOf: DateTime.now(),
+      )).first;
+      expect(
+        (day.completions, day.measuredSessions, day.activeMs),
+        (1, 1, 7250),
+      );
+      expect((await restored.historyForExport()).single.activeMs, 7250);
+    },
+  );
+
   test(
     'draft, partial grade and final grade survive reopening while stale writes fail',
     () async {

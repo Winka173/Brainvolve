@@ -1,16 +1,23 @@
+import '../framework/active_training_clock.dart';
 import '../framework/reference_session.dart';
 import 'logic_grid_rules.dart';
 
 abstract interface class LogicSessionStore {
   Future<LogicSession?> activeLogic();
   Future<LogicSession?> latestLogicResult();
-  Future<LogicSession> startLogic({required int seed, required LogicTier tier});
+  Future<LogicSession> startLogic({
+    required int seed,
+    required LogicTier tier,
+    bool measureActiveTime = false,
+  });
   Future<LogicSession> saveLogic(
     LogicSession previous, {
     required List<int?> houses,
     required List<int?> pets,
     required bool checked,
+    int? activeMs,
   });
+  Future<LogicSession> saveLogicActiveTime(LogicSession session, int activeMs);
   Future<void> discardLogic(LogicSession session);
 }
 
@@ -28,6 +35,7 @@ final class LogicSession implements ReferenceSession {
     required List<int?> pets,
     required this.checked,
     this.completedMs,
+    this.activeMs,
   }) : houses = List.unmodifiable(houses),
        pets = List.unmodifiable(pets) {
     if (!_id.hasMatch(id) ||
@@ -35,6 +43,9 @@ final class LogicSession implements ReferenceSession {
         revision > 2147483647 ||
         seed < 1 ||
         seed > LogicPuzzle.maxSeed ||
+        (activeMs != null &&
+            (activeMs! < 0 ||
+                activeMs! > ActiveTrainingClock.maxMilliseconds)) ||
         !_validChoices(this.houses, tier.count) ||
         !_validChoices(this.pets, tier.count) ||
         (revision == 0 &&
@@ -77,8 +88,11 @@ final class LogicSession implements ReferenceSession {
     final pets = _choices(row['pets']);
     final checked = row['checked'];
     final completedMs = row['completedMs'];
-    if (row.length != _fields.length ||
-        !row.keys.every(_fields.contains) ||
+    final hasActiveTime = row.containsKey('activeMs');
+    final activeMs = row['activeMs'];
+    if (row.length != _fields.length + (hasActiveTime ? 1 : 0) ||
+        !_fields.every(row.containsKey) ||
+        (hasActiveTime && activeMs is! int) ||
         row['game'] != LogicPuzzle.gameId ||
         row['generatorVersion'] != LogicPuzzle.generatorVersion ||
         row['scoreVersion'] != LogicPuzzle.scoreVersion ||
@@ -99,6 +113,7 @@ final class LogicSession implements ReferenceSession {
       pets: pets,
       checked: checked,
       completedMs: completedMs as int?,
+      activeMs: activeMs as int?,
     );
   }
 
@@ -113,6 +128,7 @@ final class LogicSession implements ReferenceSession {
   final bool checked;
   @override
   final int? completedMs;
+  final int? activeMs;
 
   late final LogicScore? score = checked
       ? LogicPuzzle.gradeSeeded(
@@ -130,6 +146,7 @@ final class LogicSession implements ReferenceSession {
     required List<int?> pets,
     required bool checked,
     required int nowMs,
+    int? measuredMs,
   }) {
     int? finished;
     if (checked &&
@@ -156,7 +173,30 @@ final class LogicSession implements ReferenceSession {
       pets: pets,
       checked: checked,
       completedMs: finished,
+      activeMs: measuredMs == null ? activeMs : _checkedTime(measuredMs),
     );
+  }
+
+  LogicSession withActiveTime(int measuredMs) {
+    if (completedMs != null) throw const LogicSessionConflict();
+    return LogicSession(
+      id: id,
+      revision: revision,
+      seed: seed,
+      tier: tier,
+      houses: houses,
+      pets: pets,
+      checked: checked,
+      activeMs: _checkedTime(measuredMs),
+    );
+  }
+
+  int _checkedTime(int measuredMs) {
+    final baseline = activeMs;
+    if (baseline == null || measuredMs < baseline) {
+      throw const LogicSessionConflict();
+    }
+    return measuredMs;
   }
 
   @override
@@ -172,6 +212,7 @@ final class LogicSession implements ReferenceSession {
     'pets': pets,
     'checked': checked,
     'completedMs': completedMs,
+    'activeMs': ?activeMs,
   };
 
   bool sameAssignments(LogicSession other) =>

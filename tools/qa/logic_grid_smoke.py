@@ -2,16 +2,23 @@
 
 import argparse
 import functools
+import hashlib
 import itertools
+import json
 import re
 import subprocess
 import threading
+import time
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from xml.etree import ElementTree
 
 from playwright.sync_api import expect, sync_playwright
 
+from history_smoke import verify_files
+from primary_navigation_smoke import tab
+from settings_smoke import click
+from training_setup_smoke import reveal, snapshot
 from web_smoke import QuietHandler, button, capture, enable_semantics, press, start_page
 
 PEOPLE = ("Avery", "Kai", "Linh")
@@ -87,7 +94,44 @@ def guide(page, evidence):
     print("Chrome: practiced two staged direct clues, checked an incorrect choice, solved the remaining puzzle and returned without saved practice results.")
 
 
-def chrome(build, evidence):
+def verify_measured_result(page, evidence, wall_ms):
+    press(page, "Back")
+    reveal(page, button(page, "Progress backup"))
+    press(page, "Progress backup")
+    press(page, "Prepare backup file")
+    with page.expect_download() as saved:
+        press(page, "Save backup file")
+    archive = json.loads(saved.value.path().read_bytes())
+    assert archive["version"] == 10
+    assert archive["sha256"] == hashlib.sha256(archive["payload"].encode()).hexdigest()
+    row, = json.loads(archive["payload"])["sessions"]
+    assert row["game"] == "LOG01" and row["completedMs"] is not None
+    assert 800 <= row["activeMs"] <= wall_ms - 3800, (row, wall_ms)
+    minutes, seconds = divmod(row["activeMs"] // 1000, 60)
+    press(page, "Back")
+    click(page, tab(page, "Insights"))
+    press(page, "Export history")
+    downloads = {}
+    for extension in ("csv", "json"):
+        with page.expect_download() as saved:
+            press(page, f"Save {extension.upper()}")
+        downloads[extension] = saved.value.path().read_bytes()
+    exported, = verify_files(downloads["csv"], downloads["json"], None)
+    assert (exported["session_id"], exported["score"], exported["active_ms"]) == (row["id"], 100, row["activeMs"])
+    press(page, "Back")
+    press(page, "Training activity")
+    page.context.set_offline(True)
+    window = page.get_by_role("checkbox", name="Last 365 days")
+    click(page, window)
+    expect(window).to_be_checked()
+    expected = f"- text: /Active time · {minutes} min {seconds} sec Measured in 1 of 1 completed session\\./"
+    expect(page.locator("body")).to_match_aria_snapshot(expected)
+    snapshot(page, window, "web-logic-grid-training-time", evidence)
+    page.context.set_offline(False)
+    print(f"Chrome: Logic Grid measured {row['activeMs']} ms across {wall_ms} ms wall time. v10, CSV and JSON matched the offline activity summary.")
+
+
+def chrome(build, evidence, observe_active_time=False):
     handler = functools.partial(QuietHandler, directory=str(build))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -100,6 +144,7 @@ def chrome(build, evidence):
                 )
                 press(page, "Play Logic Grid")
                 guide(page, evidence)
+                started = time.monotonic()
                 press(page, "Start puzzle")
                 expect(page.get_by_role("heading", name=re.compile("^Clues"))).to_be_visible()
                 solution = solve_visible_clues(page.locator("body").aria_snapshot())
@@ -110,6 +155,11 @@ def chrome(build, evidence):
                 press(page, f"Pet for {person}, Choose")
                 option(page, pet)
                 expect(button(page, f"Pet for {person}, {pet}")).to_be_enabled()
+                if observe_active_time:
+                    page.wait_for_timeout(900)
+                    press(page, "Pause")
+                    expect(button(page, "Resume")).to_be_enabled()
+                    page.wait_for_timeout(4500)
                 page.reload(wait_until="domcontentloaded")
                 enable_semantics(page)
                 press(page, "Play Logic Grid")
@@ -125,6 +175,7 @@ def chrome(build, evidence):
                 press(page, "Check answer")
                 result = page.locator("flt-semantics span").filter(has_text="Puzzle solved · 100/100")
                 expect(result).to_be_visible()
+                wall_ms = round((time.monotonic() - started) * 1000)
                 capture(page, button(page, "Next puzzle"), "web-logic-grid-solved-en", evidence)
                 page.reload(wait_until="domcontentloaded")
                 enable_semantics(page)
@@ -134,6 +185,8 @@ def chrome(build, evidence):
                 assert not external, external
                 assert not errors, errors
                 print("Chrome: both assigned values survived reload. Solved the visible clues at 100/100 and reopened the persisted result after another reload.")
+                if observe_active_time:
+                    verify_measured_result(page, evidence, wall_ms)
 
                 narrow, external, errors = start_page(
                     browser, url, viewport={"width": 393, "height": 824}, locale="vi-VN",
@@ -160,7 +213,7 @@ def option(page, label):
     page.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
 
 
-def android(serial, evidence, guided):
+def android(serial, evidence, guided, observe_active_time=False):
     package = "com.example.cognivia"
     dump = "/data/local/tmp/cognivia-logic-qa.xml"
 
@@ -204,6 +257,8 @@ def android(serial, evidence, guided):
 
     open_logic()
     if label_exists("Resume"):
+        if observe_active_time:
+            raise AssertionError("Use a QA emulator with no unfinished Logic Grid session.")
         tap("Discard saved session")
         tap("Discard saved session")
     if guided:
@@ -241,6 +296,9 @@ def android(serial, evidence, guided):
     tap(f"Pet for {person}, Choose", scroll=True)
     tap(pet)
     reach(f"Pet for {person}, {pet}")
+    if observe_active_time:
+        adb("shell", "input", "keyevent", "KEYCODE_HOME")
+        time.sleep(7)
     open_logic()
     tap("Resume")
     reach(f"House for {person}, {house}", scroll=True)
@@ -267,6 +325,7 @@ def main():
     parser.add_argument("--build", default="build/web")
     parser.add_argument("--emulator")
     parser.add_argument("--guided", action="store_true", help="Run the native practice before scored play.")
+    parser.add_argument("--observe-active-time", action="store_true")
     parser.add_argument("--evidence", default="build/audit-evidence")
     args = parser.parse_args()
     output = Path(args.evidence).resolve()
@@ -274,9 +333,9 @@ def main():
     if args.emulator:
         if not re.fullmatch(r"emulator-\d+", args.emulator):
             raise SystemExit("Use a dedicated Android emulator serial.")
-        android(args.emulator, output, args.guided)
+        android(args.emulator, output, args.guided, args.observe_active_time)
     else:
-        chrome(Path(args.build).resolve(), output)
+        chrome(Path(args.build).resolve(), output, args.observe_active_time)
 
 
 if __name__ == "__main__":

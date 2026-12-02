@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/active_training_clock.dart';
 import '../framework/session_storage_state.dart';
 import 'logic_grid_rules.dart';
 import 'logic_session.dart';
@@ -13,10 +16,12 @@ class LogicGridScreen extends StatefulWidget {
     super.key,
     required this.initialSeed,
     required this.store,
+    this.elapsedMilliseconds,
   });
 
   final int initialSeed;
   final LogicSessionStore store;
+  final int Function()? elapsedMilliseconds;
 
   @override
   State<LogicGridScreen> createState() => _LogicGridScreenState();
@@ -28,6 +33,9 @@ class _LogicGridScreenState
 
   late int _seed = widget.initialSeed;
   late final AppLifecycleListener _lifecycle;
+  late final _trainingTime = ActiveTrainingClock(
+    elapsedMilliseconds: widget.elapsedMilliseconds,
+  );
   LogicTier _tier = LogicTier.starter;
   LogicPuzzle? _puzzle;
   LogicPlacement? _checked;
@@ -42,20 +50,19 @@ class _LogicGridScreenState
   bool _practiceMismatch = false;
   LogicSession? _session;
   LogicSession? _lastResult;
+  bool _leaving = false;
 
   bool get _complete => !_houses.contains(null) && !_pets.contains(null);
   bool get _teaching => _practice && _practiceStep < 2;
+  bool get _inForeground =>
+      WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
 
   @override
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(
       onStateChange: (state) {
-        if (state != AppLifecycleState.resumed &&
-            _puzzle != null &&
-            !(_score?.solved ?? false)) {
-          setState(() => _paused = true);
-        }
+        if (state != AppLifecycleState.resumed) unawaited(_pause());
       },
     );
     _load();
@@ -63,6 +70,7 @@ class _LogicGridScreenState
 
   @override
   void dispose() {
+    _trainingTime.stop();
     _lifecycle.dispose();
     super.dispose();
   }
@@ -80,6 +88,7 @@ class _LogicGridScreenState
       if (active == null) {
         _session = null;
         _puzzle = null;
+        _trainingTime.restore(null);
       } else {
         _apply(active);
       }
@@ -93,6 +102,7 @@ class _LogicGridScreenState
     _paused = false;
     _restored = false;
     _practice = false;
+    _trainingTime.restore(null);
   }
 
   void _apply(LogicSession session) {
@@ -100,6 +110,7 @@ class _LogicGridScreenState
       _puzzle = LogicPuzzle.generate(seed: session.seed, tier: session.tier);
     }
     _session = session;
+    _trainingTime.restore(session.activeMs);
     _seed = session.seed;
     _tier = session.tier;
     _houses = session.houses;
@@ -115,21 +126,25 @@ class _LogicGridScreenState
     final seed = next ? (_seed + 104729 - 1) % LogicPuzzle.maxSeed + 1 : _seed;
     if (!_temporary) {
       await storeSession(() async {
-        final session = await widget.store.startLogic(seed: seed, tier: _tier);
+        final session = await widget.store.startLogic(
+          seed: seed,
+          tier: _tier,
+          measureActiveTime: true,
+        );
         if (!mounted) return;
         setState(() {
           _apply(session);
-          _paused =
-              WidgetsBinding.instance.lifecycleState !=
-              AppLifecycleState.resumed;
+          _paused = !_inForeground;
           _restored = false;
         });
+        _startClockAfterFrame();
       });
       return;
     }
     final puzzle = LogicPuzzle.generate(seed: seed, tier: _tier);
     setState(() {
       _session = null;
+      _trainingTime.restore(null);
       _seed = seed;
       _puzzle = puzzle;
       _houses = List.filled(_tier.count, null);
@@ -150,6 +165,7 @@ class _LogicGridScreenState
       _practiceStep = 0;
       _practiceMismatch = false;
       _session = null;
+      _trainingTime.restore(null);
       _puzzle = puzzle;
       _houses = List.filled(puzzle.tier.count, null);
       _pets = List.filled(puzzle.tier.count, null);
@@ -174,7 +190,12 @@ class _LogicGridScreenState
 
   void _pick(List<int?> previousChoices, int row, int? value) {
     final house = identical(previousChoices, _houses);
-    if (value == null || storageLocked || _practiceLocked(row, house)) return;
+    if (value == null ||
+        _paused ||
+        storageLocked ||
+        _practiceLocked(row, house)) {
+      return;
+    }
     if (_teaching) {
       final clue = _puzzle!.clues[_practiceStep];
       if (value != clue.right.index) {
@@ -208,19 +229,23 @@ class _LogicGridScreenState
     required List<int?> pets,
     required bool checked,
   }) async {
+    if (_paused || storageLocked) return;
     final session = _session;
     if (session != null) {
+      final activeMs = _trainingTime.stop();
       await storeSession(() async {
         final saved = await widget.store.saveLogic(
           session,
           houses: houses,
           pets: pets,
           checked: checked,
+          activeMs: activeMs,
         );
         if (!mounted) return;
         setState(() => _apply(saved));
         if (checked && !_paused) _playCheckFeedback();
-      });
+        if (!checked) _startClockAfterFrame();
+      }, retainForRetry: true);
       return;
     }
     setState(() {
@@ -239,6 +264,53 @@ class _LogicGridScreenState
     context,
     _score!.solved ? FeedbackCue.complete : FeedbackCue.review,
   );
+
+  void _startClockAfterFrame() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted &&
+          _inForeground &&
+          !_paused &&
+          _score == null &&
+          !storageLocked) {
+        _trainingTime.start();
+      }
+    });
+  }
+
+  Future<void> _pause() async {
+    if (_puzzle == null || _paused || (_score?.solved ?? false)) return;
+    final activeMs = _trainingTime.stop();
+    setState(() => _paused = true);
+    final session = _session;
+    if (session == null ||
+        activeMs == null ||
+        activeMs == session.activeMs ||
+        storageLocked) {
+      return;
+    }
+    await storeSession(() async {
+      final saved = await widget.store.saveLogicActiveTime(session, activeMs);
+      if (mounted) _session = saved;
+    }, retainForRetry: true);
+  }
+
+  void _resume() {
+    if (!_inForeground || storageLocked) return;
+    setState(() {
+      _paused = false;
+      _restored = false;
+    });
+    _startClockAfterFrame();
+  }
+
+  Future<void> _leave() async {
+    if (_leaving || storageBusy) return;
+    _leaving = true;
+    await _pause();
+    if (!mounted) return;
+    _leaving = false;
+    if (!storageBusy && saveStatus == null) Navigator.of(context).pop();
+  }
 
   Future<void> _discard(AppLocalizations copy) async {
     final session = _session;
@@ -266,6 +338,7 @@ class _LogicGridScreenState
       if (!mounted) return;
       setState(() {
         _session = null;
+        _trainingTime.restore(null);
         _puzzle = null;
         _paused = false;
       });
@@ -276,8 +349,15 @@ class _LogicGridScreenState
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     final puzzle = _puzzle;
-    return PopScope(
-      canPop: !storageBusy,
+    return PopScope<void>(
+      canPop:
+          !storageBusy &&
+          (_session?.activeMs == null ||
+              _paused ||
+              _session?.completedMs != null),
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) unawaited(_leave());
+      },
       child: Scaffold(
         appBar: AppBar(
           title: Text(copy.logicTitle),
@@ -285,9 +365,7 @@ class _LogicGridScreenState
             if (puzzle != null && !_paused && !(_score?.solved ?? false))
               IconButton(
                 tooltip: copy.pause,
-                onPressed: storageLocked
-                    ? null
-                    : () => setState(() => _paused = true),
+                onPressed: storageLocked ? null : _pause,
                 icon: const Icon(Icons.pause_rounded),
               ),
           ],
@@ -315,7 +393,12 @@ class _LogicGridScreenState
                             SessionSaveStatus.failed => copy.logicSaveFailed,
                           }),
                         ),
-                        if (status != SessionSaveStatus.failed)
+                        if (status == SessionSaveStatus.failed)
+                          TextButton(
+                            onPressed: storageBusy ? null : retryStoredSession,
+                            child: Text(copy.retrySavingProgress),
+                          )
+                        else
                           TextButton(
                             onPressed: storageBusy ? null : _load,
                             child: Text(copy.reloadSession),
@@ -452,12 +535,7 @@ class _LogicGridScreenState
         ),
         const SizedBox(height: 22),
         FilledButton(
-          onPressed: storageLocked
-              ? null
-              : () => setState(() {
-                  _paused = false;
-                  _restored = false;
-                }),
+          onPressed: storageLocked ? null : _resume,
           child: Text(copy.resume),
         ),
         if (_session != null)
@@ -717,6 +795,9 @@ class _LogicGridScreenState
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<int>(
+          onTap: () {
+            if (_inForeground && !_paused) _trainingTime.start();
+          },
           key: key,
           value: values[row],
           isExpanded: true,

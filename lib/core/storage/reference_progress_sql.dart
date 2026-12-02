@@ -306,9 +306,15 @@ bool _shouldAdvanceLogic(LogicSession current, LogicSession incoming) {
   if (current.seed != incoming.seed || current.tier != incoming.tier) {
     throw const BackupConflict();
   }
-  if ((current.sameAssignments(incoming) &&
-          current.checked == incoming.checked) ||
-      incoming.revision == 0) {
+  if (current.sameAssignments(incoming) &&
+      current.checked == incoming.checked) {
+    final incomingTime = incoming.activeMs;
+    return current.revision == incoming.revision &&
+        current.completedMs == incoming.completedMs &&
+        incomingTime != null &&
+        incomingTime > (current.activeMs ?? -1);
+  }
+  if (incoming.revision == 0) {
     return false;
   }
   if (current.revision != 0) throw const BackupConflict();
