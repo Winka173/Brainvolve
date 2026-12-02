@@ -1,5 +1,6 @@
 import 'package:cognivia/games/attention/moving_target_screen.dart';
 import 'package:cognivia/games/attention/difference_hunt_screen.dart';
+import 'package:cognivia/games/attention/symbol_scanner_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -11,6 +12,7 @@ void main() => runPremiumGamePreview(
   buildGame: (store, game) => switch (game) {
     'ATT04' => MovingTargetScreen(initialSeed: 61, store: store),
     'ATT05' => DifferenceHuntScreen(initialSeed: 61, store: store),
+    'ATT06' => SymbolScannerScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(
       game,
       'game',

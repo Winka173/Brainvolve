@@ -2435,6 +2435,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _differenceHuntSessions.discard(db, session));
 
   @override
+  Future<SymbolScannerSession?> activeSymbolScanner() async =>
+      _symbolScannerSessions.active(await _connect());
+
+  @override
+  Future<SymbolScannerSession?> latestSymbolScanner() async =>
+      _symbolScannerSessions.latest(await _connect());
+
+  @override
+  Future<SymbolScannerSession> startSymbolScanner({
+    required int seed,
+    required SymbolScannerTier tier,
+    required SymbolScannerMode mode,
+  }) => _transaction(
+    (db) => _symbolScannerSessions.begin(
+      db,
+      (id) => SymbolScannerSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        mode: mode,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<SymbolScannerSession> saveSymbolScanner(
+    SymbolScannerSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _symbolScannerSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<SymbolScannerSession> saveSymbolScannerTime(
+    SymbolScannerSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _symbolScannerSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardSymbolScanner(SymbolScannerSession session) =>
+      _transaction((db) => _symbolScannerSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

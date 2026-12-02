@@ -465,6 +465,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
     GameDefinition.detectiveLogic ||
     GameDefinition.movingTarget ||
     GameDefinition.differenceHunt ||
+    GameDefinition.symbolScanner ||
     GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
     GameDefinition.taskSwitching => TaskSwitchingScreen(
       initialSeed: _seed(SwitchingDeck.maxSeed),

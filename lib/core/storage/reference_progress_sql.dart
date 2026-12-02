@@ -446,6 +446,12 @@ final _differenceHuntSessions = _ReferenceSessions(
   const DifferenceHuntConflict(),
 );
 
+final _symbolScannerSessions = _ReferenceSessions(
+  SymbolScannerDeck.gameId,
+  SymbolScannerSession.decode,
+  const SymbolScannerConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

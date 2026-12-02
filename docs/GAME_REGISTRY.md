@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Thirty-five premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory and all 20 Logic mechanics are implemented. The remaining 95 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Thirty-six premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory and all 20 Logic mechanics are implemented. The remaining 94 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -16,6 +16,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LOG07 | Logic | Constraint Puzzle | Premium, locked | Arrange tiles in the unique order that satisfies precedence, adjacency and separation clues. |
 | LOG08 | Logic | Code Breaker | Premium, locked | Deduce a hidden code from exact and misplaced counts that respect repeated symbols. |
 | LOG09 | Logic | Balance Logic | Premium, locked | Solve one positive system of weight equations presented on balanced scales. |
+| ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
 | LOG20 | Logic | Detective Logic | Premium, locked | Resolve short fictional cases and cite the smallest proof that identifies the person. |
@@ -434,6 +435,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Compare adjacent garden scenes on wide displays or switch between them on narrow displays. Original canvas artwork distinguishes object type, presence and details such as spots and slits. Every board has an independently checked change mask. [Generator](../lib/games/attention/difference_hunt_rules.dart) · [Original artwork](../lib/games/attention/difference_hunt_art.dart)
 - Score v1 counts marked locations that actually changed. Both scenes share one selection. v18 preserves both scene layouts and the draft selection. [Transfer proof](../test/difference_hunt_storage_test.dart)
 - Chrome pixel comparisons agreed with the change mask for seven actual rendered pairs and matched 27/28 at 96/100. Reload retained the shared mark. Android verified the release lock. [Paired scenes](audit-evidence/preview-difference-hunt-pair-en.png) · [Recovered marks](audit-evidence/preview-difference-hunt-recovered-en.png) · [Vietnamese review](audit-evidence/preview-difference-hunt-practice-vi-dark.png)
+
+## ATT06 Symbol Scanner
+
+- Scan groups of six to ten glyphs with exactly verified target sets. Every scored panel includes a blank row. Higher tiers increase distractor similarity. Optional timed rows close after 7.5, 6.2 or 5.1 seconds. [Generator and scoring](../lib/games/attention/symbol_scanner_rules.dart) · [Independent target checks](../test/symbol_scanner_rules_test.dart)
+- Score v1 uses the harmonic mean of precision and recall. Late marks are excluded at the exact boundary. v18 retains each action and its active time. History separates timed and self-paced results. [Transfer and timing proof](../test/symbol_scanner_storage_test.dart)
+- Chrome independently graded 25 rendered self-paced rows, including five blank rows, at 98/100 and recovered the exact mark. The timed run recovered the remaining row window and advanced after 4.89 seconds. Android verified the release lock. [Timed row](audit-evidence/preview-symbol-scanner-timed-en.png) · [Vietnamese review](audit-evidence/preview-symbol-scanner-practice-vi-dark.png)
 
 ## MUL01 Dual Task
 
