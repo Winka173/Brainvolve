@@ -52,15 +52,18 @@ final class _BrowserBackupFiles implements BackupFiles {
   }
 
   @override
-  Future<bool> save(Uint8List bytes) async {
+  Future<bool> save(
+    Uint8List bytes, {
+    LocalExportFile file = LocalExportFile.backup,
+  }) async {
     final blob = web.Blob(
       <JSAny>[bytes.toJS].toJS,
-      web.BlobPropertyBag(type: 'application/json'),
+      web.BlobPropertyBag(type: file.mimeType),
     );
     final url = web.URL.createObjectURL(blob);
     final link = web.HTMLAnchorElement()
       ..href = url
-      ..download = ProgressBackup.fileName
+      ..download = file.filename
       ..style.display = 'none';
     web.document.body!.appendChild(link);
     try {

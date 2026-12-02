@@ -1,7 +1,10 @@
 """Verify history shows only actual completed sessions from the local database."""
 
 import argparse
+import csv
 import functools
+import io
+import json
 import re
 import subprocess
 import threading
@@ -14,6 +17,22 @@ from playwright.sync_api import expect, sync_playwright
 from game_library_smoke import GAME_TITLES
 from settings_smoke import click
 from web_smoke import QuietHandler, button, capture, enable_semantics, press, start_page
+
+
+def verify_files(csv_bytes, json_bytes, game_filter):
+    document = json.loads(json_bytes)
+    assert document["format"] == "cognivia-history" and document["version"] == 1
+    assert document["game_filter"] == game_filter, document
+    sessions = document["sessions"]
+    table = list(csv.DictReader(io.StringIO(csv_bytes.decode("utf-8"))))
+    assert sessions and table == [
+        {key: str(value) for key, value in record.items()} for record in sessions
+    ]
+    for session in sessions:
+        assert re.fullmatch(r"[0-9a-f]{32}", session["session_id"]), session
+        assert session["completed_at_utc"].endswith("Z"), session
+        assert 0 <= session["score"] <= session["maximum"], session
+    return sessions
 
 
 def chrome(build, evidence):
@@ -29,6 +48,10 @@ def chrome(build, evidence):
                 )
                 press(page, "Session history")
                 expect(page.get_by_text("Completed sessions will appear here.", exact=True)).to_be_visible()
+                press(page, "Export history")
+                expect(page.get_by_text("Completed sessions will appear here.", exact=True)).to_be_visible()
+                expect(button(page, "Save CSV")).to_have_count(0)
+                press(page, "Back")
                 press(page, "Back")
                 press(page, "Play Memory Grid")
                 pace = page.get_by_role("switch", name=re.compile("Self-paced preview"))
@@ -75,13 +98,30 @@ def chrome(build, evidence):
                 # The semantic tree changes before Flutter finishes painting the route.
                 page.wait_for_timeout(400)
                 capture(page, best, "web-personal-bests-en", evidence)
+                press(page, "Back")
+                press(page, "Export history")
+                export_title = page.get_by_role("heading", name="Export history", exact=True)
+                expect(export_title).to_be_visible()
+                expect(button(page, "Save JSON")).to_be_enabled()
+                page.wait_for_timeout(400)
+                capture(page, button(page, "Save CSV"), "web-history-export-en", evidence)
+
+                downloads = {}
+                for extension in ("csv", "json"):
+                    with page.expect_download(timeout=15000) as started:
+                        press(page, f"Save {extension.upper()}")
+                    download = started.value
+                    assert download.suggested_filename == f"cognivia-history.{extension}"
+                    downloads[extension] = download.path().read_bytes()
+                record, = verify_files(downloads["csv"], downloads["json"], "MEM01")
+                assert (record["game_id"], record["score"], record["maximum"], record["timing"]) == ("MEM01", 500, 500, "selfPaced")
                 assert not external and not errors, (external, errors)
-                print("Chrome: empty new history, actual 500/500 in a self-paced Memory Grid session after reload, and the mode-labeled personal best from that same score.")
+                print("Chrome: 500/500 from actual self-paced play reopened after reload, appeared as a personal best and matched both real file downloads.")
         finally:
             server.shutdown()
 
 
-def android(serial, evidence, required_games):
+def android(serial, evidence, required_games, export):
     package = "com.example.cognivia"
     dump = "/data/local/tmp/cognivia-history-qa.xml"
 
@@ -99,6 +139,36 @@ def android(serial, evidence, required_games):
 
     def swipe():
         adb("shell", "input", "swipe", "510", "1760", "510", "890", "380")
+
+    def tap_label(label):
+        for _ in range(5):
+            found = next((node for text, node in nodes() if text == label), None)
+            if found is not None:
+                tap(found)
+                return
+        raise AssertionError(f"Missing Android control {label!r}.")
+
+    def export_files():
+        directory = "/sdcard/Download"
+        files = {}
+        tap_label("Export history")
+        for extension in ("csv", "json"):
+            previous = set(adb("shell", "ls", directory).decode().splitlines())
+            tap_label(f"Save {extension.upper()}")
+            assert any(text == "Downloads" for text, _ in nodes()), "Select Downloads on the QA emulator."
+            tap_label("SAVE")
+            for _ in range(5):
+                if any(text == "History file exported." for text, _ in nodes()):
+                    break
+            else:
+                raise AssertionError("History export never confirmed the selected system file.")
+            created = set(adb("shell", "ls", directory).decode().splitlines()) - previous
+            filename, = [name for name in created if re.fullmatch(rf"cognivia-history(?: \(\d+\))?\.{extension}", name)]
+            files[extension] = adb("shell", "cat", f"'{directory}/{filename}'")
+        sessions = verify_files(files["csv"], files["json"], None)
+        assert any(row["game_id"] == "MEM01" and row["maximum"] == 500 for row in sessions), sessions
+        (evidence / "android-history-export.png").write_bytes(adb("exec-out", "screencap", "-p"))
+        print(f"Android DocumentsUI saved CSV and JSON with {len(sessions)} matching completed sessions.")
 
     adb("shell", "am", "force-stop", package)
     adb("shell", "am", "start", "-W", "-n", f"{package}/.MainActivity")
@@ -122,6 +192,9 @@ def android(serial, evidence, required_games):
         if seen == expected:
             assert any("/ 500" in text or "/ 100" in text for text in content), content
             print("Android emulator: actual completed session scores are visible in the history screen.")
+            if export:
+                adb("shell", "input", "swipe", "510", "450", "510", "1820", "250")
+                export_files()
             return
         swipe()
     raise AssertionError(f"No completed rows for: {expected - seen}")
@@ -131,6 +204,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", default="build/web")
     parser.add_argument("--emulator")
+    parser.add_argument("--export", action="store_true", help="Verify actual Android files in Downloads.")
     parser.add_argument("--evidence", default="build/audit-evidence")
     parser.add_argument("--require-games", nargs="+", choices=GAME_TITLES, default=["Memory Grid"])
     args = parser.parse_args()
@@ -139,7 +213,7 @@ def main():
     if args.emulator:
         if not re.fullmatch(r"emulator-\d+", args.emulator):
             raise SystemExit("Use a dedicated Android emulator serial.")
-        android(args.emulator, evidence, args.require_games)
+        android(args.emulator, evidence, args.require_games, args.export)
     else:
         chrome(Path(args.build).resolve(), evidence)
 

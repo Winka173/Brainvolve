@@ -2,15 +2,39 @@ part of 'memory_sql_store.dart';
 
 mixin _CompletedGameHistoryStore implements GameHistoryStore {
   Future<_SessionDatabase> _connect();
+  Future<T> _transaction<T>(Future<T> Function(_SessionDatabase) action);
 
   @override
   Future<HistoryPage> completedHistory({
     GameDefinition? game,
     HistoryCursor? after,
     int limit = 20,
-  }) async {
+  }) async => _completedHistory(await _connect(), game, after, limit);
+
+  @override
+  Future<List<HistoryEntry>> historyForExport({GameDefinition? game}) =>
+      _transaction((db) async {
+        const maxRecords = 10000;
+        final entries = <HistoryEntry>[];
+        HistoryCursor? after;
+        do {
+          final page = await _completedHistory(db, game, after, 100);
+          entries.addAll(page.entries);
+          after = page.next;
+          if (entries.length == maxRecords && after != null) {
+            throw const HistoryExportTooLarge();
+          }
+        } while (after != null);
+        return List.unmodifiable(entries);
+      });
+
+  Future<HistoryPage> _completedHistory(
+    _SessionDatabase db,
+    GameDefinition? game,
+    HistoryCursor? after,
+    int limit,
+  ) async {
     RangeError.checkValueInInterval(limit, 1, 100, 'limit');
-    final db = await _connect();
     const memoryProjection = '''
       SELECT 0 AS source, sequence, 'MEM01' AS game, id, completed_ms,
         seed, generator_version, score_version, tier, self_paced, rounds,

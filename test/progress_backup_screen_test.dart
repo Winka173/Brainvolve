@@ -100,7 +100,11 @@ final class _MemoryFiles implements BackupFiles {
   Future<Uint8List?> pick() async => input;
 
   @override
-  Future<bool> save(Uint8List bytes) async {
+  Future<bool> save(
+    Uint8List bytes, {
+    LocalExportFile file = LocalExportFile.backup,
+  }) async {
+    expect(file, LocalExportFile.backup);
     output = bytes;
     return true;
   }

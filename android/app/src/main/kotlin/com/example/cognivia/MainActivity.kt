@@ -15,6 +15,7 @@ class MainActivity : FlutterActivity() {
         val result: MethodChannel.Result,
         val limit: Int,
         val bytes: ByteArray?,
+        val filename: String? = null,
     )
 
     private var backupRequest: BackupRequest? = null
@@ -60,10 +61,13 @@ class MainActivity : FlutterActivity() {
                 }
                 "save" -> {
                     val bytes = call.argument<ByteArray>("bytes")
+                    val filename = call.argument<String>("filename")
                     if (bytes == null || bytes.size > MAX_BYTES) {
                         result.error("too_large", null, null)
+                    } else if (filename == null || filename !in EXPORT_TYPES) {
+                        result.error("file_unavailable", null, null)
                     } else {
-                        openBackupPicker(BackupRequest(result, MAX_BYTES, bytes))
+                        openBackupPicker(BackupRequest(result, MAX_BYTES, bytes, filename))
                     }
                 }
                 else -> result.notImplemented()
@@ -93,8 +97,8 @@ class MainActivity : FlutterActivity() {
         val save = request.bytes != null
         val intent = Intent(if (save) Intent.ACTION_CREATE_DOCUMENT else Intent.ACTION_OPEN_DOCUMENT)
             .addCategory(Intent.CATEGORY_OPENABLE)
-            .setType(if (save) "application/json" else "*/*")
-        if (save) intent.putExtra(Intent.EXTRA_TITLE, "cognivia-progress.json")
+            .setType(request.filename?.let(EXPORT_TYPES::getValue) ?: "*/*")
+        if (save) intent.putExtra(Intent.EXTRA_TITLE, request.filename)
         try {
             backupRequest = request
             startActivityForResult(intent, BACKUP_PICKER)
@@ -159,5 +163,10 @@ class MainActivity : FlutterActivity() {
     companion object {
         private const val BACKUP_PICKER = 7308
         private const val MAX_BYTES = 4 * 1024 * 1024
+        private val EXPORT_TYPES = mapOf(
+            "cognivia-progress.json" to "application/json",
+            "cognivia-history.json" to "application/json",
+            "cognivia-history.csv" to "text/csv",
+        )
     }
 }

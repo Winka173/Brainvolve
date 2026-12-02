@@ -202,7 +202,10 @@ class _CogniviaAppState extends State<CogniviaApp> {
           ),
           openHistory: (context) => Navigator.of(context).push(
             MaterialPageRoute<void>(
-              builder: (_) => HistoryScreen(store: widget.historyStore),
+              builder: (_) => HistoryScreen(
+                store: widget.historyStore,
+                files: widget.backupFiles,
+              ),
             ),
           ),
           openSettings: (context) => Navigator.of(context).push(

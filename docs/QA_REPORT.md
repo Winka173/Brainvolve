@@ -7,7 +7,7 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Verification | Result |
 | --- | --- |
 | Dart and Flutter static analysis | No issues with the checked source, tests and replay tools |
-| Flutter test suite with coverage | 130 tests passed after guided Logic Grid and personal bests |
+| Flutter test suite with coverage | 133 tests passed after free completed-history export |
 | Independent generated-content checks | 15,000 boards, 6,000 cards and arithmetic decks, 3,000 Reaction Tap plans, 3,000 overlapping Dual Task schedules and 6,000 bilingual Word Builder racks |
 | Live Chrome | All ten references independently solved in the release builds, with narrow dark Vietnamese cases and restart evidence |
 | Android API 35 emulator | All ten references independently solved and reopened after force-stop, with offline play and native file picker evidence |
@@ -20,13 +20,14 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Journey | Chrome earned 10 XP from a real scored completion and verified it after reload. Android showed XP backfilled after a schema v7 upgrade |
 | Completed history | Chrome and Android recorded a real 500/500 and opened the saved session in history |
 | Personal bests | Chrome reopened a real 500/500 self-paced Starter record after reload and verified an empty record view for an unplayed game |
+| Free history export | Chrome downloaded matching CSV and JSON for a real 500/500. Android DocumentsUI saved four matching completed records in both formats. Existing backup round-trip passed on both platforms |
 | Logic Grid practice | Chrome corrected a wrong choice, followed two staged clues, solved the guided puzzle and verified that no completed play was created. Android completed the same guided puzzle |
 | Feedback audio | Chrome reported actual decoded WAV playback in all ten references and a persisted mute control. Android AudioService reported native SoundPool start |
 | Localized practice assets | Chrome rendered Vietnamese Pattern Matrix practice with external requests blocked. Bundled Roboto covered every printable glyph in the two localization catalogs |
-| Windows | Release build produced a native Cognivia window with the current garden and audio bridges |
+| Windows | The current release built with the updated file bridge and created a 1264 × 681 native Cognivia window. Native picker interaction remains pending |
 | iOS | Runner exists. Build and physical validation are pending |
 
-The browser harnesses used local release artifacts and input events. The Web package with feedback in all ten references occupied 36,615,669 bytes across 39 cached files. Android produced a 40.8 MB arm64 and x64 release APK using local QA signing. Physical p95 frames, peak memory, battery, installed size, and cold start remain release gates. [Handoff commands](NEXT_ACTIONS.md) · [Captured screens](audit-evidence/)
+The browser harnesses used local release artifacts and input events. The Web package with free history export occupied 36,626,332 bytes across 39 cached files. Android produced a 40.8 MB arm64 and x64 release APK using local QA signing. Physical p95 frames, peak memory, battery, installed size, and cold start remain release gates. [Handoff commands](NEXT_ACTIONS.md) · [Captured screens](audit-evidence/)
 
 
 ## Local Web performance baseline

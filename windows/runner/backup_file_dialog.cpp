@@ -3,6 +3,8 @@
 #include <shobjidl.h>
 #include <wrl/client.h>
 
+#include <variant>
+
 #include <flutter/method_channel.h>
 #include <flutter/standard_method_codec.h>
 
@@ -10,10 +12,11 @@
 
 namespace {
 
-HRESULT PickBackupPath(HWND owner, bool save, std::string* path) {
+HRESULT PickBackupPath(HWND owner, const wchar_t* filename, bool csv,
+                       std::string* path) {
   Microsoft::WRL::ComPtr<IFileDialog> dialog;
   HRESULT status = CoCreateInstance(
-      save ? CLSID_FileSaveDialog : CLSID_FileOpenDialog, nullptr,
+      filename ? CLSID_FileSaveDialog : CLSID_FileOpenDialog, nullptr,
       CLSCTX_INPROC_SERVER, IID_PPV_ARGS(dialog.GetAddressOf()));
   if (FAILED(status)) return status;
 
@@ -23,14 +26,16 @@ HRESULT PickBackupPath(HWND owner, bool save, std::string* path) {
   status = dialog->SetOptions(options | FOS_FORCEFILESYSTEM | FOS_NOCHANGEDIR);
   if (FAILED(status)) return status;
 
-  const COMDLG_FILTERSPEC types[] = {{L"Cognivia backup (*.json)", L"*.json"}};
-  status = dialog->SetFileTypes(1, types);
+  const COMDLG_FILTERSPEC type = csv
+      ? COMDLG_FILTERSPEC{L"CSV (*.csv)", L"*.csv"}
+      : COMDLG_FILTERSPEC{L"JSON (*.json)", L"*.json"};
+  status = dialog->SetFileTypes(1, &type);
   if (FAILED(status)) return status;
 
-  if (save) {
-    status = dialog->SetFileName(L"cognivia-progress.json");
+  if (filename) {
+    status = dialog->SetFileName(filename);
     if (FAILED(status)) return status;
-    status = dialog->SetDefaultExtension(L"json");
+    status = dialog->SetDefaultExtension(csv ? L"csv" : L"json");
     if (FAILED(status)) return status;
   }
 
@@ -63,8 +68,26 @@ void RegisterBackupFileDialog(flutter::BinaryMessenger* messenger, HWND owner) {
       return;
     }
 
+    const wchar_t* filename = nullptr;
+    bool csv = false;
+    if (save) {
+      const auto* name = call.arguments()
+          ? std::get_if<std::string>(call.arguments()) : nullptr;
+      if (!name || *name == "cognivia-progress.json") {
+        filename = L"cognivia-progress.json";
+      } else if (*name == "cognivia-history.json") {
+        filename = L"cognivia-history.json";
+      } else if (*name == "cognivia-history.csv") {
+        filename = L"cognivia-history.csv";
+        csv = true;
+      } else {
+        result->Error("file_unavailable");
+        return;
+      }
+    }
+
     std::string path;
-    const HRESULT status = PickBackupPath(owner, save, &path);
+    const HRESULT status = PickBackupPath(owner, filename, csv, &path);
     if (status == HRESULT_FROM_WIN32(ERROR_CANCELLED)) {
       result->Success();
     } else if (FAILED(status) || path.empty()) {

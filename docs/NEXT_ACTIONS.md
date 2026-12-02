@@ -9,7 +9,7 @@ Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Gri
 ## Advance the shared framework and reference acceptance
 
 1. Run `flutter pub get --offline`, `flutter gen-l10n`, and `flutter test --no-pub --coverage --reporter expanded` at the workspace root. Use ordinary `flutter pub get` if the pub cache is empty. The verified versions are Flutter 3.44.9 and Dart 3.12.2. Keep the Windows release build and the Flutter native test run sequential because both use the SQLite native asset staging directory.
-2. Implement free CSV and JSON completed-session export with the existing browser and native file flows. All ten separate practice routes now have verified Chrome audio. Personal bests are grouped by tier, timing, cue or language variant and scoring version. Trends, training time, broader training modes and physical platform gates remain open.
+2. Implement durable Daily Training from the typed registry. Persist a versioned day plan and associate each planned run with its exact game session ID so previous history and concurrent Free Play cannot silently complete the plan. Verify offline resume, skip, replacement, day policy and completion summaries. Trends, active training time, broader modes and physical platform gates remain open.
 3. Review the playable games against the §23 reference acceptance gates before expanding beyond the ten reference titles. [Reference review matrix](REFERENCE_ACCEPTANCE.md)
 
 ## Reproduce verified checks
@@ -42,7 +42,7 @@ python tools/qa/dual_task_smoke.py --emulator emulator-5558
 python tools/qa/game_library_smoke.py --emulator emulator-5558
 python tools/qa/settings_smoke.py --emulator emulator-5558
 python tools/qa/feedback_audio_smoke.py --emulator emulator-5558
-python tools/qa/history_smoke.py --emulator emulator-5558
+python tools/qa/history_smoke.py --emulator emulator-5558 --export
 python tools/qa/garden_smoke.py --backup --emulator emulator-5558
 python tools/qa/journey_smoke.py --emulator emulator-5558
 python tools/qa/probe_native_billing.py --emulator emulator-5558

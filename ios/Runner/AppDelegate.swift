@@ -84,6 +84,9 @@ private final class FeedbackSounds {
 
 private final class BackupDocumentPicker: NSObject, UIDocumentPickerDelegate {
   private static let maxBytes = 4 * 1024 * 1024
+  private static let exportNames: Set<String> = [
+    "cognivia-progress.json", "cognivia-history.json", "cognivia-history.csv"
+  ]
   private var reply: FlutterResult?
   private var exportDirectory: URL?
   private var readLimit = 0
@@ -109,9 +112,14 @@ private final class BackupDocumentPicker: NSObject, UIDocumentPickerDelegate {
         result(FlutterError(code: "too_large", message: nil, details: nil))
         return
       }
+      guard let filename = args?["filename"] as? String,
+        Self.exportNames.contains(filename) else {
+        result(FlutterError(code: "file_unavailable", message: nil, details: nil))
+        return
+      }
       let directory = FileManager.default.temporaryDirectory.appendingPathComponent(
         UUID().uuidString, isDirectory: true)
-      let file = directory.appendingPathComponent("cognivia-progress.json")
+      let file = directory.appendingPathComponent(filename)
       do {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         try bytes.write(to: file, options: .atomic)

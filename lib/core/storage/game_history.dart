@@ -32,10 +32,16 @@ final class HistoryEntry {
 
 typedef HistoryPage = ({List<HistoryEntry> entries, HistoryCursor? next});
 
+final class HistoryExportTooLarge implements Exception {
+  const HistoryExportTooLarge();
+}
+
 abstract interface class GameHistoryStore {
   Future<HistoryPage> completedHistory({
     GameDefinition? game,
     HistoryCursor? after,
     int limit = 20,
   });
+
+  Future<List<HistoryEntry>> historyForExport({GameDefinition? game});
 }

@@ -66,6 +66,41 @@ void main() {
         )).entries.single.id,
         addition.id,
       );
+      expect((await store.historyForExport()).map((entry) => entry.id), [
+        addition.id,
+        recordedMemory.id,
+      ]);
+      expect(
+        (await store.historyForExport(game: GameDefinition.memory)).single.id,
+        recordedMemory.id,
+      );
+    },
+  );
+
+  test(
+    'history export traverses more than a page without dropping rows',
+    () async {
+      final store = MemorySqlStore(NativeDatabase.memory());
+      addTearDown(store.close);
+      final records = [
+        for (var index = 1; index <= 105; index++)
+          (
+            session: MemorySession(
+              id: index.toRadixString(16).padLeft(32, '0'),
+              seed: index,
+              tier: MemoryTier.starter,
+              selfPaced: true,
+              rounds: List.generate(MemoryRun.roundCount, (_) => <int>{}),
+            ),
+            completedMs: 1796176800000 + index,
+          ),
+      ];
+      await store.restoreProgress(ProgressBackup(records), RestoreMode.merge);
+      final result = await store.historyForExport(game: GameDefinition.memory);
+      expect(
+        result.map((entry) => entry.id),
+        records.reversed.map((row) => row.session.id),
+      );
     },
   );
 }

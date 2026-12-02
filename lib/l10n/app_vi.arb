@@ -439,5 +439,14 @@
   "historyScoringVersion": "Phiên bản tính điểm {version}",
   "historyPersonalBestEmpty": "Hoàn thành một lượt tính điểm để lập kỷ lục cá nhân cho trò này.",
   "historyShapeCues": "Gợi ý bằng hình",
-  "historyInkOnly": "Chỉ dựa vào màu mực"
+  "historyInkOnly": "Chỉ dựa vào màu mực",
+  "historyExport": "Xuất lịch sử",
+  "historyExportCount": "{count} lượt chơi đã hoàn thành",
+  "historyExportHelp": "Tải điểm và thông tin của các lượt chơi đã hoàn thành. Dùng Sao lưu tiến trình để chuyển dữ liệu chơi sang thiết bị khác.",
+  "historyExportCsv": "Lưu CSV",
+  "historyExportJson": "Lưu JSON",
+  "historyExportSaving": "Đang lưu tệp lịch sử",
+  "historyExportSaved": "Đã xuất tệp lịch sử.",
+  "historyExportFailed": "Không thể lưu tệp lịch sử.",
+  "historyExportTooLarge": "Lịch sử vượt giới hạn của tệp. Hãy chọn một trò trong Lịch sử chơi rồi thử lại."
 }

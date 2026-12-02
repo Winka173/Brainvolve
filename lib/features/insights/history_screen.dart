@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
 
 import '../../core/design/game_icons.dart';
+import '../../core/storage/backup_files.dart';
 import '../../core/storage/game_history.dart';
 import '../../games/framework/game_definition.dart';
 import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'history_entry_card.dart';
+import 'history_export_screen.dart';
 import 'personal_records_screen.dart';
 
 class HistoryScreen extends StatefulWidget {
-  const HistoryScreen({super.key, required this.store});
+  const HistoryScreen({super.key, required this.store, required this.files});
 
   final GameHistoryStore store;
+  final BackupFiles files;
 
   @override
   State<HistoryScreen> createState() => _HistoryScreenState();
@@ -136,6 +139,22 @@ class _HistoryScreenState extends State<HistoryScreen> {
                               icon: const Icon(Icons.star_outline_rounded),
                               label: Text(copy.historyPersonalBests),
                             ),
+                          TextButton.icon(
+                            onPressed: () {
+                              final game = _filter;
+                              Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => HistoryExportScreen(
+                                    store: widget.store,
+                                    files: widget.files,
+                                    game: game,
+                                  ),
+                                ),
+                              );
+                            },
+                            icon: const Icon(Icons.download_outlined),
+                            label: Text(copy.historyExport),
+                          ),
                         ],
                       ),
                     ),

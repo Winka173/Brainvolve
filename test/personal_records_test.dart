@@ -61,6 +61,10 @@ class _Pages implements GameHistoryStore {
   final List<HistoryEntry> second;
 
   @override
+  Future<List<HistoryEntry>> historyForExport({GameDefinition? game}) =>
+      throw UnimplementedError();
+
+  @override
   Future<HistoryPage> completedHistory({
     GameDefinition? game,
     HistoryCursor? after,
