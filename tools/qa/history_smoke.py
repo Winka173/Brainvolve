@@ -21,17 +21,24 @@ from web_smoke import QuietHandler, button, capture, enable_semantics, press, st
 
 def verify_files(csv_bytes, json_bytes, game_filter):
     document = json.loads(json_bytes)
-    assert document["format"] == "cognivia-history" and document["version"] == 1
+    assert document["format"] == "cognivia-history" and document["version"] in (1, 2)
     assert document["game_filter"] == game_filter, document
     sessions = document["sessions"]
     table = list(csv.DictReader(io.StringIO(csv_bytes.decode("utf-8"))))
     assert sessions and table == [
-        {key: str(value) for key, value in record.items()} for record in sessions
+        {key: "" if value is None else str(value) for key, value in record.items()}
+        for record in sessions
     ]
+    if document["version"] == 2:
+        assert any(row["active_ms"] is not None for row in sessions), sessions
+    else:
+        assert all("active_ms" not in row for row in sessions), sessions
     for session in sessions:
         assert re.fullmatch(r"[0-9a-f]{32}", session["session_id"]), session
         assert session["completed_at_utc"].endswith("Z"), session
         assert 0 <= session["score"] <= session["maximum"], session
+        if session.get("active_ms") is not None:
+            assert isinstance(session["active_ms"], int) and 0 <= session["active_ms"] <= 86400000, session
     return sessions
 
 
@@ -49,9 +56,14 @@ def chrome(build, evidence):
                 press(page, "Session history")
                 expect(page.get_by_text("Completed sessions will appear here.", exact=True)).to_be_visible()
                 press(page, "Export history")
+                expect(page.get_by_role("heading", name="Export history", exact=True)).to_be_visible()
                 expect(page.get_by_text("Completed sessions will appear here.", exact=True)).to_be_visible()
                 expect(button(page, "Save CSV")).to_have_count(0)
+                page.wait_for_timeout(350)
                 press(page, "Back")
+                page.mouse.move(0, 0)
+                expect(page.get_by_role("heading", name="Export history", exact=True)).to_have_count(0)
+                page.wait_for_timeout(350)
                 press(page, "Back")
                 press(page, "Play Memory Grid")
                 pace = page.get_by_role("switch", name=re.compile("Self-paced preview"))
@@ -115,13 +127,14 @@ def chrome(build, evidence):
                     downloads[extension] = download.path().read_bytes()
                 record, = verify_files(downloads["csv"], downloads["json"], "MEM01")
                 assert (record["game_id"], record["score"], record["maximum"], record["timing"]) == ("MEM01", 500, 500, "selfPaced")
+                assert record["active_ms"] > 0, record
                 assert not external and not errors, (external, errors)
-                print("Chrome: 500/500 from actual self-paced play reopened after reload, appeared as a personal best and matched both real file downloads.")
+                print(f"Chrome: 500/500 and {record['active_ms']} ms from actual self-paced play matched both real file downloads.")
         finally:
             server.shutdown()
 
 
-def android(serial, evidence, required_games, export):
+def android(serial, evidence, required_games, export, expected_active_ms=None):
     package = "com.example.cognivia"
     dump = "/data/local/tmp/cognivia-history-qa.xml"
 
@@ -169,6 +182,11 @@ def android(serial, evidence, required_games, export):
         assert any(row["game_id"] == "MEM01" and row["maximum"] == 500 for row in sessions), sessions
         (evidence / "android-history-export.png").write_bytes(adb("exec-out", "screencap", "-p"))
         print(f"Android DocumentsUI saved CSV and JSON with {len(sessions)} matching completed sessions.")
+        if expected_active_ms is not None:
+            measured = [row["active_ms"] for row in sessions if row.get("active_ms") is not None]
+            assert sum(measured) == expected_active_ms, measured
+            assert any(row["active_ms"] is None for row in sessions), sessions
+            print(f"Android DocumentsUI exported {sum(measured)} ms in both history files, with older durations explicitly unknown.")
 
     adb("shell", "am", "force-stop", package)
     adb("shell", "am", "start", "-W", "-n", f"{package}/.MainActivity")
@@ -205,6 +223,7 @@ def main():
     parser.add_argument("--build", default="build/web")
     parser.add_argument("--emulator")
     parser.add_argument("--export", action="store_true", help="Verify actual Android files in Downloads.")
+    parser.add_argument("--expected-active-ms", type=int, help="Check the Android totals against independently measured progress.")
     parser.add_argument("--evidence", default="build/audit-evidence")
     parser.add_argument("--require-games", nargs="+", choices=GAME_TITLES, default=["Memory Grid"])
     args = parser.parse_args()
@@ -213,7 +232,7 @@ def main():
     if args.emulator:
         if not re.fullmatch(r"emulator-\d+", args.emulator):
             raise SystemExit("Use a dedicated Android emulator serial.")
-        android(args.emulator, evidence, args.require_games, args.export)
+        android(args.emulator, evidence, args.require_games, args.export, args.expected_active_ms)
     else:
         chrome(Path(args.build).resolve(), evidence)
 

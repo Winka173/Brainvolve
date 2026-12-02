@@ -94,7 +94,8 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
     ''';
     const referenceProjection = '''
       SELECT 1 AS source, sequence, game, id, completed_ms,
-        NULL, NULL, NULL, NULL, NULL, NULL, NULL, snapshot, revision, NULL
+        NULL, NULL, NULL, NULL, NULL, NULL, NULL, snapshot, revision,
+        NULL AS active_ms
       FROM reference_sessions WHERE completed_ms IS NOT NULL
     ''';
     final sources = [
@@ -230,6 +231,7 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
       scoreVersion: memory
           ? row.read<int>('score_version')
           : snapshot!['scoreVersion'] as int,
+      activeMs: row.readNullable<int>('active_ms'),
     );
   }
 

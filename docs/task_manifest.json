@@ -259,8 +259,8 @@
       "id": "AUD-006",
       "priority": "P0",
       "status": "in_progress",
-      "verification": "verified_at_intake",
-      "evidence": "Android, Chrome, Edge and a Windows native release window were verified locally. A separate Windows release probe wrote exact CSV and JSON through native dialogs, reopened JSON and verified cancellation. Android store-bundle signing passed with a disposable certificate. Production identities, signing, desktop assistive technology, iOS runtime and commercial release gates remain open.",
+      "verification": "verified_in_reference_slice",
+      "evidence": "Local Android, Chrome and Edge release paths were verified. The actual Windows release UI opened a real Chrome v8 backup, restored 500/500 and 2,704 ms, exported matching CSV and JSON and verified cancellation. Android store-bundle signing passed with a disposable certificate. Production identities, signing, other desktop scaling and assistive technology, iOS runtime and store gates remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-006"
     },
     {
@@ -436,7 +436,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "reproduced_and_retested",
-      "evidence": "Indexed history replays scores and reports 7-, 30- and 365-day activity. Chrome recorded 2,748 ms of measured Memory Grid time in a real 500/500, refreshed offline and restored the same time in a Vietnamese profile from v8. Android reported 25 seconds measured in 1 of 14 completions after force-stop. Further game coverage, CSV/JSON duration, comparable score trends, heatmaps and broader metrics remain.",
+      "evidence": "Indexed history reports measured Memory Grid time across 7, 30 and 365 days. Chrome matched measured milliseconds across the v8 backup, offline Insights and real CSV/JSON v2 downloads. Android DocumentsUI saved 14 matching rows with 25,241 ms for the measured session and explicit unknown values for the others. The Windows release imported the Chrome result and exported the same measured time. Further game coverage, comparable score trends, heatmaps and broader metrics remain.",
       "report": "PRODUCTION_AUDIT.md#aud-028"
     },
     {
@@ -545,9 +545,9 @@
     }
   ],
   "nextTask": {
-    "id": "AUD-028",
-    "title": "Expose measured duration in personal history exports",
-    "details": "Carry Memory Grid active milliseconds through the free CSV/JSON history export, with an explicit missing value for legacy and unmeasured games and a versioned export contract. Retest downloaded and native files against Insights. Then extend measurement to additional references without changing their scoring clocks.",
+    "id": "AUD-037",
+    "title": "Extend the active-time contract to ordinary Quick Addition play",
+    "details": "Start with normal Quick Addition and keep its separate arithmetic assessment out of practice metrics. Reuse the monotonic clock, integrate it with generic reference persistence, preserve old snapshots and test lifecycle recovery, backup, Insights and CSV/JSON without changing accuracy or scoring.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

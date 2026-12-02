@@ -17,6 +17,7 @@ final class HistoryEntry {
     required this.timing,
     required this.variant,
     required this.scoreVersion,
+    this.activeMs,
   });
 
   final GameDefinition game;
@@ -28,6 +29,7 @@ final class HistoryEntry {
   final HistoryTiming timing;
   final HistoryVariant variant;
   final int scoreVersion;
+  final int? activeMs;
 }
 
 typedef HistoryPage = ({List<HistoryEntry> entries, HistoryCursor? next});

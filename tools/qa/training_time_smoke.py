@@ -13,6 +13,7 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 from daily_training_smoke import solve_round
+from history_smoke import verify_files
 from primary_navigation_smoke import tab
 from settings_smoke import click
 from training_setup_smoke import reveal, snapshot
@@ -21,7 +22,7 @@ from web_smoke import QuietHandler, button, enable_semantics, press, resume_roun
 MARK = re.compile(r"^Row \d, column \d, marked$")
 
 
-def run(build, evidence):
+def run(build, evidence, backup_output=None):
     handler = functools.partial(QuietHandler, directory=str(build))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -71,6 +72,18 @@ def run(build, evidence):
                 minutes, seconds = divmod(measured_ms // 1000, 60)
 
                 press(page, "Back")
+                reveal(page, button(page, "Session history"))
+                press(page, "Session history")
+                press(page, "Export history")
+                files = {}
+                for extension in ("csv", "json"):
+                    with page.expect_download() as download:
+                        press(page, f"Save {extension.upper()}")
+                    files[extension] = download.value.path().read_bytes()
+                exported, = verify_files(files["csv"], files["json"], None)
+                assert exported["session_id"] == memory["id"] and exported["active_ms"] == measured_ms
+                press(page, "Back")
+                press(page, "Back")
                 click(page, tab(page, "Insights"))
                 press(page, "Training activity")
                 active = f"- text: /Active time · {minutes} min {seconds} sec Measured in 1 of 1 completed session\\./"
@@ -104,7 +117,9 @@ def run(build, evidence):
                 expect(restored.locator("body")).to_match_aria_snapshot(localized)
                 snapshot(restored, restored.get_by_role("heading", name="Hoạt động luyện tập"), "web-training-time-vi-dark-restored", evidence)
                 assert not external and not errors, (external, errors)
-                print(f"Chrome: resumed the exact board, scored 500/500, measured {measured_ms} ms across {wall_ms} ms wall time, refreshed offline and restored the same duration from v8.")
+                if backup_output is not None:
+                    backup_output.write_bytes(raw)
+                print(f"Chrome: scored 500/500 on the resumed board, measured {measured_ms} ms across {wall_ms} ms wall time and matched that duration in CSV, JSON, offline Insights and a v8 restore.")
         finally:
             server.shutdown()
 
@@ -113,6 +128,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", type=Path, default=Path("build/web"))
     parser.add_argument("--evidence", type=Path, default=Path("build/audit-evidence"))
+    parser.add_argument("--backup-output", type=Path)
     args = parser.parse_args()
     args.evidence.mkdir(parents=True, exist_ok=True)
-    run(args.build.resolve(), args.evidence.resolve())
+    run(args.build.resolve(), args.evidence.resolve(), args.backup_output)

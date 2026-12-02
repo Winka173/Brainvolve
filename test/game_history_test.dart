@@ -47,6 +47,7 @@ void main() {
       expect(first.entries.single.game, GameDefinition.addition);
       expect(first.entries.single.score, 0);
       expect(first.entries.single.maximum, 100);
+      expect(first.entries.single.activeMs, isNull);
       final second = await store.completedHistory(limit: 1, after: first.next);
       expect(second.next, isNull);
       final saved = second.entries.single;
@@ -56,6 +57,7 @@ void main() {
       expect(saved.tier, 'standard');
       expect(saved.timing, HistoryTiming.selfPaced);
       expect(saved.completedAt.isUtc, isTrue);
+      expect(saved.activeMs, isNull);
       expect(
         (await store.completedHistory(game: GameDefinition.dual)).entries,
         isEmpty,

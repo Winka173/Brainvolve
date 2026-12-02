@@ -120,6 +120,7 @@ void main() {
       expect(days.first.completions, 1);
       expect(days.first.measuredSessions, 1);
       expect(days.first.activeMs, 7200);
+      expect((await destination.historyForExport()).single.activeMs, 7200);
     },
   );
 
