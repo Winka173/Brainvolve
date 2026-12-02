@@ -3,6 +3,7 @@ import 'memory_grid_rules.dart';
 abstract interface class MemorySessionStore {
   Future<MemorySession?> active();
   Future<MemorySession?> latestResult();
+  Future<List<MemorySession>> recentSelfPacedResults({required int limit});
 
   Future<MemorySession> start({
     required int seed,

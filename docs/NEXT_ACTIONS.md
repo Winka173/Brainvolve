@@ -9,7 +9,7 @@ Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Gri
 ## Advance the shared framework and reference acceptance
 
 1. Run `flutter pub get --offline`, `flutter gen-l10n`, and `flutter test --no-pub --coverage --reporter expanded` at the workspace root. Use ordinary `flutter pub get` if the pub cache is empty. The verified versions are Flutter 3.44.9 and Dart 3.12.2. Keep the Windows release build and the Flutter native test run sequential because both use the SQLite native asset staging directory.
-2. Wire the tested Memory Grid difficulty advisor to completed self-paced play. Keep the ten-reference gate in place while implementing audio and shared session history. Language, theme, text size and motion are already persisted.
+2. Introduce original game feedback audio and its persisted control, then expose shared history and extend adaptation. Memory Grid already offers a verified opt-in recommendation from comparable self-paced results.
 3. Review the playable games against the §23 reference acceptance gates before expanding beyond the ten reference titles. [Reference review matrix](REFERENCE_ACCEPTANCE.md)
 
 ## Reproduce verified checks
@@ -57,6 +57,7 @@ python tools/qa/pattern_matrix_smoke.py
 python tools/qa/dual_task_smoke.py
 python tools/qa/game_library_smoke.py
 python tools/qa/settings_smoke.py
+python tools/qa/memory_adaptive_smoke.py
 flutter build windows --release --no-pub
 ```
 

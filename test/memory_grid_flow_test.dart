@@ -2,6 +2,7 @@ import 'package:cognivia/app/cognivia_app.dart';
 import 'package:cognivia/core/storage/backup_files_native.dart';
 import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/games/memory/memory_board_view.dart';
+import 'package:cognivia/games/memory/memory_grid_rules.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -75,6 +76,40 @@ void main() {
       await press(tester, 'Reload saved session');
       expect(tester.widget<FilledButton>(start).onPressed, isNotNull);
       expect(opens, 3);
+    },
+  );
+
+  testWidgets(
+    'verified self-paced results suggest a tier without overriding manual play',
+    (tester) async {
+      for (var seed = 1; seed <= 3; seed++) {
+        var session = await store.start(
+          seed: seed,
+          tier: MemoryTier.starter,
+          selfPaced: true,
+        );
+        while (!session.isComplete) {
+          session = await store.saveAnswer(
+            session,
+            session.toRun().board.targets,
+          );
+        }
+      }
+      await openGame(tester, store);
+      final choices = find.byType(ChoiceChip);
+      expect(tester.widget<ChoiceChip>(choices.at(0)).selected, isTrue);
+      expect(tester.widget<ChoiceChip>(choices.at(1)).selected, isFalse);
+      expect(find.text('Use this self-paced difficulty'), findsOneWidget);
+      await press(tester, 'Use this self-paced difficulty');
+      expect(tester.widget<ChoiceChip>(choices.at(1)).selected, isTrue);
+      expect(
+        tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
+        isTrue,
+      );
+      await press(tester, 'Start session');
+      final saved = await store.active();
+      expect(saved?.tier, MemoryTier.standard);
+      expect(saved?.selfPaced, isTrue);
     },
   );
 

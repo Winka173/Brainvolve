@@ -134,7 +134,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 111,
+    "automatedTestsPassed": 116,
     "generatedBoardsChecked": 15000,
     "generatedDecksChecked": 6000,
     "generatedReactionPlansChecked": 3000,
@@ -174,7 +174,8 @@
     "generatedDualSchedulesChecked": 3000,
     "gameLibrary": "actual_chrome_and_android_navigation_all_ten_titles",
     "playBilling": "isolated_android_emulator_connectivity_verified",
-    "settingsRecovery": "verified_chrome_reload_android_force_stop_and_sqlite_v4_upgrade"
+    "settingsRecovery": "verified_chrome_reload_android_force_stop_and_sqlite_v4_upgrade",
+    "memoryDifficultySuggestion": "live_chrome_opt_in_after_three_real_completed_self_paced_results"
   },
   "findings": [
     {
@@ -236,9 +237,9 @@
     {
       "id": "AUD-008",
       "priority": "P1",
-      "status": "open",
+      "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Adaptive training, insights, progression and Mind Garden remain absent.",
+      "evidence": "Memory Grid recommends adjacent tiers after verified comparable recent self-paced results. Full adaptive training, insights, progression and Mind Garden remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-008"
     },
     {
@@ -262,7 +263,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "111 tests passed and ten games have Chrome and Android rendered evidence. Full catalog coverage and hardware profiling remain.",
+      "evidence": "116 tests passed and ten games have Chrome and Android rendered evidence. Full catalog coverage and hardware profiling remain.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -396,8 +397,8 @@
   ],
   "nextTask": {
     "id": "AUD-002",
-    "title": "Connect real progress to Memory Grid difficulty suggestions",
-    "details": "Use bounded comparable self-paced sessions, hysteresis and an explicit manual-choice recommendation. Continue independent audio, accessibility, platform and production gates.",
+    "title": "Deliver and verify original feedback audio",
+    "details": "Add local original cues, score feedback integration, persistent sound control and actual platform audio checks. Keep full progression, audiovisual catalog and acceptance gaps open.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

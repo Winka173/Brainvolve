@@ -119,6 +119,25 @@ final class MemorySqlStore
   );
 
   @override
+  Future<List<MemorySession>> recentSelfPacedResults({
+    required int limit,
+  }) async {
+    RangeError.checkValueInInterval(limit, 1, 100, 'limit');
+    final db = await _connect();
+    final rows = await db
+        .customSelect(
+          '''
+      SELECT * FROM memory_sessions
+      WHERE completed_ms IS NOT NULL AND self_paced = 1
+      ORDER BY completed_ms DESC, sequence DESC LIMIT ?
+      ''',
+          variables: [Variable<int>(limit)],
+        )
+        .get();
+    return rows.map(_decodeRow).toList(growable: false);
+  }
+
+  @override
   Future<ProgressBackup> exportProgress() => _transaction((db) async {
     final rows = await db
         .customSelect(

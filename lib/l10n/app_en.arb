@@ -814,5 +814,22 @@
   "settingsMotionHelp": "Limit nonessential animation. Device motion preferences always apply.",
   "settingsUnavailable": "Changes apply for now. Saved settings are unavailable.",
   "settingsSaving": "Saving settings",
-  "settingsRetry": "Retry settings storage"
+  "settingsRetry": "Retry settings storage",
+  "memoryDifficultyUp": "You have been doing well in recent self-paced sessions. Try {tier} next.",
+  "memoryDifficultyDown": "Recent self-paced sessions were challenging. Try {tier} to build confidence.",
+  "memoryApplyDifficulty": "Use this self-paced difficulty",
+  "@memoryDifficultyUp": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "@memoryDifficultyDown": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import 'memory_board_view.dart';
+import 'memory_difficulty_advisor.dart';
 import 'memory_grid_rules.dart';
 import 'memory_session_store.dart';
 
@@ -30,6 +31,7 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
   MemoryRun? _run;
   MemorySession? _session;
   MemorySession? _lastResult;
+  MemoryRecommendation? _recommendation;
   MemoryBoard? _board;
   MemoryRoundResult? _feedback;
   Timer? _timer;
@@ -87,16 +89,34 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
       if (!mounted) return;
       setState(() {
         _lastResult = latest;
+        _recommendation = null;
         if (session != null) {
           _openSession(session, restored: true);
         } else {
           _phase = _Phase.setup;
         }
       });
+      if (session == null) unawaited(_refreshRecommendation());
     } on Exception {
       _onLoadError();
     } on StateError {
       _onLoadError();
+    }
+  }
+
+  Future<void> _refreshRecommendation() async {
+    try {
+      final recent = await widget.sessionStore.recentSelfPacedResults(
+        limit: MemoryDifficultyAdvisor.historyLimit,
+      );
+      if (!mounted) return;
+      setState(() {
+        _recommendation = const MemoryDifficultyAdvisor().recommend(recent);
+      });
+    } on Exception {
+      if (mounted) setState(() => _recommendation = null);
+    } on StateError {
+      if (mounted) setState(() => _recommendation = null);
     }
   }
 
@@ -283,6 +303,9 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
         _feedback = feedback;
         _phase = _Phase.feedback;
       });
+      if (saved.isComplete && saved.selfPaced) {
+        unawaited(_refreshRecommendation());
+      }
     });
   }
 
@@ -394,6 +417,10 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
               ),
           ],
         ),
+        if (_recommendation case final suggestion?) ...[
+          if (_tier != suggestion.tier || !_selfPaced)
+            _difficultySuggestion(copy, suggestion),
+        ],
         const SizedBox(height: 16),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
@@ -428,6 +455,39 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
           ),
         ],
       ],
+    );
+  }
+
+  Widget _difficultySuggestion(
+    AppLocalizations copy,
+    MemoryRecommendation suggestion,
+  ) {
+    final tier = _tierLabel(copy, suggestion.tier);
+    return Card(
+      margin: const EdgeInsets.only(top: 12),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(switch (suggestion.reason) {
+              MemoryRecommendationReason.increase => copy.memoryDifficultyUp(
+                tier,
+              ),
+              MemoryRecommendationReason.recover => copy.memoryDifficultyDown(
+                tier,
+              ),
+            }),
+            TextButton(
+              onPressed: () => setState(() {
+                _tier = suggestion.tier;
+                _selfPaced = true;
+              }),
+              child: Text(copy.memoryApplyDifficulty),
+            ),
+          ],
+        ),
+      ),
     );
   }
 

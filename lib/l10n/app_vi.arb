@@ -364,5 +364,8 @@
   "settingsMotionHelp": "Hạn chế hiệu ứng chuyển động. Tùy chọn giảm chuyển động trên thiết bị luôn được áp dụng.",
   "settingsUnavailable": "Thay đổi có hiệu lực trong phiên này. Hiện không thể lưu cài đặt.",
   "settingsSaving": "Đang lưu cài đặt",
-  "settingsRetry": "Thử lưu lại cài đặt"
+  "settingsRetry": "Thử lưu lại cài đặt",
+  "memoryDifficultyUp": "Bạn đã chơi tốt trong các lượt tự điều chỉnh gần đây. Hãy thử mức {tier}.",
+  "memoryDifficultyDown": "Các lượt tự điều chỉnh gần đây khá khó. Hãy thử mức {tier} để luyện thêm.",
+  "memoryApplyDifficulty": "Dùng mức này cho lượt tự điều chỉnh"
 }
