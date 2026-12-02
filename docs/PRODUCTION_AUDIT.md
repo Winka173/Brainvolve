@@ -5,7 +5,7 @@
 - **Release decision** No-go
 - **Audit target** `C:/Users/Winka/Projects/Brainvolve` as supplied at session start
 
-The executable catalog has **17 of 155 required games**, all free, and **0 production-accepted games**. The project still needs 138 mechanics and eight more permanently free titles. The present no-go rests on incomplete reference acceptance and modes, verified data coverage across the production scope, production purchase and entitlement handling, and signed and physically tested distributions. [Current release gates](RELEASE_CHECKLIST.md) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Task manifest](task_manifest.json)
+The executable catalog has **19 of 155 required games**, all free, and **0 production-accepted games**. The project still needs 136 games and six more permanently free titles. The present no-go rests on incomplete reference acceptance and modes, verified data coverage across the production scope, production purchase and entitlement handling, and signed and physically tested distributions. [Current release gates](RELEASE_CHECKLIST.md) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Task manifest](task_manifest.json)
 
 ## Scope and evidence
 
@@ -39,7 +39,7 @@ P0 blocks release. P1 denotes a critical quality gap. P2 denotes a significant i
 | Area | Verified on the implemented reference build | Open production evidence |
 | --- | --- | --- |
 | Architecture and maintainability, §07–08 | Pure Dart rules, typed catalog and expansion stores, shared write recovery, and common setup, pause, review and results for Number Sequence, Odd One Out and Focus Target | Shared orchestration across the rest of the game types and production-scale profiling. [AUD-037](#aud-037) |
-| Playable count, uniqueness and depth, §09–10 | Seventeen free mechanics exercised from rendered controls, including paired reveals, arithmetic rule induction, outlier detection, Sudoku, target selection and exact glyph search | 138 mechanics, eight additional free entries, most modes, human replay and depth review, and the ten-reference acceptance gate. [Reference acceptance](REFERENCE_ACCEPTANCE.md) |
+| Playable count, uniqueness and depth, §09–10 | Nineteen free games exercised from rendered controls, including paired reveals, arithmetic rule induction, outlier detection, Sudoku, exact glyph search, signed subtraction and keyed multiplication | 136 games, six additional free entries, most modes, human replay and depth review, and the ten-reference acceptance gate. [Reference acceptance](REFERENCE_ACCEPTANCE.md) |
 | Procedural correctness and solvability, §11 | Versioned rules and seed replay, independent brute-force or constructive checks for the implemented types, and rendered puzzles solved from visible information | Full catalog, documented curated fallbacks, batch tooling and generation timing budgets. [Game registry](GAME_REGISTRY.md) |
 | Adaptation and scoring, §12–13 | Opt-in tier suggestions for Memory Grid and Quick Addition, a separate arithmetic assessment, all-game score replay, original scales in history, comparable personal bests and recent trends, and measured time in all ten references | Adaptive engine across the remaining families, multiskill assessment and calibration, per-round export, skill balance and advanced trends. [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md) · [Scoring](SCORING_MODEL.md) |
 | UI, interaction, consistency and animation, §05–06 and §15 | EN/VI primary navigation, skippable setup, optional arithmetic assessment and opt-in Android reminders, narrow and desktop renders, actual keyboard and touch input, reduced-motion hooks, staged tutorials, and timed cue state tests | iOS reminder validation, comparative playtesting, approved visual baselines, consistent interaction motion tokens and measured hardware input-to-display latency. [AUD-041](#aud-041) · [Accessibility matrix](ACCESSIBILITY_MATRIX.md) · [QA report](QA_REPORT.md) |
@@ -733,6 +733,24 @@ The Chrome release rendered the unavailable state from both entry points and lef
 - **Expected** Each board has one exact match and distinct distractors. Larger arrays and closer distractors increase difficulty. Scores depend on the exact choices, including positions above nine.
 - **Actual and retest** An independent check verified 3,000 seeded decks. Chrome compared the exposed glyphs on ten Advanced boards and verified 90/100 after one intentional miss. The graded board persisted offline and transferred through v18. The Android API 35 emulator completed Starter at 100/100 and recovered both the review and result after force-stop. [Web grade](audit-evidence/web-visual-search-recovered-en.png) · [Android result](audit-evidence/android-visual-search-result.png) · [Vietnamese practice](audit-evidence/web-visual-search-practice-vi-dark.png)
 - **Remaining remediation** Complete the rest of the catalog and modes. Calibrate difficulty and verify real screen-reader navigation and hardware timing. AUD-002 remains a P0.
+
+<a id="quick-subtraction-verification"></a>
+## AUD-002 follow-up · MAT02 Quick Subtraction
+
+- **Evidence and reproduction** Open **Play Quick Subtraction**, select Advanced and subtract the rendered operands. Choose a wrong answer, reload offline and resume. Check the original arithmetic and grade before finishing all twelve questions. Transfer the result to a fresh profile. [Runtime harness](../tools/qa/quick_subtraction_smoke.py)
+- **Affected files** [Generator](../lib/games/math/quick_subtraction_rules.dart), [question and feedback](../lib/games/math/quick_subtraction_screen.dart) and [checkpoint](../lib/games/math/quick_subtraction_session.dart).
+- **Expected** Signed differences and the declared borrowing tiers follow exact arithmetic. The completed score represents correct responses, with exact recovery of previously graded questions.
+- **Actual and retest** The independent oracle checked 3,000 decks with known borrowing and negative-result counts. Chrome verified four negative answers, one intentional miss, 92/100, exact offline review, a real v18 transfer and Vietnamese borrowing practice. The Android API 35 emulator verified 100/100 over eight Starter questions and exact grade and result recovery after force-stop. [Browser result](audit-evidence/web-quick-subtraction-result-en.png) · [Android result](audit-evidence/android-quick-subtraction-result.png) · [Vietnamese practice](audit-evidence/web-quick-subtraction-practice-vi-dark.png)
+- **Remaining remediation** Complete the rest of the catalog, implement compatible modes and verify human calibration and physical accessibility. AUD-002 remains a P0.
+
+<a id="multiplication-rush-verification"></a>
+## AUD-002 follow-up · MAT03 Multiplication Rush
+
+- **Evidence and reproduction** Open **Play Multiplication Rush**, start Advanced and type the computed product with the keyboard. Reload offline after a correct answer, then resume and inspect the grade and streak. Record a miss and a skip, finish the deck and transfer the result. [Runtime harness](../tools/qa/multiplication_rush_smoke.py)
+- **Affected files** [Generator and exact input](../lib/games/math/multiplication_rush_rules.dart), [screen](../lib/games/math/multiplication_rush_screen.dart) and [checkpoint](../lib/games/math/multiplication_rush_session.dart).
+- **Expected** The game presents progressively harder independent products, accurately validates numeric input, and retains accuracy, skips and streaks through checkpoint recovery.
+- **Actual and retest** An independent repeated-addition oracle verified 3,000 seeded decks. Chrome completed sixteen Advanced rounds with one deliberate miss and one skip. It verified 88/100 and best streak 13, rejected a pasted negative, recovered the first review offline, transferred the v18 result, and completed a narrow Vietnamese practice. [Web score](audit-evidence/web-multiplication-rush-result-en.png) · [Offline review](audit-evidence/web-multiplication-rush-recovered-review-en.png) · [Vietnamese practice](audit-evidence/web-multiplication-rush-practice-vi-dark.png)
+- **Remaining remediation** Verify the physical screen-reader and input experience. Apply calibration and any compatible broader modes when reference acceptance advances. AUD-002 remains a P0.
 
 <a id="windows-file-dialogs"></a>
 ## AUD-006 follow-up · Windows file dialogs

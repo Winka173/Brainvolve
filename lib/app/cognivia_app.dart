@@ -46,8 +46,12 @@ import '../games/logic/number_sequence_screen.dart';
 import '../games/logic/odd_one_out_rules.dart';
 import '../games/logic/odd_one_out_screen.dart';
 import '../games/math/quick_addition_rules.dart';
+import '../games/math/multiplication_rush_rules.dart';
+import '../games/math/multiplication_rush_screen.dart';
 import '../games/math/quick_addition_screen.dart';
 import '../games/math/quick_addition_session.dart';
+import '../games/math/quick_subtraction_rules.dart';
+import '../games/math/quick_subtraction_screen.dart';
 import '../games/memory/card_match_rules.dart';
 import '../games/memory/card_match_screen.dart';
 import '../games/memory/memory_grid_screen.dart';
@@ -385,6 +389,14 @@ class _CogniviaAppState extends State<CogniviaApp> {
     ),
     GameDefinition.visualSearch => VisualSearchScreen(
       initialSeed: _seed(VisualSearchDeck.maxSeed),
+      store: widget.expansionStore,
+    ),
+    GameDefinition.subtraction => QuickSubtractionScreen(
+      initialSeed: _seed(SubtractionDeck.maxSeed),
+      store: widget.expansionStore,
+    ),
+    GameDefinition.multiplication => MultiplicationRushScreen(
+      initialSeed: _seed(MultiplicationDeck.maxSeed),
       store: widget.expansionStore,
     ),
     GameDefinition.dual => DualTaskScreen(

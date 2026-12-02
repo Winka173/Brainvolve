@@ -296,6 +296,18 @@ final _waterSessions = _ReferenceSessions(
   const WaterSessionConflict(),
 );
 
+final _multiplications = _ReferenceSessions(
+  MultiplicationDeck.gameId,
+  MultiplicationSession.decode,
+  const MultiplicationConflict(),
+);
+
+final _subtractions = _ReferenceSessions(
+  SubtractionDeck.gameId,
+  SubtractionSession.decode,
+  const SubtractionConflict(),
+);
+
 final _visualSearches = _ReferenceSessions(
   VisualSearchDeck.gameId,
   VisualSearchSession.decode,

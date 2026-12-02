@@ -128,6 +128,118 @@ mixin _ReferenceGameStore
       _transaction((db) => _visualSearches.discard(db, session));
 
   @override
+  Future<MultiplicationSession?> activeMultiplication() async =>
+      _multiplications.active(await _connect());
+
+  @override
+  Future<MultiplicationSession?> latestMultiplication() async =>
+      _multiplications.latest(await _connect());
+
+  @override
+  Future<MultiplicationSession> startMultiplication({
+    required int seed,
+    required MultiplicationTier tier,
+  }) => _transaction(
+    (db) => _multiplications.begin(
+      db,
+      (id) => MultiplicationSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<MultiplicationSession> saveMultiplication(
+    MultiplicationSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _multiplications.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<MultiplicationSession> saveMultiplicationTime(
+    MultiplicationSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _multiplications.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardMultiplication(MultiplicationSession session) =>
+      _transaction((db) => _multiplications.discard(db, session));
+
+  @override
+  Future<SubtractionSession?> activeSubtraction() async =>
+      _subtractions.active(await _connect());
+
+  @override
+  Future<SubtractionSession?> latestSubtraction() async =>
+      _subtractions.latest(await _connect());
+
+  @override
+  Future<SubtractionSession> startSubtraction({
+    required int seed,
+    required SubtractionTier tier,
+  }) => _transaction(
+    (db) => _subtractions.begin(
+      db,
+      (id) => SubtractionSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<SubtractionSession> saveSubtraction(
+    SubtractionSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _subtractions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<SubtractionSession> saveSubtractionTime(
+    SubtractionSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _subtractions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardSubtraction(SubtractionSession session) =>
+      _transaction((db) => _subtractions.discard(db, session));
+
+  @override
   Future<NumberSequenceSession?> activeNumberSequence() async =>
       _numberSequences.active(await _connect());
 

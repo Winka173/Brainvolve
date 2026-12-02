@@ -21,8 +21,12 @@ import '../../games/logic/number_sequence_rules.dart';
 import '../../games/logic/number_sequence_session.dart';
 import '../../games/logic/odd_one_out_rules.dart';
 import '../../games/logic/odd_one_out_session.dart';
+import '../../games/math/multiplication_rush_rules.dart';
+import '../../games/math/multiplication_rush_session.dart';
 import '../../games/math/quick_addition_rules.dart';
 import '../../games/math/quick_addition_session.dart';
+import '../../games/math/quick_subtraction_rules.dart';
+import '../../games/math/quick_subtraction_session.dart';
 import '../../games/memory/card_match_rules.dart';
 import '../../games/memory/card_match_session.dart';
 import '../../games/memory/memory_grid_rules.dart';
@@ -83,6 +87,8 @@ final class ProgressBackup {
     Iterable<SudokuSession>? sudokuSessions,
     Iterable<FocusTargetSession>? focusTargetSessions,
     Iterable<VisualSearchSession>? visualSearchSessions,
+    Iterable<SubtractionSession>? subtractionSessions,
+    Iterable<MultiplicationSession>? multiplicationSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -104,6 +110,8 @@ final class ProgressBackup {
          sudokuSessions,
          focusTargetSessions,
          visualSearchSessions,
+         subtractionSessions,
+         multiplicationSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -122,6 +130,8 @@ final class ProgressBackup {
              sudokuSessions != null ||
              focusTargetSessions != null ||
              visualSearchSessions != null ||
+             subtractionSessions != null ||
+             multiplicationSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -144,7 +154,9 @@ final class ProgressBackup {
     Iterable<OddOneOutSession>? oddOneOutSessions,
     Iterable<SudokuSession>? sudokuSessions,
     Iterable<FocusTargetSession>? focusTargetSessions,
-    Iterable<VisualSearchSession>? visualSearchSessions, {
+    Iterable<VisualSearchSession>? visualSearchSessions,
+    Iterable<SubtractionSession>? subtractionSessions,
+    Iterable<MultiplicationSession>? multiplicationSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -154,6 +166,12 @@ final class ProgressBackup {
            ? null
            : List.unmodifiable(additionAssessments),
        _scoped = scoped,
+       multiplicationSessions = multiplicationSessions == null
+           ? null
+           : List.unmodifiable(multiplicationSessions),
+       subtractionSessions = subtractionSessions == null
+           ? null
+           : List.unmodifiable(subtractionSessions),
        visualSearchSessions = visualSearchSessions == null
            ? null
            : List.unmodifiable(visualSearchSessions),
@@ -280,6 +298,8 @@ final class ProgressBackup {
     SudokuPuzzle.gameId,
     FocusTargetDeck.gameId,
     VisualSearchDeck.gameId,
+    SubtractionDeck.gameId,
+    MultiplicationDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -312,6 +332,8 @@ final class ProgressBackup {
   final List<SudokuSession>? sudokuSessions;
   final List<FocusTargetSession>? focusTargetSessions;
   final List<VisualSearchSession>? visualSearchSessions;
+  final List<SubtractionSession>? subtractionSessions;
+  final List<MultiplicationSession>? multiplicationSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -354,6 +376,8 @@ final class ProgressBackup {
     SudokuPuzzle.gameId: ?sudokuSessions,
     FocusTargetDeck.gameId: ?focusTargetSessions,
     VisualSearchDeck.gameId: ?visualSearchSessions,
+    SubtractionDeck.gameId: ?subtractionSessions,
+    MultiplicationDeck.gameId: ?multiplicationSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -571,6 +595,8 @@ final class ProgressBackup {
     final sudokus = <SudokuSession>[];
     final focusTargets = <FocusTargetSession>[];
     final searches = <VisualSearchSession>[];
+    final subtractions = <SubtractionSession>[];
+    final products = <MultiplicationSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -670,6 +696,14 @@ final class ProgressBackup {
         searches.add(VisualSearchSession.decode(value));
         continue;
       }
+      if (value['game'] == SubtractionDeck.gameId) {
+        subtractions.add(SubtractionSession.decode(value));
+        continue;
+      }
+      if (value['game'] == MultiplicationDeck.gameId) {
+        products.add(MultiplicationSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -767,6 +801,8 @@ final class ProgressBackup {
       games.contains(SudokuPuzzle.gameId) ? sudokus : null,
       games.contains(FocusTargetDeck.gameId) ? focusTargets : null,
       games.contains(VisualSearchDeck.gameId) ? searches : null,
+      games.contains(SubtractionDeck.gameId) ? subtractions : null,
+      games.contains(MultiplicationDeck.gameId) ? products : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

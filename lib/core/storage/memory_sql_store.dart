@@ -23,8 +23,12 @@ import '../../games/logic/number_sequence_rules.dart';
 import '../../games/logic/number_sequence_session.dart';
 import '../../games/logic/odd_one_out_rules.dart';
 import '../../games/logic/odd_one_out_session.dart';
+import '../../games/math/multiplication_rush_rules.dart';
+import '../../games/math/multiplication_rush_session.dart';
 import '../../games/math/quick_addition_rules.dart';
 import '../../games/math/quick_addition_session.dart';
+import '../../games/math/quick_subtraction_rules.dart';
+import '../../games/math/quick_subtraction_session.dart';
 import '../../games/memory/card_match_rules.dart';
 import '../../games/memory/card_match_session.dart';
 import '../../games/memory/memory_grid_rules.dart';
@@ -234,6 +238,8 @@ final class MemorySqlStore
       sudokuSessions: await _sudokuSessions.export(db),
       focusTargetSessions: await _focusTargets.export(db),
       visualSearchSessions: await _visualSearches.export(db),
+      subtractionSessions: await _subtractions.export(db),
+      multiplicationSessions: await _multiplications.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -301,6 +307,18 @@ final class MemorySqlStore
       backup.waterSessions,
       mode,
       _shouldAdvanceOrdered<WaterSession>,
+    );
+    final products = await _multiplications.restore(
+      db,
+      backup.multiplicationSessions,
+      mode,
+      _shouldAdvanceOrdered<MultiplicationSession>,
+    );
+    final subtraction = await _subtractions.restore(
+      db,
+      backup.subtractionSessions,
+      mode,
+      _shouldAdvanceOrdered<SubtractionSession>,
     );
     final visuals = await _visualSearches.restore(
       db,
@@ -388,6 +406,8 @@ final class MemorySqlStore
       sudoku,
       target,
       visuals,
+      subtraction,
+      products,
       dual,
       assessment,
     ];

@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. Seventeen free games now play end to end, including ten references and seven expansion games. Zero games have passed the production acceptance gates. The production directive specifies the remaining 138 mechanics. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. Nineteen free games now play end to end, including ten references and nine expansion games. Zero games have passed the production acceptance gates. The production directive specifies the remaining 136 games. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -15,6 +15,8 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | ATT02 | Attention | Color Conflict | Free | Separate two-example tutorial, timed and self-paced Free Play, three difficulty tiers, optional shape cues, saved responses and results. |
 | ATT03 | Attention | Visual Search | Free | Find exactly one matching glyph in arrays of 9, 16 or 20, with controlled similarity and durable results. |
 | MAT01 | Math | Quick Addition | Free | One unscored example, three self-paced tiers, numeric entry, saved responses, skip counts and results. |
+| MAT02 | Math | Quick Subtraction | Free | Calculate differences with borrowing and negative answers, review the exact arithmetic, and resume the graded question. |
+| MAT03 | Math | Multiplication Rush | Free | Type each product in progressively harder decks. Review accuracy, missed and skipped responses, and best streak. |
 | SPA01 | Spatial | Mental Rotation | Free | One unscored example, three self-paced tiers, exact scoring, saved results and feedback respecting reduced motion. |
 | SPD01 | Speed | Reaction Tap | Free | Untimed practice, scored timing tiers, keyboard/touch cues, and recovery of outcomes and measured times. |
 | LAN01 | Language | Word Builder | Free | English and Vietnamese tile construction, unscored tutorial, three scored tiers and saved words and results. |
@@ -101,6 +103,18 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Three tiers use 12 single-digit, 16 two-digit and 20 three-digit questions. The generator builds valid digit pairs for preselected carry profiles, then avoids repeating an unordered operand pair within a session. An independent integer oracle verified the operand sizes, carry counts, distinct pairs and results on 3,000 decks. [Rules](../lib/games/math/quick_addition_rules.dart) · [Independent tests](../test/quick_addition_rules_test.dart)
 - Score v1 gives `round(100 × correct / question count)`. Wrong answers and skips earn zero. Decimal, signed, alphabetic and out-of-format answers keep the question open. The game renders a localized spoken expression and exposes a numeric answer field. The browser check used keyboard events, including correction without clicking the field again. [Practice review](audit-evidence/web-quick-addition-practice-en.png) · [Vietnamese dark theme](audit-evidence/web-quick-addition-vi-dark.png)
 - Reproduce a deck with `dart run tools/validation/replay_quick_addition.dart 85 advanced`. Chrome and Android solved the visible equations at 100/100, restored the next question after restart and reopened the completed result. Backup version 4 includes the saved raw input and relevant game scope. Full history browsing, adaptive integration, audio, haptics and hardware validation remain open. [Chrome saved result](audit-evidence/web-quick-addition-persisted-result-en.png) · [Android recovery](audit-evidence/android-quick-addition-recovery.png)
+
+## MAT02 Quick Subtraction
+
+- Choose the exact difference of the displayed integers. Starter, Standard and Advanced have 8, 10 and 12 questions, with operands capped at 9, 99 and 999. Standard has two negative results and five borrowing examples. Advanced has four negative results and eight borrowing examples. The tutorial explains one borrowing operation. [Generator](../lib/games/math/quick_subtraction_rules.dart) · [Vietnamese practice](audit-evidence/web-quick-subtraction-practice-vi-dark.png)
+- An independent oracle checked 3,000 seeded decks for distinct expressions, an exact answer among four choices and the expected borrowing and sign distributions. Score v1 is the percentage of correct differences rounded to an integer. [Oracle](../test/quick_subtraction_rules_test.dart) · [Storage tests](../test/quick_subtraction_storage_test.dart)
+- Chrome completed twelve Advanced questions from the visible operands, including all four negative results. One intentional miss scored 92/100. Offline reload retained the exact question and grade. A real v18 archive transferred the same result into a fresh browser profile. An Android API 35 emulator completed eight Starter questions and recovered the exact grade and 100/100 result after force-stop. [Recovered grade](audit-evidence/web-quick-subtraction-recovered-review-en.png) · [Android result](audit-evidence/android-quick-subtraction-result.png) · [Harness](../tools/qa/quick_subtraction_smoke.py)
+
+## MAT03 Multiplication Rush
+
+- Enter the exact product or choose to skip it. Starter, Standard and Advanced contain 8, 12 and 16 products with factors up to 9, 18 and 35. Each deck moves from smaller factors to a harder group without repeating a commutative pair. The unscored example uses 6 × 7. [Rules](../lib/games/math/multiplication_rush_rules.dart) · [Vietnamese example](audit-evidence/web-multiplication-rush-practice-vi-dark.png)
+- Score v1 rounds the percentage of correct products. A miss or skip breaks the streak. Sessions record them separately. The answer field rejects strings containing signs and other non-digits, so a pasted negative number cannot become a correct positive answer. The round waits for the player's input. [Independent oracle](../test/multiplication_rush_rules_test.dart) · [Storage regression](../test/multiplication_rush_storage_test.dart)
+- Chrome independently computed the products of sixteen Advanced questions. One miss and one skip yielded 88/100 with a best streak of 13. Offline recovery kept the exact submitted answer and streak, and a fresh profile reopened the same result from a real v18 archive. [Recovered review](audit-evidence/web-multiplication-rush-recovered-review-en.png) · [Web result](audit-evidence/web-multiplication-rush-result-en.png) · [Harness](../tools/qa/multiplication_rush_smoke.py)
 
 ## SPA01 Mental Rotation
 

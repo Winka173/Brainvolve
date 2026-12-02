@@ -6,7 +6,9 @@ import '../logic/logic_grid_rules.dart';
 import '../logic/mini_sudoku_rules.dart';
 import '../logic/number_sequence_rules.dart';
 import '../logic/odd_one_out_rules.dart';
+import '../math/multiplication_rush_rules.dart';
 import '../math/quick_addition_rules.dart';
+import '../math/quick_subtraction_rules.dart';
 import '../memory/card_match_rules.dart';
 import '../memory/memory_grid_rules.dart';
 import '../memory/memory_session_store.dart';
@@ -146,6 +148,26 @@ enum GameDefinition {
     scoreVersion: AdditionRun.scoreVersion,
     cues: {GameCue.number},
     inputs: {..._buttonInput, GameInput.text},
+  ),
+  subtraction(
+    SubtractionDeck.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.math,
+    generatorVersion: SubtractionDeck.generatorVersion,
+    scoreVersion: SubtractionRun.scoreVersion,
+    cues: {GameCue.number},
+    dailyTraining: false,
+  ),
+  multiplication(
+    MultiplicationDeck.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.math,
+    secondary: {SkillAxis.speed},
+    generatorVersion: MultiplicationDeck.generatorVersion,
+    scoreVersion: MultiplicationRun.scoreVersion,
+    cues: {GameCue.number},
+    inputs: {..._buttonInput, GameInput.text},
+    dailyTraining: false,
   ),
   rotation(
     RotationPuzzle.gameId,
