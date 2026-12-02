@@ -1,0 +1,7 @@
+# Scoring and personal records
+
+Each game persists validated typed inputs and replays the versioned formula from its rules file. Per-title formulas and numeric limits are documented with the game registry. Memory Grid totals five rounds with up to 100 points each. Reports preserve the original scale, including Memory Grid's 500 possible points and the current 100-point reference scores. [Scoring formula references](GAME_REGISTRY.md) · [History query](../lib/core/storage/completed_game_history_sql.dart)
+
+Practice, in-progress, discarded and unsaved temporary play are excluded from scored history, Journey and personal bests. Personal bests compare a single title using the same difficulty, timed status, game variant and scoring version. Color Conflict keeps shape-cue and ink-only records distinct. Word Builder keeps English and Vietnamese records distinct. The newest completion wins a score tie. [Personal record comparison](../lib/features/insights/personal_records.dart) · [Data export](HISTORY_EXPORT.md)
+
+Timed scores use the game's monotonic clock and invalid-sample rules. A valid measured response time describes the device and conditions in which it was recorded. Use the per-title timed results for current metrics. Platform input-to-display latency, training duration, trends, richer export and an optional assessment remain open. [Speed and multitasking rules](GAME_REGISTRY.md#spd01-reaction-tap) · [Audit](PRODUCTION_AUDIT.md)

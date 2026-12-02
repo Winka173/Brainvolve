@@ -6,13 +6,12 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/session_storage_state.dart';
 import 'mental_rotation_board.dart';
 import 'mental_rotation_rules.dart';
 import 'mental_rotation_session.dart';
 
 enum _Stage { setup, puzzle, paused, result }
-
-enum _SaveStatus { unavailable, failed, changed }
 
 class MentalRotationScreen extends StatefulWidget {
   const MentalRotationScreen({
@@ -28,7 +27,8 @@ class MentalRotationScreen extends StatefulWidget {
   State<MentalRotationScreen> createState() => _MentalRotationScreenState();
 }
 
-class _MentalRotationScreenState extends State<MentalRotationScreen> {
+class _MentalRotationScreenState
+    extends SessionStorageState<MentalRotationScreen, RotationSessionConflict> {
   static final _example = RotationPuzzle.generate(
     seed: 73,
     tier: RotationTier.starter,
@@ -41,15 +41,11 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
   RotationRun? _run;
   RotationResult? _grade;
   bool _confirming = false;
-  bool _busy = false;
   bool _temporary = false;
   bool _restored = false;
-  _SaveStatus? _saveStatus;
   RotationSession? _session;
   RotationSession? _lastResult;
   int? _pendingSelection;
-
-  bool get _locked => _busy || _saveStatus == _SaveStatus.changed;
 
   bool get _inProgress => _stage == _Stage.puzzle || _stage == _Stage.paused;
   bool get _practice => _run == null;
@@ -67,7 +63,7 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
     super.dispose();
   }
 
-  Future<void> _load() => _storageAction(() async {
+  Future<void> _load() => storeSession(() async {
     final active = await widget.store.activeRotation();
     final latest = await widget.store.latestRotationResult();
     if (!mounted) return;
@@ -84,32 +80,11 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
     });
   }, opening: true);
 
-  Future<void> _storageAction(
-    Future<void> Function() action, {
-    bool opening = false,
-  }) async {
-    if (_busy) return;
-    setState(() {
-      _busy = true;
-      _saveStatus = null;
-    });
-    try {
-      await action();
-    } on RotationSessionConflict {
-      if (mounted) setState(() => _saveStatus = _SaveStatus.changed);
-    } on Exception {
-      if (!mounted) return;
-      setState(() {
-        _saveStatus = opening ? _SaveStatus.unavailable : _SaveStatus.failed;
-        if (opening) {
-          _pendingSelection = null;
-          _session = null;
-          _stage = _Stage.setup;
-        }
-      });
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
+  @override
+  void onStorageUnavailable() {
+    _session = null;
+    _pendingSelection = null;
+    _stage = _Stage.setup;
   }
 
   void _apply(RotationSession session) {
@@ -142,7 +117,7 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
       });
       return;
     }
-    await _storageAction(() async {
+    await storeSession(() async {
       final session = await widget.store.startRotation(seed: seed, tier: _tier);
       if (!mounted) return;
       setState(() {
@@ -165,7 +140,7 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
   void _choose(int index) {
     if (_grade != null ||
         _stage != _Stage.puzzle ||
-        _locked ||
+        storageLocked ||
         _pendingSelection != null) {
       return;
     }
@@ -180,7 +155,7 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
     FeedbackAudio.outcome(context, correct: _grade!.correct);
   }
 
-  Future<void> _saveSelection() => _storageAction(() async {
+  Future<void> _saveSelection() => storeSession(() async {
     final index = _pendingSelection!;
     final saved = await widget.store.saveRotation(_session!, index);
     if (!mounted) return;
@@ -218,7 +193,7 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
   });
 
   Future<void> _confirmLeave(AppLocalizations copy) async {
-    if (!_inProgress || _confirming || _busy || _session != null) return;
+    if (!_inProgress || _confirming || storageBusy || _session != null) return;
     _confirming = true;
     final wasPaused = _stage == _Stage.paused;
     _pause();
@@ -251,7 +226,7 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
 
   Future<void> _discard(AppLocalizations copy) async {
     final session = _session;
-    if (session == null || _locked) return;
+    if (session == null || storageLocked) return;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -270,7 +245,7 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
       ),
     );
     if (!mounted || confirmed != true) return;
-    await _storageAction(() async {
+    await storeSession(() async {
       await widget.store.discardRotation(session);
       if (!mounted) return;
       setState(() {
@@ -285,7 +260,7 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return PopScope<void>(
-      canPop: !_busy && (!_inProgress || _session != null),
+      canPop: !storageBusy && (!_inProgress || _session != null),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _confirmLeave(copy);
       },
@@ -311,8 +286,8 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (_saveStatus case final status?) _notice(copy, status),
-                    if (_busy && _stage == _Stage.setup)
+                    if (saveStatus case final status?) _notice(copy, status),
+                    if (storageBusy && _stage == _Stage.setup)
                       Center(
                         child: CircularProgressIndicator(
                           semanticsLabel: copy.loadingSession,
@@ -335,7 +310,7 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
     );
   }
 
-  Widget _notice(AppLocalizations copy, _SaveStatus status) => Padding(
+  Widget _notice(AppLocalizations copy, SessionSaveStatus status) => Padding(
     padding: const EdgeInsets.only(bottom: 12),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -343,19 +318,19 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
         Semantics(
           liveRegion: true,
           child: Text(switch (status) {
-            _SaveStatus.unavailable => copy.storageUnavailable,
-            _SaveStatus.failed => copy.storageWriteFailed,
-            _SaveStatus.changed => copy.storageChanged,
+            SessionSaveStatus.unavailable => copy.storageUnavailable,
+            SessionSaveStatus.failed => copy.storageWriteFailed,
+            SessionSaveStatus.changed => copy.storageChanged,
           }),
         ),
-        if (status != _SaveStatus.failed)
+        if (status != SessionSaveStatus.failed)
           TextButton(
-            onPressed: _busy ? null : _load,
+            onPressed: storageBusy ? null : _load,
             child: Text(copy.reloadSession),
           )
         else if (_pendingSelection != null)
           TextButton(
-            onPressed: _busy ? null : _saveSelection,
+            onPressed: storageBusy ? null : _saveSelection,
             child: Text(copy.retrySaveAnswer),
           ),
       ],
@@ -404,7 +379,7 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
                   RotationTier.advanced => copy.advanced,
                 }),
                 selected: _tier == tier,
-                onSelected: _locked
+                onSelected: storageLocked
                     ? null
                     : (_) => setState(() => _tier = tier),
               ),
@@ -413,30 +388,30 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
         const SizedBox(height: 6),
         Text(copy.rotationDifficulty(_tier.rounds, _tier.cells)),
         const SizedBox(height: 16),
-        if (_saveStatus == _SaveStatus.unavailable || _temporary)
+        if (saveStatus == SessionSaveStatus.unavailable || _temporary)
           FilledButton(
-            onPressed: _locked
+            onPressed: storageLocked
                 ? null
                 : () {
                     _temporary = true;
-                    _saveStatus = null;
+                    clearStorageNotice();
                     _start();
                   },
             child: Text(copy.logicTemporary),
           )
         else
           FilledButton(
-            onPressed: _locked ? null : _start,
+            onPressed: storageLocked ? null : _start,
             child: Text(copy.start),
           ),
         const SizedBox(height: 8),
         OutlinedButton(
-          onPressed: _locked ? null : () => _start(practice: true),
+          onPressed: storageLocked ? null : () => _start(practice: true),
           child: Text(copy.tutorial),
         ),
         if (_lastResult case final result?)
           TextButton(
-            onPressed: _locked
+            onPressed: storageLocked
                 ? null
                 : () => setState(() {
                     _apply(result);
@@ -626,7 +601,7 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
         : colors.onSurface;
     return OutlinedButton(
       key: ValueKey('rotation-option-$index'),
-      onPressed: grade == null && !_locked && _pendingSelection == null
+      onPressed: grade == null && !storageLocked && _pendingSelection == null
           ? () => _choose(index)
           : null,
       style: OutlinedButton.styleFrom(
@@ -676,12 +651,12 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
       ),
       const SizedBox(height: 20),
       FilledButton(
-        onPressed: _locked ? null : _resume,
+        onPressed: storageLocked ? null : _resume,
         child: Text(copy.resume),
       ),
       if (_session != null && _session!.completedMs == null)
         TextButton(
-          onPressed: _locked ? null : () => _discard(copy),
+          onPressed: storageLocked ? null : () => _discard(copy),
           child: Text(copy.discardSession),
         ),
     ],
@@ -726,12 +701,12 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
           const SizedBox(height: 14),
         ],
         FilledButton(
-          onPressed: _locked ? null : () => _start(freshSeed: true),
+          onPressed: storageLocked ? null : () => _start(freshSeed: true),
           child: Text(copy.playAnotherSession),
         ),
         const SizedBox(height: 8),
         OutlinedButton(
-          onPressed: _locked
+          onPressed: storageLocked
               ? null
               : () => setState(() {
                   _session = null;

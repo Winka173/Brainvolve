@@ -9,13 +9,14 @@ Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Gri
 ## Advance the shared framework and reference acceptance
 
 1. Run `flutter pub get --offline`, `flutter gen-l10n`, and `flutter test --no-pub --coverage --reporter expanded` at the workspace root. Use ordinary `flutter pub get` if the pub cache is empty. The verified versions are Flutter 3.44.9 and Dart 3.12.2. Keep the Windows release build and the Flutter native test run sequential because both use the SQLite native asset staging directory.
-2. Review the shared session lifecycle and extract one repeated recovery path into a typed contract before expanding the catalog. Keep per-game scoring clocks independent. Trends, active training time, onboarding and broader modes remain open. [Lifecycle finding](PRODUCTION_AUDIT.md#aud-037)
+2. Five reference screens share checkpoint serialization and typed failure recovery. Continue toward a full lifecycle contract using the high-risk timed references and their exact browser regressions. Keep per-game scoring clocks independent. Trends, active training time, onboarding and broader modes remain open. [Lifecycle finding](PRODUCTION_AUDIT.md#aud-037)
 3. Review the playable games against the §23 reference acceptance gates before expanding beyond the ten reference titles. [Reference review matrix](REFERENCE_ACCEPTANCE.md)
 
 ## Reproduce verified checks
 
 ```powershell
 flutter analyze --no-pub lib test tools
+python tools/asset_pipeline/validate_assets.py
 flutter test --no-pub --coverage --reporter expanded
 dart run tools/validation/replay_memory_grid.dart 1 starter
 dart run tools/validation/replay_logic_grid.dart 23 advanced

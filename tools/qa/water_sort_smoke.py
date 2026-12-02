@@ -12,6 +12,7 @@ from xml.etree import ElementTree
 
 from playwright.sync_api import expect, sync_playwright
 
+from settings_smoke import click
 from web_smoke import QuietHandler, button, capture, enable_semantics, press, start_page
 
 
@@ -77,9 +78,7 @@ def chrome(build, evidence):
                 def pour(move):
                     for index in move:
                         control = page.get_by_role("button", name=re.compile(rf"^Tube {index}:"))
-                        expect(control).to_be_enabled()
-                        legend = TUBE_LABEL.search(control.aria_snapshot()).group()
-                        press(page, legend)
+                        click(page, control)
 
                 pour(path[0])
                 expect(page.get_by_text("Pours: 1", exact=True)).to_be_visible()
@@ -93,9 +92,11 @@ def chrome(build, evidence):
                 expect(tubes).to_have_count(5)
                 assert parse([control.aria_snapshot() for control in tubes.all()]) == poured
                 press(page, "Undo pour")
+                expect(button(page, "Undo pour")).to_be_disabled()
                 assert parse([control.aria_snapshot() for control in tubes.all()]) == initial
-                for move in path:
+                for count, move in enumerate(path, 2):
                     pour(move)
+                    expect(page.get_by_text(f"Pours: {count}", exact=True)).to_be_visible()
                 press(page, "See results")
                 expect(page.get_by_role("heading", name="All colors sorted")).to_be_visible()
                 expect(page.get_by_text(re.compile(rf"^{len(path) + 1} pours used · Reference solution: \d+ pours$"))).to_be_visible()

@@ -4,6 +4,7 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/session_storage_state.dart';
 import 'water_sort_rules.dart';
 import 'water_sort_session.dart';
 import 'water_sort_tube.dart';
@@ -11,8 +12,6 @@ import 'water_sort_tube.dart';
 enum _Stage { setup, puzzle, paused, result }
 
 enum _Notice { source, empty, blocked, moved, undo }
-
-enum _SaveStatus { unavailable, failed, changed }
 
 class WaterSortScreen extends StatefulWidget {
   const WaterSortScreen({
@@ -28,7 +27,8 @@ class WaterSortScreen extends StatefulWidget {
   State<WaterSortScreen> createState() => _WaterSortScreenState();
 }
 
-class _WaterSortScreenState extends State<WaterSortScreen> {
+class _WaterSortScreenState
+    extends SessionStorageState<WaterSortScreen, WaterSessionConflict> {
   late int _seed = widget.initialSeed;
   late final AppLifecycleListener _lifecycle;
   WaterTier _tier = WaterTier.starter;
@@ -39,15 +39,12 @@ class _WaterSortScreenState extends State<WaterSortScreen> {
   int _transferred = 0;
   bool _practice = false;
   bool _confirming = false;
-  bool _busy = false;
   bool _temporary = false;
   bool _restored = false;
   WaterSession? _session;
   WaterSession? _lastResult;
   WaterAction? _pending;
-  _SaveStatus? _saveStatus;
 
-  bool get _locked => _busy || _saveStatus == _SaveStatus.changed;
   bool get _atLimit => !(_session?.hasRoom ?? true);
 
   bool get _inProgress => _stage == _Stage.puzzle || _stage == _Stage.paused;
@@ -65,7 +62,7 @@ class _WaterSortScreenState extends State<WaterSortScreen> {
     super.dispose();
   }
 
-  Future<void> _load() => _storageAction(() async {
+  Future<void> _load() => storeSession(() async {
     final active = await widget.store.activeWater();
     final latest = await widget.store.latestWaterResult();
     if (!mounted) return;
@@ -84,32 +81,11 @@ class _WaterSortScreenState extends State<WaterSortScreen> {
     });
   }, opening: true);
 
-  Future<void> _storageAction(
-    Future<void> Function() action, {
-    bool opening = false,
-  }) async {
-    if (_busy) return;
-    setState(() {
-      _busy = true;
-      _saveStatus = null;
-    });
-    try {
-      await action();
-    } on WaterSessionConflict {
-      if (mounted) setState(() => _saveStatus = _SaveStatus.changed);
-    } on Exception {
-      if (!mounted) return;
-      setState(() {
-        _saveStatus = opening ? _SaveStatus.unavailable : _SaveStatus.failed;
-        if (opening) {
-          _session = null;
-          _pending = null;
-          _stage = _Stage.setup;
-        }
-      });
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
+  @override
+  void onStorageUnavailable() {
+    _session = null;
+    _pending = null;
+    _stage = _Stage.setup;
   }
 
   void _apply(WaterSession session) {
@@ -144,7 +120,7 @@ class _WaterSortScreenState extends State<WaterSortScreen> {
       });
       return;
     }
-    await _storageAction(() async {
+    await storeSession(() async {
       final session = await widget.store.startWater(seed: seed, tier: _tier);
       if (!mounted) return;
       setState(() {
@@ -165,7 +141,7 @@ class _WaterSortScreenState extends State<WaterSortScreen> {
     final source = _selected;
     if (_stage != _Stage.puzzle ||
         run.board.solved ||
-        _locked ||
+        storageLocked ||
         _pending != null ||
         _atLimit) {
       return;
@@ -197,7 +173,7 @@ class _WaterSortScreenState extends State<WaterSortScreen> {
   }
 
   void _act(WaterAction action) {
-    if (_locked || _pending != null) return;
+    if (storageLocked || _pending != null) return;
     if (_session == null) {
       setState(() {
         switch (action) {
@@ -217,7 +193,7 @@ class _WaterSortScreenState extends State<WaterSortScreen> {
     }
   }
 
-  Future<void> _save() => _storageAction(() async {
+  Future<void> _save() => storeSession(() async {
     final action = _pending!;
     final saved = await widget.store.saveWater(_session!, action);
     if (!mounted) return;
@@ -282,7 +258,7 @@ class _WaterSortScreenState extends State<WaterSortScreen> {
   });
 
   Future<void> _leave(AppLocalizations copy) async {
-    if (!_inProgress || _confirming || _busy || _session != null) return;
+    if (!_inProgress || _confirming || storageBusy || _session != null) return;
     _confirming = true;
     final alreadyPaused = _stage == _Stage.paused;
     _pause();
@@ -315,7 +291,7 @@ class _WaterSortScreenState extends State<WaterSortScreen> {
 
   Future<void> _discard(AppLocalizations copy) async {
     final session = _session;
-    if (session == null || _locked) return;
+    if (session == null || storageLocked) return;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -334,7 +310,7 @@ class _WaterSortScreenState extends State<WaterSortScreen> {
       ),
     );
     if (!mounted || confirmed != true) return;
-    await _storageAction(() async {
+    await storeSession(() async {
       await widget.store.discardWater(session);
       if (!mounted) return;
       setState(() {
@@ -349,7 +325,7 @@ class _WaterSortScreenState extends State<WaterSortScreen> {
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return PopScope<void>(
-      canPop: !_busy && (!_inProgress || _session != null),
+      canPop: !storageBusy && (!_inProgress || _session != null),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _leave(copy);
       },
@@ -375,9 +351,9 @@ class _WaterSortScreenState extends State<WaterSortScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (_saveStatus case final status?)
+                    if (saveStatus case final status?)
                       _saveNotice(copy, status),
-                    if (_busy && _stage == _Stage.setup)
+                    if (storageBusy && _stage == _Stage.setup)
                       Center(
                         child: CircularProgressIndicator(
                           semanticsLabel: copy.loadingSession,
@@ -400,32 +376,33 @@ class _WaterSortScreenState extends State<WaterSortScreen> {
     );
   }
 
-  Widget _saveNotice(AppLocalizations copy, _SaveStatus status) => Padding(
-    padding: const EdgeInsets.only(bottom: 12),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Semantics(
-          liveRegion: true,
-          child: Text(switch (status) {
-            _SaveStatus.unavailable => copy.storageUnavailable,
-            _SaveStatus.failed => copy.storageWriteFailed,
-            _SaveStatus.changed => copy.storageChanged,
-          }),
+  Widget _saveNotice(AppLocalizations copy, SessionSaveStatus status) =>
+      Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Semantics(
+              liveRegion: true,
+              child: Text(switch (status) {
+                SessionSaveStatus.unavailable => copy.storageUnavailable,
+                SessionSaveStatus.failed => copy.storageWriteFailed,
+                SessionSaveStatus.changed => copy.storageChanged,
+              }),
+            ),
+            if (status != SessionSaveStatus.failed)
+              TextButton(
+                onPressed: storageBusy ? null : _load,
+                child: Text(copy.reloadSession),
+              )
+            else if (_pending != null)
+              TextButton(
+                onPressed: storageBusy ? null : _save,
+                child: Text(copy.retrySavingProgress),
+              ),
+          ],
         ),
-        if (status != _SaveStatus.failed)
-          TextButton(
-            onPressed: _busy ? null : _load,
-            child: Text(copy.reloadSession),
-          )
-        else if (_pending != null)
-          TextButton(
-            onPressed: _busy ? null : _save,
-            child: Text(copy.retrySavingProgress),
-          ),
-      ],
-    ),
-  );
+      );
 
   Widget _setup(AppLocalizations copy) {
     final theme = Theme.of(context);
@@ -469,7 +446,7 @@ class _WaterSortScreenState extends State<WaterSortScreen> {
                   WaterTier.advanced => copy.advanced,
                 }),
                 selected: tier == _tier,
-                onSelected: _locked
+                onSelected: storageLocked
                     ? null
                     : (_) => setState(() => _tier = tier),
               ),
@@ -478,30 +455,30 @@ class _WaterSortScreenState extends State<WaterSortScreen> {
         const SizedBox(height: 8),
         Text(copy.waterDifficulty(_tier.colors, _tier.capacity)),
         const SizedBox(height: 14),
-        if (_saveStatus == _SaveStatus.unavailable || _temporary)
+        if (saveStatus == SessionSaveStatus.unavailable || _temporary)
           FilledButton(
-            onPressed: _locked
+            onPressed: storageLocked
                 ? null
                 : () {
                     _temporary = true;
-                    _saveStatus = null;
+                    clearStorageNotice();
                     _start();
                   },
             child: Text(copy.logicTemporary),
           )
         else
           FilledButton(
-            onPressed: _locked ? null : _start,
+            onPressed: storageLocked ? null : _start,
             child: Text(copy.logicStart),
           ),
         const SizedBox(height: 8),
         OutlinedButton(
-          onPressed: _locked ? null : () => _start(practice: true),
+          onPressed: storageLocked ? null : () => _start(practice: true),
           child: Text(copy.tutorial),
         ),
         if (_lastResult case final result?)
           TextButton(
-            onPressed: _locked
+            onPressed: storageLocked
                 ? null
                 : () => setState(() {
                     _apply(result);
@@ -569,7 +546,11 @@ class _WaterSortScreenState extends State<WaterSortScreen> {
                       volume: tube,
                       capacity: board.capacity,
                       selected: _selected == index,
-                      onPress: solved || _locked || _pending != null || _atLimit
+                      onPress:
+                          solved ||
+                              storageLocked ||
+                              _pending != null ||
+                              _atLimit
                           ? null
                           : () => _pick(index),
                     ),
@@ -597,13 +578,16 @@ class _WaterSortScreenState extends State<WaterSortScreen> {
             children: [
               OutlinedButton(
                 onPressed:
-                    run.canUndo && !_locked && _pending == null && !_atLimit
+                    run.canUndo &&
+                        !storageLocked &&
+                        _pending == null &&
+                        !_atLimit
                     ? _undo
                     : null,
                 child: Text(copy.waterUndo, textAlign: TextAlign.center),
               ),
               TextButton(
-                onPressed: _locked || _pending != null
+                onPressed: storageLocked || _pending != null
                     ? null
                     : _practice
                     ? () => setState(() => _stage = _Stage.setup)
@@ -640,12 +624,12 @@ class _WaterSortScreenState extends State<WaterSortScreen> {
       ),
       const SizedBox(height: 20),
       FilledButton(
-        onPressed: _locked ? null : _resume,
+        onPressed: storageLocked ? null : _resume,
         child: Text(copy.resume),
       ),
       if (_session != null && _session!.completedMs == null)
         TextButton(
-          onPressed: _locked ? null : () => _discard(copy),
+          onPressed: storageLocked ? null : () => _discard(copy),
           child: Text(copy.discardSession),
         ),
     ],
@@ -690,12 +674,12 @@ class _WaterSortScreenState extends State<WaterSortScreen> {
           const SizedBox(height: 14),
         ],
         FilledButton(
-          onPressed: _locked ? null : () => _start(freshSeed: true),
+          onPressed: storageLocked ? null : () => _start(freshSeed: true),
           child: Text(copy.logicNext),
         ),
         const SizedBox(height: 8),
         OutlinedButton(
-          onPressed: _locked
+          onPressed: storageLocked
               ? null
               : () => setState(() {
                   _session = null;

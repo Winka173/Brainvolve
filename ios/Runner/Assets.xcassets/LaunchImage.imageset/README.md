@@ -1,5 +1,3 @@
-# Launch Screen Assets
+# Cognivia launch assets
 
-You can customize the launch screen with your own desired assets by replacing the image files in this directory.
-
-You can also do it by opening your Flutter project's Xcode project with `open ios/Runner.xcworkspace`, selecting `Runner/Assets.xcassets` in the Project Navigator and dropping in the desired images.
+These first-party marks are generated from the same source as the Cognivia launcher icons. Run `python tools/asset_pipeline/render_app_icons.py` from the project root. The storyboard uses an 88-point mark with 1×, 2× and 3× raster variants.

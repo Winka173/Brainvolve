@@ -9,12 +9,11 @@ import '../../core/audio/feedback_cue.dart';
 import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/session_storage_state.dart';
 import 'reaction_tap_rules.dart';
 import 'reaction_tap_session.dart';
 
 enum _Stage { setup, ready, trial, saving, feedback, paused, result }
-
-enum _SaveStatus { unavailable, failed, changed }
 
 class ReactionTapScreen extends StatefulWidget {
   const ReactionTapScreen({
@@ -32,7 +31,8 @@ class ReactionTapScreen extends StatefulWidget {
   State<ReactionTapScreen> createState() => _ReactionTapScreenState();
 }
 
-class _ReactionTapScreenState extends State<ReactionTapScreen> {
+class _ReactionTapScreenState
+    extends SessionStorageState<ReactionTapScreen, ReactionSessionConflict> {
   late int _seed = widget.initialSeed;
   late final Duration Function() _now;
   late final AppLifecycleListener _lifecycle;
@@ -48,15 +48,11 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
   bool _practice = false;
   bool _focused = false;
   bool _confirming = false;
-  bool _busy = false;
   bool _temporary = false;
   bool _restored = false;
-  _SaveStatus? _saveStatus;
   ReactionSession? _session;
   ReactionSession? _lastResult;
   ReactionResult? _pending;
-
-  bool get _locked => _busy || _saveStatus == _SaveStatus.changed;
 
   bool get _inProgress => _stage != _Stage.setup && _stage != _Stage.result;
 
@@ -77,7 +73,7 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
     super.dispose();
   }
 
-  Future<void> _load() => _storageAction(() async {
+  Future<void> _load() => storeSession(() async {
     final active = await widget.store.activeReaction();
     final latest = await widget.store.latestReactionResult();
     if (!mounted) return;
@@ -94,32 +90,11 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
     });
   }, opening: true);
 
-  Future<void> _storageAction(
-    Future<void> Function() action, {
-    bool opening = false,
-  }) async {
-    if (_busy) return;
-    setState(() {
-      _busy = true;
-      _saveStatus = null;
-    });
-    try {
-      await action();
-    } on ReactionSessionConflict {
-      if (mounted) setState(() => _saveStatus = _SaveStatus.changed);
-    } on Exception {
-      if (!mounted) return;
-      setState(() {
-        _saveStatus = opening ? _SaveStatus.unavailable : _SaveStatus.failed;
-        if (opening) {
-          _pending = null;
-          _session = null;
-          _stage = _Stage.setup;
-        }
-      });
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
+  @override
+  void onStorageUnavailable() {
+    _session = null;
+    _pending = null;
+    _stage = _Stage.setup;
   }
 
   void _apply(ReactionSession session) {
@@ -157,7 +132,7 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
       });
       return;
     }
-    await _storageAction(() async {
+    await storeSession(() async {
       final session = await widget.store.startReaction(seed: seed, tier: _tier);
       if (!mounted) return;
       setState(() {
@@ -254,7 +229,7 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
     _showFeedback(result);
   }
 
-  Future<void> _commit() => _storageAction(() async {
+  Future<void> _commit() => storeSession(() async {
     final result = _pending!;
     final saved = await widget.store.saveReaction(_session!, result);
     if (!mounted) return;
@@ -321,7 +296,7 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
   });
 
   Future<void> _leave(AppLocalizations copy) async {
-    if (!_inProgress || _confirming || _busy || _session != null) return;
+    if (!_inProgress || _confirming || storageBusy || _session != null) return;
     _confirming = true;
     final alreadyPaused = _stage == _Stage.paused;
     _pause();
@@ -354,7 +329,7 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
 
   Future<void> _discard(AppLocalizations copy) async {
     final session = _session;
-    if (session == null || _locked) return;
+    if (session == null || storageLocked) return;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -373,7 +348,7 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
       ),
     );
     if (!mounted || confirmed != true) return;
-    await _storageAction(() async {
+    await storeSession(() async {
       await widget.store.discardReaction(session);
       if (!mounted) return;
       setState(() {
@@ -388,7 +363,7 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return PopScope<void>(
-      canPop: !_busy && (!_inProgress || _session != null),
+      canPop: !storageBusy && (!_inProgress || _session != null),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _leave(copy);
       },
@@ -414,8 +389,8 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (_saveStatus case final status?) _notice(copy, status),
-                    if (_busy &&
+                    if (saveStatus case final status?) _notice(copy, status),
+                    if (storageBusy &&
                         (_stage == _Stage.setup || _stage == _Stage.saving))
                       Center(
                         child: CircularProgressIndicator(
@@ -444,7 +419,7 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
     );
   }
 
-  Widget _notice(AppLocalizations copy, _SaveStatus status) => Padding(
+  Widget _notice(AppLocalizations copy, SessionSaveStatus status) => Padding(
     padding: const EdgeInsets.only(bottom: 12),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -452,19 +427,19 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
         Semantics(
           liveRegion: true,
           child: Text(switch (status) {
-            _SaveStatus.unavailable => copy.storageUnavailable,
-            _SaveStatus.failed => copy.storageWriteFailed,
-            _SaveStatus.changed => copy.storageChanged,
+            SessionSaveStatus.unavailable => copy.storageUnavailable,
+            SessionSaveStatus.failed => copy.storageWriteFailed,
+            SessionSaveStatus.changed => copy.storageChanged,
           }),
         ),
-        if (status != _SaveStatus.failed)
+        if (status != SessionSaveStatus.failed)
           TextButton(
-            onPressed: _busy ? null : _load,
+            onPressed: storageBusy ? null : _load,
             child: Text(copy.reloadSession),
           )
         else if (_pending != null)
           TextButton(
-            onPressed: _busy ? null : _commit,
+            onPressed: storageBusy ? null : _commit,
             child: Text(copy.retrySaveAnswer),
           ),
       ],
@@ -513,7 +488,7 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
                   ReactionTier.advanced => copy.advanced,
                 }),
                 selected: tier == _tier,
-                onSelected: _locked
+                onSelected: storageLocked
                     ? null
                     : (_) => setState(() => _tier = tier),
               ),
@@ -522,30 +497,30 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
         const SizedBox(height: 6),
         Text(copy.reactionTierInfo(_tier.rounds, _tier.windowMs / 1000)),
         const SizedBox(height: 12),
-        if (_saveStatus == _SaveStatus.unavailable || _temporary)
+        if (saveStatus == SessionSaveStatus.unavailable || _temporary)
           FilledButton(
-            onPressed: _locked
+            onPressed: storageLocked
                 ? null
                 : () {
                     _temporary = true;
-                    _saveStatus = null;
+                    clearStorageNotice();
                     _start();
                   },
             child: Text(copy.logicTemporary),
           )
         else
           FilledButton(
-            onPressed: _locked ? null : _start,
+            onPressed: storageLocked ? null : _start,
             child: Text(copy.start),
           ),
         const SizedBox(height: 8),
         OutlinedButton(
-          onPressed: _locked ? null : () => _start(practice: true),
+          onPressed: storageLocked ? null : () => _start(practice: true),
           child: Text(copy.tutorial),
         ),
         if (_lastResult case final result?)
           TextButton(
-            onPressed: _locked
+            onPressed: storageLocked
                 ? null
                 : () => setState(() {
                     _apply(result);
@@ -578,7 +553,7 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
       ],
       const SizedBox(height: 16),
       FilledButton(
-        onPressed: _locked ? null : _arm,
+        onPressed: storageLocked ? null : _arm,
         child: Text(copy.reactionBegin),
       ),
     ],
@@ -725,12 +700,12 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
       ),
       const SizedBox(height: 20),
       FilledButton(
-        onPressed: _locked ? null : _resume,
+        onPressed: storageLocked ? null : _resume,
         child: Text(copy.resume),
       ),
       if (_session != null && _session!.completedMs == null)
         TextButton(
-          onPressed: _locked ? null : () => _discard(copy),
+          onPressed: storageLocked ? null : () => _discard(copy),
           child: Text(copy.discardSession),
         ),
     ],
@@ -781,12 +756,12 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
           const SizedBox(height: 14),
         ],
         FilledButton(
-          onPressed: _locked ? null : () => _start(freshSeed: true),
+          onPressed: storageLocked ? null : () => _start(freshSeed: true),
           child: Text(copy.playAnotherSession),
         ),
         const SizedBox(height: 8),
         OutlinedButton(
-          onPressed: _locked
+          onPressed: storageLocked
               ? null
               : () => setState(() {
                   _session = null;

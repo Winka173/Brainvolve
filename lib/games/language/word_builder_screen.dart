@@ -4,12 +4,11 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/session_storage_state.dart';
 import 'word_builder_rules.dart';
 import 'word_builder_session.dart';
 
 enum _Stage { setup, tray, review, paused, result }
-
-enum _SaveStatus { unavailable, failed, changed }
 
 class WordBuilderScreen extends StatefulWidget {
   const WordBuilderScreen({
@@ -25,7 +24,8 @@ class WordBuilderScreen extends StatefulWidget {
   State<WordBuilderScreen> createState() => _WordBuilderScreenState();
 }
 
-class _WordBuilderScreenState extends State<WordBuilderScreen> {
+class _WordBuilderScreenState
+    extends SessionStorageState<WordBuilderScreen, WordSessionConflict> {
   late int _seed = widget.initialSeed;
   late final AppLifecycleListener _lifecycle;
   WordLanguage? _language;
@@ -37,15 +37,12 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
   WordGuess? _message;
   final _selected = <int>[];
   bool _confirming = false;
-  bool _busy = false;
   bool _temporary = false;
   bool _restored = false;
   WordSession? _session;
   WordSession? _lastResult;
-  _SaveStatus? _saveStatus;
   ({String? word})? _pending;
 
-  bool get _locked => _busy || _saveStatus == _SaveStatus.changed;
   bool get _practice => _run == null && _session == null;
   int get _answered => _session?.rounds.length ?? _run?.answered ?? 0;
   bool get _inProgress => _stage != _Stage.setup && _stage != _Stage.result;
@@ -71,7 +68,7 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
     super.dispose();
   }
 
-  Future<void> _load() => _storageAction(() async {
+  Future<void> _load() => storeSession(() async {
     final active = await widget.store.activeWords();
     final latest = await widget.store.latestWordsResult();
     if (!mounted) return;
@@ -88,32 +85,11 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
     });
   }, opening: true);
 
-  Future<void> _storageAction(
-    Future<void> Function() action, {
-    bool opening = false,
-  }) async {
-    if (_busy) return;
-    setState(() {
-      _busy = true;
-      _saveStatus = null;
-    });
-    try {
-      await action();
-    } on WordSessionConflict {
-      if (mounted) setState(() => _saveStatus = _SaveStatus.changed);
-    } on Exception {
-      if (!mounted) return;
-      setState(() {
-        _saveStatus = opening ? _SaveStatus.unavailable : _SaveStatus.failed;
-        if (opening) {
-          _session = null;
-          _pending = null;
-          _stage = _Stage.setup;
-        }
-      });
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
+  @override
+  void onStorageUnavailable() {
+    _session = null;
+    _pending = null;
+    _stage = _Stage.setup;
   }
 
   void _openSession(WordSession session, {required bool paused}) {
@@ -157,7 +133,7 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
       });
       return;
     }
-    await _storageAction(() async {
+    await storeSession(() async {
       final session = await widget.store.startWords(
         seed: seed,
         tier: _tier,
@@ -184,7 +160,7 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
   void _pick(int tile) {
     if (_stage != _Stage.tray ||
         _selected.contains(tile) ||
-        _locked ||
+        storageLocked ||
         _pending != null) {
       return;
     }
@@ -207,7 +183,7 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
   void _submit() {
     if (_stage != _Stage.tray ||
         _selected.isEmpty ||
-        _locked ||
+        storageLocked ||
         _pending != null) {
       return;
     }
@@ -238,7 +214,7 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
     }
   }
 
-  Future<void> _save() => _storageAction(() async {
+  Future<void> _save() => storeSession(() async {
     final word = _pending!.word;
     final saved = await widget.store.saveWords(_session!, word: word);
     if (!mounted) return;
@@ -262,7 +238,7 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
   });
 
   void _next() {
-    if (_stage != _Stage.review || _locked || _pending != null) return;
+    if (_stage != _Stage.review || storageLocked || _pending != null) return;
     if (_session != null) {
       _pending = (word: null);
       _save();
@@ -299,7 +275,7 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
   });
 
   Future<void> _leave(AppLocalizations copy) async {
-    if (!_inProgress || _confirming || _busy || _session != null) return;
+    if (!_inProgress || _confirming || storageBusy || _session != null) return;
     _confirming = true;
     final alreadyPaused = _stage == _Stage.paused;
     _pause();
@@ -332,7 +308,7 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
 
   Future<void> _discard(AppLocalizations copy) async {
     final session = _session;
-    if (session == null || _locked) return;
+    if (session == null || storageLocked) return;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -351,7 +327,7 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
       ),
     );
     if (!mounted || confirmed != true) return;
-    await _storageAction(() async {
+    await storeSession(() async {
       await widget.store.discardWords(session);
       if (!mounted) return;
       setState(() {
@@ -366,7 +342,7 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return PopScope<void>(
-      canPop: !_busy && (!_inProgress || _session != null),
+      canPop: !storageBusy && (!_inProgress || _session != null),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _leave(copy);
       },
@@ -395,8 +371,8 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (_saveStatus case final status?) _notice(copy, status),
-                    if (_busy && _stage == _Stage.setup)
+                    if (saveStatus case final status?) _notice(copy, status),
+                    if (storageBusy && _stage == _Stage.setup)
                       Center(
                         child: CircularProgressIndicator(
                           semanticsLabel: copy.loadingSession,
@@ -420,7 +396,7 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
     );
   }
 
-  Widget _notice(AppLocalizations copy, _SaveStatus status) => Padding(
+  Widget _notice(AppLocalizations copy, SessionSaveStatus status) => Padding(
     padding: const EdgeInsets.only(bottom: 12),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -428,19 +404,19 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
         Semantics(
           liveRegion: true,
           child: Text(switch (status) {
-            _SaveStatus.unavailable => copy.storageUnavailable,
-            _SaveStatus.failed => copy.storageWriteFailed,
-            _SaveStatus.changed => copy.storageChanged,
+            SessionSaveStatus.unavailable => copy.storageUnavailable,
+            SessionSaveStatus.failed => copy.storageWriteFailed,
+            SessionSaveStatus.changed => copy.storageChanged,
           }),
         ),
-        if (status != _SaveStatus.failed)
+        if (status != SessionSaveStatus.failed)
           TextButton(
-            onPressed: _busy ? null : _load,
+            onPressed: storageBusy ? null : _load,
             child: Text(copy.reloadSession),
           )
         else if (_pending != null)
           TextButton(
-            onPressed: _busy ? null : _save,
+            onPressed: storageBusy ? null : _save,
             child: Text(copy.retrySaveAnswer),
           ),
       ],
@@ -486,7 +462,7 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
               ChoiceChip(
                 label: Text(_languageLabel(copy, language)),
                 selected: language == _language,
-                onSelected: _locked
+                onSelected: storageLocked
                     ? null
                     : (_) => setState(() => _language = language),
               ),
@@ -506,7 +482,7 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
                   WordTier.advanced => copy.advanced,
                 }),
                 selected: tier == _tier,
-                onSelected: _locked
+                onSelected: storageLocked
                     ? null
                     : (_) => setState(() => _tier = tier),
               ),
@@ -515,30 +491,30 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
         const SizedBox(height: 7),
         Text(copy.wordGoal(_tier.goal, _tier.minimum(_language!))),
         const SizedBox(height: 12),
-        if (_saveStatus == _SaveStatus.unavailable || _temporary)
+        if (saveStatus == SessionSaveStatus.unavailable || _temporary)
           FilledButton(
-            onPressed: _locked
+            onPressed: storageLocked
                 ? null
                 : () {
                     _temporary = true;
-                    _saveStatus = null;
+                    clearStorageNotice();
                     _start();
                   },
             child: Text(copy.logicTemporary),
           )
         else
           FilledButton(
-            onPressed: _locked ? null : _start,
+            onPressed: storageLocked ? null : _start,
             child: Text(copy.start),
           ),
         const SizedBox(height: 8),
         OutlinedButton(
-          onPressed: _locked ? null : () => _start(practice: true),
+          onPressed: storageLocked ? null : () => _start(practice: true),
           child: Text(copy.tutorial),
         ),
         if (_lastResult case final result?)
           TextButton(
-            onPressed: _locked
+            onPressed: storageLocked
                 ? null
                 : () => setState(() => _openSession(result, paused: false)),
             child: Text(copy.lastResult),
@@ -555,7 +531,7 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
     final colors = theme.colorScheme;
     final round = _round!;
     final board = round.board;
-    final blocked = _locked || _pending != null;
+    final blocked = storageLocked || _pending != null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -715,7 +691,7 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
         ],
         const SizedBox(height: 18),
         FilledButton(
-          onPressed: _locked || _pending != null ? null : _next,
+          onPressed: storageLocked || _pending != null ? null : _next,
           child: Text(
             _practice
                 ? copy.practiceDone
@@ -749,12 +725,12 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
       ),
       const SizedBox(height: 20),
       FilledButton(
-        onPressed: _locked ? null : _resume,
+        onPressed: storageLocked ? null : _resume,
         child: Text(copy.resume),
       ),
       if (_session != null && _session!.completedMs == null)
         TextButton(
-          onPressed: _locked ? null : () => _discard(copy),
+          onPressed: storageLocked ? null : () => _discard(copy),
           child: Text(copy.discardSession),
         ),
     ],
@@ -801,12 +777,12 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
           const SizedBox(height: 16),
         ],
         FilledButton(
-          onPressed: _locked ? null : () => _start(freshSeed: true),
+          onPressed: storageLocked ? null : () => _start(freshSeed: true),
           child: Text(copy.playAnotherSession),
         ),
         const SizedBox(height: 8),
         OutlinedButton(
-          onPressed: _locked
+          onPressed: storageLocked
               ? null
               : () => setState(() {
                   _session = null;

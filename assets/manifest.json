@@ -91,7 +91,16 @@
       "review": "Verified PCM format, short duration, endpoint silence, and headroom. Physical listening review pending.",
       "usedBy": [
         "settings",
-        "MEM01"
+        "MEM01",
+        "LOG01",
+        "ATT02",
+        "MAT01",
+        "SPA01",
+        "SPD01",
+        "LAN01",
+        "PRB02",
+        "PAT01",
+        "MUL01"
       ],
       "format": "PCM16 WAV mono",
       "sampleRateHz": 24000,
@@ -108,7 +117,16 @@
       "review": "Verified PCM format, short duration, endpoint silence, and headroom. Physical listening review pending.",
       "usedBy": [
         "settings",
-        "MEM01"
+        "MEM01",
+        "LOG01",
+        "ATT02",
+        "MAT01",
+        "SPA01",
+        "SPD01",
+        "LAN01",
+        "PRB02",
+        "PAT01",
+        "MUL01"
       ],
       "format": "PCM16 WAV mono",
       "sampleRateHz": 24000,
@@ -125,7 +143,16 @@
       "review": "Verified PCM format, short duration, endpoint silence, and headroom. Physical listening review pending.",
       "usedBy": [
         "settings",
-        "MEM01"
+        "MEM01",
+        "LOG01",
+        "ATT02",
+        "MAT01",
+        "SPA01",
+        "SPD01",
+        "LAN01",
+        "PRB02",
+        "PAT01",
+        "MUL01"
       ],
       "format": "PCM16 WAV mono",
       "sampleRateHz": 24000,
@@ -141,6 +168,44 @@
       "review": "Rendered Chrome and Android visual inspection for the initial garden",
       "usedBy": [
         "mind-garden"
+      ]
+    },
+    {
+      "id": "art.cognivia.ios-launch",
+      "path": "tools/asset_pipeline/render_app_icons.py",
+      "author": "Cognivia project",
+      "source": "Original geometric raster generator",
+      "license": "Project-owned source",
+      "provenance": "Generated 1x, 2x and 3x versions of the original Cognivia mark for iOS launching",
+      "review": "Verified alpha coverage, dimensions, hashes and storyboard source. iOS runtime review pending.",
+      "usedBy": [
+        "ios-runner"
+      ],
+      "outputs": [
+        {
+          "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png",
+          "dimensions": [
+            88,
+            88
+          ],
+          "sha256": "b356bfab279a233eb422cb2b1475a20ed7bbe15038648101a596e7ac30b85a7e"
+        },
+        {
+          "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png",
+          "dimensions": [
+            176,
+            176
+          ],
+          "sha256": "577812a661df79edddf061a126230f7167a96ea652fd47b90ee9e67d73d487ef"
+        },
+        {
+          "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png",
+          "dimensions": [
+            264,
+            264
+          ],
+          "sha256": "fc794846c4a6bf6decccb7fbe91a67535712a0e0ed4ac7278c8365dbad677d59"
+        }
       ]
     }
   ]

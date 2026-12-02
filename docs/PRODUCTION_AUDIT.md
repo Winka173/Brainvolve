@@ -534,6 +534,8 @@ Daily Training now allocates three seeded self-paced Starter sessions from the n
 - **Actual** The catalog, rules, storage compare-and-write and history have shared boundaries. Screen-level orchestration remains independent and has already required repeated per-game fixes and recovery work.
 - **Remediation** Migrate verified screens incrementally to typed lifecycle components for common states, capture stale writes and interruptions in contract tests, and preserve mechanic-specific timing and visual feedback. [Framework and mode matrix](GAME_FRAMEWORK.md)
 
+Quick Addition, Mental Rotation, Water Sort, Word Builder and Reaction Tap now use one typed checkpoint recovery state for save serialization, unavailable storage, retryable write failures and stale-session conflicts. The contract test exercises a concurrent write, failure, retry and conflict. Per-game clock, result and pause behavior stays in the original screens. The broader lifecycle work remains open. [Shared recovery contract](../lib/games/framework/session_storage_state.dart) · [Regression](../test/session_storage_state_test.dart)
+
 <a id="aud-038"></a>
 ### AUD-038 · P1 · Shared UI ignored high contrast preferences
 
@@ -551,3 +553,12 @@ Daily Training now allocates three seeded self-paced Starter sessions from the n
 - **Expected** Both languages clearly describe the feedback sound toggle for the games it affects.
 - **Actual** The copy still describes the first single-game audio increment.
 - **Remediation and retest** Update both catalogs to describe short sounds for game feedback and results. Open the localized Settings route and verify the new visible text. [Rendered Vietnamese settings](audit-evidence/web-settings-contrast-vi-dark.png)
+
+<a id="aud-040"></a>
+### AUD-040 · P2 · The iOS launch image remained an invisible template asset
+
+- **Evidence and reproduction** At `427ceee`, inspect the launch storyboard's `LaunchImage` asset and decode the three scale PNGs. All three are 1 × 1 transparent images. The storyboard still displays the template white surface.
+- **Affected files** [iOS launch storyboard](../ios/Runner/Base.lproj/LaunchScreen.storyboard), [asset source](../tools/asset_pipeline/render_app_icons.py) and [provenance manifest](../assets/manifest.json).
+- **Expected** The native launch screen references the same original branding as the installed Cognivia app, with visible density-scaled assets and reproducible provenance.
+- **Actual** The shipped source contained no visible information for the storyboard image.
+- **Remediation and retest** Generate branded 88, 176 and 264 pixel PNGs from the original logo source. Verify the dimensions, nonempty alpha and pinned hashes, and the 88-point storyboard resource. Native rendering and verification on an Apple build host remain open under AUD-006. [Asset validator](../tools/asset_pipeline/validate_assets.py)

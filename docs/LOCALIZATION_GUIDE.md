@@ -1,0 +1,7 @@
+# English and Vietnamese localization
+
+The two ARB catalogs feed `flutter gen-l10n`. Use their typed accessors for in-app strings, named placeholders for variable content, Material localization for locale dates and times, and locale-aware line wrapping. Generated Dart is ignored and recreated on setup. The app defaults to the device language and persists explicit English or Vietnamese. [English catalog](../lib/l10n/app_en.arb) · [Vietnamese catalog](../lib/l10n/app_vi.arb) · [Settings restart verification](QA_REPORT.md)
+
+Word Builder uses independent English and Vietnamese content. The initial authored source contains 243 English and 307 Vietnamese entries with versioned racks. Generator and score tests verify NFC, tile multiplicity, grapheme behavior and solvability for 6,000 trays. This content still requires independent native-speaker review and additional validated vocabulary. [Authored lexicon](../lib/games/language/word_builder_content.dart) · [Language quality finding](PRODUCTION_AUDIT.md#aud-020)
+
+Run `flutter gen-l10n` after copy changes. Test the localized screens, long labels and 200% text. Check printable glyphs against bundled Roboto and exercise Chrome with outbound requests blocked. Pattern Matrix's missing arrow glyph was discovered by a real external font request, then corrected and retested. [Font finding](PRODUCTION_AUDIT.md#aud-031) · [Live settings harness](../tools/qa/settings_smoke.py) · [Native review gates](REFERENCE_ACCEPTANCE.md)

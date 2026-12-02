@@ -52,6 +52,11 @@ def main() -> None:
         size = round(float(entry["size"].split("x")[0]) * int(entry["scale"][0]))
         render(ios / entry["filename"], size, rounded=False)
 
+    splash = ios.parent / "LaunchImage.imageset"
+    launch_assets = json.loads((splash / "Contents.json").read_text(encoding="utf-8"))
+    for entry in launch_assets["images"]:
+        render(splash / entry["filename"], 88 * int(entry["scale"][0]), rounded=True)
+
     for size in (192, 512):
         render(ROOT / f"web/icons/Icon-{size}.png", size, rounded=True)
         render(ROOT / f"web/icons/Icon-maskable-{size}.png", size, rounded=False)

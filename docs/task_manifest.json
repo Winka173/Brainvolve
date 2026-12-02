@@ -134,7 +134,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 145,
+    "automatedTestsPassed": 146,
     "latestVerificationDate": "2026-12-02",
     "generatedBoardsChecked": 15000,
     "generatedDecksChecked": 6000,
@@ -205,7 +205,9 @@
     "localProgressReset": "chrome_cancel_confirm_reload_all_scopes_preference_and_backup_preserved_plus_sql_rollback",
     "androidSigning": "qa_apk_metadata_and_signature_verified_store_bundle_84_entries_signed_with_disposable_probe_certificate",
     "primaryNavigation": "five_chrome_and_android_accessible_destinations_keyboard_train_actual_play_insights_journey_and_200_percent_vietnamese",
-    "highContrast": "chrome_and_android_persisted_schema_v10_preference_and_system_widget_theme_plus_light_dark_contrast_pairs"
+    "highContrast": "chrome_and_android_persisted_schema_v10_preference_and_system_widget_theme_plus_light_dark_contrast_pairs",
+    "checkpointRecoveryContract": "widget_test_overlapping_write_rejection_recoverable_failure_conflict_and_retry",
+    "launchAssetVerification": "eleven_provenance_entries_and_nine_pinned_files_apple_runtime_open"
   },
   "findings": [
     {
@@ -499,9 +501,9 @@
     {
       "id": "AUD-037",
       "priority": "P1",
-      "status": "open",
+      "status": "in_progress",
       "verification": "verified_in_reference_slice",
-      "evidence": "Ten large game screens retain separate storage recovery, setup, pause and result state orchestration.",
+      "evidence": "Five game screens share checkpoint operation serialization and recovery. Setup, pause, result orchestration and the other screens remain independent.",
       "report": "PRODUCTION_AUDIT.md#aud-037"
     },
     {
@@ -519,6 +521,14 @@
       "verification": "reproduced_and_retested",
       "evidence": "The bilingual sound toggle now describes game outcome feedback. The revised Vietnamese text was inspected in Chrome.",
       "report": "PRODUCTION_AUDIT.md#aud-039"
+    },
+    {
+      "id": "AUD-040",
+      "priority": "P2",
+      "status": "in_progress",
+      "verification": "verified_in_reference_slice",
+      "evidence": "Blank iOS template PNGs were replaced by pinned original launch art at three densities. Native Apple rendering remains pending.",
+      "report": "PRODUCTION_AUDIT.md#aud-040"
     }
   ],
   "nextTask": {
