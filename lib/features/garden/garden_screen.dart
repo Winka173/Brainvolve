@@ -1,0 +1,524 @@
+import 'package:flutter/material.dart';
+
+import '../../l10n/generated/app_localizations.dart';
+import 'garden_art.dart';
+import 'garden_layout.dart';
+import 'garden_store.dart';
+
+class GardenScreen extends StatefulWidget {
+  const GardenScreen({super.key, required this.store});
+
+  final GardenStore store;
+
+  @override
+  State<GardenScreen> createState() => _GardenScreenState();
+}
+
+class _GardenScreenState extends State<GardenScreen> {
+  final _edits = GlobalKey();
+  GardenSnapshot? _saved;
+  GardenPlacement? _selected;
+  GardenDecor? _placing;
+  GardenPosition? _destination;
+  bool _turned = false;
+  bool _busy = false;
+  bool _stale = false;
+  bool _failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _write(widget.store.openGarden);
+  }
+
+  void _clearSelection() {
+    _placing = null;
+    _destination = null;
+    _selected = null;
+    _turned = false;
+  }
+
+  Future<void> _write(Future<GardenSnapshot> Function() action) async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _stale = false;
+      _failed = false;
+    });
+    try {
+      final updated = await action();
+      if (!mounted) return;
+      setState(() {
+        _saved = updated;
+        _clearSelection();
+      });
+    } on GardenLayoutConflict {
+      if (mounted) setState(() => _stale = true);
+    } on Object {
+      if (mounted) setState(() => _failed = true);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  void _choose(GardenDecor decor) {
+    setState(() {
+      _clearSelection();
+      _placing = decor;
+    });
+  }
+
+  void _choosePlot(GardenPosition position) {
+    setState(() {
+      if (_placing != null) {
+        _destination = position;
+      } else {
+        _selected = _saved!.layout.at(position);
+      }
+    });
+  }
+
+  ({GardenLayout? layout, GardenEditError? error})? get _candidate {
+    final placing = _placing;
+    final destination = _destination;
+    final saved = _saved;
+    if (placing == null || destination == null || saved == null) return null;
+    return saved.layout.place(
+      (decor: placing, anchor: destination, turned: _turned),
+      unlockedSkills: saved.skills,
+      replace: _selected?.anchor,
+    );
+  }
+
+  Future<void> _accessiblePlot(AppLocalizations copy) async {
+    final target = await showModalBottomSheet<GardenPosition>(
+      context: context,
+      isScrollControlled: true,
+      builder: (context) => SafeArea(
+        child: FractionallySizedBox(
+          heightFactor: .76,
+          child: ListView.builder(
+            itemCount: GardenLayout.rows * GardenLayout.columns,
+            itemBuilder: (context, index) {
+              final position = (
+                row: index ~/ GardenLayout.columns,
+                column: index % GardenLayout.columns,
+              );
+              final placed = _saved!.layout.at(position);
+              return ListTile(
+                title: Text(_plotLabel(copy, position, placed)),
+                onTap: () => Navigator.of(context).pop(position),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+    if (mounted && target != null) _choosePlot(target);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final saved = _saved;
+    final candidate = _candidate;
+    final disabled = _busy || _stale;
+    return Scaffold(
+      appBar: AppBar(title: Text(copy.gardenTitle)),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 746),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
+              children: [
+                Text(copy.gardenIntro, style: theme.textTheme.bodyLarge),
+                const SizedBox(height: 16),
+                if (_busy)
+                  LinearProgressIndicator(semanticsLabel: copy.loadingSession),
+                if (_stale || _failed)
+                  _notice(
+                    copy,
+                    _stale ? copy.gardenConflict : copy.gardenSaveError,
+                  ),
+                if (saved != null) ...[
+                  _inventory(copy, saved, disabled),
+                  const SizedBox(height: 14),
+                  _board(copy, saved, candidate?.error, disabled),
+                  const SizedBox(height: 12),
+                  KeyedSubtree(
+                    key: _edits,
+                    child: _placing != null
+                        ? _placementControls(copy, saved, candidate, disabled)
+                        : _editControls(copy, saved, disabled),
+                  ),
+                  const SizedBox(height: 12),
+                  if (saved.previous != null)
+                    TextButton.icon(
+                      onPressed: disabled
+                          ? null
+                          : () => _write(() => widget.store.undoGarden(saved)),
+                      icon: const Icon(Icons.undo_rounded),
+                      label: Text(copy.gardenUndo),
+                    ),
+                  _list(copy, saved, disabled),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _notice(AppLocalizations copy, String message) => Card(
+    child: Padding(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Semantics(liveRegion: true, child: Text(message)),
+          TextButton(
+            onPressed: _busy ? null : () => _write(widget.store.openGarden),
+            child: Text(copy.gardenReload),
+          ),
+        ],
+      ),
+    ),
+  );
+
+  Widget _heading(BuildContext context, String title) => Semantics(
+    header: true,
+    child: Text(title, style: Theme.of(context).textTheme.titleLarge),
+  );
+
+  Widget _inventory(
+    AppLocalizations copy,
+    GardenSnapshot saved,
+    bool disabled,
+  ) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      _heading(context, copy.gardenInventory),
+      const SizedBox(height: 4),
+      Text(copy.gardenAvailableSkillCount(saved.skills)),
+      const SizedBox(height: 10),
+      LayoutBuilder(
+        builder: (context, constraints) => Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final decor in GardenDecor.values)
+              SizedBox(
+                width: (constraints.maxWidth - 8) / 2,
+                child: _inventoryEntry(copy, saved, decor, disabled),
+              ),
+          ],
+        ),
+      ),
+    ],
+  );
+
+  Widget _inventoryEntry(
+    AppLocalizations copy,
+    GardenSnapshot saved,
+    GardenDecor decor,
+    bool disabled,
+  ) {
+    final unlocked = saved.skills >= decor.skillsRequired;
+    final count = saved.layout.available(decor, saved.skills);
+    final title = _name(copy, decor);
+    final label = unlocked ? copy.gardenInventoryCount(title, count) : title;
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(height: 46, child: GardenArt(decor: decor)),
+          TextButton(
+            onPressed: disabled || count == 0 ? null : () => _choose(decor),
+            child: Text(label, textAlign: TextAlign.center),
+          ),
+          if (!unlocked)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(6, 0, 6, 9),
+              child: Text(
+                copy.gardenMilestone(decor.skillsRequired),
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _board(
+    AppLocalizations copy,
+    GardenSnapshot saved,
+    GardenEditError? error,
+    bool disabled,
+  ) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
+    final placing = _placing;
+    final destination = _destination;
+    final selected = _selected;
+    final intended = placing == null || destination == null
+        ? null
+        : (decor: placing, anchor: destination, turned: _turned);
+    final ghost = intended == null
+        ? const <GardenPosition>{}
+        : GardenLayout.footprint(intended).toSet();
+    final last = GardenLayout.rows * GardenLayout.columns;
+    return Material(
+      color: isDark ? const Color(0xff25392d) : const Color(0xffccdfba),
+      borderRadius: BorderRadius.circular(18),
+      child: Padding(
+        padding: const EdgeInsets.all(6),
+        child: GridView.builder(
+          padding: EdgeInsets.zero,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: last,
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: GardenLayout.columns,
+            crossAxisSpacing: 3,
+            mainAxisSpacing: 3,
+          ),
+          itemBuilder: (context, index) {
+            final cell = (
+              row: index ~/ GardenLayout.columns,
+              column: index % GardenLayout.columns,
+            );
+            final actual = saved.layout.at(cell);
+            final preview = ghost.contains(cell);
+            final highlighted =
+                preview || (actual != null && actual == selected);
+            final color = (cell.row + cell.column).isEven
+                ? (isDark ? const Color(0xff344a38) : const Color(0xffe5eed6))
+                : (isDark ? const Color(0xff3b503d) : const Color(0xffdce8cd));
+            final shape = RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(7),
+            );
+            return OutlinedButton(
+              key: ValueKey('garden-plot-$index'),
+              onPressed: disabled ? null : () => _choosePlot(cell),
+              style: OutlinedButton.styleFrom(
+                minimumSize: Size.zero,
+                padding: EdgeInsets.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                shape: shape,
+                backgroundColor: color,
+                side: BorderSide(
+                  color: highlighted
+                      ? (error == null ? colors.primary : colors.error)
+                      : Colors.transparent,
+                  width: 2,
+                ),
+              ),
+              child: Semantics(
+                label: _plotLabel(copy, cell, actual),
+                excludeSemantics: true,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    if (actual?.anchor == cell)
+                      Opacity(
+                        opacity: placing != null && actual == selected
+                            ? .45
+                            : 1,
+                        child: GardenArt(
+                          decor: actual!.decor,
+                          turned: actual.turned,
+                        ),
+                      )
+                    else if (actual?.decor == GardenDecor.pond)
+                      const Center(
+                        child: Icon(
+                          Icons.water_rounded,
+                          color: Color(0xff558d96),
+                        ),
+                      ),
+                    if (preview && placing != null)
+                      Opacity(
+                        opacity: .64,
+                        child: GardenArt(decor: placing, turned: _turned),
+                      ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _placementControls(
+    AppLocalizations copy,
+    GardenSnapshot saved,
+    ({GardenLayout? layout, GardenEditError? error})? candidate,
+    bool disabled,
+  ) {
+    final next = candidate?.layout;
+    final text = switch (candidate?.error) {
+      GardenEditError.outOfBounds => copy.gardenOutOfBounds,
+      GardenEditError.occupied => copy.gardenOccupied,
+      GardenEditError.unavailable ||
+      GardenEditError.empty => copy.gardenUnavailable,
+      null => _selected == null ? copy.gardenChoosing : copy.gardenMoving,
+    };
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(liveRegion: true, child: Text(text)),
+        Wrap(
+          spacing: 7,
+          runSpacing: 5,
+          children: [
+            TextButton(
+              onPressed: disabled ? null : () => _accessiblePlot(copy),
+              child: Text(copy.gardenChoosePlot),
+            ),
+            if (_placing == GardenDecor.pond)
+              TextButton.icon(
+                onPressed: disabled
+                    ? null
+                    : () => setState(() => _turned = !_turned),
+                icon: const Icon(Icons.rotate_right_rounded),
+                label: Text(copy.gardenRotate),
+              ),
+            FilledButton(
+              onPressed: disabled || next == null
+                  ? null
+                  : () => _write(() => widget.store.saveGarden(saved, next)),
+              child: Text(copy.gardenPlace),
+            ),
+            TextButton(
+              onPressed: disabled ? null : () => setState(_clearSelection),
+              child: Text(copy.gardenCancelPlacement),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _editControls(
+    AppLocalizations copy,
+    GardenSnapshot saved,
+    bool disabled,
+  ) {
+    final selected = _selected;
+    if (selected == null) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(_plotLabel(copy, selected.anchor, selected)),
+        Wrap(
+          spacing: 7,
+          children: [
+            OutlinedButton(
+              onPressed: disabled
+                  ? null
+                  : () => setState(() {
+                      _placing = selected.decor;
+                      _turned = selected.turned;
+                    }),
+              child: Text(copy.gardenMove),
+            ),
+            if (selected.decor == GardenDecor.pond)
+              OutlinedButton.icon(
+                onPressed: disabled
+                    ? null
+                    : () => setState(() {
+                        _placing = selected.decor;
+                        _destination = selected.anchor;
+                        _turned = !selected.turned;
+                      }),
+                icon: const Icon(Icons.rotate_right_rounded),
+                label: Text(copy.gardenRotate),
+              ),
+            TextButton(
+              onPressed: disabled
+                  ? null
+                  : () {
+                      final next = saved.layout.remove(selected.anchor);
+                      if (next != null) {
+                        _write(() => widget.store.saveGarden(saved, next));
+                      }
+                    },
+              child: Text(copy.gardenStoreItem),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _list(AppLocalizations copy, GardenSnapshot saved, bool disabled) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _heading(context, copy.gardenPlaced),
+        if (saved.layout.placements.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(copy.gardenEmpty),
+          ),
+        for (final placed in saved.layout.placements)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: SizedBox(
+              width: 38,
+              height: 38,
+              child: GardenArt(decor: placed.decor, turned: placed.turned),
+            ),
+            title: Semantics(
+              label: copy.gardenEditPlot(
+                _plotLabel(copy, placed.anchor, placed),
+              ),
+              excludeSemantics: true,
+              child: Text(_plotLabel(copy, placed.anchor, placed)),
+            ),
+            selected: _selected == placed,
+            onTap: disabled
+                ? null
+                : () {
+                    setState(() {
+                      _clearSelection();
+                      _selected = placed;
+                    });
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      final edit = _edits.currentContext;
+                      if (edit != null) {
+                        Scrollable.ensureVisible(edit, alignment: .35);
+                      }
+                    });
+                  },
+          ),
+      ],
+    );
+  }
+
+  String _plotLabel(
+    AppLocalizations copy,
+    GardenPosition cell,
+    GardenPlacement? value,
+  ) => copy.gardenPlot(
+    cell.row + 1,
+    cell.column + 1,
+    value == null ? copy.gardenFreePlot : _name(copy, value.decor),
+  );
+
+  String _name(AppLocalizations copy, GardenDecor decor) => switch (decor) {
+    GardenDecor.fern => copy.gardenFern,
+    GardenDecor.stone => copy.gardenStone,
+    GardenDecor.flowers => copy.gardenFlowers,
+    GardenDecor.pond => copy.gardenPond,
+  };
+}

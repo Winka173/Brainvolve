@@ -865,5 +865,80 @@
         "type": "String"
       }
     }
+  },
+  "gardenTitle": "Mind Garden",
+  "gardenIntro": "Arrange a quiet garden with items earned through training. Your layout stays here between visits.",
+  "gardenInventory": "Garden inventory",
+  "gardenPlace": "Place here",
+  "gardenMoving": "Choose a new plot",
+  "gardenChoosing": "Choose a plot and confirm the placement.",
+  "gardenChoosePlot": "Choose plot by row and column",
+  "gardenSelected": "Selected item",
+  "gardenMove": "Move",
+  "gardenRotate": "Rotate",
+  "gardenStoreItem": "Put away",
+  "gardenUndo": "Undo last edit",
+  "gardenPlaced": "Garden items",
+  "gardenEmpty": "Your garden is ready for its first item.",
+  "gardenFern": "Fern",
+  "gardenStone": "Stones",
+  "gardenFlowers": "Flowers",
+  "gardenPond": "Pond",
+  "gardenFreePlot": "Empty plot",
+  "gardenPlot": "Row {row}, column {column}: {item}",
+  "gardenInventoryCount": "{item} · {count} available",
+  "gardenMilestone": "Complete training in {count, plural, =1{one skill family} other{{count} skill families}}.",
+  "gardenAvailableSkillCount": "{count, plural, =0{Start with ferns and stones} =1{Trained in one skill family} other{Trained in {count} skill families}}",
+  "gardenOutOfBounds": "This item extends beyond the garden. Choose another plot.",
+  "gardenOccupied": "Another item uses this space. Choose another plot.",
+  "gardenUnavailable": "This item is unavailable.",
+  "gardenConflict": "The garden changed in another window. Reload before editing.",
+  "gardenSaveError": "The layout could not be saved. Please try again.",
+  "gardenReload": "Reload garden",
+  "gardenCancelPlacement": "Cancel placement",
+  "@gardenPlot": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "@gardenInventoryCount": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@gardenMilestone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@gardenAvailableSkillCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gardenEditPlot": "Edit {plot}",
+  "@gardenEditPlot": {
+    "placeholders": {
+      "plot": {
+        "type": "String"
+      }
+    }
   }
 }

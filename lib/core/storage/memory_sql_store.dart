@@ -25,16 +25,19 @@ import '../../games/spatial/mental_rotation_rules.dart';
 import '../../games/spatial/mental_rotation_session.dart';
 import '../../games/speed/reaction_tap_rules.dart';
 import '../../games/speed/reaction_tap_session.dart';
+import '../../features/garden/garden_layout.dart';
+import '../../features/garden/garden_store.dart';
 import 'app_settings.dart';
 import 'game_history.dart';
 import 'progress_backup.dart';
 
 part 'completed_game_history_sql.dart';
+part 'garden_sql.dart';
 part 'reference_game_store.dart';
 part 'reference_progress_sql.dart';
 
 final class MemorySqlStore
-    with _ReferenceGameStore, _CompletedGameHistoryStore
+    with _ReferenceGameStore, _CompletedGameHistoryStore, _GardenSqlStore
     implements MemorySessionStore, ProgressBackupStore, AppSettingsStore {
   MemorySqlStore(QueryExecutor executor) : this.open(() => executor);
 
@@ -500,7 +503,7 @@ final class _SessionDatabase extends GeneratedDatabase {
   _SessionDatabase(super.executor);
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   static const _createCompletionIndex = '''
     CREATE INDEX memory_completed_by_time ON memory_sessions (completed_ms DESC, sequence DESC)
@@ -536,9 +539,10 @@ final class _SessionDatabase extends GeneratedDatabase {
       await _createReferenceSessions();
       await _createGlobalHistoryIndex();
       await _createSettings();
+      await _createGarden();
     }),
     onUpgrade: (_, from, to) => transaction(() async {
-      if (from < 1 || from >= 6 || to != 6) {
+      if (from < 1 || from >= 7 || to != 7) {
         throw StateError('Unsupported progress database schema.');
       }
       if (from == 1) {
@@ -546,7 +550,7 @@ final class _SessionDatabase extends GeneratedDatabase {
         await customStatement(_createCompletionIndex);
       }
       if (from < 3) await _createReferenceSessions();
-      await _createGlobalHistoryIndex();
+      if (from < 6) await _createGlobalHistoryIndex();
       if (from < 4) {
         await _createSettings();
       } else if (from == 4) {
@@ -555,8 +559,19 @@ final class _SessionDatabase extends GeneratedDatabase {
           'DEFAULT 0 CHECK (sound_effects IN (0, 1))',
         );
       }
+      await _createGarden();
     }),
   );
+
+  Future<void> _createGarden() => customStatement('''
+    CREATE TABLE garden_state (
+      id INTEGER PRIMARY KEY CHECK (id = 1),
+      revision INTEGER NOT NULL DEFAULT 0 CHECK (revision BETWEEN 0 AND 2147483647),
+      skills INTEGER NOT NULL DEFAULT 0 CHECK (skills BETWEEN 0 AND 10),
+      snapshot TEXT NOT NULL DEFAULT '[]' CHECK (length(snapshot) <= 512 AND json_valid(snapshot)),
+      previous TEXT CHECK (length(previous) <= 512 AND json_valid(previous))
+    ) STRICT
+  ''');
 
   Future<void> _createGlobalHistoryIndex() => customStatement('''
     CREATE INDEX reference_history_by_time

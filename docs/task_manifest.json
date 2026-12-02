@@ -134,7 +134,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 119,
+    "automatedTestsPassed": 123,
     "generatedBoardsChecked": 15000,
     "generatedDecksChecked": 6000,
     "generatedReactionPlansChecked": 3000,
@@ -178,7 +178,8 @@
     "memoryDifficultySuggestion": "live_chrome_opt_in_after_three_real_completed_self_paced_results",
     "audioPlayback": "chrome_media_ended_and_android_native_soundpool_start",
     "completedHistory": "real_chrome_and_android_completed_memory_scores_and_automated_cross_schema_paging",
-    "localWebPerformance": "audit-evidence/web-local-performance.json"
+    "localWebPerformance": "audit-evidence/web-local-performance.json",
+    "mindGarden": "verified_live_chrome_earned_inventory_collision_restart_and_android_placement_force_stop_undo"
   },
   "findings": [
     {
@@ -242,7 +243,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Memory Grid suggests tiers from comparable results and the shared history lists completed sessions. Full adaptive training, insights, progression and Mind Garden remain open.",
+      "evidence": "Memory Grid suggests adjacent tiers, offline history is visible, and a durable Mind Garden starter uses validated training records for free inventory. Full progression and training modes remain.",
       "report": "PRODUCTION_AUDIT.md#aud-008"
     },
     {
@@ -266,7 +267,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "119 tests passed. A measured desktop Chrome baseline covers app readiness and frame intervals. Full catalog coverage and hardware profiling remain.",
+      "evidence": "123 tests passed. A measured desktop Chrome baseline and native garden restart passed. Full catalog and physical-device performance remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -408,8 +409,8 @@
   ],
   "nextTask": {
     "id": "AUD-002",
-    "title": "Build the persistent Mind Garden starter slice",
-    "details": "Connect validated training milestones to free inventory. Verify collision, move, turn, storage, undo, restart, and the rendered experience.",
+    "title": "Extend backups to the Mind Garden layout",
+    "details": "Preserve local layouts when importing older files. Add a validated backup revision with explicit garden scope, atomic import and actual browser backup verification.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

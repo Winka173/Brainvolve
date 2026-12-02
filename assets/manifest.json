@@ -130,6 +130,18 @@
       "format": "PCM16 WAV mono",
       "sampleRateHz": 24000,
       "durationMs": 180
+    },
+    {
+      "id": "art.garden.starter",
+      "path": "lib/features/garden/garden_art.dart",
+      "author": "Cognivia project",
+      "source": "Procedural Flutter Canvas geometry",
+      "license": "Project-owned source",
+      "provenance": "Original fern, rock, flower and lily-pond shapes",
+      "review": "Rendered Chrome and Android visual inspection for the initial garden",
+      "usedBy": [
+        "mind-garden"
+      ]
     }
   ]
 }

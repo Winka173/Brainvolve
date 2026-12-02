@@ -24,6 +24,7 @@ void main() {
       dualStore: store,
       settingsStore: store,
       historyStore: store,
+      gardenStore: store,
       backupStore: store,
       backupFiles: platformBackupFiles(),
     ),

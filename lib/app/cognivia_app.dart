@@ -13,6 +13,8 @@ import '../core/storage/progress_backup.dart';
 import '../features/backup/progress_backup_screen.dart';
 import '../features/library/game_library_screen.dart';
 import '../features/insights/history_screen.dart';
+import '../features/garden/garden_screen.dart';
+import '../features/garden/garden_store.dart';
 import '../features/settings/settings_controller.dart';
 import '../features/settings/settings_screen.dart';
 import '../games/attention/color_conflict_rules.dart';
@@ -63,6 +65,7 @@ class CogniviaApp extends StatefulWidget {
     required this.dualStore,
     required this.settingsStore,
     required this.historyStore,
+    required this.gardenStore,
     required this.backupStore,
     required this.backupFiles,
   });
@@ -79,6 +82,7 @@ class CogniviaApp extends StatefulWidget {
   final DualSessionStore dualStore;
   final AppSettingsStore settingsStore;
   final GameHistoryStore historyStore;
+  final GardenStore gardenStore;
   final ProgressBackupStore backupStore;
   final BackupFiles backupFiles;
 
@@ -177,6 +181,11 @@ class _CogniviaAppState extends State<CogniviaApp> {
         home: _Home(
           openGame: _screenForGame,
           openBackup: _openBackup,
+          openGarden: (context) => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => GardenScreen(store: widget.gardenStore),
+            ),
+          ),
           openHistory: (context) => Navigator.of(context).push(
             MaterialPageRoute<void>(
               builder: (_) => HistoryScreen(store: widget.historyStore),
@@ -254,6 +263,7 @@ class _Home extends StatelessWidget {
     required this.openGame,
     required this.openBackup,
     required this.openHistory,
+    required this.openGarden,
     required this.openSettings,
     required this.settingsBusy,
   });
@@ -262,6 +272,7 @@ class _Home extends StatelessWidget {
   final Widget Function(GameDefinition) openGame;
   final ValueChanged<BuildContext> openBackup;
   final ValueChanged<BuildContext> openHistory;
+  final ValueChanged<BuildContext> openGarden;
   final ValueChanged<BuildContext> openSettings;
   final bool settingsBusy;
 
@@ -277,6 +288,11 @@ class _Home extends StatelessWidget {
         onPressed: () => openHistory(context),
         icon: const Icon(Icons.history_rounded),
         label: Text(copy.historyTitle),
+      ),
+      OutlinedButton.icon(
+        onPressed: () => openGarden(context),
+        icon: const Icon(Icons.yard_outlined),
+        label: Text(copy.gardenTitle),
       ),
       TextButton.icon(
         onPressed: () => openBackup(context),
