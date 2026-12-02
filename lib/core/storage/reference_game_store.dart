@@ -2041,6 +2041,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _shapeDeductionSessions.discard(db, session));
 
   @override
+  Future<RiverCrossingSession?> activeRiverCrossing() async =>
+      _riverCrossingSessions.active(await _connect());
+
+  @override
+  Future<RiverCrossingSession?> latestRiverCrossing() async =>
+      _riverCrossingSessions.latest(await _connect());
+
+  @override
+  Future<RiverCrossingSession> startRiverCrossing({
+    required int seed,
+    required RiverCrossingTier tier,
+  }) => _transaction(
+    (db) => _riverCrossingSessions.begin(
+      db,
+      (id) => RiverCrossingSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<RiverCrossingSession> saveRiverCrossing(
+    RiverCrossingSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _riverCrossingSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<RiverCrossingSession> saveRiverCrossingTime(
+    RiverCrossingSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _riverCrossingSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardRiverCrossing(RiverCrossingSession session) =>
+      _transaction((db) => _riverCrossingSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

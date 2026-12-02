@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Twenty-eight premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory mechanics are implemented. The remaining 102 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Twenty-nine premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory mechanics are implemented. The remaining 101 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -16,6 +16,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LOG07 | Logic | Constraint Puzzle | Premium, locked | Arrange tiles in the unique order that satisfies precedence, adjacency and separation clues. |
 | LOG08 | Logic | Code Breaker | Premium, locked | Deduce a hidden code from exact and misplaced counts that respect repeated symbols. |
 | LOG09 | Logic | Balance Logic | Premium, locked | Solve one positive system of weight equations presented on balanced scales. |
+| LOG16 | Logic | River Crossing | Premium, locked | Transport passengers across the river while supervising incompatible pairs. |
 | LOG15 | Logic | Shape Deduction | Premium, locked | Reconstruct a hidden design from relationships among its attributes. |
 | LOG14 | Logic | Set Theory | Premium, locked | Build the exact result of a set expression from the visible universe. |
 | LOG13 | Logic | Logic Gates | Premium, locked | Connect a circuit that reproduces every truth-table output within the gate budget. |
@@ -384,6 +385,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Reconstruct shape, texture, quantity and size from compound clues. The generator removes redundant clues and the independent oracle checks all possible designs. [Generator](../lib/games/logic/shape_deduction_rules.dart) · [Design oracle](../test/shape_deduction_rules_test.dart)
 - Score v1 grants partial credit for correct attributes. Review shows the intended design beside each selected value. v18 preserves the unfinished attribute selections and grade. [Transfer proof](../test/shape_deduction_storage_test.dart)
 - Chrome found unique solutions from the rendered clues, checked 27/28 attributes at 96/100, recovered a checked attribute and completed Vietnamese practice. Android verified the release lock. [Recovered design](audit-evidence/preview-shape-deduction-recovered-en.png) · [Vietnamese review](audit-evidence/preview-shape-deduction-practice-vi-dark.png)
+
+## LOG16 River Crossing
+
+- Transport three, five or six passengers under a seat limit and bank supervision rules. The ferry operator can cross alone. Generated scenarios have independently verified shortest routes of seven, seven and nine trips. [Rules](../lib/games/logic/river_crossing_rules.dart) · [Independent state-space search](../test/river_crossing_rules_test.dart)
+- Score v1 compares the shortest route with total trips used. Undo restores both banks and ferry position and retains the trip cost. v18 preserves the reserved seats, bank and cumulative effort. [Transfer proof](../test/river_crossing_storage_test.dart)
+- Chrome derived all four Advanced routes from the displayed safety pairs, recovered a reserved seat and scored 98/100 after one undo. Android verified the release lock. [Restored seats](audit-evidence/preview-river-crossing-recovered-en.png) · [Vietnamese safety feedback](audit-evidence/preview-river-crossing-practice-vi-dark.png)
 
 ## MUL01 Dual Task
 

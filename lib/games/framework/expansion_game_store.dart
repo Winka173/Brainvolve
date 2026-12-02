@@ -35,6 +35,7 @@ import '../logic/boolean_challenge_session.dart';
 import '../logic/logic_gates_session.dart';
 import '../logic/set_theory_session.dart';
 import '../logic/shape_deduction_session.dart';
+import '../logic/river_crossing_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -86,4 +87,5 @@ abstract interface class ExpansionGameStore
         BooleanChallengeStore,
         LogicGatesStore,
         SetTheoryStore,
-        ShapeDeductionStore {}
+        ShapeDeductionStore,
+        RiverCrossingStore {}

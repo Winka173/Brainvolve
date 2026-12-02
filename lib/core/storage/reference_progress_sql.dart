@@ -404,6 +404,12 @@ final _shapeDeductionSessions = _ReferenceSessions(
   const ShapeDeductionConflict(),
 );
 
+final _riverCrossingSessions = _ReferenceSessions(
+  RiverCrossingDeck.gameId,
+  RiverCrossingSession.decode,
+  const RiverCrossingConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

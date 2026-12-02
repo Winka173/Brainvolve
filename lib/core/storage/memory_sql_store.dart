@@ -91,6 +91,8 @@ import '../../games/logic/set_theory_rules.dart';
 import '../../games/logic/set_theory_session.dart';
 import '../../games/logic/shape_deduction_rules.dart';
 import '../../games/logic/shape_deduction_session.dart';
+import '../../games/logic/river_crossing_rules.dart';
+import '../../games/logic/river_crossing_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -342,6 +344,7 @@ final class MemorySqlStore
       logicGatesSessions: await _logicGatesSessions.export(db),
       setTheorySessions: await _setTheorySessions.export(db),
       shapeDeductionSessions: await _shapeDeductionSessions.export(db),
+      riverCrossingSessions: await _riverCrossingSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -517,6 +520,12 @@ final class MemorySqlStore
       backup.shapeDeductionSessions,
       mode,
       _shouldAdvanceOrdered<ShapeDeductionSession>,
+    );
+    final riverCrossing = await _riverCrossingSessions.restore(
+      db,
+      backup.riverCrossingSessions,
+      mode,
+      _shouldAdvanceOrdered<RiverCrossingSession>,
     );
     final symbolRecall = await _symbolRecalls.restore(
       db,
@@ -748,6 +757,7 @@ final class MemorySqlStore
       logicGates,
       setTheory,
       shapeDeduction,
+      riverCrossing,
       dual,
       assessment,
     ];

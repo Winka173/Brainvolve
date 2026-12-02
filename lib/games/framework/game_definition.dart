@@ -39,6 +39,7 @@ import '../logic/boolean_challenge_rules.dart';
 import '../logic/logic_gates_rules.dart';
 import '../logic/set_theory_rules.dart';
 import '../logic/shape_deduction_rules.dart';
+import '../logic/river_crossing_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -597,6 +598,16 @@ enum GameDefinition {
     generatorVersion: ShapeDeductionDeck.generatorVersion,
     scoreVersion: ShapeDeductionRun.scoreVersion,
     cues: {GameCue.word, GameCue.shape, GameCue.number},
+    dailyTraining: false,
+  ),
+  riverCrossing(
+    RiverCrossingDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.logic,
+    secondary: {SkillAxis.attention, SkillAxis.problemSolving},
+    generatorVersion: RiverCrossingDeck.generatorVersion,
+    scoreVersion: RiverCrossingRun.scoreVersion,
+    cues: {GameCue.word, GameCue.position},
     dailyTraining: false,
   );
 
