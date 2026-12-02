@@ -27,8 +27,12 @@ flutter:
   uses-material-design: true
   assets:
     - assets/fonts/OFL-Roboto.txt
+    - assets/fonts/OFL-NotoSansMath.txt
     - assets/audio/
   fonts:
     - family: Roboto
       fonts:
         - asset: assets/fonts/Roboto-Variable.ttf
+    - family: Brainvolve Math Symbols
+      fonts:
+        - asset: assets/fonts/BrainvolveMathSymbols-Regular.ttf

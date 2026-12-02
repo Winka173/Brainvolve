@@ -1929,6 +1929,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _logicGatesSessions.discard(db, session));
 
   @override
+  Future<SetTheorySession?> activeSetTheory() async =>
+      _setTheorySessions.active(await _connect());
+
+  @override
+  Future<SetTheorySession?> latestSetTheory() async =>
+      _setTheorySessions.latest(await _connect());
+
+  @override
+  Future<SetTheorySession> startSetTheory({
+    required int seed,
+    required SetTheoryTier tier,
+  }) => _transaction(
+    (db) => _setTheorySessions.begin(
+      db,
+      (id) => SetTheorySession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<SetTheorySession> saveSetTheory(
+    SetTheorySession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _setTheorySessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<SetTheorySession> saveSetTheoryTime(
+    SetTheorySession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _setTheorySessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardSetTheory(SetTheorySession session) =>
+      _transaction((db) => _setTheorySessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

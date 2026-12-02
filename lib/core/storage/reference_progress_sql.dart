@@ -392,6 +392,12 @@ final _logicGatesSessions = _ReferenceSessions(
   const LogicGatesConflict(),
 );
 
+final _setTheorySessions = _ReferenceSessions(
+  SetTheoryDeck.gameId,
+  SetTheorySession.decode,
+  const SetTheoryConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

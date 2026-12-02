@@ -37,6 +37,7 @@ import '../logic/order_puzzle_rules.dart';
 import '../logic/deduction_cards_rules.dart';
 import '../logic/boolean_challenge_rules.dart';
 import '../logic/logic_gates_rules.dart';
+import '../logic/set_theory_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -575,6 +576,16 @@ enum GameDefinition {
     generatorVersion: LogicGatesDeck.generatorVersion,
     scoreVersion: LogicGatesRun.scoreVersion,
     cues: {GameCue.word, GameCue.position},
+    dailyTraining: false,
+  ),
+  setTheory(
+    SetTheoryDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.logic,
+    secondary: {SkillAxis.attention, SkillAxis.problemSolving},
+    generatorVersion: SetTheoryDeck.generatorVersion,
+    scoreVersion: SetTheoryRun.scoreVersion,
+    cues: {GameCue.word, GameCue.number},
     dailyTraining: false,
   );
 

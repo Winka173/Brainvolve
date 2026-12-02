@@ -15,7 +15,7 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
                        '${ObjectRecallDeck.gameId}', '${NumberRecallDeck.gameId}', '${ColorRecallDeck.gameId}',
                        '${FaceNameDeck.gameId}', '${SoundMemoryDeck.gameId}', '${MemoryPathDeck.gameId}',
                        '${HiddenObjectsDeck.gameId}', '${FlashMemoryDeck.gameId}', '${ReverseSequenceDeck.gameId}',
-                       '${SymbolRecallDeck.gameId}', '${StoryRecallDeck.gameId}', '${WordRecallDeck.gameId}', '${DualMemoryDeck.gameId}', '${VisualSnapshotDeck.gameId}', '${LocationRecallDeck.gameId}', '${MemoryMatrixDeck.gameId}', '${NBackDeck.gameId}', '${SymbolSequenceDeck.gameId}', '${TruthLiesDeck.gameId}', '${ConstraintPuzzleDeck.gameId}', '${CodeBreakerDeck.gameId}', '${BalanceLogicDeck.gameId}', '${OrderPuzzleDeck.gameId}', '${DeductionCardsDeck.gameId}', '${BooleanChallengeDeck.gameId}', '${LogicGatesDeck.gameId}')
+                       '${SymbolRecallDeck.gameId}', '${StoryRecallDeck.gameId}', '${WordRecallDeck.gameId}', '${DualMemoryDeck.gameId}', '${VisualSnapshotDeck.gameId}', '${LocationRecallDeck.gameId}', '${MemoryMatrixDeck.gameId}', '${NBackDeck.gameId}', '${SymbolSequenceDeck.gameId}', '${TruthLiesDeck.gameId}', '${ConstraintPuzzleDeck.gameId}', '${CodeBreakerDeck.gameId}', '${BalanceLogicDeck.gameId}', '${OrderPuzzleDeck.gameId}', '${DeductionCardsDeck.gameId}', '${BooleanChallengeDeck.gameId}', '${LogicGatesDeck.gameId}', '${SetTheoryDeck.gameId}')
       AND json_type(snapshot, '\$.activeMs') = 'integer'
       AND json_extract(snapshot, '\$.activeMs') BETWEEN 0 AND ${ActiveTrainingClock.maxMilliseconds}
     THEN json_extract(snapshot, '\$.activeMs') END
@@ -365,6 +365,10 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
       ),
       GameDefinition.logicGates => (
         score: _logicGatesSessions._decodeRow(row).replay().points,
+        timed: false,
+      ),
+      GameDefinition.setTheory => (
+        score: _setTheorySessions._decodeRow(row).replay().points,
         timed: false,
       ),
       GameDefinition.shapeSequence => (

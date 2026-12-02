@@ -1,11 +1,11 @@
 # Brainvolve production quality audit
 
 - **Baseline date** 2026-12-01 (Asia/Saigon)
-- **Last verified date** 2026-12-02 (Asia/Saigon)
+- **Last verified date** 2026-12-03 (Asia/Saigon)
 - **Release decision** No-go
 - **Audit target** `C:/Users/Winka/Projects/Brainvolve` as supplied at session start
 
-The public executable catalog has **25 of 155 required games**, including all 25 required free titles, and **0 production-accepted games**. Twenty-six premium games are implemented and exercised in debug previews. Their mobile release entries are locked. All 20 Memory mechanics are implemented. The remaining 104 premium games need gameplay implementation. The present no-go rests on incomplete reference acceptance and modes, verified data coverage across the production scope, production purchase and entitlement handling, and signed and physically tested distributions. [Current release gates](RELEASE_CHECKLIST.md) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Task manifest](task_manifest.json)
+The public executable catalog has **25 of 155 required games**, including all 25 required free titles, and **0 production-accepted games**. Twenty-seven premium games are implemented and exercised in debug previews. Their mobile release entries are locked. All 20 Memory mechanics are implemented. The remaining 103 premium games need gameplay implementation. The present no-go rests on incomplete reference acceptance and modes, verified data coverage across the production scope, production purchase and entitlement handling, and signed and physically tested distributions. [Current release gates](RELEASE_CHECKLIST.md) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Task manifest](task_manifest.json)
 
 ## Scope and evidence
 
@@ -39,7 +39,7 @@ P0 blocks release. P1 denotes a critical quality gap. P2 denotes a significant i
 | Area | Verified on the implemented reference build | Open production evidence |
 | --- | --- | --- |
 | Architecture and maintainability, §07–08 | Pure Dart rules, typed catalog and expansion stores, shared write recovery, and common setup, pause, review and results for Number Sequence, Odd One Out and Focus Target | Shared orchestration across the rest of the game types and production-scale profiling. [AUD-037](#aud-037) |
-| Playable count, uniqueness and depth, §09–10 | All 25 free games exercised from rendered controls. Twenty-six premium games have playable debug previews and locked mobile release entries | Gameplay for 107 more premium games, premium access, most modes, human replay and depth review, and the ten-reference acceptance gate. [Reference acceptance](REFERENCE_ACCEPTANCE.md) |
+| Playable count, uniqueness and depth, §09–10 | All 25 free games exercised from rendered controls. Twenty-seven premium games have playable debug previews and locked mobile release entries | Gameplay for 103 more premium games, premium access, most modes, human replay and depth review, and the ten-reference acceptance gate. [Reference acceptance](REFERENCE_ACCEPTANCE.md) |
 | Procedural correctness and solvability, §11 | Versioned rules and seed replay, independent brute-force or constructive checks for the implemented types, and rendered puzzles solved from visible information | Full catalog, documented curated fallbacks, batch tooling and generation timing budgets. [Game registry](GAME_REGISTRY.md) |
 | Adaptation and scoring, §12–13 | Opt-in tier suggestions for Memory Grid and Quick Addition, a separate arithmetic assessment, all-game score replay, original scales in history, comparable personal bests and recent trends, and measured time in all ten references | Adaptive engine across the remaining families, multiskill assessment and calibration, per-round export, skill balance and advanced trends. [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md) · [Scoring](SCORING_MODEL.md) |
 | UI, interaction, consistency and animation, §05–06 and §15 | EN/VI primary navigation, skippable setup, optional arithmetic assessment and opt-in Android reminders, narrow and desktop renders, actual keyboard and touch input, reduced-motion hooks, staged tutorials, and timed cue state tests | iOS reminder validation, comparative playtesting, approved visual baselines, consistent interaction motion tokens and measured hardware input-to-display latency. [AUD-041](#aud-041) · [Accessibility matrix](ACCESSIBILITY_MATRIX.md) · [QA report](QA_REPORT.md) |
@@ -1082,3 +1082,28 @@ The Word Builder build repeated the Windows transfer successfully. The later Dua
 - **Expected** The target is feasible and demands exactly the stated budget. Wiring references existing signals in acyclic order. The score reflects matching rows and accepts equivalent circuits. Reopening preserves an unfinished connection.
 - **Actual and retest** The independent shortest-path oracle checked 3,000 decks. Chrome reconstructed each target from the rendered rows, found four-gate solutions and graded the eight boards at 61/64 rows and 95/100 after one intentional partial circuit. The pending wire survived reload. Narrow Vietnamese practice accepted the reversed operand order. The 200% layout, v18 transfer and Android release lock passed. [Table](audit-evidence/preview-logic-gates-board-en.png) · [Recovered wire](audit-evidence/preview-logic-gates-recovered-en.png) · [Graded rows](audit-evidence/preview-logic-gates-graded-en.png) · [Vietnamese practice](audit-evidence/preview-logic-gates-practice-vi-dark.png) · [Android lock](audit-evidence/android-logic-gates-locked.png)
 - **Remaining remediation** Observe circuit-building and ranking transitions with players and verify physical assistive technology, signed access and the production mode matrix. Both P0 findings remain open.
+
+<a id="set-theory-verification"></a>
+## AUD-002 and AUD-005 follow-up · LOG14 Set Theory
+
+- **Evidence and reproduction** Open `?game=LOG14` in the Logic preview and choose Advanced. Compute the result using the visible sets and expression. Select an extra element and reload once its checked state is visible. Grade all ten rounds and verify both the visible score and the Android release route. [Runtime harness](../tools/qa/set_theory_smoke.py)
+- **Affected files** [Set generator and scoring](../lib/games/logic/set_theory_rules.dart), [bilingual selection and feedback](../lib/games/logic/set_theory_screen.dart), and [checkpoint replay](../lib/games/logic/set_theory_session.dart).
+- **Expected** Every generated result has one exact membership list. Any selection order is valid. Extra or missing elements lose the round. Reopening preserves checked membership.
+- **Actual and retest** An independent set implementation checked 3,000 decks. Chrome solved all rendered expressions and scored 9/10 at 90/100 after deliberately including an extra element. Reload restored that element before submission. Vietnamese practice identified one missing and one extra element. The 200% layout, v18 transfer and Android release lock passed. [Board](audit-evidence/preview-set-theory-board-en.png) · [Recovered selection](audit-evidence/preview-set-theory-recovered-en.png) · [Vietnamese review](audit-evidence/preview-set-theory-practice-vi-dark.png) · [Android lock](audit-evidence/android-set-theory-locked.png)
+- **Remaining remediation** Observe notation comprehension and selection pacing with players, verify physical assistive technology and complete the required modes and signed access. Both P0 findings remain open.
+
+<a id="aud-048"></a>
+### AUD-048 · P2 · Set Theory depended on a remote symbol font
+
+- **Evidence and reproduction** Open the Advanced Set Theory debug preview with the browser blocking non-local traffic and inspect requests while displaying the expression or opening its legend. The initial preview requested a fallback from `fonts.gstatic.com`.
+- **Affected files** [Set Theory notation](../lib/games/logic/set_theory_screen.dart), [bundled font configuration](../pubspec.yaml), and [font provenance](../assets/manifest.json).
+- **Expected** The installed application renders each symbol and the empty set without requesting any remote asset.
+- **Actual and remediation** The bundled Roboto font omitted several set symbols. A locally bundled, renamed five-character subset covers the expression, legend and empty selection. The original notice ships with the subset. The Chrome retest completed both languages with zero non-local requests and no browser errors. [Source release](https://github.com/notofonts/math/releases/tag/NotoSansMath-v3.000) · [Source license](https://github.com/notofonts/math/blob/NotoSansMath-v3.000/OFL.txt) · [Reproducible subset](../tools/asset_pipeline/subset_set_theory_font.py)
+
+<a id="aud-049"></a>
+### AUD-049 · P2 · Set Theory did not expose checked membership on the actionable element
+
+- **Evidence and reproduction** In the initial preview, enable browser accessibility and toggle a member. Inspect the actionable element before and after the toggle. The browser exposed a button without checked membership.
+- **Affected file** [Element selector](../lib/games/logic/set_theory_screen.dart).
+- **Expected** Each numbered control exposes one accessible label, an actionable role and the current checked state. The checked state survives reload.
+- **Actual and remediation** The control now merges its activation, label and checked state into one checkbox. Its visual check mark also identifies membership. Chrome verified the checked state after each selection and after reopening the first round. [Runtime regression](../tools/qa/set_theory_smoke.py)

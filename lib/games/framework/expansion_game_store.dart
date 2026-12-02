@@ -33,6 +33,7 @@ import '../logic/order_puzzle_session.dart';
 import '../logic/deduction_cards_session.dart';
 import '../logic/boolean_challenge_session.dart';
 import '../logic/logic_gates_session.dart';
+import '../logic/set_theory_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -82,4 +83,5 @@ abstract interface class ExpansionGameStore
         OrderPuzzleStore,
         DeductionCardsStore,
         BooleanChallengeStore,
-        LogicGatesStore {}
+        LogicGatesStore,
+        SetTheoryStore {}

@@ -18,6 +18,21 @@
       ]
     },
     {
+      "id": "font.brainvolve.math-symbols",
+      "path": "assets/fonts/BrainvolveMathSymbols-Regular.ttf",
+      "sha256": "4fc2bac88bdd071857d4b6ab5ffd6251df71c52370b724c237cc142c7cfd1578",
+      "author": "The Noto Project Authors",
+      "source": "https://github.com/notofonts/math/releases/tag/NotoSansMath-v3.000",
+      "license": "OFL-1.1",
+      "licensePath": "assets/fonts/OFL-NotoSansMath.txt",
+      "licenseSha256": "c9c63b8ed6cf76b2ce0c58b241acfc1195c2c928334c989c7047cbdac58773d9",
+      "provenance": "Renamed five-symbol subset of the pinned Noto Sans Math 3.000 Google Fonts TTF. Rebuild with tools/asset_pipeline/subset_set_theory_font.py and FontTools 4.62.1.",
+      "review": "Required symbols mapped by cmap and bundled with the original OFL notice.",
+      "usedBy": [
+        "LOG14"
+      ]
+    },
+    {
       "id": "art.memory-grid.hero",
       "path": "lib/app/cognivia_app.dart",
       "author": "Cognivia project",
