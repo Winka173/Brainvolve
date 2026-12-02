@@ -91,6 +91,8 @@ import '../../games/logic/shape_deduction_rules.dart';
 import '../../games/logic/shape_deduction_session.dart';
 import '../../games/logic/river_crossing_rules.dart';
 import '../../games/logic/river_crossing_session.dart';
+import '../../games/logic/knights_tour_rules.dart';
+import '../../games/logic/knights_tour_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -194,6 +196,7 @@ final class ProgressBackup {
     Iterable<SetTheorySession>? setTheorySessions,
     Iterable<ShapeDeductionSession>? shapeDeductionSessions,
     Iterable<RiverCrossingSession>? riverCrossingSessions,
+    Iterable<KnightsTourSession>? knightsTourSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -252,6 +255,7 @@ final class ProgressBackup {
          setTheorySessions,
          shapeDeductionSessions,
          riverCrossingSessions,
+         knightsTourSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -307,6 +311,7 @@ final class ProgressBackup {
              setTheorySessions != null ||
              shapeDeductionSessions != null ||
              riverCrossingSessions != null ||
+             knightsTourSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -366,7 +371,8 @@ final class ProgressBackup {
     Iterable<LogicGatesSession>? logicGatesSessions,
     Iterable<SetTheorySession>? setTheorySessions,
     Iterable<ShapeDeductionSession>? shapeDeductionSessions,
-    Iterable<RiverCrossingSession>? riverCrossingSessions, {
+    Iterable<RiverCrossingSession>? riverCrossingSessions,
+    Iterable<KnightsTourSession>? knightsTourSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -433,6 +439,9 @@ final class ProgressBackup {
        riverCrossingSessions = riverCrossingSessions == null
            ? null
            : List.unmodifiable(riverCrossingSessions),
+       knightsTourSessions = knightsTourSessions == null
+           ? null
+           : List.unmodifiable(knightsTourSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -650,6 +659,7 @@ final class ProgressBackup {
     SetTheoryDeck.gameId,
     ShapeDeductionDeck.gameId,
     RiverCrossingDeck.gameId,
+    KnightsTourDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -719,6 +729,7 @@ final class ProgressBackup {
   final List<SetTheorySession>? setTheorySessions;
   final List<ShapeDeductionSession>? shapeDeductionSessions;
   final List<RiverCrossingSession>? riverCrossingSessions;
+  final List<KnightsTourSession>? knightsTourSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -798,6 +809,7 @@ final class ProgressBackup {
     SetTheoryDeck.gameId: ?setTheorySessions,
     ShapeDeductionDeck.gameId: ?shapeDeductionSessions,
     RiverCrossingDeck.gameId: ?riverCrossingSessions,
+    KnightsTourDeck.gameId: ?knightsTourSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1052,6 +1064,7 @@ final class ProgressBackup {
     final setTheorySessions = <SetTheorySession>[];
     final shapeDeductionSessions = <ShapeDeductionSession>[];
     final riverCrossingSessions = <RiverCrossingSession>[];
+    final knightsTourSessions = <KnightsTourSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -1299,6 +1312,10 @@ final class ProgressBackup {
         riverCrossingSessions.add(RiverCrossingSession.decode(value));
         continue;
       }
+      if (value['game'] == KnightsTourDeck.gameId) {
+        knightsTourSessions.add(KnightsTourSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -1437,6 +1454,7 @@ final class ProgressBackup {
       games.contains(SetTheoryDeck.gameId) ? setTheorySessions : null,
       games.contains(ShapeDeductionDeck.gameId) ? shapeDeductionSessions : null,
       games.contains(RiverCrossingDeck.gameId) ? riverCrossingSessions : null,
+      games.contains(KnightsTourDeck.gameId) ? knightsTourSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

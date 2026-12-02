@@ -57,6 +57,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.setTheory => copy.setTheoryTitle,
     GameDefinition.shapeDeduction => copy.shapeDeductionTitle,
     GameDefinition.riverCrossing => copy.riverCrossingTitle,
+    GameDefinition.knightsTour => copy.knightsTourTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -114,6 +115,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.setTheory => copy.setTheoryPlay,
     GameDefinition.shapeDeduction => copy.shapeDeductionPlay,
     GameDefinition.riverCrossing => copy.riverCrossingPlay,
+    GameDefinition.knightsTour => copy.knightsTourPlay,
   };
 }
 

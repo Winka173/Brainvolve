@@ -46,6 +46,18 @@
       ]
     },
     {
+      "id": "art.knights-tour.piece",
+      "path": "lib/games/logic/knights_tour_screen.dart",
+      "author": "Cognivia project",
+      "source": "_Knight.paint",
+      "license": "Project-owned source",
+      "provenance": "Original procedural Flutter canvas silhouette",
+      "review": "Rendered in both Chrome locales with external requests blocked.",
+      "usedBy": [
+        "LOG17"
+      ]
+    },
+    {
       "id": "art.cognivia.launcher",
       "path": "tools/asset_pipeline/render_app_icons.py",
       "author": "Cognivia project",

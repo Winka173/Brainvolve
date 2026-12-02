@@ -249,8 +249,9 @@ final class ShapeDeductionRun implements RoundRun {
 
   (ShapeTrait, int)? _selection(String action) {
     final value = int.tryParse(action, radix: 36);
-    if (value == null || value < 0 || value ~/ 4 >= puzzle.tier.traits)
+    if (value == null || value < 0 || value ~/ 4 >= puzzle.tier.traits) {
       return null;
+    }
     final trait = ShapeTrait.values[value ~/ 4];
     final option = value % 4;
     return option < puzzle.tier.options && select(trait, option) == action

@@ -459,6 +459,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
     GameDefinition.setTheory ||
     GameDefinition.shapeDeduction ||
     GameDefinition.riverCrossing ||
+    GameDefinition.knightsTour ||
     GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
     GameDefinition.taskSwitching => TaskSwitchingScreen(
       initialSeed: _seed(SwitchingDeck.maxSeed),

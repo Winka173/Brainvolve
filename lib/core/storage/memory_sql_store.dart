@@ -93,6 +93,8 @@ import '../../games/logic/shape_deduction_rules.dart';
 import '../../games/logic/shape_deduction_session.dart';
 import '../../games/logic/river_crossing_rules.dart';
 import '../../games/logic/river_crossing_session.dart';
+import '../../games/logic/knights_tour_rules.dart';
+import '../../games/logic/knights_tour_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -345,6 +347,7 @@ final class MemorySqlStore
       setTheorySessions: await _setTheorySessions.export(db),
       shapeDeductionSessions: await _shapeDeductionSessions.export(db),
       riverCrossingSessions: await _riverCrossingSessions.export(db),
+      knightsTourSessions: await _knightsTourSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -526,6 +529,12 @@ final class MemorySqlStore
       backup.riverCrossingSessions,
       mode,
       _shouldAdvanceOrdered<RiverCrossingSession>,
+    );
+    final knightsTour = await _knightsTourSessions.restore(
+      db,
+      backup.knightsTourSessions,
+      mode,
+      _shouldAdvanceOrdered<KnightsTourSession>,
     );
     final symbolRecall = await _symbolRecalls.restore(
       db,
@@ -758,6 +767,7 @@ final class MemorySqlStore
       setTheory,
       shapeDeduction,
       riverCrossing,
+      knightsTour,
       dual,
       assessment,
     ];

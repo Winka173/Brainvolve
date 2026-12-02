@@ -1,12 +1,12 @@
 ﻿# Release checklist
 
-**Decision: no-go.** The audit measured 10 playable, permanently free reference implementations out of 155 required games. The release requires 25 free games and reviewed reference acceptance. The project currently has zero production-accepted games. [Production audit](PRODUCTION_AUDIT.md) · [Executable inventory](task_manifest.json)
+**Decision: no-go.** All 25 required free games are playable, including the ten reference implementations. The release still requires the complete 155-game catalog and reviewed reference acceptance. The project currently has zero production-accepted games. [Production audit](PRODUCTION_AUDIT.md) · [Executable inventory](task_manifest.json)
 
 ## Blockers
 
 | Gate | Current evidence | Remaining work |
 | --- | --- | --- |
-| P0 catalog, modes and reference acceptance | All 25 mandatory free games playable. Twenty-nine premium games passed debug gameplay and mobile lock checks. | Finish reference review before scaling production. Implement the remaining 101 premium mechanics, connect verified access and complete the required mode matrix. [Reference gates](REFERENCE_ACCEPTANCE.md) |
+| P0 catalog, modes and reference acceptance | All 25 mandatory free games playable. Thirty premium games passed debug gameplay and mobile lock checks. | Finish reference review before scaling production. Implement the remaining 100 premium mechanics, connect verified access and complete the required mode matrix. [Reference gates](REFERENCE_ACCEPTANCE.md) |
 | P0 procedure and scoring | Independent generator and score validation for the implemented games | Prove correctness and solvability for every required game and tier. Review human difficulty and outcome quality. [Registry](GAME_REGISTRY.md) |
 | P0 offline and durable data | Ten scoped game checkpoint formats, restorable Garden, Daily Training and Journey data, and confirmed local reset. Chrome relaunched with its origin down. Android performed system-picker backup. | Verify all release modes, other production domains, corruption handling, device storage pressure and the full platform matrix. [Storage](STORAGE_AND_MIGRATIONS.md) |
 | P0 native subscriptions | Google Play Billing connectivity in an isolated Android probe. StoreKit capabilities reviewed. | Configure production identifiers, priced products, offers, verifier and signed sandbox builds. Exercise pending, success, reconciliation, restore, refund, grace and expiry. [Subscription policy](SUBSCRIPTION_POLICY.md) |

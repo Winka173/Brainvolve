@@ -2097,6 +2097,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _riverCrossingSessions.discard(db, session));
 
   @override
+  Future<KnightsTourSession?> activeKnightsTour() async =>
+      _knightsTourSessions.active(await _connect());
+
+  @override
+  Future<KnightsTourSession?> latestKnightsTour() async =>
+      _knightsTourSessions.latest(await _connect());
+
+  @override
+  Future<KnightsTourSession> startKnightsTour({
+    required int seed,
+    required KnightsTourTier tier,
+  }) => _transaction(
+    (db) => _knightsTourSessions.begin(
+      db,
+      (id) => KnightsTourSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<KnightsTourSession> saveKnightsTour(
+    KnightsTourSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _knightsTourSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<KnightsTourSession> saveKnightsTourTime(
+    KnightsTourSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _knightsTourSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardKnightsTour(KnightsTourSession session) =>
+      _transaction((db) => _knightsTourSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

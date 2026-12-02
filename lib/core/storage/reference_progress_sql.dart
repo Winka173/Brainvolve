@@ -410,6 +410,12 @@ final _riverCrossingSessions = _ReferenceSessions(
   const RiverCrossingConflict(),
 );
 
+final _knightsTourSessions = _ReferenceSessions(
+  KnightsTourDeck.gameId,
+  KnightsTourSession.decode,
+  const KnightsTourConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

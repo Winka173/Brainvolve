@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Twenty-nine premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory mechanics are implemented. The remaining 101 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Thirty premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory mechanics are implemented. The remaining 100 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -16,6 +16,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LOG07 | Logic | Constraint Puzzle | Premium, locked | Arrange tiles in the unique order that satisfies precedence, adjacency and separation clues. |
 | LOG08 | Logic | Code Breaker | Premium, locked | Deduce a hidden code from exact and misplaced counts that respect repeated symbols. |
 | LOG09 | Logic | Balance Logic | Premium, locked | Solve one positive system of weight equations presented on balanced scales. |
+| LOG17 | Logic | Knight’s Tour | Premium, locked | Visit every open square once with legal knight moves and a numbered trail. |
 | LOG16 | Logic | River Crossing | Premium, locked | Transport passengers across the river while supervising incompatible pairs. |
 | LOG15 | Logic | Shape Deduction | Premium, locked | Reconstruct a hidden design from relationships among its attributes. |
 | LOG14 | Logic | Set Theory | Premium, locked | Build the exact result of a set expression from the visible universe. |
@@ -391,6 +392,13 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Transport three, five or six passengers under a seat limit and bank supervision rules. The ferry operator can cross alone. Generated scenarios have independently verified shortest routes of seven, seven and nine trips. [Rules](../lib/games/logic/river_crossing_rules.dart) · [Independent state-space search](../test/river_crossing_rules_test.dart)
 - Score v1 compares the shortest route with total trips used. Undo restores both banks and ferry position and retains the trip cost. v18 preserves the reserved seats, bank and cumulative effort. [Transfer proof](../test/river_crossing_storage_test.dart)
 - Chrome derived all four Advanced routes from the displayed safety pairs, recovered a reserved seat and scored 98/100 after one undo. Android verified the release lock. [Restored seats](audit-evidence/preview-river-crossing-recovered-en.png) · [Vietnamese safety feedback](audit-evidence/preview-river-crossing-practice-vi-dark.png)
+
+<a id="log17-knights-tour"></a>
+## LOG17 Knight’s Tour
+
+- Traverse 16, 22 or 32 open squares with legal knight leaps. Seeded obstacle masks and start positions have verified routes. Any legal complete tour earns a grade. [Generator and movement](../lib/games/logic/knights_tour_rules.dart) · [Independent tour checks](../test/knights_tour_rules_test.dart)
+- Score v1 compares the uninterrupted route with accepted moves. Undo restores the numbered trail and retains effort. v18 preserves the board, path and effort. [Transfer proof](../test/knights_tour_storage_test.dart)
+- Chrome solved all five rendered Advanced tours, activated a move with keyboard only and restored the exact current square, trail and obstacles. One undone move produced 99/100. Android verified the release lock. [Recovered trail](audit-evidence/preview-knights-tour-recovered-en.png) · [Vietnamese practice](audit-evidence/preview-knights-tour-practice-vi-dark.png)
 
 ## MUL01 Dual Task
 
