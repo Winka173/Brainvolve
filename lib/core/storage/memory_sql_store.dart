@@ -36,6 +36,8 @@ import '../../games/memory/color_recall_rules.dart';
 import '../../games/memory/color_recall_session.dart';
 import '../../games/memory/face_name_rules.dart';
 import '../../games/memory/face_name_session.dart';
+import '../../games/memory/flash_memory_rules.dart';
+import '../../games/memory/flash_memory_session.dart';
 import '../../games/memory/hidden_objects_rules.dart';
 import '../../games/memory/hidden_objects_session.dart';
 import '../../games/memory/memory_path_rules.dart';
@@ -279,6 +281,7 @@ final class MemorySqlStore
       soundMemorySessions: await _soundMemories.export(db),
       memoryPathSessions: await _memoryPaths.export(db),
       hiddenObjectsSessions: await _hiddenObjects.export(db),
+      flashMemorySessions: await _flashMemories.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -346,6 +349,12 @@ final class MemorySqlStore
       backup.waterSessions,
       mode,
       _shouldAdvanceOrdered<WaterSession>,
+    );
+    final flashMemory = await _flashMemories.restore(
+      db,
+      backup.flashMemorySessions,
+      mode,
+      _shouldAdvanceOrdered<FlashMemorySession>,
     );
     final hiddenObjects = await _hiddenObjects.restore(
       db,
@@ -538,6 +547,7 @@ final class MemorySqlStore
       soundMemory,
       memoryPath,
       hiddenObjects,
+      flashMemory,
       dual,
       assessment,
     ];

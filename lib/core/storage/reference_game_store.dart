@@ -632,6 +632,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _hiddenObjects.discard(db, session));
 
   @override
+  Future<FlashMemorySession?> activeFlashMemory() async =>
+      _flashMemories.active(await _connect());
+
+  @override
+  Future<FlashMemorySession?> latestFlashMemory() async =>
+      _flashMemories.latest(await _connect());
+
+  @override
+  Future<FlashMemorySession> startFlashMemory({
+    required int seed,
+    required FlashMemoryTier tier,
+  }) => _transaction(
+    (db) => _flashMemories.begin(
+      db,
+      (id) => FlashMemorySession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<FlashMemorySession> saveFlashMemory(
+    FlashMemorySession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _flashMemories.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<FlashMemorySession> saveFlashMemoryTime(
+    FlashMemorySession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _flashMemories.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardFlashMemory(FlashMemorySession session) =>
+      _transaction((db) => _flashMemories.discard(db, session));
+
+  @override
   Future<ColorRecallSession?> activeColorRecall() async =>
       _colorRecall.active(await _connect());
 

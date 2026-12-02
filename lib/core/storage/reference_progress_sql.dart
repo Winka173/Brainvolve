@@ -296,6 +296,12 @@ final _waterSessions = _ReferenceSessions(
   const WaterSessionConflict(),
 );
 
+final _flashMemories = _ReferenceSessions(
+  FlashMemoryDeck.gameId,
+  FlashMemorySession.decode,
+  const FlashMemoryConflict(),
+);
+
 final _hiddenObjects = _ReferenceSessions(
   HiddenObjectsDeck.gameId,
   HiddenObjectsSession.decode,

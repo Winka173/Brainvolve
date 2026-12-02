@@ -14,7 +14,7 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
                        '${ShapeSequenceDeck.gameId}', '${SwitchingDeck.gameId}', '${AnagramDeck.gameId}',
                        '${ObjectRecallDeck.gameId}', '${NumberRecallDeck.gameId}', '${ColorRecallDeck.gameId}',
                        '${FaceNameDeck.gameId}', '${SoundMemoryDeck.gameId}', '${MemoryPathDeck.gameId}',
-                       '${HiddenObjectsDeck.gameId}')
+                       '${HiddenObjectsDeck.gameId}', '${FlashMemoryDeck.gameId}')
       AND json_type(snapshot, '\$.activeMs') = 'integer'
       AND json_extract(snapshot, '\$.activeMs') BETWEEN 0 AND ${ActiveTrainingClock.maxMilliseconds}
     THEN json_extract(snapshot, '\$.activeMs') END
@@ -288,6 +288,10 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
       ),
       GameDefinition.hiddenObjects => (
         score: _hiddenObjects._decodeRow(row).replay().points,
+        timed: false,
+      ),
+      GameDefinition.flashMemory => (
+        score: _flashMemories._decodeRow(row).replay().points,
         timed: false,
       ),
       GameDefinition.shapeSequence => (

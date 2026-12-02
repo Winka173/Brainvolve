@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Seven premium memory games have verified gameplay in the debug preview and locked mobile release routes. The remaining 123 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Eight premium memory games have verified gameplay in the debug preview and locked mobile release routes. The remaining 122 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -34,6 +34,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MEM08 | Memory | Sound Memory | Premium, locked | Recreate a tone sequence in listen mode or recognize its exact pitch order through numbered visual cues. |
 | MEM09 | Memory | Memory Path | Premium, locked | Reconstruct a timed orthogonal path through a grid with obstacles and alternative branches. |
 | MEM10 | Memory | Hidden Objects | Premium, locked | Restore each distinct illustrated object to its original square after a concealment interval. |
+| MEM11 | Memory | Flash Memory | Premium, locked | Inspect a scene briefly and answer an attribute question after the display is hidden. |
 | PAT01 | Patterns | Pattern Matrix | Free | Three fixed tiers, independently unique shape, quantity and fill matrices, per-attribute explanations and saved answers. |
 | MUL01 | Multitasking | Dual Task | Free | Concurrent spatial matching and parity, separate accuracy, misses and timing metrics, untimed practice and saved pairs. |
 
@@ -236,6 +237,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Memorize three, four or six illustrated placements on 3×3, 4×4 or 5×5 grids. Recall order is shuffled after a one-, two- or three-second delay. A square accepts only one item. Undo removes the latest assignment. [Rules](../lib/games/memory/hidden_objects_rules.dart)
 - Score v1 is the rounded fraction of exact locations. SQLite and v18 preserve the full ordered assignment, query order and result. [Generator oracle](../test/hidden_objects_rules_test.dart) · [Backup test](../test/hidden_objects_storage_test.dart)
 - Chrome debug preview achieved 92/100 with one false location, recovered and undid it, and solved both Vietnamese practice items. Android verified the release lock. [Recovered assignment](audit-evidence/preview-hidden-objects-recovered-en.png) · [Vietnamese grid](audit-evidence/preview-hidden-objects-practice-vi-dark.png)
+
+## MEM11 Flash Memory
+
+- Observe three to five groups of illustrated objects. The scene lasts 5.7, 4.8 or 4.2 seconds. After concealment, recall quantity, marking or resting surface. Each group has a distinct object family. [Scene generator](../lib/games/memory/flash_memory_rules.dart)
+- Score v1 is the rounded fraction of correct questions. Distraction options share a valid attribute domain and include the one true answer. [Scene oracle](../test/flash_memory_rules_test.dart) · [Portable grading](../test/flash_memory_storage_test.dart)
+- Chrome debug preview verified 83/100, exact interruption recovery and dark Vietnamese practice. Android verified the release lock. [Scene](audit-evidence/preview-flash-memory-study-en.png) · [Vietnamese scene](audit-evidence/preview-flash-memory-practice-vi-dark.png)
 
 ## MUL01 Dual Task
 
