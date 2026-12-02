@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Twenty-three premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory mechanics are implemented. The remaining 107 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Twenty-four premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory mechanics are implemented. The remaining 106 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -16,6 +16,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LOG07 | Logic | Constraint Puzzle | Premium, locked | Arrange tiles in the unique order that satisfies precedence, adjacency and separation clues. |
 | LOG08 | Logic | Code Breaker | Premium, locked | Deduce a hidden code from exact and misplaced counts that respect repeated symbols. |
 | LOG09 | Logic | Balance Logic | Premium, locked | Solve one positive system of weight equations presented on balanced scales. |
+| LOG11 | Logic | Deduction Cards | Premium, locked | Eliminate cards over successive clues until one candidate remains. |
 | LOG10 | Logic | Order Puzzle | Premium, locked | Reorder exhibits under precedence clues and accept every satisfying sequence. |
 | ATT01 | Attention | Focus Target | Free | Select every tile that matches the current traits, with near-match distractors, exact selection counts and portable results. |
 | ATT02 | Attention | Color Conflict | Free | Separate two-example tutorial, timed and self-paced Free Play, three difficulty tiers, optional shape cues, saved responses and results. |
@@ -349,6 +350,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Reorder four, five or six exhibits using adjacent up and down moves. A partial-order graph admits at least two valid solutions. The starting sequence must break a clue. [Generation and scoring](../lib/games/logic/order_puzzle_rules.dart) · [Independent enumeration](../test/order_puzzle_rules_test.dart)
 - Score v1 gives the fraction of satisfied relations. Every valid order earns full credit. The example in an incorrect review illustrates one valid alternative. Moves and graded orders survive v18. [Recovery proof](../test/order_puzzle_storage_test.dart)
 - Chrome verified two valid orders on the same board, recovered a move and matched 26/32 clues at 81/100. Android verified the lock. [Recovered order](audit-evidence/preview-order-puzzle-recovered-en.png) · [Vietnamese alternate](audit-evidence/preview-order-puzzle-practice-vi-dark.png)
+
+## LOG11 Deduction Cards
+
+- Eliminate cards using shape, count, texture and frame clues. Starter, Standard and Advanced use two, three and four clues. Advanced includes an inclusive OR clue. Each stage eliminates a nonempty group and leaves a single final candidate. [Generator and scoring](../lib/games/logic/deduction_cards_rules.dart) ? [Independent deck tests](../test/deduction_cards_rules_test.dart)
+- Score v1 counts correct keep or eliminate decisions across all visible cards. Every clue review explains the actual survivors before the next clue. v18 transfer preserves toggles and submitted decisions. [Storage tests](../test/deduction_cards_storage_test.dart)
+- Chrome recovered an unchecked toggle and matched 167/168 decisions at 99/100. Android verified the release lock. [Recovered board](audit-evidence/preview-deduction-cards-recovered-en.png) ? [Vietnamese review](audit-evidence/preview-deduction-cards-practice-vi-dark.png) ? [Android lock](audit-evidence/android-deduction-cards-locked.png)
 
 ## MUL01 Dual Task
 

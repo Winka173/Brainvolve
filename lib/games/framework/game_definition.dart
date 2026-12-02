@@ -34,6 +34,7 @@ import '../logic/constraint_puzzle_rules.dart';
 import '../logic/code_breaker_rules.dart';
 import '../logic/balance_logic_rules.dart';
 import '../logic/order_puzzle_rules.dart';
+import '../logic/deduction_cards_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -542,6 +543,16 @@ enum GameDefinition {
     generatorVersion: OrderPuzzleDeck.generatorVersion,
     scoreVersion: OrderPuzzleRun.scoreVersion,
     cues: {GameCue.word, GameCue.position},
+    dailyTraining: false,
+  ),
+  deductionCards(
+    DeductionCardsDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.logic,
+    secondary: {SkillAxis.attention, SkillAxis.problemSolving},
+    generatorVersion: DeductionCardsDeck.generatorVersion,
+    scoreVersion: DeductionCardsRun.scoreVersion,
+    cues: {GameCue.word, GameCue.shape, GameCue.glyph},
     dailyTraining: false,
   );
 

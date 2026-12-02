@@ -1759,6 +1759,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _orderPuzzleSessions.discard(db, session));
 
   @override
+  Future<DeductionCardsSession?> activeDeductionCards() async =>
+      _deductionCardsSessions.active(await _connect());
+
+  @override
+  Future<DeductionCardsSession?> latestDeductionCards() async =>
+      _deductionCardsSessions.latest(await _connect());
+
+  @override
+  Future<DeductionCardsSession> startDeductionCards({
+    required int seed,
+    required DeductionCardsTier tier,
+  }) => _transaction(
+    (db) => _deductionCardsSessions.begin(
+      db,
+      (id) => DeductionCardsSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<DeductionCardsSession> saveDeductionCards(
+    DeductionCardsSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _deductionCardsSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<DeductionCardsSession> saveDeductionCardsTime(
+    DeductionCardsSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _deductionCardsSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardDeductionCards(DeductionCardsSession session) =>
+      _transaction((db) => _deductionCardsSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

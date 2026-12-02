@@ -39,6 +39,7 @@ class ChoiceTrainingScreen<
     required this.actions,
     this.setupExtra,
     this.responseAction,
+    this.advanceLabel,
     this.showRoundProgress = true,
   });
 
@@ -54,6 +55,7 @@ class ChoiceTrainingScreen<
   final ChoiceSessionActions<S> actions;
   final Widget Function(BuildContext context, bool storageLocked)? setupExtra;
   final String Function(String action, int? milliseconds)? responseAction;
+  final String Function(AppLocalizations, R)? advanceLabel;
   final bool showRoundProgress;
 
   @override
@@ -471,7 +473,8 @@ class _ChoiceTrainingScreenState<
                 ? copy.practiceDone
                 : run.complete
                 ? copy.viewResults
-                : copy.sequenceNextRound,
+                : widget.advanceLabel?.call(copy, run) ??
+                      copy.sequenceNextRound,
           ),
         ),
       ],

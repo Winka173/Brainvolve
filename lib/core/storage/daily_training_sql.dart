@@ -277,6 +277,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.codeBreaker ||
       GameDefinition.balanceLogic ||
       GameDefinition.orderPuzzle ||
+      GameDefinition.deductionCards ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

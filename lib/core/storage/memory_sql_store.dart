@@ -81,6 +81,8 @@ import '../../games/logic/balance_logic_rules.dart';
 import '../../games/logic/balance_logic_session.dart';
 import '../../games/logic/order_puzzle_rules.dart';
 import '../../games/logic/order_puzzle_session.dart';
+import '../../games/logic/deduction_cards_rules.dart';
+import '../../games/logic/deduction_cards_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -327,6 +329,7 @@ final class MemorySqlStore
       codeBreakerSessions: await _codeBreakerSessions.export(db),
       balanceLogicSessions: await _balanceLogicSessions.export(db),
       orderPuzzleSessions: await _orderPuzzleSessions.export(db),
+      deductionCardsSessions: await _deductionCardsSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -472,6 +475,12 @@ final class MemorySqlStore
       backup.orderPuzzleSessions,
       mode,
       _shouldAdvanceOrdered<OrderPuzzleSession>,
+    );
+    final deductionCards = await _deductionCardsSessions.restore(
+      db,
+      backup.deductionCardsSessions,
+      mode,
+      _shouldAdvanceOrdered<DeductionCardsSession>,
     );
     final symbolRecall = await _symbolRecalls.restore(
       db,
@@ -698,6 +707,7 @@ final class MemorySqlStore
       codeBreaker,
       balanceLogic,
       orderPuzzle,
+      deductionCards,
       dual,
       assessment,
     ];

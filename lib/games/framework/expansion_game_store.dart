@@ -30,6 +30,7 @@ import '../logic/constraint_puzzle_session.dart';
 import '../logic/code_breaker_session.dart';
 import '../logic/balance_logic_session.dart';
 import '../logic/order_puzzle_session.dart';
+import '../logic/deduction_cards_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -76,4 +77,5 @@ abstract interface class ExpansionGameStore
         ConstraintPuzzleStore,
         CodeBreakerStore,
         BalanceLogicStore,
-        OrderPuzzleStore {}
+        OrderPuzzleStore,
+        DeductionCardsStore {}

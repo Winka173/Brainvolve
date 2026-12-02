@@ -374,6 +374,12 @@ final _orderPuzzleSessions = _ReferenceSessions(
   const OrderPuzzleConflict(),
 );
 
+final _deductionCardsSessions = _ReferenceSessions(
+  DeductionCardsDeck.gameId,
+  DeductionCardsSession.decode,
+  const DeductionCardsConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
