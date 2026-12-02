@@ -303,6 +303,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.numberBalance ||
       GameDefinition.equationBuilder ||
       GameDefinition.missingNumber ||
+      GameDefinition.mathSprint ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

@@ -60,6 +60,7 @@ import '../math/division_master_rules.dart';
 import '../math/number_balance_rules.dart';
 import '../math/equation_builder_rules.dart';
 import '../math/missing_number_rules.dart';
+import '../math/math_sprint_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -827,6 +828,16 @@ enum GameDefinition {
     secondary: {SkillAxis.logic},
     generatorVersion: MissingNumberDeck.generatorVersion,
     scoreVersion: MissingNumberRun.scoreVersion,
+    cues: {GameCue.number, GameCue.glyph},
+    dailyTraining: false,
+  ),
+  mathSprint(
+    MathSprintDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.math,
+    secondary: {SkillAxis.speed},
+    generatorVersion: MathSprintDeck.generatorVersion,
+    scoreVersion: MathSprintRun.scoreVersion,
     cues: {GameCue.number, GameCue.glyph},
     dailyTraining: false,
   );

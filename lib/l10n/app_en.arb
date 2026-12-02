@@ -3862,5 +3862,126 @@
   "missingNumberBlankDraft": "Enter the missing number",
   "missingNumberToggleSign": "Change sign",
   "missingNumberDelete": "Delete digit",
-  "missingNumberCheck": "Check number"
+  "missingNumberCheck": "Check number",
+  "mathSprintTitle": "Math Sprint",
+  "mathSprintPlay": "Play Math Sprint",
+  "mathSprintIntro": "Solve mixed calculations in a continuous sequence. Each submitted answer brings up the next problem.",
+  "mathSprintResult": "Math Sprint results",
+  "mathSprintScope": "{blocks} sprints · {cues} problems each · {operations} operators",
+  "@mathSprintScope": {
+    "placeholders": {
+      "blocks": {
+        "type": "int"
+      },
+      "cues": {
+        "type": "int"
+      },
+      "operations": {
+        "type": "int"
+      }
+    }
+  },
+  "mathSprintPace": "Response timing",
+  "mathSprintBlock": "Sprint {index} of {total}",
+  "@mathSprintBlock": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "mathSprintTimedHelp": "Each problem stays open for {seconds} seconds.",
+  "@mathSprintTimedHelp": {
+    "placeholders": {
+      "seconds": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "mathSprintUntimedHelp": "Work at your own pace. The next problem appears after you submit.",
+  "mathSprintStart": "Start sprint",
+  "mathSprintNextBlock": "Next sprint",
+  "mathSprintPosition": "Problem {index} of {total}",
+  "@mathSprintPosition": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "mathSprintExpression": "Calculate {equation}",
+  "@mathSprintExpression": {
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathSprintBlank": "Enter an answer",
+  "mathSprintDraft": "Your answer · {value}",
+  "@mathSprintDraft": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "mathSprintDelete": "Delete digit",
+  "mathSprintSubmit": "Submit answer",
+  "mathSprintCorrect": "Correct.",
+  "mathSprintWrong": "You entered {answer}.",
+  "@mathSprintWrong": {
+    "placeholders": {
+      "answer": {
+        "type": "int"
+      }
+    }
+  },
+  "mathSprintExpired": "Time expired.",
+  "mathSprintPrevious": "Previous · {feedback}",
+  "@mathSprintPrevious": {
+    "placeholders": {
+      "feedback": {
+        "type": "String"
+      }
+    }
+  },
+  "mathSprintReview": "{equation} = {answer}. {feedback}",
+  "@mathSprintReview": {
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "answer": {
+        "type": "int"
+      },
+      "feedback": {
+        "type": "String"
+      }
+    }
+  },
+  "mathSprintSummary": "Correct · {correct}/{total}. Wrong · {wrong}. Timeouts · {timeouts}.",
+  "@mathSprintSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "wrong": {
+        "type": "int"
+      },
+      "timeouts": {
+        "type": "int"
+      }
+    }
+  }
 }

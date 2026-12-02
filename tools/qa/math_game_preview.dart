@@ -2,6 +2,7 @@ import 'package:cognivia/games/math/division_master_screen.dart';
 import 'package:cognivia/games/math/number_balance_screen.dart';
 import 'package:cognivia/games/math/equation_builder_screen.dart';
 import 'package:cognivia/games/math/missing_number_screen.dart';
+import 'package:cognivia/games/math/math_sprint_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -15,6 +16,7 @@ void main() => runPremiumGamePreview(
     'MAT05' => NumberBalanceScreen(initialSeed: 61, store: store),
     'MAT06' => EquationBuilderScreen(initialSeed: 61, store: store),
     'MAT07' => MissingNumberScreen(initialSeed: 61, store: store),
+    'MAT08' => MathSprintScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(game, 'game', 'Unknown Math preview game'),
   },
 );

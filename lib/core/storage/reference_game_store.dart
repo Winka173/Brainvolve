@@ -3241,6 +3241,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _missingNumberSessions.discard(db, session));
 
   @override
+  Future<MathSprintSession?> activeMathSprint() async =>
+      _mathSprintSessions.active(await _connect());
+
+  @override
+  Future<MathSprintSession?> latestMathSprint() async =>
+      _mathSprintSessions.latest(await _connect());
+
+  @override
+  Future<MathSprintSession> startMathSprint({
+    required int seed,
+    required MathSprintTier tier,
+    required MathSprintMode mode,
+  }) => _transaction(
+    (db) => _mathSprintSessions.begin(
+      db,
+      (id) => MathSprintSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        mode: mode,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<MathSprintSession> saveMathSprint(
+    MathSprintSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _mathSprintSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<MathSprintSession> saveMathSprintTime(
+    MathSprintSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _mathSprintSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardMathSprint(MathSprintSession session) =>
+      _transaction((db) => _mathSprintSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

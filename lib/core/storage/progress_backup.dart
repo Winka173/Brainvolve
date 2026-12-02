@@ -131,6 +131,8 @@ import '../../games/math/equation_builder_rules.dart';
 import '../../games/math/equation_builder_session.dart';
 import '../../games/math/missing_number_rules.dart';
 import '../../games/math/missing_number_session.dart';
+import '../../games/math/math_sprint_rules.dart';
+import '../../games/math/math_sprint_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -254,6 +256,7 @@ final class ProgressBackup {
     Iterable<NumberBalanceSession>? numberBalanceSessions,
     Iterable<EquationBuilderSession>? equationBuilderSessions,
     Iterable<MissingNumberSession>? missingNumberSessions,
+    Iterable<MathSprintSession>? mathSprintSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -332,6 +335,7 @@ final class ProgressBackup {
          numberBalanceSessions,
          equationBuilderSessions,
          missingNumberSessions,
+         mathSprintSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -407,6 +411,7 @@ final class ProgressBackup {
              numberBalanceSessions != null ||
              equationBuilderSessions != null ||
              missingNumberSessions != null ||
+             mathSprintSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -486,7 +491,8 @@ final class ProgressBackup {
     Iterable<DivisionMasterSession>? divisionMasterSessions,
     Iterable<NumberBalanceSession>? numberBalanceSessions,
     Iterable<EquationBuilderSession>? equationBuilderSessions,
-    Iterable<MissingNumberSession>? missingNumberSessions, {
+    Iterable<MissingNumberSession>? missingNumberSessions,
+    Iterable<MathSprintSession>? mathSprintSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -613,6 +619,9 @@ final class ProgressBackup {
        missingNumberSessions = missingNumberSessions == null
            ? null
            : List.unmodifiable(missingNumberSessions),
+       mathSprintSessions = mathSprintSessions == null
+           ? null
+           : List.unmodifiable(mathSprintSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -850,6 +859,7 @@ final class ProgressBackup {
     NumberBalanceDeck.gameId,
     EquationBuilderDeck.gameId,
     MissingNumberDeck.gameId,
+    MathSprintDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -939,6 +949,7 @@ final class ProgressBackup {
   final List<NumberBalanceSession>? numberBalanceSessions;
   final List<EquationBuilderSession>? equationBuilderSessions;
   final List<MissingNumberSession>? missingNumberSessions;
+  final List<MathSprintSession>? mathSprintSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1038,6 +1049,7 @@ final class ProgressBackup {
     NumberBalanceDeck.gameId: ?numberBalanceSessions,
     EquationBuilderDeck.gameId: ?equationBuilderSessions,
     MissingNumberDeck.gameId: ?missingNumberSessions,
+    MathSprintDeck.gameId: ?mathSprintSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1312,6 +1324,7 @@ final class ProgressBackup {
     final numberBalanceSessions = <NumberBalanceSession>[];
     final equationBuilderSessions = <EquationBuilderSession>[];
     final missingNumberSessions = <MissingNumberSession>[];
+    final mathSprintSessions = <MathSprintSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -1639,6 +1652,10 @@ final class ProgressBackup {
         missingNumberSessions.add(MissingNumberSession.decode(value));
         continue;
       }
+      if (value['game'] == MathSprintDeck.gameId) {
+        mathSprintSessions.add(MathSprintSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -1805,6 +1822,7 @@ final class ProgressBackup {
           ? equationBuilderSessions
           : null,
       games.contains(MissingNumberDeck.gameId) ? missingNumberSessions : null,
+      games.contains(MathSprintDeck.gameId) ? mathSprintSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

@@ -18,11 +18,22 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 49,
+    "implementedPremiumGamesAwaitingAccess": 50,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "MAT08",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "source": "lib/games/math/math_sprint_screen.dart",
+      "evidence": "GAME_REGISTRY.md#mat08-math-sprint",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
     {
       "id": "MAT07",
       "access": "premium",
@@ -842,10 +853,10 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 473,
+    "automatedTestsPassed": 477,
     "latestVerificationDate": "2026-12-03",
     "generatedBoardsChecked": 15225,
-    "generatedDecksChecked": 204000,
+    "generatedDecksChecked": 207000,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
@@ -922,7 +933,8 @@
       "MAT04": {"hit": 105, "found": 112},
       "MAT05": {"hit": 103, "found": 104},
       "MAT06": {"hit": 149, "found": 149},
-      "MAT07": {"hit": 119, "found": 120}
+      "MAT07": {"hit": 119, "found": 120},
+      "MAT08": {"hit": 114, "found": 117}
     },
     "sharedCueRecallLineCoverage": {"hit": 54, "found": 55},
     "pureDomainCoverage": {
@@ -996,6 +1008,7 @@
     "constraintPuzzle": "chrome_debug_preview_34_of_36_94_unique_rendered_arrangements_durable_swap_vi_clue_review_v18_android_release_lock",
     "codeBreaker": "chrome_debug_preview_3_guesses_87_independent_duplicate_feedback_opening_bounds_exact_draft_recovery_vi_practice_v18_android_release_lock",
     "balanceLogic": "chrome_debug_preview_7_of_8_88_unique_positive_solution_from_rendered_pans_exact_review_recovery_vi_practice_v18_android_release_lock",
+    "mathSprint": "chrome_24_independent_mixed_operations_96_of_100_keyboard_exact_live_draft_resume_4_91s_and_5_of_6_timed_exact_cutoff_bilingual_v18_android_release_lock_windows_release_build",
     "missingNumber": "chrome_12_exact_independent_inverse_solutions_six_negative_92_of_100_consecutive_sign_and_digits_recovered_draft_bilingual_200_percent_v18_android_release_lock_division_rapid_input_retested",
     "equationBuilder": "chrome_six_independent_token_pool_searches_exact_rationals_83_of_100_keyboard_recovered_slot_alternate_vietnamese_solution_v18_200_percent_android_release_lock",
     "numberBalance": "chrome_six_independent_ordered_equalities_both_operator_signs_83_of_100_exact_wrong_totals_keyboard_and_partial_pan_recovery_vietnamese_200_percent_v18_android_release_lock",
@@ -1065,7 +1078,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All 25 required free games are playable with Free Play and Practice. Forty-nine premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. Gameplay implementation remains for 81 premium games. Local Daily Training supports nine. No game has production acceptance.",
+      "evidence": "All 25 required free games are playable with Free Play and Practice. Fifty premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. Gameplay implementation remains for 80 premium games. Local Daily Training supports nine. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -1137,7 +1150,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "473 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Forty-nine premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "477 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Fifty premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -1548,5 +1561,5 @@
     "details": "Use the verified 10001-session boundary, with assessed sessions, unfinished games, Garden and progression. Design bounded raw backup parts as a validated set with a transactional restore. Numbered score-history CSV and JSON export has independent verification under AUD-044.",
     "handoff": "NEXT_ACTIONS.md"
   },
-  "nextCatalogTask": {"id": "MAT08", "title": "Math Sprint", "handoff": "NEXT_ACTIONS.md"}
+  "nextCatalogTask": {"id": "MAT09", "title": "Fraction Match", "handoff": "NEXT_ACTIONS.md"}
 }

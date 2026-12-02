@@ -530,6 +530,12 @@ final _missingNumberSessions = _ReferenceSessions(
   const MissingNumberConflict(),
 );
 
+final _mathSprintSessions = _ReferenceSessions(
+  MathSprintDeck.gameId,
+  MathSprintSession.decode,
+  const MathSprintConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
