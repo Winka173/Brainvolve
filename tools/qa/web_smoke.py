@@ -66,6 +66,17 @@ def button(page, label):
     return page.get_by_role("button", name=label, exact=True)
 
 
+def reveal(page, control):
+    viewport = page.viewport_size
+    page.mouse.move(viewport["width"] / 2, viewport["height"] / 2)
+    for _ in range(4):
+        if control.count():
+            return
+        page.mouse.wheel(0, viewport["height"] * 0.65)
+        page.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+    expect(control).to_be_visible()
+
+
 def press(page, label):
     control = button(page, label)
     expect(control).to_be_visible()

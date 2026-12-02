@@ -34,6 +34,8 @@ import '../games/attention/visual_search_screen.dart';
 import '../games/framework/expansion_game_store.dart';
 import '../games/framework/game_definition.dart';
 import '../games/language/word_builder_rules.dart';
+import '../games/language/anagram_rules.dart';
+import '../games/language/anagram_screen.dart';
 import '../games/language/word_builder_screen.dart';
 import '../games/language/word_builder_session.dart';
 import '../games/logic/logic_grid_rules.dart';
@@ -423,6 +425,10 @@ class _CogniviaAppState extends State<CogniviaApp> {
     ),
     GameDefinition.shapeSequence => ShapeSequenceScreen(
       initialSeed: _seed(ShapeSequenceDeck.maxSeed),
+      store: widget.expansionStore,
+    ),
+    GameDefinition.anagram => AnagramScreen(
+      initialSeed: _seed(AnagramDeck.maxSeed),
       store: widget.expansionStore,
     ),
     GameDefinition.taskSwitching => TaskSwitchingScreen(

@@ -1,6 +1,7 @@
 import '../attention/color_conflict_rules.dart';
 import '../attention/focus_target_rules.dart';
 import '../attention/visual_search_rules.dart';
+import '../language/anagram_rules.dart';
 import '../language/word_builder_rules.dart';
 import '../logic/logic_grid_rules.dart';
 import '../logic/mini_sudoku_rules.dart';
@@ -277,6 +278,16 @@ enum GameDefinition {
     generatorVersion: SwitchingDeck.generatorVersion,
     scoreVersion: SwitchingRun.scoreVersion,
     cues: {GameCue.number, GameCue.word},
+    dailyTraining: false,
+  ),
+  anagram(
+    AnagramDeck.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.language,
+    secondary: {SkillAxis.logic},
+    generatorVersion: AnagramDeck.generatorVersion,
+    scoreVersion: AnagramRun.scoreVersion,
+    cues: {GameCue.glyph, GameCue.word},
     dailyTraining: false,
   );
 

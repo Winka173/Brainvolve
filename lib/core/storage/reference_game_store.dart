@@ -464,6 +464,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _taskSwitches.discard(db, session));
 
   @override
+  Future<AnagramSession?> activeAnagram() async =>
+      _anagrams.active(await _connect());
+
+  @override
+  Future<AnagramSession?> latestAnagram() async =>
+      _anagrams.latest(await _connect());
+
+  @override
+  Future<AnagramSession> startAnagram({
+    required int seed,
+    required AnagramTier tier,
+    required WordLanguage language,
+  }) => _transaction(
+    (db) => _anagrams.begin(
+      db,
+      (id) => AnagramSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        language: language,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<AnagramSession> saveAnagram(
+    AnagramSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _anagrams.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<AnagramSession> saveAnagramTime(
+    AnagramSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _anagrams.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardAnagram(AnagramSession session) =>
+      _transaction((db) => _anagrams.discard(db, session));
+
+  @override
   Future<NumberSequenceSession?> activeNumberSequence() async =>
       _numberSequences.active(await _connect());
 

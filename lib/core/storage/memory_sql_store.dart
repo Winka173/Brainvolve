@@ -13,6 +13,8 @@ import '../../games/framework/active_training_clock.dart';
 import '../../games/framework/game_definition.dart';
 import '../../games/framework/expansion_game_store.dart';
 import '../../games/framework/reference_session.dart';
+import '../../games/language/anagram_rules.dart';
+import '../../games/language/anagram_session.dart';
 import '../../games/language/word_builder_rules.dart';
 import '../../games/language/word_builder_session.dart';
 import '../../games/logic/logic_grid_rules.dart';
@@ -255,6 +257,7 @@ final class MemorySqlStore
       hanoiSessions: await _hanoiSessions.export(db),
       shapeSequenceSessions: await _shapeSequences.export(db),
       taskSwitchingSessions: await _taskSwitches.export(db),
+      anagramSessions: await _anagrams.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -322,6 +325,12 @@ final class MemorySqlStore
       backup.waterSessions,
       mode,
       _shouldAdvanceOrdered<WaterSession>,
+    );
+    final anagram = await _anagrams.restore(
+      db,
+      backup.anagramSessions,
+      mode,
+      _shouldAdvanceOrdered<AnagramSession>,
     );
     final taskSwitching = await _taskSwitches.restore(
       db,
@@ -458,6 +467,7 @@ final class MemorySqlStore
       hanoi,
       shapeSequence,
       taskSwitching,
+      anagram,
       dual,
       assessment,
     ];

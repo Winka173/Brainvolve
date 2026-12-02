@@ -296,6 +296,12 @@ final _waterSessions = _ReferenceSessions(
   const WaterSessionConflict(),
 );
 
+final _anagrams = _ReferenceSessions(
+  AnagramDeck.gameId,
+  AnagramSession.decode,
+  const AnagramConflict(),
+);
+
 final _taskSwitches = _ReferenceSessions(
   SwitchingDeck.gameId,
   TaskSwitchingSession.decode,

@@ -14,18 +14,7 @@ from playwright.sync_api import expect, sync_playwright
 from pattern_matrix_smoke import OPTION, answer, displayed_clues, displayed_options
 from primary_navigation_smoke import selected, tab
 from settings_smoke import click
-from web_smoke import QuietHandler, button, capture, enable_semantics, press, start_page
-
-
-def reveal(page, control):
-    viewport = page.viewport_size
-    page.mouse.move(viewport["width"] / 2, viewport["height"] / 2)
-    for _ in range(4):
-        if control.count():
-            return
-        page.mouse.wheel(0, viewport["height"] * 0.65)
-        page.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
-    expect(control).to_be_visible()
+from web_smoke import QuietHandler, button, capture, enable_semantics, press, reveal, start_page
 
 
 def choose(page, label):

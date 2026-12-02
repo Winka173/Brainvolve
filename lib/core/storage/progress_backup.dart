@@ -11,6 +11,8 @@ import '../../games/attention/focus_target_session.dart';
 import '../../games/attention/visual_search_rules.dart';
 import '../../games/attention/visual_search_session.dart';
 import '../../games/framework/reference_session.dart';
+import '../../games/language/anagram_rules.dart';
+import '../../games/language/anagram_session.dart';
 import '../../games/language/word_builder_rules.dart';
 import '../../games/language/word_builder_session.dart';
 import '../../games/logic/logic_grid_rules.dart';
@@ -104,6 +106,7 @@ final class ProgressBackup {
     Iterable<HanoiSession>? hanoiSessions,
     Iterable<ShapeSequenceSession>? shapeSequenceSessions,
     Iterable<TaskSwitchingSession>? taskSwitchingSessions,
+    Iterable<AnagramSession>? anagramSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -132,6 +135,7 @@ final class ProgressBackup {
          hanoiSessions,
          shapeSequenceSessions,
          taskSwitchingSessions,
+         anagramSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -157,6 +161,7 @@ final class ProgressBackup {
              hanoiSessions != null ||
              shapeSequenceSessions != null ||
              taskSwitchingSessions != null ||
+             anagramSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -186,7 +191,8 @@ final class ProgressBackup {
     Iterable<QuickMatchSession>? quickMatchSessions,
     Iterable<HanoiSession>? hanoiSessions,
     Iterable<ShapeSequenceSession>? shapeSequenceSessions,
-    Iterable<TaskSwitchingSession>? taskSwitchingSessions, {
+    Iterable<TaskSwitchingSession>? taskSwitchingSessions,
+    Iterable<AnagramSession>? anagramSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -196,6 +202,9 @@ final class ProgressBackup {
            ? null
            : List.unmodifiable(additionAssessments),
        _scoped = scoped,
+       anagramSessions = anagramSessions == null
+           ? null
+           : List.unmodifiable(anagramSessions),
        taskSwitchingSessions = taskSwitchingSessions == null
            ? null
            : List.unmodifiable(taskSwitchingSessions),
@@ -350,6 +359,7 @@ final class ProgressBackup {
     HanoiPuzzle.gameId,
     ShapeSequenceDeck.gameId,
     SwitchingDeck.gameId,
+    AnagramDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -389,6 +399,7 @@ final class ProgressBackup {
   final List<HanoiSession>? hanoiSessions;
   final List<ShapeSequenceSession>? shapeSequenceSessions;
   final List<TaskSwitchingSession>? taskSwitchingSessions;
+  final List<AnagramSession>? anagramSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -438,6 +449,7 @@ final class ProgressBackup {
     HanoiPuzzle.gameId: ?hanoiSessions,
     ShapeSequenceDeck.gameId: ?shapeSequenceSessions,
     SwitchingDeck.gameId: ?taskSwitchingSessions,
+    AnagramDeck.gameId: ?anagramSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -662,6 +674,7 @@ final class ProgressBackup {
     final hanoi = <HanoiSession>[];
     final shapes = <ShapeSequenceSession>[];
     final switches = <TaskSwitchingSession>[];
+    final anagrams = <AnagramSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -789,6 +802,10 @@ final class ProgressBackup {
         switches.add(TaskSwitchingSession.decode(value));
         continue;
       }
+      if (value['game'] == AnagramDeck.gameId) {
+        anagrams.add(AnagramSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -893,6 +910,7 @@ final class ProgressBackup {
       games.contains(HanoiPuzzle.gameId) ? hanoi : null,
       games.contains(ShapeSequenceDeck.gameId) ? shapes : null,
       games.contains(SwitchingDeck.gameId) ? switches : null,
+      games.contains(AnagramDeck.gameId) ? anagrams : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

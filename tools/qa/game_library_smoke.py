@@ -11,7 +11,7 @@ from xml.etree import ElementTree
 
 from playwright.sync_api import expect, sync_playwright
 
-from web_smoke import QuietHandler, button, capture, press, start_page
+from web_smoke import QuietHandler, button, capture, press, reveal, start_page
 
 
 GAME_TITLES = (
@@ -20,7 +20,7 @@ GAME_TITLES = (
     "Pattern Matrix", "Dual Task", "Sequence Recall", "Card Match", "Number Sequence",
     "Odd One Out", "Mini Sudoku", "Focus Target", "Visual Search", "Quick Subtraction",
     "Multiplication Rush", "Cube Counting", "Quick Match", "Tower of Hanoi",
-    "Shape Sequence", "Task Switching",
+    "Shape Sequence", "Task Switching", "Anagram",
 )
 
 
@@ -41,7 +41,11 @@ def chrome(build, evidence):
                     return screen.get_by_role("button", name=re.compile(rf"^{re.escape(title)}(?:\s|$)"))
 
                 for title in GAME_TITLES:
-                    expect(game(page, title)).to_have_count(1)
+                    item = game(page, title)
+                    reveal(page, item)
+                    expect(item).to_have_count(1)
+                page.mouse.wheel(0, -2 * page.viewport_size["height"])
+                expect(page.get_by_role("textbox")).to_be_visible()
                 capture(page, game(page, "Word Builder"), "web-game-library-en", evidence)
                 untimed = page.get_by_role("checkbox", name="Untimed scoring")
                 expect(untimed).to_be_enabled()

@@ -4,6 +4,7 @@ import '../logic/mini_sudoku_session.dart';
 import '../logic/number_sequence_session.dart';
 import '../logic/odd_one_out_session.dart';
 import '../math/multiplication_rush_session.dart';
+import '../language/anagram_session.dart';
 import '../math/quick_subtraction_session.dart';
 import '../memory/card_match_session.dart';
 import '../memory/sequence_recall_session.dart';
@@ -28,4 +29,5 @@ abstract interface class ExpansionGameStore
         QuickMatchStore,
         HanoiStore,
         ShapeSequenceStore,
-        TaskSwitchingStore {}
+        TaskSwitchingStore,
+        AnagramStore {}
