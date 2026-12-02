@@ -4,6 +4,7 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/active_training_clock.dart';
 import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
 import 'pattern_matrix_board.dart';
@@ -17,10 +18,12 @@ class PatternMatrixScreen extends StatefulWidget {
     super.key,
     required this.initialSeed,
     required this.store,
+    this.elapsedMilliseconds,
   });
 
   final int initialSeed;
   final PatternSessionStore store;
+  final int Function()? elapsedMilliseconds;
 
   @override
   State<PatternMatrixScreen> createState() => _PatternMatrixScreenState();
@@ -34,6 +37,10 @@ class _PatternMatrixScreenState
   );
 
   final _scroll = ScrollController();
+  late final AppLifecycleListener _lifecycle;
+  late final _trainingTime = ActiveTrainingClock(
+    elapsedMilliseconds: widget.elapsedMilliseconds,
+  );
   late int _seed = widget.initialSeed;
   _Stage _stage = _Stage.setup;
   PatternTier _tier = PatternTier.starter;
@@ -43,15 +50,19 @@ class _PatternMatrixScreenState
   PatternResult? _grade;
   bool _restored = false;
   bool _showRules = false;
+  bool _leaving = false;
 
   @override
   void initState() {
     super.initState();
+    _lifecycle = AppLifecycleListener(onInactive: _pause, onHide: _pause);
     _load();
   }
 
   @override
   void dispose() {
+    _lifecycle.dispose();
+    _trainingTime.stop();
     _scroll.dispose();
     super.dispose();
   }
@@ -67,6 +78,7 @@ class _PatternMatrixScreenState
       _latest = latest;
       _grade = null;
       _active = active;
+      _trainingTime.restore(active?.activeMs);
       _run = active?.replay();
       _restored = active != null;
       _stage = active == null ? _Stage.setup : _Stage.paused;
@@ -84,6 +96,7 @@ class _PatternMatrixScreenState
 
   void _practice() {
     setState(() {
+      _trainingTime.restore(null);
       _run = null;
       _grade = null;
       _showRules = true;
@@ -93,33 +106,46 @@ class _PatternMatrixScreenState
   }
 
   Future<void> _start() => _write(() async {
-    final session = await widget.store.startPattern(seed: _seed, tier: _tier);
+    final session = await widget.store.startPattern(
+      seed: _seed,
+      tier: _tier,
+      measureActiveTime: true,
+    );
     if (!mounted) return;
     setState(() {
       _restored =
           session.revision != 0 ||
           session.seed != _seed ||
-          session.tier != _tier;
+          session.tier != _tier ||
+          WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed;
       _seed = session.seed;
       _tier = session.tier;
       _active = session;
+      _trainingTime.restore(session.activeMs);
       _run = session.replay();
       _grade = null;
       _showRules = false;
       _stage = _restored ? _Stage.paused : _Stage.puzzle;
+      _startPuzzleTime();
     });
     _top();
   });
 
   void _select(int selection) {
-    if (storageLocked || _grade != null) return;
+    if (_stage != _Stage.puzzle || storageLocked || _grade != null) return;
     if (_run == null) {
       setState(() => _grade = PatternRun.grade(_practiceBoard, selection));
       FeedbackAudio.outcome(context, correct: _grade!.correct);
       return;
     }
+    final active = _active!;
+    final activeMs = _trainingTime.stop();
     _write(() async {
-      final saved = await widget.store.savePattern(_active!, selection);
+      final saved = await widget.store.savePattern(
+        active,
+        selection,
+        activeMs: activeMs,
+      );
       if (!mounted) return;
       setState(() {
         _active = saved.completedMs == null ? saved : null;
@@ -132,9 +158,50 @@ class _PatternMatrixScreenState
     });
   }
 
+  void _startPuzzleTime() {
+    if (_stage == _Stage.puzzle && _grade == null) _trainingTime.start();
+  }
+
   void _move(_Stage stage) {
-    setState(() => _stage = stage);
+    setState(() {
+      _stage = stage;
+      _startPuzzleTime();
+    });
     _top();
+  }
+
+  Future<void> _pause() async {
+    if (_stage != _Stage.puzzle) return;
+    final activeMs = _trainingTime.stop();
+    _restored = false;
+    _move(_Stage.paused);
+    final active = _active;
+    if (active == null ||
+        activeMs == null ||
+        activeMs == active.activeMs ||
+        storageLocked) {
+      return;
+    }
+    await _write(() async {
+      final saved = await widget.store.savePatternActiveTime(active, activeMs);
+      if (mounted) _active = saved;
+    });
+  }
+
+  void _resume() {
+    if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+      _restored = false;
+      _move(_Stage.puzzle);
+    }
+  }
+
+  Future<void> _leave() async {
+    if (_leaving || storageLocked || _stage != _Stage.puzzle) return;
+    _leaving = true;
+    await _pause();
+    if (!mounted) return;
+    _leaving = false;
+    if (saveStatus == null) Navigator.pop(context);
   }
 
   void _advance() {
@@ -176,6 +243,7 @@ class _PatternMatrixScreenState
       await widget.store.discardPattern(active);
       if (!mounted) return;
       _active = null;
+      _trainingTime.restore(null);
       _run = null;
       _grade = null;
       _move(_Stage.setup);
@@ -186,8 +254,11 @@ class _PatternMatrixScreenState
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     final locked = storageLocked;
-    return PopScope(
-      canPop: !storageBusy,
+    return PopScope<void>(
+      canPop: !locked && (_stage != _Stage.puzzle || _active?.activeMs == null),
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _leave();
+      },
       child: Scaffold(
         appBar: AppBar(
           title: Text(copy.patternTitle),
@@ -195,12 +266,7 @@ class _PatternMatrixScreenState
             if (_stage == _Stage.puzzle)
               IconButton(
                 tooltip: copy.pause,
-                onPressed: locked
-                    ? null
-                    : () {
-                        _restored = false;
-                        _move(_Stage.paused);
-                      },
+                onPressed: locked ? null : _pause,
                 icon: const Icon(Icons.pause_circle_outline),
               ),
           ],
@@ -540,7 +606,7 @@ class _PatternMatrixScreenState
           ),
           const SizedBox(height: 18),
           FilledButton(
-            onPressed: locked ? null : () => _move(_Stage.puzzle),
+            onPressed: locked ? null : _resume,
             child: Text(copy.resume),
           ),
           if (_active != null)

@@ -36,3 +36,5 @@ Reaction Tap measures an armed trial while the player suppresses early input and
 Word Builder measures time while the scored tray is available for composition. It saves the total with each accepted word and on pause. Review, background and SQLite save time are excluded. An inline hint leaves the tray playable and the clock running. English and Vietnamese use the same time rules. [Word Builder lifecycle tests](../test/word_builder_screen_test.dart)
 
 Water Sort measures decisions while the scored board is interactive. It keeps the accumulated time through a board restart and excludes the confirmation dialog, pause, storage write and solved screen. The board state, move count and undo behavior use their original rules. [Water Sort lifecycle tests](../test/water_sort_screen_test.dart)
+
+Pattern Matrix measures time spent on the open puzzle. Leaving the foreground pauses and checkpoints the current unsolved puzzle. The clock stops before grading and excludes the explanation, practice and time outside the foreground. [Pattern Matrix lifecycle tests](../test/pattern_matrix_screen_test.dart)

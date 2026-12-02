@@ -8,6 +8,49 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test(
+    'version 16 restores the same matrix and total before scoring',
+    () async {
+      final source = MemorySqlStore(NativeDatabase.memory());
+      final target = MemorySqlStore(NativeDatabase.memory());
+      addTearDown(source.close);
+      addTearDown(target.close);
+      final started = await source.startPattern(
+        seed: 15,
+        tier: PatternTier.starter,
+        measureActiveTime: true,
+      );
+      final chosen = started.replay().puzzle.answerIndex;
+      final one = await source.savePattern(started, chosen, activeMs: 700);
+      final paused = await source.savePatternActiveTime(one, 1350);
+      final archive = ProgressBackup.decode(
+        (await source.exportProgress()).encode(),
+      );
+      expect(archive.version, 16);
+      await target.restoreProgress(archive, RestoreMode.merge);
+      expect(
+        (await target.restoreProgress(archive, RestoreMode.merge)).updated,
+        0,
+      );
+      var restored = (await target.activePattern())!;
+      expect(restored.selections, [chosen]);
+      expect(
+        restored.replay().puzzle.answerIndex,
+        paused.replay().puzzle.answerIndex,
+      );
+      expect(restored.activeMs, 1350);
+      while (restored.completedMs == null) {
+        restored = await target.savePattern(
+          restored,
+          restored.replay().puzzle.answerIndex,
+          activeMs: restored.activeMs! + 100,
+        );
+      }
+      expect(restored.replay().points, 100);
+      expect(restored.activeMs, 1850);
+    },
+  );
+
   test('reopen replays the next exact matrix and completed score', () async {
     final directory = await Directory.systemTemp.createTemp(
       'cognivia-pattern-',

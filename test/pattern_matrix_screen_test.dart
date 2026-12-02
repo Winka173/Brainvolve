@@ -14,13 +14,19 @@ void main() {
   Future<void> open(
     WidgetTester tester, {
     Locale locale = const Locale('en'),
+    int Function()? elapsedMilliseconds,
   }) async {
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpWidget(
       MaterialApp(
         locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: PatternMatrixScreen(initialSeed: 15, store: store),
+        home: PatternMatrixScreen(
+          initialSeed: 15,
+          store: store,
+          elapsedMilliseconds: elapsedMilliseconds,
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -39,18 +45,30 @@ void main() {
     'practice does not save and the scored run explains a wrong answer',
     (tester) async {
       final copy = lookupAppLocalizations(const Locale('en'));
-      await open(tester);
+      var elapsed = 0;
+      await open(tester, elapsedMilliseconds: () => elapsed);
       await click(tester, find.text(copy.practice));
+      elapsed += 4000;
       expect(find.text(copy.patternSymbolCycle), findsOneWidget);
       await click(tester, option(0));
       await click(tester, find.text(copy.practiceDone));
       expect(await store.activePattern(), isNull);
       await click(tester, find.text(copy.patternStart));
+      elapsed += 950;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      await tester.pumpAndSettle();
+      expect(option(0), findsNothing);
+      expect((await store.activePattern())!.activeMs, 950);
+      elapsed += 10000;
+      await tester.pumpWidget(const SizedBox.shrink());
+      await open(tester, elapsedMilliseconds: () => elapsed);
+      await click(tester, find.text(copy.resume));
       final run = PatternRun(seed: 15, tier: PatternTier.starter);
       while (!run.complete) {
         final first = run.answered == 0;
         final answer = run.puzzle.answerIndex;
         final selection = first ? (answer + 1) % 4 : answer;
+        elapsed += 300;
         await click(tester, option(selection));
         if (first) {
           expect(
@@ -59,12 +77,14 @@ void main() {
           );
         }
         run.submit(selection);
+        elapsed += 4000;
         await click(
           tester,
           find.text(run.complete ? copy.viewResults : copy.next),
         );
       }
       expect(find.text('83 / 100'), findsOneWidget);
+      expect((await store.latestPatternResult())!.activeMs, 2750);
     },
   );
 

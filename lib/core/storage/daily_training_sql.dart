@@ -232,6 +232,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.matrix => (await startPattern(
         seed: seed,
         tier: PatternTier.starter,
+        measureActiveTime: true,
       )).id,
       GameDefinition.dual => (await startDual(
         seed: seed,

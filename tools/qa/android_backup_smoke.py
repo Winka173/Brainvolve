@@ -20,6 +20,7 @@ MEASURED_GAMES = {
     "reaction": ("SPD01", "Reaction Tap", 13),
     "word": ("LAN01", "Word Builder", 14),
     "water": ("PRB02", "Water Sort", 15),
+    "pattern": ("PAT01", "Pattern Matrix", 16),
 }
 
 
@@ -39,8 +40,8 @@ def run(serial, evidence, required_games, require_garden, require_progression, r
                 return
         raise AssertionError(f"Missing confirmation {label!r}.")
 
-    def tap(label, field="content-desc", scroll=False):
-        for _ in range(4 if scroll else 1):
+    def tap(label, field="content-desc", scroll=False, attempts=3):
+        for _ in range(max(4, attempts) if scroll else attempts):
             matches = [row for row in nodes() if row.get(field) == label]
             if matches:
                 x1, y1, x2, y2 = map(int, re.findall(r"\d+", matches[0].get("bounds")))
@@ -76,7 +77,7 @@ def run(serial, evidence, required_games, require_garden, require_progression, r
     # Pass the generated document name as a single shell argument, even with an SAF suffix.
     details = json.loads(adb("shell", "cat", f"'{DOWNLOADS}/{filename}'"))
     version = details["version"]
-    assert details["format"] == "cognivia-progress" and 4 <= version <= 15
+    assert details["format"] == "cognivia-progress" and 4 <= version <= 16
     assert details["sha256"] == hashlib.sha256(details["payload"].encode()).hexdigest()
     payload = json.loads(details["payload"])
     assert set(payload["games"]) == {"MEM01", "LOG01", "ATT02", "MAT01", "SPA01", "SPD01", "LAN01", "PRB02", "PAT01", "MUL01"}

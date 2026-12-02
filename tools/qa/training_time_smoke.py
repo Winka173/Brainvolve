@@ -22,6 +22,36 @@ from web_smoke import QuietHandler, button, enable_semantics, press, resume_roun
 MARK = re.compile(r"^Row \d, column \d, marked$")
 
 
+def read_completed_backup(page, game_id, version):
+    press(page, "Back")
+    reveal(page, button(page, "Progress backup"))
+    press(page, "Progress backup")
+    press(page, "Prepare backup file")
+    with page.expect_download() as saved:
+        press(page, "Save backup file")
+    archive = json.loads(saved.value.path().read_bytes())
+    payload = archive["payload"]
+    assert archive["version"] == version
+    assert archive["sha256"] == hashlib.sha256(payload.encode()).hexdigest()
+    row, = json.loads(payload)["sessions"]
+    assert row["game"] == game_id and row["completedMs"] is not None
+    return row
+
+
+def verify_offline_activity(page, active_ms, capture_name, evidence):
+    press(page, "Back")
+    click(page, tab(page, "Insights"))
+    press(page, "Training activity")
+    page.context.set_offline(True)
+    year = page.get_by_role("checkbox", name="Last 365 days")
+    click(page, year)
+    expect(year).to_be_checked()
+    minutes, seconds = divmod(active_ms // 1000, 60)
+    summary = f"- text: /Active time · {minutes} min {seconds} sec Measured in 1 of 1 completed session\\./"
+    expect(page.locator("body")).to_match_aria_snapshot(summary)
+    snapshot(page, year, capture_name, evidence)
+
+
 def run(build, evidence, backup_output=None):
     handler = functools.partial(QuietHandler, directory=str(build))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:

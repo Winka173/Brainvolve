@@ -190,7 +190,8 @@ final class ProgressBackup {
   }
 
   static const format = 'cognivia-progress';
-  static const latestVersion = 15;
+  static const latestVersion = 16;
+  static const waterTimeVersion = 15;
   static const wordTimeVersion = 14;
   static const reactionTimeVersion = 13;
   static const rotationTimeVersion = 12;
@@ -249,6 +250,8 @@ final class ProgressBackup {
       wordSessions?.any((session) => session.activeMs != null) ?? false;
   late final bool _hasWaterTime =
       waterSessions?.any((session) => session.activeMs != null) ?? false;
+  late final bool _hasPatternTime =
+      patternSessions?.any((session) => session.activeMs != null) ?? false;
   late final Map<String, List<ReferenceSession>> _referenceGames = {
     LogicPuzzle.gameId: ?logicSessions,
     ColorConflictDeck.gameId: ?colorSessions,
@@ -261,8 +264,10 @@ final class ProgressBackup {
     DualRun.gameId: ?dualSessions,
   };
 
-  int get version => _hasWaterTime
+  int get version => _hasPatternTime
       ? latestVersion
+      : _hasWaterTime
+      ? waterTimeVersion
       : _hasWordTime
       ? wordTimeVersion
       : _hasReactionTime
@@ -510,13 +515,16 @@ final class ProgressBackup {
         continue;
       }
       if (value['game'] == WaterPuzzle.gameId) {
-        if (version < latestVersion && value.containsKey('activeMs')) {
+        if (version < waterTimeVersion && value.containsKey('activeMs')) {
           throw const FormatException('Unexpected Water Sort time scope.');
         }
         water.add(WaterSession.decode(value));
         continue;
       }
       if (value['game'] == PatternPuzzle.gameId) {
+        if (version < latestVersion && value.containsKey('activeMs')) {
+          throw const FormatException('Unexpected Pattern Matrix time scope.');
+        }
         patterns.add(PatternSession.decode(value));
         continue;
       }
@@ -591,9 +599,13 @@ final class ProgressBackup {
         !words.any((session) => session.activeMs != null)) {
       throw const FormatException('Missing Word Builder time scope.');
     }
-    if (version == latestVersion &&
+    if (version == waterTimeVersion &&
         !water.any((session) => session.activeMs != null)) {
       throw const FormatException('Missing Water Sort time scope.');
+    }
+    if (version == latestVersion &&
+        !patterns.any((session) => session.activeMs != null)) {
+      throw const FormatException('Missing Pattern Matrix time scope.');
     }
     return ProgressBackup._(
       memory,

@@ -7,7 +7,7 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Verification | Result |
 | --- | --- |
 | Dart and Flutter static analysis | No issues with the checked source, tests and replay tools |
-| Flutter test suite with coverage | 184 tests passed, including monotonic time for eight games, v15 time restore, comparable score groups, 200% Vietnamese layouts and the two recovered timed-cue regressions |
+| Flutter test suite with coverage | 185 tests passed, including monotonic time for nine games, v16 time restore, comparable score groups, 200% Vietnamese layouts and the two recovered timed-cue regressions |
 | Independent generated-content checks | 15,000 boards, 6,000 cards and arithmetic decks, 3,000 Reaction Tap plans, 3,000 overlapping Dual Task schedules and 6,000 bilingual Word Builder racks |
 | Live Chrome | All ten references independently solved in the release builds, with narrow dark Vietnamese cases and restart evidence |
 | Live Microsoft Edge | Edge 158.0.4370.45 passed desktop Memory Grid, restart, stale-tab protection, real file backup, replace cancellation and narrow Vietnamese practice |
@@ -42,6 +42,7 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Reaction Tap active time | Chrome re-armed the interrupted trial, matched the original median to eight saved hits and matched v13 to offline Insights. Android reopened 100/100 and the same median after force-stop, then confirmed the 237,589 ms aggregate in real CSV and JSON |
 | Word Builder active time | Chrome preserved an accepted word and the same tray through pause and reload, rejected a duplicate and scored 100/100. The v14 archive matched offline Insights. Narrow dark Vietnamese accepted an accented word. Android reopened the score and matched the 6-minute summary after merging v14 |
 | Water Sort active time | Chrome restored the exact board and undo and matched v15 to offline Insights. Dark Vietnamese showed symbols on the tubes. Android reopened the same board and 100/100, merged v15 without duplicates and recovered 6 min 25 sec from 8 of 21 completions |
+| Pattern Matrix active time | Chrome resumed the same advanced matrix, scored 100/100 across ten puzzles and matched v16 to offline Insights. Android restored its six-puzzle 100/100 result after force-stop. The widget verified a background pause and the original 83/100 with one wrong choice |
 | Measured checkpoint retries | SQLite regressions reproduced three stale writes with identical gameplay decisions and different time totals. The shared write path now rejects each and still accepts exact retries |
 | Free history export | Chrome matched real CSV and JSON downloads to the score, exact measured time and v8 backup. Android DocumentsUI saved 14 matching completed records with 25,241 ms for the measured session and unknown time for older records |
 | Logic Grid practice | Chrome corrected a wrong choice, followed two staged clues, solved the guided puzzle and verified that no completed play was created. Android completed the same guided puzzle |
@@ -51,7 +52,7 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Windows | The release imported a real Chrome v8 file in an isolated profile, displayed time in Insights and exported CSV and JSON through native Save As. Both files matched the original session ID, 500/500 and 2,704 ms. Canceling Save As created no file. Additional scaling and screen-reader checks remain open |
 | iOS | Runner exists. Build and physical validation are pending |
 
-The browser harnesses used local release artifacts and input events. Web release `e9b4f35a8663` occupied 36,923,786 bytes across 39 cached files. The disconnected-origin cold launch and SQLite write were verified at `9b942257bd2a`. The Android arm64 and x64 release APK used local QA signing and occupied 43,950,274 bytes. Physical p95 frames, peak memory, battery, installed size, and cold start remain release gates. [Handoff commands](NEXT_ACTIONS.md) · [Captured screens](audit-evidence/)
+The browser harnesses used local release artifacts and input events. Web release `747cfe2c0ebb` occupied 36,926,796 bytes across 39 cached files. The disconnected-origin cold launch and SQLite write were verified at `9b942257bd2a`. The Android arm64 and x64 release APK used local QA signing and occupied 43,950,274 bytes. Physical p95 frames, peak memory, battery, installed size, and cold start remain release gates. [Handoff commands](NEXT_ACTIONS.md) · [Captured screens](audit-evidence/)
 
 The current LCOV report executed 917 of 942 lines across the ten game-rules files. Each reference exceeded the specification’s 85% pure-domain planning threshold, with individual coverage ranging from 92.3% to 100%. Release acceptance also requires the manual, platform, accessibility and production gates. [Per-game measured counts](task_manifest.json) · [Reference acceptance](REFERENCE_ACCEPTANCE.md)
 

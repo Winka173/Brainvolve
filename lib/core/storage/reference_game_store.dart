@@ -457,20 +457,42 @@ mixin _ReferenceGameStore
   Future<PatternSession> startPattern({
     required int seed,
     required PatternTier tier,
+    bool measureActiveTime = false,
   }) => _transaction(
     (db) => _patternSessions.begin(
       db,
-      (id) =>
-          PatternSession(id: id, seed: seed, tier: tier, selections: const []),
+      (id) => PatternSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        selections: const [],
+        activeMs: measureActiveTime ? 0 : null,
+      ),
     ),
   );
 
   @override
-  Future<PatternSession> savePattern(PatternSession previous, int selection) {
+  Future<PatternSession> savePattern(
+    PatternSession previous,
+    int selection, {
+    int? activeMs,
+  }) {
     final next = previous.advance(
       selection,
       DateTime.now().millisecondsSinceEpoch,
+      measuredMs: activeMs,
     );
+    return _transaction(
+      (db) => _patternSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<PatternSession> savePatternActiveTime(
+    PatternSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
     return _transaction(
       (db) => _patternSessions.save(db, previous, next, next.isPrefixOf),
     );

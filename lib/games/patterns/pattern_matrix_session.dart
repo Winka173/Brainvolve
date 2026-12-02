@@ -1,3 +1,4 @@
+import '../framework/active_training_clock.dart';
 import '../framework/reference_session.dart';
 import 'pattern_matrix_rules.dart';
 
@@ -7,8 +8,17 @@ abstract interface class PatternSessionStore {
   Future<PatternSession> startPattern({
     required int seed,
     required PatternTier tier,
+    bool measureActiveTime = false,
   });
-  Future<PatternSession> savePattern(PatternSession previous, int selection);
+  Future<PatternSession> savePattern(
+    PatternSession previous,
+    int selection, {
+    int? activeMs,
+  });
+  Future<PatternSession> savePatternActiveTime(
+    PatternSession previous,
+    int activeMs,
+  );
   Future<void> discardPattern(PatternSession session);
 }
 
@@ -16,19 +26,26 @@ final class PatternSessionConflict implements Exception {
   const PatternSessionConflict();
 }
 
-final class PatternSession implements OrderedReferenceSession<PatternSession> {
+final class PatternSession
+    implements
+        OrderedReferenceSession<PatternSession>,
+        MeasuredReferenceSession {
   PatternSession({
     required this.id,
     required this.seed,
     required this.tier,
     required Iterable<int> selections,
     this.completedMs,
+    this.activeMs,
   }) : selections = List.unmodifiable(selections) {
     final completion = completedMs;
     if (!_id.hasMatch(id) ||
         seed < 1 ||
         seed > PatternPuzzle.maxSeed ||
         revision > tier.rounds ||
+        (activeMs != null &&
+            (activeMs! < 0 ||
+                activeMs! > ActiveTrainingClock.maxMilliseconds)) ||
         (revision == tier.rounds) != (completion != null) ||
         (completion != null &&
             (completion < 0 || completion > 253402300799999)) ||
@@ -61,8 +78,11 @@ final class PatternSession implements OrderedReferenceSession<PatternSession> {
     final revision = row['revision'];
     final selections = row['selections'];
     final completion = row['completedMs'];
-    if (row.length != _fields.length ||
-        !row.keys.every(_fields.contains) ||
+    final hasActiveTime = row.containsKey('activeMs');
+    final activeMs = row['activeMs'];
+    if (row.length != _fields.length + (hasActiveTime ? 1 : 0) ||
+        !_fields.every(row.containsKey) ||
+        (hasActiveTime && activeMs is! int) ||
         row['game'] != PatternPuzzle.gameId ||
         row['generatorVersion'] != PatternPuzzle.generatorVersion ||
         row['scoreVersion'] != PatternRun.scoreVersion ||
@@ -83,6 +103,7 @@ final class PatternSession implements OrderedReferenceSession<PatternSession> {
       tier: tier,
       selections: selections.cast<int>(),
       completedMs: completion as int?,
+      activeMs: activeMs as int?,
     );
   }
 
@@ -94,6 +115,8 @@ final class PatternSession implements OrderedReferenceSession<PatternSession> {
   @override
   final int? completedMs;
   @override
+  final int? activeMs;
+  @override
   int get revision => selections.length;
 
   PatternRun replay() {
@@ -104,7 +127,7 @@ final class PatternSession implements OrderedReferenceSession<PatternSession> {
     return run;
   }
 
-  PatternSession advance(int selection, int completedAtMs) {
+  PatternSession advance(int selection, int completedAtMs, {int? measuredMs}) {
     if (completedMs != null) throw const PatternSessionConflict();
     return PatternSession(
       id: id,
@@ -112,7 +135,27 @@ final class PatternSession implements OrderedReferenceSession<PatternSession> {
       tier: tier,
       selections: [...selections, selection],
       completedMs: revision + 1 == tier.rounds ? completedAtMs : null,
+      activeMs: measuredMs == null ? activeMs : _checkedTime(measuredMs),
     );
+  }
+
+  PatternSession withActiveTime(int measuredMs) {
+    if (completedMs != null) throw const PatternSessionConflict();
+    return PatternSession(
+      id: id,
+      seed: seed,
+      tier: tier,
+      selections: selections,
+      activeMs: _checkedTime(measuredMs),
+    );
+  }
+
+  int _checkedTime(int measuredMs) {
+    final baseline = activeMs;
+    if (baseline == null || measuredMs < baseline) {
+      throw const PatternSessionConflict();
+    }
+    return measuredMs;
   }
 
   @override
@@ -140,5 +183,6 @@ final class PatternSession implements OrderedReferenceSession<PatternSession> {
     'scoreVersion': PatternRun.scoreVersion,
     'selections': selections,
     'completedMs': completedMs,
+    'activeMs': ?activeMs,
   };
 }

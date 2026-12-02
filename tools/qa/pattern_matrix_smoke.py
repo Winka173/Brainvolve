@@ -5,6 +5,7 @@ import functools
 import re
 import subprocess
 import threading
+import time
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from xml.etree import ElementTree
@@ -78,7 +79,9 @@ def select_tier(page, label):
     expect(control).to_be_checked()
 
 
-def chrome(build, evidence):
+def chrome(build, evidence, measure):
+    from training_time_smoke import read_completed_backup, verify_offline_activity
+
     handler = functools.partial(QuietHandler, directory=str(build))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -89,6 +92,7 @@ def chrome(build, evidence):
                 page, external, errors = start_page(browser, url, viewport={"width": 1260, "height": 850}, locale="en-US")
                 press(page, "Play Pattern Matrix")
                 select_tier(page, "Advanced")
+                started = time.monotonic()
                 press(page, "Start matrices")
                 options = page.get_by_role("button", name=OPTION)
 
@@ -111,10 +115,17 @@ def chrome(build, evidence):
                     assert "That tile completes the matrix." in page.locator("body").aria_snapshot()
                     if round_number == 1:
                         capture(page, button(page, progress), "web-pattern-matrix-review-en", evidence)
+                        if measure:
+                            page.wait_for_timeout(2200)
                     press(page, progress)
                     if round_number == 1:
                         expect(page.get_by_text("Round 2 of 10", exact=True)).to_be_visible()
                         before = board()
+                        if measure:
+                            page.wait_for_timeout(700)
+                            press(page, "Pause")
+                            expect(button(page, "Resume")).to_be_enabled()
+                            page.wait_for_timeout(2200)
                         page.reload(wait_until="domcontentloaded")
                         enable_semantics(page)
                         press(page, "Play Pattern Matrix")
@@ -124,6 +135,7 @@ def chrome(build, evidence):
                         expect(page.get_by_text("Round 2 of 10", exact=True)).to_be_visible()
                         assert board() == before
                 expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
+                wall_ms = round((time.monotonic() - started) * 1000)
                 page.reload(wait_until="domcontentloaded")
                 enable_semantics(page)
                 press(page, "Play Pattern Matrix")
@@ -132,6 +144,12 @@ def chrome(build, evidence):
                 capture(page, button(page, "Play again"), "web-pattern-matrix-result-en", evidence)
                 assert not external and not errors, (external, errors)
                 print("Chrome EN: independently solved 10 advanced matrices, verified exact recovery and reopened 100/100.")
+                if measure:
+                    row = read_completed_backup(page, "PAT01", 16)
+                    active_ms = row["activeMs"]
+                    assert len(row["selections"]) == 10 and 700 <= active_ms <= wall_ms - 4000
+                    verify_offline_activity(page, active_ms, "web-pattern-matrix-active-time-insights", evidence)
+                    print(f"Chrome: v16 saved {active_ms} ms across {wall_ms} ms wall time and matched offline Insights.")
 
                 narrow, external, errors = start_page(browser, url, viewport={"width": 393, "height": 824}, locale="vi-VN", color_scheme="dark")
                 press(narrow, "Chơi Ma trận quy luật")
@@ -229,6 +247,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", default="build/web")
     parser.add_argument("--emulator")
+    parser.add_argument("--observe-active-time", action="store_true")
     parser.add_argument("--evidence", default="build/audit-evidence")
     args = parser.parse_args()
     evidence = Path(args.evidence).resolve()
@@ -238,7 +257,7 @@ def main():
             raise SystemExit("Use a dedicated Android emulator serial.")
         android(args.emulator, evidence)
     else:
-        chrome(Path(args.build).resolve(), evidence)
+        chrome(Path(args.build).resolve(), evidence, args.observe_active_time)
 
 
 if __name__ == "__main__":
