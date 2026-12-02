@@ -3620,5 +3620,94 @@
         "type": "int"
       }
     }
+  },
+  "numberBalanceTitle": "Number Balance",
+  "numberBalancePlay": "Play Number Balance",
+  "numberBalanceIntro": "Use two different tiles to make the expressions on the scale equal.",
+  "numberBalanceResult": "Number Balance results",
+  "numberBalanceScope": "{rounds} scales · {tiles} tiles · factors up to {factor}",
+  "@numberBalanceScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "tiles": {
+        "type": "int"
+      },
+      "factor": {
+        "type": "int"
+      }
+    }
+  },
+  "numberBalancePrompt": "Make both expressions equal",
+  "numberBalanceLeftSide": "Left pan",
+  "numberBalanceRightSide": "Right pan",
+  "numberBalanceLeft": "Left",
+  "numberBalanceRight": "Right",
+  "numberBalanceBlank": "blank",
+  "numberBalancePan": "{side} · {expression}",
+  "@numberBalancePan": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "expression": {
+        "type": "String"
+      }
+    }
+  },
+  "numberBalancePickSide": "Choose a tile for {side}.",
+  "@numberBalancePickSide": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "numberBalanceTile": "Tile {value}",
+  "@numberBalanceTile": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "numberBalanceUsed": "Tile {value} · On {side}",
+  "@numberBalanceUsed": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "numberBalanceClear": "Clear active pan",
+  "numberBalanceCheck": "Check balance",
+  "numberBalanceTotals": "Left total · {left}. Right total · {right}.",
+  "@numberBalanceTotals": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "right": {
+        "type": "int"
+      }
+    }
+  },
+  "numberBalanceAnswer": "Use {left} on the left and {right} on the right. Each side equals {total}.",
+  "@numberBalanceAnswer": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "right": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   }
 }

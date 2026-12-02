@@ -512,6 +512,12 @@ final _divisionMasterSessions = _ReferenceSessions(
   const DivisionMasterConflict(),
 );
 
+final _numberBalanceSessions = _ReferenceSessions(
+  NumberBalanceDeck.gameId,
+  NumberBalanceSession.decode,
+  const NumberBalanceConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

@@ -57,6 +57,7 @@ import '../attention/peripheral_focus_rules.dart';
 import '../attention/visual_filter_rules.dart';
 import '../attention/attention_switch_rules.dart';
 import '../math/division_master_rules.dart';
+import '../math/number_balance_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -795,6 +796,16 @@ enum GameDefinition {
     generatorVersion: DivisionMasterDeck.generatorVersion,
     scoreVersion: DivisionMasterRun.scoreVersion,
     cues: {GameCue.number},
+    dailyTraining: false,
+  ),
+  numberBalance(
+    NumberBalanceDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.math,
+    secondary: {SkillAxis.logic},
+    generatorVersion: NumberBalanceDeck.generatorVersion,
+    scoreVersion: NumberBalanceRun.scoreVersion,
+    cues: {GameCue.number, GameCue.position},
     dailyTraining: false,
   );
 

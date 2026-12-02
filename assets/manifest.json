@@ -125,6 +125,16 @@
       "usedBy": ["ATT15"]
     },
     {
+      "id": "art.number-balance.beam",
+      "path": "lib/games/math/number_balance_screen.dart",
+      "author": "Cognivia project",
+      "source": "_Beam.paint",
+      "license": "Project-owned source",
+      "provenance": "Original scale beam and pan geometry with motion-reduced tilt",
+      "review": "Chrome rendered the scale and both evaluated totals for a deliberate mismatch.",
+      "usedBy": ["MAT05"]
+    },
+    {
       "id": "art.cognivia.launcher",
       "path": "tools/asset_pipeline/render_app_icons.py",
       "author": "Cognivia project",

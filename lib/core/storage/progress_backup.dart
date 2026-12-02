@@ -125,6 +125,8 @@ import '../../games/attention/attention_switch_rules.dart';
 import '../../games/attention/attention_switch_session.dart';
 import '../../games/math/division_master_rules.dart';
 import '../../games/math/division_master_session.dart';
+import '../../games/math/number_balance_rules.dart';
+import '../../games/math/number_balance_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -245,6 +247,7 @@ final class ProgressBackup {
     Iterable<VisualFilterSession>? visualFilterSessions,
     Iterable<AttentionSwitchSession>? attentionSwitchSessions,
     Iterable<DivisionMasterSession>? divisionMasterSessions,
+    Iterable<NumberBalanceSession>? numberBalanceSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -320,6 +323,7 @@ final class ProgressBackup {
          visualFilterSessions,
          attentionSwitchSessions,
          divisionMasterSessions,
+         numberBalanceSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -392,6 +396,7 @@ final class ProgressBackup {
              visualFilterSessions != null ||
              attentionSwitchSessions != null ||
              divisionMasterSessions != null ||
+             numberBalanceSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -468,7 +473,8 @@ final class ProgressBackup {
     Iterable<PeripheralFocusSession>? peripheralFocusSessions,
     Iterable<VisualFilterSession>? visualFilterSessions,
     Iterable<AttentionSwitchSession>? attentionSwitchSessions,
-    Iterable<DivisionMasterSession>? divisionMasterSessions, {
+    Iterable<DivisionMasterSession>? divisionMasterSessions,
+    Iterable<NumberBalanceSession>? numberBalanceSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -586,6 +592,9 @@ final class ProgressBackup {
        divisionMasterSessions = divisionMasterSessions == null
            ? null
            : List.unmodifiable(divisionMasterSessions),
+       numberBalanceSessions = numberBalanceSessions == null
+           ? null
+           : List.unmodifiable(numberBalanceSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -820,6 +829,7 @@ final class ProgressBackup {
     VisualFilterDeck.gameId,
     AttentionSwitchDeck.gameId,
     DivisionMasterDeck.gameId,
+    NumberBalanceDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -906,6 +916,7 @@ final class ProgressBackup {
   final List<VisualFilterSession>? visualFilterSessions;
   final List<AttentionSwitchSession>? attentionSwitchSessions;
   final List<DivisionMasterSession>? divisionMasterSessions;
+  final List<NumberBalanceSession>? numberBalanceSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1002,6 +1013,7 @@ final class ProgressBackup {
     VisualFilterDeck.gameId: ?visualFilterSessions,
     AttentionSwitchDeck.gameId: ?attentionSwitchSessions,
     DivisionMasterDeck.gameId: ?divisionMasterSessions,
+    NumberBalanceDeck.gameId: ?numberBalanceSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1273,6 +1285,7 @@ final class ProgressBackup {
     final visualFilterSessions = <VisualFilterSession>[];
     final attentionSwitchSessions = <AttentionSwitchSession>[];
     final divisionMasterSessions = <DivisionMasterSession>[];
+    final numberBalanceSessions = <NumberBalanceSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -1588,6 +1601,10 @@ final class ProgressBackup {
         divisionMasterSessions.add(DivisionMasterSession.decode(value));
         continue;
       }
+      if (value['game'] == NumberBalanceDeck.gameId) {
+        numberBalanceSessions.add(NumberBalanceSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -1749,6 +1766,7 @@ final class ProgressBackup {
           ? attentionSwitchSessions
           : null,
       games.contains(DivisionMasterDeck.gameId) ? divisionMasterSessions : null,
+      games.contains(NumberBalanceDeck.gameId) ? numberBalanceSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

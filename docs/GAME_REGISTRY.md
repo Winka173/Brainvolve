@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Forty-six premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. The remaining 84 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Forty-seven premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. The remaining 83 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -26,6 +26,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | ATT14 | Attention | Visual Filter | Premium, locked | Select all cards that satisfy shape, texture and quantity conditions. |
 | ATT15 | Attention | Attention Switch | Premium, locked | Alternate between following an arrow and comparing two dot clusters. |
 | MAT04 | Mathematics | Division Master | Premium, locked | Compute exact quotients and separate remainders, including zero. |
+| MAT05 | Mathematics | Number Balance | Premium, locked | Place distinct number tiles to make two computed expressions equal. |
 | ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
@@ -511,6 +512,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Enter a whole-number quotient and, where required, the Euclidean remainder. Starter is exact. Standard and Advanced require both values, including zero remainders. Advanced includes a positive dividend smaller than its divisor. [Arithmetic](../lib/games/math/division_master_rules.dart) · [Independent validation](../test/division_master_rules_test.dart)
 - Score v1 counts exact pairs and records quotient, remainder and skipped totals separately. Review checks the divisor times quotient plus remainder identity. v18 preserves both partial drafts and the active field. [Transfer proof](../test/division_master_storage_test.dart)
 - Chrome independently graded twelve Advanced problems at 92/100 and an exact Starter case, and recovered both numeric drafts. Fast keyboard input, Vietnamese review and Android release locking passed. [Draft recovery](audit-evidence/preview-division-master-draft-en.png) · [Zero quotient](audit-evidence/preview-division-master-zero-en.png)
+
+## MAT05 Number Balance
+
+- Assign two different tiles to make both expressions equal. Later tiers introduce coefficients and subtraction. Every board has one ordered pair proved by evaluating the full tile pool. [Generator](../lib/games/math/number_balance_rules.dart) · [Pair oracle](../test/number_balance_rules_test.dart)
+- Score v1 counts exactly balanced scales. Review shows both evaluated pans and the equalizing pair after an error. v18 preserves the prior placement and active pan. [Transfer proof](../test/number_balance_storage_test.dart)
+- Chrome independently verified six displayed scales, both signs, keyboard input and precise partial recovery. One deliberate mismatch yielded 83/100. Vietnamese review and Android release locking passed. [Mismatch](audit-evidence/preview-number-balance-mismatch-en.png) · [Recovered pan](audit-evidence/preview-number-balance-recovered-en.png)
 
 ## MUL01 Dual Task
 

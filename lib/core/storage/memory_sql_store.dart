@@ -127,6 +127,8 @@ import '../../games/attention/attention_switch_rules.dart';
 import '../../games/attention/attention_switch_session.dart';
 import '../../games/math/division_master_rules.dart';
 import '../../games/math/division_master_session.dart';
+import '../../games/math/number_balance_rules.dart';
+import '../../games/math/number_balance_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -396,6 +398,7 @@ final class MemorySqlStore
       visualFilterSessions: await _visualFilterSessions.export(db),
       attentionSwitchSessions: await _attentionSwitchSessions.export(db),
       divisionMasterSessions: await _divisionMasterSessions.export(db),
+      numberBalanceSessions: await _numberBalanceSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -680,6 +683,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<DivisionMasterSession>,
     );
+    final numberBalance = await _numberBalanceSessions.restore(
+      db,
+      backup.numberBalanceSessions,
+      mode,
+      _shouldAdvanceOrdered<NumberBalanceSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -928,6 +937,7 @@ final class MemorySqlStore
       visualFilter,
       attentionSwitch,
       divisionMaster,
+      numberBalance,
       dual,
       assessment,
     ];

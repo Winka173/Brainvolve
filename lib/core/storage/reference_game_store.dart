@@ -3071,6 +3071,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _divisionMasterSessions.discard(db, session));
 
   @override
+  Future<NumberBalanceSession?> activeNumberBalance() async =>
+      _numberBalanceSessions.active(await _connect());
+
+  @override
+  Future<NumberBalanceSession?> latestNumberBalance() async =>
+      _numberBalanceSessions.latest(await _connect());
+
+  @override
+  Future<NumberBalanceSession> startNumberBalance({
+    required int seed,
+    required NumberBalanceTier tier,
+  }) => _transaction(
+    (db) => _numberBalanceSessions.begin(
+      db,
+      (id) => NumberBalanceSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<NumberBalanceSession> saveNumberBalance(
+    NumberBalanceSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _numberBalanceSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<NumberBalanceSession> saveNumberBalanceTime(
+    NumberBalanceSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _numberBalanceSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardNumberBalance(NumberBalanceSession session) =>
+      _transaction((db) => _numberBalanceSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

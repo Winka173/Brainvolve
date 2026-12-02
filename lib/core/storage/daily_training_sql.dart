@@ -300,6 +300,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.visualFilter ||
       GameDefinition.attentionSwitch ||
       GameDefinition.divisionMaster ||
+      GameDefinition.numberBalance ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),
