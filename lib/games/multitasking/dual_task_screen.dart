@@ -3,6 +3,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../core/audio/feedback_audio.dart';
+import '../../core/audio/feedback_cue.dart';
+
 import '../../l10n/generated/app_localizations.dart';
 import 'dual_task_panels.dart';
 import 'dual_task_rules.dart';
@@ -154,6 +157,7 @@ class _DualTaskScreenState extends State<DualTaskScreen> {
   void _beginPair() {
     final run = _run!;
     final trial = DualTrial(run.cue, run.tier, timed: run.timed);
+    if (trial.timed) FeedbackAudio.silenceEnabledGame(context);
     setState(() {
       _reset();
       _restored = false;
@@ -200,6 +204,7 @@ class _DualTaskScreenState extends State<DualTaskScreen> {
       _freeze();
       if (_practice) {
         setState(() => _grade = DualRun.grade(trial.cue, result));
+        _playPairFeedback();
       } else {
         _savePair(result);
       }
@@ -242,7 +247,13 @@ class _DualTaskScreenState extends State<DualTaskScreen> {
       if (saved.completedMs != null) _latest = saved;
       _grade = _run!.record(result);
     });
+    if (_stage == _Stage.active) _playPairFeedback();
   });
+
+  void _playPairFeedback() => FeedbackAudio.outcome(
+    context,
+    correct: _grade!.spatial && _grade!.number,
+  );
 
   void _freeze() {
     _spent = _elapsed;
@@ -276,6 +287,9 @@ class _DualTaskScreenState extends State<DualTaskScreen> {
       _stage = _practice ? _Stage.setup : _Stage.result;
       _reset();
     });
+    if (_stage == _Stage.result) {
+      FeedbackAudio.play(context, FeedbackCue.complete);
+    }
     _top();
   }
 

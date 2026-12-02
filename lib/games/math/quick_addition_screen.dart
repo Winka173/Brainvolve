@@ -1,6 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../../core/audio/feedback_audio.dart';
+import '../../core/audio/feedback_cue.dart';
+
 import '../../l10n/generated/app_localizations.dart';
 import 'quick_addition_rules.dart';
 import 'quick_addition_session.dart';
@@ -227,6 +230,9 @@ class _QuickAdditionScreenState extends State<QuickAdditionScreen> {
       _invalid = false;
       _graded = result;
     });
+    if (_stage == _Stage.question) {
+      FeedbackAudio.outcome(context, correct: result.correct);
+    }
   }
 
   Future<void> _saveAnswer() => _storageAction(() async {
@@ -243,6 +249,7 @@ class _QuickAdditionScreenState extends State<QuickAdditionScreen> {
       setState(() => _stage = _Stage.setup);
     } else if (_run!.complete) {
       setState(() => _stage = _Stage.results);
+      FeedbackAudio.play(context, FeedbackCue.complete);
     } else {
       _newQuestion();
     }

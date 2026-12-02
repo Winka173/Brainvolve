@@ -3,6 +3,9 @@ import 'dart:math';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+
+import '../../core/audio/feedback_audio.dart';
+import '../../core/audio/feedback_cue.dart';
 import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
@@ -176,6 +179,7 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
 
   void _arm() {
     if (_stage != _Stage.ready) return;
+    FeedbackAudio.silenceEnabledGame(context);
     final plan =
         _run?.plan ?? ReactionPlan(seed: _seed, tier: ReactionTier.starter);
     final trial = ReactionTrial(
@@ -270,6 +274,12 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
         _stage = _Stage.feedback;
       }
     });
+    if (_stage == _Stage.feedback) {
+      FeedbackAudio.outcome(
+        context,
+        correct: result.kind == ReactionOutcome.hit,
+      );
+    }
   }
 
   void _next() {
@@ -282,6 +292,9 @@ class _ReactionTapScreenState extends State<ReactionTapScreen> {
           ? _Stage.result
           : _Stage.ready;
     });
+    if (_stage == _Stage.result) {
+      FeedbackAudio.play(context, FeedbackCue.complete);
+    }
   }
 
   void _pause() {

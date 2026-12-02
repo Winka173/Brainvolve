@@ -2,6 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../core/audio/feedback_audio.dart';
+import '../../core/audio/feedback_cue.dart';
+
 import '../../l10n/generated/app_localizations.dart';
 import 'color_conflict_board.dart';
 import 'color_conflict_rules.dart';
@@ -208,6 +211,7 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
   }
 
   void _beginPrompt() {
+    if (_timed) FeedbackAudio.silenceEnabledGame(context);
     _clock.reset();
     _remaining.value = 1;
     _timingEligible = true;
@@ -263,6 +267,7 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
           correctResponseTime: null,
         ),
       );
+      FeedbackAudio.outcome(context, correct: correct);
     } else {
       _answer(option);
     }
@@ -292,6 +297,7 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
       timingEligible: _timingEligible,
     );
     setState(() => _feedback = result);
+    FeedbackAudio.outcome(context, correct: result.correct);
   }
 
   Future<void> _saveAnswer() => _storageAction(() async {
@@ -309,6 +315,9 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
       _pending = null;
       _feedback = _run!.lastResult;
     });
+    if (_stage == _Stage.prompt) {
+      FeedbackAudio.outcome(context, correct: _feedback!.correct);
+    }
   });
 
   void _next() {
@@ -325,6 +334,7 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
     } else if (_stage == _Stage.prompt) {
       if (_run!.complete) {
         _show(_Stage.result);
+        FeedbackAudio.play(context, FeedbackCue.complete);
       } else {
         _beginPrompt();
       }

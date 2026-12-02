@@ -1,0 +1,45 @@
+{
+  "browser": "158.0.8127.88",
+  "samples": {
+    "Memory Grid": {
+      "source": "/assets/assets/audio/review.wav",
+      "duration": 0.18
+    },
+    "Logic Grid": {
+      "source": "/assets/assets/audio/review.wav",
+      "duration": 0.18
+    },
+    "Color Conflict": {
+      "source": "/assets/assets/audio/correct.wav",
+      "duration": 0.22
+    },
+    "Quick Addition": {
+      "source": "/assets/assets/audio/correct.wav",
+      "duration": 0.22
+    },
+    "Mental Rotation": {
+      "source": "/assets/assets/audio/correct.wav",
+      "duration": 0.22
+    },
+    "Reaction Tap": {
+      "source": "/assets/assets/audio/correct.wav",
+      "duration": 0.22
+    },
+    "Word Builder": {
+      "source": "/assets/assets/audio/correct.wav",
+      "duration": 0.22
+    },
+    "Water Sort": {
+      "source": "/assets/assets/audio/complete.wav",
+      "duration": 0.37
+    },
+    "Pattern Matrix": {
+      "source": "/assets/assets/audio/correct.wav",
+      "duration": 0.22
+    },
+    "Dual Task": {
+      "source": "/assets/assets/audio/correct.wav",
+      "duration": 0.22
+    }
+  }
+}

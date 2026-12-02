@@ -2,6 +2,7 @@
 
 import argparse
 import functools
+import json
 import re
 import subprocess
 import threading
@@ -11,21 +12,105 @@ from xml.etree import ElementTree
 
 from playwright.sync_api import expect, sync_playwright
 
+from dual_task_smoke import choices as dual_choices, decode
+from logic_grid_smoke import option
+from mental_rotation_smoke import OPTION as ROTATION_OPTION, REFERENCE, solve as rotation_solution
+from pattern_matrix_smoke import OPTION as MATRIX_OPTION, answer, displayed_clues, displayed_options
+from quick_addition_smoke import EQUATION, solve as addition_solution
 from settings_smoke import click
+from water_sort_smoke import TUBE_LABEL, parse as parse_water, solve as water_solution
 from web_smoke import QuietHandler, button, capture, enable_semantics, press, start_page
+from word_builder_smoke import TILE, solution as word_solution
 
 
 OBSERVE_AUDIO = """
 window.cogniviaAudio = [];
+window.cogniviaAudioRequests = [];
 const originalPlay = HTMLMediaElement.prototype.play;
 HTMLMediaElement.prototype.play = function () {
-  this.addEventListener('ended', () => window.cogniviaAudio.push({
+  window.cogniviaAudioRequests.push(this.src);
+  this.onended = () => window.cogniviaAudio.push({
     source: new URL(this.currentSrc).pathname,
     duration: this.duration
-  }), {once: true});
+  });
   return originalPlay.apply(this, arguments);
 };
 """
+
+
+def play_sample(page, game):
+    press(page, "Play " + game)
+    if game == "Logic Grid":
+        press(page, "Practice with a guided puzzle")
+        press(page, "House for Avery, Choose")
+        option(page, "House 2")
+        return "review"
+    if game == "Color Conflict":
+        press(page, "Try two examples")
+        press(page, "Red")
+        return "correct"
+    if game == "Pattern Matrix":
+        press(page, "Practice")
+        expect(page.get_by_role("button", name=MATRIX_OPTION)).to_have_count(4)
+        labels = page.locator("body").aria_snapshot().splitlines()
+        correct = answer(displayed_clues(labels), displayed_options(labels), advanced=False)
+        click(page, page.get_by_role("button", name=re.compile(rf"^Option {correct}:")))
+        return "correct"
+    if game == "Dual Task":
+        press(page, "Practice")
+        expect(button(page, "Odd")).to_be_enabled()
+        expect(button(page, "Same position")).to_be_enabled()
+        position, parity = dual_choices(decode(page.locator("body").aria_snapshot().splitlines()))
+        press(page, parity)
+        expect(page.get_by_text("Answer recorded", exact=True).first).to_be_visible()
+        assert page.evaluate("window.cogniviaAudioRequests.length") == 0
+        press(page, position)
+        return "correct"
+
+    press(page, "Try a practice round")
+    if game == "Quick Addition":
+        equation = page.get_by_role("heading", name=EQUATION)
+        expect(equation).to_be_visible()
+        expect(page.get_by_role("textbox", name="Your answer", exact=True)).to_be_focused()
+        page.keyboard.type(addition_solution(equation.aria_snapshot()))
+        page.keyboard.press("Enter")
+        return "correct"
+    if game == "Mental Rotation":
+        reference = page.get_by_role("heading", name=REFERENCE)
+        choices = page.get_by_role("button", name=ROTATION_OPTION)
+        expect(choices).to_have_count(3)
+        index = rotation_solution(reference.aria_snapshot(), [choice.aria_snapshot() for choice in choices.all()])
+        click(page, choices.nth(index))
+        return "correct"
+    if game == "Reaction Tap":
+        press(page, "Begin trial")
+        expect(button(page, "Wait for the signal")).to_be_visible()
+        assert page.evaluate("window.cogniviaAudioRequests.length") == 0
+        press(page, "Tap now")
+        return "correct"
+    if game == "Word Builder":
+        tiles = page.get_by_role("button", name=TILE)
+        expect(tiles).to_have_count(5)
+        labels = {}
+        for tile in tiles.all():
+            match = TILE.search(tile.aria_snapshot())
+            labels[int(match[1])] = match.group()
+        _, indexes = word_solution(labels.values(), TILE, "english", 3)[0]
+        for index in indexes:
+            press(page, labels[index])
+        press(page, "Check word")
+        return "correct"
+
+    assert game == "Water Sort", game
+    tubes = page.get_by_role("button", name=TUBE_LABEL)
+    expect(tubes).to_have_count(5)
+    board = parse_water([tube.aria_snapshot() for tube in tubes.all()])
+    for number, move in enumerate(water_solution(board), 1):
+        for index in move:
+            target = page.get_by_role("button", name=re.compile(rf"^Tube {index}:"))
+            press(page, TUBE_LABEL.search(target.aria_snapshot()).group())
+        expect(page.get_by_text(f"Pours: {number}", exact=True)).to_be_visible()
+    return "complete"
 
 
 def chrome(build, evidence):
@@ -57,6 +142,7 @@ def chrome(build, evidence):
                     ).json_value()
                     assert data["source"] == f"/assets/assets/audio/{name}.wav"
                     assert 0.15 <= data["duration"] <= 0.40
+                    return data
 
                 ended("correct")
                 capture(page, button(page, "Preview sound"), "web-feedback-sound-settings-en", evidence)
@@ -65,9 +151,15 @@ def chrome(build, evidence):
                 press(page, "Try a practice round")
                 press(page, "Hide marks")
                 press(page, "Check answer")
-                ended("review")
+                samples = {"Memory Grid": ended("review")}
                 press(page, "Done with practice")
-                press(page, "Back")
+                for game in ("Logic Grid", "Color Conflict", "Quick Addition", "Mental Rotation",
+                             "Reaction Tap", "Word Builder", "Water Sort", "Pattern Matrix", "Dual Task"):
+                    page.reload(wait_until="domcontentloaded")
+                    enable_semantics(page)
+                    samples[game] = ended(play_sample(page, game))
+                    assert not external and not errors, (game, external, errors)
+                    print(f"Chrome: decoded {game} outcome played to completion.", flush=True)
 
                 page.reload(wait_until="domcontentloaded")
                 enable_semantics(page)
@@ -80,9 +172,12 @@ def chrome(build, evidence):
                 press(page, "Try a practice round")
                 press(page, "Hide marks")
                 press(page, "Check answer")
-                assert page.evaluate("window.cogniviaAudio.length") == 0
+                assert page.evaluate("window.cogniviaAudioRequests.length") == 0
                 assert not external and not errors, (external, errors)
-                print("Chrome: completed genuine WAV playback from preview and game feedback, persisted opt-in and stopped playback after mute.")
+                (evidence / "web-reference-audio.json").write_text(
+                    json.dumps({"browser": browser.version, "samples": samples}, indent=2) + "\n", encoding="utf-8",
+                )
+                print("Chrome: all ten references played a native WAV to its ended event. Mute persisted and a muted game requested no playback.")
         finally:
             server.shutdown()
 

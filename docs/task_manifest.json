@@ -177,14 +177,15 @@
     "playBilling": "isolated_android_emulator_connectivity_verified",
     "settingsRecovery": "verified_chrome_reload_android_force_stop_and_sqlite_v4_upgrade",
     "memoryDifficultySuggestion": "live_chrome_opt_in_after_three_real_completed_self_paced_results",
-    "audioPlayback": "chrome_media_ended_and_android_native_soundpool_start",
+    "audioPlayback": "chrome_media_ended_in_all_ten_reference_games_and_android_native_soundpool_start",
     "completedHistory": "real_chrome_and_android_completed_memory_scores_and_automated_cross_schema_paging",
     "localWebPerformance": "audit-evidence/web-local-performance.json",
     "mindGarden": "verified_live_chrome_earned_inventory_collision_restart_and_android_placement_force_stop_undo",
     "gardenBackup": "real_chrome_fresh_profile_and_android_document_picker_v5",
     "journey": "real_chrome_earned_xp_and_android_v7_migration_plus_duplicate_and_cap_tests",
     "logicGuidedPractice": "chrome_corrected_wrong_choice_completed_three_stages_and_returned_without_scored_result",
-    "personalBests": "real_chrome_reloaded_memory_score_and_unplayed_logic_empty_state_plus_mode_and_version_tests"
+    "personalBests": "real_chrome_reloaded_memory_score_and_unplayed_logic_empty_state_plus_mode_and_version_tests",
+    "localizedPracticeFonts": "chrome_vietnamese_pattern_practice_without_external_requests_and_bundled_roboto_cmap_checked"
   },
   "findings": [
     {
@@ -426,12 +427,20 @@
       "verification": "reproduced_and_retested",
       "evidence": "Chrome followed two actionable staged clues, corrected a wrong choice, and solved the remaining board after the accessibility subtree fix. No scored result was created.",
       "report": "PRODUCTION_AUDIT.md#aud-030"
+    },
+    {
+      "id": "AUD-031",
+      "priority": "P1",
+      "status": "resolved",
+      "verification": "reproduced_and_retested",
+      "evidence": "Pattern Matrix practice first attempted an external symbols font for U+2192. Bundled Roboto covers every printable character in both revised catalogs. The Chrome practice and cold offline regressions passed.",
+      "report": "PRODUCTION_AUDIT.md#aud-031"
     }
   ],
   "nextTask": {
-    "id": "AUD-010",
-    "title": "Expand optional feedback audio across the playable references",
-    "details": "Wire the licensed feedback cues to the remaining reference mechanics, preserving visual feedback, mute and the scoring clocks. Continue the ten-game acceptance gates before catalog expansion.",
+    "id": "AUD-028",
+    "title": "Provide free completed-session export in CSV and JSON",
+    "details": "Use validated completed inputs, explicit scope, stable fields and the existing native and browser file flow. Continue the ten-game acceptance gates before catalog expansion.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

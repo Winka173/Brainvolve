@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../core/audio/feedback_audio.dart';
+import '../../core/audio/feedback_cue.dart';
+
 import '../../l10n/generated/app_localizations.dart';
 import 'pattern_matrix_board.dart';
 import 'pattern_matrix_rules.dart';
@@ -127,6 +130,7 @@ class _PatternMatrixScreenState extends State<PatternMatrixScreen> {
     if (_busy || _conflict || _retry != null || _grade != null) return;
     if (_run == null) {
       setState(() => _grade = PatternRun.grade(_practiceBoard, selection));
+      FeedbackAudio.outcome(context, correct: _grade!.correct);
       return;
     }
     _write(() async {
@@ -137,6 +141,9 @@ class _PatternMatrixScreenState extends State<PatternMatrixScreen> {
         if (saved.completedMs != null) _latest = saved;
         _grade = _run!.submit(selection);
       });
+      if (_stage == _Stage.puzzle) {
+        FeedbackAudio.outcome(context, correct: _grade!.correct);
+      }
     });
   }
 
@@ -154,6 +161,9 @@ class _PatternMatrixScreenState extends State<PatternMatrixScreen> {
           ? _Stage.result
           : _Stage.puzzle,
     );
+    if (_stage == _Stage.result) {
+      FeedbackAudio.play(context, FeedbackCue.complete);
+    }
   }
 
   Future<void> _discard(AppLocalizations copy) async {

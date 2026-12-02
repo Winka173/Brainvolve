@@ -113,6 +113,7 @@ def chrome(build, evidence):
                         capture(page, button(page, progress), "web-pattern-matrix-review-en", evidence)
                     press(page, progress)
                     if round_number == 1:
+                        expect(page.get_by_text("Round 2 of 10", exact=True)).to_be_visible()
                         before = board()
                         page.reload(wait_until="domcontentloaded")
                         enable_semantics(page)
@@ -120,6 +121,7 @@ def chrome(build, evidence):
                         expect(page.get_by_text("Saved answers: 1.", exact=True)).to_be_visible()
                         capture(page, button(page, "Resume"), "web-pattern-matrix-recovery-en", evidence)
                         press(page, "Resume")
+                        expect(page.get_by_text("Round 2 of 10", exact=True)).to_be_visible()
                         assert board() == before
                 expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
                 page.reload(wait_until="domcontentloaded")
@@ -138,6 +140,18 @@ def chrome(build, evidence):
                 capture(narrow, narrow.get_by_role("button", name=re.compile("^Phương án A")), "web-pattern-matrix-vi-dark", evidence)
                 assert not external and not errors, (external, errors)
                 print("Chrome narrow dark VI: rendered all three traits and localized option descriptions.")
+
+                practice, external, errors = start_page(
+                    browser, url, viewport={"width": 393, "height": 824}, locale="vi-VN", color_scheme="dark",
+                )
+                press(practice, "Chơi Ma trận quy luật")
+                press(practice, "Luyện tập")
+                instructions = practice.get_by_text(re.compile("Các hình lặp theo thứ tự tròn, tam giác, vuông")).first
+                expect(instructions).to_be_visible()
+                practice.wait_for_timeout(400)  # Allow the Flutter route and fallback check to settle.
+                capture(practice, instructions, "web-pattern-matrix-practice-vi-dark", evidence)
+                assert not external and not errors, (external, errors)
+                print("Chrome narrow dark VI: localized practice instructions rendered without external fonts.")
         finally:
             server.shutdown()
 

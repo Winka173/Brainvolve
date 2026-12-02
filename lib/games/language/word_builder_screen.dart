@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../core/audio/feedback_audio.dart';
+import '../../core/audio/feedback_cue.dart';
+
 import '../../l10n/generated/app_localizations.dart';
 import 'word_builder_rules.dart';
 import 'word_builder_session.dart';
@@ -218,6 +221,7 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
         _message = guess;
         if (guess == WordGuess.accepted) _append(word);
       });
+      FeedbackAudio.outcome(context, correct: guess == WordGuess.accepted);
     }
   }
 
@@ -250,6 +254,11 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
         _append(word);
       }
     });
+    if (_stage == _Stage.result) {
+      FeedbackAudio.play(context, FeedbackCue.complete);
+    } else if (word != null && _stage != _Stage.paused) {
+      FeedbackAudio.outcome(context, correct: true);
+    }
   });
 
   void _next() {
@@ -273,6 +282,9 @@ class _WordBuilderScreenState extends State<WordBuilderScreen> {
         }
       }
     });
+    if (_stage == _Stage.result) {
+      FeedbackAudio.play(context, FeedbackCue.complete);
+    }
   }
 
   void _pause() {

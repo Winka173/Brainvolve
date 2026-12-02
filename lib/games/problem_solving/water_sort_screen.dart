@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../core/audio/feedback_audio.dart';
+import '../../core/audio/feedback_cue.dart';
+
 import '../../l10n/generated/app_localizations.dart';
 import 'water_sort_rules.dart';
 import 'water_sort_session.dart';
@@ -172,6 +175,7 @@ class _WaterSortScreenState extends State<WaterSortScreen> {
       _transferred = run.board.pourAmount(move);
       if (_transferred == 0) {
         setState(() => _notice = _Notice.blocked);
+        FeedbackAudio.outcome(context, correct: false);
       } else {
         _act(WaterAction.pour(move));
       }
@@ -206,6 +210,7 @@ class _WaterSortScreenState extends State<WaterSortScreen> {
         }
         _setMoveFeedback(action);
       });
+      _playSolved(action);
     } else {
       _pending = action;
       _save();
@@ -221,7 +226,14 @@ class _WaterSortScreenState extends State<WaterSortScreen> {
       _apply(saved);
       _setMoveFeedback(action);
     });
+    _playSolved(action);
   });
+
+  void _playSolved(WaterAction action) {
+    if (action is WaterPour && _stage == _Stage.puzzle && _run!.board.solved) {
+      FeedbackAudio.play(context, FeedbackCue.complete);
+    }
+  }
 
   void _setMoveFeedback(WaterAction action) {
     _selected = null;

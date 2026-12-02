@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../core/audio/feedback_audio.dart';
+import '../../core/audio/feedback_cue.dart';
+
 import '../../l10n/generated/app_localizations.dart';
 import 'logic_grid_rules.dart';
 import 'logic_session.dart';
@@ -198,8 +201,10 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
       final clue = _puzzle!.clues[_practiceStep];
       if (value != clue.right.index) {
         setState(() => _practiceMismatch = true);
+        FeedbackAudio.outcome(context, correct: false);
         return;
       }
+      FeedbackAudio.outcome(context, correct: true);
       _practiceStep++;
       _practiceMismatch = false;
     }
@@ -234,7 +239,9 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
           pets: pets,
           checked: checked,
         );
-        if (mounted) setState(() => _apply(saved));
+        if (!mounted) return;
+        setState(() => _apply(saved));
+        if (checked && !_paused) _playCheckFeedback();
       });
       return;
     }
@@ -247,7 +254,13 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
       _checked = answer;
       _score = answer == null ? null : _puzzle!.score(answer);
     });
+    if (checked) _playCheckFeedback();
   }
+
+  void _playCheckFeedback() => FeedbackAudio.play(
+    context,
+    _score!.solved ? FeedbackCue.complete : FeedbackCue.review,
+  );
 
   Future<void> _discard(AppLocalizations copy) async {
     final session = _session;

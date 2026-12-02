@@ -12,9 +12,21 @@ class FeedbackAudio extends InheritedWidget {
   final bool enabled;
 
   static void play(BuildContext context, FeedbackCue cue) {
-    if (context.dependOnInheritedWidgetOfExactType<FeedbackAudio>()?.enabled ==
-        true) {
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    if ((lifecycle == null || lifecycle == AppLifecycleState.resumed) &&
+        context.getInheritedWidgetOfExactType<FeedbackAudio>()?.enabled ==
+            true) {
       unawaited(preview(cue));
+    }
+  }
+
+  static void outcome(BuildContext context, {required bool correct}) =>
+      play(context, correct ? FeedbackCue.correct : FeedbackCue.review);
+
+  static void silenceEnabledGame(BuildContext context) {
+    if (context.getInheritedWidgetOfExactType<FeedbackAudio>()?.enabled ==
+        true) {
+      unawaited(stop());
     }
   }
 

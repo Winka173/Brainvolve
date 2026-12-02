@@ -2,6 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../core/audio/feedback_audio.dart';
+import '../../core/audio/feedback_cue.dart';
+
 import '../../l10n/generated/app_localizations.dart';
 import 'mental_rotation_board.dart';
 import 'mental_rotation_rules.dart';
@@ -174,6 +177,7 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
     setState(
       () => _grade = _run?.submit(index) ?? RotationRun.grade(_example, index),
     );
+    FeedbackAudio.outcome(context, correct: _grade!.correct);
   }
 
   Future<void> _saveSelection() => _storageAction(() async {
@@ -186,16 +190,23 @@ class _MentalRotationScreenState extends State<MentalRotationScreen> {
       _grade = _run!.submit(index);
       if (saved.completedMs != null) _lastResult = saved;
     });
+    if (_stage == _Stage.puzzle) {
+      FeedbackAudio.outcome(context, correct: _grade!.correct);
+    }
   });
 
-  void _next() => setState(() {
-    if (_practice) {
-      _stage = _Stage.setup;
-    } else if (_run!.complete) {
-      _stage = _Stage.result;
-    }
-    _grade = null;
-  });
+  void _next() {
+    final done = !_practice && _run!.complete;
+    setState(() {
+      if (_practice) {
+        _stage = _Stage.setup;
+      } else if (done) {
+        _stage = _Stage.result;
+      }
+      _grade = null;
+    });
+    if (done) FeedbackAudio.play(context, FeedbackCue.complete);
+  }
 
   void _pause() {
     if (_stage == _Stage.puzzle) setState(() => _stage = _Stage.paused);

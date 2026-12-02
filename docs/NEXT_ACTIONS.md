@@ -9,7 +9,7 @@ Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Gri
 ## Advance the shared framework and reference acceptance
 
 1. Run `flutter pub get --offline`, `flutter gen-l10n`, and `flutter test --no-pub --coverage --reporter expanded` at the workspace root. Use ordinary `flutter pub get` if the pub cache is empty. The verified versions are Flutter 3.44.9 and Dart 3.12.2. Keep the Windows release build and the Flutter native test run sequential because both use the SQLite native asset staging directory.
-2. Extend the verified optional feedback audio across the playable references, starting with Logic Grid, Quick Addition and Mental Rotation. All ten have separate practice routes. Personal bests are grouped by tier, timing, cue or language variant and scoring version. Trends, training time, free history export, broader training modes and physical platform gates remain open.
+2. Implement free CSV and JSON completed-session export with the existing browser and native file flows. All ten separate practice routes now have verified Chrome audio. Personal bests are grouped by tier, timing, cue or language variant and scoring version. Trends, training time, broader training modes and physical platform gates remain open.
 3. Review the playable games against the §23 reference acceptance gates before expanding beyond the ten reference titles. [Reference review matrix](REFERENCE_ACCEPTANCE.md)
 
 ## Reproduce verified checks

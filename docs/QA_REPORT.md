@@ -21,11 +21,12 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Completed history | Chrome and Android recorded a real 500/500 and opened the saved session in history |
 | Personal bests | Chrome reopened a real 500/500 self-paced Starter record after reload and verified an empty record view for an unplayed game |
 | Logic Grid practice | Chrome corrected a wrong choice, followed two staged clues, solved the guided puzzle and verified that no completed play was created. Android completed the same guided puzzle |
-| Feedback audio | Chrome reported actual decoded WAV playback and a persisted mute control. Android AudioService reported native SoundPool start |
+| Feedback audio | Chrome reported actual decoded WAV playback in all ten references and a persisted mute control. Android AudioService reported native SoundPool start |
+| Localized practice assets | Chrome rendered Vietnamese Pattern Matrix practice with external requests blocked. Bundled Roboto covered every printable glyph in the two localization catalogs |
 | Windows | Release build produced a native Cognivia window with the current garden and audio bridges |
 | iOS | Runner exists. Build and physical validation are pending |
 
-The browser harnesses used local release artifacts and input events. The Web package for guided Logic Grid and personal bests occupied 36,613,988 bytes across 39 cached files. Android produced a 40.8 MB arm64 and x64 release APK using local QA signing. Physical p95 frames, peak memory, battery, installed size, and cold start remain release gates. [Handoff commands](NEXT_ACTIONS.md) · [Captured screens](audit-evidence/)
+The browser harnesses used local release artifacts and input events. The Web package with feedback in all ten references occupied 36,615,669 bytes across 39 cached files. Android produced a 40.8 MB arm64 and x64 release APK using local QA signing. Physical p95 frames, peak memory, battery, installed size, and cold start remain release gates. [Handoff commands](NEXT_ACTIONS.md) · [Captured screens](audit-evidence/)
 
 
 ## Local Web performance baseline
