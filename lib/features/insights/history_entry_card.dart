@@ -20,6 +20,8 @@ String? historyVariantLabel(AppLocalizations copy, HistoryEntry entry) =>
       HistoryVariant.vietnameseWords => copy.vietnamese,
       HistoryVariant.soundCues => copy.soundMemoryAudio,
       HistoryVariant.visualPitchCues => copy.soundMemoryVisual,
+      HistoryVariant.continuousTracking => copy.movingTargetMotion,
+      HistoryVariant.stepTracking => copy.movingTargetSteps,
       HistoryVariant.regular when entry.game == GameDefinition.color =>
         copy.historyInkOnly,
       HistoryVariant.regular => null,

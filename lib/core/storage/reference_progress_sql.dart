@@ -434,6 +434,12 @@ final _detectiveLogicSessions = _ReferenceSessions(
   const DetectiveLogicConflict(),
 );
 
+final _movingTargetSessions = _ReferenceSessions(
+  MovingTargetDeck.gameId,
+  MovingTargetSession.decode,
+  const MovingTargetConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

@@ -70,6 +70,18 @@
       ]
     },
     {
+      "id": "art.moving-target.field",
+      "path": "lib/games/attention/moving_target_screen.dart",
+      "author": "Cognivia project",
+      "source": "_TrailPainter.paint",
+      "license": "Project-owned source",
+      "provenance": "Original procedural Flutter canvas animation and marker geometry",
+      "review": "Chrome sampled the actual painted motion and recovered a marked token's destination.",
+      "usedBy": [
+        "ATT04"
+      ]
+    },
+    {
       "id": "art.cognivia.launcher",
       "path": "tools/asset_pipeline/render_app_icons.py",
       "author": "Cognivia project",

@@ -9,6 +9,8 @@ enum HistoryVariant {
   vietnameseWords,
   soundCues,
   visualPitchCues,
+  continuousTracking,
+  stepTracking,
 }
 
 typedef HistoryCursor = ({int completedMs, int source, int sequence});

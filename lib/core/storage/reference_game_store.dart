@@ -2321,6 +2321,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _detectiveLogicSessions.discard(db, session));
 
   @override
+  Future<MovingTargetSession?> activeMovingTarget() async =>
+      _movingTargetSessions.active(await _connect());
+
+  @override
+  Future<MovingTargetSession?> latestMovingTarget() async =>
+      _movingTargetSessions.latest(await _connect());
+
+  @override
+  Future<MovingTargetSession> startMovingTarget({
+    required int seed,
+    required MovingTargetTier tier,
+    required MovingTargetMode mode,
+  }) => _transaction(
+    (db) => _movingTargetSessions.begin(
+      db,
+      (id) => MovingTargetSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        mode: mode,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<MovingTargetSession> saveMovingTarget(
+    MovingTargetSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _movingTargetSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<MovingTargetSession> saveMovingTargetTime(
+    MovingTargetSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _movingTargetSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardMovingTarget(MovingTargetSession session) =>
+      _transaction((db) => _movingTargetSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 
