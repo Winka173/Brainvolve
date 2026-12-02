@@ -39,6 +39,8 @@ import '../../games/multitasking/dual_task_rules.dart';
 import '../../games/multitasking/dual_task_session.dart';
 import '../../games/patterns/pattern_matrix_rules.dart';
 import '../../games/patterns/pattern_matrix_session.dart';
+import '../../games/patterns/shape_sequence_rules.dart';
+import '../../games/patterns/shape_sequence_session.dart';
 import '../../games/problem_solving/tower_hanoi_rules.dart';
 import '../../games/problem_solving/tower_hanoi_session.dart';
 import '../../games/problem_solving/water_sort_rules.dart';
@@ -249,6 +251,7 @@ final class MemorySqlStore
       cubeCountingSessions: await _cubeCountingSessions.export(db),
       quickMatchSessions: await _quickMatches.export(db),
       hanoiSessions: await _hanoiSessions.export(db),
+      shapeSequenceSessions: await _shapeSequences.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -316,6 +319,12 @@ final class MemorySqlStore
       backup.waterSessions,
       mode,
       _shouldAdvanceOrdered<WaterSession>,
+    );
+    final shapeSequence = await _shapeSequences.restore(
+      db,
+      backup.shapeSequenceSessions,
+      mode,
+      _shouldAdvanceOrdered<ShapeSequenceSession>,
     );
     final hanoi = await _hanoiSessions.restore(
       db,
@@ -438,6 +447,7 @@ final class MemorySqlStore
       cubes,
       quickMatch,
       hanoi,
+      shapeSequence,
       dual,
       assessment,
     ];

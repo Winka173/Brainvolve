@@ -64,6 +64,8 @@ import '../games/multitasking/dual_task_session.dart';
 import '../games/patterns/pattern_matrix_rules.dart';
 import '../games/patterns/pattern_matrix_screen.dart';
 import '../games/patterns/pattern_matrix_session.dart';
+import '../games/patterns/shape_sequence_rules.dart';
+import '../games/patterns/shape_sequence_screen.dart';
 import '../games/problem_solving/tower_hanoi_rules.dart';
 import '../games/problem_solving/tower_hanoi_screen.dart';
 import '../games/problem_solving/water_sort_rules.dart';
@@ -415,6 +417,10 @@ class _CogniviaAppState extends State<CogniviaApp> {
     ),
     GameDefinition.hanoi => TowerOfHanoiScreen(
       initialSeed: _seed(HanoiPuzzle.maxSeed),
+      store: widget.expansionStore,
+    ),
+    GameDefinition.shapeSequence => ShapeSequenceScreen(
+      initialSeed: _seed(ShapeSequenceDeck.maxSeed),
       store: widget.expansionStore,
     ),
     GameDefinition.dual => DualTaskScreen(

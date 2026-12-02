@@ -251,7 +251,8 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.multiplication ||
       GameDefinition.cubeCounting ||
       GameDefinition.quickMatch ||
-      GameDefinition.hanoi => throw StateError(
+      GameDefinition.hanoi ||
+      GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),
       GameDefinition.reaction => throw StateError(

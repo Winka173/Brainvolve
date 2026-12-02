@@ -16,12 +16,23 @@
     "gitRevision": null
   },
   "current": {
-    "playableGames": 22,
-    "freePlayableGames": 22,
+    "playableGames": 23,
+    "freePlayableGames": 23,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "PAT02",
+      "access": "free",
+      "status": "playable_expansion",
+      "productionAccepted": false,
+      "source": "lib/games/patterns/shape_sequence_screen.dart",
+      "evidence": "GAME_REGISTRY.md#pat02-shape-sequence",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
     {
       "id": "PRB01",
       "access": "free",
@@ -268,10 +279,10 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 242,
+    "automatedTestsPassed": 246,
     "latestVerificationDate": "2026-12-02",
     "generatedBoardsChecked": 15225,
-    "generatedDecksChecked": 36000,
+    "generatedDecksChecked": 39000,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
@@ -296,7 +307,8 @@
       "MAT03": {"hit": 69, "found": 71},
       "SPA02": {"hit": 58, "found": 60},
       "SPD02": {"hit": 67, "found": 71},
-      "PRB01": {"hit": 49, "found": 56}
+      "PRB01": {"hit": 49, "found": 56},
+      "PAT02": {"hit": 44, "found": 46}
     },
     "pureDomainCoverage": {
       "file": "lib/games/memory/memory_grid_rules.dart",
@@ -344,6 +356,7 @@
     "cubeCounting": "chrome_ten_advanced_layers_quarter_turn_90_score_exact_offline_grade_v18_transfer_vi_practice_android_six_starter_100_score_force_stop_recovery",
     "quickMatch": "chrome_eight_pairs_88_score_one_wrong_one_recovered_cue_excluded_six_eligible_correct_samples_217_ms_median_verified_from_v18_vi_practice_android_100_score_seven_eligible_samples_after_force_stop",
     "towerOfHanoi": "chrome_31_move_advanced_solution_two_extra_operations_94_score_illegal_move_inert_offline_undo_v18_transfer_vi_practice_android_seven_move_100_score_force_stop_recovery",
+    "shapeSequence": "chrome_advanced_unique_rhythm_options_90_score_exact_offline_review_v18_transfer_vi_practice_android_six_round_100_score_force_stop_recovery",
     "playBilling": "isolated_android_emulator_connectivity_verified",
     "settingsRecovery": "verified_chrome_reload_android_force_stop_and_sqlite_v4_upgrade",
     "memoryDifficultySuggestion": "live_chrome_opt_in_after_three_real_completed_self_paced_results",
@@ -385,7 +398,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Twenty-two distinct free games are playable with Free Play and Practice. Local Daily Training supports nine. 133 games and the remaining mode matrix are open. No game has production acceptance.",
+      "evidence": "Twenty-three distinct free games are playable with Free Play and Practice. Local Daily Training supports nine. 132 games and the remaining mode matrix are open. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -457,7 +470,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "242 automated tests passed. Twelve expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "246 automated tests passed. Thirteen expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {

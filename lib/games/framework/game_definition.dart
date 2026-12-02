@@ -15,6 +15,7 @@ import '../memory/memory_session_store.dart';
 import '../memory/sequence_recall_rules.dart';
 import '../multitasking/dual_task_rules.dart';
 import '../patterns/pattern_matrix_rules.dart';
+import '../patterns/shape_sequence_rules.dart';
 import '../problem_solving/tower_hanoi_rules.dart';
 import '../problem_solving/water_sort_rules.dart';
 import '../spatial/cube_counting_rules.dart';
@@ -247,6 +248,16 @@ enum GameDefinition {
     generatorVersion: PatternPuzzle.generatorVersion,
     scoreVersion: PatternRun.scoreVersion,
     cues: {GameCue.shape, GameCue.position, GameCue.number},
+  ),
+  shapeSequence(
+    ShapeSequenceDeck.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.patterns,
+    secondary: {SkillAxis.logic, SkillAxis.spatial},
+    generatorVersion: ShapeSequenceDeck.generatorVersion,
+    scoreVersion: ShapeSequenceRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.position, GameCue.number},
+    dailyTraining: false,
   ),
   dual(
     DualRun.gameId,

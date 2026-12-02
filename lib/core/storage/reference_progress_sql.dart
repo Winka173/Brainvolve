@@ -296,6 +296,12 @@ final _waterSessions = _ReferenceSessions(
   const WaterSessionConflict(),
 );
 
+final _shapeSequences = _ReferenceSessions(
+  ShapeSequenceDeck.gameId,
+  ShapeSequenceSession.decode,
+  const ShapeSequenceConflict(),
+);
+
 final _hanoiSessions = _ReferenceSessions(
   HanoiPuzzle.gameId,
   HanoiSession.decode,

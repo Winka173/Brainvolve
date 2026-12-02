@@ -352,6 +352,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _cubeCountingSessions.discard(db, session));
 
   @override
+  Future<ShapeSequenceSession?> activeShapeSequence() async =>
+      _shapeSequences.active(await _connect());
+
+  @override
+  Future<ShapeSequenceSession?> latestShapeSequence() async =>
+      _shapeSequences.latest(await _connect());
+
+  @override
+  Future<ShapeSequenceSession> startShapeSequence({
+    required int seed,
+    required ShapeSequenceTier tier,
+  }) => _transaction(
+    (db) => _shapeSequences.begin(
+      db,
+      (id) => ShapeSequenceSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<ShapeSequenceSession> saveShapeSequence(
+    ShapeSequenceSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _shapeSequences.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<ShapeSequenceSession> saveShapeSequenceTime(
+    ShapeSequenceSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _shapeSequences.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardShapeSequence(ShapeSequenceSession session) =>
+      _transaction((db) => _shapeSequences.discard(db, session));
+
+  @override
   Future<NumberSequenceSession?> activeNumberSequence() async =>
       _numberSequences.active(await _connect());
 

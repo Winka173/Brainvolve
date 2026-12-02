@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. Twenty-two free games now play end to end, including ten references and twelve expansion games. Zero games have passed the production acceptance gates. The production directive specifies the remaining 133 games. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. Twenty-three free games now play end to end, including ten references and thirteen expansion games. Zero games have passed the production acceptance gates. The production directive specifies the remaining 132 games. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -24,6 +24,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LAN01 | Language | Word Builder | Free | English and Vietnamese tile construction, unscored tutorial, three scored tiers and saved words and results. |
 | PRB02 | Problem solving | Water Sort | Free | Shape-coded tubes, reversible legal pours, a fixed practice board, three tiers and saved board and undo history. |
 | PRB01 | Problem solving | Tower of Hanoi | Free | Transfer three, four or five disks under strict size rules, with exact undo recovery and scores based on efficiency. |
+| PAT02 | Patterns | Shape Sequence | Free | Choose the next tile in a stated repeating rhythm by comparing its shape, count and optional fill. |
 | PAT01 | Patterns | Pattern Matrix | Free | Three fixed tiers, independently unique shape, quantity and fill matrices, per-attribute explanations and saved answers. |
 | MUL01 | Multitasking | Dual Task | Free | Concurrent spatial matching and parity, separate accuracy, misses and timing metrics, untimed practice and saved pairs. |
 
@@ -172,6 +173,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Generator v1 checks every rule against the existing clues for both axes and rejects matrices with a different possible answer. Options vary individual traits to test the relevant deductions. Score v1 awards the rounded percentage of correct selections across six, eight or ten rounds. The example is excluded. [Rules](../lib/games/patterns/pattern_matrix_rules.dart) · [Exhaustive independent test](../test/pattern_matrix_rules_test.dart)
 - Reproduce with `dart run tools/validation/replay_pattern_matrix.dart 37 advanced`. Both Chrome and Android scored 100/100, restored exact options after restart and opened their saved result. The in-game description and geometry were inspected in a narrow Vietnamese dark viewport. [Chrome saved result](audit-evidence/web-pattern-matrix-result-en.png) · [Vietnamese board](audit-evidence/web-pattern-matrix-vi-dark.png)
 
+
+## PAT02 Shape Sequence
+
+- Choose the next tile from four options. Starter uses alternating and three-tile repeats. Later tiers add doubled or mirrored patterns and distinguish filled, hollow and dotted marks. Each higher-tier clue strip exposes evidence to locate the next tile in the declared rhythm. [Rules](../lib/games/patterns/shape_sequence_rules.dart)
+- Score v1 is the rounded correct fraction over six, eight or ten rounds. Checkpoints store answer and advance actions, preserving the exact displayed review on restart. A separate oracle checked 3,000 decks. [Rules test](../test/shape_sequence_rules_test.dart) · [Transfer test](../test/shape_sequence_storage_test.dart)
+- Chrome verified the Advanced 90/100 result with a deliberate miss, exact offline recovery and a v18 transfer. Android independently solved Starter and recovered the review and 100/100 result after force-stop. [Rendered board](audit-evidence/web-shape-sequence-board-en.png) · [Vietnamese practice](audit-evidence/web-shape-sequence-practice-vi-dark.png) · [Android result](audit-evidence/android-shape-sequence-result.png)
 
 ## MUL01 Dual Task
 

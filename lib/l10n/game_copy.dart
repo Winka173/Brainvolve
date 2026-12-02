@@ -24,6 +24,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.hanoi => copy.hanoiTitle,
     GameDefinition.water => copy.waterTitle,
     GameDefinition.matrix => copy.patternTitle,
+    GameDefinition.shapeSequence => copy.shapeSequenceTitle,
     GameDefinition.dual => copy.dualTitle,
   };
 
@@ -49,6 +50,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.hanoi => copy.hanoiPlay,
     GameDefinition.water => copy.waterPlay,
     GameDefinition.matrix => copy.patternPlay,
+    GameDefinition.shapeSequence => copy.shapeSequencePlay,
     GameDefinition.dual => copy.dualPlay,
   };
 }
