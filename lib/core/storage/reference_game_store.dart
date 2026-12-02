@@ -3127,6 +3127,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _numberBalanceSessions.discard(db, session));
 
   @override
+  Future<EquationBuilderSession?> activeEquationBuilder() async =>
+      _equationBuilderSessions.active(await _connect());
+
+  @override
+  Future<EquationBuilderSession?> latestEquationBuilder() async =>
+      _equationBuilderSessions.latest(await _connect());
+
+  @override
+  Future<EquationBuilderSession> startEquationBuilder({
+    required int seed,
+    required EquationBuilderTier tier,
+  }) => _transaction(
+    (db) => _equationBuilderSessions.begin(
+      db,
+      (id) => EquationBuilderSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<EquationBuilderSession> saveEquationBuilder(
+    EquationBuilderSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) =>
+          _equationBuilderSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<EquationBuilderSession> saveEquationBuilderTime(
+    EquationBuilderSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) =>
+          _equationBuilderSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardEquationBuilder(EquationBuilderSession session) =>
+      _transaction((db) => _equationBuilderSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

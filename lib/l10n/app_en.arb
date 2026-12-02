@@ -3709,5 +3709,91 @@
         "type": "int"
       }
     }
+  },
+  "equationBuilderTitle": "Equation Builder",
+  "equationBuilderPlay": "Play Equation Builder",
+  "equationBuilderIntro": "Use every number and operator once. Build two expressions with equal values. Multiplication and division come before addition and subtraction.",
+  "equationBuilderResult": "Equation Builder results",
+  "equationBuilderScope": "{rounds} equations · {terms} numbers per board",
+  "@equationBuilderScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "terms": {
+        "type": "int"
+      }
+    }
+  },
+  "equationBuilderPrompt": "Build equal expressions",
+  "equationBuilderLeft": "Left expression",
+  "equationBuilderRight": "Right expression",
+  "equationBuilderEquals": "Equals",
+  "equationBuilderNumber": "Number",
+  "equationBuilderOperator": "Operator",
+  "equationBuilderEmpty": "Blank",
+  "equationBuilderChooseNumber": "Choose a number for the active slot.",
+  "equationBuilderChooseOperator": "Choose an operator for the active slot.",
+  "equationBuilderTile": "Tile {index} · {value}",
+  "@equationBuilderTile": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "equationBuilderPlaced": "{tile} · Placed",
+  "@equationBuilderPlaced": {
+    "placeholders": {
+      "tile": {
+        "type": "String"
+      }
+    }
+  },
+  "equationBuilderSlot": "Slot {index} · {kind} · {value}",
+  "@equationBuilderSlot": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "kind": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "equationBuilderClear": "Clear active slot",
+  "equationBuilderCheck": "Check equation",
+  "equationBuilderAdd": "Add",
+  "equationBuilderSubtract": "Subtract",
+  "equationBuilderMultiply": "Multiply",
+  "equationBuilderDivide": "Divide",
+  "equationBuilderInvalid": "At least one expression could not be evaluated.",
+  "equationBuilderValues": "Left value · {left}. Right value · {right}.",
+  "@equationBuilderValues": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      }
+    }
+  },
+  "equationBuilderExample": "One valid equation is {left} = {right}.",
+  "@equationBuilderExample": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      }
+    }
   }
 }

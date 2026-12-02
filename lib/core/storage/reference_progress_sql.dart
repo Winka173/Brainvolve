@@ -518,6 +518,12 @@ final _numberBalanceSessions = _ReferenceSessions(
   const NumberBalanceConflict(),
 );
 
+final _equationBuilderSessions = _ReferenceSessions(
+  EquationBuilderDeck.gameId,
+  EquationBuilderSession.decode,
+  const EquationBuilderConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

@@ -477,6 +477,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
     GameDefinition.attentionSwitch ||
     GameDefinition.divisionMaster ||
     GameDefinition.numberBalance ||
+    GameDefinition.equationBuilder ||
     GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
     GameDefinition.taskSwitching => TaskSwitchingScreen(
       initialSeed: _seed(SwitchingDeck.maxSeed),

@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Forty-seven premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. The remaining 83 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Forty-eight premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. The remaining 82 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -27,6 +27,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | ATT15 | Attention | Attention Switch | Premium, locked | Alternate between following an arrow and comparing two dot clusters. |
 | MAT04 | Mathematics | Division Master | Premium, locked | Compute exact quotients and separate remainders, including zero. |
 | MAT05 | Mathematics | Number Balance | Premium, locked | Place distinct number tiles to make two computed expressions equal. |
+| MAT06 | Mathematics | Equation Builder | Premium, locked | Assemble two expressions from one shared token pool and compare exact rational values. |
 | ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
@@ -518,6 +519,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Assign two different tiles to make both expressions equal. Later tiers introduce coefficients and subtraction. Every board has one ordered pair proved by evaluating the full tile pool. [Generator](../lib/games/math/number_balance_rules.dart) · [Pair oracle](../test/number_balance_rules_test.dart)
 - Score v1 counts exactly balanced scales. Review shows both evaluated pans and the equalizing pair after an error. v18 preserves the prior placement and active pan. [Transfer proof](../test/number_balance_storage_test.dart)
 - Chrome independently verified six displayed scales, both signs, keyboard input and precise partial recovery. One deliberate mismatch yielded 83/100. Vietnamese review and Android release locking passed. [Mismatch](audit-evidence/preview-number-balance-mismatch-en.png) · [Recovered pan](audit-evidence/preview-number-balance-recovered-en.png)
+
+## MAT06 Equation Builder
+
+- Build two expressions from one shuffled pool of number and operator tiles. Every token instance is placed once. Starter uses addition and subtraction, Standard adds multiplication and Advanced adds division. [Generator and parser](../lib/games/math/equation_builder_rules.dart) · [Exact rational values](../lib/games/math/exact_fraction.dart)
+- Score v1 counts equal expressions using standard precedence and reduced rational values. Any valid arrangement earns credit. v18 preserves the active slot, token arrangement and score. [Independent evaluator](../test/equation_builder_rules_test.dart) · [Transfer proof](../test/equation_builder_storage_test.dart)
+- Chrome independently searched six actual token pools, compared exact values and verified 83/100 after one deliberate mismatch. Keyboard, restored first slot, alternate Vietnamese assembly and Android release locking passed. [Review](audit-evidence/preview-equation-builder-review-en.png) · [Restored draft](audit-evidence/preview-equation-builder-recovered-en.png)
 
 ## MUL01 Dual Task
 

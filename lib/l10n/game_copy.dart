@@ -75,6 +75,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.attentionSwitch => copy.attentionSwitchTitle,
     GameDefinition.divisionMaster => copy.divisionMasterTitle,
     GameDefinition.numberBalance => copy.numberBalanceTitle,
+    GameDefinition.equationBuilder => copy.equationBuilderTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -150,6 +151,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.attentionSwitch => copy.attentionSwitchPlay,
     GameDefinition.divisionMaster => copy.divisionMasterPlay,
     GameDefinition.numberBalance => copy.numberBalancePlay,
+    GameDefinition.equationBuilder => copy.equationBuilderPlay,
   };
 }
 
