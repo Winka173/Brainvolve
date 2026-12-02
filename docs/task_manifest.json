@@ -244,7 +244,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All ten references recover saved play and results. Archives v8 through v17 carry measured time. Chrome, Edge and Playwright Firefox cold-open and write offline. SQLite imported and re-exported 10000 mixed completions with no duplicates, and the 10001st played result stayed durable when both complete exports hit the file limit. Partitioned export, device interruptions and production-wide storage remain open.",
+      "evidence": "All ten references recover saved games. Archives through v17 carry measured time. SQLite schema v14 tracks completed-row changes. Chrome exported 10001 tied scores in two numbered CSV and JSON parts offline, while the single raw progress archive still reported its limit. Multi-file restorable progress, device interruptions and production-wide storage remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -300,7 +300,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "188 automated tests passed. Coverage hit 917 of 942 reference rules lines. Chrome, Edge and Playwright Firefox disconnected-origin launches and offline writes passed. Native backup and migration evidence is available. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "189 automated tests passed. Coverage hit 917 of 942 reference rules lines. Chrome, Edge and Playwright Firefox disconnected-origin launches and offline writes passed. Native backup and migration evidence is available. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -559,12 +559,21 @@
       "verification": "verified_sqlite_reproduction_and_regression",
       "evidence": "Quick Addition, Logic Grid and Color Conflict returned successful sessions for stale writes of the same gameplay decision and a different duration. The common compare-and-write path now requires the saved elapsed total to match. SQLite regressions accept exact retries and reject all three conflicting totals.",
       "report": "PRODUCTION_AUDIT.md#aud-043"
+    },
+    {
+      "id": "AUD-044",
+      "priority": "P1",
+      "title": "Free completed history export stops after 10000 sessions",
+      "status": "resolved",
+      "verification": "verified_live_chrome_numbered_downloads_and_native_windows_picker",
+      "evidence": "Chrome downloaded 10001 tied results in 10000 and 1 row parts in both CSV and JSON offline and matched exact IDs, scores and durations. SQLite rejects a stale cursor after a second connection replaces history. Windows native dialog proposed and saved numbered names. Android retained ordinary export after migration. Multi-file restorable progress remains in AUD-004.",
+      "report": "PRODUCTION_AUDIT.md#aud-044"
     }
   ],
   "nextTask": {
     "id": "AUD-004",
-    "title": "Partition histories that exceed the single-file export limit",
-    "details": "Use the verified 10000 and 10001 row reproduction. Keep pagination stable for tied UTC timestamps, preserve exact scores and unknown durations, and prove each partition can be recovered or exported within the stated file bounds. Native interruption and wider catalog coverage remain release gates.",
+    "title": "Extend restorable progress backups past the single-file limit",
+    "details": "Use the verified 10001-session boundary, with assessed sessions, unfinished games, Garden and progression. Design bounded raw backup parts as a validated set with a transactional restore. Numbered score-history CSV and JSON export has independent verification under AUD-044.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

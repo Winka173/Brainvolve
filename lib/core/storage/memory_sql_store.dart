@@ -651,7 +651,7 @@ final class _SessionDatabase extends GeneratedDatabase {
   _SessionDatabase(super.executor);
 
   @override
-  int get schemaVersion => 13;
+  int get schemaVersion => 14;
 
   static const _activeTimeColumn =
       'active_ms INTEGER CHECK (active_ms BETWEEN 0 AND ${ActiveTrainingClock.maxMilliseconds})';
@@ -695,9 +695,10 @@ final class _SessionDatabase extends GeneratedDatabase {
       await _createGarden();
       await _createTrainingRewards();
       await _createDailyTraining();
+      await _createHistoryExportRevision();
     }),
     onUpgrade: (_, from, to) => transaction(() async {
-      if (from < 1 || from >= 13 || to != 13) {
+      if (from < 1 || from >= 14 || to != 14) {
         throw StateError('Unsupported progress database schema.');
       }
       if (from == 1) {
@@ -738,11 +739,43 @@ final class _SessionDatabase extends GeneratedDatabase {
       if (from < 12) {
         await _createReferenceSessions(_ReferenceScope.additionAssessment);
       }
-      await customStatement(
-        'ALTER TABLE memory_sessions ADD COLUMN $_activeTimeColumn',
-      );
+      if (from < 13) {
+        await customStatement(
+          'ALTER TABLE memory_sessions ADD COLUMN $_activeTimeColumn',
+        );
+      }
+      await _createHistoryExportRevision();
     }),
   );
+
+  Future<void> _createHistoryExportRevision() async {
+    await customStatement('''
+      CREATE TABLE IF NOT EXISTS history_export_revision (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        revision INTEGER NOT NULL DEFAULT 0
+      ) STRICT
+    ''');
+    await customStatement(
+      'INSERT OR IGNORE INTO history_export_revision (id) VALUES (1)',
+    );
+    for (final table in ['memory_sessions', 'reference_sessions']) {
+      for (final (event, condition) in [
+        ('INSERT', 'NEW.completed_ms IS NOT NULL'),
+        (
+          'UPDATE',
+          'OLD.completed_ms IS NOT NULL OR NEW.completed_ms IS NOT NULL',
+        ),
+        ('DELETE', 'OLD.completed_ms IS NOT NULL'),
+      ]) {
+        await customStatement('''
+          CREATE TRIGGER IF NOT EXISTS ${table}_history_export_$event AFTER $event ON $table
+          WHEN $condition BEGIN
+            UPDATE history_export_revision SET revision = revision + 1 WHERE id = 1;
+          END
+        ''');
+      }
+    }
+  }
 
   Future<void> _createDailyTraining() => customStatement('''
     CREATE TABLE daily_training (

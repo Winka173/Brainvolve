@@ -90,4 +90,10 @@ class _ActivityStore implements GameHistoryStore {
   @override
   Future<List<HistoryEntry>> historyForExport({GameDefinition? game}) =>
       throw UnimplementedError();
+
+  @override
+  Future<HistoryExportPart> historyExportPart({
+    GameDefinition? game,
+    HistoryExportCursor? after,
+  }) => throw UnimplementedError();
 }

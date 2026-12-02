@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:cognivia/core/storage/app_settings.dart';
 import 'package:cognivia/core/storage/backup_files.dart';
 import 'package:cognivia/core/storage/game_history.dart';
 import 'package:cognivia/core/storage/memory_sql_store.dart';
@@ -50,6 +51,18 @@ void main() {
   test(
     'maximum-sized mixed archive restores and exports every session once',
     () async {
+      final folder = await Directory.systemTemp.createTemp(
+        'cognivia-history-parts-',
+      );
+      final data = File.fromUri(folder.uri.resolve('progress.sqlite'));
+      final target = MemorySqlStore(NativeDatabase(data));
+      final other = MemorySqlStore(NativeDatabase(data));
+      addTearDown(() async {
+        await target.close();
+        await other.close();
+        await data.delete();
+        await folder.delete();
+      });
       const limit = ProgressBackup.maxSessions;
       const patternCount = 100;
       const memoryCount = limit - patternCount;
@@ -165,6 +178,33 @@ void main() {
       );
       expect((await target.latestResult())?.id, extra.id);
       expect((await target.latestResult())?.toRun().score, 500);
+
+      final first = await target.historyExportPart();
+      expect(first.entries, hasLength(limit));
+      await other.updateSettings(
+        const SettingsChange(textSize: AppTextSize.comfortable),
+      );
+      final second = await target.historyExportPart(after: first.next!);
+      expect(second.entries, hasLength(1));
+      expect(second.next, isNull);
+      final splitIds = [
+        ...first.entries,
+        ...second.entries,
+      ].map((row) => row.id);
+      expect(splitIds.where((id) => id == extra.id), hasLength(1));
+      expect(
+        splitIds.where((id) => id != extra.id),
+        history.map((row) => row.id),
+      );
+
+      await other.restoreProgress(
+        ProgressBackup(const []),
+        RestoreMode.replace,
+      );
+      await expectLater(
+        target.historyExportPart(after: first.next!),
+        throwsA(isA<HistoryExportChanged>()),
+      );
     },
   );
 

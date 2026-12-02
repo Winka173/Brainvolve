@@ -239,7 +239,9 @@ private final class BackupDocumentPicker: NSObject, UIDocumentPickerDelegate {
         return
       }
       guard let filename = args?["filename"] as? String,
-        Self.exportNames.contains(filename) else {
+        Self.exportNames.contains(filename) || filename.range(
+          of: #"\Acognivia-history-part-[1-9][0-9]{0,8}\.(csv|json)\z"#,
+          options: .regularExpression) != nil else {
         result(FlutterError(code: "file_unavailable", message: nil, details: nil))
         return
       }

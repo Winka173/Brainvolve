@@ -3,6 +3,7 @@
 import argparse
 import csv
 import functools
+import hashlib
 import io
 import json
 import re
@@ -16,11 +17,11 @@ from playwright.sync_api import expect, sync_playwright
 
 from game_library_smoke import GAME_TITLES
 from settings_smoke import click
-from training_setup_smoke import snapshot
+from training_setup_smoke import reveal, snapshot
 from web_smoke import QuietHandler, button, capture, enable_semantics, press, start_page
 
 
-def verify_files(csv_bytes, json_bytes, game_filter):
+def verify_files(csv_bytes, json_bytes, game_filter, *, multipart=False):
     document = json.loads(json_bytes)
     assert document["format"] == "cognivia-history" and document["version"] in (1, 2)
     assert document["game_filter"] == game_filter, document
@@ -30,7 +31,9 @@ def verify_files(csv_bytes, json_bytes, game_filter):
         {key: "" if value is None else str(value) for key, value in record.items()}
         for record in sessions
     ]
-    if document["version"] == 2:
+    if multipart:
+        assert document["version"] == 2 and all("active_ms" in row for row in sessions)
+    elif document["version"] == 2:
         assert any(row["active_ms"] is not None for row in sessions), sessions
     else:
         assert all("active_ms" not in row for row in sessions), sessions
@@ -41,6 +44,68 @@ def verify_files(csv_bytes, json_bytes, game_filter):
         if session.get("active_ms") is not None:
             assert isinstance(session["active_ms"], int) and 0 <= session["active_ms"] <= 86400000, session
     return sessions
+
+
+def partitioned_history(page, fixture, evidence):
+    archive = json.loads(fixture.read_bytes())
+    assert archive["version"] == 8
+    assert hashlib.sha256(archive["payload"].encode()).hexdigest() == archive["sha256"]
+    row, = json.loads(archive["payload"])["sessions"]
+    assert row["game"] == "MEM01" and row["activeMs"] > 0
+    first = [{**row, "id": f"{index:032x}", "activeMs": row["activeMs"] if index % 2 == 0 else None}
+             for index in range(1, 10001)]
+    extra = {**row, "id": f"{10001:032x}"}
+    reveal(page, button(page, "Progress backup"))
+    press(page, "Progress backup")
+    for rows in (first, [extra]):
+        payload = json.dumps({"games": ["MEM01"], "sessions": rows}, separators=(",", ":"))
+        data = json.dumps({"format": "cognivia-progress", "version": 8, "payload": payload,
+                           "sha256": hashlib.sha256(payload.encode()).hexdigest()}, separators=(",", ":")).encode()
+        with page.expect_file_chooser() as opened:
+            press(page, "Open backup file")
+        opened.value.set_files({"name": "cognivia-progress.json", "mimeType": "application/json", "buffer": data})
+        merge = button(page, "Merge with local progress")
+        expect(merge).to_be_enabled(timeout=45000)
+        press(page, "Merge with local progress")
+        imported = "10,?000" if len(rows) > 1 else "1"
+        expect(page.get_by_text(re.compile(rf"^Imported {imported} · Updated 0$")).last).to_be_visible(timeout=45000)
+        expect(button(page, "Prepare backup file")).to_be_enabled()
+
+    press(page, "Back")
+    expect(page.get_by_role("heading", name="Progress backup", exact=True)).to_have_count(0)
+    reveal(page, button(page, "Session history"))
+    press(page, "Session history")
+    press(page, "Export history")
+    next_button = button(page, "Next part")
+    expect(next_button).to_be_visible(timeout=45000)
+    expect(next_button).to_be_disabled()
+    expect(page.get_by_text("10,000 completed sessions", exact=True)).to_be_visible()
+    snapshot(page, next_button, "web-history-part-1", evidence)
+    page.context.set_offline(True)
+
+    expected = [extra, *reversed(first)]
+    offset = 0
+    for number, count in enumerate((10000, 1), 1):
+        expect(page.get_by_role("heading", name=f"Part {number}", exact=True)).to_be_visible(timeout=45000)
+        files = {}
+        for extension in ("csv", "json"):
+            with page.expect_download(timeout=20000) as saved:
+                press(page, f"Save {extension.upper()}")
+            assert saved.value.suggested_filename == f"cognivia-history-part-{number}.{extension}"
+            files[extension] = saved.value.path().read_bytes()
+            assert len(files[extension]) <= 4 * 1024 * 1024
+        rows = verify_files(files["csv"], files["json"], None, multipart=True)
+        assert len(rows) == count
+        assert [(r["session_id"], r["score"], r["active_ms"]) for r in rows] == [
+            (r["id"], 500, r["activeMs"]) for r in expected[offset:offset + count]
+        ]
+        offset += count
+        if number == 1:
+            press(page, "Next part")
+    expect(next_button).to_have_count(0)
+    expect(page.get_by_text("This is the last part. Use the same format as your earlier files.", exact=True)).to_be_visible()
+    snapshot(page, button(page, "Save JSON"), "web-history-part-2", evidence)
+    print("Chrome imported 10,001 tied results and exported 10,000 + 1 unique sessions into numbered CSV and JSON files offline.")
 
 
 def check_trends(page, evidence):
@@ -84,7 +149,7 @@ def check_trends(page, evidence):
     print("Chrome: a single session showed insufficient data. Two real comparable Memory Grid sessions appeared offline in chronological order at 500/500 and 0/500.")
 
 
-def chrome(build, evidence, observe_trends=False):
+def chrome(build, evidence, observe_trends=False, partition_fixture=None):
     handler = functools.partial(QuietHandler, directory=str(build))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -95,6 +160,10 @@ def chrome(build, evidence, observe_trends=False):
                 page, external, errors = start_page(
                     browser, url, viewport={"width": 1080, "height": 880}, locale="en-US"
                 )
+                if partition_fixture is not None:
+                    partitioned_history(page, partition_fixture, evidence)
+                    assert not external and not errors, (external, errors)
+                    return
                 press(page, "Session history")
                 expect(page.get_by_text("Completed sessions will appear here.", exact=True)).to_be_visible()
                 press(page, "Export history")
@@ -284,6 +353,7 @@ def main():
     parser.add_argument("--emulator")
     parser.add_argument("--export", action="store_true", help="Verify actual Android files in Downloads.")
     parser.add_argument("--observe-trends", action="store_true")
+    parser.add_argument("--partition-fixture", type=Path, help="A real one-session v8 Memory Grid backup, for the isolated browser stress run.")
     parser.add_argument("--expected-active-ms", type=int, help="Check the Android totals against independently measured progress.")
     parser.add_argument("--evidence", default="build/audit-evidence")
     parser.add_argument("--require-games", nargs="+", choices=GAME_TITLES, default=["Memory Grid"])
@@ -295,7 +365,7 @@ def main():
             raise SystemExit("Use a dedicated Android emulator serial.")
         android(args.emulator, evidence, args.require_games, args.export, args.expected_active_ms, args.observe_trends)
     else:
-        chrome(Path(args.build).resolve(), evidence, args.observe_trends)
+        chrome(Path(args.build).resolve(), evidence, args.observe_trends, args.partition_fixture)
 
 
 if __name__ == "__main__":

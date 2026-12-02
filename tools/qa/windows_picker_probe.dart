@@ -27,12 +27,16 @@ Future<void> checkPicker() async {
     if (!await files.save(json, file: LocalExportFile.historyJson)) {
       throw StateError('JSON save canceled');
     }
+    if (!await files.save(csv, file: LocalExportFile.historyCsv, part: 1) ||
+        !await files.save(json, file: LocalExportFile.historyJson, part: 2)) {
+      throw StateError('Numbered history part canceled');
+    }
     if (!listEquals(await files.pick(), json)) {
       throw StateError('Open returned unequal bytes');
     }
     if (await files.pick() != null) throw StateError('Cancel returned data');
     await result.writeAsString(
-      'CSV and JSON saved, JSON read byte for byte, cancel returned null.',
+      'CSV and JSON saved, numbered parts saved, JSON read byte for byte, cancel returned null.',
       flush: true,
     );
   } on Object catch (error) {

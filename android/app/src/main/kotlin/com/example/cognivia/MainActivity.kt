@@ -121,7 +121,7 @@ class MainActivity : FlutterActivity() {
                     val filename = call.argument<String>("filename")
                     if (bytes == null || bytes.size > MAX_BYTES) {
                         result.error("too_large", null, null)
-                    } else if (filename == null || filename !in EXPORT_TYPES) {
+                    } else if (filename == null || exportType(filename) == null) {
                         result.error("file_unavailable", null, null)
                     } else {
                         openBackupPicker(BackupRequest(result, MAX_BYTES, bytes, filename))
@@ -184,7 +184,7 @@ class MainActivity : FlutterActivity() {
         val save = request.bytes != null
         val intent = Intent(if (save) Intent.ACTION_CREATE_DOCUMENT else Intent.ACTION_OPEN_DOCUMENT)
             .addCategory(Intent.CATEGORY_OPENABLE)
-            .setType(request.filename?.let(EXPORT_TYPES::getValue) ?: "*/*")
+            .setType(request.filename?.let(::exportType) ?: "*/*")
         if (save) intent.putExtra(Intent.EXTRA_TITLE, request.filename)
         try {
             backupRequest = request
@@ -256,5 +256,13 @@ class MainActivity : FlutterActivity() {
             "cognivia-history.json" to "application/json",
             "cognivia-history.csv" to "text/csv",
         )
+        private val HISTORY_PART = Regex("cognivia-history-part-[1-9][0-9]{0,8}\\.(csv|json)")
+
+        private fun exportType(name: String): String? = EXPORT_TYPES[name]
+            ?: when (HISTORY_PART.matchEntire(name)?.groupValues?.get(1)) {
+                "csv" -> "text/csv"
+                "json" -> "application/json"
+                else -> null
+            }
     }
 }

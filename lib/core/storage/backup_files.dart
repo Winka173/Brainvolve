@@ -11,6 +11,15 @@ enum LocalExportFile {
 
   final String filename;
   final String mimeType;
+
+  String filenameForPart(int? part) {
+    if (part == null) return filename;
+    if (this == backup || part < 1 || part > 999999999) {
+      throw ArgumentError.value(part, 'part');
+    }
+    final extension = this == historyCsv ? 'csv' : 'json';
+    return 'cognivia-history-part-$part.$extension';
+  }
 }
 
 abstract interface class BackupFiles {
@@ -18,5 +27,6 @@ abstract interface class BackupFiles {
   Future<bool> save(
     Uint8List bytes, {
     LocalExportFile file = LocalExportFile.backup,
+    int? part,
   });
 }

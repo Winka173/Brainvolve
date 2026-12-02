@@ -55,6 +55,7 @@ final class _BrowserBackupFiles implements BackupFiles {
   Future<bool> save(
     Uint8List bytes, {
     LocalExportFile file = LocalExportFile.backup,
+    int? part,
   }) async {
     final blob = web.Blob(
       <JSAny>[bytes.toJS].toJS,
@@ -63,7 +64,7 @@ final class _BrowserBackupFiles implements BackupFiles {
     final url = web.URL.createObjectURL(blob);
     final link = web.HTMLAnchorElement()
       ..href = url
-      ..download = file.filename
+      ..download = file.filenameForPart(part)
       ..style.display = 'none';
     web.document.body!.appendChild(link);
     try {

@@ -105,6 +105,7 @@ final class _MemoryFiles implements BackupFiles {
   Future<bool> save(
     Uint8List bytes, {
     LocalExportFile file = LocalExportFile.backup,
+    int? part,
   }) async {
     expect(file, LocalExportFile.backup);
     output = bytes;

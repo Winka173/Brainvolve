@@ -3,6 +3,7 @@
 #include <shobjidl.h>
 #include <wrl/client.h>
 
+#include <regex>
 #include <variant>
 
 #include <flutter/method_channel.h>
@@ -69,6 +70,7 @@ void RegisterBackupFileDialog(flutter::BinaryMessenger* messenger, HWND owner) {
     }
 
     const wchar_t* filename = nullptr;
+    std::wstring history_filename;
     bool csv = false;
     if (save) {
       const auto* name = call.arguments()
@@ -80,6 +82,11 @@ void RegisterBackupFileDialog(flutter::BinaryMessenger* messenger, HWND owner) {
       } else if (*name == "cognivia-history.csv") {
         filename = L"cognivia-history.csv";
         csv = true;
+      } else if (std::regex_match(*name, std::regex(
+                     R"(cognivia-history-part-[1-9][0-9]{0,8}\.(csv|json))"))) {
+        history_filename.assign(name->begin(), name->end());
+        filename = history_filename.c_str();
+        csv = name->compare(name->size() - 4, 4, ".csv") == 0;
       } else {
         result->Error("file_unavailable");
         return;

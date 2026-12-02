@@ -44,18 +44,17 @@ final class _NativeBackupFiles implements BackupFiles {
   Future<bool> save(
     Uint8List bytes, {
     LocalExportFile file = LocalExportFile.backup,
+    int? part,
   }) async {
+    final filename = file.filenameForPart(part);
     if (Platform.isWindows) {
-      final path = await _channel.invokeMethod<String>(
-        'savePath',
-        file.filename,
-      );
+      final path = await _channel.invokeMethod<String>('savePath', filename);
       if (path == null) return false;
       await File(path).writeAsBytes(bytes, flush: true);
       return true;
     }
     return await _channel.invokeMethod<bool>('save', {
-          'filename': file.filename,
+          'filename': filename,
           'bytes': bytes,
         }) ??
         false;

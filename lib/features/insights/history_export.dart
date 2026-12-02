@@ -7,13 +7,19 @@ import '../../core/storage/progress_backup.dart';
 import '../../games/framework/game_definition.dart';
 
 final class HistoryExport {
-  const HistoryExport({required this.records, required this.game});
+  const HistoryExport({
+    required this.records,
+    required this.game,
+    this.includeActiveTime = false,
+  });
 
   final List<HistoryEntry> records;
   final GameDefinition? game;
+  final bool includeActiveTime;
 
   Uint8List encode(LocalExportFile file) {
-    final hasActiveTime = records.any((entry) => entry.activeMs != null);
+    final hasActiveTime =
+        includeActiveTime || records.any((entry) => entry.activeMs != null);
     final rows = records.map((entry) => _row(entry, hasActiveTime));
     final body = switch (file) {
       LocalExportFile.historyJson => jsonEncode({

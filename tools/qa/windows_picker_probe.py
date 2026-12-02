@@ -181,6 +181,20 @@ def exercise(app, desktop, profile):
     wait_for(app, desktop, "JSON file", json_file.is_file)
     assert json_file.read_bytes() == b'{"fixture":"Windows picker","score":500}'
     print("Windows Save As wrote expected JSON bytes.")
+    previous = saved_json
+    for expected, original in (("cognivia-history-part-1.csv", csv),
+                               ("cognivia-history-part-2.json", json_file)):
+        numbered = dialog(app, desktop, "Save As", previous)
+        editor = wait_for(app, desktop, "numbered file name", lambda: controls(numbered).get("file name"))
+        proposed = ct.create_unicode_buffer(260)
+        send(editor, WM_GETTEXT, len(proposed), ct.addressof(proposed))
+        assert proposed.value == expected, (proposed.value, expected)
+        path = profile / expected
+        choose(app, desktop, numbered, path)
+        wait_for(app, desktop, "numbered history file", path.is_file)
+        assert path.read_bytes() == original.read_bytes()
+        previous = numbered
+    print("Windows Save As suggested numbered history names and wrote both files byte for byte.")
     opened = dialog(app, desktop, "Open")
     choose(app, desktop, opened, json_file)
     canceled = dialog(app, desktop, "Open", opened)

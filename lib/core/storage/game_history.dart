@@ -34,6 +34,16 @@ final class HistoryEntry {
 
 typedef HistoryPage = ({List<HistoryEntry> entries, HistoryCursor? next});
 
+typedef HistoryExportCursor = ({
+  HistoryCursor position,
+  int revision,
+  GameDefinition? game,
+});
+typedef HistoryExportPart = ({
+  List<HistoryEntry> entries,
+  HistoryExportCursor? next,
+});
+
 enum HistoryWindow {
   week(7),
   month(30),
@@ -54,6 +64,10 @@ final class HistoryExportTooLarge implements Exception {
   const HistoryExportTooLarge();
 }
 
+final class HistoryExportChanged implements Exception {
+  const HistoryExportChanged();
+}
+
 abstract interface class GameHistoryStore {
   Future<HistoryPage> completedHistory({
     GameDefinition? game,
@@ -62,6 +76,11 @@ abstract interface class GameHistoryStore {
   });
 
   Future<List<HistoryEntry>> historyForExport({GameDefinition? game});
+
+  Future<HistoryExportPart> historyExportPart({
+    GameDefinition? game,
+    HistoryExportCursor? after,
+  });
 
   /// Summarizes saved completions and measured play time by local completion date.
   Future<List<HistoryActivityDay>> historyActivity(

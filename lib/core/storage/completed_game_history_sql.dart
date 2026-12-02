@@ -85,21 +85,41 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
   }
 
   @override
-  Future<List<HistoryEntry>> historyForExport({GameDefinition? game}) =>
-      _transaction((db) async {
-        const maxRecords = 10000;
-        final entries = <HistoryEntry>[];
-        HistoryCursor? after;
-        do {
-          final page = await _completedHistory(db, game, after, 100);
-          entries.addAll(page.entries);
-          after = page.next;
-          if (entries.length == maxRecords && after != null) {
-            throw const HistoryExportTooLarge();
-          }
-        } while (after != null);
-        return List.unmodifiable(entries);
-      });
+  Future<List<HistoryEntry>> historyForExport({GameDefinition? game}) async {
+    final part = await historyExportPart(game: game);
+    if (part.next != null) throw const HistoryExportTooLarge();
+    return part.entries;
+  }
+
+  @override
+  Future<HistoryExportPart> historyExportPart({
+    GameDefinition? game,
+    HistoryExportCursor? after,
+  }) => _transaction((db) async {
+    final revision =
+        (await db
+                .customSelect(
+                  'SELECT revision FROM history_export_revision WHERE id = 1',
+                )
+                .getSingle())
+            .read<int>('revision');
+    if (after != null && (after.revision != revision || after.game != game)) {
+      throw const HistoryExportChanged();
+    }
+    final entries = <HistoryEntry>[];
+    var position = after?.position;
+    do {
+      final page = await _completedHistory(db, game, position, 100);
+      entries.addAll(page.entries);
+      position = page.next;
+    } while (position != null && entries.length < ProgressBackup.maxSessions);
+    return (
+      entries: List<HistoryEntry>.unmodifiable(entries),
+      next: position == null
+          ? null
+          : (position: position, revision: revision, game: game),
+    );
+  });
 
   Future<HistoryPage> _completedHistory(
     _SessionDatabase db,
