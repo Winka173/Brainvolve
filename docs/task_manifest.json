@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "auditDate": "2026-12-01",
+  "lastVerifiedDate": "2026-12-02",
   "authority": "COGNIVIA_MASTER_PROMPT.md",
   "expected": {
     "playableGames": 155,
@@ -181,7 +182,7 @@
       "android": "release_build_offline_play_checkpoint_recovery_and_document_backup",
       "ios": "runner_generated_build_unverified",
       "web": "release_build_chrome_backup_restore_stale_tab_protection_and_disconnected_relaunch",
-      "windows": "release_build_and_native_window_creation"
+      "windows": "release_build_native_window_creation_and_real_isolated_save_open_cancel_adapter_probe"
     },
     "renderedEvidence": "audit-evidence/",
     "generatedDualSchedulesChecked": 3000,
@@ -258,7 +259,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Android, Chrome, Edge and a Windows native release window were verified locally. Android store-bundle signing was exercised with a disposable certificate. Production identities, signing, iOS runtime and commercial release gates remain open.",
+      "evidence": "Android, Chrome, Edge and a Windows native release window were verified locally. A separate Windows release probe wrote exact CSV and JSON through native dialogs, reopened JSON and verified cancellation. Android store-bundle signing passed with a disposable certificate. Production identities, signing, desktop assistive technology, iOS runtime and commercial release gates remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-006"
     },
     {

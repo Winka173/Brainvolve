@@ -35,7 +35,7 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Feedback audio | Chrome reported actual decoded WAV playback in all ten references and a persisted mute control. Android AudioService reported native SoundPool start |
 | Localized practice assets | Chrome rendered Vietnamese Pattern Matrix practice with external requests blocked. Bundled Roboto covered every printable glyph in the two localization catalogs |
 | Asset verification | Eleven provenance entries and nine file hashes checked. The three iOS launch images passed dimensions and alpha checks from the source workspace |
-| Windows | The current release built and created a 1264 × 681 native Cognivia window. The hidden-window UI Automation probe exposed the Flutter host pane. Native picker interaction and desktop screen reader behavior remain pending |
+| Windows | The application release built and created a 1264 × 681 native Cognivia window. The companion release probe drove actual Save As and Open dialogs through the production adapter. Both files matched the independent expected bytes, JSON reopened byte for byte, and cancel returned null. Full desktop export navigation and screen-reader behavior remain open |
 | iOS | Runner exists. Build and physical validation are pending |
 
 The browser harnesses used local release artifacts and input events. Web release `251086247cba` occupied 36,739,954 bytes across 39 cached files. Android produced a 41.2 MB arm64 and x64 release APK using local QA signing. Physical p95 frames, peak memory, battery, installed size, and cold start remain release gates. [Handoff commands](NEXT_ACTIONS.md) · [Captured screens](audit-evidence/)

@@ -83,7 +83,15 @@ python tools/qa/web_performance.py
 flutter build windows --release --no-pub
 ```
 
-Chromium smoke needs Chrome and Python Playwright 1.64.0. Art regeneration needs Pillow. The Android gameplay harness toggles networking on the selected emulator and restores it afterward. Use an emulator profile with no unfinished Memory Grid session. For the backup harness, complete a session first and choose Downloads as the system picker location. Captures go to `build/audit-evidence/` by default. Windows built and opened its native window from an isolated source copy because an older executable was in use in the original build directory. Native file-picker runtime and iOS verification remain pending on their respective environments.
+Chromium smoke needs Chrome and Python Playwright 1.64.0. Art regeneration needs Pillow. The Android gameplay harness toggles networking on the selected emulator and restores it afterward. Use an emulator profile with no unfinished Memory Grid session. For the backup harness, complete a session first and choose Downloads as the system picker location. Captures go to `build/audit-evidence/` by default. Windows built and opened its native window from an isolated source copy. Full desktop export navigation and iOS verification remain open.
+
+Run the Windows adapter verification in a disposable checkout so the probe build uses its own executable. Use a Windows host with the English file-dialog titles. The automation creates a private desktop and a separate temporary data directory.
+
+```powershell
+flutter pub get --offline
+flutter build windows --release --no-pub --target tools/qa/windows_picker_probe.dart
+python tools/qa/windows_picker_probe.py --exe build/windows/x64/runner/Release/cognivia.exe
+```
 
 ## Release blockers still open
 
