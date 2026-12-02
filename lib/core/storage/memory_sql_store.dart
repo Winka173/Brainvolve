@@ -103,6 +103,8 @@ import '../../games/logic/detective_logic_rules.dart';
 import '../../games/logic/detective_logic_session.dart';
 import '../../games/attention/moving_target_rules.dart';
 import '../../games/attention/moving_target_session.dart';
+import '../../games/attention/difference_hunt_rules.dart';
+import '../../games/attention/difference_hunt_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -360,6 +362,7 @@ final class MemorySqlStore
       ruleDiscoverySessions: await _ruleDiscoverySessions.export(db),
       detectiveLogicSessions: await _detectiveLogicSessions.export(db),
       movingTargetSessions: await _movingTargetSessions.export(db),
+      differenceHuntSessions: await _differenceHuntSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -571,6 +574,12 @@ final class MemorySqlStore
       backup.movingTargetSessions,
       mode,
       _shouldAdvanceOrdered<MovingTargetSession>,
+    );
+    final differenceHunt = await _differenceHuntSessions.restore(
+      db,
+      backup.differenceHuntSessions,
+      mode,
+      _shouldAdvanceOrdered<DifferenceHuntSession>,
     );
     final symbolRecall = await _symbolRecalls.restore(
       db,
@@ -808,6 +817,7 @@ final class MemorySqlStore
       ruleDiscovery,
       detectiveLogic,
       movingTarget,
+      differenceHunt,
       dual,
       assessment,
     ];

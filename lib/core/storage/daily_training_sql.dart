@@ -288,6 +288,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.ruleDiscovery ||
       GameDefinition.detectiveLogic ||
       GameDefinition.movingTarget ||
+      GameDefinition.differenceHunt ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

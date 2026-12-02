@@ -440,6 +440,12 @@ final _movingTargetSessions = _ReferenceSessions(
   const MovingTargetConflict(),
 );
 
+final _differenceHuntSessions = _ReferenceSessions(
+  DifferenceHuntDeck.gameId,
+  DifferenceHuntSession.decode,
+  const DifferenceHuntConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

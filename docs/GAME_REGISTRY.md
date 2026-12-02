@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Thirty-four premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory and all 20 Logic mechanics are implemented. The remaining 96 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Thirty-five premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory and all 20 Logic mechanics are implemented. The remaining 95 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -16,6 +16,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LOG07 | Logic | Constraint Puzzle | Premium, locked | Arrange tiles in the unique order that satisfies precedence, adjacency and separation clues. |
 | LOG08 | Logic | Code Breaker | Premium, locked | Deduce a hidden code from exact and misplaced counts that respect repeated symbols. |
 | LOG09 | Logic | Balance Logic | Premium, locked | Solve one positive system of weight equations presented on balanced scales. |
+| ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
 | LOG20 | Logic | Detective Logic | Premium, locked | Resolve short fictional cases and cite the smallest proof that identifies the person. |
 | LOG19 | Logic | Rule Discovery | Premium, locked | Infer a hidden classification from labeled examples and apply it to unfamiliar cards. |
@@ -427,6 +428,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Track one to three marked identities across deterministic swaps on a field of six to twelve objects. Flattened arcs and separation bounds keep tokens distinct and inside the field. The stepped presentation gives each swap as text and is the default with reduced motion or accessible navigation. [Motion and scoring](../lib/games/attention/moving_target_rules.dart) · [Permutation and geometry checks](../test/moving_target_rules_test.dart)
 - Score v1 counts correctly identified destinations. The presentations use distinct history variants. v18 retains the step counter or selection. Resuming during continuous movement replays the deterministic motion with marks hidden. [Transfer and history tests](../test/moving_target_storage_test.dart)
 - Chrome tracked a real rendered practice token over 92 sampled frames and correctly identified its destination. The independent stepped oracle scored 20/21 at 95/100 and recovered swap three. Android verified the release lock. [Motion frame](audit-evidence/preview-moving-target-motion-en.png) · [Recovered swap](audit-evidence/preview-moving-target-recovered-en.png) · [Vietnamese review](audit-evidence/preview-moving-target-practice-vi-dark.png)
+
+## ATT05 Difference Hunt
+
+- Compare adjacent garden scenes on wide displays or switch between them on narrow displays. Original canvas artwork distinguishes object type, presence and details such as spots and slits. Every board has an independently checked change mask. [Generator](../lib/games/attention/difference_hunt_rules.dart) · [Original artwork](../lib/games/attention/difference_hunt_art.dart)
+- Score v1 counts marked locations that actually changed. Both scenes share one selection. v18 preserves both scene layouts and the draft selection. [Transfer proof](../test/difference_hunt_storage_test.dart)
+- Chrome pixel comparisons agreed with the change mask for seven actual rendered pairs and matched 27/28 at 96/100. Reload retained the shared mark. Android verified the release lock. [Paired scenes](audit-evidence/preview-difference-hunt-pair-en.png) · [Recovered marks](audit-evidence/preview-difference-hunt-recovered-en.png) · [Vietnamese review](audit-evidence/preview-difference-hunt-practice-vi-dark.png)
 
 ## MUL01 Dual Task
 

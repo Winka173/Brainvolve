@@ -45,6 +45,7 @@ import '../logic/domino_logic_rules.dart';
 import '../logic/rule_discovery_rules.dart';
 import '../logic/detective_logic_rules.dart';
 import '../attention/moving_target_rules.dart';
+import '../attention/difference_hunt_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -663,6 +664,16 @@ enum GameDefinition {
     generatorVersion: MovingTargetDeck.generatorVersion,
     scoreVersion: MovingTargetRun.scoreVersion,
     cues: {GameCue.position, GameCue.icon},
+    dailyTraining: false,
+  ),
+  differenceHunt(
+    DifferenceHuntDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.attention,
+    secondary: {SkillAxis.spatial, SkillAxis.patterns},
+    generatorVersion: DifferenceHuntDeck.generatorVersion,
+    scoreVersion: DifferenceHuntRun.scoreVersion,
+    cues: {GameCue.position, GameCue.shape},
     dailyTraining: false,
   );
 

@@ -82,6 +82,18 @@
       ]
     },
     {
+      "id": "art.difference-hunt.garden",
+      "path": "lib/games/attention/difference_hunt_art.dart",
+      "author": "Cognivia project",
+      "source": "_GardenScenePainter.paint",
+      "license": "Project-owned source",
+      "provenance": "Original procedural Flutter canvas garden illustrations",
+      "review": "Chrome verified localized visual changes by comparing paired cell pixels.",
+      "usedBy": [
+        "ATT05"
+      ]
+    },
+    {
       "id": "art.cognivia.launcher",
       "path": "tools/asset_pipeline/render_app_icons.py",
       "author": "Cognivia project",

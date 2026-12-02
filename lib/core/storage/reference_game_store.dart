@@ -2379,6 +2379,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _movingTargetSessions.discard(db, session));
 
   @override
+  Future<DifferenceHuntSession?> activeDifferenceHunt() async =>
+      _differenceHuntSessions.active(await _connect());
+
+  @override
+  Future<DifferenceHuntSession?> latestDifferenceHunt() async =>
+      _differenceHuntSessions.latest(await _connect());
+
+  @override
+  Future<DifferenceHuntSession> startDifferenceHunt({
+    required int seed,
+    required DifferenceHuntTier tier,
+  }) => _transaction(
+    (db) => _differenceHuntSessions.begin(
+      db,
+      (id) => DifferenceHuntSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<DifferenceHuntSession> saveDifferenceHunt(
+    DifferenceHuntSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _differenceHuntSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<DifferenceHuntSession> saveDifferenceHuntTime(
+    DifferenceHuntSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _differenceHuntSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardDifferenceHunt(DifferenceHuntSession session) =>
+      _transaction((db) => _differenceHuntSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 
