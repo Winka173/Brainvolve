@@ -9,6 +9,7 @@ import '../math/quick_subtraction_session.dart';
 import '../memory/card_match_session.dart';
 import '../memory/color_recall_session.dart';
 import '../memory/face_name_session.dart';
+import '../memory/memory_path_session.dart';
 import '../memory/number_recall_session.dart';
 import '../memory/object_recall_session.dart';
 import '../memory/sequence_recall_session.dart';
@@ -40,4 +41,5 @@ abstract interface class ExpansionGameStore
         NumberRecallStore,
         ColorRecallStore,
         FaceNameStore,
-        SoundMemoryStore {}
+        SoundMemoryStore,
+        MemoryPathStore {}

@@ -34,6 +34,8 @@ import '../../games/memory/color_recall_rules.dart';
 import '../../games/memory/color_recall_session.dart';
 import '../../games/memory/face_name_rules.dart';
 import '../../games/memory/face_name_session.dart';
+import '../../games/memory/memory_path_rules.dart';
+import '../../games/memory/memory_path_session.dart';
 import '../../games/memory/number_recall_rules.dart';
 import '../../games/memory/number_recall_session.dart';
 import '../../games/memory/object_recall_rules.dart';
@@ -122,6 +124,7 @@ final class ProgressBackup {
     Iterable<ColorRecallSession>? colorRecallSessions,
     Iterable<FaceNameSession>? faceNameSessions,
     Iterable<SoundMemorySession>? soundMemorySessions,
+    Iterable<MemoryPathSession>? memoryPathSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -156,6 +159,7 @@ final class ProgressBackup {
          colorRecallSessions,
          faceNameSessions,
          soundMemorySessions,
+         memoryPathSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -187,6 +191,7 @@ final class ProgressBackup {
              colorRecallSessions != null ||
              faceNameSessions != null ||
              soundMemorySessions != null ||
+             memoryPathSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -222,7 +227,8 @@ final class ProgressBackup {
     Iterable<NumberRecallSession>? numberRecallSessions,
     Iterable<ColorRecallSession>? colorRecallSessions,
     Iterable<FaceNameSession>? faceNameSessions,
-    Iterable<SoundMemorySession>? soundMemorySessions, {
+    Iterable<SoundMemorySession>? soundMemorySessions,
+    Iterable<MemoryPathSession>? memoryPathSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -232,6 +238,9 @@ final class ProgressBackup {
            ? null
            : List.unmodifiable(additionAssessments),
        _scoped = scoped,
+       memoryPathSessions = memoryPathSessions == null
+           ? null
+           : List.unmodifiable(memoryPathSessions),
        soundMemorySessions = soundMemorySessions == null
            ? null
            : List.unmodifiable(soundMemorySessions),
@@ -410,6 +419,7 @@ final class ProgressBackup {
     ColorRecallDeck.gameId,
     FaceNameDeck.gameId,
     SoundMemoryDeck.gameId,
+    MemoryPathDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -455,6 +465,7 @@ final class ProgressBackup {
   final List<ColorRecallSession>? colorRecallSessions;
   final List<FaceNameSession>? faceNameSessions;
   final List<SoundMemorySession>? soundMemorySessions;
+  final List<MemoryPathSession>? memoryPathSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -510,6 +521,7 @@ final class ProgressBackup {
     ColorRecallDeck.gameId: ?colorRecallSessions,
     FaceNameDeck.gameId: ?faceNameSessions,
     SoundMemoryDeck.gameId: ?soundMemorySessions,
+    MemoryPathDeck.gameId: ?memoryPathSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -740,6 +752,7 @@ final class ProgressBackup {
     final recalledColors = <ColorRecallSession>[];
     final faceNames = <FaceNameSession>[];
     final soundMemories = <SoundMemorySession>[];
+    final memoryPaths = <MemoryPathSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -891,6 +904,10 @@ final class ProgressBackup {
         soundMemories.add(SoundMemorySession.decode(value));
         continue;
       }
+      if (value['game'] == MemoryPathDeck.gameId) {
+        memoryPaths.add(MemoryPathSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -1001,6 +1018,7 @@ final class ProgressBackup {
       games.contains(ColorRecallDeck.gameId) ? recalledColors : null,
       games.contains(FaceNameDeck.gameId) ? faceNames : null,
       games.contains(SoundMemoryDeck.gameId) ? soundMemories : null,
+      games.contains(MemoryPathDeck.gameId) ? memoryPaths : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

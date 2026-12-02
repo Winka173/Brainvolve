@@ -1,10 +1,9 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/timed_exposure.dart';
 import 'number_recall_rules.dart';
 import 'number_recall_session.dart';
 
@@ -114,7 +113,7 @@ class _NumberRecallScreenState extends State<NumberRecallScreen> {
 
 String _grouped(String value) => NumberRecallDeck.groups(value).join(' · ');
 
-class _NumberExposure extends StatefulWidget {
+class _NumberExposure extends StatelessWidget {
   const _NumberExposure({
     super.key,
     required this.digits,
@@ -127,45 +126,19 @@ class _NumberExposure extends StatefulWidget {
   final VoidCallback? hide;
 
   @override
-  State<_NumberExposure> createState() => _NumberExposureState();
-}
-
-class _NumberExposureState extends State<_NumberExposure> {
-  Timer? _timer;
-  bool _exposed = true;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      _timer = Timer(widget.duration, () {
-        setState(() => _exposed = false);
-        widget.hide?.call();
-      });
-    });
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final groups = NumberRecallDeck.groups(widget.digits);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(
-          _exposed ? copy.numberRecallStudy : copy.numberRecallHidden,
-        ),
-        const SizedBox(height: 8),
-        if (_exposed) ...[
+    final groups = NumberRecallDeck.groups(digits);
+    return TimedExposure(
+      duration: duration,
+      hide: hide,
+      visible: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ChoiceHeading(copy.numberRecallStudy),
+          const SizedBox(height: 8),
           Text(copy.numberRecallExposure),
           const SizedBox(height: 18),
           Semantics(
@@ -202,12 +175,16 @@ class _NumberExposureState extends State<_NumberExposure> {
               ],
             ),
           ),
-        ] else
-          FilledButton(
-            onPressed: widget.hide,
-            child: Text(copy.numberRecallContinue),
-          ),
-      ],
+        ],
+      ),
+      concealed: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ChoiceHeading(copy.numberRecallHidden),
+          const SizedBox(height: 8),
+          FilledButton(onPressed: hide, child: Text(copy.numberRecallContinue)),
+        ],
+      ),
     );
   }
 }

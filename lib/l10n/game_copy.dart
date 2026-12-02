@@ -33,6 +33,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.colorRecall => copy.colorRecallTitle,
     GameDefinition.faceName => copy.faceNameTitle,
     GameDefinition.soundMemory => copy.soundMemoryTitle,
+    GameDefinition.memoryPath => copy.memoryPathTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -66,6 +67,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.colorRecall => copy.colorRecallPlay,
     GameDefinition.faceName => copy.faceNamePlay,
     GameDefinition.soundMemory => copy.soundMemoryPlay,
+    GameDefinition.memoryPath => copy.memoryPathPlay,
   };
 }
 

@@ -520,6 +520,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _objectRecall.discard(db, session));
 
   @override
+  Future<MemoryPathSession?> activeMemoryPath() async =>
+      _memoryPaths.active(await _connect());
+
+  @override
+  Future<MemoryPathSession?> latestMemoryPath() async =>
+      _memoryPaths.latest(await _connect());
+
+  @override
+  Future<MemoryPathSession> startMemoryPath({
+    required int seed,
+    required MemoryPathTier tier,
+  }) => _transaction(
+    (db) => _memoryPaths.begin(
+      db,
+      (id) => MemoryPathSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<MemoryPathSession> saveMemoryPath(
+    MemoryPathSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _memoryPaths.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<MemoryPathSession> saveMemoryPathTime(
+    MemoryPathSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _memoryPaths.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardMemoryPath(MemoryPathSession session) =>
+      _transaction((db) => _memoryPaths.discard(db, session));
+
+  @override
   Future<ColorRecallSession?> activeColorRecall() async =>
       _colorRecall.active(await _connect());
 

@@ -5,7 +5,7 @@
 - **Release decision** No-go
 - **Audit target** `C:/Users/Winka/Projects/Brainvolve` as supplied at session start
 
-The public executable catalog has **25 of 155 required games**, including all 25 required free titles, and **0 production-accepted games**. Five premium memory games are implemented and exercised in a debug preview. Their mobile release entries are locked. The remaining 125 premium games need gameplay implementation. The present no-go rests on incomplete reference acceptance and modes, verified data coverage across the production scope, production purchase and entitlement handling, and signed and physically tested distributions. [Current release gates](RELEASE_CHECKLIST.md) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Task manifest](task_manifest.json)
+The public executable catalog has **25 of 155 required games**, including all 25 required free titles, and **0 production-accepted games**. Six premium memory games are implemented and exercised in a debug preview. Their mobile release entries are locked. The remaining 124 premium games need gameplay implementation. The present no-go rests on incomplete reference acceptance and modes, verified data coverage across the production scope, production purchase and entitlement handling, and signed and physically tested distributions. [Current release gates](RELEASE_CHECKLIST.md) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Task manifest](task_manifest.json)
 
 ## Scope and evidence
 
@@ -39,7 +39,7 @@ P0 blocks release. P1 denotes a critical quality gap. P2 denotes a significant i
 | Area | Verified on the implemented reference build | Open production evidence |
 | --- | --- | --- |
 | Architecture and maintainability, §07–08 | Pure Dart rules, typed catalog and expansion stores, shared write recovery, and common setup, pause, review and results for Number Sequence, Odd One Out and Focus Target | Shared orchestration across the rest of the game types and production-scale profiling. [AUD-037](#aud-037) |
-| Playable count, uniqueness and depth, §09–10 | All 25 free games exercised from rendered controls. Five premium memory games have playable debug previews and locked mobile release entries | Gameplay for 125 more premium games, premium access, most modes, human replay and depth review, and the ten-reference acceptance gate. [Reference acceptance](REFERENCE_ACCEPTANCE.md) |
+| Playable count, uniqueness and depth, §09–10 | All 25 free games exercised from rendered controls. Six premium memory games have playable debug previews and locked mobile release entries | Gameplay for 124 more premium games, premium access, most modes, human replay and depth review, and the ten-reference acceptance gate. [Reference acceptance](REFERENCE_ACCEPTANCE.md) |
 | Procedural correctness and solvability, §11 | Versioned rules and seed replay, independent brute-force or constructive checks for the implemented types, and rendered puzzles solved from visible information | Full catalog, documented curated fallbacks, batch tooling and generation timing budgets. [Game registry](GAME_REGISTRY.md) |
 | Adaptation and scoring, §12–13 | Opt-in tier suggestions for Memory Grid and Quick Addition, a separate arithmetic assessment, all-game score replay, original scales in history, comparable personal bests and recent trends, and measured time in all ten references | Adaptive engine across the remaining families, multiskill assessment and calibration, per-round export, skill balance and advanced trends. [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md) · [Scoring](SCORING_MODEL.md) |
 | UI, interaction, consistency and animation, §05–06 and §15 | EN/VI primary navigation, skippable setup, optional arithmetic assessment and opt-in Android reminders, narrow and desktop renders, actual keyboard and touch input, reduced-motion hooks, staged tutorials, and timed cue state tests | iOS reminder validation, comparative playtesting, approved visual baselines, consistent interaction motion tokens and measured hardware input-to-display latency. [AUD-041](#aud-041) · [Accessibility matrix](ACCESSIBILITY_MATRIX.md) · [QA report](QA_REPORT.md) |
@@ -850,6 +850,23 @@ The Chrome release rendered the unavailable state from both entry points and lef
 - **Expected** Audible cues play from local assets and use distinct pitch ranks across timbres. A failed playback leaves the cue available to retry. The visual mode conveys the exact order without sound. Interruption preserves the cue and mode. History keeps audible and visual scores comparable within their own conditions.
 - **Actual and retest** Independent sample analysis verified fifteen PCM assets, five fundamentals and 240 ms durations. Chrome debug preview completed 13 decoded study tones, repeated the same interrupted tone and verified 92/100. The narrow Vietnamese visual preset verified 3/3 and zero audio requests. SQLite and Insights separated the mode records after backup transfer. Android debug preview captured a SoundPool start and completed the audible practice at 3/3. Android release verified the lock. Windows release compiled the native bridge. [Recorded playback](audit-evidence/sound-memory-decoded-tones.json) · [Visual mode](audit-evidence/preview-sound-memory-visual-vi-dark.png) · [Mobile audio](audit-evidence/android-sound-memory-audio-preview.png) · [Mobile lock](audit-evidence/android-sound-memory-locked.png)
 - **Remaining remediation** Calibrate perceived pitch separation, loudness and latency on physical devices. Verify the iOS runner, playback under audio interruptions and an entitled signed build. AUD-002 and AUD-005 remain P0.
+
+<a id="memory-path-verification"></a>
+## AUD-002 and AUD-005 follow-up · MEM09 Memory Path
+
+- **Evidence and reproduction** Open the debug preview with `?game=MEM09`. Read the numbered route and wait for concealment. Check that a nonadjacent cell is disabled, then make a legal step. Reload, undo and redo that exact step, then finish with one legal deviation. In Android release Games, open MEM09 and verify the locked state. [Runtime harness](../tools/qa/memory_path_smoke.py)
+- **Affected files** [Route generation and grading](../lib/games/memory/memory_path_rules.dart), [numbered grid](../lib/games/memory/memory_path_board.dart), [exposure and review](../lib/games/memory/memory_path_screen.dart), and [ordered checkpoint](../lib/games/memory/memory_path_session.dart).
+- **Expected** Every route stays in-bounds, visits no cell twice and has branches through legal adjacent cells. The known start earns no points. Concealment removes the original route until review. Reload and backup retain chosen cells and order.
+- **Actual and retest** The oracle checked 3,000 decks, minimum turns and alternate legal branches after obstacles. Chrome debug preview verified 15/16 at 94/100 after one legal deviation, exact interruption recovery and undo. The 320 px Vietnamese text test completed independently. SQLite v18 preserved the scored route. Android release verified its lock. [Rendered study](audit-evidence/preview-memory-path-study-en.png) · [Recovered route](audit-evidence/preview-memory-path-recovered-en.png) · [Mobile lock](audit-evidence/android-memory-path-locked.png)
+- **Remaining remediation** Calibrate exposure and branch difficulty in human play. Verify navigation and assistive technology on physical devices, and verify an entitled signed build. AUD-002 and AUD-005 remain P0.
+
+<a id="memory-path-font-retest"></a>
+### AUD-012 follow-up · P1 · Memory Path review requested a fallback font
+
+- **Evidence and reproduction** Run the Memory Path debug preview with external requests blocked and reach a graded route. The first implementation repeatedly requested a Noto Sans Symbols stylesheet asset from the external font host. [Browser instrumentation](../tools/qa/memory_path_smoke.py)
+- **Affected file** The review coordinate separator in [Memory Path screen](../lib/games/memory/memory_path_screen.dart).
+- **Expected** The review uses local resources in both locales and remains readable offline.
+- **Actual and remediation** The original arrow glyph triggered an external font lookup. The coordinate list now uses a slash. The corrected Chrome debug build completed the English and Vietnamese runs with zero external requests.
 
 <a id="windows-file-dialogs"></a>
 ## AUD-006 follow-up · Windows file dialogs

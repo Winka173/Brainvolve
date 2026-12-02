@@ -13,6 +13,7 @@ import '../math/quick_subtraction_rules.dart';
 import '../memory/card_match_rules.dart';
 import '../memory/color_recall_rules.dart';
 import '../memory/face_name_rules.dart';
+import '../memory/memory_path_rules.dart';
 import '../memory/number_recall_rules.dart';
 import '../memory/memory_grid_rules.dart';
 import '../memory/memory_session_store.dart';
@@ -344,6 +345,16 @@ enum GameDefinition {
     generatorVersion: SoundMemoryDeck.generatorVersion,
     scoreVersion: SoundMemoryRun.scoreVersion,
     cues: {GameCue.audio, GameCue.number, GameCue.shape},
+    dailyTraining: false,
+  ),
+  memoryPath(
+    MemoryPathDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.memory,
+    secondary: {SkillAxis.spatial, SkillAxis.attention},
+    generatorVersion: MemoryPathDeck.generatorVersion,
+    scoreVersion: MemoryPathRun.scoreVersion,
+    cues: {GameCue.position, GameCue.number, GameCue.icon},
     dailyTraining: false,
   );
 
