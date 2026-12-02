@@ -950,5 +950,51 @@
         "type": "int"
       }
     }
+  },
+  "journeyTitle": "Journey",
+  "journeyLevel": "Level {level}",
+  "journeyExperience": "{points} XP earned",
+  "journeyProgress": "{current} of {total} XP toward the next level",
+  "journeyFirstSession": "First completed session",
+  "journeyThreeSkills": "Three skill families",
+  "journeyMilestones": "Milestones",
+  "journeyEarned": "Earned",
+  "journeyKeepPlaying": "In progress",
+  "journeyToday": "{points} of {limit} XP earned today",
+  "journeyDayHelp": "Earn 10 XP per completed session, up to 50 XP per UTC day.",
+  "journeyEmpty": "Finish a scored session to earn experience.",
+  "@journeyLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "@journeyExperience": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "@journeyProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@journeyToday": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
   }
 }

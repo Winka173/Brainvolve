@@ -28,6 +28,7 @@ import '../../games/speed/reaction_tap_session.dart';
 import '../../features/garden/garden_backup.dart';
 import '../../features/garden/garden_layout.dart';
 import '../../features/garden/garden_store.dart';
+import '../../features/journey/training_progress.dart';
 import 'app_settings.dart';
 import 'game_history.dart';
 import 'progress_backup.dart';
@@ -36,9 +37,14 @@ part 'completed_game_history_sql.dart';
 part 'garden_sql.dart';
 part 'reference_game_store.dart';
 part 'reference_progress_sql.dart';
+part 'training_progress_sql.dart';
 
 final class MemorySqlStore
-    with _ReferenceGameStore, _CompletedGameHistoryStore, _GardenSqlStore
+    with
+        _ReferenceGameStore,
+        _CompletedGameHistoryStore,
+        _GardenSqlStore,
+        _TrainingProgressSqlStore
     implements MemorySessionStore, ProgressBackupStore, AppSettingsStore {
   MemorySqlStore(QueryExecutor executor) : this.open(() => executor);
 
@@ -238,6 +244,7 @@ final class MemorySqlStore
     if (backup.garden case final garden?) {
       await _restoreGarden(db, garden, mode);
     }
+    await _creditOlderCompletions(db);
     final reports = [
       memory,
       logic,
@@ -404,6 +411,9 @@ final class MemorySqlStore
     final nextRounds = _encodeRounds(next.rounds);
 
     return _transaction((db) async {
+      final completedMs = next.isComplete
+          ? DateTime.now().millisecondsSinceEpoch
+          : null;
       final updated = await db.customUpdate(
         '''
         UPDATE memory_sessions
@@ -415,9 +425,7 @@ final class MemorySqlStore
         variables: [
           Variable<String>(nextRounds),
           Variable<int>(next.completedRounds),
-          Variable<int>(
-            next.isComplete ? DateTime.now().millisecondsSinceEpoch : null,
-          ),
+          Variable<int>(completedMs),
           Variable<String>(session.id),
           Variable<int>(session.completedRounds),
           Variable<String>(previousRounds),
@@ -428,7 +436,17 @@ final class MemorySqlStore
           const Variable<int>(MemoryRoundResult.scoreVersion),
         ],
       );
-      if (updated == 1) return next;
+      if (updated == 1) {
+        if (completedMs != null) {
+          await _creditCompletion(
+            db,
+            MemorySession.gameId,
+            next.id,
+            completedMs,
+          );
+        }
+        return next;
+      }
 
       final saved = await _byId(session.id);
       // A lost acknowledgement can cause the exact same answer to be retried.
@@ -508,7 +526,7 @@ final class _SessionDatabase extends GeneratedDatabase {
   _SessionDatabase(super.executor);
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   static const _createCompletionIndex = '''
     CREATE INDEX memory_completed_by_time ON memory_sessions (completed_ms DESC, sequence DESC)
@@ -545,9 +563,10 @@ final class _SessionDatabase extends GeneratedDatabase {
       await _createGlobalHistoryIndex();
       await _createSettings();
       await _createGarden();
+      await _createTrainingRewards();
     }),
     onUpgrade: (_, from, to) => transaction(() async {
-      if (from < 1 || from >= 7 || to != 7) {
+      if (from < 1 || from >= 8 || to != 8) {
         throw StateError('Unsupported progress database schema.');
       }
       if (from == 1) {
@@ -564,9 +583,27 @@ final class _SessionDatabase extends GeneratedDatabase {
           'DEFAULT 0 CHECK (sound_effects IN (0, 1))',
         );
       }
-      await _createGarden();
+      if (from < 7) await _createGarden();
+      await _createTrainingRewards();
+      await _creditOlderCompletions(this);
     }),
   );
+
+  Future<void> _createTrainingRewards() async {
+    await customStatement('''
+      CREATE TABLE training_rewards (
+        game TEXT NOT NULL,
+        session_id TEXT NOT NULL,
+        completed_ms INTEGER NOT NULL CHECK (completed_ms BETWEEN 0 AND 253402300799999),
+        day INTEGER NOT NULL CHECK (day = completed_ms / $_millisecondsPerDay),
+        points INTEGER NOT NULL CHECK (points IN (0, $_rewardPerSession)),
+        PRIMARY KEY (game, session_id)
+      ) STRICT
+    ''');
+    await customStatement(
+      'CREATE INDEX training_rewards_by_day ON training_rewards (day)',
+    );
+  }
 
   Future<void> _createGarden() => customStatement('''
     CREATE TABLE garden_state (

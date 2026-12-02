@@ -74,6 +74,7 @@ void main() {
             legacy.execute('DROP TABLE app_settings');
             legacy.execute('DROP INDEX reference_history_by_time');
             legacy.execute('DROP TABLE garden_state');
+            legacy.execute('DROP TABLE training_rewards');
             legacy.execute('PRAGMA user_version = 3');
           },
         ),
@@ -109,6 +110,7 @@ void main() {
           legacy.execute('ALTER TABLE app_settings DROP COLUMN sound_effects');
           legacy.execute('DROP INDEX reference_history_by_time');
           legacy.execute('DROP TABLE garden_state');
+          legacy.execute('DROP TABLE training_rewards');
           legacy.execute('PRAGMA user_version = 4');
         },
       ),

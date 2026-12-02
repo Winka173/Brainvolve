@@ -55,6 +55,7 @@ void main() {
           settingsStore: store,
           historyStore: store,
           gardenStore: store,
+          trainingProgressStore: store,
           backupStore: store,
           backupFiles: files,
         ),

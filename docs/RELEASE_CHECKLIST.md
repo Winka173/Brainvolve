@@ -1,0 +1,32 @@
+﻿# Release checklist
+
+**Decision: no-go.** The audit measured 10 playable, permanently free reference implementations out of 155 required games. The release requires 25 free games and reviewed reference acceptance. The project currently has zero production-accepted games. [Production audit](PRODUCTION_AUDIT.md) · [Executable inventory](task_manifest.json)
+
+## Blockers
+
+| Gate | Current evidence | Remaining work |
+| --- | --- | --- |
+| P0 catalog, modes and reference acceptance | Ten distinct free mechanics, replay tools, original or procedural visuals, and independently exercised results | Complete the reference criteria before adding the other 145 mechanics and 15 required free titles. Implement and verify the required mode matrix. [Reference gates](REFERENCE_ACCEPTANCE.md) |
+| P0 procedure and scoring | Independent generator and score validation for the implemented games | Prove correctness and solvability for every required game and tier. Review human difficulty and outcome quality. [Registry](GAME_REGISTRY.md) |
+| P0 offline and durable data | Ten scoped game checkpoint formats and a restorable Garden. Chrome relaunched with its origin down. Android performed system-picker backup. | Verify all release modes, user-initiated reset, remaining portable domains, corruption handling, device storage pressure and the full platform matrix. [Storage](STORAGE_AND_MIGRATIONS.md) |
+| P0 native subscriptions | Google Play Billing connectivity in an isolated Android probe. StoreKit capabilities reviewed. | Configure production identifiers, priced products, offers, verifier and signed sandbox builds. Exercise pending, success, reconciliation, restore, refund, grace and expiry. [Subscription policy](SUBSCRIPTION_POLICY.md) |
+| P0 signed distribution | Local Android release-mode APK, Chrome release bundle and Windows executable | Obtain owner-approved signing, appropriate host and Xcode, tested installer, supported minimum versions, privacy and legal materials, accessibility and store evidence. [Audit findings](PRODUCTION_AUDIT.md#aud-006) |
+
+## Platform evidence
+
+| Platform | Available evidence | Acceptance still requires |
+| --- | --- | --- |
+| Android | API 35 emulator, arm64/x64 release APK, process death, offline gameplay, native backup and SoundPool output | Physical low- and mid-range devices, TalkBack, audio and input timing, signing and verified billing |
+| iOS | Source runner, native file and audio bridges | Compile and sign on macOS, simulator and physical tests, VoiceOver, interruptions and StoreKit sandbox |
+| Windows | Release executable created a native Cognivia window in the isolated build | Installer, scaling, accessible input, sustained play and desktop audio-output tests |
+| Web | Chrome release play, reload, stale-tab handling, persisted settings, invalid-backup rejection, offline re-entry and local performance sample | Edge and other browser compatibility, physical touch/input, profiling on target devices, eviction and private-storage handling |
+
+## Quality gates
+
+- Independent locale review and larger content sets remain open alongside the typed English and Vietnamese UI. [Language and localization findings](PRODUCTION_AUDIT.md#aud-009)
+- Original starter sounds and visuals have provenance. Physical listening, readable device audio, the remaining feedback palette and garden ambience remain open. [Audio guide](AUDIO_GUIDE.md) · [Assets](../assets/manifest.json)
+- Current accessibility evidence includes semantics, keyboard activation, alternate cues, 200% text tests and persisted motion preferences. Physical assistive-technology sessions remain due. [Accessibility matrix](ACCESSIBILITY_MATRIX.md)
+- Browser loopback timing and package sizes have a reproducible baseline. App-profile frame duration, native peak memory, battery and thermal behavior remain due on representative hardware. [QA report](QA_REPORT.md)
+- Training plans, broad per-game adaptation, campaign and mastery content, insights and all production Garden biomes remain due. Current Journey and Garden evidence only qualifies the implemented starter behavior. [Garden economy](GARDEN_ECONOMY.md) · [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md)
+
+Use the verified commands in the handoff and attach actual results against the corresponding manifest entry before changing acceptance. [Run commands](NEXT_ACTIONS.md)

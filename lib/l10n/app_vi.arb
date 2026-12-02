@@ -415,5 +415,17 @@
   "gardenEditPlot": "Chỉnh sửa {plot}",
   "backupGardenItems": "Có Vườn trí tuệ · {count, plural, =0{vườn trống} =1{một vật phẩm đã đặt} other{{count} vật phẩm đã đặt}}",
   "backupGardenReplace": "Bố cục và thao tác hoàn tác trong tệp sẽ thay cho bố cục trên thiết bị. Vật phẩm đã mở khóa được giữ lại.",
-  "backupGardenMerge": "Khi gộp, bố cục hiện có được giữ và vật phẩm đã mở khóa được kết hợp."
+  "backupGardenMerge": "Khi gộp, bố cục hiện có được giữ và vật phẩm đã mở khóa được kết hợp.",
+  "journeyTitle": "Hành trình",
+  "journeyLevel": "Cấp {level}",
+  "journeyExperience": "Đã nhận {points} XP",
+  "journeyProgress": "{current}/{total} XP để lên cấp tiếp theo",
+  "journeyFirstSession": "Lượt chơi hoàn thành đầu tiên",
+  "journeyThreeSkills": "Ba nhóm kỹ năng",
+  "journeyMilestones": "Cột mốc",
+  "journeyEarned": "Đã đạt",
+  "journeyKeepPlaying": "Đang thực hiện",
+  "journeyToday": "Hôm nay đã nhận {points}/{limit} XP",
+  "journeyDayHelp": "Mỗi lượt hoàn thành nhận 10 XP, tối đa 50 XP mỗi ngày theo giờ UTC.",
+  "journeyEmpty": "Hoàn thành một lượt tính điểm để nhận kinh nghiệm."
 }

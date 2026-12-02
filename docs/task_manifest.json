@@ -134,7 +134,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 125,
+    "automatedTestsPassed": 128,
     "generatedBoardsChecked": 15000,
     "generatedDecksChecked": 6000,
     "generatedReactionPlansChecked": 3000,
@@ -180,7 +180,8 @@
     "completedHistory": "real_chrome_and_android_completed_memory_scores_and_automated_cross_schema_paging",
     "localWebPerformance": "audit-evidence/web-local-performance.json",
     "mindGarden": "verified_live_chrome_earned_inventory_collision_restart_and_android_placement_force_stop_undo",
-    "gardenBackup": "real_chrome_fresh_profile_and_android_document_picker_v5"
+    "gardenBackup": "real_chrome_fresh_profile_and_android_document_picker_v5",
+    "journey": "real_chrome_earned_xp_and_android_v7_migration_plus_duplicate_and_cap_tests"
   },
   "findings": [
     {
@@ -244,7 +245,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Memory Grid suggests adjacent tiers, offline history is visible, and a durable Mind Garden starter uses validated training records for free inventory. Full progression and training modes remain.",
+      "evidence": "Memory Grid suggests adjacent tiers, completed history is visible, Journey grants idempotent capped XP, and the Garden uses verified completions. Mastery, plans, challenges, and full progression remain.",
       "report": "PRODUCTION_AUDIT.md#aud-008"
     },
     {
@@ -268,7 +269,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "125 tests passed. A measured Chrome baseline and Android document and game checks exist. Full catalog and physical-device profiling remain open.",
+      "evidence": "128 tests passed. Desktop Chrome baseline and native backup and migration evidence are available. Full catalog and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -418,8 +419,8 @@
   ],
   "nextTask": {
     "id": "AUD-002",
-    "title": "Finish local Journey progression",
-    "details": "Award experience atomically from actual completed sessions with a stable daily limit. Verify idempotence, migration and the rendered Journey summary.",
+    "title": "Verify interactive Logic Grid practice and extend records",
+    "details": "Add a separately playable and unscored Logic Grid lesson. Then implement mode-aware personal bests and continue the ten-game acceptance gates before catalog expansion.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

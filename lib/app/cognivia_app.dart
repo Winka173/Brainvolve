@@ -13,6 +13,8 @@ import '../core/storage/progress_backup.dart';
 import '../features/backup/progress_backup_screen.dart';
 import '../features/library/game_library_screen.dart';
 import '../features/insights/history_screen.dart';
+import '../features/journey/journey_screen.dart';
+import '../features/journey/training_progress.dart';
 import '../features/garden/garden_screen.dart';
 import '../features/garden/garden_store.dart';
 import '../features/settings/settings_controller.dart';
@@ -66,6 +68,7 @@ class CogniviaApp extends StatefulWidget {
     required this.settingsStore,
     required this.historyStore,
     required this.gardenStore,
+    required this.trainingProgressStore,
     required this.backupStore,
     required this.backupFiles,
   });
@@ -83,6 +86,7 @@ class CogniviaApp extends StatefulWidget {
   final AppSettingsStore settingsStore;
   final GameHistoryStore historyStore;
   final GardenStore gardenStore;
+  final TrainingProgressStore trainingProgressStore;
   final ProgressBackupStore backupStore;
   final BackupFiles backupFiles;
 
@@ -125,6 +129,12 @@ class _CogniviaAppState extends State<CogniviaApp> {
     unawaited(FeedbackAudio.stop());
     super.dispose();
   }
+
+  void _openGarden(BuildContext context) => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => GardenScreen(store: widget.gardenStore),
+    ),
+  );
 
   void _openBackup(BuildContext context) => Navigator.of(context).push(
     MaterialPageRoute<void>(
@@ -181,9 +191,13 @@ class _CogniviaAppState extends State<CogniviaApp> {
         home: _Home(
           openGame: _screenForGame,
           openBackup: _openBackup,
-          openGarden: (context) => Navigator.of(context).push(
+          openGarden: _openGarden,
+          openJourney: (context) => Navigator.of(context).push(
             MaterialPageRoute<void>(
-              builder: (_) => GardenScreen(store: widget.gardenStore),
+              builder: (_) => JourneyScreen(
+                store: widget.trainingProgressStore,
+                openGarden: _openGarden,
+              ),
             ),
           ),
           openHistory: (context) => Navigator.of(context).push(
@@ -264,6 +278,7 @@ class _Home extends StatelessWidget {
     required this.openBackup,
     required this.openHistory,
     required this.openGarden,
+    required this.openJourney,
     required this.openSettings,
     required this.settingsBusy,
   });
@@ -273,6 +288,7 @@ class _Home extends StatelessWidget {
   final ValueChanged<BuildContext> openBackup;
   final ValueChanged<BuildContext> openHistory;
   final ValueChanged<BuildContext> openGarden;
+  final ValueChanged<BuildContext> openJourney;
   final ValueChanged<BuildContext> openSettings;
   final bool settingsBusy;
 
@@ -293,6 +309,11 @@ class _Home extends StatelessWidget {
         onPressed: () => openGarden(context),
         icon: const Icon(Icons.yard_outlined),
         label: Text(copy.gardenTitle),
+      ),
+      OutlinedButton.icon(
+        onPressed: () => openJourney(context),
+        icon: const Icon(Icons.route_outlined),
+        label: Text(copy.journeyTitle),
       ),
       TextButton.icon(
         onPressed: () => openBackup(context),

@@ -121,6 +121,7 @@ Future<void> _open(WidgetTester tester, MemorySqlStore store) async {
       settingsStore: store,
       historyStore: store,
       gardenStore: store,
+      trainingProgressStore: store,
       backupStore: store,
       backupFiles: platformBackupFiles(),
     ),

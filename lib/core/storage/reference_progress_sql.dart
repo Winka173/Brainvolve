@@ -55,7 +55,12 @@ final class _ReferenceSessions<T extends ReferenceSession> {
         ..._match(previous),
       ],
     );
-    if (updated == 1) return next;
+    if (updated == 1) {
+      if (next.completedMs case final completedMs?) {
+        await _creditCompletion(db, game, next.id, completedMs);
+      }
+      return next;
+    }
     final saved = await _byId(db, previous.id);
     if (saved != null && saved.revision == next.revision && sameRetry(saved)) {
       return saved;
