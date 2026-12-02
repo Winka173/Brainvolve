@@ -16,12 +16,23 @@
     "gitRevision": null
   },
   "current": {
-    "playableGames": 16,
-    "freePlayableGames": 16,
+    "playableGames": 17,
+    "freePlayableGames": 17,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "ATT03",
+      "access": "free",
+      "status": "playable_expansion",
+      "productionAccepted": false,
+      "source": "lib/games/attention/visual_search_screen.dart",
+      "evidence": "GAME_REGISTRY.md#att03-visual-search",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
     {
       "id": "ATT01",
       "access": "free",
@@ -202,10 +213,10 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 218,
+    "automatedTestsPassed": 223,
     "latestVerificationDate": "2026-12-02",
     "generatedBoardsChecked": 15225,
-    "generatedDecksChecked": 21000,
+    "generatedDecksChecked": 24000,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
@@ -224,7 +235,8 @@
       "LOG02": {"hit": 78, "found": 80},
       "LOG04": {"hit": 42, "found": 44},
       "LOG06": {"hit": 129, "found": 143},
-      "ATT01": {"hit": 77, "found": 92}
+      "ATT01": {"hit": 77, "found": 92},
+      "ATT03": {"hit": 41, "found": 45}
     },
     "pureDomainCoverage": {
       "file": "lib/games/memory/memory_grid_rules.dart",
@@ -259,13 +271,14 @@
     },
     "renderedEvidence": "audit-evidence/",
     "generatedDualSchedulesChecked": 3000,
-    "gameLibrary": "chrome_sixteen_unique_titles_android_reference_set_previously_verified",
+    "gameLibrary": "chrome_seventeen_unique_titles_android_reference_set_previously_verified",
     "sequenceRecall": "chrome_100_score_keyboard_exact_offline_partial_answer_v18_transfer_auto_cues_vi_dark_practice_android_100_score_and_force_stop_recovery",
     "cardMatch": "chrome_and_android_six_pairs_67_score_offline_or_force_stop_reveal_recovery_chrome_v18_transfer_vi_dark_practice",
     "numberSequence": "chrome_ten_advanced_rounds_one_deliberate_miss_90_score_exact_offline_review_v18_transfer_vi_dark_practice_android_100_score_and_force_stop_grade_recovery",
     "oddOneOut": "chrome_independent_unique_outliers_ten_advanced_rounds_one_deliberate_miss_90_score_exact_offline_review_v18_transfer_vi_dark_practice_android_100_score_and_force_stop_grade_recovery",
     "miniSudoku": "chrome_and_android_solved_four_by_four_92_score_offline_or_force_stop_pencil_mark_recovery_chrome_v18_transfer_narrow_vi_nine_by_nine_scroll",
     "focusTarget": "chrome_seven_advanced_boards_97_score_one_false_positive_offline_selection_v18_transfer_vi_practice_android_five_starter_boards_100_score_force_stop_recovery",
+    "visualSearch": "chrome_ten_advanced_glyphs_90_score_wrong_high_slot_offline_review_v18_transfer_vi_practice_android_six_starter_100_score_force_stop_recovery",
     "playBilling": "isolated_android_emulator_connectivity_verified",
     "settingsRecovery": "verified_chrome_reload_android_force_stop_and_sqlite_v4_upgrade",
     "memoryDifficultySuggestion": "live_chrome_opt_in_after_three_real_completed_self_paced_results",
@@ -307,7 +320,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Sixteen distinct free games are playable with Free Play and Practice. Local Daily Training supports nine. 139 games and the remaining mode matrix are open. No game has production acceptance.",
+      "evidence": "Seventeen distinct free games are playable with Free Play and Practice. Local Daily Training supports nine. 138 games and the remaining mode matrix are open. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -379,7 +392,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "218 automated tests passed. All six expansion games have procedural and replay tests, Chrome offline play and v18 transfer, and Android emulator recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "223 automated tests passed. All seven expansion games have procedural and replay tests, Chrome offline play and v18 transfer, and Android emulator recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {

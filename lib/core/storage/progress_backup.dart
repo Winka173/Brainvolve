@@ -8,6 +8,8 @@ import '../../games/attention/color_conflict_rules.dart';
 import '../../games/attention/color_conflict_session.dart';
 import '../../games/attention/focus_target_rules.dart';
 import '../../games/attention/focus_target_session.dart';
+import '../../games/attention/visual_search_rules.dart';
+import '../../games/attention/visual_search_session.dart';
 import '../../games/framework/reference_session.dart';
 import '../../games/language/word_builder_rules.dart';
 import '../../games/language/word_builder_session.dart';
@@ -80,6 +82,7 @@ final class ProgressBackup {
     Iterable<OddOneOutSession>? oddOneOutSessions,
     Iterable<SudokuSession>? sudokuSessions,
     Iterable<FocusTargetSession>? focusTargetSessions,
+    Iterable<VisualSearchSession>? visualSearchSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -100,6 +103,7 @@ final class ProgressBackup {
          oddOneOutSessions,
          sudokuSessions,
          focusTargetSessions,
+         visualSearchSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -117,6 +121,7 @@ final class ProgressBackup {
              oddOneOutSessions != null ||
              sudokuSessions != null ||
              focusTargetSessions != null ||
+             visualSearchSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -138,7 +143,8 @@ final class ProgressBackup {
     Iterable<NumberSequenceSession>? numberSequenceSessions,
     Iterable<OddOneOutSession>? oddOneOutSessions,
     Iterable<SudokuSession>? sudokuSessions,
-    Iterable<FocusTargetSession>? focusTargetSessions, {
+    Iterable<FocusTargetSession>? focusTargetSessions,
+    Iterable<VisualSearchSession>? visualSearchSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -148,6 +154,9 @@ final class ProgressBackup {
            ? null
            : List.unmodifiable(additionAssessments),
        _scoped = scoped,
+       visualSearchSessions = visualSearchSessions == null
+           ? null
+           : List.unmodifiable(visualSearchSessions),
        focusTargetSessions = focusTargetSessions == null
            ? null
            : List.unmodifiable(focusTargetSessions),
@@ -270,6 +279,7 @@ final class ProgressBackup {
     OddOneOutDeck.gameId,
     SudokuPuzzle.gameId,
     FocusTargetDeck.gameId,
+    VisualSearchDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -301,6 +311,7 @@ final class ProgressBackup {
   final List<OddOneOutSession>? oddOneOutSessions;
   final List<SudokuSession>? sudokuSessions;
   final List<FocusTargetSession>? focusTargetSessions;
+  final List<VisualSearchSession>? visualSearchSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -342,6 +353,7 @@ final class ProgressBackup {
     OddOneOutDeck.gameId: ?oddOneOutSessions,
     SudokuPuzzle.gameId: ?sudokuSessions,
     FocusTargetDeck.gameId: ?focusTargetSessions,
+    VisualSearchDeck.gameId: ?visualSearchSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -558,6 +570,7 @@ final class ProgressBackup {
     final oddTiles = <OddOneOutSession>[];
     final sudokus = <SudokuSession>[];
     final focusTargets = <FocusTargetSession>[];
+    final searches = <VisualSearchSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -651,6 +664,10 @@ final class ProgressBackup {
       }
       if (value['game'] == FocusTargetDeck.gameId) {
         focusTargets.add(FocusTargetSession.decode(value));
+        continue;
+      }
+      if (value['game'] == VisualSearchDeck.gameId) {
+        searches.add(VisualSearchSession.decode(value));
         continue;
       }
       final row = _record(value, {
@@ -749,6 +766,7 @@ final class ProgressBackup {
       games.contains(OddOneOutDeck.gameId) ? oddTiles : null,
       games.contains(SudokuPuzzle.gameId) ? sudokus : null,
       games.contains(FocusTargetDeck.gameId) ? focusTargets : null,
+      games.contains(VisualSearchDeck.gameId) ? searches : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

@@ -1,5 +1,6 @@
 import '../attention/color_conflict_rules.dart';
 import '../attention/focus_target_rules.dart';
+import '../attention/visual_search_rules.dart';
 import '../language/word_builder_rules.dart';
 import '../logic/logic_grid_rules.dart';
 import '../logic/mini_sudoku_rules.dart';
@@ -126,6 +127,16 @@ enum GameDefinition {
     generatorVersion: ColorConflictDeck.generatorVersion,
     scoreVersion: ColorConflictRun.scoreVersion,
     cues: {GameCue.word, GameCue.color, GameCue.shape},
+  ),
+  visualSearch(
+    VisualSearchDeck.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.attention,
+    secondary: {SkillAxis.spatial},
+    generatorVersion: VisualSearchDeck.generatorVersion,
+    scoreVersion: VisualSearchRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.position},
+    dailyTraining: false,
   ),
   addition(
     AdditionDeck.gameId,

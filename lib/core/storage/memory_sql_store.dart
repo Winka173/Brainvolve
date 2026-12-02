@@ -7,6 +7,8 @@ import '../../games/attention/color_conflict_rules.dart';
 import '../../games/attention/color_conflict_session.dart';
 import '../../games/attention/focus_target_rules.dart';
 import '../../games/attention/focus_target_session.dart';
+import '../../games/attention/visual_search_rules.dart';
+import '../../games/attention/visual_search_session.dart';
 import '../../games/framework/active_training_clock.dart';
 import '../../games/framework/game_definition.dart';
 import '../../games/framework/expansion_game_store.dart';
@@ -231,6 +233,7 @@ final class MemorySqlStore
       oddOneOutSessions: await _oddOneOuts.export(db),
       sudokuSessions: await _sudokuSessions.export(db),
       focusTargetSessions: await _focusTargets.export(db),
+      visualSearchSessions: await _visualSearches.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -298,6 +301,12 @@ final class MemorySqlStore
       backup.waterSessions,
       mode,
       _shouldAdvanceOrdered<WaterSession>,
+    );
+    final visuals = await _visualSearches.restore(
+      db,
+      backup.visualSearchSessions,
+      mode,
+      _shouldAdvanceOrdered<VisualSearchSession>,
     );
     final target = await _focusTargets.restore(
       db,
@@ -378,6 +387,7 @@ final class MemorySqlStore
       oddOneOut,
       sudoku,
       target,
+      visuals,
       dual,
       assessment,
     ];

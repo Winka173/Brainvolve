@@ -1,4 +1,5 @@
 import '../attention/focus_target_session.dart';
+import '../attention/visual_search_session.dart';
 import '../logic/mini_sudoku_session.dart';
 import '../logic/number_sequence_session.dart';
 import '../logic/odd_one_out_session.dart';
@@ -12,4 +13,5 @@ abstract interface class ExpansionGameStore
         NumberSequenceStore,
         OddOneOutStore,
         SudokuSessionStore,
-        FocusTargetStore {}
+        FocusTargetStore,
+        VisualSearchStore {}

@@ -29,6 +29,8 @@ import '../games/attention/color_conflict_screen.dart';
 import '../games/attention/color_conflict_session.dart';
 import '../games/attention/focus_target_rules.dart';
 import '../games/attention/focus_target_screen.dart';
+import '../games/attention/visual_search_rules.dart';
+import '../games/attention/visual_search_screen.dart';
 import '../games/framework/expansion_game_store.dart';
 import '../games/framework/game_definition.dart';
 import '../games/language/word_builder_rules.dart';
@@ -379,6 +381,10 @@ class _CogniviaAppState extends State<CogniviaApp> {
     ),
     GameDefinition.focusTarget => FocusTargetScreen(
       initialSeed: _seed(FocusTargetDeck.maxSeed),
+      store: widget.expansionStore,
+    ),
+    GameDefinition.visualSearch => VisualSearchScreen(
+      initialSeed: _seed(VisualSearchDeck.maxSeed),
       store: widget.expansionStore,
     ),
     GameDefinition.dual => DualTaskScreen(

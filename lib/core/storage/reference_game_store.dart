@@ -72,6 +72,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _oddOneOuts.discard(db, session));
 
   @override
+  Future<VisualSearchSession?> activeVisualSearch() async =>
+      _visualSearches.active(await _connect());
+
+  @override
+  Future<VisualSearchSession?> latestVisualSearch() async =>
+      _visualSearches.latest(await _connect());
+
+  @override
+  Future<VisualSearchSession> startVisualSearch({
+    required int seed,
+    required VisualSearchTier tier,
+  }) => _transaction(
+    (db) => _visualSearches.begin(
+      db,
+      (id) => VisualSearchSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<VisualSearchSession> saveVisualSearch(
+    VisualSearchSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _visualSearches.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<VisualSearchSession> saveVisualSearchTime(
+    VisualSearchSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _visualSearches.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardVisualSearch(VisualSearchSession session) =>
+      _transaction((db) => _visualSearches.discard(db, session));
+
+  @override
   Future<NumberSequenceSession?> activeNumberSequence() async =>
       _numberSequences.active(await _connect());
 

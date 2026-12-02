@@ -72,14 +72,20 @@ class ChoiceRun<Q extends ChoiceQuestion> implements RoundRun {
   @override
   bool canApply(String action) {
     if (action == advanceAction) return reviewing && !complete;
-    final choice = int.tryParse(action);
-    return action.length == 1 && choice != null && _canAnswer(choice);
+    final choice = _choice(action);
+    return choice != null && _canAnswer(choice);
   }
 
   @override
   bool apply(String action) {
     if (action == advanceAction) return advance();
-    final choice = int.tryParse(action);
-    return action.length == 1 && choice != null && answer(choice);
+    final choice = _choice(action);
+    return choice != null && answer(choice);
+  }
+
+  static int? _choice(String action) {
+    if (action.length != 1) return null;
+    final choice = int.tryParse(action, radix: 20);
+    return choice?.toRadixString(20) == action ? choice : null;
   }
 }

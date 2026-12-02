@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. Sixteen free games now play end to end, including the ten references and six expansion games. Zero games have passed the production acceptance gates. The production directive specifies the remaining 139 mechanics. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. Seventeen free games now play end to end, including ten references and seven expansion games. Zero games have passed the production acceptance gates. The production directive specifies the remaining 138 mechanics. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -13,6 +13,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LOG06 | Logic | Mini Sudoku | Free | Solve seeded 4×4, 6×6 and 9×9 grids with fixed clues, pencil marks, conflict cues and optional hints. |
 | ATT01 | Attention | Focus Target | Free | Select every tile that matches the current traits, with near-match distractors, exact selection counts and portable results. |
 | ATT02 | Attention | Color Conflict | Free | Separate two-example tutorial, timed and self-paced Free Play, three difficulty tiers, optional shape cues, saved responses and results. |
+| ATT03 | Attention | Visual Search | Free | Find exactly one matching glyph in arrays of 9, 16 or 20, with controlled similarity and durable results. |
 | MAT01 | Math | Quick Addition | Free | One unscored example, three self-paced tiers, numeric entry, saved responses, skip counts and results. |
 | SPA01 | Spatial | Mental Rotation | Free | One unscored example, three self-paced tiers, exact scoring, saved results and feedback respecting reduced motion. |
 | SPD01 | Speed | Reaction Tap | Free | Untimed practice, scored timing tiers, keyboard/touch cues, and recovery of outcomes and measured times. |
@@ -87,6 +88,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - The optional shape cue identifies ink independently from hue. All answer controls have text labels, keyboard activation and distinct shapes. Localized stimulus semantics include the word and ink separately. Both brightness palettes passed a 4.5:1 ink contrast check against the two tested surfaces. Actual screen reader behavior and physical-device input timing require verification. [Localized narrow shape example](audit-evidence/web-color-conflict-shape-vi-dark.png)
 - Reproduce a deck with `dart run tools/validation/replay_color_conflict.dart 81 starter`. The Chrome harness exercises both tutorial rules and a real timeout. Chrome and Android completed a self-paced run at 100/100 by reading the rendered instructions and stimulus. [Browser and emulator harness](../tools/qa/color_conflict_smoke.py)
 - The app saves each committed response and the completed result. Android and Chrome reopen the next unanswered card after a restart. Chrome also restored a recorded timeout with the selected timed mode. Version 3 backup includes ATT02. Audio and haptics, adaptive integration, broader platform QA and hardware timing remain pending. [Recovery evidence](PRODUCTION_AUDIT.md#aud-014)
+
+## ATT03 Visual Search
+
+- Locate the one glyph whose filled cells match the visible sample. Every glyph has five filled cells in a 3×4 grid. Starter uses nine options, Standard uses sixteen, and Advanced uses twenty. Higher tiers increase the number of distractors that differ by moving only one filled cell. The practice board uses three options. [Rules and generator](../lib/games/attention/visual_search_rules.dart) · [Advanced board](audit-evidence/web-visual-search-board-en.png)
+- An independent check verified the exact match, distinct distractors and similarity on 3,000 seeded decks. Score v1 is the rounded percentage of exact matches. Input beyond the ninth choice replays without ambiguity. Glyph labels describe the marked positions in reading order. [Rules regression](../test/visual_search_rules_test.dart) · [Storage regression](../test/visual_search_storage_test.dart)
+- Chrome verified 90/100 after one intentional miss, recovered that grade offline and transferred the result through v18. The Android API 35 emulator matched all six Starter glyphs and recovered a 100/100 result after force-stop. Narrow dark Vietnamese practice also passed. [Recovered grade](audit-evidence/web-visual-search-recovered-en.png) · [Android result](audit-evidence/android-visual-search-result.png) · [Vietnamese practice](audit-evidence/web-visual-search-practice-vi-dark.png)
 
 ## MAT01 Quick Addition
 

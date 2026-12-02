@@ -296,6 +296,12 @@ final _waterSessions = _ReferenceSessions(
   const WaterSessionConflict(),
 );
 
+final _visualSearches = _ReferenceSessions(
+  VisualSearchDeck.gameId,
+  VisualSearchSession.decode,
+  const VisualSearchConflict(),
+);
+
 final _focusTargets = _ReferenceSessions(
   FocusTargetDeck.gameId,
   FocusTargetSession.decode,

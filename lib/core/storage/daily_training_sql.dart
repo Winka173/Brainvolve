@@ -245,7 +245,8 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.numberSequence ||
       GameDefinition.oddOneOut ||
       GameDefinition.sudoku ||
-      GameDefinition.focusTarget => throw StateError(
+      GameDefinition.focusTarget ||
+      GameDefinition.visualSearch => throw StateError(
         'This game is outside the Daily Training plan.',
       ),
       GameDefinition.reaction => throw StateError(
