@@ -5,7 +5,7 @@
 - **Release decision** No-go
 - **Audit target** `C:/Users/Winka/Projects/Brainvolve` as supplied at session start
 
-The public executable catalog has **25 of 155 required games**, including all 25 required free titles, and **0 production-accepted games**. Twenty-seven premium games are implemented and exercised in debug previews. Their mobile release entries are locked. All 20 Memory mechanics are implemented. The remaining 103 premium games need gameplay implementation. The present no-go rests on incomplete reference acceptance and modes, verified data coverage across the production scope, production purchase and entitlement handling, and signed and physically tested distributions. [Current release gates](RELEASE_CHECKLIST.md) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Task manifest](task_manifest.json)
+The public executable catalog has **25 of 155 required games**, including all 25 required free titles, and **0 production-accepted games**. Twenty-eight premium games are implemented and exercised in debug previews. Their mobile release entries are locked. All 20 Memory mechanics are implemented. The remaining 102 premium games need gameplay implementation. The present no-go rests on incomplete reference acceptance and modes, verified data coverage across the production scope, production purchase and entitlement handling, and signed and physically tested distributions. [Current release gates](RELEASE_CHECKLIST.md) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Task manifest](task_manifest.json)
 
 ## Scope and evidence
 
@@ -39,7 +39,7 @@ P0 blocks release. P1 denotes a critical quality gap. P2 denotes a significant i
 | Area | Verified on the implemented reference build | Open production evidence |
 | --- | --- | --- |
 | Architecture and maintainability, §07–08 | Pure Dart rules, typed catalog and expansion stores, shared write recovery, and common setup, pause, review and results for Number Sequence, Odd One Out and Focus Target | Shared orchestration across the rest of the game types and production-scale profiling. [AUD-037](#aud-037) |
-| Playable count, uniqueness and depth, §09–10 | All 25 free games exercised from rendered controls. Twenty-seven premium games have playable debug previews and locked mobile release entries | Gameplay for 103 more premium games, premium access, most modes, human replay and depth review, and the ten-reference acceptance gate. [Reference acceptance](REFERENCE_ACCEPTANCE.md) |
+| Playable count, uniqueness and depth, §09–10 | All 25 free games exercised from rendered controls. Twenty-eight premium games have playable debug previews and locked mobile release entries | Gameplay for 102 more premium games, premium access, most modes, human replay and depth review, and the ten-reference acceptance gate. [Reference acceptance](REFERENCE_ACCEPTANCE.md) |
 | Procedural correctness and solvability, §11 | Versioned rules and seed replay, independent brute-force or constructive checks for the implemented types, and rendered puzzles solved from visible information | Full catalog, documented curated fallbacks, batch tooling and generation timing budgets. [Game registry](GAME_REGISTRY.md) |
 | Adaptation and scoring, §12–13 | Opt-in tier suggestions for Memory Grid and Quick Addition, a separate arithmetic assessment, all-game score replay, original scales in history, comparable personal bests and recent trends, and measured time in all ten references | Adaptive engine across the remaining families, multiskill assessment and calibration, per-round export, skill balance and advanced trends. [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md) · [Scoring](SCORING_MODEL.md) |
 | UI, interaction, consistency and animation, §05–06 and §15 | EN/VI primary navigation, skippable setup, optional arithmetic assessment and opt-in Android reminders, narrow and desktop renders, actual keyboard and touch input, reduced-motion hooks, staged tutorials, and timed cue state tests | iOS reminder validation, comparative playtesting, approved visual baselines, consistent interaction motion tokens and measured hardware input-to-display latency. [AUD-041](#aud-041) · [Accessibility matrix](ACCESSIBILITY_MATRIX.md) · [QA report](QA_REPORT.md) |
@@ -1107,3 +1107,20 @@ The Word Builder build repeated the Windows transfer successfully. The later Dua
 - **Affected file** [Element selector](../lib/games/logic/set_theory_screen.dart).
 - **Expected** Each numbered control exposes one accessible label, an actionable role and the current checked state. The checked state survives reload.
 - **Actual and remediation** The control now merges its activation, label and checked state into one checkbox. Its visual check mark also identifies membership. Chrome verified the checked state after each selection and after reopening the first round. [Runtime regression](../tools/qa/set_theory_smoke.py)
+
+<a id="shape-deduction-verification"></a>
+## AUD-002 and AUD-005 follow-up · LOG15 Shape Deduction
+
+- **Evidence and reproduction** Open `?game=LOG15` in the Logic preview and choose Advanced. Enumerate the possible designs from visible attribute choices. Select one wrong attribute on the first board and reload after the control reports it checked. Finish the board and verify the grade and the remaining six unique designs. [Runtime harness](../tools/qa/shape_deduction_smoke.py)
+- **Affected files** [Clue generation and scoring](../lib/games/logic/shape_deduction_rules.dart), [bilingual builder](../lib/games/logic/shape_deduction_screen.dart), and [checkpoint replay](../lib/games/logic/shape_deduction_session.dart).
+- **Expected** Each board has one design satisfying all clues and each generated clue eliminates a possible alternative. The grade grants partial credit by attribute. Reopening preserves the checked attribute and unselected controls.
+- **Actual and retest** Independent enumeration checked 3,000 decks for uniqueness and clue necessity. Chrome solved every rendered design, recovered the partial first board and matched 27/28 at 96/100. Vietnamese practice graded 2/3. The 200% layout, v18 transfer and Android release lock passed. [Board](audit-evidence/preview-shape-deduction-board-en.png) · [Recovered design](audit-evidence/preview-shape-deduction-recovered-en.png) · [Vietnamese review](audit-evidence/preview-shape-deduction-practice-vi-dark.png) · [Android lock](audit-evidence/android-shape-deduction-locked.png)
+- **Remaining remediation** Test clue comprehension and control pacing with players and physical assistive technology, and complete the required modes and signed access. Both P0 findings remain open.
+
+<a id="aud-050"></a>
+### AUD-050 · P2 · Shape Deduction clipped long attribute labels at 200% text
+
+- **Evidence and reproduction** Launch Vietnamese practice on a 320 logical pixel viewport with text scale set to 200%. Inspect the longer shape labels while choosing an attribute. The initial widget test reported horizontal overflow of 13 and 97 logical pixels.
+- **Affected file** [Attribute controls](../lib/games/logic/shape_deduction_screen.dart).
+- **Expected** Full labels and the checked indicator remain visible at 200%. Keyboard and assistive technology can still locate the control.
+- **Actual and remediation** The original row measured labels without a horizontal limit. The label can now wrap in the button. The 200% widget regression and bilingual Chrome run passed. [Layout regression](../test/shape_deduction_screen_test.dart)

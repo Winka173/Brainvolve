@@ -398,6 +398,12 @@ final _setTheorySessions = _ReferenceSessions(
   const SetTheoryConflict(),
 );
 
+final _shapeDeductionSessions = _ReferenceSessions(
+  ShapeDeductionDeck.gameId,
+  ShapeDeductionSession.decode,
+  const ShapeDeductionConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

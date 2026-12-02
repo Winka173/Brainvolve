@@ -281,6 +281,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.booleanChallenge ||
       GameDefinition.logicGates ||
       GameDefinition.setTheory ||
+      GameDefinition.shapeDeduction ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

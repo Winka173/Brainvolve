@@ -87,6 +87,8 @@ import '../../games/logic/logic_gates_rules.dart';
 import '../../games/logic/logic_gates_session.dart';
 import '../../games/logic/set_theory_rules.dart';
 import '../../games/logic/set_theory_session.dart';
+import '../../games/logic/shape_deduction_rules.dart';
+import '../../games/logic/shape_deduction_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -188,6 +190,7 @@ final class ProgressBackup {
     Iterable<BooleanChallengeSession>? booleanChallengeSessions,
     Iterable<LogicGatesSession>? logicGatesSessions,
     Iterable<SetTheorySession>? setTheorySessions,
+    Iterable<ShapeDeductionSession>? shapeDeductionSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -244,6 +247,7 @@ final class ProgressBackup {
          booleanChallengeSessions,
          logicGatesSessions,
          setTheorySessions,
+         shapeDeductionSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -297,6 +301,7 @@ final class ProgressBackup {
              booleanChallengeSessions != null ||
              logicGatesSessions != null ||
              setTheorySessions != null ||
+             shapeDeductionSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -354,7 +359,8 @@ final class ProgressBackup {
     Iterable<DeductionCardsSession>? deductionCardsSessions,
     Iterable<BooleanChallengeSession>? booleanChallengeSessions,
     Iterable<LogicGatesSession>? logicGatesSessions,
-    Iterable<SetTheorySession>? setTheorySessions, {
+    Iterable<SetTheorySession>? setTheorySessions,
+    Iterable<ShapeDeductionSession>? shapeDeductionSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -415,6 +421,9 @@ final class ProgressBackup {
        setTheorySessions = setTheorySessions == null
            ? null
            : List.unmodifiable(setTheorySessions),
+       shapeDeductionSessions = shapeDeductionSessions == null
+           ? null
+           : List.unmodifiable(shapeDeductionSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -630,6 +639,7 @@ final class ProgressBackup {
     BooleanChallengeDeck.gameId,
     LogicGatesDeck.gameId,
     SetTheoryDeck.gameId,
+    ShapeDeductionDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -697,6 +707,7 @@ final class ProgressBackup {
   final List<BooleanChallengeSession>? booleanChallengeSessions;
   final List<LogicGatesSession>? logicGatesSessions;
   final List<SetTheorySession>? setTheorySessions;
+  final List<ShapeDeductionSession>? shapeDeductionSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -774,6 +785,7 @@ final class ProgressBackup {
     BooleanChallengeDeck.gameId: ?booleanChallengeSessions,
     LogicGatesDeck.gameId: ?logicGatesSessions,
     SetTheoryDeck.gameId: ?setTheorySessions,
+    ShapeDeductionDeck.gameId: ?shapeDeductionSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1026,6 +1038,7 @@ final class ProgressBackup {
     final booleanChallengeSessions = <BooleanChallengeSession>[];
     final logicGatesSessions = <LogicGatesSession>[];
     final setTheorySessions = <SetTheorySession>[];
+    final shapeDeductionSessions = <ShapeDeductionSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -1265,6 +1278,10 @@ final class ProgressBackup {
         setTheorySessions.add(SetTheorySession.decode(value));
         continue;
       }
+      if (value['game'] == ShapeDeductionDeck.gameId) {
+        shapeDeductionSessions.add(ShapeDeductionSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -1401,6 +1418,7 @@ final class ProgressBackup {
           : null,
       games.contains(LogicGatesDeck.gameId) ? logicGatesSessions : null,
       games.contains(SetTheoryDeck.gameId) ? setTheorySessions : null,
+      games.contains(ShapeDeductionDeck.gameId) ? shapeDeductionSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

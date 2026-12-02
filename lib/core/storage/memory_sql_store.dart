@@ -89,6 +89,8 @@ import '../../games/logic/logic_gates_rules.dart';
 import '../../games/logic/logic_gates_session.dart';
 import '../../games/logic/set_theory_rules.dart';
 import '../../games/logic/set_theory_session.dart';
+import '../../games/logic/shape_deduction_rules.dart';
+import '../../games/logic/shape_deduction_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -339,6 +341,7 @@ final class MemorySqlStore
       booleanChallengeSessions: await _booleanChallengeSessions.export(db),
       logicGatesSessions: await _logicGatesSessions.export(db),
       setTheorySessions: await _setTheorySessions.export(db),
+      shapeDeductionSessions: await _shapeDeductionSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -508,6 +511,12 @@ final class MemorySqlStore
       backup.setTheorySessions,
       mode,
       _shouldAdvanceOrdered<SetTheorySession>,
+    );
+    final shapeDeduction = await _shapeDeductionSessions.restore(
+      db,
+      backup.shapeDeductionSessions,
+      mode,
+      _shouldAdvanceOrdered<ShapeDeductionSession>,
     );
     final symbolRecall = await _symbolRecalls.restore(
       db,
@@ -738,6 +747,7 @@ final class MemorySqlStore
       booleanChallenge,
       logicGates,
       setTheory,
+      shapeDeduction,
       dual,
       assessment,
     ];

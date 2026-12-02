@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Twenty-seven premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory mechanics are implemented. The remaining 103 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Twenty-eight premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory mechanics are implemented. The remaining 102 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -16,6 +16,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LOG07 | Logic | Constraint Puzzle | Premium, locked | Arrange tiles in the unique order that satisfies precedence, adjacency and separation clues. |
 | LOG08 | Logic | Code Breaker | Premium, locked | Deduce a hidden code from exact and misplaced counts that respect repeated symbols. |
 | LOG09 | Logic | Balance Logic | Premium, locked | Solve one positive system of weight equations presented on balanced scales. |
+| LOG15 | Logic | Shape Deduction | Premium, locked | Reconstruct a hidden design from relationships among its attributes. |
 | LOG14 | Logic | Set Theory | Premium, locked | Build the exact result of a set expression from the visible universe. |
 | LOG13 | Logic | Logic Gates | Premium, locked | Connect a circuit that reproduces every truth-table output within the gate budget. |
 | LOG12 | Logic | Boolean Challenge | Premium, locked | Evaluate nested logical operators using visible assignments. |
@@ -377,6 +378,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Solve union, intersection and difference over two or three sets. Advanced combines complement and symmetric difference. Every membership pattern occurs, and every generated result is a proper, nonempty subset. [Rules](../lib/games/logic/set_theory_rules.dart) · [Independent membership tests](../test/set_theory_rules_test.dart)
 - Score v1 grants a point for exact membership, independent of selection order. Review identifies extra and missing elements. v18 retains unchecked selections. [Transfer proof](../test/set_theory_storage_test.dart)
 - Chrome reconstructed the visible expressions and verified 9/10 at 90/100, including a restored checked element and Vietnamese feedback. Bundled symbols eliminate external font requests. Android verified the release lock. [Recovered selection](audit-evidence/preview-set-theory-recovered-en.png) · [Vietnamese review](audit-evidence/preview-set-theory-practice-vi-dark.png)
+
+## LOG15 Shape Deduction
+
+- Reconstruct shape, texture, quantity and size from compound clues. The generator removes redundant clues and the independent oracle checks all possible designs. [Generator](../lib/games/logic/shape_deduction_rules.dart) · [Design oracle](../test/shape_deduction_rules_test.dart)
+- Score v1 grants partial credit for correct attributes. Review shows the intended design beside each selected value. v18 preserves the unfinished attribute selections and grade. [Transfer proof](../test/shape_deduction_storage_test.dart)
+- Chrome found unique solutions from the rendered clues, checked 27/28 attributes at 96/100, recovered a checked attribute and completed Vietnamese practice. Android verified the release lock. [Recovered design](audit-evidence/preview-shape-deduction-recovered-en.png) · [Vietnamese review](audit-evidence/preview-shape-deduction-practice-vi-dark.png)
 
 ## MUL01 Dual Task
 
