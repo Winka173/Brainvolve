@@ -1647,6 +1647,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _codeBreakerSessions.discard(db, session));
 
   @override
+  Future<BalanceLogicSession?> activeBalanceLogic() async =>
+      _balanceLogicSessions.active(await _connect());
+
+  @override
+  Future<BalanceLogicSession?> latestBalanceLogic() async =>
+      _balanceLogicSessions.latest(await _connect());
+
+  @override
+  Future<BalanceLogicSession> startBalanceLogic({
+    required int seed,
+    required BalanceLogicTier tier,
+  }) => _transaction(
+    (db) => _balanceLogicSessions.begin(
+      db,
+      (id) => BalanceLogicSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<BalanceLogicSession> saveBalanceLogic(
+    BalanceLogicSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _balanceLogicSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<BalanceLogicSession> saveBalanceLogicTime(
+    BalanceLogicSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _balanceLogicSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardBalanceLogic(BalanceLogicSession session) =>
+      _transaction((db) => _balanceLogicSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

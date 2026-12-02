@@ -49,6 +49,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.truthLies => copy.truthLiesTitle,
     GameDefinition.constraintPuzzle => copy.constraintPuzzleTitle,
     GameDefinition.codeBreaker => copy.codeBreakerTitle,
+    GameDefinition.balanceLogic => copy.balanceLogicTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -98,6 +99,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.truthLies => copy.truthLiesPlay,
     GameDefinition.constraintPuzzle => copy.constraintPuzzlePlay,
     GameDefinition.codeBreaker => copy.codeBreakerPlay,
+    GameDefinition.balanceLogic => copy.balanceLogicPlay,
   };
 }
 

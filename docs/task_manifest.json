@@ -18,11 +18,22 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 21,
+    "implementedPremiumGamesAwaitingAccess": 22,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "LOG09",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "source": "lib/games/logic/balance_logic_screen.dart",
+      "evidence": "GAME_REGISTRY.md#log09-balance-logic",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
     {
       "id": "LOG08",
       "access": "premium",
@@ -533,10 +544,10 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 351,
+    "automatedTestsPassed": 355,
     "latestVerificationDate": "2026-12-02",
     "generatedBoardsChecked": 15225,
-    "generatedDecksChecked": 120000,
+    "generatedDecksChecked": 123000,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
@@ -585,7 +596,8 @@
       "LOG03": {"hit": 53, "found": 54},
       "LOG05": {"hit": 112, "found": 156},
       "LOG07": {"hit": 138, "found": 140},
-      "LOG08": {"hit": 114, "found": 118}
+      "LOG08": {"hit": 114, "found": 118},
+      "LOG09": {"hit": 89, "found": 92}
     },
     "sharedCueRecallLineCoverage": {"hit": 54, "found": 55},
     "pureDomainCoverage": {
@@ -658,6 +670,8 @@
     "truthLies": "chrome_debug_preview_35_of_36_97_exhaustive_rendered_clause_proof_role_edit_and_exact_recovery_vi_practice_v18_android_release_lock",
     "constraintPuzzle": "chrome_debug_preview_34_of_36_94_unique_rendered_arrangements_durable_swap_vi_clue_review_v18_android_release_lock",
     "codeBreaker": "chrome_debug_preview_3_guesses_87_independent_duplicate_feedback_opening_bounds_exact_draft_recovery_vi_practice_v18_android_release_lock",
+    "balanceLogic": "chrome_debug_preview_7_of_8_88_unique_positive_solution_from_rendered_pans_exact_review_recovery_vi_practice_v18_android_release_lock",
+    "webReleaseRegression": "3d8716b4f76e_chrome_rendered_exact_25_free_titles_offline_origin_down_sqlite_write_transfer_stale_tab_and_vi_practice",
     "playBilling": "isolated_android_emulator_connectivity_verified",
     "settingsRecovery": "verified_chrome_reload_android_force_stop_and_sqlite_v4_upgrade",
     "memoryDifficultySuggestion": "live_chrome_opt_in_after_three_real_completed_self_paced_results",
@@ -699,7 +713,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All 25 required free games are playable with Free Play and Practice. Twenty-one premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory mechanics are implemented. Gameplay implementation remains for 109 premium games. Local Daily Training supports nine. No game has production acceptance.",
+      "evidence": "All 25 required free games are playable with Free Play and Practice. Twenty-two premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory mechanics are implemented. Gameplay implementation remains for 108 premium games. Local Daily Training supports nine. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -771,7 +785,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "351 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Twenty-one premium games passed debug runtime and mobile release lock checks. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "355 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Twenty-two premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -1065,5 +1079,5 @@
     "details": "Use the verified 10001-session boundary, with assessed sessions, unfinished games, Garden and progression. Design bounded raw backup parts as a validated set with a transactional restore. Numbered score-history CSV and JSON export has independent verification under AUD-044.",
     "handoff": "NEXT_ACTIONS.md"
   },
-  "nextCatalogTask": {"id": "LOG09", "title": "Balance Logic", "handoff": "NEXT_ACTIONS.md"}
+  "nextCatalogTask": {"id": "LOG10", "title": "Order Puzzle", "handoff": "NEXT_ACTIONS.md"}
 }

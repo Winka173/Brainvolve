@@ -268,6 +268,42 @@ def run(browser, url, output):
     print("Without shared storage: practice remains available and scored play is disabled.")
 
 
+def verify_free_catalog(browser, url, output):
+    families = {
+        "MEM": "Memory", "LOG": "Logic", "ATT": "Attention", "MAT": "Math",
+        "SPA": "Spatial reasoning", "SPD": "Processing speed", "LAN": "Language",
+        "PRB": "Problem solving", "PAT": "Pattern recognition", "MUL": "Multitasking",
+    }
+    directive = Path(__file__).resolve().parents[2] / "COGNIVIA_MASTER_PROMPT.md"
+    free = re.findall(
+        r"^\| ([A-Z]{3})\d{2} (.+?) \[F\] \|",
+        directive.read_text(encoding="utf-8"), re.MULTILINE,
+    )
+    assert len(free) == 25
+    expected = {f"{title} {families[family]}" for family, title in free}
+    assert len(expected) == 25
+    page, external, errors = start_page(
+        browser, url, viewport={"width": 1260, "height": 1680}, locale="en-US",
+    )
+    try:
+        press(page, "Games")
+        heading = page.get_by_role("heading", name="Games", exact=True)
+        expect(heading).to_be_visible()
+        snapshot = page.locator("body").aria_snapshot()
+        actual = [label for label in re.findall(r'^\s*- button "([^"]+)"$', snapshot, re.MULTILINE)
+                  if label != "Back"]
+        assert len(actual) == 25 and set(actual) == expected, {
+            "missing": expected - set(actual),
+            "unexpected": set(actual) - expected,
+            "rendered": len(actual),
+        }
+        capture(page, heading, "web-release-free-catalog-en", output)
+        assert not external and not errors, (external, errors)
+        print("Games: all 25 required free titles rendered with no premium entries.")
+    finally:
+        page.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", default="build/web")
@@ -286,7 +322,9 @@ def main():
             with sync_playwright() as playwright:
                 browser = launch_browser(playwright, args.browser)
                 print(args.browser, browser.version, flush=True)
-                run(browser, f"http://127.0.0.1:{server.server_port}/", output)
+                url = f"http://127.0.0.1:{server.server_port}/"
+                verify_free_catalog(browser, url, output)
+                run(browser, url, output)
         finally:
             server.shutdown()
 

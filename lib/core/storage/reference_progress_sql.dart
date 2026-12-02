@@ -362,6 +362,12 @@ final _codeBreakerSessions = _ReferenceSessions(
   const CodeBreakerConflict(),
 );
 
+final _balanceLogicSessions = _ReferenceSessions(
+  BalanceLogicDeck.gameId,
+  BalanceLogicSession.decode,
+  const BalanceLogicConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
