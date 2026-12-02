@@ -46,6 +46,7 @@ import '../attention/symbol_scanner_session.dart';
 import '../attention/focus_shift_session.dart';
 import '../attention/target_counting_session.dart';
 import '../attention/ignore_noise_session.dart';
+import '../attention/selective_attention_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -108,4 +109,5 @@ abstract interface class ExpansionGameStore
         SymbolScannerStore,
         FocusShiftStore,
         TargetCountingStore,
-        IgnoreNoiseStore {}
+        IgnoreNoiseStore,
+        SelectiveAttentionStore {}

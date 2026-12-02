@@ -2665,6 +2665,66 @@ mixin _ReferenceGameStore
       _transaction((db) => _ignoreNoiseSessions.discard(db, session));
 
   @override
+  Future<SelectiveAttentionSession?> activeSelectiveAttention() async =>
+      _selectiveAttentionSessions.active(await _connect());
+
+  @override
+  Future<SelectiveAttentionSession?> latestSelectiveAttention() async =>
+      _selectiveAttentionSessions.latest(await _connect());
+
+  @override
+  Future<SelectiveAttentionSession> startSelectiveAttention({
+    required int seed,
+    required SelectiveAttentionTier tier,
+    required SelectiveAttentionMode mode,
+  }) => _transaction(
+    (db) => _selectiveAttentionSessions.begin(
+      db,
+      (id) => SelectiveAttentionSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        mode: mode,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<SelectiveAttentionSession> saveSelectiveAttention(
+    SelectiveAttentionSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) =>
+          _selectiveAttentionSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<SelectiveAttentionSession> saveSelectiveAttentionTime(
+    SelectiveAttentionSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) =>
+          _selectiveAttentionSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardSelectiveAttention(SelectiveAttentionSession session) =>
+      _transaction((db) => _selectiveAttentionSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

@@ -2855,5 +2855,72 @@
         "type": "int"
       }
     }
+  },
+  "selectiveAttentionTitle": "Selective Attention",
+  "selectiveAttentionPlay": "Play Selective Attention",
+  "selectiveAttentionIntro": "Respond only when the cue matches both the target shape and its texture.",
+  "selectiveAttentionResult": "Selective Attention results",
+  "selectiveAttentionScope": "{rounds} cues · {shapes} shapes · {textures} textures",
+  "@selectiveAttentionScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "shapes": {
+        "type": "int"
+      },
+      "textures": {
+        "type": "int"
+      }
+    }
+  },
+  "selectiveAttentionMode": "Response timing",
+  "selectiveAttentionTarget": "Target",
+  "selectiveAttentionCue": "Cue",
+  "selectiveAttentionDescription": "{label} · {shape} · {texture}",
+  "@selectiveAttentionDescription": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "shape": {
+        "type": "String"
+      },
+      "texture": {
+        "type": "String"
+      }
+    }
+  },
+  "selectiveAttentionTimedHelp": "Respond to an exact match. For any other cue, let the window end.",
+  "selectiveAttentionManualHelp": "Respond to an exact match or skip a different cue.",
+  "selectiveAttentionShow": "Show cue",
+  "selectiveAttentionRespond": "Respond",
+  "selectiveAttentionPass": "Skip cue",
+  "selectiveAttentionHit": "Exact match. Your response was correct.",
+  "selectiveAttentionMiss": "You missed an exact match.",
+  "selectiveAttentionFalseAlarm": "The cue differed. Your response counted as a false alarm.",
+  "selectiveAttentionWithheld": "The cue differed. Skipping was correct.",
+  "selectiveAttentionSummary": "Targets hit · {hits}/{targets}. Different cues skipped · {withheld}/{others}. Misses · {misses}. False alarms · {falseAlarms}.",
+  "@selectiveAttentionSummary": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "targets": {
+        "type": "int"
+      },
+      "withheld": {
+        "type": "int"
+      },
+      "others": {
+        "type": "int"
+      },
+      "misses": {
+        "type": "int"
+      },
+      "falseAlarms": {
+        "type": "int"
+      }
+    }
   }
 }

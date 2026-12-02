@@ -470,6 +470,12 @@ final _ignoreNoiseSessions = _ReferenceSessions(
   const IgnoreNoiseConflict(),
 );
 
+final _selectiveAttentionSessions = _ReferenceSessions(
+  SelectiveAttentionDeck.gameId,
+  SelectiveAttentionSession.decode,
+  const SelectiveAttentionConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

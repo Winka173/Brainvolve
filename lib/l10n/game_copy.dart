@@ -67,6 +67,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.focusShift => copy.focusShiftTitle,
     GameDefinition.targetCounting => copy.targetCountingTitle,
     GameDefinition.ignoreNoise => copy.ignoreNoiseTitle,
+    GameDefinition.selectiveAttention => copy.selectiveAttentionTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -134,6 +135,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.focusShift => copy.focusShiftPlay,
     GameDefinition.targetCounting => copy.targetCountingPlay,
     GameDefinition.ignoreNoise => copy.ignoreNoisePlay,
+    GameDefinition.selectiveAttention => copy.selectiveAttentionPlay,
   };
 }
 

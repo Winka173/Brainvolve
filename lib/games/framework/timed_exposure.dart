@@ -25,6 +25,7 @@ class TimedExposure extends StatefulWidget {
 class _TimedExposureState extends State<TimedExposure> {
   Timer? _timer;
   bool _visible = true;
+  bool _sent = false;
 
   @override
   void initState() {
@@ -33,9 +34,24 @@ class _TimedExposureState extends State<TimedExposure> {
       if (!mounted) return;
       _timer = Timer(widget.duration, () {
         setState(() => _visible = false);
-        widget.hide?.call();
+        _sendHide();
       });
     });
+  }
+
+  @override
+  void didUpdateWidget(covariant TimedExposure oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!_visible && !_sent && widget.hide != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _sendHide());
+    }
+  }
+
+  void _sendHide() {
+    final hide = widget.hide;
+    if (!mounted || _sent || hide == null) return;
+    _sent = true;
+    hide();
   }
 
   @override

@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Thirty-nine premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory and all 20 Logic mechanics are implemented. The remaining 91 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Forty premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory and all 20 Logic mechanics are implemented. The remaining 90 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -19,6 +19,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | ATT07 | Attention | Focus Shift | Premium, locked | Apply a changing visual criterion and reject the prior criterion after a switch. |
 | ATT08 | Attention | Target Counting | Premium, locked | Study and hide a garden before entering the exact total across matching patches. |
 | ATT09 | Attention | Ignore the Noise | Premium, locked | Identify the direction of a framed center arrow among same-direction and opposing flankers. |
+| ATT10 | Attention | Selective Attention | Premium, locked | Respond only to an exact shape and texture match and withhold a response to distractors. |
 | ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
@@ -462,6 +463,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Report the framed center arrow while four to eight surrounding arrows either support or oppose it. The seeded schedule balances every direction and condition. The tiers raise the number, size and contrast of distractors and progress from two to four directions. [Schedule and scoring](../lib/games/attention/ignore_noise_rules.dart) · [Independent schedule checks](../test/ignore_noise_rules_test.dart)
 - Score v1 uses the exact number of correct directions and reports each interference condition and timeout count. Optional windows last 4.4, 3.6 or 3 seconds. The input at the deadline scores as a timeout. v18 preserves visible rows and remaining time and separates timed history. [Transfer and boundary proof](../test/ignore_noise_storage_test.dart)
 - Chrome derived all 16 Advanced answers from the rendered arrow labels. One deliberate flanker response yielded 94/100. Keyboard, wrong-answer reload, timed expiry and Vietnamese review passed. Android verified the release lock. [Cue](audit-evidence/preview-ignore-noise-conflicting-en.png) · [Split result](audit-evidence/preview-ignore-noise-result-en.png) · [Vietnamese practice](audit-evidence/preview-ignore-noise-practice-vi-dark.png)
+
+## ATT10 Selective Attention
+
+- Compare the cue to a persistent target by shape and texture. The exact go/no-go quotas are 6/6, 7/9 and 8/12. Each deck includes distractors sharing either feature or neither. Seeded schedules cap every run of either class at three. [Generator](../lib/games/attention/selective_attention_rules.dart) · [Independent schedule and scoring](../test/selective_attention_rules_test.dart)
+- Score v1 averages the hit and correct-rejection fractions and reports misses and false alarms separately. Self-paced practice provides an explicit skip. Timed sessions automatically record a withheld response at the deadline, even if a tap arrives exactly then. v18 preserves the cue, remaining time and mode. [Transfer test](../test/selective_attention_storage_test.dart)
+- Chrome independently graded twenty visible cues at 90/100 with one deliberate miss and one false alarm. The timed session verified a missed target and a correct rejection. Keyboard, reload and Vietnamese review passed. Android verified the release lock. [Result](audit-evidence/preview-selective-attention-result-en.png) · [Timed review](audit-evidence/preview-selective-attention-timed-en.png)
 
 ## MUL01 Dual Task
 

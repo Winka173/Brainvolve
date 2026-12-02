@@ -50,6 +50,7 @@ import '../attention/symbol_scanner_rules.dart';
 import '../attention/focus_shift_rules.dart';
 import '../attention/target_counting_rules.dart';
 import '../attention/ignore_noise_rules.dart';
+import '../attention/selective_attention_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -717,6 +718,16 @@ enum GameDefinition {
     secondary: {SkillAxis.spatial, SkillAxis.patterns},
     generatorVersion: IgnoreNoiseDeck.generatorVersion,
     scoreVersion: IgnoreNoiseRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.position},
+    dailyTraining: false,
+  ),
+  selectiveAttention(
+    SelectiveAttentionDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.attention,
+    secondary: {SkillAxis.spatial, SkillAxis.patterns},
+    generatorVersion: SelectiveAttentionDeck.generatorVersion,
+    scoreVersion: SelectiveAttentionRun.scoreVersion,
     cues: {GameCue.shape, GameCue.position},
     dailyTraining: false,
   );
