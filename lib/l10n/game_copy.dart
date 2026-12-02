@@ -46,6 +46,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.memoryMatrix => copy.memoryMatrixTitle,
     GameDefinition.nBack => copy.nBackTitle,
     GameDefinition.symbolSequence => copy.symbolSequenceTitle,
+    GameDefinition.truthLies => copy.truthLiesTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -92,6 +93,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.memoryMatrix => copy.memoryMatrixPlay,
     GameDefinition.nBack => copy.nBackPlay,
     GameDefinition.symbolSequence => copy.symbolSequencePlay,
+    GameDefinition.truthLies => copy.truthLiesPlay,
   };
 }
 

@@ -1477,6 +1477,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _symbolSequenceSessions.discard(db, session));
 
   @override
+  Future<TruthLiesSession?> activeTruthLies() async =>
+      _truthLiesSessions.active(await _connect());
+
+  @override
+  Future<TruthLiesSession?> latestTruthLies() async =>
+      _truthLiesSessions.latest(await _connect());
+
+  @override
+  Future<TruthLiesSession> startTruthLies({
+    required int seed,
+    required TruthLiesTier tier,
+  }) => _transaction(
+    (db) => _truthLiesSessions.begin(
+      db,
+      (id) => TruthLiesSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<TruthLiesSession> saveTruthLies(
+    TruthLiesSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _truthLiesSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<TruthLiesSession> saveTruthLiesTime(
+    TruthLiesSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _truthLiesSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardTruthLies(TruthLiesSession session) =>
+      _transaction((db) => _truthLiesSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

@@ -344,6 +344,12 @@ final _symbolSequenceSessions = _ReferenceSessions(
   const SymbolSequenceConflict(),
 );
 
+final _truthLiesSessions = _ReferenceSessions(
+  TruthLiesDeck.gameId,
+  TruthLiesSession.decode,
+  const TruthLiesConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

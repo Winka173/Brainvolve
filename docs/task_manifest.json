@@ -18,11 +18,22 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 18,
+    "implementedPremiumGamesAwaitingAccess": 19,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "LOG05",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "source": "lib/games/logic/truth_lies_screen.dart",
+      "evidence": "GAME_REGISTRY.md#log05-truth-lies",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
     {
       "id": "LOG03",
       "access": "premium",
@@ -500,10 +511,10 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 337,
+    "automatedTestsPassed": 341,
     "latestVerificationDate": "2026-12-02",
     "generatedBoardsChecked": 15225,
-    "generatedDecksChecked": 111000,
+    "generatedDecksChecked": 114000,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
@@ -549,7 +560,8 @@
       "MEM18": {"hit": 91, "found": 93},
       "MEM19": {"hit": 117, "found": 120},
       "MEM20": {"hit": 95, "found": 106},
-      "LOG03": {"hit": 53, "found": 54}
+      "LOG03": {"hit": 53, "found": 54},
+      "LOG05": {"hit": 112, "found": 156}
     },
     "sharedCueRecallLineCoverage": {"hit": 54, "found": 55},
     "pureDomainCoverage": {
@@ -619,6 +631,7 @@
     "memoryMatrix": "chrome_debug_preview_24_of_25_96_timed_concealment_exact_position_shape_and_texture_recovery_vi_practice_v18_android_release_lock",
     "nBack": "chrome_debug_preview_17_of_18_96_balanced_accuracy_timeout_exact_cue_and_response_recovery_vi_dual_practice_v18_android_release_lock",
     "symbolSequence": "chrome_debug_preview_9_of_10_90_independent_operator_derivation_exact_review_recovery_vi_practice_v18_android_release_lock",
+    "truthLies": "chrome_debug_preview_35_of_36_97_exhaustive_rendered_clause_proof_role_edit_and_exact_recovery_vi_practice_v18_android_release_lock",
     "playBilling": "isolated_android_emulator_connectivity_verified",
     "settingsRecovery": "verified_chrome_reload_android_force_stop_and_sqlite_v4_upgrade",
     "memoryDifficultySuggestion": "live_chrome_opt_in_after_three_real_completed_self_paced_results",
@@ -660,7 +673,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All 25 required free games are playable with Free Play and Practice. Eighteen premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory mechanics are implemented. Gameplay implementation remains for 112 premium games. Local Daily Training supports nine. No game has production acceptance.",
+      "evidence": "All 25 required free games are playable with Free Play and Practice. Nineteen premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory mechanics are implemented. Gameplay implementation remains for 111 premium games. Local Daily Training supports nine. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -732,7 +745,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "337 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Eighteen premium games passed debug runtime and mobile release lock checks. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "341 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Nineteen premium games passed debug runtime and mobile release lock checks. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -1009,6 +1022,15 @@
       "verification": "verified_chrome_accessibility_and_keyboard_regression",
       "evidence": "Chrome exposed read-only words as checkboxes and reported an inactive text editing assertion after the last word. Plain text and a separate filled state removed both. Replayed keyboard input and Vietnamese practice completed without console exceptions.",
       "report": "PRODUCTION_AUDIT.md#aud-045"
+    },
+    {
+      "id": "AUD-046",
+      "priority": "P2",
+      "title": "Truth & Lies merged the entire review card into its speaker heading",
+      "status": "resolved",
+      "verification": "verified_chrome_heading_semantics_and_vietnamese_feedback",
+      "evidence": "Chrome announced the speaker and all review text as a single heading. An explicit semantics boundary restored the exact speaker heading. The separate role explanation remained readable in the Vietnamese retest.",
+      "report": "PRODUCTION_AUDIT.md#aud-046"
     }
   ],
   "nextTask": {
@@ -1017,5 +1039,5 @@
     "details": "Use the verified 10001-session boundary, with assessed sessions, unfinished games, Garden and progression. Design bounded raw backup parts as a validated set with a transactional restore. Numbered score-history CSV and JSON export has independent verification under AUD-044.",
     "handoff": "NEXT_ACTIONS.md"
   },
-  "nextCatalogTask": {"id": "LOG05", "title": "Truth & Lies", "handoff": "NEXT_ACTIONS.md"}
+  "nextCatalogTask": {"id": "LOG07", "title": "Constraint Puzzle", "handoff": "NEXT_ACTIONS.md"}
 }
