@@ -7,6 +7,7 @@ import '../math/multiplication_rush_session.dart';
 import '../math/quick_subtraction_session.dart';
 import '../memory/card_match_session.dart';
 import '../memory/sequence_recall_session.dart';
+import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
 import '../problem_solving/tower_hanoi_session.dart';
 import '../spatial/cube_counting_session.dart';
@@ -26,4 +27,5 @@ abstract interface class ExpansionGameStore
         CubeCountingStore,
         QuickMatchStore,
         HanoiStore,
-        ShapeSequenceStore {}
+        ShapeSequenceStore,
+        TaskSwitchingStore {}

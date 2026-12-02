@@ -186,6 +186,7 @@ class _ChoiceTrainingScreenState<
     }
     if (_practice) {
       setState(() => _run!.apply(action));
+      if (action == ChoiceRun.advanceAction) _top();
       _feedback();
       return;
     }
@@ -449,7 +450,7 @@ class _ChoiceTrainingScreenState<
           onPressed: locked
               ? null
               : () {
-                  if (_practice) {
+                  if (_practice && run.complete) {
                     _setup();
                   } else if (run.complete) {
                     setState(() => _stage = _Stage.result);
@@ -460,7 +461,7 @@ class _ChoiceTrainingScreenState<
                   }
                 },
           child: Text(
-            _practice
+            _practice && run.complete
                 ? copy.practiceDone
                 : run.complete
                 ? copy.viewResults

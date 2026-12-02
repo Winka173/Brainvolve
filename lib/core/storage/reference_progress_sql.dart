@@ -296,6 +296,12 @@ final _waterSessions = _ReferenceSessions(
   const WaterSessionConflict(),
 );
 
+final _taskSwitches = _ReferenceSessions(
+  SwitchingDeck.gameId,
+  TaskSwitchingSession.decode,
+  const TaskSwitchingConflict(),
+);
+
 final _shapeSequences = _ReferenceSessions(
   ShapeSequenceDeck.gameId,
   ShapeSequenceSession.decode,

@@ -20,7 +20,7 @@ GAME_TITLES = (
     "Pattern Matrix", "Dual Task", "Sequence Recall", "Card Match", "Number Sequence",
     "Odd One Out", "Mini Sudoku", "Focus Target", "Visual Search", "Quick Subtraction",
     "Multiplication Rush", "Cube Counting", "Quick Match", "Tower of Hanoi",
-    "Shape Sequence",
+    "Shape Sequence", "Task Switching",
 )
 
 

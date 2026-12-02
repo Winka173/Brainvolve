@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. Twenty-three free games now play end to end, including ten references and thirteen expansion games. Zero games have passed the production acceptance gates. The production directive specifies the remaining 132 games. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. Twenty-four free games now play end to end, including ten references and fourteen expansion games. Zero games have passed the production acceptance gates. The production directive specifies the remaining 131 games. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -25,6 +25,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | PRB02 | Problem solving | Water Sort | Free | Shape-coded tubes, reversible legal pours, a fixed practice board, three tiers and saved board and undo history. |
 | PRB01 | Problem solving | Tower of Hanoi | Free | Transfer three, four or five disks under strict size rules, with exact undo recovery and scores based on efficiency. |
 | PAT02 | Patterns | Shape Sequence | Free | Choose the next tile in a stated repeating rhythm by comparing its shape, count and optional fill. |
+| MUL09 | Multitasking | Task Switching | Free | Classify numbers under two explicitly cued rules with separate accuracy for changed and repeated rules. |
 | PAT01 | Patterns | Pattern Matrix | Free | Three fixed tiers, independently unique shape, quantity and fill matrices, per-attribute explanations and saved answers. |
 | MUL01 | Multitasking | Dual Task | Free | Concurrent spatial matching and parity, separate accuracy, misses and timing metrics, untimed practice and saved pairs. |
 
@@ -186,3 +187,9 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Score v1 is the rounded fraction of correct answers across both channels. Misses score zero. Results show separate correct and missed counts with the median of uninterrupted correct latencies for each timed channel. Accuracy and latency remain separate.
 - The timed clock starts after cue rendering and freezes during an in-app or background pause. Resuming preserves the current pair in the open process. Process termination restores the next unanswered pair after the last durable checkpoint. A pair with only one answer is replayed in full. [Rules](../lib/games/multitasking/dual_task_rules.dart) · [Storage](STORAGE_AND_MIGRATIONS.md)
 - Replay with `dart run tools/validation/replay_dual_task.dart 79 standard`. Chrome and the Android emulator independently solved the displayed cues and reopened 100/100. [Rendered play](audit-evidence/web-dual-task-active-en.png) · [Chrome recovery](audit-evidence/web-dual-task-recovery-en.png) · [Android recovery](audit-evidence/android-dual-task-recovery.png)
+
+## MUL09 Task Switching
+
+- Follow the visible rule for each number. The card asks for even or odd, or a comparison with 10. Each deck uses unique values from 1–19 and excludes 10. Set lengths are 10, 14 and 18, with 4, 8 and 13 actual rule changes. The unscored practice shows both rules. [Generator](../lib/games/multitasking/task_switching_rules.dart)
+- Self-paced score v1 is the rounded correct fraction. The result separates changed-rule accuracy from repeated-rule accuracy. The opening round contributes to the repeated-rule group. [Rule tests](../test/task_switching_rules_test.dart) · [Storage tests](../test/task_switching_storage_test.dart)
+- Chrome independently graded 18 values, verified 94/100 with one wrong switched trial, recovered its cue and feedback offline, transferred the result and completed both Vietnamese practice cues. Android graded all ten Starter rounds, counted four rule changes and reopened the review and 100/100 result. [Rendered cue](audit-evidence/web-task-switching-cue-en.png) · [Offline review](audit-evidence/web-task-switching-recovered-en.png) · [Vietnamese practice](audit-evidence/web-task-switching-practice-vi-dark.png) · [Android result](audit-evidence/android-task-switching-result.png)

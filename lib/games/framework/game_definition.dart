@@ -14,6 +14,7 @@ import '../memory/memory_grid_rules.dart';
 import '../memory/memory_session_store.dart';
 import '../memory/sequence_recall_rules.dart';
 import '../multitasking/dual_task_rules.dart';
+import '../multitasking/task_switching_rules.dart';
 import '../patterns/pattern_matrix_rules.dart';
 import '../patterns/shape_sequence_rules.dart';
 import '../problem_solving/tower_hanoi_rules.dart';
@@ -267,6 +268,16 @@ enum GameDefinition {
     generatorVersion: DualRun.generatorVersion,
     scoreVersion: DualRun.scoreVersion,
     cues: {GameCue.position, GameCue.shape, GameCue.number},
+  ),
+  taskSwitching(
+    SwitchingDeck.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.multitasking,
+    secondary: {SkillAxis.attention, SkillAxis.math},
+    generatorVersion: SwitchingDeck.generatorVersion,
+    scoreVersion: SwitchingRun.scoreVersion,
+    cues: {GameCue.number, GameCue.word},
+    dailyTraining: false,
   );
 
   const GameDefinition(

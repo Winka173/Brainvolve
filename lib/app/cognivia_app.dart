@@ -61,6 +61,8 @@ import '../games/memory/sequence_recall_screen.dart';
 import '../games/multitasking/dual_task_rules.dart';
 import '../games/multitasking/dual_task_screen.dart';
 import '../games/multitasking/dual_task_session.dart';
+import '../games/multitasking/task_switching_rules.dart';
+import '../games/multitasking/task_switching_screen.dart';
 import '../games/patterns/pattern_matrix_rules.dart';
 import '../games/patterns/pattern_matrix_screen.dart';
 import '../games/patterns/pattern_matrix_session.dart';
@@ -421,6 +423,10 @@ class _CogniviaAppState extends State<CogniviaApp> {
     ),
     GameDefinition.shapeSequence => ShapeSequenceScreen(
       initialSeed: _seed(ShapeSequenceDeck.maxSeed),
+      store: widget.expansionStore,
+    ),
+    GameDefinition.taskSwitching => TaskSwitchingScreen(
+      initialSeed: _seed(SwitchingDeck.maxSeed),
       store: widget.expansionStore,
     ),
     GameDefinition.dual => DualTaskScreen(

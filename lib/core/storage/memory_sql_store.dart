@@ -37,6 +37,8 @@ import '../../games/memory/sequence_recall_rules.dart';
 import '../../games/memory/sequence_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
 import '../../games/multitasking/dual_task_session.dart';
+import '../../games/multitasking/task_switching_rules.dart';
+import '../../games/multitasking/task_switching_session.dart';
 import '../../games/patterns/pattern_matrix_rules.dart';
 import '../../games/patterns/pattern_matrix_session.dart';
 import '../../games/patterns/shape_sequence_rules.dart';
@@ -252,6 +254,7 @@ final class MemorySqlStore
       quickMatchSessions: await _quickMatches.export(db),
       hanoiSessions: await _hanoiSessions.export(db),
       shapeSequenceSessions: await _shapeSequences.export(db),
+      taskSwitchingSessions: await _taskSwitches.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -319,6 +322,12 @@ final class MemorySqlStore
       backup.waterSessions,
       mode,
       _shouldAdvanceOrdered<WaterSession>,
+    );
+    final taskSwitching = await _taskSwitches.restore(
+      db,
+      backup.taskSwitchingSessions,
+      mode,
+      _shouldAdvanceOrdered<TaskSwitchingSession>,
     );
     final shapeSequence = await _shapeSequences.restore(
       db,
@@ -448,6 +457,7 @@ final class MemorySqlStore
       quickMatch,
       hanoi,
       shapeSequence,
+      taskSwitching,
       dual,
       assessment,
     ];

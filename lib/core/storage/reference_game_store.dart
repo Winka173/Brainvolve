@@ -408,6 +408,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _shapeSequences.discard(db, session));
 
   @override
+  Future<TaskSwitchingSession?> activeTaskSwitching() async =>
+      _taskSwitches.active(await _connect());
+
+  @override
+  Future<TaskSwitchingSession?> latestTaskSwitching() async =>
+      _taskSwitches.latest(await _connect());
+
+  @override
+  Future<TaskSwitchingSession> startTaskSwitching({
+    required int seed,
+    required SwitchingTier tier,
+  }) => _transaction(
+    (db) => _taskSwitches.begin(
+      db,
+      (id) => TaskSwitchingSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<TaskSwitchingSession> saveTaskSwitching(
+    TaskSwitchingSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _taskSwitches.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<TaskSwitchingSession> saveTaskSwitchingTime(
+    TaskSwitchingSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _taskSwitches.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardTaskSwitching(TaskSwitchingSession session) =>
+      _transaction((db) => _taskSwitches.discard(db, session));
+
+  @override
   Future<NumberSequenceSession?> activeNumberSequence() async =>
       _numberSequences.active(await _connect());
 

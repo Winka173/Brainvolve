@@ -51,7 +51,7 @@ def read_board(page):
     return labels, shown, rule
 
 
-def transfer(page, browser, url, viewport):
+def transfer(page, browser, url, viewport, *, game_id="PAT02", title="Shape Sequence", score=90):
     press(page, "Back")
     reveal(page, button(page, "Progress backup"))
     press(page, "Progress backup")
@@ -61,10 +61,10 @@ def transfer(page, browser, url, viewport):
     data = saved.value.path().read_bytes()
     archive = json.loads(data)
     payload = json.loads(archive["payload"])
-    assert archive["version"] == 18 and "PAT02" in payload["games"]
+    assert archive["version"] == 18 and game_id in payload["games"]
     assert archive["sha256"] == hashlib.sha256(archive["payload"].encode()).hexdigest()
     row, = payload["sessions"]
-    assert row["game"] == "PAT02" and row["completedMs"] and row["activeMs"] > 0
+    assert row["game"] == game_id and row["completedMs"] and row["activeMs"] > 0
 
     restored, external, errors = start_page(browser, url, viewport=viewport, locale="en-US")
     reveal(restored, button(restored, "Progress backup"))
@@ -77,10 +77,11 @@ def transfer(page, browser, url, viewport):
     press(restored, "Merge with local progress")
     expect(restored.get_by_text(re.compile(r"^Imported 1 .* Updated 0$")).last).to_be_visible()
     press(restored, "Back")
-    press(restored, "Play Shape Sequence")
+    press(restored, f"Play {title}")
     press(restored, "View last result")
-    expect(semantic_text(restored, "In-app score: 90/100")).to_be_visible()
+    expect(semantic_text(restored, f"In-app score: {score}/100")).to_be_visible()
     assert not external and not errors, (external, errors)
+    return restored, row
 
 
 def go(build, evidence):
