@@ -296,6 +296,12 @@ final _waterSessions = _ReferenceSessions(
   const WaterSessionConflict(),
 );
 
+final _reverseSequences = _ReferenceSessions(
+  ReverseSequenceDeck.gameId,
+  ReverseSequenceSession.decode,
+  const ReverseSequenceConflict(),
+);
+
 final _flashMemories = _ReferenceSessions(
   FlashMemoryDeck.gameId,
   FlashMemorySession.decode,

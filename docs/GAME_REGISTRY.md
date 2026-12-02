@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Eight premium memory games have verified gameplay in the debug preview and locked mobile release routes. The remaining 122 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Nine premium memory games have verified gameplay in the debug preview and locked mobile release routes. The remaining 121 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -35,6 +35,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MEM09 | Memory | Memory Path | Premium, locked | Reconstruct a timed orthogonal path through a grid with obstacles and alternative branches. |
 | MEM10 | Memory | Hidden Objects | Premium, locked | Restore each distinct illustrated object to its original square after a concealment interval. |
 | MEM11 | Memory | Flash Memory | Premium, locked | Inspect a scene briefly and answer an attribute question after the display is hidden. |
+| MEM12 | Memory | Reverse Sequence | Premium, locked | Reproduce an automatically presented digit sequence from last to first. |
 | PAT01 | Patterns | Pattern Matrix | Free | Three fixed tiers, independently unique shape, quantity and fill matrices, per-attribute explanations and saved answers. |
 | MUL01 | Multitasking | Dual Task | Free | Concurrent spatial matching and parity, separate accuracy, misses and timing metrics, untimed practice and saved pairs. |
 
@@ -243,6 +244,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Observe three to five groups of illustrated objects. The scene lasts 5.7, 4.8 or 4.2 seconds. After concealment, recall quantity, marking or resting surface. Each group has a distinct object family. [Scene generator](../lib/games/memory/flash_memory_rules.dart)
 - Score v1 is the rounded fraction of correct questions. Distraction options share a valid attribute domain and include the one true answer. [Scene oracle](../test/flash_memory_rules_test.dart) · [Portable grading](../test/flash_memory_storage_test.dart)
 - Chrome debug preview verified 83/100, exact interruption recovery and dark Vietnamese practice. Android verified the release lock. [Scene](audit-evidence/preview-flash-memory-study-en.png) · [Vietnamese scene](audit-evidence/preview-flash-memory-practice-vi-dark.png)
+
+## MEM12 Reverse Sequence
+
+- Digits appear in timed succession. Tiers use 3–8 digits, 5–8 available digits and 790–1,200 ms per visible cue. Every generated string differs from its reversal. [Generator](../lib/games/memory/reverse_sequence_rules.dart)
+- Score v1 compares each entered position with the reverse of the shown sequence. The review shows the source, expected and entered orders. A durable cue index and ordered input permit exact replay. [Independent oracle](../test/reverse_sequence_rules_test.dart) · [Backup proof](../test/reverse_sequence_storage_test.dart)
+- Chrome debug preview verified a forward-order penalty, 85/100, exact playback and input recovery and a 4/4 Vietnamese practice. Android verified the release lock. [Resumed entry](audit-evidence/preview-reverse-sequence-recovered-en.png) · [Vietnamese result](audit-evidence/preview-reverse-sequence-practice-vi-dark.png)
 
 ## MUL01 Dual Task
 

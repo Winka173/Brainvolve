@@ -46,6 +46,8 @@ import '../../games/memory/number_recall_rules.dart';
 import '../../games/memory/number_recall_session.dart';
 import '../../games/memory/object_recall_rules.dart';
 import '../../games/memory/object_recall_session.dart';
+import '../../games/memory/reverse_sequence_rules.dart';
+import '../../games/memory/reverse_sequence_session.dart';
 import '../../games/memory/card_match_session.dart';
 import '../../games/memory/memory_grid_rules.dart';
 import '../../games/memory/memory_session_store.dart';
@@ -282,6 +284,7 @@ final class MemorySqlStore
       memoryPathSessions: await _memoryPaths.export(db),
       hiddenObjectsSessions: await _hiddenObjects.export(db),
       flashMemorySessions: await _flashMemories.export(db),
+      reverseSequenceSessions: await _reverseSequences.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -349,6 +352,12 @@ final class MemorySqlStore
       backup.waterSessions,
       mode,
       _shouldAdvanceOrdered<WaterSession>,
+    );
+    final reverseSequence = await _reverseSequences.restore(
+      db,
+      backup.reverseSequenceSessions,
+      mode,
+      _shouldAdvanceOrdered<ReverseSequenceSession>,
     );
     final flashMemory = await _flashMemories.restore(
       db,
@@ -548,6 +557,7 @@ final class MemorySqlStore
       memoryPath,
       hiddenObjects,
       flashMemory,
+      reverseSequence,
       dual,
       assessment,
     ];

@@ -3,6 +3,7 @@ import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/core/storage/progress_database_native.dart'
     if (dart.library.js_interop) 'package:cognivia/core/storage/progress_database_web.dart';
 import 'package:cognivia/games/memory/object_recall_screen.dart';
+import 'package:cognivia/games/memory/reverse_sequence_screen.dart';
 import 'package:cognivia/games/memory/number_recall_screen.dart';
 import 'package:cognivia/games/memory/color_recall_screen.dart';
 import 'package:cognivia/games/memory/face_name_screen.dart';
@@ -38,6 +39,7 @@ void main() {
         'MEM09' => MemoryPathScreen(initialSeed: 61, store: store),
         'MEM10' => HiddenObjectsScreen(initialSeed: 61, store: store),
         'MEM11' => FlashMemoryScreen(initialSeed: 61, store: store),
+        'MEM12' => ReverseSequenceScreen(initialSeed: 61, store: store),
         _ => ObjectRecallScreen(initialSeed: 61, store: store),
       },
     ),

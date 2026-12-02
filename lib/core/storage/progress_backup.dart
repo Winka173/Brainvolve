@@ -44,6 +44,8 @@ import '../../games/memory/number_recall_rules.dart';
 import '../../games/memory/number_recall_session.dart';
 import '../../games/memory/object_recall_rules.dart';
 import '../../games/memory/object_recall_session.dart';
+import '../../games/memory/reverse_sequence_rules.dart';
+import '../../games/memory/reverse_sequence_session.dart';
 import '../../games/memory/card_match_session.dart';
 import '../../games/memory/memory_grid_rules.dart';
 import '../../games/memory/memory_session_store.dart';
@@ -131,6 +133,7 @@ final class ProgressBackup {
     Iterable<MemoryPathSession>? memoryPathSessions,
     Iterable<HiddenObjectsSession>? hiddenObjectsSessions,
     Iterable<FlashMemorySession>? flashMemorySessions,
+    Iterable<ReverseSequenceSession>? reverseSequenceSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -168,6 +171,7 @@ final class ProgressBackup {
          memoryPathSessions,
          hiddenObjectsSessions,
          flashMemorySessions,
+         reverseSequenceSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -202,6 +206,7 @@ final class ProgressBackup {
              memoryPathSessions != null ||
              hiddenObjectsSessions != null ||
              flashMemorySessions != null ||
+             reverseSequenceSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -240,7 +245,8 @@ final class ProgressBackup {
     Iterable<SoundMemorySession>? soundMemorySessions,
     Iterable<MemoryPathSession>? memoryPathSessions,
     Iterable<HiddenObjectsSession>? hiddenObjectsSessions,
-    Iterable<FlashMemorySession>? flashMemorySessions, {
+    Iterable<FlashMemorySession>? flashMemorySessions,
+    Iterable<ReverseSequenceSession>? reverseSequenceSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -250,6 +256,9 @@ final class ProgressBackup {
            ? null
            : List.unmodifiable(additionAssessments),
        _scoped = scoped,
+       reverseSequenceSessions = reverseSequenceSessions == null
+           ? null
+           : List.unmodifiable(reverseSequenceSessions),
        flashMemorySessions = flashMemorySessions == null
            ? null
            : List.unmodifiable(flashMemorySessions),
@@ -440,6 +449,7 @@ final class ProgressBackup {
     MemoryPathDeck.gameId,
     HiddenObjectsDeck.gameId,
     FlashMemoryDeck.gameId,
+    ReverseSequenceDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -488,6 +498,7 @@ final class ProgressBackup {
   final List<MemoryPathSession>? memoryPathSessions;
   final List<HiddenObjectsSession>? hiddenObjectsSessions;
   final List<FlashMemorySession>? flashMemorySessions;
+  final List<ReverseSequenceSession>? reverseSequenceSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -546,6 +557,7 @@ final class ProgressBackup {
     MemoryPathDeck.gameId: ?memoryPathSessions,
     HiddenObjectsDeck.gameId: ?hiddenObjectsSessions,
     FlashMemoryDeck.gameId: ?flashMemorySessions,
+    ReverseSequenceDeck.gameId: ?reverseSequenceSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -779,6 +791,7 @@ final class ProgressBackup {
     final memoryPaths = <MemoryPathSession>[];
     final hiddenObjects = <HiddenObjectsSession>[];
     final flashMemories = <FlashMemorySession>[];
+    final reverseSequences = <ReverseSequenceSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -942,6 +955,10 @@ final class ProgressBackup {
         flashMemories.add(FlashMemorySession.decode(value));
         continue;
       }
+      if (value['game'] == ReverseSequenceDeck.gameId) {
+        reverseSequences.add(ReverseSequenceSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -1055,6 +1072,7 @@ final class ProgressBackup {
       games.contains(MemoryPathDeck.gameId) ? memoryPaths : null,
       games.contains(HiddenObjectsDeck.gameId) ? hiddenObjects : null,
       games.contains(FlashMemoryDeck.gameId) ? flashMemories : null,
+      games.contains(ReverseSequenceDeck.gameId) ? reverseSequences : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

@@ -45,12 +45,15 @@ class CueRecallRun<T> implements RoundRun {
   int get perfect => _perfect;
   CueRecallPhase get phase => _phase;
   CueRecallRound<T> get puzzle => rounds[round];
+  List<T> get expectedOrder => puzzle.cues;
   T get currentCue => puzzle.cues[cueIndex];
   List<T> get answer => List.unmodifiable(_answer);
   int get opportunities =>
       rounds.fold(0, (sum, round) => sum + round.cues.length);
-  int get roundHits =>
-      _answer.indexed.where((pair) => pair.$2 == puzzle.cues[pair.$1]).length;
+  int get roundHits {
+    final expected = expectedOrder;
+    return _answer.indexed.where((pair) => pair.$2 == expected[pair.$1]).length;
+  }
 
   @override
   bool canApply(String action) {

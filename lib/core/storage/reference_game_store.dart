@@ -632,6 +632,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _hiddenObjects.discard(db, session));
 
   @override
+  Future<ReverseSequenceSession?> activeReverseSequence() async =>
+      _reverseSequences.active(await _connect());
+
+  @override
+  Future<ReverseSequenceSession?> latestReverseSequence() async =>
+      _reverseSequences.latest(await _connect());
+
+  @override
+  Future<ReverseSequenceSession> startReverseSequence({
+    required int seed,
+    required ReverseSequenceTier tier,
+  }) => _transaction(
+    (db) => _reverseSequences.begin(
+      db,
+      (id) => ReverseSequenceSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<ReverseSequenceSession> saveReverseSequence(
+    ReverseSequenceSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _reverseSequences.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<ReverseSequenceSession> saveReverseSequenceTime(
+    ReverseSequenceSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _reverseSequences.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardReverseSequence(ReverseSequenceSession session) =>
+      _transaction((db) => _reverseSequences.discard(db, session));
+
+  @override
   Future<FlashMemorySession?> activeFlashMemory() async =>
       _flashMemories.active(await _connect());
 

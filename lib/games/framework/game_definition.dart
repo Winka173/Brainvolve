@@ -22,6 +22,7 @@ import '../memory/memory_session_store.dart';
 import '../memory/sequence_recall_rules.dart';
 import '../memory/sound_memory_rules.dart';
 import '../memory/object_recall_rules.dart';
+import '../memory/reverse_sequence_rules.dart';
 import '../multitasking/dual_task_rules.dart';
 import '../multitasking/task_switching_rules.dart';
 import '../patterns/pattern_matrix_rules.dart';
@@ -377,6 +378,16 @@ enum GameDefinition {
     generatorVersion: FlashMemoryDeck.generatorVersion,
     scoreVersion: FlashMemoryRun.scoreVersion,
     cues: {GameCue.icon, GameCue.word, GameCue.number},
+    dailyTraining: false,
+  ),
+  reverseSequence(
+    ReverseSequenceDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.memory,
+    secondary: {SkillAxis.attention, SkillAxis.multitasking},
+    generatorVersion: ReverseSequenceDeck.generatorVersion,
+    scoreVersion: ReverseSequenceRun.scoreVersion,
+    cues: {GameCue.number, GameCue.position},
     dailyTraining: false,
   );
 

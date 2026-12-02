@@ -36,6 +36,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.memoryPath => copy.memoryPathTitle,
     GameDefinition.hiddenObjects => copy.hiddenObjectsTitle,
     GameDefinition.flashMemory => copy.flashMemoryTitle,
+    GameDefinition.reverseSequence => copy.reverseSequenceTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -72,6 +73,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.memoryPath => copy.memoryPathPlay,
     GameDefinition.hiddenObjects => copy.hiddenObjectsPlay,
     GameDefinition.flashMemory => copy.flashMemoryPlay,
+    GameDefinition.reverseSequence => copy.reverseSequencePlay,
   };
 }
 
