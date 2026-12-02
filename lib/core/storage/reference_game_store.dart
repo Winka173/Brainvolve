@@ -1144,6 +1144,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _wordRecalls.discard(db, session));
 
   @override
+  Future<DualMemorySession?> activeDualMemory() async =>
+      _dualMemorys.active(await _connect());
+
+  @override
+  Future<DualMemorySession?> latestDualMemory() async =>
+      _dualMemorys.latest(await _connect());
+
+  @override
+  Future<DualMemorySession> startDualMemory({
+    required int seed,
+    required DualMemoryTier tier,
+  }) => _transaction(
+    (db) => _dualMemorys.begin(
+      db,
+      (id) => DualMemorySession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<DualMemorySession> saveDualMemory(
+    DualMemorySession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _dualMemorys.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<DualMemorySession> saveDualMemoryTime(
+    DualMemorySession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _dualMemorys.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardDualMemory(DualMemorySession session) =>
+      _transaction((db) => _dualMemorys.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

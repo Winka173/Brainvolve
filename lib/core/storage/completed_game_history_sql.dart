@@ -15,7 +15,7 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
                        '${ObjectRecallDeck.gameId}', '${NumberRecallDeck.gameId}', '${ColorRecallDeck.gameId}',
                        '${FaceNameDeck.gameId}', '${SoundMemoryDeck.gameId}', '${MemoryPathDeck.gameId}',
                        '${HiddenObjectsDeck.gameId}', '${FlashMemoryDeck.gameId}', '${ReverseSequenceDeck.gameId}',
-                       '${SymbolRecallDeck.gameId}', '${StoryRecallDeck.gameId}', '${WordRecallDeck.gameId}')
+                       '${SymbolRecallDeck.gameId}', '${StoryRecallDeck.gameId}', '${WordRecallDeck.gameId}', '${DualMemoryDeck.gameId}')
       AND json_type(snapshot, '\$.activeMs') = 'integer'
       AND json_extract(snapshot, '\$.activeMs') BETWEEN 0 AND ${ActiveTrainingClock.maxMilliseconds}
     THEN json_extract(snapshot, '\$.activeMs') END
@@ -309,6 +309,10 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
       ),
       GameDefinition.wordRecall => (
         score: _wordRecalls._decodeRow(row).replay().points,
+        timed: false,
+      ),
+      GameDefinition.dualMemory => (
+        score: _dualMemorys._decodeRow(row).replay().points,
         timed: false,
       ),
       GameDefinition.shapeSequence => (

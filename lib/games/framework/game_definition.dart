@@ -23,6 +23,7 @@ import '../memory/sequence_recall_rules.dart';
 import '../memory/sound_memory_rules.dart';
 import '../memory/story_recall_rules.dart';
 import '../memory/word_recall_rules.dart';
+import '../memory/dual_memory_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -421,6 +422,16 @@ enum GameDefinition {
     generatorVersion: WordRecallDeck.generatorVersion,
     scoreVersion: WordRecallRun.scoreVersion,
     cues: {GameCue.word},
+    dailyTraining: false,
+  ),
+  dualMemory(
+    DualMemoryDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.memory,
+    secondary: {SkillAxis.attention, SkillAxis.spatial},
+    generatorVersion: DualMemoryDeck.generatorVersion,
+    scoreVersion: DualMemoryRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.number},
     dailyTraining: false,
   );
 

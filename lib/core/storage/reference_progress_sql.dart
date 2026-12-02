@@ -308,6 +308,12 @@ final _wordRecalls = _ReferenceSessions(
   const WordRecallConflict(),
 );
 
+final _dualMemorys = _ReferenceSessions(
+  DualMemoryDeck.gameId,
+  DualMemorySession.decode,
+  const DualMemoryConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
