@@ -371,5 +371,15 @@
   "feedbackSound": "Âm thanh trò chơi",
   "feedbackSoundHelp": "Phát âm phản hồi ngắn trong Lưới trí nhớ.",
   "feedbackSoundPreview": "Nghe thử",
-  "feedbackSoundUnavailable": "Thiết bị này không phát được âm thanh."
+  "feedbackSoundUnavailable": "Thiết bị này không phát được âm thanh.",
+  "historyTitle": "Lịch sử chơi",
+  "historyAllGames": "Tất cả trò chơi",
+  "historyLoading": "Đang tải các lượt đã hoàn thành",
+  "historyLoadFailed": "Không thể mở các kết quả đã lưu.",
+  "historyEmpty": "Các lượt đã hoàn thành sẽ xuất hiện ở đây.",
+  "historyLoadMore": "Tải các lượt cũ hơn",
+  "historyTimed": "Có giới hạn thời gian",
+  "historySelfPaced": "Tự điều chỉnh",
+  "historyDateTime": "{date} · {time}",
+  "historyTierMode": "{tier} · {mode}"
 }

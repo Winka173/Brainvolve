@@ -53,6 +53,7 @@ void main() {
           patternStore: store,
           dualStore: store,
           settingsStore: store,
+          historyStore: store,
           backupStore: store,
           backupFiles: files,
         ),

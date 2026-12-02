@@ -8,9 +8,11 @@ import '../core/design/cognivia_theme.dart';
 import '../core/design/game_icons.dart';
 import '../core/storage/app_settings.dart';
 import '../core/storage/backup_files.dart';
+import '../core/storage/game_history.dart';
 import '../core/storage/progress_backup.dart';
 import '../features/backup/progress_backup_screen.dart';
 import '../features/library/game_library_screen.dart';
+import '../features/insights/history_screen.dart';
 import '../features/settings/settings_controller.dart';
 import '../features/settings/settings_screen.dart';
 import '../games/attention/color_conflict_rules.dart';
@@ -60,6 +62,7 @@ class CogniviaApp extends StatefulWidget {
     required this.patternStore,
     required this.dualStore,
     required this.settingsStore,
+    required this.historyStore,
     required this.backupStore,
     required this.backupFiles,
   });
@@ -75,6 +78,7 @@ class CogniviaApp extends StatefulWidget {
   final PatternSessionStore patternStore;
   final DualSessionStore dualStore;
   final AppSettingsStore settingsStore;
+  final GameHistoryStore historyStore;
   final ProgressBackupStore backupStore;
   final BackupFiles backupFiles;
 
@@ -173,6 +177,11 @@ class _CogniviaAppState extends State<CogniviaApp> {
         home: _Home(
           openGame: _screenForGame,
           openBackup: _openBackup,
+          openHistory: (context) => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => HistoryScreen(store: widget.historyStore),
+            ),
+          ),
           openSettings: (context) => Navigator.of(context).push(
             MaterialPageRoute<void>(
               builder: (_) => SettingsScreen(
@@ -244,6 +253,7 @@ class _Home extends StatelessWidget {
     required this.onLocaleChanged,
     required this.openGame,
     required this.openBackup,
+    required this.openHistory,
     required this.openSettings,
     required this.settingsBusy,
   });
@@ -251,6 +261,7 @@ class _Home extends StatelessWidget {
   final ValueChanged<Locale> onLocaleChanged;
   final Widget Function(GameDefinition) openGame;
   final ValueChanged<BuildContext> openBackup;
+  final ValueChanged<BuildContext> openHistory;
   final ValueChanged<BuildContext> openSettings;
   final bool settingsBusy;
 
@@ -262,6 +273,11 @@ class _Home extends StatelessWidget {
     final actions = [
       for (final game in GameDefinition.values)
         _launchButton(context, copy, game),
+      OutlinedButton.icon(
+        onPressed: () => openHistory(context),
+        icon: const Icon(Icons.history_rounded),
+        label: Text(copy.historyTitle),
+      ),
       TextButton.icon(
         onPressed: () => openBackup(context),
         icon: const Icon(Icons.inventory_2_outlined),

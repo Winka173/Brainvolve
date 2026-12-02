@@ -394,3 +394,18 @@ Memory Grid now reads its latest comparable completed self-paced sessions and pr
 ## AUD-010 follow-up · Original audible feedback
 
 The first audio increment includes three original short PCM clips with reproducible source and recorded SHA-256 hashes. Memory Grid uses outcome-specific cues and a completion cue. Settings provides an independent opt-in with preview. Chrome finished actual playback from both the preview and game feedback and restored the enabled setting after reload. Android AudioService recorded a native SoundPool voice starting from the release build's preview. Windows compiled and opened the native window with its local audio bridge. The iOS bridge remains unbuilt in this environment. All 118 automated tests passed. Physical listening and timing, audio in the other nine games, music, haptics, category palettes, and garden ambience remain open. [Audio guide](AUDIO_GUIDE.md) · [Assets](../assets/manifest.json) · [Chrome audio settings](audit-evidence/web-feedback-sound-settings-en.png) · [Android audio settings](audit-evidence/android-feedback-sound-settings.png)
+
+
+<a id="aud-028"></a>
+
+### AUD-028 · P1 · Saved results only exposed the latest result per game
+
+- **Evidence and reproduction** On the pre-history revision, complete multiple sessions and reopen the game. The route shows only its latest result. Older records are present in a backup but cannot be browsed in the app.
+- **Affected files** [History query](../lib/core/storage/completed_game_history_sql.dart), [history screen](../lib/features/insights/history_screen.dart) and [session database](../lib/core/storage/memory_sql_store.dart).
+- **Expected** The free edition can browse completed sessions, with original game scores, locale-aware dates, difficulty and timed status.
+- **Actual** SQLite preserved older raw inputs. No player-facing history combined the two session schemas.
+- **Remediation and retest** Added indexed, bounded history pages for the ten game formats. Recompute results from saved inputs and filter by title. A same-timestamp regression crosses both tables without skipping or duplicating a result. Chrome and Android each completed a real 500/500 session and opened the saved row. Chrome also verified the empty state and title filter. Personal bests, trends, time aggregation and CSV export remain open. [Chrome evidence](audit-evidence/web-session-history-en.png) · [Android evidence](audit-evidence/android-session-history.png)
+
+## AUD-011 follow-up · Measured local Web baseline
+
+In an unthrottled loopback release test, five fresh Chrome contexts reached the enabled home launch in a median 422.4 ms. Memory Grid setup was actionable at a median 678.8 ms. The benchmark recorded 211 visible animation-frame intervals during five solved rounds. The p95 interval was 5.6 ms, with a 27.9 ms maximum. It collected no LCP value from the rendered CanvasKit app. These are desktop browser measurements. Physical mobile frame duration, sustained memory and battery behavior still need device measurements. [Raw measurements](audit-evidence/web-local-performance.json) · [Method and limitations](QA_REPORT.md#local-web-performance-baseline)

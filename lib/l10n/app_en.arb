@@ -835,5 +835,35 @@
   "feedbackSound": "Game sounds",
   "feedbackSoundHelp": "Play short Memory Grid feedback sounds.",
   "feedbackSoundPreview": "Preview sound",
-  "feedbackSoundUnavailable": "Sound could not play on this device."
+  "feedbackSoundUnavailable": "Sound could not play on this device.",
+  "historyTitle": "Session history",
+  "historyAllGames": "All games",
+  "historyLoading": "Loading completed sessions",
+  "historyLoadFailed": "Saved results couldn’t be opened.",
+  "historyEmpty": "Completed sessions will appear here.",
+  "historyLoadMore": "Load older sessions",
+  "historyTimed": "Timed",
+  "historySelfPaced": "Self-paced",
+  "historyDateTime": "{date} · {time}",
+  "historyTierMode": "{tier} · {mode}",
+  "@historyDateTime": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@historyTierMode": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  }
 }

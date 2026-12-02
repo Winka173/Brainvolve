@@ -134,7 +134,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 118,
+    "automatedTestsPassed": 119,
     "generatedBoardsChecked": 15000,
     "generatedDecksChecked": 6000,
     "generatedReactionPlansChecked": 3000,
@@ -176,7 +176,9 @@
     "playBilling": "isolated_android_emulator_connectivity_verified",
     "settingsRecovery": "verified_chrome_reload_android_force_stop_and_sqlite_v4_upgrade",
     "memoryDifficultySuggestion": "live_chrome_opt_in_after_three_real_completed_self_paced_results",
-    "audioPlayback": "chrome_media_ended_and_android_native_soundpool_start"
+    "audioPlayback": "chrome_media_ended_and_android_native_soundpool_start",
+    "completedHistory": "real_chrome_and_android_completed_memory_scores_and_automated_cross_schema_paging",
+    "localWebPerformance": "audit-evidence/web-local-performance.json"
   },
   "findings": [
     {
@@ -240,7 +242,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Memory Grid recommends adjacent tiers after verified comparable recent self-paced results. Full adaptive training, insights, progression and Mind Garden remain open.",
+      "evidence": "Memory Grid suggests tiers from comparable results and the shared history lists completed sessions. Full adaptive training, insights, progression and Mind Garden remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-008"
     },
     {
@@ -264,7 +266,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "118 tests passed and ten games have Chrome and Android rendered evidence. Full catalog coverage and hardware profiling remain.",
+      "evidence": "119 tests passed. A measured desktop Chrome baseline covers app readiness and frame intervals. Full catalog coverage and hardware profiling remain.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -394,12 +396,20 @@
       "verification": "reproduced_and_retested",
       "evidence": "Chrome and Android persisted language, theme, text size and motion. Schema v4 upgrade retained all ten games and kept the scoped backup contract.",
       "report": "PRODUCTION_AUDIT.md#aud-027"
+    },
+    {
+      "id": "AUD-028",
+      "priority": "P1",
+      "status": "in_progress",
+      "verification": "reproduced_and_retested",
+      "evidence": "Indexed history replays raw results and supports bounded paging. Chrome and Android showed a real completed score. Personal bests, trend summaries and CSV export remain.",
+      "report": "PRODUCTION_AUDIT.md#aud-028"
     }
   ],
   "nextTask": {
     "id": "AUD-002",
-    "title": "Expose shared completed-game history",
-    "details": "Read both existing SQLite session tables without changing raw inputs. Provide bounded pagination, an honest empty state, localized scores, date and play-mode labels. Then add personal bests and progression.",
+    "title": "Build the persistent Mind Garden starter slice",
+    "details": "Connect validated training milestones to free inventory. Verify collision, move, turn, storage, undo, restart, and the rendered experience.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

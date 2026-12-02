@@ -5,6 +5,7 @@ import 'package:drift/drift.dart';
 
 import '../../games/attention/color_conflict_rules.dart';
 import '../../games/attention/color_conflict_session.dart';
+import '../../games/framework/game_definition.dart';
 import '../../games/framework/reference_session.dart';
 import '../../games/language/word_builder_rules.dart';
 import '../../games/language/word_builder_session.dart';
@@ -25,13 +26,15 @@ import '../../games/spatial/mental_rotation_session.dart';
 import '../../games/speed/reaction_tap_rules.dart';
 import '../../games/speed/reaction_tap_session.dart';
 import 'app_settings.dart';
+import 'game_history.dart';
 import 'progress_backup.dart';
 
+part 'completed_game_history_sql.dart';
 part 'reference_game_store.dart';
 part 'reference_progress_sql.dart';
 
 final class MemorySqlStore
-    with _ReferenceGameStore
+    with _ReferenceGameStore, _CompletedGameHistoryStore
     implements MemorySessionStore, ProgressBackupStore, AppSettingsStore {
   MemorySqlStore(QueryExecutor executor) : this.open(() => executor);
 
@@ -497,7 +500,7 @@ final class _SessionDatabase extends GeneratedDatabase {
   _SessionDatabase(super.executor);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   static const _createCompletionIndex = '''
     CREATE INDEX memory_completed_by_time ON memory_sessions (completed_ms DESC, sequence DESC)
@@ -531,10 +534,11 @@ final class _SessionDatabase extends GeneratedDatabase {
       ''');
       await customStatement(_createCompletionIndex);
       await _createReferenceSessions();
+      await _createGlobalHistoryIndex();
       await _createSettings();
     }),
     onUpgrade: (_, from, to) => transaction(() async {
-      if (from < 1 || from >= 5 || to != 5) {
+      if (from < 1 || from >= 6 || to != 6) {
         throw StateError('Unsupported progress database schema.');
       }
       if (from == 1) {
@@ -542,9 +546,10 @@ final class _SessionDatabase extends GeneratedDatabase {
         await customStatement(_createCompletionIndex);
       }
       if (from < 3) await _createReferenceSessions();
+      await _createGlobalHistoryIndex();
       if (from < 4) {
         await _createSettings();
-      } else {
+      } else if (from == 4) {
         await customStatement(
           'ALTER TABLE app_settings ADD COLUMN sound_effects INTEGER NOT NULL '
           'DEFAULT 0 CHECK (sound_effects IN (0, 1))',
@@ -552,6 +557,12 @@ final class _SessionDatabase extends GeneratedDatabase {
       }
     }),
   );
+
+  Future<void> _createGlobalHistoryIndex() => customStatement('''
+    CREATE INDEX reference_history_by_time
+    ON reference_sessions (completed_ms DESC, sequence DESC)
+    WHERE completed_ms IS NOT NULL
+  ''');
 
   Future<void> _createSettings() => customStatement('''
     CREATE TABLE app_settings (

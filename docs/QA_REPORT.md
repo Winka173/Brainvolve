@@ -7,7 +7,7 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Verification | Result |
 | --- | --- |
 | Dart and Flutter static analysis | No issues with the checked source, tests and replay tools |
-| Flutter test suite with coverage | 118 tests passed after the feedback audio increment |
+| Flutter test suite with coverage | 119 tests passed after the completed-history increment |
 | Independent generated-content checks | 15,000 boards, 6,000 cards and arithmetic decks, 3,000 Reaction Tap plans, 3,000 overlapping Dual Task schedules and 6,000 bilingual Word Builder racks |
 | Live Chrome | All ten references independently solved in the release builds, with narrow dark Vietnamese cases and restart evidence |
 | Android API 35 emulator | All ten references independently solved and reopened after force-stop, with offline play and native file picker evidence |
@@ -15,8 +15,14 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Chrome cold offline | Reopened a new tab after the HTTP origin stopped, restored Memory Grid and committed another round to SQLite |
 | Memory Grid recommendation | Chrome solved 15 starter boards across three sessions, reloaded, opted in and opened a five-mark self-paced Standard board |
 | Settings restart | Chrome and Android restored Vietnamese, dark theme, larger text and reduced motion |
+| Completed history | Chrome and Android recorded a real 500/500 and opened the saved session in history |
 | Feedback audio | Chrome reported actual decoded WAV playback and a persisted mute control. Android AudioService reported native SoundPool start |
 | Windows | Release build produced a native Cognivia window with the current audio bridge |
 | iOS | Runner exists. Build and physical validation are pending |
 
-The browser harnesses used local release artifacts and input events. The Web bundle containing the ten reference games and library occupied 36,532,370 bytes across its offline package. This is the package size, distinct from a device's download, frame, memory or installed-size metrics. Android produced a roughly 40 MB release APK for arm64 and x64 using local QA signing. Physical p95 frames, peak memory, battery, installed size, and cold start remain release gates. [Handoff commands](NEXT_ACTIONS.md) · [Captured screens](audit-evidence/)
+The browser harnesses used local release artifacts and input events. The Web bundle containing the ten reference games and library occupied 36,562,251 bytes across its offline package. This is the package size, distinct from a device's download, frame, memory or installed-size metrics. Android produced a roughly 40 MB release APK for arm64 and x64 using local QA signing. Physical p95 frames, peak memory, battery, installed size, and cold start remain release gates. [Handoff commands](NEXT_ACTIONS.md) · [Captured screens](audit-evidence/)
+
+
+## Local Web performance baseline
+
+Five fresh Chrome 158 contexts on Windows opened the actual 36,562,251 byte release cache package over loopback HTTP, with service workers blocked during measurement. Median time from navigation to the enabled home launch was 422.4 ms. Median time to the enabled Memory Grid setup was 678.8 ms. The five solved Memory Grid rounds in the fifth context yielded 211 animation-frame intervals, with 5.6 ms p95 and 27.9 ms maximum. The browser exposed no LCP entry for the measured CanvasKit content. The 49,956,704 byte sample is live JavaScript heap after the last round. Frame intervals are browser callback spacing and this heap excludes native graphics, WASM, workers and other renderer memory. Physical mobile frame duration and overall peak memory remain unverified. [Raw benchmark](audit-evidence/web-local-performance.json) · [Reproduction](../tools/qa/web_performance.py)

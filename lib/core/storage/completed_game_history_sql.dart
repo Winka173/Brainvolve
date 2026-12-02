@@ -1,0 +1,163 @@
+part of 'memory_sql_store.dart';
+
+mixin _CompletedGameHistoryStore implements GameHistoryStore {
+  Future<_SessionDatabase> _connect();
+
+  @override
+  Future<HistoryPage> completedHistory({
+    GameDefinition? game,
+    HistoryCursor? after,
+    int limit = 20,
+  }) async {
+    RangeError.checkValueInInterval(limit, 1, 100, 'limit');
+    final db = await _connect();
+    const memoryProjection = '''
+      SELECT 0 AS source, sequence, 'MEM01' AS game, id, completed_ms,
+        seed, generator_version, score_version, tier, self_paced, rounds,
+        round_count, NULL AS snapshot, 0 AS revision
+      FROM memory_sessions WHERE completed_ms IS NOT NULL
+    ''';
+    const referenceProjection = '''
+      SELECT 1 AS source, sequence, game, id, completed_ms,
+        NULL, NULL, NULL, NULL, NULL, NULL, NULL, snapshot, revision
+      FROM reference_sessions WHERE completed_ms IS NOT NULL
+    ''';
+    final sources = [
+      if (game == null || game == GameDefinition.memory)
+        _historySource(memoryProjection, 0, after, limit),
+      if (game != GameDefinition.memory)
+        _historySource(referenceProjection, 1, after, limit, game: game),
+    ];
+    final query = sources.map((source) => source.sql).join(' UNION ALL ');
+    final rows = await db
+        .customSelect(
+          '''
+      $query
+      ORDER BY completed_ms DESC, source DESC, sequence DESC
+      LIMIT ?
+      ''',
+          variables: [
+            for (final source in sources) ...source.variables,
+            Variable<int>(limit + 1),
+          ],
+        )
+        .get();
+    final visible = rows.take(limit);
+    return (
+      entries: List<HistoryEntry>.unmodifiable(visible.map(_historyEntry)),
+      next: rows.length <= limit ? null : _cursor(visible.last),
+    );
+  }
+
+  static ({String sql, List<Variable> variables}) _historySource(
+    String projection,
+    int source,
+    HistoryCursor? after,
+    int limit, {
+    GameDefinition? game,
+  }) {
+    final gameFilter = game == null ? '' : 'AND game = ?';
+    final cursorFilter = after == null
+        ? ''
+        : switch (source.compareTo(after.source)) {
+            -1 => 'AND completed_ms <= ?',
+            0 => 'AND (completed_ms, sequence) < (?, ?)',
+            _ => 'AND completed_ms < ?',
+          };
+    return (
+      sql:
+          '''
+        SELECT * FROM (
+          $projection $gameFilter $cursorFilter
+          ORDER BY completed_ms DESC, sequence DESC LIMIT ?
+        )
+        ''',
+      variables: [
+        if (game != null) Variable<String>(game.id),
+        if (after != null) ...[
+          Variable<int>(after.completedMs),
+          if (after.source == source) Variable<int>(after.sequence),
+        ],
+        Variable<int>(limit + 1),
+      ],
+    );
+  }
+
+  static HistoryCursor _cursor(QueryRow row) => (
+    completedMs: row.read<int>('completed_ms'),
+    source: row.read<int>('source'),
+    sequence: row.read<int>('sequence'),
+  );
+
+  static HistoryEntry _historyEntry(QueryRow row) {
+    final code = row.read<String>('game');
+    final game = GameDefinition.byId[code];
+    if (game == null) throw const FormatException('Unknown game in history.');
+    final ms = row.read<int>('completed_ms');
+    if (ms < 0 || ms > 253402300799999) {
+      throw const FormatException('Invalid game completion time.');
+    }
+    final memory = game == GameDefinition.memory;
+    final result = switch (game) {
+      GameDefinition.memory => _memoryResult(row),
+      GameDefinition.logic => _logicResult(_logicSessions._decodeRow(row)),
+      GameDefinition.color => _colorResult(_colorSessions._decodeRow(row)),
+      GameDefinition.addition => (
+        score: _additionSessions._decodeRow(row).replay().points,
+        timed: false,
+      ),
+      GameDefinition.rotation => (
+        score: _rotationSessions._decodeRow(row).replay().points,
+        timed: false,
+      ),
+      GameDefinition.reaction => (
+        score: _reactionSessions._decodeRow(row).replay().points,
+        timed: true,
+      ),
+      GameDefinition.words => (
+        score: _wordSessions._decodeRow(row).points,
+        timed: false,
+      ),
+      GameDefinition.water => (
+        score: _waterSessions._decodeRow(row).replay().points,
+        timed: false,
+      ),
+      GameDefinition.matrix => (
+        score: _patternSessions._decodeRow(row).replay().points,
+        timed: false,
+      ),
+      GameDefinition.dual => _dualResult(_dualSessions._decodeRow(row)),
+    };
+    final tier = memory
+        ? row.read<String>('tier')
+        : (jsonDecode(row.read<String>('snapshot'))
+                  as Map<String, dynamic>)['tier']
+              as String;
+    return HistoryEntry(
+      game: game,
+      id: row.read<String>('id'),
+      completedAt: DateTime.fromMillisecondsSinceEpoch(ms, isUtc: true),
+      score: result.score,
+      maximum: memory ? MemoryRun.roundCount * 100 : 100,
+      tier: tier,
+      timing: result.timed ? HistoryTiming.timed : HistoryTiming.selfPaced,
+    );
+  }
+
+  static ({int score, bool timed}) _memoryResult(QueryRow row) {
+    final session = MemorySqlStore._decodeRow(row);
+    if (!session.isComplete) {
+      throw const FormatException('Incomplete game in history.');
+    }
+    return (score: session.toRun().score, timed: !session.selfPaced);
+  }
+
+  static ({int score, bool timed}) _logicResult(LogicSession session) =>
+      (score: session.score!.points, timed: false);
+
+  static ({int score, bool timed}) _colorResult(ColorSession session) =>
+      (score: session.replay().points, timed: session.timed);
+
+  static ({int score, bool timed}) _dualResult(DualSession session) =>
+      (score: session.replay().points, timed: session.timed);
+}
