@@ -105,6 +105,8 @@ import '../../games/attention/difference_hunt_rules.dart';
 import '../../games/attention/difference_hunt_session.dart';
 import '../../games/attention/symbol_scanner_rules.dart';
 import '../../games/attention/symbol_scanner_session.dart';
+import '../../games/attention/focus_shift_rules.dart';
+import '../../games/attention/focus_shift_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -215,6 +217,7 @@ final class ProgressBackup {
     Iterable<MovingTargetSession>? movingTargetSessions,
     Iterable<DifferenceHuntSession>? differenceHuntSessions,
     Iterable<SymbolScannerSession>? symbolScannerSessions,
+    Iterable<FocusShiftSession>? focusShiftSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -280,6 +283,7 @@ final class ProgressBackup {
          movingTargetSessions,
          differenceHuntSessions,
          symbolScannerSessions,
+         focusShiftSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -342,6 +346,7 @@ final class ProgressBackup {
              movingTargetSessions != null ||
              differenceHuntSessions != null ||
              symbolScannerSessions != null ||
+             focusShiftSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -408,7 +413,8 @@ final class ProgressBackup {
     Iterable<DetectiveLogicSession>? detectiveLogicSessions,
     Iterable<MovingTargetSession>? movingTargetSessions,
     Iterable<DifferenceHuntSession>? differenceHuntSessions,
-    Iterable<SymbolScannerSession>? symbolScannerSessions, {
+    Iterable<SymbolScannerSession>? symbolScannerSessions,
+    Iterable<FocusShiftSession>? focusShiftSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -496,6 +502,9 @@ final class ProgressBackup {
        symbolScannerSessions = symbolScannerSessions == null
            ? null
            : List.unmodifiable(symbolScannerSessions),
+       focusShiftSessions = focusShiftSessions == null
+           ? null
+           : List.unmodifiable(focusShiftSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -720,6 +729,7 @@ final class ProgressBackup {
     MovingTargetDeck.gameId,
     DifferenceHuntDeck.gameId,
     SymbolScannerDeck.gameId,
+    FocusShiftDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -796,6 +806,7 @@ final class ProgressBackup {
   final List<MovingTargetSession>? movingTargetSessions;
   final List<DifferenceHuntSession>? differenceHuntSessions;
   final List<SymbolScannerSession>? symbolScannerSessions;
+  final List<FocusShiftSession>? focusShiftSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -882,6 +893,7 @@ final class ProgressBackup {
     MovingTargetDeck.gameId: ?movingTargetSessions,
     DifferenceHuntDeck.gameId: ?differenceHuntSessions,
     SymbolScannerDeck.gameId: ?symbolScannerSessions,
+    FocusShiftDeck.gameId: ?focusShiftSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1143,6 +1155,7 @@ final class ProgressBackup {
     final movingTargetSessions = <MovingTargetSession>[];
     final differenceHuntSessions = <DifferenceHuntSession>[];
     final symbolScannerSessions = <SymbolScannerSession>[];
+    final focusShiftSessions = <FocusShiftSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -1418,6 +1431,10 @@ final class ProgressBackup {
         symbolScannerSessions.add(SymbolScannerSession.decode(value));
         continue;
       }
+      if (value['game'] == FocusShiftDeck.gameId) {
+        focusShiftSessions.add(FocusShiftSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -1563,6 +1580,7 @@ final class ProgressBackup {
       games.contains(MovingTargetDeck.gameId) ? movingTargetSessions : null,
       games.contains(DifferenceHuntDeck.gameId) ? differenceHuntSessions : null,
       games.contains(SymbolScannerDeck.gameId) ? symbolScannerSessions : null,
+      games.contains(FocusShiftDeck.gameId) ? focusShiftSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

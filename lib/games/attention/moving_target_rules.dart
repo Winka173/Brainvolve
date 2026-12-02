@@ -254,8 +254,9 @@ final class MovingTargetRun implements RoundRun {
             : action == nextSwapAction && segment < puzzle.swaps.length ||
                   action == selectAction && segment == puzzle.swaps.length;
       case MovingTargetPhase.select:
-        if (action == gradeAction)
+        if (action == gradeAction) {
           return _picked.length == puzzle.marked.length;
+        }
         final slot = int.tryParse(action, radix: 36);
         return slot != null &&
             slot >= 0 &&

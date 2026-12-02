@@ -64,6 +64,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.movingTarget => copy.movingTargetTitle,
     GameDefinition.differenceHunt => copy.differenceHuntTitle,
     GameDefinition.symbolScanner => copy.symbolScannerTitle,
+    GameDefinition.focusShift => copy.focusShiftTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -128,6 +129,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.movingTarget => copy.movingTargetPlay,
     GameDefinition.differenceHunt => copy.differenceHuntPlay,
     GameDefinition.symbolScanner => copy.symbolScannerPlay,
+    GameDefinition.focusShift => copy.focusShiftPlay,
   };
 }
 

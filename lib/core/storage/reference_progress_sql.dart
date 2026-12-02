@@ -452,6 +452,12 @@ final _symbolScannerSessions = _ReferenceSessions(
   const SymbolScannerConflict(),
 );
 
+final _focusShiftSessions = _ReferenceSessions(
+  FocusShiftDeck.gameId,
+  FocusShiftSession.decode,
+  const FocusShiftConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

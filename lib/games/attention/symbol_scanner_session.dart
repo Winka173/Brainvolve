@@ -168,8 +168,9 @@ final class SymbolScannerSession
         time >= run.rowOpenedMs + tier.rowMs) {
       action = SymbolScannerRun.nextLineAction;
     }
-    if (!canEdit || !run.applyAt(action, time))
+    if (!canEdit || !run.applyAt(action, time)) {
       throw const SymbolScannerConflict();
+    }
     return SymbolScannerSession(
       id: id,
       seed: seed,
@@ -191,8 +192,9 @@ final class SymbolScannerSession
   );
 
   int _checkedTime(int measuredMs) {
-    if (completedMs != null || measuredMs < activeMs)
+    if (completedMs != null || measuredMs < activeMs) {
       throw const SymbolScannerConflict();
+    }
     return measuredMs;
   }
 

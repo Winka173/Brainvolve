@@ -47,6 +47,7 @@ import '../logic/detective_logic_rules.dart';
 import '../attention/moving_target_rules.dart';
 import '../attention/difference_hunt_rules.dart';
 import '../attention/symbol_scanner_rules.dart';
+import '../attention/focus_shift_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -685,6 +686,16 @@ enum GameDefinition {
     generatorVersion: SymbolScannerDeck.generatorVersion,
     scoreVersion: SymbolScannerRun.scoreVersion,
     cues: {GameCue.glyph},
+    dailyTraining: false,
+  ),
+  focusShift(
+    FocusShiftDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.attention,
+    secondary: {SkillAxis.spatial, SkillAxis.patterns},
+    generatorVersion: FocusShiftDeck.generatorVersion,
+    scoreVersion: FocusShiftRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.word, GameCue.number},
     dailyTraining: false,
   );
 
