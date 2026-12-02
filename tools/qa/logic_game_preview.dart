@@ -1,0 +1,14 @@
+import 'package:cognivia/games/logic/symbol_sequence_screen.dart';
+
+import 'premium_game_preview.dart';
+
+void main() => runPremiumGamePreview(
+  configuredGame: const String.fromEnvironment(
+    'QA_LOGIC_GAME',
+    defaultValue: 'LOG03',
+  ),
+  buildGame: (store, game) => switch (game) {
+    'LOG03' => SymbolSequenceScreen(initialSeed: 61, store: store),
+    _ => throw ArgumentError.value(game, 'game', 'Unknown Logic preview game'),
+  },
+);

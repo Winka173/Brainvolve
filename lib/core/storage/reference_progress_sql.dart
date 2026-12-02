@@ -338,6 +338,12 @@ final _nBackSessions = _ReferenceSessions(
   const NBackConflict(),
 );
 
+final _symbolSequenceSessions = _ReferenceSessions(
+  SymbolSequenceDeck.gameId,
+  SymbolSequenceSession.decode,
+  const SymbolSequenceConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

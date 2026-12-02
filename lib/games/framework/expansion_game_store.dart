@@ -24,6 +24,7 @@ import '../memory/visual_snapshot_session.dart';
 import '../memory/location_recall_session.dart';
 import '../memory/memory_matrix_session.dart';
 import '../memory/n_back_session.dart';
+import '../logic/symbol_sequence_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -64,4 +65,5 @@ abstract interface class ExpansionGameStore
         VisualSnapshotStore,
         LocationRecallStore,
         MemoryMatrixStore,
-        NBackStore {}
+        NBackStore,
+        SymbolSequenceStore {}

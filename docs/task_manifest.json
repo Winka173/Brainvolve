@@ -18,11 +18,22 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 17,
+    "implementedPremiumGamesAwaitingAccess": 18,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "LOG03",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "source": "lib/games/logic/symbol_sequence_screen.dart",
+      "evidence": "GAME_REGISTRY.md#log03-symbol-sequence",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
     {
       "id": "MEM20",
       "access": "premium",
@@ -489,10 +500,10 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 333,
+    "automatedTestsPassed": 337,
     "latestVerificationDate": "2026-12-02",
     "generatedBoardsChecked": 15225,
-    "generatedDecksChecked": 108000,
+    "generatedDecksChecked": 111000,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
@@ -537,7 +548,8 @@
       "MEM17": {"hit": 96, "found": 97},
       "MEM18": {"hit": 91, "found": 93},
       "MEM19": {"hit": 117, "found": 120},
-      "MEM20": {"hit": 95, "found": 106}
+      "MEM20": {"hit": 95, "found": 106},
+      "LOG03": {"hit": 53, "found": 54}
     },
     "sharedCueRecallLineCoverage": {"hit": 54, "found": 55},
     "pureDomainCoverage": {
@@ -606,6 +618,7 @@
     "locationRecall": "chrome_debug_preview_19_of_20_95_exact_pin_next_landmark_and_map_recovery_undo_vi_practice_v18_android_release_lock",
     "memoryMatrix": "chrome_debug_preview_24_of_25_96_timed_concealment_exact_position_shape_and_texture_recovery_vi_practice_v18_android_release_lock",
     "nBack": "chrome_debug_preview_17_of_18_96_balanced_accuracy_timeout_exact_cue_and_response_recovery_vi_dual_practice_v18_android_release_lock",
+    "symbolSequence": "chrome_debug_preview_9_of_10_90_independent_operator_derivation_exact_review_recovery_vi_practice_v18_android_release_lock",
     "playBilling": "isolated_android_emulator_connectivity_verified",
     "settingsRecovery": "verified_chrome_reload_android_force_stop_and_sqlite_v4_upgrade",
     "memoryDifficultySuggestion": "live_chrome_opt_in_after_three_real_completed_self_paced_results",
@@ -647,7 +660,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All 25 required free games are playable with Free Play and Practice. Seventeen premium memory games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory mechanics are implemented. Gameplay implementation remains for 113 premium games. Local Daily Training supports nine. No game has production acceptance.",
+      "evidence": "All 25 required free games are playable with Free Play and Practice. Eighteen premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory mechanics are implemented. Gameplay implementation remains for 112 premium games. Local Daily Training supports nine. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -719,7 +732,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "333 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Seventeen premium games passed debug runtime and mobile release lock checks. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "337 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Eighteen premium games passed debug runtime and mobile release lock checks. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -1004,5 +1017,5 @@
     "details": "Use the verified 10001-session boundary, with assessed sessions, unfinished games, Garden and progression. Design bounded raw backup parts as a validated set with a transactional restore. Numbered score-history CSV and JSON export has independent verification under AUD-044.",
     "handoff": "NEXT_ACTIONS.md"
   },
-  "nextCatalogTask": {"id": "LOG03", "title": "Symbol Sequence", "handoff": "NEXT_ACTIONS.md"}
+  "nextCatalogTask": {"id": "LOG05", "title": "Truth & Lies", "handoff": "NEXT_ACTIONS.md"}
 }

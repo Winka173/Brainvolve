@@ -69,6 +69,8 @@ import '../../games/memory/memory_matrix_rules.dart';
 import '../../games/memory/memory_matrix_session.dart';
 import '../../games/memory/n_back_rules.dart';
 import '../../games/memory/n_back_session.dart';
+import '../../games/logic/symbol_sequence_rules.dart';
+import '../../games/logic/symbol_sequence_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -309,6 +311,7 @@ final class MemorySqlStore
       locationRecallSessions: await _locationRecalls.export(db),
       memoryMatrixSessions: await _memoryMatrices.export(db),
       nBackSessions: await _nBackSessions.export(db),
+      symbolSequenceSessions: await _symbolSequenceSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -418,6 +421,12 @@ final class MemorySqlStore
       backup.nBackSessions,
       mode,
       _shouldAdvanceOrdered<NBackSession>,
+    );
+    final symbolSequence = await _symbolSequenceSessions.restore(
+      db,
+      backup.symbolSequenceSessions,
+      mode,
+      _shouldAdvanceOrdered<SymbolSequenceSession>,
     );
     final symbolRecall = await _symbolRecalls.restore(
       db,
@@ -638,6 +647,7 @@ final class MemorySqlStore
       locationRecall,
       memoryMatrix,
       nBack,
+      symbolSequence,
       dual,
       assessment,
     ];

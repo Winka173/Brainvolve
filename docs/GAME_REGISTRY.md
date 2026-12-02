@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Seventeen premium memory games have verified gameplay in the debug preview and locked mobile release routes. The remaining 113 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Eighteen premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory mechanics are implemented. The remaining 112 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -9,6 +9,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MEM03 | Memory | Card Match | Free | Reveal two cards per turn, find matching pairs on three board sizes, and recover visible cards, matches and scored results. |
 | LOG01 | Logic | Logic Grid | Free | Guided unscored practice and self-paced Free Play with three tiers, generated clues, saved assignments and grades, and manual backup support. |
 | LOG02 | Logic | Number Sequence | Free | Infer the next term in six declared rule families, inspect a worked explanation, and resume graded and ungraded rounds. |
+| LOG03 | Logic | Symbol Sequence | Premium, locked | Infer a repeating cycle of shape, orientation and fill transformations from observed transitions. |
 | LOG04 | Logic | Odd One Out | Free | Compare shape, quantity and fill to find the uniquely different tile, with coded review and durable progress. |
 | LOG06 | Logic | Mini Sudoku | Free | Solve seeded 4×4, 6×6 and 9×9 grids with fixed clues, pencil marks, conflict cues and optional hints. |
 | ATT01 | Attention | Focus Target | Free | Select every tile that matches the current traits, with near-match distractors, exact selection counts and portable results. |
@@ -306,6 +307,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Starter, Standard and Advanced use 1-back, 2-back and 3-back. Advanced uses independent shape and position channels. Warm-up cues establish the reference and earn no points. [Generator and score](../lib/games/memory/n_back_rules.dart)
 - Score v1 averages match sensitivity and rejection accuracy across the active channels. Misses score zero. Raw correct decisions are shown separately. Reload preserves the cue and saved answers and opens a new response window. [Independent target oracle](../test/n_back_rules_test.dart) · [Transfer tests](../test/n_back_storage_test.dart)
 - Chrome verified the real cadence and one missed response, scoring 17/18 and 96/100. Vietnamese dual-channel practice passed. Android verified the release lock. [Result](audit-evidence/preview-n-back-result-en.png) · [Recovered cue](audit-evidence/preview-n-back-recovered-en.png)
+
+## LOG03 Symbol Sequence
+
+- Infer cycles of one, two or three transformations. Each transformation changes shape, orientation, fill or a combination. The shown prefix demonstrates all phases and has one exact next symbol. [Operators and deck](../lib/games/logic/symbol_sequence_rules.dart) · [Independent proof](../test/symbol_sequence_rules_test.dart)
+- Score v1 is the percentage of correct next symbols. Review explains the entire cycle and the operation behind the next symbol. Graded choices persist through v18. [Transfer proof](../test/symbol_sequence_storage_test.dart)
+- Chrome independently solved the rendered transitions, verified 9/10 and reopened the same review. Android verified the release lock. [Rendered puzzle](audit-evidence/preview-symbol-sequence-board-en.png) · [Vietnamese review](audit-evidence/preview-symbol-sequence-practice-vi-dark.png)
 
 ## MUL01 Dual Task
 

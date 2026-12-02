@@ -1421,6 +1421,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _nBackSessions.discard(db, session));
 
   @override
+  Future<SymbolSequenceSession?> activeSymbolSequence() async =>
+      _symbolSequenceSessions.active(await _connect());
+
+  @override
+  Future<SymbolSequenceSession?> latestSymbolSequence() async =>
+      _symbolSequenceSessions.latest(await _connect());
+
+  @override
+  Future<SymbolSequenceSession> startSymbolSequence({
+    required int seed,
+    required SymbolSequenceTier tier,
+  }) => _transaction(
+    (db) => _symbolSequenceSessions.begin(
+      db,
+      (id) => SymbolSequenceSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<SymbolSequenceSession> saveSymbolSequence(
+    SymbolSequenceSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _symbolSequenceSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<SymbolSequenceSession> saveSymbolSequenceTime(
+    SymbolSequenceSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _symbolSequenceSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardSymbolSequence(SymbolSequenceSession session) =>
+      _transaction((db) => _symbolSequenceSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 
