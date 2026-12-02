@@ -11,10 +11,12 @@ class SettingsScreen extends StatelessWidget {
     super.key,
     required this.controller,
     required this.openBackup,
+    this.openTrainingSetup,
   });
 
   final SettingsController controller;
   final ValueChanged<BuildContext> openBackup;
+  final ValueChanged<BuildContext>? openTrainingSetup;
 
   @override
   Widget build(BuildContext context) {
@@ -154,6 +156,12 @@ class SettingsScreen extends StatelessWidget {
                         ],
                       ),
                     ),
+                    if (openTrainingSetup case final openSetup?)
+                      OutlinedButton.icon(
+                        onPressed: () => openSetup(context),
+                        icon: const Icon(Icons.tune_rounded),
+                        label: Text(copy.setupTitle),
+                      ),
                     OutlinedButton.icon(
                       onPressed: () => openBackup(context),
                       icon: const Icon(Icons.inventory_2_outlined),

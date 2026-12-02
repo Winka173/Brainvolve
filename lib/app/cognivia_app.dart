@@ -19,6 +19,7 @@ import '../features/garden/garden_screen.dart';
 import '../features/garden/garden_store.dart';
 import '../features/settings/settings_controller.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/training/training_setup_screen.dart';
 import '../features/training/daily_training.dart';
 import '../features/training/daily_training_screen.dart';
 import '../games/attention/color_conflict_rules.dart';
@@ -153,6 +154,14 @@ class _CogniviaAppState extends State<CogniviaApp> {
   Widget _dailyPage() => DailyTrainingScreen(
     store: widget.dailyTrainingStore,
     openGame: _screenForGame,
+    settings: _settings.values,
+  );
+
+  void _openTrainingSetup(BuildContext context) => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) =>
+          TrainingSetupScreen(controller: _settings, openGame: _screenForGame),
+    ),
   );
 
   Widget _journeyPage() => JourneyScreen(
@@ -243,9 +252,15 @@ class _CogniviaAppState extends State<CogniviaApp> {
                 builder: (_) => SettingsScreen(
                   controller: _settings,
                   openBackup: _openBackup,
+                  openTrainingSetup: _openTrainingSetup,
                 ),
               ),
             ),
+            openTrainingSetup: _openTrainingSetup,
+            showTrainingSetup:
+                !_settings.busy &&
+                _settings.available &&
+                !settings.trainingSetupSeen,
             settingsBusy: _settings.busy,
             onLocaleChanged: (locale) => _settings.change(
               SettingsChange(
@@ -315,6 +330,8 @@ class _Home extends StatelessWidget {
     required this.openJourney,
     required this.openDaily,
     required this.openSettings,
+    required this.openTrainingSetup,
+    required this.showTrainingSetup,
     required this.settingsBusy,
   });
 
@@ -326,6 +343,8 @@ class _Home extends StatelessWidget {
   final ValueChanged<BuildContext> openJourney;
   final ValueChanged<BuildContext> openDaily;
   final ValueChanged<BuildContext> openSettings;
+  final ValueChanged<BuildContext> openTrainingSetup;
+  final bool showTrainingSetup;
   final bool settingsBusy;
 
   @override
@@ -343,6 +362,12 @@ class _Home extends StatelessWidget {
           icon: const Icon(Icons.today_outlined),
           label: Text(copy.dailyTitle),
         ),
+        if (showTrainingSetup)
+          TextButton.icon(
+            onPressed: () => openTrainingSetup(context),
+            icon: const Icon(Icons.tune_rounded),
+            label: Text(copy.setupTitle),
+          ),
       ],
     );
     final games = Wrap(

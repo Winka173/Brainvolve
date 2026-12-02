@@ -7,7 +7,7 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Verification | Result |
 | --- | --- |
 | Dart and Flutter static analysis | No issues with the checked source, tests and replay tools |
-| Flutter test suite with coverage | 149 tests passed after all ten games adopted shared checkpoint recovery and Insights added activity windows |
+| Flutter test suite with coverage | 152 tests passed with shared checkpoint recovery, activity windows and local training setup |
 | Independent generated-content checks | 15,000 boards, 6,000 cards and arithmetic decks, 3,000 Reaction Tap plans, 3,000 overlapping Dual Task schedules and 6,000 bilingual Word Builder racks |
 | Live Chrome | All ten references independently solved in the release builds, with narrow dark Vietnamese cases and restart evidence |
 | Live Microsoft Edge | Edge 158.0.4370.45 passed desktop Memory Grid, restart, stale-tab protection, real file backup, replace cancellation and narrow Vietnamese practice |
@@ -19,6 +19,7 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Local progress reset | Chrome canceled without losing a real 500/500 and then cleared the gameplay, daily, XP and garden scopes after confirmation. The selected theme and downloaded backup survived. SQLite fault injection verified rollback |
 | Primary navigation | Chrome used keyboard access to Train and played from Games. Insights showed the exact 500/500 and Journey showed 10 XP. Android exposed all five named tabs. The 320 px Vietnamese widget test used 200% text |
 | Training activity | Chrome counted one live completion across all three windows, refreshed the 30- and 365-day windows with networking disabled and showed the Vietnamese dark empty state. Android reopened 10 saved completions from the same local day after force-stop. A widget test verified retry at 320 px and 200% text |
+| First-run setup | Chrome solved a real matrix through a Logic recommendation, recovered it from Train after reload, edited the time target from Settings and persisted a skip in dark Vietnamese. Android restored goal and target after force-stop. The v10-to-v11 migration preserves accessibility and the active checkpoint |
 | Shared checkpoint recovery | All ten screens use serialized writes and typed recovery. Chrome replayed all ten migrated paths across successive release builds. Android independently recovered seven migrated games after force-stop, including offline Memory Grid at 500/500. Exact write retry and stale rejection passed the shared test |
 | Chrome cold offline | Reopened a new tab after the HTTP origin stopped, restored Memory Grid and committed another round to SQLite |
 | Memory Grid recommendation | Chrome solved 15 starter boards across three sessions, reloaded, opted in and opened a five-mark self-paced Standard board |
@@ -36,7 +37,7 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Windows | The current release built and created a 1264 × 681 native Cognivia window. The hidden-window UI Automation probe exposed the Flutter host pane. Native picker interaction and desktop screen reader behavior remain pending |
 | iOS | Runner exists. Build and physical validation are pending |
 
-The browser harnesses used local release artifacts and input events. Web release `dd7830b312a2` occupied 36,672,945 bytes across 39 cached files. Android produced a 41.0 MB arm64 and x64 release APK using local QA signing. Physical p95 frames, peak memory, battery, installed size, and cold start remain release gates. [Handoff commands](NEXT_ACTIONS.md) · [Captured screens](audit-evidence/)
+The browser harnesses used local release artifacts and input events. Web setup release `9ba24cfcf15b` occupied 36,736,371 bytes across 39 cached files. Android produced a 41.2 MB arm64 and x64 release APK using local QA signing. Physical p95 frames, peak memory, battery, installed size, and cold start remain release gates. [Handoff commands](NEXT_ACTIONS.md) · [Captured screens](audit-evidence/)
 
 The 140-test LCOV report executed 917 of 942 lines across the ten game-rules files. Each reference exceeded the specification’s 85% pure-domain planning threshold, with individual coverage ranging from 92.3% to 100%. Release acceptance also requires the manual, platform, accessibility and production gates. [Per-game measured counts](task_manifest.json) · [Reference acceptance](REFERENCE_ACCEPTANCE.md)
 

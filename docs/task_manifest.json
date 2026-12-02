@@ -134,7 +134,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 149,
+    "automatedTestsPassed": 152,
     "latestVerificationDate": "2026-12-02",
     "generatedBoardsChecked": 15000,
     "generatedDecksChecked": 6000,
@@ -208,6 +208,7 @@
     "highContrast": "chrome_and_android_persisted_schema_v10_preference_and_system_widget_theme_plus_light_dark_contrast_pairs",
     "checkpointRecoveryContract": "ten_live_chrome_games_seven_android_force_stop_recoveries_widget_exact_retry_conflict_and_overlap",
     "trainingActivity": "chrome_real_completion_offline_30_and_365_day_windows_android_10_sessions_after_force_stop_and_vietnamese_200_percent",
+    "trainingSetup": "chrome_real_matrix_resume_and_settings_edit_vietnamese_skip_android_force_stop_v10_to_v11_migration_and_200_percent_widget",
     "launchAssetVerification": "eleven_provenance_entries_and_nine_pinned_files_apple_runtime_open"
   },
   "findings": [
@@ -534,16 +535,16 @@
     {
       "id": "AUD-041",
       "priority": "P1",
-      "status": "open",
-      "verification": "reproduced_on_fresh_web_profile",
-      "evidence": "Fresh browser release starts on Home with direct free play and a separate Settings screen. The app lacks the specified first-run goals, preferred duration, baseline and reminder flow.",
+      "status": "in_progress",
+      "verification": "verified_in_reference_slice",
+      "evidence": "Optional local setup is accessible from Home and Settings. Chrome solved and resumed the suggested free game, edited preferences and persisted a Vietnamese skip. Android recovered the actual suggestion after force-stop. Baseline assessment, reminders and wider recommendation coverage remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-041"
     }
   ],
   "nextTask": {
-    "id": "AUD-041",
-    "title": "Build a skippable, durable first-run training setup",
-    "details": "Reuse the offline settings store for language and accessibility. Record optional goal and duration preferences, connect them to a free practice recommendation, and verify fresh, skip, restart and edit flows before claiming completion.",
+    "id": "AUD-008",
+    "title": "Extend opt-in adaptive difficulty to Quick Addition",
+    "details": "Use comparable completed arithmetic rounds, require sufficient evidence before adjacent tier suggestions, preserve manual control, and verify rising and recovering behavior with persisted real play.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

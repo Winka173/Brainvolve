@@ -8,6 +8,16 @@ import 'package:cognivia/games/memory/memory_grid_rules.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+void _removeTrainingSettings(void Function(String) execute) {
+  for (final column in [
+    'training_setup_seen',
+    'training_goal',
+    'training_duration',
+  ]) {
+    execute('ALTER TABLE app_settings DROP COLUMN $column');
+  }
+}
+
 void main() {
   test(
     'preferences update independently and survive a database reopen',
@@ -34,6 +44,15 @@ void main() {
           const SettingsChange(textSize: AppTextSize.large, reduceMotion: true),
         ),
         store.updateSettings(const SettingsChange(highContrast: true)),
+        store.updateSettings(
+          const SettingsChange(trainingGoal: TrainingGoal.logic),
+        ),
+        store.updateSettings(
+          const SettingsChange(
+            trainingSetupSeen: true,
+            trainingDuration: TrainingDuration.brief,
+          ),
+        ),
       ]);
       await store.restoreProgress(
         ProgressBackup(const []),
@@ -47,6 +66,9 @@ void main() {
       expect(values.textSize, AppTextSize.large);
       expect(values.reduceMotion, isTrue);
       expect(values.highContrast, isTrue);
+      expect(values.trainingSetupSeen, isTrue);
+      expect(values.trainingGoal, TrainingGoal.logic);
+      expect(values.trainingDuration, TrainingDuration.brief);
     },
   );
 
@@ -112,6 +134,7 @@ void main() {
         setup: (legacy) {
           legacy.execute('ALTER TABLE app_settings DROP COLUMN sound_effects');
           legacy.execute('ALTER TABLE app_settings DROP COLUMN high_contrast');
+          _removeTrainingSettings(legacy.execute);
           legacy.execute('DROP INDEX reference_history_by_time');
           legacy.execute('DROP TABLE garden_state');
           legacy.execute('DROP TABLE training_rewards');
@@ -128,6 +151,50 @@ void main() {
     store = MemorySqlStore(NativeDatabase(file));
     expect((await store.readSettings()).soundEffects, isTrue);
   });
+
+  test(
+    'schema v10 settings and checkpoint survive training setup migration',
+    () async {
+      final directory = await Directory.systemTemp.createTemp(
+        'cognivia-settings-v10-',
+      );
+      final file = File.fromUri(directory.uri.resolve('legacy.sqlite'));
+      var store = MemorySqlStore(NativeDatabase(file));
+      addTearDown(() async {
+        await store.close();
+        await file.delete();
+        await directory.delete();
+      });
+      await store.updateSettings(
+        const SettingsChange(
+          language: AppLanguage.vietnamese,
+          highContrast: true,
+        ),
+      );
+      final saved = await store.start(
+        seed: 23,
+        tier: MemoryTier.starter,
+        selfPaced: true,
+      );
+      await store.close();
+      store = MemorySqlStore(
+        NativeDatabase(
+          file,
+          setup: (legacy) {
+            _removeTrainingSettings(legacy.execute);
+            legacy.execute('PRAGMA user_version = 10');
+          },
+        ),
+      );
+      final settings = await store.readSettings();
+      expect(settings.trainingSetupSeen, isFalse);
+      expect(settings.trainingGoal, TrainingGoal.none);
+      expect(settings.trainingDuration, TrainingDuration.none);
+      expect(settings.language, AppLanguage.vietnamese);
+      expect(settings.highContrast, isTrue);
+      expect((await store.active())?.id, saved.id);
+    },
+  );
 
   test(
     'failed writes preserve local preferences and can retry both changes',

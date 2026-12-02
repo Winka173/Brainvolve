@@ -28,6 +28,9 @@ class SettingsController extends ChangeNotifier {
       soundEffects: next.soundEffects ?? pending?.soundEffects,
       highContrast: next.highContrast ?? pending?.highContrast,
       textSize: next.textSize ?? pending?.textSize,
+      trainingSetupSeen: next.trainingSetupSeen ?? pending?.trainingSetupSeen,
+      trainingGoal: next.trainingGoal ?? pending?.trainingGoal,
+      trainingDuration: next.trainingDuration ?? pending?.trainingDuration,
     );
     _values = _values.apply(next);
     await retry();

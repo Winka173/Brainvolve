@@ -116,7 +116,14 @@ void main() {
           setup: (legacy) {
             legacy.execute('DROP TABLE training_rewards');
             legacy.execute('DROP TABLE daily_training');
-            legacy.execute('ALTER TABLE app_settings DROP COLUMN high_contrast');
+            for (final column in [
+              'high_contrast',
+              'training_setup_seen',
+              'training_goal',
+              'training_duration',
+            ]) {
+              legacy.execute('ALTER TABLE app_settings DROP COLUMN $column');
+            }
             legacy.execute('PRAGMA user_version = 7');
           },
         ),

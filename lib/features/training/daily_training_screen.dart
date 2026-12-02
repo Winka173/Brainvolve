@@ -1,20 +1,24 @@
 import 'package:flutter/material.dart';
 
 import '../../core/design/game_icons.dart';
+import '../../core/storage/app_settings.dart';
 import '../../games/framework/game_definition.dart';
 import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'daily_training.dart';
+import 'training_suggestion_card.dart';
 
 class DailyTrainingScreen extends StatefulWidget {
   const DailyTrainingScreen({
     super.key,
     required this.store,
     required this.openGame,
+    this.settings = const AppSettings(),
   });
 
   final DailyTrainingStore store;
   final Widget Function(GameDefinition) openGame;
+  final AppSettings settings;
 
   @override
   State<DailyTrainingScreen> createState() => _DailyTrainingScreenState();
@@ -102,6 +106,8 @@ class _DailyTrainingScreenState extends State<DailyTrainingScreen> {
                 final enabled =
                     !_working &&
                     snapshot.connectionState == ConnectionState.done;
+                final goal = widget.settings.trainingGoal;
+                final duration = widget.settings.trainingDuration;
                 return ListView(
                   padding: const EdgeInsets.fromLTRB(18, 14, 18, 26),
                   children: [
@@ -125,6 +131,13 @@ class _DailyTrainingScreenState extends State<DailyTrainingScreen> {
                       Semantics(liveRegion: true, child: Text(message)),
                       const SizedBox(height: 12),
                     ],
+                    if (goal != TrainingGoal.none ||
+                        duration != TrainingDuration.none)
+                      TrainingSuggestionCard(
+                        settings: widget.settings,
+                        openGame: widget.openGame,
+                        active: enabled,
+                      ),
                     for (final entry in plan.activities)
                       _activity(entry, copy, enabled),
                   ],

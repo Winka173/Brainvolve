@@ -98,7 +98,10 @@ final class MemorySqlStore
             reduce_motion = coalesce(?, reduce_motion),
             sound_effects = coalesce(?, sound_effects),
             high_contrast = coalesce(?, high_contrast),
-            text_size = coalesce(?, text_size)
+            text_size = coalesce(?, text_size),
+            training_setup_seen = coalesce(?, training_setup_seen),
+            training_goal = coalesce(?, training_goal),
+            training_duration = coalesce(?, training_duration)
           WHERE id = 1
           ''',
           variables: [
@@ -120,17 +123,24 @@ final class MemorySqlStore
               null => null,
             }),
             Variable<String>(change.textSize?.name),
+            Variable<int>(switch (change.trainingSetupSeen) {
+              true => 1,
+              false => 0,
+              null => null,
+            }),
+            Variable<String>(change.trainingGoal?.name),
+            Variable<String>(change.trainingDuration?.name),
           ],
         );
         return _readSettings(db);
       });
 
   Future<AppSettings> _readSettings(_SessionDatabase db) async {
-    final row = await db
-        .customSelect(
-          'SELECT language, appearance, reduce_motion, sound_effects, high_contrast, text_size FROM app_settings WHERE id = 1',
-        )
-        .getSingleOrNull();
+    final row = await db.customSelect('''
+          SELECT language, appearance, reduce_motion, sound_effects, high_contrast,
+            text_size, training_setup_seen, training_goal, training_duration
+          FROM app_settings WHERE id = 1
+          ''').getSingleOrNull();
     if (row == null) return const AppSettings();
     return AppSettings(
       language: AppLanguage.values.byName(row.read<String>('language')),
@@ -139,6 +149,13 @@ final class MemorySqlStore
       soundEffects: row.read<int>('sound_effects') == 1,
       highContrast: row.read<int>('high_contrast') == 1,
       textSize: AppTextSize.values.byName(row.read<String>('text_size')),
+      trainingSetupSeen: row.read<int>('training_setup_seen') == 1,
+      trainingGoal: TrainingGoal.values.byName(
+        row.read<String>('training_goal'),
+      ),
+      trainingDuration: TrainingDuration.values.byName(
+        row.read<String>('training_duration'),
+      ),
     );
   }
 
@@ -555,7 +572,7 @@ final class _SessionDatabase extends GeneratedDatabase {
   _SessionDatabase(super.executor);
 
   @override
-  int get schemaVersion => 10;
+  int get schemaVersion => 11;
 
   static const _createCompletionIndex = '''
     CREATE INDEX memory_completed_by_time ON memory_sessions (completed_ms DESC, sequence DESC)
@@ -596,7 +613,7 @@ final class _SessionDatabase extends GeneratedDatabase {
       await _createDailyTraining();
     }),
     onUpgrade: (_, from, to) => transaction(() async {
-      if (from < 1 || from >= 10 || to != 10) {
+      if (from < 1 || from >= 11 || to != 11) {
         throw StateError('Unsupported progress database schema.');
       }
       if (from == 1) {
@@ -613,11 +630,20 @@ final class _SessionDatabase extends GeneratedDatabase {
           'DEFAULT 0 CHECK (sound_effects IN (0, 1))',
         );
       }
-      if (from >= 4) {
+      if (from >= 4 && from < 10) {
         await customStatement(
           'ALTER TABLE app_settings ADD COLUMN high_contrast INTEGER NOT NULL '
           'DEFAULT 0 CHECK (high_contrast IN (0, 1))',
         );
+      }
+      if (from >= 4) {
+        for (final column in [
+          _trainingSetupSeenColumn,
+          _trainingGoalColumn,
+          _trainingDurationColumn,
+        ]) {
+          await customStatement('ALTER TABLE app_settings ADD COLUMN $column');
+        }
       }
       if (from < 7) await _createGarden();
       if (from < 8) {
@@ -677,6 +703,16 @@ final class _SessionDatabase extends GeneratedDatabase {
     WHERE completed_ms IS NOT NULL
   ''');
 
+  static const _trainingSetupSeenColumn =
+      'training_setup_seen INTEGER NOT NULL DEFAULT 0 '
+      'CHECK (training_setup_seen IN (0, 1))';
+  static const _trainingGoalColumn =
+      "training_goal TEXT NOT NULL DEFAULT 'none' "
+      "CHECK (training_goal IN ('none', 'memory', 'attention', 'logic', 'language'))";
+  static const _trainingDurationColumn =
+      "training_duration TEXT NOT NULL DEFAULT 'none' "
+      "CHECK (training_duration IN ('none', 'brief', 'regular', 'extended'))";
+
   Future<void> _createSettings() => customStatement('''
     CREATE TABLE app_settings (
       id INTEGER PRIMARY KEY CHECK (id = 1),
@@ -688,7 +724,10 @@ final class _SessionDatabase extends GeneratedDatabase {
       sound_effects INTEGER NOT NULL DEFAULT 0 CHECK (sound_effects IN (0, 1)),
       high_contrast INTEGER NOT NULL DEFAULT 0 CHECK (high_contrast IN (0, 1)),
       text_size TEXT NOT NULL DEFAULT 'system'
-        CHECK (text_size IN ('system', 'comfortable', 'large'))
+        CHECK (text_size IN ('system', 'comfortable', 'large')),
+      $_trainingSetupSeenColumn,
+      $_trainingGoalColumn,
+      $_trainingDurationColumn
     ) STRICT
   ''');
 
