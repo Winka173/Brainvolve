@@ -29,7 +29,7 @@ final class NumberSequenceConflict implements Exception {
 final class NumberSequenceSession
     implements
         OrderedReferenceSession<NumberSequenceSession>,
-        ChoiceCheckpoint<NumberPuzzle> {
+        RoundCheckpoint<NumberSequenceRun> {
   NumberSequenceSession({
     required this.id,
     required this.seed,
@@ -114,6 +114,8 @@ final class NumberSequenceSession
   final int? completedMs;
   @override
   int get revision => actions.length;
+  @override
+  bool get canEdit => completedMs == null;
 
   @override
   NumberSequenceRun replay() {

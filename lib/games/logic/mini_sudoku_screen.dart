@@ -380,7 +380,7 @@ class _MiniSudokuScreenState
       if (_practice) Text(copy.sudokuPracticeHelp),
       if (_cell == null && !_practice) Text(copy.sudokuSelect),
       if (exhausted) ...[
-        Text(copy.sudokuLimit),
+        Text(copy.savedBoardMoveLimit),
         TextButton(
           onPressed: locked ? null : () => _discard(copy),
           child: Text(copy.discardSession),

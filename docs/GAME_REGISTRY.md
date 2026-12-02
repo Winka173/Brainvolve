@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. Fifteen free games now play end to end, including the ten references and five expansion games. Zero games have passed the production acceptance gates. The production directive specifies the remaining 140 mechanics. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. Sixteen free games now play end to end, including the ten references and six expansion games. Zero games have passed the production acceptance gates. The production directive specifies the remaining 139 mechanics. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -11,6 +11,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LOG02 | Logic | Number Sequence | Free | Infer the next term in six declared rule families, inspect a worked explanation, and resume graded and ungraded rounds. |
 | LOG04 | Logic | Odd One Out | Free | Compare shape, quantity and fill to find the uniquely different tile, with coded review and durable progress. |
 | LOG06 | Logic | Mini Sudoku | Free | Solve seeded 4×4, 6×6 and 9×9 grids with fixed clues, pencil marks, conflict cues and optional hints. |
+| ATT01 | Attention | Focus Target | Free | Select every tile that matches the current traits, with near-match distractors, exact selection counts and portable results. |
 | ATT02 | Attention | Color Conflict | Free | Separate two-example tutorial, timed and self-paced Free Play, three difficulty tiers, optional shape cues, saved responses and results. |
 | MAT01 | Math | Quick Addition | Free | One unscored example, three self-paced tiers, numeric entry, saved responses, skip counts and results. |
 | SPA01 | Spatial | Mental Rotation | Free | One unscored example, three self-paced tiers, exact scoring, saved results and feedback respecting reduced motion. |
@@ -71,6 +72,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Fill each row, column and marked box with every digit once. The three board sizes have 2×2, 2×3 and 3×3 boxes. The fixed tutorial leaves two cells to solve. Scored sessions preserve placed numbers, erasures, pencil marks, hints and completion time. [Rules](../lib/games/logic/mini_sudoku_rules.dart) · [Narrow 9×9](audit-evidence/web-mini-sudoku-nine-vi-dark.png)
 - The generator removes a clue only when its solution counter proves a unique completion. Tests verified the published board invariants on 225 seeds across all sizes. A separate solver exhaustively checked 45 of those boards. Score starts at 100, deducts two points for an incorrect committed digit and eight per hint, and floors at zero. Ordinary pencil marks carry no penalty. [Generation and solver proof](../test/mini_sudoku_rules_test.dart) · [Checkpoint tests](../test/mini_sudoku_storage_test.dart)
 - Chrome solved a 4×4 from the visible clues, restored a keyboard-entered pencil mark after offline reload and verified the score was 92/100 with one hint. It reopened the score offline and after a portable v18 transfer. The 9×9 rendered on a narrow Vietnamese dark screen and scrolled to the last column. The Vietnamese example finished outside the score ledger. Android emulation independently confirmed a 4×4 solution, a restored pencil mark and the same score formula. [Pencil mark](audit-evidence/android-mini-sudoku-note.png) · [Last column](audit-evidence/web-mini-sudoku-nine-scrolled-vi-dark.png) · [Runtime harness](../tools/qa/mini_sudoku_smoke.py)
+
+## ATT01 Focus Target
+
+- Use the visible sample to choose all tiles matching the current traits. The rules compare shape and quantity, shape and fill, quantity and fill, or all three. Each board gives the exact number of required matches. Check answer becomes available after selecting that many tiles. [Game rules](../lib/games/attention/focus_target_rules.dart) · [Advanced board](audit-evidence/web-focus-target-board-en.png)
+- Starter, Standard and Advanced present 5, 6 and 7 boards with 12, 16 and 20 tiles. The generator balances exact matches with one- and two-trait distractors. An independent count checked 3,000 seeded decks. Score v1 is the rounded percentage of target positions found across the whole deck. Each false positive costs the true target it displaced. The unscored practice demonstrates why fill can vary when that trait is outside the rule. [Independent tests](../test/focus_target_rules_test.dart) · [Practice](audit-evidence/web-focus-target-practice-vi-dark.png)
+- Chrome selected one intentional false positive across seven Advanced boards and verified 97/100. It recovered the exact selected tile after loading offline and transferred the final score through v18. The Android API 35 emulator found all targets in five Starter boards and reopened both a selected tile and the 100/100 result after force-stop. Real-device accessibility and gameplay calibration remain open. [Runtime harness](../tools/qa/focus_target_smoke.py) · [Checkpoint tests](../test/focus_target_storage_test.dart) · [Android recovery](audit-evidence/android-focus-target-recovered.png)
 
 ## ATT02 Color Conflict
 

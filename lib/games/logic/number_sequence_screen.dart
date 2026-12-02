@@ -20,7 +20,7 @@ class NumberSequenceScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return ChoiceTrainingScreen<
-      NumberPuzzle,
+      NumberSequenceRun,
       NumberSequenceSession,
       NumberSequenceConflict
     >(
@@ -28,6 +28,8 @@ class NumberSequenceScreen extends StatelessWidget {
       title: copy.numberSequenceTitle,
       introduction: copy.numberSequenceIntro,
       resultTitle: copy.numberSequenceResult,
+      resultSummary: (copy, run) =>
+          copy.choiceCorrectCount(run.totalCorrect, run.roundCount),
       tierDescription: (index) {
         final tier = NumberSequenceTier.values[index];
         return copy.numberSequenceScope(tier.rounds, tier.rules.length);
@@ -53,7 +55,7 @@ class NumberSequenceScreen extends StatelessWidget {
 List<Widget> _board(
   BuildContext context,
   ChoiceRun<NumberPuzzle> run,
-  ValueChanged<int>? answer,
+  ValueChanged<String>? answer,
 ) {
   final copy = AppLocalizations.of(context);
   final puzzle = run.puzzle;
@@ -104,7 +106,7 @@ List<Widget> _board(
         for (final (index, value) in puzzle.choices.indexed)
           FilledButton.tonal(
             style: FilledButton.styleFrom(minimumSize: const Size(76, 52)),
-            onPressed: answer == null ? null : () => answer(index),
+            onPressed: answer == null ? null : () => answer(index.toString()),
             child: Text(value.toString()),
           ),
       ],

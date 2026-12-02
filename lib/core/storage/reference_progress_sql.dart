@@ -296,6 +296,12 @@ final _waterSessions = _ReferenceSessions(
   const WaterSessionConflict(),
 );
 
+final _focusTargets = _ReferenceSessions(
+  FocusTargetDeck.gameId,
+  FocusTargetSession.decode,
+  const FocusTargetConflict(),
+);
+
 final _sudokuSessions = _ReferenceSessions(
   SudokuPuzzle.gameId,
   SudokuSession.decode,

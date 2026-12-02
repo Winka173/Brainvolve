@@ -1,4 +1,5 @@
 import '../attention/color_conflict_rules.dart';
+import '../attention/focus_target_rules.dart';
 import '../language/word_builder_rules.dart';
 import '../logic/logic_grid_rules.dart';
 import '../logic/mini_sudoku_rules.dart';
@@ -105,6 +106,16 @@ enum GameDefinition {
     generatorVersion: SudokuPuzzle.generatorVersion,
     scoreVersion: SudokuRun.scoreVersion,
     cues: {GameCue.number, GameCue.position},
+    dailyTraining: false,
+  ),
+  focusTarget(
+    FocusTargetDeck.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.attention,
+    secondary: {SkillAxis.patterns},
+    generatorVersion: FocusTargetDeck.generatorVersion,
+    scoreVersion: FocusTargetRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.position, GameCue.number},
     dailyTraining: false,
   ),
   color(

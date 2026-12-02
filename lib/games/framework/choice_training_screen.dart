@@ -21,8 +21,8 @@ typedef ChoiceSessionActions<S> = ({
 enum _Stage { setup, puzzle, paused, result }
 
 class ChoiceTrainingScreen<
-  Q extends ChoiceQuestion,
-  S extends ChoiceCheckpoint<Q>,
+  R extends RoundRun,
+  S extends RoundCheckpoint<R>,
   C extends Exception
 >
     extends StatefulWidget {
@@ -33,6 +33,7 @@ class ChoiceTrainingScreen<
     required this.introduction,
     required this.tierDescription,
     required this.resultTitle,
+    required this.resultSummary,
     required this.practice,
     required this.buildBoard,
     required this.actions,
@@ -43,22 +44,23 @@ class ChoiceTrainingScreen<
   final String introduction;
   final String Function(int index) tierDescription;
   final String resultTitle;
-  final ChoiceRun<Q> Function() practice;
-  final List<Widget> Function(BuildContext, ChoiceRun<Q>, ValueChanged<int>?)
+  final String Function(AppLocalizations, R) resultSummary;
+  final R Function() practice;
+  final List<Widget> Function(BuildContext, R, ValueChanged<String>?)
   buildBoard;
   final ChoiceSessionActions<S> actions;
 
   @override
-  State<ChoiceTrainingScreen<Q, S, C>> createState() =>
-      _ChoiceTrainingScreenState<Q, S, C>();
+  State<ChoiceTrainingScreen<R, S, C>> createState() =>
+      _ChoiceTrainingScreenState<R, S, C>();
 }
 
 class _ChoiceTrainingScreenState<
-  Q extends ChoiceQuestion,
-  S extends ChoiceCheckpoint<Q>,
+  R extends RoundRun,
+  S extends RoundCheckpoint<R>,
   C extends Exception
 >
-    extends SessionStorageState<ChoiceTrainingScreen<Q, S, C>, C> {
+    extends SessionStorageState<ChoiceTrainingScreen<R, S, C>, C> {
   final _clock = ActiveTrainingClock();
   final _scroll = ScrollController();
   late final AppLifecycleListener _lifecycle;
@@ -66,7 +68,7 @@ class _ChoiceTrainingScreenState<
   var _stage = _Stage.setup;
   var _tier = 0;
   bool _practice = false;
-  ChoiceRun<Q>? _run;
+  R? _run;
   S? _active;
   S? _latest;
 
@@ -150,9 +152,10 @@ class _ChoiceTrainingScreenState<
   }
 
   void _act(String action) {
-    if (_stage != _Stage.puzzle || storageLocked) return;
-    final advancing = action == ChoiceRun.advanceAction;
-    if (advancing ? !_run!.reviewing || _run!.complete : _run!.reviewing) {
+    if (_stage != _Stage.puzzle ||
+        storageLocked ||
+        _active?.canEdit == false ||
+        !_run!.canApply(action)) {
       return;
     }
     if (_practice) {
@@ -175,17 +178,14 @@ class _ChoiceTrainingScreenState<
           _active = saved;
         }
       });
-      if (advancing) {
-        _top();
-        _startClock();
-      } else {
-        _feedback();
-      }
+      if (action == ChoiceRun.advanceAction) _top();
+      _startClock();
+      _feedback();
     });
   }
 
   void _feedback() {
-    if (_foreground && _stage == _Stage.puzzle) {
+    if (_foreground && _stage == _Stage.puzzle && _run!.reviewing) {
       FeedbackAudio.outcome(context, correct: _run!.correct);
     }
   }
@@ -383,6 +383,7 @@ class _ChoiceTrainingScreenState<
 
   List<Widget> _puzzle(AppLocalizations copy, bool locked) {
     final run = _run!;
+    final exhausted = _active?.canEdit == false;
     return [
       Text(
         _practice
@@ -390,12 +391,20 @@ class _ChoiceTrainingScreenState<
             : copy.sequenceRound(run.round + 1, run.roundCount),
       ),
       const SizedBox(height: 8),
+      if (exhausted) ...[
+        Text(copy.savedBoardMoveLimit),
+        TextButton(
+          onPressed: locked ? null : () => _discard(copy),
+          child: Text(copy.discardSession),
+        ),
+        const SizedBox(height: 8),
+      ],
       ...widget.buildBoard(
         context,
         run,
-        locked || run.reviewing ? null : (index) => _act(index.toString()),
+        locked || exhausted || run.reviewing ? null : _act,
       ),
-      if (run.reviewing) ...[
+      if (run.reviewing && !exhausted) ...[
         const SizedBox(height: 16),
         FilledButton(
           autofocus: true,
@@ -433,7 +442,7 @@ class _ChoiceTrainingScreenState<
         copy.colorInAppScore(run.points),
         style: Theme.of(context).textTheme.headlineMedium,
       ),
-      Text(copy.choiceCorrectCount(run.totalCorrect, run.roundCount)),
+      Text(widget.resultSummary(copy, run)),
       const SizedBox(height: 18),
       FilledButton(
         onPressed: () {

@@ -29,7 +29,7 @@ final class OddOneOutConflict implements Exception {
 final class OddOneOutSession
     implements
         OrderedReferenceSession<OddOneOutSession>,
-        ChoiceCheckpoint<OddOneOutPuzzle> {
+        RoundCheckpoint<OddOneOutRun> {
   OddOneOutSession({
     required this.id,
     required this.seed,
@@ -114,6 +114,8 @@ final class OddOneOutSession
   final int? completedMs;
   @override
   int get revision => actions.length;
+  @override
+  bool get canEdit => completedMs == null;
 
   @override
   OddOneOutRun replay() {

@@ -27,6 +27,8 @@ import '../features/training/daily_training_screen.dart';
 import '../games/attention/color_conflict_rules.dart';
 import '../games/attention/color_conflict_screen.dart';
 import '../games/attention/color_conflict_session.dart';
+import '../games/attention/focus_target_rules.dart';
+import '../games/attention/focus_target_screen.dart';
 import '../games/framework/expansion_game_store.dart';
 import '../games/framework/game_definition.dart';
 import '../games/language/word_builder_rules.dart';
@@ -373,6 +375,10 @@ class _CogniviaAppState extends State<CogniviaApp> {
     ),
     GameDefinition.sudoku => MiniSudokuScreen(
       initialSeed: _seed(SudokuPuzzle.maxSeed),
+      store: widget.expansionStore,
+    ),
+    GameDefinition.focusTarget => FocusTargetScreen(
+      initialSeed: _seed(FocusTargetDeck.maxSeed),
       store: widget.expansionStore,
     ),
     GameDefinition.dual => DualTaskScreen(

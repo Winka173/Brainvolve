@@ -21,7 +21,7 @@ class OddOneOutScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return ChoiceTrainingScreen<
-      OddOneOutPuzzle,
+      OddOneOutRun,
       OddOneOutSession,
       OddOneOutConflict
     >(
@@ -29,6 +29,8 @@ class OddOneOutScreen extends StatelessWidget {
       title: copy.oddTitle,
       introduction: copy.oddIntro,
       resultTitle: copy.oddResult,
+      resultSummary: (copy, run) =>
+          copy.choiceCorrectCount(run.totalCorrect, run.roundCount),
       tierDescription: (index) {
         final tier = OddOneOutTier.values[index];
         return copy.oddScope(tier.rounds, tier.tiles);
@@ -52,7 +54,7 @@ class OddOneOutScreen extends StatelessWidget {
 List<Widget> _board(
   BuildContext context,
   ChoiceRun<OddOneOutPuzzle> run,
-  ValueChanged<int>? answer,
+  ValueChanged<String>? answer,
 ) {
   final copy = AppLocalizations.of(context);
   final puzzle = run.puzzle;
@@ -106,7 +108,7 @@ Widget _option(
   AppLocalizations copy,
   ChoiceRun<OddOneOutPuzzle> run,
   int index,
-  ValueChanged<int>? answer,
+  ValueChanged<String>? answer,
 ) {
   final puzzle = run.puzzle;
   final tile = puzzle.tiles[index];
@@ -117,7 +119,7 @@ Widget _option(
     index + 1,
     describePatternTile(copy, tile, puzzle.usesFill),
   );
-  final onPressed = answer == null ? null : () => answer(index);
+  final onPressed = answer == null ? null : () => answer(index.toString());
   final color = correct
       ? colors.onPrimaryContainer
       : missed

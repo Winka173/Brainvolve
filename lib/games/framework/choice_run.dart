@@ -5,17 +5,29 @@ abstract interface class ChoiceQuestion {
   int get optionCount;
 }
 
-abstract interface class ChoiceCheckpoint<Q extends ChoiceQuestion>
+abstract interface class RoundRun {
+  int get round;
+  int get roundCount;
+  int get points;
+  bool get reviewing;
+  bool get correct;
+  bool get complete;
+  bool canApply(String action);
+  bool apply(String action);
+}
+
+abstract interface class RoundCheckpoint<R extends RoundRun>
     implements MeasuredReferenceSession {
   int get seed;
   int get tierIndex;
   @override
   int get activeMs;
-  ChoiceRun<Q> replay();
+  bool get canEdit;
+  R replay();
 }
 
 /// Keeps one observable grade per question across practice and scored decks.
-class ChoiceRun<Q extends ChoiceQuestion> {
+class ChoiceRun<Q extends ChoiceQuestion> implements RoundRun {
   ChoiceRun(this._questions);
 
   static const advanceAction = '-';
@@ -24,18 +36,27 @@ class ChoiceRun<Q extends ChoiceQuestion> {
   int? _selected;
   int _correct = 0;
 
+  @override
   int get round => _round;
+  @override
   int get roundCount => _questions.length;
   Q get puzzle => _questions[_round];
   int? get selected => _selected;
+  @override
   bool get reviewing => _selected != null;
+  @override
   bool get correct => _selected == puzzle.answerIndex;
   int get totalCorrect => _correct;
+  @override
   bool get complete => reviewing && _round == _questions.length - 1;
+  @override
   int get points => (100 * _correct / _questions.length).round();
 
+  bool _canAnswer(int choice) =>
+      !reviewing && choice >= 0 && choice < puzzle.optionCount;
+
   bool answer(int choice) {
-    if (reviewing || choice < 0 || choice >= puzzle.optionCount) return false;
+    if (!_canAnswer(choice)) return false;
     _selected = choice;
     if (correct) _correct++;
     return true;
@@ -48,6 +69,14 @@ class ChoiceRun<Q extends ChoiceQuestion> {
     return true;
   }
 
+  @override
+  bool canApply(String action) {
+    if (action == advanceAction) return reviewing && !complete;
+    final choice = int.tryParse(action);
+    return action.length == 1 && choice != null && _canAnswer(choice);
+  }
+
+  @override
   bool apply(String action) {
     if (action == advanceAction) return advance();
     final choice = int.tryParse(action);

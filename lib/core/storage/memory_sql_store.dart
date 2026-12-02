@@ -5,6 +5,8 @@ import 'package:drift/drift.dart';
 
 import '../../games/attention/color_conflict_rules.dart';
 import '../../games/attention/color_conflict_session.dart';
+import '../../games/attention/focus_target_rules.dart';
+import '../../games/attention/focus_target_session.dart';
 import '../../games/framework/active_training_clock.dart';
 import '../../games/framework/game_definition.dart';
 import '../../games/framework/expansion_game_store.dart';
@@ -228,6 +230,7 @@ final class MemorySqlStore
       numberSequenceSessions: await _numberSequences.export(db),
       oddOneOutSessions: await _oddOneOuts.export(db),
       sudokuSessions: await _sudokuSessions.export(db),
+      focusTargetSessions: await _focusTargets.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -295,6 +298,12 @@ final class MemorySqlStore
       backup.waterSessions,
       mode,
       _shouldAdvanceOrdered<WaterSession>,
+    );
+    final target = await _focusTargets.restore(
+      db,
+      backup.focusTargetSessions,
+      mode,
+      _shouldAdvanceOrdered<FocusTargetSession>,
     );
     final sudoku = await _sudokuSessions.restore(
       db,
@@ -368,6 +377,7 @@ final class MemorySqlStore
       numberSequence,
       oddOneOut,
       sudoku,
+      target,
       dual,
       assessment,
     ];

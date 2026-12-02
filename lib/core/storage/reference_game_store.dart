@@ -181,6 +181,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _sudokuSessions.discard(db, session));
 
   @override
+  Future<FocusTargetSession?> activeFocusTarget() async =>
+      _focusTargets.active(await _connect());
+
+  @override
+  Future<FocusTargetSession?> latestFocusTarget() async =>
+      _focusTargets.latest(await _connect());
+
+  @override
+  Future<FocusTargetSession> startFocusTarget({
+    required int seed,
+    required FocusTargetTier tier,
+  }) => _transaction(
+    (db) => _focusTargets.begin(
+      db,
+      (id) => FocusTargetSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<FocusTargetSession> saveFocusTarget(
+    FocusTargetSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _focusTargets.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<FocusTargetSession> saveFocusTargetTime(
+    FocusTargetSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _focusTargets.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardFocusTarget(FocusTargetSession session) =>
+      _transaction((db) => _focusTargets.discard(db, session));
+
+  @override
   Future<CardMatchSession?> activeCardMatch() async =>
       _cardMatches.active(await _connect());
 
