@@ -12,6 +12,7 @@ import 'package:cognivia/games/logic/shape_deduction_screen.dart';
 import 'package:cognivia/games/logic/river_crossing_screen.dart';
 import 'package:cognivia/games/logic/knights_tour_screen.dart';
 import 'package:cognivia/games/logic/domino_logic_screen.dart';
+import 'package:cognivia/games/logic/rule_discovery_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -35,6 +36,7 @@ void main() => runPremiumGamePreview(
     'LOG16' => RiverCrossingScreen(initialSeed: 61, store: store),
     'LOG17' => KnightsTourScreen(initialSeed: 61, store: store),
     'LOG18' => DominoLogicScreen(initialSeed: 61, store: store),
+    'LOG19' => RuleDiscoveryScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(game, 'game', 'Unknown Logic preview game'),
   },
 );

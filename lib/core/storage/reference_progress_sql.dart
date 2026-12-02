@@ -422,6 +422,12 @@ final _dominoLogicSessions = _ReferenceSessions(
   const DominoLogicConflict(),
 );
 
+final _ruleDiscoverySessions = _ReferenceSessions(
+  RuleDiscoveryDeck.gameId,
+  RuleDiscoverySession.decode,
+  const RuleDiscoveryConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

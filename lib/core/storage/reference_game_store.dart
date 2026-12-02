@@ -2209,6 +2209,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _dominoLogicSessions.discard(db, session));
 
   @override
+  Future<RuleDiscoverySession?> activeRuleDiscovery() async =>
+      _ruleDiscoverySessions.active(await _connect());
+
+  @override
+  Future<RuleDiscoverySession?> latestRuleDiscovery() async =>
+      _ruleDiscoverySessions.latest(await _connect());
+
+  @override
+  Future<RuleDiscoverySession> startRuleDiscovery({
+    required int seed,
+    required RuleDiscoveryTier tier,
+  }) => _transaction(
+    (db) => _ruleDiscoverySessions.begin(
+      db,
+      (id) => RuleDiscoverySession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<RuleDiscoverySession> saveRuleDiscovery(
+    RuleDiscoverySession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _ruleDiscoverySessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<RuleDiscoverySession> saveRuleDiscoveryTime(
+    RuleDiscoverySession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _ruleDiscoverySessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardRuleDiscovery(RuleDiscoverySession session) =>
+      _transaction((db) => _ruleDiscoverySessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

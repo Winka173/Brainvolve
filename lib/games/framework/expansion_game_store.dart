@@ -38,6 +38,7 @@ import '../logic/shape_deduction_session.dart';
 import '../logic/river_crossing_session.dart';
 import '../logic/knights_tour_session.dart';
 import '../logic/domino_logic_session.dart';
+import '../logic/rule_discovery_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -92,4 +93,5 @@ abstract interface class ExpansionGameStore
         ShapeDeductionStore,
         RiverCrossingStore,
         KnightsTourStore,
-        DominoLogicStore {}
+        DominoLogicStore,
+        RuleDiscoveryStore {}

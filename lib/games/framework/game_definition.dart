@@ -42,6 +42,7 @@ import '../logic/shape_deduction_rules.dart';
 import '../logic/river_crossing_rules.dart';
 import '../logic/knights_tour_rules.dart';
 import '../logic/domino_logic_rules.dart';
+import '../logic/rule_discovery_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -630,6 +631,16 @@ enum GameDefinition {
     generatorVersion: DominoLogicDeck.generatorVersion,
     scoreVersion: DominoLogicRun.scoreVersion,
     cues: {GameCue.number, GameCue.position, GameCue.shape},
+    dailyTraining: false,
+  ),
+  ruleDiscovery(
+    RuleDiscoveryDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.logic,
+    secondary: {SkillAxis.attention, SkillAxis.problemSolving},
+    generatorVersion: RuleDiscoveryDeck.generatorVersion,
+    scoreVersion: RuleDiscoveryRun.scoreVersion,
+    cues: {GameCue.word, GameCue.shape, GameCue.number},
     dailyTraining: false,
   );
 
