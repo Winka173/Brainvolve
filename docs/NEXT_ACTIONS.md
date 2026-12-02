@@ -9,7 +9,7 @@ Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Gri
 ## Advance the shared framework and reference acceptance
 
 1. Run `flutter pub get --offline`, `flutter gen-l10n`, and `flutter test --no-pub --coverage --reporter expanded` at the workspace root. Use ordinary `flutter pub get` if the pub cache is empty. The verified versions are Flutter 3.44.9 and Dart 3.12.2. Keep the Windows release build and the Flutter native test run sequential because both use the SQLite native asset staging directory.
-2. Extend verified Journey and history with mode-aware personal bests. Expand the training and audio reference gates, starting with the missing Logic Grid interactive practice. Continue native and physical platform gates as the necessary test environments become available.
+2. Extend the verified optional feedback audio across the playable references, starting with Logic Grid, Quick Addition and Mental Rotation. All ten have separate practice routes. Personal bests are grouped by tier, timing, cue or language variant and scoring version. Trends, training time, free history export, broader training modes and physical platform gates remain open.
 3. Review the playable games against the §23 reference acceptance gates before expanding beyond the ten reference titles. [Reference review matrix](REFERENCE_ACCEPTANCE.md)
 
 ## Reproduce verified checks
@@ -30,7 +30,7 @@ dart run tools/validation/replay_dual_task.dart 79 standard
 flutter build apk --release --no-pub --target-platform android-arm64,android-x64
 adb -s emulator-5558 install -r build/app/outputs/flutter-apk/app-release.apk
 python tools/qa/android_smoke.py --emulator emulator-5558
-python tools/qa/logic_grid_smoke.py --emulator emulator-5558
+python tools/qa/logic_grid_smoke.py --emulator emulator-5558 --guided
 python tools/qa/color_conflict_smoke.py --emulator emulator-5558
 python tools/qa/quick_addition_smoke.py --emulator emulator-5558
 python tools/qa/mental_rotation_smoke.py --emulator emulator-5558

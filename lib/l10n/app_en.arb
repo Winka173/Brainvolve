@@ -996,5 +996,20 @@
         "type": "int"
       }
     }
-  }
+  },
+  "logicPracticeStart": "Practice with a guided puzzle",
+  "logicPracticeHouse": "Use the clue to choose this neighbor’s house.",
+  "logicPracticePet": "Use the next clue to choose the same neighbor’s pet.",
+  "logicPracticeContinue": "Use the remaining clues to place the other neighbors and pets.",
+  "logicPracticeTryAgain": "That choice conflicts with the highlighted clue. Try another option.",
+  "logicPracticeSolved": "Practice puzzle solved",
+  "logicPracticeReview": "Review the marked clues and try another assignment.",
+  "historyPersonalBests": "Personal bests",
+  "historyScoringVersion": "Scoring version {version}",
+  "@historyScoringVersion": {
+    "placeholders": {"version": {"type": "int"}}
+  },
+  "historyPersonalBestEmpty": "Complete a scored session to set a personal best for this game.",
+  "historyShapeCues": "Shape cues",
+  "historyInkOnly": "Ink only"
 }

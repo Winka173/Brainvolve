@@ -48,6 +48,45 @@ def solve_visible_clues(text):
     return solutions[0]
 
 
+def guide(page, evidence):
+    press(page, "Practice with a guided puzzle")
+    clue = page.get_by_role("heading", name=re.compile("^Clues"))
+    expect(clue).to_be_visible()
+    first = re.search(rf"({'|'.join(PEOPLE)}) lives at (House [1-3])", page.locator("body").aria_snapshot())
+    assert first, page.locator("body").aria_snapshot()
+    person, house = first.groups()
+    assert "share the same house" not in page.locator("body").aria_snapshot()
+    expect(button(page, f"Pet for {person}, Choose")).to_have_count(0)
+    capture(page, button(page, f"House for {person}, Choose"), "web-logic-grid-practice-first-en", evidence)
+    incorrect = next(name for name in HOUSES if name != house)
+    press(page, f"House for {person}, Choose")
+    option(page, incorrect)
+    help_text = page.get_by_text(re.compile("^That choice conflicts with the highlighted clue")).first
+    expect(help_text).to_be_visible()
+    press(page, f"House for {person}, Choose")
+    option(page, house)
+    pet_control = button(page, f"Pet for {person}, Choose")
+    expect(pet_control).to_be_enabled()
+    second = re.search(rf"{person} and ({'|'.join(PETS)}) share the same house", page.locator("body").aria_snapshot())
+    assert second, page.locator("body").aria_snapshot()
+    press(page, f"Pet for {person}, Choose")
+    option(page, second[1])
+    expect(page.get_by_text(re.compile("^Use the remaining clues")).first).to_be_visible()
+    for neighbor, place, animal in solve_visible_clues(page.locator("body").aria_snapshot()):
+        if neighbor == person:
+            continue
+        press(page, f"House for {neighbor}, Choose")
+        option(page, place)
+        press(page, f"Pet for {neighbor}, Choose")
+        option(page, animal)
+    press(page, "Check answer")
+    expect(page.get_by_text("Practice puzzle solved", exact=True).first).to_be_visible()
+    capture(page, button(page, "Done with practice"), "web-logic-grid-practice-solved-en", evidence)
+    press(page, "Done with practice")
+    expect(button(page, "View last result")).to_have_count(0)
+    print("Chrome: practiced two staged direct clues, checked an incorrect choice, solved the remaining puzzle and returned without saved practice results.")
+
+
 def chrome(build, evidence):
     handler = functools.partial(QuietHandler, directory=str(build))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
@@ -60,6 +99,7 @@ def chrome(build, evidence):
                     browser, url, viewport={"width": 1260, "height": 850}, locale="en-US",
                 )
                 press(page, "Play Logic Grid")
+                guide(page, evidence)
                 press(page, "Start puzzle")
                 expect(page.get_by_role("heading", name=re.compile("^Clues"))).to_be_visible()
                 solution = solve_visible_clues(page.locator("body").aria_snapshot())
@@ -120,7 +160,7 @@ def option(page, label):
     page.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
 
 
-def android(serial, evidence):
+def android(serial, evidence, guided):
     package = "com.example.cognivia"
     dump = "/data/local/tmp/cognivia-logic-qa.xml"
 
@@ -166,6 +206,29 @@ def android(serial, evidence):
     if label_exists("Resume"):
         tap("Discard saved session")
         tap("Discard saved session")
+    if guided:
+        tap("Practice with a guided puzzle", scroll=True)
+        reach("House for Avery, Choose", scroll=True)
+        screenshot("android-logic-grid-practice.png")
+        tap("House for Avery, Choose")
+        tap("House 1")
+        tap("Pet for Avery, Choose", scroll=True)
+        tap("Rabbit")
+        clues = "\n".join(
+            filter(None, (node.get("content-desc") or node.get("text") for node in elements()))
+        )
+        for person, house, pet in solve_visible_clues(clues):
+            if person == "Avery":
+                continue
+            tap(f"House for {person}, Choose", scroll=True)
+            tap(house)
+            tap(f"Pet for {person}, Choose", scroll=True)
+            tap(pet)
+        tap("Check answer", scroll=True)
+        assert label_exists("Practice puzzle solved")
+        screenshot("android-logic-grid-practice-solved.png")
+        tap("Done with practice")
+        print("Android emulator: completed the guided starter and returned to setup.")
     tap("Start puzzle")
     clues = "\n".join(
         filter(None, (node.get("content-desc") or node.get("text") for node in elements()))
@@ -203,6 +266,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", default="build/web")
     parser.add_argument("--emulator")
+    parser.add_argument("--guided", action="store_true", help="Run the native practice before scored play.")
     parser.add_argument("--evidence", default="build/audit-evidence")
     args = parser.parse_args()
     output = Path(args.evidence).resolve()
@@ -210,7 +274,7 @@ def main():
     if args.emulator:
         if not re.fullmatch(r"emulator-\d+", args.emulator):
             raise SystemExit("Use a dedicated Android emulator serial.")
-        android(args.emulator, output)
+        android(args.emulator, output, args.guided)
     else:
         chrome(Path(args.build).resolve(), output)
 

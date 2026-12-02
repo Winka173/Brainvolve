@@ -40,7 +40,7 @@ void main() {
       expect(find.text('Dual Task'), findsOneWidget);
       await tester.tap(find.text('Practice available'));
       await tester.pumpAndSettle();
-      expect(find.text('Logic Grid'), findsNothing);
+      expect(find.text('Logic Grid'), findsOneWidget);
       expect(find.text('Memory Grid'), findsOneWidget);
     },
   );

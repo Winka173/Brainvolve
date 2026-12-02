@@ -43,6 +43,47 @@ void main() {
   }
 
   testWidgets(
+    'guided practice teaches each anchor and writes no result or XP',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(1100, 850));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await load(tester, const Locale('en'));
+      await press(tester, 'Advanced');
+      await press(tester, 'Practice with a guided puzzle');
+      final puzzle = LogicPuzzle.generate(seed: 71, tier: LogicTier.starter);
+      final anchor = puzzle.clues.first.left.index;
+      final house = puzzle.solution.houses[anchor];
+      final pet = puzzle.solution.pets[anchor];
+      expect(find.textContaining('Use the clue to choose'), findsOneWidget);
+      await choose(tester, 'house', anchor, (house + 1) % 3);
+      expect(find.textContaining('That choice conflicts'), findsOneWidget);
+      final petField = find.byKey(ValueKey('logic-pet-$anchor'));
+      expect(petField, findsNothing);
+      await choose(tester, 'house', anchor, house);
+      expect(find.textContaining('Use the next clue'), findsOneWidget);
+      await choose(tester, 'pet', anchor, pet);
+      expect(find.textContaining('Use the remaining clues'), findsOneWidget);
+      for (var row = 0; row < 3; row++) {
+        if (row == anchor) continue;
+        await choose(tester, 'house', row, puzzle.solution.houses[row]);
+        await choose(tester, 'pet', row, puzzle.solution.pets[row]);
+      }
+      await press(tester, 'Check answer');
+      expect(find.text('Practice puzzle solved'), findsOneWidget);
+      expect(await store.latestLogicResult(), isNull);
+      expect(await store.activeLogic(), isNull);
+      expect((await store.loadTrainingProgress()).experience, 0);
+      await press(tester, 'Done with practice');
+      expect(
+        tester
+            .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Advanced'))
+            .selected,
+        isTrue,
+      );
+    },
+  );
+
+  testWidgets(
     'Logic Grid scores a partial answer, supports swaps, and starts a fresh puzzle after solving',
     (tester) async {
       await tester.binding.setSurfaceSize(const Size(1100, 850));

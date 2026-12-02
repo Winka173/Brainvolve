@@ -427,5 +427,17 @@
   "journeyKeepPlaying": "Đang thực hiện",
   "journeyToday": "Hôm nay đã nhận {points}/{limit} XP",
   "journeyDayHelp": "Mỗi lượt hoàn thành nhận 10 XP, tối đa 50 XP mỗi ngày theo giờ UTC.",
-  "journeyEmpty": "Hoàn thành một lượt tính điểm để nhận kinh nghiệm."
+  "journeyEmpty": "Hoàn thành một lượt tính điểm để nhận kinh nghiệm.",
+  "logicPracticeStart": "Luyện tập với câu đố có hướng dẫn",
+  "logicPracticeHouse": "Dùng gợi ý để chọn nhà của người hàng xóm này.",
+  "logicPracticePet": "Dùng gợi ý tiếp theo để chọn thú cưng của người đó.",
+  "logicPracticeContinue": "Dùng các gợi ý còn lại để xếp những người và thú cưng khác.",
+  "logicPracticeTryAgain": "Lựa chọn này mâu thuẫn với gợi ý đang hiển thị. Hãy thử phương án khác.",
+  "logicPracticeSolved": "Đã giải xong câu đố luyện tập",
+  "logicPracticeReview": "Xem lại các gợi ý được đánh dấu rồi thử cách xếp khác.",
+  "historyPersonalBests": "Kỷ lục cá nhân",
+  "historyScoringVersion": "Phiên bản tính điểm {version}",
+  "historyPersonalBestEmpty": "Hoàn thành một lượt tính điểm để lập kỷ lục cá nhân cho trò này.",
+  "historyShapeCues": "Gợi ý bằng hình",
+  "historyInkOnly": "Chỉ dựa vào màu mực"
 }

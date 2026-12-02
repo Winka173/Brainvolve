@@ -2,6 +2,8 @@ import '../../games/framework/game_definition.dart';
 
 enum HistoryTiming { selfPaced, timed }
 
+enum HistoryVariant { regular, shapeCues, englishWords, vietnameseWords }
+
 typedef HistoryCursor = ({int completedMs, int source, int sequence});
 
 final class HistoryEntry {
@@ -13,6 +15,8 @@ final class HistoryEntry {
     required this.maximum,
     required this.tier,
     required this.timing,
+    required this.variant,
+    required this.scoreVersion,
   });
 
   final GameDefinition game;
@@ -22,6 +26,8 @@ final class HistoryEntry {
   final int maximum;
   final String tier;
   final HistoryTiming timing;
+  final HistoryVariant variant;
+  final int scoreVersion;
 }
 
 typedef HistoryPage = ({List<HistoryEntry> entries, HistoryCursor? next});

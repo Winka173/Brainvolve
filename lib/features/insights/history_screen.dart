@@ -5,6 +5,8 @@ import '../../core/storage/game_history.dart';
 import '../../games/framework/game_definition.dart';
 import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'history_entry_card.dart';
+import 'personal_records_screen.dart';
 
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen({super.key, required this.store});
@@ -109,18 +111,38 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     alignment: AlignmentDirectional.centerStart,
                     child: Padding(
                       padding: const EdgeInsets.only(bottom: 12),
-                      child: ActionChip(
-                        avatar: const Icon(Icons.filter_list_rounded),
-                        label: Text(
-                          _filter?.title(copy) ?? copy.historyAllGames,
-                        ),
-                        onPressed: () => _pickGame(copy),
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 6,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          ActionChip(
+                            avatar: const Icon(Icons.filter_list_rounded),
+                            label: Text(
+                              _filter?.title(copy) ?? copy.historyAllGames,
+                            ),
+                            onPressed: () => _pickGame(copy),
+                          ),
+                          if (_filter case final game?)
+                            TextButton.icon(
+                              onPressed: () => Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => PersonalRecordsScreen(
+                                    store: widget.store,
+                                    game: game,
+                                  ),
+                                ),
+                              ),
+                              icon: const Icon(Icons.star_outline_rounded),
+                              label: Text(copy.historyPersonalBests),
+                            ),
+                        ],
                       ),
                     ),
                   );
                 }
                 if (index <= _entries.length) {
-                  return _record(context, copy, _entries[index - 1]);
+                  return HistoryEntryCard(entry: _entries[index - 1]);
                 }
                 if (_loading) {
                   return LinearProgressIndicator(
@@ -158,68 +180,6 @@ class _HistoryScreenState extends State<HistoryScreen> {
               },
             ),
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _record(
-    BuildContext context,
-    AppLocalizations copy,
-    HistoryEntry entry,
-  ) {
-    final theme = Theme.of(context);
-    final local = entry.completedAt.toLocal();
-    final date = MaterialLocalizations.of(context).formatFullDate(local);
-    final time = MaterialLocalizations.of(context).formatTimeOfDay(
-      TimeOfDay.fromDateTime(local),
-      alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
-    );
-    final tier = switch (entry.tier) {
-      'starter' => copy.starter,
-      'standard' => copy.standard,
-      'advanced' => copy.advanced,
-      _ => entry.tier,
-    };
-    return Card(
-      margin: const EdgeInsets.only(top: 0, bottom: 8),
-      child: Padding(
-        padding: const EdgeInsets.all(13),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(entry.game.primary.icon, color: theme.colorScheme.primary),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Semantics(
-                    header: true,
-                    child: Text(
-                      entry.game.title(copy),
-                      style: theme.textTheme.titleMedium,
-                    ),
-                  ),
-                  Text(copy.historyDateTime(date, time)),
-                  Text(
-                    copy.historyTierMode(
-                      tier,
-                      entry.timing == HistoryTiming.timed
-                          ? copy.historyTimed
-                          : copy.historySelfPaced,
-                    ),
-                  ),
-                  Text(
-                    copy.scoreCount(entry.score, entry.maximum),
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: theme.colorScheme.primary,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
         ),
       ),
     );

@@ -19,6 +19,8 @@ class LogicGridScreen extends StatefulWidget {
 }
 
 class _LogicGridScreenState extends State<LogicGridScreen> {
+  static const practiceSeed = 71;
+
   late int _seed = widget.initialSeed;
   late final AppLifecycleListener _lifecycle;
   LogicTier _tier = LogicTier.starter;
@@ -31,6 +33,9 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
   bool _restored = false;
   bool _busy = true;
   bool _temporary = false;
+  bool _practice = false;
+  int _practiceStep = 0;
+  bool _practiceMismatch = false;
   bool _loadFailed = false;
   bool _conflict = false;
   bool _writeFailed = false;
@@ -40,6 +45,7 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
   bool get _locked => _busy || _conflict;
 
   bool get _complete => !_houses.contains(null) && !_pets.contains(null);
+  bool get _teaching => _practice && _practiceStep < 2;
 
   @override
   void initState() {
@@ -71,6 +77,7 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
       _loadFailed = false;
       _conflict = false;
       _temporary = false;
+      _practice = false;
       _restored = active != null;
       _paused = _restored;
       if (active == null) {
@@ -152,8 +159,50 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
     });
   }
 
+  void _startPractice() {
+    final puzzle = LogicPuzzle.generate(
+      seed: practiceSeed,
+      tier: LogicTier.starter,
+    );
+    setState(() {
+      _practice = true;
+      _practiceStep = 0;
+      _practiceMismatch = false;
+      _session = null;
+      _puzzle = puzzle;
+      _houses = List.filled(puzzle.tier.count, null);
+      _pets = List.filled(puzzle.tier.count, null);
+      _paused = false;
+      _score = null;
+      _checked = null;
+    });
+  }
+
+  void _exitPractice() => setState(() {
+    _practice = false;
+    _practiceMismatch = false;
+    _puzzle = null;
+    _score = null;
+    _checked = null;
+  });
+
+  bool _practiceLocked(int row, bool isHouse) =>
+      _teaching &&
+      (row != _puzzle!.clues[_practiceStep].left.index ||
+          isHouse != (_practiceStep == 0));
+
   void _pick(List<int?> previousChoices, int row, int? value) {
-    if (value == null || _locked) return;
+    final house = identical(previousChoices, _houses);
+    if (value == null || _locked || _practiceLocked(row, house)) return;
+    if (_teaching) {
+      final clue = _puzzle!.clues[_practiceStep];
+      if (value != clue.right.index) {
+        setState(() => _practiceMismatch = true);
+        return;
+      }
+      _practiceStep++;
+      _practiceMismatch = false;
+    }
     final choices = List<int?>.of(previousChoices);
     if (value < 0) {
       choices[row] = null;
@@ -165,8 +214,8 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
       choices[row] = value;
     }
     _record(
-      houses: identical(previousChoices, _houses) ? choices : _houses,
-      pets: identical(previousChoices, _pets) ? choices : _pets,
+      houses: house ? choices : _houses,
+      pets: house ? _pets : choices,
       checked: false,
     );
   }
@@ -290,7 +339,10 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
                       else if (puzzle == null)
                         _intro(copy)
                       else
-                        _board(copy, puzzle, viewport.maxWidth >= 840),
+                        KeyedSubtree(
+                          key: ValueKey(_teaching ? _practiceStep : 2),
+                          child: _board(copy, puzzle, viewport.maxWidth >= 840),
+                        ),
                     ],
                   ),
                 ),
@@ -374,6 +426,10 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
             onPressed: _locked ? null : _start,
             child: Text(copy.logicStart),
           ),
+        OutlinedButton(
+          onPressed: _locked ? null : _startPractice,
+          child: Text(copy.logicPracticeStart),
+        ),
         if (_lastResult case final result?)
           TextButton(
             onPressed: _locked ? null : () => setState(() => _apply(result)),
@@ -457,7 +513,8 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
             child: Text(copy.logicClues, style: theme.textTheme.titleLarge),
           ),
           const SizedBox(height: 10),
-          for (final clue in puzzle.clues)
+          for (final clue
+              in _teaching ? [puzzle.clues[_practiceStep]] : puzzle.clues)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 5),
               child: Row(
@@ -501,80 +558,111 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
           child: Text(copy.logicAssignments, style: theme.textTheme.titleLarge),
         ),
         const SizedBox(height: 8),
-        Text(
-          _temporary ? copy.logicTemporaryHelp : copy.logicSwapHelp,
-          style: theme.textTheme.bodyMedium,
-        ),
+        if (_practice) ...[
+          Text(copy.practiceNote, style: theme.textTheme.labelLarge),
+          if (!solved) ...[
+            const SizedBox(height: 6),
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                _practiceMismatch
+                    ? copy.logicPracticeTryAgain
+                    : switch (_practiceStep) {
+                        0 => copy.logicPracticeHouse,
+                        1 => copy.logicPracticePet,
+                        _ => copy.logicPracticeContinue,
+                      },
+                style: theme.textTheme.bodyMedium,
+              ),
+            ),
+          ],
+        ] else
+          Text(
+            _temporary ? copy.logicTemporaryHelp : copy.logicSwapHelp,
+            style: theme.textTheme.bodyMedium,
+          ),
         const SizedBox(height: 14),
         for (var row = 0; row < puzzle.tier.count; row++)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: colors.surfaceContainerLow,
-                border: Border.all(color: colors.outlineVariant),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      _person(copy, row),
-                      style: theme.textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 7),
-                    LayoutBuilder(
-                      builder: (context, constraints) {
-                        final house = _choice(
-                          key: ValueKey('logic-house-$row'),
-                          label: copy.logicHouseFor(_person(copy, row)),
-                          values: _houses,
-                          row: row,
-                          names: [
-                            for (var i = 0; i < puzzle.tier.count; i++)
-                              copy.logicHouse(i + 1),
-                          ],
-                          locked: solved || _locked,
-                        );
-                        final pet = _choice(
-                          key: ValueKey('logic-pet-$row'),
-                          label: copy.logicPetFor(_person(copy, row)),
-                          values: _pets,
-                          row: row,
-                          names: [
-                            for (var i = 0; i < puzzle.tier.count; i++)
-                              _pet(copy, i),
-                          ],
-                          locked: solved || _locked,
-                        );
-                        if (MediaQuery.textScalerOf(context).scale(16) > 24 ||
-                            constraints.maxWidth < 265) {
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [house, const SizedBox(height: 8), pet],
+          if (!_teaching || row == puzzle.clues[_practiceStep].left.index)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: colors.surfaceContainerLow,
+                  border: Border.all(color: colors.outlineVariant),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        _person(copy, row),
+                        style: theme.textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 7),
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          final house = _choice(
+                            key: ValueKey('logic-house-$row'),
+                            label: copy.logicHouseFor(_person(copy, row)),
+                            values: _houses,
+                            row: row,
+                            names: [
+                              for (var i = 0; i < puzzle.tier.count; i++)
+                                copy.logicHouse(i + 1),
+                            ],
+                            locked:
+                                solved || _locked || _practiceLocked(row, true),
                           );
-                        }
-                        return Row(
-                          children: [
-                            Expanded(child: house),
-                            const SizedBox(width: 8),
-                            Expanded(child: pet),
-                          ],
-                        );
-                      },
-                    ),
-                  ],
+                          final pet = _choice(
+                            key: ValueKey('logic-pet-$row'),
+                            label: copy.logicPetFor(_person(copy, row)),
+                            values: _pets,
+                            row: row,
+                            names: [
+                              for (var i = 0; i < puzzle.tier.count; i++)
+                                _pet(copy, i),
+                            ],
+                            locked:
+                                solved ||
+                                _locked ||
+                                _practiceLocked(row, false),
+                          );
+                          if (_teaching) {
+                            return _practiceStep == 0 ? house : pet;
+                          }
+                          if (MediaQuery.textScalerOf(context).scale(16) > 24 ||
+                              constraints.maxWidth < 265) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [house, const SizedBox(height: 8), pet],
+                            );
+                          }
+                          return Row(
+                            children: [
+                              Expanded(child: house),
+                              const SizedBox(width: 8),
+                              Expanded(child: pet),
+                            ],
+                          );
+                        },
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
         if (score != null) ...[
           Semantics(
             liveRegion: true,
             child: Text(
-              solved
+              _practice
+                  ? (solved
+                        ? copy.logicPracticeSolved
+                        : copy.logicPracticeReview)
+                  : solved
                   ? copy.logicSolved(score.points)
                   : copy.logicScore(
                       score.correctEntries,
@@ -590,13 +678,19 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
           onPressed: _locked
               ? null
               : solved
-              ? () => _start(next: true)
+              ? (_practice ? _exitPractice : () => _start(next: true))
               : (_complete
                     ? () => _record(houses: _houses, pets: _pets, checked: true)
                     : null),
-          child: Text(solved ? copy.logicNext : copy.check),
+          child: Text(
+            solved
+                ? (_practice ? copy.practiceDone : copy.logicNext)
+                : copy.check,
+          ),
         ),
-        if (solved) ...[
+        if (_practice && !solved)
+          TextButton(onPressed: _exitPractice, child: Text(copy.practiceDone)),
+        if (solved && !_practice) ...[
           const SizedBox(height: 8),
           TextButton(
             onPressed: () => setState(() => _puzzle = null),

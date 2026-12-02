@@ -5,7 +5,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
 | MEM01 | Memory | Memory Grid | Free | One practice round and five-round Free Play in a timed or self-paced variant. |
-| LOG01 | Logic | Logic Grid | Free | Self-paced Free Play with three tiers, generated clues, persistently saved assignments and grades, and manual backup support. |
+| LOG01 | Logic | Logic Grid | Free | Guided unscored practice and self-paced Free Play with three tiers, generated clues, saved assignments and grades, and manual backup support. |
 | ATT02 | Attention | Color Conflict | Free | Separate two-example tutorial, timed and self-paced Free Play, three difficulty tiers, optional shape cues, saved responses and results. |
 | MAT01 | Math | Quick Addition | Free | One unscored example, three self-paced tiers, numeric entry, saved responses, skip counts and results. |
 | SPA01 | Spatial | Mental Rotation | Free | One unscored example, three self-paced tiers, exact scoring, saved results and feedback respecting reduced motion. |
@@ -32,7 +32,8 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Starter uses three houses and two direct anchor clues. Standard uses four houses and a mixture of absolute and relational clues. Advanced uses four houses and relational clues without named house anchors. Final gameplay difficulty still needs human playtesting.
 - Generator v1 selects a seeded permutation, filters a bounded clue pool, and checks the remaining assignments exhaustively. An independent test enumerates all possible assignments against each of 1,000 seeds per tier. Score v1 awards the rounded percentage of correct house and pet entries. Full scoring requires a complete legal assignment. [Rules and solver](../lib/games/logic/logic_grid_rules.dart) · [Independent solver tests](../test/logic_grid_rules_test.dart)
 - Reproduce with `dart run tools/validation/replay_logic_grid.dart 23 advanced`. Chrome and the Android emulator scored 100/100 by solving the displayed clues and using the actual controls. Chrome also rendered a narrow dark Vietnamese board. [Chrome board](audit-evidence/web-logic-grid-en.png) · [Android solved board](audit-evidence/android-logic-grid-solved.png) · [Vietnamese board](audit-evidence/web-logic-grid-vi-dark.png)
-- Chrome page reload and Android force-stop recovered the exact pair of saved assignments and reopened the 100/100 result after a subsequent restart. Both games share the version 2 backup format. Full history, interactive tutorial, audio and haptics, and physical-device accessibility and playtesting remain open for production acceptance. [Recovery and backup](STORAGE_AND_MIGRATIONS.md)
+- Guided practice introduces one direct house clue and one direct pet clue, then asks the player to solve the remaining puzzle. Incorrect choices explain the conflict without adding scored attempts. [Chrome practice](audit-evidence/web-logic-grid-practice-first-en.png) · [Solved practice](audit-evidence/web-logic-grid-practice-solved-en.png)
+- Chrome page reload and Android force-stop recovered the exact pair of saved assignments and reopened the 100/100 result after a subsequent restart. Full insights, audio and haptics, and physical-device accessibility and playtesting remain open for production acceptance. [Recovery and backup](STORAGE_AND_MIGRATIONS.md)
 
 ## ATT02 Color Conflict
 

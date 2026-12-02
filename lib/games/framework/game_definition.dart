@@ -51,7 +51,6 @@ enum GameDefinition {
     generatorVersion: LogicPuzzle.generatorVersion,
     scoreVersion: LogicPuzzle.scoreVersion,
     cues: {GameCue.word, GameCue.position},
-    practice: false,
   ),
   color(
     ColorConflictDeck.gameId,
@@ -136,7 +135,6 @@ enum GameDefinition {
     required this.access,
     this.secondary = const {},
     this.inputs = _buttonInput,
-    this.practice = true,
     this.untimedScored = true,
   });
 
@@ -148,12 +146,10 @@ enum GameDefinition {
   final GameAccess access;
   final Set<GameInput> inputs;
   final Set<GameCue> cues;
-  final bool practice;
   final bool untimedScored;
 
   bool supports(GameMode mode) => switch (mode) {
-    GameMode.freePlay => true,
-    GameMode.practice => practice,
+    GameMode.freePlay || GameMode.practice => true,
   };
 
   static final Map<String, GameDefinition> byId = Map.unmodifiable({

@@ -128,11 +128,21 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
       ),
       GameDefinition.dual => _dualResult(_dualSessions._decodeRow(row)),
     };
+    final snapshot = memory
+        ? null
+        : jsonDecode(row.read<String>('snapshot')) as Map<String, dynamic>;
     final tier = memory
         ? row.read<String>('tier')
-        : (jsonDecode(row.read<String>('snapshot'))
-                  as Map<String, dynamic>)['tier']
-              as String;
+        : snapshot!['tier'] as String;
+    final variant = switch (game) {
+      GameDefinition.color when snapshot!['shapeCue'] == true =>
+        HistoryVariant.shapeCues,
+      GameDefinition.words
+          when snapshot!['language'] == WordLanguage.english.name =>
+        HistoryVariant.englishWords,
+      GameDefinition.words => HistoryVariant.vietnameseWords,
+      _ => HistoryVariant.regular,
+    };
     return HistoryEntry(
       game: game,
       id: row.read<String>('id'),
@@ -141,6 +151,10 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
       maximum: memory ? MemoryRun.roundCount * 100 : 100,
       tier: tier,
       timing: result.timed ? HistoryTiming.timed : HistoryTiming.selfPaced,
+      variant: variant,
+      scoreVersion: memory
+          ? row.read<int>('score_version')
+          : snapshot!['scoreVersion'] as int,
     );
   }
 

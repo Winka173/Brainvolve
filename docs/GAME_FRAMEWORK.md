@@ -5,7 +5,7 @@ The ten playable references share a typed catalog. Each entry defines its stable
 | Game | Primary skill | Free Play | Separate practice | Untimed scoring |
 | --- | --- | --- | --- | --- |
 | MEM01 Memory Grid | Memory | Yes | Yes | Yes |
-| LOG01 Logic Grid | Logic | Yes | Instructions and graded clues | Yes |
+| LOG01 Logic Grid | Logic | Yes | Yes, two staged clues and an independent solve | Yes |
 | ATT02 Color Conflict | Attention | Yes | Yes | Yes |
 | MAT01 Quick Addition | Math | Yes | Yes | Yes |
 | SPA01 Mental Rotation | Spatial reasoning | Yes | Yes | Yes |
