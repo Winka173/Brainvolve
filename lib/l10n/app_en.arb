@@ -3126,5 +3126,147 @@
         "type": "int"
       }
     }
-  }
+  },
+  "peripheralFocusTitle": "Peripheral Focus",
+  "peripheralFocusPlay": "Play Peripheral Focus",
+  "peripheralFocusIntro": "Use the center as a reference. Find every matching shape and texture around the outer zones, then mark those positions after the display hides.",
+  "peripheralFocusResult": "Peripheral Focus results",
+  "peripheralFocusScope": "{rounds} panels · {zones} outer zones · {targets} matches per panel",
+  "@peripheralFocusScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "zones": {
+        "type": "int"
+      },
+      "targets": {
+        "type": "int"
+      }
+    }
+  },
+  "peripheralFocusPace": "Viewing time",
+  "peripheralFocusPrompt": "Locate every match · {traits}",
+  "@peripheralFocusPrompt": {
+    "placeholders": {
+      "traits": {
+        "type": "String"
+      }
+    }
+  },
+  "peripheralFocusTimedHelp": "The zones stay visible for {seconds} seconds.",
+  "@peripheralFocusTimedHelp": {
+    "placeholders": {
+      "seconds": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "peripheralFocusStudyHelp": "When you have located the matching signals, hide the zones to answer.",
+  "peripheralFocusShow": "Show zones",
+  "peripheralFocusHide": "Hide zones and answer",
+  "peripheralFocusAnswer": "Mark the {count, plural, =1{zone} other{{count} zones}} where you saw an exact match.",
+  "@peripheralFocusAnswer": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "peripheralFocusMarks": "Marked zones · {count}",
+  "@peripheralFocusMarks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "peripheralFocusCheck": "Check zones",
+  "peripheralFocusCorrect": "You located every matching signal.",
+  "peripheralFocusIncorrect": "Review the missed and extra zones.",
+  "peripheralFocusSelected": "{position} · Selected",
+  "@peripheralFocusSelected": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      }
+    }
+  },
+  "peripheralFocusCenter": "Center reference · {traits}",
+  "@peripheralFocusCenter": {
+    "placeholders": {
+      "traits": {
+        "type": "String"
+      }
+    }
+  },
+  "peripheralFocusTraits": "{shape} · {texture}",
+  "@peripheralFocusTraits": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      },
+      "texture": {
+        "type": "String"
+      }
+    }
+  },
+  "peripheralFocusVisible": "{position} · {traits}",
+  "@peripheralFocusVisible": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "traits": {
+        "type": "String"
+      }
+    }
+  },
+  "peripheralFocusReviewed": "{position} · {traits} · {status}",
+  "@peripheralFocusReviewed": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "traits": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "peripheralFocusHit": "Found",
+  "peripheralFocusMissed": "Missed signal",
+  "peripheralFocusFalse": "Extra mark",
+  "peripheralFocusDistractor": "Different signal",
+  "peripheralFocusSummary": "Exact panels · {wins}/{total}. Signals found · {hits}. Missed · {misses}. Extra marks · {falseMarks}.",
+  "@peripheralFocusSummary": {
+    "placeholders": {
+      "wins": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "hits": {
+        "type": "int"
+      },
+      "misses": {
+        "type": "int"
+      },
+      "falseMarks": {
+        "type": "int"
+      }
+    }
+  },
+  "peripheralFocusTopLeft": "Top left",
+  "peripheralFocusTop": "Top",
+  "peripheralFocusTopRight": "Top right",
+  "peripheralFocusLeft": "Left",
+  "peripheralFocusRight": "Right",
+  "peripheralFocusBottomLeft": "Bottom left",
+  "peripheralFocusBottom": "Bottom",
+  "peripheralFocusBottomRight": "Bottom right"
 }

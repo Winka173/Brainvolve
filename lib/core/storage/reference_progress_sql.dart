@@ -488,6 +488,12 @@ final _trailConnectSessions = _ReferenceSessions(
   const TrailConnectConflict(),
 );
 
+final _peripheralFocusSessions = _ReferenceSessions(
+  PeripheralFocusDeck.gameId,
+  PeripheralFocusSession.decode,
+  const PeripheralFocusConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

@@ -2839,6 +2839,66 @@ mixin _ReferenceGameStore
       _transaction((db) => _trailConnectSessions.discard(db, session));
 
   @override
+  Future<PeripheralFocusSession?> activePeripheralFocus() async =>
+      _peripheralFocusSessions.active(await _connect());
+
+  @override
+  Future<PeripheralFocusSession?> latestPeripheralFocus() async =>
+      _peripheralFocusSessions.latest(await _connect());
+
+  @override
+  Future<PeripheralFocusSession> startPeripheralFocus({
+    required int seed,
+    required PeripheralFocusTier tier,
+    required PeripheralFocusMode mode,
+  }) => _transaction(
+    (db) => _peripheralFocusSessions.begin(
+      db,
+      (id) => PeripheralFocusSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        mode: mode,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<PeripheralFocusSession> savePeripheralFocus(
+    PeripheralFocusSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) =>
+          _peripheralFocusSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<PeripheralFocusSession> savePeripheralFocusTime(
+    PeripheralFocusSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) =>
+          _peripheralFocusSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardPeripheralFocus(PeripheralFocusSession session) =>
+      _transaction((db) => _peripheralFocusSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

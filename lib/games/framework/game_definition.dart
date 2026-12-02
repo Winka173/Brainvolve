@@ -53,6 +53,7 @@ import '../attention/ignore_noise_rules.dart';
 import '../attention/selective_attention_rules.dart';
 import '../attention/signal_watch_rules.dart';
 import '../attention/trail_connect_rules.dart';
+import '../attention/peripheral_focus_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -751,6 +752,16 @@ enum GameDefinition {
     generatorVersion: TrailConnectDeck.generatorVersion,
     scoreVersion: TrailConnectRun.scoreVersion,
     cues: {GameCue.number, GameCue.word, GameCue.position},
+    dailyTraining: false,
+  ),
+  peripheralFocus(
+    PeripheralFocusDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.attention,
+    secondary: {SkillAxis.spatial, SkillAxis.patterns},
+    generatorVersion: PeripheralFocusDeck.generatorVersion,
+    scoreVersion: PeripheralFocusRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.position},
     dailyTraining: false,
   );
 

@@ -296,6 +296,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.selectiveAttention ||
       GameDefinition.signalWatch ||
       GameDefinition.trailConnect ||
+      GameDefinition.peripheralFocus ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

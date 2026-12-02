@@ -119,6 +119,8 @@ import '../../games/attention/signal_watch_rules.dart';
 import '../../games/attention/signal_watch_session.dart';
 import '../../games/attention/trail_connect_rules.dart';
 import '../../games/attention/trail_connect_session.dart';
+import '../../games/attention/peripheral_focus_rules.dart';
+import '../../games/attention/peripheral_focus_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -384,6 +386,7 @@ final class MemorySqlStore
       selectiveAttentionSessions: await _selectiveAttentionSessions.export(db),
       signalWatchSessions: await _signalWatchSessions.export(db),
       trailConnectSessions: await _trailConnectSessions.export(db),
+      peripheralFocusSessions: await _peripheralFocusSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -644,6 +647,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<TrailConnectSession>,
     );
+    final peripheralFocus = await _peripheralFocusSessions.restore(
+      db,
+      backup.peripheralFocusSessions,
+      mode,
+      _shouldAdvanceOrdered<PeripheralFocusSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -888,6 +897,7 @@ final class MemorySqlStore
       selectiveAttention,
       signalWatch,
       trailConnect,
+      peripheralFocus,
       dual,
       assessment,
     ];
