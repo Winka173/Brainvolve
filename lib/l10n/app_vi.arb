@@ -448,5 +448,22 @@
   "historyExportSaving": "Đang lưu tệp lịch sử",
   "historyExportSaved": "Đã xuất tệp lịch sử.",
   "historyExportFailed": "Không thể lưu tệp lịch sử.",
-  "historyExportTooLarge": "Lịch sử vượt giới hạn của tệp. Hãy chọn một trò trong Lịch sử chơi rồi thử lại."
+  "historyExportTooLarge": "Lịch sử vượt giới hạn của tệp. Hãy chọn một trò trong Lịch sử chơi rồi thử lại.",
+  "dailyTitle": "Luyện tập hằng ngày",
+  "dailyIntro": "Chơi theo nhịp của bạn. Bạn có thể bỏ qua hoặc đổi bất kỳ bài nào.",
+  "dailyClosed": "Đã xong kế hoạch hôm nay.",
+  "dailyProgress": "Đã hoàn thành {completed} · Đã bỏ qua {skipped}",
+  "dailyCompleted": "Đã hoàn thành",
+  "dailyPlay": "Chơi",
+  "dailySkipped": "Đã bỏ qua",
+  "dailyResumeGame": "Tiếp tục {game}",
+  "dailySkipGame": "Bỏ qua {game}",
+  "dailySkip": "Bỏ qua",
+  "dailyReplaceGame": "Đổi {game}",
+  "dailyReplace": "Đổi bài",
+  "dailyLoading": "Đang tải kế hoạch luyện tập",
+  "dailyLoadFailed": "Không thể mở kế hoạch luyện tập.",
+  "dailySaveFailed": "Không thể lưu bài luyện tập. Hãy thử lại.",
+  "dailyChanged": "Kế hoạch luyện tập đã thay đổi. Hãy xem danh sách bài vừa cập nhật.",
+  "dailyActiveConflict": "Trò này đang có lượt chơi đã lưu. Hãy hoàn thành lượt đó trong phần Chơi tự do hoặc đổi bài này."
 }

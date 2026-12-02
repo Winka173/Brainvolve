@@ -458,3 +458,16 @@ All nine other references now use the original optional outcome and completion p
 - **Expected** English and Vietnamese practice instructions render from bundled resources after a cold offline launch and trigger no request to an outside host.
 - **Actual** With the font host blocked, Chrome logged a failed request while presenting practice. Earlier scored-flow verification did not exercise these practice strings.
 - **Remediation and retest** Express the same ordered cycles in words. All 440 strings in each catalog now map to bundled Roboto glyphs. With third-party requests blocked, Chrome exercised all ten practice routes, displayed the Vietnamese practice at 393 px in dark mode, and passed the cold offline regression. [Rendered practice](audit-evidence/web-pattern-matrix-practice-vi-dark.png) · [Outcome playback evidence](audit-evidence/web-reference-audio.json)
+
+## AUD-008 follow-up · Durable Daily Training
+
+Daily Training now allocates three seeded self-paced Starter sessions from the nine eligible reference games. SQLite records each slot, assignment and exact checkpoint ID. A completed Free Play session cannot satisfy an unlinked activity. Skip and replacement preserve existing checkpoints. Chrome replaced an activity, cold-relaunched while the origin was stopped, resumed the same board, scored 500/500 and reopened the final summary with one completed and two skipped activities. Android force-stopped, resumed the exact second board and scored 500/500. The 393 px Vietnamese dark screen was rendered. Tests cover stale revisions, local date rollback and exact linking for both Memory Grid and reference-game storage. Cross-device plan transfer and the remaining training modes are open. [Policy and scope](DAILY_TRAINING.md) · [Recovered Chrome plan](audit-evidence/web-daily-training-resumed-en.png) · [Recovered Android plan](audit-evidence/android-daily-training-resumed.png) · [Reviewed Vietnamese layout](audit-evidence/web-daily-training-vi-dark.png)
+
+<a id="aud-032"></a>
+### AUD-032 · P2 · Adding a home activity moved backup outside the desktop accessibility viewport
+
+- **Evidence and reproduction** On the first Daily Training build, open Home at 1280 × 800, play a Memory Grid session, and select **Done**. The accessible tree exposes Journey as the last home action. **Progress backup** is below the initial viewport in the full-width vertical stack.
+- **Affected files** [Home layout](../lib/app/cognivia_app.dart) and [desktop backup verification](../tools/qa/web_smoke.py).
+- **Expected** The desktop layout exposes the main play and training actions, library and progress controls at the tested size. Buttons wrap for smaller screens and larger text.
+- **Actual** Adding an action moved backup out of the initial accessible tree and made the long list push the illustration down the page.
+- **Remediation and retest** Keep Memory Grid and Daily Training next to the hero, wrap the other reference games and progress links, and position the original artwork beside the opening content on desktop. Chrome verified keyboard launch, the backup round trip and a narrow Vietnamese view on the release build. [Desktop home](audit-evidence/web-home-en.png) · [Narrow home](audit-evidence/web-mobile-home-vi-dark.png)

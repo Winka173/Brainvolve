@@ -29,11 +29,13 @@ import '../../features/garden/garden_backup.dart';
 import '../../features/garden/garden_layout.dart';
 import '../../features/garden/garden_store.dart';
 import '../../features/journey/training_progress.dart';
+import '../../features/training/daily_training.dart';
 import 'app_settings.dart';
 import 'game_history.dart';
 import 'progress_backup.dart';
 
 part 'completed_game_history_sql.dart';
+part 'daily_training_sql.dart';
 part 'garden_sql.dart';
 part 'reference_game_store.dart';
 part 'reference_progress_sql.dart';
@@ -43,6 +45,7 @@ final class MemorySqlStore
     with
         _ReferenceGameStore,
         _CompletedGameHistoryStore,
+        _DailyTrainingSqlStore,
         _GardenSqlStore,
         _TrainingProgressSqlStore
     implements MemorySessionStore, ProgressBackupStore, AppSettingsStore {
@@ -245,6 +248,7 @@ final class MemorySqlStore
       await _restoreGarden(db, garden, mode);
     }
     await _creditOlderCompletions(db);
+    await _reconcileDailyActivities(db);
     final reports = [
       memory,
       logic,
@@ -526,7 +530,7 @@ final class _SessionDatabase extends GeneratedDatabase {
   _SessionDatabase(super.executor);
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   static const _createCompletionIndex = '''
     CREATE INDEX memory_completed_by_time ON memory_sessions (completed_ms DESC, sequence DESC)
@@ -564,9 +568,10 @@ final class _SessionDatabase extends GeneratedDatabase {
       await _createSettings();
       await _createGarden();
       await _createTrainingRewards();
+      await _createDailyTraining();
     }),
     onUpgrade: (_, from, to) => transaction(() async {
-      if (from < 1 || from >= 8 || to != 8) {
+      if (from < 1 || from >= 9 || to != 9) {
         throw StateError('Unsupported progress database schema.');
       }
       if (from == 1) {
@@ -584,10 +589,30 @@ final class _SessionDatabase extends GeneratedDatabase {
         );
       }
       if (from < 7) await _createGarden();
-      await _createTrainingRewards();
-      await _creditOlderCompletions(this);
+      if (from < 8) {
+        await _createTrainingRewards();
+        await _creditOlderCompletions(this);
+      }
+      await _createDailyTraining();
     }),
   );
+
+  Future<void> _createDailyTraining() => customStatement('''
+    CREATE TABLE daily_training (
+      day INTEGER NOT NULL CHECK (day BETWEEN 0 AND 2932896),
+      position INTEGER NOT NULL CHECK (position BETWEEN 0 AND ${DailyTrainingPlan.activityCount - 1}),
+      version INTEGER NOT NULL CHECK (version = ${DailyTrainingPlan.version}),
+      game TEXT NOT NULL,
+      seed INTEGER NOT NULL CHECK (seed BETWEEN 1 AND 1000000000),
+      revision INTEGER NOT NULL CHECK (revision BETWEEN 0 AND 2147483647),
+      state TEXT NOT NULL CHECK (state IN ('ready', 'started', 'completed', 'skipped')),
+      session_id TEXT CHECK (session_id IS NULL OR length(session_id) = 32),
+      CHECK ((state IN ('started', 'completed')) = (session_id IS NOT NULL)),
+      PRIMARY KEY (day, position),
+      UNIQUE (day, game),
+      UNIQUE (game, session_id)
+    ) STRICT
+  ''');
 
   Future<void> _createTrainingRewards() async {
     await customStatement('''

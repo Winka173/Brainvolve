@@ -134,7 +134,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 133,
+    "automatedTestsPassed": 136,
     "latestVerificationDate": "2026-12-02",
     "generatedBoardsChecked": 15000,
     "generatedDecksChecked": 6000,
@@ -186,7 +186,8 @@
     "logicGuidedPractice": "chrome_corrected_wrong_choice_completed_three_stages_and_returned_without_scored_result",
     "personalBests": "real_chrome_reloaded_memory_score_and_unplayed_logic_empty_state_plus_mode_and_version_tests",
     "localizedPracticeFonts": "chrome_vietnamese_pattern_practice_without_external_requests_and_bundled_roboto_cmap_checked",
-    "historyExport": "real_csv_and_json_files_parsed_in_chrome_and_android_documentsui"
+    "historyExport": "real_csv_and_json_files_parsed_in_chrome_and_android_documentsui",
+    "dailyTraining": "chrome_cold_offline_and_android_force_stop_exact_checkpoint_resume_500_score_replace_skip_and_recovered_summary"
   },
   "findings": [
     {
@@ -202,7 +203,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Ten free references are independently playable. 145 games and the full mode matrix remain. No game has production acceptance.",
+      "evidence": "Ten free references are independently playable with Free Play and Practice. Local Daily Training supports nine. 145 games and the remaining mode matrix are open. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -250,7 +251,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Memory Grid suggests adjacent tiers, completed history is visible, Journey grants idempotent capped XP, and the Garden uses verified completions. Mastery, plans, challenges, and full progression remain.",
+      "evidence": "Memory Grid suggests adjacent tiers, completed history is visible, Journey grants idempotent capped XP, and the Garden uses verified completions. Daily Training is durable and was finished offline. Portable plan data, mastery, other plans, challenges and full progression remain.",
       "report": "PRODUCTION_AUDIT.md#aud-008"
     },
     {
@@ -436,12 +437,20 @@
       "verification": "reproduced_and_retested",
       "evidence": "Pattern Matrix practice first attempted an external symbols font for U+2192. Bundled Roboto covers every printable character in both revised catalogs. The Chrome practice and cold offline regressions passed.",
       "report": "PRODUCTION_AUDIT.md#aud-031"
+    },
+    {
+      "id": "AUD-032",
+      "priority": "P2",
+      "status": "resolved",
+      "verification": "reproduced_and_retested",
+      "evidence": "The early home layout moved the backup action outside its desktop accessibility viewport. The wrapped layout restored direct access and passed keyboard play, real backup and narrow Vietnamese smoke.",
+      "report": "PRODUCTION_AUDIT.md#aud-032"
     }
   ],
   "nextTask": {
-    "id": "AUD-008",
-    "title": "Implement a durable Daily Training mode",
-    "details": "Persist a versioned day plan and link each plan entry to the exact completed game session. Verify offline resume, skip, replacement and completion summaries before expanding the mode matrix.",
+    "id": "AUD-004",
+    "title": "Extend backup portability to Daily Training and Journey progress",
+    "details": "Add scoped validation and atomic transfer for new progression data. Verify real fresh-profile restore and preserve legacy backup behavior before expanding the training mode matrix.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

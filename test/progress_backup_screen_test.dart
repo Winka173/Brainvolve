@@ -56,6 +56,7 @@ void main() {
           historyStore: store,
           gardenStore: store,
           trainingProgressStore: store,
+          dailyTrainingStore: store,
           backupStore: store,
           backupFiles: files,
         ),

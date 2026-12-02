@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:cognivia/core/storage/progress_backup.dart';
 import 'package:cognivia/features/library/game_library_screen.dart';
+import 'package:cognivia/features/training/daily_training.dart';
 import 'package:cognivia/games/framework/game_definition.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -26,6 +27,14 @@ void main() {
     expect(
       GameDefinition.values.every((game) => game.access == GameAccess.free),
       isTrue,
+    );
+    expect(
+      DailyTrainingPlan.availableGames,
+      unorderedEquals(
+        GameDefinition.values.where(
+          (game) => game.supports(GameMode.dailyTraining),
+        ),
+      ),
     );
   });
 

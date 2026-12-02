@@ -75,6 +75,7 @@ void main() {
             legacy.execute('DROP INDEX reference_history_by_time');
             legacy.execute('DROP TABLE garden_state');
             legacy.execute('DROP TABLE training_rewards');
+            legacy.execute('DROP TABLE daily_training');
             legacy.execute('PRAGMA user_version = 3');
           },
         ),
@@ -111,6 +112,7 @@ void main() {
           legacy.execute('DROP INDEX reference_history_by_time');
           legacy.execute('DROP TABLE garden_state');
           legacy.execute('DROP TABLE training_rewards');
+          legacy.execute('DROP TABLE daily_training');
           legacy.execute('PRAGMA user_version = 4');
         },
       ),

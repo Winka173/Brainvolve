@@ -7,7 +7,7 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Verification | Result |
 | --- | --- |
 | Dart and Flutter static analysis | No issues with the checked source, tests and replay tools |
-| Flutter test suite with coverage | 133 tests passed after free completed-history export |
+| Flutter test suite with coverage | 136 tests passed after Daily Training and the home layout adjustment |
 | Independent generated-content checks | 15,000 boards, 6,000 cards and arithmetic decks, 3,000 Reaction Tap plans, 3,000 overlapping Dual Task schedules and 6,000 bilingual Word Builder racks |
 | Live Chrome | All ten references independently solved in the release builds, with narrow dark Vietnamese cases and restart evidence |
 | Android API 35 emulator | All ten references independently solved and reopened after force-stop, with offline play and native file picker evidence |
@@ -18,18 +18,21 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Settings restart | Chrome and Android restored Vietnamese, dark theme, larger text and reduced motion |
 | Mind Garden | Chrome earned flower inventory from a real completed session and recovered three placed items and undo. Android recovered a fern and its pending undo after force-stop |
 | Journey | Chrome earned 10 XP from a real scored completion and verified it after reload. Android showed XP backfilled after a schema v7 upgrade |
+| Daily Training | Chrome cold-reopened a stopped origin's cached build, resumed the same board, finished at 500/500 and reopened the final summary offline. Android resumed the same second board after force-stop and finished 500/500 |
 | Completed history | Chrome and Android recorded a real 500/500 and opened the saved session in history |
 | Personal bests | Chrome reopened a real 500/500 self-paced Starter record after reload and verified an empty record view for an unplayed game |
 | Free history export | Chrome downloaded matching CSV and JSON for a real 500/500. Android DocumentsUI saved four matching completed records in both formats. Existing backup round-trip passed on both platforms |
 | Logic Grid practice | Chrome corrected a wrong choice, followed two staged clues, solved the guided puzzle and verified that no completed play was created. Android completed the same guided puzzle |
 | Feedback audio | Chrome reported actual decoded WAV playback in all ten references and a persisted mute control. Android AudioService reported native SoundPool start |
 | Localized practice assets | Chrome rendered Vietnamese Pattern Matrix practice with external requests blocked. Bundled Roboto covered every printable glyph in the two localization catalogs |
-| Windows | The current release built with the updated file bridge and created a 1264 × 681 native Cognivia window. Native picker interaction remains pending |
+| Windows | The current Daily Training release built and created a 1264 × 681 native Cognivia window. Native picker interaction remains pending |
 | iOS | Runner exists. Build and physical validation are pending |
 
-The browser harnesses used local release artifacts and input events. The Web package with free history export occupied 36,626,332 bytes across 39 cached files. Android produced a 40.8 MB arm64 and x64 release APK using local QA signing. Physical p95 frames, peak memory, battery, installed size, and cold start remain release gates. [Handoff commands](NEXT_ACTIONS.md) · [Captured screens](audit-evidence/)
+The browser harnesses used local release artifacts and input events. The Daily Training Web package occupied 36,643,457 bytes across 39 cached files. Android produced a 40.9 MB arm64 and x64 release APK using local QA signing. Physical p95 frames, peak memory, battery, installed size, and cold start remain release gates. [Handoff commands](NEXT_ACTIONS.md) · [Captured screens](audit-evidence/)
 
 
 ## Local Web performance baseline
 
 Five fresh Chrome 158 contexts on Windows opened the actual 36,562,251 byte release cache package over loopback HTTP, with service workers blocked during measurement. Median time from navigation to the enabled home launch was 422.4 ms. Median time to the enabled Memory Grid setup was 678.8 ms. The five solved Memory Grid rounds in the fifth context yielded 211 animation-frame intervals, with 5.6 ms p95 and 27.9 ms maximum. The browser exposed no LCP entry for the measured CanvasKit content. The 49,956,704 byte sample is live JavaScript heap after the last round. Frame intervals are browser callback spacing and this heap excludes native graphics, WASM, workers and other renderer memory. Physical mobile frame duration and overall peak memory remain unverified. [Raw benchmark](audit-evidence/web-local-performance.json) · [Reproduction](../tools/qa/web_performance.py)
+
+Five fresh contexts with the Daily Training release measured 424 ms median to enabled home launch and 636.2 ms median to Memory Grid setup. The 100 animation-frame intervals in that run had a p95 and maximum of 16.8 ms. These callback intervals depend on browser scheduling and the serial sample does not establish device frame performance. [Updated local sample](audit-evidence/web-daily-training-performance.json)

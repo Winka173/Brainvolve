@@ -115,6 +115,7 @@ void main() {
           path,
           setup: (legacy) {
             legacy.execute('DROP TABLE training_rewards');
+            legacy.execute('DROP TABLE daily_training');
             legacy.execute('PRAGMA user_version = 7');
           },
         ),

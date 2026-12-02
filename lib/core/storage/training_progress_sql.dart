@@ -42,9 +42,9 @@ Future<void> _creditCompletion(
   String game,
   String id,
   int completedMs,
-) {
+) async {
   final day = TrainingProgress.dayOf(completedMs);
-  return db.customStatement(
+  await db.customStatement(
     '''
     INSERT INTO training_rewards (game, session_id, completed_ms, day, points)
     VALUES (?, ?, ?, ?, CASE WHEN (
@@ -62,6 +62,7 @@ Future<void> _creditCompletion(
       _rewardPerSession,
     ],
   );
+  await _finishDailyActivity(db, game, id);
 }
 
 Future<void> _creditOlderCompletions(_SessionDatabase db) =>

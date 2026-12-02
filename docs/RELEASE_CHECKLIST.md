@@ -27,6 +27,6 @@
 - Original starter sounds and visuals have provenance. Physical listening, readable device audio, the remaining feedback palette and garden ambience remain open. [Audio guide](AUDIO_GUIDE.md) · [Assets](../assets/manifest.json)
 - Current accessibility evidence includes semantics, keyboard activation, alternate cues, 200% text tests and persisted motion preferences. Physical assistive-technology sessions remain due. [Accessibility matrix](ACCESSIBILITY_MATRIX.md)
 - Browser loopback timing and package sizes have a reproducible baseline. App-profile frame duration, native peak memory, battery and thermal behavior remain due on representative hardware. [QA report](QA_REPORT.md)
-- Training plans, broad per-game adaptation, campaign and mastery content, insights and all production Garden biomes remain due. Current Journey and Garden evidence only qualifies the implemented starter behavior. [Garden economy](GARDEN_ECONOMY.md) · [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md)
+- Daily Training has a durable local starter. Cross-device plan transfer, the other training modes, broad per-game adaptation, campaign and mastery content, insights and production Garden biomes remain due. [Daily Training](DAILY_TRAINING.md) · [Garden economy](GARDEN_ECONOMY.md) · [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md)
 
 Use the verified commands in the handoff and attach actual results against the corresponding manifest entry before changing acceptance. [Run commands](NEXT_ACTIONS.md)

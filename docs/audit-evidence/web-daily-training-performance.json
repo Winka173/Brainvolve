@@ -1,0 +1,68 @@
+{
+  "capturedUtc": "2026-12-02T03:43:42+00:00",
+  "host": "Windows-10-10.0.26200-SP0",
+  "browser": "Chrome 158.0.8127.88",
+  "workload": "Five fresh Chrome contexts then five real self-paced Memory Grid rounds in the fifth context.",
+  "network": "Local HTTP without throttling or an active service worker",
+  "viewport": [
+    1280,
+    800
+  ],
+  "samples": [
+    {
+      "homeReadyMs": 706,
+      "initialResponseMs": 47.9,
+      "domContentLoadedMs": 74.5,
+      "lcpMs": null,
+      "longTaskCount": 3,
+      "resourceRequests": 9,
+      "gameReadyMs": 978.5
+    },
+    {
+      "homeReadyMs": 404.5,
+      "initialResponseMs": 3,
+      "domContentLoadedMs": 19.6,
+      "lcpMs": null,
+      "longTaskCount": 3,
+      "resourceRequests": 9,
+      "gameReadyMs": 610.8
+    },
+    {
+      "homeReadyMs": 418.4,
+      "initialResponseMs": 4.3,
+      "domContentLoadedMs": 18.7,
+      "lcpMs": null,
+      "longTaskCount": 3,
+      "resourceRequests": 9,
+      "gameReadyMs": 627.1
+    },
+    {
+      "homeReadyMs": 441.7,
+      "initialResponseMs": 2.7,
+      "domContentLoadedMs": 16.6,
+      "lcpMs": null,
+      "longTaskCount": 3,
+      "resourceRequests": 9,
+      "gameReadyMs": 666.6
+    },
+    {
+      "homeReadyMs": 424,
+      "initialResponseMs": 3.3,
+      "domContentLoadedMs": 15,
+      "lcpMs": null,
+      "longTaskCount": 3,
+      "resourceRequests": 9,
+      "gameReadyMs": 636.2
+    }
+  ],
+  "javascriptBytes": 3716895,
+  "memoryRoundFrames": {
+    "samples": 100,
+    "p50IntervalMs": 16.7,
+    "p95IntervalMs": 16.8,
+    "maxIntervalMs": 16.8
+  },
+  "liveJsHeapBytes": 40166624,
+  "homeReadyMsMedian": 424,
+  "gameReadyMsMedian": 636.2
+}

@@ -19,6 +19,8 @@ import '../features/garden/garden_screen.dart';
 import '../features/garden/garden_store.dart';
 import '../features/settings/settings_controller.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/training/daily_training.dart';
+import '../features/training/daily_training_screen.dart';
 import '../games/attention/color_conflict_rules.dart';
 import '../games/attention/color_conflict_screen.dart';
 import '../games/attention/color_conflict_session.dart';
@@ -69,6 +71,7 @@ class CogniviaApp extends StatefulWidget {
     required this.historyStore,
     required this.gardenStore,
     required this.trainingProgressStore,
+    required this.dailyTrainingStore,
     required this.backupStore,
     required this.backupFiles,
   });
@@ -87,6 +90,7 @@ class CogniviaApp extends StatefulWidget {
   final GameHistoryStore historyStore;
   final GardenStore gardenStore;
   final TrainingProgressStore trainingProgressStore;
+  final DailyTrainingStore dailyTrainingStore;
   final ProgressBackupStore backupStore;
   final BackupFiles backupFiles;
 
@@ -200,6 +204,14 @@ class _CogniviaAppState extends State<CogniviaApp> {
               ),
             ),
           ),
+          openDaily: (context) => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => DailyTrainingScreen(
+                store: widget.dailyTrainingStore,
+                openGame: _screenForGame,
+              ),
+            ),
+          ),
           openHistory: (context) => Navigator.of(context).push(
             MaterialPageRoute<void>(
               builder: (_) => HistoryScreen(
@@ -282,6 +294,7 @@ class _Home extends StatelessWidget {
     required this.openHistory,
     required this.openGarden,
     required this.openJourney,
+    required this.openDaily,
     required this.openSettings,
     required this.settingsBusy,
   });
@@ -292,6 +305,7 @@ class _Home extends StatelessWidget {
   final ValueChanged<BuildContext> openHistory;
   final ValueChanged<BuildContext> openGarden;
   final ValueChanged<BuildContext> openJourney;
+  final ValueChanged<BuildContext> openDaily;
   final ValueChanged<BuildContext> openSettings;
   final bool settingsBusy;
 
@@ -300,36 +314,52 @@ class _Home extends StatelessWidget {
     final copy = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final actions = [
-      for (final game in GameDefinition.values)
-        _launchButton(context, copy, game),
-      OutlinedButton.icon(
-        onPressed: () => openHistory(context),
-        icon: const Icon(Icons.history_rounded),
-        label: Text(copy.historyTitle),
-      ),
-      OutlinedButton.icon(
-        onPressed: () => openGarden(context),
-        icon: const Icon(Icons.yard_outlined),
-        label: Text(copy.gardenTitle),
-      ),
-      OutlinedButton.icon(
-        onPressed: () => openJourney(context),
-        icon: const Icon(Icons.route_outlined),
-        label: Text(copy.journeyTitle),
-      ),
-      TextButton.icon(
-        onPressed: () => openBackup(context),
-        icon: const Icon(Icons.inventory_2_outlined),
-        label: Text(copy.backupTitle),
-      ),
-    ];
-    final launchControls = [
-      for (final (index, action) in actions.indexed) ...[
-        if (index > 0) const SizedBox(height: 10),
-        action,
+    final primaryActions = Wrap(
+      spacing: 8,
+      runSpacing: 6,
+      children: [
+        _launchButton(context, copy, GameDefinition.memory),
+        FilledButton.tonalIcon(
+          onPressed: () => openDaily(context),
+          icon: const Icon(Icons.today_outlined),
+          label: Text(copy.dailyTitle),
+        ),
       ],
-    ];
+    );
+    final games = Wrap(
+      spacing: 8,
+      runSpacing: 6,
+      children: [
+        for (final game in GameDefinition.values)
+          if (game != GameDefinition.memory) _launchButton(context, copy, game),
+      ],
+    );
+    final progress = Wrap(
+      spacing: 8,
+      runSpacing: 6,
+      children: [
+        OutlinedButton.icon(
+          onPressed: () => openHistory(context),
+          icon: const Icon(Icons.history_rounded),
+          label: Text(copy.historyTitle),
+        ),
+        OutlinedButton.icon(
+          onPressed: () => openGarden(context),
+          icon: const Icon(Icons.yard_outlined),
+          label: Text(copy.gardenTitle),
+        ),
+        OutlinedButton.icon(
+          onPressed: () => openJourney(context),
+          icon: const Icon(Icons.route_outlined),
+          label: Text(copy.journeyTitle),
+        ),
+        TextButton.icon(
+          onPressed: () => openBackup(context),
+          icon: const Icon(Icons.inventory_2_outlined),
+          label: Text(copy.backupTitle),
+        ),
+      ],
+    );
 
     return Scaffold(
       body: SafeArea(
@@ -412,11 +442,11 @@ class _Home extends StatelessWidget {
                         const SizedBox(height: 12),
                         Text(copy.homeIntro, style: theme.textTheme.bodyLarge),
                         const SizedBox(height: 22),
-                        if (wide) ...launchControls,
+                        primaryActions,
                       ],
                     );
                     final illustration = AspectRatio(
-                      aspectRatio: wide ? 1.13 : 1.44,
+                      aspectRatio: wide ? 1.55 : 1.44,
                       child: CustomPaint(painter: _MemoryIllustration(colors)),
                     );
                     final hero = wide
@@ -432,9 +462,8 @@ class _Home extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               text,
-                              illustration,
                               const SizedBox(height: 22),
-                              ...launchControls,
+                              illustration,
                             ],
                           );
                     return SliverToBoxAdapter(
@@ -448,7 +477,19 @@ class _Home extends StatelessWidget {
                         ),
                         child: Padding(
                           padding: const EdgeInsets.all(24),
-                          child: Center(child: hero),
+                          child: Center(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                hero,
+                                const SizedBox(height: 22),
+                                games,
+                                const SizedBox(height: 12),
+                                progress,
+                              ],
+                            ),
+                          ),
                         ),
                       ),
                     );
