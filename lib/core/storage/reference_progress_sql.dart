@@ -1,11 +1,29 @@
 part of 'memory_sql_store.dart';
 
+enum _ReferenceScope {
+  training('reference'),
+  additionAssessment('addition_assessment_v${AdditionAssessment.version}');
+
+  const _ReferenceScope(this.indexPrefix);
+  final String indexPrefix;
+
+  String get table => '${indexPrefix}_sessions';
+}
+
 final class _ReferenceSessions<T extends ReferenceSession> {
-  const _ReferenceSessions(this.game, this.decode, this.conflict);
+  const _ReferenceSessions(
+    this.game,
+    this.decode,
+    this.conflict, {
+    this.scope = _ReferenceScope.training,
+  });
 
   final String game;
   final T Function(Map<String, dynamic>) decode;
   final Exception conflict;
+  final _ReferenceScope scope;
+
+  String get _table => scope.table;
 
   Future<T?> active(_SessionDatabase db) => _read(db, 'completed_ms IS NULL');
 
@@ -32,7 +50,7 @@ final class _ReferenceSessions<T extends ReferenceSession> {
     final newSession = create(id);
     await db.customInsert(
       '''
-      INSERT INTO reference_sessions (id, game, revision, snapshot, completed_ms)
+      INSERT INTO $_table (id, game, revision, snapshot, completed_ms)
       VALUES (?, ?, ?, ?, ?) ON CONFLICT DO NOTHING
       ''',
       variables: [
@@ -54,7 +72,7 @@ final class _ReferenceSessions<T extends ReferenceSession> {
   ) async {
     final updated = await db.customUpdate(
       '''
-      UPDATE reference_sessions SET revision = ?, snapshot = ?, completed_ms = ?
+      UPDATE $_table SET revision = ?, snapshot = ?, completed_ms = ?
       WHERE id = ? AND game = ? AND revision = ? AND snapshot = ? AND completed_ms IS NULL
       ''',
       variables: [
@@ -65,7 +83,8 @@ final class _ReferenceSessions<T extends ReferenceSession> {
       ],
     );
     if (updated == 1) {
-      if (next.completedMs case final completedMs?) {
+      if (next.completedMs case final completedMs?
+          when scope == _ReferenceScope.training) {
         await _creditCompletion(db, game, next.id, completedMs);
       }
       return next;
@@ -80,7 +99,7 @@ final class _ReferenceSessions<T extends ReferenceSession> {
   Future<void> discard(_SessionDatabase db, T session) async {
     final removed = await db.customUpdate(
       '''
-      DELETE FROM reference_sessions WHERE id = ? AND game = ? AND revision = ?
+      DELETE FROM $_table WHERE id = ? AND game = ? AND revision = ?
         AND snapshot = ? AND completed_ms IS NULL
       ''',
       variables: _match(session),
@@ -113,7 +132,7 @@ final class _ReferenceSessions<T extends ReferenceSession> {
     String clause,
     List<Variable> values,
   ) => db.customSelect(
-    'SELECT * FROM reference_sessions WHERE game = ? AND $clause',
+    'SELECT * FROM $_table WHERE game = ? AND $clause',
     variables: [Variable<String>(game), ...values],
   );
 
@@ -138,7 +157,7 @@ final class _ReferenceSessions<T extends ReferenceSession> {
   Future<List<T>> export(_SessionDatabase db) async {
     final rows = await db
         .customSelect(
-          'SELECT * FROM reference_sessions WHERE game = ? ORDER BY sequence LIMIT ?',
+          'SELECT * FROM $_table WHERE game = ? ORDER BY sequence LIMIT ?',
           variables: [
             Variable<String>(game),
             const Variable<int>(ProgressBackup.maxSessions + 1),
@@ -157,10 +176,7 @@ final class _ReferenceSessions<T extends ReferenceSession> {
   ) async {
     if (incoming == null) return (added: 0, updated: 0, keptLocalActive: false);
     if (mode == RestoreMode.replace) {
-      await db.customStatement(
-        'DELETE FROM reference_sessions WHERE game = ?',
-        [game],
-      );
+      await db.customStatement('DELETE FROM $_table WHERE game = ?', [game]);
       await _write(db, incoming);
       return (added: incoming.length, updated: 0, keptLocalActive: false);
     }
@@ -168,7 +184,7 @@ final class _ReferenceSessions<T extends ReferenceSession> {
     final rows = await db
         .customSelect(
           '''
-      SELECT * FROM reference_sessions WHERE game = ?
+      SELECT * FROM $_table WHERE game = ?
         AND (completed_ms IS NULL OR id IN (SELECT value FROM json_each(?)))
       ''',
           variables: [
@@ -217,7 +233,7 @@ final class _ReferenceSessions<T extends ReferenceSession> {
         for (final session in sessions) {
           batch.customStatement(
             '''
-        INSERT INTO reference_sessions (id, game, revision, snapshot, completed_ms)
+        INSERT INTO $_table (id, game, revision, snapshot, completed_ms)
         VALUES (?, ?, ?, ?, ?) ON CONFLICT(game, id) DO UPDATE SET revision = excluded.revision,
           snapshot = excluded.snapshot, completed_ms = excluded.completed_ms
         ''',

@@ -125,6 +125,7 @@ Future<void> _open(WidgetTester tester, MemorySqlStore store) async {
       logicStore: store,
       colorStore: store,
       additionStore: store,
+      additionAssessmentStore: store.additionAssessment,
       rotationStore: store,
       reactionStore: store,
       wordStore: store,

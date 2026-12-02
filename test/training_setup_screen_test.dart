@@ -51,6 +51,7 @@ void main() {
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => TrainingSetupScreen(
+                    openAssessment: (_) {},
                     controller: controller,
                     openGame: (game) =>
                         Scaffold(appBar: AppBar(), body: Text(game.id)),

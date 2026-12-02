@@ -25,7 +25,7 @@ enum SkillAxis {
 
 enum GameAccess { free, premium }
 
-enum GameMode { freePlay, practice, dailyTraining }
+enum GameMode { freePlay, practice, dailyTraining, assessment }
 
 enum GameInput { touch, pointer, keyboard, text }
 
@@ -151,6 +151,7 @@ enum GameDefinition {
   bool supports(GameMode mode) => switch (mode) {
     GameMode.freePlay || GameMode.practice => true,
     GameMode.dailyTraining => access == GameAccess.free && untimedScored,
+    GameMode.assessment => this == GameDefinition.addition,
   };
 
   static final Map<String, GameDefinition> byId = Map.unmodifiable({

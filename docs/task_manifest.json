@@ -135,7 +135,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 155,
+    "automatedTestsPassed": 160,
     "latestVerificationDate": "2026-12-02",
     "generatedBoardsChecked": 15000,
     "generatedDecksChecked": 6000,
@@ -202,6 +202,7 @@
     "localizedPracticeFonts": "chrome_vietnamese_pattern_practice_without_external_requests_and_bundled_roboto_cmap_checked",
     "historyExport": "real_csv_and_json_files_parsed_in_chrome_and_android_documentsui",
     "dailyTraining": "chrome_cold_offline_and_android_force_stop_exact_checkpoint_resume_500_score_replace_skip_and_recovered_summary",
+    "arithmeticAssessment": "chrome_offline_exact_second_question_92_score_empty_training_history_zero_xp_v7_restore_and_retake_android_force_stop_100_score_documentsui_v7_idempotent_merge",
     "progressionBackup": "chrome_offline_file_restored_to_fresh_profile_and_android_documentsui_v6_merge",
     "edgeReleaseSmoke": "158.0.4370.45_play_restart_stale_tab_backup_and_narrow_vietnamese",
     "localProgressReset": "chrome_cancel_confirm_reload_all_scopes_preference_and_backup_preserved_plus_sql_rollback",
@@ -243,7 +244,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All ten references recover saved play and results. Verified v6 archives carry optional Mind Garden layout and undo, Journey rewards and Daily Training. Older archives retain omitted scopes. Transactional local reset and schema v11 migration passed. Production-wide storage remains open.",
+      "evidence": "All ten references recover saved play and results. Verified v6 archives carry Mind Garden, Journey and Daily Training. Version 7 adds an independent assessment scope, restored in Chrome and Android DocumentsUI. Older archives retain omitted scopes. Transactional local reset and the v11-to-v12 migration passed. Production-wide storage remains open.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -299,7 +300,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "155 automated tests passed. Current coverage hit 917 of 942 reference rules lines. Desktop Chrome baselines and native backup and migration evidence are available. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "160 automated tests passed. Current coverage hit 917 of 942 reference rules lines. Desktop Chrome baselines and native backup and migration evidence are available. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -539,14 +540,14 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_in_reference_slice",
-      "evidence": "Optional local setup is accessible from Home and Settings. Chrome solved and resumed the suggested free game, edited preferences and persisted a Vietnamese skip. Android recovered the actual suggestion after force-stop. Baseline assessment, reminders and wider recommendation coverage remain open.",
+      "evidence": "Training setup and Train now link to optional arithmetic assessment v1. Chrome resumed the exact second question offline, scored 92/100, left practice history and XP empty and restored the result from a real v7 backup. Android resumed the attempt and reopened 100/100. Multiskill baseline, calibration and local reminders remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-041"
     }
   ],
   "nextTask": {
     "id": "AUD-041",
-    "title": "Implement an optional offline baseline assessment",
-    "details": "Define a repeatable nonclinical baseline from supported reference games. Keep measurement conditions and scoring versions explicit, preserve checkpoints and distinguish baseline observations from ordinary free play. Verify skip, completion, interruption and restart before widening the mode matrix.",
+    "title": "Implement optional local training reminders",
+    "details": "Add editable opt-in reminder scheduling with platform capability checks, permission denial recovery and cancel. Verify actual delivery and rescheduling where supported. Assessment v1 already covers arithmetic. Wider assessment and calibration remain separate.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

@@ -84,7 +84,7 @@ def chrome(build, evidence):
             server.shutdown()
 
 
-def android(serial, evidence):
+def android(serial, evidence, assessment=False):
     package = "com.example.cognivia"
     dump = "/data/local/tmp/cognivia-addition-qa.xml"
 
@@ -102,7 +102,7 @@ def android(serial, evidence):
         for _ in range(4 if scroll else 1):
             for node in nodes():
                 if (class_name and node.get("class") == class_name) or label in (
-                    node.get("content-desc"), node.get("text")
+                    (node.get("content-desc") or "").split("\n")[0], node.get("text")
                 ):
                     x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.get("bounds")))
                     adb("shell", "input", "tap", str((x1+x2)//2), str((y1+y2)//2))
@@ -117,34 +117,46 @@ def android(serial, evidence):
     def open_game():
         adb("shell", "am", "force-stop", package)
         adb("shell", "am", "start", "-W", "-n", f"{package}/.MainActivity")
-        tap("Play Quick Addition", scroll=True)
+        if assessment:
+            tap("Train", scroll=True)
+            tap("Arithmetic assessment", scroll=True)
+        else:
+            tap("Play Quick Addition", scroll=True)
+
+    evidence_prefix = "android-assessment" if assessment else "android-quick-addition"
 
     open_game()
     if "Discard saved session" in snapshot():
         tap("Discard saved session")
         tap("Discard saved session")
-    tap("Start session")
+    tap("Start assessment" if assessment else "Start session")
     for index in range(12):
         rendered = snapshot()
         assert f"Round {index+1} of 12" in rendered, rendered
         if index == 0:
-            capture_android("android-quick-addition-active")
+            capture_android(f"{evidence_prefix}-active")
         if index == 1:
             open_game()
             assert "Your saved session has one completed question." in snapshot()
-            capture_android("android-quick-addition-recovery")
+            capture_android(f"{evidence_prefix}-recovery")
             tap("Resume")
             assert EQUATION.search(snapshot()).group() == EQUATION.search(rendered).group()
         tap("Your answer", class_name="android.widget.EditText")
         adb("shell", "input", "text", solve(rendered))
         adb("shell", "input", "keyevent", "4")
-        tap("Check answer", scroll=True)
+        tap("Submit answer" if assessment else "Check answer", scroll=True)
+        if assessment:
+            assert "Response recorded." in snapshot()
         tap("See results" if index == 11 else "Next round", scroll=True)
     assert "100 / 100" in snapshot()
-    capture_android("android-quick-addition-result")
+    capture_android(f"{evidence_prefix}-result")
     open_game()
     tap("View last result")
     assert "100 / 100" in snapshot()
+    if assessment:
+        assert "Assessment score" in snapshot()
+        print("Android emulator: arithmetic assessment resumed the same second question after force-stop and reopened its separate 100/100 result.")
+        return
     print("Android emulator: restored the next expression after force-stop and reopened the persisted 100/100 result after a second process restart.")
 
 
@@ -152,6 +164,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", default="build/web")
     parser.add_argument("--emulator")
+    parser.add_argument("--assessment", action="store_true", help="Use the native Train assessment route.")
     parser.add_argument("--evidence", default="build/audit-evidence")
     args = parser.parse_args()
     evidence = Path(args.evidence).resolve()
@@ -159,7 +172,9 @@ def main():
     if args.emulator:
         if not re.fullmatch(r"emulator-\d+", args.emulator):
             raise SystemExit("Use a dedicated Android emulator serial.")
-        android(args.emulator, evidence)
+        android(args.emulator, evidence, assessment=args.assessment)
+    elif args.assessment:
+        parser.error("--assessment needs --emulator. Use addition_assessment_smoke.py for Chrome.")
     else:
         chrome(Path(args.build).resolve(), evidence)
 

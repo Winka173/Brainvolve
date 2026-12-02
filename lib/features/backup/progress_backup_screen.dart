@@ -161,6 +161,10 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
                 const SizedBox(height: 10),
                 Text(copy.backupProgressionReplace),
               ],
+              if (preview.additionAssessments != null) ...[
+                const SizedBox(height: 10),
+                Text(copy.backupAssessmentReplace),
+              ],
             ],
           ),
           actions: [
@@ -294,6 +298,13 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
                             ),
                             const SizedBox(height: 4),
                             Text(copy.backupProgressionMerge),
+                          ],
+                          if (backup.additionAssessments
+                              case final assessments?) ...[
+                            const SizedBox(height: 8),
+                            Text(
+                              copy.backupAssessmentCount(assessments.length),
+                            ),
                           ],
                           const SizedBox(height: 12),
                           Text(copy.backupMergeHelp),

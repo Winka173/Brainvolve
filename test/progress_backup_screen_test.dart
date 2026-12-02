@@ -46,6 +46,7 @@ void main() {
           logicStore: store,
           colorStore: store,
           additionStore: store,
+          additionAssessmentStore: store.additionAssessment,
           rotationStore: store,
           reactionStore: store,
           wordStore: store,

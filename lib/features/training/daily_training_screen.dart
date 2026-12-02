@@ -13,11 +13,13 @@ class DailyTrainingScreen extends StatefulWidget {
     super.key,
     required this.store,
     required this.openGame,
+    required this.openAssessment,
     this.settings = const AppSettings(),
   });
 
   final DailyTrainingStore store;
   final Widget Function(GameDefinition) openGame;
+  final ValueChanged<BuildContext> openAssessment;
   final AppSettings settings;
 
   @override
@@ -140,6 +142,15 @@ class _DailyTrainingScreenState extends State<DailyTrainingScreen> {
                       ),
                     for (final entry in plan.activities)
                       _activity(entry, copy, enabled),
+                    const SizedBox(height: 6),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: OutlinedButton.icon(
+                        onPressed: () => widget.openAssessment(context),
+                        icon: const Icon(Icons.fact_check_outlined),
+                        label: Text(copy.addAssessmentTitle),
+                      ),
+                    ),
                   ],
                 );
               },

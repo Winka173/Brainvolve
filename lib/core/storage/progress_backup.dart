@@ -64,6 +64,7 @@ final class ProgressBackup {
     Iterable<DualSession>? dualSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
+    Iterable<AdditionSession>? additionAssessments,
   }) : this._(
          entries,
          logicSessions,
@@ -77,6 +78,7 @@ final class ProgressBackup {
          dualSessions,
          garden: garden,
          progression: progression,
+         additionAssessments: additionAssessments,
          scoped:
              additionSessions != null ||
              rotationSessions != null ||
@@ -86,7 +88,8 @@ final class ProgressBackup {
              patternSessions != null ||
              dualSessions != null ||
              garden != null ||
-             progression != null,
+             progression != null ||
+             additionAssessments != null,
        );
 
   ProgressBackup._(
@@ -103,7 +106,11 @@ final class ProgressBackup {
     required bool scoped,
     this.garden,
     this.progression,
+    Iterable<AdditionSession>? additionAssessments,
   }) : entries = List.unmodifiable(entries),
+       additionAssessments = additionAssessments == null
+           ? null
+           : List.unmodifiable(additionAssessments),
        _scoped = scoped,
        logicSessions = logicSessions == null
            ? null
@@ -135,7 +142,7 @@ final class ProgressBackup {
     if (!scoped && colorSessions != null && logicSessions == null) {
       throw ArgumentError('Version 3 backup must describe Logic Grid.');
     }
-    if (_sessionCount > maxSessions) {
+    if (_sessionCount + (this.additionAssessments?.length ?? 0) > maxSessions) {
       throw const BackupTooLarge();
     }
     final ids = <String>{};
@@ -158,6 +165,12 @@ final class ProgressBackup {
     for (final sessions in _referenceGames.values) {
       _validateReference(sessions);
     }
+    if (this.additionAssessments case final sessions?) {
+      _validateReference(sessions);
+      if (sessions.any((session) => session.tier != AdditionAssessment.tier)) {
+        throw const FormatException('Invalid arithmetic assessment tier.');
+      }
+    }
   }
 
   static void _validateReference(List<ReferenceSession> sessions) {
@@ -172,7 +185,8 @@ final class ProgressBackup {
   }
 
   static const format = 'cognivia-progress';
-  static const latestVersion = 6;
+  static const latestVersion = 7;
+  static const progressionVersion = 6;
   static const gardenVersion = 5;
   static const scopedVersion = 4;
   static const maxBytes = 4 * 1024 * 1024;
@@ -203,6 +217,7 @@ final class ProgressBackup {
   final List<DualSession>? dualSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
+  final List<AdditionSession>? additionAssessments;
   final bool _scoped;
   late final Map<String, List<ReferenceSession>> _referenceGames = {
     LogicPuzzle.gameId: ?logicSessions,
@@ -216,8 +231,10 @@ final class ProgressBackup {
     DualRun.gameId: ?dualSessions,
   };
 
-  int get version => progression != null
+  int get version => additionAssessments != null
       ? latestVersion
+      : progression != null
+      ? progressionVersion
       : garden != null
       ? gardenVersion
       : _scoped
@@ -282,6 +299,11 @@ final class ProgressBackup {
               if (garden case final document?) 'garden': document.toJson(),
               if (progression case final document?)
                 'progression': document.toJson(),
+              if (additionAssessments case final sessions?)
+                'assessment': {
+                  'version': AdditionAssessment.version,
+                  'sessions': [for (final session in sessions) session.toRow()],
+                },
             }
           : rows,
     );
@@ -321,23 +343,33 @@ final class ProgressBackup {
     final scoped = version >= scopedVersion;
     final GardenBackup? garden;
     final ProgressionBackup? progression;
+    final List<AdditionSession>? additionAssessments;
     final Set<String> games;
     final Object? data;
     if (scoped) {
       final hasGarden =
           version == gardenVersion ||
-          (version == latestVersion &&
+          (version >= progressionVersion &&
               decoded is Map &&
               decoded.containsKey('garden'));
+      final hasProgression =
+          version == progressionVersion ||
+          (version == latestVersion &&
+              decoded is Map &&
+              decoded.containsKey('progression'));
       final scope = _record(decoded, {
         'games',
         'sessions',
         if (hasGarden) 'garden',
-        if (version == latestVersion) 'progression',
+        if (hasProgression) 'progression',
+        if (version == latestVersion) 'assessment',
       });
       garden = hasGarden ? GardenBackup.decode(scope['garden']) : null;
-      progression = version == latestVersion
+      progression = hasProgression
           ? ProgressionBackup.decode(scope['progression'])
+          : null;
+      additionAssessments = version == latestVersion
+          ? _decodeAdditionAssessments(scope['assessment'])
           : null;
       final listed = scope['games'];
       if (listed is! List ||
@@ -352,6 +384,7 @@ final class ProgressBackup {
     } else {
       garden = null;
       progression = null;
+      additionAssessments = null;
       games = {
         MemorySession.gameId,
         if (version >= 2) LogicPuzzle.gameId,
@@ -360,7 +393,9 @@ final class ProgressBackup {
       data = decoded;
     }
     if (data is! List) throw const FormatException('Invalid backup rows.');
-    if (data.length > maxSessions) throw const BackupTooLarge();
+    if (data.length + (additionAssessments?.length ?? 0) > maxSessions) {
+      throw const BackupTooLarge();
+    }
 
     final memory = <ProgressEntry>[];
     final logic = <LogicSession>[];
@@ -463,7 +498,24 @@ final class ProgressBackup {
       scoped: scoped,
       garden: garden,
       progression: progression,
+      additionAssessments: additionAssessments,
     );
+  }
+
+  static List<AdditionSession> _decodeAdditionAssessments(Object? value) {
+    final scope = _record(value, const {'version', 'sessions'});
+    final rows = scope['sessions'];
+    if (scope['version'] != AdditionAssessment.version || rows is! List) {
+      throw const FormatException('Unsupported assessment scope.');
+    }
+    if (rows.length > maxSessions) throw const BackupTooLarge();
+    return [
+      for (final row in rows)
+        if (row is Map<String, dynamic>)
+          AdditionAssessment.decode(row)
+        else
+          throw const FormatException('Unexpected assessment row.'),
+    ];
   }
 
   static Map<String, dynamic> _record(Object? value, Set<String> keys) {

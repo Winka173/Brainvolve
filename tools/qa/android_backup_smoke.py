@@ -13,7 +13,7 @@ DUMP = "/data/local/tmp/cognivia-backup-qa.xml"
 DOWNLOADS = "/sdcard/Download"
 
 
-def run(serial, evidence, required_games, require_garden, require_progression):
+def run(serial, evidence, required_games, require_garden, require_progression, require_assessment):
     def adb(*args):
         return subprocess.run(
             ["adb", "-s", serial, *args], check=True, capture_output=True,
@@ -61,21 +61,31 @@ def run(serial, evidence, required_games, require_garden, require_progression):
     assert re.fullmatch(r"cognivia-progress(?: \(\d+\))?\.json", filename), filename
     # Pass the generated document name as a single shell argument, even with an SAF suffix.
     details = json.loads(adb("shell", "cat", f"'{DOWNLOADS}/{filename}'"))
-    assert details["format"] == "cognivia-progress" and details["version"] in (4, 5, 6)
+    assert details["format"] == "cognivia-progress" and details["version"] in (4, 5, 6, 7)
     assert details["sha256"] == hashlib.sha256(details["payload"].encode()).hexdigest()
     payload = json.loads(details["payload"])
     assert set(payload["games"]) == {"MEM01", "LOG01", "ATT02", "MAT01", "SPA01", "SPD01", "LAN01", "PRB02", "PAT01", "MUL01"}
-    assert ("progression" in payload) == (details["version"] == 6)
+    assert ("progression" in payload) == (details["version"] >= 6)
+    assert ("assessment" in payload) == (details["version"] == 7)
     if details["version"] == 5:
         assert "garden" in payload
     if require_garden:
         assert details["version"] >= 5
         assert payload["garden"]["layout"], "A placed item is needed for the Garden backup check."
     if require_progression:
-        assert details["version"] == 6
+        assert details["version"] >= 6
         progression = payload["progression"]
         assert progression["version"] == 1 and progression["rewards"]
         assert any(activity["state"] == "completed" for activity in progression["activities"])
+    if require_assessment:
+        assert details["version"] == 7
+        assessment = payload["assessment"]
+        assert assessment["version"] == 1
+        completed_assessments = [entry for entry in assessment["sessions"] if entry["completedMs"] is not None]
+        assert completed_assessments and all(entry["game"] == "MAT01" and entry["tier"] == "starter" and len(entry["answers"]) == 12 for entry in completed_assessments)
+        assessment_ids = {entry["id"] for entry in assessment["sessions"]}
+        assert all(entry["id"] not in assessment_ids for entry in payload["sessions"])
+        assert all(entry["id"] not in assessment_ids for entry in payload["progression"]["rewards"])
     sessions = payload["sessions"]
     assert any(session["game"] == "MEM01" for session in sessions)
     assert all(session["game"] in payload["games"] for session in sessions)
@@ -94,7 +104,9 @@ def run(serial, evidence, required_games, require_garden, require_progression):
     if require_garden:
         print(f"Android DocumentsUI included {len(payload['garden']['layout'])} placed garden items.")
     if require_progression:
-        print(f"Android DocumentsUI v6 included {len(progression['rewards'])} Journey records and {len(progression['activities'])} daily activities.")
+        print(f"Android DocumentsUI v{details['version']} included {len(progression['rewards'])} Journey records and {len(progression['activities'])} daily activities.")
+    if require_assessment:
+        print(f"Android DocumentsUI v7 included {len(completed_assessments)} completed assessments in their own scope.")
 
 
 def main():
@@ -104,12 +116,13 @@ def main():
     parser.add_argument("--require-completed", nargs="*", default=[])
     parser.add_argument("--require-garden", action="store_true")
     parser.add_argument("--require-progression", action="store_true")
+    parser.add_argument("--require-assessment", action="store_true")
     args = parser.parse_args()
     if not re.fullmatch(r"emulator-\d+", args.emulator):
         raise SystemExit("Specify a dedicated Android emulator.")
     evidence = Path(args.evidence)
     evidence.mkdir(parents=True, exist_ok=True)
-    run(args.emulator, evidence, args.require_completed, args.require_garden, args.require_progression)
+    run(args.emulator, evidence, args.require_completed, args.require_garden, args.require_progression, args.require_assessment)
 
 
 if __name__ == "__main__":

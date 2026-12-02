@@ -63,6 +63,7 @@ class CogniviaApp extends StatefulWidget {
     required this.logicStore,
     required this.colorStore,
     required this.additionStore,
+    required this.additionAssessmentStore,
     required this.rotationStore,
     required this.reactionStore,
     required this.wordStore,
@@ -82,6 +83,7 @@ class CogniviaApp extends StatefulWidget {
   final LogicSessionStore logicStore;
   final ColorSessionStore colorStore;
   final AdditionSessionStore additionStore;
+  final AdditionSessionStore additionAssessmentStore;
   final RotationSessionStore rotationStore;
   final ReactionSessionStore reactionStore;
   final WordSessionStore wordStore;
@@ -154,13 +156,27 @@ class _CogniviaAppState extends State<CogniviaApp> {
   Widget _dailyPage() => DailyTrainingScreen(
     store: widget.dailyTrainingStore,
     openGame: _screenForGame,
+    openAssessment: _openAssessment,
     settings: _settings.values,
+  );
+
+  void _openAssessment(BuildContext context) => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => QuickAdditionScreen(
+        initialSeed: _seed(AdditionDeck.maxSeed),
+        store: widget.additionAssessmentStore,
+        assessment: true,
+      ),
+    ),
   );
 
   void _openTrainingSetup(BuildContext context) => Navigator.of(context).push(
     MaterialPageRoute<void>(
-      builder: (_) =>
-          TrainingSetupScreen(controller: _settings, openGame: _screenForGame),
+      builder: (_) => TrainingSetupScreen(
+        controller: _settings,
+        openGame: _screenForGame,
+        openAssessment: _openAssessment,
+      ),
     ),
   );
 

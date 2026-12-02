@@ -13,6 +13,19 @@ abstract interface class AdditionSessionStore {
   Future<void> discardAddition(AdditionSession session);
 }
 
+abstract final class AdditionAssessment {
+  static const version = 1;
+  static const tier = AdditionTier.starter;
+
+  static AdditionSession decode(Map<String, dynamic> row) {
+    final session = AdditionSession.decode(row);
+    if (session.tier != tier) {
+      throw const FormatException('Unsupported arithmetic assessment tier.');
+    }
+    return session;
+  }
+}
+
 final class AdditionSessionConflict implements Exception {
   const AdditionSessionConflict();
 }

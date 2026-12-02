@@ -12,10 +12,12 @@ class TrainingSetupScreen extends StatelessWidget {
     super.key,
     required this.controller,
     required this.openGame,
+    required this.openAssessment,
   });
 
   final SettingsController controller;
   final Widget Function(GameDefinition) openGame;
+  final ValueChanged<BuildContext> openAssessment;
 
   Future<void> _finish(BuildContext context) async {
     await controller.change(const SettingsChange(trainingSetupSeen: true));
@@ -135,6 +137,14 @@ class TrainingSetupScreen extends StatelessWidget {
                     child: Text(copy.setupScoreHelp),
                   ),
                   TrainingSuggestionCard(settings: values, openGame: openGame),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: OutlinedButton.icon(
+                      onPressed: () => openAssessment(context),
+                      icon: const Icon(Icons.fact_check_outlined),
+                      label: Text(copy.addAssessmentTitle),
+                    ),
+                  ),
                 ],
               ),
             ),

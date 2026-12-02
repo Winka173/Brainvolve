@@ -10,7 +10,7 @@ Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Gri
 
 1. Run `flutter pub get --offline`, `flutter gen-l10n`, and `flutter test --no-pub --coverage --reporter expanded` at the workspace root. Use ordinary `flutter pub get` if the pub cache is empty. The verified versions are Flutter 3.44.9 and Dart 3.12.2. Keep the Windows release build and the Flutter native test run sequential because both use the SQLite native asset staging directory.
 2. All ten reference screens share checkpoint serialization and typed failure recovery. Pattern Matrix and Dual Task retain the exact pending operation for retry. Shared setup, pause and result orchestration still needs work. Keep the per-game scoring clocks independent. [Lifecycle finding](PRODUCTION_AUDIT.md#aud-037)
-3. Build an optional first-run baseline with repeatable nonclinical scoring, explicit measurement conditions and versioned checkpoints. Keep baseline observations distinguishable from ordinary free-play records. Verify skip, interruption, restart and completion before reporting assessment coverage. Local reminders are a separate remaining part of onboarding. [Onboarding finding](PRODUCTION_AUDIT.md#aud-041)
+3. Implement optional local training reminders with editable opt-in scheduling, platform capability checks, permission denial recovery and cancel. Verify actual delivery and rescheduling where supported. Arithmetic assessment v1 already runs from Training setup and Train. Keep future measures separate from ordinary play and validate comparable conditions before widening assessment. [Onboarding finding](PRODUCTION_AUDIT.md#aud-041) · [Assessment scoring](SCORING_MODEL.md#arithmetic-assessment)
 4. Extend the verified Memory Grid and Quick Addition advisory policies after human calibration. Chrome already verifies promotion, manual override and recovery from real Quick Addition play. [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md)
 5. Review each playable game against the §23 reference acceptance gates before expanding beyond the ten reference titles. Active training minutes, comparable score trends and broader modes remain open. [Reference review matrix](REFERENCE_ACCEPTANCE.md)
 
@@ -36,6 +36,7 @@ python tools/qa/android_smoke.py --emulator emulator-5558
 python tools/qa/logic_grid_smoke.py --emulator emulator-5558 --guided
 python tools/qa/color_conflict_smoke.py --emulator emulator-5558
 python tools/qa/quick_addition_smoke.py --emulator emulator-5558
+python tools/qa/quick_addition_smoke.py --emulator emulator-5558 --assessment
 python tools/qa/mental_rotation_smoke.py --emulator emulator-5558
 python tools/qa/reaction_tap_smoke.py --emulator emulator-5558
 python tools/qa/word_builder_smoke.py --emulator emulator-5558
@@ -54,6 +55,7 @@ python tools/qa/daily_training_smoke.py --emulator emulator-5558
 python tools/qa/probe_native_billing.py --emulator emulator-5558
 python tools/qa/android_backup_smoke.py --emulator emulator-5558 --require-completed MEM01 LOG01 ATT02 MAT01 SPA01 SPD01 LAN01 PRB02 PAT01 MUL01
 python tools/qa/android_backup_smoke.py --emulator emulator-5558 --require-completed MEM01 LOG01 --require-progression
+python tools/qa/android_backup_smoke.py --emulator emulator-5558 --require-assessment
 python tools/build_web.py
 python tools/qa/web_smoke.py
 python tools/qa/web_smoke.py --browser msedge
@@ -61,6 +63,7 @@ python tools/qa/web_offline_smoke.py
 python tools/qa/logic_grid_smoke.py
 python tools/qa/color_conflict_smoke.py
 python tools/qa/quick_addition_smoke.py
+python tools/qa/addition_assessment_smoke.py
 python tools/qa/mental_rotation_smoke.py
 python tools/qa/reaction_tap_smoke.py
 python tools/qa/word_builder_smoke.py
@@ -96,6 +99,6 @@ python tools/qa/windows_picker_probe.py --exe build/windows/x64/runner/Release/c
 ## Release blockers still open
 
 - Catalog and modes are incomplete. Ten playable games leave 145 required mechanics and 15 more free games.
-- Ten games passed backup and recovery. Migration to schema v11, scoped backup v4–v6, confirmed user reset and Chrome cold-offline relaunch passed. Broader browsers and physical devices remain open.
+- Ten games passed backup and recovery. Migration to schema v12, scoped backups through v7, confirmed user reset and Chrome offline relaunch passed. Broader browsers and physical devices remain open.
 - Subscription products, sandbox accounts, owner-approved identifiers, production signing, trademark/legal materials, and store submissions remain external release steps. The Android store bundle path passed with a disposable certificate. Local QA APKs use the debug certificate and a `-qa` version. [Signing instructions](ANDROID_SIGNING.md)
 - Physical device audio, screen readers, input timing, frame profiles, native-speaker review, end-to-end progression and garden verification, and the production coverage matrix are pending.

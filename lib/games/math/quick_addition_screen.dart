@@ -19,10 +19,12 @@ class QuickAdditionScreen extends StatefulWidget {
     super.key,
     required this.initialSeed,
     required this.store,
+    this.assessment = false,
   });
 
   final int initialSeed;
   final AdditionSessionStore store;
+  final bool assessment;
 
   @override
   State<QuickAdditionScreen> createState() => _QuickAdditionScreenState();
@@ -36,7 +38,9 @@ class _QuickAdditionScreenState
   final _input = TextEditingController();
   final _inputFocus = FocusNode();
   _Stage _stage = _Stage.setup;
-  AdditionTier _tier = AdditionTier.starter;
+  late AdditionTier _tier = widget.assessment
+      ? AdditionAssessment.tier
+      : AdditionTier.starter;
   AdditionRun? _run;
   AdditionResult? _graded;
   bool _invalid = false;
@@ -106,7 +110,7 @@ class _QuickAdditionScreenState
       _stage = _Stage.setup;
       _recommendation = null;
     });
-    if (!_temporary) unawaited(_refreshRecommendation());
+    if (!widget.assessment && !_temporary) unawaited(_refreshRecommendation());
   }
 
   Future<void> _refreshRecommendation() async {
@@ -152,7 +156,9 @@ class _QuickAdditionScreenState
   }
 
   Future<void> _start({bool practice = false, bool freshSeed = false}) async {
-    final seed = freshSeed
+    final useFreshSeed =
+        freshSeed || (widget.assessment && _lastResult?.seed == _seed);
+    final seed = useFreshSeed
         ? (_seed - 1 + 104729) % AdditionDeck.maxSeed + 1
         : _seed;
     if (practice || _temporary) {
@@ -243,7 +249,7 @@ class _QuickAdditionScreenState
       _invalid = false;
       _graded = result;
     });
-    if (_stage == _Stage.question) {
+    if (_stage == _Stage.question && !widget.assessment) {
       FeedbackAudio.outcome(context, correct: result.correct);
     }
   }
@@ -345,7 +351,9 @@ class _QuickAdditionScreenState
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(copy.addTitle),
+          title: Text(
+            widget.assessment ? copy.addAssessmentTitle : copy.addTitle,
+          ),
           actions: [
             if (_stage == _Stage.question)
               IconButton(
@@ -417,6 +425,7 @@ class _QuickAdditionScreenState
   );
 
   Widget _setup(AppLocalizations copy) {
+    if (widget.assessment) return _assessmentSetup(copy);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     return Column(
@@ -499,6 +508,37 @@ class _QuickAdditionScreenState
       ],
     );
   }
+
+  Widget _assessmentSetup(AppLocalizations copy) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Text(
+        copy.addAssessmentConditions(AdditionAssessment.tier.rounds),
+        style: Theme.of(context).textTheme.titleLarge,
+      ),
+      const SizedBox(height: 12),
+      Text(copy.addAssessmentInstructions),
+      const SizedBox(height: 10),
+      Text(copy.addAssessmentLimits),
+      const SizedBox(height: 20),
+      FilledButton(
+        onPressed: storageLocked || saveStatus == SessionSaveStatus.unavailable
+            ? null
+            : _start,
+        child: Text(copy.addAssessmentStart),
+      ),
+      if (_lastResult case final result?)
+        TextButton(
+          onPressed: storageLocked
+              ? null
+              : () => setState(() {
+                  _apply(result);
+                  _stage = _Stage.results;
+                }),
+          child: Text(copy.lastResult),
+        ),
+    ],
+  );
 
   Widget _difficultySuggestion(
     AppLocalizations copy,
@@ -602,7 +642,9 @@ class _QuickAdditionScreenState
           const SizedBox(height: 14),
           FilledButton(
             onPressed: storageLocked || _pending != null ? null : _respond,
-            child: Text(copy.check),
+            child: Text(
+              widget.assessment ? copy.addAssessmentSubmit : copy.check,
+            ),
           ),
           if (!_practice)
             TextButton(
@@ -615,7 +657,9 @@ class _QuickAdditionScreenState
           Semantics(
             liveRegion: true,
             child: Text(
-              graded.correct
+              widget.assessment
+                  ? copy.addAssessmentRecorded
+                  : graded.correct
                   ? copy.addCorrect(question.answer)
                   : graded.response == null
                   ? copy.addSkipped(question.answer)
@@ -623,7 +667,9 @@ class _QuickAdditionScreenState
               style: theme.textTheme.titleLarge,
             ),
           ),
-          if (question.second >= 10 && question.second % 10 != 0) ...[
+          if (!widget.assessment &&
+              question.second >= 10 &&
+              question.second % 10 != 0) ...[
             const SizedBox(height: 8),
             Text(
               copy.addExplain(
@@ -702,7 +748,7 @@ class _QuickAdditionScreenState
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                copy.sessionScore,
+                widget.assessment ? copy.addAssessmentScore : copy.sessionScore,
                 style: theme.textTheme.titleMedium?.copyWith(
                   color: colors.onTertiaryContainer,
                 ),
@@ -725,18 +771,32 @@ class _QuickAdditionScreenState
           ),
         ),
         const SizedBox(height: 14),
+        if (widget.assessment) ...[
+          Text(copy.addAssessmentConditions(AdditionAssessment.tier.rounds)),
+          const SizedBox(height: 8),
+          Text(copy.addAssessmentLimits),
+          const SizedBox(height: 14),
+        ],
         if (_temporary) ...[
           Text(copy.sessionOnlyResult),
           const SizedBox(height: 16),
         ],
         FilledButton(
           onPressed: storageLocked ? null : () => _start(freshSeed: true),
-          child: Text(copy.playAnotherSession),
+          child: Text(
+            widget.assessment
+                ? copy.addAssessmentRetake
+                : copy.playAnotherSession,
+          ),
         ),
         const SizedBox(height: 8),
         OutlinedButton(
           onPressed: storageLocked ? null : _showSetup,
-          child: Text(copy.changeDifficulty),
+          child: Text(
+            widget.assessment
+                ? copy.addAssessmentOverview
+                : copy.changeDifficulty,
+          ),
         ),
       ],
     );

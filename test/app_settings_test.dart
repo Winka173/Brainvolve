@@ -100,6 +100,7 @@ void main() {
             legacy.execute('DROP TABLE garden_state');
             legacy.execute('DROP TABLE training_rewards');
             legacy.execute('DROP TABLE daily_training');
+            legacy.execute('DROP TABLE addition_assessment_v1_sessions');
             legacy.execute('PRAGMA user_version = 3');
           },
         ),
@@ -139,6 +140,7 @@ void main() {
           legacy.execute('DROP TABLE garden_state');
           legacy.execute('DROP TABLE training_rewards');
           legacy.execute('DROP TABLE daily_training');
+          legacy.execute('DROP TABLE addition_assessment_v1_sessions');
           legacy.execute('PRAGMA user_version = 4');
         },
       ),
@@ -182,6 +184,7 @@ void main() {
           file,
           setup: (legacy) {
             _removeTrainingSettings(legacy.execute);
+            legacy.execute('DROP TABLE addition_assessment_v1_sessions');
             legacy.execute('PRAGMA user_version = 10');
           },
         ),

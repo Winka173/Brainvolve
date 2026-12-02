@@ -10,14 +10,22 @@ void main() {
   late MemorySqlStore store;
   setUp(() => store = MemorySqlStore(NativeDatabase.memory()));
   tearDown(() => store.close());
-  Future<void> open(WidgetTester tester, Locale locale) async {
+  Future<void> open(
+    WidgetTester tester,
+    Locale locale, {
+    bool assessment = false,
+  }) async {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpWidget(
       MaterialApp(
         locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: QuickAdditionScreen(initialSeed: 85, store: store),
+        home: QuickAdditionScreen(
+          initialSeed: 85,
+          store: assessment ? store.additionAssessment : store,
+          assessment: assessment,
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -32,6 +40,44 @@ void main() {
   }
 
   final input = find.byKey(const ValueKey('addition-answer'));
+
+  testWidgets(
+    'Vietnamese assessment records a response without grading hints at large text',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(320, 720));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final assessmentStore = store.additionAssessment;
+      var completed = await assessmentStore.startAddition(
+        seed: 85,
+        tier: AdditionTier.starter,
+      );
+      while (completed.completedMs == null) {
+        completed = await assessmentStore.saveAddition(
+          completed,
+          completed.replay().question.answer,
+        );
+      }
+      await open(tester, const Locale('vi'), assessment: true);
+      final copy = lookupAppLocalizations(const Locale('vi'));
+      expect(find.text(copy.addAssessmentConditions(12)), findsOneWidget);
+      expect(find.text(copy.advanced), findsNothing);
+      await press(tester, copy.addAssessmentStart);
+      final active = (await assessmentStore.activeAddition())!;
+      expect(active.seed, isNot(completed.seed));
+      final answer = active.replay().question.answer;
+      await tester.enterText(input, '$answer');
+      await press(tester, copy.addAssessmentSubmit);
+      expect(find.text(copy.addAssessmentRecorded), findsOneWidget);
+      expect(find.text(copy.addCorrect(answer)), findsNothing);
+      expect((await store.additionAssessment.activeAddition())!.answers, [
+        answer,
+      ]);
+      expect(await store.activeAddition(), isNull);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('practice explains a carry and malformed input never commits', (
     tester,

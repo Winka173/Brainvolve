@@ -36,6 +36,7 @@ import 'progress_backup.dart';
 import 'progression_backup.dart';
 
 part 'completed_game_history_sql.dart';
+part 'addition_assessment_sql.dart';
 part 'daily_training_sql.dart';
 part 'garden_sql.dart';
 part 'reference_game_store.dart';
@@ -56,6 +57,9 @@ final class MemorySqlStore
   MemorySqlStore.open(this._open);
 
   final FutureOr<QueryExecutor> Function() _open;
+  late final AdditionSessionStore additionAssessment = _AdditionAssessmentStore(
+    this,
+  );
   _SessionDatabase? _database;
   Future<_SessionDatabase>? _opening;
 
@@ -188,6 +192,7 @@ final class MemorySqlStore
 
   @override
   Future<ProgressBackup> exportProgress() => _transaction((db) async {
+    final assessment = await _additionAssessments.export(db);
     final rows = await db
         .customSelect(
           'SELECT * FROM memory_sessions ORDER BY sequence LIMIT ?',
@@ -208,6 +213,7 @@ final class MemorySqlStore
       dualSessions: await _dualSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
+      additionAssessments: assessment.isEmpty ? null : assessment,
     );
   });
 
@@ -218,6 +224,9 @@ final class MemorySqlStore
       batch.customStatement('DELETE FROM training_rewards');
       batch.customStatement('DELETE FROM garden_state');
       batch.customStatement('DELETE FROM reference_sessions');
+      batch.customStatement(
+        'DELETE FROM ${_ReferenceScope.additionAssessment.table}',
+      );
       batch.customStatement('DELETE FROM memory_sessions');
     });
   });
@@ -282,6 +291,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<DualSession>,
     );
+    final assessment = await _additionAssessments.restore(
+      db,
+      backup.additionAssessments,
+      mode,
+      _shouldAdvanceOrdered<AdditionSession>,
+    );
     if (backup.garden case final garden?) {
       await _restoreGarden(db, garden, mode);
     }
@@ -302,6 +317,7 @@ final class MemorySqlStore
       water,
       pattern,
       dual,
+      assessment,
     ];
     return (
       added: reports.fold(0, (sum, report) => sum + report.added),
@@ -572,7 +588,7 @@ final class _SessionDatabase extends GeneratedDatabase {
   _SessionDatabase(super.executor);
 
   @override
-  int get schemaVersion => 11;
+  int get schemaVersion => 12;
 
   static const _createCompletionIndex = '''
     CREATE INDEX memory_completed_by_time ON memory_sessions (completed_ms DESC, sequence DESC)
@@ -606,6 +622,7 @@ final class _SessionDatabase extends GeneratedDatabase {
       ''');
       await customStatement(_createCompletionIndex);
       await _createReferenceSessions();
+      await _createReferenceSessions(_ReferenceScope.additionAssessment);
       await _createGlobalHistoryIndex();
       await _createSettings();
       await _createGarden();
@@ -613,7 +630,7 @@ final class _SessionDatabase extends GeneratedDatabase {
       await _createDailyTraining();
     }),
     onUpgrade: (_, from, to) => transaction(() async {
-      if (from < 1 || from >= 11 || to != 11) {
+      if (from < 1 || from >= 12 || to != 12) {
         throw StateError('Unsupported progress database schema.');
       }
       if (from == 1) {
@@ -636,7 +653,7 @@ final class _SessionDatabase extends GeneratedDatabase {
           'DEFAULT 0 CHECK (high_contrast IN (0, 1))',
         );
       }
-      if (from >= 4) {
+      if (from >= 4 && from < 11) {
         for (final column in [
           _trainingSetupSeenColumn,
           _trainingGoalColumn,
@@ -651,6 +668,7 @@ final class _SessionDatabase extends GeneratedDatabase {
         await _creditOlderCompletions(this);
       }
       if (from < 9) await _createDailyTraining();
+      await _createReferenceSessions(_ReferenceScope.additionAssessment);
     }),
   );
 
@@ -731,9 +749,13 @@ final class _SessionDatabase extends GeneratedDatabase {
     ) STRICT
   ''');
 
-  Future<void> _createReferenceSessions() async {
+  Future<void> _createReferenceSessions([
+    _ReferenceScope scope = _ReferenceScope.training,
+  ]) async {
+    final table = scope.table;
+    final index = scope.indexPrefix;
     await customStatement('''
-      CREATE TABLE reference_sessions (
+      CREATE TABLE $table (
         sequence INTEGER PRIMARY KEY,
         id TEXT NOT NULL,
         game TEXT NOT NULL,
@@ -744,12 +766,12 @@ final class _SessionDatabase extends GeneratedDatabase {
       ) STRICT
     ''');
     await customStatement('''
-      CREATE UNIQUE INDEX reference_one_active ON reference_sessions (game)
+      CREATE UNIQUE INDEX ${index}_one_active ON $table (game)
       WHERE completed_ms IS NULL
     ''');
     await customStatement('''
-      CREATE INDEX reference_completed_by_time
-      ON reference_sessions (game, completed_ms DESC, sequence DESC)
+      CREATE INDEX ${index}_completed_by_time
+      ON $table (game, completed_ms DESC, sequence DESC)
       WHERE completed_ms IS NOT NULL
     ''');
   }

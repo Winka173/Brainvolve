@@ -124,6 +124,7 @@ void main() {
             ]) {
               legacy.execute('ALTER TABLE app_settings DROP COLUMN $column');
             }
+            legacy.execute('DROP TABLE addition_assessment_v1_sessions');
             legacy.execute('PRAGMA user_version = 7');
           },
         ),
