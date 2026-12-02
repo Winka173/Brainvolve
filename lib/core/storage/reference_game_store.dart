@@ -2899,6 +2899,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _peripheralFocusSessions.discard(db, session));
 
   @override
+  Future<VisualFilterSession?> activeVisualFilter() async =>
+      _visualFilterSessions.active(await _connect());
+
+  @override
+  Future<VisualFilterSession?> latestVisualFilter() async =>
+      _visualFilterSessions.latest(await _connect());
+
+  @override
+  Future<VisualFilterSession> startVisualFilter({
+    required int seed,
+    required VisualFilterTier tier,
+  }) => _transaction(
+    (db) => _visualFilterSessions.begin(
+      db,
+      (id) => VisualFilterSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<VisualFilterSession> saveVisualFilter(
+    VisualFilterSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _visualFilterSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<VisualFilterSession> saveVisualFilterTime(
+    VisualFilterSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _visualFilterSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardVisualFilter(VisualFilterSession session) =>
+      _transaction((db) => _visualFilterSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

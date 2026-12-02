@@ -119,6 +119,8 @@ import '../../games/attention/trail_connect_rules.dart';
 import '../../games/attention/trail_connect_session.dart';
 import '../../games/attention/peripheral_focus_rules.dart';
 import '../../games/attention/peripheral_focus_session.dart';
+import '../../games/attention/visual_filter_rules.dart';
+import '../../games/attention/visual_filter_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -236,6 +238,7 @@ final class ProgressBackup {
     Iterable<SignalWatchSession>? signalWatchSessions,
     Iterable<TrailConnectSession>? trailConnectSessions,
     Iterable<PeripheralFocusSession>? peripheralFocusSessions,
+    Iterable<VisualFilterSession>? visualFilterSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -308,6 +311,7 @@ final class ProgressBackup {
          signalWatchSessions,
          trailConnectSessions,
          peripheralFocusSessions,
+         visualFilterSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -377,6 +381,7 @@ final class ProgressBackup {
              signalWatchSessions != null ||
              trailConnectSessions != null ||
              peripheralFocusSessions != null ||
+             visualFilterSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -450,7 +455,8 @@ final class ProgressBackup {
     Iterable<SelectiveAttentionSession>? selectiveAttentionSessions,
     Iterable<SignalWatchSession>? signalWatchSessions,
     Iterable<TrailConnectSession>? trailConnectSessions,
-    Iterable<PeripheralFocusSession>? peripheralFocusSessions, {
+    Iterable<PeripheralFocusSession>? peripheralFocusSessions,
+    Iterable<VisualFilterSession>? visualFilterSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -559,6 +565,9 @@ final class ProgressBackup {
        peripheralFocusSessions = peripheralFocusSessions == null
            ? null
            : List.unmodifiable(peripheralFocusSessions),
+       visualFilterSessions = visualFilterSessions == null
+           ? null
+           : List.unmodifiable(visualFilterSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -790,6 +799,7 @@ final class ProgressBackup {
     SignalWatchDeck.gameId,
     TrailConnectDeck.gameId,
     PeripheralFocusDeck.gameId,
+    VisualFilterDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -873,6 +883,7 @@ final class ProgressBackup {
   final List<SignalWatchSession>? signalWatchSessions;
   final List<TrailConnectSession>? trailConnectSessions;
   final List<PeripheralFocusSession>? peripheralFocusSessions;
+  final List<VisualFilterSession>? visualFilterSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -966,6 +977,7 @@ final class ProgressBackup {
     SignalWatchDeck.gameId: ?signalWatchSessions,
     TrailConnectDeck.gameId: ?trailConnectSessions,
     PeripheralFocusDeck.gameId: ?peripheralFocusSessions,
+    VisualFilterDeck.gameId: ?visualFilterSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1234,6 +1246,7 @@ final class ProgressBackup {
     final signalWatchSessions = <SignalWatchSession>[];
     final trailConnectSessions = <TrailConnectSession>[];
     final peripheralFocusSessions = <PeripheralFocusSession>[];
+    final visualFilterSessions = <VisualFilterSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -1537,6 +1550,10 @@ final class ProgressBackup {
         peripheralFocusSessions.add(PeripheralFocusSession.decode(value));
         continue;
       }
+      if (value['game'] == VisualFilterDeck.gameId) {
+        visualFilterSessions.add(VisualFilterSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -1693,6 +1710,7 @@ final class ProgressBackup {
       games.contains(PeripheralFocusDeck.gameId)
           ? peripheralFocusSessions
           : null,
+      games.contains(VisualFilterDeck.gameId) ? visualFilterSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

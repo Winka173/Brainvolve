@@ -3268,5 +3268,127 @@
   "peripheralFocusRight": "Right",
   "peripheralFocusBottomLeft": "Bottom left",
   "peripheralFocusBottom": "Bottom",
-  "peripheralFocusBottomRight": "Bottom right"
+  "peripheralFocusBottomRight": "Bottom right",
+  "visualFilterTitle": "Visual Filter",
+  "visualFilterPlay": "Play Visual Filter",
+  "visualFilterIntro": "Read the rule and select every card that passes it. A quantity exclusion applies even if a card matches the other traits.",
+  "visualFilterResult": "Visual Filter results",
+  "visualFilterScope": "{rounds} boards · {tiles} cards per board",
+  "@visualFilterScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "tiles": {
+        "type": "int"
+      }
+    }
+  },
+  "visualFilterBoth": "Match both traits",
+  "visualFilterEither": "Match at least one trait",
+  "visualFilterExclusive": "Match exactly one trait",
+  "visualFilterShape": "Shape · {value}",
+  "@visualFilterShape": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "visualFilterTexture": "Texture · {value}",
+  "@visualFilterTexture": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "visualFilterExclude": "Exclude quantity {value}",
+  "@visualFilterExclude": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "visualFilterSelected": "Selected cards · {count}",
+  "@visualFilterSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "visualFilterCheck": "Check selection",
+  "visualFilterSummary": "Matches found · {hits}. Missed · {misses}. Extra marks · {falseMarks}.",
+  "@visualFilterSummary": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "misses": {
+        "type": "int"
+      },
+      "falseMarks": {
+        "type": "int"
+      }
+    }
+  },
+  "visualFilterCard": "Card {index} · {shape} · {texture} · Quantity {quantity}",
+  "@visualFilterCard": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "shape": {
+        "type": "String"
+      },
+      "texture": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
+  "visualFilterCardSelected": "{card} · Selected",
+  "@visualFilterCardSelected": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "visualFilterCardCorrect": "{card} · Match found",
+  "@visualFilterCardCorrect": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "visualFilterCardMissed": "{card} · Missed match",
+  "@visualFilterCardMissed": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "visualFilterCardExtra": "{card} · Extra mark",
+  "@visualFilterCardExtra": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "visualFilterCardDifferent": "{card} · Does not match",
+  "@visualFilterCardDifferent": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Forty-three premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory and all 20 Logic mechanics are implemented. The remaining 87 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Forty-four premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory and all 20 Logic mechanics are implemented. The remaining 86 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -23,6 +23,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | ATT11 | Attention | Signal Watch | Premium, locked | Detect rare framed signals in a continuous or player-stepped stream. |
 | ATT12 | Attention | Trail Connect | Premium, locked | Connect numbered or alternating number-letter paths among extra nodes. |
 | ATT13 | Attention | Peripheral Focus | Premium, locked | Locate matching signals across outer zones and mark their locations after concealment. |
+| ATT14 | Attention | Visual Filter | Premium, locked | Select all cards that satisfy shape, texture and quantity conditions. |
 | ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
@@ -490,6 +491,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Use the center as a visual reference and locate one or two exact shape-and-texture matches. Across four, six or eight outer zones, target placement differs in frequency by at most one per deck. Self-paced and timed presentations conceal the signals before answers. [Generator](../lib/games/attention/peripheral_focus_rules.dart) · [Independent balance checks](../test/peripheral_focus_rules_test.dart)
 - Score v1 counts exact panels and reports hits, misses and extra marks separately. v18 preserves timed position and remaining time, marks and exact review. [Transfer](../test/peripheral_focus_storage_test.dart)
 - Chrome independently graded ten panels at 90/100, recovered a marked zone and verified timed concealment. English keyboard input, Vietnamese review and Android release locking passed. [Recovered marks](audit-evidence/preview-peripheral-focus-recovered-en.png) · [Visible review](audit-evidence/preview-peripheral-focus-review-en.png)
+
+## ATT14 Visual Filter
+
+- Apply shape and texture predicates across eight to fifteen distinct cards. Starter requires both traits. Later boards alternate inclusive and exclusive matching, with a quantity exclusion in Advanced. Each board includes all eligible trait combinations and matched-looking distractors. [Generator](../lib/games/attention/visual_filter_rules.dart) · [Independent truth table](../test/visual_filter_rules_test.dart)
+- Score v1 combines precision and recall. Review distinguishes correct marks, missed matches and extra selections. v18 preserves the marked card set and exact rule. [Transfer proof](../test/visual_filter_storage_test.dart)
+- Chrome independently verified seven rendered boards and all three predicate types. The Advanced result was 97/100 with one deliberate miss and one extra selection. Keyboard input, draft recovery, Vietnamese and the Android release lock passed. [Review](audit-evidence/preview-visual-filter-review-en.png) · [Conjunction](audit-evidence/preview-visual-filter-conjunction-en.png)
 
 ## MUL01 Dual Task
 

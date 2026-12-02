@@ -494,6 +494,12 @@ final _peripheralFocusSessions = _ReferenceSessions(
   const PeripheralFocusConflict(),
 );
 
+final _visualFilterSessions = _ReferenceSessions(
+  VisualFilterDeck.gameId,
+  VisualFilterSession.decode,
+  const VisualFilterConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
