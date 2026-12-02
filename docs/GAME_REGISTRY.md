@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Thirty premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory mechanics are implemented. The remaining 100 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Thirty-one premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory mechanics are implemented. The remaining 99 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -16,6 +16,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LOG07 | Logic | Constraint Puzzle | Premium, locked | Arrange tiles in the unique order that satisfies precedence, adjacency and separation clues. |
 | LOG08 | Logic | Code Breaker | Premium, locked | Deduce a hidden code from exact and misplaced counts that respect repeated symbols. |
 | LOG09 | Logic | Balance Logic | Premium, locked | Solve one positive system of weight equations presented on balanced scales. |
+| LOG18 | Logic | Domino Logic | Premium, locked | Place and flip dominoes to cover a board and satisfy adjacent pip constraints. |
 | LOG17 | Logic | Knight’s Tour | Premium, locked | Visit every open square once with legal knight moves and a numbered trail. |
 | LOG16 | Logic | River Crossing | Premium, locked | Transport passengers across the river while supervising incompatible pairs. |
 | LOG15 | Logic | Shape Deduction | Premium, locked | Reconstruct a hidden design from relationships among its attributes. |
@@ -399,6 +400,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Traverse 16, 22 or 32 open squares with legal knight leaps. Seeded obstacle masks and start positions have verified routes. Any legal complete tour earns a grade. [Generator and movement](../lib/games/logic/knights_tour_rules.dart) · [Independent tour checks](../test/knights_tour_rules_test.dart)
 - Score v1 compares the uninterrupted route with accepted moves. Undo restores the numbered trail and retains effort. v18 preserves the board, path and effort. [Transfer proof](../test/knights_tour_storage_test.dart)
 - Chrome solved all five rendered Advanced tours, activated a move with keyboard only and restored the exact current square, trail and obstacles. One undone move produced 99/100. Android verified the release lock. [Recovered trail](audit-evidence/preview-knights-tour-recovered-en.png) · [Vietnamese practice](audit-evidence/preview-knights-tour-practice-vi-dark.png)
+
+## LOG18 Domino Logic
+
+- Cover a 3 × 2, 4 × 3 or 4 × 4 grid with loose dominoes. Edge signs constrain touching squares. Numbered corners pin specific values. The independent exact-cover search verifies feasibility. [Generator and board rules](../lib/games/logic/domino_logic_rules.dart) · [Exact-cover oracle](../test/domino_logic_rules_test.dart)
+- Score v1 counts satisfied edge and corner clues. Equivalent complete arrangements earn full credit. v18 preserves orientation, the first placement cell and the completed grade. [Transfer proof](../test/domino_logic_storage_test.dart)
+- Chrome derived six solutions from visible clues, graded 167/168 at 99/100 after deliberately reversing one tile, and restored that draft exactly. Android verified the release lock. [Recovered orientation](audit-evidence/preview-domino-logic-recovered-en.png) · [Vietnamese practice](audit-evidence/preview-domino-logic-practice-vi-dark.png)
 
 ## MUL01 Dual Task
 

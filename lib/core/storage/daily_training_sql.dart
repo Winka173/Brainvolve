@@ -284,6 +284,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.shapeDeduction ||
       GameDefinition.riverCrossing ||
       GameDefinition.knightsTour ||
+      GameDefinition.dominoLogic ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

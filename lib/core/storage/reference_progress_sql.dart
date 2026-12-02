@@ -416,6 +416,12 @@ final _knightsTourSessions = _ReferenceSessions(
   const KnightsTourConflict(),
 );
 
+final _dominoLogicSessions = _ReferenceSessions(
+  DominoLogicDeck.gameId,
+  DominoLogicSession.decode,
+  const DominoLogicConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

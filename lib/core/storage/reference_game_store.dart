@@ -2153,6 +2153,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _knightsTourSessions.discard(db, session));
 
   @override
+  Future<DominoLogicSession?> activeDominoLogic() async =>
+      _dominoLogicSessions.active(await _connect());
+
+  @override
+  Future<DominoLogicSession?> latestDominoLogic() async =>
+      _dominoLogicSessions.latest(await _connect());
+
+  @override
+  Future<DominoLogicSession> startDominoLogic({
+    required int seed,
+    required DominoLogicTier tier,
+  }) => _transaction(
+    (db) => _dominoLogicSessions.begin(
+      db,
+      (id) => DominoLogicSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<DominoLogicSession> saveDominoLogic(
+    DominoLogicSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _dominoLogicSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<DominoLogicSession> saveDominoLogicTime(
+    DominoLogicSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _dominoLogicSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardDominoLogic(DominoLogicSession session) =>
+      _transaction((db) => _dominoLogicSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

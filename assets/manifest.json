@@ -58,6 +58,18 @@
       ]
     },
     {
+      "id": "art.domino-logic.pips",
+      "path": "lib/games/logic/domino_logic_screen.dart",
+      "author": "Cognivia project",
+      "source": "_Pips.paint",
+      "license": "Project-owned source",
+      "provenance": "Original Flutter canvas drawing of numeric pips",
+      "review": "Rendered in both Chrome locales with external requests blocked.",
+      "usedBy": [
+        "LOG18"
+      ]
+    },
+    {
       "id": "art.cognivia.launcher",
       "path": "tools/asset_pipeline/render_app_icons.py",
       "author": "Cognivia project",

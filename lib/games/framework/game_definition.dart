@@ -41,6 +41,7 @@ import '../logic/set_theory_rules.dart';
 import '../logic/shape_deduction_rules.dart';
 import '../logic/river_crossing_rules.dart';
 import '../logic/knights_tour_rules.dart';
+import '../logic/domino_logic_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -619,6 +620,16 @@ enum GameDefinition {
     generatorVersion: KnightsTourDeck.generatorVersion,
     scoreVersion: KnightsTourRun.scoreVersion,
     cues: {GameCue.position, GameCue.shape},
+    dailyTraining: false,
+  ),
+  dominoLogic(
+    DominoLogicDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.logic,
+    secondary: {SkillAxis.attention, SkillAxis.problemSolving},
+    generatorVersion: DominoLogicDeck.generatorVersion,
+    scoreVersion: DominoLogicRun.scoreVersion,
+    cues: {GameCue.number, GameCue.position, GameCue.shape},
     dailyTraining: false,
   );
 
