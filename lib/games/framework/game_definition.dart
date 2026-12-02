@@ -30,6 +30,7 @@ import '../memory/memory_matrix_rules.dart';
 import '../memory/n_back_rules.dart';
 import '../logic/symbol_sequence_rules.dart';
 import '../logic/truth_lies_rules.dart';
+import '../logic/constraint_puzzle_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -498,6 +499,16 @@ enum GameDefinition {
     generatorVersion: TruthLiesDeck.generatorVersion,
     scoreVersion: TruthLiesRun.scoreVersion,
     cues: {GameCue.word},
+    dailyTraining: false,
+  ),
+  constraintPuzzle(
+    ConstraintPuzzleDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.logic,
+    secondary: {SkillAxis.spatial, SkillAxis.problemSolving},
+    generatorVersion: ConstraintPuzzleDeck.generatorVersion,
+    scoreVersion: ConstraintPuzzleRun.scoreVersion,
+    cues: {GameCue.word, GameCue.position},
     dailyTraining: false,
   );
 

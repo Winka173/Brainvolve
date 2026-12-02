@@ -273,6 +273,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.nBack ||
       GameDefinition.symbolSequence ||
       GameDefinition.truthLies ||
+      GameDefinition.constraintPuzzle ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

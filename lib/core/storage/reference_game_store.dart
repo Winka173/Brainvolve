@@ -1533,6 +1533,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _truthLiesSessions.discard(db, session));
 
   @override
+  Future<ConstraintPuzzleSession?> activeConstraintPuzzle() async =>
+      _constraintPuzzleSessions.active(await _connect());
+
+  @override
+  Future<ConstraintPuzzleSession?> latestConstraintPuzzle() async =>
+      _constraintPuzzleSessions.latest(await _connect());
+
+  @override
+  Future<ConstraintPuzzleSession> startConstraintPuzzle({
+    required int seed,
+    required ConstraintPuzzleTier tier,
+  }) => _transaction(
+    (db) => _constraintPuzzleSessions.begin(
+      db,
+      (id) => ConstraintPuzzleSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<ConstraintPuzzleSession> saveConstraintPuzzle(
+    ConstraintPuzzleSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) =>
+          _constraintPuzzleSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<ConstraintPuzzleSession> saveConstraintPuzzleTime(
+    ConstraintPuzzleSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) =>
+          _constraintPuzzleSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardConstraintPuzzle(ConstraintPuzzleSession session) =>
+      _transaction((db) => _constraintPuzzleSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

@@ -350,6 +350,12 @@ final _truthLiesSessions = _ReferenceSessions(
   const TruthLiesConflict(),
 );
 
+final _constraintPuzzleSessions = _ReferenceSessions(
+  ConstraintPuzzleDeck.gameId,
+  ConstraintPuzzleSession.decode,
+  const ConstraintPuzzleConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

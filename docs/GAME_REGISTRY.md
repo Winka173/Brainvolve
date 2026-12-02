@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Nineteen premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory mechanics are implemented. The remaining 111 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Twenty premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory mechanics are implemented. The remaining 110 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -13,6 +13,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LOG04 | Logic | Odd One Out | Free | Compare shape, quantity and fill to find the uniquely different tile, with coded review and durable progress. |
 | LOG05 | Logic | Truth & Lies | Premium, locked | Assign roles that make all truthful statements true and all liars' statements false, with an exhaustive uniqueness proof. |
 | LOG06 | Logic | Mini Sudoku | Free | Solve seeded 4×4, 6×6 and 9×9 grids with fixed clues, pencil marks, conflict cues and optional hints. |
+| LOG07 | Logic | Constraint Puzzle | Premium, locked | Arrange tiles in the unique order that satisfies precedence, adjacency and separation clues. |
 | ATT01 | Attention | Focus Target | Free | Select every tile that matches the current traits, with near-match distractors, exact selection counts and portable results. |
 | ATT02 | Attention | Color Conflict | Free | Separate two-example tutorial, timed and self-paced Free Play, three difficulty tiers, optional shape cues, saved responses and results. |
 | ATT03 | Attention | Visual Search | Free | Find exactly one matching glyph in arrays of 9, 16 or 20, with controlled similarity and durable results. |
@@ -321,6 +322,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Classify three, four or six speakers as truthful or lying. Each puzzle has one consistent assignment. Advanced introduces implication. The bilingual review evaluates each claim under the solution. [Solver and generator](../lib/games/logic/truth_lies_rules.dart) · [Independent proof](../test/truth_lies_rules_test.dart)
 - Score v1 gives the proportion of correct roles. Players can revise assignments before grading. v18 preserves role edits. [Transfer proof](../test/truth_lies_storage_test.dart)
 - Chrome independently solved the rendered clues, scored 35/36 and reopened a partial assignment. Android verified the release lock. [Puzzle](audit-evidence/preview-truth-lies-board-en.png) · [Vietnamese review](audit-evidence/preview-truth-lies-practice-vi-dark.png)
+
+## LOG07 Constraint Puzzle
+
+- Arrange four, five or six letters in order. Each generated puzzle has one valid sequence. Advanced includes separation and between clues. [Generator and validator](../lib/games/logic/constraint_puzzle_rules.dart) · [Independent permutation test](../test/constraint_puzzle_rules_test.dart)
+- Score v1 gives the proportion of exact positions. Players can swap tiles by moving a placed tile onto an occupied slot. The review marks satisfied and violated clues. v18 preserves the swap and current arrangement. [Transfer test](../test/constraint_puzzle_storage_test.dart)
+- Chrome independently solved the visible clues, recovered a swap and scored 34/36. Android verified the release lock. [Rendered arrangement](audit-evidence/preview-constraint-puzzle-recovered-en.png) · [Vietnamese review](audit-evidence/preview-constraint-puzzle-practice-vi-dark.png)
 
 ## MUL01 Dual Task
 
