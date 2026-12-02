@@ -22,6 +22,7 @@ import '../memory/word_recall_session.dart';
 import '../memory/dual_memory_session.dart';
 import '../memory/visual_snapshot_session.dart';
 import '../memory/location_recall_session.dart';
+import '../memory/memory_matrix_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -60,4 +61,5 @@ abstract interface class ExpansionGameStore
         WordRecallStore,
         DualMemoryStore,
         VisualSnapshotStore,
-        LocationRecallStore {}
+        LocationRecallStore,
+        MemoryMatrixStore {}

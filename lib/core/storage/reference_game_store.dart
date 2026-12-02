@@ -1312,6 +1312,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _locationRecalls.discard(db, session));
 
   @override
+  Future<MemoryMatrixSession?> activeMemoryMatrix() async =>
+      _memoryMatrices.active(await _connect());
+
+  @override
+  Future<MemoryMatrixSession?> latestMemoryMatrix() async =>
+      _memoryMatrices.latest(await _connect());
+
+  @override
+  Future<MemoryMatrixSession> startMemoryMatrix({
+    required int seed,
+    required MemoryMatrixTier tier,
+  }) => _transaction(
+    (db) => _memoryMatrices.begin(
+      db,
+      (id) => MemoryMatrixSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<MemoryMatrixSession> saveMemoryMatrix(
+    MemoryMatrixSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _memoryMatrices.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<MemoryMatrixSession> saveMemoryMatrixTime(
+    MemoryMatrixSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _memoryMatrices.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardMemoryMatrix(MemoryMatrixSession session) =>
+      _transaction((db) => _memoryMatrices.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

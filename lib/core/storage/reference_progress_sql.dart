@@ -326,6 +326,12 @@ final _locationRecalls = _ReferenceSessions(
   const LocationRecallConflict(),
 );
 
+final _memoryMatrices = _ReferenceSessions(
+  MemoryMatrixDeck.gameId,
+  MemoryMatrixSession.decode,
+  const MemoryMatrixConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

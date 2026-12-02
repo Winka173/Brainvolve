@@ -445,6 +445,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
     GameDefinition.dualMemory ||
     GameDefinition.visualSnapshot ||
     GameDefinition.locationRecall ||
+    GameDefinition.memoryMatrix ||
     GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
     GameDefinition.taskSwitching => TaskSwitchingScreen(
       initialSeed: _seed(SwitchingDeck.maxSeed),

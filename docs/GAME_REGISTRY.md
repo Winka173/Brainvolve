@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Fifteen premium memory games have verified gameplay in the debug preview and locked mobile release routes. The remaining 115 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Sixteen premium memory games have verified gameplay in the debug preview and locked mobile release routes. The remaining 114 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -42,6 +42,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MEM16 | Memory | Dual Memory | Premium, locked | Bind the correct shape and number to each lettered card despite distractors that match one attribute. |
 | MEM17 | Memory | Visual Snapshot | Premium, locked | Rebuild an entire scene in any order by moving and rotating each piece to its original pose. |
 | MEM18 | Memory | Location Recall | Premium, locked | Return each landmark to its named site on a stylized terrain map. |
+| MEM19 | Memory | Memory Matrix | Premium, locked | Reconstruct the locations, shapes and textures of tiles in separate passes after a timed exposure. |
 | PAT01 | Patterns | Pattern Matrix | Free | Three fixed tiers, independently unique shape, quantity and fill matrices, per-attribute explanations and saved answers. |
 | MUL01 | Multitasking | Dual Task | Free | Concurrent spatial matching and parity, separate accuracy, misses and timing metrics, untimed practice and saved pairs. |
 
@@ -292,6 +293,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Place three, four or six landmarks on a terrain map with up to 12 named sites. The map alternates orientation across rounds. A river, bridges, trails and land forms provide stable spatial cues. [Generator](../lib/games/memory/location_recall_rules.dart) · [Map artwork](../lib/games/memory/location_recall_map.dart)
 - Score v1 awards the rounded percentage of exact sites. Occupied sites cannot accept a second landmark. Undo and v18 preserve the precise placement sequence. [Rules tests](../test/location_recall_rules_test.dart) · [Transfer test](../test/location_recall_storage_test.dart)
 - Chrome verified 19/20, exact recovery and undo, and Vietnamese practice. Android verified the release lock. [Study map](audit-evidence/preview-location-recall-study-en.png) · [Recovered pin](audit-evidence/preview-location-recall-recovered-en.png)
+
+## MEM19 Memory Matrix
+
+- Study three, five or seven tiles in a 3×3, 4×4 or 5×5 matrix. After concealment, mark the occupied squares, add shapes and add textures. Tiers increase the attribute palette and reduce exposure. [Rules and timing](../lib/games/memory/memory_matrix_rules.dart) · [Original glyphs](../lib/games/memory/memory_matrix_grid.dart)
+- Score v1 requires matching the location, shape and texture. The review separately reports matched locations. Active layers and decisions survive v18 transfer. [Scoring and generation](../test/memory_matrix_rules_test.dart) · [Transfer test](../test/memory_matrix_storage_test.dart)
+- Chrome verified 24/25 tiles, exact recovery and Vietnamese practice. Android verified the release lock. [Recovered texture layer](audit-evidence/preview-memory-matrix-recovered-en.png) · [Vietnamese review](audit-evidence/preview-memory-matrix-practice-vi-dark.png)
 
 ## MUL01 Dual Task
 
