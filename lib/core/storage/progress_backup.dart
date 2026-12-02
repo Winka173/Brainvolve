@@ -113,6 +113,8 @@ import '../../games/attention/ignore_noise_rules.dart';
 import '../../games/attention/ignore_noise_session.dart';
 import '../../games/attention/selective_attention_rules.dart';
 import '../../games/attention/selective_attention_session.dart';
+import '../../games/attention/signal_watch_rules.dart';
+import '../../games/attention/signal_watch_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -227,6 +229,7 @@ final class ProgressBackup {
     Iterable<TargetCountingSession>? targetCountingSessions,
     Iterable<IgnoreNoiseSession>? ignoreNoiseSessions,
     Iterable<SelectiveAttentionSession>? selectiveAttentionSessions,
+    Iterable<SignalWatchSession>? signalWatchSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -296,6 +299,7 @@ final class ProgressBackup {
          targetCountingSessions,
          ignoreNoiseSessions,
          selectiveAttentionSessions,
+         signalWatchSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -362,6 +366,7 @@ final class ProgressBackup {
              targetCountingSessions != null ||
              ignoreNoiseSessions != null ||
              selectiveAttentionSessions != null ||
+             signalWatchSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -432,7 +437,8 @@ final class ProgressBackup {
     Iterable<FocusShiftSession>? focusShiftSessions,
     Iterable<TargetCountingSession>? targetCountingSessions,
     Iterable<IgnoreNoiseSession>? ignoreNoiseSessions,
-    Iterable<SelectiveAttentionSession>? selectiveAttentionSessions, {
+    Iterable<SelectiveAttentionSession>? selectiveAttentionSessions,
+    Iterable<SignalWatchSession>? signalWatchSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -532,6 +538,9 @@ final class ProgressBackup {
        selectiveAttentionSessions = selectiveAttentionSessions == null
            ? null
            : List.unmodifiable(selectiveAttentionSessions),
+       signalWatchSessions = signalWatchSessions == null
+           ? null
+           : List.unmodifiable(signalWatchSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -760,6 +769,7 @@ final class ProgressBackup {
     TargetCountingDeck.gameId,
     IgnoreNoiseDeck.gameId,
     SelectiveAttentionDeck.gameId,
+    SignalWatchDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -840,6 +850,7 @@ final class ProgressBackup {
   final List<TargetCountingSession>? targetCountingSessions;
   final List<IgnoreNoiseSession>? ignoreNoiseSessions;
   final List<SelectiveAttentionSession>? selectiveAttentionSessions;
+  final List<SignalWatchSession>? signalWatchSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -930,6 +941,7 @@ final class ProgressBackup {
     TargetCountingDeck.gameId: ?targetCountingSessions,
     IgnoreNoiseDeck.gameId: ?ignoreNoiseSessions,
     SelectiveAttentionDeck.gameId: ?selectiveAttentionSessions,
+    SignalWatchDeck.gameId: ?signalWatchSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1195,6 +1207,7 @@ final class ProgressBackup {
     final targetCountingSessions = <TargetCountingSession>[];
     final ignoreNoiseSessions = <IgnoreNoiseSession>[];
     final selectiveAttentionSessions = <SelectiveAttentionSession>[];
+    final signalWatchSessions = <SignalWatchSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -1486,6 +1499,10 @@ final class ProgressBackup {
         selectiveAttentionSessions.add(SelectiveAttentionSession.decode(value));
         continue;
       }
+      if (value['game'] == SignalWatchDeck.gameId) {
+        signalWatchSessions.add(SignalWatchSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -1637,6 +1654,7 @@ final class ProgressBackup {
       games.contains(SelectiveAttentionDeck.gameId)
           ? selectiveAttentionSessions
           : null,
+      games.contains(SignalWatchDeck.gameId) ? signalWatchSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

@@ -294,6 +294,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.targetCounting ||
       GameDefinition.ignoreNoise ||
       GameDefinition.selectiveAttention ||
+      GameDefinition.signalWatch ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

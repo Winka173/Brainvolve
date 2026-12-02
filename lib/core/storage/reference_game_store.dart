@@ -2725,6 +2725,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _selectiveAttentionSessions.discard(db, session));
 
   @override
+  Future<SignalWatchSession?> activeSignalWatch() async =>
+      _signalWatchSessions.active(await _connect());
+
+  @override
+  Future<SignalWatchSession?> latestSignalWatch() async =>
+      _signalWatchSessions.latest(await _connect());
+
+  @override
+  Future<SignalWatchSession> startSignalWatch({
+    required int seed,
+    required SignalWatchTier tier,
+    required SignalWatchMode mode,
+  }) => _transaction(
+    (db) => _signalWatchSessions.begin(
+      db,
+      (id) => SignalWatchSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        mode: mode,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<SignalWatchSession> saveSignalWatch(
+    SignalWatchSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _signalWatchSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<SignalWatchSession> saveSignalWatchTime(
+    SignalWatchSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _signalWatchSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardSignalWatch(SignalWatchSession session) =>
+      _transaction((db) => _signalWatchSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

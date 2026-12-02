@@ -115,6 +115,8 @@ import '../../games/attention/ignore_noise_rules.dart';
 import '../../games/attention/ignore_noise_session.dart';
 import '../../games/attention/selective_attention_rules.dart';
 import '../../games/attention/selective_attention_session.dart';
+import '../../games/attention/signal_watch_rules.dart';
+import '../../games/attention/signal_watch_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -378,6 +380,7 @@ final class MemorySqlStore
       targetCountingSessions: await _targetCountingSessions.export(db),
       ignoreNoiseSessions: await _ignoreNoiseSessions.export(db),
       selectiveAttentionSessions: await _selectiveAttentionSessions.export(db),
+      signalWatchSessions: await _signalWatchSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -626,6 +629,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<SelectiveAttentionSession>,
     );
+    final signalWatch = await _signalWatchSessions.restore(
+      db,
+      backup.signalWatchSessions,
+      mode,
+      _shouldAdvanceOrdered<SignalWatchSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -868,6 +877,7 @@ final class MemorySqlStore
       targetCounting,
       ignoreNoise,
       selectiveAttention,
+      signalWatch,
       dual,
       assessment,
     ];

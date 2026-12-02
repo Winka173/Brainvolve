@@ -2922,5 +2922,105 @@
         "type": "int"
       }
     }
-  }
+  },
+  "signalWatchTitle": "Signal Watch",
+  "signalWatchPlay": "Play Signal Watch",
+  "signalWatchIntro": "Watch the stream for the triangle with exactly two dots. Mark that signal once when it appears.",
+  "signalWatchResult": "Signal Watch results",
+  "signalWatchScope": "{blocks} streams · {length} cues per stream",
+  "@signalWatchScope": {
+    "placeholders": {
+      "blocks": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "signalWatchPace": "Stream pace",
+  "signalWatchStepped": "One cue at a time",
+  "signalWatchTimed": "Continuous stream",
+  "signalWatchBlock": "Stream {index} of {total}",
+  "@signalWatchBlock": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "signalWatchTarget": "Watch for · {mark}",
+  "@signalWatchTarget": {
+    "placeholders": {
+      "mark": {
+        "type": "String"
+      }
+    }
+  },
+  "signalWatchCue": "Now showing · {mark}",
+  "@signalWatchCue": {
+    "placeholders": {
+      "mark": {
+        "type": "String"
+      }
+    }
+  },
+  "signalWatchTimedHelp": "Cues change automatically. Select Mark signal before a target disappears.",
+  "signalWatchStepHelp": "Advance each cue when ready. Mark the target before advancing past it.",
+  "signalWatchStart": "Start stream",
+  "signalWatchMark": "Mark signal",
+  "signalWatchMarked": "Marked",
+  "signalWatchNextCue": "Next cue",
+  "signalWatchNextBlock": "Next stream",
+  "signalWatchPosition": "Cue {index} of {total}",
+  "@signalWatchPosition": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "signalWatchSummary": "Detected · {detections}. Missed · {misses}. False alarms · {falseAlarms}.",
+  "@signalWatchSummary": {
+    "placeholders": {
+      "detections": {
+        "type": "int"
+      },
+      "misses": {
+        "type": "int"
+      },
+      "falseAlarms": {
+        "type": "int"
+      }
+    }
+  },
+  "signalWatchReviewCue": "Cue {index} · {mark} · {outcome}",
+  "@signalWatchReviewCue": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "mark": {
+        "type": "String"
+      },
+      "outcome": {
+        "type": "String"
+      }
+    }
+  },
+  "signalWatchDetected": "Detected",
+  "signalWatchMissed": "Missed",
+  "signalWatchFalseAlarm": "False alarm",
+  "signalWatchDouble": "Triangle with two dots",
+  "signalWatchSingle": "Triangle with one dot",
+  "signalWatchDots": "Two dots without a frame",
+  "signalWatchWave": "Wave",
+  "signalWatchRing": "Ring with a dot",
+  "signalWatchBar": "Outlined bar"
 }

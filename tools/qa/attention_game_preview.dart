@@ -5,6 +5,7 @@ import 'package:cognivia/games/attention/focus_shift_screen.dart';
 import 'package:cognivia/games/attention/target_counting_screen.dart';
 import 'package:cognivia/games/attention/ignore_noise_screen.dart';
 import 'package:cognivia/games/attention/selective_attention_screen.dart';
+import 'package:cognivia/games/attention/signal_watch_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -21,6 +22,7 @@ void main() => runPremiumGamePreview(
     'ATT08' => TargetCountingScreen(initialSeed: 61, store: store),
     'ATT09' => IgnoreNoiseScreen(initialSeed: 61, store: store),
     'ATT10' => SelectiveAttentionScreen(initialSeed: 61, store: store),
+    'ATT11' => SignalWatchScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(
       game,
       'game',

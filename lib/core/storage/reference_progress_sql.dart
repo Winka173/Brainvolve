@@ -476,6 +476,12 @@ final _selectiveAttentionSessions = _ReferenceSessions(
   const SelectiveAttentionConflict(),
 );
 
+final _signalWatchSessions = _ReferenceSessions(
+  SignalWatchDeck.gameId,
+  SignalWatchSession.decode,
+  const SignalWatchConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
