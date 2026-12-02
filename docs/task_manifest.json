@@ -244,7 +244,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All ten references recover saved games. Archives through v17 carry measured time. SQLite schema v14 tracks completed-row changes. Chrome exported 10001 tied scores in two numbered CSV and JSON parts offline, while the single raw progress archive still reported its limit. Multi-file restorable progress, device interruptions and production-wide storage remain open.",
+      "evidence": "All ten references recover saved games. Archives through v17 carry measured time. SQLite v14 tracks history revisions. Chrome exported 10001 tied scores offline in numbered parts. A compiled Windows writer was terminated after 500 uncommitted replacement inserts, and reopening preserved the original backup before a successful 750-row retry. The single raw archive limit, physical mobile interruptions and production-wide storage remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {

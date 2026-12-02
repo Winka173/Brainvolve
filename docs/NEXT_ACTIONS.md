@@ -23,6 +23,8 @@ The native v17 archive, both actual history files and recovered Android Insights
 flutter analyze --no-pub lib test tools
 python tools/asset_pipeline/validate_assets.py
 flutter test --no-pub --coverage --reporter expanded
+dart build cli -t tools/qa/interrupted_progress_restore.dart -o build/interrupted-restore
+& build/interrupted-restore/bundle/bin/interrupted_progress_restore.exe
 dart run tools/validation/replay_memory_grid.dart 1 starter
 dart run tools/validation/replay_logic_grid.dart 23 advanced
 dart run tools/validation/replay_color_conflict.dart 81 starter

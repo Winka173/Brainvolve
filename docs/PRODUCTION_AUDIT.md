@@ -95,6 +95,8 @@ P0 blocks release. P1 denotes a critical quality gap. P2 denotes a significant i
 
 The archive-limit test built 10,000 completions from actual Memory Grid and Pattern Matrix decisions with tied timestamps and mixed measured and unknown time. Native SQLite restored the checksummed file and merged it a second time without inserting or updating any row. History and both serialized formats held 10,000 unique sessions. The day summary counted 5,050 measured records with 5,150,000 ms. The next completed game still saved and replayed at 500/500. At 10,001 records, the single-file progress backup still reports its limit. Numbered score-history files now cover that case under AUD-044. Physical storage interruption and multipart restoration of raw progress remain open. [Reproduction](../test/progress_backup_test.dart) · [History finding](#aud-044)
 
+A compiled Windows Dart probe used the production SQLite storage path and a disposable database. It terminated the writer after 500 inserts in a replacement transaction while a 26,112-byte rollback journal existed. A fresh connection reopened the original portable archive byte for byte, the 500/500 result, the exact unfinished answer and Vietnamese setting. Retrying the same input committed all 750 imported completions. Physical mobile interruption and multi-file raw restore remain open. [Native interruption probe](../tools/qa/interrupted_progress_restore.dart)
+
 <a id="aud-005"></a>
 
 ### AUD-005 · P0 · Purchase and entitlement capability is absent
