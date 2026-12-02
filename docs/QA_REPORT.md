@@ -12,6 +12,7 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Live Chrome | All ten references independently solved in the release builds, with narrow dark Vietnamese cases and restart evidence |
 | Live Microsoft Edge | Edge 158.0.4370.45 passed desktop Memory Grid, restart, stale-tab protection, real file backup, replace cancellation and narrow Vietnamese practice |
 | Android API 35 emulator | All ten references independently solved and reopened after force-stop, with offline play and native file picker evidence |
+| Android artifact identity | The local QA APK verified with a debug certificate and `-qa` version suffix. An isolated 38.9 MB Android bundle passed JDK signature verification over 84 payload entries using a disposable certificate |
 | Android scoped backup | Version 4 real export and merge reopened 14 checksummed snapshots with completed sessions across ten games |
 | Mind Garden backup | Chrome moved three placed items and undo to a fresh profile. Android DocumentsUI included a placed item in a real v5 export and reopened it |
 | Progression backup | Chrome restored an actual offline v6 export into a fresh profile. Android exported five Journey records and three daily activities, then merged the file without duplicate writes |

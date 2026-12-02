@@ -489,3 +489,12 @@ Daily Training now allocates three seeded self-paced Starter sessions from the n
 - **Expected** A player can explicitly reset local gameplay, daily plans, XP and the garden, and can cancel before deletion. The operation is atomic and the app states which data is affected.
 - **Actual** The app supported per-session discard and scoped restore. It had no end-to-end reset for the local progress domains.
 - **Remediation and retest** Add **Reset local progress** with an explicit destructive confirmation and default keyboard focus on Cancel. Reset the five progress tables in one transaction. Chrome canceled with a real 500/500 result present, then confirmed in its disposable profile and reopened empty history, Journey, Daily Training and garden. The user's chosen dark preference stayed active and a saved v6 file restored the result. Unit tests verify stale-session rejection, repeated reset and rollback when the last deletion fails. [Storage contract](STORAGE_AND_MIGRATIONS.md) · [Rendered confirmation](audit-evidence/web-local-reset-confirmation-en.png)
+
+<a id="aud-035"></a>
+### AUD-035 · P0 · Android bundle builds implicitly used the QA application identity and key
+
+- **Evidence and reproduction** Before the signing split, inspect `android/app/build.gradle.kts` and invoke `flutter build appbundle --release`. The only configured application ID is `com.example.cognivia`, and the release build type uses the debug signing config.
+- **Affected files** [Android Gradle configuration](../android/app/build.gradle.kts), [generated artifact and key ignores](../android/.gitignore), [signing and verification instructions](ANDROID_SIGNING.md).
+- **Expected** Store bundles require an approved application identity and signing inputs, and QA APKs can remain installable for local tests with a recognizable version suffix.
+- **Actual** The default release path carried the local QA identity and debug signer regardless of distribution intent.
+- **Remediation and retest** Make distribution mode explicit for bundles. Reject missing identity or signing inputs and an Android debug certificate. Verify an isolated, locally signed bundle using a test identity and JDK signature checks over all 84 payload entries. Android tooling confirmed the local APK package and `-qa` suffix. Owner-approved store identity, signing, billing and store evidence remain open under AUD-006. [Signing contract and exact inputs](ANDROID_SIGNING.md)

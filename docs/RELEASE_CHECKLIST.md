@@ -10,7 +10,7 @@
 | P0 procedure and scoring | Independent generator and score validation for the implemented games | Prove correctness and solvability for every required game and tier. Review human difficulty and outcome quality. [Registry](GAME_REGISTRY.md) |
 | P0 offline and durable data | Ten scoped game checkpoint formats, restorable Garden, Daily Training and Journey data, and confirmed local reset. Chrome relaunched with its origin down. Android performed system-picker backup. | Verify all release modes, other production domains, corruption handling, device storage pressure and the full platform matrix. [Storage](STORAGE_AND_MIGRATIONS.md) |
 | P0 native subscriptions | Google Play Billing connectivity in an isolated Android probe. StoreKit capabilities reviewed. | Configure production identifiers, priced products, offers, verifier and signed sandbox builds. Exercise pending, success, reconciliation, restore, refund, grace and expiry. [Subscription policy](SUBSCRIPTION_POLICY.md) |
-| P0 signed distribution | Local Android release-mode APK, Chrome release bundle and Windows executable | Obtain owner-approved signing, appropriate host and Xcode, tested installer, supported minimum versions, privacy and legal materials, accessibility and store evidence. [Audit findings](PRODUCTION_AUDIT.md#aud-006) |
+| P0 signed distribution | QA Android APK and isolated signed-bundle probe, Chrome release bundle and Windows executable | Obtain owner-approved signing, appropriate host and Xcode, tested installer, supported minimum versions, privacy and legal materials, accessibility and store evidence. [Android signing](ANDROID_SIGNING.md) · [Audit findings](PRODUCTION_AUDIT.md#aud-006) |
 
 ## Platform evidence
 

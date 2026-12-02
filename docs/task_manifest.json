@@ -202,7 +202,8 @@
     "dailyTraining": "chrome_cold_offline_and_android_force_stop_exact_checkpoint_resume_500_score_replace_skip_and_recovered_summary",
     "progressionBackup": "chrome_offline_file_restored_to_fresh_profile_and_android_documentsui_v6_merge",
     "edgeReleaseSmoke": "158.0.4370.45_play_restart_stale_tab_backup_and_narrow_vietnamese",
-    "localProgressReset": "chrome_cancel_confirm_reload_all_scopes_preference_and_backup_preserved_plus_sql_rollback"
+    "localProgressReset": "chrome_cancel_confirm_reload_all_scopes_preference_and_backup_preserved_plus_sql_rollback",
+    "androidSigning": "qa_apk_metadata_and_signature_verified_store_bundle_84_entries_signed_with_disposable_probe_certificate"
   },
   "findings": [
     {
@@ -476,12 +477,20 @@
       "verification": "reproduced_and_retested",
       "evidence": "Chrome canceled with a real 500/500 preserved, then reset and reopened empty progress domains. Preferences and a usable v6 file persisted. SQL tests verified rollback and stale checkpoint rejection.",
       "report": "PRODUCTION_AUDIT.md#aud-034"
+    },
+    {
+      "id": "AUD-035",
+      "priority": "P0",
+      "status": "resolved",
+      "verification": "reproduced_and_retested",
+      "evidence": "QA-mode bundles, missing production application ID and a debug certificate were rejected. The isolated app bundle verified with a disposable certificate. Production credentials remain open under AUD-006.",
+      "report": "PRODUCTION_AUDIT.md#aud-035"
     }
   ],
   "nextTask": {
-    "id": "AUD-006",
-    "title": "Gate Android store signing and verify the bundle path",
-    "details": "Separate local QA APK identity from approved store bundles and test missing input rejection and a locally signed test bundle. Production signing and store review remain owner-controlled.",
+    "id": "AUD-007",
+    "title": "Complete the primary navigation shell and reference accessibility coverage",
+    "details": "Use existing destinations for Home, Train, Games, Insights and Journey, preserving direct free play. Reproduce keyboard, large text and narrow Vietnamese navigation before reference acceptance.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

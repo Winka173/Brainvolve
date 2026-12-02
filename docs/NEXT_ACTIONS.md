@@ -9,7 +9,7 @@ Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Gri
 ## Advance the shared framework and reference acceptance
 
 1. Run `flutter pub get --offline`, `flutter gen-l10n`, and `flutter test --no-pub --coverage --reporter expanded` at the workspace root. Use ordinary `flutter pub get` if the pub cache is empty. The verified versions are Flutter 3.44.9 and Dart 3.12.2. Keep the Windows release build and the Flutter native test run sequential because both use the SQLite native asset staging directory.
-2. Verify the Android store signing build path and fail closed on missing identity or signing inputs. Continue local progress, accessibility and reference gates while awaiting physical devices and official store configuration. Trends, active training time and broader modes remain open.
+2. Continue the §04 navigation and reference gates. Provide verifiable Home, Train, Games, Insights and Journey navigation using the existing routes. Preserve keyboard access, 200% text and Vietnamese. Trends, active training time and broader modes remain open.
 3. Review the playable games against the §23 reference acceptance gates before expanding beyond the ten reference titles. [Reference review matrix](REFERENCE_ACCEPTANCE.md)
 
 ## Reproduce verified checks
@@ -81,5 +81,5 @@ Chromium smoke needs Chrome and Python Playwright 1.64.0. Art regeneration needs
 
 - Catalog and modes are incomplete. Ten playable games leave 145 required mechanics and 15 more free games.
 - Ten games passed backup and recovery. Migration to schema v9, scoped backup v4–v6, confirmed user reset and Chrome cold-offline relaunch passed. Broader browsers and physical devices remain open.
-- Subscription products, sandbox accounts, owner-approved identifiers, production signing, trademark/legal materials, and store submissions remain external release steps. The project uses the Flutter template's local debug signing path for Android QA.
+- Subscription products, sandbox accounts, owner-approved identifiers, production signing, trademark/legal materials, and store submissions remain external release steps. The Android store bundle path passed with a disposable certificate. Local QA APKs use the debug certificate and a `-qa` version. [Signing instructions](ANDROID_SIGNING.md)
 - Physical device audio, screen readers, input timing, frame profiles, native-speaker review, end-to-end progression and garden verification, and the production coverage matrix are pending.
