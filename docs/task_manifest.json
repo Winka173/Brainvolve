@@ -412,7 +412,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 298,
+    "automatedTestsPassed": 302,
     "latestVerificationDate": "2026-12-02",
     "generatedBoardsChecked": 15225,
     "generatedDecksChecked": 81000,
@@ -452,7 +452,8 @@
       "MEM09": {"hit": 113, "found": 114},
       "MEM10": {"hit": 96, "found": 96},
       "MEM11": {"hit": 47, "found": 47},
-      "MEM12": {"hit": 21, "found": 22}
+      "MEM12": {"hit": 21, "found": 22},
+      "MEM13": {"hit": 78, "found": 78}
     },
     "sharedCueRecallLineCoverage": {"hit": 54, "found": 55},
     "pureDomainCoverage": {
@@ -627,7 +628,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "298 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Nine premium games passed debug runtime and mobile release lock checks. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "302 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Ten premium games passed debug runtime and mobile release lock checks. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
