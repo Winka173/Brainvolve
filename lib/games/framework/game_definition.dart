@@ -21,6 +21,7 @@ import '../memory/memory_grid_rules.dart';
 import '../memory/memory_session_store.dart';
 import '../memory/sequence_recall_rules.dart';
 import '../memory/sound_memory_rules.dart';
+import '../memory/story_recall_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -399,6 +400,16 @@ enum GameDefinition {
     generatorVersion: SymbolRecallDeck.generatorVersion,
     scoreVersion: SymbolRecallRun.scoreVersion,
     cues: {GameCue.shape, GameCue.glyph},
+    dailyTraining: false,
+  ),
+  storyRecall(
+    StoryRecallDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.memory,
+    secondary: {SkillAxis.language, SkillAxis.attention},
+    generatorVersion: StoryRecallDeck.generatorVersion,
+    scoreVersion: StoryRecallRun.scoreVersion,
+    cues: {GameCue.word},
     dailyTraining: false,
   );
 

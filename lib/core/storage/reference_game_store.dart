@@ -1028,6 +1028,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _faceNames.discard(db, session));
 
   @override
+  Future<StoryRecallSession?> activeStoryRecall() async =>
+      _storyRecalls.active(await _connect());
+
+  @override
+  Future<StoryRecallSession?> latestStoryRecall() async =>
+      _storyRecalls.latest(await _connect());
+
+  @override
+  Future<StoryRecallSession> startStoryRecall({
+    required int seed,
+    required StoryRecallTier tier,
+    required WordLanguage language,
+  }) => _transaction(
+    (db) => _storyRecalls.begin(
+      db,
+      (id) => StoryRecallSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        language: language,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<StoryRecallSession> saveStoryRecall(
+    StoryRecallSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _storyRecalls.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<StoryRecallSession> saveStoryRecallTime(
+    StoryRecallSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _storyRecalls.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardStoryRecall(StoryRecallSession session) =>
+      _transaction((db) => _storyRecalls.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 
