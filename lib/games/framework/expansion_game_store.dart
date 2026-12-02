@@ -1,0 +1,6 @@
+import '../logic/number_sequence_session.dart';
+import '../memory/card_match_session.dart';
+import '../memory/sequence_recall_session.dart';
+
+abstract interface class ExpansionGameStore
+    implements SequenceSessionStore, CardMatchStore, NumberSequenceStore {}

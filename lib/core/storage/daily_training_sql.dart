@@ -240,7 +240,9 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
         timed: false,
         measureActiveTime: true,
       )).id,
-      GameDefinition.sequence || GameDefinition.cardMatch => throw StateError(
+      GameDefinition.sequence ||
+      GameDefinition.cardMatch ||
+      GameDefinition.numberSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),
       GameDefinition.reaction => throw StateError(

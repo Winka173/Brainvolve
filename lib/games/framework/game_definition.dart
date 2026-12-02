@@ -1,6 +1,7 @@
 import '../attention/color_conflict_rules.dart';
 import '../language/word_builder_rules.dart';
 import '../logic/logic_grid_rules.dart';
+import '../logic/number_sequence_rules.dart';
 import '../math/quick_addition_rules.dart';
 import '../memory/card_match_rules.dart';
 import '../memory/memory_grid_rules.dart';
@@ -73,6 +74,16 @@ enum GameDefinition {
     generatorVersion: LogicPuzzle.generatorVersion,
     scoreVersion: LogicPuzzle.scoreVersion,
     cues: {GameCue.word, GameCue.position},
+  ),
+  numberSequence(
+    NumberSequenceDeck.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.logic,
+    secondary: {SkillAxis.math, SkillAxis.patterns},
+    generatorVersion: NumberSequenceDeck.generatorVersion,
+    scoreVersion: NumberSequenceRun.scoreVersion,
+    cues: {GameCue.number, GameCue.word},
+    dailyTraining: false,
   ),
   color(
     ColorConflictDeck.gameId,

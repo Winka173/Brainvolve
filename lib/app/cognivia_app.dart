@@ -27,6 +27,7 @@ import '../features/training/daily_training_screen.dart';
 import '../games/attention/color_conflict_rules.dart';
 import '../games/attention/color_conflict_screen.dart';
 import '../games/attention/color_conflict_session.dart';
+import '../games/framework/expansion_game_store.dart';
 import '../games/framework/game_definition.dart';
 import '../games/language/word_builder_rules.dart';
 import '../games/language/word_builder_screen.dart';
@@ -34,17 +35,17 @@ import '../games/language/word_builder_session.dart';
 import '../games/logic/logic_grid_rules.dart';
 import '../games/logic/logic_grid_screen.dart';
 import '../games/logic/logic_session.dart';
+import '../games/logic/number_sequence_rules.dart';
+import '../games/logic/number_sequence_screen.dart';
 import '../games/math/quick_addition_rules.dart';
 import '../games/math/quick_addition_screen.dart';
 import '../games/math/quick_addition_session.dart';
 import '../games/memory/card_match_rules.dart';
 import '../games/memory/card_match_screen.dart';
-import '../games/memory/card_match_session.dart';
 import '../games/memory/memory_grid_screen.dart';
 import '../games/memory/memory_session_store.dart';
 import '../games/memory/sequence_recall_rules.dart';
 import '../games/memory/sequence_recall_screen.dart';
-import '../games/memory/sequence_recall_session.dart';
 import '../games/multitasking/dual_task_rules.dart';
 import '../games/multitasking/dual_task_screen.dart';
 import '../games/multitasking/dual_task_session.dart';
@@ -77,8 +78,7 @@ class CogniviaApp extends StatefulWidget {
     required this.wordStore,
     required this.waterStore,
     required this.patternStore,
-    required this.sequenceStore,
-    required this.cardMatchStore,
+    required this.expansionStore,
     required this.dualStore,
     required this.settingsStore,
     required this.historyStore,
@@ -99,8 +99,7 @@ class CogniviaApp extends StatefulWidget {
   final WordSessionStore wordStore;
   final WaterSessionStore waterStore;
   final PatternSessionStore patternStore;
-  final SequenceSessionStore sequenceStore;
-  final CardMatchStore cardMatchStore;
+  final ExpansionGameStore expansionStore;
   final DualSessionStore dualStore;
   final AppSettingsStore settingsStore;
   final GameHistoryStore historyStore;
@@ -354,11 +353,15 @@ class _CogniviaAppState extends State<CogniviaApp> {
     ),
     GameDefinition.sequence => SequenceRecallScreen(
       initialSeed: _seed(SequenceDeck.maxSeed),
-      store: widget.sequenceStore,
+      store: widget.expansionStore,
     ),
     GameDefinition.cardMatch => CardMatchScreen(
       initialSeed: _seed(CardMatchDeck.maxSeed),
-      store: widget.cardMatchStore,
+      store: widget.expansionStore,
+    ),
+    GameDefinition.numberSequence => NumberSequenceScreen(
+      initialSeed: _seed(NumberSequenceDeck.maxSeed),
+      store: widget.expansionStore,
     ),
     GameDefinition.dual => DualTaskScreen(
       initialSeed: _seed(DualRun.maxSeed),

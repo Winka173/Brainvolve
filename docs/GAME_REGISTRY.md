@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. Twelve free games now play end to end. These include all ten reference games, Sequence Recall and Card Match. Zero games have passed the production acceptance gates. The production directive specifies the remaining 143 mechanics. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. Thirteen free games now play end to end. These include the ten references, Sequence Recall, Card Match and Number Sequence. Zero games have passed the production acceptance gates. The production directive specifies the remaining 142 mechanics. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -8,6 +8,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MEM02 | Memory | Sequence Recall | Free | Unscored practice, three tiers with manual or automatic cues, ordered digit entry, durable partial answers and portable results. |
 | MEM03 | Memory | Card Match | Free | Reveal two cards per turn, find matching pairs on three board sizes, and recover visible cards, matches and scored results. |
 | LOG01 | Logic | Logic Grid | Free | Guided unscored practice and self-paced Free Play with three tiers, generated clues, saved assignments and grades, and manual backup support. |
+| LOG02 | Logic | Number Sequence | Free | Infer the next term in six declared rule families, inspect a worked explanation, and resume graded and ungraded rounds. |
 | ATT02 | Attention | Color Conflict | Free | Separate two-example tutorial, timed and self-paced Free Play, three difficulty tiers, optional shape cues, saved responses and results. |
 | MAT01 | Math | Quick Addition | Free | One unscored example, three self-paced tiers, numeric entry, saved responses, skip counts and results. |
 | SPA01 | Spatial | Mental Rotation | Free | One unscored example, three self-paced tiers, exact scoring, saved results and feedback respecting reduced motion. |
@@ -50,6 +51,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Reproduce with `dart run tools/validation/replay_logic_grid.dart 23 advanced`. Chrome and the Android emulator scored 100/100 by solving the displayed clues and using the actual controls. Chrome also rendered a narrow dark Vietnamese board. [Chrome board](audit-evidence/web-logic-grid-en.png) · [Android solved board](audit-evidence/android-logic-grid-solved.png) · [Vietnamese board](audit-evidence/web-logic-grid-vi-dark.png)
 - Guided practice introduces one direct house clue and one direct pet clue, then asks the player to solve the remaining puzzle. Incorrect choices explain the conflict without adding scored attempts. [Chrome practice](audit-evidence/web-logic-grid-practice-first-en.png) · [Solved practice](audit-evidence/web-logic-grid-practice-solved-en.png)
 - Chrome page reload and Android force-stop recovered the exact pair of saved assignments and reopened the 100/100 result after a subsequent restart. Full insights, audio and haptics, and physical-device accessibility and playtesting remain open for production acceptance. [Recovery and backup](STORAGE_AND_MIGRATIONS.md)
+
+## LOG02 Number Sequence
+
+- Infer the next number from shown terms and a named rule family. The six families cover a constant step, constant ratio, alternating steps, a step that increases by a constant, multiplication plus addition, and interleaved arithmetic sequences. Starter, Standard and Advanced present 6, 8 and 10 puzzles. The fixed unscored example introduces constant difference. [Rules](../lib/games/logic/number_sequence_rules.dart) · [Vietnamese example](audit-evidence/web-number-sequence-practice-vi-dark.png)
+- The independent oracle reconstructed every answer and matched the feedback equation across 3,000 seeded decks. Each puzzle has four distinct options with one answer under the declared rule. Score v1 rounds correct answers divided by presented puzzles to 0–100. Each grade includes the expected term and the arithmetic used to derive it. [Oracle](../test/number_sequence_rules_test.dart) · [Full Advanced result](audit-evidence/web-number-sequence-result-en.png)
+- Chrome solved nine out of ten Advanced puzzles from rendering, intentionally missed one and verified 90/100. It recovered the same graded round offline, transferred the result through a real v18 file, and played the localized example in a narrow dark window. The Android API 35 emulator solved six Starter rounds at 100/100 and recovered the exact grade and score after force-stop. Physical accessibility, calibrated tiers and broader modes remain open. [Checkpoint tests](../test/number_sequence_storage_test.dart) · [Runtime harness](../tools/qa/number_sequence_smoke.py) · [Web explanation](audit-evidence/web-number-sequence-recovered-review-en.png) · [Android result](audit-evidence/android-number-sequence-result.png)
 
 ## ATT02 Color Conflict
 

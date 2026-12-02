@@ -7,7 +7,7 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
                        '${ColorConflictDeck.gameId}', '${RotationPuzzle.gameId}',
                        '${ReactionPlan.gameId}', '${WordBoard.gameId}',
                        '${WaterPuzzle.gameId}', '${PatternPuzzle.gameId}', '${DualRun.gameId}',
-                       '${SequenceDeck.gameId}', '${CardMatchDeck.gameId}')
+                       '${SequenceDeck.gameId}', '${CardMatchDeck.gameId}', '${NumberSequenceDeck.gameId}')
       AND json_type(snapshot, '\$.activeMs') = 'integer'
       AND json_extract(snapshot, '\$.activeMs') BETWEEN 0 AND ${ActiveTrainingClock.maxMilliseconds}
     THEN json_extract(snapshot, '\$.activeMs') END
@@ -247,6 +247,10 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
         timed: false,
       ),
       GameDefinition.dual => _dualResult(_dualSessions._decodeRow(row)),
+      GameDefinition.numberSequence => (
+        score: _numberSequences._decodeRow(row).replay().points,
+        timed: false,
+      ),
       GameDefinition.cardMatch => (
         score: _cardMatches._decodeRow(row).replay().points,
         timed: false,

@@ -10,11 +10,66 @@ mixin _ReferenceGameStore
         WordSessionStore,
         WaterSessionStore,
         PatternSessionStore,
-        SequenceSessionStore,
-        CardMatchStore,
+        ExpansionGameStore,
         DualSessionStore {
   Future<_SessionDatabase> _connect();
   Future<T> _transaction<T>(Future<T> Function(_SessionDatabase) action);
+
+  @override
+  Future<NumberSequenceSession?> activeNumberSequence() async =>
+      _numberSequences.active(await _connect());
+
+  @override
+  Future<NumberSequenceSession?> latestNumberSequence() async =>
+      _numberSequences.latest(await _connect());
+
+  @override
+  Future<NumberSequenceSession> startNumberSequence({
+    required int seed,
+    required NumberSequenceTier tier,
+  }) => _transaction(
+    (db) => _numberSequences.begin(
+      db,
+      (id) => NumberSequenceSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<NumberSequenceSession> saveNumberSequence(
+    NumberSequenceSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _numberSequences.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<NumberSequenceSession> saveNumberSequenceTime(
+    NumberSequenceSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _numberSequences.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardNumberSequence(NumberSequenceSession session) =>
+      _transaction((db) => _numberSequences.discard(db, session));
 
   @override
   Future<CardMatchSession?> activeCardMatch() async =>

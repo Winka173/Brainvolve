@@ -296,6 +296,12 @@ final _waterSessions = _ReferenceSessions(
   const WaterSessionConflict(),
 );
 
+final _numberSequences = _ReferenceSessions(
+  NumberSequenceDeck.gameId,
+  NumberSequenceSession.decode,
+  const NumberSequenceConflict(),
+);
+
 final _cardMatches = _ReferenceSessions(
   CardMatchDeck.gameId,
   CardMatchSession.decode,

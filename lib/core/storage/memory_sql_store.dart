@@ -7,11 +7,14 @@ import '../../games/attention/color_conflict_rules.dart';
 import '../../games/attention/color_conflict_session.dart';
 import '../../games/framework/active_training_clock.dart';
 import '../../games/framework/game_definition.dart';
+import '../../games/framework/expansion_game_store.dart';
 import '../../games/framework/reference_session.dart';
 import '../../games/language/word_builder_rules.dart';
 import '../../games/language/word_builder_session.dart';
 import '../../games/logic/logic_grid_rules.dart';
 import '../../games/logic/logic_session.dart';
+import '../../games/logic/number_sequence_rules.dart';
+import '../../games/logic/number_sequence_session.dart';
 import '../../games/math/quick_addition_rules.dart';
 import '../../games/math/quick_addition_session.dart';
 import '../../games/memory/card_match_rules.dart';
@@ -218,6 +221,7 @@ final class MemorySqlStore
       dualSessions: await _dualSessions.export(db),
       sequenceSessions: await _sequenceSessions.export(db),
       cardMatchSessions: await _cardMatches.export(db),
+      numberSequenceSessions: await _numberSequences.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -286,6 +290,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<WaterSession>,
     );
+    final numberSequence = await _numberSequences.restore(
+      db,
+      backup.numberSequenceSessions,
+      mode,
+      _shouldAdvanceOrdered<NumberSequenceSession>,
+    );
     final cards = await _cardMatches.restore(
       db,
       backup.cardMatchSessions,
@@ -337,6 +347,7 @@ final class MemorySqlStore
       pattern,
       sequence,
       cards,
+      numberSequence,
       dual,
       assessment,
     ];

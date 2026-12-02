@@ -11,6 +11,8 @@ import '../../games/language/word_builder_rules.dart';
 import '../../games/language/word_builder_session.dart';
 import '../../games/logic/logic_grid_rules.dart';
 import '../../games/logic/logic_session.dart';
+import '../../games/logic/number_sequence_rules.dart';
+import '../../games/logic/number_sequence_session.dart';
 import '../../games/math/quick_addition_rules.dart';
 import '../../games/math/quick_addition_session.dart';
 import '../../games/memory/card_match_rules.dart';
@@ -68,6 +70,7 @@ final class ProgressBackup {
     Iterable<DualSession>? dualSessions,
     Iterable<SequenceSession>? sequenceSessions,
     Iterable<CardMatchSession>? cardMatchSessions,
+    Iterable<NumberSequenceSession>? numberSequenceSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -84,6 +87,7 @@ final class ProgressBackup {
          dualSessions,
          sequenceSessions,
          cardMatchSessions,
+         numberSequenceSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -97,6 +101,7 @@ final class ProgressBackup {
              dualSessions != null ||
              sequenceSessions != null ||
              cardMatchSessions != null ||
+             numberSequenceSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -114,7 +119,8 @@ final class ProgressBackup {
     Iterable<PatternSession>? patternSessions,
     Iterable<DualSession>? dualSessions,
     Iterable<SequenceSession>? sequenceSessions,
-    Iterable<CardMatchSession>? cardMatchSessions, {
+    Iterable<CardMatchSession>? cardMatchSessions,
+    Iterable<NumberSequenceSession>? numberSequenceSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -124,6 +130,9 @@ final class ProgressBackup {
            ? null
            : List.unmodifiable(additionAssessments),
        _scoped = scoped,
+       numberSequenceSessions = numberSequenceSessions == null
+           ? null
+           : List.unmodifiable(numberSequenceSessions),
        cardMatchSessions = cardMatchSessions == null
            ? null
            : List.unmodifiable(cardMatchSessions),
@@ -227,10 +236,14 @@ final class ProgressBackup {
   static const maxBytes = 4 * 1024 * 1024;
   static const maxSessions = 10000;
   static const fileName = 'cognivia-progress.json';
-  static const supportedGames = {
-    MemorySession.gameId,
+  static const _expansionGames = {
     SequenceDeck.gameId,
     CardMatchDeck.gameId,
+    NumberSequenceDeck.gameId,
+  };
+  static const supportedGames = {
+    MemorySession.gameId,
+    ..._expansionGames,
     LogicPuzzle.gameId,
     ColorConflictDeck.gameId,
     AdditionDeck.gameId,
@@ -254,6 +267,7 @@ final class ProgressBackup {
   final List<DualSession>? dualSessions;
   final List<SequenceSession>? sequenceSessions;
   final List<CardMatchSession>? cardMatchSessions;
+  final List<NumberSequenceSession>? numberSequenceSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -291,9 +305,10 @@ final class ProgressBackup {
     DualRun.gameId: ?dualSessions,
     SequenceDeck.gameId: ?sequenceSessions,
     CardMatchDeck.gameId: ?cardMatchSessions,
+    NumberSequenceDeck.gameId: ?numberSequenceSessions,
   };
 
-  int get version => sequenceSessions != null || cardMatchSessions != null
+  int get version => _referenceGames.keys.any(_expansionGames.contains)
       ? expandedCatalogVersion
       : _hasDualTime
       ? dualTimeVersion
@@ -470,9 +485,7 @@ final class ProgressBackup {
         throw const FormatException('Invalid backup game scope.');
       }
       games = listed.cast<String>().toSet();
-      final expanded =
-          games.contains(SequenceDeck.gameId) ||
-          games.contains(CardMatchDeck.gameId);
+      final expanded = games.any(_expansionGames.contains);
       if (expanded != (version >= expandedCatalogVersion)) {
         throw const FormatException('Unexpected expansion game scope.');
       }
@@ -505,6 +518,7 @@ final class ProgressBackup {
     final dual = <DualSession>[];
     final sequences = <SequenceSession>[];
     final cards = <CardMatchSession>[];
+    final numbers = <NumberSequenceSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -582,6 +596,10 @@ final class ProgressBackup {
       }
       if (value['game'] == CardMatchDeck.gameId) {
         cards.add(CardMatchSession.decode(value));
+        continue;
+      }
+      if (value['game'] == NumberSequenceDeck.gameId) {
+        numbers.add(NumberSequenceSession.decode(value));
         continue;
       }
       final row = _record(value, {
@@ -676,6 +694,7 @@ final class ProgressBackup {
       games.contains(DualRun.gameId) ? dual : null,
       games.contains(SequenceDeck.gameId) ? sequences : null,
       games.contains(CardMatchDeck.gameId) ? cards : null,
+      games.contains(NumberSequenceDeck.gameId) ? numbers : null,
       scoped: scoped,
       garden: garden,
       progression: progression,
