@@ -18,6 +18,7 @@ final class AppSettings {
     this.appearance = AppAppearance.system,
     this.reduceMotion = false,
     this.soundEffects = false,
+    this.highContrast = false,
     this.textSize = AppTextSize.system,
   });
 
@@ -25,6 +26,7 @@ final class AppSettings {
   final AppAppearance appearance;
   final bool reduceMotion;
   final bool soundEffects;
+  final bool highContrast;
   final AppTextSize textSize;
 
   AppSettings apply(SettingsChange change) => AppSettings(
@@ -32,6 +34,7 @@ final class AppSettings {
     appearance: change.appearance ?? appearance,
     reduceMotion: change.reduceMotion ?? reduceMotion,
     soundEffects: change.soundEffects ?? soundEffects,
+    highContrast: change.highContrast ?? highContrast,
     textSize: change.textSize ?? textSize,
   );
 }
@@ -42,6 +45,7 @@ final class SettingsChange {
     this.appearance,
     this.reduceMotion,
     this.soundEffects,
+    this.highContrast,
     this.textSize,
   });
 
@@ -49,6 +53,7 @@ final class SettingsChange {
   final AppAppearance? appearance;
   final bool? reduceMotion;
   final bool? soundEffects;
+  final bool? highContrast;
   final AppTextSize? textSize;
 }
 

@@ -116,6 +116,7 @@ void main() {
           setup: (legacy) {
             legacy.execute('DROP TABLE training_rewards');
             legacy.execute('DROP TABLE daily_training');
+            legacy.execute('ALTER TABLE app_settings DROP COLUMN high_contrast');
             legacy.execute('PRAGMA user_version = 7');
           },
         ),

@@ -43,9 +43,13 @@ def chrome(build, evidence):
                     option = choice(label)
                     click(page, option)
                     expect(option).to_be_checked()
+                contrast = page.get_by_role("switch", name=re.compile(r"^Độ tương phản cao"))
+                click(page, contrast)
+                expect(contrast).to_be_checked()
                 motion = page.get_by_role("switch", name=re.compile(r"^Giảm chuyển động"))
                 click(page, motion)
                 expect(motion).to_be_checked()
+                expect(contrast).to_be_checked()
                 expect(motion).to_be_enabled()
                 capture(page, motion, "web-settings-configured-vi-dark", evidence)
 
@@ -56,9 +60,13 @@ def chrome(build, evidence):
                     expect(choice(label)).to_be_checked()
                 expect(motion).to_be_checked()
                 capture(page, motion, "web-settings-recovery-vi-dark", evidence)
+                expect(contrast).to_be_checked()
+                contrast.scroll_into_view_if_needed()
+                page.mouse.move(0, 0)
+                capture(page, contrast, "web-settings-contrast-vi-dark", evidence)
                 press(page, "Sao lưu tiến độ")
                 assert not external and not errors, (external, errors)
-                print("Chrome: restored Vietnamese, dark theme, large text and reduced motion after reload on an English light device.")
+                print("Chrome: restored Vietnamese, dark theme, large text, high contrast and reduced motion after reload on an English light device.")
         finally:
             server.shutdown()
 
@@ -97,6 +105,10 @@ def android(serial, evidence):
     click(find("Tiếng Việt"))
     click(find("Tối"))
     click(find("Lớn", scroll=True))
+    contrast_label = "Độ tương phản cao"
+    contrast = find(contrast_label, prefix=True, scroll=True)
+    if contrast.get("checked") != "true":
+        click(contrast)
     motion = find("Giảm chuyển động", prefix=True, scroll=True)
     if motion.get("checked") != "true":
         click(motion)
@@ -106,6 +118,9 @@ def android(serial, evidence):
     for label in ("Tiếng Việt", "Tối", "Lớn"):
         control = find(label, scroll=True)
         assert control.get("selected") == "true" or control.get("checked") == "true", (label, control.attrib)
+    assert find(contrast_label, prefix=True, scroll=True).get("checked") == "true"
+    (evidence / "android-settings-contrast-vi-dark.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    click(find(contrast_label, prefix=True))
     assert find("Giảm chuyển động", prefix=True, scroll=True).get("checked") == "true"
     (evidence / "android-settings-recovery-vi-dark.png").write_bytes(adb("exec-out", "screencap", "-p"))
     click(find("Giảm chuyển động", prefix=True))
@@ -116,7 +131,7 @@ def android(serial, evidence):
     click(find("Theo thiết bị"))
     start()
     find("Settings")
-    print("Android emulator: restored all four settings after force-stop and returned the QA profile to device defaults.")
+    print("Android emulator: restored all five settings after force-stop and returned the QA profile to device defaults.")
 
 
 def main():

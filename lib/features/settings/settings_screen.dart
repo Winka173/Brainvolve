@@ -82,6 +82,23 @@ class SettingsScreen extends StatelessWidget {
                     Card(
                       margin: const EdgeInsets.only(bottom: 10),
                       child: SwitchListTile(
+                        title: Text(copy.settingsContrast),
+                        subtitle: Text(copy.settingsContrastHelp),
+                        value:
+                            values.highContrast ||
+                            MediaQuery.highContrastOf(context),
+                        onChanged:
+                            controller.busy ||
+                                MediaQuery.highContrastOf(context)
+                            ? null
+                            : (value) => controller.change(
+                                SettingsChange(highContrast: value),
+                              ),
+                      ),
+                    ),
+                    Card(
+                      margin: const EdgeInsets.only(bottom: 10),
+                      child: SwitchListTile(
                         title: Text(copy.settingsMotion),
                         subtitle: Text(copy.settingsMotionHelp),
                         value: values.reduceMotion,

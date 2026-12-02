@@ -134,7 +134,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 143,
+    "automatedTestsPassed": 145,
     "latestVerificationDate": "2026-12-02",
     "generatedBoardsChecked": 15000,
     "generatedDecksChecked": 6000,
@@ -204,7 +204,8 @@
     "edgeReleaseSmoke": "158.0.4370.45_play_restart_stale_tab_backup_and_narrow_vietnamese",
     "localProgressReset": "chrome_cancel_confirm_reload_all_scopes_preference_and_backup_preserved_plus_sql_rollback",
     "androidSigning": "qa_apk_metadata_and_signature_verified_store_bundle_84_entries_signed_with_disposable_probe_certificate",
-    "primaryNavigation": "five_chrome_and_android_accessible_destinations_keyboard_train_actual_play_insights_journey_and_200_percent_vietnamese"
+    "primaryNavigation": "five_chrome_and_android_accessible_destinations_keyboard_train_actual_play_insights_journey_and_200_percent_vietnamese",
+    "highContrast": "chrome_and_android_persisted_schema_v10_preference_and_system_widget_theme_plus_light_dark_contrast_pairs"
   },
   "findings": [
     {
@@ -494,12 +495,36 @@
       "verification": "reproduced_and_retested",
       "evidence": "Chrome entered Train with a keyboard, then reached a real session from Games and its saved score and XP in Insights and Journey. Android exposed five tab names and the widget test passed Vietnamese at 200%.",
       "report": "PRODUCTION_AUDIT.md#aud-036"
+    },
+    {
+      "id": "AUD-037",
+      "priority": "P1",
+      "status": "open",
+      "verification": "verified_in_reference_slice",
+      "evidence": "Ten large game screens retain separate storage recovery, setup, pause and result state orchestration.",
+      "report": "PRODUCTION_AUDIT.md#aud-037"
+    },
+    {
+      "id": "AUD-038",
+      "priority": "P1",
+      "status": "resolved",
+      "verification": "reproduced_and_retested",
+      "evidence": "A high-contrast palette was selected from persisted settings on Chrome and Android, and from the system flag in a widget test. Tested pairs met each threshold.",
+      "report": "PRODUCTION_AUDIT.md#aud-038"
+    },
+    {
+      "id": "AUD-039",
+      "priority": "P3",
+      "status": "resolved",
+      "verification": "reproduced_and_retested",
+      "evidence": "The bilingual sound toggle now describes game outcome feedback. The revised Vietnamese text was inspected in Chrome.",
+      "report": "PRODUCTION_AUDIT.md#aud-039"
     }
   ],
   "nextTask": {
-    "id": "AUD-007",
-    "title": "Implement persisted high contrast and verify theme contrast pairs",
-    "details": "Apply a high-contrast palette to the shared themes, honor system high contrast and verify accessible foreground and surface combinations on rendered screens.",
+    "id": "AUD-037",
+    "title": "Share saved-game recovery state across the reference screens",
+    "details": "Extract one common retry and conflict contract. Preserve score clocks, focus, failure recovery and saved-input behavior through real regression runs.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

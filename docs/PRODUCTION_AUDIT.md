@@ -26,6 +26,23 @@ P0 blocks release. P1 denotes a critical quality gap. P2 denotes a significant i
 
 ## Prioritized findings
 
+### Current coverage against the production directive
+
+| Area | Verified on the implemented reference build | Open production evidence |
+| --- | --- | --- |
+| Architecture and maintainability, §07–08 | Pure Dart rules, typed catalog and store contracts, reusable history, sound and navigation components | Shared lifecycle remains fragmented across ten screens. [AUD-037](#aud-037) |
+| Playable count, uniqueness and depth, §09–10 | Ten actual free mechanics, independently exercised from rendered controls. The mechanics include recall, deduction, interference, arithmetic, rotation, reaction, word construction, sorting, inference and concurrent decisions | 145 mechanics, 15 additional free entries, most modes, human replay and depth review, and the ten-reference acceptance gate. [Reference acceptance](REFERENCE_ACCEPTANCE.md) |
+| Procedural correctness and solvability, §11 | Versioned rules and seed replay, independent brute-force or constructive checks for the implemented types, and rendered puzzles solved from visible information | Full catalog, documented curated fallbacks, batch tooling and generation timing budgets. [Game registry](GAME_REGISTRY.md) |
+| Adaptation and scoring, §12–13 | Opt-in Memory Grid tier suggestion based on comparable results, all-game score replay, original scales in history, and grouped personal bests | Adaptive engine across families, assessment, per-round export, duration and trend windows. [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md) · [History export](HISTORY_EXPORT.md) |
+| UI, interaction, consistency and animation, §05–06 and §15 | EN/VI primary navigation, narrow and desktop renders, actual keyboard and touch input, nonessential reduced-motion hooks, staged tutorials, and timed cue state tests | Comparative playtesting, approved visual baselines, consistent interaction motion tokens and measured hardware input-to-display latency. [Accessibility matrix](ACCESSIBILITY_MATRIX.md) · [QA report](QA_REPORT.md) |
+| Art licensing and audio, §16–17 | Provenance for bundled Roboto, SQLite runtime, original procedural visuals and three WAV files. Chrome decoded all game outcome samples. Android AudioService observed native sound output | Complete art and audio inventory, native listening and latency, dynamic garden ambience, category palettes, music, audio routes and haptics. [Asset manifest](../assets/manifest.json) · [Audio guide](AUDIO_GUIDE.md) |
+| Garden and progression, §14 | Four editable decor types with validated reachability, undo, durable local rewards, capped XP, local three-activity Daily Training, and transfer | Full mastery, flexible goals, campaigns, more biomes and items, zoom and focused visual/physical review. [Garden](GARDEN_ECONOMY.md) · [Daily Training](DAILY_TRAINING.md) · [Journey](PROGRESSION.md) |
+| Offline and integrity, §18 | Cold offline Chrome play and scoring, native restart, schema migration, transactional reset, scoped v1–v6 imports, low-quota rollback, stale-write rejection and free export | Long storage-pressure and interruption matrix, iOS and broader Web runtime evidence, opt-in diagnostic export and remaining domain coverage. [Storage](STORAGE_AND_MIGRATIONS.md) |
+| Subscription, §19 | Isolated Android billing connectivity and signed development bundle feasibility | Live prices, verified entitlement lifecycle, non-debug store configuration, sandbox purchase/restore on both mobile platforms and commercial release approval. [Subscription policy](SUBSCRIPTION_POLICY.md) |
+| Localization and accessibility, §20 | Typed EN/VI, separate language content, 200% text on exercised routes, accessible controls and shape/text channels | Native language review, pseudo-localization, physical screen reader and keyboard/switch traversal, and sensory alternatives per game. [Accessibility matrix](ACCESSIBILITY_MATRIX.md) |
+| Performance, platform and automated quality, §21–22 | Release-mode Chrome, Edge, Android emulator and Win32 window evidence, local Chrome pack size and timing, independent oracles, UI and persistence tests | Physical frame and memory, battery and thermal data, desktop file-picker runtime, CI, reviewed goldens and iOS build and runtime. [QA report](QA_REPORT.md) |
+| Release and production artifacts, §23–25 | Prioritized findings, actual screen captures, manual QA commands, game registry, source provenance and machine-readable evidence | Production acceptance, device and owner review, external credentials, legal/store materials, and full release artifacts. [Release checklist](RELEASE_CHECKLIST.md) |
+
 <a id="aud-001"></a>
 
 ### AUD-001 · P0 · No runnable application or source provenance
@@ -507,3 +524,30 @@ Daily Training now allocates three seeded self-paced Starter sessions from the n
 - **Expected** Home, Train, Games, Insights and Journey are reachable from a consistent primary navigation surface. Deep play and modal actions retain their normal Back behavior, and all five destinations expose localized semantics.
 - **Actual** Each implemented surface had a working direct route. No common navigation remained available between primary destinations.
 - **Remediation and retest** Add the five local destinations to a shared tab shell and keep the existing home routes. Chrome entered Train with the keyboard, completed a game from Games, then read its actual score in Insights and XP in Journey. The widget regression verifies Vietnamese and 200% text at 320 px, including system Back to Home. The Android release exposes all five tab names through the native accessibility tree. [Browser harness](../tools/qa/primary_navigation_smoke.py) · [Rendered Insights](audit-evidence/web-primary-navigation-insights-en.png) · [Rendered Vietnamese training](audit-evidence/web-primary-navigation-train-vi-dark.png)
+
+<a id="aud-037"></a>
+### AUD-037 · P1 · The lifecycle contract still depends on per-game screen state machines
+
+- **Evidence and reproduction** At `f4596d8`, inspect the ten reference screens for `_load` or equivalent, pause/resume, save status, discard and result transitions. The ten screen sources span 596–820 lines each. In at least Color Conflict, Quick Addition, Mental Rotation, Reaction Tap, Word Builder and Water Sort, the screen embeds its own retry handling, storage status and preparation state alongside presentation.
+- **Affected files** [Game screens](../lib/games/), [typed framework](../lib/games/framework/game_definition.dart), [storage adapters](../lib/core/storage/reference_game_store.dart), [app route factory](../lib/app/cognivia_app.dart).
+- **Expected** Shared lifecycle contracts cover setup, tutorial, pause/resume, scoring, persistence, error recovery and result reporting while keeping mechanics and timing explicit.
+- **Actual** The catalog, rules, storage compare-and-write and history have shared boundaries. Screen-level orchestration remains independent and has already required repeated per-game fixes and recovery work.
+- **Remediation** Migrate verified screens incrementally to typed lifecycle components for common states, capture stale writes and interruptions in contract tests, and preserve mechanic-specific timing and visual feedback. [Framework and mode matrix](GAME_FRAMEWORK.md)
+
+<a id="aud-038"></a>
+### AUD-038 · P1 · Shared UI ignored high contrast preferences
+
+- **Evidence and reproduction** On `f4596d8`, open **Settings** and inspect visual accessibility choices. Toggle the device contrast preference on a supported platform. The settings schema and `MaterialApp` expose only the regular light and dark themes.
+- **Affected files** [Theme](../lib/core/design/cognivia_theme.dart), [app theme selection](../lib/app/cognivia_app.dart), [settings control](../lib/features/settings/settings_screen.dart), [stored preferences](../lib/core/storage/app_settings.dart), [contrast tests](../test/high_contrast_theme_test.dart).
+- **Expected** Players can choose a stronger palette, and a supported device high-contrast request also applies. Text and meaningful UI outlines meet the audited contrast targets in both brightness modes.
+- **Actual** Reduced motion and text scaling were configurable. Contrast depended on the regular theme and the app did not respond to the platform high-contrast flag.
+- **Remediation and retest** Add persisted opt-in with schema v10 and use Flutter's system high-contrast theme hook. Test six text pairs at 7:1 and the outline pair at 3:1 in each brightness mode. The widget test verifies the system flag selects the matching palette. Chrome reload and the Android API 35 emulator force-stop recovered the selected preference alongside Vietnamese, dark appearance and large text. This verifies the tested shared palette roles. Individual game artwork and physical assistive technology need separate review. [Flutter system setting handling](https://api.flutter.dev/flutter/widgets/MediaQueryData/highContrast.html) · [W3C text contrast](https://www.w3.org/WAI/WCAG21/Techniques/general/G17) · [W3C non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+
+<a id="aud-039"></a>
+### AUD-039 · P3 · Sound settings copy still described Memory Grid only
+
+- **Evidence and reproduction** Open **Settings** in English or Vietnamese after `2b81e36`. The sound help mentions Memory Grid only, while the audio harness observes playback in all ten references. The Vietnamese help also uses a different translated title from the game library.
+- **Affected files** [English strings](../lib/l10n/app_en.arb), [Vietnamese strings](../lib/l10n/app_vi.arb), [sound verification](../tools/qa/feedback_audio_smoke.py).
+- **Expected** Both languages clearly describe the feedback sound toggle for the games it affects.
+- **Actual** The copy still describes the first single-game audio increment.
+- **Remediation and retest** Update both catalogs to describe short sounds for game feedback and results. Open the localized Settings route and verify the new visible text. [Rendered Vietnamese settings](audit-evidence/web-settings-contrast-vi-dark.png)

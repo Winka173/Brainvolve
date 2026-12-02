@@ -76,7 +76,10 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     tester.platformDispatcher.accessibilityFeaturesTestValue =
-        const FakeAccessibilityFeatures(disableAnimations: true);
+        const FakeAccessibilityFeatures(
+          disableAnimations: true,
+          highContrast: true,
+        );
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await store.updateSettings(
@@ -91,6 +94,16 @@ void main() {
     ).textScaler.scale(20);
     expect(MediaQuery.textScalerOf(context).scale(20), deviceTextSize);
     expect(MediaQuery.disableAnimationsOf(context), isTrue);
+    expect(MediaQuery.highContrastOf(context), isTrue);
+    final theme = Theme.of(context);
+    final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+    expect(theme.colorScheme, app.highContrastTheme!.colorScheme);
+    await tester.scrollUntilVisible(find.text('High contrast'), 140);
+    final contrast = tester.widget<SwitchListTile>(
+      find.widgetWithText(SwitchListTile, 'High contrast'),
+    );
+    expect(contrast.value, isTrue);
+    expect(contrast.onChanged, isNull);
     await tester.scrollUntilVisible(find.text('Reduce motion'), 150);
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);

@@ -833,7 +833,7 @@
     }
   },
   "feedbackSound": "Game sounds",
-  "feedbackSoundHelp": "Play short Memory Grid feedback sounds.",
+  "feedbackSoundHelp": "Play short sounds for answers and results.",
   "feedbackSoundPreview": "Preview sound",
   "feedbackSoundUnavailable": "Sound could not play on this device.",
   "historyTitle": "Session history",
@@ -1054,5 +1054,7 @@
   "backupResetFailed": "Local progress could not be reset. Try again.",
   "navHome": "Home",
   "navTrain": "Train",
-  "navInsights": "Insights"
+  "navInsights": "Insights",
+  "settingsContrast": "High contrast",
+  "settingsContrastHelp": "Strengthen text and borders. The device’s high-contrast setting also applies."
 }

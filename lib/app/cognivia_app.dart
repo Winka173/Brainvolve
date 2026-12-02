@@ -181,8 +181,19 @@ class _CogniviaAppState extends State<CogniviaApp> {
         },
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        theme: cogniviaTheme(Brightness.light),
-        darkTheme: cogniviaTheme(Brightness.dark),
+        theme: cogniviaTheme(
+          Brightness.light,
+          highContrast: settings.highContrast,
+        ),
+        darkTheme: cogniviaTheme(
+          Brightness.dark,
+          highContrast: settings.highContrast,
+        ),
+        highContrastTheme: cogniviaTheme(Brightness.light, highContrast: true),
+        highContrastDarkTheme: cogniviaTheme(
+          Brightness.dark,
+          highContrast: true,
+        ),
         themeAnimationDuration: settings.reduceMotion
             ? Duration.zero
             : kThemeAnimationDuration,

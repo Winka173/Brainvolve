@@ -7,7 +7,7 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Verification | Result |
 | --- | --- |
 | Dart and Flutter static analysis | No issues with the checked source, tests and replay tools |
-| Flutter test suite with coverage | 143 tests passed after primary navigation |
+| Flutter test suite with coverage | 145 tests passed after high-contrast settings |
 | Independent generated-content checks | 15,000 boards, 6,000 cards and arithmetic decks, 3,000 Reaction Tap plans, 3,000 overlapping Dual Task schedules and 6,000 bilingual Word Builder racks |
 | Live Chrome | All ten references independently solved in the release builds, with narrow dark Vietnamese cases and restart evidence |
 | Live Microsoft Edge | Edge 158.0.4370.45 passed desktop Memory Grid, restart, stale-tab protection, real file backup, replace cancellation and narrow Vietnamese practice |
@@ -20,7 +20,7 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Primary navigation | Chrome used keyboard access to Train and played from Games. Insights showed the exact 500/500 and Journey showed 10 XP. Android exposed all five named tabs. The 320 px Vietnamese widget test used 200% text |
 | Chrome cold offline | Reopened a new tab after the HTTP origin stopped, restored Memory Grid and committed another round to SQLite |
 | Memory Grid recommendation | Chrome solved 15 starter boards across three sessions, reloaded, opted in and opened a five-mark self-paced Standard board |
-| Settings restart | Chrome and Android restored Vietnamese, dark theme, larger text and reduced motion |
+| Settings restart | Chrome and Android restored Vietnamese, dark theme, larger text, high contrast and reduced motion |
 | Mind Garden | Chrome earned flower inventory from a real completed session and recovered three placed items and undo. Android recovered a fern and its pending undo after force-stop |
 | Journey | Chrome earned 10 XP from a real scored completion and verified it after reload. Android showed XP backfilled after a schema v7 upgrade |
 | Daily Training | Chrome cold-reopened a stopped origin's cached build, resumed the same board, finished at 500/500 and reopened the final summary offline. Android resumed the same second board after force-stop and finished 500/500 |
@@ -33,7 +33,7 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Windows | The current Daily Training release built and created a 1264 × 681 native Cognivia window. Native picker interaction remains pending |
 | iOS | Runner exists. Build and physical validation are pending |
 
-The browser harnesses used local release artifacts and input events. The Web package with primary navigation occupied 36,674,575 bytes across 39 cached files. Android produced a 41.0 MB arm64 and x64 release APK using local QA signing. Physical p95 frames, peak memory, battery, installed size, and cold start remain release gates. [Handoff commands](NEXT_ACTIONS.md) · [Captured screens](audit-evidence/)
+The browser harnesses used local release artifacts and input events. The Web package with high contrast occupied 36,676,647 bytes across 39 cached files. Android produced a 41.0 MB arm64 and x64 release APK using local QA signing. Physical p95 frames, peak memory, battery, installed size, and cold start remain release gates. [Handoff commands](NEXT_ACTIONS.md) · [Captured screens](audit-evidence/)
 
 The 140-test LCOV report executed 917 of 942 lines across the ten game-rules files. Each reference exceeded the specification’s 85% pure-domain planning threshold, with individual coverage ranging from 92.3% to 100%. Release acceptance also requires the manual, platform, accessibility and production gates. [Per-game measured counts](task_manifest.json) · [Reference acceptance](REFERENCE_ACCEPTANCE.md)
 

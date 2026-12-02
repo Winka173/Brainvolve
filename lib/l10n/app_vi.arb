@@ -369,7 +369,7 @@
   "memoryDifficultyDown": "Các lượt tự điều chỉnh gần đây khá khó. Hãy thử mức {tier} để luyện thêm.",
   "memoryApplyDifficulty": "Dùng mức này cho lượt tự điều chỉnh",
   "feedbackSound": "Âm thanh trò chơi",
-  "feedbackSoundHelp": "Phát âm phản hồi ngắn trong Lưới trí nhớ.",
+  "feedbackSoundHelp": "Phát âm ngắn khi có phản hồi hoặc kết quả chơi.",
   "feedbackSoundPreview": "Nghe thử",
   "feedbackSoundUnavailable": "Thiết bị này không phát được âm thanh.",
   "historyTitle": "Lịch sử chơi",
@@ -476,5 +476,7 @@
   "backupResetFailed": "Không thể đặt lại tiến trình trên máy. Hãy thử lại.",
   "navHome": "Trang chủ",
   "navTrain": "Luyện tập",
-  "navInsights": "Thống kê"
+  "navInsights": "Thống kê",
+  "settingsContrast": "Độ tương phản cao",
+  "settingsContrastHelp": "Làm rõ chữ và đường viền. Ứng dụng cũng áp dụng tùy chọn tương phản cao của thiết bị."
 }

@@ -33,6 +33,7 @@ void main() {
         store.updateSettings(
           const SettingsChange(textSize: AppTextSize.large, reduceMotion: true),
         ),
+        store.updateSettings(const SettingsChange(highContrast: true)),
       ]);
       await store.restoreProgress(
         ProgressBackup(const []),
@@ -45,6 +46,7 @@ void main() {
       expect(values.language, AppLanguage.vietnamese);
       expect(values.textSize, AppTextSize.large);
       expect(values.reduceMotion, isTrue);
+      expect(values.highContrast, isTrue);
     },
   );
 
@@ -109,6 +111,7 @@ void main() {
         file,
         setup: (legacy) {
           legacy.execute('ALTER TABLE app_settings DROP COLUMN sound_effects');
+          legacy.execute('ALTER TABLE app_settings DROP COLUMN high_contrast');
           legacy.execute('DROP INDEX reference_history_by_time');
           legacy.execute('DROP TABLE garden_state');
           legacy.execute('DROP TABLE training_rewards');
