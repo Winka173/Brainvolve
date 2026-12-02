@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. Twenty free games now play end to end, including ten references and ten expansion games. Zero games have passed the production acceptance gates. The production directive specifies the remaining 135 games. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. Twenty-one free games now play end to end, including ten references and eleven expansion games. Zero games have passed the production acceptance gates. The production directive specifies the remaining 134 games. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -20,6 +20,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | SPA01 | Spatial | Mental Rotation | Free | One unscored example, three self-paced tiers, exact scoring, saved results and feedback respecting reduced motion. |
 | SPA02 | Spatial | Cube Counting | Free | Count supported cubes in rotatable isometric structures, inspect individual layers and review the exact total. |
 | SPD01 | Speed | Reaction Tap | Free | Untimed practice, scored timing tiers, keyboard/touch cues, and recovery of outcomes and measured times. |
+| SPD02 | Speed | Quick Match | Free | Find the equivalent pair in any order, with separately recorded accuracy and median response time. |
 | LAN01 | Language | Word Builder | Free | English and Vietnamese tile construction, unscored tutorial, three scored tiers and saved words and results. |
 | PRB02 | Problem solving | Water Sort | Free | Shape-coded tubes, reversible legal pours, a fixed practice board, three tiers and saved board and undo history. |
 | PAT01 | Patterns | Pattern Matrix | Free | Three fixed tiers, independently unique shape, quantity and fill matrices, per-attribute explanations and saved answers. |
@@ -136,6 +137,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Starter, Standard and Advanced use 8, 10 and 12 trials. The version 1 seeded plan varies waits within 1.3–3.1, 1.1–3.7 and 0.8–4.1 seconds. Response budgets are 2.2, 1.6 and 1.2 seconds. A deadline tie is a miss. Backgrounding aborts the current measurement without consuming a round. A retry uses a different wait. [Rules](../lib/games/speed/reaction_tap_rules.dart) · [Timing tests](../test/reaction_tap_rules_test.dart)
 - Score v1 gives `round(100 × on-time responses / trial count)`. The result reports the median of valid measured responses separately. Generator replay is available through `dart run tools/validation/replay_reaction_tap.dart 25 starter`. Chrome and Android completed eight live responses at 100/100. The automated response times represent the harness and cannot establish device timing fairness or any personal norm. [Chrome result](audit-evidence/web-reaction-tap-result-en.png) · [Android cue](audit-evidence/android-reaction-tap-go.png)
 - Localized text and a shape identify the signal without relying on hue. Reload and force-stop tests reopened the committed result and unchanged median. The interrupted trial was presented with a fresh wait. Device rotation, physical assistive technology, audio cues and hardware timing still need verification. [Recovery evidence](PRODUCTION_AUDIT.md#aud-018)
+
+## SPD02 Quick Match
+
+- Find the pair containing both sample symbols in any order. Every wrong pair shares exactly one sample symbol. Starter, Standard and Advanced offer four, five and six pairs per round for eight, twelve and sixteen rounds. A fixed unscored example illustrates the reversed valid pair. [Rules](../lib/games/speed/quick_match_rules.dart) · [Vietnamese example](audit-evidence/web-quick-match-practice-vi-dark.png)
+- Score v1 rounds the percentage of exact matches. For each uninterrupted round, a monotonic clock measures the time from the first rendered frame to the choice. The median uses correct responses only. Paused or reopened cues still score for accuracy and stay outside timing. The measured sample count is displayed. [Rules tests](../test/quick_match_rules_test.dart) · [Round lifecycle](../lib/games/framework/choice_training_screen.dart)
+- Chrome exercised eight real rounds, found 88/100 after one deliberate miss, and matched the displayed median of 217 ms over six samples to the exported v18 actions. An offline reload kept the original second cue and excluded its response time. Transfer restored the same score and median. Physical input-to-display latency and calibration remain open. [Score](audit-evidence/web-quick-match-result-en.png) · [Recovered pair](audit-evidence/web-quick-match-recovered-en.png) · [Runtime harness](../tools/qa/quick_match_smoke.py)
 
 ## LAN01 Word Builder
 

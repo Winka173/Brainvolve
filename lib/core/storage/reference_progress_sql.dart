@@ -296,6 +296,12 @@ final _waterSessions = _ReferenceSessions(
   const WaterSessionConflict(),
 );
 
+final _quickMatches = _ReferenceSessions(
+  QuickMatchDeck.gameId,
+  QuickMatchSession.decode,
+  const QuickMatchConflict(),
+);
+
 final _cubeCountingSessions = _ReferenceSessions(
   CubeCountingDeck.gameId,
   CubeCountingSession.decode,

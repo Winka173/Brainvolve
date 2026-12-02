@@ -37,6 +37,8 @@ class ChoiceTrainingScreen<
     required this.practice,
     required this.buildBoard,
     required this.actions,
+    this.responseAction,
+    this.showRoundProgress = true,
   });
 
   final int initialSeed;
@@ -49,6 +51,8 @@ class ChoiceTrainingScreen<
   final List<Widget> Function(BuildContext, R, ValueChanged<String>?)
   buildBoard;
   final ChoiceSessionActions<S> actions;
+  final String Function(String action, int? milliseconds)? responseAction;
+  final bool showRoundProgress;
 
   @override
   State<ChoiceTrainingScreen<R, S, C>> createState() =>
@@ -68,6 +72,8 @@ class _ChoiceTrainingScreenState<
   var _stage = _Stage.setup;
   var _tier = 0;
   bool _practice = false;
+  bool _freshCue = false;
+  Stopwatch? _latency;
   R? _run;
   S? _active;
   S? _latest;
@@ -86,6 +92,7 @@ class _ChoiceTrainingScreenState<
   void dispose() {
     _lifecycle.dispose();
     _clock.stop();
+    _latency?.stop();
     _scroll.dispose();
     super.dispose();
   }
@@ -101,6 +108,8 @@ class _ChoiceTrainingScreenState<
       _active = current;
       _latest = latest;
       _run = current?.replay();
+      _finishLatency();
+      _freshCue = false;
       _practice = false;
       _clock.restore(current?.activeMs);
       _stage = current == null ? _Stage.setup : _Stage.paused;
@@ -126,6 +135,7 @@ class _ChoiceTrainingScreenState<
       _tier = session.tierIndex;
       _clock.restore(session.activeMs);
       _stage = fresh && _foreground ? _Stage.puzzle : _Stage.paused;
+      _freshCue = _stage == _Stage.puzzle;
     });
     _top();
     _startClock();
@@ -148,7 +158,23 @@ class _ChoiceTrainingScreenState<
   void _startClock() {
     if (_foreground && _stage == _Stage.puzzle && !_run!.reviewing) {
       _clock.start();
+      if (_freshCue && widget.responseAction != null) {
+        _freshCue = false;
+        final watch = Stopwatch();
+        _latency = watch;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && _latency == watch && _foreground) watch.start();
+        });
+      }
     }
+  }
+
+  int? _finishLatency() {
+    final watch = _latency;
+    _latency = null;
+    if (watch == null || !watch.isRunning) return null;
+    watch.stop();
+    return _foreground ? watch.elapsedMilliseconds : null;
   }
 
   void _act(String action) {
@@ -165,8 +191,13 @@ class _ChoiceTrainingScreenState<
     }
     final previous = _active!;
     final elapsed = _clock.stop()!;
+    final advancing = action == ChoiceRun.advanceAction;
+    final latency = _finishLatency();
+    final recorded = advancing
+        ? action
+        : widget.responseAction?.call(action, latency) ?? action;
     _write(() async {
-      final saved = await widget.actions.save(previous, action, elapsed);
+      final saved = await widget.actions.save(previous, recorded, elapsed);
       if (!mounted) return;
       setState(() {
         _run = saved.replay();
@@ -178,7 +209,10 @@ class _ChoiceTrainingScreenState<
           _active = saved;
         }
       });
-      if (action == ChoiceRun.advanceAction) _top();
+      if (advancing) {
+        _freshCue = _stage == _Stage.puzzle && _foreground;
+        _top();
+      }
       _startClock();
       _feedback();
     });
@@ -192,6 +226,8 @@ class _ChoiceTrainingScreenState<
 
   Future<void> _pause() async {
     if (_stage != _Stage.puzzle || _run!.complete) return;
+    _finishLatency();
+    _freshCue = false;
     final time = _clock.stop();
     setState(() => _stage = _Stage.paused);
     _top();
@@ -372,7 +408,8 @@ class _ChoiceTrainingScreenState<
   List<Widget> _paused(AppLocalizations copy, bool locked) => [
     ChoiceHeading(copy.paused),
     const SizedBox(height: 8),
-    Text(copy.sequenceRound(_run!.round + 1, _run!.roundCount)),
+    if (widget.showRoundProgress)
+      Text(copy.sequenceRound(_run!.round + 1, _run!.roundCount)),
     const SizedBox(height: 16),
     FilledButton(onPressed: locked ? null : _resume, child: Text(copy.resume)),
     TextButton(
@@ -385,11 +422,12 @@ class _ChoiceTrainingScreenState<
     final run = _run!;
     final exhausted = _active?.canEdit == false;
     return [
-      Text(
-        _practice
-            ? copy.practice
-            : copy.sequenceRound(run.round + 1, run.roundCount),
-      ),
+      if (_practice || widget.showRoundProgress)
+        Text(
+          _practice
+              ? copy.practice
+              : copy.sequenceRound(run.round + 1, run.roundCount),
+        ),
       const SizedBox(height: 8),
       if (exhausted) ...[
         Text(copy.savedBoardMoveLimit),

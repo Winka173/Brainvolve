@@ -240,6 +240,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _subtractions.discard(db, session));
 
   @override
+  Future<QuickMatchSession?> activeQuickMatch() async =>
+      _quickMatches.active(await _connect());
+
+  @override
+  Future<QuickMatchSession?> latestQuickMatch() async =>
+      _quickMatches.latest(await _connect());
+
+  @override
+  Future<QuickMatchSession> startQuickMatch({
+    required int seed,
+    required QuickMatchTier tier,
+  }) => _transaction(
+    (db) => _quickMatches.begin(
+      db,
+      (id) => QuickMatchSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<QuickMatchSession> saveQuickMatch(
+    QuickMatchSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _quickMatches.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<QuickMatchSession> saveQuickMatchTime(
+    QuickMatchSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _quickMatches.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardQuickMatch(QuickMatchSession session) =>
+      _transaction((db) => _quickMatches.discard(db, session));
+
+  @override
   Future<CubeCountingSession?> activeCubeCounting() async =>
       _cubeCountingSessions.active(await _connect());
 

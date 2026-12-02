@@ -18,6 +18,7 @@ import '../patterns/pattern_matrix_rules.dart';
 import '../problem_solving/water_sort_rules.dart';
 import '../spatial/cube_counting_rules.dart';
 import '../spatial/mental_rotation_rules.dart';
+import '../speed/quick_match_rules.dart';
 import '../speed/reaction_tap_rules.dart';
 
 enum SkillAxis {
@@ -198,6 +199,16 @@ enum GameDefinition {
     scoreVersion: ReactionRun.scoreVersion,
     cues: {GameCue.word, GameCue.icon},
     untimedScored: false,
+  ),
+  quickMatch(
+    QuickMatchDeck.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.speed,
+    secondary: {SkillAxis.attention},
+    generatorVersion: QuickMatchDeck.generatorVersion,
+    scoreVersion: QuickMatchRun.scoreVersion,
+    cues: {GameCue.icon},
+    dailyTraining: false,
   ),
   words(
     WordBoard.gameId,

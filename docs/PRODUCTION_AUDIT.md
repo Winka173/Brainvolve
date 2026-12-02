@@ -5,7 +5,7 @@
 - **Release decision** No-go
 - **Audit target** `C:/Users/Winka/Projects/Brainvolve` as supplied at session start
 
-The executable catalog has **20 of 155 required games**, all free, and **0 production-accepted games**. The project still needs 135 games, including five more permanently free titles. The present no-go rests on incomplete reference acceptance and modes, verified data coverage across the production scope, production purchase and entitlement handling, and signed and physically tested distributions. [Current release gates](RELEASE_CHECKLIST.md) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Task manifest](task_manifest.json)
+The executable catalog has **21 of 155 required games**, all free, and **0 production-accepted games**. The project still needs 134 games, including four more permanently free titles. The present no-go rests on incomplete reference acceptance and modes, verified data coverage across the production scope, production purchase and entitlement handling, and signed and physically tested distributions. [Current release gates](RELEASE_CHECKLIST.md) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Task manifest](task_manifest.json)
 
 ## Scope and evidence
 
@@ -39,7 +39,7 @@ P0 blocks release. P1 denotes a critical quality gap. P2 denotes a significant i
 | Area | Verified on the implemented reference build | Open production evidence |
 | --- | --- | --- |
 | Architecture and maintainability, §07–08 | Pure Dart rules, typed catalog and expansion stores, shared write recovery, and common setup, pause, review and results for Number Sequence, Odd One Out and Focus Target | Shared orchestration across the rest of the game types and production-scale profiling. [AUD-037](#aud-037) |
-| Playable count, uniqueness and depth, §09–10 | Twenty free games exercised from rendered controls, including signed subtraction, keyed multiplication and rotated isometric counting | 135 games, including five additional free entries, most modes, human replay and depth review, and the ten-reference acceptance gate. [Reference acceptance](REFERENCE_ACCEPTANCE.md) |
+| Playable count, uniqueness and depth, §09–10 | Twenty-one free games exercised from rendered controls, including rotated isometric counting and unordered symbol matching with measured response time | 134 games, including four additional free entries, most modes, human replay and depth review, and the ten-reference acceptance gate. [Reference acceptance](REFERENCE_ACCEPTANCE.md) |
 | Procedural correctness and solvability, §11 | Versioned rules and seed replay, independent brute-force or constructive checks for the implemented types, and rendered puzzles solved from visible information | Full catalog, documented curated fallbacks, batch tooling and generation timing budgets. [Game registry](GAME_REGISTRY.md) |
 | Adaptation and scoring, §12–13 | Opt-in tier suggestions for Memory Grid and Quick Addition, a separate arithmetic assessment, all-game score replay, original scales in history, comparable personal bests and recent trends, and measured time in all ten references | Adaptive engine across the remaining families, multiskill assessment and calibration, per-round export, skill balance and advanced trends. [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md) · [Scoring](SCORING_MODEL.md) |
 | UI, interaction, consistency and animation, §05–06 and §15 | EN/VI primary navigation, skippable setup, optional arithmetic assessment and opt-in Android reminders, narrow and desktop renders, actual keyboard and touch input, reduced-motion hooks, staged tutorials, and timed cue state tests | iOS reminder validation, comparative playtesting, approved visual baselines, consistent interaction motion tokens and measured hardware input-to-display latency. [AUD-041](#aud-041) · [Accessibility matrix](ACCESSIBILITY_MATRIX.md) · [QA report](QA_REPORT.md) |
@@ -760,6 +760,15 @@ The Chrome release rendered the unavailable state from both entry points and lef
 - **Expected** Every cube can be counted from the available views. Layers remain consistent across rotation, and the unique correct answer equals the total number of cube positions.
 - **Actual and retest** Tests independently verified connectivity and exact counts across 3,000 decks. Chrome validated rotations and counted ten Advanced boards from exposed layers. One intentional miss resulted in 90/100. Offline review, v18 file transfer and narrow Vietnamese practice passed. The Android API 35 emulator independently counted all six Starter structures and recovered the first grade and 100/100 after force-stop. [Isometric board](audit-evidence/web-cube-counting-isometric-en.png) · [Last layer](audit-evidence/web-cube-counting-layer-en.png) · [Android grade](audit-evidence/android-cube-counting-recovered.png)
 - **Remaining remediation** Human spatial-difficulty calibration, real-device screen-reader checks and broader modes remain open. AUD-002 remains a P0.
+
+<a id="quick-match-verification"></a>
+## AUD-002 follow-up · SPD02 Quick Match
+
+- **Evidence and reproduction** Open **Play Quick Match** and select the pair with the same two symbols in either order. In the second round, pause and reload offline before choosing. Make one deliberate miss, complete the session and compare the displayed median with the real archive's eligible samples. [Runtime harness](../tools/qa/quick_match_smoke.py)
+- **Affected files** [Equivalence and grading](../lib/games/speed/quick_match_rules.dart), [cue and results](../lib/games/speed/quick_match_screen.dart), [checkpoint](../lib/games/speed/quick_match_session.dart) and [cue latency](../lib/games/framework/choice_training_screen.dart).
+- **Expected** Every board has one equivalent choice. Accuracy covers all graded rounds. Response-time summaries use uninterrupted correct answers only, with the number of eligible samples shown.
+- **Actual and retest** A separate set oracle checked 3,000 decks. Chrome matched the recovered board after an offline reload, recorded 88/100 after one intentional miss and reproduced the 217 ms median from six eligible v18 samples. The correct recovered cue affected accuracy while remaining outside the time distribution. Vietnamese narrow practice and fresh-profile transfer passed. [Recovered cue](audit-evidence/web-quick-match-recovered-en.png) · [Result](audit-evidence/web-quick-match-result-en.png) · [Vietnamese practice](audit-evidence/web-quick-match-practice-vi-dark.png)
+- **Remaining remediation** Collect physical latency and assistive-technology evidence and finish the broader mode matrix. AUD-002 remains a P0.
 
 <a id="windows-file-dialogs"></a>
 ## AUD-006 follow-up · Windows file dialogs

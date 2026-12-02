@@ -72,6 +72,8 @@ import '../games/spatial/cube_counting_screen.dart';
 import '../games/spatial/mental_rotation_rules.dart';
 import '../games/spatial/mental_rotation_screen.dart';
 import '../games/spatial/mental_rotation_session.dart';
+import '../games/speed/quick_match_rules.dart';
+import '../games/speed/quick_match_screen.dart';
 import '../games/speed/reaction_tap_rules.dart';
 import '../games/speed/reaction_tap_screen.dart';
 import '../games/speed/reaction_tap_session.dart';
@@ -403,6 +405,10 @@ class _CogniviaAppState extends State<CogniviaApp> {
     ),
     GameDefinition.cubeCounting => CubeCountingScreen(
       initialSeed: _seed(CubeCountingDeck.maxSeed),
+      store: widget.expansionStore,
+    ),
+    GameDefinition.quickMatch => QuickMatchScreen(
+      initialSeed: _seed(QuickMatchDeck.maxSeed),
       store: widget.expansionStore,
     ),
     GameDefinition.dual => DualTaskScreen(
