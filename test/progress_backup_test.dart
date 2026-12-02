@@ -2,10 +2,15 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:cognivia/core/storage/backup_files.dart';
+import 'package:cognivia/core/storage/game_history.dart';
 import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/core/storage/progress_backup.dart';
+import 'package:cognivia/features/insights/history_export.dart';
 import 'package:cognivia/games/memory/memory_grid_rules.dart';
 import 'package:cognivia/games/memory/memory_session_store.dart';
+import 'package:cognivia/games/patterns/pattern_matrix_rules.dart';
+import 'package:cognivia/games/patterns/pattern_matrix_session.dart';
 import 'package:crypto/crypto.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -41,6 +46,127 @@ void main() {
     await source.saveAnswer(ongoing, {0, 6});
     return source.exportProgress();
   }
+
+  test(
+    'maximum-sized mixed archive restores and exports every session once',
+    () async {
+      const limit = ProgressBackup.maxSessions;
+      const patternCount = 100;
+      const memoryCount = limit - patternCount;
+      final now = DateTime(2026, 12, 2, 10);
+      final completed = now.millisecondsSinceEpoch;
+      String id(int index) => index.toRadixString(16).padLeft(32, '0');
+
+      final memory = MemoryRun(seed: 23, tier: MemoryTier.starter);
+      final rounds = <Set<int>>[];
+      for (var index = 0; index < MemoryRun.roundCount; index++) {
+        final cells = memory.board.targets;
+        rounds.add(cells);
+        memory.submit(cells);
+      }
+      final pattern = PatternRun(seed: 15, tier: PatternTier.starter);
+      final answers = <int>[];
+      while (!pattern.complete) {
+        final answer = pattern.puzzle.answerIndex;
+        answers.add(answer);
+        pattern.submit(answer);
+      }
+      final archive = ProgressBackup(
+        List.generate(
+          memoryCount,
+          (index) => (
+            session: MemorySession(
+              id: id(index),
+              seed: 23,
+              tier: MemoryTier.starter,
+              selfPaced: true,
+              rounds: rounds,
+              activeMs: index.isEven ? 1000 : null,
+            ),
+            completedMs: completed - index % 3,
+          ),
+        ),
+        patternSessions: List.generate(
+          patternCount,
+          (index) => PatternSession(
+            id: id(memoryCount + index),
+            seed: 15,
+            tier: PatternTier.starter,
+            selections: answers,
+            completedMs: completed - index % 3,
+            activeMs: 2000,
+          ),
+        ),
+      );
+      final bytes = archive.encode();
+      expect(bytes.length, lessThan(ProgressBackup.maxBytes));
+      final restored = ProgressBackup.decode(bytes);
+      expect(
+        (await target.restoreProgress(restored, RestoreMode.merge)).added,
+        limit,
+      );
+      final repeated = await target.restoreProgress(
+        restored,
+        RestoreMode.merge,
+      );
+      expect((repeated.added, repeated.updated), (0, 0));
+
+      final history = await target.historyForExport();
+      expect(history, hasLength(limit));
+      expect(history.map((row) => row.id).toSet(), hasLength(limit));
+      expect(history.every((row) => row.score == row.maximum), isTrue);
+      expect(
+        history.where((row) => row.activeMs == null),
+        hasLength(memoryCount ~/ 2),
+      );
+      final historyExport = HistoryExport(records: history, game: null);
+      final json =
+          jsonDecode(
+                utf8.decode(historyExport.encode(LocalExportFile.historyJson)),
+              )
+              as Map<String, dynamic>;
+      expect(json['sessions'], hasLength(limit));
+      final csv = utf8.decode(historyExport.encode(LocalExportFile.historyCsv));
+      expect(const LineSplitter().convert(csv), hasLength(limit + 1));
+      final day = (await target.historyActivity(
+        HistoryWindow.week,
+        asOf: now,
+      )).first;
+      expect(
+        (day.completions, day.measuredSessions, day.activeMs),
+        (
+          limit,
+          memoryCount ~/ 2 + patternCount,
+          memoryCount * 500 + patternCount * 2000,
+        ),
+      );
+      expect(
+        () => ProgressBackup([
+          ...restored.entries,
+          restored.entries.last,
+        ], patternSessions: restored.patternSessions),
+        throwsA(isA<BackupTooLarge>()),
+      );
+      var extra = await target.start(
+        seed: 19,
+        tier: MemoryTier.starter,
+        selfPaced: true,
+      );
+      while (!extra.isComplete) {
+        extra = await target.saveAnswer(extra, extra.toRun().board.targets);
+      }
+      await expectLater(
+        target.historyForExport(),
+        throwsA(isA<HistoryExportTooLarge>()),
+      );
+      await expectLater(
+        target.exportProgress(),
+        throwsA(isA<BackupTooLarge>()),
+      );
+      expect((await target.latestResult())?.id, extra.id);
+      expect((await target.latestResult())?.toRun().score, 500);
+    },
+  );
 
   test(
     'portable backup round-trips completed results and the active board',

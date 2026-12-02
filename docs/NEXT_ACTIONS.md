@@ -10,7 +10,7 @@ Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Gri
 
 1. Run `flutter pub get --offline`, `flutter gen-l10n`, and `flutter test --no-pub --coverage --reporter expanded` at the workspace root. Use ordinary `flutter pub get` if the pub cache is empty. The verified versions are Flutter 3.44.9 and Dart 3.12.2. Keep the Windows release build and the Flutter native test run sequential because both use the SQLite native asset staging directory.
 2. All ten reference screens share checkpoint serialization and typed failure recovery. Pattern Matrix, Dual Task and Memory Grid retain the exact pending operation for retry. Shared setup, pause and result orchestration still needs work. Keep the per-game scoring clocks independent. [Lifecycle finding](PRODUCTION_AUDIT.md#aud-037)
-3. Stress-test long offline histories and backup limits for the ten reference games. Check mixed historical formats, score and active-time replay, transaction rollback, and restoration after interrupted imports. All ten reference titles now contribute measured time. Use the existing Insights, CSV, JSON and archive flows. [Lifecycle finding](PRODUCTION_AUDIT.md#aud-037) · [Insights finding](PRODUCTION_AUDIT.md#aud-028)
+3. Add bounded export for histories that exceed one file. Reproduce the existing 10,000-row and 10,001-row outcomes in `test/progress_backup_test.dart` first. Preserve the stable cursor, exact replay, local and unknown time, and transactional imports. Continue storage-pressure and interruption checks on devices. All ten reference titles contribute measured time. [Data integrity finding](PRODUCTION_AUDIT.md#aud-004) · [History format](HISTORY_EXPORT.md)
 4. Verify notification permission, delivery and cancellation on Apple hardware after compiling the runner on macOS. Android reminder evidence and the Chrome unsupported-state check are under AUD-041. Keep future assessment measures separate from ordinary play and validate comparable conditions before adding skills. [Onboarding finding](PRODUCTION_AUDIT.md#aud-041) · [Assessment scoring](SCORING_MODEL.md#arithmetic-assessment)
 5. Extend the verified Memory Grid and Quick Addition advisory policies after human calibration. Chrome verifies promotion, manual override and recovery from real Quick Addition play. [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md)
 6. Review each playable game against the §23 reference acceptance gates before expanding beyond the ten reference titles. Advanced trends and broader modes remain open. [Reference review matrix](REFERENCE_ACCEPTANCE.md)
@@ -81,6 +81,8 @@ python tools/qa/web_smoke.py --browser msedge
 python -m playwright install firefox
 python tools/qa/web_smoke.py --browser firefox
 python tools/qa/web_offline_smoke.py
+python tools/qa/web_offline_smoke.py --browser msedge
+python tools/qa/web_offline_smoke.py --browser firefox
 python tools/qa/logic_grid_smoke.py
 python tools/qa/logic_grid_smoke.py --observe-active-time
 python tools/qa/color_conflict_smoke.py

@@ -82,6 +82,12 @@ def capture(page, target, label, output):
     page.screenshot(path=output / f"{label}.png", animations="disabled")
 
 
+def launch_browser(playwright, name):
+    if name == "firefox":
+        return playwright.firefox.launch(headless=True)
+    return playwright.chromium.launch(channel=name, headless=True)
+
+
 def focus_with_tab(page, target):
     for _ in range(35):
         page.keyboard.press("Tab")
@@ -266,9 +272,7 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as playwright:
-                browser = (playwright.firefox.launch(headless=True)
-                           if args.browser == "firefox"
-                           else playwright.chromium.launch(channel=args.browser, headless=True))
+                browser = launch_browser(playwright, args.browser)
                 print(args.browser, browser.version, flush=True)
                 run(browser, f"http://127.0.0.1:{server.server_port}/", output)
         finally:

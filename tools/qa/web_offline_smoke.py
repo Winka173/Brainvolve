@@ -9,17 +9,17 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
-from web_smoke import QuietHandler, button, capture, enable_semantics, observe_errors, press, resume_round
+from web_smoke import QuietHandler, button, capture, enable_semantics, launch_browser, observe_errors, press, resume_round
 
 
-def run(build, output):
+def run(build, output, browser_name):
     handler = functools.partial(QuietHandler, directory=str(build))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         url = f"http://127.0.0.1:{server.server_port}/"
         try:
             with sync_playwright() as playwright:
-                browser = playwright.chromium.launch(channel="chrome", headless=True)
+                browser = launch_browser(playwright, browser_name)
                 context = browser.new_context(
                     viewport={"width": 1100, "height": 760}, locale="en-US"
                 )
@@ -85,7 +85,7 @@ def run(build, output):
                     print("Chromium's worker update check reported the disconnected origin.")
                 else:
                     assert not errors, errors
-                print(f"Chrome {browser.version}: a new tab relaunched from the app cache with the origin down, restored round 2, and wrote to SQLite offline.")
+                print(f"{browser_name} {browser.version}: a new tab relaunched from the app cache with the origin down, restored round 2, and wrote to SQLite offline.")
         finally:
             server.shutdown()
 
@@ -93,6 +93,7 @@ def run(build, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", default="build/web")
+    parser.add_argument("--browser", default="chrome", choices=("chrome", "msedge", "firefox"))
     parser.add_argument("--evidence", default="build/audit-evidence")
     args = parser.parse_args()
     build = Path(args.build).resolve()
@@ -100,7 +101,7 @@ def main():
         raise SystemExit("Package the Web build with python tools/build_web.py first.")
     output = Path(args.evidence).resolve()
     output.mkdir(parents=True, exist_ok=True)
-    run(build, output)
+    run(build, output, args.browser)
 
 
 if __name__ == "__main__":
