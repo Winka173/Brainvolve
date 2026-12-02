@@ -7,6 +7,8 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/session_storage_notice.dart';
+import '../framework/session_storage_state.dart';
 import 'dual_task_panels.dart';
 import 'dual_task_rules.dart';
 import 'dual_task_session.dart';
@@ -29,7 +31,8 @@ class DualTaskScreen extends StatefulWidget {
   State<DualTaskScreen> createState() => _DualTaskScreenState();
 }
 
-class _DualTaskScreenState extends State<DualTaskScreen> {
+class _DualTaskScreenState
+    extends SessionStorageState<DualTaskScreen, DualSessionConflict> {
   final _clock = Stopwatch()..start();
   final _visible = <DualChannel>{};
   final _scroll = ScrollController();
@@ -40,9 +43,6 @@ class _DualTaskScreenState extends State<DualTaskScreen> {
   bool _timed = false;
   bool _practice = false;
   bool _restored = false;
-  bool _busy = false;
-  bool _conflict = false;
-  Future<void> Function()? _retry;
   DualSession? _session;
   DualSession? _latest;
   DualRun? _run;
@@ -54,7 +54,6 @@ class _DualTaskScreenState extends State<DualTaskScreen> {
 
   int _now() => widget.nowMs?.call() ?? _clock.elapsedMilliseconds;
   int get _elapsed => _spent + (_started == null ? 0 : _now() - _started!);
-  bool get _locked => _busy || _retry != null || _conflict;
   bool get _foreground =>
       WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
 
@@ -74,23 +73,8 @@ class _DualTaskScreenState extends State<DualTaskScreen> {
     super.dispose();
   }
 
-  Future<void> _write(Future<void> Function() operation) async {
-    if (_busy) return;
-    setState(() {
-      _busy = true;
-      _conflict = false;
-      _retry = null;
-    });
-    try {
-      await operation();
-    } on DualSessionConflict {
-      if (mounted) setState(() => _conflict = true);
-    } on Exception {
-      if (mounted) setState(() => _retry = operation);
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
+  Future<void> _write(Future<void> Function() action, {bool opening = false}) =>
+      storeSession(action, opening: opening, retainForRetry: true);
 
   Future<void> _load() => _write(() async {
     final active = await widget.store.activeDual();
@@ -107,7 +91,7 @@ class _DualTaskScreenState extends State<DualTaskScreen> {
         _stage = _Stage.setup;
       }
     });
-  });
+  }, opening: true);
 
   void _reset() {
     _freeze();
@@ -230,7 +214,7 @@ class _DualTaskScreenState extends State<DualTaskScreen> {
     final trial = _trial;
     if (!_foreground ||
         _stage != _Stage.active ||
-        _locked ||
+        storageLocked ||
         trial == null ||
         _grade != null) {
       return;
@@ -330,7 +314,7 @@ class _DualTaskScreenState extends State<DualTaskScreen> {
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return PopScope(
-      canPop: !_busy,
+      canPop: !storageBusy,
       child: Scaffold(
         appBar: AppBar(
           title: Text(copy.dualTitle),
@@ -339,7 +323,7 @@ class _DualTaskScreenState extends State<DualTaskScreen> {
               IconButton(
                 icon: const Icon(Icons.pause_circle_outline),
                 tooltip: copy.pause,
-                onPressed: _locked ? null : _pause,
+                onPressed: storageLocked ? null : _pause,
               ),
           ],
         ),
@@ -354,11 +338,16 @@ class _DualTaskScreenState extends State<DualTaskScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (_busy)
+                    if (storageBusy)
                       LinearProgressIndicator(
                         semanticsLabel: copy.loadingSession,
                       ),
-                    if (_conflict || _retry != null) _notice(copy),
+                    if (saveStatus case final status?)
+                      SessionStorageNotice(
+                        status: status,
+                        reload: _load,
+                        retry: retryStoredSession,
+                      ),
                     switch (_stage) {
                       _Stage.setup => _setup(copy),
                       _Stage.active => _active(copy),
@@ -374,20 +363,6 @@ class _DualTaskScreenState extends State<DualTaskScreen> {
       ),
     );
   }
-
-  Widget _notice(AppLocalizations copy) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Semantics(
-        liveRegion: true,
-        child: Text(_conflict ? copy.storageChanged : copy.storageWriteFailed),
-      ),
-      TextButton(
-        onPressed: _conflict ? _load : () => _write(_retry!),
-        child: Text(_conflict ? copy.reloadSession : copy.retrySavingProgress),
-      ),
-    ],
-  );
 
   Widget _heading(String text) => Semantics(
     header: true,
@@ -425,7 +400,7 @@ class _DualTaskScreenState extends State<DualTaskScreen> {
                   DualTier.standard => copy.standard,
                   DualTier.advanced => copy.advanced,
                 }),
-                onSelected: _locked
+                onSelected: storageLocked
                     ? null
                     : (_) => setState(() => _tier = tier),
               ),
@@ -442,20 +417,22 @@ class _DualTaskScreenState extends State<DualTaskScreen> {
           title: Text(copy.dualTimed),
           subtitle: Text(_timed ? copy.dualTimingHelp : copy.dualUntimedHelp),
           value: _timed,
-          onChanged: _locked ? null : (value) => setState(() => _timed = value),
+          onChanged: storageLocked
+              ? null
+              : (value) => setState(() => _timed = value),
         ),
         const SizedBox(height: 18),
         FilledButton(
-          onPressed: _locked ? null : _start,
+          onPressed: storageLocked ? null : _start,
           child: Text(copy.dualStart),
         ),
         OutlinedButton(
-          onPressed: _locked ? null : _startPractice,
+          onPressed: storageLocked ? null : _startPractice,
           child: Text(copy.practice),
         ),
         if (_latest != null)
           TextButton(
-            onPressed: _locked
+            onPressed: storageLocked
                 ? null
                 : () => setState(() {
                     _run = _latest!.replay();
@@ -524,12 +501,12 @@ class _DualTaskScreenState extends State<DualTaskScreen> {
         Text(_restored ? copy.dualRestored(_run!.answered) : copy.pauseHelp),
         const SizedBox(height: 15),
         FilledButton(
-          onPressed: _locked ? null : _resume,
+          onPressed: storageLocked ? null : _resume,
           child: Text(copy.resume),
         ),
         if (_session != null)
           TextButton(
-            onPressed: _locked ? null : () => _discard(copy),
+            onPressed: storageLocked ? null : () => _discard(copy),
             child: Text(copy.discardSession),
           ),
       ],

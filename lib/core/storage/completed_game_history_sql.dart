@@ -12,6 +12,48 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
   }) async => _completedHistory(await _connect(), game, after, limit);
 
   @override
+  Future<List<HistoryActivityDay>> historyActivity(
+    HistoryWindow window, {
+    required DateTime asOf,
+  }) async {
+    final local = asOf.toLocal();
+    final days = List.generate(
+      window.days,
+      (index) => DateTime(local.year, local.month, local.day - index),
+    );
+    final through = asOf.millisecondsSinceEpoch + 1;
+    final bounds = List.generate(days.length, (index) => '($index, ?, ?)');
+    final db = await _connect();
+    final rows = await db
+        .customSelect(
+          '''
+      WITH day_bounds(day_index, start_ms, end_ms) AS (
+        VALUES ${bounds.join(', ')}
+      )
+      SELECT
+        (SELECT count(*) FROM memory_sessions
+         WHERE completed_ms >= start_ms AND completed_ms < end_ms) +
+        (SELECT count(*) FROM reference_sessions
+         WHERE completed_ms >= start_ms AND completed_ms < end_ms) AS completions
+      FROM day_bounds ORDER BY day_index
+      ''',
+          variables: [
+            for (var index = 0; index < days.length; index++) ...[
+              Variable<int>(days[index].millisecondsSinceEpoch),
+              Variable<int>(
+                index == 0 ? through : days[index - 1].millisecondsSinceEpoch,
+              ),
+            ],
+          ],
+        )
+        .get();
+    return List.unmodifiable([
+      for (var index = 0; index < days.length; index++)
+        (date: days[index], completions: rows[index].read<int>('completions')),
+    ]);
+  }
+
+  @override
   Future<List<HistoryEntry>> historyForExport({GameDefinition? game}) =>
       _transaction((db) async {
         const maxRecords = 10000;

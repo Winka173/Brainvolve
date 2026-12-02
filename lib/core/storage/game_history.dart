@@ -32,6 +32,17 @@ final class HistoryEntry {
 
 typedef HistoryPage = ({List<HistoryEntry> entries, HistoryCursor? next});
 
+enum HistoryWindow {
+  week(7),
+  month(30),
+  year(365);
+
+  const HistoryWindow(this.days);
+  final int days;
+}
+
+typedef HistoryActivityDay = ({DateTime date, int completions});
+
 final class HistoryExportTooLarge implements Exception {
   const HistoryExportTooLarge();
 }
@@ -44,4 +55,10 @@ abstract interface class GameHistoryStore {
   });
 
   Future<List<HistoryEntry>> historyForExport({GameDefinition? game});
+
+  /// Counts saved completions on each local date, through [asOf] inclusive.
+  Future<List<HistoryActivityDay>> historyActivity(
+    HistoryWindow window, {
+    required DateTime asOf,
+  });
 }

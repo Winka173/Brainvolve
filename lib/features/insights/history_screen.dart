@@ -9,6 +9,7 @@ import '../../l10n/generated/app_localizations.dart';
 import 'history_entry_card.dart';
 import 'history_export_screen.dart';
 import 'personal_records_screen.dart';
+import 'training_activity_screen.dart';
 
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen({
@@ -127,6 +128,18 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         runSpacing: 6,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
+                          if (widget.insights)
+                            TextButton.icon(
+                              onPressed: () => Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => TrainingActivityScreen(
+                                    store: widget.store,
+                                  ),
+                                ),
+                              ),
+                              icon: const Icon(Icons.calendar_today_outlined),
+                              label: Text(copy.activityTitle),
+                            ),
                           ActionChip(
                             avatar: const Icon(Icons.filter_list_rounded),
                             label: Text(

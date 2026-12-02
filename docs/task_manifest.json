@@ -134,7 +134,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 146,
+    "automatedTestsPassed": 149,
     "latestVerificationDate": "2026-12-02",
     "generatedBoardsChecked": 15000,
     "generatedDecksChecked": 6000,
@@ -206,7 +206,8 @@
     "androidSigning": "qa_apk_metadata_and_signature_verified_store_bundle_84_entries_signed_with_disposable_probe_certificate",
     "primaryNavigation": "five_chrome_and_android_accessible_destinations_keyboard_train_actual_play_insights_journey_and_200_percent_vietnamese",
     "highContrast": "chrome_and_android_persisted_schema_v10_preference_and_system_widget_theme_plus_light_dark_contrast_pairs",
-    "checkpointRecoveryContract": "six_live_chrome_games_three_android_force_stop_recoveries_and_widget_overlap_failure_conflict_retry",
+    "checkpointRecoveryContract": "ten_live_chrome_games_seven_android_force_stop_recoveries_widget_exact_retry_conflict_and_overlap",
+    "trainingActivity": "chrome_real_completion_offline_30_and_365_day_windows_android_10_sessions_after_force_stop_and_vietnamese_200_percent",
     "launchAssetVerification": "eleven_provenance_entries_and_nine_pinned_files_apple_runtime_open"
   },
   "findings": [
@@ -431,7 +432,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "reproduced_and_retested",
-      "evidence": "Indexed history replays raw results and supports bounded paging. Chrome verified a real 500/500 record and matching CSV and JSON. Android wrote four matching records through DocumentsUI. Trends, duration, per-round CSV metrics and large-history partitioning remain.",
+      "evidence": "Indexed history replays raw results and supports bounded paging. Chrome verified a real 500/500, matching CSV and JSON, and accurate 7-, 30- and 365-day completed activity, including two offline window changes. Android wrote matching exports through DocumentsUI and recovered 10 saved completions on one active day. Duration, comparable score trends, heatmaps, per-round CSV metrics and large-history partitioning remain.",
       "report": "PRODUCTION_AUDIT.md#aud-028"
     },
     {
@@ -503,7 +504,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_in_reference_slice",
-      "evidence": "Six game screens share checkpoint operation serialization and recovery, with all six replayed in Chrome. The Android emulator recovered Color Conflict, Quick Addition and Water Sort, then reopened their 100/100 results. Setup, pause, result orchestration and the other screens remain independent.",
+      "evidence": "All ten reference screens share checkpoint operation serialization and recovery. Chrome replayed all ten migrated paths across release builds. The Android emulator recovered Color Conflict, Quick Addition, Water Sort, Pattern Matrix, Dual Task and Logic Grid at 100/100 and Memory Grid at 500/500. Setup, pause and result orchestration remain independent.",
       "report": "PRODUCTION_AUDIT.md#aud-037"
     },
     {
@@ -529,12 +530,20 @@
       "verification": "verified_in_reference_slice",
       "evidence": "Blank iOS template PNGs were replaced by pinned original launch art at three densities. Native Apple rendering remains pending.",
       "report": "PRODUCTION_AUDIT.md#aud-040"
+    },
+    {
+      "id": "AUD-041",
+      "priority": "P1",
+      "status": "open",
+      "verification": "reproduced_on_fresh_web_profile",
+      "evidence": "Fresh browser release starts on Home with direct free play and a separate Settings screen. The app lacks the specified first-run goals, preferred duration, baseline and reminder flow.",
+      "report": "PRODUCTION_AUDIT.md#aud-041"
     }
   ],
   "nextTask": {
-    "id": "AUD-037",
-    "title": "Share saved-game recovery state across the reference screens",
-    "details": "Extract one common retry and conflict contract. Preserve score clocks, focus, failure recovery and saved-input behavior through real regression runs.",
+    "id": "AUD-041",
+    "title": "Build a skippable, durable first-run training setup",
+    "details": "Reuse the offline settings store for language and accessibility. Record optional goal and duration preferences, connect them to a free practice recommendation, and verify fresh, skip, restart and edit flows before claiming completion.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

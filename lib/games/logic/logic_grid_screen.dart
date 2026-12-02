@@ -4,6 +4,7 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/session_storage_state.dart';
 import 'logic_grid_rules.dart';
 import 'logic_session.dart';
 
@@ -21,7 +22,8 @@ class LogicGridScreen extends StatefulWidget {
   State<LogicGridScreen> createState() => _LogicGridScreenState();
 }
 
-class _LogicGridScreenState extends State<LogicGridScreen> {
+class _LogicGridScreenState
+    extends SessionStorageState<LogicGridScreen, LogicSessionConflict> {
   static const practiceSeed = 71;
 
   late int _seed = widget.initialSeed;
@@ -34,18 +36,12 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
   List<int?> _pets = [];
   bool _paused = false;
   bool _restored = false;
-  bool _busy = true;
   bool _temporary = false;
   bool _practice = false;
   int _practiceStep = 0;
   bool _practiceMismatch = false;
-  bool _loadFailed = false;
-  bool _conflict = false;
-  bool _writeFailed = false;
   LogicSession? _session;
   LogicSession? _lastResult;
-
-  bool get _locked => _busy || _conflict;
 
   bool get _complete => !_houses.contains(null) && !_pets.contains(null);
   bool get _teaching => _practice && _practiceStep < 2;
@@ -71,14 +67,12 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
     super.dispose();
   }
 
-  Future<void> _load() => _storageAction(() async {
+  Future<void> _load() => storeSession(() async {
     final active = await widget.store.activeLogic();
     final latest = await widget.store.latestLogicResult();
     if (!mounted) return;
     setState(() {
       _lastResult = latest;
-      _loadFailed = false;
-      _conflict = false;
       _temporary = false;
       _practice = false;
       _restored = active != null;
@@ -90,31 +84,15 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
         _apply(active);
       }
     });
-  }, loading: true);
+  }, opening: true);
 
-  Future<void> _storageAction(
-    Future<void> Function() action, {
-    bool loading = false,
-  }) async {
-    if (_busy && !loading) return;
-    setState(() {
-      _busy = true;
-      _writeFailed = false;
-    });
-    try {
-      await action();
-    } on LogicSessionConflict {
-      if (mounted) setState(() => _conflict = true);
-    } on Exception {
-      if (mounted) {
-        setState(() {
-          _loadFailed = loading;
-          _writeFailed = !loading;
-        });
-      }
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
+  @override
+  void onStorageUnavailable() {
+    _session = null;
+    _puzzle = null;
+    _paused = false;
+    _restored = false;
+    _practice = false;
   }
 
   void _apply(LogicSession session) {
@@ -136,7 +114,7 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
   Future<void> _start({bool next = false}) async {
     final seed = next ? (_seed + 104729 - 1) % LogicPuzzle.maxSeed + 1 : _seed;
     if (!_temporary) {
-      await _storageAction(() async {
+      await storeSession(() async {
         final session = await widget.store.startLogic(seed: seed, tier: _tier);
         if (!mounted) return;
         setState(() {
@@ -196,7 +174,7 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
 
   void _pick(List<int?> previousChoices, int row, int? value) {
     final house = identical(previousChoices, _houses);
-    if (value == null || _locked || _practiceLocked(row, house)) return;
+    if (value == null || storageLocked || _practiceLocked(row, house)) return;
     if (_teaching) {
       final clue = _puzzle!.clues[_practiceStep];
       if (value != clue.right.index) {
@@ -232,7 +210,7 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
   }) async {
     final session = _session;
     if (session != null) {
-      await _storageAction(() async {
+      await storeSession(() async {
         final saved = await widget.store.saveLogic(
           session,
           houses: houses,
@@ -264,7 +242,7 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
 
   Future<void> _discard(AppLocalizations copy) async {
     final session = _session;
-    if (session == null || _locked) return;
+    if (session == null || storageLocked) return;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -283,7 +261,7 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
       ),
     );
     if (!mounted || confirmed != true) return;
-    await _storageAction(() async {
+    await storeSession(() async {
       await widget.store.discardLogic(session);
       if (!mounted) return;
       setState(() {
@@ -299,7 +277,7 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
     final copy = AppLocalizations.of(context);
     final puzzle = _puzzle;
     return PopScope(
-      canPop: !_busy,
+      canPop: !storageBusy,
       child: Scaffold(
         appBar: AppBar(
           title: Text(copy.logicTitle),
@@ -307,7 +285,7 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
             if (puzzle != null && !_paused && !(_score?.solved ?? false))
               IconButton(
                 tooltip: copy.pause,
-                onPressed: _locked
+                onPressed: storageLocked
                     ? null
                     : () => setState(() => _paused = true),
                 icon: const Icon(Icons.pause_rounded),
@@ -327,25 +305,24 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      if (_conflict || _loadFailed || _writeFailed) ...[
+                      if (saveStatus case final status?) ...[
                         Semantics(
                           liveRegion: true,
-                          child: Text(
-                            _conflict
-                                ? copy.storageChanged
-                                : _loadFailed
-                                ? copy.storageUnavailable
-                                : copy.logicSaveFailed,
-                          ),
+                          child: Text(switch (status) {
+                            SessionSaveStatus.changed => copy.storageChanged,
+                            SessionSaveStatus.unavailable =>
+                              copy.storageUnavailable,
+                            SessionSaveStatus.failed => copy.logicSaveFailed,
+                          }),
                         ),
-                        if (_conflict || _loadFailed)
+                        if (status != SessionSaveStatus.failed)
                           TextButton(
-                            onPressed: _busy ? null : _load,
+                            onPressed: storageBusy ? null : _load,
                             child: Text(copy.reloadSession),
                           ),
                         const SizedBox(height: 16),
                       ],
-                      if (_busy && puzzle == null)
+                      if (storageBusy && puzzle == null)
                         const Center(child: CircularProgressIndicator())
                       else if (_paused)
                         _pauseView(copy)
@@ -414,20 +391,20 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
                   LogicTier.advanced => copy.advanced,
                 }),
                 selected: tier == _tier,
-                onSelected: _locked
+                onSelected: storageLocked
                     ? null
                     : (_) => setState(() => _tier = tier),
               ),
           ],
         ),
         const SizedBox(height: 18),
-        if (_loadFailed)
+        if (saveStatus == SessionSaveStatus.unavailable)
           OutlinedButton(
-            onPressed: _locked
+            onPressed: storageLocked
                 ? null
                 : () {
                     setState(() {
-                      _loadFailed = false;
+                      clearStorageNotice();
                       _temporary = true;
                     });
                     _start();
@@ -436,16 +413,18 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
           )
         else
           FilledButton(
-            onPressed: _locked ? null : _start,
+            onPressed: storageLocked ? null : _start,
             child: Text(copy.logicStart),
           ),
         OutlinedButton(
-          onPressed: _locked ? null : _startPractice,
+          onPressed: storageLocked ? null : _startPractice,
           child: Text(copy.logicPracticeStart),
         ),
         if (_lastResult case final result?)
           TextButton(
-            onPressed: _locked ? null : () => setState(() => _apply(result)),
+            onPressed: storageLocked
+                ? null
+                : () => setState(() => _apply(result)),
             child: Text(copy.lastResult),
           ),
       ],
@@ -473,7 +452,7 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
         ),
         const SizedBox(height: 22),
         FilledButton(
-          onPressed: _locked
+          onPressed: storageLocked
               ? null
               : () => setState(() {
                   _paused = false;
@@ -483,7 +462,7 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
         ),
         if (_session != null)
           TextButton(
-            onPressed: _locked ? null : () => _discard(copy),
+            onPressed: storageLocked ? null : () => _discard(copy),
             child: Text(copy.discardSession),
           ),
       ],
@@ -627,7 +606,9 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
                                 copy.logicHouse(i + 1),
                             ],
                             locked:
-                                solved || _locked || _practiceLocked(row, true),
+                                solved ||
+                                storageLocked ||
+                                _practiceLocked(row, true),
                           );
                           final pet = _choice(
                             key: ValueKey('logic-pet-$row'),
@@ -640,7 +621,7 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
                             ],
                             locked:
                                 solved ||
-                                _locked ||
+                                storageLocked ||
                                 _practiceLocked(row, false),
                           );
                           if (_teaching) {
@@ -688,7 +669,7 @@ class _LogicGridScreenState extends State<LogicGridScreen> {
           const SizedBox(height: 10),
         ],
         FilledButton(
-          onPressed: _locked
+          onPressed: storageLocked
               ? null
               : solved
               ? (_practice ? _exitPractice : () => _start(next: true))

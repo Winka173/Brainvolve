@@ -106,6 +106,8 @@ def chrome(build, evidence):
                 narrow, external, errors = start_page(
                     browser, url, viewport={"width": 393, "height": 824}, locale="vi-VN", color_scheme="dark"
                 )
+                narrow.mouse.move(180, 410)
+                narrow.mouse.wheel(0, 590)
                 press(narrow, "Chơi Nhiệm vụ kép")
                 press(narrow, "Bắt đầu nhiệm vụ kép")
                 capture(narrow, button(narrow, "Số lẻ"), "web-dual-task-vi-dark", evidence)

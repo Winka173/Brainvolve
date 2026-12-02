@@ -74,6 +74,12 @@ void main() {
         (await store.historyForExport(game: GameDefinition.memory)).single.id,
         recordedMemory.id,
       );
+      final activity = await store.historyActivity(
+        HistoryWindow.week,
+        asOf: DateTime.fromMillisecondsSinceEpoch(completedMs, isUtc: true),
+      );
+      expect(activity.first.completions, 2);
+      expect(activity.skip(1).map((day) => day.completions), everyElement(0));
     },
   );
 
@@ -101,6 +107,61 @@ void main() {
         result.map((entry) => entry.id),
         records.reversed.map((row) => row.session.id),
       );
+    },
+  );
+
+  test(
+    'activity uses inclusive as-of and half-open local day windows',
+    () async {
+      final store = MemorySqlStore(NativeDatabase.memory());
+      addTearDown(store.close);
+      final asOf = DateTime(2026, 3, 10, 12);
+      final firstDay = DateTime(2026, 3, 4);
+      final times = [
+        firstDay.subtract(const Duration(milliseconds: 1)),
+        firstDay,
+        DateTime(2026, 3, 9, 23, 59, 59, 999),
+        DateTime(2026, 3, 10),
+        asOf,
+        asOf.add(const Duration(milliseconds: 1)),
+      ];
+      await store.restoreProgress(
+        ProgressBackup([
+          for (final (index, time) in times.indexed)
+            (
+              session: MemorySession(
+                id: (index + 1).toRadixString(16).padLeft(32, '0'),
+                seed: index + 1,
+                tier: MemoryTier.starter,
+                selfPaced: true,
+                rounds: List.generate(MemoryRun.roundCount, (_) => <int>{}),
+              ),
+              completedMs: time.millisecondsSinceEpoch,
+            ),
+        ]),
+        RestoreMode.merge,
+      );
+      final week = await store.historyActivity(HistoryWindow.week, asOf: asOf);
+      expect(week.map((day) => day.completions), [2, 1, 0, 0, 0, 0, 1]);
+      expect(week.last.date, firstDay);
+      final month = await store.historyActivity(
+        HistoryWindow.month,
+        asOf: asOf,
+      );
+      final year = await store.historyActivity(HistoryWindow.year, asOf: asOf);
+      expect(month.length, 30);
+      expect(year.length, 365);
+      for (final days in [month, year]) {
+        expect(
+          days.where((day) => day.completions > 0).map((day) => day.date),
+          [
+            DateTime(2026, 3, 10),
+            DateTime(2026, 3, 9),
+            firstDay,
+            DateTime(2026, 3, 3),
+          ],
+        );
+      }
     },
   );
 }

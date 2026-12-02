@@ -4,6 +4,8 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/session_storage_notice.dart';
+import '../framework/session_storage_state.dart';
 import 'pattern_matrix_board.dart';
 import 'pattern_matrix_rules.dart';
 import 'pattern_matrix_session.dart';
@@ -24,7 +26,8 @@ class PatternMatrixScreen extends StatefulWidget {
   State<PatternMatrixScreen> createState() => _PatternMatrixScreenState();
 }
 
-class _PatternMatrixScreenState extends State<PatternMatrixScreen> {
+class _PatternMatrixScreenState
+    extends SessionStorageState<PatternMatrixScreen, PatternSessionConflict> {
   static final _practiceBoard = PatternPuzzle.generate(
     seed: 37,
     tier: PatternTier.starter,
@@ -38,11 +41,8 @@ class _PatternMatrixScreenState extends State<PatternMatrixScreen> {
   PatternSession? _active;
   PatternSession? _latest;
   PatternResult? _grade;
-  bool _busy = false;
-  bool _conflict = false;
   bool _restored = false;
   bool _showRules = false;
-  Future<void> Function()? _retry;
 
   @override
   void initState() {
@@ -56,23 +56,8 @@ class _PatternMatrixScreenState extends State<PatternMatrixScreen> {
     super.dispose();
   }
 
-  Future<void> _write(Future<void> Function() action) async {
-    if (_busy) return;
-    setState(() {
-      _busy = true;
-      _conflict = false;
-      _retry = null;
-    });
-    try {
-      await action();
-    } on PatternSessionConflict {
-      if (mounted) setState(() => _conflict = true);
-    } on Exception {
-      if (mounted) setState(() => _retry = action);
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
+  Future<void> _write(Future<void> Function() action, {bool opening = false}) =>
+      storeSession(action, opening: opening, retainForRetry: true);
 
   Future<void> _load() => _write(() async {
     final active = await widget.store.activePattern();
@@ -91,7 +76,7 @@ class _PatternMatrixScreenState extends State<PatternMatrixScreen> {
       }
     });
     _top();
-  });
+  }, opening: true);
 
   void _top() {
     if (_scroll.hasClients) _scroll.jumpTo(0);
@@ -127,7 +112,7 @@ class _PatternMatrixScreenState extends State<PatternMatrixScreen> {
   });
 
   void _select(int selection) {
-    if (_busy || _conflict || _retry != null || _grade != null) return;
+    if (storageLocked || _grade != null) return;
     if (_run == null) {
       setState(() => _grade = PatternRun.grade(_practiceBoard, selection));
       FeedbackAudio.outcome(context, correct: _grade!.correct);
@@ -200,9 +185,9 @@ class _PatternMatrixScreenState extends State<PatternMatrixScreen> {
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final locked = _busy || _conflict || _retry != null;
+    final locked = storageLocked;
     return PopScope(
-      canPop: !_busy,
+      canPop: !storageBusy,
       child: Scaffold(
         appBar: AppBar(
           title: Text(copy.patternTitle),
@@ -231,34 +216,16 @@ class _PatternMatrixScreenState extends State<PatternMatrixScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (_busy)
+                    if (storageBusy)
                       LinearProgressIndicator(
                         semanticsLabel: copy.loadingSession,
                       ),
-                    if (_conflict || _retry != null)
+                    if (saveStatus case final status?)
                       _panel(
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Semantics(
-                              liveRegion: true,
-                              child: Text(
-                                _conflict
-                                    ? copy.storageChanged
-                                    : copy.storageWriteFailed,
-                              ),
-                            ),
-                            TextButton(
-                              onPressed: _conflict
-                                  ? _load
-                                  : () => _write(_retry!),
-                              child: Text(
-                                _conflict
-                                    ? copy.reloadSession
-                                    : copy.retrySavingProgress,
-                              ),
-                            ),
-                          ],
+                        SessionStorageNotice(
+                          status: status,
+                          reload: _load,
+                          retry: retryStoredSession,
                         ),
                       ),
                     switch (_stage) {

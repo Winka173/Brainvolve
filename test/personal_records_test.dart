@@ -65,6 +65,12 @@ class _Pages implements GameHistoryStore {
       throw UnimplementedError();
 
   @override
+  Future<List<HistoryActivityDay>> historyActivity(
+    HistoryWindow window, {
+    required DateTime asOf,
+  }) => throw UnimplementedError();
+
+  @override
   Future<HistoryPage> completedHistory({
     GameDefinition? game,
     HistoryCursor? after,

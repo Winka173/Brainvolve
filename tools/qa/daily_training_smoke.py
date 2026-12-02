@@ -38,7 +38,7 @@ def solve_round(page, number):
     for target in targets:
         press(page, target.removesuffix(", marked"))
     press(page, "Check answer")
-    expect(page.get_by_text("All marks found", exact=True)).to_be_visible()
+    expect(page.get_by_role("heading", name="All marks found", exact=True)).to_be_visible()
     press(page, "See results" if number == 5 else "Next round")
 
 

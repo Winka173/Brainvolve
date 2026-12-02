@@ -36,6 +36,31 @@ void main() {
       expect(state.locked, isFalse);
     },
   );
+
+  testWidgets('retry executes the retained action and drops a stale write', (
+    tester,
+  ) async {
+    final key = GlobalKey<_ProbeState>();
+    await tester.pumpWidget(_Probe(key: key));
+    final state = key.currentState!;
+    var calls = 0;
+    await state.run(() async {
+      calls++;
+      if (calls == 1) throw Exception('write interrupted');
+      throw const _Stale();
+    }, retainForRetry: true);
+    expect(state.status, SessionSaveStatus.failed);
+    expect(state.locked, isTrue);
+    await state.retry();
+    expect(calls, 2);
+    expect(state.status, SessionSaveStatus.changed);
+    expect(state.locked, isTrue);
+    await state.retry();
+    expect(calls, 2);
+    await state.run(() async {}, opening: true, retainForRetry: true);
+    expect(state.status, isNull);
+    expect(state.locked, isFalse);
+  });
 }
 
 class _Stale implements Exception {
@@ -55,8 +80,14 @@ class _ProbeState extends SessionStorageState<_Probe, _Stale> {
   bool get locked => storageLocked;
   SessionSaveStatus? get status => saveStatus;
 
-  Future<void> run(Future<void> Function() operation, {bool opening = false}) =>
-      storeSession(operation, opening: opening);
+  Future<void> run(
+    Future<void> Function() operation, {
+    bool opening = false,
+    bool retainForRetry = false,
+  }) =>
+      storeSession(operation, opening: opening, retainForRetry: retainForRetry);
+
+  Future<void> retry() => retryStoredSession();
 
   @override
   void onStorageUnavailable() => unavailableCalls++;

@@ -6,14 +6,13 @@ import 'package:flutter/material.dart';
 import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/session_storage_state.dart';
 import 'memory_board_view.dart';
 import 'memory_difficulty_advisor.dart';
 import 'memory_grid_rules.dart';
 import 'memory_session_store.dart';
 
 enum _Phase { loading, setup, preview, recall, feedback, results }
-
-enum _StorageNotice { unavailable, writeFailed, changed }
 
 class MemoryGridScreen extends StatefulWidget {
   const MemoryGridScreen({super.key, required this.sessionStore});
@@ -24,7 +23,8 @@ class MemoryGridScreen extends StatefulWidget {
   State<MemoryGridScreen> createState() => _MemoryGridScreenState();
 }
 
-class _MemoryGridScreenState extends State<MemoryGridScreen> {
+class _MemoryGridScreenState
+    extends SessionStorageState<MemoryGridScreen, MemorySessionConflict> {
   final _clock = Stopwatch();
   final _selected = <int>{};
   late final AppLifecycleListener _lifecycle;
@@ -44,8 +44,6 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
   bool _paused = false;
   bool _restored = false;
   bool _confirmingExit = false;
-  bool _saving = false;
-  _StorageNotice? _storageNotice;
 
   bool get _isPlaying => switch (_phase) {
     _Phase.preview || _Phase.recall || _Phase.feedback => true,
@@ -53,7 +51,7 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
   };
   bool get _appInForeground =>
       WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
-  bool get _canEdit => !_saving && _storageNotice != _StorageNotice.changed;
+  bool get _saving => storageBusy && _phase != _Phase.loading;
   bool get _timed => !_practice && !_selfPaced;
 
   @override
@@ -74,37 +72,30 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
     super.dispose();
   }
 
-  Future<void> _load() async {
+  Future<void> _load() => storeSession(() async {
     _timer?.cancel();
     _clock.stop();
     _previewGeneration++;
     setState(() {
       _phase = _Phase.loading;
       _paused = false;
-      _storageNotice = null;
     });
-    try {
-      final session = await widget.sessionStore.active();
-      final latest = session == null
-          ? await widget.sessionStore.latestResult()
-          : null;
-      if (!mounted) return;
-      setState(() {
-        _lastResult = latest;
-        _recommendation = null;
-        if (session != null) {
-          _openSession(session, restored: true);
-        } else {
-          _phase = _Phase.setup;
-        }
-      });
-      if (session == null) unawaited(_refreshRecommendation());
-    } on Exception {
-      _onLoadError();
-    } on StateError {
-      _onLoadError();
-    }
-  }
+    final session = await widget.sessionStore.active();
+    final latest = session == null
+        ? await widget.sessionStore.latestResult()
+        : null;
+    if (!mounted) return;
+    setState(() {
+      _lastResult = latest;
+      _recommendation = null;
+      if (session != null) {
+        _openSession(session, restored: true);
+      } else {
+        _phase = _Phase.setup;
+      }
+    });
+    if (session == null) unawaited(_refreshRecommendation());
+  }, opening: true);
 
   Future<void> _refreshRecommendation() async {
     try {
@@ -122,13 +113,8 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
     }
   }
 
-  void _onLoadError() {
-    if (!mounted) return;
-    setState(() {
-      _storageNotice = _StorageNotice.unavailable;
-      _phase = _Phase.setup;
-    });
-  }
+  @override
+  void onStorageUnavailable() => _phase = _Phase.setup;
 
   void _openSession(MemorySession session, {required bool restored}) {
     _practice = false;
@@ -142,22 +128,8 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
   }
 
   Future<void> _write(Future<void> Function() operation) async {
-    if (!_canEdit) return;
-    setState(() {
-      _saving = true;
-      _storageNotice = null;
-    });
-    try {
-      await operation();
-    } on MemorySessionConflict {
-      if (mounted) setState(() => _storageNotice = _StorageNotice.changed);
-    } on Exception {
-      if (mounted) setState(() => _storageNotice = _StorageNotice.writeFailed);
-    } on StateError {
-      if (mounted) setState(() => _storageNotice = _StorageNotice.writeFailed);
-    } finally {
-      if (mounted) setState(() => _saving = false);
-    }
+    if (storageLocked) return;
+    await storeSession(operation);
   }
 
   Future<void> _startSession() => _write(() async {
@@ -279,14 +251,14 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
   }
 
   void _toggle(int index) {
-    if (_phase != _Phase.recall || _paused || !_canEdit) return;
+    if (_phase != _Phase.recall || _paused || storageLocked) return;
     setState(() {
       if (!_selected.remove(index)) _selected.add(index);
     });
   }
 
   Future<void> _submit() async {
-    if (_phase != _Phase.recall || _paused || !_canEdit) return;
+    if (_phase != _Phase.recall || _paused || storageLocked) return;
     final feedback = _board!.score(_selected);
     final cue = feedback.points == 100
         ? FeedbackCue.correct
@@ -440,7 +412,8 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
         const SizedBox(height: 20),
         _storageStatus(copy),
         FilledButton(
-          onPressed: _canEdit && _storageNotice != _StorageNotice.unavailable
+          onPressed:
+              !storageLocked && saveStatus != SessionSaveStatus.unavailable
               ? _startSession
               : null,
           child: Text(copy.start),
@@ -576,7 +549,7 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
                 _Phase.recall => MemoryBoardPhase.recall,
                 _ => MemoryBoardPhase.feedback,
               },
-              onToggle: _canEdit ? _toggle : null,
+              onToggle: !storageLocked ? _toggle : null,
             ),
           ),
         ),
@@ -585,7 +558,7 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
           FilledButton(onPressed: _hide, child: Text(copy.hide)),
         if (_phase == _Phase.recall)
           FilledButton(
-            onPressed: _canEdit ? _submit : null,
+            onPressed: !storageLocked ? _submit : null,
             child: Text(copy.check),
           ),
         if (!_practice) _storageStatus(copy),
@@ -654,7 +627,7 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
         const SizedBox(height: 24),
         _storageStatus(copy),
         FilledButton(
-          onPressed: _canEdit ? _resume : null,
+          onPressed: !storageLocked ? _resume : null,
           child: Text(copy.resume),
         ),
         const SizedBox(height: 10),
@@ -665,7 +638,7 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
         if (!_practice && !_run!.isComplete) ...[
           const SizedBox(height: 8),
           TextButton(
-            onPressed: _canEdit ? () => _leave(discard: true) : null,
+            onPressed: !storageLocked ? () => _leave(discard: true) : null,
             child: Text(copy.discardSession),
           ),
         ],
@@ -680,12 +653,12 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
         child: LinearProgressIndicator(semanticsLabel: copy.savingSession),
       );
     }
-    final notice = _storageNotice;
+    final notice = saveStatus;
     if (notice == null) return const SizedBox.shrink();
     final message = switch (notice) {
-      _StorageNotice.unavailable => copy.storageUnavailable,
-      _StorageNotice.writeFailed => copy.storageWriteFailed,
-      _StorageNotice.changed => copy.storageChanged,
+      SessionSaveStatus.unavailable => copy.storageUnavailable,
+      SessionSaveStatus.failed => copy.storageWriteFailed,
+      SessionSaveStatus.changed => copy.storageChanged,
     };
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
@@ -699,7 +672,7 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ),
-          if (notice != _StorageNotice.writeFailed)
+          if (notice != SessionSaveStatus.failed)
             TextButton(onPressed: _load, child: Text(copy.reloadSession)),
         ],
       ),

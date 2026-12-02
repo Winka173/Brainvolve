@@ -9,8 +9,9 @@ Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Gri
 ## Advance the shared framework and reference acceptance
 
 1. Run `flutter pub get --offline`, `flutter gen-l10n`, and `flutter test --no-pub --coverage --reporter expanded` at the workspace root. Use ordinary `flutter pub get` if the pub cache is empty. The verified versions are Flutter 3.44.9 and Dart 3.12.2. Keep the Windows release build and the Flutter native test run sequential because both use the SQLite native asset staging directory.
-2. Six reference screens share checkpoint serialization and typed failure recovery. Continue toward a full lifecycle contract with Pattern Matrix and Dual Task, which retain the exact pending operation for retry. Keep per-game scoring clocks independent. Trends, active training time, onboarding and broader modes remain open. [Lifecycle finding](PRODUCTION_AUDIT.md#aud-037)
-3. Review the playable games against the §23 reference acceptance gates before expanding beyond the ten reference titles. [Reference review matrix](REFERENCE_ACCEPTANCE.md)
+2. All ten reference screens share checkpoint serialization and typed failure recovery. Pattern Matrix and Dual Task retain the exact pending operation for retry. Shared setup, pause and result orchestration still needs work. Keep the per-game scoring clocks independent. [Lifecycle finding](PRODUCTION_AUDIT.md#aud-037)
+3. Start the skippable first-run setup using the existing local settings and free game launch routes. Preserve direct access to free play and make the training choices useful and editable. An optional baseline and reminders still require their own verification. [Onboarding finding](PRODUCTION_AUDIT.md#aud-041)
+4. Review each playable game against the §23 reference acceptance gates before expanding beyond the ten reference titles. Active training minutes, comparable score trends and broader modes remain open. [Reference review matrix](REFERENCE_ACCEPTANCE.md)
 
 ## Reproduce verified checks
 
@@ -44,6 +45,7 @@ python tools/qa/game_library_smoke.py --emulator emulator-5558
 python tools/qa/settings_smoke.py --emulator emulator-5558
 python tools/qa/feedback_audio_smoke.py --emulator emulator-5558
 python tools/qa/history_smoke.py --emulator emulator-5558 --export
+python tools/qa/primary_navigation_smoke.py --emulator emulator-5558
 python tools/qa/garden_smoke.py --backup --emulator emulator-5558
 python tools/qa/journey_smoke.py --emulator emulator-5558
 python tools/qa/daily_training_smoke.py --emulator emulator-5558
