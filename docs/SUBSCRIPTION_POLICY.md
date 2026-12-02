@@ -2,11 +2,11 @@
 
 ## Current behavior
 
-The Cognivia runtime offers ten free reference games. Its screens contain no purchasable items. The Android connectivity spike is an isolated QA build with a separate application ID. It checks whether the native billing connection is available and leaves purchases and progress unchanged. On the Android API 35 emulator, the x64 release built with Flutter in_app_purchase 3.3.1, installed and returned available in two sequential executions. The first concurrent emulator attempt timed out. [Probe and reproduction](../tools/qa/probe_native_billing.py) · [Rendered probe](audit-evidence/android-play-billing-probe.png) · [Flutter plugin](https://pub.dev/packages/in_app_purchase)
+All 25 free games are available. Mobile lists the implemented Object Recall mechanic with an explicit locked status while verified access is unavailable. The Web and Windows catalogs expose the free edition. The Android connectivity spike is an isolated QA build with a separate application ID. It checks whether the native billing connection is available. On the Android API 35 emulator, the x64 release built with Flutter in_app_purchase 3.3.1, installed and returned available in two sequential executions. The first concurrent emulator attempt timed out. [Probe and reproduction](../tools/qa/probe_native_billing.py) · [Rendered probe](audit-evidence/android-play-billing-probe.png) · [Mobile lock](audit-evidence/android-object-recall-locked.png) · [Flutter plugin](https://pub.dev/packages/in_app_purchase)
 
 | Platform | Verified capability | Open inputs |
 | --- | --- | --- |
-| Android | Local probe, Play Store present and native billing connection available | Owner-approved application ID, Play Console product and plan IDs, license-test account, signed app and verified entitlement service |
+| Android | Local probe, Play Store present and native billing connection available | Owner-approved application ID, Play Console product and plan IDs, license-test account, signed app and documented verification approach within the no-custom-backend constraint |
 | iOS | StoreKit 2 feasibility confirmed in the official APIs and Flutter plugin documentation | macOS and Xcode, owner-approved bundle ID, signed runner, approved store agreement, configured products and sandbox account |
 | Windows | Local free app | Owner-approved monetization strategy |
 | Web | Local free app | Owner-approved monetization strategy |

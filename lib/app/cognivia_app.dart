@@ -431,6 +431,9 @@ class _CogniviaAppState extends State<CogniviaApp> {
       initialSeed: _seed(AnagramDeck.maxSeed),
       store: widget.expansionStore,
     ),
+    GameDefinition.objectRecall => const PremiumGameLockedScreen(
+      game: GameDefinition.objectRecall,
+    ),
     GameDefinition.taskSwitching => TaskSwitchingScreen(
       initialSeed: _seed(SwitchingDeck.maxSeed),
       store: widget.expansionStore,
@@ -497,7 +500,8 @@ class _Home extends StatelessWidget {
       runSpacing: 6,
       children: [
         for (final game in GameDefinition.values)
-          if (game != GameDefinition.memory) _launchButton(context, copy, game),
+          if (game != GameDefinition.memory && game.access == GameAccess.free)
+            _launchButton(context, copy, game),
       ],
     );
     final progress = Wrap(

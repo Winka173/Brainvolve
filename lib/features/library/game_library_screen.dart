@@ -1,9 +1,15 @@
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 
 import '../../core/design/game_icons.dart';
 import '../../games/framework/game_definition.dart';
 import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
+
+bool get _showsMobilePremium =>
+    !kIsWeb &&
+    (defaultTargetPlatform == TargetPlatform.android ||
+        defaultTargetPlatform == TargetPlatform.iOS);
 
 class GameLibraryScreen extends StatefulWidget {
   const GameLibraryScreen({super.key, required this.openGame});
@@ -70,6 +76,7 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
 
   bool _matches(GameDefinition game, AppLocalizations copy, String search) {
     if ((_skill != null && game.primary != _skill) ||
+        (game.access == GameAccess.premium && (_practice || _untimed)) ||
         (_practice && !game.supports(GameMode.practice)) ||
         (_untimed && !game.untimedScored)) {
       return false;
@@ -87,7 +94,9 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
     final copy = AppLocalizations.of(context);
     final search = _fold(_query.text.trim());
     final games = GameDefinition.values.where(
-      (game) => _matches(game, copy, search),
+      (game) =>
+          (game.access == GameAccess.free || _showsMobilePremium) &&
+          _matches(game, copy, search),
     );
     return Scaffold(
       appBar: AppBar(title: Text(copy.gameLibrary)),
@@ -174,9 +183,15 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                                 child: ListTile(
                                   leading: Icon(game.primary.icon),
                                   title: Text(game.title(copy)),
-                                  subtitle: Text(game.primary.label(copy)),
-                                  trailing: const Icon(
-                                    Icons.chevron_right_rounded,
+                                  subtitle: Text(
+                                    game.access == GameAccess.premium
+                                        ? copy.gamePremiumLocked
+                                        : game.primary.label(copy),
+                                  ),
+                                  trailing: Icon(
+                                    game.access == GameAccess.premium
+                                        ? Icons.lock_outline_rounded
+                                        : Icons.chevron_right_rounded,
                                   ),
                                   onTap: () => _launch(game),
                                 ),
@@ -186,6 +201,52 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                       );
                     },
                   ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class PremiumGameLockedScreen extends StatelessWidget {
+  const PremiumGameLockedScreen({super.key, required this.game});
+
+  final GameDefinition game;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(game.title(copy))),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 440),
+            child: ListView(
+              shrinkWrap: true,
+              padding: const EdgeInsets.all(24),
+              children: [
+                Icon(
+                  Icons.lock_outline_rounded,
+                  size: 42,
+                  color: theme.colorScheme.primary,
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  copy.gamePremiumLocked,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.titleLarge,
+                ),
+                const SizedBox(height: 8),
+                Text(copy.gamePremiumUnavailable, textAlign: TextAlign.center),
+                const SizedBox(height: 20),
+                FilledButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: Text(copy.gameBackToLibrary),
+                ),
               ],
             ),
           ),

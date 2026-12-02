@@ -6,6 +6,8 @@ import 'package:cognivia/features/library/game_library_screen.dart';
 import 'package:cognivia/features/training/daily_training.dart';
 import 'package:cognivia/games/framework/game_definition.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
+import 'package:flutter/foundation.dart'
+    show debugDefaultTargetPlatformOverride;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -24,10 +26,26 @@ void main() {
       GameDefinition.values.map((game) => game.id),
       unorderedEquals(ProgressBackup.supportedGames),
     );
+    final directive = File('COGNIVIA_MASTER_PROMPT.md').readAsStringSync();
+    final entries = RegExp(
+      r'^\| ([A-Z]{3}\d{2}) (.+?) \|',
+      multiLine: true,
+    ).allMatches(directive);
+    final required = {
+      for (final entry in entries) entry[1]!: entry[2]!.endsWith(' [F]'),
+    };
+    expect(required.length, 155);
+    expect(required.values.where((free) => free).length, 25);
     expect(
-      GameDefinition.values.every((game) => game.access == GameAccess.free),
-      isTrue,
+      GameDefinition.values
+          .where((game) => game.access == GameAccess.free)
+          .map((game) => game.id),
+      unorderedEquals(required.keys.where((id) => required[id]!)),
     );
+    for (final game in GameDefinition.values) {
+      expect(required.containsKey(game.id), isTrue);
+      expect(required[game.id], game.access == GameAccess.free);
+    }
     expect(
       DailyTrainingPlan.availableGames,
       unorderedEquals(
@@ -37,6 +55,36 @@ void main() {
       ),
     );
   });
+
+  testWidgets(
+    'mobile exposes a truthful lock and preserves the free catalog',
+    (tester) => _onPlatform(TargetPlatform.android, () async {
+      await _open(tester, const Locale('en'));
+      await tester.enterText(find.byType(TextField), 'MEM04');
+      await tester.pumpAndSettle();
+      expect(find.text('Premium · Locked'), findsOneWidget);
+      await tester.tap(find.text('Object Recall'));
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('Premium access is unavailable'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Back to games'));
+      await tester.pumpAndSettle();
+      expect(find.text('Object Recall'), findsOneWidget);
+    }),
+  );
+
+  testWidgets(
+    'Windows edition keeps the premium entry outside the library',
+    (tester) => _onPlatform(TargetPlatform.windows, () async {
+      await _open(tester, const Locale('en'));
+      await tester.enterText(find.byType(TextField), 'MEM04');
+      await tester.pumpAndSettle();
+      expect(find.text('Object Recall'), findsNothing);
+      expect(find.text('Premium · Locked'), findsNothing);
+    }),
+  );
 
   testWidgets(
     'filters reflect actual untimed scoring and practice capability',
@@ -76,6 +124,19 @@ void main() {
   );
 }
 
+Future<void> _onPlatform(
+  TargetPlatform platform,
+  Future<void> Function() test,
+) async {
+  final previous = debugDefaultTargetPlatformOverride;
+  debugDefaultTargetPlatformOverride = platform;
+  try {
+    await test();
+  } finally {
+    debugDefaultTargetPlatformOverride = previous;
+  }
+}
+
 Future<void> _open(WidgetTester tester, Locale locale) async {
   await tester.pumpWidget(
     MaterialApp(
@@ -83,7 +144,9 @@ Future<void> _open(WidgetTester tester, Locale locale) async {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: GameLibraryScreen(
-        openGame: (game) => Scaffold(body: Text(game.id)),
+        openGame: (game) => game.access == GameAccess.premium
+            ? PremiumGameLockedScreen(game: game)
+            : Scaffold(body: Text(game.id)),
       ),
     ),
   );

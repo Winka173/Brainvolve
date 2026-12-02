@@ -296,6 +296,12 @@ final _waterSessions = _ReferenceSessions(
   const WaterSessionConflict(),
 );
 
+final _objectRecall = _ReferenceSessions(
+  ObjectRecallDeck.gameId,
+  ObjectRecallSession.decode,
+  const ObjectRecallConflict(),
+);
+
 final _anagrams = _ReferenceSessions(
   AnagramDeck.gameId,
   AnagramSession.decode,

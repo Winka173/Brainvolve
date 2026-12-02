@@ -464,6 +464,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _taskSwitches.discard(db, session));
 
   @override
+  Future<ObjectRecallSession?> activeObjectRecall() async =>
+      _objectRecall.active(await _connect());
+
+  @override
+  Future<ObjectRecallSession?> latestObjectRecall() async =>
+      _objectRecall.latest(await _connect());
+
+  @override
+  Future<ObjectRecallSession> startObjectRecall({
+    required int seed,
+    required ObjectRecallTier tier,
+  }) => _transaction(
+    (db) => _objectRecall.begin(
+      db,
+      (id) => ObjectRecallSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<ObjectRecallSession> saveObjectRecall(
+    ObjectRecallSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _objectRecall.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<ObjectRecallSession> saveObjectRecallTime(
+    ObjectRecallSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _objectRecall.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardObjectRecall(ObjectRecallSession session) =>
+      _transaction((db) => _objectRecall.discard(db, session));
+
+  @override
   Future<AnagramSession?> activeAnagram() async =>
       _anagrams.active(await _connect());
 

@@ -32,6 +32,8 @@ import '../../games/math/quick_addition_session.dart';
 import '../../games/math/quick_subtraction_rules.dart';
 import '../../games/math/quick_subtraction_session.dart';
 import '../../games/memory/card_match_rules.dart';
+import '../../games/memory/object_recall_rules.dart';
+import '../../games/memory/object_recall_session.dart';
 import '../../games/memory/card_match_session.dart';
 import '../../games/memory/memory_grid_rules.dart';
 import '../../games/memory/memory_session_store.dart';
@@ -258,6 +260,7 @@ final class MemorySqlStore
       shapeSequenceSessions: await _shapeSequences.export(db),
       taskSwitchingSessions: await _taskSwitches.export(db),
       anagramSessions: await _anagrams.export(db),
+      objectRecallSessions: await _objectRecall.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -325,6 +328,12 @@ final class MemorySqlStore
       backup.waterSessions,
       mode,
       _shouldAdvanceOrdered<WaterSession>,
+    );
+    final objectRecall = await _objectRecall.restore(
+      db,
+      backup.objectRecallSessions,
+      mode,
+      _shouldAdvanceOrdered<ObjectRecallSession>,
     );
     final anagram = await _anagrams.restore(
       db,
@@ -468,6 +477,7 @@ final class MemorySqlStore
       shapeSequence,
       taskSwitching,
       anagram,
+      objectRecall,
       dual,
       assessment,
     ];

@@ -28,6 +28,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.dual => copy.dualTitle,
     GameDefinition.taskSwitching => copy.taskSwitchingTitle,
     GameDefinition.anagram => copy.anagramTitle,
+    GameDefinition.objectRecall => copy.objectRecallTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -56,6 +57,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.dual => copy.dualPlay,
     GameDefinition.taskSwitching => copy.taskSwitchingPlay,
     GameDefinition.anagram => copy.anagramPlay,
+    GameDefinition.objectRecall => copy.objectRecallPlay,
   };
 }
 

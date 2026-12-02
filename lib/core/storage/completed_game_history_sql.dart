@@ -11,7 +11,8 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
                        '${OddOneOutDeck.gameId}', '${SudokuPuzzle.gameId}', '${FocusTargetDeck.gameId}',
                        '${VisualSearchDeck.gameId}', '${SubtractionDeck.gameId}', '${MultiplicationDeck.gameId}',
                        '${CubeCountingDeck.gameId}', '${QuickMatchDeck.gameId}', '${HanoiPuzzle.gameId}',
-                       '${ShapeSequenceDeck.gameId}', '${SwitchingDeck.gameId}', '${AnagramDeck.gameId}')
+                       '${ShapeSequenceDeck.gameId}', '${SwitchingDeck.gameId}', '${AnagramDeck.gameId}',
+                       '${ObjectRecallDeck.gameId}')
       AND json_type(snapshot, '\$.activeMs') = 'integer'
       AND json_extract(snapshot, '\$.activeMs') BETWEEN 0 AND ${ActiveTrainingClock.maxMilliseconds}
     THEN json_extract(snapshot, '\$.activeMs') END
@@ -257,6 +258,10 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
       ),
       GameDefinition.anagram => (
         score: _anagrams._decodeRow(row).replay().points,
+        timed: false,
+      ),
+      GameDefinition.objectRecall => (
+        score: _objectRecall._decodeRow(row).replay().points,
         timed: false,
       ),
       GameDefinition.shapeSequence => (

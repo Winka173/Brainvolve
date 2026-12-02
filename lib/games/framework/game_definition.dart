@@ -14,6 +14,7 @@ import '../memory/card_match_rules.dart';
 import '../memory/memory_grid_rules.dart';
 import '../memory/memory_session_store.dart';
 import '../memory/sequence_recall_rules.dart';
+import '../memory/object_recall_rules.dart';
 import '../multitasking/dual_task_rules.dart';
 import '../multitasking/task_switching_rules.dart';
 import '../patterns/pattern_matrix_rules.dart';
@@ -288,6 +289,16 @@ enum GameDefinition {
     generatorVersion: AnagramDeck.generatorVersion,
     scoreVersion: AnagramRun.scoreVersion,
     cues: {GameCue.glyph, GameCue.word},
+    dailyTraining: false,
+  ),
+  objectRecall(
+    ObjectRecallDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.memory,
+    secondary: {SkillAxis.attention, SkillAxis.spatial},
+    generatorVersion: ObjectRecallDeck.generatorVersion,
+    scoreVersion: ObjectRecallRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.icon},
     dailyTraining: false,
   );
 

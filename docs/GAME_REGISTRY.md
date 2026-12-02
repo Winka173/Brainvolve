@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Zero games have passed the production acceptance gates. The required premium catalog has 130 games. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Object Recall has verified gameplay in a debug preview and a locked mobile release route. The remaining 129 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -27,6 +27,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | PAT02 | Patterns | Shape Sequence | Free | Choose the next tile in a stated repeating rhythm by comparing its shape, count and optional fill. |
 | MUL09 | Multitasking | Task Switching | Free | Classify numbers under two explicitly cued rules with separate accuracy for changed and repeated rules. |
 | LAN02 | Language | Anagram | Free | Rearrange every letter in a scrambled tray and accept each intended word of the same grapheme multiset. |
+| MEM04 | Memory | Object Recall | Premium, locked | Study exact illustrated objects, then select them from a mix of familiar and near-match choices. |
 | PAT01 | Patterns | Pattern Matrix | Free | Three fixed tiers, independently unique shape, quantity and fill matrices, per-attribute explanations and saved answers. |
 | MUL01 | Multitasking | Dual Task | Free | Concurrent spatial matching and parity, separate accuracy, misses and timing metrics, untimed practice and saved pairs. |
 
@@ -187,6 +188,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Arrange every tile exactly once. Equal visible letters remain separate selectable tiles. Tiles may be removed in any order before submission. The complete word is scored against every exact match in the selected-language lexicon. [Grapheme rules](../lib/games/language/anagram_rules.dart)
 - Starter, Standard and Advanced use 5, 7 and 9 trays. English word lengths are 3, 4–5 and 6–7. Vietnamese lengths are 2, 3 and 4–5. Standard always includes a tray with several accepted answers. The initial arrangement never forms an accepted word. The locale and partial tray are durable. [6,000-deck oracle](../test/anagram_rules_test.dart) · [Portable checkpoint](../test/anagram_storage_test.dart)
 - Chrome independently graded every answer, preserved two selected letters offline, transferred an 86/100 result and accepted both Vietnamese practice words. Android solved all five Starter trays and recovered the partial tray and 100/100 result. Independent linguistic review of the curated English and Vietnamese vocabulary is open. [Recovered tray](audit-evidence/web-anagram-recovered-en.png) · [Vietnamese practice](audit-evidence/web-anagram-practice-vi-dark.png) · [Android result](audit-evidence/android-anagram-result.png)
+
+## MEM04 Object Recall
+
+- Study three, four or five objects and hide them. The required delay is one, two or three seconds, after which the player selects the studied identities. Look-alikes share the same silhouette and differ in high-contrast marks. Original line illustrations cover eight object types. [Game rules](../lib/games/memory/object_recall_rules.dart) · [Illustrations](../lib/games/memory/object_recall_art.dart)
+- Score v1 is the rounded fraction of targets recognized across the whole session. Exact concealment and selections survive replay. Reopening a concealed round restarts its short wait with the objects still hidden. [Independent oracle](../test/object_recall_rules_test.dart) · [SQLite and v18 transfer](../test/object_recall_storage_test.dart)
+- Chrome debug preview verified 100/100, concealed and partial selection recovery, and dark Vietnamese practice. Android release verified the mobile catalog lock. [Debug result](audit-evidence/preview-object-recall-result-en.png) · [Vietnamese practice](audit-evidence/preview-object-recall-practice-vi-dark.png) · [Android lock](audit-evidence/android-object-recall-locked.png)
 
 ## MUL01 Dual Task
 
