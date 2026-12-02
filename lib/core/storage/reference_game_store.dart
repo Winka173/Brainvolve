@@ -515,6 +515,7 @@ mixin _ReferenceGameStore
     required int seed,
     required DualTier tier,
     required bool timed,
+    bool measureActiveTime = false,
   }) => _transaction(
     (db) => _dualSessions.begin(
       db,
@@ -524,16 +525,30 @@ mixin _ReferenceGameStore
         tier: tier,
         timed: timed,
         rounds: const [],
+        activeMs: measureActiveTime ? 0 : null,
       ),
     ),
   );
 
   @override
-  Future<DualSession> saveDual(DualSession previous, DualResult result) {
+  Future<DualSession> saveDual(
+    DualSession previous,
+    DualResult result, {
+    int? activeMs,
+  }) {
     final next = previous.advance(
       result,
       DateTime.now().millisecondsSinceEpoch,
+      measuredMs: activeMs,
     );
+    return _transaction(
+      (db) => _dualSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<DualSession> saveDualActiveTime(DualSession previous, int activeMs) {
+    final next = previous.withActiveTime(activeMs);
     return _transaction(
       (db) => _dualSessions.save(db, previous, next, next.isPrefixOf),
     );

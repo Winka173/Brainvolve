@@ -21,6 +21,7 @@ MEASURED_GAMES = {
     "word": ("LAN01", "Word Builder", 14),
     "water": ("PRB02", "Water Sort", 15),
     "pattern": ("PAT01", "Pattern Matrix", 16),
+    "dual": ("MUL01", "Dual Task", 17),
 }
 
 
@@ -77,7 +78,7 @@ def run(serial, evidence, required_games, require_garden, require_progression, r
     # Pass the generated document name as a single shell argument, even with an SAF suffix.
     details = json.loads(adb("shell", "cat", f"'{DOWNLOADS}/{filename}'"))
     version = details["version"]
-    assert details["format"] == "cognivia-progress" and 4 <= version <= 16
+    assert details["format"] == "cognivia-progress" and 4 <= version <= 17
     assert details["sha256"] == hashlib.sha256(details["payload"].encode()).hexdigest()
     payload = json.loads(details["payload"])
     assert set(payload["games"]) == {"MEM01", "LOG01", "ATT02", "MAT01", "SPA01", "SPD01", "LAN01", "PRB02", "PAT01", "MUL01"}

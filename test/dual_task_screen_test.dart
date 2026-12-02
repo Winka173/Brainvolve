@@ -64,12 +64,15 @@ void main() {
     expect(find.text('Answer recorded'), findsOneWidget);
     await tester.tap(find.byTooltip('Pause'));
     await tester.pumpAndSettle();
+    expect(store.active!.revision, 0);
+    expect(store.active!.activeMs, cue.leadMs);
     now += 9000;
     await tester.pump(const Duration(seconds: 9));
     await _click(tester, 'Resume');
     await _click(tester, cue.lead == DualChannel.number ? spatial : number);
     expect(find.text('Correct'), findsNWidgets(2));
     final pair = store.active!.rounds.single;
+    expect(store.active!.activeMs, cue.leadMs);
     final beforePause = cue.lead == DualChannel.spatial
         ? pair.spatial
         : pair.number;
@@ -107,6 +110,36 @@ void main() {
       expect(pair.number.latencyMs, isNull);
     },
   );
+
+  testWidgets('self-paced pair preserves only visible time through recovery', (
+    tester,
+  ) async {
+    final store = _Store();
+    var now = 0;
+    await _open(tester, store, nowMs: () => now);
+    await _click(tester, 'Start dual task');
+    final cue = store.active!.replay().cue;
+    now += 750;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    await tester.pumpAndSettle();
+    expect(store.active!.activeMs, 750);
+    expect(store.active!.revision, 0);
+    now += 10000;
+    await tester.pumpWidget(const SizedBox.shrink());
+    await _open(tester, store, nowMs: () => now);
+    await _click(tester, 'Resume');
+    now += 250;
+    await _click(tester, cue.number.isOdd ? 'Odd' : 'Even');
+    now += 500;
+    await _click(
+      tester,
+      cue.target == cue.signal ? 'Same position' : 'Different positions',
+    );
+    expect(find.text('Correct'), findsNWidgets(2));
+    expect(store.active!.activeMs, 1500);
+    expect(store.active!.rounds.single.spatial.latencyMs, isNull);
+    expect(store.active!.rounds.single.number.latencyMs, isNull);
+  });
 }
 
 Future<void> _open(
@@ -150,17 +183,23 @@ class _Store implements DualSessionStore {
     required int seed,
     required DualTier tier,
     required bool timed,
+    bool measureActiveTime = false,
   }) async => active ??= DualSession(
     id: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
     seed: seed,
     tier: tier,
     timed: timed,
     rounds: const [],
+    activeMs: measureActiveTime ? 0 : null,
   );
 
   @override
-  Future<DualSession> saveDual(DualSession previous, DualResult result) async {
-    final next = previous.advance(result, 10);
+  Future<DualSession> saveDual(
+    DualSession previous,
+    DualResult result, {
+    int? activeMs,
+  }) async {
+    final next = previous.advance(result, 10, measuredMs: activeMs);
     if (next.completedMs == null) {
       active = next;
     } else {
@@ -169,6 +208,12 @@ class _Store implements DualSessionStore {
     }
     return next;
   }
+
+  @override
+  Future<DualSession> saveDualActiveTime(
+    DualSession previous,
+    int activeMs,
+  ) async => active = previous.withActiveTime(activeMs);
 
   @override
   Future<void> discardDual(DualSession session) async => active = null;

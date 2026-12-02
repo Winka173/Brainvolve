@@ -7,6 +7,7 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/active_training_clock.dart';
 import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
 import 'dual_task_panels.dart';
@@ -34,6 +35,7 @@ class DualTaskScreen extends StatefulWidget {
 class _DualTaskScreenState
     extends SessionStorageState<DualTaskScreen, DualSessionConflict> {
   final _clock = Stopwatch()..start();
+  late final _trainingTime = ActiveTrainingClock(elapsedMilliseconds: _now);
   final _visible = <DualChannel>{};
   final _scroll = ScrollController();
   late final AppLifecycleListener _lifecycle;
@@ -51,6 +53,7 @@ class _DualTaskScreenState
   Timer? _timer;
   int? _started;
   int _spent = 0;
+  bool _leaving = false;
 
   int _now() => widget.nowMs?.call() ?? _clock.elapsedMilliseconds;
   int get _elapsed => _spent + (_started == null ? 0 : _now() - _started!);
@@ -67,6 +70,7 @@ class _DualTaskScreenState
   @override
   void dispose() {
     _timer?.cancel();
+    _trainingTime.stop();
     _lifecycle.dispose();
     _scroll.dispose();
     _clock.stop();
@@ -86,6 +90,7 @@ class _DualTaskScreenState
         _restore(active);
       } else {
         _reset();
+        _trainingTime.restore(null);
         _session = null;
         _run = null;
         _stage = _Stage.setup;
@@ -103,6 +108,7 @@ class _DualTaskScreenState
 
   void _restore(DualSession session) {
     _reset();
+    _trainingTime.restore(session.activeMs);
     _session = session;
     _run = session.replay();
     _seed = session.seed;
@@ -114,6 +120,7 @@ class _DualTaskScreenState
   }
 
   void _startPractice() {
+    _trainingTime.restore(null);
     _practice = true;
     _run = DualRun(seed: 42, tier: DualTier.starter, timed: false);
     _beginPair();
@@ -124,6 +131,7 @@ class _DualTaskScreenState
       seed: _seed,
       tier: _tier,
       timed: _timed,
+      measureActiveTime: true,
     );
     if (!mounted) return;
     final same =
@@ -165,6 +173,7 @@ class _DualTaskScreenState
         return;
       }
       _started ??= _now();
+      _trainingTime.start();
       final present = _visible
           .where((channel) => !trial.isPresented(channel))
           .toList();
@@ -187,11 +196,12 @@ class _DualTaskScreenState
     setState(() => trial.expire(elapsed));
     if (trial.result case final result?) {
       _freeze();
+      final activeMs = _trainingTime.stop();
       if (_practice) {
         setState(() => _grade = DualRun.grade(trial.cue, result));
         _playPairFeedback();
       } else {
-        _savePair(result);
+        _savePair(result, activeMs);
       }
       return;
     }
@@ -224,16 +234,23 @@ class _DualTaskScreenState
     _refresh(trial);
   }
 
-  Future<void> _savePair(DualResult result) => _write(() async {
-    final saved = await widget.store.saveDual(_session!, result);
-    if (!mounted) return;
-    setState(() {
-      _session = saved.completedMs == null ? saved : null;
-      if (saved.completedMs != null) _latest = saved;
-      _grade = _run!.record(result);
+  Future<void> _savePair(DualResult result, int? activeMs) {
+    final session = _session!;
+    return _write(() async {
+      final saved = await widget.store.saveDual(
+        session,
+        result,
+        activeMs: activeMs,
+      );
+      if (!mounted) return;
+      setState(() {
+        _session = saved.completedMs == null ? saved : null;
+        if (saved.completedMs != null) _latest = saved;
+        _grade = _run!.record(result);
+      });
+      if (_stage == _Stage.active) _playPairFeedback();
     });
-    if (_stage == _Stage.active) _playPairFeedback();
-  });
+  }
 
   void _playPairFeedback() => FeedbackAudio.outcome(
     context,
@@ -246,14 +263,27 @@ class _DualTaskScreenState
     _timer?.cancel();
   }
 
-  void _pause() {
+  Future<void> _pause() async {
     if (_stage != _Stage.active) return;
     _freeze();
+    final activeMs = _trainingTime.stop();
     _trial?.interrupt();
     setState(() => _stage = _Stage.paused);
+    final session = _session;
+    if (session == null ||
+        activeMs == null ||
+        activeMs == session.activeMs ||
+        storageLocked) {
+      return;
+    }
+    await _write(() async {
+      final saved = await widget.store.saveDualActiveTime(session, activeMs);
+      if (mounted) _session = saved;
+    });
   }
 
   void _resume() {
+    if (!_foreground || storageLocked) return;
     final trial = _trial;
     if (trial == null) {
       _beginPair(recovered: _restored);
@@ -261,6 +291,15 @@ class _DualTaskScreenState
     }
     setState(() => _stage = _Stage.active);
     if (_grade == null) _registerVisible(trial);
+  }
+
+  Future<void> _leave() async {
+    if (_leaving || storageLocked || _stage != _Stage.active) return;
+    _leaving = true;
+    await _pause();
+    if (!mounted) return;
+    _leaving = false;
+    if (saveStatus == null) Navigator.pop(context);
   }
 
   void _advance() {
@@ -304,6 +343,7 @@ class _DualTaskScreenState
       if (!mounted) return;
       setState(() {
         _reset();
+        _trainingTime.restore(null);
         _session = null;
         _run = null;
         _stage = _Stage.setup;
@@ -314,8 +354,13 @@ class _DualTaskScreenState
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    return PopScope(
-      canPop: !storageBusy,
+    return PopScope<void>(
+      canPop:
+          !storageLocked &&
+          (_stage != _Stage.active || _session?.activeMs == null),
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _leave();
+      },
       child: Scaffold(
         appBar: AppBar(
           title: Text(copy.dualTitle),

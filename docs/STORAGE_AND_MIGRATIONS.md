@@ -101,6 +101,8 @@ Backup version 15 adds optional `activeMs` to Water Sort. The bounded move histo
 
 Backup version 16 adds optional `activeMs` to Pattern Matrix. The current matrix and decisions replay from the original generator and scoring versions, while background and pause can save elapsed time at the existing revision. [Pattern Matrix transfer](../test/pattern_matrix_storage_test.dart)
 
+Backup version 17 adds optional `activeMs` to scored Dual Task in both modes. Both channel choices and latency samples retain their prior format. All ten reference titles can now export measured time. SQLite schema remains v13 and older archives continue to decode. [Dual Task transfer](../test/dual_task_storage_test.dart)
+
 For any measured reference checkpoint, an exact write retry matches both the game decision and committed time. The store rejects a stale elapsed total through the same typed conflict as a stale answer. [Measured retry finding](PRODUCTION_AUDIT.md#aud-043)
 
 An identical merge can be retried without inserting duplicate sessions. Memory Grid, Color Conflict, Quick Addition, Mental Rotation and Reaction Tap keep the more advanced checkpoint when the ordered input history matches. A Logic Grid edit can advance a matching untouched puzzle. Two Logic Grid copies with different edits cannot establish which choices were overwritten and abort the merge. A different unfinished local session takes precedence within its game. Replace deletes the covered local rows and imports all validated rows in one SQLite transaction. Tests recovered the previous snapshot after a write failure, an inter-game restore conflict and a controlled SQLite page quota failure. [Restore tests](../test/progress_backup_test.dart)

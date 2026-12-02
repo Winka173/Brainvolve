@@ -190,7 +190,8 @@ final class ProgressBackup {
   }
 
   static const format = 'cognivia-progress';
-  static const latestVersion = 16;
+  static const latestVersion = 17;
+  static const patternTimeVersion = 16;
   static const waterTimeVersion = 15;
   static const wordTimeVersion = 14;
   static const reactionTimeVersion = 13;
@@ -252,6 +253,8 @@ final class ProgressBackup {
       waterSessions?.any((session) => session.activeMs != null) ?? false;
   late final bool _hasPatternTime =
       patternSessions?.any((session) => session.activeMs != null) ?? false;
+  late final bool _hasDualTime =
+      dualSessions?.any((session) => session.activeMs != null) ?? false;
   late final Map<String, List<ReferenceSession>> _referenceGames = {
     LogicPuzzle.gameId: ?logicSessions,
     ColorConflictDeck.gameId: ?colorSessions,
@@ -264,8 +267,10 @@ final class ProgressBackup {
     DualRun.gameId: ?dualSessions,
   };
 
-  int get version => _hasPatternTime
+  int get version => _hasDualTime
       ? latestVersion
+      : _hasPatternTime
+      ? patternTimeVersion
       : _hasWaterTime
       ? waterTimeVersion
       : _hasWordTime
@@ -522,13 +527,16 @@ final class ProgressBackup {
         continue;
       }
       if (value['game'] == PatternPuzzle.gameId) {
-        if (version < latestVersion && value.containsKey('activeMs')) {
+        if (version < patternTimeVersion && value.containsKey('activeMs')) {
           throw const FormatException('Unexpected Pattern Matrix time scope.');
         }
         patterns.add(PatternSession.decode(value));
         continue;
       }
       if (value['game'] == DualRun.gameId) {
+        if (version < latestVersion && value.containsKey('activeMs')) {
+          throw const FormatException('Unexpected Dual Task time scope.');
+        }
         dual.add(DualSession.decode(value));
         continue;
       }
@@ -603,9 +611,13 @@ final class ProgressBackup {
         !water.any((session) => session.activeMs != null)) {
       throw const FormatException('Missing Water Sort time scope.');
     }
-    if (version == latestVersion &&
+    if (version == patternTimeVersion &&
         !patterns.any((session) => session.activeMs != null)) {
       throw const FormatException('Missing Pattern Matrix time scope.');
+    }
+    if (version == latestVersion &&
+        !dual.any((session) => session.activeMs != null)) {
+      throw const FormatException('Missing Dual Task time scope.');
     }
     return ProgressBackup._(
       memory,

@@ -238,6 +238,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
         seed: seed,
         tier: DualTier.starter,
         timed: false,
+        measureActiveTime: true,
       )).id,
       GameDefinition.reaction => throw StateError(
         'Daily Training requires self-paced play.',

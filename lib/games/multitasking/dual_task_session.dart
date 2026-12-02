@@ -1,3 +1,4 @@
+import '../framework/active_training_clock.dart';
 import '../framework/reference_session.dart';
 import 'dual_task_rules.dart';
 
@@ -8,8 +9,14 @@ abstract interface class DualSessionStore {
     required int seed,
     required DualTier tier,
     required bool timed,
+    bool measureActiveTime = false,
   });
-  Future<DualSession> saveDual(DualSession previous, DualResult result);
+  Future<DualSession> saveDual(
+    DualSession previous,
+    DualResult result, {
+    int? activeMs,
+  });
+  Future<DualSession> saveDualActiveTime(DualSession previous, int activeMs);
   Future<void> discardDual(DualSession session);
 }
 
@@ -17,7 +24,8 @@ final class DualSessionConflict implements Exception {
   const DualSessionConflict();
 }
 
-final class DualSession implements OrderedReferenceSession<DualSession> {
+final class DualSession
+    implements OrderedReferenceSession<DualSession>, MeasuredReferenceSession {
   DualSession({
     required this.id,
     required this.seed,
@@ -25,12 +33,16 @@ final class DualSession implements OrderedReferenceSession<DualSession> {
     required this.timed,
     required Iterable<DualResult> rounds,
     this.completedMs,
+    this.activeMs,
   }) : rounds = List.unmodifiable(rounds) {
     final completion = completedMs;
     if (!_validId.hasMatch(id) ||
         seed < 1 ||
         seed > DualRun.maxSeed ||
         revision > tier.rounds ||
+        (activeMs != null &&
+            (activeMs! < 0 ||
+                activeMs! > ActiveTrainingClock.maxMilliseconds)) ||
         (revision == tier.rounds) != (completion != null) ||
         (completion != null &&
             (completion < 0 || completion > 253402300799999))) {
@@ -65,8 +77,11 @@ final class DualSession implements OrderedReferenceSession<DualSession> {
     final revision = row['revision'];
     final rounds = row['rounds'];
     final completion = row['completedMs'];
-    if (row.length != _fields.length ||
-        !row.keys.every(_fields.contains) ||
+    final hasActiveTime = row.containsKey('activeMs');
+    final activeMs = row['activeMs'];
+    if (row.length != _fields.length + (hasActiveTime ? 1 : 0) ||
+        !_fields.every(row.containsKey) ||
+        (hasActiveTime && activeMs is! int) ||
         row['game'] != DualRun.gameId ||
         row['generatorVersion'] != DualRun.generatorVersion ||
         row['scoreVersion'] != DualRun.scoreVersion ||
@@ -88,6 +103,7 @@ final class DualSession implements OrderedReferenceSession<DualSession> {
       timed: timed,
       rounds: rounds.map(_decodeRound),
       completedMs: completion as int?,
+      activeMs: activeMs as int?,
     );
   }
 
@@ -115,6 +131,8 @@ final class DualSession implements OrderedReferenceSession<DualSession> {
 
   @override
   final int? completedMs;
+  @override
+  final int? activeMs;
 
   @override
   int get revision => rounds.length;
@@ -127,7 +145,7 @@ final class DualSession implements OrderedReferenceSession<DualSession> {
     return run;
   }
 
-  DualSession advance(DualResult result, int now) {
+  DualSession advance(DualResult result, int now, {int? measuredMs}) {
     if (completedMs != null) throw const DualSessionConflict();
     return DualSession(
       id: id,
@@ -136,7 +154,28 @@ final class DualSession implements OrderedReferenceSession<DualSession> {
       timed: timed,
       rounds: [...rounds, result],
       completedMs: revision + 1 == tier.rounds ? now : null,
+      activeMs: measuredMs == null ? activeMs : _checkedTime(measuredMs),
     );
+  }
+
+  DualSession withActiveTime(int measuredMs) {
+    if (completedMs != null) throw const DualSessionConflict();
+    return DualSession(
+      id: id,
+      seed: seed,
+      tier: tier,
+      timed: timed,
+      rounds: rounds,
+      activeMs: _checkedTime(measuredMs),
+    );
+  }
+
+  int _checkedTime(int measuredMs) {
+    final baseline = activeMs;
+    if (baseline == null || measuredMs < baseline) {
+      throw const DualSessionConflict();
+    }
+    return measuredMs;
   }
 
   @override
@@ -174,5 +213,6 @@ final class DualSession implements OrderedReferenceSession<DualSession> {
         ],
     ],
     'completedMs': completedMs,
+    'activeMs': ?activeMs,
   };
 }

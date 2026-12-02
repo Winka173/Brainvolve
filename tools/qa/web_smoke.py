@@ -1,4 +1,4 @@
-"""Exercise the built Flutter app in an isolated Chrome session."""
+"""Exercise the built Flutter app in an isolated browser context."""
 
 import argparse
 import functools
@@ -253,7 +253,7 @@ def run(browser, url, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", default="build/web")
-    parser.add_argument("--browser", default="chrome", choices=("chrome", "msedge"))
+    parser.add_argument("--browser", default="chrome", choices=("chrome", "msedge", "firefox"))
     parser.add_argument("--evidence", default="build/audit-evidence")
     args = parser.parse_args()
     build = Path(args.build).resolve()
@@ -266,7 +266,9 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as playwright:
-                browser = playwright.chromium.launch(channel=args.browser, headless=True)
+                browser = (playwright.firefox.launch(headless=True)
+                           if args.browser == "firefox"
+                           else playwright.chromium.launch(channel=args.browser, headless=True))
                 print(args.browser, browser.version, flush=True)
                 run(browser, f"http://127.0.0.1:{server.server_port}/", output)
         finally:

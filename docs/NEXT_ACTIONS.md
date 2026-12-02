@@ -10,12 +10,12 @@ Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Gri
 
 1. Run `flutter pub get --offline`, `flutter gen-l10n`, and `flutter test --no-pub --coverage --reporter expanded` at the workspace root. Use ordinary `flutter pub get` if the pub cache is empty. The verified versions are Flutter 3.44.9 and Dart 3.12.2. Keep the Windows release build and the Flutter native test run sequential because both use the SQLite native asset staging directory.
 2. All ten reference screens share checkpoint serialization and typed failure recovery. Pattern Matrix, Dual Task and Memory Grid retain the exact pending operation for retry. Shared setup, pause and result orchestration still needs work. Keep the per-game scoring clocks independent. [Lifecycle finding](PRODUCTION_AUDIT.md#aud-037)
-3. Extend measured time to both Dual Task modes. Keep active time independent of both response clocks and preserve the restored-cue exclusions. Nine reference titles contribute measured time. Use the existing Insights, CSV, JSON and archive flows. [Lifecycle finding](PRODUCTION_AUDIT.md#aud-037) · [Insights finding](PRODUCTION_AUDIT.md#aud-028)
+3. Stress-test long offline histories and backup limits for the ten reference games. Check mixed historical formats, score and active-time replay, transaction rollback, and restoration after interrupted imports. All ten reference titles now contribute measured time. Use the existing Insights, CSV, JSON and archive flows. [Lifecycle finding](PRODUCTION_AUDIT.md#aud-037) · [Insights finding](PRODUCTION_AUDIT.md#aud-028)
 4. Verify notification permission, delivery and cancellation on Apple hardware after compiling the runner on macOS. Android reminder evidence and the Chrome unsupported-state check are under AUD-041. Keep future assessment measures separate from ordinary play and validate comparable conditions before adding skills. [Onboarding finding](PRODUCTION_AUDIT.md#aud-041) · [Assessment scoring](SCORING_MODEL.md#arithmetic-assessment)
 5. Extend the verified Memory Grid and Quick Addition advisory policies after human calibration. Chrome verifies promotion, manual override and recovery from real Quick Addition play. [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md)
 6. Review each playable game against the §23 reference acceptance gates before expanding beyond the ten reference titles. Advanced trends and broader modes remain open. [Reference review matrix](REFERENCE_ACCEPTANCE.md)
 
-The native v14 archive and the recovered Android Insights summary account for 360,667 ms from seven measured sessions among 20 completions. The prior v13 run matched both history formats byte-for-field. Chrome independently verified Water Sort in v15 and offline Insights. The exact-retry regressions exercise Quick Addition, Logic Grid and Color Conflict using the real SQLite store. [Latest verification](QA_REPORT.md) · [Shared write finding](PRODUCTION_AUDIT.md#aud-043)
+The native v17 archive, both actual history files and recovered Android Insights agree on 432,277 ms from ten measured sessions among 23 completions. On the same QA profile, pass `--expected-active-ms 432277` to the history harness before creating new scored runs. Chrome independently verified both Dual Task modes. The Windows transfer passed at the Word Builder build. Later reruns reached the native picker and then lost foreground focus. [Latest verification](QA_REPORT.md) · [Shared write finding](PRODUCTION_AUDIT.md#aud-043)
 
 ## Reproduce verified checks
 
@@ -74,9 +74,12 @@ python tools/qa/android_backup_smoke.py --emulator emulator-5558 --require-compl
 python tools/qa/android_backup_smoke.py --emulator emulator-5558 --require-completed MEM01 MAT01 LOG01 ATT02 SPA01 SPD01 LAN01 --require-active-time --require-addition-time --require-logic-time --require-color-time --require-rotation-time --require-reaction-time --require-word-time --require-assessment
 python tools/qa/android_backup_smoke.py --emulator emulator-5558 --require-completed MEM01 MAT01 LOG01 ATT02 SPA01 SPD01 LAN01 PRB02 --require-active-time --require-addition-time --require-logic-time --require-color-time --require-rotation-time --require-reaction-time --require-word-time --require-water-time --require-assessment
 python tools/qa/android_backup_smoke.py --emulator emulator-5558 --require-completed PAT01 --require-pattern-time --require-assessment
+python tools/qa/android_backup_smoke.py --emulator emulator-5558 --require-completed MEM01 MAT01 LOG01 ATT02 SPA01 SPD01 LAN01 PRB02 PAT01 MUL01 --require-active-time --require-addition-time --require-logic-time --require-color-time --require-rotation-time --require-reaction-time --require-word-time --require-water-time --require-pattern-time --require-dual-time --require-assessment
 python tools/build_web.py
 python tools/qa/web_smoke.py
 python tools/qa/web_smoke.py --browser msedge
+python -m playwright install firefox
+python tools/qa/web_smoke.py --browser firefox
 python tools/qa/web_offline_smoke.py
 python tools/qa/logic_grid_smoke.py
 python tools/qa/logic_grid_smoke.py --observe-active-time
@@ -137,6 +140,6 @@ python tools/qa/windows_picker_probe.py --exe build/windows/x64/runner/Release/c
 ## Release blockers still open
 
 - Catalog and modes are incomplete. Ten playable games leave 145 required mechanics and 15 more free games.
-- Ten games passed backup and recovery. Migration to schema v13, scoped backups through v16, confirmed user reset and Chrome offline relaunch passed. Broader browser and physical-device coverage remain open.
+- Ten games passed backup and recovery. Migration to schema v13, scoped backups through v17, confirmed user reset and Chrome offline relaunch passed. Broader browser and physical-device coverage remain open.
 - Subscription products, sandbox accounts, owner-approved identifiers, production signing, trademark/legal materials, and store submissions remain external release steps. The Android store bundle path passed with a disposable certificate. Local QA APKs use the debug certificate and a `-qa` version. [Signing instructions](ANDROID_SIGNING.md)
 - Physical device audio, screen readers, input timing, frame profiles, native-speaker review, end-to-end progression and garden verification, and the production coverage matrix are pending.

@@ -38,3 +38,5 @@ Word Builder measures time while the scored tray is available for composition. I
 Water Sort measures decisions while the scored board is interactive. It keeps the accumulated time through a board restart and excludes the confirmation dialog, pause, storage write and solved screen. The board state, move count and undo behavior use their original rules. [Water Sort lifecycle tests](../test/water_sort_screen_test.dart)
 
 Pattern Matrix measures time spent on the open puzzle. Leaving the foreground pauses and checkpoints the current unsolved puzzle. The clock stops before grading and excludes the explanation, practice and time outside the foreground. [Pattern Matrix lifecycle tests](../test/pattern_matrix_screen_test.dart)
+
+Dual Task measures active time from presentation of the first cue through completion of both channels or pause. A time-only checkpoint retains the foreground interval without committing the unfinished pair. Deadline and reaction-time eligibility use the existing channel clocks. Both speed modes now contribute to training duration. [Dual Task lifecycle tests](../test/dual_task_screen_test.dart)

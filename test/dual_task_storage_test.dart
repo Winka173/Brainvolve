@@ -14,6 +14,63 @@ DualResult _correct(DualCue cue) => (
 
 void main() {
   test(
+    'v17 preserves activity and independent metrics for both modes',
+    () async {
+      final source = MemorySqlStore(NativeDatabase.memory());
+      final target = MemorySqlStore(NativeDatabase.memory());
+      addTearDown(source.close);
+      addTearDown(target.close);
+      for (final timed in [true, false]) {
+        final started = await source.startDual(
+          seed: 79,
+          tier: DualTier.starter,
+          timed: timed,
+          measureActiveTime: true,
+        );
+        var session = await source.saveDualActiveTime(started, 650);
+        while (session.completedMs == null) {
+          final correct = _correct(session.replay().cue);
+          final result = timed
+              ? correct
+              : (
+                  spatial: DualAttempt(correct.spatial.choice),
+                  number: DualAttempt(correct.number.choice),
+                );
+          session = await source.saveDual(
+            session,
+            result,
+            activeMs: session.activeMs! + 700,
+          );
+        }
+      }
+      final archive = ProgressBackup.decode(
+        (await source.exportProgress()).encode(),
+      );
+      expect(archive.version, 17);
+      await target.restoreProgress(archive, RestoreMode.merge);
+      expect(
+        (await target.restoreProgress(archive, RestoreMode.merge)).updated,
+        0,
+      );
+      final restored = (await target.exportProgress()).dualSessions!;
+      expect(restored.length, 2);
+      for (final session in restored) {
+        expect(session.activeMs, 6250);
+        final replay = session.replay();
+        expect(replay.points, 100);
+        expect(
+          replay.stats(DualChannel.spatial).medianMs,
+          session.timed ? 245 : null,
+        );
+        expect(
+          replay.stats(DualChannel.number).medianMs,
+          session.timed ? 671 : null,
+        );
+      }
+    },
+  );
+
+  test(
     'checkpoint and result recover both channel metrics from SQLite',
     () async {
       final directory = await Directory.systemTemp.createTemp('cognivia-dual-');

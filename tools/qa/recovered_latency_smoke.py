@@ -18,6 +18,7 @@ from dual_task_smoke import choices, decode
 from primary_navigation_smoke import tab
 from settings_smoke import click
 from training_setup_smoke import reveal, snapshot
+from training_time_smoke import verify_offline_activity
 from web_smoke import QuietHandler, button, enable_semantics, press, start_page
 
 
@@ -35,6 +36,8 @@ def export_row(page, game, timed=True):
     assert row["game"] == game and row["completedMs"] is not None and row["timed"] == timed
     if game == "ATT02":
         assert archive["version"] == 11 and row["activeMs"] > 0
+    if game == "MUL01":
+        assert archive["version"] == 17 and row["activeMs"] > 0
     return row
 
 
@@ -99,10 +102,12 @@ def play_color(page, evidence, timed=True):
     print("Chrome timed Color Conflict: 100/100. Backup marked the reloaded card ineligible and the other 11 responses eligible.")
 
 
-def play_dual(page, evidence):
+def play_dual(page, evidence, timed=True):
     title = "Play Dual Task"
     press(page, title)
-    enable_switch(page, "Timed cues")
+    if timed:
+        enable_switch(page, "Timed cues")
+    started = time.monotonic()
     press(page, "Start dual task")
 
     def visible_pair():
@@ -114,6 +119,10 @@ def play_dual(page, evidence):
         expect(page.get_by_text(f"Round {pair} of 8", exact=True)).to_be_visible()
         cues = visible_pair()
         if pair == 2:
+            page.wait_for_timeout(700)
+            press(page, "Pause")
+            expect(button(page, "Resume")).to_be_enabled()
+            page.wait_for_timeout(2400)
             page.reload(wait_until="domcontentloaded")
             enable_semantics(page)
             press(page, title)
@@ -125,11 +134,22 @@ def play_dual(page, evidence):
         press(page, "See results" if pair == 8 else "Next round")
     score = page.get_by_text("100 / 100", exact=True)
     expect(score).to_be_visible()
-    snapshot(page, score, "web-dual-task-restored-latency", evidence)
+    wall_ms = round((time.monotonic() - started) * 1000)
+    if timed:
+        snapshot(page, score, "web-dual-task-restored-latency", evidence)
     shown = re.findall(r"Median correct response: (\d+) ms", page.locator("body").aria_snapshot())
-    row = export_row(page, "MUL01")
+    row = export_row(page, "MUL01", timed)
     rounds = row["rounds"]
     assert len(rounds) == 8 and all(left is not None and right is not None for left, _, right, _ in rounds)
+    active_ms = row["activeMs"]
+    assert 700 <= active_ms <= wall_ms - 2200, (active_ms, wall_ms)
+    mode = "timed" if timed else "self-paced"
+    verify_offline_activity(page, active_ms, f"web-dual-task-active-time-{mode}", evidence)
+    print(f"Chrome Dual Task ({mode}): 100/100 and {active_ms} ms across {wall_ms} ms wall time in v17.")
+    if not timed:
+        assert not shown
+        assert all(left_ms is None and right_ms is None for _, left_ms, _, right_ms in rounds)
+        return
     assert [(left_ms is None, right_ms is None) for _, left_ms, _, right_ms in rounds] == (
         [(False, False), (True, True)] + [(False, False)] * 6
     )
@@ -146,7 +166,8 @@ def run(build, evidence):
         try:
             with sync_playwright() as playwright:
                 browser = playwright.chromium.launch(channel="chrome")
-                for play in (play_color, functools.partial(play_color, timed=False), play_dual):
+                for play in (play_color, functools.partial(play_color, timed=False),
+                             play_dual, functools.partial(play_dual, timed=False)):
                     page, external, errors = start_page(
                         browser, url, viewport={"width": 1260, "height": 900}, locale="en-US",
                     )
