@@ -467,6 +467,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
     GameDefinition.differenceHunt ||
     GameDefinition.symbolScanner ||
     GameDefinition.focusShift ||
+    GameDefinition.targetCounting ||
     GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
     GameDefinition.taskSwitching => TaskSwitchingScreen(
       initialSeed: _seed(SwitchingDeck.maxSeed),

@@ -18,11 +18,22 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 37,
+    "implementedPremiumGamesAwaitingAccess": 38,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "ATT08",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "source": "lib/games/attention/target_counting_screen.dart",
+      "evidence": "GAME_REGISTRY.md#att08-target-counting",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
     {
       "id": "ATT07",
       "access": "premium",
@@ -710,10 +721,10 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 421,
-    "latestVerificationDate": "2026-12-02",
+    "automatedTestsPassed": 425,
+    "latestVerificationDate": "2026-12-03",
     "generatedBoardsChecked": 15225,
-    "generatedDecksChecked": 168000,
+    "generatedDecksChecked": 171000,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
@@ -778,7 +789,8 @@
       "ATT04": {"hit": 152, "found": 152},
       "ATT05": {"hit": 92, "found": 92},
       "ATT06": {"hit": 118, "found": 118},
-      "ATT07": {"hit": 78, "found": 78}
+      "ATT07": {"hit": 78, "found": 78},
+      "ATT08": {"hit": 85, "found": 85}
     },
     "sharedCueRecallLineCoverage": {"hit": 54, "found": 55},
     "pureDomainCoverage": {
@@ -852,6 +864,7 @@
     "constraintPuzzle": "chrome_debug_preview_34_of_36_94_unique_rendered_arrangements_durable_swap_vi_clue_review_v18_android_release_lock",
     "codeBreaker": "chrome_debug_preview_3_guesses_87_independent_duplicate_feedback_opening_bounds_exact_draft_recovery_vi_practice_v18_android_release_lock",
     "balanceLogic": "chrome_debug_preview_7_of_8_88_unique_positive_solution_from_rendered_pans_exact_review_recovery_vi_practice_v18_android_release_lock",
+    "targetCounting": "chrome_ten_independent_sums_90_of_100_keyboard_touch_draft_recovery_3_34s_in_place_and_3_36s_reload_vietnamese_review_v18_unique_history_timing_android_release_lock",
     "focusShift": "chrome_10_switches_9_of_10_switched_4_of_4_repeated_93_previous_rule_error_recovery_vi_200_percent_v18_android_release_lock",
     "symbolScanner": "chrome_39_matches_1_miss_1_wrong_98_five_blank_rows_timed_reload_auto_advance_4_89_seconds_vi_200_percent_v18_android_release_lock",
     "differenceHunt": "chrome_seven_scene_pixel_comparisons_27_of_28_96_shared_mark_reload_vi_scene_retention_200_percent_v18_android_release_lock",
@@ -909,7 +922,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All 25 required free games are playable with Free Play and Practice. Thirty-seven premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory and all 20 Logic mechanics are implemented. Gameplay implementation remains for 93 premium games. Local Daily Training supports nine. No game has production acceptance.",
+      "evidence": "All 25 required free games are playable with Free Play and Practice. Thirty-eight premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory and all 20 Logic mechanics are implemented. Gameplay implementation remains for 92 premium games. Local Daily Training supports nine. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -981,7 +994,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "421 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Thirty-seven premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "425 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Thirty-eight premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -1330,6 +1343,15 @@
       "verification": "verified_vietnamese_200_percent_widget_and_narrow_chrome_review",
       "evidence": "Grading removed an earlier widget and remounted the comparison panel. Its stable key preserves the selected scene across grading. The Vietnamese regression reviews Scene B after choosing Scene B.",
       "report": "PRODUCTION_AUDIT.md#aud-053"
+    },
+    {
+      "id": "AUD-054",
+      "priority": "P2",
+      "title": "Resuming a timed choice session reused the pre-pause clock",
+      "status": "resolved",
+      "verification": "verified_same_tab_and_reload_timed_resume_in_chrome",
+      "evidence": "Persisting pause time updated the session while the displayed round retained a stale clock. Replaying the saved state preserves the remaining window. Chrome measured 3.34 seconds in place and 3.36 seconds after reload.",
+      "report": "PRODUCTION_AUDIT.md#aud-054"
     }
   ],
   "nextTask": {
@@ -1338,5 +1360,5 @@
     "details": "Use the verified 10001-session boundary, with assessed sessions, unfinished games, Garden and progression. Design bounded raw backup parts as a validated set with a transactional restore. Numbered score-history CSV and JSON export has independent verification under AUD-044.",
     "handoff": "NEXT_ACTIONS.md"
   },
-  "nextCatalogTask": {"id": "ATT08", "title": "Target Counting", "handoff": "NEXT_ACTIONS.md"}
+  "nextCatalogTask": {"id": "ATT09", "title": "Ignore the Noise", "handoff": "NEXT_ACTIONS.md"}
 }

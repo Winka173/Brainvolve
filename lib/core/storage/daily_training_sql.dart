@@ -291,6 +291,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.differenceHunt ||
       GameDefinition.symbolScanner ||
       GameDefinition.focusShift ||
+      GameDefinition.targetCounting ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

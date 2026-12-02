@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Thirty-seven premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory and all 20 Logic mechanics are implemented. The remaining 93 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Thirty-eight premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory and all 20 Logic mechanics are implemented. The remaining 92 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -17,6 +17,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LOG08 | Logic | Code Breaker | Premium, locked | Deduce a hidden code from exact and misplaced counts that respect repeated symbols. |
 | LOG09 | Logic | Balance Logic | Premium, locked | Solve one positive system of weight equations presented on balanced scales. |
 | ATT07 | Attention | Focus Shift | Premium, locked | Apply a changing visual criterion and reject the prior criterion after a switch. |
+| ATT08 | Attention | Target Counting | Premium, locked | Study and hide a garden before entering the exact total across matching patches. |
 | ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
@@ -448,6 +449,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Match shape, texture, quantity or frame. The tiers have exactly three, six or ten switches. Every change introduces one option that would have fit only the preceding cue. [Generator](../lib/games/attention/focus_shift_rules.dart) · [Independent cue checks](../test/focus_shift_rules_test.dart)
 - Score v1 counts correct selections. Results report switched and repeated-or-first accuracy separately. v18 retains the cue sequence and chosen wrong card. [Transfer proof](../test/focus_shift_storage_test.dart)
 - Chrome independently verified all 14 Advanced trials, detected ten visible changes and matched nine of ten switched and four of four other trials at 93/100. The prior-rule mistake recovered exactly. Android verified the release lock. [Recovered review](audit-evidence/preview-focus-shift-recovered-en.png) · [Vietnamese practice](audit-evidence/preview-focus-shift-practice-vi-dark.png)
+
+## ATT08 Target Counting
+
+- Count individual flowers, stones, mushroom spots, lantern slits, reeds or lily pads across matching garden patches. Three tiers grow from nine to sixteen patches and six to ten rounds. Self-paced play lets the player hide the garden when ready. Timed exposure lasts 5.2, 4.3 or 3.4 seconds. [Generator](../lib/games/attention/target_counting_rules.dart) · [Independent counts](../test/target_counting_rules_test.dart)
+- Score v1 counts exact submitted sums. The review highlights matching patches and shows their addition. Keyboard and touch digits, a saved numeric draft and the remaining active-time window work in both supported locales. v18 retains the mode, board, exposure state and every action. [Transfer and scoring proof](../test/target_counting_storage_test.dart)
+- Chrome independently graded ten displayed scenes, matched 90/100 with a deliberate wrong answer and recovered the draft. The garden hid after its remaining time both in place and after reload. Android verified the release lock. [Garden](audit-evidence/preview-target-counting-study-en.png) · [Recovered draft](audit-evidence/preview-target-counting-recovered-en.png) · [Vietnamese review](audit-evidence/preview-target-counting-practice-vi-dark.png)
 
 ## MUL01 Dual Task
 

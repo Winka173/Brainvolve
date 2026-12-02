@@ -245,7 +245,12 @@ class _ChoiceTrainingScreenState<
     }
     await _write(() async {
       final saved = await widget.actions.saveTime(active, time);
-      if (mounted) _active = saved;
+      if (mounted) {
+        setState(() {
+          _active = saved;
+          _run = saved.replay();
+        });
+      }
     });
   }
 

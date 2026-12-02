@@ -2549,6 +2549,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _focusShiftSessions.discard(db, session));
 
   @override
+  Future<TargetCountingSession?> activeTargetCounting() async =>
+      _targetCountingSessions.active(await _connect());
+
+  @override
+  Future<TargetCountingSession?> latestTargetCounting() async =>
+      _targetCountingSessions.latest(await _connect());
+
+  @override
+  Future<TargetCountingSession> startTargetCounting({
+    required int seed,
+    required TargetCountingTier tier,
+    required TargetCountingMode mode,
+  }) => _transaction(
+    (db) => _targetCountingSessions.begin(
+      db,
+      (id) => TargetCountingSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        mode: mode,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<TargetCountingSession> saveTargetCounting(
+    TargetCountingSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _targetCountingSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<TargetCountingSession> saveTargetCountingTime(
+    TargetCountingSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _targetCountingSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardTargetCounting(TargetCountingSession session) =>
+      _transaction((db) => _targetCountingSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

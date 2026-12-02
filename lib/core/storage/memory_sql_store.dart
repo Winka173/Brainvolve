@@ -109,6 +109,8 @@ import '../../games/attention/symbol_scanner_rules.dart';
 import '../../games/attention/symbol_scanner_session.dart';
 import '../../games/attention/focus_shift_rules.dart';
 import '../../games/attention/focus_shift_session.dart';
+import '../../games/attention/target_counting_rules.dart';
+import '../../games/attention/target_counting_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -369,6 +371,7 @@ final class MemorySqlStore
       differenceHuntSessions: await _differenceHuntSessions.export(db),
       symbolScannerSessions: await _symbolScannerSessions.export(db),
       focusShiftSessions: await _focusShiftSessions.export(db),
+      targetCountingSessions: await _targetCountingSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -598,6 +601,12 @@ final class MemorySqlStore
       backup.focusShiftSessions,
       mode,
       _shouldAdvanceOrdered<FocusShiftSession>,
+    );
+    final targetCounting = await _targetCountingSessions.restore(
+      db,
+      backup.targetCountingSessions,
+      mode,
+      _shouldAdvanceOrdered<TargetCountingSession>,
     );
     final symbolRecall = await _symbolRecalls.restore(
       db,
@@ -838,6 +847,7 @@ final class MemorySqlStore
       differenceHunt,
       symbolScanner,
       focusShift,
+      targetCounting,
       dual,
       assessment,
     ];

@@ -90,7 +90,8 @@
       "provenance": "Original procedural Flutter canvas garden illustrations",
       "review": "Chrome verified localized visual changes by comparing paired cell pixels.",
       "usedBy": [
-        "ATT05"
+        "ATT05",
+        "ATT08"
       ]
     },
     {

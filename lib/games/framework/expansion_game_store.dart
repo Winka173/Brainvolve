@@ -44,6 +44,7 @@ import '../attention/moving_target_session.dart';
 import '../attention/difference_hunt_session.dart';
 import '../attention/symbol_scanner_session.dart';
 import '../attention/focus_shift_session.dart';
+import '../attention/target_counting_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -104,4 +105,5 @@ abstract interface class ExpansionGameStore
         MovingTargetStore,
         DifferenceHuntStore,
         SymbolScannerStore,
-        FocusShiftStore {}
+        FocusShiftStore,
+        TargetCountingStore {}

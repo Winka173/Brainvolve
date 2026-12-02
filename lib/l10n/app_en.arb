@@ -2669,5 +2669,101 @@
         "type": "String"
       }
     }
-  }
+  },
+  "targetCountingTitle": "Target Counting",
+  "targetCountingPlay": "Play Target Counting",
+  "targetCountingIntro": "Count the requested detail across all the garden patches. Enter the total after the garden is hidden.",
+  "targetCountingResult": "Target Counting results",
+  "targetCountingScope": "{rounds} rounds · {locations} patches per garden · {patches} contain the target",
+  "@targetCountingScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "locations": {
+        "type": "int"
+      },
+      "patches": {
+        "type": "int"
+      }
+    }
+  },
+  "targetCountingMode": "Viewing time",
+  "targetCountingUntimed": "Self-paced",
+  "targetCountingTimed": "Timed",
+  "targetCountingPrompt": "Count {target}",
+  "@targetCountingPrompt": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "targetCountingWindow": "The garden stays visible for {seconds} seconds.",
+  "@targetCountingWindow": {
+    "placeholders": {
+      "seconds": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "targetCountingStudyHelp": "Look as long as you need, then hide the garden to answer.",
+  "targetCountingShow": "Show garden",
+  "targetCountingHide": "Hide garden and answer",
+  "targetCountingCorrect": "Correct count · {count}",
+  "@targetCountingCorrect": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "targetCountingPicked": "You entered {count}.",
+  "@targetCountingPicked": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "targetCountingBreakdown": "Target patches · {parts} = {count}",
+  "@targetCountingBreakdown": {
+    "placeholders": {
+      "parts": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "targetCountingPatch": "Patch {index} · {detail}",
+  "@targetCountingPatch": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "targetCountingEnter": "Enter the total",
+  "targetCountingDraft": "Your count · {count}",
+  "@targetCountingDraft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "targetCountingDelete": "Delete digit",
+  "targetCountingCheck": "Check count",
+  "targetCountingFlowers": "all flowers",
+  "targetCountingStones": "all stones",
+  "targetCountingSpots": "spots on mushrooms",
+  "targetCountingSlits": "slits on lanterns",
+  "targetCountingReeds": "all reeds",
+  "targetCountingPads": "lily pads in ponds"
 }

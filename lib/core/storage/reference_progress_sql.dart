@@ -458,6 +458,12 @@ final _focusShiftSessions = _ReferenceSessions(
   const FocusShiftConflict(),
 );
 
+final _targetCountingSessions = _ReferenceSessions(
+  TargetCountingDeck.gameId,
+  TargetCountingSession.decode,
+  const TargetCountingConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
