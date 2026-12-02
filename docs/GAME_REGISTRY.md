@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Nine premium memory games have verified gameplay in the debug preview and locked mobile release routes. The remaining 121 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Ten premium memory games have verified gameplay in the debug preview and locked mobile release routes. The remaining 120 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -36,6 +36,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MEM10 | Memory | Hidden Objects | Premium, locked | Restore each distinct illustrated object to its original square after a concealment interval. |
 | MEM11 | Memory | Flash Memory | Premium, locked | Inspect a scene briefly and answer an attribute question after the display is hidden. |
 | MEM12 | Memory | Reverse Sequence | Premium, locked | Reproduce an automatically presented digit sequence from last to first. |
+| MEM13 | Memory | Symbol Recall | Premium, locked | Classify individual geometric probes after a timed study set, distinguishing matching outlines with different interior marks. |
 | PAT01 | Patterns | Pattern Matrix | Free | Three fixed tiers, independently unique shape, quantity and fill matrices, per-attribute explanations and saved answers. |
 | MUL01 | Multitasking | Dual Task | Free | Concurrent spatial matching and parity, separate accuracy, misses and timing metrics, untimed practice and saved pairs. |
 
@@ -250,6 +251,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Digits appear in timed succession. Tiers use 3–8 digits, 5–8 available digits and 790–1,200 ms per visible cue. Every generated string differs from its reversal. [Generator](../lib/games/memory/reverse_sequence_rules.dart)
 - Score v1 compares each entered position with the reverse of the shown sequence. The review shows the source, expected and entered orders. A durable cue index and ordered input permit exact replay. [Independent oracle](../test/reverse_sequence_rules_test.dart) · [Backup proof](../test/reverse_sequence_storage_test.dart)
 - Chrome debug preview verified a forward-order penalty, 85/100, exact playback and input recovery and a 4/4 Vietnamese practice. Android verified the release lock. [Resumed entry](audit-evidence/preview-reverse-sequence-recovered-en.png) · [Vietnamese result](audit-evidence/preview-reverse-sequence-practice-vi-dark.png)
+
+## MEM13 Symbol Recall
+
+- Study four, five or seven symbols and classify four, six or eight probes. The shape and interior mark fully determine membership. Later tiers prioritize plausible same-outline distractors. [Rules](../lib/games/memory/symbol_recall_rules.dart) · [Artwork](../lib/games/memory/symbol_recall_art.dart)
+- Score v1 is the rounded proportion of correct seen/new classifications. Undo reopens the previous probe. The current symbol and past answers are durable. [Generation and grading tests](../test/symbol_recall_rules_test.dart) · [Transfer test](../test/symbol_recall_storage_test.dart)
+- Chrome debug preview graded 15/16, recovered the exact classification and verified Vietnamese look-alikes. Android verified the release lock. [Review](audit-evidence/preview-symbol-recall-practice-vi-dark.png) · [Score](audit-evidence/preview-symbol-recall-result-en.png)
 
 ## MUL01 Dual Task
 

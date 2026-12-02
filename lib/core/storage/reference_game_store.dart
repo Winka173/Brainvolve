@@ -688,6 +688,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _reverseSequences.discard(db, session));
 
   @override
+  Future<SymbolRecallSession?> activeSymbolRecall() async =>
+      _symbolRecalls.active(await _connect());
+
+  @override
+  Future<SymbolRecallSession?> latestSymbolRecall() async =>
+      _symbolRecalls.latest(await _connect());
+
+  @override
+  Future<SymbolRecallSession> startSymbolRecall({
+    required int seed,
+    required SymbolRecallTier tier,
+  }) => _transaction(
+    (db) => _symbolRecalls.begin(
+      db,
+      (id) => SymbolRecallSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<SymbolRecallSession> saveSymbolRecall(
+    SymbolRecallSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _symbolRecalls.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<SymbolRecallSession> saveSymbolRecallTime(
+    SymbolRecallSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _symbolRecalls.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardSymbolRecall(SymbolRecallSession session) =>
+      _transaction((db) => _symbolRecalls.discard(db, session));
+
+  @override
   Future<FlashMemorySession?> activeFlashMemory() async =>
       _flashMemories.active(await _connect());
 

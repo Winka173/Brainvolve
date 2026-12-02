@@ -55,6 +55,8 @@ import '../../games/memory/sequence_recall_rules.dart';
 import '../../games/memory/sequence_recall_session.dart';
 import '../../games/memory/sound_memory_rules.dart';
 import '../../games/memory/sound_memory_session.dart';
+import '../../games/memory/symbol_recall_rules.dart';
+import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
 import '../../games/multitasking/dual_task_session.dart';
 import '../../games/multitasking/task_switching_rules.dart';
@@ -285,6 +287,7 @@ final class MemorySqlStore
       hiddenObjectsSessions: await _hiddenObjects.export(db),
       flashMemorySessions: await _flashMemories.export(db),
       reverseSequenceSessions: await _reverseSequences.export(db),
+      symbolRecallSessions: await _symbolRecalls.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -352,6 +355,12 @@ final class MemorySqlStore
       backup.waterSessions,
       mode,
       _shouldAdvanceOrdered<WaterSession>,
+    );
+    final symbolRecall = await _symbolRecalls.restore(
+      db,
+      backup.symbolRecallSessions,
+      mode,
+      _shouldAdvanceOrdered<SymbolRecallSession>,
     );
     final reverseSequence = await _reverseSequences.restore(
       db,
@@ -558,6 +567,7 @@ final class MemorySqlStore
       hiddenObjects,
       flashMemory,
       reverseSequence,
+      symbolRecall,
       dual,
       assessment,
     ];

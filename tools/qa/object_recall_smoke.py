@@ -121,10 +121,21 @@ def android(serial, evidence, *, game_id="MEM04", title="Object Recall", slug="o
     adb("shell", "am", "force-stop", package)
     adb("shell", "am", "start", "-W", "-n", f"{package}/.MainActivity")
     tap("Games")
-    tap("Game search")
-    adb("shell", "input", "text", game_id)
-    adb("shell", "input", "keyevent", "4")
-    catalog = nodes()
+    for _ in range(3):
+        catalog = nodes()
+        if "Clear search" in catalog:
+            tap("Clear search", catalog)
+        tap("Game search")
+        focused = nodes().get("Game search")
+        if focused is None or focused.get("focused") != "true":
+            continue
+        adb("shell", "input", "text", game_id)
+        catalog = nodes()
+        if "Clear search" in catalog:
+            adb("shell", "input", "keyevent", "4")
+            catalog = nodes()
+            if title in catalog:
+                break
     assert title in catalog and "Premium · Locked" in catalog, list(catalog)
     tap(title, catalog)
     locked = nodes()

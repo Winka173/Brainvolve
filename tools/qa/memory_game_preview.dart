@@ -11,6 +11,7 @@ import 'package:cognivia/games/memory/flash_memory_screen.dart';
 import 'package:cognivia/games/memory/hidden_objects_screen.dart';
 import 'package:cognivia/games/memory/memory_path_screen.dart';
 import 'package:cognivia/games/memory/sound_memory_screen.dart';
+import 'package:cognivia/games/memory/symbol_recall_screen.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -40,6 +41,7 @@ void main() {
         'MEM10' => HiddenObjectsScreen(initialSeed: 61, store: store),
         'MEM11' => FlashMemoryScreen(initialSeed: 61, store: store),
         'MEM12' => ReverseSequenceScreen(initialSeed: 61, store: store),
+        'MEM13' => SymbolRecallScreen(initialSeed: 61, store: store),
         _ => ObjectRecallScreen(initialSeed: 61, store: store),
       },
     ),

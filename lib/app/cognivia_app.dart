@@ -439,6 +439,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
     GameDefinition.hiddenObjects ||
     GameDefinition.flashMemory ||
     GameDefinition.reverseSequence ||
+    GameDefinition.symbolRecall ||
     GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
     GameDefinition.taskSwitching => TaskSwitchingScreen(
       initialSeed: _seed(SwitchingDeck.maxSeed),
