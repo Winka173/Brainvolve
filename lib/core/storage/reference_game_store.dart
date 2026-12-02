@@ -1145,18 +1145,18 @@ mixin _ReferenceGameStore
 
   @override
   Future<DualMemorySession?> activeDualMemory() async =>
-      _dualMemorys.active(await _connect());
+      _dualMemorySessions.active(await _connect());
 
   @override
   Future<DualMemorySession?> latestDualMemory() async =>
-      _dualMemorys.latest(await _connect());
+      _dualMemorySessions.latest(await _connect());
 
   @override
   Future<DualMemorySession> startDualMemory({
     required int seed,
     required DualMemoryTier tier,
   }) => _transaction(
-    (db) => _dualMemorys.begin(
+    (db) => _dualMemorySessions.begin(
       db,
       (id) => DualMemorySession(
         id: id,
@@ -1180,7 +1180,7 @@ mixin _ReferenceGameStore
       activeMs,
     );
     return _transaction(
-      (db) => _dualMemorys.save(db, previous, next, next.isPrefixOf),
+      (db) => _dualMemorySessions.save(db, previous, next, next.isPrefixOf),
     );
   }
 
@@ -1191,13 +1191,69 @@ mixin _ReferenceGameStore
   ) {
     final next = previous.withActiveTime(activeMs);
     return _transaction(
-      (db) => _dualMemorys.save(db, previous, next, next.isPrefixOf),
+      (db) => _dualMemorySessions.save(db, previous, next, next.isPrefixOf),
     );
   }
 
   @override
   Future<void> discardDualMemory(DualMemorySession session) =>
-      _transaction((db) => _dualMemorys.discard(db, session));
+      _transaction((db) => _dualMemorySessions.discard(db, session));
+
+  @override
+  Future<VisualSnapshotSession?> activeVisualSnapshot() async =>
+      _visualSnapshots.active(await _connect());
+
+  @override
+  Future<VisualSnapshotSession?> latestVisualSnapshot() async =>
+      _visualSnapshots.latest(await _connect());
+
+  @override
+  Future<VisualSnapshotSession> startVisualSnapshot({
+    required int seed,
+    required VisualSnapshotTier tier,
+  }) => _transaction(
+    (db) => _visualSnapshots.begin(
+      db,
+      (id) => VisualSnapshotSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<VisualSnapshotSession> saveVisualSnapshot(
+    VisualSnapshotSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _visualSnapshots.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<VisualSnapshotSession> saveVisualSnapshotTime(
+    VisualSnapshotSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _visualSnapshots.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardVisualSnapshot(VisualSnapshotSession session) =>
+      _transaction((db) => _visualSnapshots.discard(db, session));
 
   @override
   Future<SoundMemorySession?> activeSoundMemory() async =>

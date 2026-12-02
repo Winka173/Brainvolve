@@ -24,6 +24,7 @@ import '../memory/sound_memory_rules.dart';
 import '../memory/story_recall_rules.dart';
 import '../memory/word_recall_rules.dart';
 import '../memory/dual_memory_rules.dart';
+import '../memory/visual_snapshot_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -432,6 +433,16 @@ enum GameDefinition {
     generatorVersion: DualMemoryDeck.generatorVersion,
     scoreVersion: DualMemoryRun.scoreVersion,
     cues: {GameCue.shape, GameCue.number},
+    dailyTraining: false,
+  ),
+  visualSnapshot(
+    VisualSnapshotDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.memory,
+    secondary: {SkillAxis.attention, SkillAxis.spatial},
+    generatorVersion: VisualSnapshotDeck.generatorVersion,
+    scoreVersion: VisualSnapshotRun.scoreVersion,
+    cues: {GameCue.icon, GameCue.position, GameCue.shape},
     dailyTraining: false,
   );
 

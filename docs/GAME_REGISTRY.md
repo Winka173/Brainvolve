@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Thirteen premium memory games have verified gameplay in the debug preview and locked mobile release routes. The remaining 117 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Fourteen premium memory games have verified gameplay in the debug preview and locked mobile release routes. The remaining 116 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -40,6 +40,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MEM14 | Memory | Story Recall | Premium, locked | Read a short story, answer concealed factual questions and compare each answer with its supporting passage. |
 | MEM15 | Memory | Word Recall | Premium, locked | Type the memorized words in any order after a delay, with accent-sensitive verification. |
 | MEM16 | Memory | Dual Memory | Premium, locked | Bind the correct shape and number to each lettered card despite distractors that match one attribute. |
+| MEM17 | Memory | Visual Snapshot | Premium, locked | Rebuild an entire scene in any order by moving and rotating each piece to its original pose. |
 | PAT01 | Patterns | Pattern Matrix | Free | Three fixed tiers, independently unique shape, quantity and fill matrices, per-attribute explanations and saved answers. |
 | MUL01 | Multitasking | Dual Task | Free | Concurrent spatial matching and parity, separate accuracy, misses and timing metrics, untimed practice and saved pairs. |
 
@@ -278,6 +279,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Study two, four or six lettered cards and recall the exact shape and number for every card. Higher tiers reuse individual attributes and add distractors and delay. [Generation and rules](../lib/games/memory/dual_memory_rules.dart)
 - Score v1 measures the proportion of exact pairs. Partial matches earn zero. The ordered choices and next tag are durable. [Independent oracle](../test/dual_memory_rules_test.dart) · [Transfer test](../test/dual_memory_storage_test.dart)
 - Chrome debug scored 19/20 after a partial match, reopened the exact tag and completed Vietnamese practice. Android verified the release lock. [Recovered tag](audit-evidence/preview-dual-memory-recovered-en.png) · [Vietnamese review](audit-evidence/preview-dual-memory-practice-vi-dark.png)
+
+## MEM17 Visual Snapshot
+
+- Study three, five or seven objects. Reconstruct a 3×3, 4×4 or 5×5 board in any order. Rotation steps are 180° on Starter and 90° on the other tiers. [Rules and poses](../lib/games/memory/visual_snapshot_rules.dart)
+- Score v1 requires an exact grid cell and directional step. Edits and rotations are durable in v18. [Generator and scoring tests](../test/visual_snapshot_rules_test.dart) · [Transfer tests](../test/visual_snapshot_storage_test.dart)
+- Chrome verified 24/25 poses, valid relocation after reload and Vietnamese direction feedback. Android verified the release lock. [Result](audit-evidence/preview-visual-snapshot-result-en.png) · [Recovered grid](audit-evidence/preview-visual-snapshot-recovered-en.png)
 
 ## MUL01 Dual Task
 

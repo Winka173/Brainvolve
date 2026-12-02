@@ -443,6 +443,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
     GameDefinition.storyRecall ||
     GameDefinition.wordRecall ||
     GameDefinition.dualMemory ||
+    GameDefinition.visualSnapshot ||
     GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
     GameDefinition.taskSwitching => TaskSwitchingScreen(
       initialSeed: _seed(SwitchingDeck.maxSeed),
