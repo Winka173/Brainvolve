@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Forty-one premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory and all 20 Logic mechanics are implemented. The remaining 89 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Forty-two premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory and all 20 Logic mechanics are implemented. The remaining 88 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -21,6 +21,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | ATT09 | Attention | Ignore the Noise | Premium, locked | Identify the direction of a framed center arrow among same-direction and opposing flankers. |
 | ATT10 | Attention | Selective Attention | Premium, locked | Respond only to an exact shape and texture match and withhold a response to distractors. |
 | ATT11 | Attention | Signal Watch | Premium, locked | Detect rare framed signals in a continuous or player-stepped stream. |
+| ATT12 | Attention | Trail Connect | Premium, locked | Connect numbered or alternating number-letter paths among extra nodes. |
 | ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
@@ -476,6 +477,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Find the triangle with two dots in a sequence of signals containing framed, unframed and patterned distractors. Two or three targets per stream are spaced by at least three positions and never appear first or last. Cue windows vary by tier and seeded jitter. [Schedule](../lib/games/attention/signal_watch_rules.dart) · [Independent checks](../test/signal_watch_rules_test.dart)
 - Score v1 measures precision and recall together. A mark latches once per cue. Continuous mode moves on when the exact window closes. Stepped play gives control over advancement. v18 preserves both the latched cue and remaining time. [Transfer and timing proof](../test/signal_watch_storage_test.dart)
 - Chrome graded 28 stepped cues at 75/100 and tracked fourteen cues in a live continuous stream. Exact recovery, Vietnamese review and the Android release lock passed. [Live signal](audit-evidence/preview-signal-watch-live-en.png) · [Continuous review](audit-evidence/preview-signal-watch-continuous-review-en.png)
+
+## ATT12 Trail Connect
+
+- Link numbers in ascending order or alternate numbers and letters to the declared endpoint. Route nodes are separated by at least two grid steps and every board includes plausible extra labels. [Generator](../lib/games/attention/trail_connect_rules.dart) · [Independent route and spacing](../test/trail_connect_rules_test.dart)
+- Score v1 uses correct links divided by all scored choices. A repeat of an unchanged rejected node is inert. v18 retains the drawn path and current rejections; the review preserves the full line. [Transfer proof](../test/trail_connect_storage_test.dart)
+- Chrome used keyboard and pointer input to complete 50 links with one intentional error at 98/100. Named button state, exact recovery and Vietnamese review passed. Android verified the release lock. [Completed trail](audit-evidence/preview-trail-connect-path-en.png) · [Recovered trail](audit-evidence/preview-trail-connect-recovered-en.png)
 
 ## MUL01 Dual Task
 

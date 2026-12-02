@@ -3022,5 +3022,109 @@
   "signalWatchDots": "Two dots without a frame",
   "signalWatchWave": "Wave",
   "signalWatchRing": "Ring with a dot",
-  "signalWatchBar": "Outlined bar"
+  "signalWatchBar": "Outlined bar",
+  "trailConnectTitle": "Trail Connect",
+  "trailConnectPlay": "Play Trail Connect",
+  "trailConnectIntro": "Join the numbered nodes in order. In mixed trails, alternate numbers and letters. Stop at the stated endpoint.",
+  "trailConnectResult": "Trail Connect results",
+  "trailConnectScope": "{rounds} trails · {targets} links and {decoys} extra nodes per trail",
+  "@trailConnectScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "targets": {
+        "type": "int"
+      },
+      "decoys": {
+        "type": "int"
+      }
+    }
+  },
+  "trailConnectNumeric": "Connect 1 through {end}",
+  "@trailConnectNumeric": {
+    "placeholders": {
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "trailConnectAlternating": "Alternate 1, A, 2, B and continue to {end}",
+  "@trailConnectAlternating": {
+    "placeholders": {
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "trailConnectProgress": "{linked} of {total} linked",
+  "@trailConnectProgress": {
+    "placeholders": {
+      "linked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "trailConnectLast": "Last linked · {label}",
+  "@trailConnectLast": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "trailConnectWrong": "{label} was out of order. Follow the trail sequence.",
+  "@trailConnectWrong": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "trailConnectNode": "Node {label}",
+  "@trailConnectNode": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "trailConnectNodeLinked": "Node {label} · Linked",
+  "@trailConnectNodeLinked": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "trailConnectNodeRejected": "Node {label} · Out of order",
+  "@trailConnectNodeRejected": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "trailConnectReview": "Trail complete · {mistakes} out-of-order choices",
+  "@trailConnectReview": {
+    "placeholders": {
+      "mistakes": {
+        "type": "int"
+      }
+    }
+  },
+  "trailConnectSummary": "Linked · {linked}. Out-of-order choices · {mistakes}.",
+  "@trailConnectSummary": {
+    "placeholders": {
+      "linked": {
+        "type": "int"
+      },
+      "mistakes": {
+        "type": "int"
+      }
+    }
+  }
 }

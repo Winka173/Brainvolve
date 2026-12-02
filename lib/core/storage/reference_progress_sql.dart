@@ -482,6 +482,12 @@ final _signalWatchSessions = _ReferenceSessions(
   const SignalWatchConflict(),
 );
 
+final _trailConnectSessions = _ReferenceSessions(
+  TrailConnectDeck.gameId,
+  TrailConnectSession.decode,
+  const TrailConnectConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

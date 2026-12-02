@@ -69,6 +69,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.ignoreNoise => copy.ignoreNoiseTitle,
     GameDefinition.selectiveAttention => copy.selectiveAttentionTitle,
     GameDefinition.signalWatch => copy.signalWatchTitle,
+    GameDefinition.trailConnect => copy.trailConnectTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -138,6 +139,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.ignoreNoise => copy.ignoreNoisePlay,
     GameDefinition.selectiveAttention => copy.selectiveAttentionPlay,
     GameDefinition.signalWatch => copy.signalWatchPlay,
+    GameDefinition.trailConnect => copy.trailConnectPlay,
   };
 }
 

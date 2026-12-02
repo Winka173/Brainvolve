@@ -1750,5 +1750,20 @@
   "signalWatchDots": "Hai chấm không có khung",
   "signalWatchWave": "Dạng sóng",
   "signalWatchRing": "Vòng tròn có một chấm",
-  "signalWatchBar": "Thanh có viền"
+  "signalWatchBar": "Thanh có viền",
+  "trailConnectTitle": "Nối đường",
+  "trailConnectPlay": "Chơi Nối đường",
+  "trailConnectIntro": "Nối các điểm theo thứ tự. Với đường hỗn hợp, hãy xen kẽ số và chữ cái. Dừng ở điểm cuối đã nêu.",
+  "trailConnectResult": "Kết quả Nối đường",
+  "trailConnectScope": "{rounds} đường · {targets} điểm cần nối và {decoys} điểm thừa mỗi đường",
+  "trailConnectNumeric": "Nối từ 1 đến {end}",
+  "trailConnectAlternating": "Xen kẽ 1, A, 2, B và tiếp tục đến {end}",
+  "trailConnectProgress": "Đã nối {linked}/{total}",
+  "trailConnectLast": "Vừa nối · {label}",
+  "trailConnectWrong": "Chọn {label} chưa đúng thứ tự. Hãy theo trình tự của đường nối.",
+  "trailConnectNode": "Điểm {label}",
+  "trailConnectNodeLinked": "Điểm {label} · Đã nối",
+  "trailConnectNodeRejected": "Điểm {label} · Sai thứ tự",
+  "trailConnectReview": "Hoàn tất đường nối · {mistakes} lượt chọn sai thứ tự",
+  "trailConnectSummary": "Đã nối · {linked}. Chọn sai thứ tự · {mistakes}."
 }

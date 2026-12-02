@@ -2783,6 +2783,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _signalWatchSessions.discard(db, session));
 
   @override
+  Future<TrailConnectSession?> activeTrailConnect() async =>
+      _trailConnectSessions.active(await _connect());
+
+  @override
+  Future<TrailConnectSession?> latestTrailConnect() async =>
+      _trailConnectSessions.latest(await _connect());
+
+  @override
+  Future<TrailConnectSession> startTrailConnect({
+    required int seed,
+    required TrailConnectTier tier,
+  }) => _transaction(
+    (db) => _trailConnectSessions.begin(
+      db,
+      (id) => TrailConnectSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<TrailConnectSession> saveTrailConnect(
+    TrailConnectSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _trailConnectSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<TrailConnectSession> saveTrailConnectTime(
+    TrailConnectSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _trailConnectSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardTrailConnect(TrailConnectSession session) =>
+      _transaction((db) => _trailConnectSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 
