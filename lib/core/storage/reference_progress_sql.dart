@@ -320,6 +320,12 @@ final _visualSnapshots = _ReferenceSessions(
   const VisualSnapshotConflict(),
 );
 
+final _locationRecalls = _ReferenceSessions(
+  LocationRecallDeck.gameId,
+  LocationRecallSession.decode,
+  const LocationRecallConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

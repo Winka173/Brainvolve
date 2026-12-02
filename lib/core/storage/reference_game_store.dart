@@ -1256,6 +1256,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _visualSnapshots.discard(db, session));
 
   @override
+  Future<LocationRecallSession?> activeLocationRecall() async =>
+      _locationRecalls.active(await _connect());
+
+  @override
+  Future<LocationRecallSession?> latestLocationRecall() async =>
+      _locationRecalls.latest(await _connect());
+
+  @override
+  Future<LocationRecallSession> startLocationRecall({
+    required int seed,
+    required LocationRecallTier tier,
+  }) => _transaction(
+    (db) => _locationRecalls.begin(
+      db,
+      (id) => LocationRecallSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<LocationRecallSession> saveLocationRecall(
+    LocationRecallSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _locationRecalls.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<LocationRecallSession> saveLocationRecallTime(
+    LocationRecallSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _locationRecalls.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardLocationRecall(LocationRecallSession session) =>
+      _transaction((db) => _locationRecalls.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

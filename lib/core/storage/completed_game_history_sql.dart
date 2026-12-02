@@ -15,7 +15,7 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
                        '${ObjectRecallDeck.gameId}', '${NumberRecallDeck.gameId}', '${ColorRecallDeck.gameId}',
                        '${FaceNameDeck.gameId}', '${SoundMemoryDeck.gameId}', '${MemoryPathDeck.gameId}',
                        '${HiddenObjectsDeck.gameId}', '${FlashMemoryDeck.gameId}', '${ReverseSequenceDeck.gameId}',
-                       '${SymbolRecallDeck.gameId}', '${StoryRecallDeck.gameId}', '${WordRecallDeck.gameId}', '${DualMemoryDeck.gameId}', '${VisualSnapshotDeck.gameId}')
+                       '${SymbolRecallDeck.gameId}', '${StoryRecallDeck.gameId}', '${WordRecallDeck.gameId}', '${DualMemoryDeck.gameId}', '${VisualSnapshotDeck.gameId}', '${LocationRecallDeck.gameId}')
       AND json_type(snapshot, '\$.activeMs') = 'integer'
       AND json_extract(snapshot, '\$.activeMs') BETWEEN 0 AND ${ActiveTrainingClock.maxMilliseconds}
     THEN json_extract(snapshot, '\$.activeMs') END
@@ -317,6 +317,10 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
       ),
       GameDefinition.visualSnapshot => (
         score: _visualSnapshots._decodeRow(row).replay().points,
+        timed: false,
+      ),
+      GameDefinition.locationRecall => (
+        score: _locationRecalls._decodeRow(row).replay().points,
         timed: false,
       ),
       GameDefinition.shapeSequence => (

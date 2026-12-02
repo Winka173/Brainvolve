@@ -63,6 +63,8 @@ import '../../games/memory/dual_memory_rules.dart';
 import '../../games/memory/dual_memory_session.dart';
 import '../../games/memory/visual_snapshot_rules.dart';
 import '../../games/memory/visual_snapshot_session.dart';
+import '../../games/memory/location_recall_rules.dart';
+import '../../games/memory/location_recall_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -300,6 +302,7 @@ final class MemorySqlStore
       wordRecallSessions: await _wordRecalls.export(db),
       dualMemorySessions: await _dualMemorySessions.export(db),
       visualSnapshotSessions: await _visualSnapshots.export(db),
+      locationRecallSessions: await _locationRecalls.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -391,6 +394,12 @@ final class MemorySqlStore
       backup.visualSnapshotSessions,
       mode,
       _shouldAdvanceOrdered<VisualSnapshotSession>,
+    );
+    final locationRecall = await _locationRecalls.restore(
+      db,
+      backup.locationRecallSessions,
+      mode,
+      _shouldAdvanceOrdered<LocationRecallSession>,
     );
     final symbolRecall = await _symbolRecalls.restore(
       db,
@@ -608,6 +617,7 @@ final class MemorySqlStore
       wordRecall,
       dualMemory,
       visualSnapshot,
+      locationRecall,
       dual,
       assessment,
     ];

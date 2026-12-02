@@ -61,6 +61,8 @@ import '../../games/memory/dual_memory_rules.dart';
 import '../../games/memory/dual_memory_session.dart';
 import '../../games/memory/visual_snapshot_rules.dart';
 import '../../games/memory/visual_snapshot_session.dart';
+import '../../games/memory/location_recall_rules.dart';
+import '../../games/memory/location_recall_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -149,6 +151,7 @@ final class ProgressBackup {
     Iterable<WordRecallSession>? wordRecallSessions,
     Iterable<DualMemorySession>? dualMemorySessions,
     Iterable<VisualSnapshotSession>? visualSnapshotSessions,
+    Iterable<LocationRecallSession>? locationRecallSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -192,6 +195,7 @@ final class ProgressBackup {
          wordRecallSessions,
          dualMemorySessions,
          visualSnapshotSessions,
+         locationRecallSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -232,6 +236,7 @@ final class ProgressBackup {
              wordRecallSessions != null ||
              dualMemorySessions != null ||
              visualSnapshotSessions != null ||
+             locationRecallSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -276,7 +281,8 @@ final class ProgressBackup {
     Iterable<StoryRecallSession>? storyRecallSessions,
     Iterable<WordRecallSession>? wordRecallSessions,
     Iterable<DualMemorySession>? dualMemorySessions,
-    Iterable<VisualSnapshotSession>? visualSnapshotSessions, {
+    Iterable<VisualSnapshotSession>? visualSnapshotSessions,
+    Iterable<LocationRecallSession>? locationRecallSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -298,6 +304,9 @@ final class ProgressBackup {
        visualSnapshotSessions = visualSnapshotSessions == null
            ? null
            : List.unmodifiable(visualSnapshotSessions),
+       locationRecallSessions = locationRecallSessions == null
+           ? null
+           : List.unmodifiable(locationRecallSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -500,6 +509,7 @@ final class ProgressBackup {
     WordRecallDeck.gameId,
     DualMemoryDeck.gameId,
     VisualSnapshotDeck.gameId,
+    LocationRecallDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -554,6 +564,7 @@ final class ProgressBackup {
   final List<WordRecallSession>? wordRecallSessions;
   final List<DualMemorySession>? dualMemorySessions;
   final List<VisualSnapshotSession>? visualSnapshotSessions;
+  final List<LocationRecallSession>? locationRecallSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -618,6 +629,7 @@ final class ProgressBackup {
     WordRecallDeck.gameId: ?wordRecallSessions,
     DualMemoryDeck.gameId: ?dualMemorySessions,
     VisualSnapshotDeck.gameId: ?visualSnapshotSessions,
+    LocationRecallDeck.gameId: ?locationRecallSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -857,6 +869,7 @@ final class ProgressBackup {
     final wordRecalls = <WordRecallSession>[];
     final dualMemorySessions = <DualMemorySession>[];
     final visualSnapshots = <VisualSnapshotSession>[];
+    final locationRecalls = <LocationRecallSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -1044,6 +1057,10 @@ final class ProgressBackup {
         visualSnapshots.add(VisualSnapshotSession.decode(value));
         continue;
       }
+      if (value['game'] == LocationRecallDeck.gameId) {
+        locationRecalls.add(LocationRecallSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -1163,6 +1180,7 @@ final class ProgressBackup {
       games.contains(WordRecallDeck.gameId) ? wordRecalls : null,
       games.contains(DualMemoryDeck.gameId) ? dualMemorySessions : null,
       games.contains(VisualSnapshotDeck.gameId) ? visualSnapshots : null,
+      games.contains(LocationRecallDeck.gameId) ? locationRecalls : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

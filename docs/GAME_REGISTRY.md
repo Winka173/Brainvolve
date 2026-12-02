@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Fourteen premium memory games have verified gameplay in the debug preview and locked mobile release routes. The remaining 116 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Fifteen premium memory games have verified gameplay in the debug preview and locked mobile release routes. The remaining 115 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -41,6 +41,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MEM15 | Memory | Word Recall | Premium, locked | Type the memorized words in any order after a delay, with accent-sensitive verification. |
 | MEM16 | Memory | Dual Memory | Premium, locked | Bind the correct shape and number to each lettered card despite distractors that match one attribute. |
 | MEM17 | Memory | Visual Snapshot | Premium, locked | Rebuild an entire scene in any order by moving and rotating each piece to its original pose. |
+| MEM18 | Memory | Location Recall | Premium, locked | Return each landmark to its named site on a stylized terrain map. |
 | PAT01 | Patterns | Pattern Matrix | Free | Three fixed tiers, independently unique shape, quantity and fill matrices, per-attribute explanations and saved answers. |
 | MUL01 | Multitasking | Dual Task | Free | Concurrent spatial matching and parity, separate accuracy, misses and timing metrics, untimed practice and saved pairs. |
 
@@ -285,6 +286,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Study three, five or seven objects. Reconstruct a 3×3, 4×4 or 5×5 board in any order. Rotation steps are 180° on Starter and 90° on the other tiers. [Rules and poses](../lib/games/memory/visual_snapshot_rules.dart)
 - Score v1 requires an exact grid cell and directional step. Edits and rotations are durable in v18. [Generator and scoring tests](../test/visual_snapshot_rules_test.dart) · [Transfer tests](../test/visual_snapshot_storage_test.dart)
 - Chrome verified 24/25 poses, valid relocation after reload and Vietnamese direction feedback. Android verified the release lock. [Result](audit-evidence/preview-visual-snapshot-result-en.png) · [Recovered grid](audit-evidence/preview-visual-snapshot-recovered-en.png)
+
+## MEM18 Location Recall
+
+- Place three, four or six landmarks on a terrain map with up to 12 named sites. The map alternates orientation across rounds. A river, bridges, trails and land forms provide stable spatial cues. [Generator](../lib/games/memory/location_recall_rules.dart) · [Map artwork](../lib/games/memory/location_recall_map.dart)
+- Score v1 awards the rounded percentage of exact sites. Occupied sites cannot accept a second landmark. Undo and v18 preserve the precise placement sequence. [Rules tests](../test/location_recall_rules_test.dart) · [Transfer test](../test/location_recall_storage_test.dart)
+- Chrome verified 19/20, exact recovery and undo, and Vietnamese practice. Android verified the release lock. [Study map](audit-evidence/preview-location-recall-study-en.png) · [Recovered pin](audit-evidence/preview-location-recall-recovered-en.png)
 
 ## MUL01 Dual Task
 
