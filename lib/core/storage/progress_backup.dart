@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 
+import '../../features/garden/garden_backup.dart';
 import '../../games/attention/color_conflict_rules.dart';
 import '../../games/attention/color_conflict_session.dart';
 import '../../games/framework/reference_session.dart';
@@ -59,6 +60,7 @@ final class ProgressBackup {
     Iterable<WaterSession>? waterSessions,
     Iterable<PatternSession>? patternSessions,
     Iterable<DualSession>? dualSessions,
+    GardenBackup? garden,
   }) : this._(
          entries,
          logicSessions,
@@ -70,6 +72,7 @@ final class ProgressBackup {
          waterSessions,
          patternSessions,
          dualSessions,
+         garden: garden,
          scoped:
              additionSessions != null ||
              rotationSessions != null ||
@@ -77,7 +80,8 @@ final class ProgressBackup {
              wordSessions != null ||
              waterSessions != null ||
              patternSessions != null ||
-             dualSessions != null,
+             dualSessions != null ||
+             garden != null,
        );
 
   ProgressBackup._(
@@ -92,6 +96,7 @@ final class ProgressBackup {
     Iterable<PatternSession>? patternSessions,
     Iterable<DualSession>? dualSessions, {
     required bool scoped,
+    this.garden,
   }) : entries = List.unmodifiable(entries),
        _scoped = scoped,
        logicSessions = logicSessions == null
@@ -161,7 +166,8 @@ final class ProgressBackup {
   }
 
   static const format = 'cognivia-progress';
-  static const latestVersion = 4;
+  static const latestVersion = 5;
+  static const scopedVersion = 4;
   static const maxBytes = 4 * 1024 * 1024;
   static const maxSessions = 10000;
   static const fileName = 'cognivia-progress.json';
@@ -188,6 +194,7 @@ final class ProgressBackup {
   final List<WaterSession>? waterSessions;
   final List<PatternSession>? patternSessions;
   final List<DualSession>? dualSessions;
+  final GardenBackup? garden;
   final bool _scoped;
   late final Map<String, List<ReferenceSession>> _referenceGames = {
     LogicPuzzle.gameId: ?logicSessions,
@@ -201,8 +208,10 @@ final class ProgressBackup {
     DualRun.gameId: ?dualSessions,
   };
 
-  int get version => _scoped
+  int get version => garden != null
       ? latestVersion
+      : _scoped
+      ? scopedVersion
       : colorSessions != null
       ? 3
       : logicSessions != null
@@ -256,7 +265,13 @@ final class ProgressBackup {
         for (final session in list) session.toRow(),
     ];
     final payload = jsonEncode(
-      _scoped ? {'games': coveredGames.toList(), 'sessions': rows} : rows,
+      _scoped
+          ? {
+              'games': coveredGames.toList(),
+              'sessions': rows,
+              if (garden case final document?) 'garden': document.toJson(),
+            }
+          : rows,
     );
     final bytes = utf8.encode(
       jsonEncode({
@@ -291,11 +306,20 @@ final class ProgressBackup {
       throw const FormatException('Backup checksum mismatch.');
     }
     final decoded = _decodeJson(payload);
-    final scoped = version == latestVersion;
+    final scoped = version >= scopedVersion;
+    final GardenBackup? garden;
     final Set<String> games;
     final Object? data;
     if (scoped) {
-      final scope = _record(decoded, const {'games', 'sessions'});
+      final scope = _record(
+        decoded,
+        version == latestVersion
+            ? const {'games', 'sessions', 'garden'}
+            : const {'games', 'sessions'},
+      );
+      garden = version == latestVersion
+          ? GardenBackup.decode(scope['garden'])
+          : null;
       final listed = scope['games'];
       if (listed is! List ||
           listed.length > supportedGames.length ||
@@ -307,6 +331,7 @@ final class ProgressBackup {
       games = listed.cast<String>().toSet();
       data = scope['sessions'];
     } else {
+      garden = null;
       games = {
         MemorySession.gameId,
         if (version >= 2) LogicPuzzle.gameId,
@@ -416,6 +441,7 @@ final class ProgressBackup {
       games.contains(PatternPuzzle.gameId) ? patterns : null,
       games.contains(DualRun.gameId) ? dual : null,
       scoped: scoped,
+      garden: garden,
     );
   }
 

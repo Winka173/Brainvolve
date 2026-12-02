@@ -25,6 +25,7 @@ import '../../games/spatial/mental_rotation_rules.dart';
 import '../../games/spatial/mental_rotation_session.dart';
 import '../../games/speed/reaction_tap_rules.dart';
 import '../../games/speed/reaction_tap_session.dart';
+import '../../features/garden/garden_backup.dart';
 import '../../features/garden/garden_layout.dart';
 import '../../features/garden/garden_store.dart';
 import 'app_settings.dart';
@@ -170,6 +171,7 @@ final class MemorySqlStore
       waterSessions: await _waterSessions.export(db),
       patternSessions: await _patternSessions.export(db),
       dualSessions: await _dualSessions.export(db),
+      garden: await _exportGarden(db),
     );
   });
 
@@ -233,6 +235,9 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<DualSession>,
     );
+    if (backup.garden case final garden?) {
+      await _restoreGarden(db, garden, mode);
+    }
     final reports = [
       memory,
       logic,

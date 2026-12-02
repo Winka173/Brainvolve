@@ -412,5 +412,8 @@
   "gardenSaveError": "Không thể lưu bố cục. Hãy thử lại.",
   "gardenReload": "Tải lại khu vườn",
   "gardenCancelPlacement": "Hủy đặt vật phẩm",
-  "gardenEditPlot": "Chỉnh sửa {plot}"
+  "gardenEditPlot": "Chỉnh sửa {plot}",
+  "backupGardenItems": "Có Vườn trí tuệ · {count, plural, =0{vườn trống} =1{một vật phẩm đã đặt} other{{count} vật phẩm đã đặt}}",
+  "backupGardenReplace": "Bố cục và thao tác hoàn tác trong tệp sẽ thay cho bố cục trên thiết bị. Vật phẩm đã mở khóa được giữ lại.",
+  "backupGardenMerge": "Khi gộp, bố cục hiện có được giữ và vật phẩm đã mở khóa được kết hợp."
 }

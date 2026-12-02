@@ -87,11 +87,21 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (dialogContext) => AlertDialog(
+          scrollable: true,
           title: Text(copy.backupReplaceTitle),
-          content: Text(
-            preview.coversAllGames
-                ? copy.backupReplaceBody
-                : copy.backupReplaceScoped,
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                preview.coversAllGames
+                    ? copy.backupReplaceBody
+                    : copy.backupReplaceScoped,
+              ),
+              if (preview.garden != null) ...[
+                const SizedBox(height: 10),
+                Text(copy.backupGardenReplace),
+              ],
+            ],
           ),
           actions: [
             TextButton(
@@ -203,6 +213,16 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
                                   )
                                   .join(', '),
                             ),
+                          ],
+                          if (backup.garden case final garden?) ...[
+                            const SizedBox(height: 8),
+                            Text(
+                              copy.backupGardenItems(
+                                garden.layout.placements.length,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(copy.backupGardenMerge),
                           ],
                           const SizedBox(height: 12),
                           Text(copy.backupMergeHelp),

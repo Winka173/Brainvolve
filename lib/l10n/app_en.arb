@@ -940,5 +940,15 @@
         "type": "String"
       }
     }
+  },
+  "backupGardenItems": "Mind Garden included · {count, plural, =0{empty layout} =1{one placed item} other{{count} placed items}}",
+  "backupGardenReplace": "The file’s Mind Garden layout and undo will replace this device’s layout. Earned inventory is kept.",
+  "backupGardenMerge": "Merge keeps an existing garden layout and combines earned inventory.",
+  "@backupGardenItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

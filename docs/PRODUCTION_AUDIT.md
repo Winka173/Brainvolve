@@ -414,3 +414,14 @@ In an unthrottled loopback release test, five fresh Chrome contexts reached the 
 ## AUD-008 follow-up · Persistent Mind Garden starter
 
 The free starter includes an editable 5 × 6 plot with four original decor designs. Ferns and stones are available immediately. Flowers unlock after completion in one primary skill family, and a two-cell pond unlocks after three. Verified progress cannot duplicate inventory. Players can preview placement, select an item from the labeled list, move or store it, rotate a pond, and undo the previous committed edit. SQLite prevents stale edits and preserves placement and undo across restart. Chrome earned flowers through a real Memory Grid completion, rejected an overlap, preserved three artifacts through reload and undid the last placement. Android restored and undid a fern after force-stop. The suite passed 123 tests, including collision, boundary, invalid import, 200% Vietnamese text and unlock consistency. Full XP, campaigns, garden backup, expansion, hardware accessibility, and physical audio remain open. [Garden rules](GARDEN_ECONOMY.md) · [Chrome layout](audit-evidence/web-mind-garden-restored-en.png) · [Android layout](audit-evidence/android-mind-garden-restored.png)
+
+
+<a id="aud-029"></a>
+
+### AUD-029 · P0 · Garden layout was excluded from manual backups
+
+- **Evidence and reproduction** In the first garden build, place an item and export progress. Import into a fresh browser profile. Version 4 carries the supported games and their sessions. The garden starts empty.
+- **Affected files** [Backup encoding](../lib/core/storage/progress_backup.dart), [garden validation](../lib/features/garden/garden_backup.dart), [atomic restore](../lib/core/storage/garden_sql.dart), [backup preview and confirmation](../lib/features/backup/progress_backup_screen.dart).
+- **Expected** A supported backup can transfer placed decor, durable undo and earned inventory, with an explicit impact preview and atomic restore. Older backup files preserve existing garden data.
+- **Actual** The local garden survived restarts through SQLite. Manual transfers covered game sessions only.
+- **Remediation and retest** Use version 5 when a garden document is present. Chrome independently earned flowers, placed three items, downloaded the actual checksummed file, and restored the exact layout and undo in a fresh profile. The Android system picker exported and re-imported a v5 file containing a placed item. Unit tests covered legacy scope, duplicate merge and forged checksums with collision and unauthorized placement. All 125 tests passed. [Chrome file preview](audit-evidence/web-garden-backup-preview-en.png) · [Chrome fresh-profile restore](audit-evidence/web-garden-backup-restored-en.png) · [Android file preview](audit-evidence/android-backup-garden-v5.png)

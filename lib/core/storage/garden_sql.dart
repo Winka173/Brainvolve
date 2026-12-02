@@ -26,12 +26,16 @@ mixin _GardenSqlStore implements GardenStore {
     return _readGarden(db);
   }
 
-  Future<GardenSnapshot> _readGarden(_SessionDatabase db) async {
+  Future<GardenSnapshot> _readGarden(_SessionDatabase db) async =>
+      (await _findGarden(db))!;
+
+  Future<GardenSnapshot?> _findGarden(_SessionDatabase db) async {
     final row = await db
         .customSelect(
           'SELECT revision, skills, snapshot, previous FROM garden_state WHERE id = 1',
         )
-        .getSingle();
+        .getSingleOrNull();
+    if (row == null) return null;
     GardenLayout parse(String encoded) =>
         GardenLayout.decode(jsonDecode(encoded));
     final previous = row.readNullable<String>('previous');
@@ -40,6 +44,49 @@ mixin _GardenSqlStore implements GardenStore {
       skills: row.read<int>('skills'),
       layout: parse(row.read<String>('snapshot')),
       previous: previous == null ? null : parse(previous),
+    );
+  }
+
+  Future<GardenBackup?> _exportGarden(_SessionDatabase db) async {
+    final saved = await _findGarden(db);
+    if (saved == null || (saved.revision == 0 && saved.skills == 0)) {
+      return null;
+    }
+    return GardenBackup.fromSnapshot(saved);
+  }
+
+  Future<void> _restoreGarden(
+    _SessionDatabase db,
+    GardenBackup incoming,
+    RestoreMode mode,
+  ) async {
+    final current = await _findGarden(db);
+    final keepLayout =
+        mode == RestoreMode.merge && current != null && current.revision > 0;
+    final layout = keepLayout ? current.layout : incoming.layout;
+    final previous = keepLayout ? current.previous : incoming.previous;
+    final skills = (current?.skills ?? 0) > incoming.skills
+        ? current!.skills
+        : incoming.skills;
+    final encoded = jsonEncode(layout.toRows());
+    final undo = previous == null ? null : jsonEncode(previous.toRows());
+    if (current != null &&
+        skills == current.skills &&
+        encoded == jsonEncode(current.layout.toRows()) &&
+        undo ==
+            (current.previous == null
+                ? null
+                : jsonEncode(current.previous!.toRows()))) {
+      return;
+    }
+    await db.customStatement(
+      '''
+      INSERT INTO garden_state (id, revision, skills, snapshot, previous)
+      VALUES (1, 1, ?, ?, ?)
+      ON CONFLICT (id) DO UPDATE SET revision = revision + 1,
+        skills = excluded.skills, snapshot = excluded.snapshot, previous = excluded.previous
+      ''',
+      [skills, encoded, undo],
     );
   }
 

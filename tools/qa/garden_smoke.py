@@ -2,6 +2,8 @@
 
 import argparse
 import functools
+import hashlib
+import json
 import re
 import subprocess
 import threading
@@ -52,7 +54,47 @@ def solve_memory(page):
     press(page, "Done")
 
 
-def chrome(build, evidence):
+def backup_round_trip(page, browser, url, evidence):
+    press(page, "Back")
+    choose(page, "Progress backup")
+    press(page, "Prepare backup file")
+    with page.expect_download() as downloaded:
+        press(page, "Save backup file")
+    raw = downloaded.value.path().read_bytes()
+    envelope = json.loads(raw)
+    assert envelope["version"] == 5
+    assert envelope["sha256"] == hashlib.sha256(envelope["payload"].encode()).hexdigest()
+    payload = json.loads(envelope["payload"])
+    assert payload["garden"]["skills"] == 1
+    assert len(payload["garden"]["layout"]) == 3
+    assert len(payload["garden"]["previous"]) == 2
+
+    restored, external, errors = start_page(
+        browser, url, viewport={"width": 1160, "height": 1100}, locale="en-US"
+    )
+    choose(restored, "Progress backup")
+    with restored.expect_file_chooser() as chooser:
+        press(restored, "Open backup file")
+    chooser.value.set_files({
+        "name": "cognivia-progress.json", "mimeType": "application/json", "buffer": raw,
+    })
+    merge = button(restored, "Merge with local progress")
+    expect(merge).to_be_enabled()
+    assert "3 placed items" in restored.locator("body").aria_snapshot()
+    capture(restored, merge, "web-garden-backup-preview-en", evidence)
+    press(restored, "Merge with local progress")
+    expect(restored.get_by_text(re.compile("^Imported 1")).first).to_be_visible()
+    press(restored, "Back")
+    choose(restored, "Mind Garden")
+    expect(button(restored, "Row 2, column 2: Flowers")).to_be_enabled()
+    capture(restored, button(restored, "Row 2, column 2: Flowers"), "web-garden-backup-restored-en", evidence)
+    choose(restored, "Undo last edit")
+    expect(button(restored, "Row 2, column 2: Empty plot")).to_be_enabled()
+    assert not external and not errors, (external, errors)
+    print("Chrome: exported a checksummed v5 layout and recovered the earned inventory, three items and undo in a fresh browser profile.")
+
+
+def chrome(build, evidence, check_backup):
     handler = functools.partial(QuietHandler, directory=str(build))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -98,15 +140,18 @@ def chrome(build, evidence):
                 for item in ("Row 1, column 1: Fern", "Row 1, column 3: Stones", "Row 2, column 2: Flowers"):
                     expect(button(page, item)).to_be_visible()
                 capture(page, button(page, "Row 1, column 1: Fern"), "web-mind-garden-restored-en", evidence)
-                choose(page, "Undo last edit")
-                expect(button(page, "Row 2, column 2: Empty plot")).to_be_visible()
+                if not check_backup:
+                    choose(page, "Undo last edit")
+                    expect(button(page, "Row 2, column 2: Empty plot")).to_be_visible()
                 assert not external and not errors, (external, errors)
-                print("Chrome: earned flowers from real completion, placed three items, rejected a collision, and recovered the layout and undo across reload.")
+                print("Chrome: earned flowers from real completion, placed three items, rejected a collision, and recovered the layout across reload.")
+                if check_backup:
+                    backup_round_trip(page, browser, url, evidence)
         finally:
             server.shutdown()
 
 
-def android(serial, evidence):
+def android(serial, evidence, leave_placed):
     package = "com.example.cognivia"
     dump = "/data/local/tmp/cognivia-garden-qa.xml"
 
@@ -148,9 +193,12 @@ def android(serial, evidence):
     restart()
     seek(coordinate + "Fern", 1)
     (evidence / "android-mind-garden-restored.png").write_bytes(adb("exec-out", "screencap", "-p"))
-    tap(seek("Undo last edit", 1))
-    seek(coordinate + "Empty plot", -1)
-    print("Android emulator: placed a fern through real controls, restored the plot after force-stop and applied durable undo.")
+    if leave_placed:
+        print("Android emulator: restored the fern after force-stop and retained it for the export check.")
+    else:
+        tap(seek("Undo last edit", 1))
+        seek(coordinate + "Empty plot", -1)
+        print("Android emulator: placed a fern through real controls, restored the plot after force-stop and applied durable undo.")
 
 
 def main():
@@ -158,15 +206,16 @@ def main():
     parser.add_argument("--build", default="build/web")
     parser.add_argument("--emulator")
     parser.add_argument("--evidence", default="build/audit-evidence")
+    parser.add_argument("--backup", action="store_true", help="Exercise v5 round-trip in Chrome, or retain the Android test plot for export.")
     args = parser.parse_args()
     evidence = Path(args.evidence).resolve()
     evidence.mkdir(parents=True, exist_ok=True)
     if args.emulator:
         if not re.fullmatch(r"emulator-\d+", args.emulator):
             raise SystemExit("Use a dedicated Android emulator serial.")
-        android(args.emulator, evidence)
+        android(args.emulator, evidence, args.backup)
     else:
-        chrome(Path(args.build).resolve(), evidence)
+        chrome(Path(args.build).resolve(), evidence, args.backup)
 
 
 if __name__ == "__main__":

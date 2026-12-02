@@ -134,7 +134,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 123,
+    "automatedTestsPassed": 125,
     "generatedBoardsChecked": 15000,
     "generatedDecksChecked": 6000,
     "generatedReactionPlansChecked": 3000,
@@ -179,7 +179,8 @@
     "audioPlayback": "chrome_media_ended_and_android_native_soundpool_start",
     "completedHistory": "real_chrome_and_android_completed_memory_scores_and_automated_cross_schema_paging",
     "localWebPerformance": "audit-evidence/web-local-performance.json",
-    "mindGarden": "verified_live_chrome_earned_inventory_collision_restart_and_android_placement_force_stop_undo"
+    "mindGarden": "verified_live_chrome_earned_inventory_collision_restart_and_android_placement_force_stop_undo",
+    "gardenBackup": "real_chrome_fresh_profile_and_android_document_picker_v5"
   },
   "findings": [
     {
@@ -211,7 +212,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All ten playable references recovered incomplete and completed sessions. Backup v4 covers those games. Dual Task commits completed pairs atomically.",
+      "evidence": "All ten references recover saved play and results. Version 5 transfers the Mind Garden layout, undo and earned inventory while older scopes preserve it. Production-wide storage remains open.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -267,7 +268,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "123 tests passed. A measured desktop Chrome baseline and native garden restart passed. Full catalog and physical-device performance remain open.",
+      "evidence": "125 tests passed. A measured Chrome baseline and Android document and game checks exist. Full catalog and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -405,12 +406,20 @@
       "verification": "reproduced_and_retested",
       "evidence": "Indexed history replays raw results and supports bounded paging. Chrome and Android showed a real completed score. Personal bests, trend summaries and CSV export remain.",
       "report": "PRODUCTION_AUDIT.md#aud-028"
+    },
+    {
+      "id": "AUD-029",
+      "priority": "P0",
+      "status": "resolved",
+      "verification": "reproduced_and_retested",
+      "evidence": "A real v5 file restored three items and undo to a fresh Chrome profile. Android DocumentsUI exported and reopened a real v5 file with a placed item. Older scopes preserve the garden.",
+      "report": "PRODUCTION_AUDIT.md#aud-029"
     }
   ],
   "nextTask": {
     "id": "AUD-002",
-    "title": "Extend backups to the Mind Garden layout",
-    "details": "Preserve local layouts when importing older files. Add a validated backup revision with explicit garden scope, atomic import and actual browser backup verification.",
+    "title": "Finish local Journey progression",
+    "details": "Award experience atomically from actual completed sessions with a stable daily limit. Verify idempotence, migration and the rendered Journey summary.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }
