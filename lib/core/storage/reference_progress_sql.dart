@@ -428,6 +428,12 @@ final _ruleDiscoverySessions = _ReferenceSessions(
   const RuleDiscoveryConflict(),
 );
 
+final _detectiveLogicSessions = _ReferenceSessions(
+  DetectiveLogicDeck.gameId,
+  DetectiveLogicSession.decode,
+  const DetectiveLogicConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

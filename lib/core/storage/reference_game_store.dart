@@ -2265,6 +2265,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _ruleDiscoverySessions.discard(db, session));
 
   @override
+  Future<DetectiveLogicSession?> activeDetectiveLogic() async =>
+      _detectiveLogicSessions.active(await _connect());
+
+  @override
+  Future<DetectiveLogicSession?> latestDetectiveLogic() async =>
+      _detectiveLogicSessions.latest(await _connect());
+
+  @override
+  Future<DetectiveLogicSession> startDetectiveLogic({
+    required int seed,
+    required DetectiveLogicTier tier,
+  }) => _transaction(
+    (db) => _detectiveLogicSessions.begin(
+      db,
+      (id) => DetectiveLogicSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<DetectiveLogicSession> saveDetectiveLogic(
+    DetectiveLogicSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _detectiveLogicSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<DetectiveLogicSession> saveDetectiveLogicTime(
+    DetectiveLogicSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _detectiveLogicSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardDetectiveLogic(DetectiveLogicSession session) =>
+      _transaction((db) => _detectiveLogicSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

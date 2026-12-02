@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Thirty-two premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory mechanics are implemented. The remaining 98 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Thirty-three premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory and all 20 Logic mechanics are implemented. The remaining 97 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -16,6 +16,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LOG07 | Logic | Constraint Puzzle | Premium, locked | Arrange tiles in the unique order that satisfies precedence, adjacency and separation clues. |
 | LOG08 | Logic | Code Breaker | Premium, locked | Deduce a hidden code from exact and misplaced counts that respect repeated symbols. |
 | LOG09 | Logic | Balance Logic | Premium, locked | Solve one positive system of weight equations presented on balanced scales. |
+| LOG20 | Logic | Detective Logic | Premium, locked | Resolve short fictional cases and cite the smallest proof that identifies the person. |
 | LOG19 | Logic | Rule Discovery | Premium, locked | Infer a hidden classification from labeled examples and apply it to unfamiliar cards. |
 | LOG18 | Logic | Domino Logic | Premium, locked | Place and flip dominoes to cover a board and satisfy adjacent pip constraints. |
 | LOG17 | Logic | Knight’s Tour | Premium, locked | Visit every open square once with legal knight moves and a numbered trail. |
@@ -413,6 +414,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Infer one classifier from positive and negative examples, then classify unseen cards. The tiers span 6, 80 and 310 distinct hypotheses. Advanced adds exactly-one and majority rules. Each board disproves all competing hypotheses and holds out a balanced test set. [Generator](../lib/games/logic/rule_discovery_rules.dart) · [Independent hypothesis oracle](../test/rule_discovery_rules_test.dart)
 - Score v1 counts correct classifications. Every card needs an explicit response. Review gives the hidden rule and per-card feedback. v18 preserves the labeled evidence, order and partial choices. [Transfer proof](../test/rule_discovery_storage_test.dart)
 - Chrome independently inferred a unique rule for eight rendered cases, verified 47/48 at 98/100 and restored the chosen classification. Android verified the release lock. [Restored classification](audit-evidence/preview-rule-discovery-recovered-en.png) · [Vietnamese review](audit-evidence/preview-rule-discovery-practice-vi-dark.png)
+
+## LOG20 Detective Logic
+
+- Resolve twelve original bilingual fictional cases across three tiers with three to five people per case. Case order, dossier order and evidence order are seeded. The oracle validates every conclusion and minimum proof. [Original cases](../lib/games/logic/detective_logic_content.dart) · [Independent case checks](../test/detective_logic_rules_test.dart)
+- Score v1 awards 50 points for the correct person and up to 50 for the proof. Any minimal sufficient set earns full credit. Review lists conflicts, unresolved candidates and a minimal proof. v18 retains both the verdict and selected citations. [Transfer proof](../test/detective_logic_storage_test.dart)
+- Chrome independently solved three rendered Advanced cases and matched 83/100 after one intentionally incomplete proof. Vietnamese practice accepted a different minimal proof. Android verified the release lock. [Recovered citations](audit-evidence/preview-detective-logic-recovered-en.png) · [Vietnamese review](audit-evidence/preview-detective-logic-practice-vi-dark.png)
 
 ## MUL01 Dual Task
 

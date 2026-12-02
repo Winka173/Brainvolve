@@ -128,8 +128,9 @@ bool _solve(DominoPuzzle puzzle) {
       for (final (tile, (a, b)) in puzzle.tiles.indexed) {
         if ((used >> tile) % 2 == 1) continue;
         for (final (first, second) in [(a, b), if (a != b) (b, a)]) {
-          if (!equivalent.add((first, second)) || !accepts(empty, first))
+          if (!equivalent.add((first, second)) || !accepts(empty, first)) {
             continue;
+          }
           board[empty] = first;
           if (accepts(next, second)) {
             board[next] = second;

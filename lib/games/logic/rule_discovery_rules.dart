@@ -271,8 +271,9 @@ final class RuleDiscoveryRun implements RoundRun {
   @override
   bool canApply(String action) {
     if (reviewing) return action == advanceAction && !complete;
-    if (action == gradeAction)
+    if (action == gradeAction) {
       return _responses.length == puzzle.profiles.length;
+    }
     final choice = int.tryParse(action, radix: 36);
     return choice != null &&
         choice >= 0 &&
