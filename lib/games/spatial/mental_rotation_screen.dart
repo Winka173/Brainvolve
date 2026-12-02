@@ -6,6 +6,7 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/active_training_clock.dart';
 import '../framework/session_storage_state.dart';
 import 'mental_rotation_board.dart';
 import 'mental_rotation_rules.dart';
@@ -18,10 +19,12 @@ class MentalRotationScreen extends StatefulWidget {
     super.key,
     required this.initialSeed,
     required this.store,
+    this.elapsedMilliseconds,
   });
 
   final int initialSeed;
   final RotationSessionStore store;
+  final int Function()? elapsedMilliseconds;
 
   @override
   State<MentalRotationScreen> createState() => _MentalRotationScreenState();
@@ -36,6 +39,9 @@ class _MentalRotationScreenState
 
   late int _seed = widget.initialSeed;
   late final AppLifecycleListener _lifecycle;
+  late final _trainingTime = ActiveTrainingClock(
+    elapsedMilliseconds: widget.elapsedMilliseconds,
+  );
   _Stage _stage = _Stage.setup;
   RotationTier _tier = RotationTier.starter;
   RotationRun? _run;
@@ -45,7 +51,7 @@ class _MentalRotationScreenState
   bool _restored = false;
   RotationSession? _session;
   RotationSession? _lastResult;
-  int? _pendingSelection;
+  ({int choice, int? activeMs})? _pendingSelection;
 
   bool get _inProgress => _stage == _Stage.puzzle || _stage == _Stage.paused;
   bool get _practice => _run == null;
@@ -60,10 +66,12 @@ class _MentalRotationScreenState
   @override
   void dispose() {
     _lifecycle.dispose();
+    _trainingTime.stop();
     super.dispose();
   }
 
   Future<void> _load() => storeSession(() async {
+    _trainingTime.restore(null);
     final active = await widget.store.activeRotation();
     final latest = await widget.store.latestRotationResult();
     if (!mounted) return;
@@ -89,6 +97,7 @@ class _MentalRotationScreenState
 
   void _apply(RotationSession session) {
     _session = session;
+    _trainingTime.restore(session.activeMs);
     _seed = session.seed;
     _tier = session.tier;
     _run = session.replay();
@@ -107,6 +116,7 @@ class _MentalRotationScreenState
         ? (_seed - 1 + 104729) % RotationPuzzle.maxSeed + 1
         : _seed;
     if (practice || _temporary) {
+      _trainingTime.restore(null);
       setState(() {
         _session = null;
         _seed = seed;
@@ -118,7 +128,11 @@ class _MentalRotationScreenState
       return;
     }
     await storeSession(() async {
-      final session = await widget.store.startRotation(seed: seed, tier: _tier);
+      final session = await widget.store.startRotation(
+        seed: seed,
+        tier: _tier,
+        measureActiveTime: true,
+      );
       if (!mounted) return;
       setState(() {
         if (session.revision != 0 ||
@@ -131,7 +145,7 @@ class _MentalRotationScreenState
           _apply(session);
           _grade = null;
           _restored = false;
-          _stage = _Stage.puzzle;
+          _showPuzzle();
         }
       });
     });
@@ -145,7 +159,7 @@ class _MentalRotationScreenState
       return;
     }
     if (_session != null) {
-      _pendingSelection = index;
+      _pendingSelection = (choice: index, activeMs: _trainingTime.stop());
       _saveSelection();
       return;
     }
@@ -156,13 +170,17 @@ class _MentalRotationScreenState
   }
 
   Future<void> _saveSelection() => storeSession(() async {
-    final index = _pendingSelection!;
-    final saved = await widget.store.saveRotation(_session!, index);
+    final pending = _pendingSelection!;
+    final saved = await widget.store.saveRotation(
+      _session!,
+      pending.choice,
+      activeMs: pending.activeMs,
+    );
     if (!mounted) return;
     setState(() {
       _session = saved;
       _pendingSelection = null;
-      _grade = _run!.submit(index);
+      _grade = _run!.submit(pending.choice);
       if (saved.completedMs != null) _lastResult = saved;
     });
     if (_stage == _Stage.puzzle) {
@@ -173,30 +191,67 @@ class _MentalRotationScreenState
   void _next() {
     final done = !_practice && _run!.complete;
     setState(() {
+      _grade = null;
       if (_practice) {
         _stage = _Stage.setup;
       } else if (done) {
         _stage = _Stage.result;
+      } else {
+        _showPuzzle();
       }
-      _grade = null;
     });
     if (done) FeedbackAudio.play(context, FeedbackCue.complete);
   }
 
-  void _pause() {
-    if (_stage == _Stage.puzzle) setState(() => _stage = _Stage.paused);
+  void _showPuzzle() {
+    _stage = _Stage.puzzle;
+    if (_grade == null && _pendingSelection == null) _trainingTime.start();
   }
 
-  void _resume() => setState(() {
-    _stage = _Stage.puzzle;
-    _restored = false;
-  });
+  Future<void> _pause() async {
+    if (_stage != _Stage.puzzle) return;
+    final activeMs = _trainingTime.stop();
+    setState(() => _stage = _Stage.paused);
+    final session = _session;
+    if (session == null ||
+        session.completedMs != null ||
+        activeMs == null ||
+        activeMs == session.activeMs ||
+        storageLocked ||
+        _pendingSelection != null) {
+      return;
+    }
+    await storeSession(() async {
+      final saved = await widget.store.saveRotationActiveTime(
+        session,
+        activeMs,
+      );
+      if (mounted) _session = saved;
+    }, retainForRetry: true);
+  }
+
+  void _resume() {
+    if (storageLocked ||
+        WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
+      return;
+    }
+    setState(() {
+      _restored = false;
+      _showPuzzle();
+    });
+  }
 
   Future<void> _confirmLeave(AppLocalizations copy) async {
-    if (!_inProgress || _confirming || storageBusy || _session != null) return;
+    if (!_inProgress || _confirming || storageBusy) return;
     _confirming = true;
     final wasPaused = _stage == _Stage.paused;
-    _pause();
+    await _pause();
+    if (!mounted) return;
+    if (_session != null) {
+      _confirming = false;
+      if (saveStatus == null) Navigator.pop(context);
+      return;
+    }
     final leave = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -250,6 +305,7 @@ class _MentalRotationScreenState
       if (!mounted) return;
       setState(() {
         _session = null;
+        _trainingTime.restore(null);
         _pendingSelection = null;
         _stage = _Stage.setup;
       });
@@ -260,7 +316,11 @@ class _MentalRotationScreenState
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return PopScope<void>(
-      canPop: !storageBusy && (!_inProgress || _session != null),
+      canPop:
+          !storageLocked &&
+          (!_inProgress ||
+              (_session != null &&
+                  (_stage == _Stage.paused || _session!.activeMs == null))),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _confirmLeave(copy);
       },
@@ -332,6 +392,11 @@ class _MentalRotationScreenState
           TextButton(
             onPressed: storageBusy ? null : _saveSelection,
             child: Text(copy.retrySaveAnswer),
+          )
+        else if (_stage == _Stage.paused)
+          TextButton(
+            onPressed: storageBusy ? null : retryStoredSession,
+            child: Text(copy.retrySavingProgress),
           ),
       ],
     ),

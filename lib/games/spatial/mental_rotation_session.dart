@@ -1,3 +1,4 @@
+import '../framework/active_training_clock.dart';
 import '../framework/reference_session.dart';
 import 'mental_rotation_rules.dart';
 
@@ -7,8 +8,17 @@ abstract interface class RotationSessionStore {
   Future<RotationSession> startRotation({
     required int seed,
     required RotationTier tier,
+    bool measureActiveTime = false,
   });
-  Future<RotationSession> saveRotation(RotationSession previous, int selection);
+  Future<RotationSession> saveRotation(
+    RotationSession previous,
+    int selection, {
+    int? activeMs,
+  });
+  Future<RotationSession> saveRotationActiveTime(
+    RotationSession previous,
+    int activeMs,
+  );
   Future<void> discardRotation(RotationSession session);
 }
 
@@ -17,19 +27,25 @@ final class RotationSessionConflict implements Exception {
 }
 
 final class RotationSession
-    implements OrderedReferenceSession<RotationSession> {
+    implements
+        OrderedReferenceSession<RotationSession>,
+        MeasuredReferenceSession {
   RotationSession({
     required this.id,
     required this.seed,
     required this.tier,
     required Iterable<int> selections,
     this.completedMs,
+    this.activeMs,
   }) : selections = List.unmodifiable(selections) {
     final completion = completedMs;
     if (!_id.hasMatch(id) ||
         seed < 1 ||
         seed > RotationPuzzle.maxSeed ||
         revision > tier.rounds ||
+        (activeMs != null &&
+            (activeMs! < 0 ||
+                activeMs! > ActiveTrainingClock.maxMilliseconds)) ||
         (revision == tier.rounds) != (completion != null) ||
         (completion != null &&
             (completion < 0 || completion > 253402300799999)) ||
@@ -60,8 +76,11 @@ final class RotationSession
     final revision = row['revision'];
     final selections = row['selections'];
     final completion = row['completedMs'];
-    if (row.length != _fields.length ||
-        !row.keys.every(_fields.contains) ||
+    final hasActiveTime = row.containsKey('activeMs');
+    final activeMs = row['activeMs'];
+    if (row.length != _fields.length + (hasActiveTime ? 1 : 0) ||
+        !_fields.every(row.containsKey) ||
+        (hasActiveTime && activeMs is! int) ||
         row['game'] != RotationPuzzle.gameId ||
         row['generatorVersion'] != RotationPuzzle.generatorVersion ||
         row['scoreVersion'] != RotationRun.scoreVersion ||
@@ -82,6 +101,7 @@ final class RotationSession
       tier: tier,
       selections: selections.cast<int>(),
       completedMs: completion as int?,
+      activeMs: activeMs as int?,
     );
   }
 
@@ -93,6 +113,8 @@ final class RotationSession
   @override
   final int? completedMs;
   @override
+  final int? activeMs;
+  @override
   int get revision => selections.length;
 
   RotationRun replay() {
@@ -103,7 +125,7 @@ final class RotationSession
     return run;
   }
 
-  RotationSession advance(int selection, int completedAtMs) {
+  RotationSession advance(int selection, int completedAtMs, {int? measuredMs}) {
     if (completedMs != null) throw const RotationSessionConflict();
     return RotationSession(
       id: id,
@@ -111,7 +133,27 @@ final class RotationSession
       tier: tier,
       selections: [...selections, selection],
       completedMs: revision + 1 == tier.rounds ? completedAtMs : null,
+      activeMs: measuredMs == null ? activeMs : _checkedTime(measuredMs),
     );
+  }
+
+  RotationSession withActiveTime(int measuredMs) {
+    if (completedMs != null) throw const RotationSessionConflict();
+    return RotationSession(
+      id: id,
+      seed: seed,
+      tier: tier,
+      selections: selections,
+      activeMs: _checkedTime(measuredMs),
+    );
+  }
+
+  int _checkedTime(int measuredMs) {
+    final baseline = activeMs;
+    if (baseline == null || measuredMs < baseline) {
+      throw const RotationSessionConflict();
+    }
+    return measuredMs;
   }
 
   @override
@@ -139,5 +181,6 @@ final class RotationSession
     'scoreVersion': RotationRun.scoreVersion,
     'selections': selections,
     'completedMs': completedMs,
+    'activeMs': ?activeMs,
   };
 }

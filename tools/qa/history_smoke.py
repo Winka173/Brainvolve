@@ -212,7 +212,11 @@ def android(serial, evidence, required_games, export, expected_active_ms=None, o
         for extension in ("csv", "json"):
             previous = set(adb("shell", "ls", directory).decode().splitlines())
             tap_label(f"Save {extension.upper()}")
-            assert any(text == "Downloads" for text, _ in nodes()), "Select Downloads on the QA emulator."
+            for _ in range(5):
+                if any(text == "Downloads" for text, _ in nodes()):
+                    break
+            else:
+                raise AssertionError("Select Downloads on the QA emulator.")
             tap_label("SAVE")
             for _ in range(5):
                 if any(text == "History file exported." for text, _ in nodes()):

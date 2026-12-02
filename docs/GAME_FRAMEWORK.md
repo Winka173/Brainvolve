@@ -28,3 +28,5 @@ Quick Addition uses the same clock for ordinary scored questions from Free Play 
 Logic Grid uses the clock for scored clue work and assignment edits. An incorrect check stops the clock until a correction selector opens. The draft or grade carries the same active time when reopened. Guided practice stays outside scored time. [Logic Grid lifecycle test](../test/logic_grid_screen_test.dart)
 
 Color Conflict measures visible prompt time with the same clock in both speed modes. The separate response clock retains its own freeze, deadline and eligibility rules. [Color Conflict lifecycle tests](../test/color_conflict_screen_test.dart)
+
+Mental Rotation measures the time while the reference and answer shapes are available. The clock stops on selection or pause and restarts when another puzzle is available. Practice, rotation feedback and paused or background intervals are outside the measured total. [Mental Rotation lifecycle tests](../test/mental_rotation_screen_test.dart)

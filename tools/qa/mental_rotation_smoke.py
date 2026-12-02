@@ -2,15 +2,21 @@
 
 import argparse
 import functools
+import hashlib
+import json
 import re
 import subprocess
 import threading
+import time
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from xml.etree import ElementTree
 
 from playwright.sync_api import expect, sync_playwright
 
+from primary_navigation_smoke import tab
+from settings_smoke import click
+from training_setup_smoke import reveal, snapshot
 from web_smoke import QuietHandler, button, capture, enable_semantics, press, start_page
 
 
@@ -47,7 +53,36 @@ def solve(reference, options, *, mirror=False):
     return matches[0]
 
 
-def chrome(build, evidence):
+def observe_active_time(page, evidence, wall_ms):
+    press(page, "Back")
+    reveal(page, button(page, "Progress backup"))
+    press(page, "Progress backup")
+    press(page, "Prepare backup file")
+    with page.expect_download() as saved:
+        press(page, "Save backup file")
+    archive = json.loads(saved.value.path().read_bytes())
+    payload = archive["payload"]
+    assert archive["version"] == 12
+    assert archive["sha256"] == hashlib.sha256(payload.encode()).hexdigest()
+    row, = json.loads(payload)["sessions"]
+    assert row["game"] == "SPA01" and len(row["selections"]) == 8
+    active_ms = row["activeMs"]
+    assert 700 <= active_ms <= wall_ms - 4000, (active_ms, wall_ms)
+    press(page, "Back")
+    click(page, tab(page, "Insights"))
+    press(page, "Training activity")
+    page.context.set_offline(True)
+    year = page.get_by_role("checkbox", name="Last 365 days")
+    click(page, year)
+    expect(year).to_be_checked()
+    minutes, seconds = divmod(active_ms // 1000, 60)
+    summary = f"- text: /Active time · {minutes} min {seconds} sec Measured in 1 of 1 completed session\\./"
+    expect(page.locator("body")).to_match_aria_snapshot(summary)
+    snapshot(page, year, "web-mental-rotation-active-time-insights", evidence)
+    print(f"Chrome: v12 saved {active_ms} ms across {wall_ms} ms wall time and matched offline Insights.")
+
+
+def chrome(build, evidence, measure):
     handler = functools.partial(QuietHandler, directory=str(build))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -77,6 +112,7 @@ def chrome(build, evidence):
                 page.wait_for_timeout(450)
                 capture(page, button(page, "Done with practice"), "web-mental-rotation-reveal-en", evidence)
                 press(page, "Done with practice")
+                started = time.monotonic()
                 press(page, "Start session")
                 for index in range(8):
                     expect(page.get_by_text(f"Round {index + 1} of 8", exact=True)).to_be_visible()
@@ -86,6 +122,16 @@ def chrome(build, evidence):
                         expect(reference).to_be_visible()
                         original = reference.aria_snapshot()
                         original_options = [item.aria_snapshot() for item in options.all()]
+                        if measure:
+                            page.wait_for_timeout(700)
+                            press(page, "Back")
+                            press(page, "Play Mental Rotation")
+                            press(page, "Resume")
+                            expect(reference).to_be_visible()
+                            assert reference.aria_snapshot() == original
+                            press(page, "Pause")
+                            expect(button(page, "Resume")).to_be_enabled()
+                            page.wait_for_timeout(2200)
                         page.reload(wait_until="domcontentloaded")
                         enable_semantics(page)
                         press(page, "Play Mental Rotation")
@@ -95,8 +141,11 @@ def chrome(build, evidence):
                         assert reference.aria_snapshot() == original
                         assert [item.aria_snapshot() for item in options.all()] == original_options
                     choose()
+                    if measure and index == 0:
+                        page.wait_for_timeout(2200)
                     press(page, "See results" if index == 7 else "Next round")
                 expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
+                wall_ms = round((time.monotonic() - started) * 1000)
                 capture(page, button(page, "Play another session"), "web-mental-rotation-result-en", evidence)
                 page.reload(wait_until="domcontentloaded")
                 enable_semantics(page)
@@ -105,6 +154,8 @@ def chrome(build, evidence):
                 expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
                 assert not external and not errors, (external, errors)
                 print("Chrome EN: recovered the same reference and options after reload, solved the rendered rotations at 100/100 and reopened the persisted result.")
+                if measure:
+                    observe_active_time(page, evidence, wall_ms)
 
                 narrow, external, errors = start_page(browser, url, viewport={"width": 393, "height": 824}, locale="vi-VN", color_scheme="dark")
                 press(narrow, "Chơi Xoay hình")
@@ -190,6 +241,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", default="build/web")
     parser.add_argument("--emulator")
+    parser.add_argument("--observe-active-time", action="store_true")
     parser.add_argument("--evidence", default="build/audit-evidence")
     args = parser.parse_args()
     evidence = Path(args.evidence).resolve()
@@ -199,7 +251,7 @@ def main():
             raise SystemExit("Use a dedicated Android emulator serial.")
         android(args.emulator, evidence)
     else:
-        chrome(Path(args.build).resolve(), evidence)
+        chrome(Path(args.build).resolve(), evidence, args.observe_active_time)
 
 
 if __name__ == "__main__":

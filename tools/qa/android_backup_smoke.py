@@ -13,7 +13,7 @@ DUMP = "/data/local/tmp/cognivia-backup-qa.xml"
 DOWNLOADS = "/sdcard/Download"
 
 
-def run(serial, evidence, required_games, require_garden, require_progression, require_assessment, require_active_time, require_addition_time, require_logic_time, require_color_time):
+def run(serial, evidence, required_games, require_garden, require_progression, require_assessment, require_active_time, require_addition_time, require_logic_time, require_color_time, require_rotation_time):
     def adb(*args):
         return subprocess.run(
             ["adb", "-s", serial, *args], check=True, capture_output=True,
@@ -66,7 +66,7 @@ def run(serial, evidence, required_games, require_garden, require_progression, r
     # Pass the generated document name as a single shell argument, even with an SAF suffix.
     details = json.loads(adb("shell", "cat", f"'{DOWNLOADS}/{filename}'"))
     version = details["version"]
-    assert details["format"] == "cognivia-progress" and version in (4, 5, 6, 7, 8, 9, 10, 11)
+    assert details["format"] == "cognivia-progress" and 4 <= version <= 12
     assert details["sha256"] == hashlib.sha256(details["payload"].encode()).hexdigest()
     payload = json.loads(details["payload"])
     assert set(payload["games"]) == {"MEM01", "LOG01", "ATT02", "MAT01", "SPA01", "SPD01", "LAN01", "PRB02", "PAT01", "MUL01"}
@@ -121,7 +121,14 @@ def run(serial, evidence, required_games, require_garden, require_progression, r
         and isinstance(session.get("activeMs"), int) and session["activeMs"] > 0
     ]
     if require_color_time:
-        assert version == 11 and color_measured, "Complete a newly measured Color Conflict session."
+        assert version >= 11 and color_measured, "Complete a newly measured Color Conflict session."
+    rotation_measured = [
+        session for session in sessions
+        if session["game"] == "SPA01" and session["completedMs"] is not None
+        and isinstance(session.get("activeMs"), int) and session["activeMs"] > 0
+    ]
+    if require_rotation_time:
+        assert version >= 12 and rotation_measured, "Complete a newly measured Mental Rotation session."
     assert any(session["game"] == "MEM01" for session in sessions)
     assert all(session["game"] in payload["games"] for session in sessions)
     completed_games = {session["game"] for session in sessions if session["completedMs"] is not None}
@@ -150,6 +157,8 @@ def run(serial, evidence, required_games, require_garden, require_progression, r
         print(f"Android DocumentsUI v{version} included {len(logic_measured)} measured Logic Grid completions totaling {sum(row['activeMs'] for row in logic_measured)} ms.")
     if require_color_time:
         print(f"Android DocumentsUI v{version} included {len(color_measured)} measured Color Conflict completions totaling {sum(row['activeMs'] for row in color_measured)} ms.")
+    if require_rotation_time:
+        print(f"Android DocumentsUI v{version} included {len(rotation_measured)} measured Mental Rotation completions totaling {sum(row['activeMs'] for row in rotation_measured)} ms.")
 
 
 def main():
@@ -164,12 +173,13 @@ def main():
     parser.add_argument("--require-addition-time", action="store_true")
     parser.add_argument("--require-logic-time", action="store_true")
     parser.add_argument("--require-color-time", action="store_true")
+    parser.add_argument("--require-rotation-time", action="store_true")
     args = parser.parse_args()
     if not re.fullmatch(r"emulator-\d+", args.emulator):
         raise SystemExit("Specify a dedicated Android emulator.")
     evidence = Path(args.evidence)
     evidence.mkdir(parents=True, exist_ok=True)
-    run(args.emulator, evidence, args.require_completed, args.require_garden, args.require_progression, args.require_assessment, args.require_active_time, args.require_addition_time, args.require_logic_time, args.require_color_time)
+    run(args.emulator, evidence, args.require_completed, args.require_garden, args.require_progression, args.require_assessment, args.require_active_time, args.require_addition_time, args.require_logic_time, args.require_color_time, args.require_rotation_time)
 
 
 if __name__ == "__main__":

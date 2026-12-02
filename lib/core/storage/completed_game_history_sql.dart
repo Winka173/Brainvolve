@@ -3,7 +3,8 @@ part of 'memory_sql_store.dart';
 mixin _CompletedGameHistoryStore implements GameHistoryStore {
   static const _referenceActiveMs =
       '''
-    CASE WHEN game IN ('${AdditionDeck.gameId}', '${LogicPuzzle.gameId}', '${ColorConflictDeck.gameId}')
+    CASE WHEN game IN ('${AdditionDeck.gameId}', '${LogicPuzzle.gameId}',
+                       '${ColorConflictDeck.gameId}', '${RotationPuzzle.gameId}')
       AND json_type(snapshot, '\$.activeMs') = 'integer'
       AND json_extract(snapshot, '\$.activeMs') BETWEEN 0 AND ${ActiveTrainingClock.maxMilliseconds}
     THEN json_extract(snapshot, '\$.activeMs') END

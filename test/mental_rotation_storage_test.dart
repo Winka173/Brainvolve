@@ -8,6 +8,54 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test(
+    'measured rotation saves exact retries and restores through v12',
+    () async {
+      final from = MemorySqlStore(NativeDatabase.memory());
+      final target = MemorySqlStore(NativeDatabase.memory());
+      addTearDown(from.close);
+      addTearDown(target.close);
+      final started = await from.startRotation(
+        seed: 23,
+        tier: RotationTier.starter,
+        measureActiveTime: true,
+      );
+      final paused = await from.saveRotationActiveTime(started, 900);
+      final chosen = paused.replay().puzzle.answerIndex;
+      var current = await from.saveRotation(paused, chosen, activeMs: 1100);
+      expect(
+        (await from.saveRotation(paused, chosen, activeMs: 1100)).activeMs,
+        1100,
+      );
+      await expectLater(
+        from.saveRotation(paused, chosen, activeMs: 1200),
+        throwsA(isA<RotationSessionConflict>()),
+      );
+      await expectLater(
+      () => from.saveRotationActiveTime(current, 800),
+        throwsA(isA<RotationSessionConflict>()),
+      );
+      while (current.completedMs == null) {
+        current = await from.saveRotation(
+          current,
+          current.replay().puzzle.answerIndex,
+          activeMs: current.activeMs! + 100,
+        );
+      }
+      final exported = (await from.exportProgress()).encode();
+      final backup = ProgressBackup.decode(exported);
+      expect(backup.version, 12);
+      expect(backup.rotationSessions!.single.activeMs, 1800);
+      await target.restoreProgress(backup, RestoreMode.merge);
+      await target.restoreProgress(backup, RestoreMode.merge);
+      expect((await target.latestRotationResult())!.replay().points, 100);
+      expect(
+        (await target.exportProgress()).rotationSessions!.single.activeMs,
+        1800,
+      );
+    },
+  );
+
   test('rotation reopens the same next puzzle and saved result', () async {
     final folder = await Directory.systemTemp.createTemp('cognivia-rotation-');
     final file = File('${folder.path}${Platform.pathSeparator}progress.sqlite');

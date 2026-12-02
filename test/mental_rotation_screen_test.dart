@@ -14,6 +14,7 @@ void main() {
     WidgetTester tester, {
     Locale locale = const Locale('en'),
     bool reducedMotion = false,
+    int Function()? elapsedMilliseconds,
   }) async {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpWidget(
@@ -27,7 +28,11 @@ void main() {
           ).copyWith(disableAnimations: reducedMotion),
           child: child!,
         ),
-        home: MentalRotationScreen(initialSeed: 23, store: store),
+        home: MentalRotationScreen(
+          initialSeed: 23,
+          store: store,
+          elapsedMilliseconds: elapsedMilliseconds,
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -41,6 +46,48 @@ void main() {
   }
 
   Finder option(int index) => find.byKey(ValueKey('rotation-option-$index'));
+
+  testWidgets(
+    'measures decisions across pause and restart and excludes feedback',
+    (tester) async {
+      var elapsed = 0;
+      await open(tester, elapsedMilliseconds: () => elapsed);
+      await tap(tester, find.text('Try a practice round'));
+      elapsed += 3000;
+      await tap(tester, option(0));
+      await tap(tester, find.text('Done with practice'));
+      expect(await store.activeRotation(), isNull);
+      await tap(tester, find.text('Start session'));
+      elapsed += 900;
+      await tap(tester, find.byTooltip('Pause'));
+      expect((await store.activeRotation())!.activeMs, 900);
+      elapsed += 10000;
+      await tester.pumpWidget(const SizedBox.shrink());
+      await open(tester, elapsedMilliseconds: () => elapsed);
+      await tap(tester, find.text('Resume'));
+      elapsed += 600;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      await tester.pumpAndSettle();
+      expect((await store.activeRotation())!.activeMs, 1500);
+      elapsed += 10000;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tap(tester, find.text('Resume'));
+      final run = RotationRun(seed: 23, tier: RotationTier.starter);
+      while (!run.complete) {
+        elapsed += 200;
+        final index = run.puzzle.answerIndex;
+        run.submit(index);
+        await tap(tester, option(index));
+        elapsed += 4000;
+        await tap(
+          tester,
+          find.text(run.complete ? 'See results' : 'Next round'),
+        );
+      }
+      expect(find.text('100 / 100'), findsOneWidget);
+      expect((await store.latestRotationResult())!.activeMs, 3100);
+    },
+  );
 
   testWidgets(
     'tutorial shows the correct rotation with a static reduced-motion reveal',

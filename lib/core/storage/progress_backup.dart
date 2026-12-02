@@ -190,7 +190,8 @@ final class ProgressBackup {
   }
 
   static const format = 'cognivia-progress';
-  static const latestVersion = 11;
+  static const latestVersion = 12;
+  static const colorTimeVersion = 11;
   static const logicTimeVersion = 10;
   static const additionTimeVersion = 9;
   static const memoryTimeVersion = 8;
@@ -237,6 +238,8 @@ final class ProgressBackup {
       logicSessions?.any((session) => session.activeMs != null) ?? false;
   late final bool _hasColorTime =
       colorSessions?.any((session) => session.activeMs != null) ?? false;
+  late final bool _hasRotationTime =
+      rotationSessions?.any((session) => session.activeMs != null) ?? false;
   late final Map<String, List<ReferenceSession>> _referenceGames = {
     LogicPuzzle.gameId: ?logicSessions,
     ColorConflictDeck.gameId: ?colorSessions,
@@ -249,8 +252,10 @@ final class ProgressBackup {
     DualRun.gameId: ?dualSessions,
   };
 
-  int get version => _hasColorTime
+  int get version => _hasRotationTime
       ? latestVersion
+      : _hasColorTime
+      ? colorTimeVersion
       : _hasLogicTime
       ? logicTimeVersion
       : _hasAdditionTime
@@ -451,7 +456,7 @@ final class ProgressBackup {
         continue;
       }
       if (value['game'] == ColorConflictDeck.gameId) {
-        if (version < latestVersion && value.containsKey('activeMs')) {
+        if (version < colorTimeVersion && value.containsKey('activeMs')) {
           throw const FormatException(
             'Unsupported Color Conflict time in backup.',
           );
@@ -469,6 +474,9 @@ final class ProgressBackup {
         continue;
       }
       if (value['game'] == RotationPuzzle.gameId) {
+        if (version < latestVersion && value.containsKey('activeMs')) {
+          throw const FormatException('Unexpected Mental Rotation time scope.');
+        }
         rotation.add(RotationSession.decode(value));
         continue;
       }
@@ -543,9 +551,13 @@ final class ProgressBackup {
         !logic.any((session) => session.activeMs != null)) {
       throw const FormatException('Missing measured Logic Grid time.');
     }
-    if (version == latestVersion &&
+    if (version == colorTimeVersion &&
         !color.any((session) => session.activeMs != null)) {
       throw const FormatException('Missing measured Color Conflict time.');
+    }
+    if (version == latestVersion &&
+        !rotation.any((session) => session.activeMs != null)) {
+      throw const FormatException('Missing Mental Rotation time scope.');
     }
     return ProgressBackup._(
       memory,

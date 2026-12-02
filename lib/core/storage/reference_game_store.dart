@@ -241,25 +241,54 @@ mixin _ReferenceGameStore
   Future<RotationSession> startRotation({
     required int seed,
     required RotationTier tier,
+    bool measureActiveTime = false,
   }) => _transaction(
     (db) => _rotationSessions.begin(
       db,
-      (id) =>
-          RotationSession(id: id, seed: seed, tier: tier, selections: const []),
+      (id) => RotationSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        selections: const [],
+        activeMs: measureActiveTime ? 0 : null,
+      ),
     ),
   );
 
   @override
   Future<RotationSession> saveRotation(
     RotationSession previous,
-    int selection,
-  ) {
+    int selection, {
+    int? activeMs,
+  }) {
     final next = previous.advance(
       selection,
       DateTime.now().millisecondsSinceEpoch,
+      measuredMs: activeMs,
     );
     return _transaction(
-      (db) => _rotationSessions.save(db, previous, next, next.isPrefixOf),
+      (db) => _rotationSessions.save(
+        db,
+        previous,
+        next,
+        (saved) => next.isPrefixOf(saved) && saved.activeMs == next.activeMs,
+      ),
+    );
+  }
+
+  @override
+  Future<RotationSession> saveRotationActiveTime(
+    RotationSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _rotationSessions.save(
+        db,
+        previous,
+        next,
+        (saved) => next.isPrefixOf(saved) && saved.activeMs == activeMs,
+      ),
     );
   }
 
