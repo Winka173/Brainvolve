@@ -4,6 +4,7 @@ import 'package:cognivia/core/storage/progress_database_native.dart'
     if (dart.library.js_interop) 'package:cognivia/core/storage/progress_database_web.dart';
 import 'package:cognivia/games/memory/object_recall_screen.dart';
 import 'package:cognivia/games/memory/number_recall_screen.dart';
+import 'package:cognivia/games/memory/color_recall_screen.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +24,7 @@ void main() {
       darkTheme: cogniviaTheme(Brightness.dark),
       home: switch (Uri.base.queryParameters['game']) {
         'MEM05' => NumberRecallScreen(initialSeed: 61, store: store),
+        'MEM06' => ColorRecallScreen(initialSeed: 61, store: store),
         _ => ObjectRecallScreen(initialSeed: 61, store: store),
       },
     ),

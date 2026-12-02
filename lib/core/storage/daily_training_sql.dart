@@ -256,6 +256,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.anagram ||
       GameDefinition.objectRecall ||
       GameDefinition.numberRecall ||
+      GameDefinition.colorRecall ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

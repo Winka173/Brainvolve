@@ -432,6 +432,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
       store: widget.expansionStore,
     ),
     GameDefinition.objectRecall ||
+    GameDefinition.colorRecall ||
     GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
     GameDefinition.taskSwitching => TaskSwitchingScreen(
       initialSeed: _seed(SwitchingDeck.maxSeed),

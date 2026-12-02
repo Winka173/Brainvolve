@@ -520,6 +520,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _objectRecall.discard(db, session));
 
   @override
+  Future<ColorRecallSession?> activeColorRecall() async =>
+      _colorRecall.active(await _connect());
+
+  @override
+  Future<ColorRecallSession?> latestColorRecall() async =>
+      _colorRecall.latest(await _connect());
+
+  @override
+  Future<ColorRecallSession> startColorRecall({
+    required int seed,
+    required ColorRecallTier tier,
+  }) => _transaction(
+    (db) => _colorRecall.begin(
+      db,
+      (id) => ColorRecallSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<ColorRecallSession> saveColorRecall(
+    ColorRecallSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _colorRecall.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<ColorRecallSession> saveColorRecallTime(
+    ColorRecallSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _colorRecall.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardColorRecall(ColorRecallSession session) =>
+      _transaction((db) => _colorRecall.discard(db, session));
+
+  @override
   Future<NumberRecallSession?> activeNumberRecall() async =>
       _numberRecall.active(await _connect());
 

@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Object Recall and Number Recall have verified gameplay in the debug preview and locked mobile release routes. The remaining 128 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Object Recall, Number Recall and Color Recall have verified gameplay in the debug preview and locked mobile release routes. The remaining 127 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -29,6 +29,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LAN02 | Language | Anagram | Free | Rearrange every letter in a scrambled tray and accept each intended word of the same grapheme multiset. |
 | MEM04 | Memory | Object Recall | Premium, locked | Study exact illustrated objects, then select them from a mix of familiar and near-match choices. |
 | MEM05 | Memory | Number Recall | Premium, locked | Memorize a briefly exposed grouped number and enter the full digit string, including any leading zero. |
+| MEM06 | Memory | Color Recall | Premium, locked | Reconstruct an automatically paced color-and-symbol stream using a shuffled response pad. |
 | PAT01 | Patterns | Pattern Matrix | Free | Three fixed tiers, independently unique shape, quantity and fill matrices, per-attribute explanations and saved answers. |
 | MUL01 | Multitasking | Dual Task | Free | Concurrent spatial matching and parity, separate accuracy, misses and timing metrics, untimed practice and saved pairs. |
 
@@ -201,6 +202,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Study a complete grouped string for 4.6, 4.2 or 3.8 seconds. Starter, Standard and Advanced use 5, 6 and 7 rounds and spans of 4–6, 6–8 and 8–11 digits. Every deck contains a leading zero. Input uses ordinary text semantics and the numeric keyboard. [Generator](../lib/games/memory/number_recall_rules.dart)
 - Credit is per digit in the original position. Exact rounds are reported separately. A paused study restarts exposure to the same cue upon resuming. A committed concealment or answer survives interruption. In-app pause preserves the draft for the current process. [Oracle](../test/number_recall_rules_test.dart) · [Pause and enlarged text](../test/number_recall_screen_test.dart) · [Archive proof](../test/number_recall_storage_test.dart)
 - Chrome debug preview recovered the hidden and graded states, scored 96/100 from one wrong position, and entered 0472 in Vietnamese practice. Android verified the locked release entry. [Grouped cue](audit-evidence/preview-number-recall-exposure-en.png) · [Recovered grade](audit-evidence/preview-number-recall-recovered-en.png) · [Mobile lock](audit-evidence/android-number-recall-locked.png)
+
+## MEM06 Color Recall
+
+- Watch a stream of named colored symbols with a short blank between cues. The three tiers use 4, 5 and 6 symbols, 3–7 positions, and 1.15, 0.95 and 0.75 second per-cue exposure. The pad order changes between generated boards. Each color has a distinct shape and text label. [Rules](../lib/games/memory/color_recall_rules.dart)
+- Position-accurate symbols earn one hit. Exact rounds are reported separately. Undo removes the last picked symbol. Resume starts the same persisted cue from its beginning or restores the ordered choices. [Oracle](../test/color_recall_rules_test.dart) · [Pause and enlarged text](../test/color_recall_screen_test.dart) · [Archive proof](../test/color_recall_storage_test.dart)
+- Chrome debug preview recovered an interrupted cue and a selected symbol and scored 93/100 from one wrong position. Android verified the locked release entry. [Cue](audit-evidence/preview-color-recall-cue-en.png) · [Result](audit-evidence/preview-color-recall-result-en.png) · [Mobile lock](audit-evidence/android-color-recall-locked.png)
 
 ## MUL01 Dual Task
 
