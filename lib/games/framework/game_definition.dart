@@ -13,6 +13,7 @@ import '../math/quick_subtraction_rules.dart';
 import '../memory/card_match_rules.dart';
 import '../memory/color_recall_rules.dart';
 import '../memory/face_name_rules.dart';
+import '../memory/hidden_objects_rules.dart';
 import '../memory/memory_path_rules.dart';
 import '../memory/number_recall_rules.dart';
 import '../memory/memory_grid_rules.dart';
@@ -355,6 +356,16 @@ enum GameDefinition {
     generatorVersion: MemoryPathDeck.generatorVersion,
     scoreVersion: MemoryPathRun.scoreVersion,
     cues: {GameCue.position, GameCue.number, GameCue.icon},
+    dailyTraining: false,
+  ),
+  hiddenObjects(
+    HiddenObjectsDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.memory,
+    secondary: {SkillAxis.spatial, SkillAxis.attention},
+    generatorVersion: HiddenObjectsDeck.generatorVersion,
+    scoreVersion: HiddenObjectsRun.scoreVersion,
+    cues: {GameCue.position, GameCue.shape, GameCue.icon},
     dailyTraining: false,
   );
 

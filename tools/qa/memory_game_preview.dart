@@ -6,6 +6,7 @@ import 'package:cognivia/games/memory/object_recall_screen.dart';
 import 'package:cognivia/games/memory/number_recall_screen.dart';
 import 'package:cognivia/games/memory/color_recall_screen.dart';
 import 'package:cognivia/games/memory/face_name_screen.dart';
+import 'package:cognivia/games/memory/hidden_objects_screen.dart';
 import 'package:cognivia/games/memory/memory_path_screen.dart';
 import 'package:cognivia/games/memory/sound_memory_screen.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
@@ -34,6 +35,7 @@ void main() {
         'MEM07' => FaceNameScreen(initialSeed: 61, store: store),
         'MEM08' => SoundMemoryScreen(initialSeed: 61, store: store),
         'MEM09' => MemoryPathScreen(initialSeed: 61, store: store),
+        'MEM10' => HiddenObjectsScreen(initialSeed: 61, store: store),
         _ => ObjectRecallScreen(initialSeed: 61, store: store),
       },
     ),

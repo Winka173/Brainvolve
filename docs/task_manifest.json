@@ -18,11 +18,22 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 6,
+    "implementedPremiumGamesAwaitingAccess": 7,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "MEM10",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "source": "lib/games/memory/hidden_objects_screen.dart",
+      "evidence": "GAME_REGISTRY.md#mem10-hidden-objects",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
     {
       "id": "MEM09",
       "access": "premium",
@@ -371,7 +382,7 @@
     "automatedTestsPassed": 286,
     "latestVerificationDate": "2026-12-02",
     "generatedBoardsChecked": 15225,
-    "generatedDecksChecked": 69000,
+    "generatedDecksChecked": 72000,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
@@ -463,6 +474,7 @@
     "faceName": "chrome_debug_preview_11_of_12_at_92_durable_assignment_two_vietnamese_matches_and_native_release_android_locked_state",
     "soundMemory": "chrome_debug_preview_decoded_13_real_study_tones_92_recovered_audible_cue_vi_visual_zero_audio_requests_android_soundpool_practice_3_of_3_and_release_lock_windows_compiled",
     "memoryPath": "chrome_debug_preview_94_exact_partial_route_recovery_legal_undo_vi_practice_android_release_lock",
+    "hiddenObjects": "chrome_debug_preview_11_of_12_at_92_exact_assignment_reload_undo_vi_practice_android_release_lock",
     "playBilling": "isolated_android_emulator_connectivity_verified",
     "settingsRecovery": "verified_chrome_reload_android_force_stop_and_sqlite_v4_upgrade",
     "memoryDifficultySuggestion": "live_chrome_opt_in_after_three_real_completed_self_paced_results",
@@ -504,7 +516,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All 25 required free games are playable with Free Play and Practice. Six premium memory games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. Gameplay implementation remains for 124 premium games. Local Daily Training supports nine. No game has production acceptance.",
+      "evidence": "All 25 required free games are playable with Free Play and Practice. Seven premium memory games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. Gameplay implementation remains for 123 premium games. Local Daily Training supports nine. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {

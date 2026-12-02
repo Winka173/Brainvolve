@@ -260,6 +260,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.faceName ||
       GameDefinition.soundMemory ||
       GameDefinition.memoryPath ||
+      GameDefinition.hiddenObjects ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

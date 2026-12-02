@@ -576,6 +576,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _memoryPaths.discard(db, session));
 
   @override
+  Future<HiddenObjectsSession?> activeHiddenObjects() async =>
+      _hiddenObjects.active(await _connect());
+
+  @override
+  Future<HiddenObjectsSession?> latestHiddenObjects() async =>
+      _hiddenObjects.latest(await _connect());
+
+  @override
+  Future<HiddenObjectsSession> startHiddenObjects({
+    required int seed,
+    required HiddenObjectsTier tier,
+  }) => _transaction(
+    (db) => _hiddenObjects.begin(
+      db,
+      (id) => HiddenObjectsSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<HiddenObjectsSession> saveHiddenObjects(
+    HiddenObjectsSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _hiddenObjects.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<HiddenObjectsSession> saveHiddenObjectsTime(
+    HiddenObjectsSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _hiddenObjects.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardHiddenObjects(HiddenObjectsSession session) =>
+      _transaction((db) => _hiddenObjects.discard(db, session));
+
+  @override
   Future<ColorRecallSession?> activeColorRecall() async =>
       _colorRecall.active(await _connect());
 

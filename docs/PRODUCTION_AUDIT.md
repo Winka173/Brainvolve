@@ -5,7 +5,7 @@
 - **Release decision** No-go
 - **Audit target** `C:/Users/Winka/Projects/Brainvolve` as supplied at session start
 
-The public executable catalog has **25 of 155 required games**, including all 25 required free titles, and **0 production-accepted games**. Six premium memory games are implemented and exercised in a debug preview. Their mobile release entries are locked. The remaining 124 premium games need gameplay implementation. The present no-go rests on incomplete reference acceptance and modes, verified data coverage across the production scope, production purchase and entitlement handling, and signed and physically tested distributions. [Current release gates](RELEASE_CHECKLIST.md) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Task manifest](task_manifest.json)
+The public executable catalog has **25 of 155 required games**, including all 25 required free titles, and **0 production-accepted games**. Seven premium memory games are implemented and exercised in a debug preview. Their mobile release entries are locked. The remaining 123 premium games need gameplay implementation. The present no-go rests on incomplete reference acceptance and modes, verified data coverage across the production scope, production purchase and entitlement handling, and signed and physically tested distributions. [Current release gates](RELEASE_CHECKLIST.md) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Task manifest](task_manifest.json)
 
 ## Scope and evidence
 
@@ -39,7 +39,7 @@ P0 blocks release. P1 denotes a critical quality gap. P2 denotes a significant i
 | Area | Verified on the implemented reference build | Open production evidence |
 | --- | --- | --- |
 | Architecture and maintainability, §07–08 | Pure Dart rules, typed catalog and expansion stores, shared write recovery, and common setup, pause, review and results for Number Sequence, Odd One Out and Focus Target | Shared orchestration across the rest of the game types and production-scale profiling. [AUD-037](#aud-037) |
-| Playable count, uniqueness and depth, §09–10 | All 25 free games exercised from rendered controls. Six premium memory games have playable debug previews and locked mobile release entries | Gameplay for 124 more premium games, premium access, most modes, human replay and depth review, and the ten-reference acceptance gate. [Reference acceptance](REFERENCE_ACCEPTANCE.md) |
+| Playable count, uniqueness and depth, §09–10 | All 25 free games exercised from rendered controls. Seven premium memory games have playable debug previews and locked mobile release entries | Gameplay for 123 more premium games, premium access, most modes, human replay and depth review, and the ten-reference acceptance gate. [Reference acceptance](REFERENCE_ACCEPTANCE.md) |
 | Procedural correctness and solvability, §11 | Versioned rules and seed replay, independent brute-force or constructive checks for the implemented types, and rendered puzzles solved from visible information | Full catalog, documented curated fallbacks, batch tooling and generation timing budgets. [Game registry](GAME_REGISTRY.md) |
 | Adaptation and scoring, §12–13 | Opt-in tier suggestions for Memory Grid and Quick Addition, a separate arithmetic assessment, all-game score replay, original scales in history, comparable personal bests and recent trends, and measured time in all ten references | Adaptive engine across the remaining families, multiskill assessment and calibration, per-round export, skill balance and advanced trends. [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md) · [Scoring](SCORING_MODEL.md) |
 | UI, interaction, consistency and animation, §05–06 and §15 | EN/VI primary navigation, skippable setup, optional arithmetic assessment and opt-in Android reminders, narrow and desktop renders, actual keyboard and touch input, reduced-motion hooks, staged tutorials, and timed cue state tests | iOS reminder validation, comparative playtesting, approved visual baselines, consistent interaction motion tokens and measured hardware input-to-display latency. [AUD-041](#aud-041) · [Accessibility matrix](ACCESSIBILITY_MATRIX.md) · [QA report](QA_REPORT.md) |
@@ -867,6 +867,15 @@ The Chrome release rendered the unavailable state from both entry points and lef
 - **Affected file** The review coordinate separator in [Memory Path screen](../lib/games/memory/memory_path_screen.dart).
 - **Expected** The review uses local resources in both locales and remains readable offline.
 - **Actual and remediation** The original arrow glyph triggered an external font lookup. The coordinate list now uses a slash. The corrected Chrome debug build completed the English and Vietnamese runs with zero external requests.
+
+<a id="hidden-objects-verification"></a>
+## AUD-002 and AUD-005 follow-up · MEM10 Hidden Objects
+
+- **Evidence and reproduction** Open the debug preview with `?game=MEM10`. Memorize each illustrated object's location. Hide the board, place an object in a wrong square, reload, and resume. Verify the occupied square and next prompt. Undo the placement before finishing the round. Search for MEM10 in Android release Games. [Runtime harness](../tools/qa/hidden_objects_smoke.py)
+- **Affected files** [Placement rules](../lib/games/memory/hidden_objects_rules.dart), [original objects](../lib/games/memory/object_recall_art.dart), [grid and controls](../lib/games/memory/hidden_objects_screen.dart), and [ordered checkpoint](../lib/games/memory/hidden_objects_session.dart).
+- **Expected** Each object has one unique legal position. After concealment the empty grid shows only the player's own recorded placements. An occupied square cannot be reused. Resume and portable backup preserve the assignment and query order.
+- **Actual and retest** The oracle checked 3,000 decks. Chrome debug preview verified 11/12 at 92/100, disabled an occupied square, restored the exact placement and identified the next query, and completed the Vietnamese practice. A 320 px large-text widget test verified concealment and correction. SQLite v18 maintained the placement and history. Android release verified its lock. [Study](audit-evidence/preview-hidden-objects-study-en.png) · [Recovered placement](audit-evidence/preview-hidden-objects-recovered-en.png) · [Mobile lock](audit-evidence/android-hidden-objects-locked.png)
+- **Remaining remediation** Calibrate visual distinction and placement difficulty with human play. Verify physical accessibility and an entitled signed build. AUD-002 and AUD-005 remain P0.
 
 <a id="windows-file-dialogs"></a>
 ## AUD-006 follow-up · Windows file dialogs
