@@ -368,6 +368,12 @@ final _balanceLogicSessions = _ReferenceSessions(
   const BalanceLogicConflict(),
 );
 
+final _orderPuzzleSessions = _ReferenceSessions(
+  OrderPuzzleDeck.gameId,
+  OrderPuzzleSession.decode,
+  const OrderPuzzleConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

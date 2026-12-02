@@ -1703,6 +1703,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _balanceLogicSessions.discard(db, session));
 
   @override
+  Future<OrderPuzzleSession?> activeOrderPuzzle() async =>
+      _orderPuzzleSessions.active(await _connect());
+
+  @override
+  Future<OrderPuzzleSession?> latestOrderPuzzle() async =>
+      _orderPuzzleSessions.latest(await _connect());
+
+  @override
+  Future<OrderPuzzleSession> startOrderPuzzle({
+    required int seed,
+    required OrderPuzzleTier tier,
+  }) => _transaction(
+    (db) => _orderPuzzleSessions.begin(
+      db,
+      (id) => OrderPuzzleSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<OrderPuzzleSession> saveOrderPuzzle(
+    OrderPuzzleSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _orderPuzzleSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<OrderPuzzleSession> saveOrderPuzzleTime(
+    OrderPuzzleSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _orderPuzzleSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardOrderPuzzle(OrderPuzzleSession session) =>
+      _transaction((db) => _orderPuzzleSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

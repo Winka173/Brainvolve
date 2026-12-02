@@ -33,6 +33,7 @@ import '../logic/truth_lies_rules.dart';
 import '../logic/constraint_puzzle_rules.dart';
 import '../logic/code_breaker_rules.dart';
 import '../logic/balance_logic_rules.dart';
+import '../logic/order_puzzle_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -531,6 +532,16 @@ enum GameDefinition {
     generatorVersion: BalanceLogicDeck.generatorVersion,
     scoreVersion: BalanceLogicRun.scoreVersion,
     cues: {GameCue.glyph, GameCue.number},
+    dailyTraining: false,
+  ),
+  orderPuzzle(
+    OrderPuzzleDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.logic,
+    secondary: {SkillAxis.spatial, SkillAxis.problemSolving},
+    generatorVersion: OrderPuzzleDeck.generatorVersion,
+    scoreVersion: OrderPuzzleRun.scoreVersion,
+    cues: {GameCue.word, GameCue.position},
     dailyTraining: false,
   );
 

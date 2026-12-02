@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Twenty-two premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory mechanics are implemented. The remaining 108 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Twenty-three premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory mechanics are implemented. The remaining 107 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -16,6 +16,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LOG07 | Logic | Constraint Puzzle | Premium, locked | Arrange tiles in the unique order that satisfies precedence, adjacency and separation clues. |
 | LOG08 | Logic | Code Breaker | Premium, locked | Deduce a hidden code from exact and misplaced counts that respect repeated symbols. |
 | LOG09 | Logic | Balance Logic | Premium, locked | Solve one positive system of weight equations presented on balanced scales. |
+| LOG10 | Logic | Order Puzzle | Premium, locked | Reorder exhibits under precedence clues and accept every satisfying sequence. |
 | ATT01 | Attention | Focus Target | Free | Select every tile that matches the current traits, with near-match distractors, exact selection counts and portable results. |
 | ATT02 | Attention | Color Conflict | Free | Separate two-example tutorial, timed and self-paced Free Play, three difficulty tiers, optional shape cues, saved responses and results. |
 | ATT03 | Attention | Visual Search | Free | Find exactly one matching glyph in arrays of 9, 16 or 20, with controlled similarity and durable results. |
@@ -342,6 +343,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Infer two, three or four positive weights from rendered scales. Generated equations have independent rows. The oracle confirms one feasible integer solution and one answer choice. [Generator and scoring](../lib/games/logic/balance_logic_rules.dart) · [Independent enumeration](../test/balance_logic_rules_test.dart)
 - Score v1 measures requested weights answered correctly. Review shows each solved weight and equal pan totals. v18 preserves the layout and grade. [Transfer proof](../test/balance_logic_storage_test.dart)
 - Chrome independently solved all rendered systems, scored 7/8 and reopened the exact review. Android verified the release lock. [Rendered scales](audit-evidence/preview-balance-logic-board-en.png) · [Vietnamese practice](audit-evidence/preview-balance-logic-practice-vi-dark.png)
+
+## LOG10 Order Puzzle
+
+- Reorder four, five or six exhibits using adjacent up and down moves. A partial-order graph admits at least two valid solutions. The starting sequence must break a clue. [Generation and scoring](../lib/games/logic/order_puzzle_rules.dart) · [Independent enumeration](../test/order_puzzle_rules_test.dart)
+- Score v1 gives the fraction of satisfied relations. Every valid order earns full credit. The example in an incorrect review illustrates one valid alternative. Moves and graded orders survive v18. [Recovery proof](../test/order_puzzle_storage_test.dart)
+- Chrome verified two valid orders on the same board, recovered a move and matched 26/32 clues at 81/100. Android verified the lock. [Recovered order](audit-evidence/preview-order-puzzle-recovered-en.png) · [Vietnamese alternate](audit-evidence/preview-order-puzzle-practice-vi-dark.png)
 
 ## MUL01 Dual Task
 

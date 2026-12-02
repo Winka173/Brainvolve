@@ -77,6 +77,8 @@ import '../../games/logic/code_breaker_rules.dart';
 import '../../games/logic/code_breaker_session.dart';
 import '../../games/logic/balance_logic_rules.dart';
 import '../../games/logic/balance_logic_session.dart';
+import '../../games/logic/order_puzzle_rules.dart';
+import '../../games/logic/order_puzzle_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -173,6 +175,7 @@ final class ProgressBackup {
     Iterable<ConstraintPuzzleSession>? constraintPuzzleSessions,
     Iterable<CodeBreakerSession>? codeBreakerSessions,
     Iterable<BalanceLogicSession>? balanceLogicSessions,
+    Iterable<OrderPuzzleSession>? orderPuzzleSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -224,6 +227,7 @@ final class ProgressBackup {
          constraintPuzzleSessions,
          codeBreakerSessions,
          balanceLogicSessions,
+         orderPuzzleSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -272,6 +276,7 @@ final class ProgressBackup {
              constraintPuzzleSessions != null ||
              codeBreakerSessions != null ||
              balanceLogicSessions != null ||
+             orderPuzzleSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -324,7 +329,8 @@ final class ProgressBackup {
     Iterable<TruthLiesSession>? truthLiesSessions,
     Iterable<ConstraintPuzzleSession>? constraintPuzzleSessions,
     Iterable<CodeBreakerSession>? codeBreakerSessions,
-    Iterable<BalanceLogicSession>? balanceLogicSessions, {
+    Iterable<BalanceLogicSession>? balanceLogicSessions,
+    Iterable<OrderPuzzleSession>? orderPuzzleSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -370,6 +376,9 @@ final class ProgressBackup {
        balanceLogicSessions = balanceLogicSessions == null
            ? null
            : List.unmodifiable(balanceLogicSessions),
+       orderPuzzleSessions = orderPuzzleSessions == null
+           ? null
+           : List.unmodifiable(orderPuzzleSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -580,6 +589,7 @@ final class ProgressBackup {
     ConstraintPuzzleDeck.gameId,
     CodeBreakerDeck.gameId,
     BalanceLogicDeck.gameId,
+    OrderPuzzleDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -642,6 +652,7 @@ final class ProgressBackup {
   final List<ConstraintPuzzleSession>? constraintPuzzleSessions;
   final List<CodeBreakerSession>? codeBreakerSessions;
   final List<BalanceLogicSession>? balanceLogicSessions;
+  final List<OrderPuzzleSession>? orderPuzzleSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -714,6 +725,7 @@ final class ProgressBackup {
     ConstraintPuzzleDeck.gameId: ?constraintPuzzleSessions,
     CodeBreakerDeck.gameId: ?codeBreakerSessions,
     BalanceLogicDeck.gameId: ?balanceLogicSessions,
+    OrderPuzzleDeck.gameId: ?orderPuzzleSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -961,6 +973,7 @@ final class ProgressBackup {
     final constraintPuzzleSessions = <ConstraintPuzzleSession>[];
     final codeBreakerSessions = <CodeBreakerSession>[];
     final balanceLogicSessions = <BalanceLogicSession>[];
+    final orderPuzzleSessions = <OrderPuzzleSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -1180,6 +1193,10 @@ final class ProgressBackup {
         balanceLogicSessions.add(BalanceLogicSession.decode(value));
         continue;
       }
+      if (value['game'] == OrderPuzzleDeck.gameId) {
+        orderPuzzleSessions.add(OrderPuzzleSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -1309,6 +1326,7 @@ final class ProgressBackup {
           : null,
       games.contains(CodeBreakerDeck.gameId) ? codeBreakerSessions : null,
       games.contains(BalanceLogicDeck.gameId) ? balanceLogicSessions : null,
+      games.contains(OrderPuzzleDeck.gameId) ? orderPuzzleSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,
