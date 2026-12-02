@@ -84,7 +84,7 @@ def run(serial, evidence, required_games, require_garden, require_progression, r
     expected = {"MEM01", "LOG01", "ATT02", "MAT01", "SPA01", "SPD01", "LAN01", "PRB02", "PAT01", "MUL01"}
     if version >= 18:
         available = set(payload["games"])
-        assert expected < available <= expected | {"MEM02", "MEM03", "MEM04", "MEM05", "MEM06", "MEM07", "MEM08", "MEM09", "MEM10", "MEM11", "MEM12", "MEM13", "MEM14", "MEM15", "MEM16", "MEM17", "MEM18", "MEM19", "MEM20", "LOG02", "LOG03", "LOG04", "LOG05", "LOG06", "LOG07", "LOG08", "LOG09", "LOG10", "LOG11", "LOG12", "LOG13", "LOG14", "LOG15", "LOG16", "LOG17", "LOG18", "LOG19", "LOG20", "ATT01", "ATT03", "ATT04", "ATT05", "ATT06", "ATT07", "ATT08", "MAT02", "MAT03", "SPA02", "SPD02", "PRB01", "PAT02", "MUL09", "LAN02"}
+        assert expected < available <= expected | {"MEM02", "MEM03", "MEM04", "MEM05", "MEM06", "MEM07", "MEM08", "MEM09", "MEM10", "MEM11", "MEM12", "MEM13", "MEM14", "MEM15", "MEM16", "MEM17", "MEM18", "MEM19", "MEM20", "LOG02", "LOG03", "LOG04", "LOG05", "LOG06", "LOG07", "LOG08", "LOG09", "LOG10", "LOG11", "LOG12", "LOG13", "LOG14", "LOG15", "LOG16", "LOG17", "LOG18", "LOG19", "LOG20", "ATT01", "ATT03", "ATT04", "ATT05", "ATT06", "ATT07", "ATT08", "ATT09", "MAT02", "MAT03", "SPA02", "SPD02", "PRB01", "PAT02", "MUL09", "LAN02"}
     else:
         assert set(payload["games"]) == expected
     if version < 8:

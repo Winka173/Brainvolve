@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Thirty-eight premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory and all 20 Logic mechanics are implemented. The remaining 92 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Thirty-nine premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory and all 20 Logic mechanics are implemented. The remaining 91 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -18,6 +18,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LOG09 | Logic | Balance Logic | Premium, locked | Solve one positive system of weight equations presented on balanced scales. |
 | ATT07 | Attention | Focus Shift | Premium, locked | Apply a changing visual criterion and reject the prior criterion after a switch. |
 | ATT08 | Attention | Target Counting | Premium, locked | Study and hide a garden before entering the exact total across matching patches. |
+| ATT09 | Attention | Ignore the Noise | Premium, locked | Identify the direction of a framed center arrow among same-direction and opposing flankers. |
 | ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
@@ -455,6 +456,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Count individual flowers, stones, mushroom spots, lantern slits, reeds or lily pads across matching garden patches. Three tiers grow from nine to sixteen patches and six to ten rounds. Self-paced play lets the player hide the garden when ready. Timed exposure lasts 5.2, 4.3 or 3.4 seconds. [Generator](../lib/games/attention/target_counting_rules.dart) · [Independent counts](../test/target_counting_rules_test.dart)
 - Score v1 counts exact submitted sums. The review highlights matching patches and shows their addition. Keyboard and touch digits, a saved numeric draft and the remaining active-time window work in both supported locales. v18 retains the mode, board, exposure state and every action. [Transfer and scoring proof](../test/target_counting_storage_test.dart)
 - Chrome independently graded ten displayed scenes, matched 90/100 with a deliberate wrong answer and recovered the draft. The garden hid after its remaining time both in place and after reload. Android verified the release lock. [Garden](audit-evidence/preview-target-counting-study-en.png) · [Recovered draft](audit-evidence/preview-target-counting-recovered-en.png) · [Vietnamese review](audit-evidence/preview-target-counting-practice-vi-dark.png)
+
+## ATT09 Ignore the Noise
+
+- Report the framed center arrow while four to eight surrounding arrows either support or oppose it. The seeded schedule balances every direction and condition. The tiers raise the number, size and contrast of distractors and progress from two to four directions. [Schedule and scoring](../lib/games/attention/ignore_noise_rules.dart) · [Independent schedule checks](../test/ignore_noise_rules_test.dart)
+- Score v1 uses the exact number of correct directions and reports each interference condition and timeout count. Optional windows last 4.4, 3.6 or 3 seconds. The input at the deadline scores as a timeout. v18 preserves visible rows and remaining time and separates timed history. [Transfer and boundary proof](../test/ignore_noise_storage_test.dart)
+- Chrome derived all 16 Advanced answers from the rendered arrow labels. One deliberate flanker response yielded 94/100. Keyboard, wrong-answer reload, timed expiry and Vietnamese review passed. Android verified the release lock. [Cue](audit-evidence/preview-ignore-noise-conflicting-en.png) · [Split result](audit-evidence/preview-ignore-noise-result-en.png) · [Vietnamese practice](audit-evidence/preview-ignore-noise-practice-vi-dark.png)
 
 ## MUL01 Dual Task
 

@@ -464,6 +464,12 @@ final _targetCountingSessions = _ReferenceSessions(
   const TargetCountingConflict(),
 );
 
+final _ignoreNoiseSessions = _ReferenceSessions(
+  IgnoreNoiseDeck.gameId,
+  IgnoreNoiseSession.decode,
+  const IgnoreNoiseConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

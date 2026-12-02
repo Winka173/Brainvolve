@@ -3,6 +3,7 @@ import 'package:cognivia/games/attention/difference_hunt_screen.dart';
 import 'package:cognivia/games/attention/symbol_scanner_screen.dart';
 import 'package:cognivia/games/attention/focus_shift_screen.dart';
 import 'package:cognivia/games/attention/target_counting_screen.dart';
+import 'package:cognivia/games/attention/ignore_noise_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -17,6 +18,7 @@ void main() => runPremiumGamePreview(
     'ATT06' => SymbolScannerScreen(initialSeed: 61, store: store),
     'ATT07' => FocusShiftScreen(initialSeed: 61, store: store),
     'ATT08' => TargetCountingScreen(initialSeed: 61, store: store),
+    'ATT09' => IgnoreNoiseScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(
       game,
       'game',

@@ -111,6 +111,8 @@ import '../../games/attention/focus_shift_rules.dart';
 import '../../games/attention/focus_shift_session.dart';
 import '../../games/attention/target_counting_rules.dart';
 import '../../games/attention/target_counting_session.dart';
+import '../../games/attention/ignore_noise_rules.dart';
+import '../../games/attention/ignore_noise_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -372,6 +374,7 @@ final class MemorySqlStore
       symbolScannerSessions: await _symbolScannerSessions.export(db),
       focusShiftSessions: await _focusShiftSessions.export(db),
       targetCountingSessions: await _targetCountingSessions.export(db),
+      ignoreNoiseSessions: await _ignoreNoiseSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -607,6 +610,12 @@ final class MemorySqlStore
       backup.targetCountingSessions,
       mode,
       _shouldAdvanceOrdered<TargetCountingSession>,
+    );
+    final ignoreNoise = await _ignoreNoiseSessions.restore(
+      db,
+      backup.ignoreNoiseSessions,
+      mode,
+      _shouldAdvanceOrdered<IgnoreNoiseSession>,
     );
     final symbolRecall = await _symbolRecalls.restore(
       db,
@@ -848,6 +857,7 @@ final class MemorySqlStore
       symbolScanner,
       focusShift,
       targetCounting,
+      ignoreNoise,
       dual,
       assessment,
     ];

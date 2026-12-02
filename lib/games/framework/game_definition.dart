@@ -49,6 +49,7 @@ import '../attention/difference_hunt_rules.dart';
 import '../attention/symbol_scanner_rules.dart';
 import '../attention/focus_shift_rules.dart';
 import '../attention/target_counting_rules.dart';
+import '../attention/ignore_noise_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -707,6 +708,16 @@ enum GameDefinition {
     generatorVersion: TargetCountingDeck.generatorVersion,
     scoreVersion: TargetCountingRun.scoreVersion,
     cues: {GameCue.shape, GameCue.number, GameCue.position},
+    dailyTraining: false,
+  ),
+  ignoreNoise(
+    IgnoreNoiseDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.attention,
+    secondary: {SkillAxis.spatial, SkillAxis.patterns},
+    generatorVersion: IgnoreNoiseDeck.generatorVersion,
+    scoreVersion: IgnoreNoiseRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.position},
     dailyTraining: false,
   );
 

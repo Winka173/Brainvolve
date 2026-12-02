@@ -2607,6 +2607,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _targetCountingSessions.discard(db, session));
 
   @override
+  Future<IgnoreNoiseSession?> activeIgnoreNoise() async =>
+      _ignoreNoiseSessions.active(await _connect());
+
+  @override
+  Future<IgnoreNoiseSession?> latestIgnoreNoise() async =>
+      _ignoreNoiseSessions.latest(await _connect());
+
+  @override
+  Future<IgnoreNoiseSession> startIgnoreNoise({
+    required int seed,
+    required IgnoreNoiseTier tier,
+    required IgnoreNoiseMode mode,
+  }) => _transaction(
+    (db) => _ignoreNoiseSessions.begin(
+      db,
+      (id) => IgnoreNoiseSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        mode: mode,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<IgnoreNoiseSession> saveIgnoreNoise(
+    IgnoreNoiseSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _ignoreNoiseSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<IgnoreNoiseSession> saveIgnoreNoiseTime(
+    IgnoreNoiseSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _ignoreNoiseSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardIgnoreNoise(IgnoreNoiseSession session) =>
+      _transaction((db) => _ignoreNoiseSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

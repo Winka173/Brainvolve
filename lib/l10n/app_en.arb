@@ -2765,5 +2765,95 @@
   "targetCountingSpots": "spots on mushrooms",
   "targetCountingSlits": "slits on lanterns",
   "targetCountingReeds": "all reeds",
-  "targetCountingPads": "lily pads in ponds"
+  "targetCountingPads": "lily pads in ponds",
+  "ignoreNoiseTitle": "Ignore the Noise",
+  "ignoreNoisePlay": "Play Ignore the Noise",
+  "ignoreNoiseIntro": "Follow the framed arrow in the center. The surrounding arrows may point the other way.",
+  "ignoreNoiseResult": "Ignore the Noise results",
+  "ignoreNoiseScope": "{rounds} rounds · {flankers} surrounding arrows · {directions} directions",
+  "@ignoreNoiseScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "flankers": {
+        "type": "int"
+      },
+      "directions": {
+        "type": "int"
+      }
+    }
+  },
+  "ignoreNoiseMode": "Response timing",
+  "ignoreNoisePrompt": "Which way does the center arrow point?",
+  "ignoreNoiseWindow": "Choose within {seconds} seconds after the arrows appear.",
+  "@ignoreNoiseWindow": {
+    "placeholders": {
+      "seconds": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "ignoreNoiseChooseHelp": "Choose a direction at your own pace.",
+  "ignoreNoiseShow": "Show arrows",
+  "ignoreNoiseLeft": "Left",
+  "ignoreNoiseUp": "Up",
+  "ignoreNoiseRight": "Right",
+  "ignoreNoiseDown": "Down",
+  "ignoreNoiseCenter": "Center arrow · {direction}",
+  "@ignoreNoiseCenter": {
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "ignoreNoiseFlanker": "Arrow {index} · {direction}",
+  "@ignoreNoiseFlanker": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "ignoreNoiseAnswer": "Center direction · {direction}",
+  "@ignoreNoiseAnswer": {
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "ignoreNoisePicked": "You chose {direction}.",
+  "@ignoreNoisePicked": {
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "ignoreNoiseAligned": "The surrounding arrows pointed the same way.",
+  "ignoreNoiseOpposed": "The surrounding arrows pointed the opposite way.",
+  "ignoreNoiseTimeout": "Time expired.",
+  "ignoreNoiseSummary": "Same direction · {aligned}/{total}. Opposite direction · {opposed}/{total}. Timeouts · {timeouts}.",
+  "@ignoreNoiseSummary": {
+    "placeholders": {
+      "aligned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "opposed": {
+        "type": "int"
+      },
+      "timeouts": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -15,7 +15,7 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
                        '${ObjectRecallDeck.gameId}', '${NumberRecallDeck.gameId}', '${ColorRecallDeck.gameId}',
                        '${FaceNameDeck.gameId}', '${SoundMemoryDeck.gameId}', '${MemoryPathDeck.gameId}',
                        '${HiddenObjectsDeck.gameId}', '${FlashMemoryDeck.gameId}', '${ReverseSequenceDeck.gameId}',
-                       '${SymbolRecallDeck.gameId}', '${StoryRecallDeck.gameId}', '${WordRecallDeck.gameId}', '${DualMemoryDeck.gameId}', '${VisualSnapshotDeck.gameId}', '${LocationRecallDeck.gameId}', '${MemoryMatrixDeck.gameId}', '${NBackDeck.gameId}', '${SymbolSequenceDeck.gameId}', '${TruthLiesDeck.gameId}', '${ConstraintPuzzleDeck.gameId}', '${CodeBreakerDeck.gameId}', '${BalanceLogicDeck.gameId}', '${OrderPuzzleDeck.gameId}', '${DeductionCardsDeck.gameId}', '${BooleanChallengeDeck.gameId}', '${LogicGatesDeck.gameId}', '${SetTheoryDeck.gameId}', '${ShapeDeductionDeck.gameId}', '${RiverCrossingDeck.gameId}', '${KnightsTourDeck.gameId}', '${DominoLogicDeck.gameId}', '${RuleDiscoveryDeck.gameId}', '${DetectiveLogicDeck.gameId}', '${MovingTargetDeck.gameId}', '${DifferenceHuntDeck.gameId}', '${SymbolScannerDeck.gameId}', '${FocusShiftDeck.gameId}', '${TargetCountingDeck.gameId}')
+                       '${SymbolRecallDeck.gameId}', '${StoryRecallDeck.gameId}', '${WordRecallDeck.gameId}', '${DualMemoryDeck.gameId}', '${VisualSnapshotDeck.gameId}', '${LocationRecallDeck.gameId}', '${MemoryMatrixDeck.gameId}', '${NBackDeck.gameId}', '${SymbolSequenceDeck.gameId}', '${TruthLiesDeck.gameId}', '${ConstraintPuzzleDeck.gameId}', '${CodeBreakerDeck.gameId}', '${BalanceLogicDeck.gameId}', '${OrderPuzzleDeck.gameId}', '${DeductionCardsDeck.gameId}', '${BooleanChallengeDeck.gameId}', '${LogicGatesDeck.gameId}', '${SetTheoryDeck.gameId}', '${ShapeDeductionDeck.gameId}', '${RiverCrossingDeck.gameId}', '${KnightsTourDeck.gameId}', '${DominoLogicDeck.gameId}', '${RuleDiscoveryDeck.gameId}', '${DetectiveLogicDeck.gameId}', '${MovingTargetDeck.gameId}', '${DifferenceHuntDeck.gameId}', '${SymbolScannerDeck.gameId}', '${FocusShiftDeck.gameId}', '${TargetCountingDeck.gameId}', '${IgnoreNoiseDeck.gameId}')
       AND json_type(snapshot, '\$.activeMs') = 'integer'
       AND json_extract(snapshot, '\$.activeMs') BETWEEN 0 AND ${ActiveTrainingClock.maxMilliseconds}
     THEN json_extract(snapshot, '\$.activeMs') END
@@ -413,6 +413,9 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
       GameDefinition.targetCounting => _targetCountingResult(
         _targetCountingSessions._decodeRow(row),
       ),
+      GameDefinition.ignoreNoise => _ignoreNoiseResult(
+        _ignoreNoiseSessions._decodeRow(row),
+      ),
       GameDefinition.shapeSequence => (
         score: _shapeSequences._decodeRow(row).replay().points,
         timed: false,
@@ -511,6 +514,13 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
       activeMs: row.readNullable<int>('active_ms'),
     );
   }
+
+  static ({int score, bool timed}) _ignoreNoiseResult(
+    IgnoreNoiseSession session,
+  ) => (
+    score: session.replay().points,
+    timed: session.mode == IgnoreNoiseMode.timed,
+  );
 
   static ({int score, bool timed}) _targetCountingResult(
     TargetCountingSession session,

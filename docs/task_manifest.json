@@ -18,11 +18,22 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 38,
+    "implementedPremiumGamesAwaitingAccess": 39,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "ATT09",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "source": "lib/games/attention/ignore_noise_screen.dart",
+      "evidence": "GAME_REGISTRY.md#att09-ignore-the-noise",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
     {
       "id": "ATT08",
       "access": "premium",
@@ -721,10 +732,10 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 425,
+    "automatedTestsPassed": 429,
     "latestVerificationDate": "2026-12-03",
     "generatedBoardsChecked": 15225,
-    "generatedDecksChecked": 171000,
+    "generatedDecksChecked": 174000,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
@@ -790,7 +801,8 @@
       "ATT05": {"hit": 92, "found": 92},
       "ATT06": {"hit": 118, "found": 118},
       "ATT07": {"hit": 78, "found": 78},
-      "ATT08": {"hit": 85, "found": 85}
+      "ATT08": {"hit": 85, "found": 85},
+      "ATT09": {"hit": 79, "found": 79}
     },
     "sharedCueRecallLineCoverage": {"hit": 54, "found": 55},
     "pureDomainCoverage": {
@@ -864,6 +876,7 @@
     "constraintPuzzle": "chrome_debug_preview_34_of_36_94_unique_rendered_arrangements_durable_swap_vi_clue_review_v18_android_release_lock",
     "codeBreaker": "chrome_debug_preview_3_guesses_87_independent_duplicate_feedback_opening_bounds_exact_draft_recovery_vi_practice_v18_android_release_lock",
     "balanceLogic": "chrome_debug_preview_7_of_8_88_unique_positive_solution_from_rendered_pans_exact_review_recovery_vi_practice_v18_android_release_lock",
+    "ignoreNoise": "chrome_16_independent_center_arrows_8_of_8_aligned_7_of_8_opposed_94_of_100_keyboard_wrong_response_recovery_3_34s_timed_expiry_vietnamese_v18_exact_deadline_android_release_lock",
     "targetCounting": "chrome_ten_independent_sums_90_of_100_keyboard_touch_draft_recovery_3_34s_in_place_and_3_36s_reload_vietnamese_review_v18_unique_history_timing_android_release_lock",
     "focusShift": "chrome_10_switches_9_of_10_switched_4_of_4_repeated_93_previous_rule_error_recovery_vi_200_percent_v18_android_release_lock",
     "symbolScanner": "chrome_39_matches_1_miss_1_wrong_98_five_blank_rows_timed_reload_auto_advance_4_89_seconds_vi_200_percent_v18_android_release_lock",
@@ -880,7 +893,7 @@
     "booleanChallenge": "chrome_debug_preview_9_of_10_90_balanced_truth_values_exact_recovery_vi_practice_v18_android_release_lock",
     "deductionCards": "chrome_debug_preview_167_of_168_99_exact_recovery_vi_two_clues_v18_android_release_lock",
     "orderPuzzle": "chrome_debug_preview_26_of_32_81_two_accepted_orders_exact_recovery_vi_practice_v18_android_release_lock_windows_release_build",
-    "webReleaseRegression": "4a6a0d393265_chrome_rendered_exact_25_free_titles_offline_origin_down_sqlite_write_transfer_stale_tab_and_vi_practice",
+    "webReleaseRegression": "fce280248f5c_chrome_rendered_exact_25_free_titles_offline_origin_down_sqlite_write_transfer_stale_tab_and_vi_practice",
     "playBilling": "isolated_android_emulator_connectivity_verified",
     "settingsRecovery": "verified_chrome_reload_android_force_stop_and_sqlite_v4_upgrade",
     "memoryDifficultySuggestion": "live_chrome_opt_in_after_three_real_completed_self_paced_results",
@@ -922,7 +935,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All 25 required free games are playable with Free Play and Practice. Thirty-eight premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory and all 20 Logic mechanics are implemented. Gameplay implementation remains for 92 premium games. Local Daily Training supports nine. No game has production acceptance.",
+      "evidence": "All 25 required free games are playable with Free Play and Practice. Thirty-nine premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory and all 20 Logic mechanics are implemented. Gameplay implementation remains for 91 premium games. Local Daily Training supports nine. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -994,7 +1007,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "425 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Thirty-eight premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "429 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Thirty-nine premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -1352,6 +1365,15 @@
       "verification": "verified_same_tab_and_reload_timed_resume_in_chrome",
       "evidence": "Persisting pause time updated the session while the displayed round retained a stale clock. Replaying the saved state preserves the remaining window. Chrome measured 3.34 seconds in place and 3.36 seconds after reload.",
       "report": "PRODUCTION_AUDIT.md#aud-054"
+    },
+    {
+      "id": "AUD-055",
+      "priority": "P2",
+      "title": "Ignore the Noise transposed result counts during formatting",
+      "status": "resolved",
+      "verification": "verified_complete_advanced_session_in_chrome",
+      "evidence": "The first run displayed 8/7 in both conditions. Passing the total in localization placeholder order corrected the display to independently graded 8/8 and 7/8 at 94/100.",
+      "report": "PRODUCTION_AUDIT.md#aud-055"
     }
   ],
   "nextTask": {
@@ -1360,5 +1382,5 @@
     "details": "Use the verified 10001-session boundary, with assessed sessions, unfinished games, Garden and progression. Design bounded raw backup parts as a validated set with a transactional restore. Numbered score-history CSV and JSON export has independent verification under AUD-044.",
     "handoff": "NEXT_ACTIONS.md"
   },
-  "nextCatalogTask": {"id": "ATT09", "title": "Ignore the Noise", "handoff": "NEXT_ACTIONS.md"}
+  "nextCatalogTask": {"id": "ATT10", "title": "Selective Attention", "handoff": "NEXT_ACTIONS.md"}
 }
