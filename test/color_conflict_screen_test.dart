@@ -115,6 +115,35 @@ void main() {
     expect(find.text('Card 2 of 12'), findsOneWidget);
   });
 
+  testWidgets('a recovered card can score correctly without a fresh latency', (
+    tester,
+  ) async {
+    var now = Duration.zero;
+    await load(tester, now: () => now);
+    await press(tester, find.text('Timed responses'));
+    await press(tester, find.text('Start game'));
+    final deck = ColorConflictDeck.generate(
+      seed: 81,
+      tier: ColorConflictTier.starter,
+    );
+    now += const Duration(milliseconds: 400);
+    await press(tester, option(deck.prompts[0].correct));
+    await press(tester, find.text('Next card'));
+    await tester.pumpWidget(const SizedBox.shrink());
+    now += const Duration(seconds: 10);
+    await load(tester, now: () => now);
+    await press(tester, find.text('Resume'));
+    now += const Duration(milliseconds: 100);
+    await press(tester, option(deck.prompts[1].correct));
+    final session = (await store.activeColor())!;
+    expect(session.responses.map((response) => response.eligible), [
+      true,
+      false,
+    ]);
+    expect(session.replay().correct, 2);
+    expect(session.replay().medianCorrect, const Duration(milliseconds: 400));
+  });
+
   testWidgets(
     'Vietnamese 200% text can answer with shape cues and keyboard actions',
     (tester) async {

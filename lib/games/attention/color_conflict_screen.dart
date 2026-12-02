@@ -142,7 +142,8 @@ class _ColorConflictScreenState
     _clock.reset();
     _remaining.value = 1;
     _feedback = null;
-    _timingEligible = true;
+    // A saved prompt may already have been seen before this process started.
+    _timingEligible = false;
     _restored = true;
     _pausedFrom = _Stage.prompt;
     _show(_Stage.pause);

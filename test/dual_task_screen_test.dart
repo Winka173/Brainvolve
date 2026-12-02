@@ -79,6 +79,34 @@ void main() {
     expect(beforePause.latencyMs, cue.leadMs);
     expect(afterPause.latencyMs, isNull);
   });
+
+  testWidgets(
+    'recovered pair accuracy survives while repeated cue latencies are excluded',
+    (tester) async {
+      final store = _Store();
+      var now = 0;
+      await _open(tester, store, nowMs: () => now);
+      await _click(tester, 'Timed cues');
+      await _click(tester, 'Start dual task');
+      final cue = store.active!.replay().cue;
+      await tester.pumpWidget(const SizedBox.shrink());
+      now += 10000;
+      await _open(tester, store, nowMs: () => now);
+      await _click(tester, 'Resume');
+      now += cue.leadMs;
+      await tester.pump(Duration(milliseconds: cue.leadMs));
+      await tester.pump();
+      await _click(tester, cue.number.isOdd ? 'Odd' : 'Even');
+      await _click(
+        tester,
+        cue.target == cue.signal ? 'Same position' : 'Different positions',
+      );
+      expect(find.text('Correct'), findsNWidgets(2));
+      final pair = store.active!.rounds.single;
+      expect(pair.spatial.latencyMs, isNull);
+      expect(pair.number.latencyMs, isNull);
+    },
+  );
 }
 
 Future<void> _open(

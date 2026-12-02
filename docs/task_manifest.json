@@ -300,7 +300,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "176 automated tests passed. Coverage hit 917 of 942 reference rules lines. Desktop Chrome baselines and native backup and migration evidence are available. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "178 automated tests passed. Coverage hit 917 of 942 reference rules lines. Desktop Chrome baselines and native backup and migration evidence are available. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -542,12 +542,20 @@
       "verification": "verified_in_reference_slice",
       "evidence": "Training setup and Train link to optional arithmetic assessment v1. Chrome resumed it offline, scored 92/100 and restored a real v7 backup. Android reopened 100/100. Opt-in reminders passed native Android API 35 denial, grant, process restart, editing, offline background delivery, next-day scheduling and cancellation. Chrome verified the unavailable state from both entry points. The iOS adapter is source-only pending Apple-host validation. Multiskill baseline and calibration remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-041"
+    },
+    {
+      "id": "AUD-042",
+      "priority": "P1",
+      "status": "resolved",
+      "verification": "reproduced_and_retested",
+      "evidence": "Color Conflict and Dual Task incorrectly included recovered timed cues in response metrics. Both widget regressions reproduced the defect and passed after the repair. Chrome reopened both stimuli, scored 100/100 and matched displayed medians to eligible samples in real backups.",
+      "report": "PRODUCTION_AUDIT.md#aud-042"
     }
   ],
   "nextTask": {
     "id": "AUD-037",
-    "title": "Verify Color Conflict timing continuity and measure active play",
-    "details": "Keep elapsed training time separate from per-prompt score timing. Compare an interrupted cue with a fresh prompt, confirm only valid samples contribute to response metrics, and verify recovery, archive and Insights for both timing modes.",
+    "title": "Measure Color Conflict active play in both timing modes",
+    "details": "Reuse the active-training clock separately from the timed response deadline. Preserve the fixed exclusion of a recovered stimulus from response metrics. Verify pause, archive, aggregate Insights and exact scoring for both timed and self-paced play.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

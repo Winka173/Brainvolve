@@ -28,6 +28,7 @@ def answer(text):
 def enable_switch(page, label):
     control = page.get_by_role("switch", name=re.compile(f"^{re.escape(label)}"))
     expect(control).to_be_visible()
+    expect(control).to_be_enabled()
     control.scroll_into_view_if_needed()
     box = control.bounding_box()
     assert box

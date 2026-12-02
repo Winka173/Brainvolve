@@ -138,9 +138,10 @@ class _DualTaskScreenState
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
-  void _beginPair() {
+  void _beginPair({bool recovered = false}) {
     final run = _run!;
     final trial = DualTrial(run.cue, run.tier, timed: run.timed);
+    if (recovered) trial.interrupt();
     if (trial.timed) FeedbackAudio.silenceEnabledGame(context);
     setState(() {
       _reset();
@@ -255,7 +256,7 @@ class _DualTaskScreenState
   void _resume() {
     final trial = _trial;
     if (trial == null) {
-      _beginPair();
+      _beginPair(recovered: _restored);
       return;
     }
     setState(() => _stage = _Stage.active);
