@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Forty-four premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory and all 20 Logic mechanics are implemented. The remaining 86 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Forty-five premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. The remaining 85 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -24,6 +24,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | ATT12 | Attention | Trail Connect | Premium, locked | Connect numbered or alternating number-letter paths among extra nodes. |
 | ATT13 | Attention | Peripheral Focus | Premium, locked | Locate matching signals across outer zones and mark their locations after concealment. |
 | ATT14 | Attention | Visual Filter | Premium, locked | Select all cards that satisfy shape, texture and quantity conditions. |
+| ATT15 | Attention | Attention Switch | Premium, locked | Alternate between following an arrow and comparing two dot clusters. |
 | ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
@@ -497,6 +498,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Apply shape and texture predicates across eight to fifteen distinct cards. Starter requires both traits. Later boards alternate inclusive and exclusive matching, with a quantity exclusion in Advanced. Each board includes all eligible trait combinations and matched-looking distractors. [Generator](../lib/games/attention/visual_filter_rules.dart) · [Independent truth table](../test/visual_filter_rules_test.dart)
 - Score v1 combines precision and recall. Review distinguishes correct marks, missed matches and extra selections. v18 preserves the marked card set and exact rule. [Transfer proof](../test/visual_filter_storage_test.dart)
 - Chrome independently verified seven rendered boards and all three predicate types. The Advanced result was 97/100 with one deliberate miss and one extra selection. Keyboard input, draft recovery, Vietnamese and the Android release lock passed. [Review](audit-evidence/preview-visual-filter-review-en.png) · [Conjunction](audit-evidence/preview-visual-filter-conjunction-en.png)
+
+## ATT15 Attention Switch
+
+- Alternate between following a visible arrow and choosing the side with more dots. Independent cues sometimes conflict. Each task balances response sides and same versus opposing cues, with a visible rule change before each new stimulus. [Generator](../lib/games/attention/attention_switch_rules.dart) · [Independent balance checks](../test/attention_switch_rules_test.dart)
+- Score v1 counts correct answers and reports arrow, dots, conflicts and timeouts. Timed windows are 4.8, 3.9 and 3.1 seconds. Same-rule recovery retains the arrow, clusters, chosen answer and elapsed portion of the window. [Transfer proof](../test/attention_switch_storage_test.dart)
+- Chrome independently graded all 16 Advanced cues at 94/100 and verified the wrong cue explanation, timed expiry, keyboard and Vietnamese review. Android verified the release lock. [Conflict](audit-evidence/preview-attention-switch-conflict-en.png) · [Recovered review](audit-evidence/preview-attention-switch-recovered-en.png)
 
 ## MUL01 Dual Task
 

@@ -18,11 +18,22 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 44,
+    "implementedPremiumGamesAwaitingAccess": 45,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "ATT15",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "source": "lib/games/attention/attention_switch_screen.dart",
+      "evidence": "GAME_REGISTRY.md#att15-attention-switch",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
     {
       "id": "ATT14",
       "access": "premium",
@@ -787,10 +798,10 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 452,
+    "automatedTestsPassed": 456,
     "latestVerificationDate": "2026-12-03",
     "generatedBoardsChecked": 15225,
-    "generatedDecksChecked": 189000,
+    "generatedDecksChecked": 192000,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
@@ -862,7 +873,8 @@
       "ATT11": {"hit": 105, "found": 105},
       "ATT12": {"hit": 80, "found": 80},
       "ATT13": {"hit": 107, "found": 107},
-      "ATT14": {"hit": 103, "found": 103}
+      "ATT14": {"hit": 103, "found": 103},
+      "ATT15": {"hit": 95, "found": 95}
     },
     "sharedCueRecallLineCoverage": {"hit": 54, "found": 55},
     "pureDomainCoverage": {
@@ -936,6 +948,7 @@
     "constraintPuzzle": "chrome_debug_preview_34_of_36_94_unique_rendered_arrangements_durable_swap_vi_clue_review_v18_android_release_lock",
     "codeBreaker": "chrome_debug_preview_3_guesses_87_independent_duplicate_feedback_opening_bounds_exact_draft_recovery_vi_practice_v18_android_release_lock",
     "balanceLogic": "chrome_debug_preview_7_of_8_88_unique_positive_solution_from_rendered_pans_exact_review_recovery_vi_practice_v18_android_release_lock",
+    "attentionSwitch": "chrome_16_independent_alternating_cues_94_of_100_8_arrow_7_dots_7_conflicts_keyboard_exact_review_recovery_timed_expiry_3_86s_bilingual_v18_android_release_lock_windows_release_build_and_web_exact_free_catalog",
     "visualFilter": "chrome_seven_independent_compound_predicates_all_three_joins_quantity_exclusions_35_hits_one_miss_one_extra_97_of_100_keyboard_exact_draft_recovery_bilingual_v18_android_release_lock",
     "peripheralFocus": "chrome_ten_independent_zone_sets_19_hits_one_miss_one_extra_90_of_100_keyboard_exact_draft_timed_concealment_4_16s_no_hidden_zone_traits_bilingual_v18_android_release_lock",
     "trailConnect": "chrome_five_independent_routes_50_links_one_wrong_98_of_100_keyboard_named_controls_exact_trail_and_wrong_node_recovery_bilingual_v18_android_release_lock",
@@ -958,7 +971,7 @@
     "booleanChallenge": "chrome_debug_preview_9_of_10_90_balanced_truth_values_exact_recovery_vi_practice_v18_android_release_lock",
     "deductionCards": "chrome_debug_preview_167_of_168_99_exact_recovery_vi_two_clues_v18_android_release_lock",
     "orderPuzzle": "chrome_debug_preview_26_of_32_81_two_accepted_orders_exact_recovery_vi_practice_v18_android_release_lock_windows_release_build",
-    "webReleaseRegression": "fce280248f5c_chrome_rendered_exact_25_free_titles_offline_origin_down_sqlite_write_transfer_stale_tab_and_vi_practice",
+    "webReleaseRegression": "9d7f654997bf_chrome_rendered_exact_25_free_titles_offline_origin_down_sqlite_write_transfer_stale_tab_and_vi_practice",
     "playBilling": "isolated_android_emulator_connectivity_verified",
     "settingsRecovery": "verified_chrome_reload_android_force_stop_and_sqlite_v4_upgrade",
     "memoryDifficultySuggestion": "live_chrome_opt_in_after_three_real_completed_self_paced_results",
@@ -1000,7 +1013,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All 25 required free games are playable with Free Play and Practice. Forty-four premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory and all 20 Logic mechanics are implemented. Gameplay implementation remains for 86 premium games. Local Daily Training supports nine. No game has production acceptance.",
+      "evidence": "All 25 required free games are playable with Free Play and Practice. Forty-five premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. Gameplay implementation remains for 85 premium games. Local Daily Training supports nine. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -1072,7 +1085,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "452 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Forty-four premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "456 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Forty-five premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -1465,5 +1478,5 @@
     "details": "Use the verified 10001-session boundary, with assessed sessions, unfinished games, Garden and progression. Design bounded raw backup parts as a validated set with a transactional restore. Numbered score-history CSV and JSON export has independent verification under AUD-044.",
     "handoff": "NEXT_ACTIONS.md"
   },
-  "nextCatalogTask": {"id": "ATT15", "title": "Attention Switch", "handoff": "NEXT_ACTIONS.md"}
+  "nextCatalogTask": {"id": "MAT04", "title": "Division Master", "handoff": "NEXT_ACTIONS.md"}
 }

@@ -95,6 +95,36 @@
       ]
     },
     {
+      "id": "art.signal-watch.marks",
+      "path": "lib/games/attention/signal_watch_screen.dart",
+      "author": "Cognivia project",
+      "source": "_MarkPainter.paint",
+      "license": "Project-owned source",
+      "provenance": "Original canvas geometry for framed and unframed signals",
+      "review": "Chrome rendered and graded both stepped and continuous signal streams.",
+      "usedBy": ["ATT11"]
+    },
+    {
+      "id": "art.trail-connect.links",
+      "path": "lib/games/attention/trail_connect_screen.dart",
+      "author": "Cognivia project",
+      "source": "_Links.paint",
+      "license": "Project-owned source",
+      "provenance": "Original canvas drawing of accepted path segments and grid points",
+      "review": "Chrome rendered a complete trail and a two-link trail recovered from storage.",
+      "usedBy": ["ATT12"]
+    },
+    {
+      "id": "art.attention-switch.dot-clusters",
+      "path": "lib/games/attention/attention_switch_screen.dart",
+      "author": "Cognivia project",
+      "source": "_DotsPainter.paint",
+      "license": "Project-owned source",
+      "provenance": "Original procedural cluster positions and monochrome dots",
+      "review": "Chrome rendered both task views and the bilingual conflict review.",
+      "usedBy": ["ATT15"]
+    },
+    {
       "id": "art.cognivia.launcher",
       "path": "tools/asset_pipeline/render_app_icons.py",
       "author": "Cognivia project",

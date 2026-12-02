@@ -474,6 +474,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
     GameDefinition.trailConnect ||
     GameDefinition.peripheralFocus ||
     GameDefinition.visualFilter ||
+    GameDefinition.attentionSwitch ||
     GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
     GameDefinition.taskSwitching => TaskSwitchingScreen(
       initialSeed: _seed(SwitchingDeck.maxSeed),

@@ -500,6 +500,12 @@ final _visualFilterSessions = _ReferenceSessions(
   const VisualFilterConflict(),
 );
 
+final _attentionSwitchSessions = _ReferenceSessions(
+  AttentionSwitchDeck.gameId,
+  AttentionSwitchSession.decode,
+  const AttentionSwitchConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

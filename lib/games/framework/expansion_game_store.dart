@@ -51,6 +51,7 @@ import '../attention/signal_watch_session.dart';
 import '../attention/trail_connect_session.dart';
 import '../attention/peripheral_focus_session.dart';
 import '../attention/visual_filter_session.dart';
+import '../attention/attention_switch_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -118,4 +119,5 @@ abstract interface class ExpansionGameStore
         SignalWatchStore,
         TrailConnectStore,
         PeripheralFocusStore,
-        VisualFilterStore {}
+        VisualFilterStore,
+        AttentionSwitchStore {}

@@ -3390,5 +3390,104 @@
         "type": "String"
       }
     }
+  },
+  "attentionSwitchTitle": "Attention Switch",
+  "attentionSwitchPlay": "Play Attention Switch",
+  "attentionSwitchIntro": "The rule changes each round. Follow the arrow or choose the side with more dots, as instructed.",
+  "attentionSwitchResult": "Attention Switch results",
+  "attentionSwitchScope": "{rounds} rounds · up to {maximum} dots per side",
+  "@attentionSwitchScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionSwitchPace": "Response timing",
+  "attentionSwitchChanged": "Rule changed",
+  "attentionSwitchArrowRule": "Follow the arrow",
+  "attentionSwitchDotsRule": "Choose more dots",
+  "attentionSwitchTimedHelp": "Choose within {seconds} seconds of seeing the card.",
+  "@attentionSwitchTimedHelp": {
+    "placeholders": {
+      "seconds": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "attentionSwitchChooseHelp": "Read the rule, then reveal the card and choose a side.",
+  "attentionSwitchShow": "Show card",
+  "attentionSwitchLeft": "Left",
+  "attentionSwitchRight": "Right",
+  "attentionSwitchArrow": "Arrow points {side}",
+  "@attentionSwitchArrow": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionSwitchDotCluster": "{side} cluster · {count} dots",
+  "@attentionSwitchDotCluster": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attentionSwitchAnswer": "Correct side · {side}",
+  "@attentionSwitchAnswer": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionSwitchPicked": "You chose {side}.",
+  "@attentionSwitchPicked": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionSwitchTimeout": "Time expired.",
+  "attentionSwitchConflictInfo": "The arrow points {arrow}. The larger cluster is on the {larger}.",
+  "@attentionSwitchConflictInfo": {
+    "placeholders": {
+      "arrow": {
+        "type": "String"
+      },
+      "larger": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionSwitchSummary": "Arrow · {arrow}/{total}. Dots · {dots}/{total}. Conflicts · {conflicts}/{total}. Timeouts · {timeouts}.",
+  "@attentionSwitchSummary": {
+    "placeholders": {
+      "arrow": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "dots": {
+        "type": "int"
+      },
+      "conflicts": {
+        "type": "int"
+      },
+      "timeouts": {
+        "type": "int"
+      }
+    }
   }
 }

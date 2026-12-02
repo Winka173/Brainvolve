@@ -9,6 +9,7 @@ import 'package:cognivia/games/attention/signal_watch_screen.dart';
 import 'package:cognivia/games/attention/trail_connect_screen.dart';
 import 'package:cognivia/games/attention/peripheral_focus_screen.dart';
 import 'package:cognivia/games/attention/visual_filter_screen.dart';
+import 'package:cognivia/games/attention/attention_switch_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -29,6 +30,7 @@ void main() => runPremiumGamePreview(
     'ATT12' => TrailConnectScreen(initialSeed: 61, store: store),
     'ATT13' => PeripheralFocusScreen(initialSeed: 61, store: store),
     'ATT14' => VisualFilterScreen(initialSeed: 61, store: store),
+    'ATT15' => AttentionSwitchScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(
       game,
       'game',

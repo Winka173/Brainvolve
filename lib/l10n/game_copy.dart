@@ -72,6 +72,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.trailConnect => copy.trailConnectTitle,
     GameDefinition.peripheralFocus => copy.peripheralFocusTitle,
     GameDefinition.visualFilter => copy.visualFilterTitle,
+    GameDefinition.attentionSwitch => copy.attentionSwitchTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -144,6 +145,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.trailConnect => copy.trailConnectPlay,
     GameDefinition.peripheralFocus => copy.peripheralFocusPlay,
     GameDefinition.visualFilter => copy.visualFilterPlay,
+    GameDefinition.attentionSwitch => copy.attentionSwitchPlay,
   };
 }
 

@@ -2955,6 +2955,66 @@ mixin _ReferenceGameStore
       _transaction((db) => _visualFilterSessions.discard(db, session));
 
   @override
+  Future<AttentionSwitchSession?> activeAttentionSwitch() async =>
+      _attentionSwitchSessions.active(await _connect());
+
+  @override
+  Future<AttentionSwitchSession?> latestAttentionSwitch() async =>
+      _attentionSwitchSessions.latest(await _connect());
+
+  @override
+  Future<AttentionSwitchSession> startAttentionSwitch({
+    required int seed,
+    required AttentionSwitchTier tier,
+    required AttentionSwitchMode mode,
+  }) => _transaction(
+    (db) => _attentionSwitchSessions.begin(
+      db,
+      (id) => AttentionSwitchSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        mode: mode,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<AttentionSwitchSession> saveAttentionSwitch(
+    AttentionSwitchSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) =>
+          _attentionSwitchSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<AttentionSwitchSession> saveAttentionSwitchTime(
+    AttentionSwitchSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) =>
+          _attentionSwitchSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardAttentionSwitch(AttentionSwitchSession session) =>
+      _transaction((db) => _attentionSwitchSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 
