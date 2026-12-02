@@ -206,7 +206,7 @@
     "androidSigning": "qa_apk_metadata_and_signature_verified_store_bundle_84_entries_signed_with_disposable_probe_certificate",
     "primaryNavigation": "five_chrome_and_android_accessible_destinations_keyboard_train_actual_play_insights_journey_and_200_percent_vietnamese",
     "highContrast": "chrome_and_android_persisted_schema_v10_preference_and_system_widget_theme_plus_light_dark_contrast_pairs",
-    "checkpointRecoveryContract": "widget_test_overlapping_write_rejection_recoverable_failure_conflict_and_retry",
+    "checkpointRecoveryContract": "six_live_chrome_games_three_android_force_stop_recoveries_and_widget_overlap_failure_conflict_retry",
     "launchAssetVerification": "eleven_provenance_entries_and_nine_pinned_files_apple_runtime_open"
   },
   "findings": [
@@ -503,7 +503,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_in_reference_slice",
-      "evidence": "Five game screens share checkpoint operation serialization and recovery. Setup, pause, result orchestration and the other screens remain independent.",
+      "evidence": "Six game screens share checkpoint operation serialization and recovery, with all six replayed in Chrome. The Android emulator recovered Color Conflict, Quick Addition and Water Sort, then reopened their 100/100 results. Setup, pause, result orchestration and the other screens remain independent.",
       "report": "PRODUCTION_AUDIT.md#aud-037"
     },
     {

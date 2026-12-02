@@ -6,13 +6,12 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/session_storage_state.dart';
 import 'color_conflict_board.dart';
 import 'color_conflict_rules.dart';
 import 'color_conflict_session.dart';
 
 enum _Stage { setup, example, prompt, pause, result }
-
-enum _StorageStatus { unavailable, failed, changed }
 
 typedef _PendingResponse = ({
   ColorInk? choice,
@@ -36,7 +35,8 @@ class ColorConflictScreen extends StatefulWidget {
   State<ColorConflictScreen> createState() => _ColorConflictScreenState();
 }
 
-class _ColorConflictScreenState extends State<ColorConflictScreen> {
+class _ColorConflictScreenState
+    extends SessionStorageState<ColorConflictScreen, ColorSessionConflict> {
   static const _examples = <ColorPrompt>[
     (rule: ColorConflictRule.ink, word: ColorInk.blue, ink: ColorInk.red),
     (rule: ColorConflictRule.word, word: ColorInk.green, ink: ColorInk.blue),
@@ -55,7 +55,6 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
   bool _answerVisible = false;
   bool _timingEligible = true;
   bool _confirming = false;
-  bool _busy = false;
   bool _temporary = false;
   bool _restored = false;
   int _exposure = 0;
@@ -66,10 +65,7 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
   ColorRoundResult? _feedback;
   ColorSession? _session;
   ColorSession? _lastResult;
-  _StorageStatus? _storageStatus;
   _PendingResponse? _pending;
-
-  bool get _locked => _busy || _storageStatus == _StorageStatus.changed;
 
   bool get _inProgress => switch (_stage) {
     _Stage.example || _Stage.prompt || _Stage.pause => true,
@@ -107,7 +103,7 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
     _show(_Stage.example);
   }
 
-  Future<void> _loadCheckpoint() => _storageAction(() async {
+  Future<void> _loadCheckpoint() => storeSession(() async {
     _stopExposure();
     final active = await widget.store.activeColor();
     final recent = await widget.store.latestColorResult();
@@ -123,34 +119,12 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
     }
   }, opening: true);
 
-  Future<void> _storageAction(
-    Future<void> Function() operation, {
-    bool opening = false,
-  }) async {
-    if (_busy) return;
-    setState(() {
-      _busy = true;
-      _storageStatus = null;
-    });
-    try {
-      await operation();
-    } on ColorSessionConflict {
-      if (mounted) setState(() => _storageStatus = _StorageStatus.changed);
-    } on Exception {
-      if (!mounted) return;
-      if (opening) {
-        _pending = null;
-        _session = null;
-        _show(_Stage.setup);
-      }
-      setState(
-        () => _storageStatus = opening
-            ? _StorageStatus.unavailable
-            : _StorageStatus.failed,
-      );
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
+  @override
+  void onStorageUnavailable() {
+    _pending = null;
+    _session = null;
+    _stage = _Stage.setup;
+    if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
   void _apply(ColorSession session) {
@@ -188,7 +162,7 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
       _beginPrompt();
       return;
     }
-    await _storageAction(() async {
+    await storeSession(() async {
       final session = await widget.store.startColor(
         seed: seed,
         tier: _tier,
@@ -277,7 +251,7 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
     if (_stage != _Stage.prompt ||
         !_answerVisible ||
         _feedback != null ||
-        _locked) {
+        storageLocked) {
       return;
     }
     _stopExposure();
@@ -300,7 +274,7 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
     FeedbackAudio.outcome(context, correct: result.correct);
   }
 
-  Future<void> _saveAnswer() => _storageAction(() async {
+  Future<void> _saveAnswer() => storeSession(() async {
     final previous = _session!;
     final answer = _pending!;
     final saved = await widget.store.saveColor(
@@ -358,7 +332,7 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
   }
 
   Future<void> _confirmLeave(AppLocalizations copy) async {
-    if (!_inProgress || _confirming || _busy || _session != null) return;
+    if (!_inProgress || _confirming || storageBusy || _session != null) return;
     _confirming = true;
     final pausedAlready = _stage == _Stage.pause;
     _pause();
@@ -391,7 +365,7 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
 
   Future<void> _discard(AppLocalizations copy) async {
     final session = _session;
-    if (session == null || _locked) return;
+    if (session == null || storageLocked) return;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -410,7 +384,7 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
       ),
     );
     if (!mounted || confirmed != true) return;
-    await _storageAction(() async {
+    await storeSession(() async {
       await widget.store.discardColor(session);
       if (!mounted) return;
       _session = null;
@@ -423,7 +397,7 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return PopScope<void>(
-      canPop: !_busy && (!_inProgress || _session != null),
+      canPop: !storageBusy && (!_inProgress || _session != null),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _confirmLeave(copy);
       },
@@ -450,9 +424,8 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (_storageStatus case final status?)
-                      _notice(copy, status),
-                    if (_busy && _stage == _Stage.setup)
+                    if (saveStatus case final status?) _notice(copy, status),
+                    if (storageBusy && _stage == _Stage.setup)
                       Center(
                         child: CircularProgressIndicator(
                           semanticsLabel: copy.loadingSession,
@@ -476,7 +449,7 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
     );
   }
 
-  Widget _notice(AppLocalizations copy, _StorageStatus status) => Padding(
+  Widget _notice(AppLocalizations copy, SessionSaveStatus status) => Padding(
     padding: const EdgeInsets.only(bottom: 12),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -484,20 +457,20 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
         Semantics(
           liveRegion: true,
           child: Text(switch (status) {
-            _StorageStatus.unavailable => copy.storageUnavailable,
-            _StorageStatus.failed => copy.storageWriteFailed,
-            _StorageStatus.changed => copy.storageChanged,
+            SessionSaveStatus.unavailable => copy.storageUnavailable,
+            SessionSaveStatus.failed => copy.storageWriteFailed,
+            SessionSaveStatus.changed => copy.storageChanged,
           }),
         ),
-        if (status == _StorageStatus.unavailable ||
-            status == _StorageStatus.changed)
+        if (status == SessionSaveStatus.unavailable ||
+            status == SessionSaveStatus.changed)
           TextButton(
-            onPressed: _busy ? null : _loadCheckpoint,
+            onPressed: storageBusy ? null : _loadCheckpoint,
             child: Text(copy.reloadSession),
           )
         else if (_pending != null)
           TextButton(
-            onPressed: _busy ? null : _saveAnswer,
+            onPressed: storageBusy ? null : _saveAnswer,
             child: Text(copy.retrySaveAnswer),
           ),
       ],
@@ -548,7 +521,7 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
                   ColorConflictTier.advanced => copy.advanced,
                 }),
                 selected: _tier == tier,
-                onSelected: _locked
+                onSelected: storageLocked
                     ? null
                     : (_) => setState(() => _tier = tier),
               ),
@@ -564,42 +537,44 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
                 : copy.colorUntimedHelp,
           ),
           value: _timed,
-          onChanged: _locked ? null : (value) => setState(() => _timed = value),
+          onChanged: storageLocked
+              ? null
+              : (value) => setState(() => _timed = value),
         ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           title: Text(copy.colorShapeCues),
           subtitle: Text(copy.colorShapeHelp),
           value: _shapeCue,
-          onChanged: _locked
+          onChanged: storageLocked
               ? null
               : (value) => setState(() => _shapeCue = value),
         ),
         const SizedBox(height: 12),
-        if (_storageStatus == _StorageStatus.unavailable)
+        if (saveStatus == SessionSaveStatus.unavailable)
           FilledButton(
-            onPressed: _locked
+            onPressed: storageLocked
                 ? null
                 : () {
                     _temporary = true;
-                    _storageStatus = null;
+                    clearStorageNotice();
                     _start();
                   },
             child: Text(copy.logicTemporary),
           )
         else
           FilledButton(
-            onPressed: _locked ? null : _start,
+            onPressed: storageLocked ? null : _start,
             child: Text(_temporary ? copy.logicTemporary : copy.colorStart),
           ),
         const SizedBox(height: 8),
         OutlinedButton(
-          onPressed: _locked ? null : _example,
+          onPressed: storageLocked ? null : _example,
           child: Text(copy.colorExamples),
         ),
         if (_lastResult case final result?)
           TextButton(
-            onPressed: _locked
+            onPressed: storageLocked
                 ? null
                 : () {
                     _apply(result);
@@ -644,7 +619,7 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
               ? const [ColorInk.red, ColorInk.blue, ColorInk.green]
               : run!.deck.palette,
           shapeCue: _shapeCue,
-          onAnswer: feedback == null && !_locked && _pending == null
+          onAnswer: feedback == null && !storageLocked && _pending == null
               ? _pick
               : null,
           feedback: feedback,
@@ -685,12 +660,12 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
       ),
       const SizedBox(height: 20),
       FilledButton(
-        onPressed: _locked ? null : _resume,
+        onPressed: storageLocked ? null : _resume,
         child: Text(copy.resume),
       ),
       if (_session != null && _session!.completedMs == null)
         TextButton(
-          onPressed: _locked ? null : () => _discard(copy),
+          onPressed: storageLocked ? null : () => _discard(copy),
           child: Text(copy.discardSession),
         ),
     ],
@@ -751,12 +726,12 @@ class _ColorConflictScreenState extends State<ColorConflictScreen> {
           const SizedBox(height: 16),
         ],
         FilledButton(
-          onPressed: _locked ? null : () => _start(nextSeed: true),
+          onPressed: storageLocked ? null : () => _start(nextSeed: true),
           child: Text(copy.colorPlayAgain),
         ),
         const SizedBox(height: 8),
         OutlinedButton(
-          onPressed: _locked
+          onPressed: storageLocked
               ? null
               : () {
                   _session = null;

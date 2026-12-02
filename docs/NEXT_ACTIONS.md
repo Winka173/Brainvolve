@@ -9,7 +9,7 @@ Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Gri
 ## Advance the shared framework and reference acceptance
 
 1. Run `flutter pub get --offline`, `flutter gen-l10n`, and `flutter test --no-pub --coverage --reporter expanded` at the workspace root. Use ordinary `flutter pub get` if the pub cache is empty. The verified versions are Flutter 3.44.9 and Dart 3.12.2. Keep the Windows release build and the Flutter native test run sequential because both use the SQLite native asset staging directory.
-2. Five reference screens share checkpoint serialization and typed failure recovery. Continue toward a full lifecycle contract using the high-risk timed references and their exact browser regressions. Keep per-game scoring clocks independent. Trends, active training time, onboarding and broader modes remain open. [Lifecycle finding](PRODUCTION_AUDIT.md#aud-037)
+2. Six reference screens share checkpoint serialization and typed failure recovery. Continue toward a full lifecycle contract with Pattern Matrix and Dual Task, which retain the exact pending operation for retry. Keep per-game scoring clocks independent. Trends, active training time, onboarding and broader modes remain open. [Lifecycle finding](PRODUCTION_AUDIT.md#aud-037)
 3. Review the playable games against the §23 reference acceptance gates before expanding beyond the ten reference titles. [Reference review matrix](REFERENCE_ACCEPTANCE.md)
 
 ## Reproduce verified checks
