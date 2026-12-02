@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. Fourteen free games now play end to end, including the ten references and four expansion games. Zero games have passed the production acceptance gates. The production directive specifies the remaining 141 mechanics. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. Fifteen free games now play end to end, including the ten references and five expansion games. Zero games have passed the production acceptance gates. The production directive specifies the remaining 140 mechanics. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -10,6 +10,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LOG01 | Logic | Logic Grid | Free | Guided unscored practice and self-paced Free Play with three tiers, generated clues, saved assignments and grades, and manual backup support. |
 | LOG02 | Logic | Number Sequence | Free | Infer the next term in six declared rule families, inspect a worked explanation, and resume graded and ungraded rounds. |
 | LOG04 | Logic | Odd One Out | Free | Compare shape, quantity and fill to find the uniquely different tile, with coded review and durable progress. |
+| LOG06 | Logic | Mini Sudoku | Free | Solve seeded 4×4, 6×6 and 9×9 grids with fixed clues, pencil marks, conflict cues and optional hints. |
 | ATT02 | Attention | Color Conflict | Free | Separate two-example tutorial, timed and self-paced Free Play, three difficulty tiers, optional shape cues, saved responses and results. |
 | MAT01 | Math | Quick Addition | Free | One unscored example, three self-paced tiers, numeric entry, saved responses, skip counts and results. |
 | SPA01 | Spatial | Mental Rotation | Free | One unscored example, three self-paced tiers, exact scoring, saved results and feedback respecting reduced motion. |
@@ -64,6 +65,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Find the only tile that differs on a property all other tiles share. Starter uses four tiles and two visible properties. Standard uses five tiles and adds fill. Advanced uses seven tiles and presents ten puzzles. The practice board teaches the comparison on four tiles. [Rules and generator](../lib/games/logic/odd_one_out_rules.dart) · [Vietnamese practice](audit-evidence/web-odd-one-out-practice-vi-dark.png)
 - Each generated board has distinct tiles. An independent oracle removed every tile in turn and checked every visible property across 3,000 seeded decks. Only one candidate remained on every board. Results use the percentage of accurately identified outliers. The UI marks the chosen and correct tile with symbols and explains the shared property in text. [Uniqueness test](../test/odd_one_out_rules_test.dart) · [First grade](audit-evidence/web-odd-one-out-recovered-en.png)
 - Chrome observed ten Advanced puzzles and verified 90/100 after deliberately choosing one distractor. It reopened the exact grade and board offline, then transferred the result through a real v18 file. The Android API 35 emulator solved all six Starter boards at 100/100 and reopened the grade and score after force-stop. Human tier calibration, broader modes and physical assistive-technology review remain open. [Storage test](../test/odd_one_out_storage_test.dart) · [Runtime harness](../tools/qa/odd_one_out_smoke.py) · [Android result](audit-evidence/android-odd-one-out-result.png)
+
+## LOG06 Mini Sudoku
+
+- Fill each row, column and marked box with every digit once. The three board sizes have 2×2, 2×3 and 3×3 boxes. The fixed tutorial leaves two cells to solve. Scored sessions preserve placed numbers, erasures, pencil marks, hints and completion time. [Rules](../lib/games/logic/mini_sudoku_rules.dart) · [Narrow 9×9](audit-evidence/web-mini-sudoku-nine-vi-dark.png)
+- The generator removes a clue only when its solution counter proves a unique completion. Tests verified the published board invariants on 225 seeds across all sizes. A separate solver exhaustively checked 45 of those boards. Score starts at 100, deducts two points for an incorrect committed digit and eight per hint, and floors at zero. Ordinary pencil marks carry no penalty. [Generation and solver proof](../test/mini_sudoku_rules_test.dart) · [Checkpoint tests](../test/mini_sudoku_storage_test.dart)
+- Chrome solved a 4×4 from the visible clues, restored a keyboard-entered pencil mark after offline reload and verified the score was 92/100 with one hint. It reopened the score offline and after a portable v18 transfer. The 9×9 rendered on a narrow Vietnamese dark screen and scrolled to the last column. The Vietnamese example finished outside the score ledger. Android emulation independently confirmed a 4×4 solution, a restored pencil mark and the same score formula. [Pencil mark](audit-evidence/android-mini-sudoku-note.png) · [Last column](audit-evidence/web-mini-sudoku-nine-scrolled-vi-dark.png) · [Runtime harness](../tools/qa/mini_sudoku_smoke.py)
 
 ## ATT02 Color Conflict
 

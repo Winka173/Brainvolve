@@ -17,7 +17,7 @@ from web_smoke import QuietHandler, button, capture, press, start_page
 GAME_TITLES = (
     "Memory Grid", "Logic Grid", "Color Conflict", "Quick Addition",
     "Mental Rotation", "Reaction Tap", "Word Builder", "Water Sort",
-    "Pattern Matrix", "Dual Task", "Sequence Recall", "Card Match", "Number Sequence", "Odd One Out",
+    "Pattern Matrix", "Dual Task", "Sequence Recall", "Card Match", "Number Sequence", "Odd One Out", "Mini Sudoku",
 )
 
 

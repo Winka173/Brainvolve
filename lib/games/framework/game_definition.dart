@@ -1,6 +1,7 @@
 import '../attention/color_conflict_rules.dart';
 import '../language/word_builder_rules.dart';
 import '../logic/logic_grid_rules.dart';
+import '../logic/mini_sudoku_rules.dart';
 import '../logic/number_sequence_rules.dart';
 import '../logic/odd_one_out_rules.dart';
 import '../math/quick_addition_rules.dart';
@@ -94,6 +95,16 @@ enum GameDefinition {
     generatorVersion: OddOneOutDeck.generatorVersion,
     scoreVersion: OddOneOutRun.scoreVersion,
     cues: {GameCue.number, GameCue.shape},
+    dailyTraining: false,
+  ),
+  sudoku(
+    SudokuPuzzle.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.logic,
+    secondary: {SkillAxis.problemSolving, SkillAxis.attention},
+    generatorVersion: SudokuPuzzle.generatorVersion,
+    scoreVersion: SudokuRun.scoreVersion,
+    cues: {GameCue.number, GameCue.position},
     dailyTraining: false,
   ),
   color(

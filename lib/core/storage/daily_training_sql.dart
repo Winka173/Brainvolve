@@ -243,7 +243,8 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.sequence ||
       GameDefinition.cardMatch ||
       GameDefinition.numberSequence ||
-      GameDefinition.oddOneOut => throw StateError(
+      GameDefinition.oddOneOut ||
+      GameDefinition.sudoku => throw StateError(
         'This game is outside the Daily Training plan.',
       ),
       GameDefinition.reaction => throw StateError(

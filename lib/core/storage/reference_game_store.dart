@@ -128,6 +128,59 @@ mixin _ReferenceGameStore
       _transaction((db) => _numberSequences.discard(db, session));
 
   @override
+  Future<SudokuSession?> activeSudoku() async =>
+      _sudokuSessions.active(await _connect());
+
+  @override
+  Future<SudokuSession?> latestSudoku() async =>
+      _sudokuSessions.latest(await _connect());
+
+  @override
+  Future<SudokuSession> startSudoku({
+    required int seed,
+    required SudokuSize size,
+  }) => _transaction(
+    (db) => _sudokuSessions.begin(
+      db,
+      (id) => SudokuSession(
+        id: id,
+        seed: seed,
+        size: size,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<SudokuSession> saveSudoku(
+    SudokuSession previous,
+    SudokuMove move, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      move,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _sudokuSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<SudokuSession> saveSudokuTime(SudokuSession previous, int activeMs) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _sudokuSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardSudoku(SudokuSession session) =>
+      _transaction((db) => _sudokuSessions.discard(db, session));
+
+  @override
   Future<CardMatchSession?> activeCardMatch() async =>
       _cardMatches.active(await _connect());
 

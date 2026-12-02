@@ -13,6 +13,8 @@ import '../../games/language/word_builder_rules.dart';
 import '../../games/language/word_builder_session.dart';
 import '../../games/logic/logic_grid_rules.dart';
 import '../../games/logic/logic_session.dart';
+import '../../games/logic/mini_sudoku_rules.dart';
+import '../../games/logic/mini_sudoku_session.dart';
 import '../../games/logic/number_sequence_rules.dart';
 import '../../games/logic/number_sequence_session.dart';
 import '../../games/logic/odd_one_out_rules.dart';
@@ -225,6 +227,7 @@ final class MemorySqlStore
       cardMatchSessions: await _cardMatches.export(db),
       numberSequenceSessions: await _numberSequences.export(db),
       oddOneOutSessions: await _oddOneOuts.export(db),
+      sudokuSessions: await _sudokuSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -293,6 +296,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<WaterSession>,
     );
+    final sudoku = await _sudokuSessions.restore(
+      db,
+      backup.sudokuSessions,
+      mode,
+      _shouldAdvanceOrdered<SudokuSession>,
+    );
     final oddOneOut = await _oddOneOuts.restore(
       db,
       backup.oddOneOutSessions,
@@ -358,6 +367,7 @@ final class MemorySqlStore
       cards,
       numberSequence,
       oddOneOut,
+      sudoku,
       dual,
       assessment,
     ];

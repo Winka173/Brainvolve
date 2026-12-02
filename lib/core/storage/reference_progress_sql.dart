@@ -296,6 +296,12 @@ final _waterSessions = _ReferenceSessions(
   const WaterSessionConflict(),
 );
 
+final _sudokuSessions = _ReferenceSessions(
+  SudokuPuzzle.gameId,
+  SudokuSession.decode,
+  const SudokuSessionConflict(),
+);
+
 final _oddOneOuts = _ReferenceSessions(
   OddOneOutDeck.gameId,
   OddOneOutSession.decode,

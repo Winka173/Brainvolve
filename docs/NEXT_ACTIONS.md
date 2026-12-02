@@ -2,7 +2,7 @@
 
 ## Current state
 
-The supplied workspace contained two identical copies of the Cognivia directive and no application. Fourteen free games are playable. Sequence Recall, Card Match, Number Sequence and Odd One Out have verified exact offline recovery and v18 backup transfer. Word Builder awaits independent vocabulary review. Zero games are production-accepted. The release decision is no-go. [Audit](PRODUCTION_AUDIT.md) · [Task manifest](task_manifest.json) · [Reference acceptance](REFERENCE_ACCEPTANCE.md)
+The supplied workspace contained two identical copies of the Cognivia directive and no application. Fifteen free games are playable. The five expansion games have verified exact offline recovery and v18 backup transfer. Word Builder awaits independent vocabulary review. Zero games are production-accepted. The release decision is no-go. [Audit](PRODUCTION_AUDIT.md) · [Task manifest](task_manifest.json) · [Reference acceptance](REFERENCE_ACCEPTANCE.md)
 
 Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Grid rules and rendering live in `lib/games/memory/`. EN and VI catalogs live in `lib/l10n/`. Flutter generates the ignored `lib/l10n/generated/` files from the checked-in ARB files. Original launcher artwork is reproducible with `python tools/asset_pipeline/render_app_icons.py`. [Asset provenance](../assets/manifest.json)
 
@@ -13,7 +13,7 @@ Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Gri
 3. Extend restorable Progress backup beyond the single-file limit. The current History export already retrieves all completed scores in numbered CSV and JSON parts. Use the 10,001-session stress fixture to verify a bounded archive set and a transactional restore across the set. Preserve assessment isolation, Garden, progression and unfinished sessions. [Data integrity finding](PRODUCTION_AUDIT.md#aud-004) · [History format](HISTORY_EXPORT.md)
 4. Verify notification permission, delivery and cancellation on Apple hardware after compiling the runner on macOS. Android reminder evidence and the Chrome unsupported-state check are under AUD-041. Keep future assessment measures separate from ordinary play and validate comparable conditions before adding skills. [Onboarding finding](PRODUCTION_AUDIT.md#aud-041) · [Assessment scoring](SCORING_MODEL.md#arithmetic-assessment)
 5. Extend the verified Memory Grid and Quick Addition advisory policies after human calibration. Chrome verifies promotion, manual override and recovery from real Quick Addition play. [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md)
-6. Finish the §23 reference review before scaling catalog production. The current expansion verifies one title at a time. The next free title is LOG06 Mini Sudoku. Prove a single solution on generated 4×4, 6×6 and 9×9 boards. Verify fixed clues, input and recovery, large-text narrow layouts, scoring and both locales. Advanced trends and broader modes remain open. [Reference review matrix](REFERENCE_ACCEPTANCE.md)
+6. Finish the §23 reference review before scaling catalog production. The current expansion verifies one title at a time. The next free title is ATT01 Focus Target. Generate precisely the requested target count amid near matches, verify exact selection and false positives, then exercise EN/VI practice, score, interruption and transfer from the normal route. [Reference review matrix](REFERENCE_ACCEPTANCE.md)
 
 The native v17 archive, both actual history files and recovered Android Insights agree on 432,277 ms from ten measured sessions among 23 completions. On the same QA profile, pass `--expected-active-ms 432277` to the history harness before creating new scored runs. Chrome independently verified both Dual Task modes. The Windows transfer passed at the Word Builder build. Later reruns reached the native picker and then lost foreground focus. [Latest verification](QA_REPORT.md) · [Shared write finding](PRODUCTION_AUDIT.md#aud-043)
 
@@ -82,6 +82,7 @@ python tools/qa/sequence_recall_smoke.py
 python tools/qa/card_match_smoke.py
 python tools/qa/number_sequence_smoke.py
 python tools/qa/odd_one_out_smoke.py
+python tools/qa/mini_sudoku_smoke.py
 python tools/qa/web_smoke.py
 python tools/qa/web_smoke.py --browser msedge
 python -m playwright install firefox
@@ -148,7 +149,7 @@ python tools/qa/windows_picker_probe.py --exe build/windows/x64/runner/Release/c
 
 ## Release blockers still open
 
-- Catalog and modes are incomplete. Fourteen playable games leave 141 required mechanics and 11 more free games.
-- Fourteen games passed backup and recovery on Web. Migration to schema v14, scoped backups through v18, confirmed user reset and Chrome offline relaunch passed. Broader browser and physical-device coverage remain open.
+- Catalog and modes are incomplete. Fifteen playable games leave 140 required mechanics and 10 more free games.
+- Fifteen games passed backup and recovery on Web. Migration to schema v14, scoped backups through v18, confirmed user reset and Chrome offline relaunch passed. Broader browser and physical-device coverage remain open.
 - Subscription products, sandbox accounts, owner-approved identifiers, production signing, trademark/legal materials, and store submissions remain external release steps. The Android store bundle path passed with a disposable certificate. Local QA APKs use the debug certificate and a `-qa` version. [Signing instructions](ANDROID_SIGNING.md)
 - Physical device audio, screen readers, input timing, frame profiles, native-speaker review, end-to-end progression and garden verification, and the production coverage matrix are pending.

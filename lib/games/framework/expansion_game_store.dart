@@ -1,3 +1,4 @@
+import '../logic/mini_sudoku_session.dart';
 import '../logic/number_sequence_session.dart';
 import '../logic/odd_one_out_session.dart';
 import '../memory/card_match_session.dart';
@@ -8,4 +9,5 @@ abstract interface class ExpansionGameStore
         SequenceSessionStore,
         CardMatchStore,
         NumberSequenceStore,
-        OddOneOutStore {}
+        OddOneOutStore,
+        SudokuSessionStore {}

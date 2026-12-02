@@ -16,12 +16,24 @@
     "gitRevision": null
   },
   "current": {
-    "playableGames": 14,
-    "freePlayableGames": 14,
+    "playableGames": 15,
+    "freePlayableGames": 15,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "LOG06",
+      "access": "free",
+      "status": "playable_expansion",
+      "productionAccepted": false,
+      "source": "lib/games/logic/mini_sudoku_screen.dart",
+      "evidence": "GAME_REGISTRY.md#log06-mini-sudoku",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralBoardsValidated": 225,
+      "independentSolverBoardsValidated": 45
+    },
     {
       "id": "LOG04",
       "access": "free",
@@ -179,9 +191,9 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 208,
+    "automatedTestsPassed": 214,
     "latestVerificationDate": "2026-12-02",
-    "generatedBoardsChecked": 15000,
+    "generatedBoardsChecked": 15225,
     "generatedDecksChecked": 18000,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
@@ -199,7 +211,8 @@
       "MEM02": {"hit": 68, "found": 69},
       "MEM03": {"hit": 51, "found": 51},
       "LOG02": {"hit": 78, "found": 80},
-      "LOG04": {"hit": 42, "found": 44}
+      "LOG04": {"hit": 42, "found": 44},
+      "LOG06": {"hit": 129, "found": 143}
     },
     "pureDomainCoverage": {
       "file": "lib/games/memory/memory_grid_rules.dart",
@@ -234,11 +247,12 @@
     },
     "renderedEvidence": "audit-evidence/",
     "generatedDualSchedulesChecked": 3000,
-    "gameLibrary": "chrome_fourteen_unique_titles_android_reference_set_previously_verified",
+    "gameLibrary": "chrome_fifteen_unique_titles_android_reference_set_previously_verified",
     "sequenceRecall": "chrome_100_score_keyboard_exact_offline_partial_answer_v18_transfer_auto_cues_vi_dark_practice_android_100_score_and_force_stop_recovery",
     "cardMatch": "chrome_and_android_six_pairs_67_score_offline_or_force_stop_reveal_recovery_chrome_v18_transfer_vi_dark_practice",
     "numberSequence": "chrome_ten_advanced_rounds_one_deliberate_miss_90_score_exact_offline_review_v18_transfer_vi_dark_practice_android_100_score_and_force_stop_grade_recovery",
     "oddOneOut": "chrome_independent_unique_outliers_ten_advanced_rounds_one_deliberate_miss_90_score_exact_offline_review_v18_transfer_vi_dark_practice_android_100_score_and_force_stop_grade_recovery",
+    "miniSudoku": "chrome_and_android_solved_four_by_four_92_score_offline_or_force_stop_pencil_mark_recovery_chrome_v18_transfer_narrow_vi_nine_by_nine_scroll",
     "playBilling": "isolated_android_emulator_connectivity_verified",
     "settingsRecovery": "verified_chrome_reload_android_force_stop_and_sqlite_v4_upgrade",
     "memoryDifficultySuggestion": "live_chrome_opt_in_after_three_real_completed_self_paced_results",
@@ -280,7 +294,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Fourteen distinct free games are playable with Free Play and Practice. Local Daily Training supports nine. 141 games and the remaining mode matrix are open. No game has production acceptance.",
+      "evidence": "Fifteen distinct free games are playable with Free Play and Practice. Local Daily Training supports nine. 140 games and the remaining mode matrix are open. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -352,7 +366,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "208 automated tests passed. All four expansion games have seeded-deck and replay tests, Chrome offline play and v18 transfer, and Android emulator recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "214 automated tests passed. All five expansion games have procedural and replay tests, Chrome offline play and v18 transfer, and Android emulator recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {

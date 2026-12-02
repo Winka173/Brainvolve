@@ -11,6 +11,8 @@ import '../../games/language/word_builder_rules.dart';
 import '../../games/language/word_builder_session.dart';
 import '../../games/logic/logic_grid_rules.dart';
 import '../../games/logic/logic_session.dart';
+import '../../games/logic/mini_sudoku_rules.dart';
+import '../../games/logic/mini_sudoku_session.dart';
 import '../../games/logic/number_sequence_rules.dart';
 import '../../games/logic/number_sequence_session.dart';
 import '../../games/logic/odd_one_out_rules.dart';
@@ -74,6 +76,7 @@ final class ProgressBackup {
     Iterable<CardMatchSession>? cardMatchSessions,
     Iterable<NumberSequenceSession>? numberSequenceSessions,
     Iterable<OddOneOutSession>? oddOneOutSessions,
+    Iterable<SudokuSession>? sudokuSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -92,6 +95,7 @@ final class ProgressBackup {
          cardMatchSessions,
          numberSequenceSessions,
          oddOneOutSessions,
+         sudokuSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -107,6 +111,7 @@ final class ProgressBackup {
              cardMatchSessions != null ||
              numberSequenceSessions != null ||
              oddOneOutSessions != null ||
+             sudokuSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -126,7 +131,8 @@ final class ProgressBackup {
     Iterable<SequenceSession>? sequenceSessions,
     Iterable<CardMatchSession>? cardMatchSessions,
     Iterable<NumberSequenceSession>? numberSequenceSessions,
-    Iterable<OddOneOutSession>? oddOneOutSessions, {
+    Iterable<OddOneOutSession>? oddOneOutSessions,
+    Iterable<SudokuSession>? sudokuSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -136,6 +142,9 @@ final class ProgressBackup {
            ? null
            : List.unmodifiable(additionAssessments),
        _scoped = scoped,
+       sudokuSessions = sudokuSessions == null
+           ? null
+           : List.unmodifiable(sudokuSessions),
        oddOneOutSessions = oddOneOutSessions == null
            ? null
            : List.unmodifiable(oddOneOutSessions),
@@ -250,6 +259,7 @@ final class ProgressBackup {
     CardMatchDeck.gameId,
     NumberSequenceDeck.gameId,
     OddOneOutDeck.gameId,
+    SudokuPuzzle.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -279,6 +289,7 @@ final class ProgressBackup {
   final List<CardMatchSession>? cardMatchSessions;
   final List<NumberSequenceSession>? numberSequenceSessions;
   final List<OddOneOutSession>? oddOneOutSessions;
+  final List<SudokuSession>? sudokuSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -318,6 +329,7 @@ final class ProgressBackup {
     CardMatchDeck.gameId: ?cardMatchSessions,
     NumberSequenceDeck.gameId: ?numberSequenceSessions,
     OddOneOutDeck.gameId: ?oddOneOutSessions,
+    SudokuPuzzle.gameId: ?sudokuSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -532,6 +544,7 @@ final class ProgressBackup {
     final cards = <CardMatchSession>[];
     final numbers = <NumberSequenceSession>[];
     final oddTiles = <OddOneOutSession>[];
+    final sudokus = <SudokuSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -617,6 +630,10 @@ final class ProgressBackup {
       }
       if (value['game'] == OddOneOutDeck.gameId) {
         oddTiles.add(OddOneOutSession.decode(value));
+        continue;
+      }
+      if (value['game'] == SudokuPuzzle.gameId) {
+        sudokus.add(SudokuSession.decode(value));
         continue;
       }
       final row = _record(value, {
@@ -713,6 +730,7 @@ final class ProgressBackup {
       games.contains(CardMatchDeck.gameId) ? cards : null,
       games.contains(NumberSequenceDeck.gameId) ? numbers : null,
       games.contains(OddOneOutDeck.gameId) ? oddTiles : null,
+      games.contains(SudokuPuzzle.gameId) ? sudokus : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

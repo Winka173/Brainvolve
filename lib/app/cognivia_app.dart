@@ -35,6 +35,8 @@ import '../games/language/word_builder_session.dart';
 import '../games/logic/logic_grid_rules.dart';
 import '../games/logic/logic_grid_screen.dart';
 import '../games/logic/logic_session.dart';
+import '../games/logic/mini_sudoku_rules.dart';
+import '../games/logic/mini_sudoku_screen.dart';
 import '../games/logic/number_sequence_rules.dart';
 import '../games/logic/number_sequence_screen.dart';
 import '../games/logic/odd_one_out_rules.dart';
@@ -367,6 +369,10 @@ class _CogniviaAppState extends State<CogniviaApp> {
     ),
     GameDefinition.oddOneOut => OddOneOutScreen(
       initialSeed: _seed(OddOneOutDeck.maxSeed),
+      store: widget.expansionStore,
+    ),
+    GameDefinition.sudoku => MiniSudokuScreen(
+      initialSeed: _seed(SudokuPuzzle.maxSeed),
       store: widget.expansionStore,
     ),
     GameDefinition.dual => DualTaskScreen(
