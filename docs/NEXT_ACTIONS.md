@@ -10,8 +10,8 @@ Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Gri
 
 1. Run `flutter pub get --offline`, `flutter gen-l10n`, and `flutter test --no-pub --coverage --reporter expanded` at the workspace root. Use ordinary `flutter pub get` if the pub cache is empty. The verified versions are Flutter 3.44.9 and Dart 3.12.2. Keep the Windows release build and the Flutter native test run sequential because both use the SQLite native asset staging directory.
 2. All ten reference screens share checkpoint serialization and typed failure recovery. Pattern Matrix and Dual Task retain the exact pending operation for retry. Shared setup, pause and result orchestration still needs work. Keep the per-game scoring clocks independent. [Lifecycle finding](PRODUCTION_AUDIT.md#aud-037)
-3. Extend opt-in difficulty guidance to Quick Addition using comparable saved completion inputs and manual override. Use the Memory Grid policy only where it matches arithmetic accuracy and test both promotion and recovery. [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md)
-4. Continue from the verified skippable setup. Add an optional baseline and local reminder flow when their storage and platform behavior can be tested. [Onboarding finding](PRODUCTION_AUDIT.md#aud-041)
+3. Build an optional first-run baseline with repeatable nonclinical scoring, explicit measurement conditions and versioned checkpoints. Keep baseline observations distinguishable from ordinary free-play records. Verify skip, interruption, restart and completion before reporting assessment coverage. Local reminders are a separate remaining part of onboarding. [Onboarding finding](PRODUCTION_AUDIT.md#aud-041)
+4. Extend the verified Memory Grid and Quick Addition advisory policies after human calibration. Chrome already verifies promotion, manual override and recovery from real Quick Addition play. [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md)
 5. Review each playable game against the §23 reference acceptance gates before expanding beyond the ten reference titles. Active training minutes, comparable score trends and broader modes remain open. [Reference review matrix](REFERENCE_ACCEPTANCE.md)
 
 ## Reproduce verified checks
@@ -70,6 +70,7 @@ python tools/qa/dual_task_smoke.py
 python tools/qa/game_library_smoke.py
 python tools/qa/settings_smoke.py
 python tools/qa/memory_adaptive_smoke.py
+python tools/qa/quick_addition_adaptive_smoke.py
 python tools/qa/feedback_audio_smoke.py
 python tools/qa/history_smoke.py
 python tools/qa/local_reset_smoke.py

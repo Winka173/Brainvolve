@@ -14,6 +14,15 @@ final class _ReferenceSessions<T extends ReferenceSession> {
     'completed_ms IS NOT NULL ORDER BY completed_ms DESC, sequence DESC LIMIT 1',
   );
 
+  Future<List<T>> recentCompleted(_SessionDatabase db, {required int limit}) {
+    RangeError.checkValueInInterval(limit, 1, 100, 'limit');
+    return _query(
+      db,
+      'completed_ms IS NOT NULL ORDER BY completed_ms DESC, sequence DESC LIMIT ?',
+      [Variable<int>(limit)],
+    ).map(_decodeRow).get();
+  }
+
   Future<T> begin(_SessionDatabase db, T Function(String) create) async {
     final id =
         (await db
@@ -95,14 +104,18 @@ final class _ReferenceSessions<T extends ReferenceSession> {
     String clause, [
     List<Variable> values = const [],
   ]) async {
-    final row = await db
-        .customSelect(
-          'SELECT * FROM reference_sessions WHERE game = ? AND $clause',
-          variables: [Variable<String>(game), ...values],
-        )
-        .getSingleOrNull();
+    final row = await _query(db, clause, values).getSingleOrNull();
     return row == null ? null : _decodeRow(row);
   }
+
+  Selectable<QueryRow> _query(
+    _SessionDatabase db,
+    String clause,
+    List<Variable> values,
+  ) => db.customSelect(
+    'SELECT * FROM reference_sessions WHERE game = ? AND $clause',
+    variables: [Variable<String>(game), ...values],
+  );
 
   T _decodeRow(QueryRow row) {
     final snapshot = row.read<String>('snapshot');

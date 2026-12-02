@@ -96,6 +96,21 @@ void main() {
       expect(result.correct, 11);
       expect(result.skipped, 1);
       expect(result.points, 92);
+      final newerActive = await store.startAddition(
+        seed: 91,
+        tier: AdditionTier.standard,
+      );
+      expect(
+        (await store.recentAdditionResults(
+          limit: 1,
+        )).map((session) => session.id),
+        [initial.id],
+      );
+      expect((await store.activeAddition())?.id, newerActive.id);
+      await expectLater(
+        store.recentAdditionResults(limit: 0),
+        throwsRangeError,
+      );
     },
   );
 

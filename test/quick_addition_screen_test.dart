@@ -115,4 +115,32 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('Vietnamese difficulty guidance fits at 200 percent', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(345, 770));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    for (final seed in [72, 73, 74]) {
+      var session = await store.startAddition(
+        seed: seed,
+        tier: AdditionTier.starter,
+      );
+      final deck = AdditionDeck.generate(
+        seed: seed,
+        tier: AdditionTier.starter,
+      );
+      for (final question in deck.questions) {
+        session = await store.saveAddition(session, question.answer);
+      }
+    }
+    await open(tester, const Locale('vi'));
+    final copy = lookupAppLocalizations(const Locale('vi'));
+    expect(find.text(copy.addDifficultyUp(3, copy.standard)), findsOneWidget);
+    await press(tester, copy.addApplyDifficulty);
+    expect(find.text(copy.addDifficultyHint(2, 16)), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

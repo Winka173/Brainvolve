@@ -4,6 +4,7 @@ import 'quick_addition_rules.dart';
 abstract interface class AdditionSessionStore {
   Future<AdditionSession?> activeAddition();
   Future<AdditionSession?> latestAdditionResult();
+  Future<List<AdditionSession>> recentAdditionResults({required int limit});
   Future<AdditionSession> startAddition({
     required int seed,
     required AdditionTier tier,

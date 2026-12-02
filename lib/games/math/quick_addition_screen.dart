@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -6,6 +8,7 @@ import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/session_storage_state.dart';
+import 'addition_difficulty_advisor.dart';
 import 'quick_addition_rules.dart';
 import 'quick_addition_session.dart';
 
@@ -43,6 +46,8 @@ class _QuickAdditionScreenState
   bool _restored = false;
   AdditionSession? _session;
   AdditionSession? _lastResult;
+  AdditionRecommendation? _recommendation;
+  int _recommendationRequest = 0;
   ({int? answer})? _pending;
 
   bool get _inProgress => _stage == _Stage.question || _stage == _Stage.paused;
@@ -78,8 +83,9 @@ class _QuickAdditionScreenState
     _session = null;
     _pending = null;
     _temporary = false;
+    _recommendation = null;
     if (active == null) {
-      setState(() => _stage = _Stage.setup);
+      _showSetup();
     } else {
       _restore(active);
     }
@@ -89,7 +95,40 @@ class _QuickAdditionScreenState
   void onStorageUnavailable() {
     _session = null;
     _pending = null;
+    _recommendation = null;
+    _recommendationRequest++;
     _stage = _Stage.setup;
+  }
+
+  void _showSetup() {
+    setState(() {
+      _session = null;
+      _stage = _Stage.setup;
+      _recommendation = null;
+    });
+    if (!_temporary) unawaited(_refreshRecommendation());
+  }
+
+  Future<void> _refreshRecommendation() async {
+    final request = ++_recommendationRequest;
+    try {
+      final recent = await widget.store.recentAdditionResults(
+        limit: AdditionDifficultyAdvisor.historyLimit,
+      );
+      if (!mounted ||
+          request != _recommendationRequest ||
+          _stage != _Stage.setup ||
+          _temporary) {
+        return;
+      }
+      setState(() {
+        _recommendation = const AdditionDifficultyAdvisor().recommend(recent);
+      });
+    } on Exception {
+      // The next session remains available when optional history can't load.
+    } on StateError {
+      // SQLite can close between opening the screen and reading its history.
+    }
   }
 
   void _apply(AdditionSession session) {
@@ -291,9 +330,8 @@ class _QuickAdditionScreenState
     await storeSession(() async {
       await widget.store.discardAddition(session);
       if (!mounted) return;
-      _session = null;
       _pending = null;
-      setState(() => _stage = _Stage.setup);
+      _showSetup();
     });
   }
 
@@ -414,11 +452,7 @@ class _QuickAdditionScreenState
           children: [
             for (final tier in AdditionTier.values)
               ChoiceChip(
-                label: Text(switch (tier) {
-                  AdditionTier.starter => copy.starter,
-                  AdditionTier.standard => copy.standard,
-                  AdditionTier.advanced => copy.advanced,
-                }),
+                label: Text(_tierLabel(copy, tier)),
                 selected: _tier == tier,
                 onSelected: storageLocked
                     ? null
@@ -428,6 +462,8 @@ class _QuickAdditionScreenState
         ),
         const SizedBox(height: 8),
         Text(copy.addDifficultyHint(_tier.digits, _tier.rounds)),
+        if (_recommendation case final suggestion?)
+          _difficultySuggestion(copy, suggestion),
         const SizedBox(height: 16),
         if (saveStatus == SessionSaveStatus.unavailable || _temporary)
           FilledButton(
@@ -463,6 +499,42 @@ class _QuickAdditionScreenState
       ],
     );
   }
+
+  Widget _difficultySuggestion(
+    AppLocalizations copy,
+    AdditionRecommendation suggestion,
+  ) {
+    final tier = _tierLabel(copy, suggestion.tier);
+    return Card(
+      margin: const EdgeInsets.only(top: 12),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              suggestion.recovering
+                  ? copy.addDifficultyDown(suggestion.sessions, tier)
+                  : copy.addDifficultyUp(suggestion.sessions, tier),
+            ),
+            if (_tier != suggestion.tier)
+              TextButton(
+                onPressed: storageLocked
+                    ? null
+                    : () => setState(() => _tier = suggestion.tier),
+                child: Text(copy.addApplyDifficulty),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  String _tierLabel(AppLocalizations copy, AdditionTier tier) => switch (tier) {
+    AdditionTier.starter => copy.starter,
+    AdditionTier.standard => copy.standard,
+    AdditionTier.advanced => copy.advanced,
+  };
 
   Widget _question(AppLocalizations copy) {
     final theme = Theme.of(context);
@@ -663,12 +735,7 @@ class _QuickAdditionScreenState
         ),
         const SizedBox(height: 8),
         OutlinedButton(
-          onPressed: storageLocked
-              ? null
-              : () => setState(() {
-                  _session = null;
-                  _stage = _Stage.setup;
-                }),
+          onPressed: storageLocked ? null : _showSetup,
           child: Text(copy.changeDifficulty),
         ),
       ],

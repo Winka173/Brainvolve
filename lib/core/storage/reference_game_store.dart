@@ -132,6 +132,11 @@ mixin _ReferenceGameStore
       _additionSessions.latest(await _connect());
 
   @override
+  Future<List<AdditionSession>> recentAdditionResults({
+    required int limit,
+  }) async => _additionSessions.recentCompleted(await _connect(), limit: limit);
+
+  @override
   Future<AdditionSession> startAddition({
     required int seed,
     required AdditionTier tier,

@@ -134,7 +134,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 152,
+    "automatedTestsPassed": 155,
     "latestVerificationDate": "2026-12-02",
     "generatedBoardsChecked": 15000,
     "generatedDecksChecked": 6000,
@@ -189,6 +189,7 @@
     "playBilling": "isolated_android_emulator_connectivity_verified",
     "settingsRecovery": "verified_chrome_reload_android_force_stop_and_sqlite_v4_upgrade",
     "memoryDifficultySuggestion": "live_chrome_opt_in_after_three_real_completed_self_paced_results",
+    "additionDifficultySuggestion": "chrome_36_correct_starter_questions_restart_opt_in_standard_manual_override_32_standard_skips_and_return_to_starter",
     "audioPlayback": "chrome_media_ended_in_all_ten_reference_games_and_android_native_soundpool_start",
     "completedHistory": "real_chrome_and_android_completed_memory_scores_and_automated_cross_schema_paging",
     "localWebPerformance": "audit-evidence/web-local-performance.json",
@@ -241,7 +242,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All ten references recover saved play and results. Version 5 transfers the Mind Garden layout, undo and earned inventory while older scopes preserve it. Production-wide storage remains open.",
+      "evidence": "All ten references recover saved play and results. Verified v6 archives carry optional Mind Garden layout and undo, Journey rewards and Daily Training. Older archives retain omitted scopes. Transactional local reset and schema v11 migration passed. Production-wide storage remains open.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -257,7 +258,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Android, Web and Windows local builds verified. iOS, signing and all commercial gates remain.",
+      "evidence": "Android, Chrome, Edge and a Windows native release window were verified locally. Android store-bundle signing was exercised with a disposable certificate. Production identities, signing, iOS runtime and commercial release gates remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-006"
     },
     {
@@ -265,7 +266,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Ten games have Chrome and Android rendered play evidence. Full navigation, physical accessibility and input timing remain.",
+      "evidence": "Ten games have Chrome and Android rendered play evidence. The five primary destinations, first-run setup and accessibility preferences were exercised. Physical assistive technology, measured timing and the full mode-dependent screen matrix remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-007"
     },
     {
@@ -273,7 +274,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Memory Grid suggests adjacent tiers, completed history is visible, Journey grants capped XP, and the Garden uses verified completions. Daily Training completed offline with a portable v6 archive. Mastery, other plans, challenges and full progression remain.",
+      "evidence": "Memory Grid and Quick Addition suggest adjacent tiers from comparable scores. Chrome verified both Quick Addition directions with 68 real scored inputs. Journey grants capped XP, the Garden uses verified completions, and offline Daily Training transfers in a v6 archive. Mastery, other plans, challenges and full progression remain.",
       "report": "PRODUCTION_AUDIT.md#aud-008"
     },
     {
@@ -289,7 +290,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Original locally bundled feedback cues are used by Memory Grid. Runtime playback is verified in Chrome and Android emulator. Shared game sound catalog, physical listening, music, haptics and garden ambience remain open.",
+      "evidence": "Three original bundled cues decoded and played in all ten games on Chrome. Android AudioService observed native SoundPool. Source asset provenance is recorded. Physical listening, sound variety, music, haptics and garden ambience remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-010"
     },
     {
@@ -297,7 +298,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "128 tests passed. Desktop Chrome baseline and native backup and migration evidence are available. Full catalog and physical-device profiling remain open.",
+      "evidence": "155 automated tests passed. Current coverage hit 917 of 942 reference rules lines. Desktop Chrome baselines and native backup and migration evidence are available. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -542,9 +543,9 @@
     }
   ],
   "nextTask": {
-    "id": "AUD-008",
-    "title": "Extend opt-in adaptive difficulty to Quick Addition",
-    "details": "Use comparable completed arithmetic rounds, require sufficient evidence before adjacent tier suggestions, preserve manual control, and verify rising and recovering behavior with persisted real play.",
+    "id": "AUD-041",
+    "title": "Implement an optional offline baseline assessment",
+    "details": "Define a repeatable nonclinical baseline from supported reference games. Keep measurement conditions and scoring versions explicit, preserve checkpoints and distinguish baseline observations from ordinary free play. Verify skip, completion, interruption and restart before widening the mode matrix.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

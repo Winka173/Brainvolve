@@ -8,6 +8,12 @@ Policy version 1 reads up to six newest completed comparable runs. Evidence begi
 
 The current presets change board dimensions and target count. Self-paced response stays available. No personal ability score is displayed. These thresholds are design values for the reference and require human playtesting against the specified target success range.
 
+## Quick Addition recommendation
+
+Quick Addition reads up to six completed decks in recency order and stops at the first tier change. It takes up to three distinct seeds from that tier, replaying the stored inputs to count correct answers. Promotion requires at least 90% correct in each of three decks. Recovery requires at most half correct in each of the latest two distinct decks. The suggestion is limited to an adjacent tier. Scored skips count as questions without correct answers. Practice, temporary play and incomplete records supply no evidence.
+
+The suggested tier applies only when the player opts in. The manual controls remain available. Starter has 12 one-digit questions and Standard has 16 two-digit questions with a different carry distribution. Chrome solved all 36 Starter questions before reload, applied and manually overrode the Standard suggestion, then completed 32 skips to exercise recovery to Starter. The thresholds are reference design values and need human calibration. [Arithmetic rules](../lib/games/math/addition_difficulty_advisor.dart) · [Browser replay](../tools/qa/quick_addition_adaptive_smoke.py)
+
 ## Remaining production requirements
 
-The directive also requires game-specific skill and uncertainty models, assistance-aware observations, recommendation diversity, explained longer plans, manual accessibility overrides, recovery behavior across the catalog and player simulations that establish convergence. The current policy is a Memory Grid mechanism. [Production spec](../COGNIVIA_MASTER_PROMPT.md#12-adaptive-difficulty-and-training-recommendation)
+The directive also requires game-specific skill and uncertainty models, assistance-aware observations, recommendation diversity, explained longer plans, manual accessibility overrides, recovery behavior across the full catalog and player simulations that establish convergence. Both implemented policies still need target-rate calibration. [Production spec](../COGNIVIA_MASTER_PROMPT.md#12-adaptive-difficulty-and-training-recommendation)
