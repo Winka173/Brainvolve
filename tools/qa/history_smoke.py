@@ -16,6 +16,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from game_library_smoke import GAME_TITLES
 from settings_smoke import click
+from training_setup_smoke import snapshot
 from web_smoke import QuietHandler, button, capture, enable_semantics, press, start_page
 
 
@@ -42,7 +43,48 @@ def verify_files(csv_bytes, json_bytes, game_filter):
     return sessions
 
 
-def chrome(build, evidence):
+def check_trends(page, evidence):
+    press(page, "Back")
+    press(page, "Score trends")
+    heading = page.get_by_role("heading", name="Score trends", exact=True)
+    expect(heading).to_be_visible()
+    expect(page.get_by_text("Complete two sessions with the same play conditions to see a trend.", exact=True).last).to_be_visible()
+    snapshot(page, heading, "web-score-trends-single-session", evidence)
+    press(page, "Back")
+    page.mouse.move(0, 0)
+    page.wait_for_timeout(350)
+    press(page, "Back")
+    press(page, "Play Memory Grid")
+    pace = page.get_by_role("switch", name=re.compile("Self-paced preview"))
+    if pace.get_attribute("aria-checked") != "true":
+        click(page, pace)
+    press(page, "Start session")
+    for number in range(1, 6):
+        expect(page.get_by_text(f"Round {number} of 5", exact=True)).to_be_visible()
+        press(page, "Hide marks")
+        press(page, "Check answer")
+        press(page, "See results" if number == 5 else "Next round")
+    expect(page.get_by_text("0 / 500", exact=True)).to_be_visible()
+    press(page, "Done")
+    page.reload(wait_until="domcontentloaded")
+    enable_semantics(page)
+    press(page, "Session history")
+    click(page, page.get_by_role("checkbox", name="All games", exact=True))
+    click(page, page.get_by_role("button", name="Memory Grid", exact=True))
+    page.context.set_offline(True)
+    press(page, "Score trends")
+    expect(heading).to_be_visible()
+    labels = page.locator("body")
+    expect(labels).to_match_aria_snapshot("- heading /Starter.*Self-paced/")
+    expect(labels).to_match_aria_snapshot("- text: /500 \\/ 500/")
+    expect(labels).to_match_aria_snapshot("- text: /(?<!\\d)0 \\/ 500/")
+    rendered = labels.aria_snapshot()
+    assert re.findall(r"(?<!\d)(\d+) / 500", rendered) == ["500", "0"], rendered
+    snapshot(page, heading, "web-score-trends-comparable-en", evidence)
+    print("Chrome: a single session showed insufficient data. Two real comparable Memory Grid sessions appeared offline in chronological order at 500/500 and 0/500.")
+
+
+def chrome(build, evidence, observe_trends=False):
     handler = functools.partial(QuietHandler, directory=str(build))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -128,13 +170,15 @@ def chrome(build, evidence):
                 record, = verify_files(downloads["csv"], downloads["json"], "MEM01")
                 assert (record["game_id"], record["score"], record["maximum"], record["timing"]) == ("MEM01", 500, 500, "selfPaced")
                 assert record["active_ms"] > 0, record
+                if observe_trends:
+                    check_trends(page, evidence)
                 assert not external and not errors, (external, errors)
                 print(f"Chrome: 500/500 and {record['active_ms']} ms from actual self-paced play matched both real file downloads.")
         finally:
             server.shutdown()
 
 
-def android(serial, evidence, required_games, export, expected_active_ms=None):
+def android(serial, evidence, required_games, export, expected_active_ms=None, observe_trends=False):
     package = "com.example.cognivia"
     dump = "/data/local/tmp/cognivia-history-qa.xml"
 
@@ -188,6 +232,16 @@ def android(serial, evidence, required_games, export, expected_active_ms=None):
             assert any(row["active_ms"] is None for row in sessions), sessions
             print(f"Android DocumentsUI exported {sum(measured)} ms in both history files, with older durations explicitly unknown.")
 
+    def check_native_trends():
+        tap_label("All games")
+        tap_label("Memory Grid")
+        tap_label("Score trends")
+        content = "\n".join(text for text, _ in nodes())
+        assert "Score trends" in content and "Scoring version 1" in content, content
+        assert content.count("/ 500") >= 2, content
+        (evidence / "android-score-trends-comparable.png").write_bytes(adb("exec-out", "screencap", "-p"))
+        print("Android emulator: opened comparable saved Memory Grid scores from the title filter.")
+
     adb("shell", "am", "force-stop", package)
     adb("shell", "am", "start", "-W", "-n", f"{package}/.MainActivity")
     for _ in range(12):
@@ -213,6 +267,8 @@ def android(serial, evidence, required_games, export, expected_active_ms=None):
             if export:
                 adb("shell", "input", "swipe", "510", "450", "510", "1820", "250")
                 export_files()
+            if observe_trends:
+                check_native_trends()
             return
         swipe()
     raise AssertionError(f"No completed rows for: {expected - seen}")
@@ -223,6 +279,7 @@ def main():
     parser.add_argument("--build", default="build/web")
     parser.add_argument("--emulator")
     parser.add_argument("--export", action="store_true", help="Verify actual Android files in Downloads.")
+    parser.add_argument("--observe-trends", action="store_true")
     parser.add_argument("--expected-active-ms", type=int, help="Check the Android totals against independently measured progress.")
     parser.add_argument("--evidence", default="build/audit-evidence")
     parser.add_argument("--require-games", nargs="+", choices=GAME_TITLES, default=["Memory Grid"])
@@ -232,9 +289,9 @@ def main():
     if args.emulator:
         if not re.fullmatch(r"emulator-\d+", args.emulator):
             raise SystemExit("Use a dedicated Android emulator serial.")
-        android(args.emulator, evidence, args.require_games, args.export, args.expected_active_ms)
+        android(args.emulator, evidence, args.require_games, args.export, args.expected_active_ms, args.observe_trends)
     else:
-        chrome(Path(args.build).resolve(), evidence)
+        chrome(Path(args.build).resolve(), evidence, args.observe_trends)
 
 
 if __name__ == "__main__":

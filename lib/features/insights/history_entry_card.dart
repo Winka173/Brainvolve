@@ -6,6 +6,35 @@ import '../../games/framework/game_definition.dart';
 import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
 
+String historyTierLabel(AppLocalizations copy, String tier) => switch (tier) {
+  'starter' => copy.starter,
+  'standard' => copy.standard,
+  'advanced' => copy.advanced,
+  _ => tier,
+};
+
+String? historyVariantLabel(AppLocalizations copy, HistoryEntry entry) =>
+    switch (entry.variant) {
+      HistoryVariant.shapeCues => copy.historyShapeCues,
+      HistoryVariant.englishWords => copy.english,
+      HistoryVariant.vietnameseWords => copy.vietnamese,
+      HistoryVariant.regular when entry.game == GameDefinition.color =>
+        copy.historyInkOnly,
+      HistoryVariant.regular => null,
+    };
+
+String historyDateTime(BuildContext context, HistoryEntry entry) {
+  final local = entry.completedAt.toLocal();
+  final locale = MaterialLocalizations.of(context);
+  return AppLocalizations.of(context).historyDateTime(
+    locale.formatFullDate(local),
+    locale.formatTimeOfDay(
+      TimeOfDay.fromDateTime(local),
+      alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+    ),
+  );
+}
+
 class HistoryEntryCard extends StatelessWidget {
   const HistoryEntryCard({
     super.key,
@@ -20,26 +49,8 @@ class HistoryEntryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final local = entry.completedAt.toLocal();
-    final date = MaterialLocalizations.of(context).formatFullDate(local);
-    final time = MaterialLocalizations.of(context).formatTimeOfDay(
-      TimeOfDay.fromDateTime(local),
-      alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
-    );
-    final tier = switch (entry.tier) {
-      'starter' => copy.starter,
-      'standard' => copy.standard,
-      'advanced' => copy.advanced,
-      _ => entry.tier,
-    };
-    final variant = switch (entry.variant) {
-      HistoryVariant.shapeCues => copy.historyShapeCues,
-      HistoryVariant.englishWords => copy.english,
-      HistoryVariant.vietnameseWords => copy.vietnamese,
-      HistoryVariant.regular when entry.game == GameDefinition.color =>
-        copy.historyInkOnly,
-      HistoryVariant.regular => null,
-    };
+    final tier = historyTierLabel(copy, entry.tier);
+    final variant = historyVariantLabel(copy, entry);
     return Card(
       margin: const EdgeInsets.only(top: 0, bottom: 8),
       child: Padding(
@@ -60,7 +71,7 @@ class HistoryEntryCard extends StatelessWidget {
                       style: theme.textTheme.titleMedium,
                     ),
                   ),
-                  Text(copy.historyDateTime(date, time)),
+                  Text(historyDateTime(context, entry)),
                   Text(
                     copy.historyTierMode(
                       tier,

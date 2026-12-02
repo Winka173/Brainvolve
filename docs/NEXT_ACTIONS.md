@@ -10,7 +10,7 @@ Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Gri
 
 1. Run `flutter pub get --offline`, `flutter gen-l10n`, and `flutter test --no-pub --coverage --reporter expanded` at the workspace root. Use ordinary `flutter pub get` if the pub cache is empty. The verified versions are Flutter 3.44.9 and Dart 3.12.2. Keep the Windows release build and the Flutter native test run sequential because both use the SQLite native asset staging directory.
 2. All ten reference screens share checkpoint serialization and typed failure recovery. Pattern Matrix, Dual Task and Memory Grid retain the exact pending operation for retry. Shared setup, pause and result orchestration still needs work. Keep the per-game scoring clocks independent. [Lifecycle finding](PRODUCTION_AUDIT.md#aud-037)
-3. Implement comparable personal score trends from completed records by game, tier, timing, variant and scoring version. Show the original score scale and an insufficient-data state. Then extend measured time to more reference games while keeping mode-specific clocks and scoring independent. Memory Grid, ordinary Quick Addition and Logic Grid already contribute measured time. [Insights finding](PRODUCTION_AUDIT.md#aud-028) · [Storage contract](STORAGE_AND_MIGRATIONS.md#active-training-time)
+3. Extend measured time to Color Conflict and its self-paced and timed variants. Use the shared clock for visible activity, keep its response deadline on the existing separate timer, and verify that a paused or interrupted sample does not alter the score or add hidden time. Memory Grid, ordinary Quick Addition and Logic Grid already contribute measured time. The basic Insights score trend groups show original comparable scores. [Insights finding](PRODUCTION_AUDIT.md#aud-028) · [Storage contract](STORAGE_AND_MIGRATIONS.md#active-training-time)
 4. Verify notification permission, delivery and cancellation on Apple hardware after compiling the runner on macOS. Android reminder evidence and the Chrome unsupported-state check are under AUD-041. Keep future assessment measures separate from ordinary play and validate comparable conditions before adding skills. [Onboarding finding](PRODUCTION_AUDIT.md#aud-041) · [Assessment scoring](SCORING_MODEL.md#arithmetic-assessment)
 5. Extend the verified Memory Grid and Quick Addition advisory policies after human calibration. Chrome verifies promotion, manual override and recovery from real Quick Addition play. [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md)
 6. Review each playable game against the §23 reference acceptance gates before expanding beyond the ten reference titles. Comparable score trends and broader modes remain open. [Reference review matrix](REFERENCE_ACCEPTANCE.md)
@@ -51,6 +51,7 @@ python tools/qa/game_library_smoke.py --emulator emulator-5558
 python tools/qa/settings_smoke.py --emulator emulator-5558
 python tools/qa/feedback_audio_smoke.py --emulator emulator-5558
 python tools/qa/history_smoke.py --emulator emulator-5558 --export
+python tools/qa/history_smoke.py --emulator emulator-5558 --observe-trends
 python tools/qa/primary_navigation_smoke.py --emulator emulator-5558
 python tools/qa/primary_navigation_smoke.py --emulator emulator-5558 --require-active-time
 python tools/qa/training_setup_smoke.py --emulator emulator-5558
@@ -87,6 +88,7 @@ python tools/qa/memory_adaptive_smoke.py
 python tools/qa/quick_addition_adaptive_smoke.py
 python tools/qa/feedback_audio_smoke.py
 python tools/qa/history_smoke.py
+python tools/qa/history_smoke.py --observe-trends
 python tools/qa/local_reset_smoke.py
 python tools/qa/primary_navigation_smoke.py
 python tools/qa/training_time_smoke.py

@@ -7,7 +7,7 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Verification | Result |
 | --- | --- |
 | Dart and Flutter static analysis | No issues with the checked source, tests and replay tools |
-| Flutter test suite with coverage | 174 tests passed, including monotonic time and lifecycle for three games, v12 migration, v10 time restore, explicit missing values in history export and 200% Vietnamese activity layout |
+| Flutter test suite with coverage | 176 tests passed, including monotonic time for three games, v12 migration, v10 time restore, comparable score groups and 200% Vietnamese trends and activity layout |
 | Independent generated-content checks | 15,000 boards, 6,000 cards and arithmetic decks, 3,000 Reaction Tap plans, 3,000 overlapping Dual Task schedules and 6,000 bilingual Word Builder racks |
 | Live Chrome | All ten references independently solved in the release builds, with narrow dark Vietnamese cases and restart evidence |
 | Live Microsoft Edge | Edge 158.0.4370.45 passed desktop Memory Grid, restart, stale-tab protection, real file backup, replace cancellation and narrow Vietnamese practice |
@@ -35,6 +35,7 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Daily Training | Chrome cold-reopened a stopped origin's cached build, resumed the same board, finished at 500/500 and reopened the final summary offline. Android resumed the same second board after force-stop and finished 500/500 |
 | Completed history | Chrome and Android recorded a real 500/500 and opened the saved session in history |
 | Personal bests | Chrome reopened a real 500/500 self-paced Starter record after reload and verified an empty record view for an unplayed game |
+| Basic personal score trends | Chrome showed insufficient data after one completion, then displayed real 500/500 and 0/500 Starter self-paced scores in chronological order offline. Android reopened four comparable results from its saved history. The Vietnamese trend widget passed at 320 px and 200% text |
 | Free history export | Chrome matched real CSV and JSON downloads to the score, exact measured time and v8 backup. Android DocumentsUI saved 14 matching completed records with 25,241 ms for the measured session and unknown time for older records |
 | Logic Grid practice | Chrome corrected a wrong choice, followed two staged clues, solved the guided puzzle and verified that no completed play was created. Android completed the same guided puzzle |
 | Feedback audio | Chrome reported actual decoded WAV playback in all ten references and a persisted mute control. Android AudioService reported native SoundPool start |
@@ -43,7 +44,7 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Windows | The release imported a real Chrome v8 file in an isolated profile, displayed time in Insights and exported CSV and JSON through native Save As. Both files matched the original session ID, 500/500 and 2,704 ms. Canceling Save As created no file. Additional scaling and screen-reader checks remain open |
 | iOS | Runner exists. Build and physical validation are pending |
 
-The browser harnesses used local release artifacts and input events. Web release `3e8ea1cdcad5` occupied 36,904,756 bytes across 39 cached files. The Android arm64 and x64 release APK used local QA signing and occupied 43,950,226 bytes. Physical p95 frames, peak memory, battery, installed size, and cold start remain release gates. [Handoff commands](NEXT_ACTIONS.md) · [Captured screens](audit-evidence/)
+The browser harnesses used local release artifacts and input events. Web release `9e97676562b4` occupied 36,909,924 bytes across 39 cached files. The Android arm64 and x64 release APK used local QA signing and occupied 43,950,274 bytes. Physical p95 frames, peak memory, battery, installed size, and cold start remain release gates. [Handoff commands](NEXT_ACTIONS.md) · [Captured screens](audit-evidence/)
 
 The current LCOV report executed 917 of 942 lines across the ten game-rules files. Each reference exceeded the specification’s 85% pure-domain planning threshold, with individual coverage ranging from 92.3% to 100%. Release acceptance also requires the manual, platform, accessibility and production gates. [Per-game measured counts](task_manifest.json) · [Reference acceptance](REFERENCE_ACCEPTANCE.md)
 

@@ -9,6 +9,7 @@ import '../../l10n/generated/app_localizations.dart';
 import 'history_entry_card.dart';
 import 'history_export_screen.dart';
 import 'personal_records_screen.dart';
+import 'personal_score_trends_screen.dart';
 import 'training_activity_screen.dart';
 
 class HistoryScreen extends StatefulWidget {
@@ -159,6 +160,19 @@ class _HistoryScreenState extends State<HistoryScreen> {
                               ),
                               icon: const Icon(Icons.star_outline_rounded),
                               label: Text(copy.historyPersonalBests),
+                            ),
+                          if (_filter case final game?)
+                            TextButton.icon(
+                              onPressed: () => Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => PersonalScoreTrendsScreen(
+                                    store: widget.store,
+                                    game: game,
+                                  ),
+                                ),
+                              ),
+                              icon: const Icon(Icons.bar_chart_rounded),
+                              label: Text(copy.historyScoreTrends),
                             ),
                           TextButton.icon(
                             onPressed: () {

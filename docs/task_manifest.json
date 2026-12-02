@@ -300,7 +300,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "160 automated tests passed. Current coverage hit 917 of 942 reference rules lines. Desktop Chrome baselines and native backup and migration evidence are available. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "176 automated tests passed. Coverage hit 917 of 942 reference rules lines. Desktop Chrome baselines and native backup and migration evidence are available. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -436,7 +436,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "reproduced_and_retested",
-      "evidence": "Indexed history reports measured time for Memory Grid, Quick Addition and Logic Grid across 7, 30 and 365 days. Chrome matched measured milliseconds across backups, offline Insights and real CSV and JSON downloads. Android DocumentsUI preserved measured records and unknown durations. Windows round-tripped a real Chrome Memory Grid result. Other games, comparable score trends, heatmaps and broader metrics remain.",
+      "evidence": "Indexed history reports time for three games across 7, 30 and 365 days. Chrome, Android and Windows verified real time exports. Chrome showed the insufficient-data state and two chronological 500/500 and 0/500 comparable sessions offline. Android showed four comparable saved sessions. More games, advanced metrics and heatmaps remain.",
       "report": "PRODUCTION_AUDIT.md#aud-028"
     },
     {
@@ -545,9 +545,9 @@
     }
   ],
   "nextTask": {
-    "id": "AUD-028",
-    "title": "Implement comparable personal score trends",
-    "details": "Use real completed game records with the same game, tier, timing, variant and scoring version. Preserve exact scores, show insufficient data for singletons and verify offline, accessible chronological output before widening analytics.",
+    "id": "AUD-037",
+    "title": "Verify Color Conflict timing continuity and measure active play",
+    "details": "Keep elapsed training time separate from per-prompt score timing. Compare an interrupted cue with a fresh prompt, confirm only valid samples contribute to response metrics, and verify recovery, archive and Insights for both timing modes.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }
