@@ -1909,5 +1909,21 @@
   "equationBuilderDivide": "Chia",
   "equationBuilderInvalid": "Ít nhất một biểu thức không tính được.",
   "equationBuilderValues": "Vế trái · {left}. Vế phải · {right}.",
-  "equationBuilderExample": "Một cách ghép đúng là {left} = {right}."
+  "equationBuilderExample": "Một cách ghép đúng là {left} = {right}.",
+  "missingNumberTitle": "Số còn thiếu",
+  "missingNumberPlay": "Chơi Số còn thiếu",
+  "missingNumberIntro": "Tìm số nguyên làm cho phương trình đúng. Các phép chia trong phương trình đều chia hết.",
+  "missingNumberResult": "Kết quả Số còn thiếu",
+  "missingNumberScope": "{rounds} phương trình · số cần tìm từ 0 đến {maximum}",
+  "missingNumberScopeSigned": "{rounds} phương trình · số cần tìm từ −{maximum} đến {maximum}",
+  "missingNumberPrompt": "Tìm số còn thiếu",
+  "missingNumberEquation": "{expression} bằng {result}",
+  "missingNumberBlank": "số còn thiếu",
+  "missingNumberSolved": "Số còn thiếu · {value}",
+  "missingNumberPicked": "Bạn đã nhập {value}.",
+  "missingNumberDraft": "Số đã nhập · {value}",
+  "missingNumberBlankDraft": "Nhập số còn thiếu",
+  "missingNumberToggleSign": "Đổi dấu",
+  "missingNumberDelete": "Xóa chữ số",
+  "missingNumberCheck": "Kiểm tra số"
 }

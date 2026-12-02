@@ -59,6 +59,7 @@ import '../attention/attention_switch_rules.dart';
 import '../math/division_master_rules.dart';
 import '../math/number_balance_rules.dart';
 import '../math/equation_builder_rules.dart';
+import '../math/missing_number_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -817,6 +818,16 @@ enum GameDefinition {
     generatorVersion: EquationBuilderDeck.generatorVersion,
     scoreVersion: EquationBuilderRun.scoreVersion,
     cues: {GameCue.number, GameCue.glyph, GameCue.position},
+    dailyTraining: false,
+  ),
+  missingNumber(
+    MissingNumberDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.math,
+    secondary: {SkillAxis.logic},
+    generatorVersion: MissingNumberDeck.generatorVersion,
+    scoreVersion: MissingNumberRun.scoreVersion,
+    cues: {GameCue.number, GameCue.glyph},
     dailyTraining: false,
   );
 

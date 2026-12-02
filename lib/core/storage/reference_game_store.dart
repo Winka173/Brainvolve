@@ -3185,6 +3185,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _equationBuilderSessions.discard(db, session));
 
   @override
+  Future<MissingNumberSession?> activeMissingNumber() async =>
+      _missingNumberSessions.active(await _connect());
+
+  @override
+  Future<MissingNumberSession?> latestMissingNumber() async =>
+      _missingNumberSessions.latest(await _connect());
+
+  @override
+  Future<MissingNumberSession> startMissingNumber({
+    required int seed,
+    required MissingNumberTier tier,
+  }) => _transaction(
+    (db) => _missingNumberSessions.begin(
+      db,
+      (id) => MissingNumberSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<MissingNumberSession> saveMissingNumber(
+    MissingNumberSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _missingNumberSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<MissingNumberSession> saveMissingNumberTime(
+    MissingNumberSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _missingNumberSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardMissingNumber(MissingNumberSession session) =>
+      _transaction((db) => _missingNumberSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

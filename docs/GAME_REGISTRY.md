@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Forty-eight premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. The remaining 82 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Forty-nine premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. The remaining 81 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -28,6 +28,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MAT04 | Mathematics | Division Master | Premium, locked | Compute exact quotients and separate remainders, including zero. |
 | MAT05 | Mathematics | Number Balance | Premium, locked | Place distinct number tiles to make two computed expressions equal. |
 | MAT06 | Mathematics | Equation Builder | Premium, locked | Assemble two expressions from one shared token pool and compare exact rational values. |
+| MAT07 | Mathematics | Missing Number | Premium, locked | Find a unique missing operand in positive, signed or grouped equations. |
 | ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
@@ -525,6 +526,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Build two expressions from one shuffled pool of number and operator tiles. Every token instance is placed once. Starter uses addition and subtraction, Standard adds multiplication and Advanced adds division. [Generator and parser](../lib/games/math/equation_builder_rules.dart) · [Exact rational values](../lib/games/math/exact_fraction.dart)
 - Score v1 counts equal expressions using standard precedence and reduced rational values. Any valid arrangement earns credit. v18 preserves the active slot, token arrangement and score. [Independent evaluator](../test/equation_builder_rules_test.dart) · [Transfer proof](../test/equation_builder_storage_test.dart)
 - Chrome independently searched six actual token pools, compared exact values and verified 83/100 after one deliberate mismatch. Keyboard, restored first slot, alternate Vietnamese assembly and Android release locking passed. [Review](audit-evidence/preview-equation-builder-review-en.png) · [Restored draft](audit-evidence/preview-equation-builder-recovered-en.png)
+
+## MAT07 Missing Number
+
+- Fill the unique missing operand. Three tiers introduce addition and subtraction, then multiplication and division, then parentheses and signed values. Advanced schedules exactly six negative answers. [Generator](../lib/games/math/missing_number_rules.dart) · [Exhaustive domain proof](../test/missing_number_rules_test.dart)
+- Score v1 counts exact values. The review substitutes the solved operand into its original expression. The numeric pad queues sign and digit input while saving. v18 preserves the draft and history. [Transfer proof](../test/missing_number_storage_test.dart)
+- Chrome independently solved twelve displayed expressions at 92/100 with one deliberate error. Signed draft recovery, bilingual input and Android release locking passed. [Recovered draft](audit-evidence/preview-missing-number-recovered-en.png) · [Vietnamese solution](audit-evidence/preview-missing-number-practice-vi-dark.png)
 
 ## MUL01 Dual Task
 

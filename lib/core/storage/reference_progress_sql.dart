@@ -524,6 +524,12 @@ final _equationBuilderSessions = _ReferenceSessions(
   const EquationBuilderConflict(),
 );
 
+final _missingNumberSessions = _ReferenceSessions(
+  MissingNumberDeck.gameId,
+  MissingNumberSession.decode,
+  const MissingNumberConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

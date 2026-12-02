@@ -3795,5 +3795,72 @@
         "type": "String"
       }
     }
-  }
+  },
+  "missingNumberTitle": "Missing Number",
+  "missingNumberPlay": "Play Missing Number",
+  "missingNumberIntro": "Find the whole number that makes the equation true. Division in these equations is exact.",
+  "missingNumberResult": "Missing Number results",
+  "missingNumberScope": "{rounds} equations · missing values from 0 to {maximum}",
+  "@missingNumberScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      }
+    }
+  },
+  "missingNumberScopeSigned": "{rounds} equations · missing values from −{maximum} to {maximum}",
+  "@missingNumberScopeSigned": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      }
+    }
+  },
+  "missingNumberPrompt": "Find the missing number",
+  "missingNumberEquation": "{expression} equals {result}",
+  "@missingNumberEquation": {
+    "placeholders": {
+      "expression": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "missingNumberBlank": "missing number",
+  "missingNumberSolved": "Missing number · {value}",
+  "@missingNumberSolved": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "missingNumberPicked": "You entered {value}.",
+  "@missingNumberPicked": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "missingNumberDraft": "Your number · {value}",
+  "@missingNumberDraft": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "missingNumberBlankDraft": "Enter the missing number",
+  "missingNumberToggleSign": "Change sign",
+  "missingNumberDelete": "Delete digit",
+  "missingNumberCheck": "Check number"
 }

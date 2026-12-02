@@ -55,6 +55,7 @@ import '../attention/attention_switch_session.dart';
 import '../math/division_master_session.dart';
 import '../math/number_balance_session.dart';
 import '../math/equation_builder_session.dart';
+import '../math/missing_number_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -126,4 +127,5 @@ abstract interface class ExpansionGameStore
         AttentionSwitchStore,
         DivisionMasterStore,
         NumberBalanceStore,
-        EquationBuilderStore {}
+        EquationBuilderStore,
+        MissingNumberStore {}
