@@ -16,6 +16,7 @@ import '../memory/sequence_recall_rules.dart';
 import '../multitasking/dual_task_rules.dart';
 import '../patterns/pattern_matrix_rules.dart';
 import '../problem_solving/water_sort_rules.dart';
+import '../spatial/cube_counting_rules.dart';
 import '../spatial/mental_rotation_rules.dart';
 import '../speed/reaction_tap_rules.dart';
 
@@ -177,6 +178,16 @@ enum GameDefinition {
     generatorVersion: RotationPuzzle.generatorVersion,
     scoreVersion: RotationRun.scoreVersion,
     cues: {GameCue.position, GameCue.shape},
+  ),
+  cubeCounting(
+    CubeCountingDeck.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.spatial,
+    secondary: {SkillAxis.math, SkillAxis.problemSolving},
+    generatorVersion: CubeCountingDeck.generatorVersion,
+    scoreVersion: CubeCountingRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.position, GameCue.number},
+    dailyTraining: false,
   ),
   reaction(
     ReactionPlan.gameId,

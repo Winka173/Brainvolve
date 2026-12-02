@@ -240,6 +240,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _subtractions.discard(db, session));
 
   @override
+  Future<CubeCountingSession?> activeCubeCounting() async =>
+      _cubeCountingSessions.active(await _connect());
+
+  @override
+  Future<CubeCountingSession?> latestCubeCounting() async =>
+      _cubeCountingSessions.latest(await _connect());
+
+  @override
+  Future<CubeCountingSession> startCubeCounting({
+    required int seed,
+    required CubeCountingTier tier,
+  }) => _transaction(
+    (db) => _cubeCountingSessions.begin(
+      db,
+      (id) => CubeCountingSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<CubeCountingSession> saveCubeCounting(
+    CubeCountingSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _cubeCountingSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<CubeCountingSession> saveCubeCountingTime(
+    CubeCountingSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _cubeCountingSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardCubeCounting(CubeCountingSession session) =>
+      _transaction((db) => _cubeCountingSessions.discard(db, session));
+
+  @override
   Future<NumberSequenceSession?> activeNumberSequence() async =>
       _numberSequences.active(await _connect());
 

@@ -248,7 +248,8 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.focusTarget ||
       GameDefinition.visualSearch ||
       GameDefinition.subtraction ||
-      GameDefinition.multiplication => throw StateError(
+      GameDefinition.multiplication ||
+      GameDefinition.cubeCounting => throw StateError(
         'This game is outside the Daily Training plan.',
       ),
       GameDefinition.reaction => throw StateError(

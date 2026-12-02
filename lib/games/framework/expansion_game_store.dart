@@ -7,6 +7,7 @@ import '../math/multiplication_rush_session.dart';
 import '../math/quick_subtraction_session.dart';
 import '../memory/card_match_session.dart';
 import '../memory/sequence_recall_session.dart';
+import '../spatial/cube_counting_session.dart';
 
 abstract interface class ExpansionGameStore
     implements
@@ -18,4 +19,5 @@ abstract interface class ExpansionGameStore
         FocusTargetStore,
         VisualSearchStore,
         SubtractionStore,
-        MultiplicationStore {}
+        MultiplicationStore,
+        CubeCountingStore {}

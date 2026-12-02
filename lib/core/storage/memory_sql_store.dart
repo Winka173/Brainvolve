@@ -41,6 +41,8 @@ import '../../games/patterns/pattern_matrix_rules.dart';
 import '../../games/patterns/pattern_matrix_session.dart';
 import '../../games/problem_solving/water_sort_rules.dart';
 import '../../games/problem_solving/water_sort_session.dart';
+import '../../games/spatial/cube_counting_rules.dart';
+import '../../games/spatial/cube_counting_session.dart';
 import '../../games/spatial/mental_rotation_rules.dart';
 import '../../games/spatial/mental_rotation_session.dart';
 import '../../games/speed/reaction_tap_rules.dart';
@@ -240,6 +242,7 @@ final class MemorySqlStore
       visualSearchSessions: await _visualSearches.export(db),
       subtractionSessions: await _subtractions.export(db),
       multiplicationSessions: await _multiplications.export(db),
+      cubeCountingSessions: await _cubeCountingSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -307,6 +310,12 @@ final class MemorySqlStore
       backup.waterSessions,
       mode,
       _shouldAdvanceOrdered<WaterSession>,
+    );
+    final cubes = await _cubeCountingSessions.restore(
+      db,
+      backup.cubeCountingSessions,
+      mode,
+      _shouldAdvanceOrdered<CubeCountingSession>,
     );
     final products = await _multiplications.restore(
       db,
@@ -408,6 +417,7 @@ final class MemorySqlStore
       visuals,
       subtraction,
       products,
+      cubes,
       dual,
       assessment,
     ];

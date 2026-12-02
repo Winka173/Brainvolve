@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. Nineteen free games now play end to end, including ten references and nine expansion games. Zero games have passed the production acceptance gates. The production directive specifies the remaining 136 games. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. Twenty free games now play end to end, including ten references and ten expansion games. Zero games have passed the production acceptance gates. The production directive specifies the remaining 135 games. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -18,6 +18,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MAT02 | Math | Quick Subtraction | Free | Calculate differences with borrowing and negative answers, review the exact arithmetic, and resume the graded question. |
 | MAT03 | Math | Multiplication Rush | Free | Type each product in progressively harder decks. Review accuracy, missed and skipped responses, and best streak. |
 | SPA01 | Spatial | Mental Rotation | Free | One unscored example, three self-paced tiers, exact scoring, saved results and feedback respecting reduced motion. |
+| SPA02 | Spatial | Cube Counting | Free | Count supported cubes in rotatable isometric structures, inspect individual layers and review the exact total. |
 | SPD01 | Speed | Reaction Tap | Free | Untimed practice, scored timing tiers, keyboard/touch cues, and recovery of outcomes and measured times. |
 | LAN01 | Language | Word Builder | Free | English and Vietnamese tile construction, unscored tutorial, three scored tiers and saved words and results. |
 | PRB02 | Problem solving | Water Sort | Free | Shape-coded tubes, reversible legal pours, a fixed practice board, three tiers and saved board and undo history. |
@@ -122,6 +123,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Generator v1 grows connected integer shapes from a seed, rejects a reflection that can also be rotated into the shape and checks unique rotation classes for the alternatives. Score v1 assigns the rounded percentage of correctly identified shapes. The independent oracle proved one exact match in each of 3,000 generated cases. [Rules](../lib/games/spatial/mental_rotation_rules.dart) · [Independent geometry tests](../test/mental_rotation_rules_test.dart)
 - The tutorial reveals the rotation and names the right option. Reduced motion displays the final orientation immediately. Shapes use the same scale in a given round, along with localized row-and-column semantics. Chrome and Android each completed eight visible puzzles at 100/100. Run `dart run tools/validation/replay_mental_rotation.dart 23 starter` for a replay. [Feedback](audit-evidence/web-mental-rotation-reveal-en.png) · [Vietnamese dark theme](audit-evidence/web-mental-rotation-vi-dark.png)
 - Chrome and Android restored the next shape and every option after restart, then reopened the saved result. A v4 backup includes Mental Rotation when it appears in the declared scope. Auditory/tactile alternatives and testing with physical-device assistive technology remain open. [Recovery verification](PRODUCTION_AUDIT.md#aud-017)
+
+## SPA02 Cube Counting
+
+- Count every cube in a rotatable isometric structure. The separate layer views show occupied positions with icons and localized descriptions. A player can inspect any layer even if the isometric view hides some cubes. The tutorial uses a four-cube structure. [Isometric rendering](audit-evidence/web-cube-counting-isometric-en.png) · [Layer view](audit-evidence/web-cube-counting-layer-en.png)
+- Starter, Standard and Advanced present six, eight and ten structures with up to two, three and five layers. An independent check verified that 3,000 seeded decks have connected bases and layers that sum to the exact answer. Each structure has four distinct answers. Score v1 is the percentage of correctly counted structures. [Rules and generator](../lib/games/spatial/cube_counting_rules.dart) · [Independent checks](../test/cube_counting_rules_test.dart)
+- Chrome counted ten Advanced structures layer by layer, checked quarter-turn rotation, recorded one intentional miss for 90/100, and recovered the same board and grade offline. Web transfer reopened the same score through v18. The Android API 35 emulator counted six Starter structures, recovered the exact grade after force-stop and reopened 100/100. The viewing angle and active layer reset on re-entry. [Web review](audit-evidence/web-cube-counting-recovered-en.png) · [Android result](audit-evidence/android-cube-counting-result.png) · [Runtime harness](../tools/qa/cube_counting_smoke.py)
 
 ## SPD01 Reaction Tap
 

@@ -67,6 +67,8 @@ import '../games/patterns/pattern_matrix_session.dart';
 import '../games/problem_solving/water_sort_rules.dart';
 import '../games/problem_solving/water_sort_screen.dart';
 import '../games/problem_solving/water_sort_session.dart';
+import '../games/spatial/cube_counting_rules.dart';
+import '../games/spatial/cube_counting_screen.dart';
 import '../games/spatial/mental_rotation_rules.dart';
 import '../games/spatial/mental_rotation_screen.dart';
 import '../games/spatial/mental_rotation_session.dart';
@@ -397,6 +399,10 @@ class _CogniviaAppState extends State<CogniviaApp> {
     ),
     GameDefinition.multiplication => MultiplicationRushScreen(
       initialSeed: _seed(MultiplicationDeck.maxSeed),
+      store: widget.expansionStore,
+    ),
+    GameDefinition.cubeCounting => CubeCountingScreen(
+      initialSeed: _seed(CubeCountingDeck.maxSeed),
       store: widget.expansionStore,
     ),
     GameDefinition.dual => DualTaskScreen(

@@ -296,6 +296,12 @@ final _waterSessions = _ReferenceSessions(
   const WaterSessionConflict(),
 );
 
+final _cubeCountingSessions = _ReferenceSessions(
+  CubeCountingDeck.gameId,
+  CubeCountingSession.decode,
+  const CubeCountingConflict(),
+);
+
 final _multiplications = _ReferenceSessions(
   MultiplicationDeck.gameId,
   MultiplicationSession.decode,

@@ -39,6 +39,8 @@ import '../../games/patterns/pattern_matrix_rules.dart';
 import '../../games/patterns/pattern_matrix_session.dart';
 import '../../games/problem_solving/water_sort_rules.dart';
 import '../../games/problem_solving/water_sort_session.dart';
+import '../../games/spatial/cube_counting_rules.dart';
+import '../../games/spatial/cube_counting_session.dart';
 import '../../games/spatial/mental_rotation_rules.dart';
 import '../../games/spatial/mental_rotation_session.dart';
 import '../../games/speed/reaction_tap_rules.dart';
@@ -89,6 +91,7 @@ final class ProgressBackup {
     Iterable<VisualSearchSession>? visualSearchSessions,
     Iterable<SubtractionSession>? subtractionSessions,
     Iterable<MultiplicationSession>? multiplicationSessions,
+    Iterable<CubeCountingSession>? cubeCountingSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -112,6 +115,7 @@ final class ProgressBackup {
          visualSearchSessions,
          subtractionSessions,
          multiplicationSessions,
+         cubeCountingSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -132,6 +136,7 @@ final class ProgressBackup {
              visualSearchSessions != null ||
              subtractionSessions != null ||
              multiplicationSessions != null ||
+             cubeCountingSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -156,7 +161,8 @@ final class ProgressBackup {
     Iterable<FocusTargetSession>? focusTargetSessions,
     Iterable<VisualSearchSession>? visualSearchSessions,
     Iterable<SubtractionSession>? subtractionSessions,
-    Iterable<MultiplicationSession>? multiplicationSessions, {
+    Iterable<MultiplicationSession>? multiplicationSessions,
+    Iterable<CubeCountingSession>? cubeCountingSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -166,6 +172,9 @@ final class ProgressBackup {
            ? null
            : List.unmodifiable(additionAssessments),
        _scoped = scoped,
+       cubeCountingSessions = cubeCountingSessions == null
+           ? null
+           : List.unmodifiable(cubeCountingSessions),
        multiplicationSessions = multiplicationSessions == null
            ? null
            : List.unmodifiable(multiplicationSessions),
@@ -300,6 +309,7 @@ final class ProgressBackup {
     VisualSearchDeck.gameId,
     SubtractionDeck.gameId,
     MultiplicationDeck.gameId,
+    CubeCountingDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -334,6 +344,7 @@ final class ProgressBackup {
   final List<VisualSearchSession>? visualSearchSessions;
   final List<SubtractionSession>? subtractionSessions;
   final List<MultiplicationSession>? multiplicationSessions;
+  final List<CubeCountingSession>? cubeCountingSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -378,6 +389,7 @@ final class ProgressBackup {
     VisualSearchDeck.gameId: ?visualSearchSessions,
     SubtractionDeck.gameId: ?subtractionSessions,
     MultiplicationDeck.gameId: ?multiplicationSessions,
+    CubeCountingDeck.gameId: ?cubeCountingSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -597,6 +609,7 @@ final class ProgressBackup {
     final searches = <VisualSearchSession>[];
     final subtractions = <SubtractionSession>[];
     final products = <MultiplicationSession>[];
+    final cubes = <CubeCountingSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -704,6 +717,10 @@ final class ProgressBackup {
         products.add(MultiplicationSession.decode(value));
         continue;
       }
+      if (value['game'] == CubeCountingDeck.gameId) {
+        cubes.add(CubeCountingSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -803,6 +820,7 @@ final class ProgressBackup {
       games.contains(VisualSearchDeck.gameId) ? searches : null,
       games.contains(SubtractionDeck.gameId) ? subtractions : null,
       games.contains(MultiplicationDeck.gameId) ? products : null,
+      games.contains(CubeCountingDeck.gameId) ? cubes : null,
       scoped: scoped,
       garden: garden,
       progression: progression,
