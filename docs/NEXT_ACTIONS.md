@@ -9,7 +9,7 @@ Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Gri
 ## Advance the shared framework and reference acceptance
 
 1. Run `flutter pub get --offline`, `flutter gen-l10n`, and `flutter test --no-pub --coverage --reporter expanded` at the workspace root. Use ordinary `flutter pub get` if the pub cache is empty. The verified versions are Flutter 3.44.9 and Dart 3.12.2. Keep the Windows release build and the Flutter native test run sequential because both use the SQLite native asset staging directory.
-2. Continue the §04 navigation and reference gates. Provide verifiable Home, Train, Games, Insights and Journey navigation using the existing routes. Preserve keyboard access, 200% text and Vietnamese. Trends, active training time and broader modes remain open.
+2. Add a persisted high-contrast setting and honor system contrast preferences in the shared app theme. Verify key color pairs and rendered game and navigation screens. Trends, active training time and broader modes remain open.
 3. Review the playable games against the §23 reference acceptance gates before expanding beyond the ten reference titles. [Reference review matrix](REFERENCE_ACCEPTANCE.md)
 
 ## Reproduce verified checks
@@ -68,6 +68,7 @@ python tools/qa/memory_adaptive_smoke.py
 python tools/qa/feedback_audio_smoke.py
 python tools/qa/history_smoke.py
 python tools/qa/local_reset_smoke.py
+python tools/qa/primary_navigation_smoke.py
 python tools/qa/garden_smoke.py --backup
 python tools/qa/journey_smoke.py
 python tools/qa/daily_training_smoke.py

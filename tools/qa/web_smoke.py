@@ -82,6 +82,16 @@ def capture(page, target, label, output):
     page.screenshot(path=output / f"{label}.png", animations="disabled")
 
 
+def focus_with_tab(page, target):
+    for _ in range(35):
+        page.keyboard.press("Tab")
+        # Let Flutter update its accessibility tree after the keyboard event.
+        page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+        if target.evaluate("node => node.matches(':focus') || node.contains(document.activeElement)"):
+            return
+    raise AssertionError(f"Keyboard traversal did not reach {target.aria_snapshot()}")
+
+
 def resume_round(page, number):
     expect(page.get_by_text(f"Saved session · Round {number} of 5", exact=True)).to_be_visible()
     press(page, "Resume")
@@ -142,12 +152,7 @@ def run(browser, url, output):
     )
     capture(desktop, button(desktop, "Play Memory Grid"), "web-home-en", output)
     launch = button(desktop, "Play Memory Grid")
-    for _ in range(15):
-        desktop.keyboard.press("Tab")
-        if launch.evaluate("(node) => node.matches(':focus')"):
-            break
-    else:
-        raise AssertionError("Keyboard traversal could not reach Memory Grid.")
+    focus_with_tab(desktop, launch)
     desktop.keyboard.press("Enter")
     expect(button(desktop, "Start session")).to_be_visible()
     desktop.get_by_role("switch", name=re.compile("Self-paced preview")).click()

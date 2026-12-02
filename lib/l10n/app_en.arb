@@ -1051,5 +1051,8 @@
   "backupResetBody": "This removes completed and unfinished games, Daily Training, Journey XP and Mind Garden from this device. Your app preferences and files you already saved stay available.",
   "backupDeleteProgress": "Delete progress",
   "backupResetComplete": "Local progress was deleted.",
-  "backupResetFailed": "Local progress could not be reset. Try again."
+  "backupResetFailed": "Local progress could not be reset. Try again.",
+  "navHome": "Home",
+  "navTrain": "Train",
+  "navInsights": "Insights"
 }

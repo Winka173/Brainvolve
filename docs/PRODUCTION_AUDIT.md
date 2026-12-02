@@ -498,3 +498,12 @@ Daily Training now allocates three seeded self-paced Starter sessions from the n
 - **Expected** Store bundles require an approved application identity and signing inputs, and QA APKs can remain installable for local tests with a recognizable version suffix.
 - **Actual** The default release path carried the local QA identity and debug signer regardless of distribution intent.
 - **Remediation and retest** Make distribution mode explicit for bundles. Reject missing identity or signing inputs and an Android debug certificate. Verify an isolated, locally signed bundle using a test identity and JDK signature checks over all 84 payload entries. Android tooling confirmed the local APK package and `-qa` suffix. Owner-approved store identity, signing, billing and store evidence remain open under AUD-006. [Signing contract and exact inputs](ANDROID_SIGNING.md)
+
+<a id="aud-036"></a>
+### AUD-036 · P1 · Primary product destinations lacked a persistent navigation shell
+
+- **Evidence and reproduction** On `2e86d52`, open the app and follow the Games, Daily Training, Session history and Journey launchers. Each opens a separate route. Switching destinations requires returning to the original home screen. The specified five primary destinations have no persistent selector.
+- **Affected files** [App shell](../lib/app/cognivia_app.dart), [navigation](../lib/app/primary_navigation.dart), [Insights entry](../lib/features/insights/history_screen.dart), [localized navigation](../lib/l10n/app_vi.arb).
+- **Expected** Home, Train, Games, Insights and Journey are reachable from a consistent primary navigation surface. Deep play and modal actions retain their normal Back behavior, and all five destinations expose localized semantics.
+- **Actual** Each implemented surface had a working direct route. No common navigation remained available between primary destinations.
+- **Remediation and retest** Add the five local destinations to a shared tab shell and keep the existing home routes. Chrome entered Train with the keyboard, completed a game from Games, then read its actual score in Insights and XP in Journey. The widget regression verifies Vietnamese and 200% text at 320 px, including system Back to Home. The Android release exposes all five tab names through the native accessibility tree. [Browser harness](../tools/qa/primary_navigation_smoke.py) · [Rendered Insights](audit-evidence/web-primary-navigation-insights-en.png) · [Rendered Vietnamese training](audit-evidence/web-primary-navigation-train-vi-dark.png)

@@ -473,5 +473,8 @@
   "backupResetBody": "Thao tác này xóa các lượt chơi đã hoàn thành và đang dở, kế hoạch hằng ngày, XP hành trình và Khu vườn trên thiết bị này. Các tùy chọn của ứng dụng và tệp bạn đã lưu vẫn có thể dùng.",
   "backupDeleteProgress": "Xóa tiến trình",
   "backupResetComplete": "Đã xóa tiến trình trên máy.",
-  "backupResetFailed": "Không thể đặt lại tiến trình trên máy. Hãy thử lại."
+  "backupResetFailed": "Không thể đặt lại tiến trình trên máy. Hãy thử lại.",
+  "navHome": "Trang chủ",
+  "navTrain": "Luyện tập",
+  "navInsights": "Thống kê"
 }

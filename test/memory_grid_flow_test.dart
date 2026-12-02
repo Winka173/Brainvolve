@@ -1,4 +1,5 @@
 import 'package:cognivia/app/cognivia_app.dart';
+import 'package:cognivia/core/storage/app_settings.dart';
 import 'package:cognivia/core/storage/backup_files_native.dart';
 import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/games/memory/memory_board_view.dart';
@@ -16,7 +17,7 @@ Future<void> press(WidgetTester tester, String label) async {
   await tester.pumpAndSettle();
 }
 
-Future<void> openGame(WidgetTester tester, MemorySqlStore store) async {
+Future<void> mountApp(WidgetTester tester, MemorySqlStore store) async {
   tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
   await tester.pumpWidget(
     CogniviaApp(
@@ -40,6 +41,10 @@ Future<void> openGame(WidgetTester tester, MemorySqlStore store) async {
     ),
   );
   await tester.pumpAndSettle();
+}
+
+Future<void> openGame(WidgetTester tester, MemorySqlStore store) async {
+  await mountApp(tester, store);
   await press(tester, 'Play Memory Grid');
 }
 
@@ -58,6 +63,41 @@ Future<void> selectCell(WidgetTester tester, int index) async {
 }
 
 void main() {
+  testWidgets(
+    'primary tabs open the existing screens at 200 percent Vietnamese text',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(320, 780));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final store = MemorySqlStore(NativeDatabase.memory());
+      addTearDown(store.close);
+      await store.updateSettings(
+        const SettingsChange(language: AppLanguage.vietnamese),
+      );
+      await mountApp(tester, store);
+
+      for (final (tab, page) in [
+        ('Luyện tập', 'Luyện tập hằng ngày'),
+        ('Trò chơi', 'Trò chơi'),
+        ('Thống kê', 'Thống kê'),
+        ('Hành trình', 'Hành trình'),
+      ]) {
+        await tester.tap(
+          find.byWidgetPredicate(
+            (widget) => widget is NavigationDestination && widget.label == tab,
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.widgetWithText(AppBar, page), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      }
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('Chơi Ô nhớ vị trí'), findsOneWidget);
+    },
+  );
+
   late MemorySqlStore store;
   setUp(() => store = MemorySqlStore(NativeDatabase.memory()));
   tearDown(() => store.close());

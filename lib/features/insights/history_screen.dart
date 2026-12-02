@@ -11,10 +11,16 @@ import 'history_export_screen.dart';
 import 'personal_records_screen.dart';
 
 class HistoryScreen extends StatefulWidget {
-  const HistoryScreen({super.key, required this.store, required this.files});
+  const HistoryScreen({
+    super.key,
+    required this.store,
+    required this.files,
+    this.insights = false,
+  });
 
   final GameHistoryStore store;
   final BackupFiles files;
+  final bool insights;
 
   @override
   State<HistoryScreen> createState() => _HistoryScreenState();
@@ -100,7 +106,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(copy.historyTitle)),
+      appBar: AppBar(
+        title: Text(widget.insights ? copy.navInsights : copy.historyTitle),
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(

@@ -53,6 +53,7 @@ import '../games/speed/reaction_tap_screen.dart';
 import '../games/speed/reaction_tap_session.dart';
 import '../l10n/game_copy.dart';
 import '../l10n/generated/app_localizations.dart';
+import 'primary_navigation.dart';
 
 class CogniviaApp extends StatefulWidget {
   const CogniviaApp({
@@ -149,6 +150,22 @@ class _CogniviaAppState extends State<CogniviaApp> {
     ),
   );
 
+  Widget _dailyPage() => DailyTrainingScreen(
+    store: widget.dailyTrainingStore,
+    openGame: _screenForGame,
+  );
+
+  Widget _journeyPage() => JourneyScreen(
+    store: widget.trainingProgressStore,
+    openGarden: _openGarden,
+  );
+
+  Widget _historyPage({bool insights = false}) => HistoryScreen(
+    store: widget.historyStore,
+    files: widget.backupFiles,
+    insights: insights,
+  );
+
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: _settings,
@@ -192,48 +209,39 @@ class _CogniviaAppState extends State<CogniviaApp> {
             ),
           );
         },
-        home: _Home(
-          openGame: _screenForGame,
-          openBackup: _openBackup,
-          openGarden: _openGarden,
-          openJourney: (context) => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => JourneyScreen(
-                store: widget.trainingProgressStore,
-                openGarden: _openGarden,
+        home: PrimaryNavigation(
+          train: _dailyPage,
+          games: () => GameLibraryScreen(openGame: _screenForGame),
+          insights: () => _historyPage(insights: true),
+          journey: _journeyPage,
+          home: _Home(
+            openGame: _screenForGame,
+            openBackup: _openBackup,
+            openGarden: _openGarden,
+            openJourney: (context) => Navigator.of(
+              context,
+            ).push(MaterialPageRoute<void>(builder: (_) => _journeyPage())),
+            openDaily: (context) => Navigator.of(
+              context,
+            ).push(MaterialPageRoute<void>(builder: (_) => _dailyPage())),
+            openHistory: (context) => Navigator.of(
+              context,
+            ).push(MaterialPageRoute<void>(builder: (_) => _historyPage())),
+            openSettings: (context) => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => SettingsScreen(
+                  controller: _settings,
+                  openBackup: _openBackup,
+                ),
               ),
             ),
-          ),
-          openDaily: (context) => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => DailyTrainingScreen(
-                store: widget.dailyTrainingStore,
-                openGame: _screenForGame,
+            settingsBusy: _settings.busy,
+            onLocaleChanged: (locale) => _settings.change(
+              SettingsChange(
+                language: locale.languageCode == 'vi'
+                    ? AppLanguage.vietnamese
+                    : AppLanguage.english,
               ),
-            ),
-          ),
-          openHistory: (context) => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => HistoryScreen(
-                store: widget.historyStore,
-                files: widget.backupFiles,
-              ),
-            ),
-          ),
-          openSettings: (context) => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => SettingsScreen(
-                controller: _settings,
-                openBackup: _openBackup,
-              ),
-            ),
-          ),
-          settingsBusy: _settings.busy,
-          onLocaleChanged: (locale) => _settings.change(
-            SettingsChange(
-              language: locale.languageCode == 'vi'
-                  ? AppLanguage.vietnamese
-                  : AppLanguage.english,
             ),
           ),
         ),
