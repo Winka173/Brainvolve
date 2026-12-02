@@ -16,6 +16,62 @@ mixin _ReferenceGameStore
   Future<T> _transaction<T>(Future<T> Function(_SessionDatabase) action);
 
   @override
+  Future<OddOneOutSession?> activeOddOneOut() async =>
+      _oddOneOuts.active(await _connect());
+
+  @override
+  Future<OddOneOutSession?> latestOddOneOut() async =>
+      _oddOneOuts.latest(await _connect());
+
+  @override
+  Future<OddOneOutSession> startOddOneOut({
+    required int seed,
+    required OddOneOutTier tier,
+  }) => _transaction(
+    (db) => _oddOneOuts.begin(
+      db,
+      (id) => OddOneOutSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<OddOneOutSession> saveOddOneOut(
+    OddOneOutSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _oddOneOuts.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<OddOneOutSession> saveOddOneOutTime(
+    OddOneOutSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _oddOneOuts.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardOddOneOut(OddOneOutSession session) =>
+      _transaction((db) => _oddOneOuts.discard(db, session));
+
+  @override
   Future<NumberSequenceSession?> activeNumberSequence() async =>
       _numberSequences.active(await _connect());
 

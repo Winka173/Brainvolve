@@ -5,7 +5,7 @@
 - **Release decision** No-go
 - **Audit target** `C:/Users/Winka/Projects/Brainvolve` as supplied at session start
 
-The executable catalog has **13 of 155 required games**, all free, and **0 production-accepted games**. The project still needs 142 mechanics and 12 more permanently free titles. The present no-go rests on incomplete reference acceptance and modes, verified data coverage across the production scope, production purchase and entitlement handling, and signed and physically tested distributions. [Current release gates](RELEASE_CHECKLIST.md) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Task manifest](task_manifest.json)
+The executable catalog has **14 of 155 required games**, all free, and **0 production-accepted games**. The project still needs 141 mechanics and 11 more permanently free titles. The present no-go rests on incomplete reference acceptance and modes, verified data coverage across the production scope, production purchase and entitlement handling, and signed and physically tested distributions. [Current release gates](RELEASE_CHECKLIST.md) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Task manifest](task_manifest.json)
 
 ## Scope and evidence
 
@@ -38,8 +38,8 @@ P0 blocks release. P1 denotes a critical quality gap. P2 denotes a significant i
 
 | Area | Verified on the implemented reference build | Open production evidence |
 | --- | --- | --- |
-| Architecture and maintainability, §07–08 | Pure Dart rules, typed catalog, reusable storage, history and navigation, shared write recovery, and one app dependency for the three expansion stores | Shared setup, pause and result orchestration remain fragmented. [AUD-037](#aud-037) |
-| Playable count, uniqueness and depth, §09–10 | Thirteen free mechanics exercised from rendered controls, including spatial recall, ordered recall, paired reveals and arithmetic rule induction | 142 mechanics, 12 additional free entries, most modes, human replay and depth review, and the ten-reference acceptance gate. [Reference acceptance](REFERENCE_ACCEPTANCE.md) |
+| Architecture and maintainability, §07–08 | Pure Dart rules, typed catalog and expansion stores, shared write recovery, and common setup, pause, review and results for Number Sequence and Odd One Out | Shared orchestration across the rest of the game types and production-scale profiling. [AUD-037](#aud-037) |
+| Playable count, uniqueness and depth, §09–10 | Fourteen free mechanics exercised from rendered controls, including paired reveals, arithmetic rule induction and unique outlier detection | 141 mechanics, 11 additional free entries, most modes, human replay and depth review, and the ten-reference acceptance gate. [Reference acceptance](REFERENCE_ACCEPTANCE.md) |
 | Procedural correctness and solvability, §11 | Versioned rules and seed replay, independent brute-force or constructive checks for the implemented types, and rendered puzzles solved from visible information | Full catalog, documented curated fallbacks, batch tooling and generation timing budgets. [Game registry](GAME_REGISTRY.md) |
 | Adaptation and scoring, §12–13 | Opt-in tier suggestions for Memory Grid and Quick Addition, a separate arithmetic assessment, all-game score replay, original scales in history, comparable personal bests and recent trends, and measured time in all ten references | Adaptive engine across the remaining families, multiskill assessment and calibration, per-round export, skill balance and advanced trends. [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md) · [Scoring](SCORING_MODEL.md) |
 | UI, interaction, consistency and animation, §05–06 and §15 | EN/VI primary navigation, skippable setup, optional arithmetic assessment and opt-in Android reminders, narrow and desktop renders, actual keyboard and touch input, reduced-motion hooks, staged tutorials, and timed cue state tests | iOS reminder validation, comparative playtesting, approved visual baselines, consistent interaction motion tokens and measured hardware input-to-display latency. [AUD-041](#aud-041) · [Accessibility matrix](ACCESSIBILITY_MATRIX.md) · [QA report](QA_REPORT.md) |
@@ -697,6 +697,15 @@ The Chrome release rendered the unavailable state from both entry points and lef
 - **Expected** LOG02 uses disclosed rule families, meaningful tier differences and a unique answer among the offered terms. The game preserves review state, exact scoring and measured time.
 - **Actual and retest** The independent oracle checked 3,000 decks. Chrome retained the deliberately missed answer across offline reload, solved nine more Advanced puzzles and verified 90/100. It reopened the same result after a real v18 transfer. Dark Vietnamese practice showed a worked result. The Android API 35 emulator recovered the grade and final 100/100 after force-stop. [First grade recovered](audit-evidence/web-number-sequence-recovered-review-en.png) · [Android result](audit-evidence/android-number-sequence-result.png) · [Vietnamese practice](audit-evidence/web-number-sequence-practice-vi-dark.png)
 - **Remaining remediation** Complete the required catalog, calibrate the tiers, add compatible modes and verify assistive technology on physical devices. AUD-002 remains a P0.
+
+<a id="odd-one-out-verification"></a>
+## AUD-002 follow-up · LOG04 Odd One Out
+
+- **Evidence and reproduction** Open **Play Odd One Out**, select Advanced and compare every shape, quantity and fill. Select a distractor, reload the offline release and resume. Verify the same accepted decision, board and explanation, then complete and transfer the result. [Browser harness](../tools/qa/odd_one_out_smoke.py)
+- **Affected files** [Board rules](../lib/games/logic/odd_one_out_rules.dart), [visual and descriptive cues](../lib/games/logic/odd_one_out_screen.dart), [common choice lifecycle](../lib/games/framework/choice_training_screen.dart) and [checkpoint](../lib/games/logic/odd_one_out_session.dart).
+- **Expected** Every board offers one defensible outlier using the visible properties. Tiers increase property and board complexity. Review explains the criterion and preserves both the answer and exact score.
+- **Actual and retest** An independent exhaustive check found exactly one outlier on every board in 3,000 seeded decks. Chrome rendered ten Advanced boards, recovered the deliberate miss and final 90/100, restored a v18 result into a fresh profile and ran dark Vietnamese practice. The Android API 35 emulator solved six Starter boards at 100/100 and recovered the explanation and result after force-stop. The shared choice-screen change also passed the Number Sequence Web regression. [Board](audit-evidence/web-odd-one-out-board-en.png) · [Android grade](audit-evidence/android-odd-one-out-recovered.png) · [Vietnamese practice](audit-evidence/web-odd-one-out-practice-vi-dark.png)
+- **Remaining remediation** Complete the other required mechanics, add compatible modes and verify human tier calibration, physical accessibility and performance. AUD-002 remains a P0.
 
 <a id="windows-file-dialogs"></a>
 ## AUD-006 follow-up · Windows file dialogs

@@ -1,3 +1,4 @@
+import '../framework/choice_run.dart';
 import '../framework/seeded_random.dart';
 
 enum NumberRule {
@@ -30,7 +31,7 @@ enum NumberSequenceTier {
   final List<NumberRule> rules;
 }
 
-final class NumberPuzzle {
+final class NumberPuzzle implements ChoiceQuestion {
   const NumberPuzzle._({
     required this.rule,
     required this.terms,
@@ -60,6 +61,10 @@ final class NumberPuzzle {
   final int adjustment;
 
   int get answer => choices[correctIndex];
+  @override
+  int get answerIndex => correctIndex;
+  @override
+  int get optionCount => choices.length;
 
   static NumberPuzzle _build(SeededRandom random, NumberRule family) {
     final values = <int>[];
@@ -165,44 +170,10 @@ final class NumberSequenceDeck {
   }
 }
 
-final class NumberSequenceRun {
-  NumberSequenceRun(this.deck);
+final class NumberSequenceRun extends ChoiceRun<NumberPuzzle> {
+  NumberSequenceRun(this.deck) : super(deck.puzzles);
 
   static const scoreVersion = 1;
-  static const advanceAction = '-';
+  static const advanceAction = ChoiceRun.advanceAction;
   final NumberSequenceDeck deck;
-  int _round = 0;
-  int? _selected;
-  int _correct = 0;
-
-  int get round => _round;
-  NumberPuzzle get puzzle => deck.puzzles[_round];
-  int? get selected => _selected;
-  bool get reviewing => _selected != null;
-  bool get correct => _selected == puzzle.correctIndex;
-  int get totalCorrect => _correct;
-  bool get complete => reviewing && _round == deck.puzzles.length - 1;
-  int get points => (100 * _correct / deck.puzzles.length).round();
-
-  bool answer(int choice) {
-    if (reviewing || choice < 0 || choice >= puzzle.choices.length) {
-      return false;
-    }
-    _selected = choice;
-    if (correct) _correct++;
-    return true;
-  }
-
-  bool advance() {
-    if (!reviewing || complete) return false;
-    _selected = null;
-    _round++;
-    return true;
-  }
-
-  bool apply(String action) {
-    if (action == advanceAction) return advance();
-    final choice = int.tryParse(action);
-    return action.length == 1 && choice != null && answer(choice);
-  }
 }

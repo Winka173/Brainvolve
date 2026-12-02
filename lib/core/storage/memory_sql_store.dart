@@ -15,6 +15,8 @@ import '../../games/logic/logic_grid_rules.dart';
 import '../../games/logic/logic_session.dart';
 import '../../games/logic/number_sequence_rules.dart';
 import '../../games/logic/number_sequence_session.dart';
+import '../../games/logic/odd_one_out_rules.dart';
+import '../../games/logic/odd_one_out_session.dart';
 import '../../games/math/quick_addition_rules.dart';
 import '../../games/math/quick_addition_session.dart';
 import '../../games/memory/card_match_rules.dart';
@@ -222,6 +224,7 @@ final class MemorySqlStore
       sequenceSessions: await _sequenceSessions.export(db),
       cardMatchSessions: await _cardMatches.export(db),
       numberSequenceSessions: await _numberSequences.export(db),
+      oddOneOutSessions: await _oddOneOuts.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -290,6 +293,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<WaterSession>,
     );
+    final oddOneOut = await _oddOneOuts.restore(
+      db,
+      backup.oddOneOutSessions,
+      mode,
+      _shouldAdvanceOrdered<OddOneOutSession>,
+    );
     final numberSequence = await _numberSequences.restore(
       db,
       backup.numberSequenceSessions,
@@ -348,6 +357,7 @@ final class MemorySqlStore
       sequence,
       cards,
       numberSequence,
+      oddOneOut,
       dual,
       assessment,
     ];

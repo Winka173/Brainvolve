@@ -1,4 +1,5 @@
 import '../framework/active_training_clock.dart';
+import '../framework/choice_run.dart';
 import '../framework/reference_session.dart';
 import 'number_sequence_rules.dart';
 
@@ -28,7 +29,7 @@ final class NumberSequenceConflict implements Exception {
 final class NumberSequenceSession
     implements
         OrderedReferenceSession<NumberSequenceSession>,
-        MeasuredReferenceSession {
+        ChoiceCheckpoint<NumberPuzzle> {
   NumberSequenceSession({
     required this.id,
     required this.seed,
@@ -101,8 +102,11 @@ final class NumberSequenceSession
 
   @override
   final String id;
+  @override
   final int seed;
   final NumberSequenceTier tier;
+  @override
+  int get tierIndex => tier.index;
   final String actions;
   @override
   final int activeMs;
@@ -111,6 +115,7 @@ final class NumberSequenceSession
   @override
   int get revision => actions.length;
 
+  @override
   NumberSequenceRun replay() {
     final run = NumberSequenceRun(NumberSequenceDeck(seed: seed, tier: tier));
     for (var index = 0; index < actions.length; index++) {

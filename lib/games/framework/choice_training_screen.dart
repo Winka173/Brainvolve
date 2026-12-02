@@ -1,0 +1,459 @@
+import 'package:flutter/material.dart';
+
+import '../../core/audio/feedback_audio.dart';
+import '../../core/audio/feedback_cue.dart';
+import '../../l10n/generated/app_localizations.dart';
+import 'active_training_clock.dart';
+import 'choice_run.dart';
+import 'seeded_random.dart';
+import 'session_storage_notice.dart';
+import 'session_storage_state.dart';
+
+typedef ChoiceSessionActions<S> = ({
+  Future<S?> Function() active,
+  Future<S?> Function() latest,
+  Future<S> Function(int seed, int tier) start,
+  Future<S> Function(S session, String action, int elapsed) save,
+  Future<S> Function(S session, int elapsed) saveTime,
+  Future<void> Function(S session) discard,
+});
+
+enum _Stage { setup, puzzle, paused, result }
+
+class ChoiceTrainingScreen<
+  Q extends ChoiceQuestion,
+  S extends ChoiceCheckpoint<Q>,
+  C extends Exception
+>
+    extends StatefulWidget {
+  const ChoiceTrainingScreen({
+    super.key,
+    required this.initialSeed,
+    required this.title,
+    required this.introduction,
+    required this.tierDescription,
+    required this.resultTitle,
+    required this.practice,
+    required this.buildBoard,
+    required this.actions,
+  });
+
+  final int initialSeed;
+  final String title;
+  final String introduction;
+  final String Function(int index) tierDescription;
+  final String resultTitle;
+  final ChoiceRun<Q> Function() practice;
+  final List<Widget> Function(BuildContext, ChoiceRun<Q>, ValueChanged<int>?)
+  buildBoard;
+  final ChoiceSessionActions<S> actions;
+
+  @override
+  State<ChoiceTrainingScreen<Q, S, C>> createState() =>
+      _ChoiceTrainingScreenState<Q, S, C>();
+}
+
+class _ChoiceTrainingScreenState<
+  Q extends ChoiceQuestion,
+  S extends ChoiceCheckpoint<Q>,
+  C extends Exception
+>
+    extends SessionStorageState<ChoiceTrainingScreen<Q, S, C>, C> {
+  final _clock = ActiveTrainingClock();
+  final _scroll = ScrollController();
+  late final AppLifecycleListener _lifecycle;
+  late int _seed = widget.initialSeed;
+  var _stage = _Stage.setup;
+  var _tier = 0;
+  bool _practice = false;
+  ChoiceRun<Q>? _run;
+  S? _active;
+  S? _latest;
+
+  bool get _foreground =>
+      WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onInactive: _pause, onHide: _pause);
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    _clock.stop();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  Future<void> _write(Future<void> Function() action, {bool opening = false}) =>
+      storeSession(action, opening: opening, retainForRetry: true);
+
+  Future<void> _load() => _write(() async {
+    final current = await widget.actions.active();
+    final latest = await widget.actions.latest();
+    if (!mounted) return;
+    setState(() {
+      _active = current;
+      _latest = latest;
+      _run = current?.replay();
+      _practice = false;
+      _clock.restore(current?.activeMs);
+      _stage = current == null ? _Stage.setup : _Stage.paused;
+      if (current != null) {
+        _seed = current.seed;
+        _tier = current.tierIndex;
+      }
+    });
+    _top();
+  }, opening: true);
+
+  Future<void> _start() => _write(() async {
+    final session = await widget.actions.start(_seed, _tier);
+    if (!mounted) return;
+    setState(() {
+      _active = session;
+      _run = session.replay();
+      final fresh =
+          session.revision == 0 &&
+          session.tierIndex == _tier &&
+          session.seed == _seed;
+      _seed = session.seed;
+      _tier = session.tierIndex;
+      _clock.restore(session.activeMs);
+      _stage = fresh && _foreground ? _Stage.puzzle : _Stage.paused;
+    });
+    _top();
+    _startClock();
+  });
+
+  void _startPractice() {
+    setState(() {
+      clearStorageNotice();
+      _practice = true;
+      _run = widget.practice();
+      _stage = _Stage.puzzle;
+    });
+    _top();
+  }
+
+  void _top() {
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+  }
+
+  void _startClock() {
+    if (_foreground && _stage == _Stage.puzzle && !_run!.reviewing) {
+      _clock.start();
+    }
+  }
+
+  void _act(String action) {
+    if (_stage != _Stage.puzzle || storageLocked) return;
+    final advancing = action == ChoiceRun.advanceAction;
+    if (advancing ? !_run!.reviewing || _run!.complete : _run!.reviewing) {
+      return;
+    }
+    if (_practice) {
+      setState(() => _run!.apply(action));
+      _feedback();
+      return;
+    }
+    final previous = _active!;
+    final elapsed = _clock.stop()!;
+    _write(() async {
+      final saved = await widget.actions.save(previous, action, elapsed);
+      if (!mounted) return;
+      setState(() {
+        _run = saved.replay();
+        if (saved.completedMs != null) {
+          _active = null;
+          _latest = saved;
+          _stage = _Stage.puzzle;
+        } else {
+          _active = saved;
+        }
+      });
+      if (advancing) {
+        _top();
+        _startClock();
+      } else {
+        _feedback();
+      }
+    });
+  }
+
+  void _feedback() {
+    if (_foreground && _stage == _Stage.puzzle) {
+      FeedbackAudio.outcome(context, correct: _run!.correct);
+    }
+  }
+
+  Future<void> _pause() async {
+    if (_stage != _Stage.puzzle || _run!.complete) return;
+    final time = _clock.stop();
+    setState(() => _stage = _Stage.paused);
+    _top();
+    final active = _active;
+    if (active == null ||
+        time == null ||
+        time == active.activeMs ||
+        storageLocked) {
+      return;
+    }
+    await _write(() async {
+      final saved = await widget.actions.saveTime(active, time);
+      if (mounted) _active = saved;
+    });
+  }
+
+  void _resume() {
+    if (!_foreground) return;
+    setState(() => _stage = _Stage.puzzle);
+    _top();
+    _startClock();
+  }
+
+  Future<void> _leave() async {
+    if (_stage != _Stage.puzzle || storageLocked) return;
+    await _pause();
+    if (mounted && saveStatus == null) Navigator.pop(context);
+  }
+
+  void _setup() {
+    setState(() {
+      _stage = _Stage.setup;
+      _run = null;
+      _practice = false;
+      _clock.restore(null);
+    });
+    _top();
+  }
+
+  Future<void> _discard(AppLocalizations copy) async {
+    if (_practice) {
+      _setup();
+      return;
+    }
+    final active = _active!;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(copy.discardTitle),
+        content: Text(copy.quitBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(copy.discardSession),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    await _write(() async {
+      await widget.actions.discard(active);
+      if (!mounted) return;
+      _active = null;
+      _setup();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final locked = storageLocked;
+    return PopScope<void>(
+      canPop: !locked && (_stage != _Stage.puzzle || _active == null),
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _leave();
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(widget.title),
+          actions: [
+            if (_stage == _Stage.puzzle && !_run!.complete)
+              IconButton(
+                tooltip: copy.pause,
+                onPressed: locked ? null : _pause,
+                icon: const Icon(Icons.pause_circle_outline),
+              ),
+          ],
+        ),
+        body: SafeArea(
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 580),
+              child: SingleChildScrollView(
+                controller: _scroll,
+                padding: const EdgeInsets.fromLTRB(16, 18, 16, 32),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (storageBusy)
+                      const ExcludeSemantics(
+                        child: LinearProgressIndicator(minHeight: 2),
+                      )
+                    else
+                      const SizedBox(height: 2),
+                    if (saveStatus case final status?)
+                      SessionStorageNotice(
+                        status: status,
+                        reload: _load,
+                        retry: retryStoredSession,
+                      ),
+                    const SizedBox(height: 12),
+                    ...switch (_stage) {
+                      _Stage.setup => _options(copy, locked),
+                      _Stage.puzzle => _puzzle(copy, locked),
+                      _Stage.paused => _paused(copy, locked),
+                      _Stage.result => _result(copy),
+                    },
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _options(AppLocalizations copy, bool locked) {
+    final tiers = [copy.starter, copy.standard, copy.advanced];
+    return [
+      Text(widget.introduction, style: Theme.of(context).textTheme.titleLarge),
+      const SizedBox(height: 20),
+      ChoiceHeading(copy.difficulty),
+      const SizedBox(height: 8),
+      Wrap(
+        spacing: 8,
+        children: [
+          for (final (index, label) in tiers.indexed)
+            ChoiceChip(
+              selected: _tier == index,
+              label: Text(label),
+              onSelected: locked ? null : (_) => setState(() => _tier = index),
+            ),
+        ],
+      ),
+      const SizedBox(height: 12),
+      Text(widget.tierDescription(_tier)),
+      const SizedBox(height: 16),
+      FilledButton(onPressed: locked ? null : _start, child: Text(copy.start)),
+      const SizedBox(height: 8),
+      OutlinedButton(
+        onPressed: !locked || saveStatus == SessionSaveStatus.unavailable
+            ? _startPractice
+            : null,
+        child: Text(copy.tutorial),
+      ),
+      if (_latest != null)
+        TextButton(
+          onPressed: locked
+              ? null
+              : () {
+                  setState(() {
+                    _run = _latest!.replay();
+                    _stage = _Stage.result;
+                  });
+                  _top();
+                },
+          child: Text(copy.lastResult),
+        ),
+    ];
+  }
+
+  List<Widget> _paused(AppLocalizations copy, bool locked) => [
+    ChoiceHeading(copy.paused),
+    const SizedBox(height: 8),
+    Text(copy.sequenceRound(_run!.round + 1, _run!.roundCount)),
+    const SizedBox(height: 16),
+    FilledButton(onPressed: locked ? null : _resume, child: Text(copy.resume)),
+    TextButton(
+      onPressed: locked ? null : () => _discard(copy),
+      child: Text(_practice ? copy.practiceDone : copy.discardSession),
+    ),
+  ];
+
+  List<Widget> _puzzle(AppLocalizations copy, bool locked) {
+    final run = _run!;
+    return [
+      Text(
+        _practice
+            ? copy.practice
+            : copy.sequenceRound(run.round + 1, run.roundCount),
+      ),
+      const SizedBox(height: 8),
+      ...widget.buildBoard(
+        context,
+        run,
+        locked || run.reviewing ? null : (index) => _act(index.toString()),
+      ),
+      if (run.reviewing) ...[
+        const SizedBox(height: 16),
+        FilledButton(
+          autofocus: true,
+          onPressed: locked
+              ? null
+              : () {
+                  if (_practice) {
+                    _setup();
+                  } else if (run.complete) {
+                    setState(() => _stage = _Stage.result);
+                    _top();
+                    FeedbackAudio.play(context, FeedbackCue.complete);
+                  } else {
+                    _act(ChoiceRun.advanceAction);
+                  }
+                },
+          child: Text(
+            _practice
+                ? copy.practiceDone
+                : run.complete
+                ? copy.viewResults
+                : copy.sequenceNextRound,
+          ),
+        ),
+      ],
+    ];
+  }
+
+  List<Widget> _result(AppLocalizations copy) {
+    final run = _run!;
+    return [
+      ChoiceHeading(widget.resultTitle),
+      const SizedBox(height: 12),
+      Text(
+        copy.colorInAppScore(run.points),
+        style: Theme.of(context).textTheme.headlineMedium,
+      ),
+      Text(copy.choiceCorrectCount(run.totalCorrect, run.roundCount)),
+      const SizedBox(height: 18),
+      FilledButton(
+        onPressed: () {
+          _seed = _seed % SeededRandom.maxSeed + 1;
+          _setup();
+        },
+        child: Text(copy.sequenceNew),
+      ),
+    ];
+  }
+}
+
+class ChoiceHeading extends StatelessWidget {
+  const ChoiceHeading(this.label, {super.key});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    header: true,
+    child: Text(label, style: Theme.of(context).textTheme.headlineSmall),
+  );
+}

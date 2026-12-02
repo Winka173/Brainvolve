@@ -37,6 +37,8 @@ import '../games/logic/logic_grid_screen.dart';
 import '../games/logic/logic_session.dart';
 import '../games/logic/number_sequence_rules.dart';
 import '../games/logic/number_sequence_screen.dart';
+import '../games/logic/odd_one_out_rules.dart';
+import '../games/logic/odd_one_out_screen.dart';
 import '../games/math/quick_addition_rules.dart';
 import '../games/math/quick_addition_screen.dart';
 import '../games/math/quick_addition_session.dart';
@@ -361,6 +363,10 @@ class _CogniviaAppState extends State<CogniviaApp> {
     ),
     GameDefinition.numberSequence => NumberSequenceScreen(
       initialSeed: _seed(NumberSequenceDeck.maxSeed),
+      store: widget.expansionStore,
+    ),
+    GameDefinition.oddOneOut => OddOneOutScreen(
+      initialSeed: _seed(OddOneOutDeck.maxSeed),
       store: widget.expansionStore,
     ),
     GameDefinition.dual => DualTaskScreen(

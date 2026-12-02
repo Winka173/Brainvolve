@@ -2,6 +2,7 @@ import '../attention/color_conflict_rules.dart';
 import '../language/word_builder_rules.dart';
 import '../logic/logic_grid_rules.dart';
 import '../logic/number_sequence_rules.dart';
+import '../logic/odd_one_out_rules.dart';
 import '../math/quick_addition_rules.dart';
 import '../memory/card_match_rules.dart';
 import '../memory/memory_grid_rules.dart';
@@ -83,6 +84,16 @@ enum GameDefinition {
     generatorVersion: NumberSequenceDeck.generatorVersion,
     scoreVersion: NumberSequenceRun.scoreVersion,
     cues: {GameCue.number, GameCue.word},
+    dailyTraining: false,
+  ),
+  oddOneOut(
+    OddOneOutDeck.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.logic,
+    secondary: {SkillAxis.attention, SkillAxis.patterns},
+    generatorVersion: OddOneOutDeck.generatorVersion,
+    scoreVersion: OddOneOutRun.scoreVersion,
+    cues: {GameCue.number, GameCue.shape},
     dailyTraining: false,
   ),
   color(

@@ -296,6 +296,12 @@ final _waterSessions = _ReferenceSessions(
   const WaterSessionConflict(),
 );
 
+final _oddOneOuts = _ReferenceSessions(
+  OddOneOutDeck.gameId,
+  OddOneOutSession.decode,
+  const OddOneOutConflict(),
+);
+
 final _numberSequences = _ReferenceSessions(
   NumberSequenceDeck.gameId,
   NumberSequenceSession.decode,
