@@ -11,9 +11,19 @@ from xml.etree import ElementTree
 PACKAGE = "com.example.cognivia"
 DUMP = "/data/local/tmp/cognivia-backup-qa.xml"
 DOWNLOADS = "/sdcard/Download"
+MEASURED_GAMES = {
+    "active": ("MEM01", "Memory Grid", 8),
+    "addition": ("MAT01", "Quick Addition", 9),
+    "logic": ("LOG01", "Logic Grid", 10),
+    "color": ("ATT02", "Color Conflict", 11),
+    "rotation": ("SPA01", "Mental Rotation", 12),
+    "reaction": ("SPD01", "Reaction Tap", 13),
+    "word": ("LAN01", "Word Builder", 14),
+    "water": ("PRB02", "Water Sort", 15),
+}
 
 
-def run(serial, evidence, required_games, require_garden, require_progression, require_assessment, require_active_time, require_addition_time, require_logic_time, require_color_time, require_rotation_time, require_reaction_time, require_word_time):
+def run(serial, evidence, required_games, require_garden, require_progression, require_assessment, required_time):
     def adb(*args):
         return subprocess.run(
             ["adb", "-s", serial, *args], check=True, capture_output=True,
@@ -66,7 +76,7 @@ def run(serial, evidence, required_games, require_garden, require_progression, r
     # Pass the generated document name as a single shell argument, even with an SAF suffix.
     details = json.loads(adb("shell", "cat", f"'{DOWNLOADS}/{filename}'"))
     version = details["version"]
-    assert details["format"] == "cognivia-progress" and 4 <= version <= 14
+    assert details["format"] == "cognivia-progress" and 4 <= version <= 15
     assert details["sha256"] == hashlib.sha256(details["payload"].encode()).hexdigest()
     payload = json.loads(details["payload"])
     assert set(payload["games"]) == {"MEM01", "LOG01", "ATT02", "MAT01", "SPA01", "SPD01", "LAN01", "PRB02", "PAT01", "MUL01"}
@@ -94,55 +104,15 @@ def run(serial, evidence, required_games, require_garden, require_progression, r
         assert all(entry["id"] not in assessment_ids for entry in payload["sessions"])
         assert all(entry["id"] not in assessment_ids for entry in payload["progression"]["rewards"])
     sessions = payload["sessions"]
-    measured = [
-        session for session in sessions
-        if session["game"] == "MEM01" and session["completedMs"] is not None
-        and isinstance(session.get("activeMs"), int) and session["activeMs"] > 0
-    ]
-    if require_active_time:
-        assert version >= 8 and measured, "Complete a newly measured Memory Grid session."
-    addition_measured = [
-        session for session in sessions
-        if session["game"] == "MAT01" and session["completedMs"] is not None
-        and isinstance(session.get("activeMs"), int) and session["activeMs"] > 0
-    ]
-    if require_addition_time:
-        assert version >= 9 and addition_measured, "Complete a newly measured Quick Addition practice session."
-    logic_measured = [
-        session for session in sessions
-        if session["game"] == "LOG01" and session["completedMs"] is not None
-        and isinstance(session.get("activeMs"), int) and session["activeMs"] > 0
-    ]
-    if require_logic_time:
-        assert version >= 10 and logic_measured, "Complete a newly measured Logic Grid session."
-    color_measured = [
-        session for session in sessions
-        if session["game"] == "ATT02" and session["completedMs"] is not None
-        and isinstance(session.get("activeMs"), int) and session["activeMs"] > 0
-    ]
-    if require_color_time:
-        assert version >= 11 and color_measured, "Complete a newly measured Color Conflict session."
-    rotation_measured = [
-        session for session in sessions
-        if session["game"] == "SPA01" and session["completedMs"] is not None
-        and isinstance(session.get("activeMs"), int) and session["activeMs"] > 0
-    ]
-    if require_rotation_time:
-        assert version >= 12 and rotation_measured, "Complete a newly measured Mental Rotation session."
-    reaction_measured = [
-        session for session in sessions
-        if session["game"] == "SPD01" and session["completedMs"] is not None
-        and isinstance(session.get("activeMs"), int) and session["activeMs"] > 0
-    ]
-    if require_reaction_time:
-        assert version >= 13 and reaction_measured, "Complete a newly measured Reaction Tap session."
-    words_measured = [
-        session for session in sessions
-        if session["game"] == "LAN01" and session["completedMs"] is not None
-        and isinstance(session.get("activeMs"), int) and session["activeMs"] > 0
-    ]
-    if require_word_time:
-        assert version >= 14 and words_measured, "Complete a newly measured Word Builder session."
+    measured_games = {}
+    for game_id, title, introduced in required_time:
+        durations = [
+            session["activeMs"] for session in sessions
+            if session["game"] == game_id and session["completedMs"] is not None
+            and type(session.get("activeMs")) is int and session["activeMs"] > 0
+        ]
+        assert version >= introduced and durations, f"Complete a newly measured {title} session."
+        measured_games[title] = durations
     assert any(session["game"] == "MEM01" for session in sessions)
     assert all(session["game"] in payload["games"] for session in sessions)
     completed_games = {session["game"] for session in sessions if session["completedMs"] is not None}
@@ -163,20 +133,8 @@ def run(serial, evidence, required_games, require_garden, require_progression, r
         print(f"Android DocumentsUI v{details['version']} included {len(progression['rewards'])} Journey records and {len(progression['activities'])} daily activities.")
     if require_assessment:
         print(f"Android DocumentsUI v{version} included {len(completed_assessments)} completed assessments in their own scope.")
-    if require_active_time:
-        print(f"Android DocumentsUI v{version} included {len(measured)} measured Memory Grid completions totaling {sum(row['activeMs'] for row in measured)} ms.")
-    if require_addition_time:
-        print(f"Android DocumentsUI v{version} included {len(addition_measured)} measured Quick Addition completions totaling {sum(row['activeMs'] for row in addition_measured)} ms.")
-    if require_logic_time:
-        print(f"Android DocumentsUI v{version} included {len(logic_measured)} measured Logic Grid completions totaling {sum(row['activeMs'] for row in logic_measured)} ms.")
-    if require_color_time:
-        print(f"Android DocumentsUI v{version} included {len(color_measured)} measured Color Conflict completions totaling {sum(row['activeMs'] for row in color_measured)} ms.")
-    if require_rotation_time:
-        print(f"Android DocumentsUI v{version} included {len(rotation_measured)} measured Mental Rotation completions totaling {sum(row['activeMs'] for row in rotation_measured)} ms.")
-    if require_reaction_time:
-        print(f"Android DocumentsUI v{version} included {len(reaction_measured)} measured Reaction Tap completions totaling {sum(row['activeMs'] for row in reaction_measured)} ms.")
-    if require_word_time:
-        print(f"Android DocumentsUI v{version} included {len(words_measured)} measured Word Builder completions totaling {sum(row['activeMs'] for row in words_measured)} ms.")
+    for title, durations in measured_games.items():
+        print(f"Android DocumentsUI v{version} included {len(durations)} measured {title} completions totaling {sum(durations)} ms.")
 
 
 def main():
@@ -187,19 +145,15 @@ def main():
     parser.add_argument("--require-garden", action="store_true")
     parser.add_argument("--require-progression", action="store_true")
     parser.add_argument("--require-assessment", action="store_true")
-    parser.add_argument("--require-active-time", action="store_true")
-    parser.add_argument("--require-addition-time", action="store_true")
-    parser.add_argument("--require-logic-time", action="store_true")
-    parser.add_argument("--require-color-time", action="store_true")
-    parser.add_argument("--require-rotation-time", action="store_true")
-    parser.add_argument("--require-reaction-time", action="store_true")
-    parser.add_argument("--require-word-time", action="store_true")
+    for flag, game in MEASURED_GAMES.items():
+        parser.add_argument(f"--require-{flag}-time", dest="required_time", action="append_const", const=game, default=[])
     args = parser.parse_args()
     if not re.fullmatch(r"emulator-\d+", args.emulator):
         raise SystemExit("Specify a dedicated Android emulator.")
     evidence = Path(args.evidence)
     evidence.mkdir(parents=True, exist_ok=True)
-    run(args.emulator, evidence, args.require_completed, args.require_garden, args.require_progression, args.require_assessment, args.require_active_time, args.require_addition_time, args.require_logic_time, args.require_color_time, args.require_rotation_time, args.require_reaction_time, args.require_word_time)
+    run(args.emulator, evidence, args.require_completed, args.require_garden,
+        args.require_progression, args.require_assessment, args.required_time)
 
 
 if __name__ == "__main__":

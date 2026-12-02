@@ -4,6 +4,7 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/active_training_clock.dart';
 import '../framework/session_storage_state.dart';
 import 'water_sort_rules.dart';
 import 'water_sort_session.dart';
@@ -18,10 +19,12 @@ class WaterSortScreen extends StatefulWidget {
     super.key,
     required this.initialSeed,
     required this.store,
+    this.elapsedMilliseconds,
   });
 
   final int initialSeed;
   final WaterSessionStore store;
+  final int Function()? elapsedMilliseconds;
 
   @override
   State<WaterSortScreen> createState() => _WaterSortScreenState();
@@ -31,6 +34,9 @@ class _WaterSortScreenState
     extends SessionStorageState<WaterSortScreen, WaterSessionConflict> {
   late int _seed = widget.initialSeed;
   late final AppLifecycleListener _lifecycle;
+  late final _trainingTime = ActiveTrainingClock(
+    elapsedMilliseconds: widget.elapsedMilliseconds,
+  );
   WaterTier _tier = WaterTier.starter;
   _Stage _stage = _Stage.setup;
   WaterRun? _run;
@@ -43,7 +49,7 @@ class _WaterSortScreenState
   bool _restored = false;
   WaterSession? _session;
   WaterSession? _lastResult;
-  WaterAction? _pending;
+  ({WaterAction action, int? activeMs})? _pending;
 
   bool get _atLimit => !(_session?.hasRoom ?? true);
 
@@ -59,10 +65,12 @@ class _WaterSortScreenState
   @override
   void dispose() {
     _lifecycle.dispose();
+    _trainingTime.stop();
     super.dispose();
   }
 
   Future<void> _load() => storeSession(() async {
+    _trainingTime.restore(null);
     final active = await widget.store.activeWater();
     final latest = await widget.store.latestWaterResult();
     if (!mounted) return;
@@ -90,6 +98,7 @@ class _WaterSortScreenState
 
   void _apply(WaterSession session) {
     _session = session;
+    _trainingTime.restore(session.activeMs);
     _seed = session.seed;
     _tier = session.tier;
     _run = session.replay();
@@ -104,6 +113,7 @@ class _WaterSortScreenState
         ? (_seed - 1 + 104729) % WaterPuzzle.maxSeed + 1
         : _seed;
     if (practice || _temporary) {
+      _trainingTime.restore(null);
       final puzzle = WaterPuzzle.generate(
         seed: practice ? 12 : seed,
         tier: practice ? WaterTier.starter : _tier,
@@ -121,7 +131,11 @@ class _WaterSortScreenState
       return;
     }
     await storeSession(() async {
-      final session = await widget.store.startWater(seed: seed, tier: _tier);
+      final session = await widget.store.startWater(
+        seed: seed,
+        tier: _tier,
+        measureActiveTime: true,
+      );
       if (!mounted) return;
       setState(() {
         final restored =
@@ -132,8 +146,15 @@ class _WaterSortScreenState
         _apply(session);
         _restored = restored;
         _stage = restored ? _Stage.paused : _Stage.puzzle;
+        _startPuzzleTime();
       });
     });
+  }
+
+  void _startPuzzleTime() {
+    if (_stage == _Stage.puzzle && !_run!.board.solved && !_atLimit) {
+      _trainingTime.start();
+    }
   }
 
   void _pick(int tube) {
@@ -188,19 +209,25 @@ class _WaterSortScreenState
       });
       _playSolved(action);
     } else {
-      _pending = action;
+      _pending = (action: action, activeMs: _trainingTime.stop());
       _save();
     }
   }
 
   Future<void> _save() => storeSession(() async {
-    final action = _pending!;
-    final saved = await widget.store.saveWater(_session!, action);
+    final pending = _pending!;
+    final action = pending.action;
+    final saved = await widget.store.saveWater(
+      _session!,
+      action,
+      activeMs: pending.activeMs,
+    );
     if (!mounted) return;
     setState(() {
       _pending = null;
       _apply(saved);
       _setMoveFeedback(action);
+      _startPuzzleTime();
     });
     _playSolved(action);
   });
@@ -226,6 +253,7 @@ class _WaterSortScreenState
 
   Future<void> _restart(AppLocalizations copy) async {
     if (_run!.moves > 0) {
+      _trainingTime.stop();
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
@@ -243,25 +271,57 @@ class _WaterSortScreenState
           ],
         ),
       );
-      if (!mounted || confirmed != true) return;
+      if (!mounted || _stage != _Stage.puzzle) return;
+      if (confirmed != true) {
+        _startPuzzleTime();
+        return;
+      }
     }
     _act(const WaterAction.restart());
   }
 
-  void _pause() {
-    if (_stage == _Stage.puzzle) setState(() => _stage = _Stage.paused);
+  Future<void> _pause() async {
+    if (_stage != _Stage.puzzle) return;
+    final activeMs = _trainingTime.stop();
+    setState(() => _stage = _Stage.paused);
+    final session = _session;
+    if (session == null ||
+        session.completedMs != null ||
+        activeMs == null ||
+        activeMs == session.activeMs ||
+        storageLocked ||
+        _pending != null) {
+      return;
+    }
+    await storeSession(() async {
+      final saved = await widget.store.saveWaterActiveTime(session, activeMs);
+      if (mounted) _session = saved;
+    }, retainForRetry: true);
   }
 
-  void _resume() => setState(() {
-    _stage = _Stage.puzzle;
-    _restored = false;
-  });
+  void _resume() {
+    if (storageLocked ||
+        WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
+      return;
+    }
+    setState(() {
+      _stage = _Stage.puzzle;
+      _restored = false;
+      _startPuzzleTime();
+    });
+  }
 
   Future<void> _leave(AppLocalizations copy) async {
-    if (!_inProgress || _confirming || storageBusy || _session != null) return;
+    if (!_inProgress || _confirming || storageBusy) return;
     _confirming = true;
     final alreadyPaused = _stage == _Stage.paused;
-    _pause();
+    await _pause();
+    if (!mounted) return;
+    if (_session != null) {
+      _confirming = false;
+      if (saveStatus == null) Navigator.pop(context);
+      return;
+    }
     final leave = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -315,6 +375,7 @@ class _WaterSortScreenState
       if (!mounted) return;
       setState(() {
         _session = null;
+        _trainingTime.restore(null);
         _pending = null;
         _stage = _Stage.setup;
       });
@@ -325,7 +386,11 @@ class _WaterSortScreenState
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return PopScope<void>(
-      canPop: !storageBusy && (!_inProgress || _session != null),
+      canPop:
+          !storageLocked &&
+          (!_inProgress ||
+              (_session != null &&
+                  (_stage == _Stage.paused || _session!.activeMs == null))),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _leave(copy);
       },
@@ -395,9 +460,13 @@ class _WaterSortScreenState
                 onPressed: storageBusy ? null : _load,
                 child: Text(copy.reloadSession),
               )
-            else if (_pending != null)
+            else
               TextButton(
-                onPressed: storageBusy ? null : _save,
+                onPressed: storageBusy
+                    ? null
+                    : _pending != null
+                    ? _save
+                    : retryStoredSession,
                 child: Text(copy.retrySavingProgress),
               ),
           ],

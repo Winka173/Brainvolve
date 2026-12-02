@@ -8,6 +8,50 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('version 15 keeps decision time through reset and replay', () async {
+    final source = MemorySqlStore(NativeDatabase.memory());
+    final target = MemorySqlStore(NativeDatabase.memory());
+    addTearDown(source.close);
+    addTearDown(target.close);
+    final started = await source.startWater(
+      seed: 2,
+      tier: WaterTier.starter,
+      measureActiveTime: true,
+    );
+    final solution = started.replay().puzzle.solution;
+    final first = await source.saveWater(
+      started,
+      WaterAction.pour(solution.first),
+      activeMs: 750,
+    );
+    final paused = await source.saveWaterActiveTime(first, 1450);
+    var reset = await source.saveWater(
+      paused,
+      const WaterAction.restart(),
+      activeMs: 1700,
+    );
+    expect(reset.replay().moves, 0);
+    for (final move in solution) {
+      reset = await source.saveWater(
+        reset,
+        WaterAction.pour(move),
+        activeMs: reset.activeMs! + 100,
+      );
+    }
+    final archive = ProgressBackup.decode(
+      (await source.exportProgress()).encode(),
+    );
+    expect(archive.version, 15);
+    await target.restoreProgress(archive, RestoreMode.merge);
+    expect(
+      (await target.restoreProgress(archive, RestoreMode.merge)).updated,
+      0,
+    );
+    final result = (await target.latestWaterResult())!;
+    expect(result.replay().points, 100);
+    expect(result.activeMs, 1700 + solution.length * 100);
+  });
+
   test(
     'water history restarts, restores and preserves effort through undo',
     () async {

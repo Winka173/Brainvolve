@@ -227,6 +227,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.water => (await startWater(
         seed: seed,
         tier: WaterTier.starter,
+        measureActiveTime: true,
       )).id,
       GameDefinition.matrix => (await startPattern(
         seed: seed,

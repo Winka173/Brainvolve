@@ -190,7 +190,8 @@ final class ProgressBackup {
   }
 
   static const format = 'cognivia-progress';
-  static const latestVersion = 14;
+  static const latestVersion = 15;
+  static const wordTimeVersion = 14;
   static const reactionTimeVersion = 13;
   static const rotationTimeVersion = 12;
   static const colorTimeVersion = 11;
@@ -246,6 +247,8 @@ final class ProgressBackup {
       reactionSessions?.any((session) => session.activeMs != null) ?? false;
   late final bool _hasWordTime =
       wordSessions?.any((session) => session.activeMs != null) ?? false;
+  late final bool _hasWaterTime =
+      waterSessions?.any((session) => session.activeMs != null) ?? false;
   late final Map<String, List<ReferenceSession>> _referenceGames = {
     LogicPuzzle.gameId: ?logicSessions,
     ColorConflictDeck.gameId: ?colorSessions,
@@ -258,8 +261,10 @@ final class ProgressBackup {
     DualRun.gameId: ?dualSessions,
   };
 
-  int get version => _hasWordTime
+  int get version => _hasWaterTime
       ? latestVersion
+      : _hasWordTime
+      ? wordTimeVersion
       : _hasReactionTime
       ? reactionTimeVersion
       : _hasRotationTime
@@ -498,13 +503,16 @@ final class ProgressBackup {
         continue;
       }
       if (value['game'] == WordBoard.gameId) {
-        if (version < latestVersion && value.containsKey('activeMs')) {
+        if (version < wordTimeVersion && value.containsKey('activeMs')) {
           throw const FormatException('Unexpected Word Builder time scope.');
         }
         words.add(WordSession.decode(value));
         continue;
       }
       if (value['game'] == WaterPuzzle.gameId) {
+        if (version < latestVersion && value.containsKey('activeMs')) {
+          throw const FormatException('Unexpected Water Sort time scope.');
+        }
         water.add(WaterSession.decode(value));
         continue;
       }
@@ -579,9 +587,13 @@ final class ProgressBackup {
         !reaction.any((session) => session.activeMs != null)) {
       throw const FormatException('Missing Reaction Tap time scope.');
     }
-    if (version == latestVersion &&
+    if (version == wordTimeVersion &&
         !words.any((session) => session.activeMs != null)) {
       throw const FormatException('Missing Word Builder time scope.');
+    }
+    if (version == latestVersion &&
+        !water.any((session) => session.activeMs != null)) {
+      throw const FormatException('Missing Water Sort time scope.');
     }
     return ProgressBackup._(
       memory,

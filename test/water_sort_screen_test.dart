@@ -13,6 +13,7 @@ void main() {
   Future<void> open(
     WidgetTester tester, [
     Locale locale = const Locale('en'),
+    int Function()? elapsedMilliseconds,
   ]) async {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpWidget(
@@ -20,7 +21,11 @@ void main() {
         locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: WaterSortScreen(initialSeed: 2, store: store),
+        home: WaterSortScreen(
+          initialSeed: 2,
+          store: store,
+          elapsedMilliseconds: elapsedMilliseconds,
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -38,7 +43,8 @@ void main() {
   testWidgets(
     'scored path rejects illegal pours and preserves safe moves after pause',
     (tester) async {
-      await open(tester);
+      var elapsed = 0;
+      await open(tester, const Locale('en'), () => elapsed);
       await click(tester, find.text('Start puzzle'));
       final puzzle = WaterPuzzle.generate(seed: 2, tier: WaterTier.starter);
       final first = puzzle.solution.first;
@@ -49,6 +55,7 @@ void main() {
                 puzzle.start.pourAmount((from: first.from, to: index)) == 0,
           );
       await click(tester, tube(first.from));
+      elapsed += 400;
       await click(tester, tube(illegal));
       expect(find.text('Pours: 0'), findsOneWidget);
       expect(
@@ -61,16 +68,27 @@ void main() {
       expect(find.text('Pours: 1'), findsOneWidget);
       await click(tester, find.text('Undo pour'));
       expect(find.text('Pours: 1'), findsOneWidget);
+      elapsed += 700;
       await tester.tap(find.byTooltip('Pause'));
       await tester.pumpAndSettle();
       expect(tube(first.from), findsNothing);
+      expect((await store.activeWater())!.activeMs, 1100);
+      elapsed += 10000;
+      await tester.pumpWidget(const SizedBox.shrink());
+      await open(tester, const Locale('en'), () => elapsed);
       await click(tester, find.text('Resume'));
       for (final move in puzzle.solution) {
+        elapsed += 200;
         await click(tester, tube(move.from));
         await click(tester, tube(move.to));
       }
+      elapsed += 6000;
       await click(tester, find.text('See results'));
       expect(find.text('98 / 100'), findsOneWidget);
+      expect(
+        (await store.latestWaterResult())!.activeMs,
+        1100 + puzzle.solution.length * 200,
+      );
     },
   );
 

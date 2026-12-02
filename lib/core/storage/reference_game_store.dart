@@ -401,19 +401,41 @@ mixin _ReferenceGameStore
   Future<WaterSession> startWater({
     required int seed,
     required WaterTier tier,
+    bool measureActiveTime = false,
   }) => _transaction(
     (db) => _waterSessions.begin(
       db,
-      (id) => WaterSession.start(id: id, seed: seed, tier: tier),
+      (id) => WaterSession.start(
+        id: id,
+        seed: seed,
+        tier: tier,
+        measureActiveTime: measureActiveTime,
+      ),
     ),
   );
 
   @override
-  Future<WaterSession> saveWater(WaterSession previous, WaterAction action) {
+  Future<WaterSession> saveWater(
+    WaterSession previous,
+    WaterAction action, {
+    int? activeMs,
+  }) {
     final next = previous.advance(
       action,
       DateTime.now().millisecondsSinceEpoch,
+      measuredMs: activeMs,
     );
+    return _transaction(
+      (db) => _waterSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<WaterSession> saveWaterActiveTime(
+    WaterSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
     return _transaction(
       (db) => _waterSessions.save(db, previous, next, next.isPrefixOf),
     );

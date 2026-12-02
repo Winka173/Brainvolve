@@ -2,9 +2,12 @@
 
 import argparse
 import functools
+import hashlib
+import json
 import re
 import subprocess
 import threading
+import time
 from collections import deque
 from http.server import ThreadingHTTPServer
 from pathlib import Path
@@ -12,7 +15,9 @@ from xml.etree import ElementTree
 
 from playwright.sync_api import expect, sync_playwright
 
+from primary_navigation_smoke import tab
 from settings_smoke import click
+from training_setup_smoke import reveal, snapshot
 from web_smoke import QuietHandler, button, capture, enable_semantics, press, start_page
 
 
@@ -57,7 +62,36 @@ def solve(start):
     raise AssertionError(f"Unsolvable displayed arrangement: {start}")
 
 
-def chrome(build, evidence):
+def observe_active_time(page, evidence, wall_ms):
+    press(page, "Back")
+    reveal(page, button(page, "Progress backup"))
+    press(page, "Progress backup")
+    press(page, "Prepare backup file")
+    with page.expect_download() as saved:
+        press(page, "Save backup file")
+    archive = json.loads(saved.value.path().read_bytes())
+    payload = archive["payload"]
+    assert archive["version"] == 15
+    assert archive["sha256"] == hashlib.sha256(payload.encode()).hexdigest()
+    row, = json.loads(payload)["sessions"]
+    assert row["game"] == "PRB02" and row["history"].count("~") == 1
+    active_ms = row["activeMs"]
+    assert 700 <= active_ms <= wall_ms - 4000, (active_ms, wall_ms)
+    press(page, "Back")
+    click(page, tab(page, "Insights"))
+    press(page, "Training activity")
+    page.context.set_offline(True)
+    year = page.get_by_role("checkbox", name="Last 365 days")
+    click(page, year)
+    expect(year).to_be_checked()
+    minutes, seconds = divmod(active_ms // 1000, 60)
+    summary = f"- text: /Active time · {minutes} min {seconds} sec Measured in 1 of 1 completed session\\./"
+    expect(page.locator("body")).to_match_aria_snapshot(summary)
+    snapshot(page, year, "web-water-sort-active-time-insights", evidence)
+    print(f"Chrome: v15 saved {active_ms} ms across {wall_ms} ms wall time and matched offline Insights.")
+
+
+def chrome(build, evidence, measure):
     handler = functools.partial(QuietHandler, directory=str(build))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -67,6 +101,7 @@ def chrome(build, evidence):
                 url = f"http://127.0.0.1:{server.server_port}/"
                 page, external, errors = start_page(browser, url, viewport={"width": 1260, "height": 850}, locale="en-US")
                 press(page, "Play Water Sort")
+                started = time.monotonic()
                 press(page, "Start puzzle")
                 tubes = page.get_by_role("button", name=TUBE_LABEL)
                 expect(tubes).to_have_count(5)
@@ -83,6 +118,11 @@ def chrome(build, evidence):
                 pour(path[0])
                 expect(page.get_by_text("Pours: 1", exact=True)).to_be_visible()
                 poured = parse([control.aria_snapshot() for control in tubes.all()])
+                if measure:
+                    page.wait_for_timeout(700)
+                    press(page, "Pause")
+                    expect(button(page, "Resume")).to_be_enabled()
+                    page.wait_for_timeout(2200)
                 page.reload(wait_until="domcontentloaded")
                 enable_semantics(page)
                 press(page, "Play Water Sort")
@@ -97,7 +137,10 @@ def chrome(build, evidence):
                 for count, move in enumerate(path, 2):
                     pour(move)
                     expect(page.get_by_text(f"Pours: {count}", exact=True)).to_be_visible()
+                if measure:
+                    page.wait_for_timeout(2200)
                 press(page, "See results")
+                wall_ms = round((time.monotonic() - started) * 1000)
                 expect(page.get_by_role("heading", name="All colors sorted")).to_be_visible()
                 expect(page.get_by_text(re.compile(rf"^{len(path) + 1} pours used · Reference solution: \d+ pours$"))).to_be_visible()
                 capture(page, button(page, "Next puzzle"), "web-water-sort-result-en", evidence)
@@ -108,6 +151,8 @@ def chrome(build, evidence):
                 expect(page.get_by_role("heading", name="All colors sorted")).to_be_visible()
                 assert not external and not errors, (external, errors)
                 print(f"Chrome EN: recovered the board and undo after reload, solved in {len(path)} pours plus the recorded undo, and reopened the result.")
+                if measure:
+                    observe_active_time(page, evidence, wall_ms)
 
                 narrow, external, errors = start_page(browser, url, viewport={"width": 393, "height": 824}, locale="vi-VN", color_scheme="dark")
                 press(narrow, "Chơi Rót nước theo màu")
@@ -186,6 +231,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", default="build/web")
     parser.add_argument("--emulator")
+    parser.add_argument("--observe-active-time", action="store_true")
     parser.add_argument("--evidence", default="build/audit-evidence")
     args = parser.parse_args()
     evidence = Path(args.evidence).resolve()
@@ -195,7 +241,7 @@ def main():
             raise SystemExit("Use a dedicated Android emulator serial.")
         android(args.emulator, evidence)
     else:
-        chrome(Path(args.build).resolve(), evidence)
+        chrome(Path(args.build).resolve(), evidence, args.observe_active_time)
 
 
 if __name__ == "__main__":

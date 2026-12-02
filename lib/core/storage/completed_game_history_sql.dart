@@ -5,7 +5,7 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
       '''
     CASE WHEN game IN ('${AdditionDeck.gameId}', '${LogicPuzzle.gameId}',
                        '${ColorConflictDeck.gameId}', '${RotationPuzzle.gameId}',
-                       '${ReactionPlan.gameId}', '${WordBoard.gameId}')
+                       '${ReactionPlan.gameId}', '${WordBoard.gameId}', '${WaterPuzzle.gameId}')
       AND json_type(snapshot, '\$.activeMs') = 'integer'
       AND json_extract(snapshot, '\$.activeMs') BETWEEN 0 AND ${ActiveTrainingClock.maxMilliseconds}
     THEN json_extract(snapshot, '\$.activeMs') END
