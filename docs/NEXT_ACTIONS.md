@@ -9,7 +9,7 @@ Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Gri
 ## Advance the shared framework and reference acceptance
 
 1. Run `flutter pub get --offline`, `flutter gen-l10n`, and `flutter test --no-pub --coverage --reporter expanded` at the workspace root. Use ordinary `flutter pub get` if the pub cache is empty. The verified versions are Flutter 3.44.9 and Dart 3.12.2. Keep the Windows release build and the Flutter native test run sequential because both use the SQLite native asset staging directory.
-2. Introduce original game feedback audio and its persisted control, then expose shared history and extend adaptation. Memory Grid already offers a verified opt-in recommendation from comparable self-paced results.
+2. Expose completed history across all ten games and then add personal bests and training insights. Memory Grid offers a verified recommendation and opt-in feedback audio.
 3. Review the playable games against the §23 reference acceptance gates before expanding beyond the ten reference titles. [Reference review matrix](REFERENCE_ACCEPTANCE.md)
 
 ## Reproduce verified checks
@@ -41,6 +41,7 @@ python tools/qa/pattern_matrix_smoke.py --emulator emulator-5558
 python tools/qa/dual_task_smoke.py --emulator emulator-5558
 python tools/qa/game_library_smoke.py --emulator emulator-5558
 python tools/qa/settings_smoke.py --emulator emulator-5558
+python tools/qa/feedback_audio_smoke.py --emulator emulator-5558
 python tools/qa/probe_native_billing.py --emulator emulator-5558
 python tools/qa/android_backup_smoke.py --emulator emulator-5558 --require-completed MEM01 LOG01 ATT02 MAT01 SPA01 SPD01 LAN01 PRB02 PAT01 MUL01
 python tools/build_web.py
@@ -58,6 +59,7 @@ python tools/qa/dual_task_smoke.py
 python tools/qa/game_library_smoke.py
 python tools/qa/settings_smoke.py
 python tools/qa/memory_adaptive_smoke.py
+python tools/qa/feedback_audio_smoke.py
 flutter build windows --release --no-pub
 ```
 
@@ -66,6 +68,6 @@ Chromium smoke needs Chrome and Python Playwright 1.64.0. Art regeneration needs
 ## Release blockers still open
 
 - Catalog and modes are incomplete. Ten playable games leave 145 required mechanics and 15 more free games.
-- Ten games passed backup and recovery. Migration to schema v4, scoped backup v4 and Chrome offline relaunch passed. Broader browser and physical-device coverage remains open.
+- Ten games passed backup and recovery. Migration to schema v5, scoped backup v4 and Chrome offline relaunch passed. Broader browser and physical-device coverage remains open.
 - Subscription products, sandbox accounts, owner-approved identifiers, production signing, trademark/legal materials, and store submissions remain external release steps. The project uses the Flutter template's local debug signing path for Android QA.
 - Physical device audio, screen readers, input timing, frame profiles, native-speaker review, end-to-end progression and garden verification, and the production coverage matrix are pending.

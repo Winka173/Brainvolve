@@ -1,0 +1,55 @@
+﻿package com.example.cognivia
+
+import android.content.res.AssetManager
+import android.media.AudioAttributes
+import android.media.SoundPool
+
+internal class FeedbackSounds(assets: AssetManager, assetPath: (String) -> String) {
+    private val soundPool = SoundPool.Builder()
+        .setMaxStreams(1)
+        .setAudioAttributes(
+            AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_GAME)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .build(),
+        )
+        .build()
+    private val ready = mutableSetOf<Int>()
+    private val clips = mutableMapOf<String, Int>()
+    private var stream = 0
+
+    init {
+        soundPool.setOnLoadCompleteListener { _, clip, status ->
+            if (status == 0) ready.add(clip)
+        }
+        for (name in listOf("correct", "review", "complete")) {
+            try {
+                assets.openFd(assetPath("assets/audio/$name.wav")).use {
+                    clips[name] = soundPool.load(it, 1)
+                }
+            } catch (_: java.io.IOException) {
+                // Visual feedback remains available if an audio asset cannot load.
+            }
+        }
+    }
+
+    fun play(name: String): Boolean {
+        val clip = clips[name] ?: return false
+        if (clip !in ready) return false
+        stop()
+        stream = soundPool.play(clip, 0.8f, 0.8f, 1, 0, 1.0f)
+        return stream != 0
+    }
+
+    fun stop() {
+        if (stream != 0) {
+            soundPool.stop(stream)
+            stream = 0
+        }
+    }
+
+    fun close() {
+        soundPool.setOnLoadCompleteListener(null)
+        soundPool.release()
+    }
+}

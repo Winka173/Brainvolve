@@ -17,18 +17,21 @@ final class AppSettings {
     this.language = AppLanguage.system,
     this.appearance = AppAppearance.system,
     this.reduceMotion = false,
+    this.soundEffects = false,
     this.textSize = AppTextSize.system,
   });
 
   final AppLanguage language;
   final AppAppearance appearance;
   final bool reduceMotion;
+  final bool soundEffects;
   final AppTextSize textSize;
 
   AppSettings apply(SettingsChange change) => AppSettings(
     language: change.language ?? language,
     appearance: change.appearance ?? appearance,
     reduceMotion: change.reduceMotion ?? reduceMotion,
+    soundEffects: change.soundEffects ?? soundEffects,
     textSize: change.textSize ?? textSize,
   );
 }
@@ -38,12 +41,14 @@ final class SettingsChange {
     this.language,
     this.appearance,
     this.reduceMotion,
+    this.soundEffects,
     this.textSize,
   });
 
   final AppLanguage? language;
   final AppAppearance? appearance;
   final bool? reduceMotion;
+  final bool? soundEffects;
   final AppTextSize? textSize;
 }
 

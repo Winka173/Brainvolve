@@ -3,6 +3,7 @@ package com.example.cognivia
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import io.flutter.FlutterInjector
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -17,10 +18,29 @@ class MainActivity : FlutterActivity() {
     )
 
     private var backupRequest: BackupRequest? = null
+    private var feedbackSounds: FeedbackSounds? = null
+    private var audioChannel: MethodChannel? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
+        val loader = FlutterInjector.instance().flutterLoader()
+        feedbackSounds = FeedbackSounds(assets) { path -> loader.getLookupKeyForAsset(path) }
+        audioChannel = MethodChannel(messenger, "cognivia/audio").also { channel ->
+            channel.setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "play" -> {
+                        val name = call.arguments as? String
+                        result.success(name != null && feedbackSounds?.play(name) == true)
+                    }
+                    "stop" -> {
+                        feedbackSounds?.stop()
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+        }
         MethodChannel(messenger, "cognivia/storage")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
@@ -49,6 +69,19 @@ class MainActivity : FlutterActivity() {
                 else -> result.notImplemented()
             }
         }
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        audioChannel?.setMethodCallHandler(null)
+        audioChannel = null
+        feedbackSounds?.close()
+        feedbackSounds = null
+        super.cleanUpFlutterEngine(flutterEngine)
+    }
+
+    override fun onPause() {
+        feedbackSounds?.stop()
+        super.onPause()
     }
 
     @Suppress("DEPRECATION")

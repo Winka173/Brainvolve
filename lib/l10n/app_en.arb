@@ -831,5 +831,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "feedbackSound": "Game sounds",
+  "feedbackSoundHelp": "Play short Memory Grid feedback sounds.",
+  "feedbackSoundPreview": "Preview sound",
+  "feedbackSoundUnavailable": "Sound could not play on this device."
 }

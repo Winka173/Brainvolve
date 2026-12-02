@@ -1,3 +1,4 @@
+import AVFoundation
 import Flutter
 import UIKit
 import UniformTypeIdentifiers
@@ -5,6 +6,7 @@ import UniformTypeIdentifiers
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   private let backupPicker = BackupDocumentPicker()
+  private let feedbackSounds = FeedbackSounds()
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
@@ -17,6 +19,9 @@ import UniformTypeIdentifiers
     let backupChannel = FlutterMethodChannel(
       name: "cognivia/backup", binaryMessenger: engineBridge.applicationRegistrar.messenger())
     backupChannel.setMethodCallHandler(backupPicker.handle)
+    let audioChannel = FlutterMethodChannel(
+      name: "cognivia/audio", binaryMessenger: engineBridge.applicationRegistrar.messenger())
+    audioChannel.setMethodCallHandler(feedbackSounds.handle)
     let channel = FlutterMethodChannel(
       name: "cognivia/storage",
       binaryMessenger: engineBridge.applicationRegistrar.messenger())
@@ -38,6 +43,41 @@ import UniformTypeIdentifiers
       } catch {
         result(FlutterError(code: "storage_unavailable", message: nil, details: nil))
       }
+    }
+  }
+}
+
+private final class FeedbackSounds {
+  private let names: Set<String> = ["correct", "review", "complete"]
+  private var player: AVAudioPlayer?
+
+  func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+    switch call.method {
+    case "play":
+      guard let name = call.arguments as? String, names.contains(name),
+        let url = Bundle.main.url(
+          forResource: FlutterDartProject.lookupKey(forAsset: "assets/audio/\(name).wav"),
+          withExtension: nil
+        ) else {
+        result(false)
+        return
+      }
+      do {
+        player?.stop()
+        try AVAudioSession.sharedInstance().setCategory(.ambient)
+        let next = try AVAudioPlayer(contentsOf: url)
+        next.volume = 0.8
+        player = next
+        result(next.play())
+      } catch {
+        result(false)
+      }
+    case "stop":
+      player?.stop()
+      player = nil
+      result(nil)
+    default:
+      result(FlutterMethodNotImplemented)
     }
   }
 }

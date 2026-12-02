@@ -3,6 +3,8 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../../core/audio/feedback_audio.dart';
+import '../../core/audio/feedback_cue.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'memory_board_view.dart';
 import 'memory_difficulty_advisor.dart';
@@ -286,11 +288,15 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
   Future<void> _submit() async {
     if (_phase != _Phase.recall || _paused || !_canEdit) return;
     final feedback = _board!.score(_selected);
+    final cue = feedback.points == 100
+        ? FeedbackCue.correct
+        : FeedbackCue.review;
     if (_practice) {
       setState(() {
         _feedback = feedback;
         _phase = _Phase.feedback;
       });
+      FeedbackAudio.play(context, cue);
       return;
     }
     await _write(() async {
@@ -303,6 +309,7 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
         _feedback = feedback;
         _phase = _Phase.feedback;
       });
+      if (_appInForeground && !_paused) FeedbackAudio.play(context, cue);
       if (saved.isComplete && saved.selfPaced) {
         unawaited(_refreshRecommendation());
       }
@@ -312,6 +319,7 @@ class _MemoryGridScreenState extends State<MemoryGridScreen> {
   void _advance() {
     if (_phase != _Phase.feedback || _paused) return;
     if (_practice || _run!.isComplete) {
+      if (!_practice) FeedbackAudio.play(context, FeedbackCue.complete);
       setState(() => _phase = _practice ? _Phase.setup : _Phase.results);
       return;
     }

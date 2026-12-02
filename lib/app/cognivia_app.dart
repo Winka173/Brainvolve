@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../core/audio/feedback_audio.dart';
 import '../core/design/cognivia_theme.dart';
 import '../core/design/game_icons.dart';
 import '../core/storage/app_settings.dart';
@@ -83,10 +84,15 @@ class CogniviaApp extends StatefulWidget {
 
 class _CogniviaAppState extends State<CogniviaApp> {
   late SettingsController _settings;
+  late final AppLifecycleListener _audioLifecycle;
 
   @override
   void initState() {
     super.initState();
+    _audioLifecycle = AppLifecycleListener(
+      onInactive: FeedbackAudio.stop,
+      onHide: FeedbackAudio.stop,
+    );
     _openSettingsStore();
   }
 
@@ -107,6 +113,8 @@ class _CogniviaAppState extends State<CogniviaApp> {
   @override
   void dispose() {
     _settings.dispose();
+    _audioLifecycle.dispose();
+    unawaited(FeedbackAudio.stop());
     super.dispose();
   }
 
@@ -156,7 +164,10 @@ class _CogniviaAppState extends State<CogniviaApp> {
                       minScaleFactor: settings.textSize.multiplier,
                     ),
             ),
-            child: child ?? const SizedBox.shrink(),
+            child: FeedbackAudio(
+              enabled: settings.soundEffects,
+              child: child ?? const SizedBox.shrink(),
+            ),
           );
         },
         home: _Home(

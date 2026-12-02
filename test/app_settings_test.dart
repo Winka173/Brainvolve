@@ -85,6 +85,39 @@ void main() {
     },
   );
 
+  test('v4 appearance settings survive the addition of sound', () async {
+    final directory = await Directory.systemTemp.createTemp(
+      'cognivia-settings-v4-',
+    );
+    final file = File.fromUri(directory.uri.resolve('legacy.sqlite'));
+    var store = MemorySqlStore(NativeDatabase(file));
+    addTearDown(() async {
+      await store.close();
+      await file.delete();
+      await directory.delete();
+    });
+    await store.updateSettings(
+      const SettingsChange(appearance: AppAppearance.dark),
+    );
+    await store.close();
+    store = MemorySqlStore(
+      NativeDatabase(
+        file,
+        setup: (legacy) {
+          legacy.execute('ALTER TABLE app_settings DROP COLUMN sound_effects');
+          legacy.execute('PRAGMA user_version = 4');
+        },
+      ),
+    );
+    final defaults = await store.readSettings();
+    expect(defaults.appearance, AppAppearance.dark);
+    expect(defaults.soundEffects, isFalse);
+    await store.updateSettings(const SettingsChange(soundEffects: true));
+    await store.close();
+    store = MemorySqlStore(NativeDatabase(file));
+    expect((await store.readSettings()).soundEffects, isTrue);
+  });
+
   test(
     'failed writes preserve local preferences and can retry both changes',
     () async {

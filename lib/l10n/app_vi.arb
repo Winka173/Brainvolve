@@ -367,5 +367,9 @@
   "settingsRetry": "Thử lưu lại cài đặt",
   "memoryDifficultyUp": "Bạn đã chơi tốt trong các lượt tự điều chỉnh gần đây. Hãy thử mức {tier}.",
   "memoryDifficultyDown": "Các lượt tự điều chỉnh gần đây khá khó. Hãy thử mức {tier} để luyện thêm.",
-  "memoryApplyDifficulty": "Dùng mức này cho lượt tự điều chỉnh"
+  "memoryApplyDifficulty": "Dùng mức này cho lượt tự điều chỉnh",
+  "feedbackSound": "Âm thanh trò chơi",
+  "feedbackSoundHelp": "Phát âm phản hồi ngắn trong Lưới trí nhớ.",
+  "feedbackSoundPreview": "Nghe thử",
+  "feedbackSoundUnavailable": "Thiết bị này không phát được âm thanh."
 }

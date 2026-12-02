@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/audio/feedback_audio.dart';
+import '../../core/audio/feedback_cue.dart';
 import '../../core/storage/app_settings.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'settings_controller.dart';
@@ -88,6 +90,51 @@ class SettingsScreen extends StatelessWidget {
                             : (value) => controller.change(
                                 SettingsChange(reduceMotion: value),
                               ),
+                      ),
+                    ),
+                    Card(
+                      margin: const EdgeInsets.only(bottom: 10),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SwitchListTile(
+                            title: Text(copy.feedbackSound),
+                            subtitle: Text(copy.feedbackSoundHelp),
+                            value: values.soundEffects,
+                            onChanged: controller.busy
+                                ? null
+                                : (value) {
+                                    if (!value) FeedbackAudio.stop();
+                                    controller.change(
+                                      SettingsChange(soundEffects: value),
+                                    );
+                                  },
+                          ),
+                          if (values.soundEffects)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                              ),
+                              child: TextButton.icon(
+                                onPressed: () async {
+                                  final played = await FeedbackAudio.preview(
+                                    FeedbackCue.correct,
+                                  );
+                                  if (!played && context.mounted) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        content: Text(
+                                          copy.feedbackSoundUnavailable,
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                },
+                                icon: const Icon(Icons.play_arrow_rounded),
+                                label: Text(copy.feedbackSoundPreview),
+                              ),
+                            ),
+                        ],
                       ),
                     ),
                     OutlinedButton.icon(

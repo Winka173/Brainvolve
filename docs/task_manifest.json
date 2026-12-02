@@ -134,7 +134,7 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 116,
+    "automatedTestsPassed": 118,
     "generatedBoardsChecked": 15000,
     "generatedDecksChecked": 6000,
     "generatedReactionPlansChecked": 3000,
@@ -175,7 +175,8 @@
     "gameLibrary": "actual_chrome_and_android_navigation_all_ten_titles",
     "playBilling": "isolated_android_emulator_connectivity_verified",
     "settingsRecovery": "verified_chrome_reload_android_force_stop_and_sqlite_v4_upgrade",
-    "memoryDifficultySuggestion": "live_chrome_opt_in_after_three_real_completed_self_paced_results"
+    "memoryDifficultySuggestion": "live_chrome_opt_in_after_three_real_completed_self_paced_results",
+    "audioPlayback": "chrome_media_ended_and_android_native_soundpool_start"
   },
   "findings": [
     {
@@ -255,7 +256,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Original launcher art and verified locally bundled font. The audio and complete asset libraries remain absent.",
+      "evidence": "Original locally bundled feedback cues are used by Memory Grid. Runtime playback is verified in Chrome and Android emulator. Shared game sound catalog, physical listening, music, haptics and garden ambience remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-010"
     },
     {
@@ -263,7 +264,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "116 tests passed and ten games have Chrome and Android rendered evidence. Full catalog coverage and hardware profiling remain.",
+      "evidence": "118 tests passed and ten games have Chrome and Android rendered evidence. Full catalog coverage and hardware profiling remain.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -397,8 +398,8 @@
   ],
   "nextTask": {
     "id": "AUD-002",
-    "title": "Deliver and verify original feedback audio",
-    "details": "Add local original cues, score feedback integration, persistent sound control and actual platform audio checks. Keep full progression, audiovisual catalog and acceptance gaps open.",
+    "title": "Expose shared completed-game history",
+    "details": "Read both existing SQLite session tables without changing raw inputs. Provide bounded pagination, an honest empty state, localized scores, date and play-mode labels. Then add personal bests and progression.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

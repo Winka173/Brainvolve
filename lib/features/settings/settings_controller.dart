@@ -25,6 +25,7 @@ class SettingsController extends ChangeNotifier {
       language: next.language ?? pending?.language,
       appearance: next.appearance ?? pending?.appearance,
       reduceMotion: next.reduceMotion ?? pending?.reduceMotion,
+      soundEffects: next.soundEffects ?? pending?.soundEffects,
       textSize: next.textSize ?? pending?.textSize,
     );
     _values = _values.apply(next);

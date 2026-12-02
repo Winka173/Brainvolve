@@ -78,6 +78,7 @@ final class MemorySqlStore
             language = coalesce(?, language),
             appearance = coalesce(?, appearance),
             reduce_motion = coalesce(?, reduce_motion),
+            sound_effects = coalesce(?, sound_effects),
             text_size = coalesce(?, text_size)
           WHERE id = 1
           ''',
@@ -85,6 +86,11 @@ final class MemorySqlStore
             Variable<String>(change.language?.name),
             Variable<String>(change.appearance?.name),
             Variable<int>(switch (change.reduceMotion) {
+              true => 1,
+              false => 0,
+              null => null,
+            }),
+            Variable<int>(switch (change.soundEffects) {
               true => 1,
               false => 0,
               null => null,
@@ -98,7 +104,7 @@ final class MemorySqlStore
   Future<AppSettings> _readSettings(_SessionDatabase db) async {
     final row = await db
         .customSelect(
-          'SELECT language, appearance, reduce_motion, text_size FROM app_settings WHERE id = 1',
+          'SELECT language, appearance, reduce_motion, sound_effects, text_size FROM app_settings WHERE id = 1',
         )
         .getSingleOrNull();
     if (row == null) return const AppSettings();
@@ -106,6 +112,7 @@ final class MemorySqlStore
       language: AppLanguage.values.byName(row.read<String>('language')),
       appearance: AppAppearance.values.byName(row.read<String>('appearance')),
       reduceMotion: row.read<int>('reduce_motion') == 1,
+      soundEffects: row.read<int>('sound_effects') == 1,
       textSize: AppTextSize.values.byName(row.read<String>('text_size')),
     );
   }
@@ -490,7 +497,7 @@ final class _SessionDatabase extends GeneratedDatabase {
   _SessionDatabase(super.executor);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   static const _createCompletionIndex = '''
     CREATE INDEX memory_completed_by_time ON memory_sessions (completed_ms DESC, sequence DESC)
@@ -527,7 +534,7 @@ final class _SessionDatabase extends GeneratedDatabase {
       await _createSettings();
     }),
     onUpgrade: (_, from, to) => transaction(() async {
-      if (from < 1 || from >= 4 || to != 4) {
+      if (from < 1 || from >= 5 || to != 5) {
         throw StateError('Unsupported progress database schema.');
       }
       if (from == 1) {
@@ -535,7 +542,14 @@ final class _SessionDatabase extends GeneratedDatabase {
         await customStatement(_createCompletionIndex);
       }
       if (from < 3) await _createReferenceSessions();
-      await _createSettings();
+      if (from < 4) {
+        await _createSettings();
+      } else {
+        await customStatement(
+          'ALTER TABLE app_settings ADD COLUMN sound_effects INTEGER NOT NULL '
+          'DEFAULT 0 CHECK (sound_effects IN (0, 1))',
+        );
+      }
     }),
   );
 
@@ -547,6 +561,7 @@ final class _SessionDatabase extends GeneratedDatabase {
       appearance TEXT NOT NULL DEFAULT 'system'
         CHECK (appearance IN ('system', 'light', 'dark')),
       reduce_motion INTEGER NOT NULL DEFAULT 0 CHECK (reduce_motion IN (0, 1)),
+      sound_effects INTEGER NOT NULL DEFAULT 0 CHECK (sound_effects IN (0, 1)),
       text_size TEXT NOT NULL DEFAULT 'system'
         CHECK (text_size IN ('system', 'comfortable', 'large'))
     ) STRICT

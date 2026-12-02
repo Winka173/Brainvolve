@@ -5,9 +5,40 @@ import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('optional sounds preview and stop with the persisted switch', (
+    tester,
+  ) async {
+    final store = MemorySqlStore(NativeDatabase.memory());
+    addTearDown(store.close);
+    const audio = MethodChannel('cognivia/audio');
+    final calls = <MethodCall>[];
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(audio, (call) async {
+      calls.add(call);
+      return call.method == 'play' ? true : null;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(audio, null));
+    await _open(tester, store);
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Game sounds'), 150);
+    expect(find.text('Preview sound'), findsNothing);
+    await _press(tester, 'Game sounds');
+    await tester.scrollUntilVisible(find.text('Preview sound'), 120);
+    await _press(tester, 'Preview sound');
+    expect(calls.last.method, 'play');
+    expect(calls.last.arguments, 'correct');
+    expect((await store.readSettings()).soundEffects, isTrue);
+    await _press(tester, 'Game sounds');
+    expect(calls.last.method, 'stop');
+    expect((await store.readSettings()).soundEffects, isFalse);
+  });
+
   testWidgets('settings update the app shell and persist across a new app', (
     tester,
   ) async {
