@@ -1,3 +1,4 @@
+import '../framework/active_training_clock.dart';
 import '../framework/reference_session.dart';
 import 'reaction_tap_rules.dart';
 
@@ -7,10 +8,16 @@ abstract interface class ReactionSessionStore {
   Future<ReactionSession> startReaction({
     required int seed,
     required ReactionTier tier,
+    bool measureActiveTime = false,
   });
   Future<ReactionSession> saveReaction(
     ReactionSession previous,
-    ReactionResult result,
+    ReactionResult result, {
+    int? activeMs,
+  });
+  Future<ReactionSession> saveReactionActiveTime(
+    ReactionSession previous,
+    int activeMs,
   );
   Future<void> discardReaction(ReactionSession session);
 }
@@ -20,19 +27,25 @@ final class ReactionSessionConflict implements Exception {
 }
 
 final class ReactionSession
-    implements OrderedReferenceSession<ReactionSession> {
+    implements
+        OrderedReferenceSession<ReactionSession>,
+        MeasuredReferenceSession {
   ReactionSession({
     required this.id,
     required this.seed,
     required this.tier,
     required Iterable<ReactionResult> trials,
     this.completedMs,
+    this.activeMs,
   }) : trials = List.unmodifiable(trials) {
     final completion = completedMs;
     if (!_id.hasMatch(id) ||
         seed < 1 ||
         seed > ReactionPlan.maxSeed ||
         revision > tier.rounds ||
+        (activeMs != null &&
+            (activeMs! < 0 ||
+                activeMs! > ActiveTrainingClock.maxMilliseconds)) ||
         (revision == tier.rounds) != (completion != null) ||
         (completion != null &&
             (completion < 0 || completion > 253402300799999)) ||
@@ -63,8 +76,11 @@ final class ReactionSession
     final revision = row['revision'];
     final trials = row['trials'];
     final completion = row['completedMs'];
-    if (row.length != _fields.length ||
-        !row.keys.every(_fields.contains) ||
+    final hasActiveTime = row.containsKey('activeMs');
+    final activeMs = row['activeMs'];
+    if (row.length != _fields.length + (hasActiveTime ? 1 : 0) ||
+        !_fields.every(row.containsKey) ||
+        (hasActiveTime && activeMs is! int) ||
         row['game'] != ReactionPlan.gameId ||
         row['generatorVersion'] != ReactionPlan.generatorVersion ||
         row['scoreVersion'] != ReactionRun.scoreVersion ||
@@ -84,6 +100,7 @@ final class ReactionSession
       tier: tier,
       trials: trials.map(_decodeTrial),
       completedMs: completion as int?,
+      activeMs: activeMs as int?,
     );
   }
 
@@ -114,6 +131,8 @@ final class ReactionSession
   @override
   final int? completedMs;
   @override
+  final int? activeMs;
+  @override
   int get revision => trials.length;
 
   ReactionRun replay() {
@@ -124,7 +143,7 @@ final class ReactionSession
     return run;
   }
 
-  ReactionSession advance(ReactionResult trial, int nowMs) {
+  ReactionSession advance(ReactionResult trial, int nowMs, {int? measuredMs}) {
     if (completedMs != null) throw const ReactionSessionConflict();
     return ReactionSession(
       id: id,
@@ -132,7 +151,27 @@ final class ReactionSession
       tier: tier,
       trials: [...trials, trial],
       completedMs: revision + 1 == tier.rounds ? nowMs : null,
+      activeMs: measuredMs == null ? activeMs : _checkedTime(measuredMs),
     );
+  }
+
+  ReactionSession withActiveTime(int measuredMs) {
+    if (completedMs != null) throw const ReactionSessionConflict();
+    return ReactionSession(
+      id: id,
+      seed: seed,
+      tier: tier,
+      trials: trials,
+      activeMs: _checkedTime(measuredMs),
+    );
+  }
+
+  int _checkedTime(int measuredMs) {
+    final baseline = activeMs;
+    if (baseline == null || measuredMs < baseline) {
+      throw const ReactionSessionConflict();
+    }
+    return measuredMs;
   }
 
   @override
@@ -163,5 +202,6 @@ final class ReactionSession
         [trial.kind.name, trial.elapsed?.inMicroseconds],
     ],
     'completedMs': completedMs,
+    'activeMs': ?activeMs,
   };
 }

@@ -244,7 +244,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All ten references recover saved play and results. Scoped v6 and v7 archives carry progression and independent assessments. Verified v8 through v12 archives carry active time for Memory Grid, Quick Addition, Logic Grid, Color Conflict and Mental Rotation. Schema v13 retains v12 checkpoints. Production-wide storage remains open.",
+      "evidence": "All ten references recover saved play and results. Scoped v6 and v7 carry progression and independent assessments. Verified v8 through v13 carry active time for Memory Grid, Quick Addition, Logic Grid, Color Conflict, Mental Rotation and Reaction Tap. Schema v13 retains earlier checkpoints. Production-wide storage remains open.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -300,7 +300,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "181 automated tests passed. Coverage hit 917 of 942 reference rules lines. Desktop Chrome and Edge evidence and native backup and migration checks are available. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "182 automated tests passed. Coverage hit 917 of 942 reference rules lines. Desktop Chrome and Edge evidence and native backup and migration checks are available. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -436,7 +436,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "reproduced_and_retested",
-      "evidence": "Indexed history reports time for five games across 7, 30 and 365 days. Chrome verified chronological comparable scores offline and matched v12 Mental Rotation to Insights. Android merged 18 completed sessions without duplicates and matched the 213985 ms across five measured sessions in both actual history exports and Insights. Additional games, advanced metrics and heatmaps remain.",
+      "evidence": "Indexed history reports time for six games across 7, 30 and 365 days. Chrome verified comparable scores and matched v13 Reaction Tap duration to offline Insights. Android merged 19 completions with no duplicates and matched 237589 ms in actual CSV and JSON and the after-restart Insights summary. Additional games, advanced metrics and heatmaps remain.",
       "report": "PRODUCTION_AUDIT.md#aud-028"
     },
     {
@@ -508,7 +508,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_in_reference_slice",
-      "evidence": "All ten reference screens share checkpoint serialization and recovery. Five games use the monotonic active clock. Mental Rotation commits exact decision time on selection, pause and Back. Deterministic tests exclude paused, background and feedback intervals. Shared setup and result orchestration and time coverage for five games remain open.",
+      "evidence": "All ten reference screens share checkpoint serialization and recovery. Six games use the monotonic active clock. Reaction Tap saves interrupted foreground time with no scored sample, re-arms the trial and preserves the original latency rules. Shared setup and result orchestration and time coverage for four games remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-037"
     },
     {
@@ -554,8 +554,8 @@
   ],
   "nextTask": {
     "id": "AUD-037",
-    "title": "Extend active training measurement to Reaction Tap",
-    "details": "Define the eligible trial phases and apply the verified active clock without altering the wait duration, early-tap decisions, response deadlines or eligible latency samples. Verify pause, force-stop, time in Insights and archive and history exports.",
+    "title": "Extend active training measurement to Word Builder",
+    "details": "Use the active clock while the scored tray is available. Preserve language, same-tray submissions, score replay and unscored practice. Verify pause, process recovery and exact duration in Insights, history and backup files.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

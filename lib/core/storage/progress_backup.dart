@@ -190,7 +190,8 @@ final class ProgressBackup {
   }
 
   static const format = 'cognivia-progress';
-  static const latestVersion = 12;
+  static const latestVersion = 13;
+  static const rotationTimeVersion = 12;
   static const colorTimeVersion = 11;
   static const logicTimeVersion = 10;
   static const additionTimeVersion = 9;
@@ -240,6 +241,8 @@ final class ProgressBackup {
       colorSessions?.any((session) => session.activeMs != null) ?? false;
   late final bool _hasRotationTime =
       rotationSessions?.any((session) => session.activeMs != null) ?? false;
+  late final bool _hasReactionTime =
+      reactionSessions?.any((session) => session.activeMs != null) ?? false;
   late final Map<String, List<ReferenceSession>> _referenceGames = {
     LogicPuzzle.gameId: ?logicSessions,
     ColorConflictDeck.gameId: ?colorSessions,
@@ -252,8 +255,10 @@ final class ProgressBackup {
     DualRun.gameId: ?dualSessions,
   };
 
-  int get version => _hasRotationTime
+  int get version => _hasReactionTime
       ? latestVersion
+      : _hasRotationTime
+      ? rotationTimeVersion
       : _hasColorTime
       ? colorTimeVersion
       : _hasLogicTime
@@ -474,13 +479,16 @@ final class ProgressBackup {
         continue;
       }
       if (value['game'] == RotationPuzzle.gameId) {
-        if (version < latestVersion && value.containsKey('activeMs')) {
+        if (version < rotationTimeVersion && value.containsKey('activeMs')) {
           throw const FormatException('Unexpected Mental Rotation time scope.');
         }
         rotation.add(RotationSession.decode(value));
         continue;
       }
       if (value['game'] == ReactionPlan.gameId) {
+        if (version < latestVersion && value.containsKey('activeMs')) {
+          throw const FormatException('Unexpected Reaction Tap time scope.');
+        }
         reaction.add(ReactionSession.decode(value));
         continue;
       }
@@ -555,9 +563,13 @@ final class ProgressBackup {
         !color.any((session) => session.activeMs != null)) {
       throw const FormatException('Missing measured Color Conflict time.');
     }
-    if (version == latestVersion &&
+    if (version == rotationTimeVersion &&
         !rotation.any((session) => session.activeMs != null)) {
       throw const FormatException('Missing Mental Rotation time scope.');
+    }
+    if (version == latestVersion &&
+        !reaction.any((session) => session.activeMs != null)) {
+      throw const FormatException('Missing Reaction Tap time scope.');
     }
     return ProgressBackup._(
       memory,

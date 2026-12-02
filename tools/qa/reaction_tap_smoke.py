@@ -2,6 +2,8 @@
 
 import argparse
 import functools
+import hashlib
+import json
 import re
 import subprocess
 import threading
@@ -9,15 +11,51 @@ import time
 from http.server import ThreadingHTTPServer
 from io import BytesIO
 from pathlib import Path
+from statistics import median
 from xml.etree import ElementTree
 
 from PIL import Image
 from playwright.sync_api import expect, sync_playwright
 
+from primary_navigation_smoke import tab
+from settings_smoke import click
+from training_setup_smoke import reveal, snapshot
 from web_smoke import QuietHandler, button, capture, enable_semantics, press, start_page
 
 
-def chrome(build, evidence):
+def observe_active_time(page, evidence, wall_ms, original_time):
+    press(page, "Back")
+    reveal(page, button(page, "Progress backup"))
+    press(page, "Progress backup")
+    press(page, "Prepare backup file")
+    with page.expect_download() as saved:
+        press(page, "Save backup file")
+    archive = json.loads(saved.value.path().read_bytes())
+    payload = archive["payload"]
+    assert archive["version"] == 13
+    assert archive["sha256"] == hashlib.sha256(payload.encode()).hexdigest()
+    row, = json.loads(payload)["sessions"]
+    assert row["game"] == "SPD01" and row["completedMs"] is not None
+    assert len(row["trials"]) == 8 and all(outcome == "hit" for outcome, _ in row["trials"])
+    recorded_ms = int(median(value for _, value in row["trials"])) // 1000
+    assert recorded_ms == int(re.search(r"[\d,]+", original_time).group().replace(",", ""))
+    active_ms = row["activeMs"]
+    assert 8000 <= active_ms <= wall_ms - 2000, (active_ms, wall_ms)
+    press(page, "Back")
+    click(page, tab(page, "Insights"))
+    press(page, "Training activity")
+    page.context.set_offline(True)
+    year = page.get_by_role("checkbox", name="Last 365 days")
+    click(page, year)
+    expect(year).to_be_checked()
+    minutes, seconds = divmod(active_ms // 1000, 60)
+    summary = f"- text: /Active time · {minutes} min {seconds} sec Measured in 1 of 1 completed session\\./"
+    expect(page.locator("body")).to_match_aria_snapshot(summary)
+    snapshot(page, year, "web-reaction-tap-active-time-insights", evidence)
+    print(f"Chrome: v13 saved {active_ms} ms across {wall_ms} ms wall time. Offline Insights matched the total and the result retained its original median.")
+
+
+def chrome(build, evidence, measure):
     handler = functools.partial(QuietHandler, directory=str(build))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -33,6 +71,7 @@ def chrome(build, evidence):
                 expect(page.locator("flt-semantics span").filter(has_text=re.compile(r"^False start$"))).to_be_visible()
                 capture(page, button(page, "Done with practice"), "web-reaction-tap-early-en", evidence)
                 press(page, "Done with practice")
+                started = time.monotonic()
                 press(page, "Start session")
                 for index in range(8):
                     expect(page.get_by_text(f"Round {index + 1} of 8", exact=True)).to_be_visible()
@@ -41,11 +80,17 @@ def chrome(build, evidence):
                         capture(page, button(page, "Wait for the signal"), "web-reaction-tap-wait-en", evidence)
                         press(page, "Pause")
                         assert button(page, "Tap now").count() == 0
+                        if measure:
+                            expect(button(page, "Resume")).to_be_enabled()
+                            page.wait_for_timeout(2400)
                         press(page, "Resume")
                         expect(page.get_by_text("Start this trial again", exact=True)).to_be_visible()
                         press(page, "Begin trial")
                     if index == 1:
                         expect(button(page, "Wait for the signal")).to_be_visible()
+                        if measure:
+                            press(page, "Pause")
+                            expect(button(page, "Resume")).to_be_enabled()
                         page.reload(wait_until="domcontentloaded")
                         enable_semantics(page)
                         press(page, "Play Reaction Tap")
@@ -65,6 +110,7 @@ def chrome(build, evidence):
                     expect(page.locator("flt-semantics span").filter(has_text=re.compile(r"^Response in [\d,]+ ms$"))).to_be_visible()
                     press(page, "See results" if index == 7 else "Next round")
                 expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
+                wall_ms = round((time.monotonic() - started) * 1000)
                 expect(page.get_by_text("8 on time · 0 false starts · 0 missed", exact=True)).to_be_visible()
                 time_label = page.get_by_text(re.compile(r"^Median response time: [\d,]+ ms$"))
                 expect(time_label).to_be_visible()
@@ -78,6 +124,8 @@ def chrome(build, evidence):
                 expect(time_label).to_have_text(original_time)
                 assert not external and not errors, (external, errors)
                 print("Chrome EN: retained one committed outcome and re-armed the interrupted trial after reload. Persisted the 100/100 result and exact median.")
+                if measure:
+                    observe_active_time(page, evidence, wall_ms, original_time)
 
                 narrow, external, errors = start_page(browser, url, viewport={"width": 393, "height": 824}, locale="vi-VN", color_scheme="dark")
                 press(narrow, "Chơi Chạm phản xạ")
@@ -176,6 +224,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", default="build/web")
     parser.add_argument("--emulator")
+    parser.add_argument("--observe-active-time", action="store_true")
     parser.add_argument("--evidence", default="build/audit-evidence")
     args = parser.parse_args()
     evidence = Path(args.evidence).resolve()
@@ -185,7 +234,7 @@ def main():
             raise SystemExit("Use a dedicated Android emulator serial.")
         android(args.emulator, evidence)
     else:
-        chrome(Path(args.build).resolve(), evidence)
+        chrome(Path(args.build).resolve(), evidence, args.observe_active_time)
 
 
 if __name__ == "__main__":

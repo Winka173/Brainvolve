@@ -75,10 +75,15 @@ void main() {
       now += delay;
       await tester.pump(delay);
       expect(find.text('Tap now'), findsOneWidget);
+      now += const Duration(milliseconds: 120);
+      await tester.pump(const Duration(milliseconds: 120));
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-      await tester.pump();
+      await tester.pumpAndSettle();
       expect(find.text('Session paused'), findsOneWidget);
       expect(find.text('Tap now'), findsNothing);
+      final interrupted = (await store.activeReaction())!;
+      expect(interrupted.revision, 0);
+      expect(interrupted.activeMs, delay.inMilliseconds + 120);
       now += const Duration(seconds: 8);
       await tester.pump(const Duration(seconds: 8));
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
@@ -91,7 +96,17 @@ void main() {
       await tester.pump(delay);
       now += plan.tier.window;
       await tester.pump(plan.tier.window);
+      await tester.pumpAndSettle();
       expect(find.text('Response window ended'), findsOneWidget);
+      final expired = (await store.activeReaction())!;
+      expect(expired.revision, 1);
+      expect(expired.replay().median, isNull);
+      expect(
+        expired.activeMs,
+        interrupted.activeMs! +
+            delay.inMilliseconds +
+            plan.tier.window.inMilliseconds,
+      );
     },
   );
 

@@ -11,7 +11,7 @@ Both formats contain the same fields in completion order, newest first. The stab
 | `tier`, `timing`, `variant` | Recorded comparability conditions, independent of display language |
 | `score_version` | Version of the scoring rules |
 | `score`, `maximum` | Original points and possible points |
-| `active_ms` | Whole measured milliseconds in version 2. Memory Grid, ordinary Quick Addition, Logic Grid, Color Conflict and Mental Rotation can contribute. A JSON null or a blank CSV field denotes unknown time. A numeric zero denotes a measured zero. |
+| `active_ms` | Whole measured milliseconds in version 2. Memory Grid, ordinary Quick Addition, Logic Grid, Color Conflict, Mental Rotation and Reaction Tap can contribute. A JSON null or a blank CSV field denotes unknown time. A numeric zero denotes a measured zero. |
 
 One file supports up to 10,000 records and 4 MiB. A limit error returns no partial file. Switching to one title can reduce the scope. Large-history partitioning and per-round CSV metrics remain open. Use **Progress backup** for transfer or recovery of validated raw game states and Mind Garden. [Storage and restore](STORAGE_AND_MIGRATIONS.md)
 

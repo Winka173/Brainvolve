@@ -9,6 +9,50 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test(
+    'v13 carries interrupted trial time and preserves latency replay',
+    () async {
+      final source = MemorySqlStore(NativeDatabase.memory());
+      final target = MemorySqlStore(NativeDatabase.memory());
+      addTearDown(source.close);
+      addTearDown(target.close);
+      final started = await source.startReaction(
+        seed: 25,
+        tier: ReactionTier.starter,
+        measureActiveTime: true,
+      );
+      final interrupted = await source.saveReactionActiveTime(started, 1900);
+      final initial = ProgressBackup.decode(
+        (await source.exportProgress()).encode(),
+      );
+      expect(initial.version, 13);
+      await target.restoreProgress(initial, RestoreMode.merge);
+      expect((await target.activeReaction())!.revision, 0);
+      expect((await target.activeReaction())!.activeMs, 1900);
+      const hit = (
+        kind: ReactionOutcome.hit,
+        elapsed: Duration(milliseconds: 280),
+      );
+      var session = interrupted;
+      while (session.completedMs == null) {
+        session = await source.saveReaction(
+          session,
+          hit,
+          activeMs: session.activeMs! + 1200,
+        );
+      }
+      final completed = ProgressBackup.decode(
+        (await source.exportProgress()).encode(),
+      );
+      await target.restoreProgress(completed, RestoreMode.merge);
+      await target.restoreProgress(completed, RestoreMode.merge);
+      final restored = (await target.latestReactionResult())!;
+      expect(restored.activeMs, 11500);
+      expect(restored.replay().points, 100);
+      expect(restored.replay().median, const Duration(milliseconds: 280));
+    },
+  );
+
+  test(
     'reaction progress and latency survive restart without duplicate trials',
     () async {
       final directory = await Directory.systemTemp.createTemp(

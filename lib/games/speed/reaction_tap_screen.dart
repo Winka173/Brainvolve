@@ -9,6 +9,7 @@ import '../../core/audio/feedback_cue.dart';
 import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/active_training_clock.dart';
 import '../framework/session_storage_state.dart';
 import 'reaction_tap_rules.dart';
 import 'reaction_tap_session.dart';
@@ -35,6 +36,9 @@ class _ReactionTapScreenState
     extends SessionStorageState<ReactionTapScreen, ReactionSessionConflict> {
   late int _seed = widget.initialSeed;
   late final Duration Function() _now;
+  late final _trainingTime = ActiveTrainingClock(
+    elapsedMilliseconds: () => _now().inMilliseconds,
+  );
   late final AppLifecycleListener _lifecycle;
   final _targetFocus = FocusNode();
   _Stage _stage = _Stage.setup;
@@ -52,7 +56,7 @@ class _ReactionTapScreenState
   bool _restored = false;
   ReactionSession? _session;
   ReactionSession? _lastResult;
-  ReactionResult? _pending;
+  ({ReactionResult result, int? activeMs})? _pending;
 
   bool get _inProgress => _stage != _Stage.setup && _stage != _Stage.result;
 
@@ -68,12 +72,14 @@ class _ReactionTapScreenState
   @override
   void dispose() {
     _timer?.cancel();
+    _trainingTime.stop();
     _targetFocus.dispose();
     _lifecycle.dispose();
     super.dispose();
   }
 
   Future<void> _load() => storeSession(() async {
+    _trainingTime.restore(null);
     final active = await widget.store.activeReaction();
     final latest = await widget.store.latestReactionResult();
     if (!mounted) return;
@@ -99,6 +105,7 @@ class _ReactionTapScreenState
 
   void _apply(ReactionSession session) {
     _session = session;
+    _trainingTime.restore(session.activeMs);
     _seed = session.seed;
     _tier = session.tier;
     _run = session.replay();
@@ -119,6 +126,7 @@ class _ReactionTapScreenState
         ? (_seed - 1 + 104729) % ReactionPlan.maxSeed + 1
         : _seed;
     if (practice || _temporary) {
+      _trainingTime.restore(null);
       setState(() {
         _session = null;
         _seed = seed;
@@ -133,7 +141,11 @@ class _ReactionTapScreenState
       return;
     }
     await storeSession(() async {
-      final session = await widget.store.startReaction(seed: seed, tier: _tier);
+      final session = await widget.store.startReaction(
+        seed: seed,
+        tier: _tier,
+        measureActiveTime: true,
+      );
       if (!mounted) return;
       setState(() {
         if (session.revision != 0 ||
@@ -165,6 +177,7 @@ class _ReactionTapScreenState
     setState(() {
       _trial = trial;
       _stage = _Stage.trial;
+      _trainingTime.start();
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && identical(_trial, trial) && _stage == _Stage.trial) {
@@ -220,8 +233,9 @@ class _ReactionTapScreenState
 
   void _finish(ReactionResult result) {
     _timer?.cancel();
+    final activeMs = _trainingTime.stop();
     if (_session != null) {
-      _pending = result;
+      _pending = (result: result, activeMs: activeMs);
       setState(() => _stage = _Stage.saving);
       _commit();
       return;
@@ -230,13 +244,17 @@ class _ReactionTapScreenState
   }
 
   Future<void> _commit() => storeSession(() async {
-    final result = _pending!;
-    final saved = await widget.store.saveReaction(_session!, result);
+    final pending = _pending!;
+    final saved = await widget.store.saveReaction(
+      _session!,
+      pending.result,
+      activeMs: pending.activeMs,
+    );
     if (!mounted) return;
     _session = saved;
     _pending = null;
     if (saved.completedMs != null) _lastResult = saved;
-    _showFeedback(result);
+    _showFeedback(pending.result);
   });
 
   void _showFeedback(ReactionResult result) {
@@ -272,7 +290,7 @@ class _ReactionTapScreenState
     }
   }
 
-  void _pause() {
+  Future<void> _pause() async {
     if (_stage != _Stage.trial &&
         _stage != _Stage.saving &&
         _stage != _Stage.ready &&
@@ -280,6 +298,7 @@ class _ReactionTapScreenState
       return;
     }
     _timer?.cancel();
+    final activeMs = _trainingTime.stop();
     if (_stage == _Stage.trial) {
       _trial?.interrupt();
       _attempt++;
@@ -288,18 +307,46 @@ class _ReactionTapScreenState
       _pausedFrom = _stage;
     }
     setState(() => _stage = _Stage.paused);
+    final session = _session;
+    if (session == null ||
+        session.completedMs != null ||
+        activeMs == null ||
+        activeMs == session.activeMs ||
+        storageLocked ||
+        _pending != null) {
+      return;
+    }
+    await storeSession(() async {
+      final saved = await widget.store.saveReactionActiveTime(
+        session,
+        activeMs,
+      );
+      if (mounted) _session = saved;
+    }, retainForRetry: true);
   }
 
-  void _resume() => setState(() {
-    _stage = _pausedFrom;
-    _restored = false;
-  });
+  void _resume() {
+    if (storageLocked ||
+        WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
+      return;
+    }
+    setState(() {
+      _stage = _pausedFrom;
+      _restored = false;
+    });
+  }
 
   Future<void> _leave(AppLocalizations copy) async {
-    if (!_inProgress || _confirming || storageBusy || _session != null) return;
+    if (!_inProgress || _confirming || storageBusy) return;
     _confirming = true;
     final alreadyPaused = _stage == _Stage.paused;
-    _pause();
+    await _pause();
+    if (!mounted) return;
+    if (_session != null) {
+      _confirming = false;
+      if (saveStatus == null) Navigator.pop(context);
+      return;
+    }
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -363,7 +410,11 @@ class _ReactionTapScreenState
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return PopScope<void>(
-      canPop: !storageBusy && (!_inProgress || _session != null),
+      canPop:
+          !storageLocked &&
+          (!_inProgress ||
+              (_session != null &&
+                  (_stage != _Stage.trial || _session!.activeMs == null))),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _leave(copy);
       },
@@ -441,6 +492,11 @@ class _ReactionTapScreenState
           TextButton(
             onPressed: storageBusy ? null : _commit,
             child: Text(copy.retrySaveAnswer),
+          )
+        else if (_stage == _Stage.paused)
+          TextButton(
+            onPressed: storageBusy ? null : retryStoredSession,
+            child: Text(copy.retrySavingProgress),
           ),
       ],
     ),
