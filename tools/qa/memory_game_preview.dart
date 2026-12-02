@@ -17,6 +17,7 @@ import 'package:cognivia/games/memory/dual_memory_screen.dart';
 import 'package:cognivia/games/memory/visual_snapshot_screen.dart';
 import 'package:cognivia/games/memory/location_recall_screen.dart';
 import 'package:cognivia/games/memory/memory_matrix_screen.dart';
+import 'package:cognivia/games/memory/n_back_screen.dart';
 import 'package:cognivia/games/memory/symbol_recall_screen.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
@@ -54,6 +55,7 @@ void main() {
         'MEM17' => VisualSnapshotScreen(initialSeed: 61, store: store),
         'MEM18' => LocationRecallScreen(initialSeed: 61, store: store),
         'MEM19' => MemoryMatrixScreen(initialSeed: 61, store: store),
+        'MEM20' => NBackScreen(initialSeed: 61, store: store),
         _ => ObjectRecallScreen(initialSeed: 61, store: store),
       },
     ),

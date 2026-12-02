@@ -27,6 +27,7 @@ import '../memory/dual_memory_rules.dart';
 import '../memory/visual_snapshot_rules.dart';
 import '../memory/location_recall_rules.dart';
 import '../memory/memory_matrix_rules.dart';
+import '../memory/n_back_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -465,6 +466,16 @@ enum GameDefinition {
     generatorVersion: MemoryMatrixDeck.generatorVersion,
     scoreVersion: MemoryMatrixRun.scoreVersion,
     cues: {GameCue.shape, GameCue.position, GameCue.glyph},
+    dailyTraining: false,
+  ),
+  nBack(
+    NBackDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.memory,
+    secondary: {SkillAxis.attention, SkillAxis.spatial},
+    generatorVersion: NBackDeck.generatorVersion,
+    scoreVersion: NBackRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.position},
     dailyTraining: false,
   );
 

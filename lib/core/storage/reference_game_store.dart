@@ -1368,6 +1368,59 @@ mixin _ReferenceGameStore
       _transaction((db) => _memoryMatrices.discard(db, session));
 
   @override
+  Future<NBackSession?> activeNBack() async =>
+      _nBackSessions.active(await _connect());
+
+  @override
+  Future<NBackSession?> latestNBack() async =>
+      _nBackSessions.latest(await _connect());
+
+  @override
+  Future<NBackSession> startNBack({
+    required int seed,
+    required NBackTier tier,
+  }) => _transaction(
+    (db) => _nBackSessions.begin(
+      db,
+      (id) => NBackSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<NBackSession> saveNBack(
+    NBackSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _nBackSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<NBackSession> saveNBackTime(NBackSession previous, int activeMs) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _nBackSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardNBack(NBackSession session) =>
+      _transaction((db) => _nBackSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

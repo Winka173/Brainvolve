@@ -65,6 +65,8 @@ import '../../games/memory/location_recall_rules.dart';
 import '../../games/memory/location_recall_session.dart';
 import '../../games/memory/memory_matrix_rules.dart';
 import '../../games/memory/memory_matrix_session.dart';
+import '../../games/memory/n_back_rules.dart';
+import '../../games/memory/n_back_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -155,6 +157,7 @@ final class ProgressBackup {
     Iterable<VisualSnapshotSession>? visualSnapshotSessions,
     Iterable<LocationRecallSession>? locationRecallSessions,
     Iterable<MemoryMatrixSession>? memoryMatrixSessions,
+    Iterable<NBackSession>? nBackSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -200,6 +203,7 @@ final class ProgressBackup {
          visualSnapshotSessions,
          locationRecallSessions,
          memoryMatrixSessions,
+         nBackSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -242,6 +246,7 @@ final class ProgressBackup {
              visualSnapshotSessions != null ||
              locationRecallSessions != null ||
              memoryMatrixSessions != null ||
+             nBackSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -288,7 +293,8 @@ final class ProgressBackup {
     Iterable<DualMemorySession>? dualMemorySessions,
     Iterable<VisualSnapshotSession>? visualSnapshotSessions,
     Iterable<LocationRecallSession>? locationRecallSessions,
-    Iterable<MemoryMatrixSession>? memoryMatrixSessions, {
+    Iterable<MemoryMatrixSession>? memoryMatrixSessions,
+    Iterable<NBackSession>? nBackSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -316,6 +322,9 @@ final class ProgressBackup {
        memoryMatrixSessions = memoryMatrixSessions == null
            ? null
            : List.unmodifiable(memoryMatrixSessions),
+       nBackSessions = nBackSessions == null
+           ? null
+           : List.unmodifiable(nBackSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -520,6 +529,7 @@ final class ProgressBackup {
     VisualSnapshotDeck.gameId,
     LocationRecallDeck.gameId,
     MemoryMatrixDeck.gameId,
+    NBackDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -576,6 +586,7 @@ final class ProgressBackup {
   final List<VisualSnapshotSession>? visualSnapshotSessions;
   final List<LocationRecallSession>? locationRecallSessions;
   final List<MemoryMatrixSession>? memoryMatrixSessions;
+  final List<NBackSession>? nBackSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -642,6 +653,7 @@ final class ProgressBackup {
     VisualSnapshotDeck.gameId: ?visualSnapshotSessions,
     LocationRecallDeck.gameId: ?locationRecallSessions,
     MemoryMatrixDeck.gameId: ?memoryMatrixSessions,
+    NBackDeck.gameId: ?nBackSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -883,6 +895,7 @@ final class ProgressBackup {
     final visualSnapshots = <VisualSnapshotSession>[];
     final locationRecalls = <LocationRecallSession>[];
     final memoryMatrices = <MemoryMatrixSession>[];
+    final nBackSessions = <NBackSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -1078,6 +1091,10 @@ final class ProgressBackup {
         memoryMatrices.add(MemoryMatrixSession.decode(value));
         continue;
       }
+      if (value['game'] == NBackDeck.gameId) {
+        nBackSessions.add(NBackSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -1199,6 +1216,7 @@ final class ProgressBackup {
       games.contains(VisualSnapshotDeck.gameId) ? visualSnapshots : null,
       games.contains(LocationRecallDeck.gameId) ? locationRecalls : null,
       games.contains(MemoryMatrixDeck.gameId) ? memoryMatrices : null,
+      games.contains(NBackDeck.gameId) ? nBackSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

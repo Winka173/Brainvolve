@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Sixteen premium memory games have verified gameplay in the debug preview and locked mobile release routes. The remaining 114 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Seventeen premium memory games have verified gameplay in the debug preview and locked mobile release routes. The remaining 113 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -43,6 +43,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MEM17 | Memory | Visual Snapshot | Premium, locked | Rebuild an entire scene in any order by moving and rotating each piece to its original pose. |
 | MEM18 | Memory | Location Recall | Premium, locked | Return each landmark to its named site on a stylized terrain map. |
 | MEM19 | Memory | Memory Matrix | Premium, locked | Reconstruct the locations, shapes and textures of tiles in separate passes after a timed exposure. |
+| MEM20 | Memory | N-Back | Premium, locked | Compare paced cues one to three steps back and classify matches on the shape or shape and position channels. |
 | PAT01 | Patterns | Pattern Matrix | Free | Three fixed tiers, independently unique shape, quantity and fill matrices, per-attribute explanations and saved answers. |
 | MUL01 | Multitasking | Dual Task | Free | Concurrent spatial matching and parity, separate accuracy, misses and timing metrics, untimed practice and saved pairs. |
 
@@ -299,6 +300,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Study three, five or seven tiles in a 3×3, 4×4 or 5×5 matrix. After concealment, mark the occupied squares, add shapes and add textures. Tiers increase the attribute palette and reduce exposure. [Rules and timing](../lib/games/memory/memory_matrix_rules.dart) · [Original glyphs](../lib/games/memory/memory_matrix_grid.dart)
 - Score v1 requires matching the location, shape and texture. The review separately reports matched locations. Active layers and decisions survive v18 transfer. [Scoring and generation](../test/memory_matrix_rules_test.dart) · [Transfer test](../test/memory_matrix_storage_test.dart)
 - Chrome verified 24/25 tiles, exact recovery and Vietnamese practice. Android verified the release lock. [Recovered texture layer](audit-evidence/preview-memory-matrix-recovered-en.png) · [Vietnamese review](audit-evidence/preview-memory-matrix-practice-vi-dark.png)
+
+## MEM20 N-Back
+
+- Starter, Standard and Advanced use 1-back, 2-back and 3-back. Advanced uses independent shape and position channels. Warm-up cues establish the reference and earn no points. [Generator and score](../lib/games/memory/n_back_rules.dart)
+- Score v1 averages match sensitivity and rejection accuracy across the active channels. Misses score zero. Raw correct decisions are shown separately. Reload preserves the cue and saved answers and opens a new response window. [Independent target oracle](../test/n_back_rules_test.dart) · [Transfer tests](../test/n_back_storage_test.dart)
+- Chrome verified the real cadence and one missed response, scoring 17/18 and 96/100. Vietnamese dual-channel practice passed. Android verified the release lock. [Result](audit-evidence/preview-n-back-result-en.png) · [Recovered cue](audit-evidence/preview-n-back-recovered-en.png)
 
 ## MUL01 Dual Task
 

@@ -332,6 +332,12 @@ final _memoryMatrices = _ReferenceSessions(
   const MemoryMatrixConflict(),
 );
 
+final _nBackSessions = _ReferenceSessions(
+  NBackDeck.gameId,
+  NBackSession.decode,
+  const NBackConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
