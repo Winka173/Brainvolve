@@ -33,7 +33,16 @@ void main() {
         throwsA(isA<AdditionSessionConflict>()),
       );
       expect((await store.activeAddition())!.activeMs, 1600);
-      var practice = paused;
+      final answer = paused.replay().question.answer;
+      var practice = await store.saveAddition(paused, answer, activeMs: 2100);
+      expect(
+        (await store.saveAddition(paused, answer, activeMs: 2100)).activeMs,
+        2100,
+      );
+      await expectLater(
+        store.saveAddition(paused, answer, activeMs: 2200),
+        throwsA(isA<AdditionSessionConflict>()),
+      );
       while (practice.completedMs == null) {
         practice = await store.saveAddition(
           practice,

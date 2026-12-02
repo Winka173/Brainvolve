@@ -550,6 +550,15 @@
       "verification": "reproduced_and_retested",
       "evidence": "Color Conflict and Dual Task incorrectly included recovered timed cues in response metrics. Both widget regressions reproduced the defect and passed after the repair. Chrome reopened both stimuli, scored 100/100 and matched displayed medians to eligible samples in real backups.",
       "report": "PRODUCTION_AUDIT.md#aud-042"
+    },
+    {
+      "id": "AUD-043",
+      "priority": "P1",
+      "title": "Measured reference writes acknowledged different elapsed totals as exact retries",
+      "status": "resolved",
+      "verification": "verified_sqlite_reproduction_and_regression",
+      "evidence": "Quick Addition, Logic Grid and Color Conflict returned successful sessions for stale writes of the same gameplay decision and a different duration. The common compare-and-write path now requires the saved elapsed total to match. SQLite regressions accept exact retries and reject all three conflicting totals.",
+      "report": "PRODUCTION_AUDIT.md#aud-043"
     }
   ],
   "nextTask": {

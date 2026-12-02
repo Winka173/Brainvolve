@@ -633,6 +633,15 @@ The Chrome release rendered the unavailable state from both entry points and lef
 - **Actual** Color Conflict set the recovered card's eligibility to true. Dual Task created a fresh unmarked timing trial for the same pair. The failing widget regressions observed an eligible recovered Color Conflict timing sample and a 791 ms Dual Task sample after reopening.
 - **Remediation and retest** Exclude the currently recovered stimulus from response-time samples and continue with normal deadlines and scoring. Both new widget regressions passed. Chrome solved both full timed sessions at 100/100 and compared the displayed median to the eligible values from real backups. The evidence contains 11 valid eligible Color Conflict responses and 14 valid Dual Task channel measurements, with the recovered samples excluded. Legacy records retain their original stored flags. Physical input-to-display timing remains open. [Chrome reproduction](../tools/qa/recovered_latency_smoke.py) · [Color Conflict result](audit-evidence/web-color-conflict-restored-latency.png) · [Dual Task result](audit-evidence/web-dual-task-restored-latency.png)
 
+<a id="aud-043"></a>
+### AUD-043 · P1 · A stale measured answer could be acknowledged as an exact retry
+
+- **Evidence and reproduction** At `89a401e`, retain one measured Quick Addition, Logic Grid or Color Conflict snapshot. Submit one answer or assignment using that snapshot and record the returned elapsed total. Repeat the same decision from the original snapshot with a different elapsed total. Use the ordinary SQLite game store and read its result.
+- **Affected files** [Shared snapshot compare-and-write](../lib/core/storage/reference_progress_sql.dart), [game checkpoint stores](../lib/core/storage/reference_game_store.dart), [Logic snapshot](../lib/games/logic/logic_session.dart).
+- **Expected** The store acknowledges a replay only when the saved gameplay decision and committed time match the request. A different elapsed total on the same revision produces the existing conflict, allowing the screen to reload the committed snapshot (§18).
+- **Actual** The stale writes returned a successful snapshot with the first writer's total. The red regressions received successful sessions in all three games for 2,200 ms after 2,100 ms in Quick Addition, 1,700 ms after 1,500 ms in Logic Grid, and 1,300 ms after 1,200 ms in Color Conflict. The second caller could continue with a clock total that differed from its durable checkpoint.
+- **Remediation and retest** Compare the elapsed total for all measured reference retries in the shared save path. The same SQLite cases now reject the stale writes. Exact retries still return the original session. Legacy snapshots with unknown time keep their existing behavior. [Quick Addition regression](../test/quick_addition_storage_test.dart) · [Logic regression](../test/logic_session_storage_test.dart) · [Color regression](../test/color_conflict_storage_test.dart)
+
 <a id="windows-file-dialogs"></a>
 ## AUD-006 follow-up · Windows file dialogs
 

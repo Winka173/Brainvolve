@@ -25,7 +25,7 @@ final class LogicSessionConflict implements Exception {
   const LogicSessionConflict();
 }
 
-final class LogicSession implements ReferenceSession {
+final class LogicSession implements MeasuredReferenceSession {
   LogicSession({
     required this.id,
     required this.revision,
@@ -128,6 +128,7 @@ final class LogicSession implements ReferenceSession {
   final bool checked;
   @override
   final int? completedMs;
+  @override
   final int? activeMs;
 
   late final LogicScore? score = checked

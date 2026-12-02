@@ -90,6 +90,12 @@ final class _ReferenceSessions<T extends ReferenceSession> {
       return next;
     }
     final saved = await _byId(db, previous.id);
+    if ((saved, next) case (
+      MeasuredReferenceSession local,
+      MeasuredReferenceSession requested,
+    ) when local.activeMs != requested.activeMs) {
+      throw conflict;
+    }
     if (saved != null && saved.revision == next.revision && sameRetry(saved)) {
       return saved;
     }

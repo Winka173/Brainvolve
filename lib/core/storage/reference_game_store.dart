@@ -85,7 +85,6 @@ mixin _ReferenceGameStore
             saved.seed == next.seed &&
             saved.tier == next.tier &&
             saved.checked == next.checked &&
-            saved.activeMs == activeMs &&
             saved.sameAssignments(next),
       ),
     );
@@ -149,12 +148,7 @@ mixin _ReferenceGameStore
   Future<ColorSession> saveColorActiveTime(ColorSession session, int activeMs) {
     final next = session.withActiveTime(activeMs);
     return _transaction(
-      (db) => _colorSessions.save(
-        db,
-        session,
-        next,
-        (saved) => next.isPrefixOf(saved) && saved.activeMs == activeMs,
-      ),
+      (db) => _colorSessions.save(db, session, next, next.isPrefixOf),
     );
   }
 
@@ -216,12 +210,7 @@ mixin _ReferenceGameStore
   ) {
     final next = previous.withActiveTime(activeMs);
     return _transaction(
-      (db) => _additionSessions.save(
-        db,
-        previous,
-        next,
-        (saved) => next.isPrefixOf(saved) && saved.activeMs == activeMs,
-      ),
+      (db) => _additionSessions.save(db, previous, next, next.isPrefixOf),
     );
   }
 
@@ -267,12 +256,7 @@ mixin _ReferenceGameStore
       measuredMs: activeMs,
     );
     return _transaction(
-      (db) => _rotationSessions.save(
-        db,
-        previous,
-        next,
-        (saved) => next.isPrefixOf(saved) && saved.activeMs == next.activeMs,
-      ),
+      (db) => _rotationSessions.save(db, previous, next, next.isPrefixOf),
     );
   }
 
@@ -283,12 +267,7 @@ mixin _ReferenceGameStore
   ) {
     final next = previous.withActiveTime(activeMs);
     return _transaction(
-      (db) => _rotationSessions.save(
-        db,
-        previous,
-        next,
-        (saved) => next.isPrefixOf(saved) && saved.activeMs == activeMs,
-      ),
+      (db) => _rotationSessions.save(db, previous, next, next.isPrefixOf),
     );
   }
 
@@ -334,12 +313,7 @@ mixin _ReferenceGameStore
       measuredMs: activeMs,
     );
     return _transaction(
-      (db) => _reactionSessions.save(
-        db,
-        previous,
-        next,
-        (saved) => next.isPrefixOf(saved) && saved.activeMs == next.activeMs,
-      ),
+      (db) => _reactionSessions.save(db, previous, next, next.isPrefixOf),
     );
   }
 
@@ -350,12 +324,7 @@ mixin _ReferenceGameStore
   ) {
     final next = previous.withActiveTime(activeMs);
     return _transaction(
-      (db) => _reactionSessions.save(
-        db,
-        previous,
-        next,
-        (saved) => next.isPrefixOf(saved) && saved.activeMs == activeMs,
-      ),
+      (db) => _reactionSessions.save(db, previous, next, next.isPrefixOf),
     );
   }
 

@@ -32,6 +32,16 @@ void main() {
         checked: false,
         activeMs: 1500,
       );
+      await expectLater(
+        source.saveLogic(
+          initial,
+          houses: draft.houses,
+          pets: draft.pets,
+          checked: false,
+          activeMs: 1700,
+        ),
+        throwsA(isA<LogicSessionConflict>()),
+      );
       await source.saveLogicActiveTime(draft, 4100);
       expect((await source.saveLogicActiveTime(draft, 4100)).activeMs, 4100);
       final file = ProgressBackup.decode(

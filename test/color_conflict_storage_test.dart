@@ -43,6 +43,22 @@ void main() {
           1,
         );
         expect((await target.activeColor())!.activeMs, 700);
+        final beforeChoice = session;
+        final choice = session.replay().prompt.correct;
+        final elapsed = timed ? const Duration(milliseconds: 500) : null;
+        Future<ColorSession> saveFirst(int activeMs) => source.saveColor(
+          beforeChoice,
+          choice,
+          elapsed: elapsed,
+          timingEligible: false,
+          activeMs: activeMs,
+        );
+        session = await saveFirst(1200);
+        expect((await saveFirst(1200)).activeMs, 1200);
+        await expectLater(
+          saveFirst(1300),
+          throwsA(isA<ColorSessionConflict>()),
+        );
         while (!session.replay().complete) {
           session = await source.saveColor(
             session,
