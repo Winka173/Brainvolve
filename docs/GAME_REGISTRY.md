@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Eleven premium memory games have verified gameplay in the debug preview and locked mobile release routes. The remaining 119 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Twelve premium memory games have verified gameplay in the debug preview and locked mobile release routes. The remaining 118 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -38,6 +38,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MEM12 | Memory | Reverse Sequence | Premium, locked | Reproduce an automatically presented digit sequence from last to first. |
 | MEM13 | Memory | Symbol Recall | Premium, locked | Classify individual geometric probes after a timed study set, distinguishing matching outlines with different interior marks. |
 | MEM14 | Memory | Story Recall | Premium, locked | Read a short story, answer concealed factual questions and compare each answer with its supporting passage. |
+| MEM15 | Memory | Word Recall | Premium, locked | Type the memorized words in any order after a delay, with accent-sensitive verification. |
 | PAT01 | Patterns | Pattern Matrix | Free | Three fixed tiers, independently unique shape, quantity and fill matrices, per-attribute explanations and saved answers. |
 | MUL01 | Multitasking | Dual Task | Free | Concurrent spatial matching and parity, separate accuracy, misses and timing metrics, untimed practice and saved pairs. |
 
@@ -264,6 +265,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Six original stories each have three factual questions in English and Vietnamese. Tiers vary passage length, time before recall and the number of details tested. [Passages](../lib/games/memory/story_recall_content.dart) · [Rules](../lib/games/memory/story_recall_rules.dart)
 - Score v1 is the rounded percentage of correct factual answers. The v18 archive preserves completed and active prompts. History groups each language separately. [Grading oracle](../test/story_recall_rules_test.dart) · [Transfer tests](../test/story_recall_storage_test.dart)
 - Chrome scored 9/10 after a deliberate miss, recovered the concealed question and reproduced Vietnamese practice. Android verified the release lock. [Reviewed result](audit-evidence/preview-story-recall-result-en.png) · [Vietnamese practice](audit-evidence/preview-story-recall-practice-vi-dark.png)
+
+## MEM15 Word Recall
+
+- Recall lists of four, six or eight words. The delay and count of shared initials increase with difficulty. Each deck uses distinct words from its own language. [Generation and spelling](../lib/games/memory/word_recall_rules.dart) · [Generator tests](../test/word_recall_rules_test.dart)
+- Score v1 measures unique recalled words across all lists. Vietnamese input supports decomposed accents and distinguishes spellings with different accents. Entries and locale survive v18 transfer. [Transfer test](../test/word_recall_storage_test.dart)
+- Chrome scored 15/16 with strict Vietnamese spelling review and exact partial recovery. Android verified the release lock. [Score](audit-evidence/preview-word-recall-result-en.png) · [Vietnamese practice](audit-evidence/preview-word-recall-practice-vi-dark.png)
 
 ## MUL01 Dual Task
 

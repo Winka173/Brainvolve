@@ -55,6 +55,8 @@ import '../../games/memory/sound_memory_rules.dart';
 import '../../games/memory/sound_memory_session.dart';
 import '../../games/memory/story_recall_rules.dart';
 import '../../games/memory/story_recall_session.dart';
+import '../../games/memory/word_recall_rules.dart';
+import '../../games/memory/word_recall_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -140,6 +142,7 @@ final class ProgressBackup {
     Iterable<ReverseSequenceSession>? reverseSequenceSessions,
     Iterable<SymbolRecallSession>? symbolRecallSessions,
     Iterable<StoryRecallSession>? storyRecallSessions,
+    Iterable<WordRecallSession>? wordRecallSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -180,6 +183,7 @@ final class ProgressBackup {
          reverseSequenceSessions,
          symbolRecallSessions,
          storyRecallSessions,
+         wordRecallSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -217,6 +221,7 @@ final class ProgressBackup {
              reverseSequenceSessions != null ||
              symbolRecallSessions != null ||
              storyRecallSessions != null ||
+             wordRecallSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -258,7 +263,8 @@ final class ProgressBackup {
     Iterable<FlashMemorySession>? flashMemorySessions,
     Iterable<ReverseSequenceSession>? reverseSequenceSessions,
     Iterable<SymbolRecallSession>? symbolRecallSessions,
-    Iterable<StoryRecallSession>? storyRecallSessions, {
+    Iterable<StoryRecallSession>? storyRecallSessions,
+    Iterable<WordRecallSession>? wordRecallSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -271,6 +277,9 @@ final class ProgressBackup {
        storyRecallSessions = storyRecallSessions == null
            ? null
            : List.unmodifiable(storyRecallSessions),
+       wordRecallSessions = wordRecallSessions == null
+           ? null
+           : List.unmodifiable(wordRecallSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -470,6 +479,7 @@ final class ProgressBackup {
     ReverseSequenceDeck.gameId,
     SymbolRecallDeck.gameId,
     StoryRecallDeck.gameId,
+    WordRecallDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -521,6 +531,7 @@ final class ProgressBackup {
   final List<ReverseSequenceSession>? reverseSequenceSessions;
   final List<SymbolRecallSession>? symbolRecallSessions;
   final List<StoryRecallSession>? storyRecallSessions;
+  final List<WordRecallSession>? wordRecallSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -582,6 +593,7 @@ final class ProgressBackup {
     ReverseSequenceDeck.gameId: ?reverseSequenceSessions,
     SymbolRecallDeck.gameId: ?symbolRecallSessions,
     StoryRecallDeck.gameId: ?storyRecallSessions,
+    WordRecallDeck.gameId: ?wordRecallSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -818,6 +830,7 @@ final class ProgressBackup {
     final reverseSequences = <ReverseSequenceSession>[];
     final symbolRecalls = <SymbolRecallSession>[];
     final storyRecalls = <StoryRecallSession>[];
+    final wordRecalls = <WordRecallSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -993,6 +1006,10 @@ final class ProgressBackup {
         storyRecalls.add(StoryRecallSession.decode(value));
         continue;
       }
+      if (value['game'] == WordRecallDeck.gameId) {
+        wordRecalls.add(WordRecallSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -1109,6 +1126,7 @@ final class ProgressBackup {
       games.contains(ReverseSequenceDeck.gameId) ? reverseSequences : null,
       games.contains(SymbolRecallDeck.gameId) ? symbolRecalls : null,
       games.contains(StoryRecallDeck.gameId) ? storyRecalls : null,
+      games.contains(WordRecallDeck.gameId) ? wordRecalls : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

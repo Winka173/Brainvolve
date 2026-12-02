@@ -302,6 +302,12 @@ final _storyRecalls = _ReferenceSessions(
   const StoryRecallConflict(),
 );
 
+final _wordRecalls = _ReferenceSessions(
+  WordRecallDeck.gameId,
+  WordRecallSession.decode,
+  const WordRecallConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

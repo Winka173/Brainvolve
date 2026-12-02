@@ -15,7 +15,7 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
                        '${ObjectRecallDeck.gameId}', '${NumberRecallDeck.gameId}', '${ColorRecallDeck.gameId}',
                        '${FaceNameDeck.gameId}', '${SoundMemoryDeck.gameId}', '${MemoryPathDeck.gameId}',
                        '${HiddenObjectsDeck.gameId}', '${FlashMemoryDeck.gameId}', '${ReverseSequenceDeck.gameId}',
-                       '${SymbolRecallDeck.gameId}', '${StoryRecallDeck.gameId}')
+                       '${SymbolRecallDeck.gameId}', '${StoryRecallDeck.gameId}', '${WordRecallDeck.gameId}')
       AND json_type(snapshot, '\$.activeMs') = 'integer'
       AND json_extract(snapshot, '\$.activeMs') BETWEEN 0 AND ${ActiveTrainingClock.maxMilliseconds}
     THEN json_extract(snapshot, '\$.activeMs') END
@@ -307,6 +307,10 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
         score: _storyRecalls._decodeRow(row).replay().points,
         timed: false,
       ),
+      GameDefinition.wordRecall => (
+        score: _wordRecalls._decodeRow(row).replay().points,
+        timed: false,
+      ),
       GameDefinition.shapeSequence => (
         score: _shapeSequences._decodeRow(row).replay().points,
         timed: false,
@@ -371,13 +375,15 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
       GameDefinition.words ||
       GameDefinition.anagram ||
       GameDefinition.faceName ||
-      GameDefinition.storyRecall
+      GameDefinition.storyRecall ||
+      GameDefinition.wordRecall
           when snapshot!['language'] == WordLanguage.english.name =>
         HistoryVariant.englishWords,
       GameDefinition.words ||
       GameDefinition.anagram ||
       GameDefinition.faceName ||
-      GameDefinition.storyRecall => HistoryVariant.vietnameseWords,
+      GameDefinition.storyRecall ||
+      GameDefinition.wordRecall => HistoryVariant.vietnameseWords,
       GameDefinition.soundMemory
           when snapshot!['mode'] == SoundMemoryMode.audio.name =>
         HistoryVariant.soundCues,

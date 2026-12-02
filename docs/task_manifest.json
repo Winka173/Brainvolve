@@ -18,11 +18,22 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 11,
+    "implementedPremiumGamesAwaitingAccess": 12,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "MEM15",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "source": "lib/games/memory/word_recall_screen.dart",
+      "evidence": "GAME_REGISTRY.md#mem15-word-recall",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 6000
+    },
     {
       "id": "MEM14",
       "access": "premium",
@@ -423,10 +434,10 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 306,
+    "automatedTestsPassed": 310,
     "latestVerificationDate": "2026-12-02",
     "generatedBoardsChecked": 15225,
-    "generatedDecksChecked": 87000,
+    "generatedDecksChecked": 93000,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
@@ -465,7 +476,8 @@
       "MEM11": {"hit": 47, "found": 47},
       "MEM12": {"hit": 21, "found": 22},
       "MEM13": {"hit": 78, "found": 78},
-      "MEM14": {"hit": 77, "found": 77}
+      "MEM14": {"hit": 77, "found": 77},
+      "MEM15": {"hit": 107, "found": 110}
     },
     "sharedCueRecallLineCoverage": {"hit": 54, "found": 55},
     "pureDomainCoverage": {
@@ -528,6 +540,7 @@
     "reverseSequence": "chrome_debug_preview_11_of_13_85_forward_penalty_exact_cue_and_partial_entry_recovery_vi_practice_android_release_lock",
     "symbolRecall": "chrome_debug_preview_15_of_16_94_exact_classification_recovery_undo_vi_lookalikes_android_release_lock",
     "storyRecall": "chrome_debug_preview_9_of_10_90_supporting_passages_exact_question_recovery_vi_practice_v18_locale_scores_android_release_lock",
+    "wordRecall": "chrome_debug_preview_15_of_16_94_typed_recovery_vi_accent_and_duplicate_checks_v18_locale_scores_android_release_lock",
     "playBilling": "isolated_android_emulator_connectivity_verified",
     "settingsRecovery": "verified_chrome_reload_android_force_stop_and_sqlite_v4_upgrade",
     "memoryDifficultySuggestion": "live_chrome_opt_in_after_three_real_completed_self_paced_results",
@@ -569,7 +582,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All 25 required free games are playable with Free Play and Practice. Eleven premium memory games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. Gameplay implementation remains for 119 premium games. Local Daily Training supports nine. No game has production acceptance.",
+      "evidence": "All 25 required free games are playable with Free Play and Practice. Twelve premium memory games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. Gameplay implementation remains for 118 premium games. Local Daily Training supports nine. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -641,7 +654,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "306 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Eleven premium games passed debug runtime and mobile release lock checks. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "310 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Twelve premium games passed debug runtime and mobile release lock checks. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -909,6 +922,15 @@
       "verification": "verified_live_chrome_numbered_downloads_and_native_windows_picker",
       "evidence": "Chrome downloaded 10001 tied results in 10000 and 1 row parts in both CSV and JSON offline and matched exact IDs, scores and durations. SQLite rejects a stale cursor after a second connection replaces history. Windows native dialog proposed and saved numbered names. Android retained ordinary export after migration. Multi-file restorable progress remains in AUD-004.",
       "report": "PRODUCTION_AUDIT.md#aud-044"
+    },
+    {
+      "id": "AUD-045",
+      "priority": "P2",
+      "title": "Word Recall exposed passive words as checkboxes and raised a browser input focus exception",
+      "status": "resolved",
+      "verification": "verified_chrome_accessibility_and_keyboard_regression",
+      "evidence": "Chrome exposed read-only words as checkboxes and reported an inactive text editing assertion after the last word. Plain text and a separate filled state removed both. Replayed keyboard input and Vietnamese practice completed without console exceptions.",
+      "report": "PRODUCTION_AUDIT.md#aud-045"
     }
   ],
   "nextTask": {
@@ -916,5 +938,6 @@
     "title": "Extend restorable progress backups past the single-file limit",
     "details": "Use the verified 10001-session boundary, with assessed sessions, unfinished games, Garden and progression. Design bounded raw backup parts as a validated set with a transactional restore. Numbered score-history CSV and JSON export has independent verification under AUD-044.",
     "handoff": "NEXT_ACTIONS.md"
-  }
+  },
+  "nextCatalogTask": {"id": "MEM16", "title": "Dual Memory", "handoff": "NEXT_ACTIONS.md"}
 }

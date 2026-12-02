@@ -57,6 +57,8 @@ import '../../games/memory/sound_memory_rules.dart';
 import '../../games/memory/sound_memory_session.dart';
 import '../../games/memory/story_recall_rules.dart';
 import '../../games/memory/story_recall_session.dart';
+import '../../games/memory/word_recall_rules.dart';
+import '../../games/memory/word_recall_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -291,6 +293,7 @@ final class MemorySqlStore
       reverseSequenceSessions: await _reverseSequences.export(db),
       symbolRecallSessions: await _symbolRecalls.export(db),
       storyRecallSessions: await _storyRecalls.export(db),
+      wordRecallSessions: await _wordRecalls.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -364,6 +367,12 @@ final class MemorySqlStore
       backup.storyRecallSessions,
       mode,
       _shouldAdvanceOrdered<StoryRecallSession>,
+    );
+    final wordRecall = await _wordRecalls.restore(
+      db,
+      backup.wordRecallSessions,
+      mode,
+      _shouldAdvanceOrdered<WordRecallSession>,
     );
     final symbolRecall = await _symbolRecalls.restore(
       db,
@@ -578,6 +587,7 @@ final class MemorySqlStore
       reverseSequence,
       symbolRecall,
       storyRecall,
+      wordRecall,
       dual,
       assessment,
     ];
