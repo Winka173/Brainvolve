@@ -5,6 +5,7 @@ import 'package:drift/drift.dart';
 
 import '../../games/attention/color_conflict_rules.dart';
 import '../../games/attention/color_conflict_session.dart';
+import '../../games/framework/active_training_clock.dart';
 import '../../games/framework/game_definition.dart';
 import '../../games/framework/reference_session.dart';
 import '../../games/language/word_builder_rules.dart';
@@ -371,10 +372,20 @@ final class MemorySqlStore
       ?active,
     ]) {
       final incoming = entry.session;
-      final stored = existing[incoming.id]?.session;
-      if (stored != null) {
+      final local = existing[incoming.id];
+      if (local != null) {
+        final stored = local.session;
         if (!_compatible(stored, incoming)) throw const BackupConflict();
-        if (stored.completedRounds >= incoming.completedRounds) continue;
+        if (stored.completedRounds > incoming.completedRounds) continue;
+        if (stored.completedRounds == incoming.completedRounds) {
+          final incomingTime = incoming.activeMs;
+          if (incomingTime == null || incomingTime <= (stored.activeMs ?? -1)) {
+            continue;
+          }
+          writes.add((session: incoming, completedMs: local.completedMs));
+          updated++;
+          continue;
+        }
         if (incoming.isComplete && activeId == incoming.id) activeId = null;
         updated++;
       } else {
@@ -410,10 +421,11 @@ final class MemorySqlStore
       batch.customStatement(
         '''
         INSERT INTO memory_sessions
-          (id, seed, generator_version, score_version, tier, self_paced, rounds, round_count, completed_ms)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+          (id, seed, generator_version, score_version, tier, self_paced, rounds, round_count, completed_ms, active_ms)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(id) DO UPDATE SET rounds = excluded.rounds,
-          round_count = excluded.round_count, completed_ms = excluded.completed_ms
+          round_count = excluded.round_count, completed_ms = excluded.completed_ms,
+          active_ms = excluded.active_ms
         ''',
         [
           session.id,
@@ -425,6 +437,7 @@ final class MemorySqlStore
           _encodeRounds(session.rounds),
           session.completedRounds,
           entry.completedMs,
+          session.activeMs,
         ],
       );
     }
@@ -440,12 +453,13 @@ final class MemorySqlStore
     required int seed,
     required MemoryTier tier,
     required bool selfPaced,
+    bool measureActiveTime = false,
   }) => _transaction((db) async {
     await db.customInsert(
       '''
       INSERT INTO memory_sessions
-        (id, seed, generator_version, score_version, tier, self_paced, rounds, round_count)
-      VALUES (lower(hex(randomblob(16))), ?, ?, ?, ?, ?, '[]', 0)
+        (id, seed, generator_version, score_version, tier, self_paced, rounds, round_count, active_ms)
+      VALUES (lower(hex(randomblob(16))), ?, ?, ?, ?, ?, '[]', 0, ?)
       ON CONFLICT DO NOTHING
       ''',
       variables: [
@@ -454,20 +468,27 @@ final class MemorySqlStore
         const Variable<int>(MemoryRoundResult.scoreVersion),
         Variable<String>(tier.name),
         Variable<int>(selfPaced ? 1 : 0),
+        Variable<int>(measureActiveTime ? 0 : null),
       ],
     );
     return (await active())!;
   });
 
   @override
-  Future<MemorySession> saveAnswer(MemorySession session, Set<int> answer) {
+  Future<MemorySession> saveAnswer(
+    MemorySession session,
+    Set<int> answer, {
+    int? activeMs,
+  }) {
     if (session.isComplete) throw StateError('The session is complete.');
+    if (activeMs != null) _checkActiveTime(session, activeMs);
     final next = MemorySession(
       id: session.id,
       seed: session.seed,
       tier: session.tier,
       selfPaced: session.selfPaced,
       rounds: [...session.rounds, answer],
+      activeMs: activeMs ?? session.activeMs,
     );
     final previousRounds = _encodeRounds(session.rounds);
     final nextRounds = _encodeRounds(next.rounds);
@@ -479,15 +500,16 @@ final class MemorySqlStore
       final updated = await db.customUpdate(
         '''
         UPDATE memory_sessions
-           SET rounds = ?, round_count = ?, completed_ms = ?
+           SET rounds = ?, round_count = ?, completed_ms = ?, active_ms = ?
          WHERE id = ? AND round_count = ? AND rounds = ? AND seed = ? AND tier = ?
            AND self_paced = ? AND generator_version = ? AND score_version = ?
-           AND completed_ms IS NULL
+           AND completed_ms IS NULL AND active_ms IS ?
         ''',
         variables: [
           Variable<String>(nextRounds),
           Variable<int>(next.completedRounds),
           Variable<int>(completedMs),
+          Variable<int>(next.activeMs),
           Variable<String>(session.id),
           Variable<int>(session.completedRounds),
           Variable<String>(previousRounds),
@@ -496,6 +518,7 @@ final class MemorySqlStore
           Variable<int>(session.selfPaced ? 1 : 0),
           const Variable<int>(MemoryBoard.generatorVersion),
           const Variable<int>(MemoryRoundResult.scoreVersion),
+          Variable<int>(session.activeMs),
         ],
       );
       if (updated == 1) {
@@ -517,6 +540,45 @@ final class MemorySqlStore
           saved.tier == next.tier &&
           saved.selfPaced == next.selfPaced &&
           _encodeRounds(saved.rounds) == nextRounds) {
+        return saved;
+      }
+      throw const MemorySessionConflict();
+    });
+  }
+
+  static void _checkActiveTime(MemorySession session, int activeMs) {
+    final base = session.activeMs;
+    if (base == null) throw StateError('Session time is unavailable.');
+    RangeError.checkValueInInterval(
+      activeMs,
+      base,
+      ActiveTrainingClock.maxMilliseconds,
+      'activeMs',
+    );
+  }
+
+  @override
+  Future<MemorySession> saveActiveTime(MemorySession session, int activeMs) {
+    if (session.isComplete) throw StateError('The session is complete.');
+    _checkActiveTime(session, activeMs);
+    return _transaction((db) async {
+      await db.customUpdate(
+        '''
+        UPDATE memory_sessions SET active_ms = ?
+        WHERE id = ? AND active_ms IS ? AND rounds = ? AND completed_ms IS NULL
+        ''',
+        variables: [
+          Variable<int>(activeMs),
+          Variable<String>(session.id),
+          Variable<int>(session.activeMs),
+          Variable<String>(_encodeRounds(session.rounds)),
+        ],
+      );
+      final saved = await _byId(session.id);
+      if (saved != null &&
+          saved.activeMs == activeMs &&
+          saved.completedRounds == session.completedRounds &&
+          _compatible(saved, session)) {
         return saved;
       }
       throw const MemorySessionConflict();
@@ -580,6 +642,7 @@ final class MemorySqlStore
       generatorVersion: row.read<int>('generator_version'),
       scoreVersion: row.read<int>('score_version'),
       rounds: decoded,
+      activeMs: row.readNullable<int>('active_ms'),
     );
   }
 }
@@ -588,7 +651,10 @@ final class _SessionDatabase extends GeneratedDatabase {
   _SessionDatabase(super.executor);
 
   @override
-  int get schemaVersion => 12;
+  int get schemaVersion => 13;
+
+  static const _activeTimeColumn =
+      'active_ms INTEGER CHECK (active_ms BETWEEN 0 AND ${ActiveTrainingClock.maxMilliseconds})';
 
   static const _createCompletionIndex = '''
     CREATE INDEX memory_completed_by_time ON memory_sessions (completed_ms DESC, sequence DESC)
@@ -613,6 +679,7 @@ final class _SessionDatabase extends GeneratedDatabase {
           rounds TEXT NOT NULL CHECK (length(rounds) <= 512 AND json_valid(rounds)),
           round_count INTEGER NOT NULL CHECK (round_count BETWEEN 0 AND ${MemoryRun.roundCount}),
           completed_ms INTEGER,
+          $_activeTimeColumn,
           CHECK ((round_count = ${MemoryRun.roundCount}) = (completed_ms IS NOT NULL))
         ) STRICT
       ''');
@@ -630,7 +697,7 @@ final class _SessionDatabase extends GeneratedDatabase {
       await _createDailyTraining();
     }),
     onUpgrade: (_, from, to) => transaction(() async {
-      if (from < 1 || from >= 12 || to != 12) {
+      if (from < 1 || from >= 13 || to != 13) {
         throw StateError('Unsupported progress database schema.');
       }
       if (from == 1) {
@@ -668,7 +735,12 @@ final class _SessionDatabase extends GeneratedDatabase {
         await _creditOlderCompletions(this);
       }
       if (from < 9) await _createDailyTraining();
-      await _createReferenceSessions(_ReferenceScope.additionAssessment);
+      if (from < 12) {
+        await _createReferenceSessions(_ReferenceScope.additionAssessment);
+      }
+      await customStatement(
+        'ALTER TABLE memory_sessions ADD COLUMN $_activeTimeColumn',
+      );
     }),
   );
 

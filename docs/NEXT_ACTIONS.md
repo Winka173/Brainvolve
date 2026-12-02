@@ -9,8 +9,8 @@ Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Gri
 ## Advance the shared framework and reference acceptance
 
 1. Run `flutter pub get --offline`, `flutter gen-l10n`, and `flutter test --no-pub --coverage --reporter expanded` at the workspace root. Use ordinary `flutter pub get` if the pub cache is empty. The verified versions are Flutter 3.44.9 and Dart 3.12.2. Keep the Windows release build and the Flutter native test run sequential because both use the SQLite native asset staging directory.
-2. All ten reference screens share checkpoint serialization and typed failure recovery. Pattern Matrix and Dual Task retain the exact pending operation for retry. Shared setup, pause and result orchestration still needs work. Keep the per-game scoring clocks independent. [Lifecycle finding](PRODUCTION_AUDIT.md#aud-037)
-3. Implement shared active training time for a reference game and its basic Insights totals. Use a monotonic clock only while an eligible session is open and active. Stop the clock on pause, background, navigation and completion. Retain measured time across process restart and mark unmeasured legacy sessions as unavailable. Validate that hidden time and duplicate writes cannot increase totals. [Lifecycle finding](PRODUCTION_AUDIT.md#aud-037) · [Insights finding](PRODUCTION_AUDIT.md#aud-028)
+2. All ten reference screens share checkpoint serialization and typed failure recovery. Pattern Matrix, Dual Task and Memory Grid retain the exact pending operation for retry. Shared setup, pause and result orchestration still needs work. Keep the per-game scoring clocks independent. [Lifecycle finding](PRODUCTION_AUDIT.md#aud-037)
+3. Add active milliseconds to the free versioned CSV/JSON history snapshot, preserve unknown time for older and unmeasured sessions, and compare downloaded files with Insights. Memory Grid already saves elapsed board time through pause and restart and includes it in v8 progress backups. Extend the clock contract to other references after the export check. [Insights finding](PRODUCTION_AUDIT.md#aud-028) · [Storage contract](STORAGE_AND_MIGRATIONS.md#active-training-time)
 4. Verify notification permission, delivery and cancellation on Apple hardware after compiling the runner on macOS. Android reminder evidence and the Chrome unsupported-state check are under AUD-041. Keep future assessment measures separate from ordinary play and validate comparable conditions before adding skills. [Onboarding finding](PRODUCTION_AUDIT.md#aud-041) · [Assessment scoring](SCORING_MODEL.md#arithmetic-assessment)
 5. Extend the verified Memory Grid and Quick Addition advisory policies after human calibration. Chrome verifies promotion, manual override and recovery from real Quick Addition play. [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md)
 6. Review each playable game against the §23 reference acceptance gates before expanding beyond the ten reference titles. Comparable score trends and broader modes remain open. [Reference review matrix](REFERENCE_ACCEPTANCE.md)
@@ -34,6 +34,7 @@ dart run tools/validation/replay_dual_task.dart 79 standard
 flutter build apk --release --no-pub --target-platform android-arm64,android-x64
 adb -s emulator-5558 install -r build/app/outputs/flutter-apk/app-release.apk
 python tools/qa/android_smoke.py --emulator emulator-5558
+python tools/qa/android_smoke.py --emulator emulator-5558 --observe-active-time
 python tools/qa/logic_grid_smoke.py --emulator emulator-5558 --guided
 python tools/qa/color_conflict_smoke.py --emulator emulator-5558
 python tools/qa/quick_addition_smoke.py --emulator emulator-5558
@@ -49,6 +50,7 @@ python tools/qa/settings_smoke.py --emulator emulator-5558
 python tools/qa/feedback_audio_smoke.py --emulator emulator-5558
 python tools/qa/history_smoke.py --emulator emulator-5558 --export
 python tools/qa/primary_navigation_smoke.py --emulator emulator-5558
+python tools/qa/primary_navigation_smoke.py --emulator emulator-5558 --require-active-time
 python tools/qa/training_setup_smoke.py --emulator emulator-5558
 python tools/qa/training_reminder_smoke.py --emulator emulator-5558
 python tools/qa/garden_smoke.py --backup --emulator emulator-5558
@@ -58,6 +60,7 @@ python tools/qa/probe_native_billing.py --emulator emulator-5558
 python tools/qa/android_backup_smoke.py --emulator emulator-5558 --require-completed MEM01 LOG01 ATT02 MAT01 SPA01 SPD01 LAN01 PRB02 PAT01 MUL01
 python tools/qa/android_backup_smoke.py --emulator emulator-5558 --require-completed MEM01 LOG01 --require-progression
 python tools/qa/android_backup_smoke.py --emulator emulator-5558 --require-assessment
+python tools/qa/android_backup_smoke.py --emulator emulator-5558 --require-active-time
 python tools/build_web.py
 python tools/qa/web_smoke.py
 python tools/qa/web_smoke.py --browser msedge
@@ -80,6 +83,7 @@ python tools/qa/feedback_audio_smoke.py
 python tools/qa/history_smoke.py
 python tools/qa/local_reset_smoke.py
 python tools/qa/primary_navigation_smoke.py
+python tools/qa/training_time_smoke.py
 python tools/qa/training_setup_smoke.py
 python tools/qa/training_reminder_smoke.py
 python tools/qa/garden_smoke.py --backup

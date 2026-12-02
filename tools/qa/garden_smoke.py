@@ -62,7 +62,7 @@ def backup_round_trip(page, browser, url, evidence):
         press(page, "Save backup file")
     raw = downloaded.value.path().read_bytes()
     envelope = json.loads(raw)
-    assert envelope["version"] in (5, 6)
+    assert envelope["version"] == 8
     assert envelope["sha256"] == hashlib.sha256(envelope["payload"].encode()).hexdigest()
     payload = json.loads(envelope["payload"])
     assert payload["garden"]["skills"] == 1

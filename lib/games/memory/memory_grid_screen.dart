@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/active_training_clock.dart';
 import '../framework/session_storage_state.dart';
 import 'memory_board_view.dart';
 import 'memory_difficulty_advisor.dart';
@@ -15,9 +16,14 @@ import 'memory_session_store.dart';
 enum _Phase { loading, setup, preview, recall, feedback, results }
 
 class MemoryGridScreen extends StatefulWidget {
-  const MemoryGridScreen({super.key, required this.sessionStore});
+  const MemoryGridScreen({
+    super.key,
+    required this.sessionStore,
+    this.elapsedMilliseconds,
+  });
 
   final MemorySessionStore sessionStore;
+  final int Function()? elapsedMilliseconds;
 
   @override
   State<MemoryGridScreen> createState() => _MemoryGridScreenState();
@@ -26,6 +32,9 @@ class MemoryGridScreen extends StatefulWidget {
 class _MemoryGridScreenState
     extends SessionStorageState<MemoryGridScreen, MemorySessionConflict> {
   final _clock = Stopwatch();
+  late final _trainingTime = ActiveTrainingClock(
+    elapsedMilliseconds: widget.elapsedMilliseconds,
+  );
   final _selected = <int>{};
   late final AppLifecycleListener _lifecycle;
   _Phase _phase = _Phase.loading;
@@ -59,7 +68,7 @@ class _MemoryGridScreenState
     super.initState();
     _lifecycle = AppLifecycleListener(
       onStateChange: (state) {
-        if (state != AppLifecycleState.resumed) _pause();
+        if (state != AppLifecycleState.resumed) unawaited(_pause());
       },
     );
     unawaited(_load());
@@ -68,6 +77,7 @@ class _MemoryGridScreenState
   @override
   void dispose() {
     _timer?.cancel();
+    _trainingTime.stop();
     _lifecycle.dispose();
     super.dispose();
   }
@@ -75,6 +85,7 @@ class _MemoryGridScreenState
   Future<void> _load() => storeSession(() async {
     _timer?.cancel();
     _clock.stop();
+    _trainingTime.restore(null);
     _previewGeneration++;
     setState(() {
       _phase = _Phase.loading;
@@ -119,6 +130,7 @@ class _MemoryGridScreenState
   void _openSession(MemorySession session, {required bool restored}) {
     _practice = false;
     _session = session;
+    _trainingTime.restore(session.activeMs);
     _run = session.toRun();
     _tier = session.tier;
     _selfPaced = session.selfPaced;
@@ -129,7 +141,7 @@ class _MemoryGridScreenState
 
   Future<void> _write(Future<void> Function() operation) async {
     if (storageLocked) return;
-    await storeSession(operation);
+    await storeSession(operation, retainForRetry: true);
   }
 
   Future<void> _startSession() => _write(() async {
@@ -137,6 +149,7 @@ class _MemoryGridScreenState
       seed: Random().nextInt(MemoryBoard.maxSeed) + 1,
       tier: _tier,
       selfPaced: _selfPaced,
+      measureActiveTime: true,
     );
     if (!mounted) return;
     setState(
@@ -147,6 +160,7 @@ class _MemoryGridScreenState
 
   void _startPractice() => setState(() {
     _practice = true;
+    _trainingTime.restore(null);
     _restored = false;
     _prepareBoard();
   });
@@ -162,15 +176,18 @@ class _MemoryGridScreenState
   }
 
   void _schedulePreview() {
-    if (!_timed || _paused) return;
+    if (_paused) return;
     final generation = ++_previewGeneration;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted ||
           _paused ||
-          _phase != _Phase.preview ||
+          !_appInForeground ||
+          (_phase != _Phase.preview && _phase != _Phase.recall) ||
           generation != _previewGeneration) {
         return;
       }
+      _trainingTime.start();
+      if (!_timed || _phase != _Phase.preview) return;
       _clock
         ..reset()
         ..start();
@@ -186,7 +203,7 @@ class _MemoryGridScreenState
     setState(() => _phase = _Phase.recall);
   }
 
-  void _pause() {
+  Future<void> _pause() async {
     if (!_isPlaying || _paused) return;
     _timer?.cancel();
     _previewGeneration++;
@@ -195,15 +212,28 @@ class _MemoryGridScreenState
       final remaining = _remaining - _clock.elapsed;
       _remaining = remaining.isNegative ? Duration.zero : remaining;
     }
+    final activeMs = _trainingTime.stop();
     setState(() => _paused = true);
+    final session = _session;
+    if (session == null ||
+        activeMs == null ||
+        activeMs == session.activeMs ||
+        storageLocked) {
+      return;
+    }
+    await _write(() async {
+      final saved = await widget.sessionStore.saveActiveTime(session, activeMs);
+      if (mounted) _session = saved;
+    });
   }
 
   void _resume() {
+    if (!_appInForeground || storageLocked) return;
     setState(() {
       _paused = false;
       _restored = false;
     });
-    if (_phase == _Phase.preview) _schedulePreview();
+    _schedulePreview();
   }
 
   Future<void> _leave({bool discard = false}) async {
@@ -214,8 +244,9 @@ class _MemoryGridScreenState
     }
     final removesSession = discard || _practice;
     final alreadyPaused = _paused;
-    _pause();
     _confirmingExit = true;
+    await _pause();
+    if (!mounted) return;
     final copy = AppLocalizations.of(context);
     final leave = await showDialog<bool>(
       context: context,
@@ -271,8 +302,15 @@ class _MemoryGridScreenState
       FeedbackAudio.play(context, cue);
       return;
     }
+    final session = _session!;
+    final answer = Set<int>.of(_selected);
+    final activeMs = _trainingTime.stop();
     await _write(() async {
-      final saved = await widget.sessionStore.saveAnswer(_session!, _selected);
+      final saved = await widget.sessionStore.saveAnswer(
+        session,
+        answer,
+        activeMs: activeMs,
+      );
       if (!mounted) return;
       setState(() {
         _session = saved;
@@ -672,7 +710,12 @@ class _MemoryGridScreenState
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ),
-          if (notice != SessionSaveStatus.failed)
+          if (notice == SessionSaveStatus.failed)
+            TextButton(
+              onPressed: retryStoredSession,
+              child: Text(copy.retrySavingProgress),
+            )
+          else
             TextButton(onPressed: _load, child: Text(copy.reloadSession)),
         ],
       ),

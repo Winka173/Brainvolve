@@ -244,7 +244,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All ten references recover saved play and results. Verified v6 archives carry Mind Garden, Journey and Daily Training. Version 7 adds an independent assessment scope, restored in Chrome and Android DocumentsUI. Older archives retain omitted scopes. Transactional local reset and the v11-to-v12 migration passed. Production-wide storage remains open.",
+      "evidence": "All ten references recover saved play and results. Scoped v6 and v7 archives carry progression and independent assessments. A real v8 file carried measured Memory Grid time into a fresh Chrome profile. Schema v13 retained v12 game results and checkpoints. Production-wide storage remains open.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -436,7 +436,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "reproduced_and_retested",
-      "evidence": "Indexed history replays raw results and supports bounded paging. Chrome verified a real 500/500, matching CSV and JSON, and accurate 7-, 30- and 365-day completed activity, including two offline window changes. Android wrote matching exports through DocumentsUI and recovered 10 saved completions on one active day. Duration, comparable score trends, heatmaps, per-round CSV metrics and large-history partitioning remain.",
+      "evidence": "Indexed history replays scores and reports 7-, 30- and 365-day activity. Chrome recorded 2,748 ms of measured Memory Grid time in a real 500/500, refreshed offline and restored the same time in a Vietnamese profile from v8. Android reported 25 seconds measured in 1 of 14 completions after force-stop. Further game coverage, CSV/JSON duration, comparable score trends, heatmaps and broader metrics remain.",
       "report": "PRODUCTION_AUDIT.md#aud-028"
     },
     {
@@ -508,7 +508,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_in_reference_slice",
-      "evidence": "All ten reference screens share checkpoint operation serialization and recovery. Chrome replayed all ten migrated paths across release builds. The Android emulator recovered Color Conflict, Quick Addition, Water Sort, Pattern Matrix, Dual Task and Logic Grid at 100/100 and Memory Grid at 500/500. Setup, pause and result orchestration remain independent.",
+      "evidence": "All ten reference screens share checkpoint serialization and recovery. Memory Grid uses a shared monotonic clock and saves absolute time on pause and answer. A deterministic widget test excluded paused, background and feedback time and retained exactly 13,000 ms. Android recovered the same board and a scored completion after backgrounding and force-stop. Setup, pause and result orchestration and time coverage for the other nine games remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-037"
     },
     {
@@ -545,9 +545,9 @@
     }
   ],
   "nextTask": {
-    "id": "AUD-037",
-    "title": "Measure active training time in a reference session",
-    "details": "Collect monotonic active time only during an eligible reference game session. Exclude background, pause and navigation time. Persist the measurement across interruption, preserve unknown values for legacy sessions and verify readable basic Insights totals.",
+    "id": "AUD-028",
+    "title": "Expose measured duration in personal history exports",
+    "details": "Carry Memory Grid active milliseconds through the free CSV/JSON history export, with an explicit missing value for legacy and unmeasured games and a versioned export contract. Retest downloaded and native files against Insights. Then extend measurement to additional references without changing their scoring clocks.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

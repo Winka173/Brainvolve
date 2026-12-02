@@ -185,7 +185,8 @@ final class ProgressBackup {
   }
 
   static const format = 'cognivia-progress';
-  static const latestVersion = 7;
+  static const latestVersion = 8;
+  static const assessmentVersion = 7;
   static const progressionVersion = 6;
   static const gardenVersion = 5;
   static const scopedVersion = 4;
@@ -219,6 +220,9 @@ final class ProgressBackup {
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
   final bool _scoped;
+  late final bool _hasActiveTime = entries.any(
+    (entry) => entry.session.activeMs != null,
+  );
   late final Map<String, List<ReferenceSession>> _referenceGames = {
     LogicPuzzle.gameId: ?logicSessions,
     ColorConflictDeck.gameId: ?colorSessions,
@@ -231,8 +235,10 @@ final class ProgressBackup {
     DualRun.gameId: ?dualSessions,
   };
 
-  int get version => additionAssessments != null
+  int get version => _hasActiveTime
       ? latestVersion
+      : additionAssessments != null
+      ? assessmentVersion
       : progression != null
       ? progressionVersion
       : garden != null
@@ -287,12 +293,13 @@ final class ProgressBackup {
               (selection.toList()..sort()),
           ],
           'completedMs': entry.completedMs,
+          if (_hasActiveTime) 'activeMs': entry.session.activeMs,
         },
       for (final list in _referenceGames.values)
         for (final session in list) session.toRow(),
     ];
     final payload = jsonEncode(
-      _scoped
+      version >= scopedVersion
           ? {
               'games': coveredGames.toList(),
               'sessions': rows,
@@ -354,21 +361,26 @@ final class ProgressBackup {
               decoded.containsKey('garden'));
       final hasProgression =
           version == progressionVersion ||
-          (version == latestVersion &&
+          (version >= assessmentVersion &&
               decoded is Map &&
               decoded.containsKey('progression'));
+      final hasAssessment =
+          version == assessmentVersion ||
+          (version == latestVersion &&
+              decoded is Map &&
+              decoded.containsKey('assessment'));
       final scope = _record(decoded, {
         'games',
         'sessions',
         if (hasGarden) 'garden',
         if (hasProgression) 'progression',
-        if (version == latestVersion) 'assessment',
+        if (hasAssessment) 'assessment',
       });
       garden = hasGarden ? GardenBackup.decode(scope['garden']) : null;
       progression = hasProgression
           ? ProgressionBackup.decode(scope['progression'])
           : null;
-      additionAssessments = version == latestVersion
+      additionAssessments = hasAssessment
           ? _decodeAdditionAssessments(scope['assessment'])
           : null;
       final listed = scope['games'];
@@ -447,7 +459,7 @@ final class ProgressBackup {
         dual.add(DualSession.decode(value));
         continue;
       }
-      final row = _record(value, const {
+      final row = _record(value, {
         'game',
         'id',
         'seed',
@@ -457,6 +469,7 @@ final class ProgressBackup {
         'scoreVersion',
         'rounds',
         'completedMs',
+        if (version == latestVersion) 'activeMs',
       });
       final id = row['id'];
       final seed = row['seed'];
@@ -480,9 +493,14 @@ final class ProgressBackup {
           generatorVersion: row['generatorVersion'],
           scoreVersion: row['scoreVersion'],
           rounds: row['rounds'],
+          activeMs: row['activeMs'],
         ),
         completedMs: completedMs as int?,
       ));
+    }
+    if (version == latestVersion &&
+        !memory.any((entry) => entry.session.activeMs != null)) {
+      throw const FormatException('Missing measured session time.');
     }
     return ProgressBackup._(
       memory,

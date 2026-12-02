@@ -38,11 +38,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(copy.activitySessionsTotal(2)), findsOneWidget);
     expect(find.text(copy.activityDays(1)), findsOneWidget);
+    expect(find.text(copy.activityActiveTime(1, 34)), findsOneWidget);
+    expect(find.text(copy.activityTimeCoverage(1, 2)), findsOneWidget);
     final row = find.text(copy.historyExportCount(2));
     await tester.scrollUntilVisible(row, 140);
     expect(row, findsOneWidget);
     final year = find.text(copy.activityWindow(365));
     await tester.ensureVisible(year);
+    await tester.pumpAndSettle();
     await tester.tap(year);
     await tester.pumpAndSettle();
     expect(find.text(copy.activityEmpty), findsOneWidget);
@@ -66,7 +69,14 @@ class _ActivityStore implements GameHistoryStore {
     requested.add(window);
     if (requested.length == 1) throw StateError('test storage failure');
     return window == HistoryWindow.week
-        ? [(date: DateTime(2026, 3, 3), completions: 2)]
+        ? [
+            (
+              date: DateTime(2026, 3, 3),
+              completions: 2,
+              measuredSessions: 1,
+              activeMs: 94000,
+            ),
+          ]
         : [];
   }
 

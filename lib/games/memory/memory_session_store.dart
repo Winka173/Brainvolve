@@ -1,3 +1,4 @@
+import '../framework/active_training_clock.dart';
 import 'memory_grid_rules.dart';
 
 abstract interface class MemorySessionStore {
@@ -9,9 +10,15 @@ abstract interface class MemorySessionStore {
     required int seed,
     required MemoryTier tier,
     required bool selfPaced,
+    bool measureActiveTime = false,
   });
 
-  Future<MemorySession> saveAnswer(MemorySession session, Set<int> answer);
+  Future<MemorySession> saveAnswer(
+    MemorySession session,
+    Set<int> answer, {
+    int? activeMs,
+  });
+  Future<MemorySession> saveActiveTime(MemorySession session, int activeMs);
   Future<void> discard(MemorySession session);
 }
 
@@ -26,9 +33,18 @@ final class MemorySession {
     required this.tier,
     required this.selfPaced,
     required Iterable<Set<int>> rounds,
+    this.activeMs,
   }) : rounds = List.unmodifiable(rounds.map(Set<int>.unmodifiable)) {
     if (!_validId.hasMatch(id)) throw ArgumentError.value(id, 'id');
     RangeError.checkValueInInterval(seed, 1, MemoryBoard.maxSeed, 'seed');
+    if (activeMs case final milliseconds?) {
+      RangeError.checkValueInInterval(
+        milliseconds,
+        0,
+        ActiveTrainingClock.maxMilliseconds,
+        'activeMs',
+      );
+    }
     RangeError.checkValueInInterval(
       this.rounds.length,
       0,
@@ -52,11 +68,13 @@ final class MemorySession {
     required Object? generatorVersion,
     required Object? scoreVersion,
     required Object? rounds,
+    Object? activeMs,
   }) {
     if (generatorVersion != MemoryBoard.generatorVersion ||
         scoreVersion != MemoryRoundResult.scoreVersion ||
         rounds is! List ||
-        rounds.length > MemoryRun.roundCount) {
+        rounds.length > MemoryRun.roundCount ||
+        (activeMs != null && activeMs is! int)) {
       throw const FormatException('Unsupported Memory Grid checkpoint.');
     }
     final selections = <Set<int>>[];
@@ -79,6 +97,7 @@ final class MemorySession {
         tier: MemoryTier.values.byName(tier),
         selfPaced: selfPaced,
         rounds: selections,
+        activeMs: activeMs as int?,
       );
     } on ArgumentError {
       throw const FormatException('Invalid saved Memory Grid session.');
@@ -90,6 +109,7 @@ final class MemorySession {
   final MemoryTier tier;
   final bool selfPaced;
   final List<Set<int>> rounds;
+  final int? activeMs;
 
   int get completedRounds => rounds.length;
   bool get isComplete => completedRounds == MemoryRun.roundCount;

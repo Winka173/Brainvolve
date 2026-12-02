@@ -4,6 +4,8 @@ import 'package:cognivia/core/storage/backup_files_native.dart';
 import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/games/memory/memory_board_view.dart';
 import 'package:cognivia/games/memory/memory_grid_rules.dart';
+import 'package:cognivia/games/memory/memory_grid_screen.dart';
+import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -102,6 +104,72 @@ void main() {
   late MemorySqlStore store;
   setUp(() => store = MemorySqlStore(NativeDatabase.memory()));
   tearDown(() => store.close());
+
+  testWidgets(
+    'active time excludes pause, background and between-round feedback',
+    (tester) async {
+      var tick = 0;
+      Future<void> mount() async {
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: MemoryGridScreen(
+              sessionStore: store,
+              elapsedMilliseconds: () => tick,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      await mount();
+      await press(tester, 'Self-paced preview');
+      await press(tester, 'Start session');
+      tick += 2000;
+      await tester.tap(find.byTooltip('Pause'));
+      await tester.pumpAndSettle();
+      expect((await store.active())!.activeMs, 2000);
+      tick += 35000;
+      await press(tester, 'Resume');
+      tick += 1000;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      tick += 45000;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+      expect((await store.active())!.activeMs, 3000);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await mount();
+      tick += 50000;
+      await press(tester, 'Resume');
+      for (var round = 1; round <= MemoryRun.roundCount; round++) {
+        tick += 1500;
+        final targets = readTargets(9);
+        await press(tester, 'Hide marks');
+        tick += 500;
+        for (final target in targets) {
+          await selectCell(tester, target);
+        }
+        await press(tester, 'Check answer');
+        tick += 60000;
+        await press(
+          tester,
+          round == MemoryRun.roundCount ? 'See results' : 'Next round',
+        );
+      }
+      final result = (await store.latestResult())!;
+      expect(result.toRun().score, 500);
+      expect(result.activeMs, 13000);
+    },
+  );
 
   testWidgets(
     'an unavailable store allows practice and offers a working retry',

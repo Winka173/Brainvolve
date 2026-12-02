@@ -6,6 +6,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
     required int seed,
     required MemoryTier tier,
     required bool selfPaced,
+    bool measureActiveTime = false,
   });
 
   @override
@@ -191,6 +192,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
         seed: seed,
         tier: MemoryTier.starter,
         selfPaced: true,
+        measureActiveTime: true,
       )).id,
       GameDefinition.logic => (await startLogic(
         seed: seed,

@@ -101,6 +101,7 @@ void main() {
             legacy.execute('DROP TABLE training_rewards');
             legacy.execute('DROP TABLE daily_training');
             legacy.execute('DROP TABLE addition_assessment_v1_sessions');
+            legacy.execute('ALTER TABLE memory_sessions DROP COLUMN active_ms');
             legacy.execute('PRAGMA user_version = 3');
           },
         ),
@@ -141,6 +142,7 @@ void main() {
           legacy.execute('DROP TABLE training_rewards');
           legacy.execute('DROP TABLE daily_training');
           legacy.execute('DROP TABLE addition_assessment_v1_sessions');
+          legacy.execute('ALTER TABLE memory_sessions DROP COLUMN active_ms');
           legacy.execute('PRAGMA user_version = 4');
         },
       ),
@@ -185,6 +187,7 @@ void main() {
           setup: (legacy) {
             _removeTrainingSettings(legacy.execute);
             legacy.execute('DROP TABLE addition_assessment_v1_sessions');
+            legacy.execute('ALTER TABLE memory_sessions DROP COLUMN active_ms');
             legacy.execute('PRAGMA user_version = 10');
           },
         ),

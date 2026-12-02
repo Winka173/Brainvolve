@@ -31,11 +31,15 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
         VALUES ${bounds.join(', ')}
       )
       SELECT
-        (SELECT count(*) FROM memory_sessions
-         WHERE completed_ms >= start_ms AND completed_ms < end_ms) +
+        count(memory_sessions.completed_ms) +
         (SELECT count(*) FROM reference_sessions
-         WHERE completed_ms >= start_ms AND completed_ms < end_ms) AS completions
-      FROM day_bounds ORDER BY day_index
+         WHERE completed_ms >= start_ms AND completed_ms < end_ms) AS completions,
+        count(memory_sessions.active_ms) AS measured_sessions,
+        sum(memory_sessions.active_ms) AS active_ms
+      FROM day_bounds
+      LEFT JOIN memory_sessions
+        ON memory_sessions.completed_ms >= start_ms AND memory_sessions.completed_ms < end_ms
+      GROUP BY day_index ORDER BY day_index
       ''',
           variables: [
             for (var index = 0; index < days.length; index++) ...[
@@ -49,7 +53,12 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
         .get();
     return List.unmodifiable([
       for (var index = 0; index < days.length; index++)
-        (date: days[index], completions: rows[index].read<int>('completions')),
+        (
+          date: days[index],
+          completions: rows[index].read<int>('completions'),
+          measuredSessions: rows[index].read<int>('measured_sessions'),
+          activeMs: rows[index].readNullable<int>('active_ms'),
+        ),
     ]);
   }
 
@@ -80,12 +89,12 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
     const memoryProjection = '''
       SELECT 0 AS source, sequence, 'MEM01' AS game, id, completed_ms,
         seed, generator_version, score_version, tier, self_paced, rounds,
-        round_count, NULL AS snapshot, 0 AS revision
+        round_count, NULL AS snapshot, 0 AS revision, active_ms
       FROM memory_sessions WHERE completed_ms IS NOT NULL
     ''';
     const referenceProjection = '''
       SELECT 1 AS source, sequence, game, id, completed_ms,
-        NULL, NULL, NULL, NULL, NULL, NULL, NULL, snapshot, revision
+        NULL, NULL, NULL, NULL, NULL, NULL, NULL, snapshot, revision, NULL
       FROM reference_sessions WHERE completed_ms IS NOT NULL
     ''';
     final sources = [

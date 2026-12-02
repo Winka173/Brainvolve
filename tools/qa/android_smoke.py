@@ -12,7 +12,7 @@ COMPONENT = f"{PACKAGE}/.MainActivity"
 DUMP_PATH = "/data/local/tmp/cognivia-audit.xml"
 
 
-def run(serial, evidence):
+def run(serial, evidence, observe_active_time=False):
     def adb(*args):
         return subprocess.run(
             ["adb", "-s", serial, *args],
@@ -76,6 +76,7 @@ def run(serial, evidence):
             raise AssertionError("Use a clean QA profile or finish its saved session before running this check.")
         toggle = next(label for label in controls if label.startswith("Self-paced preview"))
         tap(controls, toggle)
+        started = time.monotonic()
         tap(ui(), "Start session")
 
         for number in range(1, 6):
@@ -85,6 +86,16 @@ def run(serial, evidence):
             assert len(targets) == 3, targets
             if number == 1:
                 take("preview")
+                if observe_active_time:
+                    adb("shell", "input", "keyevent", "KEYCODE_HOME")
+                    time.sleep(7)
+                    tap(cold_open(), "Play Memory Grid")
+                    saved = ui()
+                    assert "Saved session · Round 1 of 5" in saved, list(saved)
+                    tap(saved, "Resume")
+                    preview = ui()
+                    assert [label.removesuffix(", marked") for label in preview
+                            if label.endswith(", marked")] == targets
             tap(preview, "Hide marks")
             recall = ui()
             assert not any(label.endswith(", marked") for label in recall), list(recall)
@@ -115,6 +126,8 @@ def run(serial, evidence):
                 assert {label for label in resumed if label.endswith(", marked")} == expected
 
         results = ui()
+        if observe_active_time:
+            print(f"Android emulator: Memory Grid completed in {time.monotonic() - started:.1f} s wall time, including seven seconds on Home and two process restarts.", flush=True)
         assert any("500 / 500" in label for label in results), list(results)
         assert any("15 / 15" in label for label in results), list(results)
         take("results")
@@ -142,12 +155,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--emulator", required=True)
     parser.add_argument("--evidence", default="build/audit-evidence")
+    parser.add_argument("--observe-active-time", action="store_true")
     args = parser.parse_args()
     if not re.fullmatch(r"emulator-\d+", args.emulator):
         raise SystemExit("Choose an Android emulator serial, such as emulator-5558.")
     evidence = Path(args.evidence)
     evidence.mkdir(parents=True, exist_ok=True)
-    run(args.emulator, evidence)
+    run(args.emulator, evidence, args.observe_active_time)
 
 
 if __name__ == "__main__":

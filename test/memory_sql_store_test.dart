@@ -1,6 +1,8 @@
 import 'dart:io';
 
+import 'package:cognivia/core/storage/game_history.dart';
 import 'package:cognivia/core/storage/memory_sql_store.dart';
+import 'package:cognivia/core/storage/progress_backup.dart';
 import 'package:cognivia/games/memory/memory_grid_rules.dart';
 import 'package:cognivia/games/memory/memory_session_store.dart';
 import 'package:drift/native.dart';
@@ -25,6 +27,101 @@ void main() {
 
   Future<MemorySession> start() =>
       store.start(seed: 23, tier: MemoryTier.standard, selfPaced: true);
+
+  test(
+    'v12 migration preserves an unmeasured completion and checkpoint',
+    () async {
+      var completed = await start();
+      while (!completed.isComplete) {
+        completed = await store.saveAnswer(
+          completed,
+          completed.toRun().board.targets,
+        );
+      }
+      final checkpoint = await store.saveAnswer(await start(), {2});
+      await store.close();
+      store = MemorySqlStore(
+        NativeDatabase(
+          file,
+          setup: (database) {
+            database.execute(
+              'ALTER TABLE memory_sessions DROP COLUMN active_ms',
+            );
+            database.execute('PRAGMA user_version = 12');
+          },
+        ),
+      );
+      expect((await store.latestResult())!.id, completed.id);
+      expect((await store.latestResult())!.toRun().score, 500);
+      expect((await store.active())!.rounds, checkpoint.rounds);
+      expect((await store.active())!.activeMs, isNull);
+      final activity = await store.historyActivity(
+        HistoryWindow.week,
+        asOf: DateTime.now(),
+      );
+      expect(activity.first.completions, 1);
+      expect(activity.first.measuredSessions, 0);
+      expect(activity.first.activeMs, isNull);
+    },
+  );
+
+  test(
+    'measured time survives reopening and repeated writes do not add it',
+    () async {
+      final initial = await store.start(
+        seed: 21,
+        tier: MemoryTier.starter,
+        selfPaced: true,
+        measureActiveTime: true,
+      );
+      expect(initial.activeMs, 0);
+      final paused = await store.saveActiveTime(initial, 1830);
+      expect((await store.saveActiveTime(initial, 1830)).activeMs, 1830);
+      await expectLater(
+        store.saveActiveTime(initial, 2600),
+        throwsA(isA<MemorySessionConflict>()),
+      );
+      await store.close();
+      store = MemorySqlStore(NativeDatabase(file));
+      var session = (await store.active())!;
+      expect(session.activeMs, paused.activeMs);
+      final targets = session.toRun().board.targets;
+      final first = await store.saveAnswer(session, targets, activeMs: 3200);
+      expect(
+        (await store.saveAnswer(session, targets, activeMs: 3200)).activeMs,
+        3200,
+      );
+      session = first;
+      while (!session.isComplete) {
+        session = await store.saveAnswer(
+          session,
+          session.toRun().board.targets,
+          activeMs: session.activeMs! + 1000,
+        );
+      }
+      expect(session.toRun().score, 500);
+      expect(session.activeMs, 7200);
+      final backup = ProgressBackup.decode(
+        (await store.exportProgress()).encode(),
+      );
+      expect(backup.version, 8);
+      expect(backup.entries.single.session.activeMs, 7200);
+      final destination = MemorySqlStore(NativeDatabase.memory());
+      addTearDown(destination.close);
+      await destination.restoreProgress(backup, RestoreMode.merge);
+      expect(
+        (await destination.restoreProgress(backup, RestoreMode.merge)).updated,
+        0,
+      );
+      final days = await destination.historyActivity(
+        HistoryWindow.week,
+        asOf: DateTime.now(),
+      );
+      expect(days.first.completions, 1);
+      expect(days.first.measuredSessions, 1);
+      expect(days.first.activeMs, 7200);
+    },
+  );
 
   test(
     'retry opens storage again after a transient connection failure',

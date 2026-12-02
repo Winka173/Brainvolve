@@ -88,42 +88,74 @@ class _TrainingActivityScreenState extends State<TrainingActivityScreen> {
                             child: Text(copy.activityEmpty),
                           )
                         else
-                          Card(
-                            margin: const EdgeInsets.only(bottom: 12),
-                            child: Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.all(16),
-                              child: Semantics(
-                                liveRegion: true,
-                                child: Wrap(
-                                  alignment: WrapAlignment.spaceBetween,
-                                  spacing: 24,
-                                  runSpacing: 4,
-                                  children: [
-                                    Text(
-                                      copy.activitySessionsTotal(
-                                        days.fold<int>(
-                                          0,
-                                          (total, day) =>
-                                              total + day.completions,
-                                        ),
-                                      ),
-                                      style: Theme.of(
-                                        context,
-                                      ).textTheme.titleMedium,
-                                    ),
-                                    Text(copy.activityDays(days.length)),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
+                          _ActivitySummary(days: days),
                       ],
                     );
                   },
                 );
               },
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ActivitySummary extends StatelessWidget {
+  const _ActivitySummary({required this.days});
+
+  final List<HistoryActivityDay> days;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    var completed = 0;
+    var measured = 0;
+    var activeMs = 0;
+    for (final day in days) {
+      completed += day.completions;
+      measured += day.measuredSessions;
+      activeMs += day.activeMs ?? 0;
+    }
+    final seconds = activeMs ~/ Duration.millisecondsPerSecond;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Semantics(
+          liveRegion: true,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Wrap(
+                spacing: 20,
+                runSpacing: 4,
+                children: [
+                  Text(
+                    copy.activitySessionsTotal(completed),
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  Text(copy.activityDays(days.length)),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Text(
+                measured == 0
+                    ? copy.activityTimeUnavailable
+                    : copy.activityActiveTime(
+                        seconds ~/ Duration.secondsPerMinute,
+                        seconds % Duration.secondsPerMinute,
+                      ),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                measured == 0
+                    ? copy.activityTimeMissing
+                    : copy.activityTimeCoverage(measured, completed),
+              ),
+            ],
           ),
         ),
       ),

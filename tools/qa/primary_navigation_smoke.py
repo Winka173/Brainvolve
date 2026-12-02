@@ -71,22 +71,22 @@ def run(build, evidence):
                 page.wait_for_timeout(250)
                 capture(page, record, "web-primary-navigation-insights-en", evidence)
                 press(page, "Training activity")
-                total = activity.get_by_text("1 session in this period 1 active day", exact=True)
-                expect(total).to_be_visible()
+                total = "- text: /1 session in this period 1 active day Active time .*Measured in 1 of 1 completed session\\./"
+                expect(activity).to_match_aria_snapshot(total)
                 expect(page.get_by_text(re.compile(r"\b1 completed session$")).first).to_be_visible()
                 page.context.set_offline(True)
                 try:
                     month = page.get_by_role("checkbox", name="Last 30 days")
                     click(page, month)
                     expect(month).to_be_checked()
-                    expect(total).to_be_visible()
+                    expect(activity).to_match_aria_snapshot(total)
                     year = page.get_by_role("checkbox", name="Last 365 days")
                     click(page, year)
                     expect(year).to_be_checked()
-                    expect(total).to_be_visible()
+                    expect(activity).to_match_aria_snapshot(total)
                     page.mouse.move(0, 0)
                     page.wait_for_timeout(300)
-                    capture(page, total, "web-training-activity-en", evidence)
+                    capture(page, year, "web-training-activity-en", evidence)
                 finally:
                     page.context.set_offline(False)
                 press(page, "Back")
@@ -124,7 +124,7 @@ def run(build, evidence):
             server.shutdown()
 
 
-def android(serial, evidence):
+def android(serial, evidence, require_active_time=False):
     package = "com.example.cognivia"
     dump = "/data/local/tmp/cognivia-activity-qa.xml"
 
@@ -159,6 +159,12 @@ def android(serial, evidence):
             if total and active and re.search(r"[1-9]\d* completed sessions?", text):
                 result = (int(total[1]), int(active[1]))
                 assert result[0] >= result[1] >= 1, text
+                if require_active_time:
+                    duration = re.search(r"Active time · (\d+) min (\d+) sec", text)
+                    coverage = re.search(r"Measured in (\d+) of (\d+) completed sessions?", text)
+                    assert duration and coverage, text
+                    assert 0 < int(coverage[1]) <= int(coverage[2]) == result[0]
+                    return (*result, *(int(part) for part in duration.groups()), int(coverage[1]))
                 return result
         raise AssertionError(f"Missing saved completions. Complete a real Android session first. {text}")
 
@@ -169,10 +175,13 @@ def android(serial, evidence):
     tap("Last 365 days")
     year = summary()
     assert week[0] <= month[0] <= year[0] and week[1] <= month[1] <= year[1], (week, month, year)
-    (evidence / "android-training-activity.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    filename = "android-training-time.png" if require_active_time else "android-training-activity.png"
+    (evidence / filename).write_bytes(adb("exec-out", "screencap", "-p"))
     reopen_activity()
     assert summary() == week
     print(f"Android emulator: training activity reopened {week[0]} saved completions on {week[1]} active day(s) after force-stop.")
+    if require_active_time:
+        print(f"Android emulator: Insights restored {week[2]} min {week[3]} sec measured in {week[4]} of {week[0]} completions.")
 
 
 def main():
@@ -180,13 +189,14 @@ def main():
     parser.add_argument("--build", default="build/web")
     parser.add_argument("--evidence", default="build/audit-evidence")
     parser.add_argument("--emulator")
+    parser.add_argument("--require-active-time", action="store_true")
     args = parser.parse_args()
     evidence = Path(args.evidence).resolve()
     evidence.mkdir(parents=True, exist_ok=True)
     if args.emulator:
         if not re.fullmatch(r"emulator-\d+", args.emulator):
             raise SystemExit("Use a dedicated Android emulator serial.")
-        android(args.emulator, evidence)
+        android(args.emulator, evidence, args.require_active_time)
     else:
         run(Path(args.build).resolve(), evidence)
 

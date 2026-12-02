@@ -50,8 +50,10 @@ def transfer_progression(page, browser, handler, evidence):
         press(page, "Save backup file")
     raw = download.value.path().read_bytes()
     archive = json.loads(raw)
-    assert archive["version"] == 6
+    assert archive["version"] == 8
     payload = json.loads(archive["payload"])
+    measured, = [entry for entry in payload["sessions"] if entry["game"] == "MEM01"]
+    assert measured["completedMs"] is not None and measured["activeMs"] > 0
     assert archive["sha256"] == hashlib.sha256(archive["payload"].encode()).hexdigest()
     reward, = payload["progression"]["rewards"]
     completed, = [entry for entry in payload["progression"]["activities"] if entry["state"] == "completed"]

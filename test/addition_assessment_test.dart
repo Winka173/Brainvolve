@@ -141,6 +141,7 @@ void main() {
         file,
         setup: (database) {
           database.execute('DROP TABLE addition_assessment_v1_sessions');
+          database.execute('ALTER TABLE memory_sessions DROP COLUMN active_ms');
           database.execute('PRAGMA user_version = 11');
         },
       ),
