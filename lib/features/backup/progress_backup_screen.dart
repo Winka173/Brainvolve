@@ -101,6 +101,10 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
                 const SizedBox(height: 10),
                 Text(copy.backupGardenReplace),
               ],
+              if (preview.progression != null) ...[
+                const SizedBox(height: 10),
+                Text(copy.backupProgressionReplace),
+              ],
             ],
           ),
           actions: [
@@ -223,6 +227,17 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
                             ),
                             const SizedBox(height: 4),
                             Text(copy.backupGardenMerge),
+                          ],
+                          if (backup.progression case final progression?) ...[
+                            const SizedBox(height: 8),
+                            Text(
+                              copy.backupProgressionCounts(
+                                progression.planCount,
+                                progression.rewards.length,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(copy.backupProgressionMerge),
                           ],
                           const SizedBox(height: 12),
                           Text(copy.backupMergeHelp),

@@ -25,6 +25,7 @@ import '../../games/spatial/mental_rotation_rules.dart';
 import '../../games/spatial/mental_rotation_session.dart';
 import '../../games/speed/reaction_tap_rules.dart';
 import '../../games/speed/reaction_tap_session.dart';
+import 'progression_backup.dart';
 
 typedef ProgressEntry = ({MemorySession session, int? completedMs});
 
@@ -61,6 +62,7 @@ final class ProgressBackup {
     Iterable<PatternSession>? patternSessions,
     Iterable<DualSession>? dualSessions,
     GardenBackup? garden,
+    ProgressionBackup? progression,
   }) : this._(
          entries,
          logicSessions,
@@ -73,6 +75,7 @@ final class ProgressBackup {
          patternSessions,
          dualSessions,
          garden: garden,
+         progression: progression,
          scoped:
              additionSessions != null ||
              rotationSessions != null ||
@@ -81,7 +84,8 @@ final class ProgressBackup {
              waterSessions != null ||
              patternSessions != null ||
              dualSessions != null ||
-             garden != null,
+             garden != null ||
+             progression != null,
        );
 
   ProgressBackup._(
@@ -97,6 +101,7 @@ final class ProgressBackup {
     Iterable<DualSession>? dualSessions, {
     required bool scoped,
     this.garden,
+    this.progression,
   }) : entries = List.unmodifiable(entries),
        _scoped = scoped,
        logicSessions = logicSessions == null
@@ -166,7 +171,8 @@ final class ProgressBackup {
   }
 
   static const format = 'cognivia-progress';
-  static const latestVersion = 5;
+  static const latestVersion = 6;
+  static const gardenVersion = 5;
   static const scopedVersion = 4;
   static const maxBytes = 4 * 1024 * 1024;
   static const maxSessions = 10000;
@@ -195,6 +201,7 @@ final class ProgressBackup {
   final List<PatternSession>? patternSessions;
   final List<DualSession>? dualSessions;
   final GardenBackup? garden;
+  final ProgressionBackup? progression;
   final bool _scoped;
   late final Map<String, List<ReferenceSession>> _referenceGames = {
     LogicPuzzle.gameId: ?logicSessions,
@@ -208,8 +215,10 @@ final class ProgressBackup {
     DualRun.gameId: ?dualSessions,
   };
 
-  int get version => garden != null
+  int get version => progression != null
       ? latestVersion
+      : garden != null
+      ? gardenVersion
       : _scoped
       ? scopedVersion
       : colorSessions != null
@@ -270,6 +279,8 @@ final class ProgressBackup {
               'games': coveredGames.toList(),
               'sessions': rows,
               if (garden case final document?) 'garden': document.toJson(),
+              if (progression case final document?)
+                'progression': document.toJson(),
             }
           : rows,
     );
@@ -308,17 +319,24 @@ final class ProgressBackup {
     final decoded = _decodeJson(payload);
     final scoped = version >= scopedVersion;
     final GardenBackup? garden;
+    final ProgressionBackup? progression;
     final Set<String> games;
     final Object? data;
     if (scoped) {
-      final scope = _record(
-        decoded,
-        version == latestVersion
-            ? const {'games', 'sessions', 'garden'}
-            : const {'games', 'sessions'},
-      );
-      garden = version == latestVersion
-          ? GardenBackup.decode(scope['garden'])
+      final hasGarden =
+          version == gardenVersion ||
+          (version == latestVersion &&
+              decoded is Map &&
+              decoded.containsKey('garden'));
+      final scope = _record(decoded, {
+        'games',
+        'sessions',
+        if (hasGarden) 'garden',
+        if (version == latestVersion) 'progression',
+      });
+      garden = hasGarden ? GardenBackup.decode(scope['garden']) : null;
+      progression = version == latestVersion
+          ? ProgressionBackup.decode(scope['progression'])
           : null;
       final listed = scope['games'];
       if (listed is! List ||
@@ -332,6 +350,7 @@ final class ProgressBackup {
       data = scope['sessions'];
     } else {
       garden = null;
+      progression = null;
       games = {
         MemorySession.gameId,
         if (version >= 2) LogicPuzzle.gameId,
@@ -442,6 +461,7 @@ final class ProgressBackup {
       games.contains(DualRun.gameId) ? dual : null,
       scoped: scoped,
       garden: garden,
+      progression: progression,
     );
   }
 

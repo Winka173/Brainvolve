@@ -133,7 +133,7 @@ def backup_round_trip(desktop, browser, url, output):
     expect(restored.get_by_text("500 / 500", exact=True)).to_be_visible()
     assert not external, external
     assert not errors, errors
-    print("Chrome backup: real download, damaged-file rejection, replace cancellation, and merge onto a fresh profile.")
+    print("Backup: real download, damaged-file rejection, replace cancellation, and merge onto a fresh profile.")
 
 
 def run(browser, url, output):
@@ -208,7 +208,7 @@ def run(browser, url, output):
     expect(desktop.get_by_text("500 / 500", exact=True)).to_be_visible()
     assert not external, external
     assert not errors, errors
-    print("Chrome desktop EN: five rounds, reload recovery, stale-tab protection, score 500 / 500, zero external requests or runtime errors.")
+    print("Desktop EN: five rounds, reload recovery, stale-tab protection, score 500 / 500, zero external requests or runtime errors.")
     backup_round_trip(desktop, browser, url, output)
     assert not external, external
     assert not errors, errors
@@ -226,7 +226,7 @@ def run(browser, url, output):
     expect(button(narrow, "Hàng 1, cột 1")).to_be_visible()
     assert not external, external
     assert not errors, errors
-    print("Chrome narrow dark VI: launch and practice, localized cell labels, zero external requests or runtime errors.")
+    print("Narrow dark VI: launch and practice, localized cell labels, zero external requests or runtime errors.")
 
     limited, external, errors = start_page(
         browser, url, viewport={"width": 900, "height": 800}, locale="en-US",
@@ -242,12 +242,13 @@ def run(browser, url, output):
     expect(button(limited, "Hide marks")).to_be_visible()
     assert not external, external
     assert not errors, errors
-    print("Chrome without shared storage: practice remains available and scored play is disabled.")
+    print("Without shared storage: practice remains available and scored play is disabled.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", default="build/web")
+    parser.add_argument("--browser", default="chrome", choices=("chrome", "msedge"))
     parser.add_argument("--evidence", default="build/audit-evidence")
     args = parser.parse_args()
     build = Path(args.build).resolve()
@@ -260,8 +261,8 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as playwright:
-                browser = playwright.chromium.launch(channel="chrome", headless=True)
-                print("Chrome", browser.version, flush=True)
+                browser = playwright.chromium.launch(channel=args.browser, headless=True)
+                print(args.browser, browser.version, flush=True)
                 run(browser, f"http://127.0.0.1:{server.server_port}/", output)
         finally:
             server.shutdown()

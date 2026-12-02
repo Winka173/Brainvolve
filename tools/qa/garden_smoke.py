@@ -62,7 +62,7 @@ def backup_round_trip(page, browser, url, evidence):
         press(page, "Save backup file")
     raw = downloaded.value.path().read_bytes()
     envelope = json.loads(raw)
-    assert envelope["version"] == 5
+    assert envelope["version"] in (5, 6)
     assert envelope["sha256"] == hashlib.sha256(envelope["payload"].encode()).hexdigest()
     payload = json.loads(envelope["payload"])
     assert payload["garden"]["skills"] == 1
@@ -91,7 +91,7 @@ def backup_round_trip(page, browser, url, evidence):
     choose(restored, "Undo last edit")
     expect(button(restored, "Row 2, column 2: Empty plot")).to_be_enabled()
     assert not external and not errors, (external, errors)
-    print("Chrome: exported a checksummed v5 layout and recovered the earned inventory, three items and undo in a fresh browser profile.")
+    print(f"Chrome: exported a checksummed v{envelope['version']} layout and recovered the earned inventory, three items and undo in a fresh browser profile.")
 
 
 def chrome(build, evidence, check_backup):
@@ -122,9 +122,9 @@ def chrome(build, evidence, check_backup):
                 choose(page, stones, -1)
                 choose(page, "Row 1, column 1: Fern")
                 show(page, "Place here")
-                collision = page.get_by_text(
-                    "Another item uses this space. Choose another plot.", exact=True
-                ).first
+                collision = page.get_by_role(
+                    "group", name="Another item uses this space. Choose another plot.", exact=True
+                )
                 expect(collision).to_be_visible()
                 expect(button(page, "Place here")).to_be_disabled()
                 choose(page, "Row 1, column 3: Empty plot", -1)

@@ -134,12 +134,24 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 136,
+    "automatedTestsPassed": 140,
     "latestVerificationDate": "2026-12-02",
     "generatedBoardsChecked": 15000,
     "generatedDecksChecked": 6000,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
+    "gameRulesLineCoverage": {
+      "MEM01": {"hit": 46, "found": 46},
+      "LOG01": {"hit": 113, "found": 114},
+      "ATT02": {"hit": 70, "found": 70},
+      "MAT01": {"hit": 77, "found": 80},
+      "SPA01": {"hit": 98, "found": 105},
+      "SPD01": {"hit": 82, "found": 84},
+      "LAN01": {"hit": 109, "found": 110},
+      "PRB02": {"hit": 124, "found": 124},
+      "PAT01": {"hit": 108, "found": 117},
+      "MUL01": {"hit": 90, "found": 92}
+    },
     "pureDomainCoverage": {
       "file": "lib/games/memory/memory_grid_rules.dart",
       "linesHit": 46,
@@ -187,7 +199,9 @@
     "personalBests": "real_chrome_reloaded_memory_score_and_unplayed_logic_empty_state_plus_mode_and_version_tests",
     "localizedPracticeFonts": "chrome_vietnamese_pattern_practice_without_external_requests_and_bundled_roboto_cmap_checked",
     "historyExport": "real_csv_and_json_files_parsed_in_chrome_and_android_documentsui",
-    "dailyTraining": "chrome_cold_offline_and_android_force_stop_exact_checkpoint_resume_500_score_replace_skip_and_recovered_summary"
+    "dailyTraining": "chrome_cold_offline_and_android_force_stop_exact_checkpoint_resume_500_score_replace_skip_and_recovered_summary",
+    "progressionBackup": "chrome_offline_file_restored_to_fresh_profile_and_android_documentsui_v6_merge",
+    "edgeReleaseSmoke": "158.0.4370.45_play_restart_stale_tab_backup_and_narrow_vietnamese"
   },
   "findings": [
     {
@@ -251,7 +265,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Memory Grid suggests adjacent tiers, completed history is visible, Journey grants idempotent capped XP, and the Garden uses verified completions. Daily Training is durable and was finished offline. Portable plan data, mastery, other plans, challenges and full progression remain.",
+      "evidence": "Memory Grid suggests adjacent tiers, completed history is visible, Journey grants capped XP, and the Garden uses verified completions. Daily Training completed offline with a portable v6 archive. Mastery, other plans, challenges and full progression remain.",
       "report": "PRODUCTION_AUDIT.md#aud-008"
     },
     {
@@ -445,12 +459,20 @@
       "verification": "reproduced_and_retested",
       "evidence": "The early home layout moved the backup action outside its desktop accessibility viewport. The wrapped layout restored direct access and passed keyboard play, real backup and narrow Vietnamese smoke.",
       "report": "PRODUCTION_AUDIT.md#aud-032"
+    },
+    {
+      "id": "AUD-033",
+      "priority": "P0",
+      "status": "resolved",
+      "verification": "reproduced_and_retested",
+      "evidence": "The v6 archive carried a finished daily plan and 10 XP from offline Chrome into a fresh profile. Android DocumentsUI exported and reimported a real progression file. Tests preserved standalone rewards, capped merges and legacy scopes.",
+      "report": "PRODUCTION_AUDIT.md#aud-033"
     }
   ],
   "nextTask": {
     "id": "AUD-004",
-    "title": "Extend backup portability to Daily Training and Journey progress",
-    "details": "Add scoped validation and atomic transfer for new progression data. Verify real fresh-profile restore and preserve legacy backup behavior before expanding the training mode matrix.",
+    "title": "Implement transactional user-controlled progress reset",
+    "details": "Offer an explicit local reset with cancel, clear scope and atomic storage changes. Prove the flow on a disposable browser profile and preserve preferences and downloadable exports.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

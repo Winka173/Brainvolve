@@ -33,12 +33,14 @@ import '../../features/training/daily_training.dart';
 import 'app_settings.dart';
 import 'game_history.dart';
 import 'progress_backup.dart';
+import 'progression_backup.dart';
 
 part 'completed_game_history_sql.dart';
 part 'daily_training_sql.dart';
 part 'garden_sql.dart';
 part 'reference_game_store.dart';
 part 'reference_progress_sql.dart';
+part 'progression_backup_sql.dart';
 part 'training_progress_sql.dart';
 
 final class MemorySqlStore
@@ -181,6 +183,7 @@ final class MemorySqlStore
       patternSessions: await _patternSessions.export(db),
       dualSessions: await _dualSessions.export(db),
       garden: await _exportGarden(db),
+      progression: await _exportProgression(db),
     );
   });
 
@@ -247,8 +250,12 @@ final class MemorySqlStore
     if (backup.garden case final garden?) {
       await _restoreGarden(db, garden, mode);
     }
+    if (backup.progression case final progression?) {
+      await _restoreProgression(db, progression, mode);
+    }
     await _creditOlderCompletions(db);
     await _reconcileDailyActivities(db);
+    if (backup.progression != null) await _detachUnavailableDailyLinks(db);
     final reports = [
       memory,
       logic,

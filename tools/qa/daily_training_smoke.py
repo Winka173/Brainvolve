@@ -2,6 +2,8 @@
 
 import argparse
 import functools
+import hashlib
+import json
 import re
 import subprocess
 import threading
@@ -38,6 +40,54 @@ def solve_round(page, number):
     press(page, "Check answer")
     expect(page.get_by_text("All marks found", exact=True)).to_be_visible()
     press(page, "See results" if number == 5 else "Next round")
+
+
+def transfer_progression(page, browser, handler, evidence):
+    press(page, "Back")
+    press(page, "Progress backup")
+    press(page, "Prepare backup file")
+    with page.expect_download() as download:
+        press(page, "Save backup file")
+    raw = download.value.path().read_bytes()
+    archive = json.loads(raw)
+    assert archive["version"] == 6
+    payload = json.loads(archive["payload"])
+    assert archive["sha256"] == hashlib.sha256(archive["payload"].encode()).hexdigest()
+    reward, = payload["progression"]["rewards"]
+    completed, = [entry for entry in payload["progression"]["activities"] if entry["state"] == "completed"]
+    assert reward["game"] == completed["game"] == "MEM01" and reward["points"] == 10
+    assert reward["id"] == completed["sessionId"]
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            restored, external, errors = start_page(
+                browser, f"http://127.0.0.1:{server.server_port}/",
+                viewport={"width": 1100, "height": 860}, locale="en-US",
+            )
+            press(restored, "Progress backup")
+            with restored.expect_file_chooser() as picker:
+                press(restored, "Open backup file")
+            picker.value.set_files({"name": "cognivia-progress.json", "mimeType": "application/json", "buffer": raw})
+            preview = restored.get_by_text(re.compile("Daily plans 1.*Journey records 1")).first
+            expect(preview).to_be_visible()
+            capture(restored, preview, "web-progression-backup-preview-en", evidence)
+            press(restored, "Merge with local progress")
+            expect(restored.get_by_text(re.compile("Imported 1.*Updated 0")).first).to_be_visible()
+            press(restored, "Back")
+            press(restored, "Daily Training")
+            summary = restored.get_by_text(re.compile("1 completed.*2 skipped")).first
+            expect(summary).to_be_visible()
+            restored.wait_for_timeout(400)
+            capture(restored, summary, "web-progression-backup-restored-en", evidence)
+            press(restored, "Back")
+            press(restored, "Journey")
+            restored_xp = restored.get_by_role("group", name=re.compile(r"^10 XP earned\b"))
+            expect(restored_xp).to_be_visible()
+            assert not external and not errors, (external, errors)
+            print("Chrome: exported the real daily plan and 10 XP from offline, then restored both in a fresh profile.")
+        finally:
+            server.shutdown()
 
 
 def run(build, evidence):
@@ -129,6 +179,7 @@ def run(build, evidence):
                 capture(page, summary, "web-daily-training-complete-en", evidence)
                 assert not external and all(error == "An unknown error occurred when fetching the script." for error in errors), (external, errors)
                 print("Chrome: replaced a plan activity, cold-relaunched offline, resumed the same Memory Grid, scored 500/500, skipped two activities and reopened the final summary.")
+                transfer_progression(page, browser, handler, evidence)
         finally:
             server.shutdown()
 

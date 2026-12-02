@@ -1042,5 +1042,9 @@
   "dailyLoadFailed": "The training plan could not be opened.",
   "dailySaveFailed": "The training activity could not be saved. Try again.",
   "dailyChanged": "The training plan changed. Check the refreshed activities.",
-  "dailyActiveConflict": "A saved session is already open for this game. Finish it in Free Play or replace this activity."
+  "dailyActiveConflict": "A saved session is already open for this game. Finish it in Free Play or replace this activity.",
+  "backupProgressionCounts": "Daily plans {plans} · Journey records {rewards}",
+  "@backupProgressionCounts": {"placeholders": {"plans": {"type": "int"}, "rewards": {"type": "int"}}},
+  "backupProgressionMerge": "Merge keeps edited local plans and adds eligible Journey records within the daily XP limit.",
+  "backupProgressionReplace": "The file’s Daily Training plans will replace your local plans. Journey XP already earned on this device is kept."
 }

@@ -465,5 +465,8 @@
   "dailyLoadFailed": "Không thể mở kế hoạch luyện tập.",
   "dailySaveFailed": "Không thể lưu bài luyện tập. Hãy thử lại.",
   "dailyChanged": "Kế hoạch luyện tập đã thay đổi. Hãy xem danh sách bài vừa cập nhật.",
-  "dailyActiveConflict": "Trò này đang có lượt chơi đã lưu. Hãy hoàn thành lượt đó trong phần Chơi tự do hoặc đổi bài này."
+  "dailyActiveConflict": "Trò này đang có lượt chơi đã lưu. Hãy hoàn thành lượt đó trong phần Chơi tự do hoặc đổi bài này.",
+  "backupProgressionCounts": "Kế hoạch hằng ngày {plans} · Bản ghi hành trình {rewards}",
+  "backupProgressionMerge": "Khi hợp nhất, ứng dụng giữ các kế hoạch đã chỉnh sửa trên máy và thêm bản ghi hành trình trong giới hạn XP mỗi ngày.",
+  "backupProgressionReplace": "Kế hoạch luyện tập hằng ngày trong tệp sẽ thay thế kế hoạch trên máy. XP hành trình đã nhận trên thiết bị này vẫn được giữ."
 }
