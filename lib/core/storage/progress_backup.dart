@@ -123,6 +123,8 @@ import '../../games/attention/visual_filter_rules.dart';
 import '../../games/attention/visual_filter_session.dart';
 import '../../games/attention/attention_switch_rules.dart';
 import '../../games/attention/attention_switch_session.dart';
+import '../../games/math/division_master_rules.dart';
+import '../../games/math/division_master_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -242,6 +244,7 @@ final class ProgressBackup {
     Iterable<PeripheralFocusSession>? peripheralFocusSessions,
     Iterable<VisualFilterSession>? visualFilterSessions,
     Iterable<AttentionSwitchSession>? attentionSwitchSessions,
+    Iterable<DivisionMasterSession>? divisionMasterSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -316,6 +319,7 @@ final class ProgressBackup {
          peripheralFocusSessions,
          visualFilterSessions,
          attentionSwitchSessions,
+         divisionMasterSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -387,6 +391,7 @@ final class ProgressBackup {
              peripheralFocusSessions != null ||
              visualFilterSessions != null ||
              attentionSwitchSessions != null ||
+             divisionMasterSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -462,7 +467,8 @@ final class ProgressBackup {
     Iterable<TrailConnectSession>? trailConnectSessions,
     Iterable<PeripheralFocusSession>? peripheralFocusSessions,
     Iterable<VisualFilterSession>? visualFilterSessions,
-    Iterable<AttentionSwitchSession>? attentionSwitchSessions, {
+    Iterable<AttentionSwitchSession>? attentionSwitchSessions,
+    Iterable<DivisionMasterSession>? divisionMasterSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -577,6 +583,9 @@ final class ProgressBackup {
        attentionSwitchSessions = attentionSwitchSessions == null
            ? null
            : List.unmodifiable(attentionSwitchSessions),
+       divisionMasterSessions = divisionMasterSessions == null
+           ? null
+           : List.unmodifiable(divisionMasterSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -810,6 +819,7 @@ final class ProgressBackup {
     PeripheralFocusDeck.gameId,
     VisualFilterDeck.gameId,
     AttentionSwitchDeck.gameId,
+    DivisionMasterDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -895,6 +905,7 @@ final class ProgressBackup {
   final List<PeripheralFocusSession>? peripheralFocusSessions;
   final List<VisualFilterSession>? visualFilterSessions;
   final List<AttentionSwitchSession>? attentionSwitchSessions;
+  final List<DivisionMasterSession>? divisionMasterSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -990,6 +1001,7 @@ final class ProgressBackup {
     PeripheralFocusDeck.gameId: ?peripheralFocusSessions,
     VisualFilterDeck.gameId: ?visualFilterSessions,
     AttentionSwitchDeck.gameId: ?attentionSwitchSessions,
+    DivisionMasterDeck.gameId: ?divisionMasterSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1260,6 +1272,7 @@ final class ProgressBackup {
     final peripheralFocusSessions = <PeripheralFocusSession>[];
     final visualFilterSessions = <VisualFilterSession>[];
     final attentionSwitchSessions = <AttentionSwitchSession>[];
+    final divisionMasterSessions = <DivisionMasterSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -1571,6 +1584,10 @@ final class ProgressBackup {
         attentionSwitchSessions.add(AttentionSwitchSession.decode(value));
         continue;
       }
+      if (value['game'] == DivisionMasterDeck.gameId) {
+        divisionMasterSessions.add(DivisionMasterSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -1731,6 +1748,7 @@ final class ProgressBackup {
       games.contains(AttentionSwitchDeck.gameId)
           ? attentionSwitchSessions
           : null,
+      games.contains(DivisionMasterDeck.gameId) ? divisionMasterSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

@@ -18,11 +18,22 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 45,
+    "implementedPremiumGamesAwaitingAccess": 46,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "MAT04",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "source": "lib/games/math/division_master_screen.dart",
+      "evidence": "GAME_REGISTRY.md#mat04-division-master",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
     {
       "id": "ATT15",
       "access": "premium",
@@ -798,10 +809,10 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 456,
+    "automatedTestsPassed": 460,
     "latestVerificationDate": "2026-12-03",
     "generatedBoardsChecked": 15225,
-    "generatedDecksChecked": 192000,
+    "generatedDecksChecked": 195000,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
@@ -874,7 +885,8 @@
       "ATT12": {"hit": 80, "found": 80},
       "ATT13": {"hit": 107, "found": 107},
       "ATT14": {"hit": 103, "found": 103},
-      "ATT15": {"hit": 95, "found": 95}
+      "ATT15": {"hit": 95, "found": 95},
+      "MAT04": {"hit": 105, "found": 112}
     },
     "sharedCueRecallLineCoverage": {"hit": 54, "found": 55},
     "pureDomainCoverage": {
@@ -948,6 +960,7 @@
     "constraintPuzzle": "chrome_debug_preview_34_of_36_94_unique_rendered_arrangements_durable_swap_vi_clue_review_v18_android_release_lock",
     "codeBreaker": "chrome_debug_preview_3_guesses_87_independent_duplicate_feedback_opening_bounds_exact_draft_recovery_vi_practice_v18_android_release_lock",
     "balanceLogic": "chrome_debug_preview_7_of_8_88_unique_positive_solution_from_rendered_pans_exact_review_recovery_vi_practice_v18_android_release_lock",
+    "divisionMaster": "chrome_12_independent_quotient_remainder_pairs_92_of_100_zero_quotient_exact_starter_two_rapid_key_drafts_restored_bilingual_200_percent_v18_android_release_lock",
     "attentionSwitch": "chrome_16_independent_alternating_cues_94_of_100_8_arrow_7_dots_7_conflicts_keyboard_exact_review_recovery_timed_expiry_3_86s_bilingual_v18_android_release_lock_windows_release_build_and_web_exact_free_catalog",
     "visualFilter": "chrome_seven_independent_compound_predicates_all_three_joins_quantity_exclusions_35_hits_one_miss_one_extra_97_of_100_keyboard_exact_draft_recovery_bilingual_v18_android_release_lock",
     "peripheralFocus": "chrome_ten_independent_zone_sets_19_hits_one_miss_one_extra_90_of_100_keyboard_exact_draft_timed_concealment_4_16s_no_hidden_zone_traits_bilingual_v18_android_release_lock",
@@ -1013,7 +1026,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All 25 required free games are playable with Free Play and Practice. Forty-five premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. Gameplay implementation remains for 85 premium games. Local Daily Training supports nine. No game has production acceptance.",
+      "evidence": "All 25 required free games are playable with Free Play and Practice. Forty-six premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. Gameplay implementation remains for 84 premium games. Local Daily Training supports nine. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -1085,7 +1098,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "456 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Forty-five premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "460 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Forty-six premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -1470,6 +1483,24 @@
       "verification": "verified_named_widgets_keyboard_and_recovery_in_chrome",
       "evidence": "Moved each node label into the interactive control subtree. Chrome resolved fifteen named buttons and activated the first with keyboard input.",
       "report": "PRODUCTION_AUDIT.md#aud-057"
+    },
+    {
+      "id": "AUD-058",
+      "priority": "P2",
+      "title": "Rapid keyboard digits could be dropped during checkpoint I/O",
+      "status": "resolved",
+      "verification": "verified_consecutive_keyboard_events_and_both_drafts_in_chrome",
+      "evidence": "The first build kept only 1 of a two-key 19 draft. Ordered dispatch now waits for each write without dropping queued digits.",
+      "report": "PRODUCTION_AUDIT.md#aud-058"
+    },
+    {
+      "id": "AUD-059",
+      "priority": "P2",
+      "title": "Vietnamese division input labels overflowed at 200% text",
+      "status": "resolved",
+      "verification": "verified_vietnamese_320_px_widget_at_200_percent",
+      "evidence": "The initial layout overflowed by up to 266 pixels. Constraining the label and allowing it to wrap ran all three practice cases without an exception.",
+      "report": "PRODUCTION_AUDIT.md#aud-059"
     }
   ],
   "nextTask": {
@@ -1478,5 +1509,5 @@
     "details": "Use the verified 10001-session boundary, with assessed sessions, unfinished games, Garden and progression. Design bounded raw backup parts as a validated set with a transactional restore. Numbered score-history CSV and JSON export has independent verification under AUD-044.",
     "handoff": "NEXT_ACTIONS.md"
   },
-  "nextCatalogTask": {"id": "MAT04", "title": "Division Master", "handoff": "NEXT_ACTIONS.md"}
+  "nextCatalogTask": {"id": "MAT05", "title": "Number Balance", "handoff": "NEXT_ACTIONS.md"}
 }

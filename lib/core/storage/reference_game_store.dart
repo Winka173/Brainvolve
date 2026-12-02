@@ -3015,6 +3015,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _attentionSwitchSessions.discard(db, session));
 
   @override
+  Future<DivisionMasterSession?> activeDivisionMaster() async =>
+      _divisionMasterSessions.active(await _connect());
+
+  @override
+  Future<DivisionMasterSession?> latestDivisionMaster() async =>
+      _divisionMasterSessions.latest(await _connect());
+
+  @override
+  Future<DivisionMasterSession> startDivisionMaster({
+    required int seed,
+    required DivisionMasterTier tier,
+  }) => _transaction(
+    (db) => _divisionMasterSessions.begin(
+      db,
+      (id) => DivisionMasterSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<DivisionMasterSession> saveDivisionMaster(
+    DivisionMasterSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _divisionMasterSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<DivisionMasterSession> saveDivisionMasterTime(
+    DivisionMasterSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _divisionMasterSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardDivisionMaster(DivisionMasterSession session) =>
+      _transaction((db) => _divisionMasterSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

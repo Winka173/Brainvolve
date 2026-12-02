@@ -5,7 +5,7 @@
 - **Release decision** No-go
 - **Audit target** `C:/Users/Winka/Projects/Brainvolve` as supplied at session start
 
-The public executable catalog has **25 of 155 required games**, including all 25 required free titles, and **0 production-accepted games**. Forty-five premium games are implemented and exercised in debug previews. Their mobile release entries are locked. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. The remaining 85 premium games need gameplay implementation. The present no-go rests on incomplete reference acceptance and modes, verified data coverage across the production scope, production purchase and entitlement handling, and signed and physically tested distributions. [Current release gates](RELEASE_CHECKLIST.md) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Task manifest](task_manifest.json)
+The public executable catalog has **25 of 155 required games**, including all 25 required free titles, and **0 production-accepted games**. Forty-six premium games are implemented and exercised in debug previews. Their mobile release entries are locked. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. The remaining 84 premium games need gameplay implementation. The present no-go rests on incomplete reference acceptance and modes, verified data coverage across the production scope, production purchase and entitlement handling, and signed and physically tested distributions. [Current release gates](RELEASE_CHECKLIST.md) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Task manifest](task_manifest.json)
 
 ## Scope and evidence
 
@@ -39,7 +39,7 @@ P0 blocks release. P1 denotes a critical quality gap. P2 denotes a significant i
 | Area | Verified on the implemented reference build | Open production evidence |
 | --- | --- | --- |
 | Architecture and maintainability, §07–08 | Pure Dart rules, typed catalog and expansion stores, shared write recovery, and common setup, pause, review and results for Number Sequence, Odd One Out and Focus Target | Shared orchestration across the rest of the game types and production-scale profiling. [AUD-037](#aud-037) |
-| Playable count, uniqueness and depth, §09–10 | All 25 free games exercised from rendered controls. Forty-five premium games have playable debug previews and locked mobile release entries | Gameplay for 85 more premium games, premium access, most modes, human replay and depth review, and the ten-reference acceptance gate. [Reference acceptance](REFERENCE_ACCEPTANCE.md) |
+| Playable count, uniqueness and depth, §09–10 | All 25 free games exercised from rendered controls. Forty-six premium games have playable debug previews and locked mobile release entries | Gameplay for 84 more premium games, premium access, most modes, human replay and depth review, and the ten-reference acceptance gate. [Reference acceptance](REFERENCE_ACCEPTANCE.md) |
 | Procedural correctness and solvability, §11 | Versioned rules and seed replay, independent brute-force or constructive checks for the implemented types, and rendered puzzles solved from visible information | Full catalog, documented curated fallbacks, batch tooling and generation timing budgets. [Game registry](GAME_REGISTRY.md) |
 | Adaptation and scoring, §12–13 | Opt-in tier suggestions for Memory Grid and Quick Addition, a separate arithmetic assessment, all-game score replay, original scales in history, comparable personal bests and recent trends, and measured time in all ten references | Adaptive engine across the remaining families, multiskill assessment and calibration, per-round export, skill balance and advanced trends. [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md) · [Scoring](SCORING_MODEL.md) |
 | UI, interaction, consistency and animation, §05–06 and §15 | EN/VI primary navigation, skippable setup, optional arithmetic assessment and opt-in Android reminders, narrow and desktop renders, actual keyboard and touch input, reduced-motion hooks, staged tutorials, and timed cue state tests | iOS reminder validation, comparative playtesting, approved visual baselines, consistent interaction motion tokens and measured hardware input-to-display latency. [AUD-041](#aud-041) · [Accessibility matrix](ACCESSIBILITY_MATRIX.md) · [QA report](QA_REPORT.md) |
@@ -1337,3 +1337,30 @@ The Word Builder build repeated the Windows transfer successfully. The later Dua
 - **Expected** The rule alternates every round and appears before the stimuli. Response sides and cue conflicts are balanced. The selected mode keeps separate history, and the exact timed cutoff excludes late actions. Results show rule and conflict outcomes separately.
 - **Actual and retest** Tests independently checked 3,000 schedules and the exact cutoff. Chrome graded all 16 cues at 94/100 with 8/8 arrow, 7/8 dots and 7/8 conflicts. The original competing cue and response recovered. The resumed timed cue expired after 3.86 seconds. Vietnamese at 200%, v18 transfer and the Android release lock passed. [Conflicting cue](audit-evidence/preview-attention-switch-conflict-en.png) · [Recovered review](audit-evidence/preview-attention-switch-recovered-en.png) · [Result](audit-evidence/preview-attention-switch-result-en.png) · [Vietnamese practice](audit-evidence/preview-attention-switch-practice-vi-dark.png) · [Android lock](audit-evidence/android-attention-switch-locked.png)
 - **Remaining remediation** Calibrate cue pace, dot spacing and accuracy with players on physical devices. Verify assistive technology, required modes and signed access. Both P0 findings remain open.
+
+<a id="division-master-verification"></a>
+## AUD-002 and AUD-005 follow-up · MAT04 Division Master
+
+- **Evidence and reproduction** Open `?game=MAT04` in the Math preview. Choose Advanced, calculate both results from the displayed operands and enter them in their separate fields. Enter a wrong remainder while retaining the right quotient, reload both drafts, then complete all twelve problems. Verify the zero-quotient case and a Starter question with no remainder field. Check the Android release catalog entry. [Runtime harness](../tools/qa/division_master_smoke.py)
+- **Affected files** [Arithmetic and scoring](../lib/games/math/division_master_rules.dart), [numeric entry and review](../lib/games/math/division_master_screen.dart) and [durable drafts](../lib/games/math/division_master_session.dart).
+- **Expected** Every divisor is positive. Starter divides exactly. Other tiers require a separate remainder in the interval from zero to one less than the divisor. The review reconstructs the dividend. Both entered values and the active field survive reload.
+- **Actual and retest** An independent arithmetic check verified all problems in 3,000 decks. Chrome solved twelve Advanced pairs and checked the zero quotient, eight nonzero remainders, correct reconstruction and a wrong remainder at 92/100. Independent quotient and remainder scores, exact draft recovery, bilingual input, v18 transfer and Android release locking passed. [Both drafts](audit-evidence/preview-division-master-draft-en.png) · [Zero quotient](audit-evidence/preview-division-master-zero-en.png) · [Vietnamese feedback](audit-evidence/preview-division-master-practice-vi-dark.png) · [Android lock](audit-evidence/android-division-master-locked.png)
+- **Remaining remediation** Calibrate arithmetic ranges and touch input with players, verify physical accessibility and complete required modes and signed access. Both P0 findings remain open.
+
+<a id="aud-058"></a>
+### AUD-058 · P2 · Rapid keyboard digits could be dropped during checkpoint I/O
+
+- **Evidence and reproduction** In the first Advanced Chrome problem, the displayed operands were 228 and 12. Press 1 and 9 in immediate succession in the quotient field. The initial build retained only 1 while the first checkpoint held the storage lock.
+- **Affected files** [Keyboard dispatch and ordered input](../lib/games/math/division_master_screen.dart) and [browser regression](../tools/qa/division_master_smoke.py).
+- **Expected** Both digits reach the same active field, in order, and the saved quotient draft reads 19.
+- **Actual before fix** The second key reached a locked action callback and was discarded.
+- **Remediation and verification** Buffer numeric input in order and apply each action once the preceding checkpoint finishes. The Chrome test sent the same consecutive key events without an artificial delay and reopened the full quotient and remainder draft. [Recovered drafts](audit-evidence/preview-division-master-draft-en.png)
+
+<a id="aud-059"></a>
+### AUD-059 · P2 · Vietnamese division input labels overflowed at 200% text
+
+- **Evidence and reproduction** Open Division Master practice at 320 display pixels and 200% text in Vietnamese. The first widget run reported a label row overflowing by up to 266 pixels.
+- **Affected files** [Field layout](../lib/games/math/division_master_screen.dart) and [narrow Vietnamese widget regression](../test/division_master_screen_test.dart).
+- **Expected** Both input names and draft values wrap within their controls while the edit indicator stays visible.
+- **Actual before fix** Unconstrained label text and its edit icon shared one horizontal row. The large label extended beyond the button.
+- **Remediation and verification** Give the label the remaining width and allow it to wrap. The 320-pixel widget regression completed all three Vietnamese practice cases at 200% without a layout exception. [Rendered Vietnamese phone layout](audit-evidence/preview-division-master-practice-vi-dark.png)

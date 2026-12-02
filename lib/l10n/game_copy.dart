@@ -73,6 +73,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.peripheralFocus => copy.peripheralFocusTitle,
     GameDefinition.visualFilter => copy.visualFilterTitle,
     GameDefinition.attentionSwitch => copy.attentionSwitchTitle,
+    GameDefinition.divisionMaster => copy.divisionMasterTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -146,6 +147,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.peripheralFocus => copy.peripheralFocusPlay,
     GameDefinition.visualFilter => copy.visualFilterPlay,
     GameDefinition.attentionSwitch => copy.attentionSwitchPlay,
+    GameDefinition.divisionMaster => copy.divisionMasterPlay,
   };
 }
 

@@ -3489,5 +3489,136 @@
         "type": "int"
       }
     }
+  },
+  "divisionMasterTitle": "Division Master",
+  "divisionMasterPlay": "Play Division Master",
+  "divisionMasterIntro": "Find the whole-number quotient. When a remainder is requested, use 0 for exact divisions.",
+  "divisionMasterResult": "Division Master results",
+  "divisionMasterScopeMixed": "{rounds} problems · divisors up to {maximum} · quotient and remainder",
+  "@divisionMasterScopeMixed": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      }
+    }
+  },
+  "divisionMasterScopeExact": "{rounds} exact divisions · divisors up to {maximum} · quotient only",
+  "@divisionMasterScopeExact": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      }
+    }
+  },
+  "divisionMasterPromptMixed": "Find the quotient and remainder",
+  "divisionMasterPromptExact": "Find the quotient",
+  "divisionMasterEquation": "Divide {dividend} by {divisor}",
+  "@divisionMasterEquation": {
+    "placeholders": {
+      "dividend": {
+        "type": "int"
+      },
+      "divisor": {
+        "type": "int"
+      }
+    }
+  },
+  "divisionMasterPolicy": "Enter 0 if the division is exact. The remainder must be less than {divisor}.",
+  "@divisionMasterPolicy": {
+    "placeholders": {
+      "divisor": {
+        "type": "int"
+      }
+    }
+  },
+  "divisionMasterPair": "Quotient · {quotient}. Remainder · {remainder}.",
+  "@divisionMasterPair": {
+    "placeholders": {
+      "quotient": {
+        "type": "int"
+      },
+      "remainder": {
+        "type": "int"
+      }
+    }
+  },
+  "divisionMasterExpectedQuotient": "Quotient · {quotient}.",
+  "@divisionMasterExpectedQuotient": {
+    "placeholders": {
+      "quotient": {
+        "type": "int"
+      }
+    }
+  },
+  "divisionMasterReviewSkip": "You skipped this problem.",
+  "divisionMasterWrongBoth": "You entered quotient {quotient} and remainder {remainder}.",
+  "@divisionMasterWrongBoth": {
+    "placeholders": {
+      "quotient": {
+        "type": "int"
+      },
+      "remainder": {
+        "type": "int"
+      }
+    }
+  },
+  "divisionMasterWrongQuotient": "You entered {quotient}.",
+  "@divisionMasterWrongQuotient": {
+    "placeholders": {
+      "quotient": {
+        "type": "int"
+      }
+    }
+  },
+  "divisionMasterQuotient": "Quotient",
+  "divisionMasterRemainder": "Remainder",
+  "divisionMasterEmpty": "Blank",
+  "divisionMasterField": "{name} · {value}",
+  "@divisionMasterField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "divisionMasterDelete": "Delete digit",
+  "divisionMasterCheck": "Check answer",
+  "divisionMasterSkip": "Skip problem",
+  "divisionMasterSummary": "Exact answers · {wins}/{total}. Quotients · {quotients}/{total}. Skipped · {skipped}.",
+  "@divisionMasterSummary": {
+    "placeholders": {
+      "wins": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "quotients": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "divisionMasterRemainderScore": "Remainders · {correct}/{total}.",
+  "@divisionMasterRemainderScore": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   }
 }

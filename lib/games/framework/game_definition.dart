@@ -56,6 +56,7 @@ import '../attention/trail_connect_rules.dart';
 import '../attention/peripheral_focus_rules.dart';
 import '../attention/visual_filter_rules.dart';
 import '../attention/attention_switch_rules.dart';
+import '../math/division_master_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -784,6 +785,16 @@ enum GameDefinition {
     generatorVersion: AttentionSwitchDeck.generatorVersion,
     scoreVersion: AttentionSwitchRun.scoreVersion,
     cues: {GameCue.shape, GameCue.position, GameCue.number},
+    dailyTraining: false,
+  ),
+  divisionMaster(
+    DivisionMasterDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.math,
+    secondary: {SkillAxis.logic},
+    generatorVersion: DivisionMasterDeck.generatorVersion,
+    scoreVersion: DivisionMasterRun.scoreVersion,
+    cues: {GameCue.number},
     dailyTraining: false,
   );
 

@@ -506,6 +506,12 @@ final _attentionSwitchSessions = _ReferenceSessions(
   const AttentionSwitchConflict(),
 );
 
+final _divisionMasterSessions = _ReferenceSessions(
+  DivisionMasterDeck.gameId,
+  DivisionMasterSession.decode,
+  const DivisionMasterConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
