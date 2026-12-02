@@ -35,6 +35,7 @@ import '../logic/code_breaker_rules.dart';
 import '../logic/balance_logic_rules.dart';
 import '../logic/order_puzzle_rules.dart';
 import '../logic/deduction_cards_rules.dart';
+import '../logic/boolean_challenge_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -553,6 +554,16 @@ enum GameDefinition {
     generatorVersion: DeductionCardsDeck.generatorVersion,
     scoreVersion: DeductionCardsRun.scoreVersion,
     cues: {GameCue.word, GameCue.shape, GameCue.glyph},
+    dailyTraining: false,
+  ),
+  booleanChallenge(
+    BooleanChallengeDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.logic,
+    secondary: {SkillAxis.attention, SkillAxis.problemSolving},
+    generatorVersion: BooleanChallengeDeck.generatorVersion,
+    scoreVersion: BooleanChallengeRun.scoreVersion,
+    cues: {GameCue.word},
     dailyTraining: false,
   );
 

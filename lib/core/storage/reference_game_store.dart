@@ -1815,6 +1815,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _deductionCardsSessions.discard(db, session));
 
   @override
+  Future<BooleanChallengeSession?> activeBooleanChallenge() async =>
+      _booleanChallengeSessions.active(await _connect());
+
+  @override
+  Future<BooleanChallengeSession?> latestBooleanChallenge() async =>
+      _booleanChallengeSessions.latest(await _connect());
+
+  @override
+  Future<BooleanChallengeSession> startBooleanChallenge({
+    required int seed,
+    required BooleanChallengeTier tier,
+  }) => _transaction(
+    (db) => _booleanChallengeSessions.begin(
+      db,
+      (id) => BooleanChallengeSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<BooleanChallengeSession> saveBooleanChallenge(
+    BooleanChallengeSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) =>
+          _booleanChallengeSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<BooleanChallengeSession> saveBooleanChallengeTime(
+    BooleanChallengeSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) =>
+          _booleanChallengeSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardBooleanChallenge(BooleanChallengeSession session) =>
+      _transaction((db) => _booleanChallengeSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

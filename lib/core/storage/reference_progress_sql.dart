@@ -380,6 +380,12 @@ final _deductionCardsSessions = _ReferenceSessions(
   const DeductionCardsConflict(),
 );
 
+final _booleanChallengeSessions = _ReferenceSessions(
+  BooleanChallengeDeck.gameId,
+  BooleanChallengeSession.decode,
+  const BooleanChallengeConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

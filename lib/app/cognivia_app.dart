@@ -454,6 +454,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
     GameDefinition.balanceLogic ||
     GameDefinition.orderPuzzle ||
     GameDefinition.deductionCards ||
+    GameDefinition.booleanChallenge ||
     GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
     GameDefinition.taskSwitching => TaskSwitchingScreen(
       initialSeed: _seed(SwitchingDeck.maxSeed),

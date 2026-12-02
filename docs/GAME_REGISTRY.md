@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Twenty-four premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory mechanics are implemented. The remaining 106 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Twenty-five premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory mechanics are implemented. The remaining 105 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -16,6 +16,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LOG07 | Logic | Constraint Puzzle | Premium, locked | Arrange tiles in the unique order that satisfies precedence, adjacency and separation clues. |
 | LOG08 | Logic | Code Breaker | Premium, locked | Deduce a hidden code from exact and misplaced counts that respect repeated symbols. |
 | LOG09 | Logic | Balance Logic | Premium, locked | Solve one positive system of weight equations presented on balanced scales. |
+| LOG12 | Logic | Boolean Challenge | Premium, locked | Evaluate nested logical operators using visible assignments. |
 | LOG11 | Logic | Deduction Cards | Premium, locked | Eliminate cards over successive clues until one candidate remains. |
 | LOG10 | Logic | Order Puzzle | Premium, locked | Reorder exhibits under precedence clues and accept every satisfying sequence. |
 | ATT01 | Attention | Focus Target | Free | Select every tile that matches the current traits, with near-match distractors, exact selection counts and portable results. |
@@ -353,9 +354,15 @@ The production target is 155 distinct games in 10 families, including 25 permane
 
 ## LOG11 Deduction Cards
 
-- Eliminate cards using shape, count, texture and frame clues. Starter, Standard and Advanced use two, three and four clues. Advanced includes an inclusive OR clue. Each stage eliminates a nonempty group and leaves a single final candidate. [Generator and scoring](../lib/games/logic/deduction_cards_rules.dart) ? [Independent deck tests](../test/deduction_cards_rules_test.dart)
+- Eliminate cards using shape, count, texture and frame clues. Starter, Standard and Advanced use two, three and four clues. Advanced includes an inclusive OR clue. Each stage eliminates a nonempty group and leaves a single final candidate. [Generator and scoring](../lib/games/logic/deduction_cards_rules.dart) · [Independent deck tests](../test/deduction_cards_rules_test.dart)
 - Score v1 counts correct keep or eliminate decisions across all visible cards. Every clue review explains the actual survivors before the next clue. v18 transfer preserves toggles and submitted decisions. [Storage tests](../test/deduction_cards_storage_test.dart)
-- Chrome recovered an unchecked toggle and matched 167/168 decisions at 99/100. Android verified the release lock. [Recovered board](audit-evidence/preview-deduction-cards-recovered-en.png) ? [Vietnamese review](audit-evidence/preview-deduction-cards-practice-vi-dark.png) ? [Android lock](audit-evidence/android-deduction-cards-locked.png)
+- Chrome recovered an unchecked toggle and matched 167/168 decisions at 99/100. Android verified the release lock. [Recovered board](audit-evidence/preview-deduction-cards-recovered-en.png) · [Vietnamese review](audit-evidence/preview-deduction-cards-practice-vi-dark.png) · [Android lock](audit-evidence/android-deduction-cards-locked.png)
+
+## LOG12 Boolean Challenge
+
+- Evaluate expressions with three to five variables. Standard adds XOR and Advanced adds implication. Each deck has equal numbers of true and false answers. All displayed variables can affect the result under at least one assignment. [Generator](../lib/games/logic/boolean_challenge_rules.dart) · [Independent truth tables](../test/boolean_challenge_rules_test.dart)
+- Score v1 counts correct answers. Review evaluates every operator from the innermost expression outward. v18 preserves the expression, assignments and selected answer. [Transfer proof](../test/boolean_challenge_storage_test.dart)
+- Chrome derived the grade from rendered expressions, matched 9/10 at 90/100 and recovered the exact review. Android verified the release lock. [Recovered review](audit-evidence/preview-boolean-challenge-recovered-en.png) · [Vietnamese practice](audit-evidence/preview-boolean-challenge-practice-vi-dark.png)
 
 ## MUL01 Dual Task
 

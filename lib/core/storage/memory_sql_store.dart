@@ -83,6 +83,8 @@ import '../../games/logic/order_puzzle_rules.dart';
 import '../../games/logic/order_puzzle_session.dart';
 import '../../games/logic/deduction_cards_rules.dart';
 import '../../games/logic/deduction_cards_session.dart';
+import '../../games/logic/boolean_challenge_rules.dart';
+import '../../games/logic/boolean_challenge_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -330,6 +332,7 @@ final class MemorySqlStore
       balanceLogicSessions: await _balanceLogicSessions.export(db),
       orderPuzzleSessions: await _orderPuzzleSessions.export(db),
       deductionCardsSessions: await _deductionCardsSessions.export(db),
+      booleanChallengeSessions: await _booleanChallengeSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -481,6 +484,12 @@ final class MemorySqlStore
       backup.deductionCardsSessions,
       mode,
       _shouldAdvanceOrdered<DeductionCardsSession>,
+    );
+    final booleanChallenge = await _booleanChallengeSessions.restore(
+      db,
+      backup.booleanChallengeSessions,
+      mode,
+      _shouldAdvanceOrdered<BooleanChallengeSession>,
     );
     final symbolRecall = await _symbolRecalls.restore(
       db,
@@ -708,6 +717,7 @@ final class MemorySqlStore
       balanceLogic,
       orderPuzzle,
       deductionCards,
+      booleanChallenge,
       dual,
       assessment,
     ];
