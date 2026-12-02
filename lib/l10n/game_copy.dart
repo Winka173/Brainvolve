@@ -5,6 +5,7 @@ extension LocalizedGameCopy on GameDefinition {
   String title(AppLocalizations copy) => switch (this) {
     GameDefinition.memory => copy.memory,
     GameDefinition.sequence => copy.sequenceTitle,
+    GameDefinition.cardMatch => copy.cardMatchTitle,
     GameDefinition.logic => copy.logicTitle,
     GameDefinition.color => copy.colorTitle,
     GameDefinition.addition => copy.addTitle,
@@ -19,6 +20,7 @@ extension LocalizedGameCopy on GameDefinition {
   String playLabel(AppLocalizations copy) => switch (this) {
     GameDefinition.memory => copy.play,
     GameDefinition.sequence => copy.sequencePlay,
+    GameDefinition.cardMatch => copy.cardMatchPlay,
     GameDefinition.logic => copy.logicPlay,
     GameDefinition.color => copy.colorPlay,
     GameDefinition.addition => copy.addPlay,

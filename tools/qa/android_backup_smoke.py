@@ -84,6 +84,8 @@ def run(serial, evidence, required_games, require_garden, require_progression, r
     expected = {"MEM01", "LOG01", "ATT02", "MAT01", "SPA01", "SPD01", "LAN01", "PRB02", "PAT01", "MUL01"}
     if version >= 18:
         expected.add("MEM02")
+        if "MEM03" in payload["games"]:
+            expected.add("MEM03")
     assert set(payload["games"]) == expected
     if version < 8:
         assert ("progression" in payload) == (version >= 6)

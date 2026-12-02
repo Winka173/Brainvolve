@@ -14,6 +14,8 @@ import '../../games/logic/logic_grid_rules.dart';
 import '../../games/logic/logic_session.dart';
 import '../../games/math/quick_addition_rules.dart';
 import '../../games/math/quick_addition_session.dart';
+import '../../games/memory/card_match_rules.dart';
+import '../../games/memory/card_match_session.dart';
 import '../../games/memory/memory_grid_rules.dart';
 import '../../games/memory/memory_session_store.dart';
 import '../../games/memory/sequence_recall_rules.dart';
@@ -215,6 +217,7 @@ final class MemorySqlStore
       patternSessions: await _patternSessions.export(db),
       dualSessions: await _dualSessions.export(db),
       sequenceSessions: await _sequenceSessions.export(db),
+      cardMatchSessions: await _cardMatches.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -283,6 +286,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<WaterSession>,
     );
+    final cards = await _cardMatches.restore(
+      db,
+      backup.cardMatchSessions,
+      mode,
+      _shouldAdvanceOrdered<CardMatchSession>,
+    );
     final sequence = await _sequenceSessions.restore(
       db,
       backup.sequenceSessions,
@@ -327,6 +336,7 @@ final class MemorySqlStore
       water,
       pattern,
       sequence,
+      cards,
       dual,
       assessment,
     ];

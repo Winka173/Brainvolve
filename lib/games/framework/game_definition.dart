@@ -2,6 +2,7 @@ import '../attention/color_conflict_rules.dart';
 import '../language/word_builder_rules.dart';
 import '../logic/logic_grid_rules.dart';
 import '../math/quick_addition_rules.dart';
+import '../memory/card_match_rules.dart';
 import '../memory/memory_grid_rules.dart';
 import '../memory/memory_session_store.dart';
 import '../memory/sequence_recall_rules.dart';
@@ -52,6 +53,16 @@ enum GameDefinition {
     generatorVersion: SequenceDeck.generatorVersion,
     scoreVersion: SequenceRun.scoreVersion,
     cues: {GameCue.number},
+    dailyTraining: false,
+  ),
+  cardMatch(
+    CardMatchDeck.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.memory,
+    secondary: {SkillAxis.spatial},
+    generatorVersion: CardMatchDeck.generatorVersion,
+    scoreVersion: CardMatchRun.scoreVersion,
+    cues: {GameCue.position, GameCue.icon},
     dailyTraining: false,
   ),
   logic(

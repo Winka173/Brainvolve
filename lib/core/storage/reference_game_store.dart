@@ -11,9 +11,66 @@ mixin _ReferenceGameStore
         WaterSessionStore,
         PatternSessionStore,
         SequenceSessionStore,
+        CardMatchStore,
         DualSessionStore {
   Future<_SessionDatabase> _connect();
   Future<T> _transaction<T>(Future<T> Function(_SessionDatabase) action);
+
+  @override
+  Future<CardMatchSession?> activeCardMatch() async =>
+      _cardMatches.active(await _connect());
+
+  @override
+  Future<CardMatchSession?> latestCardMatch() async =>
+      _cardMatches.latest(await _connect());
+
+  @override
+  Future<CardMatchSession> startCardMatch({
+    required int seed,
+    required CardMatchTier tier,
+  }) => _transaction(
+    (db) => _cardMatches.begin(
+      db,
+      (id) => CardMatchSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<CardMatchSession> saveCardMatch(
+    CardMatchSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _cardMatches.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<CardMatchSession> saveCardMatchTime(
+    CardMatchSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _cardMatches.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardCardMatch(CardMatchSession session) =>
+      _transaction((db) => _cardMatches.discard(db, session));
 
   @override
   Future<SequenceSession?> activeSequence() async =>

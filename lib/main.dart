@@ -23,6 +23,7 @@ void main() {
       waterStore: store,
       patternStore: store,
       sequenceStore: store,
+      cardMatchStore: store,
       dualStore: store,
       settingsStore: store,
       historyStore: store,

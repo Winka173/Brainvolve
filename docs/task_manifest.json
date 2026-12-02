@@ -16,12 +16,23 @@
     "gitRevision": null
   },
   "current": {
-    "playableGames": 11,
-    "freePlayableGames": 11,
+    "playableGames": 12,
+    "freePlayableGames": 12,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "MEM03",
+      "access": "free",
+      "status": "playable_expansion",
+      "productionAccepted": false,
+      "source": "lib/games/memory/card_match_screen.dart",
+      "evidence": "GAME_REGISTRY.md#mem03-card-match",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
     {
       "id": "MEM02",
       "access": "free",
@@ -146,10 +157,10 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 194,
+    "automatedTestsPassed": 200,
     "latestVerificationDate": "2026-12-02",
     "generatedBoardsChecked": 15000,
-    "generatedDecksChecked": 9000,
+    "generatedDecksChecked": 12000,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
@@ -163,7 +174,8 @@
       "PRB02": {"hit": 124, "found": 124},
       "PAT01": {"hit": 108, "found": 117},
       "MUL01": {"hit": 90, "found": 92},
-      "MEM02": {"hit": 64, "found": 69}
+      "MEM02": {"hit": 68, "found": 69},
+      "MEM03": {"hit": 51, "found": 51}
     },
     "pureDomainCoverage": {
       "file": "lib/games/memory/memory_grid_rules.dart",
@@ -198,8 +210,9 @@
     },
     "renderedEvidence": "audit-evidence/",
     "generatedDualSchedulesChecked": 3000,
-    "gameLibrary": "chrome_eleven_unique_titles_android_reference_set_previously_verified",
+    "gameLibrary": "chrome_twelve_unique_titles_android_reference_set_previously_verified",
     "sequenceRecall": "chrome_100_score_keyboard_exact_offline_partial_answer_v18_transfer_auto_cues_vi_dark_practice_android_100_score_and_force_stop_recovery",
+    "cardMatch": "chrome_and_android_six_pairs_67_score_offline_or_force_stop_reveal_recovery_chrome_v18_transfer_vi_dark_practice",
     "playBilling": "isolated_android_emulator_connectivity_verified",
     "settingsRecovery": "verified_chrome_reload_android_force_stop_and_sqlite_v4_upgrade",
     "memoryDifficultySuggestion": "live_chrome_opt_in_after_three_real_completed_self_paced_results",
@@ -241,7 +254,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "Eleven distinct free games are playable with Free Play and Practice. Local Daily Training supports nine. 144 games and the remaining mode matrix are open. No game has production acceptance.",
+      "evidence": "Twelve distinct free games are playable with Free Play and Practice. Local Daily Training supports nine. 143 games and the remaining mode matrix are open. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -313,7 +326,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "194 automated tests passed. The ten-reference coverage checkpoint hit 917 of 942 rules lines. Sequence Recall added seeded-deck and strict replay tests plus independent Chrome offline play and v18 backup transfer. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "200 automated tests passed. Sequence Recall and Card Match added seeded-deck and strict replay tests plus independent Chrome offline play and v18 backup transfer. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
