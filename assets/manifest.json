@@ -43,6 +43,17 @@
       ]
     },
     {
+      "id": "art.android.training-reminder",
+      "path": "android/app/src/main/res/drawable/ic_training_reminder.xml",
+      "author": "Cognivia project",
+      "source": "Android vector drawable in this repository",
+      "license": "Project-owned source",
+      "provenance": "Original monochrome clock geometry for the Android notification icon",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "content.word-builder.lexicon.v1",
       "path": "lib/games/language/word_builder_content.dart",
       "author": "Cognivia project",

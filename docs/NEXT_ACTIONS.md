@@ -10,9 +10,10 @@ Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Gri
 
 1. Run `flutter pub get --offline`, `flutter gen-l10n`, and `flutter test --no-pub --coverage --reporter expanded` at the workspace root. Use ordinary `flutter pub get` if the pub cache is empty. The verified versions are Flutter 3.44.9 and Dart 3.12.2. Keep the Windows release build and the Flutter native test run sequential because both use the SQLite native asset staging directory.
 2. All ten reference screens share checkpoint serialization and typed failure recovery. Pattern Matrix and Dual Task retain the exact pending operation for retry. Shared setup, pause and result orchestration still needs work. Keep the per-game scoring clocks independent. [Lifecycle finding](PRODUCTION_AUDIT.md#aud-037)
-3. Implement optional local training reminders with editable opt-in scheduling, platform capability checks, permission denial recovery and cancel. Verify actual delivery and rescheduling where supported. Arithmetic assessment v1 already runs from Training setup and Train. Keep future measures separate from ordinary play and validate comparable conditions before widening assessment. [Onboarding finding](PRODUCTION_AUDIT.md#aud-041) · [Assessment scoring](SCORING_MODEL.md#arithmetic-assessment)
-4. Extend the verified Memory Grid and Quick Addition advisory policies after human calibration. Chrome already verifies promotion, manual override and recovery from real Quick Addition play. [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md)
-5. Review each playable game against the §23 reference acceptance gates before expanding beyond the ten reference titles. Active training minutes, comparable score trends and broader modes remain open. [Reference review matrix](REFERENCE_ACCEPTANCE.md)
+3. Implement shared active training time for a reference game and its basic Insights totals. Use a monotonic clock only while an eligible session is open and active. Stop the clock on pause, background, navigation and completion. Retain measured time across process restart and mark unmeasured legacy sessions as unavailable. Validate that hidden time and duplicate writes cannot increase totals. [Lifecycle finding](PRODUCTION_AUDIT.md#aud-037) · [Insights finding](PRODUCTION_AUDIT.md#aud-028)
+4. Verify notification permission, delivery and cancellation on Apple hardware after compiling the runner on macOS. Android reminder evidence and the Chrome unsupported-state check are under AUD-041. Keep future assessment measures separate from ordinary play and validate comparable conditions before adding skills. [Onboarding finding](PRODUCTION_AUDIT.md#aud-041) · [Assessment scoring](SCORING_MODEL.md#arithmetic-assessment)
+5. Extend the verified Memory Grid and Quick Addition advisory policies after human calibration. Chrome verifies promotion, manual override and recovery from real Quick Addition play. [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md)
+6. Review each playable game against the §23 reference acceptance gates before expanding beyond the ten reference titles. Comparable score trends and broader modes remain open. [Reference review matrix](REFERENCE_ACCEPTANCE.md)
 
 ## Reproduce verified checks
 
@@ -49,6 +50,7 @@ python tools/qa/feedback_audio_smoke.py --emulator emulator-5558
 python tools/qa/history_smoke.py --emulator emulator-5558 --export
 python tools/qa/primary_navigation_smoke.py --emulator emulator-5558
 python tools/qa/training_setup_smoke.py --emulator emulator-5558
+python tools/qa/training_reminder_smoke.py --emulator emulator-5558
 python tools/qa/garden_smoke.py --backup --emulator emulator-5558
 python tools/qa/journey_smoke.py --emulator emulator-5558
 python tools/qa/daily_training_smoke.py --emulator emulator-5558
@@ -79,6 +81,7 @@ python tools/qa/history_smoke.py
 python tools/qa/local_reset_smoke.py
 python tools/qa/primary_navigation_smoke.py
 python tools/qa/training_setup_smoke.py
+python tools/qa/training_reminder_smoke.py
 python tools/qa/garden_smoke.py --backup
 python tools/qa/journey_smoke.py
 python tools/qa/daily_training_smoke.py
@@ -86,7 +89,7 @@ python tools/qa/web_performance.py
 flutter build windows --release --no-pub
 ```
 
-Chromium smoke needs Chrome and Python Playwright 1.64.0. Art regeneration needs Pillow. The Android gameplay harness toggles networking on the selected emulator and restores it afterward. Use an emulator profile with no unfinished Memory Grid session. For the backup harness, complete a session first and choose Downloads as the system picker location. Captures go to `build/audit-evidence/` by default. Windows built and opened its native window from an isolated source copy. Full desktop export navigation and iOS verification remain open.
+Chromium smoke needs Chrome and Python Playwright 1.64.0. Art regeneration needs Pillow. The Android gameplay and reminder harnesses toggle networking on the selected emulator and restore it afterward. Run the reminder harness on an English API 35 QA emulator with reminders off and unused notification permission. It observes the real inexact alarm for up to four minutes. The Memory Grid harness expects no unfinished session. For the backup harness, complete a session first and choose Downloads as the system picker location. Captures go to `build/audit-evidence/` by default. Windows built and opened its native window from an isolated source copy. Full desktop export navigation and iOS verification remain open.
 
 Run the Windows adapter verification in a disposable checkout so the probe build uses its own executable. Use a Windows host with the English file-dialog titles. The automation creates a private desktop and a separate temporary data directory.
 

@@ -1101,5 +1101,33 @@
   "navTrain": "Train",
   "navInsights": "Insights",
   "settingsContrast": "High contrast",
-  "settingsContrastHelp": "Strengthen text and borders. The device’s high-contrast setting also applies."
+  "settingsContrastHelp": "Strengthen text and borders. The device’s high-contrast setting also applies.",
+  "reminderTitle": "Training reminders",
+  "reminderLoading": "Reading reminder settings",
+  "reminderOff": "Reminders are off.",
+  "reminderDaily": "Daily around {time}",
+  "reminderPaused": "Reminder paused · {time}",
+  "reminderDescription": "Reminders follow your local time. Your device may deliver them later than scheduled.",
+  "reminderBlocked": "Notifications are blocked. Allow them in your device’s settings.",
+  "reminderSet": "Set daily reminder",
+  "reminderChange": "Change reminder time",
+  "reminderTurnOff": "Turn off reminders",
+  "reminderSystemSettings": "Open notification settings",
+  "reminderError": "Reminder settings could not be updated. Try again.",
+  "reminderUnsupported": "Daily notifications are unavailable on this platform.",
+  "reminderNotification": "Ready for a short training session?",
+  "@reminderDaily": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@reminderPaused": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -19,6 +19,8 @@ import '../features/garden/garden_screen.dart';
 import '../features/garden/garden_store.dart';
 import '../features/settings/settings_controller.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/training/training_reminder.dart';
+import '../features/training/training_reminder_screen.dart';
 import '../features/training/training_setup_screen.dart';
 import '../features/training/daily_training.dart';
 import '../features/training/daily_training_screen.dart';
@@ -176,9 +178,19 @@ class _CogniviaAppState extends State<CogniviaApp> {
         controller: _settings,
         openGame: _screenForGame,
         openAssessment: _openAssessment,
+        openTrainingReminder: _openTrainingReminder,
       ),
     ),
   );
+
+  void _openTrainingReminder(BuildContext context) =>
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => const TrainingReminderScreen(
+            reminders: PlatformTrainingReminders(),
+          ),
+        ),
+      );
 
   Widget _journeyPage() => JourneyScreen(
     store: widget.trainingProgressStore,
@@ -269,6 +281,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
                   controller: _settings,
                   openBackup: _openBackup,
                   openTrainingSetup: _openTrainingSetup,
+                  openTrainingReminder: _openTrainingReminder,
                 ),
               ),
             ),

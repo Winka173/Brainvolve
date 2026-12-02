@@ -540,14 +540,14 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_in_reference_slice",
-      "evidence": "Training setup and Train now link to optional arithmetic assessment v1. Chrome resumed the exact second question offline, scored 92/100, left practice history and XP empty and restored the result from a real v7 backup. Android resumed the attempt and reopened 100/100. Multiskill baseline, calibration and local reminders remain open.",
+      "evidence": "Training setup and Train link to optional arithmetic assessment v1. Chrome resumed it offline, scored 92/100 and restored a real v7 backup. Android reopened 100/100. Opt-in reminders passed native Android API 35 denial, grant, process restart, editing, offline background delivery, next-day scheduling and cancellation. Chrome verified the unavailable state from both entry points. The iOS adapter is source-only pending Apple-host validation. Multiskill baseline and calibration remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-041"
     }
   ],
   "nextTask": {
-    "id": "AUD-041",
-    "title": "Implement optional local training reminders",
-    "details": "Add editable opt-in reminder scheduling with platform capability checks, permission denial recovery and cancel. Verify actual delivery and rescheduling where supported. Assessment v1 already covers arithmetic. Wider assessment and calibration remain separate.",
+    "id": "AUD-037",
+    "title": "Measure active training time in a reference session",
+    "details": "Collect monotonic active time only during an eligible reference game session. Exclude background, pause and navigation time. Persist the measurement across interruption, preserve unknown values for legacy sessions and verify readable basic Insights totals.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

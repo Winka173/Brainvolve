@@ -16,8 +16,8 @@
 
 | Platform | Available evidence | Acceptance still requires |
 | --- | --- | --- |
-| Android | API 35 emulator, arm64/x64 release APK, process death, offline gameplay, native backup and SoundPool output | Physical low- and mid-range devices, TalkBack, audio and input timing, signing and verified billing |
-| iOS | Source runner, native file and audio bridges | Compile and sign on macOS, simulator and physical tests, VoiceOver, interruptions and StoreKit sandbox |
+| Android | API 35 emulator, arm64/x64 release APK, process death, offline gameplay, native backup, SoundPool output and offline notification delivery | Physical low- and mid-range devices, TalkBack, audio and input timing, reboot and time-zone reminder checks, signing and verified billing |
+| iOS | Source runner and native file, audio and local notification adapters | Compile and sign on macOS, simulator and physical tests, VoiceOver, notification permission and delivery, interruptions and StoreKit sandbox |
 | Windows | Release executable created a native Cognivia window in the isolated build | Installer, scaling, accessible input, sustained play and desktop audio-output tests |
 | Web | Chrome and Edge release play, reload, stale-tab handling and invalid-backup rejection. Chrome also verified cold offline re-entry, settings and local performance | Full browser and WebView matrix, physical touch/input, profiling on target devices, eviction and private-storage handling |
 

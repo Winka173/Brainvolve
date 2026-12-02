@@ -513,5 +513,19 @@
   "navTrain": "Luyện tập",
   "navInsights": "Thống kê",
   "settingsContrast": "Độ tương phản cao",
-  "settingsContrastHelp": "Làm rõ chữ và đường viền. Ứng dụng cũng áp dụng tùy chọn tương phản cao của thiết bị."
+  "settingsContrastHelp": "Làm rõ chữ và đường viền. Ứng dụng cũng áp dụng tùy chọn tương phản cao của thiết bị.",
+  "reminderTitle": "Nhắc lịch luyện tập",
+  "reminderLoading": "Đang đọc cài đặt nhắc lịch",
+  "reminderOff": "Đã tắt nhắc lịch.",
+  "reminderDaily": "Hằng ngày vào khoảng {time}",
+  "reminderPaused": "Đang tạm dừng nhắc lịch · {time}",
+  "reminderDescription": "Lịch nhắc theo giờ địa phương. Thiết bị có thể gửi thông báo muộn hơn giờ đã đặt.",
+  "reminderBlocked": "Thông báo đang bị chặn. Hãy cho phép trong cài đặt thiết bị.",
+  "reminderSet": "Đặt lịch nhắc hằng ngày",
+  "reminderChange": "Đổi giờ nhắc",
+  "reminderTurnOff": "Tắt nhắc lịch",
+  "reminderSystemSettings": "Mở cài đặt thông báo",
+  "reminderError": "Không thể cập nhật cài đặt nhắc lịch. Hãy thử lại.",
+  "reminderUnsupported": "Nền tảng này không hỗ trợ thông báo hằng ngày.",
+  "reminderNotification": "Bạn đã sẵn sàng cho một buổi luyện tập ngắn chưa?"
 }

@@ -1,8 +1,12 @@
 package com.example.cognivia
 
+import android.Manifest
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
+import android.provider.Settings
+import android.util.Log
 import io.flutter.FlutterInjector
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -21,6 +25,15 @@ class MainActivity : FlutterActivity() {
     private var backupRequest: BackupRequest? = null
     private var feedbackSounds: FeedbackSounds? = null
     private var audioChannel: MethodChannel? = null
+    private var reminderChannel: MethodChannel? = null
+    private val reminder by lazy { TrainingReminder(applicationContext) }
+    private var pendingReminder: PendingReminder? = null
+
+    private data class PendingReminder(
+        val minutes: Int,
+        val message: String,
+        val result: MethodChannel.Result,
+    )
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -49,6 +62,50 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+        reminderChannel = MethodChannel(messenger, "cognivia/training-reminder").also {
+            it.setMethodCallHandler { call, result ->
+                try {
+                    when (call.method) {
+                        "read" -> result.success(reminder.state())
+                        "schedule" -> {
+                            val minutes = call.argument<Int>("minutes")
+                            val message = call.argument<String>("message")
+                            if (minutes == null || minutes !in 0..1439 ||
+                                message.isNullOrBlank() || message.length > 200 ||
+                                pendingReminder != null
+                            ) {
+                                result.error("reminder_unavailable", null, null)
+                            } else if (reminder.needsPermission()) {
+                                pendingReminder = PendingReminder(minutes, message, result)
+                                try {
+                                    requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REMINDER_PERMISSION)
+                                } catch (error: Exception) {
+                                    pendingReminder = null
+                                    throw error
+                                }
+                            } else {
+                                result.success(reminder.schedule(minutes, message))
+                            }
+                        }
+                        "cancel" -> result.success(reminder.cancel())
+                        "openSettings" -> {
+                            val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                    .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+                            } else {
+                                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))
+                            }
+                            startActivity(intent)
+                            result.success(null)
+                        }
+                        else -> result.notImplemented()
+                    }
+                } catch (error: Exception) {
+                    Log.w("CogniviaReminder", "Reminder action failed", error)
+                    result.error("reminder_unavailable", null, null)
+                }
+            }
+        }
         MethodChannel(messenger, "cognivia/backup").setMethodCallHandler { call, result ->
             when (call.method) {
                 "pick" -> {
@@ -78,6 +135,10 @@ class MainActivity : FlutterActivity() {
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         audioChannel?.setMethodCallHandler(null)
         audioChannel = null
+        reminderChannel?.setMethodCallHandler(null)
+        reminderChannel = null
+        pendingReminder?.result?.error("reminder_unavailable", null, null)
+        pendingReminder = null
         feedbackSounds?.close()
         feedbackSounds = null
         super.cleanUpFlutterEngine(flutterEngine)
@@ -86,6 +147,32 @@ class MainActivity : FlutterActivity() {
     override fun onPause() {
         feedbackSounds?.stop()
         super.onPause()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        try {
+            reminder.restore()
+        } catch (error: Exception) {
+            Log.w("CogniviaReminder", "Reminder could not be restored", error)
+        }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != REMINDER_PERMISSION) return
+        val pending = pendingReminder ?: return
+        pendingReminder = null
+        try {
+            pending.result.success(reminder.schedule(pending.minutes, pending.message))
+        } catch (error: Exception) {
+            Log.w("CogniviaReminder", "Reminder could not be scheduled", error)
+            pending.result.error("reminder_unavailable", null, null)
+        }
     }
 
     @Suppress("DEPRECATION")
@@ -162,6 +249,7 @@ class MainActivity : FlutterActivity() {
 
     companion object {
         private const val BACKUP_PICKER = 7308
+        private const val REMINDER_PERMISSION = 7011
         private const val MAX_BYTES = 4 * 1024 * 1024
         private val EXPORT_TYPES = mapOf(
             "cognivia-progress.json" to "application/json",

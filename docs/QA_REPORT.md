@@ -7,7 +7,7 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Verification | Result |
 | --- | --- |
 | Dart and Flutter static analysis | No issues with the checked source, tests and replay tools |
-| Flutter test suite with coverage | 160 tests passed, including independent assessment restart, v11 migration, v7 import validation and Vietnamese assessment at 200% text |
+| Flutter test suite with coverage | 164 tests passed, including assessment restart, v11 migration, v7 import, reminder opt-in and denial, and the Vietnamese reminder at 320 px and 200% text |
 | Independent generated-content checks | 15,000 boards, 6,000 cards and arithmetic decks, 3,000 Reaction Tap plans, 3,000 overlapping Dual Task schedules and 6,000 bilingual Word Builder racks |
 | Live Chrome | All ten references independently solved in the release builds, with narrow dark Vietnamese cases and restart evidence |
 | Live Microsoft Edge | Edge 158.0.4370.45 passed desktop Memory Grid, restart, stale-tab protection, real file backup, replace cancellation and narrow Vietnamese practice |
@@ -21,6 +21,7 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Training activity | Chrome counted one live completion across all three windows, refreshed the 30- and 365-day windows with networking disabled and showed the Vietnamese dark empty state. Android reopened 10 saved completions from the same local day after force-stop. A widget test verified retry at 320 px and 200% text |
 | First-run setup | Chrome solved a real matrix through a Logic recommendation, recovered it from Train after reload, edited the time target from Settings and persisted a skip in dark Vietnamese. Android restored goal and target after force-stop. The v10-to-v11 migration preserves accessibility and the active checkpoint |
 | Optional arithmetic assessment | Chrome resumed the exact second question offline, finished 92/100, showed empty training history and 0 XP, exported and restored a real v7 archive into a fresh profile, and started a retake. Android resumed and reopened 100/100 across two force-stops. Android DocumentsUI re-imported the v7 file with one assessment and 13 ordinary sessions without duplicate writes |
+| Optional daily reminders | Android API 35 showed the real permission dialog, kept reminders off after denial, retained an accepted time after force-stop, replaced it with one alarm, delivered offline in the system shade, scheduled the next day and removed the alarm on opt-out. Chrome verified both entry points show that the platform cannot schedule reminders. iOS has an adapter in source and awaits an Apple-host build |
 | Shared checkpoint recovery | All ten screens use serialized writes and typed recovery. Chrome replayed all ten migrated paths across successive release builds. Android independently recovered seven migrated games after force-stop, including offline Memory Grid at 500/500. Exact write retry and stale rejection passed the shared test |
 | Chrome cold offline | Reopened a new tab after the HTTP origin stopped, restored Memory Grid and committed another round to SQLite |
 | Memory Grid recommendation | Chrome solved 15 starter boards across three sessions, reloaded, opted in and opened a five-mark self-paced Standard board |
@@ -35,11 +36,11 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Logic Grid practice | Chrome corrected a wrong choice, followed two staged clues, solved the guided puzzle and verified that no completed play was created. Android completed the same guided puzzle |
 | Feedback audio | Chrome reported actual decoded WAV playback in all ten references and a persisted mute control. Android AudioService reported native SoundPool start |
 | Localized practice assets | Chrome rendered Vietnamese Pattern Matrix practice with external requests blocked. Bundled Roboto covered every printable glyph in the two localization catalogs |
-| Asset verification | Eleven provenance entries and nine file hashes checked. The three iOS launch images passed dimensions and alpha checks from the source workspace |
+| Asset verification | Twelve provenance entries and nine file hashes checked. The three iOS launch images passed dimensions and alpha checks from the source workspace |
 | Windows | The application release built and created a 1264 × 681 native Cognivia window. The companion release probe drove actual Save As and Open dialogs through the production adapter. Both files matched the independent expected bytes, JSON reopened byte for byte, and cancel returned null. Full desktop export navigation and screen-reader behavior remain open |
 | iOS | Runner exists. Build and physical validation are pending |
 
-The browser harnesses used local release artifacts and input events. Web release `fb1b07e1babb` occupied 36,748,510 bytes across 39 cached files. Android produced a 41.3 MB arm64 and x64 release APK using local QA signing. Physical p95 frames, peak memory, battery, installed size, and cold start remain release gates. [Handoff commands](NEXT_ACTIONS.md) · [Captured screens](audit-evidence/)
+The browser harnesses used local release artifacts and input events. Web release `818278083a55` occupied 36,890,434 bytes across 39 cached files. The Android arm64 and x64 reminder release APK used local QA signing and occupied 43,950,226 bytes. Physical p95 frames, peak memory, battery, installed size, and cold start remain release gates. [Handoff commands](NEXT_ACTIONS.md) · [Captured screens](audit-evidence/)
 
 The current LCOV report executed 917 of 942 lines across the ten game-rules files. Each reference exceeded the specification’s 85% pure-domain planning threshold, with individual coverage ranging from 92.3% to 100%. Release acceptance also requires the manual, platform, accessibility and production gates. [Per-game measured counts](task_manifest.json) · [Reference acceptance](REFERENCE_ACCEPTANCE.md)
 

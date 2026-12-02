@@ -12,11 +12,13 @@ class SettingsScreen extends StatelessWidget {
     required this.controller,
     required this.openBackup,
     this.openTrainingSetup,
+    this.openTrainingReminder,
   });
 
   final SettingsController controller;
   final ValueChanged<BuildContext> openBackup;
   final ValueChanged<BuildContext>? openTrainingSetup;
+  final ValueChanged<BuildContext>? openTrainingReminder;
 
   @override
   Widget build(BuildContext context) {
@@ -161,6 +163,12 @@ class SettingsScreen extends StatelessWidget {
                         onPressed: () => openSetup(context),
                         icon: const Icon(Icons.tune_rounded),
                         label: Text(copy.setupTitle),
+                      ),
+                    if (openTrainingReminder case final openReminder?)
+                      OutlinedButton.icon(
+                        onPressed: () => openReminder(context),
+                        icon: const Icon(Icons.notifications_none_rounded),
+                        label: Text(copy.reminderTitle),
                       ),
                     OutlinedButton.icon(
                       onPressed: () => openBackup(context),

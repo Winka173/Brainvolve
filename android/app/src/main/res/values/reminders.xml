@@ -1,0 +1,4 @@
+<resources>
+    <string name="training_reminder_app" translatable="false">Cognivia</string>
+    <string name="training_reminder_channel">Training reminders</string>
+</resources>
