@@ -1,4 +1,4 @@
-import '../framework/choice_run.dart';
+import '../framework/cue_recall_run.dart';
 import '../framework/seeded_random.dart';
 
 enum RecallSymbol { sun, moon, leaf, drop, star, diamond }
@@ -25,12 +25,7 @@ enum ColorRecallTier {
   final int gapMs;
 }
 
-final class ColorRecallRound {
-  const ColorRecallRound._(this.pad, this.cues);
-
-  final List<RecallSymbol> pad;
-  final List<RecallSymbol> cues;
-}
+typedef ColorRecallRound = CueRecallRound<RecallSymbol>;
 
 final class ColorRecallDeck {
   ColorRecallDeck({required int seed, required ColorRecallTier tier})
@@ -42,7 +37,7 @@ final class ColorRecallDeck {
     : cueDuration = const Duration(milliseconds: 1450),
       gapDuration = const Duration(milliseconds: 350),
       rounds = const [
-        ColorRecallRound._(
+        ColorRecallRound(
           [
             RecallSymbol.moon,
             RecallSymbol.sun,
@@ -86,92 +81,20 @@ final class ColorRecallDeck {
       final first = pad.indexOf(cues.first);
       cues[1] = pad[(first + 1) % pad.length];
     }
-    return ColorRecallRound._(pad, List.unmodifiable(cues));
+    return ColorRecallRound(pad, List.unmodifiable(cues));
   }
 }
 
-enum ColorRecallPhase { show, recall, review }
+typedef ColorRecallPhase = CueRecallPhase;
 
-final class ColorRecallRun implements RoundRun {
-  ColorRecallRun(this.deck);
+final class ColorRecallRun extends CueRecallRun<RecallSymbol> {
+  ColorRecallRun(this.deck) : super(deck.rounds);
 
   static const scoreVersion = 1;
-  static const advanceAction = ChoiceRun.advanceAction;
-  static const nextCue = '>';
-  static const undoAction = 'u';
-  static const submitAction = 's';
+  static const advanceAction = CueRecallRun.advanceAction;
+  static const nextCue = CueRecallRun.nextCue;
+  static const undoAction = CueRecallRun.undoAction;
+  static const submitAction = CueRecallRun.submitAction;
 
   final ColorRecallDeck deck;
-  final _answer = <RecallSymbol>[];
-  var _phase = ColorRecallPhase.show;
-  var _round = 0;
-  var _cue = 0;
-  var _hits = 0;
-  var _perfect = 0;
-
-  @override
-  int get round => _round;
-  @override
-  int get roundCount => deck.rounds.length;
-  @override
-  bool get reviewing => phase == ColorRecallPhase.review;
-  @override
-  bool get correct => reviewing && roundHits == puzzle.cues.length;
-  @override
-  bool get complete => reviewing && round + 1 == roundCount;
-  @override
-  int get points => (100 * hits / opportunities).round();
-
-  int get cueIndex => _cue;
-  int get hits => _hits;
-  int get perfect => _perfect;
-  ColorRecallPhase get phase => _phase;
-  ColorRecallRound get puzzle => deck.rounds[round];
-  RecallSymbol get currentCue => puzzle.cues[cueIndex];
-  List<RecallSymbol> get answer => List.unmodifiable(_answer);
-  int get opportunities =>
-      deck.rounds.fold(0, (sum, round) => sum + round.cues.length);
-  int get roundHits =>
-      _answer.indexed.where((pair) => pair.$2 == puzzle.cues[pair.$1]).length;
-
-  @override
-  bool canApply(String action) {
-    if (phase == ColorRecallPhase.show) return action == nextCue;
-    if (reviewing) return action == advanceAction && !complete;
-    if (action == undoAction) return _answer.isNotEmpty;
-    if (action == submitAction) return _answer.length == puzzle.cues.length;
-    final index = int.tryParse(action);
-    return index != null &&
-        index >= 0 &&
-        index < puzzle.pad.length &&
-        action == '$index' &&
-        _answer.length < puzzle.cues.length;
-  }
-
-  @override
-  bool apply(String action) {
-    if (!canApply(action)) return false;
-    switch (action) {
-      case nextCue:
-        if (_cue + 1 == puzzle.cues.length) {
-          _phase = ColorRecallPhase.recall;
-        } else {
-          _cue++;
-        }
-      case advanceAction:
-        _round++;
-        _cue = 0;
-        _answer.clear();
-        _phase = ColorRecallPhase.show;
-      case undoAction:
-        _answer.removeLast();
-      case submitAction:
-        _phase = ColorRecallPhase.review;
-        _hits += roundHits;
-        if (correct) _perfect++;
-      default:
-        _answer.add(puzzle.pad[int.parse(action)]);
-    }
-    return true;
-  }
 }

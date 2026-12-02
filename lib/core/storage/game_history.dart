@@ -2,7 +2,14 @@ import '../../games/framework/game_definition.dart';
 
 enum HistoryTiming { selfPaced, timed }
 
-enum HistoryVariant { regular, shapeCues, englishWords, vietnameseWords }
+enum HistoryVariant {
+  regular,
+  shapeCues,
+  englishWords,
+  vietnameseWords,
+  soundCues,
+  visualPitchCues,
+}
 
 typedef HistoryCursor = ({int completedMs, int source, int sequence});
 

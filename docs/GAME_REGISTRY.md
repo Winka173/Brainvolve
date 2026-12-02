@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Four premium memory games have verified gameplay in the debug preview and locked mobile release routes. The remaining 126 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Five premium memory games have verified gameplay in the debug preview and locked mobile release routes. The remaining 125 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -31,6 +31,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MEM05 | Memory | Number Recall | Premium, locked | Memorize a briefly exposed grouped number and enter the full digit string, including any leading zero. |
 | MEM06 | Memory | Color Recall | Premium, locked | Reconstruct an automatically paced color-and-symbol stream using a shuffled response pad. |
 | MEM07 | Memory | Face & Name | Premium, locked | Study fictional portraits and names, then assign each name once after the portraits are hidden. |
+| MEM08 | Memory | Sound Memory | Premium, locked | Recreate a tone sequence in listen mode or recognize its exact pitch order through numbered visual cues. |
 | PAT01 | Patterns | Pattern Matrix | Free | Three fixed tiers, independently unique shape, quantity and fill matrices, per-attribute explanations and saved answers. |
 | MUL01 | Multitasking | Dual Task | Free | Concurrent spatial matching and parity, separate accuracy, misses and timing metrics, untimed practice and saved pairs. |
 
@@ -215,6 +216,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Pair three, four or five fictional portraits with names across four, five or six rounds. The recall order is shuffled, with one to three seconds of concealment. Higher tiers add one or two look-alike pairs with the same hairstyle. The original portrait components combine five silhouettes and four accessories. [Rules](../lib/games/memory/face_name_rules.dart) · [Artwork](../lib/games/memory/face_name_art.dart)
 - Score v1 is the rounded fraction of correct pair assignments. A name can be assigned once per round. The game preserves locale, generated names and assignments in an ordered checkpoint. [Bilingual oracle](../test/face_name_rules_test.dart) · [Portable checkpoint](../test/face_name_storage_test.dart)
 - Chrome debug preview recovered the exact next portrait and locked-out prior name and verified 92/100 from one wrong assignment. Android verified the release lock. [Study](audit-evidence/preview-face-name-study-en.png) · [Recovered round](audit-evidence/preview-face-name-recovered-en.png) · [Mobile lock](audit-evidence/android-face-name-locked.png)
+
+## MEM08 Sound Memory
+
+- Reproduce three to seven pitches in order. Starter has three ranks in a soft voice, Standard adds a fourth rank and a bell voice, and Advanced uses all five ranks with three alternating timbres. The default uses silent numbered bars. Audible play is explicitly selected. [Rules](../lib/games/memory/sound_memory_rules.dart) · [Original audio](AUDIO_GUIDE.md#sound-memory-tones)
+- A correct position earns one hit. Both presentations share the pitch oracle, then report their records separately in History and Insights. Restored sessions keep the original mode and cue boundary. [Oracle](../test/sound_memory_rules_test.dart) · [Transfer and comparison proof](../test/sound_memory_storage_test.dart)
+- Chrome debug preview decoded 13 real study samples, resumed a tone after reload and verified 92/100. Narrow Vietnamese visual practice used zero audio requests. The Android debug preview started SoundPool playback and solved the audible practice at 3/3. Android release verified the lock. [Audio playback data](audit-evidence/sound-memory-decoded-tones.json) · [Result](audit-evidence/preview-sound-memory-result-en.png)
 
 ## MUL01 Dual Task
 

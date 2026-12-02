@@ -2,15 +2,12 @@ import 'dart:js_interop';
 
 import 'package:web/web.dart' as web;
 
-import 'feedback_cue.dart';
-
-final _clips = <FeedbackCue, web.HTMLAudioElement>{};
+final _clips = <String, web.HTMLAudioElement>{};
 web.HTMLAudioElement? _active;
 
-Future<bool> playPlatformCue(FeedbackCue cue) async {
-  final name = cue.name;
+Future<bool> playPlatformClip(String name) async {
   final clip = _clips.putIfAbsent(
-    cue,
+    name,
     () => web.HTMLAudioElement()
       ..src = 'assets/assets/audio/$name.wav'
       ..preload = 'auto',

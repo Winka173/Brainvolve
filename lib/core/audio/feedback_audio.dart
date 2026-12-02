@@ -30,9 +30,17 @@ class FeedbackAudio extends InheritedWidget {
     }
   }
 
-  static Future<bool> preview(FeedbackCue cue) async {
+  static final _memoryClip = RegExp(r'^memory_(?:soft|bell|reed)_[1-5]$');
+
+  static Future<bool> preview(FeedbackCue cue) => _play(cue.name);
+
+  /// Playback initiated by an explicit choice to use the audible game mode.
+  static Future<bool> playMemoryTone(String name) async =>
+      _memoryClip.hasMatch(name) && await _play(name);
+
+  static Future<bool> _play(String name) async {
     try {
-      return await playPlatformCue(cue);
+      return await playPlatformClip(name);
     } on Object {
       return false;
     }

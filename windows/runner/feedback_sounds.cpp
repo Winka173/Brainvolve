@@ -11,8 +11,18 @@
 
 namespace {
 
+bool IsMemoryCue(const std::string& name) {
+  if (name.size() < 13 || name.compare(0, 7, "memory_") != 0 ||
+      name[name.size() - 2] != '_' || name.back() < '1' || name.back() > '5') {
+    return false;
+  }
+  const auto voice = name.substr(7, name.size() - 9);
+  return voice == "soft" || voice == "bell" || voice == "reed";
+}
+
 bool PlayCue(const std::string& name) {
-  if (name != "correct" && name != "review" && name != "complete") {
+  if (name != "correct" && name != "review" && name != "complete" &&
+      !IsMemoryCue(name)) {
     return false;
   }
   std::wstring module(32768, L'\0');

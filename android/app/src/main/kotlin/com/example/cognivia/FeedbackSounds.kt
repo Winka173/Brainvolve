@@ -22,7 +22,9 @@ internal class FeedbackSounds(assets: AssetManager, assetPath: (String) -> Strin
         soundPool.setOnLoadCompleteListener { _, clip, status ->
             if (status == 0) ready.add(clip)
         }
-        for (name in listOf("correct", "review", "complete")) {
+        val voices = listOf("soft", "bell", "reed")
+        val memory = voices.flatMap { voice -> (1..5).map { "memory_${voice}_$it" } }
+        for (name in listOf("correct", "review", "complete") + memory) {
             try {
                 assets.openFd(assetPath("assets/audio/$name.wav")).use {
                     clips[name] = soundPool.load(it, 1)

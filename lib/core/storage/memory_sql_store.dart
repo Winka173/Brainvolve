@@ -45,6 +45,8 @@ import '../../games/memory/memory_grid_rules.dart';
 import '../../games/memory/memory_session_store.dart';
 import '../../games/memory/sequence_recall_rules.dart';
 import '../../games/memory/sequence_recall_session.dart';
+import '../../games/memory/sound_memory_rules.dart';
+import '../../games/memory/sound_memory_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
 import '../../games/multitasking/dual_task_session.dart';
 import '../../games/multitasking/task_switching_rules.dart';
@@ -270,6 +272,7 @@ final class MemorySqlStore
       numberRecallSessions: await _numberRecall.export(db),
       colorRecallSessions: await _colorRecall.export(db),
       faceNameSessions: await _faceNames.export(db),
+      soundMemorySessions: await _soundMemories.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -337,6 +340,12 @@ final class MemorySqlStore
       backup.waterSessions,
       mode,
       _shouldAdvanceOrdered<WaterSession>,
+    );
+    final soundMemory = await _soundMemories.restore(
+      db,
+      backup.soundMemorySessions,
+      mode,
+      _shouldAdvanceOrdered<SoundMemorySession>,
     );
     final faceNames = await _faceNames.restore(
       db,
@@ -508,6 +517,7 @@ final class MemorySqlStore
       numberRecall,
       colorRecall,
       faceNames,
+      soundMemory,
       dual,
       assessment,
     ];

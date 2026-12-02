@@ -296,6 +296,12 @@ final _waterSessions = _ReferenceSessions(
   const WaterSessionConflict(),
 );
 
+final _soundMemories = _ReferenceSessions(
+  SoundMemoryDeck.gameId,
+  SoundMemorySession.decode,
+  const SoundMemoryConflict(),
+);
+
 final _faceNames = _ReferenceSessions(
   FaceNameDeck.gameId,
   FaceNameSession.decode,

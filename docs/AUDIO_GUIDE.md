@@ -14,3 +14,9 @@ Regenerate the clips with python tools/asset_pipeline/render_feedback_audio.py. 
 - iOS has an ambient-session AVAudioPlayer bridge. The Apple build, interruption behavior and audio on a real device are still unverified. [iOS bridge](../ios/Runner/AppDelegate.swift) · [AVAudioPlayer](https://developer.apple.com/documentation/avfaudio/avaudioplayer)
 
 Remaining acceptance gates include physical listening and sound-latency measurements, category palettes, music and ambient loops, separate music and haptic controls, and route and interruption matrix coverage. [Production specification](../COGNIVIA_MASTER_PROMPT.md#17-audio-production-and-runtime)
+
+## Sound Memory tones
+
+The tone bank contains fifteen original mono PCM16 clips, each 240 ms at 24 kHz. Five frequencies from 392 Hz to 659.25 Hz use the same pitch identity across three voices. The source synthesizes bounded harmonics with zero endpoints and a target digital RMS of 3,000 PCM units. Perceived loudness and audio latency still need device calibration. [Generator](../tools/asset_pipeline/render_sound_memory_audio.py) · [Verified asset properties](audit-evidence/sound-memory-decoded-tones.json)
+
+Listening is opt-in from the Sound Memory setup. A failed playback holds the current pitch for retry. The visual mode is silent and presents matching pitch bars and labels. Chrome decoded all 13 study cues and confirmed exact recovery of the second cue and zero audio requests in silent practice. The native Android debug preview captured a SoundPool start and completed audible practice. The packaged web release includes all fifteen clips in the offline cache. The mobile release entry is locked pending verified entitlement. [Runtime harness](../tools/qa/sound_memory_smoke.py) · [Android playback](audit-evidence/android-sound-memory-audio-preview.png) · [Game verification](PRODUCTION_AUDIT.md#sound-memory-verification)

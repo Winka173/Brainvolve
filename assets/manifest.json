@@ -218,6 +218,201 @@
           "sha256": "fc794846c4a6bf6decccb7fbe91a67535712a0e0ed4ac7278c8365dbad677d59"
         }
       ]
+    },
+    {
+      "id": "audio.sound-memory.bell.1",
+      "path": "assets/audio/memory_bell_1.wav",
+      "sha256": "75c24a6c4f4e493e115b885cde97a9ef1aa4baa043093d5a7cd4611cdc23bc2e",
+      "author": "Cognivia project",
+      "source": "tools/asset_pipeline/render_sound_memory_audio.py",
+      "license": "Project-owned synthesized audio",
+      "provenance": "Generated harmonics, no samples or recordings",
+      "review": "Deterministic synthesis with bounded PCM peak and silent endpoints. Physical listening awaits device QA.",
+      "usedBy": [
+        "MEM08"
+      ]
+    },
+    {
+      "id": "audio.sound-memory.bell.2",
+      "path": "assets/audio/memory_bell_2.wav",
+      "sha256": "eac8e1641172be6ab55feda9eccf59b5eb41652aedc7e8aa0dc461eb0260dd69",
+      "author": "Cognivia project",
+      "source": "tools/asset_pipeline/render_sound_memory_audio.py",
+      "license": "Project-owned synthesized audio",
+      "provenance": "Generated harmonics, no samples or recordings",
+      "review": "Deterministic synthesis with bounded PCM peak and silent endpoints. Physical listening awaits device QA.",
+      "usedBy": [
+        "MEM08"
+      ]
+    },
+    {
+      "id": "audio.sound-memory.bell.3",
+      "path": "assets/audio/memory_bell_3.wav",
+      "sha256": "00faf54d9a174a145b679ad43fd483fa9a44573fd577d85d4af2f9c2ee0ea37b",
+      "author": "Cognivia project",
+      "source": "tools/asset_pipeline/render_sound_memory_audio.py",
+      "license": "Project-owned synthesized audio",
+      "provenance": "Generated harmonics, no samples or recordings",
+      "review": "Deterministic synthesis with bounded PCM peak and silent endpoints. Physical listening awaits device QA.",
+      "usedBy": [
+        "MEM08"
+      ]
+    },
+    {
+      "id": "audio.sound-memory.bell.4",
+      "path": "assets/audio/memory_bell_4.wav",
+      "sha256": "adca21e52ff90b253b4effb3476c46504558c3eef5d67f87e34c4cf3d63ae958",
+      "author": "Cognivia project",
+      "source": "tools/asset_pipeline/render_sound_memory_audio.py",
+      "license": "Project-owned synthesized audio",
+      "provenance": "Generated harmonics, no samples or recordings",
+      "review": "Deterministic synthesis with bounded PCM peak and silent endpoints. Physical listening awaits device QA.",
+      "usedBy": [
+        "MEM08"
+      ]
+    },
+    {
+      "id": "audio.sound-memory.bell.5",
+      "path": "assets/audio/memory_bell_5.wav",
+      "sha256": "5c9d74a8ccd4948be9a63781e06f982b6ec47373941cdbed41013552d1e605a6",
+      "author": "Cognivia project",
+      "source": "tools/asset_pipeline/render_sound_memory_audio.py",
+      "license": "Project-owned synthesized audio",
+      "provenance": "Generated harmonics, no samples or recordings",
+      "review": "Deterministic synthesis with bounded PCM peak and silent endpoints. Physical listening awaits device QA.",
+      "usedBy": [
+        "MEM08"
+      ]
+    },
+    {
+      "id": "audio.sound-memory.reed.1",
+      "path": "assets/audio/memory_reed_1.wav",
+      "sha256": "c34b9d31810839e049e14382bafe39ea01ee5f6a01cdaef7a7b8e6a1d7fcceaa",
+      "author": "Cognivia project",
+      "source": "tools/asset_pipeline/render_sound_memory_audio.py",
+      "license": "Project-owned synthesized audio",
+      "provenance": "Generated harmonics, no samples or recordings",
+      "review": "Deterministic synthesis with bounded PCM peak and silent endpoints. Physical listening awaits device QA.",
+      "usedBy": [
+        "MEM08"
+      ]
+    },
+    {
+      "id": "audio.sound-memory.reed.2",
+      "path": "assets/audio/memory_reed_2.wav",
+      "sha256": "57e5df6232887525529614938af09b2329dfe7b8ce15da01cbb949b624b230e4",
+      "author": "Cognivia project",
+      "source": "tools/asset_pipeline/render_sound_memory_audio.py",
+      "license": "Project-owned synthesized audio",
+      "provenance": "Generated harmonics, no samples or recordings",
+      "review": "Deterministic synthesis with bounded PCM peak and silent endpoints. Physical listening awaits device QA.",
+      "usedBy": [
+        "MEM08"
+      ]
+    },
+    {
+      "id": "audio.sound-memory.reed.3",
+      "path": "assets/audio/memory_reed_3.wav",
+      "sha256": "9b646362b86f5a6ffac7030e35d4d4826151da63cb045ea597101cf39afb474c",
+      "author": "Cognivia project",
+      "source": "tools/asset_pipeline/render_sound_memory_audio.py",
+      "license": "Project-owned synthesized audio",
+      "provenance": "Generated harmonics, no samples or recordings",
+      "review": "Deterministic synthesis with bounded PCM peak and silent endpoints. Physical listening awaits device QA.",
+      "usedBy": [
+        "MEM08"
+      ]
+    },
+    {
+      "id": "audio.sound-memory.reed.4",
+      "path": "assets/audio/memory_reed_4.wav",
+      "sha256": "221542a772c065a8fe69bb47b46bd018cc8190251df5872a84521ef8027d5a1e",
+      "author": "Cognivia project",
+      "source": "tools/asset_pipeline/render_sound_memory_audio.py",
+      "license": "Project-owned synthesized audio",
+      "provenance": "Generated harmonics, no samples or recordings",
+      "review": "Deterministic synthesis with bounded PCM peak and silent endpoints. Physical listening awaits device QA.",
+      "usedBy": [
+        "MEM08"
+      ]
+    },
+    {
+      "id": "audio.sound-memory.reed.5",
+      "path": "assets/audio/memory_reed_5.wav",
+      "sha256": "d80843787fbe2522baa4a3c89eda8e19f556370e02ac474a43318483c6f57647",
+      "author": "Cognivia project",
+      "source": "tools/asset_pipeline/render_sound_memory_audio.py",
+      "license": "Project-owned synthesized audio",
+      "provenance": "Generated harmonics, no samples or recordings",
+      "review": "Deterministic synthesis with bounded PCM peak and silent endpoints. Physical listening awaits device QA.",
+      "usedBy": [
+        "MEM08"
+      ]
+    },
+    {
+      "id": "audio.sound-memory.soft.1",
+      "path": "assets/audio/memory_soft_1.wav",
+      "sha256": "1c734675d77cd5b8f41371e60f62cf9d86eb17c8734984acdf7a841cd20dde57",
+      "author": "Cognivia project",
+      "source": "tools/asset_pipeline/render_sound_memory_audio.py",
+      "license": "Project-owned synthesized audio",
+      "provenance": "Generated harmonics, no samples or recordings",
+      "review": "Deterministic synthesis with bounded PCM peak and silent endpoints. Physical listening awaits device QA.",
+      "usedBy": [
+        "MEM08"
+      ]
+    },
+    {
+      "id": "audio.sound-memory.soft.2",
+      "path": "assets/audio/memory_soft_2.wav",
+      "sha256": "efd7abcf0c8c811122d1c7a0fcefbba48bdfa2a68c1a7ae5e0679352f9a96ff1",
+      "author": "Cognivia project",
+      "source": "tools/asset_pipeline/render_sound_memory_audio.py",
+      "license": "Project-owned synthesized audio",
+      "provenance": "Generated harmonics, no samples or recordings",
+      "review": "Deterministic synthesis with bounded PCM peak and silent endpoints. Physical listening awaits device QA.",
+      "usedBy": [
+        "MEM08"
+      ]
+    },
+    {
+      "id": "audio.sound-memory.soft.3",
+      "path": "assets/audio/memory_soft_3.wav",
+      "sha256": "80deb723ab21af5c2d900e78905132f410261b4f6fb745f6d67b358cac0fa6e9",
+      "author": "Cognivia project",
+      "source": "tools/asset_pipeline/render_sound_memory_audio.py",
+      "license": "Project-owned synthesized audio",
+      "provenance": "Generated harmonics, no samples or recordings",
+      "review": "Deterministic synthesis with bounded PCM peak and silent endpoints. Physical listening awaits device QA.",
+      "usedBy": [
+        "MEM08"
+      ]
+    },
+    {
+      "id": "audio.sound-memory.soft.4",
+      "path": "assets/audio/memory_soft_4.wav",
+      "sha256": "0e09c2e0fc9c910f93d34d78b848947dc581ff5cbff114136ca2daa9bf9170d7",
+      "author": "Cognivia project",
+      "source": "tools/asset_pipeline/render_sound_memory_audio.py",
+      "license": "Project-owned synthesized audio",
+      "provenance": "Generated harmonics, no samples or recordings",
+      "review": "Deterministic synthesis with bounded PCM peak and silent endpoints. Physical listening awaits device QA.",
+      "usedBy": [
+        "MEM08"
+      ]
+    },
+    {
+      "id": "audio.sound-memory.soft.5",
+      "path": "assets/audio/memory_soft_5.wav",
+      "sha256": "53e82eccc728ded92cb3b9534b03559dad71c7255f46727680fe7957b6215e82",
+      "author": "Cognivia project",
+      "source": "tools/asset_pipeline/render_sound_memory_audio.py",
+      "license": "Project-owned synthesized audio",
+      "provenance": "Generated harmonics, no samples or recordings",
+      "review": "Deterministic synthesis with bounded PCM peak and silent endpoints. Physical listening awaits device QA.",
+      "usedBy": [
+        "MEM08"
+      ]
     }
   ]
 }

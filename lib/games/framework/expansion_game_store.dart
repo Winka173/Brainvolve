@@ -12,6 +12,7 @@ import '../memory/face_name_session.dart';
 import '../memory/number_recall_session.dart';
 import '../memory/object_recall_session.dart';
 import '../memory/sequence_recall_session.dart';
+import '../memory/sound_memory_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
 import '../problem_solving/tower_hanoi_session.dart';
@@ -38,4 +39,5 @@ abstract interface class ExpansionGameStore
         ObjectRecallStore,
         NumberRecallStore,
         ColorRecallStore,
-        FaceNameStore {}
+        FaceNameStore,
+        SoundMemoryStore {}

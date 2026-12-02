@@ -748,6 +748,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _faceNames.discard(db, session));
 
   @override
+  Future<SoundMemorySession?> activeSoundMemory() async =>
+      _soundMemories.active(await _connect());
+
+  @override
+  Future<SoundMemorySession?> latestSoundMemory() async =>
+      _soundMemories.latest(await _connect());
+
+  @override
+  Future<SoundMemorySession> startSoundMemory({
+    required int seed,
+    required SoundMemoryTier tier,
+    required SoundMemoryMode mode,
+  }) => _transaction(
+    (db) => _soundMemories.begin(
+      db,
+      (id) => SoundMemorySession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        mode: mode,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<SoundMemorySession> saveSoundMemory(
+    SoundMemorySession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _soundMemories.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<SoundMemorySession> saveSoundMemoryTime(
+    SoundMemorySession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _soundMemories.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardSoundMemory(SoundMemorySession session) =>
+      _transaction((db) => _soundMemories.discard(db, session));
+
+  @override
   Future<NumberSequenceSession?> activeNumberSequence() async =>
       _numberSequences.active(await _connect());
 

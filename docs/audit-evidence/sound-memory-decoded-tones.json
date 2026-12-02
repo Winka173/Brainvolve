@@ -1,0 +1,142 @@
+{
+  "browser": "158.0.8127.88",
+  "acousticAssets": {
+    "memory_bell_1.wav": {
+      "fundamentalHz": 392.0,
+      "peak": 5051,
+      "rms": 3000.0
+    },
+    "memory_bell_2.wav": {
+      "fundamentalHz": 440.0,
+      "peak": 5051,
+      "rms": 3000.01
+    },
+    "memory_bell_3.wav": {
+      "fundamentalHz": 523.25,
+      "peak": 5051,
+      "rms": 3000.0
+    },
+    "memory_bell_4.wav": {
+      "fundamentalHz": 587.33,
+      "peak": 5051,
+      "rms": 2999.99
+    },
+    "memory_bell_5.wav": {
+      "fundamentalHz": 659.25,
+      "peak": 5051,
+      "rms": 3000.0
+    },
+    "memory_reed_1.wav": {
+      "fundamentalHz": 392.0,
+      "peak": 4535,
+      "rms": 3000.0
+    },
+    "memory_reed_2.wav": {
+      "fundamentalHz": 440.0,
+      "peak": 4534,
+      "rms": 3000.0
+    },
+    "memory_reed_3.wav": {
+      "fundamentalHz": 523.25,
+      "peak": 4535,
+      "rms": 3000.0
+    },
+    "memory_reed_4.wav": {
+      "fundamentalHz": 587.33,
+      "peak": 4535,
+      "rms": 3000.0
+    },
+    "memory_reed_5.wav": {
+      "fundamentalHz": 659.25,
+      "peak": 4535,
+      "rms": 3000.0
+    },
+    "memory_soft_1.wav": {
+      "fundamentalHz": 392.0,
+      "peak": 4692,
+      "rms": 3000.0
+    },
+    "memory_soft_2.wav": {
+      "fundamentalHz": 440.0,
+      "peak": 4692,
+      "rms": 3000.0
+    },
+    "memory_soft_3.wav": {
+      "fundamentalHz": 523.25,
+      "peak": 4692,
+      "rms": 3000.0
+    },
+    "memory_soft_4.wav": {
+      "fundamentalHz": 587.33,
+      "peak": 4692,
+      "rms": 3000.0
+    },
+    "memory_soft_5.wav": {
+      "fundamentalHz": 659.25,
+      "peak": 4692,
+      "rms": 3000.0
+    }
+  },
+  "sample": {
+    "source": "/assets/assets/audio/memory_soft_3.wav",
+    "duration": 0.24
+  },
+  "observedStudyPlayback": [
+    {
+      "source": "/assets/assets/audio/memory_soft_3.wav",
+      "duration": 0.24
+    },
+    {
+      "source": "/assets/assets/audio/memory_soft_1.wav",
+      "duration": 0.24
+    },
+    {
+      "source": "/assets/assets/audio/memory_soft_3.wav",
+      "duration": 0.24
+    },
+    {
+      "source": "/assets/assets/audio/memory_soft_5.wav",
+      "duration": 0.24
+    },
+    {
+      "source": "/assets/assets/audio/memory_soft_3.wav",
+      "duration": 0.24
+    },
+    {
+      "source": "/assets/assets/audio/memory_soft_5.wav",
+      "duration": 0.24
+    },
+    {
+      "source": "/assets/assets/audio/memory_soft_3.wav",
+      "duration": 0.24
+    },
+    {
+      "source": "/assets/assets/audio/memory_soft_5.wav",
+      "duration": 0.24
+    },
+    {
+      "source": "/assets/assets/audio/memory_soft_3.wav",
+      "duration": 0.24
+    },
+    {
+      "source": "/assets/assets/audio/memory_soft_3.wav",
+      "duration": 0.24
+    },
+    {
+      "source": "/assets/assets/audio/memory_soft_1.wav",
+      "duration": 0.24
+    },
+    {
+      "source": "/assets/assets/audio/memory_soft_5.wav",
+      "duration": 0.24
+    },
+    {
+      "source": "/assets/assets/audio/memory_soft_1.wav",
+      "duration": 0.24
+    }
+  ],
+  "correct": 12,
+  "positions": 13,
+  "score": 92,
+  "visualModeAudioRequests": 0
+}

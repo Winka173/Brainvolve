@@ -37,6 +37,7 @@ class ChoiceTrainingScreen<
     required this.practice,
     required this.buildBoard,
     required this.actions,
+    this.setupExtra,
     this.responseAction,
     this.showRoundProgress = true,
   });
@@ -51,6 +52,7 @@ class ChoiceTrainingScreen<
   final List<Widget> Function(BuildContext, R, ValueChanged<String>?)
   buildBoard;
   final ChoiceSessionActions<S> actions;
+  final Widget Function(BuildContext context, bool storageLocked)? setupExtra;
   final String Function(String action, int? milliseconds)? responseAction;
   final bool showRoundProgress;
 
@@ -366,6 +368,10 @@ class _ChoiceTrainingScreenState<
     return [
       Text(widget.introduction, style: Theme.of(context).textTheme.titleLarge),
       const SizedBox(height: 20),
+      if (widget.setupExtra case final buildExtra?) ...[
+        buildExtra(context, locked),
+        const SizedBox(height: 18),
+      ],
       ChoiceHeading(copy.difficulty),
       const SizedBox(height: 8),
       Wrap(

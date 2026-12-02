@@ -6,6 +6,7 @@ import 'package:cognivia/games/memory/object_recall_screen.dart';
 import 'package:cognivia/games/memory/number_recall_screen.dart';
 import 'package:cognivia/games/memory/color_recall_screen.dart';
 import 'package:cognivia/games/memory/face_name_screen.dart';
+import 'package:cognivia/games/memory/sound_memory_screen.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +17,9 @@ void main() {
   }
   WidgetsFlutterBinding.ensureInitialized();
   final store = MemorySqlStore.open(openProgressDatabase);
+  final selected =
+      Uri.base.queryParameters['game'] ??
+      const String.fromEnvironment('QA_MEMORY_GAME');
   runApp(
     MaterialApp(
       debugShowCheckedModeBanner: false,
@@ -23,10 +27,11 @@ void main() {
       supportedLocales: AppLocalizations.supportedLocales,
       theme: cogniviaTheme(Brightness.light),
       darkTheme: cogniviaTheme(Brightness.dark),
-      home: switch (Uri.base.queryParameters['game']) {
+      home: switch (selected) {
         'MEM05' => NumberRecallScreen(initialSeed: 61, store: store),
         'MEM06' => ColorRecallScreen(initialSeed: 61, store: store),
         'MEM07' => FaceNameScreen(initialSeed: 61, store: store),
+        'MEM08' => SoundMemoryScreen(initialSeed: 61, store: store),
         _ => ObjectRecallScreen(initialSeed: 61, store: store),
       },
     ),

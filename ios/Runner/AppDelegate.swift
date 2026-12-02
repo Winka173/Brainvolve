@@ -174,7 +174,10 @@ private final class TrainingReminder {
 }
 
 private final class FeedbackSounds {
-  private let names: Set<String> = ["correct", "review", "complete"]
+  private let names = Set(
+    ["correct", "review", "complete"] + ["soft", "bell", "reed"].flatMap { voice in
+      (1...5).map { pitch in "memory_\(voice)_\(pitch)" }
+    })
   private var player: AVAudioPlayer?
 
   func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {

@@ -13,7 +13,7 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
                        '${CubeCountingDeck.gameId}', '${QuickMatchDeck.gameId}', '${HanoiPuzzle.gameId}',
                        '${ShapeSequenceDeck.gameId}', '${SwitchingDeck.gameId}', '${AnagramDeck.gameId}',
                        '${ObjectRecallDeck.gameId}', '${NumberRecallDeck.gameId}', '${ColorRecallDeck.gameId}',
-                       '${FaceNameDeck.gameId}')
+                       '${FaceNameDeck.gameId}', '${SoundMemoryDeck.gameId}')
       AND json_type(snapshot, '\$.activeMs') = 'integer'
       AND json_extract(snapshot, '\$.activeMs') BETWEEN 0 AND ${ActiveTrainingClock.maxMilliseconds}
     THEN json_extract(snapshot, '\$.activeMs') END
@@ -277,6 +277,10 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
         score: _faceNames._decodeRow(row).replay().points,
         timed: false,
       ),
+      GameDefinition.soundMemory => (
+        score: _soundMemories._decodeRow(row).replay().points,
+        timed: false,
+      ),
       GameDefinition.shapeSequence => (
         score: _shapeSequences._decodeRow(row).replay().points,
         timed: false,
@@ -342,6 +346,10 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
           when snapshot!['language'] == WordLanguage.english.name =>
         HistoryVariant.englishWords,
       GameDefinition.words => HistoryVariant.vietnameseWords,
+      GameDefinition.soundMemory
+          when snapshot!['mode'] == SoundMemoryMode.audio.name =>
+        HistoryVariant.soundCues,
+      GameDefinition.soundMemory => HistoryVariant.visualPitchCues,
       _ => HistoryVariant.regular,
     };
     return HistoryEntry(

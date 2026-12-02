@@ -17,6 +17,7 @@ import '../memory/number_recall_rules.dart';
 import '../memory/memory_grid_rules.dart';
 import '../memory/memory_session_store.dart';
 import '../memory/sequence_recall_rules.dart';
+import '../memory/sound_memory_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../multitasking/dual_task_rules.dart';
 import '../multitasking/task_switching_rules.dart';
@@ -48,7 +49,7 @@ enum GameMode { freePlay, practice, dailyTraining, assessment }
 
 enum GameInput { touch, pointer, keyboard, text }
 
-enum GameCue { position, icon, glyph, number, word, shape, color }
+enum GameCue { position, icon, glyph, number, word, shape, color, audio }
 
 const _buttonInput = {GameInput.touch, GameInput.pointer, GameInput.keyboard};
 
@@ -333,6 +334,16 @@ enum GameDefinition {
     generatorVersion: FaceNameDeck.generatorVersion,
     scoreVersion: FaceNameRun.scoreVersion,
     cues: {GameCue.icon, GameCue.word},
+    dailyTraining: false,
+  ),
+  soundMemory(
+    SoundMemoryDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.memory,
+    secondary: {SkillAxis.attention, SkillAxis.patterns},
+    generatorVersion: SoundMemoryDeck.generatorVersion,
+    scoreVersion: SoundMemoryRun.scoreVersion,
+    cues: {GameCue.audio, GameCue.number, GameCue.shape},
     dailyTraining: false,
   );
 
