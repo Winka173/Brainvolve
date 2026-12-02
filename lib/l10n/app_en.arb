@@ -800,5 +800,19 @@
   "skillLanguage": "Language",
   "skillProblemSolving": "Problem solving",
   "skillPatterns": "Pattern recognition",
-  "skillMultitasking": "Multitasking"
+  "skillMultitasking": "Multitasking",
+  "settingsTitle": "Settings",
+  "settingsAppearance": "Appearance",
+  "settingsSystem": "Use device setting",
+  "settingsLight": "Light",
+  "settingsDark": "Dark",
+  "settingsTextSize": "Text size",
+  "settingsComfortable": "Comfortable",
+  "settingsLarge": "Large",
+  "settingsTextHelp": "Larger text applies throughout the app and respects larger device settings.",
+  "settingsMotion": "Reduce motion",
+  "settingsMotionHelp": "Limit nonessential animation. Device motion preferences always apply.",
+  "settingsUnavailable": "Changes apply for now. Saved settings are unavailable.",
+  "settingsSaving": "Saving settings",
+  "settingsRetry": "Retry settings storage"
 }

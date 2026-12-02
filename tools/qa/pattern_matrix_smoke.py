@@ -114,7 +114,7 @@ def chrome(build, evidence):
                     press(page, progress)
                     if round_number == 1:
                         before = board()
-                        page.reload(wait_until="networkidle")
+                        page.reload(wait_until="domcontentloaded")
                         enable_semantics(page)
                         press(page, "Play Pattern Matrix")
                         expect(page.get_by_text("Saved answers: 1.", exact=True)).to_be_visible()
@@ -122,7 +122,7 @@ def chrome(build, evidence):
                         press(page, "Resume")
                         assert board() == before
                 expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
-                page.reload(wait_until="networkidle")
+                page.reload(wait_until="domcontentloaded")
                 enable_semantics(page)
                 press(page, "Play Pattern Matrix")
                 press(page, "View last result")

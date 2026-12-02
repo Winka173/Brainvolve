@@ -1,13 +1,17 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
 
 import '../core/design/cognivia_theme.dart';
 import '../core/design/game_icons.dart';
+import '../core/storage/app_settings.dart';
 import '../core/storage/backup_files.dart';
 import '../core/storage/progress_backup.dart';
 import '../features/backup/progress_backup_screen.dart';
 import '../features/library/game_library_screen.dart';
+import '../features/settings/settings_controller.dart';
+import '../features/settings/settings_screen.dart';
 import '../games/attention/color_conflict_rules.dart';
 import '../games/attention/color_conflict_screen.dart';
 import '../games/attention/color_conflict_session.dart';
@@ -54,6 +58,7 @@ class CogniviaApp extends StatefulWidget {
     required this.waterStore,
     required this.patternStore,
     required this.dualStore,
+    required this.settingsStore,
     required this.backupStore,
     required this.backupFiles,
   });
@@ -68,6 +73,7 @@ class CogniviaApp extends StatefulWidget {
   final WaterSessionStore waterStore;
   final PatternSessionStore patternStore;
   final DualSessionStore dualStore;
+  final AppSettingsStore settingsStore;
   final ProgressBackupStore backupStore;
   final BackupFiles backupFiles;
 
@@ -76,32 +82,106 @@ class CogniviaApp extends StatefulWidget {
 }
 
 class _CogniviaAppState extends State<CogniviaApp> {
-  Locale? _locale;
+  late SettingsController _settings;
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      onGenerateTitle: (context) => AppLocalizations.of(context).brand,
-      debugShowCheckedModeBanner: false,
-      locale: _locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      theme: cogniviaTheme(Brightness.light),
-      darkTheme: cogniviaTheme(Brightness.dark),
-      home: _Home(
-        openGame: _screenForGame,
-        openBackup: (context) => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => ProgressBackupScreen(
-              store: widget.backupStore,
-              files: widget.backupFiles,
+  void initState() {
+    super.initState();
+    _openSettingsStore();
+  }
+
+  @override
+  void didUpdateWidget(CogniviaApp oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.settingsStore != widget.settingsStore) {
+      _settings.dispose();
+      _openSettingsStore();
+    }
+  }
+
+  void _openSettingsStore() {
+    _settings = SettingsController(widget.settingsStore);
+    unawaited(_settings.load());
+  }
+
+  @override
+  void dispose() {
+    _settings.dispose();
+    super.dispose();
+  }
+
+  void _openBackup(BuildContext context) => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => ProgressBackupScreen(
+        store: widget.backupStore,
+        files: widget.backupFiles,
+      ),
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: _settings,
+    builder: (context, _) {
+      final settings = _settings.values;
+      return MaterialApp(
+        onGenerateTitle: (context) => AppLocalizations.of(context).brand,
+        debugShowCheckedModeBanner: false,
+        locale: switch (settings.language) {
+          AppLanguage.system => null,
+          AppLanguage.english => const Locale('en'),
+          AppLanguage.vietnamese => const Locale('vi'),
+        },
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: cogniviaTheme(Brightness.light),
+        darkTheme: cogniviaTheme(Brightness.dark),
+        themeAnimationDuration: settings.reduceMotion
+            ? Duration.zero
+            : kThemeAnimationDuration,
+        themeMode: switch (settings.appearance) {
+          AppAppearance.system => ThemeMode.system,
+          AppAppearance.light => ThemeMode.light,
+          AppAppearance.dark => ThemeMode.dark,
+        },
+        builder: (context, child) {
+          final device = MediaQuery.of(context);
+          return MediaQuery(
+            data: device.copyWith(
+              disableAnimations:
+                  device.disableAnimations || settings.reduceMotion,
+              textScaler: settings.textSize == AppTextSize.system
+                  ? device.textScaler
+                  : device.textScaler.clamp(
+                      minScaleFactor: settings.textSize.multiplier,
+                    ),
+            ),
+            child: child ?? const SizedBox.shrink(),
+          );
+        },
+        home: _Home(
+          openGame: _screenForGame,
+          openBackup: _openBackup,
+          openSettings: (context) => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => SettingsScreen(
+                controller: _settings,
+                openBackup: _openBackup,
+              ),
+            ),
+          ),
+          settingsBusy: _settings.busy,
+          onLocaleChanged: (locale) => _settings.change(
+            SettingsChange(
+              language: locale.languageCode == 'vi'
+                  ? AppLanguage.vietnamese
+                  : AppLanguage.english,
             ),
           ),
         ),
-        onLocaleChanged: (locale) => setState(() => _locale = locale),
-      ),
-    );
-  }
+      );
+    },
+  );
 
   int _seed(int maximum) => Random().nextInt(maximum) + 1;
 
@@ -153,11 +233,15 @@ class _Home extends StatelessWidget {
     required this.onLocaleChanged,
     required this.openGame,
     required this.openBackup,
+    required this.openSettings,
+    required this.settingsBusy,
   });
 
   final ValueChanged<Locale> onLocaleChanged;
   final Widget Function(GameDefinition) openGame;
   final ValueChanged<BuildContext> openBackup;
+  final ValueChanged<BuildContext> openSettings;
+  final bool settingsBusy;
 
   @override
   Widget build(BuildContext context) {
@@ -210,7 +294,13 @@ class _Home extends StatelessWidget {
                             ),
                           ),
                         ),
+                        IconButton(
+                          tooltip: copy.settingsTitle,
+                          icon: const Icon(Icons.settings_outlined),
+                          onPressed: () => openSettings(context),
+                        ),
                         PopupMenuButton<Locale>(
+                          enabled: !settingsBusy,
                           tooltip: copy.language,
                           icon: const Icon(Icons.language_rounded),
                           onSelected: onLocaleChanged,

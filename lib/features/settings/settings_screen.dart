@@ -1,0 +1,145 @@
+import 'package:flutter/material.dart';
+
+import '../../core/storage/app_settings.dart';
+import '../../l10n/generated/app_localizations.dart';
+import 'settings_controller.dart';
+
+class SettingsScreen extends StatelessWidget {
+  const SettingsScreen({
+    super.key,
+    required this.controller,
+    required this.openBackup,
+  });
+
+  final SettingsController controller;
+  final ValueChanged<BuildContext> openBackup;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(copy.settingsTitle)),
+      body: ListenableBuilder(
+        listenable: controller,
+        builder: (context, _) {
+          final values = controller.values;
+          return SafeArea(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 640),
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 30),
+                  children: [
+                    if (controller.busy)
+                      LinearProgressIndicator(
+                        semanticsLabel: copy.settingsSaving,
+                      ),
+                    if (!controller.available)
+                      _group(context, copy.settingsUnavailable, [
+                        TextButton(
+                          onPressed: controller.busy ? null : controller.retry,
+                          child: Text(copy.settingsRetry),
+                        ),
+                      ]),
+                    _group(context, copy.language, [
+                      for (final language in AppLanguage.values)
+                        _choice(
+                          label: switch (language) {
+                            AppLanguage.system => copy.settingsSystem,
+                            AppLanguage.english => copy.english,
+                            AppLanguage.vietnamese => copy.vietnamese,
+                          },
+                          selected: values.language == language,
+                          change: SettingsChange(language: language),
+                        ),
+                    ]),
+                    _group(context, copy.settingsAppearance, [
+                      for (final appearance in AppAppearance.values)
+                        _choice(
+                          label: switch (appearance) {
+                            AppAppearance.system => copy.settingsSystem,
+                            AppAppearance.light => copy.settingsLight,
+                            AppAppearance.dark => copy.settingsDark,
+                          },
+                          selected: values.appearance == appearance,
+                          change: SettingsChange(appearance: appearance),
+                        ),
+                    ]),
+                    _group(context, copy.settingsTextSize, [
+                      for (final size in AppTextSize.values)
+                        _choice(
+                          label: switch (size) {
+                            AppTextSize.system => copy.settingsSystem,
+                            AppTextSize.comfortable => copy.settingsComfortable,
+                            AppTextSize.large => copy.settingsLarge,
+                          },
+                          selected: values.textSize == size,
+                          change: SettingsChange(textSize: size),
+                        ),
+                    ], help: copy.settingsTextHelp),
+                    Card(
+                      margin: const EdgeInsets.only(bottom: 10),
+                      child: SwitchListTile(
+                        title: Text(copy.settingsMotion),
+                        subtitle: Text(copy.settingsMotionHelp),
+                        value: values.reduceMotion,
+                        onChanged: controller.busy
+                            ? null
+                            : (value) => controller.change(
+                                SettingsChange(reduceMotion: value),
+                              ),
+                      ),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () => openBackup(context),
+                      icon: const Icon(Icons.inventory_2_outlined),
+                      label: Text(copy.backupTitle),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _choice({
+    required String label,
+    required bool selected,
+    required SettingsChange change,
+  }) => ChoiceChip(
+    label: Text(label),
+    selected: selected,
+    onSelected: controller.busy
+        ? null
+        : (on) {
+            if (on) controller.change(change);
+          },
+  );
+
+  Widget _group(
+    BuildContext context,
+    String title,
+    List<Widget> actions, {
+    String? help,
+  }) => Card(
+    margin: const EdgeInsets.only(bottom: 10),
+    child: Padding(
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(title, style: Theme.of(context).textTheme.titleMedium),
+          ),
+          if (help != null) ...[const SizedBox(height: 4), Text(help)],
+          const SizedBox(height: 7),
+          Wrap(spacing: 8, runSpacing: 5, children: actions),
+        ],
+      ),
+    ),
+  );
+}

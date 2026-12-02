@@ -350,5 +350,19 @@
   "skillLanguage": "Ngôn ngữ",
   "skillProblemSolving": "Giải quyết vấn đề",
   "skillPatterns": "Nhận diện quy luật",
-  "skillMultitasking": "Đa nhiệm"
+  "skillMultitasking": "Đa nhiệm",
+  "settingsTitle": "Cài đặt",
+  "settingsAppearance": "Giao diện",
+  "settingsSystem": "Theo thiết bị",
+  "settingsLight": "Sáng",
+  "settingsDark": "Tối",
+  "settingsTextSize": "Cỡ chữ",
+  "settingsComfortable": "Vừa",
+  "settingsLarge": "Lớn",
+  "settingsTextHelp": "Cỡ chữ lớn hơn áp dụng trong toàn bộ ứng dụng. Cỡ chữ lớn hơn đã đặt trên thiết bị vẫn được giữ.",
+  "settingsMotion": "Giảm chuyển động",
+  "settingsMotionHelp": "Hạn chế hiệu ứng chuyển động. Tùy chọn giảm chuyển động trên thiết bị luôn được áp dụng.",
+  "settingsUnavailable": "Thay đổi có hiệu lực trong phiên này. Hiện không thể lưu cài đặt.",
+  "settingsSaving": "Đang lưu cài đặt",
+  "settingsRetry": "Thử lưu lại cài đặt"
 }

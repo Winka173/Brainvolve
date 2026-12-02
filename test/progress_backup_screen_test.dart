@@ -52,6 +52,7 @@ void main() {
           waterStore: store,
           patternStore: store,
           dualStore: store,
+          settingsStore: store,
           backupStore: store,
           backupFiles: files,
         ),

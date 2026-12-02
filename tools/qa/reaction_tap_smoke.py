@@ -46,7 +46,7 @@ def chrome(build, evidence):
                         press(page, "Begin trial")
                     if index == 1:
                         expect(button(page, "Wait for the signal")).to_be_visible()
-                        page.reload(wait_until="networkidle")
+                        page.reload(wait_until="domcontentloaded")
                         enable_semantics(page)
                         press(page, "Play Reaction Tap")
                         expect(page.get_by_text("Your saved session has one recorded trial.", exact=True)).to_be_visible()
@@ -70,7 +70,7 @@ def chrome(build, evidence):
                 expect(time_label).to_be_visible()
                 original_time = time_label.inner_text()
                 capture(page, button(page, "Play another session"), "web-reaction-tap-result-en", evidence)
-                page.reload(wait_until="networkidle")
+                page.reload(wait_until="domcontentloaded")
                 enable_semantics(page)
                 press(page, "Play Reaction Tap")
                 press(page, "View last result")

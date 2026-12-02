@@ -54,7 +54,7 @@ def chrome(build, evidence):
                         capture(page, equation, "web-quick-addition-active-en", evidence)
                     if index == 1:
                         original = EQUATION.search(equation.aria_snapshot()).group()
-                        page.reload(wait_until="networkidle")
+                        page.reload(wait_until="domcontentloaded")
                         enable_semantics(page)
                         press(page, "Play Quick Addition")
                         capture(page, button(page, "Resume"), "web-quick-addition-recovery-en", evidence)
@@ -66,7 +66,7 @@ def chrome(build, evidence):
                     press(page, "See results" if index == 11 else "Next round")
                 expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
                 capture(page, button(page, "Play another session"), "web-quick-addition-result-en", evidence)
-                page.reload(wait_until="networkidle")
+                page.reload(wait_until="domcontentloaded")
                 enable_semantics(page)
                 press(page, "Play Quick Addition")
                 press(page, "View last result")

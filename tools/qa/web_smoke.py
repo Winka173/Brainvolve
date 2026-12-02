@@ -39,7 +39,9 @@ def start_page(browser, url, *, viewport, locale, color_scheme="light", disable_
 
     context.route("http*://**/*", route_request)
     observe_errors(page, errors)
-    page.goto(url, wait_until="networkidle")
+    # Readiness comes from Flutter semantics and enabled controls. The SQLite
+    # worker can keep Chromium from reporting a page-wide network-idle event.
+    page.goto(url, wait_until="domcontentloaded")
     enable_semantics(page)
     return page, external, errors
 
@@ -139,8 +141,13 @@ def run(browser, url, output):
         browser, url, viewport={"width": 1280, "height": 800}, locale="en-US"
     )
     capture(desktop, button(desktop, "Play Memory Grid"), "web-home-en", output)
-    desktop.keyboard.press("Tab")
-    desktop.keyboard.press("Tab")
+    launch = button(desktop, "Play Memory Grid")
+    for _ in range(15):
+        desktop.keyboard.press("Tab")
+        if launch.evaluate("(node) => node.matches(':focus')"):
+            break
+    else:
+        raise AssertionError("Keyboard traversal could not reach Memory Grid.")
     desktop.keyboard.press("Enter")
     expect(button(desktop, "Start session")).to_be_visible()
     desktop.get_by_role("switch", name=re.compile("Self-paced preview")).click()
@@ -165,13 +172,13 @@ def run(browser, url, output):
             expect(desktop.get_by_text("Round 2 of 5", exact=True)).to_be_visible()
             same_board = set(chosen.all_text_contents())
             assert len(same_board) == 3, same_board
-            desktop.reload(wait_until="networkidle")
+            desktop.reload(wait_until="domcontentloaded")
             enable_semantics(desktop)
             press(desktop, "Play Memory Grid")
             capture(desktop, button(desktop, "Resume"), "web-saved-session-en", output)
             sibling = desktop.context.new_page()
             observe_errors(sibling, errors)
-            sibling.goto(url, wait_until="networkidle")
+            sibling.goto(url, wait_until="domcontentloaded")
             enable_semantics(sibling)
             press(sibling, "Play Memory Grid")
             expect(button(sibling, "Resume")).to_be_visible()
@@ -194,7 +201,7 @@ def run(browser, url, output):
             if button(desktop, "Resume").is_visible():
                 press(desktop, "Resume")
     capture(desktop, desktop.get_by_text("500 / 500", exact=True), "web-results-en", output)
-    desktop.reload(wait_until="networkidle")
+    desktop.reload(wait_until="domcontentloaded")
     enable_semantics(desktop)
     press(desktop, "Play Memory Grid")
     press(desktop, "View last result")

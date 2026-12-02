@@ -66,7 +66,7 @@ def chrome(build, evidence):
                     press(page, progress)
                     if round_number == 1:
                         before = board(page)
-                        page.reload(wait_until="networkidle")
+                        page.reload(wait_until="domcontentloaded")
                         enable_semantics(page)
                         press(page, "Play Dual Task")
                         expect(page.get_by_text("Saved pairs: 1.", exact=True)).to_be_visible()
@@ -75,7 +75,7 @@ def chrome(build, evidence):
                         assert board(page) == before
                 expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
                 assert page.locator("body").aria_snapshot().count("Correct: 8 / 8") >= 2
-                page.reload(wait_until="networkidle")
+                page.reload(wait_until="domcontentloaded")
                 enable_semantics(page)
                 press(page, "Play Dual Task")
                 press(page, "View last result")

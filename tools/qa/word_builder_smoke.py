@@ -76,7 +76,7 @@ def chrome(build, evidence):
                         expect(page.get_by_text(f"{offset + 1} of 3 words found", exact=True)).to_be_visible()
                         if index == 0 and offset == 0:
                             capture(page, button(page, "Finish this tray"), "web-word-builder-active-en", evidence)
-                            page.reload(wait_until="networkidle")
+                            page.reload(wait_until="domcontentloaded")
                             enable_semantics(page)
                             press(page, "Play Word Builder")
                             expect(page.get_by_text("Tray 1 restored with one saved word.", exact=True)).to_be_visible()
@@ -91,7 +91,7 @@ def chrome(build, evidence):
                 expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
                 expect(page.get_by_text("12 of 12 words found", exact=True)).to_be_visible()
                 capture(page, button(page, "Play another session"), "web-word-builder-result-en", evidence)
-                page.reload(wait_until="networkidle")
+                page.reload(wait_until="domcontentloaded")
                 enable_semantics(page)
                 press(page, "Play Word Builder")
                 press(page, "View last result")

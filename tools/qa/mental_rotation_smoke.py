@@ -86,7 +86,7 @@ def chrome(build, evidence):
                         expect(reference).to_be_visible()
                         original = reference.aria_snapshot()
                         original_options = [item.aria_snapshot() for item in options.all()]
-                        page.reload(wait_until="networkidle")
+                        page.reload(wait_until="domcontentloaded")
                         enable_semantics(page)
                         press(page, "Play Mental Rotation")
                         capture(page, button(page, "Resume"), "web-mental-rotation-recovery-en", evidence)
@@ -98,7 +98,7 @@ def chrome(build, evidence):
                     press(page, "See results" if index == 7 else "Next round")
                 expect(page.get_by_text("100 / 100", exact=True)).to_be_visible()
                 capture(page, button(page, "Play another session"), "web-mental-rotation-result-en", evidence)
-                page.reload(wait_until="networkidle")
+                page.reload(wait_until="domcontentloaded")
                 enable_semantics(page)
                 press(page, "Play Mental Rotation")
                 press(page, "View last result")

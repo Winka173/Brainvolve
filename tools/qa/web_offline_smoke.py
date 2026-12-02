@@ -35,7 +35,7 @@ def run(build, output):
                     return page
 
                 page = open_page()
-                page.goto(url, wait_until="networkidle")
+                page.goto(url, wait_until="domcontentloaded")
                 enable_semantics(page)
                 page.wait_for_function(
                     "navigator.serviceWorker.controller?.scriptURL.endsWith('/offline-worker.js')",
@@ -64,7 +64,7 @@ def run(build, output):
                 context.set_offline(True)
                 page.close()
                 page = open_page()
-                response = page.goto(url, wait_until="networkidle")
+                response = page.goto(url, wait_until="domcontentloaded")
                 assert response and response.from_service_worker, "Relaunch did not use the release cache."
                 enable_semantics(page)
                 press(page, "Play Memory Grid")

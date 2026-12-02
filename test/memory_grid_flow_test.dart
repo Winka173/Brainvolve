@@ -29,6 +29,7 @@ Future<void> openGame(WidgetTester tester, MemorySqlStore store) async {
       waterStore: store,
       patternStore: store,
       dualStore: store,
+      settingsStore: store,
       backupStore: store,
       backupFiles: platformBackupFiles(),
     ),
@@ -61,7 +62,7 @@ void main() {
     (tester) async {
       var opens = 0;
       store = MemorySqlStore.open(() {
-        if (++opens == 1) throw StateError('temporary open failure');
+        if (++opens <= 2) throw StateError('temporary open failure');
         return NativeDatabase.memory();
       });
       await openGame(tester, store);
@@ -73,7 +74,7 @@ void main() {
       await press(tester, 'Done with practice');
       await press(tester, 'Reload saved session');
       expect(tester.widget<FilledButton>(start).onPressed, isNotNull);
-      expect(opens, 2);
+      expect(opens, 3);
     },
   );
 
@@ -269,6 +270,7 @@ void main() {
           waterStore: store,
           patternStore: store,
           dualStore: store,
+          settingsStore: store,
           backupStore: store,
           backupFiles: platformBackupFiles(),
         ),

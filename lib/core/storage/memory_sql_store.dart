@@ -24,6 +24,7 @@ import '../../games/spatial/mental_rotation_rules.dart';
 import '../../games/spatial/mental_rotation_session.dart';
 import '../../games/speed/reaction_tap_rules.dart';
 import '../../games/speed/reaction_tap_session.dart';
+import 'app_settings.dart';
 import 'progress_backup.dart';
 
 part 'reference_game_store.dart';
@@ -31,7 +32,7 @@ part 'reference_progress_sql.dart';
 
 final class MemorySqlStore
     with _ReferenceGameStore
-    implements MemorySessionStore, ProgressBackupStore {
+    implements MemorySessionStore, ProgressBackupStore, AppSettingsStore {
   MemorySqlStore(QueryExecutor executor) : this.open(() => executor);
 
   MemorySqlStore.open(this._open);
@@ -60,6 +61,53 @@ final class MemorySqlStore
   Future<T> _transaction<T>(Future<T> Function(_SessionDatabase) action) async {
     final db = await _connect();
     return db.transaction(() => action(db));
+  }
+
+  @override
+  Future<AppSettings> readSettings() async => _readSettings(await _connect());
+
+  @override
+  Future<AppSettings> updateSettings(SettingsChange change) =>
+      _transaction((db) async {
+        await db.customStatement(
+          'INSERT INTO app_settings (id) VALUES (1) ON CONFLICT DO NOTHING',
+        );
+        await db.customUpdate(
+          '''
+          UPDATE app_settings SET
+            language = coalesce(?, language),
+            appearance = coalesce(?, appearance),
+            reduce_motion = coalesce(?, reduce_motion),
+            text_size = coalesce(?, text_size)
+          WHERE id = 1
+          ''',
+          variables: [
+            Variable<String>(change.language?.name),
+            Variable<String>(change.appearance?.name),
+            Variable<int>(switch (change.reduceMotion) {
+              true => 1,
+              false => 0,
+              null => null,
+            }),
+            Variable<String>(change.textSize?.name),
+          ],
+        );
+        return _readSettings(db);
+      });
+
+  Future<AppSettings> _readSettings(_SessionDatabase db) async {
+    final row = await db
+        .customSelect(
+          'SELECT language, appearance, reduce_motion, text_size FROM app_settings WHERE id = 1',
+        )
+        .getSingleOrNull();
+    if (row == null) return const AppSettings();
+    return AppSettings(
+      language: AppLanguage.values.byName(row.read<String>('language')),
+      appearance: AppAppearance.values.byName(row.read<String>('appearance')),
+      reduceMotion: row.read<int>('reduce_motion') == 1,
+      textSize: AppTextSize.values.byName(row.read<String>('text_size')),
+    );
   }
 
   @override
@@ -423,7 +471,7 @@ final class _SessionDatabase extends GeneratedDatabase {
   _SessionDatabase(super.executor);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   static const _createCompletionIndex = '''
     CREATE INDEX memory_completed_by_time ON memory_sessions (completed_ms DESC, sequence DESC)
@@ -457,18 +505,33 @@ final class _SessionDatabase extends GeneratedDatabase {
       ''');
       await customStatement(_createCompletionIndex);
       await _createReferenceSessions();
+      await _createSettings();
     }),
     onUpgrade: (_, from, to) => transaction(() async {
-      if ((from != 1 && from != 2) || to != 3) {
+      if (from < 1 || from >= 4 || to != 4) {
         throw StateError('Unsupported progress database schema.');
       }
       if (from == 1) {
         await customStatement('DROP INDEX memory_completed_by_sequence');
         await customStatement(_createCompletionIndex);
       }
-      await _createReferenceSessions();
+      if (from < 3) await _createReferenceSessions();
+      await _createSettings();
     }),
   );
+
+  Future<void> _createSettings() => customStatement('''
+    CREATE TABLE app_settings (
+      id INTEGER PRIMARY KEY CHECK (id = 1),
+      language TEXT NOT NULL DEFAULT 'system'
+        CHECK (language IN ('system', 'english', 'vietnamese')),
+      appearance TEXT NOT NULL DEFAULT 'system'
+        CHECK (appearance IN ('system', 'light', 'dark')),
+      reduce_motion INTEGER NOT NULL DEFAULT 0 CHECK (reduce_motion IN (0, 1)),
+      text_size TEXT NOT NULL DEFAULT 'system'
+        CHECK (text_size IN ('system', 'comfortable', 'large'))
+    ) STRICT
+  ''');
 
   Future<void> _createReferenceSessions() async {
     await customStatement('''

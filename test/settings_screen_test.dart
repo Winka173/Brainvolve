@@ -1,0 +1,96 @@
+import 'package:cognivia/app/cognivia_app.dart';
+import 'package:cognivia/core/storage/app_settings.dart';
+import 'package:cognivia/core/storage/backup_files_native.dart';
+import 'package:cognivia/core/storage/memory_sql_store.dart';
+import 'package:cognivia/l10n/generated/app_localizations.dart';
+import 'package:drift/native.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  testWidgets('settings update the app shell and persist across a new app', (
+    tester,
+  ) async {
+    final store = MemorySqlStore(NativeDatabase.memory());
+    addTearDown(store.close);
+    await _open(tester, store);
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    final en = lookupAppLocalizations(const Locale('en'));
+    final vi = lookupAppLocalizations(const Locale('vi'));
+    await _press(tester, en.vietnamese);
+    await _press(tester, vi.settingsDark);
+    await _press(tester, vi.settingsLarge);
+    await _press(tester, vi.settingsMotion);
+    final settings = await store.readSettings();
+    expect(settings.language, AppLanguage.vietnamese);
+    expect(settings.appearance, AppAppearance.dark);
+    expect(settings.reduceMotion, isTrue);
+    expect(settings.textSize, AppTextSize.large);
+    await tester.pumpWidget(const SizedBox());
+    await _open(tester, store);
+    expect(find.byTooltip('Cài đặt'), findsOneWidget);
+    final context = tester.element(find.byTooltip('Cài đặt'));
+    expect(Theme.of(context).brightness, Brightness.dark);
+    expect(MediaQuery.textScalerOf(context).scale(20), 26);
+    expect(MediaQuery.disableAnimationsOf(context), isTrue);
+  });
+
+  testWidgets('system text scaling and motion preferences are never reduced', (
+    tester,
+  ) async {
+    final store = MemorySqlStore(NativeDatabase.memory());
+    addTearDown(store.close);
+    await tester.binding.setSurfaceSize(const Size(360, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await store.updateSettings(
+      const SettingsChange(textSize: AppTextSize.comfortable),
+    );
+    await _open(tester, store);
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    final context = tester.element(find.text('Appearance'));
+    final deviceTextSize = MediaQueryData.fromView(
+      tester.view,
+    ).textScaler.scale(20);
+    expect(MediaQuery.textScalerOf(context).scale(20), deviceTextSize);
+    expect(MediaQuery.disableAnimationsOf(context), isTrue);
+    await tester.scrollUntilVisible(find.text('Reduce motion'), 150);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+}
+
+Future<void> _press(WidgetTester tester, String text) async {
+  final node = find.text(text);
+  await tester.ensureVisible(node);
+  await tester.pump();
+  await tester.tap(node);
+  await tester.pumpAndSettle();
+}
+
+Future<void> _open(WidgetTester tester, MemorySqlStore store) async {
+  await tester.pumpWidget(
+    CogniviaApp(
+      sessionStore: store,
+      logicStore: store,
+      colorStore: store,
+      additionStore: store,
+      rotationStore: store,
+      reactionStore: store,
+      wordStore: store,
+      waterStore: store,
+      patternStore: store,
+      dualStore: store,
+      settingsStore: store,
+      backupStore: store,
+      backupFiles: platformBackupFiles(),
+    ),
+  );
+  await tester.pumpAndSettle();
+}

@@ -373,3 +373,14 @@ Dual Task completes the playable reference set at **10 playable, 10 free and 0 p
 ## AUD-005 follow-up · Native billing feasibility
 
 An isolated, locally signed x64 Android release with the maintained Flutter plugin compiled, installed and returned Play Billing availability on the API 35 emulator. The probe package is distinct from the Cognivia application and only checks connectivity. One attempt timed out during emulator startup contention. A sequential retry and the current probe both reported availability. Product discovery, offers, purchase, restore, acknowledgement, verification and revocation still lack store-backed evidence. AUD-005 remains a P0. [Executable probe](../tools/qa/probe_native_billing.py) · [Rendered connectivity result](audit-evidence/android-play-billing-probe.png) · [Subscription policy and dependencies](SUBSCRIPTION_POLICY.md)
+
+
+<a id="aud-027"></a>
+
+### AUD-027 · P1 · App preferences reset on termination
+
+- **Evidence and reproduction** In the pre-settings build, switch the home language to Vietnamese, force-stop, and relaunch. The UI returns to the system language. Theme, text scale and reduced motion only follow system values.
+- **Affected files** [App shell](../lib/app/cognivia_app.dart), [settings controls](../lib/features/settings/settings_screen.dart) and [SQLite migration](../lib/core/storage/memory_sql_store.dart).
+- **Expected** User-selected preferences persist offline, respect system accessibility settings, and leave saved game progress intact.
+- **Actual** The language picker wrote only to widget state. The app exposed no local theme, text or motion preferences.
+- **Remediation and retest** Persist all four preferences in schema v4, report write failures and allow retry. Chrome and Android recovered the same Vietnamese dark settings, larger text and reduced motion after restart. Android preserved 14 snapshots and the backup round-trip across all ten games during upgrade. The browser regression verified keyboard navigation, storage degradation and relaunch from the offline cache. All 111 automated tests passed. [Chrome settings](audit-evidence/web-settings-recovery-vi-dark.png) · [Android settings](audit-evidence/android-settings-recovery-vi-dark.png) · [Startup and restart checks](../tools/qa/settings_smoke.py)
