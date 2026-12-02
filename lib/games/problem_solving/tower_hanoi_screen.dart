@@ -1,0 +1,253 @@
+import 'package:flutter/material.dart';
+
+import '../../l10n/generated/app_localizations.dart';
+import '../framework/choice_training_screen.dart';
+import 'tower_hanoi_rules.dart';
+import 'tower_hanoi_session.dart';
+
+class TowerOfHanoiScreen extends StatelessWidget {
+  const TowerOfHanoiScreen({
+    super.key,
+    required this.initialSeed,
+    required this.store,
+  });
+
+  final int initialSeed;
+  final HanoiStore store;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    return ChoiceTrainingScreen<HanoiRun, HanoiSession, HanoiConflict>(
+      initialSeed: initialSeed,
+      title: copy.hanoiTitle,
+      introduction: copy.hanoiIntro,
+      resultTitle: copy.hanoiResult,
+      resultSummary: (copy, run) =>
+          copy.hanoiScoreDetails(run.moves, run.puzzle.minimum, run.undoCount),
+      tierDescription: (index) {
+        final disks = HanoiTier.values[index].disks;
+        return copy.hanoiTier(disks, (1 << disks) - 1);
+      },
+      practice: () => HanoiRun(const HanoiPuzzle.practice()),
+      buildBoard: (_, run, act) => [_HanoiBoard(run: run, act: act)],
+      showRoundProgress: false,
+      actions: (
+        active: store.activeHanoi,
+        latest: store.latestHanoi,
+        start: (seed, tier) =>
+            store.startHanoi(seed: seed, tier: HanoiTier.values[tier]),
+        save: (session, action, elapsed) =>
+            store.saveHanoi(session, action, activeMs: elapsed),
+        saveTime: store.saveHanoiTime,
+        discard: store.discardHanoi,
+      ),
+    );
+  }
+}
+
+class _HanoiBoard extends StatefulWidget {
+  const _HanoiBoard({required this.run, required this.act});
+
+  final HanoiRun run;
+  final ValueChanged<String>? act;
+
+  @override
+  State<_HanoiBoard> createState() => _HanoiBoardState();
+}
+
+class _HanoiBoardState extends State<_HanoiBoard> {
+  int? _selected;
+  bool _illegal = false;
+
+  void _pick(int column) {
+    final run = widget.run;
+    final source = _selected;
+    if (source == null || source == column) {
+      setState(() {
+        _selected = source == null && run.pegs[column].isNotEmpty
+            ? column
+            : null;
+        _illegal = false;
+      });
+      return;
+    }
+    if (!run.canSubmitMove(source, column)) {
+      setState(() => _illegal = true);
+      return;
+    }
+    setState(() {
+      _selected = null;
+      _illegal = false;
+    });
+    widget.act?.call(HanoiRun.command(source, column));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final run = widget.run;
+    final pegs = run.pegs;
+    final enabled = widget.act != null;
+    final message = run.complete
+        ? copy.hanoiSolved
+        : _illegal
+        ? copy.hanoiIllegal
+        : _selected != null
+        ? copy.hanoiPickDestination
+        : copy.hanoiPickSource;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ChoiceHeading(copy.hanoiPrepare(run.puzzle.goal + 1)),
+        const SizedBox(height: 8),
+        Text(
+          copy.hanoiScoreDetails(run.moves, run.puzzle.minimum, run.undoCount),
+        ),
+        const SizedBox(height: 8),
+        Semantics(liveRegion: true, child: Text(message)),
+        const SizedBox(height: 14),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 8,
+          children: [
+            for (final (index, disks) in pegs.indexed)
+              Expanded(child: _peg(context, copy, index, disks, enabled)),
+          ],
+        ),
+        if (!run.complete) ...[
+          const SizedBox(height: 14),
+          OutlinedButton.icon(
+            onPressed: !enabled || !run.canUndo
+                ? null
+                : () {
+                    setState(() {
+                      _selected = null;
+                      _illegal = false;
+                    });
+                    widget.act?.call(HanoiRun.undo);
+                  },
+            icon: const Icon(Icons.undo),
+            label: Text(copy.hanoiUndo),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _peg(
+    BuildContext context,
+    AppLocalizations copy,
+    int index,
+    List<int> disks,
+    bool enabled,
+  ) {
+    final colors = Theme.of(context).colorScheme;
+    final goal = widget.run.puzzle.goal == index;
+    final selected = _selected == index;
+    final background = selected
+        ? colors.secondaryContainer
+        : goal
+        ? colors.primaryContainer
+        : colors.surfaceContainerLow;
+    final ink = selected
+        ? colors.onSecondaryContainer
+        : goal
+        ? colors.onPrimaryContainer
+        : colors.onSurface;
+    final description = disks.isEmpty
+        ? copy.hanoiEmpty
+        : copy.hanoiStack(disks.join(', '));
+    final name =
+        copy.hanoiPeg(index + 1, description) +
+        (goal ? copy.hanoiGoalSuffix : '');
+    return Semantics(
+      button: true,
+      selected: selected,
+      enabled: enabled,
+      label: name,
+      onTap: enabled ? () => _pick(index) : null,
+      excludeSemantics: true,
+      child: OutlinedButton(
+        onPressed: enabled ? () => _pick(index) : null,
+        style: OutlinedButton.styleFrom(
+          padding: const EdgeInsets.all(6),
+          backgroundColor: background,
+          disabledBackgroundColor: background,
+          side: BorderSide(
+            color: goal ? colors.primary : colors.outlineVariant,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+        child: Column(
+          children: [
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 2,
+              children: [
+                Text(
+                  '${index + 1}',
+                  style: TextStyle(color: ink, fontWeight: FontWeight.bold),
+                ),
+                if (goal) Icon(Icons.flag_outlined, size: 16, color: ink),
+              ],
+            ),
+            const SizedBox(height: 6),
+            SizedBox(
+              height: 128,
+              child: LayoutBuilder(
+                builder: (context, bounds) => Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Align(
+                      alignment: Alignment.bottomCenter,
+                      child: Container(
+                        width: 4,
+                        height: 113,
+                        color: colors.outline,
+                      ),
+                    ),
+                    Align(
+                      alignment: Alignment.bottomCenter,
+                      child: Container(height: 3, color: colors.outline),
+                    ),
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      spacing: 3,
+                      children: [
+                        for (final disk in disks.reversed)
+                          Container(
+                            width: bounds.maxWidth * (0.34 + 0.122 * disk),
+                            height: 22,
+                            decoration: BoxDecoration(
+                              color: ink,
+                              borderRadius: BorderRadius.circular(5),
+                            ),
+                            alignment: Alignment.center,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                '$disk',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.bold,
+                                  color: background,
+                                ),
+                              ),
+                            ),
+                          ),
+                        const SizedBox(height: 1),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

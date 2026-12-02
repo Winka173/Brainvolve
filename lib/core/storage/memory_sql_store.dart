@@ -39,6 +39,8 @@ import '../../games/multitasking/dual_task_rules.dart';
 import '../../games/multitasking/dual_task_session.dart';
 import '../../games/patterns/pattern_matrix_rules.dart';
 import '../../games/patterns/pattern_matrix_session.dart';
+import '../../games/problem_solving/tower_hanoi_rules.dart';
+import '../../games/problem_solving/tower_hanoi_session.dart';
 import '../../games/problem_solving/water_sort_rules.dart';
 import '../../games/problem_solving/water_sort_session.dart';
 import '../../games/spatial/cube_counting_rules.dart';
@@ -246,6 +248,7 @@ final class MemorySqlStore
       multiplicationSessions: await _multiplications.export(db),
       cubeCountingSessions: await _cubeCountingSessions.export(db),
       quickMatchSessions: await _quickMatches.export(db),
+      hanoiSessions: await _hanoiSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -313,6 +316,12 @@ final class MemorySqlStore
       backup.waterSessions,
       mode,
       _shouldAdvanceOrdered<WaterSession>,
+    );
+    final hanoi = await _hanoiSessions.restore(
+      db,
+      backup.hanoiSessions,
+      mode,
+      _shouldAdvanceOrdered<HanoiSession>,
     );
     final quickMatch = await _quickMatches.restore(
       db,
@@ -428,6 +437,7 @@ final class MemorySqlStore
       products,
       cubes,
       quickMatch,
+      hanoi,
       dual,
       assessment,
     ];

@@ -37,6 +37,8 @@ import '../../games/multitasking/dual_task_rules.dart';
 import '../../games/multitasking/dual_task_session.dart';
 import '../../games/patterns/pattern_matrix_rules.dart';
 import '../../games/patterns/pattern_matrix_session.dart';
+import '../../games/problem_solving/tower_hanoi_rules.dart';
+import '../../games/problem_solving/tower_hanoi_session.dart';
 import '../../games/problem_solving/water_sort_rules.dart';
 import '../../games/problem_solving/water_sort_session.dart';
 import '../../games/spatial/cube_counting_rules.dart';
@@ -95,6 +97,7 @@ final class ProgressBackup {
     Iterable<MultiplicationSession>? multiplicationSessions,
     Iterable<CubeCountingSession>? cubeCountingSessions,
     Iterable<QuickMatchSession>? quickMatchSessions,
+    Iterable<HanoiSession>? hanoiSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -120,6 +123,7 @@ final class ProgressBackup {
          multiplicationSessions,
          cubeCountingSessions,
          quickMatchSessions,
+         hanoiSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -142,6 +146,7 @@ final class ProgressBackup {
              multiplicationSessions != null ||
              cubeCountingSessions != null ||
              quickMatchSessions != null ||
+             hanoiSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -168,7 +173,8 @@ final class ProgressBackup {
     Iterable<SubtractionSession>? subtractionSessions,
     Iterable<MultiplicationSession>? multiplicationSessions,
     Iterable<CubeCountingSession>? cubeCountingSessions,
-    Iterable<QuickMatchSession>? quickMatchSessions, {
+    Iterable<QuickMatchSession>? quickMatchSessions,
+    Iterable<HanoiSession>? hanoiSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -178,6 +184,9 @@ final class ProgressBackup {
            ? null
            : List.unmodifiable(additionAssessments),
        _scoped = scoped,
+       hanoiSessions = hanoiSessions == null
+           ? null
+           : List.unmodifiable(hanoiSessions),
        quickMatchSessions = quickMatchSessions == null
            ? null
            : List.unmodifiable(quickMatchSessions),
@@ -320,6 +329,7 @@ final class ProgressBackup {
     MultiplicationDeck.gameId,
     CubeCountingDeck.gameId,
     QuickMatchDeck.gameId,
+    HanoiPuzzle.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -356,6 +366,7 @@ final class ProgressBackup {
   final List<MultiplicationSession>? multiplicationSessions;
   final List<CubeCountingSession>? cubeCountingSessions;
   final List<QuickMatchSession>? quickMatchSessions;
+  final List<HanoiSession>? hanoiSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -402,6 +413,7 @@ final class ProgressBackup {
     MultiplicationDeck.gameId: ?multiplicationSessions,
     CubeCountingDeck.gameId: ?cubeCountingSessions,
     QuickMatchDeck.gameId: ?quickMatchSessions,
+    HanoiPuzzle.gameId: ?hanoiSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -623,6 +635,7 @@ final class ProgressBackup {
     final products = <MultiplicationSession>[];
     final cubes = <CubeCountingSession>[];
     final quickMatches = <QuickMatchSession>[];
+    final hanoi = <HanoiSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -738,6 +751,10 @@ final class ProgressBackup {
         quickMatches.add(QuickMatchSession.decode(value));
         continue;
       }
+      if (value['game'] == HanoiPuzzle.gameId) {
+        hanoi.add(HanoiSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -839,6 +856,7 @@ final class ProgressBackup {
       games.contains(MultiplicationDeck.gameId) ? products : null,
       games.contains(CubeCountingDeck.gameId) ? cubes : null,
       games.contains(QuickMatchDeck.gameId) ? quickMatches : null,
+      games.contains(HanoiPuzzle.gameId) ? hanoi : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

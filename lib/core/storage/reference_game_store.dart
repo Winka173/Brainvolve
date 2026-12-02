@@ -461,6 +461,59 @@ mixin _ReferenceGameStore
       _transaction((db) => _sudokuSessions.discard(db, session));
 
   @override
+  Future<HanoiSession?> activeHanoi() async =>
+      _hanoiSessions.active(await _connect());
+
+  @override
+  Future<HanoiSession?> latestHanoi() async =>
+      _hanoiSessions.latest(await _connect());
+
+  @override
+  Future<HanoiSession> startHanoi({
+    required int seed,
+    required HanoiTier tier,
+  }) => _transaction(
+    (db) => _hanoiSessions.begin(
+      db,
+      (id) => HanoiSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<HanoiSession> saveHanoi(
+    HanoiSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _hanoiSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<HanoiSession> saveHanoiTime(HanoiSession previous, int activeMs) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _hanoiSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardHanoi(HanoiSession session) =>
+      _transaction((db) => _hanoiSessions.discard(db, session));
+
+  @override
   Future<FocusTargetSession?> activeFocusTarget() async =>
       _focusTargets.active(await _connect());
 

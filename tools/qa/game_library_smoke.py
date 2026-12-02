@@ -19,7 +19,7 @@ GAME_TITLES = (
     "Mental Rotation", "Reaction Tap", "Word Builder", "Water Sort",
     "Pattern Matrix", "Dual Task", "Sequence Recall", "Card Match", "Number Sequence",
     "Odd One Out", "Mini Sudoku", "Focus Target", "Visual Search", "Quick Subtraction",
-    "Multiplication Rush", "Cube Counting", "Quick Match",
+    "Multiplication Rush", "Cube Counting", "Quick Match", "Tower of Hanoi",
 )
 
 

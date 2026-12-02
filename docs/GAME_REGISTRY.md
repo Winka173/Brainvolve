@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. Twenty-one free games now play end to end, including ten references and eleven expansion games. Zero games have passed the production acceptance gates. The production directive specifies the remaining 134 games. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. Twenty-two free games now play end to end, including ten references and twelve expansion games. Zero games have passed the production acceptance gates. The production directive specifies the remaining 133 games. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -23,6 +23,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | SPD02 | Speed | Quick Match | Free | Find the equivalent pair in any order, with separately recorded accuracy and median response time. |
 | LAN01 | Language | Word Builder | Free | English and Vietnamese tile construction, unscored tutorial, three scored tiers and saved words and results. |
 | PRB02 | Problem solving | Water Sort | Free | Shape-coded tubes, reversible legal pours, a fixed practice board, three tiers and saved board and undo history. |
+| PRB01 | Problem solving | Tower of Hanoi | Free | Transfer three, four or five disks under strict size rules, with exact undo recovery and scores based on efficiency. |
 | PAT01 | Patterns | Pattern Matrix | Free | Three fixed tiers, independently unique shape, quantity and fill matrices, per-attribute explanations and saved answers. |
 | MUL01 | Multitasking | Dual Task | Free | Concurrent spatial matching and parity, separate accuracy, misses and timing metrics, untimed practice and saved pairs. |
 
@@ -142,7 +143,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 
 - Find the pair containing both sample symbols in any order. Every wrong pair shares exactly one sample symbol. Starter, Standard and Advanced offer four, five and six pairs per round for eight, twelve and sixteen rounds. A fixed unscored example illustrates the reversed valid pair. [Rules](../lib/games/speed/quick_match_rules.dart) · [Vietnamese example](audit-evidence/web-quick-match-practice-vi-dark.png)
 - Score v1 rounds the percentage of exact matches. For each uninterrupted round, a monotonic clock measures the time from the first rendered frame to the choice. The median uses correct responses only. Paused or reopened cues still score for accuracy and stay outside timing. The measured sample count is displayed. [Rules tests](../test/quick_match_rules_test.dart) · [Round lifecycle](../lib/games/framework/choice_training_screen.dart)
-- Chrome exercised eight real rounds, found 88/100 after one deliberate miss, and matched the displayed median of 217 ms over six samples to the exported v18 actions. An offline reload kept the original second cue and excluded its response time. Transfer restored the same score and median. Physical input-to-display latency and calibration remain open. [Score](audit-evidence/web-quick-match-result-en.png) · [Recovered pair](audit-evidence/web-quick-match-recovered-en.png) · [Runtime harness](../tools/qa/quick_match_smoke.py)
+- Chrome exercised eight real rounds, found 88/100 after one deliberate miss, and matched the displayed median of 217 ms over six samples to the exported v18 actions. An offline reload kept the original second cue and excluded its response time. Transfer restored the same score and median. The Android API 35 emulator matched all eight pairs, reopened 100/100 and reported seven eligible samples after one force-stop. Physical input-to-display latency and calibration remain open. [Web score](audit-evidence/web-quick-match-result-en.png) · [Android score](audit-evidence/android-quick-match-result.png) · [Runtime harness](../tools/qa/quick_match_smoke.py)
 
 ## LAN01 Word Builder
 
@@ -151,6 +152,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Generator v1 uses bounded seeded rack selection and shuffling from solvability-checked candidates. The three tiers use 5, 7 and 8 tiles, with a target of 3, 4 and 5 words per tray. Score v1 is the rounded percentage of the total word target reached. An independent oracle verified 3,000 trays per language. Replay with `dart run tools/validation/replay_word_builder.dart 7 vietnamese starter`. [Rules](../lib/games/language/word_builder_rules.dart) · [Solvability tests](../test/word_builder_rules_test.dart)
 - Chrome and Android each found 12 English words in the visible four-tray session at 100/100. Chrome also rejected a duplicate and accepted the Vietnamese word `bà` from distinct rendered tiles. Both recovered the first accepted word and reopened the persisted result. Independent native-speaker review, production vocabulary breadth, full history browsing and physical assistive-technology verification remain open. [Recovery](PRODUCTION_AUDIT.md#aud-019) · [Vietnamese board](audit-evidence/web-word-builder-vi-dark.png)
 
+
+## PRB01 Tower of Hanoi
+
+- Move the entire stack to the flagged peg. Only the top disk can move, and larger disks must stay below smaller ones. The start and target rotate among the three pegs. Starter, Standard and Advanced use three, four and five disks with optimal bounds of 7, 15 and 31. The fixed unscored practice uses two disks. [Rules](../lib/games/problem_solving/tower_hanoi_rules.dart) · [Practice](audit-evidence/web-tower-hanoi-practice-vi-dark.png)
+- A separate recursive strategy solved 120 seeded puzzles covering every start and goal orientation at each tier. The scoring ratio uses the optimal bound and the actual count of legal moves and undo operations. Illegal taps explain the rule and leave the score and board intact. [Solver and score tests](../test/tower_hanoi_rules_test.dart) · [Storage tests](../test/tower_hanoi_storage_test.dart)
+- Chrome moved the first disk, rejected an illegal move, recovered the previous stacks offline, and replayed undo. An optimal 31-move Advanced route after those two extra operations finished at 94/100. A real v18 file reopened the same result. [Recovered stacks](audit-evidence/web-tower-hanoi-recovered-en.png) · [Result](audit-evidence/web-tower-hanoi-result-en.png) · [Runtime harness](../tools/qa/tower_hanoi_smoke.py)
 
 ## PRB02 Water Sort
 

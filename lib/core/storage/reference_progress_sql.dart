@@ -296,6 +296,12 @@ final _waterSessions = _ReferenceSessions(
   const WaterSessionConflict(),
 );
 
+final _hanoiSessions = _ReferenceSessions(
+  HanoiPuzzle.gameId,
+  HanoiSession.decode,
+  const HanoiConflict(),
+);
+
 final _quickMatches = _ReferenceSessions(
   QuickMatchDeck.gameId,
   QuickMatchSession.decode,

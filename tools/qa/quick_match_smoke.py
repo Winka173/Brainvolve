@@ -175,6 +175,7 @@ def android(serial, evidence):
         return {
             label: node
             for node in tree.iter("node")
+            if node.get("package") == package
             for label in (node.get("content-desc") or node.get("text") or "").splitlines()
         }
 
@@ -194,6 +195,11 @@ def android(serial, evidence):
         width, height = map(int, re.findall(rb"(\d+)x(\d+)", adb("shell", "wm", "size"))[-1])
         x = str(width // 2)
         screen = nodes()
+        for _ in range(3):
+            if screen:
+                break
+            screen = nodes()
+        assert screen, "Cognivia did not reach the foreground on the QA emulator."
         if "Quick Match" in screen and "Back" in screen:
             tap("Back", screen)
             screen = nodes()
@@ -205,10 +211,15 @@ def android(serial, evidence):
         tap("Play Quick Match", screen)
 
     open_game()
-    tap("Start session")
+    opened = nodes()
+    tap("Resume" if "Resume" in opened else "Start session", opened)
     for index in range(1, 9):
         screen = nodes()
-        assert f"Round {index} of 8" in screen
+        for _ in range(3):
+            if f"Round {index} of 8" in screen:
+                break
+            screen = nodes()
+        assert f"Round {index} of 8" in screen, (index, list(screen))
         answer, choices = identify(screen, "\n".join(screen), 4)
         if index == 2:
             open_game()

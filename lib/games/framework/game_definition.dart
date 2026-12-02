@@ -15,6 +15,7 @@ import '../memory/memory_session_store.dart';
 import '../memory/sequence_recall_rules.dart';
 import '../multitasking/dual_task_rules.dart';
 import '../patterns/pattern_matrix_rules.dart';
+import '../problem_solving/tower_hanoi_rules.dart';
 import '../problem_solving/water_sort_rules.dart';
 import '../spatial/cube_counting_rules.dart';
 import '../spatial/mental_rotation_rules.dart';
@@ -218,6 +219,16 @@ enum GameDefinition {
     generatorVersion: WordBoard.generatorVersion,
     scoreVersion: WordRun.scoreVersion,
     cues: {GameCue.glyph, GameCue.word},
+  ),
+  hanoi(
+    HanoiPuzzle.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.problemSolving,
+    secondary: {SkillAxis.logic, SkillAxis.spatial},
+    generatorVersion: HanoiPuzzle.generatorVersion,
+    scoreVersion: HanoiRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.position, GameCue.number},
+    dailyTraining: false,
   ),
   water(
     WaterPuzzle.gameId,
