@@ -31,6 +31,7 @@ import '../memory/n_back_rules.dart';
 import '../logic/symbol_sequence_rules.dart';
 import '../logic/truth_lies_rules.dart';
 import '../logic/constraint_puzzle_rules.dart';
+import '../logic/code_breaker_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -509,6 +510,16 @@ enum GameDefinition {
     generatorVersion: ConstraintPuzzleDeck.generatorVersion,
     scoreVersion: ConstraintPuzzleRun.scoreVersion,
     cues: {GameCue.word, GameCue.position},
+    dailyTraining: false,
+  ),
+  codeBreaker(
+    CodeBreakerDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.logic,
+    secondary: {SkillAxis.attention, SkillAxis.problemSolving},
+    generatorVersion: CodeBreakerDeck.generatorVersion,
+    scoreVersion: CodeBreakerRun.scoreVersion,
+    cues: {GameCue.glyph, GameCue.position},
     dailyTraining: false,
   );
 

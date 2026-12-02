@@ -1591,6 +1591,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _constraintPuzzleSessions.discard(db, session));
 
   @override
+  Future<CodeBreakerSession?> activeCodeBreaker() async =>
+      _codeBreakerSessions.active(await _connect());
+
+  @override
+  Future<CodeBreakerSession?> latestCodeBreaker() async =>
+      _codeBreakerSessions.latest(await _connect());
+
+  @override
+  Future<CodeBreakerSession> startCodeBreaker({
+    required int seed,
+    required CodeBreakerTier tier,
+  }) => _transaction(
+    (db) => _codeBreakerSessions.begin(
+      db,
+      (id) => CodeBreakerSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<CodeBreakerSession> saveCodeBreaker(
+    CodeBreakerSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _codeBreakerSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<CodeBreakerSession> saveCodeBreakerTime(
+    CodeBreakerSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _codeBreakerSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardCodeBreaker(CodeBreakerSession session) =>
+      _transaction((db) => _codeBreakerSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

@@ -1,6 +1,7 @@
 import 'package:cognivia/games/logic/symbol_sequence_screen.dart';
 import 'package:cognivia/games/logic/truth_lies_screen.dart';
 import 'package:cognivia/games/logic/constraint_puzzle_screen.dart';
+import 'package:cognivia/games/logic/code_breaker_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -13,6 +14,7 @@ void main() => runPremiumGamePreview(
     'LOG03' => SymbolSequenceScreen(initialSeed: 61, store: store),
     'LOG05' => TruthLiesScreen(initialSeed: 61, store: store),
     'LOG07' => ConstraintPuzzleScreen(initialSeed: 61, store: store),
+    'LOG08' => CodeBreakerScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(game, 'game', 'Unknown Logic preview game'),
   },
 );

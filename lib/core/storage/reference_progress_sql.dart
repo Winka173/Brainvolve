@@ -356,6 +356,12 @@ final _constraintPuzzleSessions = _ReferenceSessions(
   const ConstraintPuzzleConflict(),
 );
 
+final _codeBreakerSessions = _ReferenceSessions(
+  CodeBreakerDeck.gameId,
+  CodeBreakerSession.decode,
+  const CodeBreakerConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

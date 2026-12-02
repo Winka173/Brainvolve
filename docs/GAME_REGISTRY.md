@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Twenty premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory mechanics are implemented. The remaining 110 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Twenty-one premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory mechanics are implemented. The remaining 109 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -14,6 +14,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LOG05 | Logic | Truth & Lies | Premium, locked | Assign roles that make all truthful statements true and all liars' statements false, with an exhaustive uniqueness proof. |
 | LOG06 | Logic | Mini Sudoku | Free | Solve seeded 4×4, 6×6 and 9×9 grids with fixed clues, pencil marks, conflict cues and optional hints. |
 | LOG07 | Logic | Constraint Puzzle | Premium, locked | Arrange tiles in the unique order that satisfies precedence, adjacency and separation clues. |
+| LOG08 | Logic | Code Breaker | Premium, locked | Deduce a hidden code from exact and misplaced counts that respect repeated symbols. |
 | ATT01 | Attention | Focus Target | Free | Select every tile that matches the current traits, with near-match distractors, exact selection counts and portable results. |
 | ATT02 | Attention | Color Conflict | Free | Separate two-example tutorial, timed and self-paced Free Play, three difficulty tiers, optional shape cues, saved responses and results. |
 | ATT03 | Attention | Visual Search | Free | Find exactly one matching glyph in arrays of 9, 16 or 20, with controlled similarity and durable results. |
@@ -328,6 +329,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Arrange four, five or six letters in order. Each generated puzzle has one valid sequence. Advanced includes separation and between clues. [Generator and validator](../lib/games/logic/constraint_puzzle_rules.dart) · [Independent permutation test](../test/constraint_puzzle_rules_test.dart)
 - Score v1 gives the proportion of exact positions. Players can swap tiles by moving a placed tile onto an occupied slot. The review marks satisfied and violated clues. v18 preserves the swap and current arrangement. [Transfer test](../test/constraint_puzzle_storage_test.dart)
 - Chrome independently solved the visible clues, recovered a swap and scored 34/36. Android verified the release lock. [Rendered arrangement](audit-evidence/preview-constraint-puzzle-recovered-en.png) · [Vietnamese review](audit-evidence/preview-constraint-puzzle-practice-vi-dark.png)
+
+## LOG08 Code Breaker
+
+- Deduce codes of three, four or five symbols. Starter and Standard require distinct symbols. Advanced permits repeats. Opening clues leave a bounded candidate set and feedback counts each occurrence once. [Generation and feedback](../lib/games/logic/code_breaker_rules.dart) · [Independent candidate verification](../test/code_breaker_rules_test.dart)
+- Score v1 starts at 100 for a first-guess solution and falls with attempts used. Failure scores zero. The draft and guesses survive v18 transfer. [Transfer test](../test/code_breaker_storage_test.dart)
+- Chrome solved the actual board in three attempts at 87/100 and verified repeated-symbol feedback. Android verified the release lock. [Recovered draft](audit-evidence/preview-code-breaker-recovered-en.png) · [Vietnamese practice](audit-evidence/preview-code-breaker-practice-vi-dark.png)
 
 ## MUL01 Dual Task
 

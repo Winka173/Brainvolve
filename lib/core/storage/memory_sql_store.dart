@@ -75,6 +75,8 @@ import '../../games/logic/truth_lies_rules.dart';
 import '../../games/logic/truth_lies_session.dart';
 import '../../games/logic/constraint_puzzle_rules.dart';
 import '../../games/logic/constraint_puzzle_session.dart';
+import '../../games/logic/code_breaker_rules.dart';
+import '../../games/logic/code_breaker_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -318,6 +320,7 @@ final class MemorySqlStore
       symbolSequenceSessions: await _symbolSequenceSessions.export(db),
       truthLiesSessions: await _truthLiesSessions.export(db),
       constraintPuzzleSessions: await _constraintPuzzleSessions.export(db),
+      codeBreakerSessions: await _codeBreakerSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -445,6 +448,12 @@ final class MemorySqlStore
       backup.constraintPuzzleSessions,
       mode,
       _shouldAdvanceOrdered<ConstraintPuzzleSession>,
+    );
+    final codeBreaker = await _codeBreakerSessions.restore(
+      db,
+      backup.codeBreakerSessions,
+      mode,
+      _shouldAdvanceOrdered<CodeBreakerSession>,
     );
     final symbolRecall = await _symbolRecalls.restore(
       db,
@@ -668,6 +677,7 @@ final class MemorySqlStore
       symbolSequence,
       truthLies,
       constraintPuzzle,
+      codeBreaker,
       dual,
       assessment,
     ];
