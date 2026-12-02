@@ -386,6 +386,12 @@ final _booleanChallengeSessions = _ReferenceSessions(
   const BooleanChallengeConflict(),
 );
 
+final _logicGatesSessions = _ReferenceSessions(
+  LogicGatesDeck.gameId,
+  LogicGatesSession.decode,
+  const LogicGatesConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

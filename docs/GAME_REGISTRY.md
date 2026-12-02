@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Twenty-five premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory mechanics are implemented. The remaining 105 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Twenty-six premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory mechanics are implemented. The remaining 104 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -16,6 +16,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LOG07 | Logic | Constraint Puzzle | Premium, locked | Arrange tiles in the unique order that satisfies precedence, adjacency and separation clues. |
 | LOG08 | Logic | Code Breaker | Premium, locked | Deduce a hidden code from exact and misplaced counts that respect repeated symbols. |
 | LOG09 | Logic | Balance Logic | Premium, locked | Solve one positive system of weight equations presented on balanced scales. |
+| LOG13 | Logic | Logic Gates | Premium, locked | Connect a circuit that reproduces every truth-table output within the gate budget. |
 | LOG12 | Logic | Boolean Challenge | Premium, locked | Evaluate nested logical operators using visible assignments. |
 | LOG11 | Logic | Deduction Cards | Premium, locked | Eliminate cards over successive clues until one candidate remains. |
 | LOG10 | Logic | Order Puzzle | Premium, locked | Reorder exhibits under precedence clues and accept every satisfying sequence. |
@@ -363,6 +364,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Evaluate expressions with three to five variables. Standard adds XOR and Advanced adds implication. Each deck has equal numbers of true and false answers. All displayed variables can affect the result under at least one assignment. [Generator](../lib/games/logic/boolean_challenge_rules.dart) · [Independent truth tables](../test/boolean_challenge_rules_test.dart)
 - Score v1 counts correct answers. Review evaluates every operator from the innermost expression outward. v18 preserves the expression, assignments and selected answer. [Transfer proof](../test/boolean_challenge_storage_test.dart)
 - Chrome derived the grade from rendered expressions, matched 9/10 at 90/100 and recovered the exact review. Android verified the release lock. [Recovered review](audit-evidence/preview-boolean-challenge-recovered-en.png) · [Vietnamese practice](audit-evidence/preview-boolean-challenge-practice-vi-dark.png)
+
+## LOG13 Logic Gates
+
+- Wire two or three inputs through a budget of two, three or four gates. Advanced adds XOR. Every target depends on all displayed inputs and has an independently computed minimum circuit length equal to the budget. [Circuit and generator](../lib/games/logic/logic_gates_rules.dart) · [Shortest-circuit oracle](../test/logic_gates_rules_test.dart)
+- Score v1 compares the output on every row and accepts all equivalent legal circuits. Gates can connect to any already available signal and removing the final gate clears a dependent output. v18 retains partially connected gates and scores. [Transfer proof](../test/logic_gates_storage_test.dart)
+- Chrome solved every displayed truth table to the budget, recovered an unfinished wire and matched 61/64 at 95/100 after deliberately submitting one partial circuit. Android verified the release lock. [Per-row grading](audit-evidence/preview-logic-gates-graded-en.png) · [Vietnamese practice](audit-evidence/preview-logic-gates-practice-vi-dark.png)
 
 ## MUL01 Dual Task
 

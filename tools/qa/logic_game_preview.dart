@@ -6,6 +6,7 @@ import 'package:cognivia/games/logic/balance_logic_screen.dart';
 import 'package:cognivia/games/logic/order_puzzle_screen.dart';
 import 'package:cognivia/games/logic/deduction_cards_screen.dart';
 import 'package:cognivia/games/logic/boolean_challenge_screen.dart';
+import 'package:cognivia/games/logic/logic_gates_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -23,6 +24,7 @@ void main() => runPremiumGamePreview(
     'LOG10' => OrderPuzzleScreen(initialSeed: 61, store: store),
     'LOG11' => DeductionCardsScreen(initialSeed: 61, store: store),
     'LOG12' => BooleanChallengeScreen(initialSeed: 61, store: store),
+    'LOG13' => LogicGatesScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(game, 'game', 'Unknown Logic preview game'),
   },
 );

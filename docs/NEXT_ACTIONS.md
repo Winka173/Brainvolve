@@ -2,7 +2,7 @@
 
 ## Current state
 
-The supplied workspace contained two identical copies of the Cognivia directive and no application. All 25 required free games are playable. Fifteen free expansion games have verified offline recovery and v18 backup transfer. Twenty-five premium games have verified debug previews and locked public mobile entries. Word Builder, Anagram, Story Recall and Word Recall await independent language review. Zero games are production-accepted. The release decision is no-go. [Audit](PRODUCTION_AUDIT.md) · [Task manifest](task_manifest.json) · [Reference acceptance](REFERENCE_ACCEPTANCE.md)
+The supplied workspace contained two identical copies of the Cognivia directive and no application. All 25 required free games are playable. Fifteen free expansion games have verified offline recovery and v18 backup transfer. Twenty-six premium games have verified debug previews and locked public mobile entries. Word Builder, Anagram, Story Recall and Word Recall await independent language review. Zero games are production-accepted. The release decision is no-go. [Audit](PRODUCTION_AUDIT.md) · [Task manifest](task_manifest.json) · [Reference acceptance](REFERENCE_ACCEPTANCE.md)
 
 Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Grid rules and rendering live in `lib/games/memory/`. EN and VI catalogs live in `lib/l10n/`. Flutter generates the ignored `lib/l10n/generated/` files from the checked-in ARB files. Original launcher artwork is reproducible with `python tools/asset_pipeline/render_app_icons.py`. [Asset provenance](../assets/manifest.json)
 
@@ -13,7 +13,7 @@ Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Gri
 3. Extend restorable Progress backup beyond the single-file limit. The current History export already retrieves all completed scores in numbered CSV and JSON parts. Use the 10,001-session stress fixture to verify a bounded archive set and a transactional restore across the set. Preserve assessment isolation, Garden, progression and unfinished sessions. [Data integrity finding](PRODUCTION_AUDIT.md#aud-004) · [History format](HISTORY_EXPORT.md)
 4. Verify notification permission, delivery and cancellation on Apple hardware after compiling the runner on macOS. Android reminder evidence and the Chrome unsupported-state check are under AUD-041. Keep future assessment measures separate from ordinary play and validate comparable conditions before adding skills. [Onboarding finding](PRODUCTION_AUDIT.md#aud-041) · [Assessment scoring](SCORING_MODEL.md#arithmetic-assessment)
 5. Extend the verified Memory Grid and Quick Addition advisory policies after human calibration. Chrome verifies promotion, manual override and recovery from real Quick Addition play. [Adaptive difficulty](ADAPTIVE_DIFFICULTY.md)
-6. Finish the §23 reference review before scaling catalog production. Boolean Challenge is verified through independent truth tables, bilingual runtime checks, v18 transfer and the Android release lock. Continue with LOG13 Logic Gates. The circuit rules and independent minimum-gate oracle pass. Complete bilingual signal wiring, output grading, checkpoint integration, Chrome runtime verification and the Android release lock. Connect premium games to verified mobile entitlements when store configuration is available. Windows/Web keep the free edition. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference review matrix](REFERENCE_ACCEPTANCE.md)
+6. Finish the §23 reference review before scaling catalog production. Logic Gates is verified through a minimum-circuit oracle, bilingual runtime checks, v18 transfer and the Android release lock. Continue with LOG14 Set Theory. The membership rules and independent set oracle pass. Finish the bilingual builder, exact-match feedback, checkpoint integration, Chrome runtime verification and the Android release lock. Connect premium games to verified mobile entitlements when store configuration is available. Windows/Web keep the free edition. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference review matrix](REFERENCE_ACCEPTANCE.md)
 
 The native v17 archive, both actual history files and recovered Android Insights agree on 432,277 ms from ten measured sessions among 23 completions. On the same QA profile, pass `--expected-active-ms 432277` to the history harness before creating new scored runs. Chrome independently verified both Dual Task modes. The Windows transfer passed at the Word Builder build. Later reruns reached the native picker and then lost foreground focus. [Latest verification](QA_REPORT.md) · [Shared write finding](PRODUCTION_AUDIT.md#aud-043)
 
@@ -148,6 +148,8 @@ python tools/qa/deduction_cards_smoke.py
 python tools/qa/deduction_cards_smoke.py --emulator emulator-5558
 python tools/qa/boolean_challenge_smoke.py
 python tools/qa/boolean_challenge_smoke.py --emulator emulator-5558
+python tools/qa/logic_gates_smoke.py
+python tools/qa/logic_gates_smoke.py --emulator emulator-5558
 flutter build apk --debug --no-pub --target-platform android-x64 --target tools/qa/memory_game_preview.dart --dart-define=QA_MEMORY_GAME=MEM08
 adb -s emulator-5558 install -r build/app/outputs/flutter-apk/app-debug.apk
 python tools/qa/sound_memory_smoke.py --emulator emulator-5558 --android-audio
@@ -218,7 +220,7 @@ python tools/qa/windows_picker_probe.py --exe build/windows/x64/runner/Release/c
 
 ## Release blockers still open
 
-- Catalog and modes are incomplete. All 25 required free games play. Twenty-five verified premium mechanics await release access. Gameplay implementation remains for 105 premium games.
+- Catalog and modes are incomplete. All 25 required free games play. Twenty-six verified premium mechanics await release access. Gameplay implementation remains for 104 premium games.
 - Twenty-five games passed backup and recovery on Web. Migration to schema v14, scoped backups through v18, confirmed user reset and Chrome offline relaunch passed. Broader browser and physical-device coverage remain open.
 - Subscription products, sandbox accounts, owner-approved identifiers, production signing, trademark/legal materials, and store submissions remain external release steps. The Android store bundle path passed with a disposable certificate. Local QA APKs use the debug certificate and a `-qa` version. [Signing instructions](ANDROID_SIGNING.md)
 - Physical device audio, screen readers, input timing, frame profiles, native-speaker review, end-to-end progression and garden verification, and the production coverage matrix are pending.

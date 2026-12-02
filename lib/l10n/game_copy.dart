@@ -53,6 +53,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.orderPuzzle => copy.orderPuzzleTitle,
     GameDefinition.deductionCards => copy.deductionCardsTitle,
     GameDefinition.booleanChallenge => copy.booleanChallengeTitle,
+    GameDefinition.logicGates => copy.logicGatesTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -106,6 +107,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.orderPuzzle => copy.orderPuzzlePlay,
     GameDefinition.deductionCards => copy.deductionCardsPlay,
     GameDefinition.booleanChallenge => copy.booleanChallengePlay,
+    GameDefinition.logicGates => copy.logicGatesPlay,
   };
 }
 

@@ -1873,6 +1873,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _booleanChallengeSessions.discard(db, session));
 
   @override
+  Future<LogicGatesSession?> activeLogicGates() async =>
+      _logicGatesSessions.active(await _connect());
+
+  @override
+  Future<LogicGatesSession?> latestLogicGates() async =>
+      _logicGatesSessions.latest(await _connect());
+
+  @override
+  Future<LogicGatesSession> startLogicGates({
+    required int seed,
+    required LogicGatesTier tier,
+  }) => _transaction(
+    (db) => _logicGatesSessions.begin(
+      db,
+      (id) => LogicGatesSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<LogicGatesSession> saveLogicGates(
+    LogicGatesSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _logicGatesSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<LogicGatesSession> saveLogicGatesTime(
+    LogicGatesSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _logicGatesSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardLogicGates(LogicGatesSession session) =>
+      _transaction((db) => _logicGatesSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

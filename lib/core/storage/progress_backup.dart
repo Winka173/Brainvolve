@@ -83,6 +83,8 @@ import '../../games/logic/deduction_cards_rules.dart';
 import '../../games/logic/deduction_cards_session.dart';
 import '../../games/logic/boolean_challenge_rules.dart';
 import '../../games/logic/boolean_challenge_session.dart';
+import '../../games/logic/logic_gates_rules.dart';
+import '../../games/logic/logic_gates_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -182,6 +184,7 @@ final class ProgressBackup {
     Iterable<OrderPuzzleSession>? orderPuzzleSessions,
     Iterable<DeductionCardsSession>? deductionCardsSessions,
     Iterable<BooleanChallengeSession>? booleanChallengeSessions,
+    Iterable<LogicGatesSession>? logicGatesSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -236,6 +239,7 @@ final class ProgressBackup {
          orderPuzzleSessions,
          deductionCardsSessions,
          booleanChallengeSessions,
+         logicGatesSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -287,6 +291,7 @@ final class ProgressBackup {
              orderPuzzleSessions != null ||
              deductionCardsSessions != null ||
              booleanChallengeSessions != null ||
+             logicGatesSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -342,7 +347,8 @@ final class ProgressBackup {
     Iterable<BalanceLogicSession>? balanceLogicSessions,
     Iterable<OrderPuzzleSession>? orderPuzzleSessions,
     Iterable<DeductionCardsSession>? deductionCardsSessions,
-    Iterable<BooleanChallengeSession>? booleanChallengeSessions, {
+    Iterable<BooleanChallengeSession>? booleanChallengeSessions,
+    Iterable<LogicGatesSession>? logicGatesSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -397,6 +403,9 @@ final class ProgressBackup {
        booleanChallengeSessions = booleanChallengeSessions == null
            ? null
            : List.unmodifiable(booleanChallengeSessions),
+       logicGatesSessions = logicGatesSessions == null
+           ? null
+           : List.unmodifiable(logicGatesSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -610,6 +619,7 @@ final class ProgressBackup {
     OrderPuzzleDeck.gameId,
     DeductionCardsDeck.gameId,
     BooleanChallengeDeck.gameId,
+    LogicGatesDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -675,6 +685,7 @@ final class ProgressBackup {
   final List<OrderPuzzleSession>? orderPuzzleSessions;
   final List<DeductionCardsSession>? deductionCardsSessions;
   final List<BooleanChallengeSession>? booleanChallengeSessions;
+  final List<LogicGatesSession>? logicGatesSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -750,6 +761,7 @@ final class ProgressBackup {
     OrderPuzzleDeck.gameId: ?orderPuzzleSessions,
     DeductionCardsDeck.gameId: ?deductionCardsSessions,
     BooleanChallengeDeck.gameId: ?booleanChallengeSessions,
+    LogicGatesDeck.gameId: ?logicGatesSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1000,6 +1012,7 @@ final class ProgressBackup {
     final orderPuzzleSessions = <OrderPuzzleSession>[];
     final deductionCardsSessions = <DeductionCardsSession>[];
     final booleanChallengeSessions = <BooleanChallengeSession>[];
+    final logicGatesSessions = <LogicGatesSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -1231,6 +1244,10 @@ final class ProgressBackup {
         booleanChallengeSessions.add(BooleanChallengeSession.decode(value));
         continue;
       }
+      if (value['game'] == LogicGatesDeck.gameId) {
+        logicGatesSessions.add(LogicGatesSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -1365,6 +1382,7 @@ final class ProgressBackup {
       games.contains(BooleanChallengeDeck.gameId)
           ? booleanChallengeSessions
           : null,
+      games.contains(LogicGatesDeck.gameId) ? logicGatesSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,
