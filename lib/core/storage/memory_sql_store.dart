@@ -254,7 +254,7 @@ final class MemorySqlStore
       db,
       backup.additionSessions,
       mode,
-      _shouldAdvanceAddition,
+      _shouldAdvanceOrdered<AdditionSession>,
     );
     final rotation = await _rotationSessions.restore(
       db,

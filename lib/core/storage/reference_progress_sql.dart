@@ -325,17 +325,17 @@ bool _shouldAdvanceOrdered<T extends OrderedReferenceSession<T>>(
   T current,
   T incoming,
 ) {
-  if (incoming.isPrefixOf(current)) return false;
+  if (incoming.isPrefixOf(current)) {
+    if ((current, incoming) case (
+      MeasuredReferenceSession local,
+      MeasuredReferenceSession remote,
+    )) {
+      return local.revision == remote.revision &&
+          local.completedMs == remote.completedMs &&
+          (remote.activeMs ?? -1) > (local.activeMs ?? -1);
+    }
+    return false;
+  }
   if (current.isPrefixOf(incoming)) return true;
   throw const BackupConflict();
-}
-
-bool _shouldAdvanceAddition(AdditionSession current, AdditionSession incoming) {
-  if (current.revision == incoming.revision &&
-      current.completedMs == incoming.completedMs &&
-      current.isPrefixOf(incoming)) {
-    final incomingTime = incoming.activeMs;
-    return incomingTime != null && incomingTime > (current.activeMs ?? -1);
-  }
-  return _shouldAdvanceOrdered(current, incoming);
 }

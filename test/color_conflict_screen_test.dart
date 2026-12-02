@@ -101,6 +101,7 @@ void main() {
     await tester.pump();
     expect(find.text('Session paused'), findsOneWidget);
     expect(find.byType(ColorConflictBoard), findsNothing);
+    expect((await store.activeColor())!.activeMs, 2000);
     now += const Duration(seconds: 10);
     await tester.pump(const Duration(seconds: 10));
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
@@ -111,6 +112,7 @@ void main() {
     now += const Duration(milliseconds: 1);
     await tester.pump(const Duration(milliseconds: 1));
     expect(find.textContaining('Time is up.'), findsOneWidget);
+    expect((await store.activeColor())!.activeMs, 5500);
     await press(tester, find.text('Next card'));
     expect(find.text('Card 2 of 12'), findsOneWidget);
   });

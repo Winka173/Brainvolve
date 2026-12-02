@@ -54,7 +54,9 @@ final class AdditionSessionConflict implements Exception {
 }
 
 final class AdditionSession
-    implements OrderedReferenceSession<AdditionSession> {
+    implements
+        OrderedReferenceSession<AdditionSession>,
+        MeasuredReferenceSession {
   AdditionSession({
     required this.id,
     required this.seed,
@@ -139,6 +141,7 @@ final class AdditionSession
   final List<int?> answers;
   @override
   final int? completedMs;
+  @override
   final int? activeMs;
   @override
   int get revision => answers.length;

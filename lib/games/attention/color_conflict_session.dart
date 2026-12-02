@@ -1,3 +1,4 @@
+import '../framework/active_training_clock.dart';
 import '../framework/reference_session.dart';
 import 'color_conflict_rules.dart';
 
@@ -9,13 +10,16 @@ abstract interface class ColorSessionStore {
     required ColorConflictTier tier,
     required bool timed,
     required bool shapeCue,
+    bool measureActiveTime = false,
   });
   Future<ColorSession> saveColor(
     ColorSession session,
     ColorInk? choice, {
     required Duration? elapsed,
     required bool timingEligible,
+    int? activeMs,
   });
+  Future<ColorSession> saveColorActiveTime(ColorSession session, int activeMs);
   Future<void> discardColor(ColorSession session);
 }
 
@@ -25,7 +29,8 @@ final class ColorSessionConflict implements Exception {
 
 typedef ColorResponse = ({ColorInk? choice, int? elapsedUs, bool eligible});
 
-final class ColorSession implements OrderedReferenceSession<ColorSession> {
+final class ColorSession
+    implements OrderedReferenceSession<ColorSession>, MeasuredReferenceSession {
   ColorSession({
     required this.id,
     required this.seed,
@@ -34,12 +39,16 @@ final class ColorSession implements OrderedReferenceSession<ColorSession> {
     required this.shapeCue,
     required Iterable<ColorResponse> responses,
     this.completedMs,
+    this.activeMs,
   }) : responses = List.unmodifiable(responses) {
     final completion = completedMs;
     if (!_id.hasMatch(id) ||
         seed < 1 ||
         seed > ColorConflictDeck.maxSeed ||
         revision > tier.rounds ||
+        (activeMs != null &&
+            (activeMs! < 0 ||
+                activeMs! > ActiveTrainingClock.maxMilliseconds)) ||
         (revision == tier.rounds) != (completion != null) ||
         (completion != null &&
             (completion < 0 || completion > 253402300799999))) {
@@ -78,8 +87,11 @@ final class ColorSession implements OrderedReferenceSession<ColorSession> {
     final shapeCue = row['shapeCue'];
     final responses = row['responses'];
     final completion = row['completedMs'];
-    if (row.length != _fields.length ||
-        !row.keys.every(_fields.contains) ||
+    final hasActiveTime = row.containsKey('activeMs');
+    final activeMs = row['activeMs'];
+    if (row.length != _fields.length + (hasActiveTime ? 1 : 0) ||
+        !_fields.every(row.containsKey) ||
+        (hasActiveTime && activeMs is! int) ||
         row['game'] != ColorConflictDeck.gameId ||
         row['generatorVersion'] != ColorConflictDeck.generatorVersion ||
         row['scoreVersion'] != ColorConflictRun.scoreVersion ||
@@ -103,6 +115,7 @@ final class ColorSession implements OrderedReferenceSession<ColorSession> {
       shapeCue: shapeCue,
       responses: responses.map(_decodeResponse),
       completedMs: completion as int?,
+      activeMs: activeMs as int?,
     );
   }
 
@@ -115,6 +128,8 @@ final class ColorSession implements OrderedReferenceSession<ColorSession> {
   final List<ColorResponse> responses;
   @override
   final int? completedMs;
+  @override
+  final int? activeMs;
   @override
   int get revision => responses.length;
 
@@ -167,6 +182,7 @@ final class ColorSession implements OrderedReferenceSession<ColorSession> {
     required Duration? elapsed,
     required bool timingEligible,
     required int nowMs,
+    int? measuredMs,
   }) {
     if (completedMs != null) throw const ColorSessionConflict();
     if (choice != null && choice.index >= tier.paletteSize) {
@@ -190,7 +206,29 @@ final class ColorSession implements OrderedReferenceSession<ColorSession> {
       shapeCue: shapeCue,
       responses: [...responses, record],
       completedMs: revision + 1 == tier.rounds ? nowMs : null,
+      activeMs: measuredMs == null ? activeMs : _checkedTime(measuredMs),
     );
+  }
+
+  ColorSession withActiveTime(int measuredMs) {
+    if (completedMs != null) throw const ColorSessionConflict();
+    return ColorSession(
+      id: id,
+      seed: seed,
+      tier: tier,
+      timed: timed,
+      shapeCue: shapeCue,
+      responses: responses,
+      activeMs: _checkedTime(measuredMs),
+    );
+  }
+
+  int _checkedTime(int measuredMs) {
+    final baseline = activeMs;
+    if (baseline == null || measuredMs < baseline) {
+      throw const ColorSessionConflict();
+    }
+    return measuredMs;
   }
 
   @override
@@ -225,5 +263,6 @@ final class ColorSession implements OrderedReferenceSession<ColorSession> {
         [response.choice?.name, response.elapsedUs, response.eligible],
     ],
     'completedMs': completedMs,
+    'activeMs': ?activeMs,
   };
 }

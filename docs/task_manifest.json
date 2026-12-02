@@ -244,7 +244,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All ten references recover saved play and results. Scoped v6 and v7 archives carry progression and independent assessments. Chrome and Android exercised measured backups for Memory Grid, Quick Addition and Logic Grid. Android imported a real v10 archive with three measured games and a separate assessment without duplicate writes. Schema v13 retains v12 checkpoints. Production-wide storage remains open.",
+      "evidence": "All ten references recover saved play and results. Scoped v6 and v7 archives carry progression and independent assessments. Verified v8 through v11 archives carry active time for Memory Grid, Quick Addition, Logic Grid and Color Conflict. Schema v13 retains v12 checkpoints. Production-wide storage remains open.",
       "report": "PRODUCTION_AUDIT.md#aud-004"
     },
     {
@@ -300,7 +300,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "178 automated tests passed. Coverage hit 917 of 942 reference rules lines. Desktop Chrome baselines and native backup and migration evidence are available. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "179 automated tests passed. Coverage hit 917 of 942 reference rules lines. Desktop Chrome baselines and native backup and migration evidence are available. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -436,7 +436,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "reproduced_and_retested",
-      "evidence": "Indexed history reports time for three games across 7, 30 and 365 days. Chrome, Android and Windows verified real time exports. Chrome showed the insufficient-data state and two chronological 500/500 and 0/500 comparable sessions offline. Android showed four comparable saved sessions. More games, advanced metrics and heatmaps remain.",
+      "evidence": "Indexed history reports time for four games across 7, 30 and 365 days. Chrome, Android and Windows verified real time exports. Chrome verified two chronological comparable sessions offline and matched both Color Conflict modes to v11 archives. Android merged 17 completed sessions without duplicates and reopened Insights with 197121 ms across four measured sessions. More games, advanced metrics and heatmaps remain.",
       "report": "PRODUCTION_AUDIT.md#aud-028"
     },
     {
@@ -508,7 +508,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_in_reference_slice",
-      "evidence": "All ten reference screens share checkpoint serialization and recovery. Memory Grid, ordinary Quick Addition and Logic Grid use the monotonic clock. Deterministic tests exclude paused, background and feedback intervals, including Logic Grid correction. Chrome and Android resumed exact boards or questions and reopened unchanged scores. Shared setup and result orchestration and time coverage for seven games remain open.",
+      "evidence": "All ten reference screens share checkpoint serialization and recovery. Four games use the monotonic active clock, including Color Conflict with a separate response deadline. Deterministic tests exclude paused, background and feedback intervals. Shared setup and result orchestration and time coverage for six games remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-037"
     },
     {
@@ -554,8 +554,8 @@
   ],
   "nextTask": {
     "id": "AUD-037",
-    "title": "Measure Color Conflict active play in both timing modes",
-    "details": "Reuse the active-training clock separately from the timed response deadline. Preserve the fixed exclusion of a recovered stimulus from response metrics. Verify pause, archive, aggregate Insights and exact scoring for both timed and self-paced play.",
+    "title": "Extend active training measurement to Mental Rotation",
+    "details": "Apply the verified active clock and ordered reference checkpoint merge to the spatial trial without counting setup, feedback or hidden time. Preserve scores and archive compatibility, verify narrow keyboard and touch interaction, and carry the exact duration into Insights.",
     "handoff": "NEXT_ACTIONS.md"
   }
 }

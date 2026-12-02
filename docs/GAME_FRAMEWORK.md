@@ -26,3 +26,5 @@ New Memory Grid sessions in Free Play and Daily Training use a reusable monotoni
 Quick Addition uses the same clock for ordinary scored questions from Free Play and Daily Training. The generic reference snapshot keeps the measured time with the previous answers. The arithmetic assessment uses its separate storage contract. [Quick Addition lifecycle test](../test/quick_addition_screen_test.dart) · [Protocol](SCORING_MODEL.md#arithmetic-assessment)
 
 Logic Grid uses the clock for scored clue work and assignment edits. An incorrect check stops the clock until a correction selector opens. The draft or grade carries the same active time when reopened. Guided practice stays outside scored time. [Logic Grid lifecycle test](../test/logic_grid_screen_test.dart)
+
+Color Conflict measures visible prompt time with the same clock in both speed modes. The separate response clock retains its own freeze, deadline and eligibility rules. [Color Conflict lifecycle tests](../test/color_conflict_screen_test.dart)

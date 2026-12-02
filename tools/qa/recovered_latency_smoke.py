@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import threading
+import time
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from statistics import median
@@ -14,11 +15,13 @@ from playwright.sync_api import expect, sync_playwright
 
 from color_conflict_smoke import STIMULUS, answer, enable_switch
 from dual_task_smoke import choices, decode
+from primary_navigation_smoke import tab
+from settings_smoke import click
 from training_setup_smoke import reveal, snapshot
 from web_smoke import QuietHandler, button, enable_semantics, press, start_page
 
 
-def export_row(page, game):
+def export_row(page, game, timed=True):
     press(page, "Back")
     reveal(page, button(page, "Progress backup"))
     press(page, "Progress backup")
@@ -29,14 +32,18 @@ def export_row(page, game):
     payload = archive["payload"]
     assert archive["sha256"] == hashlib.sha256(payload.encode()).hexdigest()
     row, = json.loads(payload)["sessions"]
-    assert row["game"] == game and row["completedMs"] is not None and row["timed"]
+    assert row["game"] == game and row["completedMs"] is not None and row["timed"] == timed
+    if game == "ATT02":
+        assert archive["version"] == 11 and row["activeMs"] > 0
     return row
 
 
-def play_color(page, evidence):
+def play_color(page, evidence, timed=True):
     title = "Play Color Conflict"
     press(page, title)
-    enable_switch(page, "Timed responses")
+    if timed:
+        enable_switch(page, "Timed responses")
+    started = time.monotonic()
     press(page, "Start game")
     cue = page.get_by_role("heading", name=re.compile(r"^Match the "))
     for card in range(1, 13):
@@ -44,6 +51,10 @@ def play_color(page, evidence):
         expect(cue).to_be_visible()
         before = page.locator("body").aria_snapshot()
         if card == 2:
+            page.wait_for_timeout(700)
+            press(page, "Pause")
+            expect(button(page, "Resume")).to_be_enabled()
+            page.wait_for_timeout(2200)
             page.reload(wait_until="domcontentloaded")
             enable_semantics(page)
             press(page, title)
@@ -57,11 +68,31 @@ def play_color(page, evidence):
         press(page, "See results" if card == 12 else "Next card")
     score = page.get_by_text("In-app score: 100/100", exact=True)
     expect(score).to_be_visible()
-    snapshot(page, score, "web-color-conflict-restored-latency", evidence)
+    wall_ms = round((time.monotonic() - started) * 1000)
+    filename = "web-color-conflict-restored-latency" if timed else "web-color-conflict-active-time-self-paced"
+    snapshot(page, score, filename, evidence)
     shown = re.findall(r"Median correct response: (\d+) ms", page.locator("body").aria_snapshot())
-    row = export_row(page, "ATT02")
+    row = export_row(page, "ATT02", timed)
     responses = row["responses"]
     assert len(responses) == 12
+    assert 700 <= row["activeMs"] <= wall_ms - 2000, (row["activeMs"], wall_ms)
+    press(page, "Back")
+    click(page, tab(page, "Insights"))
+    press(page, "Training activity")
+    page.context.set_offline(True)
+    year = page.get_by_role("checkbox", name="Last 365 days")
+    click(page, year)
+    expect(year).to_be_checked()
+    minutes, seconds = divmod(row["activeMs"] // 1000, 60)
+    summary = f"- text: /Active time · {minutes} min {seconds} sec Measured in 1 of 1 completed session\\./"
+    expect(page.locator("body")).to_match_aria_snapshot(summary)
+    if timed:
+        snapshot(page, year, "web-color-conflict-active-time-insights", evidence)
+    print(f"Chrome Color Conflict ({'timed' if timed else 'self-paced'}): 100/100 and {row['activeMs']} ms across {wall_ms} ms wall time in v11.")
+    if not timed:
+        assert not shown
+        assert all(choice is not None and latency is None and not eligible for choice, latency, eligible in responses)
+        return
     assert all(choice is not None and latency is not None for choice, latency, _ in responses)
     assert [eligible for _, _, eligible in responses] == [True, False] + [True] * 10
     assert list(map(int, shown)) == [int(median(ms for _, ms, ok in responses if ok)) // 1000]
@@ -115,7 +146,7 @@ def run(build, evidence):
         try:
             with sync_playwright() as playwright:
                 browser = playwright.chromium.launch(channel="chrome")
-                for play in (play_color, play_dual):
+                for play in (play_color, functools.partial(play_color, timed=False), play_dual):
                     page, external, errors = start_page(
                         browser, url, viewport={"width": 1260, "height": 900}, locale="en-US",
                     )

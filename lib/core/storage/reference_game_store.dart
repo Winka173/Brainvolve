@@ -109,6 +109,7 @@ mixin _ReferenceGameStore
     required ColorConflictTier tier,
     required bool timed,
     required bool shapeCue,
+    bool measureActiveTime = false,
   }) => _transaction(
     (db) => _colorSessions.begin(
       db,
@@ -119,6 +120,7 @@ mixin _ReferenceGameStore
         timed: timed,
         shapeCue: shapeCue,
         responses: const [],
+        activeMs: measureActiveTime ? 0 : null,
       ),
     ),
   );
@@ -129,15 +131,30 @@ mixin _ReferenceGameStore
     ColorInk? choice, {
     required Duration? elapsed,
     required bool timingEligible,
+    int? activeMs,
   }) {
     final next = session.advance(
       choice,
       elapsed: elapsed,
       timingEligible: timingEligible,
       nowMs: DateTime.now().millisecondsSinceEpoch,
+      measuredMs: activeMs,
     );
     return _transaction(
       (db) => _colorSessions.save(db, session, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<ColorSession> saveColorActiveTime(ColorSession session, int activeMs) {
+    final next = session.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _colorSessions.save(
+        db,
+        session,
+        next,
+        (saved) => next.isPrefixOf(saved) && saved.activeMs == activeMs,
+      ),
     );
   }
 

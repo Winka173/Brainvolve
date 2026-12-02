@@ -204,6 +204,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
         tier: ColorConflictTier.starter,
         timed: false,
         shapeCue: true,
+        measureActiveTime: true,
       )).id,
       GameDefinition.addition => (await startAddition(
         seed: seed,

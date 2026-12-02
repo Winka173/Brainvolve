@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:cognivia/core/storage/game_history.dart';
 import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/core/storage/progress_backup.dart';
 import 'package:cognivia/games/attention/color_conflict_rules.dart';
@@ -9,6 +10,80 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test(
+    'version 11 keeps both active-time modes and excludes recovered latency',
+    () async {
+      final source = MemorySqlStore(NativeDatabase.memory());
+      final target = MemorySqlStore(NativeDatabase.memory());
+      addTearDown(source.close);
+      addTearDown(target.close);
+      for (final timed in [true, false]) {
+        final initial = await source.startColor(
+          seed: 81,
+          tier: ColorConflictTier.starter,
+          timed: timed,
+          shapeCue: false,
+          measureActiveTime: true,
+        );
+        await target.restoreProgress(
+          await source.exportProgress(),
+          RestoreMode.merge,
+        );
+        var session = await source.saveColorActiveTime(initial, 700);
+        expect((await source.saveColorActiveTime(initial, 700)).activeMs, 700);
+        await expectLater(
+          source.saveColorActiveTime(initial, 900),
+          throwsA(isA<ColorSessionConflict>()),
+        );
+        expect(
+          (await target.restoreProgress(
+            await source.exportProgress(),
+            RestoreMode.merge,
+          )).updated,
+          1,
+        );
+        expect((await target.activeColor())!.activeMs, 700);
+        while (!session.replay().complete) {
+          session = await source.saveColor(
+            session,
+            session.replay().prompt.correct,
+            elapsed: timed ? const Duration(milliseconds: 500) : null,
+            timingEligible: session.revision != 0,
+            activeMs: session.activeMs! + 500,
+          );
+        }
+        expect(session.replay().points, 100);
+        expect(
+          session.replay().medianCorrect,
+          timed ? const Duration(milliseconds: 500) : null,
+        );
+        final portable = ProgressBackup.decode(
+          (await source.exportProgress()).encode(),
+        );
+        expect(portable.version, 11);
+        await target.restoreProgress(portable, RestoreMode.merge);
+        expect(
+          (await target.restoreProgress(portable, RestoreMode.merge)).updated,
+          0,
+        );
+      }
+      final today = (await target.historyActivity(
+        HistoryWindow.week,
+        asOf: DateTime.now(),
+      )).first;
+      expect(
+        (today.completions, today.measuredSessions, today.activeMs),
+        (2, 2, 13400),
+      );
+      expect(
+        (await target.historyForExport()).every(
+          (entry) => entry.activeMs == 6700,
+        ),
+        isTrue,
+      );
+    },
+  );
+
   test(
     'conflicting ATT02 merge rolls back incoming Memory Grid changes',
     () async {

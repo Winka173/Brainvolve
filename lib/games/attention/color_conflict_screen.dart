@@ -6,6 +6,7 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/active_training_clock.dart';
 import '../framework/session_storage_state.dart';
 import 'color_conflict_board.dart';
 import 'color_conflict_rules.dart';
@@ -17,6 +18,7 @@ typedef _PendingResponse = ({
   ColorInk? choice,
   Duration? elapsed,
   bool timingEligible,
+  int? activeMs,
 });
 
 class ColorConflictScreen extends StatefulWidget {
@@ -45,6 +47,7 @@ class _ColorConflictScreenState
   late int _seed = widget.initialSeed;
   late final AppLifecycleListener _lifecycle;
   late final ColorConflictClock _clock;
+  late final ActiveTrainingClock _trainingTime;
   final _scroll = ScrollController();
   final _remaining = ValueNotifier(1.0);
   Timer? _deadline;
@@ -71,18 +74,25 @@ class _ColorConflictScreenState
     _Stage.example || _Stage.prompt || _Stage.pause => true,
     _Stage.setup || _Stage.result => false,
   };
+  bool get _foreground =>
+      WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
 
   @override
   void initState() {
     super.initState();
     final stopwatch = Stopwatch()..start();
-    _clock = ColorConflictClock(widget.now ?? () => stopwatch.elapsed);
+    final now = widget.now ?? () => stopwatch.elapsed;
+    _clock = ColorConflictClock(now);
+    _trainingTime = ActiveTrainingClock(
+      elapsedMilliseconds: () => now().inMilliseconds,
+    );
     _lifecycle = AppLifecycleListener(onInactive: _pause, onHide: _pause);
     _loadCheckpoint();
   }
 
   @override
   void dispose() {
+    _trainingTime.stop();
     _meter?.cancel();
     _deadline?.cancel();
     _lifecycle.dispose();
@@ -98,6 +108,7 @@ class _ColorConflictScreenState
 
   void _example() {
     _session = null;
+    _trainingTime.restore(null);
     _exampleIndex = 0;
     _feedback = null;
     _show(_Stage.example);
@@ -105,6 +116,7 @@ class _ColorConflictScreenState
 
   Future<void> _loadCheckpoint() => storeSession(() async {
     _stopExposure();
+    _trainingTime.restore(null);
     final active = await widget.store.activeColor();
     final recent = await widget.store.latestColorResult();
     if (!mounted) return;
@@ -123,12 +135,14 @@ class _ColorConflictScreenState
   void onStorageUnavailable() {
     _pending = null;
     _session = null;
+    _trainingTime.restore(null);
     _stage = _Stage.setup;
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
   void _apply(ColorSession session) {
     _session = session;
+    _trainingTime.restore(session.activeMs);
     _seed = session.seed;
     _tier = session.tier;
     _timed = session.timed;
@@ -156,6 +170,7 @@ class _ColorConflictScreenState
     if (_temporary) {
       _seed = seed;
       _session = null;
+      _trainingTime.restore(null);
       _run = ColorConflictRun(
         ColorConflictDeck.generate(seed: seed, tier: _tier),
         timed: _timed,
@@ -169,6 +184,7 @@ class _ColorConflictScreenState
         tier: _tier,
         timed: _timed,
         shapeCue: _shapeCue,
+        measureActiveTime: true,
       );
       if (!mounted) return;
       if (session.revision > 0 ||
@@ -176,7 +192,7 @@ class _ColorConflictScreenState
           session.tier != _tier ||
           session.timed != _timed ||
           session.shapeCue != _shapeCue ||
-          WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
+          !_foreground) {
         _restore(session);
       } else {
         _apply(session);
@@ -200,8 +216,14 @@ class _ColorConflictScreenState
     final exposure = ++_exposure;
     _answerVisible = false;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || _stage != _Stage.prompt || _exposure != exposure) return;
+      if (!mounted ||
+          !_foreground ||
+          _stage != _Stage.prompt ||
+          _exposure != exposure) {
+        return;
+      }
       _answerVisible = true;
+      _trainingTime.start();
       if (!_timed) return;
       _clock.resume();
       _scheduleDeadline();
@@ -257,11 +279,13 @@ class _ColorConflictScreenState
     }
     _stopExposure();
     final elapsed = _timed ? _clock.elapsed : null;
+    final activeMs = _trainingTime.stop();
     if (_session != null) {
       _pending = (
         choice: choice,
         elapsed: elapsed,
         timingEligible: _timingEligible,
+        activeMs: activeMs,
       );
       _saveAnswer();
       return;
@@ -283,6 +307,7 @@ class _ColorConflictScreenState
       answer.choice,
       elapsed: answer.elapsed,
       timingEligible: answer.timingEligible,
+      activeMs: answer.activeMs,
     );
     if (!mounted) return;
     setState(() {
@@ -316,15 +341,29 @@ class _ColorConflictScreenState
     }
   }
 
-  void _pause() {
+  Future<void> _pause() async {
     if (_stage != _Stage.prompt && _stage != _Stage.example) return;
     _pausedFrom = _stage;
     if (_answerVisible) _timingEligible = false;
     _stopExposure();
+    final activeMs = _trainingTime.stop();
     _show(_Stage.pause);
+    final session = _session;
+    if (session == null ||
+        activeMs == null ||
+        activeMs == session.activeMs ||
+        _pending != null ||
+        storageLocked) {
+      return;
+    }
+    await storeSession(() async {
+      final saved = await widget.store.saveColorActiveTime(session, activeMs);
+      if (mounted) _session = saved;
+    }, retainForRetry: true);
   }
 
   void _resume() {
+    if (!_foreground || storageLocked) return;
     _restored = false;
     _show(_pausedFrom);
     if (_pausedFrom == _Stage.prompt && _feedback == null && _pending == null) {
@@ -333,10 +372,16 @@ class _ColorConflictScreenState
   }
 
   Future<void> _confirmLeave(AppLocalizations copy) async {
-    if (!_inProgress || _confirming || storageBusy || _session != null) return;
+    if (!_inProgress || _confirming || storageBusy) return;
     _confirming = true;
     final pausedAlready = _stage == _Stage.pause;
-    _pause();
+    await _pause();
+    if (!mounted) return;
+    if (_session != null) {
+      _confirming = false;
+      if (!storageBusy && saveStatus == null) Navigator.pop(context);
+      return;
+    }
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -389,6 +434,7 @@ class _ColorConflictScreenState
       await widget.store.discardColor(session);
       if (!mounted) return;
       _session = null;
+      _trainingTime.restore(null);
       _pending = null;
       _show(_Stage.setup);
     });
@@ -398,7 +444,11 @@ class _ColorConflictScreenState
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return PopScope<void>(
-      canPop: !storageBusy && (!_inProgress || _session != null),
+      canPop:
+          !storageBusy &&
+          (!_inProgress ||
+              (_session != null &&
+                  (_stage == _Stage.pause || _session!.activeMs == null))),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _confirmLeave(copy);
       },
@@ -473,6 +523,11 @@ class _ColorConflictScreenState
           TextButton(
             onPressed: storageBusy ? null : _saveAnswer,
             child: Text(copy.retrySaveAnswer),
+          )
+        else if (_stage == _Stage.pause)
+          TextButton(
+            onPressed: storageBusy ? null : retryStoredSession,
+            child: Text(copy.retrySavingProgress),
           ),
       ],
     ),

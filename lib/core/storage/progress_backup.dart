@@ -190,7 +190,8 @@ final class ProgressBackup {
   }
 
   static const format = 'cognivia-progress';
-  static const latestVersion = 10;
+  static const latestVersion = 11;
+  static const logicTimeVersion = 10;
   static const additionTimeVersion = 9;
   static const memoryTimeVersion = 8;
   static const assessmentVersion = 7;
@@ -234,6 +235,8 @@ final class ProgressBackup {
       additionSessions?.any((session) => session.activeMs != null) ?? false;
   late final bool _hasLogicTime =
       logicSessions?.any((session) => session.activeMs != null) ?? false;
+  late final bool _hasColorTime =
+      colorSessions?.any((session) => session.activeMs != null) ?? false;
   late final Map<String, List<ReferenceSession>> _referenceGames = {
     LogicPuzzle.gameId: ?logicSessions,
     ColorConflictDeck.gameId: ?colorSessions,
@@ -246,8 +249,10 @@ final class ProgressBackup {
     DualRun.gameId: ?dualSessions,
   };
 
-  int get version => _hasLogicTime
+  int get version => _hasColorTime
       ? latestVersion
+      : _hasLogicTime
+      ? logicTimeVersion
       : _hasAdditionTime
       ? additionTimeVersion
       : _hasMemoryTime
@@ -439,13 +444,18 @@ final class ProgressBackup {
         throw const FormatException('Backup row is outside the game scope.');
       }
       if (value['game'] == LogicPuzzle.gameId) {
-        if (version < latestVersion && value.containsKey('activeMs')) {
+        if (version < logicTimeVersion && value.containsKey('activeMs')) {
           throw const FormatException('Unsupported Logic Grid time in backup.');
         }
         logic.add(LogicSession.decode(value));
         continue;
       }
       if (value['game'] == ColorConflictDeck.gameId) {
+        if (version < latestVersion && value.containsKey('activeMs')) {
+          throw const FormatException(
+            'Unsupported Color Conflict time in backup.',
+          );
+        }
         color.add(ColorSession.decode(value));
         continue;
       }
@@ -529,9 +539,13 @@ final class ProgressBackup {
         !addition.any((session) => session.activeMs != null)) {
       throw const FormatException('Missing measured Quick Addition time.');
     }
-    if (version == latestVersion &&
+    if (version == logicTimeVersion &&
         !logic.any((session) => session.activeMs != null)) {
       throw const FormatException('Missing measured Logic Grid time.');
+    }
+    if (version == latestVersion &&
+        !color.any((session) => session.activeMs != null)) {
+      throw const FormatException('Missing measured Color Conflict time.');
     }
     return ProgressBackup._(
       memory,
