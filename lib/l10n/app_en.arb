@@ -1046,5 +1046,10 @@
   "backupProgressionCounts": "Daily plans {plans} · Journey records {rewards}",
   "@backupProgressionCounts": {"placeholders": {"plans": {"type": "int"}, "rewards": {"type": "int"}}},
   "backupProgressionMerge": "Merge keeps edited local plans and adds eligible Journey records within the daily XP limit.",
-  "backupProgressionReplace": "The file’s Daily Training plans will replace your local plans. Journey XP already earned on this device is kept."
+  "backupProgressionReplace": "The file’s Daily Training plans will replace your local plans. Journey XP already earned on this device is kept.",
+  "backupResetTitle": "Reset local progress",
+  "backupResetBody": "This removes completed and unfinished games, Daily Training, Journey XP and Mind Garden from this device. Your app preferences and files you already saved stay available.",
+  "backupDeleteProgress": "Delete progress",
+  "backupResetComplete": "Local progress was deleted.",
+  "backupResetFailed": "Local progress could not be reset. Try again."
 }

@@ -188,6 +188,17 @@ final class MemorySqlStore
   });
 
   @override
+  Future<void> resetLocalProgress() => _transaction((db) async {
+    await db.batch((batch) {
+      batch.customStatement('DELETE FROM daily_training');
+      batch.customStatement('DELETE FROM training_rewards');
+      batch.customStatement('DELETE FROM garden_state');
+      batch.customStatement('DELETE FROM reference_sessions');
+      batch.customStatement('DELETE FROM memory_sessions');
+    });
+  });
+
+  @override
   Future<RestoreReport> restoreProgress(
     ProgressBackup backup,
     RestoreMode mode,

@@ -7,7 +7,7 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Verification | Result |
 | --- | --- |
 | Dart and Flutter static analysis | No issues with the checked source, tests and replay tools |
-| Flutter test suite with coverage | 140 tests passed after scoped progression backup |
+| Flutter test suite with coverage | 142 tests passed after local progress reset |
 | Independent generated-content checks | 15,000 boards, 6,000 cards and arithmetic decks, 3,000 Reaction Tap plans, 3,000 overlapping Dual Task schedules and 6,000 bilingual Word Builder racks |
 | Live Chrome | All ten references independently solved in the release builds, with narrow dark Vietnamese cases and restart evidence |
 | Live Microsoft Edge | Edge 158.0.4370.45 passed desktop Memory Grid, restart, stale-tab protection, real file backup, replace cancellation and narrow Vietnamese practice |
@@ -15,6 +15,7 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Android scoped backup | Version 4 real export and merge reopened 14 checksummed snapshots with completed sessions across ten games |
 | Mind Garden backup | Chrome moved three placed items and undo to a fresh profile. Android DocumentsUI included a placed item in a real v5 export and reopened it |
 | Progression backup | Chrome restored an actual offline v6 export into a fresh profile. Android exported five Journey records and three daily activities, then merged the file without duplicate writes |
+| Local progress reset | Chrome canceled without losing a real 500/500 and then cleared the gameplay, daily, XP and garden scopes after confirmation. The selected theme and downloaded backup survived. SQLite fault injection verified rollback |
 | Chrome cold offline | Reopened a new tab after the HTTP origin stopped, restored Memory Grid and committed another round to SQLite |
 | Memory Grid recommendation | Chrome solved 15 starter boards across three sessions, reloaded, opted in and opened a five-mark self-paced Standard board |
 | Settings restart | Chrome and Android restored Vietnamese, dark theme, larger text and reduced motion |
@@ -30,7 +31,7 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Windows | The current Daily Training release built and created a 1264 × 681 native Cognivia window. Native picker interaction remains pending |
 | iOS | Runner exists. Build and physical validation are pending |
 
-The browser harnesses used local release artifacts and input events. The v6 progression backup Web package occupied 36,653,553 bytes across 39 cached files. Android produced a 40.9 MB arm64 and x64 release APK using local QA signing. Physical p95 frames, peak memory, battery, installed size, and cold start remain release gates. [Handoff commands](NEXT_ACTIONS.md) · [Captured screens](audit-evidence/)
+The browser harnesses used local release artifacts and input events. The Web package with local reset occupied 36,659,012 bytes across 39 cached files. Android produced a 41.0 MB arm64 and x64 release APK using local QA signing. Physical p95 frames, peak memory, battery, installed size, and cold start remain release gates. [Handoff commands](NEXT_ACTIONS.md) · [Captured screens](audit-evidence/)
 
 The 140-test LCOV report executed 917 of 942 lines across the ten game-rules files. Each reference exceeded the specification’s 85% pure-domain planning threshold, with individual coverage ranging from 92.3% to 100%. Release acceptance also requires the manual, platform, accessibility and production gates. [Per-game measured counts](task_manifest.json) · [Reference acceptance](REFERENCE_ACCEPTANCE.md)
 

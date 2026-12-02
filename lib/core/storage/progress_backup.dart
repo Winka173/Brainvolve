@@ -47,6 +47,7 @@ abstract interface class ProgressBackupStore {
     ProgressBackup backup,
     RestoreMode mode,
   );
+  Future<void> resetLocalProgress();
 }
 
 final class ProgressBackup {

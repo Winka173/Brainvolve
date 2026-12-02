@@ -8,7 +8,15 @@ import '../../games/framework/game_definition.dart';
 import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
 
-enum _Message { exported, invalid, tooLarge, conflict, unavailable }
+enum _Message {
+  exported,
+  invalid,
+  tooLarge,
+  conflict,
+  unavailable,
+  reset,
+  resetFailed,
+}
 
 class ProgressBackupScreen extends StatefulWidget {
   const ProgressBackupScreen({
@@ -57,6 +65,54 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
 
   void _show(_Message message) {
     if (mounted) setState(() => _message = message);
+  }
+
+  Future<void> _reset() async {
+    final copy = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) {
+        final colors = Theme.of(context).colorScheme;
+        return AlertDialog(
+          scrollable: true,
+          constraints: const BoxConstraints(maxWidth: 460),
+          semanticLabel: copy.backupResetTitle,
+          title: Text(copy.backupResetTitle),
+          content: Text(copy.backupResetBody),
+          actions: [
+            TextButton(
+              autofocus: true,
+              onPressed: () => Navigator.pop(context),
+              child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+            ),
+            FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: colors.error,
+                foregroundColor: colors.onError,
+              ),
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(copy.backupDeleteProgress),
+            ),
+          ],
+        );
+      },
+    );
+    if (!mounted || confirmed != true) return;
+    await _perform(() async {
+      try {
+        await widget.store.resetLocalProgress();
+      } on Object {
+        _show(_Message.resetFailed);
+        return;
+      }
+      if (mounted) {
+        setState(() {
+          _preview = null;
+          _prepared = null;
+          _message = _Message.reset;
+        });
+      }
+    });
   }
 
   Future<void> _prepare() => _perform(() async {
@@ -268,7 +324,10 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
                             ? copy.backupRestored(report.added, report.updated)
                             : _messageText(copy, message!),
                         style: theme.textTheme.bodyMedium?.copyWith(
-                          color: report != null || message == _Message.exported
+                          color:
+                              report != null ||
+                                  message == _Message.exported ||
+                                  message == _Message.reset
                               ? colors.primary
                               : colors.error,
                         ),
@@ -277,6 +336,19 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
                     if (report?.keptLocalActive ?? false)
                       Text(copy.backupLocalKept),
                   ],
+                  const SizedBox(height: 26),
+                  const Divider(),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton.icon(
+                      style: TextButton.styleFrom(
+                        foregroundColor: colors.error,
+                      ),
+                      onPressed: _busy ? null : _reset,
+                      icon: const Icon(Icons.delete_outline_rounded),
+                      label: Text(copy.backupResetTitle),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -293,5 +365,7 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
         _Message.tooLarge => copy.backupTooLarge,
         _Message.conflict => copy.backupConflict,
         _Message.unavailable => copy.backupUnavailable,
+        _Message.reset => copy.backupResetComplete,
+        _Message.resetFailed => copy.backupResetFailed,
       };
 }
