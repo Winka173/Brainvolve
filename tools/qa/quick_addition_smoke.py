@@ -37,7 +37,7 @@ def verify_measured_result(page, browser, url, evidence, elapsed_ms):
         press(page, "Save backup file")
     raw = download.value.path().read_bytes()
     archive = json.loads(raw)
-    assert archive["version"] == 9
+    assert archive["version"] in (9, 18)
     assert archive["sha256"] == hashlib.sha256(archive["payload"].encode()).hexdigest()
     completed, = json.loads(archive["payload"])["sessions"]
     assert completed["game"] == "MAT01" and completed["completedMs"] is not None

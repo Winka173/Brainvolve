@@ -78,10 +78,13 @@ def run(serial, evidence, required_games, require_garden, require_progression, r
     # Pass the generated document name as a single shell argument, even with an SAF suffix.
     details = json.loads(adb("shell", "cat", f"'{DOWNLOADS}/{filename}'"))
     version = details["version"]
-    assert details["format"] == "cognivia-progress" and 4 <= version <= 17
+    assert details["format"] == "cognivia-progress" and 4 <= version <= 18
     assert details["sha256"] == hashlib.sha256(details["payload"].encode()).hexdigest()
     payload = json.loads(details["payload"])
-    assert set(payload["games"]) == {"MEM01", "LOG01", "ATT02", "MAT01", "SPA01", "SPD01", "LAN01", "PRB02", "PAT01", "MUL01"}
+    expected = {"MEM01", "LOG01", "ATT02", "MAT01", "SPA01", "SPD01", "LAN01", "PRB02", "PAT01", "MUL01"}
+    if version >= 18:
+        expected.add("MEM02")
+    assert set(payload["games"]) == expected
     if version < 8:
         assert ("progression" in payload) == (version >= 6)
         assert ("assessment" in payload) == (version == 7)

@@ -33,7 +33,7 @@ dialog_qa.kernel.OpenProcess.restype = pointer
 
 def run(executable, fixture, evidence):
     archive = json.loads(fixture.read_bytes())
-    assert archive["version"] == 8
+    assert archive["version"] in (8, 18)
     payload = archive["payload"]
     assert archive["sha256"] == hashlib.sha256(payload.encode()).hexdigest()
     original, = json.loads(payload)["sessions"]

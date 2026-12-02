@@ -24,7 +24,7 @@ void main() {
       final initial = ProgressBackup.decode(
         (await source.exportProgress()).encode(),
       );
-      expect(initial.version, 13);
+      expect(initial.version, ProgressBackup.latestVersion);
       await target.restoreProgress(initial, RestoreMode.merge);
       expect((await target.activeReaction())!.revision, 0);
       expect((await target.activeReaction())!.activeMs, 1900);
@@ -116,7 +116,7 @@ void main() {
       final backup = ProgressBackup.decode(
         (await source.exportProgress()).encode(),
       );
-      expect(backup.version, 4);
+      expect(backup.version, ProgressBackup.latestVersion);
       expect(backup.coveredGames, contains(ReactionPlan.gameId));
       expect(backup.reactionSessions!.single.replay().hits, 1);
       await target.restoreProgress(backup, RestoreMode.replace);

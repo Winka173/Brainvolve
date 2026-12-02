@@ -75,7 +75,7 @@ void main() {
       final archive = ProgressBackup.decode(
         (await store.exportProgress()).encode(),
       );
-      expect(archive.version, 7);
+      expect(archive.version, ProgressBackup.latestVersion);
       expect(archive.completedCount, 0);
       expect(archive.additionAssessments!.length, 2);
       await target.restoreProgress(archive, RestoreMode.merge);
@@ -151,7 +151,7 @@ void main() {
     expect(settings.language, AppLanguage.vietnamese);
     expect(settings.trainingGoal, TrainingGoal.logic);
     expect(await store.additionAssessment.activeAddition(), isNull);
-    expect((await store.exportProgress()).version, lessThan(7));
+    expect((await store.exportProgress()).additionAssessments, isNull);
   });
 
   test(

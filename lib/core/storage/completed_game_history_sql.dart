@@ -6,7 +6,8 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
     CASE WHEN game IN ('${AdditionDeck.gameId}', '${LogicPuzzle.gameId}',
                        '${ColorConflictDeck.gameId}', '${RotationPuzzle.gameId}',
                        '${ReactionPlan.gameId}', '${WordBoard.gameId}',
-                       '${WaterPuzzle.gameId}', '${PatternPuzzle.gameId}', '${DualRun.gameId}')
+                       '${WaterPuzzle.gameId}', '${PatternPuzzle.gameId}', '${DualRun.gameId}',
+                       '${SequenceDeck.gameId}')
       AND json_type(snapshot, '\$.activeMs') = 'integer'
       AND json_extract(snapshot, '\$.activeMs') BETWEEN 0 AND ${ActiveTrainingClock.maxMilliseconds}
     THEN json_extract(snapshot, '\$.activeMs') END
@@ -246,6 +247,9 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
         timed: false,
       ),
       GameDefinition.dual => _dualResult(_dualSessions._decodeRow(row)),
+      GameDefinition.sequence => _sequenceResult(
+        _sequenceSessions._decodeRow(row),
+      ),
     };
     final snapshot = memory
         ? null
@@ -294,4 +298,9 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
 
   static ({int score, bool timed}) _dualResult(DualSession session) =>
       (score: session.replay().points, timed: session.timed);
+
+  static ({int score, bool timed}) _sequenceResult(SequenceSession session) => (
+    score: session.replay().points,
+    timed: session.pace == SequencePace.automatic,
+  );
 }

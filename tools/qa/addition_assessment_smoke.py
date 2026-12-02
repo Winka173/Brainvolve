@@ -95,7 +95,7 @@ def run(build, evidence):
                 raw = download.value.path().read_bytes()
                 archive = json.loads(raw)
                 payload = json.loads(archive["payload"])
-                assert archive["version"] == 7 and archive["sha256"] == hashlib.sha256(archive["payload"].encode()).hexdigest()
+                assert archive["version"] in (7, 18) and archive["sha256"] == hashlib.sha256(archive["payload"].encode()).hexdigest()
                 attempt, = payload["assessment"]["sessions"]
                 assert payload["assessment"]["version"] == 1 and not payload["sessions"]
                 assert len(attempt["answers"]) == 12 and attempt["answers"].count(None) == 1

@@ -35,9 +35,9 @@ def export_row(page, game, timed=True):
     row, = json.loads(payload)["sessions"]
     assert row["game"] == game and row["completedMs"] is not None and row["timed"] == timed
     if game == "ATT02":
-        assert archive["version"] == 11 and row["activeMs"] > 0
+        assert archive["version"] in (11, 18) and row["activeMs"] > 0
     if game == "MUL01":
-        assert archive["version"] == 17 and row["activeMs"] > 0
+        assert 17 <= archive["version"] <= 18 and row["activeMs"] > 0
     return row
 
 

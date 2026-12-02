@@ -32,7 +32,7 @@ void main() {
         throwsA(isA<RotationSessionConflict>()),
       );
       await expectLater(
-      () => from.saveRotationActiveTime(current, 800),
+        () => from.saveRotationActiveTime(current, 800),
         throwsA(isA<RotationSessionConflict>()),
       );
       while (current.completedMs == null) {
@@ -44,7 +44,7 @@ void main() {
       }
       final exported = (await from.exportProgress()).encode();
       final backup = ProgressBackup.decode(exported);
-      expect(backup.version, 12);
+      expect(backup.version, ProgressBackup.latestVersion);
       expect(backup.rotationSessions!.single.activeMs, 1800);
       await target.restoreProgress(backup, RestoreMode.merge);
       await target.restoreProgress(backup, RestoreMode.merge);
@@ -109,7 +109,7 @@ void main() {
       final exported = ProgressBackup.decode(
         (await from.exportProgress()).encode(),
       );
-      expect(exported.version, 4);
+      expect(exported.version, ProgressBackup.latestVersion);
       expect(exported.coveredGames, contains('SPA01'));
       expect(exported.rotationSessions!.single.selections, [0]);
       await target.restoreProgress(exported, RestoreMode.replace);

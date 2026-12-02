@@ -39,6 +39,9 @@ import '../games/math/quick_addition_screen.dart';
 import '../games/math/quick_addition_session.dart';
 import '../games/memory/memory_grid_screen.dart';
 import '../games/memory/memory_session_store.dart';
+import '../games/memory/sequence_recall_rules.dart';
+import '../games/memory/sequence_recall_screen.dart';
+import '../games/memory/sequence_recall_session.dart';
 import '../games/multitasking/dual_task_rules.dart';
 import '../games/multitasking/dual_task_screen.dart';
 import '../games/multitasking/dual_task_session.dart';
@@ -71,6 +74,7 @@ class CogniviaApp extends StatefulWidget {
     required this.wordStore,
     required this.waterStore,
     required this.patternStore,
+    required this.sequenceStore,
     required this.dualStore,
     required this.settingsStore,
     required this.historyStore,
@@ -91,6 +95,7 @@ class CogniviaApp extends StatefulWidget {
   final WordSessionStore wordStore;
   final WaterSessionStore waterStore;
   final PatternSessionStore patternStore;
+  final SequenceSessionStore sequenceStore;
   final DualSessionStore dualStore;
   final AppSettingsStore settingsStore;
   final GameHistoryStore historyStore;
@@ -341,6 +346,10 @@ class _CogniviaAppState extends State<CogniviaApp> {
     GameDefinition.matrix => PatternMatrixScreen(
       initialSeed: _seed(PatternPuzzle.maxSeed),
       store: widget.patternStore,
+    ),
+    GameDefinition.sequence => SequenceRecallScreen(
+      initialSeed: _seed(SequenceDeck.maxSeed),
+      store: widget.sequenceStore,
     ),
     GameDefinition.dual => DualTaskScreen(
       initialSeed: _seed(DualRun.maxSeed),

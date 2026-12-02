@@ -7,7 +7,8 @@ The local release decision is no-go. The authoritative directive requires 155 di
 | Verification | Result |
 | --- | --- |
 | Dart and Flutter static analysis | No issues with the checked source, tests and replay tools |
-| Flutter test suite with coverage | 189 tests passed, including monotonic time for all ten reference games, v17 time restore, a 10,000-session SQLite boundary test, comparable score groups, 200% Vietnamese layouts and the two recovered timed-cue regressions |
+| Flutter test suite with coverage | 194 tests passed with Sequence Recall rules and v18 backup transfer, monotonic time for all ten references, v17 compatibility, the 10,000-session SQLite boundary, comparable score groups, 200% Vietnamese layouts and the two recovered timed-cue regressions |
+| Sequence Recall | Chrome 158.0.8127.88 solved five rounds at 100/100. Keyboard entry, an offline reload of the exact unfinished answer, result recovery, a real v18 backup transfer, automatic cues and Vietnamese practice all passed. The Android API 35 emulator played five rounds and reopened both the exact unfinished answer and the completed 100/100 after force-stop. [Harness](../tools/qa/sequence_recall_smoke.py) · [Web result](audit-evidence/web-sequence-result-en.png) · [Android result](audit-evidence/android-sequence-result.png) |
 | Independent generated-content checks | 15,000 boards, 6,000 cards and arithmetic decks, 3,000 Reaction Tap plans, 3,000 overlapping Dual Task schedules and 6,000 bilingual Word Builder racks |
 | Live Chrome | All ten references independently solved in the release builds, with narrow dark Vietnamese cases and restart evidence |
 | Live Microsoft Edge | Edge 158.0.4370.45 passed desktop Memory Grid, restart, stale-tab protection, real file backup, replace cancellation and narrow Vietnamese practice |

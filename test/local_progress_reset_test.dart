@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:cognivia/core/storage/app_settings.dart';
 import 'package:cognivia/core/storage/memory_sql_store.dart';
+import 'package:cognivia/core/storage/progress_backup.dart';
 import 'package:cognivia/features/garden/garden_layout.dart';
 import 'package:cognivia/features/training/daily_training.dart';
 import 'package:cognivia/games/memory/memory_grid_rules.dart';
@@ -52,7 +53,10 @@ void main() {
         seed: 51,
         tier: ReactionTier.starter,
       );
-      expect((await store.exportProgress()).version, 6);
+      expect(
+        (await store.exportProgress()).version,
+        ProgressBackup.latestVersion,
+      );
 
       await store.resetLocalProgress();
       await store.resetLocalProgress();

@@ -52,6 +52,7 @@ void main() {
           wordStore: store,
           waterStore: store,
           patternStore: store,
+          sequenceStore: store,
           dualStore: store,
           settingsStore: store,
           historyStore: store,
@@ -85,7 +86,7 @@ void main() {
       await tap('Prepare backup file');
       await tap('Save backup file');
       final exported = ProgressBackup.decode(files.output!);
-      expect(exported.version, 4);
+      expect(exported.version, ProgressBackup.latestVersion);
       expect(exported.active!.session.id, session.id);
       expect(exported.active!.session.rounds, session.rounds);
     },

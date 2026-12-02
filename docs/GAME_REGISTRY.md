@@ -1,10 +1,11 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. The supplied workspace had zero playable games. Ten free reference games now play end to end. Zero games have passed the production acceptance gates. The remaining 145 mechanics are specified in the production directive. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. Eleven free games now play end to end. These include all ten reference games and Sequence Recall. Zero games have passed the production acceptance gates. The production directive specifies the remaining 144 mechanics. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
 | MEM01 | Memory | Memory Grid | Free | One practice round and five-round Free Play in a timed or self-paced variant. |
+| MEM02 | Memory | Sequence Recall | Free | Unscored practice, three tiers with manual or automatic cues, ordered digit entry, durable partial answers and portable results. |
 | LOG01 | Logic | Logic Grid | Free | Guided unscored practice and self-paced Free Play with three tiers, generated clues, saved assignments and grades, and manual backup support. |
 | ATT02 | Attention | Color Conflict | Free | Separate two-example tutorial, timed and self-paced Free Play, three difficulty tiers, optional shape cues, saved responses and results. |
 | MAT01 | Math | Quick Addition | Free | One unscored example, three self-paced tiers, numeric entry, saved responses, skip counts and results. |
@@ -25,6 +26,13 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Checked answers persist locally. The game restores the next preview after process termination and can display the latest completed result. Android and Chrome recovery passed. [Persistence design and evidence](STORAGE_AND_MIGRATIONS.md)
 - Manual backup export and import support Memory Grid progress on the current Android and Chrome QA paths. The packaged Web build can open after its origin stops, once the browser has cached a complete release. [Backup and offline verification](STORAGE_AND_MIGRATIONS.md)
 - Production gaps include full history and insights, adaptive skill estimates, audio and haptics, broad mode integration, platform/device QA and native-speaker review. These gaps keep the reference game outside the accepted catalog.
+
+## MEM02 Sequence Recall
+
+- Re-enter a sequence of digits in the original order after each cue disappears. Repeated digits occupy separate positions. A fixed unscored example teaches the rule with `2, 4, 2`. [Rules](../lib/games/memory/sequence_recall_rules.dart) · [Practice screen](audit-evidence/web-sequence-practice-vi-dark.png)
+- Starter shows five sequences of 3–5 digits drawn from 1–4. Standard shows six sequences of 4–6 digits drawn from 1–6. Advanced shows seven sequences of 5–8 digits drawn from 1–8. Players can advance each cue or select 1,200, 950 or 750 ms automatic presentation according to tier. Both options allow untimed answer entry. A result of 90 or above suggests the next tier and 50 or below suggests the previous tier if one exists and the pace matches. Players choose whether to apply the suggestion. [Screen](../lib/games/memory/sequence_recall_screen.dart)
+- Score v1 rounds the percentage of exactly correct positions across the whole deck. Review shows the submitted and expected sequences. History keeps automatic and self-paced presentation in separate comparison groups. The scored session saves each step, including an unfinished response and any undo. Backup v18 can transfer the result and measured active time. [Rules regression](../test/sequence_recall_rules_test.dart) · [Storage regression](../test/sequence_recall_storage_test.dart) · [Browser result](audit-evidence/web-sequence-result-en.png)
+- Verified in Chrome with rendered cues, physical-key events, pointer input, an offline reload after the first answer, result transfer to a fresh profile, automatic presentation and a narrow dark Vietnamese practice. The Android API 35 emulator recovered the first answer after force-stop and reopened a live 100/100 result. Real-device assistive technology and audio review, calibrated difficulty and the rest of the mode matrix remain open. [Runtime harness](../tools/qa/sequence_recall_smoke.py) · [Web recovery](audit-evidence/web-sequence-recovered-en.png) · [Android recovery](audit-evidence/android-sequence-recovered.png)
 
 ## LOG01 Logic Grid
 

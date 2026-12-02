@@ -296,6 +296,12 @@ final _waterSessions = _ReferenceSessions(
   const WaterSessionConflict(),
 );
 
+final _sequenceSessions = _ReferenceSessions(
+  SequenceDeck.gameId,
+  SequenceSession.decode,
+  const SequenceSessionConflict(),
+);
+
 final _patternSessions = _ReferenceSessions(
   PatternPuzzle.gameId,
   PatternSession.decode,

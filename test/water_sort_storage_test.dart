@@ -41,7 +41,7 @@ void main() {
     final archive = ProgressBackup.decode(
       (await source.exportProgress()).encode(),
     );
-    expect(archive.version, 15);
+    expect(archive.version, ProgressBackup.latestVersion);
     await target.restoreProgress(archive, RestoreMode.merge);
     expect(
       (await target.restoreProgress(archive, RestoreMode.merge)).updated,
@@ -116,7 +116,7 @@ void main() {
       final file = ProgressBackup.decode(
         (await source.exportProgress()).encode(),
       );
-      expect(file.version, 4);
+      expect(file.version, ProgressBackup.latestVersion);
       expect(file.coveredGames, contains(WaterPuzzle.gameId));
       await target.restoreProgress(file, RestoreMode.replace);
       expect(

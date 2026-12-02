@@ -79,7 +79,7 @@ void main() {
       final archive = ProgressBackup.decode(
         (await source.exportProgress()).encode(),
       );
-      expect(archive.version, 6);
+      expect(archive.version, ProgressBackup.latestVersion);
       expect(archive.progression?.rewards.single.id, checkpoint.id);
       expect(archive.progression?.planCount, 1);
       expect(archive.entries, isEmpty);

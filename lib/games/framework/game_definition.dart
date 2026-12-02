@@ -4,6 +4,7 @@ import '../logic/logic_grid_rules.dart';
 import '../math/quick_addition_rules.dart';
 import '../memory/memory_grid_rules.dart';
 import '../memory/memory_session_store.dart';
+import '../memory/sequence_recall_rules.dart';
 import '../multitasking/dual_task_rules.dart';
 import '../patterns/pattern_matrix_rules.dart';
 import '../problem_solving/water_sort_rules.dart';
@@ -42,6 +43,16 @@ enum GameDefinition {
     generatorVersion: MemoryBoard.generatorVersion,
     scoreVersion: MemoryRoundResult.scoreVersion,
     cues: {GameCue.position, GameCue.shape},
+  ),
+  sequence(
+    SequenceDeck.gameId,
+    access: GameAccess.free,
+    primary: SkillAxis.memory,
+    secondary: {SkillAxis.attention},
+    generatorVersion: SequenceDeck.generatorVersion,
+    scoreVersion: SequenceRun.scoreVersion,
+    cues: {GameCue.number},
+    dailyTraining: false,
   ),
   logic(
     LogicPuzzle.gameId,
@@ -136,6 +147,7 @@ enum GameDefinition {
     this.secondary = const {},
     this.inputs = _buttonInput,
     this.untimedScored = true,
+    this.dailyTraining = true,
   });
 
   final String id;
@@ -147,10 +159,12 @@ enum GameDefinition {
   final Set<GameInput> inputs;
   final Set<GameCue> cues;
   final bool untimedScored;
+  final bool dailyTraining;
 
   bool supports(GameMode mode) => switch (mode) {
     GameMode.freePlay || GameMode.practice => true,
-    GameMode.dailyTraining => access == GameAccess.free && untimedScored,
+    GameMode.dailyTraining =>
+      dailyTraining && access == GameAccess.free && untimedScored,
     GameMode.assessment => this == GameDefinition.addition,
   };
 

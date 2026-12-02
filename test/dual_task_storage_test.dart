@@ -14,7 +14,7 @@ DualResult _correct(DualCue cue) => (
 
 void main() {
   test(
-    'v17 preserves activity and independent metrics for both modes',
+    'portable backup preserves activity and independent metrics for both modes',
     () async {
       final source = MemorySqlStore(NativeDatabase.memory());
       final target = MemorySqlStore(NativeDatabase.memory());
@@ -46,7 +46,16 @@ void main() {
       final archive = ProgressBackup.decode(
         (await source.exportProgress()).encode(),
       );
-      expect(archive.version, 17);
+      expect(archive.version, ProgressBackup.latestVersion);
+      final previousFormat = ProgressBackup(
+        const [],
+        dualSessions: archive.dualSessions,
+      );
+      expect(previousFormat.version, 17);
+      expect(
+        ProgressBackup.decode(previousFormat.encode()).dualSessions,
+        hasLength(2),
+      );
       await target.restoreProgress(archive, RestoreMode.merge);
       expect(
         (await target.restoreProgress(archive, RestoreMode.merge)).updated,

@@ -71,7 +71,7 @@ def observe_active_time(page, evidence, wall_ms):
         press(page, "Save backup file")
     archive = json.loads(saved.value.path().read_bytes())
     payload = archive["payload"]
-    assert archive["version"] == 15
+    assert archive["version"] in (15, 18)
     assert archive["sha256"] == hashlib.sha256(payload.encode()).hexdigest()
     row, = json.loads(payload)["sessions"]
     assert row["game"] == "PRB02" and row["history"].count("~") == 1

@@ -10,9 +10,68 @@ mixin _ReferenceGameStore
         WordSessionStore,
         WaterSessionStore,
         PatternSessionStore,
+        SequenceSessionStore,
         DualSessionStore {
   Future<_SessionDatabase> _connect();
   Future<T> _transaction<T>(Future<T> Function(_SessionDatabase) action);
+
+  @override
+  Future<SequenceSession?> activeSequence() async =>
+      _sequenceSessions.active(await _connect());
+
+  @override
+  Future<SequenceSession?> latestSequenceResult() async =>
+      _sequenceSessions.latest(await _connect());
+
+  @override
+  Future<SequenceSession> startSequence({
+    required int seed,
+    required SequenceTier tier,
+    required SequencePace pace,
+  }) => _transaction(
+    (db) => _sequenceSessions.begin(
+      db,
+      (id) => SequenceSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        pace: pace,
+        history: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<SequenceSession> saveSequence(
+    SequenceSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _sequenceSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<SequenceSession> saveSequenceActiveTime(
+    SequenceSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _sequenceSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardSequence(SequenceSession session) =>
+      _transaction((db) => _sequenceSessions.discard(db, session));
 
   @override
   Future<LogicSession?> activeLogic() async =>

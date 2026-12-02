@@ -47,7 +47,7 @@ void main() {
       final file = ProgressBackup.decode(
         (await source.exportProgress()).encode(),
       );
-      expect(file.version, 10);
+      expect(file.version, ProgressBackup.latestVersion);
       await restored.restoreProgress(file, RestoreMode.merge);
       final resumed = (await restored.activeLogic())!;
       expect(resumed.revision, 1);

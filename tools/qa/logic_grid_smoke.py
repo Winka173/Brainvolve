@@ -102,7 +102,7 @@ def verify_measured_result(page, evidence, wall_ms):
     with page.expect_download() as saved:
         press(page, "Save backup file")
     archive = json.loads(saved.value.path().read_bytes())
-    assert archive["version"] == 10
+    assert archive["version"] in (10, 18)
     assert archive["sha256"] == hashlib.sha256(archive["payload"].encode()).hexdigest()
     row, = json.loads(archive["payload"])["sessions"]
     assert row["game"] == "LOG01" and row["completedMs"] is not None

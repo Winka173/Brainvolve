@@ -104,7 +104,7 @@ void main() {
       final backup = ProgressBackup.decode(
         (await store.exportProgress()).encode(),
       );
-      expect(backup.version, 8);
+      expect(backup.version, ProgressBackup.latestVersion);
       expect(backup.entries.single.session.activeMs, 7200);
       final destination = MemorySqlStore(NativeDatabase.memory());
       addTearDown(destination.close);

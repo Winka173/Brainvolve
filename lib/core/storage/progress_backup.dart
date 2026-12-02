@@ -15,6 +15,8 @@ import '../../games/math/quick_addition_rules.dart';
 import '../../games/math/quick_addition_session.dart';
 import '../../games/memory/memory_grid_rules.dart';
 import '../../games/memory/memory_session_store.dart';
+import '../../games/memory/sequence_recall_rules.dart';
+import '../../games/memory/sequence_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
 import '../../games/multitasking/dual_task_session.dart';
 import '../../games/patterns/pattern_matrix_rules.dart';
@@ -62,6 +64,7 @@ final class ProgressBackup {
     Iterable<WaterSession>? waterSessions,
     Iterable<PatternSession>? patternSessions,
     Iterable<DualSession>? dualSessions,
+    Iterable<SequenceSession>? sequenceSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -76,6 +79,7 @@ final class ProgressBackup {
          waterSessions,
          patternSessions,
          dualSessions,
+         sequenceSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -87,6 +91,7 @@ final class ProgressBackup {
              waterSessions != null ||
              patternSessions != null ||
              dualSessions != null ||
+             sequenceSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -102,7 +107,8 @@ final class ProgressBackup {
     Iterable<WordSession>? wordSessions,
     Iterable<WaterSession>? waterSessions,
     Iterable<PatternSession>? patternSessions,
-    Iterable<DualSession>? dualSessions, {
+    Iterable<DualSession>? dualSessions,
+    Iterable<SequenceSession>? sequenceSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -112,6 +118,9 @@ final class ProgressBackup {
            ? null
            : List.unmodifiable(additionAssessments),
        _scoped = scoped,
+       sequenceSessions = sequenceSessions == null
+           ? null
+           : List.unmodifiable(sequenceSessions),
        logicSessions = logicSessions == null
            ? null
            : List.unmodifiable(logicSessions),
@@ -190,7 +199,9 @@ final class ProgressBackup {
   }
 
   static const format = 'cognivia-progress';
-  static const latestVersion = 17;
+  static const latestVersion = sequenceVersion;
+  static const sequenceVersion = 18;
+  static const dualTimeVersion = 17;
   static const patternTimeVersion = 16;
   static const waterTimeVersion = 15;
   static const wordTimeVersion = 14;
@@ -209,6 +220,7 @@ final class ProgressBackup {
   static const fileName = 'cognivia-progress.json';
   static const supportedGames = {
     MemorySession.gameId,
+    SequenceDeck.gameId,
     LogicPuzzle.gameId,
     ColorConflictDeck.gameId,
     AdditionDeck.gameId,
@@ -230,6 +242,7 @@ final class ProgressBackup {
   final List<WaterSession>? waterSessions;
   final List<PatternSession>? patternSessions;
   final List<DualSession>? dualSessions;
+  final List<SequenceSession>? sequenceSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -265,10 +278,13 @@ final class ProgressBackup {
     WaterPuzzle.gameId: ?waterSessions,
     PatternPuzzle.gameId: ?patternSessions,
     DualRun.gameId: ?dualSessions,
+    SequenceDeck.gameId: ?sequenceSessions,
   };
 
-  int get version => _hasDualTime
-      ? latestVersion
+  int get version => sequenceSessions != null
+      ? sequenceVersion
+      : _hasDualTime
+      ? dualTimeVersion
       : _hasPatternTime
       ? patternTimeVersion
       : _hasWaterTime
@@ -442,6 +458,9 @@ final class ProgressBackup {
         throw const FormatException('Invalid backup game scope.');
       }
       games = listed.cast<String>().toSet();
+      if (games.contains(SequenceDeck.gameId) != (version >= sequenceVersion)) {
+        throw const FormatException('Unexpected Sequence Recall scope.');
+      }
       data = scope['sessions'];
     } else {
       garden = null;
@@ -469,6 +488,7 @@ final class ProgressBackup {
     final water = <WaterSession>[];
     final patterns = <PatternSession>[];
     final dual = <DualSession>[];
+    final sequences = <SequenceSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -534,10 +554,14 @@ final class ProgressBackup {
         continue;
       }
       if (value['game'] == DualRun.gameId) {
-        if (version < latestVersion && value.containsKey('activeMs')) {
+        if (version < dualTimeVersion && value.containsKey('activeMs')) {
           throw const FormatException('Unexpected Dual Task time scope.');
         }
         dual.add(DualSession.decode(value));
+        continue;
+      }
+      if (value['game'] == SequenceDeck.gameId) {
+        sequences.add(SequenceSession.decode(value));
         continue;
       }
       final row = _record(value, {
@@ -615,7 +639,7 @@ final class ProgressBackup {
         !patterns.any((session) => session.activeMs != null)) {
       throw const FormatException('Missing Pattern Matrix time scope.');
     }
-    if (version == latestVersion &&
+    if (version == dualTimeVersion &&
         !dual.any((session) => session.activeMs != null)) {
       throw const FormatException('Missing Dual Task time scope.');
     }
@@ -630,6 +654,7 @@ final class ProgressBackup {
       games.contains(WaterPuzzle.gameId) ? water : null,
       games.contains(PatternPuzzle.gameId) ? patterns : null,
       games.contains(DualRun.gameId) ? dual : null,
+      games.contains(SequenceDeck.gameId) ? sequences : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

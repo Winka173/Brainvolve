@@ -17,7 +17,7 @@ from web_smoke import QuietHandler, button, capture, press, start_page
 GAME_TITLES = (
     "Memory Grid", "Logic Grid", "Color Conflict", "Quick Addition",
     "Mental Rotation", "Reaction Tap", "Word Builder", "Water Sort",
-    "Pattern Matrix", "Dual Task",
+    "Pattern Matrix", "Dual Task", "Sequence Recall",
 )
 
 
@@ -66,7 +66,7 @@ def chrome(build, evidence):
                 narrow.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
                 expect(button(narrow, "Bắt đầu giải ma trận")).to_be_visible()
                 assert not external and not errors, (external, errors)
-                print("Chrome: confirmed ten unique titles, the untimed filter and accent-insensitive Vietnamese search into Pattern Matrix.")
+                print(f"Chrome: confirmed {len(GAME_TITLES)} unique titles, the untimed filter and accent-insensitive Vietnamese search into Pattern Matrix.")
         finally:
             server.shutdown()
 

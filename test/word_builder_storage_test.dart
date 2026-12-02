@@ -37,7 +37,7 @@ void main() {
       final backup = ProgressBackup.decode(
         (await source.exportProgress()).encode(),
       );
-      expect(backup.version, 14);
+      expect(backup.version, ProgressBackup.latestVersion);
       expect(
         (await target.restoreProgress(backup, RestoreMode.merge)).updated,
         1,
@@ -125,7 +125,7 @@ void main() {
       final exported = ProgressBackup.decode(
         (await source.exportProgress()).encode(),
       );
-      expect(exported.version, 4);
+      expect(exported.version, ProgressBackup.latestVersion);
       expect(exported.wordSessions!.single.draft, [word]);
       expect(
         (await target.restoreProgress(exported, RestoreMode.merge)).added,

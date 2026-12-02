@@ -240,6 +240,9 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
         timed: false,
         measureActiveTime: true,
       )).id,
+      GameDefinition.sequence => throw StateError(
+        'Sequence Recall is outside the Daily Training plan.',
+      ),
       GameDefinition.reaction => throw StateError(
         'Daily Training requires self-paced play.',
       ),

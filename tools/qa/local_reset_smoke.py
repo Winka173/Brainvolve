@@ -52,7 +52,7 @@ def run(build, evidence):
                     press(page, "Save backup file")
                 file = saved.value.path()
                 backup = json.loads(file.read_bytes())
-                assert backup["version"] == 8
+                assert backup["version"] in (8, 18)
                 press(page, "Reset local progress")
                 explanation = page.get_by_role("alertdialog")
                 expect(explanation).to_be_visible()

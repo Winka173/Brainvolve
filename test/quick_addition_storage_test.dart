@@ -76,7 +76,7 @@ void main() {
       final backup = ProgressBackup.decode(
         (await store.exportProgress()).encode(),
       );
-      expect(backup.version, 9);
+      expect(backup.version, ProgressBackup.latestVersion);
       expect(backup.additionAssessments!.single.activeMs, isNull);
       final archive =
           jsonDecode(utf8.decode(backup.encode())) as Map<String, dynamic>;
@@ -147,6 +147,7 @@ void main() {
             utf8.encode(
               jsonEncode({
                 ...envelope,
+                'version': ProgressBackup.scopedVersion,
                 'payload': payload,
                 'sha256': sha256.convert(utf8.encode(payload)).toString(),
               }),
@@ -231,7 +232,7 @@ void main() {
     },
   );
 
-  test('scope v4 backs up Math and a v3 replacement keeps Math', () async {
+  test('a full backup stores Math and a v3 replacement keeps Math', () async {
     final store = MemorySqlStore(NativeDatabase.memory());
     final other = MemorySqlStore(NativeDatabase.memory());
     addTearDown(store.close);
@@ -242,7 +243,7 @@ void main() {
     );
     await store.saveAddition(session, null);
     final file = ProgressBackup.decode((await store.exportProgress()).encode());
-    expect(file.version, 4);
+    expect(file.version, ProgressBackup.latestVersion);
     expect(file.additionSessions!.single.answers, [null]);
     expect((await other.restoreProgress(file, RestoreMode.merge)).added, 1);
     final old = ProgressBackup([], logicSessions: [], colorSessions: []);

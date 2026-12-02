@@ -29,13 +29,13 @@ void main() {
       addTearDown(source.close);
       addTearDown(target.close);
       final start = await source.openGarden();
-      expect((await source.exportProgress()).version, 4);
+      expect((await source.exportProgress()).garden, isNull);
       var edited = await source.saveGarden(start, GardenLayout([fern]));
       edited = await source.saveGarden(edited, GardenLayout([fern, stones]));
 
       final encoded = (await source.exportProgress()).encode();
       final backup = ProgressBackup.decode(encoded);
-      expect(backup.version, 5);
+      expect(backup.version, ProgressBackup.latestVersion);
       expect(backup.garden?.layout.placements, [fern, stones]);
       expect(backup.garden?.previous?.placements, [fern]);
       await target.restoreProgress(backup, RestoreMode.merge);

@@ -76,7 +76,7 @@ void main() {
         final portable = ProgressBackup.decode(
           (await source.exportProgress()).encode(),
         );
-        expect(portable.version, 11);
+        expect(portable.version, ProgressBackup.latestVersion);
         await target.restoreProgress(portable, RestoreMode.merge);
         expect(
           (await target.restoreProgress(portable, RestoreMode.merge)).updated,

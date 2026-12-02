@@ -31,7 +31,7 @@ def read_completed_backup(page, game_id, version):
         press(page, "Save backup file")
     archive = json.loads(saved.value.path().read_bytes())
     payload = archive["payload"]
-    assert archive["version"] == version
+    assert archive["version"] in (version, 18)
     assert archive["sha256"] == hashlib.sha256(payload.encode()).hexdigest()
     row, = json.loads(payload)["sessions"]
     assert row["game"] == game_id and row["completedMs"] is not None
@@ -93,7 +93,7 @@ def run(build, evidence, backup_output=None):
                     press(page, "Save backup file")
                 raw = download.value.path().read_bytes()
                 archive = json.loads(raw)
-                assert archive["version"] == 8
+                assert archive["version"] in (8, 18)
                 assert archive["sha256"] == hashlib.sha256(archive["payload"].encode()).hexdigest()
                 memory, = json.loads(archive["payload"])["sessions"]
                 assert memory["game"] == "MEM01" and memory["completedMs"] is not None

@@ -48,7 +48,7 @@ def verify_files(csv_bytes, json_bytes, game_filter, *, multipart=False):
 
 def partitioned_history(page, fixture, evidence):
     archive = json.loads(fixture.read_bytes())
-    assert archive["version"] == 8
+    assert archive["version"] in (8, 18)
     assert hashlib.sha256(archive["payload"].encode()).hexdigest() == archive["sha256"]
     row, = json.loads(archive["payload"])["sessions"]
     assert row["game"] == "MEM01" and row["activeMs"] > 0

@@ -26,7 +26,7 @@ void main() {
       final archive = ProgressBackup.decode(
         (await source.exportProgress()).encode(),
       );
-      expect(archive.version, 16);
+      expect(archive.version, ProgressBackup.latestVersion);
       await target.restoreProgress(archive, RestoreMode.merge);
       expect(
         (await target.restoreProgress(archive, RestoreMode.merge)).updated,
