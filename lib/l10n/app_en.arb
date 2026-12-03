@@ -4539,5 +4539,74 @@
         "type": "int"
       }
     }
+  },
+  "numberSortingTitle": "Number Sorting",
+  "numberSortingPlay": "Practise sorting numbers",
+  "numberSortingIntro": "Arrange numbers from least to greatest. Compare integers, fractions and decimals by their exact values.",
+  "numberSortingResult": "Number Sorting result",
+  "numberSortingScope": "{rounds} lists · {cards} values per list",
+  "@numberSortingScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "cards": {
+        "type": "int"
+      }
+    }
+  },
+  "numberSortingPrompt": "Put the numbers in order",
+  "numberSortingControls": "Drag a handle or use the arrows to move a number.",
+  "numberSortingTouchControls": "Hold a handle to drag a number, or use the arrows to move it.",
+  "numberSortingTies": "Equal values can go in either order.",
+  "numberSortingCard": "Position {index} · {value}",
+  "@numberSortingCard": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "numberSortingEarlier": "Move {value} earlier",
+  "@numberSortingEarlier": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "numberSortingLater": "Move {value} later",
+  "@numberSortingLater": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "numberSortingCheck": "Check order",
+  "numberSortingCorrect": "Every value is in order",
+  "numberSortingInversions": "Out-of-order pairs · {pairs}",
+  "@numberSortingInversions": {
+    "placeholders": {
+      "pairs": {
+        "type": "int"
+      }
+    }
+  },
+  "numberSortingPicked": "Your order",
+  "numberSortingSolution": "One correct order",
+  "numberSortingSummary": "Correct lists · {correct}/{total}",
+  "@numberSortingSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   }
 }

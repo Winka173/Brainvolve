@@ -143,6 +143,8 @@ import '../../games/math/number_tower_rules.dart';
 import '../../games/math/number_tower_session.dart';
 import '../../games/math/mental_arithmetic_rules.dart';
 import '../../games/math/mental_arithmetic_session.dart';
+import '../../games/math/number_sorting_rules.dart';
+import '../../games/math/number_sorting_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -272,6 +274,7 @@ final class ProgressBackup {
     Iterable<EstimationSession>? estimationSessions,
     Iterable<NumberTowerSession>? numberTowerSessions,
     Iterable<MentalArithmeticSession>? mentalArithmeticSessions,
+    Iterable<NumberSortingSession>? numberSortingSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -356,6 +359,7 @@ final class ProgressBackup {
          estimationSessions,
          numberTowerSessions,
          mentalArithmeticSessions,
+         numberSortingSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -437,6 +441,7 @@ final class ProgressBackup {
              estimationSessions != null ||
              numberTowerSessions != null ||
              mentalArithmeticSessions != null ||
+             numberSortingSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -522,7 +527,8 @@ final class ProgressBackup {
     Iterable<PercentageChallengeSession>? percentageChallengeSessions,
     Iterable<EstimationSession>? estimationSessions,
     Iterable<NumberTowerSession>? numberTowerSessions,
-    Iterable<MentalArithmeticSession>? mentalArithmeticSessions, {
+    Iterable<MentalArithmeticSession>? mentalArithmeticSessions,
+    Iterable<NumberSortingSession>? numberSortingSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -667,6 +673,9 @@ final class ProgressBackup {
        mentalArithmeticSessions = mentalArithmeticSessions == null
            ? null
            : List.unmodifiable(mentalArithmeticSessions),
+       numberSortingSessions = numberSortingSessions == null
+           ? null
+           : List.unmodifiable(numberSortingSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -910,6 +919,7 @@ final class ProgressBackup {
     EstimationDeck.gameId,
     NumberTowerDeck.gameId,
     MentalArithmeticDeck.gameId,
+    NumberSortingDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1005,6 +1015,7 @@ final class ProgressBackup {
   final List<EstimationSession>? estimationSessions;
   final List<NumberTowerSession>? numberTowerSessions;
   final List<MentalArithmeticSession>? mentalArithmeticSessions;
+  final List<NumberSortingSession>? numberSortingSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1110,6 +1121,7 @@ final class ProgressBackup {
     EstimationDeck.gameId: ?estimationSessions,
     NumberTowerDeck.gameId: ?numberTowerSessions,
     MentalArithmeticDeck.gameId: ?mentalArithmeticSessions,
+    NumberSortingDeck.gameId: ?numberSortingSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1390,6 +1402,7 @@ final class ProgressBackup {
     final estimationSessions = <EstimationSession>[];
     final numberTowerSessions = <NumberTowerSession>[];
     final mentalArithmeticSessions = <MentalArithmeticSession>[];
+    final numberSortingSessions = <NumberSortingSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -1743,6 +1756,10 @@ final class ProgressBackup {
         mentalArithmeticSessions.add(MentalArithmeticSession.decode(value));
         continue;
       }
+      if (value['game'] == NumberSortingDeck.gameId) {
+        numberSortingSessions.add(NumberSortingSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -1919,6 +1936,7 @@ final class ProgressBackup {
       games.contains(MentalArithmeticDeck.gameId)
           ? mentalArithmeticSessions
           : null,
+      games.contains(NumberSortingDeck.gameId) ? numberSortingSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

@@ -566,6 +566,12 @@ final _mentalArithmeticSessions = _ReferenceSessions(
   const MentalArithmeticConflict(),
 );
 
+final _numberSortingSessions = _ReferenceSessions(
+  NumberSortingDeck.gameId,
+  NumberSortingSession.decode,
+  const NumberSortingConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

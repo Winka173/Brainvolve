@@ -145,6 +145,8 @@ import '../../games/math/number_tower_rules.dart';
 import '../../games/math/number_tower_session.dart';
 import '../../games/math/mental_arithmetic_rules.dart';
 import '../../games/math/mental_arithmetic_session.dart';
+import '../../games/math/number_sorting_rules.dart';
+import '../../games/math/number_sorting_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -425,6 +427,7 @@ final class MemorySqlStore
       estimationSessions: await _estimationSessions.export(db),
       numberTowerSessions: await _numberTowerSessions.export(db),
       mentalArithmeticSessions: await _mentalArithmeticSessions.export(db),
+      numberSortingSessions: await _numberSortingSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -763,6 +766,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<MentalArithmeticSession>,
     );
+    final numberSorting = await _numberSortingSessions.restore(
+      db,
+      backup.numberSortingSessions,
+      mode,
+      _shouldAdvanceOrdered<NumberSortingSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1020,6 +1029,7 @@ final class MemorySqlStore
       estimation,
       numberTower,
       mentalArithmetic,
+      numberSorting,
       dual,
       assessment,
     ];
