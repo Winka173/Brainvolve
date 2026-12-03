@@ -68,6 +68,7 @@ import '../math/prime_hunter_session.dart';
 import '../math/math_matrix_session.dart';
 import '../math/ratio_puzzle_session.dart';
 import '../math/arithmetic_path_session.dart';
+import '../math/financial_math_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -152,4 +153,5 @@ abstract interface class ExpansionGameStore
         PrimeHunterStore,
         MathMatrixStore,
         RatioPuzzleStore,
-        ArithmeticPathStore {}
+        ArithmeticPathStore,
+        FinancialMathStore {}

@@ -5306,5 +5306,198 @@
         "type": "String"
       }
     }
-  }
+  },
+  "financialMathTitle": "Financial Math",
+  "financialMathPlay": "Practise with fictional money problems",
+  "financialMathIntro": "Work out discounts, budgets, simple interest and checkout totals. All examples use fictional USD prices and rates.",
+  "financialMathResult": "Financial Math result",
+  "financialMathScope": "{rounds} problems · {forms} forms",
+  "@financialMathScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "forms": {
+        "type": "int"
+      }
+    }
+  },
+  "financialMathSummary": "Correct amounts · {hits}/{total}",
+  "@financialMathSummary": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "financialMathMoney": "{value} USD",
+  "@financialMathMoney": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "financialMathDiscount": "Final price after discount",
+  "financialMathBudget": "Remaining budget",
+  "financialMathInterest": "Simple interest earned",
+  "financialMathCheckout": "Price after discount and fee",
+  "financialMathPrice": "List price · {value}",
+  "@financialMathPrice": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "financialMathDiscountRate": "Discount · {rate}%",
+  "@financialMathDiscountRate": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "financialMathBudgetAmount": "Budget · {value}",
+  "@financialMathBudgetAmount": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "financialMathTransit": "Transit · {value}",
+  "@financialMathTransit": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "financialMathFood": "Food · {value}",
+  "@financialMathFood": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "financialMathSupplies": "Supplies · {value}",
+  "@financialMathSupplies": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "financialMathDeposit": "Starting deposit · {value}",
+  "@financialMathDeposit": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "financialMathAnnualRate": "Annual rate · {rate}%",
+  "@financialMathAnnualRate": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "financialMathMonths": "Duration · {months} months",
+  "@financialMathMonths": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "financialMathFee": "Fixed delivery fee · {value}",
+  "@financialMathFee": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "financialMathDiscountFormula": "{price} × (100 − {rate}) ÷ 100",
+  "@financialMathDiscountFormula": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "financialMathInterestFormula": "{price} × {rate} ÷ 100 × {months} ÷ 12",
+  "@financialMathInterestFormula": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "int"
+      },
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "financialMathCheckoutFormula": "{price} × (100 − {rate}) ÷ 100 + {fee}",
+  "@financialMathCheckoutFormula": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "int"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "financialMathAnswer": "Answer · {value}",
+  "@financialMathAnswer": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "financialMathSubmitted": "You entered · {value}",
+  "@financialMathSubmitted": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "financialMathExact": "Exact amount before rounding · {value} USD.",
+  "@financialMathExact": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "financialMathRounding": "Round the final amount to the nearest cent. Half cents round up.",
+  "financialMathBlank": "Amount in USD",
+  "financialMathDraft": "Amount entered · {value}",
+  "@financialMathDraft": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "financialMathDecimal": ".",
+  "financialMathCheck": "Check amount"
 }

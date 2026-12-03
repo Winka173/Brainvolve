@@ -602,6 +602,12 @@ final _arithmeticPathSessions = _ReferenceSessions(
   const ArithmeticPathConflict(),
 );
 
+final _financialMathSessions = _ReferenceSessions(
+  FinancialMathDeck.gameId,
+  FinancialMathSession.decode,
+  const FinancialMathConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

@@ -3927,6 +3927,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _arithmeticPathSessions.discard(db, session));
 
   @override
+  Future<FinancialMathSession?> activeFinancialMath() async =>
+      _financialMathSessions.active(await _connect());
+
+  @override
+  Future<FinancialMathSession?> latestFinancialMath() async =>
+      _financialMathSessions.latest(await _connect());
+
+  @override
+  Future<FinancialMathSession> startFinancialMath({
+    required int seed,
+    required FinancialMathTier tier,
+  }) => _transaction(
+    (db) => _financialMathSessions.begin(
+      db,
+      (id) => FinancialMathSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<FinancialMathSession> saveFinancialMath(
+    FinancialMathSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _financialMathSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<FinancialMathSession> saveFinancialMathTime(
+    FinancialMathSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _financialMathSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardFinancialMath(FinancialMathSession session) =>
+      _transaction((db) => _financialMathSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

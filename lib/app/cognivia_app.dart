@@ -491,6 +491,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
     GameDefinition.mathMatrix ||
     GameDefinition.ratioPuzzle ||
     GameDefinition.arithmeticPath ||
+    GameDefinition.financialMath ||
     GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
     GameDefinition.taskSwitching => TaskSwitchingScreen(
       initialSeed: _seed(SwitchingDeck.maxSeed),
