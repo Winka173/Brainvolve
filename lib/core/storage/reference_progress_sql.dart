@@ -590,6 +590,12 @@ final _mathMatrixSessions = _ReferenceSessions(
   const MathMatrixConflict(),
 );
 
+final _ratioPuzzleSessions = _ReferenceSessions(
+  RatioPuzzleDeck.gameId,
+  RatioPuzzleSession.decode,
+  const RatioPuzzleConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

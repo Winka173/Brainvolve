@@ -5000,5 +5000,161 @@
         "type": "String"
       }
     }
-  }
+  },
+  "ratioPuzzleTitle": "Ratio Puzzle",
+  "ratioPuzzlePlay": "Practise ratios and scale",
+  "ratioPuzzleIntro": "Complete a proportion, split a total or convert between map length and real distance. Give an exact whole number or fraction.",
+  "ratioPuzzleResult": "Ratio Puzzle result",
+  "ratioPuzzleScope": "{rounds} problems · {forms} forms",
+  "@ratioPuzzleScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "forms": {
+        "type": "int"
+      }
+    }
+  },
+  "ratioPuzzleSummary": "Exact problems · {hits}/{total}. Correct entries · {parts}/{graded}.",
+  "@ratioPuzzleSummary": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "parts": {
+        "type": "int"
+      },
+      "graded": {
+        "type": "int"
+      }
+    }
+  },
+  "ratioPuzzleEquivalent": "Complete the equivalent ratio",
+  "ratioPuzzleSplit": "Split the total in this ratio",
+  "ratioPuzzleMapDistance": "Convert the map length to real distance",
+  "ratioPuzzleMapLength": "Convert the real distance to map length",
+  "ratioPuzzleBaseRatio": "Reference ratio · {first} to {second}",
+  "@ratioPuzzleBaseRatio": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
+  "ratioPuzzleMissingRatio": "New ratio · {given} to the missing value",
+  "@ratioPuzzleMissingRatio": {
+    "placeholders": {
+      "given": {
+        "type": "int"
+      }
+    }
+  },
+  "ratioPuzzleTotal": "Total · {given}",
+  "@ratioPuzzleTotal": {
+    "placeholders": {
+      "given": {
+        "type": "int"
+      }
+    }
+  },
+  "ratioPuzzleMapScale": "Map scale · {first} to {second}",
+  "@ratioPuzzleMapScale": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
+  "ratioPuzzleGivenMap": "Map length · {given} cm",
+  "@ratioPuzzleGivenMap": {
+    "placeholders": {
+      "given": {
+        "type": "int"
+      }
+    }
+  },
+  "ratioPuzzleGivenReal": "Real distance · {given} m",
+  "@ratioPuzzleGivenReal": {
+    "placeholders": {
+      "given": {
+        "type": "int"
+      }
+    }
+  },
+  "ratioPuzzleMissing": "Missing value",
+  "ratioPuzzleFirstShare": "First share",
+  "ratioPuzzleSecondShare": "Second share",
+  "ratioPuzzleMeters": "Real distance in meters",
+  "ratioPuzzleCentimeters": "Map length in centimeters",
+  "ratioPuzzleMultiplier": "Multiply both parts by {value}.",
+  "@ratioPuzzleMultiplier": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "ratioPuzzleShareUnit": "One ratio unit is {value}.",
+  "@ratioPuzzleShareUnit": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "ratioPuzzleToMeters": "Each centimeter on the map represents {value} m.",
+  "@ratioPuzzleToMeters": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "ratioPuzzleToCentimeters": "Each real meter represents {value} cm on the map.",
+  "@ratioPuzzleToCentimeters": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "ratioPuzzleAnswer": "{label} · exact answer {value}. You entered {entered}.",
+  "@ratioPuzzleAnswer": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "entered": {
+        "type": "String"
+      }
+    }
+  },
+  "ratioPuzzleDraft": "{label} · {value}",
+  "@ratioPuzzleDraft": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "ratioPuzzleBlank": "empty",
+  "ratioPuzzleInputHint": "Use a whole number or a fraction such as 3/2.",
+  "ratioPuzzleSlash": "Fraction bar",
+  "ratioPuzzleCheck": "Check proportion"
 }

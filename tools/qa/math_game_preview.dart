@@ -12,6 +12,7 @@ import 'package:cognivia/games/math/number_sorting_screen.dart';
 import 'package:cognivia/games/math/target_number_screen.dart';
 import 'package:cognivia/games/math/prime_hunter_screen.dart';
 import 'package:cognivia/games/math/math_matrix_screen.dart';
+import 'package:cognivia/games/math/ratio_puzzle_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -35,6 +36,7 @@ void main() => runPremiumGamePreview(
     'MAT15' => TargetNumberScreen(initialSeed: 61, store: store),
     'MAT16' => PrimeHunterScreen(initialSeed: 61, store: store),
     'MAT17' => MathMatrixScreen(initialSeed: 61, store: store),
+    'MAT18' => RatioPuzzleScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(game, 'game', 'Unknown Math preview game'),
   },
 );

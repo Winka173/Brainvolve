@@ -151,6 +151,8 @@ import '../../games/math/prime_hunter_rules.dart';
 import '../../games/math/prime_hunter_session.dart';
 import '../../games/math/math_matrix_rules.dart';
 import '../../games/math/math_matrix_session.dart';
+import '../../games/math/ratio_puzzle_rules.dart';
+import '../../games/math/ratio_puzzle_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -284,6 +286,7 @@ final class ProgressBackup {
     Iterable<TargetNumberSession>? targetNumberSessions,
     Iterable<PrimeHunterSession>? primeHunterSessions,
     Iterable<MathMatrixSession>? mathMatrixSessions,
+    Iterable<RatioPuzzleSession>? ratioPuzzleSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -372,6 +375,7 @@ final class ProgressBackup {
          targetNumberSessions,
          primeHunterSessions,
          mathMatrixSessions,
+         ratioPuzzleSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -457,6 +461,7 @@ final class ProgressBackup {
              targetNumberSessions != null ||
              primeHunterSessions != null ||
              mathMatrixSessions != null ||
+             ratioPuzzleSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -546,7 +551,8 @@ final class ProgressBackup {
     Iterable<NumberSortingSession>? numberSortingSessions,
     Iterable<TargetNumberSession>? targetNumberSessions,
     Iterable<PrimeHunterSession>? primeHunterSessions,
-    Iterable<MathMatrixSession>? mathMatrixSessions, {
+    Iterable<MathMatrixSession>? mathMatrixSessions,
+    Iterable<RatioPuzzleSession>? ratioPuzzleSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -703,6 +709,9 @@ final class ProgressBackup {
        mathMatrixSessions = mathMatrixSessions == null
            ? null
            : List.unmodifiable(mathMatrixSessions),
+       ratioPuzzleSessions = ratioPuzzleSessions == null
+           ? null
+           : List.unmodifiable(ratioPuzzleSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -950,6 +959,7 @@ final class ProgressBackup {
     TargetNumberDeck.gameId,
     PrimeHunterDeck.gameId,
     MathMatrixDeck.gameId,
+    RatioPuzzleDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1049,6 +1059,7 @@ final class ProgressBackup {
   final List<TargetNumberSession>? targetNumberSessions;
   final List<PrimeHunterSession>? primeHunterSessions;
   final List<MathMatrixSession>? mathMatrixSessions;
+  final List<RatioPuzzleSession>? ratioPuzzleSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1158,6 +1169,7 @@ final class ProgressBackup {
     TargetNumberDeck.gameId: ?targetNumberSessions,
     PrimeHunterDeck.gameId: ?primeHunterSessions,
     MathMatrixDeck.gameId: ?mathMatrixSessions,
+    RatioPuzzleDeck.gameId: ?ratioPuzzleSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1442,6 +1454,7 @@ final class ProgressBackup {
     final targetNumberSessions = <TargetNumberSession>[];
     final primeHunterSessions = <PrimeHunterSession>[];
     final mathMatrixSessions = <MathMatrixSession>[];
+    final ratioPuzzleSessions = <RatioPuzzleSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -1811,6 +1824,10 @@ final class ProgressBackup {
         mathMatrixSessions.add(MathMatrixSession.decode(value));
         continue;
       }
+      if (value['game'] == RatioPuzzleDeck.gameId) {
+        ratioPuzzleSessions.add(RatioPuzzleSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -1991,6 +2008,7 @@ final class ProgressBackup {
       games.contains(TargetNumberDeck.gameId) ? targetNumberSessions : null,
       games.contains(PrimeHunterDeck.gameId) ? primeHunterSessions : null,
       games.contains(MathMatrixDeck.gameId) ? mathMatrixSessions : null,
+      games.contains(RatioPuzzleDeck.gameId) ? ratioPuzzleSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

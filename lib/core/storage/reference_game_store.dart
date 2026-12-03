@@ -3815,6 +3815,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _mathMatrixSessions.discard(db, session));
 
   @override
+  Future<RatioPuzzleSession?> activeRatioPuzzle() async =>
+      _ratioPuzzleSessions.active(await _connect());
+
+  @override
+  Future<RatioPuzzleSession?> latestRatioPuzzle() async =>
+      _ratioPuzzleSessions.latest(await _connect());
+
+  @override
+  Future<RatioPuzzleSession> startRatioPuzzle({
+    required int seed,
+    required RatioPuzzleTier tier,
+  }) => _transaction(
+    (db) => _ratioPuzzleSessions.begin(
+      db,
+      (id) => RatioPuzzleSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<RatioPuzzleSession> saveRatioPuzzle(
+    RatioPuzzleSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _ratioPuzzleSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<RatioPuzzleSession> saveRatioPuzzleTime(
+    RatioPuzzleSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _ratioPuzzleSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardRatioPuzzle(RatioPuzzleSession session) =>
+      _transaction((db) => _ratioPuzzleSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

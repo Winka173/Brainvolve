@@ -153,6 +153,8 @@ import '../../games/math/prime_hunter_rules.dart';
 import '../../games/math/prime_hunter_session.dart';
 import '../../games/math/math_matrix_rules.dart';
 import '../../games/math/math_matrix_session.dart';
+import '../../games/math/ratio_puzzle_rules.dart';
+import '../../games/math/ratio_puzzle_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -437,6 +439,7 @@ final class MemorySqlStore
       targetNumberSessions: await _targetNumberSessions.export(db),
       primeHunterSessions: await _primeHunterSessions.export(db),
       mathMatrixSessions: await _mathMatrixSessions.export(db),
+      ratioPuzzleSessions: await _ratioPuzzleSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -799,6 +802,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<MathMatrixSession>,
     );
+    final ratioPuzzle = await _ratioPuzzleSessions.restore(
+      db,
+      backup.ratioPuzzleSessions,
+      mode,
+      _shouldAdvanceOrdered<RatioPuzzleSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1060,6 +1069,7 @@ final class MemorySqlStore
       targetNumber,
       primeHunter,
       mathMatrix,
+      ratioPuzzle,
       dual,
       assessment,
     ];
