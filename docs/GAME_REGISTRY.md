@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Fifty-six premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. The remaining 74 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Fifty-seven premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. The remaining 73 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -36,6 +36,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MAT12 | Mathematics | Number Tower | Premium, locked | Reconstruct a signed arithmetic pyramid from uniquely determining clues. |
 | MAT13 | Mathematics | Mental Arithmetic | Premium, locked | Keep a running total while applying one operation at a time. |
 | MAT14 | Mathematics | Number Sorting | Premium, locked | Order integers, fractions and decimals using exact rational comparison. |
+| MAT15 | Mathematics | Target Number | Premium, locked | Combine all numbered tiles exactly once to match a rational target. |
 | ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
@@ -581,6 +582,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Order five, seven or nine values. Standard and Advanced include two values represented differently but equal. Advanced includes close negative decimals. [Independent rational checks](../test/number_sorting_rules_test.dart)
 - Score v1 counts complete lists with no inversions. Both orders of equivalent cards are accepted. v18 preserves the exact permutation after dragging or keyboard movement. [Transfer](../test/number_sorting_storage_test.dart)
 - Chrome independently graded eight actual lists at 88/100 with one deliberately disordered list. Vietnamese comma formatting, touch drag in the 200% layout and Android release locking passed. [Recovered order](audit-evidence/preview-number-sorting-recovered-en.png)
+
+## MAT15 Target Number
+
+- Combine four to six tiles in pairs, using each starter tile once. Later tiers add multiplication and exact rational division. A full expression proves feasibility for every puzzle. [Independent proof checks](../test/target_number_rules_test.dart)
+- Score v1 counts exact targets and permits any valid alternative. v18 preserves the chosen operand order, partial expression and undo history. [Transfer](../test/target_number_storage_test.dart)
+- Chrome independently solved six rendered targets, matched 83/100 after one deliberate mistake, and recovered both selected operands and the undo. Vietnamese at 200% and Android release locking passed. [Worked alternative](audit-evidence/preview-target-number-review-en.png)
 
 ## MUL01 Dual Task
 

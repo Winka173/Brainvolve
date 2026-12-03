@@ -18,11 +18,22 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 56,
+    "implementedPremiumGamesAwaitingAccess": 57,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "MAT15",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "source": "lib/games/math/target_number_screen.dart",
+      "evidence": "GAME_REGISTRY.md#mat15-target-number",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
     {
       "id": "MAT14",
       "access": "premium",
@@ -919,10 +930,10 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 501,
+    "automatedTestsPassed": 506,
     "latestVerificationDate": "2026-12-03",
     "generatedBoardsChecked": 15225,
-    "generatedDecksChecked": 225000,
+    "generatedDecksChecked": 228000,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
@@ -1006,7 +1017,8 @@
       "MAT11": {"hit": 99, "found": 99},
       "MAT12": {"hit": 145, "found": 147},
       "MAT13": {"hit": 104, "found": 107},
-      "MAT14": {"hit": 97, "found": 97}
+      "MAT14": {"hit": 97, "found": 97},
+      "MAT15": {"hit": 159, "found": 162}
     },
     "sharedCueRecallLineCoverage": {"hit": 54, "found": 55},
     "pureDomainCoverage": {
@@ -1153,7 +1165,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All 25 required free games are playable with Free Play and Practice. Fifty-six premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. Gameplay implementation remains for 74 premium games. Local Daily Training supports nine. No game has production acceptance.",
+      "evidence": "All 25 required free games are playable with Free Play and Practice. Fifty-seven premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. Gameplay implementation remains for 73 premium games. Local Daily Training supports nine. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -1225,7 +1237,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "501 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Fifty-six premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "506 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Fifty-seven premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -1628,6 +1640,15 @@
       "verification": "verified_vietnamese_320_px_widget_at_200_percent",
       "evidence": "The initial layout overflowed by up to 266 pixels. Constraining the label and allowing it to wrap ran all three practice cases without an exception.",
       "report": "PRODUCTION_AUDIT.md#aud-059"
+    },
+    {
+      "id": "AUD-060",
+      "priority": "P2",
+      "title": "Target Number detached accessible labels from keyboard focus",
+      "status": "resolved",
+      "verification": "verified_chrome_keyboard_activation_and_exact_reloaded_operands",
+      "evidence": "The original semantic wrapper blocked Chrome keyboard traversal of the named operand. Moving the label into the actual button allowed Enter activation and preserved both operands after reload.",
+      "report": "PRODUCTION_AUDIT.md#aud-060"
     }
   ],
   "nextTask": {
@@ -1636,5 +1657,5 @@
     "details": "Use the verified 10001-session boundary, with assessed sessions, unfinished games, Garden and progression. Design bounded raw backup parts as a validated set with a transactional restore. Numbered score-history CSV and JSON export has independent verification under AUD-044.",
     "handoff": "NEXT_ACTIONS.md"
   },
-  "nextCatalogTask": {"id": "MAT15", "title": "Target Number", "handoff": "NEXT_ACTIONS.md"}
+  "nextCatalogTask": {"id": "MAT16", "title": "Prime Hunter", "handoff": "NEXT_ACTIONS.md"}
 }

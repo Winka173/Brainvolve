@@ -63,6 +63,7 @@ import '../math/estimation_session.dart';
 import '../math/number_tower_session.dart';
 import '../math/mental_arithmetic_session.dart';
 import '../math/number_sorting_session.dart';
+import '../math/target_number_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -142,4 +143,5 @@ abstract interface class ExpansionGameStore
         EstimationStore,
         NumberTowerStore,
         MentalArithmeticStore,
-        NumberSortingStore {}
+        NumberSortingStore,
+        TargetNumberStore {}

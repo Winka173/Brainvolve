@@ -572,6 +572,12 @@ final _numberSortingSessions = _ReferenceSessions(
   const NumberSortingConflict(),
 );
 
+final _targetNumberSessions = _ReferenceSessions(
+  TargetNumberDeck.gameId,
+  TargetNumberSession.decode,
+  const TargetNumberConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

@@ -67,6 +67,7 @@ import '../math/estimation_rules.dart';
 import '../math/number_tower_rules.dart';
 import '../math/mental_arithmetic_rules.dart';
 import '../math/number_sorting_rules.dart';
+import '../math/target_number_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -905,6 +906,16 @@ enum GameDefinition {
     generatorVersion: NumberSortingDeck.generatorVersion,
     scoreVersion: NumberSortingRun.scoreVersion,
     cues: {GameCue.number},
+    dailyTraining: false,
+  ),
+  targetNumber(
+    TargetNumberDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.math,
+    secondary: {SkillAxis.logic},
+    generatorVersion: TargetNumberDeck.generatorVersion,
+    scoreVersion: TargetNumberRun.scoreVersion,
+    cues: {GameCue.number, GameCue.glyph},
     dailyTraining: false,
   );
 

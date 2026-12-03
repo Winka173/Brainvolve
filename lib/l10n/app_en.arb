@@ -4608,5 +4608,121 @@
         "type": "int"
       }
     }
-  }
+  },
+  "targetNumberTitle": "Target Number",
+  "targetNumberPlay": "Practise reaching a target number",
+  "targetNumberIntro": "Combine two tiles at a time until one remains. Use every starting tile once and match the target exactly.",
+  "targetNumberResult": "Target Number result",
+  "targetNumberScope": "{rounds} targets · {tiles} tiles · {operations} available operations",
+  "@targetNumberScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "tiles": {
+        "type": "int"
+      },
+      "operations": {
+        "type": "int"
+      }
+    }
+  },
+  "targetNumberSummary": "Exact targets · {hits}/{total}",
+  "@targetNumberSummary": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "targetNumberGoal": "Target · {value}",
+  "@targetNumberGoal": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "targetNumberHit": "Target reached · {value}",
+  "@targetNumberHit": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "targetNumberMiss": "Target · {value}. Your result · {result}",
+  "@targetNumberMiss": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "targetNumberReady": "All starting tiles have been used.",
+  "targetNumberChooseFirst": "Choose the first operand.",
+  "targetNumberChooseSecond": "First operand · {value}. Choose the second operand.",
+  "@targetNumberChooseSecond": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "targetNumberChooseOperation": "First operand · {first}. Second operand · {second}. Choose an operation.",
+  "@targetNumberChooseOperation": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "targetNumberOperand": "Tile {lane} · {value}",
+  "@targetNumberOperand": {
+    "placeholders": {
+      "lane": {
+        "type": "int"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "targetNumberSelected": "{label} · operand {order}",
+  "@targetNumberSelected": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "order": {
+        "type": "int"
+      }
+    }
+  },
+  "targetNumberRank": "Operand {order}",
+  "@targetNumberRank": {
+    "placeholders": {
+      "order": {
+        "type": "int"
+      }
+    }
+  },
+  "targetNumberAdd": "Add",
+  "targetNumberSubtract": "Subtract",
+  "targetNumberMultiply": "Multiply",
+  "targetNumberDivide": "Divide",
+  "targetNumberZeroDivisor": "Choose a nonzero second operand to divide.",
+  "targetNumberUndo": "Undo combination",
+  "targetNumberCheck": "Check result",
+  "targetNumberYourCalculation": "Your calculation",
+  "targetNumberExample": "One way to reach the target"
 }

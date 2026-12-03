@@ -310,6 +310,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.numberTower ||
       GameDefinition.mentalArithmetic ||
       GameDefinition.numberSorting ||
+      GameDefinition.targetNumber ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),
