@@ -63,6 +63,7 @@ import '../math/missing_number_rules.dart';
 import '../math/math_sprint_rules.dart';
 import '../math/fraction_match_rules.dart';
 import '../math/percentage_challenge_rules.dart';
+import '../math/estimation_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -860,6 +861,16 @@ enum GameDefinition {
     secondary: {SkillAxis.logic},
     generatorVersion: PercentageChallengeDeck.generatorVersion,
     scoreVersion: PercentageChallengeRun.scoreVersion,
+    cues: {GameCue.number, GameCue.glyph},
+    dailyTraining: false,
+  ),
+  estimation(
+    EstimationDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.math,
+    secondary: {SkillAxis.logic},
+    generatorVersion: EstimationDeck.generatorVersion,
+    scoreVersion: EstimationRun.scoreVersion,
     cues: {GameCue.number, GameCue.glyph},
     dailyTraining: false,
   );

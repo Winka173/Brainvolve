@@ -4214,5 +4214,113 @@
     }
   },
   "percentageChallengeDelete": "Delete digit",
-  "percentageChallengeCheck": "Check answer"
+  "percentageChallengeCheck": "Check answer",
+  "estimationTitle": "Estimation",
+  "estimationPlay": "Play Estimation",
+  "estimationIntro": "Estimate the calculation and choose the closest of the displayed values.",
+  "estimationResult": "Estimation results",
+  "estimationScope": "{rounds} problems · {choices} estimates per problem · {operations} operators",
+  "@estimationScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "choices": {
+        "type": "int"
+      },
+      "operations": {
+        "type": "int"
+      }
+    }
+  },
+  "estimationPrompt": "Choose the closest estimate",
+  "estimationExpression": "Estimate {left} {symbol} {right}",
+  "@estimationExpression": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "symbol": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      }
+    }
+  },
+  "estimationUnit": "The estimates are multiples of {scale}.",
+  "@estimationUnit": {
+    "placeholders": {
+      "scale": {
+        "type": "String"
+      }
+    }
+  },
+  "estimationOption": "Estimate · {value}",
+  "@estimationOption": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "estimationOptionClosest": "Estimate · {value} · Closest",
+  "@estimationOptionClosest": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "estimationOptionSelected": "Estimate · {value} · Selected",
+  "@estimationOptionSelected": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "estimationClosest": "Closest estimate · {value}",
+  "@estimationClosest": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "estimationExact": "Exact value · {value}",
+  "@estimationExact": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "estimationPicked": "You chose {value}.",
+  "@estimationPicked": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "estimationMixedExact": "{fraction} (about {decimal})",
+  "estimationTerminatingExact": "{fraction} (exactly {decimal})",
+  "@estimationTerminatingExact": {
+    "placeholders": {
+      "fraction": {"type": "String"},
+      "decimal": {"type": "String"}
+    }
+  },
+  "@estimationMixedExact": {
+    "placeholders": {
+      "fraction": {
+        "type": "String"
+      },
+      "decimal": {
+        "type": "String"
+      }
+    }
+  },
+  "estimationLegend": "The diamond shows the exact value. The ring shows the closest estimate."
 }

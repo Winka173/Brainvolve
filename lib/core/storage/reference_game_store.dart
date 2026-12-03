@@ -3421,6 +3421,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _percentageChallengeSessions.discard(db, session));
 
   @override
+  Future<EstimationSession?> activeEstimation() async =>
+      _estimationSessions.active(await _connect());
+
+  @override
+  Future<EstimationSession?> latestEstimation() async =>
+      _estimationSessions.latest(await _connect());
+
+  @override
+  Future<EstimationSession> startEstimation({
+    required int seed,
+    required EstimationTier tier,
+  }) => _transaction(
+    (db) => _estimationSessions.begin(
+      db,
+      (id) => EstimationSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<EstimationSession> saveEstimation(
+    EstimationSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _estimationSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<EstimationSession> saveEstimationTime(
+    EstimationSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _estimationSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardEstimation(EstimationSession session) =>
+      _transaction((db) => _estimationSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

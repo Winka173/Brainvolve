@@ -548,6 +548,12 @@ final _percentageChallengeSessions = _ReferenceSessions(
   const PercentageChallengeConflict(),
 );
 
+final _estimationSessions = _ReferenceSessions(
+  EstimationDeck.gameId,
+  EstimationSession.decode,
+  const EstimationConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

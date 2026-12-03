@@ -1989,5 +1989,22 @@
   "percentageChallengeBlank": "Nhập đáp án",
   "percentageChallengeDraft": "Đáp án của bạn · {value}",
   "percentageChallengeDelete": "Xóa chữ số",
-  "percentageChallengeCheck": "Kiểm tra đáp án"
+  "percentageChallengeCheck": "Kiểm tra đáp án",
+  "estimationTitle": "Ước lượng",
+  "estimationPlay": "Chơi Ước lượng",
+  "estimationIntro": "Ước lượng kết quả phép tính rồi chọn giá trị gần nhất trong số các phương án.",
+  "estimationResult": "Kết quả Ước lượng",
+  "estimationScope": "{rounds} phép tính · {choices} phương án mỗi phép · {operations} phép toán",
+  "estimationPrompt": "Chọn giá trị ước lượng gần nhất",
+  "estimationExpression": "Ước lượng {left} {symbol} {right}",
+  "estimationUnit": "Các giá trị ước lượng là bội số của {scale}.",
+  "estimationOption": "Ước lượng · {value}",
+  "estimationOptionClosest": "Ước lượng · {value} · Gần nhất",
+  "estimationOptionSelected": "Ước lượng · {value} · Đã chọn",
+  "estimationClosest": "Ước lượng gần nhất · {value}",
+  "estimationExact": "Giá trị chính xác · {value}",
+  "estimationPicked": "Bạn đã chọn {value}.",
+  "estimationMixedExact": "{fraction} (khoảng {decimal})",
+  "estimationTerminatingExact": "{fraction} (bằng đúng {decimal})",
+  "estimationLegend": "Hình thoi chỉ giá trị chính xác. Vòng tròn chỉ giá trị ước lượng gần nhất."
 }
