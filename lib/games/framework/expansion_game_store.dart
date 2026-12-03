@@ -57,6 +57,7 @@ import '../math/number_balance_session.dart';
 import '../math/equation_builder_session.dart';
 import '../math/missing_number_session.dart';
 import '../math/math_sprint_session.dart';
+import '../math/fraction_match_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -130,4 +131,5 @@ abstract interface class ExpansionGameStore
         NumberBalanceStore,
         EquationBuilderStore,
         MissingNumberStore,
-        MathSprintStore {}
+        MathSprintStore,
+        FractionMatchStore {}

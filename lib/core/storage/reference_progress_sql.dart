@@ -536,6 +536,12 @@ final _mathSprintSessions = _ReferenceSessions(
   const MathSprintConflict(),
 );
 
+final _fractionMatchSessions = _ReferenceSessions(
+  FractionMatchDeck.gameId,
+  FractionMatchSession.decode,
+  const FractionMatchConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

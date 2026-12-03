@@ -135,6 +135,16 @@
       "usedBy": ["MAT05"]
     },
     {
+      "id": "art.fraction-match.bars",
+      "path": "lib/games/math/fraction_match_screen.dart",
+      "author": "Cognivia project",
+      "source": "_FractionBars.paint",
+      "license": "Project-owned source",
+      "provenance": "Original procedural shading and partition lines for equally sized wholes",
+      "review": "Chrome rendered the fraction, mixed-number and decimal cards and bilingual review.",
+      "usedBy": ["MAT09"]
+    },
+    {
       "id": "art.cognivia.launcher",
       "path": "tools/asset_pipeline/render_app_icons.py",
       "author": "Cognivia project",

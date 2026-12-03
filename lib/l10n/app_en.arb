@@ -3983,5 +3983,112 @@
         "type": "int"
       }
     }
+  },
+  "fractionMatchTitle": "Fraction Match",
+  "fractionMatchPlay": "Play Fraction Match",
+  "fractionMatchIntro": "Select every card with the same value as the target. Different fractions, mixed numbers and decimals can be equal.",
+  "fractionMatchResult": "Fraction Match results",
+  "fractionMatchScope": "{rounds} boards · {cards} cards per board",
+  "@fractionMatchScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "cards": {
+        "type": "int"
+      }
+    }
+  },
+  "fractionMatchPrompt": "Find all equivalent values",
+  "fractionMatchTarget": "Target · {value}",
+  "@fractionMatchTarget": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "fractionMatchDecimal": ".",
+  "fractionMatchCard": "Card {index} · {value}",
+  "@fractionMatchCard": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "fractionMatchMarked": "{card} · Selected",
+  "@fractionMatchMarked": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "fractionMatchFound": "{card} · Equivalent selected",
+  "@fractionMatchFound": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "fractionMatchMissed": "{card} · Missed equivalent",
+  "@fractionMatchMissed": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "fractionMatchExtra": "{card} · Extra selection",
+  "@fractionMatchExtra": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "fractionMatchDifferent": "{card} · Different value",
+  "@fractionMatchDifferent": {
+    "placeholders": {
+      "card": {
+        "type": "String"
+      }
+    }
+  },
+  "fractionMatchCheck": "Check matches",
+  "fractionMatchSelected": "Selected cards · {count}",
+  "@fractionMatchSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fractionMatchCorrect": "You found all the equivalent values.",
+  "fractionMatchReview": "Review the missed equivalents and extra selections.",
+  "fractionMatchSummary": "Exact boards · {wins}/{total}. Equivalents found · {matches}. Missed · {misses}. Extra selections · {extras}.",
+  "@fractionMatchSummary": {
+    "placeholders": {
+      "wins": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "matches": {
+        "type": "int"
+      },
+      "misses": {
+        "type": "int"
+      },
+      "extras": {
+        "type": "int"
+      }
+    }
   }
 }

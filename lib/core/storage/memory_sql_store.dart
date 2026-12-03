@@ -135,6 +135,8 @@ import '../../games/math/missing_number_rules.dart';
 import '../../games/math/missing_number_session.dart';
 import '../../games/math/math_sprint_rules.dart';
 import '../../games/math/math_sprint_session.dart';
+import '../../games/math/fraction_match_rules.dart';
+import '../../games/math/fraction_match_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -408,6 +410,7 @@ final class MemorySqlStore
       equationBuilderSessions: await _equationBuilderSessions.export(db),
       missingNumberSessions: await _missingNumberSessions.export(db),
       mathSprintSessions: await _mathSprintSessions.export(db),
+      fractionMatchSessions: await _fractionMatchSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -716,6 +719,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<MathSprintSession>,
     );
+    final fractionMatch = await _fractionMatchSessions.restore(
+      db,
+      backup.fractionMatchSessions,
+      mode,
+      _shouldAdvanceOrdered<FractionMatchSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -968,6 +977,7 @@ final class MemorySqlStore
       equationBuilder,
       missingNumber,
       mathSprint,
+      fractionMatch,
       dual,
       assessment,
     ];

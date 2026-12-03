@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Fifty premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. The remaining 80 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Fifty-one premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. The remaining 79 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -30,6 +30,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MAT06 | Mathematics | Equation Builder | Premium, locked | Assemble two expressions from one shared token pool and compare exact rational values. |
 | MAT07 | Mathematics | Missing Number | Premium, locked | Find a unique missing operand in positive, signed or grouped equations. |
 | MAT08 | Mathematics | Math Sprint | Premium, locked | Complete continuous mixed-operation sprints with optional strict per-problem deadlines. |
+| MAT09 | Mathematics | Fraction Match | Premium, locked | Find exact equivalents across fractions, mixed numbers and decimals. |
 | ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
@@ -539,6 +540,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Solve a continuous series of exact mixed calculations. The generator balances the permitted operations in every sprint, adds exact division at later tiers and omits duplicate prompts within a sprint. [Generator and deadline](../lib/games/math/math_sprint_rules.dart) · [Independent schedule and arithmetic checks](../test/math_sprint_rules_test.dart)
 - Score v1 counts correct answers. A submitted answer advances immediately. Timed sprints close each problem after 6.2, 5.1 or 4.1 seconds and separate wrong answers from timeouts. v18 restores the draft, remaining window and response history. [Transfer proof](../test/math_sprint_storage_test.dart)
 - Chrome independently graded 24 Standard problems at 96/100 and finished a timed sprint with five correct and a deliberate timeout. Rapid keyboard, exact recovery, Vietnamese review and Android release locking passed. [Recovered draft](audit-evidence/preview-math-sprint-recovered-en.png) · [Timeout review](audit-evidence/preview-math-sprint-timeout-en.png)
+
+## MAT09 Fraction Match
+
+- Find every representation equal to a target. Starter uses proper fractions, Standard introduces improper fractions and Advanced adds mixed numbers and exact decimals, including a distractor just 0.001 away. [Generator](../lib/games/math/fraction_match_rules.dart) · [Independent rational checks](../test/fraction_match_rules_test.dart)
+- Score v1 counts boards with exactly the right set and reports the correct, missed and extra selections separately. Bars use equally sized wholes. v18 retains the selected cards and exact score. [Transfer proof](../test/fraction_match_storage_test.dart)
+- Chrome independently evaluated eight rendered Advanced boards at 88/100 with one deliberate mismatch. The near-decimal draft recovered. Keyboard entry, Vietnamese decimal punctuation and the Android release lock passed. [Graded board](audit-evidence/preview-fraction-match-review-en.png) · [Vietnamese practice](audit-evidence/preview-fraction-match-practice-vi-dark.png)
 
 ## MUL01 Dual Task
 

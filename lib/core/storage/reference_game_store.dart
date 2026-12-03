@@ -3299,6 +3299,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _mathSprintSessions.discard(db, session));
 
   @override
+  Future<FractionMatchSession?> activeFractionMatch() async =>
+      _fractionMatchSessions.active(await _connect());
+
+  @override
+  Future<FractionMatchSession?> latestFractionMatch() async =>
+      _fractionMatchSessions.latest(await _connect());
+
+  @override
+  Future<FractionMatchSession> startFractionMatch({
+    required int seed,
+    required FractionMatchTier tier,
+  }) => _transaction(
+    (db) => _fractionMatchSessions.begin(
+      db,
+      (id) => FractionMatchSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<FractionMatchSession> saveFractionMatch(
+    FractionMatchSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _fractionMatchSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<FractionMatchSession> saveFractionMatchTime(
+    FractionMatchSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _fractionMatchSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardFractionMatch(FractionMatchSession session) =>
+      _transaction((db) => _fractionMatchSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 
