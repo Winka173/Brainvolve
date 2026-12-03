@@ -60,6 +60,7 @@ import '../math/math_sprint_session.dart';
 import '../math/fraction_match_session.dart';
 import '../math/percentage_challenge_session.dart';
 import '../math/estimation_session.dart';
+import '../math/number_tower_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -136,4 +137,5 @@ abstract interface class ExpansionGameStore
         MathSprintStore,
         FractionMatchStore,
         PercentageChallengeStore,
-        EstimationStore {}
+        EstimationStore,
+        NumberTowerStore {}

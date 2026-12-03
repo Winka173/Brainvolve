@@ -4322,5 +4322,107 @@
       }
     }
   },
-  "estimationLegend": "The diamond shows the exact value. The ring shows the closest estimate."
+  "estimationLegend": "The diamond shows the exact value. The ring shows the closest estimate.",
+  "numberTowerTitle": "Number Tower",
+  "numberTowerPlay": "Play Number Tower",
+  "numberTowerIntro": "Place number tiles to complete the tower. Each cell is the sum of the two directly below it.",
+  "numberTowerResult": "Number Tower results",
+  "numberTowerScope": "{rounds} towers · {height} rows · {holes} blanks",
+  "@numberTowerScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      },
+      "holes": {
+        "type": "int"
+      }
+    }
+  },
+  "numberTowerPrompt": "Complete the tower",
+  "numberTowerRule": "Each cell equals the sum of the two beneath it.",
+  "numberTowerCell": "Row {row}, column {column} · {value}",
+  "@numberTowerCell": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "numberTowerBlank": "Blank",
+  "numberTowerProgress": "Filled · {filled}/{total}",
+  "@numberTowerProgress": {
+    "placeholders": {
+      "filled": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "numberTowerTile": "Tile {index} · {value}",
+  "@numberTowerTile": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "numberTowerPlaced": "{tile} · Placed",
+  "@numberTowerPlaced": {
+    "placeholders": {
+      "tile": {
+        "type": "String"
+      }
+    }
+  },
+  "numberTowerClear": "Clear active cell",
+  "numberTowerCheck": "Check tower",
+  "numberTowerCorrect": "All cells are correct.",
+  "numberTowerCorrection": "Row {row}, column {column} · you placed {chosen}. Correct value · {expected}.",
+  "@numberTowerCorrection": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "chosen": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "numberTowerSummary": "Exact towers · {towers}/{total}. Correct cells · {cells}/{scored}.",
+  "@numberTowerSummary": {
+    "placeholders": {
+      "towers": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "cells": {
+        "type": "int"
+      },
+      "scored": {
+        "type": "int"
+      }
+    }
+  }
 }

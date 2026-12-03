@@ -554,6 +554,12 @@ final _estimationSessions = _ReferenceSessions(
   const EstimationConflict(),
 );
 
+final _numberTowerSessions = _ReferenceSessions(
+  NumberTowerDeck.gameId,
+  NumberTowerSession.decode,
+  const NumberTowerConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

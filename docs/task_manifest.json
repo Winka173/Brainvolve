@@ -18,11 +18,22 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 53,
+    "implementedPremiumGamesAwaitingAccess": 54,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "MAT12",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "source": "lib/games/math/number_tower_screen.dart",
+      "evidence": "GAME_REGISTRY.md#mat12-number-tower",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
     {
       "id": "MAT11",
       "access": "premium",
@@ -886,10 +897,10 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 489,
+    "automatedTestsPassed": 493,
     "latestVerificationDate": "2026-12-03",
     "generatedBoardsChecked": 15225,
-    "generatedDecksChecked": 216000,
+    "generatedDecksChecked": 219000,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
@@ -970,7 +981,8 @@
       "MAT08": {"hit": 114, "found": 117},
       "MAT09": {"hit": 119, "found": 120},
       "MAT10": {"hit": 101, "found": 102},
-      "MAT11": {"hit": 99, "found": 99}
+      "MAT11": {"hit": 99, "found": 99},
+      "MAT12": {"hit": 145, "found": 147}
     },
     "sharedCueRecallLineCoverage": {"hit": 54, "found": 55},
     "pureDomainCoverage": {
@@ -1117,7 +1129,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All 25 required free games are playable with Free Play and Practice. Fifty-three premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. Gameplay implementation remains for 77 premium games. Local Daily Training supports nine. No game has production acceptance.",
+      "evidence": "All 25 required free games are playable with Free Play and Practice. Fifty-four premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. Gameplay implementation remains for 76 premium games. Local Daily Training supports nine. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -1189,7 +1201,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "489 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Fifty-three premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "493 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Fifty-four premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -1600,5 +1612,5 @@
     "details": "Use the verified 10001-session boundary, with assessed sessions, unfinished games, Garden and progression. Design bounded raw backup parts as a validated set with a transactional restore. Numbered score-history CSV and JSON export has independent verification under AUD-044.",
     "handoff": "NEXT_ACTIONS.md"
   },
-  "nextCatalogTask": {"id": "MAT12", "title": "Number Tower", "handoff": "NEXT_ACTIONS.md"}
+  "nextCatalogTask": {"id": "MAT13", "title": "Mental Arithmetic", "handoff": "NEXT_ACTIONS.md"}
 }

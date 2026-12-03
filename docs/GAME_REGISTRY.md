@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Fifty-three premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. The remaining 77 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Fifty-four premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. The remaining 76 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -33,6 +33,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MAT09 | Mathematics | Fraction Match | Premium, locked | Find exact equivalents across fractions, mixed numbers and decimals. |
 | MAT10 | Mathematics | Percentage Challenge | Premium, locked | Calculate direct and inverse percentages with exact rounding. |
 | MAT11 | Mathematics | Estimation | Premium, locked | Choose the uniquely closest estimate at the declared scale. |
+| MAT12 | Mathematics | Number Tower | Premium, locked | Reconstruct a signed arithmetic pyramid from uniquely determining clues. |
 | ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
@@ -560,6 +561,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Choose the nearest displayed estimate across four arithmetic operations. Tiers change magnitude, option count and scale. Division retains the rational result, and every generated board has one uniquely nearest choice. [Rules](../lib/games/math/estimation_rules.dart) · [Independent distance checks](../test/estimation_rules_test.dart)
 - Score v1 counts exact nearest choices. The result shows the rational answer and plots the closest choice against it. v18 preserves exact operands and the graded selection. [Transfer](../test/estimation_storage_test.dart)
 - Chrome independently graded ten Advanced questions at 90/100 with one deliberate wrong selection. Keyboard recovery, Vietnamese grouping and the Android release lock passed. [Division review](audit-evidence/preview-estimation-division-en.png)
+
+## MAT12 Number Tower
+
+- Complete a pyramid where every parent equals the sum of its two children. Tiers grow from three to five rows and two to eight holes. Independent elimination verified all 3,000 decks have uniquely determining clues. [Generator and exact checks](../test/number_tower_rules_test.dart)
+- Score v1 counts entirely correct towers. Review separately counts correct cells and identifies misplacements. Equal tiles remain distinct, and v18 persists the assignment of each tile. [Transfer](../test/number_tower_storage_test.dart)
+- Chrome solved six actual Advanced towers at 83/100 with one deliberate wrong cell. Keyboard placement, exact recovery and Vietnamese at 200% passed. Android verified the release lock. [Signed correction](audit-evidence/preview-number-tower-correction-en.png)
 
 ## MUL01 Dual Task
 

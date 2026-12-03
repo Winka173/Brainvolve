@@ -139,6 +139,8 @@ import '../../games/math/percentage_challenge_rules.dart';
 import '../../games/math/percentage_challenge_session.dart';
 import '../../games/math/estimation_rules.dart';
 import '../../games/math/estimation_session.dart';
+import '../../games/math/number_tower_rules.dart';
+import '../../games/math/number_tower_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -266,6 +268,7 @@ final class ProgressBackup {
     Iterable<FractionMatchSession>? fractionMatchSessions,
     Iterable<PercentageChallengeSession>? percentageChallengeSessions,
     Iterable<EstimationSession>? estimationSessions,
+    Iterable<NumberTowerSession>? numberTowerSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -348,6 +351,7 @@ final class ProgressBackup {
          fractionMatchSessions,
          percentageChallengeSessions,
          estimationSessions,
+         numberTowerSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -427,6 +431,7 @@ final class ProgressBackup {
              fractionMatchSessions != null ||
              percentageChallengeSessions != null ||
              estimationSessions != null ||
+             numberTowerSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -510,7 +515,8 @@ final class ProgressBackup {
     Iterable<MathSprintSession>? mathSprintSessions,
     Iterable<FractionMatchSession>? fractionMatchSessions,
     Iterable<PercentageChallengeSession>? percentageChallengeSessions,
-    Iterable<EstimationSession>? estimationSessions, {
+    Iterable<EstimationSession>? estimationSessions,
+    Iterable<NumberTowerSession>? numberTowerSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -649,6 +655,9 @@ final class ProgressBackup {
        estimationSessions = estimationSessions == null
            ? null
            : List.unmodifiable(estimationSessions),
+       numberTowerSessions = numberTowerSessions == null
+           ? null
+           : List.unmodifiable(numberTowerSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -890,6 +899,7 @@ final class ProgressBackup {
     FractionMatchDeck.gameId,
     PercentageChallengeDeck.gameId,
     EstimationDeck.gameId,
+    NumberTowerDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -983,6 +993,7 @@ final class ProgressBackup {
   final List<FractionMatchSession>? fractionMatchSessions;
   final List<PercentageChallengeSession>? percentageChallengeSessions;
   final List<EstimationSession>? estimationSessions;
+  final List<NumberTowerSession>? numberTowerSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1086,6 +1097,7 @@ final class ProgressBackup {
     FractionMatchDeck.gameId: ?fractionMatchSessions,
     PercentageChallengeDeck.gameId: ?percentageChallengeSessions,
     EstimationDeck.gameId: ?estimationSessions,
+    NumberTowerDeck.gameId: ?numberTowerSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1364,6 +1376,7 @@ final class ProgressBackup {
     final fractionMatchSessions = <FractionMatchSession>[];
     final percentageChallengeSessions = <PercentageChallengeSession>[];
     final estimationSessions = <EstimationSession>[];
+    final numberTowerSessions = <NumberTowerSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -1709,6 +1722,10 @@ final class ProgressBackup {
         estimationSessions.add(EstimationSession.decode(value));
         continue;
       }
+      if (value['game'] == NumberTowerDeck.gameId) {
+        numberTowerSessions.add(NumberTowerSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -1881,6 +1898,7 @@ final class ProgressBackup {
           ? percentageChallengeSessions
           : null,
       games.contains(EstimationDeck.gameId) ? estimationSessions : null,
+      games.contains(NumberTowerDeck.gameId) ? numberTowerSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

@@ -141,6 +141,8 @@ import '../../games/math/percentage_challenge_rules.dart';
 import '../../games/math/percentage_challenge_session.dart';
 import '../../games/math/estimation_rules.dart';
 import '../../games/math/estimation_session.dart';
+import '../../games/math/number_tower_rules.dart';
+import '../../games/math/number_tower_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -419,6 +421,7 @@ final class MemorySqlStore
         db,
       ),
       estimationSessions: await _estimationSessions.export(db),
+      numberTowerSessions: await _numberTowerSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -745,6 +748,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<EstimationSession>,
     );
+    final numberTower = await _numberTowerSessions.restore(
+      db,
+      backup.numberTowerSessions,
+      mode,
+      _shouldAdvanceOrdered<NumberTowerSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1000,6 +1009,7 @@ final class MemorySqlStore
       fractionMatch,
       percentageChallenge,
       estimation,
+      numberTower,
       dual,
       assessment,
     ];

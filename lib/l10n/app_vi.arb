@@ -2006,5 +2006,22 @@
   "estimationPicked": "Bạn đã chọn {value}.",
   "estimationMixedExact": "{fraction} (khoảng {decimal})",
   "estimationTerminatingExact": "{fraction} (bằng đúng {decimal})",
-  "estimationLegend": "Hình thoi chỉ giá trị chính xác. Vòng tròn chỉ giá trị ước lượng gần nhất."
+  "estimationLegend": "Hình thoi chỉ giá trị chính xác. Vòng tròn chỉ giá trị ước lượng gần nhất.",
+  "numberTowerTitle": "Tháp số",
+  "numberTowerPlay": "Chơi Tháp số",
+  "numberTowerIntro": "Đặt các thẻ số để hoàn thành tháp. Mỗi ô bằng tổng của hai ô ngay bên dưới.",
+  "numberTowerResult": "Kết quả Tháp số",
+  "numberTowerScope": "{rounds} tháp · {height} hàng · {holes} ô trống",
+  "numberTowerPrompt": "Hoàn thành tháp",
+  "numberTowerRule": "Mỗi ô bằng tổng của hai ô ngay bên dưới.",
+  "numberTowerCell": "Hàng {row}, cột {column} · {value}",
+  "numberTowerBlank": "Ô trống",
+  "numberTowerProgress": "Đã điền · {filled}/{total}",
+  "numberTowerTile": "Thẻ {index} · {value}",
+  "numberTowerPlaced": "{tile} · Đã đặt",
+  "numberTowerClear": "Xóa ô đang chọn",
+  "numberTowerCheck": "Kiểm tra tháp",
+  "numberTowerCorrect": "Tất cả các ô đều đúng.",
+  "numberTowerCorrection": "Hàng {row}, cột {column} · bạn đặt {chosen}. Giá trị đúng · {expected}.",
+  "numberTowerSummary": "Tháp đúng · {towers}/{total}. Ô đúng · {cells}/{scored}."
 }
