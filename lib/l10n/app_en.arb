@@ -5499,5 +5499,117 @@
     }
   },
   "financialMathDecimal": ".",
-  "financialMathCheck": "Check amount"
+  "financialMathCheck": "Check amount",
+  "mirrorImageTitle": "Mirror Image",
+  "mirrorImagePlay": "Identify a reflected pattern",
+  "mirrorImageIntro": "Reflect the entire pattern across the dashed line. Keep each mark's shape and distance from the line.",
+  "mirrorImageResult": "Mirror Image result",
+  "mirrorImageScope": "{rounds} reflections · {size} × {size} · {marks} marks",
+  "@mirrorImageScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      },
+      "marks": {
+        "type": "int"
+      }
+    }
+  },
+  "mirrorImageSummary": "Correct reflections · {hits}/{total}",
+  "@mirrorImageSummary": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "mirrorImagePrompt": "Choose the reflected pattern",
+  "mirrorImageAxis": "Mirror line · {axis}",
+  "@mirrorImageAxis": {
+    "placeholders": {
+      "axis": {
+        "type": "String"
+      }
+    }
+  },
+  "mirrorImageVertical": "vertical",
+  "mirrorImageHorizontal": "horizontal",
+  "mirrorImageDescending": "top left to bottom right",
+  "mirrorImageAscending": "top right to bottom left",
+  "mirrorImageCircle": "circle",
+  "mirrorImageSquare": "square",
+  "mirrorImageDiamond": "diamond",
+  "mirrorImageMark": "{mark} at row {row}, column {column}",
+  "@mirrorImageMark": {
+    "placeholders": {
+      "mark": {
+        "type": "String"
+      },
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "mirrorImageReference": "Reference pattern · {marks}",
+  "@mirrorImageReference": {
+    "placeholders": {
+      "marks": {
+        "type": "String"
+      }
+    }
+  },
+  "mirrorImageOption": "Option {option}",
+  "@mirrorImageOption": {
+    "placeholders": {
+      "option": {
+        "type": "int"
+      }
+    }
+  },
+  "mirrorImageCorrect": "Correct reflection {option}",
+  "@mirrorImageCorrect": {
+    "placeholders": {
+      "option": {
+        "type": "int"
+      }
+    }
+  },
+  "mirrorImagePicked": "Your choice {option}",
+  "@mirrorImagePicked": {
+    "placeholders": {
+      "option": {
+        "type": "int"
+      }
+    }
+  },
+  "mirrorImageRule": "A reflected mark stays the same distance from the mirror line.",
+  "mirrorImageMapping": "{mark} · row {sourceRow}, column {sourceColumn} to row {targetRow}, column {targetColumn}",
+  "@mirrorImageMapping": {
+    "placeholders": {
+      "mark": {
+        "type": "String"
+      },
+      "sourceRow": {
+        "type": "int"
+      },
+      "sourceColumn": {
+        "type": "int"
+      },
+      "targetRow": {
+        "type": "int"
+      },
+      "targetColumn": {
+        "type": "int"
+      }
+    }
+  }
 }

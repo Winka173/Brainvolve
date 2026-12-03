@@ -608,6 +608,12 @@ final _financialMathSessions = _ReferenceSessions(
   const FinancialMathConflict(),
 );
 
+final _mirrorImageSessions = _ReferenceSessions(
+  MirrorImageDeck.gameId,
+  MirrorImageSession.decode,
+  const MirrorImageConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

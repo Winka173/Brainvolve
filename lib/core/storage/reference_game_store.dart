@@ -3983,6 +3983,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _financialMathSessions.discard(db, session));
 
   @override
+  Future<MirrorImageSession?> activeMirrorImage() async =>
+      _mirrorImageSessions.active(await _connect());
+
+  @override
+  Future<MirrorImageSession?> latestMirrorImage() async =>
+      _mirrorImageSessions.latest(await _connect());
+
+  @override
+  Future<MirrorImageSession> startMirrorImage({
+    required int seed,
+    required MirrorImageTier tier,
+  }) => _transaction(
+    (db) => _mirrorImageSessions.begin(
+      db,
+      (id) => MirrorImageSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<MirrorImageSession> saveMirrorImage(
+    MirrorImageSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _mirrorImageSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<MirrorImageSession> saveMirrorImageTime(
+    MirrorImageSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _mirrorImageSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardMirrorImage(MirrorImageSession session) =>
+      _transaction((db) => _mirrorImageSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

@@ -1,0 +1,18 @@
+import 'package:cognivia/games/spatial/mirror_image_screen.dart';
+
+import 'premium_game_preview.dart';
+
+void main() => runPremiumGamePreview(
+  configuredGame: const String.fromEnvironment(
+    'QA_SPATIAL_GAME',
+    defaultValue: 'SPA03',
+  ),
+  buildGame: (store, game) => switch (game) {
+    'SPA03' => MirrorImageScreen(initialSeed: 61, store: store),
+    _ => throw ArgumentError.value(
+      game,
+      'game',
+      'Unknown spatial preview game',
+    ),
+  },
+);

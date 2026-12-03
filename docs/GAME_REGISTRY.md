@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Sixty-two premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 68 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Sixty-three premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 67 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -42,6 +42,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MAT18 | Mathematics | Ratio Puzzle | Premium, locked | Complete equivalent ratios, split totals and convert map scale in either direction. |
 | MAT19 | Mathematics | Arithmetic Path | Premium, locked | Navigate a fixed-length route by applying exact arithmetic operations. |
 | MAT20 | Mathematics | Financial Math | Premium, locked | Solve fictional discounts, budgets, simple interest and checkout costs. |
+| SPA03 | Spatial | Mirror Image | Premium, locked | Reflect marked shapes across the specified axis on a fixed grid. |
 | ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
@@ -623,6 +624,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Solve four fictional USD scenarios using exact cents. Tiers vary problem count, forms and magnitude. Each Advanced deck includes an exact half-cent case. [Independent rounding](../test/financial_math_rules_test.dart)
 - Score v1 grades the final amount after half-up rounding. v18 preserves an unfinished decimal. Review uses the locale's decimal format and shows the exact underlying value. [Transfer](../test/financial_math_storage_test.dart)
 - Chrome independently graded ten actual problems at 90/100 with one wrong amount and recovered the decimal draft. Vietnamese at 200% and Android release locking passed. [Localized midpoint](audit-evidence/preview-financial-math-practice-vi-dark.png)
+
+## SPA03 Mirror Image
+
+- Reflect a marked four- to six-square grid across a vertical, horizontal or diagonal dashed line. Choices distinguish reflections from swapped symbols, misplaced marks and the wrong axis. [Independent coordinate checks](../test/mirror_image_rules_test.dart)
+- Score v1 counts exact reflections. The review gives each original and reflected coordinate and v18 keeps the chosen option and its grade. [Transfer](../test/mirror_image_storage_test.dart)
+- Chrome independently solved ten actual patterns across four axes and sampled 60 painted mark centers. It matched 90/100 after one deliberately swapped symbol pair. Vietnamese at 200% and Android release locking passed. [Diagonal review](audit-evidence/preview-mirror-image-recovered-en.png)
 
 ## MUL01 Dual Task
 

@@ -73,6 +73,7 @@ import '../math/math_matrix_rules.dart';
 import '../math/ratio_puzzle_rules.dart';
 import '../math/arithmetic_path_rules.dart';
 import '../math/financial_math_rules.dart';
+import '../spatial/mirror_image_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -971,6 +972,16 @@ enum GameDefinition {
     generatorVersion: FinancialMathDeck.generatorVersion,
     scoreVersion: FinancialMathRun.scoreVersion,
     cues: {GameCue.number, GameCue.glyph},
+    dailyTraining: false,
+  ),
+  mirrorImage(
+    MirrorImageDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.spatial,
+    secondary: {SkillAxis.logic},
+    generatorVersion: MirrorImageDeck.generatorVersion,
+    scoreVersion: MirrorImageRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.position},
     dailyTraining: false,
   );
 
