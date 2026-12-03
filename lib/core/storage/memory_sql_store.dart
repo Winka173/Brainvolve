@@ -163,6 +163,8 @@ import '../../games/spatial/mirror_image_rules.dart';
 import '../../games/spatial/mirror_image_session.dart';
 import '../../games/spatial/paper_folding_rules.dart';
 import '../../games/spatial/paper_folding_session.dart';
+import '../../games/spatial/tangram_rules.dart';
+import '../../games/spatial/tangram_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -452,6 +454,7 @@ final class MemorySqlStore
       financialMathSessions: await _financialMathSessions.export(db),
       mirrorImageSessions: await _mirrorImageSessions.export(db),
       paperFoldingSessions: await _paperFoldingSessions.export(db),
+      tangramSessions: await _tangramSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -844,6 +847,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<PaperFoldingSession>,
     );
+    final tangram = await _tangramSessions.restore(
+      db,
+      backup.tangramSessions,
+      mode,
+      _shouldAdvanceOrdered<TangramSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1110,6 +1119,7 @@ final class MemorySqlStore
       financialMath,
       mirrorImage,
       paperFolding,
+      tangram,
       dual,
       assessment,
     ];

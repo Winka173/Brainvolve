@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Sixty-four premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 66 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Sixty-five premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 65 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -44,6 +44,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MAT20 | Mathematics | Financial Math | Premium, locked | Solve fictional discounts, budgets, simple interest and checkout costs. |
 | SPA03 | Spatial | Mirror Image | Premium, locked | Reflect marked shapes across the specified axis on a fixed grid. |
 | SPA04 | Spatial | Paper Folding | Premium, locked | Predict unfolded holes by simulating folds and punches through stacked layers. |
+| SPA05 | Spatial | Tangram | Premium, locked | Cover an original silhouette exactly with three to seven geometric pieces. |
 | ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
@@ -637,6 +638,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Follow one to three half-folds, inspect the punched sheet and mark the positions that reappear when the sheet opens. An independent forward simulation checked the final hole set. [Geometry checks](../test/paper_folding_rules_test.dart)
 - Score v1 divides found holes by actual holes plus extra marks. v18 preserves the fold stage and marked cells, including while revisiting the punched sheet. [Transfer](../test/paper_folding_storage_test.dart)
 - Chrome independently unfolded eight rendered sheets at 98/100 with one missed hole and one extra mark. Keyboard, rapid-mark recovery, Vietnamese at 200% with reduced motion and Android release locking passed. [Punched sheet](audit-evidence/preview-paper-folding-punched-en.png)
+
+## SPA05 Tangram
+
+- Rotate and position three to seven pieces to fill the exact silhouette. Advanced includes the parallelogram flip. Geometric occupancy rejects overlap and out-of-bounds placement. [Independent polygon checks](../test/tangram_rules_test.dart)
+- Score v1 uses the covered proportion of target area. Review can show one correct assembly. v18 keeps the selected piece, rotation, placed pieces and temporary anchor. [Transfer](../test/tangram_storage_test.dart)
+- Chrome independently solved five rendered silhouettes and matched 85/100 after a deliberate partial assembly. Vietnamese at 200% and Android release locking passed. [Recovered preview](audit-evidence/preview-tangram-recovered-en.png)
 
 ## MUL01 Dual Task
 

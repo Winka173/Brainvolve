@@ -75,6 +75,7 @@ import '../math/arithmetic_path_rules.dart';
 import '../math/financial_math_rules.dart';
 import '../spatial/mirror_image_rules.dart';
 import '../spatial/paper_folding_rules.dart';
+import '../spatial/tangram_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -992,6 +993,16 @@ enum GameDefinition {
     secondary: {SkillAxis.logic},
     generatorVersion: PaperFoldingDeck.generatorVersion,
     scoreVersion: PaperFoldingRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.position},
+    dailyTraining: false,
+  ),
+  tangram(
+    TangramDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.spatial,
+    secondary: {SkillAxis.logic},
+    generatorVersion: TangramDeck.generatorVersion,
+    scoreVersion: TangramRun.scoreVersion,
     cues: {GameCue.shape, GameCue.position},
     dailyTraining: false,
   );

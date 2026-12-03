@@ -5751,5 +5751,131 @@
         "type": "String"
       }
     }
+  },
+  "tangramTitle": "Tangram",
+  "tangramPlay": "Assemble a silhouette from pieces",
+  "tangramIntro": "Choose a piece, turn it and place it inside the silhouette. Cover the entire shape without overlapping pieces.",
+  "tangramResult": "Tangram result",
+  "tangramScope": "{rounds} silhouettes · {pieces} pieces",
+  "@tangramScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "pieces": {
+        "type": "int"
+      }
+    }
+  },
+  "tangramSummary": "Silhouette area covered · {covered}/{total}",
+  "@tangramSummary": {
+    "placeholders": {
+      "covered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tangramPrompt": "Cover the silhouette",
+  "tangramComplete": "Silhouette completed",
+  "tangramIncomplete": "Part of the silhouette is uncovered",
+  "tangramPlaced": "Pieces placed · {placed}/{total}",
+  "@tangramPlaced": {
+    "placeholders": {
+      "placed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tangramExample": "One valid assembly",
+  "tangramPieces": "Choose a piece",
+  "tangramLarge": "large triangle",
+  "tangramMedium": "medium triangle",
+  "tangramSmall": "small triangle",
+  "tangramSquare": "square",
+  "tangramParallelogram": "parallelogram",
+  "tangramOnBoard": "placed",
+  "tangramAvailable": "available",
+  "tangramPiece": "Piece {index} · {kind} · {state}",
+  "@tangramPiece": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "kind": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "tangramActive": "Piece {index} · {kind} · {degrees} degrees",
+  "@tangramActive": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "kind": {
+        "type": "String"
+      },
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
+  "tangramAnchorHint": "Choose the top-left square for the piece.",
+  "tangramPositionFits": "Row {row}, column {column} · fits",
+  "@tangramPositionFits": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "tangramPositionBlocked": "Row {row}, column {column} · outside the silhouette or overlapping",
+  "@tangramPositionBlocked": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "tangramRotate": "Turn 90 degrees",
+  "tangramFlip": "Flip piece",
+  "tangramRemove": "Remove piece",
+  "tangramPlace": "Place piece",
+  "tangramCheck": "Check silhouette",
+  "tangramScroll": "Scroll sideways to see all columns.",
+  "tangramOutside": "outside",
+  "tangramFullSquare": "full square",
+  "tangramTop": "top",
+  "tangramRight": "right",
+  "tangramBottom": "bottom",
+  "tangramLeft": "left",
+  "tangramCell": "Row {row}, column {column} · {parts}",
+  "@tangramCell": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "parts": {
+        "type": "String"
+      }
+    }
   }
 }

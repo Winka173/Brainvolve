@@ -620,6 +620,12 @@ final _paperFoldingSessions = _ReferenceSessions(
   const PaperFoldingConflict(),
 );
 
+final _tangramSessions = _ReferenceSessions(
+  TangramDeck.gameId,
+  TangramSession.decode,
+  const TangramConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

@@ -4095,6 +4095,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _paperFoldingSessions.discard(db, session));
 
   @override
+  Future<TangramSession?> activeTangram() async =>
+      _tangramSessions.active(await _connect());
+
+  @override
+  Future<TangramSession?> latestTangram() async =>
+      _tangramSessions.latest(await _connect());
+
+  @override
+  Future<TangramSession> startTangram({
+    required int seed,
+    required TangramTier tier,
+  }) => _transaction(
+    (db) => _tangramSessions.begin(
+      db,
+      (id) => TangramSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<TangramSession> saveTangram(
+    TangramSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _tangramSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<TangramSession> saveTangramTime(
+    TangramSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _tangramSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardTangram(TangramSession session) =>
+      _transaction((db) => _tangramSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 
