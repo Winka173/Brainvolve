@@ -65,6 +65,7 @@ import '../math/fraction_match_rules.dart';
 import '../math/percentage_challenge_rules.dart';
 import '../math/estimation_rules.dart';
 import '../math/number_tower_rules.dart';
+import '../math/mental_arithmetic_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -883,6 +884,16 @@ enum GameDefinition {
     generatorVersion: NumberTowerDeck.generatorVersion,
     scoreVersion: NumberTowerRun.scoreVersion,
     cues: {GameCue.number, GameCue.position},
+    dailyTraining: false,
+  ),
+  mentalArithmetic(
+    MentalArithmeticDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.math,
+    secondary: {SkillAxis.logic},
+    generatorVersion: MentalArithmeticDeck.generatorVersion,
+    scoreVersion: MentalArithmeticRun.scoreVersion,
+    cues: {GameCue.number, GameCue.glyph},
     dailyTraining: false,
   );
 

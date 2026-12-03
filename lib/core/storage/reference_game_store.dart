@@ -3533,6 +3533,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _numberTowerSessions.discard(db, session));
 
   @override
+  Future<MentalArithmeticSession?> activeMentalArithmetic() async =>
+      _mentalArithmeticSessions.active(await _connect());
+
+  @override
+  Future<MentalArithmeticSession?> latestMentalArithmetic() async =>
+      _mentalArithmeticSessions.latest(await _connect());
+
+  @override
+  Future<MentalArithmeticSession> startMentalArithmetic({
+    required int seed,
+    required MentalArithmeticTier tier,
+  }) => _transaction(
+    (db) => _mentalArithmeticSessions.begin(
+      db,
+      (id) => MentalArithmeticSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<MentalArithmeticSession> saveMentalArithmetic(
+    MentalArithmeticSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) =>
+          _mentalArithmeticSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<MentalArithmeticSession> saveMentalArithmeticTime(
+    MentalArithmeticSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) =>
+          _mentalArithmeticSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardMentalArithmetic(MentalArithmeticSession session) =>
+      _transaction((db) => _mentalArithmeticSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

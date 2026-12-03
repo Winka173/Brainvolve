@@ -4424,5 +4424,120 @@
         "type": "int"
       }
     }
+  },
+  "mentalArithmeticTitle": "Mental Arithmetic",
+  "mentalArithmeticPlay": "Practise mental arithmetic",
+  "mentalArithmeticIntro": "Keep a running total in your head. Apply each operation as it appears, then enter the final value.",
+  "mentalArithmeticResult": "Mental Arithmetic result",
+  "mentalArithmeticScope": "{rounds} chains · {steps} operations per chain",
+  "@mentalArithmeticScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "mentalArithmeticOpening": "Start with {value}",
+  "@mentalArithmeticOpening": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "mentalArithmeticNext": "Next operation",
+  "mentalArithmeticProgress": "Step {step} of {total}",
+  "@mentalArithmeticProgress": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "mentalArithmeticAnswerNow": "Enter final answer",
+  "mentalArithmeticPrompt": "What is the final value?",
+  "mentalArithmeticAnswer": "Final value · {value}",
+  "@mentalArithmeticAnswer": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "mentalArithmeticPicked": "Your answer · {value}",
+  "@mentalArithmeticPicked": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "mentalArithmeticReviewStep": "Step {index} · {left} {symbol} {operand} = {right}",
+  "@mentalArithmeticReviewStep": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "left": {
+        "type": "String"
+      },
+      "symbol": {
+        "type": "String"
+      },
+      "operand": {
+        "type": "int"
+      },
+      "right": {
+        "type": "String"
+      }
+    }
+  },
+  "mentalArithmeticBlank": "Your answer is empty",
+  "mentalArithmeticDraft": "Your answer · {value}",
+  "@mentalArithmeticDraft": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "mentalArithmeticCheck": "Check answer",
+  "mentalArithmeticAdd": "Add {operand}",
+  "@mentalArithmeticAdd": {
+    "placeholders": {
+      "operand": {
+        "type": "int"
+      }
+    }
+  },
+  "mentalArithmeticSubtract": "Subtract {operand}",
+  "@mentalArithmeticSubtract": {
+    "placeholders": {
+      "operand": {
+        "type": "int"
+      }
+    }
+  },
+  "mentalArithmeticMultiply": "Multiply by {operand}",
+  "@mentalArithmeticMultiply": {
+    "placeholders": {
+      "operand": {
+        "type": "int"
+      }
+    }
+  },
+  "mentalArithmeticDivide": "Divide by {operand}",
+  "@mentalArithmeticDivide": {
+    "placeholders": {
+      "operand": {
+        "type": "int"
+      }
+    }
   }
 }

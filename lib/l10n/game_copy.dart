@@ -82,6 +82,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.percentageChallenge => copy.percentageChallengeTitle,
     GameDefinition.estimation => copy.estimationTitle,
     GameDefinition.numberTower => copy.numberTowerTitle,
+    GameDefinition.mentalArithmetic => copy.mentalArithmeticTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -164,6 +165,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.percentageChallenge => copy.percentageChallengePlay,
     GameDefinition.estimation => copy.estimationPlay,
     GameDefinition.numberTower => copy.numberTowerPlay,
+    GameDefinition.mentalArithmetic => copy.mentalArithmeticPlay,
   };
 }
 

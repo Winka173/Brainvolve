@@ -7,6 +7,7 @@ import 'package:cognivia/games/math/fraction_match_screen.dart';
 import 'package:cognivia/games/math/percentage_challenge_screen.dart';
 import 'package:cognivia/games/math/estimation_screen.dart';
 import 'package:cognivia/games/math/number_tower_screen.dart';
+import 'package:cognivia/games/math/mental_arithmetic_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -25,6 +26,7 @@ void main() => runPremiumGamePreview(
     'MAT10' => PercentageChallengeScreen(initialSeed: 61, store: store),
     'MAT11' => EstimationScreen(initialSeed: 61, store: store),
     'MAT12' => NumberTowerScreen(initialSeed: 61, store: store),
+    'MAT13' => MentalArithmeticScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(game, 'game', 'Unknown Math preview game'),
   },
 );

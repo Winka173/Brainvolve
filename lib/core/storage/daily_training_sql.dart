@@ -308,6 +308,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.percentageChallenge ||
       GameDefinition.estimation ||
       GameDefinition.numberTower ||
+      GameDefinition.mentalArithmetic ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

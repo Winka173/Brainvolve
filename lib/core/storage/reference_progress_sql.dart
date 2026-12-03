@@ -560,6 +560,12 @@ final _numberTowerSessions = _ReferenceSessions(
   const NumberTowerConflict(),
 );
 
+final _mentalArithmeticSessions = _ReferenceSessions(
+  MentalArithmeticDeck.gameId,
+  MentalArithmeticSession.decode,
+  const MentalArithmeticConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
