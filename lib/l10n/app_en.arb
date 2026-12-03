@@ -4724,5 +4724,152 @@
   "targetNumberUndo": "Undo combination",
   "targetNumberCheck": "Check result",
   "targetNumberYourCalculation": "Your calculation",
-  "targetNumberExample": "One way to reach the target"
+  "targetNumberExample": "One way to reach the target",
+  "primeHunterTitle": "Prime Hunter",
+  "primeHunterPlay": "Hunt for prime numbers",
+  "primeHunterIntro": "Find every prime number on the board. Choose one factor of the highlighted composite number.",
+  "primeHunterResult": "Prime Hunter result",
+  "primeHunterScope": "{rounds} boards · {cards} numbers per board · values up to {ceiling}",
+  "@primeHunterScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "cards": {
+        "type": "int"
+      },
+      "ceiling": {
+        "type": "int"
+      }
+    }
+  },
+  "primeHunterSummary": "Primes found · {found}. Missed · {misses}. Extra marks · {extra}. Factor proofs · {proofs}/{total}.",
+  "@primeHunterSummary": {
+    "placeholders": {
+      "found": {
+        "type": "int"
+      },
+      "misses": {
+        "type": "int"
+      },
+      "extra": {
+        "type": "int"
+      },
+      "proofs": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "primeHunterPrompt": "Mark every prime",
+  "primeHunterRule": "A prime has exactly two positive divisors.",
+  "primeHunterBoardReview": "Primes found · {found}/{total}. Extra marks · {extra}.",
+  "@primeHunterBoardReview": {
+    "placeholders": {
+      "found": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "extra": {
+        "type": "int"
+      }
+    }
+  },
+  "primeHunterMarked": "Numbers marked · {count}",
+  "@primeHunterMarked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "primeHunterFactorPrompt": "Find a factor of {value}",
+  "@primeHunterFactorPrompt": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "primeHunterCandidate": "Factor candidate {value}",
+  "@primeHunterCandidate": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "primeHunterCheck": "Check board",
+  "primeHunterNumber": "Number {value}",
+  "primeHunterMarkedNumber": "Number {value} · marked",
+  "@primeHunterMarkedNumber": {
+    "placeholders": {
+      "value": {"type": "int"}
+    }
+  },
+  "@primeHunterNumber": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "primeHunterFound": "Prime found · {value}",
+  "@primeHunterFound": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "primeHunterMissed": "Missed prime · {value}",
+  "@primeHunterMissed": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "primeHunterExtra": "Marked in error · {value}",
+  "@primeHunterExtra": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "primeHunterProof": "{value} = {divisor} × {quotient}",
+  "@primeHunterProof": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "divisor": {
+        "type": "int"
+      },
+      "quotient": {
+        "type": "int"
+      }
+    }
+  },
+  "primeHunterNoFactor": "You left the factor unanswered.",
+  "primeHunterRemainder": "{value} ÷ {factor} leaves remainder {remainder}.",
+  "@primeHunterRemainder": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "factor": {
+        "type": "int"
+      },
+      "remainder": {
+        "type": "int"
+      }
+    }
+  },
+  "primeHunterOne": "One is neither prime nor composite."
 }

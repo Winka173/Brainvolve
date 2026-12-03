@@ -85,6 +85,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.mentalArithmetic => copy.mentalArithmeticTitle,
     GameDefinition.numberSorting => copy.numberSortingTitle,
     GameDefinition.targetNumber => copy.targetNumberTitle,
+    GameDefinition.primeHunter => copy.primeHunterTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -170,6 +171,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.mentalArithmetic => copy.mentalArithmeticPlay,
     GameDefinition.numberSorting => copy.numberSortingPlay,
     GameDefinition.targetNumber => copy.targetNumberPlay,
+    GameDefinition.primeHunter => copy.primeHunterPlay,
   };
 }
 

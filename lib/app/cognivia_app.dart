@@ -487,6 +487,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
     GameDefinition.mentalArithmetic ||
     GameDefinition.numberSorting ||
     GameDefinition.targetNumber ||
+    GameDefinition.primeHunter ||
     GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
     GameDefinition.taskSwitching => TaskSwitchingScreen(
       initialSeed: _seed(SwitchingDeck.maxSeed),

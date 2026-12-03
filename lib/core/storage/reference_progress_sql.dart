@@ -578,6 +578,12 @@ final _targetNumberSessions = _ReferenceSessions(
   const TargetNumberConflict(),
 );
 
+final _primeHunterSessions = _ReferenceSessions(
+  PrimeHunterDeck.gameId,
+  PrimeHunterSession.decode,
+  const PrimeHunterConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

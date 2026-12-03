@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Fifty-seven premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. The remaining 73 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Fifty-eight premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. The remaining 72 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -37,6 +37,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MAT13 | Mathematics | Mental Arithmetic | Premium, locked | Keep a running total while applying one operation at a time. |
 | MAT14 | Mathematics | Number Sorting | Premium, locked | Order integers, fractions and decimals using exact rational comparison. |
 | MAT15 | Mathematics | Target Number | Premium, locked | Combine all numbered tiles exactly once to match a rational target. |
+| MAT16 | Mathematics | Prime Hunter | Premium, locked | Identify primes and prove one composite by selecting a proper factor. |
 | ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
@@ -588,6 +589,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Combine four to six tiles in pairs, using each starter tile once. Later tiers add multiplication and exact rational division. A full expression proves feasibility for every puzzle. [Independent proof checks](../test/target_number_rules_test.dart)
 - Score v1 counts exact targets and permits any valid alternative. v18 preserves the chosen operand order, partial expression and undo history. [Transfer](../test/target_number_storage_test.dart)
 - Chrome independently solved six rendered targets, matched 83/100 after one deliberate mistake, and recovered both selected operands and the undo. Vietnamese at 200% and Android release locking passed. [Worked alternative](audit-evidence/preview-target-number-review-en.png)
+
+## MAT16 Prime Hunter
+
+- Mark every prime and select any proper factor of the outlined composite. Tiers vary the number range, board size and prime density. Advanced requires factors beyond the easy 2 and 3 divisibility checks. [Independent sieve](../test/prime_hunter_rules_test.dart)
+- Score v1 divides found primes plus correct factor proofs by total primes, scored proofs and extra marks. Review distinguishes misses and wrong marks and explains the chosen remainder. v18 preserves both selections. [Transfer](../test/prime_hunter_storage_test.dart)
+- Chrome independently graded 128 actual tiles at 94/100 and recovered fast successive marks and the factor choice. Vietnamese at 200% and Android release locking passed. [Factor review](audit-evidence/preview-prime-hunter-review-en.png)
 
 ## MUL01 Dual Task
 

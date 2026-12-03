@@ -3703,6 +3703,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _targetNumberSessions.discard(db, session));
 
   @override
+  Future<PrimeHunterSession?> activePrimeHunter() async =>
+      _primeHunterSessions.active(await _connect());
+
+  @override
+  Future<PrimeHunterSession?> latestPrimeHunter() async =>
+      _primeHunterSessions.latest(await _connect());
+
+  @override
+  Future<PrimeHunterSession> startPrimeHunter({
+    required int seed,
+    required PrimeHunterTier tier,
+  }) => _transaction(
+    (db) => _primeHunterSessions.begin(
+      db,
+      (id) => PrimeHunterSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<PrimeHunterSession> savePrimeHunter(
+    PrimeHunterSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _primeHunterSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<PrimeHunterSession> savePrimeHunterTime(
+    PrimeHunterSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _primeHunterSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardPrimeHunter(PrimeHunterSession session) =>
+      _transaction((db) => _primeHunterSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 
