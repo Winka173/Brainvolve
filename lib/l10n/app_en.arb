@@ -5611,5 +5611,145 @@
         "type": "int"
       }
     }
+  },
+  "paperFoldingTitle": "Paper Folding",
+  "paperFoldingPlay": "Predict where paper punches appear",
+  "paperFoldingIntro": "Watch the sheet fold and see where it is punched. Mark every hole that appears when the sheet unfolds.",
+  "paperFoldingResult": "Paper Folding result",
+  "paperFoldingScope": "{rounds} sheets · {size} × {size} · {folds} folds · {punches} punches",
+  "@paperFoldingScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      },
+      "folds": {
+        "type": "int"
+      },
+      "punches": {
+        "type": "int"
+      }
+    }
+  },
+  "paperFoldingSummary": "Holes found · {found}. Missed · {misses}. Extra marks · {extras}.",
+  "@paperFoldingSummary": {
+    "placeholders": {
+      "found": {
+        "type": "int"
+      },
+      "misses": {
+        "type": "int"
+      },
+      "extras": {
+        "type": "int"
+      }
+    }
+  },
+  "paperFoldingPunch": "The folded sheet is punched",
+  "paperFoldingStep": "Fold {step} of {total}",
+  "@paperFoldingStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "paperFoldingPunchInstruction": "A punch passes through every layer at the marked position.",
+  "paperFoldingPrevious": "Previous view",
+  "paperFoldingNext": "Fold sheet",
+  "paperFoldingBeginMarking": "Mark the unfolded sheet",
+  "paperFoldingReview": "Review the unfolded holes",
+  "paperFoldingPrompt": "Mark every hole in the unfolded sheet",
+  "paperFoldingBoardGrade": "Holes found · {found}/{total}. Extra marks · {extras}.",
+  "@paperFoldingBoardGrade": {
+    "placeholders": {
+      "found": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "extras": {
+        "type": "int"
+      }
+    }
+  },
+  "paperFoldingMarked": "Squares marked · {count}",
+  "@paperFoldingMarked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "paperFoldingRecap": "Fold {step} · {description}",
+  "@paperFoldingRecap": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "paperFoldingPunchAt": "Punch at row {row}, column {column}.",
+  "@paperFoldingPunchAt": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "paperFoldingInspect": "Review the folded sheet",
+  "paperFoldingCheck": "Check holes",
+  "paperFoldingLeft": "Fold the right half to the left.",
+  "paperFoldingRight": "Fold the left half to the right.",
+  "paperFoldingUp": "Fold the bottom half upward.",
+  "paperFoldingDown": "Fold the top half downward.",
+  "paperFoldingBounds": "Visible sheet · rows {top} through {bottom}, columns {left} through {right}.",
+  "@paperFoldingBounds": {
+    "placeholders": {
+      "top": {
+        "type": "int"
+      },
+      "bottom": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      },
+      "right": {
+        "type": "int"
+      }
+    }
+  },
+  "paperFoldingScroll": "Scroll sideways to see all columns.",
+  "paperFoldingSelected": "marked",
+  "paperFoldingFound": "hole found",
+  "paperFoldingMissed": "hole missed",
+  "paperFoldingExtra": "marked in error",
+  "paperFoldingBlank": "unmarked",
+  "paperFoldingCell": "Row {row}, column {column} · {state}",
+  "@paperFoldingCell": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
   }
 }

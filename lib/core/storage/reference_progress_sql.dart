@@ -614,6 +614,12 @@ final _mirrorImageSessions = _ReferenceSessions(
   const MirrorImageConflict(),
 );
 
+final _paperFoldingSessions = _ReferenceSessions(
+  PaperFoldingDeck.gameId,
+  PaperFoldingSession.decode,
+  const PaperFoldingConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

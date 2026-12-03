@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/audio/feedback_audio.dart';
@@ -78,6 +81,7 @@ class _ChoiceTrainingScreenState<
   bool _practice = false;
   bool _freshCue = false;
   Stopwatch? _latency;
+  Timer? _browserBlur;
   R? _run;
   S? _active;
   S? _latest;
@@ -88,13 +92,18 @@ class _ChoiceTrainingScreenState<
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(onInactive: _pause, onHide: _pause);
+    _lifecycle = AppLifecycleListener(
+      onInactive: _becameInactive,
+      onHide: _pause,
+      onResume: _becameActive,
+    );
     _load();
   }
 
   @override
   void dispose() {
     _lifecycle.dispose();
+    _browserBlur?.cancel();
     _clock.stop();
     _latency?.stop();
     _scroll.dispose();
@@ -229,7 +238,33 @@ class _ChoiceTrainingScreenState<
     }
   }
 
+  void _becameInactive() {
+    if (!kIsWeb) {
+      unawaited(_pause());
+      return;
+    }
+    if (_stage != _Stage.puzzle || _run!.complete) return;
+    _finishLatency();
+    _freshCue = false;
+    _clock.stop();
+    // Flutter Web can briefly lose view focus during a DOM tab handoff.
+    _browserBlur?.cancel();
+    _browserBlur = Timer(const Duration(milliseconds: 180), () {
+      _browserBlur = null;
+      if (mounted && !_foreground) unawaited(_pause());
+    });
+  }
+
+  void _becameActive() {
+    if (_browserBlur == null) return;
+    _browserBlur?.cancel();
+    _browserBlur = null;
+    if (!storageLocked) _startClock();
+  }
+
   Future<void> _pause() async {
+    _browserBlur?.cancel();
+    _browserBlur = null;
     if (_stage != _Stage.puzzle || _run!.complete) return;
     _finishLatency();
     _freshCue = false;

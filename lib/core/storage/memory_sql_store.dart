@@ -161,6 +161,8 @@ import '../../games/math/financial_math_rules.dart';
 import '../../games/math/financial_math_session.dart';
 import '../../games/spatial/mirror_image_rules.dart';
 import '../../games/spatial/mirror_image_session.dart';
+import '../../games/spatial/paper_folding_rules.dart';
+import '../../games/spatial/paper_folding_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -449,6 +451,7 @@ final class MemorySqlStore
       arithmeticPathSessions: await _arithmeticPathSessions.export(db),
       financialMathSessions: await _financialMathSessions.export(db),
       mirrorImageSessions: await _mirrorImageSessions.export(db),
+      paperFoldingSessions: await _paperFoldingSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -835,6 +838,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<MirrorImageSession>,
     );
+    final paperFolding = await _paperFoldingSessions.restore(
+      db,
+      backup.paperFoldingSessions,
+      mode,
+      _shouldAdvanceOrdered<PaperFoldingSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1100,6 +1109,7 @@ final class MemorySqlStore
       arithmeticPath,
       financialMath,
       mirrorImage,
+      paperFolding,
       dual,
       assessment,
     ];

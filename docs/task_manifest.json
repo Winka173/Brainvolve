@@ -18,11 +18,22 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 63,
+    "implementedPremiumGamesAwaitingAccess": 64,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "SPA04",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "source": "lib/games/spatial/paper_folding_screen.dart",
+      "evidence": "GAME_REGISTRY.md#spa04-paper-folding",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
     {
       "id": "SPA03",
       "access": "premium",
@@ -996,10 +1007,10 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 530,
+    "automatedTestsPassed": 534,
     "latestVerificationDate": "2026-12-03",
     "generatedBoardsChecked": 15225,
-    "generatedDecksChecked": 246000,
+    "generatedDecksChecked": 249000,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
@@ -1090,7 +1101,8 @@
       "MAT18": {"hit": 112, "found": 112},
       "MAT19": {"hit": 123, "found": 124},
       "MAT20": {"hit": 99, "found": 99},
-      "SPA03": {"hit": 103, "found": 107}
+      "SPA03": {"hit": 103, "found": 107},
+      "SPA04": {"hit": 137, "found": 137}
     },
     "sharedCueRecallLineCoverage": {"hit": 54, "found": 55},
     "pureDomainCoverage": {
@@ -1122,7 +1134,7 @@
       "android": "release_build_offline_play_checkpoint_recovery_and_document_backup",
       "ios": "runner_generated_build_unverified",
       "web": "release_build_chrome_backup_restore_stale_tab_protection_and_disconnected_relaunch",
-      "windows": "release_build_native_window_creation_and_real_isolated_save_open_cancel_adapter_probe"
+      "windows": "2008cd4_live_release_v8_restore_native_save_cancel_and_matching_csv_json_500_of_500_2704_ms_at_100_percent"
     },
     "renderedEvidence": "audit-evidence/",
     "generatedDualSchedulesChecked": 3000,
@@ -1195,7 +1207,7 @@
     "booleanChallenge": "chrome_debug_preview_9_of_10_90_balanced_truth_values_exact_recovery_vi_practice_v18_android_release_lock",
     "deductionCards": "chrome_debug_preview_167_of_168_99_exact_recovery_vi_two_clues_v18_android_release_lock",
     "orderPuzzle": "chrome_debug_preview_26_of_32_81_two_accepted_orders_exact_recovery_vi_practice_v18_android_release_lock_windows_release_build",
-    "webReleaseRegression": "653bfb086cec_chrome_rendered_exact_25_free_titles_offline_origin_down_sqlite_write_transfer_stale_tab_and_vi_practice",
+    "webReleaseRegression": "a5b422f45d1d_chrome_rendered_exact_25_free_titles_offline_origin_down_sqlite_write_transfer_stale_tab_and_vi_practice",
     "playBilling": "isolated_android_emulator_connectivity_verified",
     "settingsRecovery": "verified_chrome_reload_android_force_stop_and_sqlite_v4_upgrade",
     "memoryDifficultySuggestion": "live_chrome_opt_in_after_three_real_completed_self_paced_results",
@@ -1237,7 +1249,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All 25 required free games are playable with Free Play and Practice. Sixty-three premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. Gameplay implementation remains for 67 premium games. Local Daily Training supports nine. No game has production acceptance.",
+      "evidence": "All 25 required free games are playable with Free Play and Practice. Sixty-four premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. Gameplay implementation remains for 66 premium games. Local Daily Training supports nine. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -1309,7 +1321,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "530 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Sixty-three premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "534 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Sixty-four premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -1739,6 +1751,24 @@
       "verification": "verified_chrome_advanced_and_vietnamese_zero_external_requests",
       "evidence": "Initial Chrome play repeatedly requested remote Noto symbol fonts. Bundled input artwork and localized diagonal labels now render with zero external requests or errors.",
       "report": "PRODUCTION_AUDIT.md#aud-062"
+    },
+    {
+      "id": "AUD-063",
+      "priority": "P2",
+      "title": "Windows history smoke test used outdated Home coordinates",
+      "status": "resolved",
+      "verification": "verified_current_windows_release_restore_cancel_and_exact_native_exports",
+      "evidence": "The old click targeted Mental Rotation after the Home catalog grew. The recalibrated test restored a real v8 file and matched 500/500 and 2704 ms in native CSV and JSON on build 2008cd4.",
+      "report": "PRODUCTION_AUDIT.md#aud-063"
+    },
+    {
+      "id": "AUD-064",
+      "priority": "P2",
+      "title": "Chrome could pause Paper Folding during a DOM focus handoff",
+      "status": "resolved",
+      "verification": "verified_chrome_keyboard_marking_transient_focus_and_persistent_blur_pause",
+      "evidence": "Tab originally switched to the paused view immediately after the marking grid mounted. The shared clock stops at focus loss and allows transient Web handoffs to settle. Keyboard marking, persisted state and sustained blur pause all passed.",
+      "report": "PRODUCTION_AUDIT.md#aud-064"
     }
   ],
   "nextTask": {
@@ -1747,5 +1777,5 @@
     "details": "Use the verified 10001-session boundary, with assessed sessions, unfinished games, Garden and progression. Design bounded raw backup parts as a validated set with a transactional restore. Numbered score-history CSV and JSON export has independent verification under AUD-044.",
     "handoff": "NEXT_ACTIONS.md"
   },
-  "nextCatalogTask": {"id": "SPA04", "title": "Paper Folding", "handoff": "NEXT_ACTIONS.md"}
+  "nextCatalogTask": {"id": "SPA05", "title": "Tangram", "handoff": "NEXT_ACTIONS.md"}
 }

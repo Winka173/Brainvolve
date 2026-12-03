@@ -89,7 +89,7 @@ List<Widget> _board(
               ),
             ),
     ] else
-      BufferedNumberInput(
+      BufferedRoundInput(
         run: run,
         send: act,
         builder: (context, queue) {

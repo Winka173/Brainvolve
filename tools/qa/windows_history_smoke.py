@@ -1,4 +1,4 @@
-"""Open a real v8 transfer and export history through the Windows release UI."""
+"""Restore a real transfer and export history through the Windows release UI."""
 
 import argparse
 import ctypes as ct
@@ -54,7 +54,8 @@ def run(executable, fixture, evidence):
         hwnd = dialog_qa.dialog(app, desktop, "Cognivia")
         if user.GetDpiForWindow(hwnd) != 96:
             raise RuntimeError("This coordinate-based QA script expects 100% Windows scaling.")
-        user.SetWindowPos(hwnd, 0, 70, 40, 1230, 780, 0x0040)
+        # Keep the current Home catalog and its progress actions visible together.
+        user.SetWindowPos(hwnd, 0, 70, 40, 1230, 1030, 0x0040)
         user.SetForegroundWindow(hwnd)
         view = flutter_view(hwnd)
         time.sleep(0.8)
@@ -89,10 +90,10 @@ def run(executable, fixture, evidence):
             dialog_qa.choose(app, desktop, dialog, file)
             time.sleep(0.75)
 
-        tap(654, 625)  # Progress backup
+        tap(645, 835)  # Progress backup
         tap(616, 265)  # Open backup file
         pick("Open", fixture)
-        tap(615, 562)  # Merge with local progress
+        tap(615, 633)  # Merge with local progress
         database = profile / "Cognivia" / "progress.sqlite"
         with sqlite3.connect(f"{database.as_uri()}?mode=ro", uri=True) as connection:
             assert connection.execute(
@@ -100,11 +101,12 @@ def run(executable, fixture, evidence):
             ).fetchall() == [(original["id"], original["activeMs"])]
 
         tap(36, 60)  # Back
-        tap(859, 735)  # Insights
+        tap(859, 981)  # Insights
         tap(337, 122)  # Training activity
         capture("training-time")
         tap(37, 61)  # Back
-        tap(633, 121)  # Export history
+        tap(620, 121)  # Export history
+        capture("history-export")
         tap(389, 255)  # Save CSV
         pick("Save As", None)
         assert not list(profile.glob("*.csv"))
@@ -120,7 +122,7 @@ def run(executable, fixture, evidence):
             original["id"], original["activeMs"], 500, 500,
         )
         capture("history-export-complete")
-        print(f"Windows: the release UI restored a real v8 session, canceled Save As and exported matching 500/500 and {record['active_ms']} ms in CSV and JSON.")
+        print(f"Windows: the release UI restored a real v{archive['version']} session, canceled Save As and exported matching 500/500 and {record['active_ms']} ms in CSV and JSON.")
         print(f"Isolated QA profile retained at {profile}")
     finally:
         if process.poll() is None:

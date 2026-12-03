@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
-import 'buffered_number_input.dart';
 import 'prime_hunter_rules.dart';
 import 'prime_hunter_session.dart';
 
@@ -64,7 +64,7 @@ List<Widget> _board(
 ) {
   if (run.reviewing) return _panel(context, run);
   return [
-    BufferedNumberInput(
+    BufferedRoundInput(
       run: run,
       send: act,
       builder: (context, queue) => Column(

@@ -163,7 +163,7 @@ class _Entry extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      BufferedNumberInput(run: run, send: act, builder: _controls);
+      BufferedRoundInput(run: run, send: act, builder: _controls);
 
   Widget _controls(BuildContext context, ValueChanged<String> queue) {
     final copy = AppLocalizations.of(context);

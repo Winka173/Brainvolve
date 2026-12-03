@@ -4039,6 +4039,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _mirrorImageSessions.discard(db, session));
 
   @override
+  Future<PaperFoldingSession?> activePaperFolding() async =>
+      _paperFoldingSessions.active(await _connect());
+
+  @override
+  Future<PaperFoldingSession?> latestPaperFolding() async =>
+      _paperFoldingSessions.latest(await _connect());
+
+  @override
+  Future<PaperFoldingSession> startPaperFolding({
+    required int seed,
+    required PaperFoldingTier tier,
+  }) => _transaction(
+    (db) => _paperFoldingSessions.begin(
+      db,
+      (id) => PaperFoldingSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<PaperFoldingSession> savePaperFolding(
+    PaperFoldingSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _paperFoldingSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<PaperFoldingSession> savePaperFoldingTime(
+    PaperFoldingSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _paperFoldingSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardPaperFolding(PaperFoldingSession session) =>
+      _transaction((db) => _paperFoldingSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

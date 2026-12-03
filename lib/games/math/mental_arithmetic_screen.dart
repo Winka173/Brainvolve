@@ -167,7 +167,7 @@ class _Entry extends StatelessWidget {
   final ValueChanged<String>? act;
 
   @override
-  Widget build(BuildContext context) => BufferedNumberInput(
+  Widget build(BuildContext context) => BufferedRoundInput(
     run: run,
     send: act,
     builder: (context, queue) {
