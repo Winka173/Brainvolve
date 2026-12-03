@@ -3871,6 +3871,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _ratioPuzzleSessions.discard(db, session));
 
   @override
+  Future<ArithmeticPathSession?> activeArithmeticPath() async =>
+      _arithmeticPathSessions.active(await _connect());
+
+  @override
+  Future<ArithmeticPathSession?> latestArithmeticPath() async =>
+      _arithmeticPathSessions.latest(await _connect());
+
+  @override
+  Future<ArithmeticPathSession> startArithmeticPath({
+    required int seed,
+    required ArithmeticPathTier tier,
+  }) => _transaction(
+    (db) => _arithmeticPathSessions.begin(
+      db,
+      (id) => ArithmeticPathSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<ArithmeticPathSession> saveArithmeticPath(
+    ArithmeticPathSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _arithmeticPathSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<ArithmeticPathSession> saveArithmeticPathTime(
+    ArithmeticPathSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _arithmeticPathSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardArithmeticPath(ArithmeticPathSession session) =>
+      _transaction((db) => _arithmeticPathSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

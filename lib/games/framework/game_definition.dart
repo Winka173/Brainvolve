@@ -71,6 +71,7 @@ import '../math/target_number_rules.dart';
 import '../math/prime_hunter_rules.dart';
 import '../math/math_matrix_rules.dart';
 import '../math/ratio_puzzle_rules.dart';
+import '../math/arithmetic_path_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -949,6 +950,16 @@ enum GameDefinition {
     generatorVersion: RatioPuzzleDeck.generatorVersion,
     scoreVersion: RatioPuzzleRun.scoreVersion,
     cues: {GameCue.number, GameCue.glyph},
+    dailyTraining: false,
+  ),
+  arithmeticPath(
+    ArithmeticPathDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.math,
+    secondary: {SkillAxis.logic},
+    generatorVersion: ArithmeticPathDeck.generatorVersion,
+    scoreVersion: ArithmeticPathRun.scoreVersion,
+    cues: {GameCue.number, GameCue.position},
     dailyTraining: false,
   );
 

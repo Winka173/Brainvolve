@@ -88,6 +88,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.primeHunter => copy.primeHunterTitle,
     GameDefinition.mathMatrix => copy.mathMatrixTitle,
     GameDefinition.ratioPuzzle => copy.ratioPuzzleTitle,
+    GameDefinition.arithmeticPath => copy.arithmeticPathTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -176,6 +177,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.primeHunter => copy.primeHunterPlay,
     GameDefinition.mathMatrix => copy.mathMatrixPlay,
     GameDefinition.ratioPuzzle => copy.ratioPuzzlePlay,
+    GameDefinition.arithmeticPath => copy.arithmeticPathPlay,
   };
 }
 

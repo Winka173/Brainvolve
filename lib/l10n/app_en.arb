@@ -5156,5 +5156,155 @@
   "ratioPuzzleBlank": "empty",
   "ratioPuzzleInputHint": "Use a whole number or a fraction such as 3/2.",
   "ratioPuzzleSlash": "Fraction bar",
-  "ratioPuzzleCheck": "Check proportion"
+  "ratioPuzzleCheck": "Check proportion",
+  "arithmeticPathTitle": "Arithmetic Path",
+  "arithmeticPathPlay": "Find a path to the target value",
+  "arithmeticPathIntro": "Start with the given value. Walk through neighboring squares and apply each operation in order. Reach the finish at the target in exactly the allowed number of moves.",
+  "arithmeticPathResult": "Arithmetic Path result",
+  "arithmeticPathScope": "{rounds} routes · {size} × {size} · {moves} moves",
+  "@arithmeticPathScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      },
+      "moves": {
+        "type": "int"
+      }
+    }
+  },
+  "arithmeticPathSummary": "Exact routes · {hits}/{total}",
+  "@arithmeticPathSummary": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "arithmeticPathTarget": "Target · {value}",
+  "@arithmeticPathTarget": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "arithmeticPathCurrent": "Current value · {value}. Moves · {moves}/{total}.",
+  "@arithmeticPathCurrent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "moves": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "arithmeticPathRule": "Move up, down, left or right. Use each square at most once.",
+  "arithmeticPathHit": "Target reached",
+  "arithmeticPathWrongTotal": "The route reached a different value",
+  "arithmeticPathWrongFinish": "The route stopped short of the finish",
+  "arithmeticPathYourRoute": "Your route",
+  "arithmeticPathExample": "One valid route",
+  "arithmeticPathUndo": "Undo move",
+  "arithmeticPathCheck": "Check route",
+  "arithmeticPathStart": "Start",
+  "arithmeticPathFinish": "Finish",
+  "arithmeticPathMove": "Move {step}",
+  "@arithmeticPathMove": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "arithmeticPathStartValue": "Start at {value}",
+  "@arithmeticPathStartValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "arithmeticPathFinishValue": "Finish · {symbol} {amount}",
+  "@arithmeticPathFinishValue": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "arithmeticPathOperation": "{symbol} {amount}",
+  "@arithmeticPathOperation": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "arithmeticPathCell": "Row {row}, column {column} · {label}",
+  "@arithmeticPathCell": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "arithmeticPathVisited": "{label} · move {step}",
+  "@arithmeticPathVisited": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "arithmeticPathWorked": "Move {step} · row {row}, column {column} · {before} {symbol} {amount} = {after}",
+  "@arithmeticPathWorked": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "before": {
+        "type": "String"
+      },
+      "symbol": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "int"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -314,6 +314,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.primeHunter ||
       GameDefinition.mathMatrix ||
       GameDefinition.ratioPuzzle ||
+      GameDefinition.arithmeticPath ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

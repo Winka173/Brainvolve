@@ -596,6 +596,12 @@ final _ratioPuzzleSessions = _ReferenceSessions(
   const RatioPuzzleConflict(),
 );
 
+final _arithmeticPathSessions = _ReferenceSessions(
+  ArithmeticPathDeck.gameId,
+  ArithmeticPathSession.decode,
+  const ArithmeticPathConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

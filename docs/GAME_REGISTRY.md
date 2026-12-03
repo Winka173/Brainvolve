@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Sixty premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. The remaining 70 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Sixty-one premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. The remaining 69 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -40,6 +40,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MAT16 | Mathematics | Prime Hunter | Premium, locked | Identify primes and prove one composite by selecting a proper factor. |
 | MAT17 | Mathematics | Math Matrix | Premium, locked | Reconstruct uniquely determined values from row, column and diagonal sums. |
 | MAT18 | Mathematics | Ratio Puzzle | Premium, locked | Complete equivalent ratios, split totals and convert map scale in either direction. |
+| MAT19 | Mathematics | Arithmetic Path | Premium, locked | Navigate a fixed-length route by applying exact arithmetic operations. |
 | ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
@@ -609,6 +610,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Complete an equivalent ratio, divide a total into two shares, or translate between map centimeters and real meters. Exact fractions and unreduced equivalents are accepted. [Independent cross-multiplication](../test/ratio_puzzle_rules_test.dart)
 - Score v1 counts completely correct problems and reports correct entries separately. v18 preserves active field, numerator and any unfinished denominator. [Transfer](../test/ratio_puzzle_storage_test.dart)
 - Chrome independently solved eight actual problems at 88/100 after one wrong share and recovered the incomplete fraction. Vietnamese at 200% and Android release locking passed. [Recovered fraction](audit-evidence/preview-ratio-puzzle-recovered-en.png)
+
+## MAT19 Arithmetic Path
+
+- Reach the opposite corner in six, eight or ten orthogonal moves, using each cell at most once. Later tiers add multiplication and exact rational division. Each generated board has a legal route. [Independent path checks](../test/arithmetic_path_rules_test.dart)
+- Score v1 counts paths with the correct destination and rational total. v18 preserves the actual steps and supports undo after restore. [Transfer](../test/arithmetic_path_storage_test.dart)
+- Chrome independently searched all six rendered Advanced boards and matched 83/100 with one deliberately wrong route. Keyboard, exact checkpoint recovery, Vietnamese at 200% and Android release locking passed. [Recovered route](audit-evidence/preview-arithmetic-path-recovered-en.png)
 
 ## MUL01 Dual Task
 
