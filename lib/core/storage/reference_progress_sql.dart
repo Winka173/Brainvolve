@@ -638,6 +638,12 @@ final _perspectiveMatchSessions = _ReferenceSessions(
   const PerspectiveMatchConflict(),
 );
 
+final _threeDRotationSessions = _ReferenceSessions(
+  ThreeDRotationDeck.gameId,
+  ThreeDRotationSession.decode,
+  const ThreeDRotationConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

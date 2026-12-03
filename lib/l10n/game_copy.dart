@@ -95,6 +95,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.tangram => copy.tangramTitle,
     GameDefinition.shapeAssembly => copy.shapeAssemblyTitle,
     GameDefinition.perspectiveMatch => copy.perspectiveMatchTitle,
+    GameDefinition.threeDRotation => copy.threeDRotationTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -190,6 +191,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.tangram => copy.tangramPlay,
     GameDefinition.shapeAssembly => copy.shapeAssemblyPlay,
     GameDefinition.perspectiveMatch => copy.perspectiveMatchPlay,
+    GameDefinition.threeDRotation => copy.threeDRotationPlay,
   };
 }
 

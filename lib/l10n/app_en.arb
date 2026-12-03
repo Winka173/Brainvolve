@@ -6130,5 +6130,84 @@
         "type": "int"
       }
     }
+  },
+  "threeDRotationPlay": "Rotate to match the target model",
+  "threeDRotationTitle": "3D Rotation",
+  "threeDRotationIntro": "Rotate the connected cubes until they face the same way as the target. Use the quarter-turn controls or drag your model.",
+  "threeDRotationResult": "Rotation session complete",
+  "threeDRotationSummary": "{correct} of {rounds} orientations matched",
+  "@threeDRotationSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "threeDRotationScope": "{rounds} models · {cubes} cubes · {axes} axes · {tolerance}° tolerance",
+  "@threeDRotationScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "cubes": {
+        "type": "int"
+      },
+      "axes": {
+        "type": "int"
+      },
+      "tolerance": {
+        "type": "int"
+      }
+    }
+  },
+  "threeDRotationPrompt": "Match the target orientation",
+  "threeDRotationMatched": "Orientation matched",
+  "threeDRotationMismatch": "The orientations differ",
+  "threeDRotationTarget": "Target model",
+  "threeDRotationCurrent": "Your model",
+  "threeDRotationReview": "Angle to the closest equivalent orientation: {error}°. This round allows {tolerance}°.",
+  "@threeDRotationReview": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      },
+      "tolerance": {
+        "type": "int"
+      }
+    }
+  },
+  "threeDRotationDragSingle": "Drag your model vertically to turn it around X.",
+  "threeDRotationDragMultiple": "Drag your model vertically to turn around X or horizontally to turn around Y.",
+  "threeDRotationAxisX": "X · horizontal",
+  "threeDRotationAxisY": "Y · vertical",
+  "threeDRotationAxisZ": "Z · depth",
+  "threeDRotationTurn": "Turn {axis} {angle} degrees",
+  "@threeDRotationTurn": {
+    "placeholders": {
+      "axis": {
+        "type": "String"
+      },
+      "angle": {
+        "type": "int"
+      }
+    }
+  },
+  "threeDRotationUndo": "Undo turn",
+  "threeDRotationSnap": "Align to quarter turn",
+  "threeDRotationReset": "Reset orientation",
+  "threeDRotationCheck": "Check orientation",
+  "threeDRotationModel": "{title} · Cube center coordinates in half-cube units: {positions}",
+  "@threeDRotationModel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "positions": {
+        "type": "String"
+      }
+    }
   }
 }

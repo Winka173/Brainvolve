@@ -78,6 +78,7 @@ import '../spatial/paper_folding_rules.dart';
 import '../spatial/tangram_rules.dart';
 import '../spatial/shape_assembly_rules.dart';
 import '../spatial/perspective_match_rules.dart';
+import '../spatial/three_d_rotation_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1025,6 +1026,16 @@ enum GameDefinition {
     secondary: {SkillAxis.logic},
     generatorVersion: PerspectiveMatchDeck.generatorVersion,
     scoreVersion: PerspectiveMatchRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.position},
+    dailyTraining: false,
+  ),
+  threeDRotation(
+    ThreeDRotationDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.spatial,
+    secondary: {SkillAxis.logic},
+    generatorVersion: ThreeDRotationDeck.generatorVersion,
+    scoreVersion: ThreeDRotationRun.scoreVersion,
     cues: {GameCue.shape, GameCue.position},
     dailyTraining: false,
   );

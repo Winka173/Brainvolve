@@ -169,6 +169,8 @@ import '../../games/spatial/shape_assembly_rules.dart';
 import '../../games/spatial/shape_assembly_session.dart';
 import '../../games/spatial/perspective_match_rules.dart';
 import '../../games/spatial/perspective_match_session.dart';
+import '../../games/spatial/three_d_rotation_rules.dart';
+import '../../games/spatial/three_d_rotation_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -461,6 +463,7 @@ final class MemorySqlStore
       tangramSessions: await _tangramSessions.export(db),
       shapeAssemblySessions: await _shapeAssemblySessions.export(db),
       perspectiveMatchSessions: await _perspectiveMatchSessions.export(db),
+      threeDRotationSessions: await _threeDRotationSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -871,6 +874,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<PerspectiveMatchSession>,
     );
+    final threeDRotation = await _threeDRotationSessions.restore(
+      db,
+      backup.threeDRotationSessions,
+      mode,
+      _shouldAdvanceOrdered<ThreeDRotationSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1140,6 +1149,7 @@ final class MemorySqlStore
       tangram,
       shapeAssembly,
       perspectiveMatch,
+      threeDRotation,
       dual,
       assessment,
     ];

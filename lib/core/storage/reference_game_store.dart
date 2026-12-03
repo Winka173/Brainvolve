@@ -4265,6 +4265,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _perspectiveMatchSessions.discard(db, session));
 
   @override
+  Future<ThreeDRotationSession?> activeThreeDRotation() async =>
+      _threeDRotationSessions.active(await _connect());
+
+  @override
+  Future<ThreeDRotationSession?> latestThreeDRotation() async =>
+      _threeDRotationSessions.latest(await _connect());
+
+  @override
+  Future<ThreeDRotationSession> startThreeDRotation({
+    required int seed,
+    required ThreeDRotationTier tier,
+  }) => _transaction(
+    (db) => _threeDRotationSessions.begin(
+      db,
+      (id) => ThreeDRotationSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<ThreeDRotationSession> saveThreeDRotation(
+    ThreeDRotationSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _threeDRotationSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<ThreeDRotationSession> saveThreeDRotationTime(
+    ThreeDRotationSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _threeDRotationSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardThreeDRotation(ThreeDRotationSession session) =>
+      _transaction((db) => _threeDRotationSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 
