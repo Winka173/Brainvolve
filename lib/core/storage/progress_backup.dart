@@ -135,6 +135,8 @@ import '../../games/math/math_sprint_rules.dart';
 import '../../games/math/math_sprint_session.dart';
 import '../../games/math/fraction_match_rules.dart';
 import '../../games/math/fraction_match_session.dart';
+import '../../games/math/percentage_challenge_rules.dart';
+import '../../games/math/percentage_challenge_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -260,6 +262,7 @@ final class ProgressBackup {
     Iterable<MissingNumberSession>? missingNumberSessions,
     Iterable<MathSprintSession>? mathSprintSessions,
     Iterable<FractionMatchSession>? fractionMatchSessions,
+    Iterable<PercentageChallengeSession>? percentageChallengeSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -340,6 +343,7 @@ final class ProgressBackup {
          missingNumberSessions,
          mathSprintSessions,
          fractionMatchSessions,
+         percentageChallengeSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -417,6 +421,7 @@ final class ProgressBackup {
              missingNumberSessions != null ||
              mathSprintSessions != null ||
              fractionMatchSessions != null ||
+             percentageChallengeSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -498,7 +503,8 @@ final class ProgressBackup {
     Iterable<EquationBuilderSession>? equationBuilderSessions,
     Iterable<MissingNumberSession>? missingNumberSessions,
     Iterable<MathSprintSession>? mathSprintSessions,
-    Iterable<FractionMatchSession>? fractionMatchSessions, {
+    Iterable<FractionMatchSession>? fractionMatchSessions,
+    Iterable<PercentageChallengeSession>? percentageChallengeSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -631,6 +637,9 @@ final class ProgressBackup {
        fractionMatchSessions = fractionMatchSessions == null
            ? null
            : List.unmodifiable(fractionMatchSessions),
+       percentageChallengeSessions = percentageChallengeSessions == null
+           ? null
+           : List.unmodifiable(percentageChallengeSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -870,6 +879,7 @@ final class ProgressBackup {
     MissingNumberDeck.gameId,
     MathSprintDeck.gameId,
     FractionMatchDeck.gameId,
+    PercentageChallengeDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -961,6 +971,7 @@ final class ProgressBackup {
   final List<MissingNumberSession>? missingNumberSessions;
   final List<MathSprintSession>? mathSprintSessions;
   final List<FractionMatchSession>? fractionMatchSessions;
+  final List<PercentageChallengeSession>? percentageChallengeSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1062,6 +1073,7 @@ final class ProgressBackup {
     MissingNumberDeck.gameId: ?missingNumberSessions,
     MathSprintDeck.gameId: ?mathSprintSessions,
     FractionMatchDeck.gameId: ?fractionMatchSessions,
+    PercentageChallengeDeck.gameId: ?percentageChallengeSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1338,6 +1350,7 @@ final class ProgressBackup {
     final missingNumberSessions = <MissingNumberSession>[];
     final mathSprintSessions = <MathSprintSession>[];
     final fractionMatchSessions = <FractionMatchSession>[];
+    final percentageChallengeSessions = <PercentageChallengeSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -1673,6 +1686,12 @@ final class ProgressBackup {
         fractionMatchSessions.add(FractionMatchSession.decode(value));
         continue;
       }
+      if (value['game'] == PercentageChallengeDeck.gameId) {
+        percentageChallengeSessions.add(
+          PercentageChallengeSession.decode(value),
+        );
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -1841,6 +1860,9 @@ final class ProgressBackup {
       games.contains(MissingNumberDeck.gameId) ? missingNumberSessions : null,
       games.contains(MathSprintDeck.gameId) ? mathSprintSessions : null,
       games.contains(FractionMatchDeck.gameId) ? fractionMatchSessions : null,
+      games.contains(PercentageChallengeDeck.gameId)
+          ? percentageChallengeSessions
+          : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

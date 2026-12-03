@@ -542,6 +542,12 @@ final _fractionMatchSessions = _ReferenceSessions(
   const FractionMatchConflict(),
 );
 
+final _percentageChallengeSessions = _ReferenceSessions(
+  PercentageChallengeDeck.gameId,
+  PercentageChallengeSession.decode,
+  const PercentageChallengeConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

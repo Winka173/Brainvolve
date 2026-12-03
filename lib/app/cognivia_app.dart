@@ -481,6 +481,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
     GameDefinition.missingNumber ||
     GameDefinition.mathSprint ||
     GameDefinition.fractionMatch ||
+    GameDefinition.percentageChallenge ||
     GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
     GameDefinition.taskSwitching => TaskSwitchingScreen(
       initialSeed: _seed(SwitchingDeck.maxSeed),

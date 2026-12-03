@@ -305,6 +305,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.missingNumber ||
       GameDefinition.mathSprint ||
       GameDefinition.fractionMatch ||
+      GameDefinition.percentageChallenge ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

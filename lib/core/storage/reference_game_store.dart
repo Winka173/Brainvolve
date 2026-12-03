@@ -3355,6 +3355,72 @@ mixin _ReferenceGameStore
       _transaction((db) => _fractionMatchSessions.discard(db, session));
 
   @override
+  Future<PercentageChallengeSession?> activePercentageChallenge() async =>
+      _percentageChallengeSessions.active(await _connect());
+
+  @override
+  Future<PercentageChallengeSession?> latestPercentageChallenge() async =>
+      _percentageChallengeSessions.latest(await _connect());
+
+  @override
+  Future<PercentageChallengeSession> startPercentageChallenge({
+    required int seed,
+    required PercentageChallengeTier tier,
+  }) => _transaction(
+    (db) => _percentageChallengeSessions.begin(
+      db,
+      (id) => PercentageChallengeSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<PercentageChallengeSession> savePercentageChallenge(
+    PercentageChallengeSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _percentageChallengeSessions.save(
+        db,
+        previous,
+        next,
+        next.isPrefixOf,
+      ),
+    );
+  }
+
+  @override
+  Future<PercentageChallengeSession> savePercentageChallengeTime(
+    PercentageChallengeSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _percentageChallengeSessions.save(
+        db,
+        previous,
+        next,
+        next.isPrefixOf,
+      ),
+    );
+  }
+
+  @override
+  Future<void> discardPercentageChallenge(PercentageChallengeSession session) =>
+      _transaction((db) => _percentageChallengeSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

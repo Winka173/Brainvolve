@@ -15,7 +15,7 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
                        '${ObjectRecallDeck.gameId}', '${NumberRecallDeck.gameId}', '${ColorRecallDeck.gameId}',
                        '${FaceNameDeck.gameId}', '${SoundMemoryDeck.gameId}', '${MemoryPathDeck.gameId}',
                        '${HiddenObjectsDeck.gameId}', '${FlashMemoryDeck.gameId}', '${ReverseSequenceDeck.gameId}',
-                       '${SymbolRecallDeck.gameId}', '${StoryRecallDeck.gameId}', '${WordRecallDeck.gameId}', '${DualMemoryDeck.gameId}', '${VisualSnapshotDeck.gameId}', '${LocationRecallDeck.gameId}', '${MemoryMatrixDeck.gameId}', '${NBackDeck.gameId}', '${SymbolSequenceDeck.gameId}', '${TruthLiesDeck.gameId}', '${ConstraintPuzzleDeck.gameId}', '${CodeBreakerDeck.gameId}', '${BalanceLogicDeck.gameId}', '${OrderPuzzleDeck.gameId}', '${DeductionCardsDeck.gameId}', '${BooleanChallengeDeck.gameId}', '${LogicGatesDeck.gameId}', '${SetTheoryDeck.gameId}', '${ShapeDeductionDeck.gameId}', '${RiverCrossingDeck.gameId}', '${KnightsTourDeck.gameId}', '${DominoLogicDeck.gameId}', '${RuleDiscoveryDeck.gameId}', '${DetectiveLogicDeck.gameId}', '${MovingTargetDeck.gameId}', '${DifferenceHuntDeck.gameId}', '${SymbolScannerDeck.gameId}', '${FocusShiftDeck.gameId}', '${TargetCountingDeck.gameId}', '${IgnoreNoiseDeck.gameId}', '${SelectiveAttentionDeck.gameId}', '${SignalWatchDeck.gameId}', '${TrailConnectDeck.gameId}', '${PeripheralFocusDeck.gameId}', '${VisualFilterDeck.gameId}', '${AttentionSwitchDeck.gameId}', '${DivisionMasterDeck.gameId}', '${NumberBalanceDeck.gameId}', '${EquationBuilderDeck.gameId}', '${MissingNumberDeck.gameId}', '${MathSprintDeck.gameId}', '${FractionMatchDeck.gameId}')
+                       '${SymbolRecallDeck.gameId}', '${StoryRecallDeck.gameId}', '${WordRecallDeck.gameId}', '${DualMemoryDeck.gameId}', '${VisualSnapshotDeck.gameId}', '${LocationRecallDeck.gameId}', '${MemoryMatrixDeck.gameId}', '${NBackDeck.gameId}', '${SymbolSequenceDeck.gameId}', '${TruthLiesDeck.gameId}', '${ConstraintPuzzleDeck.gameId}', '${CodeBreakerDeck.gameId}', '${BalanceLogicDeck.gameId}', '${OrderPuzzleDeck.gameId}', '${DeductionCardsDeck.gameId}', '${BooleanChallengeDeck.gameId}', '${LogicGatesDeck.gameId}', '${SetTheoryDeck.gameId}', '${ShapeDeductionDeck.gameId}', '${RiverCrossingDeck.gameId}', '${KnightsTourDeck.gameId}', '${DominoLogicDeck.gameId}', '${RuleDiscoveryDeck.gameId}', '${DetectiveLogicDeck.gameId}', '${MovingTargetDeck.gameId}', '${DifferenceHuntDeck.gameId}', '${SymbolScannerDeck.gameId}', '${FocusShiftDeck.gameId}', '${TargetCountingDeck.gameId}', '${IgnoreNoiseDeck.gameId}', '${SelectiveAttentionDeck.gameId}', '${SignalWatchDeck.gameId}', '${TrailConnectDeck.gameId}', '${PeripheralFocusDeck.gameId}', '${VisualFilterDeck.gameId}', '${AttentionSwitchDeck.gameId}', '${DivisionMasterDeck.gameId}', '${NumberBalanceDeck.gameId}', '${EquationBuilderDeck.gameId}', '${MissingNumberDeck.gameId}', '${MathSprintDeck.gameId}', '${FractionMatchDeck.gameId}', '${PercentageChallengeDeck.gameId}')
       AND json_type(snapshot, '\$.activeMs') = 'integer'
       AND json_extract(snapshot, '\$.activeMs') BETWEEN 0 AND ${ActiveTrainingClock.maxMilliseconds}
     THEN json_extract(snapshot, '\$.activeMs') END
@@ -457,6 +457,10 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
       ),
       GameDefinition.fractionMatch => (
         score: _fractionMatchSessions._decodeRow(row).replay().points,
+        timed: false,
+      ),
+      GameDefinition.percentageChallenge => (
+        score: _percentageChallengeSessions._decodeRow(row).replay().points,
         timed: false,
       ),
       GameDefinition.shapeSequence => (

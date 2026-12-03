@@ -79,6 +79,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.missingNumber => copy.missingNumberTitle,
     GameDefinition.mathSprint => copy.mathSprintTitle,
     GameDefinition.fractionMatch => copy.fractionMatchTitle,
+    GameDefinition.percentageChallenge => copy.percentageChallengeTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -158,6 +159,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.missingNumber => copy.missingNumberPlay,
     GameDefinition.mathSprint => copy.mathSprintPlay,
     GameDefinition.fractionMatch => copy.fractionMatchPlay,
+    GameDefinition.percentageChallenge => copy.percentageChallengePlay,
   };
 }
 

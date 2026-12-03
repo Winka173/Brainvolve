@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Fifty-one premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. The remaining 79 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Fifty-two premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic and 15 Attention mechanics are implemented. The remaining 78 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -31,6 +31,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MAT07 | Mathematics | Missing Number | Premium, locked | Find a unique missing operand in positive, signed or grouped equations. |
 | MAT08 | Mathematics | Math Sprint | Premium, locked | Complete continuous mixed-operation sprints with optional strict per-problem deadlines. |
 | MAT09 | Mathematics | Fraction Match | Premium, locked | Find exact equivalents across fractions, mixed numbers and decimals. |
+| MAT10 | Mathematics | Percentage Challenge | Premium, locked | Calculate direct and inverse percentages with exact rounding. |
 | ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
@@ -546,6 +547,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Find every representation equal to a target. Starter uses proper fractions, Standard introduces improper fractions and Advanced adds mixed numbers and exact decimals, including a distractor just 0.001 away. [Generator](../lib/games/math/fraction_match_rules.dart) · [Independent rational checks](../test/fraction_match_rules_test.dart)
 - Score v1 counts boards with exactly the right set and reports the correct, missed and extra selections separately. Bars use equally sized wholes. v18 retains the selected cards and exact score. [Transfer proof](../test/fraction_match_storage_test.dart)
 - Chrome independently evaluated eight rendered Advanced boards at 88/100 with one deliberate mismatch. The near-decimal draft recovered. Keyboard entry, Vietnamese decimal punctuation and the Android release lock passed. [Graded board](audit-evidence/preview-fraction-match-review-en.png) · [Vietnamese practice](audit-evidence/preview-fraction-match-practice-vi-dark.png)
+
+## MAT10 Percentage Challenge
+
+- Find a portion, calculate or reverse an increase or decrease, and find a percentage rate. Every Advanced deck includes a midpoint case. [Exact rational formulas](../lib/games/math/percentage_challenge_rules.dart) · [Independent rounding checks](../test/percentage_challenge_rules_test.dart)
+- Score v1 requires the exact result rounded to two decimal places with midpoint rounding up. Review shows the underlying fraction and worked calculation. v18 preserves decimal drafts. [Transfer](../test/percentage_challenge_storage_test.dart)
+- Chrome independently solved twelve rendered problems at 92/100 with one deliberate error and recovered the draft. Vietnamese at 200% verified the localized comma and midpoint. Android verified the release lock. [Recovered draft](audit-evidence/preview-percentage-challenge-recovered-en.png) · [Midpoint review](audit-evidence/preview-percentage-challenge-practice-vi-dark.png)
 
 ## MUL01 Dual Task
 

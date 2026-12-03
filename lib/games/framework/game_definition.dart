@@ -62,6 +62,7 @@ import '../math/equation_builder_rules.dart';
 import '../math/missing_number_rules.dart';
 import '../math/math_sprint_rules.dart';
 import '../math/fraction_match_rules.dart';
+import '../math/percentage_challenge_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -850,6 +851,16 @@ enum GameDefinition {
     generatorVersion: FractionMatchDeck.generatorVersion,
     scoreVersion: FractionMatchRun.scoreVersion,
     cues: {GameCue.number, GameCue.shape},
+    dailyTraining: false,
+  ),
+  percentageChallenge(
+    PercentageChallengeDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.math,
+    secondary: {SkillAxis.logic},
+    generatorVersion: PercentageChallengeDeck.generatorVersion,
+    scoreVersion: PercentageChallengeRun.scoreVersion,
+    cues: {GameCue.number, GameCue.glyph},
     dailyTraining: false,
   );
 

@@ -4090,5 +4090,129 @@
         "type": "int"
       }
     }
-  }
+  },
+  "percentageChallengeTitle": "Percentage Challenge",
+  "percentageChallengePlay": "Play Percentage Challenge",
+  "percentageChallengeIntro": "Calculate a percentage of a value, the result of a change, or the original value before a change.",
+  "percentageChallengeResult": "Percentage Challenge results",
+  "percentageChallengeScopeStarter": "{rounds} problems · percentages of a value",
+  "@percentageChallengeScopeStarter": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "percentageChallengeScopeStandard": "{rounds} problems · percentages, increases and decreases",
+  "@percentageChallengeScopeStandard": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "percentageChallengeScopeAdvanced": "{rounds} problems · direct and reverse percentages",
+  "@percentageChallengeScopeAdvanced": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "percentageChallengePortion": "What is {percent}% of {amount}?",
+  "@percentageChallengePortion": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "percentageChallengeIncrease": "What is {amount} after a {percent}% increase?",
+  "@percentageChallengeIncrease": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "percentageChallengeDecrease": "What is {amount} after a {percent}% decrease?",
+  "@percentageChallengeDecrease": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "percentageChallengeRate": "What percentage is {part} of {amount}?",
+  "@percentageChallengeRate": {
+    "placeholders": {
+      "part": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "percentageChallengeBeforeIncrease": "The value is {amount} after a {percent}% increase. What was the original value?",
+  "@percentageChallengeBeforeIncrease": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "percentageChallengeBeforeDecrease": "The value is {amount} after a {percent}% decrease. What was the original value?",
+  "@percentageChallengeBeforeDecrease": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "percentageChallengeRounding": "Round to the nearest hundredth. If the value is exactly halfway, round up.",
+  "percentageChallengeAnswer": "Answer · {value}",
+  "@percentageChallengeAnswer": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "percentageChallengePicked": "You entered {value}.",
+  "@percentageChallengePicked": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "percentageChallengeSeparator": ".",
+  "percentageChallengeDecimal": "Decimal point",
+  "percentageChallengeBlank": "Enter an answer",
+  "percentageChallengeDraft": "Your answer · {value}",
+  "@percentageChallengeDraft": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "percentageChallengeDelete": "Delete digit",
+  "percentageChallengeCheck": "Check answer"
 }
