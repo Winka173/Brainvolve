@@ -626,6 +626,12 @@ final _tangramSessions = _ReferenceSessions(
   const TangramConflict(),
 );
 
+final _shapeAssemblySessions = _ReferenceSessions(
+  ShapeAssemblyDeck.gameId,
+  ShapeAssemblySession.decode,
+  const ShapeAssemblyConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

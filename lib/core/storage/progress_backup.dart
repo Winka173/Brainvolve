@@ -163,6 +163,8 @@ import '../../games/spatial/paper_folding_rules.dart';
 import '../../games/spatial/paper_folding_session.dart';
 import '../../games/spatial/tangram_rules.dart';
 import '../../games/spatial/tangram_session.dart';
+import '../../games/spatial/shape_assembly_rules.dart';
+import '../../games/spatial/shape_assembly_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -302,6 +304,7 @@ final class ProgressBackup {
     Iterable<MirrorImageSession>? mirrorImageSessions,
     Iterable<PaperFoldingSession>? paperFoldingSessions,
     Iterable<TangramSession>? tangramSessions,
+    Iterable<ShapeAssemblySession>? shapeAssemblySessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -396,6 +399,7 @@ final class ProgressBackup {
          mirrorImageSessions,
          paperFoldingSessions,
          tangramSessions,
+         shapeAssemblySessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -487,6 +491,7 @@ final class ProgressBackup {
              mirrorImageSessions != null ||
              paperFoldingSessions != null ||
              tangramSessions != null ||
+             shapeAssemblySessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -582,7 +587,8 @@ final class ProgressBackup {
     Iterable<FinancialMathSession>? financialMathSessions,
     Iterable<MirrorImageSession>? mirrorImageSessions,
     Iterable<PaperFoldingSession>? paperFoldingSessions,
-    Iterable<TangramSession>? tangramSessions, {
+    Iterable<TangramSession>? tangramSessions,
+    Iterable<ShapeAssemblySession>? shapeAssemblySessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -757,6 +763,9 @@ final class ProgressBackup {
        tangramSessions = tangramSessions == null
            ? null
            : List.unmodifiable(tangramSessions),
+       shapeAssemblySessions = shapeAssemblySessions == null
+           ? null
+           : List.unmodifiable(shapeAssemblySessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1010,6 +1019,7 @@ final class ProgressBackup {
     MirrorImageDeck.gameId,
     PaperFoldingDeck.gameId,
     TangramDeck.gameId,
+    ShapeAssemblyDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1115,6 +1125,7 @@ final class ProgressBackup {
   final List<MirrorImageSession>? mirrorImageSessions;
   final List<PaperFoldingSession>? paperFoldingSessions;
   final List<TangramSession>? tangramSessions;
+  final List<ShapeAssemblySession>? shapeAssemblySessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1230,6 +1241,7 @@ final class ProgressBackup {
     MirrorImageDeck.gameId: ?mirrorImageSessions,
     PaperFoldingDeck.gameId: ?paperFoldingSessions,
     TangramDeck.gameId: ?tangramSessions,
+    ShapeAssemblyDeck.gameId: ?shapeAssemblySessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1520,6 +1532,7 @@ final class ProgressBackup {
     final mirrorImageSessions = <MirrorImageSession>[];
     final paperFoldingSessions = <PaperFoldingSession>[];
     final tangramSessions = <TangramSession>[];
+    final shapeAssemblySessions = <ShapeAssemblySession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -1913,6 +1926,10 @@ final class ProgressBackup {
         tangramSessions.add(TangramSession.decode(value));
         continue;
       }
+      if (value['game'] == ShapeAssemblyDeck.gameId) {
+        shapeAssemblySessions.add(ShapeAssemblySession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -2099,6 +2116,7 @@ final class ProgressBackup {
       games.contains(MirrorImageDeck.gameId) ? mirrorImageSessions : null,
       games.contains(PaperFoldingDeck.gameId) ? paperFoldingSessions : null,
       games.contains(TangramDeck.gameId) ? tangramSessions : null,
+      games.contains(ShapeAssemblyDeck.gameId) ? shapeAssemblySessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

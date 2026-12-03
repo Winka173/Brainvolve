@@ -93,6 +93,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.mirrorImage => copy.mirrorImageTitle,
     GameDefinition.paperFolding => copy.paperFoldingTitle,
     GameDefinition.tangram => copy.tangramTitle,
+    GameDefinition.shapeAssembly => copy.shapeAssemblyTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -186,6 +187,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.mirrorImage => copy.mirrorImagePlay,
     GameDefinition.paperFolding => copy.paperFoldingPlay,
     GameDefinition.tangram => copy.tangramPlay,
+    GameDefinition.shapeAssembly => copy.shapeAssemblyPlay,
   };
 }
 

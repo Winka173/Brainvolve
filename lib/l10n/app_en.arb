@@ -5877,5 +5877,141 @@
         "type": "String"
       }
     }
-  }
+  },
+  "shapeAssemblyTitle": "Shape Assembly",
+  "shapeAssemblyPlay": "Rebuild a marked mosaic",
+  "shapeAssemblyIntro": "Rebuild the reference mosaic with the given pieces. Rotate each piece until every symbol, dot count and arrow direction lines up.",
+  "shapeAssemblyResult": "Shape Assembly result",
+  "shapeAssemblyScope": "{rounds} mosaics · {size} × {size} · {pieces} pieces",
+  "@shapeAssemblyScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      },
+      "pieces": {
+        "type": "int"
+      }
+    }
+  },
+  "shapeAssemblySummary": "Correctly placed squares · {covered}/{total}",
+  "@shapeAssemblySummary": {
+    "placeholders": {
+      "covered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shapeAssemblyComplete": "Mosaic completed",
+  "shapeAssemblyIncomplete": "Part of the mosaic is uncovered",
+  "shapeAssemblyPrompt": "Rebuild the mosaic",
+  "shapeAssemblyProgress": "Pieces placed · {placed}/{total}",
+  "@shapeAssemblyProgress": {
+    "placeholders": {
+      "placed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shapeAssemblyPiece": "Piece {index} · {state} · {description}",
+  "@shapeAssemblyPiece": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "state": {
+        "type": "String"
+      },
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "shapeAssemblyPlaced": "placed",
+  "shapeAssemblyAvailable": "available",
+  "shapeAssemblyActive": "Piece {index} · {degrees} degrees",
+  "@shapeAssemblyActive": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
+  "shapeAssemblyTryPlacement": "Turn the piece or choose another anchor to align the marks.",
+  "shapeAssemblyAnchor": "Choose the top-left square for the current piece.",
+  "shapeAssemblyRotate": "Turn clockwise",
+  "shapeAssemblyRemove": "Remove piece",
+  "shapeAssemblyCheck": "Check assembly",
+  "shapeAssemblyCircle": "circle",
+  "shapeAssemblySquare": "square",
+  "shapeAssemblyDiamond": "diamond",
+  "shapeAssemblyUp": "triangle up",
+  "shapeAssemblyRight": "triangle right",
+  "shapeAssemblyDown": "triangle down",
+  "shapeAssemblyLeft": "triangle left",
+  "shapeAssemblyMark": "{kind} with {dots} dots",
+  "@shapeAssemblyMark": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "dots": {
+        "type": "int"
+      }
+    }
+  },
+  "shapeAssemblyCell": "Row {row}, column {column} · {mark}",
+  "@shapeAssemblyCell": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "mark": {
+        "type": "String"
+      }
+    }
+  },
+  "shapeAssemblyTarget": "Reference mosaic",
+  "shapeAssemblyReference": "Target mosaic · {description}",
+  "@shapeAssemblyReference": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "shapeAssemblyBoard": "Your assembly",
+  "shapeAssemblyAnchorCell": "Anchor row {row}, column {column} · {mark} · {state}",
+  "@shapeAssemblyAnchorCell": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "mark": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "shapeAssemblyFilled": "covered",
+  "shapeAssemblyBlank": "empty"
 }

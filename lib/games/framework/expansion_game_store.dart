@@ -72,6 +72,7 @@ import '../math/financial_math_session.dart';
 import '../spatial/mirror_image_session.dart';
 import '../spatial/paper_folding_session.dart';
 import '../spatial/tangram_session.dart';
+import '../spatial/shape_assembly_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -160,4 +161,5 @@ abstract interface class ExpansionGameStore
         FinancialMathStore,
         MirrorImageStore,
         PaperFoldingStore,
-        TangramStore {}
+        TangramStore,
+        ShapeAssemblyStore {}

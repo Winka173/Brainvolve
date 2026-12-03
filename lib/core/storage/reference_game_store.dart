@@ -4151,6 +4151,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _tangramSessions.discard(db, session));
 
   @override
+  Future<ShapeAssemblySession?> activeShapeAssembly() async =>
+      _shapeAssemblySessions.active(await _connect());
+
+  @override
+  Future<ShapeAssemblySession?> latestShapeAssembly() async =>
+      _shapeAssemblySessions.latest(await _connect());
+
+  @override
+  Future<ShapeAssemblySession> startShapeAssembly({
+    required int seed,
+    required ShapeAssemblyTier tier,
+  }) => _transaction(
+    (db) => _shapeAssemblySessions.begin(
+      db,
+      (id) => ShapeAssemblySession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<ShapeAssemblySession> saveShapeAssembly(
+    ShapeAssemblySession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _shapeAssemblySessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<ShapeAssemblySession> saveShapeAssemblyTime(
+    ShapeAssemblySession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _shapeAssemblySessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardShapeAssembly(ShapeAssemblySession session) =>
+      _transaction((db) => _shapeAssemblySessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 
