@@ -69,6 +69,7 @@ import '../math/mental_arithmetic_rules.dart';
 import '../math/number_sorting_rules.dart';
 import '../math/target_number_rules.dart';
 import '../math/prime_hunter_rules.dart';
+import '../math/math_matrix_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -927,6 +928,16 @@ enum GameDefinition {
     generatorVersion: PrimeHunterDeck.generatorVersion,
     scoreVersion: PrimeHunterRun.scoreVersion,
     cues: {GameCue.number},
+    dailyTraining: false,
+  ),
+  mathMatrix(
+    MathMatrixDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.math,
+    secondary: {SkillAxis.logic},
+    generatorVersion: MathMatrixDeck.generatorVersion,
+    scoreVersion: MathMatrixRun.scoreVersion,
+    cues: {GameCue.number, GameCue.position},
     dailyTraining: false,
   );
 

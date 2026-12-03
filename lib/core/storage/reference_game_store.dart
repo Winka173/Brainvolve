@@ -3759,6 +3759,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _primeHunterSessions.discard(db, session));
 
   @override
+  Future<MathMatrixSession?> activeMathMatrix() async =>
+      _mathMatrixSessions.active(await _connect());
+
+  @override
+  Future<MathMatrixSession?> latestMathMatrix() async =>
+      _mathMatrixSessions.latest(await _connect());
+
+  @override
+  Future<MathMatrixSession> startMathMatrix({
+    required int seed,
+    required MathMatrixTier tier,
+  }) => _transaction(
+    (db) => _mathMatrixSessions.begin(
+      db,
+      (id) => MathMatrixSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<MathMatrixSession> saveMathMatrix(
+    MathMatrixSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _mathMatrixSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<MathMatrixSession> saveMathMatrixTime(
+    MathMatrixSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _mathMatrixSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardMathMatrix(MathMatrixSession session) =>
+      _transaction((db) => _mathMatrixSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

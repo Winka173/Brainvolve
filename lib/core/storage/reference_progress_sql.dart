@@ -584,6 +584,12 @@ final _primeHunterSessions = _ReferenceSessions(
   const PrimeHunterConflict(),
 );
 
+final _mathMatrixSessions = _ReferenceSessions(
+  MathMatrixDeck.gameId,
+  MathMatrixSession.decode,
+  const MathMatrixConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

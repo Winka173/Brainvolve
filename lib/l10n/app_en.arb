@@ -4871,5 +4871,134 @@
       }
     }
   },
-  "primeHunterOne": "One is neither prime nor composite."
+  "primeHunterOne": "One is neither prime nor composite.",
+  "mathMatrixTitle": "Math Matrix",
+  "mathMatrixPlay": "Practise arithmetic matrices",
+  "mathMatrixIntro": "Fill the blank cells so every row and column adds up to its given total. Advanced matrices also use diagonal sums.",
+  "mathMatrixResult": "Math Matrix result",
+  "mathMatrixScope": "{rounds} matrices · {size} × {size} · {holes} blanks",
+  "@mathMatrixScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      },
+      "holes": {
+        "type": "int"
+      }
+    }
+  },
+  "mathMatrixSummary": "Exact matrices · {wins}/{total}. Correct cells · {cells}/{checked}.",
+  "@mathMatrixSummary": {
+    "placeholders": {
+      "wins": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "cells": {
+        "type": "int"
+      },
+      "checked": {
+        "type": "int"
+      }
+    }
+  },
+  "mathMatrixPrompt": "Complete the matrix",
+  "mathMatrixRule": "Column sums are at the top. Row sums are on the right.",
+  "mathMatrixRowSum": "Row {row} sum · {value}",
+  "@mathMatrixRowSum": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "mathMatrixColumnSum": "Column {column} sum · {value}",
+  "@mathMatrixColumnSum": {
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "mathMatrixDiagonals": "Diagonal from top left · {falling}. Diagonal from top right · {rising}.",
+  "@mathMatrixDiagonals": {
+    "placeholders": {
+      "falling": {
+        "type": "String"
+      },
+      "rising": {
+        "type": "String"
+      }
+    }
+  },
+  "mathMatrixCell": "Row {row}, column {column} · {value}",
+  "@mathMatrixCell": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "mathMatrixDraft": "Editing row {row}, column {column} · {value}",
+  "@mathMatrixDraft": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "mathMatrixBlank": "empty",
+  "mathMatrixProgress": "Cells filled · {filled}/{total}",
+  "@mathMatrixProgress": {
+    "placeholders": {
+      "filled": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "mathMatrixCheck": "Check matrix",
+  "mathMatrixCorrect": "All cells are correct.",
+  "mathMatrixCorrection": "Row {row}, column {column} · you entered {entered}. Correct value · {correct}.",
+  "@mathMatrixCorrection": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "entered": {
+        "type": "String"
+      },
+      "correct": {
+        "type": "String"
+      }
+    }
+  }
 }

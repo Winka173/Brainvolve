@@ -65,6 +65,7 @@ import '../math/mental_arithmetic_session.dart';
 import '../math/number_sorting_session.dart';
 import '../math/target_number_session.dart';
 import '../math/prime_hunter_session.dart';
+import '../math/math_matrix_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -146,4 +147,5 @@ abstract interface class ExpansionGameStore
         MentalArithmeticStore,
         NumberSortingStore,
         TargetNumberStore,
-        PrimeHunterStore {}
+        PrimeHunterStore,
+        MathMatrixStore {}

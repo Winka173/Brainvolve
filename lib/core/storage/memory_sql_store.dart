@@ -151,6 +151,8 @@ import '../../games/math/target_number_rules.dart';
 import '../../games/math/target_number_session.dart';
 import '../../games/math/prime_hunter_rules.dart';
 import '../../games/math/prime_hunter_session.dart';
+import '../../games/math/math_matrix_rules.dart';
+import '../../games/math/math_matrix_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -434,6 +436,7 @@ final class MemorySqlStore
       numberSortingSessions: await _numberSortingSessions.export(db),
       targetNumberSessions: await _targetNumberSessions.export(db),
       primeHunterSessions: await _primeHunterSessions.export(db),
+      mathMatrixSessions: await _mathMatrixSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -790,6 +793,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<PrimeHunterSession>,
     );
+    final mathMatrix = await _mathMatrixSessions.restore(
+      db,
+      backup.mathMatrixSessions,
+      mode,
+      _shouldAdvanceOrdered<MathMatrixSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1050,6 +1059,7 @@ final class MemorySqlStore
       numberSorting,
       targetNumber,
       primeHunter,
+      mathMatrix,
       dual,
       assessment,
     ];
