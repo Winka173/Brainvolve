@@ -2,6 +2,7 @@ import 'package:cognivia/games/spatial/mirror_image_screen.dart';
 import 'package:cognivia/games/spatial/paper_folding_screen.dart';
 import 'package:cognivia/games/spatial/tangram_screen.dart';
 import 'package:cognivia/games/spatial/shape_assembly_screen.dart';
+import 'package:cognivia/games/spatial/perspective_match_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -15,6 +16,7 @@ void main() => runPremiumGamePreview(
     'SPA04' => PaperFoldingScreen(initialSeed: 61, store: store),
     'SPA05' => TangramScreen(initialSeed: 61, store: store),
     'SPA06' => ShapeAssemblyScreen(initialSeed: 61, store: store),
+    'SPA07' => PerspectiveMatchScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(
       game,
       'game',

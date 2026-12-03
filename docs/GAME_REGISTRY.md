@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Sixty-six premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 64 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Sixty-seven premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 63 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -46,6 +46,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | SPA04 | Spatial | Paper Folding | Premium, locked | Predict unfolded holes by simulating folds and punches through stacked layers. |
 | SPA05 | Spatial | Tangram | Premium, locked | Cover an original silhouette exactly with three to seven geometric pieces. |
 | SPA06 | Spatial | Shape Assembly | Premium, locked | Reconstruct a textured mosaic by matching positions, symbols and orientations. |
+| SPA07 | Spatial | Perspective Match | Premium, locked | Inspect an isometric stack and identify its exact silhouette from a named viewpoint. |
 | ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
@@ -651,6 +652,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Rotate connected pieces to match a reference mosaic. Dot counts supplement colors, and the Advanced triangle glyph preserves its direction through each rotation. [Independent geometry](../test/shape_assembly_rules_test.dart)
 - Score v1 measures valid covered squares. Incorrect or overlapping placements are rejected. v18 preserves confirmed positions and the next piece's orientation. [Transfer](../test/shape_assembly_storage_test.dart)
 - Chrome independently solved six rendered layouts and matched 83/100 after a deliberately empty round. Keyboard, exact rotation recovery, Vietnamese at 200% and Android release locking passed. [Correct mosaic](audit-evidence/preview-shape-assembly-complete-en.png)
+
+## SPA07 Perspective Match
+
+- Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
+- Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
+- Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
 
 ## MUL01 Dual Task
 

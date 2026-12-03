@@ -6013,5 +6013,122 @@
     }
   },
   "shapeAssemblyFilled": "covered",
-  "shapeAssemblyBlank": "empty"
+  "shapeAssemblyBlank": "empty",
+  "perspectiveMatchTitle": "Perspective Match",
+  "perspectiveMatchPlay": "Match a model to its view",
+  "perspectiveMatchIntro": "Choose the outline that matches the model from the requested viewpoint. Rotate the model or inspect the original stack heights.",
+  "perspectiveMatchResult": "Perspective Match result",
+  "perspectiveMatchScope": "{rounds} models · {views} viewpoints · {choices} choices",
+  "@perspectiveMatchScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "views": {
+        "type": "int"
+      },
+      "choices": {
+        "type": "int"
+      }
+    }
+  },
+  "perspectiveMatchSummary": "Correct views · {hits}/{total}",
+  "@perspectiveMatchSummary": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "perspectiveMatchPrompt": "Choose the {view} view",
+  "@perspectiveMatchPrompt": {
+    "placeholders": {
+      "view": {
+        "type": "String"
+      }
+    }
+  },
+  "perspectiveMatchFront": "front",
+  "perspectiveMatchRight": "right",
+  "perspectiveMatchTop": "top",
+  "perspectiveMatchBack": "back",
+  "perspectiveMatchLeft": "left",
+  "perspectiveMatchModel": "Isometric model on a {side} by {side} base, turned {angle} degrees",
+  "@perspectiveMatchModel": {
+    "placeholders": {
+      "side": {
+        "type": "int"
+      },
+      "angle": {
+        "type": "int"
+      }
+    }
+  },
+  "perspectiveMatchOrientationLegend": "Solid edge marks the original front. Dashed edge marks the original right side.",
+  "perspectiveMatchCamera": "Model rotation · {angle} degrees",
+  "@perspectiveMatchCamera": {
+    "placeholders": {
+      "angle": {
+        "type": "int"
+      }
+    }
+  },
+  "perspectiveMatchRotate": "Rotate model",
+  "perspectiveMatchViewModel": "View 3D model",
+  "perspectiveMatchInspect": "Inspect stack heights",
+  "perspectiveMatchOriginalHeights": "Original stack heights. Front edge is at the bottom.",
+  "perspectiveMatchHeight": "Row {row}, column {column} · height {height}",
+  "@perspectiveMatchHeight": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "perspectiveMatchTopRule": "The top view shows each ground square with at least one cube.",
+  "perspectiveMatchSideRule": "A face appears when a cube anywhere along that line of sight blocks it.",
+  "perspectiveMatchCorrect": "Correct view {option}",
+  "@perspectiveMatchCorrect": {
+    "placeholders": {
+      "option": {
+        "type": "int"
+      }
+    }
+  },
+  "perspectiveMatchPicked": "Your choice {option}",
+  "@perspectiveMatchPicked": {
+    "placeholders": {
+      "option": {
+        "type": "int"
+      }
+    }
+  },
+  "perspectiveMatchChoice": "Option {option}",
+  "@perspectiveMatchChoice": {
+    "placeholders": {
+      "option": {
+        "type": "int"
+      }
+    }
+  },
+  "perspectiveMatchCell": "row {row}, column {column}",
+  "@perspectiveMatchCell": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  }
 }

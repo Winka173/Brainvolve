@@ -165,6 +165,8 @@ import '../../games/spatial/tangram_rules.dart';
 import '../../games/spatial/tangram_session.dart';
 import '../../games/spatial/shape_assembly_rules.dart';
 import '../../games/spatial/shape_assembly_session.dart';
+import '../../games/spatial/perspective_match_rules.dart';
+import '../../games/spatial/perspective_match_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -305,6 +307,7 @@ final class ProgressBackup {
     Iterable<PaperFoldingSession>? paperFoldingSessions,
     Iterable<TangramSession>? tangramSessions,
     Iterable<ShapeAssemblySession>? shapeAssemblySessions,
+    Iterable<PerspectiveMatchSession>? perspectiveMatchSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -400,6 +403,7 @@ final class ProgressBackup {
          paperFoldingSessions,
          tangramSessions,
          shapeAssemblySessions,
+         perspectiveMatchSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -492,6 +496,7 @@ final class ProgressBackup {
              paperFoldingSessions != null ||
              tangramSessions != null ||
              shapeAssemblySessions != null ||
+             perspectiveMatchSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -588,7 +593,8 @@ final class ProgressBackup {
     Iterable<MirrorImageSession>? mirrorImageSessions,
     Iterable<PaperFoldingSession>? paperFoldingSessions,
     Iterable<TangramSession>? tangramSessions,
-    Iterable<ShapeAssemblySession>? shapeAssemblySessions, {
+    Iterable<ShapeAssemblySession>? shapeAssemblySessions,
+    Iterable<PerspectiveMatchSession>? perspectiveMatchSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -766,6 +772,9 @@ final class ProgressBackup {
        shapeAssemblySessions = shapeAssemblySessions == null
            ? null
            : List.unmodifiable(shapeAssemblySessions),
+       perspectiveMatchSessions = perspectiveMatchSessions == null
+           ? null
+           : List.unmodifiable(perspectiveMatchSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1020,6 +1029,7 @@ final class ProgressBackup {
     PaperFoldingDeck.gameId,
     TangramDeck.gameId,
     ShapeAssemblyDeck.gameId,
+    PerspectiveMatchDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1126,6 +1136,7 @@ final class ProgressBackup {
   final List<PaperFoldingSession>? paperFoldingSessions;
   final List<TangramSession>? tangramSessions;
   final List<ShapeAssemblySession>? shapeAssemblySessions;
+  final List<PerspectiveMatchSession>? perspectiveMatchSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1242,6 +1253,7 @@ final class ProgressBackup {
     PaperFoldingDeck.gameId: ?paperFoldingSessions,
     TangramDeck.gameId: ?tangramSessions,
     ShapeAssemblyDeck.gameId: ?shapeAssemblySessions,
+    PerspectiveMatchDeck.gameId: ?perspectiveMatchSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1533,6 +1545,7 @@ final class ProgressBackup {
     final paperFoldingSessions = <PaperFoldingSession>[];
     final tangramSessions = <TangramSession>[];
     final shapeAssemblySessions = <ShapeAssemblySession>[];
+    final perspectiveMatchSessions = <PerspectiveMatchSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -1930,6 +1943,10 @@ final class ProgressBackup {
         shapeAssemblySessions.add(ShapeAssemblySession.decode(value));
         continue;
       }
+      if (value['game'] == PerspectiveMatchDeck.gameId) {
+        perspectiveMatchSessions.add(PerspectiveMatchSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -2117,6 +2134,9 @@ final class ProgressBackup {
       games.contains(PaperFoldingDeck.gameId) ? paperFoldingSessions : null,
       games.contains(TangramDeck.gameId) ? tangramSessions : null,
       games.contains(ShapeAssemblyDeck.gameId) ? shapeAssemblySessions : null,
+      games.contains(PerspectiveMatchDeck.gameId)
+          ? perspectiveMatchSessions
+          : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

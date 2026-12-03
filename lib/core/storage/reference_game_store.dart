@@ -4207,6 +4207,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _shapeAssemblySessions.discard(db, session));
 
   @override
+  Future<PerspectiveMatchSession?> activePerspectiveMatch() async =>
+      _perspectiveMatchSessions.active(await _connect());
+
+  @override
+  Future<PerspectiveMatchSession?> latestPerspectiveMatch() async =>
+      _perspectiveMatchSessions.latest(await _connect());
+
+  @override
+  Future<PerspectiveMatchSession> startPerspectiveMatch({
+    required int seed,
+    required PerspectiveMatchTier tier,
+  }) => _transaction(
+    (db) => _perspectiveMatchSessions.begin(
+      db,
+      (id) => PerspectiveMatchSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<PerspectiveMatchSession> savePerspectiveMatch(
+    PerspectiveMatchSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) =>
+          _perspectiveMatchSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<PerspectiveMatchSession> savePerspectiveMatchTime(
+    PerspectiveMatchSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) =>
+          _perspectiveMatchSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardPerspectiveMatch(PerspectiveMatchSession session) =>
+      _transaction((db) => _perspectiveMatchSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

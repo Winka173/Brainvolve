@@ -320,6 +320,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.paperFolding ||
       GameDefinition.tangram ||
       GameDefinition.shapeAssembly ||
+      GameDefinition.perspectiveMatch ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

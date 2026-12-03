@@ -632,6 +632,12 @@ final _shapeAssemblySessions = _ReferenceSessions(
   const ShapeAssemblyConflict(),
 );
 
+final _perspectiveMatchSessions = _ReferenceSessions(
+  PerspectiveMatchDeck.gameId,
+  PerspectiveMatchSession.decode,
+  const PerspectiveMatchConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

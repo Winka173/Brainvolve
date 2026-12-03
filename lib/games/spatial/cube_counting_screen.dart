@@ -1,11 +1,10 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import 'cube_counting_rules.dart';
 import 'cube_counting_session.dart';
+import 'cube_structure_painter.dart';
 
 class CubeCountingScreen extends StatelessWidget {
   const CubeCountingScreen({
@@ -106,7 +105,7 @@ class _CubeBoardState extends State<_CubeBoard> {
               height: 235,
               child: _layer == 0
                   ? CustomPaint(
-                      painter: _StructurePainter(puzzle, _turn, colors),
+                      painter: CubeStructurePainter(puzzle, _turn, colors),
                       size: Size.infinite,
                     )
                   : Center(
@@ -231,76 +230,4 @@ class _LayerView extends StatelessWidget {
       ],
     );
   }
-}
-
-class _StructurePainter extends CustomPainter {
-  const _StructurePainter(this.puzzle, this.turn, this.colors);
-
-  final CubeCountingPuzzle puzzle;
-  final int turn;
-  final ColorScheme colors;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (size.isEmpty) return;
-    final side = puzzle.side;
-    final unit = math.min(
-      size.width / (side * 2 + 1),
-      (size.height - 22) / (puzzle.height + side * 0.9),
-    );
-    final origin = Offset(
-      size.width / 2,
-      (size.height - (puzzle.height + side * 0.9) * unit) / 2 +
-          puzzle.height * unit,
-    );
-    Offset project(int x, int y, int z) =>
-        origin + Offset((x - y) * unit, ((x + y) * 0.45 - z) * unit);
-    final outline = Paint()
-      ..color = colors.outline
-      ..style = PaintingStyle.stroke
-      ..strokeJoin = StrokeJoin.round
-      ..strokeWidth = 1.1;
-
-    void face(List<Offset> corners, Color color) {
-      final path = Path()..addPolygon(corners, true);
-      canvas.drawPath(path, Paint()..color = color);
-      canvas.drawPath(path, outline);
-    }
-
-    for (var row = 0; row < side; row++) {
-      for (var col = 0; col < side; col++) {
-        face([
-          project(col, row, 0),
-          project(col + 1, row, 0),
-          project(col + 1, row + 1, 0),
-          project(col, row + 1, 0),
-        ], colors.surfaceContainerHighest);
-      }
-    }
-    for (var depth = 0; depth <= 2 * (side - 1); depth++) {
-      for (var row = 0; row < side; row++) {
-        final col = depth - row;
-        if (col < 0 || col >= side) continue;
-        final h = puzzle.heights[puzzle.rotatedIndex(row, col, turn)];
-        for (var z = 1; z <= h; z++) {
-          final a = project(col, row, z);
-          final b = project(col + 1, row, z);
-          final c = project(col + 1, row + 1, z);
-          final d = project(col, row + 1, z);
-          final e = project(col + 1, row, z - 1);
-          final f = project(col + 1, row + 1, z - 1);
-          final g = project(col, row + 1, z - 1);
-          face([d, c, f, g], colors.secondaryContainer);
-          face([b, c, f, e], colors.tertiaryContainer);
-          face([a, b, c, d], colors.primaryContainer);
-        }
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_StructurePainter oldDelegate) =>
-      oldDelegate.puzzle != puzzle ||
-      oldDelegate.turn != turn ||
-      oldDelegate.colors != colors;
 }
