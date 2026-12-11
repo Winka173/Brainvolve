@@ -125,6 +125,7 @@ import '../multitasking/signal_manager_session.dart';
 import '../multitasking/memory_reaction_session.dart';
 import '../multitasking/control_center_session.dart';
 import '../language/synonym_match_session.dart';
+import '../language/antonym_match_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -266,4 +267,5 @@ abstract interface class ExpansionGameStore
         SignalManagerStore,
         MemoryReactionStore,
         ControlCenterStore,
-        SynonymMatchStore {}
+        SynonymMatchStore,
+        AntonymMatchStore {}

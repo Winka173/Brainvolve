@@ -1,0 +1,52 @@
+{
+ "antonymMatchTitle": {
+  "en": "Antonym Match",
+  "vi": "Ghép từ trái nghĩa"
+ },
+ "antonymMatchPlay": {
+  "en": "Pick the word with the opposite meaning",
+  "vi": "Chọn từ có nghĩa trái ngược"
+ },
+ "antonymMatchIntro": {
+  "en": "Each round shows a word. Pick the one choice that means the opposite in everyday use. The other choices belong to different pairs.",
+  "vi": "Mỗi lượt hiện một từ. Hãy chọn phương án có nghĩa trái ngược trong cách dùng hằng ngày. Các phương án khác thuộc cặp khác."
+ },
+ "antonymMatchResult": {
+  "en": "Antonym Match complete",
+  "vi": "Đã hoàn thành lượt ghép từ trái nghĩa"
+ },
+ "antonymMatchSummary": {
+  "en": "{correct} of {rounds} opposites matched",
+  "vi": "Ghép đúng {correct}/{rounds} từ trái nghĩa",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "antonymMatchScope": {
+  "en": "{rounds} words · {choices} choices",
+  "vi": "{rounds} từ · {choices} phương án",
+  "args": [
+   "rounds",
+   "choices"
+  ]
+ },
+ "antonymMatchPrompt": {
+  "en": "Which word means the opposite?",
+  "vi": "Từ nào trái nghĩa?"
+ },
+ "antonymMatchAnswer": {
+  "en": "{word} is the opposite of {answer}.",
+  "vi": "{word} trái nghĩa với {answer}.",
+  "meta": {
+   "placeholders": {
+    "word": {
+     "type": "String"
+    },
+    "answer": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

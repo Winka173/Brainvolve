@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred eighteen premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 12 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred nineteen premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 11 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -147,6 +147,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MUL08 | Multitasking | Memory & Reaction | Premium, locked | React to arrows while remembering their symbols, with recall and reaction scored separately. |
 | MUL10 | Multitasking | Control Center | Premium, locked | Service one abstract subsystem per tick so none reaches its limit before the shift ends. |
 | LAN03 | Language | Synonym Match | Premium, locked | Pick the word with the same everyday meaning, in English or Vietnamese authored groups awaiting native review. |
+| LAN04 | Language | Antonym Match | Premium, locked | Pick the word with the opposite everyday meaning, from authored English or Vietnamese pairs awaiting native review. |
 
 ## MEM01 Memory Grid
 
@@ -709,6 +710,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## LAN04 Antonym Match
+
+- The player chooses the content language first, as in Synonym Match, then picks the one choice with the opposite everyday meaning of each word. Starter, Standard and Advanced use 8, 10 and 12 words with 3, 4 and 4 choices. Answers come from 45 authored opposite pairs in each language. No word belongs to two pairs, and every distractor comes from a different pair, so exactly one choice is the target's opposite. The content is authored and still needs independent native-speaker review before production; the screen says so. [Content and deck checks](../test/antonym_match_rules_test.dart)
+- A screen reader hears the word and each choice, and review states the opposite pair. Score v1 is the percentage of words matched. v18 restores the content language and answers. [Transfer](../test/antonym_match_storage_test.dart)
+- Chrome matched twelve announced Advanced English words from pairs read independently from the content file, chose once by keyboard, and scored 92/100 after a deliberate miss. Reload restored the round. Vietnamese practice at 200% in the dark theme used the Vietnamese pairs, and Android release locking passed. [Matched opposite](audit-evidence/preview-antonym-match-correct-en.png)
 
 ## LAN03 Synonym Match
 

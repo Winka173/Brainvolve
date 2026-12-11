@@ -222,6 +222,7 @@ import '../../games/multitasking/signal_manager_rules.dart';
 import '../../games/multitasking/memory_reaction_rules.dart';
 import '../../games/multitasking/control_center_rules.dart';
 import '../../games/language/synonym_match_rules.dart';
+import '../../games/language/antonym_match_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -271,6 +272,7 @@ import '../../games/multitasking/signal_manager_session.dart';
 import '../../games/multitasking/memory_reaction_session.dart';
 import '../../games/multitasking/control_center_session.dart';
 import '../../games/language/synonym_match_session.dart';
+import '../../games/language/antonym_match_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -616,6 +618,7 @@ final class MemorySqlStore
       memoryReactionSessions: await _memoryReactionSessions.export(db),
       controlCenterSessions: await _controlCenterSessions.export(db),
       synonymMatchSessions: await _synonymMatchSessions.export(db),
+      antonymMatchSessions: await _antonymMatchSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -1332,6 +1335,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<SynonymMatchSession>,
     );
+    final antonymMatch = await _antonymMatchSessions.restore(
+      db,
+      backup.antonymMatchSessions,
+      mode,
+      _shouldAdvanceOrdered<AntonymMatchSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1652,6 +1661,7 @@ final class MemorySqlStore
       memoryReaction,
       controlCenter,
       synonymMatch,
+      antonymMatch,
       dual,
       assessment,
     ];

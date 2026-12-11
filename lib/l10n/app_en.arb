@@ -9796,5 +9796,43 @@
         "type": "String"
       }
     }
+  },
+  "antonymMatchTitle": "Antonym Match",
+  "antonymMatchPlay": "Pick the word with the opposite meaning",
+  "antonymMatchIntro": "Each round shows a word. Pick the one choice that means the opposite in everyday use. The other choices belong to different pairs.",
+  "antonymMatchResult": "Antonym Match complete",
+  "antonymMatchSummary": "{correct} of {rounds} opposites matched",
+  "@antonymMatchSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "antonymMatchScope": "{rounds} words · {choices} choices",
+  "@antonymMatchScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "choices": {
+        "type": "int"
+      }
+    }
+  },
+  "antonymMatchPrompt": "Which word means the opposite?",
+  "antonymMatchAnswer": "{word} is the opposite of {answer}.",
+  "@antonymMatchAnswer": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "answer": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -944,6 +944,12 @@ final _synonymMatchSessions = _ReferenceSessions(
   const SynonymMatchConflict(),
 );
 
+final _antonymMatchSessions = _ReferenceSessions(
+  AntonymMatchDeck.gameId,
+  AntonymMatchSession.decode,
+  const AntonymMatchConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

@@ -1,4 +1,5 @@
 import 'package:cognivia/games/language/synonym_match_screen.dart';
+import 'package:cognivia/games/language/antonym_match_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -9,6 +10,7 @@ void main() => runPremiumGamePreview(
   ),
   buildGame: (store, game) => switch (game) {
     'LAN03' => SynonymMatchScreen(initialSeed: 61, store: store),
+    'LAN04' => AntonymMatchScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(
       game,
       'game',
