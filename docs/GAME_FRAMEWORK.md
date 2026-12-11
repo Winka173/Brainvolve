@@ -15,6 +15,8 @@ The ten playable references share a typed catalog. Each entry defines its stable
 | PAT01 Pattern Matrix | Pattern recognition | Yes | Yes | Yes | Eligible |
 | MUL01 Dual Task | Multitasking | Yes | Yes | Yes | Eligible |
 
+All 155 games also declare a timed scored pace and authored content where they apply. Those capabilities drive the 16-mode compatibility matrix. [Mode matrix](MODE_MATRIX.md)
+
 The game library searches by localized title, primary skill or stable ID. Its filters reflect the matrix above. Vietnamese search accepts forms without diacritics, while Word Builder uses its separate language-specific answer validation. [Library](../lib/features/library/game_library_screen.dart)
 
 Each reference has its own immutable puzzle or cue data, typed results and independently versioned rules. The game screens inject typed storage interfaces. The SQLite layer applies transactional updates, validates saved snapshots and rejects stale writes. Generated boards and replay tools run without Flutter widgets. Timed games manage monotonic windows and pause behavior within their own mechanics. [Game registry](GAME_REGISTRY.md) · [Storage](STORAGE_AND_MIGRATIONS.md)

@@ -170,7 +170,30 @@ enum SkillAxis {
 
 enum GameAccess { free, premium }
 
-enum GameMode { freePlay, practice, dailyTraining, assessment }
+/// Every mode in the product spec. [available] marks modes the app can run
+/// today; [GameDefinition.compatibleWith] is the design matrix.
+enum GameMode {
+  dailyTraining(available: true),
+  quickTraining,
+  deepTraining,
+  skillFocus,
+  freePlay(available: true),
+  endless,
+  zen,
+  timeAttack,
+  dailyChallenge,
+  weeklyChallenge,
+  brainMarathon,
+  personalBest,
+  assessment(available: true),
+  campaign,
+  practice(available: true),
+  localDuel;
+
+  const GameMode({this.available = false});
+
+  final bool available;
+}
 
 enum GameInput { touch, pointer, keyboard, text }
 
@@ -265,6 +288,7 @@ enum GameDefinition {
     generatorVersion: ColorConflictDeck.generatorVersion,
     scoreVersion: ColorConflictRun.scoreVersion,
     cues: {GameCue.word, GameCue.color, GameCue.shape},
+    timedScored: true,
   ),
   visualSearch(
     VisualSearchDeck.gameId,
@@ -333,6 +357,7 @@ enum GameDefinition {
     scoreVersion: ReactionRun.scoreVersion,
     cues: {GameCue.word, GameCue.icon},
     untimedScored: false,
+    timedScored: true,
   ),
   quickMatch(
     QuickMatchDeck.gameId,
@@ -352,6 +377,7 @@ enum GameDefinition {
     generatorVersion: WordBoard.generatorVersion,
     scoreVersion: WordRun.scoreVersion,
     cues: {GameCue.glyph, GameCue.word},
+    authoredContent: true,
   ),
   hanoi(
     HanoiPuzzle.gameId,
@@ -399,6 +425,7 @@ enum GameDefinition {
     generatorVersion: DualRun.generatorVersion,
     scoreVersion: DualRun.scoreVersion,
     cues: {GameCue.position, GameCue.shape, GameCue.number},
+    timedScored: true,
   ),
   taskSwitching(
     SwitchingDeck.gameId,
@@ -419,6 +446,7 @@ enum GameDefinition {
     scoreVersion: AnagramRun.scoreVersion,
     cues: {GameCue.glyph, GameCue.word},
     dailyTraining: false,
+    authoredContent: true,
   ),
   objectRecall(
     ObjectRecallDeck.gameId,
@@ -530,6 +558,7 @@ enum GameDefinition {
     scoreVersion: StoryRecallRun.scoreVersion,
     cues: {GameCue.word},
     dailyTraining: false,
+    authoredContent: true,
   ),
   wordRecall(
     WordRecallDeck.gameId,
@@ -750,6 +779,7 @@ enum GameDefinition {
     scoreVersion: DetectiveLogicRun.scoreVersion,
     cues: {GameCue.word},
     dailyTraining: false,
+    authoredContent: true,
   ),
   movingTarget(
     MovingTargetDeck.gameId,
@@ -760,6 +790,7 @@ enum GameDefinition {
     scoreVersion: MovingTargetRun.scoreVersion,
     cues: {GameCue.position, GameCue.icon},
     dailyTraining: false,
+    timedScored: true,
   ),
   differenceHunt(
     DifferenceHuntDeck.gameId,
@@ -780,6 +811,7 @@ enum GameDefinition {
     scoreVersion: SymbolScannerRun.scoreVersion,
     cues: {GameCue.glyph},
     dailyTraining: false,
+    timedScored: true,
   ),
   focusShift(
     FocusShiftDeck.gameId,
@@ -800,6 +832,7 @@ enum GameDefinition {
     scoreVersion: TargetCountingRun.scoreVersion,
     cues: {GameCue.shape, GameCue.number, GameCue.position},
     dailyTraining: false,
+    timedScored: true,
   ),
   ignoreNoise(
     IgnoreNoiseDeck.gameId,
@@ -810,6 +843,7 @@ enum GameDefinition {
     scoreVersion: IgnoreNoiseRun.scoreVersion,
     cues: {GameCue.shape, GameCue.position},
     dailyTraining: false,
+    timedScored: true,
   ),
   selectiveAttention(
     SelectiveAttentionDeck.gameId,
@@ -820,6 +854,7 @@ enum GameDefinition {
     scoreVersion: SelectiveAttentionRun.scoreVersion,
     cues: {GameCue.shape, GameCue.position},
     dailyTraining: false,
+    timedScored: true,
   ),
   signalWatch(
     SignalWatchDeck.gameId,
@@ -830,6 +865,7 @@ enum GameDefinition {
     scoreVersion: SignalWatchRun.scoreVersion,
     cues: {GameCue.shape, GameCue.position},
     dailyTraining: false,
+    timedScored: true,
   ),
   trailConnect(
     TrailConnectDeck.gameId,
@@ -850,6 +886,7 @@ enum GameDefinition {
     scoreVersion: PeripheralFocusRun.scoreVersion,
     cues: {GameCue.shape, GameCue.position},
     dailyTraining: false,
+    timedScored: true,
   ),
   visualFilter(
     VisualFilterDeck.gameId,
@@ -870,6 +907,7 @@ enum GameDefinition {
     scoreVersion: AttentionSwitchRun.scoreVersion,
     cues: {GameCue.shape, GameCue.position, GameCue.number},
     dailyTraining: false,
+    timedScored: true,
   ),
   divisionMaster(
     DivisionMasterDeck.gameId,
@@ -920,6 +958,7 @@ enum GameDefinition {
     scoreVersion: MathSprintRun.scoreVersion,
     cues: {GameCue.number, GameCue.glyph},
     dailyTraining: false,
+    timedScored: true,
   ),
   fractionMatch(
     FractionMatchDeck.gameId,
@@ -1180,6 +1219,7 @@ enum GameDefinition {
     scoreVersion: ColorRushRun.scoreVersion,
     cues: {GameCue.color, GameCue.shape},
     dailyTraining: false,
+    timedScored: true,
   ),
   rapidSorting(
     RapidSortingDeck.gameId,
@@ -1190,6 +1230,7 @@ enum GameDefinition {
     scoreVersion: RapidSortingRun.scoreVersion,
     cues: {GameCue.number, GameCue.word},
     dailyTraining: false,
+    timedScored: true,
   ),
   symbolSprint(
     SymbolSprintDeck.gameId,
@@ -1200,6 +1241,7 @@ enum GameDefinition {
     scoreVersion: SymbolSprintRun.scoreVersion,
     cues: {GameCue.shape},
     dailyTraining: false,
+    timedScored: true,
   ),
   flashCompare(
     FlashCompareDeck.gameId,
@@ -1210,6 +1252,7 @@ enum GameDefinition {
     scoreVersion: FlashCompareRun.scoreVersion,
     cues: {GameCue.shape, GameCue.color, GameCue.number},
     dailyTraining: false,
+    timedScored: true,
   ),
   speedDecision(
     SpeedDecisionDeck.gameId,
@@ -1220,6 +1263,7 @@ enum GameDefinition {
     scoreVersion: SpeedDecisionRun.scoreVersion,
     cues: {GameCue.number, GameCue.word},
     dailyTraining: false,
+    timedScored: true,
   ),
   numberRush(
     NumberRushDeck.gameId,
@@ -1230,6 +1274,7 @@ enum GameDefinition {
     scoreVersion: NumberRushRun.scoreVersion,
     cues: {GameCue.number},
     dailyTraining: false,
+    timedScored: true,
   ),
   directionRush(
     DirectionRushDeck.gameId,
@@ -1240,6 +1285,7 @@ enum GameDefinition {
     scoreVersion: DirectionRushRun.scoreVersion,
     cues: {GameCue.shape, GameCue.position},
     dailyTraining: false,
+    timedScored: true,
   ),
   reflexSwitch(
     ReflexSwitchDeck.gameId,
@@ -1250,6 +1296,7 @@ enum GameDefinition {
     scoreVersion: ReflexSwitchRun.scoreVersion,
     cues: {GameCue.number, GameCue.word, GameCue.shape},
     dailyTraining: false,
+    timedScored: true,
   ),
   colorPattern(
     ColorPatternDeck.gameId,
@@ -1520,6 +1567,7 @@ enum GameDefinition {
     scoreVersion: SplitAttentionRun.scoreVersion,
     cues: {GameCue.color, GameCue.shape, GameCue.position},
     dailyTraining: false,
+    timedScored: true,
   ),
   airTraffic(
     AirTrafficDeck.gameId,
@@ -1560,6 +1608,7 @@ enum GameDefinition {
     scoreVersion: DualArithmeticRun.scoreVersion,
     cues: {GameCue.number, GameCue.shape},
     dailyTraining: false,
+    timedScored: true,
   ),
   signalManager(
     SignalManagerDeck.gameId,
@@ -1570,6 +1619,7 @@ enum GameDefinition {
     scoreVersion: SignalManagerRun.scoreVersion,
     cues: {GameCue.color, GameCue.shape},
     dailyTraining: false,
+    timedScored: true,
   ),
   memoryReaction(
     MemoryReactionDeck.gameId,
@@ -1580,6 +1630,7 @@ enum GameDefinition {
     scoreVersion: MemoryReactionRun.scoreVersion,
     cues: {GameCue.color, GameCue.shape, GameCue.position},
     dailyTraining: false,
+    timedScored: true,
   ),
   controlCenter(
     ControlCenterDeck.gameId,
@@ -1600,6 +1651,7 @@ enum GameDefinition {
     scoreVersion: SynonymMatchRun.scoreVersion,
     cues: {GameCue.word},
     dailyTraining: false,
+    authoredContent: true,
   ),
   antonymMatch(
     AntonymMatchDeck.gameId,
@@ -1610,6 +1662,7 @@ enum GameDefinition {
     scoreVersion: AntonymMatchRun.scoreVersion,
     cues: {GameCue.word},
     dailyTraining: false,
+    authoredContent: true,
   ),
   wordAssociation(
     WordAssociationDeck.gameId,
@@ -1620,6 +1673,7 @@ enum GameDefinition {
     scoreVersion: WordAssociationRun.scoreVersion,
     cues: {GameCue.word},
     dailyTraining: false,
+    authoredContent: true,
   ),
   sentenceOrder(
     SentenceOrderDeck.gameId,
@@ -1630,6 +1684,7 @@ enum GameDefinition {
     scoreVersion: SentenceOrderRun.scoreVersion,
     cues: {GameCue.word, GameCue.position},
     dailyTraining: false,
+    authoredContent: true,
   ),
   missingWord(
     MissingWordDeck.gameId,
@@ -1640,6 +1695,7 @@ enum GameDefinition {
     scoreVersion: MissingWordRun.scoreVersion,
     cues: {GameCue.word},
     dailyTraining: false,
+    authoredContent: true,
   ),
   readingSprint(
     ReadingSprintDeck.gameId,
@@ -1650,6 +1706,7 @@ enum GameDefinition {
     scoreVersion: ReadingSprintRun.scoreVersion,
     cues: {GameCue.word},
     dailyTraining: false,
+    authoredContent: true,
   ),
   readingComprehension(
     ReadingComprehensionDeck.gameId,
@@ -1660,6 +1717,7 @@ enum GameDefinition {
     scoreVersion: ReadingComprehensionRun.scoreVersion,
     cues: {GameCue.word},
     dailyTraining: false,
+    authoredContent: true,
   ),
   vocabularyRecall(
     VocabularyRecallDeck.gameId,
@@ -1670,6 +1728,7 @@ enum GameDefinition {
     scoreVersion: VocabularyRecallRun.scoreVersion,
     cues: {GameCue.word},
     dailyTraining: false,
+    authoredContent: true,
   ),
   spellingChallenge(
     SpellingChallengeDeck.gameId,
@@ -1680,6 +1739,7 @@ enum GameDefinition {
     scoreVersion: SpellingChallengeRun.scoreVersion,
     cues: {GameCue.word},
     dailyTraining: false,
+    authoredContent: true,
   ),
   grammarFix(
     GrammarFixDeck.gameId,
@@ -1690,6 +1750,7 @@ enum GameDefinition {
     scoreVersion: GrammarFixRun.scoreVersion,
     cues: {GameCue.word},
     dailyTraining: false,
+    authoredContent: true,
   ),
   wordCategories(
     WordCategoriesDeck.gameId,
@@ -1700,6 +1761,7 @@ enum GameDefinition {
     scoreVersion: WordCategoriesRun.scoreVersion,
     cues: {GameCue.word},
     dailyTraining: false,
+    authoredContent: true,
   ),
   verbalAnalogy(
     VerbalAnalogyDeck.gameId,
@@ -1710,6 +1772,7 @@ enum GameDefinition {
     scoreVersion: VerbalAnalogyRun.scoreVersion,
     cues: {GameCue.word},
     dailyTraining: false,
+    authoredContent: true,
   ),
   contextClues(
     ContextCluesDeck.gameId,
@@ -1720,6 +1783,7 @@ enum GameDefinition {
     scoreVersion: ContextCluesRun.scoreVersion,
     cues: {GameCue.word},
     dailyTraining: false,
+    authoredContent: true,
   );
 
   const GameDefinition(
@@ -1732,6 +1796,8 @@ enum GameDefinition {
     this.secondary = const {},
     this.inputs = _buttonInput,
     this.untimedScored = true,
+    this.timedScored = false,
+    this.authoredContent = false,
     this.dailyTraining = true,
   });
 
@@ -1744,14 +1810,31 @@ enum GameDefinition {
   final Set<GameInput> inputs;
   final Set<GameCue> cues;
   final bool untimedScored;
+
+  /// Offers a timed scored pace with response deadlines.
+  final bool timedScored;
+
+  /// Draws from finite authored content rather than unbounded generation.
+  final bool authoredContent;
   final bool dailyTraining;
 
-  bool supports(GameMode mode) => switch (mode) {
-    GameMode.freePlay || GameMode.practice => true,
+  /// The mode compatibility matrix. Zen needs a self-paced scored pace and
+  /// Time Attack a timed one, so their scores are never compared directly.
+  /// Endless needs unbounded generation, Assessment a validated measure,
+  /// and the plan-based modes, challenges, Marathon, Personal Best,
+  /// Campaign and Local Duel replay any seeded deck.
+  bool compatibleWith(GameMode mode) => switch (mode) {
     GameMode.dailyTraining =>
       dailyTraining && access == GameAccess.free && untimedScored,
+    GameMode.zen => untimedScored,
+    GameMode.timeAttack => timedScored,
+    GameMode.endless => !authoredContent,
     GameMode.assessment => this == GameDefinition.addition,
+    _ => true,
   };
+
+  /// Whether the app can run this game in [mode] today.
+  bool supports(GameMode mode) => mode.available && compatibleWith(mode);
 
   static final Map<String, GameDefinition> byId = Map.unmodifiable({
     for (final game in values) game.id: game,
