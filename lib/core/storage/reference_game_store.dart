@@ -5813,6 +5813,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _patternSortingSessions.discard(db, session));
 
   @override
+  Future<SequenceEvolutionSession?> activeSequenceEvolution() async =>
+      _sequenceEvolutionSessions.active(await _connect());
+
+  @override
+  Future<SequenceEvolutionSession?> latestSequenceEvolution() async =>
+      _sequenceEvolutionSessions.latest(await _connect());
+
+  @override
+  Future<SequenceEvolutionSession> startSequenceEvolution({
+    required int seed,
+    required SequenceEvolutionTier tier,
+  }) => _transaction(
+    (db) => _sequenceEvolutionSessions.begin(
+      db,
+      (id) => SequenceEvolutionSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<SequenceEvolutionSession> saveSequenceEvolution(
+    SequenceEvolutionSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) =>
+          _sequenceEvolutionSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<SequenceEvolutionSession> saveSequenceEvolutionTime(
+    SequenceEvolutionSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) =>
+          _sequenceEvolutionSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardSequenceEvolution(SequenceEvolutionSession session) =>
+      _transaction((db) => _sequenceEvolutionSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

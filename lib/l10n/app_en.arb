@@ -8111,5 +8111,56 @@
   },
   "patternSortingBySymbol": "by symbol",
   "patternSortingByColour": "by colour",
-  "patternSortingByCount": "by count"
+  "patternSortingByCount": "by count",
+  "sequenceEvolutionTitle": "Sequence Evolution",
+  "sequenceEvolutionPlay": "Predict the next step of moving markers",
+  "sequenceEvolutionIntro": "Each marker keeps its symbol, moves the same number of slots every step, wrapping round the ends, and either keeps its colour or alternates between two colours. Choose step 4.",
+  "sequenceEvolutionResult": "Sequence Evolution complete",
+  "sequenceEvolutionScope": "{rounds} sequences · {slots} slots · {markers, plural, =1{1 marker} other{{markers} markers}}",
+  "@sequenceEvolutionScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "slots": {
+        "type": "int"
+      },
+      "markers": {
+        "type": "int"
+      }
+    }
+  },
+  "sequenceEvolutionPrompt": "Which strip is step {step}?",
+  "@sequenceEvolutionPrompt": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "sequenceEvolutionMarker": "{colour} {shape} in slot {slot}",
+  "@sequenceEvolutionMarker": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      },
+      "colour": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "int"
+      }
+    }
+  },
+  "sequenceEvolutionStep": "Step {step}: {markers}.",
+  "@sequenceEvolutionStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "markers": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -122,6 +122,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.gridTransformation => copy.gridTransformationTitle,
     GameDefinition.hiddenRule => copy.hiddenRuleTitle,
     GameDefinition.patternSorting => copy.patternSortingTitle,
+    GameDefinition.sequenceEvolution => copy.sequenceEvolutionTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -244,6 +245,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.gridTransformation => copy.gridTransformationPlay,
     GameDefinition.hiddenRule => copy.hiddenRulePlay,
     GameDefinition.patternSorting => copy.patternSortingPlay,
+    GameDefinition.sequenceEvolution => copy.sequenceEvolutionPlay,
   };
 }
 

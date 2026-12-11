@@ -196,6 +196,7 @@ import '../../games/patterns/visual_analogy_rules.dart';
 import '../../games/patterns/grid_transformation_rules.dart';
 import '../../games/patterns/hidden_rule_rules.dart';
 import '../../games/patterns/pattern_sorting_rules.dart';
+import '../../games/patterns/sequence_evolution_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -221,6 +222,7 @@ import '../../games/patterns/visual_analogy_session.dart';
 import '../../games/patterns/grid_transformation_session.dart';
 import '../../games/patterns/hidden_rule_session.dart';
 import '../../games/patterns/pattern_sorting_session.dart';
+import '../../games/patterns/sequence_evolution_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -389,6 +391,7 @@ final class ProgressBackup {
     Iterable<GridTransformationSession>? gridTransformationSessions,
     Iterable<HiddenRuleSession>? hiddenRuleSessions,
     Iterable<PatternSortingSession>? patternSortingSessions,
+    Iterable<SequenceEvolutionSession>? sequenceEvolutionSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -512,6 +515,7 @@ final class ProgressBackup {
          gridTransformationSessions,
          hiddenRuleSessions,
          patternSortingSessions,
+         sequenceEvolutionSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -632,6 +636,7 @@ final class ProgressBackup {
              gridTransformationSessions != null ||
              hiddenRuleSessions != null ||
              patternSortingSessions != null ||
+             sequenceEvolutionSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -756,7 +761,8 @@ final class ProgressBackup {
     Iterable<VisualAnalogySession>? visualAnalogySessions,
     Iterable<GridTransformationSession>? gridTransformationSessions,
     Iterable<HiddenRuleSession>? hiddenRuleSessions,
-    Iterable<PatternSortingSession>? patternSortingSessions, {
+    Iterable<PatternSortingSession>? patternSortingSessions,
+    Iterable<SequenceEvolutionSession>? sequenceEvolutionSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -1018,6 +1024,9 @@ final class ProgressBackup {
        patternSortingSessions = patternSortingSessions == null
            ? null
            : List.unmodifiable(patternSortingSessions),
+       sequenceEvolutionSessions = sequenceEvolutionSessions == null
+           ? null
+           : List.unmodifiable(sequenceEvolutionSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1300,6 +1309,7 @@ final class ProgressBackup {
     GridTransformationDeck.gameId,
     HiddenRuleDeck.gameId,
     PatternSortingDeck.gameId,
+    SequenceEvolutionDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1434,6 +1444,7 @@ final class ProgressBackup {
   final List<GridTransformationSession>? gridTransformationSessions;
   final List<HiddenRuleSession>? hiddenRuleSessions;
   final List<PatternSortingSession>? patternSortingSessions;
+  final List<SequenceEvolutionSession>? sequenceEvolutionSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1578,6 +1589,7 @@ final class ProgressBackup {
     GridTransformationDeck.gameId: ?gridTransformationSessions,
     HiddenRuleDeck.gameId: ?hiddenRuleSessions,
     PatternSortingDeck.gameId: ?patternSortingSessions,
+    SequenceEvolutionDeck.gameId: ?sequenceEvolutionSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1897,6 +1909,7 @@ final class ProgressBackup {
     final gridTransformationSessions = <GridTransformationSession>[];
     final hiddenRuleSessions = <HiddenRuleSession>[];
     final patternSortingSessions = <PatternSortingSession>[];
+    final sequenceEvolutionSessions = <SequenceEvolutionSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -2408,6 +2421,10 @@ final class ProgressBackup {
         patternSortingSessions.add(PatternSortingSession.decode(value));
         continue;
       }
+      if (value['game'] == SequenceEvolutionDeck.gameId) {
+        sequenceEvolutionSessions.add(SequenceEvolutionSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -2637,6 +2654,9 @@ final class ProgressBackup {
           : null,
       games.contains(HiddenRuleDeck.gameId) ? hiddenRuleSessions : null,
       games.contains(PatternSortingDeck.gameId) ? patternSortingSessions : null,
+      games.contains(SequenceEvolutionDeck.gameId)
+          ? sequenceEvolutionSessions
+          : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

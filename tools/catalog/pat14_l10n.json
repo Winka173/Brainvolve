@@ -1,0 +1,65 @@
+{
+ "sequenceEvolutionTitle": {
+  "en": "Sequence Evolution",
+  "vi": "Chuỗi biến đổi"
+ },
+ "sequenceEvolutionPlay": {
+  "en": "Predict the next step of moving markers",
+  "vi": "Dự đoán bước tiếp theo của các dấu di chuyển"
+ },
+ "sequenceEvolutionIntro": {
+  "en": "Each marker keeps its symbol, moves the same number of slots every step, wrapping round the ends, and either keeps its colour or alternates between two colours. Choose step 4.",
+  "vi": "Mỗi dấu giữ nguyên ký hiệu, di chuyển cùng số ô sau mỗi bước, quay vòng ở hai đầu, và giữ màu hoặc luân phiên giữa hai màu. Hãy chọn bước 4."
+ },
+ "sequenceEvolutionResult": {
+  "en": "Sequence Evolution complete",
+  "vi": "Đã hoàn thành lượt chuỗi biến đổi"
+ },
+ "sequenceEvolutionScope": {
+  "en": "{rounds} sequences · {slots} slots · {markers, plural, =1{1 marker} other{{markers} markers}}",
+  "vi": "{rounds} chuỗi · {slots} ô · {markers} dấu",
+  "args": [
+   "rounds",
+   "slots",
+   "markers"
+  ]
+ },
+ "sequenceEvolutionPrompt": {
+  "en": "Which strip is step {step}?",
+  "vi": "Dải nào là bước {step}?",
+  "args": [
+   "step"
+  ]
+ },
+ "sequenceEvolutionMarker": {
+  "en": "{colour} {shape} in slot {slot}",
+  "vi": "{shape} {colour} ở ô {slot}",
+  "meta": {
+   "placeholders": {
+    "shape": {
+     "type": "String"
+    },
+    "colour": {
+     "type": "String"
+    },
+    "slot": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "sequenceEvolutionStep": {
+  "en": "Step {step}: {markers}.",
+  "vi": "Bước {step}: {markers}.",
+  "meta": {
+   "placeholders": {
+    "step": {
+     "type": "int"
+    },
+    "markers": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

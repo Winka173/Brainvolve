@@ -2806,5 +2806,13 @@
   "patternSortingReview": "Các thẻ được nhóm {feature}.",
   "patternSortingBySymbol": "theo ký hiệu",
   "patternSortingByColour": "theo màu",
-  "patternSortingByCount": "theo số lượng"
+  "patternSortingByCount": "theo số lượng",
+  "sequenceEvolutionTitle": "Chuỗi biến đổi",
+  "sequenceEvolutionPlay": "Dự đoán bước tiếp theo của các dấu di chuyển",
+  "sequenceEvolutionIntro": "Mỗi dấu giữ nguyên ký hiệu, di chuyển cùng số ô sau mỗi bước, quay vòng ở hai đầu, và giữ màu hoặc luân phiên giữa hai màu. Hãy chọn bước 4.",
+  "sequenceEvolutionResult": "Đã hoàn thành lượt chuỗi biến đổi",
+  "sequenceEvolutionScope": "{rounds} chuỗi · {slots} ô · {markers} dấu",
+  "sequenceEvolutionPrompt": "Dải nào là bước {step}?",
+  "sequenceEvolutionMarker": "{shape} {colour} ở ô {slot}",
+  "sequenceEvolutionStep": "Bước {step}: {markers}."
 }

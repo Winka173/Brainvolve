@@ -800,6 +800,12 @@ final _patternSortingSessions = _ReferenceSessions(
   const PatternSortingConflict(),
 );
 
+final _sequenceEvolutionSessions = _ReferenceSessions(
+  SequenceEvolutionDeck.gameId,
+  SequenceEvolutionSession.decode,
+  const SequenceEvolutionConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
