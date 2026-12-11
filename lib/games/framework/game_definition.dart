@@ -91,6 +91,7 @@ import '../speed/rapid_sorting_rules.dart';
 import '../speed/symbol_sprint_rules.dart';
 import '../speed/flash_compare_rules.dart';
 import '../speed/speed_decision_rules.dart';
+import '../speed/number_rush_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1169,6 +1170,16 @@ enum GameDefinition {
     generatorVersion: SpeedDecisionDeck.generatorVersion,
     scoreVersion: SpeedDecisionRun.scoreVersion,
     cues: {GameCue.number, GameCue.word},
+    dailyTraining: false,
+  ),
+  numberRush(
+    NumberRushDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.speed,
+    secondary: {SkillAxis.math},
+    generatorVersion: NumberRushDeck.generatorVersion,
+    scoreVersion: NumberRushRun.scoreVersion,
+    cues: {GameCue.number},
     dailyTraining: false,
   );
 

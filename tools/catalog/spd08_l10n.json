@@ -1,0 +1,75 @@
+{
+ "numberRushTitle": {
+  "en": "Number Rush",
+  "vi": "Săn số nhanh"
+ },
+ "numberRushPlay": {
+  "en": "Pick the one number that fits",
+  "vi": "Chọn con số duy nhất phù hợp"
+ },
+ "numberRushIntro": {
+  "en": "Each block names a property, such as prime or a multiple of 7. Every field of four numbers has exactly one that fits. Pick it as quickly and accurately as you can.",
+  "vi": "Mỗi lượt nêu một tính chất, ví dụ số nguyên tố hay bội của 7. Mỗi nhóm bốn số có đúng một số phù hợp. Hãy chọn nhanh và chính xác nhất có thể."
+ },
+ "numberRushResult": {
+  "en": "Number Rush complete",
+  "vi": "Đã hoàn thành lượt săn số"
+ },
+ "numberRushScope": {
+  "en": "{blocks} blocks · {items} fields each · numbers {low} to {high} · {seconds} s per field when timed",
+  "vi": "{blocks} lượt · mỗi lượt {items} nhóm · số từ {low} đến {high} · {seconds} giây mỗi nhóm khi tính giờ",
+  "meta": {
+   "placeholders": {
+    "blocks": {
+     "type": "int"
+    },
+    "items": {
+     "type": "int"
+    },
+    "low": {
+     "type": "int"
+    },
+    "high": {
+     "type": "int"
+    },
+    "seconds": {
+     "type": "double",
+     "format": "decimalPattern"
+    }
+   }
+  }
+ },
+ "numberRushItem": {
+  "en": "{criterion} Choices: {numbers}",
+  "vi": "{criterion} Các số: {numbers}",
+  "meta": {
+   "placeholders": {
+    "criterion": {
+     "type": "String"
+    },
+    "numbers": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "numberRushEven": {
+  "en": "Find the even number.",
+  "vi": "Tìm số chẵn."
+ },
+ "numberRushMultiple": {
+  "en": "Find the multiple of {value}.",
+  "vi": "Tìm bội của {value}.",
+  "args": [
+   "value"
+  ]
+ },
+ "numberRushPrime": {
+  "en": "Find the prime number.",
+  "vi": "Tìm số nguyên tố."
+ },
+ "numberRushSquare": {
+  "en": "Find the perfect square.",
+  "vi": "Tìm số chính phương."
+ }
+}

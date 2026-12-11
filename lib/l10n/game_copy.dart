@@ -108,6 +108,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.symbolSprint => copy.symbolSprintTitle,
     GameDefinition.flashCompare => copy.flashCompareTitle,
     GameDefinition.speedDecision => copy.speedDecisionTitle,
+    GameDefinition.numberRush => copy.numberRushTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -216,6 +217,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.symbolSprint => copy.symbolSprintPlay,
     GameDefinition.flashCompare => copy.flashComparePlay,
     GameDefinition.speedDecision => copy.speedDecisionPlay,
+    GameDefinition.numberRush => copy.numberRushPlay,
   };
 }
 

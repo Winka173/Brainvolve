@@ -2637,5 +2637,15 @@
   "speedDecisionAndAlso": "{group}, đồng thời {c}",
   "speedDecisionOrElse": "{group}, hoặc là {c}",
   "speedDecisionYes": "Có",
-  "speedDecisionNo": "Không"
+  "speedDecisionNo": "Không",
+  "numberRushTitle": "Săn số nhanh",
+  "numberRushPlay": "Chọn con số duy nhất phù hợp",
+  "numberRushIntro": "Mỗi lượt nêu một tính chất, ví dụ số nguyên tố hay bội của 7. Mỗi nhóm bốn số có đúng một số phù hợp. Hãy chọn nhanh và chính xác nhất có thể.",
+  "numberRushResult": "Đã hoàn thành lượt săn số",
+  "numberRushScope": "{blocks} lượt · mỗi lượt {items} nhóm · số từ {low} đến {high} · {seconds} giây mỗi nhóm khi tính giờ",
+  "numberRushItem": "{criterion} Các số: {numbers}",
+  "numberRushEven": "Tìm số chẵn.",
+  "numberRushMultiple": "Tìm bội của {value}.",
+  "numberRushPrime": "Tìm số nguyên tố.",
+  "numberRushSquare": "Tìm số chính phương."
 }

@@ -184,6 +184,7 @@ import '../../games/speed/rapid_sorting_rules.dart';
 import '../../games/speed/symbol_sprint_rules.dart';
 import '../../games/speed/flash_compare_rules.dart';
 import '../../games/speed/speed_decision_rules.dart';
+import '../../games/speed/number_rush_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -195,6 +196,7 @@ import '../../games/speed/rapid_sorting_session.dart';
 import '../../games/speed/symbol_sprint_session.dart';
 import '../../games/speed/flash_compare_session.dart';
 import '../../games/speed/speed_decision_session.dart';
+import '../../games/speed/number_rush_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -502,6 +504,7 @@ final class MemorySqlStore
       symbolSprintSessions: await _symbolSprintSessions.export(db),
       flashCompareSessions: await _flashCompareSessions.export(db),
       speedDecisionSessions: await _speedDecisionSessions.export(db),
+      numberRushSessions: await _numberRushSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -990,6 +993,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<SpeedDecisionSession>,
     );
+    final numberRush = await _numberRushSessions.restore(
+      db,
+      backup.numberRushSessions,
+      mode,
+      _shouldAdvanceOrdered<NumberRushSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1272,6 +1281,7 @@ final class MemorySqlStore
       symbolSprint,
       flashCompare,
       speedDecision,
+      numberRush,
       dual,
       assessment,
     ];

@@ -716,6 +716,12 @@ final _speedDecisionSessions = _ReferenceSessions(
   const SpeedDecisionConflict(),
 );
 
+final _numberRushSessions = _ReferenceSessions(
+  NumberRushDeck.gameId,
+  NumberRushSession.decode,
+  const NumberRushConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

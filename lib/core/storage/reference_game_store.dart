@@ -5019,6 +5019,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _speedDecisionSessions.discard(db, session));
 
   @override
+  Future<NumberRushSession?> activeNumberRush() async =>
+      _numberRushSessions.active(await _connect());
+
+  @override
+  Future<NumberRushSession?> latestNumberRush() async =>
+      _numberRushSessions.latest(await _connect());
+
+  @override
+  Future<NumberRushSession> startNumberRush({
+    required int seed,
+    required NumberRushTier tier,
+    required TimedChoiceMode mode,
+  }) => _transaction(
+    (db) => _numberRushSessions.begin(
+      db,
+      (id) => NumberRushSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        mode: mode,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<NumberRushSession> saveNumberRush(
+    NumberRushSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _numberRushSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<NumberRushSession> saveNumberRushTime(
+    NumberRushSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _numberRushSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardNumberRush(NumberRushSession session) =>
+      _transaction((db) => _numberRushSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Eighty premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 50 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Eighty-one premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 49 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -84,6 +84,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | SPD05 | Speed | Symbol Sprint | Premium, locked | Decide at speed whether each symbol exactly matches a target, ignoring turned and mirrored copies. |
 | SPD06 | Speed | Flash Compare | Premium, locked | Judge whether two briefly shown cards are identical in symbol, colour and count. |
 | SPD07 | Speed | Speed Decision | Premium, locked | Answer yes or no for each number by a rule that combines one to three tests. |
+| SPD08 | Speed | Number Rush | Premium, locked | Pick the one number in each field of four that has the block's property. |
 | LAN01 | Language | Word Builder | Free | English and Vietnamese tile construction, unscored tutorial, three scored tiers and saved words and results. |
 | PRB02 | Problem solving | Water Sort | Free | Shape-coded tubes, reversible legal pours, a fixed practice board, three tiers and saved board and undo history. |
 | PRB01 | Problem solving | Tower of Hanoi | Free | Transfer three, four or five disks under strict size rules, with exact undo recovery and scores based on efficiency. |
@@ -671,6 +672,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## SPD08 Number Rush
+
+- Each block names a property, and every field of four numbers contains exactly one number that has it. Starter uses even numbers and multiples of 5 from 1 to 50. Standard uses multiples of 3 and 7 and primes from 1 to 99. Advanced uses primes, perfect squares and multiples of 9 from 10 to 199. The tiers use 2, 3 and 3 blocks of 12, 16 and 16 fields with 3.2, 2.8 and 2.6 second windows in timed play. The fitting number's position is balanced across the four slots, and numbers in a field are distinct. [Independent predicates](../test/number_rush_rules_test.dart)
+- Built on the shared timed choice run and board, so number keys 1 to 4 choose a slot. Score v1 is the percentage of correct picks. v18 restores self-paced fields and the chosen numbers. [Transfer](../test/number_rush_storage_test.dart)
+- Chrome found the single fitting number in forty-eight timed Advanced fields with an independent check of each property, let one expire, missed one on purpose and scored 96/100. A mid-block reload resumed the same field, and number keys answered five items. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Field](audit-evidence/preview-number-rush-item-en.png)
 
 ## SPD07 Speed Decision
 

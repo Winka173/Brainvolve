@@ -7377,5 +7377,52 @@
     }
   },
   "speedDecisionYes": "Yes",
-  "speedDecisionNo": "No"
+  "speedDecisionNo": "No",
+  "numberRushTitle": "Number Rush",
+  "numberRushPlay": "Pick the one number that fits",
+  "numberRushIntro": "Each block names a property, such as prime or a multiple of 7. Every field of four numbers has exactly one that fits. Pick it as quickly and accurately as you can.",
+  "numberRushResult": "Number Rush complete",
+  "numberRushScope": "{blocks} blocks · {items} fields each · numbers {low} to {high} · {seconds} s per field when timed",
+  "@numberRushScope": {
+    "placeholders": {
+      "blocks": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      },
+      "low": {
+        "type": "int"
+      },
+      "high": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "numberRushItem": "{criterion} Choices: {numbers}",
+  "@numberRushItem": {
+    "placeholders": {
+      "criterion": {
+        "type": "String"
+      },
+      "numbers": {
+        "type": "String"
+      }
+    }
+  },
+  "numberRushEven": "Find the even number.",
+  "numberRushMultiple": "Find the multiple of {value}.",
+  "@numberRushMultiple": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "numberRushPrime": "Find the prime number.",
+  "numberRushSquare": "Find the perfect square."
 }
