@@ -1,6 +1,7 @@
 import 'package:cognivia/games/problem_solving/pipe_connect_screen.dart';
 import 'package:cognivia/games/problem_solving/flow_network_screen.dart';
 import 'package:cognivia/games/problem_solving/sokoban_screen.dart';
+import 'package:cognivia/games/problem_solving/unblock_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -13,6 +14,7 @@ void main() => runPremiumGamePreview(
     'PRB03' => PipeConnectScreen(initialSeed: 61, store: store),
     'PRB04' => FlowNetworkScreen(initialSeed: 61, store: store),
     'PRB05' => SokobanScreen(initialSeed: 61, store: store),
+    'PRB06' => UnblockScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(
       game,
       'game',

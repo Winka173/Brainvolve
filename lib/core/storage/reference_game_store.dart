@@ -6095,6 +6095,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _sokobanSessions.discard(db, session));
 
   @override
+  Future<UnblockSession?> activeUnblock() async =>
+      _unblockSessions.active(await _connect());
+
+  @override
+  Future<UnblockSession?> latestUnblock() async =>
+      _unblockSessions.latest(await _connect());
+
+  @override
+  Future<UnblockSession> startUnblock({
+    required int seed,
+    required UnblockTier tier,
+  }) => _transaction(
+    (db) => _unblockSessions.begin(
+      db,
+      (id) => UnblockSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<UnblockSession> saveUnblock(
+    UnblockSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _unblockSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<UnblockSession> saveUnblockTime(
+    UnblockSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _unblockSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardUnblock(UnblockSession session) =>
+      _transaction((db) => _unblockSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

@@ -201,6 +201,7 @@ import '../../games/patterns/multi_attribute_rules.dart';
 import '../../games/problem_solving/pipe_connect_rules.dart';
 import '../../games/problem_solving/flow_network_rules.dart';
 import '../../games/problem_solving/sokoban_rules.dart';
+import '../../games/problem_solving/unblock_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -231,6 +232,7 @@ import '../../games/patterns/multi_attribute_session.dart';
 import '../../games/problem_solving/pipe_connect_session.dart';
 import '../../games/problem_solving/flow_network_session.dart';
 import '../../games/problem_solving/sokoban_session.dart';
+import '../../games/problem_solving/unblock_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -404,6 +406,7 @@ final class ProgressBackup {
     Iterable<PipeConnectSession>? pipeConnectSessions,
     Iterable<FlowNetworkSession>? flowNetworkSessions,
     Iterable<SokobanSession>? sokobanSessions,
+    Iterable<UnblockSession>? unblockSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -532,6 +535,7 @@ final class ProgressBackup {
          pipeConnectSessions,
          flowNetworkSessions,
          sokobanSessions,
+         unblockSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -657,6 +661,7 @@ final class ProgressBackup {
              pipeConnectSessions != null ||
              flowNetworkSessions != null ||
              sokobanSessions != null ||
+             unblockSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -786,7 +791,8 @@ final class ProgressBackup {
     Iterable<MultiAttributeSession>? multiAttributeSessions,
     Iterable<PipeConnectSession>? pipeConnectSessions,
     Iterable<FlowNetworkSession>? flowNetworkSessions,
-    Iterable<SokobanSession>? sokobanSessions, {
+    Iterable<SokobanSession>? sokobanSessions,
+    Iterable<UnblockSession>? unblockSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -1063,6 +1069,9 @@ final class ProgressBackup {
        sokobanSessions = sokobanSessions == null
            ? null
            : List.unmodifiable(sokobanSessions),
+       unblockSessions = unblockSessions == null
+           ? null
+           : List.unmodifiable(unblockSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1350,6 +1359,7 @@ final class ProgressBackup {
     PipeConnectDeck.gameId,
     FlowNetworkDeck.gameId,
     SokobanDeck.gameId,
+    UnblockDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1489,6 +1499,7 @@ final class ProgressBackup {
   final List<PipeConnectSession>? pipeConnectSessions;
   final List<FlowNetworkSession>? flowNetworkSessions;
   final List<SokobanSession>? sokobanSessions;
+  final List<UnblockSession>? unblockSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1638,6 +1649,7 @@ final class ProgressBackup {
     PipeConnectDeck.gameId: ?pipeConnectSessions,
     FlowNetworkDeck.gameId: ?flowNetworkSessions,
     SokobanDeck.gameId: ?sokobanSessions,
+    UnblockDeck.gameId: ?unblockSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1962,6 +1974,7 @@ final class ProgressBackup {
     final pipeConnectSessions = <PipeConnectSession>[];
     final flowNetworkSessions = <FlowNetworkSession>[];
     final sokobanSessions = <SokobanSession>[];
+    final unblockSessions = <UnblockSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -2493,6 +2506,10 @@ final class ProgressBackup {
         sokobanSessions.add(SokobanSession.decode(value));
         continue;
       }
+      if (value['game'] == UnblockDeck.gameId) {
+        unblockSessions.add(UnblockSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -2729,6 +2746,7 @@ final class ProgressBackup {
       games.contains(PipeConnectDeck.gameId) ? pipeConnectSessions : null,
       games.contains(FlowNetworkDeck.gameId) ? flowNetworkSessions : null,
       games.contains(SokobanDeck.gameId) ? sokobanSessions : null,
+      games.contains(UnblockDeck.gameId) ? unblockSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

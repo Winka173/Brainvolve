@@ -830,6 +830,12 @@ final _sokobanSessions = _ReferenceSessions(
   const SokobanConflict(),
 );
 
+final _unblockSessions = _ReferenceSessions(
+  UnblockDeck.gameId,
+  UnblockSession.decode,
+  const UnblockConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

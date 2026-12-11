@@ -529,6 +529,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
     GameDefinition.pipeConnect ||
     GameDefinition.flowNetwork ||
     GameDefinition.sokoban ||
+    GameDefinition.unblock ||
     GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
     GameDefinition.taskSwitching => TaskSwitchingScreen(
       initialSeed: _seed(SwitchingDeck.maxSeed),

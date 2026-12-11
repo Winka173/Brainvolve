@@ -2873,5 +2873,18 @@
   "sokobanHelp": "Phím mũi tên cũng di chuyển được.",
   "sokobanUndo": "Hoàn tác",
   "sokobanRestart": "Chơi lại màn",
-  "sokobanGiveUp": "Bỏ qua màn này"
+  "sokobanGiveUp": "Bỏ qua màn này",
+  "unblockTitle": "Giải phóng khối",
+  "unblockPlay": "Trượt các khối để giải phóng khối mục tiêu",
+  "unblockIntro": "Trượt khối mục tiêu có ngôi sao ra qua khe bên phải hàng của nó. Mỗi khối chỉ trượt theo chiều dài của nó, mỗi lần một ô. Chọn một khối, rồi trượt bằng nút mũi tên hoặc phím mũi tên.",
+  "unblockResult": "Đã hoàn thành lượt giải phóng khối",
+  "unblockScope": "{rounds} bảng · {blockers} khối chắn · ít nhất {steps} lần trượt",
+  "unblockPrompt": "Giải phóng khối có ngôi sao",
+  "unblockStatus": "Đang chọn: {block} · {moves} lần trượt",
+  "unblockTarget": "Khối mục tiêu",
+  "unblockBlocker": "Khối {index}",
+  "unblockAcross": "hàng {row}, cột {from} đến {to}",
+  "unblockDown": "cột {column}, hàng {from} đến {to}",
+  "unblockSlide": "Trượt {direction}",
+  "unblockHelp": "Phím mũi tên trượt khối đang chọn."
 }

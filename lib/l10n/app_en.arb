@@ -8400,5 +8400,81 @@
   "sokobanHelp": "Arrow keys also move.",
   "sokobanUndo": "Undo move",
   "sokobanRestart": "Restart level",
-  "sokobanGiveUp": "Give up this level"
+  "sokobanGiveUp": "Give up this level",
+  "unblockTitle": "Unblock",
+  "unblockPlay": "Slide blocks to free the target",
+  "unblockIntro": "Slide the starred target block out through the gap on the right of its row. Blocks slide only along their length, one square at a time. Choose a block, then slide it with the arrow buttons or arrow keys.",
+  "unblockResult": "Unblock complete",
+  "unblockScope": "{rounds} boards · {blockers} blockers · at least {steps} slides",
+  "@unblockScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "blockers": {
+        "type": "int"
+      },
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "unblockPrompt": "Free the starred block",
+  "unblockStatus": "Selected: {block} · {moves} slides",
+  "@unblockStatus": {
+    "placeholders": {
+      "block": {
+        "type": "String"
+      },
+      "moves": {
+        "type": "int"
+      }
+    }
+  },
+  "unblockTarget": "Target block",
+  "unblockBlocker": "Block {index}",
+  "@unblockBlocker": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "unblockAcross": "row {row}, columns {from} to {to}",
+  "@unblockAcross": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "unblockDown": "column {column}, rows {from} to {to}",
+  "@unblockDown": {
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "unblockSlide": "Slide {direction}",
+  "@unblockSlide": {
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockHelp": "Arrow keys slide the selected block."
 }

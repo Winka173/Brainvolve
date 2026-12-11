@@ -76,6 +76,8 @@ Wire it in every place below. `test/game_catalog_test.dart` fails if the catalog
 - Pattern games go in `lib/games/patterns/` with previews in `tools/qa/pattern_game_preview.dart`. Problem Solving games go in `lib/games/problem_solving/` with previews in `tools/qa/problem_game_preview.dart`. Edit-limited games (tap to cycle, then check) copy `mosaic_match_session.dart`. Harnesses wait about 0.4 s before a mid-round reload so the last tap is saved.
 
 ### Gotchas
+- Never draw non-ASCII glyphs such as ★ with TextPainter. The web build then fetches a remote fallback font, which the harness reports as an external request. Draw a path or use a Material icon.
+- Keyboard harnesses must keep DOM focus inside the app: focus a control before `keyboard.press`, and wait for each action's visible result, since `BufferedRoundInput` applies actions on the next frame.
 - A custom-painted board needs `Semantics(container: true, ...)`, or its label merges into the `ChoiceHeading` node.
 - Use `Focus(includeSemantics: false, onKeyEvent: ...)` for keyboard input, not `CallbackShortcuts`.
 - Long shell heredocs get cut off. Write larger test files with the file tool.

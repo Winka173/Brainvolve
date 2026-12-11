@@ -203,6 +203,7 @@ import '../../games/patterns/multi_attribute_rules.dart';
 import '../../games/problem_solving/pipe_connect_rules.dart';
 import '../../games/problem_solving/flow_network_rules.dart';
 import '../../games/problem_solving/sokoban_rules.dart';
+import '../../games/problem_solving/unblock_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -233,6 +234,7 @@ import '../../games/patterns/multi_attribute_session.dart';
 import '../../games/problem_solving/pipe_connect_session.dart';
 import '../../games/problem_solving/flow_network_session.dart';
 import '../../games/problem_solving/sokoban_session.dart';
+import '../../games/problem_solving/unblock_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -559,6 +561,7 @@ final class MemorySqlStore
       pipeConnectSessions: await _pipeConnectSessions.export(db),
       flowNetworkSessions: await _flowNetworkSessions.export(db),
       sokobanSessions: await _sokobanSessions.export(db),
+      unblockSessions: await _unblockSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -1161,6 +1164,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<SokobanSession>,
     );
+    final unblock = await _unblockSessions.restore(
+      db,
+      backup.unblockSessions,
+      mode,
+      _shouldAdvanceOrdered<UnblockSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1462,6 +1471,7 @@ final class MemorySqlStore
       pipeConnect,
       flowNetwork,
       sokoban,
+      unblock,
       dual,
       assessment,
     ];

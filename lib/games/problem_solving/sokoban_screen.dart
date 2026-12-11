@@ -90,7 +90,7 @@ class _SokobanBoard extends StatelessWidget {
     final n = level.size;
     VoidCallback? perform(String action) =>
         run.canApply(action) ? () => submit(action) : null;
-    return _ArrowKeys(
+    return ArrowKeys(
       onMove: (move) => perform(SokobanRun.moveAction(move))?.call(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -227,17 +227,17 @@ class _Square extends StatelessWidget {
 
 /// Arrow keys move while the board is shown, whichever control has focus, so
 /// a button that becomes disabled never swallows the next key.
-class _ArrowKeys extends StatefulWidget {
-  const _ArrowKeys({required this.onMove, required this.child});
+class ArrowKeys extends StatefulWidget {
+  const ArrowKeys({super.key, required this.onMove, required this.child});
 
   final ValueChanged<Move> onMove;
   final Widget child;
 
   @override
-  State<_ArrowKeys> createState() => _ArrowKeysState();
+  State<ArrowKeys> createState() => _ArrowKeysState();
 }
 
-class _ArrowKeysState extends State<_ArrowKeys> {
+class _ArrowKeysState extends State<ArrowKeys> {
   static final _keys = {
     LogicalKeyboardKey.arrowUp: Move.up,
     LogicalKeyboardKey.arrowRight: Move.right,

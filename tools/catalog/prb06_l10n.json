@@ -1,0 +1,89 @@
+{
+ "unblockTitle": {
+  "en": "Unblock",
+  "vi": "Giải phóng khối"
+ },
+ "unblockPlay": {
+  "en": "Slide blocks to free the target",
+  "vi": "Trượt các khối để giải phóng khối mục tiêu"
+ },
+ "unblockIntro": {
+  "en": "Slide the starred target block out through the gap on the right of its row. Blocks slide only along their length, one square at a time. Choose a block, then slide it with the arrow buttons or arrow keys.",
+  "vi": "Trượt khối mục tiêu có ngôi sao ra qua khe bên phải hàng của nó. Mỗi khối chỉ trượt theo chiều dài của nó, mỗi lần một ô. Chọn một khối, rồi trượt bằng nút mũi tên hoặc phím mũi tên."
+ },
+ "unblockResult": {
+  "en": "Unblock complete",
+  "vi": "Đã hoàn thành lượt giải phóng khối"
+ },
+ "unblockScope": {
+  "en": "{rounds} boards · {blockers} blockers · at least {steps} slides",
+  "vi": "{rounds} bảng · {blockers} khối chắn · ít nhất {steps} lần trượt",
+  "args": [
+   "rounds",
+   "blockers",
+   "steps"
+  ]
+ },
+ "unblockPrompt": {
+  "en": "Free the starred block",
+  "vi": "Giải phóng khối có ngôi sao"
+ },
+ "unblockStatus": {
+  "en": "Selected: {block} · {moves} slides",
+  "vi": "Đang chọn: {block} · {moves} lần trượt",
+  "meta": {
+   "placeholders": {
+    "block": {
+     "type": "String"
+    },
+    "moves": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "unblockTarget": {
+  "en": "Target block",
+  "vi": "Khối mục tiêu"
+ },
+ "unblockBlocker": {
+  "en": "Block {index}",
+  "vi": "Khối {index}",
+  "args": [
+   "index"
+  ]
+ },
+ "unblockAcross": {
+  "en": "row {row}, columns {from} to {to}",
+  "vi": "hàng {row}, cột {from} đến {to}",
+  "args": [
+   "row",
+   "from",
+   "to"
+  ]
+ },
+ "unblockDown": {
+  "en": "column {column}, rows {from} to {to}",
+  "vi": "cột {column}, hàng {from} đến {to}",
+  "args": [
+   "column",
+   "from",
+   "to"
+  ]
+ },
+ "unblockSlide": {
+  "en": "Slide {direction}",
+  "vi": "Trượt {direction}",
+  "meta": {
+   "placeholders": {
+    "direction": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "unblockHelp": {
+  "en": "Arrow keys slide the selected block.",
+  "vi": "Phím mũi tên trượt khối đang chọn."
+ }
+}
