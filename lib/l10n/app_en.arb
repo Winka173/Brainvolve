@@ -7952,5 +7952,50 @@
         "type": "String"
       }
     }
+  },
+  "gridTransformationTitle": "Grid Transformation",
+  "gridTransformationPlay": "Find the rule that changes a grid",
+  "gridTransformationIntro": "Each example shows a grid and what one hidden rule makes of it: turning, mirroring, sliding every row or column along, or letting tokens fall. Apply the same rule to the last grid.",
+  "gridTransformationResult": "Grid Transformation complete",
+  "gridTransformationScope": "{rounds} puzzles · {size} by {size} · {operators} kinds of change · {depth, plural, =1{one change} other{{depth} changes in a row}}",
+  "@gridTransformationScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      },
+      "operators": {
+        "type": "int"
+      },
+      "depth": {
+        "type": "int"
+      }
+    }
+  },
+  "gridTransformationPrompt": "What does the rule make of the last grid?",
+  "gridTransformationEmpty": "empty",
+  "gridTransformationExample": "Example {index}: {input} becomes {output}.",
+  "@gridTransformationExample": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "input": {
+        "type": "String"
+      },
+      "output": {
+        "type": "String"
+      }
+    }
+  },
+  "gridTransformationTest": "Last grid: {input}.",
+  "@gridTransformationTest": {
+    "placeholders": {
+      "input": {
+        "type": "String"
+      }
+    }
   }
 }

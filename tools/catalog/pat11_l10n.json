@@ -1,0 +1,64 @@
+{
+ "gridTransformationTitle": {
+  "en": "Grid Transformation",
+  "vi": "Biến đổi lưới"
+ },
+ "gridTransformationPlay": {
+  "en": "Find the rule that changes a grid",
+  "vi": "Tìm quy tắc biến đổi lưới"
+ },
+ "gridTransformationIntro": {
+  "en": "Each example shows a grid and what one hidden rule makes of it: turning, mirroring, sliding every row or column along, or letting tokens fall. Apply the same rule to the last grid.",
+  "vi": "Mỗi ví dụ cho thấy một lưới và kết quả của một quy tắc ẩn: xoay, lật, trượt mọi hàng hoặc cột, hoặc cho các thẻ rơi xuống. Áp dụng cùng quy tắc cho lưới cuối."
+ },
+ "gridTransformationResult": {
+  "en": "Grid Transformation complete",
+  "vi": "Đã hoàn thành lượt biến đổi lưới"
+ },
+ "gridTransformationScope": {
+  "en": "{rounds} puzzles · {size} by {size} · {operators} kinds of change · {depth, plural, =1{one change} other{{depth} changes in a row}}",
+  "vi": "{rounds} câu · {size} × {size} · {operators} loại thay đổi · {depth} thay đổi liên tiếp",
+  "args": [
+   "rounds",
+   "size",
+   "operators",
+   "depth"
+  ]
+ },
+ "gridTransformationPrompt": {
+  "en": "What does the rule make of the last grid?",
+  "vi": "Quy tắc biến lưới cuối thành gì?"
+ },
+ "gridTransformationEmpty": {
+  "en": "empty",
+  "vi": "trống"
+ },
+ "gridTransformationExample": {
+  "en": "Example {index}: {input} becomes {output}.",
+  "vi": "Ví dụ {index}: {input} thành {output}.",
+  "meta": {
+   "placeholders": {
+    "index": {
+     "type": "int"
+    },
+    "input": {
+     "type": "String"
+    },
+    "output": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "gridTransformationTest": {
+  "en": "Last grid: {input}.",
+  "vi": "Lưới cuối: {input}.",
+  "meta": {
+   "placeholders": {
+    "input": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

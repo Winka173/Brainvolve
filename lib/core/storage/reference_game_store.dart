@@ -5643,6 +5643,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _visualAnalogySessions.discard(db, session));
 
   @override
+  Future<GridTransformationSession?> activeGridTransformation() async =>
+      _gridTransformationSessions.active(await _connect());
+
+  @override
+  Future<GridTransformationSession?> latestGridTransformation() async =>
+      _gridTransformationSessions.latest(await _connect());
+
+  @override
+  Future<GridTransformationSession> startGridTransformation({
+    required int seed,
+    required GridTransformationTier tier,
+  }) => _transaction(
+    (db) => _gridTransformationSessions.begin(
+      db,
+      (id) => GridTransformationSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<GridTransformationSession> saveGridTransformation(
+    GridTransformationSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) =>
+          _gridTransformationSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<GridTransformationSession> saveGridTransformationTime(
+    GridTransformationSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) =>
+          _gridTransformationSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardGridTransformation(GridTransformationSession session) =>
+      _transaction((db) => _gridTransformationSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

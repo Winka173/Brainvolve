@@ -119,6 +119,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.fractalPattern => copy.fractalPatternTitle,
     GameDefinition.tilePattern => copy.tilePatternTitle,
     GameDefinition.visualAnalogy => copy.visualAnalogyTitle,
+    GameDefinition.gridTransformation => copy.gridTransformationTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -238,6 +239,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.fractalPattern => copy.fractalPatternPlay,
     GameDefinition.tilePattern => copy.tilePatternPlay,
     GameDefinition.visualAnalogy => copy.visualAnalogyPlay,
+    GameDefinition.gridTransformation => copy.gridTransformationPlay,
   };
 }
 

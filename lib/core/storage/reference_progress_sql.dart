@@ -782,6 +782,12 @@ final _visualAnalogySessions = _ReferenceSessions(
   const VisualAnalogyConflict(),
 );
 
+final _gridTransformationSessions = _ReferenceSessions(
+  GridTransformationDeck.gameId,
+  GridTransformationSession.decode,
+  const GridTransformationConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

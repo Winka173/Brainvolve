@@ -2768,5 +2768,14 @@
   "visualAnalogyScopeColour": "{rounds} câu · xoay, lật và đổi màu",
   "visualAnalogyPrompt": "A với B giống như C với hình nào?",
   "visualAnalogyFigure": "hình màu {colour}, các hàng {rows}",
-  "visualAnalogyStatement": "A: {a}. B: {b}. C: {c}."
+  "visualAnalogyStatement": "A: {a}. B: {b}. C: {c}.",
+  "gridTransformationTitle": "Biến đổi lưới",
+  "gridTransformationPlay": "Tìm quy tắc biến đổi lưới",
+  "gridTransformationIntro": "Mỗi ví dụ cho thấy một lưới và kết quả của một quy tắc ẩn: xoay, lật, trượt mọi hàng hoặc cột, hoặc cho các thẻ rơi xuống. Áp dụng cùng quy tắc cho lưới cuối.",
+  "gridTransformationResult": "Đã hoàn thành lượt biến đổi lưới",
+  "gridTransformationScope": "{rounds} câu · {size} × {size} · {operators} loại thay đổi · {depth} thay đổi liên tiếp",
+  "gridTransformationPrompt": "Quy tắc biến lưới cuối thành gì?",
+  "gridTransformationEmpty": "trống",
+  "gridTransformationExample": "Ví dụ {index}: {input} thành {output}.",
+  "gridTransformationTest": "Lưới cuối: {input}."
 }

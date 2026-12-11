@@ -102,6 +102,7 @@ import '../patterns/mosaic_match_rules.dart';
 import '../patterns/fractal_pattern_rules.dart';
 import '../patterns/tile_pattern_rules.dart';
 import '../patterns/visual_analogy_rules.dart';
+import '../patterns/grid_transformation_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1290,6 +1291,16 @@ enum GameDefinition {
     generatorVersion: VisualAnalogyDeck.generatorVersion,
     scoreVersion: VisualAnalogyRun.scoreVersion,
     cues: {GameCue.shape, GameCue.color},
+    dailyTraining: false,
+  ),
+  gridTransformation(
+    GridTransformationDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.patterns,
+    secondary: {SkillAxis.logic},
+    generatorVersion: GridTransformationDeck.generatorVersion,
+    scoreVersion: GridTransformationRun.scoreVersion,
+    cues: {GameCue.color, GameCue.shape, GameCue.position},
     dailyTraining: false,
   );
 
