@@ -1,0 +1,64 @@
+# Brainvolve (product name: Cognivia)
+
+Offline-first Flutter brain-training app: 155 mini-games across 10 skill families, 25 free, the rest premium.
+The spec is `COGNIVIA_MASTER_PROMPT.md`. The `.txt` copy is an identical duplicate. The spec is the target, not evidence that anything is done.
+
+## Session start (read in this order, nothing more)
+1. `git status --short --branch` and `git log -1 --oneline`. Uncommitted work is often in-progress game code. Keep it.
+2. `docs/IMPLEMENTATION_HANDOFF.md` (Vietnamese, current snapshot), then `docs/NEXT_ACTIONS.md`.
+3. `docs/task_manifest.json` → `nextCatalogTask` and `current` counts.
+Use targeted search. Do not re-read the whole repo or the 55 KB spec; read only the spec section you need (e.g. §10 catalog, §23 acceptance).
+
+## Stack
+- Flutter 3.44.9 / Dart 3.12.2 (verified baseline). Dependencies are pinned in `pubspec.yaml` with `flutter_lints`.
+- Persistence: drift 2.35.4, SQLite on native (`progress_database_native.dart`) and a separate Web implementation (`progress_database_web.dart`). Backup format is v18.
+- l10n: EN and VI ARB files in `lib/l10n/`, plus `lib/l10n/game_copy.dart`. `lib/l10n/generated/` is git-ignored, so run `flutter gen-l10n` after any ARB edit.
+- There is no Riverpod and no Flame in the code yet, although the spec suggests both. Check `pubspec.yaml` before you assume a package.
+- QA tooling: Python 3.11 + Playwright (`tools/qa/*_smoke.py`), Dart replay validators (`tools/validation/`), asset scripts (`tools/asset_pipeline/`).
+
+## Commands (PowerShell, repo root)
+```powershell
+flutter pub get --offline                     # plain `flutter pub get` if cache empty
+flutter gen-l10n
+flutter analyze --no-pub lib test tools
+flutter test --no-pub test/<name>_test.dart   # targeted
+flutter test --no-pub --coverage              # full suite; record count + coverage from coverage/lcov.info
+python tools/asset_pipeline/validate_assets.py
+python tools/build_web.py                     # offline Web release -> build/web
+dart run tools/validation/replay_<game>.dart <seed> <tier>
+python -X utf8 tools/qa/<game>_smoke.py       # needs a debug preview web build, see NEXT_ACTIONS.md
+```
+- Filter output to errors plus a summary, e.g. `... 2>&1 | Select-Object -Last 15`.
+- Run Windows native builds and native `flutter test` **one after the other, never at the same time**. They share the SQLite native-asset staging directory.
+- Android QA: choose a device from `adb devices -l` (emulator-5558 was used before). Full per-platform commands are in `docs/NEXT_ACTIONS.md`.
+
+## Layout
+- `lib/main.dart` starts the app. The shell is in `lib/app/` (`cognivia_app.dart`, `primary_navigation.dart`).
+- `lib/core/{audio,design,storage}` holds feedback audio, theme/icons, and SQL stores plus backup/export.
+- `lib/features/{backup,garden,insights,journey,library,settings,training}` holds the app features.
+- `lib/games/framework/` has `GameDefinition` enum registry, seeded RNG, active training clock, shared run/session/storage helpers.
+- `lib/games/<family>/` covers memory, logic, attention, math, spatial, speed, language, problem_solving, patterns, multitasking.
+- `test/` uses flat `*_test.dart` files and `test/fixtures/`. There is no `integration_test/`.
+- `docs/` holds the audit, registry, QA report, release checklist, design docs, `audit-evidence/` PNGs and `task_manifest.json`.
+
+## Adding or finishing a game (pattern)
+Each game is `<id>_rules.dart` (pure Dart, deterministic via `SeededRandom`, no Flutter imports), `<id>_session.dart` (checkpoint serialization) and `<id>_screen.dart`.
+Wire it in every place below. `test/game_catalog_test.dart` fails if the catalog, manifest and backup scopes disagree.
+- `lib/games/framework/game_definition.dart`, `lib/games/framework/expansion_game_store.dart`, `lib/app/cognivia_app.dart`
+- `lib/core/storage/`: `reference_game_store`, `reference_progress_sql`, `memory_sql_store`, `completed_game_history_sql`, `daily_training_sql`, `progress_backup`
+- `lib/l10n/app_en.arb`, `app_vi.arb`, `game_copy.dart`
+- `tools/qa/<family>_game_preview.dart`, `tools/qa/<id>_smoke.py`, and the whitelist in `tools/qa/android_backup_smoke.py`
+- Tests: `test/<id>_{rules,screen,storage}_test.dart`
+- Docs: `task_manifest.json` (entry, counts, `nextCatalogTask`), `GAME_REGISTRY.md`, `PRODUCTION_AUDIT.md`, `QA_REPORT.md`, `RELEASE_CHECKLIST.md`, `NEXT_ACTIONS.md`, `IMPLEMENTATION_HANDOFF.md`, and evidence PNGs in `docs/audit-evidence/`
+
+## Rules
+- Never claim tests or builds passed unless you ran them this session. Record real counts. A failing test is a task, so do not hide it.
+- Release decision is **no-go** and 0 games are production-accepted. Playable, access state and production-accepted are separate numbers in the manifest. Do not merge them.
+- Premium games are playable only in debug previews and stay locked in mobile release builds. Web and Windows ship the free catalog.
+- Use a monotonic clock in game logic and an injectable fake clock in tests. Keep each game's scoring clock independent. Do not count animation latency or interruptions toward the score.
+- Product limits: no backend, ads, accounts, energy gates or runtime LLM/paid APIs. Make no medical, IQ or "scientifically proven" claims. Label scores as in-app performance only. Never hardcode store prices.
+- Do not commit `build/`, `coverage/`, `.dart_tool/`, generated l10n, caches or secrets. Pull QA evidence out of `build/` into `docs/audit-evidence/`.
+- Ask the owner before publishing, signing, paid resources or destructive git operations.
+
+## Known doc gaps
+The spec (§04) asks for `docs/PRODUCT_SPEC.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_STATUS.md`, `DECISIONS.md` and `KNOWN_LIMITATIONS.md`. None of them exist yet. Until they do, status lives in the handoff, the audit and the manifest.
