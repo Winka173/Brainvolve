@@ -6209,6 +6209,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _resourcePlannerSessions.discard(db, session));
 
   @override
+  Future<RouteOptimizerSession?> activeRouteOptimizer() async =>
+      _routeOptimizerSessions.active(await _connect());
+
+  @override
+  Future<RouteOptimizerSession?> latestRouteOptimizer() async =>
+      _routeOptimizerSessions.latest(await _connect());
+
+  @override
+  Future<RouteOptimizerSession> startRouteOptimizer({
+    required int seed,
+    required RouteOptimizerTier tier,
+  }) => _transaction(
+    (db) => _routeOptimizerSessions.begin(
+      db,
+      (id) => RouteOptimizerSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<RouteOptimizerSession> saveRouteOptimizer(
+    RouteOptimizerSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _routeOptimizerSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<RouteOptimizerSession> saveRouteOptimizerTime(
+    RouteOptimizerSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _routeOptimizerSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardRouteOptimizer(RouteOptimizerSession session) =>
+      _transaction((db) => _routeOptimizerSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

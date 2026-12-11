@@ -1,0 +1,149 @@
+{
+ "routeOptimizerTitle": {
+  "en": "Route Optimizer",
+  "vi": "Tối ưu lộ trình"
+ },
+ "routeOptimizerPlay": {
+  "en": "Find the cheapest route on a map",
+  "vi": "Tìm lộ trình rẻ nhất trên bản đồ"
+ },
+ "routeOptimizerIntro": {
+  "en": "Each road shows its cost. Build a route from the start to the goal by choosing neighbouring places one at a time, without visiting a place twice, and make its total cost as low as possible. Choose a place on the route to cut back to it.",
+  "vi": "Mỗi con đường ghi chi phí. Dựng lộ trình từ điểm đầu đến đích bằng cách chọn lần lượt các điểm kề nhau, không đi qua một điểm hai lần, sao cho tổng chi phí thấp nhất. Chọn một điểm trên lộ trình để quay lại điểm đó."
+ },
+ "routeOptimizerResult": {
+  "en": "Route Optimizer complete",
+  "vi": "Đã hoàn thành lượt tối ưu lộ trình"
+ },
+ "routeOptimizerSummary": {
+  "en": "{correct} of {rounds} routes were cheapest",
+  "vi": "{correct}/{rounds} lộ trình rẻ nhất",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "routeOptimizerScope": {
+  "en": "{rounds} maps · {nodes} places",
+  "vi": "{rounds} bản đồ · {nodes} điểm",
+  "args": [
+   "rounds",
+   "nodes"
+  ]
+ },
+ "routeOptimizerScopeVia": {
+  "en": "{rounds} maps · {nodes} places · through a checkpoint",
+  "vi": "{rounds} bản đồ · {nodes} điểm · qua một trạm",
+  "args": [
+   "rounds",
+   "nodes"
+  ]
+ },
+ "routeOptimizerPrompt": {
+  "en": "Find the cheapest route from start to goal",
+  "vi": "Tìm lộ trình rẻ nhất từ điểm đầu đến đích"
+ },
+ "routeOptimizerPromptVia": {
+  "en": "Find the cheapest route from start to goal through {via}",
+  "vi": "Tìm lộ trình rẻ nhất từ điểm đầu đến đích qua {via}",
+  "meta": {
+   "placeholders": {
+    "via": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "routeOptimizerCorrect": {
+  "en": "Cheapest route, cost {cost}",
+  "vi": "Lộ trình rẻ nhất, chi phí {cost}",
+  "args": [
+   "cost"
+  ]
+ },
+ "routeOptimizerIncorrect": {
+  "en": "Route cost {spent}, the best is {best}",
+  "vi": "Chi phí {spent}, tốt nhất là {best}",
+  "args": [
+   "spent",
+   "best"
+  ]
+ },
+ "routeOptimizerStatus": {
+  "en": "Route {route} · cost {cost}",
+  "vi": "Lộ trình {route} · chi phí {cost}",
+  "meta": {
+   "placeholders": {
+    "route": {
+     "type": "String"
+    },
+    "cost": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "routeOptimizerRoad": {
+  "en": "{place} costs {cost}",
+  "vi": "{place} giá {cost}",
+  "meta": {
+   "placeholders": {
+    "place": {
+     "type": "String"
+    },
+    "cost": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "routeOptimizerPlace": {
+  "en": "Place {name}, {role}. Roads: {roads}",
+  "vi": "Điểm {name}, {role}. Đường: {roads}",
+  "meta": {
+   "placeholders": {
+    "name": {
+     "type": "String"
+    },
+    "role": {
+     "type": "String"
+    },
+    "roads": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "routeOptimizerStart": {
+  "en": "start",
+  "vi": "điểm đầu"
+ },
+ "routeOptimizerGoal": {
+  "en": "goal",
+  "vi": "đích"
+ },
+ "routeOptimizerCheckpoint": {
+  "en": "checkpoint",
+  "vi": "trạm bắt buộc"
+ },
+ "routeOptimizerOnRoute": {
+  "en": "on route",
+  "vi": "trên lộ trình"
+ },
+ "routeOptimizerPlain": {
+  "en": "free",
+  "vi": "chưa đi"
+ },
+ "routeOptimizerHelp": {
+  "en": "Choose a neighbouring place to extend the route.",
+  "vi": "Chọn một điểm kề để kéo dài lộ trình."
+ },
+ "routeOptimizerClear": {
+  "en": "Start again",
+  "vi": "Làm lại"
+ },
+ "routeOptimizerCheck": {
+  "en": "Check route",
+  "vi": "Kiểm tra lộ trình"
+ }
+}

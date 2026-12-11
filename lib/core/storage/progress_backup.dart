@@ -203,6 +203,7 @@ import '../../games/problem_solving/flow_network_rules.dart';
 import '../../games/problem_solving/sokoban_rules.dart';
 import '../../games/problem_solving/unblock_rules.dart';
 import '../../games/problem_solving/resource_planner_rules.dart';
+import '../../games/problem_solving/route_optimizer_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -235,6 +236,7 @@ import '../../games/problem_solving/flow_network_session.dart';
 import '../../games/problem_solving/sokoban_session.dart';
 import '../../games/problem_solving/unblock_session.dart';
 import '../../games/problem_solving/resource_planner_session.dart';
+import '../../games/problem_solving/route_optimizer_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -410,6 +412,7 @@ final class ProgressBackup {
     Iterable<SokobanSession>? sokobanSessions,
     Iterable<UnblockSession>? unblockSessions,
     Iterable<ResourcePlannerSession>? resourcePlannerSessions,
+    Iterable<RouteOptimizerSession>? routeOptimizerSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -540,6 +543,7 @@ final class ProgressBackup {
          sokobanSessions,
          unblockSessions,
          resourcePlannerSessions,
+         routeOptimizerSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -667,6 +671,7 @@ final class ProgressBackup {
              sokobanSessions != null ||
              unblockSessions != null ||
              resourcePlannerSessions != null ||
+             routeOptimizerSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -798,7 +803,8 @@ final class ProgressBackup {
     Iterable<FlowNetworkSession>? flowNetworkSessions,
     Iterable<SokobanSession>? sokobanSessions,
     Iterable<UnblockSession>? unblockSessions,
-    Iterable<ResourcePlannerSession>? resourcePlannerSessions, {
+    Iterable<ResourcePlannerSession>? resourcePlannerSessions,
+    Iterable<RouteOptimizerSession>? routeOptimizerSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -1081,6 +1087,9 @@ final class ProgressBackup {
        resourcePlannerSessions = resourcePlannerSessions == null
            ? null
            : List.unmodifiable(resourcePlannerSessions),
+       routeOptimizerSessions = routeOptimizerSessions == null
+           ? null
+           : List.unmodifiable(routeOptimizerSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1370,6 +1379,7 @@ final class ProgressBackup {
     SokobanDeck.gameId,
     UnblockDeck.gameId,
     ResourcePlannerDeck.gameId,
+    RouteOptimizerDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1511,6 +1521,7 @@ final class ProgressBackup {
   final List<SokobanSession>? sokobanSessions;
   final List<UnblockSession>? unblockSessions;
   final List<ResourcePlannerSession>? resourcePlannerSessions;
+  final List<RouteOptimizerSession>? routeOptimizerSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1662,6 +1673,7 @@ final class ProgressBackup {
     SokobanDeck.gameId: ?sokobanSessions,
     UnblockDeck.gameId: ?unblockSessions,
     ResourcePlannerDeck.gameId: ?resourcePlannerSessions,
+    RouteOptimizerDeck.gameId: ?routeOptimizerSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1988,6 +2000,7 @@ final class ProgressBackup {
     final sokobanSessions = <SokobanSession>[];
     final unblockSessions = <UnblockSession>[];
     final resourcePlannerSessions = <ResourcePlannerSession>[];
+    final routeOptimizerSessions = <RouteOptimizerSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -2527,6 +2540,10 @@ final class ProgressBackup {
         resourcePlannerSessions.add(ResourcePlannerSession.decode(value));
         continue;
       }
+      if (value['game'] == RouteOptimizerDeck.gameId) {
+        routeOptimizerSessions.add(RouteOptimizerSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -2767,6 +2784,7 @@ final class ProgressBackup {
       games.contains(ResourcePlannerDeck.gameId)
           ? resourcePlannerSessions
           : null,
+      games.contains(RouteOptimizerDeck.gameId) ? routeOptimizerSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

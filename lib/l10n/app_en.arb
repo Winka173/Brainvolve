@@ -8561,5 +8561,114 @@
   "resourcePlannerNobody": "nobody",
   "resourcePlannerHelp": "Each tap passes the door to the next helper with its key.",
   "resourcePlannerClear": "Clear plan",
-  "resourcePlannerCheck": "Check plan"
+  "resourcePlannerCheck": "Check plan",
+  "routeOptimizerTitle": "Route Optimizer",
+  "routeOptimizerPlay": "Find the cheapest route on a map",
+  "routeOptimizerIntro": "Each road shows its cost. Build a route from the start to the goal by choosing neighbouring places one at a time, without visiting a place twice, and make its total cost as low as possible. Choose a place on the route to cut back to it.",
+  "routeOptimizerResult": "Route Optimizer complete",
+  "routeOptimizerSummary": "{correct} of {rounds} routes were cheapest",
+  "@routeOptimizerSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "routeOptimizerScope": "{rounds} maps · {nodes} places",
+  "@routeOptimizerScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "nodes": {
+        "type": "int"
+      }
+    }
+  },
+  "routeOptimizerScopeVia": "{rounds} maps · {nodes} places · through a checkpoint",
+  "@routeOptimizerScopeVia": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "nodes": {
+        "type": "int"
+      }
+    }
+  },
+  "routeOptimizerPrompt": "Find the cheapest route from start to goal",
+  "routeOptimizerPromptVia": "Find the cheapest route from start to goal through {via}",
+  "@routeOptimizerPromptVia": {
+    "placeholders": {
+      "via": {
+        "type": "String"
+      }
+    }
+  },
+  "routeOptimizerCorrect": "Cheapest route, cost {cost}",
+  "@routeOptimizerCorrect": {
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "routeOptimizerIncorrect": "Route cost {spent}, the best is {best}",
+  "@routeOptimizerIncorrect": {
+    "placeholders": {
+      "spent": {
+        "type": "int"
+      },
+      "best": {
+        "type": "int"
+      }
+    }
+  },
+  "routeOptimizerStatus": "Route {route} · cost {cost}",
+  "@routeOptimizerStatus": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "routeOptimizerRoad": "{place} costs {cost}",
+  "@routeOptimizerRoad": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "routeOptimizerPlace": "Place {name}, {role}. Roads: {roads}",
+  "@routeOptimizerPlace": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      },
+      "roads": {
+        "type": "String"
+      }
+    }
+  },
+  "routeOptimizerStart": "start",
+  "routeOptimizerGoal": "goal",
+  "routeOptimizerCheckpoint": "checkpoint",
+  "routeOptimizerOnRoute": "on route",
+  "routeOptimizerPlain": "free",
+  "routeOptimizerHelp": "Choose a neighbouring place to extend the route.",
+  "routeOptimizerClear": "Start again",
+  "routeOptimizerCheck": "Check route"
 }

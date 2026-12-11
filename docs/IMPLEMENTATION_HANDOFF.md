@@ -6,23 +6,23 @@
 
 | Phạm vi | Trạng thái |
 | --- | --- |
-| Catalog trong manifest | **126/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **101 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **29 cơ chế chưa có trong mã**. |
-| Bộ kiểm thử | **702 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt PRB07. |
+| Catalog trong manifest | **127/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **102 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **28 cơ chế chưa có trong mã**. |
+| Bộ kiểm thử | **707 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt PRB08. |
 | Phát hành | **No-go, 0 trò đạt nghiệm thu production.** Cơ chế chơi, trạng thái quyền truy cập và nghiệm thu production là ba số riêng trong manifest. |
-| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15, Processing Speed 10/10, Pattern 15/15. Problem Solving đã chốt PRB01–PRB07. |
+| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15, Processing Speed 10/10, Pattern 15/15. Problem Solving đã chốt PRB01–PRB08. |
 
-Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. PRB07 Resource Planner đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit PRB07](PRODUCTION_AUDIT.md#resource-planner-verification)
+Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. PRB08 Route Optimizer đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit PRB08](PRODUCTION_AUDIT.md#route-optimizer-verification)
 
-## Catalog tiếp theo · 29 cơ chế cần triển khai
+## Catalog tiếp theo · 28 cơ chế cần triển khai
 
-**Open.** Tiếp tục **PRB08 Route Optimizer**. Tìm tuyến tối ưu trên đồ thị có trọng số, tối ưu chính xác. PAT04 vẫn còn mở phần gõ lại nhịp có dung sai và âm thanh. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 126 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
+**Open.** Tiếp tục **PRB09 Bridge Builder**. Nối các đảo theo luật câu đố, bộ giải ràng buộc chứng minh có lời giải (không phải tư vấn kỹ thuật). PAT04 vẫn còn mở phần gõ lại nhịp có dung sai và âm thanh. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 127 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
 
 | Họ | Số còn lại | Trò |
 | --- | ---: | --- |
 | Spatial | 0 | — |
 | Processing Speed | 0 | — |
 | Language | 13 | LAN03 Synonym Match, LAN04 Antonym Match, LAN05 Word Association, LAN06 Sentence Order, LAN07 Missing Word, LAN08 Reading Sprint, LAN09 Reading Comprehension, LAN10 Vocabulary Recall, LAN11 Spelling Challenge, LAN12 Grammar Fix, LAN13 Word Categories, LAN14 Verbal Analogy, LAN15 Context Clues |
-| Problem Solving | 8 | PRB08 Route Optimizer, PRB09 Bridge Builder, PRB10 Circuit Puzzle, PRB11 Sliding Puzzle, PRB12 Traffic Control, PRB13 Gear Puzzle, PRB14 Chain Reaction, PRB15 Limited Moves |
+| Problem Solving | 7 | PRB09 Bridge Builder, PRB10 Circuit Puzzle, PRB11 Sliding Puzzle, PRB12 Traffic Control, PRB13 Gear Puzzle, PRB14 Chain Reaction, PRB15 Limited Moves |
 | Pattern | 0 | — |
 | Multitasking | 8 | MUL02 Split Attention, MUL03 Air Traffic, MUL04 Train Dispatcher, MUL05 Kitchen Manager, MUL06 Dual Arithmetic, MUL07 Signal Manager, MUL08 Memory & Reaction, MUL10 Control Center |
 

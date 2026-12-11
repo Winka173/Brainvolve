@@ -129,6 +129,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.sokoban => copy.sokobanTitle,
     GameDefinition.unblock => copy.unblockTitle,
     GameDefinition.resourcePlanner => copy.resourcePlannerTitle,
+    GameDefinition.routeOptimizer => copy.routeOptimizerTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -258,6 +259,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.sokoban => copy.sokobanPlay,
     GameDefinition.unblock => copy.unblockPlay,
     GameDefinition.resourcePlanner => copy.resourcePlannerPlay,
+    GameDefinition.routeOptimizer => copy.routeOptimizerPlay,
   };
 }
 

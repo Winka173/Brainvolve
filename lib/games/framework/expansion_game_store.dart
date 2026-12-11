@@ -108,6 +108,7 @@ import '../problem_solving/flow_network_session.dart';
 import '../problem_solving/sokoban_session.dart';
 import '../problem_solving/unblock_session.dart';
 import '../problem_solving/resource_planner_session.dart';
+import '../problem_solving/route_optimizer_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -232,4 +233,5 @@ abstract interface class ExpansionGameStore
         FlowNetworkStore,
         SokobanStore,
         UnblockStore,
-        ResourcePlannerStore {}
+        ResourcePlannerStore,
+        RouteOptimizerStore {}

@@ -842,6 +842,12 @@ final _resourcePlannerSessions = _ReferenceSessions(
   const ResourcePlannerConflict(),
 );
 
+final _routeOptimizerSessions = _ReferenceSessions(
+  RouteOptimizerDeck.gameId,
+  RouteOptimizerSession.decode,
+  const RouteOptimizerConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
