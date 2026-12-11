@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred twelve premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 18 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred thirteen premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 17 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -141,6 +141,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MUL02 | Multitasking | Split Attention | Premium, locked | Watch two zones for their own targets and say which zone shows its target, on a balanced schedule. |
 | MUL03 | Multitasking | Air Traffic | Premium, locked | Give stylised aircraft holds so they cross a grid with no conflicts under deterministic rules. |
 | MUL04 | Multitasking | Train Dispatcher | Premium, locked | Set switches to route each train to a free platform of its colour within an exact flip budget. |
+| MUL05 | Multitasking | Kitchen Manager | Premium, locked | Spread fictional orders across stations so every order is ready by its due minute. |
 
 ## MEM01 Memory Grid
 
@@ -703,6 +704,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## MUL05 Kitchen Manager
+
+- Each fictional order takes 1 to 5 minutes to prepare and is due by a set minute. Every station prepares its orders one after another in ticket order from minute 0. The player taps orders to move them between stations, sees each order's ready minute and whether it is late, and serves. Starter, Standard and Advanced use 4 services each with 4, 6 and 7 orders across 2, 2 and 3 stations. A planted plan sets each due minute at or just after its ready minute, so every service is feasible. All orders on one station is always late, and at most a quarter of all plans work, confirmed by exhaustive search. Grading accepts any on-time plan. [Feasibility oracle](../test/kitchen_manager_rules_test.dart)
+- Each order is a button announcing its preparation, due minute, station, ready minute and status. The number of late orders is announced live. Score v1 is the percentage of services on time. v18 restores station plans. [Transfer](../test/kitchen_manager_storage_test.dart)
+- Chrome searched every plan of seven-order Advanced services, served three on time, tapped once by keyboard, and scored 75/100 after one deliberately late plan. Reload restored the plan. Vietnamese practice at 200% in the dark theme and Android release locking passed. [On-time service](audit-evidence/preview-kitchen-manager-correct-en.png)
 
 ## MUL04 Train Dispatcher
 

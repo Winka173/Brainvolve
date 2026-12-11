@@ -3088,5 +3088,20 @@
   "trainDispatcherFree": "trống",
   "trainDispatcherTaken": "đã có tàu",
   "trainDispatcherHelp": "Các ghi dưới ghi 1 được đánh số theo từng tầng, từ trái sang phải.",
-  "trainDispatcherDispatch": "Cho tàu chạy"
+  "trainDispatcherDispatch": "Cho tàu chạy",
+  "kitchenManagerTitle": "Quản lý bếp",
+  "kitchenManagerPlay": "Chia đơn hàng giả lập để tất cả kịp giờ",
+  "kitchenManagerIntro": "Mỗi đơn hàng giả lập cần vài phút chuẩn bị và phải xong trước một phút nhất định. Mỗi quầy làm lần lượt các đơn của mình theo thứ tự phiếu, bắt đầu từ phút 0. Chạm vào đơn để chuyển sang quầy tiếp theo, cho đến khi mọi đơn đều kịp giờ.",
+  "kitchenManagerResult": "Đã hoàn thành lượt quản lý bếp",
+  "kitchenManagerSummary": "{correct}/{rounds} ca phục vụ kịp giờ",
+  "kitchenManagerScope": "{rounds} ca · {orders} đơn · {stations} quầy",
+  "kitchenManagerPrompt": "Làm mọi đơn kịp giờ",
+  "kitchenManagerCorrect": "Mọi đơn đều kịp giờ",
+  "kitchenManagerIncorrect": "{late} đơn bị trễ",
+  "kitchenManagerStatus": "{late, plural, =0{Không đơn nào trễ} other{{late} đơn đang trễ}}",
+  "kitchenManagerOrder": "Đơn {index}: {prep} phút, hạn {due} · quầy {station} · xong lúc {ready}, {state}",
+  "kitchenManagerLate": "trễ",
+  "kitchenManagerOnTime": "kịp giờ",
+  "kitchenManagerHelp": "Mỗi lần chạm chuyển đơn sang quầy tiếp theo trong {stations} quầy.",
+  "kitchenManagerCheck": "Phục vụ"
 }

@@ -6829,6 +6829,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _trainDispatcherSessions.discard(db, session));
 
   @override
+  Future<KitchenManagerSession?> activeKitchenManager() async =>
+      _kitchenManagerSessions.active(await _connect());
+
+  @override
+  Future<KitchenManagerSession?> latestKitchenManager() async =>
+      _kitchenManagerSessions.latest(await _connect());
+
+  @override
+  Future<KitchenManagerSession> startKitchenManager({
+    required int seed,
+    required KitchenManagerTier tier,
+  }) => _transaction(
+    (db) => _kitchenManagerSessions.begin(
+      db,
+      (id) => KitchenManagerSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<KitchenManagerSession> saveKitchenManager(
+    KitchenManagerSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _kitchenManagerSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<KitchenManagerSession> saveKitchenManagerTime(
+    KitchenManagerSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _kitchenManagerSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardKitchenManager(KitchenManagerSession session) =>
+      _transaction((db) => _kitchenManagerSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

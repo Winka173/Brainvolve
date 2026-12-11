@@ -9454,5 +9454,86 @@
   "trainDispatcherFree": "free",
   "trainDispatcherTaken": "taken",
   "trainDispatcherHelp": "Switches below switch 1 are numbered level by level, left to right.",
-  "trainDispatcherDispatch": "Dispatch train"
+  "trainDispatcherDispatch": "Dispatch train",
+  "kitchenManagerTitle": "Kitchen Manager",
+  "kitchenManagerPlay": "Spread fictional orders so all are on time",
+  "kitchenManagerIntro": "Each fictional order takes some minutes to prepare and is due by a set minute. Every station prepares its orders one after another, in ticket order, starting at minute 0. Tap an order to move it to the next station, until every order is ready on time.",
+  "kitchenManagerResult": "Kitchen Manager complete",
+  "kitchenManagerSummary": "{correct} of {rounds} services on time",
+  "@kitchenManagerSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "kitchenManagerScope": "{rounds} services · {orders} orders · {stations} stations",
+  "@kitchenManagerScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "orders": {
+        "type": "int"
+      },
+      "stations": {
+        "type": "int"
+      }
+    }
+  },
+  "kitchenManagerPrompt": "Get every order ready on time",
+  "kitchenManagerCorrect": "Every order was on time",
+  "kitchenManagerIncorrect": "{late, plural, =1{1 order was late} other{{late} orders were late}}",
+  "@kitchenManagerIncorrect": {
+    "placeholders": {
+      "late": {
+        "type": "int"
+      }
+    }
+  },
+  "kitchenManagerStatus": "{late, plural, =0{All orders on time} =1{1 order late} other{{late} orders late}}",
+  "@kitchenManagerStatus": {
+    "placeholders": {
+      "late": {
+        "type": "int"
+      }
+    }
+  },
+  "kitchenManagerOrder": "Order {index}: {prep} min, due by {due} · station {station} · ready at {ready}, {state}",
+  "@kitchenManagerOrder": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "prep": {
+        "type": "int"
+      },
+      "due": {
+        "type": "int"
+      },
+      "station": {
+        "type": "String"
+      },
+      "ready": {
+        "type": "int"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "kitchenManagerLate": "late",
+  "kitchenManagerOnTime": "on time",
+  "kitchenManagerHelp": "Each tap moves an order to the next of {stations} stations.",
+  "@kitchenManagerHelp": {
+    "placeholders": {
+      "stations": {
+        "type": "int"
+      }
+    }
+  },
+  "kitchenManagerCheck": "Serve orders"
 }

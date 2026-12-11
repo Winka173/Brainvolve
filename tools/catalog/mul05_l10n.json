@@ -1,0 +1,102 @@
+{
+ "kitchenManagerTitle": {
+  "en": "Kitchen Manager",
+  "vi": "Quản lý bếp"
+ },
+ "kitchenManagerPlay": {
+  "en": "Spread fictional orders so all are on time",
+  "vi": "Chia đơn hàng giả lập để tất cả kịp giờ"
+ },
+ "kitchenManagerIntro": {
+  "en": "Each fictional order takes some minutes to prepare and is due by a set minute. Every station prepares its orders one after another, in ticket order, starting at minute 0. Tap an order to move it to the next station, until every order is ready on time.",
+  "vi": "Mỗi đơn hàng giả lập cần vài phút chuẩn bị và phải xong trước một phút nhất định. Mỗi quầy làm lần lượt các đơn của mình theo thứ tự phiếu, bắt đầu từ phút 0. Chạm vào đơn để chuyển sang quầy tiếp theo, cho đến khi mọi đơn đều kịp giờ."
+ },
+ "kitchenManagerResult": {
+  "en": "Kitchen Manager complete",
+  "vi": "Đã hoàn thành lượt quản lý bếp"
+ },
+ "kitchenManagerSummary": {
+  "en": "{correct} of {rounds} services on time",
+  "vi": "{correct}/{rounds} ca phục vụ kịp giờ",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "kitchenManagerScope": {
+  "en": "{rounds} services · {orders} orders · {stations} stations",
+  "vi": "{rounds} ca · {orders} đơn · {stations} quầy",
+  "args": [
+   "rounds",
+   "orders",
+   "stations"
+  ]
+ },
+ "kitchenManagerPrompt": {
+  "en": "Get every order ready on time",
+  "vi": "Làm mọi đơn kịp giờ"
+ },
+ "kitchenManagerCorrect": {
+  "en": "Every order was on time",
+  "vi": "Mọi đơn đều kịp giờ"
+ },
+ "kitchenManagerIncorrect": {
+  "en": "{late, plural, =1{1 order was late} other{{late} orders were late}}",
+  "vi": "{late} đơn bị trễ",
+  "args": [
+   "late"
+  ]
+ },
+ "kitchenManagerStatus": {
+  "en": "{late, plural, =0{All orders on time} =1{1 order late} other{{late} orders late}}",
+  "vi": "{late} đơn đang trễ",
+  "args": [
+   "late"
+  ]
+ },
+ "kitchenManagerOrder": {
+  "en": "Order {index}: {prep} min, due by {due} · station {station} · ready at {ready}, {state}",
+  "vi": "Đơn {index}: {prep} phút, hạn {due} · quầy {station} · xong lúc {ready}, {state}",
+  "meta": {
+   "placeholders": {
+    "index": {
+     "type": "int"
+    },
+    "prep": {
+     "type": "int"
+    },
+    "due": {
+     "type": "int"
+    },
+    "station": {
+     "type": "String"
+    },
+    "ready": {
+     "type": "int"
+    },
+    "state": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "kitchenManagerLate": {
+  "en": "late",
+  "vi": "trễ"
+ },
+ "kitchenManagerOnTime": {
+  "en": "on time",
+  "vi": "kịp giờ"
+ },
+ "kitchenManagerHelp": {
+  "en": "Each tap moves an order to the next of {stations} stations.",
+  "vi": "Mỗi lần chạm chuyển đơn sang quầy tiếp theo trong {stations} quầy.",
+  "args": [
+   "stations"
+  ]
+ },
+ "kitchenManagerCheck": {
+  "en": "Serve orders",
+  "vi": "Phục vụ"
+ }
+}

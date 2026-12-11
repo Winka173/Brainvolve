@@ -1,6 +1,7 @@
 import 'package:cognivia/games/multitasking/split_attention_screen.dart';
 import 'package:cognivia/games/multitasking/air_traffic_screen.dart';
 import 'package:cognivia/games/multitasking/train_dispatcher_screen.dart';
+import 'package:cognivia/games/multitasking/kitchen_manager_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -13,6 +14,7 @@ void main() => runPremiumGamePreview(
     'MUL02' => SplitAttentionScreen(initialSeed: 61, store: store),
     'MUL03' => AirTrafficScreen(initialSeed: 61, store: store),
     'MUL04' => TrainDispatcherScreen(initialSeed: 61, store: store),
+    'MUL05' => KitchenManagerScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(
       game,
       'game',

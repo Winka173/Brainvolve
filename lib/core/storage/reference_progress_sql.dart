@@ -908,6 +908,12 @@ final _trainDispatcherSessions = _ReferenceSessions(
   const TrainDispatcherConflict(),
 );
 
+final _kitchenManagerSessions = _ReferenceSessions(
+  KitchenManagerDeck.gameId,
+  KitchenManagerSession.decode,
+  const KitchenManagerConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
