@@ -139,6 +139,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.limitedMoves => copy.limitedMovesTitle,
     GameDefinition.splitAttention => copy.splitAttentionTitle,
     GameDefinition.airTraffic => copy.airTrafficTitle,
+    GameDefinition.trainDispatcher => copy.trainDispatcherTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -278,6 +279,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.limitedMoves => copy.limitedMovesPlay,
     GameDefinition.splitAttention => copy.splitAttentionPlay,
     GameDefinition.airTraffic => copy.airTrafficPlay,
+    GameDefinition.trainDispatcher => copy.trainDispatcherPlay,
   };
 }
 

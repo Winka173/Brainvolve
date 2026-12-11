@@ -122,6 +122,7 @@ import '../problem_solving/chain_reaction_rules.dart';
 import '../problem_solving/limited_moves_rules.dart';
 import '../multitasking/split_attention_rules.dart';
 import '../multitasking/air_traffic_rules.dart';
+import '../multitasking/train_dispatcher_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1510,6 +1511,16 @@ enum GameDefinition {
     generatorVersion: AirTrafficDeck.generatorVersion,
     scoreVersion: AirTrafficRun.scoreVersion,
     cues: {GameCue.position},
+    dailyTraining: false,
+  ),
+  trainDispatcher(
+    TrainDispatcherDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.multitasking,
+    secondary: {SkillAxis.problemSolving},
+    generatorVersion: TrainDispatcherDeck.generatorVersion,
+    scoreVersion: TrainDispatcherRun.scoreVersion,
+    cues: {GameCue.color, GameCue.shape, GameCue.position},
     dailyTraining: false,
   );
 

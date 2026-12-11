@@ -6771,6 +6771,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _airTrafficSessions.discard(db, session));
 
   @override
+  Future<TrainDispatcherSession?> activeTrainDispatcher() async =>
+      _trainDispatcherSessions.active(await _connect());
+
+  @override
+  Future<TrainDispatcherSession?> latestTrainDispatcher() async =>
+      _trainDispatcherSessions.latest(await _connect());
+
+  @override
+  Future<TrainDispatcherSession> startTrainDispatcher({
+    required int seed,
+    required TrainDispatcherTier tier,
+  }) => _transaction(
+    (db) => _trainDispatcherSessions.begin(
+      db,
+      (id) => TrainDispatcherSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<TrainDispatcherSession> saveTrainDispatcher(
+    TrainDispatcherSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) =>
+          _trainDispatcherSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<TrainDispatcherSession> saveTrainDispatcherTime(
+    TrainDispatcherSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) =>
+          _trainDispatcherSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardTrainDispatcher(TrainDispatcherSession session) =>
+      _transaction((db) => _trainDispatcherSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

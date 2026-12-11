@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred eleven premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 19 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred twelve premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 18 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -140,6 +140,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MUL01 | Multitasking | Dual Task | Free | Concurrent spatial matching and parity, separate accuracy, misses and timing metrics, untimed practice and saved pairs. |
 | MUL02 | Multitasking | Split Attention | Premium, locked | Watch two zones for their own targets and say which zone shows its target, on a balanced schedule. |
 | MUL03 | Multitasking | Air Traffic | Premium, locked | Give stylised aircraft holds so they cross a grid with no conflicts under deterministic rules. |
+| MUL04 | Multitasking | Train Dispatcher | Premium, locked | Set switches to route each train to a free platform of its colour within an exact flip budget. |
 
 ## MEM01 Memory Grid
 
@@ -702,6 +703,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## MUL04 Train Dispatcher
+
+- Trains arrive one at a time and must park on a free platform of their colour and symbol, reached through a binary tree of switches. The player flips switches, sees which platform the route ends at, and dispatches the train. A wrong or occupied platform stops the yard until undone. Undo, restart and give up are always available. Starter, Standard and Advanced use 3 yards each with 2, 3 and 3 switch levels, 4, 8 and 8 platforms with two per colour, and 4, 6 and 8 trains. The flip budget is the exact fewest flips over every platform assignment, found by search, plus 2, 1 and 0 spare flips. [Fewest-flip oracle](../test/train_dispatcher_rules_test.dart)
+- A screen reader hears every switch's side, every platform's colour and state, the waiting trains, and the route's end with flips used and left. Score v1 is the percentage of yards cleared. v18 restores switches, parked trains, flips and undo history. [Transfer](../test/train_dispatcher_storage_test.dart)
+- Chrome planned two announced eight-train Advanced yards with an independent fewest-flip search, cleared them within zero-slack budgets, dispatched once by keyboard, and gave up the first yard after a deliberately wrong dispatch that survived a reload, for 67/100. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Cleared yard](audit-evidence/preview-train-dispatcher-correct-en.png)
 
 ## MUL03 Air Traffic
 

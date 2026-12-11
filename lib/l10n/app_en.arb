@@ -9353,5 +9353,106 @@
       }
     }
   },
-  "airTrafficCheck": "Release aircraft"
+  "airTrafficCheck": "Release aircraft",
+  "trainDispatcherTitle": "Train Dispatcher",
+  "trainDispatcherPlay": "Route trains to free platforms of their colour",
+  "trainDispatcherIntro": "Trains arrive one at a time. Set the switches so the route ends at a free platform of the train's colour and symbol, then dispatch it. Switch 1 is the first junction; each switch sends trains left or right. A wrong or occupied platform stops the yard until you undo. Switch flips are limited: the fewest possible plus any spare.",
+  "trainDispatcherResult": "Train Dispatcher complete",
+  "trainDispatcherSummary": "{correct} of {rounds} yards cleared",
+  "@trainDispatcherSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "trainDispatcherScope": "{rounds} yards · {trains} trains · {platforms} platforms · {slack} spare flips",
+  "@trainDispatcherScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "trains": {
+        "type": "int"
+      },
+      "platforms": {
+        "type": "int"
+      },
+      "slack": {
+        "type": "int"
+      }
+    }
+  },
+  "trainDispatcherPrompt": "Route train {index}: {colour}",
+  "@trainDispatcherPrompt": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "colour": {
+        "type": "String"
+      }
+    }
+  },
+  "trainDispatcherFailed": "That platform was wrong or taken",
+  "trainDispatcherCorrect": "Every train is parked",
+  "trainDispatcherStatus": "Route ends at platform {platform} ({colour}) · {flips} flips · {left} left",
+  "@trainDispatcherStatus": {
+    "placeholders": {
+      "platform": {
+        "type": "int"
+      },
+      "colour": {
+        "type": "String"
+      },
+      "flips": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "trainDispatcherQueue": "Waiting: {trains}",
+  "@trainDispatcherQueue": {
+    "placeholders": {
+      "trains": {
+        "type": "String"
+      }
+    }
+  },
+  "trainDispatcherSwitches": "Switches",
+  "trainDispatcherSwitch": "Switch {index}: {side}",
+  "@trainDispatcherSwitch": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "trainDispatcherPlatforms": "Platforms",
+  "trainDispatcherPlatform": "Platform {index}, {colour}, {state}",
+  "@trainDispatcherPlatform": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "colour": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "trainDispatcherFree": "free",
+  "trainDispatcherTaken": "taken",
+  "trainDispatcherHelp": "Switches below switch 1 are numbered level by level, left to right.",
+  "trainDispatcherDispatch": "Dispatch train"
 }

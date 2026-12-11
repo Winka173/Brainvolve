@@ -902,6 +902,12 @@ final _airTrafficSessions = _ReferenceSessions(
   const AirTrafficConflict(),
 );
 
+final _trainDispatcherSessions = _ReferenceSessions(
+  TrainDispatcherDeck.gameId,
+  TrainDispatcherSession.decode,
+  const TrainDispatcherConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

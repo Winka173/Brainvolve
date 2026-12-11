@@ -1,0 +1,144 @@
+{
+ "trainDispatcherTitle": {
+  "en": "Train Dispatcher",
+  "vi": "Điều độ tàu"
+ },
+ "trainDispatcherPlay": {
+  "en": "Route trains to free platforms of their colour",
+  "vi": "Đưa tàu vào sân ga trống đúng màu"
+ },
+ "trainDispatcherIntro": {
+  "en": "Trains arrive one at a time. Set the switches so the route ends at a free platform of the train's colour and symbol, then dispatch it. Switch 1 is the first junction; each switch sends trains left or right. A wrong or occupied platform stops the yard until you undo. Switch flips are limited: the fewest possible plus any spare.",
+  "vi": "Tàu đến lần lượt. Đặt các ghi để tuyến kết thúc ở sân ga trống cùng màu và ký hiệu với tàu, rồi cho tàu chạy. Ghi 1 là nút rẽ đầu tiên; mỗi ghi đưa tàu sang trái hoặc phải. Sân ga sai hoặc đã có tàu sẽ làm dừng bãi cho đến khi hoàn tác. Số lần gạt ghi có giới hạn: ít nhất có thể cộng phần dư."
+ },
+ "trainDispatcherResult": {
+  "en": "Train Dispatcher complete",
+  "vi": "Đã hoàn thành lượt điều độ tàu"
+ },
+ "trainDispatcherSummary": {
+  "en": "{correct} of {rounds} yards cleared",
+  "vi": "Hoàn tất {correct}/{rounds} bãi tàu",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "trainDispatcherScope": {
+  "en": "{rounds} yards · {trains} trains · {platforms} platforms · {slack} spare flips",
+  "vi": "{rounds} bãi · {trains} tàu · {platforms} sân ga · dư {slack} lần gạt",
+  "args": [
+   "rounds",
+   "trains",
+   "platforms",
+   "slack"
+  ]
+ },
+ "trainDispatcherPrompt": {
+  "en": "Route train {index}: {colour}",
+  "vi": "Đưa tàu {index}: {colour}",
+  "meta": {
+   "placeholders": {
+    "index": {
+     "type": "int"
+    },
+    "colour": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "trainDispatcherFailed": {
+  "en": "That platform was wrong or taken",
+  "vi": "Sân ga đó sai hoặc đã có tàu"
+ },
+ "trainDispatcherCorrect": {
+  "en": "Every train is parked",
+  "vi": "Mọi tàu đã vào ga"
+ },
+ "trainDispatcherStatus": {
+  "en": "Route ends at platform {platform} ({colour}) · {flips} flips · {left} left",
+  "vi": "Tuyến đến sân ga {platform} ({colour}) · {flips} lần gạt · còn {left}",
+  "meta": {
+   "placeholders": {
+    "platform": {
+     "type": "int"
+    },
+    "colour": {
+     "type": "String"
+    },
+    "flips": {
+     "type": "int"
+    },
+    "left": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "trainDispatcherQueue": {
+  "en": "Waiting: {trains}",
+  "vi": "Đang chờ: {trains}",
+  "meta": {
+   "placeholders": {
+    "trains": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "trainDispatcherSwitches": {
+  "en": "Switches",
+  "vi": "Các ghi"
+ },
+ "trainDispatcherSwitch": {
+  "en": "Switch {index}: {side}",
+  "vi": "Ghi {index}: {side}",
+  "meta": {
+   "placeholders": {
+    "index": {
+     "type": "int"
+    },
+    "side": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "trainDispatcherPlatforms": {
+  "en": "Platforms",
+  "vi": "Sân ga"
+ },
+ "trainDispatcherPlatform": {
+  "en": "Platform {index}, {colour}, {state}",
+  "vi": "Sân ga {index}, {colour}, {state}",
+  "meta": {
+   "placeholders": {
+    "index": {
+     "type": "int"
+    },
+    "colour": {
+     "type": "String"
+    },
+    "state": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "trainDispatcherFree": {
+  "en": "free",
+  "vi": "trống"
+ },
+ "trainDispatcherTaken": {
+  "en": "taken",
+  "vi": "đã có tàu"
+ },
+ "trainDispatcherHelp": {
+  "en": "Switches below switch 1 are numbered level by level, left to right.",
+  "vi": "Các ghi dưới ghi 1 được đánh số theo từng tầng, từ trái sang phải."
+ },
+ "trainDispatcherDispatch": {
+  "en": "Dispatch train",
+  "vi": "Cho tàu chạy"
+ }
+}
