@@ -71,6 +71,13 @@ Wire it in every place below. `test/game_catalog_test.dart` fails if the catalog
 - Run `python -X utf8 tools/catalog/wire.py <LatestSpeedGame> <NewGame> speed` (always clone the most recently added game, or the final backup parameter is ambiguous). It copies the pace mode in `start…` and the timed history label.
 - Previews live in `tools/qa/speed_game_preview.dart`. The harness reads announced text with `announced(page, prefix)` from `tools/qa/color_rush_smoke.py`.
 
+### Language games (LAN03 onward)
+- Authored EN/VI content lives in `lib/games/language/<game>_content.dart` and must be flagged as awaiting native-speaker review (AUD-020); the shared picker shows that notice.
+- Rules extend `LanguageChoiceRun<Q>` (`lib/games/language/language_choice.dart`): the first replayed action is the content language (`e`/`v`), then normal choice actions. Copy `synonym_match_session.dart` (its action cap is `2 * rounds`, one more than other choice games).
+- Screens show `ContentLanguagePicker` until a language is chosen, label the prompt word with `languageWord`, and use `languageChoiceCorrect`/`languageChoiceIncorrect` headings.
+- Harnesses parse the content file independently and wait for the `Word: ` text before reading a question. Previews go in `tools/qa/language_game_preview.dart`.
+- Tests check content too: no word in two groups, no combining marks (U+0300–U+036F), enough items for every tier.
+
 ### Wiring a timed game after a non-timed one
 - Clone the most recently added (non-timed) game with `wire.py`, then patch. In `reference_game_store.dart`, add `required TimedChoiceMode mode,` and `mode: mode,` to `start<New>`, and change `actions: ''` to `actions: const []`. In `completed_game_history_sql.dart`, replace the `(score: ..., timed: false)` record with the timed closure used by `reflexSwitch`. Copy the session from the latest timed game. MUL02 Split Attention is the example.
 
