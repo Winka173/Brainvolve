@@ -11,7 +11,11 @@ The product spec lists 16 modes and says that not every game supports every mode
 - **Daily Training v1** keeps its existing rule: free, self-paced and eligible for the plan.
 - **Quick Training, Deep Training, Skill Focus, Free Play, Daily Challenge, Weekly Challenge, Brain Marathon, Personal Best, Campaign, Practice and Local Duel** replay a seeded deck, so every game is compatible. Daily and Weekly Challenge v1 pick one free game per local date or Monday-start week, each with a versioned seed. Local Duel will give both players the same seeded deck on one device, taking turns.
 
-"Runs today" marks modes the app can launch now. The others are part of the design matrix but not implemented yet; Daily and Weekly Challenge are implemented; Zen and Time Attack come next. [Daily Challenge](DAILY_CHALLENGE.md)
+"Runs today" marks modes the app can launch now. The others are part of the design matrix but not implemented yet; Daily and Weekly Challenge, Zen and Time Attack are implemented. [Daily Challenge](DAILY_CHALLENGE.md)
+
+## Zen and Time Attack v1
+
+Both open from home and list the free games compatible with the mode: 24 for Zen and Color Conflict, Reaction Tap and Dual Task for Time Attack. Zen opens every game self-paced. Time Attack opens Color Conflict and Dual Task with their timed pace already selected; Reaction Tap is always timed. History keeps self-paced and timed sessions apart, so the two modes' scores are never compared. If an unfinished session exists, the game resumes it with the pace it started with. Chrome verified both lists and the pace Color Conflict starts on in each mode. [Screen](../lib/features/modes/pace_mode_screen.dart) · [Tests](../test/pace_mode_test.dart) · [Chrome harness](../tools/qa/pace_mode_smoke.py) · [Time Attack](audit-evidence/web-time-attack-en.png) · [Zen, Vietnamese dark](audit-evidence/web-zen-vi-dark.png)
 
 <!-- mode-matrix:start -->
 | Mode | Runs today | Compatible games | Not compatible |
@@ -22,8 +26,8 @@ The product spec lists 16 modes and says that not every game supports every mode
 | skillFocus | Not yet | 155 | None |
 | freePlay | Yes | 155 | None |
 | endless | Not yet | 138 | LAN01, LAN02, MEM14, LOG20, LAN03, LAN04, LAN05, LAN06, LAN07, LAN08, LAN09, LAN10, LAN11, LAN12, LAN13, LAN14, LAN15 |
-| zen | Not yet | 154 | SPD01 |
-| timeAttack | Not yet | 24 | 131 games; see the rule |
+| zen | Yes | 154 | SPD01 |
+| timeAttack | Yes | 24 | 131 games; see the rule |
 | dailyChallenge | Yes | 155 | None |
 | weeklyChallenge | Yes | 155 | None |
 | brainMarathon | Not yet | 155 | None |

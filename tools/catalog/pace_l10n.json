@@ -1,0 +1,18 @@
+{
+ "zenTitle": {
+  "en": "Zen",
+  "vi": "Thư thái"
+ },
+ "zenIntro": {
+  "en": "No clocks and no deadlines. Every game here is played at your own pace, and its score is kept apart from timed play.",
+  "vi": "Không đồng hồ, không giới hạn thời gian. Mọi trò ở đây đều chơi theo nhịp của bạn, và điểm được tính riêng với lượt chơi có giờ."
+ },
+ "timeAttackTitle": {
+  "en": "Time Attack",
+  "vi": "Đua thời gian"
+ },
+ "timeAttackIntro": {
+  "en": "Every answer has a deadline. These games start on their timed pace, and timed scores are kept apart from self-paced play.",
+  "vi": "Mỗi câu trả lời đều có thời hạn. Các trò này bắt đầu ở nhịp có giờ, và điểm có giờ được tính riêng với lượt chơi theo nhịp riêng."
+ }
+}

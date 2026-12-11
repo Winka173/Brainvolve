@@ -10322,5 +10322,9 @@
     }
   },
   "challengeWeekPlay": "Play this week's challenge",
-  "challengeWeekReplay": "Play this week's again"
+  "challengeWeekReplay": "Play this week's again",
+  "zenTitle": "Zen",
+  "zenIntro": "No clocks and no deadlines. Every game here is played at your own pace, and its score is kept apart from timed play.",
+  "timeAttackTitle": "Time Attack",
+  "timeAttackIntro": "Every answer has a deadline. These games start on their timed pace, and timed scores are kept apart from self-paced play."
 }

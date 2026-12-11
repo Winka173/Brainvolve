@@ -22,11 +22,15 @@ class DualTaskScreen extends StatefulWidget {
     required this.initialSeed,
     required this.store,
     this.nowMs,
+    this.initialTimed = false,
   });
 
   final int initialSeed;
   final DualSessionStore store;
   final int Function()? nowMs;
+
+  /// Starts setup on the timed pace, as Time Attack does.
+  final bool initialTimed;
 
   @override
   State<DualTaskScreen> createState() => _DualTaskScreenState();
@@ -42,7 +46,7 @@ class _DualTaskScreenState
   late int _seed = widget.initialSeed;
   _Stage _stage = _Stage.setup;
   DualTier _tier = DualTier.starter;
-  bool _timed = false;
+  late bool _timed = widget.initialTimed;
   bool _practice = false;
   bool _restored = false;
   DualSession? _session;

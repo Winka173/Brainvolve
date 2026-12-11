@@ -27,11 +27,15 @@ class ColorConflictScreen extends StatefulWidget {
     required this.initialSeed,
     required this.store,
     this.now,
+    this.initialTimed = false,
   });
 
   final int initialSeed;
   final ColorSessionStore store;
   final Duration Function()? now;
+
+  /// Starts setup on the timed pace, as Time Attack does.
+  final bool initialTimed;
 
   @override
   State<ColorConflictScreen> createState() => _ColorConflictScreenState();
@@ -53,7 +57,7 @@ class _ColorConflictScreenState
   Timer? _deadline;
   Timer? _meter;
   ColorConflictTier _tier = ColorConflictTier.starter;
-  bool _timed = false;
+  late bool _timed = widget.initialTimed;
   bool _shapeCue = false;
   bool _answerVisible = false;
   bool _timingEligible = true;

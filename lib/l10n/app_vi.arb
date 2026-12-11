@@ -3274,5 +3274,9 @@
   "challengeWeekNotPlayed": "Tuần này chưa chơi",
   "challengeWeekBest": "Cao nhất tuần này: {score}/{maximum}",
   "challengeWeekPlay": "Chơi thử thách tuần này",
-  "challengeWeekReplay": "Chơi lại thử thách tuần"
+  "challengeWeekReplay": "Chơi lại thử thách tuần",
+  "zenTitle": "Thư thái",
+  "zenIntro": "Không đồng hồ, không giới hạn thời gian. Mọi trò ở đây đều chơi theo nhịp của bạn, và điểm được tính riêng với lượt chơi có giờ.",
+  "timeAttackTitle": "Đua thời gian",
+  "timeAttackIntro": "Mỗi câu trả lời đều có thời hạn. Các trò này bắt đầu ở nhịp có giờ, và điểm có giờ được tính riêng với lượt chơi theo nhịp riêng."
 }

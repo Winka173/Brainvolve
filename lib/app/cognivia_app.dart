@@ -18,6 +18,7 @@ import '../features/journey/training_progress.dart';
 import '../features/challenge/daily_challenge.dart';
 import '../features/challenge/daily_challenge_screen.dart';
 import '../features/garden/garden_screen.dart';
+import '../features/modes/pace_mode_screen.dart';
 import '../features/garden/garden_store.dart';
 import '../features/settings/settings_controller.dart';
 import '../features/settings/settings_screen.dart';
@@ -311,6 +312,12 @@ class _CogniviaAppState extends State<CogniviaApp> {
             openDaily: (context) => Navigator.of(
               context,
             ).push(MaterialPageRoute<void>(builder: (_) => _dailyPage())),
+            openPace: (context, mode) => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) =>
+                    PaceModeScreen(mode: mode, openGame: _screenForGame),
+              ),
+            ),
             openChallenge: widget.dailyChallengeStore == null
                 ? null
                 : (context) => Navigator.of(context).push(
@@ -355,7 +362,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
 
   int _seed(int maximum) => Random().nextInt(maximum) + 1;
 
-  Widget _screenForGame(GameDefinition game, {int? seed}) {
+  Widget _screenForGame(GameDefinition game, {int? seed, bool? timed}) {
     int pick(int maximum) => seed ?? _seed(maximum);
     return switch (game) {
       GameDefinition.memory => MemoryGridScreen(
@@ -367,6 +374,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
       ),
       GameDefinition.color => ColorConflictScreen(
         initialSeed: pick(ColorConflictDeck.maxSeed),
+        initialTimed: timed ?? false,
         store: widget.colorStore,
       ),
       GameDefinition.addition => QuickAdditionScreen(
@@ -585,6 +593,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
       ),
       GameDefinition.dual => DualTaskScreen(
         initialSeed: pick(DualRun.maxSeed),
+        initialTimed: timed ?? false,
         store: widget.dualStore,
       ),
     };
@@ -601,6 +610,7 @@ class _Home extends StatelessWidget {
     required this.openJourney,
     required this.openDaily,
     required this.openChallenge,
+    required this.openPace,
     required this.openSettings,
     required this.openTrainingSetup,
     required this.showTrainingSetup,
@@ -615,6 +625,7 @@ class _Home extends StatelessWidget {
   final ValueChanged<BuildContext> openJourney;
   final ValueChanged<BuildContext> openDaily;
   final ValueChanged<BuildContext>? openChallenge;
+  final void Function(BuildContext, GameMode) openPace;
   final ValueChanged<BuildContext> openSettings;
   final ValueChanged<BuildContext> openTrainingSetup;
   final bool showTrainingSetup;
@@ -641,6 +652,16 @@ class _Home extends StatelessWidget {
             icon: const Icon(Icons.emoji_events_outlined),
             label: Text(copy.challengeTitle),
           ),
+        OutlinedButton.icon(
+          onPressed: () => openPace(context, GameMode.zen),
+          icon: const Icon(Icons.spa_outlined),
+          label: Text(copy.zenTitle),
+        ),
+        OutlinedButton.icon(
+          onPressed: () => openPace(context, GameMode.timeAttack),
+          icon: const Icon(Icons.timer_outlined),
+          label: Text(copy.timeAttackTitle),
+        ),
         if (showTrainingSetup)
           TextButton.icon(
             onPressed: () => openTrainingSetup(context),

@@ -79,6 +79,8 @@ void main() {
       [
         GameMode.dailyTraining,
         GameMode.freePlay,
+        GameMode.zen,
+        GameMode.timeAttack,
         GameMode.dailyChallenge,
         GameMode.weeklyChallenge,
         GameMode.assessment,
