@@ -85,6 +85,7 @@ void main() {
         GameMode.weeklyChallenge,
         GameMode.assessment,
         GameMode.practice,
+        GameMode.localDuel,
       ],
     );
     expect(GameMode.values, hasLength(16));

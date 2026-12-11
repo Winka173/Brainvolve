@@ -129,7 +129,17 @@ final class WeeklyChallenge {
       (week * 2246822519 + version * 3266489917) % 1000000000 + 1;
 }
 
+/// Finds completed sessions by the seed they used; Daily and Weekly
+/// Challenge and Local Duel read results this way without extra tables.
 abstract interface class DailyChallengeStore {
   /// The best completed session of [game] that used [seed], if any.
   Future<HistoryEntry?> bestChallengeResult(GameDefinition game, int seed);
+
+  /// Completed sessions of [game] with [seed] finished at or after [since],
+  /// oldest first.
+  Future<List<HistoryEntry>> seededResultsSince(
+    GameDefinition game,
+    int seed,
+    DateTime since,
+  );
 }

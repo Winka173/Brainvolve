@@ -1,0 +1,55 @@
+{
+ "duelTitle": {
+  "en": "Local Duel",
+  "vi": "Đấu tay đôi"
+ },
+ "duelIntro": {
+  "en": "Two players take turns on this device with exactly the same puzzle. Pick a game to start a duel.",
+  "vi": "Hai người lần lượt chơi trên thiết bị này với cùng một câu đố. Chọn một trò để bắt đầu."
+ },
+ "duelScore": {
+  "en": "Player {player}: {score}/{maximum}",
+  "vi": "Người chơi {player}: {score}/{maximum}",
+  "args": [
+   "player",
+   "score",
+   "maximum"
+  ]
+ },
+ "duelWaiting": {
+  "en": "Player {player}: not played yet",
+  "vi": "Người chơi {player}: chưa chơi",
+  "args": [
+   "player"
+  ]
+ },
+ "duelTurn": {
+  "en": "Player {player}'s turn",
+  "vi": "Lượt của người chơi {player}",
+  "args": [
+   "player"
+  ]
+ },
+ "duelPlay": {
+  "en": "Player {player}: play",
+  "vi": "Người chơi {player}: chơi",
+  "args": [
+   "player"
+  ]
+ },
+ "duelWinner": {
+  "en": "Player {player} wins",
+  "vi": "Người chơi {player} thắng",
+  "args": [
+   "player"
+  ]
+ },
+ "duelTie": {
+  "en": "It's a tie",
+  "vi": "Hòa"
+ },
+ "duelRules": {
+  "en": "Scores are compared as percentages. The other player should look away during a turn. The first two sessions of this game finished with this puzzle after the duel started count, in order; an unfinished session of the game resumes first. The duel itself is not saved if the app closes, but both sessions stay in history.",
+  "vi": "Điểm được so sánh theo tỉ lệ phần trăm. Người còn lại nên quay đi trong lượt của người kia. Hai lượt chơi đầu tiên của trò này hoàn thành với câu đố này sau khi trận bắt đầu được tính theo thứ tự; lượt chơi dở của trò này sẽ tiếp tục trước. Trận đấu không được lưu nếu ứng dụng đóng, nhưng cả hai lượt chơi vẫn còn trong lịch sử."
+ }
+}

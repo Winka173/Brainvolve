@@ -18,6 +18,7 @@ import '../features/journey/training_progress.dart';
 import '../features/challenge/daily_challenge.dart';
 import '../features/challenge/daily_challenge_screen.dart';
 import '../features/garden/garden_screen.dart';
+import '../features/modes/local_duel_screen.dart';
 import '../features/modes/pace_mode_screen.dart';
 import '../features/garden/garden_store.dart';
 import '../features/settings/settings_controller.dart';
@@ -318,6 +319,16 @@ class _CogniviaAppState extends State<CogniviaApp> {
                     PaceModeScreen(mode: mode, openGame: _screenForGame),
               ),
             ),
+            openDuel: widget.dailyChallengeStore == null
+                ? null
+                : (context) => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => LocalDuelSetupScreen(
+                        store: widget.dailyChallengeStore!,
+                        openGame: _screenForGame,
+                      ),
+                    ),
+                  ),
             openChallenge: widget.dailyChallengeStore == null
                 ? null
                 : (context) => Navigator.of(context).push(
@@ -610,6 +621,7 @@ class _Home extends StatelessWidget {
     required this.openJourney,
     required this.openDaily,
     required this.openChallenge,
+    required this.openDuel,
     required this.openPace,
     required this.openSettings,
     required this.openTrainingSetup,
@@ -625,6 +637,7 @@ class _Home extends StatelessWidget {
   final ValueChanged<BuildContext> openJourney;
   final ValueChanged<BuildContext> openDaily;
   final ValueChanged<BuildContext>? openChallenge;
+  final ValueChanged<BuildContext>? openDuel;
   final void Function(BuildContext, GameMode) openPace;
   final ValueChanged<BuildContext> openSettings;
   final ValueChanged<BuildContext> openTrainingSetup;
@@ -662,6 +675,12 @@ class _Home extends StatelessWidget {
           icon: const Icon(Icons.timer_outlined),
           label: Text(copy.timeAttackTitle),
         ),
+        if (openDuel case final open?)
+          OutlinedButton.icon(
+            onPressed: () => open(context),
+            icon: const Icon(Icons.people_outline),
+            label: Text(copy.duelTitle),
+          ),
         if (showTrainingSetup)
           TextButton.icon(
             onPressed: () => openTrainingSetup(context),

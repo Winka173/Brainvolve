@@ -3278,5 +3278,14 @@
   "zenTitle": "Thư thái",
   "zenIntro": "Không đồng hồ, không giới hạn thời gian. Mọi trò ở đây đều chơi theo nhịp của bạn, và điểm được tính riêng với lượt chơi có giờ.",
   "timeAttackTitle": "Đua thời gian",
-  "timeAttackIntro": "Mỗi câu trả lời đều có thời hạn. Các trò này bắt đầu ở nhịp có giờ, và điểm có giờ được tính riêng với lượt chơi theo nhịp riêng."
+  "timeAttackIntro": "Mỗi câu trả lời đều có thời hạn. Các trò này bắt đầu ở nhịp có giờ, và điểm có giờ được tính riêng với lượt chơi theo nhịp riêng.",
+  "duelTitle": "Đấu tay đôi",
+  "duelIntro": "Hai người lần lượt chơi trên thiết bị này với cùng một câu đố. Chọn một trò để bắt đầu.",
+  "duelScore": "Người chơi {player}: {score}/{maximum}",
+  "duelWaiting": "Người chơi {player}: chưa chơi",
+  "duelTurn": "Lượt của người chơi {player}",
+  "duelPlay": "Người chơi {player}: chơi",
+  "duelWinner": "Người chơi {player} thắng",
+  "duelTie": "Hòa",
+  "duelRules": "Điểm được so sánh theo tỉ lệ phần trăm. Người còn lại nên quay đi trong lượt của người kia. Hai lượt chơi đầu tiên của trò này hoàn thành với câu đố này sau khi trận bắt đầu được tính theo thứ tự; lượt chơi dở của trò này sẽ tiếp tục trước. Trận đấu không được lưu nếu ứng dụng đóng, nhưng cả hai lượt chơi vẫn còn trong lịch sử."
 }

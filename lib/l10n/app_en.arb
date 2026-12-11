@@ -10326,5 +10326,55 @@
   "zenTitle": "Zen",
   "zenIntro": "No clocks and no deadlines. Every game here is played at your own pace, and its score is kept apart from timed play.",
   "timeAttackTitle": "Time Attack",
-  "timeAttackIntro": "Every answer has a deadline. These games start on their timed pace, and timed scores are kept apart from self-paced play."
+  "timeAttackIntro": "Every answer has a deadline. These games start on their timed pace, and timed scores are kept apart from self-paced play.",
+  "duelTitle": "Local Duel",
+  "duelIntro": "Two players take turns on this device with exactly the same puzzle. Pick a game to start a duel.",
+  "duelScore": "Player {player}: {score}/{maximum}",
+  "@duelScore": {
+    "placeholders": {
+      "player": {
+        "type": "int"
+      },
+      "score": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      }
+    }
+  },
+  "duelWaiting": "Player {player}: not played yet",
+  "@duelWaiting": {
+    "placeholders": {
+      "player": {
+        "type": "int"
+      }
+    }
+  },
+  "duelTurn": "Player {player}'s turn",
+  "@duelTurn": {
+    "placeholders": {
+      "player": {
+        "type": "int"
+      }
+    }
+  },
+  "duelPlay": "Player {player}: play",
+  "@duelPlay": {
+    "placeholders": {
+      "player": {
+        "type": "int"
+      }
+    }
+  },
+  "duelWinner": "Player {player} wins",
+  "@duelWinner": {
+    "placeholders": {
+      "player": {
+        "type": "int"
+      }
+    }
+  },
+  "duelTie": "It's a tie",
+  "duelRules": "Scores are compared as percentages. The other player should look away during a turn. The first two sessions of this game finished with this puzzle after the duel started count, in order; an unfinished session of the game resumes first. The duel itself is not saved if the app closes, but both sessions stay in history."
 }

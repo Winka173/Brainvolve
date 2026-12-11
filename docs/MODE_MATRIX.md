@@ -11,11 +11,15 @@ The product spec lists 16 modes and says that not every game supports every mode
 - **Daily Training v1** keeps its existing rule: free, self-paced and eligible for the plan.
 - **Quick Training, Deep Training, Skill Focus, Free Play, Daily Challenge, Weekly Challenge, Brain Marathon, Personal Best, Campaign, Practice and Local Duel** replay a seeded deck, so every game is compatible. Daily and Weekly Challenge v1 pick one free game per local date or Monday-start week, each with a versioned seed. Local Duel will give both players the same seeded deck on one device, taking turns.
 
-"Runs today" marks modes the app can launch now. The others are part of the design matrix but not implemented yet; Daily and Weekly Challenge, Zen and Time Attack are implemented. [Daily Challenge](DAILY_CHALLENGE.md)
+"Runs today" marks modes the app can launch now. The others are part of the design matrix but not implemented yet; Daily and Weekly Challenge, Zen, Time Attack and Local Duel are implemented. [Daily Challenge](DAILY_CHALLENGE.md)
 
 ## Zen and Time Attack v1
 
 Both open from home and list the free games compatible with the mode: 24 for Zen and Color Conflict, Reaction Tap and Dual Task for Time Attack. Zen opens every game self-paced. Time Attack opens Color Conflict and Dual Task with their timed pace already selected; Reaction Tap is always timed. History keeps self-paced and timed sessions apart, so the two modes' scores are never compared. If an unfinished session exists, the game resumes it with the pace it started with. Chrome verified both lists and the pace Color Conflict starts on in each mode. [Screen](../lib/features/modes/pace_mode_screen.dart) · [Tests](../test/pace_mode_test.dart) · [Chrome harness](../tools/qa/pace_mode_smoke.py) · [Time Attack](audit-evidence/web-time-attack-en.png) · [Zen, Vietnamese dark](audit-evidence/web-zen-vi-dark.png)
+
+## Local Duel v1
+
+Two players take turns on one device with the same game and seed. Pick one of the 24 seedable free games and the duel draws a random seed. The first two completed sessions of that game with that seed after the duel starts count as Player 1's and Player 2's, read straight from saved sessions. Scores compare as percentages, with ties allowed. The duel screen itself is not saved if the app closes, but both sessions stay in history. Chrome played a real Quick Addition duel: both players got the same twelve sums, Player 1 scored 100 and Player 2 75 after three deliberate misses, and the duel named Player 1 the winner. [Screens](../lib/features/modes/local_duel_screen.dart) · [Tests](../test/local_duel_test.dart) · [Chrome harness](../tools/qa/local_duel_smoke.py) · [Result](audit-evidence/web-local-duel-en.png)
 
 <!-- mode-matrix:start -->
 | Mode | Runs today | Compatible games | Not compatible |
@@ -35,5 +39,5 @@ Both open from home and list the free games compatible with the mode: 24 for Zen
 | assessment | Yes | 1 | 154 games; see the rule |
 | campaign | Not yet | 155 | None |
 | practice | Yes | 155 | None |
-| localDuel | Not yet | 155 | None |
+| localDuel | Yes | 155 | None |
 <!-- mode-matrix:end -->

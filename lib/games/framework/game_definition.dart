@@ -188,7 +188,7 @@ enum GameMode {
   assessment(available: true),
   campaign,
   practice(available: true),
-  localDuel;
+  localDuel(available: true);
 
   const GameMode({this.available = false});
 

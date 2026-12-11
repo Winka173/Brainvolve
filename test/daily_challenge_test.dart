@@ -194,4 +194,11 @@ class _Store implements DailyChallengeStore {
     GameDefinition game,
     int seed,
   ) async => best;
+
+  @override
+  Future<List<HistoryEntry>> seededResultsSince(
+    GameDefinition game,
+    int seed,
+    DateTime since,
+  ) async => [?best];
 }
