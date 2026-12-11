@@ -3287,5 +3287,14 @@
   "duelPlay": "Người chơi {player}: chơi",
   "duelWinner": "Người chơi {player} thắng",
   "duelTie": "Hòa",
-  "duelRules": "Điểm được so sánh theo tỉ lệ phần trăm. Người còn lại nên quay đi trong lượt của người kia. Hai lượt chơi đầu tiên của trò này hoàn thành với câu đố này sau khi trận bắt đầu được tính theo thứ tự; lượt chơi dở của trò này sẽ tiếp tục trước. Trận đấu không được lưu nếu ứng dụng đóng, nhưng cả hai lượt chơi vẫn còn trong lịch sử."
+  "duelRules": "Điểm được so sánh theo tỉ lệ phần trăm. Người còn lại nên quay đi trong lượt của người kia. Hai lượt chơi đầu tiên của trò này hoàn thành với câu đố này sau khi trận bắt đầu được tính theo thứ tự; lượt chơi dở của trò này sẽ tiếp tục trước. Trận đấu không được lưu nếu ứng dụng đóng, nhưng cả hai lượt chơi vẫn còn trong lịch sử.",
+  "bestTitle": "Kỷ lục cá nhân",
+  "bestIntro": "Chọn một trò để vượt kỷ lục của bạn. Kỷ lục mới chỉ tính khi so với cùng cấp độ, nhịp chơi và phiên bản điểm.",
+  "bestScore": "Cao nhất: {score}/{maximum}",
+  "bestNone": "Chưa có kết quả",
+  "bestNew": "Kỷ lục mới ở {game}: {score}/{maximum}",
+  "bestUnchanged": "Lần này chưa có kỷ lục mới ở {game}",
+  "skillFocusTitle": "Tập trung kỹ năng",
+  "skillFocusIntro": "Chọn một kỹ năng và chỉ luyện các trò của kỹ năng đó, kèm kết quả tốt nhất của bạn.",
+  "skillFocusNone": "Chưa có trò miễn phí nào luyện kỹ năng này."
 }

@@ -1,0 +1,62 @@
+{
+ "bestTitle": {
+  "en": "Personal Best",
+  "vi": "Kỷ lục cá nhân"
+ },
+ "bestIntro": {
+  "en": "Pick a game to beat your best. A new record only counts against the same level, pace and score version.",
+  "vi": "Chọn một trò để vượt kỷ lục của bạn. Kỷ lục mới chỉ tính khi so với cùng cấp độ, nhịp chơi và phiên bản điểm."
+ },
+ "bestScore": {
+  "en": "Best: {score}/{maximum}",
+  "vi": "Cao nhất: {score}/{maximum}",
+  "args": [
+   "score",
+   "maximum"
+  ]
+ },
+ "bestNone": {
+  "en": "No result yet",
+  "vi": "Chưa có kết quả"
+ },
+ "bestNew": {
+  "en": "New personal best in {game}: {score}/{maximum}",
+  "vi": "Kỷ lục mới ở {game}: {score}/{maximum}",
+  "meta": {
+   "placeholders": {
+    "game": {
+     "type": "String"
+    },
+    "score": {
+     "type": "int"
+    },
+    "maximum": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "bestUnchanged": {
+  "en": "No new record in {game} this time",
+  "vi": "Lần này chưa có kỷ lục mới ở {game}",
+  "meta": {
+   "placeholders": {
+    "game": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "skillFocusTitle": {
+  "en": "Skill Focus",
+  "vi": "Tập trung kỹ năng"
+ },
+ "skillFocusIntro": {
+  "en": "Choose one skill and train only its games, with your best result beside each.",
+  "vi": "Chọn một kỹ năng và chỉ luyện các trò của kỹ năng đó, kèm kết quả tốt nhất của bạn."
+ },
+ "skillFocusNone": {
+  "en": "No free games train this skill yet.",
+  "vi": "Chưa có trò miễn phí nào luyện kỹ năng này."
+ }
+}

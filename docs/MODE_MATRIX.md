@@ -11,7 +11,7 @@ The product spec lists 16 modes and says that not every game supports every mode
 - **Daily Training v1** keeps its existing rule: free, self-paced and eligible for the plan.
 - **Quick Training, Deep Training, Skill Focus, Free Play, Daily Challenge, Weekly Challenge, Brain Marathon, Personal Best, Campaign, Practice and Local Duel** replay a seeded deck, so every game is compatible. Daily and Weekly Challenge v1 pick one free game per local date or Monday-start week, each with a versioned seed. Local Duel will give both players the same seeded deck on one device, taking turns.
 
-"Runs today" marks modes the app can launch now. The others are part of the design matrix but not implemented yet; Daily and Weekly Challenge, Zen, Time Attack and Local Duel are implemented. [Daily Challenge](DAILY_CHALLENGE.md)
+"Runs today" marks modes the app can launch now. The others are part of the design matrix but not implemented yet; Daily and Weekly Challenge, Zen, Time Attack, Local Duel, Personal Best and Skill Focus are implemented. [Daily Challenge](DAILY_CHALLENGE.md)
 
 ## Zen and Time Attack v1
 
@@ -21,13 +21,17 @@ Both open from home and list the free games compatible with the mode: 24 for Zen
 
 Two players take turns on one device with the same game and seed. Pick one of the 24 seedable free games and the duel draws a random seed. The first two completed sessions of that game with that seed after the duel starts count as Player 1's and Player 2's, read straight from saved sessions. Scores compare as percentages, with ties allowed. The duel screen itself is not saved if the app closes, but both sessions stay in history. Chrome played a real Quick Addition duel: both players got the same twelve sums, Player 1 scored 100 and Player 2 75 after three deliberate misses, and the duel named Player 1 the winner. [Screens](../lib/features/modes/local_duel_screen.dart) · [Tests](../test/local_duel_test.dart) · [Chrome harness](../tools/qa/local_duel_smoke.py) · [Result](audit-evidence/web-local-duel-en.png)
 
+## Personal Best and Skill Focus v1
+
+Personal Best lists the free games with each game's best result. After a game, it says whether that session set a new personal best. A record only counts against the same tier, pace, variant and score version, so different conditions are never compared. Skill Focus is the same list with a skill picker that keeps it to one skill. Chrome played real Quick Addition sessions: 83/100 set a new best, a 67/100 rerun kept it, and Skill Focus on Language listed only Word Builder and Anagram. [Screen](../lib/features/modes/personal_best_screen.dart) · [Tests](../test/personal_best_test.dart) · [Chrome harness](../tools/qa/personal_best_smoke.py) · [New best](audit-evidence/web-personal-best-en.png)
+
 <!-- mode-matrix:start -->
 | Mode | Runs today | Compatible games | Not compatible |
 | --- | --- | --- | --- |
 | dailyTraining | Yes | 9 | 146 games; see the rule |
 | quickTraining | Not yet | 155 | None |
 | deepTraining | Not yet | 155 | None |
-| skillFocus | Not yet | 155 | None |
+| skillFocus | Yes | 155 | None |
 | freePlay | Yes | 155 | None |
 | endless | Not yet | 138 | LAN01, LAN02, MEM14, LOG20, LAN03, LAN04, LAN05, LAN06, LAN07, LAN08, LAN09, LAN10, LAN11, LAN12, LAN13, LAN14, LAN15 |
 | zen | Yes | 154 | SPD01 |
@@ -35,7 +39,7 @@ Two players take turns on one device with the same game and seed. Pick one of th
 | dailyChallenge | Yes | 155 | None |
 | weeklyChallenge | Yes | 155 | None |
 | brainMarathon | Not yet | 155 | None |
-| personalBest | Not yet | 155 | None |
+| personalBest | Yes | 155 | None |
 | assessment | Yes | 1 | 154 games; see the rule |
 | campaign | Not yet | 155 | None |
 | practice | Yes | 155 | None |

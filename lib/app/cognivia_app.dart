@@ -20,6 +20,7 @@ import '../features/challenge/daily_challenge_screen.dart';
 import '../features/garden/garden_screen.dart';
 import '../features/modes/local_duel_screen.dart';
 import '../features/modes/pace_mode_screen.dart';
+import '../features/modes/personal_best_screen.dart';
 import '../features/garden/garden_store.dart';
 import '../features/settings/settings_controller.dart';
 import '../features/settings/settings_screen.dart';
@@ -313,6 +314,15 @@ class _CogniviaAppState extends State<CogniviaApp> {
             openDaily: (context) => Navigator.of(
               context,
             ).push(MaterialPageRoute<void>(builder: (_) => _dailyPage())),
+            openBest: (context, focus) => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => PersonalBestScreen(
+                  store: widget.historyStore,
+                  openGame: _screenForGame,
+                  skillFocus: focus,
+                ),
+              ),
+            ),
             openPace: (context, mode) => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) =>
@@ -623,6 +633,7 @@ class _Home extends StatelessWidget {
     required this.openChallenge,
     required this.openDuel,
     required this.openPace,
+    required this.openBest,
     required this.openSettings,
     required this.openTrainingSetup,
     required this.showTrainingSetup,
@@ -639,6 +650,7 @@ class _Home extends StatelessWidget {
   final ValueChanged<BuildContext>? openChallenge;
   final ValueChanged<BuildContext>? openDuel;
   final void Function(BuildContext, GameMode) openPace;
+  final void Function(BuildContext, bool skillFocus) openBest;
   final ValueChanged<BuildContext> openSettings;
   final ValueChanged<BuildContext> openTrainingSetup;
   final bool showTrainingSetup;
@@ -674,6 +686,16 @@ class _Home extends StatelessWidget {
           onPressed: () => openPace(context, GameMode.timeAttack),
           icon: const Icon(Icons.timer_outlined),
           label: Text(copy.timeAttackTitle),
+        ),
+        OutlinedButton.icon(
+          onPressed: () => openBest(context, false),
+          icon: const Icon(Icons.military_tech_outlined),
+          label: Text(copy.bestTitle),
+        ),
+        OutlinedButton.icon(
+          onPressed: () => openBest(context, true),
+          icon: const Icon(Icons.center_focus_strong_outlined),
+          label: Text(copy.skillFocusTitle),
         ),
         if (openDuel case final open?)
           OutlinedButton.icon(

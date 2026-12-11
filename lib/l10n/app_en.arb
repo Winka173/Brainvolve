@@ -10376,5 +10376,44 @@
     }
   },
   "duelTie": "It's a tie",
-  "duelRules": "Scores are compared as percentages. The other player should look away during a turn. The first two sessions of this game finished with this puzzle after the duel started count, in order; an unfinished session of the game resumes first. The duel itself is not saved if the app closes, but both sessions stay in history."
+  "duelRules": "Scores are compared as percentages. The other player should look away during a turn. The first two sessions of this game finished with this puzzle after the duel started count, in order; an unfinished session of the game resumes first. The duel itself is not saved if the app closes, but both sessions stay in history.",
+  "bestTitle": "Personal Best",
+  "bestIntro": "Pick a game to beat your best. A new record only counts against the same level, pace and score version.",
+  "bestScore": "Best: {score}/{maximum}",
+  "@bestScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      }
+    }
+  },
+  "bestNone": "No result yet",
+  "bestNew": "New personal best in {game}: {score}/{maximum}",
+  "@bestNew": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      },
+      "score": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      }
+    }
+  },
+  "bestUnchanged": "No new record in {game} this time",
+  "@bestUnchanged": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "skillFocusTitle": "Skill Focus",
+  "skillFocusIntro": "Choose one skill and train only its games, with your best result beside each.",
+  "skillFocusNone": "No free games train this skill yet."
 }

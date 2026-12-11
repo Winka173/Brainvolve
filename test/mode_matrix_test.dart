@@ -78,11 +78,13 @@ void main() {
       ],
       [
         GameMode.dailyTraining,
+        GameMode.skillFocus,
         GameMode.freePlay,
         GameMode.zen,
         GameMode.timeAttack,
         GameMode.dailyChallenge,
         GameMode.weeklyChallenge,
+        GameMode.personalBest,
         GameMode.assessment,
         GameMode.practice,
         GameMode.localDuel,
