@@ -20,6 +20,19 @@ def expected_seed(date):
     return (day * 2654435761 + 1 * 40503) % 1000000000 + 1
 
 
+def expected_weekly(date):
+    """Version 1 weekly seed; weeks start on Monday 29 December 1969."""
+    day = (dt.date(date.year, date.month, date.day) - dt.date(1970, 1, 1)).days
+    week = (day + 3) // 7
+    return (week * 2246822519 + 1 * 3266489917) % 1000000000 + 1
+
+
+def numbers(page, prefix):
+    text = " ".join(page.evaluate("""() => [...document.querySelectorAll('flt-semantics')]
+        .map(n => (n.getAttribute('aria-label') || n.textContent || '').trim())"""))
+    return [int(n) for n in re.findall(prefix + r"(\d+)", text)]
+
+
 def open_challenge(browser, url, when, *, locale, scheme, viewport):
     context = browser.new_context(viewport=viewport, locale=locale, color_scheme=scheme,
                                   service_workers="block")
@@ -59,6 +72,9 @@ def english(browser, url, evidence):
     expect(status(page, "Not played yet today")).to_be_visible()
     number = card(page, "Puzzle number ")
     assert number == expected_seed(when), (number, expected_seed(when))
+    expect(status(page, "Not played yet this week")).to_be_attached()
+    found = numbers(page, "Puzzle number ")
+    assert found[:1] == [number] and expected_weekly(when) in found, (found, expected_weekly(when))
     headings = page.get_by_role("heading").all_text_contents()
     title = next(h.strip() for h in headings if h.strip() and h.strip() != "Daily Challenge")
     assert "\n" not in title and "Puzzle" not in title, title
@@ -88,6 +104,18 @@ def english(browser, url, evidence):
     expect(status(page, "Not played yet today")).to_be_visible()
     next_number = card(page, "Puzzle number ")
     assert next_number == expected_seed(tomorrow) and next_number != number
+    assert expected_weekly(tomorrow) in numbers(page, "Puzzle number ")
+    page.context.close()
+
+    monday = dt.datetime(2026, 12, 14, 8, 0)
+    page, external4, errors4 = open_challenge(browser, url, monday, locale="en-US", scheme="light",
+                                              viewport={"width": 1100, "height": 900})
+    press(page, "Daily Challenge")
+    expect(status(page, "Not played yet today")).to_be_visible()
+    found = numbers(page, "Puzzle number ")
+    assert expected_weekly(monday) in found and expected_weekly(tomorrow) not in found, found
+    external3 += external4
+    errors3 += errors4
     page.context.close()
     issues = external + errors + external2 + errors2 + external3 + errors3
     assert not issues, issues
@@ -123,7 +151,8 @@ def main():
                 title, number = english(browser, url, args.evidence)
                 vietnamese(browser, url, args.evidence)
                 print(f"Chrome {browser.version}: 11 December 2026 showed {title}, puzzle {number}, matching the "
-                      "independent seed formula at 09:00 and 23:50; 12 December changed the puzzle; Play opened "
+                      "independent seed formulas at 09:00 and 23:50; 12 December changed the daily puzzle and "
+                      "Monday 14 December the weekly one; Play opened "
                       "the game and the status stayed unplayed; Vietnamese dark matched too.")
         finally:
             server.shutdown()

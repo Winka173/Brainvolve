@@ -80,6 +80,7 @@ void main() {
         GameMode.dailyTraining,
         GameMode.freePlay,
         GameMode.dailyChallenge,
+        GameMode.weeklyChallenge,
         GameMode.assessment,
         GameMode.practice,
       ],

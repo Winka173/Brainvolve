@@ -10271,7 +10271,7 @@
     }
   },
   "challengeTitle": "Daily Challenge",
-  "challengeIntro": "Everyone gets the same game and the same puzzle today. Play it as often as you like; your best score counts.",
+  "challengeIntro": "Everyone gets the same game and puzzle each day, and another each week. Play as often as you like; your best score counts.",
   "challengeSeed": "Puzzle number {seed}",
   "@challengeSeed": {
     "placeholders": {
@@ -10297,5 +10297,30 @@
   "challengeRetry": "Try again",
   "challengePlay": "Play today's challenge",
   "challengeReplay": "Play again",
-  "challengeRules": "The challenge follows your device's local date and gives no extra rewards; each session earns its usual rewards once. If you have an unfinished session of this game, it resumes first; finish or discard it to start today's puzzle."
+  "challengeRules": "Challenges follow your device's local date; weeks start on Monday and gives no extra rewards; each session earns its usual rewards once. If you have an unfinished session of this game, it resumes first; finish or discard it to start today's puzzle.",
+  "challengeWeek": "Week of {start} to {end}",
+  "@challengeWeek": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "challengeWeekNotPlayed": "Not played yet this week",
+  "challengeWeekBest": "Best this week: {score}/{maximum}",
+  "@challengeWeekBest": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      }
+    }
+  },
+  "challengeWeekPlay": "Play this week's challenge",
+  "challengeWeekReplay": "Play this week's again"
 }

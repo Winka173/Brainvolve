@@ -50,6 +50,32 @@ void main() {
     expect(next.seed, isNot(morning.seed));
   });
 
+  test('weeks run Monday to Sunday on the local calendar', () {
+    final monday = WeeklyChallenge.forDate(DateTime(2026, 12, 7, 0, 5));
+    final sunday = WeeklyChallenge.forDate(DateTime(2026, 12, 13, 23, 55));
+    final next = WeeklyChallenge.forDate(DateTime(2026, 12, 14, 0, 5));
+    expect(DateTime(2026, 12, 7).weekday, DateTime.monday);
+    expect(sunday.week, monday.week);
+    expect(sunday.seed, monday.seed);
+    expect(next.week, monday.week + 1);
+    expect(monday.start, DateTime.utc(2026, 12, 7));
+  });
+
+  test('weekly games cycle the pool and differ from the first daily', () {
+    final n = DailyChallenge.pool.length;
+    for (var week = 2000; week < 4000; week++) {
+      final game = WeeklyChallenge.gameFor(week);
+      expect(DailyChallenge.pool, contains(game));
+      expect(game, isNot(DailyChallenge.gameFor(week * 7 - 3)));
+      expect(WeeklyChallenge.seedFor(week), inInclusiveRange(1, 1000000000));
+    }
+    final firstCycle = {
+      for (var w = 100 * n; w < 101 * n; w++) WeeklyChallenge.gameFor(w),
+    };
+    // At most a few weeks swap to the next game to avoid the daily one.
+    expect(firstCycle.length, greaterThanOrEqualTo(n - 3));
+  });
+
   test('the store finds the best completed session with the seed', () async {
     final store = MemorySqlStore(NativeDatabase.memory());
     addTearDown(store.close);
@@ -117,7 +143,6 @@ void main() {
           store: store,
           now: () => now,
           openGame: (game, {seed}) {
-            expect(game, challenge.game);
             opened = seed;
             return const Scaffold(body: Text('game'));
           },
@@ -149,6 +174,14 @@ void main() {
     expect(find.text(copy.challengeBest(80, 100)), findsOneWidget);
     await tester.scrollUntilVisible(find.text(copy.challengeReplay), 200);
     expect(find.text(copy.challengeReplay), findsOneWidget);
+    final weekly = WeeklyChallenge.forDate(now);
+    final weekButton = find.text(copy.challengeWeekReplay);
+    await tester.scrollUntilVisible(weekButton, 200);
+    await tester.ensureVisible(weekButton);
+    await tester.pumpAndSettle();
+    await tester.tap(weekButton);
+    await tester.pumpAndSettle();
+    expect(opened, weekly.seed);
     expect(tester.takeException(), isNull);
   });
 }

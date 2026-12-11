@@ -182,7 +182,7 @@ enum GameMode {
   zen,
   timeAttack,
   dailyChallenge(available: true),
-  weeklyChallenge,
+  weeklyChallenge(available: true),
   brainMarathon,
   personalBest,
   assessment(available: true),

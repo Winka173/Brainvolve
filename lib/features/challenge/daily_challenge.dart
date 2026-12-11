@@ -77,6 +77,58 @@ final class DailyChallenge {
       (day * 2654435761 + version * 40503) % 1000000000 + 1;
 }
 
+/// One shared game and seed per local week, Monday to Sunday.
+///
+/// Weeks follow the same local calendar policy as [DailyChallenge] and give
+/// no extra rewards. The weekly game differs from the daily game of the
+/// week's first day.
+final class WeeklyChallenge {
+  const WeeklyChallenge({
+    required this.week,
+    required this.game,
+    required this.seed,
+  });
+
+  factory WeeklyChallenge.forDate(DateTime local) {
+    final week = weekOf(DailyTrainingPlan.calendarDay(local));
+    return WeeklyChallenge(
+      week: week,
+      game: gameFor(week),
+      seed: seedFor(week),
+    );
+  }
+
+  static const version = 1;
+
+  /// Weeks since Monday 29 December 1969; day 0 was a Thursday.
+  static int weekOf(int day) => (day + 3) ~/ 7;
+
+  final int week;
+  final GameDefinition game;
+  final int seed;
+
+  /// The Monday that starts this week.
+  DateTime get start => DateTime.fromMillisecondsSinceEpoch(
+    (week * 7 - 3) * Duration.millisecondsPerDay,
+    isUtc: true,
+  );
+
+  static GameDefinition gameFor(int week) {
+    final pool = DailyChallenge.pool;
+    final cycle = week ~/ pool.length;
+    final order = [...pool];
+    SeededRandom(
+      1 + (cycle * 6007 + version * 15485863) % 2000000000,
+    ).shuffle(order);
+    final game = order[week % pool.length];
+    final daily = DailyChallenge.gameFor(week * 7 - 3);
+    return game != daily ? game : order[(week + 1) % pool.length];
+  }
+
+  static int seedFor(int week) =>
+      (week * 2246822519 + version * 3266489917) % 1000000000 + 1;
+}
+
 abstract interface class DailyChallengeStore {
   /// The best completed session of [game] that used [seed], if any.
   Future<HistoryEntry?> bestChallengeResult(GameDefinition game, int seed);

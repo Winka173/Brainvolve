@@ -11,14 +11,18 @@ Open **Daily Challenge** from home to play the day's shared game and puzzle. Eve
 - **Rewards.** Challenge sessions earn their usual rewards once, like any session. There is no separate challenge reward, so replays and clock changes cannot duplicate rewards.
 - **Unfinished sessions.** If the player has an unfinished session of the day's game, the game resumes that session first; the screen says so. Finishing or discarding it lets today's puzzle start.
 
-Changing the pool, its order or the seed formula requires a new version.
+## Weekly Challenge v1
+
+The same screen shows the week's challenge below the daily one. Weeks run Monday to Sunday on the local calendar, counted from Monday 29 December 1969. Each cycle of 24 weeks uses every pool game in a shuffled order. If the weekly game would match the daily game of the week's Monday, the next game in that cycle's order is used. `seed = (week × 2246822519 + version × 3266489917) mod 1,000,000,000 + 1`. Results, rewards and unfinished sessions follow the daily rules.
+
+Changing the pool, its order or a seed formula requires a new version.
 
 ## Verification
 
-Unit tests check that the pool is free, seedable and compatible; that every cycle shows each game once over 600 cycles; that seeds stay in range; and that the local date decides the challenge. A storage test completes real sessions and confirms the best score is found only for the matching game and seed. A widget test in Vietnamese at 200% text confirms the game opens with the challenge seed and the status updates on return.
+Unit tests check that the pool is free, seedable and compatible; that every cycle shows each game once over 600 cycles; that seeds stay in range; and that the local date decides the challenge. A storage test completes real sessions and confirms the best score is found only for the matching game and seed. Weekly tests check the Monday-to-Sunday boundary, 2,000 weeks of games that differ from the week's first daily, and seed range. A widget test in Vietnamese at 200% text confirms both cards open their game with their own seed and the statuses update on return.
 
-Chrome fixed the browser clock at 11 December 2026. It found Word Builder and puzzle 954997782, matching the formula at 09:00 and at 23:50, and a different puzzle on 12 December. Play opened Word Builder and back returned an unplayed status. Vietnamese dark showed the same puzzle, and there were no external requests. [English](audit-evidence/web-daily-challenge-en.png) · [Vietnamese dark](audit-evidence/web-daily-challenge-vi-dark.png)
+Chrome fixed the browser clock at 11 December 2026. It found Word Builder and puzzle 954997782, matching the formula at 09:00 and at 23:50, and a different puzzle on 12 December. The weekly puzzle matched its formula and changed on Monday 14 December. Play opened Word Builder and back returned an unplayed status. Vietnamese dark showed the same puzzle, and there were no external requests. [English](audit-evidence/web-daily-challenge-en.png) · [Vietnamese dark](audit-evidence/web-daily-challenge-vi-dark.png)
 
 ## Open
 
-Weekly Challenge, a per-day result history, and showing the challenge for premium games once purchases exist.
+A per-day result history, and showing the challenge for premium games once purchases exist.

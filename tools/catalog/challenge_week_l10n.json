@@ -1,0 +1,36 @@
+{
+ "challengeWeek": {
+  "en": "Week of {start} to {end}",
+  "vi": "Tuần từ {start} đến {end}",
+  "meta": {
+   "placeholders": {
+    "start": {
+     "type": "String"
+    },
+    "end": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "challengeWeekNotPlayed": {
+  "en": "Not played yet this week",
+  "vi": "Tuần này chưa chơi"
+ },
+ "challengeWeekBest": {
+  "en": "Best this week: {score}/{maximum}",
+  "vi": "Cao nhất tuần này: {score}/{maximum}",
+  "args": [
+   "score",
+   "maximum"
+  ]
+ },
+ "challengeWeekPlay": {
+  "en": "Play this week's challenge",
+  "vi": "Chơi thử thách tuần này"
+ },
+ "challengeWeekReplay": {
+  "en": "Play this week's again",
+  "vi": "Chơi lại thử thách tuần"
+ }
+}
