@@ -3258,5 +3258,16 @@
   "contextCluesSummary": "{correct}/{rounds} nghĩa đoán đúng",
   "contextCluesScope": "{rounds} câu · {choices} phương án",
   "contextCluesPrompt": "Từ này nghĩa là gì ở đây?",
-  "contextCluesAnswer": "Nghĩa: {word}"
+  "contextCluesAnswer": "Nghĩa: {word}",
+  "challengeTitle": "Thử thách hằng ngày",
+  "challengeIntro": "Hôm nay mọi người cùng chơi một trò và cùng một câu đố. Bạn có thể chơi bao nhiêu lần tùy thích; điểm cao nhất được tính.",
+  "challengeSeed": "Câu đố số {seed}",
+  "challengeLoading": "Đang kiểm tra kết quả",
+  "challengeNotPlayed": "Hôm nay chưa chơi",
+  "challengeBest": "Cao nhất hôm nay: {score}/{maximum}",
+  "challengeUnavailable": "Không tải được kết quả.",
+  "challengeRetry": "Thử lại",
+  "challengePlay": "Chơi thử thách hôm nay",
+  "challengeReplay": "Chơi lại",
+  "challengeRules": "Thử thách theo ngày của thiết bị và không có phần thưởng thêm; mỗi lượt chơi nhận phần thưởng thông thường một lần. Nếu bạn còn lượt chơi dở của trò này, lượt đó sẽ tiếp tục trước; hãy hoàn thành hoặc bỏ lượt đó để bắt đầu câu đố hôm nay."
 }

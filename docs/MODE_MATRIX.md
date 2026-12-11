@@ -9,9 +9,9 @@ The product spec lists 16 modes and says that not every game supports every mode
 - **Endless** needs unbounded generation. Games that draw from finite authored content (Word Builder, Anagram, Detective Logic, Story Recall and LAN03–LAN15) would repeat items, so they are excluded.
 - **Assessment** needs a validated measure. Only MAT01 Quick Addition has fixed conditions and delayed scoring.
 - **Daily Training v1** keeps its existing rule: free, self-paced and eligible for the plan.
-- **Quick Training, Deep Training, Skill Focus, Free Play, Daily Challenge, Weekly Challenge, Brain Marathon, Personal Best, Campaign, Practice and Local Duel** replay a seeded deck, so every game is compatible. Challenges will use versioned date seeds. Local Duel will give both players the same seeded deck on one device, taking turns.
+- **Quick Training, Deep Training, Skill Focus, Free Play, Daily Challenge, Weekly Challenge, Brain Marathon, Personal Best, Campaign, Practice and Local Duel** replay a seeded deck, so every game is compatible. Daily Challenge v1 picks one free game per local date with a versioned date seed; Weekly Challenge will follow the same policy. Local Duel will give both players the same seeded deck on one device, taking turns.
 
-"Runs today" marks modes the app can launch now. The others are part of the design matrix but not implemented yet; implementation order is Daily Challenge, then Zen and Time Attack.
+"Runs today" marks modes the app can launch now. The others are part of the design matrix but not implemented yet; Daily Challenge is implemented; Zen and Time Attack come next. [Daily Challenge](DAILY_CHALLENGE.md)
 
 <!-- mode-matrix:start -->
 | Mode | Runs today | Compatible games | Not compatible |
@@ -24,7 +24,7 @@ The product spec lists 16 modes and says that not every game supports every mode
 | endless | Not yet | 138 | LAN01, LAN02, MEM14, LOG20, LAN03, LAN04, LAN05, LAN06, LAN07, LAN08, LAN09, LAN10, LAN11, LAN12, LAN13, LAN14, LAN15 |
 | zen | Not yet | 154 | SPD01 |
 | timeAttack | Not yet | 24 | 131 games; see the rule |
-| dailyChallenge | Not yet | 155 | None |
+| dailyChallenge | Yes | 155 | None |
 | weeklyChallenge | Not yet | 155 | None |
 | brainMarathon | Not yet | 155 | None |
 | personalBest | Not yet | 155 | None |

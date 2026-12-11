@@ -317,6 +317,7 @@ import '../../games/speed/quick_match_rules.dart';
 import '../../games/speed/quick_match_session.dart';
 import '../../games/speed/reaction_tap_rules.dart';
 import '../../games/speed/reaction_tap_session.dart';
+import '../../features/challenge/daily_challenge.dart';
 import '../../features/garden/garden_backup.dart';
 import '../../features/garden/garden_layout.dart';
 import '../../features/garden/garden_store.dart';

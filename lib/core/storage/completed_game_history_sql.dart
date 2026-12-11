@@ -1,6 +1,7 @@
 part of 'memory_sql_store.dart';
 
-mixin _CompletedGameHistoryStore implements GameHistoryStore {
+mixin _CompletedGameHistoryStore
+    implements GameHistoryStore, DailyChallengeStore {
   static const _referenceActiveMs =
       '''
     CASE WHEN game IN ('${AdditionDeck.gameId}', '${LogicPuzzle.gameId}',
@@ -23,6 +24,34 @@ mixin _CompletedGameHistoryStore implements GameHistoryStore {
 
   Future<_SessionDatabase> _connect();
   Future<T> _transaction<T>(Future<T> Function(_SessionDatabase) action);
+
+  @override
+  Future<HistoryEntry?> bestChallengeResult(
+    GameDefinition game,
+    int seed,
+  ) async {
+    final db = await _connect();
+    final rows = await db
+        .customSelect(
+          '''
+      SELECT 1 AS source, sequence, game, id, completed_ms, snapshot, revision,
+        $_referenceActiveMs AS active_ms
+      FROM reference_sessions
+      WHERE completed_ms IS NOT NULL AND game = ?
+        AND json_extract(snapshot, '\$.seed') = ?
+      ''',
+          variables: [Variable<String>(game.id), Variable<int>(seed)],
+        )
+        .get();
+    HistoryEntry? best;
+    for (final entry in rows.map(_historyEntry)) {
+      if (best == null ||
+          entry.score * best.maximum > best.score * entry.maximum) {
+        best = entry;
+      }
+    }
+    return best;
+  }
 
   @override
   Future<HistoryPage> completedHistory({

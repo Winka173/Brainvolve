@@ -15,6 +15,8 @@ import '../features/library/game_library_screen.dart';
 import '../features/insights/history_screen.dart';
 import '../features/journey/journey_screen.dart';
 import '../features/journey/training_progress.dart';
+import '../features/challenge/daily_challenge.dart';
+import '../features/challenge/daily_challenge_screen.dart';
 import '../features/garden/garden_screen.dart';
 import '../features/garden/garden_store.dart';
 import '../features/settings/settings_controller.dart';
@@ -109,6 +111,7 @@ class CogniviaApp extends StatefulWidget {
     required this.gardenStore,
     required this.trainingProgressStore,
     required this.dailyTrainingStore,
+    this.dailyChallengeStore,
     required this.backupStore,
     required this.backupFiles,
   });
@@ -130,6 +133,9 @@ class CogniviaApp extends StatefulWidget {
   final GardenStore gardenStore;
   final TrainingProgressStore trainingProgressStore;
   final DailyTrainingStore dailyTrainingStore;
+
+  /// Enables Daily Challenge on the home screen when provided.
+  final DailyChallengeStore? dailyChallengeStore;
   final ProgressBackupStore backupStore;
   final BackupFiles backupFiles;
 
@@ -305,6 +311,16 @@ class _CogniviaAppState extends State<CogniviaApp> {
             openDaily: (context) => Navigator.of(
               context,
             ).push(MaterialPageRoute<void>(builder: (_) => _dailyPage())),
+            openChallenge: widget.dailyChallengeStore == null
+                ? null
+                : (context) => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => DailyChallengeScreen(
+                        store: widget.dailyChallengeStore!,
+                        openGame: _screenForGame,
+                      ),
+                    ),
+                  ),
             openHistory: (context) => Navigator.of(
               context,
             ).push(MaterialPageRoute<void>(builder: (_) => _historyPage())),
@@ -339,237 +355,240 @@ class _CogniviaAppState extends State<CogniviaApp> {
 
   int _seed(int maximum) => Random().nextInt(maximum) + 1;
 
-  Widget _screenForGame(GameDefinition game) => switch (game) {
-    GameDefinition.memory => MemoryGridScreen(
-      sessionStore: widget.sessionStore,
-    ),
-    GameDefinition.logic => LogicGridScreen(
-      initialSeed: _seed(LogicPuzzle.maxSeed),
-      store: widget.logicStore,
-    ),
-    GameDefinition.color => ColorConflictScreen(
-      initialSeed: _seed(ColorConflictDeck.maxSeed),
-      store: widget.colorStore,
-    ),
-    GameDefinition.addition => QuickAdditionScreen(
-      initialSeed: _seed(AdditionDeck.maxSeed),
-      store: widget.additionStore,
-    ),
-    GameDefinition.rotation => MentalRotationScreen(
-      initialSeed: _seed(RotationPuzzle.maxSeed),
-      store: widget.rotationStore,
-    ),
-    GameDefinition.reaction => ReactionTapScreen(
-      initialSeed: _seed(ReactionPlan.maxSeed),
-      store: widget.reactionStore,
-    ),
-    GameDefinition.words => WordBuilderScreen(
-      initialSeed: _seed(WordBoard.maxSeed),
-      store: widget.wordStore,
-    ),
-    GameDefinition.water => WaterSortScreen(
-      initialSeed: _seed(WaterPuzzle.maxSeed),
-      store: widget.waterStore,
-    ),
-    GameDefinition.matrix => PatternMatrixScreen(
-      initialSeed: _seed(PatternPuzzle.maxSeed),
-      store: widget.patternStore,
-    ),
-    GameDefinition.sequence => SequenceRecallScreen(
-      initialSeed: _seed(SequenceDeck.maxSeed),
-      store: widget.expansionStore,
-    ),
-    GameDefinition.cardMatch => CardMatchScreen(
-      initialSeed: _seed(CardMatchDeck.maxSeed),
-      store: widget.expansionStore,
-    ),
-    GameDefinition.numberSequence => NumberSequenceScreen(
-      initialSeed: _seed(NumberSequenceDeck.maxSeed),
-      store: widget.expansionStore,
-    ),
-    GameDefinition.oddOneOut => OddOneOutScreen(
-      initialSeed: _seed(OddOneOutDeck.maxSeed),
-      store: widget.expansionStore,
-    ),
-    GameDefinition.sudoku => MiniSudokuScreen(
-      initialSeed: _seed(SudokuPuzzle.maxSeed),
-      store: widget.expansionStore,
-    ),
-    GameDefinition.focusTarget => FocusTargetScreen(
-      initialSeed: _seed(FocusTargetDeck.maxSeed),
-      store: widget.expansionStore,
-    ),
-    GameDefinition.visualSearch => VisualSearchScreen(
-      initialSeed: _seed(VisualSearchDeck.maxSeed),
-      store: widget.expansionStore,
-    ),
-    GameDefinition.subtraction => QuickSubtractionScreen(
-      initialSeed: _seed(SubtractionDeck.maxSeed),
-      store: widget.expansionStore,
-    ),
-    GameDefinition.multiplication => MultiplicationRushScreen(
-      initialSeed: _seed(MultiplicationDeck.maxSeed),
-      store: widget.expansionStore,
-    ),
-    GameDefinition.cubeCounting => CubeCountingScreen(
-      initialSeed: _seed(CubeCountingDeck.maxSeed),
-      store: widget.expansionStore,
-    ),
-    GameDefinition.quickMatch => QuickMatchScreen(
-      initialSeed: _seed(QuickMatchDeck.maxSeed),
-      store: widget.expansionStore,
-    ),
-    GameDefinition.hanoi => TowerOfHanoiScreen(
-      initialSeed: _seed(HanoiPuzzle.maxSeed),
-      store: widget.expansionStore,
-    ),
-    GameDefinition.shapeSequence => ShapeSequenceScreen(
-      initialSeed: _seed(ShapeSequenceDeck.maxSeed),
-      store: widget.expansionStore,
-    ),
-    GameDefinition.anagram => AnagramScreen(
-      initialSeed: _seed(AnagramDeck.maxSeed),
-      store: widget.expansionStore,
-    ),
-    GameDefinition.objectRecall ||
-    GameDefinition.colorRecall ||
-    GameDefinition.faceName ||
-    GameDefinition.soundMemory ||
-    GameDefinition.memoryPath ||
-    GameDefinition.hiddenObjects ||
-    GameDefinition.flashMemory ||
-    GameDefinition.reverseSequence ||
-    GameDefinition.symbolRecall ||
-    GameDefinition.storyRecall ||
-    GameDefinition.wordRecall ||
-    GameDefinition.dualMemory ||
-    GameDefinition.visualSnapshot ||
-    GameDefinition.locationRecall ||
-    GameDefinition.memoryMatrix ||
-    GameDefinition.nBack ||
-    GameDefinition.symbolSequence ||
-    GameDefinition.truthLies ||
-    GameDefinition.constraintPuzzle ||
-    GameDefinition.codeBreaker ||
-    GameDefinition.balanceLogic ||
-    GameDefinition.orderPuzzle ||
-    GameDefinition.deductionCards ||
-    GameDefinition.booleanChallenge ||
-    GameDefinition.logicGates ||
-    GameDefinition.setTheory ||
-    GameDefinition.shapeDeduction ||
-    GameDefinition.riverCrossing ||
-    GameDefinition.knightsTour ||
-    GameDefinition.dominoLogic ||
-    GameDefinition.ruleDiscovery ||
-    GameDefinition.detectiveLogic ||
-    GameDefinition.movingTarget ||
-    GameDefinition.differenceHunt ||
-    GameDefinition.symbolScanner ||
-    GameDefinition.focusShift ||
-    GameDefinition.targetCounting ||
-    GameDefinition.ignoreNoise ||
-    GameDefinition.selectiveAttention ||
-    GameDefinition.signalWatch ||
-    GameDefinition.trailConnect ||
-    GameDefinition.peripheralFocus ||
-    GameDefinition.visualFilter ||
-    GameDefinition.attentionSwitch ||
-    GameDefinition.divisionMaster ||
-    GameDefinition.numberBalance ||
-    GameDefinition.equationBuilder ||
-    GameDefinition.missingNumber ||
-    GameDefinition.mathSprint ||
-    GameDefinition.fractionMatch ||
-    GameDefinition.percentageChallenge ||
-    GameDefinition.estimation ||
-    GameDefinition.numberTower ||
-    GameDefinition.mentalArithmetic ||
-    GameDefinition.numberSorting ||
-    GameDefinition.targetNumber ||
-    GameDefinition.primeHunter ||
-    GameDefinition.mathMatrix ||
-    GameDefinition.ratioPuzzle ||
-    GameDefinition.arithmeticPath ||
-    GameDefinition.financialMath ||
-    GameDefinition.mirrorImage ||
-    GameDefinition.paperFolding ||
-    GameDefinition.tangram ||
-    GameDefinition.shapeAssembly ||
-    GameDefinition.perspectiveMatch ||
-    GameDefinition.threeDRotation ||
-    GameDefinition.shadowMatch ||
-    GameDefinition.blockConstruction ||
-    GameDefinition.mazeNavigation ||
-    GameDefinition.objectOrientation ||
-    GameDefinition.spatialGrid ||
-    GameDefinition.shapeTransformation ||
-    GameDefinition.isometricBuilder ||
-    GameDefinition.colorRush ||
-    GameDefinition.rapidSorting ||
-    GameDefinition.symbolSprint ||
-    GameDefinition.flashCompare ||
-    GameDefinition.speedDecision ||
-    GameDefinition.numberRush ||
-    GameDefinition.directionRush ||
-    GameDefinition.reflexSwitch ||
-    GameDefinition.colorPattern ||
-    GameDefinition.rhythmPattern ||
-    GameDefinition.symmetry ||
-    GameDefinition.patternCompletion ||
-    GameDefinition.mosaicMatch ||
-    GameDefinition.fractalPattern ||
-    GameDefinition.tilePattern ||
-    GameDefinition.visualAnalogy ||
-    GameDefinition.gridTransformation ||
-    GameDefinition.hiddenRule ||
-    GameDefinition.patternSorting ||
-    GameDefinition.sequenceEvolution ||
-    GameDefinition.multiAttribute ||
-    GameDefinition.pipeConnect ||
-    GameDefinition.flowNetwork ||
-    GameDefinition.sokoban ||
-    GameDefinition.unblock ||
-    GameDefinition.resourcePlanner ||
-    GameDefinition.routeOptimizer ||
-    GameDefinition.bridgeBuilder ||
-    GameDefinition.circuitPuzzle ||
-    GameDefinition.slidingPuzzle ||
-    GameDefinition.trafficControl ||
-    GameDefinition.gearPuzzle ||
-    GameDefinition.chainReaction ||
-    GameDefinition.limitedMoves ||
-    GameDefinition.splitAttention ||
-    GameDefinition.airTraffic ||
-    GameDefinition.trainDispatcher ||
-    GameDefinition.kitchenManager ||
-    GameDefinition.dualArithmetic ||
-    GameDefinition.signalManager ||
-    GameDefinition.memoryReaction ||
-    GameDefinition.controlCenter ||
-    GameDefinition.synonymMatch ||
-    GameDefinition.antonymMatch ||
-    GameDefinition.wordAssociation ||
-    GameDefinition.sentenceOrder ||
-    GameDefinition.missingWord ||
-    GameDefinition.readingSprint ||
-    GameDefinition.readingComprehension ||
-    GameDefinition.vocabularyRecall ||
-    GameDefinition.spellingChallenge ||
-    GameDefinition.grammarFix ||
-    GameDefinition.wordCategories ||
-    GameDefinition.verbalAnalogy ||
-    GameDefinition.contextClues ||
-    GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
-    GameDefinition.taskSwitching => TaskSwitchingScreen(
-      initialSeed: _seed(SwitchingDeck.maxSeed),
-      store: widget.expansionStore,
-    ),
-    GameDefinition.dual => DualTaskScreen(
-      initialSeed: _seed(DualRun.maxSeed),
-      store: widget.dualStore,
-    ),
-  };
+  Widget _screenForGame(GameDefinition game, {int? seed}) {
+    int pick(int maximum) => seed ?? _seed(maximum);
+    return switch (game) {
+      GameDefinition.memory => MemoryGridScreen(
+        sessionStore: widget.sessionStore,
+      ),
+      GameDefinition.logic => LogicGridScreen(
+        initialSeed: pick(LogicPuzzle.maxSeed),
+        store: widget.logicStore,
+      ),
+      GameDefinition.color => ColorConflictScreen(
+        initialSeed: pick(ColorConflictDeck.maxSeed),
+        store: widget.colorStore,
+      ),
+      GameDefinition.addition => QuickAdditionScreen(
+        initialSeed: pick(AdditionDeck.maxSeed),
+        store: widget.additionStore,
+      ),
+      GameDefinition.rotation => MentalRotationScreen(
+        initialSeed: pick(RotationPuzzle.maxSeed),
+        store: widget.rotationStore,
+      ),
+      GameDefinition.reaction => ReactionTapScreen(
+        initialSeed: pick(ReactionPlan.maxSeed),
+        store: widget.reactionStore,
+      ),
+      GameDefinition.words => WordBuilderScreen(
+        initialSeed: pick(WordBoard.maxSeed),
+        store: widget.wordStore,
+      ),
+      GameDefinition.water => WaterSortScreen(
+        initialSeed: pick(WaterPuzzle.maxSeed),
+        store: widget.waterStore,
+      ),
+      GameDefinition.matrix => PatternMatrixScreen(
+        initialSeed: pick(PatternPuzzle.maxSeed),
+        store: widget.patternStore,
+      ),
+      GameDefinition.sequence => SequenceRecallScreen(
+        initialSeed: pick(SequenceDeck.maxSeed),
+        store: widget.expansionStore,
+      ),
+      GameDefinition.cardMatch => CardMatchScreen(
+        initialSeed: pick(CardMatchDeck.maxSeed),
+        store: widget.expansionStore,
+      ),
+      GameDefinition.numberSequence => NumberSequenceScreen(
+        initialSeed: pick(NumberSequenceDeck.maxSeed),
+        store: widget.expansionStore,
+      ),
+      GameDefinition.oddOneOut => OddOneOutScreen(
+        initialSeed: pick(OddOneOutDeck.maxSeed),
+        store: widget.expansionStore,
+      ),
+      GameDefinition.sudoku => MiniSudokuScreen(
+        initialSeed: pick(SudokuPuzzle.maxSeed),
+        store: widget.expansionStore,
+      ),
+      GameDefinition.focusTarget => FocusTargetScreen(
+        initialSeed: pick(FocusTargetDeck.maxSeed),
+        store: widget.expansionStore,
+      ),
+      GameDefinition.visualSearch => VisualSearchScreen(
+        initialSeed: pick(VisualSearchDeck.maxSeed),
+        store: widget.expansionStore,
+      ),
+      GameDefinition.subtraction => QuickSubtractionScreen(
+        initialSeed: pick(SubtractionDeck.maxSeed),
+        store: widget.expansionStore,
+      ),
+      GameDefinition.multiplication => MultiplicationRushScreen(
+        initialSeed: pick(MultiplicationDeck.maxSeed),
+        store: widget.expansionStore,
+      ),
+      GameDefinition.cubeCounting => CubeCountingScreen(
+        initialSeed: pick(CubeCountingDeck.maxSeed),
+        store: widget.expansionStore,
+      ),
+      GameDefinition.quickMatch => QuickMatchScreen(
+        initialSeed: pick(QuickMatchDeck.maxSeed),
+        store: widget.expansionStore,
+      ),
+      GameDefinition.hanoi => TowerOfHanoiScreen(
+        initialSeed: pick(HanoiPuzzle.maxSeed),
+        store: widget.expansionStore,
+      ),
+      GameDefinition.shapeSequence => ShapeSequenceScreen(
+        initialSeed: pick(ShapeSequenceDeck.maxSeed),
+        store: widget.expansionStore,
+      ),
+      GameDefinition.anagram => AnagramScreen(
+        initialSeed: pick(AnagramDeck.maxSeed),
+        store: widget.expansionStore,
+      ),
+      GameDefinition.objectRecall ||
+      GameDefinition.colorRecall ||
+      GameDefinition.faceName ||
+      GameDefinition.soundMemory ||
+      GameDefinition.memoryPath ||
+      GameDefinition.hiddenObjects ||
+      GameDefinition.flashMemory ||
+      GameDefinition.reverseSequence ||
+      GameDefinition.symbolRecall ||
+      GameDefinition.storyRecall ||
+      GameDefinition.wordRecall ||
+      GameDefinition.dualMemory ||
+      GameDefinition.visualSnapshot ||
+      GameDefinition.locationRecall ||
+      GameDefinition.memoryMatrix ||
+      GameDefinition.nBack ||
+      GameDefinition.symbolSequence ||
+      GameDefinition.truthLies ||
+      GameDefinition.constraintPuzzle ||
+      GameDefinition.codeBreaker ||
+      GameDefinition.balanceLogic ||
+      GameDefinition.orderPuzzle ||
+      GameDefinition.deductionCards ||
+      GameDefinition.booleanChallenge ||
+      GameDefinition.logicGates ||
+      GameDefinition.setTheory ||
+      GameDefinition.shapeDeduction ||
+      GameDefinition.riverCrossing ||
+      GameDefinition.knightsTour ||
+      GameDefinition.dominoLogic ||
+      GameDefinition.ruleDiscovery ||
+      GameDefinition.detectiveLogic ||
+      GameDefinition.movingTarget ||
+      GameDefinition.differenceHunt ||
+      GameDefinition.symbolScanner ||
+      GameDefinition.focusShift ||
+      GameDefinition.targetCounting ||
+      GameDefinition.ignoreNoise ||
+      GameDefinition.selectiveAttention ||
+      GameDefinition.signalWatch ||
+      GameDefinition.trailConnect ||
+      GameDefinition.peripheralFocus ||
+      GameDefinition.visualFilter ||
+      GameDefinition.attentionSwitch ||
+      GameDefinition.divisionMaster ||
+      GameDefinition.numberBalance ||
+      GameDefinition.equationBuilder ||
+      GameDefinition.missingNumber ||
+      GameDefinition.mathSprint ||
+      GameDefinition.fractionMatch ||
+      GameDefinition.percentageChallenge ||
+      GameDefinition.estimation ||
+      GameDefinition.numberTower ||
+      GameDefinition.mentalArithmetic ||
+      GameDefinition.numberSorting ||
+      GameDefinition.targetNumber ||
+      GameDefinition.primeHunter ||
+      GameDefinition.mathMatrix ||
+      GameDefinition.ratioPuzzle ||
+      GameDefinition.arithmeticPath ||
+      GameDefinition.financialMath ||
+      GameDefinition.mirrorImage ||
+      GameDefinition.paperFolding ||
+      GameDefinition.tangram ||
+      GameDefinition.shapeAssembly ||
+      GameDefinition.perspectiveMatch ||
+      GameDefinition.threeDRotation ||
+      GameDefinition.shadowMatch ||
+      GameDefinition.blockConstruction ||
+      GameDefinition.mazeNavigation ||
+      GameDefinition.objectOrientation ||
+      GameDefinition.spatialGrid ||
+      GameDefinition.shapeTransformation ||
+      GameDefinition.isometricBuilder ||
+      GameDefinition.colorRush ||
+      GameDefinition.rapidSorting ||
+      GameDefinition.symbolSprint ||
+      GameDefinition.flashCompare ||
+      GameDefinition.speedDecision ||
+      GameDefinition.numberRush ||
+      GameDefinition.directionRush ||
+      GameDefinition.reflexSwitch ||
+      GameDefinition.colorPattern ||
+      GameDefinition.rhythmPattern ||
+      GameDefinition.symmetry ||
+      GameDefinition.patternCompletion ||
+      GameDefinition.mosaicMatch ||
+      GameDefinition.fractalPattern ||
+      GameDefinition.tilePattern ||
+      GameDefinition.visualAnalogy ||
+      GameDefinition.gridTransformation ||
+      GameDefinition.hiddenRule ||
+      GameDefinition.patternSorting ||
+      GameDefinition.sequenceEvolution ||
+      GameDefinition.multiAttribute ||
+      GameDefinition.pipeConnect ||
+      GameDefinition.flowNetwork ||
+      GameDefinition.sokoban ||
+      GameDefinition.unblock ||
+      GameDefinition.resourcePlanner ||
+      GameDefinition.routeOptimizer ||
+      GameDefinition.bridgeBuilder ||
+      GameDefinition.circuitPuzzle ||
+      GameDefinition.slidingPuzzle ||
+      GameDefinition.trafficControl ||
+      GameDefinition.gearPuzzle ||
+      GameDefinition.chainReaction ||
+      GameDefinition.limitedMoves ||
+      GameDefinition.splitAttention ||
+      GameDefinition.airTraffic ||
+      GameDefinition.trainDispatcher ||
+      GameDefinition.kitchenManager ||
+      GameDefinition.dualArithmetic ||
+      GameDefinition.signalManager ||
+      GameDefinition.memoryReaction ||
+      GameDefinition.controlCenter ||
+      GameDefinition.synonymMatch ||
+      GameDefinition.antonymMatch ||
+      GameDefinition.wordAssociation ||
+      GameDefinition.sentenceOrder ||
+      GameDefinition.missingWord ||
+      GameDefinition.readingSprint ||
+      GameDefinition.readingComprehension ||
+      GameDefinition.vocabularyRecall ||
+      GameDefinition.spellingChallenge ||
+      GameDefinition.grammarFix ||
+      GameDefinition.wordCategories ||
+      GameDefinition.verbalAnalogy ||
+      GameDefinition.contextClues ||
+      GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
+      GameDefinition.taskSwitching => TaskSwitchingScreen(
+        initialSeed: pick(SwitchingDeck.maxSeed),
+        store: widget.expansionStore,
+      ),
+      GameDefinition.dual => DualTaskScreen(
+        initialSeed: pick(DualRun.maxSeed),
+        store: widget.dualStore,
+      ),
+    };
+  }
 }
 
 class _Home extends StatelessWidget {
@@ -581,6 +600,7 @@ class _Home extends StatelessWidget {
     required this.openGarden,
     required this.openJourney,
     required this.openDaily,
+    required this.openChallenge,
     required this.openSettings,
     required this.openTrainingSetup,
     required this.showTrainingSetup,
@@ -594,6 +614,7 @@ class _Home extends StatelessWidget {
   final ValueChanged<BuildContext> openGarden;
   final ValueChanged<BuildContext> openJourney;
   final ValueChanged<BuildContext> openDaily;
+  final ValueChanged<BuildContext>? openChallenge;
   final ValueChanged<BuildContext> openSettings;
   final ValueChanged<BuildContext> openTrainingSetup;
   final bool showTrainingSetup;
@@ -614,6 +635,12 @@ class _Home extends StatelessWidget {
           icon: const Icon(Icons.today_outlined),
           label: Text(copy.dailyTitle),
         ),
+        if (openChallenge case final open?)
+          FilledButton.tonalIcon(
+            onPressed: () => open(context),
+            icon: const Icon(Icons.emoji_events_outlined),
+            label: Text(copy.challengeTitle),
+          ),
         if (showTrainingSetup)
           TextButton.icon(
             onPressed: () => openTrainingSetup(context),

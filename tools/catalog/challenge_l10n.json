@@ -1,0 +1,57 @@
+{
+ "challengeTitle": {
+  "en": "Daily Challenge",
+  "vi": "Thử thách hằng ngày"
+ },
+ "challengeIntro": {
+  "en": "Everyone gets the same game and the same puzzle today. Play it as often as you like; your best score counts.",
+  "vi": "Hôm nay mọi người cùng chơi một trò và cùng một câu đố. Bạn có thể chơi bao nhiêu lần tùy thích; điểm cao nhất được tính."
+ },
+ "challengeSeed": {
+  "en": "Puzzle number {seed}",
+  "vi": "Câu đố số {seed}",
+  "meta": {
+   "placeholders": {
+    "seed": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "challengeLoading": {
+  "en": "Checking your results",
+  "vi": "Đang kiểm tra kết quả"
+ },
+ "challengeNotPlayed": {
+  "en": "Not played yet today",
+  "vi": "Hôm nay chưa chơi"
+ },
+ "challengeBest": {
+  "en": "Best today: {score}/{maximum}",
+  "vi": "Cao nhất hôm nay: {score}/{maximum}",
+  "args": [
+   "score",
+   "maximum"
+  ]
+ },
+ "challengeUnavailable": {
+  "en": "Results could not be loaded.",
+  "vi": "Không tải được kết quả."
+ },
+ "challengeRetry": {
+  "en": "Try again",
+  "vi": "Thử lại"
+ },
+ "challengePlay": {
+  "en": "Play today's challenge",
+  "vi": "Chơi thử thách hôm nay"
+ },
+ "challengeReplay": {
+  "en": "Play again",
+  "vi": "Chơi lại"
+ },
+ "challengeRules": {
+  "en": "The challenge follows your device's local date and gives no extra rewards; each session earns its usual rewards once. If you have an unfinished session of this game, it resumes first; finish or discard it to start today's puzzle.",
+  "vi": "Thử thách theo ngày của thiết bị và không có phần thưởng thêm; mỗi lượt chơi nhận phần thưởng thông thường một lần. Nếu bạn còn lượt chơi dở của trò này, lượt đó sẽ tiếp tục trước; hãy hoàn thành hoặc bỏ lượt đó để bắt đầu câu đố hôm nay."
+ }
+}

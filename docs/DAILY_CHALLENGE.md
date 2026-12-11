@@ -1,0 +1,24 @@
+# Daily Challenge
+
+Open **Daily Challenge** from home to play the day's shared game and puzzle. Everyone who opens it on the same local date gets the same game and the same seeded deck. The game can be replayed as often as the player likes, and the screen shows the best score for that puzzle. [Model](../lib/features/challenge/daily_challenge.dart) · [Screen](../lib/features/challenge/daily_challenge_screen.dart) · [Tests](../test/daily_challenge_test.dart) · [Chrome harness](../tools/qa/daily_challenge_smoke.py)
+
+## Version 1 rules
+
+- **Calendar policy.** The day is the device's local calendar date when the screen opens, counted as days since 1 January 1970. Opening just after midnight and just before the next midnight gives the same challenge. A timezone or clock change can show a different day's challenge; that is allowed because challenges give no extra rewards.
+- **Pool and order.** The pool is the 24 free games that open with a seed (every free game except Memory Grid). The order is fixed in version 1. Each cycle of 24 days shows every pool game once, in a shuffled order per cycle, so a game never repeats inside a cycle.
+- **Seed.** `seed = (day × 2654435761 + version × 40503) mod 1,000,000,000 + 1`, valid for every game. The Chrome harness recomputes it independently from this formula.
+- **Results.** The best result is the highest score among completed sessions of the day's game that used the day's seed, found directly in local SQLite. No schema change or migration was needed, and backups carry the sessions as before.
+- **Rewards.** Challenge sessions earn their usual rewards once, like any session. There is no separate challenge reward, so replays and clock changes cannot duplicate rewards.
+- **Unfinished sessions.** If the player has an unfinished session of the day's game, the game resumes that session first; the screen says so. Finishing or discarding it lets today's puzzle start.
+
+Changing the pool, its order or the seed formula requires a new version.
+
+## Verification
+
+Unit tests check that the pool is free, seedable and compatible; that every cycle shows each game once over 600 cycles; that seeds stay in range; and that the local date decides the challenge. A storage test completes real sessions and confirms the best score is found only for the matching game and seed. A widget test in Vietnamese at 200% text confirms the game opens with the challenge seed and the status updates on return.
+
+Chrome fixed the browser clock at 11 December 2026. It found Word Builder and puzzle 954997782, matching the formula at 09:00 and at 23:50, and a different puzzle on 12 December. Play opened Word Builder and back returned an unplayed status. Vietnamese dark showed the same puzzle, and there were no external requests. [English](audit-evidence/web-daily-challenge-en.png) · [Vietnamese dark](audit-evidence/web-daily-challenge-vi-dark.png)
+
+## Open
+
+Weekly Challenge, a per-day result history, and showing the challenge for premium games once purchases exist.

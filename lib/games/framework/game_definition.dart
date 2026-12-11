@@ -181,7 +181,7 @@ enum GameMode {
   endless,
   zen,
   timeAttack,
-  dailyChallenge,
+  dailyChallenge(available: true),
   weeklyChallenge,
   brainMarathon,
   personalBest,

@@ -29,6 +29,7 @@ void main() {
       gardenStore: store,
       trainingProgressStore: store,
       dailyTrainingStore: store,
+      dailyChallengeStore: store,
       backupStore: store,
       backupFiles: platformBackupFiles(),
     ),
