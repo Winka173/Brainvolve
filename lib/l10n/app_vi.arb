@@ -2661,5 +2661,15 @@
   "directionRushLeft": "trái",
   "directionRushPlaceLeft": "bên trái",
   "directionRushPlaceCentre": "chính giữa",
-  "directionRushPlaceRight": "bên phải"
+  "directionRushPlaceRight": "bên phải",
+  "reflexSwitchTitle": "Đổi luật phản xạ",
+  "reflexSwitchPlay": "Đổi luật khi tín hiệu thay đổi",
+  "reflexSwitchIntro": "Mỗi số đi kèm một tín hiệu. Với ĐỘ LỚN, khung vuông, chọn nhỏ cho 1 đến 4 và lớn cho 6 đến 9. Với CHẴN LẺ, khung tròn, chọn lẻ hoặc chẵn. Phím thứ nhất là nhỏ hoặc lẻ, phím thứ hai là lớn hoặc chẵn.",
+  "reflexSwitchResult": "Đã hoàn thành lượt đổi luật",
+  "reflexSwitchScope": "{blocks} lượt · mỗi lượt {items} số · {switches} lần đổi luật mỗi lượt · {seconds} giây mỗi số khi tính giờ",
+  "reflexSwitchItem": "Luật: {rule}. Số {number}.",
+  "reflexSwitchSize": "độ lớn",
+  "reflexSwitchParity": "chẵn lẻ",
+  "reflexSwitchFirst": "Nhỏ · Lẻ",
+  "reflexSwitchSecond": "Lớn · Chẵn"
 }

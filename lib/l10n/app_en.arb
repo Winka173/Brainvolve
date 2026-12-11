@@ -7472,5 +7472,42 @@
   "directionRushLeft": "left",
   "directionRushPlaceLeft": "left side",
   "directionRushPlaceCentre": "centre",
-  "directionRushPlaceRight": "right side"
+  "directionRushPlaceRight": "right side",
+  "reflexSwitchTitle": "Reflex Switch",
+  "reflexSwitchPlay": "Switch rules when the cue changes",
+  "reflexSwitchIntro": "Each number comes with a cue. Under SIZE, a square frame, choose low for 1 to 4 and high for 6 to 9. Under PARITY, a round frame, choose odd or even. The first key means low or odd, the second high or even.",
+  "reflexSwitchResult": "Reflex Switch complete",
+  "reflexSwitchScope": "{blocks} blocks · {items} numbers each · {switches} rule switches per block · {seconds} s per number when timed",
+  "@reflexSwitchScope": {
+    "placeholders": {
+      "blocks": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      },
+      "switches": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "reflexSwitchItem": "Rule: {rule}. Number {number}.",
+  "@reflexSwitchItem": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "reflexSwitchSize": "size",
+  "reflexSwitchParity": "parity",
+  "reflexSwitchFirst": "Low · Odd",
+  "reflexSwitchSecond": "High · Even"
 }

@@ -5135,6 +5135,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _directionRushSessions.discard(db, session));
 
   @override
+  Future<ReflexSwitchSession?> activeReflexSwitch() async =>
+      _reflexSwitchSessions.active(await _connect());
+
+  @override
+  Future<ReflexSwitchSession?> latestReflexSwitch() async =>
+      _reflexSwitchSessions.latest(await _connect());
+
+  @override
+  Future<ReflexSwitchSession> startReflexSwitch({
+    required int seed,
+    required ReflexSwitchTier tier,
+    required TimedChoiceMode mode,
+  }) => _transaction(
+    (db) => _reflexSwitchSessions.begin(
+      db,
+      (id) => ReflexSwitchSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        mode: mode,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<ReflexSwitchSession> saveReflexSwitch(
+    ReflexSwitchSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _reflexSwitchSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<ReflexSwitchSession> saveReflexSwitchTime(
+    ReflexSwitchSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _reflexSwitchSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardReflexSwitch(ReflexSwitchSession session) =>
+      _transaction((db) => _reflexSwitchSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

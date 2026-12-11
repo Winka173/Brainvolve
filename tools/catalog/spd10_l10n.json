@@ -1,0 +1,69 @@
+{
+ "reflexSwitchTitle": {
+  "en": "Reflex Switch",
+  "vi": "Đổi luật phản xạ"
+ },
+ "reflexSwitchPlay": {
+  "en": "Switch rules when the cue changes",
+  "vi": "Đổi luật khi tín hiệu thay đổi"
+ },
+ "reflexSwitchIntro": {
+  "en": "Each number comes with a cue. Under SIZE, a square frame, choose low for 1 to 4 and high for 6 to 9. Under PARITY, a round frame, choose odd or even. The first key means low or odd, the second high or even.",
+  "vi": "Mỗi số đi kèm một tín hiệu. Với ĐỘ LỚN, khung vuông, chọn nhỏ cho 1 đến 4 và lớn cho 6 đến 9. Với CHẴN LẺ, khung tròn, chọn lẻ hoặc chẵn. Phím thứ nhất là nhỏ hoặc lẻ, phím thứ hai là lớn hoặc chẵn."
+ },
+ "reflexSwitchResult": {
+  "en": "Reflex Switch complete",
+  "vi": "Đã hoàn thành lượt đổi luật"
+ },
+ "reflexSwitchScope": {
+  "en": "{blocks} blocks · {items} numbers each · {switches} rule switches per block · {seconds} s per number when timed",
+  "vi": "{blocks} lượt · mỗi lượt {items} số · {switches} lần đổi luật mỗi lượt · {seconds} giây mỗi số khi tính giờ",
+  "meta": {
+   "placeholders": {
+    "blocks": {
+     "type": "int"
+    },
+    "items": {
+     "type": "int"
+    },
+    "switches": {
+     "type": "int"
+    },
+    "seconds": {
+     "type": "double",
+     "format": "decimalPattern"
+    }
+   }
+  }
+ },
+ "reflexSwitchItem": {
+  "en": "Rule: {rule}. Number {number}.",
+  "vi": "Luật: {rule}. Số {number}.",
+  "meta": {
+   "placeholders": {
+    "rule": {
+     "type": "String"
+    },
+    "number": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "reflexSwitchSize": {
+  "en": "size",
+  "vi": "độ lớn"
+ },
+ "reflexSwitchParity": {
+  "en": "parity",
+  "vi": "chẵn lẻ"
+ },
+ "reflexSwitchFirst": {
+  "en": "Low · Odd",
+  "vi": "Nhỏ · Lẻ"
+ },
+ "reflexSwitchSecond": {
+  "en": "High · Even",
+  "vi": "Lớn · Chẵn"
+ }
+}

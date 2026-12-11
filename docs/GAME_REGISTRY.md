@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Eighty-two premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 48 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Eighty-three premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 47 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -86,6 +86,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | SPD07 | Speed | Speed Decision | Premium, locked | Answer yes or no for each number by a rule that combines one to three tests. |
 | SPD08 | Speed | Number Rush | Premium, locked | Pick the one number in each field of four that has the block's property. |
 | SPD09 | Speed | Direction Rush | Premium, locked | Answer the direction of the middle arrow while its place and side arrows conflict. |
+| SPD10 | Speed | Reflex Switch | Premium, locked | Map each number to two keys by the size or parity rule its own cue names. |
 | LAN01 | Language | Word Builder | Free | English and Vietnamese tile construction, unscored tutorial, three scored tiers and saved words and results. |
 | PRB02 | Problem solving | Water Sort | Free | Shape-coded tubes, reversible legal pours, a fixed practice board, three tiers and saved board and undo history. |
 | PRB01 | Problem solving | Tower of Hanoi | Free | Transfer three, four or five disks under strict size rules, with exact undo recovery and scores based on efficiency. |
@@ -673,6 +674,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## SPD10 Reflex Switch
+
+- Every number from 1 to 9, except 5, comes with an explicit cue. SIZE, shown with a square frame, maps 1 to 4 to the first key and 6 to 9 to the second. PARITY, shown with a round frame, maps odd to the first key and even to the second. The keys are labelled low or odd and high or even. Each block has an exact number of cue switches at random boundaries: 3, 6 and 10 in Starter, Standard and Advanced, over 2, 3 and 3 blocks of 12, 16 and 20 numbers with 2.6, 2.2 and 1.9 second windows in timed play. Key use is balanced, numbers never repeat twice in a row, and many items need different keys under the two rules. [Current-mapping oracle](../test/reflex_switch_rules_test.dart)
+- Built on the shared timed choice run and board. A screen reader hears each item's rule and number. Score v1 is the percentage of correct responses. v18 restores the switched cues and keeps self-paced history separate. [Transfer](../test/reflex_switch_storage_test.dart)
+- Chrome answered sixty timed Advanced numbers by each announced cue through ten switches per block, let one expire, missed one on purpose and scored 97/100. A mid-block reload resumed the same number, and number keys answered five items. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Cue](audit-evidence/preview-reflex-switch-item-en.png)
 
 ## SPD09 Direction Rush
 

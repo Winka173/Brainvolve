@@ -728,6 +728,12 @@ final _directionRushSessions = _ReferenceSessions(
   const DirectionRushConflict(),
 );
 
+final _reflexSwitchSessions = _ReferenceSessions(
+  ReflexSwitchDeck.gameId,
+  ReflexSwitchSession.decode,
+  const ReflexSwitchConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

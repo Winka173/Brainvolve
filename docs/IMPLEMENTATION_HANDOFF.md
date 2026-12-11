@@ -6,21 +6,21 @@
 
 | Phạm vi | Trạng thái |
 | --- | --- |
-| Catalog trong manifest | **107/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **82 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **48 cơ chế chưa có trong mã**. |
-| Bộ kiểm thử | **620 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt SPD09. |
+| Catalog trong manifest | **108/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **83 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **47 cơ chế chưa có trong mã**. |
+| Bộ kiểm thử | **624 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt SPD10. |
 | Phát hành | **No-go, 0 trò đạt nghiệm thu production.** Cơ chế chơi, trạng thái quyền truy cập và nghiệm thu production là ba số riêng trong manifest. |
-| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15. Processing Speed đã chốt SPD01–SPD09. |
+| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15, Processing Speed 10/10. |
 
-Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. SPD09 Direction Rush đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit SPD09](PRODUCTION_AUDIT.md#direction-rush-verification)
+Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. SPD10 Reflex Switch đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit SPD10](PRODUCTION_AUDIT.md#reflex-switch-verification)
 
-## Catalog tiếp theo · 48 cơ chế cần triển khai
+## Catalog tiếp theo · 47 cơ chế cần triển khai
 
-**Open.** Tiếp tục **SPD10 Reflex Switch** trên khung lựa chọn tính giờ dùng chung. Đổi ánh xạ phản hồi theo tín hiệu rõ ràng của từng mục, tỉ lệ đổi theo mức, đáp án theo ánh xạ hiện hành được kiểm tra độc lập. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 107 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
+**Open.** Tiếp tục **PAT03 Color Pattern** (họ Pattern). Hoàn thành mẫu màu-ký hiệu với gợi ý kép, lời giải duy nhất trong ngữ pháp quy tắc đã nêu. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 108 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
 
 | Họ | Số còn lại | Trò |
 | --- | ---: | --- |
 | Spatial | 0 | — |
-| Processing Speed | 1 | SPD10 Reflex Switch |
+| Processing Speed | 0 | — |
 | Language | 13 | LAN03 Synonym Match, LAN04 Antonym Match, LAN05 Word Association, LAN06 Sentence Order, LAN07 Missing Word, LAN08 Reading Sprint, LAN09 Reading Comprehension, LAN10 Vocabulary Recall, LAN11 Spelling Challenge, LAN12 Grammar Fix, LAN13 Word Categories, LAN14 Verbal Analogy, LAN15 Context Clues |
 | Problem Solving | 13 | PRB03 Pipe Connect, PRB04 Flow Network, PRB05 Sokoban, PRB06 Unblock, PRB07 Resource Planner, PRB08 Route Optimizer, PRB09 Bridge Builder, PRB10 Circuit Puzzle, PRB11 Sliding Puzzle, PRB12 Traffic Control, PRB13 Gear Puzzle, PRB14 Chain Reaction, PRB15 Limited Moves |
 | Pattern | 13 | PAT03 Color Pattern, PAT04 Rhythm Pattern, PAT05 Symmetry, PAT06 Pattern Completion, PAT07 Mosaic Match, PAT08 Fractal Pattern, PAT09 Tile Pattern, PAT10 Visual Analogy, PAT11 Grid Transformation, PAT12 Hidden Rule, PAT13 Pattern Sorting, PAT14 Sequence Evolution, PAT15 Multi-Attribute Pattern |

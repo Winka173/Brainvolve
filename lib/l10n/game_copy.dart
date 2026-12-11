@@ -110,6 +110,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.speedDecision => copy.speedDecisionTitle,
     GameDefinition.numberRush => copy.numberRushTitle,
     GameDefinition.directionRush => copy.directionRushTitle,
+    GameDefinition.reflexSwitch => copy.reflexSwitchTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -220,6 +221,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.speedDecision => copy.speedDecisionPlay,
     GameDefinition.numberRush => copy.numberRushPlay,
     GameDefinition.directionRush => copy.directionRushPlay,
+    GameDefinition.reflexSwitch => copy.reflexSwitchPlay,
   };
 }
 

@@ -93,6 +93,7 @@ import '../speed/flash_compare_rules.dart';
 import '../speed/speed_decision_rules.dart';
 import '../speed/number_rush_rules.dart';
 import '../speed/direction_rush_rules.dart';
+import '../speed/reflex_switch_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1191,6 +1192,16 @@ enum GameDefinition {
     generatorVersion: DirectionRushDeck.generatorVersion,
     scoreVersion: DirectionRushRun.scoreVersion,
     cues: {GameCue.shape, GameCue.position},
+    dailyTraining: false,
+  ),
+  reflexSwitch(
+    ReflexSwitchDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.speed,
+    secondary: {SkillAxis.multitasking},
+    generatorVersion: ReflexSwitchDeck.generatorVersion,
+    scoreVersion: ReflexSwitchRun.scoreVersion,
+    cues: {GameCue.number, GameCue.word, GameCue.shape},
     dailyTraining: false,
   );
 
