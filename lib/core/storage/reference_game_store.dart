@@ -4549,6 +4549,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _objectOrientationSessions.discard(db, session));
 
   @override
+  Future<SpatialGridSession?> activeSpatialGrid() async =>
+      _spatialGridSessions.active(await _connect());
+
+  @override
+  Future<SpatialGridSession?> latestSpatialGrid() async =>
+      _spatialGridSessions.latest(await _connect());
+
+  @override
+  Future<SpatialGridSession> startSpatialGrid({
+    required int seed,
+    required SpatialGridTier tier,
+  }) => _transaction(
+    (db) => _spatialGridSessions.begin(
+      db,
+      (id) => SpatialGridSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<SpatialGridSession> saveSpatialGrid(
+    SpatialGridSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _spatialGridSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<SpatialGridSession> saveSpatialGridTime(
+    SpatialGridSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _spatialGridSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardSpatialGrid(SpatialGridSession session) =>
+      _transaction((db) => _spatialGridSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

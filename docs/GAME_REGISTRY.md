@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Seventy-two premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 58 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Seventy-three premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 57 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -52,6 +52,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | SPA10 | Spatial | Block Construction | Premium, locked | Rebuild an isometric block model layer by layer on a supported base. |
 | SPA11 | Spatial | Maze Navigation | Premium, locked | Walk a generated maze from a corner to its farthest cell by the shortest route you can find. |
 | SPA12 | Spatial | Object Orientation | Premium, locked | Judge where a landmark lies from a traveller's turned point of view on a map. |
+| SPA13 | Spatial | Spatial Grid | Premium, locked | Place shapes on a grid so that every positional clue holds, with exactly one arrangement. |
 | ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
@@ -663,6 +664,13 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## SPA13 Spatial Grid
+
+- Read a short list of positional clues and place original shapes on a grid. Clues name a row or column, a corner, a shape directly left of or above another, a shape in an earlier column or row, or two shapes sharing a side. Starter, Standard and Advanced use 5, 6 and 6 puzzles with 3, 4 and 4 shapes on 3×3, 3×3 and 4×4 grids. [Independent brute-force oracle](../test/spatial_grid_rules_test.dart)
+- The generator adds true clues until a backtracking solver finds one arrangement, preferring relations over positions, then drops every clue that is not needed. Each published puzzle has exactly one arrangement, and removing any single clue allows a second.
+- Placing a shape selects the next unplaced one. Tapping a shape again removes it, and placing on an occupied cell moves the occupant back to the tray. Each puzzle allows 80 edits. Score v1 is the percentage of exact arrangements, and review shows the solution. v18 restores the partial arrangement and the selected shape. [Transfer](../test/spatial_grid_storage_test.dart)
+- Chrome brute-forced every rendered clue list to its single arrangement, placed one shape by keyboard and scored 83/100 after a deliberate swap. Reload restored a partial arrangement. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Recovered placement](audit-evidence/preview-spatial-grid-recovered-en.png)
 
 ## SPA12 Object Orientation
 

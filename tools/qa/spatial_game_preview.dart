@@ -8,6 +8,7 @@ import 'package:cognivia/games/spatial/shadow_match_screen.dart';
 import 'package:cognivia/games/spatial/block_construction_screen.dart';
 import 'package:cognivia/games/spatial/maze_navigation_screen.dart';
 import 'package:cognivia/games/spatial/object_orientation_screen.dart';
+import 'package:cognivia/games/spatial/spatial_grid_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -27,6 +28,7 @@ void main() => runPremiumGamePreview(
     'SPA10' => BlockConstructionScreen(initialSeed: 61, store: store),
     'SPA11' => MazeNavigationScreen(initialSeed: 61, store: store),
     'SPA12' => ObjectOrientationScreen(initialSeed: 61, store: store),
+    'SPA13' => SpatialGridScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(
       game,
       'game',

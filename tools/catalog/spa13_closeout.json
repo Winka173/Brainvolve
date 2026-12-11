@@ -1,0 +1,28 @@
+{
+ "id": "SPA13",
+ "title": "Spatial Grid",
+ "slug": "spatial-grid",
+ "anchor": "spa13-spatial-grid",
+ "source": "lib/games/spatial/spatial_grid_screen.dart",
+ "generatorVersion": 1,
+ "scoreVersion": 1,
+ "decks": 3000,
+ "tests": 581,
+ "coverage": [
+  158,
+  158
+ ],
+ "date": "2026-12-11",
+ "next_id": "SPA14",
+ "next_title": "Shape Transformation",
+ "backup_after": "SPA12",
+ "registry_after_row": "| SPA12 | Spatial | Object Orientation | Premium, locked | Judge where a landmark lies from a traveller's turned point of view on a map. |",
+ "registry_row": "| SPA13 | Spatial | Spatial Grid | Premium, locked | Place shapes on a grid so that every positional clue holds, with exactly one arrangement. |",
+ "registry_section_before": "## SPA12 Object Orientation",
+ "registry_section": "## SPA13 Spatial Grid\n\n- Read a short list of positional clues and place original shapes on a grid. Clues name a row or column, a corner, a shape directly left of or above another, a shape in an earlier column or row, or two shapes sharing a side. Starter, Standard and Advanced use 5, 6 and 6 puzzles with 3, 4 and 4 shapes on 3×3, 3×3 and 4×4 grids. [Independent brute-force oracle](../test/spatial_grid_rules_test.dart)\n- The generator adds true clues until a backtracking solver finds one arrangement, preferring relations over positions, then drops every clue that is not needed. Each published puzzle has exactly one arrangement, and removing any single clue allows a second.\n- Placing a shape selects the next unplaced one. Tapping a shape again removes it, and placing on an occupied cell moves the occupant back to the tray. Each puzzle allows 80 edits. Score v1 is the percentage of exact arrangements, and review shows the solution. v18 restores the partial arrangement and the selected shape. [Transfer](../test/spatial_grid_storage_test.dart)\n- Chrome brute-forced every rendered clue list to its single arrangement, placed one shape by keyboard and scored 83/100 after a deliberate swap. Reload restored a partial arrangement. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Recovered placement](audit-evidence/preview-spatial-grid-recovered-en.png)",
+ "next_old": "Continue with SPA13 Spatial Grid. Verify that every clue set has exactly one arrangement with an independent constraint solver, and check keyboard placement and recovery.",
+ "next_new": "Spatial Grid passed an independent brute-force oracle on 3,000 decks covering one arrangement per puzzle and no redundant clue, plus six Chrome clue lists solved from their rendered text, keyboard placement, recovered partial arrangement, Vietnamese at 200%, v18 and Android locking. Continue with SPA14 Shape Transformation. Verify exact results of sequences of rotations, reflections and translations, distinct options and recovery.",
+ "audit": "<a id=\"spatial-grid-verification\"></a>\n## AUD-002 and AUD-005 follow-up · SPA13 Spatial Grid\n\n- **Evidence and reproduction** Build the Spatial preview, open it with the query game set to SPA13 and choose Advanced. Read each clue list and solve it independently by brute force. In round 1, swap two shapes on purpose and reload after placing two. Resume and verify both cells. Place the first shape of round 2 by keyboard and solve the rest. Complete Vietnamese practice at 200% in the dark theme and open the Android release entry. [Brute-force harness](../tools/qa/spatial_grid_smoke.py)\n- **Affected files** [Clues, unique-solution generator and placement run](../lib/games/spatial/spatial_grid_rules.dart), [clue list, tray and grid](../lib/games/spatial/spatial_grid_screen.dart), [shared landmark shapes](../lib/games/spatial/landmark_shapes.dart) and [checkpoint replay](../lib/games/spatial/spatial_grid_session.dart).\n- **Expected** Each puzzle has exactly one arrangement and every clue is needed. Only that arrangement is graded correct. Reload restores the partial placement and selection.\n- **Actual and retest** An independent enumeration of every placement confirmed one arrangement for all 3,000 decks, and the minimality check rejected no clue. Chrome solved six rendered clue lists by brute force and scored 83/100 after the deliberate swap. Keyboard placement, recovery, Vietnamese practice, SQLite v18 and Android release locking passed. [Recovered placement](audit-evidence/preview-spatial-grid-recovered-en.png) · [Review](audit-evidence/preview-spatial-grid-review-en.png) · [Result](audit-evidence/preview-spatial-grid-result-en.png) · [Vietnamese practice](audit-evidence/preview-spatial-grid-practice-vi-dark.png) · [Android lock](audit-evidence/android-spatial-grid-locked.png)\n- **Remaining remediation** Review clue wording in both languages with native speakers and validate placement ergonomics on physical devices. Complete compatible modes and signed access. Both P0 findings remain open.",
+ "qa_before": "| Object Orientation |",
+ "qa_row": "| Spatial Grid | Chrome solved six rendered Advanced clue lists by brute force, placed one shape by keyboard and scored 83/100 with one deliberate swap. It recovered a partial arrangement after reload. Tests checked 3,000 decks for exactly one arrangement and no redundant clue with an independent enumerator, the edit limit, Vietnamese at 200% and v18. Android verified the release lock. [Harness](../tools/qa/spatial_grid_smoke.py) · [Review](audit-evidence/preview-spatial-grid-review-en.png) |"
+}

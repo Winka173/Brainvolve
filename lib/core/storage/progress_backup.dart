@@ -174,9 +174,11 @@ import '../../games/spatial/shadow_match_session.dart';
 import '../../games/spatial/block_construction_rules.dart';
 import '../../games/spatial/maze_navigation_rules.dart';
 import '../../games/spatial/object_orientation_rules.dart';
+import '../../games/spatial/spatial_grid_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
+import '../../games/spatial/spatial_grid_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -323,6 +325,7 @@ final class ProgressBackup {
     Iterable<BlockConstructionSession>? blockConstructionSessions,
     Iterable<MazeNavigationSession>? mazeNavigationSessions,
     Iterable<ObjectOrientationSession>? objectOrientationSessions,
+    Iterable<SpatialGridSession>? spatialGridSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -424,6 +427,7 @@ final class ProgressBackup {
          blockConstructionSessions,
          mazeNavigationSessions,
          objectOrientationSessions,
+         spatialGridSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -522,6 +526,7 @@ final class ProgressBackup {
              blockConstructionSessions != null ||
              mazeNavigationSessions != null ||
              objectOrientationSessions != null ||
+             spatialGridSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -624,7 +629,8 @@ final class ProgressBackup {
     Iterable<ShadowMatchSession>? shadowMatchSessions,
     Iterable<BlockConstructionSession>? blockConstructionSessions,
     Iterable<MazeNavigationSession>? mazeNavigationSessions,
-    Iterable<ObjectOrientationSession>? objectOrientationSessions, {
+    Iterable<ObjectOrientationSession>? objectOrientationSessions,
+    Iterable<SpatialGridSession>? spatialGridSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -820,6 +826,9 @@ final class ProgressBackup {
        objectOrientationSessions = objectOrientationSessions == null
            ? null
            : List.unmodifiable(objectOrientationSessions),
+       spatialGridSessions = spatialGridSessions == null
+           ? null
+           : List.unmodifiable(spatialGridSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1080,6 +1089,7 @@ final class ProgressBackup {
     BlockConstructionDeck.gameId,
     MazeNavigationDeck.gameId,
     ObjectOrientationDeck.gameId,
+    SpatialGridDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1192,6 +1202,7 @@ final class ProgressBackup {
   final List<BlockConstructionSession>? blockConstructionSessions;
   final List<MazeNavigationSession>? mazeNavigationSessions;
   final List<ObjectOrientationSession>? objectOrientationSessions;
+  final List<SpatialGridSession>? spatialGridSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1314,6 +1325,7 @@ final class ProgressBackup {
     BlockConstructionDeck.gameId: ?blockConstructionSessions,
     MazeNavigationDeck.gameId: ?mazeNavigationSessions,
     ObjectOrientationDeck.gameId: ?objectOrientationSessions,
+    SpatialGridDeck.gameId: ?spatialGridSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1611,6 +1623,7 @@ final class ProgressBackup {
     final blockConstructionSessions = <BlockConstructionSession>[];
     final mazeNavigationSessions = <MazeNavigationSession>[];
     final objectOrientationSessions = <ObjectOrientationSession>[];
+    final spatialGridSessions = <SpatialGridSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -2032,6 +2045,10 @@ final class ProgressBackup {
         objectOrientationSessions.add(ObjectOrientationSession.decode(value));
         continue;
       }
+      if (value['game'] == SpatialGridDeck.gameId) {
+        spatialGridSessions.add(SpatialGridSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -2231,6 +2248,7 @@ final class ProgressBackup {
       games.contains(ObjectOrientationDeck.gameId)
           ? objectOrientationSessions
           : null,
+      games.contains(SpatialGridDeck.gameId) ? spatialGridSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

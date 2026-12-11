@@ -6,6 +6,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
 import 'object_orientation_rules.dart';
+import 'landmark_shapes.dart';
 import 'object_orientation_session.dart';
 
 class ObjectOrientationScreen extends StatelessWidget {
@@ -64,14 +65,6 @@ class ObjectOrientationScreen extends StatelessWidget {
     );
   }
 }
-
-String shapeName(AppLocalizations copy, LandmarkShape shape) => switch (shape) {
-  LandmarkShape.star => copy.objectOrientationStar,
-  LandmarkShape.circle => copy.objectOrientationCircle,
-  LandmarkShape.square => copy.objectOrientationSquare,
-  LandmarkShape.triangle => copy.objectOrientationTriangle,
-  LandmarkShape.diamond => copy.objectOrientationDiamond,
-};
 
 String headingName(AppLocalizations copy, Heading heading) => switch (heading) {
   Heading.north => copy.objectOrientationNorth,
@@ -289,47 +282,11 @@ class OrientationMapPainter extends CustomPainter {
     }
     Offset centre(int row, int column) =>
         Offset((column + .5) * unit, (row + .5) * unit);
-    final palette = [
-      colors.tertiary,
-      colors.secondary,
-      colors.error,
-      colors.primary,
-      colors.onSurfaceVariant,
-    ];
     for (final landmark in puzzle.landmarks) {
       final c = centre(landmark.row, landmark.column);
       final r = unit * .32;
-      final paint = Paint()..color = palette[landmark.shape.index];
-      final path = switch (landmark.shape) {
-        LandmarkShape.circle =>
-          Path()..addOval(Rect.fromCircle(center: c, radius: r)),
-        LandmarkShape.square =>
-          Path()..addRect(
-            Rect.fromCenter(center: c, width: r * 1.7, height: r * 1.7),
-          ),
-        LandmarkShape.triangle =>
-          Path()..addPolygon([
-            c + Offset(0, -r),
-            c + Offset(r * .95, r * .75),
-            c + Offset(-r * .95, r * .75),
-          ], true),
-        LandmarkShape.diamond =>
-          Path()..addPolygon([
-            c + Offset(0, -r),
-            c + Offset(r, 0),
-            c + Offset(0, r),
-            c + Offset(-r, 0),
-          ], true),
-        LandmarkShape.star =>
-          Path()..addPolygon([
-            for (var point = 0; point < 10; point++)
-              c +
-                  Offset.fromDirection(
-                    -math.pi / 2 + point * math.pi / 5,
-                    point.isEven ? r * 1.1 : r * .45,
-                  ),
-          ], true),
-      };
+      final paint = Paint()..color = landmarkColor(colors, landmark.shape);
+      final path = landmarkPath(landmark.shape, c, r);
       canvas.drawPath(path, paint);
     }
     final here = centre(puzzle.row, puzzle.column);

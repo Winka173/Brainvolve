@@ -100,6 +100,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.blockConstruction => copy.blockConstructionTitle,
     GameDefinition.mazeNavigation => copy.mazeNavigationTitle,
     GameDefinition.objectOrientation => copy.objectOrientationTitle,
+    GameDefinition.spatialGrid => copy.spatialGridTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -200,6 +201,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.blockConstruction => copy.blockConstructionPlay,
     GameDefinition.mazeNavigation => copy.mazeNavigationPlay,
     GameDefinition.objectOrientation => copy.objectOrientationPlay,
+    GameDefinition.spatialGrid => copy.spatialGridPlay,
   };
 }
 

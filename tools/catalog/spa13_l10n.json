@@ -1,0 +1,199 @@
+{
+ "spatialGridTitle": {
+  "en": "Spatial Grid",
+  "vi": "Lưới vị trí"
+ },
+ "spatialGridPlay": {
+  "en": "Place shapes from positional clues",
+  "vi": "Xếp hình theo gợi ý vị trí"
+ },
+ "spatialGridIntro": {
+  "en": "Read the clues and place every shape on the grid. Rows count from the top and columns from the left. Exactly one arrangement fits all the clues.",
+  "vi": "Đọc các gợi ý rồi đặt mọi hình lên lưới. Hàng đếm từ trên xuống, cột đếm từ trái sang. Chỉ có đúng một cách xếp thỏa mãn mọi gợi ý."
+ },
+ "spatialGridResult": {
+  "en": "Grid session complete",
+  "vi": "Đã hoàn thành lượt xếp lưới"
+ },
+ "spatialGridSummary": {
+  "en": "{correct} of {rounds} grids solved",
+  "vi": "Giải đúng {correct}/{rounds} lưới",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "spatialGridScope": {
+  "en": "{rounds} puzzles · {objects} shapes · {size} by {size} grid",
+  "vi": "{rounds} câu đố · {objects} hình · lưới {size} × {size}",
+  "args": [
+   "rounds",
+   "objects",
+   "size"
+  ]
+ },
+ "spatialGridPrompt": {
+  "en": "Place each shape where the clues allow",
+  "vi": "Đặt mỗi hình vào đúng vị trí theo gợi ý"
+ },
+ "spatialGridSolved": {
+  "en": "Every shape is in place",
+  "vi": "Mọi hình đã đúng chỗ"
+ },
+ "spatialGridUnsolved": {
+  "en": "The arrangement breaks a clue",
+  "vi": "Cách xếp chưa khớp gợi ý"
+ },
+ "spatialGridInRow": {
+  "en": "The {a} is in row {row}.",
+  "vi": "Hàng {row} có {a}.",
+  "args": [
+   "a",
+   "row"
+  ],
+  "types": {
+   "a": "String"
+  }
+ },
+ "spatialGridInColumn": {
+  "en": "The {a} is in column {column}.",
+  "vi": "Cột {column} có {a}.",
+  "args": [
+   "a",
+   "column"
+  ],
+  "types": {
+   "a": "String"
+  }
+ },
+ "spatialGridCorner": {
+  "en": "The {a} is in a corner.",
+  "vi": "Có {a} nằm ở một góc lưới.",
+  "args": [
+   "a"
+  ],
+  "types": {
+   "a": "String"
+  }
+ },
+ "spatialGridDirectlyLeft": {
+  "en": "The {a} is directly left of the {b}.",
+  "vi": "Ngay bên trái {b} là {a}.",
+  "args": [
+   "a",
+   "b"
+  ],
+  "types": {
+   "a": "String",
+   "b": "String"
+  }
+ },
+ "spatialGridDirectlyAbove": {
+  "en": "The {a} is directly above the {b}.",
+  "vi": "Ngay phía trên {b} là {a}.",
+  "args": [
+   "a",
+   "b"
+  ],
+  "types": {
+   "a": "String",
+   "b": "String"
+  }
+ },
+ "spatialGridSomewhereLeft": {
+  "en": "The {a} is in a column left of the {b}.",
+  "vi": "Cột của {a} nằm bên trái cột của {b}.",
+  "args": [
+   "a",
+   "b"
+  ],
+  "types": {
+   "a": "String",
+   "b": "String"
+  }
+ },
+ "spatialGridSomewhereAbove": {
+  "en": "The {a} is in a row above the {b}.",
+  "vi": "Hàng của {a} nằm phía trên hàng của {b}.",
+  "args": [
+   "a",
+   "b"
+  ],
+  "types": {
+   "a": "String",
+   "b": "String"
+  }
+ },
+ "spatialGridSharesSide": {
+  "en": "The {a} shares a side with the {b}.",
+  "vi": "Có {a} chung cạnh với {b}.",
+  "args": [
+   "a",
+   "b"
+  ],
+  "types": {
+   "a": "String",
+   "b": "String"
+  }
+ },
+ "spatialGridPlaced": {
+  "en": "{shape} · placed",
+  "vi": "{shape} · đã đặt",
+  "args": [
+   "shape"
+  ],
+  "types": {
+   "shape": "String"
+  }
+ },
+ "spatialGridCell": {
+  "en": "Row {row}, column {column}: {content}",
+  "vi": "Hàng {row}, cột {column}: {content}",
+  "args": [
+   "row",
+   "column",
+   "content"
+  ],
+  "types": {
+   "content": "String"
+  }
+ },
+ "spatialGridEmpty": {
+  "en": "empty",
+  "vi": "trống"
+ },
+ "spatialGridClear": {
+  "en": "Clear grid",
+  "vi": "Xóa lưới"
+ },
+ "spatialGridCheck": {
+  "en": "Check arrangement",
+  "vi": "Kiểm tra"
+ },
+ "spatialGridLimit": {
+  "en": "This puzzle has reached its edit limit. Check your arrangement to continue.",
+  "vi": "Câu đố này đã hết lượt chỉnh sửa. Hãy kiểm tra để tiếp tục."
+ },
+ "spatialGridAnswer": {
+  "en": "Solution: {positions}.",
+  "vi": "Lời giải: {positions}.",
+  "args": [
+   "positions"
+  ],
+  "types": {
+   "positions": "String"
+  }
+ },
+ "spatialGridPosition": {
+  "en": "{shape} at row {row}, column {column}",
+  "vi": "{shape} ở hàng {row}, cột {column}",
+  "args": [
+   "shape",
+   "row",
+   "column"
+  ],
+  "types": {
+   "shape": "String"
+  }
+ }
+}

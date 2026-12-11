@@ -668,6 +668,12 @@ final _objectOrientationSessions = _ReferenceSessions(
   const ObjectOrientationConflict(),
 );
 
+final _spatialGridSessions = _ReferenceSessions(
+  SpatialGridDeck.gameId,
+  SpatialGridSession.decode,
+  const SpatialGridConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

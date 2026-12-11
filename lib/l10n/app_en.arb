@@ -6616,5 +6616,170 @@
         "type": "String"
       }
     }
+  },
+  "spatialGridTitle": "Spatial Grid",
+  "spatialGridPlay": "Place shapes from positional clues",
+  "spatialGridIntro": "Read the clues and place every shape on the grid. Rows count from the top and columns from the left. Exactly one arrangement fits all the clues.",
+  "spatialGridResult": "Grid session complete",
+  "spatialGridSummary": "{correct} of {rounds} grids solved",
+  "@spatialGridSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "spatialGridScope": "{rounds} puzzles · {objects} shapes · {size} by {size} grid",
+  "@spatialGridScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "objects": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "spatialGridPrompt": "Place each shape where the clues allow",
+  "spatialGridSolved": "Every shape is in place",
+  "spatialGridUnsolved": "The arrangement breaks a clue",
+  "spatialGridInRow": "The {a} is in row {row}.",
+  "@spatialGridInRow": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "row": {
+        "type": "int"
+      }
+    }
+  },
+  "spatialGridInColumn": "The {a} is in column {column}.",
+  "@spatialGridInColumn": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "spatialGridCorner": "The {a} is in a corner.",
+  "@spatialGridCorner": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "spatialGridDirectlyLeft": "The {a} is directly left of the {b}.",
+  "@spatialGridDirectlyLeft": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "spatialGridDirectlyAbove": "The {a} is directly above the {b}.",
+  "@spatialGridDirectlyAbove": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "spatialGridSomewhereLeft": "The {a} is in a column left of the {b}.",
+  "@spatialGridSomewhereLeft": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "spatialGridSomewhereAbove": "The {a} is in a row above the {b}.",
+  "@spatialGridSomewhereAbove": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "spatialGridSharesSide": "The {a} shares a side with the {b}.",
+  "@spatialGridSharesSide": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "spatialGridPlaced": "{shape} · placed",
+  "@spatialGridPlaced": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "spatialGridCell": "Row {row}, column {column}: {content}",
+  "@spatialGridCell": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "content": {
+        "type": "String"
+      }
+    }
+  },
+  "spatialGridEmpty": "empty",
+  "spatialGridClear": "Clear grid",
+  "spatialGridCheck": "Check arrangement",
+  "spatialGridLimit": "This puzzle has reached its edit limit. Check your arrangement to continue.",
+  "spatialGridAnswer": "Solution: {positions}.",
+  "@spatialGridAnswer": {
+    "placeholders": {
+      "positions": {
+        "type": "String"
+      }
+    }
+  },
+  "spatialGridPosition": "{shape} at row {row}, column {column}",
+  "@spatialGridPosition": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      },
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
   }
 }
