@@ -1,0 +1,28 @@
+{
+ "id": "LAN12",
+ "title": "Grammar Fix",
+ "slug": "grammar-fix",
+ "anchor": "lan12-grammar-fix",
+ "source": "lib/games/language/grammar_fix_screen.dart",
+ "generatorVersion": 1,
+ "scoreVersion": 1,
+ "decks": 6000,
+ "tests": 828,
+ "coverage": [
+  41,
+  41
+ ],
+ "date": "2026-12-11",
+ "next_id": "LAN13",
+ "next_title": "Word Categories",
+ "backup_after": "LAN11",
+ "registry_after_row": "| LAN11 | Language | Spelling Challenge | Premium, locked | Pick the correct spelling among common misspellings, from authored English or Vietnamese items awaiting native review. |",
+ "registry_row": "| LAN12 | Language | Grammar Fix | Premium, locked | Choose the corrected version of a sentence with one grammar mistake, from authored English or Vietnamese items awaiting native review. |",
+ "registry_section_before": "## LAN11 Spelling Challenge",
+ "registry_section": "## LAN12 Grammar Fix\n\n- The player chooses the content language first, then picks the version of each sentence that fixes its one grammar mistake without changing the meaning. Starter, Standard and Advanced use 8, 10 and 12 items with 3, 4 and 4 choices, drawn from 12 authored items per language. Each item has three authored wrong fixes that stay ungrammatical, and choices come only from that item's own list. Vietnamese text uses precomposed letters. The content still needs independent native-speaker review before production; the screen says so. [Content and deck checks](../test/grammar_fix_rules_test.dart)\n- A screen reader hears the prompt and each choice, and review shows the answer. Score v1 is the percentage of items correct. v18 restores the content language and answers. [Transfer](../test/grammar_fix_storage_test.dart)\n- Chrome answered twelve announced Advanced English items from answers read independently from the content file, chose once by keyboard, and scored 92/100 after a deliberate miss. Reload restored the round. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Fixed sentence](audit-evidence/preview-grammar-fix-correct-en.png)",
+ "next_old": "Continue with LAN12 Grammar Fix.",
+ "next_new": "Grammar Fix passed content checks and 3,000 decks per language offering each answer once, plus twelve Chrome items, keyboard choice, recovery, Vietnamese practice at 200%, v18 and Android locking. Its authored content awaits native-speaker review. Continue with LAN13 Word Categories.",
+ "audit": "<a id=\"grammar-fix-verification\"></a>\n## AUD-002, AUD-005 and AUD-020 follow-up · LAN12 Grammar Fix\n\n- **Evidence and reproduction** Build the Language preview, open it with the query game set to LAN12, choose Advanced, then English content. Answer each announced item from answers parsed independently from the content file. Miss round 1 on purpose, choose round 2 by keyboard, reload at round 3 and resume. Complete Vietnamese practice at 200% in the dark theme and open the Android release entry. [Content harness](../tools/qa/grammar_fix_smoke.py)\n- **Affected files** [Authored items](../lib/games/language/grammar_fix_content.dart), [deck building](../lib/games/language/grammar_fix_rules.dart), [sentence and versions](../lib/games/language/grammar_fix_screen.dart) and [checkpoint replay](../lib/games/language/grammar_fix_session.dart).\n- **Expected** Each item offers its answer once among its own distractors, and the content language replays with the session.\n- **Actual and retest** Content checks passed, and 3,000 decks per language offered each answer once. Chrome scored 92/100 after the deliberate miss. Keyboard choice, recovery, Vietnamese practice, SQLite v18 and Android release locking passed. [Recovered round](audit-evidence/preview-grammar-fix-recovered-en.png) · [Fixed sentence](audit-evidence/preview-grammar-fix-correct-en.png) · [Result](audit-evidence/preview-grammar-fix-result-en.png) · [Vietnamese practice](audit-evidence/preview-grammar-fix-practice-vi-dark.png) · [Android lock](audit-evidence/android-grammar-fix-locked.png)\n- **Remaining remediation** Independent native-speaker review (AUD-020), more items, and explanations of each error type, as the spec describes. Complete compatible modes and signed access. Both P0 findings remain open.",
+ "qa_before": "| Spelling Challenge |",
+ "qa_row": "| Grammar Fix | Chrome answered twelve announced Advanced English items from answers read independently from the content file, chose once by keyboard, and scored 92/100 with one deliberate miss. It recovered the round after reload. Tests checked both content lists, 3,000 decks per language, Vietnamese practice at 200% and v18. Android verified the release lock. Content awaits native review. [Harness](../tools/qa/grammar_fix_smoke.py) · [Fixed sentence](audit-evidence/preview-grammar-fix-correct-en.png) |"
+}

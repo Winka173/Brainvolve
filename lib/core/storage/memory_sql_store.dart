@@ -230,6 +230,10 @@ import '../../games/language/reading_sprint_rules.dart';
 import '../../games/language/reading_comprehension_rules.dart';
 import '../../games/language/vocabulary_recall_rules.dart';
 import '../../games/language/spelling_challenge_rules.dart';
+import '../../games/language/grammar_fix_rules.dart';
+import '../../games/language/word_categories_rules.dart';
+import '../../games/language/verbal_analogy_rules.dart';
+import '../../games/language/context_clues_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -287,6 +291,10 @@ import '../../games/language/reading_sprint_session.dart';
 import '../../games/language/reading_comprehension_session.dart';
 import '../../games/language/vocabulary_recall_session.dart';
 import '../../games/language/spelling_challenge_session.dart';
+import '../../games/language/grammar_fix_session.dart';
+import '../../games/language/word_categories_session.dart';
+import '../../games/language/verbal_analogy_session.dart';
+import '../../games/language/context_clues_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -642,6 +650,10 @@ final class MemorySqlStore
       ),
       vocabularyRecallSessions: await _vocabularyRecallSessions.export(db),
       spellingChallengeSessions: await _spellingChallengeSessions.export(db),
+      grammarFixSessions: await _grammarFixSessions.export(db),
+      wordCategoriesSessions: await _wordCategoriesSessions.export(db),
+      verbalAnalogySessions: await _verbalAnalogySessions.export(db),
+      contextCluesSessions: await _contextCluesSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -1406,6 +1418,30 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<SpellingChallengeSession>,
     );
+    final grammarFix = await _grammarFixSessions.restore(
+      db,
+      backup.grammarFixSessions,
+      mode,
+      _shouldAdvanceOrdered<GrammarFixSession>,
+    );
+    final wordCategories = await _wordCategoriesSessions.restore(
+      db,
+      backup.wordCategoriesSessions,
+      mode,
+      _shouldAdvanceOrdered<WordCategoriesSession>,
+    );
+    final verbalAnalogy = await _verbalAnalogySessions.restore(
+      db,
+      backup.verbalAnalogySessions,
+      mode,
+      _shouldAdvanceOrdered<VerbalAnalogySession>,
+    );
+    final contextClues = await _contextCluesSessions.restore(
+      db,
+      backup.contextCluesSessions,
+      mode,
+      _shouldAdvanceOrdered<ContextCluesSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1734,6 +1770,10 @@ final class MemorySqlStore
       readingComprehension,
       vocabularyRecall,
       spellingChallenge,
+      grammarFix,
+      wordCategories,
+      verbalAnalogy,
+      contextClues,
       dual,
       assessment,
     ];

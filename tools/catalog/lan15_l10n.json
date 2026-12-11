@@ -1,0 +1,49 @@
+{
+ "contextCluesTitle": {
+  "en": "Context Clues",
+  "vi": "Đoán nghĩa qua ngữ cảnh"
+ },
+ "contextCluesPlay": {
+  "en": "Infer a word's meaning from its sentence",
+  "vi": "Suy ra nghĩa của từ từ câu văn"
+ },
+ "contextCluesIntro": {
+  "en": "Each sentence uses a word that may be new. Use the rest of the sentence to work out what it means, then pick that meaning.",
+  "vi": "Mỗi câu có một từ có thể còn mới. Hãy dựa vào phần còn lại của câu để đoán nghĩa, rồi chọn nghĩa đó."
+ },
+ "contextCluesResult": {
+  "en": "Context Clues complete",
+  "vi": "Đã hoàn thành lượt đoán nghĩa"
+ },
+ "contextCluesSummary": {
+  "en": "{correct} of {rounds} meanings inferred",
+  "vi": "{correct}/{rounds} nghĩa đoán đúng",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "contextCluesScope": {
+  "en": "{rounds} sentences · {choices} choices",
+  "vi": "{rounds} câu · {choices} phương án",
+  "args": [
+   "rounds",
+   "choices"
+  ]
+ },
+ "contextCluesPrompt": {
+  "en": "What does the word mean here?",
+  "vi": "Từ này nghĩa là gì ở đây?"
+ },
+ "contextCluesAnswer": {
+  "en": "Meaning: {word}",
+  "vi": "Nghĩa: {word}",
+  "meta": {
+   "placeholders": {
+    "word": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

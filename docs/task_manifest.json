@@ -18,11 +18,55 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 126,
+    "implementedPremiumGamesAwaitingAccess": 130,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "LAN15",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "source": "lib/games/language/context_clues_screen.dart",
+      "evidence": "GAME_REGISTRY.md#lan15-context-clues",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 6000
+    },
+    {
+      "id": "LAN14",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "source": "lib/games/language/verbal_analogy_screen.dart",
+      "evidence": "GAME_REGISTRY.md#lan14-verbal-analogy",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 6000
+    },
+    {
+      "id": "LAN13",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "source": "lib/games/language/word_categories_screen.dart",
+      "evidence": "GAME_REGISTRY.md#lan13-word-categories",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 6000
+    },
+    {
+      "id": "LAN12",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "source": "lib/games/language/grammar_fix_screen.dart",
+      "evidence": "GAME_REGISTRY.md#lan12-grammar-fix",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 6000
+    },
     {
       "id": "LAN11",
       "access": "premium",
@@ -1689,10 +1733,10 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 823,
+    "automatedTestsPassed": 843,
     "latestVerificationDate": "2026-12-11",
     "generatedBoardsChecked": 15225,
-    "generatedDecksChecked": 459200,
+    "generatedDecksChecked": 483200,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
@@ -1846,7 +1890,11 @@
       "LAN08": {"hit": 46, "found": 46},
       "LAN09": {"hit": 47, "found": 47},
       "LAN10": {"hit": 43, "found": 43},
-      "LAN11": {"hit": 43, "found": 43}
+      "LAN11": {"hit": 43, "found": 43},
+      "LAN12": {"hit": 41, "found": 41},
+      "LAN13": {"hit": 43, "found": 43},
+      "LAN14": {"hit": 43, "found": 43},
+      "LAN15": {"hit": 42, "found": 42}
     },
     "sharedCueRecallLineCoverage": {"hit": 54, "found": 55},
     "pureDomainCoverage": {
@@ -1993,7 +2041,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All 25 required free games are playable with Free Play and Practice. One hundred twenty-six premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. Gameplay implementation remains for 4 premium games. Local Daily Training supports nine. No game has production acceptance.",
+      "evidence": "All 25 required free games are playable with Free Play and Practice. One hundred thirty premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. Gameplay implementation remains for 0 premium games. Local Daily Training supports nine. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -2065,7 +2113,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "823 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. One hundred twenty-six premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "843 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. One hundred thirty premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -2530,5 +2578,5 @@
     "details": "Use the verified 10001-session boundary, with assessed sessions, unfinished games, Garden and progression. Design bounded raw backup parts as a validated set with a transactional restore. Numbered score-history CSV and JSON export has independent verification under AUD-044.",
     "handoff": "NEXT_ACTIONS.md"
   },
-  "nextCatalogTask": {"id": "LAN12", "title": "Grammar Fix", "handoff": "NEXT_ACTIONS.md"}
+  "nextCatalogTask": {"id": "NONE", "title": "Catalog complete", "handoff": "NEXT_ACTIONS.md"}
 }

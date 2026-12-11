@@ -133,6 +133,10 @@ import '../language/reading_sprint_session.dart';
 import '../language/reading_comprehension_session.dart';
 import '../language/vocabulary_recall_session.dart';
 import '../language/spelling_challenge_session.dart';
+import '../language/grammar_fix_session.dart';
+import '../language/word_categories_session.dart';
+import '../language/verbal_analogy_session.dart';
+import '../language/context_clues_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -282,4 +286,8 @@ abstract interface class ExpansionGameStore
         ReadingSprintStore,
         ReadingComprehensionStore,
         VocabularyRecallStore,
-        SpellingChallengeStore {}
+        SpellingChallengeStore,
+        GrammarFixStore,
+        WordCategoriesStore,
+        VerbalAnalogyStore,
+        ContextCluesStore {}

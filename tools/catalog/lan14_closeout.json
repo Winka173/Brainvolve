@@ -1,0 +1,28 @@
+{
+ "id": "LAN14",
+ "title": "Verbal Analogy",
+ "slug": "verbal-analogy",
+ "anchor": "lan14-verbal-analogy",
+ "source": "lib/games/language/verbal_analogy_screen.dart",
+ "generatorVersion": 1,
+ "scoreVersion": 1,
+ "decks": 6000,
+ "tests": 838,
+ "coverage": [
+  43,
+  43
+ ],
+ "date": "2026-12-11",
+ "next_id": "LAN15",
+ "next_title": "Context Clues",
+ "backup_after": "LAN13",
+ "registry_after_row": "| LAN13 | Language | Word Categories | Premium, locked | Pick the one word that belongs to a named category, from authored English or Vietnamese items awaiting native review. |",
+ "registry_row": "| LAN14 | Language | Verbal Analogy | Premium, locked | Complete A : B :: C : ? with the one supported answer, from authored English or Vietnamese items awaiting native review. |",
+ "registry_section_before": "## LAN13 Word Categories",
+ "registry_section": "## LAN14 Verbal Analogy\n\n- The player chooses the content language first, then completes each A : B :: C : ? analogy with the word that relates to C as B relates to A. Starter, Standard and Advanced use 8, 10 and 12 items with 3, 4 and 4 choices, drawn from 12 authored items per language. Each item has three authored distractors, often related to C in a different way, and choices come only from that item's own list. Vietnamese text uses precomposed letters. The content still needs independent native-speaker review before production; the screen says so. [Content and deck checks](../test/verbal_analogy_rules_test.dart)\n- A screen reader hears the prompt and each choice, and review shows the answer. Score v1 is the percentage of items correct. v18 restores the content language and answers. [Transfer](../test/verbal_analogy_storage_test.dart)\n- Chrome answered twelve announced Advanced English items from answers read independently from the content file, chose once by keyboard, and scored 92/100 after a deliberate miss. Reload restored the round. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Completed analogy](audit-evidence/preview-verbal-analogy-correct-en.png)",
+ "next_old": "Continue with LAN14 Verbal Analogy.",
+ "next_new": "Verbal Analogy passed content checks and 3,000 decks per language offering each answer once, plus twelve Chrome items, keyboard choice, recovery, Vietnamese practice at 200%, v18 and Android locking. Its authored content awaits native-speaker review. Continue with LAN15 Context Clues.",
+ "audit": "<a id=\"verbal-analogy-verification\"></a>\n## AUD-002, AUD-005 and AUD-020 follow-up · LAN14 Verbal Analogy\n\n- **Evidence and reproduction** Build the Language preview, open it with the query game set to LAN14, choose Advanced, then English content. Answer each announced item from answers parsed independently from the content file. Miss round 1 on purpose, choose round 2 by keyboard, reload at round 3 and resume. Complete Vietnamese practice at 200% in the dark theme and open the Android release entry. [Content harness](../tools/qa/verbal_analogy_smoke.py)\n- **Affected files** [Authored items](../lib/games/language/verbal_analogy_content.dart), [deck building](../lib/games/language/verbal_analogy_rules.dart), [analogy and choices](../lib/games/language/verbal_analogy_screen.dart) and [checkpoint replay](../lib/games/language/verbal_analogy_session.dart).\n- **Expected** Each item offers its answer once among its own distractors, and the content language replays with the session.\n- **Actual and retest** Content checks passed, and 3,000 decks per language offered each answer once. Chrome scored 92/100 after the deliberate miss. Keyboard choice, recovery, Vietnamese practice, SQLite v18 and Android release locking passed. [Recovered round](audit-evidence/preview-verbal-analogy-recovered-en.png) · [Completed analogy](audit-evidence/preview-verbal-analogy-correct-en.png) · [Result](audit-evidence/preview-verbal-analogy-result-en.png) · [Vietnamese practice](audit-evidence/preview-verbal-analogy-practice-vi-dark.png) · [Android lock](audit-evidence/android-verbal-analogy-locked.png)\n- **Remaining remediation** Independent native-speaker review (AUD-020), more items, and deeper multi-step relations for Advanced. Complete compatible modes and signed access. Both P0 findings remain open.",
+ "qa_before": "| Word Categories |",
+ "qa_row": "| Verbal Analogy | Chrome answered twelve announced Advanced English items from answers read independently from the content file, chose once by keyboard, and scored 92/100 with one deliberate miss. It recovered the round after reload. Tests checked both content lists, 3,000 decks per language, Vietnamese practice at 200% and v18. Android verified the release lock. Content awaits native review. [Harness](../tools/qa/verbal_analogy_smoke.py) · [Completed analogy](audit-evidence/preview-verbal-analogy-correct-en.png) |"
+}

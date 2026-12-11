@@ -137,6 +137,10 @@ import '../language/reading_sprint_rules.dart';
 import '../language/reading_comprehension_rules.dart';
 import '../language/vocabulary_recall_rules.dart';
 import '../language/spelling_challenge_rules.dart';
+import '../language/grammar_fix_rules.dart';
+import '../language/word_categories_rules.dart';
+import '../language/verbal_analogy_rules.dart';
+import '../language/context_clues_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1674,6 +1678,46 @@ enum GameDefinition {
     secondary: {SkillAxis.attention},
     generatorVersion: SpellingChallengeDeck.generatorVersion,
     scoreVersion: SpellingChallengeRun.scoreVersion,
+    cues: {GameCue.word},
+    dailyTraining: false,
+  ),
+  grammarFix(
+    GrammarFixDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.language,
+    secondary: {SkillAxis.logic},
+    generatorVersion: GrammarFixDeck.generatorVersion,
+    scoreVersion: GrammarFixRun.scoreVersion,
+    cues: {GameCue.word},
+    dailyTraining: false,
+  ),
+  wordCategories(
+    WordCategoriesDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.language,
+    secondary: {SkillAxis.logic},
+    generatorVersion: WordCategoriesDeck.generatorVersion,
+    scoreVersion: WordCategoriesRun.scoreVersion,
+    cues: {GameCue.word},
+    dailyTraining: false,
+  ),
+  verbalAnalogy(
+    VerbalAnalogyDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.language,
+    secondary: {SkillAxis.logic},
+    generatorVersion: VerbalAnalogyDeck.generatorVersion,
+    scoreVersion: VerbalAnalogyRun.scoreVersion,
+    cues: {GameCue.word},
+    dailyTraining: false,
+  ),
+  contextClues(
+    ContextCluesDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.language,
+    secondary: {SkillAxis.logic},
+    generatorVersion: ContextCluesDeck.generatorVersion,
+    scoreVersion: ContextCluesRun.scoreVersion,
     cues: {GameCue.word},
     dailyTraining: false,
   );

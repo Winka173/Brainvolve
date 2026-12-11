@@ -992,6 +992,30 @@ final _spellingChallengeSessions = _ReferenceSessions(
   const SpellingChallengeConflict(),
 );
 
+final _grammarFixSessions = _ReferenceSessions(
+  GrammarFixDeck.gameId,
+  GrammarFixSession.decode,
+  const GrammarFixConflict(),
+);
+
+final _wordCategoriesSessions = _ReferenceSessions(
+  WordCategoriesDeck.gameId,
+  WordCategoriesSession.decode,
+  const WordCategoriesConflict(),
+);
+
+final _verbalAnalogySessions = _ReferenceSessions(
+  VerbalAnalogyDeck.gameId,
+  VerbalAnalogySession.decode,
+  const VerbalAnalogyConflict(),
+);
+
+final _contextCluesSessions = _ReferenceSessions(
+  ContextCluesDeck.gameId,
+  ContextCluesSession.decode,
+  const ContextCluesConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

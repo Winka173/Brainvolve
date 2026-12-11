@@ -1,0 +1,49 @@
+{
+ "grammarFixTitle": {
+  "en": "Grammar Fix",
+  "vi": "Sửa lỗi ngữ pháp"
+ },
+ "grammarFixPlay": {
+  "en": "Choose the corrected sentence",
+  "vi": "Chọn câu đã sửa đúng"
+ },
+ "grammarFixIntro": {
+  "en": "Each sentence has one grammar mistake. Pick the version that corrects it without changing the meaning. The other versions are still wrong.",
+  "vi": "Mỗi câu có một lỗi ngữ pháp. Hãy chọn câu sửa đúng lỗi đó mà không đổi nghĩa. Các câu còn lại vẫn sai."
+ },
+ "grammarFixResult": {
+  "en": "Grammar Fix complete",
+  "vi": "Đã hoàn thành lượt sửa lỗi ngữ pháp"
+ },
+ "grammarFixSummary": {
+  "en": "{correct} of {rounds} sentences fixed",
+  "vi": "{correct}/{rounds} câu sửa đúng",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "grammarFixScope": {
+  "en": "{rounds} sentences · {choices} choices",
+  "vi": "{rounds} câu · {choices} phương án",
+  "args": [
+   "rounds",
+   "choices"
+  ]
+ },
+ "grammarFixPrompt": {
+  "en": "Which version fixes the mistake?",
+  "vi": "Câu nào sửa đúng lỗi?"
+ },
+ "grammarFixAnswer": {
+  "en": "Corrected: {word}",
+  "vi": "Câu đúng: {word}",
+  "meta": {
+   "placeholders": {
+    "word": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

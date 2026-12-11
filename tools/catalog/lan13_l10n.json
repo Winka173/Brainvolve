@@ -1,0 +1,49 @@
+{
+ "wordCategoriesTitle": {
+  "en": "Word Categories",
+  "vi": "Phân loại từ"
+ },
+ "wordCategoriesPlay": {
+  "en": "Pick the word that belongs to the category",
+  "vi": "Chọn từ thuộc nhóm được nêu"
+ },
+ "wordCategoriesIntro": {
+  "en": "Each round names a category. Pick the one word that belongs to it. The other words are clearly outside it.",
+  "vi": "Mỗi lượt nêu một nhóm. Hãy chọn từ duy nhất thuộc nhóm đó. Các từ khác rõ ràng không thuộc nhóm."
+ },
+ "wordCategoriesResult": {
+  "en": "Word Categories complete",
+  "vi": "Đã hoàn thành lượt phân loại từ"
+ },
+ "wordCategoriesSummary": {
+  "en": "{correct} of {rounds} words sorted",
+  "vi": "{correct}/{rounds} từ phân loại đúng",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "wordCategoriesScope": {
+  "en": "{rounds} categories · {choices} choices",
+  "vi": "{rounds} nhóm · {choices} phương án",
+  "args": [
+   "rounds",
+   "choices"
+  ]
+ },
+ "wordCategoriesPrompt": {
+  "en": "Which word belongs to this category?",
+  "vi": "Từ nào thuộc nhóm này?"
+ },
+ "wordCategoriesAnswer": {
+  "en": "It belongs: {word}",
+  "vi": "Thuộc nhóm: {word}",
+  "meta": {
+   "placeholders": {
+    "word": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

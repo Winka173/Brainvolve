@@ -1,0 +1,49 @@
+{
+ "verbalAnalogyTitle": {
+  "en": "Verbal Analogy",
+  "vi": "Loại suy từ ngữ"
+ },
+ "verbalAnalogyPlay": {
+  "en": "Complete the word analogy",
+  "vi": "Hoàn thành phép loại suy"
+ },
+ "verbalAnalogyIntro": {
+  "en": "Read A : B :: C : ?. Find how A relates to B, then pick the word that relates to C in the same way.",
+  "vi": "Đọc A : B :: C : ?. Tìm mối quan hệ giữa A và B, rồi chọn từ có cùng quan hệ với C."
+ },
+ "verbalAnalogyResult": {
+  "en": "Verbal Analogy complete",
+  "vi": "Đã hoàn thành lượt loại suy"
+ },
+ "verbalAnalogySummary": {
+  "en": "{correct} of {rounds} analogies completed",
+  "vi": "{correct}/{rounds} phép loại suy đúng",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "verbalAnalogyScope": {
+  "en": "{rounds} analogies · {choices} choices",
+  "vi": "{rounds} phép loại suy · {choices} phương án",
+  "args": [
+   "rounds",
+   "choices"
+  ]
+ },
+ "verbalAnalogyPrompt": {
+  "en": "Which word completes the analogy?",
+  "vi": "Từ nào hoàn thành phép loại suy?"
+ },
+ "verbalAnalogyAnswer": {
+  "en": "The answer is {word}.",
+  "vi": "Đáp án là {word}.",
+  "meta": {
+   "placeholders": {
+    "word": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

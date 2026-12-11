@@ -10129,5 +10129,145 @@
         "type": "String"
       }
     }
+  },
+  "grammarFixTitle": "Grammar Fix",
+  "grammarFixPlay": "Choose the corrected sentence",
+  "grammarFixIntro": "Each sentence has one grammar mistake. Pick the version that corrects it without changing the meaning. The other versions are still wrong.",
+  "grammarFixResult": "Grammar Fix complete",
+  "grammarFixSummary": "{correct} of {rounds} sentences fixed",
+  "@grammarFixSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "grammarFixScope": "{rounds} sentences · {choices} choices",
+  "@grammarFixScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "choices": {
+        "type": "int"
+      }
+    }
+  },
+  "grammarFixPrompt": "Which version fixes the mistake?",
+  "grammarFixAnswer": "Corrected: {word}",
+  "@grammarFixAnswer": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "wordCategoriesTitle": "Word Categories",
+  "wordCategoriesPlay": "Pick the word that belongs to the category",
+  "wordCategoriesIntro": "Each round names a category. Pick the one word that belongs to it. The other words are clearly outside it.",
+  "wordCategoriesResult": "Word Categories complete",
+  "wordCategoriesSummary": "{correct} of {rounds} words sorted",
+  "@wordCategoriesSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "wordCategoriesScope": "{rounds} categories · {choices} choices",
+  "@wordCategoriesScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "choices": {
+        "type": "int"
+      }
+    }
+  },
+  "wordCategoriesPrompt": "Which word belongs to this category?",
+  "wordCategoriesAnswer": "It belongs: {word}",
+  "@wordCategoriesAnswer": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "verbalAnalogyTitle": "Verbal Analogy",
+  "verbalAnalogyPlay": "Complete the word analogy",
+  "verbalAnalogyIntro": "Read A : B :: C : ?. Find how A relates to B, then pick the word that relates to C in the same way.",
+  "verbalAnalogyResult": "Verbal Analogy complete",
+  "verbalAnalogySummary": "{correct} of {rounds} analogies completed",
+  "@verbalAnalogySummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "verbalAnalogyScope": "{rounds} analogies · {choices} choices",
+  "@verbalAnalogyScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "choices": {
+        "type": "int"
+      }
+    }
+  },
+  "verbalAnalogyPrompt": "Which word completes the analogy?",
+  "verbalAnalogyAnswer": "The answer is {word}.",
+  "@verbalAnalogyAnswer": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "contextCluesTitle": "Context Clues",
+  "contextCluesPlay": "Infer a word's meaning from its sentence",
+  "contextCluesIntro": "Each sentence uses a word that may be new. Use the rest of the sentence to work out what it means, then pick that meaning.",
+  "contextCluesResult": "Context Clues complete",
+  "contextCluesSummary": "{correct} of {rounds} meanings inferred",
+  "@contextCluesSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "contextCluesScope": "{rounds} sentences · {choices} choices",
+  "@contextCluesScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "choices": {
+        "type": "int"
+      }
+    }
+  },
+  "contextCluesPrompt": "What does the word mean here?",
+  "contextCluesAnswer": "Meaning: {word}",
+  "@contextCluesAnswer": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
   }
 }

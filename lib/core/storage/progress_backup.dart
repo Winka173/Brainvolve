@@ -228,6 +228,10 @@ import '../../games/language/reading_sprint_rules.dart';
 import '../../games/language/reading_comprehension_rules.dart';
 import '../../games/language/vocabulary_recall_rules.dart';
 import '../../games/language/spelling_challenge_rules.dart';
+import '../../games/language/grammar_fix_rules.dart';
+import '../../games/language/word_categories_rules.dart';
+import '../../games/language/verbal_analogy_rules.dart';
+import '../../games/language/context_clues_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -285,6 +289,10 @@ import '../../games/language/reading_sprint_session.dart';
 import '../../games/language/reading_comprehension_session.dart';
 import '../../games/language/vocabulary_recall_session.dart';
 import '../../games/language/spelling_challenge_session.dart';
+import '../../games/language/grammar_fix_session.dart';
+import '../../games/language/word_categories_session.dart';
+import '../../games/language/verbal_analogy_session.dart';
+import '../../games/language/context_clues_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -485,6 +493,10 @@ final class ProgressBackup {
     Iterable<ReadingComprehensionSession>? readingComprehensionSessions,
     Iterable<VocabularyRecallSession>? vocabularyRecallSessions,
     Iterable<SpellingChallengeSession>? spellingChallengeSessions,
+    Iterable<GrammarFixSession>? grammarFixSessions,
+    Iterable<WordCategoriesSession>? wordCategoriesSessions,
+    Iterable<VerbalAnalogySession>? verbalAnalogySessions,
+    Iterable<ContextCluesSession>? contextCluesSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -640,6 +652,10 @@ final class ProgressBackup {
          readingComprehensionSessions,
          vocabularyRecallSessions,
          spellingChallengeSessions,
+         grammarFixSessions,
+         wordCategoriesSessions,
+         verbalAnalogySessions,
+         contextCluesSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -792,6 +808,10 @@ final class ProgressBackup {
              readingComprehensionSessions != null ||
              vocabularyRecallSessions != null ||
              spellingChallengeSessions != null ||
+             grammarFixSessions != null ||
+             wordCategoriesSessions != null ||
+             verbalAnalogySessions != null ||
+             contextCluesSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -948,7 +968,11 @@ final class ProgressBackup {
     Iterable<ReadingSprintSession>? readingSprintSessions,
     Iterable<ReadingComprehensionSession>? readingComprehensionSessions,
     Iterable<VocabularyRecallSession>? vocabularyRecallSessions,
-    Iterable<SpellingChallengeSession>? spellingChallengeSessions, {
+    Iterable<SpellingChallengeSession>? spellingChallengeSessions,
+    Iterable<GrammarFixSession>? grammarFixSessions,
+    Iterable<WordCategoriesSession>? wordCategoriesSessions,
+    Iterable<VerbalAnalogySession>? verbalAnalogySessions,
+    Iterable<ContextCluesSession>? contextCluesSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -1306,6 +1330,18 @@ final class ProgressBackup {
        spellingChallengeSessions = spellingChallengeSessions == null
            ? null
            : List.unmodifiable(spellingChallengeSessions),
+       grammarFixSessions = grammarFixSessions == null
+           ? null
+           : List.unmodifiable(grammarFixSessions),
+       wordCategoriesSessions = wordCategoriesSessions == null
+           ? null
+           : List.unmodifiable(wordCategoriesSessions),
+       verbalAnalogySessions = verbalAnalogySessions == null
+           ? null
+           : List.unmodifiable(verbalAnalogySessions),
+       contextCluesSessions = contextCluesSessions == null
+           ? null
+           : List.unmodifiable(contextCluesSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1620,6 +1656,10 @@ final class ProgressBackup {
     ReadingComprehensionDeck.gameId,
     VocabularyRecallDeck.gameId,
     SpellingChallengeDeck.gameId,
+    GrammarFixDeck.gameId,
+    WordCategoriesDeck.gameId,
+    VerbalAnalogyDeck.gameId,
+    ContextCluesDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1786,6 +1826,10 @@ final class ProgressBackup {
   final List<ReadingComprehensionSession>? readingComprehensionSessions;
   final List<VocabularyRecallSession>? vocabularyRecallSessions;
   final List<SpellingChallengeSession>? spellingChallengeSessions;
+  final List<GrammarFixSession>? grammarFixSessions;
+  final List<WordCategoriesSession>? wordCategoriesSessions;
+  final List<VerbalAnalogySession>? verbalAnalogySessions;
+  final List<ContextCluesSession>? contextCluesSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1962,6 +2006,10 @@ final class ProgressBackup {
     ReadingComprehensionDeck.gameId: ?readingComprehensionSessions,
     VocabularyRecallDeck.gameId: ?vocabularyRecallSessions,
     SpellingChallengeDeck.gameId: ?spellingChallengeSessions,
+    GrammarFixDeck.gameId: ?grammarFixSessions,
+    WordCategoriesDeck.gameId: ?wordCategoriesSessions,
+    VerbalAnalogyDeck.gameId: ?verbalAnalogySessions,
+    ContextCluesDeck.gameId: ?contextCluesSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -2313,6 +2361,10 @@ final class ProgressBackup {
     final readingComprehensionSessions = <ReadingComprehensionSession>[];
     final vocabularyRecallSessions = <VocabularyRecallSession>[];
     final spellingChallengeSessions = <SpellingChallengeSession>[];
+    final grammarFixSessions = <GrammarFixSession>[];
+    final wordCategoriesSessions = <WordCategoriesSession>[];
+    final verbalAnalogySessions = <VerbalAnalogySession>[];
+    final contextCluesSessions = <ContextCluesSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -2954,6 +3006,22 @@ final class ProgressBackup {
         spellingChallengeSessions.add(SpellingChallengeSession.decode(value));
         continue;
       }
+      if (value['game'] == GrammarFixDeck.gameId) {
+        grammarFixSessions.add(GrammarFixSession.decode(value));
+        continue;
+      }
+      if (value['game'] == WordCategoriesDeck.gameId) {
+        wordCategoriesSessions.add(WordCategoriesSession.decode(value));
+        continue;
+      }
+      if (value['game'] == VerbalAnalogyDeck.gameId) {
+        verbalAnalogySessions.add(VerbalAnalogySession.decode(value));
+        continue;
+      }
+      if (value['game'] == ContextCluesDeck.gameId) {
+        contextCluesSessions.add(ContextCluesSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -3229,6 +3297,10 @@ final class ProgressBackup {
       games.contains(SpellingChallengeDeck.gameId)
           ? spellingChallengeSessions
           : null,
+      games.contains(GrammarFixDeck.gameId) ? grammarFixSessions : null,
+      games.contains(WordCategoriesDeck.gameId) ? wordCategoriesSessions : null,
+      games.contains(VerbalAnalogyDeck.gameId) ? verbalAnalogySessions : null,
+      games.contains(ContextCluesDeck.gameId) ? contextCluesSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

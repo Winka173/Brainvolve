@@ -7636,6 +7636,230 @@ mixin _ReferenceGameStore
       _transaction((db) => _spellingChallengeSessions.discard(db, session));
 
   @override
+  Future<GrammarFixSession?> activeGrammarFix() async =>
+      _grammarFixSessions.active(await _connect());
+
+  @override
+  Future<GrammarFixSession?> latestGrammarFix() async =>
+      _grammarFixSessions.latest(await _connect());
+
+  @override
+  Future<GrammarFixSession> startGrammarFix({
+    required int seed,
+    required GrammarFixTier tier,
+  }) => _transaction(
+    (db) => _grammarFixSessions.begin(
+      db,
+      (id) => GrammarFixSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<GrammarFixSession> saveGrammarFix(
+    GrammarFixSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _grammarFixSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<GrammarFixSession> saveGrammarFixTime(
+    GrammarFixSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _grammarFixSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardGrammarFix(GrammarFixSession session) =>
+      _transaction((db) => _grammarFixSessions.discard(db, session));
+
+  @override
+  Future<WordCategoriesSession?> activeWordCategories() async =>
+      _wordCategoriesSessions.active(await _connect());
+
+  @override
+  Future<WordCategoriesSession?> latestWordCategories() async =>
+      _wordCategoriesSessions.latest(await _connect());
+
+  @override
+  Future<WordCategoriesSession> startWordCategories({
+    required int seed,
+    required WordCategoriesTier tier,
+  }) => _transaction(
+    (db) => _wordCategoriesSessions.begin(
+      db,
+      (id) => WordCategoriesSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<WordCategoriesSession> saveWordCategories(
+    WordCategoriesSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _wordCategoriesSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<WordCategoriesSession> saveWordCategoriesTime(
+    WordCategoriesSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _wordCategoriesSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardWordCategories(WordCategoriesSession session) =>
+      _transaction((db) => _wordCategoriesSessions.discard(db, session));
+
+  @override
+  Future<VerbalAnalogySession?> activeVerbalAnalogy() async =>
+      _verbalAnalogySessions.active(await _connect());
+
+  @override
+  Future<VerbalAnalogySession?> latestVerbalAnalogy() async =>
+      _verbalAnalogySessions.latest(await _connect());
+
+  @override
+  Future<VerbalAnalogySession> startVerbalAnalogy({
+    required int seed,
+    required VerbalAnalogyTier tier,
+  }) => _transaction(
+    (db) => _verbalAnalogySessions.begin(
+      db,
+      (id) => VerbalAnalogySession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<VerbalAnalogySession> saveVerbalAnalogy(
+    VerbalAnalogySession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _verbalAnalogySessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<VerbalAnalogySession> saveVerbalAnalogyTime(
+    VerbalAnalogySession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _verbalAnalogySessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardVerbalAnalogy(VerbalAnalogySession session) =>
+      _transaction((db) => _verbalAnalogySessions.discard(db, session));
+
+  @override
+  Future<ContextCluesSession?> activeContextClues() async =>
+      _contextCluesSessions.active(await _connect());
+
+  @override
+  Future<ContextCluesSession?> latestContextClues() async =>
+      _contextCluesSessions.latest(await _connect());
+
+  @override
+  Future<ContextCluesSession> startContextClues({
+    required int seed,
+    required ContextCluesTier tier,
+  }) => _transaction(
+    (db) => _contextCluesSessions.begin(
+      db,
+      (id) => ContextCluesSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<ContextCluesSession> saveContextClues(
+    ContextCluesSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _contextCluesSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<ContextCluesSession> saveContextCluesTime(
+    ContextCluesSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _contextCluesSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardContextClues(ContextCluesSession session) =>
+      _transaction((db) => _contextCluesSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred twenty-six premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 4 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred thirty premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 0 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -155,6 +155,10 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LAN09 | Language | Reading Comprehension | Premium, locked | Infer evidence-backed answers from short passages, in authored English or Vietnamese awaiting native review. |
 | LAN10 | Language | Vocabulary Recall | Premium, locked | Recall the word a definition describes, from authored English or Vietnamese entries awaiting native review. |
 | LAN11 | Language | Spelling Challenge | Premium, locked | Pick the correct spelling among common misspellings, from authored English or Vietnamese items awaiting native review. |
+| LAN12 | Language | Grammar Fix | Premium, locked | Choose the corrected version of a sentence with one grammar mistake, from authored English or Vietnamese items awaiting native review. |
+| LAN13 | Language | Word Categories | Premium, locked | Pick the one word that belongs to a named category, from authored English or Vietnamese items awaiting native review. |
+| LAN14 | Language | Verbal Analogy | Premium, locked | Complete A : B :: C : ? with the one supported answer, from authored English or Vietnamese items awaiting native review. |
+| LAN15 | Language | Context Clues | Premium, locked | Infer an unfamiliar word's meaning from its sentence, from authored English or Vietnamese items awaiting native review. |
 
 ## MEM01 Memory Grid
 
@@ -717,6 +721,30 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## LAN15 Context Clues
+
+- The player chooses the content language first, then infers what an unfamiliar word means from the sentence around it. Starter, Standard and Advanced use 8, 10 and 12 items with 3, 4 and 4 choices, drawn from 12 authored items per language. Each item has three authored wrong meanings the sentence rules out, and choices come only from that item's own list. Vietnamese text uses precomposed letters. The content still needs independent native-speaker review before production; the screen says so. [Content and deck checks](../test/context_clues_rules_test.dart)
+- A screen reader hears the prompt and each choice, and review shows the answer. Score v1 is the percentage of items correct. v18 restores the content language and answers. [Transfer](../test/context_clues_storage_test.dart)
+- Chrome answered twelve announced Advanced English items from answers read independently from the content file, chose once by keyboard, and scored 92/100 after a deliberate miss. Reload restored the round. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Inferred meaning](audit-evidence/preview-context-clues-correct-en.png)
+
+## LAN14 Verbal Analogy
+
+- The player chooses the content language first, then completes each A : B :: C : ? analogy with the word that relates to C as B relates to A. Starter, Standard and Advanced use 8, 10 and 12 items with 3, 4 and 4 choices, drawn from 12 authored items per language. Each item has three authored distractors, often related to C in a different way, and choices come only from that item's own list. Vietnamese text uses precomposed letters. The content still needs independent native-speaker review before production; the screen says so. [Content and deck checks](../test/verbal_analogy_rules_test.dart)
+- A screen reader hears the prompt and each choice, and review shows the answer. Score v1 is the percentage of items correct. v18 restores the content language and answers. [Transfer](../test/verbal_analogy_storage_test.dart)
+- Chrome answered twelve announced Advanced English items from answers read independently from the content file, chose once by keyboard, and scored 92/100 after a deliberate miss. Reload restored the round. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Completed analogy](audit-evidence/preview-verbal-analogy-correct-en.png)
+
+## LAN13 Word Categories
+
+- The player chooses the content language first, then picks the one word that belongs to each named category. Starter, Standard and Advanced use 8, 10 and 12 items with 3, 4 and 4 choices, drawn from 12 authored items per language. Each item has three authored words clearly outside the category, avoiding ambiguous words, and choices come only from that item's own list. Vietnamese text uses precomposed letters. The content still needs independent native-speaker review before production; the screen says so. [Content and deck checks](../test/word_categories_rules_test.dart)
+- A screen reader hears the prompt and each choice, and review shows the answer. Score v1 is the percentage of items correct. v18 restores the content language and answers. [Transfer](../test/word_categories_storage_test.dart)
+- Chrome answered twelve announced Advanced English items from answers read independently from the content file, chose once by keyboard, and scored 92/100 after a deliberate miss. Reload restored the round. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Sorted word](audit-evidence/preview-word-categories-correct-en.png)
+
+## LAN12 Grammar Fix
+
+- The player chooses the content language first, then picks the version of each sentence that fixes its one grammar mistake without changing the meaning. Starter, Standard and Advanced use 8, 10 and 12 items with 3, 4 and 4 choices, drawn from 12 authored items per language. Each item has three authored wrong fixes that stay ungrammatical, and choices come only from that item's own list. Vietnamese text uses precomposed letters. The content still needs independent native-speaker review before production; the screen says so. [Content and deck checks](../test/grammar_fix_rules_test.dart)
+- A screen reader hears the prompt and each choice, and review shows the answer. Score v1 is the percentage of items correct. v18 restores the content language and answers. [Transfer](../test/grammar_fix_storage_test.dart)
+- Chrome answered twelve announced Advanced English items from answers read independently from the content file, chose once by keyboard, and scored 92/100 after a deliberate miss. Reload restored the round. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Fixed sentence](audit-evidence/preview-grammar-fix-correct-en.png)
 
 ## LAN11 Spelling Challenge
 

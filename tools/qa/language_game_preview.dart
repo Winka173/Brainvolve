@@ -7,6 +7,10 @@ import 'package:cognivia/games/language/reading_sprint_screen.dart';
 import 'package:cognivia/games/language/reading_comprehension_screen.dart';
 import 'package:cognivia/games/language/vocabulary_recall_screen.dart';
 import 'package:cognivia/games/language/spelling_challenge_screen.dart';
+import 'package:cognivia/games/language/grammar_fix_screen.dart';
+import 'package:cognivia/games/language/word_categories_screen.dart';
+import 'package:cognivia/games/language/verbal_analogy_screen.dart';
+import 'package:cognivia/games/language/context_clues_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -25,6 +29,10 @@ void main() => runPremiumGamePreview(
     'LAN09' => ReadingComprehensionScreen(initialSeed: 61, store: store),
     'LAN10' => VocabularyRecallScreen(initialSeed: 61, store: store),
     'LAN11' => SpellingChallengeScreen(initialSeed: 61, store: store),
+    'LAN12' => GrammarFixScreen(initialSeed: 61, store: store),
+    'LAN13' => WordCategoriesScreen(initialSeed: 61, store: store),
+    'LAN14' => VerbalAnalogyScreen(initialSeed: 61, store: store),
+    'LAN15' => ContextCluesScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(
       game,
       'game',

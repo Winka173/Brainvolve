@@ -154,6 +154,10 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.readingComprehension => copy.readingComprehensionTitle,
     GameDefinition.vocabularyRecall => copy.vocabularyRecallTitle,
     GameDefinition.spellingChallenge => copy.spellingChallengeTitle,
+    GameDefinition.grammarFix => copy.grammarFixTitle,
+    GameDefinition.wordCategories => copy.wordCategoriesTitle,
+    GameDefinition.verbalAnalogy => copy.verbalAnalogyTitle,
+    GameDefinition.contextClues => copy.contextCluesTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -308,6 +312,10 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.readingComprehension => copy.readingComprehensionPlay,
     GameDefinition.vocabularyRecall => copy.vocabularyRecallPlay,
     GameDefinition.spellingChallenge => copy.spellingChallengePlay,
+    GameDefinition.grammarFix => copy.grammarFixPlay,
+    GameDefinition.wordCategories => copy.wordCategoriesPlay,
+    GameDefinition.verbalAnalogy => copy.verbalAnalogyPlay,
+    GameDefinition.contextClues => copy.contextCluesPlay,
   };
 }
 

@@ -2,7 +2,7 @@ import 'package:cognivia/games/language/vocabulary_recall_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('content gaps are well formed and normalised', () {
+  test('content items are well formed and normalised', () {
     for (final language in ContentLanguage.values) {
       final items = definitionItems[language]!;
       expect(items.length, greaterThanOrEqualTo(16));
