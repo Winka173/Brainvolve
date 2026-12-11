@@ -1,0 +1,90 @@
+{
+ "controlCenterTitle": {
+  "en": "Control Center",
+  "vi": "Trung tâm điều khiển"
+ },
+ "controlCenterPlay": {
+  "en": "Keep every subsystem below its limit",
+  "vi": "Giữ mọi hệ thống con dưới giới hạn"
+ },
+ "controlCenterIntro": {
+  "en": "Abstract simulated subsystems build up load each tick, each at its own rate. Each tick, service one subsystem: its load drops to zero while the others rise. A subsystem that reaches its limit overloads. Keep them all running to the last tick.",
+  "vi": "Các hệ thống con mô phỏng trừu tượng tăng tải mỗi nhịp, mỗi hệ theo tốc độ riêng. Mỗi nhịp, bảo trì một hệ thống: tải của nó về không trong khi các hệ khác tăng. Hệ thống chạm giới hạn sẽ quá tải. Hãy giữ tất cả hoạt động đến nhịp cuối."
+ },
+ "controlCenterResult": {
+  "en": "Control Center complete",
+  "vi": "Đã hoàn thành lượt trung tâm điều khiển"
+ },
+ "controlCenterSummary": {
+  "en": "{correct} of {rounds} shifts kept running",
+  "vi": "Giữ vận hành {correct}/{rounds} ca",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "controlCenterScope": {
+  "en": "{rounds} shifts · {systems} subsystems · {ticks} ticks",
+  "vi": "{rounds} ca · {systems} hệ thống · {ticks} nhịp",
+  "args": [
+   "rounds",
+   "systems",
+   "ticks"
+  ]
+ },
+ "controlCenterPrompt": {
+  "en": "Service one subsystem each tick",
+  "vi": "Mỗi nhịp bảo trì một hệ thống"
+ },
+ "controlCenterFailed": {
+  "en": "A subsystem overloaded: undo a tick",
+  "vi": "Có hệ thống quá tải: hãy hoàn tác"
+ },
+ "controlCenterCorrect": {
+  "en": "Every subsystem kept running",
+  "vi": "Mọi hệ thống vẫn hoạt động"
+ },
+ "controlCenterStatus": {
+  "en": "Tick {done} of {total}",
+  "vi": "Nhịp {done}/{total}",
+  "args": [
+   "done",
+   "total"
+  ]
+ },
+ "controlCenterSystem": {
+  "en": "Subsystem {name}: load {load} of {limit}, rises {rate} per tick",
+  "vi": "Hệ thống {name}: tải {load}/{limit}, tăng {rate} mỗi nhịp",
+  "meta": {
+   "placeholders": {
+    "name": {
+     "type": "String"
+    },
+    "load": {
+     "type": "int"
+    },
+    "limit": {
+     "type": "int"
+    },
+    "rate": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "controlCenterService": {
+  "en": "Service {name}",
+  "vi": "Bảo trì {name}",
+  "meta": {
+   "placeholders": {
+    "name": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "controlCenterHelp": {
+  "en": "Each service runs one tick.",
+  "vi": "Mỗi lần bảo trì chạy một nhịp."
+ }
+}

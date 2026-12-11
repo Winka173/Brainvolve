@@ -370,6 +370,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.dualArithmetic ||
       GameDefinition.signalManager ||
       GameDefinition.memoryReaction ||
+      GameDefinition.controlCenter ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

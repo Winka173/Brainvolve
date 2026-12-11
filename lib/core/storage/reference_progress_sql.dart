@@ -932,6 +932,12 @@ final _memoryReactionSessions = _ReferenceSessions(
   const MemoryReactionConflict(),
 );
 
+final _controlCenterSessions = _ReferenceSessions(
+  ControlCenterDeck.gameId,
+  ControlCenterSession.decode,
+  const ControlCenterConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

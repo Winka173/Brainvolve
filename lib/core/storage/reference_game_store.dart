@@ -7059,6 +7059,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _memoryReactionSessions.discard(db, session));
 
   @override
+  Future<ControlCenterSession?> activeControlCenter() async =>
+      _controlCenterSessions.active(await _connect());
+
+  @override
+  Future<ControlCenterSession?> latestControlCenter() async =>
+      _controlCenterSessions.latest(await _connect());
+
+  @override
+  Future<ControlCenterSession> startControlCenter({
+    required int seed,
+    required ControlCenterTier tier,
+  }) => _transaction(
+    (db) => _controlCenterSessions.begin(
+      db,
+      (id) => ControlCenterSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<ControlCenterSession> saveControlCenter(
+    ControlCenterSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _controlCenterSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<ControlCenterSession> saveControlCenterTime(
+    ControlCenterSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _controlCenterSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardControlCenter(ControlCenterSession session) =>
+      _transaction((db) => _controlCenterSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

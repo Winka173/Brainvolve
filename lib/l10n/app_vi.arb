@@ -3127,5 +3127,18 @@
   "memoryReactionSummary": "Phản xạ {react}/{reactTotal} · ghi nhớ {recall}/{recallTotal}",
   "memoryReactionScope": "{blocks} khối · {groups} nhóm {reactions} mũi tên · {seconds} giây mỗi mũi tên",
   "memoryReactionReact": "Mũi tên {side} với {symbol}",
-  "memoryReactionRecall": "Ký hiệu nào đi kèm mũi tên cách đây {lag} lượt?"
+  "memoryReactionRecall": "Ký hiệu nào đi kèm mũi tên cách đây {lag} lượt?",
+  "controlCenterTitle": "Trung tâm điều khiển",
+  "controlCenterPlay": "Giữ mọi hệ thống con dưới giới hạn",
+  "controlCenterIntro": "Các hệ thống con mô phỏng trừu tượng tăng tải mỗi nhịp, mỗi hệ theo tốc độ riêng. Mỗi nhịp, bảo trì một hệ thống: tải của nó về không trong khi các hệ khác tăng. Hệ thống chạm giới hạn sẽ quá tải. Hãy giữ tất cả hoạt động đến nhịp cuối.",
+  "controlCenterResult": "Đã hoàn thành lượt trung tâm điều khiển",
+  "controlCenterSummary": "Giữ vận hành {correct}/{rounds} ca",
+  "controlCenterScope": "{rounds} ca · {systems} hệ thống · {ticks} nhịp",
+  "controlCenterPrompt": "Mỗi nhịp bảo trì một hệ thống",
+  "controlCenterFailed": "Có hệ thống quá tải: hãy hoàn tác",
+  "controlCenterCorrect": "Mọi hệ thống vẫn hoạt động",
+  "controlCenterStatus": "Nhịp {done}/{total}",
+  "controlCenterSystem": "Hệ thống {name}: tải {load}/{limit}, tăng {rate} mỗi nhịp",
+  "controlCenterService": "Bảo trì {name}",
+  "controlCenterHelp": "Mỗi lần bảo trì chạy một nhịp."
 }

@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred sixteen premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 14 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred seventeen premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 13 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -145,6 +145,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MUL06 | Multitasking | Dual Arithmetic | Premium, locked | Keep two running totals and choose each changed total, in alternating or mixed order. |
 | MUL07 | Multitasking | Signal Manager | Premium, locked | Answer the lit signal ranked highest in each block's announced priority. |
 | MUL08 | Multitasking | Memory & Reaction | Premium, locked | React to arrows while remembering their symbols, with recall and reaction scored separately. |
+| MUL10 | Multitasking | Control Center | Premium, locked | Service one abstract subsystem per tick so none reaches its limit before the shift ends. |
 
 ## MEM01 Memory Grid
 
@@ -707,6 +708,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## MUL10 Control Center
+
+- Abstract simulated subsystems build up load each tick at their own rate, from 1 to 3. Each tick the player services one subsystem: its load drops to zero while the others rise, and a subsystem that reaches its limit overloads and stops the shift until a tick is undone. Undo, restart and give up are always available. Starter, Standard and Advanced use 3 shifts each with 2, 3 and 4 subsystems over 8, 10 and 12 ticks. A search with memoised dead states proves every shift survivable. Servicing the subsystems strictly in turn always overloads, and above Starter so does always servicing the fullest one, so faster subsystems need planned attention. Grading simulates the plan, so any surviving plan is accepted. [Survival oracle](../test/control_center_rules_test.dart)
+- A screen reader hears every subsystem's load, limit and rate, and the tick count after every service. Score v1 is the percentage of shifts kept running. v18 restores serviced ticks and undo. [Transfer](../test/control_center_storage_test.dart)
+- Chrome found surviving plans for two announced four-subsystem Advanced shifts by independent search, ran them tick by tick, serviced once by keyboard, and gave up the first shift after a round-robin plan overloaded and survived a reload, for 67/100. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Overloaded shift](audit-evidence/preview-control-center-recovered-en.png)
 
 ## MUL08 Memory & Reaction
 

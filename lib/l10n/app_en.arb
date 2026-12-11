@@ -9677,5 +9677,74 @@
         "type": "int"
       }
     }
-  }
+  },
+  "controlCenterTitle": "Control Center",
+  "controlCenterPlay": "Keep every subsystem below its limit",
+  "controlCenterIntro": "Abstract simulated subsystems build up load each tick, each at its own rate. Each tick, service one subsystem: its load drops to zero while the others rise. A subsystem that reaches its limit overloads. Keep them all running to the last tick.",
+  "controlCenterResult": "Control Center complete",
+  "controlCenterSummary": "{correct} of {rounds} shifts kept running",
+  "@controlCenterSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "controlCenterScope": "{rounds} shifts · {systems} subsystems · {ticks} ticks",
+  "@controlCenterScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "systems": {
+        "type": "int"
+      },
+      "ticks": {
+        "type": "int"
+      }
+    }
+  },
+  "controlCenterPrompt": "Service one subsystem each tick",
+  "controlCenterFailed": "A subsystem overloaded: undo a tick",
+  "controlCenterCorrect": "Every subsystem kept running",
+  "controlCenterStatus": "Tick {done} of {total}",
+  "@controlCenterStatus": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "controlCenterSystem": "Subsystem {name}: load {load} of {limit}, rises {rate} per tick",
+  "@controlCenterSystem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "load": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      },
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "controlCenterService": "Service {name}",
+  "@controlCenterService": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "controlCenterHelp": "Each service runs one tick."
 }

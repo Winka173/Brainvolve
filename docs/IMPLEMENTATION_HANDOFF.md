@@ -6,16 +6,16 @@
 
 | Phạm vi | Trạng thái |
 | --- | --- |
-| Catalog trong manifest | **141/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **116 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **14 cơ chế chưa có trong mã**. |
-| Bộ kiểm thử | **773 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt MUL08. |
+| Catalog trong manifest | **142/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **117 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **13 cơ chế chưa có trong mã**. |
+| Bộ kiểm thử | **778 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt MUL10. |
 | Phát hành | **No-go, 0 trò đạt nghiệm thu production.** Cơ chế chơi, trạng thái quyền truy cập và nghiệm thu production là ba số riêng trong manifest. |
-| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15, Processing Speed 10/10, Pattern 15/15, Problem Solving 15/15. Multitasking đã chốt MUL01–MUL09. |
+| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15, Processing Speed 10/10, Pattern 15/15, Problem Solving 15/15, Multitasking 10/10. |
 
-Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. MUL08 Memory & Reaction đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit MUL08](PRODUCTION_AUDIT.md#memory-reaction-verification)
+Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. MUL10 Control Center đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit MUL10](PRODUCTION_AUDIT.md#control-center-verification)
 
-## Catalog tiếp theo · 14 cơ chế cần triển khai
+## Catalog tiếp theo · 13 cơ chế cần triển khai
 
-**Open.** Tiếp tục **MUL10 Control Center**, trò Multitasking cuối cùng. Quản lý nhiều hệ thống con mô phỏng với khối lượng việc khả thi có giới hạn. PAT04 vẫn còn mở phần gõ lại nhịp có dung sai và âm thanh. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 141 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
+**Open.** Còn lại họ **Language LAN03–LAN15**, cần bộ dữ liệu tiếng Anh và tiếng Việt đã có người duyệt trước khi phát hành. PAT04 vẫn còn mở phần gõ lại nhịp có dung sai và âm thanh. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 142 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
 
 | Họ | Số còn lại | Trò |
 | --- | ---: | --- |
@@ -24,7 +24,7 @@ Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneli
 | Language | 13 | LAN03 Synonym Match, LAN04 Antonym Match, LAN05 Word Association, LAN06 Sentence Order, LAN07 Missing Word, LAN08 Reading Sprint, LAN09 Reading Comprehension, LAN10 Vocabulary Recall, LAN11 Spelling Challenge, LAN12 Grammar Fix, LAN13 Word Categories, LAN14 Verbal Analogy, LAN15 Context Clues |
 | Problem Solving | 0 | — |
 | Pattern | 0 | — |
-| Multitasking | 1 | MUL10 Control Center |
+| Multitasking | 0 | — |
 
 Khi triển khai từng trò, dùng luật Dart thuần và có phiên bản cho seed và điểm. Giữ tương thích checkpoint cũ, diễn giải đúng kết quả từ thao tác người chơi, dùng bộ giải độc lập và kiểm tra dữ liệu sinh theo ngưỡng §11. Xác minh trên màn hình thực, gồm Practice, restore giữa lượt, Review và Result, bàn phím hoặc chạm phù hợp cơ chế, EN/VI, cỡ chữ 200% và chế độ giảm chuyển động khi có animation. Chỉ cập nhật manifest và số lượng sau khi có bằng chứng. [Game framework](GAME_FRAMEWORK.md) · [Quy tắc tính điểm](SCORING_MODEL.md) · [Ma trận accessibility](ACCESSIBILITY_MATRIX.md)
 
