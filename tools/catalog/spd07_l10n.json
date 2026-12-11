@@ -1,0 +1,157 @@
+{
+ "speedDecisionTitle": {
+  "en": "Speed Decision",
+  "vi": "Quyết định nhanh"
+ },
+ "speedDecisionPlay": {
+  "en": "Answer yes or no by a number rule",
+  "vi": "Trả lời có hoặc không theo quy tắc số"
+ },
+ "speedDecisionIntro": {
+  "en": "Each block asks one question about numbers. Answer yes or no for every number that appears, as quickly and accurately as you can. Harder levels combine two or three tests.",
+  "vi": "Mỗi lượt đặt một câu hỏi về số. Hãy trả lời có hoặc không cho từng số xuất hiện, nhanh và chính xác nhất có thể. Mức khó hơn kết hợp hai hoặc ba điều kiện."
+ },
+ "speedDecisionResult": {
+  "en": "Speed Decision complete",
+  "vi": "Đã hoàn thành lượt quyết định nhanh"
+ },
+ "speedDecisionScope": {
+  "en": "{blocks} blocks · {items} numbers each · {depth, plural, =1{1 test} other{{depth} tests}} per rule · {seconds} s per number when timed",
+  "vi": "{blocks} lượt · mỗi lượt {items} số · {depth} điều kiện mỗi quy tắc · {seconds} giây mỗi số khi tính giờ",
+  "meta": {
+   "placeholders": {
+    "blocks": {
+     "type": "int"
+    },
+    "items": {
+     "type": "int"
+    },
+    "depth": {
+     "type": "int"
+    },
+    "seconds": {
+     "type": "double",
+     "format": "decimalPattern"
+    }
+   }
+  }
+ },
+ "speedDecisionItem": {
+  "en": "Number {value}. {question}",
+  "vi": "Số {value}. {question}",
+  "meta": {
+   "placeholders": {
+    "value": {
+     "type": "int"
+    },
+    "question": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "speedDecisionQuestion": {
+  "en": "Is the number {condition}?",
+  "vi": "Số này có {condition} không?",
+  "meta": {
+   "placeholders": {
+    "condition": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "speedDecisionEven": {
+  "en": "even",
+  "vi": "chẵn"
+ },
+ "speedDecisionOdd": {
+  "en": "odd",
+  "vi": "lẻ"
+ },
+ "speedDecisionAbove": {
+  "en": "above {value}",
+  "vi": "lớn hơn {value}",
+  "args": [
+   "value"
+  ]
+ },
+ "speedDecisionBelow": {
+  "en": "below {value}",
+  "vi": "nhỏ hơn {value}",
+  "args": [
+   "value"
+  ]
+ },
+ "speedDecisionMultiple": {
+  "en": "a multiple of {value}",
+  "vi": "chia hết cho {value}",
+  "args": [
+   "value"
+  ]
+ },
+ "speedDecisionBoth": {
+  "en": "both {a} and {b}",
+  "vi": "vừa {a} vừa {b}",
+  "meta": {
+   "placeholders": {
+    "a": {
+     "type": "String"
+    },
+    "b": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "speedDecisionEither": {
+  "en": "either {a} or {b}",
+  "vi": "hoặc {a} hoặc {b}",
+  "meta": {
+   "placeholders": {
+    "a": {
+     "type": "String"
+    },
+    "b": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "speedDecisionAndAlso": {
+  "en": "{group}, and also {c}",
+  "vi": "{group}, đồng thời {c}",
+  "meta": {
+   "placeholders": {
+    "group": {
+     "type": "String"
+    },
+    "c": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "speedDecisionOrElse": {
+  "en": "{group}, or else {c}",
+  "vi": "{group}, hoặc là {c}",
+  "meta": {
+   "placeholders": {
+    "group": {
+     "type": "String"
+    },
+    "c": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "speedDecisionYes": {
+  "en": "Yes",
+  "vi": "Có"
+ },
+ "speedDecisionNo": {
+  "en": "No",
+  "vi": "Không"
+ }
+}

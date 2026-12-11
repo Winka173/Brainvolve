@@ -181,6 +181,7 @@ import '../../games/speed/color_rush_rules.dart';
 import '../../games/speed/rapid_sorting_rules.dart';
 import '../../games/speed/symbol_sprint_rules.dart';
 import '../../games/speed/flash_compare_rules.dart';
+import '../../games/speed/speed_decision_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -191,6 +192,7 @@ import '../../games/speed/color_rush_session.dart';
 import '../../games/speed/rapid_sorting_session.dart';
 import '../../games/speed/symbol_sprint_session.dart';
 import '../../games/speed/flash_compare_session.dart';
+import '../../games/speed/speed_decision_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -344,6 +346,7 @@ final class ProgressBackup {
     Iterable<RapidSortingSession>? rapidSortingSessions,
     Iterable<SymbolSprintSession>? symbolSprintSessions,
     Iterable<FlashCompareSession>? flashCompareSessions,
+    Iterable<SpeedDecisionSession>? speedDecisionSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -452,6 +455,7 @@ final class ProgressBackup {
          rapidSortingSessions,
          symbolSprintSessions,
          flashCompareSessions,
+         speedDecisionSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -557,6 +561,7 @@ final class ProgressBackup {
              rapidSortingSessions != null ||
              symbolSprintSessions != null ||
              flashCompareSessions != null ||
+             speedDecisionSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -666,7 +671,8 @@ final class ProgressBackup {
     Iterable<ColorRushSession>? colorRushSessions,
     Iterable<RapidSortingSession>? rapidSortingSessions,
     Iterable<SymbolSprintSession>? symbolSprintSessions,
-    Iterable<FlashCompareSession>? flashCompareSessions, {
+    Iterable<FlashCompareSession>? flashCompareSessions,
+    Iterable<SpeedDecisionSession>? speedDecisionSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -883,6 +889,9 @@ final class ProgressBackup {
        flashCompareSessions = flashCompareSessions == null
            ? null
            : List.unmodifiable(flashCompareSessions),
+       speedDecisionSessions = speedDecisionSessions == null
+           ? null
+           : List.unmodifiable(speedDecisionSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1150,6 +1159,7 @@ final class ProgressBackup {
     RapidSortingDeck.gameId,
     SymbolSprintDeck.gameId,
     FlashCompareDeck.gameId,
+    SpeedDecisionDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1269,6 +1279,7 @@ final class ProgressBackup {
   final List<RapidSortingSession>? rapidSortingSessions;
   final List<SymbolSprintSession>? symbolSprintSessions;
   final List<FlashCompareSession>? flashCompareSessions;
+  final List<SpeedDecisionSession>? speedDecisionSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1398,6 +1409,7 @@ final class ProgressBackup {
     RapidSortingDeck.gameId: ?rapidSortingSessions,
     SymbolSprintDeck.gameId: ?symbolSprintSessions,
     FlashCompareDeck.gameId: ?flashCompareSessions,
+    SpeedDecisionDeck.gameId: ?speedDecisionSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1702,6 +1714,7 @@ final class ProgressBackup {
     final rapidSortingSessions = <RapidSortingSession>[];
     final symbolSprintSessions = <SymbolSprintSession>[];
     final flashCompareSessions = <FlashCompareSession>[];
+    final speedDecisionSessions = <SpeedDecisionSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -2153,6 +2166,10 @@ final class ProgressBackup {
         flashCompareSessions.add(FlashCompareSession.decode(value));
         continue;
       }
+      if (value['game'] == SpeedDecisionDeck.gameId) {
+        speedDecisionSessions.add(SpeedDecisionSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -2363,6 +2380,7 @@ final class ProgressBackup {
       games.contains(RapidSortingDeck.gameId) ? rapidSortingSessions : null,
       games.contains(SymbolSprintDeck.gameId) ? symbolSprintSessions : null,
       games.contains(FlashCompareDeck.gameId) ? flashCompareSessions : null,
+      games.contains(SpeedDecisionDeck.gameId) ? speedDecisionSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

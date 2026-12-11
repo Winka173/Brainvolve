@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Seventy-nine premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 51 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Eighty premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 50 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -83,6 +83,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | SPD04 | Speed | Rapid Sorting | Premium, locked | Send numbers into bins by an announced rule against a per-number window. |
 | SPD05 | Speed | Symbol Sprint | Premium, locked | Decide at speed whether each symbol exactly matches a target, ignoring turned and mirrored copies. |
 | SPD06 | Speed | Flash Compare | Premium, locked | Judge whether two briefly shown cards are identical in symbol, colour and count. |
+| SPD07 | Speed | Speed Decision | Premium, locked | Answer yes or no for each number by a rule that combines one to three tests. |
 | LAN01 | Language | Word Builder | Free | English and Vietnamese tile construction, unscored tutorial, three scored tiers and saved words and results. |
 | PRB02 | Problem solving | Water Sort | Free | Shape-coded tubes, reversible legal pours, a fixed practice board, three tiers and saved board and undo history. |
 | PRB01 | Problem solving | Tower of Hanoi | Free | Transfer three, four or five disks under strict size rules, with exact undo recovery and scores based on efficiency. |
@@ -670,6 +671,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## SPD07 Speed Decision
+
+- Each block asks one question about numbers from 1 to 99, and the player answers yes or no for every number shown. Questions combine tests for even, odd, above or below a threshold, and multiple of 3 or 5. Starter uses one test, Standard two joined by both or either, and Advanced three in the grouped forms either A or B, and also C, or both A and B, or else C. The phrasing fixes the grouping, so the answer never depends on precedence. Starter, Standard and Advanced use 2, 3 and 3 blocks of 12, 16 and 18 numbers with 2.6, 2.4 and 2.2 second windows in timed play. Every rule has at least six numbers on each side. Answers are balanced, and no number repeats twice in a row. [Truth-table oracle](../test/speed_decision_rules_test.dart)
+- Built on the shared timed choice run and board, with the question kept on screen during the block. Score v1 is the percentage of correct decisions. v18 restores decisions between blocks. [Transfer](../test/speed_decision_storage_test.dart)
+- Chrome answered fifty-four timed Advanced numbers by parsing each announced three-test question and evaluating it independently, let one expire, missed one on purpose and scored 96/100. A mid-block reload resumed the same number, and number keys answered five items. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Question](audit-evidence/preview-speed-decision-item-en.png)
 
 ## SPD06 Flash Compare
 

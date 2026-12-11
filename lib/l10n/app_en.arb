@@ -7264,5 +7264,118 @@
   "flashCompareAmber": "amber",
   "flashCompareGreen": "green",
   "flashCompareBlue": "blue",
-  "flashCompareRose": "rose"
+  "flashCompareRose": "rose",
+  "speedDecisionTitle": "Speed Decision",
+  "speedDecisionPlay": "Answer yes or no by a number rule",
+  "speedDecisionIntro": "Each block asks one question about numbers. Answer yes or no for every number that appears, as quickly and accurately as you can. Harder levels combine two or three tests.",
+  "speedDecisionResult": "Speed Decision complete",
+  "speedDecisionScope": "{blocks} blocks · {items} numbers each · {depth, plural, =1{1 test} other{{depth} tests}} per rule · {seconds} s per number when timed",
+  "@speedDecisionScope": {
+    "placeholders": {
+      "blocks": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      },
+      "depth": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "speedDecisionItem": "Number {value}. {question}",
+  "@speedDecisionItem": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "question": {
+        "type": "String"
+      }
+    }
+  },
+  "speedDecisionQuestion": "Is the number {condition}?",
+  "@speedDecisionQuestion": {
+    "placeholders": {
+      "condition": {
+        "type": "String"
+      }
+    }
+  },
+  "speedDecisionEven": "even",
+  "speedDecisionOdd": "odd",
+  "speedDecisionAbove": "above {value}",
+  "@speedDecisionAbove": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "speedDecisionBelow": "below {value}",
+  "@speedDecisionBelow": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "speedDecisionMultiple": "a multiple of {value}",
+  "@speedDecisionMultiple": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "speedDecisionBoth": "both {a} and {b}",
+  "@speedDecisionBoth": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "speedDecisionEither": "either {a} or {b}",
+  "@speedDecisionEither": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "speedDecisionAndAlso": "{group}, and also {c}",
+  "@speedDecisionAndAlso": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      }
+    }
+  },
+  "speedDecisionOrElse": "{group}, or else {c}",
+  "@speedDecisionOrElse": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      }
+    }
+  },
+  "speedDecisionYes": "Yes",
+  "speedDecisionNo": "No"
 }

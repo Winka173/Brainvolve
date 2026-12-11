@@ -710,6 +710,12 @@ final _flashCompareSessions = _ReferenceSessions(
   const FlashCompareConflict(),
 );
 
+final _speedDecisionSessions = _ReferenceSessions(
+  SpeedDecisionDeck.gameId,
+  SpeedDecisionSession.decode,
+  const SpeedDecisionConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
