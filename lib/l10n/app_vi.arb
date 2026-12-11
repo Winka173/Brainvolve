@@ -2736,5 +2736,18 @@
   "mosaicMatchHelp": "Mỗi lần chạm xoay ô 1/4 vòng theo chiều kim đồng hồ.",
   "mosaicMatchClear": "Đặt lại các ô",
   "mosaicMatchCheck": "Kiểm tra",
-  "mosaicMatchReview": "{count} ô khác với yêu cầu."
+  "mosaicMatchReview": "{count} ô khác với yêu cầu.",
+  "fractalPatternTitle": "Mẫu phân hình",
+  "fractalPatternPlay": "Dự đoán bước tiếp theo của mẫu tự lặp",
+  "fractalPatternIntro": "Ở mỗi bước, mỗi ô tô màu được thay bằng mẫu của ô tô màu và mỗi ô trống bằng mẫu của ô trống. Mẫu bắt đầu từ một ô tô màu. Hãy chọn bước tiếp theo.",
+  "fractalPatternResult": "Đã hoàn thành lượt mẫu phân hình",
+  "fractalPatternScope": "{rounds} mẫu · mẫu con {scale} × {scale} · chọn bước {ask}",
+  "fractalPatternPrompt": "Lưới nào là bước {step}?",
+  "fractalPatternFilledTitle": "Ô tô màu thành",
+  "fractalPatternEmptyTitle": "Ô trống thành",
+  "fractalPatternStepTitle": "Bước {step}",
+  "fractalPatternFilledRule": "Ô tô màu thành các hàng {rows}.",
+  "fractalPatternEmptyRule": "Ô trống thành các hàng {rows}.",
+  "fractalPatternStep": "Bước {step}: các hàng {rows}.",
+  "fractalPatternChoice": "{title}. Các hàng {rows}"
 }

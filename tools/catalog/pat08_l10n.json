@@ -1,0 +1,99 @@
+{
+ "fractalPatternTitle": {
+  "en": "Fractal Pattern",
+  "vi": "Mẫu phân hình"
+ },
+ "fractalPatternPlay": {
+  "en": "Predict the next step of a growing pattern",
+  "vi": "Dự đoán bước tiếp theo của mẫu tự lặp"
+ },
+ "fractalPatternIntro": {
+  "en": "At every step, each filled cell is replaced by the filled-cell motif and each empty cell by the empty-cell motif. The pattern starts from one filled cell. Choose the next step.",
+  "vi": "Ở mỗi bước, mỗi ô tô màu được thay bằng mẫu của ô tô màu và mỗi ô trống bằng mẫu của ô trống. Mẫu bắt đầu từ một ô tô màu. Hãy chọn bước tiếp theo."
+ },
+ "fractalPatternResult": {
+  "en": "Fractal Pattern complete",
+  "vi": "Đã hoàn thành lượt mẫu phân hình"
+ },
+ "fractalPatternScope": {
+  "en": "{rounds} patterns · {scale} by {scale} motifs · choose step {ask}",
+  "vi": "{rounds} mẫu · mẫu con {scale} × {scale} · chọn bước {ask}",
+  "args": [
+   "rounds",
+   "scale",
+   "ask"
+  ]
+ },
+ "fractalPatternPrompt": {
+  "en": "Which grid is step {step}?",
+  "vi": "Lưới nào là bước {step}?",
+  "args": [
+   "step"
+  ]
+ },
+ "fractalPatternFilledTitle": {
+  "en": "Filled cell becomes",
+  "vi": "Ô tô màu thành"
+ },
+ "fractalPatternEmptyTitle": {
+  "en": "Empty cell becomes",
+  "vi": "Ô trống thành"
+ },
+ "fractalPatternStepTitle": {
+  "en": "Step {step}",
+  "vi": "Bước {step}",
+  "args": [
+   "step"
+  ]
+ },
+ "fractalPatternFilledRule": {
+  "en": "A filled cell becomes rows {rows}.",
+  "vi": "Ô tô màu thành các hàng {rows}.",
+  "meta": {
+   "placeholders": {
+    "rows": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "fractalPatternEmptyRule": {
+  "en": "An empty cell becomes rows {rows}.",
+  "vi": "Ô trống thành các hàng {rows}.",
+  "meta": {
+   "placeholders": {
+    "rows": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "fractalPatternStep": {
+  "en": "Step {step}: rows {rows}.",
+  "vi": "Bước {step}: các hàng {rows}.",
+  "meta": {
+   "placeholders": {
+    "step": {
+     "type": "int"
+    },
+    "rows": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "fractalPatternChoice": {
+  "en": "{title}. Rows {rows}",
+  "vi": "{title}. Các hàng {rows}",
+  "meta": {
+   "placeholders": {
+    "title": {
+     "type": "String"
+    },
+    "rows": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Eighty-eight premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 42 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Eighty-nine premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 41 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -96,6 +96,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | PAT05 | Patterns | Symmetry | Premium, locked | Choose the half that makes a grid figure a perfect mirror image across a marked line. |
 | PAT06 | Patterns | Pattern Completion | Premium, locked | Choose the 2 by 2 patch that fills the gap in a wallpaper that repeats one motif both ways. |
 | PAT07 | Patterns | Mosaic Match | Premium, locked | Turn diagonal tiles until a mosaic matches a target, or its mirror image in Advanced. |
+| PAT08 | Patterns | Fractal Pattern | Premium, locked | Choose the next step of a pattern that grows by replacing every cell with a stated motif. |
 | MUL09 | Multitasking | Task Switching | Free | Classify numbers under two explicitly cued rules with separate accuracy for changed and repeated rules. |
 | LAN02 | Language | Anagram | Free | Rearrange every letter in a scrambled tray and accept each intended word of the same grapheme multiset. |
 | MEM04 | Memory | Object Recall | Premium, locked | Study exact illustrated objects, then select them from a mix of familiar and near-match choices. |
@@ -679,6 +680,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## PAT08 Fractal Pattern
+
+- A pattern starts from one filled cell. At every step, each filled cell is replaced by the filled-cell motif, and each empty cell by the empty-cell motif. Both motifs and the earlier steps are shown, and the player chooses the next step. Starter grows 2×2 motifs to step 3 (8×8), Standard grows 3×3 motifs to step 2 (9×9), and Advanced adds a non-empty motif for empty cells and grows to step 3, over 8, 10 and 12 patterns with 3, 4 and 4 choices. Distractors come from plausible mistakes: solid blocks instead of motifs, a turned motif at the last step, an ignored or swapped empty rule, and a misread motif cell. Options are distinct, and exactly one equals the next step. [Base-k digit oracle](../test/fractal_pattern_rules_test.dart)
+- A screen reader hears both motifs, each step and each option as rows of ones and zeros. Score v1 is the percentage of steps chosen correctly. v18 restores answered patterns and the open one. [Transfer](../test/fractal_pattern_storage_test.dart)
+- Chrome grew twelve announced Advanced patterns one step by the announced rule, found exactly one matching option each time, chose one by keyboard and scored 92/100 after a deliberate miss. Reload restored the reviewed pattern. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Completed pattern](audit-evidence/preview-fractal-pattern-correct-en.png)
 
 ## PAT07 Mosaic Match
 

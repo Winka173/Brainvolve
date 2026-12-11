@@ -764,6 +764,12 @@ final _mosaicMatchSessions = _ReferenceSessions(
   const MosaicMatchConflict(),
 );
 
+final _fractalPatternSessions = _ReferenceSessions(
+  FractalPatternDeck.gameId,
+  FractalPatternSession.decode,
+  const FractalPatternConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

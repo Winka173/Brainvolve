@@ -7764,5 +7764,79 @@
         "type": "int"
       }
     }
+  },
+  "fractalPatternTitle": "Fractal Pattern",
+  "fractalPatternPlay": "Predict the next step of a growing pattern",
+  "fractalPatternIntro": "At every step, each filled cell is replaced by the filled-cell motif and each empty cell by the empty-cell motif. The pattern starts from one filled cell. Choose the next step.",
+  "fractalPatternResult": "Fractal Pattern complete",
+  "fractalPatternScope": "{rounds} patterns · {scale} by {scale} motifs · choose step {ask}",
+  "@fractalPatternScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "scale": {
+        "type": "int"
+      },
+      "ask": {
+        "type": "int"
+      }
+    }
+  },
+  "fractalPatternPrompt": "Which grid is step {step}?",
+  "@fractalPatternPrompt": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "fractalPatternFilledTitle": "Filled cell becomes",
+  "fractalPatternEmptyTitle": "Empty cell becomes",
+  "fractalPatternStepTitle": "Step {step}",
+  "@fractalPatternStepTitle": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "fractalPatternFilledRule": "A filled cell becomes rows {rows}.",
+  "@fractalPatternFilledRule": {
+    "placeholders": {
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "fractalPatternEmptyRule": "An empty cell becomes rows {rows}.",
+  "@fractalPatternEmptyRule": {
+    "placeholders": {
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "fractalPatternStep": "Step {step}: rows {rows}.",
+  "@fractalPatternStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "fractalPatternChoice": "{title}. Rows {rows}",
+  "@fractalPatternChoice": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "rows": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -5475,6 +5475,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _mosaicMatchSessions.discard(db, session));
 
   @override
+  Future<FractalPatternSession?> activeFractalPattern() async =>
+      _fractalPatternSessions.active(await _connect());
+
+  @override
+  Future<FractalPatternSession?> latestFractalPattern() async =>
+      _fractalPatternSessions.latest(await _connect());
+
+  @override
+  Future<FractalPatternSession> startFractalPattern({
+    required int seed,
+    required FractalPatternTier tier,
+  }) => _transaction(
+    (db) => _fractalPatternSessions.begin(
+      db,
+      (id) => FractalPatternSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<FractalPatternSession> saveFractalPattern(
+    FractalPatternSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _fractalPatternSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<FractalPatternSession> saveFractalPatternTime(
+    FractalPatternSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _fractalPatternSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardFractalPattern(FractalPatternSession session) =>
+      _transaction((db) => _fractalPatternSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

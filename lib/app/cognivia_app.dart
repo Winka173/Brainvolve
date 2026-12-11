@@ -518,6 +518,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
     GameDefinition.symmetry ||
     GameDefinition.patternCompletion ||
     GameDefinition.mosaicMatch ||
+    GameDefinition.fractalPattern ||
     GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
     GameDefinition.taskSwitching => TaskSwitchingScreen(
       initialSeed: _seed(SwitchingDeck.maxSeed),

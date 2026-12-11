@@ -99,6 +99,7 @@ import '../patterns/rhythm_pattern_rules.dart';
 import '../patterns/symmetry_rules.dart';
 import '../patterns/pattern_completion_rules.dart';
 import '../patterns/mosaic_match_rules.dart';
+import '../patterns/fractal_pattern_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1256,6 +1257,16 @@ enum GameDefinition {
     secondary: {SkillAxis.spatial},
     generatorVersion: MosaicMatchDeck.generatorVersion,
     scoreVersion: MosaicMatchRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.position},
+    dailyTraining: false,
+  ),
+  fractalPattern(
+    FractalPatternDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.patterns,
+    secondary: {SkillAxis.logic},
+    generatorVersion: FractalPatternDeck.generatorVersion,
+    scoreVersion: FractalPatternRun.scoreVersion,
     cues: {GameCue.shape, GameCue.position},
     dailyTraining: false,
   );
