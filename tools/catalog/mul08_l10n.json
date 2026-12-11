@@ -1,0 +1,70 @@
+{
+ "memoryReactionTitle": {
+  "en": "Memory & Reaction",
+  "vi": "Ghi nhớ và phản xạ"
+ },
+ "memoryReactionPlay": {
+  "en": "React to arrows while remembering their symbols",
+  "vi": "Phản xạ theo mũi tên trong khi nhớ ký hiệu"
+ },
+ "memoryReactionIntro": {
+  "en": "Each arrow needs a quick press on its side. Every arrow also carries a symbol: remember them in order. After a few arrows, a question asks which symbol came with an earlier arrow. Reaction and recall are scored separately.",
+  "vi": "Mỗi mũi tên cần bấm nhanh về phía của nó. Mỗi mũi tên còn có một ký hiệu: hãy nhớ theo thứ tự. Sau vài mũi tên, một câu hỏi sẽ hỏi ký hiệu đi kèm mũi tên trước đó. Phản xạ và ghi nhớ được chấm riêng."
+ },
+ "memoryReactionResult": {
+  "en": "Memory & Reaction complete",
+  "vi": "Đã hoàn thành lượt ghi nhớ và phản xạ"
+ },
+ "memoryReactionSummary": {
+  "en": "Reactions {react} of {reactTotal} · recall {recall} of {recallTotal}",
+  "vi": "Phản xạ {react}/{reactTotal} · ghi nhớ {recall}/{recallTotal}",
+  "args": [
+   "react",
+   "reactTotal",
+   "recall",
+   "recallTotal"
+  ]
+ },
+ "memoryReactionScope": {
+  "en": "{blocks} blocks · {groups} groups of {reactions} arrows · {seconds} s per arrow",
+  "vi": "{blocks} khối · {groups} nhóm {reactions} mũi tên · {seconds} giây mỗi mũi tên",
+  "meta": {
+   "placeholders": {
+    "blocks": {
+     "type": "int"
+    },
+    "groups": {
+     "type": "int"
+    },
+    "reactions": {
+     "type": "int"
+    },
+    "seconds": {
+     "type": "double",
+     "format": "decimalPattern"
+    }
+   }
+  }
+ },
+ "memoryReactionReact": {
+  "en": "Arrow {side} with {symbol}",
+  "vi": "Mũi tên {side} với {symbol}",
+  "meta": {
+   "placeholders": {
+    "side": {
+     "type": "String"
+    },
+    "symbol": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "memoryReactionRecall": {
+  "en": "{lag, plural, =1{Which symbol came with the last arrow?} other{Which symbol came {lag} arrows back?}}",
+  "vi": "Ký hiệu nào đi kèm mũi tên cách đây {lag} lượt?",
+  "args": [
+   "lag"
+  ]
+ }
+}

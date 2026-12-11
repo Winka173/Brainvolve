@@ -3119,5 +3119,13 @@
   "signalManagerResult": "Đã hoàn thành lượt quản lý tín hiệu",
   "signalManagerScope": "{blocks} khối · {items} mục mỗi khối · tối đa {signals} tín hiệu · {seconds} giây mỗi mục",
   "signalManagerPriority": "Ưu tiên: {order}",
-  "signalManagerItem": "Đang sáng: {signals}"
+  "signalManagerItem": "Đang sáng: {signals}",
+  "memoryReactionTitle": "Ghi nhớ và phản xạ",
+  "memoryReactionPlay": "Phản xạ theo mũi tên trong khi nhớ ký hiệu",
+  "memoryReactionIntro": "Mỗi mũi tên cần bấm nhanh về phía của nó. Mỗi mũi tên còn có một ký hiệu: hãy nhớ theo thứ tự. Sau vài mũi tên, một câu hỏi sẽ hỏi ký hiệu đi kèm mũi tên trước đó. Phản xạ và ghi nhớ được chấm riêng.",
+  "memoryReactionResult": "Đã hoàn thành lượt ghi nhớ và phản xạ",
+  "memoryReactionSummary": "Phản xạ {react}/{reactTotal} · ghi nhớ {recall}/{recallTotal}",
+  "memoryReactionScope": "{blocks} khối · {groups} nhóm {reactions} mũi tên · {seconds} giây mỗi mũi tên",
+  "memoryReactionReact": "Mũi tên {side} với {symbol}",
+  "memoryReactionRecall": "Ký hiệu nào đi kèm mũi tên cách đây {lag} lượt?"
 }

@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred fifteen premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 15 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred sixteen premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 14 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -144,6 +144,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MUL05 | Multitasking | Kitchen Manager | Premium, locked | Spread fictional orders across stations so every order is ready by its due minute. |
 | MUL06 | Multitasking | Dual Arithmetic | Premium, locked | Keep two running totals and choose each changed total, in alternating or mixed order. |
 | MUL07 | Multitasking | Signal Manager | Premium, locked | Answer the lit signal ranked highest in each block's announced priority. |
+| MUL08 | Multitasking | Memory & Reaction | Premium, locked | React to arrows while remembering their symbols, with recall and reaction scored separately. |
 
 ## MEM01 Memory Grid
 
@@ -706,6 +707,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## MUL08 Memory & Reaction
+
+- Each arrow needs a quick press on its side, and each arrow also carries a symbol to remember in order. After every group of arrows, a recall question asks which symbol came with an arrow a set number of steps back. Starter, Standard and Advanced use 2, 3 and 3 blocks of 4 groups, with 2, 3 and 4 arrows per group, recall lags from 1, 1 and 2 up to the group size, and 1.8, 1.5 and 1.3 second arrow windows in timed pace. Recall questions allow 4.5 seconds. Arrows are balanced left and right. The symbols within a group are all different, so every recall question has one right answer. The result reports reaction and recall accuracy separately. [Memory oracle](../test/memory_reaction_rules_test.dart)
+- A screen reader hears each arrow's side and symbol, and each recall question. Score v1 is the percentage of all items answered correctly, while the summary keeps reaction and recall tallies apart. v18 restores the item, answers and pace mode. [Transfer](../test/memory_reaction_storage_test.dart)
+- Chrome answered forty-eight timed Advanced arrows and twelve recall questions from an independent symbol memory, let one arrow time out, missed one recall on purpose, answered five by keyboard, and scored 97/100, with reactions 47 of 48 and recall 11 of 12. Reload mid-block restored the item. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Arrow mid-block](audit-evidence/preview-memory-reaction-item-en.png)
 
 ## MUL07 Signal Manager
 

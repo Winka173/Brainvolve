@@ -926,6 +926,12 @@ final _signalManagerSessions = _ReferenceSessions(
   const SignalManagerConflict(),
 );
 
+final _memoryReactionSessions = _ReferenceSessions(
+  MemoryReactionDeck.gameId,
+  MemoryReactionSession.decode,
+  const MemoryReactionConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

@@ -7001,6 +7001,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _signalManagerSessions.discard(db, session));
 
   @override
+  Future<MemoryReactionSession?> activeMemoryReaction() async =>
+      _memoryReactionSessions.active(await _connect());
+
+  @override
+  Future<MemoryReactionSession?> latestMemoryReaction() async =>
+      _memoryReactionSessions.latest(await _connect());
+
+  @override
+  Future<MemoryReactionSession> startMemoryReaction({
+    required int seed,
+    required MemoryReactionTier tier,
+    required TimedChoiceMode mode,
+  }) => _transaction(
+    (db) => _memoryReactionSessions.begin(
+      db,
+      (id) => MemoryReactionSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        mode: mode,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<MemoryReactionSession> saveMemoryReaction(
+    MemoryReactionSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _memoryReactionSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<MemoryReactionSession> saveMemoryReactionTime(
+    MemoryReactionSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _memoryReactionSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardMemoryReaction(MemoryReactionSession session) =>
+      _transaction((db) => _memoryReactionSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

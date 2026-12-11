@@ -126,6 +126,7 @@ import '../multitasking/train_dispatcher_rules.dart';
 import '../multitasking/kitchen_manager_rules.dart';
 import '../multitasking/dual_arithmetic_rules.dart';
 import '../multitasking/signal_manager_rules.dart';
+import '../multitasking/memory_reaction_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1554,6 +1555,16 @@ enum GameDefinition {
     generatorVersion: SignalManagerDeck.generatorVersion,
     scoreVersion: SignalManagerRun.scoreVersion,
     cues: {GameCue.color, GameCue.shape},
+    dailyTraining: false,
+  ),
+  memoryReaction(
+    MemoryReactionDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.multitasking,
+    secondary: {SkillAxis.memory},
+    generatorVersion: MemoryReactionDeck.generatorVersion,
+    scoreVersion: MemoryReactionRun.scoreVersion,
+    cues: {GameCue.color, GameCue.shape, GameCue.position},
     dailyTraining: false,
   );
 

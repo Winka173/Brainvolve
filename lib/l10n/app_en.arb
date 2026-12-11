@@ -9619,5 +9619,63 @@
         "type": "String"
       }
     }
+  },
+  "memoryReactionTitle": "Memory & Reaction",
+  "memoryReactionPlay": "React to arrows while remembering their symbols",
+  "memoryReactionIntro": "Each arrow needs a quick press on its side. Every arrow also carries a symbol: remember them in order. After a few arrows, a question asks which symbol came with an earlier arrow. Reaction and recall are scored separately.",
+  "memoryReactionResult": "Memory & Reaction complete",
+  "memoryReactionSummary": "Reactions {react} of {reactTotal} · recall {recall} of {recallTotal}",
+  "@memoryReactionSummary": {
+    "placeholders": {
+      "react": {
+        "type": "int"
+      },
+      "reactTotal": {
+        "type": "int"
+      },
+      "recall": {
+        "type": "int"
+      },
+      "recallTotal": {
+        "type": "int"
+      }
+    }
+  },
+  "memoryReactionScope": "{blocks} blocks · {groups} groups of {reactions} arrows · {seconds} s per arrow",
+  "@memoryReactionScope": {
+    "placeholders": {
+      "blocks": {
+        "type": "int"
+      },
+      "groups": {
+        "type": "int"
+      },
+      "reactions": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "memoryReactionReact": "Arrow {side} with {symbol}",
+  "@memoryReactionReact": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "memoryReactionRecall": "{lag, plural, =1{Which symbol came with the last arrow?} other{Which symbol came {lag} arrows back?}}",
+  "@memoryReactionRecall": {
+    "placeholders": {
+      "lag": {
+        "type": "int"
+      }
+    }
   }
 }
