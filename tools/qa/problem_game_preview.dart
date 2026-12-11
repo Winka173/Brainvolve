@@ -4,6 +4,7 @@ import 'package:cognivia/games/problem_solving/sokoban_screen.dart';
 import 'package:cognivia/games/problem_solving/unblock_screen.dart';
 import 'package:cognivia/games/problem_solving/resource_planner_screen.dart';
 import 'package:cognivia/games/problem_solving/route_optimizer_screen.dart';
+import 'package:cognivia/games/problem_solving/bridge_builder_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -19,6 +20,7 @@ void main() => runPremiumGamePreview(
     'PRB06' => UnblockScreen(initialSeed: 61, store: store),
     'PRB07' => ResourcePlannerScreen(initialSeed: 61, store: store),
     'PRB08' => RouteOptimizerScreen(initialSeed: 61, store: store),
+    'PRB09' => BridgeBuilderScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(
       game,
       'game',

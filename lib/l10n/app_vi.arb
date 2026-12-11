@@ -2927,5 +2927,18 @@
   "routeOptimizerPlain": "chưa đi",
   "routeOptimizerHelp": "Chọn một điểm kề để kéo dài lộ trình.",
   "routeOptimizerClear": "Làm lại",
-  "routeOptimizerCheck": "Kiểm tra lộ trình"
+  "routeOptimizerCheck": "Kiểm tra lộ trình",
+  "bridgeBuilderTitle": "Xây cầu",
+  "bridgeBuilderPlay": "Nối các đảo với đúng số cầu",
+  "bridgeBuilderIntro": "Mỗi đảo ghi số cầu cần có. Cầu đi thẳng theo hàng hoặc cột, tối đa hai cầu giữa một cặp, và không được cắt nhau. Mọi đảo phải nối thành một nhóm. Đây là câu đố, không phải tư vấn kỹ thuật.",
+  "bridgeBuilderResult": "Đã hoàn thành lượt xây cầu",
+  "bridgeBuilderScope": "{rounds} bản đồ · {islands} đảo · {size} × {size}",
+  "bridgeBuilderPrompt": "Xây đủ cầu cho mọi đảo",
+  "bridgeBuilderCorrect": "Mọi đảo đã được nối",
+  "bridgeBuilderIncorrect": "Các cây cầu vi phạm luật",
+  "bridgeBuilderIsland": "Đảo {name} ở hàng {row}, cột {column} cần {need}, có {has}",
+  "bridgeBuilderLink": "{a} đến {b}: {count} cầu",
+  "bridgeBuilderHelp": "Mỗi lần chạm vào một cặp thêm một cầu, tối đa hai, rồi xóa.",
+  "bridgeBuilderClear": "Xóa mọi cầu",
+  "bridgeBuilderCheck": "Kiểm tra cầu"
 }

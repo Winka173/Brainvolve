@@ -113,6 +113,7 @@ import '../problem_solving/sokoban_rules.dart';
 import '../problem_solving/unblock_rules.dart';
 import '../problem_solving/resource_planner_rules.dart';
 import '../problem_solving/route_optimizer_rules.dart';
+import '../problem_solving/bridge_builder_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1410,6 +1411,16 @@ enum GameDefinition {
     secondary: {SkillAxis.math},
     generatorVersion: RouteOptimizerDeck.generatorVersion,
     scoreVersion: RouteOptimizerRun.scoreVersion,
+    cues: {GameCue.number, GameCue.position},
+    dailyTraining: false,
+  ),
+  bridgeBuilder(
+    BridgeBuilderDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.problemSolving,
+    secondary: {SkillAxis.logic},
+    generatorVersion: BridgeBuilderDeck.generatorVersion,
+    scoreVersion: BridgeBuilderRun.scoreVersion,
     cues: {GameCue.number, GameCue.position},
     dailyTraining: false,
   );

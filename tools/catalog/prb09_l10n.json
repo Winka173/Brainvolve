@@ -1,0 +1,91 @@
+{
+ "bridgeBuilderTitle": {
+  "en": "Bridge Builder",
+  "vi": "Xây cầu"
+ },
+ "bridgeBuilderPlay": {
+  "en": "Link islands with the right number of bridges",
+  "vi": "Nối các đảo với đúng số cầu"
+ },
+ "bridgeBuilderIntro": {
+  "en": "Each island shows how many bridges it needs. Bridges run straight across rows or columns, at most two between a pair, and may not cross. Every island must be linked into one group. This is a puzzle, not engineering advice.",
+  "vi": "Mỗi đảo ghi số cầu cần có. Cầu đi thẳng theo hàng hoặc cột, tối đa hai cầu giữa một cặp, và không được cắt nhau. Mọi đảo phải nối thành một nhóm. Đây là câu đố, không phải tư vấn kỹ thuật."
+ },
+ "bridgeBuilderResult": {
+  "en": "Bridge Builder complete",
+  "vi": "Đã hoàn thành lượt xây cầu"
+ },
+ "bridgeBuilderScope": {
+  "en": "{rounds} maps · {islands} islands · {size} by {size}",
+  "vi": "{rounds} bản đồ · {islands} đảo · {size} × {size}",
+  "args": [
+   "rounds",
+   "islands",
+   "size"
+  ]
+ },
+ "bridgeBuilderPrompt": {
+  "en": "Give every island its bridges",
+  "vi": "Xây đủ cầu cho mọi đảo"
+ },
+ "bridgeBuilderCorrect": {
+  "en": "Every island is linked",
+  "vi": "Mọi đảo đã được nối"
+ },
+ "bridgeBuilderIncorrect": {
+  "en": "Those bridges break a rule",
+  "vi": "Các cây cầu vi phạm luật"
+ },
+ "bridgeBuilderIsland": {
+  "en": "Island {name} at row {row}, column {column} needs {need}, has {has}",
+  "vi": "Đảo {name} ở hàng {row}, cột {column} cần {need}, có {has}",
+  "meta": {
+   "placeholders": {
+    "name": {
+     "type": "String"
+    },
+    "row": {
+     "type": "int"
+    },
+    "column": {
+     "type": "int"
+    },
+    "need": {
+     "type": "int"
+    },
+    "has": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "bridgeBuilderLink": {
+  "en": "{a} to {b}: {count, plural, =0{no bridge} =1{1 bridge} other{{count} bridges}}",
+  "vi": "{a} đến {b}: {count} cầu",
+  "meta": {
+   "placeholders": {
+    "a": {
+     "type": "String"
+    },
+    "b": {
+     "type": "String"
+    },
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "bridgeBuilderHelp": {
+  "en": "Each tap on a pair adds a bridge, up to two, then removes them.",
+  "vi": "Mỗi lần chạm vào một cặp thêm một cầu, tối đa hai, rồi xóa."
+ },
+ "bridgeBuilderClear": {
+  "en": "Remove all bridges",
+  "vi": "Xóa mọi cầu"
+ },
+ "bridgeBuilderCheck": {
+  "en": "Check bridges",
+  "vi": "Kiểm tra cầu"
+ }
+}

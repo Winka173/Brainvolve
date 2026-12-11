@@ -6265,6 +6265,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _routeOptimizerSessions.discard(db, session));
 
   @override
+  Future<BridgeBuilderSession?> activeBridgeBuilder() async =>
+      _bridgeBuilderSessions.active(await _connect());
+
+  @override
+  Future<BridgeBuilderSession?> latestBridgeBuilder() async =>
+      _bridgeBuilderSessions.latest(await _connect());
+
+  @override
+  Future<BridgeBuilderSession> startBridgeBuilder({
+    required int seed,
+    required BridgeBuilderTier tier,
+  }) => _transaction(
+    (db) => _bridgeBuilderSessions.begin(
+      db,
+      (id) => BridgeBuilderSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<BridgeBuilderSession> saveBridgeBuilder(
+    BridgeBuilderSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _bridgeBuilderSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<BridgeBuilderSession> saveBridgeBuilderTime(
+    BridgeBuilderSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _bridgeBuilderSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardBridgeBuilder(BridgeBuilderSession session) =>
+      _transaction((db) => _bridgeBuilderSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

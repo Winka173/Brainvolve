@@ -848,6 +848,12 @@ final _routeOptimizerSessions = _ReferenceSessions(
   const RouteOptimizerConflict(),
 );
 
+final _bridgeBuilderSessions = _ReferenceSessions(
+  BridgeBuilderDeck.gameId,
+  BridgeBuilderSession.decode,
+  const BridgeBuilderConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

@@ -8670,5 +8670,63 @@
   "routeOptimizerPlain": "free",
   "routeOptimizerHelp": "Choose a neighbouring place to extend the route.",
   "routeOptimizerClear": "Start again",
-  "routeOptimizerCheck": "Check route"
+  "routeOptimizerCheck": "Check route",
+  "bridgeBuilderTitle": "Bridge Builder",
+  "bridgeBuilderPlay": "Link islands with the right number of bridges",
+  "bridgeBuilderIntro": "Each island shows how many bridges it needs. Bridges run straight across rows or columns, at most two between a pair, and may not cross. Every island must be linked into one group. This is a puzzle, not engineering advice.",
+  "bridgeBuilderResult": "Bridge Builder complete",
+  "bridgeBuilderScope": "{rounds} maps · {islands} islands · {size} by {size}",
+  "@bridgeBuilderScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "islands": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "bridgeBuilderPrompt": "Give every island its bridges",
+  "bridgeBuilderCorrect": "Every island is linked",
+  "bridgeBuilderIncorrect": "Those bridges break a rule",
+  "bridgeBuilderIsland": "Island {name} at row {row}, column {column} needs {need}, has {has}",
+  "@bridgeBuilderIsland": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "need": {
+        "type": "int"
+      },
+      "has": {
+        "type": "int"
+      }
+    }
+  },
+  "bridgeBuilderLink": "{a} to {b}: {count, plural, =0{no bridge} =1{1 bridge} other{{count} bridges}}",
+  "@bridgeBuilderLink": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bridgeBuilderHelp": "Each tap on a pair adds a bridge, up to two, then removes them.",
+  "bridgeBuilderClear": "Remove all bridges",
+  "bridgeBuilderCheck": "Check bridges"
 }

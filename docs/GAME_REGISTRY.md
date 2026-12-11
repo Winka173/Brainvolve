@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred two premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 28 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred three premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 27 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -95,6 +95,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | PRB06 | Problem solving | Unblock | Premium, locked | Slide blocks along their length to free the starred block through its exit. |
 | PRB07 | Problem solving | Resource Planner | Premium, locked | Give every door to a helper holding its key without exceeding any helper's load. |
 | PRB08 | Problem solving | Route Optimizer | Premium, locked | Build the cheapest route between two places on a weighted map, through a checkpoint in Advanced. |
+| PRB09 | Problem solving | Bridge Builder | Premium, locked | Link numbered islands with straight bridges that never cross, so every island is joined. |
 | PRB01 | Problem solving | Tower of Hanoi | Free | Transfer three, four or five disks under strict size rules, with exact undo recovery and scores based on efficiency. |
 | PAT02 | Patterns | Shape Sequence | Free | Choose the next tile in a stated repeating rhythm by comparing its shape, count and optional fill. |
 | PAT03 | Patterns | Color Pattern | Premium, locked | Find the hidden token in a row that repeats one group of colour-and-symbol tokens. |
@@ -693,6 +694,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## PRB09 Bridge Builder
+
+- Each lettered island shows how many bridges it needs. Bridges run straight along rows or columns, with at most two between a pair, and may not cross. Every island must end up linked into one group. The player taps a pair to add a bridge, up to two, and a further tap removes them. A pair whose line would cross a built bridge cannot be built. Starter, Standard and Advanced use 4, 5 and 5 maps with 5, 7 and 9 islands on 5×5, 6×6 and 7×7 grids. Islands grow from one another along planted bridges, so every map has a known solution. Grading uses the puzzle-rule oracle, so any valid set of bridges is accepted. It is a puzzle, not engineering advice. [Backtracking solver](../test/bridge_builder_rules_test.dart)
+- A screen reader hears every island's place, need and current bridges. Every pair is a button announcing its bridge count, and an over-full island is outlined. Score v1 is the percentage of maps solved. v18 restores built bridges. [Transfer](../test/bridge_builder_storage_test.dart)
+- Chrome solved five announced nine-island Advanced maps by independent backtracking under the rules, tapped every bridge in, tapped once by keyboard, and scored 80/100 after one deliberately missing bridge. Reload restored the partial map. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Linked islands](audit-evidence/preview-bridge-builder-correct-en.png)
 
 ## PRB08 Route Optimizer
 
