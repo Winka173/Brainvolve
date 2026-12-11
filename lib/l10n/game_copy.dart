@@ -114,6 +114,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.colorPattern => copy.colorPatternTitle,
     GameDefinition.rhythmPattern => copy.rhythmPatternTitle,
     GameDefinition.symmetry => copy.symmetryTitle,
+    GameDefinition.patternCompletion => copy.patternCompletionTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -228,6 +229,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.colorPattern => copy.colorPatternPlay,
     GameDefinition.rhythmPattern => copy.rhythmPatternPlay,
     GameDefinition.symmetry => copy.symmetryPlay,
+    GameDefinition.patternCompletion => copy.patternCompletionPlay,
   };
 }
 

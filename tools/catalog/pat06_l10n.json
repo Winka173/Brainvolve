@@ -1,0 +1,59 @@
+{
+ "patternCompletionTitle": {
+  "en": "Pattern Completion",
+  "vi": "Hoàn thành họa tiết"
+ },
+ "patternCompletionPlay": {
+  "en": "Fill the gap in a repeating wallpaper",
+  "vi": "Lấp chỗ trống trong họa tiết lặp"
+ },
+ "patternCompletionIntro": {
+  "en": "The wallpaper repeats one small motif across and down, shown at least twice each way. Choose the 2 by 2 patch that fills the outlined gap.",
+  "vi": "Họa tiết lặp một mẫu nhỏ theo chiều ngang và dọc, mỗi chiều ít nhất hai lần. Chọn mảnh 2 × 2 lấp vào chỗ trống được viền."
+ },
+ "patternCompletionResult": {
+  "en": "Pattern Completion complete",
+  "vi": "Đã hoàn thành lượt họa tiết"
+ },
+ "patternCompletionScope": {
+  "en": "{rounds} wallpapers · {size} by {size} · motifs up to {period} by {period}",
+  "vi": "{rounds} họa tiết · {size} × {size} · mẫu tối đa {period} × {period}",
+  "args": [
+   "rounds",
+   "size",
+   "period"
+  ]
+ },
+ "patternCompletionPrompt": {
+  "en": "Which patch fills the gap?",
+  "vi": "Mảnh nào lấp vào chỗ trống?"
+ },
+ "patternCompletionRowText": {
+  "en": "Row {row}: {cells}",
+  "vi": "Hàng {row}: {cells}",
+  "meta": {
+   "placeholders": {
+    "row": {
+     "type": "int"
+    },
+    "cells": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "patternCompletionChoice": {
+  "en": "{title}. Top left to bottom right: {cells}",
+  "vi": "{title}. Từ trên trái đến dưới phải: {cells}",
+  "meta": {
+   "placeholders": {
+    "title": {
+     "type": "String"
+    },
+    "cells": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

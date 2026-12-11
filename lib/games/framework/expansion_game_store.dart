@@ -93,6 +93,7 @@ import '../speed/reflex_switch_session.dart';
 import '../patterns/color_pattern_session.dart';
 import '../patterns/rhythm_pattern_session.dart';
 import '../patterns/symmetry_session.dart';
+import '../patterns/pattern_completion_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -202,4 +203,5 @@ abstract interface class ExpansionGameStore
         ReflexSwitchStore,
         ColorPatternStore,
         RhythmPatternStore,
-        SymmetryStore {}
+        SymmetryStore,
+        PatternCompletionStore {}

@@ -2706,5 +2706,13 @@
   "symmetryHorizontal": "đường nằm ngang",
   "symmetryDiagonal": "đường chéo từ trên trái xuống dưới phải",
   "symmetryGiven": "Trục: {axis}. Các ô tô màu theo hàng-cột: {cells}",
-  "symmetryChoice": "{title}. Thêm các ô: {cells}"
+  "symmetryChoice": "{title}. Thêm các ô: {cells}",
+  "patternCompletionTitle": "Hoàn thành họa tiết",
+  "patternCompletionPlay": "Lấp chỗ trống trong họa tiết lặp",
+  "patternCompletionIntro": "Họa tiết lặp một mẫu nhỏ theo chiều ngang và dọc, mỗi chiều ít nhất hai lần. Chọn mảnh 2 × 2 lấp vào chỗ trống được viền.",
+  "patternCompletionResult": "Đã hoàn thành lượt họa tiết",
+  "patternCompletionScope": "{rounds} họa tiết · {size} × {size} · mẫu tối đa {period} × {period}",
+  "patternCompletionPrompt": "Mảnh nào lấp vào chỗ trống?",
+  "patternCompletionRowText": "Hàng {row}: {cells}",
+  "patternCompletionChoice": "{title}. Từ trên trái đến dưới phải: {cells}"
 }

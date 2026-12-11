@@ -5361,6 +5361,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _symmetrySessions.discard(db, session));
 
   @override
+  Future<PatternCompletionSession?> activePatternCompletion() async =>
+      _patternCompletionSessions.active(await _connect());
+
+  @override
+  Future<PatternCompletionSession?> latestPatternCompletion() async =>
+      _patternCompletionSessions.latest(await _connect());
+
+  @override
+  Future<PatternCompletionSession> startPatternCompletion({
+    required int seed,
+    required PatternCompletionTier tier,
+  }) => _transaction(
+    (db) => _patternCompletionSessions.begin(
+      db,
+      (id) => PatternCompletionSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<PatternCompletionSession> savePatternCompletion(
+    PatternCompletionSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) =>
+          _patternCompletionSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<PatternCompletionSession> savePatternCompletionTime(
+    PatternCompletionSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) =>
+          _patternCompletionSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardPatternCompletion(PatternCompletionSession session) =>
+      _transaction((db) => _patternCompletionSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

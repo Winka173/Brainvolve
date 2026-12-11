@@ -1,6 +1,7 @@
 import 'package:cognivia/games/patterns/color_pattern_screen.dart';
 import 'package:cognivia/games/patterns/rhythm_pattern_screen.dart';
 import 'package:cognivia/games/patterns/symmetry_screen.dart';
+import 'package:cognivia/games/patterns/pattern_completion_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -13,6 +14,7 @@ void main() => runPremiumGamePreview(
     'PAT03' => ColorPatternScreen(initialSeed: 61, store: store),
     'PAT04' => RhythmPatternScreen(initialSeed: 61, store: store),
     'PAT05' => SymmetryScreen(initialSeed: 61, store: store),
+    'PAT06' => PatternCompletionScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(
       game,
       'game',

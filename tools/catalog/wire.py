@@ -15,7 +15,10 @@ old_s, new_s = snake(OLD), snake(NEW)
 
 
 def ren(t):
-    out = t.replace(OLD, NEW).replace(old_l, new_l).replace(old_s, new_s)
+    # Rename file paths first, so a one-word template name keeps snake_case paths.
+    out = re.sub(rf"/{old_s}_(rules|session|screen)\.dart", rf"/@@.dart", t)
+    out = out.replace(OLD, NEW).replace(old_l, new_l).replace(old_s, new_s)
+    out = out.replace("/@@", f"/{new_s}_")
     if NEW_FAMILY:
         out = re.sub(rf"/\w+/{new_s}_", f"/{NEW_FAMILY}/{new_s}_", out)
     return out

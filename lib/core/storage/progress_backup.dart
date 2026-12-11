@@ -188,6 +188,7 @@ import '../../games/speed/reflex_switch_rules.dart';
 import '../../games/patterns/color_pattern_rules.dart';
 import '../../games/patterns/rhythm_pattern_rules.dart';
 import '../../games/patterns/symmetry_rules.dart';
+import '../../games/patterns/pattern_completion_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -205,6 +206,7 @@ import '../../games/speed/reflex_switch_session.dart';
 import '../../games/patterns/color_pattern_session.dart';
 import '../../games/patterns/rhythm_pattern_session.dart';
 import '../../games/patterns/symmetry_session.dart';
+import '../../games/patterns/pattern_completion_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -365,6 +367,7 @@ final class ProgressBackup {
     Iterable<ColorPatternSession>? colorPatternSessions,
     Iterable<RhythmPatternSession>? rhythmPatternSessions,
     Iterable<SymmetrySession>? symmetrySessions,
+    Iterable<PatternCompletionSession>? patternCompletionSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -480,6 +483,7 @@ final class ProgressBackup {
          colorPatternSessions,
          rhythmPatternSessions,
          symmetrySessions,
+         patternCompletionSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -592,6 +596,7 @@ final class ProgressBackup {
              colorPatternSessions != null ||
              rhythmPatternSessions != null ||
              symmetrySessions != null ||
+             patternCompletionSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -708,7 +713,8 @@ final class ProgressBackup {
     Iterable<ReflexSwitchSession>? reflexSwitchSessions,
     Iterable<ColorPatternSession>? colorPatternSessions,
     Iterable<RhythmPatternSession>? rhythmPatternSessions,
-    Iterable<SymmetrySession>? symmetrySessions, {
+    Iterable<SymmetrySession>? symmetrySessions,
+    Iterable<PatternCompletionSession>? patternCompletionSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -946,6 +952,9 @@ final class ProgressBackup {
        symmetrySessions = symmetrySessions == null
            ? null
            : List.unmodifiable(symmetrySessions),
+       patternCompletionSessions = patternCompletionSessions == null
+           ? null
+           : List.unmodifiable(patternCompletionSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1220,6 +1229,7 @@ final class ProgressBackup {
     ColorPatternDeck.gameId,
     RhythmPatternDeck.gameId,
     SymmetryDeck.gameId,
+    PatternCompletionDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1346,6 +1356,7 @@ final class ProgressBackup {
   final List<ColorPatternSession>? colorPatternSessions;
   final List<RhythmPatternSession>? rhythmPatternSessions;
   final List<SymmetrySession>? symmetrySessions;
+  final List<PatternCompletionSession>? patternCompletionSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1482,6 +1493,7 @@ final class ProgressBackup {
     ColorPatternDeck.gameId: ?colorPatternSessions,
     RhythmPatternDeck.gameId: ?rhythmPatternSessions,
     SymmetryDeck.gameId: ?symmetrySessions,
+    PatternCompletionDeck.gameId: ?patternCompletionSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1793,6 +1805,7 @@ final class ProgressBackup {
     final colorPatternSessions = <ColorPatternSession>[];
     final rhythmPatternSessions = <RhythmPatternSession>[];
     final symmetrySessions = <SymmetrySession>[];
+    final patternCompletionSessions = <PatternCompletionSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -2272,6 +2285,10 @@ final class ProgressBackup {
         symmetrySessions.add(SymmetrySession.decode(value));
         continue;
       }
+      if (value['game'] == PatternCompletionDeck.gameId) {
+        patternCompletionSessions.add(PatternCompletionSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -2489,6 +2506,9 @@ final class ProgressBackup {
       games.contains(ColorPatternDeck.gameId) ? colorPatternSessions : null,
       games.contains(RhythmPatternDeck.gameId) ? rhythmPatternSessions : null,
       games.contains(SymmetryDeck.gameId) ? symmetrySessions : null,
+      games.contains(PatternCompletionDeck.gameId)
+          ? patternCompletionSessions
+          : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

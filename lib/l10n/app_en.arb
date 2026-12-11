@@ -7654,5 +7654,46 @@
         "type": "String"
       }
     }
+  },
+  "patternCompletionTitle": "Pattern Completion",
+  "patternCompletionPlay": "Fill the gap in a repeating wallpaper",
+  "patternCompletionIntro": "The wallpaper repeats one small motif across and down, shown at least twice each way. Choose the 2 by 2 patch that fills the outlined gap.",
+  "patternCompletionResult": "Pattern Completion complete",
+  "patternCompletionScope": "{rounds} wallpapers · {size} by {size} · motifs up to {period} by {period}",
+  "@patternCompletionScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      },
+      "period": {
+        "type": "int"
+      }
+    }
+  },
+  "patternCompletionPrompt": "Which patch fills the gap?",
+  "patternCompletionRowText": "Row {row}: {cells}",
+  "@patternCompletionRowText": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "cells": {
+        "type": "String"
+      }
+    }
+  },
+  "patternCompletionChoice": "{title}. Top left to bottom right: {cells}",
+  "@patternCompletionChoice": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "cells": {
+        "type": "String"
+      }
+    }
   }
 }

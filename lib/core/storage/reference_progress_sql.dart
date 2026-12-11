@@ -752,6 +752,12 @@ final _symmetrySessions = _ReferenceSessions(
   const SymmetryConflict(),
 );
 
+final _patternCompletionSessions = _ReferenceSessions(
+  PatternCompletionDeck.gameId,
+  PatternCompletionSession.decode,
+  const PatternCompletionConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
