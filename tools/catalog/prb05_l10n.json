@@ -1,0 +1,110 @@
+{
+ "sokobanTitle": {
+  "en": "Sokoban",
+  "vi": "Đẩy hộp"
+ },
+ "sokobanPlay": {
+  "en": "Push every box onto a goal",
+  "vi": "Đẩy mọi hộp vào đích"
+ },
+ "sokobanIntro": {
+  "en": "Walk with the arrow buttons or arrow keys. Walking into a box pushes it one square, if the square beyond is free. Boxes cannot be pulled. Put every box on a ringed goal. Undo or restart at any time.",
+  "vi": "Di chuyển bằng các nút mũi tên hoặc phím mũi tên. Đi vào hộp sẽ đẩy hộp một ô nếu ô phía trước trống. Không thể kéo hộp. Đặt mọi hộp lên đích có viền. Có thể hoàn tác hoặc chơi lại bất cứ lúc nào."
+ },
+ "sokobanResult": {
+  "en": "Sokoban complete",
+  "vi": "Đã hoàn thành lượt đẩy hộp"
+ },
+ "sokobanSummary": {
+  "en": "{correct} of {rounds} levels solved",
+  "vi": "Giải xong {correct}/{rounds} màn",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "sokobanScope": {
+  "en": "{rounds} levels · {boxes, plural, =1{1 box} other{{boxes} boxes}} · {size} by {size} rooms",
+  "vi": "{rounds} màn · {boxes} hộp · phòng {size} × {size}",
+  "args": [
+   "rounds",
+   "boxes",
+   "size"
+  ]
+ },
+ "sokobanPrompt": {
+  "en": "Push every box onto a goal",
+  "vi": "Đẩy mọi hộp vào đích"
+ },
+ "sokobanCorrect": {
+  "en": "Solved in {moves} moves",
+  "vi": "Đã giải trong {moves} bước",
+  "args": [
+   "moves"
+  ]
+ },
+ "sokobanIncorrect": {
+  "en": "Level left unsolved",
+  "vi": "Màn chưa giải"
+ },
+ "sokobanProgress": {
+  "en": "{placed} of {total} boxes on goals · {moves} moves",
+  "vi": "{placed}/{total} hộp trên đích · {moves} bước",
+  "args": [
+   "placed",
+   "total",
+   "moves"
+  ]
+ },
+ "sokobanBoard": {
+  "en": "Row-column positions. You: {player}. Boxes: {boxes}. Goals: {goals}. Inner walls: {walls}.",
+  "vi": "Vị trí hàng-cột. Bạn: {player}. Hộp: {boxes}. Đích: {goals}. Tường bên trong: {walls}.",
+  "meta": {
+   "placeholders": {
+    "player": {
+     "type": "String"
+    },
+    "boxes": {
+     "type": "String"
+    },
+    "goals": {
+     "type": "String"
+    },
+    "walls": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "sokobanNone": {
+  "en": "none",
+  "vi": "không có"
+ },
+ "sokobanMove": {
+  "en": "Move {direction}",
+  "vi": "Đi {direction}",
+  "meta": {
+   "placeholders": {
+    "direction": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "sokobanHelp": {
+  "en": "Arrow keys also move.",
+  "vi": "Phím mũi tên cũng di chuyển được."
+ },
+ "sokobanUndo": {
+  "en": "Undo move",
+  "vi": "Hoàn tác"
+ },
+ "sokobanRestart": {
+  "en": "Restart level",
+  "vi": "Chơi lại màn"
+ },
+ "sokobanGiveUp": {
+  "en": "Give up this level",
+  "vi": "Bỏ qua màn này"
+ }
+}

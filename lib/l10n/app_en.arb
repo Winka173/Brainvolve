@@ -8317,5 +8317,88 @@
   },
   "flowNetworkHelp": "Tap an end to start its path, then neighbouring squares.",
   "flowNetworkClear": "Clear paths",
-  "flowNetworkCheck": "Check paths"
+  "flowNetworkCheck": "Check paths",
+  "sokobanTitle": "Sokoban",
+  "sokobanPlay": "Push every box onto a goal",
+  "sokobanIntro": "Walk with the arrow buttons or arrow keys. Walking into a box pushes it one square, if the square beyond is free. Boxes cannot be pulled. Put every box on a ringed goal. Undo or restart at any time.",
+  "sokobanResult": "Sokoban complete",
+  "sokobanSummary": "{correct} of {rounds} levels solved",
+  "@sokobanSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "sokobanScope": "{rounds} levels · {boxes, plural, =1{1 box} other{{boxes} boxes}} · {size} by {size} rooms",
+  "@sokobanScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "boxes": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "sokobanPrompt": "Push every box onto a goal",
+  "sokobanCorrect": "Solved in {moves} moves",
+  "@sokobanCorrect": {
+    "placeholders": {
+      "moves": {
+        "type": "int"
+      }
+    }
+  },
+  "sokobanIncorrect": "Level left unsolved",
+  "sokobanProgress": "{placed} of {total} boxes on goals · {moves} moves",
+  "@sokobanProgress": {
+    "placeholders": {
+      "placed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "moves": {
+        "type": "int"
+      }
+    }
+  },
+  "sokobanBoard": "Row-column positions. You: {player}. Boxes: {boxes}. Goals: {goals}. Inner walls: {walls}.",
+  "@sokobanBoard": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "boxes": {
+        "type": "String"
+      },
+      "goals": {
+        "type": "String"
+      },
+      "walls": {
+        "type": "String"
+      }
+    }
+  },
+  "sokobanNone": "none",
+  "sokobanMove": "Move {direction}",
+  "@sokobanMove": {
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "sokobanHelp": "Arrow keys also move.",
+  "sokobanUndo": "Undo move",
+  "sokobanRestart": "Restart level",
+  "sokobanGiveUp": "Give up this level"
 }

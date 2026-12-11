@@ -824,6 +824,12 @@ final _flowNetworkSessions = _ReferenceSessions(
   const FlowNetworkConflict(),
 );
 
+final _sokobanSessions = _ReferenceSessions(
+  SokobanDeck.gameId,
+  SokobanSession.decode,
+  const SokobanConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

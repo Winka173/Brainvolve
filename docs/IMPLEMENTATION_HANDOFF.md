@@ -6,23 +6,23 @@
 
 | Phạm vi | Trạng thái |
 | --- | --- |
-| Catalog trong manifest | **123/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **98 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **32 cơ chế chưa có trong mã**. |
-| Bộ kiểm thử | **687 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt PRB04. |
+| Catalog trong manifest | **124/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **99 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **31 cơ chế chưa có trong mã**. |
+| Bộ kiểm thử | **692 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt PRB05. |
 | Phát hành | **No-go, 0 trò đạt nghiệm thu production.** Cơ chế chơi, trạng thái quyền truy cập và nghiệm thu production là ba số riêng trong manifest. |
-| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15, Processing Speed 10/10, Pattern 15/15. Problem Solving đã chốt PRB01–PRB04. |
+| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15, Processing Speed 10/10, Pattern 15/15. Problem Solving đã chốt PRB01–PRB05. |
 
-Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. PRB04 Flow Network đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit PRB04](PRODUCTION_AUDIT.md#flow-network-verification)
+Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. PRB05 Sokoban đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit PRB05](PRODUCTION_AUDIT.md#sokoban-verification)
 
-## Catalog tiếp theo · 32 cơ chế cần triển khai
+## Catalog tiếp theo · 31 cơ chế cần triển khai
 
-**Open.** Tiếp tục **PRB05 Sokoban**. Đẩy hộp vào đích, bộ giải nhận biết bế tắc chứng minh có lời giải. PAT04 vẫn còn mở phần gõ lại nhịp có dung sai và âm thanh. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 123 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
+**Open.** Tiếp tục **PRB06 Unblock**. Trượt các khối để giải phóng khối mục tiêu, bộ giải đường ngắn nhất chứng minh có lời giải. PAT04 vẫn còn mở phần gõ lại nhịp có dung sai và âm thanh. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 124 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
 
 | Họ | Số còn lại | Trò |
 | --- | ---: | --- |
 | Spatial | 0 | — |
 | Processing Speed | 0 | — |
 | Language | 13 | LAN03 Synonym Match, LAN04 Antonym Match, LAN05 Word Association, LAN06 Sentence Order, LAN07 Missing Word, LAN08 Reading Sprint, LAN09 Reading Comprehension, LAN10 Vocabulary Recall, LAN11 Spelling Challenge, LAN12 Grammar Fix, LAN13 Word Categories, LAN14 Verbal Analogy, LAN15 Context Clues |
-| Problem Solving | 11 | PRB05 Sokoban, PRB06 Unblock, PRB07 Resource Planner, PRB08 Route Optimizer, PRB09 Bridge Builder, PRB10 Circuit Puzzle, PRB11 Sliding Puzzle, PRB12 Traffic Control, PRB13 Gear Puzzle, PRB14 Chain Reaction, PRB15 Limited Moves |
+| Problem Solving | 10 | PRB06 Unblock, PRB07 Resource Planner, PRB08 Route Optimizer, PRB09 Bridge Builder, PRB10 Circuit Puzzle, PRB11 Sliding Puzzle, PRB12 Traffic Control, PRB13 Gear Puzzle, PRB14 Chain Reaction, PRB15 Limited Moves |
 | Pattern | 0 | — |
 | Multitasking | 8 | MUL02 Split Attention, MUL03 Air Traffic, MUL04 Train Dispatcher, MUL05 Kitchen Manager, MUL06 Dual Arithmetic, MUL07 Signal Manager, MUL08 Memory & Reaction, MUL10 Control Center |
 

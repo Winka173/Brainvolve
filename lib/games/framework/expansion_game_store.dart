@@ -105,6 +105,7 @@ import '../patterns/sequence_evolution_session.dart';
 import '../patterns/multi_attribute_session.dart';
 import '../problem_solving/pipe_connect_session.dart';
 import '../problem_solving/flow_network_session.dart';
+import '../problem_solving/sokoban_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -226,4 +227,5 @@ abstract interface class ExpansionGameStore
         SequenceEvolutionStore,
         MultiAttributeStore,
         PipeConnectStore,
-        FlowNetworkStore {}
+        FlowNetworkStore,
+        SokobanStore {}

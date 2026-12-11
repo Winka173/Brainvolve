@@ -2856,5 +2856,22 @@
   "flowNetworkPath": "đường {pair}",
   "flowNetworkHelp": "Chạm vào một đầu để bắt đầu, rồi chạm các ô kề nhau.",
   "flowNetworkClear": "Xóa các đường",
-  "flowNetworkCheck": "Kiểm tra đường"
+  "flowNetworkCheck": "Kiểm tra đường",
+  "sokobanTitle": "Đẩy hộp",
+  "sokobanPlay": "Đẩy mọi hộp vào đích",
+  "sokobanIntro": "Di chuyển bằng các nút mũi tên hoặc phím mũi tên. Đi vào hộp sẽ đẩy hộp một ô nếu ô phía trước trống. Không thể kéo hộp. Đặt mọi hộp lên đích có viền. Có thể hoàn tác hoặc chơi lại bất cứ lúc nào.",
+  "sokobanResult": "Đã hoàn thành lượt đẩy hộp",
+  "sokobanSummary": "Giải xong {correct}/{rounds} màn",
+  "sokobanScope": "{rounds} màn · {boxes} hộp · phòng {size} × {size}",
+  "sokobanPrompt": "Đẩy mọi hộp vào đích",
+  "sokobanCorrect": "Đã giải trong {moves} bước",
+  "sokobanIncorrect": "Màn chưa giải",
+  "sokobanProgress": "{placed}/{total} hộp trên đích · {moves} bước",
+  "sokobanBoard": "Vị trí hàng-cột. Bạn: {player}. Hộp: {boxes}. Đích: {goals}. Tường bên trong: {walls}.",
+  "sokobanNone": "không có",
+  "sokobanMove": "Đi {direction}",
+  "sokobanHelp": "Phím mũi tên cũng di chuyển được.",
+  "sokobanUndo": "Hoàn tác",
+  "sokobanRestart": "Chơi lại màn",
+  "sokobanGiveUp": "Bỏ qua màn này"
 }

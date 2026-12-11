@@ -6039,6 +6039,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _flowNetworkSessions.discard(db, session));
 
   @override
+  Future<SokobanSession?> activeSokoban() async =>
+      _sokobanSessions.active(await _connect());
+
+  @override
+  Future<SokobanSession?> latestSokoban() async =>
+      _sokobanSessions.latest(await _connect());
+
+  @override
+  Future<SokobanSession> startSokoban({
+    required int seed,
+    required SokobanTier tier,
+  }) => _transaction(
+    (db) => _sokobanSessions.begin(
+      db,
+      (id) => SokobanSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<SokobanSession> saveSokoban(
+    SokobanSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _sokobanSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<SokobanSession> saveSokobanTime(
+    SokobanSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _sokobanSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardSokoban(SokobanSession session) =>
+      _transaction((db) => _sokobanSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

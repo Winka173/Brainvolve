@@ -1,0 +1,269 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../../l10n/generated/app_localizations.dart';
+import '../framework/buffered_round_input.dart';
+import '../framework/choice_training_screen.dart';
+import 'sokoban_rules.dart';
+import 'sokoban_session.dart';
+
+class SokobanScreen extends StatelessWidget {
+  const SokobanScreen({
+    super.key,
+    required this.initialSeed,
+    required this.store,
+  });
+
+  final int initialSeed;
+  final SokobanStore store;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    return ChoiceTrainingScreen<SokobanRun, SokobanSession, SokobanConflict>(
+      initialSeed: initialSeed,
+      title: copy.sokobanTitle,
+      introduction: copy.sokobanIntro,
+      resultTitle: copy.sokobanResult,
+      resultSummary: (copy, run) =>
+          copy.sokobanSummary(run.totalCorrect, run.roundCount),
+      tierDescription: (index) {
+        final tier = SokobanTier.values[index];
+        return copy.sokobanScope(tier.rounds, tier.boxes, tier.size - 2);
+      },
+      practice: () => SokobanRun(SokobanDeck.practice()),
+      buildBoard: (context, run, act) => [
+        BufferedRoundInput(
+          key: ValueKey(run.round),
+          run: run,
+          send: act,
+          builder: (context, submit) => _SokobanBoard(run, submit),
+        ),
+      ],
+      actions: (
+        active: store.activeSokoban,
+        latest: store.latestSokoban,
+        start: (seed, tier) =>
+            store.startSokoban(seed: seed, tier: SokobanTier.values[tier]),
+        save: (session, action, elapsed) =>
+            store.saveSokoban(session, action, activeMs: elapsed),
+        saveTime: store.saveSokobanTime,
+        discard: store.discardSokoban,
+      ),
+    );
+  }
+}
+
+/// Positions as row-column pairs counted inside the outer wall.
+String cells(Iterable<int> list, int size) =>
+    (list.toList()..sort()).map((c) => '${c ~/ size}-${c % size}').join(' ');
+
+String boardText(AppLocalizations copy, SokobanRun run) {
+  final level = run.level;
+  final inner = [
+    for (final wall in level.walls)
+      if (wall ~/ level.size > 0 &&
+          wall ~/ level.size < level.size - 1 &&
+          wall % level.size > 0 &&
+          wall % level.size < level.size - 1)
+        wall,
+  ];
+  return copy.sokobanBoard(
+    cells([run.player], level.size),
+    cells(run.boxes, level.size),
+    cells(level.goals, level.size),
+    inner.isEmpty ? copy.sokobanNone : cells(inner, level.size),
+  );
+}
+
+class _SokobanBoard extends StatelessWidget {
+  const _SokobanBoard(this.run, this.submit);
+
+  final SokobanRun run;
+  final ValueChanged<String> submit;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final colors = Theme.of(context).colorScheme;
+    final level = run.level;
+    final n = level.size;
+    VoidCallback? perform(String action) =>
+        run.canApply(action) ? () => submit(action) : null;
+    return _ArrowKeys(
+      onMove: (move) => perform(SokobanRun.moveAction(move))?.call(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ChoiceHeading(
+            !run.reviewing
+                ? copy.sokobanPrompt
+                : run.correct
+                ? copy.sokobanCorrect(run.moves)
+                : copy.sokobanIncorrect,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            copy.sokobanProgress(
+              run.boxes.where(level.goals.contains).length,
+              level.goals.length,
+              run.moves,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Center(
+            child: Semantics(
+              container: true,
+              liveRegion: true,
+              label: boardText(copy, run),
+              excludeSemantics: true,
+              child: Column(
+                children: [
+                  for (var r = 0; r < n; r++)
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (var c = 0; c < n; c++)
+                          _Square(run: run, cell: r * n + c, colors: colors),
+                      ],
+                    ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          if (!run.reviewing) ...[
+            Center(
+              child: Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                alignment: WrapAlignment.center,
+                children: [
+                  for (final (move, icon, label) in [
+                    (Move.up, Icons.arrow_upward, copy.directionRushUp),
+                    (Move.left, Icons.arrow_back, copy.directionRushLeft),
+                    (Move.down, Icons.arrow_downward, copy.directionRushDown),
+                    (Move.right, Icons.arrow_forward, copy.directionRushRight),
+                  ])
+                    OutlinedButton.icon(
+                      onPressed: perform(SokobanRun.moveAction(move)),
+                      icon: Icon(icon),
+                      label: Text(copy.sokobanMove(label)),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(copy.sokobanHelp),
+            if (run.exhausted) Text(copy.spatialGridLimit),
+            Wrap(
+              spacing: 8,
+              children: [
+                TextButton(
+                  onPressed: perform(SokobanRun.undoAction),
+                  child: Text(copy.sokobanUndo),
+                ),
+                TextButton(
+                  onPressed: perform(SokobanRun.restartAction),
+                  child: Text(copy.sokobanRestart),
+                ),
+              ],
+            ),
+            OutlinedButton(
+              onPressed: perform(SokobanRun.giveUpAction),
+              child: Text(copy.sokobanGiveUp),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _Square extends StatelessWidget {
+  const _Square({required this.run, required this.cell, required this.colors});
+
+  final SokobanRun run;
+  final int cell;
+  final ColorScheme colors;
+
+  @override
+  Widget build(BuildContext context) {
+    final level = run.level;
+    final wall = level.walls.contains(cell);
+    final goal = level.goals.contains(cell);
+    final box = run.boxes.contains(cell);
+    return Container(
+      width: 40,
+      height: 40,
+      margin: const EdgeInsets.all(.5),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: wall ? colors.onSurfaceVariant : colors.surfaceContainerLow,
+        border: goal ? Border.all(color: colors.tertiary, width: 3) : null,
+      ),
+      child: box
+          ? Container(
+              width: 30,
+              height: 30,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: goal ? colors.primary : colors.secondaryContainer,
+                border: Border.all(color: colors.outline),
+                borderRadius: BorderRadius.circular(4),
+              ),
+              child: Icon(
+                goal ? Icons.check : Icons.inventory_2_outlined,
+                size: 18,
+                color: goal ? colors.onPrimary : colors.onSecondaryContainer,
+              ),
+            )
+          : cell == run.player
+          ? Icon(Icons.person, color: colors.primary, size: 28)
+          : null,
+    );
+  }
+}
+
+/// Arrow keys move while the board is shown, whichever control has focus, so
+/// a button that becomes disabled never swallows the next key.
+class _ArrowKeys extends StatefulWidget {
+  const _ArrowKeys({required this.onMove, required this.child});
+
+  final ValueChanged<Move> onMove;
+  final Widget child;
+
+  @override
+  State<_ArrowKeys> createState() => _ArrowKeysState();
+}
+
+class _ArrowKeysState extends State<_ArrowKeys> {
+  static final _keys = {
+    LogicalKeyboardKey.arrowUp: Move.up,
+    LogicalKeyboardKey.arrowRight: Move.right,
+    LogicalKeyboardKey.arrowDown: Move.down,
+    LogicalKeyboardKey.arrowLeft: Move.left,
+  };
+
+  bool _handle(KeyEvent event) {
+    final move = _keys[event.logicalKey];
+    if (event is! KeyDownEvent || move == null) return false;
+    widget.onMove(move);
+    return true;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    HardwareKeyboard.instance.addHandler(_handle);
+  }
+
+  @override
+  void dispose() {
+    HardwareKeyboard.instance.removeHandler(_handle);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}

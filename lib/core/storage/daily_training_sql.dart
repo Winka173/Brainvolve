@@ -352,6 +352,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.multiAttribute ||
       GameDefinition.pipeConnect ||
       GameDefinition.flowNetwork ||
+      GameDefinition.sokoban ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),
