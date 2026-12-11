@@ -106,6 +106,7 @@ import '../patterns/grid_transformation_rules.dart';
 import '../patterns/hidden_rule_rules.dart';
 import '../patterns/pattern_sorting_rules.dart';
 import '../patterns/sequence_evolution_rules.dart';
+import '../patterns/multi_attribute_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1334,6 +1335,16 @@ enum GameDefinition {
     generatorVersion: SequenceEvolutionDeck.generatorVersion,
     scoreVersion: SequenceEvolutionRun.scoreVersion,
     cues: {GameCue.shape, GameCue.color, GameCue.position},
+    dailyTraining: false,
+  ),
+  multiAttribute(
+    MultiAttributeDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.patterns,
+    secondary: {SkillAxis.logic},
+    generatorVersion: MultiAttributeDeck.generatorVersion,
+    scoreVersion: MultiAttributeRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.color, GameCue.number},
     dailyTraining: false,
   );
 

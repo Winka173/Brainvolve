@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Ninety-five premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 35 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Ninety-six premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 34 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -103,6 +103,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | PAT12 | Patterns | Hidden Rule | Premium, locked | Infer a card rule from cards that follow and break it, then choose the new card that follows. |
 | PAT13 | Patterns | Pattern Sorting | Premium, locked | Sort cards into equal groups by the one feature that splits them evenly. |
 | PAT14 | Patterns | Sequence Evolution | Premium, locked | Predict the next step of markers that move and change colour by constant rules. |
+| PAT15 | Patterns | Multi-Attribute Pattern | Premium, locked | Find a hidden card in a row where symbol, colour and count repeat on separate cycles. |
 | MUL09 | Multitasking | Task Switching | Free | Classify numbers under two explicitly cued rules with separate accuracy for changed and repeated rules. |
 | LAN02 | Language | Anagram | Free | Rearrange every letter in a scrambled tray and accept each intended word of the same grapheme multiset. |
 | MEM04 | Memory | Object Recall | Premium, locked | Study exact illustrated objects, then select them from a mix of familiar and near-match choices. |
@@ -686,6 +687,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## PAT15 Multi-Attribute Pattern
+
+- Symbol, colour and count each repeat their own cycle of up to three values along a row of cards, so the features change at different paces. The player chooses the hidden card. Starter varies two features over 6 cards with the last hidden. Standard varies all three over 7 cards, and Advanced varies all three over 8 cards with the hidden card anywhere, over 8, 10 and 12 rows with 3, 4 and 4 choices. Changing features always include two different cycle lengths. The generator keeps a row only when every cycle length from one to three that fits the visible cards gives the same value for each feature. Distractors change one feature of the answer, and options are distinct. [Period oracle](../test/multi_attribute_rules_test.dart)
+- A screen reader hears each card in order with the hidden one named, and each option by count, colour and symbol. Score v1 is the percentage of rows completed. v18 restores answered rows and the open one. [Transfer](../test/multi_attribute_storage_test.dart)
+- Chrome inferred each feature's cycle around the hidden card in twelve announced Advanced rows, found exactly one fitting card each time, chose one by keyboard and scored 92/100 after a deliberate miss. Reload restored the reviewed row. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Completed row](audit-evidence/preview-multi-attribute-correct-en.png)
 
 ## PAT14 Sequence Evolution
 

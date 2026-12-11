@@ -1,0 +1,45 @@
+{
+ "multiAttributeTitle": {
+  "en": "Multi-Attribute Pattern",
+  "vi": "Mẫu nhiều thuộc tính"
+ },
+ "multiAttributePlay": {
+  "en": "Complete a row where several features repeat",
+  "vi": "Hoàn thành hàng có nhiều đặc điểm lặp lại"
+ },
+ "multiAttributeIntro": {
+  "en": "Symbol, colour and count each repeat their own cycle of up to three values along the row, so they change at different paces. Find the hidden card.",
+  "vi": "Ký hiệu, màu và số lượng mỗi thứ lặp lại theo chu kỳ riêng tối đa ba giá trị dọc theo hàng, nên chúng thay đổi với nhịp khác nhau. Hãy tìm thẻ bị ẩn."
+ },
+ "multiAttributeResult": {
+  "en": "Multi-Attribute Pattern complete",
+  "vi": "Đã hoàn thành lượt mẫu nhiều thuộc tính"
+ },
+ "multiAttributeScope": {
+  "en": "{rounds} rows · {length} cards · {varying} changing features",
+  "vi": "{rounds} hàng · {length} thẻ · {varying} đặc điểm thay đổi",
+  "args": [
+   "rounds",
+   "length",
+   "varying"
+  ]
+ },
+ "multiAttributePrompt": {
+  "en": "Which card is hidden?",
+  "vi": "Thẻ nào bị ẩn?"
+ },
+ "multiAttributeCard": {
+  "en": "Card {index}: {card}",
+  "vi": "Thẻ {index}: {card}",
+  "meta": {
+   "placeholders": {
+    "index": {
+     "type": "int"
+    },
+    "card": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

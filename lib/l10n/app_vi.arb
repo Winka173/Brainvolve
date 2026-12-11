@@ -2814,5 +2814,12 @@
   "sequenceEvolutionScope": "{rounds} chuỗi · {slots} ô · {markers} dấu",
   "sequenceEvolutionPrompt": "Dải nào là bước {step}?",
   "sequenceEvolutionMarker": "{shape} {colour} ở ô {slot}",
-  "sequenceEvolutionStep": "Bước {step}: {markers}."
+  "sequenceEvolutionStep": "Bước {step}: {markers}.",
+  "multiAttributeTitle": "Mẫu nhiều thuộc tính",
+  "multiAttributePlay": "Hoàn thành hàng có nhiều đặc điểm lặp lại",
+  "multiAttributeIntro": "Ký hiệu, màu và số lượng mỗi thứ lặp lại theo chu kỳ riêng tối đa ba giá trị dọc theo hàng, nên chúng thay đổi với nhịp khác nhau. Hãy tìm thẻ bị ẩn.",
+  "multiAttributeResult": "Đã hoàn thành lượt mẫu nhiều thuộc tính",
+  "multiAttributeScope": "{rounds} hàng · {length} thẻ · {varying} đặc điểm thay đổi",
+  "multiAttributePrompt": "Thẻ nào bị ẩn?",
+  "multiAttributeCard": "Thẻ {index}: {card}"
 }

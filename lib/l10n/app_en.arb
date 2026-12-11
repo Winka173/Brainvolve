@@ -8162,5 +8162,35 @@
         "type": "String"
       }
     }
+  },
+  "multiAttributeTitle": "Multi-Attribute Pattern",
+  "multiAttributePlay": "Complete a row where several features repeat",
+  "multiAttributeIntro": "Symbol, colour and count each repeat their own cycle of up to three values along the row, so they change at different paces. Find the hidden card.",
+  "multiAttributeResult": "Multi-Attribute Pattern complete",
+  "multiAttributeScope": "{rounds} rows · {length} cards · {varying} changing features",
+  "@multiAttributeScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      },
+      "varying": {
+        "type": "int"
+      }
+    }
+  },
+  "multiAttributePrompt": "Which card is hidden?",
+  "multiAttributeCard": "Card {index}: {card}",
+  "@multiAttributeCard": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "card": {
+        "type": "String"
+      }
+    }
   }
 }

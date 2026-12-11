@@ -806,6 +806,12 @@ final _sequenceEvolutionSessions = _ReferenceSessions(
   const SequenceEvolutionConflict(),
 );
 
+final _multiAttributeSessions = _ReferenceSessions(
+  MultiAttributeDeck.gameId,
+  MultiAttributeSession.decode,
+  const MultiAttributeConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

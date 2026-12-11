@@ -5871,6 +5871,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _sequenceEvolutionSessions.discard(db, session));
 
   @override
+  Future<MultiAttributeSession?> activeMultiAttribute() async =>
+      _multiAttributeSessions.active(await _connect());
+
+  @override
+  Future<MultiAttributeSession?> latestMultiAttribute() async =>
+      _multiAttributeSessions.latest(await _connect());
+
+  @override
+  Future<MultiAttributeSession> startMultiAttribute({
+    required int seed,
+    required MultiAttributeTier tier,
+  }) => _transaction(
+    (db) => _multiAttributeSessions.begin(
+      db,
+      (id) => MultiAttributeSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<MultiAttributeSession> saveMultiAttribute(
+    MultiAttributeSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _multiAttributeSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<MultiAttributeSession> saveMultiAttributeTime(
+    MultiAttributeSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _multiAttributeSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardMultiAttribute(MultiAttributeSession session) =>
+      _transaction((db) => _multiAttributeSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 
