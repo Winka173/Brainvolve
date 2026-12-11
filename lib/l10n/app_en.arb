@@ -7558,5 +7558,48 @@
         "type": "String"
       }
     }
+  },
+  "rhythmPatternTitle": "Rhythm Pattern",
+  "rhythmPatternPlay": "Complete a repeating rhythm",
+  "rhythmPatternIntro": "Each row of measures repeats a short group of rhythms. Filled cells are hits and empty cells are rests. Find the hidden measure. The rhythm is shown visually, so no sound is needed.",
+  "rhythmPatternResult": "Rhythm Pattern complete",
+  "rhythmPatternScope": "{rounds} rows · {measures} measures · {slots} steps each · groups of up to {period}",
+  "@rhythmPatternScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "measures": {
+        "type": "int"
+      },
+      "slots": {
+        "type": "int"
+      },
+      "period": {
+        "type": "int"
+      }
+    }
+  },
+  "rhythmPatternPrompt": "Which measure completes the rhythm?",
+  "rhythmPatternHit": "hit",
+  "rhythmPatternRest": "rest",
+  "rhythmPatternMeasure": "Measure {index}: {beats}",
+  "@rhythmPatternMeasure": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "beats": {
+        "type": "String"
+      }
+    }
+  },
+  "rhythmPatternAnswer": "The hidden measure is: {beats}.",
+  "@rhythmPatternAnswer": {
+    "placeholders": {
+      "beats": {
+        "type": "String"
+      }
+    }
   }
 }

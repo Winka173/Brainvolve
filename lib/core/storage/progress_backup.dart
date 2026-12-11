@@ -186,6 +186,7 @@ import '../../games/speed/number_rush_rules.dart';
 import '../../games/speed/direction_rush_rules.dart';
 import '../../games/speed/reflex_switch_rules.dart';
 import '../../games/patterns/color_pattern_rules.dart';
+import '../../games/patterns/rhythm_pattern_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -201,6 +202,7 @@ import '../../games/speed/number_rush_session.dart';
 import '../../games/speed/direction_rush_session.dart';
 import '../../games/speed/reflex_switch_session.dart';
 import '../../games/patterns/color_pattern_session.dart';
+import '../../games/patterns/rhythm_pattern_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -359,6 +361,7 @@ final class ProgressBackup {
     Iterable<DirectionRushSession>? directionRushSessions,
     Iterable<ReflexSwitchSession>? reflexSwitchSessions,
     Iterable<ColorPatternSession>? colorPatternSessions,
+    Iterable<RhythmPatternSession>? rhythmPatternSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -472,6 +475,7 @@ final class ProgressBackup {
          directionRushSessions,
          reflexSwitchSessions,
          colorPatternSessions,
+         rhythmPatternSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -582,6 +586,7 @@ final class ProgressBackup {
              directionRushSessions != null ||
              reflexSwitchSessions != null ||
              colorPatternSessions != null ||
+             rhythmPatternSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -696,7 +701,8 @@ final class ProgressBackup {
     Iterable<NumberRushSession>? numberRushSessions,
     Iterable<DirectionRushSession>? directionRushSessions,
     Iterable<ReflexSwitchSession>? reflexSwitchSessions,
-    Iterable<ColorPatternSession>? colorPatternSessions, {
+    Iterable<ColorPatternSession>? colorPatternSessions,
+    Iterable<RhythmPatternSession>? rhythmPatternSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -928,6 +934,9 @@ final class ProgressBackup {
        colorPatternSessions = colorPatternSessions == null
            ? null
            : List.unmodifiable(colorPatternSessions),
+       rhythmPatternSessions = rhythmPatternSessions == null
+           ? null
+           : List.unmodifiable(rhythmPatternSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1200,6 +1209,7 @@ final class ProgressBackup {
     DirectionRushDeck.gameId,
     ReflexSwitchDeck.gameId,
     ColorPatternDeck.gameId,
+    RhythmPatternDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1324,6 +1334,7 @@ final class ProgressBackup {
   final List<DirectionRushSession>? directionRushSessions;
   final List<ReflexSwitchSession>? reflexSwitchSessions;
   final List<ColorPatternSession>? colorPatternSessions;
+  final List<RhythmPatternSession>? rhythmPatternSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1458,6 +1469,7 @@ final class ProgressBackup {
     DirectionRushDeck.gameId: ?directionRushSessions,
     ReflexSwitchDeck.gameId: ?reflexSwitchSessions,
     ColorPatternDeck.gameId: ?colorPatternSessions,
+    RhythmPatternDeck.gameId: ?rhythmPatternSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1767,6 +1779,7 @@ final class ProgressBackup {
     final directionRushSessions = <DirectionRushSession>[];
     final reflexSwitchSessions = <ReflexSwitchSession>[];
     final colorPatternSessions = <ColorPatternSession>[];
+    final rhythmPatternSessions = <RhythmPatternSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -2238,6 +2251,10 @@ final class ProgressBackup {
         colorPatternSessions.add(ColorPatternSession.decode(value));
         continue;
       }
+      if (value['game'] == RhythmPatternDeck.gameId) {
+        rhythmPatternSessions.add(RhythmPatternSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -2453,6 +2470,7 @@ final class ProgressBackup {
       games.contains(DirectionRushDeck.gameId) ? directionRushSessions : null,
       games.contains(ReflexSwitchDeck.gameId) ? reflexSwitchSessions : null,
       games.contains(ColorPatternDeck.gameId) ? colorPatternSessions : null,
+      games.contains(RhythmPatternDeck.gameId) ? rhythmPatternSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

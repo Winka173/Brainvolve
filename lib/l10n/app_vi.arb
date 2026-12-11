@@ -2683,5 +2683,15 @@
   "colorPatternIncorrect": "Thẻ đó phá vỡ mẫu",
   "colorPatternBlank": "thẻ bị ẩn",
   "colorPatternRow": "Mẫu, từ trái sang phải: {tokens}",
-  "colorPatternAnswer": "Thẻ bị ẩn là {token}."
+  "colorPatternAnswer": "Thẻ bị ẩn là {token}.",
+  "rhythmPatternTitle": "Mẫu nhịp",
+  "rhythmPatternPlay": "Hoàn thành chuỗi nhịp lặp lại",
+  "rhythmPatternIntro": "Mỗi hàng ô nhịp lặp lại một nhóm nhịp ngắn. Ô tô đậm là tiếng gõ, ô trống là nghỉ. Hãy tìm ô nhịp bị ẩn. Nhịp được thể hiện bằng hình nên không cần âm thanh.",
+  "rhythmPatternResult": "Đã hoàn thành lượt mẫu nhịp",
+  "rhythmPatternScope": "{rounds} hàng · {measures} ô nhịp · mỗi ô {slots} phách con · nhóm tối đa {period}",
+  "rhythmPatternPrompt": "Ô nhịp nào hoàn thành chuỗi nhịp?",
+  "rhythmPatternHit": "gõ",
+  "rhythmPatternRest": "nghỉ",
+  "rhythmPatternMeasure": "Ô nhịp {index}: {beats}",
+  "rhythmPatternAnswer": "Ô nhịp bị ẩn là: {beats}."
 }

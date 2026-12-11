@@ -740,6 +740,12 @@ final _colorPatternSessions = _ReferenceSessions(
   const ColorPatternConflict(),
 );
 
+final _rhythmPatternSessions = _ReferenceSessions(
+  RhythmPatternDeck.gameId,
+  RhythmPatternSession.decode,
+  const RhythmPatternConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

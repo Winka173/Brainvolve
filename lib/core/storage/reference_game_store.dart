@@ -5249,6 +5249,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _colorPatternSessions.discard(db, session));
 
   @override
+  Future<RhythmPatternSession?> activeRhythmPattern() async =>
+      _rhythmPatternSessions.active(await _connect());
+
+  @override
+  Future<RhythmPatternSession?> latestRhythmPattern() async =>
+      _rhythmPatternSessions.latest(await _connect());
+
+  @override
+  Future<RhythmPatternSession> startRhythmPattern({
+    required int seed,
+    required RhythmPatternTier tier,
+  }) => _transaction(
+    (db) => _rhythmPatternSessions.begin(
+      db,
+      (id) => RhythmPatternSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<RhythmPatternSession> saveRhythmPattern(
+    RhythmPatternSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _rhythmPatternSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<RhythmPatternSession> saveRhythmPatternTime(
+    RhythmPatternSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _rhythmPatternSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardRhythmPattern(RhythmPatternSession session) =>
+      _transaction((db) => _rhythmPatternSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

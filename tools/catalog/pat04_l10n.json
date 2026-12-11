@@ -1,0 +1,65 @@
+{
+ "rhythmPatternTitle": {
+  "en": "Rhythm Pattern",
+  "vi": "Mẫu nhịp"
+ },
+ "rhythmPatternPlay": {
+  "en": "Complete a repeating rhythm",
+  "vi": "Hoàn thành chuỗi nhịp lặp lại"
+ },
+ "rhythmPatternIntro": {
+  "en": "Each row of measures repeats a short group of rhythms. Filled cells are hits and empty cells are rests. Find the hidden measure. The rhythm is shown visually, so no sound is needed.",
+  "vi": "Mỗi hàng ô nhịp lặp lại một nhóm nhịp ngắn. Ô tô đậm là tiếng gõ, ô trống là nghỉ. Hãy tìm ô nhịp bị ẩn. Nhịp được thể hiện bằng hình nên không cần âm thanh."
+ },
+ "rhythmPatternResult": {
+  "en": "Rhythm Pattern complete",
+  "vi": "Đã hoàn thành lượt mẫu nhịp"
+ },
+ "rhythmPatternScope": {
+  "en": "{rounds} rows · {measures} measures · {slots} steps each · groups of up to {period}",
+  "vi": "{rounds} hàng · {measures} ô nhịp · mỗi ô {slots} phách con · nhóm tối đa {period}",
+  "args": [
+   "rounds",
+   "measures",
+   "slots",
+   "period"
+  ]
+ },
+ "rhythmPatternPrompt": {
+  "en": "Which measure completes the rhythm?",
+  "vi": "Ô nhịp nào hoàn thành chuỗi nhịp?"
+ },
+ "rhythmPatternHit": {
+  "en": "hit",
+  "vi": "gõ"
+ },
+ "rhythmPatternRest": {
+  "en": "rest",
+  "vi": "nghỉ"
+ },
+ "rhythmPatternMeasure": {
+  "en": "Measure {index}: {beats}",
+  "vi": "Ô nhịp {index}: {beats}",
+  "meta": {
+   "placeholders": {
+    "index": {
+     "type": "int"
+    },
+    "beats": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "rhythmPatternAnswer": {
+  "en": "The hidden measure is: {beats}.",
+  "vi": "Ô nhịp bị ẩn là: {beats}.",
+  "meta": {
+   "placeholders": {
+    "beats": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}
