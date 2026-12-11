@@ -7206,5 +7206,63 @@
   },
   "symbolSprintTargetTitle": "Target",
   "symbolSprintMatch": "Match",
-  "symbolSprintNoMatch": "No match"
+  "symbolSprintNoMatch": "No match",
+  "flashCompareTitle": "Flash Compare",
+  "flashComparePlay": "Judge whether two cards match at speed",
+  "flashCompareIntro": "Two cards appear. Decide whether they are exactly the same: symbol, colour and count. In faster timed levels the cards vanish early, so answer from memory.",
+  "flashCompareResult": "Flash Compare complete",
+  "flashCompareScope": "{blocks} blocks · {items} pairs each · {differences, plural, =1{1 difference} other{{differences} differences}} per different pair · {seconds} s per pair when timed",
+  "@flashCompareScope": {
+    "placeholders": {
+      "blocks": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      },
+      "differences": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "flashCompareItem": "Left card: {left}. Right card: {right}.",
+  "@flashCompareItem": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      }
+    }
+  },
+  "flashCompareCard": "{count, plural, =1{1 {colour} {shape}} other{{count} {colour} {shape}s}}",
+  "@flashCompareCard": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "colour": {
+        "type": "String"
+      },
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "flashCompareSame": "Same",
+  "flashCompareDifferent": "Different",
+  "flashCompareHidden": "Cards hidden. Answer from memory.",
+  "flashCompareCircle": "circle",
+  "flashCompareTriangle": "triangle",
+  "flashCompareSquare": "square",
+  "flashCompareDiamond": "diamond",
+  "flashCompareAmber": "amber",
+  "flashCompareGreen": "green",
+  "flashCompareBlue": "blue",
+  "flashCompareRose": "rose"
 }

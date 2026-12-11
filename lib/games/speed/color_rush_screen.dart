@@ -130,11 +130,15 @@ class RushToken extends StatelessWidget {
     super.key,
     required this.size,
     this.tilt = 0,
+    this.color,
   });
 
   final RushCategory category;
   final double size;
   final int tilt;
+
+  /// Overrides the category colour when shape and colour vary separately.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) => SizedBox.square(
@@ -144,17 +148,19 @@ class RushToken extends StatelessWidget {
         category,
         tilt,
         Theme.of(context).colorScheme.onSurface,
+        color ?? rushColors[category]!,
       ),
     ),
   );
 }
 
 class _TokenPainter extends CustomPainter {
-  _TokenPainter(this.category, this.tilt, this.edge);
+  _TokenPainter(this.category, this.tilt, this.edge, this.fill);
 
   final RushCategory category;
   final int tilt;
   final Color edge;
+  final Color fill;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -180,7 +186,7 @@ class _TokenPainter extends CustomPainter {
           Offset(-r, 0),
         ], true),
     };
-    canvas.drawPath(path, Paint()..color = rushColors[category]!);
+    canvas.drawPath(path, Paint()..color = fill);
     canvas.drawPath(
       path,
       Paint()
@@ -194,5 +200,6 @@ class _TokenPainter extends CustomPainter {
   bool shouldRepaint(_TokenPainter oldDelegate) =>
       oldDelegate.category != category ||
       oldDelegate.tilt != tilt ||
+      oldDelegate.fill != fill ||
       oldDelegate.edge != edge;
 }

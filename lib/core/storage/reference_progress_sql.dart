@@ -704,6 +704,12 @@ final _symbolSprintSessions = _ReferenceSessions(
   const SymbolSprintConflict(),
 );
 
+final _flashCompareSessions = _ReferenceSessions(
+  FlashCompareDeck.gameId,
+  FlashCompareSession.decode,
+  const FlashCompareConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

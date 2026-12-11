@@ -89,6 +89,7 @@ import '../spatial/isometric_builder_rules.dart';
 import '../speed/color_rush_rules.dart';
 import '../speed/rapid_sorting_rules.dart';
 import '../speed/symbol_sprint_rules.dart';
+import '../speed/flash_compare_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1147,6 +1148,16 @@ enum GameDefinition {
     generatorVersion: SymbolSprintDeck.generatorVersion,
     scoreVersion: SymbolSprintRun.scoreVersion,
     cues: {GameCue.shape},
+    dailyTraining: false,
+  ),
+  flashCompare(
+    FlashCompareDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.speed,
+    secondary: {SkillAxis.attention},
+    generatorVersion: FlashCompareDeck.generatorVersion,
+    scoreVersion: FlashCompareRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.color, GameCue.number},
     dailyTraining: false,
   );
 

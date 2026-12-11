@@ -1,0 +1,114 @@
+{
+ "flashCompareTitle": {
+  "en": "Flash Compare",
+  "vi": "So sánh chớp nhoáng"
+ },
+ "flashComparePlay": {
+  "en": "Judge whether two cards match at speed",
+  "vi": "Phán đoán nhanh hai thẻ giống hay khác"
+ },
+ "flashCompareIntro": {
+  "en": "Two cards appear. Decide whether they are exactly the same: symbol, colour and count. In faster timed levels the cards vanish early, so answer from memory.",
+  "vi": "Hai thẻ xuất hiện. Hãy quyết định chúng có giống hệt nhau không: ký hiệu, màu và số lượng. Ở mức tính giờ nhanh hơn, thẻ biến mất sớm nên hãy trả lời theo trí nhớ."
+ },
+ "flashCompareResult": {
+  "en": "Flash Compare complete",
+  "vi": "Đã hoàn thành lượt so sánh"
+ },
+ "flashCompareScope": {
+  "en": "{blocks} blocks · {items} pairs each · {differences, plural, =1{1 difference} other{{differences} differences}} per different pair · {seconds} s per pair when timed",
+  "vi": "{blocks} lượt · mỗi lượt {items} cặp · {differences} điểm khác ở mỗi cặp khác · {seconds} giây mỗi cặp khi tính giờ",
+  "meta": {
+   "placeholders": {
+    "blocks": {
+     "type": "int"
+    },
+    "items": {
+     "type": "int"
+    },
+    "differences": {
+     "type": "int"
+    },
+    "seconds": {
+     "type": "double",
+     "format": "decimalPattern"
+    }
+   }
+  }
+ },
+ "flashCompareItem": {
+  "en": "Left card: {left}. Right card: {right}.",
+  "vi": "Thẻ trái: {left}. Thẻ phải: {right}.",
+  "meta": {
+   "placeholders": {
+    "left": {
+     "type": "String"
+    },
+    "right": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "flashCompareCard": {
+  "en": "{count, plural, =1{1 {colour} {shape}} other{{count} {colour} {shape}s}}",
+  "vi": "{count} {shape} {colour}",
+  "meta": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    },
+    "colour": {
+     "type": "String"
+    },
+    "shape": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "flashCompareSame": {
+  "en": "Same",
+  "vi": "Giống"
+ },
+ "flashCompareDifferent": {
+  "en": "Different",
+  "vi": "Khác"
+ },
+ "flashCompareHidden": {
+  "en": "Cards hidden. Answer from memory.",
+  "vi": "Thẻ đã ẩn. Hãy trả lời theo trí nhớ."
+ },
+ "flashCompareCircle": {
+  "en": "circle",
+  "vi": "hình tròn"
+ },
+ "flashCompareTriangle": {
+  "en": "triangle",
+  "vi": "hình tam giác"
+ },
+ "flashCompareSquare": {
+  "en": "square",
+  "vi": "hình vuông"
+ },
+ "flashCompareDiamond": {
+  "en": "diamond",
+  "vi": "hình thoi"
+ },
+ "flashCompareAmber": {
+  "en": "amber",
+  "vi": "vàng"
+ },
+ "flashCompareGreen": {
+  "en": "green",
+  "vi": "xanh lá"
+ },
+ "flashCompareBlue": {
+  "en": "blue",
+  "vi": "xanh dương"
+ },
+ "flashCompareRose": {
+  "en": "rose",
+  "vi": "hồng"
+ }
+}

@@ -6,21 +6,21 @@
 
 | Phạm vi | Trạng thái |
 | --- | --- |
-| Catalog trong manifest | **103/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **78 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **52 cơ chế chưa có trong mã**. |
-| Bộ kiểm thử | **604 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt SPD05. |
+| Catalog trong manifest | **104/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **79 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **51 cơ chế chưa có trong mã**. |
+| Bộ kiểm thử | **608 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt SPD06. |
 | Phát hành | **No-go, 0 trò đạt nghiệm thu production.** Cơ chế chơi, trạng thái quyền truy cập và nghiệm thu production là ba số riêng trong manifest. |
-| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15. Processing Speed đã chốt SPD01–SPD05. |
+| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15. Processing Speed đã chốt SPD01–SPD06. |
 
-Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. SPD05 Symbol Sprint đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit SPD05](PRODUCTION_AUDIT.md#symbol-sprint-verification)
+Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. SPD06 Flash Compare đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit SPD06](PRODUCTION_AUDIT.md#flash-compare-verification)
 
-## Catalog tiếp theo · 52 cơ chế cần triển khai
+## Catalog tiếp theo · 51 cơ chế cần triển khai
 
-**Open.** Tiếp tục **SPD06 Flash Compare** trên khung lựa chọn tính giờ dùng chung. Quyết định hai kích thích giống hay khác, cặp giống/khác cân bằng, số thuộc tính khác nhau được kiểm soát. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 103 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
+**Open.** Tiếp tục **SPD07 Speed Decision** trên khung lựa chọn tính giờ dùng chung. Quyết định nhị phân theo quy tắc, đáp án xác định bằng bộ tính độc lập ở nhiều độ sâu quy tắc. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 104 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
 
 | Họ | Số còn lại | Trò |
 | --- | ---: | --- |
 | Spatial | 0 | — |
-| Processing Speed | 5 | SPD06 Flash Compare, SPD07 Speed Decision, SPD08 Number Rush, SPD09 Direction Rush, SPD10 Reflex Switch |
+| Processing Speed | 4 | SPD07 Speed Decision, SPD08 Number Rush, SPD09 Direction Rush, SPD10 Reflex Switch |
 | Language | 13 | LAN03 Synonym Match, LAN04 Antonym Match, LAN05 Word Association, LAN06 Sentence Order, LAN07 Missing Word, LAN08 Reading Sprint, LAN09 Reading Comprehension, LAN10 Vocabulary Recall, LAN11 Spelling Challenge, LAN12 Grammar Fix, LAN13 Word Categories, LAN14 Verbal Analogy, LAN15 Context Clues |
 | Problem Solving | 13 | PRB03 Pipe Connect, PRB04 Flow Network, PRB05 Sokoban, PRB06 Unblock, PRB07 Resource Planner, PRB08 Route Optimizer, PRB09 Bridge Builder, PRB10 Circuit Puzzle, PRB11 Sliding Puzzle, PRB12 Traffic Control, PRB13 Gear Puzzle, PRB14 Chain Reaction, PRB15 Limited Moves |
 | Pattern | 13 | PAT03 Color Pattern, PAT04 Rhythm Pattern, PAT05 Symmetry, PAT06 Pattern Completion, PAT07 Mosaic Match, PAT08 Fractal Pattern, PAT09 Tile Pattern, PAT10 Visual Analogy, PAT11 Grid Transformation, PAT12 Hidden Rule, PAT13 Pattern Sorting, PAT14 Sequence Evolution, PAT15 Multi-Attribute Pattern |

@@ -4903,6 +4903,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _symbolSprintSessions.discard(db, session));
 
   @override
+  Future<FlashCompareSession?> activeFlashCompare() async =>
+      _flashCompareSessions.active(await _connect());
+
+  @override
+  Future<FlashCompareSession?> latestFlashCompare() async =>
+      _flashCompareSessions.latest(await _connect());
+
+  @override
+  Future<FlashCompareSession> startFlashCompare({
+    required int seed,
+    required FlashCompareTier tier,
+    required TimedChoiceMode mode,
+  }) => _transaction(
+    (db) => _flashCompareSessions.begin(
+      db,
+      (id) => FlashCompareSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        mode: mode,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<FlashCompareSession> saveFlashCompare(
+    FlashCompareSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _flashCompareSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<FlashCompareSession> saveFlashCompareTime(
+    FlashCompareSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _flashCompareSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardFlashCompare(FlashCompareSession session) =>
+      _transaction((db) => _flashCompareSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 
