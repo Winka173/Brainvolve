@@ -11,7 +11,7 @@ The product spec lists 16 modes and says that not every game supports every mode
 - **Daily Training v1** keeps its existing rule: free, self-paced and eligible for the plan.
 - **Quick Training, Deep Training, Skill Focus, Free Play, Daily Challenge, Weekly Challenge, Brain Marathon, Personal Best, Campaign, Practice and Local Duel** replay a seeded deck, so every game is compatible. Daily and Weekly Challenge v1 pick one free game per local date or Monday-start week, each with a versioned seed. Local Duel will give both players the same seeded deck on one device, taking turns.
 
-"Runs today" marks modes the app can launch now. The others are part of the design matrix but not implemented yet; Fourteen of the 16 modes run today; Endless and Campaign remain. Every mode except Daily Challenge and Daily Training starts from the home Modes hub. [Daily Challenge](DAILY_CHALLENGE.md)
+"Runs today" marks modes the app can launch now. The others are part of the design matrix but not implemented yet; All 16 modes run today. Every mode except Daily Challenge and Daily Training starts from the home Modes hub. [Daily Challenge](DAILY_CHALLENGE.md)
 
 ## Zen and Time Attack v1
 
@@ -29,6 +29,10 @@ Personal Best lists the free games with each game's best result. After a game, i
 
 Each builds a seeded plan from the 24 seedable free games when it opens. Quick Training is two games from different skills, aimed at 3 to 5 minutes. Deep Training is six different games with no skill twice in a row, aimed at 20 to 30 minutes. Brain Marathon is one game from each of the ten skills, in skill order. A step is done once its game is finished with the plan's seed after the plan started, read from saved sessions. The finished screen shows the active time measured across the games instead of promising a duration. The plan itself is not saved if the app closes. Chrome checked all three plans on the release web build and opened Quick Training's first game. [Plans](../lib/features/modes/playlist_mode.dart) · [Screen](../lib/features/modes/playlist_screen.dart) · [Tests](../test/playlist_mode_test.dart) · [Chrome harness](../tools/qa/modes_smoke.py) · [Quick Training](audit-evidence/web-quick-training-en.png)
 
+## Endless and Campaign v1
+
+Endless lists the 22 seedable free games with unbounded generation (Word Builder and Anagram use a fixed word list and are left out). It plays a fresh seeded deck after every finished one and shows the decks finished and the average score; the run is not saved if the app closes. Campaign has ten chapters, one per skill, made of that skill's free games. A game is cleared by any saved result of at least 70%, and each chapter unlocks once the previous one is cleared. Progress is read from history, so it survives restarts and backups. Chrome finished a real Quick Addition deck in Endless and saw deck 2 offered. In the same profile, Campaign showed chapter 1 open and chapters 2 to 10 locked, so the math result did not skip ahead. [Endless](../lib/features/modes/endless_screen.dart) · [Campaign](../lib/features/modes/campaign.dart) · [Tests](../test/endless_campaign_test.dart) · [Chrome harness](../tools/qa/endless_campaign_smoke.py) · [Endless run](audit-evidence/web-endless-en.png) · [Campaign](audit-evidence/web-campaign-en.png)
+
 <!-- mode-matrix:start -->
 | Mode | Runs today | Compatible games | Not compatible |
 | --- | --- | --- | --- |
@@ -37,7 +41,7 @@ Each builds a seeded plan from the 24 seedable free games when it opens. Quick T
 | deepTraining | Yes | 155 | None |
 | skillFocus | Yes | 155 | None |
 | freePlay | Yes | 155 | None |
-| endless | Not yet | 138 | LAN01, LAN02, MEM14, LOG20, LAN03, LAN04, LAN05, LAN06, LAN07, LAN08, LAN09, LAN10, LAN11, LAN12, LAN13, LAN14, LAN15 |
+| endless | Yes | 138 | LAN01, LAN02, MEM14, LOG20, LAN03, LAN04, LAN05, LAN06, LAN07, LAN08, LAN09, LAN10, LAN11, LAN12, LAN13, LAN14, LAN15 |
 | zen | Yes | 154 | SPD01 |
 | timeAttack | Yes | 24 | 131 games; see the rule |
 | dailyChallenge | Yes | 155 | None |
@@ -45,7 +49,7 @@ Each builds a seeded plan from the 24 seedable free games when it opens. Quick T
 | brainMarathon | Yes | 155 | None |
 | personalBest | Yes | 155 | None |
 | assessment | Yes | 1 | 154 games; see the rule |
-| campaign | Not yet | 155 | None |
+| campaign | Yes | 155 | None |
 | practice | Yes | 155 | None |
 | localDuel | Yes | 155 | None |
 <!-- mode-matrix:end -->

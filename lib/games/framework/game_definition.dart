@@ -178,7 +178,7 @@ enum GameMode {
   deepTraining(available: true),
   skillFocus(available: true),
   freePlay(available: true),
-  endless,
+  endless(available: true),
   zen(available: true),
   timeAttack(available: true),
   dailyChallenge(available: true),
@@ -186,7 +186,7 @@ enum GameMode {
   brainMarathon(available: true),
   personalBest(available: true),
   assessment(available: true),
-  campaign,
+  campaign(available: true),
   practice(available: true),
   localDuel(available: true);
 

@@ -71,28 +71,7 @@ void main() {
       ],
       [GameDefinition.addition],
     );
-    expect(
-      [
-        for (final m in GameMode.values)
-          if (m.available) m,
-      ],
-      [
-        GameMode.dailyTraining,
-        GameMode.quickTraining,
-        GameMode.deepTraining,
-        GameMode.skillFocus,
-        GameMode.freePlay,
-        GameMode.zen,
-        GameMode.timeAttack,
-        GameMode.dailyChallenge,
-        GameMode.weeklyChallenge,
-        GameMode.brainMarathon,
-        GameMode.personalBest,
-        GameMode.assessment,
-        GameMode.practice,
-        GameMode.localDuel,
-      ],
-    );
+    expect(GameMode.values.every((m) => m.available), isTrue);
     expect(GameMode.values, hasLength(16));
   });
 }

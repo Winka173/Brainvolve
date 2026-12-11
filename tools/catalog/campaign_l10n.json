@@ -1,0 +1,47 @@
+{
+ "campaignTitle": {
+  "en": "Campaign",
+  "vi": "Hành trình"
+ },
+ "campaignSummary": {
+  "en": "Clear one skill chapter after another",
+  "vi": "Lần lượt vượt qua từng chương kỹ năng"
+ },
+ "campaignIntro": {
+  "en": "Ten chapters, one per skill. Clear every game in a chapter with at least {percent}% to unlock the next.",
+  "vi": "Mười chương, mỗi kỹ năng một chương. Đạt ít nhất {percent}% ở mọi trò trong chương để mở chương tiếp theo.",
+  "args": [
+   "percent"
+  ]
+ },
+ "campaignChapter": {
+  "en": "Chapter {index}: {skill}",
+  "vi": "Chương {index}: {skill}",
+  "meta": {
+   "placeholders": {
+    "index": {
+     "type": "int"
+    },
+    "skill": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "campaignLocked": {
+  "en": "Locked: clear the previous chapter first",
+  "vi": "Đang khóa: hãy vượt qua chương trước"
+ },
+ "campaignCleared": {
+  "en": "{cleared} of {total} games cleared",
+  "vi": "Đã vượt {cleared}/{total} trò",
+  "args": [
+   "cleared",
+   "total"
+  ]
+ },
+ "campaignRules": {
+  "en": "Any saved result counts, at any level, so progress survives restarts and backups. Campaign gives no extra rewards.",
+  "vi": "Mọi kết quả đã lưu đều được tính, ở bất kỳ cấp độ nào, nên tiến độ vẫn còn sau khi khởi động lại hoặc sao lưu. Hành trình không có phần thưởng thêm."
+ }
+}

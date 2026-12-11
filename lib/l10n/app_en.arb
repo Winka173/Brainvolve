@@ -10473,5 +10473,63 @@
       }
     }
   },
-  "playlistRules": "A game counts once you finish it with this session's puzzle. The session list is not saved if the app closes, but finished games stay in history. An unfinished session of a game resumes first."
+  "playlistRules": "A game counts once you finish it with this session's puzzle. The session list is not saved if the app closes, but finished games stay in history. An unfinished session of a game resumes first.",
+  "endlessTitle": "Endless",
+  "endlessSummary": "Keep playing fresh decks of one game",
+  "endlessIntro": "Pick a game and keep going: every finished deck brings a new generated one. Games with a fixed word list are not offered, so decks never repeat.",
+  "endlessStart": "Ready for deck 1",
+  "endlessProgress": "{done, plural, =1{1 deck finished} other{{done} decks finished}} · average {average}%",
+  "@endlessProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "average": {
+        "type": "int"
+      }
+    }
+  },
+  "endlessPlay": "Play deck {deck}",
+  "@endlessPlay": {
+    "placeholders": {
+      "deck": {
+        "type": "int"
+      }
+    }
+  },
+  "endlessRules": "Stop whenever you like; each finished deck stays in history. The run itself is not saved if the app closes. An unfinished session of the game resumes first.",
+  "campaignTitle": "Campaign",
+  "campaignSummary": "Clear one skill chapter after another",
+  "campaignIntro": "Ten chapters, one per skill. Clear every game in a chapter with at least {percent}% to unlock the next.",
+  "@campaignIntro": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignChapter": "Chapter {index}: {skill}",
+  "@campaignChapter": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignLocked": "Locked: clear the previous chapter first",
+  "campaignCleared": "{cleared} of {total} games cleared",
+  "@campaignCleared": {
+    "placeholders": {
+      "cleared": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignRules": "Any saved result counts, at any level, so progress survives restarts and backups. Campaign gives no extra rewards."
 }

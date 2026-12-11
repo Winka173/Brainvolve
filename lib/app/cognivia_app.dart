@@ -18,6 +18,8 @@ import '../features/journey/training_progress.dart';
 import '../features/challenge/daily_challenge.dart';
 import '../features/challenge/daily_challenge_screen.dart';
 import '../features/garden/garden_screen.dart';
+import '../features/modes/campaign_screen.dart';
+import '../features/modes/endless_screen.dart';
 import '../features/modes/local_duel_screen.dart';
 import '../features/modes/modes_screen.dart';
 import '../features/modes/playlist_screen.dart';
@@ -243,6 +245,16 @@ class _CogniviaAppState extends State<CogniviaApp> {
                   ),
                 ),
               ),
+          if (seeded != null)
+            (
+              title: copy.endlessTitle,
+              subtitle: copy.endlessSummary,
+              icon: Icons.all_inclusive_rounded,
+              open: (context) => _push(
+                context,
+                EndlessSetupScreen(store: seeded, openGame: _screenForGame),
+              ),
+            ),
           (
             title: copy.zenTitle,
             subtitle: copy.zenSummary,
@@ -260,6 +272,18 @@ class _CogniviaAppState extends State<CogniviaApp> {
               context,
               PaceModeScreen(
                 mode: GameMode.timeAttack,
+                openGame: _screenForGame,
+              ),
+            ),
+          ),
+          (
+            title: copy.campaignTitle,
+            subtitle: copy.campaignSummary,
+            icon: Icons.flag_outlined,
+            open: (context) => _push(
+              context,
+              CampaignScreen(
+                store: widget.historyStore,
                 openGame: _screenForGame,
               ),
             ),

@@ -3316,5 +3316,19 @@
   "playlistDone": "Đã xong cả {total} trò · đo được {minutes} phút",
   "playlistStep": "{index}. {game}",
   "playlistPlay": "Chơi {game}",
-  "playlistRules": "Một trò được tính khi bạn hoàn thành nó với câu đố của buổi này. Danh sách buổi tập không được lưu nếu ứng dụng đóng, nhưng các trò đã xong vẫn còn trong lịch sử. Lượt chơi dở của một trò sẽ tiếp tục trước."
+  "playlistRules": "Một trò được tính khi bạn hoàn thành nó với câu đố của buổi này. Danh sách buổi tập không được lưu nếu ứng dụng đóng, nhưng các trò đã xong vẫn còn trong lịch sử. Lượt chơi dở của một trò sẽ tiếp tục trước.",
+  "endlessTitle": "Vô tận",
+  "endlessSummary": "Chơi liên tục các bộ mới của một trò",
+  "endlessIntro": "Chọn một trò và chơi tiếp: mỗi bộ hoàn thành sẽ mở một bộ mới được tạo. Trò dùng danh sách từ cố định không có ở đây, nên các bộ không bao giờ lặp lại.",
+  "endlessStart": "Sẵn sàng cho bộ 1",
+  "endlessProgress": "Đã xong {done} bộ · trung bình {average}%",
+  "endlessPlay": "Chơi bộ {deck}",
+  "endlessRules": "Dừng bất cứ lúc nào; mỗi bộ đã xong vẫn còn trong lịch sử. Lượt chơi vô tận không được lưu nếu ứng dụng đóng. Lượt chơi dở của trò sẽ tiếp tục trước.",
+  "campaignTitle": "Hành trình",
+  "campaignSummary": "Lần lượt vượt qua từng chương kỹ năng",
+  "campaignIntro": "Mười chương, mỗi kỹ năng một chương. Đạt ít nhất {percent}% ở mọi trò trong chương để mở chương tiếp theo.",
+  "campaignChapter": "Chương {index}: {skill}",
+  "campaignLocked": "Đang khóa: hãy vượt qua chương trước",
+  "campaignCleared": "Đã vượt {cleared}/{total} trò",
+  "campaignRules": "Mọi kết quả đã lưu đều được tính, ở bất kỳ cấp độ nào, nên tiến độ vẫn còn sau khi khởi động lại hoặc sao lưu. Hành trình không có phần thưởng thêm."
 }

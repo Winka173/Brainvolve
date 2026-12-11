@@ -1,0 +1,37 @@
+{
+ "endlessTitle": {
+  "en": "Endless",
+  "vi": "Vô tận"
+ },
+ "endlessSummary": {
+  "en": "Keep playing fresh decks of one game",
+  "vi": "Chơi liên tục các bộ mới của một trò"
+ },
+ "endlessIntro": {
+  "en": "Pick a game and keep going: every finished deck brings a new generated one. Games with a fixed word list are not offered, so decks never repeat.",
+  "vi": "Chọn một trò và chơi tiếp: mỗi bộ hoàn thành sẽ mở một bộ mới được tạo. Trò dùng danh sách từ cố định không có ở đây, nên các bộ không bao giờ lặp lại."
+ },
+ "endlessStart": {
+  "en": "Ready for deck 1",
+  "vi": "Sẵn sàng cho bộ 1"
+ },
+ "endlessProgress": {
+  "en": "{done} decks finished · average {average}%",
+  "vi": "Đã xong {done} bộ · trung bình {average}%",
+  "args": [
+   "done",
+   "average"
+  ]
+ },
+ "endlessPlay": {
+  "en": "Play deck {deck}",
+  "vi": "Chơi bộ {deck}",
+  "args": [
+   "deck"
+  ]
+ },
+ "endlessRules": {
+  "en": "Stop whenever you like; each finished deck stays in history. The run itself is not saved if the app closes. An unfinished session of the game resumes first.",
+  "vi": "Dừng bất cứ lúc nào; mỗi bộ đã xong vẫn còn trong lịch sử. Lượt chơi vô tận không được lưu nếu ứng dụng đóng. Lượt chơi dở của trò sẽ tiếp tục trước."
+ }
+}
