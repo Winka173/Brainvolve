@@ -219,6 +219,7 @@ import '../../games/multitasking/dual_arithmetic_rules.dart';
 import '../../games/multitasking/signal_manager_rules.dart';
 import '../../games/multitasking/memory_reaction_rules.dart';
 import '../../games/multitasking/control_center_rules.dart';
+import '../../games/language/synonym_match_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -267,6 +268,7 @@ import '../../games/multitasking/dual_arithmetic_session.dart';
 import '../../games/multitasking/signal_manager_session.dart';
 import '../../games/multitasking/memory_reaction_session.dart';
 import '../../games/multitasking/control_center_session.dart';
+import '../../games/language/synonym_match_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -458,6 +460,7 @@ final class ProgressBackup {
     Iterable<SignalManagerSession>? signalManagerSessions,
     Iterable<MemoryReactionSession>? memoryReactionSessions,
     Iterable<ControlCenterSession>? controlCenterSessions,
+    Iterable<SynonymMatchSession>? synonymMatchSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -604,6 +607,7 @@ final class ProgressBackup {
          signalManagerSessions,
          memoryReactionSessions,
          controlCenterSessions,
+         synonymMatchSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -747,6 +751,7 @@ final class ProgressBackup {
              signalManagerSessions != null ||
              memoryReactionSessions != null ||
              controlCenterSessions != null ||
+             synonymMatchSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -894,7 +899,8 @@ final class ProgressBackup {
     Iterable<DualArithmeticSession>? dualArithmeticSessions,
     Iterable<SignalManagerSession>? signalManagerSessions,
     Iterable<MemoryReactionSession>? memoryReactionSessions,
-    Iterable<ControlCenterSession>? controlCenterSessions, {
+    Iterable<ControlCenterSession>? controlCenterSessions,
+    Iterable<SynonymMatchSession>? synonymMatchSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -1225,6 +1231,9 @@ final class ProgressBackup {
        controlCenterSessions = controlCenterSessions == null
            ? null
            : List.unmodifiable(controlCenterSessions),
+       synonymMatchSessions = synonymMatchSessions == null
+           ? null
+           : List.unmodifiable(synonymMatchSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1530,6 +1539,7 @@ final class ProgressBackup {
     SignalManagerDeck.gameId,
     MemoryReactionDeck.gameId,
     ControlCenterDeck.gameId,
+    SynonymMatchDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1687,6 +1697,7 @@ final class ProgressBackup {
   final List<SignalManagerSession>? signalManagerSessions;
   final List<MemoryReactionSession>? memoryReactionSessions;
   final List<ControlCenterSession>? controlCenterSessions;
+  final List<SynonymMatchSession>? synonymMatchSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1854,6 +1865,7 @@ final class ProgressBackup {
     SignalManagerDeck.gameId: ?signalManagerSessions,
     MemoryReactionDeck.gameId: ?memoryReactionSessions,
     ControlCenterDeck.gameId: ?controlCenterSessions,
+    SynonymMatchDeck.gameId: ?synonymMatchSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -2196,6 +2208,7 @@ final class ProgressBackup {
     final signalManagerSessions = <SignalManagerSession>[];
     final memoryReactionSessions = <MemoryReactionSession>[];
     final controlCenterSessions = <ControlCenterSession>[];
+    final synonymMatchSessions = <SynonymMatchSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -2799,6 +2812,10 @@ final class ProgressBackup {
         controlCenterSessions.add(ControlCenterSession.decode(value));
         continue;
       }
+      if (value['game'] == SynonymMatchDeck.gameId) {
+        synonymMatchSessions.add(SynonymMatchSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -3057,6 +3074,7 @@ final class ProgressBackup {
       games.contains(SignalManagerDeck.gameId) ? signalManagerSessions : null,
       games.contains(MemoryReactionDeck.gameId) ? memoryReactionSessions : null,
       games.contains(ControlCenterDeck.gameId) ? controlCenterSessions : null,
+      games.contains(SynonymMatchDeck.gameId) ? synonymMatchSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

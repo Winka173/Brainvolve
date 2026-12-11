@@ -7115,6 +7115,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _controlCenterSessions.discard(db, session));
 
   @override
+  Future<SynonymMatchSession?> activeSynonymMatch() async =>
+      _synonymMatchSessions.active(await _connect());
+
+  @override
+  Future<SynonymMatchSession?> latestSynonymMatch() async =>
+      _synonymMatchSessions.latest(await _connect());
+
+  @override
+  Future<SynonymMatchSession> startSynonymMatch({
+    required int seed,
+    required SynonymMatchTier tier,
+  }) => _transaction(
+    (db) => _synonymMatchSessions.begin(
+      db,
+      (id) => SynonymMatchSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<SynonymMatchSession> saveSynonymMatch(
+    SynonymMatchSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _synonymMatchSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<SynonymMatchSession> saveSynonymMatchTime(
+    SynonymMatchSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _synonymMatchSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardSynonymMatch(SynonymMatchSession session) =>
+      _transaction((db) => _synonymMatchSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

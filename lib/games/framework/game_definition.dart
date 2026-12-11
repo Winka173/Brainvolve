@@ -128,6 +128,7 @@ import '../multitasking/dual_arithmetic_rules.dart';
 import '../multitasking/signal_manager_rules.dart';
 import '../multitasking/memory_reaction_rules.dart';
 import '../multitasking/control_center_rules.dart';
+import '../language/synonym_match_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1576,6 +1577,16 @@ enum GameDefinition {
     generatorVersion: ControlCenterDeck.generatorVersion,
     scoreVersion: ControlCenterRun.scoreVersion,
     cues: {GameCue.number},
+    dailyTraining: false,
+  ),
+  synonymMatch(
+    SynonymMatchDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.language,
+    secondary: {SkillAxis.memory},
+    generatorVersion: SynonymMatchDeck.generatorVersion,
+    scoreVersion: SynonymMatchRun.scoreVersion,
+    cues: {GameCue.word},
     dailyTraining: false,
   );
 

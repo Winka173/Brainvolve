@@ -938,6 +938,12 @@ final _controlCenterSessions = _ReferenceSessions(
   const ControlCenterConflict(),
 );
 
+final _synonymMatchSessions = _ReferenceSessions(
+  SynonymMatchDeck.gameId,
+  SynonymMatchSession.decode,
+  const SynonymMatchConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

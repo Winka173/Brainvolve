@@ -1,0 +1,60 @@
+{
+ "languageContentPrompt": {
+  "en": "Choose the content language",
+  "vi": "Chọn ngôn ngữ nội dung"
+ },
+ "languageContentReview": {
+  "en": "This word content is still awaiting native-speaker review.",
+  "vi": "Nội dung từ ngữ này vẫn đang chờ người bản ngữ duyệt."
+ },
+ "synonymMatchTitle": {
+  "en": "Synonym Match",
+  "vi": "Ghép từ đồng nghĩa"
+ },
+ "synonymMatchPlay": {
+  "en": "Pick the word with the same meaning",
+  "vi": "Chọn từ có cùng nghĩa"
+ },
+ "synonymMatchIntro": {
+  "en": "Each round shows a word. Pick the one choice that means the same in everyday use. The other choices come from different meanings.",
+  "vi": "Mỗi lượt hiện một từ. Hãy chọn phương án có cùng nghĩa trong cách dùng hằng ngày. Các phương án khác mang nghĩa khác."
+ },
+ "synonymMatchResult": {
+  "en": "Synonym Match complete",
+  "vi": "Đã hoàn thành lượt ghép từ đồng nghĩa"
+ },
+ "synonymMatchSummary": {
+  "en": "{correct} of {rounds} synonyms matched",
+  "vi": "Ghép đúng {correct}/{rounds} từ đồng nghĩa",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "synonymMatchScope": {
+  "en": "{rounds} words · {choices} choices",
+  "vi": "{rounds} từ · {choices} phương án",
+  "args": [
+   "rounds",
+   "choices"
+  ]
+ },
+ "synonymMatchPrompt": {
+  "en": "Which word means the same?",
+  "vi": "Từ nào cùng nghĩa?"
+ },
+ "synonymMatchAnswer": {
+  "en": "{word} means the same as {answer}.",
+  "vi": "{word} cùng nghĩa với {answer}.",
+  "meta": {
+   "placeholders": {
+    "word": {
+     "type": "String"
+    },
+    "answer": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

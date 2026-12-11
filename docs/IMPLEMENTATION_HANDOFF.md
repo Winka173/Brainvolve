@@ -6,22 +6,22 @@
 
 | Phạm vi | Trạng thái |
 | --- | --- |
-| Catalog trong manifest | **142/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **117 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **13 cơ chế chưa có trong mã**. |
-| Bộ kiểm thử | **778 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt MUL10. |
+| Catalog trong manifest | **143/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **118 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **12 cơ chế chưa có trong mã**. |
+| Bộ kiểm thử | **783 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt LAN03. |
 | Phát hành | **No-go, 0 trò đạt nghiệm thu production.** Cơ chế chơi, trạng thái quyền truy cập và nghiệm thu production là ba số riêng trong manifest. |
-| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15, Processing Speed 10/10, Pattern 15/15, Problem Solving 15/15, Multitasking 10/10. |
+| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15, Processing Speed 10/10, Pattern 15/15, Problem Solving 15/15, Multitasking 10/10. Language đã chốt LAN01–LAN03. |
 
-Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. MUL10 Control Center đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit MUL10](PRODUCTION_AUDIT.md#control-center-verification)
+Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. LAN03 Synonym Match đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit LAN03](PRODUCTION_AUDIT.md#synonym-match-verification)
 
-## Catalog tiếp theo · 13 cơ chế cần triển khai
+## Catalog tiếp theo · 12 cơ chế cần triển khai
 
-**Open.** Còn lại họ **Language LAN03–LAN15**, cần bộ dữ liệu tiếng Anh và tiếng Việt đã có người duyệt trước khi phát hành. PAT04 vẫn còn mở phần gõ lại nhịp có dung sai và âm thanh. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 142 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
+**Open.** Tiếp tục **LAN04 Antonym Match**. Nội dung tiếng Anh và tiếng Việt do tác giả viết, vẫn chờ người bản ngữ duyệt (AUD-020). PAT04 vẫn còn mở phần gõ lại nhịp có dung sai và âm thanh. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 143 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
 
 | Họ | Số còn lại | Trò |
 | --- | ---: | --- |
 | Spatial | 0 | — |
 | Processing Speed | 0 | — |
-| Language | 13 | LAN03 Synonym Match, LAN04 Antonym Match, LAN05 Word Association, LAN06 Sentence Order, LAN07 Missing Word, LAN08 Reading Sprint, LAN09 Reading Comprehension, LAN10 Vocabulary Recall, LAN11 Spelling Challenge, LAN12 Grammar Fix, LAN13 Word Categories, LAN14 Verbal Analogy, LAN15 Context Clues |
+| Language | 12 | LAN04 Antonym Match, LAN05 Word Association, LAN06 Sentence Order, LAN07 Missing Word, LAN08 Reading Sprint, LAN09 Reading Comprehension, LAN10 Vocabulary Recall, LAN11 Spelling Challenge, LAN12 Grammar Fix, LAN13 Word Categories, LAN14 Verbal Analogy, LAN15 Context Clues |
 | Problem Solving | 0 | — |
 | Pattern | 0 | — |
 | Multitasking | 0 | — |

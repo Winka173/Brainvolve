@@ -1,0 +1,28 @@
+{
+ "id": "LAN03",
+ "title": "Synonym Match",
+ "slug": "synonym-match",
+ "anchor": "lan03-synonym-match",
+ "source": "lib/games/language/synonym_match_screen.dart",
+ "generatorVersion": 1,
+ "scoreVersion": 1,
+ "decks": 6000,
+ "tests": 783,
+ "coverage": [
+  43,
+  45
+ ],
+ "date": "2026-12-11",
+ "next_id": "LAN04",
+ "next_title": "Antonym Match",
+ "backup_after": "MUL10",
+ "registry_after_row": "| MUL10 | Multitasking | Control Center | Premium, locked | Service one abstract subsystem per tick so none reaches its limit before the shift ends. |",
+ "registry_row": "| LAN03 | Language | Synonym Match | Premium, locked | Pick the word with the same everyday meaning, in English or Vietnamese authored groups awaiting native review. |",
+ "registry_section_before": "## MUL10 Control Center",
+ "registry_section": "## LAN03 Synonym Match\n\n- The player first chooses the content language, English or Vietnamese, with the interface language suggested; the choice is the first replayed action, so sessions restore exactly. Each round shows a word and the player picks the one choice with the same everyday meaning. Starter, Standard and Advanced use 8, 10 and 12 words with 3, 4 and 4 choices. Answers come from authored synonym groups, 44 in English and 47 in Vietnamese. No word belongs to two groups, and every distractor comes from a different group, so exactly one choice shares the target's meaning. Letters are precomposed with no combining marks. The content is authored and still needs independent native-speaker review before production, as Word Builder's does; the screen says so. [Content and deck checks](../test/synonym_match_rules_test.dart)\n- A screen reader hears the word and each choice, and review states the matching pair. Score v1 is the percentage of words matched. v18 restores the content language and answers. [Transfer](../test/synonym_match_storage_test.dart)\n- Chrome matched twelve announced Advanced English words from groups read independently from the content file, chose once by keyboard, and scored 92/100 after a deliberate miss. Reload restored the round. Vietnamese practice at 200% in the dark theme used the Vietnamese groups, and Android release locking passed. [Matched word](audit-evidence/preview-synonym-match-correct-en.png)",
+ "next_old": "The Language family LAN03–LAN15 remains and needs reviewed English and Vietnamese datasets.",
+ "next_new": "Synonym Match passed content checks (disjoint, precomposed groups) and 3,000 decks per language with exactly one same-meaning choice, plus twelve Chrome words answered from the content file, keyboard choice, recovery, Vietnamese practice at 200%, v18 and Android locking. Its authored content awaits native-speaker review. Continue with LAN04 Antonym Match.",
+ "audit": "<a id=\"synonym-match-verification\"></a>\n## AUD-002, AUD-005 and AUD-020 follow-up · LAN03 Synonym Match\n\n- **Evidence and reproduction** Build the Language preview with `tools/qa/language_game_preview.dart`, open it with the query game set to LAN03, choose Advanced, then English content. Read each announced word and choices, and answer from the synonym groups parsed independently from the content file. Miss round 1 on purpose, choose round 2 by keyboard, reload at round 3 and resume. Complete Vietnamese practice at 200% in the dark theme and open the Android release entry. [Content harness](../tools/qa/synonym_match_smoke.py)\n- **Affected files** [Authored groups](../lib/games/language/synonym_match_content.dart), [deck building](../lib/games/language/synonym_match_rules.dart), [shared content-language run and picker](../lib/games/language/language_choice.dart), [word and choices](../lib/games/language/synonym_match_screen.dart) and [checkpoint replay](../lib/games/language/synonym_match_session.dart).\n- **Expected** Groups are disjoint and precomposed, every question has exactly one same-meaning choice, and the content language replays with the session.\n- **Actual and retest** Content checks passed, and 3,000 decks per language each had exactly one same-meaning choice. Chrome scored 92/100 after the deliberate miss. Keyboard choice, recovery, Vietnamese practice, SQLite v18 and Android release locking passed. The first build reused Color Pattern's headings; the Language games now share their own correct and incorrect headings, and the word has its own spoken label. [Recovered round](audit-evidence/preview-synonym-match-recovered-en.png) · [Matched word](audit-evidence/preview-synonym-match-correct-en.png) · [Result](audit-evidence/preview-synonym-match-result-en.png) · [Vietnamese practice](audit-evidence/preview-synonym-match-practice-vi-dark.png) · [Android lock](audit-evidence/android-synonym-match-locked.png)\n- **Remaining remediation** Independent native-speaker review of both synonym lists (AUD-020), with context sentences for words whose meaning depends on use. Complete compatible modes and signed access. Both P0 findings remain open.",
+ "qa_before": "| Control Center |",
+ "qa_row": "| Synonym Match | Chrome matched twelve announced Advanced English words from synonym groups read independently from the content file, chose once by keyboard, and scored 92/100 with one deliberate miss. It recovered the round after reload. Tests checked both content lists and 3,000 decks per language, Vietnamese practice at 200% and v18. Android verified the release lock. Content awaits native review. [Harness](../tools/qa/synonym_match_smoke.py) · [Matched word](audit-evidence/preview-synonym-match-correct-en.png) |"
+}

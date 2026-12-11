@@ -145,6 +145,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.signalManager => copy.signalManagerTitle,
     GameDefinition.memoryReaction => copy.memoryReactionTitle,
     GameDefinition.controlCenter => copy.controlCenterTitle,
+    GameDefinition.synonymMatch => copy.synonymMatchTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -290,6 +291,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.signalManager => copy.signalManagerPlay,
     GameDefinition.memoryReaction => copy.memoryReactionPlay,
     GameDefinition.controlCenter => copy.controlCenterPlay,
+    GameDefinition.synonymMatch => copy.synonymMatchPlay,
   };
 }
 

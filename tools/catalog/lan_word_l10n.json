@@ -1,0 +1,3 @@
+{
+ "languageWord": {"en": "Word: {word}", "vi": "Từ: {word}", "meta": {"placeholders": {"word": {"type": "String"}}}}
+}

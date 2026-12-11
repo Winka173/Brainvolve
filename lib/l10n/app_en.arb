@@ -9746,5 +9746,55 @@
       }
     }
   },
-  "controlCenterHelp": "Each service runs one tick."
+  "controlCenterHelp": "Each service runs one tick.",
+  "languageContentPrompt": "Choose the content language",
+  "languageContentReview": "This word content is still awaiting native-speaker review.",
+  "synonymMatchTitle": "Synonym Match",
+  "synonymMatchPlay": "Pick the word with the same meaning",
+  "synonymMatchIntro": "Each round shows a word. Pick the one choice that means the same in everyday use. The other choices come from different meanings.",
+  "synonymMatchResult": "Synonym Match complete",
+  "synonymMatchSummary": "{correct} of {rounds} synonyms matched",
+  "@synonymMatchSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "synonymMatchScope": "{rounds} words · {choices} choices",
+  "@synonymMatchScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "choices": {
+        "type": "int"
+      }
+    }
+  },
+  "synonymMatchPrompt": "Which word means the same?",
+  "synonymMatchAnswer": "{word} means the same as {answer}.",
+  "@synonymMatchAnswer": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "languageChoiceCorrect": "Correct",
+  "languageChoiceIncorrect": "Not this one",
+  "languageWord": "Word: {word}",
+  "@languageWord": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  }
 }

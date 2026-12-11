@@ -3140,5 +3140,18 @@
   "controlCenterStatus": "Nhịp {done}/{total}",
   "controlCenterSystem": "Hệ thống {name}: tải {load}/{limit}, tăng {rate} mỗi nhịp",
   "controlCenterService": "Bảo trì {name}",
-  "controlCenterHelp": "Mỗi lần bảo trì chạy một nhịp."
+  "controlCenterHelp": "Mỗi lần bảo trì chạy một nhịp.",
+  "languageContentPrompt": "Chọn ngôn ngữ nội dung",
+  "languageContentReview": "Nội dung từ ngữ này vẫn đang chờ người bản ngữ duyệt.",
+  "synonymMatchTitle": "Ghép từ đồng nghĩa",
+  "synonymMatchPlay": "Chọn từ có cùng nghĩa",
+  "synonymMatchIntro": "Mỗi lượt hiện một từ. Hãy chọn phương án có cùng nghĩa trong cách dùng hằng ngày. Các phương án khác mang nghĩa khác.",
+  "synonymMatchResult": "Đã hoàn thành lượt ghép từ đồng nghĩa",
+  "synonymMatchSummary": "Ghép đúng {correct}/{rounds} từ đồng nghĩa",
+  "synonymMatchScope": "{rounds} từ · {choices} phương án",
+  "synonymMatchPrompt": "Từ nào cùng nghĩa?",
+  "synonymMatchAnswer": "{word} cùng nghĩa với {answer}.",
+  "languageChoiceCorrect": "Chính xác",
+  "languageChoiceIncorrect": "Chưa đúng",
+  "languageWord": "Từ: {word}"
 }
