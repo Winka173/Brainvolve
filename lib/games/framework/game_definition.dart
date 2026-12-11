@@ -101,6 +101,7 @@ import '../patterns/pattern_completion_rules.dart';
 import '../patterns/mosaic_match_rules.dart';
 import '../patterns/fractal_pattern_rules.dart';
 import '../patterns/tile_pattern_rules.dart';
+import '../patterns/visual_analogy_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1279,6 +1280,16 @@ enum GameDefinition {
     generatorVersion: TilePatternDeck.generatorVersion,
     scoreVersion: TilePatternRun.scoreVersion,
     cues: {GameCue.color, GameCue.shape, GameCue.position},
+    dailyTraining: false,
+  ),
+  visualAnalogy(
+    VisualAnalogyDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.patterns,
+    secondary: {SkillAxis.logic},
+    generatorVersion: VisualAnalogyDeck.generatorVersion,
+    scoreVersion: VisualAnalogyRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.color},
     dailyTraining: false,
   );
 

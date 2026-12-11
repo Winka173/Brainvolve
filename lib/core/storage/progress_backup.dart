@@ -192,6 +192,7 @@ import '../../games/patterns/pattern_completion_rules.dart';
 import '../../games/patterns/mosaic_match_rules.dart';
 import '../../games/patterns/fractal_pattern_rules.dart';
 import '../../games/patterns/tile_pattern_rules.dart';
+import '../../games/patterns/visual_analogy_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -213,6 +214,7 @@ import '../../games/patterns/pattern_completion_session.dart';
 import '../../games/patterns/mosaic_match_session.dart';
 import '../../games/patterns/fractal_pattern_session.dart';
 import '../../games/patterns/tile_pattern_session.dart';
+import '../../games/patterns/visual_analogy_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -377,6 +379,7 @@ final class ProgressBackup {
     Iterable<MosaicMatchSession>? mosaicMatchSessions,
     Iterable<FractalPatternSession>? fractalPatternSessions,
     Iterable<TilePatternSession>? tilePatternSessions,
+    Iterable<VisualAnalogySession>? visualAnalogySessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -496,6 +499,7 @@ final class ProgressBackup {
          mosaicMatchSessions,
          fractalPatternSessions,
          tilePatternSessions,
+         visualAnalogySessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -612,6 +616,7 @@ final class ProgressBackup {
              mosaicMatchSessions != null ||
              fractalPatternSessions != null ||
              tilePatternSessions != null ||
+             visualAnalogySessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -732,7 +737,8 @@ final class ProgressBackup {
     Iterable<PatternCompletionSession>? patternCompletionSessions,
     Iterable<MosaicMatchSession>? mosaicMatchSessions,
     Iterable<FractalPatternSession>? fractalPatternSessions,
-    Iterable<TilePatternSession>? tilePatternSessions, {
+    Iterable<TilePatternSession>? tilePatternSessions,
+    Iterable<VisualAnalogySession>? visualAnalogySessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -982,6 +988,9 @@ final class ProgressBackup {
        tilePatternSessions = tilePatternSessions == null
            ? null
            : List.unmodifiable(tilePatternSessions),
+       visualAnalogySessions = visualAnalogySessions == null
+           ? null
+           : List.unmodifiable(visualAnalogySessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1260,6 +1269,7 @@ final class ProgressBackup {
     MosaicMatchDeck.gameId,
     FractalPatternDeck.gameId,
     TilePatternDeck.gameId,
+    VisualAnalogyDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1390,6 +1400,7 @@ final class ProgressBackup {
   final List<MosaicMatchSession>? mosaicMatchSessions;
   final List<FractalPatternSession>? fractalPatternSessions;
   final List<TilePatternSession>? tilePatternSessions;
+  final List<VisualAnalogySession>? visualAnalogySessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1530,6 +1541,7 @@ final class ProgressBackup {
     MosaicMatchDeck.gameId: ?mosaicMatchSessions,
     FractalPatternDeck.gameId: ?fractalPatternSessions,
     TilePatternDeck.gameId: ?tilePatternSessions,
+    VisualAnalogyDeck.gameId: ?visualAnalogySessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1845,6 +1857,7 @@ final class ProgressBackup {
     final mosaicMatchSessions = <MosaicMatchSession>[];
     final fractalPatternSessions = <FractalPatternSession>[];
     final tilePatternSessions = <TilePatternSession>[];
+    final visualAnalogySessions = <VisualAnalogySession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -2340,6 +2353,10 @@ final class ProgressBackup {
         tilePatternSessions.add(TilePatternSession.decode(value));
         continue;
       }
+      if (value['game'] == VisualAnalogyDeck.gameId) {
+        visualAnalogySessions.add(VisualAnalogySession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -2563,6 +2580,7 @@ final class ProgressBackup {
       games.contains(MosaicMatchDeck.gameId) ? mosaicMatchSessions : null,
       games.contains(FractalPatternDeck.gameId) ? fractalPatternSessions : null,
       games.contains(TilePatternDeck.gameId) ? tilePatternSessions : null,
+      games.contains(VisualAnalogyDeck.gameId) ? visualAnalogySessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

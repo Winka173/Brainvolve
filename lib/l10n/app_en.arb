@@ -7898,5 +7898,59 @@
         "type": "String"
       }
     }
+  },
+  "visualAnalogyTitle": "Visual Analogy",
+  "visualAnalogyPlay": "Apply a shape relation to a new shape",
+  "visualAnalogyIntro": "A changes into B by turning or mirroring, and in the hardest level by a colour change too. Apply exactly the same change to C and choose the result.",
+  "visualAnalogyResult": "Visual Analogy complete",
+  "visualAnalogyScopeTurn": "{rounds} analogies · turns only",
+  "@visualAnalogyScopeTurn": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "visualAnalogyScopeMirror": "{rounds} analogies · turns and mirrors",
+  "@visualAnalogyScopeMirror": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "visualAnalogyScopeColour": "{rounds} analogies · turns, mirrors and colour",
+  "@visualAnalogyScopeColour": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "visualAnalogyPrompt": "A is to B as C is to which shape?",
+  "visualAnalogyFigure": "{colour} shape, rows {rows}",
+  "@visualAnalogyFigure": {
+    "placeholders": {
+      "colour": {
+        "type": "String"
+      },
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "visualAnalogyStatement": "A: {a}. B: {b}. C: {c}.",
+  "@visualAnalogyStatement": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      }
+    }
   }
 }

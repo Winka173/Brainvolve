@@ -2758,5 +2758,15 @@
   "tilePatternPrompt": "Viên gạch nào khớp chỗ trống?",
   "tilePatternBorder": "mép sàn, cạnh nào cũng được",
   "tilePatternGap": "Chỗ trống ở hàng {row}, cột {column}. Cạnh cần có: trên {top}, phải {right}, dưới {bottom}, trái {left}.",
-  "tilePatternTile": "Trên {top}, phải {right}, dưới {bottom}, trái {left}"
+  "tilePatternTile": "Trên {top}, phải {right}, dưới {bottom}, trái {left}",
+  "visualAnalogyTitle": "Tương tự hình ảnh",
+  "visualAnalogyPlay": "Áp dụng quan hệ hình lên hình mới",
+  "visualAnalogyIntro": "A biến thành B bằng cách xoay hoặc lật, và ở mức khó nhất còn đổi màu. Áp dụng đúng thay đổi đó lên C và chọn kết quả.",
+  "visualAnalogyResult": "Đã hoàn thành lượt tương tự hình ảnh",
+  "visualAnalogyScopeTurn": "{rounds} câu · chỉ xoay",
+  "visualAnalogyScopeMirror": "{rounds} câu · xoay và lật",
+  "visualAnalogyScopeColour": "{rounds} câu · xoay, lật và đổi màu",
+  "visualAnalogyPrompt": "A với B giống như C với hình nào?",
+  "visualAnalogyFigure": "hình màu {colour}, các hàng {rows}",
+  "visualAnalogyStatement": "A: {a}. B: {b}. C: {c}."
 }

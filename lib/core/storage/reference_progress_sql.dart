@@ -776,6 +776,12 @@ final _tilePatternSessions = _ReferenceSessions(
   const TilePatternConflict(),
 );
 
+final _visualAnalogySessions = _ReferenceSessions(
+  VisualAnalogyDeck.gameId,
+  VisualAnalogySession.decode,
+  const VisualAnalogyConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

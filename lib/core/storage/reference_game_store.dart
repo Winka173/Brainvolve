@@ -5587,6 +5587,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _tilePatternSessions.discard(db, session));
 
   @override
+  Future<VisualAnalogySession?> activeVisualAnalogy() async =>
+      _visualAnalogySessions.active(await _connect());
+
+  @override
+  Future<VisualAnalogySession?> latestVisualAnalogy() async =>
+      _visualAnalogySessions.latest(await _connect());
+
+  @override
+  Future<VisualAnalogySession> startVisualAnalogy({
+    required int seed,
+    required VisualAnalogyTier tier,
+  }) => _transaction(
+    (db) => _visualAnalogySessions.begin(
+      db,
+      (id) => VisualAnalogySession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<VisualAnalogySession> saveVisualAnalogy(
+    VisualAnalogySession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _visualAnalogySessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<VisualAnalogySession> saveVisualAnalogyTime(
+    VisualAnalogySession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _visualAnalogySessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardVisualAnalogy(VisualAnalogySession session) =>
+      _transaction((db) => _visualAnalogySessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

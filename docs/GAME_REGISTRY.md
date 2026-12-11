@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Ninety premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 40 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Ninety-one premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 39 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -98,6 +98,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | PAT07 | Patterns | Mosaic Match | Premium, locked | Turn diagonal tiles until a mosaic matches a target, or its mirror image in Advanced. |
 | PAT08 | Patterns | Fractal Pattern | Premium, locked | Choose the next step of a pattern that grows by replacing every cell with a stated motif. |
 | PAT09 | Patterns | Tile Pattern | Premium, locked | Choose the edge-matching tile that fits a gap in a tessellated floor. |
+| PAT10 | Patterns | Visual Analogy | Premium, locked | Apply the turn, mirror and colour change that takes A to B to a new shape C. |
 | MUL09 | Multitasking | Task Switching | Free | Classify numbers under two explicitly cued rules with separate accuracy for changed and repeated rules. |
 | LAN02 | Language | Anagram | Free | Rearrange every letter in a scrambled tray and accept each intended word of the same grapheme multiset. |
 | MEM04 | Memory | Object Recall | Premium, locked | Study exact illustrated objects, then select them from a mix of familiar and near-match choices. |
@@ -681,6 +682,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## PAT10 Visual Analogy
+
+- A changes into B by a turn or mirror, and in Advanced by a colour change as well. The player applies exactly the same change to C and chooses the result. A and C are asymmetric five-cell shapes from different families, so exactly one rotation or reflection takes A to B, and the answer cannot be read off B. Starter uses turns only, Standard adds mirrors, and Advanced adds the colour change, over 8, 10 and 12 analogies with 3, 4 and 4 choices. Distractors come from plausible mistakes: C under another turn or mirror, the right shape without the colour change, and B copied. Options are distinct, and exactly one repeats the relation. [Matrix oracle](../test/visual_analogy_rules_test.dart)
+- A screen reader hears A, B and C, and every option, as a colour and rows of filled cells. Score v1 is the percentage of analogies solved. v18 restores answered analogies and the open one. [Transfer](../test/visual_analogy_storage_test.dart)
+- Chrome inferred the unique turn or mirror and colour change from twelve announced Advanced analogies, applied it to C, found exactly one match each time, chose one by keyboard and scored 92/100 after a deliberate miss. Reload restored the reviewed analogy. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Completed analogy](audit-evidence/preview-visual-analogy-correct-en.png)
 
 ## PAT09 Tile Pattern
 

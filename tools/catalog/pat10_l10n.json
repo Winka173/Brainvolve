@@ -1,0 +1,74 @@
+{
+ "visualAnalogyTitle": {
+  "en": "Visual Analogy",
+  "vi": "Tương tự hình ảnh"
+ },
+ "visualAnalogyPlay": {
+  "en": "Apply a shape relation to a new shape",
+  "vi": "Áp dụng quan hệ hình lên hình mới"
+ },
+ "visualAnalogyIntro": {
+  "en": "A changes into B by turning or mirroring, and in the hardest level by a colour change too. Apply exactly the same change to C and choose the result.",
+  "vi": "A biến thành B bằng cách xoay hoặc lật, và ở mức khó nhất còn đổi màu. Áp dụng đúng thay đổi đó lên C và chọn kết quả."
+ },
+ "visualAnalogyResult": {
+  "en": "Visual Analogy complete",
+  "vi": "Đã hoàn thành lượt tương tự hình ảnh"
+ },
+ "visualAnalogyScopeTurn": {
+  "en": "{rounds} analogies · turns only",
+  "vi": "{rounds} câu · chỉ xoay",
+  "args": [
+   "rounds"
+  ]
+ },
+ "visualAnalogyScopeMirror": {
+  "en": "{rounds} analogies · turns and mirrors",
+  "vi": "{rounds} câu · xoay và lật",
+  "args": [
+   "rounds"
+  ]
+ },
+ "visualAnalogyScopeColour": {
+  "en": "{rounds} analogies · turns, mirrors and colour",
+  "vi": "{rounds} câu · xoay, lật và đổi màu",
+  "args": [
+   "rounds"
+  ]
+ },
+ "visualAnalogyPrompt": {
+  "en": "A is to B as C is to which shape?",
+  "vi": "A với B giống như C với hình nào?"
+ },
+ "visualAnalogyFigure": {
+  "en": "{colour} shape, rows {rows}",
+  "vi": "hình màu {colour}, các hàng {rows}",
+  "meta": {
+   "placeholders": {
+    "colour": {
+     "type": "String"
+    },
+    "rows": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "visualAnalogyStatement": {
+  "en": "A: {a}. B: {b}. C: {c}.",
+  "vi": "A: {a}. B: {b}. C: {c}.",
+  "meta": {
+   "placeholders": {
+    "a": {
+     "type": "String"
+    },
+    "b": {
+     "type": "String"
+    },
+    "c": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}
