@@ -2647,5 +2647,19 @@
   "numberRushEven": "Tìm số chẵn.",
   "numberRushMultiple": "Tìm bội của {value}.",
   "numberRushPrime": "Tìm số nguyên tố.",
-  "numberRushSquare": "Tìm số chính phương."
+  "numberRushSquare": "Tìm số chính phương.",
+  "directionRushTitle": "Phản xạ hướng",
+  "directionRushPlay": "Trả lời theo mũi tên giữa, không theo vị trí",
+  "directionRushIntro": "Trả lời theo hướng của mũi tên ở giữa. Bỏ qua vị trí xuất hiện và, ở mức cao hơn, các mũi tên hai bên.",
+  "directionRushResult": "Đã hoàn thành lượt phản xạ hướng",
+  "directionRushScope": "{blocks} lượt · mỗi lượt {items} mũi tên · {directions} hướng · {seconds} giây mỗi mũi tên khi tính giờ",
+  "directionRushItem": "Mũi tên giữa chỉ {direction}, hiện ở {place}.",
+  "directionRushFlankers": "Mũi tên hai bên chỉ {direction}.",
+  "directionRushUp": "lên",
+  "directionRushRight": "phải",
+  "directionRushDown": "xuống",
+  "directionRushLeft": "trái",
+  "directionRushPlaceLeft": "bên trái",
+  "directionRushPlaceCentre": "chính giữa",
+  "directionRushPlaceRight": "bên phải"
 }

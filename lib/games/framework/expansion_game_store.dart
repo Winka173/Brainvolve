@@ -88,6 +88,7 @@ import '../speed/symbol_sprint_session.dart';
 import '../speed/flash_compare_session.dart';
 import '../speed/speed_decision_session.dart';
 import '../speed/number_rush_session.dart';
+import '../speed/direction_rush_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -192,4 +193,5 @@ abstract interface class ExpansionGameStore
         SymbolSprintStore,
         FlashCompareStore,
         SpeedDecisionStore,
-        NumberRushStore {}
+        NumberRushStore,
+        DirectionRushStore {}

@@ -18,11 +18,22 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 81,
+    "implementedPremiumGamesAwaitingAccess": 82,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "SPD09",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "source": "lib/games/speed/direction_rush_screen.dart",
+      "evidence": "GAME_REGISTRY.md#spd09-direction-rush",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
     {
       "id": "SPD08",
       "access": "premium",
@@ -1194,10 +1205,10 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 616,
+    "automatedTestsPassed": 620,
     "latestVerificationDate": "2026-12-11",
     "generatedBoardsChecked": 15225,
-    "generatedDecksChecked": 300000,
+    "generatedDecksChecked": 303000,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
@@ -1306,7 +1317,8 @@
       "SPD05": {"hit": 52, "found": 52},
       "SPD06": {"hit": 54, "found": 56},
       "SPD07": {"hit": 71, "found": 71},
-      "SPD08": {"hit": 52, "found": 52}
+      "SPD08": {"hit": 52, "found": 52},
+      "SPD09": {"hit": 44, "found": 44}
     },
     "sharedCueRecallLineCoverage": {"hit": 54, "found": 55},
     "pureDomainCoverage": {
@@ -1453,7 +1465,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All 25 required free games are playable with Free Play and Practice. Eighty-one premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. Gameplay implementation remains for 49 premium games. Local Daily Training supports nine. No game has production acceptance.",
+      "evidence": "All 25 required free games are playable with Free Play and Practice. Eighty-two premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. Gameplay implementation remains for 48 premium games. Local Daily Training supports nine. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -1525,7 +1537,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "616 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Eighty-one premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "620 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Eighty-two premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -1990,5 +2002,5 @@
     "details": "Use the verified 10001-session boundary, with assessed sessions, unfinished games, Garden and progression. Design bounded raw backup parts as a validated set with a transactional restore. Numbered score-history CSV and JSON export has independent verification under AUD-044.",
     "handoff": "NEXT_ACTIONS.md"
   },
-  "nextCatalogTask": {"id": "SPD09", "title": "Direction Rush", "handoff": "NEXT_ACTIONS.md"}
+  "nextCatalogTask": {"id": "SPD10", "title": "Reflex Switch", "handoff": "NEXT_ACTIONS.md"}
 }

@@ -1,0 +1,92 @@
+{
+ "directionRushTitle": {
+  "en": "Direction Rush",
+  "vi": "Phản xạ hướng"
+ },
+ "directionRushPlay": {
+  "en": "Answer the middle arrow, not its place",
+  "vi": "Trả lời theo mũi tên giữa, không theo vị trí"
+ },
+ "directionRushIntro": {
+  "en": "Answer the way the middle arrow points. Ignore where it appears and, at higher levels, the side arrows around it.",
+  "vi": "Trả lời theo hướng của mũi tên ở giữa. Bỏ qua vị trí xuất hiện và, ở mức cao hơn, các mũi tên hai bên."
+ },
+ "directionRushResult": {
+  "en": "Direction Rush complete",
+  "vi": "Đã hoàn thành lượt phản xạ hướng"
+ },
+ "directionRushScope": {
+  "en": "{blocks} blocks · {items} arrows each · {directions} directions · {seconds} s per arrow when timed",
+  "vi": "{blocks} lượt · mỗi lượt {items} mũi tên · {directions} hướng · {seconds} giây mỗi mũi tên khi tính giờ",
+  "meta": {
+   "placeholders": {
+    "blocks": {
+     "type": "int"
+    },
+    "items": {
+     "type": "int"
+    },
+    "directions": {
+     "type": "int"
+    },
+    "seconds": {
+     "type": "double",
+     "format": "decimalPattern"
+    }
+   }
+  }
+ },
+ "directionRushItem": {
+  "en": "Middle arrow points {direction}, shown on the {place}.",
+  "vi": "Mũi tên giữa chỉ {direction}, hiện ở {place}.",
+  "meta": {
+   "placeholders": {
+    "direction": {
+     "type": "String"
+    },
+    "place": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "directionRushFlankers": {
+  "en": "Side arrows point {direction}.",
+  "vi": "Mũi tên hai bên chỉ {direction}.",
+  "meta": {
+   "placeholders": {
+    "direction": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "directionRushUp": {
+  "en": "up",
+  "vi": "lên"
+ },
+ "directionRushRight": {
+  "en": "right",
+  "vi": "phải"
+ },
+ "directionRushDown": {
+  "en": "down",
+  "vi": "xuống"
+ },
+ "directionRushLeft": {
+  "en": "left",
+  "vi": "trái"
+ },
+ "directionRushPlaceLeft": {
+  "en": "left side",
+  "vi": "bên trái"
+ },
+ "directionRushPlaceCentre": {
+  "en": "centre",
+  "vi": "chính giữa"
+ },
+ "directionRushPlaceRight": {
+  "en": "right side",
+  "vi": "bên phải"
+ }
+}

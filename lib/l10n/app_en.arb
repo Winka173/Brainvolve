@@ -7424,5 +7424,53 @@
     }
   },
   "numberRushPrime": "Find the prime number.",
-  "numberRushSquare": "Find the perfect square."
+  "numberRushSquare": "Find the perfect square.",
+  "directionRushTitle": "Direction Rush",
+  "directionRushPlay": "Answer the middle arrow, not its place",
+  "directionRushIntro": "Answer the way the middle arrow points. Ignore where it appears and, at higher levels, the side arrows around it.",
+  "directionRushResult": "Direction Rush complete",
+  "directionRushScope": "{blocks} blocks · {items} arrows each · {directions} directions · {seconds} s per arrow when timed",
+  "@directionRushScope": {
+    "placeholders": {
+      "blocks": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      },
+      "directions": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "directionRushItem": "Middle arrow points {direction}, shown on the {place}.",
+  "@directionRushItem": {
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "directionRushFlankers": "Side arrows point {direction}.",
+  "@directionRushFlankers": {
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "directionRushUp": "up",
+  "directionRushRight": "right",
+  "directionRushDown": "down",
+  "directionRushLeft": "left",
+  "directionRushPlaceLeft": "left side",
+  "directionRushPlaceCentre": "centre",
+  "directionRushPlaceRight": "right side"
 }

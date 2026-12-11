@@ -5077,6 +5077,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _numberRushSessions.discard(db, session));
 
   @override
+  Future<DirectionRushSession?> activeDirectionRush() async =>
+      _directionRushSessions.active(await _connect());
+
+  @override
+  Future<DirectionRushSession?> latestDirectionRush() async =>
+      _directionRushSessions.latest(await _connect());
+
+  @override
+  Future<DirectionRushSession> startDirectionRush({
+    required int seed,
+    required DirectionRushTier tier,
+    required TimedChoiceMode mode,
+  }) => _transaction(
+    (db) => _directionRushSessions.begin(
+      db,
+      (id) => DirectionRushSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        mode: mode,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<DirectionRushSession> saveDirectionRush(
+    DirectionRushSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _directionRushSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<DirectionRushSession> saveDirectionRushTime(
+    DirectionRushSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _directionRushSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardDirectionRush(DirectionRushSession session) =>
+      _transaction((db) => _directionRushSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

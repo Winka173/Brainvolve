@@ -722,6 +722,12 @@ final _numberRushSessions = _ReferenceSessions(
   const NumberRushConflict(),
 );
 
+final _directionRushSessions = _ReferenceSessions(
+  DirectionRushDeck.gameId,
+  DirectionRushSession.decode,
+  const DirectionRushConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
