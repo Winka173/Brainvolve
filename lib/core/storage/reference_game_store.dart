@@ -7341,6 +7341,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _sentenceOrderSessions.discard(db, session));
 
   @override
+  Future<MissingWordSession?> activeMissingWord() async =>
+      _missingWordSessions.active(await _connect());
+
+  @override
+  Future<MissingWordSession?> latestMissingWord() async =>
+      _missingWordSessions.latest(await _connect());
+
+  @override
+  Future<MissingWordSession> startMissingWord({
+    required int seed,
+    required MissingWordTier tier,
+  }) => _transaction(
+    (db) => _missingWordSessions.begin(
+      db,
+      (id) => MissingWordSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<MissingWordSession> saveMissingWord(
+    MissingWordSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _missingWordSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<MissingWordSession> saveMissingWordTime(
+    MissingWordSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _missingWordSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardMissingWord(MissingWordSession session) =>
+      _transaction((db) => _missingWordSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

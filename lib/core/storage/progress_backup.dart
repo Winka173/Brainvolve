@@ -223,6 +223,7 @@ import '../../games/language/synonym_match_rules.dart';
 import '../../games/language/antonym_match_rules.dart';
 import '../../games/language/word_association_rules.dart';
 import '../../games/language/sentence_order_rules.dart';
+import '../../games/language/missing_word_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -275,6 +276,7 @@ import '../../games/language/synonym_match_session.dart';
 import '../../games/language/antonym_match_session.dart';
 import '../../games/language/word_association_session.dart';
 import '../../games/language/sentence_order_session.dart';
+import '../../games/language/missing_word_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -470,6 +472,7 @@ final class ProgressBackup {
     Iterable<AntonymMatchSession>? antonymMatchSessions,
     Iterable<WordAssociationSession>? wordAssociationSessions,
     Iterable<SentenceOrderSession>? sentenceOrderSessions,
+    Iterable<MissingWordSession>? missingWordSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -620,6 +623,7 @@ final class ProgressBackup {
          antonymMatchSessions,
          wordAssociationSessions,
          sentenceOrderSessions,
+         missingWordSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -767,6 +771,7 @@ final class ProgressBackup {
              antonymMatchSessions != null ||
              wordAssociationSessions != null ||
              sentenceOrderSessions != null ||
+             missingWordSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -918,7 +923,8 @@ final class ProgressBackup {
     Iterable<SynonymMatchSession>? synonymMatchSessions,
     Iterable<AntonymMatchSession>? antonymMatchSessions,
     Iterable<WordAssociationSession>? wordAssociationSessions,
-    Iterable<SentenceOrderSession>? sentenceOrderSessions, {
+    Iterable<SentenceOrderSession>? sentenceOrderSessions,
+    Iterable<MissingWordSession>? missingWordSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -1261,6 +1267,9 @@ final class ProgressBackup {
        sentenceOrderSessions = sentenceOrderSessions == null
            ? null
            : List.unmodifiable(sentenceOrderSessions),
+       missingWordSessions = missingWordSessions == null
+           ? null
+           : List.unmodifiable(missingWordSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1570,6 +1579,7 @@ final class ProgressBackup {
     AntonymMatchDeck.gameId,
     WordAssociationDeck.gameId,
     SentenceOrderDeck.gameId,
+    MissingWordDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1731,6 +1741,7 @@ final class ProgressBackup {
   final List<AntonymMatchSession>? antonymMatchSessions;
   final List<WordAssociationSession>? wordAssociationSessions;
   final List<SentenceOrderSession>? sentenceOrderSessions;
+  final List<MissingWordSession>? missingWordSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1902,6 +1913,7 @@ final class ProgressBackup {
     AntonymMatchDeck.gameId: ?antonymMatchSessions,
     WordAssociationDeck.gameId: ?wordAssociationSessions,
     SentenceOrderDeck.gameId: ?sentenceOrderSessions,
+    MissingWordDeck.gameId: ?missingWordSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -2248,6 +2260,7 @@ final class ProgressBackup {
     final antonymMatchSessions = <AntonymMatchSession>[];
     final wordAssociationSessions = <WordAssociationSession>[];
     final sentenceOrderSessions = <SentenceOrderSession>[];
+    final missingWordSessions = <MissingWordSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -2867,6 +2880,10 @@ final class ProgressBackup {
         sentenceOrderSessions.add(SentenceOrderSession.decode(value));
         continue;
       }
+      if (value['game'] == MissingWordDeck.gameId) {
+        missingWordSessions.add(MissingWordSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -3131,6 +3148,7 @@ final class ProgressBackup {
           ? wordAssociationSessions
           : null,
       games.contains(SentenceOrderDeck.gameId) ? sentenceOrderSessions : null,
+      games.contains(MissingWordDeck.gameId) ? missingWordSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

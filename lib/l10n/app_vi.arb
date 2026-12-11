@@ -3184,5 +3184,13 @@
   "sentenceOrderHelp": "Chạm vào các cụm từ theo đúng thứ tự.",
   "sentenceOrderUndo": "Bỏ cụm vừa chọn",
   "sentenceOrderCheck": "Kiểm tra câu",
-  "sentenceOrderAccepted": "Được chấp nhận: {orders}"
+  "sentenceOrderAccepted": "Được chấp nhận: {orders}",
+  "missingWordTitle": "Điền từ còn thiếu",
+  "missingWordPlay": "Điền vào chỗ trống phù hợp với câu",
+  "missingWordIntro": "Mỗi câu có một chỗ trống. Hãy chọn từ phù hợp về nghĩa và ngữ pháp. Các phương án khác rõ ràng không phù hợp.",
+  "missingWordResult": "Đã hoàn thành lượt điền từ",
+  "missingWordSummary": "Điền đúng {correct}/{rounds} chỗ trống",
+  "missingWordScope": "{rounds} câu · {choices} phương án",
+  "missingWordPrompt": "Từ nào điền vào chỗ trống?",
+  "missingWordAnswer": "Câu đầy đủ: {sentence}"
 }

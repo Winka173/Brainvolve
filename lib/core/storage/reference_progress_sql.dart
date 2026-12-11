@@ -962,6 +962,12 @@ final _sentenceOrderSessions = _ReferenceSessions(
   const SentenceOrderConflict(),
 );
 
+final _missingWordSessions = _ReferenceSessions(
+  MissingWordDeck.gameId,
+  MissingWordSession.decode,
+  const MissingWordConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

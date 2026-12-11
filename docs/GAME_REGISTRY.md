@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred twenty-one premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 9 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred twenty-two premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 8 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -150,6 +150,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LAN04 | Language | Antonym Match | Premium, locked | Pick the word with the opposite everyday meaning, from authored English or Vietnamese pairs awaiting native review. |
 | LAN05 | Language | Word Association | Premium, locked | Complete an explicitly stated relation between words, from authored English or Vietnamese facts awaiting native review. |
 | LAN06 | Language | Sentence Order | Premium, locked | Rebuild sentences from fragments, accepting every authored valid order, in English or Vietnamese awaiting native review. |
+| LAN07 | Language | Missing Word | Premium, locked | Fill a sentence gap with the one fitting word, from authored English or Vietnamese items awaiting native review. |
 
 ## MEM01 Memory Grid
 
@@ -712,6 +713,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## LAN07 Missing Word
+
+- The player chooses the content language first, then fills each sentence's single gap with the word that fits its meaning and grammar. Starter, Standard and Advanced use 8, 10 and 12 sentences with 3, 4 and 4 choices. Each of the 20 authored sentences per language has one answer and three authored distractors chosen to clearly not fit, and choices come only from that sentence's own list. The content still needs independent native-speaker review before production; the screen says so. [Content and deck checks](../test/missing_word_rules_test.dart)
+- A screen reader hears the sentence with its gap and each choice, and review reads the completed sentence. Score v1 is the percentage of gaps filled. v18 restores the content language and answers. [Transfer](../test/missing_word_storage_test.dart)
+- Chrome filled twelve announced Advanced English gaps from answers read independently from the content file, chose once by keyboard, and scored 92/100 after a deliberate miss. Reload restored the round. Vietnamese practice at 200% in the dark theme used the Vietnamese answers, and Android release locking passed. [Filled gap](audit-evidence/preview-missing-word-correct-en.png)
 
 ## LAN06 Sentence Order
 

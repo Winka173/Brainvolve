@@ -9938,5 +9938,40 @@
         "type": "String"
       }
     }
+  },
+  "missingWordTitle": "Missing Word",
+  "missingWordPlay": "Fill the gap that fits the sentence",
+  "missingWordIntro": "Each sentence has one gap. Pick the word that fits its meaning and grammar. The other choices clearly do not fit.",
+  "missingWordResult": "Missing Word complete",
+  "missingWordSummary": "{correct} of {rounds} gaps filled",
+  "@missingWordSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "missingWordScope": "{rounds} sentences · {choices} choices",
+  "@missingWordScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "choices": {
+        "type": "int"
+      }
+    }
+  },
+  "missingWordPrompt": "Which word fills the gap?",
+  "missingWordAnswer": "Complete: {sentence}",
+  "@missingWordAnswer": {
+    "placeholders": {
+      "sentence": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -1,0 +1,49 @@
+{
+ "missingWordTitle": {
+  "en": "Missing Word",
+  "vi": "Điền từ còn thiếu"
+ },
+ "missingWordPlay": {
+  "en": "Fill the gap that fits the sentence",
+  "vi": "Điền vào chỗ trống phù hợp với câu"
+ },
+ "missingWordIntro": {
+  "en": "Each sentence has one gap. Pick the word that fits its meaning and grammar. The other choices clearly do not fit.",
+  "vi": "Mỗi câu có một chỗ trống. Hãy chọn từ phù hợp về nghĩa và ngữ pháp. Các phương án khác rõ ràng không phù hợp."
+ },
+ "missingWordResult": {
+  "en": "Missing Word complete",
+  "vi": "Đã hoàn thành lượt điền từ"
+ },
+ "missingWordSummary": {
+  "en": "{correct} of {rounds} gaps filled",
+  "vi": "Điền đúng {correct}/{rounds} chỗ trống",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "missingWordScope": {
+  "en": "{rounds} sentences · {choices} choices",
+  "vi": "{rounds} câu · {choices} phương án",
+  "args": [
+   "rounds",
+   "choices"
+  ]
+ },
+ "missingWordPrompt": {
+  "en": "Which word fills the gap?",
+  "vi": "Từ nào điền vào chỗ trống?"
+ },
+ "missingWordAnswer": {
+  "en": "Complete: {sentence}",
+  "vi": "Câu đầy đủ: {sentence}",
+  "meta": {
+   "placeholders": {
+    "sentence": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}
