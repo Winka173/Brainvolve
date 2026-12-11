@@ -226,6 +226,7 @@ import '../../games/language/antonym_match_rules.dart';
 import '../../games/language/word_association_rules.dart';
 import '../../games/language/sentence_order_rules.dart';
 import '../../games/language/missing_word_rules.dart';
+import '../../games/language/reading_sprint_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -279,6 +280,7 @@ import '../../games/language/antonym_match_session.dart';
 import '../../games/language/word_association_session.dart';
 import '../../games/language/sentence_order_session.dart';
 import '../../games/language/missing_word_session.dart';
+import '../../games/language/reading_sprint_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -628,6 +630,7 @@ final class MemorySqlStore
       wordAssociationSessions: await _wordAssociationSessions.export(db),
       sentenceOrderSessions: await _sentenceOrderSessions.export(db),
       missingWordSessions: await _missingWordSessions.export(db),
+      readingSprintSessions: await _readingSprintSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -1368,6 +1371,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<MissingWordSession>,
     );
+    final readingSprint = await _readingSprintSessions.restore(
+      db,
+      backup.readingSprintSessions,
+      mode,
+      _shouldAdvanceOrdered<ReadingSprintSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1692,6 +1701,7 @@ final class MemorySqlStore
       wordAssociation,
       sentenceOrder,
       missingWord,
+      readingSprint,
       dual,
       assessment,
     ];

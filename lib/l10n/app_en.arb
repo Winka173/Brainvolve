@@ -9973,5 +9973,48 @@
         "type": "String"
       }
     }
+  },
+  "readingSprintTitle": "Reading Sprint",
+  "readingSprintPlay": "Read a short passage and answer from it",
+  "readingSprintIntro": "Read each short passage, then answer the question about it. Every answer is stated in the passage. Accuracy is scored; your active time is recorded separately in history.",
+  "readingSprintResult": "Reading Sprint complete",
+  "readingSprintSummary": "{correct} of {rounds} questions answered",
+  "@readingSprintSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "readingSprintScope": "{rounds} questions · {choices} choices",
+  "@readingSprintScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "choices": {
+        "type": "int"
+      }
+    }
+  },
+  "readingSprintPrompt": "Answer from the passage",
+  "readingSprintPassage": "{text}",
+  "@readingSprintPassage": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "readingSprintAnswer": "The passage says: {answer}.",
+  "@readingSprintAnswer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
   }
 }

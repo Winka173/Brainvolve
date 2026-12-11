@@ -3192,5 +3192,14 @@
   "missingWordSummary": "Điền đúng {correct}/{rounds} chỗ trống",
   "missingWordScope": "{rounds} câu · {choices} phương án",
   "missingWordPrompt": "Từ nào điền vào chỗ trống?",
-  "missingWordAnswer": "Câu đầy đủ: {sentence}"
+  "missingWordAnswer": "Câu đầy đủ: {sentence}",
+  "readingSprintTitle": "Đọc nhanh",
+  "readingSprintPlay": "Đọc đoạn văn ngắn và trả lời theo đó",
+  "readingSprintIntro": "Đọc từng đoạn văn ngắn rồi trả lời câu hỏi về nó. Mọi câu trả lời đều có trong đoạn văn. Độ chính xác được chấm điểm; thời gian luyện tập được ghi riêng trong lịch sử.",
+  "readingSprintResult": "Đã hoàn thành lượt đọc nhanh",
+  "readingSprintSummary": "Trả lời đúng {correct}/{rounds} câu hỏi",
+  "readingSprintScope": "{rounds} câu hỏi · {choices} phương án",
+  "readingSprintPrompt": "Trả lời theo đoạn văn",
+  "readingSprintPassage": "{text}",
+  "readingSprintAnswer": "Đoạn văn nói: {answer}."
 }

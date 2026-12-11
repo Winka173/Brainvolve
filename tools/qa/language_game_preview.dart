@@ -3,6 +3,7 @@ import 'package:cognivia/games/language/antonym_match_screen.dart';
 import 'package:cognivia/games/language/word_association_screen.dart';
 import 'package:cognivia/games/language/sentence_order_screen.dart';
 import 'package:cognivia/games/language/missing_word_screen.dart';
+import 'package:cognivia/games/language/reading_sprint_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -17,6 +18,7 @@ void main() => runPremiumGamePreview(
     'LAN05' => WordAssociationScreen(initialSeed: 61, store: store),
     'LAN06' => SentenceOrderScreen(initialSeed: 61, store: store),
     'LAN07' => MissingWordScreen(initialSeed: 61, store: store),
+    'LAN08' => ReadingSprintScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(
       game,
       'game',

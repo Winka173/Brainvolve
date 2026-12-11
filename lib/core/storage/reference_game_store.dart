@@ -7397,6 +7397,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _missingWordSessions.discard(db, session));
 
   @override
+  Future<ReadingSprintSession?> activeReadingSprint() async =>
+      _readingSprintSessions.active(await _connect());
+
+  @override
+  Future<ReadingSprintSession?> latestReadingSprint() async =>
+      _readingSprintSessions.latest(await _connect());
+
+  @override
+  Future<ReadingSprintSession> startReadingSprint({
+    required int seed,
+    required ReadingSprintTier tier,
+  }) => _transaction(
+    (db) => _readingSprintSessions.begin(
+      db,
+      (id) => ReadingSprintSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<ReadingSprintSession> saveReadingSprint(
+    ReadingSprintSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _readingSprintSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<ReadingSprintSession> saveReadingSprintTime(
+    ReadingSprintSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _readingSprintSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardReadingSprint(ReadingSprintSession session) =>
+      _transaction((db) => _readingSprintSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

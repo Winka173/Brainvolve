@@ -968,6 +968,12 @@ final _missingWordSessions = _ReferenceSessions(
   const MissingWordConflict(),
 );
 
+final _readingSprintSessions = _ReferenceSessions(
+  ReadingSprintDeck.gameId,
+  ReadingSprintSession.decode,
+  const ReadingSprintConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

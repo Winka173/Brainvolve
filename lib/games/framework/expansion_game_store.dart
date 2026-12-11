@@ -129,6 +129,7 @@ import '../language/antonym_match_session.dart';
 import '../language/word_association_session.dart';
 import '../language/sentence_order_session.dart';
 import '../language/missing_word_session.dart';
+import '../language/reading_sprint_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -274,4 +275,5 @@ abstract interface class ExpansionGameStore
         AntonymMatchStore,
         WordAssociationStore,
         SentenceOrderStore,
-        MissingWordStore {}
+        MissingWordStore,
+        ReadingSprintStore {}

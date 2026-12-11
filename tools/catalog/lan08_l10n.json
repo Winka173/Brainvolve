@@ -1,0 +1,60 @@
+{
+ "readingSprintTitle": {
+  "en": "Reading Sprint",
+  "vi": "Đọc nhanh"
+ },
+ "readingSprintPlay": {
+  "en": "Read a short passage and answer from it",
+  "vi": "Đọc đoạn văn ngắn và trả lời theo đó"
+ },
+ "readingSprintIntro": {
+  "en": "Read each short passage, then answer the question about it. Every answer is stated in the passage. Accuracy is scored; your active time is recorded separately in history.",
+  "vi": "Đọc từng đoạn văn ngắn rồi trả lời câu hỏi về nó. Mọi câu trả lời đều có trong đoạn văn. Độ chính xác được chấm điểm; thời gian luyện tập được ghi riêng trong lịch sử."
+ },
+ "readingSprintResult": {
+  "en": "Reading Sprint complete",
+  "vi": "Đã hoàn thành lượt đọc nhanh"
+ },
+ "readingSprintSummary": {
+  "en": "{correct} of {rounds} questions answered",
+  "vi": "Trả lời đúng {correct}/{rounds} câu hỏi",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "readingSprintScope": {
+  "en": "{rounds} questions · {choices} choices",
+  "vi": "{rounds} câu hỏi · {choices} phương án",
+  "args": [
+   "rounds",
+   "choices"
+  ]
+ },
+ "readingSprintPrompt": {
+  "en": "Answer from the passage",
+  "vi": "Trả lời theo đoạn văn"
+ },
+ "readingSprintPassage": {
+  "en": "{text}",
+  "vi": "{text}",
+  "meta": {
+   "placeholders": {
+    "text": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "readingSprintAnswer": {
+  "en": "The passage says: {answer}.",
+  "vi": "Đoạn văn nói: {answer}.",
+  "meta": {
+   "placeholders": {
+    "answer": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

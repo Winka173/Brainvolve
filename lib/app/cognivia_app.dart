@@ -552,6 +552,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
     GameDefinition.wordAssociation ||
     GameDefinition.sentenceOrder ||
     GameDefinition.missingWord ||
+    GameDefinition.readingSprint ||
     GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
     GameDefinition.taskSwitching => TaskSwitchingScreen(
       initialSeed: _seed(SwitchingDeck.maxSeed),

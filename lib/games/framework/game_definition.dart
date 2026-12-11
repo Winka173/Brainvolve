@@ -133,6 +133,7 @@ import '../language/antonym_match_rules.dart';
 import '../language/word_association_rules.dart';
 import '../language/sentence_order_rules.dart';
 import '../language/missing_word_rules.dart';
+import '../language/reading_sprint_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1630,6 +1631,16 @@ enum GameDefinition {
     secondary: {SkillAxis.logic},
     generatorVersion: MissingWordDeck.generatorVersion,
     scoreVersion: MissingWordRun.scoreVersion,
+    cues: {GameCue.word},
+    dailyTraining: false,
+  ),
+  readingSprint(
+    ReadingSprintDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.language,
+    secondary: {SkillAxis.speed},
+    generatorVersion: ReadingSprintDeck.generatorVersion,
+    scoreVersion: ReadingSprintRun.scoreVersion,
     cues: {GameCue.word},
     dailyTraining: false,
   );

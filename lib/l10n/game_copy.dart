@@ -150,6 +150,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.wordAssociation => copy.wordAssociationTitle,
     GameDefinition.sentenceOrder => copy.sentenceOrderTitle,
     GameDefinition.missingWord => copy.missingWordTitle,
+    GameDefinition.readingSprint => copy.readingSprintTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -300,6 +301,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.wordAssociation => copy.wordAssociationPlay,
     GameDefinition.sentenceOrder => copy.sentenceOrderPlay,
     GameDefinition.missingWord => copy.missingWordPlay,
+    GameDefinition.readingSprint => copy.readingSprintPlay,
   };
 }
 
