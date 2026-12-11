@@ -58,6 +58,20 @@ Wire it in every place below. `test/game_catalog_test.dart` fails if the catalog
 - `handoff.py` refreshes the counts and next task in `docs/IMPLEMENTATION_HANDOFF.md`.
 - The earlier `<id>_*.json` files are working examples. Run Python with `-X utf8` on Windows.
 
+### Per-game loop (used for SPA09–SPA13)
+1. Write `<id>_rules.dart` (deck, run, `generatorVersion`, `scoreVersion`, bounded actions), copy a matching `<id>_session.dart` with `sed`, then write `<id>_screen.dart` on top of `ChoiceTrainingScreen` + `BufferedRoundInput`.
+2. Run `wire.py`, add the `GameDefinition` entry and preview case, run `arb_add.py`, `flutter gen-l10n`, `dart format lib`, analyze.
+3. Write tests: rules with an independent oracle over 3,000 seeded decks, screen (Vietnamese, 200%, dark, 320 px), storage (v18 round trip, history score).
+4. Write the Chrome harness by copying a recent `tools/qa/<id>_smoke.py`. Build the preview with `flutter build web --debug --no-pub --no-web-resources-cdn --target tools/qa/<family>_game_preview.dart --output build/qa-<family>-preview-web` and look at the PNGs.
+5. Android lock: `emulator -avd HandyBookmark_Final_API35 -port 5558 -no-snapshot-save -no-audio -no-window`, build the release APK, `adb -s emulator-5558 install -r ...`, then run `python -X utf8 tools/qa/<id>_smoke.py --emulator emulator-5558`. Dismiss crash dialogs from other apps if they cover the screen.
+6. Run the full suite with coverage, then `closeout.py`, `handoff.py`, the catalog test, commit and push.
+
+### Gotchas
+- A custom-painted board needs `Semantics(container: true, ...)`, or its label merges into the `ChoiceHeading` node.
+- Use `Focus(includeSemantics: false, onKeyEvent: ...)` for keyboard input, not `CallbackShortcuts`.
+- Long shell heredocs get cut off. Write larger test files with the file tool.
+- Session JSON snapshots must stay under 4,096 characters, so bound every run with an edit or step limit.
+
 ## Rules
 - Never claim tests or builds passed unless you ran them this session. Record real counts. A failing test is a task, so do not hide it.
 - Release decision is **no-go** and 0 games are production-accepted. Playable, access state and production-accepted are separate numbers in the manifest. Do not merge them.
