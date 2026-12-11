@@ -4671,6 +4671,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _shapeTransformationSessions.discard(db, session));
 
   @override
+  Future<IsometricBuilderSession?> activeIsometricBuilder() async =>
+      _isometricBuilderSessions.active(await _connect());
+
+  @override
+  Future<IsometricBuilderSession?> latestIsometricBuilder() async =>
+      _isometricBuilderSessions.latest(await _connect());
+
+  @override
+  Future<IsometricBuilderSession> startIsometricBuilder({
+    required int seed,
+    required IsometricBuilderTier tier,
+  }) => _transaction(
+    (db) => _isometricBuilderSessions.begin(
+      db,
+      (id) => IsometricBuilderSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<IsometricBuilderSession> saveIsometricBuilder(
+    IsometricBuilderSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) =>
+          _isometricBuilderSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<IsometricBuilderSession> saveIsometricBuilderTime(
+    IsometricBuilderSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) =>
+          _isometricBuilderSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardIsometricBuilder(IsometricBuilderSession session) =>
+      _transaction((db) => _isometricBuilderSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

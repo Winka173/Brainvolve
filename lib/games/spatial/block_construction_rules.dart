@@ -1,6 +1,9 @@
 import '../framework/choice_run.dart';
 import '../framework/seeded_random.dart';
+import 'block_editor.dart';
 import 'cube_counting_rules.dart';
+
+export 'block_editor.dart' show BlockCellState;
 
 enum BlockConstructionTier {
   starter(side: 3, layers: 2, stacks: 4, spread: 3, rounds: 6),
@@ -272,8 +275,6 @@ final class BlockConstructionDeck {
   }
 }
 
-enum BlockCellState { placed, covered, open, unsupported }
-
 final class BlockConstructionRun implements RoundRun {
   BlockConstructionRun(this.deck) {
     _reset();
@@ -282,26 +283,24 @@ final class BlockConstructionRun implements RoundRun {
   static const scoreVersion = 1;
   static const advanceAction = ChoiceRun.advanceAction;
   static const checkAction = '+';
-  static const undoAction = 'u';
-  static const clearAction = 'c';
+  static const undoAction = BlockEditor.undoAction;
+  static const clearAction = BlockEditor.clearAction;
   static const turnAction = 't';
   static const editLimit = 120;
-  static const _cellBase = 0x0A00;
-  static String layerAction(int layer) => '$layer';
-  static String cellAction(int index) => String.fromCharCode(_cellBase + index);
+  static String layerAction(int layer) => BlockEditor.layerAction(layer);
+  static String cellAction(int index) => BlockEditor.cellAction(index);
 
   final BlockConstructionDeck deck;
-  final _history = <List<int>>[];
+  late BlockEditor _editor;
   var _round = 0;
-  var _layer = 1;
   var _turn = 0;
   var _edits = 0;
   var _totalCorrect = 0;
   var _reviewing = false;
 
   BlockConstructionPuzzle get puzzle => deck.puzzles[round];
-  BlockModel get built => BlockModel(puzzle.side, _history.last);
-  int get layer => _layer;
+  BlockModel get built => BlockModel(puzzle.side, _editor.heights);
+  int get layer => _editor.layer;
   int get turn => _turn;
   int get edits => _edits;
   bool get exhausted => _edits >= editLimit;
@@ -320,36 +319,14 @@ final class BlockConstructionRun implements RoundRun {
   @override
   int get points => (100 * totalCorrect / roundCount).round();
 
-  BlockCellState cell(int index) {
-    final height = _history.last[index];
-    if (height == layer) return BlockCellState.placed;
-    if (height > layer) return BlockCellState.covered;
-    return height == layer - 1
-        ? BlockCellState.open
-        : BlockCellState.unsupported;
-  }
+  BlockCellState cell(int index) => _editor.cell(index);
 
   @override
   bool canApply(String action) {
     if (reviewing) return action == advanceAction && !complete;
     if (action == checkAction) return true;
-    if (exhausted || action.length != 1) return false;
-    switch (action) {
-      case undoAction:
-        return _history.length > 1;
-      case clearAction:
-        return _history.last.any((height) => height > 0);
-      case turnAction:
-        return true;
-    }
-    final number = int.tryParse(action);
-    if (number != null) {
-      return number >= 1 && number <= puzzle.layers && number != layer;
-    }
-    final index = action.codeUnitAt(0) - _cellBase;
-    if (index < 0 || index >= puzzle.side * puzzle.side) return false;
-    final state = cell(index);
-    return state == BlockCellState.placed || state == BlockCellState.open;
+    if (exhausted) return false;
+    return action == turnAction || _editor.canEdit(action);
   }
 
   @override
@@ -360,41 +337,21 @@ final class BlockConstructionRun implements RoundRun {
         _round++;
         _reviewing = false;
         _reset();
-        return true;
       case checkAction:
         _reviewing = true;
         if (correct) _totalCorrect++;
-        return true;
-    }
-    _edits++;
-    switch (action) {
-      case undoAction:
-        _history.removeLast();
-      case clearAction:
-        _history.add(List.filled(puzzle.side * puzzle.side, 0));
       case turnAction:
+        _edits++;
         _turn = (_turn + 1) % 4;
       default:
-        final number = int.tryParse(action);
-        if (number != null) {
-          _layer = number;
-        } else {
-          final index = action.codeUnitAt(0) - _cellBase;
-          final next = [..._history.last];
-          next[index] = cell(index) == BlockCellState.placed
-              ? layer - 1
-              : layer;
-          _history.add(next);
-        }
+        _edits++;
+        _editor.edit(action);
     }
     return true;
   }
 
   void _reset() {
-    _history
-      ..clear()
-      ..add(List.filled(puzzle.side * puzzle.side, 0));
-    _layer = 1;
+    _editor = BlockEditor(puzzle.side, puzzle.layers);
     _turn = 0;
     _edits = 0;
   }

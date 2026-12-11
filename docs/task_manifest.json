@@ -18,11 +18,22 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 74,
+    "implementedPremiumGamesAwaitingAccess": 75,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "SPA15",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "source": "lib/games/spatial/isometric_builder_screen.dart",
+      "evidence": "GAME_REGISTRY.md#spa15-isometric-builder",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
     {
       "id": "SPA14",
       "access": "premium",
@@ -1117,10 +1128,10 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 585,
+    "automatedTestsPassed": 590,
     "latestVerificationDate": "2026-12-11",
     "generatedBoardsChecked": 15225,
-    "generatedDecksChecked": 279000,
+    "generatedDecksChecked": 282000,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
@@ -1222,7 +1233,8 @@
       "SPA11": {"hit": 152, "found": 156},
       "SPA12": {"hit": 79, "found": 79},
       "SPA13": {"hit": 158, "found": 158},
-      "SPA14": {"hit": 99, "found": 99}
+      "SPA14": {"hit": 99, "found": 99},
+      "SPA15": {"hit": 117, "found": 126}
     },
     "sharedCueRecallLineCoverage": {"hit": 54, "found": 55},
     "pureDomainCoverage": {
@@ -1369,7 +1381,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All 25 required free games are playable with Free Play and Practice. Seventy-four premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. Gameplay implementation remains for 56 premium games. Local Daily Training supports nine. No game has production acceptance.",
+      "evidence": "All 25 required free games are playable with Free Play and Practice. Seventy-five premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. Gameplay implementation remains for 55 premium games. Local Daily Training supports nine. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -1441,7 +1453,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "585 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Seventy-four premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "590 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. Seventy-five premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -1906,5 +1918,5 @@
     "details": "Use the verified 10001-session boundary, with assessed sessions, unfinished games, Garden and progression. Design bounded raw backup parts as a validated set with a transactional restore. Numbered score-history CSV and JSON export has independent verification under AUD-044.",
     "handoff": "NEXT_ACTIONS.md"
   },
-  "nextCatalogTask": {"id": "SPA15", "title": "Isometric Builder", "handoff": "NEXT_ACTIONS.md"}
+  "nextCatalogTask": {"id": "SPD03", "title": "Color Rush", "handoff": "NEXT_ACTIONS.md"}
 }

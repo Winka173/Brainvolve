@@ -1,0 +1,115 @@
+{
+ "isometricBuilderTitle": {
+  "en": "Isometric Builder",
+  "vi": "Dựng khối từ hình chiếu"
+ },
+ "isometricBuilderPlay": {
+  "en": "Build a block model from three views",
+  "vi": "Dựng mô hình khối từ ba hình chiếu"
+ },
+ "isometricBuilderIntro": {
+  "en": "The top view shows which base cells hold blocks. The front view shows the tallest stack in each column, and the right view the tallest stack in each row. Exactly one model fits all three views. Build it layer by layer.",
+  "vi": "Hình nhìn từ trên cho biết ô nào trên đế có khối. Hình nhìn từ trước cho biết chồng cao nhất ở mỗi cột, hình nhìn từ phải cho biết chồng cao nhất ở mỗi hàng. Chỉ có đúng một mô hình khớp cả ba hình. Hãy dựng nó theo từng lớp."
+ },
+ "isometricBuilderResult": {
+  "en": "Builder session complete",
+  "vi": "Đã hoàn thành lượt dựng khối"
+ },
+ "isometricBuilderSummary": {
+  "en": "{correct} of {rounds} models built exactly",
+  "vi": "Dựng chính xác {correct}/{rounds} mô hình",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "isometricBuilderScope": {
+  "en": "{rounds} models · {side} by {side} base · up to {layers} layers",
+  "vi": "{rounds} mô hình · đế {side} × {side} · tối đa {layers} lớp",
+  "args": [
+   "rounds",
+   "side",
+   "layers"
+  ]
+ },
+ "isometricBuilderPrompt": {
+  "en": "Build the model these views show",
+  "vi": "Dựng mô hình đúng với các hình chiếu"
+ },
+ "isometricBuilderMatched": {
+  "en": "The model fits every view",
+  "vi": "Mô hình khớp mọi hình chiếu"
+ },
+ "isometricBuilderMismatch": {
+  "en": "The model is different",
+  "vi": "Mô hình chưa đúng"
+ },
+ "isometricBuilderTopView": {
+  "en": "Top view",
+  "vi": "Nhìn từ trên"
+ },
+ "isometricBuilderFrontView": {
+  "en": "Front view",
+  "vi": "Nhìn từ trước"
+ },
+ "isometricBuilderRightView": {
+  "en": "Right view",
+  "vi": "Nhìn từ phải"
+ },
+ "isometricBuilderTopLabel": {
+  "en": "Top view, rows from back to front: {rows}",
+  "vi": "Nhìn từ trên, các hàng từ sau ra trước: {rows}",
+  "args": [
+   "rows"
+  ],
+  "types": {
+   "rows": "String"
+  }
+ },
+ "isometricBuilderFrontLabel": {
+  "en": "Front view, tallest stacks from left to right: {heights}",
+  "vi": "Nhìn từ trước, chồng cao nhất từ trái sang phải: {heights}",
+  "args": [
+   "heights"
+  ],
+  "types": {
+   "heights": "String"
+  }
+ },
+ "isometricBuilderRightLabel": {
+  "en": "Right view, tallest stacks from front to back: {heights}",
+  "vi": "Nhìn từ phải, chồng cao nhất từ trước ra sau: {heights}",
+  "args": [
+   "heights"
+  ],
+  "types": {
+   "heights": "String"
+  }
+ },
+ "isometricBuilderOrientation": {
+  "en": "The front edge is at the bottom of the top view and of the layer grid. The right view looks from the right, so the front is on its left.",
+  "vi": "Cạnh trước nằm ở dưới cùng của hình nhìn từ trên và của lưới lớp. Hình nhìn từ phải nhìn từ bên phải nên phía trước nằm bên trái hình."
+ },
+ "isometricBuilderBuild": {
+  "en": "Your build",
+  "vi": "Mô hình của bạn"
+ },
+ "isometricBuilderTarget": {
+  "en": "Target model",
+  "vi": "Mô hình đúng"
+ },
+ "isometricBuilderDiffer": {
+  "en": "Views that differ: {views}",
+  "vi": "Hình chiếu chưa khớp: {views}",
+  "args": [
+   "views"
+  ],
+  "types": {
+   "views": "String"
+  }
+ },
+ "isometricBuilderCheck": {
+  "en": "Check model",
+  "vi": "Kiểm tra"
+ }
+}

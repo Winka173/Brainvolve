@@ -680,6 +680,12 @@ final _shapeTransformationSessions = _ReferenceSessions(
   const ShapeTransformationConflict(),
 );
 
+final _isometricBuilderSessions = _ReferenceSessions(
+  IsometricBuilderDeck.gameId,
+  IsometricBuilderSession.decode,
+  const IsometricBuilderConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

@@ -34,7 +34,12 @@ class F:
     def clone(s, marker, until=",", before=0):
         i = s.find(marker) - before
         j = i
-        while not s.lines[j].rstrip().endswith(until):
+        depth = 0
+        while True:
+            line = s.lines[j]
+            depth += sum(line.count(o) for o in "([{") - sum(line.count(c) for c in ")]}")
+            if depth <= 0 and line.rstrip().endswith(until):
+                break
             j += 1
         block = s.lines[i:j + 1]
         s.lines[j + 1:j + 1] = [ren(l) for l in block]

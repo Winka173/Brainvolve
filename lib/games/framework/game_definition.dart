@@ -85,6 +85,7 @@ import '../spatial/maze_navigation_rules.dart';
 import '../spatial/object_orientation_rules.dart';
 import '../spatial/spatial_grid_rules.dart';
 import '../spatial/shape_transformation_rules.dart';
+import '../spatial/isometric_builder_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1103,6 +1104,16 @@ enum GameDefinition {
     generatorVersion: ShapeTransformationDeck.generatorVersion,
     scoreVersion: ShapeTransformationRun.scoreVersion,
     cues: {GameCue.shape},
+    dailyTraining: false,
+  ),
+  isometricBuilder(
+    IsometricBuilderDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.spatial,
+    secondary: {SkillAxis.logic},
+    generatorVersion: IsometricBuilderDeck.generatorVersion,
+    scoreVersion: IsometricBuilderRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.position},
     dailyTraining: false,
   );
 

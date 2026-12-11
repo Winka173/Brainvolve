@@ -102,6 +102,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.objectOrientation => copy.objectOrientationTitle,
     GameDefinition.spatialGrid => copy.spatialGridTitle,
     GameDefinition.shapeTransformation => copy.shapeTransformationTitle,
+    GameDefinition.isometricBuilder => copy.isometricBuilderTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -204,6 +205,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.objectOrientation => copy.objectOrientationPlay,
     GameDefinition.spatialGrid => copy.spatialGridPlay,
     GameDefinition.shapeTransformation => copy.shapeTransformationPlay,
+    GameDefinition.isometricBuilder => copy.isometricBuilderPlay,
   };
 }
 

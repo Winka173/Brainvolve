@@ -6857,5 +6857,76 @@
         "type": "int"
       }
     }
-  }
+  },
+  "isometricBuilderTitle": "Isometric Builder",
+  "isometricBuilderPlay": "Build a block model from three views",
+  "isometricBuilderIntro": "The top view shows which base cells hold blocks. The front view shows the tallest stack in each column, and the right view the tallest stack in each row. Exactly one model fits all three views. Build it layer by layer.",
+  "isometricBuilderResult": "Builder session complete",
+  "isometricBuilderSummary": "{correct} of {rounds} models built exactly",
+  "@isometricBuilderSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "isometricBuilderScope": "{rounds} models · {side} by {side} base · up to {layers} layers",
+  "@isometricBuilderScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "side": {
+        "type": "int"
+      },
+      "layers": {
+        "type": "int"
+      }
+    }
+  },
+  "isometricBuilderPrompt": "Build the model these views show",
+  "isometricBuilderMatched": "The model fits every view",
+  "isometricBuilderMismatch": "The model is different",
+  "isometricBuilderTopView": "Top view",
+  "isometricBuilderFrontView": "Front view",
+  "isometricBuilderRightView": "Right view",
+  "isometricBuilderTopLabel": "Top view, rows from back to front: {rows}",
+  "@isometricBuilderTopLabel": {
+    "placeholders": {
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "isometricBuilderFrontLabel": "Front view, tallest stacks from left to right: {heights}",
+  "@isometricBuilderFrontLabel": {
+    "placeholders": {
+      "heights": {
+        "type": "String"
+      }
+    }
+  },
+  "isometricBuilderRightLabel": "Right view, tallest stacks from front to back: {heights}",
+  "@isometricBuilderRightLabel": {
+    "placeholders": {
+      "heights": {
+        "type": "String"
+      }
+    }
+  },
+  "isometricBuilderOrientation": "The front edge is at the bottom of the top view and of the layer grid. The right view looks from the right, so the front is on its left.",
+  "isometricBuilderBuild": "Your build",
+  "isometricBuilderTarget": "Target model",
+  "isometricBuilderDiffer": "Views that differ: {views}",
+  "@isometricBuilderDiffer": {
+    "placeholders": {
+      "views": {
+        "type": "String"
+      }
+    }
+  },
+  "isometricBuilderCheck": "Check model"
 }

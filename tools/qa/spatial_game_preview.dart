@@ -10,6 +10,7 @@ import 'package:cognivia/games/spatial/maze_navigation_screen.dart';
 import 'package:cognivia/games/spatial/object_orientation_screen.dart';
 import 'package:cognivia/games/spatial/spatial_grid_screen.dart';
 import 'package:cognivia/games/spatial/shape_transformation_screen.dart';
+import 'package:cognivia/games/spatial/isometric_builder_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -31,6 +32,7 @@ void main() => runPremiumGamePreview(
     'SPA12' => ObjectOrientationScreen(initialSeed: 61, store: store),
     'SPA13' => SpatialGridScreen(initialSeed: 61, store: store),
     'SPA14' => ShapeTransformationScreen(initialSeed: 61, store: store),
+    'SPA15' => IsometricBuilderScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(
       game,
       'game',
