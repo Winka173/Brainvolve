@@ -6433,6 +6433,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _slidingPuzzleSessions.discard(db, session));
 
   @override
+  Future<TrafficControlSession?> activeTrafficControl() async =>
+      _trafficControlSessions.active(await _connect());
+
+  @override
+  Future<TrafficControlSession?> latestTrafficControl() async =>
+      _trafficControlSessions.latest(await _connect());
+
+  @override
+  Future<TrafficControlSession> startTrafficControl({
+    required int seed,
+    required TrafficControlTier tier,
+  }) => _transaction(
+    (db) => _trafficControlSessions.begin(
+      db,
+      (id) => TrafficControlSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<TrafficControlSession> saveTrafficControl(
+    TrafficControlSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _trafficControlSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<TrafficControlSession> saveTrafficControlTime(
+    TrafficControlSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _trafficControlSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardTrafficControl(TrafficControlSession session) =>
+      _transaction((db) => _trafficControlSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

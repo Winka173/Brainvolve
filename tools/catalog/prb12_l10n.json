@@ -1,0 +1,142 @@
+{
+ "trafficControlTitle": {
+  "en": "Traffic Control",
+  "vi": "Điều phối giao lộ"
+ },
+ "trafficControlPlay": {
+  "en": "Time the signals so no lane jams",
+  "vi": "Chỉnh đèn để không làn nào ùn tắc"
+ },
+ "trafficControlIntro": {
+  "en": "Cars arrive at a simulated crossing on a known schedule. Each step, give green either to north and south or to east and west; never both, so the crossing stays safe. One car leaves each green lane per step. Keep every lane within its limit and clear them all by the last step.",
+  "vi": "Xe đến một giao lộ mô phỏng theo lịch biết trước. Mỗi bước, bật xanh cho bắc và nam hoặc cho đông và tây; không bao giờ cả hai để giao lộ an toàn. Mỗi bước, mỗi làn xanh cho một xe đi qua. Giữ mọi làn trong giới hạn và giải tỏa hết trước bước cuối."
+ },
+ "trafficControlResult": {
+  "en": "Traffic Control complete",
+  "vi": "Đã hoàn thành lượt điều phối"
+ },
+ "trafficControlSummary": {
+  "en": "{correct} of {rounds} crossings cleared",
+  "vi": "Giải tỏa {correct}/{rounds} giao lộ",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "trafficControlScope": {
+  "en": "{rounds} crossings · {ticks} steps · up to {capacity} cars a lane",
+  "vi": "{rounds} giao lộ · {ticks} bước · tối đa {capacity} xe mỗi làn",
+  "args": [
+   "rounds",
+   "ticks",
+   "capacity"
+  ]
+ },
+ "trafficControlPrompt": {
+  "en": "Clear every lane without a jam",
+  "vi": "Giải tỏa mọi làn mà không ùn tắc"
+ },
+ "trafficControlCorrect": {
+  "en": "Every lane is clear",
+  "vi": "Mọi làn đã thông"
+ },
+ "trafficControlIncorrect": {
+  "en": "Cars are still waiting",
+  "vi": "Vẫn còn xe đang chờ"
+ },
+ "trafficControlNorth": {
+  "en": "North",
+  "vi": "Bắc"
+ },
+ "trafficControlEast": {
+  "en": "East",
+  "vi": "Đông"
+ },
+ "trafficControlSouth": {
+  "en": "South",
+  "vi": "Nam"
+ },
+ "trafficControlWest": {
+  "en": "West",
+  "vi": "Tây"
+ },
+ "trafficControlNoCars": {
+  "en": "none",
+  "vi": "không có"
+ },
+ "trafficControlLaneSchedule": {
+  "en": "{lane} at steps {steps}",
+  "vi": "{lane} ở bước {steps}",
+  "meta": {
+   "placeholders": {
+    "lane": {
+     "type": "String"
+    },
+    "steps": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "trafficControlArrivals": {
+  "en": "Car arrivals: {schedule}",
+  "vi": "Lịch xe đến: {schedule}",
+  "meta": {
+   "placeholders": {
+    "schedule": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "trafficControlQueue": {
+  "en": "{lane} {count}",
+  "vi": "{lane} {count}",
+  "meta": {
+   "placeholders": {
+    "lane": {
+     "type": "String"
+    },
+    "count": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "trafficControlJammed": {
+  "en": "a lane has jammed, undo a step",
+  "vi": "có làn bị ùn tắc, hãy hoàn tác"
+ },
+ "trafficControlStatus": {
+  "en": "Step {done} of {total} · waiting: {waiting} · limit {capacity}",
+  "vi": "Bước {done}/{total} · đang chờ: {waiting} · giới hạn {capacity}",
+  "meta": {
+   "placeholders": {
+    "done": {
+     "type": "int"
+    },
+    "total": {
+     "type": "int"
+    },
+    "waiting": {
+     "type": "String"
+    },
+    "capacity": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "trafficControlGreenNorthSouth": {
+  "en": "Green north and south",
+  "vi": "Xanh bắc và nam"
+ },
+ "trafficControlGreenEastWest": {
+  "en": "Green east and west",
+  "vi": "Xanh đông và tây"
+ },
+ "trafficControlHelp": {
+  "en": "Each choice runs one step of the schedule.",
+  "vi": "Mỗi lựa chọn chạy một bước của lịch."
+ }
+}

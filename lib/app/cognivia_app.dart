@@ -535,6 +535,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
     GameDefinition.bridgeBuilder ||
     GameDefinition.circuitPuzzle ||
     GameDefinition.slidingPuzzle ||
+    GameDefinition.trafficControl ||
     GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
     GameDefinition.taskSwitching => TaskSwitchingScreen(
       initialSeed: _seed(SwitchingDeck.maxSeed),

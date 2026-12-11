@@ -866,6 +866,12 @@ final _slidingPuzzleSessions = _ReferenceSessions(
   const SlidingPuzzleConflict(),
 );
 
+final _trafficControlSessions = _ReferenceSessions(
+  TrafficControlDeck.gameId,
+  TrafficControlSession.decode,
+  const TrafficControlConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

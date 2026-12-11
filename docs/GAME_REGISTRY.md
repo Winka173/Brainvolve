@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred five premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 25 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred six premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 24 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -98,6 +98,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | PRB09 | Problem solving | Bridge Builder | Premium, locked | Link numbered islands with straight bridges that never cross, so every island is joined. |
 | PRB10 | Problem solving | Circuit Puzzle | Premium, locked | Set switches so an abstract gate circuit lights each lamp as required. |
 | PRB11 | Problem solving | Sliding Puzzle | Premium, locked | Slide numbered tiles into order on 3 by 3 and 4 by 4 boards that pass a parity check. |
+| PRB12 | Problem solving | Traffic Control | Premium, locked | Time two safe signal phases so a simulated crossing never jams and clears by the last step. |
 | PRB01 | Problem solving | Tower of Hanoi | Free | Transfer three, four or five disks under strict size rules, with exact undo recovery and scores based on efficiency. |
 | PAT02 | Patterns | Shape Sequence | Free | Choose the next tile in a stated repeating rhythm by comparing its shape, count and optional fill. |
 | PAT03 | Patterns | Color Pattern | Premium, locked | Find the hidden token in a row that repeats one group of colour-and-symbol tokens. |
@@ -696,6 +697,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## PRB12 Traffic Control
+
+- Cars arrive at a simulated four-lane crossing on a schedule shown in advance. At each step the player gives green either to north and south or to east and west. There is no other phase, so conflicting directions are never green together. One car leaves each green lane per step, a lane over its limit jams the crossing, and the scenario is cleared when no step jams and every lane is empty after the last step. Undo, restart and give up are always available. Starter, Standard and Advanced use 4 crossings each with 6, 8 and 10 steps and lane limits of 3, 2 and 2. No car arrives in the final step. Exhaustive search over every phase plan confirms each crossing is clearable, but by at most one plan in eight. [Plan oracle](../test/traffic_control_rules_test.dart)
+- A screen reader hears the arrival schedule for every lane, then the step, waiting cars and limit after every choice. Score v1 is the percentage of crossings cleared. v18 restores signal steps. [Transfer](../test/traffic_control_storage_test.dart)
+- Chrome found a clearing plan for three announced ten-step Advanced crossings by exhaustive simulation, ran them step by step, one by keyboard, and gave up the fourth after a mid-scenario reload restored it, for 75/100. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Mid-scenario crossing](audit-evidence/preview-traffic-control-recovered-en.png)
 
 ## PRB11 Sliding Puzzle
 

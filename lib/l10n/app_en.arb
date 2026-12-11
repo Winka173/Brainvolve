@@ -8895,5 +8895,93 @@
       }
     }
   },
-  "slidingPuzzleHelp": "Only tiles beside the gap can slide."
+  "slidingPuzzleHelp": "Only tiles beside the gap can slide.",
+  "trafficControlTitle": "Traffic Control",
+  "trafficControlPlay": "Time the signals so no lane jams",
+  "trafficControlIntro": "Cars arrive at a simulated crossing on a known schedule. Each step, give green either to north and south or to east and west; never both, so the crossing stays safe. One car leaves each green lane per step. Keep every lane within its limit and clear them all by the last step.",
+  "trafficControlResult": "Traffic Control complete",
+  "trafficControlSummary": "{correct} of {rounds} crossings cleared",
+  "@trafficControlSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "trafficControlScope": "{rounds} crossings · {ticks} steps · up to {capacity} cars a lane",
+  "@trafficControlScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "ticks": {
+        "type": "int"
+      },
+      "capacity": {
+        "type": "int"
+      }
+    }
+  },
+  "trafficControlPrompt": "Clear every lane without a jam",
+  "trafficControlCorrect": "Every lane is clear",
+  "trafficControlIncorrect": "Cars are still waiting",
+  "trafficControlNorth": "North",
+  "trafficControlEast": "East",
+  "trafficControlSouth": "South",
+  "trafficControlWest": "West",
+  "trafficControlNoCars": "none",
+  "trafficControlLaneSchedule": "{lane} at steps {steps}",
+  "@trafficControlLaneSchedule": {
+    "placeholders": {
+      "lane": {
+        "type": "String"
+      },
+      "steps": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficControlArrivals": "Car arrivals: {schedule}",
+  "@trafficControlArrivals": {
+    "placeholders": {
+      "schedule": {
+        "type": "String"
+      }
+    }
+  },
+  "trafficControlQueue": "{lane} {count}",
+  "@trafficControlQueue": {
+    "placeholders": {
+      "lane": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trafficControlJammed": "a lane has jammed, undo a step",
+  "trafficControlStatus": "Step {done} of {total} · waiting: {waiting} · limit {capacity}",
+  "@trafficControlStatus": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "waiting": {
+        "type": "String"
+      },
+      "capacity": {
+        "type": "int"
+      }
+    }
+  },
+  "trafficControlGreenNorthSouth": "Green north and south",
+  "trafficControlGreenEastWest": "Green east and west",
+  "trafficControlHelp": "Each choice runs one step of the schedule."
 }
