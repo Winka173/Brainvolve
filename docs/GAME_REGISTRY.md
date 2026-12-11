@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred four premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 26 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred five premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 25 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -97,6 +97,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | PRB08 | Problem solving | Route Optimizer | Premium, locked | Build the cheapest route between two places on a weighted map, through a checkpoint in Advanced. |
 | PRB09 | Problem solving | Bridge Builder | Premium, locked | Link numbered islands with straight bridges that never cross, so every island is joined. |
 | PRB10 | Problem solving | Circuit Puzzle | Premium, locked | Set switches so an abstract gate circuit lights each lamp as required. |
+| PRB11 | Problem solving | Sliding Puzzle | Premium, locked | Slide numbered tiles into order on 3 by 3 and 4 by 4 boards that pass a parity check. |
 | PRB01 | Problem solving | Tower of Hanoi | Free | Transfer three, four or five disks under strict size rules, with exact undo recovery and scores based on efficiency. |
 | PAT02 | Patterns | Shape Sequence | Free | Choose the next tile in a stated repeating rhythm by comparing its shape, count and optional fill. |
 | PAT03 | Patterns | Color Pattern | Premium, locked | Find the hidden token in a row that repeats one group of colour-and-symbol tokens. |
@@ -695,6 +696,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## PRB11 Sliding Puzzle
+
+- Numbered tiles sit on a board with one gap. The player taps a tile beside the gap to slide it in, and the puzzle is solved when the tiles read in order with the gap last. Restart and give up are always available. Starter, Standard and Advanced use 3 puzzles each: 3×3 boards scrambled by 12 and 30 slides, and 4×4 boards scrambled by 30 slides. Scrambles are random walks from the solved board that never undo the last slide, so every puzzle is solvable. An inversion-parity check confirms it, and the scramble length bounds the best solution. Boards whose tiles are too close to home are rejected. [Parity and optimal solvers](../test/sliding_puzzle_rules_test.dart)
+- A screen reader hears the board row by row and each tile's place, and the move count is shown. Score v1 is the percentage of puzzles solved. v18 restores the board and move count. [Transfer](../test/sliding_puzzle_storage_test.dart)
+- Chrome solved two announced 4×4 Advanced puzzles optimally with IDA*, tapping the tiles in, one first tap by keyboard. The third was given up after a mid-puzzle reload restored it, for 67/100. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Solved puzzle](audit-evidence/preview-sliding-puzzle-correct-en.png)
 
 ## PRB10 Circuit Puzzle
 

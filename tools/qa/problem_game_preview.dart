@@ -6,6 +6,7 @@ import 'package:cognivia/games/problem_solving/resource_planner_screen.dart';
 import 'package:cognivia/games/problem_solving/route_optimizer_screen.dart';
 import 'package:cognivia/games/problem_solving/bridge_builder_screen.dart';
 import 'package:cognivia/games/problem_solving/circuit_puzzle_screen.dart';
+import 'package:cognivia/games/problem_solving/sliding_puzzle_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -23,6 +24,7 @@ void main() => runPremiumGamePreview(
     'PRB08' => RouteOptimizerScreen(initialSeed: 61, store: store),
     'PRB09' => BridgeBuilderScreen(initialSeed: 61, store: store),
     'PRB10' => CircuitPuzzleScreen(initialSeed: 61, store: store),
+    'PRB11' => SlidingPuzzleScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(
       game,
       'game',

@@ -860,6 +860,12 @@ final _circuitPuzzleSessions = _ReferenceSessions(
   const CircuitPuzzleConflict(),
 );
 
+final _slidingPuzzleSessions = _ReferenceSessions(
+  SlidingPuzzleDeck.gameId,
+  SlidingPuzzleSession.decode,
+  const SlidingPuzzleConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

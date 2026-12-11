@@ -115,6 +115,7 @@ import '../problem_solving/resource_planner_rules.dart';
 import '../problem_solving/route_optimizer_rules.dart';
 import '../problem_solving/bridge_builder_rules.dart';
 import '../problem_solving/circuit_puzzle_rules.dart';
+import '../problem_solving/sliding_puzzle_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1433,6 +1434,16 @@ enum GameDefinition {
     generatorVersion: CircuitPuzzleDeck.generatorVersion,
     scoreVersion: CircuitPuzzleRun.scoreVersion,
     cues: {GameCue.word},
+    dailyTraining: false,
+  ),
+  slidingPuzzle(
+    SlidingPuzzleDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.problemSolving,
+    secondary: {SkillAxis.spatial},
+    generatorVersion: SlidingPuzzleDeck.generatorVersion,
+    scoreVersion: SlidingPuzzleRun.scoreVersion,
+    cues: {GameCue.number, GameCue.position},
     dailyTraining: false,
   );
 

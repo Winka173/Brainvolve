@@ -8849,5 +8849,51 @@
     }
   },
   "circuitPuzzleHelp": "Tap a switch to flip it. Lamps update as you go.",
-  "circuitPuzzleCheck": "Check circuit"
+  "circuitPuzzleCheck": "Check circuit",
+  "slidingPuzzleTitle": "Sliding Puzzle",
+  "slidingPuzzlePlay": "Slide numbered tiles back into order",
+  "slidingPuzzleIntro": "Tap a tile next to the gap to slide it in. Put the tiles in order from 1, row by row, with the gap last. Every puzzle can be solved.",
+  "slidingPuzzleResult": "Sliding Puzzle complete",
+  "slidingPuzzleScope": "{rounds} puzzles · {size} by {size} · {scramble} scramble slides",
+  "@slidingPuzzleScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      },
+      "scramble": {
+        "type": "int"
+      }
+    }
+  },
+  "slidingPuzzlePrompt": "Put the tiles in order",
+  "slidingPuzzleGap": "gap",
+  "slidingPuzzleStatus": "Rows: {rows} · {moves} moves",
+  "@slidingPuzzleStatus": {
+    "placeholders": {
+      "rows": {
+        "type": "String"
+      },
+      "moves": {
+        "type": "int"
+      }
+    }
+  },
+  "slidingPuzzleTile": "Tile {tile} at row {row}, column {column}",
+  "@slidingPuzzleTile": {
+    "placeholders": {
+      "tile": {
+        "type": "int"
+      },
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "slidingPuzzleHelp": "Only tiles beside the gap can slide."
 }

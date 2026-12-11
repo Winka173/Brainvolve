@@ -18,11 +18,22 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 104,
+    "implementedPremiumGamesAwaitingAccess": 105,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "PRB11",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "source": "lib/games/problem_solving/sliding_puzzle_screen.dart",
+      "evidence": "GAME_REGISTRY.md#prb11-sliding-puzzle",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
     {
       "id": "PRB10",
       "access": "premium",
@@ -1447,10 +1458,10 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 717,
+    "automatedTestsPassed": 722,
     "latestVerificationDate": "2026-12-11",
     "generatedBoardsChecked": 15225,
-    "generatedDecksChecked": 366200,
+    "generatedDecksChecked": 369200,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
@@ -1582,7 +1593,8 @@
       "PRB07": {"hit": 120, "found": 123},
       "PRB08": {"hit": 130, "found": 144},
       "PRB09": {"hit": 146, "found": 147},
-      "PRB10": {"hit": 117, "found": 118}
+      "PRB10": {"hit": 117, "found": 118},
+      "PRB11": {"hit": 110, "found": 111}
     },
     "sharedCueRecallLineCoverage": {"hit": 54, "found": 55},
     "pureDomainCoverage": {
@@ -1729,7 +1741,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All 25 required free games are playable with Free Play and Practice. One hundred four premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. Gameplay implementation remains for 26 premium games. Local Daily Training supports nine. No game has production acceptance.",
+      "evidence": "All 25 required free games are playable with Free Play and Practice. One hundred five premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. Gameplay implementation remains for 25 premium games. Local Daily Training supports nine. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -1801,7 +1813,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "717 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. One hundred four premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "722 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. One hundred five premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -2266,5 +2278,5 @@
     "details": "Use the verified 10001-session boundary, with assessed sessions, unfinished games, Garden and progression. Design bounded raw backup parts as a validated set with a transactional restore. Numbered score-history CSV and JSON export has independent verification under AUD-044.",
     "handoff": "NEXT_ACTIONS.md"
   },
-  "nextCatalogTask": {"id": "PRB11", "title": "Sliding Puzzle", "handoff": "NEXT_ACTIONS.md"}
+  "nextCatalogTask": {"id": "PRB12", "title": "Traffic Control", "handoff": "NEXT_ACTIONS.md"}
 }

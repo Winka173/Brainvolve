@@ -2962,5 +2962,15 @@
   "circuitPuzzleOff": "tắt",
   "circuitPuzzleSwitch": "Công tắc {name}: {state}",
   "circuitPuzzleHelp": "Chạm vào công tắc để bật hoặc tắt. Đèn thay đổi ngay.",
-  "circuitPuzzleCheck": "Kiểm tra mạch"
+  "circuitPuzzleCheck": "Kiểm tra mạch",
+  "slidingPuzzleTitle": "Xếp ô trượt",
+  "slidingPuzzlePlay": "Trượt các ô số về đúng thứ tự",
+  "slidingPuzzleIntro": "Chạm vào ô cạnh chỗ trống để trượt vào. Xếp các ô theo thứ tự từ 1, từng hàng, chỗ trống ở cuối. Mọi câu đố đều giải được.",
+  "slidingPuzzleResult": "Đã hoàn thành lượt xếp ô trượt",
+  "slidingPuzzleScope": "{rounds} câu · {size} × {size} · xáo {scramble} bước",
+  "slidingPuzzlePrompt": "Xếp các ô theo thứ tự",
+  "slidingPuzzleGap": "trống",
+  "slidingPuzzleStatus": "Các hàng: {rows} · {moves} bước",
+  "slidingPuzzleTile": "Ô {tile} ở hàng {row}, cột {column}",
+  "slidingPuzzleHelp": "Chỉ ô cạnh chỗ trống mới trượt được."
 }

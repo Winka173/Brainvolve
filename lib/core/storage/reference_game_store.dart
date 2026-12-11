@@ -6377,6 +6377,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _circuitPuzzleSessions.discard(db, session));
 
   @override
+  Future<SlidingPuzzleSession?> activeSlidingPuzzle() async =>
+      _slidingPuzzleSessions.active(await _connect());
+
+  @override
+  Future<SlidingPuzzleSession?> latestSlidingPuzzle() async =>
+      _slidingPuzzleSessions.latest(await _connect());
+
+  @override
+  Future<SlidingPuzzleSession> startSlidingPuzzle({
+    required int seed,
+    required SlidingPuzzleTier tier,
+  }) => _transaction(
+    (db) => _slidingPuzzleSessions.begin(
+      db,
+      (id) => SlidingPuzzleSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<SlidingPuzzleSession> saveSlidingPuzzle(
+    SlidingPuzzleSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _slidingPuzzleSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<SlidingPuzzleSession> saveSlidingPuzzleTime(
+    SlidingPuzzleSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _slidingPuzzleSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardSlidingPuzzle(SlidingPuzzleSession session) =>
+      _transaction((db) => _slidingPuzzleSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

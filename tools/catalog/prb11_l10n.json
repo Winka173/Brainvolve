@@ -1,0 +1,62 @@
+{
+ "slidingPuzzleTitle": {
+  "en": "Sliding Puzzle",
+  "vi": "Xếp ô trượt"
+ },
+ "slidingPuzzlePlay": {
+  "en": "Slide numbered tiles back into order",
+  "vi": "Trượt các ô số về đúng thứ tự"
+ },
+ "slidingPuzzleIntro": {
+  "en": "Tap a tile next to the gap to slide it in. Put the tiles in order from 1, row by row, with the gap last. Every puzzle can be solved.",
+  "vi": "Chạm vào ô cạnh chỗ trống để trượt vào. Xếp các ô theo thứ tự từ 1, từng hàng, chỗ trống ở cuối. Mọi câu đố đều giải được."
+ },
+ "slidingPuzzleResult": {
+  "en": "Sliding Puzzle complete",
+  "vi": "Đã hoàn thành lượt xếp ô trượt"
+ },
+ "slidingPuzzleScope": {
+  "en": "{rounds} puzzles · {size} by {size} · {scramble} scramble slides",
+  "vi": "{rounds} câu · {size} × {size} · xáo {scramble} bước",
+  "args": [
+   "rounds",
+   "size",
+   "scramble"
+  ]
+ },
+ "slidingPuzzlePrompt": {
+  "en": "Put the tiles in order",
+  "vi": "Xếp các ô theo thứ tự"
+ },
+ "slidingPuzzleGap": {
+  "en": "gap",
+  "vi": "trống"
+ },
+ "slidingPuzzleStatus": {
+  "en": "Rows: {rows} · {moves} moves",
+  "vi": "Các hàng: {rows} · {moves} bước",
+  "meta": {
+   "placeholders": {
+    "rows": {
+     "type": "String"
+    },
+    "moves": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "slidingPuzzleTile": {
+  "en": "Tile {tile} at row {row}, column {column}",
+  "vi": "Ô {tile} ở hàng {row}, cột {column}",
+  "args": [
+   "tile",
+   "row",
+   "column"
+  ]
+ },
+ "slidingPuzzleHelp": {
+  "en": "Only tiles beside the gap can slide.",
+  "vi": "Chỉ ô cạnh chỗ trống mới trượt được."
+ }
+}

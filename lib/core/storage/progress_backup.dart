@@ -206,6 +206,7 @@ import '../../games/problem_solving/resource_planner_rules.dart';
 import '../../games/problem_solving/route_optimizer_rules.dart';
 import '../../games/problem_solving/bridge_builder_rules.dart';
 import '../../games/problem_solving/circuit_puzzle_rules.dart';
+import '../../games/problem_solving/sliding_puzzle_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -241,6 +242,7 @@ import '../../games/problem_solving/resource_planner_session.dart';
 import '../../games/problem_solving/route_optimizer_session.dart';
 import '../../games/problem_solving/bridge_builder_session.dart';
 import '../../games/problem_solving/circuit_puzzle_session.dart';
+import '../../games/problem_solving/sliding_puzzle_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -419,6 +421,7 @@ final class ProgressBackup {
     Iterable<RouteOptimizerSession>? routeOptimizerSessions,
     Iterable<BridgeBuilderSession>? bridgeBuilderSessions,
     Iterable<CircuitPuzzleSession>? circuitPuzzleSessions,
+    Iterable<SlidingPuzzleSession>? slidingPuzzleSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -552,6 +555,7 @@ final class ProgressBackup {
          routeOptimizerSessions,
          bridgeBuilderSessions,
          circuitPuzzleSessions,
+         slidingPuzzleSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -682,6 +686,7 @@ final class ProgressBackup {
              routeOptimizerSessions != null ||
              bridgeBuilderSessions != null ||
              circuitPuzzleSessions != null ||
+             slidingPuzzleSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -816,7 +821,8 @@ final class ProgressBackup {
     Iterable<ResourcePlannerSession>? resourcePlannerSessions,
     Iterable<RouteOptimizerSession>? routeOptimizerSessions,
     Iterable<BridgeBuilderSession>? bridgeBuilderSessions,
-    Iterable<CircuitPuzzleSession>? circuitPuzzleSessions, {
+    Iterable<CircuitPuzzleSession>? circuitPuzzleSessions,
+    Iterable<SlidingPuzzleSession>? slidingPuzzleSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -1108,6 +1114,9 @@ final class ProgressBackup {
        circuitPuzzleSessions = circuitPuzzleSessions == null
            ? null
            : List.unmodifiable(circuitPuzzleSessions),
+       slidingPuzzleSessions = slidingPuzzleSessions == null
+           ? null
+           : List.unmodifiable(slidingPuzzleSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1400,6 +1409,7 @@ final class ProgressBackup {
     RouteOptimizerDeck.gameId,
     BridgeBuilderDeck.gameId,
     CircuitPuzzleDeck.gameId,
+    SlidingPuzzleDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1544,6 +1554,7 @@ final class ProgressBackup {
   final List<RouteOptimizerSession>? routeOptimizerSessions;
   final List<BridgeBuilderSession>? bridgeBuilderSessions;
   final List<CircuitPuzzleSession>? circuitPuzzleSessions;
+  final List<SlidingPuzzleSession>? slidingPuzzleSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1698,6 +1709,7 @@ final class ProgressBackup {
     RouteOptimizerDeck.gameId: ?routeOptimizerSessions,
     BridgeBuilderDeck.gameId: ?bridgeBuilderSessions,
     CircuitPuzzleDeck.gameId: ?circuitPuzzleSessions,
+    SlidingPuzzleDeck.gameId: ?slidingPuzzleSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -2027,6 +2039,7 @@ final class ProgressBackup {
     final routeOptimizerSessions = <RouteOptimizerSession>[];
     final bridgeBuilderSessions = <BridgeBuilderSession>[];
     final circuitPuzzleSessions = <CircuitPuzzleSession>[];
+    final slidingPuzzleSessions = <SlidingPuzzleSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -2578,6 +2591,10 @@ final class ProgressBackup {
         circuitPuzzleSessions.add(CircuitPuzzleSession.decode(value));
         continue;
       }
+      if (value['game'] == SlidingPuzzleDeck.gameId) {
+        slidingPuzzleSessions.add(SlidingPuzzleSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -2821,6 +2838,7 @@ final class ProgressBackup {
       games.contains(RouteOptimizerDeck.gameId) ? routeOptimizerSessions : null,
       games.contains(BridgeBuilderDeck.gameId) ? bridgeBuilderSessions : null,
       games.contains(CircuitPuzzleDeck.gameId) ? circuitPuzzleSessions : null,
+      games.contains(SlidingPuzzleDeck.gameId) ? slidingPuzzleSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

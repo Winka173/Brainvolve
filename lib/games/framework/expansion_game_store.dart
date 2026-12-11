@@ -111,6 +111,7 @@ import '../problem_solving/resource_planner_session.dart';
 import '../problem_solving/route_optimizer_session.dart';
 import '../problem_solving/bridge_builder_session.dart';
 import '../problem_solving/circuit_puzzle_session.dart';
+import '../problem_solving/sliding_puzzle_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -238,4 +239,5 @@ abstract interface class ExpansionGameStore
         ResourcePlannerStore,
         RouteOptimizerStore,
         BridgeBuilderStore,
-        CircuitPuzzleStore {}
+        CircuitPuzzleStore,
+        SlidingPuzzleStore {}
