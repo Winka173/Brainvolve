@@ -3201,5 +3201,14 @@
   "readingSprintScope": "{rounds} câu hỏi · {choices} phương án",
   "readingSprintPrompt": "Trả lời theo đoạn văn",
   "readingSprintPassage": "{text}",
-  "readingSprintAnswer": "Đoạn văn nói: {answer}."
+  "readingSprintAnswer": "Đoạn văn nói: {answer}.",
+  "readingComprehensionTitle": "Đọc hiểu",
+  "readingComprehensionPlay": "Suy ra câu trả lời từ đoạn văn",
+  "readingComprehensionIntro": "Đọc từng đoạn văn ngắn rồi trả lời câu hỏi mà đoạn văn không nói thẳng. Hãy suy ra từ các chi tiết trong đoạn. Phần xem lại chỉ ra những từ chứng minh câu trả lời.",
+  "readingComprehensionResult": "Đã hoàn thành lượt đọc hiểu",
+  "readingComprehensionSummary": "Suy luận đúng {correct}/{rounds} câu",
+  "readingComprehensionScope": "{rounds} câu hỏi · {choices} phương án",
+  "readingComprehensionPrompt": "Bạn suy ra được gì?",
+  "readingComprehensionPassage": "{text}",
+  "readingComprehensionAnswer": "Bằng chứng: \"{evidence}\""
 }

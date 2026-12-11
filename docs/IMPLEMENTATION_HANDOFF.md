@@ -6,22 +6,22 @@
 
 | Phạm vi | Trạng thái |
 | --- | --- |
-| Catalog trong manifest | **148/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **123 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **7 cơ chế chưa có trong mã**. |
-| Bộ kiểm thử | **808 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt LAN08. |
+| Catalog trong manifest | **149/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **124 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **6 cơ chế chưa có trong mã**. |
+| Bộ kiểm thử | **813 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt LAN09. |
 | Phát hành | **No-go, 0 trò đạt nghiệm thu production.** Cơ chế chơi, trạng thái quyền truy cập và nghiệm thu production là ba số riêng trong manifest. |
-| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15, Processing Speed 10/10, Pattern 15/15, Problem Solving 15/15, Multitasking 10/10. Language đã chốt LAN01–LAN08. |
+| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15, Processing Speed 10/10, Pattern 15/15, Problem Solving 15/15, Multitasking 10/10. Language đã chốt LAN01–LAN09. |
 
-Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. LAN08 Reading Sprint đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit LAN08](PRODUCTION_AUDIT.md#reading-sprint-verification)
+Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. LAN09 Reading Comprehension đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit LAN09](PRODUCTION_AUDIT.md#reading-comprehension-verification)
 
-## Catalog tiếp theo · 7 cơ chế cần triển khai
+## Catalog tiếp theo · 6 cơ chế cần triển khai
 
-**Open.** Tiếp tục **LAN09 Reading Comprehension**. Nội dung tiếng Anh và tiếng Việt do tác giả viết, vẫn chờ người bản ngữ duyệt (AUD-020). PAT04 vẫn còn mở phần gõ lại nhịp có dung sai và âm thanh. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 148 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
+**Open.** Tiếp tục **LAN10 Vocabulary Recall**. Nội dung tiếng Anh và tiếng Việt do tác giả viết, vẫn chờ người bản ngữ duyệt (AUD-020). PAT04 vẫn còn mở phần gõ lại nhịp có dung sai và âm thanh. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 149 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
 
 | Họ | Số còn lại | Trò |
 | --- | ---: | --- |
 | Spatial | 0 | — |
 | Processing Speed | 0 | — |
-| Language | 7 | LAN09 Reading Comprehension, LAN10 Vocabulary Recall, LAN11 Spelling Challenge, LAN12 Grammar Fix, LAN13 Word Categories, LAN14 Verbal Analogy, LAN15 Context Clues |
+| Language | 6 | LAN10 Vocabulary Recall, LAN11 Spelling Challenge, LAN12 Grammar Fix, LAN13 Word Categories, LAN14 Verbal Analogy, LAN15 Context Clues |
 | Problem Solving | 0 | — |
 | Pattern | 0 | — |
 | Multitasking | 0 | — |

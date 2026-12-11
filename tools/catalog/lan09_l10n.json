@@ -1,0 +1,60 @@
+{
+ "readingComprehensionTitle": {
+  "en": "Reading Comprehension",
+  "vi": "Đọc hiểu"
+ },
+ "readingComprehensionPlay": {
+  "en": "Infer answers from what a passage shows",
+  "vi": "Suy ra câu trả lời từ đoạn văn"
+ },
+ "readingComprehensionIntro": {
+  "en": "Read each short passage, then answer a question that it does not state outright. Work it out from the clues in the passage. Review shows the words that support the answer.",
+  "vi": "Đọc từng đoạn văn ngắn rồi trả lời câu hỏi mà đoạn văn không nói thẳng. Hãy suy ra từ các chi tiết trong đoạn. Phần xem lại chỉ ra những từ chứng minh câu trả lời."
+ },
+ "readingComprehensionResult": {
+  "en": "Reading Comprehension complete",
+  "vi": "Đã hoàn thành lượt đọc hiểu"
+ },
+ "readingComprehensionSummary": {
+  "en": "{correct} of {rounds} inferences correct",
+  "vi": "Suy luận đúng {correct}/{rounds} câu",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "readingComprehensionScope": {
+  "en": "{rounds} questions · {choices} choices",
+  "vi": "{rounds} câu hỏi · {choices} phương án",
+  "args": [
+   "rounds",
+   "choices"
+  ]
+ },
+ "readingComprehensionPrompt": {
+  "en": "What can you infer?",
+  "vi": "Bạn suy ra được gì?"
+ },
+ "readingComprehensionPassage": {
+  "en": "{text}",
+  "vi": "{text}",
+  "meta": {
+   "placeholders": {
+    "text": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "readingComprehensionAnswer": {
+  "en": "Evidence: \"{evidence}\"",
+  "vi": "Bằng chứng: \"{evidence}\"",
+  "meta": {
+   "placeholders": {
+    "evidence": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

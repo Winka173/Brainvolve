@@ -10016,5 +10016,48 @@
         "type": "String"
       }
     }
+  },
+  "readingComprehensionTitle": "Reading Comprehension",
+  "readingComprehensionPlay": "Infer answers from what a passage shows",
+  "readingComprehensionIntro": "Read each short passage, then answer a question that it does not state outright. Work it out from the clues in the passage. Review shows the words that support the answer.",
+  "readingComprehensionResult": "Reading Comprehension complete",
+  "readingComprehensionSummary": "{correct} of {rounds} inferences correct",
+  "@readingComprehensionSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "readingComprehensionScope": "{rounds} questions · {choices} choices",
+  "@readingComprehensionScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "choices": {
+        "type": "int"
+      }
+    }
+  },
+  "readingComprehensionPrompt": "What can you infer?",
+  "readingComprehensionPassage": "{text}",
+  "@readingComprehensionPassage": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "readingComprehensionAnswer": "Evidence: \"{evidence}\"",
+  "@readingComprehensionAnswer": {
+    "placeholders": {
+      "evidence": {
+        "type": "String"
+      }
+    }
   }
 }

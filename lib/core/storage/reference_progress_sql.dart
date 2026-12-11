@@ -974,6 +974,12 @@ final _readingSprintSessions = _ReferenceSessions(
   const ReadingSprintConflict(),
 );
 
+final _readingComprehensionSessions = _ReferenceSessions(
+  ReadingComprehensionDeck.gameId,
+  ReadingComprehensionSession.decode,
+  const ReadingComprehensionConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

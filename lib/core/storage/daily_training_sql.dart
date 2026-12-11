@@ -377,6 +377,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.sentenceOrder ||
       GameDefinition.missingWord ||
       GameDefinition.readingSprint ||
+      GameDefinition.readingComprehension ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),
