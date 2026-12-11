@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Seventy-three premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 57 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Seventy-four premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 56 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -53,6 +53,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | SPA11 | Spatial | Maze Navigation | Premium, locked | Walk a generated maze from a corner to its farthest cell by the shortest route you can find. |
 | SPA12 | Spatial | Object Orientation | Premium, locked | Judge where a landmark lies from a traveller's turned point of view on a map. |
 | SPA13 | Spatial | Spatial Grid | Premium, locked | Place shapes on a grid so that every positional clue holds, with exactly one arrangement. |
+| SPA14 | Spatial | Shape Transformation | Premium, locked | Apply a sequence of turns and flips to a shape and choose the exact result. |
 | ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
@@ -664,6 +665,13 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## SPA14 Shape Transformation
+
+- Apply numbered steps to an original polyomino, then choose the result. A step turns the shape a quarter clockwise or counterclockwise or halfway around, or flips it left to right or top to bottom. Every start shape has no symmetry, so all eight of its images differ. Starter, Standard and Advanced use 8, 10 and 12 shapes of 4, 5 and 6 cells, with 1, 2 and 3 steps and 3, 4 and 4 options. [Independent matrix oracle](../test/shape_transformation_rules_test.dart)
+- Distractors come first from plausible mistakes: one step turned the wrong way or flipped on the other axis, the steps in reverse order, a missed last step, or a mirrored start. The remaining slots use other images of the same shape. Options are always distinct, and exactly one matches.
+- Score v1 is the percentage of correct results. v18 restores answered shapes and the open puzzle. [Transfer](../test/shape_transformation_storage_test.dart)
+- Chrome computed twelve three-step results from the announced start rows, found exactly one matching option each time, chose one by keyboard and scored 92/100 after a deliberate miss. Reload restored the reviewed puzzle. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Correct result](audit-evidence/preview-shape-transformation-correct-en.png)
 
 ## SPA13 Spatial Grid
 

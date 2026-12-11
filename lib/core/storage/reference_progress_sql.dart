@@ -674,6 +674,12 @@ final _spatialGridSessions = _ReferenceSessions(
   const SpatialGridConflict(),
 );
 
+final _shapeTransformationSessions = _ReferenceSessions(
+  ShapeTransformationDeck.gameId,
+  ShapeTransformationSession.decode,
+  const ShapeTransformationConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

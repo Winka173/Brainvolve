@@ -84,6 +84,7 @@ import '../spatial/block_construction_rules.dart';
 import '../spatial/maze_navigation_rules.dart';
 import '../spatial/object_orientation_rules.dart';
 import '../spatial/spatial_grid_rules.dart';
+import '../spatial/shape_transformation_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1092,6 +1093,16 @@ enum GameDefinition {
     generatorVersion: SpatialGridDeck.generatorVersion,
     scoreVersion: SpatialGridRun.scoreVersion,
     cues: {GameCue.shape, GameCue.position, GameCue.word},
+    dailyTraining: false,
+  ),
+  shapeTransformation(
+    ShapeTransformationDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.spatial,
+    secondary: {SkillAxis.patterns},
+    generatorVersion: ShapeTransformationDeck.generatorVersion,
+    scoreVersion: ShapeTransformationRun.scoreVersion,
+    cues: {GameCue.shape},
     dailyTraining: false,
   );
 

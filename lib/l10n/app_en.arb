@@ -6781,5 +6781,81 @@
         "type": "int"
       }
     }
+  },
+  "shapeTransformationTitle": "Shape Transformation",
+  "shapeTransformationPlay": "Apply turns and flips to a shape",
+  "shapeTransformationIntro": "Apply the steps to the start shape in order, then choose the result. Turns go a quarter or half way around, and flips mirror the shape.",
+  "shapeTransformationResult": "Transformation session complete",
+  "shapeTransformationSummary": "{correct} of {rounds} results correct",
+  "@shapeTransformationSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "shapeTransformationScope": "{rounds} shapes · {operators, plural, =1{1 step} other{{operators} steps}} · {choices} choices",
+  "@shapeTransformationScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "operators": {
+        "type": "int"
+      },
+      "choices": {
+        "type": "int"
+      }
+    }
+  },
+  "shapeTransformationPrompt": "Which shape do these steps produce?",
+  "shapeTransformationCorrect": "Correct result",
+  "shapeTransformationIncorrect": "Not this result",
+  "shapeTransformationSource": "Start shape",
+  "shapeTransformationStep": "Step {index}: {operator}",
+  "@shapeTransformationStep": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "operator": {
+        "type": "String"
+      }
+    }
+  },
+  "shapeTransformationTurnRight": "turn a quarter clockwise",
+  "shapeTransformationTurnLeft": "turn a quarter counterclockwise",
+  "shapeTransformationHalfTurn": "turn halfway around",
+  "shapeTransformationFlipAcross": "flip left to right",
+  "shapeTransformationFlipDown": "flip top to bottom",
+  "shapeTransformationOption": "Option {index}",
+  "@shapeTransformationOption": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "shapeTransformationRows": "{title}. Rows from the top: {rows}",
+  "@shapeTransformationRows": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "shapeTransformationAnswer": "The correct result is option {index}.",
+  "@shapeTransformationAnswer": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
   }
 }

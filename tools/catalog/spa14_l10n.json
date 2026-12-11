@@ -1,0 +1,108 @@
+{
+ "shapeTransformationTitle": {
+  "en": "Shape Transformation",
+  "vi": "Biến đổi hình"
+ },
+ "shapeTransformationPlay": {
+  "en": "Apply turns and flips to a shape",
+  "vi": "Xoay và lật hình theo từng bước"
+ },
+ "shapeTransformationIntro": {
+  "en": "Apply the steps to the start shape in order, then choose the result. Turns go a quarter or half way around, and flips mirror the shape.",
+  "vi": "Áp dụng lần lượt các bước lên hình ban đầu rồi chọn kết quả. Phép xoay quay 1/4 hoặc nửa vòng, phép lật tạo ảnh đối xứng của hình."
+ },
+ "shapeTransformationResult": {
+  "en": "Transformation session complete",
+  "vi": "Đã hoàn thành lượt biến đổi hình"
+ },
+ "shapeTransformationSummary": {
+  "en": "{correct} of {rounds} results correct",
+  "vi": "Đúng {correct}/{rounds} kết quả",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "shapeTransformationScope": {
+  "en": "{rounds} shapes · {operators, plural, =1{1 step} other{{operators} steps}} · {choices} choices",
+  "vi": "{rounds} hình · {operators} bước · {choices} phương án",
+  "args": [
+   "rounds",
+   "operators",
+   "choices"
+  ]
+ },
+ "shapeTransformationPrompt": {
+  "en": "Which shape do these steps produce?",
+  "vi": "Các bước này tạo ra hình nào?"
+ },
+ "shapeTransformationCorrect": {
+  "en": "Correct result",
+  "vi": "Đúng kết quả"
+ },
+ "shapeTransformationIncorrect": {
+  "en": "Not this result",
+  "vi": "Chưa đúng kết quả"
+ },
+ "shapeTransformationSource": {
+  "en": "Start shape",
+  "vi": "Hình ban đầu"
+ },
+ "shapeTransformationStep": {
+  "en": "Step {index}: {operator}",
+  "vi": "Bước {index}: {operator}",
+  "args": [
+   "index",
+   "operator"
+  ],
+  "types": {
+   "operator": "String"
+  }
+ },
+ "shapeTransformationTurnRight": {
+  "en": "turn a quarter clockwise",
+  "vi": "xoay 1/4 vòng theo chiều kim đồng hồ"
+ },
+ "shapeTransformationTurnLeft": {
+  "en": "turn a quarter counterclockwise",
+  "vi": "xoay 1/4 vòng ngược chiều kim đồng hồ"
+ },
+ "shapeTransformationHalfTurn": {
+  "en": "turn halfway around",
+  "vi": "xoay nửa vòng"
+ },
+ "shapeTransformationFlipAcross": {
+  "en": "flip left to right",
+  "vi": "lật ngang, trái sang phải"
+ },
+ "shapeTransformationFlipDown": {
+  "en": "flip top to bottom",
+  "vi": "lật dọc, trên xuống dưới"
+ },
+ "shapeTransformationOption": {
+  "en": "Option {index}",
+  "vi": "Phương án {index}",
+  "args": [
+   "index"
+  ]
+ },
+ "shapeTransformationRows": {
+  "en": "{title}. Rows from the top: {rows}",
+  "vi": "{title}. Các hàng từ trên xuống: {rows}",
+  "args": [
+   "title",
+   "rows"
+  ],
+  "types": {
+   "title": "String",
+   "rows": "String"
+  }
+ },
+ "shapeTransformationAnswer": {
+  "en": "The correct result is option {index}.",
+  "vi": "Kết quả đúng là phương án {index}.",
+  "args": [
+   "index"
+  ]
+ }
+}

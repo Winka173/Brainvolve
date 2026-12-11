@@ -1,0 +1,28 @@
+{
+ "id": "SPA14",
+ "title": "Shape Transformation",
+ "slug": "shape-transformation",
+ "anchor": "spa14-shape-transformation",
+ "source": "lib/games/spatial/shape_transformation_screen.dart",
+ "generatorVersion": 1,
+ "scoreVersion": 1,
+ "decks": 3000,
+ "tests": 585,
+ "coverage": [
+  99,
+  99
+ ],
+ "date": "2026-12-11",
+ "next_id": "SPA15",
+ "next_title": "Isometric Builder",
+ "backup_after": "SPA13",
+ "registry_after_row": "| SPA13 | Spatial | Spatial Grid | Premium, locked | Place shapes on a grid so that every positional clue holds, with exactly one arrangement. |",
+ "registry_row": "| SPA14 | Spatial | Shape Transformation | Premium, locked | Apply a sequence of turns and flips to a shape and choose the exact result. |",
+ "registry_section_before": "## SPA13 Spatial Grid",
+ "registry_section": "## SPA14 Shape Transformation\n\n- Apply numbered steps to an original polyomino, then choose the result. A step turns the shape a quarter clockwise or counterclockwise or halfway around, or flips it left to right or top to bottom. Every start shape has no symmetry, so all eight of its images differ. Starter, Standard and Advanced use 8, 10 and 12 shapes of 4, 5 and 6 cells, with 1, 2 and 3 steps and 3, 4 and 4 options. [Independent matrix oracle](../test/shape_transformation_rules_test.dart)\n- Distractors come first from plausible mistakes: one step turned the wrong way or flipped on the other axis, the steps in reverse order, a missed last step, or a mirrored start. The remaining slots use other images of the same shape. Options are always distinct, and exactly one matches.\n- Score v1 is the percentage of correct results. v18 restores answered shapes and the open puzzle. [Transfer](../test/shape_transformation_storage_test.dart)\n- Chrome computed twelve three-step results from the announced start rows, found exactly one matching option each time, chose one by keyboard and scored 92/100 after a deliberate miss. Reload restored the reviewed puzzle. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Correct result](audit-evidence/preview-shape-transformation-correct-en.png)",
+ "next_old": "Continue with SPA14 Shape Transformation. Verify exact results of sequences of rotations, reflections and translations, distinct options and recovery.",
+ "next_new": "Shape Transformation passed an independent matrix oracle on 3,000 decks covering asymmetric start shapes, one exact match among distinct options and balanced answer positions, plus twelve announced Chrome puzzles, keyboard choice, recovered review, Vietnamese at 200%, v18 and Android locking. Continue with SPA15 Isometric Builder. Verify that the presented views determine exactly one block model, then check exact rebuild scoring and recovery.",
+ "audit": "<a id=\"shape-transformation-verification\"></a>\n## AUD-002 and AUD-005 follow-up · SPA14 Shape Transformation\n\n- **Evidence and reproduction** Build the Spatial preview, open it with the query game set to SPA14 and choose Advanced. Read the start shape rows and the steps, apply them independently and find the single matching option. Choose a wrong option on purpose in round 1, reload and resume. Answer round 2 by keyboard. Complete Vietnamese practice at 200% in the dark theme and open the Android release entry. [Matrix harness](../tools/qa/shape_transformation_smoke.py)\n- **Affected files** [Asymmetric shapes, operators and distractors](../lib/games/spatial/shape_transformation_rules.dart), [steps and option grid](../lib/games/spatial/shape_transformation_screen.dart) and [checkpoint replay](../lib/games/spatial/shape_transformation_session.dart).\n- **Expected** Every start shape has eight distinct images. Exactly one option equals the result of the steps, and every option is an image of the start shape. Reload restores the reviewed puzzle.\n- **Actual and retest** A separate matrix implementation checked 3,000 decks, with the answer in every position. Chrome solved twelve announced puzzles and scored 92/100 after the deliberate miss. Keyboard choice, recovery, Vietnamese practice, SQLite v18 and Android release locking passed. [Recovered review](audit-evidence/preview-shape-transformation-recovered-en.png) · [Correct result](audit-evidence/preview-shape-transformation-correct-en.png) · [Result](audit-evidence/preview-shape-transformation-result-en.png) · [Vietnamese practice](audit-evidence/preview-shape-transformation-practice-vi-dark.png) · [Android lock](audit-evidence/android-shape-transformation-locked.png)\n- **Remaining remediation** Validate legibility of small shapes and the step wording with players and on physical devices. Complete compatible modes and signed access. Both P0 findings remain open.",
+ "qa_before": "| Spatial Grid |",
+ "qa_row": "| Shape Transformation | Chrome applied the announced steps to twelve Advanced start shapes, found exactly one matching option each time, chose one by keyboard and scored 92/100 with one deliberate miss. It recovered the reviewed puzzle after reload. Tests checked 3,000 decks against an independent matrix oracle, Vietnamese at 200% and v18. Android verified the release lock. [Harness](../tools/qa/shape_transformation_smoke.py) · [Correct result](audit-evidence/preview-shape-transformation-correct-en.png) |"
+}

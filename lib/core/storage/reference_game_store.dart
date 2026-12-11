@@ -4605,6 +4605,72 @@ mixin _ReferenceGameStore
       _transaction((db) => _spatialGridSessions.discard(db, session));
 
   @override
+  Future<ShapeTransformationSession?> activeShapeTransformation() async =>
+      _shapeTransformationSessions.active(await _connect());
+
+  @override
+  Future<ShapeTransformationSession?> latestShapeTransformation() async =>
+      _shapeTransformationSessions.latest(await _connect());
+
+  @override
+  Future<ShapeTransformationSession> startShapeTransformation({
+    required int seed,
+    required ShapeTransformationTier tier,
+  }) => _transaction(
+    (db) => _shapeTransformationSessions.begin(
+      db,
+      (id) => ShapeTransformationSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<ShapeTransformationSession> saveShapeTransformation(
+    ShapeTransformationSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _shapeTransformationSessions.save(
+        db,
+        previous,
+        next,
+        next.isPrefixOf,
+      ),
+    );
+  }
+
+  @override
+  Future<ShapeTransformationSession> saveShapeTransformationTime(
+    ShapeTransformationSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _shapeTransformationSessions.save(
+        db,
+        previous,
+        next,
+        next.isPrefixOf,
+      ),
+    );
+  }
+
+  @override
+  Future<void> discardShapeTransformation(ShapeTransformationSession session) =>
+      _transaction((db) => _shapeTransformationSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

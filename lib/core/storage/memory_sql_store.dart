@@ -177,10 +177,12 @@ import '../../games/spatial/block_construction_rules.dart';
 import '../../games/spatial/maze_navigation_rules.dart';
 import '../../games/spatial/object_orientation_rules.dart';
 import '../../games/spatial/spatial_grid_rules.dart';
+import '../../games/spatial/shape_transformation_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
 import '../../games/spatial/spatial_grid_session.dart';
+import '../../games/spatial/shape_transformation_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -479,6 +481,9 @@ final class MemorySqlStore
       mazeNavigationSessions: await _mazeNavigationSessions.export(db),
       objectOrientationSessions: await _objectOrientationSessions.export(db),
       spatialGridSessions: await _spatialGridSessions.export(db),
+      shapeTransformationSessions: await _shapeTransformationSessions.export(
+        db,
+      ),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -925,6 +930,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<SpatialGridSession>,
     );
+    final shapeTransformation = await _shapeTransformationSessions.restore(
+      db,
+      backup.shapeTransformationSessions,
+      mode,
+      _shouldAdvanceOrdered<ShapeTransformationSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1200,6 +1211,7 @@ final class MemorySqlStore
       mazeNavigation,
       objectOrientation,
       spatialGrid,
+      shapeTransformation,
       dual,
       assessment,
     ];
