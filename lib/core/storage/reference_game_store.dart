@@ -5419,6 +5419,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _patternCompletionSessions.discard(db, session));
 
   @override
+  Future<MosaicMatchSession?> activeMosaicMatch() async =>
+      _mosaicMatchSessions.active(await _connect());
+
+  @override
+  Future<MosaicMatchSession?> latestMosaicMatch() async =>
+      _mosaicMatchSessions.latest(await _connect());
+
+  @override
+  Future<MosaicMatchSession> startMosaicMatch({
+    required int seed,
+    required MosaicMatchTier tier,
+  }) => _transaction(
+    (db) => _mosaicMatchSessions.begin(
+      db,
+      (id) => MosaicMatchSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<MosaicMatchSession> saveMosaicMatch(
+    MosaicMatchSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _mosaicMatchSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<MosaicMatchSession> saveMosaicMatchTime(
+    MosaicMatchSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _mosaicMatchSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardMosaicMatch(MosaicMatchSession session) =>
+      _transaction((db) => _mosaicMatchSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

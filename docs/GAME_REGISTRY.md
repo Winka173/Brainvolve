@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Eighty-seven premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 43 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Eighty-eight premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 42 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -95,6 +95,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | PAT04 | Patterns | Rhythm Pattern | Premium, locked | Find the hidden measure in a visually notated row of repeating rhythms. |
 | PAT05 | Patterns | Symmetry | Premium, locked | Choose the half that makes a grid figure a perfect mirror image across a marked line. |
 | PAT06 | Patterns | Pattern Completion | Premium, locked | Choose the 2 by 2 patch that fills the gap in a wallpaper that repeats one motif both ways. |
+| PAT07 | Patterns | Mosaic Match | Premium, locked | Turn diagonal tiles until a mosaic matches a target, or its mirror image in Advanced. |
 | MUL09 | Multitasking | Task Switching | Free | Classify numbers under two explicitly cued rules with separate accuracy for changed and repeated rules. |
 | LAN02 | Language | Anagram | Free | Rearrange every letter in a scrambled tray and accept each intended word of the same grapheme multiset. |
 | MEM04 | Memory | Object Recall | Premium, locked | Study exact illustrated objects, then select them from a mix of familiar and near-match choices. |
@@ -678,6 +679,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## PAT07 Mosaic Match
+
+- Each tile is a square split on a diagonal, with one filled corner. The player taps tiles to turn them a quarter clockwise until the mosaic matches the target exactly. Advanced asks for the target's left-to-right mirror image, which reverses the columns and flips each tile. Starter, Standard and Advanced use 5, 6 and 6 mosaics of 3×3, 4×4 and 4×4 tiles. Every target uses all four orientations, targets in a session are distinct, and the starting position is never the goal. Each mosaic allows 100 edits. [Corner-geometry oracle](../test/mosaic_match_rules_test.dart)
+- Score v1 is the percentage of exact mosaics. Review outlines the tiles that differ and counts them. A screen reader hears every tile's filled corner. v18 restores turned tiles partway through a mosaic. [Transfer](../test/mosaic_match_storage_test.dart)
+- Chrome rebuilt six announced Advanced mosaics as mirror images tile by tile, turned one tile by keyboard, and scored 83/100 after one deliberately wrong tile. Reload restored the partial build. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Matched mosaic](audit-evidence/preview-mosaic-match-correct-en.png)
 
 ## PAT06 Pattern Completion
 

@@ -758,6 +758,12 @@ final _patternCompletionSessions = _ReferenceSessions(
   const PatternCompletionConflict(),
 );
 
+final _mosaicMatchSessions = _ReferenceSessions(
+  MosaicMatchDeck.gameId,
+  MosaicMatchSession.decode,
+  const MosaicMatchConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

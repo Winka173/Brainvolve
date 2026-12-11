@@ -1,0 +1,121 @@
+{
+ "mosaicMatchTitle": {
+  "en": "Mosaic Match",
+  "vi": "Ghép tranh ô"
+ },
+ "mosaicMatchPlay": {
+  "en": "Rebuild a tile mosaic by turning tiles",
+  "vi": "Dựng lại tranh ô bằng cách xoay ô"
+ },
+ "mosaicMatchIntro": {
+  "en": "Each tile is a square split on a diagonal. Tap a tile to turn it a quarter clockwise until your mosaic matches the target. In the hardest level, build the target's mirror image instead.",
+  "vi": "Mỗi ô là một hình vuông chia theo đường chéo. Chạm vào ô để xoay 1/4 vòng theo chiều kim đồng hồ cho đến khi tranh của bạn khớp mẫu. Ở mức khó nhất, hãy dựng ảnh đối xứng của mẫu."
+ },
+ "mosaicMatchResult": {
+  "en": "Mosaic Match complete",
+  "vi": "Đã hoàn thành lượt ghép tranh"
+ },
+ "mosaicMatchScope": {
+  "en": "{rounds} mosaics · {size} by {size} tiles",
+  "vi": "{rounds} tranh · {size} × {size} ô",
+  "args": [
+   "rounds",
+   "size"
+  ]
+ },
+ "mosaicMatchScopeMirror": {
+  "en": "{rounds} mosaics · {size} by {size} tiles · build the mirror image",
+  "vi": "{rounds} tranh · {size} × {size} ô · dựng ảnh đối xứng",
+  "args": [
+   "rounds",
+   "size"
+  ]
+ },
+ "mosaicMatchPrompt": {
+  "en": "Make your mosaic match the target",
+  "vi": "Làm cho tranh của bạn khớp với mẫu"
+ },
+ "mosaicMatchPromptMirror": {
+  "en": "Build the target's left-to-right mirror image",
+  "vi": "Dựng ảnh đối xứng trái-phải của mẫu"
+ },
+ "mosaicMatchCorrect": {
+  "en": "Mosaic matched",
+  "vi": "Tranh đã khớp"
+ },
+ "mosaicMatchIncorrect": {
+  "en": "Some tiles differ",
+  "vi": "Một số ô chưa khớp"
+ },
+ "mosaicMatchTargetTitle": {
+  "en": "Target",
+  "vi": "Mẫu"
+ },
+ "mosaicMatchBuildTitle": {
+  "en": "Your mosaic",
+  "vi": "Tranh của bạn"
+ },
+ "mosaicMatchTarget": {
+  "en": "Target, filled corner of each tile: {map}",
+  "vi": "Mẫu, góc được tô của mỗi ô: {map}",
+  "meta": {
+   "placeholders": {
+    "map": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "mosaicMatchCell": {
+  "en": "Row {row}, column {column}: {corner}",
+  "vi": "Hàng {row}, cột {column}: {corner}",
+  "meta": {
+   "placeholders": {
+    "row": {
+     "type": "int"
+    },
+    "column": {
+     "type": "int"
+    },
+    "corner": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "mosaicMatchTopLeft": {
+  "en": "top left",
+  "vi": "trên trái"
+ },
+ "mosaicMatchTopRight": {
+  "en": "top right",
+  "vi": "trên phải"
+ },
+ "mosaicMatchBottomRight": {
+  "en": "bottom right",
+  "vi": "dưới phải"
+ },
+ "mosaicMatchBottomLeft": {
+  "en": "bottom left",
+  "vi": "dưới trái"
+ },
+ "mosaicMatchHelp": {
+  "en": "Each tap turns a tile a quarter clockwise.",
+  "vi": "Mỗi lần chạm xoay ô 1/4 vòng theo chiều kim đồng hồ."
+ },
+ "mosaicMatchClear": {
+  "en": "Reset tiles",
+  "vi": "Đặt lại các ô"
+ },
+ "mosaicMatchCheck": {
+  "en": "Check mosaic",
+  "vi": "Kiểm tra"
+ },
+ "mosaicMatchReview": {
+  "en": "{count, plural, =1{1 tile differs} other{{count} tiles differ}} from the goal.",
+  "vi": "{count} ô khác với yêu cầu.",
+  "args": [
+   "count"
+  ]
+ }
+}

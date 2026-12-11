@@ -341,6 +341,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.rhythmPattern ||
       GameDefinition.symmetry ||
       GameDefinition.patternCompletion ||
+      GameDefinition.mosaicMatch ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

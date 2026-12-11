@@ -7695,5 +7695,74 @@
         "type": "String"
       }
     }
+  },
+  "mosaicMatchTitle": "Mosaic Match",
+  "mosaicMatchPlay": "Rebuild a tile mosaic by turning tiles",
+  "mosaicMatchIntro": "Each tile is a square split on a diagonal. Tap a tile to turn it a quarter clockwise until your mosaic matches the target. In the hardest level, build the target's mirror image instead.",
+  "mosaicMatchResult": "Mosaic Match complete",
+  "mosaicMatchScope": "{rounds} mosaics · {size} by {size} tiles",
+  "@mosaicMatchScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "mosaicMatchScopeMirror": "{rounds} mosaics · {size} by {size} tiles · build the mirror image",
+  "@mosaicMatchScopeMirror": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "mosaicMatchPrompt": "Make your mosaic match the target",
+  "mosaicMatchPromptMirror": "Build the target's left-to-right mirror image",
+  "mosaicMatchCorrect": "Mosaic matched",
+  "mosaicMatchIncorrect": "Some tiles differ",
+  "mosaicMatchTargetTitle": "Target",
+  "mosaicMatchBuildTitle": "Your mosaic",
+  "mosaicMatchTarget": "Target, filled corner of each tile: {map}",
+  "@mosaicMatchTarget": {
+    "placeholders": {
+      "map": {
+        "type": "String"
+      }
+    }
+  },
+  "mosaicMatchCell": "Row {row}, column {column}: {corner}",
+  "@mosaicMatchCell": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "corner": {
+        "type": "String"
+      }
+    }
+  },
+  "mosaicMatchTopLeft": "top left",
+  "mosaicMatchTopRight": "top right",
+  "mosaicMatchBottomRight": "bottom right",
+  "mosaicMatchBottomLeft": "bottom left",
+  "mosaicMatchHelp": "Each tap turns a tile a quarter clockwise.",
+  "mosaicMatchClear": "Reset tiles",
+  "mosaicMatchCheck": "Check mosaic",
+  "mosaicMatchReview": "{count, plural, =1{1 tile differs} other{{count} tiles differ}} from the goal.",
+  "@mosaicMatchReview": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }
