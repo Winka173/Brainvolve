@@ -7601,5 +7601,58 @@
         "type": "String"
       }
     }
+  },
+  "symmetryTitle": "Symmetry",
+  "symmetryPlay": "Complete a figure across its mirror line",
+  "symmetryIntro": "Half of a figure is given. Choose the option that makes it a perfect mirror image across the marked line.",
+  "symmetryResult": "Symmetry complete",
+  "symmetryScope": "{rounds} figures · {size} by {size} grid · {axes, plural, =1{1 kind of axis} other{{axes} kinds of axis}}",
+  "@symmetryScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      },
+      "axes": {
+        "type": "int"
+      }
+    }
+  },
+  "symmetryPrompt": "Which option completes the mirror image across the {axis}?",
+  "@symmetryPrompt": {
+    "placeholders": {
+      "axis": {
+        "type": "String"
+      }
+    }
+  },
+  "symmetryCorrect": "Perfect mirror image",
+  "symmetryIncorrect": "Not a mirror image",
+  "symmetryVertical": "vertical line",
+  "symmetryHorizontal": "horizontal line",
+  "symmetryDiagonal": "diagonal from top left to bottom right",
+  "symmetryGiven": "Mirror line: {axis}. Filled cells as row-column: {cells}",
+  "@symmetryGiven": {
+    "placeholders": {
+      "axis": {
+        "type": "String"
+      },
+      "cells": {
+        "type": "String"
+      }
+    }
+  },
+  "symmetryChoice": "{title}. Adds cells: {cells}",
+  "@symmetryChoice": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "cells": {
+        "type": "String"
+      }
+    }
   }
 }

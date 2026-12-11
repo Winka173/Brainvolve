@@ -189,6 +189,7 @@ import '../../games/speed/direction_rush_rules.dart';
 import '../../games/speed/reflex_switch_rules.dart';
 import '../../games/patterns/color_pattern_rules.dart';
 import '../../games/patterns/rhythm_pattern_rules.dart';
+import '../../games/patterns/symmetry_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -205,6 +206,7 @@ import '../../games/speed/direction_rush_session.dart';
 import '../../games/speed/reflex_switch_session.dart';
 import '../../games/patterns/color_pattern_session.dart';
 import '../../games/patterns/rhythm_pattern_session.dart';
+import '../../games/patterns/symmetry_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -517,6 +519,7 @@ final class MemorySqlStore
       reflexSwitchSessions: await _reflexSwitchSessions.export(db),
       colorPatternSessions: await _colorPatternSessions.export(db),
       rhythmPatternSessions: await _rhythmPatternSessions.export(db),
+      symmetrySessions: await _symmetrySessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -1035,6 +1038,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<RhythmPatternSession>,
     );
+    final symmetry = await _symmetrySessions.restore(
+      db,
+      backup.symmetrySessions,
+      mode,
+      _shouldAdvanceOrdered<SymmetrySession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1322,6 +1331,7 @@ final class MemorySqlStore
       reflexSwitch,
       colorPattern,
       rhythmPattern,
+      symmetry,
       dual,
       assessment,
     ];

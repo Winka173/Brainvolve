@@ -2693,5 +2693,18 @@
   "rhythmPatternHit": "gõ",
   "rhythmPatternRest": "nghỉ",
   "rhythmPatternMeasure": "Ô nhịp {index}: {beats}",
-  "rhythmPatternAnswer": "Ô nhịp bị ẩn là: {beats}."
+  "rhythmPatternAnswer": "Ô nhịp bị ẩn là: {beats}.",
+  "symmetryTitle": "Đối xứng",
+  "symmetryPlay": "Hoàn thành hình qua trục đối xứng",
+  "symmetryIntro": "Một nửa hình đã có sẵn. Chọn phương án giúp hình đối xứng hoàn hảo qua đường được đánh dấu.",
+  "symmetryResult": "Đã hoàn thành lượt đối xứng",
+  "symmetryScope": "{rounds} hình · lưới {size} × {size} · {axes} loại trục",
+  "symmetryPrompt": "Phương án nào hoàn thành hình đối xứng qua {axis}?",
+  "symmetryCorrect": "Đối xứng hoàn hảo",
+  "symmetryIncorrect": "Chưa đối xứng",
+  "symmetryVertical": "đường thẳng đứng",
+  "symmetryHorizontal": "đường nằm ngang",
+  "symmetryDiagonal": "đường chéo từ trên trái xuống dưới phải",
+  "symmetryGiven": "Trục: {axis}. Các ô tô màu theo hàng-cột: {cells}",
+  "symmetryChoice": "{title}. Thêm các ô: {cells}"
 }

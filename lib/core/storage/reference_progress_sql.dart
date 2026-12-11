@@ -746,6 +746,12 @@ final _rhythmPatternSessions = _ReferenceSessions(
   const RhythmPatternConflict(),
 );
 
+final _symmetrySessions = _ReferenceSessions(
+  SymmetryDeck.gameId,
+  SymmetrySession.decode,
+  const SymmetryConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

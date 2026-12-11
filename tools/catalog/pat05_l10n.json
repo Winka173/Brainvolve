@@ -1,0 +1,86 @@
+{
+ "symmetryTitle": {
+  "en": "Symmetry",
+  "vi": "Đối xứng"
+ },
+ "symmetryPlay": {
+  "en": "Complete a figure across its mirror line",
+  "vi": "Hoàn thành hình qua trục đối xứng"
+ },
+ "symmetryIntro": {
+  "en": "Half of a figure is given. Choose the option that makes it a perfect mirror image across the marked line.",
+  "vi": "Một nửa hình đã có sẵn. Chọn phương án giúp hình đối xứng hoàn hảo qua đường được đánh dấu."
+ },
+ "symmetryResult": {
+  "en": "Symmetry complete",
+  "vi": "Đã hoàn thành lượt đối xứng"
+ },
+ "symmetryScope": {
+  "en": "{rounds} figures · {size} by {size} grid · {axes, plural, =1{1 kind of axis} other{{axes} kinds of axis}}",
+  "vi": "{rounds} hình · lưới {size} × {size} · {axes} loại trục",
+  "args": [
+   "rounds",
+   "size",
+   "axes"
+  ]
+ },
+ "symmetryPrompt": {
+  "en": "Which option completes the mirror image across the {axis}?",
+  "vi": "Phương án nào hoàn thành hình đối xứng qua {axis}?",
+  "meta": {
+   "placeholders": {
+    "axis": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "symmetryCorrect": {
+  "en": "Perfect mirror image",
+  "vi": "Đối xứng hoàn hảo"
+ },
+ "symmetryIncorrect": {
+  "en": "Not a mirror image",
+  "vi": "Chưa đối xứng"
+ },
+ "symmetryVertical": {
+  "en": "vertical line",
+  "vi": "đường thẳng đứng"
+ },
+ "symmetryHorizontal": {
+  "en": "horizontal line",
+  "vi": "đường nằm ngang"
+ },
+ "symmetryDiagonal": {
+  "en": "diagonal from top left to bottom right",
+  "vi": "đường chéo từ trên trái xuống dưới phải"
+ },
+ "symmetryGiven": {
+  "en": "Mirror line: {axis}. Filled cells as row-column: {cells}",
+  "vi": "Trục: {axis}. Các ô tô màu theo hàng-cột: {cells}",
+  "meta": {
+   "placeholders": {
+    "axis": {
+     "type": "String"
+    },
+    "cells": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "symmetryChoice": {
+  "en": "{title}. Adds cells: {cells}",
+  "vi": "{title}. Thêm các ô: {cells}",
+  "meta": {
+   "placeholders": {
+    "title": {
+     "type": "String"
+    },
+    "cells": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

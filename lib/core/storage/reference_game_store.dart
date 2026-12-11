@@ -5305,6 +5305,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _rhythmPatternSessions.discard(db, session));
 
   @override
+  Future<SymmetrySession?> activeSymmetry() async =>
+      _symmetrySessions.active(await _connect());
+
+  @override
+  Future<SymmetrySession?> latestSymmetry() async =>
+      _symmetrySessions.latest(await _connect());
+
+  @override
+  Future<SymmetrySession> startSymmetry({
+    required int seed,
+    required SymmetryTier tier,
+  }) => _transaction(
+    (db) => _symmetrySessions.begin(
+      db,
+      (id) => SymmetrySession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<SymmetrySession> saveSymmetry(
+    SymmetrySession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _symmetrySessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<SymmetrySession> saveSymmetryTime(
+    SymmetrySession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _symmetrySessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardSymmetry(SymmetrySession session) =>
+      _transaction((db) => _symmetrySessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

@@ -96,6 +96,7 @@ import '../speed/direction_rush_rules.dart';
 import '../speed/reflex_switch_rules.dart';
 import '../patterns/color_pattern_rules.dart';
 import '../patterns/rhythm_pattern_rules.dart';
+import '../patterns/symmetry_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1224,6 +1225,16 @@ enum GameDefinition {
     generatorVersion: RhythmPatternDeck.generatorVersion,
     scoreVersion: RhythmPatternRun.scoreVersion,
     cues: {GameCue.position},
+    dailyTraining: false,
+  ),
+  symmetry(
+    SymmetryDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.patterns,
+    secondary: {SkillAxis.spatial},
+    generatorVersion: SymmetryDeck.generatorVersion,
+    scoreVersion: SymmetryRun.scoreVersion,
+    cues: {GameCue.position, GameCue.shape},
     dailyTraining: false,
   );
 

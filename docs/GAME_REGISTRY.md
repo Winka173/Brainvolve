@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Eighty-five premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 45 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Eighty-six premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 44 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -93,6 +93,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | PAT02 | Patterns | Shape Sequence | Free | Choose the next tile in a stated repeating rhythm by comparing its shape, count and optional fill. |
 | PAT03 | Patterns | Color Pattern | Premium, locked | Find the hidden token in a row that repeats one group of colour-and-symbol tokens. |
 | PAT04 | Patterns | Rhythm Pattern | Premium, locked | Find the hidden measure in a visually notated row of repeating rhythms. |
+| PAT05 | Patterns | Symmetry | Premium, locked | Choose the half that makes a grid figure a perfect mirror image across a marked line. |
 | MUL09 | Multitasking | Task Switching | Free | Classify numbers under two explicitly cued rules with separate accuracy for changed and repeated rules. |
 | LAN02 | Language | Anagram | Free | Rearrange every letter in a scrambled tray and accept each intended word of the same grapheme multiset. |
 | MEM04 | Memory | Object Recall | Premium, locked | Study exact illustrated objects, then select them from a mix of familiar and near-match choices. |
@@ -676,6 +677,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## PAT05 Symmetry
+
+- Half of a grid figure is given, and the mirror line is drawn. The player chooses the option that fills the other half so the whole figure is symmetric. Starter uses a vertical line on a 4×4 grid. Standard adds a horizontal line on 6×6, and Advanced adds the main diagonal. The tiers use 8, 10 and 12 figures with 3, 4 and 4 options. Distractors come from plausible mistakes: the half copied without mirroring, or reflected the wrong way for the diagonal, and the correct half with one cell changed. Options are distinct, and exactly one completes the mirror. [Reflection oracle](../test/symmetry_rules_test.dart)
+- A screen reader hears the mirror line and the filled cells as row and column numbers, and each option as the cells it adds. Score v1 is the percentage of figures completed. v18 restores answered figures and the open one. [Transfer](../test/symmetry_storage_test.dart)
+- Chrome reflected twelve announced Advanced figures on all three kinds of line independently, found exactly one completing option each time, chose one by keyboard and scored 92/100 after a deliberate miss. Reload restored the reviewed figure. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Completed figure](audit-evidence/preview-symmetry-correct-en.png)
 
 ## PAT04 Rhythm Pattern
 
