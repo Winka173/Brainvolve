@@ -15,7 +15,7 @@ Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneli
 
 ## Catalog tiếp theo · 21 cơ chế cần triển khai
 
-**Open.** Tiếp tục **MUL02 Dual Task** (họ Multitasking). PAT04 vẫn còn mở phần gõ lại nhịp có dung sai và âm thanh. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 134 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
+**Open.** Tiếp tục **MUL02 Split Attention** (họ Multitasking). PAT04 vẫn còn mở phần gõ lại nhịp có dung sai và âm thanh. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 134 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
 
 | Họ | Số còn lại | Trò |
 | --- | ---: | --- |

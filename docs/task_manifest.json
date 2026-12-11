@@ -2326,5 +2326,5 @@
     "details": "Use the verified 10001-session boundary, with assessed sessions, unfinished games, Garden and progression. Design bounded raw backup parts as a validated set with a transactional restore. Numbered score-history CSV and JSON export has independent verification under AUD-044.",
     "handoff": "NEXT_ACTIONS.md"
   },
-  "nextCatalogTask": {"id": "MUL02", "title": "Dual Task", "handoff": "NEXT_ACTIONS.md"}
+  "nextCatalogTask": {"id": "MUL02", "title": "Split Attention", "handoff": "NEXT_ACTIONS.md"}
 }
