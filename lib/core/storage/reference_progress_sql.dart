@@ -890,6 +890,12 @@ final _limitedMovesSessions = _ReferenceSessions(
   const LimitedMovesConflict(),
 );
 
+final _splitAttentionSessions = _ReferenceSessions(
+  SplitAttentionDeck.gameId,
+  SplitAttentionSession.decode,
+  const SplitAttentionConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

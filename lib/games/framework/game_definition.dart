@@ -120,6 +120,7 @@ import '../problem_solving/traffic_control_rules.dart';
 import '../problem_solving/gear_puzzle_rules.dart';
 import '../problem_solving/chain_reaction_rules.dart';
 import '../problem_solving/limited_moves_rules.dart';
+import '../multitasking/split_attention_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1488,6 +1489,16 @@ enum GameDefinition {
     generatorVersion: LimitedMovesDeck.generatorVersion,
     scoreVersion: LimitedMovesRun.scoreVersion,
     cues: {GameCue.position},
+    dailyTraining: false,
+  ),
+  splitAttention(
+    SplitAttentionDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.multitasking,
+    secondary: {SkillAxis.attention},
+    generatorVersion: SplitAttentionDeck.generatorVersion,
+    scoreVersion: SplitAttentionRun.scoreVersion,
+    cues: {GameCue.color, GameCue.shape, GameCue.position},
     dailyTraining: false,
   );
 

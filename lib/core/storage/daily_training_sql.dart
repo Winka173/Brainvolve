@@ -363,6 +363,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.gearPuzzle ||
       GameDefinition.chainReaction ||
       GameDefinition.limitedMoves ||
+      GameDefinition.splitAttention ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

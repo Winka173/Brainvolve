@@ -9222,5 +9222,54 @@
   "limitedMovesOn": "on",
   "limitedMovesOff": "off",
   "limitedMovesHelp": "Each press switches a light and its neighbours.",
-  "limitedMovesOut": "No moves left: undo or restart."
+  "limitedMovesOut": "No moves left: undo or restart.",
+  "splitAttentionTitle": "Split Attention",
+  "splitAttentionPlay": "Watch two zones for their own targets",
+  "splitAttentionIntro": "Two zones each watch for their own target, which changes every block. Each item shows one token in each zone. Answer which zone shows its own target. A zone showing the other zone's target does not count. In Advanced, both can.",
+  "splitAttentionResult": "Split Attention complete",
+  "splitAttentionScope": "{blocks} blocks · {items} items each · {options} answers · {seconds} s each",
+  "@splitAttentionScope": {
+    "placeholders": {
+      "blocks": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      },
+      "options": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "splitAttentionTargets": "Left watches {left}, right watches {right}",
+  "@splitAttentionTargets": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      }
+    }
+  },
+  "splitAttentionItem": "Left zone {left}, right zone {right}",
+  "@splitAttentionItem": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      }
+    }
+  },
+  "splitAttentionLeft": "Left",
+  "splitAttentionRight": "Right",
+  "splitAttentionNeither": "Neither",
+  "splitAttentionBoth": "Both",
+  "splitAttentionWatch": "Target"
 }

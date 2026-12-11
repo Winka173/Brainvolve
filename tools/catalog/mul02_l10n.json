@@ -1,0 +1,87 @@
+{
+ "splitAttentionTitle": {
+  "en": "Split Attention",
+  "vi": "Chia sự chú ý"
+ },
+ "splitAttentionPlay": {
+  "en": "Watch two zones for their own targets",
+  "vi": "Theo dõi hai vùng với mục tiêu riêng"
+ },
+ "splitAttentionIntro": {
+  "en": "Two zones each watch for their own target, which changes every block. Each item shows one token in each zone. Answer which zone shows its own target. A zone showing the other zone's target does not count. In Advanced, both can.",
+  "vi": "Hai vùng, mỗi vùng theo dõi mục tiêu riêng, thay đổi theo từng khối. Mỗi mục hiện một biểu tượng ở mỗi vùng. Hãy trả lời vùng nào đang hiện đúng mục tiêu của nó. Vùng hiện mục tiêu của vùng kia thì không tính. Ở mức Nâng cao, có thể cả hai."
+ },
+ "splitAttentionResult": {
+  "en": "Split Attention complete",
+  "vi": "Đã hoàn thành lượt chia sự chú ý"
+ },
+ "splitAttentionScope": {
+  "en": "{blocks} blocks · {items} items each · {options} answers · {seconds} s each",
+  "vi": "{blocks} khối · {items} mục mỗi khối · {options} đáp án · {seconds} giây mỗi mục",
+  "meta": {
+   "placeholders": {
+    "blocks": {
+     "type": "int"
+    },
+    "items": {
+     "type": "int"
+    },
+    "options": {
+     "type": "int"
+    },
+    "seconds": {
+     "type": "double",
+     "format": "decimalPattern"
+    }
+   }
+  }
+ },
+ "splitAttentionTargets": {
+  "en": "Left watches {left}, right watches {right}",
+  "vi": "Trái tìm {left}, phải tìm {right}",
+  "meta": {
+   "placeholders": {
+    "left": {
+     "type": "String"
+    },
+    "right": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "splitAttentionItem": {
+  "en": "Left zone {left}, right zone {right}",
+  "vi": "Vùng trái {left}, vùng phải {right}",
+  "meta": {
+   "placeholders": {
+    "left": {
+     "type": "String"
+    },
+    "right": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "splitAttentionLeft": {
+  "en": "Left",
+  "vi": "Trái"
+ },
+ "splitAttentionRight": {
+  "en": "Right",
+  "vi": "Phải"
+ },
+ "splitAttentionNeither": {
+  "en": "Neither",
+  "vi": "Không vùng nào"
+ },
+ "splitAttentionBoth": {
+  "en": "Both",
+  "vi": "Cả hai"
+ },
+ "splitAttentionWatch": {
+  "en": "Target",
+  "vi": "Mục tiêu"
+ }
+}

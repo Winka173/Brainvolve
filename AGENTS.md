@@ -71,6 +71,9 @@ Wire it in every place below. `test/game_catalog_test.dart` fails if the catalog
 - Run `python -X utf8 tools/catalog/wire.py <LatestSpeedGame> <NewGame> speed` (always clone the most recently added game, or the final backup parameter is ambiguous). It copies the pace mode in `start…` and the timed history label.
 - Previews live in `tools/qa/speed_game_preview.dart`. The harness reads announced text with `announced(page, prefix)` from `tools/qa/color_rush_smoke.py`.
 
+### Wiring a timed game after a non-timed one
+- Clone the most recently added (non-timed) game with `wire.py`, then patch. In `reference_game_store.dart`, add `required TimedChoiceMode mode,` and `mode: mode,` to `start<New>`, and change `actions: ''` to `actions: const []`. In `completed_game_history_sql.dart`, replace the `(score: ..., timed: false)` record with the timed closure used by `reflexSwitch`. Copy the session from the latest timed game. MUL02 Split Attention is the example.
+
 ### Wiring a non-timed game after a timed one
 - `wire.py` must clone the most recently added game. If that game is timed and the new one is not, patch the clone afterwards. In `reference_game_store.dart`, remove `required TimedChoiceMode mode,` and `mode: mode,` from `start<New>`, and change `actions: const []` to `actions: ''`. In `completed_game_history_sql.dart`, replace the `() {...}()` closure with `(score: _<new>Sessions._decodeRow(row).replay().points, timed: false)`.
 - Pattern games go in `lib/games/patterns/` with previews in `tools/qa/pattern_game_preview.dart`. Problem Solving games go in `lib/games/problem_solving/` with previews in `tools/qa/problem_game_preview.dart`. Edit-limited games (tap to cycle, then check) copy `mosaic_match_session.dart`. Harnesses wait about 0.4 s before a mid-round reload so the last tap is saved.

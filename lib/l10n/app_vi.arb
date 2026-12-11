@@ -3043,5 +3043,17 @@
   "limitedMovesOn": "sáng",
   "limitedMovesOff": "tắt",
   "limitedMovesHelp": "Mỗi lần bấm đảo một đèn và các đèn kề.",
-  "limitedMovesOut": "Hết bước: hãy hoàn tác hoặc chơi lại."
+  "limitedMovesOut": "Hết bước: hãy hoàn tác hoặc chơi lại.",
+  "splitAttentionTitle": "Chia sự chú ý",
+  "splitAttentionPlay": "Theo dõi hai vùng với mục tiêu riêng",
+  "splitAttentionIntro": "Hai vùng, mỗi vùng theo dõi mục tiêu riêng, thay đổi theo từng khối. Mỗi mục hiện một biểu tượng ở mỗi vùng. Hãy trả lời vùng nào đang hiện đúng mục tiêu của nó. Vùng hiện mục tiêu của vùng kia thì không tính. Ở mức Nâng cao, có thể cả hai.",
+  "splitAttentionResult": "Đã hoàn thành lượt chia sự chú ý",
+  "splitAttentionScope": "{blocks} khối · {items} mục mỗi khối · {options} đáp án · {seconds} giây mỗi mục",
+  "splitAttentionTargets": "Trái tìm {left}, phải tìm {right}",
+  "splitAttentionItem": "Vùng trái {left}, vùng phải {right}",
+  "splitAttentionLeft": "Trái",
+  "splitAttentionRight": "Phải",
+  "splitAttentionNeither": "Không vùng nào",
+  "splitAttentionBoth": "Cả hai",
+  "splitAttentionWatch": "Mục tiêu"
 }

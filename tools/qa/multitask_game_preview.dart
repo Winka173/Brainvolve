@@ -1,0 +1,18 @@
+import 'package:cognivia/games/multitasking/split_attention_screen.dart';
+
+import 'premium_game_preview.dart';
+
+void main() => runPremiumGamePreview(
+  configuredGame: const String.fromEnvironment(
+    'QA_MULTITASK_GAME',
+    defaultValue: 'MUL02',
+  ),
+  buildGame: (store, game) => switch (game) {
+    'MUL02' => SplitAttentionScreen(initialSeed: 61, store: store),
+    _ => throw ArgumentError.value(
+      game,
+      'game',
+      'Unknown multitask preview game',
+    ),
+  },
+);
