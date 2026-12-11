@@ -6,20 +6,20 @@
 
 | Phạm vi | Trạng thái |
 | --- | --- |
-| Catalog trong manifest | **94/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **69 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **61 cơ chế chưa có trong mã**. |
-| Bộ kiểm thử | **555 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt SPA09. Tổng line coverage toàn bộ `lib/` là 39.287/50.046 dòng (78,5%). `shadow_match_rules.dart` đạt 111/114 dòng. |
+| Catalog trong manifest | **95/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **70 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **60 cơ chế chưa có trong mã**. |
+| Bộ kiểm thử | **564 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt SPA10. |
 | Phát hành | **No-go, 0 trò đạt nghiệm thu production.** Cơ chế chơi, trạng thái quyền truy cập và nghiệm thu production là ba số riêng trong manifest. |
-| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20. Spatial đã chốt SPA01–SPA09. |
+| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20. Spatial đã chốt SPA01–SPA10. |
 
-Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. SPA09 Shadow Match đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit SPA09](PRODUCTION_AUDIT.md#shadow-match-verification)
+Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. SPA10 Block Construction đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit SPA10](PRODUCTION_AUDIT.md#block-construction-verification)
 
-## Catalog tiếp theo · 61 cơ chế cần triển khai
+## Catalog tiếp theo · 60 cơ chế cần triển khai
 
-**Open.** Tiếp tục **SPA10 Block Construction**. Xây lại mục tiêu voxel theo lớp và chấm theo ô chiếm chỗ. Kiểm tra thao tác thêm, xóa, đổi lớp, tập nghiệm hợp lệ và khôi phục công trình đang xây. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 94 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
+**Open.** Tiếp tục **SPA11 Maze Navigation**. Sinh mê cung có bộ kiểm tra liên thông độc lập, tính đường ngắn nhất và chấm theo hiệu suất đường đi. Kiểm tra di chuyển bằng bàn phím và chạm, giới hạn số bước và khôi phục giữa đường. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 95 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
 
 | Họ | Số còn lại | Trò |
 | --- | ---: | --- |
-| Spatial | 6 | SPA10 Block Construction, SPA11 Maze Navigation, SPA12 Object Orientation, SPA13 Spatial Grid, SPA14 Shape Transformation, SPA15 Isometric Builder |
+| Spatial | 5 | SPA11 Maze Navigation, SPA12 Object Orientation, SPA13 Spatial Grid, SPA14 Shape Transformation, SPA15 Isometric Builder |
 | Processing Speed | 8 | SPD03 Color Rush, SPD04 Rapid Sorting, SPD05 Symbol Sprint, SPD06 Flash Compare, SPD07 Speed Decision, SPD08 Number Rush, SPD09 Direction Rush, SPD10 Reflex Switch |
 | Language | 13 | LAN03 Synonym Match, LAN04 Antonym Match, LAN05 Word Association, LAN06 Sentence Order, LAN07 Missing Word, LAN08 Reading Sprint, LAN09 Reading Comprehension, LAN10 Vocabulary Recall, LAN11 Spelling Challenge, LAN12 Grammar Fix, LAN13 Word Categories, LAN14 Verbal Analogy, LAN15 Context Clues |
 | Problem Solving | 13 | PRB03 Pipe Connect, PRB04 Flow Network, PRB05 Sokoban, PRB06 Unblock, PRB07 Resource Planner, PRB08 Route Optimizer, PRB09 Bridge Builder, PRB10 Circuit Puzzle, PRB11 Sliding Puzzle, PRB12 Traffic Control, PRB13 Gear Puzzle, PRB14 Chain Reaction, PRB15 Limited Moves |

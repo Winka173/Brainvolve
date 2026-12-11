@@ -1,18 +1,38 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'cube_counting_rules.dart';
 
 class CubeStructurePainter extends CustomPainter {
-  const CubeStructurePainter(
-    this.puzzle,
+  CubeStructurePainter(
+    CubeCountingPuzzle puzzle,
+    int turn,
+    ColorScheme colors, {
+    bool showOrientation = false,
+  }) : this.heights(
+         puzzle.side,
+         puzzle.heights,
+         turn,
+         colors,
+         showOrientation: showOrientation,
+       );
+
+  CubeStructurePainter.heights(
+    this.side,
+    this.heights,
     this.turn,
     this.colors, {
     this.showOrientation = false,
-  });
+    int? scale,
+  }) : scale = scale ?? heights.fold(0, (top, h) => h > top ? h : top);
 
-  final CubeCountingPuzzle puzzle;
+  final int side;
+  final List<int> heights;
+
+  /// Number of layers the drawing reserves vertical space for.
+  final int scale;
   final int turn;
   final ColorScheme colors;
   final bool showOrientation;
@@ -20,15 +40,13 @@ class CubeStructurePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
-    final side = puzzle.side;
     final unit = math.min(
       size.width / (side * 2 + 1),
-      (size.height - 22) / (puzzle.height + side * 0.9),
+      (size.height - 22) / (scale + side * 0.9),
     );
     final origin = Offset(
       size.width / 2,
-      (size.height - (puzzle.height + side * 0.9) * unit) / 2 +
-          puzzle.height * unit,
+      (size.height - (scale + side * 0.9) * unit) / 2 + scale * unit,
     );
     Offset project(int x, int y, int z) =>
         origin + Offset((x - y) * unit, ((x + y) * 0.45 - z) * unit);
@@ -58,7 +76,7 @@ class CubeStructurePainter extends CustomPainter {
       for (var row = 0; row < side; row++) {
         final col = depth - row;
         if (col < 0 || col >= side) continue;
-        final h = puzzle.heights[puzzle.rotatedIndex(row, col, turn)];
+        final h = heights[rotatedCubeIndex(side, row, col, turn)];
         for (var z = 1; z <= h; z++) {
           final a = project(col, row, z);
           final b = project(col + 1, row, z);
@@ -104,7 +122,9 @@ class CubeStructurePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(CubeStructurePainter oldDelegate) =>
-      oldDelegate.puzzle != puzzle ||
+      oldDelegate.side != side ||
+      oldDelegate.scale != scale ||
+      !listEquals(oldDelegate.heights, heights) ||
       oldDelegate.turn != turn ||
       oldDelegate.colors != colors ||
       oldDelegate.showOrientation != showOrientation;

@@ -1,6 +1,18 @@
 import '../framework/choice_run.dart';
 import '../framework/seeded_random.dart';
 
+/// Base index shown at [row], [column] after [turn] quarter turns of the view.
+int rotatedCubeIndex(int side, int row, int column, int turn) {
+  final last = side - 1;
+  final (r, c) = switch (turn % 4) {
+    0 => (row, column),
+    1 => (last - column, row),
+    2 => (last - row, last - column),
+    _ => (column, last - row),
+  };
+  return r * side + c;
+}
+
 enum CubeCountingTier {
   starter(side: 3, maxHeight: 2, minimumStacks: 4, rounds: 6),
   standard(side: 4, maxHeight: 3, minimumStacks: 7, rounds: 8),
@@ -51,16 +63,8 @@ final class CubeCountingPuzzle implements ChoiceQuestion {
       if (number > 0 && height >= number) position,
   };
 
-  int rotatedIndex(int row, int column, int turn) {
-    final last = side - 1;
-    final (r, c) = switch (turn % 4) {
-      0 => (row, column),
-      1 => (last - column, row),
-      2 => (last - row, last - column),
-      _ => (column, last - row),
-    };
-    return r * side + c;
-  }
+  int rotatedIndex(int row, int column, int turn) =>
+      rotatedCubeIndex(side, row, column, turn);
 
   static CubeCountingPuzzle _build(SeededRandom random, CubeCountingTier tier) {
     final side = tier.side;

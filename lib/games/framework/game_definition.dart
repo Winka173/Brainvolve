@@ -80,6 +80,7 @@ import '../spatial/shape_assembly_rules.dart';
 import '../spatial/perspective_match_rules.dart';
 import '../spatial/three_d_rotation_rules.dart';
 import '../spatial/shadow_match_rules.dart';
+import '../spatial/block_construction_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1047,6 +1048,16 @@ enum GameDefinition {
     secondary: {SkillAxis.logic},
     generatorVersion: ShadowMatchDeck.generatorVersion,
     scoreVersion: ShadowMatchRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.position},
+    dailyTraining: false,
+  ),
+  blockConstruction(
+    BlockConstructionDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.spatial,
+    secondary: {SkillAxis.problemSolving},
+    generatorVersion: BlockConstructionDeck.generatorVersion,
+    scoreVersion: BlockConstructionRun.scoreVersion,
     cues: {GameCue.shape, GameCue.position},
     dailyTraining: false,
   );

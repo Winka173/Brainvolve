@@ -499,6 +499,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
     GameDefinition.perspectiveMatch ||
     GameDefinition.threeDRotation ||
     GameDefinition.shadowMatch ||
+    GameDefinition.blockConstruction ||
     GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
     GameDefinition.taskSwitching => TaskSwitchingScreen(
       initialSeed: _seed(SwitchingDeck.maxSeed),

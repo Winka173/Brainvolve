@@ -650,6 +650,12 @@ final _shadowMatchSessions = _ReferenceSessions(
   const ShadowMatchConflict(),
 );
 
+final _blockConstructionSessions = _ReferenceSessions(
+  BlockConstructionDeck.gameId,
+  BlockConstructionSession.decode,
+  const BlockConstructionConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

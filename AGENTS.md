@@ -51,6 +51,13 @@ Wire it in every place below. `test/game_catalog_test.dart` fails if the catalog
 - Tests: `test/<id>_{rules,screen,storage}_test.dart`
 - Docs: `task_manifest.json` (entry, counts, `nextCatalogTask`), `GAME_REGISTRY.md`, `PRODUCTION_AUDIT.md`, `QA_REPORT.md`, `RELEASE_CHECKLIST.md`, `NEXT_ACTIONS.md`, `IMPLEMENTATION_HANDOFF.md`, and evidence PNGs in `docs/audit-evidence/`
 
+### Catalog helpers (`tools/catalog/`)
+- `wire.py OldGame NewGame` copies the storage, backup, history, Daily Training, app and copy hooks of an existing game. Add the `GameDefinition` entry and the preview case by hand.
+- `arb_add.py <id>_l10n.json` appends EN and VI strings. Run `flutter gen-l10n` afterwards.
+- `closeout.py <id>_closeout.json` records a verified game in the manifest, registry, audit, QA report, checklist and Android backup whitelist. Run it after the full suite and Chrome/Android evidence, using the real test count and rules-file coverage from `coverage/lcov.info`.
+- `handoff.py` refreshes the counts and next task in `docs/IMPLEMENTATION_HANDOFF.md`.
+- The earlier `<id>_*.json` files are working examples. Run Python with `-X utf8` on Windows.
+
 ## Rules
 - Never claim tests or builds passed unless you ran them this session. Record real counts. A failing test is a task, so do not hide it.
 - Release decision is **no-go** and 0 games are production-accepted. Playable, access state and production-accepted are separate numbers in the manifest. Do not merge them.

@@ -173,6 +173,8 @@ import '../../games/spatial/three_d_rotation_rules.dart';
 import '../../games/spatial/three_d_rotation_session.dart';
 import '../../games/spatial/shadow_match_rules.dart';
 import '../../games/spatial/shadow_match_session.dart';
+import '../../games/spatial/block_construction_rules.dart';
+import '../../games/spatial/block_construction_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -467,6 +469,7 @@ final class MemorySqlStore
       perspectiveMatchSessions: await _perspectiveMatchSessions.export(db),
       threeDRotationSessions: await _threeDRotationSessions.export(db),
       shadowMatchSessions: await _shadowMatchSessions.export(db),
+      blockConstructionSessions: await _blockConstructionSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -889,6 +892,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<ShadowMatchSession>,
     );
+    final blockConstruction = await _blockConstructionSessions.restore(
+      db,
+      backup.blockConstructionSessions,
+      mode,
+      _shouldAdvanceOrdered<BlockConstructionSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1160,6 +1169,7 @@ final class MemorySqlStore
       perspectiveMatch,
       threeDRotation,
       shadowMatch,
+      blockConstruction,
       dual,
       assessment,
     ];

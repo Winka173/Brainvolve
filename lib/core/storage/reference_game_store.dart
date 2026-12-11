@@ -4377,6 +4377,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _shadowMatchSessions.discard(db, session));
 
   @override
+  Future<BlockConstructionSession?> activeBlockConstruction() async =>
+      _blockConstructionSessions.active(await _connect());
+
+  @override
+  Future<BlockConstructionSession?> latestBlockConstruction() async =>
+      _blockConstructionSessions.latest(await _connect());
+
+  @override
+  Future<BlockConstructionSession> startBlockConstruction({
+    required int seed,
+    required BlockConstructionTier tier,
+  }) => _transaction(
+    (db) => _blockConstructionSessions.begin(
+      db,
+      (id) => BlockConstructionSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<BlockConstructionSession> saveBlockConstruction(
+    BlockConstructionSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) =>
+          _blockConstructionSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<BlockConstructionSession> saveBlockConstructionTime(
+    BlockConstructionSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) =>
+          _blockConstructionSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardBlockConstruction(BlockConstructionSession session) =>
+      _transaction((db) => _blockConstructionSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

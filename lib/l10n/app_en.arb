@@ -6294,5 +6294,112 @@
         "type": "int"
       }
     }
+  },
+  "blockConstructionTitle": "Block Construction",
+  "blockConstructionPlay": "Rebuild a block model layer by layer",
+  "blockConstructionIntro": "Study the target model, then rebuild it on the base one layer at a time. Every block needs a block below it. Any quarter turn or position of the same model on the base counts.",
+  "blockConstructionResult": "Construction session complete",
+  "blockConstructionSummary": "{correct} of {rounds} models rebuilt exactly",
+  "@blockConstructionSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "blockConstructionScope": "{rounds} models · {side} by {side} base · up to {layers} layers",
+  "@blockConstructionScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "side": {
+        "type": "int"
+      },
+      "layers": {
+        "type": "int"
+      }
+    }
+  },
+  "blockConstructionPrompt": "Rebuild the target model",
+  "blockConstructionMatched": "Exact match",
+  "blockConstructionMismatch": "The models differ",
+  "blockConstructionTarget": "Target",
+  "blockConstructionBuild": "Your build",
+  "blockConstructionModel": "{title}. {caption}. Stack heights by row from back to front: {rows}",
+  "@blockConstructionModel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "caption": {
+        "type": "String"
+      },
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "blockConstructionTurn": "Turn target view",
+  "blockConstructionView": "View turned {degrees}°",
+  "@blockConstructionView": {
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
+  "blockConstructionCount": "{count, plural, =1{1 block} other{{count} blocks}}",
+  "@blockConstructionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockConstructionOrientation": "Solid edge: front. Dashed edge: right. The bottom row of the layer grid is the front of your base.",
+  "blockConstructionLayer": "Layer {layer}",
+  "@blockConstructionLayer": {
+    "placeholders": {
+      "layer": {
+        "type": "int"
+      }
+    }
+  },
+  "blockConstructionCell": "Row {row}, column {column}: {state}",
+  "@blockConstructionCell": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "blockConstructionPlaced": "block on this layer, activate to remove",
+  "blockConstructionCovered": "covered by a block above",
+  "blockConstructionOpen": "empty, activate to place a block",
+  "blockConstructionUnsupported": "needs a block below first",
+  "blockConstructionUndo": "Undo",
+  "blockConstructionClear": "Clear base",
+  "blockConstructionCheck": "Check build",
+  "blockConstructionLimit": "This model has reached its edit limit. Check your build to continue.",
+  "blockConstructionReview": "Missing blocks: {missing} · Extra blocks: {extra}",
+  "@blockConstructionReview": {
+    "placeholders": {
+      "missing": {
+        "type": "int"
+      },
+      "extra": {
+        "type": "int"
+      }
+    }
   }
 }
