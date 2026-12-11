@@ -4,6 +4,7 @@ import 'package:cognivia/games/patterns/symmetry_screen.dart';
 import 'package:cognivia/games/patterns/pattern_completion_screen.dart';
 import 'package:cognivia/games/patterns/mosaic_match_screen.dart';
 import 'package:cognivia/games/patterns/fractal_pattern_screen.dart';
+import 'package:cognivia/games/patterns/tile_pattern_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -19,6 +20,7 @@ void main() => runPremiumGamePreview(
     'PAT06' => PatternCompletionScreen(initialSeed: 61, store: store),
     'PAT07' => MosaicMatchScreen(initialSeed: 61, store: store),
     'PAT08' => FractalPatternScreen(initialSeed: 61, store: store),
+    'PAT09' => TilePatternScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(
       game,
       'game',

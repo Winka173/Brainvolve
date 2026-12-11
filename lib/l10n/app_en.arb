@@ -7838,5 +7838,65 @@
         "type": "String"
       }
     }
+  },
+  "tilePatternTitle": "Tile Pattern",
+  "tilePatternPlay": "Find the tile whose edges fit every neighbour",
+  "tilePatternIntro": "Touching tiles always share the same colour and symbol along their common edge. Choose the tile that fits the gap on every side that has a neighbour. Tiles cannot be turned.",
+  "tilePatternResult": "Tile Pattern complete",
+  "tilePatternScope": "{rounds} floors · {size} by {size} tiles · {colours} edge colours",
+  "@tilePatternScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      },
+      "colours": {
+        "type": "int"
+      }
+    }
+  },
+  "tilePatternPrompt": "Which tile fits the gap?",
+  "tilePatternBorder": "border, anything fits",
+  "tilePatternGap": "Gap at row {row}, column {column}. Needed edges: top {top}, right {right}, bottom {bottom}, left {left}.",
+  "@tilePatternGap": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "top": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      },
+      "bottom": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "tilePatternTile": "Top {top}, right {right}, bottom {bottom}, left {left}",
+  "@tilePatternTile": {
+    "placeholders": {
+      "top": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      },
+      "bottom": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
   }
 }

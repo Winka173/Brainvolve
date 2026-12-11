@@ -5531,6 +5531,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _fractalPatternSessions.discard(db, session));
 
   @override
+  Future<TilePatternSession?> activeTilePattern() async =>
+      _tilePatternSessions.active(await _connect());
+
+  @override
+  Future<TilePatternSession?> latestTilePattern() async =>
+      _tilePatternSessions.latest(await _connect());
+
+  @override
+  Future<TilePatternSession> startTilePattern({
+    required int seed,
+    required TilePatternTier tier,
+  }) => _transaction(
+    (db) => _tilePatternSessions.begin(
+      db,
+      (id) => TilePatternSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<TilePatternSession> saveTilePattern(
+    TilePatternSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _tilePatternSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<TilePatternSession> saveTilePatternTime(
+    TilePatternSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _tilePatternSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardTilePattern(TilePatternSession session) =>
+      _transaction((db) => _tilePatternSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

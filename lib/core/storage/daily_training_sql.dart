@@ -343,6 +343,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.patternCompletion ||
       GameDefinition.mosaicMatch ||
       GameDefinition.fractalPattern ||
+      GameDefinition.tilePattern ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

@@ -770,6 +770,12 @@ final _fractalPatternSessions = _ReferenceSessions(
   const FractalPatternConflict(),
 );
 
+final _tilePatternSessions = _ReferenceSessions(
+  TilePatternDeck.gameId,
+  TilePatternSession.decode,
+  const TilePatternConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

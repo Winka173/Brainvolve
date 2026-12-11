@@ -1,0 +1,81 @@
+{
+ "tilePatternTitle": {
+  "en": "Tile Pattern",
+  "vi": "Lát gạch"
+ },
+ "tilePatternPlay": {
+  "en": "Find the tile whose edges fit every neighbour",
+  "vi": "Tìm viên gạch có cạnh khớp mọi ô bên cạnh"
+ },
+ "tilePatternIntro": {
+  "en": "Touching tiles always share the same colour and symbol along their common edge. Choose the tile that fits the gap on every side that has a neighbour. Tiles cannot be turned.",
+  "vi": "Các viên gạch kề nhau luôn có cùng màu và ký hiệu ở cạnh chung. Chọn viên gạch khớp chỗ trống ở mọi phía có ô bên cạnh. Không được xoay gạch."
+ },
+ "tilePatternResult": {
+  "en": "Tile Pattern complete",
+  "vi": "Đã hoàn thành lượt lát gạch"
+ },
+ "tilePatternScope": {
+  "en": "{rounds} floors · {size} by {size} tiles · {colours} edge colours",
+  "vi": "{rounds} sàn · {size} × {size} viên · {colours} màu cạnh",
+  "args": [
+   "rounds",
+   "size",
+   "colours"
+  ]
+ },
+ "tilePatternPrompt": {
+  "en": "Which tile fits the gap?",
+  "vi": "Viên gạch nào khớp chỗ trống?"
+ },
+ "tilePatternBorder": {
+  "en": "border, anything fits",
+  "vi": "mép sàn, cạnh nào cũng được"
+ },
+ "tilePatternGap": {
+  "en": "Gap at row {row}, column {column}. Needed edges: top {top}, right {right}, bottom {bottom}, left {left}.",
+  "vi": "Chỗ trống ở hàng {row}, cột {column}. Cạnh cần có: trên {top}, phải {right}, dưới {bottom}, trái {left}.",
+  "meta": {
+   "placeholders": {
+    "row": {
+     "type": "int"
+    },
+    "column": {
+     "type": "int"
+    },
+    "top": {
+     "type": "String"
+    },
+    "right": {
+     "type": "String"
+    },
+    "bottom": {
+     "type": "String"
+    },
+    "left": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "tilePatternTile": {
+  "en": "Top {top}, right {right}, bottom {bottom}, left {left}",
+  "vi": "Trên {top}, phải {right}, dưới {bottom}, trái {left}",
+  "meta": {
+   "placeholders": {
+    "top": {
+     "type": "String"
+    },
+    "right": {
+     "type": "String"
+    },
+    "bottom": {
+     "type": "String"
+    },
+    "left": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

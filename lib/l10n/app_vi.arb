@@ -2749,5 +2749,14 @@
   "fractalPatternFilledRule": "Ô tô màu thành các hàng {rows}.",
   "fractalPatternEmptyRule": "Ô trống thành các hàng {rows}.",
   "fractalPatternStep": "Bước {step}: các hàng {rows}.",
-  "fractalPatternChoice": "{title}. Các hàng {rows}"
+  "fractalPatternChoice": "{title}. Các hàng {rows}",
+  "tilePatternTitle": "Lát gạch",
+  "tilePatternPlay": "Tìm viên gạch có cạnh khớp mọi ô bên cạnh",
+  "tilePatternIntro": "Các viên gạch kề nhau luôn có cùng màu và ký hiệu ở cạnh chung. Chọn viên gạch khớp chỗ trống ở mọi phía có ô bên cạnh. Không được xoay gạch.",
+  "tilePatternResult": "Đã hoàn thành lượt lát gạch",
+  "tilePatternScope": "{rounds} sàn · {size} × {size} viên · {colours} màu cạnh",
+  "tilePatternPrompt": "Viên gạch nào khớp chỗ trống?",
+  "tilePatternBorder": "mép sàn, cạnh nào cũng được",
+  "tilePatternGap": "Chỗ trống ở hàng {row}, cột {column}. Cạnh cần có: trên {top}, phải {right}, dưới {bottom}, trái {left}.",
+  "tilePatternTile": "Trên {top}, phải {right}, dưới {bottom}, trái {left}"
 }
