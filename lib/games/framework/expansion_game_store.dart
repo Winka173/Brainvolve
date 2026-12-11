@@ -77,6 +77,7 @@ import '../spatial/perspective_match_session.dart';
 import '../spatial/three_d_rotation_session.dart';
 import '../spatial/shadow_match_session.dart';
 import '../spatial/block_construction_session.dart';
+import '../spatial/maze_navigation_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -170,4 +171,5 @@ abstract interface class ExpansionGameStore
         PerspectiveMatchStore,
         ThreeDRotationStore,
         ShadowMatchStore,
-        BlockConstructionStore {}
+        BlockConstructionStore,
+        MazeNavigationStore {}

@@ -6401,5 +6401,100 @@
         "type": "int"
       }
     }
-  }
+  },
+  "mazeNavigationTitle": "Maze Navigation",
+  "mazeNavigationPlay": "Find the way through a maze",
+  "mazeNavigationIntro": "Move from the start to the exit square. Walls block the way. Use the direction buttons, the arrow keys or tap an open neighboring cell. Shorter routes score higher.",
+  "mazeNavigationResult": "Maze session complete",
+  "mazeNavigationSummary": "{solved} of {rounds} mazes solved · route efficiency {efficiency}%",
+  "@mazeNavigationSummary": {
+    "placeholders": {
+      "solved": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      },
+      "efficiency": {
+        "type": "int"
+      }
+    }
+  },
+  "mazeNavigationScope": "{rounds} mazes · {size} by {size} grid · {loops, plural, =0{no loops} =1{1 loop} other{{loops} loops}}",
+  "@mazeNavigationScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      },
+      "loops": {
+        "type": "int"
+      }
+    }
+  },
+  "mazeNavigationPrompt": "Reach the exit",
+  "mazeNavigationSolved": "Exit reached",
+  "mazeNavigationUnsolved": "Route not finished",
+  "mazeNavigationSteps": "Steps: {steps} of {limit}",
+  "@mazeNavigationSteps": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "mazeNavigationReview": "Your route: {steps} steps · Shortest route: {shortest} steps",
+  "@mazeNavigationReview": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      },
+      "shortest": {
+        "type": "int"
+      }
+    }
+  },
+  "mazeNavigationMissed": "Shortest route: {shortest} steps",
+  "@mazeNavigationMissed": {
+    "placeholders": {
+      "shortest": {
+        "type": "int"
+      }
+    }
+  },
+  "mazeNavigationRouteLegend": "The dashed line shows one shortest route.",
+  "mazeNavigationMap": "Maze, {size} by {size}. You are at row {row}, column {column}. The exit is at row {exitRow}, column {exitColumn}. Open ways: {open}.",
+  "@mazeNavigationMap": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      },
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "exitRow": {
+        "type": "int"
+      },
+      "exitColumn": {
+        "type": "int"
+      },
+      "open": {
+        "type": "String"
+      }
+    }
+  },
+  "mazeNavigationNone": "none",
+  "mazeNavigationUp": "Up",
+  "mazeNavigationRight": "Right",
+  "mazeNavigationDown": "Down",
+  "mazeNavigationLeft": "Left",
+  "mazeNavigationForfeit": "Give up and show a route"
 }

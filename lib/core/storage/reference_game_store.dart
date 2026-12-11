@@ -4435,6 +4435,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _blockConstructionSessions.discard(db, session));
 
   @override
+  Future<MazeNavigationSession?> activeMazeNavigation() async =>
+      _mazeNavigationSessions.active(await _connect());
+
+  @override
+  Future<MazeNavigationSession?> latestMazeNavigation() async =>
+      _mazeNavigationSessions.latest(await _connect());
+
+  @override
+  Future<MazeNavigationSession> startMazeNavigation({
+    required int seed,
+    required MazeNavigationTier tier,
+  }) => _transaction(
+    (db) => _mazeNavigationSessions.begin(
+      db,
+      (id) => MazeNavigationSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<MazeNavigationSession> saveMazeNavigation(
+    MazeNavigationSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _mazeNavigationSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<MazeNavigationSession> saveMazeNavigationTime(
+    MazeNavigationSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _mazeNavigationSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardMazeNavigation(MazeNavigationSession session) =>
+      _transaction((db) => _mazeNavigationSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

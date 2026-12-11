@@ -174,7 +174,9 @@ import '../../games/spatial/three_d_rotation_session.dart';
 import '../../games/spatial/shadow_match_rules.dart';
 import '../../games/spatial/shadow_match_session.dart';
 import '../../games/spatial/block_construction_rules.dart';
+import '../../games/spatial/maze_navigation_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
+import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -470,6 +472,7 @@ final class MemorySqlStore
       threeDRotationSessions: await _threeDRotationSessions.export(db),
       shadowMatchSessions: await _shadowMatchSessions.export(db),
       blockConstructionSessions: await _blockConstructionSessions.export(db),
+      mazeNavigationSessions: await _mazeNavigationSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -898,6 +901,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<BlockConstructionSession>,
     );
+    final mazeNavigation = await _mazeNavigationSessions.restore(
+      db,
+      backup.mazeNavigationSessions,
+      mode,
+      _shouldAdvanceOrdered<MazeNavigationSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1170,6 +1179,7 @@ final class MemorySqlStore
       threeDRotation,
       shadowMatch,
       blockConstruction,
+      mazeNavigation,
       dual,
       assessment,
     ];

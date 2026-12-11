@@ -1,0 +1,22 @@
+{
+ "mazeNavigationTitle": {"en": "Maze Navigation", "vi": "Tìm đường mê cung"},
+ "mazeNavigationPlay": {"en": "Find the way through a maze", "vi": "Tìm đường qua mê cung"},
+ "mazeNavigationIntro": {"en": "Move from the start to the exit square. Walls block the way. Use the direction buttons, the arrow keys or tap an open neighboring cell. Shorter routes score higher.", "vi": "Đi từ điểm xuất phát tới ô lối ra. Tường sẽ chặn đường. Dùng các nút hướng, phím mũi tên hoặc chạm vào ô kề bên đang mở. Đường càng ngắn điểm càng cao."},
+ "mazeNavigationResult": {"en": "Maze session complete", "vi": "Đã hoàn thành lượt mê cung"},
+ "mazeNavigationSummary": {"en": "{solved} of {rounds} mazes solved · route efficiency {efficiency}%", "vi": "Thoát {solved}/{rounds} mê cung · hiệu suất đường đi {efficiency}%", "args": ["solved", "rounds", "efficiency"]},
+ "mazeNavigationScope": {"en": "{rounds} mazes · {size} by {size} grid · {loops, plural, =0{no loops} =1{1 loop} other{{loops} loops}}", "vi": "{rounds} mê cung · lưới {size} × {size} · {loops} lối vòng", "args": ["rounds", "size", "loops"]},
+ "mazeNavigationPrompt": {"en": "Reach the exit", "vi": "Đi tới lối ra"},
+ "mazeNavigationSolved": {"en": "Exit reached", "vi": "Đã tới lối ra"},
+ "mazeNavigationUnsolved": {"en": "Route not finished", "vi": "Chưa tới lối ra"},
+ "mazeNavigationSteps": {"en": "Steps: {steps} of {limit}", "vi": "Số bước: {steps}/{limit}", "args": ["steps", "limit"]},
+ "mazeNavigationReview": {"en": "Your route: {steps} steps · Shortest route: {shortest} steps", "vi": "Đường của bạn: {steps} bước · Đường ngắn nhất: {shortest} bước", "args": ["steps", "shortest"]},
+ "mazeNavigationMissed": {"en": "Shortest route: {shortest} steps", "vi": "Đường ngắn nhất: {shortest} bước", "args": ["shortest"]},
+ "mazeNavigationRouteLegend": {"en": "The dashed line shows one shortest route.", "vi": "Nét đứt là một đường ngắn nhất."},
+ "mazeNavigationMap": {"en": "Maze, {size} by {size}. You are at row {row}, column {column}. The exit is at row {exitRow}, column {exitColumn}. Open ways: {open}.", "vi": "Mê cung {size} × {size}. Bạn đang ở hàng {row}, cột {column}. Lối ra ở hàng {exitRow}, cột {exitColumn}. Hướng đi được: {open}.", "args": ["size", "row", "column", "exitRow", "exitColumn", "open"], "types": {"open": "String"}},
+ "mazeNavigationNone": {"en": "none", "vi": "không có"},
+ "mazeNavigationUp": {"en": "Up", "vi": "Lên"},
+ "mazeNavigationRight": {"en": "Right", "vi": "Phải"},
+ "mazeNavigationDown": {"en": "Down", "vi": "Xuống"},
+ "mazeNavigationLeft": {"en": "Left", "vi": "Trái"},
+ "mazeNavigationForfeit": {"en": "Give up and show a route", "vi": "Bỏ qua và xem đường đi"}
+}

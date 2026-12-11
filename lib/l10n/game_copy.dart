@@ -98,6 +98,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.threeDRotation => copy.threeDRotationTitle,
     GameDefinition.shadowMatch => copy.shadowMatchTitle,
     GameDefinition.blockConstruction => copy.blockConstructionTitle,
+    GameDefinition.mazeNavigation => copy.mazeNavigationTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -196,6 +197,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.threeDRotation => copy.threeDRotationPlay,
     GameDefinition.shadowMatch => copy.shadowMatchPlay,
     GameDefinition.blockConstruction => copy.blockConstructionPlay,
+    GameDefinition.mazeNavigation => copy.mazeNavigationPlay,
   };
 }
 

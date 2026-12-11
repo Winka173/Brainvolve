@@ -656,6 +656,12 @@ final _blockConstructionSessions = _ReferenceSessions(
   const BlockConstructionConflict(),
 );
 
+final _mazeNavigationSessions = _ReferenceSessions(
+  MazeNavigationDeck.gameId,
+  MazeNavigationSession.decode,
+  const MazeNavigationConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
