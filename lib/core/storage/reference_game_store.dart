@@ -6545,6 +6545,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _gearPuzzleSessions.discard(db, session));
 
   @override
+  Future<ChainReactionSession?> activeChainReaction() async =>
+      _chainReactionSessions.active(await _connect());
+
+  @override
+  Future<ChainReactionSession?> latestChainReaction() async =>
+      _chainReactionSessions.latest(await _connect());
+
+  @override
+  Future<ChainReactionSession> startChainReaction({
+    required int seed,
+    required ChainReactionTier tier,
+  }) => _transaction(
+    (db) => _chainReactionSessions.begin(
+      db,
+      (id) => ChainReactionSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<ChainReactionSession> saveChainReaction(
+    ChainReactionSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _chainReactionSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<ChainReactionSession> saveChainReactionTime(
+    ChainReactionSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _chainReactionSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardChainReaction(ChainReactionSession session) =>
+      _transaction((db) => _chainReactionSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

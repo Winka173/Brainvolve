@@ -1,0 +1,115 @@
+{
+ "chainReactionTitle": {
+  "en": "Chain Reaction",
+  "vi": "Phản ứng dây chuyền"
+ },
+ "chainReactionPlay": {
+  "en": "Turn arrows so one spark sets off everything",
+  "vi": "Xoay mũi tên để một tia lửa kích hoạt tất cả"
+ },
+ "chainReactionIntro": {
+  "en": "Element A holds the spark. When an element goes off, it sets off the first element its arrow points at. The chain stops at the edge or at an element that already went off. Tap an outlined element to turn its arrow, then fire once every element will go off.",
+  "vi": "Phần tử A giữ tia lửa. Khi một phần tử kích hoạt, nó kích hoạt phần tử đầu tiên mà mũi tên chỉ tới. Chuỗi dừng ở mép bảng hoặc ở phần tử đã kích hoạt. Chạm vào phần tử có viền để xoay mũi tên, rồi kích hoạt khi mọi phần tử sẽ nổ."
+ },
+ "chainReactionResult": {
+  "en": "Chain Reaction complete",
+  "vi": "Đã hoàn thành lượt phản ứng dây chuyền"
+ },
+ "chainReactionSummary": {
+  "en": "{correct} of {rounds} chains complete",
+  "vi": "Hoàn tất {correct}/{rounds} chuỗi",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "chainReactionScope": {
+  "en": "{rounds} boards · {elements} elements · {turnable} turnable",
+  "vi": "{rounds} bảng · {elements} phần tử · {turnable} xoay được",
+  "args": [
+   "rounds",
+   "elements",
+   "turnable"
+  ]
+ },
+ "chainReactionPrompt": {
+  "en": "Make one spark set off every element",
+  "vi": "Làm một tia lửa kích hoạt mọi phần tử"
+ },
+ "chainReactionCorrect": {
+  "en": "Every element went off",
+  "vi": "Mọi phần tử đã kích hoạt"
+ },
+ "chainReactionIncorrect": {
+  "en": "Only {done} of {total} went off",
+  "vi": "Chỉ {done}/{total} phần tử kích hoạt",
+  "args": [
+   "done",
+   "total"
+  ]
+ },
+ "chainReactionPreview": {
+  "en": "Chain now: {order} · {done} of {total}",
+  "vi": "Chuỗi hiện tại: {order} · {done}/{total}",
+  "meta": {
+   "placeholders": {
+    "order": {
+     "type": "String"
+    },
+    "done": {
+     "type": "int"
+    },
+    "total": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "chainReactionElement": {
+  "en": "Element {name} at row {row}, column {column}, points {direction}, {kind}",
+  "vi": "Phần tử {name} ở hàng {row}, cột {column}, chỉ {direction}, {kind}",
+  "meta": {
+   "placeholders": {
+    "name": {
+     "type": "String"
+    },
+    "row": {
+     "type": "int"
+    },
+    "column": {
+     "type": "int"
+    },
+    "direction": {
+     "type": "String"
+    },
+    "kind": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "chainReactionSpark": {
+  "en": "spark",
+  "vi": "tia lửa"
+ },
+ "chainReactionTurnable": {
+  "en": "turnable",
+  "vi": "xoay được"
+ },
+ "chainReactionFixed": {
+  "en": "fixed",
+  "vi": "cố định"
+ },
+ "chainReactionHelp": {
+  "en": "Each tap turns an outlined arrow a quarter clockwise.",
+  "vi": "Mỗi lần chạm xoay mũi tên có viền 1/4 vòng theo chiều kim đồng hồ."
+ },
+ "chainReactionReset": {
+  "en": "Reset arrows",
+  "vi": "Đặt lại mũi tên"
+ },
+ "chainReactionFire": {
+  "en": "Fire the spark",
+  "vi": "Kích hoạt tia lửa"
+ }
+}

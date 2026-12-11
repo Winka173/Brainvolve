@@ -3014,5 +3014,22 @@
   "gearPuzzleIdler": "Bánh trung gian trước trục cuối",
   "gearPuzzleNow": "Trục cuối hiện tại: {turn}",
   "gearPuzzleHelp": "Mỗi lần chạm đổi bánh sang cỡ tiếp theo: 8, 12, 16, 24, 36 răng.",
-  "gearPuzzleCheck": "Kiểm tra bánh răng"
+  "gearPuzzleCheck": "Kiểm tra bánh răng",
+  "chainReactionTitle": "Phản ứng dây chuyền",
+  "chainReactionPlay": "Xoay mũi tên để một tia lửa kích hoạt tất cả",
+  "chainReactionIntro": "Phần tử A giữ tia lửa. Khi một phần tử kích hoạt, nó kích hoạt phần tử đầu tiên mà mũi tên chỉ tới. Chuỗi dừng ở mép bảng hoặc ở phần tử đã kích hoạt. Chạm vào phần tử có viền để xoay mũi tên, rồi kích hoạt khi mọi phần tử sẽ nổ.",
+  "chainReactionResult": "Đã hoàn thành lượt phản ứng dây chuyền",
+  "chainReactionSummary": "Hoàn tất {correct}/{rounds} chuỗi",
+  "chainReactionScope": "{rounds} bảng · {elements} phần tử · {turnable} xoay được",
+  "chainReactionPrompt": "Làm một tia lửa kích hoạt mọi phần tử",
+  "chainReactionCorrect": "Mọi phần tử đã kích hoạt",
+  "chainReactionIncorrect": "Chỉ {done}/{total} phần tử kích hoạt",
+  "chainReactionPreview": "Chuỗi hiện tại: {order} · {done}/{total}",
+  "chainReactionElement": "Phần tử {name} ở hàng {row}, cột {column}, chỉ {direction}, {kind}",
+  "chainReactionSpark": "tia lửa",
+  "chainReactionTurnable": "xoay được",
+  "chainReactionFixed": "cố định",
+  "chainReactionHelp": "Mỗi lần chạm xoay mũi tên có viền 1/4 vòng theo chiều kim đồng hồ.",
+  "chainReactionReset": "Đặt lại mũi tên",
+  "chainReactionFire": "Kích hoạt tia lửa"
 }

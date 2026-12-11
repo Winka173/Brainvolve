@@ -9082,5 +9082,87 @@
     }
   },
   "gearPuzzleHelp": "Each tap moves a gear to the next size: 8, 12, 16, 24, 36 teeth.",
-  "gearPuzzleCheck": "Check gears"
+  "gearPuzzleCheck": "Check gears",
+  "chainReactionTitle": "Chain Reaction",
+  "chainReactionPlay": "Turn arrows so one spark sets off everything",
+  "chainReactionIntro": "Element A holds the spark. When an element goes off, it sets off the first element its arrow points at. The chain stops at the edge or at an element that already went off. Tap an outlined element to turn its arrow, then fire once every element will go off.",
+  "chainReactionResult": "Chain Reaction complete",
+  "chainReactionSummary": "{correct} of {rounds} chains complete",
+  "@chainReactionSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "chainReactionScope": "{rounds} boards · {elements} elements · {turnable} turnable",
+  "@chainReactionScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "elements": {
+        "type": "int"
+      },
+      "turnable": {
+        "type": "int"
+      }
+    }
+  },
+  "chainReactionPrompt": "Make one spark set off every element",
+  "chainReactionCorrect": "Every element went off",
+  "chainReactionIncorrect": "Only {done} of {total} went off",
+  "@chainReactionIncorrect": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "chainReactionPreview": "Chain now: {order} · {done} of {total}",
+  "@chainReactionPreview": {
+    "placeholders": {
+      "order": {
+        "type": "String"
+      },
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "chainReactionElement": "Element {name} at row {row}, column {column}, points {direction}, {kind}",
+  "@chainReactionElement": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "direction": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "chainReactionSpark": "spark",
+  "chainReactionTurnable": "turnable",
+  "chainReactionFixed": "fixed",
+  "chainReactionHelp": "Each tap turns an outlined arrow a quarter clockwise.",
+  "chainReactionReset": "Reset arrows",
+  "chainReactionFire": "Fire the spark"
 }

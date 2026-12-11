@@ -878,6 +878,12 @@ final _gearPuzzleSessions = _ReferenceSessions(
   const GearPuzzleConflict(),
 );
 
+final _chainReactionSessions = _ReferenceSessions(
+  ChainReactionDeck.gameId,
+  ChainReactionSession.decode,
+  const ChainReactionConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
