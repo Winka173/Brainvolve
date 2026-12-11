@@ -6715,6 +6715,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _splitAttentionSessions.discard(db, session));
 
   @override
+  Future<AirTrafficSession?> activeAirTraffic() async =>
+      _airTrafficSessions.active(await _connect());
+
+  @override
+  Future<AirTrafficSession?> latestAirTraffic() async =>
+      _airTrafficSessions.latest(await _connect());
+
+  @override
+  Future<AirTrafficSession> startAirTraffic({
+    required int seed,
+    required AirTrafficTier tier,
+  }) => _transaction(
+    (db) => _airTrafficSessions.begin(
+      db,
+      (id) => AirTrafficSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<AirTrafficSession> saveAirTraffic(
+    AirTrafficSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _airTrafficSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<AirTrafficSession> saveAirTrafficTime(
+    AirTrafficSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _airTrafficSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardAirTraffic(AirTrafficSession session) =>
+      _transaction((db) => _airTrafficSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

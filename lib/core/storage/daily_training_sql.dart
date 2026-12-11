@@ -364,6 +364,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.chainReaction ||
       GameDefinition.limitedMoves ||
       GameDefinition.splitAttention ||
+      GameDefinition.airTraffic ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

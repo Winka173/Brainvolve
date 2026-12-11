@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred ten premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 20 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred eleven premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 19 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -139,6 +139,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | PAT01 | Patterns | Pattern Matrix | Free | Three fixed tiers, independently unique shape, quantity and fill matrices, per-attribute explanations and saved answers. |
 | MUL01 | Multitasking | Dual Task | Free | Concurrent spatial matching and parity, separate accuracy, misses and timing metrics, untimed practice and saved pairs. |
 | MUL02 | Multitasking | Split Attention | Premium, locked | Watch two zones for their own targets and say which zone shows its target, on a balanced schedule. |
+| MUL03 | Multitasking | Air Traffic | Premium, locked | Give stylised aircraft holds so they cross a grid with no conflicts under deterministic rules. |
 
 ## MEM01 Memory Grid
 
@@ -701,6 +702,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## MUL03 Air Traffic
+
+- Lettered stylised aircraft enter the grid on random edges and fly straight across, one square per tick. Two aircraft in one square at one tick, or swapping squares between ticks, is a conflict. The player gives each aircraft a hold of a few ticks before it enters, sees the first conflict update live, and releases them. Starter, Standard and Advanced use 4 skies each with 3, 4 and 5 aircraft on 6×6, 7×7 and 7×7 grids and holds up to 2, 2 and 3 ticks. The no-hold plan always conflicts. Exhaustive simulation confirms each sky has a safe plan, and at most half of all hold plans are safe. Grading simulates the plan, so any safe plan is accepted. [Conflict oracle](../test/air_traffic_rules_test.dart)
+- Each aircraft is a button announcing its entry, heading and hold. The first conflict is announced with its aircraft, tick and square. Score v1 is the percentage of skies kept clear. v18 restores holds. [Transfer](../test/air_traffic_storage_test.dart)
+- Chrome simulated every hold plan of five-aircraft Advanced skies tick by tick, cleared three, tapped once by keyboard, and scored 75/100 after one deliberately conflicting plan. Reload restored the holds. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Clear sky](audit-evidence/preview-air-traffic-correct-en.png)
 
 ## MUL02 Split Attention
 

@@ -3055,5 +3055,19 @@
   "splitAttentionRight": "Phải",
   "splitAttentionNeither": "Không vùng nào",
   "splitAttentionBoth": "Cả hai",
-  "splitAttentionWatch": "Mục tiêu"
+  "splitAttentionWatch": "Mục tiêu",
+  "airTrafficTitle": "Điều phối bay",
+  "airTrafficPlay": "Cho máy bay chờ để không chiếc nào gặp nhau",
+  "airTrafficIntro": "Máy bay cách điệu vào lưới và bay thẳng qua, mỗi nhịp một ô. Hai máy bay cùng ô trong cùng nhịp, hoặc đổi chỗ cho nhau, là xung đột. Cho mỗi máy bay chờ vài nhịp trước khi vào, sao cho tất cả bay qua mà không xung đột.",
+  "airTrafficResult": "Đã hoàn thành lượt điều phối bay",
+  "airTrafficSummary": "Giữ an toàn {correct}/{rounds} vùng trời",
+  "airTrafficScope": "{rounds} vùng trời · {planes} máy bay · chờ tối đa {hold}",
+  "airTrafficPrompt": "Cho máy bay chờ để không chiếc nào gặp nhau",
+  "airTrafficCorrect": "Mọi máy bay đã bay qua an toàn",
+  "airTrafficIncorrect": "Có hai máy bay gặp nhau",
+  "airTrafficClear": "Không có xung đột",
+  "airTrafficConflictAt": "Xung đột: {a} và {b} ở nhịp {tick}, hàng {row}, cột {column}",
+  "airTrafficPlane": "Máy bay {name}: vào hàng {row}, cột {column}, bay {heading}, chờ {hold}",
+  "airTrafficHelp": "Mỗi lần chạm thêm một nhịp chờ, tối đa {hold}, rồi trở về không.",
+  "airTrafficCheck": "Cho máy bay xuất phát"
 }

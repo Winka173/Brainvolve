@@ -896,6 +896,12 @@ final _splitAttentionSessions = _ReferenceSessions(
   const SplitAttentionConflict(),
 );
 
+final _airTrafficSessions = _ReferenceSessions(
+  AirTrafficDeck.gameId,
+  AirTrafficSession.decode,
+  const AirTrafficConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

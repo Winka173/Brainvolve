@@ -121,6 +121,7 @@ import '../problem_solving/gear_puzzle_rules.dart';
 import '../problem_solving/chain_reaction_rules.dart';
 import '../problem_solving/limited_moves_rules.dart';
 import '../multitasking/split_attention_rules.dart';
+import '../multitasking/air_traffic_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1499,6 +1500,16 @@ enum GameDefinition {
     generatorVersion: SplitAttentionDeck.generatorVersion,
     scoreVersion: SplitAttentionRun.scoreVersion,
     cues: {GameCue.color, GameCue.shape, GameCue.position},
+    dailyTraining: false,
+  ),
+  airTraffic(
+    AirTrafficDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.multitasking,
+    secondary: {SkillAxis.spatial},
+    generatorVersion: AirTrafficDeck.generatorVersion,
+    scoreVersion: AirTrafficRun.scoreVersion,
+    cues: {GameCue.position},
     dailyTraining: false,
   );
 

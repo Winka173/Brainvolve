@@ -9271,5 +9271,87 @@
   "splitAttentionRight": "Right",
   "splitAttentionNeither": "Neither",
   "splitAttentionBoth": "Both",
-  "splitAttentionWatch": "Target"
+  "splitAttentionWatch": "Target",
+  "airTrafficTitle": "Air Traffic",
+  "airTrafficPlay": "Hold aircraft so none of them meet",
+  "airTrafficIntro": "Stylised aircraft enter the grid and fly straight across, one square per tick. Two aircraft in one square at one tick, or swapping squares, is a conflict. Give each aircraft a hold of a few ticks before it enters, so that every one crosses with no conflict.",
+  "airTrafficResult": "Air Traffic complete",
+  "airTrafficSummary": "{correct} of {rounds} skies kept clear",
+  "@airTrafficSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "airTrafficScope": "{rounds} skies · {planes} aircraft · holds up to {hold}",
+  "@airTrafficScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "planes": {
+        "type": "int"
+      },
+      "hold": {
+        "type": "int"
+      }
+    }
+  },
+  "airTrafficPrompt": "Hold aircraft so none of them meet",
+  "airTrafficCorrect": "Every aircraft crossed safely",
+  "airTrafficIncorrect": "Two aircraft met",
+  "airTrafficClear": "No conflicts",
+  "airTrafficConflictAt": "Conflict: {a} and {b} at tick {tick}, row {row}, column {column}",
+  "@airTrafficConflictAt": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      },
+      "tick": {
+        "type": "int"
+      },
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "airTrafficPlane": "Aircraft {name}: enters row {row}, column {column}, flies {heading}, holds {hold}",
+  "@airTrafficPlane": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "heading": {
+        "type": "String"
+      },
+      "hold": {
+        "type": "int"
+      }
+    }
+  },
+  "airTrafficHelp": "Each tap adds a tick of hold, up to {hold}, then back to none.",
+  "@airTrafficHelp": {
+    "placeholders": {
+      "hold": {
+        "type": "int"
+      }
+    }
+  },
+  "airTrafficCheck": "Release aircraft"
 }

@@ -1,0 +1,108 @@
+{
+ "airTrafficTitle": {
+  "en": "Air Traffic",
+  "vi": "Điều phối bay"
+ },
+ "airTrafficPlay": {
+  "en": "Hold aircraft so none of them meet",
+  "vi": "Cho máy bay chờ để không chiếc nào gặp nhau"
+ },
+ "airTrafficIntro": {
+  "en": "Stylised aircraft enter the grid and fly straight across, one square per tick. Two aircraft in one square at one tick, or swapping squares, is a conflict. Give each aircraft a hold of a few ticks before it enters, so that every one crosses with no conflict.",
+  "vi": "Máy bay cách điệu vào lưới và bay thẳng qua, mỗi nhịp một ô. Hai máy bay cùng ô trong cùng nhịp, hoặc đổi chỗ cho nhau, là xung đột. Cho mỗi máy bay chờ vài nhịp trước khi vào, sao cho tất cả bay qua mà không xung đột."
+ },
+ "airTrafficResult": {
+  "en": "Air Traffic complete",
+  "vi": "Đã hoàn thành lượt điều phối bay"
+ },
+ "airTrafficSummary": {
+  "en": "{correct} of {rounds} skies kept clear",
+  "vi": "Giữ an toàn {correct}/{rounds} vùng trời",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "airTrafficScope": {
+  "en": "{rounds} skies · {planes} aircraft · holds up to {hold}",
+  "vi": "{rounds} vùng trời · {planes} máy bay · chờ tối đa {hold}",
+  "args": [
+   "rounds",
+   "planes",
+   "hold"
+  ]
+ },
+ "airTrafficPrompt": {
+  "en": "Hold aircraft so none of them meet",
+  "vi": "Cho máy bay chờ để không chiếc nào gặp nhau"
+ },
+ "airTrafficCorrect": {
+  "en": "Every aircraft crossed safely",
+  "vi": "Mọi máy bay đã bay qua an toàn"
+ },
+ "airTrafficIncorrect": {
+  "en": "Two aircraft met",
+  "vi": "Có hai máy bay gặp nhau"
+ },
+ "airTrafficClear": {
+  "en": "No conflicts",
+  "vi": "Không có xung đột"
+ },
+ "airTrafficConflictAt": {
+  "en": "Conflict: {a} and {b} at tick {tick}, row {row}, column {column}",
+  "vi": "Xung đột: {a} và {b} ở nhịp {tick}, hàng {row}, cột {column}",
+  "meta": {
+   "placeholders": {
+    "a": {
+     "type": "String"
+    },
+    "b": {
+     "type": "String"
+    },
+    "tick": {
+     "type": "int"
+    },
+    "row": {
+     "type": "int"
+    },
+    "column": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "airTrafficPlane": {
+  "en": "Aircraft {name}: enters row {row}, column {column}, flies {heading}, holds {hold}",
+  "vi": "Máy bay {name}: vào hàng {row}, cột {column}, bay {heading}, chờ {hold}",
+  "meta": {
+   "placeholders": {
+    "name": {
+     "type": "String"
+    },
+    "row": {
+     "type": "int"
+    },
+    "column": {
+     "type": "int"
+    },
+    "heading": {
+     "type": "String"
+    },
+    "hold": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "airTrafficHelp": {
+  "en": "Each tap adds a tick of hold, up to {hold}, then back to none.",
+  "vi": "Mỗi lần chạm thêm một nhịp chờ, tối đa {hold}, rồi trở về không.",
+  "args": [
+   "hold"
+  ]
+ },
+ "airTrafficCheck": {
+  "en": "Release aircraft",
+  "vi": "Cho máy bay xuất phát"
+ }
+}

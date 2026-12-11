@@ -540,6 +540,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
     GameDefinition.chainReaction ||
     GameDefinition.limitedMoves ||
     GameDefinition.splitAttention ||
+    GameDefinition.airTraffic ||
     GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
     GameDefinition.taskSwitching => TaskSwitchingScreen(
       initialSeed: _seed(SwitchingDeck.maxSeed),
