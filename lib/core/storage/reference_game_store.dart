@@ -4787,6 +4787,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _colorRushSessions.discard(db, session));
 
   @override
+  Future<RapidSortingSession?> activeRapidSorting() async =>
+      _rapidSortingSessions.active(await _connect());
+
+  @override
+  Future<RapidSortingSession?> latestRapidSorting() async =>
+      _rapidSortingSessions.latest(await _connect());
+
+  @override
+  Future<RapidSortingSession> startRapidSorting({
+    required int seed,
+    required RapidSortingTier tier,
+    required TimedChoiceMode mode,
+  }) => _transaction(
+    (db) => _rapidSortingSessions.begin(
+      db,
+      (id) => RapidSortingSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        mode: mode,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<RapidSortingSession> saveRapidSorting(
+    RapidSortingSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _rapidSortingSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<RapidSortingSession> saveRapidSortingTime(
+    RapidSortingSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _rapidSortingSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardRapidSorting(RapidSortingSession session) =>
+      _transaction((db) => _rapidSortingSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

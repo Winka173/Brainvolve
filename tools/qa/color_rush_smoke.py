@@ -4,7 +4,6 @@ import argparse
 import functools
 import re
 import threading
-import time
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
@@ -85,10 +84,10 @@ def vietnamese(page, evidence):
     press(page, "Thử một lượt tập")
     press(page, "Bắt đầu lượt")
     names = ["tròn vàng", "tam giác xanh lá"]
-    for _ in range(4):
+    for position in range(1, 5):
+        expect(semantic_text(page, f"Mục {position}/4")).to_be_visible()
         name = announced(page, "Thẻ: ")
         press(page, f"{names.index(name) + 1}. {name}")
-        time.sleep(0.05)
     expect(semantic_text(page, "4 đúng · 0 sai · 0 bỏ lỡ")).to_be_visible()
     capture(page, button(page, "Kết thúc luyện tập"), "preview-color-rush-practice-vi-dark", evidence)
 

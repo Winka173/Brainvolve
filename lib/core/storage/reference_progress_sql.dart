@@ -692,6 +692,12 @@ final _colorRushSessions = _ReferenceSessions(
   const ColorRushConflict(),
 );
 
+final _rapidSortingSessions = _ReferenceSessions(
+  RapidSortingDeck.gameId,
+  RapidSortingSession.decode,
+  const RapidSortingConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

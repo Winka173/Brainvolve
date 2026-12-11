@@ -7055,5 +7055,115 @@
   "colorRushAmberCircle": "amber circle",
   "colorRushGreenTriangle": "green triangle",
   "colorRushBlueSquare": "blue square",
-  "colorRushRoseDiamond": "rose diamond"
+  "colorRushRoseDiamond": "rose diamond",
+  "rapidSortingTitle": "Rapid Sorting",
+  "rapidSortingPlay": "Sort numbers by a rule at speed",
+  "rapidSortingIntro": "Each block names a sorting rule. Send every number to the bin the rule chooses, as quickly and accurately as you can. The rule stays on screen.",
+  "rapidSortingResult": "Rapid Sorting complete",
+  "rapidSortingScope": "{blocks} blocks · {items} numbers each · {rules} rules · {seconds} s per number when timed",
+  "@rapidSortingScope": {
+    "placeholders": {
+      "blocks": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      },
+      "rules": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "rapidSortingItem": "Number {value}. {rule}",
+  "@rapidSortingItem": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "rapidSortingParity": "Rule: even or odd",
+  "rapidSortingThreshold": "Rule: below {cut} or not",
+  "@rapidSortingThreshold": {
+    "placeholders": {
+      "cut": {
+        "type": "int"
+      }
+    }
+  },
+  "rapidSortingMultiple": "Rule: multiple of 3 or not",
+  "rapidSortingBands": "Rule: three bands split at {low} and {high}",
+  "@rapidSortingBands": {
+    "placeholders": {
+      "low": {
+        "type": "int"
+      },
+      "high": {
+        "type": "int"
+      }
+    }
+  },
+  "rapidSortingEvenLarge": "Rule: even and above {cut}, or anything else",
+  "@rapidSortingEvenLarge": {
+    "placeholders": {
+      "cut": {
+        "type": "int"
+      }
+    }
+  },
+  "rapidSortingEven": "Even",
+  "rapidSortingOdd": "Odd",
+  "rapidSortingBelow": "Below {value}",
+  "@rapidSortingBelow": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "rapidSortingAtLeast": "{value} or more",
+  "@rapidSortingAtLeast": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "rapidSortingBetween": "{low} to {high}",
+  "@rapidSortingBetween": {
+    "placeholders": {
+      "low": {
+        "type": "int"
+      },
+      "high": {
+        "type": "int"
+      }
+    }
+  },
+  "rapidSortingAbove": "Above {value}",
+  "@rapidSortingAbove": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "rapidSortingMultipleYes": "Multiple of 3",
+  "rapidSortingMultipleNo": "Not a multiple of 3",
+  "rapidSortingEvenAbove": "Even and above {cut}",
+  "@rapidSortingEvenAbove": {
+    "placeholders": {
+      "cut": {
+        "type": "int"
+      }
+    }
+  },
+  "rapidSortingOther": "Anything else"
 }

@@ -66,6 +66,11 @@ Wire it in every place below. `test/game_catalog_test.dart` fails if the catalog
 5. Android lock: `emulator -avd HandyBookmark_Final_API35 -port 5558 -no-snapshot-save -no-audio -no-window`, build the release APK, `adb -s emulator-5558 install -r ...`, then run `python -X utf8 tools/qa/<id>_smoke.py --emulator emulator-5558`. Dismiss crash dialogs from other apps if they cover the screen.
 6. Run the full suite with coverage, then `closeout.py`, `handoff.py`, the catalog test, commit and push.
 
+### Timed games (Speed family, from SPD03)
+- Rules: extend `TimedChoiceRun<T extends TimedTrial>` (`lib/games/framework/timed_choice.dart`). Screen: `ChoiceTrainingScreen` + `TimedChoicePace` + `timedChoiceBoard<T>(...)` (`timed_choice_board.dart`). Copy `color_rush_session.dart` with `sed`.
+- Run `python -X utf8 tools/catalog/wire.py ColorRush <NewGame> speed`. It copies the pace mode in `start…` and the timed history label.
+- Previews live in `tools/qa/speed_game_preview.dart`. The harness reads announced text with `announced(page, prefix)` from `tools/qa/color_rush_smoke.py`.
+
 ### Gotchas
 - A custom-painted board needs `Semantics(container: true, ...)`, or its label merges into the `ChoiceHeading` node.
 - Use `Focus(includeSemantics: false, onKeyEvent: ...)` for keyboard input, not `CallbackShortcuts`.

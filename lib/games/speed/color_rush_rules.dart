@@ -73,7 +73,12 @@ final class ColorRushDeck {
   }
 
   static List<ColorRushItem> _block(SeededRandom random, ColorRushTier tier) {
-    final order = ordering(random, tier.items, tier.categories);
+    final order = balancedOrder(
+      random,
+      tier.items,
+      tier.categories,
+      maxRun: maxRun,
+    );
     return [
       for (final category in order)
         ColorRushItem(
@@ -83,46 +88,6 @@ final class ColorRushDeck {
           random.next(31) - 15,
         ),
     ];
-  }
-
-  /// Equal counts of each category with no run longer than [maxRun].
-  ///
-  /// Draws weighted by the remaining counts, retries a bounded number of
-  /// times, and falls back to always taking the largest remaining category.
-  static List<int> ordering(SeededRandom random, int items, int categories) {
-    List<int>? attempt(bool greedy) {
-      final left = [
-        for (var c = 0; c < categories; c++)
-          items ~/ categories + (c < items % categories ? 1 : 0),
-      ];
-      final order = <int>[];
-      while (order.length < items) {
-        final allowed = [
-          for (var c = 0; c < categories; c++)
-            if (left[c] > 0 &&
-                !(order.length >= maxRun &&
-                    order.sublist(order.length - maxRun).every((v) => v == c)))
-              c,
-        ];
-        if (allowed.isEmpty) return null;
-        int pick;
-        if (greedy) {
-          pick = allowed.reduce((a, b) => left[b] > left[a] ? b : a);
-        } else {
-          var ticket = random.next(allowed.fold(0, (sum, c) => sum + left[c]));
-          pick = allowed.firstWhere((c) => (ticket -= left[c]) < 0);
-        }
-        left[pick]--;
-        order.add(pick);
-      }
-      return order;
-    }
-
-    for (var tries = 0; tries < 20; tries++) {
-      final order = attempt(false);
-      if (order != null) return order;
-    }
-    return attempt(true)!;
   }
 }
 

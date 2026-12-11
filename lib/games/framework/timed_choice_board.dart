@@ -61,11 +61,16 @@ List<Widget> timedChoiceBoard<T extends TimedTrial>(
   BuildContext context,
   TimedChoiceRun<T> run,
   ValueChanged<String>? act,
-  TimedChoiceArt<T> art,
-) {
+  TimedChoiceArt<T> art, {
+  String? subtitle,
+}) {
   final copy = AppLocalizations.of(context);
   return [
     ChoiceHeading(copy.timedChoiceBlock(run.round + 1, run.roundCount)),
+    if (subtitle != null) ...[
+      const SizedBox(height: 4),
+      Text(subtitle, style: Theme.of(context).textTheme.titleMedium),
+    ],
     const SizedBox(height: 9),
     if (run.reviewing)
       _BlockReview(run: run)

@@ -1,0 +1,136 @@
+{
+ "rapidSortingTitle": {
+  "en": "Rapid Sorting",
+  "vi": "Phân loại nhanh"
+ },
+ "rapidSortingPlay": {
+  "en": "Sort numbers by a rule at speed",
+  "vi": "Phân loại số nhanh theo quy tắc"
+ },
+ "rapidSortingIntro": {
+  "en": "Each block names a sorting rule. Send every number to the bin the rule chooses, as quickly and accurately as you can. The rule stays on screen.",
+  "vi": "Mỗi lượt nêu một quy tắc phân loại. Đưa từng số vào ngăn theo quy tắc, nhanh và chính xác nhất có thể. Quy tắc luôn hiện trên màn hình."
+ },
+ "rapidSortingResult": {
+  "en": "Rapid Sorting complete",
+  "vi": "Đã hoàn thành lượt phân loại nhanh"
+ },
+ "rapidSortingScope": {
+  "en": "{blocks} blocks · {items} numbers each · {rules} rules · {seconds} s per number when timed",
+  "vi": "{blocks} lượt · mỗi lượt {items} số · {rules} quy tắc · {seconds} giây mỗi số khi tính giờ",
+  "meta": {
+   "placeholders": {
+    "blocks": {
+     "type": "int"
+    },
+    "items": {
+     "type": "int"
+    },
+    "rules": {
+     "type": "int"
+    },
+    "seconds": {
+     "type": "double",
+     "format": "decimalPattern"
+    }
+   }
+  }
+ },
+ "rapidSortingItem": {
+  "en": "Number {value}. {rule}",
+  "vi": "Số {value}. {rule}",
+  "args": [
+   "value",
+   "rule"
+  ],
+  "types": {
+   "rule": "String"
+  }
+ },
+ "rapidSortingParity": {
+  "en": "Rule: even or odd",
+  "vi": "Quy tắc: chẵn hay lẻ"
+ },
+ "rapidSortingThreshold": {
+  "en": "Rule: below {cut} or not",
+  "vi": "Quy tắc: nhỏ hơn {cut} hay không",
+  "args": [
+   "cut"
+  ]
+ },
+ "rapidSortingMultiple": {
+  "en": "Rule: multiple of 3 or not",
+  "vi": "Quy tắc: có chia hết cho 3 không"
+ },
+ "rapidSortingBands": {
+  "en": "Rule: three bands split at {low} and {high}",
+  "vi": "Quy tắc: ba khoảng chia tại {low} và {high}",
+  "args": [
+   "low",
+   "high"
+  ]
+ },
+ "rapidSortingEvenLarge": {
+  "en": "Rule: even and above {cut}, or anything else",
+  "vi": "Quy tắc: số chẵn lớn hơn {cut}, hay số khác",
+  "args": [
+   "cut"
+  ]
+ },
+ "rapidSortingEven": {
+  "en": "Even",
+  "vi": "Chẵn"
+ },
+ "rapidSortingOdd": {
+  "en": "Odd",
+  "vi": "Lẻ"
+ },
+ "rapidSortingBelow": {
+  "en": "Below {value}",
+  "vi": "Nhỏ hơn {value}",
+  "args": [
+   "value"
+  ]
+ },
+ "rapidSortingAtLeast": {
+  "en": "{value} or more",
+  "vi": "Từ {value} trở lên",
+  "args": [
+   "value"
+  ]
+ },
+ "rapidSortingBetween": {
+  "en": "{low} to {high}",
+  "vi": "Từ {low} đến {high}",
+  "args": [
+   "low",
+   "high"
+  ]
+ },
+ "rapidSortingAbove": {
+  "en": "Above {value}",
+  "vi": "Lớn hơn {value}",
+  "args": [
+   "value"
+  ]
+ },
+ "rapidSortingMultipleYes": {
+  "en": "Multiple of 3",
+  "vi": "Chia hết cho 3"
+ },
+ "rapidSortingMultipleNo": {
+  "en": "Not a multiple of 3",
+  "vi": "Không chia hết cho 3"
+ },
+ "rapidSortingEvenAbove": {
+  "en": "Even and above {cut}",
+  "vi": "Chẵn và lớn hơn {cut}",
+  "args": [
+   "cut"
+  ]
+ },
+ "rapidSortingOther": {
+  "en": "Anything else",
+  "vi": "Số khác"
+ }
+}
