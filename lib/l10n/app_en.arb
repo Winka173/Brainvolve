@@ -9581,5 +9581,43 @@
         "type": "String"
       }
     }
+  },
+  "signalManagerTitle": "Signal Manager",
+  "signalManagerPlay": "Answer the most important signal first",
+  "signalManagerIntro": "Up to three signal lamps light at once. Each block announces the priority of the four signal types. Answer with the lit signal that ranks highest; the others can wait.",
+  "signalManagerResult": "Signal Manager complete",
+  "signalManagerScope": "{blocks} blocks · {items} items each · up to {signals} signals · {seconds} s each",
+  "@signalManagerScope": {
+    "placeholders": {
+      "blocks": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      },
+      "signals": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "signalManagerPriority": "Priority: {order}",
+  "@signalManagerPriority": {
+    "placeholders": {
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "signalManagerItem": "Lit: {signals}",
+  "@signalManagerItem": {
+    "placeholders": {
+      "signals": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -125,6 +125,7 @@ import '../multitasking/air_traffic_rules.dart';
 import '../multitasking/train_dispatcher_rules.dart';
 import '../multitasking/kitchen_manager_rules.dart';
 import '../multitasking/dual_arithmetic_rules.dart';
+import '../multitasking/signal_manager_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1543,6 +1544,16 @@ enum GameDefinition {
     generatorVersion: DualArithmeticDeck.generatorVersion,
     scoreVersion: DualArithmeticRun.scoreVersion,
     cues: {GameCue.number, GameCue.shape},
+    dailyTraining: false,
+  ),
+  signalManager(
+    SignalManagerDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.multitasking,
+    secondary: {SkillAxis.attention},
+    generatorVersion: SignalManagerDeck.generatorVersion,
+    scoreVersion: SignalManagerRun.scoreVersion,
+    cues: {GameCue.color, GameCue.shape},
     dailyTraining: false,
   );
 

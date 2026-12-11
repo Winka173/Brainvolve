@@ -142,6 +142,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.trainDispatcher => copy.trainDispatcherTitle,
     GameDefinition.kitchenManager => copy.kitchenManagerTitle,
     GameDefinition.dualArithmetic => copy.dualArithmeticTitle,
+    GameDefinition.signalManager => copy.signalManagerTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -284,6 +285,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.trainDispatcher => copy.trainDispatcherPlay,
     GameDefinition.kitchenManager => copy.kitchenManagerPlay,
     GameDefinition.dualArithmetic => copy.dualArithmeticPlay,
+    GameDefinition.signalManager => copy.signalManagerPlay,
   };
 }
 

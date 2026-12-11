@@ -6943,6 +6943,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _dualArithmeticSessions.discard(db, session));
 
   @override
+  Future<SignalManagerSession?> activeSignalManager() async =>
+      _signalManagerSessions.active(await _connect());
+
+  @override
+  Future<SignalManagerSession?> latestSignalManager() async =>
+      _signalManagerSessions.latest(await _connect());
+
+  @override
+  Future<SignalManagerSession> startSignalManager({
+    required int seed,
+    required SignalManagerTier tier,
+    required TimedChoiceMode mode,
+  }) => _transaction(
+    (db) => _signalManagerSessions.begin(
+      db,
+      (id) => SignalManagerSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        mode: mode,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<SignalManagerSession> saveSignalManager(
+    SignalManagerSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _signalManagerSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<SignalManagerSession> saveSignalManagerTime(
+    SignalManagerSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _signalManagerSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardSignalManager(SignalManagerSession session) =>
+      _transaction((db) => _signalManagerSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

@@ -3112,5 +3112,12 @@
   "dualArithmeticAlternate": "luân phiên",
   "dualArithmeticMixed": "thứ tự xen kẽ",
   "dualArithmeticStarts": "A bắt đầu từ {a}, B bắt đầu từ {b}",
-  "dualArithmeticItem": "Tổng {stream} thay đổi {change}"
+  "dualArithmeticItem": "Tổng {stream} thay đổi {change}",
+  "signalManagerTitle": "Quản lý tín hiệu",
+  "signalManagerPlay": "Phản hồi tín hiệu quan trọng nhất trước",
+  "signalManagerIntro": "Tối đa ba đèn tín hiệu sáng cùng lúc. Mỗi khối cho biết thứ tự ưu tiên của bốn loại tín hiệu. Hãy trả lời bằng tín hiệu đang sáng có thứ hạng cao nhất; các tín hiệu khác có thể chờ.",
+  "signalManagerResult": "Đã hoàn thành lượt quản lý tín hiệu",
+  "signalManagerScope": "{blocks} khối · {items} mục mỗi khối · tối đa {signals} tín hiệu · {seconds} giây mỗi mục",
+  "signalManagerPriority": "Ưu tiên: {order}",
+  "signalManagerItem": "Đang sáng: {signals}"
 }

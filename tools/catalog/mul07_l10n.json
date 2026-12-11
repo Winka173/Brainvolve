@@ -1,0 +1,61 @@
+{
+ "signalManagerTitle": {
+  "en": "Signal Manager",
+  "vi": "Quản lý tín hiệu"
+ },
+ "signalManagerPlay": {
+  "en": "Answer the most important signal first",
+  "vi": "Phản hồi tín hiệu quan trọng nhất trước"
+ },
+ "signalManagerIntro": {
+  "en": "Up to three signal lamps light at once. Each block announces the priority of the four signal types. Answer with the lit signal that ranks highest; the others can wait.",
+  "vi": "Tối đa ba đèn tín hiệu sáng cùng lúc. Mỗi khối cho biết thứ tự ưu tiên của bốn loại tín hiệu. Hãy trả lời bằng tín hiệu đang sáng có thứ hạng cao nhất; các tín hiệu khác có thể chờ."
+ },
+ "signalManagerResult": {
+  "en": "Signal Manager complete",
+  "vi": "Đã hoàn thành lượt quản lý tín hiệu"
+ },
+ "signalManagerScope": {
+  "en": "{blocks} blocks · {items} items each · up to {signals} signals · {seconds} s each",
+  "vi": "{blocks} khối · {items} mục mỗi khối · tối đa {signals} tín hiệu · {seconds} giây mỗi mục",
+  "meta": {
+   "placeholders": {
+    "blocks": {
+     "type": "int"
+    },
+    "items": {
+     "type": "int"
+    },
+    "signals": {
+     "type": "int"
+    },
+    "seconds": {
+     "type": "double",
+     "format": "decimalPattern"
+    }
+   }
+  }
+ },
+ "signalManagerPriority": {
+  "en": "Priority: {order}",
+  "vi": "Ưu tiên: {order}",
+  "meta": {
+   "placeholders": {
+    "order": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "signalManagerItem": {
+  "en": "Lit: {signals}",
+  "vi": "Đang sáng: {signals}",
+  "meta": {
+   "placeholders": {
+    "signals": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

@@ -920,6 +920,12 @@ final _dualArithmeticSessions = _ReferenceSessions(
   const DualArithmeticConflict(),
 );
 
+final _signalManagerSessions = _ReferenceSessions(
+  SignalManagerDeck.gameId,
+  SignalManagerSession.decode,
+  const SignalManagerConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
