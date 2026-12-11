@@ -1,0 +1,71 @@
+{
+ "symbolSprintTitle": {
+  "en": "Symbol Sprint",
+  "vi": "Nhận diện ký hiệu"
+ },
+ "symbolSprintPlay": {
+  "en": "Spot the exact target symbol at speed",
+  "vi": "Nhận ra nhanh ký hiệu mục tiêu chính xác"
+ },
+ "symbolSprintIntro": {
+  "en": "Each block shows a target symbol. Decide whether every symbol that follows is exactly a target. Turned or mirrored copies do not match.",
+  "vi": "Mỗi lượt có một ký hiệu mục tiêu. Hãy quyết định mỗi ký hiệu tiếp theo có đúng là mục tiêu không. Bản xoay hoặc lật không được tính là khớp."
+ },
+ "symbolSprintResult": {
+  "en": "Symbol Sprint complete",
+  "vi": "Đã hoàn thành lượt nhận diện ký hiệu"
+ },
+ "symbolSprintScope": {
+  "en": "{blocks} blocks · {items} symbols each · {targets, plural, =1{1 target} other{{targets} targets}} · {seconds} s per symbol when timed",
+  "vi": "{blocks} lượt · mỗi lượt {items} ký hiệu · {targets} mục tiêu · {seconds} giây mỗi ký hiệu khi tính giờ",
+  "meta": {
+   "placeholders": {
+    "blocks": {
+     "type": "int"
+    },
+    "items": {
+     "type": "int"
+    },
+    "targets": {
+     "type": "int"
+    },
+    "seconds": {
+     "type": "double",
+     "format": "decimalPattern"
+    }
+   }
+  }
+ },
+ "symbolSprintItem": {
+  "en": "Symbol. Rows from the top: {rows}",
+  "vi": "Ký hiệu. Các hàng từ trên xuống: {rows}",
+  "args": [
+   "rows"
+  ],
+  "types": {
+   "rows": "String"
+  }
+ },
+ "symbolSprintTargets": {
+  "en": "Targets, rows from the top: {rows}",
+  "vi": "Mục tiêu, các hàng từ trên xuống: {rows}",
+  "args": [
+   "rows"
+  ],
+  "types": {
+   "rows": "String"
+  }
+ },
+ "symbolSprintTargetTitle": {
+  "en": "Target",
+  "vi": "Mục tiêu"
+ },
+ "symbolSprintMatch": {
+  "en": "Match",
+  "vi": "Khớp"
+ },
+ "symbolSprintNoMatch": {
+  "en": "No match",
+  "vi": "Không khớp"
+ }
+}

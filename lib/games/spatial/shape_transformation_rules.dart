@@ -191,6 +191,15 @@ final class ShapeTransformationDeck {
     return _assemble(source, operators, distractors, random.next(tier.choices));
   }
 
+  /// A random asymmetric polyomino of [count] cells within a 4x4 frame.
+  static GridShape asymmetric(SeededRandom random, int count) {
+    var shape = _grow(random, count);
+    while (!shape.asymmetric) {
+      shape = _grow(random, count);
+    }
+    return shape;
+  }
+
   static GridShape _grow(SeededRandom random, int count) {
     final cells = <ShapeCell>{(0, 0)};
     while (cells.length < count) {

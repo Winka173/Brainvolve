@@ -2591,5 +2591,15 @@
   "rapidSortingMultipleYes": "Chia hết cho 3",
   "rapidSortingMultipleNo": "Không chia hết cho 3",
   "rapidSortingEvenAbove": "Chẵn và lớn hơn {cut}",
-  "rapidSortingOther": "Số khác"
+  "rapidSortingOther": "Số khác",
+  "symbolSprintTitle": "Nhận diện ký hiệu",
+  "symbolSprintPlay": "Nhận ra nhanh ký hiệu mục tiêu chính xác",
+  "symbolSprintIntro": "Mỗi lượt có một ký hiệu mục tiêu. Hãy quyết định mỗi ký hiệu tiếp theo có đúng là mục tiêu không. Bản xoay hoặc lật không được tính là khớp.",
+  "symbolSprintResult": "Đã hoàn thành lượt nhận diện ký hiệu",
+  "symbolSprintScope": "{blocks} lượt · mỗi lượt {items} ký hiệu · {targets} mục tiêu · {seconds} giây mỗi ký hiệu khi tính giờ",
+  "symbolSprintItem": "Ký hiệu. Các hàng từ trên xuống: {rows}",
+  "symbolSprintTargets": "Mục tiêu, các hàng từ trên xuống: {rows}",
+  "symbolSprintTargetTitle": "Mục tiêu",
+  "symbolSprintMatch": "Khớp",
+  "symbolSprintNoMatch": "Không khớp"
 }

@@ -331,6 +331,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.isometricBuilder ||
       GameDefinition.colorRush ||
       GameDefinition.rapidSorting ||
+      GameDefinition.symbolSprint ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

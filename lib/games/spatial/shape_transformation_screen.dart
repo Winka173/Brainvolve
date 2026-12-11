@@ -120,7 +120,7 @@ class _TransformBoard extends StatelessWidget {
                   children: [
                     Text(copy.shapeTransformationSource),
                     const SizedBox(height: 4),
-                    _ShapeView(puzzle.source, colors.primary, 112),
+                    GridShapeView(puzzle.source, colors.primary, 112),
                   ],
                 ),
               ),
@@ -216,7 +216,7 @@ class _Option extends StatelessWidget {
           children: [
             Text(title),
             const SizedBox(height: 4),
-            _ShapeView(shape, colors.secondary, 84),
+            GridShapeView(shape, colors.secondary, 84),
           ],
         ),
       ),
@@ -224,8 +224,8 @@ class _Option extends StatelessWidget {
   }
 }
 
-class _ShapeView extends StatelessWidget {
-  const _ShapeView(this.shape, this.color, this.size);
+class GridShapeView extends StatelessWidget {
+  const GridShapeView(this.shape, this.color, this.size, {super.key});
 
   final GridShape shape;
   final Color color;

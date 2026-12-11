@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Seventy-seven premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 53 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Seventy-eight premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 52 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -81,6 +81,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | SPD02 | Speed | Quick Match | Free | Find the equivalent pair in any order, with separately recorded accuracy and median response time. |
 | SPD03 | Speed | Color Rush | Premium, locked | Sort colour-and-symbol tokens into their category against a per-token window. |
 | SPD04 | Speed | Rapid Sorting | Premium, locked | Send numbers into bins by an announced rule against a per-number window. |
+| SPD05 | Speed | Symbol Sprint | Premium, locked | Decide at speed whether each symbol exactly matches a target, ignoring turned and mirrored copies. |
 | LAN01 | Language | Word Builder | Free | English and Vietnamese tile construction, unscored tutorial, three scored tiers and saved words and results. |
 | PRB02 | Problem solving | Water Sort | Free | Shape-coded tubes, reversible legal pours, a fixed practice board, three tiers and saved board and undo history. |
 | PRB01 | Problem solving | Tower of Hanoi | Free | Transfer three, four or five disks under strict size rules, with exact undo recovery and scores based on efficiency. |
@@ -668,6 +669,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## SPD05 Symbol Sprint
+
+- Each block shows one or two target symbols drawn as original asymmetric five-cell glyphs. For every symbol that follows, decide whether it is exactly a target. Starter, Standard and Advanced use 2, 3 and 3 blocks of 12, 16 and 18 symbols with 1, 1 and 2 targets and 2.4, 1.9 and 1.7 second windows in timed play. In Starter every non-match is a different glyph. In Standard and Advanced most non-matches are turned or mirrored copies of a target, so only an exact match counts. Matches and non-matches are balanced in every block. [Matrix oracle](../test/symbol_sprint_rules_test.dart)
+- Built on the shared timed choice run and board, with the targets pinned above each item. A screen reader hears every glyph as rows of filled cells, so targets and items can be compared without sight. Score v1 is the percentage of correct decisions. v18 restores a timed block partway through. [Transfer](../test/symbol_sprint_storage_test.dart)
+- Chrome compared fifty-four timed Advanced symbols with two announced targets cell by cell, let one expire, missed one on purpose and scored 96/100. A mid-block reload resumed the same symbol, and number keys answered five items. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Item](audit-evidence/preview-symbol-sprint-item-en.png)
 
 ## SPD04 Rapid Sorting
 

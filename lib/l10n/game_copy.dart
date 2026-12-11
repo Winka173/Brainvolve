@@ -105,6 +105,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.isometricBuilder => copy.isometricBuilderTitle,
     GameDefinition.colorRush => copy.colorRushTitle,
     GameDefinition.rapidSorting => copy.rapidSortingTitle,
+    GameDefinition.symbolSprint => copy.symbolSprintTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -210,6 +211,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.isometricBuilder => copy.isometricBuilderPlay,
     GameDefinition.colorRush => copy.colorRushPlay,
     GameDefinition.rapidSorting => copy.rapidSortingPlay,
+    GameDefinition.symbolSprint => copy.symbolSprintPlay,
   };
 }
 

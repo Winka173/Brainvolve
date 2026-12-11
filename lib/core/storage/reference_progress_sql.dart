@@ -698,6 +698,12 @@ final _rapidSortingSessions = _ReferenceSessions(
   const RapidSortingConflict(),
 );
 
+final _symbolSprintSessions = _ReferenceSessions(
+  SymbolSprintDeck.gameId,
+  SymbolSprintSession.decode,
+  const SymbolSprintConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

@@ -4845,6 +4845,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _rapidSortingSessions.discard(db, session));
 
   @override
+  Future<SymbolSprintSession?> activeSymbolSprint() async =>
+      _symbolSprintSessions.active(await _connect());
+
+  @override
+  Future<SymbolSprintSession?> latestSymbolSprint() async =>
+      _symbolSprintSessions.latest(await _connect());
+
+  @override
+  Future<SymbolSprintSession> startSymbolSprint({
+    required int seed,
+    required SymbolSprintTier tier,
+    required TimedChoiceMode mode,
+  }) => _transaction(
+    (db) => _symbolSprintSessions.begin(
+      db,
+      (id) => SymbolSprintSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        mode: mode,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<SymbolSprintSession> saveSymbolSprint(
+    SymbolSprintSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _symbolSprintSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<SymbolSprintSession> saveSymbolSprintTime(
+    SymbolSprintSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _symbolSprintSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardSymbolSprint(SymbolSprintSession session) =>
+      _transaction((db) => _symbolSprintSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

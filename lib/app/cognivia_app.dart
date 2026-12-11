@@ -507,6 +507,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
     GameDefinition.isometricBuilder ||
     GameDefinition.colorRush ||
     GameDefinition.rapidSorting ||
+    GameDefinition.symbolSprint ||
     GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
     GameDefinition.taskSwitching => TaskSwitchingScreen(
       initialSeed: _seed(SwitchingDeck.maxSeed),

@@ -68,7 +68,7 @@ Wire it in every place below. `test/game_catalog_test.dart` fails if the catalog
 
 ### Timed games (Speed family, from SPD03)
 - Rules: extend `TimedChoiceRun<T extends TimedTrial>` (`lib/games/framework/timed_choice.dart`). Screen: `ChoiceTrainingScreen` + `TimedChoicePace` + `timedChoiceBoard<T>(...)` (`timed_choice_board.dart`). Copy `color_rush_session.dart` with `sed`.
-- Run `python -X utf8 tools/catalog/wire.py ColorRush <NewGame> speed`. It copies the pace mode in `start…` and the timed history label.
+- Run `python -X utf8 tools/catalog/wire.py <LatestSpeedGame> <NewGame> speed` (always clone the most recently added game, or the final backup parameter is ambiguous). It copies the pace mode in `start…` and the timed history label.
 - Previews live in `tools/qa/speed_game_preview.dart`. The harness reads announced text with `announced(page, prefix)` from `tools/qa/color_rush_smoke.py`.
 
 ### Gotchas

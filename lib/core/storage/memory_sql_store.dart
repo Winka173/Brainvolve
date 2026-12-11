@@ -181,6 +181,7 @@ import '../../games/spatial/shape_transformation_rules.dart';
 import '../../games/spatial/isometric_builder_rules.dart';
 import '../../games/speed/color_rush_rules.dart';
 import '../../games/speed/rapid_sorting_rules.dart';
+import '../../games/speed/symbol_sprint_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -189,6 +190,7 @@ import '../../games/spatial/shape_transformation_session.dart';
 import '../../games/spatial/isometric_builder_session.dart';
 import '../../games/speed/color_rush_session.dart';
 import '../../games/speed/rapid_sorting_session.dart';
+import '../../games/speed/symbol_sprint_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -493,6 +495,7 @@ final class MemorySqlStore
       isometricBuilderSessions: await _isometricBuilderSessions.export(db),
       colorRushSessions: await _colorRushSessions.export(db),
       rapidSortingSessions: await _rapidSortingSessions.export(db),
+      symbolSprintSessions: await _symbolSprintSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -963,6 +966,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<RapidSortingSession>,
     );
+    final symbolSprint = await _symbolSprintSessions.restore(
+      db,
+      backup.symbolSprintSessions,
+      mode,
+      _shouldAdvanceOrdered<SymbolSprintSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1242,6 +1251,7 @@ final class MemorySqlStore
       isometricBuilder,
       colorRush,
       rapidSorting,
+      symbolSprint,
       dual,
       assessment,
     ];

@@ -63,6 +63,7 @@ List<Widget> timedChoiceBoard<T extends TimedTrial>(
   ValueChanged<String>? act,
   TimedChoiceArt<T> art, {
   String? subtitle,
+  Widget? header,
 }) {
   final copy = AppLocalizations.of(context);
   return [
@@ -70,6 +71,10 @@ List<Widget> timedChoiceBoard<T extends TimedTrial>(
     if (subtitle != null) ...[
       const SizedBox(height: 4),
       Text(subtitle, style: Theme.of(context).textTheme.titleMedium),
+    ],
+    if (header != null && !run.reviewing) ...[
+      const SizedBox(height: 6),
+      header,
     ],
     const SizedBox(height: 9),
     if (run.reviewing)

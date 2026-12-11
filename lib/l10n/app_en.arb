@@ -7165,5 +7165,46 @@
       }
     }
   },
-  "rapidSortingOther": "Anything else"
+  "rapidSortingOther": "Anything else",
+  "symbolSprintTitle": "Symbol Sprint",
+  "symbolSprintPlay": "Spot the exact target symbol at speed",
+  "symbolSprintIntro": "Each block shows a target symbol. Decide whether every symbol that follows is exactly a target. Turned or mirrored copies do not match.",
+  "symbolSprintResult": "Symbol Sprint complete",
+  "symbolSprintScope": "{blocks} blocks · {items} symbols each · {targets, plural, =1{1 target} other{{targets} targets}} · {seconds} s per symbol when timed",
+  "@symbolSprintScope": {
+    "placeholders": {
+      "blocks": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      },
+      "targets": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "symbolSprintItem": "Symbol. Rows from the top: {rows}",
+  "@symbolSprintItem": {
+    "placeholders": {
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "symbolSprintTargets": "Targets, rows from the top: {rows}",
+  "@symbolSprintTargets": {
+    "placeholders": {
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "symbolSprintTargetTitle": "Target",
+  "symbolSprintMatch": "Match",
+  "symbolSprintNoMatch": "No match"
 }
