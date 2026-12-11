@@ -6496,5 +6496,125 @@
   "mazeNavigationRight": "Right",
   "mazeNavigationDown": "Down",
   "mazeNavigationLeft": "Left",
-  "mazeNavigationForfeit": "Give up and show a route"
+  "mazeNavigationForfeit": "Give up and show a route",
+  "objectOrientationTitle": "Object Orientation",
+  "objectOrientationPlay": "Judge directions from a traveller's view",
+  "objectOrientationIntro": "Read the map. The arrow shows where the traveller faces, and north is up. Apply any turns, then decide where the named landmark is from the traveller's point of view.",
+  "objectOrientationResult": "Orientation session complete",
+  "objectOrientationSummary": "{correct} of {rounds} directions correct",
+  "@objectOrientationSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "objectOrientationScope": "{rounds} maps · {directions} directions · {turns, plural, =0{no turns} =1{1 turn} other{{turns} turns}}",
+  "@objectOrientationScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "directions": {
+        "type": "int"
+      },
+      "turns": {
+        "type": "int"
+      }
+    }
+  },
+  "objectOrientationPrompt": "Where is the {shape} from the traveller's point of view?",
+  "@objectOrientationPrompt": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "objectOrientationCorrect": "Correct direction",
+  "objectOrientationIncorrect": "Not this direction",
+  "objectOrientationFacing": "The traveller faces {heading}.",
+  "@objectOrientationFacing": {
+    "placeholders": {
+      "heading": {
+        "type": "String"
+      }
+    }
+  },
+  "objectOrientationTurns": "Then the traveller turns {turns}.",
+  "@objectOrientationTurns": {
+    "placeholders": {
+      "turns": {
+        "type": "String"
+      }
+    }
+  },
+  "objectOrientationTurnLeft": "left",
+  "objectOrientationTurnRight": "right",
+  "objectOrientationTurnAround": "around",
+  "objectOrientationNorth": "north (up)",
+  "objectOrientationEast": "east (right)",
+  "objectOrientationSouth": "south (down)",
+  "objectOrientationWest": "west (left)",
+  "objectOrientationStar": "star",
+  "objectOrientationCircle": "circle",
+  "objectOrientationSquare": "square",
+  "objectOrientationTriangle": "triangle",
+  "objectOrientationDiamond": "diamond",
+  "objectOrientationAhead": "Ahead",
+  "objectOrientationAheadRight": "Ahead right",
+  "objectOrientationRight": "Right",
+  "objectOrientationBehindRight": "Behind right",
+  "objectOrientationBehind": "Behind",
+  "objectOrientationBehindLeft": "Behind left",
+  "objectOrientationLeft": "Left",
+  "objectOrientationAheadLeft": "Ahead left",
+  "objectOrientationMap": "Map, {size} by {size}, north up. Traveller at row {row}, column {column}, facing {heading}. Landmarks: {landmarks}.",
+  "@objectOrientationMap": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      },
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "heading": {
+        "type": "String"
+      },
+      "landmarks": {
+        "type": "String"
+      }
+    }
+  },
+  "objectOrientationLandmark": "{shape} at row {row}, column {column}",
+  "@objectOrientationLandmark": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      },
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "objectOrientationAnswer": "Answer: {direction} ({shape}).",
+  "@objectOrientationAnswer": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      }
+    }
+  }
 }

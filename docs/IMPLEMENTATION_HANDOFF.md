@@ -6,20 +6,20 @@
 
 | Phạm vi | Trạng thái |
 | --- | --- |
-| Catalog trong manifest | **96/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **71 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **59 cơ chế chưa có trong mã**. |
-| Bộ kiểm thử | **571 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt SPA11. |
+| Catalog trong manifest | **97/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **72 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **58 cơ chế chưa có trong mã**. |
+| Bộ kiểm thử | **576 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt SPA12. |
 | Phát hành | **No-go, 0 trò đạt nghiệm thu production.** Cơ chế chơi, trạng thái quyền truy cập và nghiệm thu production là ba số riêng trong manifest. |
-| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20. Spatial đã chốt SPA01–SPA11. |
+| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20. Spatial đã chốt SPA01–SPA12. |
 
-Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. SPA11 Maze Navigation đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit SPA11](PRODUCTION_AUDIT.md#maze-navigation-verification)
+Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. SPA12 Object Orientation đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit SPA12](PRODUCTION_AUDIT.md#object-orientation-verification)
 
-## Catalog tiếp theo · 59 cơ chế cần triển khai
+## Catalog tiếp theo · 58 cơ chế cần triển khai
 
-**Open.** Tiếp tục **SPA12 Object Orientation**. Xác định hướng tương đối dưới hệ quy chiếu đã xoay, có bộ tính độc lập và phương án phân biệt. Kiểm tra bàn phím, EN/VI ở 200% và khôi phục. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 96 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
+**Open.** Tiếp tục **SPA13 Spatial Grid**. Suy ra vị trí tương đối từ các gợi ý, mỗi bộ gợi ý có đúng một cách xếp theo bộ giải ràng buộc độc lập. Kiểm tra đặt bằng bàn phím và khôi phục. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 97 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
 
 | Họ | Số còn lại | Trò |
 | --- | ---: | --- |
-| Spatial | 4 | SPA12 Object Orientation, SPA13 Spatial Grid, SPA14 Shape Transformation, SPA15 Isometric Builder |
+| Spatial | 3 | SPA13 Spatial Grid, SPA14 Shape Transformation, SPA15 Isometric Builder |
 | Processing Speed | 8 | SPD03 Color Rush, SPD04 Rapid Sorting, SPD05 Symbol Sprint, SPD06 Flash Compare, SPD07 Speed Decision, SPD08 Number Rush, SPD09 Direction Rush, SPD10 Reflex Switch |
 | Language | 13 | LAN03 Synonym Match, LAN04 Antonym Match, LAN05 Word Association, LAN06 Sentence Order, LAN07 Missing Word, LAN08 Reading Sprint, LAN09 Reading Comprehension, LAN10 Vocabulary Recall, LAN11 Spelling Challenge, LAN12 Grammar Fix, LAN13 Word Categories, LAN14 Verbal Analogy, LAN15 Context Clues |
 | Problem Solving | 13 | PRB03 Pipe Connect, PRB04 Flow Network, PRB05 Sokoban, PRB06 Unblock, PRB07 Resource Planner, PRB08 Route Optimizer, PRB09 Bridge Builder, PRB10 Circuit Puzzle, PRB11 Sliding Puzzle, PRB12 Traffic Control, PRB13 Gear Puzzle, PRB14 Chain Reaction, PRB15 Limited Moves |

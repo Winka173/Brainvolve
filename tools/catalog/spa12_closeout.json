@@ -1,0 +1,28 @@
+{
+ "id": "SPA12",
+ "title": "Object Orientation",
+ "slug": "object-orientation",
+ "anchor": "spa12-object-orientation",
+ "source": "lib/games/spatial/object_orientation_screen.dart",
+ "generatorVersion": 1,
+ "scoreVersion": 1,
+ "decks": 3000,
+ "tests": 576,
+ "coverage": [
+  79,
+  79
+ ],
+ "date": "2026-12-11",
+ "next_id": "SPA13",
+ "next_title": "Spatial Grid",
+ "backup_after": "SPA11",
+ "registry_after_row": "| SPA11 | Spatial | Maze Navigation | Premium, locked | Walk a generated maze from a corner to its farthest cell by the shortest route you can find. |",
+ "registry_row": "| SPA12 | Spatial | Object Orientation | Premium, locked | Judge where a landmark lies from a traveller's turned point of view on a map. |",
+ "registry_section_before": "## SPA11 Maze Navigation",
+ "registry_section": "## SPA12 Object Orientation\n\n- Read a 7×7 map with north up, an arrow showing which way the traveller faces and original shape landmarks. Apply any announced quarter or half turns, then choose where the named landmark lies relative to the traveller. Every landmark sits exactly on an offered direction, and each landmark has a different relative direction. Starter offers four sides, Standard eight directions, and Advanced eight directions after two turns, over 8, 10 and 12 maps. Consecutive answers differ. [Independent frame-rotation oracle](../test/object_orientation_rules_test.dart)\n- Answers sit on a compass rose around the traveller, so the layout matches the question. A screen reader hears the traveller's position and heading and every landmark's cell.\n- Score v1 is the percentage of correct directions. v18 restores answered maps and the open question. [Transfer](../test/object_orientation_storage_test.dart)\n- Chrome answered eleven Advanced maps by rotating the announced map independently after the announced turns, chose one answer by keyboard and scored 92/100 after a deliberate reversal. Reload restored the reviewed map. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Recovered review](audit-evidence/preview-object-orientation-recovered-en.png)",
+ "next_old": "Continue with SPA12 Object Orientation. Verify exact relative-direction answers under rotated reference frames, distinct choices and recovery.",
+ "next_new": "Object Orientation passed an independent frame-rotation oracle on 3,000 decks covering exact directions, distinct landmarks, balanced answers and no repeated answer, plus eleven description-solved Chrome maps after two turns, keyboard choice, recovered review, Vietnamese at 200%, v18 and Android locking. Continue with SPA13 Spatial Grid. Verify that every clue set has exactly one arrangement with an independent constraint solver, and check keyboard placement and recovery.",
+ "audit": "<a id=\"object-orientation-verification\"></a>\n## AUD-002 and AUD-005 follow-up · SPA12 Object Orientation\n\n- **Evidence and reproduction** Build the Spatial preview, open it with the query game set to SPA12 and choose Advanced. Read the map description, the heading and the announced turns, and compute each answer by rotating the frame independently. Choose the opposite direction on purpose in round 1, reload and resume. Answer round 2 by keyboard and the rest by pointer. Complete Vietnamese practice at 200% in the dark theme and open the Android release entry. [Frame-rotation harness](../tools/qa/object_orientation_smoke.py)\n- **Affected files** [Maps, turns and exact bearings](../lib/games/spatial/object_orientation_rules.dart), [map painter and compass rose](../lib/games/spatial/object_orientation_screen.dart) and [checkpoint replay](../lib/games/spatial/object_orientation_session.dart).\n- **Expected** Every landmark lies exactly on an offered direction, landmarks have distinct directions, and only the named landmark's direction is correct. Turns change the frame by exact quarter or half turns. Reload restores the reviewed map.\n- **Actual and retest** An independent oracle checked 3,000 decks, with every offered answer appearing in every tier and no answer repeated in consecutive rounds. Chrome solved eleven maps from the accessible description and scored 92/100 after the deliberate reversal. Keyboard choice, recovery, Vietnamese practice, SQLite v18 and Android release locking passed. [Recovered review](audit-evidence/preview-object-orientation-recovered-en.png) · [Correct direction](audit-evidence/preview-object-orientation-correct-en.png) · [Result](audit-evidence/preview-object-orientation-result-en.png) · [Vietnamese practice](audit-evidence/preview-object-orientation-practice-vi-dark.png) · [Android lock](audit-evidence/android-object-orientation-locked.png)\n- **Remaining remediation** Validate comprehension of relative directions and turns with players and on physical devices. Complete compatible modes and signed access. Both P0 findings remain open.",
+ "qa_before": "| Maze Navigation |",
+ "qa_row": "| Object Orientation | Chrome answered eleven Advanced maps from the accessible description after two announced turns and scored 92/100 with one deliberate reversal. It chose one answer by keyboard and recovered the reviewed map after reload. Tests checked 3,000 decks against an independent frame-rotation oracle, balanced answers, Vietnamese at 200% and v18. Android verified the release lock. [Harness](../tools/qa/object_orientation_smoke.py) · [Correct direction](audit-evidence/preview-object-orientation-correct-en.png) |"
+}

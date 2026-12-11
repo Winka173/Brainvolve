@@ -325,6 +325,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.shadowMatch ||
       GameDefinition.blockConstruction ||
       GameDefinition.mazeNavigation ||
+      GameDefinition.objectOrientation ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

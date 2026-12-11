@@ -1,0 +1,192 @@
+{
+ "objectOrientationTitle": {
+  "en": "Object Orientation",
+  "vi": "Định hướng vật thể"
+ },
+ "objectOrientationPlay": {
+  "en": "Judge directions from a traveller's view",
+  "vi": "Xác định hướng từ góc nhìn người đi"
+ },
+ "objectOrientationIntro": {
+  "en": "Read the map. The arrow shows where the traveller faces, and north is up. Apply any turns, then decide where the named landmark is from the traveller's point of view.",
+  "vi": "Quan sát bản đồ. Mũi tên cho biết người đi đang hướng về đâu, phía bắc ở trên. Thực hiện các lần xoay nếu có, rồi xác định mốc được hỏi nằm ở hướng nào so với người đi."
+ },
+ "objectOrientationResult": {
+  "en": "Orientation session complete",
+  "vi": "Đã hoàn thành lượt định hướng"
+ },
+ "objectOrientationSummary": {
+  "en": "{correct} of {rounds} directions correct",
+  "vi": "Đúng {correct}/{rounds} hướng",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "objectOrientationScope": {
+  "en": "{rounds} maps · {directions} directions · {turns, plural, =0{no turns} =1{1 turn} other{{turns} turns}}",
+  "vi": "{rounds} bản đồ · {directions} hướng · {turns} lần xoay",
+  "args": [
+   "rounds",
+   "directions",
+   "turns"
+  ]
+ },
+ "objectOrientationPrompt": {
+  "en": "Where is the {shape} from the traveller's point of view?",
+  "vi": "Từ góc nhìn của người đi, {shape} ở hướng nào?",
+  "args": [
+   "shape"
+  ],
+  "types": {
+   "shape": "String"
+  }
+ },
+ "objectOrientationCorrect": {
+  "en": "Correct direction",
+  "vi": "Đúng hướng"
+ },
+ "objectOrientationIncorrect": {
+  "en": "Not this direction",
+  "vi": "Chưa đúng hướng"
+ },
+ "objectOrientationFacing": {
+  "en": "The traveller faces {heading}.",
+  "vi": "Người đi đang hướng về {heading}.",
+  "args": [
+   "heading"
+  ],
+  "types": {
+   "heading": "String"
+  }
+ },
+ "objectOrientationTurns": {
+  "en": "Then the traveller turns {turns}.",
+  "vi": "Sau đó người đi xoay {turns}.",
+  "args": [
+   "turns"
+  ],
+  "types": {
+   "turns": "String"
+  }
+ },
+ "objectOrientationTurnLeft": {
+  "en": "left",
+  "vi": "sang trái"
+ },
+ "objectOrientationTurnRight": {
+  "en": "right",
+  "vi": "sang phải"
+ },
+ "objectOrientationTurnAround": {
+  "en": "around",
+  "vi": "quay lại phía sau"
+ },
+ "objectOrientationNorth": {
+  "en": "north (up)",
+  "vi": "phía bắc (lên trên)"
+ },
+ "objectOrientationEast": {
+  "en": "east (right)",
+  "vi": "phía đông (sang phải)"
+ },
+ "objectOrientationSouth": {
+  "en": "south (down)",
+  "vi": "phía nam (xuống dưới)"
+ },
+ "objectOrientationWest": {
+  "en": "west (left)",
+  "vi": "phía tây (sang trái)"
+ },
+ "objectOrientationStar": {
+  "en": "star",
+  "vi": "ngôi sao"
+ },
+ "objectOrientationCircle": {
+  "en": "circle",
+  "vi": "hình tròn"
+ },
+ "objectOrientationSquare": {
+  "en": "square",
+  "vi": "hình vuông"
+ },
+ "objectOrientationTriangle": {
+  "en": "triangle",
+  "vi": "hình tam giác"
+ },
+ "objectOrientationDiamond": {
+  "en": "diamond",
+  "vi": "hình thoi"
+ },
+ "objectOrientationAhead": {
+  "en": "Ahead",
+  "vi": "Phía trước"
+ },
+ "objectOrientationAheadRight": {
+  "en": "Ahead right",
+  "vi": "Trước bên phải"
+ },
+ "objectOrientationRight": {
+  "en": "Right",
+  "vi": "Bên phải"
+ },
+ "objectOrientationBehindRight": {
+  "en": "Behind right",
+  "vi": "Sau bên phải"
+ },
+ "objectOrientationBehind": {
+  "en": "Behind",
+  "vi": "Phía sau"
+ },
+ "objectOrientationBehindLeft": {
+  "en": "Behind left",
+  "vi": "Sau bên trái"
+ },
+ "objectOrientationLeft": {
+  "en": "Left",
+  "vi": "Bên trái"
+ },
+ "objectOrientationAheadLeft": {
+  "en": "Ahead left",
+  "vi": "Trước bên trái"
+ },
+ "objectOrientationMap": {
+  "en": "Map, {size} by {size}, north up. Traveller at row {row}, column {column}, facing {heading}. Landmarks: {landmarks}.",
+  "vi": "Bản đồ {size} × {size}, phía bắc ở trên. Người đi ở hàng {row}, cột {column}, hướng về {heading}. Các mốc: {landmarks}.",
+  "args": [
+   "size",
+   "row",
+   "column",
+   "heading",
+   "landmarks"
+  ],
+  "types": {
+   "heading": "String",
+   "landmarks": "String"
+  }
+ },
+ "objectOrientationLandmark": {
+  "en": "{shape} at row {row}, column {column}",
+  "vi": "{shape} ở hàng {row}, cột {column}",
+  "args": [
+   "shape",
+   "row",
+   "column"
+  ],
+  "types": {
+   "shape": "String"
+  }
+ },
+ "objectOrientationAnswer": {
+  "en": "Answer: {direction} ({shape}).",
+  "vi": "Đáp án: {direction} ({shape}).",
+  "args": [
+   "shape",
+   "direction"
+  ],
+  "types": {
+   "shape": "String",
+   "direction": "String"
+  }
+ }
+}

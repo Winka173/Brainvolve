@@ -173,8 +173,10 @@ import '../../games/spatial/shadow_match_rules.dart';
 import '../../games/spatial/shadow_match_session.dart';
 import '../../games/spatial/block_construction_rules.dart';
 import '../../games/spatial/maze_navigation_rules.dart';
+import '../../games/spatial/object_orientation_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
+import '../../games/spatial/object_orientation_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -320,6 +322,7 @@ final class ProgressBackup {
     Iterable<ShadowMatchSession>? shadowMatchSessions,
     Iterable<BlockConstructionSession>? blockConstructionSessions,
     Iterable<MazeNavigationSession>? mazeNavigationSessions,
+    Iterable<ObjectOrientationSession>? objectOrientationSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -420,6 +423,7 @@ final class ProgressBackup {
          shadowMatchSessions,
          blockConstructionSessions,
          mazeNavigationSessions,
+         objectOrientationSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -517,6 +521,7 @@ final class ProgressBackup {
              shadowMatchSessions != null ||
              blockConstructionSessions != null ||
              mazeNavigationSessions != null ||
+             objectOrientationSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -618,7 +623,8 @@ final class ProgressBackup {
     Iterable<ThreeDRotationSession>? threeDRotationSessions,
     Iterable<ShadowMatchSession>? shadowMatchSessions,
     Iterable<BlockConstructionSession>? blockConstructionSessions,
-    Iterable<MazeNavigationSession>? mazeNavigationSessions, {
+    Iterable<MazeNavigationSession>? mazeNavigationSessions,
+    Iterable<ObjectOrientationSession>? objectOrientationSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -811,6 +817,9 @@ final class ProgressBackup {
        mazeNavigationSessions = mazeNavigationSessions == null
            ? null
            : List.unmodifiable(mazeNavigationSessions),
+       objectOrientationSessions = objectOrientationSessions == null
+           ? null
+           : List.unmodifiable(objectOrientationSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1070,6 +1079,7 @@ final class ProgressBackup {
     ShadowMatchDeck.gameId,
     BlockConstructionDeck.gameId,
     MazeNavigationDeck.gameId,
+    ObjectOrientationDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1181,6 +1191,7 @@ final class ProgressBackup {
   final List<ShadowMatchSession>? shadowMatchSessions;
   final List<BlockConstructionSession>? blockConstructionSessions;
   final List<MazeNavigationSession>? mazeNavigationSessions;
+  final List<ObjectOrientationSession>? objectOrientationSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1302,6 +1313,7 @@ final class ProgressBackup {
     ShadowMatchDeck.gameId: ?shadowMatchSessions,
     BlockConstructionDeck.gameId: ?blockConstructionSessions,
     MazeNavigationDeck.gameId: ?mazeNavigationSessions,
+    ObjectOrientationDeck.gameId: ?objectOrientationSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1598,6 +1610,7 @@ final class ProgressBackup {
     final shadowMatchSessions = <ShadowMatchSession>[];
     final blockConstructionSessions = <BlockConstructionSession>[];
     final mazeNavigationSessions = <MazeNavigationSession>[];
+    final objectOrientationSessions = <ObjectOrientationSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -2015,6 +2028,10 @@ final class ProgressBackup {
         mazeNavigationSessions.add(MazeNavigationSession.decode(value));
         continue;
       }
+      if (value['game'] == ObjectOrientationDeck.gameId) {
+        objectOrientationSessions.add(ObjectOrientationSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -2211,6 +2228,9 @@ final class ProgressBackup {
           ? blockConstructionSessions
           : null,
       games.contains(MazeNavigationDeck.gameId) ? mazeNavigationSessions : null,
+      games.contains(ObjectOrientationDeck.gameId)
+          ? objectOrientationSessions
+          : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

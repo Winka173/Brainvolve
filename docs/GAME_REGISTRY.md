@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Seventy-one premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 59 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Seventy-two premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 58 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -51,6 +51,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | SPA09 | Spatial | Shadow Match | Premium, locked | Read a lit tower height diagram and choose its exact cast shadow. |
 | SPA10 | Spatial | Block Construction | Premium, locked | Rebuild an isometric block model layer by layer on a supported base. |
 | SPA11 | Spatial | Maze Navigation | Premium, locked | Walk a generated maze from a corner to its farthest cell by the shortest route you can find. |
+| SPA12 | Spatial | Object Orientation | Premium, locked | Judge where a landmark lies from a traveller's turned point of view on a map. |
 | ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
@@ -662,6 +663,13 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## SPA12 Object Orientation
+
+- Read a 7×7 map with north up, an arrow showing which way the traveller faces and original shape landmarks. Apply any announced quarter or half turns, then choose where the named landmark lies relative to the traveller. Every landmark sits exactly on an offered direction, and each landmark has a different relative direction. Starter offers four sides, Standard eight directions, and Advanced eight directions after two turns, over 8, 10 and 12 maps. Consecutive answers differ. [Independent frame-rotation oracle](../test/object_orientation_rules_test.dart)
+- Answers sit on a compass rose around the traveller, so the layout matches the question. A screen reader hears the traveller's position and heading and every landmark's cell.
+- Score v1 is the percentage of correct directions. v18 restores answered maps and the open question. [Transfer](../test/object_orientation_storage_test.dart)
+- Chrome answered eleven Advanced maps by rotating the announced map independently after the announced turns, chose one answer by keyboard and scored 92/100 after a deliberate reversal. Reload restored the reviewed map. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Recovered review](audit-evidence/preview-object-orientation-recovered-en.png)
 
 ## SPA11 Maze Navigation
 

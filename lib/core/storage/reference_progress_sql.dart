@@ -662,6 +662,12 @@ final _mazeNavigationSessions = _ReferenceSessions(
   const MazeNavigationConflict(),
 );
 
+final _objectOrientationSessions = _ReferenceSessions(
+  ObjectOrientationDeck.gameId,
+  ObjectOrientationSession.decode,
+  const ObjectOrientationConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

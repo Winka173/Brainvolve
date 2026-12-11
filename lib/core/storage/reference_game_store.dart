@@ -4491,6 +4491,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _mazeNavigationSessions.discard(db, session));
 
   @override
+  Future<ObjectOrientationSession?> activeObjectOrientation() async =>
+      _objectOrientationSessions.active(await _connect());
+
+  @override
+  Future<ObjectOrientationSession?> latestObjectOrientation() async =>
+      _objectOrientationSessions.latest(await _connect());
+
+  @override
+  Future<ObjectOrientationSession> startObjectOrientation({
+    required int seed,
+    required ObjectOrientationTier tier,
+  }) => _transaction(
+    (db) => _objectOrientationSessions.begin(
+      db,
+      (id) => ObjectOrientationSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<ObjectOrientationSession> saveObjectOrientation(
+    ObjectOrientationSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) =>
+          _objectOrientationSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<ObjectOrientationSession> saveObjectOrientationTime(
+    ObjectOrientationSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) =>
+          _objectOrientationSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardObjectOrientation(ObjectOrientationSession session) =>
+      _transaction((db) => _objectOrientationSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 
