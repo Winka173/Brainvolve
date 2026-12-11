@@ -200,6 +200,7 @@ import '../../games/patterns/hidden_rule_rules.dart';
 import '../../games/patterns/pattern_sorting_rules.dart';
 import '../../games/patterns/sequence_evolution_rules.dart';
 import '../../games/patterns/multi_attribute_rules.dart';
+import '../../games/problem_solving/pipe_connect_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -227,6 +228,7 @@ import '../../games/patterns/hidden_rule_session.dart';
 import '../../games/patterns/pattern_sorting_session.dart';
 import '../../games/patterns/sequence_evolution_session.dart';
 import '../../games/patterns/multi_attribute_session.dart';
+import '../../games/problem_solving/pipe_connect_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -550,6 +552,7 @@ final class MemorySqlStore
       patternSortingSessions: await _patternSortingSessions.export(db),
       sequenceEvolutionSessions: await _sequenceEvolutionSessions.export(db),
       multiAttributeSessions: await _multiAttributeSessions.export(db),
+      pipeConnectSessions: await _pipeConnectSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -1134,6 +1137,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<MultiAttributeSession>,
     );
+    final pipeConnect = await _pipeConnectSessions.restore(
+      db,
+      backup.pipeConnectSessions,
+      mode,
+      _shouldAdvanceOrdered<PipeConnectSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1432,6 +1441,7 @@ final class MemorySqlStore
       patternSorting,
       sequenceEvolution,
       multiAttribute,
+      pipeConnect,
       dual,
       assessment,
     ];

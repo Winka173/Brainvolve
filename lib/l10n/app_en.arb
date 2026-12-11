@@ -8192,5 +8192,71 @@
         "type": "String"
       }
     }
-  }
+  },
+  "pipeConnectTitle": "Pipe Connect",
+  "pipeConnectPlay": "Turn pipes until every one is joined",
+  "pipeConnectIntro": "Tap a pipe to turn it a quarter clockwise. Join every pipe into one network from the ringed source, with no opening left loose or pointing off the board. Joined pipes are drawn bold.",
+  "pipeConnectResult": "Pipe Connect complete",
+  "pipeConnectSummary": "{correct} of {rounds} networks joined",
+  "@pipeConnectSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "pipeConnectScope": "{rounds} boards · {size} by {size} pipes",
+  "@pipeConnectScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "pipeConnectPrompt": "Join every pipe into one network",
+  "pipeConnectCorrect": "Every pipe is joined",
+  "pipeConnectIncorrect": "Some pipes are loose",
+  "pipeConnectFlow": "{joined} of {total} pipes joined to the source",
+  "@pipeConnectFlow": {
+    "placeholders": {
+      "joined": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pipeConnectCell": "Row {row}, column {column}: opens {openings}, {state}",
+  "@pipeConnectCell": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "openings": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "pipeConnectNorth": "up",
+  "pipeConnectEast": "right",
+  "pipeConnectSouth": "down",
+  "pipeConnectWest": "left",
+  "pipeConnectJoined": "joined",
+  "pipeConnectApart": "not joined",
+  "pipeConnectHelp": "Each tap turns a pipe a quarter clockwise.",
+  "pipeConnectReset": "Reset pipes",
+  "pipeConnectCheck": "Check network"
 }

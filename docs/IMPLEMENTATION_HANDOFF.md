@@ -6,23 +6,23 @@
 
 | Phạm vi | Trạng thái |
 | --- | --- |
-| Catalog trong manifest | **121/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **96 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **34 cơ chế chưa có trong mã**. |
-| Bộ kiểm thử | **677 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt PAT15. |
+| Catalog trong manifest | **122/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **97 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **33 cơ chế chưa có trong mã**. |
+| Bộ kiểm thử | **682 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt PRB03. |
 | Phát hành | **No-go, 0 trò đạt nghiệm thu production.** Cơ chế chơi, trạng thái quyền truy cập và nghiệm thu production là ba số riêng trong manifest. |
-| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15, Processing Speed 10/10, Pattern 15/15. |
+| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15, Processing Speed 10/10, Pattern 15/15. Problem Solving đã chốt PRB01–PRB03. |
 
-Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. PAT15 Multi-Attribute Pattern đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit PAT15](PRODUCTION_AUDIT.md#multi-attribute-verification)
+Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. PRB03 Pipe Connect đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit PRB03](PRODUCTION_AUDIT.md#pipe-connect-verification)
 
-## Catalog tiếp theo · 34 cơ chế cần triển khai
+## Catalog tiếp theo · 33 cơ chế cần triển khai
 
-**Open.** Tiếp tục **PRB03 Pipe Connect** (họ Problem Solving). Xoay các đoạn ống để nối mọi đầu mút, kiểm tra bằng bộ tính kết nối. PAT04 vẫn còn mở phần gõ lại nhịp có dung sai và âm thanh. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 121 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
+**Open.** Tiếp tục **PRB04 Flow Network**. Nối các cặp màu bằng đường không chồng nhau, bộ giải chứng minh có lời giải. PAT04 vẫn còn mở phần gõ lại nhịp có dung sai và âm thanh. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 122 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
 
 | Họ | Số còn lại | Trò |
 | --- | ---: | --- |
 | Spatial | 0 | — |
 | Processing Speed | 0 | — |
 | Language | 13 | LAN03 Synonym Match, LAN04 Antonym Match, LAN05 Word Association, LAN06 Sentence Order, LAN07 Missing Word, LAN08 Reading Sprint, LAN09 Reading Comprehension, LAN10 Vocabulary Recall, LAN11 Spelling Challenge, LAN12 Grammar Fix, LAN13 Word Categories, LAN14 Verbal Analogy, LAN15 Context Clues |
-| Problem Solving | 13 | PRB03 Pipe Connect, PRB04 Flow Network, PRB05 Sokoban, PRB06 Unblock, PRB07 Resource Planner, PRB08 Route Optimizer, PRB09 Bridge Builder, PRB10 Circuit Puzzle, PRB11 Sliding Puzzle, PRB12 Traffic Control, PRB13 Gear Puzzle, PRB14 Chain Reaction, PRB15 Limited Moves |
+| Problem Solving | 12 | PRB04 Flow Network, PRB05 Sokoban, PRB06 Unblock, PRB07 Resource Planner, PRB08 Route Optimizer, PRB09 Bridge Builder, PRB10 Circuit Puzzle, PRB11 Sliding Puzzle, PRB12 Traffic Control, PRB13 Gear Puzzle, PRB14 Chain Reaction, PRB15 Limited Moves |
 | Pattern | 0 | — |
 | Multitasking | 8 | MUL02 Split Attention, MUL03 Air Traffic, MUL04 Train Dispatcher, MUL05 Kitchen Manager, MUL06 Dual Arithmetic, MUL07 Signal Manager, MUL08 Memory & Reaction, MUL10 Control Center |
 

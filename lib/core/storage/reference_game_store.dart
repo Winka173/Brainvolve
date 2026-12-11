@@ -5927,6 +5927,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _multiAttributeSessions.discard(db, session));
 
   @override
+  Future<PipeConnectSession?> activePipeConnect() async =>
+      _pipeConnectSessions.active(await _connect());
+
+  @override
+  Future<PipeConnectSession?> latestPipeConnect() async =>
+      _pipeConnectSessions.latest(await _connect());
+
+  @override
+  Future<PipeConnectSession> startPipeConnect({
+    required int seed,
+    required PipeConnectTier tier,
+  }) => _transaction(
+    (db) => _pipeConnectSessions.begin(
+      db,
+      (id) => PipeConnectSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<PipeConnectSession> savePipeConnect(
+    PipeConnectSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _pipeConnectSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<PipeConnectSession> savePipeConnectTime(
+    PipeConnectSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _pipeConnectSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardPipeConnect(PipeConnectSession session) =>
+      _transaction((db) => _pipeConnectSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

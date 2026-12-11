@@ -198,6 +198,7 @@ import '../../games/patterns/hidden_rule_rules.dart';
 import '../../games/patterns/pattern_sorting_rules.dart';
 import '../../games/patterns/sequence_evolution_rules.dart';
 import '../../games/patterns/multi_attribute_rules.dart';
+import '../../games/problem_solving/pipe_connect_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -225,6 +226,7 @@ import '../../games/patterns/hidden_rule_session.dart';
 import '../../games/patterns/pattern_sorting_session.dart';
 import '../../games/patterns/sequence_evolution_session.dart';
 import '../../games/patterns/multi_attribute_session.dart';
+import '../../games/problem_solving/pipe_connect_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -395,6 +397,7 @@ final class ProgressBackup {
     Iterable<PatternSortingSession>? patternSortingSessions,
     Iterable<SequenceEvolutionSession>? sequenceEvolutionSessions,
     Iterable<MultiAttributeSession>? multiAttributeSessions,
+    Iterable<PipeConnectSession>? pipeConnectSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -520,6 +523,7 @@ final class ProgressBackup {
          patternSortingSessions,
          sequenceEvolutionSessions,
          multiAttributeSessions,
+         pipeConnectSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -642,6 +646,7 @@ final class ProgressBackup {
              patternSortingSessions != null ||
              sequenceEvolutionSessions != null ||
              multiAttributeSessions != null ||
+             pipeConnectSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -768,7 +773,8 @@ final class ProgressBackup {
     Iterable<HiddenRuleSession>? hiddenRuleSessions,
     Iterable<PatternSortingSession>? patternSortingSessions,
     Iterable<SequenceEvolutionSession>? sequenceEvolutionSessions,
-    Iterable<MultiAttributeSession>? multiAttributeSessions, {
+    Iterable<MultiAttributeSession>? multiAttributeSessions,
+    Iterable<PipeConnectSession>? pipeConnectSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -1036,6 +1042,9 @@ final class ProgressBackup {
        multiAttributeSessions = multiAttributeSessions == null
            ? null
            : List.unmodifiable(multiAttributeSessions),
+       pipeConnectSessions = pipeConnectSessions == null
+           ? null
+           : List.unmodifiable(pipeConnectSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1320,6 +1329,7 @@ final class ProgressBackup {
     PatternSortingDeck.gameId,
     SequenceEvolutionDeck.gameId,
     MultiAttributeDeck.gameId,
+    PipeConnectDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1456,6 +1466,7 @@ final class ProgressBackup {
   final List<PatternSortingSession>? patternSortingSessions;
   final List<SequenceEvolutionSession>? sequenceEvolutionSessions;
   final List<MultiAttributeSession>? multiAttributeSessions;
+  final List<PipeConnectSession>? pipeConnectSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1602,6 +1613,7 @@ final class ProgressBackup {
     PatternSortingDeck.gameId: ?patternSortingSessions,
     SequenceEvolutionDeck.gameId: ?sequenceEvolutionSessions,
     MultiAttributeDeck.gameId: ?multiAttributeSessions,
+    PipeConnectDeck.gameId: ?pipeConnectSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1923,6 +1935,7 @@ final class ProgressBackup {
     final patternSortingSessions = <PatternSortingSession>[];
     final sequenceEvolutionSessions = <SequenceEvolutionSession>[];
     final multiAttributeSessions = <MultiAttributeSession>[];
+    final pipeConnectSessions = <PipeConnectSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -2442,6 +2455,10 @@ final class ProgressBackup {
         multiAttributeSessions.add(MultiAttributeSession.decode(value));
         continue;
       }
+      if (value['game'] == PipeConnectDeck.gameId) {
+        pipeConnectSessions.add(PipeConnectSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -2675,6 +2692,7 @@ final class ProgressBackup {
           ? sequenceEvolutionSessions
           : null,
       games.contains(MultiAttributeDeck.gameId) ? multiAttributeSessions : null,
+      games.contains(PipeConnectDeck.gameId) ? pipeConnectSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

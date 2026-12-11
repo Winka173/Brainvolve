@@ -107,6 +107,7 @@ import '../patterns/hidden_rule_rules.dart';
 import '../patterns/pattern_sorting_rules.dart';
 import '../patterns/sequence_evolution_rules.dart';
 import '../patterns/multi_attribute_rules.dart';
+import '../problem_solving/pipe_connect_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1345,6 +1346,16 @@ enum GameDefinition {
     generatorVersion: MultiAttributeDeck.generatorVersion,
     scoreVersion: MultiAttributeRun.scoreVersion,
     cues: {GameCue.shape, GameCue.color, GameCue.number},
+    dailyTraining: false,
+  ),
+  pipeConnect(
+    PipeConnectDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.problemSolving,
+    secondary: {SkillAxis.spatial},
+    generatorVersion: PipeConnectDeck.generatorVersion,
+    scoreVersion: PipeConnectRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.position},
     dailyTraining: false,
   );
 

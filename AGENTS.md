@@ -73,7 +73,7 @@ Wire it in every place below. `test/game_catalog_test.dart` fails if the catalog
 
 ### Wiring a non-timed game after a timed one
 - `wire.py` must clone the most recently added game. If that game is timed and the new one is not, patch the clone afterwards. In `reference_game_store.dart`, remove `required TimedChoiceMode mode,` and `mode: mode,` from `start<New>`, and change `actions: const []` to `actions: ''`. In `completed_game_history_sql.dart`, replace the `() {...}()` closure with `(score: _<new>Sessions._decodeRow(row).replay().points, timed: false)`.
-- Pattern games go in `lib/games/patterns/`. Create `tools/qa/pattern_game_preview.dart` on the model of `speed_game_preview.dart`.
+- Pattern games go in `lib/games/patterns/` with previews in `tools/qa/pattern_game_preview.dart`. Problem Solving games go in `lib/games/problem_solving/` with previews in `tools/qa/problem_game_preview.dart`. Edit-limited games (tap to cycle, then check) copy `mosaic_match_session.dart`. Harnesses wait about 0.4 s before a mid-round reload so the last tap is saved.
 
 ### Gotchas
 - A custom-painted board needs `Semantics(container: true, ...)`, or its label merges into the `ChoiceHeading` node.

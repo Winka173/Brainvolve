@@ -1,0 +1,18 @@
+import 'package:cognivia/games/problem_solving/pipe_connect_screen.dart';
+
+import 'premium_game_preview.dart';
+
+void main() => runPremiumGamePreview(
+  configuredGame: const String.fromEnvironment(
+    'QA_PROBLEM_GAME',
+    defaultValue: 'PRB03',
+  ),
+  buildGame: (store, game) => switch (game) {
+    'PRB03' => PipeConnectScreen(initialSeed: 61, store: store),
+    _ => throw ArgumentError.value(
+      game,
+      'game',
+      'Unknown problem preview game',
+    ),
+  },
+);

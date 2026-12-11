@@ -812,6 +812,12 @@ final _multiAttributeSessions = _ReferenceSessions(
   const MultiAttributeConflict(),
 );
 
+final _pipeConnectSessions = _ReferenceSessions(
+  PipeConnectDeck.gameId,
+  PipeConnectSession.decode,
+  const PipeConnectConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

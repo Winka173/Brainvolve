@@ -1,0 +1,110 @@
+{
+ "pipeConnectTitle": {
+  "en": "Pipe Connect",
+  "vi": "Nối ống"
+ },
+ "pipeConnectPlay": {
+  "en": "Turn pipes until every one is joined",
+  "vi": "Xoay ống cho đến khi tất cả được nối"
+ },
+ "pipeConnectIntro": {
+  "en": "Tap a pipe to turn it a quarter clockwise. Join every pipe into one network from the ringed source, with no opening left loose or pointing off the board. Joined pipes are drawn bold.",
+  "vi": "Chạm vào ống để xoay 1/4 vòng theo chiều kim đồng hồ. Nối mọi ống thành một mạng từ nguồn có vòng tròn, không để đầu ống nào hở hoặc chĩa ra ngoài bảng. Ống đã nối được vẽ đậm."
+ },
+ "pipeConnectResult": {
+  "en": "Pipe Connect complete",
+  "vi": "Đã hoàn thành lượt nối ống"
+ },
+ "pipeConnectSummary": {
+  "en": "{correct} of {rounds} networks joined",
+  "vi": "Nối xong {correct}/{rounds} mạng",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "pipeConnectScope": {
+  "en": "{rounds} boards · {size} by {size} pipes",
+  "vi": "{rounds} bảng · {size} × {size} ống",
+  "args": [
+   "rounds",
+   "size"
+  ]
+ },
+ "pipeConnectPrompt": {
+  "en": "Join every pipe into one network",
+  "vi": "Nối mọi ống thành một mạng"
+ },
+ "pipeConnectCorrect": {
+  "en": "Every pipe is joined",
+  "vi": "Mọi ống đã được nối"
+ },
+ "pipeConnectIncorrect": {
+  "en": "Some pipes are loose",
+  "vi": "Còn ống chưa nối"
+ },
+ "pipeConnectFlow": {
+  "en": "{joined} of {total} pipes joined to the source",
+  "vi": "{joined}/{total} ống đã nối với nguồn",
+  "args": [
+   "joined",
+   "total"
+  ]
+ },
+ "pipeConnectCell": {
+  "en": "Row {row}, column {column}: opens {openings}, {state}",
+  "vi": "Hàng {row}, cột {column}: mở {openings}, {state}",
+  "meta": {
+   "placeholders": {
+    "row": {
+     "type": "int"
+    },
+    "column": {
+     "type": "int"
+    },
+    "openings": {
+     "type": "String"
+    },
+    "state": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "pipeConnectNorth": {
+  "en": "up",
+  "vi": "lên"
+ },
+ "pipeConnectEast": {
+  "en": "right",
+  "vi": "phải"
+ },
+ "pipeConnectSouth": {
+  "en": "down",
+  "vi": "xuống"
+ },
+ "pipeConnectWest": {
+  "en": "left",
+  "vi": "trái"
+ },
+ "pipeConnectJoined": {
+  "en": "joined",
+  "vi": "đã nối"
+ },
+ "pipeConnectApart": {
+  "en": "not joined",
+  "vi": "chưa nối"
+ },
+ "pipeConnectHelp": {
+  "en": "Each tap turns a pipe a quarter clockwise.",
+  "vi": "Mỗi lần chạm xoay ống 1/4 vòng theo chiều kim đồng hồ."
+ },
+ "pipeConnectReset": {
+  "en": "Reset pipes",
+  "vi": "Đặt lại ống"
+ },
+ "pipeConnectCheck": {
+  "en": "Check network",
+  "vi": "Kiểm tra mạng"
+ }
+}
