@@ -6928,5 +6928,132 @@
       }
     }
   },
-  "isometricBuilderCheck": "Check model"
+  "isometricBuilderCheck": "Check model",
+  "timedChoiceBlock": "Block {block} of {blocks}",
+  "@timedChoiceBlock": {
+    "placeholders": {
+      "block": {
+        "type": "int"
+      },
+      "blocks": {
+        "type": "int"
+      }
+    }
+  },
+  "timedChoiceTimedHelp": "Each item stays for {seconds} seconds. Answer before it disappears.",
+  "@timedChoiceTimedHelp": {
+    "placeholders": {
+      "seconds": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "timedChoiceUntimedHelp": "Work at your own pace. Self-paced scores are kept apart from timed scores.",
+  "timedChoiceStart": "Start block",
+  "timedChoiceNext": "Next block",
+  "timedChoicePosition": "Item {index} of {total}",
+  "@timedChoicePosition": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "timedChoiceKeys": "Keys 1 to {count} choose the answers in order.",
+  "@timedChoiceKeys": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timedChoiceExpired": "Time is up.",
+  "timedChoiceReview": "{right} correct · {wrong} wrong · {missed} missed",
+  "@timedChoiceReview": {
+    "placeholders": {
+      "right": {
+        "type": "int"
+      },
+      "wrong": {
+        "type": "int"
+      },
+      "missed": {
+        "type": "int"
+      }
+    }
+  },
+  "timedChoiceMedian": "Median correct response so far: {ms} ms",
+  "@timedChoiceMedian": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "colorRushTitle": "Color Rush",
+  "colorRushPlay": "Sort colour-symbol tokens at speed",
+  "colorRushIntro": "Each token belongs to one category, shown by both its colour and its symbol. Choose the category as quickly and accurately as you can. Either cue alone is enough.",
+  "colorRushResult": "Color Rush complete",
+  "colorRushSummary": "{correct} of {total} sorted · {wrong} wrong · {missed} missed",
+  "@colorRushSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "wrong": {
+        "type": "int"
+      },
+      "missed": {
+        "type": "int"
+      }
+    }
+  },
+  "colorRushScope": "{blocks} blocks · {items} tokens each · {categories} categories · {seconds} s per token when timed",
+  "@colorRushScope": {
+    "placeholders": {
+      "blocks": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      },
+      "categories": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "colorRushItem": "Token: {category}",
+  "@colorRushItem": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "colorRushOption": "{index}. {category}",
+  "@colorRushOption": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "colorRushAmberCircle": "amber circle",
+  "colorRushGreenTriangle": "green triangle",
+  "colorRushBlueSquare": "blue square",
+  "colorRushRoseDiamond": "rose diamond"
 }

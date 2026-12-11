@@ -6,21 +6,21 @@
 
 | Phạm vi | Trạng thái |
 | --- | --- |
-| Catalog trong manifest | **100/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **75 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **55 cơ chế chưa có trong mã**. |
-| Bộ kiểm thử | **590 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt SPA15. |
+| Catalog trong manifest | **101/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **76 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **54 cơ chế chưa có trong mã**. |
+| Bộ kiểm thử | **595 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt SPD03. |
 | Phát hành | **No-go, 0 trò đạt nghiệm thu production.** Cơ chế chơi, trạng thái quyền truy cập và nghiệm thu production là ba số riêng trong manifest. |
-| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15. |
+| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15. Processing Speed đã chốt SPD01–SPD03. |
 
-Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. SPA15 Isometric Builder đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit SPA15](PRODUCTION_AUDIT.md#isometric-builder-verification)
+Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. SPD03 Color Rush đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit SPD03](PRODUCTION_AUDIT.md#color-rush-verification)
 
-## Catalog tiếp theo · 55 cơ chế cần triển khai
+## Catalog tiếp theo · 54 cơ chế cần triển khai
 
-**Open.** Tiếp tục **SPD03 Color Rush** (họ Tốc độ xử lý). Phân loại nhanh kích thích màu-ký hiệu với gợi ý kép (màu và hình) để không phụ thuộc màu, thời gian phản hồi đơn điệu, tạm dừng không bị phạt và khôi phục. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 100 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
+**Open.** Tiếp tục **SPD04 Rapid Sorting** trên khung lựa chọn tính giờ dùng chung (`lib/games/framework/timed_choice.dart`). Phân loại theo quy tắc có bộ kiểm tra vị từ độc lập, ngăn cân bằng và đo thời gian phản hồi. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 101 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
 
 | Họ | Số còn lại | Trò |
 | --- | ---: | --- |
 | Spatial | 0 | — |
-| Processing Speed | 8 | SPD03 Color Rush, SPD04 Rapid Sorting, SPD05 Symbol Sprint, SPD06 Flash Compare, SPD07 Speed Decision, SPD08 Number Rush, SPD09 Direction Rush, SPD10 Reflex Switch |
+| Processing Speed | 7 | SPD04 Rapid Sorting, SPD05 Symbol Sprint, SPD06 Flash Compare, SPD07 Speed Decision, SPD08 Number Rush, SPD09 Direction Rush, SPD10 Reflex Switch |
 | Language | 13 | LAN03 Synonym Match, LAN04 Antonym Match, LAN05 Word Association, LAN06 Sentence Order, LAN07 Missing Word, LAN08 Reading Sprint, LAN09 Reading Comprehension, LAN10 Vocabulary Recall, LAN11 Spelling Challenge, LAN12 Grammar Fix, LAN13 Word Categories, LAN14 Verbal Analogy, LAN15 Context Clues |
 | Problem Solving | 13 | PRB03 Pipe Connect, PRB04 Flow Network, PRB05 Sokoban, PRB06 Unblock, PRB07 Resource Planner, PRB08 Route Optimizer, PRB09 Bridge Builder, PRB10 Circuit Puzzle, PRB11 Sliding Puzzle, PRB12 Traffic Control, PRB13 Gear Puzzle, PRB14 Chain Reaction, PRB15 Limited Moves |
 | Pattern | 13 | PAT03 Color Pattern, PAT04 Rhythm Pattern, PAT05 Symmetry, PAT06 Pattern Completion, PAT07 Mosaic Match, PAT08 Fractal Pattern, PAT09 Tile Pattern, PAT10 Visual Analogy, PAT11 Grid Transformation, PAT12 Hidden Rule, PAT13 Pattern Sorting, PAT14 Sequence Evolution, PAT15 Multi-Attribute Pattern |

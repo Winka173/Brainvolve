@@ -19,7 +19,8 @@ spec = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
 en, vi = [], []
 for key, item in spec.items():
     en.append((key, item["en"]))
-    if "args" in item: en.append(("@" + key, meta(*item["args"], **item.get("types", {}))))
+    if "meta" in item: en.append(("@" + key, item["meta"]))
+    elif "args" in item: en.append(("@" + key, meta(*item["args"], **item.get("types", {}))))
     vi.append((key, item["vi"]))
 add("lib/l10n/app_en.arb", en); add("lib/l10n/app_vi.arb", vi)
 print(len(spec), "keys")

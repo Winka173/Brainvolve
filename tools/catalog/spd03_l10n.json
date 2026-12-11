@@ -1,0 +1,86 @@
+{
+ "colorRushTitle": {
+  "en": "Color Rush",
+  "vi": "Phân loại màu nhanh"
+ },
+ "colorRushPlay": {
+  "en": "Sort colour-symbol tokens at speed",
+  "vi": "Phân loại nhanh các thẻ màu và ký hiệu"
+ },
+ "colorRushIntro": {
+  "en": "Each token belongs to one category, shown by both its colour and its symbol. Choose the category as quickly and accurately as you can. Either cue alone is enough.",
+  "vi": "Mỗi thẻ thuộc một nhóm, thể hiện bằng cả màu và ký hiệu. Chọn nhóm nhanh và chính xác nhất có thể. Chỉ cần một trong hai dấu hiệu là đủ."
+ },
+ "colorRushResult": {
+  "en": "Color Rush complete",
+  "vi": "Đã hoàn thành lượt phân loại màu"
+ },
+ "colorRushSummary": {
+  "en": "{correct} of {total} sorted · {wrong} wrong · {missed} missed",
+  "vi": "Phân loại đúng {correct}/{total} · {wrong} sai · {missed} bỏ lỡ",
+  "args": [
+   "correct",
+   "total",
+   "wrong",
+   "missed"
+  ]
+ },
+ "colorRushScope": {
+  "en": "{blocks} blocks · {items} tokens each · {categories} categories · {seconds} s per token when timed",
+  "vi": "{blocks} lượt · mỗi lượt {items} thẻ · {categories} nhóm · {seconds} giây mỗi thẻ khi tính giờ",
+  "meta": {
+   "placeholders": {
+    "blocks": {
+     "type": "int"
+    },
+    "items": {
+     "type": "int"
+    },
+    "categories": {
+     "type": "int"
+    },
+    "seconds": {
+     "type": "double",
+     "format": "decimalPattern"
+    }
+   }
+  }
+ },
+ "colorRushItem": {
+  "en": "Token: {category}",
+  "vi": "Thẻ: {category}",
+  "args": [
+   "category"
+  ],
+  "types": {
+   "category": "String"
+  }
+ },
+ "colorRushOption": {
+  "en": "{index}. {category}",
+  "vi": "{index}. {category}",
+  "args": [
+   "index",
+   "category"
+  ],
+  "types": {
+   "category": "String"
+  }
+ },
+ "colorRushAmberCircle": {
+  "en": "amber circle",
+  "vi": "tròn vàng"
+ },
+ "colorRushGreenTriangle": {
+  "en": "green triangle",
+  "vi": "tam giác xanh lá"
+ },
+ "colorRushBlueSquare": {
+  "en": "blue square",
+  "vi": "vuông xanh dương"
+ },
+ "colorRushRoseDiamond": {
+  "en": "rose diamond",
+  "vi": "thoi hồng"
+ }
+}

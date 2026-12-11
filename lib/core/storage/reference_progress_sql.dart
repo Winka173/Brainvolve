@@ -686,6 +686,12 @@ final _isometricBuilderSessions = _ReferenceSessions(
   const IsometricBuilderConflict(),
 );
 
+final _colorRushSessions = _ReferenceSessions(
+  ColorRushDeck.gameId,
+  ColorRushSession.decode,
+  const ColorRushConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

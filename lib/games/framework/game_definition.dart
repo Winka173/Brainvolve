@@ -86,6 +86,7 @@ import '../spatial/object_orientation_rules.dart';
 import '../spatial/spatial_grid_rules.dart';
 import '../spatial/shape_transformation_rules.dart';
 import '../spatial/isometric_builder_rules.dart';
+import '../speed/color_rush_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1114,6 +1115,16 @@ enum GameDefinition {
     generatorVersion: IsometricBuilderDeck.generatorVersion,
     scoreVersion: IsometricBuilderRun.scoreVersion,
     cues: {GameCue.shape, GameCue.position},
+    dailyTraining: false,
+  ),
+  colorRush(
+    ColorRushDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.speed,
+    secondary: {SkillAxis.attention},
+    generatorVersion: ColorRushDeck.generatorVersion,
+    scoreVersion: ColorRushRun.scoreVersion,
+    cues: {GameCue.color, GameCue.shape},
     dailyTraining: false,
   );
 

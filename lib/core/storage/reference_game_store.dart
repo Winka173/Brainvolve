@@ -4729,6 +4729,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _isometricBuilderSessions.discard(db, session));
 
   @override
+  Future<ColorRushSession?> activeColorRush() async =>
+      _colorRushSessions.active(await _connect());
+
+  @override
+  Future<ColorRushSession?> latestColorRush() async =>
+      _colorRushSessions.latest(await _connect());
+
+  @override
+  Future<ColorRushSession> startColorRush({
+    required int seed,
+    required ColorRushTier tier,
+    required TimedChoiceMode mode,
+  }) => _transaction(
+    (db) => _colorRushSessions.begin(
+      db,
+      (id) => ColorRushSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        mode: mode,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<ColorRushSession> saveColorRush(
+    ColorRushSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _colorRushSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<ColorRushSession> saveColorRushTime(
+    ColorRushSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _colorRushSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardColorRush(ColorRushSession session) =>
+      _transaction((db) => _colorRushSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

@@ -82,6 +82,7 @@ import '../spatial/object_orientation_session.dart';
 import '../spatial/spatial_grid_session.dart';
 import '../spatial/shape_transformation_session.dart';
 import '../spatial/isometric_builder_session.dart';
+import '../speed/color_rush_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -180,4 +181,5 @@ abstract interface class ExpansionGameStore
         ObjectOrientationStore,
         SpatialGridStore,
         ShapeTransformationStore,
-        IsometricBuilderStore {}
+        IsometricBuilderStore,
+        ColorRushStore {}

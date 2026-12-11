@@ -8,13 +8,17 @@ The enum entry in game_definition.dart and the preview case are added by hand.
 import pathlib, re, sys
 
 OLD, NEW = sys.argv[1], sys.argv[2]
+NEW_FAMILY = sys.argv[3] if len(sys.argv) > 3 else None
 old_l, new_l = OLD[0].lower() + OLD[1:], NEW[0].lower() + NEW[1:]
 snake = lambda s: re.sub(r'(?<!^)(?=[A-Z])', '_', s).lower()
 old_s, new_s = snake(OLD), snake(NEW)
 
 
 def ren(t):
-    return t.replace(OLD, NEW).replace(old_l, new_l).replace(old_s, new_s)
+    out = t.replace(OLD, NEW).replace(old_l, new_l).replace(old_s, new_s)
+    if NEW_FAMILY:
+        out = re.sub(rf"/\w+/{new_s}_", f"/{NEW_FAMILY}/{new_s}_", out)
+    return out
 
 
 class F:
@@ -58,16 +62,16 @@ st = "lib/core/storage/"
 files = []
 
 f = F(st + "memory_sql_store.dart")
-f.clone(f"import '../../games/spatial/{old_s}_session.dart';", ";")
-f.clone(f"import '../../games/spatial/{old_s}_rules.dart';", ";")
+f.clone(f"/{old_s}_session.dart';", ";")
+f.clone(f"/{old_s}_rules.dart';", ";")
 f.clone(f"{old_l}Sessions: await _{old_l}Sessions")
 f.clone(f"final {old_l} = await _{old_l}Sessions", ");")
 f.clone(f"      {old_l},")
 files.append(f)
 
 f = F(st + "progress_backup.dart")
-f.clone(f"import '../../games/spatial/{old_s}_session.dart';", ";")
-f.clone(f"import '../../games/spatial/{old_s}_rules.dart';", ";")
+f.clone(f"/{old_s}_session.dart';", ";")
+f.clone(f"/{old_s}_rules.dart';", ";")
 f.clone(f"    Iterable<{OLD}Session>? {old_l}Sessions,")
 f.clone(f"         {old_l}Sessions,")
 f.clone(f"             {old_l}Sessions != null ||", "||")
@@ -105,7 +109,7 @@ f.lines.insert(f.find(f"final _{new_l}Sessions = _ReferenceSessions("), "")
 files.append(f)
 
 f = F("lib/games/framework/expansion_game_store.dart")
-f.clone(f"import '../spatial/{old_s}_session.dart';", ";")
+f.clone(f"/{old_s}_session.dart';", ";")
 f.replace(f"        {OLD}Store {{}}", f"        {OLD}Store,\n        {NEW}Store {{}}")
 files.append(f)
 

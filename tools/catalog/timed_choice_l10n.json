@@ -1,0 +1,69 @@
+{
+ "timedChoiceBlock": {
+  "en": "Block {block} of {blocks}",
+  "vi": "Lượt {block}/{blocks}",
+  "args": [
+   "block",
+   "blocks"
+  ]
+ },
+ "timedChoiceTimedHelp": {
+  "en": "Each item stays for {seconds} seconds. Answer before it disappears.",
+  "vi": "Mỗi mục hiện trong {seconds} giây. Hãy trả lời trước khi mục biến mất.",
+  "meta": {
+   "placeholders": {
+    "seconds": {
+     "type": "double",
+     "format": "decimalPattern"
+    }
+   }
+  }
+ },
+ "timedChoiceUntimedHelp": {
+  "en": "Work at your own pace. Self-paced scores are kept apart from timed scores.",
+  "vi": "Làm theo nhịp độ của bạn. Điểm tự định nhịp được lưu riêng với điểm tính giờ."
+ },
+ "timedChoiceStart": {
+  "en": "Start block",
+  "vi": "Bắt đầu lượt"
+ },
+ "timedChoiceNext": {
+  "en": "Next block",
+  "vi": "Lượt tiếp theo"
+ },
+ "timedChoicePosition": {
+  "en": "Item {index} of {total}",
+  "vi": "Mục {index}/{total}",
+  "args": [
+   "index",
+   "total"
+  ]
+ },
+ "timedChoiceKeys": {
+  "en": "Keys 1 to {count} choose the answers in order.",
+  "vi": "Phím 1 đến {count} chọn đáp án theo thứ tự.",
+  "args": [
+   "count"
+  ]
+ },
+ "timedChoiceExpired": {
+  "en": "Time is up.",
+  "vi": "Đã hết giờ."
+ },
+ "timedChoiceReview": {
+  "en": "{right} correct · {wrong} wrong · {missed} missed",
+  "vi": "{right} đúng · {wrong} sai · {missed} bỏ lỡ",
+  "args": [
+   "right",
+   "wrong",
+   "missed"
+  ]
+ },
+ "timedChoiceMedian": {
+  "en": "Median correct response so far: {ms} ms",
+  "vi": "Thời gian phản hồi đúng trung vị đến giờ: {ms} ms",
+  "args": [
+   "ms"
+  ]
+ }
+}

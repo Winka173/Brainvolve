@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Seventy-five premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 55 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Seventy-six premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 54 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -79,6 +79,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | SPA02 | Spatial | Cube Counting | Free | Count supported cubes in rotatable isometric structures, inspect individual layers and review the exact total. |
 | SPD01 | Speed | Reaction Tap | Free | Untimed practice, scored timing tiers, keyboard/touch cues, and recovery of outcomes and measured times. |
 | SPD02 | Speed | Quick Match | Free | Find the equivalent pair in any order, with separately recorded accuracy and median response time. |
+| SPD03 | Speed | Color Rush | Premium, locked | Sort colour-and-symbol tokens into their category against a per-token window. |
 | LAN01 | Language | Word Builder | Free | English and Vietnamese tile construction, unscored tutorial, three scored tiers and saved words and results. |
 | PRB02 | Problem solving | Water Sort | Free | Shape-coded tubes, reversible legal pours, a fixed practice board, three tiers and saved board and undo history. |
 | PRB01 | Problem solving | Tower of Hanoi | Free | Transfer three, four or five disks under strict size rules, with exact undo recovery and scores based on efficiency. |
@@ -666,6 +667,13 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## SPD03 Color Rush
+
+- Classify original tokens into categories. Each category pairs one colour with one symbol (amber circle, green triangle, blue square, rose diamond), so colour and shape are redundant cues and either one is enough. Starter, Standard and Advanced use 2, 3 and 3 blocks of 12, 16 and 20 tokens over 2, 3 and 4 categories, with 2.4, 1.9 and 1.5 second windows in timed play. Every block has balanced category counts and no category more than twice in a row. [Balance and timing tests](../test/color_rush_rules_test.dart)
+- This is the first game on the shared [timed choice run](../lib/games/framework/timed_choice.dart) and [board](../lib/games/framework/timed_choice_board.dart). Before a session the player chooses self-paced or timed play, and the two are recorded separately. Each response is timed on the active training clock from the moment the item appears, so pauses, reviews and saves never count. A timed item that passes its window becomes a miss. Number keys answer in order.
+- Score v1 is the percentage of correct classifications. The block review shows correct, wrong and missed counts, plus the median time of correct answers. v18 restores the timed history, and completed sessions keep their timing label. [Transfer](../test/color_rush_storage_test.dart)
+- Chrome classified sixty timed Advanced tokens from their announced category, let one expire, missed one on purpose and scored 97/100. A reload mid-block resumed the same token inside its remaining window, and five answers came from number keys. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Token](audit-evidence/preview-color-rush-token-en.png)
 
 ## SPA15 Isometric Builder
 
