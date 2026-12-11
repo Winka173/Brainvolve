@@ -75,6 +75,7 @@ import '../spatial/tangram_session.dart';
 import '../spatial/shape_assembly_session.dart';
 import '../spatial/perspective_match_session.dart';
 import '../spatial/three_d_rotation_session.dart';
+import '../spatial/shadow_match_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -166,4 +167,5 @@ abstract interface class ExpansionGameStore
         TangramStore,
         ShapeAssemblyStore,
         PerspectiveMatchStore,
-        ThreeDRotationStore {}
+        ThreeDRotationStore,
+        ShadowMatchStore {}

@@ -644,6 +644,12 @@ final _threeDRotationSessions = _ReferenceSessions(
   const ThreeDRotationConflict(),
 );
 
+final _shadowMatchSessions = _ReferenceSessions(
+  ShadowMatchDeck.gameId,
+  ShadowMatchSession.decode,
+  const ShadowMatchConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

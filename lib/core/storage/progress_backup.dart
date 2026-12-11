@@ -169,6 +169,8 @@ import '../../games/spatial/perspective_match_rules.dart';
 import '../../games/spatial/perspective_match_session.dart';
 import '../../games/spatial/three_d_rotation_rules.dart';
 import '../../games/spatial/three_d_rotation_session.dart';
+import '../../games/spatial/shadow_match_rules.dart';
+import '../../games/spatial/shadow_match_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -311,6 +313,7 @@ final class ProgressBackup {
     Iterable<ShapeAssemblySession>? shapeAssemblySessions,
     Iterable<PerspectiveMatchSession>? perspectiveMatchSessions,
     Iterable<ThreeDRotationSession>? threeDRotationSessions,
+    Iterable<ShadowMatchSession>? shadowMatchSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -408,6 +411,7 @@ final class ProgressBackup {
          shapeAssemblySessions,
          perspectiveMatchSessions,
          threeDRotationSessions,
+         shadowMatchSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -502,6 +506,7 @@ final class ProgressBackup {
              shapeAssemblySessions != null ||
              perspectiveMatchSessions != null ||
              threeDRotationSessions != null ||
+             shadowMatchSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -600,7 +605,8 @@ final class ProgressBackup {
     Iterable<TangramSession>? tangramSessions,
     Iterable<ShapeAssemblySession>? shapeAssemblySessions,
     Iterable<PerspectiveMatchSession>? perspectiveMatchSessions,
-    Iterable<ThreeDRotationSession>? threeDRotationSessions, {
+    Iterable<ThreeDRotationSession>? threeDRotationSessions,
+    Iterable<ShadowMatchSession>? shadowMatchSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -784,6 +790,9 @@ final class ProgressBackup {
        threeDRotationSessions = threeDRotationSessions == null
            ? null
            : List.unmodifiable(threeDRotationSessions),
+       shadowMatchSessions = shadowMatchSessions == null
+           ? null
+           : List.unmodifiable(shadowMatchSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1040,6 +1049,7 @@ final class ProgressBackup {
     ShapeAssemblyDeck.gameId,
     PerspectiveMatchDeck.gameId,
     ThreeDRotationDeck.gameId,
+    ShadowMatchDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1148,6 +1158,7 @@ final class ProgressBackup {
   final List<ShapeAssemblySession>? shapeAssemblySessions;
   final List<PerspectiveMatchSession>? perspectiveMatchSessions;
   final List<ThreeDRotationSession>? threeDRotationSessions;
+  final List<ShadowMatchSession>? shadowMatchSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1266,6 +1277,7 @@ final class ProgressBackup {
     ShapeAssemblyDeck.gameId: ?shapeAssemblySessions,
     PerspectiveMatchDeck.gameId: ?perspectiveMatchSessions,
     ThreeDRotationDeck.gameId: ?threeDRotationSessions,
+    ShadowMatchDeck.gameId: ?shadowMatchSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -1559,6 +1571,7 @@ final class ProgressBackup {
     final shapeAssemblySessions = <ShapeAssemblySession>[];
     final perspectiveMatchSessions = <PerspectiveMatchSession>[];
     final threeDRotationSessions = <ThreeDRotationSession>[];
+    final shadowMatchSessions = <ShadowMatchSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -1964,6 +1977,10 @@ final class ProgressBackup {
         threeDRotationSessions.add(ThreeDRotationSession.decode(value));
         continue;
       }
+      if (value['game'] == ShadowMatchDeck.gameId) {
+        shadowMatchSessions.add(ShadowMatchSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -2155,6 +2172,7 @@ final class ProgressBackup {
           ? perspectiveMatchSessions
           : null,
       games.contains(ThreeDRotationDeck.gameId) ? threeDRotationSessions : null,
+      games.contains(ShadowMatchDeck.gameId) ? shadowMatchSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

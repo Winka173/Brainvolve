@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
+import 'cube_height_diagram.dart';
 import 'cube_structure_painter.dart';
 import 'perspective_match_rules.dart';
 import 'perspective_match_session.dart';
@@ -89,7 +90,10 @@ List<Widget> _board(
     ChoiceHeading(copy.perspectiveMatchPrompt(view)),
     const SizedBox(height: 8),
     if (run.heights)
-      _HeightDiagram(run)
+      CubeHeightDiagram(
+        object: object,
+        caption: copy.perspectiveMatchOriginalHeights,
+      )
     else ...[
       DecoratedBox(
         decoration: BoxDecoration(
@@ -177,70 +181,6 @@ List<Widget> _board(
       ),
     ],
   ];
-}
-
-class _HeightDiagram extends StatelessWidget {
-  const _HeightDiagram(this.run);
-  final PerspectiveMatchRun run;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final object = run.puzzle.object;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(copy.perspectiveMatchOriginalHeights),
-        const SizedBox(height: 5),
-        Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 286),
-            child: Table(
-              children: [
-                for (var row = 0; row < object.side; row++)
-                  TableRow(
-                    children: [
-                      for (var column = 0; column < object.side; column++)
-                        Padding(
-                          padding: const EdgeInsets.all(2),
-                          child: Semantics(
-                            container: true,
-                            label: copy.perspectiveMatchHeight(
-                              row + 1,
-                              column + 1,
-                              object.heights[row * object.side + column],
-                            ),
-                            excludeSemantics: true,
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
-                                color:
-                                    object.heights[row * object.side + column] >
-                                        0
-                                    ? colors.secondaryContainer
-                                    : colors.surfaceContainerLow,
-                                borderRadius: BorderRadius.circular(7),
-                              ),
-                              child: SizedBox(
-                                height: 42,
-                                child: Center(
-                                  child: Text(
-                                    '${object.heights[row * object.side + column]}',
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
 }
 
 class _ProjectionOption extends StatelessWidget {

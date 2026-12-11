@@ -2388,5 +2388,20 @@
   "threeDRotationSnap": "Căn theo góc 90°",
   "threeDRotationReset": "Về hướng ban đầu",
   "threeDRotationCheck": "Kiểm tra hướng",
-  "threeDRotationModel": "{title} · Tọa độ tâm khối theo đơn vị nửa cạnh: {positions}"
+  "threeDRotationModel": "{title} · Tọa độ tâm khối theo đơn vị nửa cạnh: {positions}",
+  "shadowMatchTitle": "Ghép bóng đổ",
+  "shadowMatchPlay": "Tìm bóng theo hướng chiếu sáng",
+  "shadowMatchIntro": "Quan sát mô hình khối và hướng chiếu sáng. Chọn bóng đổ đúng trên mặt đất.",
+  "shadowMatchResult": "Đã hoàn thành lượt ghép bóng",
+  "shadowMatchSummary": "Ghép đúng {correct}/{rounds} bóng",
+  "shadowMatchScope": "{rounds} mô hình · {lights} hướng chiếu · {choices} phương án",
+  "shadowMatchPrompt": "Ánh sáng sẽ tạo ra bóng nào?",
+  "shadowMatchShift": "Độ dịch bóng trên mỗi khối cao · ngang {east}, dọc {south}",
+  "shadowMatchDirectionGuide": "Tính theo nửa ô. Số dương chỉ hướng sang phải hoặc xuống dưới.",
+  "shadowMatchPlot": "Độ cao các chồng khối nhìn từ trên. Cạnh trước ban đầu ở phía dưới.",
+  "shadowMatchModel": "Mô hình đẳng cự trên đế {side} × {side}",
+  "shadowMatchFrame": "Viền đế bắt đầu ở hàng {row}, cột {column} trong mọi phương án.",
+  "shadowMatchReview": "Bóng gồm các ô có tâm bị khối chắn ánh sáng.",
+  "shadowMatchCorrect": "Bóng đúng {index}",
+  "shadowMatchStrip": "hàng {row}, cột {first} đến {last}"
 }

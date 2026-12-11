@@ -6209,5 +6209,90 @@
         "type": "String"
       }
     }
+  },
+  "shadowMatchTitle": "Shadow Match",
+  "shadowMatchPlay": "Match a shadow to the light direction",
+  "shadowMatchIntro": "Read a block model and the direction of its light. Choose the shadow that falls on the ground.",
+  "shadowMatchResult": "Shadow session complete",
+  "shadowMatchSummary": "{correct} of {rounds} shadows matched",
+  "@shadowMatchSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "shadowMatchScope": "{rounds} models · {lights} light directions · {choices} choices",
+  "@shadowMatchScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "lights": {
+        "type": "int"
+      },
+      "choices": {
+        "type": "int"
+      }
+    }
+  },
+  "shadowMatchPrompt": "Which shadow will the light cast?",
+  "shadowMatchShift": "Shadow shift per cube of height · horizontal {east}, vertical {south}",
+  "@shadowMatchShift": {
+    "placeholders": {
+      "east": {
+        "type": "int"
+      },
+      "south": {
+        "type": "int"
+      }
+    }
+  },
+  "shadowMatchDirectionGuide": "Count half-tiles. Positive goes right or down.",
+  "shadowMatchPlot": "Stack heights from above. The original front edge is at the bottom.",
+  "shadowMatchModel": "Isometric model on a {side} by {side} base",
+  "@shadowMatchModel": {
+    "placeholders": {
+      "side": {
+        "type": "int"
+      }
+    }
+  },
+  "shadowMatchFrame": "The outlined base starts at row {row}, column {column} on each option.",
+  "@shadowMatchFrame": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "shadowMatchReview": "The shadow includes every ground cell whose center is blocked from the light.",
+  "shadowMatchCorrect": "Correct shadow {index}",
+  "@shadowMatchCorrect": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "shadowMatchStrip": "row {row}, columns {first} to {last}",
+  "@shadowMatchStrip": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "first": {
+        "type": "int"
+      },
+      "last": {
+        "type": "int"
+      }
+    }
   }
 }

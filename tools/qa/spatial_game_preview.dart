@@ -4,6 +4,7 @@ import 'package:cognivia/games/spatial/tangram_screen.dart';
 import 'package:cognivia/games/spatial/shape_assembly_screen.dart';
 import 'package:cognivia/games/spatial/perspective_match_screen.dart';
 import 'package:cognivia/games/spatial/three_d_rotation_screen.dart';
+import 'package:cognivia/games/spatial/shadow_match_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -19,6 +20,7 @@ void main() => runPremiumGamePreview(
     'SPA06' => ShapeAssemblyScreen(initialSeed: 61, store: store),
     'SPA07' => PerspectiveMatchScreen(initialSeed: 61, store: store),
     'SPA08' => ThreeDRotationScreen(initialSeed: 61, store: store),
+    'SPA09' => ShadowMatchScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(
       game,
       'game',

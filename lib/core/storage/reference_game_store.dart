@@ -4321,6 +4321,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _threeDRotationSessions.discard(db, session));
 
   @override
+  Future<ShadowMatchSession?> activeShadowMatch() async =>
+      _shadowMatchSessions.active(await _connect());
+
+  @override
+  Future<ShadowMatchSession?> latestShadowMatch() async =>
+      _shadowMatchSessions.latest(await _connect());
+
+  @override
+  Future<ShadowMatchSession> startShadowMatch({
+    required int seed,
+    required ShadowMatchTier tier,
+  }) => _transaction(
+    (db) => _shadowMatchSessions.begin(
+      db,
+      (id) => ShadowMatchSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<ShadowMatchSession> saveShadowMatch(
+    ShadowMatchSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _shadowMatchSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<ShadowMatchSession> saveShadowMatchTime(
+    ShadowMatchSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _shadowMatchSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardShadowMatch(ShadowMatchSession session) =>
+      _transaction((db) => _shadowMatchSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

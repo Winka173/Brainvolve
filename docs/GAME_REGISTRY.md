@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Sixty-eight premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 62 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Sixty-nine premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 61 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -48,6 +48,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | SPA06 | Spatial | Shape Assembly | Premium, locked | Reconstruct a textured mosaic by matching positions, symbols and orientations. |
 | SPA07 | Spatial | Perspective Match | Premium, locked | Inspect an isometric stack and identify its exact silhouette from a named viewpoint. |
 | SPA08 | Spatial | 3D Rotation | Premium, locked | Rotate a connected cube model to match a target orientation. |
+| SPA09 | Spatial | Shadow Match | Premium, locked | Read a lit tower height diagram and choose its exact cast shadow. |
 | ATT06 | Attention | Symbol Scanner | Premium, locked | Scan successive symbol rows and mark all copies of the cue, including rows with zero matches. |
 | ATT05 | Attention | Difference Hunt | Premium, locked | Compare two illustrated garden scenes and locate all changed patches. |
 | ATT04 | Attention | Moving Target | Premium, locked | Track objects after their marks disappear, either continuously or through displayed swaps. |
@@ -659,6 +660,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## SPA09 Shadow Match
+
+- Read a height diagram of original cube towers lit from a named direction, then choose the exact shadow it casts. Each tower sweeps its base along the light vector on a half-tile raster. Distractors model plausible mistakes: a doubled or single-axis light, one tower read one cube too tall, and uniformly taller stacks. Starter, Standard and Advanced use 6, 8 and 10 rounds with 3, 4 and 5 choices across 2, 4 and 7 light directions. [Independent ray oracle](../test/shadow_match_rules_test.dart)
+- Score v1 is the percentage of correct shadows. An inspection mode lists every tower height and does not change the grade. v18 restores the open puzzle, inspection state, selection and grade. [Transfer](../test/shadow_match_storage_test.dart)
+- Chrome traced ten rendered boards in seven directions and scored 90/100 after one deliberate keyboard miss. Reload recovery of the height diagram, Vietnamese practice at 200% in the dark theme, the Perspective Match regression on the shared height diagram and Android release locking passed. [Recovered diagram](audit-evidence/preview-shadow-match-recovered-en.png)
 
 ## SPA08 3D Rotation
 
