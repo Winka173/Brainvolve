@@ -980,6 +980,18 @@ final _readingComprehensionSessions = _ReferenceSessions(
   const ReadingComprehensionConflict(),
 );
 
+final _vocabularyRecallSessions = _ReferenceSessions(
+  VocabularyRecallDeck.gameId,
+  VocabularyRecallSession.decode,
+  const VocabularyRecallConflict(),
+);
+
+final _spellingChallengeSessions = _ReferenceSessions(
+  SpellingChallengeDeck.gameId,
+  SpellingChallengeSession.decode,
+  const SpellingChallengeConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

@@ -226,6 +226,8 @@ import '../../games/language/sentence_order_rules.dart';
 import '../../games/language/missing_word_rules.dart';
 import '../../games/language/reading_sprint_rules.dart';
 import '../../games/language/reading_comprehension_rules.dart';
+import '../../games/language/vocabulary_recall_rules.dart';
+import '../../games/language/spelling_challenge_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -281,6 +283,8 @@ import '../../games/language/sentence_order_session.dart';
 import '../../games/language/missing_word_session.dart';
 import '../../games/language/reading_sprint_session.dart';
 import '../../games/language/reading_comprehension_session.dart';
+import '../../games/language/vocabulary_recall_session.dart';
+import '../../games/language/spelling_challenge_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -479,6 +483,8 @@ final class ProgressBackup {
     Iterable<MissingWordSession>? missingWordSessions,
     Iterable<ReadingSprintSession>? readingSprintSessions,
     Iterable<ReadingComprehensionSession>? readingComprehensionSessions,
+    Iterable<VocabularyRecallSession>? vocabularyRecallSessions,
+    Iterable<SpellingChallengeSession>? spellingChallengeSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -632,6 +638,8 @@ final class ProgressBackup {
          missingWordSessions,
          readingSprintSessions,
          readingComprehensionSessions,
+         vocabularyRecallSessions,
+         spellingChallengeSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -782,6 +790,8 @@ final class ProgressBackup {
              missingWordSessions != null ||
              readingSprintSessions != null ||
              readingComprehensionSessions != null ||
+             vocabularyRecallSessions != null ||
+             spellingChallengeSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -936,7 +946,9 @@ final class ProgressBackup {
     Iterable<SentenceOrderSession>? sentenceOrderSessions,
     Iterable<MissingWordSession>? missingWordSessions,
     Iterable<ReadingSprintSession>? readingSprintSessions,
-    Iterable<ReadingComprehensionSession>? readingComprehensionSessions, {
+    Iterable<ReadingComprehensionSession>? readingComprehensionSessions,
+    Iterable<VocabularyRecallSession>? vocabularyRecallSessions,
+    Iterable<SpellingChallengeSession>? spellingChallengeSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -1288,6 +1300,12 @@ final class ProgressBackup {
        readingComprehensionSessions = readingComprehensionSessions == null
            ? null
            : List.unmodifiable(readingComprehensionSessions),
+       vocabularyRecallSessions = vocabularyRecallSessions == null
+           ? null
+           : List.unmodifiable(vocabularyRecallSessions),
+       spellingChallengeSessions = spellingChallengeSessions == null
+           ? null
+           : List.unmodifiable(spellingChallengeSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1600,6 +1618,8 @@ final class ProgressBackup {
     MissingWordDeck.gameId,
     ReadingSprintDeck.gameId,
     ReadingComprehensionDeck.gameId,
+    VocabularyRecallDeck.gameId,
+    SpellingChallengeDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1764,6 +1784,8 @@ final class ProgressBackup {
   final List<MissingWordSession>? missingWordSessions;
   final List<ReadingSprintSession>? readingSprintSessions;
   final List<ReadingComprehensionSession>? readingComprehensionSessions;
+  final List<VocabularyRecallSession>? vocabularyRecallSessions;
+  final List<SpellingChallengeSession>? spellingChallengeSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1938,6 +1960,8 @@ final class ProgressBackup {
     MissingWordDeck.gameId: ?missingWordSessions,
     ReadingSprintDeck.gameId: ?readingSprintSessions,
     ReadingComprehensionDeck.gameId: ?readingComprehensionSessions,
+    VocabularyRecallDeck.gameId: ?vocabularyRecallSessions,
+    SpellingChallengeDeck.gameId: ?spellingChallengeSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -2287,6 +2311,8 @@ final class ProgressBackup {
     final missingWordSessions = <MissingWordSession>[];
     final readingSprintSessions = <ReadingSprintSession>[];
     final readingComprehensionSessions = <ReadingComprehensionSession>[];
+    final vocabularyRecallSessions = <VocabularyRecallSession>[];
+    final spellingChallengeSessions = <SpellingChallengeSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -2920,6 +2946,14 @@ final class ProgressBackup {
         );
         continue;
       }
+      if (value['game'] == VocabularyRecallDeck.gameId) {
+        vocabularyRecallSessions.add(VocabularyRecallSession.decode(value));
+        continue;
+      }
+      if (value['game'] == SpellingChallengeDeck.gameId) {
+        spellingChallengeSessions.add(SpellingChallengeSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -3188,6 +3222,12 @@ final class ProgressBackup {
       games.contains(ReadingSprintDeck.gameId) ? readingSprintSessions : null,
       games.contains(ReadingComprehensionDeck.gameId)
           ? readingComprehensionSessions
+          : null,
+      games.contains(VocabularyRecallDeck.gameId)
+          ? vocabularyRecallSessions
+          : null,
+      games.contains(SpellingChallengeDeck.gameId)
+          ? spellingChallengeSessions
           : null,
       scoped: scoped,
       garden: garden,

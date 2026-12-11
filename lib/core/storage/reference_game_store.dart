@@ -7520,6 +7520,122 @@ mixin _ReferenceGameStore
   ) => _transaction((db) => _readingComprehensionSessions.discard(db, session));
 
   @override
+  Future<VocabularyRecallSession?> activeVocabularyRecall() async =>
+      _vocabularyRecallSessions.active(await _connect());
+
+  @override
+  Future<VocabularyRecallSession?> latestVocabularyRecall() async =>
+      _vocabularyRecallSessions.latest(await _connect());
+
+  @override
+  Future<VocabularyRecallSession> startVocabularyRecall({
+    required int seed,
+    required VocabularyRecallTier tier,
+  }) => _transaction(
+    (db) => _vocabularyRecallSessions.begin(
+      db,
+      (id) => VocabularyRecallSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<VocabularyRecallSession> saveVocabularyRecall(
+    VocabularyRecallSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) =>
+          _vocabularyRecallSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<VocabularyRecallSession> saveVocabularyRecallTime(
+    VocabularyRecallSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) =>
+          _vocabularyRecallSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardVocabularyRecall(VocabularyRecallSession session) =>
+      _transaction((db) => _vocabularyRecallSessions.discard(db, session));
+
+  @override
+  Future<SpellingChallengeSession?> activeSpellingChallenge() async =>
+      _spellingChallengeSessions.active(await _connect());
+
+  @override
+  Future<SpellingChallengeSession?> latestSpellingChallenge() async =>
+      _spellingChallengeSessions.latest(await _connect());
+
+  @override
+  Future<SpellingChallengeSession> startSpellingChallenge({
+    required int seed,
+    required SpellingChallengeTier tier,
+  }) => _transaction(
+    (db) => _spellingChallengeSessions.begin(
+      db,
+      (id) => SpellingChallengeSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<SpellingChallengeSession> saveSpellingChallenge(
+    SpellingChallengeSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) =>
+          _spellingChallengeSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<SpellingChallengeSession> saveSpellingChallengeTime(
+    SpellingChallengeSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) =>
+          _spellingChallengeSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardSpellingChallenge(SpellingChallengeSession session) =>
+      _transaction((db) => _spellingChallengeSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

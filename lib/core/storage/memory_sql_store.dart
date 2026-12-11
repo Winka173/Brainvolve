@@ -228,6 +228,8 @@ import '../../games/language/sentence_order_rules.dart';
 import '../../games/language/missing_word_rules.dart';
 import '../../games/language/reading_sprint_rules.dart';
 import '../../games/language/reading_comprehension_rules.dart';
+import '../../games/language/vocabulary_recall_rules.dart';
+import '../../games/language/spelling_challenge_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -283,6 +285,8 @@ import '../../games/language/sentence_order_session.dart';
 import '../../games/language/missing_word_session.dart';
 import '../../games/language/reading_sprint_session.dart';
 import '../../games/language/reading_comprehension_session.dart';
+import '../../games/language/vocabulary_recall_session.dart';
+import '../../games/language/spelling_challenge_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -636,6 +640,8 @@ final class MemorySqlStore
       readingComprehensionSessions: await _readingComprehensionSessions.export(
         db,
       ),
+      vocabularyRecallSessions: await _vocabularyRecallSessions.export(db),
+      spellingChallengeSessions: await _spellingChallengeSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -1388,6 +1394,18 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<ReadingComprehensionSession>,
     );
+    final vocabularyRecall = await _vocabularyRecallSessions.restore(
+      db,
+      backup.vocabularyRecallSessions,
+      mode,
+      _shouldAdvanceOrdered<VocabularyRecallSession>,
+    );
+    final spellingChallenge = await _spellingChallengeSessions.restore(
+      db,
+      backup.spellingChallengeSessions,
+      mode,
+      _shouldAdvanceOrdered<SpellingChallengeSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1714,6 +1732,8 @@ final class MemorySqlStore
       missingWord,
       readingSprint,
       readingComprehension,
+      vocabularyRecall,
+      spellingChallenge,
       dual,
       assessment,
     ];

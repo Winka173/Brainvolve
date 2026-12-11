@@ -3210,5 +3210,21 @@
   "readingComprehensionScope": "{rounds} câu hỏi · {choices} phương án",
   "readingComprehensionPrompt": "Bạn suy ra được gì?",
   "readingComprehensionPassage": "{text}",
-  "readingComprehensionAnswer": "Bằng chứng: \"{evidence}\""
+  "readingComprehensionAnswer": "Bằng chứng: \"{evidence}\"",
+  "vocabularyRecallTitle": "Nhớ từ vựng",
+  "vocabularyRecallPlay": "Nhớ ra từ theo định nghĩa",
+  "vocabularyRecallIntro": "Mỗi lượt đưa ra một định nghĩa. Hãy chọn từ được mô tả. Các phương án khác là những từ có nghĩa khác.",
+  "vocabularyRecallResult": "Đã hoàn thành lượt nhớ từ vựng",
+  "vocabularyRecallSummary": "Nhớ đúng {correct}/{rounds} từ",
+  "vocabularyRecallScope": "{rounds} định nghĩa · {choices} phương án",
+  "vocabularyRecallPrompt": "Từ nào khớp với định nghĩa?",
+  "vocabularyRecallAnswer": "Từ đó là {word}.",
+  "spellingChallengeTitle": "Thử thách chính tả",
+  "spellingChallengePlay": "Chọn cách viết đúng chính tả",
+  "spellingChallengeIntro": "Mỗi lượt có một gợi ý nghĩa ngắn và bốn cách viết. Hãy chọn cách viết đúng chính tả. Các cách còn lại là lỗi chính tả thường gặp.",
+  "spellingChallengeResult": "Đã hoàn thành thử thách chính tả",
+  "spellingChallengeSummary": "Chọn đúng {correct}/{rounds} cách viết",
+  "spellingChallengeScope": "{rounds} từ · {choices} cách viết",
+  "spellingChallengePrompt": "Cách viết nào đúng?",
+  "spellingChallengeAnswer": "Viết đúng: {word}"
 }

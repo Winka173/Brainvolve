@@ -1,0 +1,49 @@
+{
+ "vocabularyRecallTitle": {
+  "en": "Vocabulary Recall",
+  "vi": "Nhớ từ vựng"
+ },
+ "vocabularyRecallPlay": {
+  "en": "Recall the word from its definition",
+  "vi": "Nhớ ra từ theo định nghĩa"
+ },
+ "vocabularyRecallIntro": {
+  "en": "Each round gives a definition. Pick the word it describes. The other choices are real words with different meanings.",
+  "vi": "Mỗi lượt đưa ra một định nghĩa. Hãy chọn từ được mô tả. Các phương án khác là những từ có nghĩa khác."
+ },
+ "vocabularyRecallResult": {
+  "en": "Vocabulary Recall complete",
+  "vi": "Đã hoàn thành lượt nhớ từ vựng"
+ },
+ "vocabularyRecallSummary": {
+  "en": "{correct} of {rounds} words recalled",
+  "vi": "Nhớ đúng {correct}/{rounds} từ",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "vocabularyRecallScope": {
+  "en": "{rounds} definitions · {choices} choices",
+  "vi": "{rounds} định nghĩa · {choices} phương án",
+  "args": [
+   "rounds",
+   "choices"
+  ]
+ },
+ "vocabularyRecallPrompt": {
+  "en": "Which word matches the definition?",
+  "vi": "Từ nào khớp với định nghĩa?"
+ },
+ "vocabularyRecallAnswer": {
+  "en": "The word is {word}.",
+  "vi": "Từ đó là {word}.",
+  "meta": {
+   "placeholders": {
+    "word": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

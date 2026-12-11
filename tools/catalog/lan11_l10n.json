@@ -1,0 +1,49 @@
+{
+ "spellingChallengeTitle": {
+  "en": "Spelling Challenge",
+  "vi": "Thử thách chính tả"
+ },
+ "spellingChallengePlay": {
+  "en": "Pick the correct spelling",
+  "vi": "Chọn cách viết đúng chính tả"
+ },
+ "spellingChallengeIntro": {
+  "en": "Each round gives a short meaning hint and four spellings. Pick the one spelled correctly. The others are common misspellings.",
+  "vi": "Mỗi lượt có một gợi ý nghĩa ngắn và bốn cách viết. Hãy chọn cách viết đúng chính tả. Các cách còn lại là lỗi chính tả thường gặp."
+ },
+ "spellingChallengeResult": {
+  "en": "Spelling Challenge complete",
+  "vi": "Đã hoàn thành thử thách chính tả"
+ },
+ "spellingChallengeSummary": {
+  "en": "{correct} of {rounds} spellings correct",
+  "vi": "Chọn đúng {correct}/{rounds} cách viết",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "spellingChallengeScope": {
+  "en": "{rounds} words · {choices} spellings",
+  "vi": "{rounds} từ · {choices} cách viết",
+  "args": [
+   "rounds",
+   "choices"
+  ]
+ },
+ "spellingChallengePrompt": {
+  "en": "Which spelling is correct?",
+  "vi": "Cách viết nào đúng?"
+ },
+ "spellingChallengeAnswer": {
+  "en": "Correct spelling: {word}",
+  "vi": "Viết đúng: {word}",
+  "meta": {
+   "placeholders": {
+    "word": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

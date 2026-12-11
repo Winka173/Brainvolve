@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred twenty-four premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 6 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred twenty-six premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 4 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -153,6 +153,8 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LAN07 | Language | Missing Word | Premium, locked | Fill a sentence gap with the one fitting word, from authored English or Vietnamese items awaiting native review. |
 | LAN08 | Language | Reading Sprint | Premium, locked | Read short passages and answer questions stated in them, from authored English or Vietnamese texts awaiting native review. |
 | LAN09 | Language | Reading Comprehension | Premium, locked | Infer evidence-backed answers from short passages, in authored English or Vietnamese awaiting native review. |
+| LAN10 | Language | Vocabulary Recall | Premium, locked | Recall the word a definition describes, from authored English or Vietnamese entries awaiting native review. |
+| LAN11 | Language | Spelling Challenge | Premium, locked | Pick the correct spelling among common misspellings, from authored English or Vietnamese items awaiting native review. |
 
 ## MEM01 Memory Grid
 
@@ -715,6 +717,18 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## LAN11 Spelling Challenge
+
+- The player chooses the content language first, then picks the correctly spelled word for each short meaning hint. Starter, Standard and Advanced use 8, 10 and 12 words with 3, 4 and 4 spellings, drawn from 12 authored items per language. Each item has three authored misspellings: common letter confusions in English, and tone-mark and consonant confusions in Vietnamese such as sẵn and sẳn. Vietnamese text uses precomposed letters, so every spelling compares exactly. The content still needs independent native-speaker review before production; the screen says so. [Content and deck checks](../test/spelling_challenge_rules_test.dart)
+- A screen reader hears the hint and each spelling, and review shows the correct one. Score v1 is the percentage of spellings correct. v18 restores the content language and answers. [Transfer](../test/spelling_challenge_storage_test.dart)
+- Chrome chose twelve announced Advanced English spellings from answers read independently from the content file, chose once by keyboard, and scored 92/100 after a deliberate miss. Reload restored the round. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Correct spelling](audit-evidence/preview-spelling-challenge-correct-en.png)
+
+## LAN10 Vocabulary Recall
+
+- The player chooses the content language first, then picks the word each definition describes. Starter, Standard and Advanced use 8, 10 and 12 definitions with 3, 4 and 4 choices, drawn from 16 authored entries per language. Each entry has three authored distractors that are real words with different meanings, and choices come only from that entry's list. The content still needs independent native-speaker review before production; the screen says so. [Content and deck checks](../test/vocabulary_recall_rules_test.dart)
+- A screen reader hears the definition and each choice, and review names the word. Score v1 is the percentage of words recalled. v18 restores the content language and answers. [Transfer](../test/vocabulary_recall_storage_test.dart)
+- Chrome recalled twelve announced Advanced English words from answers read independently from the content file, chose once by keyboard, and scored 92/100 after a deliberate miss. Reload restored the round. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Recalled word](audit-evidence/preview-vocabulary-recall-correct-en.png)
 
 ## LAN09 Reading Comprehension
 

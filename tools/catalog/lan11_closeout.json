@@ -1,0 +1,28 @@
+{
+ "id": "LAN11",
+ "title": "Spelling Challenge",
+ "slug": "spelling-challenge",
+ "anchor": "lan10-spelling-challenge",
+ "source": "lib/games/language/spelling_challenge_screen.dart",
+ "generatorVersion": 1,
+ "scoreVersion": 1,
+ "decks": 6000,
+ "tests": 823,
+ "coverage": [
+  43,
+  43
+ ],
+ "date": "2026-12-11",
+ "next_id": "LAN12",
+ "next_title": "Grammar Fix",
+ "backup_after": "LAN10",
+ "registry_after_row": "| LAN10 | Language | Vocabulary Recall | Premium, locked | Recall the word a definition describes, from authored English or Vietnamese entries awaiting native review. |",
+ "registry_row": "| LAN11 | Language | Spelling Challenge | Premium, locked | Pick the correct spelling among common misspellings, from authored English or Vietnamese items awaiting native review. |",
+ "registry_section_before": "## LAN10 Vocabulary Recall",
+ "registry_section": "## LAN11 Spelling Challenge\n\n- The player chooses the content language first, then picks the correctly spelled word for each short meaning hint. Starter, Standard and Advanced use 8, 10 and 12 words with 3, 4 and 4 spellings, drawn from 12 authored items per language. Each item has three authored misspellings: common letter confusions in English, and tone-mark and consonant confusions in Vietnamese such as sẵn and sẳn. Vietnamese text uses precomposed letters, so every spelling compares exactly. The content still needs independent native-speaker review before production; the screen says so. [Content and deck checks](../test/spelling_challenge_rules_test.dart)\n- A screen reader hears the hint and each spelling, and review shows the correct one. Score v1 is the percentage of spellings correct. v18 restores the content language and answers. [Transfer](../test/spelling_challenge_storage_test.dart)\n- Chrome chose twelve announced Advanced English spellings from answers read independently from the content file, chose once by keyboard, and scored 92/100 after a deliberate miss. Reload restored the round. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Correct spelling](audit-evidence/preview-spelling-challenge-correct-en.png)",
+ "next_old": "Continue with LAN11 Spelling Challenge.",
+ "next_new": "Spelling Challenge passed content checks and 3,000 decks per language offering each correct spelling once, plus twelve Chrome items, keyboard choice, recovery, Vietnamese practice at 200%, v18 and Android locking. Its authored content awaits native-speaker review. Continue with LAN12 Grammar Fix.",
+ "audit": "<a id=\"spelling-challenge-verification\"></a>\n## AUD-002, AUD-005 and AUD-020 follow-up · LAN11 Spelling Challenge\n\n- **Evidence and reproduction** Build the Language preview, open it with the query game set to LAN11, choose Advanced, then English content. Answer each announced hint from correct spellings parsed independently from the content file. Miss round 1 on purpose, choose round 2 by keyboard, reload at round 3 and resume. Complete Vietnamese practice at 200% in the dark theme and open the Android release entry. [Content harness](../tools/qa/spelling_challenge_smoke.py)\n- **Affected files** [Authored spellings](../lib/games/language/spelling_challenge_content.dart), [deck building](../lib/games/language/spelling_challenge_rules.dart), [hint and spellings](../lib/games/language/spelling_challenge_screen.dart) and [checkpoint replay](../lib/games/language/spelling_challenge_session.dart).\n- **Expected** Each hint offers its correct spelling once among its own misspellings, and the content language replays with the session.\n- **Actual and retest** Content checks passed, and 3,000 decks per language offered each correct spelling once. Chrome scored 92/100 after the deliberate miss. Keyboard choice, recovery, Vietnamese practice, SQLite v18 and Android release locking passed. [Recovered round](audit-evidence/preview-spelling-challenge-recovered-en.png) · [Recalled word](audit-evidence/preview-spelling-challenge-correct-en.png) · [Result](audit-evidence/preview-spelling-challenge-result-en.png) · [Vietnamese practice](audit-evidence/preview-spelling-challenge-practice-vi-dark.png) · [Android lock](audit-evidence/android-spelling-challenge-locked.png)\n- **Remaining remediation** Independent native-speaker review (AUD-020), typed entry with a documented dialect and Unicode policy, as the spec describes. Complete compatible modes and signed access. Both P0 findings remain open.",
+ "qa_before": "| Vocabulary Recall |",
+ "qa_row": "| Spelling Challenge | Chrome chose twelve announced Advanced English spellings from answers read independently from the content file, chose once by keyboard, and scored 92/100 with one deliberate miss. It recovered the round after reload. Tests checked both content lists, 3,000 decks per language, Vietnamese practice at 200% and v18. Android verified the release lock. Content awaits native review. [Harness](../tools/qa/spelling_challenge_smoke.py) · [Correct spelling](audit-evidence/preview-spelling-challenge-correct-en.png) |"
+}

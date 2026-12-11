@@ -10059,5 +10059,75 @@
         "type": "String"
       }
     }
+  },
+  "vocabularyRecallTitle": "Vocabulary Recall",
+  "vocabularyRecallPlay": "Recall the word from its definition",
+  "vocabularyRecallIntro": "Each round gives a definition. Pick the word it describes. The other choices are real words with different meanings.",
+  "vocabularyRecallResult": "Vocabulary Recall complete",
+  "vocabularyRecallSummary": "{correct} of {rounds} words recalled",
+  "@vocabularyRecallSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "vocabularyRecallScope": "{rounds} definitions · {choices} choices",
+  "@vocabularyRecallScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "choices": {
+        "type": "int"
+      }
+    }
+  },
+  "vocabularyRecallPrompt": "Which word matches the definition?",
+  "vocabularyRecallAnswer": "The word is {word}.",
+  "@vocabularyRecallAnswer": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "spellingChallengeTitle": "Spelling Challenge",
+  "spellingChallengePlay": "Pick the correct spelling",
+  "spellingChallengeIntro": "Each round gives a short meaning hint and four spellings. Pick the one spelled correctly. The others are common misspellings.",
+  "spellingChallengeResult": "Spelling Challenge complete",
+  "spellingChallengeSummary": "{correct} of {rounds} spellings correct",
+  "@spellingChallengeSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "spellingChallengeScope": "{rounds} words · {choices} spellings",
+  "@spellingChallengeScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "choices": {
+        "type": "int"
+      }
+    }
+  },
+  "spellingChallengePrompt": "Which spelling is correct?",
+  "spellingChallengeAnswer": "Correct spelling: {word}",
+  "@spellingChallengeAnswer": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
   }
 }

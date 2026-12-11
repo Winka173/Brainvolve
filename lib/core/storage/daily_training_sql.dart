@@ -378,6 +378,8 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.missingWord ||
       GameDefinition.readingSprint ||
       GameDefinition.readingComprehension ||
+      GameDefinition.vocabularyRecall ||
+      GameDefinition.spellingChallenge ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),
