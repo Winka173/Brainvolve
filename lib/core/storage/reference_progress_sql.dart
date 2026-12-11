@@ -956,6 +956,12 @@ final _wordAssociationSessions = _ReferenceSessions(
   const WordAssociationConflict(),
 );
 
+final _sentenceOrderSessions = _ReferenceSessions(
+  SentenceOrderDeck.gameId,
+  SentenceOrderSession.decode,
+  const SentenceOrderConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

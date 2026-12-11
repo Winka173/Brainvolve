@@ -7285,6 +7285,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _wordAssociationSessions.discard(db, session));
 
   @override
+  Future<SentenceOrderSession?> activeSentenceOrder() async =>
+      _sentenceOrderSessions.active(await _connect());
+
+  @override
+  Future<SentenceOrderSession?> latestSentenceOrder() async =>
+      _sentenceOrderSessions.latest(await _connect());
+
+  @override
+  Future<SentenceOrderSession> startSentenceOrder({
+    required int seed,
+    required SentenceOrderTier tier,
+  }) => _transaction(
+    (db) => _sentenceOrderSessions.begin(
+      db,
+      (id) => SentenceOrderSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<SentenceOrderSession> saveSentenceOrder(
+    SentenceOrderSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _sentenceOrderSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<SentenceOrderSession> saveSentenceOrderTime(
+    SentenceOrderSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _sentenceOrderSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardSentenceOrder(SentenceOrderSession session) =>
+      _transaction((db) => _sentenceOrderSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

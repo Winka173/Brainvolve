@@ -148,6 +148,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.synonymMatch => copy.synonymMatchTitle,
     GameDefinition.antonymMatch => copy.antonymMatchTitle,
     GameDefinition.wordAssociation => copy.wordAssociationTitle,
+    GameDefinition.sentenceOrder => copy.sentenceOrderTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -296,6 +297,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.synonymMatch => copy.synonymMatchPlay,
     GameDefinition.antonymMatch => copy.antonymMatchPlay,
     GameDefinition.wordAssociation => copy.wordAssociationPlay,
+    GameDefinition.sentenceOrder => copy.sentenceOrderPlay,
   };
 }
 

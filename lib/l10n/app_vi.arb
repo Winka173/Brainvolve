@@ -3170,5 +3170,19 @@
   "wordAssociationScope": "{rounds} mối quan hệ · {choices} phương án",
   "wordAssociationPrompt": "Từ nào hoàn thành mối quan hệ?",
   "wordAssociationQuestion": "{word} {phrase} ...",
-  "wordAssociationAnswer": "{word} {phrase} {answer}."
+  "wordAssociationAnswer": "{word} {phrase} {answer}.",
+  "sentenceOrderTitle": "Sắp xếp câu",
+  "sentenceOrderPlay": "Sắp xếp các cụm từ thành câu",
+  "sentenceOrderIntro": "Chạm vào các cụm từ theo thứ tự để dựng lại câu. Một số câu có nhiều thứ tự đúng, và mọi thứ tự đúng đều được chấp nhận. Hoàn tác sẽ bỏ cụm từ vừa chọn.",
+  "sentenceOrderResult": "Đã hoàn thành lượt sắp xếp câu",
+  "sentenceOrderSummary": "Dựng đúng {correct}/{rounds} câu",
+  "sentenceOrderScope": "{rounds} câu",
+  "sentenceOrderPrompt": "Dựng lại câu",
+  "sentenceOrderEmpty": "Câu của bạn sẽ hiện ở đây",
+  "sentenceOrderBuilt": "Câu: {text}",
+  "sentenceOrderPiece": "{piece}",
+  "sentenceOrderHelp": "Chạm vào các cụm từ theo đúng thứ tự.",
+  "sentenceOrderUndo": "Bỏ cụm vừa chọn",
+  "sentenceOrderCheck": "Kiểm tra câu",
+  "sentenceOrderAccepted": "Được chấp nhận: {orders}"
 }

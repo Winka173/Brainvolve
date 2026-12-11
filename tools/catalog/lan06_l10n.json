@@ -1,0 +1,86 @@
+{
+ "sentenceOrderTitle": {
+  "en": "Sentence Order",
+  "vi": "Sắp xếp câu"
+ },
+ "sentenceOrderPlay": {
+  "en": "Put sentence fragments in order",
+  "vi": "Sắp xếp các cụm từ thành câu"
+ },
+ "sentenceOrderIntro": {
+  "en": "Tap the fragments in order to rebuild the sentence. Some sentences have more than one correct order, and every correct order is accepted. Undo takes back the last fragment.",
+  "vi": "Chạm vào các cụm từ theo thứ tự để dựng lại câu. Một số câu có nhiều thứ tự đúng, và mọi thứ tự đúng đều được chấp nhận. Hoàn tác sẽ bỏ cụm từ vừa chọn."
+ },
+ "sentenceOrderResult": {
+  "en": "Sentence Order complete",
+  "vi": "Đã hoàn thành lượt sắp xếp câu"
+ },
+ "sentenceOrderSummary": {
+  "en": "{correct} of {rounds} sentences rebuilt",
+  "vi": "Dựng đúng {correct}/{rounds} câu",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "sentenceOrderScope": {
+  "en": "{rounds} sentences",
+  "vi": "{rounds} câu",
+  "args": [
+   "rounds"
+  ]
+ },
+ "sentenceOrderPrompt": {
+  "en": "Rebuild the sentence",
+  "vi": "Dựng lại câu"
+ },
+ "sentenceOrderEmpty": {
+  "en": "Your sentence will appear here",
+  "vi": "Câu của bạn sẽ hiện ở đây"
+ },
+ "sentenceOrderBuilt": {
+  "en": "Sentence: {text}",
+  "vi": "Câu: {text}",
+  "meta": {
+   "placeholders": {
+    "text": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "sentenceOrderPiece": {
+  "en": "{piece}",
+  "vi": "{piece}",
+  "meta": {
+   "placeholders": {
+    "piece": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "sentenceOrderHelp": {
+  "en": "Tap fragments in the order they belong.",
+  "vi": "Chạm vào các cụm từ theo đúng thứ tự."
+ },
+ "sentenceOrderUndo": {
+  "en": "Take back last",
+  "vi": "Bỏ cụm vừa chọn"
+ },
+ "sentenceOrderCheck": {
+  "en": "Check sentence",
+  "vi": "Kiểm tra câu"
+ },
+ "sentenceOrderAccepted": {
+  "en": "Accepted: {orders}",
+  "vi": "Được chấp nhận: {orders}",
+  "meta": {
+   "placeholders": {
+    "orders": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

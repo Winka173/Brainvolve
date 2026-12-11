@@ -9886,5 +9886,57 @@
         "type": "String"
       }
     }
+  },
+  "sentenceOrderTitle": "Sentence Order",
+  "sentenceOrderPlay": "Put sentence fragments in order",
+  "sentenceOrderIntro": "Tap the fragments in order to rebuild the sentence. Some sentences have more than one correct order, and every correct order is accepted. Undo takes back the last fragment.",
+  "sentenceOrderResult": "Sentence Order complete",
+  "sentenceOrderSummary": "{correct} of {rounds} sentences rebuilt",
+  "@sentenceOrderSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "sentenceOrderScope": "{rounds} sentences",
+  "@sentenceOrderScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "sentenceOrderPrompt": "Rebuild the sentence",
+  "sentenceOrderEmpty": "Your sentence will appear here",
+  "sentenceOrderBuilt": "Sentence: {text}",
+  "@sentenceOrderBuilt": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "sentenceOrderPiece": "{piece}",
+  "@sentenceOrderPiece": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "sentenceOrderHelp": "Tap fragments in the order they belong.",
+  "sentenceOrderUndo": "Take back last",
+  "sentenceOrderCheck": "Check sentence",
+  "sentenceOrderAccepted": "Accepted: {orders}",
+  "@sentenceOrderAccepted": {
+    "placeholders": {
+      "orders": {
+        "type": "String"
+      }
+    }
   }
 }

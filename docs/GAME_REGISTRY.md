@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred twenty premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 10 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred twenty-one premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 9 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -149,6 +149,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LAN03 | Language | Synonym Match | Premium, locked | Pick the word with the same everyday meaning, in English or Vietnamese authored groups awaiting native review. |
 | LAN04 | Language | Antonym Match | Premium, locked | Pick the word with the opposite everyday meaning, from authored English or Vietnamese pairs awaiting native review. |
 | LAN05 | Language | Word Association | Premium, locked | Complete an explicitly stated relation between words, from authored English or Vietnamese facts awaiting native review. |
+| LAN06 | Language | Sentence Order | Premium, locked | Rebuild sentences from fragments, accepting every authored valid order, in English or Vietnamese awaiting native review. |
 
 ## MEM01 Memory Grid
 
@@ -711,6 +712,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## LAN06 Sentence Order
+
+- The player chooses the content language first, then taps shuffled fragments in order to rebuild each sentence, with undo for the last fragment. Some sentences list more than one accepted order, such as a time phrase at the start or the end, and every listed order is accepted. Starter, Standard and Advanced use 6, 8 and 10 sentences, with up to 40 edits per sentence. The authored content has 20 sentences of 3 or 4 fragments in each language. Every accepted order uses exactly the same fragments, and the offered order is never already accepted. The content still needs independent native-speaker review before production; the screen says so. [Content and deck checks](../test/sentence_order_rules_test.dart)
+- A screen reader hears each fragment and the sentence built so far, and review lists every accepted order. Score v1 is the percentage of sentences rebuilt. v18 restores the content language and placed fragments. [Transfer](../test/sentence_order_storage_test.dart)
+- Chrome rebuilt ten announced Advanced English sentences in the last accepted order read independently from the content file, tapped once by keyboard, and scored 90/100 after one deliberately reversed sentence. Reload restored the partial sentence. Vietnamese practice at 200% in the dark theme used the Vietnamese list, and Android release locking passed. [Partial sentence](audit-evidence/preview-sentence-order-recovered-en.png)
 
 ## LAN05 Word Association
 
