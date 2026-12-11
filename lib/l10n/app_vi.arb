@@ -3031,5 +3031,17 @@
   "chainReactionFixed": "cố định",
   "chainReactionHelp": "Mỗi lần chạm xoay mũi tên có viền 1/4 vòng theo chiều kim đồng hồ.",
   "chainReactionReset": "Đặt lại mũi tên",
-  "chainReactionFire": "Kích hoạt tia lửa"
+  "chainReactionFire": "Kích hoạt tia lửa",
+  "limitedMovesTitle": "Giới hạn bước",
+  "limitedMovesPlay": "Tắt mọi đèn trong giới hạn số bước",
+  "limitedMovesIntro": "Bấm một đèn sẽ đảo trạng thái đèn đó và bốn đèn kề. Hãy tắt mọi đèn mà không vượt quá giới hạn số bước, bằng số lần bấm ít nhất có thể cộng số bước dư của cấp độ. Hoàn tác sẽ trả lại một bước.",
+  "limitedMovesResult": "Đã hoàn thành lượt giới hạn bước",
+  "limitedMovesScope": "{rounds} bảng · {size} × {size} · dư {slack} bước",
+  "limitedMovesPrompt": "Tắt mọi đèn trong tối đa {budget} bước",
+  "limitedMovesStatus": "{on} đèn sáng · {moves} bước · còn {left}",
+  "limitedMovesLight": "Đèn ở hàng {row}, cột {column}, {state}",
+  "limitedMovesOn": "sáng",
+  "limitedMovesOff": "tắt",
+  "limitedMovesHelp": "Mỗi lần bấm đảo một đèn và các đèn kề.",
+  "limitedMovesOut": "Hết bước: hãy hoàn tác hoặc chơi lại."
 }

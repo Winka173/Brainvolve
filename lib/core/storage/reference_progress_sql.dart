@@ -884,6 +884,12 @@ final _chainReactionSessions = _ReferenceSessions(
   const ChainReactionConflict(),
 );
 
+final _limitedMovesSessions = _ReferenceSessions(
+  LimitedMovesDeck.gameId,
+  LimitedMovesSession.decode,
+  const LimitedMovesConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

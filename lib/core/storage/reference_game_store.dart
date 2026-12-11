@@ -6601,6 +6601,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _chainReactionSessions.discard(db, session));
 
   @override
+  Future<LimitedMovesSession?> activeLimitedMoves() async =>
+      _limitedMovesSessions.active(await _connect());
+
+  @override
+  Future<LimitedMovesSession?> latestLimitedMoves() async =>
+      _limitedMovesSessions.latest(await _connect());
+
+  @override
+  Future<LimitedMovesSession> startLimitedMoves({
+    required int seed,
+    required LimitedMovesTier tier,
+  }) => _transaction(
+    (db) => _limitedMovesSessions.begin(
+      db,
+      (id) => LimitedMovesSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<LimitedMovesSession> saveLimitedMoves(
+    LimitedMovesSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _limitedMovesSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<LimitedMovesSession> saveLimitedMovesTime(
+    LimitedMovesSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _limitedMovesSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardLimitedMoves(LimitedMovesSession session) =>
+      _transaction((db) => _limitedMovesSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

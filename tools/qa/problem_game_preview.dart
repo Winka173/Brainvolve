@@ -10,6 +10,7 @@ import 'package:cognivia/games/problem_solving/sliding_puzzle_screen.dart';
 import 'package:cognivia/games/problem_solving/traffic_control_screen.dart';
 import 'package:cognivia/games/problem_solving/gear_puzzle_screen.dart';
 import 'package:cognivia/games/problem_solving/chain_reaction_screen.dart';
+import 'package:cognivia/games/problem_solving/limited_moves_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -31,6 +32,7 @@ void main() => runPremiumGamePreview(
     'PRB12' => TrafficControlScreen(initialSeed: 61, store: store),
     'PRB13' => GearPuzzleScreen(initialSeed: 61, store: store),
     'PRB14' => ChainReactionScreen(initialSeed: 61, store: store),
+    'PRB15' => LimitedMovesScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(
       game,
       'game',

@@ -9164,5 +9164,63 @@
   "chainReactionFixed": "fixed",
   "chainReactionHelp": "Each tap turns an outlined arrow a quarter clockwise.",
   "chainReactionReset": "Reset arrows",
-  "chainReactionFire": "Fire the spark"
+  "chainReactionFire": "Fire the spark",
+  "limitedMovesTitle": "Limited Moves",
+  "limitedMovesPlay": "Switch every light off within the move budget",
+  "limitedMovesIntro": "Pressing a light switches it and its four neighbours. Switch every light off without going over the move budget, which is the fewest presses possible plus any spare moves for the level. Undo gives a move back.",
+  "limitedMovesResult": "Limited Moves complete",
+  "limitedMovesScope": "{rounds} boards · {size} by {size} · {slack} spare moves",
+  "@limitedMovesScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      },
+      "slack": {
+        "type": "int"
+      }
+    }
+  },
+  "limitedMovesPrompt": "Switch every light off in {budget} moves or fewer",
+  "@limitedMovesPrompt": {
+    "placeholders": {
+      "budget": {
+        "type": "int"
+      }
+    }
+  },
+  "limitedMovesStatus": "{on} lights on · {moves} moves · {left} left",
+  "@limitedMovesStatus": {
+    "placeholders": {
+      "on": {
+        "type": "int"
+      },
+      "moves": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "limitedMovesLight": "Light at row {row}, column {column}, {state}",
+  "@limitedMovesLight": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "limitedMovesOn": "on",
+  "limitedMovesOff": "off",
+  "limitedMovesHelp": "Each press switches a light and its neighbours.",
+  "limitedMovesOut": "No moves left: undo or restart."
 }

@@ -210,6 +210,7 @@ import '../../games/problem_solving/sliding_puzzle_rules.dart';
 import '../../games/problem_solving/traffic_control_rules.dart';
 import '../../games/problem_solving/gear_puzzle_rules.dart';
 import '../../games/problem_solving/chain_reaction_rules.dart';
+import '../../games/problem_solving/limited_moves_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -249,6 +250,7 @@ import '../../games/problem_solving/sliding_puzzle_session.dart';
 import '../../games/problem_solving/traffic_control_session.dart';
 import '../../games/problem_solving/gear_puzzle_session.dart';
 import '../../games/problem_solving/chain_reaction_session.dart';
+import '../../games/problem_solving/limited_moves_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -431,6 +433,7 @@ final class ProgressBackup {
     Iterable<TrafficControlSession>? trafficControlSessions,
     Iterable<GearPuzzleSession>? gearPuzzleSessions,
     Iterable<ChainReactionSession>? chainReactionSessions,
+    Iterable<LimitedMovesSession>? limitedMovesSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -568,6 +571,7 @@ final class ProgressBackup {
          trafficControlSessions,
          gearPuzzleSessions,
          chainReactionSessions,
+         limitedMovesSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -702,6 +706,7 @@ final class ProgressBackup {
              trafficControlSessions != null ||
              gearPuzzleSessions != null ||
              chainReactionSessions != null ||
+             limitedMovesSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -840,7 +845,8 @@ final class ProgressBackup {
     Iterable<SlidingPuzzleSession>? slidingPuzzleSessions,
     Iterable<TrafficControlSession>? trafficControlSessions,
     Iterable<GearPuzzleSession>? gearPuzzleSessions,
-    Iterable<ChainReactionSession>? chainReactionSessions, {
+    Iterable<ChainReactionSession>? chainReactionSessions,
+    Iterable<LimitedMovesSession>? limitedMovesSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -1144,6 +1150,9 @@ final class ProgressBackup {
        chainReactionSessions = chainReactionSessions == null
            ? null
            : List.unmodifiable(chainReactionSessions),
+       limitedMovesSessions = limitedMovesSessions == null
+           ? null
+           : List.unmodifiable(limitedMovesSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1440,6 +1449,7 @@ final class ProgressBackup {
     TrafficControlDeck.gameId,
     GearPuzzleDeck.gameId,
     ChainReactionDeck.gameId,
+    LimitedMovesDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1588,6 +1598,7 @@ final class ProgressBackup {
   final List<TrafficControlSession>? trafficControlSessions;
   final List<GearPuzzleSession>? gearPuzzleSessions;
   final List<ChainReactionSession>? chainReactionSessions;
+  final List<LimitedMovesSession>? limitedMovesSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1746,6 +1757,7 @@ final class ProgressBackup {
     TrafficControlDeck.gameId: ?trafficControlSessions,
     GearPuzzleDeck.gameId: ?gearPuzzleSessions,
     ChainReactionDeck.gameId: ?chainReactionSessions,
+    LimitedMovesDeck.gameId: ?limitedMovesSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -2079,6 +2091,7 @@ final class ProgressBackup {
     final trafficControlSessions = <TrafficControlSession>[];
     final gearPuzzleSessions = <GearPuzzleSession>[];
     final chainReactionSessions = <ChainReactionSession>[];
+    final limitedMovesSessions = <LimitedMovesSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -2646,6 +2659,10 @@ final class ProgressBackup {
         chainReactionSessions.add(ChainReactionSession.decode(value));
         continue;
       }
+      if (value['game'] == LimitedMovesDeck.gameId) {
+        limitedMovesSessions.add(LimitedMovesSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -2893,6 +2910,7 @@ final class ProgressBackup {
       games.contains(TrafficControlDeck.gameId) ? trafficControlSessions : null,
       games.contains(GearPuzzleDeck.gameId) ? gearPuzzleSessions : null,
       games.contains(ChainReactionDeck.gameId) ? chainReactionSessions : null,
+      games.contains(LimitedMovesDeck.gameId) ? limitedMovesSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

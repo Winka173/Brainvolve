@@ -1,0 +1,76 @@
+{
+ "limitedMovesTitle": {
+  "en": "Limited Moves",
+  "vi": "Giới hạn bước"
+ },
+ "limitedMovesPlay": {
+  "en": "Switch every light off within the move budget",
+  "vi": "Tắt mọi đèn trong giới hạn số bước"
+ },
+ "limitedMovesIntro": {
+  "en": "Pressing a light switches it and its four neighbours. Switch every light off without going over the move budget, which is the fewest presses possible plus any spare moves for the level. Undo gives a move back.",
+  "vi": "Bấm một đèn sẽ đảo trạng thái đèn đó và bốn đèn kề. Hãy tắt mọi đèn mà không vượt quá giới hạn số bước, bằng số lần bấm ít nhất có thể cộng số bước dư của cấp độ. Hoàn tác sẽ trả lại một bước."
+ },
+ "limitedMovesResult": {
+  "en": "Limited Moves complete",
+  "vi": "Đã hoàn thành lượt giới hạn bước"
+ },
+ "limitedMovesScope": {
+  "en": "{rounds} boards · {size} by {size} · {slack} spare moves",
+  "vi": "{rounds} bảng · {size} × {size} · dư {slack} bước",
+  "args": [
+   "rounds",
+   "size",
+   "slack"
+  ]
+ },
+ "limitedMovesPrompt": {
+  "en": "Switch every light off in {budget} moves or fewer",
+  "vi": "Tắt mọi đèn trong tối đa {budget} bước",
+  "args": [
+   "budget"
+  ]
+ },
+ "limitedMovesStatus": {
+  "en": "{on} lights on · {moves} moves · {left} left",
+  "vi": "{on} đèn sáng · {moves} bước · còn {left}",
+  "args": [
+   "on",
+   "moves",
+   "left"
+  ]
+ },
+ "limitedMovesLight": {
+  "en": "Light at row {row}, column {column}, {state}",
+  "vi": "Đèn ở hàng {row}, cột {column}, {state}",
+  "meta": {
+   "placeholders": {
+    "row": {
+     "type": "int"
+    },
+    "column": {
+     "type": "int"
+    },
+    "state": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "limitedMovesOn": {
+  "en": "on",
+  "vi": "sáng"
+ },
+ "limitedMovesOff": {
+  "en": "off",
+  "vi": "tắt"
+ },
+ "limitedMovesHelp": {
+  "en": "Each press switches a light and its neighbours.",
+  "vi": "Mỗi lần bấm đảo một đèn và các đèn kề."
+ },
+ "limitedMovesOut": {
+  "en": "No moves left: undo or restart.",
+  "vi": "Hết bước: hãy hoàn tác hoặc chơi lại."
+ }
+}

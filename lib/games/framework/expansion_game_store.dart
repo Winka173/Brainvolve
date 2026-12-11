@@ -115,6 +115,7 @@ import '../problem_solving/sliding_puzzle_session.dart';
 import '../problem_solving/traffic_control_session.dart';
 import '../problem_solving/gear_puzzle_session.dart';
 import '../problem_solving/chain_reaction_session.dart';
+import '../problem_solving/limited_moves_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -246,4 +247,5 @@ abstract interface class ExpansionGameStore
         SlidingPuzzleStore,
         TrafficControlStore,
         GearPuzzleStore,
-        ChainReactionStore {}
+        ChainReactionStore,
+        LimitedMovesStore {}

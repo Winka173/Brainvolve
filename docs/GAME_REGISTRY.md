@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred eight premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 22 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred nine premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 21 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -101,6 +101,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | PRB12 | Problem solving | Traffic Control | Premium, locked | Time two safe signal phases so a simulated crossing never jams and clears by the last step. |
 | PRB13 | Problem solving | Gear Puzzle | Premium, locked | Choose gear sizes and an idler so a compound train turns its last axle at a target ratio and direction. |
 | PRB14 | Problem solving | Chain Reaction | Premium, locked | Turn arrows so one spark sets off every element in a deterministic chain. |
+| PRB15 | Problem solving | Limited Moves | Premium, locked | Switch every light off within a budget set by the exact fewest presses. |
 | PRB01 | Problem solving | Tower of Hanoi | Free | Transfer three, four or five disks under strict size rules, with exact undo recovery and scores based on efficiency. |
 | PAT02 | Patterns | Shape Sequence | Free | Choose the next tile in a stated repeating rhythm by comparing its shape, count and optional fill. |
 | PAT03 | Patterns | Color Pattern | Premium, locked | Find the hidden token in a row that repeats one group of colour-and-symbol tokens. |
@@ -699,6 +700,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## PRB15 Limited Moves
+
+- Pressing a light switches it and its four neighbours. The player must switch every light off without going over the move budget, which is the exact fewest presses plus the level's spare moves. Undo gives a move back, and restart and give up are always available. Starter, Standard and Advanced use 4 boards each on 3×3, 4×4 and 5×5 grids, built from 3, 5 and 7 random presses on a dark board, with 2, 1 and 0 spare moves. A GF(2) solver finds the fewest presses exactly by Gaussian elimination, trying every free-variable choice, so Advanced budgets allow no waste. [Fewest-press solvers](../test/limited_moves_rules_test.dart)
+- A screen reader hears every light's place and state, and the lights on, moves made and moves left after each press. Score v1 is the percentage of boards cleared within budget. v18 restores lights and the move count. [Transfer](../test/limited_moves_storage_test.dart)
+- Chrome solved three announced 5×5 Advanced boards in exactly their zero-slack budgets with an independent GF(2) solver, one press by keyboard. The fourth was given up after its budget ran out and a mid-board reload restored it, for 75/100. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Board mid-play](audit-evidence/preview-limited-moves-recovered-en.png)
 
 ## PRB14 Chain Reaction
 

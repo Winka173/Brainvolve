@@ -119,6 +119,7 @@ import '../problem_solving/sliding_puzzle_rules.dart';
 import '../problem_solving/traffic_control_rules.dart';
 import '../problem_solving/gear_puzzle_rules.dart';
 import '../problem_solving/chain_reaction_rules.dart';
+import '../problem_solving/limited_moves_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1477,6 +1478,16 @@ enum GameDefinition {
     generatorVersion: ChainReactionDeck.generatorVersion,
     scoreVersion: ChainReactionRun.scoreVersion,
     cues: {GameCue.position, GameCue.shape},
+    dailyTraining: false,
+  ),
+  limitedMoves(
+    LimitedMovesDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.problemSolving,
+    secondary: {SkillAxis.logic},
+    generatorVersion: LimitedMovesDeck.generatorVersion,
+    scoreVersion: LimitedMovesRun.scoreVersion,
+    cues: {GameCue.position},
     dailyTraining: false,
   );
 
