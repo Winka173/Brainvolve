@@ -1,0 +1,108 @@
+{
+ "patternSortingTitle": {
+  "en": "Pattern Sorting",
+  "vi": "Phân nhóm theo mẫu"
+ },
+ "patternSortingPlay": {
+  "en": "Sort cards by the feature they share",
+  "vi": "Phân thẻ theo đặc điểm chung"
+ },
+ "patternSortingIntro": {
+  "en": "Exactly one feature, symbol, colour or count, splits the cards into equal groups. Tap a card to move it to the next group number, then check. Group numbers can be in any order.",
+  "vi": "Đúng một đặc điểm, ký hiệu, màu hoặc số lượng, chia các thẻ thành những nhóm bằng nhau. Chạm vào thẻ để chuyển sang số nhóm tiếp theo, rồi kiểm tra. Thứ tự số nhóm không quan trọng."
+ },
+ "patternSortingResult": {
+  "en": "Pattern Sorting complete",
+  "vi": "Đã hoàn thành lượt phân nhóm"
+ },
+ "patternSortingScope": {
+  "en": "{rounds} sets · {cards} cards · {groups} groups",
+  "vi": "{rounds} bộ · {cards} thẻ · {groups} nhóm",
+  "args": [
+   "rounds",
+   "cards",
+   "groups"
+  ]
+ },
+ "patternSortingPrompt": {
+  "en": "Sort the cards into {groups} equal groups",
+  "vi": "Chia các thẻ thành {groups} nhóm bằng nhau",
+  "args": [
+   "groups"
+  ]
+ },
+ "patternSortingCorrect": {
+  "en": "Groups are right",
+  "vi": "Các nhóm đã đúng"
+ },
+ "patternSortingIncorrect": {
+  "en": "Those groups don't match",
+  "vi": "Các nhóm chưa khớp"
+ },
+ "patternSortingUnsorted": {
+  "en": "not sorted",
+  "vi": "chưa xếp"
+ },
+ "patternSortingGroup": {
+  "en": "group {group}",
+  "vi": "nhóm {group}",
+  "args": [
+   "group"
+  ]
+ },
+ "patternSortingCard": {
+  "en": "Card {index}: {card}, {group}",
+  "vi": "Thẻ {index}: {card}, {group}",
+  "meta": {
+   "placeholders": {
+    "index": {
+     "type": "int"
+    },
+    "card": {
+     "type": "String"
+    },
+    "group": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "patternSortingHelp": {
+  "en": "Each tap moves a card to the next of {groups} groups.",
+  "vi": "Mỗi lần chạm chuyển thẻ sang nhóm tiếp theo trong {groups} nhóm.",
+  "args": [
+   "groups"
+  ]
+ },
+ "patternSortingClear": {
+  "en": "Unsort all",
+  "vi": "Bỏ xếp tất cả"
+ },
+ "patternSortingCheck": {
+  "en": "Check groups",
+  "vi": "Kiểm tra nhóm"
+ },
+ "patternSortingReview": {
+  "en": "The cards group {feature}.",
+  "vi": "Các thẻ được nhóm {feature}.",
+  "meta": {
+   "placeholders": {
+    "feature": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "patternSortingBySymbol": {
+  "en": "by symbol",
+  "vi": "theo ký hiệu"
+ },
+ "patternSortingByColour": {
+  "en": "by colour",
+  "vi": "theo màu"
+ },
+ "patternSortingByCount": {
+  "en": "by count",
+  "vi": "theo số lượng"
+ }
+}

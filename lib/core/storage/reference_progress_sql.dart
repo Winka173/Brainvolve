@@ -794,6 +794,12 @@ final _hiddenRuleSessions = _ReferenceSessions(
   const HiddenRuleConflict(),
 );
 
+final _patternSortingSessions = _ReferenceSessions(
+  PatternSortingDeck.gameId,
+  PatternSortingSession.decode,
+  const PatternSortingConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

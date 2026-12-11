@@ -8,6 +8,7 @@ import 'package:cognivia/games/patterns/tile_pattern_screen.dart';
 import 'package:cognivia/games/patterns/visual_analogy_screen.dart';
 import 'package:cognivia/games/patterns/grid_transformation_screen.dart';
 import 'package:cognivia/games/patterns/hidden_rule_screen.dart';
+import 'package:cognivia/games/patterns/pattern_sorting_screen.dart';
 
 import 'premium_game_preview.dart';
 
@@ -27,6 +28,7 @@ void main() => runPremiumGamePreview(
     'PAT10' => VisualAnalogyScreen(initialSeed: 61, store: store),
     'PAT11' => GridTransformationScreen(initialSeed: 61, store: store),
     'PAT12' => HiddenRuleScreen(initialSeed: 61, store: store),
+    'PAT13' => PatternSortingScreen(initialSeed: 61, store: store),
     _ => throw ArgumentError.value(
       game,
       'game',

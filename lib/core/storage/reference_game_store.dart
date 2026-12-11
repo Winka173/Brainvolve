@@ -5757,6 +5757,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _hiddenRuleSessions.discard(db, session));
 
   @override
+  Future<PatternSortingSession?> activePatternSorting() async =>
+      _patternSortingSessions.active(await _connect());
+
+  @override
+  Future<PatternSortingSession?> latestPatternSorting() async =>
+      _patternSortingSessions.latest(await _connect());
+
+  @override
+  Future<PatternSortingSession> startPatternSorting({
+    required int seed,
+    required PatternSortingTier tier,
+  }) => _transaction(
+    (db) => _patternSortingSessions.begin(
+      db,
+      (id) => PatternSortingSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<PatternSortingSession> savePatternSorting(
+    PatternSortingSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _patternSortingSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<PatternSortingSession> savePatternSortingTime(
+    PatternSortingSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _patternSortingSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardPatternSorting(PatternSortingSession session) =>
+      _transaction((db) => _patternSortingSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

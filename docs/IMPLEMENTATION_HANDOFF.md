@@ -6,16 +6,16 @@
 
 | Phạm vi | Trạng thái |
 | --- | --- |
-| Catalog trong manifest | **118/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **93 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **37 cơ chế chưa có trong mã**. |
-| Bộ kiểm thử | **665 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt PAT12. |
+| Catalog trong manifest | **119/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **94 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **36 cơ chế chưa có trong mã**. |
+| Bộ kiểm thử | **669 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt PAT13. |
 | Phát hành | **No-go, 0 trò đạt nghiệm thu production.** Cơ chế chơi, trạng thái quyền truy cập và nghiệm thu production là ba số riêng trong manifest. |
-| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15, Processing Speed 10/10. Pattern đã chốt PAT01–PAT12. |
+| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15, Processing Speed 10/10. Pattern đã chốt PAT01–PAT13. |
 
-Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. PAT12 Hidden Rule đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit PAT12](PRODUCTION_AUDIT.md#hidden-rule-verification)
+Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. PAT13 Pattern Sorting đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit PAT13](PRODUCTION_AUDIT.md#pattern-sorting-verification)
 
-## Catalog tiếp theo · 37 cơ chế cần triển khai
+## Catalog tiếp theo · 36 cơ chế cần triển khai
 
-**Open.** Tiếp tục **PAT13 Pattern Sorting**. Nhóm các mục theo mẫu chung thành một phân hoạch rõ ràng. PAT04 vẫn còn mở phần gõ lại nhịp có dung sai và âm thanh. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 118 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
+**Open.** Tiếp tục **PAT14 Sequence Evolution**. Dự đoán họa tiết nhiều bước tiến hóa theo chuyển trạng thái, đáp án xác định. PAT04 vẫn còn mở phần gõ lại nhịp có dung sai và âm thanh. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 119 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
 
 | Họ | Số còn lại | Trò |
 | --- | ---: | --- |
@@ -23,7 +23,7 @@ Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneli
 | Processing Speed | 0 | — |
 | Language | 13 | LAN03 Synonym Match, LAN04 Antonym Match, LAN05 Word Association, LAN06 Sentence Order, LAN07 Missing Word, LAN08 Reading Sprint, LAN09 Reading Comprehension, LAN10 Vocabulary Recall, LAN11 Spelling Challenge, LAN12 Grammar Fix, LAN13 Word Categories, LAN14 Verbal Analogy, LAN15 Context Clues |
 | Problem Solving | 13 | PRB03 Pipe Connect, PRB04 Flow Network, PRB05 Sokoban, PRB06 Unblock, PRB07 Resource Planner, PRB08 Route Optimizer, PRB09 Bridge Builder, PRB10 Circuit Puzzle, PRB11 Sliding Puzzle, PRB12 Traffic Control, PRB13 Gear Puzzle, PRB14 Chain Reaction, PRB15 Limited Moves |
-| Pattern | 3 | PAT13 Pattern Sorting, PAT14 Sequence Evolution, PAT15 Multi-Attribute Pattern |
+| Pattern | 2 | PAT14 Sequence Evolution, PAT15 Multi-Attribute Pattern |
 | Multitasking | 8 | MUL02 Split Attention, MUL03 Air Traffic, MUL04 Train Dispatcher, MUL05 Kitchen Manager, MUL06 Dual Arithmetic, MUL07 Signal Manager, MUL08 Memory & Reaction, MUL10 Control Center |
 
 Khi triển khai từng trò, dùng luật Dart thuần và có phiên bản cho seed và điểm. Giữ tương thích checkpoint cũ, diễn giải đúng kết quả từ thao tác người chơi, dùng bộ giải độc lập và kiểm tra dữ liệu sinh theo ngưỡng §11. Xác minh trên màn hình thực, gồm Practice, restore giữa lượt, Review và Result, bàn phím hoặc chạm phù hợp cơ chế, EN/VI, cỡ chữ 200% và chế độ giảm chuyển động khi có animation. Chỉ cập nhật manifest và số lượng sau khi có bằng chứng. [Game framework](GAME_FRAMEWORK.md) · [Quy tắc tính điểm](SCORING_MODEL.md) · [Ma trận accessibility](ACCESSIBILITY_MATRIX.md)

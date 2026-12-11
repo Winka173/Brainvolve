@@ -104,6 +104,7 @@ import '../patterns/tile_pattern_rules.dart';
 import '../patterns/visual_analogy_rules.dart';
 import '../patterns/grid_transformation_rules.dart';
 import '../patterns/hidden_rule_rules.dart';
+import '../patterns/pattern_sorting_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1311,6 +1312,16 @@ enum GameDefinition {
     secondary: {SkillAxis.logic},
     generatorVersion: HiddenRuleDeck.generatorVersion,
     scoreVersion: HiddenRuleRun.scoreVersion,
+    cues: {GameCue.shape, GameCue.color, GameCue.number},
+    dailyTraining: false,
+  ),
+  patternSorting(
+    PatternSortingDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.patterns,
+    secondary: {SkillAxis.attention},
+    generatorVersion: PatternSortingDeck.generatorVersion,
+    scoreVersion: PatternSortingRun.scoreVersion,
     cues: {GameCue.shape, GameCue.color, GameCue.number},
     dailyTraining: false,
   );

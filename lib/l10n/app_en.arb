@@ -8039,5 +8039,77 @@
         "type": "String"
       }
     }
-  }
+  },
+  "patternSortingTitle": "Pattern Sorting",
+  "patternSortingPlay": "Sort cards by the feature they share",
+  "patternSortingIntro": "Exactly one feature, symbol, colour or count, splits the cards into equal groups. Tap a card to move it to the next group number, then check. Group numbers can be in any order.",
+  "patternSortingResult": "Pattern Sorting complete",
+  "patternSortingScope": "{rounds} sets · {cards} cards · {groups} groups",
+  "@patternSortingScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "cards": {
+        "type": "int"
+      },
+      "groups": {
+        "type": "int"
+      }
+    }
+  },
+  "patternSortingPrompt": "Sort the cards into {groups} equal groups",
+  "@patternSortingPrompt": {
+    "placeholders": {
+      "groups": {
+        "type": "int"
+      }
+    }
+  },
+  "patternSortingCorrect": "Groups are right",
+  "patternSortingIncorrect": "Those groups don't match",
+  "patternSortingUnsorted": "not sorted",
+  "patternSortingGroup": "group {group}",
+  "@patternSortingGroup": {
+    "placeholders": {
+      "group": {
+        "type": "int"
+      }
+    }
+  },
+  "patternSortingCard": "Card {index}: {card}, {group}",
+  "@patternSortingCard": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "card": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "patternSortingHelp": "Each tap moves a card to the next of {groups} groups.",
+  "@patternSortingHelp": {
+    "placeholders": {
+      "groups": {
+        "type": "int"
+      }
+    }
+  },
+  "patternSortingClear": "Unsort all",
+  "patternSortingCheck": "Check groups",
+  "patternSortingReview": "The cards group {feature}.",
+  "@patternSortingReview": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "patternSortingBySymbol": "by symbol",
+  "patternSortingByColour": "by colour",
+  "patternSortingByCount": "by count"
 }
