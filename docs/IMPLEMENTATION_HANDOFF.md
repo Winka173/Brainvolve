@@ -6,23 +6,23 @@
 
 | Phạm vi | Trạng thái |
 | --- | --- |
-| Catalog trong manifest | **131/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **106 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **24 cơ chế chưa có trong mã**. |
-| Bộ kiểm thử | **727 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt PRB12. |
+| Catalog trong manifest | **132/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **107 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **23 cơ chế chưa có trong mã**. |
+| Bộ kiểm thử | **732 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt PRB13. |
 | Phát hành | **No-go, 0 trò đạt nghiệm thu production.** Cơ chế chơi, trạng thái quyền truy cập và nghiệm thu production là ba số riêng trong manifest. |
-| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15, Processing Speed 10/10, Pattern 15/15. Problem Solving đã chốt PRB01–PRB12. |
+| Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15, Processing Speed 10/10, Pattern 15/15. Problem Solving đã chốt PRB01–PRB13. |
 
-Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. PRB12 Traffic Control đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit PRB12](PRODUCTION_AUDIT.md#traffic-control-verification)
+Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. PRB13 Gear Puzzle đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit PRB13](PRODUCTION_AUDIT.md#gear-puzzle-verification)
 
-## Catalog tiếp theo · 24 cơ chế cần triển khai
+## Catalog tiếp theo · 23 cơ chế cần triển khai
 
-**Open.** Tiếp tục **PRB13 Gear Puzzle**. Nối bánh răng đạt chiều và tỉ số quay mục tiêu, kiểm tra bằng bộ tính chiều và tỉ số. PAT04 vẫn còn mở phần gõ lại nhịp có dung sai và âm thanh. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 131 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
+**Open.** Tiếp tục **PRB14 Chain Reaction**. Kích hoạt chuỗi phần tử tương tác, kiểm tra bằng mô phỏng xác định. PAT04 vẫn còn mở phần gõ lại nhịp có dung sai và âm thanh. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 132 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
 
 | Họ | Số còn lại | Trò |
 | --- | ---: | --- |
 | Spatial | 0 | — |
 | Processing Speed | 0 | — |
 | Language | 13 | LAN03 Synonym Match, LAN04 Antonym Match, LAN05 Word Association, LAN06 Sentence Order, LAN07 Missing Word, LAN08 Reading Sprint, LAN09 Reading Comprehension, LAN10 Vocabulary Recall, LAN11 Spelling Challenge, LAN12 Grammar Fix, LAN13 Word Categories, LAN14 Verbal Analogy, LAN15 Context Clues |
-| Problem Solving | 3 | PRB13 Gear Puzzle, PRB14 Chain Reaction, PRB15 Limited Moves |
+| Problem Solving | 2 | PRB14 Chain Reaction, PRB15 Limited Moves |
 | Pattern | 0 | — |
 | Multitasking | 8 | MUL02 Split Attention, MUL03 Air Traffic, MUL04 Train Dispatcher, MUL05 Kitchen Manager, MUL06 Dual Arithmetic, MUL07 Signal Manager, MUL08 Memory & Reaction, MUL10 Control Center |
 

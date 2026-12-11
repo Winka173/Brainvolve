@@ -8983,5 +8983,104 @@
   },
   "trafficControlGreenNorthSouth": "Green north and south",
   "trafficControlGreenEastWest": "Green east and west",
-  "trafficControlHelp": "Each choice runs one step of the schedule."
+  "trafficControlHelp": "Each choice runs one step of the schedule.",
+  "gearPuzzleTitle": "Gear Puzzle",
+  "gearPuzzlePlay": "Pick gears for a target speed and direction",
+  "gearPuzzleIntro": "The driver turns once clockwise. Each meshing pair turns the next gear the other way, and its speed changes by teeth in over teeth out. Gears on the same axle turn together. An idler adds one more mesh, which flips the direction without changing the speed. Tap gears to change their teeth until the last axle turns as asked.",
+  "gearPuzzleResult": "Gear Puzzle complete",
+  "gearPuzzleSummary": "{correct} of {rounds} gear trains set",
+  "@gearPuzzleSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "gearPuzzleScope": "{rounds} gear trains · {axles, plural, =1{1 axle} other{{axles} axles}}",
+  "@gearPuzzleScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "axles": {
+        "type": "int"
+      }
+    }
+  },
+  "gearPuzzleTurn": "{ratio} turns {direction}",
+  "@gearPuzzleTurn": {
+    "placeholders": {
+      "ratio": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "gearPuzzleClockwise": "clockwise",
+  "gearPuzzleAnticlockwise": "anticlockwise",
+  "gearPuzzlePrompt": "Make the last axle turn {target}",
+  "@gearPuzzlePrompt": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "gearPuzzleCorrect": "The gears turn as asked",
+  "gearPuzzleIncorrect": "Not quite: the target was {target}",
+  "@gearPuzzleIncorrect": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "gearPuzzleDriver": "Driver: {teeth} teeth, one turn clockwise",
+  "@gearPuzzleDriver": {
+    "placeholders": {
+      "teeth": {
+        "type": "int"
+      }
+    }
+  },
+  "gearPuzzleAxle": "Axle {index}",
+  "@gearPuzzleAxle": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "gearPuzzleInput": "Driven gear: {teeth} teeth",
+  "@gearPuzzleInput": {
+    "placeholders": {
+      "teeth": {
+        "type": "int"
+      }
+    }
+  },
+  "gearPuzzleOutput": "Driving gear: {teeth} teeth",
+  "@gearPuzzleOutput": {
+    "placeholders": {
+      "teeth": {
+        "type": "int"
+      }
+    }
+  },
+  "gearPuzzleIdler": "Idler before the last axle",
+  "gearPuzzleNow": "Last axle now: {turn}",
+  "@gearPuzzleNow": {
+    "placeholders": {
+      "turn": {
+        "type": "String"
+      }
+    }
+  },
+  "gearPuzzleHelp": "Each tap moves a gear to the next size: 8, 12, 16, 24, 36 teeth.",
+  "gearPuzzleCheck": "Check gears"
 }

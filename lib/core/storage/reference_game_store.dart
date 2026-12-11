@@ -6489,6 +6489,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _trafficControlSessions.discard(db, session));
 
   @override
+  Future<GearPuzzleSession?> activeGearPuzzle() async =>
+      _gearPuzzleSessions.active(await _connect());
+
+  @override
+  Future<GearPuzzleSession?> latestGearPuzzle() async =>
+      _gearPuzzleSessions.latest(await _connect());
+
+  @override
+  Future<GearPuzzleSession> startGearPuzzle({
+    required int seed,
+    required GearPuzzleTier tier,
+  }) => _transaction(
+    (db) => _gearPuzzleSessions.begin(
+      db,
+      (id) => GearPuzzleSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<GearPuzzleSession> saveGearPuzzle(
+    GearPuzzleSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _gearPuzzleSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<GearPuzzleSession> saveGearPuzzleTime(
+    GearPuzzleSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _gearPuzzleSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardGearPuzzle(GearPuzzleSession session) =>
+      _transaction((db) => _gearPuzzleSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

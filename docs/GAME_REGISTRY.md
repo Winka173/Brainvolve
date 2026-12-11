@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred six premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 24 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred seven premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 23 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -99,6 +99,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | PRB10 | Problem solving | Circuit Puzzle | Premium, locked | Set switches so an abstract gate circuit lights each lamp as required. |
 | PRB11 | Problem solving | Sliding Puzzle | Premium, locked | Slide numbered tiles into order on 3 by 3 and 4 by 4 boards that pass a parity check. |
 | PRB12 | Problem solving | Traffic Control | Premium, locked | Time two safe signal phases so a simulated crossing never jams and clears by the last step. |
+| PRB13 | Problem solving | Gear Puzzle | Premium, locked | Choose gear sizes and an idler so a compound train turns its last axle at a target ratio and direction. |
 | PRB01 | Problem solving | Tower of Hanoi | Free | Transfer three, four or five disks under strict size rules, with exact undo recovery and scores based on efficiency. |
 | PAT02 | Patterns | Shape Sequence | Free | Choose the next tile in a stated repeating rhythm by comparing its shape, count and optional fill. |
 | PAT03 | Patterns | Color Pattern | Premium, locked | Find the hidden token in a row that repeats one group of colour-and-symbol tokens. |
@@ -697,6 +698,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## PRB13 Gear Puzzle
+
+- A driver gear turns once clockwise. Each later axle has a driven gear, and every axle but the last also has a driving gear for the next mesh. Gears on one axle turn together, each mesh reverses direction and scales speed by teeth in over teeth out, and an optional idler before the last axle flips the direction without changing speed. The player taps gears through 8, 12, 16, 24 and 36 teeth and toggles the idler until the last axle turns as asked, shown as an exact fraction. Starter, Standard and Advanced use 5 trains each with 1, 2 and 3 axles. Targets come from a planted setting, are never a same-speed turn, and are reached by at most one setting in ten. The starting setting never meets the target. [Ratio and direction oracle](../test/gear_puzzle_rules_test.dart)
+- A screen reader hears the target, the driver, each gear's teeth under its axle, and the last axle's current turn after every change. Score v1 is the percentage of trains set correctly. v18 restores gear sizes and the idler. [Transfer](../test/gear_puzzle_storage_test.dart)
+- Chrome searched every setting of five announced three-axle Advanced trains with exact fractions, set a working one, tapped once by keyboard, and scored 80/100 after one deliberately wrong train. Reload restored the partial train. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Working train](audit-evidence/preview-gear-puzzle-correct-en.png)
 
 ## PRB12 Traffic Control
 

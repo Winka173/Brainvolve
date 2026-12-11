@@ -1,0 +1,133 @@
+{
+ "gearPuzzleTitle": {
+  "en": "Gear Puzzle",
+  "vi": "Bánh răng"
+ },
+ "gearPuzzlePlay": {
+  "en": "Pick gears for a target speed and direction",
+  "vi": "Chọn bánh răng cho tốc độ và chiều quay mục tiêu"
+ },
+ "gearPuzzleIntro": {
+  "en": "The driver turns once clockwise. Each meshing pair turns the next gear the other way, and its speed changes by teeth in over teeth out. Gears on the same axle turn together. An idler adds one more mesh, which flips the direction without changing the speed. Tap gears to change their teeth until the last axle turns as asked.",
+  "vi": "Bánh dẫn quay một vòng theo chiều kim đồng hồ. Mỗi cặp ăn khớp làm bánh tiếp theo quay ngược chiều, tốc độ đổi theo số răng bánh dẫn chia số răng bánh bị dẫn. Các bánh cùng trục quay cùng nhau. Bánh trung gian thêm một lần ăn khớp, đảo chiều mà không đổi tốc độ. Chạm vào bánh răng để đổi số răng cho đến khi trục cuối quay đúng yêu cầu."
+ },
+ "gearPuzzleResult": {
+  "en": "Gear Puzzle complete",
+  "vi": "Đã hoàn thành lượt bánh răng"
+ },
+ "gearPuzzleSummary": {
+  "en": "{correct} of {rounds} gear trains set",
+  "vi": "Đặt đúng {correct}/{rounds} hệ bánh răng",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "gearPuzzleScope": {
+  "en": "{rounds} gear trains · {axles, plural, =1{1 axle} other{{axles} axles}}",
+  "vi": "{rounds} hệ bánh răng · {axles} trục",
+  "args": [
+   "rounds",
+   "axles"
+  ]
+ },
+ "gearPuzzleTurn": {
+  "en": "{ratio} turns {direction}",
+  "vi": "{ratio} vòng {direction}",
+  "meta": {
+   "placeholders": {
+    "ratio": {
+     "type": "String"
+    },
+    "direction": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "gearPuzzleClockwise": {
+  "en": "clockwise",
+  "vi": "thuận chiều kim đồng hồ"
+ },
+ "gearPuzzleAnticlockwise": {
+  "en": "anticlockwise",
+  "vi": "ngược chiều kim đồng hồ"
+ },
+ "gearPuzzlePrompt": {
+  "en": "Make the last axle turn {target}",
+  "vi": "Làm trục cuối quay {target}",
+  "meta": {
+   "placeholders": {
+    "target": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "gearPuzzleCorrect": {
+  "en": "The gears turn as asked",
+  "vi": "Bánh răng quay đúng yêu cầu"
+ },
+ "gearPuzzleIncorrect": {
+  "en": "Not quite: the target was {target}",
+  "vi": "Chưa đúng: mục tiêu là {target}",
+  "meta": {
+   "placeholders": {
+    "target": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "gearPuzzleDriver": {
+  "en": "Driver: {teeth} teeth, one turn clockwise",
+  "vi": "Bánh dẫn: {teeth} răng, quay một vòng thuận chiều",
+  "args": [
+   "teeth"
+  ]
+ },
+ "gearPuzzleAxle": {
+  "en": "Axle {index}",
+  "vi": "Trục {index}",
+  "args": [
+   "index"
+  ]
+ },
+ "gearPuzzleInput": {
+  "en": "Driven gear: {teeth} teeth",
+  "vi": "Bánh bị dẫn: {teeth} răng",
+  "args": [
+   "teeth"
+  ]
+ },
+ "gearPuzzleOutput": {
+  "en": "Driving gear: {teeth} teeth",
+  "vi": "Bánh dẫn tiếp: {teeth} răng",
+  "args": [
+   "teeth"
+  ]
+ },
+ "gearPuzzleIdler": {
+  "en": "Idler before the last axle",
+  "vi": "Bánh trung gian trước trục cuối"
+ },
+ "gearPuzzleNow": {
+  "en": "Last axle now: {turn}",
+  "vi": "Trục cuối hiện tại: {turn}",
+  "meta": {
+   "placeholders": {
+    "turn": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "gearPuzzleHelp": {
+  "en": "Each tap moves a gear to the next size: 8, 12, 16, 24, 36 teeth.",
+  "vi": "Mỗi lần chạm đổi bánh sang cỡ tiếp theo: 8, 12, 16, 24, 36 răng."
+ },
+ "gearPuzzleCheck": {
+  "en": "Check gears",
+  "vi": "Kiểm tra bánh răng"
+ }
+}

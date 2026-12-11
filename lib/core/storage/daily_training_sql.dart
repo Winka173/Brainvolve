@@ -360,6 +360,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.circuitPuzzle ||
       GameDefinition.slidingPuzzle ||
       GameDefinition.trafficControl ||
+      GameDefinition.gearPuzzle ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

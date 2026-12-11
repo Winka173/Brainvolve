@@ -872,6 +872,12 @@ final _trafficControlSessions = _ReferenceSessions(
   const TrafficControlConflict(),
 );
 
+final _gearPuzzleSessions = _ReferenceSessions(
+  GearPuzzleDeck.gameId,
+  GearPuzzleSession.decode,
+  const GearPuzzleConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
