@@ -130,6 +130,7 @@ import '../multitasking/memory_reaction_rules.dart';
 import '../multitasking/control_center_rules.dart';
 import '../language/synonym_match_rules.dart';
 import '../language/antonym_match_rules.dart';
+import '../language/word_association_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1597,6 +1598,16 @@ enum GameDefinition {
     secondary: {SkillAxis.logic},
     generatorVersion: AntonymMatchDeck.generatorVersion,
     scoreVersion: AntonymMatchRun.scoreVersion,
+    cues: {GameCue.word},
+    dailyTraining: false,
+  ),
+  wordAssociation(
+    WordAssociationDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.language,
+    secondary: {SkillAxis.logic},
+    generatorVersion: WordAssociationDeck.generatorVersion,
+    scoreVersion: WordAssociationRun.scoreVersion,
     cues: {GameCue.word},
     dailyTraining: false,
   );

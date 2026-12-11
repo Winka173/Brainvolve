@@ -9834,5 +9834,57 @@
         "type": "String"
       }
     }
+  },
+  "wordAssociationTitle": "Word Association",
+  "wordAssociationPlay": "Complete a stated relation between words",
+  "wordAssociationIntro": "Each round states a relation, such as \"is the young of\" or \"is used to\". Pick the one word that completes it. Every choice belongs to the same relation, so only the stated fact decides.",
+  "wordAssociationResult": "Word Association complete",
+  "wordAssociationSummary": "{correct} of {rounds} relations completed",
+  "@wordAssociationSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "wordAssociationScope": "{rounds} relations · {choices} choices",
+  "@wordAssociationScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "choices": {
+        "type": "int"
+      }
+    }
+  },
+  "wordAssociationPrompt": "Which word completes the relation?",
+  "wordAssociationQuestion": "{word} {phrase} ...",
+  "@wordAssociationQuestion": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "phrase": {
+        "type": "String"
+      }
+    }
+  },
+  "wordAssociationAnswer": "{word} {phrase} {answer}.",
+  "@wordAssociationAnswer": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "phrase": {
+        "type": "String"
+      },
+      "answer": {
+        "type": "String"
+      }
+    }
   }
 }

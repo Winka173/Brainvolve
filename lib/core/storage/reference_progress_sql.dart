@@ -950,6 +950,12 @@ final _antonymMatchSessions = _ReferenceSessions(
   const AntonymMatchConflict(),
 );
 
+final _wordAssociationSessions = _ReferenceSessions(
+  WordAssociationDeck.gameId,
+  WordAssociationSession.decode,
+  const WordAssociationConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

@@ -7227,6 +7227,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _antonymMatchSessions.discard(db, session));
 
   @override
+  Future<WordAssociationSession?> activeWordAssociation() async =>
+      _wordAssociationSessions.active(await _connect());
+
+  @override
+  Future<WordAssociationSession?> latestWordAssociation() async =>
+      _wordAssociationSessions.latest(await _connect());
+
+  @override
+  Future<WordAssociationSession> startWordAssociation({
+    required int seed,
+    required WordAssociationTier tier,
+  }) => _transaction(
+    (db) => _wordAssociationSessions.begin(
+      db,
+      (id) => WordAssociationSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<WordAssociationSession> saveWordAssociation(
+    WordAssociationSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) =>
+          _wordAssociationSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<WordAssociationSession> saveWordAssociationTime(
+    WordAssociationSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) =>
+          _wordAssociationSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardWordAssociation(WordAssociationSession session) =>
+      _transaction((db) => _wordAssociationSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

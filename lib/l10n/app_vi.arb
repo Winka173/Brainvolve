@@ -3161,5 +3161,14 @@
   "antonymMatchSummary": "Ghép đúng {correct}/{rounds} từ trái nghĩa",
   "antonymMatchScope": "{rounds} từ · {choices} phương án",
   "antonymMatchPrompt": "Từ nào trái nghĩa?",
-  "antonymMatchAnswer": "{word} trái nghĩa với {answer}."
+  "antonymMatchAnswer": "{word} trái nghĩa với {answer}.",
+  "wordAssociationTitle": "Liên tưởng từ",
+  "wordAssociationPlay": "Hoàn thành mối quan hệ được nêu giữa các từ",
+  "wordAssociationIntro": "Mỗi lượt nêu một mối quan hệ, như \"là con non của\" hay \"dùng để\". Hãy chọn từ duy nhất hoàn thành mối quan hệ đó. Mọi phương án đều thuộc cùng mối quan hệ, nên chỉ sự thật được nêu mới quyết định.",
+  "wordAssociationResult": "Đã hoàn thành lượt liên tưởng từ",
+  "wordAssociationSummary": "Hoàn thành đúng {correct}/{rounds} mối quan hệ",
+  "wordAssociationScope": "{rounds} mối quan hệ · {choices} phương án",
+  "wordAssociationPrompt": "Từ nào hoàn thành mối quan hệ?",
+  "wordAssociationQuestion": "{word} {phrase} ...",
+  "wordAssociationAnswer": "{word} {phrase} {answer}."
 }

@@ -1,0 +1,69 @@
+{
+ "wordAssociationTitle": {
+  "en": "Word Association",
+  "vi": "Liên tưởng từ"
+ },
+ "wordAssociationPlay": {
+  "en": "Complete a stated relation between words",
+  "vi": "Hoàn thành mối quan hệ được nêu giữa các từ"
+ },
+ "wordAssociationIntro": {
+  "en": "Each round states a relation, such as \"is the young of\" or \"is used to\". Pick the one word that completes it. Every choice belongs to the same relation, so only the stated fact decides.",
+  "vi": "Mỗi lượt nêu một mối quan hệ, như \"là con non của\" hay \"dùng để\". Hãy chọn từ duy nhất hoàn thành mối quan hệ đó. Mọi phương án đều thuộc cùng mối quan hệ, nên chỉ sự thật được nêu mới quyết định."
+ },
+ "wordAssociationResult": {
+  "en": "Word Association complete",
+  "vi": "Đã hoàn thành lượt liên tưởng từ"
+ },
+ "wordAssociationSummary": {
+  "en": "{correct} of {rounds} relations completed",
+  "vi": "Hoàn thành đúng {correct}/{rounds} mối quan hệ",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "wordAssociationScope": {
+  "en": "{rounds} relations · {choices} choices",
+  "vi": "{rounds} mối quan hệ · {choices} phương án",
+  "args": [
+   "rounds",
+   "choices"
+  ]
+ },
+ "wordAssociationPrompt": {
+  "en": "Which word completes the relation?",
+  "vi": "Từ nào hoàn thành mối quan hệ?"
+ },
+ "wordAssociationQuestion": {
+  "en": "{word} {phrase} ...",
+  "vi": "{word} {phrase} ...",
+  "meta": {
+   "placeholders": {
+    "word": {
+     "type": "String"
+    },
+    "phrase": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "wordAssociationAnswer": {
+  "en": "{word} {phrase} {answer}.",
+  "vi": "{word} {phrase} {answer}.",
+  "meta": {
+   "placeholders": {
+    "word": {
+     "type": "String"
+    },
+    "phrase": {
+     "type": "String"
+    },
+    "answer": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}
