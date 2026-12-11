@@ -3103,5 +3103,14 @@
   "kitchenManagerLate": "trễ",
   "kitchenManagerOnTime": "kịp giờ",
   "kitchenManagerHelp": "Mỗi lần chạm chuyển đơn sang quầy tiếp theo trong {stations} quầy.",
-  "kitchenManagerCheck": "Phục vụ"
+  "kitchenManagerCheck": "Phục vụ",
+  "dualArithmeticTitle": "Tính hai luồng",
+  "dualArithmeticPlay": "Giữ hai tổng cùng lúc",
+  "dualArithmeticIntro": "Hai tổng, A trong hình tròn và B trong hình vuông, bắt đầu từ các số được cho. Mỗi mục thay đổi một tổng. Hãy chọn giá trị mới của tổng đó, đồng thời nhớ tổng còn lại để dùng sau.",
+  "dualArithmeticResult": "Đã hoàn thành lượt tính hai luồng",
+  "dualArithmeticScope": "{blocks} khối · {items} bước mỗi khối · {order} · {seconds} giây mỗi bước",
+  "dualArithmeticAlternate": "luân phiên",
+  "dualArithmeticMixed": "thứ tự xen kẽ",
+  "dualArithmeticStarts": "A bắt đầu từ {a}, B bắt đầu từ {b}",
+  "dualArithmeticItem": "Tổng {stream} thay đổi {change}"
 }

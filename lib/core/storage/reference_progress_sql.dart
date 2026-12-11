@@ -914,6 +914,12 @@ final _kitchenManagerSessions = _ReferenceSessions(
   const KitchenManagerConflict(),
 );
 
+final _dualArithmeticSessions = _ReferenceSessions(
+  DualArithmeticDeck.gameId,
+  DualArithmeticSession.decode,
+  const DualArithmeticConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

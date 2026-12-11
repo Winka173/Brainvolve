@@ -217,6 +217,7 @@ import '../../games/multitasking/split_attention_rules.dart';
 import '../../games/multitasking/air_traffic_rules.dart';
 import '../../games/multitasking/train_dispatcher_rules.dart';
 import '../../games/multitasking/kitchen_manager_rules.dart';
+import '../../games/multitasking/dual_arithmetic_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -261,6 +262,7 @@ import '../../games/multitasking/split_attention_session.dart';
 import '../../games/multitasking/air_traffic_session.dart';
 import '../../games/multitasking/train_dispatcher_session.dart';
 import '../../games/multitasking/kitchen_manager_session.dart';
+import '../../games/multitasking/dual_arithmetic_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -601,6 +603,7 @@ final class MemorySqlStore
       airTrafficSessions: await _airTrafficSessions.export(db),
       trainDispatcherSessions: await _trainDispatcherSessions.export(db),
       kitchenManagerSessions: await _kitchenManagerSessions.export(db),
+      dualArithmeticSessions: await _dualArithmeticSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -1287,6 +1290,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<KitchenManagerSession>,
     );
+    final dualArithmetic = await _dualArithmeticSessions.restore(
+      db,
+      backup.dualArithmeticSessions,
+      mode,
+      _shouldAdvanceOrdered<DualArithmeticSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1602,6 +1611,7 @@ final class MemorySqlStore
       airTraffic,
       trainDispatcher,
       kitchenManager,
+      dualArithmetic,
       dual,
       assessment,
     ];

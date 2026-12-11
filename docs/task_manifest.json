@@ -18,11 +18,22 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 113,
+    "implementedPremiumGamesAwaitingAccess": 114,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
   "verifiedGames": [
+    {
+      "id": "MUL06",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "source": "lib/games/multitasking/dual_arithmetic_screen.dart",
+      "evidence": "GAME_REGISTRY.md#mul06-dual-arithmetic",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
     {
       "id": "MUL05",
       "access": "premium",
@@ -1546,10 +1557,10 @@
     }
   ],
   "verification": {
-    "automatedTestsPassed": 761,
+    "automatedTestsPassed": 765,
     "latestVerificationDate": "2026-12-11",
     "generatedBoardsChecked": 15225,
-    "generatedDecksChecked": 393200,
+    "generatedDecksChecked": 396200,
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
@@ -1690,7 +1701,8 @@
       "MUL02": {"hit": 41, "found": 42},
       "MUL03": {"hit": 114, "found": 115},
       "MUL04": {"hit": 138, "found": 139},
-      "MUL05": {"hit": 96, "found": 97}
+      "MUL05": {"hit": 96, "found": 97},
+      "MUL06": {"hit": 52, "found": 52}
     },
     "sharedCueRecallLineCoverage": {"hit": 54, "found": 55},
     "pureDomainCoverage": {
@@ -1837,7 +1849,7 @@
       "priority": "P0",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "All 25 required free games are playable with Free Play and Practice. One hundred thirteen premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. Gameplay implementation remains for 17 premium games. Local Daily Training supports nine. No game has production acceptance.",
+      "evidence": "All 25 required free games are playable with Free Play and Practice. One hundred fourteen premium games pass debug gameplay checks and have locked release entries while entitlement verification is unavailable. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. Gameplay implementation remains for 16 premium games. Local Daily Training supports nine. No game has production acceptance.",
       "report": "PRODUCTION_AUDIT.md#aud-002"
     },
     {
@@ -1909,7 +1921,7 @@
       "priority": "P1",
       "status": "in_progress",
       "verification": "verified_at_intake",
-      "evidence": "761 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. One hundred thirteen premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
+      "evidence": "765 automated tests passed. Fifteen free expansion games have procedural or exhaustive orientation tests, Chrome offline play and v18 transfer. One hundred fourteen premium games passed debug runtime and mobile release lock checks. The compiled Web release rendered exactly the 25 specified free entries and passed cold offline recovery. Full catalog coverage, production CI and physical-device profiling remain open.",
       "report": "PRODUCTION_AUDIT.md#aud-011"
     },
     {
@@ -2374,5 +2386,5 @@
     "details": "Use the verified 10001-session boundary, with assessed sessions, unfinished games, Garden and progression. Design bounded raw backup parts as a validated set with a transactional restore. Numbered score-history CSV and JSON export has independent verification under AUD-044.",
     "handoff": "NEXT_ACTIONS.md"
   },
-  "nextCatalogTask": {"id": "MUL06", "title": "Dual Arithmetic", "handoff": "NEXT_ACTIONS.md"}
+  "nextCatalogTask": {"id": "MUL07", "title": "Signal Manager", "handoff": "NEXT_ACTIONS.md"}
 }

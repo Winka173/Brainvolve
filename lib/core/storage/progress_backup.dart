@@ -215,6 +215,7 @@ import '../../games/multitasking/split_attention_rules.dart';
 import '../../games/multitasking/air_traffic_rules.dart';
 import '../../games/multitasking/train_dispatcher_rules.dart';
 import '../../games/multitasking/kitchen_manager_rules.dart';
+import '../../games/multitasking/dual_arithmetic_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -259,6 +260,7 @@ import '../../games/multitasking/split_attention_session.dart';
 import '../../games/multitasking/air_traffic_session.dart';
 import '../../games/multitasking/train_dispatcher_session.dart';
 import '../../games/multitasking/kitchen_manager_session.dart';
+import '../../games/multitasking/dual_arithmetic_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -446,6 +448,7 @@ final class ProgressBackup {
     Iterable<AirTrafficSession>? airTrafficSessions,
     Iterable<TrainDispatcherSession>? trainDispatcherSessions,
     Iterable<KitchenManagerSession>? kitchenManagerSessions,
+    Iterable<DualArithmeticSession>? dualArithmeticSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -588,6 +591,7 @@ final class ProgressBackup {
          airTrafficSessions,
          trainDispatcherSessions,
          kitchenManagerSessions,
+         dualArithmeticSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -727,6 +731,7 @@ final class ProgressBackup {
              airTrafficSessions != null ||
              trainDispatcherSessions != null ||
              kitchenManagerSessions != null ||
+             dualArithmeticSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -870,7 +875,8 @@ final class ProgressBackup {
     Iterable<SplitAttentionSession>? splitAttentionSessions,
     Iterable<AirTrafficSession>? airTrafficSessions,
     Iterable<TrainDispatcherSession>? trainDispatcherSessions,
-    Iterable<KitchenManagerSession>? kitchenManagerSessions, {
+    Iterable<KitchenManagerSession>? kitchenManagerSessions,
+    Iterable<DualArithmeticSession>? dualArithmeticSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -1189,6 +1195,9 @@ final class ProgressBackup {
        kitchenManagerSessions = kitchenManagerSessions == null
            ? null
            : List.unmodifiable(kitchenManagerSessions),
+       dualArithmeticSessions = dualArithmeticSessions == null
+           ? null
+           : List.unmodifiable(dualArithmeticSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1490,6 +1499,7 @@ final class ProgressBackup {
     AirTrafficDeck.gameId,
     TrainDispatcherDeck.gameId,
     KitchenManagerDeck.gameId,
+    DualArithmeticDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1643,6 +1653,7 @@ final class ProgressBackup {
   final List<AirTrafficSession>? airTrafficSessions;
   final List<TrainDispatcherSession>? trainDispatcherSessions;
   final List<KitchenManagerSession>? kitchenManagerSessions;
+  final List<DualArithmeticSession>? dualArithmeticSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -1806,6 +1817,7 @@ final class ProgressBackup {
     AirTrafficDeck.gameId: ?airTrafficSessions,
     TrainDispatcherDeck.gameId: ?trainDispatcherSessions,
     KitchenManagerDeck.gameId: ?kitchenManagerSessions,
+    DualArithmeticDeck.gameId: ?dualArithmeticSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -2144,6 +2156,7 @@ final class ProgressBackup {
     final airTrafficSessions = <AirTrafficSession>[];
     final trainDispatcherSessions = <TrainDispatcherSession>[];
     final kitchenManagerSessions = <KitchenManagerSession>[];
+    final dualArithmeticSessions = <DualArithmeticSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -2731,6 +2744,10 @@ final class ProgressBackup {
         kitchenManagerSessions.add(KitchenManagerSession.decode(value));
         continue;
       }
+      if (value['game'] == DualArithmeticDeck.gameId) {
+        dualArithmeticSessions.add(DualArithmeticSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -2985,6 +3002,7 @@ final class ProgressBackup {
           ? trainDispatcherSessions
           : null,
       games.contains(KitchenManagerDeck.gameId) ? kitchenManagerSessions : null,
+      games.contains(DualArithmeticDeck.gameId) ? dualArithmeticSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

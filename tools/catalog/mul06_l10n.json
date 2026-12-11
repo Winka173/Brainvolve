@@ -1,0 +1,69 @@
+{
+ "dualArithmeticTitle": {
+  "en": "Dual Arithmetic",
+  "vi": "Tính hai luồng"
+ },
+ "dualArithmeticPlay": {
+  "en": "Keep two running totals at once",
+  "vi": "Giữ hai tổng cùng lúc"
+ },
+ "dualArithmeticIntro": {
+  "en": "Two running totals, A in a circle and B in a square, start at the numbers shown. Each item changes one of them. Choose that total's new value, keeping the other one in mind for later.",
+  "vi": "Hai tổng, A trong hình tròn và B trong hình vuông, bắt đầu từ các số được cho. Mỗi mục thay đổi một tổng. Hãy chọn giá trị mới của tổng đó, đồng thời nhớ tổng còn lại để dùng sau."
+ },
+ "dualArithmeticResult": {
+  "en": "Dual Arithmetic complete",
+  "vi": "Đã hoàn thành lượt tính hai luồng"
+ },
+ "dualArithmeticScope": {
+  "en": "{blocks} blocks · {items} steps each · {order} · {seconds} s each",
+  "vi": "{blocks} khối · {items} bước mỗi khối · {order} · {seconds} giây mỗi bước",
+  "meta": {
+   "placeholders": {
+    "blocks": {
+     "type": "int"
+    },
+    "items": {
+     "type": "int"
+    },
+    "order": {
+     "type": "String"
+    },
+    "seconds": {
+     "type": "double",
+     "format": "decimalPattern"
+    }
+   }
+  }
+ },
+ "dualArithmeticAlternate": {
+  "en": "taking turns",
+  "vi": "luân phiên"
+ },
+ "dualArithmeticMixed": {
+  "en": "mixed order",
+  "vi": "thứ tự xen kẽ"
+ },
+ "dualArithmeticStarts": {
+  "en": "A starts at {a}, B starts at {b}",
+  "vi": "A bắt đầu từ {a}, B bắt đầu từ {b}",
+  "args": [
+   "a",
+   "b"
+  ]
+ },
+ "dualArithmeticItem": {
+  "en": "Total {stream} changes by {change}",
+  "vi": "Tổng {stream} thay đổi {change}",
+  "meta": {
+   "placeholders": {
+    "stream": {
+     "type": "String"
+    },
+    "change": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

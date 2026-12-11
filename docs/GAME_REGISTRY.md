@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred thirteen premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 17 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred fourteen premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 16 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -142,6 +142,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | MUL03 | Multitasking | Air Traffic | Premium, locked | Give stylised aircraft holds so they cross a grid with no conflicts under deterministic rules. |
 | MUL04 | Multitasking | Train Dispatcher | Premium, locked | Set switches to route each train to a free platform of its colour within an exact flip budget. |
 | MUL05 | Multitasking | Kitchen Manager | Premium, locked | Spread fictional orders across stations so every order is ready by its due minute. |
+| MUL06 | Multitasking | Dual Arithmetic | Premium, locked | Keep two running totals and choose each changed total, in alternating or mixed order. |
 
 ## MEM01 Memory Grid
 
@@ -704,6 +705,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## MUL06 Dual Arithmetic
+
+- Two running totals, A in a circle and B in a square, start at numbers announced for each block. Each item changes one total by a signed step from 1 to 9, and the player chooses that total's new value while keeping the other in mind. Starter, Standard and Advanced use 2, 3 and 3 blocks of 10, 12 and 14 steps with 3, 4 and 4 choices and 5.0, 4.5 and 4.0 second windows in timed pace. Starter alternates strictly, and the others mix the streams with equal turns. Totals stay between 1 and 40. Distractors include the other stream's total, the step applied the wrong way and near misses, so each mistake has a typical cause. Practice and self-paced play share the timed-choice framework. [Running-total oracle](../test/dual_arithmetic_rules_test.dart)
+- A screen reader hears the block's starting totals and each step's stream and change. Score v1 is the percentage of steps answered correctly; timeouts count as misses. v18 restores the step, answers and pace mode. [Transfer](../test/dual_arithmetic_storage_test.dart)
+- Chrome kept both totals independently from the announced starts through forty-two timed Advanced steps, let one time out, missed one on purpose, answered five by keyboard, and scored 95/100. Reload mid-block restored the step. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Step mid-block](audit-evidence/preview-dual-arithmetic-recovered-en.png)
 
 ## MUL05 Kitchen Manager
 

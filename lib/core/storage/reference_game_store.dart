@@ -6885,6 +6885,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _kitchenManagerSessions.discard(db, session));
 
   @override
+  Future<DualArithmeticSession?> activeDualArithmetic() async =>
+      _dualArithmeticSessions.active(await _connect());
+
+  @override
+  Future<DualArithmeticSession?> latestDualArithmetic() async =>
+      _dualArithmeticSessions.latest(await _connect());
+
+  @override
+  Future<DualArithmeticSession> startDualArithmetic({
+    required int seed,
+    required DualArithmeticTier tier,
+    required TimedChoiceMode mode,
+  }) => _transaction(
+    (db) => _dualArithmeticSessions.begin(
+      db,
+      (id) => DualArithmeticSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        mode: mode,
+        actions: const [],
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<DualArithmeticSession> saveDualArithmetic(
+    DualArithmeticSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _dualArithmeticSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<DualArithmeticSession> saveDualArithmeticTime(
+    DualArithmeticSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _dualArithmeticSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardDualArithmetic(DualArithmeticSession session) =>
+      _transaction((db) => _dualArithmeticSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

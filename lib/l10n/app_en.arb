@@ -9535,5 +9535,51 @@
       }
     }
   },
-  "kitchenManagerCheck": "Serve orders"
+  "kitchenManagerCheck": "Serve orders",
+  "dualArithmeticTitle": "Dual Arithmetic",
+  "dualArithmeticPlay": "Keep two running totals at once",
+  "dualArithmeticIntro": "Two running totals, A in a circle and B in a square, start at the numbers shown. Each item changes one of them. Choose that total's new value, keeping the other one in mind for later.",
+  "dualArithmeticResult": "Dual Arithmetic complete",
+  "dualArithmeticScope": "{blocks} blocks · {items} steps each · {order} · {seconds} s each",
+  "@dualArithmeticScope": {
+    "placeholders": {
+      "blocks": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      },
+      "order": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "dualArithmeticAlternate": "taking turns",
+  "dualArithmeticMixed": "mixed order",
+  "dualArithmeticStarts": "A starts at {a}, B starts at {b}",
+  "@dualArithmeticStarts": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "dualArithmeticItem": "Total {stream} changes by {change}",
+  "@dualArithmeticItem": {
+    "placeholders": {
+      "stream": {
+        "type": "String"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  }
 }
