@@ -174,8 +174,8 @@ enum GameAccess { free, premium }
 /// today; [GameDefinition.compatibleWith] is the design matrix.
 enum GameMode {
   dailyTraining(available: true),
-  quickTraining,
-  deepTraining,
+  quickTraining(available: true),
+  deepTraining(available: true),
   skillFocus(available: true),
   freePlay(available: true),
   endless,
@@ -183,7 +183,7 @@ enum GameMode {
   timeAttack(available: true),
   dailyChallenge(available: true),
   weeklyChallenge(available: true),
-  brainMarathon,
+  brainMarathon(available: true),
   personalBest(available: true),
   assessment(available: true),
   campaign,

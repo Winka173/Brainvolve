@@ -11,7 +11,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from local_duel_smoke import back, play_addition
 from object_recall_smoke import ROOT
-from web_smoke import QuietHandler, capture, enable_semantics, observe_errors, press
+from web_smoke import open_mode, QuietHandler, capture, enable_semantics, observe_errors, press
 
 FREE = ["Memory Grid", "Logic Grid", "Color Conflict", "Quick Addition", "Mental Rotation", "Reaction Tap",
         "Word Builder", "Water Sort", "Pattern Matrix", "Dual Task", "Anagram"]
@@ -39,24 +39,24 @@ def chrome(build, evidence):
                 page.goto(url, wait_until="domcontentloaded")
                 enable_semantics(page)
 
-                press(page, "Personal Best")
+                open_mode(page, "Personal Best")
                 expect(tile(page, "Quick Addition")).to_have_accessible_name(re.compile("No result yet"))
                 tile(page, "Quick Addition").click()
                 play_addition(page, 2)
                 back(page)
-                expect(page.get_by_text("New personal best in Quick Addition: 83/100", exact=True)).to_be_visible()
+                expect(page.get_by_text("New personal best in Quick Addition: 83/100", exact=True).first).to_be_visible()
                 expect(tile(page, "Quick Addition")).to_have_accessible_name(re.compile("Best: 83/100"))
                 page.wait_for_timeout(300)
-                capture(page, page.get_by_text("New personal best in Quick Addition: 83/100", exact=True),
+                capture(page, page.get_by_text("New personal best in Quick Addition: 83/100", exact=True).first,
                         "web-personal-best-en", evidence)
                 tile(page, "Quick Addition").click()
                 play_addition(page, 4)
                 back(page)
-                expect(page.get_by_text("No new record in Quick Addition this time", exact=True)).to_be_visible()
+                expect(page.get_by_text("No new record in Quick Addition this time", exact=True).first).to_be_visible()
                 expect(tile(page, "Quick Addition")).to_have_accessible_name(re.compile("Best: 83/100"))
                 back(page)
 
-                press(page, "Skill Focus")
+                open_mode(page, "Skill Focus")
                 page.get_by_role("checkbox", name="Language", exact=True).or_(
                     page.get_by_role("button", name="Language", exact=True)).first.click()
                 expect(tile(page, "Word Builder")).to_be_visible()

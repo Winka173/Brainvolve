@@ -10,7 +10,7 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 from object_recall_smoke import ROOT
-from web_smoke import QuietHandler, button, capture, enable_semantics, observe_errors, press
+from web_smoke import open_mode, QuietHandler, button, capture, enable_semantics, observe_errors, press
 
 EQUATION = re.compile(r"Calculate (\d+) plus (\d+)")
 
@@ -26,7 +26,7 @@ def play_addition(page, misses):
     equation = page.get_by_role("heading", name=EQUATION)
     field = page.get_by_role("textbox", name="Your answer", exact=True)
     for index in range(12):
-        expect(page.get_by_text(f"Round {index + 1} of 12", exact=True)).to_be_visible()
+        expect(page.get_by_text(f"Round {index + 1} of 12", exact=True).first).to_be_visible()
         expect(equation).to_be_visible()
         a, b = map(int, EQUATION.search(equation.aria_snapshot()).groups())
         seen.append((a, b))
@@ -35,7 +35,7 @@ def play_addition(page, misses):
         page.keyboard.press("Enter")
         press(page, "See results" if index == 11 else "Next round")
     score = round(100 * (12 - misses) / 12)
-    expect(page.get_by_text(f"{score} / 100", exact=True)).to_be_visible()
+    expect(page.get_by_text(f"{score} / 100", exact=True).first).to_be_visible()
     return seen, score
 
 
@@ -56,23 +56,23 @@ def chrome(build, evidence):
                 observe_errors(page, errors)
                 page.goto(url, wait_until="domcontentloaded")
                 enable_semantics(page)
-                press(page, "Local Duel")
+                open_mode(page, "Local Duel")
                 page.get_by_role("button", name=re.compile("^Quick Addition")).first.click()
-                expect(page.get_by_text("Player 1's turn", exact=True)).to_be_visible()
+                expect(page.get_by_text("Player 1's turn", exact=True).first).to_be_visible()
                 press(page, "Player 1: play")
                 first, score1 = play_addition(page, 0)
                 back(page)
-                expect(page.get_by_text(f"Player 1: {score1}/100", exact=True)).to_be_visible()
-                expect(page.get_by_text("Player 2's turn", exact=True)).to_be_visible()
+                expect(page.get_by_text(f"Player 1: {score1}/100", exact=True).first).to_be_visible()
+                expect(page.get_by_text("Player 2's turn", exact=True).first).to_be_visible()
                 press(page, "Player 2: play")
                 second, score2 = play_addition(page, 3)
                 assert first == second, "both players must get the same questions"
                 back(page)
-                expect(page.get_by_text(f"Player 2: {score2}/100", exact=True)).to_be_visible()
-                expect(page.get_by_text("Player 1 wins", exact=True)).to_be_visible()
+                expect(page.get_by_text(f"Player 2: {score2}/100", exact=True).first).to_be_visible()
+                expect(page.get_by_text("Player 1 wins", exact=True).first).to_be_visible()
                 assert button(page, "Player 3: play").count() == 0
                 page.wait_for_timeout(500)
-                capture(page, page.get_by_text("Player 1 wins", exact=True), "web-local-duel-en", evidence)
+                capture(page, page.get_by_text("Player 1 wins", exact=True).first, "web-local-duel-en", evidence)
                 assert not external and not errors, (external, errors)
                 print(f"Chrome {browser.version}: a Quick Addition duel gave both players the same twelve sums; "
                       f"Player 1 scored {score1}, Player 2 {score2} after three deliberate misses, and the duel "

@@ -1,0 +1,114 @@
+{
+ "modesTitle": {
+  "en": "Modes",
+  "vi": "Chế độ"
+ },
+ "quickTrainingTitle": {
+  "en": "Quick Training",
+  "vi": "Luyện nhanh"
+ },
+ "quickTrainingSummary": {
+  "en": "Two games from different skills",
+  "vi": "Hai trò thuộc hai kỹ năng khác nhau"
+ },
+ "quickTrainingIntro": {
+  "en": "A short session: two games from different skills, aimed at about 3 to 5 minutes. Your measured time is shown at the end.",
+  "vi": "Một buổi ngắn: hai trò thuộc hai kỹ năng khác nhau, hướng tới khoảng 3 đến 5 phút. Thời gian đo được hiển thị khi kết thúc."
+ },
+ "deepTrainingTitle": {
+  "en": "Deep Training",
+  "vi": "Luyện sâu"
+ },
+ "deepTrainingSummary": {
+  "en": "Six games, varied skills",
+  "vi": "Sáu trò, nhiều kỹ năng"
+ },
+ "deepTrainingIntro": {
+  "en": "A longer session: six games with no skill twice in a row, aimed at about 20 to 30 minutes. Your measured time is shown at the end.",
+  "vi": "Một buổi dài hơn: sáu trò, không lặp kỹ năng liên tiếp, hướng tới khoảng 20 đến 30 phút. Thời gian đo được hiển thị khi kết thúc."
+ },
+ "marathonTitle": {
+  "en": "Brain Marathon",
+  "vi": "Marathon trí não"
+ },
+ "marathonSummary": {
+  "en": "One game from every skill",
+  "vi": "Mỗi kỹ năng một trò"
+ },
+ "marathonIntro": {
+  "en": "One game from every skill that has a free game, played in order.",
+  "vi": "Mỗi kỹ năng có trò miễn phí sẽ có một trò, chơi lần lượt."
+ },
+ "zenSummary": {
+  "en": "Self-paced, no clocks",
+  "vi": "Theo nhịp riêng, không đồng hồ"
+ },
+ "timeAttackSummary": {
+  "en": "Timed answers with deadlines",
+  "vi": "Trả lời có giờ và thời hạn"
+ },
+ "bestSummary": {
+  "en": "Beat your best result",
+  "vi": "Vượt kết quả tốt nhất của bạn"
+ },
+ "skillFocusSummary": {
+  "en": "Train one skill at a time",
+  "vi": "Luyện từng kỹ năng một"
+ },
+ "duelSummary": {
+  "en": "Two players, same puzzle, one device",
+  "vi": "Hai người, cùng câu đố, một thiết bị"
+ },
+ "playlistProgress": {
+  "en": "{done} of {total} games done",
+  "vi": "Đã xong {done}/{total} trò",
+  "args": [
+   "done",
+   "total"
+  ]
+ },
+ "playlistDone": {
+  "en": "All {total} games done · {minutes} min measured",
+  "vi": "Đã xong cả {total} trò · đo được {minutes} phút",
+  "meta": {
+   "placeholders": {
+    "total": {
+     "type": "int"
+    },
+    "minutes": {
+     "type": "double",
+     "format": "decimalPattern"
+    }
+   }
+  }
+ },
+ "playlistStep": {
+  "en": "{index}. {game}",
+  "vi": "{index}. {game}",
+  "meta": {
+   "placeholders": {
+    "index": {
+     "type": "int"
+    },
+    "game": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "playlistPlay": {
+  "en": "Play {game}",
+  "vi": "Chơi {game}",
+  "meta": {
+   "placeholders": {
+    "game": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "playlistRules": {
+  "en": "A game counts once you finish it with this session's puzzle. The session list is not saved if the app closes, but finished games stay in history. An unfinished session of a game resumes first.",
+  "vi": "Một trò được tính khi bạn hoàn thành nó với câu đố của buổi này. Danh sách buổi tập không được lưu nếu ứng dụng đóng, nhưng các trò đã xong vẫn còn trong lịch sử. Lượt chơi dở của một trò sẽ tiếp tục trước."
+ }
+}

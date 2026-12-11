@@ -11,7 +11,7 @@ The product spec lists 16 modes and says that not every game supports every mode
 - **Daily Training v1** keeps its existing rule: free, self-paced and eligible for the plan.
 - **Quick Training, Deep Training, Skill Focus, Free Play, Daily Challenge, Weekly Challenge, Brain Marathon, Personal Best, Campaign, Practice and Local Duel** replay a seeded deck, so every game is compatible. Daily and Weekly Challenge v1 pick one free game per local date or Monday-start week, each with a versioned seed. Local Duel will give both players the same seeded deck on one device, taking turns.
 
-"Runs today" marks modes the app can launch now. The others are part of the design matrix but not implemented yet; Daily and Weekly Challenge, Zen, Time Attack, Local Duel, Personal Best and Skill Focus are implemented. [Daily Challenge](DAILY_CHALLENGE.md)
+"Runs today" marks modes the app can launch now. The others are part of the design matrix but not implemented yet; Fourteen of the 16 modes run today; Endless and Campaign remain. Every mode except Daily Challenge and Daily Training starts from the home Modes hub. [Daily Challenge](DAILY_CHALLENGE.md)
 
 ## Zen and Time Attack v1
 
@@ -25,12 +25,16 @@ Two players take turns on one device with the same game and seed. Pick one of th
 
 Personal Best lists the free games with each game's best result. After a game, it says whether that session set a new personal best. A record only counts against the same tier, pace, variant and score version, so different conditions are never compared. Skill Focus is the same list with a skill picker that keeps it to one skill. Chrome played real Quick Addition sessions: 83/100 set a new best, a 67/100 rerun kept it, and Skill Focus on Language listed only Word Builder and Anagram. [Screen](../lib/features/modes/personal_best_screen.dart) · [Tests](../test/personal_best_test.dart) · [Chrome harness](../tools/qa/personal_best_smoke.py) · [New best](audit-evidence/web-personal-best-en.png)
 
+## Quick Training, Deep Training and Brain Marathon v1
+
+Each builds a seeded plan from the 24 seedable free games when it opens. Quick Training is two games from different skills, aimed at 3 to 5 minutes. Deep Training is six different games with no skill twice in a row, aimed at 20 to 30 minutes. Brain Marathon is one game from each of the ten skills, in skill order. A step is done once its game is finished with the plan's seed after the plan started, read from saved sessions. The finished screen shows the active time measured across the games instead of promising a duration. The plan itself is not saved if the app closes. Chrome checked all three plans on the release web build and opened Quick Training's first game. [Plans](../lib/features/modes/playlist_mode.dart) · [Screen](../lib/features/modes/playlist_screen.dart) · [Tests](../test/playlist_mode_test.dart) · [Chrome harness](../tools/qa/modes_smoke.py) · [Quick Training](audit-evidence/web-quick-training-en.png)
+
 <!-- mode-matrix:start -->
 | Mode | Runs today | Compatible games | Not compatible |
 | --- | --- | --- | --- |
 | dailyTraining | Yes | 9 | 146 games; see the rule |
-| quickTraining | Not yet | 155 | None |
-| deepTraining | Not yet | 155 | None |
+| quickTraining | Yes | 155 | None |
+| deepTraining | Yes | 155 | None |
 | skillFocus | Yes | 155 | None |
 | freePlay | Yes | 155 | None |
 | endless | Not yet | 138 | LAN01, LAN02, MEM14, LOG20, LAN03, LAN04, LAN05, LAN06, LAN07, LAN08, LAN09, LAN10, LAN11, LAN12, LAN13, LAN14, LAN15 |
@@ -38,7 +42,7 @@ Personal Best lists the free games with each game's best result. After a game, i
 | timeAttack | Yes | 24 | 131 games; see the rule |
 | dailyChallenge | Yes | 155 | None |
 | weeklyChallenge | Yes | 155 | None |
-| brainMarathon | Not yet | 155 | None |
+| brainMarathon | Yes | 155 | None |
 | personalBest | Yes | 155 | None |
 | assessment | Yes | 1 | 154 games; see the rule |
 | campaign | Not yet | 155 | None |

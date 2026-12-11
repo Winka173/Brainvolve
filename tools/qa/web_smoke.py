@@ -331,3 +331,15 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def open_mode(page, title):
+    """Opens a mode from the home Modes hub; list entries also read their summary."""
+    hub = page.get_by_role("heading", name=re.compile("^(Modes|Chế độ)$"))
+    home = page.get_by_role("button", name=re.compile("^(Modes|Chế độ)$"))
+    expect(hub.or_(home).first).to_be_attached()
+    page.wait_for_timeout(300)
+    if hub.count() == 0:
+        home.first.click()
+        expect(hub.first).to_be_attached()
+    page.get_by_role("button", name=re.compile("^" + re.escape(title))).first.click()

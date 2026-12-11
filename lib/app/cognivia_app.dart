@@ -19,6 +19,8 @@ import '../features/challenge/daily_challenge.dart';
 import '../features/challenge/daily_challenge_screen.dart';
 import '../features/garden/garden_screen.dart';
 import '../features/modes/local_duel_screen.dart';
+import '../features/modes/modes_screen.dart';
+import '../features/modes/playlist_screen.dart';
 import '../features/modes/pace_mode_screen.dart';
 import '../features/modes/personal_best_screen.dart';
 import '../features/garden/garden_store.dart';
@@ -197,6 +199,111 @@ class _CogniviaAppState extends State<CogniviaApp> {
     ),
   );
 
+  void _push(BuildContext context, Widget screen) => Navigator.of(
+    context,
+  ).push(MaterialPageRoute<void>(builder: (_) => screen));
+
+  void _openModes(BuildContext context) {
+    final seeded = widget.dailyChallengeStore;
+    _push(
+      context,
+      ModesScreen(
+        entries: (copy) => [
+          if (seeded != null)
+            for (final (mode, title, subtitle, icon) in [
+              (
+                GameMode.quickTraining,
+                copy.quickTrainingTitle,
+                copy.quickTrainingSummary,
+                Icons.bolt_outlined,
+              ),
+              (
+                GameMode.deepTraining,
+                copy.deepTrainingTitle,
+                copy.deepTrainingSummary,
+                Icons.self_improvement_outlined,
+              ),
+              (
+                GameMode.brainMarathon,
+                copy.marathonTitle,
+                copy.marathonSummary,
+                Icons.directions_run_outlined,
+              ),
+            ])
+              (
+                title: title,
+                subtitle: subtitle,
+                icon: icon,
+                open: (context) => _push(
+                  context,
+                  PlaylistScreen(
+                    mode: mode,
+                    store: seeded,
+                    openGame: _screenForGame,
+                  ),
+                ),
+              ),
+          (
+            title: copy.zenTitle,
+            subtitle: copy.zenSummary,
+            icon: Icons.spa_outlined,
+            open: (context) => _push(
+              context,
+              PaceModeScreen(mode: GameMode.zen, openGame: _screenForGame),
+            ),
+          ),
+          (
+            title: copy.timeAttackTitle,
+            subtitle: copy.timeAttackSummary,
+            icon: Icons.timer_outlined,
+            open: (context) => _push(
+              context,
+              PaceModeScreen(
+                mode: GameMode.timeAttack,
+                openGame: _screenForGame,
+              ),
+            ),
+          ),
+          (
+            title: copy.bestTitle,
+            subtitle: copy.bestSummary,
+            icon: Icons.military_tech_outlined,
+            open: (context) => _push(
+              context,
+              PersonalBestScreen(
+                store: widget.historyStore,
+                openGame: _screenForGame,
+              ),
+            ),
+          ),
+          (
+            title: copy.skillFocusTitle,
+            subtitle: copy.skillFocusSummary,
+            icon: Icons.center_focus_strong_outlined,
+            open: (context) => _push(
+              context,
+              PersonalBestScreen(
+                store: widget.historyStore,
+                openGame: _screenForGame,
+                skillFocus: true,
+              ),
+            ),
+          ),
+          if (seeded != null)
+            (
+              title: copy.duelTitle,
+              subtitle: copy.duelSummary,
+              icon: Icons.people_outline,
+              open: (context) => _push(
+                context,
+                LocalDuelSetupScreen(store: seeded, openGame: _screenForGame),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
   Widget _dailyPage() => DailyTrainingScreen(
     store: widget.dailyTrainingStore,
     openGame: _screenForGame,
@@ -314,31 +421,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
             openDaily: (context) => Navigator.of(
               context,
             ).push(MaterialPageRoute<void>(builder: (_) => _dailyPage())),
-            openBest: (context, focus) => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => PersonalBestScreen(
-                  store: widget.historyStore,
-                  openGame: _screenForGame,
-                  skillFocus: focus,
-                ),
-              ),
-            ),
-            openPace: (context, mode) => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) =>
-                    PaceModeScreen(mode: mode, openGame: _screenForGame),
-              ),
-            ),
-            openDuel: widget.dailyChallengeStore == null
-                ? null
-                : (context) => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => LocalDuelSetupScreen(
-                        store: widget.dailyChallengeStore!,
-                        openGame: _screenForGame,
-                      ),
-                    ),
-                  ),
+            openModes: _openModes,
             openChallenge: widget.dailyChallengeStore == null
                 ? null
                 : (context) => Navigator.of(context).push(
@@ -631,9 +714,7 @@ class _Home extends StatelessWidget {
     required this.openJourney,
     required this.openDaily,
     required this.openChallenge,
-    required this.openDuel,
-    required this.openPace,
-    required this.openBest,
+    required this.openModes,
     required this.openSettings,
     required this.openTrainingSetup,
     required this.showTrainingSetup,
@@ -648,9 +729,7 @@ class _Home extends StatelessWidget {
   final ValueChanged<BuildContext> openJourney;
   final ValueChanged<BuildContext> openDaily;
   final ValueChanged<BuildContext>? openChallenge;
-  final ValueChanged<BuildContext>? openDuel;
-  final void Function(BuildContext, GameMode) openPace;
-  final void Function(BuildContext, bool skillFocus) openBest;
+  final ValueChanged<BuildContext> openModes;
   final ValueChanged<BuildContext> openSettings;
   final ValueChanged<BuildContext> openTrainingSetup;
   final bool showTrainingSetup;
@@ -678,31 +757,10 @@ class _Home extends StatelessWidget {
             label: Text(copy.challengeTitle),
           ),
         OutlinedButton.icon(
-          onPressed: () => openPace(context, GameMode.zen),
-          icon: const Icon(Icons.spa_outlined),
-          label: Text(copy.zenTitle),
+          onPressed: () => openModes(context),
+          icon: const Icon(Icons.apps_rounded),
+          label: Text(copy.modesTitle),
         ),
-        OutlinedButton.icon(
-          onPressed: () => openPace(context, GameMode.timeAttack),
-          icon: const Icon(Icons.timer_outlined),
-          label: Text(copy.timeAttackTitle),
-        ),
-        OutlinedButton.icon(
-          onPressed: () => openBest(context, false),
-          icon: const Icon(Icons.military_tech_outlined),
-          label: Text(copy.bestTitle),
-        ),
-        OutlinedButton.icon(
-          onPressed: () => openBest(context, true),
-          icon: const Icon(Icons.center_focus_strong_outlined),
-          label: Text(copy.skillFocusTitle),
-        ),
-        if (openDuel case final open?)
-          OutlinedButton.icon(
-            onPressed: () => open(context),
-            icon: const Icon(Icons.people_outline),
-            label: Text(copy.duelTitle),
-          ),
         if (showTrainingSetup)
           TextButton.icon(
             onPressed: () => openTrainingSetup(context),

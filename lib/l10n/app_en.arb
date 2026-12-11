@@ -10415,5 +10415,63 @@
   },
   "skillFocusTitle": "Skill Focus",
   "skillFocusIntro": "Choose one skill and train only its games, with your best result beside each.",
-  "skillFocusNone": "No free games train this skill yet."
+  "skillFocusNone": "No free games train this skill yet.",
+  "modesTitle": "Modes",
+  "quickTrainingTitle": "Quick Training",
+  "quickTrainingSummary": "Two games from different skills",
+  "quickTrainingIntro": "A short session: two games from different skills, aimed at about 3 to 5 minutes. Your measured time is shown at the end.",
+  "deepTrainingTitle": "Deep Training",
+  "deepTrainingSummary": "Six games, varied skills",
+  "deepTrainingIntro": "A longer session: six games with no skill twice in a row, aimed at about 20 to 30 minutes. Your measured time is shown at the end.",
+  "marathonTitle": "Brain Marathon",
+  "marathonSummary": "One game from every skill",
+  "marathonIntro": "One game from every skill that has a free game, played in order.",
+  "zenSummary": "Self-paced, no clocks",
+  "timeAttackSummary": "Timed answers with deadlines",
+  "bestSummary": "Beat your best result",
+  "skillFocusSummary": "Train one skill at a time",
+  "duelSummary": "Two players, same puzzle, one device",
+  "playlistProgress": "{done} of {total} games done",
+  "@playlistProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "playlistDone": "All {total} games done · {minutes} min measured",
+  "@playlistDone": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "playlistStep": "{index}. {game}",
+  "@playlistStep": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistPlay": "Play {game}",
+  "@playlistPlay": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistRules": "A game counts once you finish it with this session's puzzle. The session list is not saved if the app closes, but finished games stay in history. An unfinished session of a game resumes first."
 }
