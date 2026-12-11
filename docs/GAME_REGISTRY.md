@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Ninety-seven premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 33 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Ninety-eight premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 32 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -90,6 +90,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | LAN01 | Language | Word Builder | Free | English and Vietnamese tile construction, unscored tutorial, three scored tiers and saved words and results. |
 | PRB02 | Problem solving | Water Sort | Free | Shape-coded tubes, reversible legal pours, a fixed practice board, three tiers and saved board and undo history. |
 | PRB03 | Problem solving | Pipe Connect | Premium, locked | Turn pipe tiles until every pipe joins one network with no loose openings. |
+| PRB04 | Problem solving | Flow Network | Premium, locked | Join each pair of matching ends with paths that never cross or share a square. |
 | PRB01 | Problem solving | Tower of Hanoi | Free | Transfer three, four or five disks under strict size rules, with exact undo recovery and scores based on efficiency. |
 | PAT02 | Patterns | Shape Sequence | Free | Choose the next tile in a stated repeating rhythm by comparing its shape, count and optional fill. |
 | PAT03 | Patterns | Color Pattern | Premium, locked | Find the hidden token in a row that repeats one group of colour-and-symbol tokens. |
@@ -688,6 +689,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## PRB04 Flow Network
+
+- Each pair of matching ends, shown by colour and symbol, must be joined by a path through neighbouring squares, and paths may not cross or share a square. The player taps an end, then each square in turn to the other end. Tapping a square on the path cuts it back, and tapping an end starts its path again. Starter, Standard and Advanced use 4, 5 and 5 boards of 5×5, 6×6 and 7×7 squares with 3, 4 and 4 pairs, and 200 edits per board. Boards come from random self-avoiding walks, so every board carries a known non-overlapping solution. Ends of a pair are never neighbours. Grading uses the path oracle, so any valid set of paths is accepted. [Path checker](../test/flow_network_rules_test.dart)
+- A screen reader hears each square as an end, part of a path, or empty, and a counter shows how many pairs are joined. Score v1 is the percentage of boards completed. v18 restores half-drawn paths and the selected pair. [Transfer](../test/flow_network_storage_test.dart)
+- Chrome read five announced 7×7 Advanced boards, found paths with an independent search, drew every path by taps, tapped once by keyboard, and scored 80/100 after one deliberately unfinished path. Reload restored the partial paths. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Joined board](audit-evidence/preview-flow-network-correct-en.png)
 
 ## PRB03 Pipe Connect
 

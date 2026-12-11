@@ -8258,5 +8258,64 @@
   "pipeConnectApart": "not joined",
   "pipeConnectHelp": "Each tap turns a pipe a quarter clockwise.",
   "pipeConnectReset": "Reset pipes",
-  "pipeConnectCheck": "Check network"
+  "pipeConnectCheck": "Check network",
+  "flowNetworkTitle": "Flow Network",
+  "flowNetworkPlay": "Join matching ends without crossing",
+  "flowNetworkIntro": "Join each pair of matching ends with a path through neighbouring squares. Paths may not cross or share a square. Tap an end, then tap squares one by one to the other end. Tap a square on the path to cut it back.",
+  "flowNetworkResult": "Flow Network complete",
+  "flowNetworkScope": "{rounds} boards · {size} by {size} · {pairs} pairs",
+  "@flowNetworkScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      },
+      "pairs": {
+        "type": "int"
+      }
+    }
+  },
+  "flowNetworkPrompt": "Join every pair without crossing",
+  "flowNetworkCorrect": "Every pair is joined",
+  "flowNetworkIncorrect": "Some pairs are not joined",
+  "flowNetworkProgress": "{joined} of {total} pairs joined",
+  "@flowNetworkProgress": {
+    "placeholders": {
+      "joined": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "flowNetworkSelected": "drawing {pair}",
+  "@flowNetworkSelected": {
+    "placeholders": {
+      "pair": {
+        "type": "String"
+      }
+    }
+  },
+  "flowNetworkEnd": "{pair} end",
+  "@flowNetworkEnd": {
+    "placeholders": {
+      "pair": {
+        "type": "String"
+      }
+    }
+  },
+  "flowNetworkPath": "{pair} path",
+  "@flowNetworkPath": {
+    "placeholders": {
+      "pair": {
+        "type": "String"
+      }
+    }
+  },
+  "flowNetworkHelp": "Tap an end to start its path, then neighbouring squares.",
+  "flowNetworkClear": "Clear paths",
+  "flowNetworkCheck": "Check paths"
 }

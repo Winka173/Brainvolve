@@ -5983,6 +5983,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _pipeConnectSessions.discard(db, session));
 
   @override
+  Future<FlowNetworkSession?> activeFlowNetwork() async =>
+      _flowNetworkSessions.active(await _connect());
+
+  @override
+  Future<FlowNetworkSession?> latestFlowNetwork() async =>
+      _flowNetworkSessions.latest(await _connect());
+
+  @override
+  Future<FlowNetworkSession> startFlowNetwork({
+    required int seed,
+    required FlowNetworkTier tier,
+  }) => _transaction(
+    (db) => _flowNetworkSessions.begin(
+      db,
+      (id) => FlowNetworkSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<FlowNetworkSession> saveFlowNetwork(
+    FlowNetworkSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _flowNetworkSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<FlowNetworkSession> saveFlowNetworkTime(
+    FlowNetworkSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _flowNetworkSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardFlowNetwork(FlowNetworkSession session) =>
+      _transaction((db) => _flowNetworkSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

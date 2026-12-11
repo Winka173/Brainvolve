@@ -125,6 +125,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.sequenceEvolution => copy.sequenceEvolutionTitle,
     GameDefinition.multiAttribute => copy.multiAttributeTitle,
     GameDefinition.pipeConnect => copy.pipeConnectTitle,
+    GameDefinition.flowNetwork => copy.flowNetworkTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -250,6 +251,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.sequenceEvolution => copy.sequenceEvolutionPlay,
     GameDefinition.multiAttribute => copy.multiAttributePlay,
     GameDefinition.pipeConnect => copy.pipeConnectPlay,
+    GameDefinition.flowNetwork => copy.flowNetworkPlay,
   };
 }
 

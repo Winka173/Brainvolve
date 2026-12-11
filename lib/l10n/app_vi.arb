@@ -2841,5 +2841,20 @@
   "pipeConnectApart": "chưa nối",
   "pipeConnectHelp": "Mỗi lần chạm xoay ống 1/4 vòng theo chiều kim đồng hồ.",
   "pipeConnectReset": "Đặt lại ống",
-  "pipeConnectCheck": "Kiểm tra mạng"
+  "pipeConnectCheck": "Kiểm tra mạng",
+  "flowNetworkTitle": "Mạng nối cặp",
+  "flowNetworkPlay": "Nối các đầu giống nhau mà không cắt nhau",
+  "flowNetworkIntro": "Nối mỗi cặp đầu giống nhau bằng một đường qua các ô kề nhau. Các đường không được cắt nhau hay dùng chung ô. Chạm vào một đầu, rồi chạm từng ô đến đầu còn lại. Chạm vào một ô trên đường để cắt bớt.",
+  "flowNetworkResult": "Đã hoàn thành lượt nối cặp",
+  "flowNetworkScope": "{rounds} bảng · {size} × {size} · {pairs} cặp",
+  "flowNetworkPrompt": "Nối mọi cặp mà không cắt nhau",
+  "flowNetworkCorrect": "Mọi cặp đã được nối",
+  "flowNetworkIncorrect": "Còn cặp chưa nối",
+  "flowNetworkProgress": "Đã nối {joined}/{total} cặp",
+  "flowNetworkSelected": "đang vẽ {pair}",
+  "flowNetworkEnd": "đầu {pair}",
+  "flowNetworkPath": "đường {pair}",
+  "flowNetworkHelp": "Chạm vào một đầu để bắt đầu, rồi chạm các ô kề nhau.",
+  "flowNetworkClear": "Xóa các đường",
+  "flowNetworkCheck": "Kiểm tra đường"
 }

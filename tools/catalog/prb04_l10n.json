@@ -1,0 +1,92 @@
+{
+ "flowNetworkTitle": {
+  "en": "Flow Network",
+  "vi": "Mạng nối cặp"
+ },
+ "flowNetworkPlay": {
+  "en": "Join matching ends without crossing",
+  "vi": "Nối các đầu giống nhau mà không cắt nhau"
+ },
+ "flowNetworkIntro": {
+  "en": "Join each pair of matching ends with a path through neighbouring squares. Paths may not cross or share a square. Tap an end, then tap squares one by one to the other end. Tap a square on the path to cut it back.",
+  "vi": "Nối mỗi cặp đầu giống nhau bằng một đường qua các ô kề nhau. Các đường không được cắt nhau hay dùng chung ô. Chạm vào một đầu, rồi chạm từng ô đến đầu còn lại. Chạm vào một ô trên đường để cắt bớt."
+ },
+ "flowNetworkResult": {
+  "en": "Flow Network complete",
+  "vi": "Đã hoàn thành lượt nối cặp"
+ },
+ "flowNetworkScope": {
+  "en": "{rounds} boards · {size} by {size} · {pairs} pairs",
+  "vi": "{rounds} bảng · {size} × {size} · {pairs} cặp",
+  "args": [
+   "rounds",
+   "size",
+   "pairs"
+  ]
+ },
+ "flowNetworkPrompt": {
+  "en": "Join every pair without crossing",
+  "vi": "Nối mọi cặp mà không cắt nhau"
+ },
+ "flowNetworkCorrect": {
+  "en": "Every pair is joined",
+  "vi": "Mọi cặp đã được nối"
+ },
+ "flowNetworkIncorrect": {
+  "en": "Some pairs are not joined",
+  "vi": "Còn cặp chưa nối"
+ },
+ "flowNetworkProgress": {
+  "en": "{joined} of {total} pairs joined",
+  "vi": "Đã nối {joined}/{total} cặp",
+  "args": [
+   "joined",
+   "total"
+  ]
+ },
+ "flowNetworkSelected": {
+  "en": "drawing {pair}",
+  "vi": "đang vẽ {pair}",
+  "meta": {
+   "placeholders": {
+    "pair": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "flowNetworkEnd": {
+  "en": "{pair} end",
+  "vi": "đầu {pair}",
+  "meta": {
+   "placeholders": {
+    "pair": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "flowNetworkPath": {
+  "en": "{pair} path",
+  "vi": "đường {pair}",
+  "meta": {
+   "placeholders": {
+    "pair": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "flowNetworkHelp": {
+  "en": "Tap an end to start its path, then neighbouring squares.",
+  "vi": "Chạm vào một đầu để bắt đầu, rồi chạm các ô kề nhau."
+ },
+ "flowNetworkClear": {
+  "en": "Clear paths",
+  "vi": "Xóa các đường"
+ },
+ "flowNetworkCheck": {
+  "en": "Check paths",
+  "vi": "Kiểm tra đường"
+ }
+}

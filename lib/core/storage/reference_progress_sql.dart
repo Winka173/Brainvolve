@@ -818,6 +818,12 @@ final _pipeConnectSessions = _ReferenceSessions(
   const PipeConnectConflict(),
 );
 
+final _flowNetworkSessions = _ReferenceSessions(
+  FlowNetworkDeck.gameId,
+  FlowNetworkSession.decode,
+  const FlowNetworkConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
