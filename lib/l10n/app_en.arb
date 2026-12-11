@@ -7997,5 +7997,47 @@
         "type": "String"
       }
     }
+  },
+  "hiddenRuleTitle": "Hidden Rule",
+  "hiddenRulePlay": "Work out a rule from examples",
+  "hiddenRuleIntro": "Some cards follow a hidden rule about symbol, colour or count, and some break it. Work out the rule and choose the one new card that follows it.",
+  "hiddenRuleResult": "Hidden Rule complete",
+  "hiddenRuleScopeSingle": "{rounds} rules · one feature",
+  "@hiddenRuleScopeSingle": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "hiddenRuleScopeBoth": "{rounds} rules · two features together",
+  "@hiddenRuleScopeBoth": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "hiddenRuleScopeEither": "{rounds} rules · either of two features",
+  "@hiddenRuleScopeEither": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "hiddenRulePrompt": "Which new card follows the rule?",
+  "hiddenRuleFollowTitle": "Follow the rule",
+  "hiddenRuleBreakTitle": "Break the rule",
+  "hiddenRuleEvidence": "Follow the rule: {follow}. Break the rule: {breaks}.",
+  "@hiddenRuleEvidence": {
+    "placeholders": {
+      "follow": {
+        "type": "String"
+      },
+      "breaks": {
+        "type": "String"
+      }
+    }
   }
 }

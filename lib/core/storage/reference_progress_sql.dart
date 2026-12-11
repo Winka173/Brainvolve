@@ -788,6 +788,12 @@ final _gridTransformationSessions = _ReferenceSessions(
   const GridTransformationConflict(),
 );
 
+final _hiddenRuleSessions = _ReferenceSessions(
+  HiddenRuleDeck.gameId,
+  HiddenRuleSession.decode,
+  const HiddenRuleConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

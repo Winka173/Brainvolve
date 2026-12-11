@@ -1,0 +1,65 @@
+{
+ "hiddenRuleTitle": {
+  "en": "Hidden Rule",
+  "vi": "Quy tắc ẩn"
+ },
+ "hiddenRulePlay": {
+  "en": "Work out a rule from examples",
+  "vi": "Tìm quy tắc từ các ví dụ"
+ },
+ "hiddenRuleIntro": {
+  "en": "Some cards follow a hidden rule about symbol, colour or count, and some break it. Work out the rule and choose the one new card that follows it.",
+  "vi": "Một số thẻ theo một quy tắc ẩn về ký hiệu, màu hoặc số lượng, một số thẻ thì không. Hãy tìm quy tắc và chọn thẻ mới duy nhất tuân theo nó."
+ },
+ "hiddenRuleResult": {
+  "en": "Hidden Rule complete",
+  "vi": "Đã hoàn thành lượt quy tắc ẩn"
+ },
+ "hiddenRuleScopeSingle": {
+  "en": "{rounds} rules · one feature",
+  "vi": "{rounds} quy tắc · một đặc điểm",
+  "args": [
+   "rounds"
+  ]
+ },
+ "hiddenRuleScopeBoth": {
+  "en": "{rounds} rules · two features together",
+  "vi": "{rounds} quy tắc · hai đặc điểm cùng lúc",
+  "args": [
+   "rounds"
+  ]
+ },
+ "hiddenRuleScopeEither": {
+  "en": "{rounds} rules · either of two features",
+  "vi": "{rounds} quy tắc · một trong hai đặc điểm",
+  "args": [
+   "rounds"
+  ]
+ },
+ "hiddenRulePrompt": {
+  "en": "Which new card follows the rule?",
+  "vi": "Thẻ mới nào tuân theo quy tắc?"
+ },
+ "hiddenRuleFollowTitle": {
+  "en": "Follow the rule",
+  "vi": "Theo quy tắc"
+ },
+ "hiddenRuleBreakTitle": {
+  "en": "Break the rule",
+  "vi": "Không theo quy tắc"
+ },
+ "hiddenRuleEvidence": {
+  "en": "Follow the rule: {follow}. Break the rule: {breaks}.",
+  "vi": "Theo quy tắc: {follow}. Không theo quy tắc: {breaks}.",
+  "meta": {
+   "placeholders": {
+    "follow": {
+     "type": "String"
+    },
+    "breaks": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

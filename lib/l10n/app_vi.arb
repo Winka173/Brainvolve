@@ -2777,5 +2777,16 @@
   "gridTransformationPrompt": "Quy tắc biến lưới cuối thành gì?",
   "gridTransformationEmpty": "trống",
   "gridTransformationExample": "Ví dụ {index}: {input} thành {output}.",
-  "gridTransformationTest": "Lưới cuối: {input}."
+  "gridTransformationTest": "Lưới cuối: {input}.",
+  "hiddenRuleTitle": "Quy tắc ẩn",
+  "hiddenRulePlay": "Tìm quy tắc từ các ví dụ",
+  "hiddenRuleIntro": "Một số thẻ theo một quy tắc ẩn về ký hiệu, màu hoặc số lượng, một số thẻ thì không. Hãy tìm quy tắc và chọn thẻ mới duy nhất tuân theo nó.",
+  "hiddenRuleResult": "Đã hoàn thành lượt quy tắc ẩn",
+  "hiddenRuleScopeSingle": "{rounds} quy tắc · một đặc điểm",
+  "hiddenRuleScopeBoth": "{rounds} quy tắc · hai đặc điểm cùng lúc",
+  "hiddenRuleScopeEither": "{rounds} quy tắc · một trong hai đặc điểm",
+  "hiddenRulePrompt": "Thẻ mới nào tuân theo quy tắc?",
+  "hiddenRuleFollowTitle": "Theo quy tắc",
+  "hiddenRuleBreakTitle": "Không theo quy tắc",
+  "hiddenRuleEvidence": "Theo quy tắc: {follow}. Không theo quy tắc: {breaks}."
 }

@@ -69,9 +69,9 @@ class _FlashCompareScreenState extends State<FlashCompareScreen> {
             final cards = Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                _Card(pair.left),
+                FlashCardView(pair.left),
                 const SizedBox(width: 14),
-                _Card(pair.right),
+                FlashCardView(pair.right),
               ],
             );
             final exposure = pair.exposureMs;
@@ -145,8 +145,8 @@ String cardName(AppLocalizations copy, FlashCard card) => copy.flashCompareCard(
   shapeWord(copy, card.shape),
 );
 
-class _Card extends StatelessWidget {
-  const _Card(this.card);
+class FlashCardView extends StatelessWidget {
+  const FlashCardView(this.card, {super.key});
 
   final FlashCard card;
 

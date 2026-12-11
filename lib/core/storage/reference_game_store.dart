@@ -5701,6 +5701,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _gridTransformationSessions.discard(db, session));
 
   @override
+  Future<HiddenRuleSession?> activeHiddenRule() async =>
+      _hiddenRuleSessions.active(await _connect());
+
+  @override
+  Future<HiddenRuleSession?> latestHiddenRule() async =>
+      _hiddenRuleSessions.latest(await _connect());
+
+  @override
+  Future<HiddenRuleSession> startHiddenRule({
+    required int seed,
+    required HiddenRuleTier tier,
+  }) => _transaction(
+    (db) => _hiddenRuleSessions.begin(
+      db,
+      (id) => HiddenRuleSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<HiddenRuleSession> saveHiddenRule(
+    HiddenRuleSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _hiddenRuleSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<HiddenRuleSession> saveHiddenRuleTime(
+    HiddenRuleSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _hiddenRuleSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardHiddenRule(HiddenRuleSession session) =>
+      _transaction((db) => _hiddenRuleSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 
