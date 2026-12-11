@@ -8728,5 +8728,126 @@
   },
   "bridgeBuilderHelp": "Each tap on a pair adds a bridge, up to two, then removes them.",
   "bridgeBuilderClear": "Remove all bridges",
-  "bridgeBuilderCheck": "Check bridges"
+  "bridgeBuilderCheck": "Check bridges",
+  "circuitPuzzleTitle": "Circuit Puzzle",
+  "circuitPuzzlePlay": "Set switches so each lamp shows its target",
+  "circuitPuzzleIntro": "Switches feed a small abstract circuit of gates. AND is on when both inputs are on, OR when either is, XOR when exactly one is, and NOT flips its input. Set the switches so every lamp is on or off as asked.",
+  "circuitPuzzleResult": "Circuit Puzzle complete",
+  "circuitPuzzleSummary": "{correct} of {rounds} circuits set",
+  "@circuitPuzzleSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "circuitPuzzleScope": "{rounds} circuits · {switches} switches · {gates} gates · {lamps} lamps",
+  "@circuitPuzzleScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "switches": {
+        "type": "int"
+      },
+      "gates": {
+        "type": "int"
+      },
+      "lamps": {
+        "type": "int"
+      }
+    }
+  },
+  "circuitPuzzlePrompt": "Make every lamp match its target",
+  "circuitPuzzleCorrect": "Every lamp is right",
+  "circuitPuzzleIncorrect": "A lamp is wrong",
+  "circuitPuzzleGatesTitle": "Gates",
+  "circuitPuzzleLampsTitle": "Lamps",
+  "circuitPuzzleGate": "{name} = {expression}",
+  "@circuitPuzzleGate": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "expression": {
+        "type": "String"
+      }
+    }
+  },
+  "circuitPuzzleAnd": "{a} AND {b}",
+  "@circuitPuzzleAnd": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "circuitPuzzleOr": "{a} OR {b}",
+  "@circuitPuzzleOr": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "circuitPuzzleXor": "{a} XOR {b}",
+  "@circuitPuzzleXor": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "circuitPuzzleNot": "NOT {a}",
+  "@circuitPuzzleNot": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "circuitPuzzleLamp": "Lamp {index} shows {wire}, must be {target}, now {now}",
+  "@circuitPuzzleLamp": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "wire": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      }
+    }
+  },
+  "circuitPuzzleOn": "on",
+  "circuitPuzzleOff": "off",
+  "circuitPuzzleSwitch": "Switch {name}: {state}",
+  "@circuitPuzzleSwitch": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "circuitPuzzleHelp": "Tap a switch to flip it. Lamps update as you go.",
+  "circuitPuzzleCheck": "Check circuit"
 }

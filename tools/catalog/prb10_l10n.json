@@ -1,0 +1,173 @@
+{
+ "circuitPuzzleTitle": {
+  "en": "Circuit Puzzle",
+  "vi": "Mạch logic"
+ },
+ "circuitPuzzlePlay": {
+  "en": "Set switches so each lamp shows its target",
+  "vi": "Bật tắt công tắc để mỗi đèn đúng yêu cầu"
+ },
+ "circuitPuzzleIntro": {
+  "en": "Switches feed a small abstract circuit of gates. AND is on when both inputs are on, OR when either is, XOR when exactly one is, and NOT flips its input. Set the switches so every lamp is on or off as asked.",
+  "vi": "Các công tắc đi vào một mạch trừu tượng gồm các cổng. AND bật khi cả hai đầu vào bật, OR khi có ít nhất một, XOR khi đúng một, còn NOT đảo đầu vào. Hãy đặt công tắc để mỗi đèn bật hoặc tắt như yêu cầu."
+ },
+ "circuitPuzzleResult": {
+  "en": "Circuit Puzzle complete",
+  "vi": "Đã hoàn thành lượt mạch logic"
+ },
+ "circuitPuzzleSummary": {
+  "en": "{correct} of {rounds} circuits set",
+  "vi": "Đặt đúng {correct}/{rounds} mạch",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "circuitPuzzleScope": {
+  "en": "{rounds} circuits · {switches} switches · {gates} gates · {lamps} lamps",
+  "vi": "{rounds} mạch · {switches} công tắc · {gates} cổng · {lamps} đèn",
+  "args": [
+   "rounds",
+   "switches",
+   "gates",
+   "lamps"
+  ]
+ },
+ "circuitPuzzlePrompt": {
+  "en": "Make every lamp match its target",
+  "vi": "Làm mọi đèn đúng yêu cầu"
+ },
+ "circuitPuzzleCorrect": {
+  "en": "Every lamp is right",
+  "vi": "Mọi đèn đều đúng"
+ },
+ "circuitPuzzleIncorrect": {
+  "en": "A lamp is wrong",
+  "vi": "Có đèn sai"
+ },
+ "circuitPuzzleGatesTitle": {
+  "en": "Gates",
+  "vi": "Các cổng"
+ },
+ "circuitPuzzleLampsTitle": {
+  "en": "Lamps",
+  "vi": "Các đèn"
+ },
+ "circuitPuzzleGate": {
+  "en": "{name} = {expression}",
+  "vi": "{name} = {expression}",
+  "meta": {
+   "placeholders": {
+    "name": {
+     "type": "String"
+    },
+    "expression": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "circuitPuzzleAnd": {
+  "en": "{a} AND {b}",
+  "vi": "{a} AND {b}",
+  "meta": {
+   "placeholders": {
+    "a": {
+     "type": "String"
+    },
+    "b": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "circuitPuzzleOr": {
+  "en": "{a} OR {b}",
+  "vi": "{a} OR {b}",
+  "meta": {
+   "placeholders": {
+    "a": {
+     "type": "String"
+    },
+    "b": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "circuitPuzzleXor": {
+  "en": "{a} XOR {b}",
+  "vi": "{a} XOR {b}",
+  "meta": {
+   "placeholders": {
+    "a": {
+     "type": "String"
+    },
+    "b": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "circuitPuzzleNot": {
+  "en": "NOT {a}",
+  "vi": "NOT {a}",
+  "meta": {
+   "placeholders": {
+    "a": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "circuitPuzzleLamp": {
+  "en": "Lamp {index} shows {wire}, must be {target}, now {now}",
+  "vi": "Đèn {index} theo {wire}, cần {target}, đang {now}",
+  "meta": {
+   "placeholders": {
+    "index": {
+     "type": "int"
+    },
+    "wire": {
+     "type": "String"
+    },
+    "target": {
+     "type": "String"
+    },
+    "now": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "circuitPuzzleOn": {
+  "en": "on",
+  "vi": "bật"
+ },
+ "circuitPuzzleOff": {
+  "en": "off",
+  "vi": "tắt"
+ },
+ "circuitPuzzleSwitch": {
+  "en": "Switch {name}: {state}",
+  "vi": "Công tắc {name}: {state}",
+  "meta": {
+   "placeholders": {
+    "name": {
+     "type": "String"
+    },
+    "state": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "circuitPuzzleHelp": {
+  "en": "Tap a switch to flip it. Lamps update as you go.",
+  "vi": "Chạm vào công tắc để bật hoặc tắt. Đèn thay đổi ngay."
+ },
+ "circuitPuzzleCheck": {
+  "en": "Check circuit",
+  "vi": "Kiểm tra mạch"
+ }
+}

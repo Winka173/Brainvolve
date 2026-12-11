@@ -357,6 +357,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.resourcePlanner ||
       GameDefinition.routeOptimizer ||
       GameDefinition.bridgeBuilder ||
+      GameDefinition.circuitPuzzle ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

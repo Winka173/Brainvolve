@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred three premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 27 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred four premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 26 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -96,6 +96,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | PRB07 | Problem solving | Resource Planner | Premium, locked | Give every door to a helper holding its key without exceeding any helper's load. |
 | PRB08 | Problem solving | Route Optimizer | Premium, locked | Build the cheapest route between two places on a weighted map, through a checkpoint in Advanced. |
 | PRB09 | Problem solving | Bridge Builder | Premium, locked | Link numbered islands with straight bridges that never cross, so every island is joined. |
+| PRB10 | Problem solving | Circuit Puzzle | Premium, locked | Set switches so an abstract gate circuit lights each lamp as required. |
 | PRB01 | Problem solving | Tower of Hanoi | Free | Transfer three, four or five disks under strict size rules, with exact undo recovery and scores based on efficiency. |
 | PAT02 | Patterns | Shape Sequence | Free | Choose the next tile in a stated repeating rhythm by comparing its shape, count and optional fill. |
 | PAT03 | Patterns | Color Pattern | Premium, locked | Find the hidden token in a row that repeats one group of colour-and-symbol tokens. |
@@ -694,6 +695,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## PRB10 Circuit Puzzle
+
+- Lettered switches feed a small abstract circuit of AND, OR, XOR and NOT gates, written as expressions, and each lamp shows one gate and must end on or off. The player flips switches and sees the lamps update, then checks. Starter, Standard and Advanced use 5, 6 and 6 circuits with 2, 3 and 4 switches, 1, 3 and 5 gates and 1, 2 and 2 lamps. Gates read only switches or earlier gates, so every circuit simulates deterministically. Each circuit has a planted working setting, and all switches off never works. Above Starter, all switches on never works, at most half of all settings work, and every switch changes some lamp. [Truth-table oracle](../test/circuit_puzzle_rules_test.dart)
+- A screen reader hears every gate, every lamp's target and current state, and every switch. Score v1 is the percentage of circuits set correctly. v18 restores switch settings. [Transfer](../test/circuit_puzzle_storage_test.dart)
+- Chrome simulated every switch setting of six announced five-gate Advanced circuits, set the switches to a working one, flipped one by keyboard, and scored 83/100 after one deliberately wrong setting. Reload restored the settings. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Working circuit](audit-evidence/preview-circuit-puzzle-correct-en.png)
 
 ## PRB09 Bridge Builder
 

@@ -207,6 +207,7 @@ import '../../games/problem_solving/unblock_rules.dart';
 import '../../games/problem_solving/resource_planner_rules.dart';
 import '../../games/problem_solving/route_optimizer_rules.dart';
 import '../../games/problem_solving/bridge_builder_rules.dart';
+import '../../games/problem_solving/circuit_puzzle_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -241,6 +242,7 @@ import '../../games/problem_solving/unblock_session.dart';
 import '../../games/problem_solving/resource_planner_session.dart';
 import '../../games/problem_solving/route_optimizer_session.dart';
 import '../../games/problem_solving/bridge_builder_session.dart';
+import '../../games/problem_solving/circuit_puzzle_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -571,6 +573,7 @@ final class MemorySqlStore
       resourcePlannerSessions: await _resourcePlannerSessions.export(db),
       routeOptimizerSessions: await _routeOptimizerSessions.export(db),
       bridgeBuilderSessions: await _bridgeBuilderSessions.export(db),
+      circuitPuzzleSessions: await _circuitPuzzleSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -1197,6 +1200,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<BridgeBuilderSession>,
     );
+    final circuitPuzzle = await _circuitPuzzleSessions.restore(
+      db,
+      backup.circuitPuzzleSessions,
+      mode,
+      _shouldAdvanceOrdered<CircuitPuzzleSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1502,6 +1511,7 @@ final class MemorySqlStore
       resourcePlanner,
       routeOptimizer,
       bridgeBuilder,
+      circuitPuzzle,
       dual,
       assessment,
     ];

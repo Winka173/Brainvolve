@@ -854,6 +854,12 @@ final _bridgeBuilderSessions = _ReferenceSessions(
   const BridgeBuilderConflict(),
 );
 
+final _circuitPuzzleSessions = _ReferenceSessions(
+  CircuitPuzzleDeck.gameId,
+  CircuitPuzzleSession.decode,
+  const CircuitPuzzleConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

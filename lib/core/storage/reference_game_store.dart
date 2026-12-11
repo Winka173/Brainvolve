@@ -6321,6 +6321,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _bridgeBuilderSessions.discard(db, session));
 
   @override
+  Future<CircuitPuzzleSession?> activeCircuitPuzzle() async =>
+      _circuitPuzzleSessions.active(await _connect());
+
+  @override
+  Future<CircuitPuzzleSession?> latestCircuitPuzzle() async =>
+      _circuitPuzzleSessions.latest(await _connect());
+
+  @override
+  Future<CircuitPuzzleSession> startCircuitPuzzle({
+    required int seed,
+    required CircuitPuzzleTier tier,
+  }) => _transaction(
+    (db) => _circuitPuzzleSessions.begin(
+      db,
+      (id) => CircuitPuzzleSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<CircuitPuzzleSession> saveCircuitPuzzle(
+    CircuitPuzzleSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _circuitPuzzleSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<CircuitPuzzleSession> saveCircuitPuzzleTime(
+    CircuitPuzzleSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _circuitPuzzleSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardCircuitPuzzle(CircuitPuzzleSession session) =>
+      _transaction((db) => _circuitPuzzleSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 
