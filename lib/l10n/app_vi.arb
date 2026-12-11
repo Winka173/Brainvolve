@@ -2671,5 +2671,17 @@
   "reflexSwitchSize": "độ lớn",
   "reflexSwitchParity": "chẵn lẻ",
   "reflexSwitchFirst": "Nhỏ · Lẻ",
-  "reflexSwitchSecond": "Lớn · Chẵn"
+  "reflexSwitchSecond": "Lớn · Chẵn",
+  "colorPatternTitle": "Mẫu màu",
+  "colorPatternPlay": "Hoàn thành mẫu màu lặp lại",
+  "colorPatternIntro": "Mỗi hàng lặp lại một nhóm thẻ, xuất hiện ít nhất hai lần. Hãy tìm thẻ bị ẩn sau dấu hỏi. Màu và ký hiệu luôn khớp nhau nên chỉ cần một dấu hiệu.",
+  "colorPatternResult": "Đã hoàn thành lượt mẫu màu",
+  "colorPatternSummary": "Hoàn thành đúng {correct}/{rounds} mẫu",
+  "colorPatternScope": "{rounds} hàng · {length} thẻ · nhóm tối đa {unit} thẻ",
+  "colorPatternPrompt": "Thẻ nào hoàn thành mẫu?",
+  "colorPatternCorrect": "Đã hoàn thành mẫu",
+  "colorPatternIncorrect": "Thẻ đó phá vỡ mẫu",
+  "colorPatternBlank": "thẻ bị ẩn",
+  "colorPatternRow": "Mẫu, từ trái sang phải: {tokens}",
+  "colorPatternAnswer": "Thẻ bị ẩn là {token}."
 }

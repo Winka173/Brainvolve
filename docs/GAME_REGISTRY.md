@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Eighty-three premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 47 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. Eighty-four premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 46 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -91,6 +91,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | PRB02 | Problem solving | Water Sort | Free | Shape-coded tubes, reversible legal pours, a fixed practice board, three tiers and saved board and undo history. |
 | PRB01 | Problem solving | Tower of Hanoi | Free | Transfer three, four or five disks under strict size rules, with exact undo recovery and scores based on efficiency. |
 | PAT02 | Patterns | Shape Sequence | Free | Choose the next tile in a stated repeating rhythm by comparing its shape, count and optional fill. |
+| PAT03 | Patterns | Color Pattern | Premium, locked | Find the hidden token in a row that repeats one group of colour-and-symbol tokens. |
 | MUL09 | Multitasking | Task Switching | Free | Classify numbers under two explicitly cued rules with separate accuracy for changed and repeated rules. |
 | LAN02 | Language | Anagram | Free | Rearrange every letter in a scrambled tray and accept each intended word of the same grapheme multiset. |
 | MEM04 | Memory | Object Recall | Premium, locked | Study exact illustrated objects, then select them from a mix of familiar and near-match choices. |
@@ -674,6 +675,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## PAT03 Color Pattern
+
+- A row repeats one group of tokens and shows it at least twice. Each token pairs a colour with a symbol, so colour and shape are redundant cues. One token is hidden, and the player chooses it. The stated grammar is a repeated group of at most 2, 3 or 4 tokens in Starter, Standard and Advanced, over 8, 10 and 12 rows of 8, 9 and 12 tokens from a palette of 3, 4 and 4, with 3, 4 and 4 choices. Groups use at least two tokens and never repeat a shorter group. The generator keeps a row only when exactly one choice completes it under the grammar, and the hidden position covers every slot. [Period oracle](../test/color_pattern_rules_test.dart)
+- Score v1 is the percentage of rows completed. Review shows the hidden token. A screen reader hears the row with the hidden position named. v18 restores answered rows and the open row. [Transfer](../test/color_pattern_storage_test.dart)
+- Chrome checked every choice in twelve announced Advanced rows against the grammar, found exactly one completion each time, chose one by keyboard and scored 92/100 after a deliberate miss. Reload restored the reviewed row. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Completed row](audit-evidence/preview-color-pattern-correct-en.png)
 
 ## SPD10 Reflex Switch
 

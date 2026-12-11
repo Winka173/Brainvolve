@@ -5193,6 +5193,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _reflexSwitchSessions.discard(db, session));
 
   @override
+  Future<ColorPatternSession?> activeColorPattern() async =>
+      _colorPatternSessions.active(await _connect());
+
+  @override
+  Future<ColorPatternSession?> latestColorPattern() async =>
+      _colorPatternSessions.latest(await _connect());
+
+  @override
+  Future<ColorPatternSession> startColorPattern({
+    required int seed,
+    required ColorPatternTier tier,
+  }) => _transaction(
+    (db) => _colorPatternSessions.begin(
+      db,
+      (id) => ColorPatternSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<ColorPatternSession> saveColorPattern(
+    ColorPatternSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _colorPatternSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<ColorPatternSession> saveColorPatternTime(
+    ColorPatternSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _colorPatternSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardColorPattern(ColorPatternSession session) =>
+      _transaction((db) => _colorPatternSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

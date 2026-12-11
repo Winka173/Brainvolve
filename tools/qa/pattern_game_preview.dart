@@ -1,0 +1,18 @@
+import 'package:cognivia/games/patterns/color_pattern_screen.dart';
+
+import 'premium_game_preview.dart';
+
+void main() => runPremiumGamePreview(
+  configuredGame: const String.fromEnvironment(
+    'QA_PATTERN_GAME',
+    defaultValue: 'PAT03',
+  ),
+  buildGame: (store, game) => switch (game) {
+    'PAT03' => ColorPatternScreen(initialSeed: 61, store: store),
+    _ => throw ArgumentError.value(
+      game,
+      'game',
+      'Unknown pattern preview game',
+    ),
+  },
+);

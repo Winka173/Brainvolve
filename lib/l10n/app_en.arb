@@ -7509,5 +7509,54 @@
   "reflexSwitchSize": "size",
   "reflexSwitchParity": "parity",
   "reflexSwitchFirst": "Low · Odd",
-  "reflexSwitchSecond": "High · Even"
+  "reflexSwitchSecond": "High · Even",
+  "colorPatternTitle": "Color Pattern",
+  "colorPatternPlay": "Complete a repeating colour pattern",
+  "colorPatternIntro": "Each row repeats one group of tokens, shown at least twice. Find the token hidden behind the question mark. Colour and symbol always agree, so either cue is enough.",
+  "colorPatternResult": "Color Pattern complete",
+  "colorPatternSummary": "{correct} of {rounds} patterns completed",
+  "@colorPatternSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "colorPatternScope": "{rounds} rows · {length} tokens · groups of up to {unit}",
+  "@colorPatternScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "int"
+      }
+    }
+  },
+  "colorPatternPrompt": "Which token completes the pattern?",
+  "colorPatternCorrect": "Pattern complete",
+  "colorPatternIncorrect": "That token breaks the pattern",
+  "colorPatternBlank": "hidden token",
+  "colorPatternRow": "Pattern, left to right: {tokens}",
+  "@colorPatternRow": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
+  "colorPatternAnswer": "The hidden token is the {token}.",
+  "@colorPatternAnswer": {
+    "placeholders": {
+      "token": {
+        "type": "String"
+      }
+    }
+  }
 }

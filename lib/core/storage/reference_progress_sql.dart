@@ -734,6 +734,12 @@ final _reflexSwitchSessions = _ReferenceSessions(
   const ReflexSwitchConflict(),
 );
 
+final _colorPatternSessions = _ReferenceSessions(
+  ColorPatternDeck.gameId,
+  ColorPatternSession.decode,
+  const ColorPatternConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

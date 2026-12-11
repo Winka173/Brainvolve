@@ -90,6 +90,7 @@ import '../speed/speed_decision_session.dart';
 import '../speed/number_rush_session.dart';
 import '../speed/direction_rush_session.dart';
 import '../speed/reflex_switch_session.dart';
+import '../patterns/color_pattern_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -196,4 +197,5 @@ abstract interface class ExpansionGameStore
         SpeedDecisionStore,
         NumberRushStore,
         DirectionRushStore,
-        ReflexSwitchStore {}
+        ReflexSwitchStore,
+        ColorPatternStore {}

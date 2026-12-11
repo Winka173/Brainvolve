@@ -94,6 +94,7 @@ import '../speed/speed_decision_rules.dart';
 import '../speed/number_rush_rules.dart';
 import '../speed/direction_rush_rules.dart';
 import '../speed/reflex_switch_rules.dart';
+import '../patterns/color_pattern_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1202,6 +1203,16 @@ enum GameDefinition {
     generatorVersion: ReflexSwitchDeck.generatorVersion,
     scoreVersion: ReflexSwitchRun.scoreVersion,
     cues: {GameCue.number, GameCue.word, GameCue.shape},
+    dailyTraining: false,
+  ),
+  colorPattern(
+    ColorPatternDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.patterns,
+    secondary: {SkillAxis.logic},
+    generatorVersion: ColorPatternDeck.generatorVersion,
+    scoreVersion: ColorPatternRun.scoreVersion,
+    cues: {GameCue.color, GameCue.shape},
     dailyTraining: false,
   );
 

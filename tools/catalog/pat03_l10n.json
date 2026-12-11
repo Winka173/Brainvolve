@@ -1,0 +1,73 @@
+{
+ "colorPatternTitle": {
+  "en": "Color Pattern",
+  "vi": "Mẫu màu"
+ },
+ "colorPatternPlay": {
+  "en": "Complete a repeating colour pattern",
+  "vi": "Hoàn thành mẫu màu lặp lại"
+ },
+ "colorPatternIntro": {
+  "en": "Each row repeats one group of tokens, shown at least twice. Find the token hidden behind the question mark. Colour and symbol always agree, so either cue is enough.",
+  "vi": "Mỗi hàng lặp lại một nhóm thẻ, xuất hiện ít nhất hai lần. Hãy tìm thẻ bị ẩn sau dấu hỏi. Màu và ký hiệu luôn khớp nhau nên chỉ cần một dấu hiệu."
+ },
+ "colorPatternResult": {
+  "en": "Color Pattern complete",
+  "vi": "Đã hoàn thành lượt mẫu màu"
+ },
+ "colorPatternSummary": {
+  "en": "{correct} of {rounds} patterns completed",
+  "vi": "Hoàn thành đúng {correct}/{rounds} mẫu",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "colorPatternScope": {
+  "en": "{rounds} rows · {length} tokens · groups of up to {unit}",
+  "vi": "{rounds} hàng · {length} thẻ · nhóm tối đa {unit} thẻ",
+  "args": [
+   "rounds",
+   "length",
+   "unit"
+  ]
+ },
+ "colorPatternPrompt": {
+  "en": "Which token completes the pattern?",
+  "vi": "Thẻ nào hoàn thành mẫu?"
+ },
+ "colorPatternCorrect": {
+  "en": "Pattern complete",
+  "vi": "Đã hoàn thành mẫu"
+ },
+ "colorPatternIncorrect": {
+  "en": "That token breaks the pattern",
+  "vi": "Thẻ đó phá vỡ mẫu"
+ },
+ "colorPatternBlank": {
+  "en": "hidden token",
+  "vi": "thẻ bị ẩn"
+ },
+ "colorPatternRow": {
+  "en": "Pattern, left to right: {tokens}",
+  "vi": "Mẫu, từ trái sang phải: {tokens}",
+  "meta": {
+   "placeholders": {
+    "tokens": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "colorPatternAnswer": {
+  "en": "The hidden token is the {token}.",
+  "vi": "Thẻ bị ẩn là {token}.",
+  "meta": {
+   "placeholders": {
+    "token": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}
