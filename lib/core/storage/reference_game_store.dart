@@ -6151,6 +6151,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _unblockSessions.discard(db, session));
 
   @override
+  Future<ResourcePlannerSession?> activeResourcePlanner() async =>
+      _resourcePlannerSessions.active(await _connect());
+
+  @override
+  Future<ResourcePlannerSession?> latestResourcePlanner() async =>
+      _resourcePlannerSessions.latest(await _connect());
+
+  @override
+  Future<ResourcePlannerSession> startResourcePlanner({
+    required int seed,
+    required ResourcePlannerTier tier,
+  }) => _transaction(
+    (db) => _resourcePlannerSessions.begin(
+      db,
+      (id) => ResourcePlannerSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<ResourcePlannerSession> saveResourcePlanner(
+    ResourcePlannerSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) =>
+          _resourcePlannerSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<ResourcePlannerSession> saveResourcePlannerTime(
+    ResourcePlannerSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) =>
+          _resourcePlannerSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardResourcePlanner(ResourcePlannerSession session) =>
+      _transaction((db) => _resourcePlannerSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

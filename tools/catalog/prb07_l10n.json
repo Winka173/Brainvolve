@@ -1,0 +1,126 @@
+{
+ "resourcePlannerTitle": {
+  "en": "Resource Planner",
+  "vi": "Lập kế hoạch nguồn lực"
+ },
+ "resourcePlannerPlay": {
+  "en": "Give every door a helper with the right key",
+  "vi": "Giao mỗi cửa cho người có đúng chìa"
+ },
+ "resourcePlannerIntro": {
+  "en": "Each door needs one key. Each helper carries some keys and can open only a set number of doors. Tap a door to pass it to the next helper with its key, so that every door is opened and nobody takes too many.",
+  "vi": "Mỗi cửa cần một chìa. Mỗi người giữ một số chìa và chỉ mở được một số cửa nhất định. Chạm vào cửa để giao cho người tiếp theo có chìa đó, sao cho mọi cửa đều được mở và không ai nhận quá nhiều."
+ },
+ "resourcePlannerResult": {
+  "en": "Resource Planner complete",
+  "vi": "Đã hoàn thành lượt lập kế hoạch"
+ },
+ "resourcePlannerSummary": {
+  "en": "{correct} of {rounds} plans work",
+  "vi": "{correct}/{rounds} kế hoạch khả thi",
+  "args": [
+   "correct",
+   "rounds"
+  ]
+ },
+ "resourcePlannerScope": {
+  "en": "{rounds} plans · {doors} doors · {helpers} helpers",
+  "vi": "{rounds} kế hoạch · {doors} cửa · {helpers} người",
+  "args": [
+   "rounds",
+   "doors",
+   "helpers"
+  ]
+ },
+ "resourcePlannerPrompt": {
+  "en": "Open every door without overloading anyone",
+  "vi": "Mở mọi cửa mà không ai quá tải"
+ },
+ "resourcePlannerCorrect": {
+  "en": "Every door is opened",
+  "vi": "Mọi cửa đã được mở"
+ },
+ "resourcePlannerIncorrect": {
+  "en": "That plan does not work",
+  "vi": "Kế hoạch này chưa khả thi"
+ },
+ "resourcePlannerHelpersTitle": {
+  "en": "Helpers: keys and doors taken",
+  "vi": "Người giúp: chìa và số cửa đã nhận"
+ },
+ "resourcePlannerDoorsTitle": {
+  "en": "Doors",
+  "vi": "Các cửa"
+ },
+ "resourcePlannerKey": {
+  "en": "{token} key",
+  "vi": "chìa {token}",
+  "meta": {
+   "placeholders": {
+    "token": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "resourcePlannerHelper": {
+  "en": "Helper {index}",
+  "vi": "Người {index}",
+  "args": [
+   "index"
+  ]
+ },
+ "resourcePlannerHelperText": {
+  "en": "{helper} carries {keys}, has {taken} of {load} doors",
+  "vi": "{helper} giữ {keys}, đã nhận {taken}/{load} cửa",
+  "meta": {
+   "placeholders": {
+    "helper": {
+     "type": "String"
+    },
+    "keys": {
+     "type": "String"
+    },
+    "taken": {
+     "type": "int"
+    },
+    "load": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "resourcePlannerDoor": {
+  "en": "Door {index} needs {key}, given to {helper}",
+  "vi": "Cửa {index} cần {key}, giao cho {helper}",
+  "meta": {
+   "placeholders": {
+    "index": {
+     "type": "int"
+    },
+    "key": {
+     "type": "String"
+    },
+    "helper": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "resourcePlannerNobody": {
+  "en": "nobody",
+  "vi": "chưa ai"
+ },
+ "resourcePlannerHelp": {
+  "en": "Each tap passes the door to the next helper with its key.",
+  "vi": "Mỗi lần chạm giao cửa cho người tiếp theo có chìa đó."
+ },
+ "resourcePlannerClear": {
+  "en": "Clear plan",
+  "vi": "Xóa kế hoạch"
+ },
+ "resourcePlannerCheck": {
+  "en": "Check plan",
+  "vi": "Kiểm tra kế hoạch"
+ }
+}

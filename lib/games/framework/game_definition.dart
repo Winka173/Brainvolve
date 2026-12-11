@@ -111,6 +111,7 @@ import '../problem_solving/pipe_connect_rules.dart';
 import '../problem_solving/flow_network_rules.dart';
 import '../problem_solving/sokoban_rules.dart';
 import '../problem_solving/unblock_rules.dart';
+import '../problem_solving/resource_planner_rules.dart';
 import '../memory/symbol_recall_rules.dart';
 import '../memory/object_recall_rules.dart';
 import '../memory/reverse_sequence_rules.dart';
@@ -1389,6 +1390,16 @@ enum GameDefinition {
     generatorVersion: UnblockDeck.generatorVersion,
     scoreVersion: UnblockRun.scoreVersion,
     cues: {GameCue.position, GameCue.number},
+    dailyTraining: false,
+  ),
+  resourcePlanner(
+    ResourcePlannerDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.problemSolving,
+    secondary: {SkillAxis.logic},
+    generatorVersion: ResourcePlannerDeck.generatorVersion,
+    scoreVersion: ResourcePlannerRun.scoreVersion,
+    cues: {GameCue.color, GameCue.shape, GameCue.number},
     dailyTraining: false,
   );
 

@@ -8476,5 +8476,90 @@
       }
     }
   },
-  "unblockHelp": "Arrow keys slide the selected block."
+  "unblockHelp": "Arrow keys slide the selected block.",
+  "resourcePlannerTitle": "Resource Planner",
+  "resourcePlannerPlay": "Give every door a helper with the right key",
+  "resourcePlannerIntro": "Each door needs one key. Each helper carries some keys and can open only a set number of doors. Tap a door to pass it to the next helper with its key, so that every door is opened and nobody takes too many.",
+  "resourcePlannerResult": "Resource Planner complete",
+  "resourcePlannerSummary": "{correct} of {rounds} plans work",
+  "@resourcePlannerSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "resourcePlannerScope": "{rounds} plans · {doors} doors · {helpers} helpers",
+  "@resourcePlannerScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "doors": {
+        "type": "int"
+      },
+      "helpers": {
+        "type": "int"
+      }
+    }
+  },
+  "resourcePlannerPrompt": "Open every door without overloading anyone",
+  "resourcePlannerCorrect": "Every door is opened",
+  "resourcePlannerIncorrect": "That plan does not work",
+  "resourcePlannerHelpersTitle": "Helpers: keys and doors taken",
+  "resourcePlannerDoorsTitle": "Doors",
+  "resourcePlannerKey": "{token} key",
+  "@resourcePlannerKey": {
+    "placeholders": {
+      "token": {
+        "type": "String"
+      }
+    }
+  },
+  "resourcePlannerHelper": "Helper {index}",
+  "@resourcePlannerHelper": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "resourcePlannerHelperText": "{helper} carries {keys}, has {taken} of {load} doors",
+  "@resourcePlannerHelperText": {
+    "placeholders": {
+      "helper": {
+        "type": "String"
+      },
+      "keys": {
+        "type": "String"
+      },
+      "taken": {
+        "type": "int"
+      },
+      "load": {
+        "type": "int"
+      }
+    }
+  },
+  "resourcePlannerDoor": "Door {index} needs {key}, given to {helper}",
+  "@resourcePlannerDoor": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "key": {
+        "type": "String"
+      },
+      "helper": {
+        "type": "String"
+      }
+    }
+  },
+  "resourcePlannerNobody": "nobody",
+  "resourcePlannerHelp": "Each tap passes the door to the next helper with its key.",
+  "resourcePlannerClear": "Clear plan",
+  "resourcePlannerCheck": "Check plan"
 }

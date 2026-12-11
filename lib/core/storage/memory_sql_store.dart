@@ -204,6 +204,7 @@ import '../../games/problem_solving/pipe_connect_rules.dart';
 import '../../games/problem_solving/flow_network_rules.dart';
 import '../../games/problem_solving/sokoban_rules.dart';
 import '../../games/problem_solving/unblock_rules.dart';
+import '../../games/problem_solving/resource_planner_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -235,6 +236,7 @@ import '../../games/problem_solving/pipe_connect_session.dart';
 import '../../games/problem_solving/flow_network_session.dart';
 import '../../games/problem_solving/sokoban_session.dart';
 import '../../games/problem_solving/unblock_session.dart';
+import '../../games/problem_solving/resource_planner_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -562,6 +564,7 @@ final class MemorySqlStore
       flowNetworkSessions: await _flowNetworkSessions.export(db),
       sokobanSessions: await _sokobanSessions.export(db),
       unblockSessions: await _unblockSessions.export(db),
+      resourcePlannerSessions: await _resourcePlannerSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -1170,6 +1173,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<UnblockSession>,
     );
+    final resourcePlanner = await _resourcePlannerSessions.restore(
+      db,
+      backup.resourcePlannerSessions,
+      mode,
+      _shouldAdvanceOrdered<ResourcePlannerSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1472,6 +1481,7 @@ final class MemorySqlStore
       flowNetwork,
       sokoban,
       unblock,
+      resourcePlanner,
       dual,
       assessment,
     ];

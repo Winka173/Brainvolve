@@ -836,6 +836,12 @@ final _unblockSessions = _ReferenceSessions(
   const UnblockConflict(),
 );
 
+final _resourcePlannerSessions = _ReferenceSessions(
+  ResourcePlannerDeck.gameId,
+  ResourcePlannerSession.decode,
+  const ResourcePlannerConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

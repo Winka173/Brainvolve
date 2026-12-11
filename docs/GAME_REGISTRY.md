@@ -1,6 +1,6 @@
 # Game registry
 
-The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 30 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
+The production target is 155 distinct games in 10 families, including 25 permanently free games at initial launch. All 25 required free games play end to end, including ten references and fifteen expansion games. One hundred one premium games have verified gameplay in debug previews and locked mobile release routes. All 20 Memory, 20 Logic, 15 Attention and 20 Mathematics mechanics are implemented. The remaining 29 premium titles need gameplay implementation. Zero games have passed production acceptance. [Required catalog](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games) · [Reference acceptance](REFERENCE_ACCEPTANCE.md) · [Typed framework and modes](GAME_FRAMEWORK.md)
 
 | ID | Family | Game | Actual access | Verified scope |
 | --- | --- | --- | --- | --- |
@@ -93,6 +93,7 @@ The production target is 155 distinct games in 10 families, including 25 permane
 | PRB04 | Problem solving | Flow Network | Premium, locked | Join each pair of matching ends with paths that never cross or share a square. |
 | PRB05 | Problem solving | Sokoban | Premium, locked | Push every box onto a goal in levels built by reverse pulls and proven by a push solver. |
 | PRB06 | Problem solving | Unblock | Premium, locked | Slide blocks along their length to free the starred block through its exit. |
+| PRB07 | Problem solving | Resource Planner | Premium, locked | Give every door to a helper holding its key without exceeding any helper's load. |
 | PRB01 | Problem solving | Tower of Hanoi | Free | Transfer three, four or five disks under strict size rules, with exact undo recovery and scores based on efficiency. |
 | PAT02 | Patterns | Shape Sequence | Free | Choose the next tile in a stated repeating rhythm by comparing its shape, count and optional fill. |
 | PAT03 | Patterns | Color Pattern | Premium, locked | Find the hidden token in a row that repeats one group of colour-and-symbol tokens. |
@@ -691,6 +692,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Read an isometric block structure and choose its orthographic projection from the requested viewpoint. Advanced uses five viewpoints and five unique choices. The original front and right edges remain marked while the model rotates. An optional height table exposes the same geometry to assistive technology. [Independent ray oracle](../test/perspective_match_rules_test.dart)
 - Score v1 is the percentage of correct projections. v18 preserves camera angle, inspection mode and the selected option. [Transfer](../test/perspective_match_storage_test.dart)
 - Chrome independently solved ten rendered models and matched 90/100 with one deliberate wrong answer. It recovered a rotated model and its inspection mode, exercised keyboard selection and completed Vietnamese practice. The 200% layout and Android release lock passed. [Recovered model](audit-evidence/preview-perspective-match-recovered-en.png)
+
+## PRB07 Resource Planner
+
+- Each door needs a key of one colour and symbol. Each fictional helper carries some keys and can open only a set number of doors. The player taps a door to pass it to the next helper holding its key, and checks once every door is assigned. Starter, Standard and Advanced use 4, 5 and 5 plans with 4, 6 and 8 doors, 4, 4 and 5 helpers, and loads of up to 1, 2 and 2. A planted plan proves every board feasible, and spare keys are handed out. Above Starter the generator rejects any board the hasty first-helper plan could solve, so the player has to plan ahead. Grading uses the feasibility oracle, so any valid plan is accepted. [Feasibility oracle](../test/resource_planner_rules_test.dart)
+- A screen reader hears every helper's keys and load, and every door's key and helper. An overloaded helper is outlined. Score v1 is the percentage of plans that work. v18 restores partial plans. [Transfer](../test/resource_planner_storage_test.dart)
+- Chrome found a plan for five announced Advanced boards by independent backtracking, tapped every door into place, tapped one by keyboard, and scored 80/100 after one deliberately overloaded helper. Reload restored the partial plan. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Working plan](audit-evidence/preview-resource-planner-correct-en.png)
 
 ## PRB06 Unblock
 
