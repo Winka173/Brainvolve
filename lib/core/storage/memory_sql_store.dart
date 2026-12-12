@@ -489,10 +489,12 @@ final class MemorySqlStore
     final rows = await db
         .customSelect(
           'SELECT * FROM memory_sessions ORDER BY sequence LIMIT ?',
-          variables: [const Variable<int>(ProgressBackup.maxSessions + 1)],
+          variables: [const Variable<int>(ProgressBackup.maxSetSessions + 1)],
         )
         .get();
-    if (rows.length > ProgressBackup.maxSessions) throw const BackupTooLarge();
+    if (rows.length > ProgressBackup.maxSetSessions) {
+      throw const BackupTooLarge();
+    }
     return ProgressBackup(
       rows.map(_backupEntry),
       logicSessions: await _logicSessions.export(db),

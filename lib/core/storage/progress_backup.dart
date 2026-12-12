@@ -1447,7 +1447,8 @@ final class ProgressBackup {
     if (!scoped && colorSessions != null && logicSessions == null) {
       throw ArgumentError('Version 3 backup must describe Logic Grid.');
     }
-    if (_sessionCount + (this.additionAssessments?.length ?? 0) > maxSessions) {
+    if (_sessionCount + (this.additionAssessments?.length ?? 0) >
+        maxSetSessions) {
       throw const BackupTooLarge();
     }
     final ids = <String>{};
@@ -1513,6 +1514,9 @@ final class ProgressBackup {
   static const scopedVersion = 4;
   static const maxBytes = 4 * 1024 * 1024;
   static const maxSessions = 10000;
+
+  /// Most sessions a multi-file backup set can carry.
+  static const maxSetSessions = 100000;
   static const fileName = 'cognivia-progress.json';
   static const _expansionGames = {
     SequenceDeck.gameId,
@@ -2074,7 +2078,30 @@ final class ProgressBackup {
 
   int get completedCount => _sessionCount - activeCount;
 
+  /// Whether this backup fits in one file; otherwise use [ProgressBackupSet].
+  bool get fitsSingleFile =>
+      _sessionCount + (additionAssessments?.length ?? 0) <= maxSessions &&
+      (progression?.rewards.length ?? 0) <=
+          ProgressionBackup.maxSingleFileRecords &&
+      (progression?.activities.length ?? 0) <=
+          ProgressionBackup.maxSingleFileRecords;
+
   Uint8List encode() {
+    if (!fitsSingleFile) throw const BackupTooLarge();
+    final payload = _payload();
+    final bytes = utf8.encode(
+      jsonEncode({
+        'format': format,
+        'version': version,
+        'sha256': sha256.convert(utf8.encode(payload)).toString(),
+        'payload': payload,
+      }),
+    );
+    if (bytes.length > maxBytes) throw const BackupTooLarge();
+    return bytes;
+  }
+
+  String _payload() {
     final rows = [
       for (final entry in entries)
         {
@@ -2111,16 +2138,7 @@ final class ProgressBackup {
             }
           : rows,
     );
-    final bytes = utf8.encode(
-      jsonEncode({
-        'format': format,
-        'version': version,
-        'sha256': sha256.convert(utf8.encode(payload)).toString(),
-        'payload': payload,
-      }),
-    );
-    if (bytes.length > maxBytes) throw const BackupTooLarge();
-    return bytes;
+    return payload;
   }
 
   static ProgressBackup decode(Uint8List bytes) {
@@ -2143,6 +2161,14 @@ final class ProgressBackup {
     if (sha256.convert(utf8.encode(payload)).toString() != envelope['sha256']) {
       throw const FormatException('Backup checksum mismatch.');
     }
+    return _fromPayload(version, payload, maxSessions);
+  }
+
+  static ProgressBackup _fromPayload(
+    int version,
+    String payload,
+    int sessionLimit,
+  ) {
     final decoded = _decodeJson(payload);
     final scoped = version >= scopedVersion;
     final GardenBackup? garden;
@@ -2206,7 +2232,7 @@ final class ProgressBackup {
       data = decoded;
     }
     if (data is! List) throw const FormatException('Invalid backup rows.');
-    if (data.length + (additionAssessments?.length ?? 0) > maxSessions) {
+    if (data.length + (additionAssessments?.length ?? 0) > sessionLimit) {
       throw const BackupTooLarge();
     }
 
@@ -3361,5 +3387,216 @@ final class ProgressBackup {
       }
     }
     return jsonDecode(text);
+  }
+}
+
+/// A progress backup split across several files when it is too large for
+/// one. Each part stays within [ProgressBackup.maxBytes] and
+/// [ProgressBackup.maxSessions]. The parts carry the checksum of the whole
+/// payload, and decoding reassembles them and verifies that checksum before
+/// anything is restored, so a restore is all or nothing.
+final class ProgressBackupSet {
+  ProgressBackupSet._();
+
+  static const format = 'cognivia-progress-part';
+  static const maxParts = 20;
+
+  static String fileName(int index, int count) =>
+      'cognivia-progress-part-${index + 1}-of-$count.json';
+
+  /// The position and size of a part file, or null for any other file.
+  static ({int index, int count, String set})? peek(Uint8List bytes) {
+    if (bytes.length > ProgressBackup.maxBytes) return null;
+    try {
+      final value = jsonDecode(utf8.decode(bytes));
+      if (value is Map<String, dynamic> &&
+          value['format'] == format &&
+          value['index'] is int &&
+          value['count'] is int &&
+          value['set'] is String) {
+        return (
+          index: value['index'] as int,
+          count: value['count'] as int,
+          set: value['set'] as String,
+        );
+      }
+    } on FormatException {
+      return null;
+    }
+    return null;
+  }
+
+  static List<Uint8List> encode(ProgressBackup backup) {
+    final payload = backup._payload();
+    final full = jsonDecode(payload);
+    if (full is! Map<String, dynamic> || full['sessions'] is! List) {
+      throw StateError('Only scoped backups can be split.');
+    }
+    final setId = sha256.convert(utf8.encode(payload)).toString();
+    final progression = full['progression'];
+    final rewards =
+        progression is Map<String, dynamic> && progression['rewards'] is List
+        ? progression['rewards'] as List
+        : const [];
+    // Sessions and training rewards are the only lists that grow with play,
+    // so both are spread over the parts. The payload is stored as an
+    // escaped string, so each part budgets half a file.
+    const budget = ProgressBackup.maxBytes ~/ 2;
+    final chunks = <({List<Object?> sessions, List<Object?> rewards})>[];
+    var current = (sessions: <Object?>[], rewards: <Object?>[]);
+    var size = 0;
+    void add(Object? row, bool reward) {
+      final length = utf8.encode(jsonEncode(row)).length + 1;
+      final rows = current.sessions.length + current.rewards.length;
+      if (rows > 0 &&
+          (size + length > budget ||
+              current.sessions.length >= ProgressBackup.maxSessions ||
+              current.rewards.length >=
+                  ProgressionBackup.maxSingleFileRecords)) {
+        chunks.add(current);
+        current = (sessions: <Object?>[], rewards: <Object?>[]);
+        size = 0;
+      }
+      (reward ? current.rewards : current.sessions).add(row);
+      size += length;
+    }
+
+    for (final row in full['sessions'] as List) {
+      add(row, false);
+    }
+    for (final row in rewards) {
+      add(row, true);
+    }
+    chunks.add(current);
+    if (chunks.length > maxParts) throw const BackupTooLarge();
+    return [
+      for (final (index, chunk) in chunks.indexed)
+        () {
+          final part = jsonEncode(
+            index == 0
+                ? {
+                    for (final MapEntry(:key, :value) in full.entries)
+                      key: switch (key) {
+                        'sessions' => chunk.sessions,
+                        'progression' => {
+                          for (final MapEntry(:key, :value)
+                              in (value as Map<String, dynamic>).entries)
+                            key: key == 'rewards' ? chunk.rewards : value,
+                        },
+                        _ => value,
+                      },
+                  }
+                : {'sessions': chunk.sessions, 'rewards': chunk.rewards},
+          );
+          final bytes = utf8.encode(
+            jsonEncode({
+              'format': format,
+              'version': backup.version,
+              'set': setId,
+              'index': index,
+              'count': chunks.length,
+              'sha256': sha256.convert(utf8.encode(part)).toString(),
+              'payload': part,
+            }),
+          );
+          if (bytes.length > ProgressBackup.maxBytes) {
+            throw const BackupTooLarge();
+          }
+          return bytes;
+        }(),
+    ];
+  }
+
+  /// Reassembles parts given in any order and verifies the whole set before
+  /// returning one backup to restore in a single transaction.
+  static ProgressBackup decode(List<Uint8List> files) {
+    if (files.isEmpty || files.length > maxParts) {
+      throw const FormatException('Unexpected number of backup parts.');
+    }
+    final parts = <int, Map<String, dynamic>>{};
+    String? setId;
+    int? version, count;
+    for (final bytes in files) {
+      if (bytes.length > ProgressBackup.maxBytes) throw const BackupTooLarge();
+      final envelope = ProgressBackup._record(
+        ProgressBackup._decodeJson(utf8.decode(bytes)),
+        const {
+          'format',
+          'version',
+          'set',
+          'index',
+          'count',
+          'sha256',
+          'payload',
+        },
+      );
+      final payload = envelope['payload'];
+      final index = envelope['index'];
+      if (envelope['format'] != format ||
+          payload is! String ||
+          index is! int ||
+          envelope['count'] is! int ||
+          envelope['version'] is! int ||
+          envelope['set'] is! String) {
+        throw const FormatException('Unsupported backup part.');
+      }
+      if (sha256.convert(utf8.encode(payload)).toString() !=
+          envelope['sha256']) {
+        throw const FormatException('Backup checksum mismatch.');
+      }
+      setId ??= envelope['set'] as String;
+      version ??= envelope['version'] as int;
+      count ??= envelope['count'] as int;
+      if (envelope['set'] != setId ||
+          envelope['version'] != version ||
+          envelope['count'] != count ||
+          index < 0 ||
+          index >= count ||
+          parts.containsKey(index)) {
+        throw const FormatException('Backup parts do not belong together.');
+      }
+      final decoded = ProgressBackup._decodeJson(payload);
+      if (decoded is! Map<String, dynamic> || decoded['sessions'] is! List) {
+        throw const FormatException('Invalid backup part.');
+      }
+      if (index > 0 && decoded['rewards'] is! List) {
+        throw const FormatException('Invalid backup part.');
+      }
+      parts[index] = decoded;
+    }
+    if (parts.length != count) {
+      throw const FormatException('Backup parts are missing.');
+    }
+    if (version! < ProgressBackup.scopedVersion ||
+        version > ProgressBackup.latestVersion) {
+      throw const FormatException('Unsupported backup format.');
+    }
+    final ordered = [for (var i = 0; i < count!; i++) parts[i]!];
+    final first = ordered.first;
+    List<Object?> joined(String key, List<Object?> head) => [
+      ...head,
+      for (final part in ordered.skip(1)) ...(part[key] as List),
+    ];
+    final payload = jsonEncode({
+      for (final MapEntry(:key, :value) in first.entries)
+        key: switch (key) {
+          'sessions' => joined('sessions', value as List),
+          'progression' when value is Map<String, dynamic> => {
+            for (final MapEntry(:key, :value) in value.entries)
+              key: key == 'rewards' && value is List
+                  ? joined('rewards', value)
+                  : value,
+          },
+          _ => value,
+        },
+    });
+    if (sha256.convert(utf8.encode(payload)).toString() != setId) {
+      throw const FormatException('Backup set checksum mismatch.');
+    }
+    return ProgressBackup._fromPayload(
+      version,
+      payload,
+      ProgressBackup.maxSetSessions,
+    );
   }
 }

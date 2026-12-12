@@ -1,0 +1,29 @@
+{
+ "backupSavePart": {
+  "en": "Save part {part} of {count}",
+  "vi": "Lưu phần {part}/{count}",
+  "args": [
+   "part",
+   "count"
+  ]
+ },
+ "backupSetHelp": {
+  "en": "Your progress is too large for one file, so it is saved as {count} files. Keep all of them together; restoring needs every part.",
+  "vi": "Tiến độ của bạn quá lớn cho một tệp, nên được lưu thành {count} tệp. Hãy giữ tất cả cùng nhau; khôi phục cần đủ mọi phần.",
+  "args": [
+   "count"
+  ]
+ },
+ "backupOpenNextPart": {
+  "en": "Open the next part",
+  "vi": "Mở phần tiếp theo"
+ },
+ "backupPartsAdded": {
+  "en": "{added} of {count} parts added",
+  "vi": "Đã thêm {added}/{count} phần",
+  "args": [
+   "added",
+   "count"
+  ]
+ }
+}

@@ -34,7 +34,9 @@ class ProgressBackupScreen extends StatefulWidget {
 
 class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
   bool _busy = false;
-  Uint8List? _prepared;
+  List<Uint8List>? _prepared;
+  var _saved = 0;
+  final _parts = <Uint8List>[];
   ProgressBackup? _preview;
   RestoreReport? _report;
   _Message? _message;
@@ -116,25 +118,69 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
   }
 
   Future<void> _prepare() => _perform(() async {
-    final encoded = (await widget.store.exportProgress()).encode();
-    if (mounted) setState(() => _prepared = encoded);
-  });
-
-  Future<void> _save() => _perform(() async {
-    if (await widget.files.save(_prepared!)) {
-      if (mounted) setState(() => _prepared = null);
-      _show(_Message.exported);
+    final backup = await widget.store.exportProgress();
+    final files = backup.fitsSingleFile
+        ? [backup.encode()]
+        : ProgressBackupSet.encode(backup);
+    if (mounted) {
+      setState(() {
+        _prepared = files;
+        _saved = 0;
+      });
     }
   });
 
+  /// Saves the next file; a set of several parts takes one save per part.
+  Future<void> _save() => _perform(() async {
+    final files = _prepared!;
+    final single = files.length == 1;
+    if (await widget.files.save(
+      files[_saved],
+      part: single ? null : _saved + 1,
+    )) {
+      if (!mounted) return;
+      setState(() => _saved++);
+      if (_saved == files.length) {
+        setState(() => _prepared = null);
+        _show(_Message.exported);
+      }
+    }
+  });
+
+  /// Opens one backup file, or adds one part of a set until it is complete.
   Future<void> _pick() => _perform(() async {
     final previous = _preview;
     setState(() => _preview = null);
     final bytes = await widget.files.pick();
     if (!mounted) return;
-    final backup = bytes == null ? previous : ProgressBackup.decode(bytes);
+    if (bytes == null) {
+      setState(() => _preview = previous);
+      return;
+    }
+    final part = ProgressBackupSet.peek(bytes);
+    if (part == null) {
+      _parts.clear();
+      setState(() => _preview = ProgressBackup.decode(bytes));
+      return;
+    }
+    if (_parts.isNotEmpty &&
+        ProgressBackupSet.peek(_parts.first)?.set != part.set) {
+      _parts.clear();
+    }
+    if (!_parts.any((p) => ProgressBackupSet.peek(p)?.index == part.index)) {
+      _parts.add(bytes);
+    }
+    if (_parts.length < part.count) {
+      setState(() {});
+      return;
+    }
+    final backup = ProgressBackupSet.decode(List.of(_parts));
+    _parts.clear();
     setState(() => _preview = backup);
   });
+
+  int? get _partCount =>
+      _parts.isEmpty ? null : ProgressBackupSet.peek(_parts.first)?.count;
 
   Future<void> _restore(RestoreMode mode) async {
     if (mode == RestoreMode.replace) {
@@ -227,14 +273,36 @@ class _ProgressBackupScreenState extends State<ProgressBackupScreen> {
                     FilledButton.icon(
                       onPressed: _busy ? null : _save,
                       icon: const Icon(Icons.save_alt_rounded),
-                      label: Text(copy.backupSave),
+                      label: Text(
+                        _prepared!.length == 1
+                            ? copy.backupSave
+                            : copy.backupSavePart(
+                                _saved + 1,
+                                _prepared!.length,
+                              ),
+                      ),
                     ),
+                  if (_prepared case final files? when files.length > 1) ...[
+                    const SizedBox(height: 8),
+                    Text(copy.backupSetHelp(files.length)),
+                  ],
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
                     onPressed: _busy ? null : _pick,
                     icon: const Icon(Icons.folder_open_rounded),
-                    label: Text(copy.backupOpen),
+                    label: Text(
+                      _partCount == null
+                          ? copy.backupOpen
+                          : copy.backupOpenNextPart,
+                    ),
                   ),
+                  if (_partCount case final count?) ...[
+                    const SizedBox(height: 8),
+                    Semantics(
+                      liveRegion: true,
+                      child: Text(copy.backupPartsAdded(_parts.length, count)),
+                    ),
+                  ],
                   if (_busy) ...[
                     const SizedBox(height: 16),
                     LinearProgressIndicator(semanticsLabel: copy.backupWorking),

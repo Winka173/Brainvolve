@@ -139,7 +139,10 @@ final class ProgressionBackup {
     );
   }
 
-  static const maxRecords = 10000;
+  /// Matches the multi-file backup set limit; one file holds at most
+  /// [maxSingleFileRecords].
+  static const maxRecords = 100000;
+  static const maxSingleFileRecords = 10000;
   static final _validId = RegExp(r'^[0-9a-f]{32}$');
 
   final List<ArchivedReward> rewards;

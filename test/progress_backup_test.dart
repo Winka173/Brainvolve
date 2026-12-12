@@ -153,13 +153,21 @@ void main() {
           memoryCount * 500 + patternCount * 2000,
         ),
       );
-      expect(
-        () => ProgressBackup([
-          ...restored.entries,
-          restored.entries.last,
-        ], patternSessions: restored.patternSessions),
-        throwsA(isA<BackupTooLarge>()),
-      );
+      final oversized = ProgressBackup([
+        ...restored.entries,
+        (
+          session: MemorySession(
+            id: id(limit + 7),
+            seed: 23,
+            tier: MemoryTier.starter,
+            selfPaced: true,
+            rounds: rounds,
+          ),
+          completedMs: completed,
+        ),
+      ], patternSessions: restored.patternSessions);
+      expect(oversized.fitsSingleFile, isFalse);
+      expect(oversized.encode, throwsA(isA<BackupTooLarge>()));
       var extra = await target.start(
         seed: 19,
         tier: MemoryTier.starter,
@@ -172,9 +180,45 @@ void main() {
         target.historyForExport(),
         throwsA(isA<HistoryExportTooLarge>()),
       );
-      await expectLater(
-        target.exportProgress(),
-        throwsA(isA<BackupTooLarge>()),
+      // 10,001 sessions no longer fit one file, so they export as a set
+      // and restore in one transaction, in any part order.
+      final full = await target.exportProgress();
+      expect(full.fitsSingleFile, isFalse);
+      expect(full.encode, throwsA(isA<BackupTooLarge>()));
+      final parts = ProgressBackupSet.encode(full);
+      expect(parts.length, greaterThanOrEqualTo(2));
+      for (final part in parts) {
+        expect(part.length, lessThanOrEqualTo(ProgressBackup.maxBytes));
+      }
+      final reassembled = ProgressBackupSet.decode(parts.reversed.toList());
+      final fresh = MemorySqlStore(NativeDatabase.memory());
+      addTearDown(fresh.close);
+      expect(
+        (await fresh.restoreProgress(reassembled, RestoreMode.replace)).added,
+        limit + 1,
+      );
+      expect(
+        (await fresh.historyExportPart()).entries.length +
+            (await fresh.historyExportPart(
+              after: (await fresh.historyExportPart()).next!,
+            )).entries.length,
+        limit + 1,
+      );
+      expect(
+        () => ProgressBackupSet.decode(parts.skip(1).toList()),
+        throwsFormatException,
+      );
+      final edited = Uint8List.fromList(parts.last);
+      edited[edited.length ~/ 2] ^= 1;
+      expect(
+        () =>
+            ProgressBackupSet.decode([...parts.take(parts.length - 1), edited]),
+        throwsFormatException,
+      );
+      final otherSet = ProgressBackupSet.encode(oversized);
+      expect(
+        () => ProgressBackupSet.decode([parts.first, ...otherSet.skip(1)]),
+        throwsFormatException,
       );
       expect((await target.latestResult())?.id, extra.id);
       expect((await target.latestResult())?.toRun().score, 500);

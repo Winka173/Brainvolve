@@ -3330,5 +3330,9 @@
   "campaignChapter": "Chương {index}: {skill}",
   "campaignLocked": "Đang khóa: hãy vượt qua chương trước",
   "campaignCleared": "Đã vượt {cleared}/{total} trò",
-  "campaignRules": "Mọi kết quả đã lưu đều được tính, ở bất kỳ cấp độ nào, nên tiến độ vẫn còn sau khi khởi động lại hoặc sao lưu. Hành trình không có phần thưởng thêm."
+  "campaignRules": "Mọi kết quả đã lưu đều được tính, ở bất kỳ cấp độ nào, nên tiến độ vẫn còn sau khi khởi động lại hoặc sao lưu. Hành trình không có phần thưởng thêm.",
+  "backupSavePart": "Lưu phần {part}/{count}",
+  "backupSetHelp": "Tiến độ của bạn quá lớn cho một tệp, nên được lưu thành {count} tệp. Hãy giữ tất cả cùng nhau; khôi phục cần đủ mọi phần.",
+  "backupOpenNextPart": "Mở phần tiếp theo",
+  "backupPartsAdded": "Đã thêm {added}/{count} phần"
 }

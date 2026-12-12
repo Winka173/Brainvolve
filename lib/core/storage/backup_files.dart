@@ -14,9 +14,10 @@ enum LocalExportFile {
 
   String filenameForPart(int? part) {
     if (part == null) return filename;
-    if (this == backup || part < 1 || part > 999999999) {
+    if (part < 1 || part > 999999999) {
       throw ArgumentError.value(part, 'part');
     }
+    if (this == backup) return 'cognivia-progress-part-$part.json';
     final extension = this == historyCsv ? 'csv' : 'json';
     return 'cognivia-history-part-$part.$extension';
   }

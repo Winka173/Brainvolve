@@ -10531,5 +10531,36 @@
       }
     }
   },
-  "campaignRules": "Any saved result counts, at any level, so progress survives restarts and backups. Campaign gives no extra rewards."
+  "campaignRules": "Any saved result counts, at any level, so progress survives restarts and backups. Campaign gives no extra rewards.",
+  "backupSavePart": "Save part {part} of {count}",
+  "@backupSavePart": {
+    "placeholders": {
+      "part": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupSetHelp": "Your progress is too large for one file, so it is saved as {count} files. Keep all of them together; restoring needs every part.",
+  "@backupSetHelp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupOpenNextPart": "Open the next part",
+  "backupPartsAdded": "{added} of {count} parts added",
+  "@backupPartsAdded": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

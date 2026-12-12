@@ -166,11 +166,13 @@ final class _ReferenceSessions<T extends ReferenceSession> {
           'SELECT * FROM $_table WHERE game = ? ORDER BY sequence LIMIT ?',
           variables: [
             Variable<String>(game),
-            const Variable<int>(ProgressBackup.maxSessions + 1),
+            const Variable<int>(ProgressBackup.maxSetSessions + 1),
           ],
         )
         .get();
-    if (rows.length > ProgressBackup.maxSessions) throw const BackupTooLarge();
+    if (rows.length > ProgressBackup.maxSetSessions) {
+      throw const BackupTooLarge();
+    }
     return rows.map(_decodeRow).toList();
   }
 
