@@ -11,8 +11,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+/// Finds a control by its visible text, or by its accessible label for
+/// home game cards, which show the title and announce the play action.
+Finder labelled(String label) {
+  final text = find.text(label);
+  return text.evaluate().isNotEmpty ? text : find.bySemanticsLabel(label);
+}
+
 Future<void> press(WidgetTester tester, String label) async {
-  final button = find.text(label);
+  final button = labelled(label);
   await tester.ensureVisible(button);
   await tester.pump();
   await tester.tap(button);
@@ -98,7 +105,7 @@ void main() {
       }
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.text('Chơi Ô nhớ vị trí'), findsOneWidget);
+      expect(labelled('Chơi Ô nhớ vị trí'), findsOneWidget);
     },
   );
 
@@ -323,7 +330,7 @@ void main() {
     expect(find.text('500 / 500'), findsOneWidget);
     expect(find.text('15 / 15'), findsOneWidget);
     await press(tester, 'Done');
-    expect(find.text('Play Memory Grid'), findsOneWidget);
+    expect(labelled('Play Memory Grid'), findsOneWidget);
     await press(tester, 'Play Memory Grid');
     await press(tester, 'View last result');
     expect(find.text('500 / 500'), findsOneWidget);
@@ -397,7 +404,7 @@ void main() {
     );
     await tester.tap(confirm);
     await tester.pumpAndSettle();
-    expect(find.text('Play Memory Grid'), findsOneWidget);
+    expect(labelled('Play Memory Grid'), findsOneWidget);
   });
 
   testWidgets(

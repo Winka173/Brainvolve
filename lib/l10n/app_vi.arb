@@ -3351,5 +3351,8 @@
   "languageTypeCheck": "Kiểm tra",
   "readingSprintSpeed": "Tốc độ đọc: {seconds} giây mỗi câu",
   "controlCenterLive": "Nhịp tự chạy",
-  "controlCenterLiveHelp": "Mỗi {seconds} giây một nhịp tự trôi qua nếu bạn chưa bảo trì hệ thống nào."
+  "controlCenterLiveHelp": "Mỗi {seconds} giây một nhịp tự trôi qua nếu bạn chưa bảo trì hệ thống nào.",
+  "homeToday": "Hôm nay",
+  "homeTodayIntro": "Vài trò ngắn được chọn cho hôm nay, mỗi trò vài phút.",
+  "homeProgress": "Tiến độ của bạn"
 }

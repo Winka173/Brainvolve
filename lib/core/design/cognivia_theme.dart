@@ -3,40 +3,53 @@ import 'package:flutter/material.dart';
 ThemeData cogniviaTheme(Brightness brightness, {bool highContrast = false}) {
   final isDark = brightness == Brightness.dark;
   final seed = ColorScheme.fromSeed(
-    seedColor: const Color(0xff466c59),
+    seedColor: const Color(0xff4f46e5),
     brightness: brightness,
     contrastLevel: highContrast ? 1 : 0,
   );
   final colors = highContrast
       ? seed.copyWith(
-          surface: isDark ? const Color(0xff101312) : const Color(0xfffffff9),
+          surface: isDark ? const Color(0xff0b0d12) : const Color(0xffffffff),
           onSurfaceVariant: seed.onSurface,
           outlineVariant: seed.outline,
         )
       : seed.copyWith(
-          primary: isDark ? const Color(0xffa9d8c5) : const Color(0xff235844),
-          onPrimary: isDark ? const Color(0xff13392b) : Colors.white,
+          primary: isDark ? const Color(0xffa5b4fc) : const Color(0xff4338ca),
+          onPrimary: isDark ? const Color(0xff1e1b4b) : Colors.white,
           primaryContainer: isDark
-              ? const Color(0xff224a3d)
-              : const Color(0xffcee9dd),
+              ? const Color(0xff312e81)
+              : const Color(0xffe0e7ff),
           onPrimaryContainer: isDark
-              ? const Color(0xffc3ebda)
-              : const Color(0xff173e30),
+              ? const Color(0xffe0e7ff)
+              : const Color(0xff1e1b4b),
           secondaryContainer: isDark
-              ? const Color(0xff3a344e)
-              : const Color(0xffe7e0f4),
+              ? const Color(0xff3b2a55)
+              : const Color(0xfff3e8ff),
           onSecondaryContainer: isDark
-              ? const Color(0xffece2fc)
-              : const Color(0xff39304f),
-          surface: isDark ? const Color(0xff1b211e) : const Color(0xfff8f7f2),
-          onSurface: isDark ? const Color(0xfff1f2ea) : const Color(0xff272e3c),
+              ? const Color(0xfff3e8ff)
+              : const Color(0xff3b0764),
+          tertiaryContainer: isDark
+              ? const Color(0xff4a2a12)
+              : const Color(0xffffedd5),
+          onTertiaryContainer: isDark
+              ? const Color(0xffffedd5)
+              : const Color(0xff7c2d12),
+          surface: isDark ? const Color(0xff0e1116) : const Color(0xfff7f5f0),
+          surfaceContainerLowest: isDark
+              ? const Color(0xff151922)
+              : Colors.white,
+          surfaceContainerLow: isDark
+              ? const Color(0xff1a1f29)
+              : const Color(0xffefece4),
+          onSurface: isDark ? const Color(0xfff1f1ee) : const Color(0xff17181c),
           onSurfaceVariant: isDark
-              ? const Color(0xffc7cec6)
-              : const Color(0xff505947),
+              ? const Color(0xffb4b8c2)
+              : const Color(0xff4f5361),
         );
   final theme = ThemeData(
     colorScheme: colors,
-    fontFamily: 'Roboto',
+    fontFamily: 'Be Vietnam Pro',
+    fontFamilyFallback: const ['Roboto'],
     scaffoldBackgroundColor: colors.surface,
     visualDensity: VisualDensity.standard,
     materialTapTargetSize: MaterialTapTargetSize.padded,
@@ -71,16 +84,24 @@ ThemeData cogniviaTheme(Brightness brightness, {bool highContrast = false}) {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        minimumSize: const Size(48, 52),
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 13),
+        minimumSize: const Size(48, 54),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         textStyle: typography.labelLarge?.copyWith(fontWeight: FontWeight.w700),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        minimumSize: const Size(48, 52),
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
+        minimumSize: const Size(48, 54),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       ),
     ),
+    cardTheme: CardThemeData(
+      elevation: 0,
+      color: colors.surfaceContainerLowest,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+    ),
+    chipTheme: theme.chipTheme.copyWith(shape: const StadiumBorder()),
   );
 }

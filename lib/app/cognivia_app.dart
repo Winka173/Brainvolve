@@ -5,11 +5,12 @@ import 'package:flutter/material.dart';
 
 import '../core/audio/feedback_audio.dart';
 import '../core/design/cognivia_theme.dart';
-import '../core/design/game_icons.dart';
 import '../core/storage/app_settings.dart';
 import '../core/storage/backup_files.dart';
 import '../core/storage/game_history.dart';
 import '../core/storage/progress_backup.dart';
+import '../core/design/game_thumbnail.dart';
+import '../core/design/skill_palette.dart';
 import '../features/backup/progress_backup_screen.dart';
 import '../features/library/game_library_screen.dart';
 import '../features/insights/history_screen.dart';
@@ -764,235 +765,329 @@ class _Home extends StatelessWidget {
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final primaryActions = Wrap(
-      spacing: 8,
-      runSpacing: 6,
-      children: [
-        _launchButton(context, copy, GameDefinition.memory),
-        FilledButton.tonalIcon(
-          onPressed: () => openDaily(context),
-          icon: const Icon(Icons.today_outlined),
-          label: Text(copy.dailyTitle),
-        ),
-        if (openChallenge case final open?)
-          FilledButton.tonalIcon(
-            onPressed: () => open(context),
-            icon: const Icon(Icons.emoji_events_outlined),
-            label: Text(copy.challengeTitle),
-          ),
-        OutlinedButton.icon(
-          onPressed: () => openModes(context),
-          icon: const Icon(Icons.apps_rounded),
-          label: Text(copy.modesTitle),
-        ),
-        if (showTrainingSetup)
-          TextButton.icon(
-            onPressed: () => openTrainingSetup(context),
-            icon: const Icon(Icons.tune_rounded),
-            label: Text(copy.setupTitle),
-          ),
-      ],
+    void launch(GameDefinition game) => Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => openGame(game)));
+    final free = [
+      for (final game in GameDefinition.values)
+        if (game.access == GameAccess.free) game,
+    ];
+    Widget section(String title) => Padding(
+      padding: const EdgeInsets.fromLTRB(0, 26, 0, 12),
+      child: Semantics(
+        header: true,
+        child: Text(title, style: theme.textTheme.titleLarge),
+      ),
     );
-    final games = Wrap(
-      spacing: 8,
-      runSpacing: 6,
-      children: [
-        for (final game in GameDefinition.values)
-          if (game != GameDefinition.memory && game.access == GameAccess.free)
-            _launchButton(context, copy, game),
-      ],
-    );
-    final progress = Wrap(
-      spacing: 8,
-      runSpacing: 6,
-      children: [
-        OutlinedButton.icon(
-          onPressed: () => openHistory(context),
-          icon: const Icon(Icons.history_rounded),
-          label: Text(copy.historyTitle),
-        ),
-        OutlinedButton.icon(
-          onPressed: () => openGarden(context),
-          icon: const Icon(Icons.yard_outlined),
-          label: Text(copy.gardenTitle),
-        ),
-        OutlinedButton.icon(
-          onPressed: () => openJourney(context),
-          icon: const Icon(Icons.route_outlined),
-          label: Text(copy.journeyTitle),
-        ),
-        TextButton.icon(
-          onPressed: () => openBackup(context),
-          icon: const Icon(Icons.inventory_2_outlined),
-          label: Text(copy.backupTitle),
-        ),
-      ],
-    );
-
     return Scaffold(
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 1088),
-            child: CustomScrollView(
-              slivers: [
-                SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
-                  sliver: SliverToBoxAdapter(
-                    child: Row(
-                      children: [
-                        const _BrandMark(),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                            copy.brand,
-                            style: theme.textTheme.titleLarge,
-                          ),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      const _BrandMark(),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          copy.brand,
+                          style: theme.textTheme.titleLarge,
                         ),
-                        IconButton(
-                          tooltip: copy.gameLibrary,
-                          icon: const Icon(Icons.apps_rounded),
-                          onPressed: () => Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (_) =>
-                                  GameLibraryScreen(openGame: openGame),
-                            ),
-                          ),
-                        ),
-                        IconButton(
-                          tooltip: copy.settingsTitle,
-                          icon: const Icon(Icons.settings_outlined),
-                          onPressed: () => openSettings(context),
-                        ),
-                        PopupMenuButton<Locale>(
-                          enabled: !settingsBusy,
-                          tooltip: copy.language,
-                          icon: const Icon(Icons.language_rounded),
-                          onSelected: onLocaleChanged,
-                          itemBuilder: (_) => [
-                            PopupMenuItem(
-                              value: const Locale('en'),
-                              child: Text(copy.english),
-                            ),
-                            PopupMenuItem(
-                              value: const Locale('vi'),
-                              child: Text(copy.vietnamese),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                SliverLayoutBuilder(
-                  builder: (context, constraints) {
-                    final wide = constraints.crossAxisExtent >= 788;
-                    final text = Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          copy.homeSection,
-                          style: theme.textTheme.labelLarge?.copyWith(
-                            color: colors.primary,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Semantics(
-                          header: true,
-                          child: Text(
-                            copy.memory,
-                            style: wide
-                                ? theme.textTheme.displayLarge
-                                : theme.textTheme.displaySmall,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(copy.homeIntro, style: theme.textTheme.bodyLarge),
-                        const SizedBox(height: 22),
-                        primaryActions,
-                      ],
-                    );
-                    final illustration = AspectRatio(
-                      aspectRatio: wide ? 1.55 : 1.44,
-                      child: CustomPaint(painter: _MemoryIllustration(colors)),
-                    );
-                    final hero = wide
-                        ? Row(
-                            children: [
-                              Expanded(child: text),
-                              const SizedBox(width: 44),
-                              Expanded(child: illustration),
-                            ],
-                          )
-                        : Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              text,
-                              const SizedBox(height: 22),
-                              illustration,
-                            ],
-                          );
-                    return SliverToBoxAdapter(
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          minHeight: max(
-                            0,
-                            constraints.viewportMainAxisExtent -
-                                constraints.precedingScrollExtent,
-                          ),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(24),
-                          child: Center(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                hero,
-                                const SizedBox(height: 22),
-                                games,
-                                const SizedBox(height: 12),
-                                progress,
-                              ],
-                            ),
+                      ),
+                      IconButton(
+                        tooltip: copy.gameLibrary,
+                        icon: const Icon(Icons.grid_view_rounded),
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) =>
+                                GameLibraryScreen(openGame: openGame),
                           ),
                         ),
                       ),
-                    );
-                  },
-                ),
-              ],
+                      IconButton(
+                        tooltip: copy.settingsTitle,
+                        icon: const Icon(Icons.settings_outlined),
+                        onPressed: () => openSettings(context),
+                      ),
+                      PopupMenuButton<Locale>(
+                        enabled: !settingsBusy,
+                        tooltip: copy.language,
+                        icon: const Icon(Icons.language_rounded),
+                        onSelected: onLocaleChanged,
+                        itemBuilder: (_) => [
+                          PopupMenuItem(
+                            value: const Locale('en'),
+                            child: Text(copy.english),
+                          ),
+                          PopupMenuItem(
+                            value: const Locale('vi'),
+                            child: Text(copy.vietnamese),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  _TodayCard(
+                    openDaily: () => openDaily(context),
+                    openChallenge: switch (openChallenge) {
+                      final open? => () => open(context),
+                      null => null,
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      FilledButton.tonalIcon(
+                        onPressed: () => openModes(context),
+                        icon: const Icon(Icons.auto_awesome_rounded),
+                        label: Text(copy.modesTitle),
+                      ),
+                      if (showTrainingSetup)
+                        TextButton.icon(
+                          onPressed: () => openTrainingSetup(context),
+                          icon: const Icon(Icons.tune_rounded),
+                          label: Text(copy.setupTitle),
+                        ),
+                    ],
+                  ),
+                  section(copy.homeSection),
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final columns = max(2, constraints.maxWidth ~/ 190);
+                      final width =
+                          (constraints.maxWidth - 12 * (columns - 1)) / columns;
+                      return Wrap(
+                        spacing: 12,
+                        runSpacing: 12,
+                        children: [
+                          for (final game in free)
+                            SizedBox(
+                              width: width,
+                              height: width / .78,
+                              child: _HomeGameCard(
+                                game: game,
+                                onTap: () => launch(game),
+                              ),
+                            ),
+                        ],
+                      );
+                    },
+                  ),
+                  section(copy.homeProgress),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      FilledButton.tonalIcon(
+                        onPressed: () => openHistory(context),
+                        icon: const Icon(Icons.history_rounded),
+                        label: Text(copy.historyTitle),
+                      ),
+                      FilledButton.tonalIcon(
+                        onPressed: () => openGarden(context),
+                        icon: const Icon(Icons.yard_outlined),
+                        label: Text(copy.gardenTitle),
+                      ),
+                      FilledButton.tonalIcon(
+                        onPressed: () => openJourney(context),
+                        icon: const Icon(Icons.route_outlined),
+                        label: Text(copy.journeyTitle),
+                      ),
+                      TextButton.icon(
+                        onPressed: () => openBackup(context),
+                        icon: const Icon(Icons.inventory_2_outlined),
+                        label: Text(copy.backupTitle),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),
       ),
     );
   }
+}
 
-  Widget _launchButton(
-    BuildContext context,
-    AppLocalizations copy,
-    GameDefinition game,
-  ) {
-    void launch() => Navigator.of(
-      context,
-    ).push(MaterialPageRoute<void>(builder: (_) => openGame(game)));
-    final label = Text(game.playLabel(copy));
-    if (game == GameDefinition.memory) {
-      return FilledButton.icon(
-        onPressed: launch,
-        label: label,
-        icon: const Icon(Icons.arrow_forward_rounded),
-        iconAlignment: IconAlignment.end,
-      );
-    }
-    return OutlinedButton.icon(
-      onPressed: launch,
-      icon: Icon(game.primary.icon),
-      label: label,
+/// The day's training at the top of home: Daily Training first, with the
+/// Daily Challenge beside it when available.
+class _TodayCard extends StatelessWidget {
+  const _TodayCard({required this.openDaily, required this.openChallenge});
+
+  final VoidCallback openDaily;
+  final VoidCallback? openChallenge;
+
+  static const _preview = [
+    GameDefinition.memory,
+    GameDefinition.color,
+    GameDefinition.logic,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final highContrast = MediaQuery.highContrastOf(context);
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(28),
+        color: highContrast ? const Color(0xff1e1b4b) : null,
+        gradient: highContrast
+            ? null
+            : const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color(0xff4338ca),
+                  Color(0xff7c3aed),
+                  Color(0xffbe185d),
+                ],
+              ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            copy.homeToday.toUpperCase(),
+            style: theme.textTheme.labelMedium?.copyWith(
+              color: Colors.white,
+              letterSpacing: 1.4,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Semantics(
+            header: true,
+            child: Text(
+              copy.dailyTitle,
+              style: theme.textTheme.headlineMedium?.copyWith(
+                color: Colors.white,
+              ),
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            copy.homeTodayIntro,
+            style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white),
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              for (final (i, game) in _preview.indexed) ...[
+                if (i > 0) const SizedBox(width: 10),
+                Expanded(
+                  child: AspectRatio(
+                    aspectRatio: 1,
+                    child: GameThumbnail(game: game, radius: 18),
+                  ),
+                ),
+              ],
+            ],
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+              backgroundColor: Colors.white,
+              foregroundColor: const Color(0xff312e81),
+            ),
+            onPressed: openDaily,
+            icon: const Icon(Icons.play_arrow_rounded),
+            label: Text(copy.dailyTitle),
+          ),
+          if (openChallenge case final open?) ...[
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Colors.white,
+                side: const BorderSide(color: Colors.white, width: 1.5),
+              ),
+              onPressed: open,
+              icon: const Icon(Icons.emoji_events_outlined),
+              label: Text(copy.challengeTitle),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// A free game on home: its illustration, title and skill. Screen readers
+/// hear the play action, the same label the old home buttons used.
+class _HomeGameCard extends StatelessWidget {
+  const _HomeGameCard({required this.game, required this.onTap});
+
+  final GameDefinition game;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final skill = game.primary.colors(theme.brightness);
+    return Semantics(
+      button: true,
+      label: game.playLabel(copy),
+      excludeSemantics: true,
+      onTap: onTap,
+      child: Material(
+        color: theme.colorScheme.surfaceContainerLowest,
+        borderRadius: BorderRadius.circular(22),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: GameThumbnail(game: game, radius: 0)),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      game.title(copy),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        height: 1.2,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        CircleAvatar(radius: 4, backgroundColor: skill.glow),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            game.primary.label(copy),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: skill.ink,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -1020,75 +1115,4 @@ class _BrandMark extends StatelessWidget {
       ),
     );
   }
-}
-
-class _MemoryIllustration extends CustomPainter {
-  const _MemoryIllustration(this.colors);
-
-  final ColorScheme colors;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final bounds = Offset.zero & size;
-    final panel = RRect.fromRectAndRadius(bounds, const Radius.circular(28));
-    final paint = Paint()..color = colors.secondaryContainer;
-    canvas.drawRRect(panel, paint);
-
-    canvas.save();
-    canvas.clipRRect(panel);
-    paint
-      ..color = colors.onSecondaryContainer.withValues(alpha: 0.10)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1;
-    for (var index = 0; index < 4; index++) {
-      canvas.drawCircle(
-        Offset(size.width * 0.49, size.height * 0.51),
-        size.shortestSide * (0.30 + index * 0.11),
-        paint,
-      );
-    }
-    paint.style = PaintingStyle.fill;
-    final unit = size.shortestSide / 4.4;
-    canvas.translate(size.width / 2, size.height / 2);
-    canvas.rotate(-0.16);
-    for (var index = 0; index < 9; index++) {
-      final x = (index % 3 - 1.5) * unit;
-      final y = (index ~/ 3 - 1.5) * unit;
-      final tile = RRect.fromRectAndRadius(
-        Rect.fromLTWH(
-          x + unit * 0.065,
-          y + unit * 0.065,
-          unit * 0.87,
-          unit * 0.87,
-        ),
-        Radius.circular(unit * 0.19),
-      );
-      final marked = index == 1 || index == 3 || index == 8;
-      paint.color = colors.shadow.withValues(alpha: 0.09);
-      canvas.drawRRect(tile.shift(Offset(0, unit * 0.065)), paint);
-      paint.color = marked ? colors.primary : colors.surface;
-      canvas.drawRRect(tile, paint);
-      final center = tile.center;
-      final length = unit * 0.18;
-      paint.color = marked ? colors.onPrimary : colors.outlineVariant;
-      if (marked) {
-        canvas.drawPath(
-          Path()
-            ..moveTo(center.dx, center.dy - length)
-            ..lineTo(center.dx + length, center.dy)
-            ..lineTo(center.dx, center.dy + length)
-            ..lineTo(center.dx - length, center.dy)
-            ..close(),
-          paint,
-        );
-      } else {
-        canvas.drawCircle(center, unit * 0.043, paint);
-      }
-    }
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(_MemoryIllustration oldDelegate) =>
-      oldDelegate.colors != colors;
 }

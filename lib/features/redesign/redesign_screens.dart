@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import '../../games/framework/game_definition.dart';
 import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
-import 'game_thumbnail.dart';
-import 'skill_palette.dart';
+import '../../core/design/game_thumbnail.dart';
+import '../../core/design/skill_palette.dart';
 
 /// Preview shell for owner review of the proposed redesign. Numbers such as
 /// the streak and scores are sample values, not the player's data.

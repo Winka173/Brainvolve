@@ -1,0 +1,14 @@
+{
+ "homeToday": {
+  "en": "Today",
+  "vi": "Hôm nay"
+ },
+ "homeTodayIntro": {
+  "en": "A short set of games picked for today, a few minutes each.",
+  "vi": "Vài trò ngắn được chọn cho hôm nay, mỗi trò vài phút."
+ },
+ "homeProgress": {
+  "en": "Your progress",
+  "vi": "Tiến độ của bạn"
+ }
+}

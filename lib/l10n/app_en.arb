@@ -10629,5 +10629,8 @@
         "type": "int"
       }
     }
-  }
+  },
+  "homeToday": "Today",
+  "homeTodayIntro": "A short set of games picked for today, a few minutes each.",
+  "homeProgress": "Your progress"
 }
