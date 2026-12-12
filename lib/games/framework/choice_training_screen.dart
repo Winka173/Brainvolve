@@ -89,6 +89,7 @@ class _ChoiceTrainingScreenState<
   Stopwatch? _latency;
   Timer? _browserBlur;
   R? _run;
+  SkillColors? _skill;
   S? _active;
   S? _latest;
 
@@ -354,6 +355,9 @@ class _ChoiceTrainingScreenState<
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     final locked = storageLocked;
+    _skill = MediaQuery.highContrastOf(context)
+        ? null
+        : GameSkillScope.maybeOf(context)?.colors(Theme.of(context).brightness);
     return PopScope<void>(
       canPop: !locked && (_stage != _Stage.puzzle || _active == null),
       onPopInvokedWithResult: (didPop, _) {
@@ -362,6 +366,27 @@ class _ChoiceTrainingScreenState<
       child: Scaffold(
         appBar: AppBar(
           title: Text(widget.title),
+          backgroundColor: _skill?.tint,
+          foregroundColor: _skill?.ink,
+          bottom: _stage == _Stage.puzzle && _run != null
+              ? PreferredSize(
+                  preferredSize: const Size.fromHeight(4),
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween(
+                      end:
+                          (_run!.round + (_run!.complete ? 1 : 0)) /
+                          _run!.roundCount,
+                    ),
+                    duration: const Duration(milliseconds: 300),
+                    builder: (context, value, _) => LinearProgressIndicator(
+                      value: value,
+                      minHeight: 4,
+                      color: _skill?.glow,
+                      backgroundColor: Colors.transparent,
+                    ),
+                  ),
+                )
+              : null,
           actions: [
             if (_stage == _Stage.puzzle && !_run!.complete)
               IconButton(
@@ -421,7 +446,7 @@ class _ChoiceTrainingScreenState<
         Container(
           height: 160,
           decoration: BoxDecoration(
-            color: game.primary.colors(Theme.of(context).brightness).glow,
+            color: GameThumbnail.background(game),
             borderRadius: BorderRadius.circular(24),
           ),
           alignment: Alignment.center,
