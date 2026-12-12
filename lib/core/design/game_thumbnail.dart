@@ -16,17 +16,30 @@ class GameThumbnail extends StatelessWidget {
   /// Games with their own illustration in `assets/art/games/`.
   static const illustrated = {
     'addition',
+    'anagram',
     'cardMatch',
     'color',
+    'cubeCounting',
+    'dual',
     'focusTarget',
+    'hanoi',
     'logic',
+    'matrix',
     'memory',
+    'multiplication',
     'numberSequence',
+    'oddOneOut',
+    'quickMatch',
+    'reaction',
+    'rotation',
     'sequence',
+    'shapeSequence',
     'subtraction',
     'sudoku',
+    'taskSwitching',
     'visualSearch',
     'water',
+    'words',
   };
 
   static String skillArt(SkillAxis skill) =>

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 
@@ -5,6 +7,8 @@ import '../../core/design/game_icons.dart';
 import '../../games/framework/game_definition.dart';
 import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../core/design/game_thumbnail.dart';
+import '../../core/design/skill_palette.dart';
 
 bool get _showsMobilePremium =>
     !kIsWeb &&
@@ -165,36 +169,24 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                 ] else
                   LayoutBuilder(
                     builder: (context, constraints) {
-                      final wide =
-                          constraints.maxWidth >= 680 &&
-                          MediaQuery.textScalerOf(context).scale(14) <= 22;
-                      final width = wide
-                          ? (constraints.maxWidth - 12) / 2
-                          : constraints.maxWidth;
+                      final large =
+                          MediaQuery.textScalerOf(context).scale(14) > 22;
+                      final columns = max(
+                        large ? 1 : 2,
+                        constraints.maxWidth ~/ (large ? 320 : 190),
+                      );
+                      final width =
+                          (constraints.maxWidth - 12 * (columns - 1)) / columns;
                       return Wrap(
                         spacing: 12,
-                        runSpacing: 8,
+                        runSpacing: 12,
                         children: [
                           for (final game in games)
                             SizedBox(
                               width: width,
-                              child: Card(
-                                margin: EdgeInsets.zero,
-                                child: ListTile(
-                                  leading: Icon(game.primary.icon),
-                                  title: Text(game.title(copy)),
-                                  subtitle: Text(
-                                    game.access == GameAccess.premium
-                                        ? copy.gamePremiumLocked
-                                        : game.primary.label(copy),
-                                  ),
-                                  trailing: Icon(
-                                    game.access == GameAccess.premium
-                                        ? Icons.lock_outline_rounded
-                                        : Icons.chevron_right_rounded,
-                                  ),
-                                  onTap: () => _launch(game),
-                                ),
+                              child: _LibraryCard(
+                                game: game,
+                                onTap: () => _launch(game),
                               ),
                             ),
                         ],
@@ -276,4 +268,91 @@ String _fold(String input) {
     normalized = normalized.replaceAll(RegExp('[$variants]'), group.key);
   }
   return normalized;
+}
+
+/// A game in the library: its illustration, title, and skill or locked state.
+class _LibraryCard extends StatelessWidget {
+  const _LibraryCard({required this.game, required this.onTap});
+
+  final GameDefinition game;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final skill = game.primary.colors(theme.brightness);
+    final locked = game.access == GameAccess.premium;
+    return Material(
+      color: theme.colorScheme.surfaceContainerLowest,
+      borderRadius: BorderRadius.circular(22),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AspectRatio(
+              aspectRatio: 1.25,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  GameThumbnail(game: game, radius: 0),
+                  if (locked)
+                    Positioned(
+                      top: 8,
+                      right: 8,
+                      child: Container(
+                        padding: const EdgeInsets.all(6),
+                        decoration: const BoxDecoration(
+                          color: Color(0x73000000),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.lock_rounded,
+                          size: 16,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    game.title(copy),
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      height: 1.2,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      CircleAvatar(radius: 4, backgroundColor: skill.glow),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          locked
+                              ? copy.gamePremiumLocked
+                              : game.primary.label(copy),
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: skill.ink,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
