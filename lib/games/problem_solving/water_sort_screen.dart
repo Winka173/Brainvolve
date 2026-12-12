@@ -8,6 +8,7 @@ import '../framework/active_training_clock.dart';
 import '../framework/session_pause_panel.dart';
 import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
+import '../framework/session_score_card.dart';
 import 'water_sort_rules.dart';
 import 'water_sort_session.dart';
 import 'water_sort_tube.dart';
@@ -666,7 +667,6 @@ class _WaterSortScreenState
 
   Widget _result(AppLocalizations copy) {
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final run = _run!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -676,26 +676,12 @@ class _WaterSortScreenState
           child: Text(copy.waterSolved, style: theme.textTheme.headlineMedium),
         ),
         const SizedBox(height: 12),
-        Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: colors.tertiaryContainer,
-            borderRadius: BorderRadius.circular(22),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(copy.sessionScore, style: theme.textTheme.titleMedium),
-              Text(
-                copy.scoreCount(run.points, 100),
-                style: theme.textTheme.displaySmall?.copyWith(
-                  color: colors.onTertiaryContainer,
-                ),
-              ),
-              const SizedBox(height: 7),
-              Text(copy.waterResult(run.moves, run.puzzle.solution.length)),
-            ],
-          ),
+        SessionScoreCard(
+          points: run.points,
+          tone: ScoreCardTone.tertiary,
+          details: [
+            Text(copy.waterResult(run.moves, run.puzzle.solution.length)),
+          ],
         ),
         const SizedBox(height: 12),
         if (_temporary) ...[

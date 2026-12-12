@@ -11,6 +11,7 @@ import '../framework/active_training_clock.dart';
 import '../framework/session_pause_panel.dart';
 import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
+import '../framework/session_score_card.dart';
 import 'addition_difficulty_advisor.dart';
 import 'quick_addition_rules.dart';
 import 'quick_addition_session.dart';
@@ -761,7 +762,6 @@ class _QuickAdditionScreenState
 
   Widget _results(AppLocalizations copy) {
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final run = _run!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -771,37 +771,21 @@ class _QuickAdditionScreenState
           child: Text(copy.summary, style: theme.textTheme.headlineMedium),
         ),
         const SizedBox(height: 12),
-        Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: colors.tertiaryContainer,
-            borderRadius: BorderRadius.circular(22),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                widget.assessment ? copy.addAssessmentScore : copy.sessionScore,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  color: colors.onTertiaryContainer,
-                ),
+        SessionScoreCard(
+          points: run.points,
+          label: widget.assessment
+              ? copy.addAssessmentScore
+              : copy.sessionScore,
+          tone: ScoreCardTone.tertiary,
+          details: [
+            Text(
+              copy.addSummary(
+                run.correct,
+                run.deck.questions.length,
+                run.skipped,
               ),
-              Text(
-                copy.scoreCount(run.points, 100),
-                style: theme.textTheme.displaySmall?.copyWith(
-                  color: colors.onTertiaryContainer,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                copy.addSummary(
-                  run.correct,
-                  run.deck.questions.length,
-                  run.skipped,
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
         const SizedBox(height: 14),
         if (widget.assessment) ...[

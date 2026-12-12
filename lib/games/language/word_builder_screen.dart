@@ -8,6 +8,7 @@ import '../framework/active_training_clock.dart';
 import '../framework/session_pause_panel.dart';
 import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
+import '../framework/session_score_card.dart';
 import 'word_builder_rules.dart';
 import 'word_builder_session.dart';
 
@@ -759,7 +760,6 @@ class _WordBuilderScreenState
 
   Widget _result(AppLocalizations copy) {
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final session = _session;
     final points = session?.points ?? _run!.points;
     final found = session?.found ?? _run!.found;
@@ -771,26 +771,10 @@ class _WordBuilderScreenState
           child: Text(copy.summary, style: theme.textTheme.headlineMedium),
         ),
         const SizedBox(height: 12),
-        Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: colors.secondaryContainer,
-            borderRadius: BorderRadius.circular(22),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(copy.sessionScore, style: theme.textTheme.titleMedium),
-              Text(
-                copy.scoreCount(points, 100),
-                style: theme.textTheme.displaySmall?.copyWith(
-                  color: colors.onSecondaryContainer,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(copy.wordFound(found, _tier.goal * _tier.rounds)),
-            ],
-          ),
+        SessionScoreCard(
+          points: points,
+          tone: ScoreCardTone.secondary,
+          details: [Text(copy.wordFound(found, _tier.goal * _tier.rounds))],
         ),
         const SizedBox(height: 14),
         if (_temporary) ...[

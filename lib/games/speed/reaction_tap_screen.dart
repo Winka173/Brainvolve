@@ -13,6 +13,7 @@ import '../framework/active_training_clock.dart';
 import '../framework/session_pause_panel.dart';
 import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
+import '../framework/session_score_card.dart';
 import 'reaction_tap_rules.dart';
 import 'reaction_tap_session.dart';
 
@@ -733,7 +734,6 @@ class _ReactionTapScreenState
 
   Widget _result(AppLocalizations copy) {
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final run = _run!;
     final median = run.median;
     return Column(
@@ -744,31 +744,17 @@ class _ReactionTapScreenState
           child: Text(copy.summary, style: theme.textTheme.headlineMedium),
         ),
         const SizedBox(height: 12),
-        Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: colors.tertiaryContainer,
-            borderRadius: BorderRadius.circular(23),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(copy.sessionScore, style: theme.textTheme.titleMedium),
-              Text(
-                copy.scoreCount(run.points, 100),
-                style: theme.textTheme.displaySmall?.copyWith(
-                  color: colors.onTertiaryContainer,
-                ),
-              ),
-              const SizedBox(height: 7),
-              Text(copy.reactionBreakdown(run.hits, run.early, run.missed)),
-              Text(
-                median == null
-                    ? copy.reactionNoTime
-                    : copy.reactionMedian(median.inMilliseconds),
-              ),
-            ],
-          ),
+        SessionScoreCard(
+          points: run.points,
+          tone: ScoreCardTone.tertiary,
+          details: [
+            Text(copy.reactionBreakdown(run.hits, run.early, run.missed)),
+            Text(
+              median == null
+                  ? copy.reactionNoTime
+                  : copy.reactionMedian(median.inMilliseconds),
+            ),
+          ],
         ),
         const SizedBox(height: 14),
         if (_temporary) ...[
