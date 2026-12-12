@@ -5,6 +5,7 @@ import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/active_training_clock.dart';
+import '../framework/session_pause_panel.dart';
 import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
 import 'pattern_matrix_board.dart';
@@ -596,25 +597,13 @@ class _PatternMatrixScreenState
   Widget _paused(AppLocalizations copy, bool locked) => Center(
     child: ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 460),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _heading(copy.paused),
-          const SizedBox(height: 10),
-          Text(
-            _restored ? copy.patternRestored(_run!.answered) : copy.pauseHelp,
-          ),
-          const SizedBox(height: 18),
-          FilledButton(
-            onPressed: locked ? null : _resume,
-            child: Text(copy.resume),
-          ),
-          if (_active != null)
-            TextButton(
-              onPressed: locked ? null : () => _discard(copy),
-              child: Text(copy.discardSession),
-            ),
-        ],
+      child: SessionPausePanel(
+        message: _restored
+            ? copy.patternRestored(_run!.answered)
+            : copy.pauseHelp,
+        locked: locked,
+        onResume: _resume,
+        onDiscard: _active != null ? () => _discard(copy) : null,
       ),
     ),
   );

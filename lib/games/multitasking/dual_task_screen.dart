@@ -8,6 +8,7 @@ import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/active_training_clock.dart';
+import '../framework/session_pause_panel.dart';
 import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
 import 'dual_task_panels.dart';
@@ -543,23 +544,11 @@ class _DualTaskScreenState
   }
 
   Widget _paused(AppLocalizations copy) => _center(
-    Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _heading(copy.paused),
-        const SizedBox(height: 8),
-        Text(_restored ? copy.dualRestored(_run!.answered) : copy.pauseHelp),
-        const SizedBox(height: 15),
-        FilledButton(
-          onPressed: storageLocked ? null : _resume,
-          child: Text(copy.resume),
-        ),
-        if (_session != null)
-          TextButton(
-            onPressed: storageLocked ? null : () => _discard(copy),
-            child: Text(copy.discardSession),
-          ),
-      ],
+    SessionPausePanel(
+      message: _restored ? copy.dualRestored(_run!.answered) : copy.pauseHelp,
+      locked: storageLocked,
+      onResume: _resume,
+      onDiscard: _session != null ? () => _discard(copy) : null,
     ),
   );
 

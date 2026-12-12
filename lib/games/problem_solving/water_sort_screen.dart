@@ -5,6 +5,7 @@ import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/active_training_clock.dart';
+import '../framework/session_pause_panel.dart';
 import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
 import 'water_sort_rules.dart';
@@ -654,34 +655,13 @@ class _WaterSortScreenState
     );
   }
 
-  Widget _paused(AppLocalizations copy) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      const ExcludeSemantics(
-        child: Icon(Icons.pause_circle_outline_rounded, size: 46),
-      ),
-      const SizedBox(height: 12),
-      Text(
-        copy.paused,
-        textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.headlineMedium,
-      ),
-      const SizedBox(height: 8),
-      Text(
-        _restored ? copy.waterRestored(_run!.moves) : copy.pauseHelp,
-        textAlign: TextAlign.center,
-      ),
-      const SizedBox(height: 20),
-      FilledButton(
-        onPressed: storageLocked ? null : _resume,
-        child: Text(copy.resume),
-      ),
-      if (_session != null && _session!.completedMs == null)
-        TextButton(
-          onPressed: storageLocked ? null : () => _discard(copy),
-          child: Text(copy.discardSession),
-        ),
-    ],
+  Widget _paused(AppLocalizations copy) => SessionPausePanel(
+    message: _restored ? copy.waterRestored(_run!.moves) : copy.pauseHelp,
+    locked: storageLocked,
+    onResume: _resume,
+    onDiscard: _session != null && _session!.completedMs == null
+        ? () => _discard(copy)
+        : null,
   );
 
   Widget _result(AppLocalizations copy) {
