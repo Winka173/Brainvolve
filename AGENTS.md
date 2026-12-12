@@ -104,6 +104,13 @@ Wire it in every place below. `test/game_catalog_test.dart` fails if the catalog
 - AUD-037 shared widgets in `lib/games/framework/`: `SessionStorageNotice`, `SessionPausePanel`, `SessionStartActions`, `SessionScoreCard`, `TierPicker`. Stage machines stay per screen by decision (mechanic-specific); closing AUD-037 needs the owner.
 - Everything else left is owner-only (AUD-005, AUD-006, AUD-020, calibration). Owner-only: native review (AUD-020), store billing (AUD-005), signed builds and device QA (AUD-006).
 
+## Redesign + premium (Dec 13 2026)
+- New theme (indigo, Be Vietnam Pro) in `lib/core/design/cognivia_theme.dart`; skill colours `skill_palette.dart` (+ `GameSkillScope` set in `_screenForGame`); `GameThumbnail` uses `assets/art/{skills,games}/*.webp`.
+- Art: Flat Candy style made with Codex CLI (`C:/Users/Winka/.vscode/extensions/openai.chatgpt-26.1209.32027-win32-x64/bin/windows-x86_64/codex.exe exec`). Work dir `build/codex-art/flat` (`style.txt`, `premium_{1..4}.txt`, `run_premium.sh`). Import with `python -X utf8 tools/asset_pipeline/import_art.py build/codex-art/flat` (downscales, rebuilds manifest + illustrated set).
+- Home = Today card + illustrated free-game grid (non-lazy, cards announce `playLabel`); library = illustrated cards; shared result card counts up in skill colours.
+- Premium: `lib/features/purchases/` (`PremiumAccess`, `StorePurchaseGateway`, `PaywallScreen`), schema v16 `app_state`, `lib/app/premium_games.dart` factory for 130 screens. Product IDs `cognivia_premium_monthly|yearly` must be created by the owner.
+- Next: modes include premium games when entitled; polish rounds (screens, 200%, dark, VI); docs/handoff refresh.
+
 ## Rules
 - Never claim tests or builds passed unless you ran them this session. Record real counts. A failing test is a task, so do not hide it.
 - Release decision is **no-go** and 0 games are production-accepted. Playable, access state and production-accepted are separate numbers in the manifest. Do not merge them.
