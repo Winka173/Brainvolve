@@ -1,0 +1,39 @@
+import 'package:flutter/material.dart';
+
+import '../../games/framework/game_definition.dart';
+
+/// One strong hue per skill, used on game cards, play backgrounds and charts.
+/// [ink] is a deep shade for text on [tint]; [glow] is the bright accent.
+typedef SkillColors = ({Color glow, Color tint, Color ink, Color deep});
+
+extension SkillPalette on SkillAxis {
+  SkillColors colors(Brightness brightness) {
+    final (glow, deep) = switch (this) {
+      SkillAxis.memory => (const Color(0xff8b5cf6), const Color(0xff3b1d78)),
+      SkillAxis.logic => (const Color(0xff3b82f6), const Color(0xff13336e)),
+      SkillAxis.attention => (const Color(0xfff97316), const Color(0xff6b2408)),
+      SkillAxis.math => (const Color(0xffeab308), const Color(0xff5c4300)),
+      SkillAxis.spatial => (const Color(0xff14b8a6), const Color(0xff0b4a43)),
+      SkillAxis.speed => (const Color(0xffef4444), const Color(0xff6e1313)),
+      SkillAxis.language => (const Color(0xffec4899), const Color(0xff6b1440)),
+      SkillAxis.problemSolving => (
+        const Color(0xff22c55e),
+        const Color(0xff0f4a26),
+      ),
+      SkillAxis.patterns => (const Color(0xff6366f1), const Color(0xff25267a)),
+      SkillAxis.multitasking => (
+        const Color(0xff06b6d4),
+        const Color(0xff0a4552),
+      ),
+    };
+    final dark = brightness == Brightness.dark;
+    return (
+      glow: glow,
+      deep: deep,
+      tint: dark
+          ? Color.lerp(deep, const Color(0xff0e1116), .35)!
+          : Color.lerp(glow, Colors.white, .84)!,
+      ink: dark ? Color.lerp(glow, Colors.white, .55)! : deep,
+    );
+  }
+}

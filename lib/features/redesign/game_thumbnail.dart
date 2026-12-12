@@ -1,0 +1,264 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+
+import '../../games/framework/game_definition.dart';
+import 'skill_palette.dart';
+
+/// A small geometric picture of a game, drawn from its skill and seeded by
+/// its id so every game gets its own stable variation without image files.
+class GameThumbnail extends StatelessWidget {
+  const GameThumbnail({super.key, required this.game, this.radius = 20});
+
+  final GameDefinition game;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = game.primary.colors(Theme.of(context).brightness);
+    final seed = _seed(game.id);
+    // Each game shifts hue a little and turns its gradient, so games of one
+    // skill read as a family without looking identical.
+    final hue = HSLColor.fromColor(colors.glow);
+    final glow = hue.withHue((hue.hue + (seed % 25) - 12) % 360).toColor();
+    final angle = (seed % 8) * math.pi / 4;
+    final begin = Alignment(math.cos(angle), math.sin(angle));
+    return ExcludeSemantics(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: begin,
+              end: -begin,
+              colors: [glow, Color.lerp(glow, colors.deep, .55)!],
+            ),
+          ),
+          child: CustomPaint(
+            painter: _MotifPainter(game.primary, seed),
+            child: const SizedBox.expand(),
+          ),
+        ),
+      ),
+    );
+  }
+
+  static int _seed(String id) =>
+      id.codeUnits.fold(17, (hash, unit) => (hash * 31 + unit) & 0x7fffffff);
+}
+
+class _MotifPainter extends CustomPainter {
+  _MotifPainter(this.skill, this.seed);
+
+  final SkillAxis skill;
+  final int seed;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final random = math.Random(seed);
+    final light = Paint()..color = Colors.white.withValues(alpha: .92);
+    final soft = Paint()..color = Colors.white.withValues(alpha: .28);
+    final line = Paint()
+      ..color = Colors.white.withValues(alpha: .9)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = size.shortestSide * .045
+      ..strokeCap = StrokeCap.round;
+    final s = size.shortestSide;
+    final c = size.center(Offset.zero);
+    // Per-game tilt and scale around the centre.
+    canvas.save();
+    canvas.translate(c.dx, c.dy);
+    canvas.rotate(((seed >> 3) % 17 - 8) * math.pi / 180);
+    final scale = .82 + ((seed >> 5) % 30) / 100;
+    canvas.scale(scale);
+    canvas.translate(-c.dx, -c.dy);
+
+    // A large soft disc gives every card depth.
+    canvas.drawCircle(
+      Offset(size.width * (.75 + random.nextDouble() * .2), size.height * .2),
+      s * .55,
+      Paint()..color = Colors.white.withValues(alpha: .1),
+    );
+
+    switch (skill) {
+      case SkillAxis.memory:
+        final n = 3 + random.nextInt(2);
+        final cell = s * .62 / n;
+        final origin = c - Offset(cell * n / 2, cell * n / 2);
+        for (var r = 0; r < n; r++) {
+          for (var k = 0; k < n; k++) {
+            final rect = RRect.fromRectAndRadius(
+              Rect.fromLTWH(
+                origin.dx + k * cell + cell * .08,
+                origin.dy + r * cell + cell * .08,
+                cell * .84,
+                cell * .84,
+              ),
+              Radius.circular(cell * .22),
+            );
+            canvas.drawRRect(rect, random.nextDouble() < .35 ? light : soft);
+          }
+        }
+      case SkillAxis.logic:
+        final n = 4;
+        final cell = s * .6 / n;
+        final origin = c - Offset(cell * n / 2, cell * n / 2);
+        for (var i = 0; i <= n; i++) {
+          canvas.drawLine(
+            origin + Offset(i * cell, 0),
+            origin + Offset(i * cell, n * cell),
+            soft..strokeWidth = s * .015,
+          );
+          canvas.drawLine(
+            origin + Offset(0, i * cell),
+            origin + Offset(n * cell, i * cell),
+            soft,
+          );
+        }
+        for (var r = 0; r < n; r++) {
+          final k = random.nextInt(n);
+          canvas.drawCircle(
+            origin + Offset((k + .5) * cell, (r + .5) * cell),
+            cell * .28,
+            light,
+          );
+        }
+      case SkillAxis.attention:
+        for (var i = 3; i >= 1; i--) {
+          canvas.drawCircle(c, s * .12 * i, i.isOdd ? soft : light);
+        }
+        canvas.drawCircle(
+          c + Offset(s * (.25 + random.nextDouble() * .1), -s * .22),
+          s * .07,
+          light,
+        );
+      case SkillAxis.math:
+        final plus = Paint()
+          ..color = Colors.white.withValues(alpha: .92)
+          ..strokeWidth = s * .08
+          ..strokeCap = StrokeCap.round;
+        canvas.drawLine(c - Offset(s * .16, 0), c + Offset(s * .16, 0), plus);
+        canvas.drawLine(c - Offset(0, s * .16), c + Offset(0, s * .16), plus);
+        for (var i = 0; i < 3; i++) {
+          canvas.drawCircle(
+            Offset(
+              size.width * (.15 + random.nextDouble() * .7),
+              size.height * (.7 + random.nextDouble() * .2),
+            ),
+            s * .04,
+            soft,
+          );
+        }
+      case SkillAxis.spatial:
+        canvas.save();
+        canvas.translate(c.dx, c.dy);
+        canvas.rotate((random.nextInt(4) + .5) * math.pi / 4);
+        final u = s * .13;
+        for (final o in const [
+          Offset(-1, -1),
+          Offset(-1, 0),
+          Offset(-1, 1),
+          Offset(0, 1),
+        ]) {
+          canvas.drawRRect(
+            RRect.fromRectAndRadius(
+              Rect.fromLTWH(o.dx * u, o.dy * u, u * .9, u * .9),
+              Radius.circular(u * .2),
+            ),
+            light,
+          );
+        }
+        canvas.restore();
+      case SkillAxis.speed:
+        final path = Path()
+          ..moveTo(c.dx + s * .06, c.dy - s * .3)
+          ..lineTo(c.dx - s * .14, c.dy + s * .04)
+          ..lineTo(c.dx + s * .02, c.dy + s * .04)
+          ..lineTo(c.dx - s * .06, c.dy + s * .3)
+          ..lineTo(c.dx + s * .16, c.dy - s * .06)
+          ..lineTo(c.dx, c.dy - s * .06)
+          ..close();
+        canvas.drawPath(path, light);
+        for (var i = 0; i < 3; i++) {
+          final y = c.dy + (i - 1) * s * .14;
+          canvas.drawLine(
+            Offset(size.width * .08, y),
+            Offset(size.width * (.2 + random.nextDouble() * .08), y),
+            line,
+          );
+        }
+      case SkillAxis.language:
+        final u = s * .2;
+        for (var i = 0; i < 3; i++) {
+          final rect = RRect.fromRectAndRadius(
+            Rect.fromCenter(
+              center: c + Offset((i - 1) * u * 1.15, (i.isEven ? -1 : 1) * 4),
+              width: u,
+              height: u * 1.15,
+            ),
+            Radius.circular(u * .2),
+          );
+          canvas.drawRRect(rect, i == 1 ? light : soft);
+        }
+      case SkillAxis.problemSolving:
+        final path = Path()..moveTo(size.width * .15, c.dy);
+        var x = size.width * .15;
+        var y = c.dy;
+        for (var i = 0; i < 4; i++) {
+          x += size.width * .17;
+          path.lineTo(x, y);
+          y += (random.nextBool() ? 1 : -1) * s * .14;
+          path.lineTo(x, y);
+        }
+        path.lineTo(size.width * .85, y);
+        canvas.drawPath(path, line..strokeWidth = s * .07);
+        canvas.drawCircle(Offset(size.width * .85, y), s * .07, light);
+      case SkillAxis.patterns:
+        for (var i = 0; i < 4; i++) {
+          final center = Offset(size.width * (.2 + i * .2), c.dy);
+          final r = s * (.06 + (i % 2) * .03);
+          i == 3
+              ? canvas.drawCircle(center, r, soft)
+              : canvas.drawCircle(center, r, light);
+        }
+      case SkillAxis.multitasking:
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTWH(s * .12, s * .2, size.width * .36, size.height * .6),
+            Radius.circular(s * .08),
+          ),
+          soft,
+        );
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTWH(
+              size.width * .52,
+              s * .2,
+              size.width * .36,
+              size.height * .6,
+            ),
+            Radius.circular(s * .08),
+          ),
+          soft,
+        );
+        canvas.drawCircle(
+          Offset(size.width * .3, c.dy - s * .08),
+          s * .07,
+          light,
+        );
+        canvas.drawRect(
+          Rect.fromCenter(
+            center: Offset(size.width * .7, c.dy + s * .08),
+            width: s * .13,
+            height: s * .13,
+          ),
+          light,
+        );
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_MotifPainter old) =>
+      old.skill != skill || old.seed != seed;
+}

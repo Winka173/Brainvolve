@@ -102,7 +102,9 @@
       "license": "Project-owned source",
       "provenance": "Original canvas geometry for framed and unframed signals",
       "review": "Chrome rendered and graded both stepped and continuous signal streams.",
-      "usedBy": ["ATT11"]
+      "usedBy": [
+        "ATT11"
+      ]
     },
     {
       "id": "art.trail-connect.links",
@@ -112,7 +114,9 @@
       "license": "Project-owned source",
       "provenance": "Original canvas drawing of accepted path segments and grid points",
       "review": "Chrome rendered a complete trail and a two-link trail recovered from storage.",
-      "usedBy": ["ATT12"]
+      "usedBy": [
+        "ATT12"
+      ]
     },
     {
       "id": "art.attention-switch.dot-clusters",
@@ -122,7 +126,9 @@
       "license": "Project-owned source",
       "provenance": "Original procedural cluster positions and monochrome dots",
       "review": "Chrome rendered both task views and the bilingual conflict review.",
-      "usedBy": ["ATT15"]
+      "usedBy": [
+        "ATT15"
+      ]
     },
     {
       "id": "art.number-balance.beam",
@@ -132,7 +138,9 @@
       "license": "Project-owned source",
       "provenance": "Original scale beam and pan geometry with motion-reduced tilt",
       "review": "Chrome rendered the scale and both evaluated totals for a deliberate mismatch.",
-      "usedBy": ["MAT05"]
+      "usedBy": [
+        "MAT05"
+      ]
     },
     {
       "id": "art.fraction-match.bars",
@@ -142,7 +150,9 @@
       "license": "Project-owned source",
       "provenance": "Original procedural shading and partition lines for equally sized wholes",
       "review": "Chrome rendered the fraction, mixed-number and decimal cards and bilingual review.",
-      "usedBy": ["MAT09"]
+      "usedBy": [
+        "MAT09"
+      ]
     },
     {
       "id": "art.estimation.number-line",
@@ -152,7 +162,9 @@
       "license": "Project-owned source",
       "provenance": "Original procedural number line with exact and closest markers",
       "review": "Chrome rendered the rational division review and the contrasting markers.",
-      "usedBy": ["MAT11"]
+      "usedBy": [
+        "MAT11"
+      ]
     },
     {
       "id": "art.cognivia.launcher",
@@ -536,6 +548,81 @@
       "review": "Deterministic synthesis with bounded PCM peak and silent endpoints. Physical listening awaits device QA.",
       "usedBy": [
         "MEM08"
+      ]
+    },
+    {
+      "id": "font.be-vietnam-pro.regular",
+      "path": "assets/fonts/BeVietnamPro-Regular.ttf",
+      "sha256": "cd1ef6e9d7db28ad5cdb88a65ccbe693870e60d340b791f349d248342b4fe4c3",
+      "author": "The Be Vietnam Pro Project Authors",
+      "source": "https://github.com/google/fonts/blob/97b86ff6f36d/ofl/bevietnampro/BeVietnamPro-Regular.ttf",
+      "license": "OFL-1.1",
+      "licensePath": "assets/fonts/OFL-BeVietnamPro.txt",
+      "licenseSha256": "6b7f8f73609a25ea78c891e34cf37b06f8a676b7ea986e941e43b009110f2a85",
+      "provenance": "Unmodified upstream static font",
+      "review": "Verified source, license and binary hash; designed for Vietnamese. Used by the redesign preview pending owner approval.",
+      "usedBy": [
+        "redesign preview"
+      ]
+    },
+    {
+      "id": "font.be-vietnam-pro.medium",
+      "path": "assets/fonts/BeVietnamPro-Medium.ttf",
+      "sha256": "b60832bfa0fcd015158112c64d7e3fdad3b0c6287d1823f85a3103636e845268",
+      "author": "The Be Vietnam Pro Project Authors",
+      "source": "https://github.com/google/fonts/blob/97b86ff6f36d/ofl/bevietnampro/BeVietnamPro-Medium.ttf",
+      "license": "OFL-1.1",
+      "licensePath": "assets/fonts/OFL-BeVietnamPro.txt",
+      "licenseSha256": "6b7f8f73609a25ea78c891e34cf37b06f8a676b7ea986e941e43b009110f2a85",
+      "provenance": "Unmodified upstream static font",
+      "review": "Verified source, license and binary hash; designed for Vietnamese. Used by the redesign preview pending owner approval.",
+      "usedBy": [
+        "redesign preview"
+      ]
+    },
+    {
+      "id": "font.be-vietnam-pro.semibold",
+      "path": "assets/fonts/BeVietnamPro-SemiBold.ttf",
+      "sha256": "bd8e27eb02720b9d91e59e4f10a90878643219f25ce6a8d9a4f06a8a88d3bb71",
+      "author": "The Be Vietnam Pro Project Authors",
+      "source": "https://github.com/google/fonts/blob/97b86ff6f36d/ofl/bevietnampro/BeVietnamPro-SemiBold.ttf",
+      "license": "OFL-1.1",
+      "licensePath": "assets/fonts/OFL-BeVietnamPro.txt",
+      "licenseSha256": "6b7f8f73609a25ea78c891e34cf37b06f8a676b7ea986e941e43b009110f2a85",
+      "provenance": "Unmodified upstream static font",
+      "review": "Verified source, license and binary hash; designed for Vietnamese. Used by the redesign preview pending owner approval.",
+      "usedBy": [
+        "redesign preview"
+      ]
+    },
+    {
+      "id": "font.be-vietnam-pro.bold",
+      "path": "assets/fonts/BeVietnamPro-Bold.ttf",
+      "sha256": "7f738fe5c43c8872807b20e2d30d42163618de8a4daf7f48a939adac32c16847",
+      "author": "The Be Vietnam Pro Project Authors",
+      "source": "https://github.com/google/fonts/blob/97b86ff6f36d/ofl/bevietnampro/BeVietnamPro-Bold.ttf",
+      "license": "OFL-1.1",
+      "licensePath": "assets/fonts/OFL-BeVietnamPro.txt",
+      "licenseSha256": "6b7f8f73609a25ea78c891e34cf37b06f8a676b7ea986e941e43b009110f2a85",
+      "provenance": "Unmodified upstream static font",
+      "review": "Verified source, license and binary hash; designed for Vietnamese. Used by the redesign preview pending owner approval.",
+      "usedBy": [
+        "redesign preview"
+      ]
+    },
+    {
+      "id": "font.be-vietnam-pro.extrabold",
+      "path": "assets/fonts/BeVietnamPro-ExtraBold.ttf",
+      "sha256": "44dbfa01553d227bec76ba6446c5618870a76a4a3297f41630dde859d0650d02",
+      "author": "The Be Vietnam Pro Project Authors",
+      "source": "https://github.com/google/fonts/blob/97b86ff6f36d/ofl/bevietnampro/BeVietnamPro-ExtraBold.ttf",
+      "license": "OFL-1.1",
+      "licensePath": "assets/fonts/OFL-BeVietnamPro.txt",
+      "licenseSha256": "6b7f8f73609a25ea78c891e34cf37b06f8a676b7ea986e941e43b009110f2a85",
+      "provenance": "Unmodified upstream static font",
+      "review": "Verified source, license and binary hash; designed for Vietnamese. Used by the redesign preview pending owner approval.",
+      "usedBy": [
+        "redesign preview"
       ]
     }
   ]
