@@ -163,6 +163,8 @@ Premium access is now implemented in code. `PremiumAccess` (`lib/features/purcha
 - **Actual** No assets, licenses, playback behavior, or listening results were available. There was no evidence of a license violation in the supplied files.
 - **Remediation** Start with owned vector artwork and original sounds. Record provenance before bundling and test clarity, overlap, timing, audio interruption, and sensory alternatives.
 
+The December 2026 redesign adds Be Vietnam Pro (OFL, pinned source and hashes) and 165 AI-generated illustrations, 10 for skills and 155 for games. They were made with Codex CLI image generation, from no third-party input images, and are recorded one by one in `assets/manifest.json` with "pending owner art review and legal sign-off". The prompts are summarised in `docs/redesign/ART_PROMPTS.md`. Release still needs that review. [Art sheets](redesign/)
+
 <a id="aud-011"></a>
 
 ### AUD-011 · P1 · Automated coverage and performance verification are missing
