@@ -16,6 +16,14 @@ a drink | juice | brick, mirror, candle
 a room in a house | kitchen | onion, ocean, sparrow
 a tool | wrench | daisy, cousin, breakfast
 a shape | triangle | butter, village, dolphin
+a vegetable | cabbage | piano, ladder, cloud
+a planet | Mars | river, carrot, pencil
+a bird | sparrow | salmon, tulip, bucket
+a flower | tulip | hammer, eagle, kettle
+a piece of furniture | wardrobe | lemon, thunder, violin
+a sport | tennis | spoon, garden, honey
+a job | baker | carpet, orange, storm
+a fish | salmon | parrot, lamp, ribbon
 ''';
 
 const vietnameseCategories = '''
@@ -31,4 +39,12 @@ một loại đồ uống | nước ép | viên gạch, cái gương, cây nến
 một căn phòng trong nhà | nhà bếp | củ hành, đại dương, chim sẻ
 một dụng cụ | cờ lê | hoa cúc, người anh họ, bữa sáng
 một hình học | hình tam giác | bơ, ngôi làng, cá heo
+một loại rau | bắp cải | đàn piano, cái thang, đám mây
+một hành tinh | sao Hỏa | dòng sông, củ cà rốt, cây bút chì
+một loài chim | chim sẻ | cá hồi, hoa tulip, cái xô
+một loài hoa | hoa sen | cái búa, đại bàng, ấm đun nước
+một món đồ nội thất | tủ quần áo | quả chanh, sấm sét, đàn vi-ô-lông
+một môn thể thao | quần vợt | cái thìa, khu vườn, mật ong
+một nghề | thợ làm bánh | tấm thảm, quả cam, cơn bão
+một loài cá | cá hồi | con vẹt, cái đèn, dải ruy băng
 ''';
