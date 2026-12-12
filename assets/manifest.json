@@ -33,163 +33,6 @@
       ]
     },
     {
-      "id": "art.memory-grid.hero",
-      "path": "lib/app/cognivia_app.dart",
-      "author": "Cognivia project",
-      "source": "_MemoryIllustration.paint",
-      "license": "Project-owned source",
-      "provenance": "Original procedural Flutter canvas illustration with no external artwork",
-      "review": "Rendered review in the production audit",
-      "usedBy": [
-        "app",
-        "MEM01"
-      ]
-    },
-    {
-      "id": "art.knights-tour.piece",
-      "path": "lib/games/logic/knights_tour_screen.dart",
-      "author": "Cognivia project",
-      "source": "_Knight.paint",
-      "license": "Project-owned source",
-      "provenance": "Original procedural Flutter canvas silhouette",
-      "review": "Rendered in both Chrome locales with external requests blocked.",
-      "usedBy": [
-        "LOG17"
-      ]
-    },
-    {
-      "id": "art.domino-logic.pips",
-      "path": "lib/games/logic/domino_logic_screen.dart",
-      "author": "Cognivia project",
-      "source": "_Pips.paint",
-      "license": "Project-owned source",
-      "provenance": "Original Flutter canvas drawing of numeric pips",
-      "review": "Rendered in both Chrome locales with external requests blocked.",
-      "usedBy": [
-        "LOG18"
-      ]
-    },
-    {
-      "id": "art.moving-target.field",
-      "path": "lib/games/attention/moving_target_screen.dart",
-      "author": "Cognivia project",
-      "source": "_TrailPainter.paint",
-      "license": "Project-owned source",
-      "provenance": "Original procedural Flutter canvas animation and marker geometry",
-      "review": "Chrome sampled the actual painted motion and recovered a marked token's destination.",
-      "usedBy": [
-        "ATT04"
-      ]
-    },
-    {
-      "id": "art.difference-hunt.garden",
-      "path": "lib/games/attention/difference_hunt_art.dart",
-      "author": "Cognivia project",
-      "source": "_GardenScenePainter.paint",
-      "license": "Project-owned source",
-      "provenance": "Original procedural Flutter canvas garden illustrations",
-      "review": "Chrome verified localized visual changes by comparing paired cell pixels.",
-      "usedBy": [
-        "ATT05",
-        "ATT08"
-      ]
-    },
-    {
-      "id": "art.signal-watch.marks",
-      "path": "lib/games/attention/signal_watch_screen.dart",
-      "author": "Cognivia project",
-      "source": "_MarkPainter.paint",
-      "license": "Project-owned source",
-      "provenance": "Original canvas geometry for framed and unframed signals",
-      "review": "Chrome rendered and graded both stepped and continuous signal streams.",
-      "usedBy": [
-        "ATT11"
-      ]
-    },
-    {
-      "id": "art.trail-connect.links",
-      "path": "lib/games/attention/trail_connect_screen.dart",
-      "author": "Cognivia project",
-      "source": "_Links.paint",
-      "license": "Project-owned source",
-      "provenance": "Original canvas drawing of accepted path segments and grid points",
-      "review": "Chrome rendered a complete trail and a two-link trail recovered from storage.",
-      "usedBy": [
-        "ATT12"
-      ]
-    },
-    {
-      "id": "art.attention-switch.dot-clusters",
-      "path": "lib/games/attention/attention_switch_screen.dart",
-      "author": "Cognivia project",
-      "source": "_DotsPainter.paint",
-      "license": "Project-owned source",
-      "provenance": "Original procedural cluster positions and monochrome dots",
-      "review": "Chrome rendered both task views and the bilingual conflict review.",
-      "usedBy": [
-        "ATT15"
-      ]
-    },
-    {
-      "id": "art.number-balance.beam",
-      "path": "lib/games/math/number_balance_screen.dart",
-      "author": "Cognivia project",
-      "source": "_Beam.paint",
-      "license": "Project-owned source",
-      "provenance": "Original scale beam and pan geometry with motion-reduced tilt",
-      "review": "Chrome rendered the scale and both evaluated totals for a deliberate mismatch.",
-      "usedBy": [
-        "MAT05"
-      ]
-    },
-    {
-      "id": "art.fraction-match.bars",
-      "path": "lib/games/math/fraction_match_screen.dart",
-      "author": "Cognivia project",
-      "source": "_FractionBars.paint",
-      "license": "Project-owned source",
-      "provenance": "Original procedural shading and partition lines for equally sized wholes",
-      "review": "Chrome rendered the fraction, mixed-number and decimal cards and bilingual review.",
-      "usedBy": [
-        "MAT09"
-      ]
-    },
-    {
-      "id": "art.estimation.number-line",
-      "path": "lib/games/math/estimation_screen.dart",
-      "author": "Cognivia project",
-      "source": "_EstimateLine.paint",
-      "license": "Project-owned source",
-      "provenance": "Original procedural number line with exact and closest markers",
-      "review": "Chrome rendered the rational division review and the contrasting markers.",
-      "usedBy": [
-        "MAT11"
-      ]
-    },
-    {
-      "id": "art.cognivia.launcher",
-      "path": "tools/asset_pipeline/render_app_icons.py",
-      "author": "Cognivia project",
-      "source": "Original geometric raster generator",
-      "license": "Project-owned source",
-      "provenance": "Generated PNG and ICO variants for Android, iOS, Windows and Web",
-      "review": "Visual review pending on each OS launcher",
-      "usedBy": [
-        "app"
-      ]
-    },
-    {
-      "id": "art.android.training-reminder",
-      "path": "android/app/src/main/res/drawable/ic_training_reminder.xml",
-      "author": "Cognivia project",
-      "source": "Android vector drawable in this repository",
-      "license": "Project-owned source",
-      "provenance": "Original monochrome clock geometry for the Android notification icon",
-      "usedBy": [
-        "app"
-      ]
-    },
-    {
       "id": "content.word-builder.lexicon.v1",
       "path": "lib/games/language/word_builder_content.dart",
       "author": "Cognivia project",
@@ -304,56 +147,6 @@
       "format": "PCM16 WAV mono",
       "sampleRateHz": 24000,
       "durationMs": 180
-    },
-    {
-      "id": "art.garden.starter",
-      "path": "lib/features/garden/garden_art.dart",
-      "author": "Cognivia project",
-      "source": "Procedural Flutter Canvas geometry",
-      "license": "Project-owned source",
-      "provenance": "Original fern, rock, flower and lily-pond shapes",
-      "review": "Rendered Chrome and Android visual inspection for the initial garden",
-      "usedBy": [
-        "mind-garden"
-      ]
-    },
-    {
-      "id": "art.cognivia.ios-launch",
-      "path": "tools/asset_pipeline/render_app_icons.py",
-      "author": "Cognivia project",
-      "source": "Original geometric raster generator",
-      "license": "Project-owned source",
-      "provenance": "Generated 1x, 2x and 3x versions of the original Cognivia mark for iOS launching",
-      "review": "Verified alpha coverage, dimensions, hashes and storyboard source. iOS runtime review pending.",
-      "usedBy": [
-        "ios-runner"
-      ],
-      "outputs": [
-        {
-          "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png",
-          "dimensions": [
-            88,
-            88
-          ],
-          "sha256": "b356bfab279a233eb422cb2b1475a20ed7bbe15038648101a596e7ac30b85a7e"
-        },
-        {
-          "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png",
-          "dimensions": [
-            176,
-            176
-          ],
-          "sha256": "577812a661df79edddf061a126230f7167a96ea652fd47b90ee9e67d73d487ef"
-        },
-        {
-          "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png",
-          "dimensions": [
-            264,
-            264
-          ],
-          "sha256": "fc794846c4a6bf6decccb7fbe91a67535712a0e0ed4ac7278c8365dbad677d59"
-        }
-      ]
     },
     {
       "id": "audio.sound-memory.bell.1",
@@ -628,9 +421,9 @@
     {
       "id": "art.skill.attention",
       "path": "assets/art/skills/attention.webp",
-      "sha256": "fb846cffa634247481f7b646cdff8f6eddb9ee8ea6a8ad211e8ef20ce1527270",
+      "sha256": "f0f7d92fea74bbe6e0a1a934df8d659532013895b994b2de28d6d86e0383eb8b",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "AI-generated illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -641,9 +434,9 @@
     {
       "id": "art.skill.language",
       "path": "assets/art/skills/language.webp",
-      "sha256": "d3a04be091d5a735eadaf958b5a0f9ba13a403bdf764d5aaba3886a10e9146af",
+      "sha256": "aa2d0d3164e7ab8a3e6d03ee61f813c43ac457e0e2ae00538b3c3cb9a8a050cb",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "AI-generated illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -654,9 +447,9 @@
     {
       "id": "art.skill.logic",
       "path": "assets/art/skills/logic.webp",
-      "sha256": "15412aa2b087662bc43f0fb4010cd07d4312e2d8c81cae44272f7a80f6628e09",
+      "sha256": "6487e0730e54ff036f516fc6202590b8ef95d290bde513801a0c927d49466cde",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "AI-generated illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -667,9 +460,9 @@
     {
       "id": "art.skill.math",
       "path": "assets/art/skills/math.webp",
-      "sha256": "99bf4da6c71e4c62cb5871c82763acb5b3846f582fec3a6287fef20f0ce4017f",
+      "sha256": "f10c9070932672cdbbbff82bcec46ea20e0fb71c28032267ce438cddb218a92f",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "AI-generated illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -680,9 +473,9 @@
     {
       "id": "art.skill.memory",
       "path": "assets/art/skills/memory.webp",
-      "sha256": "454cd81c24fc23fb95f17b865f2b861e68821c3537152e2ab0bb4152233ebb71",
+      "sha256": "123bfab7bf7a8e3023134769a6c1f2ed19075e62287ed36c9dc46dabedb1298d",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "AI-generated illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -693,9 +486,9 @@
     {
       "id": "art.skill.multitasking",
       "path": "assets/art/skills/multitasking.webp",
-      "sha256": "292c3eda6da533cd4ff3b452e8535ca7fa579fe2b9ea56567752df93131379a4",
+      "sha256": "104be94df5252a7ab4afa291aa739df470d6049663981aeba6aa37df4540302a",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "AI-generated illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -706,9 +499,9 @@
     {
       "id": "art.skill.patterns",
       "path": "assets/art/skills/patterns.webp",
-      "sha256": "7bb1422959cda54683862d7a1559bb5282a44ae5b62c45624d25d9aedeb0ef43",
+      "sha256": "5333d2ecc2f9cc8eca7ef55747ea420e8f32f9c19a8de812d71deff41e92372f",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "AI-generated illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -719,9 +512,9 @@
     {
       "id": "art.skill.problem_solving",
       "path": "assets/art/skills/problem_solving.webp",
-      "sha256": "01a5d69cb9e3dc33e238a939c3277f5d72881f7517c3f94a4e6ff678f00b2214",
+      "sha256": "1b0e347bd8d71f8fa0c1825af334fdcca2139b3c80cf6a37b4cc308539c55d72",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "AI-generated illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -732,9 +525,9 @@
     {
       "id": "art.skill.spatial",
       "path": "assets/art/skills/spatial.webp",
-      "sha256": "dc9f2444700059c3d28eb3808232dd6dccfedd7b21d67cffb04bd7f9c1cbf47d",
+      "sha256": "c3d1de8aeb33422aec8d5b4e30de99c8be26bb114e09e6bc7dcbfc45c98dbe5c",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "AI-generated illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -745,9 +538,9 @@
     {
       "id": "art.skill.speed",
       "path": "assets/art/skills/speed.webp",
-      "sha256": "5c920e1305d9de8cf5cc3c8935f468eb80b1789c6cd2a98ccb7a689d0c08f170",
+      "sha256": "2ad424480cedcb7e35131a6326bfc70e3c3e4cd024dc5cbf65ec2e7b77b955d5",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "AI-generated illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -758,22 +551,9 @@
     {
       "id": "art.game.addition",
       "path": "assets/art/games/addition.webp",
-      "sha256": "6b49634c73faf73a8760880a9c7f1ca267bc4acf868d9dfe7d5db15afb1745b8",
+      "sha256": "0dbf35610709bc52731d8c4b7ea54ba456076e5c8536398d8fc17a9508c8319f",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
-      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
-      "provenance": "AI-generated illustration, no third-party input images",
-      "review": "Pending owner art review and legal sign-off before release",
-      "usedBy": [
-        "redesign preview"
-      ]
-    },
-    {
-      "id": "art.game.anagram",
-      "path": "assets/art/games/anagram.webp",
-      "sha256": "ba76f140931063998284752fc880021b674c2bb3371271c79b8d22bb87a7f9d2",
-      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "AI-generated illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -784,9 +564,9 @@
     {
       "id": "art.game.cardMatch",
       "path": "assets/art/games/cardMatch.webp",
-      "sha256": "45c57d211aa6394948a0583de09f31af1967abf8347f69369f2aefb1ddd4de8c",
+      "sha256": "e034beee75ae955c67a3e956a590c681e5af1d554f6972e4c1ab6e492542e393",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "AI-generated illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -797,35 +577,9 @@
     {
       "id": "art.game.color",
       "path": "assets/art/games/color.webp",
-      "sha256": "57fb7563a48e74eb08f7cb085cc67abadba0171d1f196a0ee29732dac0f1803e",
+      "sha256": "c057672c02f011c512c5a5016efc050e4baeed720400ef4283afb289c29bca8b",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
-      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
-      "provenance": "AI-generated illustration, no third-party input images",
-      "review": "Pending owner art review and legal sign-off before release",
-      "usedBy": [
-        "redesign preview"
-      ]
-    },
-    {
-      "id": "art.game.cubeCounting",
-      "path": "assets/art/games/cubeCounting.webp",
-      "sha256": "cc9f2f72476925837ffb553237ec080016d6bfa14e22ce96c7fc699153159db2",
-      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
-      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
-      "provenance": "AI-generated illustration, no third-party input images",
-      "review": "Pending owner art review and legal sign-off before release",
-      "usedBy": [
-        "redesign preview"
-      ]
-    },
-    {
-      "id": "art.game.dual",
-      "path": "assets/art/games/dual.webp",
-      "sha256": "03d4ed7eb2e44860549ac69a9f08db342ffdbd92b765c82583bbecba3015cde1",
-      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "AI-generated illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -836,22 +590,9 @@
     {
       "id": "art.game.focusTarget",
       "path": "assets/art/games/focusTarget.webp",
-      "sha256": "af8b1df1474d0e5ab200c5b68407038870437516d1f7bf3e4e014af0557c1e56",
+      "sha256": "acbc2221bb3b6700b85319b3f2f36c6ccafc130555dc46424b48d50e0505fdc9",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
-      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
-      "provenance": "AI-generated illustration, no third-party input images",
-      "review": "Pending owner art review and legal sign-off before release",
-      "usedBy": [
-        "redesign preview"
-      ]
-    },
-    {
-      "id": "art.game.hanoi",
-      "path": "assets/art/games/hanoi.webp",
-      "sha256": "0cdf07b56b7f608665a3991b8b87155083ab38d34dd4d368ee8bd465c8cb95ff",
-      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "AI-generated illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -862,22 +603,9 @@
     {
       "id": "art.game.logic",
       "path": "assets/art/games/logic.webp",
-      "sha256": "ff3bb690c94b71c39f4cf47183a7438198df5b81a5601623ce8b7faf068ea9f7",
+      "sha256": "97396737ba7481897b7a405e2361ccf2aa8cfdc857e8be230fe944c6c5f60a97",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
-      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
-      "provenance": "AI-generated illustration, no third-party input images",
-      "review": "Pending owner art review and legal sign-off before release",
-      "usedBy": [
-        "redesign preview"
-      ]
-    },
-    {
-      "id": "art.game.matrix",
-      "path": "assets/art/games/matrix.webp",
-      "sha256": "bc7bc4d4ecc9b2d3d5d9df3b4054d86384624225e1f395849e32a52cdf1b4492",
-      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "AI-generated illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -888,22 +616,9 @@
     {
       "id": "art.game.memory",
       "path": "assets/art/games/memory.webp",
-      "sha256": "454cd81c24fc23fb95f17b865f2b861e68821c3537152e2ab0bb4152233ebb71",
+      "sha256": "d544dc5d57ffa193c6a52e3b7cc7158ae48b6021c24ceed909d2f4e6952bf2ca",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
-      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
-      "provenance": "AI-generated illustration, no third-party input images",
-      "review": "Pending owner art review and legal sign-off before release",
-      "usedBy": [
-        "redesign preview"
-      ]
-    },
-    {
-      "id": "art.game.multiplication",
-      "path": "assets/art/games/multiplication.webp",
-      "sha256": "f3de56a2f21ffe5cde7740eb7e3d8bfcff65c186199967d0a71ec3551c3ecc6d",
-      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "AI-generated illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -914,61 +629,9 @@
     {
       "id": "art.game.numberSequence",
       "path": "assets/art/games/numberSequence.webp",
-      "sha256": "a08dd60ffdf52b563bb2c0bfd0cb7716bb7060e7ae9f6c5c458f6e257e8b8f82",
+      "sha256": "4f356e01d74ae78ccad7869a3e40153e8a99ec805e891f7329c4be72debfecc1",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
-      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
-      "provenance": "AI-generated illustration, no third-party input images",
-      "review": "Pending owner art review and legal sign-off before release",
-      "usedBy": [
-        "redesign preview"
-      ]
-    },
-    {
-      "id": "art.game.oddOneOut",
-      "path": "assets/art/games/oddOneOut.webp",
-      "sha256": "ea60a89832b761994f04a3e17a07215651969b7bb41a2245ea30bae99c4ae866",
-      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
-      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
-      "provenance": "AI-generated illustration, no third-party input images",
-      "review": "Pending owner art review and legal sign-off before release",
-      "usedBy": [
-        "redesign preview"
-      ]
-    },
-    {
-      "id": "art.game.quickMatch",
-      "path": "assets/art/games/quickMatch.webp",
-      "sha256": "c145e6c99e45b3a91d020491ae0c3f3fabe2c66782bbfef6cb15528a383347f2",
-      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
-      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
-      "provenance": "AI-generated illustration, no third-party input images",
-      "review": "Pending owner art review and legal sign-off before release",
-      "usedBy": [
-        "redesign preview"
-      ]
-    },
-    {
-      "id": "art.game.reaction",
-      "path": "assets/art/games/reaction.webp",
-      "sha256": "0d256da8b036236c751e2942ca59b51bb01852a211e2a7e46bf04e07892cdfe0",
-      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
-      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
-      "provenance": "AI-generated illustration, no third-party input images",
-      "review": "Pending owner art review and legal sign-off before release",
-      "usedBy": [
-        "redesign preview"
-      ]
-    },
-    {
-      "id": "art.game.rotation",
-      "path": "assets/art/games/rotation.webp",
-      "sha256": "fb974f41655e12eeed61462978a74c26ae521920c79fa88a783ad2e1aeace9c6",
-      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "AI-generated illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -979,22 +642,9 @@
     {
       "id": "art.game.sequence",
       "path": "assets/art/games/sequence.webp",
-      "sha256": "8352a2510f312c2717fe33d69ec193897b81f31f1a028ecba2928daf788c7700",
+      "sha256": "dd914a6ac033d16861271bc5b0ed456339c8d013f967866c02248c4b8c2b24cc",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
-      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
-      "provenance": "AI-generated illustration, no third-party input images",
-      "review": "Pending owner art review and legal sign-off before release",
-      "usedBy": [
-        "redesign preview"
-      ]
-    },
-    {
-      "id": "art.game.shapeSequence",
-      "path": "assets/art/games/shapeSequence.webp",
-      "sha256": "82aaeddaf417d4b895032ec0a425ea35ed82f007b22704255b300049e4c6e059",
-      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "AI-generated illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -1005,9 +655,9 @@
     {
       "id": "art.game.subtraction",
       "path": "assets/art/games/subtraction.webp",
-      "sha256": "6cf3e8446e41c5b04d99d4137d19c0823e2517346e249fce65185f127069150f",
+      "sha256": "def884d7558a76893aeb42d4944131b09c40e402b847e136fb0612de420fb08d",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "AI-generated illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -1018,22 +668,9 @@
     {
       "id": "art.game.sudoku",
       "path": "assets/art/games/sudoku.webp",
-      "sha256": "dc4ec10c6f94d31abf85132a68a922a01fdb329afe0911de287d04cea74bc0b4",
+      "sha256": "d6c870d97ce7b2ba8c099396a5890cb56f37ecd53e83411a6e675cce8405a2fd",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
-      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
-      "provenance": "AI-generated illustration, no third-party input images",
-      "review": "Pending owner art review and legal sign-off before release",
-      "usedBy": [
-        "redesign preview"
-      ]
-    },
-    {
-      "id": "art.game.taskSwitching",
-      "path": "assets/art/games/taskSwitching.webp",
-      "sha256": "d80d7d4a8a64dbd8f1fc0fd4527ff58ec112ea7809698a4f5ae8f4ed19c69b7b",
-      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "AI-generated illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -1044,9 +681,9 @@
     {
       "id": "art.game.visualSearch",
       "path": "assets/art/games/visualSearch.webp",
-      "sha256": "440ce3e11be79c3e254e15d58981fceece648f6879c91bf1ec2ce2e32473c35d",
+      "sha256": "c8b4b66a37469bcdc9ecf8a2f4b64028d92b17b3d412b858b947ad51670f7707",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "AI-generated illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -1057,22 +694,9 @@
     {
       "id": "art.game.water",
       "path": "assets/art/games/water.webp",
-      "sha256": "c34319eaf8c8851c155c1db7e5279ac0ba71016e2a29d8e27ac2b11370de1553",
+      "sha256": "e7431bf41e2930a885416d040621d9a57b1542e4b3826d63bb59f4c837741d2d",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
-      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
-      "provenance": "AI-generated illustration, no third-party input images",
-      "review": "Pending owner art review and legal sign-off before release",
-      "usedBy": [
-        "redesign preview"
-      ]
-    },
-    {
-      "id": "art.game.words",
-      "path": "assets/art/games/words.webp",
-      "sha256": "7214689692c886e40dbfed9200ef7a9e8d915bdc3d033564b5ec8457f37551cc",
-      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
-      "source": "Codex CLI image generation, prompts recorded in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "AI-generated illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
