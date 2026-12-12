@@ -13,6 +13,7 @@ import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
 import '../framework/session_score_card.dart';
 import '../framework/session_start_actions.dart';
+import '../framework/tier_picker.dart';
 import 'addition_difficulty_advisor.dart';
 import 'quick_addition_rules.dart';
 import 'quick_addition_session.dart';
@@ -510,20 +511,11 @@ class _QuickAdditionScreenState
           ),
         ),
         const SizedBox(height: 18),
-        Text(copy.difficulty, style: theme.textTheme.titleMedium),
-        const SizedBox(height: 6),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final tier in AdditionTier.values)
-              ChoiceChip(
-                label: Text(_tierLabel(copy, tier)),
-                selected: _tier == tier,
-                onSelected: storageLocked
-                    ? null
-                    : (_) => setState(() => _tier = tier),
-              ),
-          ],
+        TierPicker(
+          values: AdditionTier.values,
+          selected: _tier,
+          locked: storageLocked,
+          onSelected: (tier) => setState(() => _tier = tier),
         ),
         const SizedBox(height: 8),
         Text(copy.addDifficultyHint(_tier.digits, _tier.rounds)),
