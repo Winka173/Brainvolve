@@ -752,11 +752,15 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - A screen reader hears the hint and each spelling, and review shows the correct one. Score v1 is the percentage of spellings correct. v18 restores the content language and answers. [Transfer](../test/spelling_challenge_storage_test.dart)
 - Chrome chose twelve announced Advanced English spellings from answers read independently from the content file, chose once by keyboard, and scored 92/100 after a deliberate miss. Reload restored the round. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Correct spelling](audit-evidence/preview-spelling-challenge-correct-en.png)
 
+- Typed answers: below the choices, the player can type the spelling instead. Case, surrounding spaces and repeated spaces are ignored; Vietnamese tone marks must match. Only the verdict is saved, scored like a choice and tallied separately. [Typed answer tests](../test/typed_answer_test.dart)
+
 ## LAN10 Vocabulary Recall
 
 - The player chooses the content language first, then picks the word each definition describes. Starter, Standard and Advanced use 8, 10 and 12 definitions with 3, 4 and 4 choices, drawn from 16 authored entries per language. Each entry has three authored distractors that are real words with different meanings, and choices come only from that entry's list. The content still needs independent native-speaker review before production; the screen says so. [Content and deck checks](../test/vocabulary_recall_rules_test.dart)
 - A screen reader hears the definition and each choice, and review names the word. Score v1 is the percentage of words recalled. v18 restores the content language and answers. [Transfer](../test/vocabulary_recall_storage_test.dart)
 - Chrome recalled twelve announced Advanced English words from answers read independently from the content file, chose once by keyboard, and scored 92/100 after a deliberate miss. Reload restored the round. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Recalled word](audit-evidence/preview-vocabulary-recall-correct-en.png)
+
+- Typed answers: below the choices, the player can type the word instead. Case, surrounding spaces and repeated spaces are ignored; Vietnamese tone marks must match. Only the verdict is saved, scored like a choice and tallied separately. [Typed answer tests](../test/typed_answer_test.dart)
 
 ## LAN09 Reading Comprehension
 

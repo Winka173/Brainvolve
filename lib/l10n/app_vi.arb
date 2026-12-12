@@ -3346,5 +3346,7 @@
   "rhythmListen": "Nghe",
   "rhythmTap": "Gõ ({count})",
   "rhythmTapClear": "Xóa lượt gõ",
-  "rhythmTapCheck": "Kiểm tra lượt gõ"
+  "rhythmTapCheck": "Kiểm tra lượt gõ",
+  "languageTypeLabel": "Hoặc gõ câu trả lời",
+  "languageTypeCheck": "Kiểm tra"
 }

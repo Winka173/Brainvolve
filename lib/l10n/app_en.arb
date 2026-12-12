@@ -10609,5 +10609,7 @@
     }
   },
   "rhythmTapClear": "Clear taps",
-  "rhythmTapCheck": "Check taps"
+  "rhythmTapCheck": "Check taps",
+  "languageTypeLabel": "Or type the answer",
+  "languageTypeCheck": "Check"
 }

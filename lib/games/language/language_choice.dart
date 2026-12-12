@@ -48,11 +48,32 @@ class LanguageChoiceRun<Q extends ChoiceQuestion> implements RoundRun {
   @override
   bool get complete => _run?.complete ?? false;
 
+  /// Typed answers: the screen compares the typed text and sends only the
+  /// verdict, scored like choosing the right or a wrong option.
+  static const typedMatchAction = 'T';
+  static const typedMissAction = 'X';
+
+  var _typed = 0;
+  var _typedCorrect = 0;
+  int get typed => _typed;
+  int get typedCorrect => _typedCorrect;
+
+  /// Compares typed text with an answer, ignoring case, surrounding spaces
+  /// and repeated spaces; Vietnamese tone marks must match.
+  static bool typedMatches(String typed, String answer) {
+    String clean(String s) =>
+        s.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
+    return clean(typed).isNotEmpty && clean(typed) == clean(answer);
+  }
+
   @override
   bool canApply(String action) {
     final run = _run;
     if (run == null) {
       return ContentLanguage.values.any((l) => l.action == action);
+    }
+    if (action == typedMatchAction || action == typedMissAction) {
+      return !run.reviewing;
     }
     return run.canApply(action);
   }
@@ -65,6 +86,13 @@ class LanguageChoiceRun<Q extends ChoiceQuestion> implements RoundRun {
       _language = ContentLanguage.values.firstWhere((l) => l.action == action);
       _run = ChoiceRun(_build(_language!));
       return true;
+    }
+    if (action == typedMatchAction || action == typedMissAction) {
+      final match = action == typedMatchAction;
+      _typed++;
+      if (match) _typedCorrect++;
+      final answer = run.puzzle.answerIndex;
+      return run.apply(answerAction(match ? answer : (answer == 0 ? 1 : 0)));
     }
     return run.apply(action);
   }
@@ -115,4 +143,61 @@ class ContentLanguagePicker extends StatelessWidget {
 
   static String _name(AppLocalizations copy, ContentLanguage language) =>
       language == ContentLanguage.english ? copy.english : copy.vietnamese;
+}
+
+/// Lets the player type the answer instead of choosing it. Only the verdict
+/// is sent, so typed answers replay exactly.
+class TypedAnswerField extends StatefulWidget {
+  const TypedAnswerField({
+    super.key,
+    required this.answer,
+    required this.submit,
+  });
+
+  final String answer;
+  final ValueChanged<String> submit;
+
+  @override
+  State<TypedAnswerField> createState() => _TypedAnswerFieldState();
+}
+
+class _TypedAnswerFieldState extends State<TypedAnswerField> {
+  final _text = TextEditingController();
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  void _check() {
+    if (_text.text.trim().isEmpty) return;
+    widget.submit(
+      LanguageChoiceRun.typedMatches(_text.text, widget.answer)
+          ? LanguageChoiceRun.typedMatchAction
+          : LanguageChoiceRun.typedMissAction,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Row(
+        children: [
+          Expanded(
+            child: TextField(
+              controller: _text,
+              decoration: InputDecoration(labelText: copy.languageTypeLabel),
+              textInputAction: TextInputAction.done,
+              onSubmitted: (_) => _check(),
+            ),
+          ),
+          const SizedBox(width: 8),
+          FilledButton(onPressed: _check, child: Text(copy.languageTypeCheck)),
+        ],
+      ),
+    );
+  }
 }

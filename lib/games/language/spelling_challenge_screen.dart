@@ -113,6 +113,12 @@ class _SpellingBoard extends StatelessWidget {
               child: Text('${i + 1}. $choice', textAlign: TextAlign.center),
             ),
           ),
+        if (!run.reviewing)
+          TypedAnswerField(
+            key: ValueKey(run.round),
+            answer: question.item.answer,
+            submit: submit,
+          ),
         if (run.reviewing)
           Text(copy.spellingChallengeAnswer(question.item.answer)),
       ],
