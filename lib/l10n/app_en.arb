@@ -540,7 +540,7 @@
   "numberRecallTotals": "{hits} of {total} digits correct · {perfect} of {rounds} exact rounds",
   "@numberRecallTotals": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"},"perfect":{"type":"int"},"rounds":{"type":"int"}}},
   "gamePremiumLocked": "Premium · Locked",
-  "gamePremiumUnavailable": "Premium access is unavailable in this build. The free games remain available.",
+  "gamePremiumUnavailable": "This game is part of Cognivia Premium. The 25 free games stay open to everyone.",
   "gameBackToLibrary": "Back to games",
   "objectRecallTitle": "Object Recall",
   "objectRecallPlay": "Play Object Recall",

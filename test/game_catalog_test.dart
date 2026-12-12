@@ -66,7 +66,7 @@ void main() {
       await tester.tap(find.text('Object Recall'));
       await tester.pumpAndSettle();
       expect(
-        find.textContaining('Premium access is unavailable'),
+        find.textContaining('This game is part of Cognivia Premium'),
         findsOneWidget,
       );
       await tester.tap(find.text('Back to games'));

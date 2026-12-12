@@ -390,7 +390,7 @@
   "numberRecallResult": "Kết quả Nhớ chữ số",
   "numberRecallTotals": "Đúng {hits}/{total} chữ số · Đúng trọn {perfect}/{rounds} vòng",
   "gamePremiumLocked": "Premium · Đang khóa",
-  "gamePremiumUnavailable": "Bản này chưa hỗ trợ quyền truy cập Premium. Bạn vẫn có thể chơi các trò miễn phí.",
+  "gamePremiumUnavailable": "Trò này thuộc Cognivia Premium. 25 trò miễn phí luôn mở cho mọi người.",
   "gameBackToLibrary": "Về danh mục trò chơi",
   "objectRecallTitle": "Nhớ đồ vật",
   "objectRecallPlay": "Chơi Nhớ đồ vật",

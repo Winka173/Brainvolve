@@ -139,7 +139,7 @@ def android(serial, evidence, *, game_id="MEM04", title="Object Recall", slug="o
     assert title in catalog and "Premium · Locked" in catalog, list(catalog)
     tap(title, catalog)
     locked = nodes()
-    assert "Premium access is unavailable in this build. The free games remain available." in locked
+    assert "This game is part of Cognivia Premium. The 25 free games stay open to everyone." in locked
     assert "Start session" not in locked
     (evidence / f"android-{slug}-locked.png").write_bytes(adb("exec-out", "screencap", "-p"))
     tap("Back to games", locked)
