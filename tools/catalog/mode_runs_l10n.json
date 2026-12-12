@@ -1,0 +1,28 @@
+{
+ "playlistRestart": {
+  "en": "Start a new plan",
+  "vi": "Bắt đầu kế hoạch mới"
+ },
+ "duelResume": {
+  "en": "Resume the {game} duel",
+  "vi": "Tiếp tục trận {game}",
+  "meta": {
+   "placeholders": {
+    "game": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "endlessResume": {
+  "en": "Resume the {game} run",
+  "vi": "Tiếp tục lượt {game}",
+  "meta": {
+   "placeholders": {
+    "game": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

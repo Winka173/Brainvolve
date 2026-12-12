@@ -45,6 +45,35 @@ class EndlessSetupScreen extends StatelessWidget {
               children: [
                 Text(copy.endlessIntro),
                 const SizedBox(height: 12),
+                FutureBuilder(
+                  future: store.loadModeRun(GameMode.endless),
+                  builder: (context, snapshot) {
+                    final saved = snapshot.data;
+                    final game = GameDefinition.byId[saved?['game']];
+                    final base = saved?['baseSeed'];
+                    final started = saved?['startedMs'];
+                    if (game == null || base is! int || started is! int) {
+                      return const SizedBox.shrink();
+                    }
+                    return ListTile(
+                      leading: const Icon(Icons.restore_rounded),
+                      title: Text(copy.endlessResume(game.title(copy))),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => EndlessScreen(
+                            store: store,
+                            openGame: openGame,
+                            game: game,
+                            baseSeed: base,
+                            startedAt: DateTime.fromMillisecondsSinceEpoch(
+                              started,
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
                 for (final game in games)
                   ListTile(
                     leading: Icon(game.primary.icon),
@@ -100,6 +129,11 @@ class _EndlessScreenState extends State<EndlessScreen> {
   @override
   void initState() {
     super.initState();
+    widget.store.saveModeRun(GameMode.endless, {
+      'game': widget.game.id,
+      'baseSeed': widget.baseSeed,
+      'startedMs': widget.startedAt.millisecondsSinceEpoch,
+    });
     _load();
   }
 

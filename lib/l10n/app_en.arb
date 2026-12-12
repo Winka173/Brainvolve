@@ -10376,7 +10376,7 @@
     }
   },
   "duelTie": "It's a tie",
-  "duelRules": "Scores are compared as percentages. The other player should look away during a turn. The first two sessions of this game finished with this puzzle after the duel started count, in order; you are asked first if an unfinished session of the game uses another puzzle. The duel itself is not saved if the app closes, but both sessions stay in history.",
+  "duelRules": "Scores are compared as percentages. The other player should look away during a turn. The first two sessions of this game finished with this puzzle after the duel started count, in order; you are asked first if an unfinished session of the game uses another puzzle. The open duel is saved and can be resumed after the app closes.",
   "bestTitle": "Personal Best",
   "bestIntro": "Pick a game to beat your best. A new record only counts against the same level, pace and score version.",
   "bestScore": "Best: {score}/{maximum}",
@@ -10473,7 +10473,7 @@
       }
     }
   },
-  "playlistRules": "A game counts once you finish it with this session's puzzle. The session list is not saved if the app closes, but finished games stay in history. You are asked first if an unfinished session of a game uses another puzzle.",
+  "playlistRules": "A game counts once you finish it with this session's puzzle. The open plan is saved and resumes after the app closes. You are asked first if an unfinished session of a game uses another puzzle.",
   "endlessTitle": "Endless",
   "endlessSummary": "Keep playing fresh decks of one game",
   "endlessIntro": "Pick a game and keep going: every finished deck brings a new generated one. Games with a fixed word list are not offered, so decks never repeat.",
@@ -10497,7 +10497,7 @@
       }
     }
   },
-  "endlessRules": "Stop whenever you like; each finished deck stays in history. The run itself is not saved if the app closes. You are asked first if an unfinished session of the game uses another puzzle.",
+  "endlessRules": "Stop whenever you like; each finished deck stays in history. The open run is saved and can be resumed after the app closes. You are asked first if an unfinished session of the game uses another puzzle.",
   "campaignTitle": "Campaign",
   "campaignSummary": "Clear one skill chapter after another",
   "campaignIntro": "Ten chapters, one per skill. Clear every game in a chapter with at least {percent}% to unlock the next.",
@@ -10573,5 +10573,22 @@
   },
   "seededUnfinishedBody": "You have an unfinished session of this game with a different puzzle. Discard it to play this puzzle, or resume it as it is; a resumed session does not count here.",
   "seededDiscard": "Discard and play",
-  "seededResume": "Resume unfinished"
+  "seededResume": "Resume unfinished",
+  "playlistRestart": "Start a new plan",
+  "duelResume": "Resume the {game} duel",
+  "@duelResume": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "endlessResume": "Resume the {game} run",
+  "@endlessResume": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  }
 }

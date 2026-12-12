@@ -148,4 +148,11 @@ abstract interface class DailyChallengeStore {
 
   /// Deletes [game]'s unfinished session, if any; finished ones stay.
   Future<void> discardUnfinished(GameDefinition game);
+
+  /// The saved run of a seeded [mode], if one is open.
+  Future<Map<String, Object?>?> loadModeRun(GameMode mode);
+
+  Future<void> saveModeRun(GameMode mode, Map<String, Object?> state);
+
+  Future<void> clearModeRun(GameMode mode);
 }

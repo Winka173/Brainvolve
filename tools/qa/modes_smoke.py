@@ -56,6 +56,12 @@ def chrome(build, evidence):
                 expect(page.get_by_role("heading", name=quick[0][0], exact=True)).to_be_visible()
                 back(page)
                 expect(page.get_by_text("0 of 2 games done", exact=True).first).to_be_visible()
+                # The saved plan survives closing the app.
+                page.reload(wait_until="domcontentloaded")
+                enable_semantics(page)
+                open_mode(page, "Quick Training")
+                expect(page.get_by_text("0 of 2 games done", exact=True).first).to_be_visible()
+                assert steps(page) == quick, (steps(page), quick)
                 back(page)
 
                 open_mode(page, "Deep Training")
@@ -71,7 +77,7 @@ def chrome(build, evidence):
                 assert [s for _, s in marathon] == SKILLS, marathon
                 assert not external and not errors, (external, errors)
                 print(f"Chrome {browser.version}: Quick Training planned {quick[0][0]} and {quick[1][0]} from "
-                      "different skills and opened the first; Deep Training planned six games with no skill twice "
+                      "different skills, opened the first and kept the plan after a reload; Deep Training planned six games with no skill twice "
                       "in a row; Brain Marathon planned one game for each of the ten skills in order.")
         finally:
             server.shutdown()

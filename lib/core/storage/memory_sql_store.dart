@@ -2111,7 +2111,7 @@ final class _SessionDatabase extends GeneratedDatabase {
   _SessionDatabase(super.executor);
 
   @override
-  int get schemaVersion => 14;
+  int get schemaVersion => 15;
 
   static const _activeTimeColumn =
       'active_ms INTEGER CHECK (active_ms BETWEEN 0 AND ${ActiveTrainingClock.maxMilliseconds})';
@@ -2156,9 +2156,10 @@ final class _SessionDatabase extends GeneratedDatabase {
       await _createTrainingRewards();
       await _createDailyTraining();
       await _createHistoryExportRevision();
+      await _createModeRuns();
     }),
     onUpgrade: (_, from, to) => transaction(() async {
-      if (from < 1 || from >= 14 || to != 14) {
+      if (from < 1 || from >= 15 || to != 15) {
         throw StateError('Unsupported progress database schema.');
       }
       if (from == 1) {
@@ -2205,8 +2206,19 @@ final class _SessionDatabase extends GeneratedDatabase {
         );
       }
       await _createHistoryExportRevision();
+      if (from < 15) await _createModeRuns();
     }),
   );
+
+  /// One saved run per seeded mode (Local Duel, the training lists and
+  /// Endless) so a closed app can resume it; results stay in sessions.
+  Future<void> _createModeRuns() => customStatement('''
+    CREATE TABLE IF NOT EXISTS mode_runs (
+      mode TEXT PRIMARY KEY,
+      state TEXT NOT NULL CHECK (length(state) <= 1024 AND json_valid(state)),
+      updated_ms INTEGER NOT NULL
+    ) STRICT
+  ''');
 
   Future<void> _createHistoryExportRevision() async {
     await customStatement('''

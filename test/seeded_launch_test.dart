@@ -120,6 +120,18 @@ void main() {
 }
 
 class _Store implements DailyChallengeStore {
+  final runs = <GameMode, Map<String, Object?>>{};
+
+  @override
+  Future<Map<String, Object?>?> loadModeRun(GameMode mode) async => runs[mode];
+
+  @override
+  Future<void> saveModeRun(GameMode mode, Map<String, Object?> state) async =>
+      runs[mode] = state;
+
+  @override
+  Future<void> clearModeRun(GameMode mode) async => runs.remove(mode);
+
   _Store({required this.unfinished});
 
   final int? unfinished;

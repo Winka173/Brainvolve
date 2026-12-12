@@ -35,18 +35,38 @@ class PlaylistScreen extends StatefulWidget {
 }
 
 class _PlaylistScreenState extends State<PlaylistScreen> {
-  late final DateTime _started = widget.now();
-  late final PlaylistPlan _plan = PlaylistPlan.build(
-    widget.mode,
-    widget.seed ?? Random().nextInt(1000000000) + 1,
-  );
+  late DateTime _started;
+  late PlaylistPlan _plan;
   final _done = <int, HistoryEntry>{};
   var _loaded = false;
+  var _ready = false;
 
   @override
   void initState() {
     super.initState();
-    _load();
+    _open();
+  }
+
+  /// Resumes the saved plan for this mode, or starts and saves a new one.
+  Future<void> _open({bool fresh = false}) async {
+    final saved = fresh ? null : await widget.store.loadModeRun(widget.mode);
+    final seed = saved?['seed'], started = saved?['startedMs'];
+    if (seed is int && started is int && widget.seed == null) {
+      _plan = PlaylistPlan.build(widget.mode, seed);
+      _started = DateTime.fromMillisecondsSinceEpoch(started);
+    } else {
+      final newSeed = widget.seed ?? Random().nextInt(1000000000) + 1;
+      _plan = PlaylistPlan.build(widget.mode, newSeed);
+      _started = widget.now();
+      await widget.store.saveModeRun(widget.mode, {
+        'version': PlaylistPlan.version,
+        'seed': newSeed,
+        'startedMs': _started.millisecondsSinceEpoch,
+      });
+    }
+    _done.clear();
+    _ready = true;
+    await _load();
   }
 
   Future<void> _load() async {
@@ -57,6 +77,9 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
         _started,
       );
       if (results.isNotEmpty) _done[i] = results.first;
+    }
+    if (_done.length == _plan.steps.length) {
+      await widget.store.clearModeRun(widget.mode);
     }
     if (mounted) setState(() => _loaded = true);
   }
@@ -89,6 +112,12 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    if (!_ready) {
+      return Scaffold(
+        appBar: AppBar(title: Text(_title(copy))),
+        body: Center(child: Text(copy.challengeLoading)),
+      );
+    }
     final steps = _plan.steps;
     final next = [
       for (var i = 0; i < steps.length; i++)
@@ -148,6 +177,14 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                       label: Text(
                         copy.playlistPlay(steps[next].game.title(copy)),
                       ),
+                    ),
+                  if (_loaded && next != null && _done.isNotEmpty)
+                    TextButton(
+                      onPressed: () {
+                        setState(() => _loaded = false);
+                        _open(fresh: true);
+                      },
+                      child: Text(copy.playlistRestart),
                     ),
                   const SizedBox(height: 12),
                   Text(copy.playlistRules, style: theme.textTheme.bodySmall),

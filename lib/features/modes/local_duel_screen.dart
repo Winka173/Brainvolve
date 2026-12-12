@@ -47,6 +47,34 @@ class LocalDuelSetupScreen extends StatelessWidget {
               children: [
                 Text(copy.duelIntro),
                 const SizedBox(height: 12),
+                FutureBuilder(
+                  future: store.loadModeRun(GameMode.localDuel),
+                  builder: (context, snapshot) {
+                    final saved = snapshot.data;
+                    final game = GameDefinition.byId[saved?['game']];
+                    final seed = saved?['seed'], started = saved?['startedMs'];
+                    if (game == null || seed is! int || started is! int) {
+                      return const SizedBox.shrink();
+                    }
+                    return ListTile(
+                      leading: const Icon(Icons.restore_rounded),
+                      title: Text(copy.duelResume(game.title(copy))),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => LocalDuelScreen(
+                            store: store,
+                            openGame: openGame,
+                            game: game,
+                            seed: seed,
+                            startedAt: DateTime.fromMillisecondsSinceEpoch(
+                              started,
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
                 for (final game in games)
                   ListTile(
                     leading: Icon(game.primary.icon),
@@ -105,6 +133,11 @@ class _LocalDuelScreenState extends State<LocalDuelScreen> {
   @override
   void initState() {
     super.initState();
+    widget.store.saveModeRun(GameMode.localDuel, {
+      'game': widget.game.id,
+      'seed': widget.seed,
+      'startedMs': widget.startedAt.millisecondsSinceEpoch,
+    });
     _load();
   }
 
@@ -114,6 +147,9 @@ class _LocalDuelScreenState extends State<LocalDuelScreen> {
       widget.seed,
       widget.startedAt,
     );
+    if (results.length >= 2) {
+      await widget.store.clearModeRun(GameMode.localDuel);
+    }
     if (mounted) {
       setState(() {
         _results = results.take(2).toList();

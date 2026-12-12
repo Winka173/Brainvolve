@@ -26,6 +26,42 @@ mixin _CompletedGameHistoryStore
   Future<T> _transaction<T>(Future<T> Function(_SessionDatabase) action);
 
   @override
+  Future<Map<String, Object?>?> loadModeRun(GameMode mode) async {
+    final db = await _connect();
+    final row = await db
+        .customSelect(
+          'SELECT state FROM mode_runs WHERE mode = ?',
+          variables: [Variable<String>(mode.name)],
+        )
+        .getSingleOrNull();
+    if (row == null) return null;
+    final value = jsonDecode(row.read<String>('state'));
+    return value is Map<String, Object?> ? value : null;
+  }
+
+  @override
+  Future<void> saveModeRun(GameMode mode, Map<String, Object?> state) =>
+      _transaction((db) async {
+        await db.customStatement(
+          '''
+          INSERT INTO mode_runs (mode, state, updated_ms) VALUES (?, ?, ?)
+          ON CONFLICT (mode) DO UPDATE SET
+            state = excluded.state, updated_ms = excluded.updated_ms
+          ''',
+          [mode.name, jsonEncode(state), DateTime.now().millisecondsSinceEpoch],
+        );
+      });
+
+  @override
+  Future<void> clearModeRun(GameMode mode) => _transaction((db) async {
+    await db.customUpdate(
+      'DELETE FROM mode_runs WHERE mode = ?',
+      variables: [Variable<String>(mode.name)],
+      updateKind: UpdateKind.delete,
+    );
+  });
+
+  @override
   Future<int?> unfinishedSeed(GameDefinition game) async {
     final db = await _connect();
     final row = await db
