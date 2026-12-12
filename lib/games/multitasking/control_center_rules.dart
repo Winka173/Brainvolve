@@ -161,6 +161,10 @@ final class ControlCenterRun implements RoundRun {
   static const giveUpAction = '+';
   static const undoAction = 'z';
   static const restartAction = 'c';
+
+  /// A tick passes without a service, as when live ticking runs out the
+  /// clock; every load rises.
+  static const idleAction = 'i';
   static const editLimit = 300;
   static const _systemBase = 0x0C00;
   static String serviceAction(int system) =>
@@ -211,6 +215,7 @@ final class ControlCenterRun implements RoundRun {
       return _picks.isNotEmpty;
     }
     if (action.length != 1 || failed || tick >= room.ticks) return false;
+    if (action == idleAction) return true;
     final s = action.codeUnitAt(0) - _systemBase;
     return s >= 0 && s < room.systems.length;
   }
@@ -233,7 +238,9 @@ final class ControlCenterRun implements RoundRun {
         _picks.clear();
       default:
         _edits++;
-        _picks.add(action.codeUnitAt(0) - _systemBase);
+        _picks.add(
+          action == idleAction ? -1 : action.codeUnitAt(0) - _systemBase,
+        );
         if (tick == room.ticks && !failed) {
           _reviewing = true;
           _totalCorrect++;

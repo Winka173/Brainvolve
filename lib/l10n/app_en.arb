@@ -10620,5 +10620,14 @@
         "format": "decimalPattern"
       }
     }
+  },
+  "controlCenterLive": "Live ticks",
+  "controlCenterLiveHelp": "A tick passes on its own every {seconds} s unless you service a subsystem first.",
+  "@controlCenterLiveHelp": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
   }
 }

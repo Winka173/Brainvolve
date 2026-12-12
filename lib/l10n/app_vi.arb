@@ -3349,5 +3349,7 @@
   "rhythmTapCheck": "Kiểm tra lượt gõ",
   "languageTypeLabel": "Hoặc gõ câu trả lời",
   "languageTypeCheck": "Kiểm tra",
-  "readingSprintSpeed": "Tốc độ đọc: {seconds} giây mỗi câu"
+  "readingSprintSpeed": "Tốc độ đọc: {seconds} giây mỗi câu",
+  "controlCenterLive": "Nhịp tự chạy",
+  "controlCenterLiveHelp": "Mỗi {seconds} giây một nhịp tự trôi qua nếu bạn chưa bảo trì hệ thống nào."
 }

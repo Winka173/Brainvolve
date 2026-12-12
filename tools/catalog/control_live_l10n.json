@@ -1,0 +1,13 @@
+{
+ "controlCenterLive": {
+  "en": "Live ticks",
+  "vi": "Nhịp tự chạy"
+ },
+ "controlCenterLiveHelp": {
+  "en": "A tick passes on its own every {seconds} s unless you service a subsystem first.",
+  "vi": "Mỗi {seconds} giây một nhịp tự trôi qua nếu bạn chưa bảo trì hệ thống nào.",
+  "args": [
+   "seconds"
+  ]
+ }
+}

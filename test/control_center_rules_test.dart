@@ -98,6 +98,17 @@ void main() {
     expect(run.points, 67);
   });
 
+  test('an idle tick raises every load', () {
+    final run = ControlCenterRun(ControlCenterDeck.practice());
+    final before = run.loads;
+    expect(run.apply(ControlCenterRun.idleAction), isTrue);
+    expect(run.loads, [
+      for (final (i, s) in run.room.systems.indexed) before[i] + s.rate,
+    ]);
+    expect(run.apply(ControlCenterRun.undoAction), isTrue);
+    expect(run.loads, before);
+  });
+
   test('the practice shift lasts two ticks', () {
     final run = ControlCenterRun(ControlCenterDeck.practice());
     expect(run.apply(ControlCenterRun.serviceAction(0)), isTrue);

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
@@ -40,7 +42,7 @@ class ControlCenterScreen extends StatelessWidget {
           key: ValueKey(run.round),
           run: run,
           send: act,
-          builder: (context, submit) => _ControlBoard(run, submit),
+          builder: (context, submit) => _LiveTicks(run: run, submit: submit),
         ),
       ],
       actions: (
@@ -166,6 +168,69 @@ class _ControlBoard extends StatelessWidget {
             child: Text(copy.sokobanGiveUp),
           ),
         ],
+      ],
+    );
+  }
+}
+
+/// Optional live ticking: with it on, a tick passes on its own every
+/// [_LiveTicksState.period] unless the player services a subsystem first.
+class _LiveTicks extends StatefulWidget {
+  const _LiveTicks({required this.run, required this.submit});
+
+  final ControlCenterRun run;
+  final ValueChanged<String> submit;
+
+  @override
+  State<_LiveTicks> createState() => _LiveTicksState();
+}
+
+class _LiveTicksState extends State<_LiveTicks> {
+  static const period = Duration(seconds: 3);
+  var _live = false;
+  Timer? _timer;
+
+  void _schedule() {
+    _timer?.cancel();
+    final run = widget.run;
+    if (!_live || run.reviewing || run.failed) return;
+    _timer = Timer(period, () {
+      if (mounted && widget.run.canApply(ControlCenterRun.idleAction)) {
+        widget.submit(ControlCenterRun.idleAction);
+      }
+    });
+  }
+
+  @override
+  void didUpdateWidget(_LiveTicks old) {
+    super.didUpdateWidget(old);
+    _schedule();
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (!widget.run.reviewing)
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(copy.controlCenterLive),
+            subtitle: Text(copy.controlCenterLiveHelp(period.inSeconds)),
+            value: _live,
+            onChanged: (value) {
+              setState(() => _live = value);
+              _schedule();
+            },
+          ),
+        _ControlBoard(widget.run, widget.submit),
       ],
     );
   }
