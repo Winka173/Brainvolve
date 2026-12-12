@@ -97,7 +97,8 @@ Wire it in every place below. `test/game_catalog_test.dart` fails if the catalog
 - Done since the catalog: 16-mode matrix (`docs/MODE_MATRIX.md`), Daily/Weekly Challenge v2, Zen, Time Attack, Local Duel, Personal Best, Skill Focus, Quick/Deep Training, Brain Marathon, Endless, Campaign, Modes hub, unfinished-session prompt (`lib/features/modes/seeded_launch.dart`), saved mode runs (schema v15 `mode_runs`), Memory Grid seeded, multi-file backup sets (`ProgressBackupSet`), PAT04 tap-back.
 - Seeded-mode store API lives on `DailyChallengeStore` (`lib/features/challenge/daily_challenge.dart`); every test fake implementing it needs all its methods.
 - Also done: typed answers (Vocabulary Recall, Spelling Challenge; `TypedAnswerField` in `language_choice.dart`), swipes (`SwipeMoves` in `sokoban_screen.dart`, used by Sokoban, Unblock, Sliding Puzzle), Reading Sprint pace (`resultDetail` on `ChoiceTrainingScreen`).
-- Still open, in order: more Language content; live (real-time) Air Traffic/Control Center; AUD-037 shared lifecycle refactor. Owner-only: native review (AUD-020), store billing (AUD-005), signed builds and device QA (AUD-006).
+- Language content expanded to 20 items (LAN11-15) and 8 passages (LAN08-09).
+- Still open, in order: live (real-time) Air Traffic/Control Center; AUD-037 shared lifecycle refactor. Owner-only: native review (AUD-020), store billing (AUD-005), signed builds and device QA (AUD-006).
 
 ## Rules
 - Never claim tests or builds passed unless you ran them this session. Record real counts. A failing test is a task, so do not hide it.

@@ -23,6 +23,12 @@ Where are some passengers standing? | on the train | at home, in a café, on the
 # Hoa watered the plants, but the soil was still dry the next morning because of the strong sun.
 Why was the soil dry? | the strong sun | too much rain, the cold wind, a broken pot | because of the strong sun
 What had Hoa done? | watered the plants | painted the fence, cut the grass, picked flowers | watered the plants
+# Minh's shoes were muddy, his hair was wet, and he left his dripping umbrella by the door.
+What was the weather like outside? | rainy | sunny, snowy, very dry | dripping umbrella
+Had Minh just come inside? | yes | no, he was leaving, he never went out | left his dripping umbrella by the door
+# The cake had no candles left, the plates were stacked in the sink, and balloons were tied to every chair.
+What event had just happened? | a party | a test, a funeral, a race | balloons were tied to every chair
+Had people eaten the cake? | yes | no, only one person, nobody came | plates were stacked in the sink
 ''';
 
 const vietnameseInferences = '''
@@ -44,4 +50,10 @@ Một số hành khách đứng ở đâu? | trên tàu | ở nhà, trong quán 
 # Hoa đã tưới cây, nhưng sáng hôm sau đất vẫn khô vì nắng quá gắt.
 Vì sao đất vẫn khô? | vì nắng gắt | vì mưa nhiều, vì gió lạnh, vì chậu vỡ | vì nắng quá gắt
 Hoa đã làm gì? | tưới cây | sơn hàng rào, cắt cỏ, hái hoa | tưới cây
+# Giày của Minh dính bùn, tóc ướt sũng, và cậu để chiếc ô còn nhỏ nước cạnh cửa.
+Thời tiết bên ngoài thế nào? | trời mưa | trời nắng, có tuyết, rất khô | chiếc ô còn nhỏ nước
+Minh vừa từ ngoài vào phải không? | đúng vậy | không, cậu đang đi ra, cậu chưa hề ra ngoài | để chiếc ô còn nhỏ nước cạnh cửa
+# Bánh kem không còn nến, đĩa xếp chồng trong bồn rửa, và bóng bay buộc ở mọi chiếc ghế.
+Vừa có sự kiện gì? | một bữa tiệc | một bài kiểm tra, một đám tang, một cuộc đua | bóng bay buộc ở mọi chiếc ghế
+Mọi người đã ăn bánh chưa? | rồi | chưa, chỉ một người ăn, không ai đến | đĩa xếp chồng trong bồn rửa
 ''';
