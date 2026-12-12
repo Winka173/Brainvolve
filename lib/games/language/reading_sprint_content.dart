@@ -22,6 +22,12 @@ What did Lan decorate the cake with? | mint | chocolate, cherries, candles
 # The museum has a new room about the sea. Visitors can touch a whale bone and listen to recordings of dolphins.
 What can visitors touch? | a whale bone | a dolphin, a shark tooth, a boat
 What is the new room about? | the sea | the moon, old cars, music
+# Grandpa repairs old radios in his garage. On Fridays he sells the fixed ones at the market near the bridge.
+Where does Grandpa repair radios? | in his garage | in the kitchen, at school, in the park
+When does he sell the radios? | on Fridays | on Mondays, every morning, in winter
+# The school trip went to a farm with forty cows. The children fed the calves and tasted fresh cheese.
+How many cows were on the farm? | forty | four, fourteen, four hundred
+What did the children taste? | fresh cheese | apple juice, warm bread, honey
 ''';
 
 const vietnamesePassages = '''
@@ -43,4 +49,10 @@ Lan trang trí bánh bằng gì? | lá bạc hà | sô-cô-la, quả anh đào, 
 # Bảo tàng có một phòng mới về biển. Khách tham quan có thể chạm vào xương cá voi và nghe tiếng cá heo được ghi âm.
 Khách có thể chạm vào gì? | xương cá voi | cá heo, răng cá mập, con thuyền
 Phòng mới nói về điều gì? | biển | mặt trăng, xe cổ, âm nhạc
+# Ông nội sửa đài cũ trong nhà kho. Mỗi thứ sáu ông mang những chiếc đã sửa ra chợ gần cầu để bán.
+Ông nội sửa đài ở đâu? | trong nhà kho | trong bếp, ở trường, ngoài công viên
+Ông bán đài vào khi nào? | mỗi thứ sáu | mỗi thứ hai, mỗi sáng, mùa đông
+# Chuyến dã ngoại của trường đến một trang trại có bốn mươi con bò. Các em cho bê con ăn và nếm phô mai tươi.
+Trang trại có bao nhiêu con bò? | bốn mươi | bốn, mười bốn, bốn trăm
+Các em đã nếm món gì? | phô mai tươi | nước táo, bánh mì nóng, mật ong
 ''';
