@@ -848,6 +848,8 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Each aircraft is a button announcing its entry, heading and hold. The first conflict is announced with its aircraft, tick and square. Score v1 is the percentage of skies kept clear. v18 restores holds. [Transfer](../test/air_traffic_storage_test.dart)
 - Chrome simulated every hold plan of five-aircraft Advanced skies tick by tick, cleared three, tapped once by keyboard, and scored 75/100 after one deliberately conflicting plan. Reload restored the holds. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Clear sky](audit-evidence/preview-air-traffic-correct-en.png)
 
+- Replay: after release, the board replays the plan tick by tick (300 ms per tick, instant with reduced motion), showing each aircraft where the simulation puts it. Scoring is unchanged.
+
 ## MUL02 Split Attention
 
 - Two framed zones each watch for their own target, announced at the start of every block and shown small in each zone. Each item shows one token in each zone, and the player answers Left, Right or Neither, plus Both on Advanced. A zone that shows the other zone's target does not count, and about a third of each zone's misses are that cross-zone lure. Starter, Standard and Advanced use 2, 3 and 3 blocks of 12, 15 and 16 items with 3.0, 2.5 and 2.2 second windows in timed pace. Answers are balanced within one per option in every block, and the two targets always differ. Practice and self-paced play share the timed-choice framework, which scores and records self-paced and timed play separately. [Schedule oracle](../test/split_attention_rules_test.dart)

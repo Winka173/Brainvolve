@@ -109,7 +109,26 @@ class _AirBoard extends StatelessWidget {
           child: ExcludeSemantics(
             child: SizedBox.square(
               dimension: 252,
-              child: CustomPaint(painter: _AirPainter(run, colors)),
+              child: !run.reviewing
+                  ? CustomPaint(painter: _AirPainter(run, colors))
+                  : TweenAnimationBuilder<double>(
+                      // Replays the release tick by tick after checking.
+                      tween: Tween(
+                        begin: 0,
+                        end: (run.space.maxHold + run.space.size + 1)
+                            .toDouble(),
+                      ),
+                      duration: MediaQuery.of(context).disableAnimations
+                          ? Duration.zero
+                          : Duration(
+                              milliseconds:
+                                  300 *
+                                  (run.space.maxHold + run.space.size + 1),
+                            ),
+                      builder: (context, value, _) => CustomPaint(
+                        painter: _AirPainter(run, colors, tick: value.floor()),
+                      ),
+                    ),
             ),
           ),
         ),
@@ -151,10 +170,13 @@ class _AirBoard extends StatelessWidget {
 }
 
 class _AirPainter extends CustomPainter {
-  _AirPainter(this.run, this.colors);
+  _AirPainter(this.run, this.colors, {this.tick});
 
   final AirTrafficRun run;
   final ColorScheme colors;
+
+  /// During the replay, aircraft are drawn where they are at this tick.
+  final int? tick;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -201,15 +223,14 @@ class _AirPainter extends CustomPainter {
         ),
         textDirection: TextDirection.ltr,
       )..layout();
+      final at = tick == null ? path.first : space.at(i, tick!, run.holds);
+      if (at == null) continue;
       canvas.drawCircle(
-        centre(path.first),
+        centre(at),
         unit * .38,
         Paint()..color = palette[i % palette.length],
       );
-      text.paint(
-        canvas,
-        centre(path.first) - Offset(text.width / 2, text.height / 2),
-      );
+      text.paint(canvas, centre(at) - Offset(text.width / 2, text.height / 2));
     }
   }
 
