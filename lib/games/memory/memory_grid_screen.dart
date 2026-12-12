@@ -8,6 +8,7 @@ import '../../core/audio/feedback_cue.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/active_training_clock.dart';
 import '../framework/session_storage_state.dart';
+import '../framework/session_pause_panel.dart';
 import 'memory_board_view.dart';
 import 'memory_difficulty_advisor.dart';
 import 'memory_grid_rules.dart';
@@ -634,59 +635,23 @@ class _MemoryGridScreenState
     );
   }
 
-  Widget _pausedBody(AppLocalizations copy) {
-    final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const SizedBox(height: 30),
-        Icon(
-          Icons.pause_circle_outline_rounded,
-          size: 48,
-          color: theme.colorScheme.primary,
-        ),
-        const SizedBox(height: 16),
-        Semantics(
-          header: true,
-          liveRegion: true,
-          child: Text(
-            copy.paused,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.headlineMedium,
-          ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          _restored
-              ? copy.restoredRound(
-                  _run!.completedRounds + 1,
-                  MemoryRun.roundCount,
-                )
-              : copy.pauseHelp,
-          textAlign: TextAlign.center,
-          style: theme.textTheme.bodyLarge,
-        ),
-        const SizedBox(height: 24),
-        _storageStatus(copy),
-        FilledButton(
-          onPressed: !storageLocked ? _resume : null,
-          child: Text(copy.resume),
-        ),
-        const SizedBox(height: 10),
-        OutlinedButton(
-          onPressed: _saving ? null : _leave,
-          child: Text(copy.quit),
-        ),
-        if (!_practice && !_run!.isComplete) ...[
-          const SizedBox(height: 8),
-          TextButton(
-            onPressed: !storageLocked ? () => _leave(discard: true) : null,
-            child: Text(copy.discardSession),
-          ),
-        ],
-      ],
-    );
-  }
+  Widget _pausedBody(AppLocalizations copy) => Padding(
+    padding: const EdgeInsets.only(top: 30),
+    child: SessionPausePanel(
+      message: _restored
+          ? copy.restoredRound(_run!.completedRounds + 1, MemoryRun.roundCount)
+          : copy.pauseHelp,
+      locked: storageLocked,
+      announce: true,
+      status: _storageStatus(copy),
+      onResume: _resume,
+      onQuit: _leave,
+      quitLocked: _saving,
+      onDiscard: !_practice && !_run!.isComplete
+          ? () => _leave(discard: true)
+          : null,
+    ),
+  );
 
   Widget _storageStatus(AppLocalizations copy) {
     if (_saving) {
