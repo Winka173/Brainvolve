@@ -7,6 +7,7 @@ import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/active_training_clock.dart';
+import '../framework/session_pause_panel.dart';
 import '../framework/session_storage_state.dart';
 import 'logic_grid_rules.dart';
 import 'logic_session.dart';
@@ -514,38 +515,12 @@ class _LogicGridScreenState
     );
   }
 
-  Widget _pauseView(AppLocalizations copy) {
-    final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const ExcludeSemantics(
-          child: Icon(Icons.pause_circle_outline_rounded, size: 48),
-        ),
-        const SizedBox(height: 16),
-        Text(
-          copy.paused,
-          textAlign: TextAlign.center,
-          style: theme.textTheme.headlineMedium,
-        ),
-        const SizedBox(height: 8),
-        Text(
-          _restored ? copy.logicRestored : copy.pauseHelp,
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 22),
-        FilledButton(
-          onPressed: storageLocked ? null : _resume,
-          child: Text(copy.resume),
-        ),
-        if (_session != null)
-          TextButton(
-            onPressed: storageLocked ? null : () => _discard(copy),
-            child: Text(copy.discardSession),
-          ),
-      ],
-    );
-  }
+  Widget _pauseView(AppLocalizations copy) => SessionPausePanel(
+    message: _restored ? copy.logicRestored : copy.pauseHelp,
+    locked: storageLocked,
+    onResume: _resume,
+    onDiscard: _session != null ? () => _discard(copy) : null,
+  );
 
   Widget _board(AppLocalizations copy, LogicPuzzle puzzle, bool wide) {
     final clues = _clues(copy, puzzle);
