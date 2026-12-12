@@ -151,6 +151,42 @@ final class RhythmPatternDeck {
   }
 }
 
+/// Judges a tapped measure against the expected hits. Slot n sounds at
+/// n × [slotMs] after the first tap's beat; each hit must get exactly one tap
+/// within [toleranceMs], and no tap may fall outside a hit.
+abstract final class RhythmTapJudge {
+  static const slotMs = 300;
+
+  /// A little under half a slot, so neighbouring slots never overlap.
+  static const toleranceMs = 120;
+
+  /// [taps] are milliseconds since the measure started.
+  static bool matches(Measure measure, int slots, List<int> taps) {
+    final expected = [
+      for (var slot = 0; slot < slots; slot++)
+        if (hit(measure, slot)) slot * slotMs,
+    ];
+    if (taps.length != expected.length) return false;
+    final sorted = [...taps]..sort();
+    for (var i = 0; i < sorted.length; i++) {
+      if ((sorted[i] - expected[i]).abs() > toleranceMs) return false;
+    }
+    return true;
+  }
+
+  /// Aligns taps so that the first expected hit is at its slot time; the
+  /// player starts the measure with their own first tap.
+  static List<int> align(Measure measure, int slots, List<int> rawTaps) {
+    if (rawTaps.isEmpty) return const [];
+    var first = 0;
+    while (first < slots && !hit(measure, first)) {
+      first++;
+    }
+    final offset = rawTaps.first - first * slotMs;
+    return [for (final t in rawTaps) t - offset];
+  }
+}
+
 final class RhythmPatternRun extends ChoiceRun<RhythmPatternPuzzle> {
   RhythmPatternRun(this.deck) : super(deck.puzzles);
 
@@ -158,5 +194,38 @@ final class RhythmPatternRun extends ChoiceRun<RhythmPatternPuzzle> {
   static const advanceAction = ChoiceRun.advanceAction;
   static String answerAction(int index) => index.toRadixString(20);
 
+  /// Answers by tapping the missing measure: [tapMatchAction] when the
+  /// judge accepts the taps, [tapMissAction] otherwise. Either is one
+  /// answer, scored like choosing the right or a wrong measure.
+  static const tapMatchAction = 'T';
+  static const tapMissAction = 'X';
+
   final RhythmPatternDeck deck;
+  var _tapped = 0;
+  var _tapCorrect = 0;
+
+  int get tapped => _tapped;
+  int get tapCorrect => _tapCorrect;
+
+  int get _wrongIndex => puzzle.answerIndex == 0 ? 1 : 0;
+
+  @override
+  bool canApply(String action) =>
+      action == tapMatchAction || action == tapMissAction
+      ? !reviewing
+      : super.canApply(action);
+
+  @override
+  bool apply(String action) {
+    if (action == tapMatchAction || action == tapMissAction) {
+      if (reviewing) return false;
+      final match = action == tapMatchAction;
+      _tapped++;
+      if (match) _tapCorrect++;
+      return super.apply(
+        answerAction(match ? puzzle.answerIndex : _wrongIndex),
+      );
+    }
+    return super.apply(action);
+  }
 }

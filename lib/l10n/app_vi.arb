@@ -3341,5 +3341,10 @@
   "seededResume": "Tiếp tục lượt dở",
   "playlistRestart": "Bắt đầu kế hoạch mới",
   "duelResume": "Tiếp tục trận {game}",
-  "endlessResume": "Tiếp tục lượt {game}"
+  "endlessResume": "Tiếp tục lượt {game}",
+  "rhythmTapHelp": "Hoặc gõ ô nhịp còn thiếu: bắt đầu từ phách đầu, mỗi ô cách nhau {ms} ms.",
+  "rhythmListen": "Nghe",
+  "rhythmTap": "Gõ ({count})",
+  "rhythmTapClear": "Xóa lượt gõ",
+  "rhythmTapCheck": "Kiểm tra lượt gõ"
 }

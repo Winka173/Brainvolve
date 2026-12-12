@@ -1,0 +1,28 @@
+{
+ "rhythmTapHelp": {
+  "en": "Or tap the missing measure: start with its first beat, one slot every {ms} ms.",
+  "vi": "Hoặc gõ ô nhịp còn thiếu: bắt đầu từ phách đầu, mỗi ô cách nhau {ms} ms.",
+  "args": [
+   "ms"
+  ]
+ },
+ "rhythmListen": {
+  "en": "Listen",
+  "vi": "Nghe"
+ },
+ "rhythmTap": {
+  "en": "Tap ({count})",
+  "vi": "Gõ ({count})",
+  "args": [
+   "count"
+  ]
+ },
+ "rhythmTapClear": {
+  "en": "Clear taps",
+  "vi": "Xóa lượt gõ"
+ },
+ "rhythmTapCheck": {
+  "en": "Check taps",
+  "vi": "Kiểm tra lượt gõ"
+ }
+}

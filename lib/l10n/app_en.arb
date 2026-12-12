@@ -10590,5 +10590,24 @@
         "type": "String"
       }
     }
-  }
+  },
+  "rhythmTapHelp": "Or tap the missing measure: start with its first beat, one slot every {ms} ms.",
+  "@rhythmTapHelp": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "rhythmListen": "Listen",
+  "rhythmTap": "Tap ({count})",
+  "@rhythmTap": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rhythmTapClear": "Clear taps",
+  "rhythmTapCheck": "Check taps"
 }

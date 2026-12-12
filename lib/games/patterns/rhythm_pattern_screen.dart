@@ -1,4 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+
+import '../../core/audio/feedback_audio.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/buffered_round_input.dart';
@@ -131,6 +135,7 @@ class _RhythmBoard extends StatelessWidget {
               submit: submit,
             ),
           ),
+        if (!run.reviewing) _TapPad(run: run, submit: submit),
         if (run.reviewing) ...[
           const SizedBox(height: 4),
           Text(
@@ -248,6 +253,97 @@ class _Choice extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Plays the row with tones and lets the player answer by tapping the
+/// missing measure. Taps are aligned to the player's first tap and judged by
+/// [RhythmTapJudge]; only the verdict is saved.
+class _TapPad extends StatefulWidget {
+  const _TapPad({required this.run, required this.submit});
+
+  final RhythmPatternRun run;
+  final ValueChanged<String> submit;
+
+  @override
+  State<_TapPad> createState() => _TapPadState();
+}
+
+class _TapPadState extends State<_TapPad> {
+  final _clock = Stopwatch();
+  final _taps = <int>[];
+  var _playing = false;
+
+  Future<void> _listen() async {
+    final puzzle = widget.run.puzzle;
+    setState(() => _playing = true);
+    for (final (index, measure) in puzzle.row.indexed) {
+      for (var slot = 0; slot < puzzle.slots; slot++) {
+        if (!mounted) return;
+        if (index != puzzle.blank && hit(measure, slot)) {
+          unawaited(FeedbackAudio.playMemoryTone('memory_bell_3'));
+        }
+        await Future<void>.delayed(
+          const Duration(milliseconds: RhythmTapJudge.slotMs),
+        );
+      }
+    }
+    if (mounted) setState(() => _playing = false);
+  }
+
+  void _tap() {
+    if (_taps.isEmpty) {
+      _clock
+        ..reset()
+        ..start();
+    }
+    setState(() => _taps.add(_clock.elapsedMilliseconds));
+  }
+
+  void _check() {
+    final puzzle = widget.run.puzzle;
+    final aligned = RhythmTapJudge.align(puzzle.answer, puzzle.slots, _taps);
+    widget.submit(
+      RhythmTapJudge.matches(puzzle.answer, puzzle.slots, aligned)
+          ? RhythmPatternRun.tapMatchAction
+          : RhythmPatternRun.tapMissAction,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: 8),
+        Text(copy.rhythmTapHelp(RhythmTapJudge.slotMs)),
+        const SizedBox(height: 6),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            OutlinedButton.icon(
+              onPressed: _playing ? null : _listen,
+              icon: const Icon(Icons.volume_up_rounded),
+              label: Text(copy.rhythmListen),
+            ),
+            FilledButton.tonalIcon(
+              onPressed: _tap,
+              icon: const Icon(Icons.touch_app_rounded),
+              label: Text(copy.rhythmTap(_taps.length)),
+            ),
+            if (_taps.isNotEmpty) ...[
+              TextButton(
+                onPressed: () => setState(_taps.clear),
+                child: Text(copy.rhythmTapClear),
+              ),
+              FilledButton(onPressed: _check, child: Text(copy.rhythmTapCheck)),
+            ],
+          ],
+        ),
+      ],
     );
   }
 }
