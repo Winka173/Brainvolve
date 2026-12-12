@@ -15,7 +15,7 @@ Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneli
 
 ## Catalog tiếp theo · 0 cơ chế cần triển khai
 
-**Open.** Tiếp tục **chấp nhận sản phẩm**: đủ 155 trò và đủ 16 chế độ chơi đã chạy (ma trận tương thích ở MODE_MATRIX.md). Cần người bản ngữ duyệt nội dung Language (AUD-020), chế độ cho trò premium khi có mua hàng, QA trên thiết bị thật, sao lưu nhiều tệp (AUD-004) và quyền truy cập có chữ ký. PAT04 đã có gõ lại nhịp có dung sai và phát âm thanh; chưa kiểm thời gian gõ thật trên thiết bị. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 155 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
+**Open.** Tiếp tục **chấp nhận sản phẩm**: đủ 155 trò và đủ 16 chế độ chơi đã chạy (ma trận tương thích ở MODE_MATRIX.md). Cần người bản ngữ duyệt nội dung Language (AUD-020), chế độ cho trò premium khi có mua hàng, QA trên thiết bị thật, sao lưu nhiều tệp (AUD-004) và quyền truy cập có chữ ký. PAT04 đã có gõ lại nhịp có dung sai và phát âm thanh; chưa kiểm thời gian gõ thật trên thiết bị. Mười trò mẫu đã dùng chung thông báo lưu trữ và màn tạm dừng (AUD-037); phần thiết lập và màn kết quả vẫn riêng từng trò. Với các trò sau, lấy cơ chế và yêu cầu xác minh từng dòng từ §10. Danh sách dưới đây khớp hiệu giữa 155 ID trong đặc tả và 155 ID trong manifest. (path read) [Danh mục bắt buộc](../COGNIVIA_MASTER_PROMPT.md#10-complete-game-catalog--155-required-games)
 
 | Họ | Số còn lại | Trò |
 | --- | ---: | --- |

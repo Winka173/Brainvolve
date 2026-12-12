@@ -99,7 +99,8 @@ Wire it in every place below. `test/game_catalog_test.dart` fails if the catalog
 - Also done: typed answers (Vocabulary Recall, Spelling Challenge; `TypedAnswerField` in `language_choice.dart`), swipes (`SwipeMoves` in `sokoban_screen.dart`, used by Sokoban, Unblock, Sliding Puzzle), Reading Sprint pace (`resultDetail` on `ChoiceTrainingScreen`).
 - Language content expanded to 20 items (LAN11-15) and 8 passages (LAN08-09).
 - Air Traffic now replays releases tick by tick.
-- Still open, in order: live ticking for Control Center (needs an idle-tick rule and score version 2); AUD-037 shared lifecycle refactor. Owner-only: native review (AUD-020), store billing (AUD-005), signed builds and device QA (AUD-006).
+- Control Center has optional live ticks (idle action `i`). AUD-037: all ten reference screens share `SessionStorageNotice` and `SessionPausePanel` (`lib/games/framework/`).
+- Still open: AUD-037 setup/result orchestration is still per screen (score cards differ in colours and labels per game, so sharing them is a design decision); everything else left is owner-only. Owner-only: native review (AUD-020), store billing (AUD-005), signed builds and device QA (AUD-006).
 
 ## Rules
 - Never claim tests or builds passed unless you ran them this session. Record real counts. A failing test is a task, so do not hide it.
