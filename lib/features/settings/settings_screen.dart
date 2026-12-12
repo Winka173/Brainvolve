@@ -13,12 +13,16 @@ class SettingsScreen extends StatelessWidget {
     required this.openBackup,
     this.openTrainingSetup,
     this.openTrainingReminder,
+    this.openPremium,
   });
 
   final SettingsController controller;
   final ValueChanged<BuildContext> openBackup;
   final ValueChanged<BuildContext>? openTrainingSetup;
   final ValueChanged<BuildContext>? openTrainingReminder;
+
+  /// Opens the premium screen (plans and restore) when a store exists.
+  final ValueChanged<BuildContext>? openPremium;
 
   @override
   Widget build(BuildContext context) {
@@ -169,6 +173,12 @@ class SettingsScreen extends StatelessWidget {
                         onPressed: () => openReminder(context),
                         icon: const Icon(Icons.notifications_none_rounded),
                         label: Text(copy.reminderTitle),
+                      ),
+                    if (openPremium case final open?)
+                      OutlinedButton.icon(
+                        onPressed: () => open(context),
+                        icon: const Icon(Icons.workspace_premium_outlined),
+                        label: Text(copy.premiumTitle),
                       ),
                     OutlinedButton.icon(
                       onPressed: () => openBackup(context),

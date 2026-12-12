@@ -3354,5 +3354,22 @@
   "controlCenterLiveHelp": "Mỗi {seconds} giây một nhịp tự trôi qua nếu bạn chưa bảo trì hệ thống nào.",
   "homeToday": "Hôm nay",
   "homeTodayIntro": "Vài trò ngắn được chọn cho hôm nay, mỗi trò vài phút.",
-  "homeProgress": "Tiến độ của bạn"
+  "homeProgress": "Tiến độ của bạn",
+  "premiumTitle": "Cognivia Premium",
+  "premiumHeadline": "Mở khóa cả 155 trò",
+  "premiumIntro": "Premium thêm 130 trò thuộc cả mười kỹ năng, bên cạnh 25 trò miễn phí.",
+  "premiumBenefitGames": "Thêm 130 trò, từ Nhớ số đến Trung tâm điều khiển",
+  "premiumBenefitModes": "Trò premium chơi được ở mọi chế độ phù hợp",
+  "premiumBenefitOffline": "Chơi offline; tiến độ vẫn lưu trên thiết bị này",
+  "premiumSubscribe": "{title} · {price}",
+  "premiumRestore": "Khôi phục giao dịch",
+  "premiumActive": "Premium đang hoạt động trên thiết bị này.",
+  "premiumReconnect": "Hãy kết nối mạng một lần để xác nhận gói đăng ký.",
+  "premiumUnavailable": "Premium được bán trong ứng dụng Android và iOS. Phiên bản này gồm 25 trò miễn phí.",
+  "premiumPending": "Giao dịch đang chờ cửa hàng xác nhận.",
+  "premiumFailed": "Cửa hàng chưa hoàn tất yêu cầu. Hãy thử lại sau.",
+  "premiumNoProducts": "Hiện cửa hàng chưa có gói nào.",
+  "premiumChoose": "Chọn một gói",
+  "premiumTerms": "Gói đăng ký tự gia hạn qua tài khoản cửa hàng cho đến khi bạn hủy trong phần cài đặt gói đăng ký. Giá do cửa hàng hiển thị theo đơn vị tiền tệ của bạn.",
+  "premiumSee": "Xem Premium"
 }

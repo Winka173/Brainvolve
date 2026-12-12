@@ -1,0 +1,226 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
+/// A subscription product as the store describes it. [price] is the store's
+/// own localized string; the app never hardcodes prices.
+@immutable
+final class StoreProduct {
+  const StoreProduct({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.price,
+  });
+
+  final String id;
+  final String title;
+  final String description;
+  final String price;
+}
+
+enum PurchaseState { pending, purchased, restored, canceled, error }
+
+@immutable
+final class PurchaseUpdate {
+  const PurchaseUpdate({
+    required this.productId,
+    required this.state,
+    this.needsCompletion = false,
+    this.token,
+  });
+
+  final String productId;
+  final PurchaseState state;
+  final bool needsCompletion;
+
+  /// Platform object the gateway needs to complete the transaction.
+  final Object? token;
+}
+
+/// The store boundary. The app talks to Google Play and the App Store only
+/// through this, so tests and unsupported platforms can swap it out.
+abstract interface class PurchaseGateway {
+  Future<bool> isAvailable();
+  Future<List<StoreProduct>> queryProducts(Set<String> ids);
+  Stream<List<PurchaseUpdate>> get updates;
+  Future<void> buy(StoreProduct product);
+  Future<void> restore();
+
+  /// Purchases the platform reports as currently owned, or null when the
+  /// platform can only report them through [restore] and [updates].
+  Future<List<PurchaseUpdate>?> ownedPurchases();
+  Future<void> complete(PurchaseUpdate update);
+}
+
+/// The last verified premium access, kept so the app works offline.
+@immutable
+final class PremiumEntitlement {
+  const PremiumEntitlement({required this.productId, required this.verifiedMs});
+
+  final String productId;
+  final int verifiedMs;
+
+  Map<String, Object?> toJson() => {
+    'productId': productId,
+    'verifiedMs': verifiedMs,
+  };
+
+  static PremiumEntitlement? fromJson(Map<String, Object?>? json) {
+    final id = json?['productId'], verified = json?['verifiedMs'];
+    return id is String && verified is int
+        ? PremiumEntitlement(productId: id, verifiedMs: verified)
+        : null;
+  }
+}
+
+abstract interface class EntitlementCache {
+  Future<PremiumEntitlement?> loadEntitlement();
+  Future<void> saveEntitlement(PremiumEntitlement? entitlement);
+}
+
+enum PremiumFlow { idle, loading, pending, failed }
+
+/// Premium access for the app. Access comes only from the store: a purchase
+/// or restore grants it, and an owned-purchases check that no longer finds
+/// the subscription removes it. Offline, the last verification counts for
+/// [offlineGrace], after which the player must reconnect once.
+class PremiumAccess extends ChangeNotifier {
+  PremiumAccess({
+    required this.gateway,
+    required this.cache,
+    int Function()? clock,
+  }) : _clock = clock ?? (() => DateTime.now().millisecondsSinceEpoch);
+
+  /// Subscription IDs to create in Google Play Console and App Store
+  /// Connect before release.
+  static const productIds = {
+    'cognivia_premium_monthly',
+    'cognivia_premium_yearly',
+  };
+  static const offlineGrace = Duration(days: 7);
+
+  final PurchaseGateway gateway;
+  final EntitlementCache cache;
+  final int Function() _clock;
+  StreamSubscription<List<PurchaseUpdate>>? _subscription;
+
+  PremiumEntitlement? _entitlement;
+  var _storeAvailable = false;
+  var _products = const <StoreProduct>[];
+  var _flow = PremiumFlow.idle;
+
+  bool get storeAvailable => _storeAvailable;
+  List<StoreProduct> get products => _products;
+  PremiumFlow get flow => _flow;
+  PremiumEntitlement? get entitlement => _entitlement;
+
+  bool get entitled =>
+      _entitlement != null &&
+      _clock() - _entitlement!.verifiedMs <= offlineGrace.inMilliseconds;
+
+  /// True when access lapsed only because the device has been offline.
+  bool get needsReconnect => _entitlement != null && !entitled;
+
+  Future<void> start() async {
+    _entitlement = await cache.loadEntitlement();
+    _set(PremiumFlow.loading);
+    try {
+      _storeAvailable = await gateway.isAvailable();
+      if (!_storeAvailable) return _set(PremiumFlow.idle);
+      _subscription ??= gateway.updates.listen(_onUpdates);
+      _products = await gateway.queryProducts(productIds)
+        ..sort((a, b) => a.id.compareTo(b.id));
+      final owned = await gateway.ownedPurchases();
+      if (owned != null) {
+        final active = owned.where(
+          (p) =>
+              productIds.contains(p.productId) &&
+              (p.state == PurchaseState.purchased ||
+                  p.state == PurchaseState.restored),
+        );
+        await _grant(active.isEmpty ? null : active.first.productId);
+      }
+      _set(PremiumFlow.idle);
+    } on Object {
+      _set(PremiumFlow.failed);
+    }
+  }
+
+  Future<void> buy(StoreProduct product) async {
+    _set(PremiumFlow.loading);
+    try {
+      await gateway.buy(product);
+    } on Object {
+      _set(PremiumFlow.failed);
+    }
+  }
+
+  Future<void> restore() async {
+    _set(PremiumFlow.loading);
+    try {
+      await gateway.restore();
+      _set(PremiumFlow.idle);
+    } on Object {
+      _set(PremiumFlow.failed);
+    }
+  }
+
+  Future<void> _onUpdates(List<PurchaseUpdate> updates) async {
+    for (final update in updates) {
+      switch (update.state) {
+        case PurchaseState.pending:
+          _set(PremiumFlow.pending);
+        case PurchaseState.purchased || PurchaseState.restored:
+          if (productIds.contains(update.productId)) {
+            await _grant(update.productId);
+          }
+          _set(PremiumFlow.idle);
+        case PurchaseState.canceled:
+          _set(PremiumFlow.idle);
+        case PurchaseState.error:
+          _set(PremiumFlow.failed);
+      }
+      if (update.needsCompletion) await gateway.complete(update);
+    }
+  }
+
+  Future<void> _grant(String? productId) async {
+    _entitlement = productId == null
+        ? null
+        : PremiumEntitlement(productId: productId, verifiedMs: _clock());
+    await cache.saveEntitlement(_entitlement);
+    notifyListeners();
+  }
+
+  void _set(PremiumFlow flow) {
+    _flow = flow;
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _subscription?.cancel();
+    super.dispose();
+  }
+}
+
+/// For platforms without a store (Web, Windows): premium is not sold there.
+final class UnavailablePurchaseGateway implements PurchaseGateway {
+  const UnavailablePurchaseGateway();
+
+  @override
+  Future<bool> isAvailable() async => false;
+  @override
+  Future<List<StoreProduct>> queryProducts(Set<String> ids) async => const [];
+  @override
+  Stream<List<PurchaseUpdate>> get updates => const Stream.empty();
+  @override
+  Future<void> buy(StoreProduct product) async {}
+  @override
+  Future<void> restore() async {}
+  @override
+  Future<List<PurchaseUpdate>?> ownedPurchases() async => const [];
+  @override
+  Future<void> complete(PurchaseUpdate update) async {}
+}

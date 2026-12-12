@@ -10632,5 +10632,32 @@
   },
   "homeToday": "Today",
   "homeTodayIntro": "A short set of games picked for today, a few minutes each.",
-  "homeProgress": "Your progress"
+  "homeProgress": "Your progress",
+  "premiumTitle": "Cognivia Premium",
+  "premiumHeadline": "Unlock all 155 games",
+  "premiumIntro": "Premium adds 130 more games across all ten skills to the 25 free ones.",
+  "premiumBenefitGames": "130 more games, from Number Recall to Control Center",
+  "premiumBenefitModes": "Premium games in every compatible mode",
+  "premiumBenefitOffline": "Works offline; your progress stays on this device",
+  "premiumSubscribe": "{title} · {price}",
+  "@premiumSubscribe": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumRestore": "Restore purchases",
+  "premiumActive": "Premium is active on this device.",
+  "premiumReconnect": "Connect to the internet once to confirm your subscription.",
+  "premiumUnavailable": "Premium is sold in the Android and iOS apps. This edition includes the 25 free games.",
+  "premiumPending": "Your purchase is waiting for the store to confirm it.",
+  "premiumFailed": "The store could not complete the request. Try again later.",
+  "premiumNoProducts": "Plans are not available from the store right now.",
+  "premiumChoose": "Choose a plan",
+  "premiumTerms": "Subscriptions renew automatically through your store account until you cancel them in its subscription settings. Prices are shown by the store in your currency.",
+  "premiumSee": "See Premium"
 }

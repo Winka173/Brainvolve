@@ -1,0 +1,271 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:cognivia/core/storage/memory_sql_store.dart';
+import 'package:cognivia/features/library/game_library_screen.dart';
+import 'package:cognivia/features/purchases/paywall_screen.dart';
+import 'package:cognivia/features/purchases/premium_access.dart';
+import 'package:cognivia/games/framework/game_definition.dart';
+import 'package:cognivia/l10n/generated/app_localizations.dart';
+import 'package:drift/native.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  const monthly = StoreProduct(
+    id: 'cognivia_premium_monthly',
+    title: 'Monthly',
+    description: 'All games',
+    price: '49.000 ₫',
+  );
+
+  test(
+    'a purchase grants premium, caches it and completes the order',
+    () async {
+      final gateway = _FakeGateway(products: [monthly]);
+      final cache = _MemoryCache();
+      var now = 1000;
+      final access = PremiumAccess(
+        gateway: gateway,
+        cache: cache,
+        clock: () => now,
+      );
+      await access.start();
+      expect(access.entitled, isFalse);
+      expect(access.products.single.price, '49.000 ₫');
+
+      await access.buy(monthly);
+      gateway.emit(
+        const PurchaseUpdate(
+          productId: 'cognivia_premium_monthly',
+          state: PurchaseState.pending,
+        ),
+      );
+      await pumpEventQueue();
+      expect(access.flow, PremiumFlow.pending);
+      gateway.emit(
+        const PurchaseUpdate(
+          productId: 'cognivia_premium_monthly',
+          state: PurchaseState.purchased,
+          needsCompletion: true,
+        ),
+      );
+      await pumpEventQueue();
+      expect(access.entitled, isTrue);
+      expect(gateway.completed, 1);
+      expect(cache.value?.productId, 'cognivia_premium_monthly');
+
+      // Offline, the last verification lasts for the grace period only.
+      now += PremiumAccess.offlineGrace.inMilliseconds;
+      expect(access.entitled, isTrue);
+      now += 1;
+      expect((access.entitled, access.needsReconnect), (false, true));
+      access.dispose();
+    },
+  );
+
+  test('unknown products, errors and cancels never grant premium', () async {
+    final gateway = _FakeGateway(products: [monthly]);
+    final access = PremiumAccess(gateway: gateway, cache: _MemoryCache());
+    await access.start();
+    gateway.emit(
+      const PurchaseUpdate(productId: 'other', state: PurchaseState.purchased),
+    );
+    await pumpEventQueue();
+    expect(access.entitled, isFalse);
+    gateway.emit(
+      const PurchaseUpdate(
+        productId: 'cognivia_premium_monthly',
+        state: PurchaseState.error,
+      ),
+    );
+    await pumpEventQueue();
+    expect((access.entitled, access.flow), (false, PremiumFlow.failed));
+    gateway.emit(
+      const PurchaseUpdate(
+        productId: 'cognivia_premium_monthly',
+        state: PurchaseState.canceled,
+      ),
+    );
+    await pumpEventQueue();
+    expect((access.entitled, access.flow), (false, PremiumFlow.idle));
+    access.dispose();
+  });
+
+  test('the owned-purchases check restores and revokes access', () async {
+    final cache = _MemoryCache()
+      ..value = const PremiumEntitlement(
+        productId: 'cognivia_premium_yearly',
+        verifiedMs: 0,
+      );
+    final revoked = PremiumAccess(
+      gateway: _FakeGateway(products: [monthly], owned: const []),
+      cache: cache,
+      clock: () => 10,
+    );
+    await revoked.start();
+    expect((revoked.entitled, cache.value), (false, null));
+
+    final restored = PremiumAccess(
+      gateway: _FakeGateway(
+        products: [monthly],
+        owned: const [
+          PurchaseUpdate(
+            productId: 'cognivia_premium_yearly',
+            state: PurchaseState.purchased,
+          ),
+        ],
+      ),
+      cache: cache,
+      clock: () => 20,
+    );
+    await restored.start();
+    expect(restored.entitled, isTrue);
+    expect(cache.value?.verifiedMs, 20);
+
+    // An unknown owned state (offline) keeps the cached access.
+    final offline = PremiumAccess(
+      gateway: _FakeGateway(products: [monthly], owned: null),
+      cache: cache,
+      clock: () => 30,
+    );
+    await offline.start();
+    expect((offline.entitled, cache.value?.verifiedMs), (true, 20));
+  });
+
+  test(
+    'without a store premium stays off and the cache is untouched',
+    () async {
+      final access = PremiumAccess(
+        gateway: const UnavailablePurchaseGateway(),
+        cache: _MemoryCache(),
+      );
+      await access.start();
+      expect((access.storeAvailable, access.entitled), (false, false));
+    },
+  );
+
+  test('SQLite keeps the entitlement and gains its table on upgrade', () async {
+    final folder = await Directory.systemTemp.createTemp('premium');
+    addTearDown(() => folder.delete(recursive: true));
+    final file = File('${folder.path}/progress.sqlite');
+    var store = MemorySqlStore(NativeDatabase(file));
+    expect(await store.loadEntitlement(), isNull);
+    await store.saveEntitlement(
+      const PremiumEntitlement(
+        productId: 'cognivia_premium_yearly',
+        verifiedMs: 5,
+      ),
+    );
+    await store.close();
+    store = MemorySqlStore(
+      NativeDatabase(
+        file,
+        setup: (database) {
+          if (database.userVersion == 16) {
+            database.execute('DROP TABLE app_state');
+            database.execute('PRAGMA user_version = 15');
+          }
+        },
+      ),
+    );
+    addTearDown(store.close);
+    expect(await store.loadEntitlement(), isNull);
+    await store.saveEntitlement(
+      const PremiumEntitlement(
+        productId: 'cognivia_premium_monthly',
+        verifiedMs: 9,
+      ),
+    );
+    expect((await store.loadEntitlement())?.verifiedMs, 9);
+    await store.saveEntitlement(null);
+    expect(await store.loadEntitlement(), isNull);
+  });
+
+  testWidgets('a locked game offers the paywall with store prices', (
+    tester,
+  ) async {
+    final copy = lookupAppLocalizations(const Locale('vi'));
+    final gateway = _FakeGateway(products: [monthly]);
+    final access = PremiumAccess(gateway: gateway, cache: _MemoryCache());
+    await tester.runAsync(access.start);
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('vi'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: PremiumGameLockedScreen(
+          game: GameDefinition.numberRecall,
+          premium: access,
+        ),
+      ),
+    );
+    await tester.tap(find.text(copy.premiumSee));
+    await tester.pumpAndSettle();
+    expect(
+      find.text(copy.premiumSubscribe('Monthly', '49.000 ₫')),
+      findsOneWidget,
+    );
+    await tester.tap(find.text(copy.premiumSubscribe('Monthly', '49.000 ₫')));
+    await tester.pump();
+    expect(gateway.bought, ['cognivia_premium_monthly']);
+    gateway.emit(
+      const PurchaseUpdate(
+        productId: 'cognivia_premium_monthly',
+        state: PurchaseState.purchased,
+      ),
+    );
+    await tester.runAsync(pumpEventQueue);
+    await tester.pump();
+    expect(find.text(copy.premiumActive), findsOneWidget);
+    expect(find.byType(PaywallScreen), findsOneWidget);
+    access.dispose();
+  });
+}
+
+final class _MemoryCache implements EntitlementCache {
+  PremiumEntitlement? value;
+
+  @override
+  Future<PremiumEntitlement?> loadEntitlement() async => value;
+
+  @override
+  Future<void> saveEntitlement(PremiumEntitlement? entitlement) async =>
+      value = entitlement;
+}
+
+final class _FakeGateway implements PurchaseGateway {
+  _FakeGateway({required this.products, this.owned});
+
+  final List<StoreProduct> products;
+  final List<PurchaseUpdate>? owned;
+  final _controller = StreamController<List<PurchaseUpdate>>.broadcast();
+  final bought = <String>[];
+  var completed = 0;
+
+  void emit(PurchaseUpdate update) => _controller.add([update]);
+
+  @override
+  Future<bool> isAvailable() async => true;
+
+  @override
+  Future<List<StoreProduct>> queryProducts(Set<String> ids) async => [
+    for (final p in products)
+      if (ids.contains(p.id)) p,
+  ];
+
+  @override
+  Stream<List<PurchaseUpdate>> get updates => _controller.stream;
+
+  @override
+  Future<void> buy(StoreProduct product) async => bought.add(product.id);
+
+  @override
+  Future<void> restore() async {}
+
+  @override
+  Future<List<PurchaseUpdate>?> ownedPurchases() async => owned;
+
+  @override
+  Future<void> complete(PurchaseUpdate update) async => completed++;
+}

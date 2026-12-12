@@ -9,6 +9,8 @@ import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../core/design/game_thumbnail.dart';
 import '../../core/design/skill_palette.dart';
+import '../purchases/paywall_screen.dart';
+import '../purchases/premium_access.dart';
 
 bool get _showsMobilePremium =>
     !kIsWeb &&
@@ -16,9 +18,16 @@ bool get _showsMobilePremium =>
         defaultTargetPlatform == TargetPlatform.iOS);
 
 class GameLibraryScreen extends StatefulWidget {
-  const GameLibraryScreen({super.key, required this.openGame});
+  const GameLibraryScreen({
+    super.key,
+    required this.openGame,
+    this.premiumUnlocked = false,
+  });
 
   final Widget Function(GameDefinition) openGame;
+
+  /// Premium games open normally once access is granted.
+  final bool premiumUnlocked;
 
   @override
   State<GameLibraryScreen> createState() => _GameLibraryScreenState();
@@ -80,7 +89,9 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
 
   bool _matches(GameDefinition game, AppLocalizations copy, String search) {
     if ((_skill != null && game.primary != _skill) ||
-        (game.access == GameAccess.premium && (_practice || _untimed)) ||
+        (game.access == GameAccess.premium &&
+            !widget.premiumUnlocked &&
+            (_practice || _untimed)) ||
         (_practice && !game.supports(GameMode.practice)) ||
         (_untimed && !game.untimedScored)) {
       return false;
@@ -186,6 +197,9 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                               width: width,
                               child: _LibraryCard(
                                 game: game,
+                                locked:
+                                    game.access == GameAccess.premium &&
+                                    !widget.premiumUnlocked,
                                 onTap: () => _launch(game),
                               ),
                             ),
@@ -203,9 +217,12 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
 }
 
 class PremiumGameLockedScreen extends StatelessWidget {
-  const PremiumGameLockedScreen({super.key, required this.game});
+  const PremiumGameLockedScreen({super.key, required this.game, this.premium});
 
   final GameDefinition game;
+
+  /// Offers the paywall when the store can sell premium.
+  final PremiumAccess? premium;
 
   @override
   Widget build(BuildContext context) {
@@ -235,7 +252,20 @@ class PremiumGameLockedScreen extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(copy.gamePremiumUnavailable, textAlign: TextAlign.center),
                 const SizedBox(height: 20),
-                FilledButton(
+                if (premium case final access?)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: FilledButton.icon(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => PaywallScreen(access: access),
+                        ),
+                      ),
+                      icon: const Icon(Icons.workspace_premium_rounded),
+                      label: Text(copy.premiumSee),
+                    ),
+                  ),
+                OutlinedButton(
                   onPressed: () => Navigator.of(context).pop(),
                   child: Text(copy.gameBackToLibrary),
                 ),
@@ -272,9 +302,14 @@ String _fold(String input) {
 
 /// A game in the library: its illustration, title, and skill or locked state.
 class _LibraryCard extends StatelessWidget {
-  const _LibraryCard({required this.game, required this.onTap});
+  const _LibraryCard({
+    required this.game,
+    required this.locked,
+    required this.onTap,
+  });
 
   final GameDefinition game;
+  final bool locked;
   final VoidCallback onTap;
 
   @override
@@ -282,7 +317,6 @@ class _LibraryCard extends StatelessWidget {
     final copy = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final skill = game.primary.colors(theme.brightness);
-    final locked = game.access == GameAccess.premium;
     return Material(
       color: theme.colorScheme.surfaceContainerLowest,
       borderRadius: BorderRadius.circular(22),

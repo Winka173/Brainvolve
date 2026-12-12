@@ -1,7 +1,7 @@
 part of 'memory_sql_store.dart';
 
 mixin _CompletedGameHistoryStore
-    implements GameHistoryStore, DailyChallengeStore {
+    implements GameHistoryStore, DailyChallengeStore, EntitlementCache {
   static const _referenceActiveMs =
       '''
     CASE WHEN game IN ('${AdditionDeck.gameId}', '${LogicPuzzle.gameId}',
@@ -50,6 +50,38 @@ mixin _CompletedGameHistoryStore
           ''',
           [mode.name, jsonEncode(state), DateTime.now().millisecondsSinceEpoch],
         );
+      });
+
+  @override
+  Future<PremiumEntitlement?> loadEntitlement() async {
+    final db = await _connect();
+    final row = await db
+        .customSelect("SELECT value FROM app_state WHERE key = 'premium'")
+        .getSingleOrNull();
+    if (row == null) return null;
+    final value = jsonDecode(row.read<String>('value'));
+    return PremiumEntitlement.fromJson(
+      value is Map<String, Object?> ? value : null,
+    );
+  }
+
+  @override
+  Future<void> saveEntitlement(PremiumEntitlement? entitlement) =>
+      _transaction((db) async {
+        if (entitlement == null) {
+          await db.customUpdate(
+            "DELETE FROM app_state WHERE key = 'premium'",
+            updateKind: UpdateKind.delete,
+          );
+        } else {
+          await db.customStatement(
+            '''
+            INSERT INTO app_state (key, value) VALUES ('premium', ?)
+            ON CONFLICT (key) DO UPDATE SET value = excluded.value
+            ''',
+            [jsonEncode(entitlement.toJson())],
+          );
+        }
       });
 
   @override

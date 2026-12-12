@@ -1,0 +1,80 @@
+{
+ "premiumTitle": {
+  "en": "Cognivia Premium",
+  "vi": "Cognivia Premium"
+ },
+ "premiumHeadline": {
+  "en": "Unlock all 155 games",
+  "vi": "Mở khóa cả 155 trò"
+ },
+ "premiumIntro": {
+  "en": "Premium adds 130 more games across all ten skills to the 25 free ones.",
+  "vi": "Premium thêm 130 trò thuộc cả mười kỹ năng, bên cạnh 25 trò miễn phí."
+ },
+ "premiumBenefitGames": {
+  "en": "130 more games, from Number Recall to Control Center",
+  "vi": "Thêm 130 trò, từ Nhớ số đến Trung tâm điều khiển"
+ },
+ "premiumBenefitModes": {
+  "en": "Premium games in every compatible mode",
+  "vi": "Trò premium chơi được ở mọi chế độ phù hợp"
+ },
+ "premiumBenefitOffline": {
+  "en": "Works offline; your progress stays on this device",
+  "vi": "Chơi offline; tiến độ vẫn lưu trên thiết bị này"
+ },
+ "premiumSubscribe": {
+  "en": "{title} · {price}",
+  "vi": "{title} · {price}",
+  "meta": {
+   "placeholders": {
+    "title": {
+     "type": "String"
+    },
+    "price": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "premiumRestore": {
+  "en": "Restore purchases",
+  "vi": "Khôi phục giao dịch"
+ },
+ "premiumActive": {
+  "en": "Premium is active on this device.",
+  "vi": "Premium đang hoạt động trên thiết bị này."
+ },
+ "premiumReconnect": {
+  "en": "Connect to the internet once to confirm your subscription.",
+  "vi": "Hãy kết nối mạng một lần để xác nhận gói đăng ký."
+ },
+ "premiumUnavailable": {
+  "en": "Premium is sold in the Android and iOS apps. This edition includes the 25 free games.",
+  "vi": "Premium được bán trong ứng dụng Android và iOS. Phiên bản này gồm 25 trò miễn phí."
+ },
+ "premiumPending": {
+  "en": "Your purchase is waiting for the store to confirm it.",
+  "vi": "Giao dịch đang chờ cửa hàng xác nhận."
+ },
+ "premiumFailed": {
+  "en": "The store could not complete the request. Try again later.",
+  "vi": "Cửa hàng chưa hoàn tất yêu cầu. Hãy thử lại sau."
+ },
+ "premiumNoProducts": {
+  "en": "Plans are not available from the store right now.",
+  "vi": "Hiện cửa hàng chưa có gói nào."
+ },
+ "premiumChoose": {
+  "en": "Choose a plan",
+  "vi": "Chọn một gói"
+ },
+ "premiumTerms": {
+  "en": "Subscriptions renew automatically through your store account until you cancel them in its subscription settings. Prices are shown by the store in your currency.",
+  "vi": "Gói đăng ký tự gia hạn qua tài khoản cửa hàng cho đến khi bạn hủy trong phần cài đặt gói đăng ký. Giá do cửa hàng hiển thị theo đơn vị tiền tệ của bạn."
+ },
+ "premiumSee": {
+  "en": "See Premium",
+  "vi": "Xem Premium"
+ }
+}

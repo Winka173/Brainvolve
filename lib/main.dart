@@ -1,15 +1,28 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import 'app/cognivia_app.dart';
 import 'core/storage/backup_files_native.dart'
     if (dart.library.js_interop) 'core/storage/backup_files_web.dart';
 import 'core/storage/memory_sql_store.dart';
+import 'features/purchases/premium_access.dart';
+import 'features/purchases/store_purchase_gateway.dart';
 import 'core/storage/progress_database_native.dart'
     if (dart.library.js_interop) 'core/storage/progress_database_web.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   final store = MemorySqlStore.open(openProgressDatabase);
+  final mobile =
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS);
+  final premium = PremiumAccess(
+    gateway: mobile
+        ? StorePurchaseGateway()
+        : const UnavailablePurchaseGateway(),
+    cache: store,
+  )..start();
   runApp(
     CogniviaApp(
       sessionStore: store,
@@ -30,6 +43,7 @@ void main() {
       trainingProgressStore: store,
       dailyTrainingStore: store,
       dailyChallengeStore: store,
+      premium: premium,
       backupStore: store,
       backupFiles: platformBackupFiles(),
     ),

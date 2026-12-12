@@ -318,6 +318,7 @@ import '../../games/speed/quick_match_session.dart';
 import '../../games/speed/reaction_tap_rules.dart';
 import '../../games/speed/reaction_tap_session.dart';
 import '../../features/challenge/daily_challenge.dart';
+import '../../features/purchases/premium_access.dart';
 import '../../features/garden/garden_backup.dart';
 import '../../features/garden/garden_layout.dart';
 import '../../features/garden/garden_store.dart';
@@ -2111,7 +2112,7 @@ final class _SessionDatabase extends GeneratedDatabase {
   _SessionDatabase(super.executor);
 
   @override
-  int get schemaVersion => 15;
+  int get schemaVersion => 16;
 
   static const _activeTimeColumn =
       'active_ms INTEGER CHECK (active_ms BETWEEN 0 AND ${ActiveTrainingClock.maxMilliseconds})';
@@ -2157,9 +2158,10 @@ final class _SessionDatabase extends GeneratedDatabase {
       await _createDailyTraining();
       await _createHistoryExportRevision();
       await _createModeRuns();
+      await _createAppState();
     }),
     onUpgrade: (_, from, to) => transaction(() async {
-      if (from < 1 || from >= 15 || to != 15) {
+      if (from < 1 || from >= 16 || to != 16) {
         throw StateError('Unsupported progress database schema.');
       }
       if (from == 1) {
@@ -2207,8 +2209,17 @@ final class _SessionDatabase extends GeneratedDatabase {
       }
       await _createHistoryExportRevision();
       if (from < 15) await _createModeRuns();
+      if (from < 16) await _createAppState();
     }),
   );
+
+  /// Small app-level records such as the cached premium entitlement.
+  Future<void> _createAppState() => customStatement('''
+    CREATE TABLE IF NOT EXISTS app_state (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL CHECK (length(value) <= 1024 AND json_valid(value))
+    ) STRICT
+  ''');
 
   /// One saved run per seeded mode (Local Duel, the training lists and
   /// Endless) so a closed app can resume it; results stay in sessions.

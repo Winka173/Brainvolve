@@ -98,6 +98,10 @@ import '../games/speed/reaction_tap_session.dart';
 import '../l10n/game_copy.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'primary_navigation.dart';
+import '../features/purchases/paywall_screen.dart';
+import '../features/purchases/premium_access.dart';
+import '../games/framework/seeded_random.dart';
+import 'premium_games.dart';
 
 class CogniviaApp extends StatefulWidget {
   const CogniviaApp({
@@ -120,6 +124,7 @@ class CogniviaApp extends StatefulWidget {
     required this.trainingProgressStore,
     required this.dailyTrainingStore,
     this.dailyChallengeStore,
+    this.premium,
     required this.backupStore,
     required this.backupFiles,
   });
@@ -144,6 +149,9 @@ class CogniviaApp extends StatefulWidget {
 
   /// Enables Daily Challenge on the home screen when provided.
   final DailyChallengeStore? dailyChallengeStore;
+
+  /// Store-backed premium access; null keeps premium games locked.
+  final PremiumAccess? premium;
   final ProgressBackupStore backupStore;
   final BackupFiles backupFiles;
 
@@ -379,7 +387,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: _settings,
+    listenable: Listenable.merge([_settings, ?widget.premium]),
     builder: (context, _) {
       final settings = _settings.values;
       return MaterialApp(
@@ -433,10 +441,14 @@ class _CogniviaAppState extends State<CogniviaApp> {
         },
         home: PrimaryNavigation(
           train: _dailyPage,
-          games: () => GameLibraryScreen(openGame: _screenForGame),
+          games: () => GameLibraryScreen(
+            openGame: _screenForGame,
+            premiumUnlocked: widget.premium?.entitled ?? false,
+          ),
           insights: () => _historyPage(insights: true),
           journey: _journeyPage,
           home: _Home(
+            premiumUnlocked: widget.premium?.entitled ?? false,
             openGame: _screenForGame,
             openBackup: _openBackup,
             openGarden: _openGarden,
@@ -467,6 +479,16 @@ class _CogniviaAppState extends State<CogniviaApp> {
                   openBackup: _openBackup,
                   openTrainingSetup: _openTrainingSetup,
                   openTrainingReminder: _openTrainingReminder,
+                  openPremium: switch (widget.premium) {
+                    final access?
+                        when access.storeAvailable || access.entitled =>
+                      (context) => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => PaywallScreen(access: access),
+                        ),
+                      ),
+                    _ => null,
+                  },
                 ),
               ),
             ),
@@ -499,6 +521,17 @@ class _CogniviaAppState extends State<CogniviaApp> {
 
   Widget _gameScreen(GameDefinition game, {int? seed, bool? timed}) {
     int pick(int maximum) => seed ?? _seed(maximum);
+    if (game.access == GameAccess.premium) {
+      final premium = widget.premium;
+      if (premium != null && premium.entitled) {
+        return premiumGameScreen(
+          game,
+          seed: pick(SeededRandom.maxSeed),
+          store: widget.expansionStore,
+        );
+      }
+      return PremiumGameLockedScreen(game: game, premium: premium);
+    }
     return switch (game) {
       GameDefinition.memory => MemoryGridScreen(
         sessionStore: widget.sessionStore,
@@ -751,6 +784,7 @@ class _Home extends StatelessWidget {
     required this.openTrainingSetup,
     required this.showTrainingSetup,
     required this.settingsBusy,
+    this.premiumUnlocked = false,
   });
 
   final ValueChanged<Locale> onLocaleChanged;
@@ -766,6 +800,7 @@ class _Home extends StatelessWidget {
   final ValueChanged<BuildContext> openTrainingSetup;
   final bool showTrainingSetup;
   final bool settingsBusy;
+  final bool premiumUnlocked;
 
   @override
   Widget build(BuildContext context) {
@@ -810,8 +845,10 @@ class _Home extends StatelessWidget {
                         icon: const Icon(Icons.grid_view_rounded),
                         onPressed: () => Navigator.of(context).push(
                           MaterialPageRoute<void>(
-                            builder: (_) =>
-                                GameLibraryScreen(openGame: openGame),
+                            builder: (_) => GameLibraryScreen(
+                              openGame: openGame,
+                              premiumUnlocked: premiumUnlocked,
+                            ),
                           ),
                         ),
                       ),
