@@ -15,6 +15,7 @@ import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
 import '../framework/session_score_card.dart';
 import '../framework/session_start_actions.dart';
+import '../framework/tier_picker.dart';
 import 'reaction_tap_rules.dart';
 import 'reaction_tap_session.dart';
 
@@ -518,24 +519,11 @@ class _ReactionTapScreenState
           ),
         ),
         const SizedBox(height: 18),
-        Text(copy.difficulty, style: theme.textTheme.titleMedium),
-        const SizedBox(height: 6),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final tier in ReactionTier.values)
-              ChoiceChip(
-                label: Text(switch (tier) {
-                  ReactionTier.starter => copy.starter,
-                  ReactionTier.standard => copy.standard,
-                  ReactionTier.advanced => copy.advanced,
-                }),
-                selected: tier == _tier,
-                onSelected: storageLocked
-                    ? null
-                    : (_) => setState(() => _tier = tier),
-              ),
-          ],
+        TierPicker(
+          values: ReactionTier.values,
+          selected: _tier,
+          locked: storageLocked,
+          onSelected: (tier) => setState(() => _tier = tier),
         ),
         const SizedBox(height: 6),
         Text(copy.reactionTierInfo(_tier.rounds, _tier.windowMs / 1000)),

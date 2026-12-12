@@ -10,6 +10,7 @@ import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
 import '../framework/session_score_card.dart';
 import '../framework/session_start_actions.dart';
+import '../framework/tier_picker.dart';
 import 'water_sort_rules.dart';
 import 'water_sort_session.dart';
 import 'water_sort_tube.dart';
@@ -485,24 +486,11 @@ class _WaterSortScreenState
           ),
         ),
         const SizedBox(height: 18),
-        Text(copy.difficulty, style: theme.textTheme.titleMedium),
-        const SizedBox(height: 6),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final tier in WaterTier.values)
-              ChoiceChip(
-                label: Text(switch (tier) {
-                  WaterTier.starter => copy.starter,
-                  WaterTier.standard => copy.standard,
-                  WaterTier.advanced => copy.advanced,
-                }),
-                selected: tier == _tier,
-                onSelected: storageLocked
-                    ? null
-                    : (_) => setState(() => _tier = tier),
-              ),
-          ],
+        TierPicker(
+          values: WaterTier.values,
+          selected: _tier,
+          locked: storageLocked,
+          onSelected: (tier) => setState(() => _tier = tier),
         ),
         const SizedBox(height: 8),
         Text(copy.waterDifficulty(_tier.colors, _tier.capacity)),

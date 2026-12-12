@@ -11,6 +11,7 @@ import '../framework/session_pause_panel.dart';
 import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
 import '../framework/session_start_actions.dart';
+import '../framework/tier_picker.dart';
 import 'color_conflict_board.dart';
 import 'color_conflict_rules.dart';
 import 'color_conflict_session.dart';
@@ -553,24 +554,11 @@ class _ColorConflictScreenState
           ),
         ),
         const SizedBox(height: 18),
-        Text(copy.difficulty, style: theme.textTheme.titleMedium),
-        const SizedBox(height: 6),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final tier in ColorConflictTier.values)
-              ChoiceChip(
-                label: Text(switch (tier) {
-                  ColorConflictTier.starter => copy.starter,
-                  ColorConflictTier.standard => copy.standard,
-                  ColorConflictTier.advanced => copy.advanced,
-                }),
-                selected: _tier == tier,
-                onSelected: storageLocked
-                    ? null
-                    : (_) => setState(() => _tier = tier),
-              ),
-          ],
+        TierPicker(
+          values: ColorConflictTier.values,
+          selected: _tier,
+          locked: storageLocked,
+          onSelected: (tier) => setState(() => _tier = tier),
         ),
         const SizedBox(height: 8),
         SwitchListTile(

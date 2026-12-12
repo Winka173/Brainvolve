@@ -12,6 +12,7 @@ import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
 import '../framework/session_score_card.dart';
 import '../framework/session_start_actions.dart';
+import '../framework/tier_picker.dart';
 import 'mental_rotation_board.dart';
 import 'mental_rotation_rules.dart';
 import 'mental_rotation_session.dart';
@@ -418,24 +419,11 @@ class _MentalRotationScreenState
           ),
         ),
         const SizedBox(height: 20),
-        Text(copy.difficulty, style: theme.textTheme.titleMedium),
-        const SizedBox(height: 6),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final tier in RotationTier.values)
-              ChoiceChip(
-                label: Text(switch (tier) {
-                  RotationTier.starter => copy.starter,
-                  RotationTier.standard => copy.standard,
-                  RotationTier.advanced => copy.advanced,
-                }),
-                selected: _tier == tier,
-                onSelected: storageLocked
-                    ? null
-                    : (_) => setState(() => _tier = tier),
-              ),
-          ],
+        TierPicker(
+          values: RotationTier.values,
+          selected: _tier,
+          locked: storageLocked,
+          onSelected: (tier) => setState(() => _tier = tier),
         ),
         const SizedBox(height: 6),
         Text(copy.rotationDifficulty(_tier.rounds, _tier.cells)),
