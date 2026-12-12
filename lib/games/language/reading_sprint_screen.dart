@@ -31,6 +31,10 @@ class ReadingSprintScreen extends StatelessWidget {
       resultTitle: copy.readingSprintResult,
       resultSummary: (copy, run) =>
           copy.readingSprintSummary(run.totalCorrect, run.roundCount),
+      resultDetail: (copy, run, activeMs) =>
+          activeMs == null || run.roundCount == 0
+          ? null
+          : copy.readingSprintSpeed(activeMs / 1000 / run.roundCount),
       tierDescription: (index) {
         final tier = ReadingSprintTier.values[index];
         return copy.readingSprintScope(tier.rounds, tier.choices);

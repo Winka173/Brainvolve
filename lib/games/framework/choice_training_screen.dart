@@ -37,6 +37,7 @@ class ChoiceTrainingScreen<
     required this.tierDescription,
     required this.resultTitle,
     required this.resultSummary,
+    this.resultDetail,
     required this.practice,
     required this.buildBoard,
     required this.actions,
@@ -52,6 +53,9 @@ class ChoiceTrainingScreen<
   final String Function(int index) tierDescription;
   final String resultTitle;
   final String Function(AppLocalizations, R) resultSummary;
+
+  /// An extra result line from the run and its measured active time.
+  final String? Function(AppLocalizations, R, int? activeMs)? resultDetail;
   final R Function() practice;
   final List<Widget> Function(BuildContext, R, ValueChanged<String>?)
   buildBoard;
@@ -531,6 +535,9 @@ class _ChoiceTrainingScreenState<
         style: Theme.of(context).textTheme.headlineMedium,
       ),
       Text(widget.resultSummary(copy, run)),
+      if (widget.resultDetail?.call(copy, run, (_active ?? _latest)?.activeMs)
+          case final detail?)
+        Text(detail),
       const SizedBox(height: 18),
       FilledButton(
         onPressed: () {

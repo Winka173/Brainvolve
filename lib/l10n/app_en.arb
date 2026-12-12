@@ -10611,5 +10611,14 @@
   "rhythmTapClear": "Clear taps",
   "rhythmTapCheck": "Check taps",
   "languageTypeLabel": "Or type the answer",
-  "languageTypeCheck": "Check"
+  "languageTypeCheck": "Check",
+  "readingSprintSpeed": "Reading pace: {seconds} s per question",
+  "@readingSprintSpeed": {
+    "placeholders": {
+      "seconds": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  }
 }

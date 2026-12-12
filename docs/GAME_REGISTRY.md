@@ -774,6 +774,8 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - A screen reader hears the passage, the question and each choice, and review restates the answer. Score v1 is the percentage of questions answered. v18 restores the content language and answers. [Transfer](../test/reading_sprint_storage_test.dart)
 - Chrome answered ten announced Advanced English questions from answers read independently from the content file, chose once by keyboard, and scored 90/100 after a deliberate miss. Reload restored the round. Vietnamese practice at 200% in the dark theme used the Vietnamese answers, and Android release locking passed. [Answered passage](audit-evidence/preview-reading-sprint-correct-en.png)
 
+- Reading pace: the result now shows the measured active time per question beside accuracy, so speed and accuracy are reported separately as the spec asks.
+
 ## LAN07 Missing Word
 
 - The player chooses the content language first, then fills each sentence's single gap with the word that fits its meaning and grammar. Starter, Standard and Advanced use 8, 10 and 12 sentences with 3, 4 and 4 choices. Each of the 20 authored sentences per language has one answer and three authored distractors chosen to clearly not fit, and choices come only from that sentence's own list. The content still needs independent native-speaker review before production; the screen says so. [Content and deck checks](../test/missing_word_rules_test.dart)

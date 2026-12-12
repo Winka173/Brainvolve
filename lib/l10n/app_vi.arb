@@ -3348,5 +3348,6 @@
   "rhythmTapClear": "Xóa lượt gõ",
   "rhythmTapCheck": "Kiểm tra lượt gõ",
   "languageTypeLabel": "Hoặc gõ câu trả lời",
-  "languageTypeCheck": "Kiểm tra"
+  "languageTypeCheck": "Kiểm tra",
+  "readingSprintSpeed": "Tốc độ đọc: {seconds} giây mỗi câu"
 }

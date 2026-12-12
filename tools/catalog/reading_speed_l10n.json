@@ -1,0 +1,14 @@
+{
+ "readingSprintSpeed": {
+  "en": "Reading pace: {seconds} s per question",
+  "vi": "Tốc độ đọc: {seconds} giây mỗi câu",
+  "meta": {
+   "placeholders": {
+    "seconds": {
+     "type": "double",
+     "format": "decimalPattern"
+    }
+   }
+  }
+ }
+}
