@@ -4,6 +4,7 @@ import '../../core/design/game_icons.dart';
 import '../../games/framework/game_definition.dart';
 import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../purchases/premium_access.dart';
 
 /// Zen and Time Attack: the free games compatible with the mode, opened with
 /// the matching pace. History records self-paced and timed sessions
@@ -17,7 +18,7 @@ class PaceModeScreen extends StatelessWidget {
 
   static List<GameDefinition> gamesFor(GameMode mode) => [
     for (final game in GameDefinition.values)
-      if (game.access == GameAccess.free && game.compatibleWith(mode)) game,
+      if (isPlayable(game.access) && game.compatibleWith(mode)) game,
   ];
 
   @override

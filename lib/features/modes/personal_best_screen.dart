@@ -6,6 +6,7 @@ import '../../games/framework/game_definition.dart';
 import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../insights/personal_records.dart';
+import '../purchases/premium_access.dart';
 
 /// Personal Best and Skill Focus. Each free game shows its best result; a
 /// new personal best is only claimed against the same tier, pace, variant
@@ -33,7 +34,7 @@ class _PersonalBestScreenState extends State<PersonalBestScreen> {
 
   List<GameDefinition> get _games => [
     for (final game in GameDefinition.values)
-      if (game.access == GameAccess.free &&
+      if (isPlayable(game.access) &&
           game.compatibleWith(
             widget.skillFocus ? GameMode.skillFocus : GameMode.personalBest,
           ) &&

@@ -2,7 +2,10 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:cognivia/core/storage/memory_sql_store.dart';
+import 'package:cognivia/features/challenge/daily_challenge.dart';
 import 'package:cognivia/features/library/game_library_screen.dart';
+import 'package:cognivia/features/modes/endless_screen.dart';
+import 'package:cognivia/features/modes/local_duel_screen.dart';
 import 'package:cognivia/features/purchases/paywall_screen.dart';
 import 'package:cognivia/features/purchases/premium_access.dart';
 import 'package:cognivia/games/framework/game_definition.dart';
@@ -180,6 +183,22 @@ void main() {
     expect((await store.loadEntitlement())?.verifiedMs, 9);
     await store.saveEntitlement(null);
     expect(await store.loadEntitlement(), isNull);
+  });
+
+  test('unlocked premium widens personal modes but not shared ones', () {
+    addTearDown(() => premiumUnlocked.value = false);
+    final duelFree = LocalDuelSetupScreen.games.length;
+    final endlessFree = EndlessSetupScreen.games.length;
+    final daily = DailyChallenge.pool.length;
+    premiumUnlocked.value = true;
+    expect(LocalDuelSetupScreen.games.length, greaterThan(duelFree));
+    expect(
+      LocalDuelSetupScreen.games.any((g) => g.access == GameAccess.premium),
+      isTrue,
+    );
+    expect(EndlessSetupScreen.games.length, greaterThan(endlessFree));
+    expect(EndlessSetupScreen.games.every((g) => !g.authoredContent), isTrue);
+    expect(DailyChallenge.pool.length, daily);
   });
 
   testWidgets('a locked game offers the paywall with store prices', (

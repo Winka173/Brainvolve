@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../../games/framework/game_definition.dart';
+
 /// A subscription product as the store describes it. [price] is the store's
 /// own localized string; the app never hardcodes prices.
 @immutable
@@ -81,6 +83,15 @@ abstract interface class EntitlementCache {
 
 enum PremiumFlow { idle, loading, pending, failed }
 
+/// Whether premium games are open, for game lists that have no access to
+/// the controller. Shared seeded modes (challenges, training plans,
+/// Campaign) stay on the free games so every player gets the same puzzles.
+final premiumUnlocked = ValueNotifier<bool>(false);
+
+/// Games a player can open right now.
+bool isPlayable(GameAccess access) =>
+    access == GameAccess.free || premiumUnlocked.value;
+
 /// Premium access for the app. Access comes only from the store: a purchase
 /// or restore grants it, and an owned-purchases check that no longer finds
 /// the subscription removes it. Offline, the last verification counts for
@@ -124,6 +135,7 @@ class PremiumAccess extends ChangeNotifier {
 
   Future<void> start() async {
     _entitlement = await cache.loadEntitlement();
+    premiumUnlocked.value = entitled;
     _set(PremiumFlow.loading);
     try {
       _storeAvailable = await gateway.isAvailable();
@@ -190,6 +202,7 @@ class PremiumAccess extends ChangeNotifier {
         ? null
         : PremiumEntitlement(productId: productId, verifiedMs: _clock());
     await cache.saveEntitlement(_entitlement);
+    premiumUnlocked.value = entitled;
     notifyListeners();
   }
 

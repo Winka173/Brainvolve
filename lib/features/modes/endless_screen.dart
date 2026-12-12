@@ -9,6 +9,7 @@ import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../challenge/daily_challenge.dart';
 import 'seeded_launch.dart';
+import '../purchases/premium_access.dart';
 
 /// Endless: one game, a fresh generated deck after every finished one, for
 /// as long as the player wants. Only games with unbounded generation are
@@ -25,8 +26,7 @@ class EndlessSetupScreen extends StatelessWidget {
 
   static List<GameDefinition> get games => [
     for (final game in GameDefinition.values)
-      if (game.access == GameAccess.free &&
-          game.compatibleWith(GameMode.endless))
+      if (isPlayable(game.access) && game.compatibleWith(GameMode.endless))
         game,
   ];
 
