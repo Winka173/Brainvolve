@@ -884,6 +884,8 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - A screen reader hears the board row by row and each tile's place, and the move count is shown. Score v1 is the percentage of puzzles solved. v18 restores the board and move count. [Transfer](../test/sliding_puzzle_storage_test.dart)
 - Chrome solved two announced 4×4 Advanced puzzles optimally with IDA*, tapping the tiles in, one first tap by keyboard. The third was given up after a mid-puzzle reload restored it, for 67/100. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Solved puzzle](audit-evidence/preview-sliding-puzzle-correct-en.png)
 
+- Swipes: dragging on the board moves the tile next to the gap in the drag's direction.
+
 ## PRB10 Circuit Puzzle
 
 - Lettered switches feed a small abstract circuit of AND, OR, XOR and NOT gates, written as expressions, and each lamp shows one gate and must end on or off. The player flips switches and sees the lamps update, then checks. Starter, Standard and Advanced use 5, 6 and 6 circuits with 2, 3 and 4 switches, 1, 3 and 5 gates and 1, 2 and 2 lamps. Gates read only switches or earlier gates, so every circuit simulates deterministically. Each circuit has a planted working setting, and all switches off never works. Above Starter, all switches on never works, at most half of all settings work, and every switch changes some lamp. [Truth-table oracle](../test/circuit_puzzle_rules_test.dart)
@@ -913,6 +915,8 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - A 6×6 board holds a starred target block in the exit row and blockers of two or three squares, each sliding only along its length. The player selects a block with its chip or by tapping it, then slides it one square at a time with arrow buttons or arrow keys until the target leaves through the gap on the right. Undo, restart and give up are always available. Starter, Standard and Advanced use 4 boards each with 5, 6 and 8 blockers, and a breadth-first shortest-path solver confirms at least 4, 7 and 10 slides. No blocker lies across the exit row, and blocks never overlap. [Shortest-path solvers](../test/unblock_rules_test.dart)
 - Every block is announced with its place, the selected block and slide count are shown, and the star is drawn as a path so no extra font is loaded. Score v1 is the percentage of boards freed. v18 restores the board, selection and undo history. [Transfer](../test/unblock_storage_test.dart)
 - Chrome solved three announced eight-blocker Advanced boards in the fewest slides with an independent breadth-first search, playing them with chips, arrow keys and buttons, and gave up the fourth after a mid-board reload restored it, for 75/100. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Freed board](audit-evidence/preview-unblock-correct-en.png)
+
+- Swipes: dragging on the board slides the selected vehicle like the arrow keys; drags shorter than 24 px are ignored.
 
 ## PRB05 Sokoban
 

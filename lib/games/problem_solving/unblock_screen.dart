@@ -6,7 +6,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
 import 'sokoban_rules.dart' show Move;
-import 'sokoban_screen.dart' show ArrowKeys;
+import 'sokoban_screen.dart' show ArrowKeys, SwipeMoves;
 import 'unblock_rules.dart';
 import 'unblock_session.dart';
 
@@ -113,22 +113,28 @@ class _UnblockBoard extends StatelessWidget {
             child: ExcludeSemantics(
               child: SizedBox.square(
                 dimension: 264,
-                child: GestureDetector(
-                  onTapUp: run.reviewing
-                      ? null
-                      : (details) {
-                          final unit = 264 / boardSize;
-                          final cell =
-                              (details.localPosition.dy ~/ unit) * boardSize +
-                              details.localPosition.dx ~/ unit;
-                          for (final (i, block) in run.blocks.indexed) {
-                            if (block.cells.contains(cell)) {
-                              perform(UnblockRun.selectAction(i))?.call();
+                child: SwipeMoves(
+                  onMove: (move) {
+                    final action = slide(move);
+                    if (action != null) perform(action)?.call();
+                  },
+                  child: GestureDetector(
+                    onTapUp: run.reviewing
+                        ? null
+                        : (details) {
+                            final unit = 264 / boardSize;
+                            final cell =
+                                (details.localPosition.dy ~/ unit) * boardSize +
+                                details.localPosition.dx ~/ unit;
+                            for (final (i, block) in run.blocks.indexed) {
+                              if (block.cells.contains(cell)) {
+                                perform(UnblockRun.selectAction(i))?.call();
+                              }
                             }
-                          }
-                        },
-                  child: CustomPaint(
-                    painter: _BoardPainter(run.blocks, run.selected, colors),
+                          },
+                    child: CustomPaint(
+                      painter: _BoardPainter(run.blocks, run.selected, colors),
+                    ),
                   ),
                 ),
               ),

@@ -5,6 +5,7 @@ import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
 import 'sliding_puzzle_rules.dart';
 import 'sliding_puzzle_session.dart';
+import 'sokoban_screen.dart' show SwipeMoves;
 
 class SlidingPuzzleScreen extends StatelessWidget {
   const SlidingPuzzleScreen({
@@ -99,60 +100,69 @@ class _SlidingBoard extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Center(
-          child: Column(
-            children: [
-              for (var r = 0; r < n; r++)
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    for (var c = 0; c < n; c++)
-                      Padding(
-                        padding: const EdgeInsets.all(2),
-                        child: SizedBox.square(
-                          dimension: n == 3 ? 72 : 58,
-                          child: board[r * n + c] == 0
-                              ? DecoratedBox(
-                                  decoration: BoxDecoration(
-                                    border: Border.all(
-                                      color: colors.outlineVariant,
-                                    ),
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                )
-                              : FilledButton.tonal(
-                                  style: FilledButton.styleFrom(
-                                    padding: EdgeInsets.zero,
-                                    shape: RoundedRectangleBorder(
+          child: SwipeMoves(
+            // Swiping moves the tile next to the gap in that direction.
+            onMove: (move) {
+              final gap = board.indexOf(0);
+              final r = gap ~/ n - move.dr, c = gap % n - move.dc;
+              if (run.reviewing || r < 0 || c < 0 || r >= n || c >= n) return;
+              perform(SlidingPuzzleRun.slideAction(r * n + c))?.call();
+            },
+            child: Column(
+              children: [
+                for (var r = 0; r < n; r++)
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (var c = 0; c < n; c++)
+                        Padding(
+                          padding: const EdgeInsets.all(2),
+                          child: SizedBox.square(
+                            dimension: n == 3 ? 72 : 58,
+                            child: board[r * n + c] == 0
+                                ? DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      border: Border.all(
+                                        color: colors.outlineVariant,
+                                      ),
                                       borderRadius: BorderRadius.circular(8),
                                     ),
-                                  ),
-                                  onPressed: run.reviewing
-                                      ? null
-                                      : perform(
-                                          SlidingPuzzleRun.slideAction(
-                                            r * n + c,
+                                  )
+                                : FilledButton.tonal(
+                                    style: FilledButton.styleFrom(
+                                      padding: EdgeInsets.zero,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                    ),
+                                    onPressed: run.reviewing
+                                        ? null
+                                        : perform(
+                                            SlidingPuzzleRun.slideAction(
+                                              r * n + c,
+                                            ),
                                           ),
-                                        ),
-                                  child: Semantics(
-                                    excludeSemantics: true,
-                                    label: copy.slidingPuzzleTile(
-                                      board[r * n + c],
-                                      r + 1,
-                                      c + 1,
-                                    ),
-                                    child: Text(
-                                      '${board[r * n + c]}',
-                                      style: Theme.of(
-                                        context,
-                                      ).textTheme.titleLarge,
+                                    child: Semantics(
+                                      excludeSemantics: true,
+                                      label: copy.slidingPuzzleTile(
+                                        board[r * n + c],
+                                        r + 1,
+                                        c + 1,
+                                      ),
+                                      child: Text(
+                                        '${board[r * n + c]}',
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.titleLarge,
+                                      ),
                                     ),
                                   ),
-                                ),
+                          ),
                         ),
-                      ),
-                  ],
-                ),
-            ],
+                    ],
+                  ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 8),
