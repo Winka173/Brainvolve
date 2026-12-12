@@ -10,6 +10,7 @@ import '../framework/active_training_clock.dart';
 import '../framework/session_pause_panel.dart';
 import '../framework/session_storage_state.dart';
 import '../framework/session_start_actions.dart';
+import '../framework/tier_picker.dart';
 import 'logic_grid_rules.dart';
 import 'logic_session.dart';
 
@@ -462,25 +463,11 @@ class _LogicGridScreenState
           ),
         ),
         const SizedBox(height: 22),
-        Text(copy.difficulty, style: theme.textTheme.titleMedium),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 6,
-          children: [
-            for (final tier in LogicTier.values)
-              ChoiceChip(
-                label: Text(switch (tier) {
-                  LogicTier.starter => copy.starter,
-                  LogicTier.standard => copy.standard,
-                  LogicTier.advanced => copy.advanced,
-                }),
-                selected: tier == _tier,
-                onSelected: storageLocked
-                    ? null
-                    : (_) => setState(() => _tier = tier),
-              ),
-          ],
+        TierPicker(
+          values: LogicTier.values,
+          selected: _tier,
+          locked: storageLocked,
+          onSelected: (tier) => setState(() => _tier = tier),
         ),
         const SizedBox(height: 18),
         SessionStartActions(

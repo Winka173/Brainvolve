@@ -9,6 +9,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../framework/active_training_clock.dart';
 import '../framework/session_storage_state.dart';
 import '../framework/session_pause_panel.dart';
+import '../framework/tier_picker.dart';
 import 'memory_board_view.dart';
 import 'memory_difficulty_advisor.dart';
 import 'memory_grid_rules.dart';
@@ -426,19 +427,11 @@ class _MemoryGridScreenState
           ),
         ),
         const SizedBox(height: 24),
-        Text(copy.difficulty, style: theme.textTheme.titleMedium),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          children: [
-            for (final tier in MemoryTier.values)
-              ChoiceChip(
-                label: Text(_tierLabel(copy, tier)),
-                selected: _tier == tier,
-                onSelected: (_) => setState(() => _tier = tier),
-              ),
-          ],
+        TierPicker(
+          values: MemoryTier.values,
+          selected: _tier,
+          locked: false,
+          onSelected: (tier) => setState(() => _tier = tier),
         ),
         if (_recommendation case final suggestion?) ...[
           if (_tier != suggestion.tier || !_selfPaced)

@@ -10,6 +10,7 @@ import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
 import '../framework/session_score_card.dart';
 import '../framework/session_start_actions.dart';
+import '../framework/tier_picker.dart';
 import 'word_builder_rules.dart';
 import 'word_builder_session.dart';
 
@@ -510,24 +511,11 @@ class _WordBuilderScreenState
           ],
         ),
         const SizedBox(height: 10),
-        Text(copy.difficulty, style: theme.textTheme.titleMedium),
-        const SizedBox(height: 4),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final tier in WordTier.values)
-              ChoiceChip(
-                label: Text(switch (tier) {
-                  WordTier.starter => copy.starter,
-                  WordTier.standard => copy.standard,
-                  WordTier.advanced => copy.advanced,
-                }),
-                selected: tier == _tier,
-                onSelected: storageLocked
-                    ? null
-                    : (_) => setState(() => _tier = tier),
-              ),
-          ],
+        TierPicker(
+          values: WordTier.values,
+          selected: _tier,
+          locked: storageLocked,
+          onSelected: (tier) => setState(() => _tier = tier),
         ),
         const SizedBox(height: 7),
         Text(copy.wordGoal(_tier.goal, _tier.minimum(_language!))),
