@@ -59,7 +59,7 @@ void main() {
     final copy = lookupAppLocalizations(const Locale('en'));
     final store = _Store();
     store.runs[GameMode.deepTraining] = {
-      'version': 1,
+      'version': 2,
       'seed': 99,
       'startedMs': DateTime(2026, 12, 12).millisecondsSinceEpoch,
     };

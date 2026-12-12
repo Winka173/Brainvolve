@@ -15,16 +15,16 @@ from web_smoke import QuietHandler, button, capture, enable_semantics, observe_e
 
 
 def expected_seed(date):
-    """Version 1 seed from the documented formula, computed independently."""
+    """Version 2 seed from the documented formula, computed independently."""
     day = (dt.date(date.year, date.month, date.day) - dt.date(1970, 1, 1)).days
-    return (day * 2654435761 + 1 * 40503) % 1000000000 + 1
+    return (day * 2654435761 + 2 * 40503) % 1000000000 + 1
 
 
 def expected_weekly(date):
-    """Version 1 weekly seed; weeks start on Monday 29 December 1969."""
+    """Version 2 weekly seed; weeks start on Monday 29 December 1969."""
     day = (dt.date(date.year, date.month, date.day) - dt.date(1970, 1, 1)).days
     week = (day + 3) // 7
-    return (week * 2246822519 + 1 * 3266489917) % 1000000000 + 1
+    return (week * 2246822519 + 2 * 3266489917) % 1000000000 + 1
 
 
 def numbers(page, prefix):

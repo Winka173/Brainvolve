@@ -25,8 +25,8 @@ void main() {
     final games = EndlessSetupScreen.games;
     expect(games, isNot(contains(GameDefinition.words)));
     expect(games, isNot(contains(GameDefinition.anagram)));
-    expect(games, isNot(contains(GameDefinition.memory)));
-    expect(games, hasLength(22));
+    expect(games, contains(GameDefinition.memory));
+    expect(games, hasLength(23));
     expect(games.every((g) => !g.authoredContent), isTrue);
   });
 

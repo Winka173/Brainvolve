@@ -10,12 +10,12 @@ final class PlaylistPlan {
   final GameMode mode;
   final List<({GameDefinition game, int seed})> steps;
 
-  static const version = 1;
+  static const version = 2;
 
-  /// Free games that open with a seed, the same pool as Local Duel.
+  /// All free games, the same pool as Local Duel.
   static List<GameDefinition> get pool => [
     for (final game in GameDefinition.values)
-      if (game.access == GameAccess.free && game != GameDefinition.memory) game,
+      if (game.access == GameAccess.free) game,
   ];
 
   /// Quick Training: two games from different skills. Deep Training: six

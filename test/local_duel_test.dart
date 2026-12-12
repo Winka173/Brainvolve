@@ -52,8 +52,8 @@ void main() {
 
   test('duel games are free, seedable and compatible', () {
     final games = LocalDuelSetupScreen.games;
-    expect(games, hasLength(24));
-    expect(games, isNot(contains(GameDefinition.memory)));
+    expect(games, hasLength(25));
+    expect(games, contains(GameDefinition.memory));
     expect(games.every((g) => g.access == GameAccess.free), isTrue);
   });
 

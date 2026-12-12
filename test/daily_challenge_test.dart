@@ -14,11 +14,10 @@ void main() {
     expect(DailyChallenge.pool.toSet(), hasLength(DailyChallenge.pool.length));
     for (final game in DailyChallenge.pool) {
       expect(game.access, GameAccess.free);
-      expect(game, isNot(GameDefinition.memory));
       expect(game.compatibleWith(GameMode.dailyChallenge), isTrue);
     }
-    // Every free game except Memory Grid, which opens without a seed.
-    expect(DailyChallenge.pool, hasLength(25 - 1));
+    // Every free game, Memory Grid included since version 2.
+    expect(DailyChallenge.pool, hasLength(25));
   });
 
   test('each cycle shows every pool game once and seeds stay valid', () {

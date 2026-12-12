@@ -48,7 +48,7 @@ void main() {
       );
       await _tap(tester, find.bySemanticsLabel(RegExp(r'^Hồ sơ Robin ·')));
       await _tap(tester, find.text(copy.detectiveLogicCheck));
-    expect(find.text('Kết luận · Robin · 100/100'), findsOneWidget);
+      expect(find.text('Kết luận · Robin · 100/100'), findsOneWidget);
       expect(find.text(copy.detectiveLogicProofSupported), findsOneWidget);
       expect(await store.activeDetectiveLogic(), isNull);
       expect(tester.takeException(), isNull);

@@ -495,6 +495,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
     return switch (game) {
       GameDefinition.memory => MemoryGridScreen(
         sessionStore: widget.sessionStore,
+        initialSeed: seed,
       ),
       GameDefinition.logic => LogicGridScreen(
         initialSeed: pick(LogicPuzzle.maxSeed),

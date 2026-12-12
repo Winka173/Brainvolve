@@ -26,7 +26,6 @@ class EndlessSetupScreen extends StatelessWidget {
   static List<GameDefinition> get games => [
     for (final game in GameDefinition.values)
       if (game.access == GameAccess.free &&
-          game != GameDefinition.memory &&
           game.compatibleWith(GameMode.endless))
         game,
   ];

@@ -4,6 +4,7 @@ import 'package:cognivia/features/challenge/daily_challenge.dart';
 import 'package:cognivia/features/modes/seeded_launch.dart';
 import 'package:cognivia/games/framework/game_definition.dart';
 import 'package:cognivia/games/language/synonym_match_rules.dart';
+import 'package:cognivia/games/memory/memory_grid_rules.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
@@ -39,6 +40,35 @@ void main() {
       (await store.bestChallengeResult(GameDefinition.synonymMatch, 5))?.score,
       100,
     );
+  });
+
+  test('Memory Grid sessions are found by seed too', () async {
+    final store = MemorySqlStore(NativeDatabase.memory());
+    addTearDown(store.close);
+    var session = await store.start(
+      seed: 77,
+      tier: MemoryTier.starter,
+      selfPaced: true,
+    );
+    expect(await store.unfinishedSeed(GameDefinition.memory), 77);
+    while (!session.isComplete) {
+      session = await store.saveAnswer(session, session.toRun().board.targets);
+    }
+    expect(await store.unfinishedSeed(GameDefinition.memory), isNull);
+    final best = await store.bestChallengeResult(GameDefinition.memory, 77);
+    expect(best?.score, best?.maximum);
+    expect(
+      await store.seededResultsSince(
+        GameDefinition.memory,
+        77,
+        DateTime.fromMillisecondsSinceEpoch(0),
+      ),
+      hasLength(1),
+    );
+    expect(await store.bestChallengeResult(GameDefinition.memory, 78), isNull);
+    await store.start(seed: 80, tier: MemoryTier.starter, selfPaced: true);
+    await store.discardUnfinished(GameDefinition.memory);
+    expect(await store.unfinishedSeed(GameDefinition.memory), isNull);
   });
 
   for (final (label, discards) in [('discard', true), ('resume', false)]) {

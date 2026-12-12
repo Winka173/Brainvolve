@@ -47,7 +47,7 @@ void main() {
       await _tap(tester, copy.practiceDone);
       expect(await store.activeLogicGates(), isNull);
       expect(tester.takeException(), isNull);
-    semantics.dispose();
+      semantics.dispose();
     },
   );
 }

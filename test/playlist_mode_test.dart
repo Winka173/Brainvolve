@@ -36,7 +36,6 @@ void main() {
         for (final step in plan.steps) {
           expect(step.seed, inInclusiveRange(1, 1000000000));
           expect(step.game.access, GameAccess.free);
-          expect(step.game, isNot(GameDefinition.memory));
         }
       }
       final again = PlaylistPlan.build(GameMode.deepTraining, seed * 97);

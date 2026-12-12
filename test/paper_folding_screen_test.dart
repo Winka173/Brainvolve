@@ -34,7 +34,10 @@ void main() {
       await tester.pumpAndSettle();
       await _tap(tester, find.text(copy.tutorial));
       expect(find.text(copy.paperFoldingRight), findsOneWidget);
-      await _tap(tester, find.widgetWithText(FilledButton, copy.paperFoldingNext));
+      await _tap(
+        tester,
+        find.widgetWithText(FilledButton, copy.paperFoldingNext),
+      );
       expect(
         find.bySemanticsLabel(RegExp(copy.paperFoldingPunchAt(2, 4))),
         findsOneWidget,

@@ -20,9 +20,13 @@ class MemoryGridScreen extends StatefulWidget {
     super.key,
     required this.sessionStore,
     this.elapsedMilliseconds,
+    this.initialSeed,
   });
 
   final MemorySessionStore sessionStore;
+
+  /// A set puzzle for seeded modes; Free Play picks a random one.
+  final int? initialSeed;
   final int Function()? elapsedMilliseconds;
 
   @override
@@ -146,7 +150,7 @@ class _MemoryGridScreenState
 
   Future<void> _startSession() => _write(() async {
     final session = await widget.sessionStore.start(
-      seed: Random().nextInt(MemoryBoard.maxSeed) + 1,
+      seed: widget.initialSeed ?? Random().nextInt(MemoryBoard.maxSeed) + 1,
       tier: _tier,
       selfPaced: _selfPaced,
       measureActiveTime: true,

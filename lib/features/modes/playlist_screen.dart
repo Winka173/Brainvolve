@@ -51,7 +51,10 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
   Future<void> _open({bool fresh = false}) async {
     final saved = fresh ? null : await widget.store.loadModeRun(widget.mode);
     final seed = saved?['seed'], started = saved?['startedMs'];
-    if (seed is int && started is int && widget.seed == null) {
+    if (seed is int &&
+        started is int &&
+        saved?['version'] == PlaylistPlan.version &&
+        widget.seed == null) {
       _plan = PlaylistPlan.build(widget.mode, seed);
       _started = DateTime.fromMillisecondsSinceEpoch(started);
     } else {

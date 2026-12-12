@@ -66,11 +66,15 @@ mixin _CompletedGameHistoryStore
     final db = await _connect();
     final row = await db
         .customSelect(
-          '''
+          game == GameDefinition.memory
+              ? 'SELECT seed FROM memory_sessions WHERE completed_ms IS NULL'
+              : '''
       SELECT json_extract(snapshot, '\$.seed') AS seed FROM reference_sessions
       WHERE game = ? AND completed_ms IS NULL
       ''',
-          variables: [Variable<String>(game.id)],
+          variables: [
+            if (game != GameDefinition.memory) Variable<String>(game.id),
+          ],
         )
         .getSingleOrNull();
     return row?.read<int?>('seed');
@@ -81,8 +85,11 @@ mixin _CompletedGameHistoryStore
     db,
   ) async {
     await db.customUpdate(
-      'DELETE FROM reference_sessions WHERE game = ? AND completed_ms IS NULL',
-      variables: [Variable<String>(game.id)],
+      game == GameDefinition.memory
+          ? 'DELETE FROM memory_sessions WHERE completed_ms IS NULL'
+          : 'DELETE FROM reference_sessions '
+                'WHERE game = ? AND completed_ms IS NULL',
+      variables: [if (game != GameDefinition.memory) Variable<String>(game.id)],
       updateKind: UpdateKind.delete,
     );
   });
@@ -93,25 +100,49 @@ mixin _CompletedGameHistoryStore
     int seed,
     DateTime since,
   ) async {
+    final rows = await _seededRows(
+      game,
+      seed,
+      extra: 'AND completed_ms >= ? ORDER BY completed_ms, sequence',
+      extraVariables: [Variable<int>(since.millisecondsSinceEpoch)],
+    );
+    return List.unmodifiable(rows.map(_historyEntry));
+  }
+
+  /// Completed sessions of [game] with [seed], from whichever table holds
+  /// the game, in the history row shape.
+  Future<List<QueryRow>> _seededRows(
+    GameDefinition game,
+    int seed, {
+    String extra = '',
+    List<Variable> extraVariables = const [],
+  }) async {
     final db = await _connect();
-    final rows = await db
+    final memory = game == GameDefinition.memory;
+    return db
         .customSelect(
-          '''
+          memory
+              ? '''
+      SELECT 0 AS source, sequence, 'MEM01' AS game, id, completed_ms,
+        seed, generator_version, score_version, tier, self_paced, rounds,
+        round_count, NULL AS snapshot, 0 AS revision, active_ms
+      FROM memory_sessions
+      WHERE completed_ms IS NOT NULL AND seed = ? $extra
+      '''
+              : '''
       SELECT 1 AS source, sequence, game, id, completed_ms, snapshot, revision,
         $_referenceActiveMs AS active_ms
       FROM reference_sessions
-      WHERE completed_ms IS NOT NULL AND completed_ms >= ? AND game = ?
-        AND json_extract(snapshot, '\$.seed') = ?
-      ORDER BY completed_ms, sequence
+      WHERE completed_ms IS NOT NULL AND game = ?
+        AND json_extract(snapshot, '\$.seed') = ? $extra
       ''',
           variables: [
-            Variable<int>(since.millisecondsSinceEpoch),
-            Variable<String>(game.id),
+            if (!memory) Variable<String>(game.id),
             Variable<int>(seed),
+            ...extraVariables,
           ],
         )
         .get();
-    return List.unmodifiable(rows.map(_historyEntry));
   }
 
   @override
@@ -119,21 +150,8 @@ mixin _CompletedGameHistoryStore
     GameDefinition game,
     int seed,
   ) async {
-    final db = await _connect();
-    final rows = await db
-        .customSelect(
-          '''
-      SELECT 1 AS source, sequence, game, id, completed_ms, snapshot, revision,
-        $_referenceActiveMs AS active_ms
-      FROM reference_sessions
-      WHERE completed_ms IS NOT NULL AND game = ?
-        AND json_extract(snapshot, '\$.seed') = ?
-      ''',
-          variables: [Variable<String>(game.id), Variable<int>(seed)],
-        )
-        .get();
     HistoryEntry? best;
-    for (final entry in rows.map(_historyEntry)) {
+    for (final entry in (await _seededRows(game, seed)).map(_historyEntry)) {
       if (best == null ||
           entry.score * best.maximum > best.score * entry.maximum) {
         best = entry;

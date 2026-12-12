@@ -21,11 +21,13 @@ final class DailyChallenge {
     return DailyChallenge(day: day, game: gameFor(day), seed: seedFor(day));
   }
 
-  static const version = 1;
+  static const version = 2;
 
-  /// Version 1 pool: every free game that opens with a seed. The order is
-  /// fixed so that adding games later needs a new version.
+  /// Version 2 pool: all 25 free games; version 1 left out Memory Grid,
+  /// which could not open a set puzzle. The order is fixed so that adding
+  /// games later needs a new version.
   static const pool = [
+    GameDefinition.memory,
     GameDefinition.logic,
     GameDefinition.color,
     GameDefinition.addition,
@@ -98,7 +100,7 @@ final class WeeklyChallenge {
     );
   }
 
-  static const version = 1;
+  static const version = 2;
 
   /// Weeks since Monday 29 December 1969; day 0 was a Thursday.
   static int weekOf(int day) => (day + 3) ~/ 7;

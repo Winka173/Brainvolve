@@ -75,7 +75,7 @@ void main() {
         game: GameDefinition.targetCounting,
       )).entries.single;
       expect(history.score, 83);
-    expect(history.timing, HistoryTiming.timed);
+      expect(history.timing, HistoryTiming.timed);
       expect(history.activeMs, restored.activeMs);
     },
   );
