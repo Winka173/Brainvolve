@@ -11,6 +11,7 @@ import '../framework/session_pause_panel.dart';
 import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
 import '../framework/session_score_card.dart';
+import '../framework/session_start_actions.dart';
 import 'mental_rotation_board.dart';
 import 'mental_rotation_rules.dart';
 import 'mental_rotation_session.dart';
@@ -439,37 +440,24 @@ class _MentalRotationScreenState
         const SizedBox(height: 6),
         Text(copy.rotationDifficulty(_tier.rounds, _tier.cells)),
         const SizedBox(height: 16),
-        if (saveStatus == SessionSaveStatus.unavailable || _temporary)
-          FilledButton(
-            onPressed: storageLocked
-                ? null
-                : () {
-                    _temporary = true;
-                    clearStorageNotice();
-                    _start();
-                  },
-            child: Text(copy.logicTemporary),
-          )
-        else
-          FilledButton(
-            onPressed: storageLocked ? null : _start,
-            child: Text(copy.start),
-          ),
-        const SizedBox(height: 8),
-        OutlinedButton(
-          onPressed: storageLocked ? null : () => _start(practice: true),
-          child: Text(copy.tutorial),
+        SessionStartActions(
+          locked: storageLocked,
+          temporary: saveStatus == SessionSaveStatus.unavailable || _temporary,
+          onStart: _start,
+          onTemporary: () {
+            _temporary = true;
+            clearStorageNotice();
+            _start();
+          },
+          onTutorial: () => _start(practice: true),
+          onLastResult: switch (_lastResult) {
+            final result? => () => setState(() {
+              _apply(result);
+              _stage = _Stage.result;
+            }),
+            null => null,
+          },
         ),
-        if (_lastResult case final result?)
-          TextButton(
-            onPressed: storageLocked
-                ? null
-                : () => setState(() {
-                    _apply(result);
-                    _stage = _Stage.result;
-                  }),
-            child: Text(copy.lastResult),
-          ),
       ],
     );
   }

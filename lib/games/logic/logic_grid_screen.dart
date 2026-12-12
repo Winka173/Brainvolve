@@ -9,6 +9,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../framework/active_training_clock.dart';
 import '../framework/session_pause_panel.dart';
 import '../framework/session_storage_state.dart';
+import '../framework/session_start_actions.dart';
 import 'logic_grid_rules.dart';
 import 'logic_session.dart';
 
@@ -482,35 +483,25 @@ class _LogicGridScreenState
           ],
         ),
         const SizedBox(height: 18),
-        if (saveStatus == SessionSaveStatus.unavailable)
-          OutlinedButton(
-            onPressed: storageLocked
-                ? null
-                : () {
-                    setState(() {
-                      clearStorageNotice();
-                      _temporary = true;
-                    });
-                    _start();
-                  },
-            child: Text(copy.logicTemporary),
-          )
-        else
-          FilledButton(
-            onPressed: storageLocked ? null : _start,
-            child: Text(copy.logicStart),
-          ),
-        OutlinedButton(
-          onPressed: storageLocked ? null : _startPractice,
-          child: Text(copy.logicPracticeStart),
+        SessionStartActions(
+          locked: storageLocked,
+          temporary: saveStatus == SessionSaveStatus.unavailable,
+          onStart: _start,
+          onTemporary: () {
+            setState(() {
+              clearStorageNotice();
+              _temporary = true;
+            });
+            _start();
+          },
+          onTutorial: _startPractice,
+          onLastResult: switch (_lastResult) {
+            final result? => () => setState(() => _apply(result)),
+            null => null,
+          },
+          startLabel: copy.logicStart,
+          tutorialLabel: copy.logicPracticeStart,
         ),
-        if (_lastResult case final result?)
-          TextButton(
-            onPressed: storageLocked
-                ? null
-                : () => setState(() => _apply(result)),
-            child: Text(copy.lastResult),
-          ),
       ],
     );
   }

@@ -9,6 +9,7 @@ import '../framework/session_pause_panel.dart';
 import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
 import '../framework/session_score_card.dart';
+import '../framework/session_start_actions.dart';
 import 'word_builder_rules.dart';
 import 'word_builder_session.dart';
 
@@ -531,34 +532,23 @@ class _WordBuilderScreenState
         const SizedBox(height: 7),
         Text(copy.wordGoal(_tier.goal, _tier.minimum(_language!))),
         const SizedBox(height: 12),
-        if (saveStatus == SessionSaveStatus.unavailable || _temporary)
-          FilledButton(
-            onPressed: storageLocked
-                ? null
-                : () {
-                    _temporary = true;
-                    clearStorageNotice();
-                    _start();
-                  },
-            child: Text(copy.logicTemporary),
-          )
-        else
-          FilledButton(
-            onPressed: storageLocked ? null : _start,
-            child: Text(copy.start),
-          ),
-        const SizedBox(height: 8),
-        OutlinedButton(
-          onPressed: storageLocked ? null : () => _start(practice: true),
-          child: Text(copy.tutorial),
+        SessionStartActions(
+          locked: storageLocked,
+          temporary: saveStatus == SessionSaveStatus.unavailable || _temporary,
+          onStart: _start,
+          onTemporary: () {
+            _temporary = true;
+            clearStorageNotice();
+            _start();
+          },
+          onTutorial: () => _start(practice: true),
+          onLastResult: switch (_lastResult) {
+            final result? => () => setState(
+              () => _openSession(result, paused: false),
+            ),
+            null => null,
+          },
         ),
-        if (_lastResult case final result?)
-          TextButton(
-            onPressed: storageLocked
-                ? null
-                : () => setState(() => _openSession(result, paused: false)),
-            child: Text(copy.lastResult),
-          ),
       ],
     );
   }

@@ -14,6 +14,7 @@ import '../framework/session_pause_panel.dart';
 import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
 import '../framework/session_score_card.dart';
+import '../framework/session_start_actions.dart';
 import 'reaction_tap_rules.dart';
 import 'reaction_tap_session.dart';
 
@@ -539,37 +540,24 @@ class _ReactionTapScreenState
         const SizedBox(height: 6),
         Text(copy.reactionTierInfo(_tier.rounds, _tier.windowMs / 1000)),
         const SizedBox(height: 12),
-        if (saveStatus == SessionSaveStatus.unavailable || _temporary)
-          FilledButton(
-            onPressed: storageLocked
-                ? null
-                : () {
-                    _temporary = true;
-                    clearStorageNotice();
-                    _start();
-                  },
-            child: Text(copy.logicTemporary),
-          )
-        else
-          FilledButton(
-            onPressed: storageLocked ? null : _start,
-            child: Text(copy.start),
-          ),
-        const SizedBox(height: 8),
-        OutlinedButton(
-          onPressed: storageLocked ? null : () => _start(practice: true),
-          child: Text(copy.tutorial),
+        SessionStartActions(
+          locked: storageLocked,
+          temporary: saveStatus == SessionSaveStatus.unavailable || _temporary,
+          onStart: _start,
+          onTemporary: () {
+            _temporary = true;
+            clearStorageNotice();
+            _start();
+          },
+          onTutorial: () => _start(practice: true),
+          onLastResult: switch (_lastResult) {
+            final result? => () => setState(() {
+              _apply(result);
+              _stage = _Stage.result;
+            }),
+            null => null,
+          },
         ),
-        if (_lastResult case final result?)
-          TextButton(
-            onPressed: storageLocked
-                ? null
-                : () => setState(() {
-                    _apply(result);
-                    _stage = _Stage.result;
-                  }),
-            child: Text(copy.lastResult),
-          ),
       ],
     );
   }

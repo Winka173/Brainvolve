@@ -10,6 +10,7 @@ import '../framework/active_training_clock.dart';
 import '../framework/session_pause_panel.dart';
 import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
+import '../framework/session_start_actions.dart';
 import 'color_conflict_board.dart';
 import 'color_conflict_rules.dart';
 import 'color_conflict_session.dart';
@@ -595,37 +596,26 @@ class _ColorConflictScreenState
               : (value) => setState(() => _shapeCue = value),
         ),
         const SizedBox(height: 12),
-        if (saveStatus == SessionSaveStatus.unavailable)
-          FilledButton(
-            onPressed: storageLocked
-                ? null
-                : () {
-                    _temporary = true;
-                    clearStorageNotice();
-                    _start();
-                  },
-            child: Text(copy.logicTemporary),
-          )
-        else
-          FilledButton(
-            onPressed: storageLocked ? null : _start,
-            child: Text(_temporary ? copy.logicTemporary : copy.colorStart),
-          ),
-        const SizedBox(height: 8),
-        OutlinedButton(
-          onPressed: storageLocked ? null : _example,
-          child: Text(copy.colorExamples),
+        SessionStartActions(
+          locked: storageLocked,
+          temporary: saveStatus == SessionSaveStatus.unavailable || _temporary,
+          onStart: _start,
+          onTemporary: () {
+            _temporary = true;
+            clearStorageNotice();
+            _start();
+          },
+          onTutorial: _example,
+          onLastResult: switch (_lastResult) {
+            final result? => () {
+              _apply(result);
+              _show(_Stage.result);
+            },
+            null => null,
+          },
+          startLabel: copy.colorStart,
+          tutorialLabel: copy.colorExamples,
         ),
-        if (_lastResult case final result?)
-          TextButton(
-            onPressed: storageLocked
-                ? null
-                : () {
-                    _apply(result);
-                    _show(_Stage.result);
-                  },
-            child: Text(copy.lastResult),
-          ),
       ],
     );
   }

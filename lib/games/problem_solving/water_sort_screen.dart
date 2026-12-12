@@ -9,6 +9,7 @@ import '../framework/session_pause_panel.dart';
 import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
 import '../framework/session_score_card.dart';
+import '../framework/session_start_actions.dart';
 import 'water_sort_rules.dart';
 import 'water_sort_session.dart';
 import 'water_sort_tube.dart';
@@ -506,37 +507,25 @@ class _WaterSortScreenState
         const SizedBox(height: 8),
         Text(copy.waterDifficulty(_tier.colors, _tier.capacity)),
         const SizedBox(height: 14),
-        if (saveStatus == SessionSaveStatus.unavailable || _temporary)
-          FilledButton(
-            onPressed: storageLocked
-                ? null
-                : () {
-                    _temporary = true;
-                    clearStorageNotice();
-                    _start();
-                  },
-            child: Text(copy.logicTemporary),
-          )
-        else
-          FilledButton(
-            onPressed: storageLocked ? null : _start,
-            child: Text(copy.logicStart),
-          ),
-        const SizedBox(height: 8),
-        OutlinedButton(
-          onPressed: storageLocked ? null : () => _start(practice: true),
-          child: Text(copy.tutorial),
+        SessionStartActions(
+          locked: storageLocked,
+          temporary: saveStatus == SessionSaveStatus.unavailable || _temporary,
+          onStart: _start,
+          onTemporary: () {
+            _temporary = true;
+            clearStorageNotice();
+            _start();
+          },
+          onTutorial: () => _start(practice: true),
+          onLastResult: switch (_lastResult) {
+            final result? => () => setState(() {
+              _apply(result);
+              _stage = _Stage.result;
+            }),
+            null => null,
+          },
+          startLabel: copy.logicStart,
         ),
-        if (_lastResult case final result?)
-          TextButton(
-            onPressed: storageLocked
-                ? null
-                : () => setState(() {
-                    _apply(result);
-                    _stage = _Stage.result;
-                  }),
-            child: Text(copy.lastResult),
-          ),
       ],
     );
   }
