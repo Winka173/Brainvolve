@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/design/skill_palette.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 /// Which colour pair of the theme a game's result card uses.
@@ -30,7 +31,9 @@ class SessionScoreCard extends StatelessWidget {
     final copy = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final skill = GameSkillScope.maybeOf(context)?.colors(theme.brightness);
     final (background, foreground) = switch (tone) {
+      _ when skill != null => (skill.tint, skill.ink),
       ScoreCardTone.secondary => (
         colors.secondaryContainer,
         colors.onSecondaryContainer,

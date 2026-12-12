@@ -491,7 +491,13 @@ class _CogniviaAppState extends State<CogniviaApp> {
 
   int _seed(int maximum) => Random().nextInt(maximum) + 1;
 
-  Widget _screenForGame(GameDefinition game, {int? seed, bool? timed}) {
+  Widget _screenForGame(GameDefinition game, {int? seed, bool? timed}) =>
+      GameSkillScope(
+        skill: game.primary,
+        child: _gameScreen(game, seed: seed, timed: timed),
+      );
+
+  Widget _gameScreen(GameDefinition game, {int? seed, bool? timed}) {
     int pick(int maximum) => seed ?? _seed(maximum);
     return switch (game) {
       GameDefinition.memory => MemoryGridScreen(

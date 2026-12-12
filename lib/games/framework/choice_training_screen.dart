@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../core/design/skill_palette.dart';
 import 'active_training_clock.dart';
 import 'choice_run.dart';
 import 'seeded_random.dart';
@@ -530,14 +531,13 @@ class _ChoiceTrainingScreenState<
     return [
       ChoiceHeading(widget.resultTitle),
       const SizedBox(height: 12),
-      Text(
-        copy.colorInAppScore(run.points),
-        style: Theme.of(context).textTheme.headlineMedium,
+      _ResultCard(
+        points: run.points,
+        lines: [
+          widget.resultSummary(copy, run),
+          ?widget.resultDetail?.call(copy, run, (_active ?? _latest)?.activeMs),
+        ],
       ),
-      Text(widget.resultSummary(copy, run)),
-      if (widget.resultDetail?.call(copy, run, (_active ?? _latest)?.activeMs)
-          case final detail?)
-        Text(detail),
       const SizedBox(height: 18),
       FilledButton(
         onPressed: () {
@@ -547,6 +547,60 @@ class _ChoiceTrainingScreenState<
         child: Text(copy.sequenceNew),
       ),
     ];
+  }
+}
+
+/// The result score in the game's skill colours, counting up once unless
+/// the platform asks for reduced motion.
+class _ResultCard extends StatelessWidget {
+  const _ResultCard({required this.points, required this.lines});
+
+  final int points;
+  final List<String> lines;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final skill = GameSkillScope.maybeOf(context)?.colors(theme.brightness);
+    final background = skill?.tint ?? theme.colorScheme.primaryContainer;
+    final foreground = skill?.ink ?? theme.colorScheme.onPrimaryContainer;
+    final reduce = MediaQuery.disableAnimationsOf(context);
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TweenAnimationBuilder<double>(
+            tween: Tween(
+              begin: reduce ? points.toDouble() : 0,
+              end: points.toDouble(),
+            ),
+            duration: reduce
+                ? Duration.zero
+                : const Duration(milliseconds: 900),
+            curve: Curves.easeOutCubic,
+            builder: (context, value, _) => Text(
+              copy.colorInAppScore(value.round()),
+              style: theme.textTheme.headlineMedium?.copyWith(
+                color: foreground,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          for (final line in lines)
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Text(line, style: TextStyle(color: foreground)),
+            ),
+        ],
+      ),
+    );
   }
 }
 
