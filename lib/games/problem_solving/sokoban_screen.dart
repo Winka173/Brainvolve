@@ -112,22 +112,25 @@ class _SokobanBoard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Center(
-            child: Semantics(
-              container: true,
-              liveRegion: true,
-              label: boardText(copy, run),
-              excludeSemantics: true,
-              child: Column(
-                children: [
-                  for (var r = 0; r < n; r++)
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        for (var c = 0; c < n; c++)
-                          _Square(run: run, cell: r * n + c, colors: colors),
-                      ],
-                    ),
-                ],
+            child: SwipeMoves(
+              onMove: (move) => perform(SokobanRun.moveAction(move))?.call(),
+              child: Semantics(
+                container: true,
+                liveRegion: true,
+                label: boardText(copy, run),
+                excludeSemantics: true,
+                child: Column(
+                  children: [
+                    for (var r = 0; r < n; r++)
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          for (var c = 0; c < n; c++)
+                            _Square(run: run, cell: r * n + c, colors: colors),
+                        ],
+                      ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -266,4 +269,39 @@ class _ArrowKeysState extends State<ArrowKeys> {
 
   @override
   Widget build(BuildContext context) => widget.child;
+}
+
+/// Swipes on a board move like arrow keys: the drag's dominant axis and
+/// sign pick the direction, and short drags are ignored.
+class SwipeMoves extends StatefulWidget {
+  const SwipeMoves({super.key, required this.onMove, required this.child});
+
+  final ValueChanged<Move> onMove;
+  final Widget child;
+
+  static const minDistance = 24.0;
+
+  @override
+  State<SwipeMoves> createState() => _SwipeMovesState();
+}
+
+class _SwipeMovesState extends State<SwipeMoves> {
+  var _delta = Offset.zero;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    behavior: HitTestBehavior.opaque,
+    onPanStart: (_) => _delta = Offset.zero,
+    onPanUpdate: (details) => _delta += details.delta,
+    onPanEnd: (_) {
+      final d = _delta;
+      if (d.distance < SwipeMoves.minDistance) return;
+      widget.onMove(
+        d.dx.abs() > d.dy.abs()
+            ? (d.dx > 0 ? Move.right : Move.left)
+            : (d.dy > 0 ? Move.down : Move.up),
+      );
+    },
+    child: widget.child,
+  );
 }

@@ -918,6 +918,8 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - A screen reader hears the player, box, goal and inner-wall positions after every move, and a counter shows boxes on goals and moves. Score v1 is the percentage of levels solved. v18 restores positions and undo history mid-level. [Transfer](../test/sokoban_storage_test.dart)
 - Chrome solved three announced three-box Advanced levels with an independent breadth-first search, playing them with arrow keys and buttons, and gave up the fourth after a mid-level reload restored its position, for 75/100. Vietnamese practice at 200% in the dark theme and Android release locking passed. [Solved level](audit-evidence/preview-sokoban-correct-en.png)
 
+- Swipes: dragging on the board moves the player like the arrow keys, by the drag's dominant direction; drags shorter than 24 px are ignored. [Swipe test](../test/swipe_moves_test.dart)
+
 ## PRB04 Flow Network
 
 - Each pair of matching ends, shown by colour and symbol, must be joined by a path through neighbouring squares, and paths may not cross or share a square. The player taps an end, then each square in turn to the other end. Tapping a square on the path cuts it back, and tapping an end starts its path again. Starter, Standard and Advanced use 4, 5 and 5 boards of 5×5, 6×6 and 7×7 squares with 3, 4 and 4 pairs, and 200 edits per board. Boards come from random self-avoiding walks, so every board carries a known non-overlapping solution. Ends of a pair are never neighbours. Grading uses the path oracle, so any valid set of paths is accepted. [Path checker](../test/flow_network_rules_test.dart)
