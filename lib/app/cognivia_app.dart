@@ -516,6 +516,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
   Widget _screenForGame(GameDefinition game, {int? seed, bool? timed}) =>
       GameSkillScope(
         skill: game.primary,
+        game: game,
         child: _gameScreen(game, seed: seed, timed: timed),
       );
 

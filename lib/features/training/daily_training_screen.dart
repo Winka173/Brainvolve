@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../core/design/game_icons.dart';
 import '../../core/storage/app_settings.dart';
 import '../../games/framework/game_definition.dart';
 import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'daily_training.dart';
 import 'training_suggestion_card.dart';
+import '../../core/design/game_thumbnail.dart';
 
 class DailyTrainingScreen extends StatefulWidget {
   const DailyTrainingScreen({
@@ -172,8 +172,11 @@ class _DailyTrainingScreenState extends State<DailyTrainingScreen> {
           children: [
             Row(
               children: [
-                ExcludeSemantics(child: Icon(entry.game.primary.icon)),
-                const SizedBox(width: 9),
+                SizedBox.square(
+                  dimension: 52,
+                  child: GameThumbnail(game: entry.game, radius: 14),
+                ),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Semantics(
                     header: true,

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../core/design/game_thumbnail.dart';
 import '../../core/design/skill_palette.dart';
 import 'active_training_clock.dart';
 import 'choice_run.dart';
@@ -412,7 +413,25 @@ class _ChoiceTrainingScreenState<
 
   List<Widget> _options(AppLocalizations copy, bool locked) {
     final tiers = [copy.starter, copy.standard, copy.advanced];
+    final game = GameSkillScope.gameOf(context);
     return [
+      if (game != null) ...[
+        // The square art sits on its own skill colour, so the banner never
+        // crops it.
+        Container(
+          height: 160,
+          decoration: BoxDecoration(
+            color: game.primary.colors(Theme.of(context).brightness).glow,
+            borderRadius: BorderRadius.circular(24),
+          ),
+          alignment: Alignment.center,
+          child: AspectRatio(
+            aspectRatio: 1,
+            child: GameThumbnail(game: game, radius: 0),
+          ),
+        ),
+        const SizedBox(height: 16),
+      ],
       Text(widget.introduction, style: Theme.of(context).textTheme.titleLarge),
       const SizedBox(height: 20),
       if (widget.setupExtra case final buildExtra?) ...[

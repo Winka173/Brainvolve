@@ -222,7 +222,35 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   );
                 }
                 if (_entries.isEmpty) {
-                  return Text(copy.historyEmpty);
+                  return Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.surfaceContainerLowest,
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    child: Row(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(18),
+                          child: Image.asset(
+                            'assets/art/skills/patterns.webp',
+                            width: 72,
+                            height: 72,
+                            excludeFromSemantics: true,
+                          ),
+                        ),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Text(
+                            copy.historyEmpty,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
                 }
                 if (_next != null) {
                   return TextButton(

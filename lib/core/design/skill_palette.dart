@@ -41,13 +41,25 @@ extension SkillPalette on SkillAxis {
 /// Tells shared game screens which skill they belong to, so results and
 /// play surfaces can use the skill's colours.
 class GameSkillScope extends InheritedWidget {
-  const GameSkillScope({super.key, required this.skill, required super.child});
+  const GameSkillScope({
+    super.key,
+    required this.skill,
+    this.game,
+    required super.child,
+  });
 
   final SkillAxis skill;
+
+  /// The game being played, when known, for its illustration.
+  final GameDefinition? game;
+
+  static GameDefinition? gameOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<GameSkillScope>()?.game;
 
   static SkillAxis? maybeOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<GameSkillScope>()?.skill;
 
   @override
-  bool updateShouldNotify(GameSkillScope old) => old.skill != skill;
+  bool updateShouldNotify(GameSkillScope old) =>
+      old.skill != skill || old.game != game;
 }
