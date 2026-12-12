@@ -86,6 +86,12 @@ void main() {
 }
 
 class _Seeded implements DailyChallengeStore {
+  @override
+  Future<int?> unfinishedSeed(GameDefinition game) async => null;
+
+  @override
+  Future<void> discardUnfinished(GameDefinition game) async {}
+
   final done = <int, HistoryEntry>{};
 
   @override

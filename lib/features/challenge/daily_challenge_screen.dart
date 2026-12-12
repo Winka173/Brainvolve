@@ -5,6 +5,7 @@ import '../../games/framework/game_definition.dart';
 import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'daily_challenge.dart';
+import '../modes/seeded_launch.dart';
 
 class DailyChallengeScreen extends StatefulWidget {
   const DailyChallengeScreen({
@@ -61,10 +62,12 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
   }
 
   Future<void> _play(GameDefinition game, int seed) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => widget.openGame(game, seed: seed),
-      ),
+    await openSeededGame(
+      context,
+      store: widget.store,
+      game: game,
+      seed: seed,
+      openGame: widget.openGame,
     );
     await _load();
   }

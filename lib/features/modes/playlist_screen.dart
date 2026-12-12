@@ -9,6 +9,7 @@ import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../challenge/daily_challenge.dart';
 import 'playlist_mode.dart';
+import 'seeded_launch.dart';
 
 /// Plays a [PlaylistPlan] in order. A step is done once a session of its
 /// game with its seed has been completed since the plan started, read from
@@ -62,10 +63,12 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
 
   Future<void> _play(int index) async {
     final step = _plan.steps[index];
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => widget.openGame(step.game, seed: step.seed),
-      ),
+    await openSeededGame(
+      context,
+      store: widget.store,
+      game: step.game,
+      seed: step.seed,
+      openGame: widget.openGame,
     );
     await _load();
   }

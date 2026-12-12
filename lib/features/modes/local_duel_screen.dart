@@ -8,6 +8,7 @@ import '../../games/framework/game_definition.dart';
 import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../challenge/daily_challenge.dart';
+import 'seeded_launch.dart';
 
 /// Picks a free game for a same-device duel.
 class LocalDuelSetupScreen extends StatelessWidget {
@@ -122,10 +123,12 @@ class _LocalDuelScreenState extends State<LocalDuelScreen> {
   }
 
   Future<void> _play() async {
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => widget.openGame(widget.game, seed: widget.seed),
-      ),
+    await openSeededGame(
+      context,
+      store: widget.store,
+      game: widget.game,
+      seed: widget.seed,
+      openGame: widget.openGame,
     );
     await _load();
   }

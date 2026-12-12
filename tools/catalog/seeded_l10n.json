@@ -1,0 +1,25 @@
+{
+ "seededUnfinishedTitle": {
+  "en": "Unfinished {game} session",
+  "vi": "Lượt {game} đang chơi dở",
+  "meta": {
+   "placeholders": {
+    "game": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "seededUnfinishedBody": {
+  "en": "You have an unfinished session of this game with a different puzzle. Discard it to play this puzzle, or resume it as it is; a resumed session does not count here.",
+  "vi": "Bạn có lượt chơi dở của trò này với câu đố khác. Bỏ lượt đó để chơi câu đố này, hoặc tiếp tục lượt cũ; lượt tiếp tục sẽ không được tính ở đây."
+ },
+ "seededDiscard": {
+  "en": "Discard and play",
+  "vi": "Bỏ và chơi"
+ },
+ "seededResume": {
+  "en": "Resume unfinished",
+  "vi": "Tiếp tục lượt dở"
+ }
+}

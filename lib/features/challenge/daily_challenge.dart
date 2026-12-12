@@ -142,4 +142,10 @@ abstract interface class DailyChallengeStore {
     int seed,
     DateTime since,
   );
+
+  /// The seed of [game]'s unfinished session, if one exists.
+  Future<int?> unfinishedSeed(GameDefinition game);
+
+  /// Deletes [game]'s unfinished session, if any; finished ones stay.
+  Future<void> discardUnfinished(GameDefinition game);
 }

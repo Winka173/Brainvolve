@@ -8,6 +8,7 @@ import '../../games/framework/game_definition.dart';
 import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../challenge/daily_challenge.dart';
+import 'seeded_launch.dart';
 
 /// Endless: one game, a fresh generated deck after every finished one, for
 /// as long as the player wants. Only games with unbounded generation are
@@ -117,13 +118,12 @@ class _EndlessScreenState extends State<EndlessScreen> {
   }
 
   Future<void> _play() async {
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => widget.openGame(
-          widget.game,
-          seed: widget.baseSeed + _results.length,
-        ),
-      ),
+    await openSeededGame(
+      context,
+      store: widget.store,
+      game: widget.game,
+      seed: widget.baseSeed + _results.length,
+      openGame: widget.openGame,
     );
     await _load();
   }

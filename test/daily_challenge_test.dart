@@ -187,6 +187,12 @@ void main() {
 }
 
 class _Store implements DailyChallengeStore {
+  @override
+  Future<int?> unfinishedSeed(GameDefinition game) async => null;
+
+  @override
+  Future<void> discardUnfinished(GameDefinition game) async {}
+
   HistoryEntry? best;
 
   @override

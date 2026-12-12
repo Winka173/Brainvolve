@@ -9,7 +9,7 @@ Open **Daily Challenge** from home to play the day's shared game and puzzle. Eve
 - **Seed.** `seed = (day × 2654435761 + version × 40503) mod 1,000,000,000 + 1`, valid for every game. The Chrome harness recomputes it independently from this formula.
 - **Results.** The best result is the highest score among completed sessions of the day's game that used the day's seed, found directly in local SQLite. No schema change or migration was needed, and backups carry the sessions as before.
 - **Rewards.** Challenge sessions earn their usual rewards once, like any session. There is no separate challenge reward, so replays and clock changes cannot duplicate rewards.
-- **Unfinished sessions.** If the player has an unfinished session of the day's game, the game resumes that session first; the screen says so. Finishing or discarding it lets today's puzzle start.
+- **Unfinished sessions.** If the player has an unfinished session of the day's game with a different puzzle, a dialog offers to discard it and play today's puzzle, or to resume it, which then does not count for the challenge.
 
 ## Weekly Challenge v1
 

@@ -26,6 +26,32 @@ mixin _CompletedGameHistoryStore
   Future<T> _transaction<T>(Future<T> Function(_SessionDatabase) action);
 
   @override
+  Future<int?> unfinishedSeed(GameDefinition game) async {
+    final db = await _connect();
+    final row = await db
+        .customSelect(
+          '''
+      SELECT json_extract(snapshot, '\$.seed') AS seed FROM reference_sessions
+      WHERE game = ? AND completed_ms IS NULL
+      ''',
+          variables: [Variable<String>(game.id)],
+        )
+        .getSingleOrNull();
+    return row?.read<int?>('seed');
+  }
+
+  @override
+  Future<void> discardUnfinished(GameDefinition game) => _transaction((
+    db,
+  ) async {
+    await db.customUpdate(
+      'DELETE FROM reference_sessions WHERE game = ? AND completed_ms IS NULL',
+      variables: [Variable<String>(game.id)],
+      updateKind: UpdateKind.delete,
+    );
+  });
+
+  @override
   Future<List<HistoryEntry>> seededResultsSince(
     GameDefinition game,
     int seed,

@@ -127,6 +127,12 @@ HistoryEntry _entry(int score) => HistoryEntry(
 );
 
 class _Store implements DailyChallengeStore {
+  @override
+  Future<int?> unfinishedSeed(GameDefinition game) async => null;
+
+  @override
+  Future<void> discardUnfinished(GameDefinition game) async {}
+
   final results = <HistoryEntry>[];
 
   @override

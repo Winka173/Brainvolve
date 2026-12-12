@@ -56,10 +56,24 @@ def chrome(build, evidence):
                 observe_errors(page, errors)
                 page.goto(url, wait_until="domcontentloaded")
                 enable_semantics(page)
+                # Leave a Free Play session unfinished on a different puzzle.
+                press(page, "Play Quick Addition")
+                press(page, "Start session")
+                expect(page.get_by_text("Round 1 of 12", exact=True)).to_be_visible()
+                equation = page.get_by_role("heading", name=EQUATION)
+                a, b = map(int, EQUATION.search(equation.aria_snapshot()).groups())
+                page.keyboard.type(str(a + b))
+                page.keyboard.press("Enter")
+                page.wait_for_timeout(500)
+                back(page)
                 open_mode(page, "Local Duel")
                 page.get_by_role("button", name=re.compile("^Quick Addition")).first.click()
                 expect(page.get_by_text("Player 1's turn", exact=True).first).to_be_visible()
                 press(page, "Player 1: play")
+                expect(page.get_by_text("Unfinished Quick Addition session", exact=True)).to_be_visible()
+                page.wait_for_timeout(300)
+                capture(page, button(page, "Discard and play"), "web-seeded-unfinished-en", evidence)
+                press(page, "Discard and play")
                 first, score1 = play_addition(page, 0)
                 back(page)
                 expect(page.get_by_text(f"Player 1: {score1}/100", exact=True).first).to_be_visible()
@@ -74,7 +88,7 @@ def chrome(build, evidence):
                 page.wait_for_timeout(500)
                 capture(page, page.get_by_text("Player 1 wins", exact=True).first, "web-local-duel-en", evidence)
                 assert not external and not errors, (external, errors)
-                print(f"Chrome {browser.version}: a Quick Addition duel gave both players the same twelve sums; "
+                print(f"Chrome {browser.version}: an unfinished Free Play session raised the discard prompt; a Quick Addition duel gave both players the same twelve sums; "
                       f"Player 1 scored {score1}, Player 2 {score2} after three deliberate misses, and the duel "
                       "named Player 1 the winner with no third turn.")
         finally:

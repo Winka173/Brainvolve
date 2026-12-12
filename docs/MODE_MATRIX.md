@@ -33,6 +33,10 @@ Each builds a seeded plan from the 24 seedable free games when it opens. Quick T
 
 Endless lists the 22 seedable free games with unbounded generation (Word Builder and Anagram use a fixed word list and are left out). It plays a fresh seeded deck after every finished one and shows the decks finished and the average score; the run is not saved if the app closes. Campaign has ten chapters, one per skill, made of that skill's free games. A game is cleared by any saved result of at least 70%, and each chapter unlocks once the previous one is cleared. Progress is read from history, so it survives restarts and backups. Chrome finished a real Quick Addition deck in Endless and saw deck 2 offered. In the same profile, Campaign showed chapter 1 open and chapters 2 to 10 locked, so the math result did not skip ahead. [Endless](../lib/features/modes/endless_screen.dart) · [Campaign](../lib/features/modes/campaign.dart) · [Tests](../test/endless_campaign_test.dart) · [Chrome harness](../tools/qa/endless_campaign_smoke.py) · [Endless run](audit-evidence/web-endless-en.png) · [Campaign](audit-evidence/web-campaign-en.png)
 
+## Unfinished sessions in seeded modes
+
+Daily and Weekly Challenge, Local Duel, the training lists and Endless open games with a set puzzle. If the game has an unfinished session with a different puzzle, a dialog now asks first: discard it and play the mode's puzzle, or resume it as it is (a resumed session does not count for the mode). Only the unfinished session is deleted; finished results stay. Chrome left a Free Play Quick Addition session unfinished, saw the prompt in Local Duel, discarded it, and both players then got the same twelve sums. Memory Grid stays out of these modes because it cannot yet open a set puzzle. [Helper](../lib/features/modes/seeded_launch.dart) · [Tests](../test/seeded_launch_test.dart) · [Prompt](audit-evidence/web-seeded-unfinished-en.png)
+
 <!-- mode-matrix:start -->
 | Mode | Runs today | Compatible games | Not compatible |
 | --- | --- | --- | --- |
