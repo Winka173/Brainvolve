@@ -13,8 +13,59 @@ class GameThumbnail extends StatelessWidget {
   final GameDefinition game;
   final double radius;
 
+  /// Games with their own illustration in `assets/art/games/`.
+  static const illustrated = {
+    'memory',
+    'sequence',
+    'cardMatch',
+    'logic',
+    'numberSequence',
+    'oddOneOut',
+    'sudoku',
+    'focusTarget',
+    'color',
+    'visualSearch',
+    'addition',
+    'subtraction',
+    'multiplication',
+    'rotation',
+    'cubeCounting',
+    'reaction',
+    'quickMatch',
+    'words',
+    'anagram',
+    'hanoi',
+    'water',
+    'matrix',
+    'shapeSequence',
+    'dual',
+    'taskSwitching',
+  };
+
+  static String skillArt(SkillAxis skill) =>
+      'assets/art/skills/${switch (skill) {
+        SkillAxis.problemSolving => 'problem_solving',
+        _ => skill.name,
+      }}.webp';
+
   @override
   Widget build(BuildContext context) {
+    final art = illustrated.contains(game.name)
+        ? 'assets/art/games/${game.name}.webp'
+        : skillArt(game.primary);
+    return ExcludeSemantics(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: Image.asset(
+          art,
+          fit: BoxFit.cover,
+          errorBuilder: (context, _, _) => _procedural(context),
+        ),
+      ),
+    );
+  }
+
+  Widget _procedural(BuildContext context) {
     final colors = game.primary.colors(Theme.of(context).brightness);
     final seed = _seed(game.id);
     // Each game shifts hue a little and turns its gradient, so games of one

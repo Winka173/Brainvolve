@@ -393,7 +393,6 @@ class _SkillTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = skill.colors(theme.brightness);
-    final sample = GameDefinition.values.firstWhere((g) => g.primary == skill);
     return SizedBox(
       width: 104,
       child: Material(
@@ -407,9 +406,14 @@ class _SkillTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox.square(
-                  dimension: 44,
-                  child: GameThumbnail(game: sample, radius: 12),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.asset(
+                    GameThumbnail.skillArt(skill),
+                    width: 48,
+                    height: 48,
+                    excludeFromSemantics: true,
+                  ),
                 ),
                 const Spacer(),
                 Text(

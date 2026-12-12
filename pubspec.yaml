@@ -30,6 +30,8 @@ flutter:
     - assets/fonts/OFL-NotoSansMath.txt
     - assets/fonts/OFL-BeVietnamPro.txt
     - assets/audio/
+    - assets/art/skills/
+    - assets/art/games/
   fonts:
     - family: Be Vietnam Pro
       fonts:
