@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/active_training_clock.dart';
+import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
 import 'reaction_tap_rules.dart';
 import 'reaction_tap_session.dart';
@@ -472,33 +473,16 @@ class _ReactionTapScreenState
 
   Widget _notice(AppLocalizations copy, SessionSaveStatus status) => Padding(
     padding: const EdgeInsets.only(bottom: 12),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Semantics(
-          liveRegion: true,
-          child: Text(switch (status) {
-            SessionSaveStatus.unavailable => copy.storageUnavailable,
-            SessionSaveStatus.failed => copy.storageWriteFailed,
-            SessionSaveStatus.changed => copy.storageChanged,
-          }),
-        ),
-        if (status != SessionSaveStatus.failed)
-          TextButton(
-            onPressed: storageBusy ? null : _load,
-            child: Text(copy.reloadSession),
-          )
-        else if (_pending != null)
-          TextButton(
-            onPressed: storageBusy ? null : _commit,
-            child: Text(copy.retrySaveAnswer),
-          )
-        else if (_stage == _Stage.paused)
-          TextButton(
-            onPressed: storageBusy ? null : retryStoredSession,
-            child: Text(copy.retrySavingProgress),
-          ),
-      ],
+    child: SessionStorageNotice(
+      status: status,
+      busy: storageBusy,
+      reload: _load,
+      retry: _pending != null
+          ? _commit
+          : _stage == _Stage.paused
+          ? retryStoredSession
+          : null,
+      retryLabel: _pending != null ? copy.retrySaveAnswer : null,
     ),
   );
 

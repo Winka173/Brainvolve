@@ -9,11 +9,21 @@ class SessionStorageNotice extends StatelessWidget {
     required this.status,
     required this.reload,
     required this.retry,
+    this.retryLabel,
+    this.busy = false,
   });
 
   final SessionSaveStatus status;
   final VoidCallback reload;
-  final VoidCallback retry;
+
+  /// Repeats the failed write; null when there is nothing to repeat.
+  final VoidCallback? retry;
+
+  /// Names the repeated write when it is more specific than saving progress.
+  final String? retryLabel;
+
+  /// Disables the buttons while storage is working.
+  final bool busy;
 
   @override
   Widget build(BuildContext context) {
@@ -30,12 +40,15 @@ class SessionStorageNotice extends StatelessWidget {
             SessionSaveStatus.unavailable => copy.storageUnavailable,
           }),
         ),
-        TextButton(
-          onPressed: failedWrite ? retry : reload,
-          child: Text(
-            failedWrite ? copy.retrySavingProgress : copy.reloadSession,
+        if (!failedWrite || retry != null)
+          TextButton(
+            onPressed: busy ? null : (failedWrite ? retry : reload),
+            child: Text(
+              failedWrite
+                  ? retryLabel ?? copy.retrySavingProgress
+                  : copy.reloadSession,
+            ),
           ),
-        ),
       ],
     );
   }

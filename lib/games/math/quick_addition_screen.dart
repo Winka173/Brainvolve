@@ -8,6 +8,7 @@ import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/active_training_clock.dart';
+import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
 import 'addition_difficulty_advisor.dart';
 import 'quick_addition_rules.dart';
@@ -463,35 +464,16 @@ class _QuickAdditionScreenState
 
   Widget _notice(AppLocalizations copy, SessionSaveStatus status) => Padding(
     padding: const EdgeInsets.only(bottom: 12),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Semantics(
-          liveRegion: true,
-          child: Text(switch (status) {
-            SessionSaveStatus.unavailable => copy.storageUnavailable,
-            SessionSaveStatus.failed => copy.storageWriteFailed,
-            SessionSaveStatus.changed => copy.storageChanged,
-          }),
-        ),
-        if (_pending != null && status == SessionSaveStatus.failed)
-          TextButton(
-            onPressed: storageBusy ? null : _saveAnswer,
-            child: Text(copy.retrySaveAnswer),
-          ),
-        if (_pending == null &&
-            _stage == _Stage.paused &&
-            status == SessionSaveStatus.failed)
-          TextButton(
-            onPressed: storageBusy ? null : retryStoredSession,
-            child: Text(copy.retrySavingProgress),
-          ),
-        if (status != SessionSaveStatus.failed)
-          TextButton(
-            onPressed: storageBusy ? null : _load,
-            child: Text(copy.reloadSession),
-          ),
-      ],
+    child: SessionStorageNotice(
+      status: status,
+      busy: storageBusy,
+      reload: _load,
+      retry: _pending != null
+          ? _saveAnswer
+          : _stage == _Stage.paused
+          ? retryStoredSession
+          : null,
+      retryLabel: _pending != null ? copy.retrySaveAnswer : null,
     ),
   );
 
