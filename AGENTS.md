@@ -101,7 +101,8 @@ Wire it in every place below. `test/game_catalog_test.dart` fails if the catalog
 - Air Traffic now replays releases tick by tick.
 - Control Center has optional live ticks (idle action `i`). AUD-037: all ten reference screens share `SessionStorageNotice` and `SessionPausePanel` (`lib/games/framework/`).
 - `SessionScoreCard` is shared by five reference screens (tone keeps each game's colours).
-- Still open: AUD-037 setup screens and stage transitions are still per screen (a larger redesign); everything else left is owner-only. Owner-only: native review (AUD-020), store billing (AUD-005), signed builds and device QA (AUD-006).
+- AUD-037 shared widgets in `lib/games/framework/`: `SessionStorageNotice`, `SessionPausePanel`, `SessionStartActions`, `SessionScoreCard`, `TierPicker`. Stage machines stay per screen by decision (mechanic-specific); closing AUD-037 needs the owner.
+- Everything else left is owner-only (AUD-005, AUD-006, AUD-020, calibration). Owner-only: native review (AUD-020), store billing (AUD-005), signed builds and device QA (AUD-006).
 
 ## Rules
 - Never claim tests or builds passed unless you ran them this session. Record real counts. A failing test is a task, so do not hide it.
