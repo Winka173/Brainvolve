@@ -14,6 +14,12 @@ import 'core/storage/progress_database_native.dart'
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   final store = MemorySqlStore.open(openProgressDatabase);
+  store.loadAppFlag('readable_font').then((value) {
+    readableFont.value = value ?? false;
+    readableFont.addListener(
+      () => store.saveAppFlag('readable_font', readableFont.value),
+    );
+  });
   store.loadAppFlag('haptics').then((value) {
     hapticsEnabled.value = value ?? true;
     hapticsEnabled.addListener(

@@ -34,10 +34,14 @@ flutter:
     - assets/fonts/OFL-Roboto.txt
     - assets/fonts/OFL-NotoSansMath.txt
     - assets/fonts/OFL-BeVietnamPro.txt
+    - assets/fonts/OFL-Lexend.txt
     - assets/audio/
     - assets/art/skills/
     - assets/art/games/
   fonts:
+    - family: Lexend
+      fonts:
+        - asset: assets/fonts/Lexend-Variable.ttf
     - family: Be Vietnam Pro
       fonts:
         - asset: assets/fonts/BeVietnamPro-Regular.ttf

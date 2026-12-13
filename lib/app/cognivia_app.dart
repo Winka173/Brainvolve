@@ -9,6 +9,7 @@ import '../core/storage/app_settings.dart';
 import '../core/storage/backup_files.dart';
 import '../core/storage/game_history.dart';
 import '../core/storage/progress_backup.dart';
+import '../core/audio/haptics.dart';
 import '../core/design/game_thumbnail.dart';
 import '../core/design/skill_palette.dart';
 import '../features/backup/progress_backup_screen.dart';
@@ -396,7 +397,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: Listenable.merge([_settings, ?widget.premium]),
+    listenable: Listenable.merge([_settings, readableFont, ?widget.premium]),
     builder: (context, _) {
       final settings = _settings.values;
       return MaterialApp(
@@ -412,15 +413,22 @@ class _CogniviaAppState extends State<CogniviaApp> {
         supportedLocales: AppLocalizations.supportedLocales,
         theme: cogniviaTheme(
           Brightness.light,
+          readable: readableFont.value,
           highContrast: settings.highContrast,
         ),
         darkTheme: cogniviaTheme(
           Brightness.dark,
+          readable: readableFont.value,
           highContrast: settings.highContrast,
         ),
-        highContrastTheme: cogniviaTheme(Brightness.light, highContrast: true),
+        highContrastTheme: cogniviaTheme(
+          Brightness.light,
+          highContrast: true,
+          readable: readableFont.value,
+        ),
         highContrastDarkTheme: cogniviaTheme(
           Brightness.dark,
+          readable: readableFont.value,
           highContrast: true,
         ),
         themeAnimationDuration: settings.reduceMotion

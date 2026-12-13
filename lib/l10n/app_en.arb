@@ -10899,5 +10899,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "settingsReadableFont": "Easier-reading font",
+  "settingsReadableFontHelp": "Uses Lexend, designed to reduce visual crowding, for all text."
 }

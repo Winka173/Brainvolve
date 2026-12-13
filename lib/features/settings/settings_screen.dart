@@ -121,6 +121,18 @@ class SettingsScreen extends StatelessWidget {
                     Card(
                       margin: const EdgeInsets.only(bottom: 10),
                       child: ValueListenableBuilder(
+                        valueListenable: readableFont,
+                        builder: (context, on, _) => SwitchListTile(
+                          title: Text(copy.settingsReadableFont),
+                          subtitle: Text(copy.settingsReadableFontHelp),
+                          value: on,
+                          onChanged: (value) => readableFont.value = value,
+                        ),
+                      ),
+                    ),
+                    Card(
+                      margin: const EdgeInsets.only(bottom: 10),
+                      child: ValueListenableBuilder(
                         valueListenable: hapticsEnabled,
                         builder: (context, on, _) => SwitchListTile(
                           title: Text(copy.settingsHaptics),

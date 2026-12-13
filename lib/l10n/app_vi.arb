@@ -3425,5 +3425,7 @@
   "resultVsLast": "{diff} so với lần trước",
   "resultSameAsLast": "Bằng lần trước",
   "resultPersonalBest": "Kỷ lục cá nhân",
-  "resultTrendLabel": "{count} điểm gần nhất: {scores}"
+  "resultTrendLabel": "{count} điểm gần nhất: {scores}",
+  "settingsReadableFont": "Phông chữ dễ đọc",
+  "settingsReadableFontHelp": "Dùng Lexend, phông được thiết kế để chữ thoáng và dễ đọc hơn."
 }

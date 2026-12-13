@@ -1,7 +1,11 @@
 import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
 
-ThemeData cogniviaTheme(Brightness brightness, {bool highContrast = false}) {
+ThemeData cogniviaTheme(
+  Brightness brightness, {
+  bool highContrast = false,
+  bool readable = false,
+}) {
   final isDark = brightness == Brightness.dark;
   final seed = ColorScheme.fromSeed(
     seedColor: const Color(0xff4f46e5),
@@ -49,7 +53,7 @@ ThemeData cogniviaTheme(Brightness brightness, {bool highContrast = false}) {
         );
   final theme = ThemeData(
     colorScheme: colors,
-    fontFamily: 'Be Vietnam Pro',
+    fontFamily: readable ? 'Lexend' : 'Be Vietnam Pro',
     fontFamilyFallback: const ['Roboto'],
     scaffoldBackgroundColor: colors.surface,
     visualDensity: VisualDensity.standard,

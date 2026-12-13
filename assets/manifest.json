@@ -2727,6 +2727,21 @@
       "usedBy": [
         "app"
       ]
+    },
+    {
+      "id": "font.lexend.variable",
+      "path": "assets/fonts/Lexend-Variable.ttf",
+      "sha256": "3add53e641fbc81da64da4bb254285e2831b52b029527bc0714e2b9610832ee6",
+      "author": "The Lexend Project Authors",
+      "source": "https://github.com/google/fonts/blob/97b86ff6f36d/ofl/lexend/Lexend%5Bwght%5D.ttf",
+      "license": "OFL-1.1",
+      "licensePath": "assets/fonts/OFL-Lexend.txt",
+      "licenseSha256": "5da8505887d0fa7fe963445fd58852707fda34adfeb65af25c99d152bab285bd",
+      "provenance": "Unmodified upstream variable font; Google Fonts lists the vietnamese subset",
+      "review": "Verified source, licence and hash",
+      "usedBy": [
+        "app"
+      ]
     }
   ]
 }
