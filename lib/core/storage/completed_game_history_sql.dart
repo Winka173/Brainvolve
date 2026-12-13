@@ -52,6 +52,31 @@ mixin _CompletedGameHistoryStore
         );
       });
 
+  /// Favourite game ids, kept in `app_state`.
+  Future<Set<String>> loadFavourites() async {
+    final db = await _connect();
+    final row = await db
+        .customSelect("SELECT value FROM app_state WHERE key = 'favourites'")
+        .getSingleOrNull();
+    final value = row == null ? null : jsonDecode(row.read<String>('value'));
+    return value is List
+        ? {
+            for (final v in value)
+              if (v is String) v,
+          }
+        : {};
+  }
+
+  Future<void> saveFavourites(Set<String> ids) => _transaction((db) async {
+    await db.customStatement(
+      '''
+      INSERT INTO app_state (key, value) VALUES ('favourites', ?)
+      ON CONFLICT (key) DO UPDATE SET value = excluded.value
+      ''',
+      [jsonEncode((ids.toList()..sort()).take(60).toList())],
+    );
+  });
+
   /// A small yes/no preference kept in `app_state`, e.g. haptics.
   Future<bool?> loadAppFlag(String key) async {
     final db = await _connect();

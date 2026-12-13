@@ -1,0 +1,59 @@
+{
+ "libraryFavourites": {
+  "en": "Favourites",
+  "vi": "Yêu thích"
+ },
+ "libraryRecent": {
+  "en": "Recently played",
+  "vi": "Chơi gần đây"
+ },
+ "libraryCount": {
+  "en": "{count} games",
+  "vi": "{count} trò",
+  "args": [
+   "count"
+  ]
+ },
+ "librarySort": {
+  "en": "Sort games",
+  "vi": "Sắp xếp trò"
+ },
+ "librarySortSkill": {
+  "en": "By skill",
+  "vi": "Theo kỹ năng"
+ },
+ "librarySortName": {
+  "en": "By name",
+  "vi": "Theo tên"
+ },
+ "librarySortRecent": {
+  "en": "Recently played first",
+  "vi": "Chơi gần đây trước"
+ },
+ "libraryNew": {
+  "en": "New",
+  "vi": "Mới"
+ },
+ "libraryFavouriteAdded": {
+  "en": "{game} added to favourites",
+  "vi": "Đã thêm {game} vào yêu thích",
+  "meta": {
+   "placeholders": {
+    "game": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "libraryFavouriteRemoved": {
+  "en": "{game} removed from favourites",
+  "vi": "Đã bỏ {game} khỏi yêu thích",
+  "meta": {
+   "placeholders": {
+    "game": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

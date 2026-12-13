@@ -653,6 +653,13 @@ class _ChoiceTrainingScreenState<
         },
         child: Text(copy.sequenceNew),
       ),
+      const SizedBox(height: 8),
+      OutlinedButton.icon(
+        onPressed: () =>
+            Navigator.of(context).popUntil((route) => route.isFirst),
+        icon: const Icon(Icons.home_outlined),
+        label: Text(copy.resultHome),
+      ),
     ];
   }
 }

@@ -51,6 +51,8 @@ void main() {
       dailyTrainingStore: store,
       dailyChallengeStore: store,
       premium: premium,
+      loadFavourites: store.loadFavourites,
+      saveFavourites: store.saveFavourites,
       backupStore: store,
       backupFiles: platformBackupFiles(),
     ),

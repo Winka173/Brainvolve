@@ -23,12 +23,22 @@ class GameLibraryScreen extends StatefulWidget {
     required this.openGame,
     this.premiumUnlocked = false,
     this.initialSkill,
+    this.recent,
+    this.loadFavourites,
+    this.saveFavourites,
   });
 
   final Widget Function(GameDefinition) openGame;
 
   /// Opens with this skill already filtered, e.g. from a home suggestion.
   final SkillAxis? initialSkill;
+
+  /// Most recently played games, newest first.
+  final Future<List<GameDefinition>> Function()? recent;
+
+  /// Favourite game ids, kept on the device.
+  final Future<Set<String>> Function()? loadFavourites;
+  final Future<void> Function(Set<String> ids)? saveFavourites;
 
   /// Premium games open normally once access is granted.
   final bool premiumUnlocked;
@@ -40,6 +50,40 @@ class GameLibraryScreen extends StatefulWidget {
 class _GameLibraryScreenState extends State<GameLibraryScreen> {
   final _query = TextEditingController();
   late SkillAxis? _skill = widget.initialSkill;
+  var _recent = const <GameDefinition>[];
+  var _favourites = <String>{};
+  var _sort = _LibrarySort.catalog;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.recent?.call().then((games) {
+      if (mounted) setState(() => _recent = games);
+    });
+    widget.loadFavourites?.call().then((ids) {
+      if (mounted) setState(() => _favourites = ids);
+    });
+  }
+
+  void _toggleFavourite(GameDefinition game) {
+    final copy = AppLocalizations.of(context);
+    setState(() {
+      if (!_favourites.remove(game.id)) _favourites.add(game.id);
+    });
+    widget.saveFavourites?.call({..._favourites});
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            _favourites.contains(game.id)
+                ? copy.libraryFavouriteAdded(game.title(copy))
+                : copy.libraryFavouriteRemoved(game.title(copy)),
+          ),
+        ),
+      );
+  }
+
   bool _practice = false;
   bool _untimed = false;
 
@@ -112,11 +156,36 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     final search = _fold(_query.text.trim());
-    final games = GameDefinition.values.where(
+    final matching = GameDefinition.values.where(
       (game) =>
           (game.access == GameAccess.free || _showsMobilePremium) &&
           _matches(game, copy, search),
     );
+    final recentOrder = {for (final (i, g) in _recent.indexed) g: i};
+    final games = switch (_sort) {
+      _LibrarySort.catalog => matching.toList(),
+      _LibrarySort.name =>
+        matching.toList()..sort(
+          (a, b) => _fold(a.title(copy)).compareTo(_fold(b.title(copy))),
+        ),
+      _LibrarySort.recent =>
+        matching.toList()..sort(
+          (a, b) =>
+              (recentOrder[a] ?? 1 << 20).compareTo(recentOrder[b] ?? 1 << 20),
+        ),
+    };
+    final browsing =
+        search.isEmpty && _skill == null && !_practice && !_untimed;
+    final favourites = [
+      for (final g in GameDefinition.values)
+        if (_favourites.contains(g.id) &&
+            (g.access == GameAccess.free || _showsMobilePremium))
+          g,
+    ];
+    final recentRow = [
+      for (final g in _recent.take(8))
+        if (g.access == GameAccess.free || _showsMobilePremium) g,
+    ];
     return Scaffold(
       appBar: AppBar(title: Text(copy.gameLibrary)),
       body: SafeArea(
@@ -166,6 +235,49 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                   ],
                 ),
                 const SizedBox(height: 12),
+                if (browsing && favourites.isNotEmpty)
+                  _Shelf(
+                    title: copy.libraryFavourites,
+                    games: favourites,
+                    onTap: _launch,
+                  ),
+                if (browsing && recentRow.isNotEmpty)
+                  _Shelf(
+                    title: copy.libraryRecent,
+                    games: recentRow,
+                    onTap: _launch,
+                  ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        copy.libraryCount(games.length),
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ),
+                    PopupMenuButton<_LibrarySort>(
+                      tooltip: copy.librarySort,
+                      icon: const Icon(Icons.sort_rounded),
+                      initialValue: _sort,
+                      onSelected: (sort) => setState(() => _sort = sort),
+                      itemBuilder: (_) => [
+                        PopupMenuItem(
+                          value: _LibrarySort.catalog,
+                          child: Text(copy.librarySortSkill),
+                        ),
+                        PopupMenuItem(
+                          value: _LibrarySort.name,
+                          child: Text(copy.librarySortName),
+                        ),
+                        PopupMenuItem(
+                          value: _LibrarySort.recent,
+                          child: Text(copy.librarySortRecent),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
                 if (games.isEmpty) ...[
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 16),
@@ -201,6 +313,11 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                               width: width,
                               child: _LibraryCard(
                                 game: game,
+                                favourite: _favourites.contains(game.id),
+                                played: recentOrder.containsKey(game),
+                                onLongPress: widget.saveFavourites == null
+                                    ? null
+                                    : () => _toggleFavourite(game),
                                 locked:
                                     game.access == GameAccess.premium &&
                                     !widget.premiumUnlocked,
@@ -310,11 +427,17 @@ class _LibraryCard extends StatelessWidget {
     required this.game,
     required this.locked,
     required this.onTap,
+    this.favourite = false,
+    this.played = true,
+    this.onLongPress,
   });
 
   final GameDefinition game;
   final bool locked;
   final VoidCallback onTap;
+  final bool favourite;
+  final bool played;
+  final VoidCallback? onLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -327,6 +450,7 @@ class _LibraryCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
+        onLongPress: onLongPress,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -339,6 +463,40 @@ class _LibraryCard extends StatelessWidget {
                     tag: 'art-${game.id}',
                     child: GameThumbnail(game: game, radius: 0),
                   ),
+                  if (favourite)
+                    const Positioned(
+                      top: 8,
+                      left: 8,
+                      child: Icon(
+                        Icons.favorite_rounded,
+                        color: Colors.white,
+                        size: 22,
+                        shadows: [Shadow(blurRadius: 6)],
+                      ),
+                    ),
+                  if (!played && !locked)
+                    Positioned(
+                      bottom: 8,
+                      left: 8,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 3,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(99),
+                        ),
+                        child: Text(
+                          AppLocalizations.of(context).libraryNew,
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w800,
+                            color: Color(0xff312e81),
+                          ),
+                        ),
+                      ),
+                    ),
                   if (locked)
                     Positioned(
                       top: 8,
@@ -393,6 +551,75 @@ class _LibraryCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+enum _LibrarySort { catalog, name, recent }
+
+/// A horizontal row of games, for favourites and recently played.
+class _Shelf extends StatelessWidget {
+  const _Shelf({required this.title, required this.games, required this.onTap});
+
+  final String title;
+  final List<GameDefinition> games;
+  final ValueChanged<GameDefinition> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(title, style: theme.textTheme.titleMedium),
+          ),
+          const SizedBox(height: 8),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                for (final game in games)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 10),
+                    child: Semantics(
+                      button: true,
+                      label: game.playLabel(copy),
+                      excludeSemantics: true,
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(18),
+                        onTap: () => onTap(game),
+                        child: SizedBox(
+                          width: 96,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              SizedBox.square(
+                                dimension: 96,
+                                child: GameThumbnail(game: game, radius: 18),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                game.title(copy),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.labelMedium,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

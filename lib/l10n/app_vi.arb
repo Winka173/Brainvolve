@@ -3406,5 +3406,16 @@
   "achievementStreak": "Đạt chuỗi {days} ngày",
   "achievementHardTier": "Hoàn thành {count} lượt ở mức Nâng cao",
   "achievementEarned": "Đã đạt",
-  "achievementProgress": "{done}/{target}"
+  "achievementProgress": "{done}/{target}",
+  "resultHome": "Về trang chủ",
+  "libraryFavourites": "Yêu thích",
+  "libraryRecent": "Chơi gần đây",
+  "libraryCount": "{count} trò",
+  "librarySort": "Sắp xếp trò",
+  "librarySortSkill": "Theo kỹ năng",
+  "librarySortName": "Theo tên",
+  "librarySortRecent": "Chơi gần đây trước",
+  "libraryNew": "Mới",
+  "libraryFavouriteAdded": "Đã thêm {game} vào yêu thích",
+  "libraryFavouriteRemoved": "Đã bỏ {game} khỏi yêu thích"
 }

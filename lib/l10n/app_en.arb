@@ -10832,5 +10832,37 @@
         "type": "int"
       }
     }
+  },
+  "resultHome": "Back to home",
+  "libraryFavourites": "Favourites",
+  "libraryRecent": "Recently played",
+  "libraryCount": "{count} games",
+  "@libraryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "librarySort": "Sort games",
+  "librarySortSkill": "By skill",
+  "librarySortName": "By name",
+  "librarySortRecent": "Recently played first",
+  "libraryNew": "New",
+  "libraryFavouriteAdded": "{game} added to favourites",
+  "@libraryFavouriteAdded": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryFavouriteRemoved": "{game} removed from favourites",
+  "@libraryFavouriteRemoved": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
   }
 }

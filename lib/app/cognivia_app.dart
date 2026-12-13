@@ -128,6 +128,8 @@ class CogniviaApp extends StatefulWidget {
     required this.dailyTrainingStore,
     this.dailyChallengeStore,
     this.premium,
+    this.loadFavourites,
+    this.saveFavourites,
     required this.backupStore,
     required this.backupFiles,
   });
@@ -155,6 +157,10 @@ class CogniviaApp extends StatefulWidget {
 
   /// Store-backed premium access; null keeps premium games locked.
   final PremiumAccess? premium;
+
+  /// Favourite games kept on the device; null hides favourites.
+  final Future<Set<String>> Function()? loadFavourites;
+  final Future<void> Function(Set<String> ids)? saveFavourites;
   final ProgressBackupStore backupStore;
   final BackupFiles backupFiles;
 
@@ -448,6 +454,9 @@ class _CogniviaAppState extends State<CogniviaApp> {
           games: () => GameLibraryScreen(
             openGame: _screenForGame,
             premiumUnlocked: widget.premium?.entitled ?? false,
+            recent: _recentGames,
+            loadFavourites: widget.loadFavourites,
+            saveFavourites: widget.saveFavourites,
           ),
           insights: () => _historyPage(insights: true),
           journey: _journeyPage,
@@ -545,6 +554,11 @@ class _CogniviaAppState extends State<CogniviaApp> {
   );
 
   int _seed(int maximum) => Random().nextInt(maximum) + 1;
+
+  Future<List<GameDefinition>> _recentGames() async {
+    final page = await widget.historyStore.completedHistory(limit: 60);
+    return {for (final entry in page.entries) entry.game}.toList();
+  }
 
   Widget _screenForGame(GameDefinition game, {int? seed, bool? timed}) =>
       GameSkillScope(
