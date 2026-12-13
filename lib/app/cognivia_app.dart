@@ -109,6 +109,7 @@ import 'premium_games.dart';
 import '../features/insights/achievements_screen.dart';
 import '../features/insights/streak_pill.dart';
 import 'today_card.dart';
+import '../core/audio/game_music.dart';
 
 class CogniviaApp extends StatefulWidget {
   const CogniviaApp({
@@ -625,7 +626,10 @@ class _CogniviaAppState extends State<CogniviaApp> {
           game: game,
           limit: 11,
         )).entries,
-        child: _gameScreen(game, seed: seed, timed: timed),
+        child: GameMusic(
+          skill: game.primary,
+          child: _gameScreen(game, seed: seed, timed: timed),
+        ),
       );
 
   Widget _gameScreen(GameDefinition game, {int? seed, bool? timed}) {

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/buffered_round_input.dart';
+import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
 import '../speed/color_rush_screen.dart';
 import 'color_pattern_rules.dart';
@@ -121,13 +122,18 @@ class _PatternBoard extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         for (final (index, choice) in puzzle.choices.indexed)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: _Choice(
-              run: run,
-              index: index,
-              choice: choice,
-              submit: submit,
+          ChoiceMark(
+            reviewing: run.reviewing,
+            answer: index == puzzle.answerIndex,
+            chosen: index == run.selected,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: _Choice(
+                run: run,
+                index: index,
+                choice: choice,
+                submit: submit,
+              ),
             ),
           ),
         if (run.reviewing) ...[

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
 import '../memory/memory_matrix_grid.dart';
 import '../memory/memory_matrix_rules.dart';
@@ -114,16 +115,21 @@ List<Widget> _board(
         tileWidth: 62,
         children: [
           for (final (index, tile) in puzzle.options.indexed)
-            OutlinedButton(
-              onPressed: act == null ? null : () => act('$index'),
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size(62, 58),
-                padding: const EdgeInsets.all(2),
-              ),
-              child: Semantics(
-                label: _describe(copy, tile),
-                excludeSemantics: true,
-                child: _SymbolCard(tile: tile, decorated: false),
+            ChoiceMark(
+              reviewing: run.reviewing,
+              answer: index == puzzle.answerIndex,
+              chosen: index == run.selected,
+              child: OutlinedButton(
+                onPressed: act == null ? null : () => act('$index'),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(62, 58),
+                  padding: const EdgeInsets.all(2),
+                ),
+                child: Semantics(
+                  label: _describe(copy, tile),
+                  excludeSemantics: true,
+                  child: _SymbolCard(tile: tile, decorated: false),
+                ),
               ),
             ),
         ],

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/buffered_round_input.dart';
+import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
 import '../speed/color_rush_screen.dart';
 import 'pattern_completion_rules.dart';
@@ -142,7 +143,17 @@ class _CompletionBoard extends StatelessWidget {
           alignment: WrapAlignment.center,
           children: [
             for (final (index, patch) in puzzle.choices.indexed)
-              _Choice(run: run, index: index, patch: patch, submit: submit),
+              ChoiceMark(
+                reviewing: run.reviewing,
+                answer: index == puzzle.answerIndex,
+                chosen: index == run.selected,
+                child: _Choice(
+                  run: run,
+                  index: index,
+                  patch: patch,
+                  submit: submit,
+                ),
+              ),
           ],
         ),
         if (run.reviewing) ...[

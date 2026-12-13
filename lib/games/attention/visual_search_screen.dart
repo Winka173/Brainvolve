@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
 import 'visual_search_rules.dart';
 import 'visual_search_session.dart';
@@ -101,10 +102,15 @@ List<Widget> _board(
           runSpacing: gap,
           children: [
             for (final (index, mask) in puzzle.options.indexed)
-              SizedBox(
-                width: width,
-                height: 63,
-                child: _option(context, copy, run, index, mask, act),
+              ChoiceMark(
+                reviewing: run.reviewing,
+                answer: index == puzzle.answerIndex,
+                chosen: index == run.selected,
+                child: SizedBox(
+                  width: width,
+                  height: 63,
+                  child: _option(context, copy, run, index, mask, act),
+                ),
               ),
           ],
         );

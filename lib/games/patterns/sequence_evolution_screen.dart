@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/buffered_round_input.dart';
+import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
 import '../speed/color_rush_screen.dart';
 import '../speed/flash_compare_screen.dart';
@@ -134,13 +135,18 @@ class _EvolutionBoard extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         for (final (index, choice) in puzzle.choices.indexed)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 6),
-            child: _Choice(
-              run: run,
-              index: index,
-              state: choice,
-              submit: submit,
+          ChoiceMark(
+            reviewing: run.reviewing,
+            answer: index == puzzle.answerIndex,
+            chosen: index == run.selected,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: _Choice(
+                run: run,
+                index: index,
+                state: choice,
+                submit: submit,
+              ),
             ),
           ),
         if (run.reviewing) ...[

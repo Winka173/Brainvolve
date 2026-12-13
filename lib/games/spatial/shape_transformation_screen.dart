@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/buffered_round_input.dart';
+import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
 import 'shape_transformation_rules.dart';
 import 'shape_transformation_session.dart';
@@ -155,13 +156,18 @@ class _TransformBoard extends StatelessWidget {
               runSpacing: 8,
               children: [
                 for (final (index, shape) in puzzle.choices.indexed)
-                  SizedBox(
-                    width: width,
-                    child: _Option(
-                      run: run,
-                      index: index,
-                      shape: shape,
-                      submit: submit,
+                  ChoiceMark(
+                    reviewing: run.reviewing,
+                    answer: index == puzzle.answerIndex,
+                    chosen: index == run.selected,
+                    child: SizedBox(
+                      width: width,
+                      child: _Option(
+                        run: run,
+                        index: index,
+                        shape: shape,
+                        submit: submit,
+                      ),
                     ),
                   ),
               ],

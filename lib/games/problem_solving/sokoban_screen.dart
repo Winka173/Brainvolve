@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
@@ -6,6 +7,7 @@ import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
 import 'sokoban_rules.dart';
 import 'sokoban_session.dart';
+import '../../core/design/motion.dart';
 
 class SokobanScreen extends StatelessWidget {
   const SokobanScreen({
@@ -285,23 +287,69 @@ class SwipeMoves extends StatefulWidget {
   State<SwipeMoves> createState() => _SwipeMovesState();
 }
 
-class _SwipeMovesState extends State<SwipeMoves> {
+class _SwipeMovesState extends State<SwipeMoves>
+    with SingleTickerProviderStateMixin {
   var _delta = Offset.zero;
+  var _axis = Offset.zero;
+  late final _pull = AnimationController.unbounded(vsync: this);
+
+  /// The board leans a little toward the finger (at most 14 px), then
+  /// springs back carrying the release velocity, so the swipe feels physical.
+  static const _spring = SpringDescription(
+    mass: 1,
+    stiffness: 520,
+    damping: 26,
+  );
 
   @override
-  Widget build(BuildContext context) => GestureDetector(
-    behavior: HitTestBehavior.opaque,
-    onPanStart: (_) => _delta = Offset.zero,
-    onPanUpdate: (details) => _delta += details.delta,
-    onPanEnd: (_) {
-      final d = _delta;
-      if (d.distance < SwipeMoves.minDistance) return;
+  void dispose() {
+    _pull.dispose();
+    super.dispose();
+  }
+
+  void _end(DragEndDetails details) {
+    final d = _delta;
+    final v = details.velocity.pixelsPerSecond;
+    // A quick flick counts even when it is short.
+    final flick = v.distance > 900;
+    if (d.distance >= SwipeMoves.minDistance || flick) {
+      final basis = d.distance >= SwipeMoves.minDistance ? d : v;
       widget.onMove(
-        d.dx.abs() > d.dy.abs()
-            ? (d.dx > 0 ? Move.right : Move.left)
-            : (d.dy > 0 ? Move.down : Move.up),
+        basis.dx.abs() > basis.dy.abs()
+            ? (basis.dx > 0 ? Move.right : Move.left)
+            : (basis.dy > 0 ? Move.down : Move.up),
       );
-    },
-    child: widget.child,
-  );
+    }
+    final along = _axis == Offset.zero
+        ? 0.0
+        : (v.dx * _axis.dx + v.dy * _axis.dy) / 4;
+    _pull.animateWith(SpringSimulation(_spring, _pull.value, 0, along));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final still = Motion.still(context);
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onPanStart: (_) {
+        _delta = Offset.zero;
+        _pull.stop();
+      },
+      onPanUpdate: (details) {
+        _delta += details.delta;
+        if (still) return;
+        _axis = _delta.dx.abs() > _delta.dy.abs()
+            ? Offset(_delta.dx.sign, 0)
+            : Offset(0, _delta.dy.sign);
+        _pull.value = (_delta.distance * .25).clamp(0, 14);
+      },
+      onPanEnd: _end,
+      child: AnimatedBuilder(
+        animation: _pull,
+        builder: (context, child) =>
+            Transform.translate(offset: _axis * _pull.value, child: child),
+        child: widget.child,
+      ),
+    );
+  }
 }

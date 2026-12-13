@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/buffered_round_input.dart';
+import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
 import '../speed/flash_compare_screen.dart';
 import 'hidden_rule_rules.dart';
@@ -135,7 +136,17 @@ class _RuleBoard extends StatelessWidget {
           alignment: WrapAlignment.center,
           children: [
             for (final (index, card) in puzzle.choices.indexed)
-              _Choice(run: run, index: index, card: card, submit: submit),
+              ChoiceMark(
+                reviewing: run.reviewing,
+                answer: index == puzzle.answerIndex,
+                chosen: index == run.selected,
+                child: _Choice(
+                  run: run,
+                  index: index,
+                  card: card,
+                  submit: submit,
+                ),
+              ),
           ],
         ),
         if (run.reviewing) ...[

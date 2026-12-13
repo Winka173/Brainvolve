@@ -22,6 +22,9 @@ All files come from Kenney's Interface Sounds 1.0 pack (https://kenney.nl/assets
 | --- | --- | --- | --- |
 | `assets/audio/ambient_relaxing_loop.ogg` | isaiah658 | CC0 1.0 | [Ambient Relaxing Loop on OpenGameArt](https://opengameart.org/content/ambient-relaxing-loop), file `Ambient-Loop-isaiah658.ogg`, unmodified and renamed |
 | `assets/audio/ambient_calm_loop.mp3` | wipics | CC0 1.0 | [Calm Loop on OpenGameArt](https://opengameart.org/content/calm-loop), file `Relaxing.mp3`, unmodified and renamed |
+| `assets/audio/ambient_relax_background.ogg` | joaquinton | CC0 1.0 | [relax_background1 on OpenGameArt](https://opengameart.org/content/relaxbackground1), file `relax_background1.ogg`, unmodified and renamed |
 | `assets/audio/ambient_heavenly_loop.ogg` | isaiah658 | CC0 1.0 | [Heavenly Loop on OpenGameArt](https://opengameart.org/content/heavenly-loop), file `Heavenly Loop.ogg`, unmodified and renamed |
 
 Used as optional loops in Zen (the player picks one), off by default, at 35% volume. Credit is not required by the author but is given here.
+
+The same four loops serve as optional in-game music, one per group of skills: memory and patterns use Heavenly Loop; logic and problem solving use Calm Loop; attention, speed and multitasking use Ambient Relaxing Loop; math, spatial and language use relax_background1. In-game music is off by default and plays at 25% volume.

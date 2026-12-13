@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_run.dart';
+import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
 import 'number_sequence_rules.dart';
 import 'number_sequence_session.dart';
@@ -104,10 +105,15 @@ List<Widget> _board(
       runSpacing: 8,
       children: [
         for (final (index, value) in puzzle.choices.indexed)
-          FilledButton.tonal(
-            style: FilledButton.styleFrom(minimumSize: const Size(76, 52)),
-            onPressed: answer == null ? null : () => answer(index.toString()),
-            child: Text(value.toString()),
+          ChoiceMark(
+            reviewing: run.reviewing,
+            answer: index == puzzle.answerIndex,
+            chosen: index == run.selected,
+            child: FilledButton.tonal(
+              style: FilledButton.styleFrom(minimumSize: const Size(76, 52)),
+              onPressed: answer == null ? null : () => answer(index.toString()),
+              child: Text(value.toString()),
+            ),
           ),
       ],
     ),

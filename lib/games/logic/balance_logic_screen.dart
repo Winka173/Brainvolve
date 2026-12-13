@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
 import 'balance_logic_rules.dart';
 import 'balance_logic_session.dart';
@@ -79,10 +80,17 @@ List<Widget> _board(
         runSpacing: 8,
         children: [
           for (final (index, weight) in puzzle.options.indexed)
-            OutlinedButton(
-              onPressed: act == null ? null : () => act('$index'),
-              style: OutlinedButton.styleFrom(minimumSize: const Size(62, 49)),
-              child: Text(copy.balanceLogicUnits(weight)),
+            ChoiceMark(
+              reviewing: run.reviewing,
+              answer: index == puzzle.answerIndex,
+              chosen: index == run.selected,
+              child: OutlinedButton(
+                onPressed: act == null ? null : () => act('$index'),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(62, 49),
+                ),
+                child: Text(copy.balanceLogicUnits(weight)),
+              ),
             ),
         ],
       ),

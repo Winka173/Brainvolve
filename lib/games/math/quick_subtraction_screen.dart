@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
 import 'quick_subtraction_rules.dart';
 import 'quick_subtraction_session.dart';
@@ -95,10 +96,15 @@ List<Widget> _board(
       runSpacing: 8,
       children: [
         for (final (index, answer) in puzzle.choices.indexed)
-          FilledButton.tonal(
-            style: FilledButton.styleFrom(minimumSize: const Size(80, 52)),
-            onPressed: choose == null ? null : () => choose(index.toString()),
-            child: Text(answer.toString()),
+          ChoiceMark(
+            reviewing: run.reviewing,
+            answer: index == puzzle.answerIndex,
+            chosen: index == run.selected,
+            child: FilledButton.tonal(
+              style: FilledButton.styleFrom(minimumSize: const Size(80, 52)),
+              onPressed: choose == null ? null : () => choose(index.toString()),
+              child: Text(answer.toString()),
+            ),
           ),
       ],
     ),

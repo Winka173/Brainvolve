@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
 import 'cube_counting_rules.dart';
 import 'cube_counting_session.dart';
@@ -145,12 +146,19 @@ class _CubeBoardState extends State<_CubeBoard> {
           runSpacing: 8,
           children: [
             for (final (index, value) in puzzle.choices.indexed)
-              FilledButton.tonal(
-                style: FilledButton.styleFrom(minimumSize: const Size(76, 52)),
-                onPressed: choose == null
-                    ? null
-                    : () => choose(index.toString()),
-                child: Text(value.toString()),
+              ChoiceMark(
+                reviewing: run.reviewing,
+                answer: index == puzzle.answerIndex,
+                chosen: index == run.selected,
+                child: FilledButton.tonal(
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(76, 52),
+                  ),
+                  onPressed: choose == null
+                      ? null
+                      : () => choose(index.toString()),
+                  child: Text(value.toString()),
+                ),
               ),
           ],
         ),

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import 'app/cognivia_app.dart';
+import 'core/audio/game_music.dart';
 import 'core/audio/haptics.dart';
 import 'core/design/motion.dart';
 import 'core/platform/review_prompt.dart';
@@ -25,6 +26,12 @@ void main() {
     );
     effectsLevel.addListener(
       () => store.saveAppText('effects_level', effectsLevel.value.name),
+    );
+  });
+  store.loadAppFlag('game_music').then((value) {
+    gameMusicEnabled.value = value ?? false;
+    gameMusicEnabled.addListener(
+      () => store.saveAppFlag('game_music', gameMusicEnabled.value),
     );
   });
   store.loadAppFlag('readable_font').then((value) {

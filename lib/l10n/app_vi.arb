@@ -3448,5 +3448,9 @@
   "firstTapHint": "Chọn đáp án để bắt đầu",
   "zenTrackDreamy": "Mơ màng",
   "zenTrackWarm": "Ấm áp",
-  "zenTrackSoft": "Nhẹ nhàng"
+  "zenTrackSoft": "Nhẹ nhàng",
+  "choiceMarkRight": "Đáp án đúng",
+  "choiceMarkYours": "Bạn đã chọn",
+  "settingsGameMusic": "Nhạc khi chơi",
+  "settingsGameMusicHelp": "Một bản nhạc nhẹ riêng cho từng nhóm kỹ năng. Mặc định tắt."
 }

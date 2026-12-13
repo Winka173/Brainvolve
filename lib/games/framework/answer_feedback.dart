@@ -233,3 +233,61 @@ class _Sparks extends CustomPainter {
   @override
   bool shouldRepaint(_Sparks old) => old.t != t || old.color != color;
 }
+
+/// Marks answer options once a round is graded: the right option gets a
+/// green outline and tick, a wrong pick a red outline and cross, so the
+/// player sees the right answer straight away. Both are also announced.
+class ChoiceMark extends StatelessWidget {
+  const ChoiceMark({
+    super.key,
+    required this.reviewing,
+    required this.answer,
+    required this.chosen,
+    required this.child,
+  });
+
+  final bool reviewing;
+  final bool answer;
+  final bool chosen;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!reviewing || (!answer && !chosen)) return child;
+    final copy = AppLocalizations.of(context);
+    final color = answer
+        ? const Color(0xff15803d)
+        : Theme.of(context).colorScheme.error;
+    return Semantics(
+      value: answer ? copy.choiceMarkRight : copy.choiceMarkYours,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          DecoratedBox(
+            position: DecorationPosition.foreground,
+            decoration: BoxDecoration(
+              border: Border.all(color: color, width: 3),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: child,
+          ),
+          Positioned(
+            top: -8,
+            right: -8,
+            child: ExcludeSemantics(
+              child: CircleAvatar(
+                radius: 11,
+                backgroundColor: color,
+                child: Icon(
+                  answer ? Icons.check_rounded : Icons.close_rounded,
+                  size: 15,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

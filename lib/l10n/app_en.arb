@@ -10953,5 +10953,9 @@
   "firstTapHint": "Choose your answer to start",
   "zenTrackDreamy": "Dreamy",
   "zenTrackWarm": "Warm",
-  "zenTrackSoft": "Soft"
+  "zenTrackSoft": "Soft",
+  "choiceMarkRight": "Right answer",
+  "choiceMarkYours": "Your answer",
+  "settingsGameMusic": "Music while playing",
+  "settingsGameMusicHelp": "A quiet loop for each group of skills. Off by default."
 }

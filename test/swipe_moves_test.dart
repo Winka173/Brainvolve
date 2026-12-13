@@ -24,4 +24,29 @@ void main() {
     await tester.drag(board, const Offset(10, 8));
     expect(moves, [Move.right, Move.up, Move.down, Move.left]);
   });
+
+  testWidgets('a short quick flick counts and the board springs back', (
+    tester,
+  ) async {
+    final moves = <Move>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Center(
+          child: SwipeMoves(
+            onMove: moves.add,
+            child: const SizedBox.square(dimension: 300, child: Text('board')),
+          ),
+        ),
+      ),
+    );
+    await tester.fling(find.text('board'), const Offset(40, 0), 1500);
+    expect(moves, [Move.right]);
+    await tester.pumpAndSettle();
+    final transform = tester.widget<Transform>(
+      find
+          .ancestor(of: find.text('board'), matching: find.byType(Transform))
+          .first,
+    );
+    expect(transform.transform.getTranslation().x, closeTo(0, .01));
+  });
 }

@@ -6,6 +6,7 @@ import '../../core/audio/feedback_audio.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/buffered_round_input.dart';
+import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
 import 'rhythm_pattern_rules.dart';
 import 'rhythm_pattern_session.dart';
@@ -126,13 +127,18 @@ class _RhythmBoard extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         for (final (index, choice) in puzzle.choices.indexed)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: _Choice(
-              run: run,
-              index: index,
-              measure: choice,
-              submit: submit,
+          ChoiceMark(
+            reviewing: run.reviewing,
+            answer: index == puzzle.answerIndex,
+            chosen: index == run.selected,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: _Choice(
+                run: run,
+                index: index,
+                measure: choice,
+                submit: submit,
+              ),
             ),
           ),
         if (!run.reviewing) _TapPad(run: run, submit: submit),

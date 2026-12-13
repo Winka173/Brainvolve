@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/buffered_round_input.dart';
+import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
 import 'fractal_pattern_rules.dart';
 import 'fractal_pattern_session.dart';
@@ -131,13 +132,18 @@ class _FractalBoard extends StatelessWidget {
               runSpacing: 8,
               children: [
                 for (final (index, grid) in puzzle.choices.indexed)
-                  SizedBox(
-                    width: width,
-                    child: _Choice(
-                      run: run,
-                      index: index,
-                      grid: grid,
-                      submit: submit,
+                  ChoiceMark(
+                    reviewing: run.reviewing,
+                    answer: index == puzzle.answerIndex,
+                    chosen: index == run.selected,
+                    child: SizedBox(
+                      width: width,
+                      child: _Choice(
+                        run: run,
+                        index: index,
+                        grid: grid,
+                        submit: submit,
+                      ),
                     ),
                   ),
               ],

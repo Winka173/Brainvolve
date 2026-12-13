@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
 import 'estimation_rules.dart';
 import 'estimation_session.dart';
@@ -107,13 +108,18 @@ List<Widget> _board(
           runSpacing: 5,
           children: [
             for (final (index, value) in question.options.indexed)
-              SizedBox(
-                width: width,
-                child: _Choice(
-                  run: run,
-                  index: index,
-                  label: integer.format(value),
-                  act: act,
+              ChoiceMark(
+                reviewing: run.reviewing,
+                answer: index == question.answerIndex,
+                chosen: index == run.selected,
+                child: SizedBox(
+                  width: width,
+                  child: _Choice(
+                    run: run,
+                    index: index,
+                    label: integer.format(value),
+                    act: act,
+                  ),
                 ),
               ),
           ],

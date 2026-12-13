@@ -7,6 +7,7 @@ import '../../l10n/generated/app_localizations.dart';
 import 'settings_controller.dart';
 import '../../core/audio/haptics.dart';
 import '../../core/design/motion.dart';
+import '../../core/audio/game_music.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({
@@ -172,6 +173,18 @@ class SettingsScreen extends StatelessWidget {
                           subtitle: Text(copy.settingsReadableFontHelp),
                           value: on,
                           onChanged: (value) => readableFont.value = value,
+                        ),
+                      ),
+                    ),
+                    Card(
+                      margin: const EdgeInsets.only(bottom: 10),
+                      child: ValueListenableBuilder(
+                        valueListenable: gameMusicEnabled,
+                        builder: (context, on, _) => SwitchListTile(
+                          title: Text(copy.settingsGameMusic),
+                          subtitle: Text(copy.settingsGameMusicHelp),
+                          value: on,
+                          onChanged: (value) => gameMusicEnabled.value = value,
                         ),
                       ),
                     ),

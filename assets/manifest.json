@@ -2781,6 +2781,19 @@
       "usedBy": [
         "app"
       ]
+    },
+    {
+      "id": "audio.ambient.relaxbackground",
+      "path": "assets/audio/ambient_relax_background.ogg",
+      "sha256": "b362bd0017400836b6dc4b4c581e7516c8e1e4bff1b97e1107e14ae00d02f751",
+      "author": "joaquinton (OpenGameArt)",
+      "source": "https://opengameart.org/content/relaxbackground1 (file 'relax_background1.ogg')",
+      "license": "CC0-1.0",
+      "provenance": "Unmodified, renamed; the source page lists CC0 as the only licence",
+      "review": "Licence read on the source page 13 Dec 2026",
+      "usedBy": [
+        "app"
+      ]
     }
   ]
 }

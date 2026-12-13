@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
 import 'pattern_matrix_board.dart';
 import 'pattern_matrix_rules.dart';
@@ -131,16 +132,21 @@ List<Widget> _board(
           runSpacing: gap,
           children: [
             for (final (index, tile) in puzzle.options.indexed)
-              SizedBox(
-                width: width,
-                height: 62,
-                child: _option(
-                  context,
-                  copy.shapeSequenceOption(index + 1, describe(tile)),
-                  tile,
-                  index,
-                  run,
-                  act,
+              ChoiceMark(
+                reviewing: run.reviewing,
+                answer: index == puzzle.answerIndex,
+                chosen: index == run.selected,
+                child: SizedBox(
+                  width: width,
+                  height: 62,
+                  child: _option(
+                    context,
+                    copy.shapeSequenceOption(index + 1, describe(tile)),
+                    tile,
+                    index,
+                    run,
+                    act,
+                  ),
                 ),
               ),
           ],
