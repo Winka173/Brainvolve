@@ -10865,5 +10865,18 @@
       }
     }
   },
-  "premiumFreeStays": "The 25 free games stay free: no ads, no daily limits and no account."
+  "premiumFreeStays": "The 25 free games stay free: no ads, no daily limits and no account.",
+  "resultShare": "Share",
+  "resultShareText": "I scored {points}/100 in {game} on Cognivia (in-app score).",
+  "@resultShareText": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "premiumManage": "Manage subscription"
 }

@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/design/game_thumbnail.dart';
 import '../../games/framework/game_definition.dart';
@@ -148,6 +150,15 @@ class PaywallScreen extends StatelessWidget {
                         onPressed: busy ? null : access.restore,
                         child: Text(copy.premiumRestore),
                       ),
+                    if (access.entitled && _manageUrl != null)
+                      TextButton.icon(
+                        onPressed: () => launchUrl(
+                          _manageUrl!,
+                          mode: LaunchMode.externalApplication,
+                        ),
+                        icon: const Icon(Icons.open_in_new_rounded),
+                        label: Text(copy.premiumManage),
+                      ),
                     if (busy) ...[
                       const SizedBox(height: 14),
                       const LinearProgressIndicator(),
@@ -176,3 +187,16 @@ class PaywallScreen extends StatelessWidget {
     };
   }
 }
+
+/// The store's own subscription page, where players change or cancel.
+Uri? get _manageUrl => kIsWeb
+    ? null
+    : switch (defaultTargetPlatform) {
+        TargetPlatform.android => Uri.parse(
+          'https://play.google.com/store/account/subscriptions',
+        ),
+        TargetPlatform.iOS => Uri.parse(
+          'https://apps.apple.com/account/subscriptions',
+        ),
+        _ => null,
+      };

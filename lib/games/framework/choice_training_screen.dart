@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
@@ -661,6 +662,13 @@ class _ChoiceTrainingScreenState<
         child: Text(copy.sequenceNew),
       ),
       const SizedBox(height: 8),
+      TextButton.icon(
+        onPressed: () => SharePlus.instance.share(
+          ShareParams(text: copy.resultShareText(widget.title, run.points)),
+        ),
+        icon: const Icon(Icons.ios_share_rounded),
+        label: Text(copy.resultShare),
+      ),
       OutlinedButton.icon(
         onPressed: () =>
             Navigator.of(context).popUntil((route) => route.isFirst),

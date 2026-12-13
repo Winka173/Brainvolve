@@ -1,0 +1,1 @@
+{"resultShare": {"en": "Share", "vi": "Chia sẻ"}, "resultShareText": {"en": "I scored {points}/100 in {game} on Cognivia (in-app score).", "vi": "Mình đạt {points}/100 ở trò {game} trên Cognivia (điểm trong ứng dụng).", "meta": {"placeholders": {"game": {"type": "String"}, "points": {"type": "int"}}}}, "premiumManage": {"en": "Manage subscription", "vi": "Quản lý gói đăng ký"}}
