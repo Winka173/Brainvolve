@@ -3394,5 +3394,17 @@
   "settingsHaptics": "Rung",
   "settingsHapticsHelp": "Rung nhẹ khi đúng, rung mạnh hơn khi sai. Cài đặt rung của thiết bị vẫn được áp dụng.",
   "gameRules": "Cách chơi",
-  "gameRulesKeys": "Bàn phím: phím số để chọn đáp án khi có, Enter để tiếp tục, P hoặc Esc để tạm dừng."
+  "gameRulesKeys": "Bàn phím: phím số để chọn đáp án khi có, Enter để tiếp tục, P hoặc Esc để tạm dừng.",
+  "achievementsTitle": "Thành tựu",
+  "achievementsProfile": "Hồ sơ kỹ năng của bạn",
+  "achievementsProfileHelp": "Điểm trung bình trong ứng dụng ở 20 lượt gần nhất của mỗi kỹ năng. Chỉ so với chính bạn.",
+  "achievementsProfileEmpty": "Hãy chơi vài trò để xem hồ sơ kỹ năng.",
+  "achievementSessions": "Hoàn thành {count} lượt",
+  "achievementPerfect": "Đạt điểm tối đa {count} lần",
+  "achievementSkillsTried": "Chơi đủ cả mười kỹ năng",
+  "achievementSkillDepth": "{count} lượt {skill}",
+  "achievementStreak": "Đạt chuỗi {days} ngày",
+  "achievementHardTier": "Hoàn thành {count} lượt ở mức Nâng cao",
+  "achievementEarned": "Đã đạt",
+  "achievementProgress": "{done}/{target}"
 }

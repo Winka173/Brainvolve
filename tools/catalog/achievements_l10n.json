@@ -1,0 +1,76 @@
+{
+ "achievementsTitle": {
+  "en": "Achievements",
+  "vi": "Thành tựu"
+ },
+ "achievementsProfile": {
+  "en": "Your skill profile",
+  "vi": "Hồ sơ kỹ năng của bạn"
+ },
+ "achievementsProfileHelp": {
+  "en": "Average in-app score over your latest 20 sessions of each skill. It compares you only with yourself.",
+  "vi": "Điểm trung bình trong ứng dụng ở 20 lượt gần nhất của mỗi kỹ năng. Chỉ so với chính bạn."
+ },
+ "achievementsProfileEmpty": {
+  "en": "Play a few games to see your skill profile.",
+  "vi": "Hãy chơi vài trò để xem hồ sơ kỹ năng."
+ },
+ "achievementSessions": {
+  "en": "Finish {count} sessions",
+  "vi": "Hoàn thành {count} lượt",
+  "args": [
+   "count"
+  ]
+ },
+ "achievementPerfect": {
+  "en": "Get a perfect score {count} times",
+  "vi": "Đạt điểm tối đa {count} lần",
+  "args": [
+   "count"
+  ]
+ },
+ "achievementSkillsTried": {
+  "en": "Play every one of the ten skills",
+  "vi": "Chơi đủ cả mười kỹ năng"
+ },
+ "achievementSkillDepth": {
+  "en": "{count} {skill} sessions",
+  "vi": "{count} lượt {skill}",
+  "meta": {
+   "placeholders": {
+    "count": {
+     "type": "int"
+    },
+    "skill": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "achievementStreak": {
+  "en": "Reach a {days}-day streak",
+  "vi": "Đạt chuỗi {days} ngày",
+  "args": [
+   "days"
+  ]
+ },
+ "achievementHardTier": {
+  "en": "Finish {count} sessions on Advanced",
+  "vi": "Hoàn thành {count} lượt ở mức Nâng cao",
+  "args": [
+   "count"
+  ]
+ },
+ "achievementEarned": {
+  "en": "Earned",
+  "vi": "Đã đạt"
+ },
+ "achievementProgress": {
+  "en": "{done} of {target}",
+  "vi": "{done}/{target}",
+  "args": [
+   "done",
+   "target"
+  ]
+ }
+}

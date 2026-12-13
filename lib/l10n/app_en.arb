@@ -10772,5 +10772,65 @@
   "settingsHaptics": "Vibration",
   "settingsHapticsHelp": "A light tap for right answers and a firmer one for misses. Your device's own vibration setting still applies.",
   "gameRules": "How to play",
-  "gameRulesKeys": "Keyboard: number keys choose an answer where shown, Enter continues, P or Esc pauses."
+  "gameRulesKeys": "Keyboard: number keys choose an answer where shown, Enter continues, P or Esc pauses.",
+  "achievementsTitle": "Achievements",
+  "achievementsProfile": "Your skill profile",
+  "achievementsProfileHelp": "Average in-app score over your latest 20 sessions of each skill. It compares you only with yourself.",
+  "achievementsProfileEmpty": "Play a few games to see your skill profile.",
+  "achievementSessions": "Finish {count} sessions",
+  "@achievementSessions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementPerfect": "Get a perfect score {count} times",
+  "@achievementPerfect": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementSkillsTried": "Play every one of the ten skills",
+  "achievementSkillDepth": "{count} {skill} sessions",
+  "@achievementSkillDepth": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "achievementStreak": "Reach a {days}-day streak",
+  "@achievementStreak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementHardTier": "Finish {count} sessions on Advanced",
+  "@achievementHardTier": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementEarned": "Earned",
+  "achievementProgress": "{done} of {target}",
+  "@achievementProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  }
 }

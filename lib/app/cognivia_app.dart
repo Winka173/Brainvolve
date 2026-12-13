@@ -102,6 +102,7 @@ import '../features/purchases/paywall_screen.dart';
 import '../features/purchases/premium_access.dart';
 import '../games/framework/seeded_random.dart';
 import 'premium_games.dart';
+import '../features/insights/achievements_screen.dart';
 import '../features/insights/streak_pill.dart';
 import 'today_card.dart';
 
@@ -453,6 +454,16 @@ class _CogniviaAppState extends State<CogniviaApp> {
           home: _Home(
             premiumUnlocked: widget.premium?.entitled ?? false,
             loadToday: widget.dailyTrainingStore.loadDailyTraining,
+            allHistory: () async {
+              try {
+                return await widget.historyStore.historyForExport();
+              } on HistoryExportTooLarge {
+                // Very long histories: the latest sessions are enough here.
+                return (await widget.historyStore.completedHistory(
+                  limit: 100,
+                )).entries;
+              }
+            },
             activity: (asOf) => widget.historyStore.historyActivity(
               HistoryWindow.year,
               asOf: asOf,
@@ -809,6 +820,7 @@ class _Home extends StatelessWidget {
     required this.settingsBusy,
     required this.loadToday,
     required this.recent,
+    required this.allHistory,
     required this.activity,
     this.openQuick,
     this.premiumUnlocked = false,
@@ -830,6 +842,7 @@ class _Home extends StatelessWidget {
   final bool premiumUnlocked;
   final Future<DailyTrainingPlan> Function(DateTime day) loadToday;
   final Future<List<HistoryEntry>> Function() recent;
+  final Future<List<HistoryEntry>> Function() allHistory;
   final ValueChanged<BuildContext>? openQuick;
   final Future<List<HistoryActivityDay>> Function(DateTime asOf) activity;
 
@@ -976,6 +989,16 @@ class _Home extends StatelessWidget {
                     spacing: 8,
                     runSpacing: 8,
                     children: [
+                      FilledButton.tonalIcon(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) =>
+                                AchievementsScreen(history: allHistory),
+                          ),
+                        ),
+                        icon: const Icon(Icons.emoji_events_outlined),
+                        label: Text(copy.achievementsTitle),
+                      ),
                       FilledButton.tonalIcon(
                         onPressed: () => openHistory(context),
                         icon: const Icon(Icons.history_rounded),
