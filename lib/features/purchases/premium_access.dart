@@ -88,6 +88,20 @@ enum PremiumFlow { idle, loading, pending, failed }
 /// Campaign) stay on the free games so every player gets the same puzzles.
 final premiumUnlocked = ValueNotifier<bool>(false);
 
+/// One premium game is free for everyone each Monday-start week, the same
+/// game on every device, so players can try premium before paying.
+GameDefinition weeklyFreeGame(DateTime now) {
+  final premium = [
+    for (final g in GameDefinition.values)
+      if (g.access == GameAccess.premium) g,
+  ];
+  final day = DateTime.utc(now.year, now.month, now.day);
+  final monday = day.subtract(Duration(days: day.weekday - DateTime.monday));
+  final week =
+      monday.millisecondsSinceEpoch ~/ (7 * Duration.millisecondsPerDay);
+  return premium[(week * 37) % premium.length];
+}
+
 /// Games a player can open right now.
 bool isPlayable(GameAccess access) =>
     access == GameAccess.free || premiumUnlocked.value;

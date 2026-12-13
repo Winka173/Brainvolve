@@ -185,6 +185,13 @@ void main() {
     expect(await store.loadEntitlement(), isNull);
   });
 
+  test('one premium game is free each week, the same all week', () {
+    final monday = weeklyFreeGame(DateTime(2026, 12, 7, 8));
+    expect(monday.access, GameAccess.premium);
+    expect(weeklyFreeGame(DateTime(2026, 12, 13, 23)), monday);
+    expect(weeklyFreeGame(DateTime(2026, 12, 14, 1)), isNot(monday));
+  });
+
   test('unlocked premium widens personal modes but not shared ones', () {
     addTearDown(() => premiumUnlocked.value = false);
     final duelFree = LocalDuelSetupScreen.games.length;

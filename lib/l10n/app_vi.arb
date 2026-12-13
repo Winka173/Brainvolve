@@ -3430,5 +3430,7 @@
   "settingsReadableFontHelp": "Dùng Lexend, phông được thiết kế để chữ thoáng và dễ đọc hơn.",
   "skillGames": "{count} trò",
   "skillNotPlayed": "Bạn chưa chơi kỹ năng này.",
-  "skillLevel": "{sessions} lượt · điểm trung bình trong ứng dụng {score}%"
+  "skillLevel": "{sessions} lượt · điểm trung bình trong ứng dụng {score}%",
+  "premiumFreeThisWeek": "Miễn phí tuần này",
+  "premiumTryWeekly": "Chơi thử premium miễn phí: tuần này ai cũng chơi được {game}."
 }

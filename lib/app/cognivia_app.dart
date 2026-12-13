@@ -584,7 +584,8 @@ class _CogniviaAppState extends State<CogniviaApp> {
     int pick(int maximum) => seed ?? _seed(maximum);
     if (game.access == GameAccess.premium) {
       final premium = widget.premium;
-      if (premium != null && premium.entitled) {
+      if ((premium != null && premium.entitled) ||
+          game == weeklyFreeGame(DateTime.now())) {
         return premiumGameScreen(
           game,
           seed: pick(SeededRandom.maxSeed),

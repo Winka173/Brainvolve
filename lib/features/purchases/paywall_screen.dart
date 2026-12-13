@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/design/game_thumbnail.dart';
 import '../../games/framework/game_definition.dart';
+import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'premium_access.dart';
 
@@ -94,6 +95,12 @@ class PaywallScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 14),
+                    Text(
+                      copy.premiumTryWeekly(
+                        weeklyFreeGame(DateTime.now()).title(copy),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
                     Text(
                       copy.premiumFreeStays,
                       style: theme.textTheme.bodyMedium?.copyWith(

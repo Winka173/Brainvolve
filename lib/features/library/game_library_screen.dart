@@ -320,7 +320,11 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                                     : () => _toggleFavourite(game),
                                 locked:
                                     game.access == GameAccess.premium &&
-                                    !widget.premiumUnlocked,
+                                    !widget.premiumUnlocked &&
+                                    game != weeklyFreeGame(DateTime.now()),
+                                freeThisWeek:
+                                    !widget.premiumUnlocked &&
+                                    game == weeklyFreeGame(DateTime.now()),
                                 onTap: () => _launch(game),
                               ),
                             ),
@@ -429,6 +433,7 @@ class _LibraryCard extends StatelessWidget {
     required this.onTap,
     this.favourite = false,
     this.played = true,
+    this.freeThisWeek = false,
     this.onLongPress,
   });
 
@@ -437,6 +442,7 @@ class _LibraryCard extends StatelessWidget {
   final VoidCallback onTap;
   final bool favourite;
   final bool played;
+  final bool freeThisWeek;
   final VoidCallback? onLongPress;
 
   @override
@@ -538,6 +544,8 @@ class _LibraryCard extends StatelessWidget {
                         child: Text(
                           locked
                               ? copy.gamePremiumLocked
+                              : freeThisWeek
+                              ? copy.premiumFreeThisWeek
                               : game.primary.label(copy),
                           style: theme.textTheme.labelSmall?.copyWith(
                             color: skill.ink,

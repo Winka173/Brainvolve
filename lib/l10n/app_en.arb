@@ -10921,5 +10921,14 @@
         "type": "int"
       }
     }
+  },
+  "premiumFreeThisWeek": "Free this week",
+  "premiumTryWeekly": "Try premium free: {game} is open to everyone this week.",
+  "@premiumTryWeekly": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
   }
 }
