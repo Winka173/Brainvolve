@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/today_card.dart';
+import '../../core/platform/home_widget_sync.dart';
 import '../../core/storage/game_history.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'streak.dart';
@@ -53,10 +54,15 @@ class _StreakPillState extends State<StreakPill> with RouteAware {
           if (day.completions > 0) day.date,
       ];
       if (!mounted) return;
+      final streak = computeStreak(played, _now);
       setState(() {
         _played = played;
-        _streak = computeStreak(played, _now);
+        _streak = streak;
       });
+      syncHomeWidget(
+        'streak',
+        AppLocalizations.of(context).streakLabel(streak.days),
+      );
     } on Object {
       // Without history the pill stays hidden.
     }

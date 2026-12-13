@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/design/game_thumbnail.dart';
+import '../core/platform/home_widget_sync.dart';
 import '../core/storage/game_history.dart';
 import '../features/training/daily_training.dart';
 import '../games/framework/game_definition.dart';
@@ -76,6 +77,13 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
         _plan = plan;
         _suggestion = _quietSkill(recent);
       });
+      final closed = plan.activities.where((a) => a.closed).length;
+      syncHomeWidget(
+        'today',
+        AppLocalizations.of(
+          context,
+        ).homeProgressLabel(closed, plan.activities.length),
+      );
     } on Object {
       // The card falls back to its static form if storage is unavailable.
     } finally {
