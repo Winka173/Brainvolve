@@ -14,6 +14,7 @@ import '../core/design/game_thumbnail.dart';
 import '../core/design/skill_palette.dart';
 import '../features/backup/progress_backup_screen.dart';
 import '../features/library/game_library_screen.dart';
+import '../features/library/skill_screen.dart';
 import '../features/insights/history_screen.dart';
 import '../features/journey/journey_screen.dart';
 import '../features/journey/training_progress.dart';
@@ -961,10 +962,11 @@ class _Home extends StatelessWidget {
                     },
                     openSkill: (skill) => Navigator.of(context).push(
                       MaterialPageRoute<void>(
-                        builder: (_) => GameLibraryScreen(
+                        builder: (_) => SkillScreen(
+                          skill: skill,
                           openGame: openGame,
                           premiumUnlocked: premiumUnlocked,
-                          initialSkill: skill,
+                          history: allHistory,
                         ),
                       ),
                     ),

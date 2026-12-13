@@ -1,0 +1,1 @@
+{"skillGames": {"en": "{count} games", "vi": "{count} trò", "args": ["count"]}, "skillNotPlayed": {"en": "You have not played this skill yet.", "vi": "Bạn chưa chơi kỹ năng này."}, "skillLevel": {"en": "{sessions} sessions · average in-app score {score}%", "vi": "{sessions} lượt · điểm trung bình trong ứng dụng {score}%", "args": ["sessions", "score"]}}

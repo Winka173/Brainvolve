@@ -10901,5 +10901,25 @@
     }
   },
   "settingsReadableFont": "Easier-reading font",
-  "settingsReadableFontHelp": "Uses Lexend, designed to reduce visual crowding, for all text."
+  "settingsReadableFontHelp": "Uses Lexend, designed to reduce visual crowding, for all text.",
+  "skillGames": "{count} games",
+  "@skillGames": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skillNotPlayed": "You have not played this skill yet.",
+  "skillLevel": "{sessions} sessions · average in-app score {score}%",
+  "@skillLevel": {
+    "placeholders": {
+      "sessions": {
+        "type": "int"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  }
 }
