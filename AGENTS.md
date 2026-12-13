@@ -114,7 +114,7 @@ Wire it in every place below. `test/game_catalog_test.dart` fails if the catalog
 
 ## UX quality backlog (owner said "làm toàn bộ", Dec 13 2026)
 89 numbered suggestions were given in chat; groups A-N: A home Today progress, B streak/rest days/heatmap, C game feel, D haptics/sound, E transitions, F gestures, G achievements/radar, H results, I library recents/favourites, J onboarding/tutorials, K accessibility, L premium honesty, M platform (widget, shortcuts), N quality. Work them in that order, commit per group, record progress here.
-- Done: A (`lib/app/today_card.dart`, `homeRouteObserver`), B (`lib/features/insights/streak.dart`, `streak_pill.dart`). Next: C game feel in `ChoiceTrainingScreen` / choice board widgets.
+- Done: A (`lib/app/today_card.dart`, `homeRouteObserver`), B (`lib/features/insights/streak.dart`, `streak_pill.dart`). C (`lib/games/framework/answer_feedback.dart`, `DeadlineBar` in `timed_choice_board.dart`; keep one Transform so board state survives). Next: D haptics settings toggle, E transitions.
 
 ## Rules
 - Never claim tests or builds passed unless you ran them this session. Record real counts. A failing test is a task, so do not hide it.
