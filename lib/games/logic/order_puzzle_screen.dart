@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
 import 'order_puzzle_rules.dart';
 import 'order_puzzle_session.dart';
@@ -83,7 +84,16 @@ List<Widget> _board(
         ),
       ),
     const SizedBox(height: 10),
-    _OrderList(order: run.order, editable: !run.reviewing, act: act),
+    BufferedRoundInput(
+      key: ValueKey(run.round),
+      run: run,
+      send: act,
+      builder: (context, submit) => _OrderList(
+        order: run.order,
+        editable: !run.reviewing,
+        act: act == null ? null : submit,
+      ),
+    ),
     if (run.reviewing && !run.correct) ...[
       const SizedBox(height: 10),
       Text(
@@ -121,59 +131,119 @@ class _OrderList extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final (index, piece) in order.indexed)
-          Card(
+          _DragRow(
             key: ValueKey(piece),
-            margin: const EdgeInsets.only(bottom: 7),
-            child: Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(12, 4, 6, 4),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Row(
-                      children: [
-                        ExcludeSemantics(child: Icon(_icon(piece), size: 23)),
-                        const SizedBox(width: 8),
-                        Flexible(
-                          child: Semantics(
-                            container: true,
-                            header: true,
-                            excludeSemantics: true,
-                            label: copy.orderPuzzleAt(
-                              index + 1,
-                              _item(copy, piece),
-                            ),
-                            child: Text(
-                              _item(copy, piece),
-                              style: theme.textTheme.titleMedium,
+            index: index,
+            enabled: editable && act != null,
+            onDrop: (from) {
+              final send = act;
+              if (send == null) return;
+              // Dragging a row is the same as pressing up or down repeatedly.
+              for (var i = from; i != index; i += from < index ? 1 : -1) {
+                send(OrderPuzzleRun.move(i, up: from > index));
+              }
+            },
+            child: Card(
+              margin: const EdgeInsets.only(bottom: 7),
+              child: Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(12, 4, 6, 4),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Row(
+                        children: [
+                          ExcludeSemantics(child: Icon(_icon(piece), size: 23)),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Semantics(
+                              container: true,
+                              header: true,
+                              excludeSemantics: true,
+                              label: copy.orderPuzzleAt(
+                                index + 1,
+                                _item(copy, piece),
+                              ),
+                              child: Text(
+                                _item(copy, piece),
+                                style: theme.textTheme.titleMedium,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  if (editable) ...[
-                    _MoveButton(
-                      label: copy.orderPuzzleUp(_item(copy, piece)),
-                      move: act == null || index == 0
-                          ? null
-                          : () => act!(OrderPuzzleRun.move(index, up: true)),
-                      icon: Icons.keyboard_arrow_up_rounded,
-                    ),
-                    _MoveButton(
-                      label: copy.orderPuzzleDown(_item(copy, piece)),
-                      move: act == null || index == order.length - 1
-                          ? null
-                          : () => act!(OrderPuzzleRun.move(index, up: false)),
-                      icon: Icons.keyboard_arrow_down_rounded,
-                    ),
+                    if (editable) ...[
+                      _MoveButton(
+                        label: copy.orderPuzzleUp(_item(copy, piece)),
+                        move: act == null || index == 0
+                            ? null
+                            : () => act!(OrderPuzzleRun.move(index, up: true)),
+                        icon: Icons.keyboard_arrow_up_rounded,
+                      ),
+                      _MoveButton(
+                        label: copy.orderPuzzleDown(_item(copy, piece)),
+                        move: act == null || index == order.length - 1
+                            ? null
+                            : () => act!(OrderPuzzleRun.move(index, up: false)),
+                        icon: Icons.keyboard_arrow_down_rounded,
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),
       ],
     );
   }
+}
+
+/// A row that can be dragged onto another row to move it there.
+class _DragRow extends StatelessWidget {
+  const _DragRow({
+    super.key,
+    required this.index,
+    required this.enabled,
+    required this.onDrop,
+    required this.child,
+  });
+
+  final int index;
+  final bool enabled;
+  final ValueChanged<int> onDrop;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => DragTarget<int>(
+    onWillAcceptWithDetails: (d) => enabled && d.data != index,
+    onAcceptWithDetails: (d) => onDrop(d.data),
+    builder: (context, hovering, _) => LongPressDraggable<int>(
+      data: index,
+      maxSimultaneousDrags: enabled ? 1 : 0,
+      feedback: SizedBox(
+        width: 280,
+        child: Material(
+          elevation: 6,
+          borderRadius: BorderRadius.circular(12),
+          child: child,
+        ),
+      ),
+      childWhenDragging: Opacity(opacity: .35, child: child),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          border: hovering.isEmpty
+              ? null
+              : Border(
+                  top: BorderSide(
+                    color: Theme.of(context).colorScheme.primary,
+                    width: 3,
+                  ),
+                ),
+        ),
+        child: child,
+      ),
+    ),
+  );
 }
 
 class _MoveButton extends StatelessWidget {
