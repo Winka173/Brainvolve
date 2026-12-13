@@ -538,3 +538,64 @@ class SwitchIcon extends StatelessWidget {
     child: Icon(on ? onIcon : offIcon, key: ValueKey(on)),
   );
 }
+
+/// Soft shapes behind a scrolling page that drift at half the scroll speed,
+/// giving the page depth. Static when motion is reduced.
+class ParallaxDecor extends StatelessWidget {
+  const ParallaxDecor({super.key, required this.controller});
+
+  final ScrollController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return IgnorePointer(
+      child: ExcludeSemantics(
+        child: AnimatedBuilder(
+          animation: controller,
+          builder: (context, _) {
+            final offset = controller.hasClients && !Motion.still(context)
+                ? controller.offset
+                : 0.0;
+            return CustomPaint(
+              painter: _DecorPainter(offset * .5, dark),
+              size: Size.infinite,
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _DecorPainter extends CustomPainter {
+  _DecorPainter(this.shift, this.dark);
+
+  final double shift;
+  final bool dark;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final alpha = dark ? .10 : .16;
+    final shapes = [
+      (const Offset(.92, .10), 26.0, const Color(0xffffc800)),
+      (const Offset(.06, .32), 18.0, const Color(0xff1cb0f6)),
+      (const Offset(.88, .55), 14.0, const Color(0xffff4b4b)),
+      (const Offset(.10, .78), 22.0, const Color(0xff58cc02)),
+      (const Offset(.80, .95), 16.0, const Color(0xffce82ff)),
+    ];
+    for (final (at, r, color) in shapes) {
+      final y = at.dy * size.height * 1.4 - shift;
+      final wrapped = y % (size.height * 1.4);
+      canvas.drawCircle(
+        Offset(at.dx * size.width, wrapped),
+        r,
+        Paint()..color = color.withValues(alpha: alpha),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DecorPainter old) =>
+      old.shift != shift || old.dark != dark;
+}

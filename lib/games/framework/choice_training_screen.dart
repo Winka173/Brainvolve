@@ -520,12 +520,34 @@ class _ChoiceTrainingScreenState<
                         retry: retryStoredSession,
                       ),
                     const SizedBox(height: 12),
-                    ...switch (_stage) {
-                      _Stage.setup => _options(copy, locked),
-                      _Stage.puzzle => _puzzle(copy, locked),
-                      _Stage.paused => _paused(copy, locked),
-                      _Stage.result => _result(copy),
-                    },
+                    // Stages morph into each other: the finished board
+                    // shrinks away as the score card grows in.
+                    AnimatedSwitcher(
+                      duration: Motion.of(context, MotionToken.spatial),
+                      switchInCurve: Motion.curve(context, MotionToken.spatial),
+                      switchOutCurve: Curves.easeIn,
+                      layoutBuilder: (current, previous) => Stack(
+                        alignment: Alignment.topCenter,
+                        children: [...previous, ?current],
+                      ),
+                      transitionBuilder: (child, animation) => FadeTransition(
+                        opacity: animation,
+                        child: ScaleTransition(
+                          scale: Tween(begin: .92, end: 1.0).animate(animation),
+                          child: child,
+                        ),
+                      ),
+                      child: Column(
+                        key: ValueKey(_stage),
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: switch (_stage) {
+                          _Stage.setup => _options(copy, locked),
+                          _Stage.puzzle => _puzzle(copy, locked),
+                          _Stage.paused => _paused(copy, locked),
+                          _Stage.result => _result(copy),
+                        },
+                      ),
+                    ),
                   ],
                 ),
               ),

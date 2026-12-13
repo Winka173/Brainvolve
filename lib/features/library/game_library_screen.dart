@@ -12,6 +12,7 @@ import '../../core/design/skill_palette.dart';
 import '../purchases/paywall_screen.dart';
 import '../purchases/premium_access.dart';
 import '../../core/design/finite_motion.dart';
+import '../../core/design/motion.dart';
 import '../../app/primary_navigation.dart';
 
 bool get _showsMobilePremium =>
@@ -209,172 +210,191 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
       for (final g in _recent.take(8))
         if (g.access == GameAccess.free || _showsMobilePremium) g,
     ];
-    return Scaffold(
-      appBar: AppBar(title: Text(copy.gameLibrary, key: _shelfKey)),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1000),
-            child: Listener(
-              onPointerDown: (e) => _lastPointer = e.position,
-              child: ScrollTopOnTick(
-                builder: (context, controller) => ListView(
-                  controller: controller,
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
-                  children: [
-                    TextField(
-                      controller: _query,
-                      onChanged: (_) => setState(() {}),
-                      textInputAction: TextInputAction.search,
-                      decoration: InputDecoration(
-                        labelText: copy.gameSearch,
-                        prefixIcon: const Icon(Icons.search_rounded),
-                        border: const OutlineInputBorder(),
-                        suffixIcon: _query.text.isEmpty
-                            ? null
-                            : IconButton(
-                                tooltip: copy.gameSearchClear,
-                                onPressed: () => setState(_query.clear),
-                                icon: const Icon(Icons.close_rounded),
-                              ),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 5,
-                      children: [
-                        ActionChip(
-                          avatar: const Icon(Icons.tune_rounded),
-                          label: Text(
-                            _skill?.label(copy) ?? copy.gameSkillFilter,
-                          ),
-                          onPressed: () => _chooseSkill(copy),
-                        ),
-                        FilterChip(
-                          label: Text(copy.gameUntimedFilter),
-                          selected: _untimed,
-                          onSelected: (value) =>
-                              setState(() => _untimed = value),
-                        ),
-                        FilterChip(
-                          label: Text(copy.gamePracticeFilter),
-                          selected: _practice,
-                          onSelected: (value) =>
-                              setState(() => _practice = value),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    if (browsing && favourites.isNotEmpty)
-                      _Shelf(
-                        title: copy.libraryFavourites,
-                        games: favourites,
-                        onTap: _launch,
-                      ),
-                    if (browsing && recentRow.isNotEmpty)
-                      _Shelf(
-                        title: copy.libraryRecent,
-                        games: recentRow,
-                        onTap: _launch,
-                      ),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            copy.libraryCount(games.length),
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
-                        ),
-                        PopupMenuButton<_LibrarySort>(
-                          tooltip: copy.librarySort,
-                          icon: const Icon(Icons.sort_rounded),
-                          initialValue: _sort,
-                          onSelected: (sort) => setState(() => _sort = sort),
-                          itemBuilder: (_) => [
-                            PopupMenuItem(
-                              value: _LibrarySort.catalog,
-                              child: Text(copy.librarySortSkill),
-                            ),
-                            PopupMenuItem(
-                              value: _LibrarySort.name,
-                              child: Text(copy.librarySortName),
-                            ),
-                            PopupMenuItem(
-                              value: _LibrarySort.recent,
-                              child: Text(copy.librarySortRecent),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    if (games.isEmpty) ...[
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                        child: Semantics(
-                          liveRegion: true,
-                          child: Text(copy.gameSearchEmpty),
-                        ),
-                      ),
-                      Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: TextButton(
-                          onPressed: _clear,
-                          child: Text(copy.gameClearFilters),
-                        ),
-                      ),
-                    ] else
-                      // One list item per row, so only visible rows are built.
-                      for (
-                        var start = 0;
-                        start < games.length;
-                        start += columns
-                      )
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              for (var i = start; i < start + columns; i++) ...[
-                                if (i > start) const SizedBox(width: 12),
-                                Expanded(
-                                  child: i >= games.length
-                                      ? const SizedBox.shrink()
-                                      : RepaintBoundary(
-                                          child: PressScale(
-                                            child: _LibraryCard(
-                                              game: games[i],
-                                              favourite: _favourites.contains(
-                                                games[i].id,
-                                              ),
-                                              played: recentOrder.containsKey(
-                                                games[i],
-                                              ),
-                                              onLongPress:
-                                                  widget.saveFavourites == null
-                                                  ? null
-                                                  : () => _toggleFavourite(
-                                                      games[i],
-                                                    ),
-                                              locked:
-                                                  games[i].access ==
-                                                      GameAccess.premium &&
-                                                  !widget.premiumUnlocked &&
-                                                  games[i] != weekly,
-                                              freeThisWeek:
-                                                  !widget.premiumUnlocked &&
-                                                  games[i] == weekly,
-                                              onTap: () => _launch(games[i]),
-                                            ),
-                                          ),
-                                        ),
+    final tint = _skill?.colors(Theme.of(context).brightness).tint;
+    final filterKey = '$_skill|$_practice|$_untimed|$_sort|$search';
+    // Choosing a skill washes the page in its colour.
+    return AnimatedContainer(
+      duration: Motion.of(context, MotionToken.slowEffects),
+      color: tint ?? Theme.of(context).scaffoldBackgroundColor,
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(
+          title: Text(copy.gameLibrary, key: _shelfKey),
+          backgroundColor: Colors.transparent,
+        ),
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1000),
+              child: Listener(
+                onPointerDown: (e) => _lastPointer = e.position,
+                child: ScrollTopOnTick(
+                  builder: (context, controller) => ListView(
+                    controller: controller,
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
+                    children: [
+                      TextField(
+                        controller: _query,
+                        onChanged: (_) => setState(() {}),
+                        textInputAction: TextInputAction.search,
+                        decoration: InputDecoration(
+                          labelText: copy.gameSearch,
+                          prefixIcon: const Icon(Icons.search_rounded),
+                          border: const OutlineInputBorder(),
+                          suffixIcon: _query.text.isEmpty
+                              ? null
+                              : IconButton(
+                                  tooltip: copy.gameSearchClear,
+                                  onPressed: () => setState(_query.clear),
+                                  icon: const Icon(Icons.close_rounded),
                                 ),
-                              ],
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 5,
+                        children: [
+                          ActionChip(
+                            avatar: const Icon(Icons.tune_rounded),
+                            label: Text(
+                              _skill?.label(copy) ?? copy.gameSkillFilter,
+                            ),
+                            onPressed: () => _chooseSkill(copy),
+                          ),
+                          FilterChip(
+                            label: Text(copy.gameUntimedFilter),
+                            selected: _untimed,
+                            onSelected: (value) =>
+                                setState(() => _untimed = value),
+                          ),
+                          FilterChip(
+                            label: Text(copy.gamePracticeFilter),
+                            selected: _practice,
+                            onSelected: (value) =>
+                                setState(() => _practice = value),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      if (browsing && favourites.isNotEmpty)
+                        _Shelf(
+                          title: copy.libraryFavourites,
+                          games: favourites,
+                          onTap: _launch,
+                        ),
+                      if (browsing && recentRow.isNotEmpty)
+                        _Shelf(
+                          title: copy.libraryRecent,
+                          games: recentRow,
+                          onTap: _launch,
+                        ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              copy.libraryCount(games.length),
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                          ),
+                          PopupMenuButton<_LibrarySort>(
+                            tooltip: copy.librarySort,
+                            icon: const Icon(Icons.sort_rounded),
+                            initialValue: _sort,
+                            onSelected: (sort) => setState(() => _sort = sort),
+                            itemBuilder: (_) => [
+                              PopupMenuItem(
+                                value: _LibrarySort.catalog,
+                                child: Text(copy.librarySortSkill),
+                              ),
+                              PopupMenuItem(
+                                value: _LibrarySort.name,
+                                child: Text(copy.librarySortName),
+                              ),
+                              PopupMenuItem(
+                                value: _LibrarySort.recent,
+                                child: Text(copy.librarySortRecent),
+                              ),
                             ],
                           ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      if (games.isEmpty) ...[
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          child: Semantics(
+                            liveRegion: true,
+                            child: Text(copy.gameSearchEmpty),
+                          ),
                         ),
-                  ],
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: TextButton(
+                            onPressed: _clear,
+                            child: Text(copy.gameClearFilters),
+                          ),
+                        ),
+                      ] else
+                        // One list item per row, so only visible rows are built.
+                        for (
+                          var start = 0;
+                          start < games.length;
+                          start += columns
+                        )
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                for (
+                                  var i = start;
+                                  i < start + columns;
+                                  i++
+                                ) ...[
+                                  if (i > start) const SizedBox(width: 12),
+                                  Expanded(
+                                    child: i >= games.length
+                                        ? const SizedBox.shrink()
+                                        : _Entrance(
+                                            key: ValueKey('$filterKey#$i'),
+                                            order: i - start + start ~/ columns,
+                                            child: RepaintBoundary(
+                                              child: PressScale(
+                                                child: _LibraryCard(
+                                                  game: games[i],
+                                                  favourite: _favourites
+                                                      .contains(games[i].id),
+                                                  played: recentOrder
+                                                      .containsKey(games[i]),
+                                                  onLongPress:
+                                                      widget.saveFavourites ==
+                                                          null
+                                                      ? null
+                                                      : () => _toggleFavourite(
+                                                          games[i],
+                                                        ),
+                                                  locked:
+                                                      games[i].access ==
+                                                          GameAccess.premium &&
+                                                      !widget.premiumUnlocked &&
+                                                      games[i] != weekly,
+                                                  freeThisWeek:
+                                                      !widget.premiumUnlocked &&
+                                                      games[i] == weekly,
+                                                  onTap: () =>
+                                                      _launch(games[i]),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -681,6 +701,38 @@ class _Shelf extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// A card slides up and fades in, a little after the cards before it,
+/// whenever the filters change.
+class _Entrance extends StatelessWidget {
+  const _Entrance({super.key, required this.order, required this.child});
+
+  final int order;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (Motion.still(context)) return child;
+    final delay = (order.clamp(0, 10)) * 40;
+    final base = Motion.of(context, MotionToken.fastSpatial).inMilliseconds;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: Duration(milliseconds: base + delay),
+      builder: (context, t, child) {
+        final local = ((t * (base + delay) - delay) / base).clamp(0.0, 1.0);
+        final eased = MotionToken.fastSpatial.curve.transform(local);
+        return Opacity(
+          opacity: local,
+          child: Transform.translate(
+            offset: Offset(0, 24 * (1 - eased)),
+            child: child,
+          ),
+        );
+      },
+      child: child,
     );
   }
 }

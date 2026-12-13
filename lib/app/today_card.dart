@@ -375,6 +375,8 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
               top: -40,
               right: 18,
               child: Mascot(
+                // Pull-to-refresh makes Dot react again.
+                key: ValueKey(homeRefreshTick.value),
                 mood: done ? MascotMood.happy : MascotMood.hello,
                 size: 52,
                 interactive: true,
