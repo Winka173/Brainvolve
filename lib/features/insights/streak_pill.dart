@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../app/today_card.dart';
 import '../../core/design/finite_motion.dart';
 import '../../core/platform/home_widget_sync.dart';
+import '../../core/platform/review_prompt.dart';
 import '../../core/storage/game_history.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'streak.dart';
@@ -62,6 +63,9 @@ class _StreakPillState extends State<StreakPill> with RouteAware {
         _played = played;
         _streak = streak;
       });
+      if (streak.doneToday && streak.days == 7) {
+        ReviewPrompt.happyMoment(finishedSessions: played.length);
+      }
       syncHomeWidget(
         'streak',
         AppLocalizations.of(context).streakLabel(streak.days),

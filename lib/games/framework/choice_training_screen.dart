@@ -13,6 +13,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../core/design/game_thumbnail.dart';
 import '../../core/design/finite_motion.dart';
 import '../../core/design/motion.dart';
+import '../../core/platform/review_prompt.dart';
 import 'answer_feedback.dart';
 import '../../core/design/skill_palette.dart';
 import '../../core/storage/game_history.dart';
@@ -854,6 +855,7 @@ class _Comparison extends StatelessWidget {
     if (earlier.isEmpty) return const SizedBox.shrink();
     final diff = points - earlier.first;
     final best = points > earlier.reduce(math.max);
+    if (best) ReviewPrompt.happyMoment(finishedSessions: shares.length);
     final line = shares.take(10).toList().reversed.toList();
     return Padding(
       padding: const EdgeInsets.only(top: 10),
