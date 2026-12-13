@@ -14,6 +14,7 @@ import '../framework/tier_picker.dart';
 import 'water_sort_rules.dart';
 import 'water_sort_session.dart';
 import 'water_sort_tube.dart';
+import '../../core/design/finite_motion.dart';
 
 enum _Stage { setup, puzzle, paused, result }
 
@@ -588,10 +589,9 @@ class _WaterSortScreenState
                                 tube.isEmpty
                             ? 0
                             : 1,
-                        feedback: SizedBox(
-                          width: width,
-                          child: Opacity(
-                            opacity: .85,
+                        feedback: LiftedDrag(
+                          child: SizedBox(
+                            width: width,
                             child: WaterTube(
                               index: index,
                               volume: tube,

@@ -147,6 +147,9 @@ class _ChoiceTrainingScreenState<
       if (current != null) {
         _seed = current.seed;
         _tier = current.tierIndex;
+      } else if (latest != null) {
+        // Start where the player left off last time.
+        _tier = latest.tierIndex;
       }
     });
     _top();
@@ -610,16 +613,28 @@ class _ChoiceTrainingScreenState<
         ),
         const SizedBox(height: 8),
       ],
+      // First time with this game: point at where to start.
+      if (_latest == null && !_practice && run.round == 0 && !run.reviewing)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: FirstTapHint(label: copy.firstTapHint),
+          ),
+        ),
       AnswerFeedback(
         round: run.round,
         reviewing: run.reviewing,
         correct: run.correct,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: widget.buildBoard(
-            context,
-            run,
-            locked || exhausted || run.reviewing ? null : _act,
+        // The board repaints alone while feedback effects animate around it.
+        child: RepaintBoundary(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: widget.buildBoard(
+              context,
+              run,
+              locked || exhausted || run.reviewing ? null : _act,
+            ),
           ),
         ),
       ),
@@ -666,7 +681,20 @@ class _ChoiceTrainingScreenState<
         ],
       ),
       const SizedBox(height: 18),
-      FilledButton(
+      // One tap to go again at the same level; the setup screen stays one
+      // button away for changing it.
+      FilledButton.icon(
+        onPressed: storageLocked
+            ? null
+            : () {
+                _seed = _seed % SeededRandom.maxSeed + 1;
+                _start();
+              },
+        icon: const Icon(Icons.replay_rounded),
+        label: Text(copy.resultPlayAgain),
+      ),
+      const SizedBox(height: 8),
+      OutlinedButton(
         onPressed: () {
           _seed = _seed % SeededRandom.maxSeed + 1;
           _setup();

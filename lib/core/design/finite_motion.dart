@@ -110,3 +110,70 @@ class _Confetti extends CustomPainter {
   @override
   bool shouldRepaint(_Confetti old) => old.t != t;
 }
+
+/// What a dragged piece looks like under the finger: lifted, slightly
+/// larger and tilted, so the drag reads as picking something up.
+class LiftedDrag extends StatelessWidget {
+  const LiftedDrag({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Transform.rotate(
+    angle: Motion.still(context) ? 0 : -.035,
+    child: Transform.scale(
+      scale: Motion.still(context) ? 1 : 1.06,
+      child: Material(
+        type: MaterialType.transparency,
+        elevation: 8,
+        shadowColor: const Color(0x55000000),
+        child: child,
+      ),
+    ),
+  );
+}
+
+/// A small label showing where to tap first; it fades in once and leaves
+/// with the first action. It never loops, so game timers are unaffected.
+class FirstTapHint extends StatelessWidget {
+  const FirstTapHint({super.key, required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Semantics(
+      liveRegion: true,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: 1),
+        duration: Motion.of(context, MotionToken.effects),
+        builder: (context, t, child) => Opacity(opacity: t, child: child),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          decoration: BoxDecoration(
+            color: colors.secondaryContainer,
+            borderRadius: BorderRadius.circular(99),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.touch_app_rounded,
+                size: 18,
+                color: colors.onSecondaryContainer,
+              ),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  label,
+                  style: TextStyle(color: colors.onSecondaryContainer),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

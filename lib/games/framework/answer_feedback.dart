@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../core/audio/haptics.dart';
 import '../../core/design/skill_palette.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../core/design/finite_motion.dart';
 import '../../core/design/motion.dart';
 
 /// Shared "game feel" around a board. When an answer is graded it bounces
@@ -119,7 +120,41 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
               ),
             ),
           ),
-        if (_combo >= 3 && widget.reviewing)
+        // A right answer outlines the board in the skill colour at once.
+        if (widget.reviewing && _wasCorrect)
+          Positioned.fill(
+            child: IgnorePointer(
+              child: TweenAnimationBuilder<double>(
+                key: ValueKey(widget.round),
+                tween: Tween(begin: 1, end: 0),
+                duration: Motion.of(context, MotionToken.slowEffects) * 2,
+                builder: (context, t, _) => DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: glow.withValues(alpha: t),
+                      width: 3,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        // Every fifth right answer in a row gets a short cheer.
+        if (celebrate && widget.reviewing && _combo >= 5 && _combo % 5 == 0)
+          Positioned(
+            top: -14,
+            left: 0,
+            right: 0,
+            child: IgnorePointer(
+              child: Center(
+                child: CelebrationBurst(
+                  child: _ComboBadge(count: _combo, color: glow, cheer: true),
+                ),
+              ),
+            ),
+          ),
+        if (_combo >= 3 && widget.reviewing && _combo % 5 != 0)
           Positioned(
             top: -6,
             right: 0,
@@ -131,10 +166,15 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
 }
 
 class _ComboBadge extends StatelessWidget {
-  const _ComboBadge({required this.count, required this.color});
+  const _ComboBadge({
+    required this.count,
+    required this.color,
+    this.cheer = false,
+  });
 
   final int count;
   final Color color;
+  final bool cheer;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -152,7 +192,7 @@ class _ComboBadge extends StatelessWidget {
           borderRadius: BorderRadius.circular(99),
         ),
         child: Text(
-          '×$count',
+          cheer ? AppLocalizations.of(context).comboCheer(count) : '×$count',
           style: const TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.w800,

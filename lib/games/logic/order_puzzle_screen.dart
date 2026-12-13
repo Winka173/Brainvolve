@@ -5,6 +5,7 @@ import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
 import 'order_puzzle_rules.dart';
 import 'order_puzzle_session.dart';
+import '../../core/design/finite_motion.dart';
 
 class OrderPuzzleScreen extends StatelessWidget {
   const OrderPuzzleScreen({
@@ -220,14 +221,7 @@ class _DragRow extends StatelessWidget {
     builder: (context, hovering, _) => LongPressDraggable<int>(
       data: index,
       maxSimultaneousDrags: enabled ? 1 : 0,
-      feedback: SizedBox(
-        width: 280,
-        child: Material(
-          elevation: 6,
-          borderRadius: BorderRadius.circular(12),
-          child: child,
-        ),
-      ),
+      feedback: LiftedDrag(child: SizedBox(width: 280, child: child)),
       childWhenDragging: Opacity(opacity: .35, child: child),
       child: DecoratedBox(
         decoration: BoxDecoration(

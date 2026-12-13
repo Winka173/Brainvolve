@@ -6,6 +6,7 @@ import '../framework/choice_training_screen.dart';
 import 'language_choice.dart';
 import 'sentence_order_rules.dart';
 import 'sentence_order_session.dart';
+import '../../core/design/finite_motion.dart';
 
 class SentenceOrderScreen extends StatelessWidget {
   const SentenceOrderScreen({
@@ -124,8 +125,7 @@ class _OrderBoard extends StatelessWidget {
                         perform(SentenceOrderRun.pieceAction(i)) == null
                         ? 0
                         : 1,
-                    feedback: Material(
-                      color: Colors.transparent,
+                    feedback: LiftedDrag(
                       child: Chip(label: Text(copy.sentenceOrderPiece(piece))),
                     ),
                     childWhenDragging: Opacity(

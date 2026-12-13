@@ -10940,5 +10940,15 @@
   "settingsEffectsHelp": "Celebrations and decorative motion. Game timing never changes.",
   "settingsEffectsFull": "Full",
   "settingsEffectsLight": "Light",
-  "settingsEffectsOff": "Off"
+  "settingsEffectsOff": "Off",
+  "resultPlayAgain": "Play again",
+  "comboCheer": "{count} in a row!",
+  "@comboCheer": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "firstTapHint": "Choose your answer to start"
 }

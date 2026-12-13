@@ -3442,5 +3442,8 @@
   "settingsEffectsHelp": "Ăn mừng và chuyển động trang trí. Thời gian trong trò không đổi.",
   "settingsEffectsFull": "Đầy đủ",
   "settingsEffectsLight": "Nhẹ",
-  "settingsEffectsOff": "Tắt"
+  "settingsEffectsOff": "Tắt",
+  "resultPlayAgain": "Chơi lại",
+  "comboCheer": "Đúng {count} câu liền!",
+  "firstTapHint": "Chọn đáp án để bắt đầu"
 }
