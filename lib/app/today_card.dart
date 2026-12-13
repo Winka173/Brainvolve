@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/design/finite_motion.dart';
 import '../core/design/game_thumbnail.dart';
 import '../core/platform/home_widget_sync.dart';
 import '../core/storage/game_history.dart';
@@ -221,7 +222,10 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
                         child: Stack(
                           fit: StackFit.expand,
                           children: [
-                            GameThumbnail(game: game, radius: 18),
+                            Breathe(
+                              delay: Duration(milliseconds: 220 * i),
+                              child: GameThumbnail(game: game, radius: 18),
+                            ),
                             if (i < activities.length && activities[i].closed)
                               DecoratedBox(
                                 decoration: BoxDecoration(

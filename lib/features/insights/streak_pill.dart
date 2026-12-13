@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/today_card.dart';
+import '../../core/design/finite_motion.dart';
 import '../../core/platform/home_widget_sync.dart';
 import '../../core/storage/game_history.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -158,10 +159,19 @@ class _StreakSheet extends StatelessWidget {
             Text(streak.doneToday ? copy.streakDoneToday : copy.streakAtRisk),
             if (streak.milestone case final m?) ...[
               const SizedBox(height: 12),
-              Chip(
-                avatar: const Icon(Icons.emoji_events_rounded, size: 18),
-                label: Text(copy.streakMilestone(m)),
-              ),
+              // Celebrate only on the day the milestone is reached.
+              if (streak.doneToday && streak.days == m)
+                CelebrationBurst(
+                  child: Chip(
+                    avatar: const Icon(Icons.emoji_events_rounded, size: 18),
+                    label: Text(copy.streakMilestone(m)),
+                  ),
+                )
+              else
+                Chip(
+                  avatar: const Icon(Icons.emoji_events_rounded, size: 18),
+                  label: Text(copy.streakMilestone(m)),
+                ),
             ],
             const SizedBox(height: 16),
             Text(
