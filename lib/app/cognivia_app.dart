@@ -949,6 +949,30 @@ class _Home extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 14),
+                  if (showTrainingSetup) ...[
+                    // First run: play before any questions.
+                    Card(
+                      color: theme.colorScheme.secondaryContainer,
+                      child: ListTile(
+                        contentPadding: const EdgeInsets.all(14),
+                        leading: SizedBox.square(
+                          dimension: 52,
+                          child: GameThumbnail(
+                            game: GameDefinition.addition,
+                            radius: 14,
+                          ),
+                        ),
+                        title: Text(
+                          copy.homeTryFirst,
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                        subtitle: Text(copy.homeTryFirstHelp),
+                        trailing: const Icon(Icons.play_circle_rounded),
+                        onTap: () => launch(GameDefinition.addition),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
                   TodayCard(
                     loadToday: loadToday,
                     recent: recent,

@@ -3432,5 +3432,7 @@
   "skillNotPlayed": "Bạn chưa chơi kỹ năng này.",
   "skillLevel": "{sessions} lượt · điểm trung bình trong ứng dụng {score}%",
   "premiumFreeThisWeek": "Miễn phí tuần này",
-  "premiumTryWeekly": "Chơi thử premium miễn phí: tuần này ai cũng chơi được {game}."
+  "premiumTryWeekly": "Chơi thử premium miễn phí: tuần này ai cũng chơi được {game}.",
+  "homeTryFirst": "Mới dùng? Chơi thử một trò 1 phút",
+  "homeTryFirstHelp": "Không cần trả lời câu hỏi trước. Cộng nhanh, bắt đầu bằng lượt tập."
 }

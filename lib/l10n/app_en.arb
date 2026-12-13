@@ -10930,5 +10930,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "homeTryFirst": "New here? Try a 1-minute game",
+  "homeTryFirstHelp": "No questions first. Quick Addition, starting with a practice round."
 }
