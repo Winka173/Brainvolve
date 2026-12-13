@@ -474,7 +474,7 @@ class PopOutArt extends StatefulWidget {
     super.key,
     required this.game,
     this.radius = 22,
-    this.lift = 12,
+    this.lift = 18,
   });
 
   final GameDefinition game;
