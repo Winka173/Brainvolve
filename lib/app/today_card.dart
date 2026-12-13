@@ -16,6 +16,9 @@ import '../core/design/mascot.dart';
 /// Lets home refresh its Today card when a pushed screen closes.
 final homeRouteObserver = RouteObserver<ModalRoute<void>>();
 
+/// The home Mind Garden button, where a seed lands after each activity.
+final gardenButtonKey = GlobalKey();
+
 /// Bumped by pull-to-refresh so home cards reload from storage.
 final homeRefreshTick = ValueNotifier<int>(0);
 
@@ -52,6 +55,8 @@ class TodayCard extends StatefulWidget {
 
 class _TodayCardState extends State<TodayCard> with RouteAware {
   DailyTrainingPlan? _plan;
+  final _ringKey = GlobalKey();
+  var _arrivals = 0;
   SkillAxis? _suggestion;
   var _loading = false;
 
@@ -88,6 +93,37 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
       final plan = await widget.loadToday(_now);
       final recent = await widget.recent();
       if (!mounted) return;
+      final before = _plan?.activities.where((a) => a.closed).length;
+      final after = plan.activities.where((a) => a.closed).length;
+      if (before != null && after > before) {
+        // The finished game's art flies back into the day's progress ring.
+        final game = plan.activities.lastWhere((a) => a.closed).game;
+        final size = MediaQuery.sizeOf(context);
+        flyTo(
+          context,
+          target: _ringKey,
+          from: Offset(size.width / 2, size.height * .7),
+          child: SizedBox.square(
+            dimension: 40,
+            child: GameThumbnail(game: game, radius: 10),
+          ),
+          onArrive: () {
+            if (!mounted) return;
+            setState(() => _arrivals++);
+            // Then a seed drops into the Mind Garden button.
+            flyTo(
+              context,
+              target: gardenButtonKey,
+              from: _ringCentre(),
+              child: const Icon(
+                Icons.spa_rounded,
+                color: Color(0xff16a34a),
+                size: 30,
+              ),
+            );
+          },
+        );
+      }
       GameThumbnail.precache(context, [
         for (final a in plan.activities) a.game,
       ]);
@@ -127,6 +163,13 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
       (a, b) => last[a]!.isBefore(last[b]!) ? a : b,
     );
     return _now.difference(last[oldest]!).inDays >= 3 ? oldest : null;
+  }
+
+  Offset _ringCentre() {
+    final box = _ringKey.currentContext?.findRenderObject() as RenderBox?;
+    return box == null || !box.hasSize
+        ? Offset.zero
+        : box.localToGlobal(box.size.center(Offset.zero));
   }
 
   String _greeting(AppLocalizations copy) => switch (_now.hour) {
@@ -225,7 +268,10 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
                       ],
                     ),
                   ),
-                  _Ring(done: closed, total: total),
+                  Bump(
+                    trigger: _arrivals,
+                    child: _Ring(key: _ringKey, done: closed, total: total),
+                  ),
                 ],
               ),
               const SizedBox(height: 4),
@@ -350,7 +396,7 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
 }
 
 class _Ring extends StatelessWidget {
-  const _Ring({required this.done, required this.total});
+  const _Ring({super.key, required this.done, required this.total});
 
   final int done;
   final int total;
@@ -380,11 +426,26 @@ class _Ring extends StatelessWidget {
                 ),
               ),
             ),
-            Text(
-              '$done/$total',
-              style: const TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.w800,
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  RollingNumber(
+                    value: done,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  Text(
+                    '/$total',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ],
               ),
             ),
           ],

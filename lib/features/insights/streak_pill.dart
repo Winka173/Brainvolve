@@ -23,6 +23,8 @@ class StreakPill extends StatefulWidget {
 class _StreakPillState extends State<StreakPill> with RouteAware {
   List<DateTime> _played = const [];
   StreakSummary? _streak;
+  final _pillKey = GlobalKey();
+  var _arrivals = 0;
 
   DateTime get _now => widget.now?.call() ?? DateTime.now();
 
@@ -59,6 +61,24 @@ class _StreakPillState extends State<StreakPill> with RouteAware {
       ];
       if (!mounted) return;
       final streak = computeStreak(played, _now);
+      final before = _streak?.days;
+      if (before != null && streak.days > before && mounted) {
+        // A new day counted: a flame flies in from the screen to the pill.
+        final size = MediaQuery.sizeOf(context);
+        flyTo(
+          context,
+          target: _pillKey,
+          from: Offset(size.width / 2, size.height * .6),
+          child: const Icon(
+            Icons.local_fire_department_rounded,
+            color: Color(0xffea580c),
+            size: 34,
+          ),
+          onArrive: () {
+            if (mounted) setState(() => _arrivals++);
+          },
+        );
+      }
       setState(() {
         _played = played;
         _streak = streak;
@@ -94,29 +114,42 @@ class _StreakPillState extends State<StreakPill> with RouteAware {
           builder: (_) =>
               _StreakSheet(streak: streak, played: _played, now: _now),
         ),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(
-            color: lit ? const Color(0xffffedd5) : const Color(0x1f9ca3af),
-            borderRadius: BorderRadius.circular(99),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                Icons.local_fire_department_rounded,
-                size: 20,
-                color: lit ? const Color(0xffea580c) : const Color(0xff9ca3af),
-              ),
-              const SizedBox(width: 4),
-              Text(
-                '${streak.days}',
-                style: TextStyle(
-                  fontWeight: FontWeight.w800,
-                  color: lit ? const Color(0xff9a3412) : null,
+        child: Bump(
+          trigger: _arrivals,
+          child: Container(
+            key: _pillKey,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: lit ? const Color(0xffffedd5) : const Color(0x1f9ca3af),
+              borderRadius: BorderRadius.circular(99),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // The flame sways when home opens and flares when today counts.
+                Bump(
+                  trigger: lit,
+                  child: Swing(
+                    amount: .22,
+                    child: Icon(
+                      Icons.local_fire_department_rounded,
+                      size: 20,
+                      color: lit
+                          ? const Color(0xffea580c)
+                          : const Color(0xff9ca3af),
+                    ),
+                  ),
                 ),
-              ),
-            ],
+                const SizedBox(width: 4),
+                RollingNumber(
+                  value: streak.days,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w800,
+                    color: lit ? const Color(0xff9a3412) : null,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

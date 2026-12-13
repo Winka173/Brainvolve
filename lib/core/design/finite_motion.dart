@@ -311,3 +311,124 @@ class PopShake extends StatelessWidget {
     );
   }
 }
+
+/// Flies [child] in an arc from [from] (global position) to the centre of
+/// [target], above everything, then calls [onArrive]. Skipped entirely when
+/// celebrations are off; [onArrive] still runs.
+void flyTo(
+  BuildContext context, {
+  required GlobalKey target,
+  required Offset from,
+  required Widget child,
+  VoidCallback? onArrive,
+  Duration duration = const Duration(milliseconds: 750),
+}) {
+  final overlay = Overlay.maybeOf(context, rootOverlay: true);
+  final box = target.currentContext?.findRenderObject() as RenderBox?;
+  if (overlay == null ||
+      box == null ||
+      !box.attached ||
+      !Motion.celebrate(context)) {
+    onArrive?.call();
+    return;
+  }
+  final to = box.localToGlobal(box.size.center(Offset.zero));
+  late OverlayEntry entry;
+  entry = OverlayEntry(
+    builder: (context) => TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: duration,
+      curve: Curves.easeInOutCubic,
+      onEnd: () {
+        entry.remove();
+        onArrive?.call();
+      },
+      builder: (context, t, child) {
+        // Quadratic arc that rises above both points.
+        final control = Offset(
+          (from.dx + to.dx) / 2,
+          math.min(from.dy, to.dy) - 120,
+        );
+        final a = Offset.lerp(from, control, t)!;
+        final b = Offset.lerp(control, to, t)!;
+        final p = Offset.lerp(a, b, t)!;
+        final scale = 1 + .4 * math.sin(t * math.pi) - .3 * t;
+        return Positioned(
+          left: p.dx - 20,
+          top: p.dy - 20,
+          child: IgnorePointer(
+            child: Transform.scale(scale: scale, child: child),
+          ),
+        );
+      },
+      child: SizedBox.square(dimension: 40, child: Center(child: child)),
+    ),
+  );
+  overlay.insert(entry);
+}
+
+/// A number whose digits roll up (or down) like a mechanical counter when it
+/// changes.
+class RollingNumber extends StatelessWidget {
+  const RollingNumber({super.key, required this.value, this.style});
+
+  final int value;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    final digits = '$value'.split('');
+    return Semantics(
+      label: '$value',
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final (i, d) in digits.indexed)
+            ClipRect(
+              child: AnimatedSwitcher(
+                duration: Motion.of(context, MotionToken.fastSpatial),
+                switchInCurve: Motion.curve(context, MotionToken.fastSpatial),
+                transitionBuilder: (child, animation) {
+                  final incoming = child.key == ValueKey('$i$d');
+                  return SlideTransition(
+                    position: Tween(
+                      begin: Offset(0, incoming ? 1 : -1),
+                      end: Offset.zero,
+                    ).animate(animation),
+                    child: child,
+                  );
+                },
+                child: Text(
+                  d,
+                  key: ValueKey('$i$d'),
+                  style: (style ?? const TextStyle()).copyWith(
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Scales up briefly whenever [trigger] changes, like a counter receiving
+/// something.
+class Bump extends StatelessWidget {
+  const Bump({super.key, required this.trigger, required this.child});
+
+  final Object trigger;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+    key: ValueKey(trigger),
+    tween: Tween(begin: Motion.still(context) ? 1 : 1.3, end: 1),
+    duration: Motion.of(context, MotionToken.spatial),
+    curve: Motion.curve(context, MotionToken.spatial),
+    builder: (context, s, child) => Transform.scale(scale: s, child: child),
+    child: child,
+  );
+}

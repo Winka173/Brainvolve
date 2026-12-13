@@ -892,11 +892,45 @@ class _Comparison extends StatelessWidget {
             runSpacing: 6,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Text(
-                diff == 0
-                    ? copy.resultSameAsLast
-                    : copy.resultVsLast(diff > 0 ? '+$diff' : '$diff'),
-                style: TextStyle(color: color, fontWeight: FontWeight.w700),
+              Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Text(
+                    diff == 0
+                        ? copy.resultSameAsLast
+                        : copy.resultVsLast(diff > 0 ? '+$diff' : '$diff'),
+                    style: TextStyle(color: color, fontWeight: FontWeight.w700),
+                  ),
+                  // A small "+N" rises and fades above an improvement.
+                  if (diff > 0 && Motion.celebrate(context))
+                    Positioned(
+                      right: -6,
+                      top: -4,
+                      child: IgnorePointer(
+                        child: TweenAnimationBuilder<double>(
+                          tween: Tween(begin: 0, end: 1),
+                          duration: const Duration(milliseconds: 1100),
+                          builder: (context, t, child) => Transform.translate(
+                            offset: Offset(0, -26 * t),
+                            child: Opacity(
+                              opacity: (1 - t).clamp(0, 1),
+                              child: child,
+                            ),
+                          ),
+                          child: ExcludeSemantics(
+                            child: Text(
+                              '+$diff',
+                              style: TextStyle(
+                                color: color,
+                                fontWeight: FontWeight.w900,
+                                fontSize: 18,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
               ),
               if (best)
                 CelebrationBurst(

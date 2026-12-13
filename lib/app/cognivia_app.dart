@@ -106,8 +106,8 @@ import '../features/purchases/paywall_screen.dart';
 import '../features/purchases/premium_access.dart';
 import '../games/framework/seeded_random.dart';
 import 'premium_games.dart';
-import '../features/insights/achievements_screen.dart';
 import '../features/insights/streak_pill.dart';
+import 'achievements_button.dart';
 import 'skill_carousel.dart';
 import 'today_card.dart';
 import '../core/audio/game_music.dart';
@@ -1112,22 +1112,14 @@ class _Home extends StatelessWidget {
                       spacing: 8,
                       runSpacing: 8,
                       children: [
-                        FilledButton.tonalIcon(
-                          onPressed: () => Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (_) =>
-                                  AchievementsScreen(history: allHistory),
-                            ),
-                          ),
-                          icon: const Icon(Icons.emoji_events_outlined),
-                          label: Text(copy.achievementsTitle),
-                        ),
+                        AchievementsButton(history: allHistory),
                         FilledButton.tonalIcon(
                           onPressed: () => openHistory(context),
                           icon: const Icon(Icons.history_rounded),
                           label: Text(copy.historyTitle),
                         ),
                         FilledButton.tonalIcon(
+                          key: gardenButtonKey,
                           onPressed: () => openGarden(context),
                           icon: const Icon(Icons.yard_outlined),
                           label: Text(copy.gardenTitle),
