@@ -197,29 +197,37 @@ class _CogniviaAppState extends State<CogniviaApp> {
       return;
     }
     const actions = QuickActions();
-    actions.initialize((type) {
-      final context = _navigator.currentContext;
-      if (context == null) return;
-      final page = switch (type) {
-        'daily' => _dailyPage(),
-        'challenge' when widget.dailyChallengeStore != null =>
-          DailyChallengeScreen(
-            store: widget.dailyChallengeStore!,
-            openGame: _screenForGame,
-          ),
-        _ => null,
-      };
-      if (page != null) _push(context, page);
-    });
+    // Shortcuts are optional: a missing plugin (tests, some devices) is fine.
+    actions
+        .initialize((type) {
+          final context = _navigator.currentContext;
+          if (context == null) return;
+          final page = switch (type) {
+            'daily' => _dailyPage(),
+            'challenge' when widget.dailyChallengeStore != null =>
+              DailyChallengeScreen(
+                store: widget.dailyChallengeStore!,
+                openGame: _screenForGame,
+              ),
+            _ => null,
+          };
+          if (page != null) _push(context, page);
+        })
+        .catchError((Object _) {});
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final context = _navigator.currentContext;
       if (context == null) return;
       final copy = AppLocalizations.of(context);
-      actions.setShortcutItems([
-        ShortcutItem(type: 'daily', localizedTitle: copy.dailyTitle),
-        if (widget.dailyChallengeStore != null)
-          ShortcutItem(type: 'challenge', localizedTitle: copy.challengeTitle),
-      ]);
+      actions
+          .setShortcutItems([
+            ShortcutItem(type: 'daily', localizedTitle: copy.dailyTitle),
+            if (widget.dailyChallengeStore != null)
+              ShortcutItem(
+                type: 'challenge',
+                localizedTitle: copy.challengeTitle,
+              ),
+          ])
+          .catchError((Object _) {});
     });
   }
 
