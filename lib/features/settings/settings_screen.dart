@@ -5,6 +5,7 @@ import '../../core/audio/feedback_cue.dart';
 import '../../core/storage/app_settings.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'settings_controller.dart';
+import '../../core/audio/haptics.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({
@@ -115,6 +116,21 @@ class SettingsScreen extends StatelessWidget {
                             : (value) => controller.change(
                                 SettingsChange(reduceMotion: value),
                               ),
+                      ),
+                    ),
+                    Card(
+                      margin: const EdgeInsets.only(bottom: 10),
+                      child: ValueListenableBuilder(
+                        valueListenable: hapticsEnabled,
+                        builder: (context, on, _) => SwitchListTile(
+                          title: Text(copy.settingsHaptics),
+                          subtitle: Text(copy.settingsHapticsHelp),
+                          value: on,
+                          onChanged: (value) {
+                            hapticsEnabled.value = value;
+                            if (value) Haptics.selection();
+                          },
+                        ),
                       ),
                     ),
                     Card(

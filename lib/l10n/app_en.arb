@@ -10768,5 +10768,7 @@
         "type": "int"
       }
     }
-  }
+  },
+  "settingsHaptics": "Vibration",
+  "settingsHapticsHelp": "A light tap for right answers and a firmer one for misses. Your device's own vibration setting still applies."
 }

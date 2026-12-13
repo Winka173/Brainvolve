@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import 'app/cognivia_app.dart';
+import 'core/audio/haptics.dart';
 import 'core/storage/backup_files_native.dart'
     if (dart.library.js_interop) 'core/storage/backup_files_web.dart';
 import 'core/storage/memory_sql_store.dart';
@@ -13,6 +14,12 @@ import 'core/storage/progress_database_native.dart'
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   final store = MemorySqlStore.open(openProgressDatabase);
+  store.loadAppFlag('haptics').then((value) {
+    hapticsEnabled.value = value ?? true;
+    hapticsEnabled.addListener(
+      () => store.saveAppFlag('haptics', hapticsEnabled.value),
+    );
+  });
   final mobile =
       !kIsWeb &&
       (defaultTargetPlatform == TargetPlatform.android ||

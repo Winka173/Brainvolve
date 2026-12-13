@@ -52,6 +52,29 @@ mixin _CompletedGameHistoryStore
         );
       });
 
+  /// A small yes/no preference kept in `app_state`, e.g. haptics.
+  Future<bool?> loadAppFlag(String key) async {
+    final db = await _connect();
+    final row = await db
+        .customSelect(
+          'SELECT value FROM app_state WHERE key = ?',
+          variables: [Variable<String>('flag.$key')],
+        )
+        .getSingleOrNull();
+    final value = row == null ? null : jsonDecode(row.read<String>('value'));
+    return value is bool ? value : null;
+  }
+
+  Future<void> saveAppFlag(String key, bool value) => _transaction((db) async {
+    await db.customStatement(
+      '''
+      INSERT INTO app_state (key, value) VALUES (?, ?)
+      ON CONFLICT (key) DO UPDATE SET value = excluded.value
+      ''',
+      ['flag.$key', jsonEncode(value)],
+    );
+  });
+
   @override
   Future<PremiumEntitlement?> loadEntitlement() async {
     final db = await _connect();

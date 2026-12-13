@@ -3390,5 +3390,7 @@
   "streakCalendarLabel": "Đã chơi {count} ngày trong 12 tuần qua",
   "streakRestRule": "Mỗi tuần, tối đa 2 ngày bỏ lỡ được tính là ngày nghỉ và vẫn giữ chuỗi. Ngày nghỉ còn lại tuần này: {count}.",
   "streakNext": "Còn {left} ngày nữa tới mốc {target} ngày.",
-  "comboLabel": "Đúng {count} câu liên tiếp"
+  "comboLabel": "Đúng {count} câu liên tiếp",
+  "settingsHaptics": "Rung",
+  "settingsHapticsHelp": "Rung nhẹ khi đúng, rung mạnh hơn khi sai. Cài đặt rung của thiết bị vẫn được áp dụng."
 }

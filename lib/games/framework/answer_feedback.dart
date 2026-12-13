@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
+import '../../core/audio/haptics.dart';
 import '../../core/design/skill_palette.dart';
 import '../../l10n/generated/app_localizations.dart';
 
@@ -44,11 +44,7 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
     if (widget.reviewing && !old.reviewing) {
       _wasCorrect = widget.correct;
       _combo = widget.correct ? _combo + 1 : 0;
-      if (widget.correct) {
-        HapticFeedback.lightImpact();
-      } else {
-        HapticFeedback.mediumImpact();
-      }
+      widget.correct ? Haptics.success() : Haptics.miss();
       if (!MediaQuery.disableAnimationsOf(context)) _hit.forward(from: 0);
     }
   }
