@@ -234,10 +234,15 @@ class _Sparks extends CustomPainter {
   bool shouldRepaint(_Sparks old) => old.t != t || old.color != color;
 }
 
+/// Global centre of the right option's mark this round, so a wrong pick can
+/// point to it.
+final _answerCentre = ValueNotifier<Offset?>(null);
+
 /// Marks answer options once a round is graded: the right option gets a
-/// green outline and tick, a wrong pick a red outline and cross, so the
-/// player sees the right answer straight away. Both are also announced.
-class ChoiceMark extends StatelessWidget {
+/// green outline and tick and pops up for a moment; a wrong pick gets a red
+/// outline and cross, and an arrow travels from it to the right option.
+/// Both are also announced.
+class ChoiceMark extends StatefulWidget {
   const ChoiceMark({
     super.key,
     required this.reviewing,
@@ -252,42 +257,159 @@ class ChoiceMark extends StatelessWidget {
   final Widget child;
 
   @override
+  State<ChoiceMark> createState() => _ChoiceMarkState();
+}
+
+class _ChoiceMarkState extends State<ChoiceMark> {
+  @override
+  void didUpdateWidget(ChoiceMark old) {
+    super.didUpdateWidget(old);
+    if (!widget.reviewing && old.reviewing) _answerCentre.value = null;
+  }
+
+  void _publish() {
+    if (!widget.reviewing || !widget.answer || !mounted) return;
+    final box = context.findRenderObject() as RenderBox?;
+    if (box == null || !box.attached || !box.hasSize) return;
+    _answerCentre.value = box.localToGlobal(box.size.center(Offset.zero));
+  }
+
+  @override
   Widget build(BuildContext context) {
-    if (!reviewing || (!answer && !chosen)) return child;
+    final answer = widget.answer, chosen = widget.chosen;
+    if (!widget.reviewing || (!answer && !chosen)) return widget.child;
+    if (answer) WidgetsBinding.instance.addPostFrameCallback((_) => _publish());
     final copy = AppLocalizations.of(context);
     final color = answer
         ? const Color(0xff15803d)
         : Theme.of(context).colorScheme.error;
-    return Semantics(
-      value: answer ? copy.choiceMarkRight : copy.choiceMarkYours,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          DecoratedBox(
-            position: DecorationPosition.foreground,
-            decoration: BoxDecoration(
-              border: Border.all(color: color, width: 3),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: child,
+    final still = Motion.still(context);
+    Widget marked = Stack(
+      clipBehavior: Clip.none,
+      children: [
+        DecoratedBox(
+          position: DecorationPosition.foreground,
+          decoration: BoxDecoration(
+            border: Border.all(color: color, width: 3),
+            borderRadius: BorderRadius.circular(14),
           ),
-          Positioned(
-            top: -8,
-            right: -8,
-            child: ExcludeSemantics(
-              child: CircleAvatar(
-                radius: 11,
-                backgroundColor: color,
-                child: Icon(
-                  answer ? Icons.check_rounded : Icons.close_rounded,
-                  size: 15,
-                  color: Colors.white,
-                ),
+          child: widget.child,
+        ),
+        Positioned(
+          top: -8,
+          right: -8,
+          child: ExcludeSemantics(
+            child: CircleAvatar(
+              radius: 11,
+              backgroundColor: color,
+              child: Icon(
+                answer ? Icons.check_rounded : Icons.close_rounded,
+                size: 15,
+                color: Colors.white,
               ),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
+    );
+    if (answer && !still) {
+      // The right option hops up above the others, then lands.
+      marked = TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: 1),
+        duration: const Duration(milliseconds: 420),
+        builder: (context, t, child) {
+          final hop = math.sin(t * math.pi);
+          return Transform.translate(
+            offset: Offset(0, -8 * hop),
+            child: Transform.scale(scale: 1 + .06 * hop, child: child),
+          );
+        },
+        child: marked,
+      );
+    }
+    if (chosen && !answer && !still) {
+      marked = ValueListenableBuilder<Offset?>(
+        valueListenable: _answerCentre,
+        builder: (context, target, child) => target == null
+            ? child!
+            : TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0, end: 1),
+                duration: const Duration(milliseconds: 520),
+                curve: Curves.easeOutCubic,
+                builder: (context, t, child) => CustomPaint(
+                  foregroundPainter: _PointerArrow(
+                    context: context,
+                    target: target,
+                    t: t,
+                    color: const Color(0xff15803d),
+                  ),
+                  child: child,
+                ),
+                child: child,
+              ),
+        child: marked,
+      );
+    }
+    return Semantics(
+      value: answer ? copy.choiceMarkRight : copy.choiceMarkYours,
+      child: marked,
     );
   }
+}
+
+/// A curved arrow from the wrong pick toward the right option, drawn
+/// outside the pick's own bounds.
+class _PointerArrow extends CustomPainter {
+  _PointerArrow({
+    required this.context,
+    required this.target,
+    required this.t,
+    required this.color,
+  });
+
+  final BuildContext context;
+  final Offset target;
+  final double t;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final box = context.findRenderObject() as RenderBox?;
+    if (box == null || !box.attached) return;
+    final start = size.center(Offset.zero);
+    final end = box.globalToLocal(target);
+    if ((end - start).distance < 24) return;
+    final mid = Offset.lerp(start, end, .5)! + Offset(0, -36);
+    final path = Path()
+      ..moveTo(start.dx, start.dy)
+      ..quadraticBezierTo(mid.dx, mid.dy, end.dx, end.dy);
+    final metric = path.computeMetrics().first;
+    final drawn = metric.extractPath(0, metric.length * t);
+    final paint = Paint()
+      ..color = color.withValues(alpha: .85)
+      ..strokeWidth = 3
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    canvas.drawPath(drawn, paint);
+    final tip = metric.getTangentForOffset(metric.length * t);
+    if (tip != null && t > .2) {
+      final dir = tip.vector;
+      final left = Offset(-dir.dy, dir.dx);
+      final head = Path()
+        ..moveTo(tip.position.dx, tip.position.dy)
+        ..lineTo(
+          tip.position.dx - dir.dx * 10 + left.dx * 6,
+          tip.position.dy - dir.dy * 10 + left.dy * 6,
+        )
+        ..lineTo(
+          tip.position.dx - dir.dx * 10 - left.dx * 6,
+          tip.position.dy - dir.dy * 10 - left.dy * 6,
+        )
+        ..close();
+      canvas.drawPath(head, Paint()..color = color);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_PointerArrow old) => old.t != t || old.target != target;
 }

@@ -4,6 +4,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import 'tower_hanoi_rules.dart';
 import 'tower_hanoi_session.dart';
+import '../../core/design/motion.dart';
 
 class TowerOfHanoiScreen extends StatelessWidget {
   const TowerOfHanoiScreen({
@@ -59,6 +60,8 @@ class _HanoiBoard extends StatefulWidget {
 class _HanoiBoardState extends State<_HanoiBoard> {
   int? _selected;
   bool _illegal = false;
+  int? _landed;
+  var _landTick = 0;
 
   void _pick(int column) {
     final run = widget.run;
@@ -79,6 +82,8 @@ class _HanoiBoardState extends State<_HanoiBoard> {
     setState(() {
       _selected = null;
       _illegal = false;
+      _landed = column;
+      _landTick++;
     });
     widget.act?.call(HanoiRun.command(source, column));
   }
@@ -218,22 +223,30 @@ class _HanoiBoardState extends State<_HanoiBoard> {
                       spacing: 3,
                       children: [
                         for (final disk in disks.reversed)
-                          Container(
-                            width: bounds.maxWidth * (0.34 + 0.122 * disk),
-                            height: 22,
-                            decoration: BoxDecoration(
-                              color: ink,
-                              borderRadius: BorderRadius.circular(5),
-                            ),
-                            alignment: Alignment.center,
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                '$disk',
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.bold,
-                                  color: background,
+                          _DiskMotion(
+                            // The top disk lifts while its peg is chosen and
+                            // drops in with a bounce on its new peg.
+                            lifted: selected && disk == disks.last,
+                            landing: _landed == index && disk == disks.last
+                                ? _landTick
+                                : null,
+                            child: Container(
+                              width: bounds.maxWidth * (0.34 + 0.122 * disk),
+                              height: 22,
+                              decoration: BoxDecoration(
+                                color: ink,
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                              alignment: Alignment.center,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  '$disk',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.bold,
+                                    color: background,
+                                  ),
                                 ),
                               ),
                             ),
@@ -248,6 +261,39 @@ class _HanoiBoardState extends State<_HanoiBoard> {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _DiskMotion extends StatelessWidget {
+  const _DiskMotion({
+    required this.lifted,
+    required this.landing,
+    required this.child,
+  });
+
+  final bool lifted;
+  final int? landing;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (Motion.still(context)) return child;
+    final lift = AnimatedSlide(
+      offset: Offset(0, lifted ? -.8 : 0),
+      duration: Motion.of(context, MotionToken.fastSpatial),
+      curve: Motion.curve(context, MotionToken.fastSpatial),
+      child: child,
+    );
+    if (landing == null) return lift;
+    return TweenAnimationBuilder<double>(
+      key: ValueKey(landing),
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 420),
+      curve: Curves.bounceOut,
+      builder: (context, t, child) =>
+          Transform.translate(offset: Offset(0, -46 * (1 - t)), child: child),
+      child: lift,
     );
   }
 }

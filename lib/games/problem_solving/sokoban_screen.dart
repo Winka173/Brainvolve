@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
@@ -8,6 +10,7 @@ import '../framework/choice_training_screen.dart';
 import 'sokoban_rules.dart';
 import 'sokoban_session.dart';
 import '../../core/design/motion.dart';
+import '../../core/audio/haptics.dart';
 
 class SokobanScreen extends StatelessWidget {
   const SokobanScreen({
@@ -314,11 +317,21 @@ class _SwipeMovesState extends State<SwipeMoves>
     final flick = v.distance > 900;
     if (d.distance >= SwipeMoves.minDistance || flick) {
       final basis = d.distance >= SwipeMoves.minDistance ? d : v;
-      widget.onMove(
-        basis.dx.abs() > basis.dy.abs()
-            ? (basis.dx > 0 ? Move.right : Move.left)
-            : (basis.dy > 0 ? Move.down : Move.up),
-      );
+      final move = basis.dx.abs() > basis.dy.abs()
+          ? (basis.dx > 0 ? Move.right : Move.left)
+          : (basis.dy > 0 ? Move.down : Move.up);
+      widget.onMove(move);
+      Haptics.selection();
+      // A short knock in the move's direction, then a spring back.
+      if (!Motion.still(context)) {
+        _axis = switch (move) {
+          Move.right => const Offset(1, 0),
+          Move.left => const Offset(-1, 0),
+          Move.down => const Offset(0, 1),
+          Move.up => const Offset(0, -1),
+        };
+        _pull.value = math.max(_pull.value, 8);
+      }
     }
     final along = _axis == Offset.zero
         ? 0.0

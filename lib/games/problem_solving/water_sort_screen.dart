@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../core/audio/feedback_audio.dart';
@@ -16,6 +18,7 @@ import 'water_sort_session.dart';
 import 'water_sort_tube.dart';
 import '../../core/design/finite_motion.dart';
 import '../../core/audio/haptics.dart';
+import '../../core/design/motion.dart';
 
 enum _Stage { setup, puzzle, paused, result }
 
@@ -48,6 +51,8 @@ class _WaterSortScreenState
   _Stage _stage = _Stage.setup;
   WaterRun? _run;
   int? _selected;
+  ({int from, int to})? _pour;
+  var _pourTick = 0;
   _Notice? _notice;
   int _transferred = 0;
   bool _practice = false;
@@ -181,6 +186,10 @@ class _WaterSortScreenState
         setState(() => _notice = _Notice.blocked);
         FeedbackAudio.outcome(context, correct: false);
       } else {
+        setState(() {
+          _pour = move;
+          _pourTick++;
+        });
         _act(WaterAction.pour(move));
       }
       return;
@@ -568,67 +577,72 @@ class _WaterSortScreenState
               runSpacing: 9,
               children: [
                 for (final (index, tube) in board.tubes.indexed)
-                  SizedBox(
-                    width: width,
-                    // Drag one tube onto another to pour; taps still work.
-                    child: DragTarget<int>(
-                      onWillAcceptWithDetails: (d) {
-                        if (d.data == index) return false;
-                        Haptics.selection();
-                        return true;
-                      },
-                      onAcceptWithDetails: (d) {
-                        if (_selected != d.data) {
-                          _selected = null;
-                          _pick(d.data);
-                        }
-                        _pick(index);
-                      },
-                      builder: (context, hovering, _) => Draggable<int>(
-                        data: index,
-                        maxSimultaneousDrags:
-                            solved ||
-                                storageLocked ||
-                                _pending != null ||
-                                _atLimit ||
-                                tube.isEmpty
-                            ? 0
-                            : 1,
-                        feedback: LiftedDrag(
-                          child: SizedBox(
-                            width: width,
+                  _PourTilt(
+                    key: ValueKey('pour-$index'),
+                    tick: _pour?.from == index ? _pourTick : null,
+                    toRight: (_pour?.to ?? 0) > index,
+                    child: SizedBox(
+                      width: width,
+                      // Drag one tube onto another to pour; taps still work.
+                      child: DragTarget<int>(
+                        onWillAcceptWithDetails: (d) {
+                          if (d.data == index) return false;
+                          Haptics.selection();
+                          return true;
+                        },
+                        onAcceptWithDetails: (d) {
+                          if (_selected != d.data) {
+                            _selected = null;
+                            _pick(d.data);
+                          }
+                          _pick(index);
+                        },
+                        builder: (context, hovering, _) => Draggable<int>(
+                          data: index,
+                          maxSimultaneousDrags:
+                              solved ||
+                                  storageLocked ||
+                                  _pending != null ||
+                                  _atLimit ||
+                                  tube.isEmpty
+                              ? 0
+                              : 1,
+                          feedback: LiftedDrag(
+                            child: SizedBox(
+                              width: width,
+                              child: WaterTube(
+                                index: index,
+                                volume: tube,
+                                capacity: board.capacity,
+                                selected: true,
+                                onPress: null,
+                              ),
+                            ),
+                          ),
+                          childWhenDragging: Opacity(
+                            opacity: .35,
                             child: WaterTube(
                               index: index,
                               volume: tube,
                               capacity: board.capacity,
-                              selected: true,
+                              selected: false,
                               onPress: null,
                             ),
                           ),
-                        ),
-                        childWhenDragging: Opacity(
-                          opacity: .35,
                           child: WaterTube(
+                            key: ValueKey('water-tube-$index'),
                             index: index,
                             volume: tube,
                             capacity: board.capacity,
-                            selected: false,
-                            onPress: null,
+                            selected: _selected == index || hovering.isNotEmpty,
+                            onPress:
+                                solved ||
+                                    storageLocked ||
+                                    _pending != null ||
+                                    _atLimit
+                                ? null
+                                : () => _pick(index),
                           ),
-                        ),
-                        child: WaterTube(
-                          key: ValueKey('water-tube-$index'),
-                          index: index,
-                          volume: tube,
-                          capacity: board.capacity,
-                          selected: _selected == index || hovering.isNotEmpty,
-                          onPress:
-                              solved ||
-                                  storageLocked ||
-                                  _pending != null ||
-                                  _atLimit
-                              ? null
-                              : () => _pick(index),
                         ),
                       ),
                     ),
@@ -730,6 +744,43 @@ class _WaterSortScreenState
           child: Text(copy.changeDifficulty),
         ),
       ],
+    );
+  }
+}
+
+/// The pouring tube lifts and tips toward the tube it pours into, then
+/// settles back.
+class _PourTilt extends StatelessWidget {
+  const _PourTilt({
+    super.key,
+    required this.tick,
+    required this.toRight,
+    required this.child,
+  });
+
+  final int? tick;
+  final bool toRight;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (tick == null || Motion.still(context)) return child;
+    return TweenAnimationBuilder<double>(
+      key: ValueKey(tick),
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 520),
+      builder: (context, t, child) {
+        final arc = math.sin(t * math.pi);
+        return Transform.translate(
+          offset: Offset(0, -16 * arc),
+          child: Transform.rotate(
+            angle: (toRight ? 1 : -1) * .45 * arc,
+            alignment: Alignment.topCenter,
+            child: child,
+          ),
+        );
+      },
+      child: child,
     );
   }
 }
