@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/storage/game_history.dart';
 import '../../games/framework/game_definition.dart';
 
 /// One strong hue per skill, used on game cards, play backgrounds and charts.
@@ -45,6 +46,7 @@ class GameSkillScope extends InheritedWidget {
     super.key,
     required this.skill,
     this.game,
+    this.history,
     required super.child,
   });
 
@@ -52,6 +54,13 @@ class GameSkillScope extends InheritedWidget {
 
   /// The game being played, when known, for its illustration.
   final GameDefinition? game;
+
+  /// Latest finished sessions of this game, newest first, for comparisons.
+  final Future<List<HistoryEntry>> Function()? history;
+
+  static Future<List<HistoryEntry>> Function()? historyOf(
+    BuildContext context,
+  ) => context.getInheritedWidgetOfExactType<GameSkillScope>()?.history;
 
   static GameDefinition? gameOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<GameSkillScope>()?.game;

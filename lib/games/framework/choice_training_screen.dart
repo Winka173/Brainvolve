@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -11,6 +12,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../core/design/game_thumbnail.dart';
 import 'answer_feedback.dart';
 import '../../core/design/skill_palette.dart';
+import '../../core/storage/game_history.dart';
 import 'active_training_clock.dart';
 import 'choice_run.dart';
 import 'seeded_random.dart';
@@ -727,10 +729,118 @@ class _ResultCard extends StatelessWidget {
               padding: const EdgeInsets.only(top: 2),
               child: Text(line, style: TextStyle(color: foreground)),
             ),
+          if (GameSkillScope.historyOf(context) case final load?)
+            FutureBuilder(
+              future: load(),
+              builder: (context, snapshot) => _Comparison(
+                points: points,
+                history: snapshot.data ?? const [],
+                color: foreground,
+              ),
+            ),
         ],
       ),
     );
   }
+}
+
+/// Compares this result with the player's own earlier sessions of the
+/// game: the change since last time, a personal-best badge and a small line
+/// of the latest scores. Only sessions on the same scale are compared.
+class _Comparison extends StatelessWidget {
+  const _Comparison({
+    required this.points,
+    required this.history,
+    required this.color,
+  });
+
+  final int points;
+  final List<HistoryEntry> history;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final shares = [
+      for (final e in history)
+        if (e.maximum == 100) e.score,
+    ];
+    // The newest entry is this session once it has been saved.
+    final earlier = shares.length > 1 ? shares.sublist(1) : const <int>[];
+    if (earlier.isEmpty) return const SizedBox.shrink();
+    final diff = points - earlier.first;
+    final best = points > earlier.reduce(math.max);
+    final line = shares.take(10).toList().reversed.toList();
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                diff == 0
+                    ? copy.resultSameAsLast
+                    : copy.resultVsLast(diff > 0 ? '+$diff' : '$diff'),
+                style: TextStyle(color: color, fontWeight: FontWeight.w700),
+              ),
+              if (best)
+                Chip(
+                  avatar: const Icon(Icons.star_rounded, size: 18),
+                  label: Text(copy.resultPersonalBest),
+                  visualDensity: VisualDensity.compact,
+                ),
+            ],
+          ),
+          if (line.length >= 3) ...[
+            const SizedBox(height: 6),
+            Semantics(
+              label: copy.resultTrendLabel(line.length, line.join(', ')),
+              excludeSemantics: true,
+              child: SizedBox(
+                height: 36,
+                width: double.infinity,
+                child: CustomPaint(painter: _Sparkline(line, color)),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _Sparkline extends CustomPainter {
+  _Sparkline(this.values, this.color);
+
+  final List<int> values;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final step = size.width / (values.length - 1);
+    Offset at(int i) =>
+        Offset(i * step, size.height - size.height * values[i] / 100);
+    final path = Path()..moveTo(at(0).dx, at(0).dy);
+    for (var i = 1; i < values.length; i++) {
+      path.lineTo(at(i).dx, at(i).dy);
+    }
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..strokeCap = StrokeCap.round,
+    );
+    canvas.drawCircle(at(values.length - 1), 4, Paint()..color = color);
+  }
+
+  @override
+  bool shouldRepaint(_Sparkline old) => old.values != values;
 }
 
 class ChoiceHeading extends StatelessWidget {

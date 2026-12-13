@@ -10878,5 +10878,26 @@
       }
     }
   },
-  "premiumManage": "Manage subscription"
+  "premiumManage": "Manage subscription",
+  "resultVsLast": "{diff} vs last time",
+  "@resultVsLast": {
+    "placeholders": {
+      "diff": {
+        "type": "String"
+      }
+    }
+  },
+  "resultSameAsLast": "Same as last time",
+  "resultPersonalBest": "Personal best",
+  "resultTrendLabel": "Last {count} scores: {scores}",
+  "@resultTrendLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "scores": {
+        "type": "String"
+      }
+    }
+  }
 }

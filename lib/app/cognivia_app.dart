@@ -564,6 +564,10 @@ class _CogniviaAppState extends State<CogniviaApp> {
       GameSkillScope(
         skill: game.primary,
         game: game,
+        history: () async => (await widget.historyStore.completedHistory(
+          game: game,
+          limit: 11,
+        )).entries,
         child: _gameScreen(game, seed: seed, timed: timed),
       );
 

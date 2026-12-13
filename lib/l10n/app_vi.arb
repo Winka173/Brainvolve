@@ -3421,5 +3421,9 @@
   "premiumFreeStays": "25 trò miễn phí luôn miễn phí: không quảng cáo, không giới hạn mỗi ngày và không cần tài khoản.",
   "resultShare": "Chia sẻ",
   "resultShareText": "Mình đạt {points}/100 ở trò {game} trên Cognivia (điểm trong ứng dụng).",
-  "premiumManage": "Quản lý gói đăng ký"
+  "premiumManage": "Quản lý gói đăng ký",
+  "resultVsLast": "{diff} so với lần trước",
+  "resultSameAsLast": "Bằng lần trước",
+  "resultPersonalBest": "Kỷ lục cá nhân",
+  "resultTrendLabel": "{count} điểm gần nhất: {scores}"
 }
