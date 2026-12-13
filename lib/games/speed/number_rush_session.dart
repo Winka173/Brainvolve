@@ -154,7 +154,7 @@ final class NumberRushSession
     final time = _checkedTime(measuredMs);
     final run = replay();
     final expired =
-        run.timed && run.showing && time >= run.shownAt + run.problem.windowMs;
+        run.timed && run.showing && time >= run.shownAt + run.windowMs;
     final action = expired && run.canApply(requested)
         ? NumberRushRun.expireAction
         : requested;

@@ -43,11 +43,11 @@ class TimedChoicePace extends StatelessWidget {
             for (final value in TimedChoiceMode.values)
               ChoiceChip(
                 selected: mode == value,
-                label: Text(
-                  value == TimedChoiceMode.untimed
-                      ? copy.historySelfPaced
-                      : copy.historyTimed,
-                ),
+                label: Text(switch (value) {
+                  TimedChoiceMode.untimed => copy.historySelfPaced,
+                  TimedChoiceMode.timed => copy.historyTimed,
+                  TimedChoiceMode.extended => copy.historyTimedExtended,
+                }),
                 onSelected: locked ? null : (_) => onChanged(value),
               ),
           ],
@@ -89,7 +89,7 @@ List<Widget> timedChoiceBoard<T extends TimedTrial>(
     else ...[
       Text(
         run.timed
-            ? copy.timedChoiceTimedHelp(run.problem.windowMs / 1000)
+            ? copy.timedChoiceTimedHelp(run.windowMs / 1000)
             : copy.timedChoiceUntimedHelp,
       ),
       const SizedBox(height: 8),

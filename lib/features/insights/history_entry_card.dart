@@ -22,6 +22,7 @@ String? historyVariantLabel(AppLocalizations copy, HistoryEntry entry) =>
       HistoryVariant.visualPitchCues => copy.soundMemoryVisual,
       HistoryVariant.continuousTracking => copy.movingTargetMotion,
       HistoryVariant.stepTracking => copy.movingTargetSteps,
+      HistoryVariant.extendedTime => copy.historyTimedExtended,
       HistoryVariant.regular when entry.game == GameDefinition.color =>
         copy.historyInkOnly,
       HistoryVariant.regular => null,

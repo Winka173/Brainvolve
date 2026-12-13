@@ -775,56 +775,56 @@ mixin _CompletedGameHistoryStore
         final session = _colorRushSessions._decodeRow(row);
         return (
           score: session.replay().points,
-          timed: session.mode == TimedChoiceMode.timed,
+          timed: session.mode != TimedChoiceMode.untimed,
         );
       }(),
       GameDefinition.rapidSorting => () {
         final session = _rapidSortingSessions._decodeRow(row);
         return (
           score: session.replay().points,
-          timed: session.mode == TimedChoiceMode.timed,
+          timed: session.mode != TimedChoiceMode.untimed,
         );
       }(),
       GameDefinition.symbolSprint => () {
         final session = _symbolSprintSessions._decodeRow(row);
         return (
           score: session.replay().points,
-          timed: session.mode == TimedChoiceMode.timed,
+          timed: session.mode != TimedChoiceMode.untimed,
         );
       }(),
       GameDefinition.flashCompare => () {
         final session = _flashCompareSessions._decodeRow(row);
         return (
           score: session.replay().points,
-          timed: session.mode == TimedChoiceMode.timed,
+          timed: session.mode != TimedChoiceMode.untimed,
         );
       }(),
       GameDefinition.speedDecision => () {
         final session = _speedDecisionSessions._decodeRow(row);
         return (
           score: session.replay().points,
-          timed: session.mode == TimedChoiceMode.timed,
+          timed: session.mode != TimedChoiceMode.untimed,
         );
       }(),
       GameDefinition.numberRush => () {
         final session = _numberRushSessions._decodeRow(row);
         return (
           score: session.replay().points,
-          timed: session.mode == TimedChoiceMode.timed,
+          timed: session.mode != TimedChoiceMode.untimed,
         );
       }(),
       GameDefinition.directionRush => () {
         final session = _directionRushSessions._decodeRow(row);
         return (
           score: session.replay().points,
-          timed: session.mode == TimedChoiceMode.timed,
+          timed: session.mode != TimedChoiceMode.untimed,
         );
       }(),
       GameDefinition.reflexSwitch => () {
         final session = _reflexSwitchSessions._decodeRow(row);
         return (
           score: session.replay().points,
-          timed: session.mode == TimedChoiceMode.timed,
+          timed: session.mode != TimedChoiceMode.untimed,
         );
       }(),
       GameDefinition.colorPattern => (
@@ -935,7 +935,7 @@ mixin _CompletedGameHistoryStore
         final session = _splitAttentionSessions._decodeRow(row);
         return (
           score: session.replay().points,
-          timed: session.mode == TimedChoiceMode.timed,
+          timed: session.mode != TimedChoiceMode.untimed,
         );
       }(),
       GameDefinition.airTraffic => (
@@ -954,21 +954,21 @@ mixin _CompletedGameHistoryStore
         final session = _dualArithmeticSessions._decodeRow(row);
         return (
           score: session.replay().points,
-          timed: session.mode == TimedChoiceMode.timed,
+          timed: session.mode != TimedChoiceMode.untimed,
         );
       }(),
       GameDefinition.signalManager => () {
         final session = _signalManagerSessions._decodeRow(row);
         return (
           score: session.replay().points,
-          timed: session.mode == TimedChoiceMode.timed,
+          timed: session.mode != TimedChoiceMode.untimed,
         );
       }(),
       GameDefinition.memoryReaction => () {
         final session = _memoryReactionSessions._decodeRow(row);
         return (
           score: session.replay().points,
-          timed: session.mode == TimedChoiceMode.timed,
+          timed: session.mode != TimedChoiceMode.untimed,
         );
       }(),
       GameDefinition.controlCenter => (
@@ -1108,6 +1108,8 @@ mixin _CompletedGameHistoryStore
           when snapshot!['mode'] == MovingTargetMode.stepByStep.name =>
         HistoryVariant.stepTracking,
       GameDefinition.movingTarget => HistoryVariant.continuousTracking,
+      _ when snapshot?['mode'] == TimedChoiceMode.extended.name =>
+        HistoryVariant.extendedTime,
       _ => HistoryVariant.regular,
     };
     return HistoryEntry(

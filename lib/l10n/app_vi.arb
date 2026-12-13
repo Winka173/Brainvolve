@@ -3436,5 +3436,6 @@
   "homeTryFirst": "Mới dùng? Chơi thử một trò 1 phút",
   "homeTryFirstHelp": "Không cần trả lời câu hỏi trước. Cộng nhanh, bắt đầu bằng lượt tập.",
   "zenMusic": "Nhạc nền",
-  "zenMusicHelp": "Một bản nhạc nhẹ lặp lại khi bạn ở Thư thái. Dừng khi rời màn hình."
+  "zenMusicHelp": "Một bản nhạc nhẹ lặp lại khi bạn ở Thư thái. Dừng khi rời màn hình.",
+  "historyTimedExtended": "Tính giờ ×1,5"
 }

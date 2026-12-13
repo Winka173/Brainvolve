@@ -11,6 +11,7 @@ enum HistoryVariant {
   visualPitchCues,
   continuousTracking,
   stepTracking,
+  extendedTime,
 }
 
 typedef HistoryCursor = ({int completedMs, int source, int sequence});

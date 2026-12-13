@@ -160,6 +160,9 @@ final class MathSprintRun implements RoundRun {
   int get points => (100 * correctCount / questionCount).round();
 
   bool get timed => mode == MathSprintMode.timed;
+
+  /// The current problem's answer window.
+  int get windowMs => problem.windowMs;
   bool get showing => _showing && !reviewing;
   List<SprintProblem> get block => deck.blocks[round];
   SprintProblem get problem => block[index];

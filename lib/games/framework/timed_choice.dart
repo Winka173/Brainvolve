@@ -2,7 +2,9 @@ import 'choice_run.dart';
 import 'seeded_random.dart';
 
 /// Self-paced play is scored separately from timed play and never compared.
-enum TimedChoiceMode { untimed, timed }
+/// [extended] is timed play with every window 1.5 times longer. It is scored
+/// and stored apart from [timed], so the two never share a personal best.
+enum TimedChoiceMode { untimed, timed, extended }
 
 /// One rapid decision with a fixed set of answers.
 abstract interface class TimedTrial {
@@ -41,7 +43,12 @@ class TimedChoiceRun<T extends TimedTrial> implements RoundRun {
   int activeMs = 0;
   int shownAt = 0;
 
-  bool get timed => mode == TimedChoiceMode.timed;
+  bool get timed => mode != TimedChoiceMode.untimed;
+
+  /// The current item's answer window under this run's pace.
+  int get windowMs => mode == TimedChoiceMode.extended
+      ? problem.windowMs * 3 ~/ 2
+      : problem.windowMs;
   bool get showing => _showing && !reviewing;
   List<T> get block => blocks[round];
   T get problem => block[_index];
@@ -53,8 +60,7 @@ class TimedChoiceRun<T extends TimedTrial> implements RoundRun {
       _all.where((item) => item.answer == item.expected).length;
   int get timeouts => _all.where((item) => item.answer == null).length;
   int get wrong => _all.length - correctCount - timeouts;
-  int get remainingMs =>
-      (shownAt + problem.windowMs - activeMs).clamp(0, problem.windowMs);
+  int get remainingMs => (shownAt + windowMs - activeMs).clamp(0, windowMs);
 
   /// Median response time of correct answers, or null before any.
   int? get medianMs {
@@ -99,7 +105,7 @@ class TimedChoiceRun<T extends TimedTrial> implements RoundRun {
   bool applyAt(String action, int measuredMs) {
     if (measuredMs < activeMs || !canApply(action)) return false;
     if (timed && showing) {
-      final expired = measuredMs >= shownAt + problem.windowMs;
+      final expired = measuredMs >= shownAt + windowMs;
       if (expired != (action == expireAction)) return false;
     }
     activeMs = measuredMs;
