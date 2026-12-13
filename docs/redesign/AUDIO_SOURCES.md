@@ -1,0 +1,17 @@
+# Audio sources
+
+| File | Source file | Author | Licence | Source |
+| --- | --- | --- | --- | --- |
+| `assets/audio/skill_memory.wav` | `glass_002.wav` | Kenney (kenney.nl) | CC0 1.0 | [Calinou/kenney-interface-sounds@4596a49](https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/glass_002.wav) |
+| `assets/audio/skill_logic.wav` | `confirmation_001.wav` | Kenney (kenney.nl) | CC0 1.0 | [Calinou/kenney-interface-sounds@4596a49](https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/confirmation_001.wav) |
+| `assets/audio/skill_attention.wav` | `select_003.wav` | Kenney (kenney.nl) | CC0 1.0 | [Calinou/kenney-interface-sounds@4596a49](https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/select_003.wav) |
+| `assets/audio/skill_math.wav` | `drop_002.wav` | Kenney (kenney.nl) | CC0 1.0 | [Calinou/kenney-interface-sounds@4596a49](https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/drop_002.wav) |
+| `assets/audio/skill_spatial.wav` | `maximize_003.wav` | Kenney (kenney.nl) | CC0 1.0 | [Calinou/kenney-interface-sounds@4596a49](https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/maximize_003.wav) |
+| `assets/audio/skill_speed.wav` | `tick_002.wav` | Kenney (kenney.nl) | CC0 1.0 | [Calinou/kenney-interface-sounds@4596a49](https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/tick_002.wav) |
+| `assets/audio/skill_language.wav` | `pluck_001.wav` | Kenney (kenney.nl) | CC0 1.0 | [Calinou/kenney-interface-sounds@4596a49](https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/pluck_001.wav) |
+| `assets/audio/skill_problem_solving.wav` | `confirmation_003.wav` | Kenney (kenney.nl) | CC0 1.0 | [Calinou/kenney-interface-sounds@4596a49](https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/confirmation_003.wav) |
+| `assets/audio/skill_patterns.wav` | `glass_005.wav` | Kenney (kenney.nl) | CC0 1.0 | [Calinou/kenney-interface-sounds@4596a49](https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/glass_005.wav) |
+| `assets/audio/skill_multitasking.wav` | `switch_002.wav` | Kenney (kenney.nl) | CC0 1.0 | [Calinou/kenney-interface-sounds@4596a49](https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/switch_002.wav) |
+| `assets/audio/miss.wav` | `error_006.wav` | Kenney (kenney.nl) | CC0 1.0 | [Calinou/kenney-interface-sounds@4596a49](https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/error_006.wav) |
+
+All files come from Kenney's Interface Sounds 1.0 pack (https://kenney.nl/assets/interface-sounds), in the lossless WAV conversion published by Calinou. They are unmodified apart from renaming. The CC0 licence text is bundled as `assets/audio/LICENSE-Kenney-Interface-Sounds.txt`; credit is optional and given here. Each file's SHA-256 is pinned in `assets/manifest.json`.

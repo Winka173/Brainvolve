@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import 'feedback_audio_native.dart'
     if (dart.library.js_interop) 'feedback_audio_web.dart';
+import '../../games/framework/game_definition.dart';
 import 'feedback_cue.dart';
 
 class FeedbackAudio extends InheritedWidget {
@@ -28,6 +29,22 @@ class FeedbackAudio extends InheritedWidget {
         true) {
       unawaited(stop());
     }
+  }
+
+  /// A right answer plays its skill's sound, a miss the shared one, when
+  /// the player has sound effects on.
+  static void answer(
+    BuildContext context,
+    SkillAxis skill, {
+    required bool correct,
+  }) {
+    final audio = context.getInheritedWidgetOfExactType<FeedbackAudio>();
+    if (audio == null || !audio.enabled) return;
+    _play(
+      correct
+          ? 'skill_${skill == SkillAxis.problemSolving ? 'problem_solving' : skill.name}'
+          : 'miss',
+    );
   }
 
   static final _memoryClip = RegExp(r'^memory_(?:soft|bell|reed)_[1-5]$');

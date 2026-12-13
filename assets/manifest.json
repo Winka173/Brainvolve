@@ -2562,6 +2562,171 @@
       "usedBy": [
         "app"
       ]
+    },
+    {
+      "id": "audio.skill.memory",
+      "path": "assets/audio/skill_memory.wav",
+      "sha256": "bb9f5cc2ac93cd6f810d7642ddb2b825b9b067ffdaedd6197c68135850e9cb5f",
+      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
+      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/glass_002.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "license": "CC0-1.0",
+      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
+      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "provenance": "Unmodified glass_002.wav, renamed",
+      "review": "Verified CC0 licence text and hash",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.skill.logic",
+      "path": "assets/audio/skill_logic.wav",
+      "sha256": "f9d0ef5a5c740c2ac250ac3876db9e4340669044a5bf78ae09192918db3e2ebc",
+      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
+      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/confirmation_001.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "license": "CC0-1.0",
+      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
+      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "provenance": "Unmodified confirmation_001.wav, renamed",
+      "review": "Verified CC0 licence text and hash",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.skill.attention",
+      "path": "assets/audio/skill_attention.wav",
+      "sha256": "62004129482c8521549ae3c7c8579f81c3618937bfa25dde125fcf0daa6f066a",
+      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
+      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/select_003.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "license": "CC0-1.0",
+      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
+      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "provenance": "Unmodified select_003.wav, renamed",
+      "review": "Verified CC0 licence text and hash",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.skill.math",
+      "path": "assets/audio/skill_math.wav",
+      "sha256": "72973e674ac557ebf29a843c6cc39bc9c7682bd684a737ba46812eea32cac21e",
+      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
+      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/drop_002.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "license": "CC0-1.0",
+      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
+      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "provenance": "Unmodified drop_002.wav, renamed",
+      "review": "Verified CC0 licence text and hash",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.skill.spatial",
+      "path": "assets/audio/skill_spatial.wav",
+      "sha256": "3233c5bad496e64a707177583e34f2ed786212e3da87c123e11ad4ae1e77dfee",
+      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
+      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/maximize_003.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "license": "CC0-1.0",
+      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
+      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "provenance": "Unmodified maximize_003.wav, renamed",
+      "review": "Verified CC0 licence text and hash",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.skill.speed",
+      "path": "assets/audio/skill_speed.wav",
+      "sha256": "f94af5d5117af7bc71325c1acb874e7ca485bfd9d37f1b52e68009e54badc67f",
+      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
+      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/tick_002.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "license": "CC0-1.0",
+      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
+      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "provenance": "Unmodified tick_002.wav, renamed",
+      "review": "Verified CC0 licence text and hash",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.skill.language",
+      "path": "assets/audio/skill_language.wav",
+      "sha256": "7d676b0b09b56f7e5964ad274feb7e7307a4e552bed8cd98e1e3cecfb9c10c36",
+      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
+      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/pluck_001.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "license": "CC0-1.0",
+      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
+      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "provenance": "Unmodified pluck_001.wav, renamed",
+      "review": "Verified CC0 licence text and hash",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.skill.problem_solving",
+      "path": "assets/audio/skill_problem_solving.wav",
+      "sha256": "d9b3719731a409c8109c5a049aceffbff9ff6c0ffe074a02fe52664393139b79",
+      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
+      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/confirmation_003.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "license": "CC0-1.0",
+      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
+      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "provenance": "Unmodified confirmation_003.wav, renamed",
+      "review": "Verified CC0 licence text and hash",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.skill.patterns",
+      "path": "assets/audio/skill_patterns.wav",
+      "sha256": "1b996d5d334b17fc02bf6c46c8da8f401075ca3d0f605accb7db6de5f6808df9",
+      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
+      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/glass_005.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "license": "CC0-1.0",
+      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
+      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "provenance": "Unmodified glass_005.wav, renamed",
+      "review": "Verified CC0 licence text and hash",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.skill.multitasking",
+      "path": "assets/audio/skill_multitasking.wav",
+      "sha256": "57dce5532c75a3aff1e742c59b3b5b1acb83f700d1b9683643201f2aa420a086",
+      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
+      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/switch_002.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "license": "CC0-1.0",
+      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
+      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "provenance": "Unmodified switch_002.wav, renamed",
+      "review": "Verified CC0 licence text and hash",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.miss",
+      "path": "assets/audio/miss.wav",
+      "sha256": "7ed3f06867e213edcb7b314c693e30a6ffe5ea5c694c19b130c4727810a5729a",
+      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
+      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/error_006.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "license": "CC0-1.0",
+      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
+      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "provenance": "Unmodified error_006.wav, renamed",
+      "review": "Verified CC0 licence text and hash",
+      "usedBy": [
+        "app"
+      ]
     }
   ]
 }

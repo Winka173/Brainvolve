@@ -245,7 +245,14 @@ class _ChoiceTrainingScreenState<
 
   void _feedback() {
     if (_foreground && _stage == _Stage.puzzle && _run!.reviewing) {
-      FeedbackAudio.outcome(context, correct: _run!.correct);
+      // Each skill has its own success sound; games outside a skill scope
+      // (previews) keep the shared cues.
+      final skill = GameSkillScope.maybeOf(context);
+      if (skill != null) {
+        FeedbackAudio.answer(context, skill, correct: _run!.correct);
+      } else {
+        FeedbackAudio.outcome(context, correct: _run!.correct);
+      }
     }
   }
 
