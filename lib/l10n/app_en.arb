@@ -10672,7 +10672,7 @@
     }
   },
   "homeDone": "Done for today",
-  "homeDoneSummary": "{count} activities finished. A new set arrives tomorrow.",
+  "homeDoneSummary": "{count, plural, =1{1 activity finished. A new set arrives tomorrow.} other{{count} activities finished. A new set arrives tomorrow.}}",
   "@homeDoneSummary": {
     "placeholders": {
       "count": {
@@ -10777,7 +10777,7 @@
   "achievementsProfile": "Your skill profile",
   "achievementsProfileHelp": "Average in-app score over your latest 20 sessions of each skill. It compares you only with yourself.",
   "achievementsProfileEmpty": "Play a few games to see your skill profile.",
-  "achievementSessions": "Finish {count} sessions",
+  "achievementSessions": "{count, plural, =1{Finish 1 session} other{Finish {count} sessions}}",
   "@achievementSessions": {
     "placeholders": {
       "count": {
@@ -10785,7 +10785,7 @@
       }
     }
   },
-  "achievementPerfect": "Get a perfect score {count} times",
+  "achievementPerfect": "{count, plural, =1{Get a perfect score once} other{Get a perfect score {count} times}}",
   "@achievementPerfect": {
     "placeholders": {
       "count": {
@@ -10813,7 +10813,7 @@
       }
     }
   },
-  "achievementHardTier": "Finish {count} sessions on Advanced",
+  "achievementHardTier": "{count, plural, =1{Finish 1 session on Advanced} other{Finish {count} sessions on Advanced}}",
   "@achievementHardTier": {
     "placeholders": {
       "count": {
@@ -10836,7 +10836,7 @@
   "resultHome": "Back to home",
   "libraryFavourites": "Favourites",
   "libraryRecent": "Recently played",
-  "libraryCount": "{count} games",
+  "libraryCount": "{count, plural, =1{1 game} other{{count} games}}",
   "@libraryCount": {
     "placeholders": {
       "count": {
@@ -10902,7 +10902,7 @@
   },
   "settingsReadableFont": "Easier-reading font",
   "settingsReadableFontHelp": "Uses Lexend, designed to reduce visual crowding, for all text.",
-  "skillGames": "{count} games",
+  "skillGames": "{count, plural, =1{1 game} other{{count} games}}",
   "@skillGames": {
     "placeholders": {
       "count": {
