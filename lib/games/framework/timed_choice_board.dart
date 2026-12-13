@@ -188,7 +188,17 @@ class _Trial<T extends TimedTrial> extends StatelessWidget {
         child: run.timed
             ? TimedExposure(
                 duration: Duration(milliseconds: run.remainingMs),
-                visible: page,
+                visible: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    DeadlineBar(
+                      key: ObjectKey(trial),
+                      remaining: Duration(milliseconds: run.remainingMs),
+                    ),
+                    const SizedBox(height: 8),
+                    page,
+                  ],
+                ),
                 concealed: Text(copy.timedChoiceExpired),
                 hide: act == null
                     ? null
@@ -223,6 +233,39 @@ class _BlockReview extends StatelessWidget {
           Text(copy.timedChoiceMedian(median)),
         ],
       ],
+    );
+  }
+}
+
+/// Drains over the time left for this question and turns red in the last
+/// three seconds. It only shows time; the deadline itself is scored by the
+/// run's own clock.
+class DeadlineBar extends StatelessWidget {
+  const DeadlineBar({super.key, required this.remaining});
+
+  final Duration remaining;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final total = remaining.inMilliseconds;
+    return ExcludeSemantics(
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 1, end: 0),
+        duration: remaining,
+        builder: (context, value, _) {
+          final urgent = value * total < 3000;
+          return ClipRRect(
+            borderRadius: BorderRadius.circular(99),
+            child: LinearProgressIndicator(
+              value: value,
+              minHeight: 6,
+              color: urgent ? colors.error : colors.primary,
+              backgroundColor: colors.surfaceContainerLow,
+            ),
+          );
+        },
+      ),
     );
   }
 }

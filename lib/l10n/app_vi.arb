@@ -3389,5 +3389,6 @@
   "streakWeek": "{count}/7 ngày tuần này",
   "streakCalendarLabel": "Đã chơi {count} ngày trong 12 tuần qua",
   "streakRestRule": "Mỗi tuần, tối đa 2 ngày bỏ lỡ được tính là ngày nghỉ và vẫn giữ chuỗi. Ngày nghỉ còn lại tuần này: {count}.",
-  "streakNext": "Còn {left} ngày nữa tới mốc {target} ngày."
+  "streakNext": "Còn {left} ngày nữa tới mốc {target} ngày.",
+  "comboLabel": "Đúng {count} câu liên tiếp"
 }

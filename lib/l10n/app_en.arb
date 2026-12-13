@@ -10760,5 +10760,13 @@
         "type": "int"
       }
     }
+  },
+  "comboLabel": "{count} right in a row",
+  "@comboLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

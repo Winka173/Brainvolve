@@ -7,6 +7,7 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../core/design/game_thumbnail.dart';
+import 'answer_feedback.dart';
 import '../../core/design/skill_palette.dart';
 import 'active_training_clock.dart';
 import 'choice_run.dart';
@@ -535,10 +536,18 @@ class _ChoiceTrainingScreenState<
         ),
         const SizedBox(height: 8),
       ],
-      ...widget.buildBoard(
-        context,
-        run,
-        locked || exhausted || run.reviewing ? null : _act,
+      AnswerFeedback(
+        round: run.round,
+        reviewing: run.reviewing,
+        correct: run.correct,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: widget.buildBoard(
+            context,
+            run,
+            locked || exhausted || run.reviewing ? null : _act,
+          ),
+        ),
       ),
       if (run.reviewing && !exhausted) ...[
         const SizedBox(height: 16),
