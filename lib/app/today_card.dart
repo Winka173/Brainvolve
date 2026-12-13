@@ -1,0 +1,334 @@
+import 'package:flutter/material.dart';
+
+import '../core/design/game_thumbnail.dart';
+import '../core/storage/game_history.dart';
+import '../features/training/daily_training.dart';
+import '../games/framework/game_definition.dart';
+import '../l10n/game_copy.dart';
+import '../l10n/generated/app_localizations.dart';
+
+/// Lets home refresh its Today card when a pushed screen closes.
+final homeRouteObserver = RouteObserver<ModalRoute<void>>();
+
+/// The day's training at the top of home, read from the real plan: which
+/// three games, how many are done, and what to press next.
+class TodayCard extends StatefulWidget {
+  const TodayCard({
+    super.key,
+    required this.loadToday,
+    required this.recent,
+    required this.openDaily,
+    required this.openChallenge,
+    required this.openQuick,
+    required this.openSkill,
+    this.now,
+  });
+
+  final Future<DailyTrainingPlan> Function(DateTime day) loadToday;
+  final Future<List<HistoryEntry>> Function() recent;
+  final VoidCallback openDaily;
+  final VoidCallback? openChallenge;
+  final VoidCallback? openQuick;
+  final ValueChanged<SkillAxis> openSkill;
+  final DateTime Function()? now;
+
+  @override
+  State<TodayCard> createState() => _TodayCardState();
+}
+
+class _TodayCardState extends State<TodayCard> with RouteAware {
+  DailyTrainingPlan? _plan;
+  SkillAxis? _suggestion;
+  var _loading = false;
+
+  DateTime get _now => widget.now?.call() ?? DateTime.now();
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route is PageRoute<void>) homeRouteObserver.subscribe(this, route);
+  }
+
+  @override
+  void dispose() {
+    homeRouteObserver.unsubscribe(this);
+    super.dispose();
+  }
+
+  @override
+  void didPopNext() => _load();
+
+  Future<void> _load() async {
+    if (_loading) return;
+    _loading = true;
+    try {
+      final plan = await widget.loadToday(_now);
+      final recent = await widget.recent();
+      if (!mounted) return;
+      setState(() {
+        _plan = plan;
+        _suggestion = _quietSkill(recent);
+      });
+    } on Object {
+      // The card falls back to its static form if storage is unavailable.
+    } finally {
+      _loading = false;
+    }
+  }
+
+  /// The skill that has gone longest without a finished session, so home
+  /// can nudge toward variety; skills never played come first.
+  SkillAxis? _quietSkill(List<HistoryEntry> recent) {
+    final last = <SkillAxis, DateTime>{};
+    for (final entry in recent) {
+      final seen = last[entry.game.primary];
+      if (seen == null || entry.completedAt.isAfter(seen)) {
+        last[entry.game.primary] = entry.completedAt;
+      }
+    }
+    if (last.isEmpty) return null;
+    for (final skill in SkillAxis.values) {
+      if (!last.containsKey(skill)) return skill;
+    }
+    final oldest = SkillAxis.values.reduce(
+      (a, b) => last[a]!.isBefore(last[b]!) ? a : b,
+    );
+    return _now.difference(last[oldest]!).inDays >= 3 ? oldest : null;
+  }
+
+  String _greeting(AppLocalizations copy) => switch (_now.hour) {
+    < 12 => copy.homeGreetingMorning,
+    < 18 => copy.homeGreetingAfternoon,
+    _ => copy.homeGreetingEvening,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final highContrast = MediaQuery.highContrastOf(context);
+    final plan = _plan;
+    final activities = plan?.activities ?? const <DailyActivity>[];
+    final games = activities.isEmpty
+        ? DailyTrainingPlan.scheduledGames(DailyTrainingPlan.calendarDay(_now))
+        : [for (final a in activities) a.game];
+    final closed = activities.where((a) => a.closed).length;
+    final total = games.length;
+    final done = activities.isNotEmpty && closed == activities.length;
+    DailyActivity? next;
+    for (final a in activities) {
+      if (!a.closed) {
+        next = a;
+        break;
+      }
+    }
+    final label = done
+        ? copy.homeDone
+        : closed == 0 && next?.state != DailyActivityState.started
+        ? copy.dailyTitle
+        : copy.homeContinue(next!.game.title(copy));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          _greeting(copy),
+          style: theme.textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        const SizedBox(height: 10),
+        Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(28),
+            color: highContrast ? const Color(0xff1e1b4b) : null,
+            gradient: highContrast
+                ? null
+                : const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      Color(0xff4338ca),
+                      Color(0xff7c3aed),
+                      Color(0xffbe185d),
+                    ],
+                  ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          copy.homeToday.toUpperCase(),
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: Colors.white,
+                            letterSpacing: 1.4,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Semantics(
+                          header: true,
+                          child: Text(
+                            copy.dailyTitle,
+                            style: theme.textTheme.headlineMedium?.copyWith(
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  _Ring(done: closed, total: total),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                done ? copy.homeDoneSummary(closed) : copy.homeTodayIntro,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  for (final (i, game) in games.indexed) ...[
+                    if (i > 0) const SizedBox(width: 10),
+                    Expanded(
+                      child: AspectRatio(
+                        aspectRatio: 1,
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            GameThumbnail(game: game, radius: 18),
+                            if (i < activities.length && activities[i].closed)
+                              DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: Colors.black.withValues(alpha: .4),
+                                  borderRadius: BorderRadius.circular(18),
+                                ),
+                                child: const Icon(
+                                  Icons.check_circle_rounded,
+                                  color: Colors.white,
+                                  size: 34,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+              const SizedBox(height: 16),
+              FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  foregroundColor: const Color(0xff312e81),
+                ),
+                onPressed: widget.openDaily,
+                icon: Icon(
+                  done ? Icons.check_rounded : Icons.play_arrow_rounded,
+                ),
+                label: Text(label),
+              ),
+              if (widget.openChallenge case final open?) ...[
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    side: const BorderSide(color: Colors.white, width: 1.5),
+                  ),
+                  onPressed: open,
+                  icon: const Icon(Icons.emoji_events_outlined),
+                  label: Text(copy.challengeTitle),
+                ),
+              ],
+            ],
+          ),
+        ),
+        if (widget.openQuick != null || _suggestion != null) ...[
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              if (widget.openQuick case final quick?)
+                ActionChip(
+                  avatar: const Icon(Icons.timer_outlined, size: 18),
+                  label: Text(copy.homeQuick),
+                  onPressed: quick,
+                ),
+              if (_suggestion case final skill?)
+                ActionChip(
+                  avatar: const Icon(Icons.lightbulb_outline_rounded, size: 18),
+                  label: Text(copy.homeSuggest(skill.label(copy))),
+                  onPressed: () => widget.openSkill(skill),
+                ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _Ring extends StatelessWidget {
+  const _Ring({required this.done, required this.total});
+
+  final int done;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    return Semantics(
+      label: copy.homeProgressLabel(done, total),
+      excludeSemantics: true,
+      child: SizedBox.square(
+        dimension: 58,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            SizedBox.expand(
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(end: total == 0 ? 0 : done / total),
+                duration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : const Duration(milliseconds: 800),
+                curve: Curves.easeOutCubic,
+                builder: (context, value, _) => CircularProgressIndicator(
+                  value: value,
+                  strokeWidth: 6,
+                  strokeCap: StrokeCap.round,
+                  color: Colors.white,
+                  backgroundColor: Colors.white24,
+                ),
+              ),
+            ),
+            Text(
+              '$done/$total',
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

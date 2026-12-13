@@ -10659,5 +10659,45 @@
   "premiumNoProducts": "Plans are not available from the store right now.",
   "premiumChoose": "Choose a plan",
   "premiumTerms": "Subscriptions renew automatically through your store account until you cancel them in its subscription settings. Prices are shown by the store in your currency.",
-  "premiumSee": "See Premium"
+  "premiumSee": "See Premium",
+  "homeGreetingMorning": "Good morning",
+  "homeGreetingAfternoon": "Good afternoon",
+  "homeGreetingEvening": "Good evening",
+  "homeContinue": "Continue: {game}",
+  "@homeContinue": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDone": "Done for today",
+  "homeDoneSummary": "{count} activities finished. A new set arrives tomorrow.",
+  "@homeDoneSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeProgressLabel": "{done} of {total} done",
+  "@homeProgressLabel": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeQuick": "2-minute session",
+  "homeSuggest": "Try some {skill}",
+  "@homeSuggest": {
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      }
+    }
+  }
 }

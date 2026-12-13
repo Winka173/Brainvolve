@@ -3371,5 +3371,14 @@
   "premiumNoProducts": "Hiện cửa hàng chưa có gói nào.",
   "premiumChoose": "Chọn một gói",
   "premiumTerms": "Gói đăng ký tự gia hạn qua tài khoản cửa hàng cho đến khi bạn hủy trong phần cài đặt gói đăng ký. Giá do cửa hàng hiển thị theo đơn vị tiền tệ của bạn.",
-  "premiumSee": "Xem Premium"
+  "premiumSee": "Xem Premium",
+  "homeGreetingMorning": "Chào buổi sáng",
+  "homeGreetingAfternoon": "Chào buổi chiều",
+  "homeGreetingEvening": "Chào buổi tối",
+  "homeContinue": "Tiếp tục: {game}",
+  "homeDone": "Xong hôm nay",
+  "homeDoneSummary": "Đã xong {count} hoạt động. Ngày mai sẽ có bộ mới.",
+  "homeProgressLabel": "Đã xong {done}/{total}",
+  "homeQuick": "Buổi ngắn 2 phút",
+  "homeSuggest": "Tập {skill} một chút"
 }

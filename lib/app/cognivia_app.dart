@@ -102,6 +102,7 @@ import '../features/purchases/paywall_screen.dart';
 import '../features/purchases/premium_access.dart';
 import '../games/framework/seeded_random.dart';
 import 'premium_games.dart';
+import 'today_card.dart';
 
 class CogniviaApp extends StatefulWidget {
   const CogniviaApp({
@@ -392,6 +393,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
       final settings = _settings.values;
       return MaterialApp(
         onGenerateTitle: (context) => AppLocalizations.of(context).brand,
+        navigatorObservers: [homeRouteObserver],
         debugShowCheckedModeBanner: false,
         locale: switch (settings.language) {
           AppLanguage.system => null,
@@ -449,6 +451,21 @@ class _CogniviaAppState extends State<CogniviaApp> {
           journey: _journeyPage,
           home: _Home(
             premiumUnlocked: widget.premium?.entitled ?? false,
+            loadToday: widget.dailyTrainingStore.loadDailyTraining,
+            recent: () async => (await widget.historyStore.completedHistory(
+              limit: 100,
+            )).entries,
+            openQuick: switch (widget.dailyChallengeStore) {
+              final seeded? => (context) => _push(
+                context,
+                PlaylistScreen(
+                  mode: GameMode.quickTraining,
+                  store: seeded,
+                  openGame: _screenForGame,
+                ),
+              ),
+              null => null,
+            },
             openGame: _screenForGame,
             openBackup: _openBackup,
             openGarden: _openGarden,
@@ -785,6 +802,9 @@ class _Home extends StatelessWidget {
     required this.openTrainingSetup,
     required this.showTrainingSetup,
     required this.settingsBusy,
+    required this.loadToday,
+    required this.recent,
+    this.openQuick,
     this.premiumUnlocked = false,
   });
 
@@ -802,6 +822,9 @@ class _Home extends StatelessWidget {
   final bool showTrainingSetup;
   final bool settingsBusy;
   final bool premiumUnlocked;
+  final Future<DailyTrainingPlan> Function(DateTime day) loadToday;
+  final Future<List<HistoryEntry>> Function() recent;
+  final ValueChanged<BuildContext>? openQuick;
 
   @override
   Widget build(BuildContext context) {
@@ -877,12 +900,27 @@ class _Home extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 14),
-                  _TodayCard(
+                  TodayCard(
+                    loadToday: loadToday,
+                    recent: recent,
                     openDaily: () => openDaily(context),
                     openChallenge: switch (openChallenge) {
                       final open? => () => open(context),
                       null => null,
                     },
+                    openQuick: switch (openQuick) {
+                      final open? => () => open(context),
+                      null => null,
+                    },
+                    openSkill: (skill) => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => GameLibraryScreen(
+                          openGame: openGame,
+                          premiumUnlocked: premiumUnlocked,
+                          initialSkill: skill,
+                        ),
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 12),
                   Wrap(
@@ -957,110 +995,6 @@ class _Home extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// The day's training at the top of home: Daily Training first, with the
-/// Daily Challenge beside it when available.
-class _TodayCard extends StatelessWidget {
-  const _TodayCard({required this.openDaily, required this.openChallenge});
-
-  final VoidCallback openDaily;
-  final VoidCallback? openChallenge;
-
-  static const _preview = [
-    GameDefinition.memory,
-    GameDefinition.color,
-    GameDefinition.logic,
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final highContrast = MediaQuery.highContrastOf(context);
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28),
-        color: highContrast ? const Color(0xff1e1b4b) : null,
-        gradient: highContrast
-            ? null
-            : const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Color(0xff4338ca),
-                  Color(0xff7c3aed),
-                  Color(0xffbe185d),
-                ],
-              ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            copy.homeToday.toUpperCase(),
-            style: theme.textTheme.labelMedium?.copyWith(
-              color: Colors.white,
-              letterSpacing: 1.4,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Semantics(
-            header: true,
-            child: Text(
-              copy.dailyTitle,
-              style: theme.textTheme.headlineMedium?.copyWith(
-                color: Colors.white,
-              ),
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            copy.homeTodayIntro,
-            style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white),
-          ),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              for (final (i, game) in _preview.indexed) ...[
-                if (i > 0) const SizedBox(width: 10),
-                Expanded(
-                  child: AspectRatio(
-                    aspectRatio: 1,
-                    child: GameThumbnail(game: game, radius: 18),
-                  ),
-                ),
-              ],
-            ],
-          ),
-          const SizedBox(height: 16),
-          FilledButton.icon(
-            style: FilledButton.styleFrom(
-              backgroundColor: Colors.white,
-              foregroundColor: const Color(0xff312e81),
-            ),
-            onPressed: openDaily,
-            icon: const Icon(Icons.play_arrow_rounded),
-            label: Text(copy.dailyTitle),
-          ),
-          if (openChallenge case final open?) ...[
-            const SizedBox(height: 8),
-            OutlinedButton.icon(
-              style: OutlinedButton.styleFrom(
-                foregroundColor: Colors.white,
-                side: const BorderSide(color: Colors.white, width: 1.5),
-              ),
-              onPressed: open,
-              icon: const Icon(Icons.emoji_events_outlined),
-              label: Text(copy.challengeTitle),
-            ),
-          ],
-        ],
       ),
     );
   }

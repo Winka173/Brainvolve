@@ -1,0 +1,59 @@
+{
+ "homeGreetingMorning": {
+  "en": "Good morning",
+  "vi": "Chào buổi sáng"
+ },
+ "homeGreetingAfternoon": {
+  "en": "Good afternoon",
+  "vi": "Chào buổi chiều"
+ },
+ "homeGreetingEvening": {
+  "en": "Good evening",
+  "vi": "Chào buổi tối"
+ },
+ "homeContinue": {
+  "en": "Continue: {game}",
+  "vi": "Tiếp tục: {game}",
+  "meta": {
+   "placeholders": {
+    "game": {
+     "type": "String"
+    }
+   }
+  }
+ },
+ "homeDone": {
+  "en": "Done for today",
+  "vi": "Xong hôm nay"
+ },
+ "homeDoneSummary": {
+  "en": "{count} activities finished. A new set arrives tomorrow.",
+  "vi": "Đã xong {count} hoạt động. Ngày mai sẽ có bộ mới.",
+  "args": [
+   "count"
+  ]
+ },
+ "homeProgressLabel": {
+  "en": "{done} of {total} done",
+  "vi": "Đã xong {done}/{total}",
+  "args": [
+   "done",
+   "total"
+  ]
+ },
+ "homeQuick": {
+  "en": "2-minute session",
+  "vi": "Buổi ngắn 2 phút"
+ },
+ "homeSuggest": {
+  "en": "Try some {skill}",
+  "vi": "Tập {skill} một chút",
+  "meta": {
+   "placeholders": {
+    "skill": {
+     "type": "String"
+    }
+   }
+  }
+ }
+}

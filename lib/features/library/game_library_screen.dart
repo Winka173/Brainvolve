@@ -22,9 +22,13 @@ class GameLibraryScreen extends StatefulWidget {
     super.key,
     required this.openGame,
     this.premiumUnlocked = false,
+    this.initialSkill,
   });
 
   final Widget Function(GameDefinition) openGame;
+
+  /// Opens with this skill already filtered, e.g. from a home suggestion.
+  final SkillAxis? initialSkill;
 
   /// Premium games open normally once access is granted.
   final bool premiumUnlocked;
@@ -35,7 +39,7 @@ class GameLibraryScreen extends StatefulWidget {
 
 class _GameLibraryScreenState extends State<GameLibraryScreen> {
   final _query = TextEditingController();
-  SkillAxis? _skill;
+  late SkillAxis? _skill = widget.initialSkill;
   bool _practice = false;
   bool _untimed = false;
 
