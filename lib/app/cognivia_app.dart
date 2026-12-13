@@ -945,184 +945,189 @@ class _Home extends StatelessWidget {
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 1088),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    children: [
-                      const _BrandMark(),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          copy.brand,
-                          style: theme.textTheme.titleLarge,
+            child: RefreshIndicator(
+              onRefresh: refreshHome,
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        const _BrandMark(),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            copy.brand,
+                            style: theme.textTheme.titleLarge,
+                          ),
                         ),
-                      ),
-                      StreakPill(activity: activity),
-                      IconButton(
-                        tooltip: copy.gameLibrary,
-                        icon: const Icon(Icons.grid_view_rounded),
-                        onPressed: () => Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => GameLibraryScreen(
-                              openGame: openGame,
-                              premiumUnlocked: premiumUnlocked,
+                        StreakPill(activity: activity),
+                        IconButton(
+                          tooltip: copy.gameLibrary,
+                          icon: const Icon(Icons.grid_view_rounded),
+                          onPressed: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => GameLibraryScreen(
+                                openGame: openGame,
+                                premiumUnlocked: premiumUnlocked,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      IconButton(
-                        tooltip: copy.settingsTitle,
-                        icon: const Icon(Icons.settings_outlined),
-                        onPressed: () => openSettings(context),
-                      ),
-                      PopupMenuButton<Locale>(
-                        enabled: !settingsBusy,
-                        tooltip: copy.language,
-                        icon: const Icon(Icons.language_rounded),
-                        onSelected: onLocaleChanged,
-                        itemBuilder: (_) => [
-                          PopupMenuItem(
-                            value: const Locale('en'),
-                            child: Text(copy.english),
+                        IconButton(
+                          tooltip: copy.settingsTitle,
+                          icon: const Icon(Icons.settings_outlined),
+                          onPressed: () => openSettings(context),
+                        ),
+                        PopupMenuButton<Locale>(
+                          enabled: !settingsBusy,
+                          tooltip: copy.language,
+                          icon: const Icon(Icons.language_rounded),
+                          onSelected: onLocaleChanged,
+                          itemBuilder: (_) => [
+                            PopupMenuItem(
+                              value: const Locale('en'),
+                              child: Text(copy.english),
+                            ),
+                            PopupMenuItem(
+                              value: const Locale('vi'),
+                              child: Text(copy.vietnamese),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+                    if (showTrainingSetup) ...[
+                      // First run: play before any questions.
+                      Card(
+                        color: theme.colorScheme.secondaryContainer,
+                        child: ListTile(
+                          contentPadding: const EdgeInsets.all(14),
+                          leading: SizedBox.square(
+                            dimension: 52,
+                            child: GameThumbnail(
+                              game: GameDefinition.addition,
+                              radius: 14,
+                            ),
                           ),
-                          PopupMenuItem(
-                            value: const Locale('vi'),
-                            child: Text(copy.vietnamese),
+                          title: Text(
+                            copy.homeTryFirst,
+                            style: const TextStyle(fontWeight: FontWeight.w700),
                           ),
-                        ],
+                          subtitle: Text(copy.homeTryFirstHelp),
+                          trailing: const Icon(Icons.play_circle_rounded),
+                          onTap: () => launch(GameDefinition.addition),
+                        ),
                       ),
+                      const SizedBox(height: 12),
                     ],
-                  ),
-                  const SizedBox(height: 14),
-                  if (showTrainingSetup) ...[
-                    // First run: play before any questions.
-                    Card(
-                      color: theme.colorScheme.secondaryContainer,
-                      child: ListTile(
-                        contentPadding: const EdgeInsets.all(14),
-                        leading: SizedBox.square(
-                          dimension: 52,
-                          child: GameThumbnail(
-                            game: GameDefinition.addition,
-                            radius: 14,
+                    TodayCard(
+                      loadToday: loadToday,
+                      recent: recent,
+                      openDaily: () => openDaily(context),
+                      openChallenge: switch (openChallenge) {
+                        final open? => () => open(context),
+                        null => null,
+                      },
+                      openQuick: switch (openQuick) {
+                        final open? => () => open(context),
+                        null => null,
+                      },
+                      openSkill: (skill) => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => SkillScreen(
+                            skill: skill,
+                            openGame: openGame,
+                            premiumUnlocked: premiumUnlocked,
+                            history: allHistory,
                           ),
                         ),
-                        title: Text(
-                          copy.homeTryFirst,
-                          style: const TextStyle(fontWeight: FontWeight.w700),
-                        ),
-                        subtitle: Text(copy.homeTryFirstHelp),
-                        trailing: const Icon(Icons.play_circle_rounded),
-                        onTap: () => launch(GameDefinition.addition),
                       ),
                     ),
                     const SizedBox(height: 12),
-                  ],
-                  TodayCard(
-                    loadToday: loadToday,
-                    recent: recent,
-                    openDaily: () => openDaily(context),
-                    openChallenge: switch (openChallenge) {
-                      final open? => () => open(context),
-                      null => null,
-                    },
-                    openQuick: switch (openQuick) {
-                      final open? => () => open(context),
-                      null => null,
-                    },
-                    openSkill: (skill) => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => SkillScreen(
-                          skill: skill,
-                          openGame: openGame,
-                          premiumUnlocked: premiumUnlocked,
-                          history: allHistory,
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        FilledButton.tonalIcon(
+                          onPressed: () => openModes(context),
+                          icon: const Icon(Icons.auto_awesome_rounded),
+                          label: Text(copy.modesTitle),
                         ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      FilledButton.tonalIcon(
-                        onPressed: () => openModes(context),
-                        icon: const Icon(Icons.auto_awesome_rounded),
-                        label: Text(copy.modesTitle),
-                      ),
-                      if (showTrainingSetup)
-                        TextButton.icon(
-                          onPressed: () => openTrainingSetup(context),
-                          icon: const Icon(Icons.tune_rounded),
-                          label: Text(copy.setupTitle),
-                        ),
-                    ],
-                  ),
-                  section(copy.homeSection),
-                  LayoutBuilder(
-                    builder: (context, constraints) {
-                      final columns = max(2, constraints.maxWidth ~/ 190);
-                      final width =
-                          (constraints.maxWidth - 12 * (columns - 1)) / columns;
-                      return Wrap(
-                        spacing: 12,
-                        runSpacing: 12,
-                        children: [
-                          for (final game in free)
-                            SizedBox(
-                              width: width,
-                              height: width / .78,
-                              child: _HomeGameCard(
-                                game: game,
-                                onTap: () => launch(game),
-                              ),
-                            ),
-                        ],
-                      );
-                    },
-                  ),
-                  section(copy.homeProgress),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      FilledButton.tonalIcon(
-                        onPressed: () => Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) =>
-                                AchievementsScreen(history: allHistory),
+                        if (showTrainingSetup)
+                          TextButton.icon(
+                            onPressed: () => openTrainingSetup(context),
+                            icon: const Icon(Icons.tune_rounded),
+                            label: Text(copy.setupTitle),
                           ),
+                      ],
+                    ),
+                    section(copy.homeSection),
+                    LayoutBuilder(
+                      builder: (context, constraints) {
+                        final columns = max(2, constraints.maxWidth ~/ 190);
+                        final width =
+                            (constraints.maxWidth - 12 * (columns - 1)) /
+                            columns;
+                        return Wrap(
+                          spacing: 12,
+                          runSpacing: 12,
+                          children: [
+                            for (final game in free)
+                              SizedBox(
+                                width: width,
+                                height: width / .78,
+                                child: _HomeGameCard(
+                                  game: game,
+                                  onTap: () => launch(game),
+                                ),
+                              ),
+                          ],
+                        );
+                      },
+                    ),
+                    section(copy.homeProgress),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        FilledButton.tonalIcon(
+                          onPressed: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) =>
+                                  AchievementsScreen(history: allHistory),
+                            ),
+                          ),
+                          icon: const Icon(Icons.emoji_events_outlined),
+                          label: Text(copy.achievementsTitle),
                         ),
-                        icon: const Icon(Icons.emoji_events_outlined),
-                        label: Text(copy.achievementsTitle),
-                      ),
-                      FilledButton.tonalIcon(
-                        onPressed: () => openHistory(context),
-                        icon: const Icon(Icons.history_rounded),
-                        label: Text(copy.historyTitle),
-                      ),
-                      FilledButton.tonalIcon(
-                        onPressed: () => openGarden(context),
-                        icon: const Icon(Icons.yard_outlined),
-                        label: Text(copy.gardenTitle),
-                      ),
-                      FilledButton.tonalIcon(
-                        onPressed: () => openJourney(context),
-                        icon: const Icon(Icons.route_outlined),
-                        label: Text(copy.journeyTitle),
-                      ),
-                      TextButton.icon(
-                        onPressed: () => openBackup(context),
-                        icon: const Icon(Icons.inventory_2_outlined),
-                        label: Text(copy.backupTitle),
-                      ),
-                    ],
-                  ),
-                ],
+                        FilledButton.tonalIcon(
+                          onPressed: () => openHistory(context),
+                          icon: const Icon(Icons.history_rounded),
+                          label: Text(copy.historyTitle),
+                        ),
+                        FilledButton.tonalIcon(
+                          onPressed: () => openGarden(context),
+                          icon: const Icon(Icons.yard_outlined),
+                          label: Text(copy.gardenTitle),
+                        ),
+                        FilledButton.tonalIcon(
+                          onPressed: () => openJourney(context),
+                          icon: const Icon(Icons.route_outlined),
+                          label: Text(copy.journeyTitle),
+                        ),
+                        TextButton.icon(
+                          onPressed: () => openBackup(context),
+                          icon: const Icon(Icons.inventory_2_outlined),
+                          label: Text(copy.backupTitle),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

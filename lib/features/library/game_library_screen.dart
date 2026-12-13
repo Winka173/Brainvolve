@@ -176,6 +176,10 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
     };
     final browsing =
         search.isEmpty && _skill == null && !_practice && !_untimed;
+    final weekly = weeklyFreeGame(DateTime.now());
+    final large = MediaQuery.textScalerOf(context).scale(14) > 22;
+    final listWidth = min(MediaQuery.sizeOf(context).width, 1000) - 28;
+    final columns = max(large ? 1 : 2, listWidth ~/ (large ? 320 : 190));
     final favourites = [
       for (final g in GameDefinition.values)
         if (_favourites.contains(g.id) &&
@@ -294,44 +298,47 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                     ),
                   ),
                 ] else
-                  LayoutBuilder(
-                    builder: (context, constraints) {
-                      final large =
-                          MediaQuery.textScalerOf(context).scale(14) > 22;
-                      final columns = max(
-                        large ? 1 : 2,
-                        constraints.maxWidth ~/ (large ? 320 : 190),
-                      );
-                      final width =
-                          (constraints.maxWidth - 12 * (columns - 1)) / columns;
-                      return Wrap(
-                        spacing: 12,
-                        runSpacing: 12,
+                  // One list item per row, so only visible rows are built.
+                  for (var start = 0; start < games.length; start += columns)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          for (final game in games)
-                            SizedBox(
-                              width: width,
-                              child: _LibraryCard(
-                                game: game,
-                                favourite: _favourites.contains(game.id),
-                                played: recentOrder.containsKey(game),
-                                onLongPress: widget.saveFavourites == null
-                                    ? null
-                                    : () => _toggleFavourite(game),
-                                locked:
-                                    game.access == GameAccess.premium &&
-                                    !widget.premiumUnlocked &&
-                                    game != weeklyFreeGame(DateTime.now()),
-                                freeThisWeek:
-                                    !widget.premiumUnlocked &&
-                                    game == weeklyFreeGame(DateTime.now()),
-                                onTap: () => _launch(game),
-                              ),
+                          for (var i = start; i < start + columns; i++) ...[
+                            if (i > start) const SizedBox(width: 12),
+                            Expanded(
+                              child: i >= games.length
+                                  ? const SizedBox.shrink()
+                                  : RepaintBoundary(
+                                      child: _LibraryCard(
+                                        game: games[i],
+                                        favourite: _favourites.contains(
+                                          games[i].id,
+                                        ),
+                                        played: recentOrder.containsKey(
+                                          games[i],
+                                        ),
+                                        onLongPress:
+                                            widget.saveFavourites == null
+                                            ? null
+                                            : () => _toggleFavourite(games[i]),
+                                        locked:
+                                            games[i].access ==
+                                                GameAccess.premium &&
+                                            !widget.premiumUnlocked &&
+                                            games[i] != weekly,
+                                        freeThisWeek:
+                                            !widget.premiumUnlocked &&
+                                            games[i] == weekly,
+                                        onTap: () => _launch(games[i]),
+                                      ),
+                                    ),
                             ),
+                          ],
                         ],
-                      );
-                    },
-                  ),
+                      ),
+                    ),
               ],
             ),
           ),

@@ -28,6 +28,7 @@ class _StreakPillState extends State<StreakPill> with RouteAware {
   @override
   void initState() {
     super.initState();
+    homeRefreshTick.addListener(_load);
     _load();
   }
 
@@ -40,6 +41,7 @@ class _StreakPillState extends State<StreakPill> with RouteAware {
 
   @override
   void dispose() {
+    homeRefreshTick.removeListener(_load);
     homeRouteObserver.unsubscribe(this);
     super.dispose();
   }

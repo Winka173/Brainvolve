@@ -13,6 +13,14 @@ import '../core/design/motion.dart';
 /// Lets home refresh its Today card when a pushed screen closes.
 final homeRouteObserver = RouteObserver<ModalRoute<void>>();
 
+/// Bumped by pull-to-refresh so home cards reload from storage.
+final homeRefreshTick = ValueNotifier<int>(0);
+
+Future<void> refreshHome() async {
+  homeRefreshTick.value++;
+  await Future<void>.delayed(const Duration(milliseconds: 350));
+}
+
 /// The day's training at the top of home, read from the real plan: which
 /// three games, how many are done, and what to press next.
 class TodayCard extends StatefulWidget {
@@ -49,6 +57,7 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
   @override
   void initState() {
     super.initState();
+    homeRefreshTick.addListener(_load);
     _load();
   }
 
@@ -61,6 +70,7 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
 
   @override
   void dispose() {
+    homeRefreshTick.removeListener(_load);
     homeRouteObserver.unsubscribe(this);
     super.dispose();
   }
@@ -75,6 +85,9 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
       final plan = await widget.loadToday(_now);
       final recent = await widget.recent();
       if (!mounted) return;
+      GameThumbnail.precache(context, [
+        for (final a in plan.activities) a.game,
+      ]);
       setState(() {
         _plan = plan;
         _suggestion = _quietSkill(recent);

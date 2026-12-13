@@ -138,6 +138,9 @@ Future<void> _onPlatform(
 }
 
 Future<void> _open(WidgetTester tester, Locale locale) async {
+  // Rows are built lazily; a tall view keeps every card on screen.
+  await tester.binding.setSurfaceSize(const Size(800, 20000));
+  addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(
     MaterialApp(
       locale: locale,

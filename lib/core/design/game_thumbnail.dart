@@ -186,11 +186,23 @@ class GameThumbnail extends StatelessWidget {
           : 'skills/${skillArt(game.primary).split('/').last.split('.').first}'] ??
       game.primary.colors(Brightness.light).glow;
 
+  /// The asset path of a game's illustration.
+  static String artPath(GameDefinition game) => illustrated.contains(game.name)
+      ? 'assets/art/games/${game.name}.webp'
+      : skillArt(game.primary);
+
+  /// Decodes illustrations ahead of a screen that will show them.
+  static Future<void> precache(
+    BuildContext context,
+    Iterable<GameDefinition> games,
+  ) => Future.wait([
+    for (final game in games)
+      precacheImage(AssetImage(artPath(game)), context, onError: (_, _) {}),
+  ]);
+
   @override
   Widget build(BuildContext context) {
-    final art = illustrated.contains(game.name)
-        ? 'assets/art/games/${game.name}.webp'
-        : skillArt(game.primary);
+    final art = artPath(game);
     return ExcludeSemantics(
       child: ClipRRect(
         borderRadius: BorderRadius.circular(radius),
