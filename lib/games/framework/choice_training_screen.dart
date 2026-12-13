@@ -447,6 +447,17 @@ class _ChoiceTrainingScreenState<
                 )
               : null,
           actions: [
+            if (_stage == _Stage.puzzle && Motion.celebrate(context))
+              Padding(
+                padding: const EdgeInsets.only(right: 4),
+                child: Mascot(
+                  key: ValueKey('dot-${_run?.round}-${_run?.reviewing}'),
+                  mood: _run?.reviewing == true
+                      ? (_run!.correct ? MascotMood.happy : MascotMood.hello)
+                      : MascotMood.hello,
+                  size: 30,
+                ),
+              ),
             if (_stage == _Stage.puzzle)
               IconButton(
                 tooltip: copy.gameRules,
@@ -764,14 +775,6 @@ class _ResultCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (points >= 80)
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: Mascot(
-                mood: points == 100 ? MascotMood.cheer : MascotMood.happy,
-                size: 52,
-              ),
-            ),
           _CountUp(
             points: points,
             builder: (value) => Text(
@@ -800,8 +803,32 @@ class _ResultCard extends StatelessWidget {
         ],
       ),
     );
+    // Dot peeks over the card's bottom edge: cheering a perfect score,
+    // hopping for a good one, nodding otherwise.
+    final withDot = Padding(
+      padding: const EdgeInsets.only(bottom: 22),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          card,
+          Positioned(
+            bottom: -26,
+            right: 16,
+            child: Mascot(
+              mood: points == 100
+                  ? MascotMood.cheer
+                  : points >= 80
+                  ? MascotMood.happy
+                  : MascotMood.hello,
+              size: 52,
+              interactive: true,
+            ),
+          ),
+        ],
+      ),
+    );
     // A perfect score is the one result that gets confetti.
-    return points == 100 ? CelebrationBurst(child: card) : card;
+    return points == 100 ? CelebrationBurst(child: withDot) : withDot;
   }
 }
 

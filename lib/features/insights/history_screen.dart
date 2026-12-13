@@ -11,6 +11,7 @@ import 'history_export_screen.dart';
 import 'personal_records_screen.dart';
 import 'personal_score_trends_screen.dart';
 import 'training_activity_screen.dart';
+import '../../core/design/mascot.dart';
 
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen({
@@ -230,23 +231,21 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       ).colorScheme.surfaceContainerLowest,
                       borderRadius: BorderRadius.circular(24),
                     ),
-                    child: Row(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(18),
-                          child: Image.asset(
-                            'assets/art/skills/patterns.webp',
-                            width: 72,
-                            height: 72,
-                            excludeFromSemantics: true,
+                        Padding(
+                          padding: const EdgeInsets.only(right: 120),
+                          child: Mascot(
+                            size: 64,
+                            interactive: true,
+                            sign: copy.mascotEmptySign,
                           ),
                         ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: Text(
-                            copy.historyEmpty,
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
+                        const SizedBox(height: 12),
+                        Text(
+                          copy.historyEmpty,
+                          style: Theme.of(context).textTheme.titleMedium,
                         ),
                       ],
                     ),

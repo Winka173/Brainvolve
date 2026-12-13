@@ -206,171 +206,181 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                _greeting(copy),
-                style: theme.textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ),
-            Mascot(mood: done ? MascotMood.happy : MascotMood.hello, size: 48),
-          ],
+        Text(
+          _greeting(copy),
+          style: theme.textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.w800,
+          ),
         ),
-        const SizedBox(height: 10),
-        Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(28),
-            color: highContrast ? const Color(0xff1e1b4b) : null,
-            gradient: highContrast
-                ? null
-                : const LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      Color(0xff4338ca),
-                      Color(0xff7c3aed),
-                      Color(0xffbe185d),
+        const SizedBox(height: 18),
+        Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(28),
+                color: highContrast ? const Color(0xff1e1b4b) : null,
+                gradient: highContrast
+                    ? null
+                    : const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          Color(0xff4338ca),
+                          Color(0xff7c3aed),
+                          Color(0xffbe185d),
+                        ],
+                      ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              copy.homeToday.toUpperCase(),
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                color: Colors.white,
+                                letterSpacing: 1.4,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Semantics(
+                              header: true,
+                              child: Text(
+                                copy.dailyTitle,
+                                style: theme.textTheme.headlineMedium?.copyWith(
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Bump(
+                        trigger: _arrivals,
+                        child: _Ring(key: _ringKey, done: closed, total: total),
+                      ),
                     ],
                   ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          copy.homeToday.toUpperCase(),
-                          style: theme.textTheme.labelMedium?.copyWith(
-                            color: Colors.white,
-                            letterSpacing: 1.4,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Semantics(
-                          header: true,
-                          child: Text(
-                            copy.dailyTitle,
-                            style: theme.textTheme.headlineMedium?.copyWith(
-                              color: Colors.white,
-                            ),
-                          ),
-                        ),
-                      ],
+                  const SizedBox(height: 4),
+                  Text(
+                    done ? copy.homeDoneSummary(closed) : copy.homeTodayIntro,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: Colors.white,
                     ),
                   ),
-                  Bump(
-                    trigger: _arrivals,
-                    child: _Ring(key: _ringKey, done: closed, total: total),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 4),
-              Text(
-                done ? copy.homeDoneSummary(closed) : copy.homeTodayIntro,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: Colors.white,
-                ),
-              ),
-              const SizedBox(height: 16),
-              // Three cards fanned like a hand; finished ones flip face down.
-              SizedBox(
-                height: 128,
-                child: LayoutBuilder(
-                  builder: (context, box) {
-                    final size = (box.maxWidth / 2.6).clamp(64.0, 120.0);
-                    return Stack(
-                      clipBehavior: Clip.none,
-                      alignment: Alignment.center,
-                      children: [
-                        for (final (i, game) in games.indexed)
-                          Transform.translate(
-                            offset: Offset(
-                              (i - (games.length - 1) / 2) * size * .78,
-                              i == 1 ? -8 : 4,
-                            ),
-                            child: Transform.rotate(
-                              angle: (i - (games.length - 1) / 2) * .12,
-                              child: SizedBox.square(
-                                dimension: size,
-                                child: _FlipCard(
-                                  done:
-                                      i < activities.length &&
-                                      activities[i].closed,
-                                  front: Breathe(
-                                    delay: Duration(milliseconds: 220 * i),
-                                    child: DecoratedBox(
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(18),
-                                        border: Border.all(
-                                          color: Colors.white,
-                                          width: 3,
-                                        ),
-                                        boxShadow: const [
-                                          BoxShadow(
-                                            color: Color(0x33000000),
-                                            blurRadius: 10,
-                                            offset: Offset(0, 4),
+                  const SizedBox(height: 16),
+                  // Three cards fanned like a hand; finished ones flip face down.
+                  SizedBox(
+                    height: 128,
+                    child: LayoutBuilder(
+                      builder: (context, box) {
+                        final size = (box.maxWidth / 2.6).clamp(64.0, 120.0);
+                        return Stack(
+                          clipBehavior: Clip.none,
+                          alignment: Alignment.center,
+                          children: [
+                            for (final (i, game) in games.indexed)
+                              Transform.translate(
+                                offset: Offset(
+                                  (i - (games.length - 1) / 2) * size * .78,
+                                  i == 1 ? -8 : 4,
+                                ),
+                                child: Transform.rotate(
+                                  angle: (i - (games.length - 1) / 2) * .12,
+                                  child: SizedBox.square(
+                                    dimension: size,
+                                    child: _FlipCard(
+                                      done:
+                                          i < activities.length &&
+                                          activities[i].closed,
+                                      front: Breathe(
+                                        delay: Duration(milliseconds: 220 * i),
+                                        child: DecoratedBox(
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(
+                                              18,
+                                            ),
+                                            border: Border.all(
+                                              color: Colors.white,
+                                              width: 3,
+                                            ),
+                                            boxShadow: const [
+                                              BoxShadow(
+                                                color: Color(0x33000000),
+                                                blurRadius: 10,
+                                                offset: Offset(0, 4),
+                                              ),
+                                            ],
                                           ),
-                                        ],
-                                      ),
-                                      child: GameThumbnail(
-                                        game: game,
-                                        radius: 15,
+                                          child: GameThumbnail(
+                                            game: game,
+                                            radius: 15,
+                                          ),
+                                        ),
                                       ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                          ),
-                      ],
-                    );
-                  },
-                ),
-              ),
-              const SizedBox(height: 16),
-              FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  backgroundColor: Colors.white,
-                  foregroundColor: const Color(0xff312e81),
-                ),
-                onPressed: widget.openDaily,
-                // The label cross-fades as the day progresses.
-                icon: NudgeIcon(
-                  kind: NudgeKind.forward,
-                  child: Icon(
-                    done ? Icons.check_rounded : Icons.play_arrow_rounded,
+                          ],
+                        );
+                      },
+                    ),
                   ),
-                ),
-                label: AnimatedSwitcher(
-                  duration: Motion.of(context, MotionToken.effects),
-                  child: Text(label, key: ValueKey(label)),
-                ),
-              ),
-              if (widget.openChallenge case final open?) ...[
-                const SizedBox(height: 8),
-                OutlinedButton.icon(
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    side: const BorderSide(color: Colors.white, width: 1.5),
+                  const SizedBox(height: 16),
+                  FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: const Color(0xff312e81),
+                    ),
+                    onPressed: widget.openDaily,
+                    // The label cross-fades as the day progresses.
+                    icon: NudgeIcon(
+                      kind: NudgeKind.forward,
+                      child: Icon(
+                        done ? Icons.check_rounded : Icons.play_arrow_rounded,
+                      ),
+                    ),
+                    label: AnimatedSwitcher(
+                      duration: Motion.of(context, MotionToken.effects),
+                      child: Text(label, key: ValueKey(label)),
+                    ),
                   ),
-                  onPressed: open,
-                  icon: const Icon(Icons.emoji_events_outlined),
-                  label: Text(copy.challengeTitle),
-                ),
-              ],
-            ],
-          ),
+                  if (widget.openChallenge case final open?) ...[
+                    const SizedBox(height: 8),
+                    OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        side: const BorderSide(color: Colors.white, width: 1.5),
+                      ),
+                      onPressed: open,
+                      icon: const Icon(Icons.emoji_events_outlined),
+                      label: Text(copy.challengeTitle),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            // Dot sits on the card's top edge and reacts to taps.
+            Positioned(
+              top: -40,
+              right: 18,
+              child: Mascot(
+                mood: done ? MascotMood.happy : MascotMood.hello,
+                size: 52,
+                interactive: true,
+              ),
+            ),
+          ],
         ),
         if (widget.openQuick != null || _suggestion != null) ...[
           const SizedBox(height: 12),

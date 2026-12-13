@@ -10957,5 +10957,13 @@
   "choiceMarkRight": "Right answer",
   "choiceMarkYours": "Your answer",
   "settingsGameMusic": "Music while playing",
-  "settingsGameMusicHelp": "A quiet loop for each group of skills. Off by default."
+  "settingsGameMusicHelp": "A quiet loop for each group of skills. Off by default.",
+  "mascotLabel": "Dot, the Cognivia mascot",
+  "mascotSay1": "Hi! Ready for a quick game?",
+  "mascotSay2": "Three games a day is plenty.",
+  "mascotSay3": "You're doing great.",
+  "mascotSay4": "Try a skill you haven't played yet.",
+  "mascotSay5": "Rest days keep your streak safe.",
+  "mascotSay6": "Whee!",
+  "mascotEmptySign": "Play your first game!"
 }

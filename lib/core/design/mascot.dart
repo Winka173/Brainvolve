@@ -1,44 +1,228 @@
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
+import '../../l10n/generated/app_localizations.dart';
 import 'motion.dart';
 
 enum MascotMood { hello, happy, cheer }
 
 /// "Dot", an abstract rounded shape with two eyes, drawn in code to match
-/// the Flat Candy art. It reacts once when it appears (a nod, a hop or a
-/// jump) and then rests, so screens settle.
-class Mascot extends StatelessWidget {
-  const Mascot({super.key, this.mood = MascotMood.hello, this.size = 56});
+/// the Flat Candy art. It reacts once when it appears, its eyes follow the
+/// player's finger, and when [interactive] a tap makes it hop and say a
+/// short line (five quick taps make it flip). Everything rests afterwards.
+class Mascot extends StatefulWidget {
+  const Mascot({
+    super.key,
+    this.mood = MascotMood.hello,
+    this.size = 56,
+    this.interactive = false,
+    this.sign,
+  });
 
   final MascotMood mood;
   final double size;
+  final bool interactive;
+
+  /// Optional short text on a little sign the mascot holds.
+  final String? sign;
+
+  @override
+  State<Mascot> createState() => _MascotState();
+}
+
+class _MascotState extends State<Mascot> {
+  var _taps = 0;
+  var _burst = 0;
+  DateTime? _lastTap;
+  String? _line;
+  Offset _look = Offset.zero;
+
+  @override
+  void initState() {
+    super.initState();
+    GestureBinding.instance.pointerRouter.addGlobalRoute(_watch);
+  }
+
+  @override
+  void dispose() {
+    GestureBinding.instance.pointerRouter.removeGlobalRoute(_watch);
+    super.dispose();
+  }
+
+  // Eyes turn toward wherever the player touches the screen.
+  void _watch(PointerEvent event) {
+    if (event is! PointerDownEvent || !mounted) return;
+    final box = context.findRenderObject() as RenderBox?;
+    if (box == null || !box.attached || !box.hasSize) return;
+    final centre = box.localToGlobal(box.size.center(Offset.zero));
+    final d = event.position - centre;
+    final look = d.distance == 0 ? Offset.zero : d / d.distance;
+    if (look != _look) setState(() => _look = look);
+  }
+
+  void _tap(AppLocalizations copy) {
+    final now = DateTime.now();
+    final quick =
+        _lastTap != null &&
+        now.difference(_lastTap!) < const Duration(milliseconds: 600);
+    _lastTap = now;
+    final lines = [
+      copy.mascotSay1,
+      copy.mascotSay2,
+      copy.mascotSay3,
+      copy.mascotSay4,
+      copy.mascotSay5,
+      copy.mascotSay6,
+    ];
+    setState(() {
+      _burst = quick ? _burst + 1 : 1;
+      _taps++;
+      _line = lines[_taps % lines.length];
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
     final still = Motion.still(context);
-    return ExcludeSemantics(
-      child: TweenAnimationBuilder<double>(
-        key: ValueKey(mood),
-        tween: Tween(begin: still ? 1 : 0, end: 1),
-        duration: still
-            ? Duration.zero
-            : Duration(milliseconds: mood == MascotMood.cheer ? 900 : 650),
-        builder: (context, t, _) => SizedBox.square(
-          dimension: size,
-          child: CustomPaint(painter: _MascotPainter(mood, t)),
+    final flip = _burst >= 5;
+    final mood = _taps > 0 ? MascotMood.happy : widget.mood;
+    final body = TweenAnimationBuilder<double>(
+      key: ValueKey('${widget.mood}-$_taps'),
+      tween: Tween(begin: still ? 1 : 0, end: 1),
+      duration: still
+          ? Duration.zero
+          : Duration(
+              milliseconds: flip
+                  ? 900
+                  : mood == MascotMood.cheer
+                  ? 900
+                  : 650,
+            ),
+      builder: (context, t, _) => Transform.rotate(
+        angle: flip ? t * math.pi * 2 : 0,
+        child: SizedBox.square(
+          dimension: widget.size,
+          child: CustomPaint(
+            painter: _MascotPainter(
+              _taps > 0 ? MascotMood.cheer : mood,
+              t,
+              still ? Offset.zero : _look,
+            ),
+          ),
         ),
+      ),
+    );
+    final speech = _line;
+    return Semantics(
+      button: widget.interactive,
+      label: widget.interactive ? copy.mascotLabel : null,
+      excludeSemantics: !widget.interactive,
+      child: Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.bottomCenter,
+        children: [
+          GestureDetector(
+            onTap: widget.interactive ? () => _tap(copy) : null,
+            child: body,
+          ),
+          if (widget.sign case final sign?)
+            Positioned(
+              left: widget.size * .55,
+              bottom: widget.size * .1,
+              child: _Sign(text: sign),
+            ),
+          if (speech != null && widget.interactive)
+            Positioned(
+              bottom: widget.size + 4,
+              right: 0,
+              child: TweenAnimationBuilder<double>(
+                key: ValueKey(_taps),
+                tween: Tween(begin: 0, end: 1),
+                duration: const Duration(milliseconds: 2200),
+                builder: (context, t, child) => Opacity(
+                  opacity: t < .12
+                      ? t / .12
+                      : t > .85
+                      ? (1 - t) / .15
+                      : 1,
+                  child: child,
+                ),
+                onEnd: () {
+                  if (mounted) setState(() => _line = null);
+                },
+                child: _Bubble(text: speech),
+              ),
+            ),
+        ],
       ),
     );
   }
 }
 
+class _Bubble extends StatelessWidget {
+  const _Bubble({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    liveRegion: true,
+    child: Container(
+      constraints: const BoxConstraints(maxWidth: 200),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 8)],
+      ),
+      child: Text(
+        text,
+        style: const TextStyle(
+          color: Color(0xff312e81),
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    ),
+  );
+}
+
+class _Sign extends StatelessWidget {
+  const _Sign({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Transform.rotate(
+    angle: -.08,
+    child: Container(
+      constraints: const BoxConstraints(maxWidth: 160),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: const Color(0xfffff7d6),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xfff59e0b), width: 2),
+      ),
+      child: Text(
+        text,
+        style: const TextStyle(
+          color: Color(0xff92400e),
+          fontWeight: FontWeight.w700,
+          fontSize: 12,
+        ),
+      ),
+    ),
+  );
+}
+
 class _MascotPainter extends CustomPainter {
-  _MascotPainter(this.mood, this.t);
+  _MascotPainter(this.mood, this.t, this.look);
 
   final MascotMood mood;
   final double t;
+  final Offset look;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -73,12 +257,18 @@ class _MascotPainter extends CustomPainter {
       ..strokeWidth = s * .06
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke;
+    final gaze = look * s * .03;
     for (final x in [-s * .14, s * .14]) {
       if (mood == MascotMood.hello) {
         canvas.drawCircle(
           Offset(x, -s * .04),
-          s * .055,
+          s * .07,
           Paint()..color = Colors.white,
+        );
+        canvas.drawCircle(
+          Offset(x, -s * .04) + gaze,
+          s * .035,
+          Paint()..color = const Color(0xff1e1b4b),
         );
       } else {
         // Smiling eyes: small upward arcs.
@@ -102,5 +292,6 @@ class _MascotPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_MascotPainter old) => old.t != t || old.mood != mood;
+  bool shouldRepaint(_MascotPainter old) =>
+      old.t != t || old.mood != mood || old.look != look;
 }

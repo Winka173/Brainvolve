@@ -3452,5 +3452,13 @@
   "choiceMarkRight": "Đáp án đúng",
   "choiceMarkYours": "Bạn đã chọn",
   "settingsGameMusic": "Nhạc khi chơi",
-  "settingsGameMusicHelp": "Một bản nhạc nhẹ riêng cho từng nhóm kỹ năng. Mặc định tắt."
+  "settingsGameMusicHelp": "Một bản nhạc nhẹ riêng cho từng nhóm kỹ năng. Mặc định tắt.",
+  "mascotLabel": "Dot, linh vật của Cognivia",
+  "mascotSay1": "Chào bạn! Chơi nhanh một trò nhé?",
+  "mascotSay2": "Mỗi ngày ba trò là đủ rồi.",
+  "mascotSay3": "Bạn đang làm rất tốt.",
+  "mascotSay4": "Thử một kỹ năng bạn chưa chơi xem.",
+  "mascotSay5": "Ngày nghỉ vẫn giữ được chuỗi của bạn.",
+  "mascotSay6": "Yeah!",
+  "mascotEmptySign": "Chơi trò đầu tiên nào!"
 }
