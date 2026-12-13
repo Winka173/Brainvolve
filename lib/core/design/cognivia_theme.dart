@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
 
 ThemeData cogniviaTheme(Brightness brightness, {bool highContrast = false}) {
@@ -103,5 +104,14 @@ ThemeData cogniviaTheme(Brightness brightness, {bool highContrast = false}) {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
     ),
     chipTheme: theme.chipTheme.copyWith(shape: const StadiumBorder()),
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+        TargetPlatform.windows: FadeForwardsPageTransitionsBuilder(),
+        TargetPlatform.linux: FadeForwardsPageTransitionsBuilder(),
+        TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+      },
+    ),
   );
 }

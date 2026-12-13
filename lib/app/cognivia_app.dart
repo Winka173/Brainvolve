@@ -1035,7 +1035,12 @@ class _HomeGameCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(child: GameThumbnail(game: game, radius: 0)),
+              Expanded(
+                child: Hero(
+                  tag: 'art-${game.id}',
+                  child: GameThumbnail(game: game, radius: 0),
+                ),
+              ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
                 child: Column(

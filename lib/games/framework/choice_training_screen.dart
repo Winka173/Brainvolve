@@ -453,7 +453,10 @@ class _ChoiceTrainingScreenState<
           alignment: Alignment.center,
           child: AspectRatio(
             aspectRatio: 1,
-            child: GameThumbnail(game: game, radius: 0),
+            child: Hero(
+              tag: 'art-${game.id}',
+              child: GameThumbnail(game: game, radius: 0),
+            ),
           ),
         ),
         const SizedBox(height: 16),

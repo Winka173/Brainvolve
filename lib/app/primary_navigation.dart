@@ -38,13 +38,31 @@ class _PrimaryNavigationState extends State<PrimaryNavigation> {
         }
       },
       child: Scaffold(
-        body: switch (_selected) {
-          _Destination.home => widget.home,
-          _Destination.train => widget.train(),
-          _Destination.games => widget.games(),
-          _Destination.insights => widget.insights(),
-          _Destination.journey => widget.journey(),
-        },
+        // Material fade-through between unrelated destinations.
+        body: AnimatedSwitcher(
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 220),
+          switchInCurve: Curves.easeOutCubic,
+          switchOutCurve: Curves.easeInCubic,
+          transitionBuilder: (child, animation) => FadeTransition(
+            opacity: animation,
+            child: ScaleTransition(
+              scale: Tween(begin: .98, end: 1.0).animate(animation),
+              child: child,
+            ),
+          ),
+          child: KeyedSubtree(
+            key: ValueKey(_selected),
+            child: switch (_selected) {
+              _Destination.home => widget.home,
+              _Destination.train => widget.train(),
+              _Destination.games => widget.games(),
+              _Destination.insights => widget.insights(),
+              _Destination.journey => widget.journey(),
+            },
+          ),
+        ),
         bottomNavigationBar: NavigationBar(
           animationDuration: MediaQuery.disableAnimationsOf(context)
               ? Duration.zero

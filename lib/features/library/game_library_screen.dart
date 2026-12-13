@@ -335,7 +335,10 @@ class _LibraryCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  GameThumbnail(game: game, radius: 0),
+                  Hero(
+                    tag: 'art-${game.id}',
+                    child: GameThumbnail(game: game, radius: 0),
+                  ),
                   if (locked)
                     Positioned(
                       top: 8,
