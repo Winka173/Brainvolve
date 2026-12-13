@@ -346,8 +346,11 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
                 ),
                 onPressed: widget.openDaily,
                 // The label cross-fades as the day progresses.
-                icon: Icon(
-                  done ? Icons.check_rounded : Icons.play_arrow_rounded,
+                icon: NudgeIcon(
+                  kind: NudgeKind.forward,
+                  child: Icon(
+                    done ? Icons.check_rounded : Icons.play_arrow_rounded,
+                  ),
                 ),
                 label: AnimatedSwitcher(
                   duration: Motion.of(context, MotionToken.effects),

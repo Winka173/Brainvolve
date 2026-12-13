@@ -432,3 +432,109 @@ class Bump extends StatelessWidget {
     child: child,
   );
 }
+
+/// An icon that turns by [turns] each time its button is pressed (the
+/// press is seen through a pointer listener, so the button keeps its own
+/// tap handling).
+class SpinOnTap extends StatefulWidget {
+  const SpinOnTap({super.key, required this.child, this.turns = .25});
+
+  final Widget child;
+  final double turns;
+
+  @override
+  State<SpinOnTap> createState() => _SpinOnTapState();
+}
+
+class _SpinOnTapState extends State<SpinOnTap> {
+  var _taps = 0;
+
+  @override
+  Widget build(BuildContext context) => Listener(
+    onPointerUp: (_) => setState(() => _taps++),
+    child: AnimatedRotation(
+      turns: Motion.still(context) ? 0 : _taps * widget.turns,
+      duration: Motion.of(context, MotionToken.spatial),
+      curve: Motion.curve(context, MotionToken.spatial),
+      child: widget.child,
+    ),
+  );
+}
+
+/// A button icon that moves in the direction of its action while pressed:
+/// play nudges forward, replay turns, share lifts.
+enum NudgeKind { forward, turn, lift }
+
+class NudgeIcon extends StatefulWidget {
+  const NudgeIcon({super.key, required this.kind, required this.child});
+
+  final NudgeKind kind;
+  final Widget child;
+
+  @override
+  State<NudgeIcon> createState() => _NudgeIconState();
+}
+
+class _NudgeIconState extends State<NudgeIcon> {
+  var _down = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final on = _down && !Motion.still(context);
+    return Listener(
+      onPointerDown: (_) => setState(() => _down = true),
+      onPointerUp: (_) => setState(() => _down = false),
+      onPointerCancel: (_) => setState(() => _down = false),
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(end: on ? 1 : 0),
+        duration: Motion.of(context, MotionToken.fastSpatial),
+        curve: Motion.curve(context, MotionToken.fastSpatial),
+        builder: (context, t, child) => switch (widget.kind) {
+          NudgeKind.forward => Transform.translate(
+            offset: Offset(4 * t, 0),
+            child: child,
+          ),
+          NudgeKind.turn => Transform.rotate(angle: -t * math.pi, child: child),
+          NudgeKind.lift => Transform.translate(
+            offset: Offset(0, -4 * t),
+            child: child,
+          ),
+        },
+        child: widget.child,
+      ),
+    );
+  }
+}
+
+/// A settings icon that reacts when its switch changes: it pops and swaps
+/// between its on and off forms.
+class SwitchIcon extends StatelessWidget {
+  const SwitchIcon({
+    super.key,
+    required this.on,
+    required this.onIcon,
+    required this.offIcon,
+  });
+
+  final bool on;
+  final IconData onIcon;
+  final IconData offIcon;
+
+  @override
+  Widget build(BuildContext context) => AnimatedSwitcher(
+    duration: Motion.of(context, MotionToken.fastSpatial),
+    transitionBuilder: (child, animation) => ScaleTransition(
+      scale: Tween(begin: .3, end: 1.0).animate(
+        CurvedAnimation(
+          parent: animation,
+          curve: Motion.curve(context, MotionToken.fastSpatial),
+        ),
+      ),
+      child: RotationTransition(
+        turns: Tween(begin: -.1, end: 0.0).animate(animation),
+        child: child,
+      ),
+    ),
+    child: Icon(on ? onIcon : offIcon, key: ValueKey(on)),
+  );
+}

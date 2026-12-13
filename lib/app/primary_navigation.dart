@@ -1,4 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import '../l10n/generated/app_localizations.dart';
 import '../core/design/motion.dart';
@@ -27,6 +30,30 @@ enum _Destination { home, train, games, insights, journey }
 
 class _PrimaryNavigationState extends State<PrimaryNavigation> {
   _Destination _selected = _Destination.home;
+  var _taps = 0;
+  var _compact = false;
+
+  /// Choosing a tab plays its icon; choosing the open tab again bounces it
+  /// and scrolls that page back to the top.
+  void _select(int index) => setState(() {
+    if (_selected.index == index) {
+      scrollToTopTick.value++;
+    } else {
+      _selected = _Destination.values[index];
+      _compact = false;
+    }
+    _taps++;
+  });
+
+  bool _onScroll(UserScrollNotification n) {
+    final compact = n.direction == ScrollDirection.reverse
+        ? true
+        : n.direction == ScrollDirection.forward
+        ? false
+        : _compact;
+    if (compact != _compact) setState(() => _compact = compact);
+    return false;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -71,69 +98,164 @@ class _PrimaryNavigationState extends State<PrimaryNavigation> {
       },
       child: Scaffold(
         // Material fade-through between unrelated destinations.
-        body: wide
-            ? Row(
-                children: [
-                  NavigationRail(
+        body: NotificationListener<UserScrollNotification>(
+          onNotification: _onScroll,
+          child: wide
+              ? Row(
+                  children: [
+                    NavigationRail(
+                      selectedIndex: _selected.index,
+                      labelType: NavigationRailLabelType.all,
+                      onDestinationSelected: _select,
+                      destinations: [
+                        for (final (icon, selected, label) in items)
+                          NavigationRailDestination(
+                            icon: Icon(icon),
+                            selectedIcon: _NavIcon(
+                              index: items.indexWhere((e) => e.$1 == icon),
+                              tick: _taps,
+                              child: Icon(selected),
+                            ),
+                            label: Text(label),
+                          ),
+                      ],
+                    ),
+                    const VerticalDivider(width: 1),
+                    Expanded(child: page),
+                  ],
+                )
+              : page,
+        ),
+        bottomNavigationBar: wide
+            ? null
+            : NotificationListener<UserScrollNotification>(
+                onNotification: (_) => false,
+                child: AnimatedSize(
+                  duration: Motion.of(context, MotionToken.fastSpatial),
+                  curve: Motion.curve(context, MotionToken.fastSpatial),
+                  child: NavigationBar(
+                    height: _compact ? 62 : null,
+                    animationDuration: Motion.of(context, MotionToken.effects),
                     selectedIndex: _selected.index,
-                    labelType: NavigationRailLabelType.all,
-                    onDestinationSelected: (index) => setState(() {
-                      _selected = _Destination.values[index];
-                    }),
+                    onDestinationSelected: _select,
+                    labelBehavior:
+                        _compact || MediaQuery.sizeOf(context).width < 350
+                        ? NavigationDestinationLabelBehavior.onlyShowSelected
+                        : NavigationDestinationLabelBehavior.alwaysShow,
                     destinations: [
-                      for (final (icon, selected, label) in items)
-                        NavigationRailDestination(
+                      for (final (i, (icon, selected, label)) in items.indexed)
+                        NavigationDestination(
                           icon: Icon(icon),
-                          selectedIcon: Icon(selected),
-                          label: Text(label),
+                          selectedIcon: _NavIcon(
+                            index: i,
+                            tick: _taps,
+                            child: Icon(selected),
+                          ),
+                          label: label,
                         ),
                     ],
                   ),
-                  const VerticalDivider(width: 1),
-                  Expanded(child: page),
-                ],
-              )
-            : page,
-        bottomNavigationBar: wide
-            ? null
-            : NavigationBar(
-                animationDuration: Motion.of(context, MotionToken.effects),
-                selectedIndex: _selected.index,
-                onDestinationSelected: (index) => setState(() {
-                  _selected = _Destination.values[index];
-                }),
-                labelBehavior: MediaQuery.sizeOf(context).width < 350
-                    ? NavigationDestinationLabelBehavior.onlyShowSelected
-                    : NavigationDestinationLabelBehavior.alwaysShow,
-                destinations: [
-                  NavigationDestination(
-                    icon: const Icon(Icons.home_outlined),
-                    selectedIcon: const Icon(Icons.home_rounded),
-                    label: copy.navHome,
-                  ),
-                  NavigationDestination(
-                    icon: const Icon(Icons.today_outlined),
-                    selectedIcon: const Icon(Icons.today_rounded),
-                    label: copy.navTrain,
-                  ),
-                  NavigationDestination(
-                    icon: const Icon(Icons.grid_view_outlined),
-                    selectedIcon: const Icon(Icons.grid_view_rounded),
-                    label: copy.gameLibrary,
-                  ),
-                  NavigationDestination(
-                    icon: const Icon(Icons.insights_outlined),
-                    selectedIcon: const Icon(Icons.insights_rounded),
-                    label: copy.navInsights,
-                  ),
-                  NavigationDestination(
-                    icon: const Icon(Icons.route_outlined),
-                    selectedIcon: const Icon(Icons.route_rounded),
-                    label: copy.journeyTitle,
-                  ),
-                ],
+                ),
               ),
       ),
+    );
+  }
+}
+
+/// Asks the visible page to scroll back to its top (re-tapping its tab).
+final scrollToTopTick = ValueNotifier<int>(0);
+
+/// Gives a scroll view a controller that returns to the top on
+/// [scrollToTopTick].
+class ScrollTopOnTick extends StatefulWidget {
+  const ScrollTopOnTick({super.key, required this.builder});
+
+  final Widget Function(BuildContext context, ScrollController controller)
+  builder;
+
+  @override
+  State<ScrollTopOnTick> createState() => _ScrollTopOnTickState();
+}
+
+class _ScrollTopOnTickState extends State<ScrollTopOnTick> {
+  final _controller = ScrollController();
+
+  void _top() {
+    if (!_controller.hasClients || !mounted) return;
+    final duration = Motion.forDistance(context, _controller.offset);
+    if (duration == Duration.zero) {
+      _controller.jumpTo(0);
+    } else {
+      _controller.animateTo(
+        0,
+        duration: duration,
+        curve: MotionToken.fastSpatial.curve,
+      );
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    scrollToTopTick.addListener(_top);
+  }
+
+  @override
+  void dispose() {
+    scrollToTopTick.removeListener(_top);
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.builder(context, _controller);
+}
+
+/// Each tab icon has its own small move when chosen: home hops, the
+/// calendar flips, the grid turns, the chart pops and the route slides.
+class _NavIcon extends StatelessWidget {
+  const _NavIcon({
+    required this.index,
+    required this.tick,
+    required this.child,
+  });
+
+  final int index;
+  final int tick;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (Motion.still(context)) return child;
+    return TweenAnimationBuilder<double>(
+      key: ValueKey(tick),
+      tween: Tween(begin: 0, end: 1),
+      duration: Motion.of(context, MotionToken.spatial),
+      builder: (context, t, child) {
+        final wave = math.sin(t * math.pi);
+        final transform = switch (index) {
+          0 => Matrix4.translationValues(0, -6 * wave, 0),
+          1 =>
+            Matrix4.identity()
+              ..setEntry(3, 2, .004)
+              ..rotateX((1 - t) * math.pi),
+          2 => Matrix4.rotationZ(
+            (1 - Curves.easeOutBack.transform(t)) * -math.pi / 2,
+          ),
+          3 => Matrix4.diagonal3Values(1 + .25 * wave, 1 + .25 * wave, 1),
+          _ => Matrix4.translationValues(
+            5 * math.sin(t * math.pi * 2) * (1 - t),
+            0,
+            0,
+          ),
+        };
+        return Transform(
+          alignment: Alignment.center,
+          transform: transform,
+          child: child,
+        );
+      },
+      child: child,
     );
   }
 }

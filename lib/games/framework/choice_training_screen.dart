@@ -705,7 +705,10 @@ class _ChoiceTrainingScreenState<
                 _seed = _seed % SeededRandom.maxSeed + 1;
                 _start();
               },
-        icon: const Icon(Icons.replay_rounded),
+        icon: const NudgeIcon(
+          kind: NudgeKind.turn,
+          child: Icon(Icons.replay_rounded),
+        ),
         label: Text(copy.resultPlayAgain),
       ),
       const SizedBox(height: 8),
@@ -721,7 +724,10 @@ class _ChoiceTrainingScreenState<
         onPressed: () => SharePlus.instance.share(
           ShareParams(text: copy.resultShareText(widget.title, run.points)),
         ),
-        icon: const Icon(Icons.ios_share_rounded),
+        icon: const NudgeIcon(
+          kind: NudgeKind.lift,
+          child: Icon(Icons.ios_share_rounded),
+        ),
         label: Text(copy.resultShare),
       ),
       OutlinedButton.icon(

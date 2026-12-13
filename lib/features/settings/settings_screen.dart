@@ -8,6 +8,7 @@ import 'settings_controller.dart';
 import '../../core/audio/haptics.dart';
 import '../../core/design/motion.dart';
 import '../../core/audio/game_music.dart';
+import '../../core/design/finite_motion.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({
@@ -169,6 +170,11 @@ class SettingsScreen extends StatelessWidget {
                       child: ValueListenableBuilder(
                         valueListenable: readableFont,
                         builder: (context, on, _) => SwitchListTile(
+                          secondary: SwitchIcon(
+                            on: on,
+                            onIcon: Icons.text_fields_rounded,
+                            offIcon: Icons.title_rounded,
+                          ),
                           title: Text(copy.settingsReadableFont),
                           subtitle: Text(copy.settingsReadableFontHelp),
                           value: on,
@@ -181,6 +187,11 @@ class SettingsScreen extends StatelessWidget {
                       child: ValueListenableBuilder(
                         valueListenable: gameMusicEnabled,
                         builder: (context, on, _) => SwitchListTile(
+                          secondary: SwitchIcon(
+                            on: on,
+                            onIcon: Icons.music_note_rounded,
+                            offIcon: Icons.music_off_outlined,
+                          ),
                           title: Text(copy.settingsGameMusic),
                           subtitle: Text(copy.settingsGameMusicHelp),
                           value: on,
@@ -193,6 +204,11 @@ class SettingsScreen extends StatelessWidget {
                       child: ValueListenableBuilder(
                         valueListenable: hapticsEnabled,
                         builder: (context, on, _) => SwitchListTile(
+                          secondary: SwitchIcon(
+                            on: on,
+                            onIcon: Icons.vibration_rounded,
+                            offIcon: Icons.smartphone_outlined,
+                          ),
                           title: Text(copy.settingsHaptics),
                           subtitle: Text(copy.settingsHapticsHelp),
                           value: on,
