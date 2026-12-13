@@ -47,6 +47,28 @@ class MainActivity : FlutterActivity() {
                         val name = call.arguments as? String
                         result.success(name != null && feedbackSounds?.play(name) == true)
                     }
+                    "playRate" -> {
+                        val name = call.argument<String>("name")
+                        val rate = call.argument<Double>("rate") ?: 1.0
+                        result.success(
+                            name != null && feedbackSounds?.play(name, rate.toFloat()) == true,
+                        )
+                    }
+                    "haptic" -> {
+                        // Action-oriented system haptics: CONFIRM for a right
+                        // answer, REJECT for a miss (API 30+), with fallbacks.
+                        val view = window.decorView
+                        val kind = call.arguments as? String
+                        val constant = when {
+                            android.os.Build.VERSION.SDK_INT >= 30 && kind == "confirm" ->
+                                android.view.HapticFeedbackConstants.CONFIRM
+                            android.os.Build.VERSION.SDK_INT >= 30 && kind == "reject" ->
+                                android.view.HapticFeedbackConstants.REJECT
+                            kind == "reject" -> android.view.HapticFeedbackConstants.LONG_PRESS
+                            else -> android.view.HapticFeedbackConstants.VIRTUAL_KEY
+                        }
+                        result.success(view.performHapticFeedback(constant))
+                    }
                     "stop" -> {
                         feedbackSounds?.stop()
                         result.success(null)

@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'feedback_audio.dart';
+
 /// Player preference for vibration, separate from sound. Defaults on; the
 /// platform still skips haptics when the system setting is off.
 final hapticsEnabled = ValueNotifier<bool>(true);
@@ -16,11 +18,21 @@ abstract final class Haptics {
     if (hapticsEnabled.value) HapticFeedback.selectionClick();
   }
 
-  static void success() {
-    if (hapticsEnabled.value) HapticFeedback.lightImpact();
-  }
+  /// Android uses the system's CONFIRM/REJECT feedback when available.
+  static void success() => _action('confirm', HapticFeedback.lightImpact);
 
-  static void miss() {
-    if (hapticsEnabled.value) HapticFeedback.mediumImpact();
+  static void miss() => _action('reject', HapticFeedback.mediumImpact);
+
+  static Future<void> _action(
+    String kind,
+    Future<void> Function() fallback,
+  ) async {
+    if (!hapticsEnabled.value) return;
+    if (!kIsWeb &&
+        defaultTargetPlatform == TargetPlatform.android &&
+        await FeedbackAudio.haptic(kind)) {
+      return;
+    }
+    await fallback();
   }
 }

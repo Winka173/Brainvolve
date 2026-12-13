@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../core/audio/haptics.dart';
 import '../../core/design/skill_palette.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../core/design/motion.dart';
 
 /// Shared "game feel" around a board. When an answer is graded it bounces
 /// and sparks in the skill colour (right) or shakes briefly (wrong), each
@@ -45,7 +46,7 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
       _wasCorrect = widget.correct;
       _combo = widget.correct ? _combo + 1 : 0;
       widget.correct ? Haptics.success() : Haptics.miss();
-      if (!MediaQuery.disableAnimationsOf(context)) _hit.forward(from: 0);
+      if (!Motion.still(context)) _hit.forward(from: 0);
     }
   }
 
@@ -57,7 +58,7 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
 
   @override
   Widget build(BuildContext context) {
-    final reduce = MediaQuery.disableAnimationsOf(context);
+    final celebrate = Motion.celebrate(context);
     final skill = GameSkillScope.maybeOf(
       context,
     )?.colors(Theme.of(context).brightness);
@@ -88,9 +89,9 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
       clipBehavior: Clip.none,
       children: [
         AnimatedSwitcher(
-          duration: reduce ? Duration.zero : const Duration(milliseconds: 260),
-          switchInCurve: Curves.easeOutCubic,
-          switchOutCurve: Curves.easeInCubic,
+          duration: Motion.of(context, MotionToken.fastSpatial),
+          switchInCurve: Motion.curve(context, MotionToken.fastSpatial),
+          switchOutCurve: Curves.easeIn,
           layoutBuilder: (current, previous) => Stack(
             alignment: Alignment.topCenter,
             children: [...previous, ?current],
@@ -107,7 +108,7 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
           ),
           child: KeyedSubtree(key: ValueKey(widget.round), child: board),
         ),
-        if (!reduce)
+        if (celebrate)
           Positioned.fill(
             child: IgnorePointer(
               child: AnimatedBuilder(
@@ -140,10 +141,8 @@ class _ComboBadge extends StatelessWidget {
     label: AppLocalizations.of(context).comboLabel(count),
     child: TweenAnimationBuilder<double>(
       tween: Tween(begin: .6, end: 1),
-      duration: MediaQuery.disableAnimationsOf(context)
-          ? Duration.zero
-          : const Duration(milliseconds: 320),
-      curve: Curves.easeOutBack,
+      duration: Motion.of(context, MotionToken.fastSpatial),
+      curve: Motion.curve(context, MotionToken.fastSpatial),
       builder: (context, scale, child) =>
           Transform.scale(scale: scale, child: child),
       child: Container(

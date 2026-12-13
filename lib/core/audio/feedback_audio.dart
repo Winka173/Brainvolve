@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
@@ -37,14 +38,46 @@ class FeedbackAudio extends InheritedWidget {
     BuildContext context,
     SkillAxis skill, {
     required bool correct,
+    int combo = 1,
   }) {
     final audio = context.getInheritedWidgetOfExactType<FeedbackAudio>();
     if (audio == null || !audio.enabled) return;
-    _play(
-      correct
-          ? 'skill_${skill == SkillAxis.problemSolving ? 'problem_solving' : skill.name}'
-          : 'miss',
-    );
+    final name = correct
+        ? 'skill_${skill == SkillAxis.problemSolving ? 'problem_solving' : skill.name}'
+        : 'miss';
+    unawaited(_playAt(name, answerRate(correct: correct, combo: combo)));
+  }
+
+  static final _jitter = math.Random();
+
+  /// Playback rate for an answer sound: each right answer in a row rises a
+  /// semitone (up to seven), and every sound varies by up to ±3% so repeats
+  /// never sound mechanical.
+  static double answerRate({
+    required bool correct,
+    required int combo,
+    math.Random? random,
+  }) {
+    final steps = correct ? (combo - 1).clamp(0, 7) : 0;
+    final jitter = 1 + ((random ?? _jitter).nextDouble() * .06 - .03);
+    return math.pow(2, steps / 12).toDouble() * jitter;
+  }
+
+  static Future<bool> _playAt(String name, double rate) async {
+    try {
+      return await playPlatformClipAt(name, rate);
+    } on Object {
+      return false;
+    }
+  }
+
+  /// Android action haptics; returns false where unsupported.
+  static Future<bool> haptic(String kind) async {
+    try {
+      return await platformHaptic(kind);
+    } on Object {
+      return false;
+    }
   }
 
   static final _memoryClip = RegExp(r'^memory_(?:soft|bell|reed)_[1-5]$');

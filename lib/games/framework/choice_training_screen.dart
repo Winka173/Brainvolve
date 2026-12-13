@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
@@ -10,6 +11,8 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../core/design/game_thumbnail.dart';
+import '../../core/design/finite_motion.dart';
+import '../../core/design/motion.dart';
 import 'answer_feedback.dart';
 import '../../core/design/skill_palette.dart';
 import '../../core/storage/game_history.dart';
@@ -95,6 +98,7 @@ class _ChoiceTrainingScreenState<
   Timer? _browserBlur;
   R? _run;
   SkillColors? _skill;
+  var _combo = 0;
   S? _active;
   S? _latest;
 
@@ -252,7 +256,13 @@ class _ChoiceTrainingScreenState<
       // (previews) keep the shared cues.
       final skill = GameSkillScope.maybeOf(context);
       if (skill != null) {
-        FeedbackAudio.answer(context, skill, correct: _run!.correct);
+        _combo = _run!.correct ? _combo + 1 : 0;
+        FeedbackAudio.answer(
+          context,
+          skill,
+          correct: _run!.correct,
+          combo: _combo,
+        );
       } else {
         FeedbackAudio.outcome(context, correct: _run!.correct);
       }
@@ -696,8 +706,7 @@ class _ResultCard extends StatelessWidget {
     final skill = GameSkillScope.maybeOf(context)?.colors(theme.brightness);
     final background = skill?.tint ?? theme.colorScheme.primaryContainer;
     final foreground = skill?.ink ?? theme.colorScheme.onPrimaryContainer;
-    final reduce = MediaQuery.disableAnimationsOf(context);
-    return Container(
+    final card = Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: background,
@@ -706,17 +715,10 @@ class _ResultCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          TweenAnimationBuilder<double>(
-            tween: Tween(
-              begin: reduce ? points.toDouble() : 0,
-              end: points.toDouble(),
-            ),
-            duration: reduce
-                ? Duration.zero
-                : const Duration(milliseconds: 900),
-            curve: Curves.easeOutCubic,
-            builder: (context, value, _) => Text(
-              copy.colorInAppScore(value.round()),
+          _CountUp(
+            points: points,
+            builder: (value) => Text(
+              copy.colorInAppScore(value),
               style: theme.textTheme.headlineMedium?.copyWith(
                 color: foreground,
                 fontFeatures: const [FontFeature.tabularFigures()],
@@ -740,6 +742,60 @@ class _ResultCard extends StatelessWidget {
             ),
         ],
       ),
+    );
+    // A perfect score is the one result that gets confetti.
+    return points == 100 ? CelebrationBurst(child: card) : card;
+  }
+}
+
+/// The score counts up in under a second; any tap on the screen shows the
+/// final value at once, and buttons below stay usable throughout.
+class _CountUp extends StatefulWidget {
+  const _CountUp({required this.points, required this.builder});
+
+  final int points;
+  final Widget Function(int value) builder;
+
+  @override
+  State<_CountUp> createState() => _CountUpState();
+}
+
+class _CountUpState extends State<_CountUp> {
+  var _skipped = false;
+
+  void _skip(PointerDownEvent _) {
+    if (!_skipped && mounted) setState(() => _skipped = true);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    GestureBinding.instance.pointerRouter.addGlobalRoute(_route);
+  }
+
+  void _route(PointerEvent event) {
+    if (event is PointerDownEvent) _skip(event);
+  }
+
+  @override
+  void dispose() {
+    GestureBinding.instance.pointerRouter.removeGlobalRoute(_route);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final instant = _skipped || Motion.still(context);
+    return TweenAnimationBuilder<double>(
+      tween: Tween(
+        begin: Motion.still(context) ? widget.points.toDouble() : 0,
+        end: widget.points.toDouble(),
+      ),
+      duration: instant
+          ? Duration.zero
+          : Motion.of(context, MotionToken.slowSpatial) * 1.4,
+      curve: Curves.easeOutCubic,
+      builder: (context, value, _) => widget.builder(value.round()),
     );
   }
 }
@@ -788,10 +844,12 @@ class _Comparison extends StatelessWidget {
                 style: TextStyle(color: color, fontWeight: FontWeight.w700),
               ),
               if (best)
-                Chip(
-                  avatar: const Icon(Icons.star_rounded, size: 18),
-                  label: Text(copy.resultPersonalBest),
-                  visualDensity: VisualDensity.compact,
+                CelebrationBurst(
+                  child: Chip(
+                    avatar: const Icon(Icons.star_rounded, size: 18),
+                    label: Text(copy.resultPersonalBest),
+                    visualDensity: VisualDensity.compact,
+                  ),
                 ),
             ],
           ),

@@ -39,11 +39,11 @@ internal class FeedbackSounds(assets: AssetManager, assetPath: (String) -> Strin
         }
     }
 
-    fun play(name: String): Boolean {
+    fun play(name: String, rate: Float = 1.0f): Boolean {
         val clip = clips[name] ?: return false
         if (clip !in ready) return false
         stop()
-        stream = soundPool.play(clip, 0.8f, 0.8f, 1, 0, 1.0f)
+        stream = soundPool.play(clip, 0.8f, 0.8f, 1, 0, rate.coerceIn(0.5f, 2.0f))
         return stream != 0
     }
 

@@ -26,4 +26,12 @@ void _stop() {
   clip.currentTime = 0;
 }
 
+Future<bool> playPlatformClipAt(String name, double rate) async {
+  final played = await playPlatformClip(name);
+  _active?.playbackRate = rate;
+  return played;
+}
+
+Future<bool> platformHaptic(String kind) async => false;
+
 Future<void> stopPlatformCue() async => _stop();
