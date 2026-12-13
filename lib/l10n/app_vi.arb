@@ -3445,5 +3445,8 @@
   "settingsEffectsOff": "Tắt",
   "resultPlayAgain": "Chơi lại",
   "comboCheer": "Đúng {count} câu liền!",
-  "firstTapHint": "Chọn đáp án để bắt đầu"
+  "firstTapHint": "Chọn đáp án để bắt đầu",
+  "zenTrackDreamy": "Mơ màng",
+  "zenTrackWarm": "Ấm áp",
+  "zenTrackSoft": "Nhẹ nhàng"
 }

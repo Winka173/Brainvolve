@@ -22,6 +22,7 @@ import 'choice_run.dart';
 import 'seeded_random.dart';
 import 'session_storage_notice.dart';
 import 'session_storage_state.dart';
+import '../../core/design/mascot.dart';
 
 typedef ChoiceSessionActions<S> = ({
   Future<S?> Function() active,
@@ -186,8 +187,19 @@ class _ChoiceTrainingScreenState<
     _top();
   }
 
+  /// Scrolls back to the top; longer distances take a little longer.
   void _top() {
-    if (_scroll.hasClients) _scroll.jumpTo(0);
+    if (!_scroll.hasClients) return;
+    final duration = Motion.forDistance(context, _scroll.offset);
+    if (duration == Duration.zero || _scroll.offset == 0) {
+      _scroll.jumpTo(0);
+    } else {
+      _scroll.animateTo(
+        0,
+        duration: duration,
+        curve: MotionToken.fastSpatial.curve,
+      );
+    }
   }
 
   void _startClock() {
@@ -744,6 +756,14 @@ class _ResultCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (points >= 80)
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: Mascot(
+                mood: points == 100 ? MascotMood.cheer : MascotMood.happy,
+                size: 52,
+              ),
+            ),
           _CountUp(
             points: points,
             builder: (value) => Text(

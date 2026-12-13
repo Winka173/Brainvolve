@@ -9,6 +9,7 @@ import '../games/framework/game_definition.dart';
 import '../l10n/game_copy.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../core/design/motion.dart';
+import '../core/design/mascot.dart';
 
 /// Lets home refresh its Today card when a pushed screen closes.
 final homeRouteObserver = RouteObserver<ModalRoute<void>>();
@@ -160,11 +161,18 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          _greeting(copy),
-          style: theme.textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.w800,
-          ),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                _greeting(copy),
+                style: theme.textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+            Mascot(mood: done ? MascotMood.happy : MascotMood.hello, size: 48),
+          ],
         ),
         const SizedBox(height: 10),
         Container(
@@ -266,10 +274,14 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
                   foregroundColor: const Color(0xff312e81),
                 ),
                 onPressed: widget.openDaily,
+                // The label cross-fades as the day progresses.
                 icon: Icon(
                   done ? Icons.check_rounded : Icons.play_arrow_rounded,
                 ),
-                label: Text(label),
+                label: AnimatedSwitcher(
+                  duration: Motion.of(context, MotionToken.effects),
+                  child: Text(label, key: ValueKey(label)),
+                ),
               ),
               if (widget.openChallenge case final open?) ...[
                 const SizedBox(height: 8),

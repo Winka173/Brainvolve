@@ -8,7 +8,12 @@ import '../../l10n/generated/app_localizations.dart';
 class AmbientMusicSwitch extends StatefulWidget {
   const AmbientMusicSwitch({super.key});
 
-  static const asset = 'audio/ambient_heavenly_loop.ogg';
+  /// Three CC0 loops; sources in docs/redesign/AUDIO_SOURCES.md.
+  static const tracks = [
+    'audio/ambient_heavenly_loop.ogg',
+    'audio/ambient_relaxing_loop.ogg',
+    'audio/ambient_calm_loop.mp3',
+  ];
 
   @override
   State<AmbientMusicSwitch> createState() => _AmbientMusicSwitchState();
@@ -17,6 +22,7 @@ class AmbientMusicSwitch extends StatefulWidget {
 class _AmbientMusicSwitchState extends State<AmbientMusicSwitch> {
   AudioPlayer? _player;
   var _on = false;
+  var _track = 0;
 
   Future<void> _set(bool on) async {
     setState(() => _on = on);
@@ -25,7 +31,7 @@ class _AmbientMusicSwitchState extends State<AmbientMusicSwitch> {
         final player = _player ??= AudioPlayer();
         await player.setReleaseMode(ReleaseMode.loop);
         await player.setVolume(.35);
-        await player.play(AssetSource(AmbientMusicSwitch.asset));
+        await player.play(AssetSource(AmbientMusicSwitch.tracks[_track]));
       } else {
         await _player?.stop();
       }
@@ -43,12 +49,39 @@ class _AmbientMusicSwitchState extends State<AmbientMusicSwitch> {
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    return SwitchListTile(
-      secondary: const Icon(Icons.music_note_outlined),
-      title: Text(copy.zenMusic),
-      subtitle: Text(copy.zenMusicHelp),
-      value: _on,
-      onChanged: _set,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SwitchListTile(
+          secondary: const Icon(Icons.music_note_outlined),
+          title: Text(copy.zenMusic),
+          subtitle: Text(copy.zenMusicHelp),
+          value: _on,
+          onChanged: _set,
+        ),
+        if (_on)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: Wrap(
+              spacing: 8,
+              children: [
+                for (final (i, label) in [
+                  copy.zenTrackDreamy,
+                  copy.zenTrackWarm,
+                  copy.zenTrackSoft,
+                ].indexed)
+                  ChoiceChip(
+                    label: Text(label),
+                    selected: _track == i,
+                    onSelected: (_) {
+                      setState(() => _track = i);
+                      _set(true);
+                    },
+                  ),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }

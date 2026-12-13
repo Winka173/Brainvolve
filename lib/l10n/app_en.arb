@@ -10950,5 +10950,8 @@
       }
     }
   },
-  "firstTapHint": "Choose your answer to start"
+  "firstTapHint": "Choose your answer to start",
+  "zenTrackDreamy": "Dreamy",
+  "zenTrackWarm": "Warm",
+  "zenTrackSoft": "Soft"
 }

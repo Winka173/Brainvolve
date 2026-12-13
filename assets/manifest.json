@@ -2755,6 +2755,32 @@
       "usedBy": [
         "app"
       ]
+    },
+    {
+      "id": "audio.ambient.relaxing",
+      "path": "assets/audio/ambient_relaxing_loop.ogg",
+      "sha256": "3c328794b77d3f3742a5a8fa36606c3b780d15b0b8f6148b29a78ec6caffcd9e",
+      "author": "isaiah658 (OpenGameArt)",
+      "source": "https://opengameart.org/content/ambient-relaxing-loop (file 'Ambient-Loop-isaiah658.ogg')",
+      "license": "CC0-1.0",
+      "provenance": "Unmodified, renamed; the source page lists CC0 as the only licence",
+      "review": "Licence read on the source page 13 Dec 2026",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.ambient.calm",
+      "path": "assets/audio/ambient_calm_loop.mp3",
+      "sha256": "1d7e386c079d4add6b3b1592054846e4977035f26844466e409467c6dc7bdbde",
+      "author": "wipics (OpenGameArt)",
+      "source": "https://opengameart.org/content/calm-loop (file 'Relaxing.mp3')",
+      "license": "CC0-1.0",
+      "provenance": "Unmodified, renamed; the source page lists CC0 as the only licence",
+      "review": "Licence read on the source page 13 Dec 2026",
+      "usedBy": [
+        "app"
+      ]
     }
   ]
 }
