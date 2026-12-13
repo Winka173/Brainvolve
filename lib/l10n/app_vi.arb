@@ -3392,5 +3392,7 @@
   "streakNext": "Còn {left} ngày nữa tới mốc {target} ngày.",
   "comboLabel": "Đúng {count} câu liên tiếp",
   "settingsHaptics": "Rung",
-  "settingsHapticsHelp": "Rung nhẹ khi đúng, rung mạnh hơn khi sai. Cài đặt rung của thiết bị vẫn được áp dụng."
+  "settingsHapticsHelp": "Rung nhẹ khi đúng, rung mạnh hơn khi sai. Cài đặt rung của thiết bị vẫn được áp dụng.",
+  "gameRules": "Cách chơi",
+  "gameRulesKeys": "Bàn phím: phím số để chọn đáp án khi có, Enter để tiếp tục, P hoặc Esc để tạm dừng."
 }

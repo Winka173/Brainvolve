@@ -568,19 +568,64 @@ class _WaterSortScreenState
                 for (final (index, tube) in board.tubes.indexed)
                   SizedBox(
                     width: width,
-                    child: WaterTube(
-                      key: ValueKey('water-tube-$index'),
-                      index: index,
-                      volume: tube,
-                      capacity: board.capacity,
-                      selected: _selected == index,
-                      onPress:
-                          solved ||
-                              storageLocked ||
-                              _pending != null ||
-                              _atLimit
-                          ? null
-                          : () => _pick(index),
+                    // Drag one tube onto another to pour; taps still work.
+                    child: DragTarget<int>(
+                      onWillAcceptWithDetails: (d) => d.data != index,
+                      onAcceptWithDetails: (d) {
+                        if (_selected != d.data) {
+                          _selected = null;
+                          _pick(d.data);
+                        }
+                        _pick(index);
+                      },
+                      builder: (context, hovering, _) => Draggable<int>(
+                        data: index,
+                        maxSimultaneousDrags:
+                            solved ||
+                                storageLocked ||
+                                _pending != null ||
+                                _atLimit ||
+                                tube.isEmpty
+                            ? 0
+                            : 1,
+                        feedback: SizedBox(
+                          width: width,
+                          child: Opacity(
+                            opacity: .85,
+                            child: WaterTube(
+                              index: index,
+                              volume: tube,
+                              capacity: board.capacity,
+                              selected: true,
+                              onPress: null,
+                            ),
+                          ),
+                        ),
+                        childWhenDragging: Opacity(
+                          opacity: .35,
+                          child: WaterTube(
+                            index: index,
+                            volume: tube,
+                            capacity: board.capacity,
+                            selected: false,
+                            onPress: null,
+                          ),
+                        ),
+                        child: WaterTube(
+                          key: ValueKey('water-tube-$index'),
+                          index: index,
+                          volume: tube,
+                          capacity: board.capacity,
+                          selected: _selected == index || hovering.isNotEmpty,
+                          onPress:
+                              solved ||
+                                  storageLocked ||
+                                  _pending != null ||
+                                  _atLimit
+                              ? null
+                              : () => _pick(index),
+                        ),
+                      ),
                     ),
                   ),
               ],

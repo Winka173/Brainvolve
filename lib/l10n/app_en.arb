@@ -10770,5 +10770,7 @@
     }
   },
   "settingsHaptics": "Vibration",
-  "settingsHapticsHelp": "A light tap for right answers and a firmer one for misses. Your device's own vibration setting still applies."
+  "settingsHapticsHelp": "A light tap for right answers and a firmer one for misses. Your device's own vibration setting still applies.",
+  "gameRules": "How to play",
+  "gameRulesKeys": "Keyboard: number keys choose an answer where shown, Enter continues, P or Esc pauses."
 }

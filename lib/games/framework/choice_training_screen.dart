@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
@@ -105,11 +106,13 @@ class _ChoiceTrainingScreenState<
       onHide: _pause,
       onResume: _becameActive,
     );
+    HardwareKeyboard.instance.addHandler(_pauseKey);
     _load();
   }
 
   @override
   void dispose() {
+    HardwareKeyboard.instance.removeHandler(_pauseKey);
     _lifecycle.dispose();
     _browserBlur?.cancel();
     _clock.stop();
@@ -352,6 +355,24 @@ class _ChoiceTrainingScreenState<
     });
   }
 
+  bool _pauseKey(KeyEvent event) {
+    if (event is! KeyDownEvent ||
+        _stage != _Stage.puzzle ||
+        _run == null ||
+        _run!.complete ||
+        storageLocked ||
+        !mounted ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return false;
+    }
+    final key = event.logicalKey;
+    if (key == LogicalKeyboardKey.keyP || key == LogicalKeyboardKey.escape) {
+      _pause();
+      return true;
+    }
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
@@ -389,6 +410,36 @@ class _ChoiceTrainingScreenState<
                 )
               : null,
           actions: [
+            if (_stage == _Stage.puzzle)
+              IconButton(
+                tooltip: copy.gameRules,
+                icon: const Icon(Icons.help_outline_rounded),
+                onPressed: () => showModalBottomSheet<void>(
+                  context: context,
+                  showDragHandle: true,
+                  isScrollControlled: true,
+                  builder: (context) => SafeArea(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ChoiceHeading(copy.gameRules),
+                          const SizedBox(height: 8),
+                          Text(widget.introduction),
+                          const SizedBox(height: 8),
+                          Text(widget.tierDescription(_tier)),
+                          const SizedBox(height: 12),
+                          Text(
+                            copy.gameRulesKeys,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             if (_stage == _Stage.puzzle && !_run!.complete)
               IconButton(
                 tooltip: copy.pause,
