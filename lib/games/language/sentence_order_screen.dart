@@ -85,20 +85,28 @@ class _OrderBoard extends StatelessWidget {
               : copy.languageChoiceIncorrect,
         ),
         const SizedBox(height: 8),
-        Container(
-          padding: const EdgeInsets.all(12),
-          constraints: const BoxConstraints(minHeight: 56),
-          decoration: BoxDecoration(
-            border: Border.all(color: colors.outline),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Semantics(
-            liveRegion: true,
-            child: Text(
-              built.isEmpty
-                  ? copy.sentenceOrderEmpty
-                  : copy.sentenceOrderBuilt(built),
-              style: Theme.of(context).textTheme.titleMedium,
+        // Fragments can also be dragged onto the sentence; taps still work.
+        DragTarget<int>(
+          onAcceptWithDetails: (d) =>
+              perform(SentenceOrderRun.pieceAction(d.data))?.call(),
+          builder: (context, hovering, _) => Container(
+            padding: const EdgeInsets.all(12),
+            constraints: const BoxConstraints(minHeight: 56),
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: hovering.isEmpty ? colors.outline : colors.primary,
+                width: hovering.isEmpty ? 1 : 2,
+              ),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Semantics(
+              liveRegion: true,
+              child: Text(
+                built.isEmpty
+                    ? copy.sentenceOrderEmpty
+                    : copy.sentenceOrderBuilt(built),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
             ),
           ),
         ),
@@ -110,9 +118,27 @@ class _OrderBoard extends StatelessWidget {
             children: [
               for (final (i, piece) in puzzle.shuffled.indexed)
                 if (!run.placed.contains(i))
-                  OutlinedButton(
-                    onPressed: perform(SentenceOrderRun.pieceAction(i)),
-                    child: Text(copy.sentenceOrderPiece(piece)),
+                  Draggable<int>(
+                    data: i,
+                    maxSimultaneousDrags:
+                        perform(SentenceOrderRun.pieceAction(i)) == null
+                        ? 0
+                        : 1,
+                    feedback: Material(
+                      color: Colors.transparent,
+                      child: Chip(label: Text(copy.sentenceOrderPiece(piece))),
+                    ),
+                    childWhenDragging: Opacity(
+                      opacity: .35,
+                      child: OutlinedButton(
+                        onPressed: null,
+                        child: Text(copy.sentenceOrderPiece(piece)),
+                      ),
+                    ),
+                    child: OutlinedButton(
+                      onPressed: perform(SentenceOrderRun.pieceAction(i)),
+                      child: Text(copy.sentenceOrderPiece(piece)),
+                    ),
                   ),
             ],
           ),
