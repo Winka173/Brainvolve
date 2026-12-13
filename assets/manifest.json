@@ -2742,6 +2742,19 @@
       "usedBy": [
         "app"
       ]
+    },
+    {
+      "id": "audio.ambient.heavenly",
+      "path": "assets/audio/ambient_heavenly_loop.ogg",
+      "sha256": "a842e9e054019132cacc8fd352e7b31c000ebb51e0b227a2511e1bccb4eb166e",
+      "author": "isaiah658 (OpenGameArt)",
+      "source": "https://opengameart.org/content/heavenly-loop (file 'Heavenly Loop.ogg')",
+      "license": "CC0-1.0",
+      "provenance": "Unmodified OGG, renamed; the page states CC0 and that credit is appreciated but not required",
+      "review": "Licence read on the source page 13 Dec 2026",
+      "usedBy": [
+        "app"
+      ]
     }
   ]
 }

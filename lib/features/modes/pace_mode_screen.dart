@@ -5,6 +5,7 @@ import '../../games/framework/game_definition.dart';
 import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../purchases/premium_access.dart';
+import '../../core/audio/ambient_music.dart';
 
 /// Zen and Time Attack: the free games compatible with the mode, opened with
 /// the matching pace. History records self-paced and timed sessions
@@ -35,6 +36,7 @@ class PaceModeScreen extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               children: [
                 Text(zen ? copy.zenIntro : copy.timeAttackIntro),
+                if (zen) const AmbientMusicSwitch(),
                 const SizedBox(height: 12),
                 for (final game in gamesFor(mode))
                   ListTile(

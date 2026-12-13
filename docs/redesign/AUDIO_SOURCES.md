@@ -15,3 +15,11 @@
 | `assets/audio/miss.wav` | `error_006.wav` | Kenney (kenney.nl) | CC0 1.0 | [Calinou/kenney-interface-sounds@4596a49](https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/error_006.wav) |
 
 All files come from Kenney's Interface Sounds 1.0 pack (https://kenney.nl/assets/interface-sounds), in the lossless WAV conversion published by Calinou. They are unmodified apart from renaming. The CC0 licence text is bundled as `assets/audio/LICENSE-Kenney-Interface-Sounds.txt`; credit is optional and given here. Each file's SHA-256 is pinned in `assets/manifest.json`.
+
+## Ambient music
+
+| File | Author | Licence | Source |
+| --- | --- | --- | --- |
+| `assets/audio/ambient_heavenly_loop.ogg` | isaiah658 | CC0 1.0 | [Heavenly Loop on OpenGameArt](https://opengameart.org/content/heavenly-loop), file `Heavenly Loop.ogg`, unmodified and renamed |
+
+Used as an optional loop in Zen, off by default, at 35% volume. Credit is not required by the author but is given here.

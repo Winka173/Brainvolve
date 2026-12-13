@@ -10932,5 +10932,7 @@
     }
   },
   "homeTryFirst": "New here? Try a 1-minute game",
-  "homeTryFirstHelp": "No questions first. Quick Addition, starting with a practice round."
+  "homeTryFirstHelp": "No questions first. Quick Addition, starting with a practice round.",
+  "zenMusic": "Ambient music",
+  "zenMusicHelp": "A quiet loop while you browse Zen games. Stops when you leave."
 }

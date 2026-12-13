@@ -3434,5 +3434,7 @@
   "premiumFreeThisWeek": "Miễn phí tuần này",
   "premiumTryWeekly": "Chơi thử premium miễn phí: tuần này ai cũng chơi được {game}.",
   "homeTryFirst": "Mới dùng? Chơi thử một trò 1 phút",
-  "homeTryFirstHelp": "Không cần trả lời câu hỏi trước. Cộng nhanh, bắt đầu bằng lượt tập."
+  "homeTryFirstHelp": "Không cần trả lời câu hỏi trước. Cộng nhanh, bắt đầu bằng lượt tập.",
+  "zenMusic": "Nhạc nền",
+  "zenMusicHelp": "Một bản nhạc nhẹ lặp lại khi bạn ở Thư thái. Dừng khi rời màn hình."
 }
