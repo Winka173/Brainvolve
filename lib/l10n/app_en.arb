@@ -10935,5 +10935,10 @@
   "homeTryFirstHelp": "No questions first. Quick Addition, starting with a practice round.",
   "zenMusic": "Ambient music",
   "zenMusicHelp": "A quiet loop while you browse Zen games. Stops when you leave.",
-  "historyTimedExtended": "Timed ×1.5"
+  "historyTimedExtended": "Timed ×1.5",
+  "settingsEffects": "Effects",
+  "settingsEffectsHelp": "Celebrations and decorative motion. Game timing never changes.",
+  "settingsEffectsFull": "Full",
+  "settingsEffectsLight": "Light",
+  "settingsEffectsOff": "Off"
 }

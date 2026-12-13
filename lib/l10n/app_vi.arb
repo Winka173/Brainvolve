@@ -3437,5 +3437,10 @@
   "homeTryFirstHelp": "Không cần trả lời câu hỏi trước. Cộng nhanh, bắt đầu bằng lượt tập.",
   "zenMusic": "Nhạc nền",
   "zenMusicHelp": "Một bản nhạc nhẹ lặp lại khi bạn ở Thư thái. Dừng khi rời màn hình.",
-  "historyTimedExtended": "Tính giờ ×1,5"
+  "historyTimedExtended": "Tính giờ ×1,5",
+  "settingsEffects": "Hiệu ứng",
+  "settingsEffectsHelp": "Ăn mừng và chuyển động trang trí. Thời gian trong trò không đổi.",
+  "settingsEffectsFull": "Đầy đủ",
+  "settingsEffectsLight": "Nhẹ",
+  "settingsEffectsOff": "Tắt"
 }

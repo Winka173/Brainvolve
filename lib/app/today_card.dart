@@ -8,6 +8,7 @@ import '../features/training/daily_training.dart';
 import '../games/framework/game_definition.dart';
 import '../l10n/game_copy.dart';
 import '../l10n/generated/app_localizations.dart';
+import '../core/design/motion.dart';
 
 /// Lets home refresh its Today card when a pushed screen closes.
 final homeRouteObserver = RouteObserver<ModalRoute<void>>();
@@ -318,10 +319,8 @@ class _Ring extends StatelessWidget {
             SizedBox.expand(
               child: TweenAnimationBuilder<double>(
                 tween: Tween(end: total == 0 ? 0 : done / total),
-                duration: MediaQuery.disableAnimationsOf(context)
-                    ? Duration.zero
-                    : const Duration(milliseconds: 800),
-                curve: Curves.easeOutCubic,
+                duration: Motion.of(context, MotionToken.slowSpatial),
+                curve: Motion.curve(context, MotionToken.slowSpatial),
                 builder: (context, value, _) => CircularProgressIndicator(
                   value: value,
                   strokeWidth: 6,

@@ -6,6 +6,7 @@ import '../../core/storage/app_settings.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'settings_controller.dart';
 import '../../core/audio/haptics.dart';
+import '../../core/design/motion.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({
@@ -116,6 +117,50 @@ class SettingsScreen extends StatelessWidget {
                             : (value) => controller.change(
                                 SettingsChange(reduceMotion: value),
                               ),
+                      ),
+                    ),
+                    Card(
+                      margin: const EdgeInsets.only(bottom: 10),
+                      child: ValueListenableBuilder(
+                        valueListenable: effectsLevel,
+                        builder: (context, level, _) => Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                copy.settingsEffects,
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                              const SizedBox(height: 4),
+                              Text(copy.settingsEffectsHelp),
+                              const SizedBox(height: 10),
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: [
+                                  for (final (value, label) in [
+                                    (
+                                      EffectsLevel.full,
+                                      copy.settingsEffectsFull,
+                                    ),
+                                    (
+                                      EffectsLevel.light,
+                                      copy.settingsEffectsLight,
+                                    ),
+                                    (EffectsLevel.off, copy.settingsEffectsOff),
+                                  ])
+                                    ChoiceChip(
+                                      label: Text(label),
+                                      selected: level == value,
+                                      onSelected: (_) =>
+                                          effectsLevel.value = value,
+                                    ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                     Card(

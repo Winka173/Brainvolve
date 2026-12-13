@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/generated/app_localizations.dart';
+import '../core/design/motion.dart';
 
 class PrimaryNavigation extends StatefulWidget {
   const PrimaryNavigation({
@@ -40,11 +41,9 @@ class _PrimaryNavigationState extends State<PrimaryNavigation> {
       (Icons.route_outlined, Icons.route_rounded, copy.journeyTitle),
     ];
     final page = AnimatedSwitcher(
-      duration: MediaQuery.disableAnimationsOf(context)
-          ? Duration.zero
-          : const Duration(milliseconds: 220),
-      switchInCurve: Curves.easeOutCubic,
-      switchOutCurve: Curves.easeInCubic,
+      duration: Motion.of(context, MotionToken.slowEffects),
+      switchInCurve: MotionToken.slowEffects.curve,
+      switchOutCurve: Curves.easeIn,
       transitionBuilder: (child, animation) => FadeTransition(
         opacity: animation,
         child: ScaleTransition(
@@ -98,9 +97,7 @@ class _PrimaryNavigationState extends State<PrimaryNavigation> {
         bottomNavigationBar: wide
             ? null
             : NavigationBar(
-                animationDuration: MediaQuery.disableAnimationsOf(context)
-                    ? Duration.zero
-                    : const Duration(milliseconds: 200),
+                animationDuration: Motion.of(context, MotionToken.effects),
                 selectedIndex: _selected.index,
                 onDestinationSelected: (index) => setState(() {
                   _selected = _Destination.values[index];

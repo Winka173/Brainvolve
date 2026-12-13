@@ -77,6 +77,30 @@ mixin _CompletedGameHistoryStore
     );
   });
 
+  /// A short text preference kept in `app_state`, e.g. the effects level.
+  Future<String?> loadAppText(String key) async {
+    final db = await _connect();
+    final row = await db
+        .customSelect(
+          'SELECT value FROM app_state WHERE key = ?',
+          variables: [Variable<String>('text.$key')],
+        )
+        .getSingleOrNull();
+    final value = row == null ? null : jsonDecode(row.read<String>('value'));
+    return value is String ? value : null;
+  }
+
+  Future<void> saveAppText(String key, String value) =>
+      _transaction((db) async {
+        await db.customStatement(
+          '''
+          INSERT INTO app_state (key, value) VALUES (?, ?)
+          ON CONFLICT (key) DO UPDATE SET value = excluded.value
+          ''',
+          ['text.$key', jsonEncode(value)],
+        );
+      });
+
   /// A small yes/no preference kept in `app_state`, e.g. haptics.
   Future<bool?> loadAppFlag(String key) async {
     final db = await _connect();

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'motion.dart';
 
 /// A gentle float of a few pixels that plays three times and stops, so
 /// screens settle; nothing moves with reduced motion.
@@ -23,7 +24,7 @@ class _BreatheState extends State<Breathe> with SingleTickerProviderStateMixin {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (!MediaQuery.disableAnimationsOf(context) && !_controller.isAnimating) {
+    if (Motion.celebrate(context) && !_controller.isAnimating) {
       Future<void>.delayed(widget.delay, () {
         if (mounted && _controller.value == 0) {
           _controller.repeat(reverse: true, count: 6);
@@ -57,7 +58,7 @@ class CelebrationBurst extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (MediaQuery.disableAnimationsOf(context)) return child;
+    if (!Motion.celebrate(context)) return child;
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
       duration: const Duration(milliseconds: 1300),

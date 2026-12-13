@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 
 import 'app/cognivia_app.dart';
 import 'core/audio/haptics.dart';
+import 'core/design/motion.dart';
 import 'core/storage/backup_files_native.dart'
     if (dart.library.js_interop) 'core/storage/backup_files_web.dart';
 import 'core/storage/memory_sql_store.dart';
@@ -14,6 +15,15 @@ import 'core/storage/progress_database_native.dart'
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   final store = MemorySqlStore.open(openProgressDatabase);
+  store.loadAppText('effects_level').then((value) {
+    effectsLevel.value = EffectsLevel.values.firstWhere(
+      (level) => level.name == value,
+      orElse: () => EffectsLevel.full,
+    );
+    effectsLevel.addListener(
+      () => store.saveAppText('effects_level', effectsLevel.value.name),
+    );
+  });
   store.loadAppFlag('readable_font').then((value) {
     readableFont.value = value ?? false;
     readableFont.addListener(
