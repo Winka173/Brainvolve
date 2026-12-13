@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:quick_actions/quick_actions.dart';
 
 import '../core/audio/feedback_audio.dart';
 import '../core/design/cognivia_theme.dart';
@@ -182,6 +184,43 @@ class _CogniviaAppState extends State<CogniviaApp> {
       onHide: FeedbackAudio.stop,
     );
     _openSettingsStore();
+    _setUpQuickActions();
+  }
+
+  final _navigator = GlobalKey<NavigatorState>();
+
+  /// Long-press shortcuts on the app icon (Android and iOS).
+  void _setUpQuickActions() {
+    if (kIsWeb ||
+        (defaultTargetPlatform != TargetPlatform.android &&
+            defaultTargetPlatform != TargetPlatform.iOS)) {
+      return;
+    }
+    const actions = QuickActions();
+    actions.initialize((type) {
+      final context = _navigator.currentContext;
+      if (context == null) return;
+      final page = switch (type) {
+        'daily' => _dailyPage(),
+        'challenge' when widget.dailyChallengeStore != null =>
+          DailyChallengeScreen(
+            store: widget.dailyChallengeStore!,
+            openGame: _screenForGame,
+          ),
+        _ => null,
+      };
+      if (page != null) _push(context, page);
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final context = _navigator.currentContext;
+      if (context == null) return;
+      final copy = AppLocalizations.of(context);
+      actions.setShortcutItems([
+        ShortcutItem(type: 'daily', localizedTitle: copy.dailyTitle),
+        if (widget.dailyChallengeStore != null)
+          ShortcutItem(type: 'challenge', localizedTitle: copy.challengeTitle),
+      ]);
+    });
   }
 
   @override
@@ -402,6 +441,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
     builder: (context, _) {
       final settings = _settings.values;
       return MaterialApp(
+        navigatorKey: _navigator,
         onGenerateTitle: (context) => AppLocalizations.of(context).brand,
         navigatorObservers: [homeRouteObserver],
         debugShowCheckedModeBanner: false,
