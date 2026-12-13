@@ -1,0 +1,218 @@
+import 'package:flutter/material.dart';
+
+import '../../app/today_card.dart';
+import '../../core/storage/game_history.dart';
+import '../../l10n/generated/app_localizations.dart';
+import 'streak.dart';
+
+/// The streak on home: a flame and the day count; tapping opens the
+/// calendar of played days and the rest-day rules.
+class StreakPill extends StatefulWidget {
+  const StreakPill({super.key, required this.activity, this.now});
+
+  final Future<List<HistoryActivityDay>> Function(DateTime asOf) activity;
+  final DateTime Function()? now;
+
+  @override
+  State<StreakPill> createState() => _StreakPillState();
+}
+
+class _StreakPillState extends State<StreakPill> with RouteAware {
+  List<DateTime> _played = const [];
+  StreakSummary? _streak;
+
+  DateTime get _now => widget.now?.call() ?? DateTime.now();
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route is PageRoute<void>) homeRouteObserver.subscribe(this, route);
+  }
+
+  @override
+  void dispose() {
+    homeRouteObserver.unsubscribe(this);
+    super.dispose();
+  }
+
+  @override
+  void didPopNext() => _load();
+
+  Future<void> _load() async {
+    try {
+      final days = await widget.activity(_now);
+      final played = [
+        for (final day in days)
+          if (day.completions > 0) day.date,
+      ];
+      if (!mounted) return;
+      setState(() {
+        _played = played;
+        _streak = computeStreak(played, _now);
+      });
+    } on Object {
+      // Without history the pill stays hidden.
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final streak = _streak;
+    if (streak == null) return const SizedBox.shrink();
+    final copy = AppLocalizations.of(context);
+    final lit = streak.doneToday;
+    return Semantics(
+      button: true,
+      label: copy.streakLabel(streak.days),
+      excludeSemantics: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(99),
+        onTap: () => showModalBottomSheet<void>(
+          context: context,
+          showDragHandle: true,
+          isScrollControlled: true,
+          builder: (_) =>
+              _StreakSheet(streak: streak, played: _played, now: _now),
+        ),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(
+            color: lit ? const Color(0xffffedd5) : const Color(0x1f9ca3af),
+            borderRadius: BorderRadius.circular(99),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.local_fire_department_rounded,
+                size: 20,
+                color: lit ? const Color(0xffea580c) : const Color(0xff9ca3af),
+              ),
+              const SizedBox(width: 4),
+              Text(
+                '${streak.days}',
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  color: lit ? const Color(0xff9a3412) : null,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _StreakSheet extends StatelessWidget {
+  const _StreakSheet({
+    required this.streak,
+    required this.played,
+    required this.now,
+  });
+
+  final StreakSummary streak;
+  final List<DateTime> played;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final days = {for (final d in played) DateTime(d.year, d.month, d.day)};
+    final today = DateTime(now.year, now.month, now.day);
+    // Twelve Monday-start weeks ending with this one.
+    final start = today.subtract(
+      Duration(days: today.weekday - DateTime.monday + 7 * 11),
+    );
+    final next = streakMilestones.where((m) => m > streak.days);
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(
+                copy.streakTitle(streak.days),
+                style: theme.textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(streak.doneToday ? copy.streakDoneToday : copy.streakAtRisk),
+            if (streak.milestone case final m?) ...[
+              const SizedBox(height: 12),
+              Chip(
+                avatar: const Icon(Icons.emoji_events_rounded, size: 18),
+                label: Text(copy.streakMilestone(m)),
+              ),
+            ],
+            const SizedBox(height: 16),
+            Text(
+              copy.streakWeek(streak.playedThisWeek),
+              style: theme.textTheme.titleMedium,
+            ),
+            const SizedBox(height: 10),
+            Semantics(
+              label: copy.streakCalendarLabel(
+                days.where((d) => !d.isBefore(start)).length,
+              ),
+              excludeSemantics: true,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  for (var w = 0; w < 12; w++)
+                    Column(
+                      children: [
+                        for (var d = 0; d < 7; d++)
+                          () {
+                            final day = start.add(Duration(days: w * 7 + d));
+                            final future = day.isAfter(today);
+                            final on = days.contains(day);
+                            return Container(
+                              width: 18,
+                              height: 18,
+                              margin: const EdgeInsets.all(2),
+                              decoration: BoxDecoration(
+                                color: future
+                                    ? Colors.transparent
+                                    : on
+                                    ? const Color(0xfff97316)
+                                    : theme.colorScheme.surfaceContainerLow,
+                                borderRadius: BorderRadius.circular(5),
+                                border: day == today
+                                    ? Border.all(
+                                        color: theme.colorScheme.primary,
+                                        width: 2,
+                                      )
+                                    : null,
+                              ),
+                            );
+                          }(),
+                      ],
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            Text(copy.streakRestRule(restsPerWeek - streak.restsUsedThisWeek)),
+            if (next.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(copy.streakNext(next.first - streak.days, next.first)),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}

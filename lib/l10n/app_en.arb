@@ -10699,5 +10699,66 @@
         "type": "String"
       }
     }
+  },
+  "streakLabel": "{days}-day streak",
+  "@streakLabel": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "streakTitle": "{days}-day streak",
+  "@streakTitle": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "streakDoneToday": "Today counts. Come back tomorrow to keep it going.",
+  "streakAtRisk": "Finish one game today to extend your streak.",
+  "streakMilestone": "{days}-day milestone",
+  "@streakMilestone": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "streakWeek": "{count} of 7 days this week",
+  "@streakWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "streakCalendarLabel": "Played on {count} days in the last 12 weeks",
+  "@streakCalendarLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "streakRestRule": "Each week, up to 2 missed days are rest days and keep your streak. Rest days left this week: {count}.",
+  "@streakRestRule": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "streakNext": "{left} more days to the {target}-day milestone.",
+  "@streakNext": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
   }
 }

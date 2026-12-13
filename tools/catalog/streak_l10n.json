@@ -1,0 +1,60 @@
+{
+ "streakLabel": {
+  "en": "{days}-day streak",
+  "vi": "Chuỗi {days} ngày",
+  "args": [
+   "days"
+  ]
+ },
+ "streakTitle": {
+  "en": "{days}-day streak",
+  "vi": "Chuỗi {days} ngày",
+  "args": [
+   "days"
+  ]
+ },
+ "streakDoneToday": {
+  "en": "Today counts. Come back tomorrow to keep it going.",
+  "vi": "Hôm nay đã tính. Mai quay lại để giữ chuỗi nhé."
+ },
+ "streakAtRisk": {
+  "en": "Finish one game today to extend your streak.",
+  "vi": "Chơi xong một trò hôm nay để kéo dài chuỗi."
+ },
+ "streakMilestone": {
+  "en": "{days}-day milestone",
+  "vi": "Mốc {days} ngày",
+  "args": [
+   "days"
+  ]
+ },
+ "streakWeek": {
+  "en": "{count} of 7 days this week",
+  "vi": "{count}/7 ngày tuần này",
+  "args": [
+   "count"
+  ]
+ },
+ "streakCalendarLabel": {
+  "en": "Played on {count} days in the last 12 weeks",
+  "vi": "Đã chơi {count} ngày trong 12 tuần qua",
+  "args": [
+   "count"
+  ]
+ },
+ "streakRestRule": {
+  "en": "Each week, up to 2 missed days are rest days and keep your streak. Rest days left this week: {count}.",
+  "vi": "Mỗi tuần, tối đa 2 ngày bỏ lỡ được tính là ngày nghỉ và vẫn giữ chuỗi. Ngày nghỉ còn lại tuần này: {count}.",
+  "args": [
+   "count"
+  ]
+ },
+ "streakNext": {
+  "en": "{left} more days to the {target}-day milestone.",
+  "vi": "Còn {left} ngày nữa tới mốc {target} ngày.",
+  "args": [
+   "left",
+   "target"
+  ]
+ }
+}

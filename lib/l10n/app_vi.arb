@@ -3380,5 +3380,14 @@
   "homeDoneSummary": "Đã xong {count} hoạt động. Ngày mai sẽ có bộ mới.",
   "homeProgressLabel": "Đã xong {done}/{total}",
   "homeQuick": "Buổi ngắn 2 phút",
-  "homeSuggest": "Tập {skill} một chút"
+  "homeSuggest": "Tập {skill} một chút",
+  "streakLabel": "Chuỗi {days} ngày",
+  "streakTitle": "Chuỗi {days} ngày",
+  "streakDoneToday": "Hôm nay đã tính. Mai quay lại để giữ chuỗi nhé.",
+  "streakAtRisk": "Chơi xong một trò hôm nay để kéo dài chuỗi.",
+  "streakMilestone": "Mốc {days} ngày",
+  "streakWeek": "{count}/7 ngày tuần này",
+  "streakCalendarLabel": "Đã chơi {count} ngày trong 12 tuần qua",
+  "streakRestRule": "Mỗi tuần, tối đa 2 ngày bỏ lỡ được tính là ngày nghỉ và vẫn giữ chuỗi. Ngày nghỉ còn lại tuần này: {count}.",
+  "streakNext": "Còn {left} ngày nữa tới mốc {target} ngày."
 }

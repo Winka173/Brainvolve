@@ -102,6 +102,7 @@ import '../features/purchases/paywall_screen.dart';
 import '../features/purchases/premium_access.dart';
 import '../games/framework/seeded_random.dart';
 import 'premium_games.dart';
+import '../features/insights/streak_pill.dart';
 import 'today_card.dart';
 
 class CogniviaApp extends StatefulWidget {
@@ -452,6 +453,10 @@ class _CogniviaAppState extends State<CogniviaApp> {
           home: _Home(
             premiumUnlocked: widget.premium?.entitled ?? false,
             loadToday: widget.dailyTrainingStore.loadDailyTraining,
+            activity: (asOf) => widget.historyStore.historyActivity(
+              HistoryWindow.year,
+              asOf: asOf,
+            ),
             recent: () async => (await widget.historyStore.completedHistory(
               limit: 100,
             )).entries,
@@ -804,6 +809,7 @@ class _Home extends StatelessWidget {
     required this.settingsBusy,
     required this.loadToday,
     required this.recent,
+    required this.activity,
     this.openQuick,
     this.premiumUnlocked = false,
   });
@@ -825,6 +831,7 @@ class _Home extends StatelessWidget {
   final Future<DailyTrainingPlan> Function(DateTime day) loadToday;
   final Future<List<HistoryEntry>> Function() recent;
   final ValueChanged<BuildContext>? openQuick;
+  final Future<List<HistoryActivityDay>> Function(DateTime asOf) activity;
 
   @override
   Widget build(BuildContext context) {
@@ -864,6 +871,7 @@ class _Home extends StatelessWidget {
                           style: theme.textTheme.titleLarge,
                         ),
                       ),
+                      StreakPill(activity: activity),
                       IconButton(
                         tooltip: copy.gameLibrary,
                         icon: const Icon(Icons.grid_view_rounded),
