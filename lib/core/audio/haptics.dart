@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
 import 'feedback_audio.dart';
@@ -16,6 +17,25 @@ final readableFont = ValueNotifier<bool>(false);
 abstract final class Haptics {
   static void selection() {
     if (hapticsEnabled.value) HapticFeedback.selectionClick();
+  }
+
+  /// A short flutter of three light taps for a personal best.
+  /// Taps are spaced by frames rather than timers.
+  static void celebrate() {
+    if (!hapticsEnabled.value) return;
+    void tap(int left, int frames) {
+      if (frames == 0) {
+        HapticFeedback.lightImpact();
+        if (left > 1) tap(left - 1, 4);
+        return;
+      }
+      SchedulerBinding.instance.addPostFrameCallback(
+        (_) => tap(left, frames - 1),
+      );
+      SchedulerBinding.instance.scheduleFrame();
+    }
+
+    tap(3, 0);
   }
 
   /// Android uses the system's CONFIRM/REJECT feedback when available.

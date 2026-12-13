@@ -6,6 +6,7 @@ import '../framework/choice_training_screen.dart';
 import 'order_puzzle_rules.dart';
 import 'order_puzzle_session.dart';
 import '../../core/design/finite_motion.dart';
+import '../../core/audio/haptics.dart';
 
 class OrderPuzzleScreen extends StatelessWidget {
   const OrderPuzzleScreen({
@@ -216,7 +217,11 @@ class _DragRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DragTarget<int>(
-    onWillAcceptWithDetails: (d) => enabled && d.data != index,
+    onWillAcceptWithDetails: (d) {
+      final ok = enabled && d.data != index;
+      if (ok) Haptics.selection();
+      return ok;
+    },
     onAcceptWithDetails: (d) => onDrop(d.data),
     builder: (context, hovering, _) => LongPressDraggable<int>(
       data: index,

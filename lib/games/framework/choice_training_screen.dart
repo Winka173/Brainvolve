@@ -23,6 +23,7 @@ import 'seeded_random.dart';
 import 'session_storage_notice.dart';
 import 'session_storage_state.dart';
 import '../../core/design/mascot.dart';
+import '../../core/audio/haptics.dart';
 
 typedef ChoiceSessionActions<S> = ({
   Future<S?> Function() active,
@@ -875,7 +876,10 @@ class _Comparison extends StatelessWidget {
     if (earlier.isEmpty) return const SizedBox.shrink();
     final diff = points - earlier.first;
     final best = points > earlier.reduce(math.max);
-    if (best) ReviewPrompt.happyMoment(finishedSessions: shares.length);
+    if (best) {
+      ReviewPrompt.happyMoment(finishedSessions: shares.length);
+      _celebrated(history.first.id);
+    }
     final line = shares.take(10).toList().reversed.toList();
     return Padding(
       padding: const EdgeInsets.only(top: 10),
@@ -919,6 +923,13 @@ class _Comparison extends StatelessWidget {
       ),
     );
   }
+}
+
+final _celebratedIds = <String>{};
+
+/// Plays the personal-best haptic once per finished session.
+void _celebrated(String id) {
+  if (_celebratedIds.add(id)) Haptics.celebrate();
 }
 
 class _Sparkline extends CustomPainter {

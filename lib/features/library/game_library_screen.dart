@@ -11,6 +11,7 @@ import '../../core/design/game_thumbnail.dart';
 import '../../core/design/skill_palette.dart';
 import '../purchases/paywall_screen.dart';
 import '../purchases/premium_access.dart';
+import '../../core/design/finite_motion.dart';
 
 bool get _showsMobilePremium =>
     !kIsWeb &&
@@ -311,27 +312,30 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                               child: i >= games.length
                                   ? const SizedBox.shrink()
                                   : RepaintBoundary(
-                                      child: _LibraryCard(
-                                        game: games[i],
-                                        favourite: _favourites.contains(
-                                          games[i].id,
+                                      child: PressScale(
+                                        child: _LibraryCard(
+                                          game: games[i],
+                                          favourite: _favourites.contains(
+                                            games[i].id,
+                                          ),
+                                          played: recentOrder.containsKey(
+                                            games[i],
+                                          ),
+                                          onLongPress:
+                                              widget.saveFavourites == null
+                                              ? null
+                                              : () =>
+                                                    _toggleFavourite(games[i]),
+                                          locked:
+                                              games[i].access ==
+                                                  GameAccess.premium &&
+                                              !widget.premiumUnlocked &&
+                                              games[i] != weekly,
+                                          freeThisWeek:
+                                              !widget.premiumUnlocked &&
+                                              games[i] == weekly,
+                                          onTap: () => _launch(games[i]),
                                         ),
-                                        played: recentOrder.containsKey(
-                                          games[i],
-                                        ),
-                                        onLongPress:
-                                            widget.saveFavourites == null
-                                            ? null
-                                            : () => _toggleFavourite(games[i]),
-                                        locked:
-                                            games[i].access ==
-                                                GameAccess.premium &&
-                                            !widget.premiumUnlocked &&
-                                            games[i] != weekly,
-                                        freeThisWeek:
-                                            !widget.premiumUnlocked &&
-                                            games[i] == weekly,
-                                        onTap: () => _launch(games[i]),
                                       ),
                                     ),
                             ),

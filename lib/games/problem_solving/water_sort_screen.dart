@@ -15,6 +15,7 @@ import 'water_sort_rules.dart';
 import 'water_sort_session.dart';
 import 'water_sort_tube.dart';
 import '../../core/design/finite_motion.dart';
+import '../../core/audio/haptics.dart';
 
 enum _Stage { setup, puzzle, paused, result }
 
@@ -571,7 +572,11 @@ class _WaterSortScreenState
                     width: width,
                     // Drag one tube onto another to pour; taps still work.
                     child: DragTarget<int>(
-                      onWillAcceptWithDetails: (d) => d.data != index,
+                      onWillAcceptWithDetails: (d) {
+                        if (d.data == index) return false;
+                        Haptics.selection();
+                        return true;
+                      },
                       onAcceptWithDetails: (d) {
                         if (_selected != d.data) {
                           _selected = null;
