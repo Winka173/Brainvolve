@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/design/game_thumbnail.dart';
+import '../../games/framework/game_definition.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'premium_access.dart';
 
@@ -66,7 +68,37 @@ class PaywallScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: 14),
+                    SizedBox(
+                      height: 76,
+                      child: ExcludeSemantics(
+                        child: ListView(
+                          scrollDirection: Axis.horizontal,
+                          children: [
+                            for (final game in GameDefinition.values)
+                              if (game.access == GameAccess.premium)
+                                Padding(
+                                  padding: const EdgeInsets.only(right: 8),
+                                  child: SizedBox.square(
+                                    dimension: 76,
+                                    child: GameThumbnail(
+                                      game: game,
+                                      radius: 16,
+                                    ),
+                                  ),
+                                ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      copy.premiumFreeStays,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
                     for (final benefit in [
                       copy.premiumBenefitGames,
                       copy.premiumBenefitModes,

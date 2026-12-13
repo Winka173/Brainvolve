@@ -204,6 +204,8 @@ void main() {
   testWidgets('a locked game offers the paywall with store prices', (
     tester,
   ) async {
+    await tester.binding.setSurfaceSize(const Size(800, 1600));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     final copy = lookupAppLocalizations(const Locale('vi'));
     final gateway = _FakeGateway(products: [monthly]);
     final access = PremiumAccess(gateway: gateway, cache: _MemoryCache());

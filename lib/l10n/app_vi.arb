@@ -3417,5 +3417,6 @@
   "librarySortRecent": "Chơi gần đây trước",
   "libraryNew": "Mới",
   "libraryFavouriteAdded": "Đã thêm {game} vào yêu thích",
-  "libraryFavouriteRemoved": "Đã bỏ {game} khỏi yêu thích"
+  "libraryFavouriteRemoved": "Đã bỏ {game} khỏi yêu thích",
+  "premiumFreeStays": "25 trò miễn phí luôn miễn phí: không quảng cáo, không giới hạn mỗi ngày và không cần tài khoản."
 }

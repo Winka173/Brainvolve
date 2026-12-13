@@ -10864,5 +10864,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "premiumFreeStays": "The 25 free games stay free: no ads, no daily limits and no account."
 }
