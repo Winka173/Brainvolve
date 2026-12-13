@@ -96,19 +96,23 @@ class _Confetti extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    // Pieces burst from the middle and fly past the card's edges (nothing
+    // clips this painter), then fall back under gravity and fade.
     final random = math.Random(seed);
-    final eased = Curves.easeOutCubic.transform(t);
+    final centre = size.center(Offset.zero);
+    final reach = math.max(size.width, size.height) * .9 + 60;
     final paint = Paint();
-    for (var i = 0; i < 28; i++) {
-      final x = size.width * random.nextDouble();
-      final drift = (random.nextDouble() - .5) * 60 * eased;
-      final y = -10 + (size.height * .9) * eased * (.5 + random.nextDouble());
+    for (var i = 0; i < 32; i++) {
+      final angle = -math.pi / 2 + (random.nextDouble() - .5) * math.pi * 1.6;
+      final speed = reach * (.55 + random.nextDouble() * .6);
+      final x = centre.dx + math.cos(angle) * speed * t;
+      final y = centre.dy + math.sin(angle) * speed * t + 260 * t * t;
       paint.color = _colors[(i + seed) % _colors.length].withValues(
-        alpha: 1 - t,
+        alpha: (1 - t * t).clamp(0, 1),
       );
       canvas.save();
-      canvas.translate(x + drift, y);
-      canvas.rotate(t * 6 + i);
+      canvas.translate(x, y);
+      canvas.rotate(t * 8 + i);
       canvas.drawRRect(
         RRect.fromRectAndRadius(
           const Rect.fromLTWH(-4, -2, 8, 4),
@@ -137,19 +141,55 @@ class PressScale extends StatefulWidget {
 
 class _PressScaleState extends State<PressScale> {
   var _down = false;
+  var _tilt = Offset.zero;
+
+  // While pressed the card also tilts toward the finger (at most about 6°),
+  // giving it depth; on release it settles flat.
+  void _track(PointerEvent event) {
+    final box = context.findRenderObject() as RenderBox?;
+    if (box == null || !box.hasSize) return;
+    final local = box.globalToLocal(event.position);
+    setState(() {
+      _tilt = Offset(
+        (local.dx / box.size.width - .5).clamp(-.5, .5),
+        (local.dy / box.size.height - .5).clamp(-.5, .5),
+      );
+    });
+  }
 
   @override
-  Widget build(BuildContext context) => Listener(
-    onPointerDown: (_) => setState(() => _down = true),
-    onPointerUp: (_) => setState(() => _down = false),
-    onPointerCancel: (_) => setState(() => _down = false),
-    child: AnimatedScale(
-      scale: _down && !Motion.still(context) ? .97 : 1,
-      duration: Motion.of(context, MotionToken.fastSpatial),
-      curve: Motion.curve(context, MotionToken.fastSpatial),
-      child: widget.child,
-    ),
-  );
+  Widget build(BuildContext context) {
+    final still = Motion.still(context);
+    final tilt = _down && !still ? _tilt : Offset.zero;
+    return Listener(
+      onPointerDown: (e) {
+        _down = true;
+        _track(e);
+      },
+      onPointerMove: _track,
+      onPointerUp: (_) => setState(() => _down = false),
+      onPointerCancel: (_) => setState(() => _down = false),
+      child: TweenAnimationBuilder<Offset>(
+        tween: Tween(end: tilt),
+        duration: Motion.of(context, MotionToken.fastSpatial),
+        curve: Motion.curve(context, MotionToken.fastSpatial),
+        builder: (context, t, child) => Transform(
+          alignment: Alignment.center,
+          transform: Matrix4.identity()
+            ..setEntry(3, 2, .0012)
+            ..rotateX(-t.dy * .2)
+            ..rotateY(t.dx * .2),
+          child: child,
+        ),
+        child: AnimatedScale(
+          scale: _down && !still ? .97 : 1,
+          duration: Motion.of(context, MotionToken.fastSpatial),
+          curve: Motion.curve(context, MotionToken.fastSpatial),
+          child: widget.child,
+        ),
+      ),
+    );
+  }
 }
 
 /// What a dragged piece looks like under the finger: lifted, slightly
@@ -215,6 +255,59 @@ class FirstTapHint extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Swings like a hanging tag a few times when it first appears, then rests.
+class Swing extends StatelessWidget {
+  const Swing({super.key, required this.child, this.amount = .35});
+
+  final Widget child;
+  final double amount;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!Motion.celebrate(context)) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 1100),
+      builder: (context, t, child) => Transform.rotate(
+        alignment: Alignment.topCenter,
+        angle: amount * math.sin(t * math.pi * 4) * (1 - t),
+        child: child,
+      ),
+      child: child,
+    );
+  }
+}
+
+/// Pops up with an overshoot and a short shake when it first appears.
+class PopShake extends StatelessWidget {
+  const PopShake({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (Motion.still(context)) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 900),
+      builder: (context, t, child) {
+        final pop = t < .4 ? Curves.easeOutBack.transform(t / .4) : 1.0;
+        final shake = t < .4
+            ? 0.0
+            : math.sin((t - .4) * math.pi * 8) * (1 - t) * .25;
+        return Transform.translate(
+          offset: Offset(0, -18 * math.sin(math.min(t / .4, 1) * math.pi)),
+          child: Transform.rotate(
+            angle: shake,
+            child: Transform.scale(scale: .4 + .6 * pop, child: child),
+          ),
+        );
+      },
+      child: child,
     );
   }
 }

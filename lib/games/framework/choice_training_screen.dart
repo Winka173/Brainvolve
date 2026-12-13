@@ -543,7 +543,8 @@ class _ChoiceTrainingScreenState<
             aspectRatio: 1,
             child: Hero(
               tag: 'art-${game.id}',
-              child: GameThumbnail(game: game, radius: 0),
+              createRectTween: artHeroArc,
+              child: PopOutArt(game: game, radius: 0, lift: 18),
             ),
           ),
         ),

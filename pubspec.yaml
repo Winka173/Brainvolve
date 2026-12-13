@@ -45,6 +45,7 @@ flutter:
     - assets/audio/
     - assets/art/skills/
     - assets/art/games/
+    - assets/art/subjects/
   fonts:
     - family: Lexend
       fonts:

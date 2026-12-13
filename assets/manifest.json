@@ -2794,6 +2794,2151 @@
       "usedBy": [
         "app"
       ]
+    },
+    {
+      "id": "art.subject.addition",
+      "path": "assets/art/subjects/addition.webp",
+      "sha256": "89eab6cdfc7fcd40341aeec534939e9460e2aab4a7a107f24c896e8051a2a882",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.addition by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.airTraffic",
+      "path": "assets/art/subjects/airTraffic.webp",
+      "sha256": "157f21f60a31c5b9faab3ff54207818040479c185a0cba6125d65e6ca0a5d811",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.airTraffic by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.anagram",
+      "path": "assets/art/subjects/anagram.webp",
+      "sha256": "75f2597dc820ee89a1e394731ef9728e5803c30a0cf15a0932653ab63b34acc2",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.anagram by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.antonymMatch",
+      "path": "assets/art/subjects/antonymMatch.webp",
+      "sha256": "694d5658a5fe9428a61ac3dd9e80d1247182ba335b990e763ffe713802c3390b",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.antonymMatch by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.arithmeticPath",
+      "path": "assets/art/subjects/arithmeticPath.webp",
+      "sha256": "3f6274b5793211d44ef388908a34972e615c020423e962021f52728e47061883",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.arithmeticPath by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.attentionSwitch",
+      "path": "assets/art/subjects/attentionSwitch.webp",
+      "sha256": "d9f0c558abd32cd533114cb48358e84a6ef8dea4b2700ae6e981bc8ba7d2deda",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.attentionSwitch by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.balanceLogic",
+      "path": "assets/art/subjects/balanceLogic.webp",
+      "sha256": "2a375fc072ae8cc19d77d52abfca82a3b59ca9e53a22f65630b15a5dbf582ce8",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.balanceLogic by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.blockConstruction",
+      "path": "assets/art/subjects/blockConstruction.webp",
+      "sha256": "9e73f771dae55b2fa862a83789406ad7bc6d4245d86585906fbb806ae98ca724",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.blockConstruction by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.booleanChallenge",
+      "path": "assets/art/subjects/booleanChallenge.webp",
+      "sha256": "789debc4cb8c032fd38cffe0b7c83f52ba340378b86f875b8b8b5b9ebadfdb10",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.booleanChallenge by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.bridgeBuilder",
+      "path": "assets/art/subjects/bridgeBuilder.webp",
+      "sha256": "77f18f6ecd44d596f4d29af8a1a6ce09a114279f0dd493e330e8c154829df49a",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.bridgeBuilder by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.cardMatch",
+      "path": "assets/art/subjects/cardMatch.webp",
+      "sha256": "03f5c24e04a8f72be878f153b806ed4d7af9ffdee1da90c1649b7518f5b895f0",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.cardMatch by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.chainReaction",
+      "path": "assets/art/subjects/chainReaction.webp",
+      "sha256": "1865910ef1e81cb0bdd25a4c3c73ddefa0ff611eae3972ccaf7f08b8daa03b51",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.chainReaction by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.circuitPuzzle",
+      "path": "assets/art/subjects/circuitPuzzle.webp",
+      "sha256": "a60a27e7a197525cda37fd7db097a644d2dc8208432fca0eea91ef0d726a99e1",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.circuitPuzzle by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.codeBreaker",
+      "path": "assets/art/subjects/codeBreaker.webp",
+      "sha256": "523e896e30e69a839c90f4843c7f2d178fc8ce5989f11d7f008b8a27d54cc063",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.codeBreaker by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.color",
+      "path": "assets/art/subjects/color.webp",
+      "sha256": "bd617049c7d7b2308626c999e06459f9e6d40aa22888577094036f0370e2d4ad",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.color by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.colorPattern",
+      "path": "assets/art/subjects/colorPattern.webp",
+      "sha256": "88bef5c297fc1cb872e029318fc381c571ae94accb897938661d73ef4019abac",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.colorPattern by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.colorRecall",
+      "path": "assets/art/subjects/colorRecall.webp",
+      "sha256": "f2f570ff14fa64245492d2c735e5de818b24822571dd7ce50411ed59ab26c267",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.colorRecall by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.colorRush",
+      "path": "assets/art/subjects/colorRush.webp",
+      "sha256": "db61e020101cb1bb31bf3a61142fc708eab299629c942f37b4a55aec39adb6a2",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.colorRush by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.constraintPuzzle",
+      "path": "assets/art/subjects/constraintPuzzle.webp",
+      "sha256": "3b9a2831d7600524d5e9b971418b354ecdbec99342f721111e54a99fdd9fc187",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.constraintPuzzle by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.contextClues",
+      "path": "assets/art/subjects/contextClues.webp",
+      "sha256": "4b6f45bdb139c4644e434d5d1cb2d2b1cdae043e26ac6d77b6ad66d2bb0dda01",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.contextClues by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.controlCenter",
+      "path": "assets/art/subjects/controlCenter.webp",
+      "sha256": "89a55c48d739f26f2d338016056e1ff13ebc17aad8c8d7d5a2d423b602d95c6f",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.controlCenter by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.cubeCounting",
+      "path": "assets/art/subjects/cubeCounting.webp",
+      "sha256": "a6fce9eaaf4a8411266025c283ce28b050534088f2163a48d6cbb573a122d35f",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.cubeCounting by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.deductionCards",
+      "path": "assets/art/subjects/deductionCards.webp",
+      "sha256": "89a913925e586a610022204d002d582bd738e21e4a3cf68fe924380b2c060361",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.deductionCards by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.detectiveLogic",
+      "path": "assets/art/subjects/detectiveLogic.webp",
+      "sha256": "2ed85aba9eaa2bd68daffd76ef2d12780eb0350adf9b13e4d6b5284873fb5654",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.detectiveLogic by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.differenceHunt",
+      "path": "assets/art/subjects/differenceHunt.webp",
+      "sha256": "97b2838764be764ff94b7622dfc10eaaf16ab2f4cb65675972492ce23fae8e76",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.differenceHunt by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.directionRush",
+      "path": "assets/art/subjects/directionRush.webp",
+      "sha256": "b9ff94358fd0d657e58569760785dcde9f94213d17aeaf350bb0ad81e612fd09",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.directionRush by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.divisionMaster",
+      "path": "assets/art/subjects/divisionMaster.webp",
+      "sha256": "d53586f97ffdc4cba7f17cc4d1d8d33f6ace1ae4182c0d148f6fea93fbf1800c",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.divisionMaster by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.dominoLogic",
+      "path": "assets/art/subjects/dominoLogic.webp",
+      "sha256": "d6fc8fe23b1033be7c7d7b5e582ce27e41ae1cd25f38f0cb8d05e03b10eff019",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.dominoLogic by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.dual",
+      "path": "assets/art/subjects/dual.webp",
+      "sha256": "afba8b1e6a8d17c4c7cd816cf29abf7b1b26ad85e053192d7419917dedad1018",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.dual by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.dualArithmetic",
+      "path": "assets/art/subjects/dualArithmetic.webp",
+      "sha256": "45c63e71aadbf8b23d821e74342574d9a26660e1cdd9635f0c1990c8c82506eb",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.dualArithmetic by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.dualMemory",
+      "path": "assets/art/subjects/dualMemory.webp",
+      "sha256": "fee2c8e02f74da2d421e4e2c90d1d575363c312f31c5cf60c634d3520eec91ce",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.dualMemory by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.equationBuilder",
+      "path": "assets/art/subjects/equationBuilder.webp",
+      "sha256": "9d57bbc2a984129b33d3d7e3e1242361f6ecf45c8a17bfdf2ec6bc9fa4fc5959",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.equationBuilder by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.estimation",
+      "path": "assets/art/subjects/estimation.webp",
+      "sha256": "64638b204c7d0c27a095956843cb56d0fe4630206dd9299ad83cb4395bd77b60",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.estimation by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.faceName",
+      "path": "assets/art/subjects/faceName.webp",
+      "sha256": "b19d65cab24dbe557080a07eccf827ef0d2cb5d57c1646fdb1850c2a56aa1508",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.faceName by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.financialMath",
+      "path": "assets/art/subjects/financialMath.webp",
+      "sha256": "0fdf1ce98a7d63e05a2c70f3d228fc2a5eaa513fbc4b3901568687ad537c300c",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.financialMath by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.flashCompare",
+      "path": "assets/art/subjects/flashCompare.webp",
+      "sha256": "51eb6624586a46d891838b973c717f05c569cb405ebe66ab05c0142c98192922",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.flashCompare by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.flashMemory",
+      "path": "assets/art/subjects/flashMemory.webp",
+      "sha256": "a463d7156c22e819239793016f435512027b5f05b41aba686eba1fcf943d3e0b",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.flashMemory by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.flowNetwork",
+      "path": "assets/art/subjects/flowNetwork.webp",
+      "sha256": "4e97017c26c65c29992214f80d4e977d3e7711b28bdaf7f65c812685fe242905",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.flowNetwork by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.focusShift",
+      "path": "assets/art/subjects/focusShift.webp",
+      "sha256": "fdb3202f42b2e2cdf5fd76071845e223a6da4d843f02887c2031b07bd9c79afb",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.focusShift by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.focusTarget",
+      "path": "assets/art/subjects/focusTarget.webp",
+      "sha256": "9152c26150078d72d3225b09208d5ac0687a1330ebb1b393fc18b9f61d29b004",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.focusTarget by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.fractalPattern",
+      "path": "assets/art/subjects/fractalPattern.webp",
+      "sha256": "ee737e5219e4e091ccd8393bd503ce662d24d963314471bdab0700b730c7deca",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.fractalPattern by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.fractionMatch",
+      "path": "assets/art/subjects/fractionMatch.webp",
+      "sha256": "a87d911d1c7ffd3ef16a1cedf54260001ddedc26bac0ae11ffcaa34081ee3714",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.fractionMatch by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.gearPuzzle",
+      "path": "assets/art/subjects/gearPuzzle.webp",
+      "sha256": "ce42581c362449c10db4df91e94b5791c7e8d3b545b15e645353499fbc83f6db",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.gearPuzzle by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.grammarFix",
+      "path": "assets/art/subjects/grammarFix.webp",
+      "sha256": "0732cdb900d558d329480484cb861bfb2f9b1859ee8a8cc055a7e7bd1e3b5e4b",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.grammarFix by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.gridTransformation",
+      "path": "assets/art/subjects/gridTransformation.webp",
+      "sha256": "804d74a53f2a0df57cfe7a39ed0dfddef2b2e29cc1278b89b4491a052fa2bdb5",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.gridTransformation by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.hanoi",
+      "path": "assets/art/subjects/hanoi.webp",
+      "sha256": "cbad6fff00f73af93977837c687c4dcaf8a2ddeb7c7d4b36f850b2117c41c88c",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.hanoi by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.hiddenObjects",
+      "path": "assets/art/subjects/hiddenObjects.webp",
+      "sha256": "55ec96ebaa3c9cdc0640a26743a723f023788d48dfd58b8b56c81a1675ddaf31",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.hiddenObjects by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.hiddenRule",
+      "path": "assets/art/subjects/hiddenRule.webp",
+      "sha256": "f1f1e83867dbd2ec48f64730826dbae7db7f7f7be6c9096f9312056934725dd2",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.hiddenRule by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.ignoreNoise",
+      "path": "assets/art/subjects/ignoreNoise.webp",
+      "sha256": "6f64386badf33811fbce48027dbbe6b4de5a3fbaf9ec0b8283979a9b86e695c4",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.ignoreNoise by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.isometricBuilder",
+      "path": "assets/art/subjects/isometricBuilder.webp",
+      "sha256": "b6d47d40d71897da13edc7173f45fed62de8a84da07d8ba7a3e26a7f1d4354b8",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.isometricBuilder by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.kitchenManager",
+      "path": "assets/art/subjects/kitchenManager.webp",
+      "sha256": "0f535ead1dff4f2d6680ff59a06a1a8e6b2f5a07a9d99a5b48f136b3a360f7cb",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.kitchenManager by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.knightsTour",
+      "path": "assets/art/subjects/knightsTour.webp",
+      "sha256": "624ccebb516e3d70d1444957d773e4e05656e04da1dc90b203c5e91f09b38cb4",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.knightsTour by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.limitedMoves",
+      "path": "assets/art/subjects/limitedMoves.webp",
+      "sha256": "59480d635e66c071a5cefa54cfb8648c18d76ea115bd8b47bf613348fe878bd9",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.limitedMoves by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.locationRecall",
+      "path": "assets/art/subjects/locationRecall.webp",
+      "sha256": "97c33ce72bfc69810e8e66cb14bf04ddea0302d0c41afce266d38b249f5a09bd",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.locationRecall by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.logic",
+      "path": "assets/art/subjects/logic.webp",
+      "sha256": "74cdfae91af78d9d3b8dfe54398d88a26d14e4fa5abeab08cbee404efbb6872d",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.logic by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.logicGates",
+      "path": "assets/art/subjects/logicGates.webp",
+      "sha256": "38e9b28acdc4ddaa93ccedc213933e82d540fe92ac77125bd8d4e730cab8033e",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.logicGates by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.mathMatrix",
+      "path": "assets/art/subjects/mathMatrix.webp",
+      "sha256": "fb7f243130348168205b3090c512c3f0319b05da81c5aa25e13fade5ba2226fe",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.mathMatrix by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.mathSprint",
+      "path": "assets/art/subjects/mathSprint.webp",
+      "sha256": "f2c03663319119d41b8d0cd7b729b5c9cefa236d650ad091d6faa80178b19a2d",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.mathSprint by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.matrix",
+      "path": "assets/art/subjects/matrix.webp",
+      "sha256": "744749e567a11a3605af9ecb8eae2b81cbb0607bfdab4c1b5328eed9f9a58f02",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.matrix by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.mazeNavigation",
+      "path": "assets/art/subjects/mazeNavigation.webp",
+      "sha256": "8dd2ca57257cf81396af3a72f1e2dd8801f8a40832d27d4577f48fe4186c088d",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.mazeNavigation by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.memory",
+      "path": "assets/art/subjects/memory.webp",
+      "sha256": "127b7c32b3029b4a54aa2e854cdff1a17537f0adf074c85f9db2234e8b0e53c1",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.memory by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.memoryMatrix",
+      "path": "assets/art/subjects/memoryMatrix.webp",
+      "sha256": "336630e75a4f47275baf3beacd16c12bc744849f9d345a99ba836314295465fb",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.memoryMatrix by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.memoryPath",
+      "path": "assets/art/subjects/memoryPath.webp",
+      "sha256": "d881abcac6ad49538d34c59856ae41c43f285bd8ad5d9fb6ecaf15e85c9e7001",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.memoryPath by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.memoryReaction",
+      "path": "assets/art/subjects/memoryReaction.webp",
+      "sha256": "7e557de139e67a307925e1b29635da5758cd16658c3af25997f2994d4b5026fe",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.memoryReaction by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.mentalArithmetic",
+      "path": "assets/art/subjects/mentalArithmetic.webp",
+      "sha256": "fc7956f920967f40e7a3414b17b3b69c2671e74be0c260d22130fd716ce6d14b",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.mentalArithmetic by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.mirrorImage",
+      "path": "assets/art/subjects/mirrorImage.webp",
+      "sha256": "f8fb04990683b353c7cb8ee6726ac61e1e23e23cbb825a3e9b966903b1fc103a",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.mirrorImage by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.missingNumber",
+      "path": "assets/art/subjects/missingNumber.webp",
+      "sha256": "6c926bbd7ebac597253ae26bf89732e5b9bae89609ccff94d7deeba1ad860ef4",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.missingNumber by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.missingWord",
+      "path": "assets/art/subjects/missingWord.webp",
+      "sha256": "76679578e50eed7c9443ec11a4060f73f2d06033d761aaac8683f9471cdf711b",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.missingWord by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.mosaicMatch",
+      "path": "assets/art/subjects/mosaicMatch.webp",
+      "sha256": "5ad5d713d9cb13a714894661fc74538ba1aeb876d7cc0d99e18c340d0953ee34",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.mosaicMatch by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.movingTarget",
+      "path": "assets/art/subjects/movingTarget.webp",
+      "sha256": "9837f40d8d10768bd44b925db3ba7724f10291c296141ba778e704528582ebe9",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.movingTarget by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.multiAttribute",
+      "path": "assets/art/subjects/multiAttribute.webp",
+      "sha256": "f4faa3d07b239dbe2e0ab842589ed1a4c5d4a9a6fcb4aa76c7664cdb09546f55",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.multiAttribute by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.multiplication",
+      "path": "assets/art/subjects/multiplication.webp",
+      "sha256": "2b79617a0ca008ca13e16fa633512a547422c1784d920378a620e86e6da2cf8d",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.multiplication by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.nBack",
+      "path": "assets/art/subjects/nBack.webp",
+      "sha256": "aac0279d40d16807adece888517a8e47f2c8d566ed3a318677190a491b28742a",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.nBack by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.numberBalance",
+      "path": "assets/art/subjects/numberBalance.webp",
+      "sha256": "e27789283f03af95fc1efb122f1b46fa800db33d390d57b3299bdacc788dfadd",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.numberBalance by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.numberRecall",
+      "path": "assets/art/subjects/numberRecall.webp",
+      "sha256": "9dedda9e4dc71570813f30e1bc82a4be511afaefe3c736963cb8ea523370eed8",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.numberRecall by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.numberRush",
+      "path": "assets/art/subjects/numberRush.webp",
+      "sha256": "28c7901482eae42e24db7f6a61d86df64482974ff73205ccba4b0dcc254cb314",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.numberRush by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.numberSequence",
+      "path": "assets/art/subjects/numberSequence.webp",
+      "sha256": "aebf87cad934b67ff12e82cf93fbd4a2e78a24229ce741854e32c78db06a0d0a",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.numberSequence by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.numberSorting",
+      "path": "assets/art/subjects/numberSorting.webp",
+      "sha256": "a034d60411ed03ad68b73a58b05f06793e4164edd10cbe7b524cef430c93a82d",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.numberSorting by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.numberTower",
+      "path": "assets/art/subjects/numberTower.webp",
+      "sha256": "fcc9e6170bcdef32d4e7c27f1f5acfcc464489a4c566676f0689d275c5d44e48",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.numberTower by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.objectOrientation",
+      "path": "assets/art/subjects/objectOrientation.webp",
+      "sha256": "8022c2041345aada7530c36de6a13a37d13857e744d1b55a1dd265610b0e163f",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.objectOrientation by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.objectRecall",
+      "path": "assets/art/subjects/objectRecall.webp",
+      "sha256": "e6eecbc5434f7d02cbbf4e0e9970588071a50c9a1049e0f42fecbd312df82ac5",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.objectRecall by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.oddOneOut",
+      "path": "assets/art/subjects/oddOneOut.webp",
+      "sha256": "d1ab1a29fe0954681091369d174115de79d6a3e4dc066c670522711dfd590d65",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.oddOneOut by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.orderPuzzle",
+      "path": "assets/art/subjects/orderPuzzle.webp",
+      "sha256": "c848805252ac6d669d2ca3a15a788598d97135863dfcf1385880b70863be0863",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.orderPuzzle by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.paperFolding",
+      "path": "assets/art/subjects/paperFolding.webp",
+      "sha256": "74dd0ca920bb770c6cba66292e10aef07c2242fab3706201f12eae5338388db4",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.paperFolding by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.patternCompletion",
+      "path": "assets/art/subjects/patternCompletion.webp",
+      "sha256": "7ad53d3d10769a9150f116cb594313739e90cebc04fe5bdb0316a485dcde5366",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.patternCompletion by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.patternSorting",
+      "path": "assets/art/subjects/patternSorting.webp",
+      "sha256": "79c1439057e95c738bbc39a36c3d0b89ba758cbaae058e4606215daca97629e5",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.patternSorting by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.percentageChallenge",
+      "path": "assets/art/subjects/percentageChallenge.webp",
+      "sha256": "0520156e9cb69be2407f8a417e80acde045d17da1105dcf211ed6ed632b8c9af",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.percentageChallenge by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.peripheralFocus",
+      "path": "assets/art/subjects/peripheralFocus.webp",
+      "sha256": "0b829d4e4afeb662771c84dfebddc430a0c7d315a4614b7ca767328155907ae6",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.peripheralFocus by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.perspectiveMatch",
+      "path": "assets/art/subjects/perspectiveMatch.webp",
+      "sha256": "dd71fe662291bda5c87f2fc78b4e13b21c64d77019f34c58d4f19db9d6d708f9",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.perspectiveMatch by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.pipeConnect",
+      "path": "assets/art/subjects/pipeConnect.webp",
+      "sha256": "2cb7780af8c667c6650362d1a39e5d7fd6af085aaae8a280df9ba6b0bcf0336b",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.pipeConnect by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.primeHunter",
+      "path": "assets/art/subjects/primeHunter.webp",
+      "sha256": "07703ba4287cf7816c860d36f170675d2295416839bf8f61d1db3cf42062f02e",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.primeHunter by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.quickMatch",
+      "path": "assets/art/subjects/quickMatch.webp",
+      "sha256": "86ed6b7a6c0f4343c2e3b0bc65fabff2da5f75033f37686026e2f2a8c0c41f91",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.quickMatch by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.rapidSorting",
+      "path": "assets/art/subjects/rapidSorting.webp",
+      "sha256": "3dd50bebb9db97f12f64b7a2cc28f8783dcd3359427be44b596d70bbce6ca704",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.rapidSorting by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.ratioPuzzle",
+      "path": "assets/art/subjects/ratioPuzzle.webp",
+      "sha256": "a378dda2ca4d7a7a57b5a379dc4ded0ac33e7465089160eddbc5dcfd0e394bfb",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.ratioPuzzle by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.reaction",
+      "path": "assets/art/subjects/reaction.webp",
+      "sha256": "4c35f146b79786443a3c5efd3fdc518174ad7943c1c2c809206e800ac7a38e81",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.reaction by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.readingComprehension",
+      "path": "assets/art/subjects/readingComprehension.webp",
+      "sha256": "edc217a2bfb2a904ee3a3577bdc1d451c85abfae89a282d4e234cc9daee6a510",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.readingComprehension by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.readingSprint",
+      "path": "assets/art/subjects/readingSprint.webp",
+      "sha256": "1d4398d852c4550251038c079a8e13a497beebc58331f51c4e033b9717dac85f",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.readingSprint by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.reflexSwitch",
+      "path": "assets/art/subjects/reflexSwitch.webp",
+      "sha256": "f9306d714fff1496724cd46f711dcce19027c3b9ed357d8bdf903af7e6c38d37",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.reflexSwitch by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.resourcePlanner",
+      "path": "assets/art/subjects/resourcePlanner.webp",
+      "sha256": "0f49e1867c0d94497a611b4ecb2e77a283c698b167f3c7942fe415186cc3cf30",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.resourcePlanner by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.reverseSequence",
+      "path": "assets/art/subjects/reverseSequence.webp",
+      "sha256": "e899b1d65c18fed1d8fc68d56dee09cbe467c442688b63e3473ecd096e477443",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.reverseSequence by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.rhythmPattern",
+      "path": "assets/art/subjects/rhythmPattern.webp",
+      "sha256": "00507c09ac01b16efb08fc5406f373a81b3a4a2afad3a95b926cb69019a0f02b",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.rhythmPattern by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.riverCrossing",
+      "path": "assets/art/subjects/riverCrossing.webp",
+      "sha256": "8f9b74cbf864b650f80223305855e8ff3b574af18ae34c2d7f5ff9aed9836d2c",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.riverCrossing by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.rotation",
+      "path": "assets/art/subjects/rotation.webp",
+      "sha256": "777a7143c94db3c8965f7d2c65e65b711c6f15455df62d1330bc2a7d42c5c2af",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.rotation by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.routeOptimizer",
+      "path": "assets/art/subjects/routeOptimizer.webp",
+      "sha256": "58d2eb67395131d82d1dce4c71d000783ce5f7c844f911dae2404ddd5229d887",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.routeOptimizer by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.ruleDiscovery",
+      "path": "assets/art/subjects/ruleDiscovery.webp",
+      "sha256": "50d024c670b6c87c12cee88fb64aa32421773928e09d30b34d9af7a369e60f4b",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.ruleDiscovery by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.selectiveAttention",
+      "path": "assets/art/subjects/selectiveAttention.webp",
+      "sha256": "a186ba5548cb42560af5b6ec92a54949dff809e757dec30bf00b702e9c9d9c11",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.selectiveAttention by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.sentenceOrder",
+      "path": "assets/art/subjects/sentenceOrder.webp",
+      "sha256": "1b7f586c02319c88acc1b9d35d98242fe2ecd8dad48d4ff84382288fcace8ff2",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.sentenceOrder by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.sequence",
+      "path": "assets/art/subjects/sequence.webp",
+      "sha256": "afce59fe370395211e746ccc2a65af89179c38583d442855f51e76f95764c41f",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.sequence by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.sequenceEvolution",
+      "path": "assets/art/subjects/sequenceEvolution.webp",
+      "sha256": "37ca74055cde3f5c34f3159a40daed8e45eef4ffb198e079958cc184c913f73e",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.sequenceEvolution by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.setTheory",
+      "path": "assets/art/subjects/setTheory.webp",
+      "sha256": "521493b6b7c37ec623900c527f7bb78dd58afcbe743df0da2eeb595e0029a1b2",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.setTheory by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.shadowMatch",
+      "path": "assets/art/subjects/shadowMatch.webp",
+      "sha256": "f74fcdb717a8feb5f820409f42a8ee62d300787e3f2621d3fef70bf64c658fc9",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.shadowMatch by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.shapeAssembly",
+      "path": "assets/art/subjects/shapeAssembly.webp",
+      "sha256": "5f9cc5b640703d903690d3f930b780d9e840b668bd1e552408fccce4b8abe346",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.shapeAssembly by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.shapeDeduction",
+      "path": "assets/art/subjects/shapeDeduction.webp",
+      "sha256": "3692291c03d48392653324e1ee025eedbb1cf6ab82f9bf2b5f1a1f088629c57a",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.shapeDeduction by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.shapeSequence",
+      "path": "assets/art/subjects/shapeSequence.webp",
+      "sha256": "c2a590de3d4650e503c4e1f9a052baf66d4661f9a337bc536243dd99d6268d44",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.shapeSequence by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.shapeTransformation",
+      "path": "assets/art/subjects/shapeTransformation.webp",
+      "sha256": "93cdcb6970308fa5b88f95e362398f1ac2e650f35587d9f7c863cb61dd6ca583",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.shapeTransformation by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.signalManager",
+      "path": "assets/art/subjects/signalManager.webp",
+      "sha256": "b71403f3c4e668d75121dd7549651ad8b6bbe0c48192f1929d1de9153b94e250",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.signalManager by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.signalWatch",
+      "path": "assets/art/subjects/signalWatch.webp",
+      "sha256": "80f8f60dbe24393dbbb625b98c8e39b77064b96c0f522a4dec05df10e18d0f40",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.signalWatch by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.skill_attention",
+      "path": "assets/art/subjects/skill_attention.webp",
+      "sha256": "76015c45d90dac4d30241ea175c885eea3b514138c4ea66693aa3cc5b1846220",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.skill.attention by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.skill_language",
+      "path": "assets/art/subjects/skill_language.webp",
+      "sha256": "8272bedcc99aa0166dfb51527fbf25e5cbd2c68c99ba23c9c5a2b0d5ce19ca4c",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.skill.language by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.skill_logic",
+      "path": "assets/art/subjects/skill_logic.webp",
+      "sha256": "86800ea702759f4629c378c2dfc97c5669df216e2be6df614c6f46bd6cfbd89a",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.skill.logic by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.skill_math",
+      "path": "assets/art/subjects/skill_math.webp",
+      "sha256": "bd01b51496fbe27a868603dbaeb8cbce6449865687ef86d1e0d0ea7615c65559",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.skill.math by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.skill_memory",
+      "path": "assets/art/subjects/skill_memory.webp",
+      "sha256": "9b0d683721b431bdbaf4823333a25d98b7a023b04ffac198d15d3f364efe0679",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.skill.memory by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.skill_multitasking",
+      "path": "assets/art/subjects/skill_multitasking.webp",
+      "sha256": "87f71b835e00e6cd328d4adbcf4c7de62e10ee5c5c39226ce9bacbeff20769ea",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.skill.multitasking by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.skill_patterns",
+      "path": "assets/art/subjects/skill_patterns.webp",
+      "sha256": "78ce33df0b033e19001628d12f99dd9208d2776c1a164e16c43aa31aa4c319dc",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.skill.patterns by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.skill_problem_solving",
+      "path": "assets/art/subjects/skill_problem_solving.webp",
+      "sha256": "b3b5c2d5a49803576f626e155bd199a023bc8ed44f756dacd67924ae3057fce0",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.skill.problem_solving by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.skill_spatial",
+      "path": "assets/art/subjects/skill_spatial.webp",
+      "sha256": "8609422a3d2691f3c7c56ebe6e295844a3be3a7fee06012b53971ce3e15c55cf",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.skill.spatial by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.skill_speed",
+      "path": "assets/art/subjects/skill_speed.webp",
+      "sha256": "e1fb3300456ea8fd8dd15c7406bfd00d4a2eb23c51d1df0e4d970a180d53e36d",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.skill.speed by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.slidingPuzzle",
+      "path": "assets/art/subjects/slidingPuzzle.webp",
+      "sha256": "bb27c9f5886b3d205683471f179827ede248fbdb3184962d9ec867c0342aafc1",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.slidingPuzzle by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.sokoban",
+      "path": "assets/art/subjects/sokoban.webp",
+      "sha256": "be232cb9887dd521e79d92fec3c3e12cc1fa5e66f8af9bf5f25d8a3079e1dc5f",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.sokoban by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.soundMemory",
+      "path": "assets/art/subjects/soundMemory.webp",
+      "sha256": "a5641efe91ccbc8a00a2e6014131b91b1699c7f60cc6cf9111bb1103c00e24f2",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.soundMemory by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.spatialGrid",
+      "path": "assets/art/subjects/spatialGrid.webp",
+      "sha256": "40c59f3172bf6dd8a11f6a16849894962576d290def6646055f9a4b8f948645c",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.spatialGrid by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.speedDecision",
+      "path": "assets/art/subjects/speedDecision.webp",
+      "sha256": "a089455c2729330eb54d798016ee039bbdc349c7ec15b0a7abd30352e6e08e8d",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.speedDecision by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.spellingChallenge",
+      "path": "assets/art/subjects/spellingChallenge.webp",
+      "sha256": "80fcf78cbe6d054b8ab823d45cc307775815393ce42b0b3accd92be4a06451ec",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.spellingChallenge by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.splitAttention",
+      "path": "assets/art/subjects/splitAttention.webp",
+      "sha256": "9a2e2c8a5031cf9cf79c81fa970d3692b469a451a97264dd047eed1d5938dd4a",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.splitAttention by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.storyRecall",
+      "path": "assets/art/subjects/storyRecall.webp",
+      "sha256": "7b738e4837624c8bea27a6dac27308a1b789baf99f213be8c07fe76fb683796b",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.storyRecall by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.subtraction",
+      "path": "assets/art/subjects/subtraction.webp",
+      "sha256": "295a6d7e61ee338edb15c32be201b7e654a2da561b96990672694f20a46e00ea",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.subtraction by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.sudoku",
+      "path": "assets/art/subjects/sudoku.webp",
+      "sha256": "d515dec012a7c9dfab83ac36cd05d203e7794a9687eb89102653fee6d53be58d",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.sudoku by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.symbolRecall",
+      "path": "assets/art/subjects/symbolRecall.webp",
+      "sha256": "3979ec82549b539208cffc1b56f7edc4f6aba37016466310244d3c4972e88e33",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.symbolRecall by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.symbolScanner",
+      "path": "assets/art/subjects/symbolScanner.webp",
+      "sha256": "c929404f4987ab321413e20f0febe9bfd95ca2f9f5ce1666a084f56c162e89a6",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.symbolScanner by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.symbolSequence",
+      "path": "assets/art/subjects/symbolSequence.webp",
+      "sha256": "93a64ad9fabf1d2ff7c1b2d57fb20a8186a026f8faaa23c751b36bce80ea3056",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.symbolSequence by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.symbolSprint",
+      "path": "assets/art/subjects/symbolSprint.webp",
+      "sha256": "700d8e22df52931a448109fe82ad2e4d4d63d6eed229404a664f86dcdae8ccbc",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.symbolSprint by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.symmetry",
+      "path": "assets/art/subjects/symmetry.webp",
+      "sha256": "e27393aeaaa919d4fe1d50bd113af7bbad1835333ca9d4fb9416cced55ffbbcc",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.symmetry by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.synonymMatch",
+      "path": "assets/art/subjects/synonymMatch.webp",
+      "sha256": "fc271d54617ad3c56db46b23dbba13faaf97617e50a7fbb9583aeafa481cc677",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.synonymMatch by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.tangram",
+      "path": "assets/art/subjects/tangram.webp",
+      "sha256": "2a57cfbc17152cbd5928c4df464ec269a1307d75a3493566b3e191411de9b953",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.tangram by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.targetCounting",
+      "path": "assets/art/subjects/targetCounting.webp",
+      "sha256": "081b3eaaa01184aacf254beea099b1292b53853a356ea7a82f98e7fd2d866a57",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.targetCounting by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.targetNumber",
+      "path": "assets/art/subjects/targetNumber.webp",
+      "sha256": "df7c4a41eaa4be85810fc9e75f5ecb2b72df67ad09d6fcdd1698bd491548a4ce",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.targetNumber by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.taskSwitching",
+      "path": "assets/art/subjects/taskSwitching.webp",
+      "sha256": "800f058eb66b6388e51c7b12a53f4069b9b143fe1357cbdf6f5bc05c928aafe4",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.taskSwitching by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.threeDRotation",
+      "path": "assets/art/subjects/threeDRotation.webp",
+      "sha256": "62d474fcbdc00f935fa471f45ff9d8732aed3350dee91f68ff3f169ad8c68edc",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.threeDRotation by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.tilePattern",
+      "path": "assets/art/subjects/tilePattern.webp",
+      "sha256": "5adddf4a973d3d958e96f9a791bc15b754b8a6330d4f9a176b69c9b6b4b70b45",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.tilePattern by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.trafficControl",
+      "path": "assets/art/subjects/trafficControl.webp",
+      "sha256": "d8ee424783e8395ac02513ffba8de8a6dc6907b8caf9fe9a4997f089f72353b5",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.trafficControl by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.trailConnect",
+      "path": "assets/art/subjects/trailConnect.webp",
+      "sha256": "1b495c1858ea9ab32925ceccbbed201103e31ca05d3607eacfaf97bd4c013ba4",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.trailConnect by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.trainDispatcher",
+      "path": "assets/art/subjects/trainDispatcher.webp",
+      "sha256": "4f030dc187aa815a33c262d6f34ad59eb714806f80f53bcbe40016863a90b02a",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.trainDispatcher by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.truthLies",
+      "path": "assets/art/subjects/truthLies.webp",
+      "sha256": "f7621243090cfe3300aada1e9375d87eb83b412d982c4f5023ba67dfb4e1f348",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.truthLies by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.unblock",
+      "path": "assets/art/subjects/unblock.webp",
+      "sha256": "f0a6e7cad0bfd714e63f80d4af912b9448ef9b2e3ce230c8a8009d2b360ce774",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.unblock by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.verbalAnalogy",
+      "path": "assets/art/subjects/verbalAnalogy.webp",
+      "sha256": "45e59b5761653c8a727d71310306ad3feeaa060d7237b30b209b4a2fc00a2a8f",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.verbalAnalogy by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.visualAnalogy",
+      "path": "assets/art/subjects/visualAnalogy.webp",
+      "sha256": "9c8a0fc8170fb53f1db0bf4c3dfdf2943e9c32d3950a51f92b0538c48e3d3d2d",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.visualAnalogy by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.visualFilter",
+      "path": "assets/art/subjects/visualFilter.webp",
+      "sha256": "e6c943a05a1d14afe0c21b3b38f6009499e1775abadff1ac5a4812d13ef33173",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.visualFilter by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.visualSearch",
+      "path": "assets/art/subjects/visualSearch.webp",
+      "sha256": "333dc2981a6e831d6b40dd27132ef57a274e5665d8a598a1567b78dfc1bb7f56",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.visualSearch by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.visualSnapshot",
+      "path": "assets/art/subjects/visualSnapshot.webp",
+      "sha256": "208791f2a1bc78f6591f0af65c92ecec41f495dbeee0eaad3f84748f77bfa955",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.visualSnapshot by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.vocabularyRecall",
+      "path": "assets/art/subjects/vocabularyRecall.webp",
+      "sha256": "035705a14b3ad0063afdd37846510aa8b10e573c4f71e836c2985550f630856e",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.vocabularyRecall by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.water",
+      "path": "assets/art/subjects/water.webp",
+      "sha256": "5c5456f0d54bd94f803df4b8b2d2a0468ad531a8e2ab82440ad721e84db242b7",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.water by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.wordAssociation",
+      "path": "assets/art/subjects/wordAssociation.webp",
+      "sha256": "fe5907b22141cdad8d77b4f5f878a71bd8855e122d52c8b2a6a2a3c53dd70c52",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.wordAssociation by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.wordCategories",
+      "path": "assets/art/subjects/wordCategories.webp",
+      "sha256": "7c226ded7cc063a206513e51bcd23741b7327d70be8869f72bd689066ceb96f6",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.wordCategories by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.wordRecall",
+      "path": "assets/art/subjects/wordRecall.webp",
+      "sha256": "26a2817877b78edb4750831f99cf3776723d202eae9c1dea34c9ff97038020cb",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.wordRecall by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.words",
+      "path": "assets/art/subjects/words.webp",
+      "sha256": "cc3694ea5e8aca1458241add8f796b34c9b52652ad0d29c7efed88d028fa992c",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.words by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
     }
   ]
 }

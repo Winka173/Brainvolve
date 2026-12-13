@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../core/design/finite_motion.dart';
@@ -234,38 +236,61 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
                 ),
               ),
               const SizedBox(height: 16),
-              Row(
-                children: [
-                  for (final (i, game) in games.indexed) ...[
-                    if (i > 0) const SizedBox(width: 10),
-                    Expanded(
-                      child: AspectRatio(
-                        aspectRatio: 1,
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            Breathe(
-                              delay: Duration(milliseconds: 220 * i),
-                              child: GameThumbnail(game: game, radius: 18),
+              // Three cards fanned like a hand; finished ones flip face down.
+              SizedBox(
+                height: 128,
+                child: LayoutBuilder(
+                  builder: (context, box) {
+                    final size = (box.maxWidth / 2.6).clamp(64.0, 120.0);
+                    return Stack(
+                      clipBehavior: Clip.none,
+                      alignment: Alignment.center,
+                      children: [
+                        for (final (i, game) in games.indexed)
+                          Transform.translate(
+                            offset: Offset(
+                              (i - (games.length - 1) / 2) * size * .78,
+                              i == 1 ? -8 : 4,
                             ),
-                            if (i < activities.length && activities[i].closed)
-                              DecoratedBox(
-                                decoration: BoxDecoration(
-                                  color: Colors.black.withValues(alpha: .4),
-                                  borderRadius: BorderRadius.circular(18),
-                                ),
-                                child: const Icon(
-                                  Icons.check_circle_rounded,
-                                  color: Colors.white,
-                                  size: 34,
+                            child: Transform.rotate(
+                              angle: (i - (games.length - 1) / 2) * .12,
+                              child: SizedBox.square(
+                                dimension: size,
+                                child: _FlipCard(
+                                  done:
+                                      i < activities.length &&
+                                      activities[i].closed,
+                                  front: Breathe(
+                                    delay: Duration(milliseconds: 220 * i),
+                                    child: DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(18),
+                                        border: Border.all(
+                                          color: Colors.white,
+                                          width: 3,
+                                        ),
+                                        boxShadow: const [
+                                          BoxShadow(
+                                            color: Color(0x33000000),
+                                            blurRadius: 10,
+                                            offset: Offset(0, 4),
+                                          ),
+                                        ],
+                                      ),
+                                      child: GameThumbnail(
+                                        game: game,
+                                        radius: 15,
+                                      ),
+                                    ),
+                                  ),
                                 ),
                               ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ],
+                            ),
+                          ),
+                      ],
+                    );
+                  },
+                ),
               ),
               const SizedBox(height: 16),
               FilledButton.icon(
@@ -365,6 +390,53 @@ class _Ring extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// A card that flips over (around its vertical axis) when its game is done,
+/// showing a white back with a tick. Reduced motion swaps without turning.
+class _FlipCard extends StatelessWidget {
+  const _FlipCard({required this.done, required this.front});
+
+  final bool done;
+  final Widget front;
+
+  @override
+  Widget build(BuildContext context) {
+    final back = DecoratedBox(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: const Center(
+        child: Icon(
+          Icons.check_circle_rounded,
+          color: Color(0xff16a34a),
+          size: 40,
+        ),
+      ),
+    );
+    return TweenAnimationBuilder<double>(
+      tween: Tween(end: done ? 1 : 0),
+      duration: Motion.of(context, MotionToken.spatial),
+      curve: Motion.curve(context, MotionToken.spatial),
+      builder: (context, t, _) {
+        final angle = t * math.pi;
+        return Transform(
+          alignment: Alignment.center,
+          transform: Matrix4.identity()
+            ..setEntry(3, 2, .0015)
+            ..rotateY(angle),
+          child: angle < math.pi / 2
+              ? front
+              : Transform(
+                  alignment: Alignment.center,
+                  transform: Matrix4.rotationY(math.pi),
+                  child: back,
+                ),
+        );
+      },
     );
   }
 }

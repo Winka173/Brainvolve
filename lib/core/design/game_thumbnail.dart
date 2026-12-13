@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../games/framework/game_definition.dart';
 import 'art_colors.dart';
+import 'motion.dart';
 import 'skill_palette.dart';
 
 /// A small geometric picture of a game, drawn from its skill and seeded by
@@ -463,3 +464,82 @@ class _MotifPainter extends CustomPainter {
   bool shouldRepaint(_MotifPainter old) =>
       old.skill != skill || old.seed != seed;
 }
+
+/// A game's art that breaks its frame: the flat background stays inside the
+/// card, while the cut-out subject sits a little above the top edge and
+/// rises further while the card is pressed. Falls back to the plain
+/// thumbnail when a game has no cut-out.
+class PopOutArt extends StatefulWidget {
+  const PopOutArt({
+    super.key,
+    required this.game,
+    this.radius = 22,
+    this.lift = 12,
+  });
+
+  final GameDefinition game;
+  final double radius;
+  final double lift;
+
+  static String subjectPath(GameDefinition game) =>
+      'assets/art/subjects/${game.name}.webp';
+
+  @override
+  State<PopOutArt> createState() => _PopOutArtState();
+}
+
+class _PopOutArtState extends State<PopOutArt> {
+  var _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final game = widget.game;
+    if (!GameThumbnail.illustrated.contains(game.name)) {
+      return GameThumbnail(game: game, radius: 0);
+    }
+    final still = Motion.still(context);
+    final lift = still ? 0.0 : widget.lift + (_pressed ? 10 : 0);
+    return Listener(
+      onPointerDown: (_) => setState(() => _pressed = true),
+      onPointerUp: (_) => setState(() => _pressed = false),
+      onPointerCancel: (_) => setState(() => _pressed = false),
+      child: ExcludeSemantics(
+        child: Stack(
+          clipBehavior: Clip.none,
+          fit: StackFit.expand,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(widget.radius),
+              ),
+              child: ColoredBox(color: GameThumbnail.background(game)),
+            ),
+            AnimatedPositioned(
+              duration: Motion.of(context, MotionToken.fastSpatial),
+              curve: Motion.curve(context, MotionToken.fastSpatial),
+              top: -lift,
+              bottom: lift * .4,
+              left: 0,
+              right: 0,
+              child: AnimatedScale(
+                scale: _pressed && !still ? 1.06 : 1,
+                duration: Motion.of(context, MotionToken.fastSpatial),
+                curve: Motion.curve(context, MotionToken.fastSpatial),
+                child: Image.asset(
+                  PopOutArt.subjectPath(game),
+                  fit: BoxFit.contain,
+                  errorBuilder: (context, _, _) =>
+                      GameThumbnail(game: game, radius: 0),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Shared-art flights follow an arc, like an object being carried.
+RectTween artHeroArc(Rect? begin, Rect? end) =>
+    MaterialRectArcTween(begin: begin, end: end);

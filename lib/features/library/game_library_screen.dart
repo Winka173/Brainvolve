@@ -374,10 +374,12 @@ class PremiumGameLockedScreen extends StatelessWidget {
               shrinkWrap: true,
               padding: const EdgeInsets.all(24),
               children: [
-                Icon(
-                  Icons.lock_outline_rounded,
-                  size: 42,
-                  color: theme.colorScheme.primary,
+                PopShake(
+                  child: Icon(
+                    Icons.lock_outline_rounded,
+                    size: 42,
+                    color: theme.colorScheme.primary,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 Text(
@@ -461,11 +463,12 @@ class _LibraryCard extends StatelessWidget {
     final copy = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final skill = game.primary.colors(theme.brightness);
+    // Not clipped: the art's subject rises past the card's top edge.
     return Material(
       color: theme.colorScheme.surfaceContainerLowest,
       borderRadius: BorderRadius.circular(22),
-      clipBehavior: Clip.antiAlias,
       child: InkWell(
+        borderRadius: BorderRadius.circular(22),
         onTap: onTap,
         onLongPress: onLongPress,
         child: Column(
@@ -474,11 +477,13 @@ class _LibraryCard extends StatelessWidget {
             AspectRatio(
               aspectRatio: 1.25,
               child: Stack(
+                clipBehavior: Clip.none,
                 fit: StackFit.expand,
                 children: [
                   Hero(
                     tag: 'art-${game.id}',
-                    child: GameThumbnail(game: game, radius: 0),
+                    createRectTween: artHeroArc,
+                    child: PopOutArt(game: game),
                   ),
                   if (favourite)
                     const Positioned(
@@ -514,20 +519,23 @@ class _LibraryCard extends StatelessWidget {
                         ),
                       ),
                     ),
+                  // The lock hangs off the corner and swings once.
                   if (locked)
                     Positioned(
-                      top: 8,
-                      right: 8,
-                      child: Container(
-                        padding: const EdgeInsets.all(6),
-                        decoration: const BoxDecoration(
-                          color: Color(0x73000000),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(
-                          Icons.lock_rounded,
-                          size: 16,
-                          color: Colors.white,
+                      top: -6,
+                      right: -6,
+                      child: Swing(
+                        child: Container(
+                          padding: const EdgeInsets.all(6),
+                          decoration: const BoxDecoration(
+                            color: Color(0x73000000),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.lock_rounded,
+                            size: 16,
+                            color: Colors.white,
+                          ),
                         ),
                       ),
                     ),

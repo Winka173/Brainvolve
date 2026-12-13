@@ -108,6 +108,7 @@ import '../games/framework/seeded_random.dart';
 import 'premium_games.dart';
 import '../features/insights/achievements_screen.dart';
 import '../features/insights/streak_pill.dart';
+import 'skill_carousel.dart';
 import 'today_card.dart';
 import '../core/audio/game_music.dart';
 
@@ -1051,6 +1052,19 @@ class _Home extends StatelessWidget {
                         ),
                       ),
                     ),
+                    const SizedBox(height: 18),
+                    SkillCarousel(
+                      openSkill: (skill) => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => SkillScreen(
+                            skill: skill,
+                            openGame: openGame,
+                            premiumUnlocked: premiumUnlocked,
+                            history: allHistory,
+                          ),
+                        ),
+                      ),
+                    ),
                     const SizedBox(height: 12),
                     Wrap(
                       spacing: 8,
@@ -1162,8 +1176,8 @@ class _HomeGameCard extends StatelessWidget {
       child: Material(
         color: theme.colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(22),
-        clipBehavior: Clip.antiAlias,
         child: InkWell(
+          borderRadius: BorderRadius.circular(22),
           onTap: onTap,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1171,7 +1185,8 @@ class _HomeGameCard extends StatelessWidget {
               Expanded(
                 child: Hero(
                   tag: 'art-${game.id}',
-                  child: GameThumbnail(game: game, radius: 0),
+                  createRectTween: artHeroArc,
+                  child: PopOutArt(game: game),
                 ),
               ),
               Padding(
