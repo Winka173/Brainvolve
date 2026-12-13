@@ -14,3 +14,14 @@ The app uses the "Geometric Playground" direction approved by the owner in Decem
 | Skill colours | Memory violet, logic blue, attention orange, math yellow, spatial teal, speed red, language pink, problem solving green, patterns indigo, multitasking cyan; used on cards, play bars, results and filters |
 
 Individual games retain mechanic-specific visual cues and report accessible names that describe the board. The shared contrast tests cover seven role pairs in each brightness mode. Further release work includes reviewed goldens, per-game contrast and art reviews, a fuller motion token system, and physical contrast, focus and input validation. [Accessibility matrix](ACCESSIBILITY_MATRIX.md) · [Asset manifest](../assets/manifest.json) · [Release checklist](RELEASE_CHECKLIST.md)
+
+## Interaction and motion (December 2026)
+
+- **Answer feedback** (shared choice games): right answers bounce slightly and spark in the skill colour, wrong answers shake briefly, a new round slides in, and three or more right in a row show a ×N badge that is never scored. All of it is off with reduced motion. [Source](../lib/games/framework/answer_feedback.dart)
+- **Haptics**: system patterns only (selection, light for right, medium for miss), with a separate Vibration setting stored on the device. [Source](../lib/core/audio/haptics.dart)
+- **Transitions**: fade-through between the bottom tabs, Material fade-forwards pages on Android, Windows and Linux, Cupertino pages on Apple platforms, and the game illustration flies from its card to the setup banner (Hero `art-<id>`).
+- **Timed games**: a deadline bar drains and turns red in the last three seconds; scoring still uses the run's own clock.
+- **Home**: greeting, live Today progress (ring, ticks, Start/Continue/Done), a 2-minute session chip and a nudge toward the least-recent skill.
+- **Streak**: one finished session counts for the day, up to two rest days a week keep the streak, and a sheet shows a 12-week calendar and milestones. [Source](../lib/features/insights/streak.dart)
+- **Achievements and skill radar**: personal goals and average in-app score per skill, compared only with the player's own history.
+- **Library**: favourites (long press), recently played, sort by skill, name or recency, and New badges.
