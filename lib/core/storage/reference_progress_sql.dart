@@ -1060,6 +1060,12 @@ final _miniCrosswordSessions = _ReferenceSessions(
   const MiniCrosswordConflict(),
 );
 
+final _themeSearchSessions = _ReferenceSessions(
+  ThemeSearchDeck.gameId,
+  ThemeSearchSession.decode,
+  const ThemeSearchConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

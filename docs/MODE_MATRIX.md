@@ -44,20 +44,20 @@ Schema v15 adds a `mode_runs` table that keeps one open run per seeded mode: the
 <!-- mode-matrix:start -->
 | Mode | Runs today | Compatible games | Not compatible |
 | --- | --- | --- | --- |
-| dailyTraining | Yes | 9 | 153 games; see the rule |
-| quickTraining | Yes | 162 | None |
-| deepTraining | Yes | 162 | None |
-| skillFocus | Yes | 162 | None |
-| freePlay | Yes | 162 | None |
-| endless | Yes | 142 | LAN01, LAN02, MEM14, LOG20, LAN03, LAN04, LAN05, LAN06, LAN07, LAN08, LAN09, LAN10, LAN11, LAN12, LAN13, LAN14, LAN15, LAN18, LAN19, LAN22 |
-| zen | Yes | 161 | SPD01 |
-| timeAttack | Yes | 24 | 138 games; see the rule |
-| dailyChallenge | Yes | 162 | None |
-| weeklyChallenge | Yes | 162 | None |
-| brainMarathon | Yes | 162 | None |
-| personalBest | Yes | 162 | None |
-| assessment | Yes | 1 | 161 games; see the rule |
-| campaign | Yes | 162 | None |
-| practice | Yes | 162 | None |
-| localDuel | Yes | 162 | None |
+| dailyTraining | Yes | 9 | 154 games; see the rule |
+| quickTraining | Yes | 163 | None |
+| deepTraining | Yes | 163 | None |
+| skillFocus | Yes | 163 | None |
+| freePlay | Yes | 163 | None |
+| endless | Yes | 142 | 21 games; see the rule |
+| zen | Yes | 162 | SPD01 |
+| timeAttack | Yes | 24 | 139 games; see the rule |
+| dailyChallenge | Yes | 163 | None |
+| weeklyChallenge | Yes | 163 | None |
+| brainMarathon | Yes | 163 | None |
+| personalBest | Yes | 163 | None |
+| assessment | Yes | 1 | 162 games; see the rule |
+| campaign | Yes | 163 | None |
+| practice | Yes | 163 | None |
+| localDuel | Yes | 163 | None |
 <!-- mode-matrix:end -->

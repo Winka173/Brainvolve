@@ -165,6 +165,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.wordLadder => copy.wordLadderTitle,
     GameDefinition.letterHive => copy.letterHiveTitle,
     GameDefinition.miniCrossword => copy.miniCrosswordTitle,
+    GameDefinition.themeSearch => copy.themeSearchTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -330,6 +331,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.wordLadder => copy.wordLadderPlay,
     GameDefinition.letterHive => copy.letterHivePlay,
     GameDefinition.miniCrossword => copy.miniCrosswordPlay,
+    GameDefinition.themeSearch => copy.themeSearchPlay,
   };
 }
 

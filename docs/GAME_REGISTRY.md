@@ -1174,3 +1174,8 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### LAN22 Mini Crossword
 
 - Fill small generated crosswords whose clues come from the authored synonym and antonym lists (means the same as / opposite of); layouts are checked independently (letters agree at crossings, no stray runs, every word crosses). Content awaits native review (AUD-020). Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="lan23-theme-search"></a>
+### LAN23 Theme Search
+
+- Find the four words of a theme hidden in straight lines (across and down; diagonals; any direction including backwards), by drag or two taps; themes and words come from the authored Four Groups content and each word appears exactly once. Content awaits native review (AUD-020). Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.

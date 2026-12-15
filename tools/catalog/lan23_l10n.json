@@ -1,0 +1,11 @@
+{"themeSearchTitle":{"en":"Theme Search","vi":"Tìm chữ theo chủ đề"},
+"themeSearchIntro":{"en":"Four words that share a theme are hidden in the grid in straight lines. Tap the first and last letter of a word, or drag from one to the other.","vi":"Bốn từ cùng chủ đề được giấu trong lưới theo đường thẳng. Chạm vào chữ đầu và chữ cuối của một từ, hoặc vuốt từ chữ này sang chữ kia."},
+"themeSearchResult":{"en":"Theme Search complete","vi":"Đã xong Tìm chữ theo chủ đề"},
+"themeSearchScopeStraight":{"en":"{boards} grids, {side} × {side}, across and down","vi":"{boards} lưới {side} × {side}, theo hàng ngang và dọc","meta":{"placeholders":{"boards":{"type":"int"},"side":{"type":"int"}}}},
+"themeSearchScopeDiagonal":{"en":"{boards} grids, {side} × {side}, with diagonals","vi":"{boards} lưới {side} × {side}, có đường chéo","meta":{"placeholders":{"boards":{"type":"int"},"side":{"type":"int"}}}},
+"themeSearchScopeAny":{"en":"{boards} grids, {side} × {side}, any direction, also backwards","vi":"{boards} lưới {side} × {side}, mọi hướng, kể cả ngược","meta":{"placeholders":{"boards":{"type":"int"},"side":{"type":"int"}}}},
+"themeSearchTheme":{"en":"Theme: {theme}","vi":"Chủ đề: {theme}","meta":{"placeholders":{"theme":{"type":"String"}}}},
+"themeSearchHint":{"en":"Tap the first letter of a word.","vi":"Chạm vào chữ đầu của một từ."},
+"themeSearchEnd":{"en":"Now tap its last letter.","vi":"Giờ chạm vào chữ cuối của từ đó."},
+"themeSearchMiss":{"en":"No theme word there.","vi":"Không có từ nào của chủ đề ở đó."},
+"themeSearchPlay":{"en":"Find theme words hidden in a letter grid","vi":"Tìm các từ cùng chủ đề trong lưới chữ"}}

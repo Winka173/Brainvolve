@@ -144,6 +144,7 @@ import '../language/brevity_session.dart';
 import '../language/word_ladder_session.dart';
 import '../language/letter_hive_session.dart';
 import '../language/mini_crossword_session.dart';
+import '../language/theme_search_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -304,4 +305,5 @@ abstract interface class ExpansionGameStore
         BrevityStore,
         WordLadderStore,
         LetterHiveStore,
-        MiniCrosswordStore {}
+        MiniCrosswordStore,
+        ThemeSearchStore {}

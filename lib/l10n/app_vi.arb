@@ -3560,5 +3560,16 @@
   "miniCrosswordSolved": "Tất cả các từ đều đúng!",
   "miniCrosswordChecked": "Đã kiểm tra. Ô đỏ hiện chữ đúng.",
   "miniCrosswordGrid": "Ô chữ {rows} hàng × {columns} cột",
-  "miniCrosswordPlay": "Điền ô chữ nhỏ theo gợi ý"
+  "miniCrosswordPlay": "Điền ô chữ nhỏ theo gợi ý",
+  "themeSearchTitle": "Tìm chữ theo chủ đề",
+  "themeSearchIntro": "Bốn từ cùng chủ đề được giấu trong lưới theo đường thẳng. Chạm vào chữ đầu và chữ cuối của một từ, hoặc vuốt từ chữ này sang chữ kia.",
+  "themeSearchResult": "Đã xong Tìm chữ theo chủ đề",
+  "themeSearchScopeStraight": "{boards} lưới {side} × {side}, theo hàng ngang và dọc",
+  "themeSearchScopeDiagonal": "{boards} lưới {side} × {side}, có đường chéo",
+  "themeSearchScopeAny": "{boards} lưới {side} × {side}, mọi hướng, kể cả ngược",
+  "themeSearchTheme": "Chủ đề: {theme}",
+  "themeSearchHint": "Chạm vào chữ đầu của một từ.",
+  "themeSearchEnd": "Giờ chạm vào chữ cuối của từ đó.",
+  "themeSearchMiss": "Không có từ nào của chủ đề ở đó.",
+  "themeSearchPlay": "Tìm các từ cùng chủ đề trong lưới chữ"
 }

@@ -8266,6 +8266,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _miniCrosswordSessions.discard(db, session));
 
   @override
+  Future<ThemeSearchSession?> activeThemeSearch() async =>
+      _themeSearchSessions.active(await _connect());
+
+  @override
+  Future<ThemeSearchSession?> latestThemeSearch() async =>
+      _themeSearchSessions.latest(await _connect());
+
+  @override
+  Future<ThemeSearchSession> startThemeSearch({
+    required int seed,
+    required ThemeSearchTier tier,
+    required WordLanguage language,
+  }) => _transaction(
+    (db) => _themeSearchSessions.begin(
+      db,
+      (id) => ThemeSearchSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        language: language,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<ThemeSearchSession> saveThemeSearch(
+    ThemeSearchSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _themeSearchSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<ThemeSearchSession> saveThemeSearchTime(
+    ThemeSearchSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _themeSearchSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardThemeSearch(ThemeSearchSession session) =>
+      _transaction((db) => _themeSearchSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

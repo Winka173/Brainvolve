@@ -161,6 +161,7 @@ import '../language/brevity_rules.dart';
 import '../language/word_ladder_rules.dart';
 import '../language/letter_hive_rules.dart';
 import '../language/mini_crossword_rules.dart';
+import '../language/theme_search_rules.dart';
 
 enum SkillAxis {
   memory,
@@ -1861,6 +1862,17 @@ enum GameDefinition {
     secondary: {SkillAxis.memory},
     generatorVersion: MiniCrosswordDeck.generatorVersion,
     scoreVersion: MiniCrosswordRun.scoreVersion,
+    cues: {GameCue.word},
+    dailyTraining: false,
+    authoredContent: true,
+  ),
+  themeSearch(
+    ThemeSearchDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.language,
+    secondary: {SkillAxis.attention},
+    generatorVersion: ThemeSearchDeck.generatorVersion,
+    scoreVersion: ThemeSearchRun.scoreVersion,
     cues: {GameCue.word},
     dailyTraining: false,
     authoredContent: true,

@@ -139,6 +139,7 @@ import '../games/language/brevity_screen.dart';
 import '../games/language/word_ladder_screen.dart';
 import '../games/language/letter_hive_screen.dart';
 import '../games/language/mini_crossword_screen.dart';
+import '../games/language/theme_search_screen.dart';
 
 /// Opens a premium game once access is granted; the screens are the same
 /// ones exercised in the debug previews.
@@ -179,6 +180,7 @@ Widget premiumGameScreen(
   'LAN20' => WordLadderScreen(initialSeed: seed, store: store),
   'LAN21' => LetterHiveScreen(initialSeed: seed, store: store),
   'LAN22' => MiniCrosswordScreen(initialSeed: seed, store: store),
+  'LAN23' => ThemeSearchScreen(initialSeed: seed, store: store),
   'LOG03' => SymbolSequenceScreen(initialSeed: seed, store: store),
   'LOG05' => TruthLiesScreen(initialSeed: seed, store: store),
   'LOG07' => ConstraintPuzzleScreen(initialSeed: seed, store: store),

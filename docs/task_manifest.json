@@ -18,7 +18,7 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 137,
+    "implementedPremiumGamesAwaitingAccess": 138,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -1811,6 +1811,18 @@
       "expansion": true,
       "source": "lib/games/language/mini_crossword_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan22-mini-crossword",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
+    {
+      "id": "LAN23",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "expansion": true,
+      "source": "lib/games/language/theme_search_screen.dart",
+      "evidence": "GAME_REGISTRY.md#lan23-theme-search",
       "generatorVersion": 1,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000

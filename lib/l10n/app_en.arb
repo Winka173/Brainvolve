@@ -11397,5 +11397,53 @@
       }
     }
   },
-  "miniCrosswordPlay": "Fill a small crossword from word clues"
+  "miniCrosswordPlay": "Fill a small crossword from word clues",
+  "themeSearchTitle": "Theme Search",
+  "themeSearchIntro": "Four words that share a theme are hidden in the grid in straight lines. Tap the first and last letter of a word, or drag from one to the other.",
+  "themeSearchResult": "Theme Search complete",
+  "themeSearchScopeStraight": "{boards} grids, {side} × {side}, across and down",
+  "@themeSearchScopeStraight": {
+    "placeholders": {
+      "boards": {
+        "type": "int"
+      },
+      "side": {
+        "type": "int"
+      }
+    }
+  },
+  "themeSearchScopeDiagonal": "{boards} grids, {side} × {side}, with diagonals",
+  "@themeSearchScopeDiagonal": {
+    "placeholders": {
+      "boards": {
+        "type": "int"
+      },
+      "side": {
+        "type": "int"
+      }
+    }
+  },
+  "themeSearchScopeAny": "{boards} grids, {side} × {side}, any direction, also backwards",
+  "@themeSearchScopeAny": {
+    "placeholders": {
+      "boards": {
+        "type": "int"
+      },
+      "side": {
+        "type": "int"
+      }
+    }
+  },
+  "themeSearchTheme": "Theme: {theme}",
+  "@themeSearchTheme": {
+    "placeholders": {
+      "theme": {
+        "type": "String"
+      }
+    }
+  },
+  "themeSearchHint": "Tap the first letter of a word.",
+  "themeSearchEnd": "Now tap its last letter.",
+  "themeSearchMiss": "No theme word there.",
+  "themeSearchPlay": "Find theme words hidden in a letter grid"
 }
