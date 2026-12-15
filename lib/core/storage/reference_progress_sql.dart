@@ -1084,6 +1084,12 @@ final _takuzuSessions = _ReferenceSessions(
   const TakuzuConflict(),
 );
 
+final _futoshikiSessions = _ReferenceSessions(
+  FutoshikiDeck.gameId,
+  FutoshikiSession.decode,
+  const FutoshikiConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

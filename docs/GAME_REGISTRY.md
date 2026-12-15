@@ -1194,3 +1194,8 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### LOG23 Zeros and Ones
 
 - Binary puzzle (Takuzu) on 4 x 4, 6 x 6 or 8 x 8 grids: no three equal digits in a line, balanced rows and columns, no repeated lines; clues are removed only while the solution stays unique (checked by an independent row-based search). Validated over 732 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="log24-greater-than"></a>
+### LOG24 Greater Than
+
+- Futoshiki on 4 x 4 to 6 x 6 Latin squares: each row and column uses every number once and red chevrons point to the smaller neighbour; digits and signs are removed only while the solution stays unique (checked by an independent search). Number pad input. Validated over 616 seeded decks in tests. Access: premium, locked. Not production accepted.

@@ -169,6 +169,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.nonogram => copy.nonogramTitle,
     GameDefinition.logicMines => copy.logicMinesTitle,
     GameDefinition.takuzu => copy.takuzuTitle,
+    GameDefinition.futoshiki => copy.futoshikiTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -338,6 +339,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.nonogram => copy.nonogramPlay,
     GameDefinition.logicMines => copy.logicMinesPlay,
     GameDefinition.takuzu => copy.takuzuPlay,
+    GameDefinition.futoshiki => copy.futoshikiPlay,
   };
 }
 

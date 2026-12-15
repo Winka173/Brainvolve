@@ -1,0 +1,7 @@
+{"futoshikiTitle":{"en":"Greater Than","vi":"Lớn hơn nhỏ hơn"},
+"futoshikiIntro":{"en":"Fill each row and column with every number from 1 up to the grid size, once each. The red signs between cells point to the smaller number. Tap a cell, then a number.","vi":"Điền mỗi số từ 1 tới cỡ lưới vào mỗi hàng và mỗi cột, mỗi số đúng một lần. Dấu đỏ giữa hai ô chỉ về phía số nhỏ hơn. Chạm vào ô rồi chọn số."},
+"futoshikiResult":{"en":"Greater Than complete","vi":"Đã xong Lớn hơn nhỏ hơn"},
+"latinPrompt":{"en":"Use 1 to {size} once in every row and column.","vi":"Dùng các số 1 tới {size}, mỗi số một lần trong mỗi hàng và cột.","args":["size"]},
+"futoshikiLess":{"en":"smaller than row {row}, column {column}","vi":"nhỏ hơn ô hàng {row}, cột {column}","meta":{"placeholders":{"row":{"type":"int"},"column":{"type":"int"}}}},
+"futoshikiMore":{"en":"greater than row {row}, column {column}","vi":"lớn hơn ô hàng {row}, cột {column}","meta":{"placeholders":{"row":{"type":"int"},"column":{"type":"int"}}}},
+"futoshikiPlay":{"en":"Fill a number grid that obeys greater-than signs","vi":"Điền lưới số theo các dấu lớn hơn nhỏ hơn"}}

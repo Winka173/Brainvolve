@@ -11562,5 +11562,39 @@
   "takuzuIntro": "Fill every cell with 0 or 1. No three equal digits may sit next to each other in a row or column, each row and column has as many 0s as 1s, and no two rows or columns are the same. Tap to cycle 0, 1 and empty.",
   "takuzuResult": "Zeros and Ones complete",
   "takuzuPrompt": "Fill the grid with 0s and 1s.",
-  "takuzuPlay": "Balance 0s and 1s with no three in a row"
+  "takuzuPlay": "Balance 0s and 1s with no three in a row",
+  "futoshikiTitle": "Greater Than",
+  "futoshikiIntro": "Fill each row and column with every number from 1 up to the grid size, once each. The red signs between cells point to the smaller number. Tap a cell, then a number.",
+  "futoshikiResult": "Greater Than complete",
+  "latinPrompt": "Use 1 to {size} once in every row and column.",
+  "@latinPrompt": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "futoshikiLess": "smaller than row {row}, column {column}",
+  "@futoshikiLess": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "futoshikiMore": "greater than row {row}, column {column}",
+  "@futoshikiMore": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "futoshikiPlay": "Fill a number grid that obeys greater-than signs"
 }

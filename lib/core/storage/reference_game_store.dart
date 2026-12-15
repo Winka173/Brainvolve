@@ -8489,6 +8489,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _takuzuSessions.discard(db, session));
 
   @override
+  Future<FutoshikiSession?> activeFutoshiki() async =>
+      _futoshikiSessions.active(await _connect());
+
+  @override
+  Future<FutoshikiSession?> latestFutoshiki() async =>
+      _futoshikiSessions.latest(await _connect());
+
+  @override
+  Future<FutoshikiSession> startFutoshiki({
+    required int seed,
+    required FutoshikiTier tier,
+  }) => _transaction(
+    (db) => _futoshikiSessions.begin(
+      db,
+      (id) => FutoshikiSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<FutoshikiSession> saveFutoshiki(
+    FutoshikiSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _futoshikiSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<FutoshikiSession> saveFutoshikiTime(
+    FutoshikiSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _futoshikiSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardFutoshiki(FutoshikiSession session) =>
+      _transaction((db) => _futoshikiSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

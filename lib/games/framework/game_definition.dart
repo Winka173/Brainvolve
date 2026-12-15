@@ -165,6 +165,7 @@ import '../language/theme_search_rules.dart';
 import '../logic/nonogram_rules.dart';
 import '../logic/logic_mines_rules.dart';
 import '../logic/takuzu_rules.dart';
+import '../logic/futoshiki_rules.dart';
 
 enum SkillAxis {
   memory,
@@ -1907,6 +1908,16 @@ enum GameDefinition {
     secondary: {SkillAxis.patterns},
     generatorVersion: TakuzuDeck.generatorVersion,
     scoreVersion: takuzuScoreVersion,
+    cues: {GameCue.shape},
+    dailyTraining: false,
+  ),
+  futoshiki(
+    FutoshikiDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.logic,
+    secondary: {SkillAxis.math},
+    generatorVersion: FutoshikiDeck.generatorVersion,
+    scoreVersion: futoshikiScoreVersion,
     cues: {GameCue.shape},
     dailyTraining: false,
   );

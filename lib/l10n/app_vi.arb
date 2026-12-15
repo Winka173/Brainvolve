@@ -3605,5 +3605,12 @@
   "takuzuIntro": "Điền 0 hoặc 1 vào mọi ô. Không được có ba số giống nhau đứng liền nhau theo hàng hoặc cột, mỗi hàng và cột có số chữ 0 bằng số chữ 1, và không có hai hàng hay hai cột giống hệt nhau. Chạm để đổi giữa 0, 1 và trống.",
   "takuzuResult": "Đã xong Số 0 và 1",
   "takuzuPrompt": "Điền 0 và 1 vào lưới.",
-  "takuzuPlay": "Cân bằng số 0 và 1, không ba số liền nhau"
+  "takuzuPlay": "Cân bằng số 0 và 1, không ba số liền nhau",
+  "futoshikiTitle": "Lớn hơn nhỏ hơn",
+  "futoshikiIntro": "Điền mỗi số từ 1 tới cỡ lưới vào mỗi hàng và mỗi cột, mỗi số đúng một lần. Dấu đỏ giữa hai ô chỉ về phía số nhỏ hơn. Chạm vào ô rồi chọn số.",
+  "futoshikiResult": "Đã xong Lớn hơn nhỏ hơn",
+  "latinPrompt": "Dùng các số 1 tới {size}, mỗi số một lần trong mỗi hàng và cột.",
+  "futoshikiLess": "nhỏ hơn ô hàng {row}, cột {column}",
+  "futoshikiMore": "lớn hơn ô hàng {row}, cột {column}",
+  "futoshikiPlay": "Điền lưới số theo các dấu lớn hơn nhỏ hơn"
 }

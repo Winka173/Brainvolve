@@ -243,6 +243,7 @@ import '../../games/language/theme_search_rules.dart';
 import '../../games/logic/nonogram_rules.dart';
 import '../../games/logic/logic_mines_rules.dart';
 import '../../games/logic/takuzu_rules.dart';
+import '../../games/logic/futoshiki_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -315,6 +316,7 @@ import '../../games/language/theme_search_session.dart';
 import '../../games/logic/nonogram_session.dart';
 import '../../games/logic/logic_mines_session.dart';
 import '../../games/logic/takuzu_session.dart';
+import '../../games/logic/futoshiki_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -530,6 +532,7 @@ final class ProgressBackup {
     Iterable<NonogramSession>? nonogramSessions,
     Iterable<LogicMinesSession>? logicMinesSessions,
     Iterable<TakuzuSession>? takuzuSessions,
+    Iterable<FutoshikiSession>? futoshikiSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -700,6 +703,7 @@ final class ProgressBackup {
          nonogramSessions,
          logicMinesSessions,
          takuzuSessions,
+         futoshikiSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -867,6 +871,7 @@ final class ProgressBackup {
              nonogramSessions != null ||
              logicMinesSessions != null ||
              takuzuSessions != null ||
+             futoshikiSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -1038,7 +1043,8 @@ final class ProgressBackup {
     Iterable<ThemeSearchSession>? themeSearchSessions,
     Iterable<NonogramSession>? nonogramSessions,
     Iterable<LogicMinesSession>? logicMinesSessions,
-    Iterable<TakuzuSession>? takuzuSessions, {
+    Iterable<TakuzuSession>? takuzuSessions,
+    Iterable<FutoshikiSession>? futoshikiSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -1441,6 +1447,9 @@ final class ProgressBackup {
        takuzuSessions = takuzuSessions == null
            ? null
            : List.unmodifiable(takuzuSessions),
+       futoshikiSessions = futoshikiSessions == null
+           ? null
+           : List.unmodifiable(futoshikiSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1774,6 +1783,7 @@ final class ProgressBackup {
     NonogramDeck.gameId,
     LogicMinesDeck.gameId,
     TakuzuDeck.gameId,
+    FutoshikiDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1955,6 +1965,7 @@ final class ProgressBackup {
   final List<NonogramSession>? nonogramSessions;
   final List<LogicMinesSession>? logicMinesSessions;
   final List<TakuzuSession>? takuzuSessions;
+  final List<FutoshikiSession>? futoshikiSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -2146,6 +2157,7 @@ final class ProgressBackup {
     NonogramDeck.gameId: ?nonogramSessions,
     LogicMinesDeck.gameId: ?logicMinesSessions,
     TakuzuDeck.gameId: ?takuzuSessions,
+    FutoshikiDeck.gameId: ?futoshikiSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -2534,6 +2546,7 @@ final class ProgressBackup {
     final nonogramSessions = <NonogramSession>[];
     final logicMinesSessions = <LogicMinesSession>[];
     final takuzuSessions = <TakuzuSession>[];
+    final futoshikiSessions = <FutoshikiSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -3235,6 +3248,10 @@ final class ProgressBackup {
         takuzuSessions.add(TakuzuSession.decode(value));
         continue;
       }
+      if (value['game'] == FutoshikiDeck.gameId) {
+        futoshikiSessions.add(FutoshikiSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -3525,6 +3542,7 @@ final class ProgressBackup {
       games.contains(NonogramDeck.gameId) ? nonogramSessions : null,
       games.contains(LogicMinesDeck.gameId) ? logicMinesSessions : null,
       games.contains(TakuzuDeck.gameId) ? takuzuSessions : null,
+      games.contains(FutoshikiDeck.gameId) ? futoshikiSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

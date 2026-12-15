@@ -148,6 +148,7 @@ import '../language/theme_search_session.dart';
 import '../logic/nonogram_session.dart';
 import '../logic/logic_mines_session.dart';
 import '../logic/takuzu_session.dart';
+import '../logic/futoshiki_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -312,4 +313,5 @@ abstract interface class ExpansionGameStore
         ThemeSearchStore,
         NonogramStore,
         LogicMinesStore,
-        TakuzuStore {}
+        TakuzuStore,
+        FutoshikiStore {}
