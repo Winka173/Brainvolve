@@ -1,0 +1,8 @@
+{"letterHiveTitle":{"en":"Letter Hive","vi":"Tổ ong chữ"},
+"letterHiveIntro":{"en":"Make words from the seven letters. Every word must use the yellow centre letter, and letters can be used more than once.","vi":"Ghép từ bằng bảy chữ cái. Mỗi từ phải có chữ màu vàng ở giữa, và một chữ có thể dùng nhiều lần."},
+"letterHiveResult":{"en":"Letter Hive complete","vi":"Đã xong Tổ ong chữ"},
+"letterHiveScope":{"en":"{hives} hives, {goal} words each, {minimum}+ letters","vi":"{hives} tổ, mỗi tổ {goal} từ, từ {minimum} chữ trở lên","meta":{"placeholders":{"hives":{"type":"int"},"goal":{"type":"int"},"minimum":{"type":"int"}}}},
+"letterHiveHint":{"en":"Every word must include {letter}.","vi":"Mỗi từ phải có chữ {letter}.","meta":{"placeholders":{"letter":{"type":"String"}}}},
+"letterHiveNoCentre":{"en":"That word is missing the centre letter {letter}.","vi":"Từ đó thiếu chữ ở giữa: {letter}.","meta":{"placeholders":{"letter":{"type":"String"}}}},
+"letterHiveCentre":{"en":"Centre letter {letter}","vi":"Chữ giữa {letter}","meta":{"placeholders":{"letter":{"type":"String"}}}},
+"letterHivePlay":{"en":"Make words that use the centre letter","vi":"Ghép từ có chữ ở giữa"}}

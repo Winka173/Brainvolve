@@ -8150,6 +8150,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _wordLadderSessions.discard(db, session));
 
   @override
+  Future<LetterHiveSession?> activeLetterHive() async =>
+      _letterHiveSessions.active(await _connect());
+
+  @override
+  Future<LetterHiveSession?> latestLetterHive() async =>
+      _letterHiveSessions.latest(await _connect());
+
+  @override
+  Future<LetterHiveSession> startLetterHive({
+    required int seed,
+    required LetterHiveTier tier,
+    required WordLanguage language,
+  }) => _transaction(
+    (db) => _letterHiveSessions.begin(
+      db,
+      (id) => LetterHiveSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        language: language,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<LetterHiveSession> saveLetterHive(
+    LetterHiveSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _letterHiveSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<LetterHiveSession> saveLetterHiveTime(
+    LetterHiveSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _letterHiveSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardLetterHive(LetterHiveSession session) =>
+      _transaction((db) => _letterHiveSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

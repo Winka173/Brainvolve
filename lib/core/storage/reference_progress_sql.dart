@@ -1048,6 +1048,12 @@ final _wordLadderSessions = _ReferenceSessions(
   const WordLadderConflict(),
 );
 
+final _letterHiveSessions = _ReferenceSessions(
+  LetterHiveDeck.gameId,
+  LetterHiveSession.decode,
+  const LetterHiveConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

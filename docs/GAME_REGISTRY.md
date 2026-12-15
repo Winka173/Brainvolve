@@ -1164,3 +1164,8 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### LAN20 Word Ladder
 
 - Climb from a start word to a target by changing one letter at a time, choosing the rung that gets closer from four options (real-word decoys that are no closer, or non-words); ladders are shortest paths in the Word Builder lexicon graph, checked by an independent breadth-first search. Word lists await native review (AUD-020). Validated over 600 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="lan21-letter-hive"></a>
+### LAN21 Letter Hive
+
+- Make words from seven letters, always using the centre letter and repeating letters freely; hives list exactly the allowed Word Builder lexicon words. Word lists await native review (AUD-020). Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.

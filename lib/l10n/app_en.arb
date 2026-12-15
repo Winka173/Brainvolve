@@ -11294,5 +11294,47 @@
   "wordLadderMissed": "Not that one. The right rung was added for you.",
   "wordLadderClimbed": "Ladder climbed without a slip!",
   "wordLadderReached": "Target reached.",
-  "wordLadderPlay": "Change one letter at a time to reach a word"
+  "wordLadderPlay": "Change one letter at a time to reach a word",
+  "letterHiveTitle": "Letter Hive",
+  "letterHiveIntro": "Make words from the seven letters. Every word must use the yellow centre letter, and letters can be used more than once.",
+  "letterHiveResult": "Letter Hive complete",
+  "letterHiveScope": "{hives} hives, {goal} words each, {minimum}+ letters",
+  "@letterHiveScope": {
+    "placeholders": {
+      "hives": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      },
+      "minimum": {
+        "type": "int"
+      }
+    }
+  },
+  "letterHiveHint": "Every word must include {letter}.",
+  "@letterHiveHint": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "letterHiveNoCentre": "That word is missing the centre letter {letter}.",
+  "@letterHiveNoCentre": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "letterHiveCentre": "Centre letter {letter}",
+  "@letterHiveCentre": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "letterHivePlay": "Make words that use the centre letter"
 }

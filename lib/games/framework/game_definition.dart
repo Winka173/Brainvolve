@@ -159,6 +159,7 @@ import '../language/word_guess_rules.dart';
 import '../language/four_groups_rules.dart';
 import '../language/brevity_rules.dart';
 import '../language/word_ladder_rules.dart';
+import '../language/letter_hive_rules.dart';
 
 enum SkillAxis {
   memory,
@@ -1839,6 +1840,16 @@ enum GameDefinition {
     secondary: {SkillAxis.problemSolving},
     generatorVersion: WordLadderDeck.generatorVersion,
     scoreVersion: WordLadderRun.scoreVersion,
+    cues: {GameCue.word},
+    dailyTraining: false,
+  ),
+  letterHive(
+    LetterHiveDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.language,
+    secondary: {SkillAxis.attention},
+    generatorVersion: LetterHiveDeck.generatorVersion,
+    scoreVersion: LetterHiveRun.scoreVersion,
     cues: {GameCue.word},
     dailyTraining: false,
   );

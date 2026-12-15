@@ -3538,5 +3538,13 @@
   "wordLadderMissed": "Chưa đúng. Bậc đúng đã được thêm giúp bạn.",
   "wordLadderClimbed": "Leo hết thang không sai bước nào!",
   "wordLadderReached": "Đã tới đích.",
-  "wordLadderPlay": "Đổi từng chữ một để tới từ đích"
+  "wordLadderPlay": "Đổi từng chữ một để tới từ đích",
+  "letterHiveTitle": "Tổ ong chữ",
+  "letterHiveIntro": "Ghép từ bằng bảy chữ cái. Mỗi từ phải có chữ màu vàng ở giữa, và một chữ có thể dùng nhiều lần.",
+  "letterHiveResult": "Đã xong Tổ ong chữ",
+  "letterHiveScope": "{hives} tổ, mỗi tổ {goal} từ, từ {minimum} chữ trở lên",
+  "letterHiveHint": "Mỗi từ phải có chữ {letter}.",
+  "letterHiveNoCentre": "Từ đó thiếu chữ ở giữa: {letter}.",
+  "letterHiveCentre": "Chữ giữa {letter}",
+  "letterHivePlay": "Ghép từ có chữ ở giữa"
 }

@@ -876,6 +876,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
       GameDefinition.fourGroups ||
       GameDefinition.brevity ||
       GameDefinition.wordLadder ||
+      GameDefinition.letterHive ||
       GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
       GameDefinition.taskSwitching => TaskSwitchingScreen(
         initialSeed: pick(SwitchingDeck.maxSeed),

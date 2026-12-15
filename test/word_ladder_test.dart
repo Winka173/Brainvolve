@@ -1,4 +1,3 @@
-import 'package:characters/characters.dart';
 import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/core/storage/progress_backup.dart';
 import 'package:cognivia/games/framework/game_definition.dart';
