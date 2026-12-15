@@ -172,6 +172,7 @@ import '../logic/ken_ken_rules.dart';
 import '../logic/star_battle_rules.dart';
 import '../logic/mate_in_one_rules.dart';
 import '../problem_solving/lights_out_rules.dart';
+import '../math/tile_merge_rules.dart';
 
 enum SkillAxis {
   memory,
@@ -1984,6 +1985,16 @@ enum GameDefinition {
     secondary: {SkillAxis.logic},
     generatorVersion: LightsOutDeck.generatorVersion,
     scoreVersion: lightsOutScoreVersion,
+    cues: {GameCue.shape},
+    dailyTraining: false,
+  ),
+  tileMerge(
+    TileMergeDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.math,
+    secondary: {SkillAxis.logic},
+    generatorVersion: TileMergeDeck.generatorVersion,
+    scoreVersion: tileMergeScoreVersion,
     cues: {GameCue.shape},
     dailyTraining: false,
   );

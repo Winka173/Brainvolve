@@ -3677,5 +3677,19 @@
   "lightsOutOut": "Đã hết lượt chạm.",
   "lightsOutOn": "đang sáng",
   "lightsOutOff": "đã tắt",
-  "lightsOutPlay": "Đảo đèn và đèn bên cạnh cho tới khi tắt hết"
+  "lightsOutPlay": "Đảo đèn và đèn bên cạnh cho tới khi tắt hết",
+  "tileMergeTitle": "Gộp số",
+  "tileMergeIntro": "Vuốt, dùng phím mũi tên hoặc nút mũi tên để trượt mọi ô. Hai ô bằng nhau gặp nhau sẽ gộp thành tổng của chúng. Đạt ô mục tiêu trước khi hết lượt. Sau mỗi lượt sẽ có ô mới xuất hiện ở chỗ trống.",
+  "tileMergeResult": "Đã xong Gộp số",
+  "tileMergeScope": "Đạt {target} trong {moves} lượt",
+  "tileMergeSummary": "Ô lớn nhất {best} sau {moves} lượt",
+  "tileMergeStatus": "Ô lớn nhất {best} · còn {moves} lượt",
+  "tileMergeReached": "Bạn đã đạt {target}!",
+  "tileMergeEnded": "Hết lượt. Ô lớn nhất: {best}.",
+  "tileMergeBoard": "Các ô theo hàng: {rows}",
+  "tileMergeUp": "Trượt lên",
+  "tileMergeDown": "Trượt xuống",
+  "tileMergeLeft": "Trượt trái",
+  "tileMergeRight": "Trượt phải",
+  "tileMergePlay": "Trượt và gộp các ô bằng nhau tới mục tiêu"
 }

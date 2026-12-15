@@ -250,6 +250,7 @@ import '../../games/logic/ken_ken_rules.dart';
 import '../../games/logic/star_battle_rules.dart';
 import '../../games/logic/mate_in_one_rules.dart';
 import '../../games/problem_solving/lights_out_rules.dart';
+import '../../games/math/tile_merge_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -329,6 +330,7 @@ import '../../games/logic/ken_ken_session.dart';
 import '../../games/logic/star_battle_session.dart';
 import '../../games/logic/mate_in_one_session.dart';
 import '../../games/problem_solving/lights_out_session.dart';
+import '../../games/math/tile_merge_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -551,6 +553,7 @@ final class ProgressBackup {
     Iterable<StarBattleSession>? starBattleSessions,
     Iterable<MateInOneSession>? mateInOneSessions,
     Iterable<LightsOutSession>? lightsOutSessions,
+    Iterable<TileMergeSession>? tileMergeSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -728,6 +731,7 @@ final class ProgressBackup {
          starBattleSessions,
          mateInOneSessions,
          lightsOutSessions,
+         tileMergeSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -902,6 +906,7 @@ final class ProgressBackup {
              starBattleSessions != null ||
              mateInOneSessions != null ||
              lightsOutSessions != null ||
+             tileMergeSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -1080,7 +1085,8 @@ final class ProgressBackup {
     Iterable<KenKenSession>? kenKenSessions,
     Iterable<StarBattleSession>? starBattleSessions,
     Iterable<MateInOneSession>? mateInOneSessions,
-    Iterable<LightsOutSession>? lightsOutSessions, {
+    Iterable<LightsOutSession>? lightsOutSessions,
+    Iterable<TileMergeSession>? tileMergeSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -1504,6 +1510,9 @@ final class ProgressBackup {
        lightsOutSessions = lightsOutSessions == null
            ? null
            : List.unmodifiable(lightsOutSessions),
+       tileMergeSessions = tileMergeSessions == null
+           ? null
+           : List.unmodifiable(tileMergeSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1844,6 +1853,7 @@ final class ProgressBackup {
     StarBattleDeck.gameId,
     MateInOneDeck.gameId,
     LightsOutDeck.gameId,
+    TileMergeDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -2032,6 +2042,7 @@ final class ProgressBackup {
   final List<StarBattleSession>? starBattleSessions;
   final List<MateInOneSession>? mateInOneSessions;
   final List<LightsOutSession>? lightsOutSessions;
+  final List<TileMergeSession>? tileMergeSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -2230,6 +2241,7 @@ final class ProgressBackup {
     StarBattleDeck.gameId: ?starBattleSessions,
     MateInOneDeck.gameId: ?mateInOneSessions,
     LightsOutDeck.gameId: ?lightsOutSessions,
+    TileMergeDeck.gameId: ?tileMergeSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -2625,6 +2637,7 @@ final class ProgressBackup {
     final starBattleSessions = <StarBattleSession>[];
     final mateInOneSessions = <MateInOneSession>[];
     final lightsOutSessions = <LightsOutSession>[];
+    final tileMergeSessions = <TileMergeSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -3354,6 +3367,10 @@ final class ProgressBackup {
         lightsOutSessions.add(LightsOutSession.decode(value));
         continue;
       }
+      if (value['game'] == TileMergeDeck.gameId) {
+        tileMergeSessions.add(TileMergeSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -3651,6 +3668,7 @@ final class ProgressBackup {
       games.contains(StarBattleDeck.gameId) ? starBattleSessions : null,
       games.contains(MateInOneDeck.gameId) ? mateInOneSessions : null,
       games.contains(LightsOutDeck.gameId) ? lightsOutSessions : null,
+      games.contains(TileMergeDeck.gameId) ? tileMergeSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

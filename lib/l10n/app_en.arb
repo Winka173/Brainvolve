@@ -11795,5 +11795,70 @@
   "lightsOutOut": "Out of presses.",
   "lightsOutOn": "on",
   "lightsOutOff": "off",
-  "lightsOutPlay": "Flip lights and their neighbours until all are off"
+  "lightsOutPlay": "Flip lights and their neighbours until all are off",
+  "tileMergeTitle": "Tile Merge",
+  "tileMergeIntro": "Swipe, use the arrow keys or the arrow buttons to slide every tile. Two equal tiles that meet merge into their sum. Reach the target tile before the moves run out. New tiles appear in empty cells after each move.",
+  "tileMergeResult": "Tile Merge complete",
+  "tileMergeScope": "Reach {target} within {moves} moves",
+  "@tileMergeScope": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      },
+      "moves": {
+        "type": "int"
+      }
+    }
+  },
+  "tileMergeSummary": "Best tile {best} in {moves} moves",
+  "@tileMergeSummary": {
+    "placeholders": {
+      "best": {
+        "type": "int"
+      },
+      "moves": {
+        "type": "int"
+      }
+    }
+  },
+  "tileMergeStatus": "Best tile {best} · {moves} moves left",
+  "@tileMergeStatus": {
+    "placeholders": {
+      "best": {
+        "type": "int"
+      },
+      "moves": {
+        "type": "int"
+      }
+    }
+  },
+  "tileMergeReached": "You made {target}!",
+  "@tileMergeReached": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "tileMergeEnded": "No more moves. Best tile: {best}.",
+  "@tileMergeEnded": {
+    "placeholders": {
+      "best": {
+        "type": "int"
+      }
+    }
+  },
+  "tileMergeBoard": "Tiles by row: {rows}",
+  "@tileMergeBoard": {
+    "placeholders": {
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "tileMergeUp": "Slide up",
+  "tileMergeDown": "Slide down",
+  "tileMergeLeft": "Slide left",
+  "tileMergeRight": "Slide right",
+  "tileMergePlay": "Slide and merge equal tiles to reach a target"
 }

@@ -8875,6 +8875,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _lightsOutSessions.discard(db, session));
 
   @override
+  Future<TileMergeSession?> activeTileMerge() async =>
+      _tileMergeSessions.active(await _connect());
+
+  @override
+  Future<TileMergeSession?> latestTileMerge() async =>
+      _tileMergeSessions.latest(await _connect());
+
+  @override
+  Future<TileMergeSession> startTileMerge({
+    required int seed,
+    required TileMergeTier tier,
+  }) => _transaction(
+    (db) => _tileMergeSessions.begin(
+      db,
+      (id) => TileMergeSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<TileMergeSession> saveTileMerge(
+    TileMergeSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _tileMergeSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<TileMergeSession> saveTileMergeTime(
+    TileMergeSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _tileMergeSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardTileMerge(TileMergeSession session) =>
+      _transaction((db) => _tileMergeSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

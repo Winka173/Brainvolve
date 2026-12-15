@@ -18,7 +18,7 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 148,
+    "implementedPremiumGamesAwaitingAccess": 149,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -1946,6 +1946,18 @@
       "generatorVersion": 1,
       "scoreVersion": 1,
       "proceduralDecksValidated": 1240
+    },
+    {
+      "id": "MAT21",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "expansion": true,
+      "source": "lib/games/math/tile_merge_screen.dart",
+      "evidence": "GAME_REGISTRY.md#mat21-tile-merge",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 300
     }
   ],
   "verification": {

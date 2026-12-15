@@ -1229,3 +1229,8 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### PRB16 Lights Out
 
 - Press lights to flip them and their neighbours until all are off on 3 x 3 to 5 x 5 boards, within a press limit; boards are scrambled from dark so they are solvable, and the fewest presses (light chasing) are checked against brute force on boards up to 4 x 4. Undo and restart. Validated over 1240 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="mat21-tile-merge"></a>
+### MAT21 Tile Merge
+
+- A short 2048: slide and merge equal tiles to reach 128, 256 or 512 within a move limit; new tiles come from the seed so runs replay exactly. Swipe, arrow keys or arrow buttons; merges are checked against an independent implementation. Validated over 300 seeded decks in tests. Access: premium, locked. Not production accepted.

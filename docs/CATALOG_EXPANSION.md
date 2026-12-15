@@ -22,3 +22,4 @@ The owner approved growing the catalog past the 155 games in `COGNIVIA_MASTER_PR
 | LOG28 Star Places | Logic |
 | LOG29 Mate in One | Logic |
 | PRB16 Lights Out | Problem solving |
+| MAT21 Tile Merge | Math |

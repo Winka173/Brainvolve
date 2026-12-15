@@ -252,6 +252,7 @@ import '../../games/logic/ken_ken_rules.dart';
 import '../../games/logic/star_battle_rules.dart';
 import '../../games/logic/mate_in_one_rules.dart';
 import '../../games/problem_solving/lights_out_rules.dart';
+import '../../games/math/tile_merge_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -331,6 +332,7 @@ import '../../games/logic/ken_ken_session.dart';
 import '../../games/logic/star_battle_session.dart';
 import '../../games/logic/mate_in_one_session.dart';
 import '../../games/problem_solving/lights_out_session.dart';
+import '../../games/math/tile_merge_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -712,6 +714,7 @@ final class MemorySqlStore
       starBattleSessions: await _starBattleSessions.export(db),
       mateInOneSessions: await _mateInOneSessions.export(db),
       lightsOutSessions: await _lightsOutSessions.export(db),
+      tileMergeSessions: await _tileMergeSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -1608,6 +1611,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<LightsOutSession>,
     );
+    final tileMerge = await _tileMergeSessions.restore(
+      db,
+      backup.tileMergeSessions,
+      mode,
+      _shouldAdvanceOrdered<TileMergeSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1958,6 +1967,7 @@ final class MemorySqlStore
       starBattle,
       mateInOne,
       lightsOut,
+      tileMerge,
       dual,
       assessment,
     ];

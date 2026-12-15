@@ -1126,6 +1126,12 @@ final _lightsOutSessions = _ReferenceSessions(
   const LightsOutConflict(),
 );
 
+final _tileMergeSessions = _ReferenceSessions(
+  TileMergeDeck.gameId,
+  TileMergeSession.decode,
+  const TileMergeConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
