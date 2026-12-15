@@ -196,29 +196,35 @@ final class WordGridDeck {
 
 enum WordGridTrace { accepted, tooShort, repeated, unknown, invalid }
 
-/// Actions: `t` + comma-separated cell indices traces a word, `>` advances.
+/// Single-character actions, so a session stores them as one string: a cell
+/// letter ('A' is cell 0) extends the pending trace, [submitAction] checks
+/// it, [finishAction] ends the board and [advanceAction] moves on.
 final class WordGridRun implements RoundRun {
   WordGridRun(this.deck, this.tier);
 
   static const scoreVersion = 1;
   static const advanceAction = ChoiceRun.advanceAction;
-  static const finishAction = 'f';
-  static String traceAction(List<int> path) => 't${path.join(',')}';
+  static const submitAction = '.';
+  static const finishAction = '!';
+  static String cellAction(int cell) => String.fromCharCode(65 + cell);
 
-  /// Bounds the replayable history.
-  static const maxTracesPerBoard = 40;
+  /// Bounds the replayable history per board.
+  static const maxTracesPerBoard = 30;
 
   final WordGridDeck deck;
   final WordGridTier tier;
   final _found = <Set<String>>[];
+  final _pending = <int>[];
   var _round = 0;
   var _traces = 0;
   var _reviewing = false;
   WordGridTrace? lastTrace;
 
   WordGridBoard get board => deck.boards[_round];
+  List<int> get pending => List.unmodifiable(_pending);
   Set<String> get found =>
       Set.unmodifiable(_round < _found.length ? _found[_round] : const {});
+  int get foundTotal => _found.fold(0, (sum, words) => sum + words.length);
 
   @override
   int get round => _round;
@@ -241,13 +247,19 @@ final class WordGridRun implements RoundRun {
 
   @override
   bool canApply(String action) {
+    if (action.length != 1) return false;
     if (action == advanceAction) return reviewing && !complete;
     if (reviewing) return false;
     if (action == finishAction) return true;
-    if (!action.startsWith('t') || _traces >= maxTracesPerBoard) return false;
-    final parts = action.substring(1).split(',');
-    return parts.isNotEmpty &&
-        parts.every((p) => int.tryParse(p) != null && '${int.parse(p)}' == p);
+    if (action == submitAction) {
+      return _pending.isNotEmpty && _traces < maxTracesPerBoard;
+    }
+    final cell = action.codeUnitAt(0) - 65;
+    if (cell < 0 || cell >= board.letters.length) return false;
+    // The pending trace must stay a valid path of touching, unused cells.
+    return !_pending.contains(cell) &&
+        (_pending.isEmpty || board.adjacent(_pending.last, cell)) &&
+        _pending.length < board.letters.length;
   }
 
   @override
@@ -260,14 +272,16 @@ final class WordGridRun implements RoundRun {
       case advanceAction:
         _round++;
         _traces = 0;
+        _pending.clear();
         _reviewing = false;
         lastTrace = null;
       case finishAction:
+        _pending.clear();
         _reviewing = true;
-      default:
+      case submitAction:
         _traces++;
-        final path = action.substring(1).split(',').map(int.parse).toList();
-        final word = board.spell(path);
+        final word = board.spell(_pending);
+        _pending.clear();
         lastTrace = word == null
             ? WordGridTrace.invalid
             : word.characters.length < tier.minimum
@@ -279,6 +293,8 @@ final class WordGridRun implements RoundRun {
             : WordGridTrace.unknown;
         if (lastTrace == WordGridTrace.accepted) _found[_round].add(word!);
         if (_traces >= maxTracesPerBoard) _reviewing = true;
+      default:
+        _pending.add(action.codeUnitAt(0) - 65);
     }
     return true;
   }
