@@ -5,6 +5,7 @@ import '../framework/choice_training_screen.dart';
 import 'tower_hanoi_rules.dart';
 import 'tower_hanoi_session.dart';
 import '../../core/design/motion.dart';
+import '../../core/design/finite_motion.dart';
 
 class TowerOfHanoiScreen extends StatelessWidget {
   const TowerOfHanoiScreen({
@@ -62,6 +63,8 @@ class _HanoiBoardState extends State<_HanoiBoard> {
   bool _illegal = false;
   int? _landed;
   var _landTick = 0;
+  var _flying = false;
+  final _pegKeys = List.generate(3, (_) => GlobalKey());
 
   void _pick(int column) {
     final run = widget.run;
@@ -79,13 +82,43 @@ class _HanoiBoardState extends State<_HanoiBoard> {
       setState(() => _illegal = true);
       return;
     }
+    final pegBox =
+        _pegKeys[source].currentContext?.findRenderObject() as RenderBox?;
+    final from = pegBox != null && pegBox.hasSize
+        ? pegBox.localToGlobal(Offset(pegBox.size.width / 2, 20))
+        : null;
+    final disk = run.pegs[source].isEmpty ? 1 : run.pegs[source].last;
     setState(() {
       _selected = null;
       _illegal = false;
       _landed = column;
-      _landTick++;
+      _flying = from != null && Motion.celebrate(context);
     });
     widget.act?.call(HanoiRun.command(source, column));
+    if (from == null) return;
+    // The disk travels over the pegs in an arc, then drops onto its peg.
+    flyTo(
+      context,
+      target: _pegKeys[column],
+      from: from,
+      duration: const Duration(milliseconds: 420),
+      child: Container(
+        width: 28 + 8.0 * disk,
+        height: 16,
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.primary,
+          borderRadius: BorderRadius.circular(5),
+        ),
+      ),
+      onArrive: () {
+        if (mounted) {
+          setState(() {
+            _flying = false;
+            _landTick++;
+          });
+        }
+      },
+    );
   }
 
   @override
@@ -201,6 +234,7 @@ class _HanoiBoardState extends State<_HanoiBoard> {
             ),
             const SizedBox(height: 6),
             SizedBox(
+              key: _pegKeys[index],
               height: 128,
               child: LayoutBuilder(
                 builder: (context, bounds) => Stack(
@@ -226,6 +260,10 @@ class _HanoiBoardState extends State<_HanoiBoard> {
                           _DiskMotion(
                             // The top disk lifts while its peg is chosen and
                             // drops in with a bounce on its new peg.
+                            hidden:
+                                _flying &&
+                                _landed == index &&
+                                disk == disks.last,
                             lifted: selected && disk == disks.last,
                             landing: _landed == index && disk == disks.last
                                 ? _landTick
@@ -270,8 +308,10 @@ class _DiskMotion extends StatelessWidget {
     required this.lifted,
     required this.landing,
     required this.child,
+    this.hidden = false,
   });
 
+  final bool hidden;
   final bool lifted;
   final int? landing;
   final Widget child;
@@ -279,6 +319,7 @@ class _DiskMotion extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (Motion.still(context)) return child;
+    if (hidden) return Opacity(opacity: 0, child: child);
     final lift = AnimatedSlide(
       offset: Offset(0, lifted ? -.8 : 0),
       duration: Motion.of(context, MotionToken.fastSpatial),

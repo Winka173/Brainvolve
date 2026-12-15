@@ -33,6 +33,10 @@ class WaterTube extends StatelessWidget {
     Icons.square_rounded,
     Icons.star_rounded,
   ];
+
+  /// The colour drawn for water [color].
+  static Color pigment(int color) => _pigments[color % _pigments.length];
+
   static const _pigments = [
     Color(0xff9f314a),
     Color(0xff245f9a),

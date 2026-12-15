@@ -52,6 +52,7 @@ class _WaterSortScreenState
   WaterRun? _run;
   int? _selected;
   ({int from, int to})? _pour;
+  final _tubeKeys = <int, GlobalKey>{};
   var _pourTick = 0;
   _Notice? _notice;
   int _transferred = 0;
@@ -578,9 +579,15 @@ class _WaterSortScreenState
               children: [
                 for (final (index, tube) in board.tubes.indexed)
                   _PourTilt(
-                    key: ValueKey('pour-$index'),
+                    key: _tubeKeys.putIfAbsent(index, GlobalKey.new),
                     tick: _pour?.from == index ? _pourTick : null,
                     toRight: (_pour?.to ?? 0) > index,
+                    target: _pour?.from == index ? _tubeKeys[_pour!.to] : null,
+                    color:
+                        _pour?.from == index &&
+                            board.tubes[_pour!.to].isNotEmpty
+                        ? WaterTube.pigment(board.tubes[_pour!.to].last)
+                        : null,
                     child: SizedBox(
                       width: width,
                       // Drag one tube onto another to pour; taps still work.
@@ -756,11 +763,17 @@ class _PourTilt extends StatelessWidget {
     required this.tick,
     required this.toRight,
     required this.child,
+    this.target,
+    this.color,
   });
 
   final int? tick;
   final bool toRight;
   final Widget child;
+
+  /// The receiving tube, for drawing the stream of water into it.
+  final GlobalKey? target;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -771,6 +784,18 @@ class _PourTilt extends StatelessWidget {
       duration: const Duration(milliseconds: 520),
       builder: (context, t, child) {
         final arc = math.sin(t * math.pi);
+        final stream = target, colour = color;
+        if (stream != null && colour != null) {
+          child = CustomPaint(
+            foregroundPainter: _Stream(
+              from: context,
+              to: stream,
+              colour: colour,
+              t: t,
+            ),
+            child: child,
+          );
+        }
         return Transform.translate(
           offset: Offset(0, -16 * arc),
           child: Transform.rotate(
@@ -783,4 +808,54 @@ class _PourTilt extends StatelessWidget {
       child: child,
     );
   }
+}
+
+/// The stream of water: from the tipped tube's mouth, a curve falling into
+/// the receiving tube, thickest mid-pour.
+class _Stream extends CustomPainter {
+  _Stream({
+    required this.from,
+    required this.to,
+    required this.colour,
+    required this.t,
+  });
+
+  final BuildContext from;
+  final GlobalKey to;
+  final Color colour;
+  final double t;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final source = from.findRenderObject() as RenderBox?;
+    final target = to.currentContext?.findRenderObject() as RenderBox?;
+    if (source == null ||
+        target == null ||
+        !source.attached ||
+        !target.attached ||
+        t < .2 ||
+        t > .85) {
+      return;
+    }
+    final mouth = Offset(size.width / 2, 0);
+    final landing = source.globalToLocal(
+      target.localToGlobal(Offset(target.size.width / 2, 10)),
+    );
+    final flow = math.sin((t - .2) / .65 * math.pi);
+    final control = Offset((mouth.dx + landing.dx) / 2, mouth.dy - 30);
+    final path = Path()
+      ..moveTo(mouth.dx, mouth.dy)
+      ..quadraticBezierTo(control.dx, control.dy, landing.dx, landing.dy);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = colour.withValues(alpha: .9)
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = 2 + 5 * flow,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_Stream old) => old.t != t;
 }
