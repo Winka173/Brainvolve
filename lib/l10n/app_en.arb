@@ -11257,5 +11257,42 @@
       }
     }
   },
-  "brevityPlay": "Tap the word a sentence does not need"
+  "brevityPlay": "Tap the word a sentence does not need",
+  "wordLadderTitle": "Word Ladder",
+  "wordLadderIntro": "Climb from the start word to the target word by changing one letter at a time. Every rung must be a real word: pick the one that gets you closer.",
+  "wordLadderResult": "Word Ladder complete",
+  "wordLadderScope": "{ladders} ladders, {steps} rungs each",
+  "@wordLadderScope": {
+    "placeholders": {
+      "ladders": {
+        "type": "int"
+      },
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "wordLadderGoal": "Reach {word}: {count, plural, =1{1 rung left} other{{count} rungs left}}",
+  "@wordLadderGoal": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wordLadderNext": "Change one letter of {word}",
+  "@wordLadderNext": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "wordLadderMissed": "Not that one. The right rung was added for you.",
+  "wordLadderClimbed": "Ladder climbed without a slip!",
+  "wordLadderReached": "Target reached.",
+  "wordLadderPlay": "Change one letter at a time to reach a word"
 }

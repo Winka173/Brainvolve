@@ -8092,6 +8092,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _brevitySessions.discard(db, session));
 
   @override
+  Future<WordLadderSession?> activeWordLadder() async =>
+      _wordLadderSessions.active(await _connect());
+
+  @override
+  Future<WordLadderSession?> latestWordLadder() async =>
+      _wordLadderSessions.latest(await _connect());
+
+  @override
+  Future<WordLadderSession> startWordLadder({
+    required int seed,
+    required WordLadderTier tier,
+    required WordLanguage language,
+  }) => _transaction(
+    (db) => _wordLadderSessions.begin(
+      db,
+      (id) => WordLadderSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        language: language,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<WordLadderSession> saveWordLadder(
+    WordLadderSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _wordLadderSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<WordLadderSession> saveWordLadderTime(
+    WordLadderSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _wordLadderSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardWordLadder(WordLadderSession session) =>
+      _transaction((db) => _wordLadderSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

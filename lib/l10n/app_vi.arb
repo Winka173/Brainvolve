@@ -3528,5 +3528,15 @@
   "brevityWrong": "Chưa đúng. Từ màu xanh mới là từ thừa.",
   "brevityWord": "Từ {number}: {word}",
   "brevityTrimmed": "Câu gọn: {sentence}",
-  "brevityPlay": "Chạm vào từ thừa trong câu"
+  "brevityPlay": "Chạm vào từ thừa trong câu",
+  "wordLadderTitle": "Thang chữ",
+  "wordLadderIntro": "Đi từ từ đầu tới từ đích, mỗi bước chỉ đổi một chữ cái. Mỗi bậc phải là một từ có nghĩa: chọn từ đưa bạn đến gần đích hơn.",
+  "wordLadderResult": "Đã xong Thang chữ",
+  "wordLadderScope": "{ladders} thang, mỗi thang {steps} bậc",
+  "wordLadderGoal": "Tới {word}: còn {count} bậc",
+  "wordLadderNext": "Đổi một chữ của {word}",
+  "wordLadderMissed": "Chưa đúng. Bậc đúng đã được thêm giúp bạn.",
+  "wordLadderClimbed": "Leo hết thang không sai bước nào!",
+  "wordLadderReached": "Đã tới đích.",
+  "wordLadderPlay": "Đổi từng chữ một để tới từ đích"
 }

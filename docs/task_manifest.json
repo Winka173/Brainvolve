@@ -18,7 +18,7 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 134,
+    "implementedPremiumGamesAwaitingAccess": 135,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -1778,6 +1778,18 @@
       "generatorVersion": 1,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000
+    },
+    {
+      "id": "LAN20",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "expansion": true,
+      "source": "lib/games/language/word_ladder_screen.dart",
+      "evidence": "GAME_REGISTRY.md#lan20-word-ladder",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 600
     }
   ],
   "verification": {

@@ -158,6 +158,7 @@ import '../language/word_grid_rules.dart';
 import '../language/word_guess_rules.dart';
 import '../language/four_groups_rules.dart';
 import '../language/brevity_rules.dart';
+import '../language/word_ladder_rules.dart';
 
 enum SkillAxis {
   memory,
@@ -1830,6 +1831,16 @@ enum GameDefinition {
     cues: {GameCue.word},
     dailyTraining: false,
     authoredContent: true,
+  ),
+  wordLadder(
+    WordLadderDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.language,
+    secondary: {SkillAxis.problemSolving},
+    generatorVersion: WordLadderDeck.generatorVersion,
+    scoreVersion: WordLadderRun.scoreVersion,
+    cues: {GameCue.word},
+    dailyTraining: false,
   );
 
   const GameDefinition(

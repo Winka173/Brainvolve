@@ -1159,3 +1159,8 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### LAN19 Brevity
 
 - Tap the one word a sentence does not need; the word is struck through and the shorter sentence shown. 20 authored sentences per language await native review (AUD-020). Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="lan20-word-ladder"></a>
+### LAN20 Word Ladder
+
+- Climb from a start word to a target by changing one letter at a time, choosing the rung that gets closer from four options (real-word decoys that are no closer, or non-words); ladders are shortest paths in the Word Builder lexicon graph, checked by an independent breadth-first search. Word lists await native review (AUD-020). Validated over 600 seeded decks in tests. Access: premium, locked. Not production accepted.

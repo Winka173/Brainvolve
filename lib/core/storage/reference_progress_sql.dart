@@ -1042,6 +1042,12 @@ final _brevitySessions = _ReferenceSessions(
   const BrevityConflict(),
 );
 
+final _wordLadderSessions = _ReferenceSessions(
+  WordLadderDeck.gameId,
+  WordLadderSession.decode,
+  const WordLadderConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
