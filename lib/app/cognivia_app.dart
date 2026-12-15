@@ -884,6 +884,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
       GameDefinition.takuzu ||
       GameDefinition.futoshiki ||
       GameDefinition.skyscrapers ||
+      GameDefinition.akari ||
       GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
       GameDefinition.taskSwitching => TaskSwitchingScreen(
         initialSeed: pick(SwitchingDeck.maxSeed),

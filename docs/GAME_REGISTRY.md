@@ -1204,3 +1204,8 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### LOG25 Skyscrapers
 
 - Place heights once per row and column on 4 x 4 or 5 x 5 grids so the edge numbers match how many buildings are seen; Advanced thins the edge clues; every puzzle has one answer (checked by an independent row-permutation search). Number pad input. Validated over 600 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="log26-light-up"></a>
+### LOG26 Light Up
+
+- Akari on 5 x 5 to 7 x 7 grids: place bulbs so every white cell is lit, no bulb shines on another and numbered walls touch that many bulbs; wall numbers are dropped only while the answer stays unique (solver plus brute force on small boards). Lit cells glow as bulbs are placed. Validated over 1000 seeded decks in tests. Access: premium, locked. Not production accepted.

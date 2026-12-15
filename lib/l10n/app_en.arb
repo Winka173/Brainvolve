@@ -540,7 +540,7 @@
   "numberRecallTotals": "{hits} of {total} digits correct · {perfect} of {rounds} exact rounds",
   "@numberRecallTotals": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"},"perfect":{"type":"int"},"rounds":{"type":"int"}}},
   "gamePremiumLocked": "Premium · Locked",
-  "gamePremiumUnavailable": "This game is part of Cognivia Premium. The 25 free games stay open to everyone.",
+  "gamePremiumUnavailable": "This game is part of Brainvolve Premium. The 25 free games stay open to everyone.",
   "gameBackToLibrary": "Back to games",
   "objectRecallTitle": "Object Recall",
   "objectRecallPlay": "Play Object Recall",
@@ -614,7 +614,7 @@
   "taskSwitchingResult": "Task Switching results",
   "taskSwitchingBreakdown": "Rule changed: {switchCorrect}/{switchTotal} correct · Same rule: {repeatCorrect}/{repeatTotal} correct",
   "@taskSwitchingBreakdown": {"placeholders":{"switchCorrect":{"type":"int"},"switchTotal":{"type":"int"},"repeatCorrect":{"type":"int"},"repeatTotal":{"type":"int"}}},
-  "brand": "Cognivia",
+  "brand": "Brainvolve",
   "language": "Language",
   "english": "English",
   "vietnamese": "Tiếng Việt",
@@ -10633,7 +10633,7 @@
   "homeToday": "Today",
   "homeTodayIntro": "A short set of games picked for today, a few minutes each.",
   "homeProgress": "Your progress",
-  "premiumTitle": "Cognivia Premium",
+  "premiumTitle": "Brainvolve Premium",
   "premiumHeadline": "Unlock all 155 games",
   "premiumIntro": "Premium adds 130 more games across all ten skills to the 25 free ones.",
   "premiumBenefitGames": "130 more games, from Number Recall to Control Center",
@@ -10867,7 +10867,7 @@
   },
   "premiumFreeStays": "The 25 free games stay free: no ads, no daily limits and no account.",
   "resultShare": "Share",
-  "resultShareText": "I scored {points}/100 in {game} on Cognivia (in-app score).",
+  "resultShareText": "I scored {points}/100 in {game} on Brainvolve (in-app score).",
   "@resultShareText": {
     "placeholders": {
       "game": {
@@ -10958,7 +10958,7 @@
   "choiceMarkYours": "Your answer",
   "settingsGameMusic": "Music while playing",
   "settingsGameMusicHelp": "A quiet loop for each group of skills. Off by default.",
-  "mascotLabel": "Dot, the Cognivia mascot",
+  "mascotLabel": "Dot, the Brainvolve mascot",
   "mascotSay1": "Hi! Ready for a quick game?",
   "mascotSay2": "Three games a day is plenty.",
   "mascotSay3": "You're doing great.",
@@ -10967,12 +10967,12 @@
   "mascotSay6": "Whee!",
   "mascotEmptySign": "Play your first game!",
   "settingsCredits": "Credits",
-  "creditsIntro": "Cognivia uses these works by other creators. Thank you!",
+  "creditsIntro": "Brainvolve uses these works by other creators. Thank you!",
   "creditsAnimations": "Animations (Rive)",
   "creditsSounds": "Sounds and music",
   "creditsFonts": "Fonts",
   "creditsArt": "Illustrations",
-  "creditsArtBody": "Game and skill illustrations were generated for Cognivia with OpenAI image generation through Codex CLI, from no third-party images.",
+  "creditsArtBody": "Game and skill illustrations were generated for Brainvolve with OpenAI image generation through Codex CLI, from no third-party images.",
   "wordGridTitle": "Word Grid",
   "wordGridIntro": "Drag through touching letters, across or diagonally, to spell words. Each letter can be used once per word. Find enough words on every board.",
   "wordGridResult": "Word Grid complete",
@@ -11608,5 +11608,21 @@
       }
     }
   },
-  "skyscrapersPlay": "Place buildings so the edge counts are right"
+  "skyscrapersPlay": "Place buildings so the edge counts are right",
+  "akariTitle": "Light Up",
+  "akariIntro": "Place bulbs so every white cell is lit. A bulb lights its row and column until a black cell. No bulb may shine on another bulb, and a black cell with a number touches exactly that many bulbs. Tap once for a bulb, again for a no-bulb dot, again to clear.",
+  "akariResult": "Light Up complete",
+  "akariPrompt": "Light every white cell.",
+  "akariWall": "black cell",
+  "akariWallNumber": "black cell {count}",
+  "@akariWallNumber": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "akariBulb": "bulb",
+  "akariDot": "no bulb",
+  "akariPlay": "Place bulbs to light every white cell"
 }

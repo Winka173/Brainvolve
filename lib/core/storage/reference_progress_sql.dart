@@ -1096,6 +1096,12 @@ final _skyscrapersSessions = _ReferenceSessions(
   const SkyscrapersConflict(),
 );
 
+final _akariSessions = _ReferenceSessions(
+  AkariDeck.gameId,
+  AkariSession.decode,
+  const AkariConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

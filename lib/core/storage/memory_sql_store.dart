@@ -247,6 +247,7 @@ import '../../games/logic/logic_mines_rules.dart';
 import '../../games/logic/takuzu_rules.dart';
 import '../../games/logic/futoshiki_rules.dart';
 import '../../games/logic/skyscrapers_rules.dart';
+import '../../games/logic/akari_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -321,6 +322,7 @@ import '../../games/logic/logic_mines_session.dart';
 import '../../games/logic/takuzu_session.dart';
 import '../../games/logic/futoshiki_session.dart';
 import '../../games/logic/skyscrapers_session.dart';
+import '../../games/logic/akari_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -697,6 +699,7 @@ final class MemorySqlStore
       takuzuSessions: await _takuzuSessions.export(db),
       futoshikiSessions: await _futoshikiSessions.export(db),
       skyscrapersSessions: await _skyscrapersSessions.export(db),
+      akariSessions: await _akariSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -1563,6 +1566,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<SkyscrapersSession>,
     );
+    final akari = await _akariSessions.restore(
+      db,
+      backup.akariSessions,
+      mode,
+      _shouldAdvanceOrdered<AkariSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1908,6 +1917,7 @@ final class MemorySqlStore
       takuzu,
       futoshiki,
       skyscrapers,
+      akari,
       dual,
       assessment,
     ];

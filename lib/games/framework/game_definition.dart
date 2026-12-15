@@ -167,6 +167,7 @@ import '../logic/logic_mines_rules.dart';
 import '../logic/takuzu_rules.dart';
 import '../logic/futoshiki_rules.dart';
 import '../logic/skyscrapers_rules.dart';
+import '../logic/akari_rules.dart';
 
 enum SkillAxis {
   memory,
@@ -1929,6 +1930,16 @@ enum GameDefinition {
     secondary: {SkillAxis.spatial},
     generatorVersion: SkyscrapersDeck.generatorVersion,
     scoreVersion: skyscrapersScoreVersion,
+    cues: {GameCue.shape},
+    dailyTraining: false,
+  ),
+  akari(
+    AkariDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.logic,
+    secondary: {SkillAxis.spatial},
+    generatorVersion: AkariDeck.generatorVersion,
+    scoreVersion: akariScoreVersion,
     cues: {GameCue.shape},
     dailyTraining: false,
   );

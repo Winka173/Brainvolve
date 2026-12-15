@@ -44,20 +44,20 @@ Schema v15 adds a `mode_runs` table that keeps one open run per seeded mode: the
 <!-- mode-matrix:start -->
 | Mode | Runs today | Compatible games | Not compatible |
 | --- | --- | --- | --- |
-| dailyTraining | Yes | 9 | 159 games; see the rule |
-| quickTraining | Yes | 168 | None |
-| deepTraining | Yes | 168 | None |
-| skillFocus | Yes | 168 | None |
-| freePlay | Yes | 168 | None |
-| endless | Yes | 147 | 21 games; see the rule |
-| zen | Yes | 167 | SPD01 |
-| timeAttack | Yes | 24 | 144 games; see the rule |
-| dailyChallenge | Yes | 168 | None |
-| weeklyChallenge | Yes | 168 | None |
-| brainMarathon | Yes | 168 | None |
-| personalBest | Yes | 168 | None |
-| assessment | Yes | 1 | 167 games; see the rule |
-| campaign | Yes | 168 | None |
-| practice | Yes | 168 | None |
-| localDuel | Yes | 168 | None |
+| dailyTraining | Yes | 9 | 160 games; see the rule |
+| quickTraining | Yes | 169 | None |
+| deepTraining | Yes | 169 | None |
+| skillFocus | Yes | 169 | None |
+| freePlay | Yes | 169 | None |
+| endless | Yes | 148 | 21 games; see the rule |
+| zen | Yes | 168 | SPD01 |
+| timeAttack | Yes | 24 | 145 games; see the rule |
+| dailyChallenge | Yes | 169 | None |
+| weeklyChallenge | Yes | 169 | None |
+| brainMarathon | Yes | 169 | None |
+| personalBest | Yes | 169 | None |
+| assessment | Yes | 1 | 168 games; see the rule |
+| campaign | Yes | 169 | None |
+| practice | Yes | 169 | None |
+| localDuel | Yes | 169 | None |
 <!-- mode-matrix:end -->

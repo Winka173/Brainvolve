@@ -1,0 +1,9 @@
+{"akariTitle":{"en":"Light Up","vi":"Thắp đèn"},
+"akariIntro":{"en":"Place bulbs so every white cell is lit. A bulb lights its row and column until a black cell. No bulb may shine on another bulb, and a black cell with a number touches exactly that many bulbs. Tap once for a bulb, again for a no-bulb dot, again to clear.","vi":"Đặt bóng đèn sao cho mọi ô trắng đều được chiếu sáng. Một bóng chiếu sáng cả hàng và cột của nó cho tới ô đen. Không bóng nào được chiếu vào bóng khác, và ô đen có số thì chạm đúng chừng ấy bóng. Chạm một lần để đặt bóng, lần nữa để chấm ô không có bóng, lần nữa để xóa."},
+"akariResult":{"en":"Light Up complete","vi":"Đã xong Thắp đèn"},
+"akariPrompt":{"en":"Light every white cell.","vi":"Chiếu sáng mọi ô trắng."},
+"akariWall":{"en":"black cell","vi":"ô đen"},
+"akariWallNumber":{"en":"black cell {count}","vi":"ô đen số {count}","args":["count"]},
+"akariBulb":{"en":"bulb","vi":"bóng đèn"},
+"akariDot":{"en":"no bulb","vi":"không có bóng"},
+"akariPlay":{"en":"Place bulbs to light every white cell","vi":"Đặt đèn chiếu sáng mọi ô trắng"}}

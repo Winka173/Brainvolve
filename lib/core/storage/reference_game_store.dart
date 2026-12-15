@@ -8601,6 +8601,59 @@ mixin _ReferenceGameStore
       _transaction((db) => _skyscrapersSessions.discard(db, session));
 
   @override
+  Future<AkariSession?> activeAkari() async =>
+      _akariSessions.active(await _connect());
+
+  @override
+  Future<AkariSession?> latestAkari() async =>
+      _akariSessions.latest(await _connect());
+
+  @override
+  Future<AkariSession> startAkari({
+    required int seed,
+    required AkariTier tier,
+  }) => _transaction(
+    (db) => _akariSessions.begin(
+      db,
+      (id) => AkariSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<AkariSession> saveAkari(
+    AkariSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _akariSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<AkariSession> saveAkariTime(AkariSession previous, int activeMs) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _akariSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardAkari(AkariSession session) =>
+      _transaction((db) => _akariSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 
