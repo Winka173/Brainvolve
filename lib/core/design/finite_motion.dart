@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/physics.dart';
 import 'motion.dart';
 
 /// A gentle float of a few pixels that plays three times and stops, so
@@ -598,4 +599,65 @@ class _DecorPainter extends CustomPainter {
   @override
   bool shouldRepaint(_DecorPainter old) =>
       old.shift != shift || old.dark != dark;
+}
+
+/// Drifts against the page's scrolling (up to 12 px) and springs back when
+/// the scrolling stops, like something sitting loosely on the page.
+class ScrollSway extends StatefulWidget {
+  const ScrollSway({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<ScrollSway> createState() => _ScrollSwayState();
+}
+
+class _ScrollSwayState extends State<ScrollSway>
+    with SingleTickerProviderStateMixin {
+  late final _sway = AnimationController.unbounded(vsync: this);
+  ScrollPosition? _position;
+  double? _last;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final position = Scrollable.maybeOf(context)?.position;
+    if (position == _position) return;
+    _position?.removeListener(_onScroll);
+    _position = position?..addListener(_onScroll);
+    _last = position?.pixels;
+  }
+
+  void _onScroll() {
+    final position = _position;
+    if (position == null || Motion.still(context)) return;
+    final delta = position.pixels - (_last ?? position.pixels);
+    _last = position.pixels;
+    _sway.value = (_sway.value - delta * .35).clamp(-12, 12);
+    _sway.animateWith(
+      SpringSimulation(
+        const SpringDescription(mass: 1, stiffness: 300, damping: 18),
+        _sway.value,
+        0,
+        0,
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _position?.removeListener(_onScroll);
+    _sway.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _sway,
+    builder: (context, child) => Transform.translate(
+      offset: Offset(0, _sway.value),
+      child: Transform.rotate(angle: _sway.value * .01, child: child),
+    ),
+    child: widget.child,
+  );
 }

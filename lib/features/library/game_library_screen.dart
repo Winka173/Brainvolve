@@ -357,7 +357,10 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                                     child: i >= games.length
                                         ? const SizedBox.shrink()
                                         : _Entrance(
-                                            key: ValueKey('$filterKey#$i'),
+                                            key: ValueKey(
+                                              '$filterKey#${games[i].id}',
+                                            ),
+                                            id: games[i].id,
                                             order: i - start + start ~/ columns,
                                             child: RepaintBoundary(
                                               child: PressScale(
@@ -705,18 +708,79 @@ class _Shelf extends StatelessWidget {
   }
 }
 
-/// A card slides up and fades in, a little after the cards before it,
-/// whenever the filters change.
-class _Entrance extends StatelessWidget {
-  const _Entrance({super.key, required this.order, required this.child});
+/// Where each library card was last drawn, so a card that moves after a
+/// filter or sort change can slide over from its old place.
+final _lastCardPositions = <String, Offset>{};
 
+/// A card that existed before slides from its old place to its new one;
+/// a card that just appeared slides up and fades in after the ones before
+/// it.
+class _Entrance extends StatefulWidget {
+  const _Entrance({
+    super.key,
+    required this.id,
+    required this.order,
+    required this.child,
+  });
+
+  final String id;
   final int order;
   final Widget child;
 
   @override
+  State<_Entrance> createState() => _EntranceState();
+}
+
+class _EntranceState extends State<_Entrance> {
+  Offset? _from;
+  late final Offset? _old = _lastCardPositions[widget.id];
+
+  Offset? _here() {
+    final box = context.findRenderObject() as RenderBox?;
+    return box != null && box.attached && box.hasSize
+        ? box.localToGlobal(Offset.zero)
+        : null;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final here = _here();
+      if (here == null) return;
+      final old = _old;
+      if (old != null && (old - here).distance > 1) {
+        setState(() => _from = old - here);
+      }
+      _lastCardPositions[widget.id] = here;
+    });
+  }
+
+  @override
+  void deactivate() {
+    final here = _here();
+    if (here != null) _lastCardPositions[widget.id] = here;
+    super.deactivate();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final child = widget.child;
     if (Motion.still(context)) return child;
-    final delay = (order.clamp(0, 10)) * 40;
+    final from = _from;
+    if (from != null) {
+      return TweenAnimationBuilder<Offset>(
+        tween: Tween(begin: from, end: Offset.zero),
+        duration: Motion.forDistance(context, from.distance),
+        curve: MotionToken.fastSpatial.curve,
+        builder: (context, offset, child) =>
+            Transform.translate(offset: offset, child: child),
+        child: child,
+      );
+    }
+    if (_old != null) return child;
+    final delay = (widget.order.clamp(0, 10)) * 40;
     final base = Motion.of(context, MotionToken.fastSpatial).inMilliseconds;
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
