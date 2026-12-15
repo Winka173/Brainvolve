@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/audio/feedback_audio.dart';
+import '../../core/audio/feedback_cue.dart';
 import '../../core/design/motion.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
@@ -480,7 +482,7 @@ class _HintBar extends StatelessWidget {
   final GridPuzzleRun run;
   final ValueChanged<String>? send;
 
-  void _next() {
+  void _next(BuildContext context) {
     final hint = _hintFor(run.puzzle);
     final target = _firstWrong(run);
     if (target == null) {
@@ -494,6 +496,8 @@ class _HintBar extends StatelessWidget {
       hint.value = (2, target);
     } else {
       hint.value = (0, null);
+      // A revealed cell has its own sound, apart from right/wrong answers.
+      FeedbackAudio.play(context, FeedbackCue.review);
       final p = run.puzzle;
       final want = List.generate(
         p.states,
@@ -535,7 +539,7 @@ class _HintBar extends StatelessWidget {
                 ),
               ),
             TextButton.icon(
-              onPressed: send == null ? null : _next,
+              onPressed: send == null ? null : () => _next(context),
               icon: const Icon(Icons.lightbulb_outline_rounded),
               label: Text(step == 2 ? copy.gridHintFill : copy.gridHint),
             ),
