@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../core/design/motion.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -139,8 +140,38 @@ List<Widget> _board(
       ),
     ),
     const SizedBox(height: 16),
-    _Keyboard(run: run, act: input),
+    if (!run.reviewing) _Keyboard(run: run, act: input),
+    if (run.complete) ...[
+      // A spoiler-free grid of colours to share, like the daily word games.
+      OutlinedButton.icon(
+        onPressed: () => SharePlus.instance.share(
+          ShareParams(text: wordGuessShareText(copy, run)),
+        ),
+        icon: const Icon(Icons.ios_share_rounded),
+        label: Text(copy.wordGuessShare),
+      ),
+    ],
   ];
+}
+
+/// Coloured squares for each guess of the last word, without letters.
+String wordGuessShareText(AppLocalizations copy, WordGuessRun run) {
+  final rows = [
+    for (final row in run.rows)
+      markGuess(row, run.answerLetters)
+          .map(
+            (m) => switch (m) {
+              LetterMark.correct => '\u{1F7E9}',
+              LetterMark.present => '\u{1F7E8}',
+              LetterMark.absent => '\u{2B1C}',
+            },
+          )
+          .join(),
+  ];
+  final score = run.solved
+      ? '${run.rows.length}/${run.guesses}'
+      : 'X/${run.guesses}';
+  return '${copy.wordGuessTitle} $score\n${rows.join('\n')}';
 }
 
 class _GuessRow extends StatelessWidget {

@@ -12376,5 +12376,45 @@
     }
   },
   "gridConflictThree": "Three of the same digit sit together in a line.",
-  "gridConflictBalance": "A line has more than half of one digit."
+  "gridConflictBalance": "A line has more than half of one digit.",
+  "dailyPuzzlesTitle": "Daily puzzles",
+  "dailyPuzzlesSummary": "Everyone gets the same puzzles today",
+  "dailyPuzzlesIntro": "Each day brings one shared puzzle per game, the same for everyone. New puzzles arrive at midnight on your device's clock. Missed a day? Play it from the archive.",
+  "dailyPuzzlesNext": "Next puzzles in {hours} h {minutes} min",
+  "@dailyPuzzlesNext": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyPuzzlesPlayToday": "Play today's puzzle",
+  "dailyPuzzlesArchive": "Earlier days",
+  "dailyPuzzlesPlayDay": "Play the puzzle from {day}",
+  "@dailyPuzzlesPlayDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyPuzzlesNoPlays": "Not played yet",
+  "dailyPuzzlesStats": "Played {plays} · best {best} · average {average}",
+  "@dailyPuzzlesStats": {
+    "placeholders": {
+      "plays": {
+        "type": "int"
+      },
+      "best": {
+        "type": "int"
+      },
+      "average": {
+        "type": "int"
+      }
+    }
+  },
+  "wordGuessShare": "Share colours"
 }

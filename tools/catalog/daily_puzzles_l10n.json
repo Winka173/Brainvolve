@@ -1,0 +1,9 @@
+{"dailyPuzzlesTitle":{"en":"Daily puzzles","vi":"Đề hằng ngày"},
+"dailyPuzzlesSummary":{"en":"Everyone gets the same puzzles today","vi":"Hôm nay mọi người cùng chơi một đề"},
+"dailyPuzzlesIntro":{"en":"Each day brings one shared puzzle per game, the same for everyone. New puzzles arrive at midnight on your device's clock. Missed a day? Play it from the archive.","vi":"Mỗi ngày có một đề chung cho từng trò, giống nhau với mọi người. Đề mới có lúc nửa đêm theo giờ trên máy bạn. Lỡ một ngày? Chơi lại trong kho đề cũ."},
+"dailyPuzzlesNext":{"en":"Next puzzles in {hours} h {minutes} min","vi":"Đề mới sau {hours} giờ {minutes} phút","meta":{"placeholders":{"hours":{"type":"int"},"minutes":{"type":"int"}}}},
+"dailyPuzzlesPlayToday":{"en":"Play today's puzzle","vi":"Chơi đề hôm nay"},
+"dailyPuzzlesArchive":{"en":"Earlier days","vi":"Các ngày trước"},
+"dailyPuzzlesPlayDay":{"en":"Play the puzzle from {day}","vi":"Chơi đề ngày {day}","meta":{"placeholders":{"day":{"type":"String"}}}},
+"dailyPuzzlesNoPlays":{"en":"Not played yet","vi":"Chưa chơi lần nào"},
+"dailyPuzzlesStats":{"en":"Played {plays} · best {best} · average {average}","vi":"Đã chơi {plays} · cao nhất {best} · trung bình {average}","meta":{"placeholders":{"plays":{"type":"int"},"best":{"type":"int"},"average":{"type":"int"}}}}}

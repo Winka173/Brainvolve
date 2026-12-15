@@ -112,6 +112,7 @@ import 'skill_carousel.dart';
 import 'today_card.dart';
 import '../core/audio/game_music.dart';
 import '../core/design/finite_motion.dart';
+import '../features/modes/daily_puzzles_screen.dart';
 
 class CogniviaApp extends StatefulWidget {
   const CogniviaApp({
@@ -281,6 +282,26 @@ class _CogniviaAppState extends State<CogniviaApp> {
       context,
       ModesScreen(
         entries: (copy) => [
+          (
+            title: copy.dailyPuzzlesTitle,
+            subtitle: copy.dailyPuzzlesSummary,
+            icon: Icons.today_rounded,
+            open: (context) => _push(
+              context,
+              DailyPuzzlesScreen(
+                open: (context, game, seed) =>
+                    _push(context, _screenForGame(game, seed: seed)),
+                scores: (game) async => [
+                  for (final entry
+                      in (await widget.historyStore.completedHistory(
+                        game: game,
+                        limit: 200,
+                      )).entries)
+                    entry.score,
+                ],
+              ),
+            ),
+          ),
           if (seeded != null)
             for (final (mode, title, subtitle, icon) in [
               (

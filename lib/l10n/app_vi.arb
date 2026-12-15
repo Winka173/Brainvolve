@@ -3817,5 +3817,15 @@
   "gridConflictRow": "Hàng {row} có hai số {value}.",
   "gridConflictColumn": "Cột {column} có hai số {value}.",
   "gridConflictThree": "Có ba chữ số giống nhau đứng liền nhau.",
-  "gridConflictBalance": "Có hàng hoặc cột chứa quá nửa một chữ số."
+  "gridConflictBalance": "Có hàng hoặc cột chứa quá nửa một chữ số.",
+  "dailyPuzzlesTitle": "Đề hằng ngày",
+  "dailyPuzzlesSummary": "Hôm nay mọi người cùng chơi một đề",
+  "dailyPuzzlesIntro": "Mỗi ngày có một đề chung cho từng trò, giống nhau với mọi người. Đề mới có lúc nửa đêm theo giờ trên máy bạn. Lỡ một ngày? Chơi lại trong kho đề cũ.",
+  "dailyPuzzlesNext": "Đề mới sau {hours} giờ {minutes} phút",
+  "dailyPuzzlesPlayToday": "Chơi đề hôm nay",
+  "dailyPuzzlesArchive": "Các ngày trước",
+  "dailyPuzzlesPlayDay": "Chơi đề ngày {day}",
+  "dailyPuzzlesNoPlays": "Chưa chơi lần nào",
+  "dailyPuzzlesStats": "Đã chơi {plays} · cao nhất {best} · trung bình {average}",
+  "wordGuessShare": "Chia sẻ ô màu"
 }
