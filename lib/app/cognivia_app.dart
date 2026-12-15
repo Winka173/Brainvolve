@@ -880,6 +880,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
       GameDefinition.miniCrossword ||
       GameDefinition.themeSearch ||
       GameDefinition.nonogram ||
+      GameDefinition.logicMines ||
       GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
       GameDefinition.taskSwitching => TaskSwitchingScreen(
         initialSeed: pick(SwitchingDeck.maxSeed),

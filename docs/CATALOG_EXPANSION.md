@@ -13,3 +13,4 @@ The owner approved growing the catalog past the 155 games in `COGNIVIA_MASTER_PR
 | LAN22 Mini Crossword | Language |
 | LAN23 Theme Search | Language |
 | LOG21 Nonogram | Logic |
+| LOG22 Logic Mines | Logic |

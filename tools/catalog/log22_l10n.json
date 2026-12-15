@@ -1,0 +1,9 @@
+{"logicMinesTitle":{"en":"Logic Mines","vi":"Dò mìn logic"},
+"logicMinesIntro":{"en":"Each number tells how many of its eight neighbours hide a mine. Flag every mine among the blank cells. There is always one answer, so you never need to guess. Tap once to flag, again to mark safe, again to clear.","vi":"Mỗi số cho biết có bao nhiêu mìn trong tám ô xung quanh. Cắm cờ vào mọi ô có mìn trong số các ô trống. Đề luôn chỉ có một đáp án nên không bao giờ phải đoán. Chạm một lần để cắm cờ, lần nữa để đánh dấu an toàn, lần nữa để xóa."},
+"logicMinesResult":{"en":"Logic Mines complete","vi":"Đã xong Dò mìn logic"},
+"logicMinesScope":{"en":"{count} grids, {size} × {size}, {mines} mines each","vi":"{count} lưới {size} × {size}, mỗi lưới {mines} mìn","meta":{"placeholders":{"count":{"type":"int"},"size":{"type":"int"},"mines":{"type":"int"}}}},
+"logicMinesPrompt":{"en":"Mines: {mines} · flags placed: {flags}","vi":"Số mìn: {mines} · đã cắm cờ: {flags}","meta":{"placeholders":{"mines":{"type":"int"},"flags":{"type":"int"}}}},
+"logicMinesNumber":{"en":"{count, plural, =0{no mines near} =1{1 mine near} other{{count} mines near}}","vi":"{count} mìn xung quanh","meta":{"placeholders":{"count":{"type":"int"}}}},
+"logicMinesFlag":{"en":"flagged","vi":"đã cắm cờ"},
+"logicMinesSafe":{"en":"marked safe","vi":"đánh dấu an toàn"},
+"logicMinesPlay":{"en":"Flag hidden mines from number clues, no guessing","vi":"Tìm mìn theo số gợi ý, không cần đoán"}}

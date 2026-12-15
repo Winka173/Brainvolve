@@ -243,6 +243,7 @@ import '../../games/language/letter_hive_rules.dart';
 import '../../games/language/mini_crossword_rules.dart';
 import '../../games/language/theme_search_rules.dart';
 import '../../games/logic/nonogram_rules.dart';
+import '../../games/logic/logic_mines_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -313,6 +314,7 @@ import '../../games/language/letter_hive_session.dart';
 import '../../games/language/mini_crossword_session.dart';
 import '../../games/language/theme_search_session.dart';
 import '../../games/logic/nonogram_session.dart';
+import '../../games/logic/logic_mines_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -685,6 +687,7 @@ final class MemorySqlStore
       miniCrosswordSessions: await _miniCrosswordSessions.export(db),
       themeSearchSessions: await _themeSearchSessions.export(db),
       nonogramSessions: await _nonogramSessions.export(db),
+      logicMinesSessions: await _logicMinesSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -1527,6 +1530,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<NonogramSession>,
     );
+    final logicMines = await _logicMinesSessions.restore(
+      db,
+      backup.logicMinesSessions,
+      mode,
+      _shouldAdvanceOrdered<LogicMinesSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1868,6 +1877,7 @@ final class MemorySqlStore
       miniCrossword,
       themeSearch,
       nonogram,
+      logicMines,
       dual,
       assessment,
     ];

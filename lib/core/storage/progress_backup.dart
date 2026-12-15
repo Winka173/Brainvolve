@@ -241,6 +241,7 @@ import '../../games/language/letter_hive_rules.dart';
 import '../../games/language/mini_crossword_rules.dart';
 import '../../games/language/theme_search_rules.dart';
 import '../../games/logic/nonogram_rules.dart';
+import '../../games/logic/logic_mines_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -311,6 +312,7 @@ import '../../games/language/letter_hive_session.dart';
 import '../../games/language/mini_crossword_session.dart';
 import '../../games/language/theme_search_session.dart';
 import '../../games/logic/nonogram_session.dart';
+import '../../games/logic/logic_mines_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -524,6 +526,7 @@ final class ProgressBackup {
     Iterable<MiniCrosswordSession>? miniCrosswordSessions,
     Iterable<ThemeSearchSession>? themeSearchSessions,
     Iterable<NonogramSession>? nonogramSessions,
+    Iterable<LogicMinesSession>? logicMinesSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -692,6 +695,7 @@ final class ProgressBackup {
          miniCrosswordSessions,
          themeSearchSessions,
          nonogramSessions,
+         logicMinesSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -857,6 +861,7 @@ final class ProgressBackup {
              miniCrosswordSessions != null ||
              themeSearchSessions != null ||
              nonogramSessions != null ||
+             logicMinesSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -1026,7 +1031,8 @@ final class ProgressBackup {
     Iterable<LetterHiveSession>? letterHiveSessions,
     Iterable<MiniCrosswordSession>? miniCrosswordSessions,
     Iterable<ThemeSearchSession>? themeSearchSessions,
-    Iterable<NonogramSession>? nonogramSessions, {
+    Iterable<NonogramSession>? nonogramSessions,
+    Iterable<LogicMinesSession>? logicMinesSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -1423,6 +1429,9 @@ final class ProgressBackup {
        nonogramSessions = nonogramSessions == null
            ? null
            : List.unmodifiable(nonogramSessions),
+       logicMinesSessions = logicMinesSessions == null
+           ? null
+           : List.unmodifiable(logicMinesSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1754,6 +1763,7 @@ final class ProgressBackup {
     MiniCrosswordDeck.gameId,
     ThemeSearchDeck.gameId,
     NonogramDeck.gameId,
+    LogicMinesDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1933,6 +1943,7 @@ final class ProgressBackup {
   final List<MiniCrosswordSession>? miniCrosswordSessions;
   final List<ThemeSearchSession>? themeSearchSessions;
   final List<NonogramSession>? nonogramSessions;
+  final List<LogicMinesSession>? logicMinesSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -2122,6 +2133,7 @@ final class ProgressBackup {
     MiniCrosswordDeck.gameId: ?miniCrosswordSessions,
     ThemeSearchDeck.gameId: ?themeSearchSessions,
     NonogramDeck.gameId: ?nonogramSessions,
+    LogicMinesDeck.gameId: ?logicMinesSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -2508,6 +2520,7 @@ final class ProgressBackup {
     final miniCrosswordSessions = <MiniCrosswordSession>[];
     final themeSearchSessions = <ThemeSearchSession>[];
     final nonogramSessions = <NonogramSession>[];
+    final logicMinesSessions = <LogicMinesSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -3201,6 +3214,10 @@ final class ProgressBackup {
         nonogramSessions.add(NonogramSession.decode(value));
         continue;
       }
+      if (value['game'] == LogicMinesDeck.gameId) {
+        logicMinesSessions.add(LogicMinesSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -3489,6 +3506,7 @@ final class ProgressBackup {
       games.contains(MiniCrosswordDeck.gameId) ? miniCrosswordSessions : null,
       games.contains(ThemeSearchDeck.gameId) ? themeSearchSessions : null,
       games.contains(NonogramDeck.gameId) ? nonogramSessions : null,
+      games.contains(LogicMinesDeck.gameId) ? logicMinesSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

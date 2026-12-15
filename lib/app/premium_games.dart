@@ -141,6 +141,7 @@ import '../games/language/letter_hive_screen.dart';
 import '../games/language/mini_crossword_screen.dart';
 import '../games/language/theme_search_screen.dart';
 import '../games/logic/nonogram_screen.dart';
+import '../games/logic/logic_mines_screen.dart';
 
 /// Opens a premium game once access is granted; the screens are the same
 /// ones exercised in the debug previews.
@@ -287,6 +288,7 @@ Widget premiumGameScreen(
   'SPD08' => NumberRushScreen(initialSeed: seed, store: store),
   'SPD09' => DirectionRushScreen(initialSeed: seed, store: store),
   'SPD10' => ReflexSwitchScreen(initialSeed: seed, store: store),
+  'LOG22' => LogicMinesScreen(initialSeed: seed, store: store),
   _ when game == GameDefinition.objectRecall => ObjectRecallScreen(
     initialSeed: seed,
     store: store,

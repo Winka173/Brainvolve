@@ -11518,5 +11518,44 @@
       }
     }
   },
-  "nonogramPlay": "Fill cells from number clues to reveal a picture"
+  "nonogramPlay": "Fill cells from number clues to reveal a picture",
+  "logicMinesTitle": "Logic Mines",
+  "logicMinesIntro": "Each number tells how many of its eight neighbours hide a mine. Flag every mine among the blank cells. There is always one answer, so you never need to guess. Tap once to flag, again to mark safe, again to clear.",
+  "logicMinesResult": "Logic Mines complete",
+  "logicMinesScope": "{count} grids, {size} × {size}, {mines} mines each",
+  "@logicMinesScope": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      },
+      "mines": {
+        "type": "int"
+      }
+    }
+  },
+  "logicMinesPrompt": "Mines: {mines} · flags placed: {flags}",
+  "@logicMinesPrompt": {
+    "placeholders": {
+      "mines": {
+        "type": "int"
+      },
+      "flags": {
+        "type": "int"
+      }
+    }
+  },
+  "logicMinesNumber": "{count, plural, =0{no mines near} =1{1 mine near} other{{count} mines near}}",
+  "@logicMinesNumber": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "logicMinesFlag": "flagged",
+  "logicMinesSafe": "marked safe",
+  "logicMinesPlay": "Flag hidden mines from number clues, no guessing"
 }

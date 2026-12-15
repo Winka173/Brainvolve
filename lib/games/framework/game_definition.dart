@@ -163,6 +163,7 @@ import '../language/letter_hive_rules.dart';
 import '../language/mini_crossword_rules.dart';
 import '../language/theme_search_rules.dart';
 import '../logic/nonogram_rules.dart';
+import '../logic/logic_mines_rules.dart';
 
 enum SkillAxis {
   memory,
@@ -1885,6 +1886,16 @@ enum GameDefinition {
     secondary: {SkillAxis.spatial},
     generatorVersion: NonogramDeck.generatorVersion,
     scoreVersion: nonogramScoreVersion,
+    cues: {GameCue.shape},
+    dailyTraining: false,
+  ),
+  logicMines(
+    LogicMinesDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.logic,
+    secondary: {SkillAxis.attention},
+    generatorVersion: LogicMinesDeck.generatorVersion,
+    scoreVersion: logicMinesScoreVersion,
     cues: {GameCue.shape},
     dailyTraining: false,
   );

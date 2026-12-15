@@ -8380,6 +8380,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _nonogramSessions.discard(db, session));
 
   @override
+  Future<LogicMinesSession?> activeLogicMines() async =>
+      _logicMinesSessions.active(await _connect());
+
+  @override
+  Future<LogicMinesSession?> latestLogicMines() async =>
+      _logicMinesSessions.latest(await _connect());
+
+  @override
+  Future<LogicMinesSession> startLogicMines({
+    required int seed,
+    required LogicMinesTier tier,
+  }) => _transaction(
+    (db) => _logicMinesSessions.begin(
+      db,
+      (id) => LogicMinesSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<LogicMinesSession> saveLogicMines(
+    LogicMinesSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _logicMinesSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<LogicMinesSession> saveLogicMinesTime(
+    LogicMinesSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _logicMinesSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardLogicMines(LogicMinesSession session) =>
+      _transaction((db) => _logicMinesSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

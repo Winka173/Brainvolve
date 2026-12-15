@@ -1072,6 +1072,12 @@ final _nonogramSessions = _ReferenceSessions(
   const NonogramConflict(),
 );
 
+final _logicMinesSessions = _ReferenceSessions(
+  LogicMinesDeck.gameId,
+  LogicMinesSession.decode,
+  const LogicMinesConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

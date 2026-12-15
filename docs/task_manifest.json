@@ -18,7 +18,7 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 139,
+    "implementedPremiumGamesAwaitingAccess": 140,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -1838,6 +1838,18 @@
       "generatorVersion": 1,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000
+    },
+    {
+      "id": "LOG22",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "expansion": true,
+      "source": "lib/games/logic/logic_mines_screen.dart",
+      "evidence": "GAME_REGISTRY.md#log22-logic-mines",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 1120
     }
   ],
   "verification": {

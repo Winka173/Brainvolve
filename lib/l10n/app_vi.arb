@@ -3591,5 +3591,14 @@
   "nonogramPicture": "Bức hình bạn vừa tìm ra",
   "gridSolvedCount": "Giải được {solved}/{total}",
   "gridScope": "{count} câu đố, lưới {rows} × {columns}",
-  "nonogramPlay": "Tô ô theo số để hiện ra bức hình"
+  "nonogramPlay": "Tô ô theo số để hiện ra bức hình",
+  "logicMinesTitle": "Dò mìn logic",
+  "logicMinesIntro": "Mỗi số cho biết có bao nhiêu mìn trong tám ô xung quanh. Cắm cờ vào mọi ô có mìn trong số các ô trống. Đề luôn chỉ có một đáp án nên không bao giờ phải đoán. Chạm một lần để cắm cờ, lần nữa để đánh dấu an toàn, lần nữa để xóa.",
+  "logicMinesResult": "Đã xong Dò mìn logic",
+  "logicMinesScope": "{count} lưới {size} × {size}, mỗi lưới {mines} mìn",
+  "logicMinesPrompt": "Số mìn: {mines} · đã cắm cờ: {flags}",
+  "logicMinesNumber": "{count} mìn xung quanh",
+  "logicMinesFlag": "đã cắm cờ",
+  "logicMinesSafe": "đánh dấu an toàn",
+  "logicMinesPlay": "Tìm mìn theo số gợi ý, không cần đoán"
 }

@@ -1184,3 +1184,8 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### LOG21 Nonogram
 
 - Fill cells to match row and column run clues on 5 x 5, 6 x 6 or 8 x 8 grids; each picture is the silhouette of a Flat Candy illustration (tools/asset_pipeline/nonogram_pictures.py), every picture has exactly one solution (checked by an independent solver), and the illustration grows into view after a solve. Uses the shared grid puzzle framework with undo and restart. Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="log22-logic-mines"></a>
+### LOG22 Logic Mines
+
+- Flag every mine among the blank cells from neighbour counts on 5 x 5 to 7 x 7 grids; safe cells are blanked only while the mine layout stays unique, so no guessing is needed (checked by brute force). Validated over 1120 seeded decks in tests. Access: premium, locked. Not production accepted.
