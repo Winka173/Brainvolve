@@ -1132,6 +1132,24 @@ final _tileMergeSessions = _ReferenceSessions(
   const TileMergeConflict(),
 );
 
+final _dotEstimateSessions = _ReferenceSessions(
+  DotEstimateDeck.gameId,
+  DotEstimateSession.decode,
+  const DotEstimateConflict(),
+);
+
+final _moreOrLessSessions = _ReferenceSessions(
+  MoreOrLessDeck.gameId,
+  MoreOrLessSession.decode,
+  const MoreOrLessConflict(),
+);
+
+final _makeTargetSessions = _ReferenceSessions(
+  MakeTargetDeck.gameId,
+  MakeTargetSession.decode,
+  const MakeTargetConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

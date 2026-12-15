@@ -11860,5 +11860,85 @@
   "tileMergeDown": "Slide down",
   "tileMergeLeft": "Slide left",
   "tileMergeRight": "Slide right",
-  "tileMergePlay": "Slide and merge equal tiles to reach a target"
+  "tileMergePlay": "Slide and merge equal tiles to reach a target",
+  "quickChoiceRight": "Right!",
+  "quickChoiceWrong": "Not quite. The right answer is marked.",
+  "dotEstimateTitle": "Dot Estimate",
+  "dotEstimateIntro": "A cloud of dots appears for a moment. Without counting one by one, pick the number closest to how many there were.",
+  "dotEstimateResult": "Dot Estimate complete",
+  "dotEstimateScope": "{rounds} clouds of {least} to {most} dots, shown for {seconds} s",
+  "@dotEstimateScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "least": {
+        "type": "int"
+      },
+      "most": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "dotEstimatePrompt": "How many dots were there?",
+  "dotEstimateShown": "{count} dots on screen",
+  "@dotEstimateShown": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dotEstimateHidden": "The dots are hidden now",
+  "dotEstimatePlay": "Guess how many dots flashed on screen",
+  "moreOrLessTitle": "More or Less",
+  "moreOrLessIntro": "Two calculations sit side by side. Pick the side with the larger result, or Equal when they match.",
+  "moreOrLessResult": "More or Less complete",
+  "moreOrLessScope": "{count} pairs",
+  "@moreOrLessScope": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moreOrLessPrompt": "Which side is larger?",
+  "moreOrLessLeft": "Left is larger",
+  "moreOrLessEqual": "Equal",
+  "moreOrLessRight": "Right is larger",
+  "moreOrLessPlay": "Compare two calculations quickly",
+  "makeTargetTitle": "Make 24",
+  "makeTargetIntro": "Four numbers are shown. Pick the calculation that uses each of them once and makes the target. The other choices use the same numbers but miss.",
+  "makeTargetResult": "Make 24 complete",
+  "makeTargetScope": "{rounds} sets, target {target}",
+  "@makeTargetScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "makeTargetPrompt": "Which calculation makes {target}?",
+  "@makeTargetPrompt": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "makeTargetNumbers": "Numbers: {numbers}",
+  "@makeTargetNumbers": {
+    "placeholders": {
+      "numbers": {
+        "type": "String"
+      }
+    }
+  },
+  "makeTargetPlay": "Find the calculation that makes the target"
 }

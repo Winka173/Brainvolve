@@ -18,7 +18,7 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 149,
+    "implementedPremiumGamesAwaitingAccess": 152,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -1958,6 +1958,42 @@
       "generatorVersion": 1,
       "scoreVersion": 1,
       "proceduralDecksValidated": 300
+    },
+    {
+      "id": "MAT22",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "expansion": true,
+      "source": "lib/games/math/dot_estimate_screen.dart",
+      "evidence": "GAME_REGISTRY.md#mat22-dot-estimate",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
+    {
+      "id": "MAT23",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "expansion": true,
+      "source": "lib/games/math/more_or_less_screen.dart",
+      "evidence": "GAME_REGISTRY.md#mat23-more-or-less",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
+    {
+      "id": "MAT24",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "expansion": true,
+      "source": "lib/games/math/make_target_screen.dart",
+      "evidence": "GAME_REGISTRY.md#mat24-make-24",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 900
     }
   ],
   "verification": {

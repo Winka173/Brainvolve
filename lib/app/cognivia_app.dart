@@ -890,6 +890,9 @@ class _CogniviaAppState extends State<CogniviaApp> {
       GameDefinition.mateInOne ||
       GameDefinition.lightsOut ||
       GameDefinition.tileMerge ||
+      GameDefinition.dotEstimate ||
+      GameDefinition.moreOrLess ||
+      GameDefinition.makeTarget ||
       GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
       GameDefinition.taskSwitching => TaskSwitchingScreen(
         initialSeed: pick(SwitchingDeck.maxSeed),

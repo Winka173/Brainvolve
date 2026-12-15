@@ -1234,3 +1234,18 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### MAT21 Tile Merge
 
 - A short 2048: slide and merge equal tiles to reach 128, 256 or 512 within a move limit; new tiles come from the seed so runs replay exactly. Swipe, arrow keys or arrow buttons; merges are checked against an independent implementation. Validated over 300 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="mat22-dot-estimate"></a>
+### MAT22 Dot Estimate
+
+- A cloud of 8 to 110 dots shows for 1.8 to 1.0 seconds, then hides; pick the closest of four spaced numbers. Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="mat23-more-or-less"></a>
+### MAT23 More or Less
+
+- Compare two close calculations (addition, multiplication or two-step) and pick the larger side or Equal; answers are checked with an independent evaluator. Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="mat24-make-24"></a>
+### MAT24 Make 24
+
+- Four numbers and four calculations that use each number once; exactly one makes the target (10, or 24 on Standard and Advanced). Multiple choice rather than free building, checked with an independent evaluator. Validated over 900 seeded decks in tests. Access: premium, locked. Not production accepted.

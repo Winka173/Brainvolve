@@ -403,6 +403,9 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.mateInOne ||
       GameDefinition.lightsOut ||
       GameDefinition.tileMerge ||
+      GameDefinition.dotEstimate ||
+      GameDefinition.moreOrLess ||
+      GameDefinition.makeTarget ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

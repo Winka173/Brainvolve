@@ -251,6 +251,9 @@ import '../../games/logic/star_battle_rules.dart';
 import '../../games/logic/mate_in_one_rules.dart';
 import '../../games/problem_solving/lights_out_rules.dart';
 import '../../games/math/tile_merge_rules.dart';
+import '../../games/math/dot_estimate_rules.dart';
+import '../../games/math/more_or_less_rules.dart';
+import '../../games/math/make_target_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -331,6 +334,9 @@ import '../../games/logic/star_battle_session.dart';
 import '../../games/logic/mate_in_one_session.dart';
 import '../../games/problem_solving/lights_out_session.dart';
 import '../../games/math/tile_merge_session.dart';
+import '../../games/math/dot_estimate_session.dart';
+import '../../games/math/more_or_less_session.dart';
+import '../../games/math/make_target_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -554,6 +560,9 @@ final class ProgressBackup {
     Iterable<MateInOneSession>? mateInOneSessions,
     Iterable<LightsOutSession>? lightsOutSessions,
     Iterable<TileMergeSession>? tileMergeSessions,
+    Iterable<DotEstimateSession>? dotEstimateSessions,
+    Iterable<MoreOrLessSession>? moreOrLessSessions,
+    Iterable<MakeTargetSession>? makeTargetSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -732,6 +741,9 @@ final class ProgressBackup {
          mateInOneSessions,
          lightsOutSessions,
          tileMergeSessions,
+         dotEstimateSessions,
+         moreOrLessSessions,
+         makeTargetSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -907,6 +919,9 @@ final class ProgressBackup {
              mateInOneSessions != null ||
              lightsOutSessions != null ||
              tileMergeSessions != null ||
+             dotEstimateSessions != null ||
+             moreOrLessSessions != null ||
+             makeTargetSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -1086,7 +1101,10 @@ final class ProgressBackup {
     Iterable<StarBattleSession>? starBattleSessions,
     Iterable<MateInOneSession>? mateInOneSessions,
     Iterable<LightsOutSession>? lightsOutSessions,
-    Iterable<TileMergeSession>? tileMergeSessions, {
+    Iterable<TileMergeSession>? tileMergeSessions,
+    Iterable<DotEstimateSession>? dotEstimateSessions,
+    Iterable<MoreOrLessSession>? moreOrLessSessions,
+    Iterable<MakeTargetSession>? makeTargetSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -1513,6 +1531,15 @@ final class ProgressBackup {
        tileMergeSessions = tileMergeSessions == null
            ? null
            : List.unmodifiable(tileMergeSessions),
+       dotEstimateSessions = dotEstimateSessions == null
+           ? null
+           : List.unmodifiable(dotEstimateSessions),
+       moreOrLessSessions = moreOrLessSessions == null
+           ? null
+           : List.unmodifiable(moreOrLessSessions),
+       makeTargetSessions = makeTargetSessions == null
+           ? null
+           : List.unmodifiable(makeTargetSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1854,6 +1881,9 @@ final class ProgressBackup {
     MateInOneDeck.gameId,
     LightsOutDeck.gameId,
     TileMergeDeck.gameId,
+    DotEstimateDeck.gameId,
+    MoreOrLessDeck.gameId,
+    MakeTargetDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -2043,6 +2073,9 @@ final class ProgressBackup {
   final List<MateInOneSession>? mateInOneSessions;
   final List<LightsOutSession>? lightsOutSessions;
   final List<TileMergeSession>? tileMergeSessions;
+  final List<DotEstimateSession>? dotEstimateSessions;
+  final List<MoreOrLessSession>? moreOrLessSessions;
+  final List<MakeTargetSession>? makeTargetSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -2242,6 +2275,9 @@ final class ProgressBackup {
     MateInOneDeck.gameId: ?mateInOneSessions,
     LightsOutDeck.gameId: ?lightsOutSessions,
     TileMergeDeck.gameId: ?tileMergeSessions,
+    DotEstimateDeck.gameId: ?dotEstimateSessions,
+    MoreOrLessDeck.gameId: ?moreOrLessSessions,
+    MakeTargetDeck.gameId: ?makeTargetSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -2638,6 +2674,9 @@ final class ProgressBackup {
     final mateInOneSessions = <MateInOneSession>[];
     final lightsOutSessions = <LightsOutSession>[];
     final tileMergeSessions = <TileMergeSession>[];
+    final dotEstimateSessions = <DotEstimateSession>[];
+    final moreOrLessSessions = <MoreOrLessSession>[];
+    final makeTargetSessions = <MakeTargetSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -3371,6 +3410,18 @@ final class ProgressBackup {
         tileMergeSessions.add(TileMergeSession.decode(value));
         continue;
       }
+      if (value['game'] == DotEstimateDeck.gameId) {
+        dotEstimateSessions.add(DotEstimateSession.decode(value));
+        continue;
+      }
+      if (value['game'] == MoreOrLessDeck.gameId) {
+        moreOrLessSessions.add(MoreOrLessSession.decode(value));
+        continue;
+      }
+      if (value['game'] == MakeTargetDeck.gameId) {
+        makeTargetSessions.add(MakeTargetSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -3669,6 +3720,9 @@ final class ProgressBackup {
       games.contains(MateInOneDeck.gameId) ? mateInOneSessions : null,
       games.contains(LightsOutDeck.gameId) ? lightsOutSessions : null,
       games.contains(TileMergeDeck.gameId) ? tileMergeSessions : null,
+      games.contains(DotEstimateDeck.gameId) ? dotEstimateSessions : null,
+      games.contains(MoreOrLessDeck.gameId) ? moreOrLessSessions : null,
+      games.contains(MakeTargetDeck.gameId) ? makeTargetSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

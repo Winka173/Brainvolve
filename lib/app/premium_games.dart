@@ -151,6 +151,9 @@ import '../games/logic/star_battle_screen.dart';
 import '../games/logic/mate_in_one_screen.dart';
 import '../games/problem_solving/lights_out_screen.dart';
 import '../games/math/tile_merge_screen.dart';
+import '../games/math/dot_estimate_screen.dart';
+import '../games/math/more_or_less_screen.dart';
+import '../games/math/make_target_screen.dart';
 
 /// Opens a premium game once access is granted; the screens are the same
 /// ones exercised in the debug previews.
@@ -307,6 +310,9 @@ Widget premiumGameScreen(
   'LOG29' => MateInOneScreen(initialSeed: seed, store: store),
   'PRB16' => LightsOutScreen(initialSeed: seed, store: store),
   'MAT21' => TileMergeScreen(initialSeed: seed, store: store),
+  'MAT22' => DotEstimateScreen(initialSeed: seed, store: store),
+  'MAT23' => MoreOrLessScreen(initialSeed: seed, store: store),
+  'MAT24' => MakeTargetScreen(initialSeed: seed, store: store),
   _ when game == GameDefinition.objectRecall => ObjectRecallScreen(
     initialSeed: seed,
     store: store,

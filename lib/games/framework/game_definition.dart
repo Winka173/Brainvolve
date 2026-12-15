@@ -173,6 +173,9 @@ import '../logic/star_battle_rules.dart';
 import '../logic/mate_in_one_rules.dart';
 import '../problem_solving/lights_out_rules.dart';
 import '../math/tile_merge_rules.dart';
+import '../math/dot_estimate_rules.dart';
+import '../math/more_or_less_rules.dart';
+import '../math/make_target_rules.dart';
 
 enum SkillAxis {
   memory,
@@ -1995,6 +1998,36 @@ enum GameDefinition {
     secondary: {SkillAxis.logic},
     generatorVersion: TileMergeDeck.generatorVersion,
     scoreVersion: tileMergeScoreVersion,
+    cues: {GameCue.shape},
+    dailyTraining: false,
+  ),
+  dotEstimate(
+    DotEstimateDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.math,
+    secondary: {SkillAxis.attention},
+    generatorVersion: DotEstimateDeck.generatorVersion,
+    scoreVersion: dotEstimateScoreVersion,
+    cues: {GameCue.shape},
+    dailyTraining: false,
+  ),
+  moreOrLess(
+    MoreOrLessDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.math,
+    secondary: {SkillAxis.speed},
+    generatorVersion: MoreOrLessDeck.generatorVersion,
+    scoreVersion: moreOrLessScoreVersion,
+    cues: {GameCue.shape},
+    dailyTraining: false,
+  ),
+  makeTarget(
+    MakeTargetDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.math,
+    secondary: {SkillAxis.problemSolving},
+    generatorVersion: MakeTargetDeck.generatorVersion,
+    scoreVersion: makeTargetScoreVersion,
     cues: {GameCue.shape},
     dailyTraining: false,
   );

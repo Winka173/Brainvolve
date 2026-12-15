@@ -23,3 +23,6 @@ The owner approved growing the catalog past the 155 games in `COGNIVIA_MASTER_PR
 | LOG29 Mate in One | Logic |
 | PRB16 Lights Out | Problem solving |
 | MAT21 Tile Merge | Math |
+| MAT22 Dot Estimate | Math |
+| MAT23 More or Less | Math |
+| MAT24 Make 24 | Math |

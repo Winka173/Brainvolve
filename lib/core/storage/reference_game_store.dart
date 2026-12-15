@@ -8931,6 +8931,174 @@ mixin _ReferenceGameStore
       _transaction((db) => _tileMergeSessions.discard(db, session));
 
   @override
+  Future<DotEstimateSession?> activeDotEstimate() async =>
+      _dotEstimateSessions.active(await _connect());
+
+  @override
+  Future<DotEstimateSession?> latestDotEstimate() async =>
+      _dotEstimateSessions.latest(await _connect());
+
+  @override
+  Future<DotEstimateSession> startDotEstimate({
+    required int seed,
+    required DotEstimateTier tier,
+  }) => _transaction(
+    (db) => _dotEstimateSessions.begin(
+      db,
+      (id) => DotEstimateSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<DotEstimateSession> saveDotEstimate(
+    DotEstimateSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _dotEstimateSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<DotEstimateSession> saveDotEstimateTime(
+    DotEstimateSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _dotEstimateSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardDotEstimate(DotEstimateSession session) =>
+      _transaction((db) => _dotEstimateSessions.discard(db, session));
+
+  @override
+  Future<MoreOrLessSession?> activeMoreOrLess() async =>
+      _moreOrLessSessions.active(await _connect());
+
+  @override
+  Future<MoreOrLessSession?> latestMoreOrLess() async =>
+      _moreOrLessSessions.latest(await _connect());
+
+  @override
+  Future<MoreOrLessSession> startMoreOrLess({
+    required int seed,
+    required MoreOrLessTier tier,
+  }) => _transaction(
+    (db) => _moreOrLessSessions.begin(
+      db,
+      (id) => MoreOrLessSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<MoreOrLessSession> saveMoreOrLess(
+    MoreOrLessSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _moreOrLessSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<MoreOrLessSession> saveMoreOrLessTime(
+    MoreOrLessSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _moreOrLessSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardMoreOrLess(MoreOrLessSession session) =>
+      _transaction((db) => _moreOrLessSessions.discard(db, session));
+
+  @override
+  Future<MakeTargetSession?> activeMakeTarget() async =>
+      _makeTargetSessions.active(await _connect());
+
+  @override
+  Future<MakeTargetSession?> latestMakeTarget() async =>
+      _makeTargetSessions.latest(await _connect());
+
+  @override
+  Future<MakeTargetSession> startMakeTarget({
+    required int seed,
+    required MakeTargetTier tier,
+  }) => _transaction(
+    (db) => _makeTargetSessions.begin(
+      db,
+      (id) => MakeTargetSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<MakeTargetSession> saveMakeTarget(
+    MakeTargetSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _makeTargetSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<MakeTargetSession> saveMakeTargetTime(
+    MakeTargetSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _makeTargetSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardMakeTarget(MakeTargetSession session) =>
+      _transaction((db) => _makeTargetSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

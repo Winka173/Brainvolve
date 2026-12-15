@@ -177,6 +177,9 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.mateInOne => copy.mateInOneTitle,
     GameDefinition.lightsOut => copy.lightsOutTitle,
     GameDefinition.tileMerge => copy.tileMergeTitle,
+    GameDefinition.dotEstimate => copy.dotEstimateTitle,
+    GameDefinition.moreOrLess => copy.moreOrLessTitle,
+    GameDefinition.makeTarget => copy.makeTargetTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -354,6 +357,9 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.mateInOne => copy.mateInOnePlay,
     GameDefinition.lightsOut => copy.lightsOutPlay,
     GameDefinition.tileMerge => copy.tileMergePlay,
+    GameDefinition.dotEstimate => copy.dotEstimatePlay,
+    GameDefinition.moreOrLess => copy.moreOrLessPlay,
+    GameDefinition.makeTarget => copy.makeTargetPlay,
   };
 }
 

@@ -253,6 +253,9 @@ import '../../games/logic/star_battle_rules.dart';
 import '../../games/logic/mate_in_one_rules.dart';
 import '../../games/problem_solving/lights_out_rules.dart';
 import '../../games/math/tile_merge_rules.dart';
+import '../../games/math/dot_estimate_rules.dart';
+import '../../games/math/more_or_less_rules.dart';
+import '../../games/math/make_target_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -333,6 +336,9 @@ import '../../games/logic/star_battle_session.dart';
 import '../../games/logic/mate_in_one_session.dart';
 import '../../games/problem_solving/lights_out_session.dart';
 import '../../games/math/tile_merge_session.dart';
+import '../../games/math/dot_estimate_session.dart';
+import '../../games/math/more_or_less_session.dart';
+import '../../games/math/make_target_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -715,6 +721,9 @@ final class MemorySqlStore
       mateInOneSessions: await _mateInOneSessions.export(db),
       lightsOutSessions: await _lightsOutSessions.export(db),
       tileMergeSessions: await _tileMergeSessions.export(db),
+      dotEstimateSessions: await _dotEstimateSessions.export(db),
+      moreOrLessSessions: await _moreOrLessSessions.export(db),
+      makeTargetSessions: await _makeTargetSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -1617,6 +1626,24 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<TileMergeSession>,
     );
+    final dotEstimate = await _dotEstimateSessions.restore(
+      db,
+      backup.dotEstimateSessions,
+      mode,
+      _shouldAdvanceOrdered<DotEstimateSession>,
+    );
+    final moreOrLess = await _moreOrLessSessions.restore(
+      db,
+      backup.moreOrLessSessions,
+      mode,
+      _shouldAdvanceOrdered<MoreOrLessSession>,
+    );
+    final makeTarget = await _makeTargetSessions.restore(
+      db,
+      backup.makeTargetSessions,
+      mode,
+      _shouldAdvanceOrdered<MakeTargetSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1968,6 +1995,9 @@ final class MemorySqlStore
       mateInOne,
       lightsOut,
       tileMerge,
+      dotEstimate,
+      moreOrLess,
+      makeTarget,
       dual,
       assessment,
     ];
