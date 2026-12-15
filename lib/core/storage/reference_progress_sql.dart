@@ -1120,6 +1120,12 @@ final _mateInOneSessions = _ReferenceSessions(
   const MateInOneConflict(),
 );
 
+final _lightsOutSessions = _ReferenceSessions(
+  LightsOutDeck.gameId,
+  LightsOutSession.decode,
+  const LightsOutConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

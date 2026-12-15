@@ -3668,5 +3668,14 @@
   "chessRookLetter": "X",
   "chessBishopLetter": "T",
   "chessKnightLetter": "M",
-  "mateInOnePlay": "Tìm nước chiếu hết"
+  "mateInOnePlay": "Tìm nước chiếu hết",
+  "lightsOutTitle": "Tắt đèn",
+  "lightsOutIntro": "Chạm vào một đèn sẽ đảo trạng thái đèn đó cùng các đèn trên, dưới, trái, phải. Tắt hết đèn trước khi hết lượt chạm; càng ít lượt càng tốt. Hoàn tác sẽ trả lại một lượt.",
+  "lightsOutResult": "Đã xong Tắt đèn",
+  "lightsOutLeft": "Còn {lights} đèn sáng · còn {presses} lượt chạm",
+  "lightsOutSolved": "Đã tắt hết sau {used} lượt (ít nhất có thể: {fewest}).",
+  "lightsOutOut": "Đã hết lượt chạm.",
+  "lightsOutOn": "đang sáng",
+  "lightsOutOff": "đã tắt",
+  "lightsOutPlay": "Đảo đèn và đèn bên cạnh cho tới khi tắt hết"
 }

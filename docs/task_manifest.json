@@ -18,7 +18,7 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 147,
+    "implementedPremiumGamesAwaitingAccess": 148,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -1934,6 +1934,18 @@
       "generatorVersion": 1,
       "scoreVersion": 1,
       "proceduralDecksValidated": 120
+    },
+    {
+      "id": "PRB16",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "expansion": true,
+      "source": "lib/games/problem_solving/lights_out_screen.dart",
+      "evidence": "GAME_REGISTRY.md#prb16-lights-out",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 1240
     }
   ],
   "verification": {

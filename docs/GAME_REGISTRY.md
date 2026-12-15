@@ -1224,3 +1224,8 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### LOG29 Mate in One
 
 - White to move: find the single checkmating move in random legal positions with kings, queens, rooks, bishops and knights (no pawns, castling or en passant); every position has exactly one mating move, checked by an independent move generator. Mate in two was not built. Validated over 120 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="prb16-lights-out"></a>
+### PRB16 Lights Out
+
+- Press lights to flip them and their neighbours until all are off on 3 x 3 to 5 x 5 boards, within a press limit; boards are scrambled from dark so they are solvable, and the fewest presses (light chasing) are checked against brute force on boards up to 4 x 4. Undo and restart. Validated over 1240 seeded decks in tests. Access: premium, locked. Not production accepted.

@@ -3,7 +3,6 @@ import 'package:cognivia/core/storage/progress_backup.dart';
 import 'package:cognivia/games/framework/game_definition.dart';
 import 'package:cognivia/games/logic/mate_in_one_rules.dart';
 import 'package:cognivia/games/logic/mate_in_one_screen.dart';
-import 'package:cognivia/games/logic/mate_in_one_session.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';

@@ -249,6 +249,7 @@ import '../../games/logic/akari_rules.dart';
 import '../../games/logic/ken_ken_rules.dart';
 import '../../games/logic/star_battle_rules.dart';
 import '../../games/logic/mate_in_one_rules.dart';
+import '../../games/problem_solving/lights_out_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -327,6 +328,7 @@ import '../../games/logic/akari_session.dart';
 import '../../games/logic/ken_ken_session.dart';
 import '../../games/logic/star_battle_session.dart';
 import '../../games/logic/mate_in_one_session.dart';
+import '../../games/problem_solving/lights_out_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -548,6 +550,7 @@ final class ProgressBackup {
     Iterable<KenKenSession>? kenKenSessions,
     Iterable<StarBattleSession>? starBattleSessions,
     Iterable<MateInOneSession>? mateInOneSessions,
+    Iterable<LightsOutSession>? lightsOutSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -724,6 +727,7 @@ final class ProgressBackup {
          kenKenSessions,
          starBattleSessions,
          mateInOneSessions,
+         lightsOutSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -897,6 +901,7 @@ final class ProgressBackup {
              kenKenSessions != null ||
              starBattleSessions != null ||
              mateInOneSessions != null ||
+             lightsOutSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -1074,7 +1079,8 @@ final class ProgressBackup {
     Iterable<AkariSession>? akariSessions,
     Iterable<KenKenSession>? kenKenSessions,
     Iterable<StarBattleSession>? starBattleSessions,
-    Iterable<MateInOneSession>? mateInOneSessions, {
+    Iterable<MateInOneSession>? mateInOneSessions,
+    Iterable<LightsOutSession>? lightsOutSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -1495,6 +1501,9 @@ final class ProgressBackup {
        mateInOneSessions = mateInOneSessions == null
            ? null
            : List.unmodifiable(mateInOneSessions),
+       lightsOutSessions = lightsOutSessions == null
+           ? null
+           : List.unmodifiable(lightsOutSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1834,6 +1843,7 @@ final class ProgressBackup {
     KenKenDeck.gameId,
     StarBattleDeck.gameId,
     MateInOneDeck.gameId,
+    LightsOutDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -2021,6 +2031,7 @@ final class ProgressBackup {
   final List<KenKenSession>? kenKenSessions;
   final List<StarBattleSession>? starBattleSessions;
   final List<MateInOneSession>? mateInOneSessions;
+  final List<LightsOutSession>? lightsOutSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -2218,6 +2229,7 @@ final class ProgressBackup {
     KenKenDeck.gameId: ?kenKenSessions,
     StarBattleDeck.gameId: ?starBattleSessions,
     MateInOneDeck.gameId: ?mateInOneSessions,
+    LightsOutDeck.gameId: ?lightsOutSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -2612,6 +2624,7 @@ final class ProgressBackup {
     final kenKenSessions = <KenKenSession>[];
     final starBattleSessions = <StarBattleSession>[];
     final mateInOneSessions = <MateInOneSession>[];
+    final lightsOutSessions = <LightsOutSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -3337,6 +3350,10 @@ final class ProgressBackup {
         mateInOneSessions.add(MateInOneSession.decode(value));
         continue;
       }
+      if (value['game'] == LightsOutDeck.gameId) {
+        lightsOutSessions.add(LightsOutSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -3633,6 +3650,7 @@ final class ProgressBackup {
       games.contains(KenKenDeck.gameId) ? kenKenSessions : null,
       games.contains(StarBattleDeck.gameId) ? starBattleSessions : null,
       games.contains(MateInOneDeck.gameId) ? mateInOneSessions : null,
+      games.contains(LightsOutDeck.gameId) ? lightsOutSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

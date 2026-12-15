@@ -8819,6 +8819,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _mateInOneSessions.discard(db, session));
 
   @override
+  Future<LightsOutSession?> activeLightsOut() async =>
+      _lightsOutSessions.active(await _connect());
+
+  @override
+  Future<LightsOutSession?> latestLightsOut() async =>
+      _lightsOutSessions.latest(await _connect());
+
+  @override
+  Future<LightsOutSession> startLightsOut({
+    required int seed,
+    required LightsOutTier tier,
+  }) => _transaction(
+    (db) => _lightsOutSessions.begin(
+      db,
+      (id) => LightsOutSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<LightsOutSession> saveLightsOut(
+    LightsOutSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _lightsOutSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<LightsOutSession> saveLightsOutTime(
+    LightsOutSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _lightsOutSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardLightsOut(LightsOutSession session) =>
+      _transaction((db) => _lightsOutSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

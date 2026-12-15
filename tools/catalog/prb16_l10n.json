@@ -1,0 +1,9 @@
+{"lightsOutTitle":{"en":"Lights Out","vi":"Tắt đèn"},
+"lightsOutIntro":{"en":"Pressing a light flips it and the lights above, below, left and right of it. Turn every light off before the presses run out; the fewer presses, the better. Undo gives a press back.","vi":"Chạm vào một đèn sẽ đảo trạng thái đèn đó cùng các đèn trên, dưới, trái, phải. Tắt hết đèn trước khi hết lượt chạm; càng ít lượt càng tốt. Hoàn tác sẽ trả lại một lượt."},
+"lightsOutResult":{"en":"Lights Out complete","vi":"Đã xong Tắt đèn"},
+"lightsOutLeft":{"en":"{lights} lights on · {presses} presses left","vi":"Còn {lights} đèn sáng · còn {presses} lượt chạm","meta":{"placeholders":{"lights":{"type":"int"},"presses":{"type":"int"}}}},
+"lightsOutSolved":{"en":"All dark in {used} presses (fewest possible: {fewest}).","vi":"Đã tắt hết sau {used} lượt (ít nhất có thể: {fewest}).","meta":{"placeholders":{"used":{"type":"int"},"fewest":{"type":"int"}}}},
+"lightsOutOut":{"en":"Out of presses.","vi":"Đã hết lượt chạm."},
+"lightsOutOn":{"en":"on","vi":"đang sáng"},
+"lightsOutOff":{"en":"off","vi":"đã tắt"},
+"lightsOutPlay":{"en":"Flip lights and their neighbours until all are off","vi":"Đảo đèn và đèn bên cạnh cho tới khi tắt hết"}}

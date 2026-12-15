@@ -401,6 +401,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.kenKen ||
       GameDefinition.starBattle ||
       GameDefinition.mateInOne ||
+      GameDefinition.lightsOut ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

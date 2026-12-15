@@ -149,6 +149,7 @@ import '../games/logic/akari_screen.dart';
 import '../games/logic/ken_ken_screen.dart';
 import '../games/logic/star_battle_screen.dart';
 import '../games/logic/mate_in_one_screen.dart';
+import '../games/problem_solving/lights_out_screen.dart';
 
 /// Opens a premium game once access is granted; the screens are the same
 /// ones exercised in the debug previews.
@@ -303,6 +304,7 @@ Widget premiumGameScreen(
   'LOG27' => KenKenScreen(initialSeed: seed, store: store),
   'LOG28' => StarBattleScreen(initialSeed: seed, store: store),
   'LOG29' => MateInOneScreen(initialSeed: seed, store: store),
+  'PRB16' => LightsOutScreen(initialSeed: seed, store: store),
   _ when game == GameDefinition.objectRecall => ObjectRecallScreen(
     initialSeed: seed,
     store: store,

@@ -11766,5 +11766,34 @@
   "chessRookLetter": "R",
   "chessBishopLetter": "B",
   "chessKnightLetter": "N",
-  "mateInOnePlay": "Find the move that checkmates"
+  "mateInOnePlay": "Find the move that checkmates",
+  "lightsOutTitle": "Lights Out",
+  "lightsOutIntro": "Pressing a light flips it and the lights above, below, left and right of it. Turn every light off before the presses run out; the fewer presses, the better. Undo gives a press back.",
+  "lightsOutResult": "Lights Out complete",
+  "lightsOutLeft": "{lights} lights on · {presses} presses left",
+  "@lightsOutLeft": {
+    "placeholders": {
+      "lights": {
+        "type": "int"
+      },
+      "presses": {
+        "type": "int"
+      }
+    }
+  },
+  "lightsOutSolved": "All dark in {used} presses (fewest possible: {fewest}).",
+  "@lightsOutSolved": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "fewest": {
+        "type": "int"
+      }
+    }
+  },
+  "lightsOutOut": "Out of presses.",
+  "lightsOutOn": "on",
+  "lightsOutOff": "off",
+  "lightsOutPlay": "Flip lights and their neighbours until all are off"
 }
