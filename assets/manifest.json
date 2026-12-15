@@ -419,6 +419,277 @@
       ]
     },
     {
+      "id": "audio.skill.memory",
+      "path": "assets/audio/skill_memory.wav",
+      "sha256": "bb9f5cc2ac93cd6f810d7642ddb2b825b9b067ffdaedd6197c68135850e9cb5f",
+      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
+      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/glass_002.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "license": "CC0-1.0",
+      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
+      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "provenance": "Unmodified glass_002.wav, renamed",
+      "review": "Verified CC0 licence text and hash",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.skill.logic",
+      "path": "assets/audio/skill_logic.wav",
+      "sha256": "f9d0ef5a5c740c2ac250ac3876db9e4340669044a5bf78ae09192918db3e2ebc",
+      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
+      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/confirmation_001.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "license": "CC0-1.0",
+      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
+      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "provenance": "Unmodified confirmation_001.wav, renamed",
+      "review": "Verified CC0 licence text and hash",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.skill.attention",
+      "path": "assets/audio/skill_attention.wav",
+      "sha256": "62004129482c8521549ae3c7c8579f81c3618937bfa25dde125fcf0daa6f066a",
+      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
+      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/select_003.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "license": "CC0-1.0",
+      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
+      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "provenance": "Unmodified select_003.wav, renamed",
+      "review": "Verified CC0 licence text and hash",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.skill.math",
+      "path": "assets/audio/skill_math.wav",
+      "sha256": "72973e674ac557ebf29a843c6cc39bc9c7682bd684a737ba46812eea32cac21e",
+      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
+      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/drop_002.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "license": "CC0-1.0",
+      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
+      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "provenance": "Unmodified drop_002.wav, renamed",
+      "review": "Verified CC0 licence text and hash",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.skill.spatial",
+      "path": "assets/audio/skill_spatial.wav",
+      "sha256": "3233c5bad496e64a707177583e34f2ed786212e3da87c123e11ad4ae1e77dfee",
+      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
+      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/maximize_003.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "license": "CC0-1.0",
+      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
+      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "provenance": "Unmodified maximize_003.wav, renamed",
+      "review": "Verified CC0 licence text and hash",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.skill.speed",
+      "path": "assets/audio/skill_speed.wav",
+      "sha256": "f94af5d5117af7bc71325c1acb874e7ca485bfd9d37f1b52e68009e54badc67f",
+      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
+      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/tick_002.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "license": "CC0-1.0",
+      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
+      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "provenance": "Unmodified tick_002.wav, renamed",
+      "review": "Verified CC0 licence text and hash",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.skill.language",
+      "path": "assets/audio/skill_language.wav",
+      "sha256": "7d676b0b09b56f7e5964ad274feb7e7307a4e552bed8cd98e1e3cecfb9c10c36",
+      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
+      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/pluck_001.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "license": "CC0-1.0",
+      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
+      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "provenance": "Unmodified pluck_001.wav, renamed",
+      "review": "Verified CC0 licence text and hash",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.skill.problem_solving",
+      "path": "assets/audio/skill_problem_solving.wav",
+      "sha256": "d9b3719731a409c8109c5a049aceffbff9ff6c0ffe074a02fe52664393139b79",
+      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
+      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/confirmation_003.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "license": "CC0-1.0",
+      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
+      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "provenance": "Unmodified confirmation_003.wav, renamed",
+      "review": "Verified CC0 licence text and hash",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.skill.patterns",
+      "path": "assets/audio/skill_patterns.wav",
+      "sha256": "1b996d5d334b17fc02bf6c46c8da8f401075ca3d0f605accb7db6de5f6808df9",
+      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
+      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/glass_005.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "license": "CC0-1.0",
+      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
+      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "provenance": "Unmodified glass_005.wav, renamed",
+      "review": "Verified CC0 licence text and hash",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.skill.multitasking",
+      "path": "assets/audio/skill_multitasking.wav",
+      "sha256": "57dce5532c75a3aff1e742c59b3b5b1acb83f700d1b9683643201f2aa420a086",
+      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
+      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/switch_002.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "license": "CC0-1.0",
+      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
+      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "provenance": "Unmodified switch_002.wav, renamed",
+      "review": "Verified CC0 licence text and hash",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.miss",
+      "path": "assets/audio/miss.wav",
+      "sha256": "7ed3f06867e213edcb7b314c693e30a6ffe5ea5c694c19b130c4727810a5729a",
+      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
+      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/error_006.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
+      "license": "CC0-1.0",
+      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
+      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "provenance": "Unmodified error_006.wav, renamed",
+      "review": "Verified CC0 licence text and hash",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "font.lexend.variable",
+      "path": "assets/fonts/Lexend-Variable.ttf",
+      "sha256": "3add53e641fbc81da64da4bb254285e2831b52b029527bc0714e2b9610832ee6",
+      "author": "The Lexend Project Authors",
+      "source": "https://github.com/google/fonts/blob/97b86ff6f36d/ofl/lexend/Lexend%5Bwght%5D.ttf",
+      "license": "OFL-1.1",
+      "licensePath": "assets/fonts/OFL-Lexend.txt",
+      "licenseSha256": "5da8505887d0fa7fe963445fd58852707fda34adfeb65af25c99d152bab285bd",
+      "provenance": "Unmodified upstream variable font; Google Fonts lists the vietnamese subset",
+      "review": "Verified source, licence and hash",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.ambient.heavenly",
+      "path": "assets/audio/ambient_heavenly_loop.ogg",
+      "sha256": "a842e9e054019132cacc8fd352e7b31c000ebb51e0b227a2511e1bccb4eb166e",
+      "author": "isaiah658 (OpenGameArt)",
+      "source": "https://opengameart.org/content/heavenly-loop (file 'Heavenly Loop.ogg')",
+      "license": "CC0-1.0",
+      "provenance": "Unmodified OGG, renamed; the page states CC0 and that credit is appreciated but not required",
+      "review": "Licence read on the source page 13 Dec 2026",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.ambient.relaxing",
+      "path": "assets/audio/ambient_relaxing_loop.ogg",
+      "sha256": "3c328794b77d3f3742a5a8fa36606c3b780d15b0b8f6148b29a78ec6caffcd9e",
+      "author": "isaiah658 (OpenGameArt)",
+      "source": "https://opengameart.org/content/ambient-relaxing-loop (file 'Ambient-Loop-isaiah658.ogg')",
+      "license": "CC0-1.0",
+      "provenance": "Unmodified, renamed; the source page lists CC0 as the only licence",
+      "review": "Licence read on the source page 13 Dec 2026",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.ambient.calm",
+      "path": "assets/audio/ambient_calm_loop.mp3",
+      "sha256": "1d7e386c079d4add6b3b1592054846e4977035f26844466e409467c6dc7bdbde",
+      "author": "wipics (OpenGameArt)",
+      "source": "https://opengameart.org/content/calm-loop (file 'Relaxing.mp3')",
+      "license": "CC0-1.0",
+      "provenance": "Unmodified, renamed; the source page lists CC0 as the only licence",
+      "review": "Licence read on the source page 13 Dec 2026",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.ambient.relaxbackground",
+      "path": "assets/audio/ambient_relax_background.ogg",
+      "sha256": "b362bd0017400836b6dc4b4c581e7516c8e1e4bff1b97e1107e14ae00d02f751",
+      "author": "joaquinton (OpenGameArt)",
+      "source": "https://opengameart.org/content/relaxbackground1 (file 'relax_background1.ogg')",
+      "license": "CC0-1.0",
+      "provenance": "Unmodified, renamed; the source page lists CC0 as the only licence",
+      "review": "Licence read on the source page 13 Dec 2026",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "rive.gummo",
+      "path": "assets/rive/gummo.riv",
+      "sha256": "5505656a3b739830a91d60e7533aeef4eeb75db59361c7f63c9277a8cd633f78",
+      "author": "charmotion (Rive Marketplace)",
+      "source": "https://rive.app/marketplace/29301-55491-gummo-interactive-blob-mascot-with-10-moods/ (runtime file https://public.rive.app/community/runtime-files/29301-55491-gummo-interactive-blob-mascot-with-10-moods.riv)",
+      "license": "CC-BY-4.0",
+      "provenance": "\"Gummo: interactive blob mascot with 10 moods\" by charmotion, unmodified, renamed",
+      "review": "Licence field read on the Marketplace page 15 Dec 2026; credited in Settings > Credits",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "rive.streak_fire",
+      "path": "assets/rive/streak_fire.riv",
+      "sha256": "9f150ad3293cac8903df5fca7910b74b2e4f4946ed37b05996f64dac6e10bfd0",
+      "author": "margaritas (Rive Marketplace)",
+      "source": "https://rive.app/marketplace/16671-31362-fire/ (runtime file https://public.rive.app/community/runtime-files/16671-31362-fire.riv)",
+      "license": "CC-BY-4.0",
+      "provenance": "\"Fire\" by margaritas, unmodified, renamed",
+      "review": "Licence field read on the Marketplace page 15 Dec 2026; credited in Settings > Credits",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "rive.confetti",
+      "path": "assets/rive/confetti.riv",
+      "sha256": "c58a57f8f0558685cdc027d07f4ff3aece90bc07c56bdd67c7d2a4886540deed",
+      "author": "sergeyz-GVQH4 (Rive Marketplace)",
+      "source": "https://rive.app/marketplace/15318-28910-confetti-animation/ (runtime file https://public.rive.app/community/runtime-files/15318-28910-confetti-animation.riv)",
+      "license": "CC-BY-4.0",
+      "provenance": "\"Confetti Animation\" by sergeyz-GVQH4, unmodified, renamed",
+      "review": "Licence field read on the Marketplace page 15 Dec 2026; credited in Settings > Credits",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.skill.attention",
       "path": "assets/art/skills/attention.webp",
       "sha256": "f0f7d92fea74bbe6e0a1a934df8d659532013895b994b2de28d6d86e0383eb8b",
@@ -575,6 +846,19 @@
       ]
     },
     {
+      "id": "art.game.akari",
+      "path": "assets/art/games/akari.webp",
+      "sha256": "7a3367a6030eabce840af56933dcd1adc71c762154863ac7b46f685358eed861",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.game.anagram",
       "path": "assets/art/games/anagram.webp",
       "sha256": "6d706ae95631a980badcc31a611ec58c8328191f9bdcaf46cba49a013e5c3362",
@@ -656,6 +940,19 @@
       "id": "art.game.booleanChallenge",
       "path": "assets/art/games/booleanChallenge.webp",
       "sha256": "a33291992b41ff64b94f73a4f168501edce385ac518117f07b4dfbc0c35d02a1",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.game.brevity",
+      "path": "assets/art/games/brevity.webp",
+      "sha256": "c37a512ffe61e11625a0e52775eda31daae92d7972f40c411e38ee6c015826c5",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -913,6 +1210,32 @@
       ]
     },
     {
+      "id": "art.game.dotEstimate",
+      "path": "assets/art/games/dotEstimate.webp",
+      "sha256": "b4270c6aa15f27f503248f735d3f8836dcab49d9256e0a5e6542c5e80e1367df",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.game.drumBeat",
+      "path": "assets/art/games/drumBeat.webp",
+      "sha256": "17994765e26e9153ae9d4a2007fc2122eacaa45346ce450282236a5fad91b086",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.game.dual",
       "path": "assets/art/games/dual.webp",
       "sha256": "b6d1dd7e4f810841375baab9e44b5434f2f8479dc7ec5dcfc1dd898dd35aff19",
@@ -1030,6 +1353,19 @@
       ]
     },
     {
+      "id": "art.game.flightPath",
+      "path": "assets/art/games/flightPath.webp",
+      "sha256": "6d59e104dc110b100416da17b98e128ab337074e0bac1c7d74fa7d9bf07dc8b0",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.game.flowNetwork",
       "path": "assets/art/games/flowNetwork.webp",
       "sha256": "d1341b7919b2dd214d0adfb6ff68bf13448d3a3645da44c5edd826c2d391d9d6",
@@ -1069,6 +1405,19 @@
       ]
     },
     {
+      "id": "art.game.fourGroups",
+      "path": "assets/art/games/fourGroups.webp",
+      "sha256": "19a915b52cc9783394a50d294095c11564ee888a8c396d1e5d2d8acc6ac0e0d2",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.game.fractalPattern",
       "path": "assets/art/games/fractalPattern.webp",
       "sha256": "c0832b51af98e843b863e7afb87e129bcc3c6bb64da9236063fd239b9f40a46f",
@@ -1085,6 +1434,19 @@
       "id": "art.game.fractionMatch",
       "path": "assets/art/games/fractionMatch.webp",
       "sha256": "8f2aa521ed8ee60f23f6fd40884c2d31ed537de07d972462bcce5068e8ebc5bf",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.game.futoshiki",
+      "path": "assets/art/games/futoshiki.webp",
+      "sha256": "16366c3bbc269d91c325acd6eb33e74d64eeae95b7b76f4ae082ca4f29a5f5b5",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1199,6 +1561,19 @@
       ]
     },
     {
+      "id": "art.game.kenKen",
+      "path": "assets/art/games/kenKen.webp",
+      "sha256": "7e20c889dec4bbc3a822ae467679d88e69b98c24ea2be17581c215c708bd7f4d",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.game.kitchenManager",
       "path": "assets/art/games/kitchenManager.webp",
       "sha256": "9a301bde0785c46243a8487bfde253237c597846d7e35f708b35da518a7bf764",
@@ -1215,6 +1590,32 @@
       "id": "art.game.knightsTour",
       "path": "assets/art/games/knightsTour.webp",
       "sha256": "5ae08337a1d270317833294bb573dba74d737e8f871847b30185ea0fe9f81ea1",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.game.letterHive",
+      "path": "assets/art/games/letterHive.webp",
+      "sha256": "8eb8b5b0ec78e2c5f8cf334390602055be35379a4ee9d4b2a21a38b6a0f89119",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.game.lightsOut",
+      "path": "assets/art/games/lightsOut.webp",
+      "sha256": "a55f6e372ee4409a11e1d6a2aee6e3d486906a1057dd0f33745476c5aa879d16",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1267,6 +1668,45 @@
       "id": "art.game.logicGates",
       "path": "assets/art/games/logicGates.webp",
       "sha256": "f8969de506d782e1c887693c0e40914398b84eae5ba48d236f8d38b9a04e5205",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.game.logicMines",
+      "path": "assets/art/games/logicMines.webp",
+      "sha256": "8a452e28cd904c0694c23942b2f5b13f08c36fd013a63c0acd1b965511c3ca06",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.game.makeTarget",
+      "path": "assets/art/games/makeTarget.webp",
+      "sha256": "32613787d3a170e9d9b109a26c5315a30d2e32fd92b4f1d47491bc2b5b6ccf75",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.game.mateInOne",
+      "path": "assets/art/games/mateInOne.webp",
+      "sha256": "a44f08db455583c996289c2bcee1a85b38077abf1b87f1175cda88b2104403bf",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1394,6 +1834,19 @@
       ]
     },
     {
+      "id": "art.game.miniCrossword",
+      "path": "assets/art/games/miniCrossword.webp",
+      "sha256": "10429c0867d5561528d06721b82ce94e032d99b5f1897ee824db736fbc58bb74",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.game.mirrorImage",
       "path": "assets/art/games/mirrorImage.webp",
       "sha256": "53f1d09b3b229653413da5c5dadb4c01b458051bb52bf53d477c612758ce48ca",
@@ -1423,6 +1876,19 @@
       "id": "art.game.missingWord",
       "path": "assets/art/games/missingWord.webp",
       "sha256": "62d7ef77ca743c626330b31b0033c5c4b78a29251379297a858ba83bc7826fa5",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.game.moreOrLess",
+      "path": "assets/art/games/moreOrLess.webp",
+      "sha256": "9f2cbca9ba1271f63ff81408b0f27ca4edee4f8300a00f89c429a274dfeec6d9",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1498,9 +1964,48 @@
       ]
     },
     {
+      "id": "art.game.nonogram",
+      "path": "assets/art/games/nonogram.webp",
+      "sha256": "edf112971964cff2661fd1263c9f2b83b25f987210438fbb20aabc4e159cd6e9",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.game.noRepeat",
+      "path": "assets/art/games/noRepeat.webp",
+      "sha256": "a1d78c34e1c14dfcc5202e0d851f2887e440947b9b030dc7103d2be2ab1a0869",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.game.numberBalance",
       "path": "assets/art/games/numberBalance.webp",
       "sha256": "d4ac6632933cf5cfb4e58a048647ba9215e9a69a47ae09f413b8f8ffb7b2a318",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.game.numberLink",
+      "path": "assets/art/games/numberLink.webp",
+      "sha256": "5b9d1a0ba676a14b9f6ceb09f5a7938c994dad4a5a9ef4307e6cf11a6d6e989d",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -1706,6 +2211,19 @@
       ]
     },
     {
+      "id": "art.game.pinballRecall",
+      "path": "assets/art/games/pinballRecall.webp",
+      "sha256": "ee2b9f0beaa9ce64087987e9a4caaf9dda0866fc648d1ae47cf43e9e5dcfdd41",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.game.pipeConnect",
       "path": "assets/art/games/pipeConnect.webp",
       "sha256": "00693a4936a7624d0cee5a3dc4ddacc80d9f852498f4e97ec5c013b21cd8b207",
@@ -1865,6 +2383,19 @@
       "id": "art.game.riverCrossing",
       "path": "assets/art/games/riverCrossing.webp",
       "sha256": "f51b6341b4a8ac23c7fa8ceeffffcf6f43159a3cec163eeca7dcbc53bf05e408",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.game.riverWatch",
+      "path": "assets/art/games/riverWatch.webp",
+      "sha256": "a050dd0c28425240f7b571842ea3ade24f07168c5ea20a5ec6337982fd5c0c6b",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2070,6 +2601,19 @@
       ]
     },
     {
+      "id": "art.game.skyscrapers",
+      "path": "assets/art/games/skyscrapers.webp",
+      "sha256": "d94e860098271d5002f121a8e3ae1f560f410db30deadc3d7e40f23de7a34b8f",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.game.slidingPuzzle",
       "path": "assets/art/games/slidingPuzzle.webp",
       "sha256": "40ded9aad7ce4228ea052287a8b62493a5edbe365b80d411b834a26935d541d2",
@@ -2122,6 +2666,19 @@
       ]
     },
     {
+      "id": "art.game.spatialMatch",
+      "path": "assets/art/games/spatialMatch.webp",
+      "sha256": "6034fed0e175a0220b6f020043d88dd26fdd6a7d6d7ecf5966e5ed7fbb8cbe0b",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.game.speedDecision",
       "path": "assets/art/games/speedDecision.webp",
       "sha256": "66160cfbdb33a72aa5e2512165a00c56a28b1e5b2acfb3705e2aa17942932be2",
@@ -2151,6 +2708,19 @@
       "id": "art.game.splitAttention",
       "path": "assets/art/games/splitAttention.webp",
       "sha256": "34159a6e92bd7806a37af241987d811924e547e7a8fea03c9dff66e5c6cbab10",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.game.starBattle",
+      "path": "assets/art/games/starBattle.webp",
+      "sha256": "9d494a0da11e529e08d56ce3594e89341870b77f0a083c39ed49500c0537ec2e",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2278,6 +2848,19 @@
       ]
     },
     {
+      "id": "art.game.takuzu",
+      "path": "assets/art/games/takuzu.webp",
+      "sha256": "ddb3390d811885fc2160ac5cf2415ab52145fd87c4822a8893c3d18351726128",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.game.tangram",
       "path": "assets/art/games/tangram.webp",
       "sha256": "3503e1f52f298a34db984f041039deca8eda1379467aedac8a8ed5e5c7309602",
@@ -2330,6 +2913,19 @@
       ]
     },
     {
+      "id": "art.game.themeSearch",
+      "path": "assets/art/games/themeSearch.webp",
+      "sha256": "74b5eede482e568dabb856e3fa4953699b1ba0a3eb91bd71bd20d8bc4754f326",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.game.threeDRotation",
       "path": "assets/art/games/threeDRotation.webp",
       "sha256": "2ce871185158d677ca503b1b100f00f6d944a7428d5988215efe0485a01ece29",
@@ -2343,9 +2939,35 @@
       ]
     },
     {
+      "id": "art.game.tileMerge",
+      "path": "assets/art/games/tileMerge.webp",
+      "sha256": "7602e635e292cd75f0dfc831fa7b576cf4ac9ab03fb757d0757283ed0fe961f3",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.game.tilePattern",
       "path": "assets/art/games/tilePattern.webp",
       "sha256": "3ab06115987b2761490c05156c2ea5d7cfd32779adcdaa02acfa471ef5b2e979",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.game.towerStack",
+      "path": "assets/art/games/towerStack.webp",
+      "sha256": "d54f11fc83325af0dff6756e1125b77266eab23668d63dc14f15804ea460b3ff",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
@@ -2538,6 +3160,45 @@
       ]
     },
     {
+      "id": "art.game.wordGrid",
+      "path": "assets/art/games/wordGrid.webp",
+      "sha256": "cf105303ddab93ada5f8bedd3998fe831b2f0fbf98b0cee52a05ae46496cb8ed",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.game.wordGuess",
+      "path": "assets/art/games/wordGuess.webp",
+      "sha256": "48d2638d5916f22b3fe3dec82b9a7e23f5e534e2adb431d99f700f46ae443209",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.game.wordLadder",
+      "path": "assets/art/games/wordLadder.webp",
+      "sha256": "8e7c3a5071771f23914f444c91855f445db3bcbc3dcee72057e95e4aee2d5d7b",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Codex CLI image generation, 'Flat Candy' style; prompts in docs/redesign/ART_PROMPTS.md; downscaled to 384 px WebP",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "AI-generated illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.game.wordRecall",
       "path": "assets/art/games/wordRecall.webp",
       "sha256": "48ea72c03f4d91359d3a6f792fa0d9d8526007f988cf935c890d7f23fe3d9098",
@@ -2564,238 +3225,6 @@
       ]
     },
     {
-      "id": "audio.skill.memory",
-      "path": "assets/audio/skill_memory.wav",
-      "sha256": "bb9f5cc2ac93cd6f810d7642ddb2b825b9b067ffdaedd6197c68135850e9cb5f",
-      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
-      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/glass_002.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
-      "license": "CC0-1.0",
-      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
-      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
-      "provenance": "Unmodified glass_002.wav, renamed",
-      "review": "Verified CC0 licence text and hash",
-      "usedBy": [
-        "app"
-      ]
-    },
-    {
-      "id": "audio.skill.logic",
-      "path": "assets/audio/skill_logic.wav",
-      "sha256": "f9d0ef5a5c740c2ac250ac3876db9e4340669044a5bf78ae09192918db3e2ebc",
-      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
-      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/confirmation_001.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
-      "license": "CC0-1.0",
-      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
-      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
-      "provenance": "Unmodified confirmation_001.wav, renamed",
-      "review": "Verified CC0 licence text and hash",
-      "usedBy": [
-        "app"
-      ]
-    },
-    {
-      "id": "audio.skill.attention",
-      "path": "assets/audio/skill_attention.wav",
-      "sha256": "62004129482c8521549ae3c7c8579f81c3618937bfa25dde125fcf0daa6f066a",
-      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
-      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/select_003.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
-      "license": "CC0-1.0",
-      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
-      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
-      "provenance": "Unmodified select_003.wav, renamed",
-      "review": "Verified CC0 licence text and hash",
-      "usedBy": [
-        "app"
-      ]
-    },
-    {
-      "id": "audio.skill.math",
-      "path": "assets/audio/skill_math.wav",
-      "sha256": "72973e674ac557ebf29a843c6cc39bc9c7682bd684a737ba46812eea32cac21e",
-      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
-      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/drop_002.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
-      "license": "CC0-1.0",
-      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
-      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
-      "provenance": "Unmodified drop_002.wav, renamed",
-      "review": "Verified CC0 licence text and hash",
-      "usedBy": [
-        "app"
-      ]
-    },
-    {
-      "id": "audio.skill.spatial",
-      "path": "assets/audio/skill_spatial.wav",
-      "sha256": "3233c5bad496e64a707177583e34f2ed786212e3da87c123e11ad4ae1e77dfee",
-      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
-      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/maximize_003.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
-      "license": "CC0-1.0",
-      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
-      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
-      "provenance": "Unmodified maximize_003.wav, renamed",
-      "review": "Verified CC0 licence text and hash",
-      "usedBy": [
-        "app"
-      ]
-    },
-    {
-      "id": "audio.skill.speed",
-      "path": "assets/audio/skill_speed.wav",
-      "sha256": "f94af5d5117af7bc71325c1acb874e7ca485bfd9d37f1b52e68009e54badc67f",
-      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
-      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/tick_002.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
-      "license": "CC0-1.0",
-      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
-      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
-      "provenance": "Unmodified tick_002.wav, renamed",
-      "review": "Verified CC0 licence text and hash",
-      "usedBy": [
-        "app"
-      ]
-    },
-    {
-      "id": "audio.skill.language",
-      "path": "assets/audio/skill_language.wav",
-      "sha256": "7d676b0b09b56f7e5964ad274feb7e7307a4e552bed8cd98e1e3cecfb9c10c36",
-      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
-      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/pluck_001.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
-      "license": "CC0-1.0",
-      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
-      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
-      "provenance": "Unmodified pluck_001.wav, renamed",
-      "review": "Verified CC0 licence text and hash",
-      "usedBy": [
-        "app"
-      ]
-    },
-    {
-      "id": "audio.skill.problem_solving",
-      "path": "assets/audio/skill_problem_solving.wav",
-      "sha256": "d9b3719731a409c8109c5a049aceffbff9ff6c0ffe074a02fe52664393139b79",
-      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
-      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/confirmation_003.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
-      "license": "CC0-1.0",
-      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
-      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
-      "provenance": "Unmodified confirmation_003.wav, renamed",
-      "review": "Verified CC0 licence text and hash",
-      "usedBy": [
-        "app"
-      ]
-    },
-    {
-      "id": "audio.skill.patterns",
-      "path": "assets/audio/skill_patterns.wav",
-      "sha256": "1b996d5d334b17fc02bf6c46c8da8f401075ca3d0f605accb7db6de5f6808df9",
-      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
-      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/glass_005.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
-      "license": "CC0-1.0",
-      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
-      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
-      "provenance": "Unmodified glass_005.wav, renamed",
-      "review": "Verified CC0 licence text and hash",
-      "usedBy": [
-        "app"
-      ]
-    },
-    {
-      "id": "audio.skill.multitasking",
-      "path": "assets/audio/skill_multitasking.wav",
-      "sha256": "57dce5532c75a3aff1e742c59b3b5b1acb83f700d1b9683643201f2aa420a086",
-      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
-      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/switch_002.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
-      "license": "CC0-1.0",
-      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
-      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
-      "provenance": "Unmodified switch_002.wav, renamed",
-      "review": "Verified CC0 licence text and hash",
-      "usedBy": [
-        "app"
-      ]
-    },
-    {
-      "id": "audio.miss",
-      "path": "assets/audio/miss.wav",
-      "sha256": "7ed3f06867e213edcb7b314c693e30a6ffe5ea5c694c19b130c4727810a5729a",
-      "author": "Kenney (kenney.nl), Interface Sounds 1.0",
-      "source": "https://github.com/Calinou/kenney-interface-sounds/blob/4596a49eaf5a533948d49a47467f606bcdea70ff/addons/kenney_interface_sounds/error_006.wav (WAV conversion of https://kenney.nl/assets/interface-sounds)",
-      "license": "CC0-1.0",
-      "licensePath": "assets/audio/LICENSE-Kenney-Interface-Sounds.txt",
-      "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
-      "provenance": "Unmodified error_006.wav, renamed",
-      "review": "Verified CC0 licence text and hash",
-      "usedBy": [
-        "app"
-      ]
-    },
-    {
-      "id": "font.lexend.variable",
-      "path": "assets/fonts/Lexend-Variable.ttf",
-      "sha256": "3add53e641fbc81da64da4bb254285e2831b52b029527bc0714e2b9610832ee6",
-      "author": "The Lexend Project Authors",
-      "source": "https://github.com/google/fonts/blob/97b86ff6f36d/ofl/lexend/Lexend%5Bwght%5D.ttf",
-      "license": "OFL-1.1",
-      "licensePath": "assets/fonts/OFL-Lexend.txt",
-      "licenseSha256": "5da8505887d0fa7fe963445fd58852707fda34adfeb65af25c99d152bab285bd",
-      "provenance": "Unmodified upstream variable font; Google Fonts lists the vietnamese subset",
-      "review": "Verified source, licence and hash",
-      "usedBy": [
-        "app"
-      ]
-    },
-    {
-      "id": "audio.ambient.heavenly",
-      "path": "assets/audio/ambient_heavenly_loop.ogg",
-      "sha256": "a842e9e054019132cacc8fd352e7b31c000ebb51e0b227a2511e1bccb4eb166e",
-      "author": "isaiah658 (OpenGameArt)",
-      "source": "https://opengameart.org/content/heavenly-loop (file 'Heavenly Loop.ogg')",
-      "license": "CC0-1.0",
-      "provenance": "Unmodified OGG, renamed; the page states CC0 and that credit is appreciated but not required",
-      "review": "Licence read on the source page 13 Dec 2026",
-      "usedBy": [
-        "app"
-      ]
-    },
-    {
-      "id": "audio.ambient.relaxing",
-      "path": "assets/audio/ambient_relaxing_loop.ogg",
-      "sha256": "3c328794b77d3f3742a5a8fa36606c3b780d15b0b8f6148b29a78ec6caffcd9e",
-      "author": "isaiah658 (OpenGameArt)",
-      "source": "https://opengameart.org/content/ambient-relaxing-loop (file 'Ambient-Loop-isaiah658.ogg')",
-      "license": "CC0-1.0",
-      "provenance": "Unmodified, renamed; the source page lists CC0 as the only licence",
-      "review": "Licence read on the source page 13 Dec 2026",
-      "usedBy": [
-        "app"
-      ]
-    },
-    {
-      "id": "audio.ambient.calm",
-      "path": "assets/audio/ambient_calm_loop.mp3",
-      "sha256": "1d7e386c079d4add6b3b1592054846e4977035f26844466e409467c6dc7bdbde",
-      "author": "wipics (OpenGameArt)",
-      "source": "https://opengameart.org/content/calm-loop (file 'Relaxing.mp3')",
-      "license": "CC0-1.0",
-      "provenance": "Unmodified, renamed; the source page lists CC0 as the only licence",
-      "review": "Licence read on the source page 13 Dec 2026",
-      "usedBy": [
-        "app"
-      ]
-    },
-    {
-      "id": "audio.ambient.relaxbackground",
-      "path": "assets/audio/ambient_relax_background.ogg",
-      "sha256": "b362bd0017400836b6dc4b4c581e7516c8e1e4bff1b97e1107e14ae00d02f751",
-      "author": "joaquinton (OpenGameArt)",
-      "source": "https://opengameart.org/content/relaxbackground1 (file 'relax_background1.ogg')",
-      "license": "CC0-1.0",
-      "provenance": "Unmodified, renamed; the source page lists CC0 as the only licence",
-      "review": "Licence read on the source page 13 Dec 2026",
-      "usedBy": [
-        "app"
-      ]
-    },
-    {
       "id": "art.subject.addition",
       "path": "assets/art/subjects/addition.webp",
       "sha256": "89eab6cdfc7fcd40341aeec534939e9460e2aab4a7a107f24c896e8051a2a882",
@@ -2814,6 +3243,19 @@
       "sha256": "157f21f60a31c5b9faab3ff54207818040479c185a0cba6125d65e6ca0a5d811",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.airTraffic by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.akari",
+      "path": "assets/art/subjects/akari.webp",
+      "sha256": "1526ac0de7e29cde484993da703ae035983210b268f20a56a11ae1d3726de765",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.akari by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "Derived from the AI-generated game illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -2905,6 +3347,19 @@
       "sha256": "789debc4cb8c032fd38cffe0b7c83f52ba340378b86f875b8b8b5b9ebadfdb10",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.booleanChallenge by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.brevity",
+      "path": "assets/art/subjects/brevity.webp",
+      "sha256": "725a1c7550dcec64205cb916ac0abd1f85fcbc5a95397e39fea0d385965d5747",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.brevity by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "Derived from the AI-generated game illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -3160,6 +3615,32 @@
       ]
     },
     {
+      "id": "art.subject.dotEstimate",
+      "path": "assets/art/subjects/dotEstimate.webp",
+      "sha256": "38c1bbc25398ed2f97329988c7cfaec21cc425b2ee73cb0203814378f73cad4f",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.dotEstimate by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.drumBeat",
+      "path": "assets/art/subjects/drumBeat.webp",
+      "sha256": "76d3e24ef6a81e8cac7ff7de6b3146e67a8b600b5490eeb0f986c35c549f93c4",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.drumBeat by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.subject.dual",
       "path": "assets/art/subjects/dual.webp",
       "sha256": "afba8b1e6a8d17c4c7cd816cf29abf7b1b26ad85e053192d7419917dedad1018",
@@ -3277,6 +3758,19 @@
       ]
     },
     {
+      "id": "art.subject.flightPath",
+      "path": "assets/art/subjects/flightPath.webp",
+      "sha256": "35a24e9118a088cca9e40dfb02a1bdb9241f1ee010f8a40373294d5da6265a24",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.flightPath by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.subject.flowNetwork",
       "path": "assets/art/subjects/flowNetwork.webp",
       "sha256": "4e97017c26c65c29992214f80d4e977d3e7711b28bdaf7f65c812685fe242905",
@@ -3316,6 +3810,19 @@
       ]
     },
     {
+      "id": "art.subject.fourGroups",
+      "path": "assets/art/subjects/fourGroups.webp",
+      "sha256": "5138e21dd6ea92083e88c27edac923ba310805072ac40712323b5c2db546856a",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.fourGroups by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.subject.fractalPattern",
       "path": "assets/art/subjects/fractalPattern.webp",
       "sha256": "ee737e5219e4e091ccd8393bd503ce662d24d963314471bdab0700b730c7deca",
@@ -3334,6 +3841,19 @@
       "sha256": "a87d911d1c7ffd3ef16a1cedf54260001ddedc26bac0ae11ffcaa34081ee3714",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.fractionMatch by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.futoshiki",
+      "path": "assets/art/subjects/futoshiki.webp",
+      "sha256": "a10f946438677a5f5d0d76054c3f555279d448e8b62468160e89d89948c29104",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.futoshiki by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "Derived from the AI-generated game illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -3446,6 +3966,19 @@
       ]
     },
     {
+      "id": "art.subject.kenKen",
+      "path": "assets/art/subjects/kenKen.webp",
+      "sha256": "b2d29ae3e1e12e612d0c7fbd64c322b112661c9f5f0483718d7f7f249762ac48",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.kenKen by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.subject.kitchenManager",
       "path": "assets/art/subjects/kitchenManager.webp",
       "sha256": "0f535ead1dff4f2d6680ff59a06a1a8e6b2f5a07a9d99a5b48f136b3a360f7cb",
@@ -3464,6 +3997,32 @@
       "sha256": "624ccebb516e3d70d1444957d773e4e05656e04da1dc90b203c5e91f09b38cb4",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.knightsTour by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.letterHive",
+      "path": "assets/art/subjects/letterHive.webp",
+      "sha256": "af0feadf3ae9c6d4507ba7c1329e98f306402f84cdc71e897c80af43c2e49fa4",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.letterHive by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.lightsOut",
+      "path": "assets/art/subjects/lightsOut.webp",
+      "sha256": "13e692268eaf82690207449c3d1b68feb6b356fd4572371f7eba94f397aaeeed",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.lightsOut by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "Derived from the AI-generated game illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -3516,6 +4075,45 @@
       "sha256": "38e9b28acdc4ddaa93ccedc213933e82d540fe92ac77125bd8d4e730cab8033e",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.logicGates by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.logicMines",
+      "path": "assets/art/subjects/logicMines.webp",
+      "sha256": "b8c647175d9c0f71476ffc2a0195e850cdfb4619d5be7b62cea3d35c9418510a",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.logicMines by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.makeTarget",
+      "path": "assets/art/subjects/makeTarget.webp",
+      "sha256": "eda413addadeb8ebd76a6c4e65e44b1e52c7502db03fe30053da7e8a81975189",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.makeTarget by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.mateInOne",
+      "path": "assets/art/subjects/mateInOne.webp",
+      "sha256": "f16a804d7132dde8455bbaad2d093c36d5bd2f0c5084d3429a5f4180ad6edd15",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.mateInOne by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "Derived from the AI-generated game illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -3641,6 +4239,19 @@
       ]
     },
     {
+      "id": "art.subject.miniCrossword",
+      "path": "assets/art/subjects/miniCrossword.webp",
+      "sha256": "9681d64f68a8aa5a3d99b3da5cc4863c29c36e2e26efc5e1d5b35e0bd555db0c",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.miniCrossword by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.subject.mirrorImage",
       "path": "assets/art/subjects/mirrorImage.webp",
       "sha256": "f8fb04990683b353c7cb8ee6726ac61e1e23e23cbb825a3e9b966903b1fc103a",
@@ -3672,6 +4283,19 @@
       "sha256": "76679578e50eed7c9443ec11a4060f73f2d06033d761aaac8683f9471cdf711b",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.missingWord by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.moreOrLess",
+      "path": "assets/art/subjects/moreOrLess.webp",
+      "sha256": "9f525aeb1b95f11d76c13628fac52023613668468598afc5723d8fb6a8b58718",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.moreOrLess by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "Derived from the AI-generated game illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -3745,11 +4369,50 @@
       ]
     },
     {
+      "id": "art.subject.nonogram",
+      "path": "assets/art/subjects/nonogram.webp",
+      "sha256": "342c94b367406621eec5adc7e2774c846254e09219c915cb6bc2a81a57b0e407",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.nonogram by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.noRepeat",
+      "path": "assets/art/subjects/noRepeat.webp",
+      "sha256": "21b0b022f3dbe101df6608091e53de3f21c25d87e2f8373ee7999605435be976",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.noRepeat by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.subject.numberBalance",
       "path": "assets/art/subjects/numberBalance.webp",
       "sha256": "e27789283f03af95fc1efb122f1b46fa800db33d390d57b3299bdacc788dfadd",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.numberBalance by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.numberLink",
+      "path": "assets/art/subjects/numberLink.webp",
+      "sha256": "996aca45036006e404beb60415e8d8f893d8bd5a1039ef3223624d3a969e9ef7",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.numberLink by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "Derived from the AI-generated game illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -3953,6 +4616,19 @@
       ]
     },
     {
+      "id": "art.subject.pinballRecall",
+      "path": "assets/art/subjects/pinballRecall.webp",
+      "sha256": "52250e6a124028f53d2234ff0f98dcb7e7e3ce96b49a2778442ef96b7f65d9d8",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.pinballRecall by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.subject.pipeConnect",
       "path": "assets/art/subjects/pipeConnect.webp",
       "sha256": "2cb7780af8c667c6650362d1a39e5d7fd6af085aaae8a280df9ba6b0bcf0336b",
@@ -4114,6 +4790,19 @@
       "sha256": "8f9b74cbf864b650f80223305855e8ff3b574af18ae34c2d7f5ff9aed9836d2c",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.riverCrossing by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.riverWatch",
+      "path": "assets/art/subjects/riverWatch.webp",
+      "sha256": "af53fb4086ad0c067534846e55005bdf5316c171867c24f9b490d6e09f63a661",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.riverWatch by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "Derived from the AI-generated game illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -4447,6 +5136,19 @@
       ]
     },
     {
+      "id": "art.subject.skyscrapers",
+      "path": "assets/art/subjects/skyscrapers.webp",
+      "sha256": "5286b332b96e1acb48ac17b079bf73641507f245675dfccb67a3504c101ef090",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.skyscrapers by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.subject.slidingPuzzle",
       "path": "assets/art/subjects/slidingPuzzle.webp",
       "sha256": "bb27c9f5886b3d205683471f179827ede248fbdb3184962d9ec867c0342aafc1",
@@ -4499,6 +5201,19 @@
       ]
     },
     {
+      "id": "art.subject.spatialMatch",
+      "path": "assets/art/subjects/spatialMatch.webp",
+      "sha256": "c541655789625b9bbfdca6c3b663fe983aa6f3a7c573d6efe921f0984f99568a",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.spatialMatch by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.subject.speedDecision",
       "path": "assets/art/subjects/speedDecision.webp",
       "sha256": "a089455c2729330eb54d798016ee039bbdc349c7ec15b0a7abd30352e6e08e8d",
@@ -4530,6 +5245,19 @@
       "sha256": "9a2e2c8a5031cf9cf79c81fa970d3692b469a451a97264dd047eed1d5938dd4a",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.splitAttention by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.starBattle",
+      "path": "assets/art/subjects/starBattle.webp",
+      "sha256": "49e85474a9ab125b2271c49afd1aede96c053d5b05b9a96dc2229388ada6ec25",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.starBattle by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "Derived from the AI-generated game illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -4655,6 +5383,19 @@
       ]
     },
     {
+      "id": "art.subject.takuzu",
+      "path": "assets/art/subjects/takuzu.webp",
+      "sha256": "e57af06eabf13a0d0f103a2a7237700a8fcb024bc5e3c879fb8e0b6eb906fdf2",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.takuzu by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.subject.tangram",
       "path": "assets/art/subjects/tangram.webp",
       "sha256": "2a57cfbc17152cbd5928c4df464ec269a1307d75a3493566b3e191411de9b953",
@@ -4707,6 +5448,19 @@
       ]
     },
     {
+      "id": "art.subject.themeSearch",
+      "path": "assets/art/subjects/themeSearch.webp",
+      "sha256": "dc295dbee3451458686fa0597b47d608acbd5646309fb9b239f185a2df6bbd2e",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.themeSearch by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.subject.threeDRotation",
       "path": "assets/art/subjects/threeDRotation.webp",
       "sha256": "62d474fcbdc00f935fa471f45ff9d8732aed3350dee91f68ff3f169ad8c68edc",
@@ -4720,11 +5474,37 @@
       ]
     },
     {
+      "id": "art.subject.tileMerge",
+      "path": "assets/art/subjects/tileMerge.webp",
+      "sha256": "745ee926614139d9eb01e7e5763d97a45cdbc4000f09e8d4d163ef60d4acfba1",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.tileMerge by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.subject.tilePattern",
       "path": "assets/art/subjects/tilePattern.webp",
       "sha256": "5adddf4a973d3d958e96f9a791bc15b754b8a6330d4f9a176b69c9b6b4b70b45",
       "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
       "source": "Background removed from art.game.tilePattern by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.towerStack",
+      "path": "assets/art/subjects/towerStack.webp",
+      "sha256": "236161d71a95d398c5ec7b6c46d642f178a87b3829fe6968020490fdd849d206",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.towerStack by tools/asset_pipeline/cut_subjects.py",
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "Derived from the AI-generated game illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
@@ -4915,6 +5695,45 @@
       ]
     },
     {
+      "id": "art.subject.wordGrid",
+      "path": "assets/art/subjects/wordGrid.webp",
+      "sha256": "3d8d818471c2e6a075c162cb9f7efadb3d15b158a6ad19102129aa2649f00be8",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.wordGrid by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.wordGuess",
+      "path": "assets/art/subjects/wordGuess.webp",
+      "sha256": "de92ba32ffa5b83d6bca019610e5e3144a4b3a70dab6bff60caf7f2c418a4e33",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.wordGuess by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "art.subject.wordLadder",
+      "path": "assets/art/subjects/wordLadder.webp",
+      "sha256": "135b75ffb455c42713bc75eea59e9617e156e2ded38b64d603d7c67133fdb95f",
+      "author": "Generated for Cognivia with OpenAI image generation through Codex CLI 0.177.3",
+      "source": "Background removed from art.game.wordLadder by tools/asset_pipeline/cut_subjects.py",
+      "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
+      "provenance": "Derived from the AI-generated game illustration, no third-party input images",
+      "review": "Pending owner art review and legal sign-off before release",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
       "id": "art.subject.wordRecall",
       "path": "assets/art/subjects/wordRecall.webp",
       "sha256": "26a2817877b78edb4750831f99cf3776723d202eae9c1dea34c9ff97038020cb",
@@ -4936,45 +5755,6 @@
       "license": "Project-owned generated output (OpenAI terms assign output rights to the user)",
       "provenance": "Derived from the AI-generated game illustration, no third-party input images",
       "review": "Pending owner art review and legal sign-off before release",
-      "usedBy": [
-        "app"
-      ]
-    },
-    {
-      "id": "rive.gummo",
-      "path": "assets/rive/gummo.riv",
-      "sha256": "5505656a3b739830a91d60e7533aeef4eeb75db59361c7f63c9277a8cd633f78",
-      "author": "charmotion (Rive Marketplace)",
-      "source": "https://rive.app/marketplace/29301-55491-gummo-interactive-blob-mascot-with-10-moods/ (runtime file https://public.rive.app/community/runtime-files/29301-55491-gummo-interactive-blob-mascot-with-10-moods.riv)",
-      "license": "CC-BY-4.0",
-      "provenance": "\"Gummo: interactive blob mascot with 10 moods\" by charmotion, unmodified, renamed",
-      "review": "Licence field read on the Marketplace page 15 Dec 2026; credited in Settings > Credits",
-      "usedBy": [
-        "app"
-      ]
-    },
-    {
-      "id": "rive.streak_fire",
-      "path": "assets/rive/streak_fire.riv",
-      "sha256": "9f150ad3293cac8903df5fca7910b74b2e4f4946ed37b05996f64dac6e10bfd0",
-      "author": "margaritas (Rive Marketplace)",
-      "source": "https://rive.app/marketplace/16671-31362-fire/ (runtime file https://public.rive.app/community/runtime-files/16671-31362-fire.riv)",
-      "license": "CC-BY-4.0",
-      "provenance": "\"Fire\" by margaritas, unmodified, renamed",
-      "review": "Licence field read on the Marketplace page 15 Dec 2026; credited in Settings > Credits",
-      "usedBy": [
-        "app"
-      ]
-    },
-    {
-      "id": "rive.confetti",
-      "path": "assets/rive/confetti.riv",
-      "sha256": "c58a57f8f0558685cdc027d07f4ff3aece90bc07c56bdd67c7d2a4886540deed",
-      "author": "sergeyz-GVQH4 (Rive Marketplace)",
-      "source": "https://rive.app/marketplace/15318-28910-confetti-animation/ (runtime file https://public.rive.app/community/runtime-files/15318-28910-confetti-animation.riv)",
-      "license": "CC-BY-4.0",
-      "provenance": "\"Confetti Animation\" by sergeyz-GVQH4, unmodified, renamed",
-      "review": "Licence field read on the Marketplace page 15 Dec 2026; credited in Settings > Credits",
       "usedBy": [
         "app"
       ]
