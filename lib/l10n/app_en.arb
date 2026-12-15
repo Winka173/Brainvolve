@@ -11689,5 +11689,82 @@
   },
   "starBattleStar": "star",
   "starBattleDot": "no star",
-  "starBattlePlay": "Place stars, one per row, column and region"
+  "starBattlePlay": "Place stars, one per row, column and region",
+  "mateInOneTitle": "Mate in One",
+  "mateInOneIntro": "White to move. Find the one move that checkmates the black king. Tap a white piece, then the square it should move to. Letters show the pieces: K king, Q queen, R rook, B bishop, N knight.",
+  "mateInOneResult": "Mate in One complete",
+  "mateInOneScope": "{count} positions",
+  "@mateInOneScope": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mateInOnePick": "Pick a white piece.",
+  "mateInOneWhere": "Where should the {piece} go?",
+  "@mateInOneWhere": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "mateInOneRight": "Checkmate!",
+  "mateInOneWrong": "Not mate. The green arrow shows the mating move.",
+  "mateInOneAnswer": "Mate: {move}",
+  "@mateInOneAnswer": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "mateInOneBoard": "Chess board",
+  "mateInOneSquare": "{square}: {piece}",
+  "@mateInOneSquare": {
+    "placeholders": {
+      "square": {
+        "type": "String"
+      },
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "mateInOneEmpty": "{square}: empty",
+  "@mateInOneEmpty": {
+    "placeholders": {
+      "square": {
+        "type": "String"
+      }
+    }
+  },
+  "chessWhite": "white {piece}",
+  "@chessWhite": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "chessBlack": "black {piece}",
+  "@chessBlack": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "chessKing": "king",
+  "chessQueen": "queen",
+  "chessRook": "rook",
+  "chessBishop": "bishop",
+  "chessKnight": "knight",
+  "chessKingLetter": "K",
+  "chessQueenLetter": "Q",
+  "chessRookLetter": "R",
+  "chessBishopLetter": "B",
+  "chessKnightLetter": "N",
+  "mateInOnePlay": "Find the move that checkmates"
 }

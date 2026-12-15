@@ -174,6 +174,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.akari => copy.akariTitle,
     GameDefinition.kenKen => copy.kenKenTitle,
     GameDefinition.starBattle => copy.starBattleTitle,
+    GameDefinition.mateInOne => copy.mateInOneTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -348,6 +349,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.akari => copy.akariPlay,
     GameDefinition.kenKen => copy.kenKenPlay,
     GameDefinition.starBattle => copy.starBattlePlay,
+    GameDefinition.mateInOne => copy.mateInOnePlay,
   };
 }
 

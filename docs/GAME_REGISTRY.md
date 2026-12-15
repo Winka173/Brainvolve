@@ -1219,3 +1219,8 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### LOG28 Star Places
 
 - Star Battle on 5 x 5 to 7 x 7 grids: one star per row, column and coloured region with no stars touching; regions are grown from a random layout and kept only when that layout is the only one (checked by an independent permutation search). Validated over 660 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="log29-mate-in-one"></a>
+### LOG29 Mate in One
+
+- White to move: find the single checkmating move in random legal positions with kings, queens, rooks, bishops and knights (no pawns, castling or en passant); every position has exactly one mating move, checked by an independent move generator. Mate in two was not built. Validated over 120 seeded decks in tests. Access: premium, locked. Not production accepted.

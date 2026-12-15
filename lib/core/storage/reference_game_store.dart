@@ -8763,6 +8763,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _starBattleSessions.discard(db, session));
 
   @override
+  Future<MateInOneSession?> activeMateInOne() async =>
+      _mateInOneSessions.active(await _connect());
+
+  @override
+  Future<MateInOneSession?> latestMateInOne() async =>
+      _mateInOneSessions.latest(await _connect());
+
+  @override
+  Future<MateInOneSession> startMateInOne({
+    required int seed,
+    required MateInOneTier tier,
+  }) => _transaction(
+    (db) => _mateInOneSessions.begin(
+      db,
+      (id) => MateInOneSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<MateInOneSession> saveMateInOne(
+    MateInOneSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _mateInOneSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<MateInOneSession> saveMateInOneTime(
+    MateInOneSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _mateInOneSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardMateInOne(MateInOneSession session) =>
+      _transaction((db) => _mateInOneSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

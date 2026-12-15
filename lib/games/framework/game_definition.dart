@@ -170,6 +170,7 @@ import '../logic/skyscrapers_rules.dart';
 import '../logic/akari_rules.dart';
 import '../logic/ken_ken_rules.dart';
 import '../logic/star_battle_rules.dart';
+import '../logic/mate_in_one_rules.dart';
 
 enum SkillAxis {
   memory,
@@ -1962,6 +1963,16 @@ enum GameDefinition {
     secondary: {SkillAxis.spatial},
     generatorVersion: StarBattleDeck.generatorVersion,
     scoreVersion: starBattleScoreVersion,
+    cues: {GameCue.shape},
+    dailyTraining: false,
+  ),
+  mateInOne(
+    MateInOneDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.logic,
+    secondary: {SkillAxis.problemSolving},
+    generatorVersion: MateInOneDeck.generatorVersion,
+    scoreVersion: mateInOneScoreVersion,
     cues: {GameCue.shape},
     dailyTraining: false,
   );

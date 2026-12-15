@@ -1114,6 +1114,12 @@ final _starBattleSessions = _ReferenceSessions(
   const StarBattleConflict(),
 );
 
+final _mateInOneSessions = _ReferenceSessions(
+  MateInOneDeck.gameId,
+  MateInOneSession.decode,
+  const MateInOneConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
