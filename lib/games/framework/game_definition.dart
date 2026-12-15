@@ -166,6 +166,7 @@ import '../logic/nonogram_rules.dart';
 import '../logic/logic_mines_rules.dart';
 import '../logic/takuzu_rules.dart';
 import '../logic/futoshiki_rules.dart';
+import '../logic/skyscrapers_rules.dart';
 
 enum SkillAxis {
   memory,
@@ -1918,6 +1919,16 @@ enum GameDefinition {
     secondary: {SkillAxis.math},
     generatorVersion: FutoshikiDeck.generatorVersion,
     scoreVersion: futoshikiScoreVersion,
+    cues: {GameCue.shape},
+    dailyTraining: false,
+  ),
+  skyscrapers(
+    SkyscrapersDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.logic,
+    secondary: {SkillAxis.spatial},
+    generatorVersion: SkyscrapersDeck.generatorVersion,
+    scoreVersion: skyscrapersScoreVersion,
     cues: {GameCue.shape},
     dailyTraining: false,
   );

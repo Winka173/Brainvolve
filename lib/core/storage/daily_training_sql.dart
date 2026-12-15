@@ -396,6 +396,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.logicMines ||
       GameDefinition.takuzu ||
       GameDefinition.futoshiki ||
+      GameDefinition.skyscrapers ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

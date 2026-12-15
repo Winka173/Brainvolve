@@ -25,8 +25,8 @@ void main() {
     expect(find.text('9 of 12 correct'), findsOneWidget);
     Color background() =>
         ((tester.widget<Container>(find.byType(Container).first).decoration
-                    as BoxDecoration?)
-                ?.color)!;
+                as BoxDecoration?)
+            ?.color)!;
     expect(background(), theme.colorScheme.secondaryContainer);
 
     await pump(

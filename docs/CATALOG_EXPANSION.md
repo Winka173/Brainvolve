@@ -16,3 +16,4 @@ The owner approved growing the catalog past the 155 games in `COGNIVIA_MASTER_PR
 | LOG22 Logic Mines | Logic |
 | LOG23 Zeros and Ones | Logic |
 | LOG24 Greater Than | Logic |
+| LOG25 Skyscrapers | Logic |

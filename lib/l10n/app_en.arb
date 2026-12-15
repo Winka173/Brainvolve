@@ -11596,5 +11596,17 @@
       }
     }
   },
-  "futoshikiPlay": "Fill a number grid that obeys greater-than signs"
+  "futoshikiPlay": "Fill a number grid that obeys greater-than signs",
+  "skyscrapersTitle": "Skyscrapers",
+  "skyscrapersIntro": "Place buildings of every height from 1 up to the grid size once in each row and column. A number at the edge says how many buildings you can see from there: taller buildings hide shorter ones behind them. Tap a cell, then a height.",
+  "skyscrapersResult": "Skyscrapers complete",
+  "skyscrapersPrompt": "Heights 1 to {size}; edge numbers count the buildings seen.",
+  "@skyscrapersPrompt": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "skyscrapersPlay": "Place buildings so the edge counts are right"
 }

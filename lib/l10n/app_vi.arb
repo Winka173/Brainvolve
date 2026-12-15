@@ -3612,5 +3612,10 @@
   "latinPrompt": "Dùng các số 1 tới {size}, mỗi số một lần trong mỗi hàng và cột.",
   "futoshikiLess": "nhỏ hơn ô hàng {row}, cột {column}",
   "futoshikiMore": "lớn hơn ô hàng {row}, cột {column}",
-  "futoshikiPlay": "Điền lưới số theo các dấu lớn hơn nhỏ hơn"
+  "futoshikiPlay": "Điền lưới số theo các dấu lớn hơn nhỏ hơn",
+  "skyscrapersTitle": "Tòa nhà",
+  "skyscrapersIntro": "Đặt các tòa nhà cao từ 1 tới cỡ lưới, mỗi độ cao đúng một lần trong mỗi hàng và mỗi cột. Số ở mép cho biết đứng đó nhìn thấy bao nhiêu tòa: tòa cao che khuất tòa thấp phía sau. Chạm vào ô rồi chọn độ cao.",
+  "skyscrapersResult": "Đã xong Tòa nhà",
+  "skyscrapersPrompt": "Độ cao 1 tới {size}; số ở mép là số tòa nhìn thấy.",
+  "skyscrapersPlay": "Đặt các tòa nhà cho đúng số nhìn thấy ở mép"
 }

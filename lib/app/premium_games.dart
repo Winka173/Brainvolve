@@ -144,6 +144,7 @@ import '../games/logic/nonogram_screen.dart';
 import '../games/logic/logic_mines_screen.dart';
 import '../games/logic/takuzu_screen.dart';
 import '../games/logic/futoshiki_screen.dart';
+import '../games/logic/skyscrapers_screen.dart';
 
 /// Opens a premium game once access is granted; the screens are the same
 /// ones exercised in the debug previews.
@@ -293,6 +294,7 @@ Widget premiumGameScreen(
   'LOG22' => LogicMinesScreen(initialSeed: seed, store: store),
   'LOG23' => TakuzuScreen(initialSeed: seed, store: store),
   'LOG24' => FutoshikiScreen(initialSeed: seed, store: store),
+  'LOG25' => SkyscrapersScreen(initialSeed: seed, store: store),
   _ when game == GameDefinition.objectRecall => ObjectRecallScreen(
     initialSeed: seed,
     store: store,

@@ -18,7 +18,7 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 142,
+    "implementedPremiumGamesAwaitingAccess": 143,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -1874,6 +1874,18 @@
       "generatorVersion": 1,
       "scoreVersion": 1,
       "proceduralDecksValidated": 616
+    },
+    {
+      "id": "LOG25",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "expansion": true,
+      "source": "lib/games/logic/skyscrapers_screen.dart",
+      "evidence": "GAME_REGISTRY.md#log25-skyscrapers",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 600
     }
   ],
   "verification": {

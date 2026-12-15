@@ -8545,6 +8545,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _futoshikiSessions.discard(db, session));
 
   @override
+  Future<SkyscrapersSession?> activeSkyscrapers() async =>
+      _skyscrapersSessions.active(await _connect());
+
+  @override
+  Future<SkyscrapersSession?> latestSkyscrapers() async =>
+      _skyscrapersSessions.latest(await _connect());
+
+  @override
+  Future<SkyscrapersSession> startSkyscrapers({
+    required int seed,
+    required SkyscrapersTier tier,
+  }) => _transaction(
+    (db) => _skyscrapersSessions.begin(
+      db,
+      (id) => SkyscrapersSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<SkyscrapersSession> saveSkyscrapers(
+    SkyscrapersSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _skyscrapersSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<SkyscrapersSession> saveSkyscrapersTime(
+    SkyscrapersSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _skyscrapersSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardSkyscrapers(SkyscrapersSession session) =>
+      _transaction((db) => _skyscrapersSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

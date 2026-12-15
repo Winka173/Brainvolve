@@ -1090,6 +1090,12 @@ final _futoshikiSessions = _ReferenceSessions(
   const FutoshikiConflict(),
 );
 
+final _skyscrapersSessions = _ReferenceSessions(
+  SkyscrapersDeck.gameId,
+  SkyscrapersSession.decode,
+  const SkyscrapersConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

@@ -1,0 +1,5 @@
+{"skyscrapersTitle":{"en":"Skyscrapers","vi":"Tòa nhà"},
+"skyscrapersIntro":{"en":"Place buildings of every height from 1 up to the grid size once in each row and column. A number at the edge says how many buildings you can see from there: taller buildings hide shorter ones behind them. Tap a cell, then a height.","vi":"Đặt các tòa nhà cao từ 1 tới cỡ lưới, mỗi độ cao đúng một lần trong mỗi hàng và mỗi cột. Số ở mép cho biết đứng đó nhìn thấy bao nhiêu tòa: tòa cao che khuất tòa thấp phía sau. Chạm vào ô rồi chọn độ cao."},
+"skyscrapersResult":{"en":"Skyscrapers complete","vi":"Đã xong Tòa nhà"},
+"skyscrapersPrompt":{"en":"Heights 1 to {size}; edge numbers count the buildings seen.","vi":"Độ cao 1 tới {size}; số ở mép là số tòa nhìn thấy.","args":["size"]},
+"skyscrapersPlay":{"en":"Place buildings so the edge counts are right","vi":"Đặt các tòa nhà cho đúng số nhìn thấy ở mép"}}

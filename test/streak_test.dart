@@ -21,10 +21,16 @@ void main() {
   });
 
   test('rests reset each week and never start a streak', () {
-    final s = computeStreak(
-      [d(2), d(4), d(5), d(6), d(7), d(8), d(9), d(10)],
-      now,
-    );
+    final s = computeStreak([
+      d(2),
+      d(4),
+      d(5),
+      d(6),
+      d(7),
+      d(8),
+      d(9),
+      d(10),
+    ], now);
     // 11 and 12 are this week's rests; 3 December is last week's.
     expect((s.days, s.restsUsedThisWeek), (8, 2));
     expect(computeStreak(const [], now).days, 0);

@@ -1199,3 +1199,8 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### LOG24 Greater Than
 
 - Futoshiki on 4 x 4 to 6 x 6 Latin squares: each row and column uses every number once and red chevrons point to the smaller neighbour; digits and signs are removed only while the solution stays unique (checked by an independent search). Number pad input. Validated over 616 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="log25-skyscrapers"></a>
+### LOG25 Skyscrapers
+
+- Place heights once per row and column on 4 x 4 or 5 x 5 grids so the edge numbers match how many buildings are seen; Advanced thins the edge clues; every puzzle has one answer (checked by an independent row-permutation search). Number pad input. Validated over 600 seeded decks in tests. Access: premium, locked. Not production accepted.

@@ -244,6 +244,7 @@ import '../../games/logic/nonogram_rules.dart';
 import '../../games/logic/logic_mines_rules.dart';
 import '../../games/logic/takuzu_rules.dart';
 import '../../games/logic/futoshiki_rules.dart';
+import '../../games/logic/skyscrapers_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -317,6 +318,7 @@ import '../../games/logic/nonogram_session.dart';
 import '../../games/logic/logic_mines_session.dart';
 import '../../games/logic/takuzu_session.dart';
 import '../../games/logic/futoshiki_session.dart';
+import '../../games/logic/skyscrapers_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -533,6 +535,7 @@ final class ProgressBackup {
     Iterable<LogicMinesSession>? logicMinesSessions,
     Iterable<TakuzuSession>? takuzuSessions,
     Iterable<FutoshikiSession>? futoshikiSessions,
+    Iterable<SkyscrapersSession>? skyscrapersSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -704,6 +707,7 @@ final class ProgressBackup {
          logicMinesSessions,
          takuzuSessions,
          futoshikiSessions,
+         skyscrapersSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -872,6 +876,7 @@ final class ProgressBackup {
              logicMinesSessions != null ||
              takuzuSessions != null ||
              futoshikiSessions != null ||
+             skyscrapersSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -1044,7 +1049,8 @@ final class ProgressBackup {
     Iterable<NonogramSession>? nonogramSessions,
     Iterable<LogicMinesSession>? logicMinesSessions,
     Iterable<TakuzuSession>? takuzuSessions,
-    Iterable<FutoshikiSession>? futoshikiSessions, {
+    Iterable<FutoshikiSession>? futoshikiSessions,
+    Iterable<SkyscrapersSession>? skyscrapersSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -1450,6 +1456,9 @@ final class ProgressBackup {
        futoshikiSessions = futoshikiSessions == null
            ? null
            : List.unmodifiable(futoshikiSessions),
+       skyscrapersSessions = skyscrapersSessions == null
+           ? null
+           : List.unmodifiable(skyscrapersSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1784,6 +1793,7 @@ final class ProgressBackup {
     LogicMinesDeck.gameId,
     TakuzuDeck.gameId,
     FutoshikiDeck.gameId,
+    SkyscrapersDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1966,6 +1976,7 @@ final class ProgressBackup {
   final List<LogicMinesSession>? logicMinesSessions;
   final List<TakuzuSession>? takuzuSessions;
   final List<FutoshikiSession>? futoshikiSessions;
+  final List<SkyscrapersSession>? skyscrapersSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -2158,6 +2169,7 @@ final class ProgressBackup {
     LogicMinesDeck.gameId: ?logicMinesSessions,
     TakuzuDeck.gameId: ?takuzuSessions,
     FutoshikiDeck.gameId: ?futoshikiSessions,
+    SkyscrapersDeck.gameId: ?skyscrapersSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -2547,6 +2559,7 @@ final class ProgressBackup {
     final logicMinesSessions = <LogicMinesSession>[];
     final takuzuSessions = <TakuzuSession>[];
     final futoshikiSessions = <FutoshikiSession>[];
+    final skyscrapersSessions = <SkyscrapersSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -3252,6 +3265,10 @@ final class ProgressBackup {
         futoshikiSessions.add(FutoshikiSession.decode(value));
         continue;
       }
+      if (value['game'] == SkyscrapersDeck.gameId) {
+        skyscrapersSessions.add(SkyscrapersSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -3543,6 +3560,7 @@ final class ProgressBackup {
       games.contains(LogicMinesDeck.gameId) ? logicMinesSessions : null,
       games.contains(TakuzuDeck.gameId) ? takuzuSessions : null,
       games.contains(FutoshikiDeck.gameId) ? futoshikiSessions : null,
+      games.contains(SkyscrapersDeck.gameId) ? skyscrapersSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,
