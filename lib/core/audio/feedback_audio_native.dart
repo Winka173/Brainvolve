@@ -11,6 +11,10 @@ Future<bool> playPlatformClipAt(String name, double rate) async =>
 
 /// Android action haptics ('confirm' or 'reject'); false elsewhere.
 Future<bool> platformHaptic(String kind) async =>
-    await _audio.invokeMethod<bool>('haptic', kind) ?? false;
+    await _audio.invokeMethod<bool>(
+      kind == 'rich' ? 'richHaptic' : 'haptic',
+      kind,
+    ) ??
+    false;
 
 Future<void> stopPlatformCue() => _audio.invokeMethod<void>('stop');

@@ -54,6 +54,11 @@ class MainActivity : FlutterActivity() {
                             name != null && feedbackSounds?.play(name, rate.toFloat()) == true,
                         )
                     }
+                    "richHaptic" -> {
+                        // A rising flutter for personal bests on devices with
+                        // rich haptics (Android 11+); false lets Dart fall back.
+                        result.success(playRichCelebration())
+                    }
                     "haptic" -> {
                         // Action-oriented system haptics: CONFIRM for a right
                         // answer, REJECT for a miss (API 30+), with fallbacks.
@@ -286,5 +291,25 @@ class MainActivity : FlutterActivity() {
                 "json" -> "application/json"
                 else -> null
             }
+    }
+
+    private fun playRichCelebration(): Boolean {
+        if (android.os.Build.VERSION.SDK_INT < 30) return false
+        val vibrator = if (android.os.Build.VERSION.SDK_INT >= 31) {
+            getSystemService(android.os.VibratorManager::class.java)?.defaultVibrator
+        } else {
+            @Suppress("DEPRECATION")
+            getSystemService(android.os.Vibrator::class.java)
+        } ?: return false
+        val rise = android.os.VibrationEffect.Composition.PRIMITIVE_QUICK_RISE
+        val click = android.os.VibrationEffect.Composition.PRIMITIVE_CLICK
+        if (!vibrator.areAllPrimitivesSupported(rise, click)) return false
+        val effect = android.os.VibrationEffect.startComposition()
+            .addPrimitive(rise, 0.6f)
+            .addPrimitive(click, 0.8f, 60)
+            .addPrimitive(click, 1.0f, 60)
+            .compose()
+        vibrator.vibrate(effect)
+        return true
     }
 }

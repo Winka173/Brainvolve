@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -39,10 +40,34 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
   );
   var _wasCorrect = false;
   var _combo = 0;
+  Timer? _idle;
+  var _idleTick = 0;
+
+  /// After eight seconds without a touch the board breathes once, as a
+  /// gentle nudge. It is a one-off timer, so it never runs on its own clock
+  /// and it is cancelled by any touch, a graded answer or leaving.
+  void _armIdle() {
+    _idle?.cancel();
+    if (widget.reviewing) return;
+    _idle = Timer(const Duration(seconds: 8), () {
+      if (mounted && !widget.reviewing && Motion.celebrate(context)) {
+        setState(() => _idleTick++);
+      }
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _armIdle();
+  }
 
   @override
   void didUpdateWidget(AnswerFeedback old) {
     super.didUpdateWidget(old);
+    if (widget.reviewing != old.reviewing || widget.round != old.round) {
+      _armIdle();
+    }
     if (widget.reviewing && !old.reviewing) {
       _wasCorrect = widget.correct;
       _combo = widget.correct ? _combo + 1 : 0;
@@ -53,6 +78,7 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
 
   @override
   void dispose() {
+    _idle?.cancel();
     _hit.dispose();
     super.dispose();
   }
@@ -84,7 +110,19 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
           child: child,
         );
       },
-      child: widget.child,
+      child: Listener(
+        onPointerDown: (_) => _armIdle(),
+        child: TweenAnimationBuilder<double>(
+          key: ValueKey(_idleTick),
+          tween: Tween(begin: _idleTick == 0 ? 1 : 0, end: 1),
+          duration: const Duration(milliseconds: 1400),
+          builder: (context, t, child) => Transform.scale(
+            scale: 1 + .015 * math.sin(t * math.pi),
+            child: child,
+          ),
+          child: widget.child,
+        ),
+      ),
     );
     return Stack(
       clipBehavior: Clip.none,

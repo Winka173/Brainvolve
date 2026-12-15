@@ -23,6 +23,16 @@ abstract final class Haptics {
   /// Taps are spaced by frames rather than timers.
   static void celebrate() {
     if (!hapticsEnabled.value) return;
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      FeedbackAudio.richHaptic().then((played) {
+        if (!played) _tapPattern();
+      });
+      return;
+    }
+    _tapPattern();
+  }
+
+  static void _tapPattern() {
     void tap(int left, int frames) {
       if (frames == 0) {
         HapticFeedback.lightImpact();

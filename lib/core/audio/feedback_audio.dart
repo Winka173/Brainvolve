@@ -71,6 +71,15 @@ class FeedbackAudio extends InheritedWidget {
     }
   }
 
+  /// Android rich haptic composition; false where unsupported.
+  static Future<bool> richHaptic() async {
+    try {
+      return await platformHaptic('rich');
+    } on Object {
+      return false;
+    }
+  }
+
   /// Android action haptics; returns false where unsupported.
   static Future<bool> haptic(String kind) async {
     try {
