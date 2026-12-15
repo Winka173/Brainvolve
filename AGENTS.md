@@ -132,6 +132,8 @@ Done 28-33 (library tint + `_Entrance`, refresh-keyed Dot, stage AnimatedSwitche
 Marketplace files, all CC BY 4.0, runtime URLs public.rive.app/community/runtime-files/<slug>.riv:
 Gummo (charmotion, 29301-55491) -> Dot; Fire (margaritas, 16671-31362) -> streak flame; States of success (Thommik, 7370-14152) -> perfect/PB celebration.
 Package rive 0.14.11 (stable). Keep code-drawn fallbacks (reduced motion, load failure). Credit in manifest, docs/redesign/RIVE_SOURCES.md and a Credits screen in Settings.
+- Rive runs on Android/iOS only (web runtime would fetch WASM from jsDelivr). Before the first Android build on a machine: `dart run rive_native:setup --platform android`.
+- IMPORTANT: build Android/iOS release WITHOUT `--no-pub` (or run `flutter pub get` first). The gitignored GeneratedPluginRegistrant was stale, so APKs built with --no-pub after adding plugins lacked home_widget, quick_actions, in_app_review, audioplayers and rive_native registrations. Verified fixed 16 Dec 2026 (librive_native loads, Gummo renders).
 
 ## Rules
 - Never claim tests or builds passed unless you ran them this session. Record real counts. A failing test is a task, so do not hide it.

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/widgets.dart';
 import 'package:rive/rive.dart';
 
@@ -7,8 +8,16 @@ import 'motion.dart';
 /// where it cannot start keep the code-drawn fallbacks.
 final riveReady = ValueNotifier<bool>(false);
 
-/// Starts the Rive runtime; false leaves every Rive asset on its fallback.
+/// Starts the Rive runtime on Android and iOS only; false leaves every Rive
+/// asset on its fallback. The web runtime would download its WebAssembly
+/// from a CDN, which the offline web build must not do.
 Future<void> startRive() async {
+  if (kIsWeb ||
+      (defaultTargetPlatform != TargetPlatform.android &&
+          defaultTargetPlatform != TargetPlatform.iOS)) {
+    riveReady.value = false;
+    return;
+  }
   try {
     riveReady.value = await RiveNative.init();
   } on Object {

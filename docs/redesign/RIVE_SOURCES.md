@@ -16,3 +16,5 @@ Use in the app:
 Every Rive asset has a code-drawn fallback, used when the Rive runtime cannot start (including widget tests), while a file loads or fails, and whenever motion is reduced or the Effects setting is off.
 
 "States of success" by Thommik was considered and dropped because its artboard includes demo text and buttons.
+
+Rive runs on Android and iOS only. The web build keeps the code-drawn versions because the web runtime downloads its WebAssembly from a CDN, which the offline build must not do. Android needs `dart run rive_native:setup --platform android` once per machine before building.
