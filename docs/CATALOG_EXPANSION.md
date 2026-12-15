@@ -10,3 +10,4 @@ The owner approved growing the catalog past the 155 games in `COGNIVIA_MASTER_PR
 | LAN19 Brevity | Language |
 | LAN20 Word Ladder | Language |
 | LAN21 Letter Hive | Language |
+| LAN22 Mini Crossword | Language |

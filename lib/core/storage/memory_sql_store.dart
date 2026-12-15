@@ -240,6 +240,7 @@ import '../../games/language/four_groups_rules.dart';
 import '../../games/language/brevity_rules.dart';
 import '../../games/language/word_ladder_rules.dart';
 import '../../games/language/letter_hive_rules.dart';
+import '../../games/language/mini_crossword_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -307,6 +308,7 @@ import '../../games/language/four_groups_session.dart';
 import '../../games/language/brevity_session.dart';
 import '../../games/language/word_ladder_session.dart';
 import '../../games/language/letter_hive_session.dart';
+import '../../games/language/mini_crossword_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -676,6 +678,7 @@ final class MemorySqlStore
       brevitySessions: await _brevitySessions.export(db),
       wordLadderSessions: await _wordLadderSessions.export(db),
       letterHiveSessions: await _letterHiveSessions.export(db),
+      miniCrosswordSessions: await _miniCrosswordSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -1500,6 +1503,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<LetterHiveSession>,
     );
+    final miniCrossword = await _miniCrosswordSessions.restore(
+      db,
+      backup.miniCrosswordSessions,
+      mode,
+      _shouldAdvanceOrdered<MiniCrosswordSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1838,6 +1847,7 @@ final class MemorySqlStore
       brevity,
       wordLadder,
       letterHive,
+      miniCrossword,
       dual,
       assessment,
     ];

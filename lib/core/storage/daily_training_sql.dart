@@ -390,6 +390,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.brevity ||
       GameDefinition.wordLadder ||
       GameDefinition.letterHive ||
+      GameDefinition.miniCrossword ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

@@ -160,6 +160,7 @@ import '../language/four_groups_rules.dart';
 import '../language/brevity_rules.dart';
 import '../language/word_ladder_rules.dart';
 import '../language/letter_hive_rules.dart';
+import '../language/mini_crossword_rules.dart';
 
 enum SkillAxis {
   memory,
@@ -1852,6 +1853,17 @@ enum GameDefinition {
     scoreVersion: LetterHiveRun.scoreVersion,
     cues: {GameCue.word},
     dailyTraining: false,
+  ),
+  miniCrossword(
+    MiniCrosswordDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.language,
+    secondary: {SkillAxis.memory},
+    generatorVersion: MiniCrosswordDeck.generatorVersion,
+    scoreVersion: MiniCrosswordRun.scoreVersion,
+    cues: {GameCue.word},
+    dailyTraining: false,
+    authoredContent: true,
   );
 
   const GameDefinition(

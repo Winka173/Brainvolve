@@ -8208,6 +8208,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _letterHiveSessions.discard(db, session));
 
   @override
+  Future<MiniCrosswordSession?> activeMiniCrossword() async =>
+      _miniCrosswordSessions.active(await _connect());
+
+  @override
+  Future<MiniCrosswordSession?> latestMiniCrossword() async =>
+      _miniCrosswordSessions.latest(await _connect());
+
+  @override
+  Future<MiniCrosswordSession> startMiniCrossword({
+    required int seed,
+    required MiniCrosswordTier tier,
+    required WordLanguage language,
+  }) => _transaction(
+    (db) => _miniCrosswordSessions.begin(
+      db,
+      (id) => MiniCrosswordSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        language: language,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<MiniCrosswordSession> saveMiniCrossword(
+    MiniCrosswordSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _miniCrosswordSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<MiniCrosswordSession> saveMiniCrosswordTime(
+    MiniCrosswordSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _miniCrosswordSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardMiniCrossword(MiniCrosswordSession session) =>
+      _transaction((db) => _miniCrosswordSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

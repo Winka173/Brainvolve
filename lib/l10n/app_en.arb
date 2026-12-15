@@ -11336,5 +11336,66 @@
       }
     }
   },
-  "letterHivePlay": "Make words that use the centre letter"
+  "letterHivePlay": "Make words that use the centre letter",
+  "miniCrosswordTitle": "Mini Crossword",
+  "miniCrosswordIntro": "Fill a small crossword. Each clue asks for a word that means the same as, or the opposite of, a given word. Pick a clue, type its letters, then check the grid.",
+  "miniCrosswordResult": "Mini Crossword complete",
+  "miniCrosswordScope": "{puzzles} crosswords, {words} words each",
+  "@miniCrosswordScope": {
+    "placeholders": {
+      "puzzles": {
+        "type": "int"
+      },
+      "words": {
+        "type": "int"
+      }
+    }
+  },
+  "miniCrosswordSame": "Means the same as \"{word}\"",
+  "@miniCrosswordSame": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "miniCrosswordOpposite": "Opposite of \"{word}\"",
+  "@miniCrosswordOpposite": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "miniCrosswordClue": "{number}. {clue} ({length} letters)",
+  "@miniCrosswordClue": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      },
+      "clue": {
+        "type": "String"
+      }
+    }
+  },
+  "miniCrosswordAcross": "Across",
+  "miniCrosswordDown": "Down",
+  "miniCrosswordCheck": "Check grid",
+  "miniCrosswordSolved": "Every word is right!",
+  "miniCrosswordChecked": "Checked. Red cells show the right letters.",
+  "miniCrosswordGrid": "Crossword, {rows} rows by {columns} columns",
+  "@miniCrosswordGrid": {
+    "placeholders": {
+      "rows": {
+        "type": "int"
+      },
+      "columns": {
+        "type": "int"
+      }
+    }
+  },
+  "miniCrosswordPlay": "Fill a small crossword from word clues"
 }

@@ -3546,5 +3546,19 @@
   "letterHiveHint": "Mỗi từ phải có chữ {letter}.",
   "letterHiveNoCentre": "Từ đó thiếu chữ ở giữa: {letter}.",
   "letterHiveCentre": "Chữ giữa {letter}",
-  "letterHivePlay": "Ghép từ có chữ ở giữa"
+  "letterHivePlay": "Ghép từ có chữ ở giữa",
+  "miniCrosswordTitle": "Ô chữ mini",
+  "miniCrosswordIntro": "Điền một ô chữ nhỏ. Mỗi gợi ý hỏi một từ cùng nghĩa hoặc trái nghĩa với từ cho sẵn. Chọn gợi ý, gõ các chữ, rồi kiểm tra cả ô chữ.",
+  "miniCrosswordResult": "Đã xong Ô chữ mini",
+  "miniCrosswordScope": "{puzzles} ô chữ, mỗi ô {words} từ",
+  "miniCrosswordSame": "Cùng nghĩa với \"{word}\"",
+  "miniCrosswordOpposite": "Trái nghĩa với \"{word}\"",
+  "miniCrosswordClue": "{number}. {clue} ({length} chữ)",
+  "miniCrosswordAcross": "Hàng ngang",
+  "miniCrosswordDown": "Hàng dọc",
+  "miniCrosswordCheck": "Kiểm tra ô chữ",
+  "miniCrosswordSolved": "Tất cả các từ đều đúng!",
+  "miniCrosswordChecked": "Đã kiểm tra. Ô đỏ hiện chữ đúng.",
+  "miniCrosswordGrid": "Ô chữ {rows} hàng × {columns} cột",
+  "miniCrosswordPlay": "Điền ô chữ nhỏ theo gợi ý"
 }

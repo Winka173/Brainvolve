@@ -1054,6 +1054,12 @@ final _letterHiveSessions = _ReferenceSessions(
   const LetterHiveConflict(),
 );
 
+final _miniCrosswordSessions = _ReferenceSessions(
+  MiniCrosswordDeck.gameId,
+  MiniCrosswordSession.decode,
+  const MiniCrosswordConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,
