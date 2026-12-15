@@ -7860,6 +7860,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _contextCluesSessions.discard(db, session));
 
   @override
+  Future<WordGridSession?> activeWordGrid() async =>
+      _wordGridSessions.active(await _connect());
+
+  @override
+  Future<WordGridSession?> latestWordGrid() async =>
+      _wordGridSessions.latest(await _connect());
+
+  @override
+  Future<WordGridSession> startWordGrid({
+    required int seed,
+    required WordGridTier tier,
+    required WordLanguage language,
+  }) => _transaction(
+    (db) => _wordGridSessions.begin(
+      db,
+      (id) => WordGridSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        language: language,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<WordGridSession> saveWordGrid(
+    WordGridSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _wordGridSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<WordGridSession> saveWordGridTime(
+    WordGridSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _wordGridSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardWordGrid(WordGridSession session) =>
+      _transaction((db) => _wordGridSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

@@ -1018,6 +1018,12 @@ final _contextCluesSessions = _ReferenceSessions(
   const ContextCluesConflict(),
 );
 
+final _wordGridSessions = _ReferenceSessions(
+  WordGridDeck.gameId,
+  WordGridSession.decode,
+  const WordGridConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

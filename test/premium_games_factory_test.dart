@@ -14,7 +14,7 @@ void main() {
       for (final game in GameDefinition.values)
         if (game.access == GameAccess.premium) game,
     ];
-    expect(premium, hasLength(130));
+    expect(premium, hasLength(GameDefinition.values.length - 25));
     for (final game in premium) {
       await tester.pumpWidget(
         MaterialApp(

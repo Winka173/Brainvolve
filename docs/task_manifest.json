@@ -18,7 +18,7 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 130,
+    "implementedPremiumGamesAwaitingAccess": 131,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -1730,6 +1730,18 @@
       "generatorVersion": 1,
       "scoreVersion": 1,
       "proceduralSchedulesValidated": 3000
+    },
+    {
+      "id": "LAN16",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "expansion": true,
+      "source": "lib/games/language/word_grid_screen.dart",
+      "evidence": "GAME_REGISTRY.md#lan16-word-grid",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
     }
   ],
   "verification": {
@@ -1740,163 +1752,631 @@
     "generatedReactionPlansChecked": 3000,
     "generatedWordRacksChecked": 6000,
     "gameRulesLineCoverage": {
-      "MEM01": {"hit": 46, "found": 46},
-      "LOG01": {"hit": 113, "found": 114},
-      "ATT02": {"hit": 70, "found": 70},
-      "MAT01": {"hit": 77, "found": 80},
-      "SPA01": {"hit": 98, "found": 105},
-      "SPD01": {"hit": 82, "found": 84},
-      "LAN01": {"hit": 109, "found": 110},
-      "PRB02": {"hit": 124, "found": 124},
-      "PAT01": {"hit": 108, "found": 117},
-      "MUL01": {"hit": 90, "found": 92},
-      "MEM02": {"hit": 68, "found": 69},
-      "MEM03": {"hit": 51, "found": 51},
-      "LOG02": {"hit": 78, "found": 80},
-      "LOG04": {"hit": 42, "found": 44},
-      "LOG06": {"hit": 129, "found": 143},
-      "ATT01": {"hit": 77, "found": 92},
-      "ATT03": {"hit": 41, "found": 45},
-      "MAT02": {"hit": 57, "found": 59},
-      "MAT03": {"hit": 69, "found": 71},
-      "SPA02": {"hit": 58, "found": 60},
-      "SPD02": {"hit": 67, "found": 71},
-      "PRB01": {"hit": 49, "found": 56},
-      "PAT02": {"hit": 44, "found": 46},
-      "MUL09": {"hit": 35, "found": 38},
-      "LAN02": {"hit": 104, "found": 105},
-      "MEM04": {"hit": 88, "found": 88},
-      "MEM05": {"hit": 67, "found": 68},
-      "MEM06": {"hit": 22, "found": 23},
-      "MEM07": {"hit": 111, "found": 111},
-      "MEM08": {"hit": 25, "found": 25},
-      "MEM09": {"hit": 113, "found": 114},
-      "MEM10": {"hit": 96, "found": 96},
-      "MEM11": {"hit": 47, "found": 47},
-      "MEM12": {"hit": 21, "found": 22},
-      "MEM13": {"hit": 78, "found": 78},
-      "MEM14": {"hit": 77, "found": 77},
-      "MEM15": {"hit": 107, "found": 110},
-      "MEM16": {"hit": 99, "found": 102},
-      "MEM17": {"hit": 96, "found": 97},
-      "MEM18": {"hit": 91, "found": 93},
-      "MEM19": {"hit": 117, "found": 120},
-      "MEM20": {"hit": 95, "found": 106},
-      "LOG03": {"hit": 53, "found": 54},
-      "LOG05": {"hit": 112, "found": 156},
-      "LOG07": {"hit": 138, "found": 140},
-      "LOG08": {"hit": 114, "found": 118},
-      "LOG09": {"hit": 89, "found": 92},
-      "LOG10": {"hit": 115, "found": 116},
-      "LOG11": {"hit": 114, "found": 114},
-      "LOG12": {"hit": 57, "found": 58},
-      "LOG13": {"hit": 108, "found": 112},
-      "LOG14": {"hit": 98, "found": 99},
-      "LOG15": {"hit": 116, "found": 117},
-      "LOG16": {"hit": 122, "found": 124},
-      "LOG17": {"hit": 82, "found": 84},
-      "LOG18": {"hit": 167, "found": 167},
-      "LOG19": {"hit": 138, "found": 139},
-      "LOG20": {"hit": 84, "found": 85},
-      "ATT04": {"hit": 152, "found": 152},
-      "ATT05": {"hit": 92, "found": 92},
-      "ATT06": {"hit": 118, "found": 118},
-      "ATT07": {"hit": 78, "found": 78},
-      "ATT08": {"hit": 85, "found": 85},
-      "ATT09": {"hit": 79, "found": 79},
-      "ATT10": {"hit": 101, "found": 101},
-      "ATT11": {"hit": 105, "found": 105},
-      "ATT12": {"hit": 80, "found": 80},
-      "ATT13": {"hit": 107, "found": 107},
-      "ATT14": {"hit": 103, "found": 103},
-      "ATT15": {"hit": 95, "found": 95},
-      "MAT04": {"hit": 105, "found": 112},
-      "MAT05": {"hit": 103, "found": 104},
-      "MAT06": {"hit": 149, "found": 149},
-      "MAT07": {"hit": 119, "found": 120},
-      "MAT08": {"hit": 114, "found": 117},
-      "MAT09": {"hit": 119, "found": 120},
-      "MAT10": {"hit": 101, "found": 102},
-      "MAT11": {"hit": 99, "found": 99},
-      "MAT12": {"hit": 145, "found": 147},
-      "MAT13": {"hit": 104, "found": 107},
-      "MAT14": {"hit": 97, "found": 97},
-      "MAT15": {"hit": 159, "found": 162},
-      "MAT16": {"hit": 117, "found": 117},
-      "MAT17": {"hit": 135, "found": 136},
-      "MAT18": {"hit": 112, "found": 112},
-      "MAT19": {"hit": 123, "found": 124},
-      "MAT20": {"hit": 99, "found": 99},
-      "SPA03": {"hit": 103, "found": 107},
-      "SPA04": {"hit": 137, "found": 137},
-      "SPA05": {"hit": 194, "found": 195},
-      "SPA06": {"hit": 182, "found": 184},
-      "SPA07": {"hit": 111, "found": 112},
-      "SPA08": {"hit": 181, "found": 181},
-      "SPA09": {"hit": 111, "found": 114},
-      "SPA10": {"hit": 190, "found": 196},
-      "SPA11": {"hit": 152, "found": 156},
-      "SPA12": {"hit": 79, "found": 79},
-      "SPA13": {"hit": 158, "found": 158},
-      "SPA14": {"hit": 99, "found": 99},
-      "SPA15": {"hit": 117, "found": 126},
-      "SPD03": {"hit": 49, "found": 51},
-      "SPD04": {"hit": 44, "found": 44},
-      "SPD05": {"hit": 52, "found": 52},
-      "SPD06": {"hit": 54, "found": 56},
-      "SPD07": {"hit": 71, "found": 71},
-      "SPD08": {"hit": 52, "found": 52},
-      "SPD09": {"hit": 44, "found": 44},
-      "SPD10": {"hit": 45, "found": 45},
-      "PAT03": {"hit": 54, "found": 54},
-      "PAT04": {"hit": 56, "found": 56},
-      "PAT05": {"hit": 73, "found": 73},
-      "PAT06": {"hit": 88, "found": 88},
-      "PAT07": {"hit": 76, "found": 76},
-      "PAT08": {"hit": 89, "found": 89},
-      "PAT09": {"hit": 98, "found": 98},
-      "PAT10": {"hit": 63, "found": 63},
-      "PAT11": {"hit": 97, "found": 97},
-      "PAT12": {"hit": 81, "found": 81},
-      "PAT13": {"hit": 102, "found": 103},
-      "PAT14": {"hit": 82, "found": 82},
-      "PAT15": {"hit": 95, "found": 95},
-      "PRB03": {"hit": 123, "found": 123},
-      "PRB04": {"hit": 136, "found": 142},
-      "PRB05": {"hit": 167, "found": 175},
-      "PRB06": {"hit": 148, "found": 153},
-      "PRB07": {"hit": 120, "found": 123},
-      "PRB08": {"hit": 130, "found": 144},
-      "PRB09": {"hit": 146, "found": 147},
-      "PRB10": {"hit": 117, "found": 118},
-      "PRB11": {"hit": 110, "found": 111},
-      "PRB12": {"hit": 93, "found": 96},
-      "PRB13": {"hit": 100, "found": 101},
-      "PRB14": {"hit": 116, "found": 119},
-      "PRB15": {"hit": 131, "found": 134},
-      "MUL02": {"hit": 41, "found": 42},
-      "MUL03": {"hit": 114, "found": 115},
-      "MUL04": {"hit": 138, "found": 139},
-      "MUL05": {"hit": 96, "found": 97},
-      "MUL06": {"hit": 52, "found": 52},
-      "MUL07": {"hit": 43, "found": 43},
-      "MUL08": {"hit": 42, "found": 42},
-      "MUL10": {"hit": 116, "found": 117},
-      "LAN03": {"hit": 43, "found": 45},
-      "LAN04": {"hit": 43, "found": 45},
-      "LAN05": {"hit": 52, "found": 52},
-      "LAN06": {"hit": 91, "found": 92},
-      "LAN07": {"hit": 42, "found": 42},
-      "LAN08": {"hit": 46, "found": 46},
-      "LAN09": {"hit": 47, "found": 47},
-      "LAN10": {"hit": 43, "found": 43},
-      "LAN11": {"hit": 43, "found": 43},
-      "LAN12": {"hit": 41, "found": 41},
-      "LAN13": {"hit": 43, "found": 43},
-      "LAN14": {"hit": 43, "found": 43},
-      "LAN15": {"hit": 42, "found": 42}
+      "MEM01": {
+        "hit": 46,
+        "found": 46
+      },
+      "LOG01": {
+        "hit": 113,
+        "found": 114
+      },
+      "ATT02": {
+        "hit": 70,
+        "found": 70
+      },
+      "MAT01": {
+        "hit": 77,
+        "found": 80
+      },
+      "SPA01": {
+        "hit": 98,
+        "found": 105
+      },
+      "SPD01": {
+        "hit": 82,
+        "found": 84
+      },
+      "LAN01": {
+        "hit": 109,
+        "found": 110
+      },
+      "PRB02": {
+        "hit": 124,
+        "found": 124
+      },
+      "PAT01": {
+        "hit": 108,
+        "found": 117
+      },
+      "MUL01": {
+        "hit": 90,
+        "found": 92
+      },
+      "MEM02": {
+        "hit": 68,
+        "found": 69
+      },
+      "MEM03": {
+        "hit": 51,
+        "found": 51
+      },
+      "LOG02": {
+        "hit": 78,
+        "found": 80
+      },
+      "LOG04": {
+        "hit": 42,
+        "found": 44
+      },
+      "LOG06": {
+        "hit": 129,
+        "found": 143
+      },
+      "ATT01": {
+        "hit": 77,
+        "found": 92
+      },
+      "ATT03": {
+        "hit": 41,
+        "found": 45
+      },
+      "MAT02": {
+        "hit": 57,
+        "found": 59
+      },
+      "MAT03": {
+        "hit": 69,
+        "found": 71
+      },
+      "SPA02": {
+        "hit": 58,
+        "found": 60
+      },
+      "SPD02": {
+        "hit": 67,
+        "found": 71
+      },
+      "PRB01": {
+        "hit": 49,
+        "found": 56
+      },
+      "PAT02": {
+        "hit": 44,
+        "found": 46
+      },
+      "MUL09": {
+        "hit": 35,
+        "found": 38
+      },
+      "LAN02": {
+        "hit": 104,
+        "found": 105
+      },
+      "MEM04": {
+        "hit": 88,
+        "found": 88
+      },
+      "MEM05": {
+        "hit": 67,
+        "found": 68
+      },
+      "MEM06": {
+        "hit": 22,
+        "found": 23
+      },
+      "MEM07": {
+        "hit": 111,
+        "found": 111
+      },
+      "MEM08": {
+        "hit": 25,
+        "found": 25
+      },
+      "MEM09": {
+        "hit": 113,
+        "found": 114
+      },
+      "MEM10": {
+        "hit": 96,
+        "found": 96
+      },
+      "MEM11": {
+        "hit": 47,
+        "found": 47
+      },
+      "MEM12": {
+        "hit": 21,
+        "found": 22
+      },
+      "MEM13": {
+        "hit": 78,
+        "found": 78
+      },
+      "MEM14": {
+        "hit": 77,
+        "found": 77
+      },
+      "MEM15": {
+        "hit": 107,
+        "found": 110
+      },
+      "MEM16": {
+        "hit": 99,
+        "found": 102
+      },
+      "MEM17": {
+        "hit": 96,
+        "found": 97
+      },
+      "MEM18": {
+        "hit": 91,
+        "found": 93
+      },
+      "MEM19": {
+        "hit": 117,
+        "found": 120
+      },
+      "MEM20": {
+        "hit": 95,
+        "found": 106
+      },
+      "LOG03": {
+        "hit": 53,
+        "found": 54
+      },
+      "LOG05": {
+        "hit": 112,
+        "found": 156
+      },
+      "LOG07": {
+        "hit": 138,
+        "found": 140
+      },
+      "LOG08": {
+        "hit": 114,
+        "found": 118
+      },
+      "LOG09": {
+        "hit": 89,
+        "found": 92
+      },
+      "LOG10": {
+        "hit": 115,
+        "found": 116
+      },
+      "LOG11": {
+        "hit": 114,
+        "found": 114
+      },
+      "LOG12": {
+        "hit": 57,
+        "found": 58
+      },
+      "LOG13": {
+        "hit": 108,
+        "found": 112
+      },
+      "LOG14": {
+        "hit": 98,
+        "found": 99
+      },
+      "LOG15": {
+        "hit": 116,
+        "found": 117
+      },
+      "LOG16": {
+        "hit": 122,
+        "found": 124
+      },
+      "LOG17": {
+        "hit": 82,
+        "found": 84
+      },
+      "LOG18": {
+        "hit": 167,
+        "found": 167
+      },
+      "LOG19": {
+        "hit": 138,
+        "found": 139
+      },
+      "LOG20": {
+        "hit": 84,
+        "found": 85
+      },
+      "ATT04": {
+        "hit": 152,
+        "found": 152
+      },
+      "ATT05": {
+        "hit": 92,
+        "found": 92
+      },
+      "ATT06": {
+        "hit": 118,
+        "found": 118
+      },
+      "ATT07": {
+        "hit": 78,
+        "found": 78
+      },
+      "ATT08": {
+        "hit": 85,
+        "found": 85
+      },
+      "ATT09": {
+        "hit": 79,
+        "found": 79
+      },
+      "ATT10": {
+        "hit": 101,
+        "found": 101
+      },
+      "ATT11": {
+        "hit": 105,
+        "found": 105
+      },
+      "ATT12": {
+        "hit": 80,
+        "found": 80
+      },
+      "ATT13": {
+        "hit": 107,
+        "found": 107
+      },
+      "ATT14": {
+        "hit": 103,
+        "found": 103
+      },
+      "ATT15": {
+        "hit": 95,
+        "found": 95
+      },
+      "MAT04": {
+        "hit": 105,
+        "found": 112
+      },
+      "MAT05": {
+        "hit": 103,
+        "found": 104
+      },
+      "MAT06": {
+        "hit": 149,
+        "found": 149
+      },
+      "MAT07": {
+        "hit": 119,
+        "found": 120
+      },
+      "MAT08": {
+        "hit": 114,
+        "found": 117
+      },
+      "MAT09": {
+        "hit": 119,
+        "found": 120
+      },
+      "MAT10": {
+        "hit": 101,
+        "found": 102
+      },
+      "MAT11": {
+        "hit": 99,
+        "found": 99
+      },
+      "MAT12": {
+        "hit": 145,
+        "found": 147
+      },
+      "MAT13": {
+        "hit": 104,
+        "found": 107
+      },
+      "MAT14": {
+        "hit": 97,
+        "found": 97
+      },
+      "MAT15": {
+        "hit": 159,
+        "found": 162
+      },
+      "MAT16": {
+        "hit": 117,
+        "found": 117
+      },
+      "MAT17": {
+        "hit": 135,
+        "found": 136
+      },
+      "MAT18": {
+        "hit": 112,
+        "found": 112
+      },
+      "MAT19": {
+        "hit": 123,
+        "found": 124
+      },
+      "MAT20": {
+        "hit": 99,
+        "found": 99
+      },
+      "SPA03": {
+        "hit": 103,
+        "found": 107
+      },
+      "SPA04": {
+        "hit": 137,
+        "found": 137
+      },
+      "SPA05": {
+        "hit": 194,
+        "found": 195
+      },
+      "SPA06": {
+        "hit": 182,
+        "found": 184
+      },
+      "SPA07": {
+        "hit": 111,
+        "found": 112
+      },
+      "SPA08": {
+        "hit": 181,
+        "found": 181
+      },
+      "SPA09": {
+        "hit": 111,
+        "found": 114
+      },
+      "SPA10": {
+        "hit": 190,
+        "found": 196
+      },
+      "SPA11": {
+        "hit": 152,
+        "found": 156
+      },
+      "SPA12": {
+        "hit": 79,
+        "found": 79
+      },
+      "SPA13": {
+        "hit": 158,
+        "found": 158
+      },
+      "SPA14": {
+        "hit": 99,
+        "found": 99
+      },
+      "SPA15": {
+        "hit": 117,
+        "found": 126
+      },
+      "SPD03": {
+        "hit": 49,
+        "found": 51
+      },
+      "SPD04": {
+        "hit": 44,
+        "found": 44
+      },
+      "SPD05": {
+        "hit": 52,
+        "found": 52
+      },
+      "SPD06": {
+        "hit": 54,
+        "found": 56
+      },
+      "SPD07": {
+        "hit": 71,
+        "found": 71
+      },
+      "SPD08": {
+        "hit": 52,
+        "found": 52
+      },
+      "SPD09": {
+        "hit": 44,
+        "found": 44
+      },
+      "SPD10": {
+        "hit": 45,
+        "found": 45
+      },
+      "PAT03": {
+        "hit": 54,
+        "found": 54
+      },
+      "PAT04": {
+        "hit": 56,
+        "found": 56
+      },
+      "PAT05": {
+        "hit": 73,
+        "found": 73
+      },
+      "PAT06": {
+        "hit": 88,
+        "found": 88
+      },
+      "PAT07": {
+        "hit": 76,
+        "found": 76
+      },
+      "PAT08": {
+        "hit": 89,
+        "found": 89
+      },
+      "PAT09": {
+        "hit": 98,
+        "found": 98
+      },
+      "PAT10": {
+        "hit": 63,
+        "found": 63
+      },
+      "PAT11": {
+        "hit": 97,
+        "found": 97
+      },
+      "PAT12": {
+        "hit": 81,
+        "found": 81
+      },
+      "PAT13": {
+        "hit": 102,
+        "found": 103
+      },
+      "PAT14": {
+        "hit": 82,
+        "found": 82
+      },
+      "PAT15": {
+        "hit": 95,
+        "found": 95
+      },
+      "PRB03": {
+        "hit": 123,
+        "found": 123
+      },
+      "PRB04": {
+        "hit": 136,
+        "found": 142
+      },
+      "PRB05": {
+        "hit": 167,
+        "found": 175
+      },
+      "PRB06": {
+        "hit": 148,
+        "found": 153
+      },
+      "PRB07": {
+        "hit": 120,
+        "found": 123
+      },
+      "PRB08": {
+        "hit": 130,
+        "found": 144
+      },
+      "PRB09": {
+        "hit": 146,
+        "found": 147
+      },
+      "PRB10": {
+        "hit": 117,
+        "found": 118
+      },
+      "PRB11": {
+        "hit": 110,
+        "found": 111
+      },
+      "PRB12": {
+        "hit": 93,
+        "found": 96
+      },
+      "PRB13": {
+        "hit": 100,
+        "found": 101
+      },
+      "PRB14": {
+        "hit": 116,
+        "found": 119
+      },
+      "PRB15": {
+        "hit": 131,
+        "found": 134
+      },
+      "MUL02": {
+        "hit": 41,
+        "found": 42
+      },
+      "MUL03": {
+        "hit": 114,
+        "found": 115
+      },
+      "MUL04": {
+        "hit": 138,
+        "found": 139
+      },
+      "MUL05": {
+        "hit": 96,
+        "found": 97
+      },
+      "MUL06": {
+        "hit": 52,
+        "found": 52
+      },
+      "MUL07": {
+        "hit": 43,
+        "found": 43
+      },
+      "MUL08": {
+        "hit": 42,
+        "found": 42
+      },
+      "MUL10": {
+        "hit": 116,
+        "found": 117
+      },
+      "LAN03": {
+        "hit": 43,
+        "found": 45
+      },
+      "LAN04": {
+        "hit": 43,
+        "found": 45
+      },
+      "LAN05": {
+        "hit": 52,
+        "found": 52
+      },
+      "LAN06": {
+        "hit": 91,
+        "found": 92
+      },
+      "LAN07": {
+        "hit": 42,
+        "found": 42
+      },
+      "LAN08": {
+        "hit": 46,
+        "found": 46
+      },
+      "LAN09": {
+        "hit": 47,
+        "found": 47
+      },
+      "LAN10": {
+        "hit": 43,
+        "found": 43
+      },
+      "LAN11": {
+        "hit": 43,
+        "found": 43
+      },
+      "LAN12": {
+        "hit": 41,
+        "found": 41
+      },
+      "LAN13": {
+        "hit": 43,
+        "found": 43
+      },
+      "LAN14": {
+        "hit": 43,
+        "found": 43
+      },
+      "LAN15": {
+        "hit": 42,
+        "found": 42
+      }
     },
-    "sharedCueRecallLineCoverage": {"hit": 54, "found": 55},
+    "sharedCueRecallLineCoverage": {
+      "hit": 54,
+      "found": 55
+    },
     "pureDomainCoverage": {
       "file": "lib/games/memory/memory_grid_rules.dart",
       "linesHit": 46,
@@ -2578,5 +3058,9 @@
     "details": "Use the verified 10001-session boundary, with assessed sessions, unfinished games, Garden and progression. Design bounded raw backup parts as a validated set with a transactional restore. Numbered score-history CSV and JSON export has independent verification under AUD-044.",
     "handoff": "NEXT_ACTIONS.md"
   },
-  "nextCatalogTask": {"id": "NONE", "title": "Catalog complete", "handoff": "NEXT_ACTIONS.md"}
+  "nextCatalogTask": {
+    "id": "NONE",
+    "title": "Catalog complete",
+    "handoff": "NEXT_ACTIONS.md"
+  }
 }

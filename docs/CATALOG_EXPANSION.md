@@ -1,0 +1,7 @@
+# Catalog expansion (owner approved, 16 Dec 2026)
+
+The owner approved growing the catalog past the 155 games in `COGNIVIA_MASTER_PROMPT.md` ("làm hết", round 5). The master prompt stays unchanged; this file lists the added games in the same table format so `test/game_catalog_test.dart` can check them. `[F]` marks a free game. New games are premium unless marked.
+
+| ID Name | Skill |
+| --- | --- |
+| LAN16 Word Grid | Language |

@@ -10972,5 +10972,107 @@
   "creditsSounds": "Sounds and music",
   "creditsFonts": "Fonts",
   "creditsArt": "Illustrations",
-  "creditsArtBody": "Game and skill illustrations were generated for Cognivia with OpenAI image generation through Codex CLI, from no third-party images."
+  "creditsArtBody": "Game and skill illustrations were generated for Cognivia with OpenAI image generation through Codex CLI, from no third-party images.",
+  "wordGridTitle": "Word Grid",
+  "wordGridIntro": "Drag through touching letters, across or diagonally, to spell words. Each letter can be used once per word. Find enough words on every board.",
+  "wordGridResult": "Word Grid complete",
+  "wordGridResultSummary": "{count, plural, =1{1 word found} other{{count} words found}}",
+  "@wordGridResultSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wordGridScope": "{boards} boards, {side} × {side} letters, {goal} words each, {minimum}+ letters",
+  "@wordGridScope": {
+    "placeholders": {
+      "boards": {
+        "type": "int"
+      },
+      "side": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      },
+      "minimum": {
+        "type": "int"
+      }
+    }
+  },
+  "wordGridFound": "Words: {found} of {goal}",
+  "@wordGridFound": {
+    "placeholders": {
+      "found": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "wordGridEmpty": "Drag or tap letters to build a word.",
+  "wordGridTrace": "Word: {word}",
+  "@wordGridTrace": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "wordGridAccepted": "Found a word!",
+  "wordGridTooShort": "Words need at least {count} letters.",
+  "@wordGridTooShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wordGridRepeated": "You already found that word.",
+  "wordGridUnknown": "That word is not in the list.",
+  "wordGridInvalid": "Letters must touch each other.",
+  "wordGridCheck": "Check word",
+  "wordGridClear": "Clear letters",
+  "wordGridFinish": "Finish board",
+  "wordGridList": "Found: {words}",
+  "@wordGridList": {
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "wordGridMissed": "Other words here: {words}",
+  "@wordGridMissed": {
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "wordGridBoard": "Letter grid, {side} by {side}",
+  "@wordGridBoard": {
+    "placeholders": {
+      "side": {
+        "type": "int"
+      }
+    }
+  },
+  "wordGridCell": "Row {row}, column {column}, letter {letter}",
+  "@wordGridCell": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "wordGridPlay": "Trace words through touching letters"
 }

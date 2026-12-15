@@ -132,6 +132,7 @@ import '../games/speed/rapid_sorting_screen.dart';
 import '../games/speed/reflex_switch_screen.dart';
 import '../games/speed/speed_decision_screen.dart';
 import '../games/speed/symbol_sprint_screen.dart';
+import '../games/language/word_grid_screen.dart';
 
 /// Opens a premium game once access is granted; the screens are the same
 /// ones exercised in the debug previews.
@@ -165,6 +166,7 @@ Widget premiumGameScreen(
   'LAN13' => WordCategoriesScreen(initialSeed: seed, store: store),
   'LAN14' => VerbalAnalogyScreen(initialSeed: seed, store: store),
   'LAN15' => ContextCluesScreen(initialSeed: seed, store: store),
+  'LAN16' => WordGridScreen(initialSeed: seed, store: store),
   'LOG03' => SymbolSequenceScreen(initialSeed: seed, store: store),
   'LOG05' => TruthLiesScreen(initialSeed: seed, store: store),
   'LOG07' => ConstraintPuzzleScreen(initialSeed: seed, store: store),

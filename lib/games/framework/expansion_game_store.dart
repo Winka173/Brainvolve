@@ -137,6 +137,7 @@ import '../language/grammar_fix_session.dart';
 import '../language/word_categories_session.dart';
 import '../language/verbal_analogy_session.dart';
 import '../language/context_clues_session.dart';
+import '../language/word_grid_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -290,4 +291,5 @@ abstract interface class ExpansionGameStore
         GrammarFixStore,
         WordCategoriesStore,
         VerbalAnalogyStore,
-        ContextCluesStore {}
+        ContextCluesStore,
+        WordGridStore {}

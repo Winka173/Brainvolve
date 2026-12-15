@@ -1135,3 +1135,12 @@ The production target is 155 distinct games in 10 families, including 25 permane
 - Follow the visible rule for each number. The card asks for even or odd, or a comparison with 10. Each deck uses unique values from 1–19 and excludes 10. Set lengths are 10, 14 and 18, with 4, 8 and 13 actual rule changes. The unscored practice shows both rules. [Generator](../lib/games/multitasking/task_switching_rules.dart)
 - Self-paced score v1 is the rounded correct fraction. The result separates changed-rule accuracy from repeated-rule accuracy. The opening round contributes to the repeated-rule group. [Rule tests](../test/task_switching_rules_test.dart) · [Storage tests](../test/task_switching_storage_test.dart)
 - Chrome independently graded 18 values, verified 94/100 with one wrong switched trial, recovered its cue and feedback offline, transferred the result and completed both Vietnamese practice cues. Android graded all ten Starter rounds, counted four rule changes and reopened the review and 100/100 result. [Rendered cue](audit-evidence/web-task-switching-cue-en.png) · [Offline review](audit-evidence/web-task-switching-recovered-en.png) · [Vietnamese practice](audit-evidence/web-task-switching-practice-vi-dark.png) · [Android result](audit-evidence/android-task-switching-result.png)
+
+## Expansion games
+
+Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
+
+<a id="lan16-word-grid"></a>
+### LAN16 Word Grid
+
+- Trace words through touching letters (across or diagonally) on 4 x 4 or 5 x 5 boards built from the Word Builder lexicon; every board lists exactly the traceable words. English and Vietnamese word lists await native review (AUD-020). Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.

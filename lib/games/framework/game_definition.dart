@@ -154,6 +154,7 @@ import '../spatial/cube_counting_rules.dart';
 import '../spatial/mental_rotation_rules.dart';
 import '../speed/quick_match_rules.dart';
 import '../speed/reaction_tap_rules.dart';
+import '../language/word_grid_rules.dart';
 
 enum SkillAxis {
   memory,
@@ -1784,6 +1785,16 @@ enum GameDefinition {
     cues: {GameCue.word},
     dailyTraining: false,
     authoredContent: true,
+  ),
+  wordGrid(
+    WordGridDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.language,
+    secondary: {SkillAxis.attention},
+    generatorVersion: WordGridDeck.generatorVersion,
+    scoreVersion: WordGridRun.scoreVersion,
+    cues: {GameCue.word},
+    dailyTraining: false,
   );
 
   const GameDefinition(

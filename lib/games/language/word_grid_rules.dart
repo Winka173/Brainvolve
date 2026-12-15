@@ -6,17 +6,26 @@ import 'word_builder_rules.dart';
 
 /// Word Grid: trace words through touching letters on a small grid.
 enum WordGridTier {
-  starter(4, 3, 4, 2),
-  standard(4, 3, 6, 3),
-  advanced(5, 4, 8, 3);
+  starter(4, 3, 2, 4, 2),
+  standard(4, 3, 2, 6, 3),
+  advanced(5, 4, 3, 8, 3);
 
-  const WordGridTier(this.side, this.minimum, this.goal, this.rounds);
+  const WordGridTier(
+    this.side,
+    this._englishMinimum,
+    this._vietnameseMinimum,
+    this.goal,
+    this.rounds,
+  );
 
   /// Grid side length.
   final int side;
+  final int _englishMinimum;
+  final int _vietnameseMinimum;
 
-  /// Shortest accepted word, in letters.
-  final int minimum;
+  /// Shortest accepted word, in letters (Vietnamese words are shorter).
+  int minimum(WordLanguage language) =>
+      language == WordLanguage.english ? _englishMinimum : _vietnameseMinimum;
 
   /// Words needed per board for full marks on that board.
   final int goal;
@@ -58,6 +67,24 @@ final class WordGridDeck {
     required this.language,
   }) : boards = _generate(seed, tier, language);
 
+  /// A fixed 3 x 3 board for the guided practice round.
+  WordGridDeck.practice(this.language)
+    : boards = List.unmodifiable([
+        _fixed(switch (language) {
+          WordLanguage.english => 'catorsden',
+          WordLanguage.vietnamese => 'nhàcomáyt',
+        }, language),
+      ]);
+
+  static WordGridBoard _fixed(String letters, WordLanguage language) {
+    final cells = letters.characters.toList();
+    final probe = WordGridBoard._(3, cells, const {});
+    return WordGridBoard._(3, cells, {
+      for (final w in WordBoard.lexicon(language))
+        if (w.characters.length >= 3 && _traceable(probe, w)) w,
+    });
+  }
+
   static const gameId = 'LAN16';
   static const generatorVersion = 1;
   static const maxSeed = SeededRandom.maxSeed;
@@ -75,7 +102,7 @@ final class WordGridDeck {
     final lexicon = WordBoard.lexicon(language).toList()..sort();
     final candidates = [
       for (final w in lexicon)
-        if (w.characters.length >= tier.minimum &&
+        if (w.characters.length >= tier.minimum(language) &&
             w.characters.length <= tier.side + 2)
           w,
     ];
@@ -87,7 +114,7 @@ final class WordGridDeck {
       if (++attempts > 400) {
         throw StateError('No Word Grid board for $language $tier.');
       }
-      final board = _try(random, tier, candidates, alphabet, lexicon);
+      final board = _try(random, tier, candidates, alphabet, lexicon, language);
       if (board != null && board.words.length >= tier.goal * 2) {
         boards.add(board);
       }
@@ -101,6 +128,7 @@ final class WordGridDeck {
     List<String> candidates,
     List<String> alphabet,
     List<String> lexicon,
+    WordLanguage language,
   ) {
     final side = tier.side;
     final cells = List<String?>.filled(side * side, null);
@@ -121,7 +149,9 @@ final class WordGridDeck {
     final probe = WordGridBoard._(side, letters, const {});
     final found = <String>{
       for (final w in lexicon)
-        if (w.characters.length >= tier.minimum && _traceable(probe, w)) w,
+        if (w.characters.length >= tier.minimum(language) &&
+            _traceable(probe, w))
+          w,
     };
     return WordGridBoard._(side, letters, found);
   }
@@ -206,6 +236,7 @@ final class WordGridRun implements RoundRun {
   static const advanceAction = ChoiceRun.advanceAction;
   static const submitAction = '.';
   static const finishAction = '!';
+  static const clearAction = '~';
   static String cellAction(int cell) => String.fromCharCode(65 + cell);
 
   /// Bounds the replayable history per board.
@@ -251,6 +282,7 @@ final class WordGridRun implements RoundRun {
     if (action == advanceAction) return reviewing && !complete;
     if (reviewing) return false;
     if (action == finishAction) return true;
+    if (action == clearAction) return _pending.isNotEmpty;
     if (action == submitAction) {
       return _pending.isNotEmpty && _traces < maxTracesPerBoard;
     }
@@ -278,13 +310,15 @@ final class WordGridRun implements RoundRun {
       case finishAction:
         _pending.clear();
         _reviewing = true;
+      case clearAction:
+        _pending.clear();
       case submitAction:
         _traces++;
         final word = board.spell(_pending);
         _pending.clear();
         lastTrace = word == null
             ? WordGridTrace.invalid
-            : word.characters.length < tier.minimum
+            : word.characters.length < tier.minimum(deck.language)
             ? WordGridTrace.tooShort
             : _found[_round].contains(word)
             ? WordGridTrace.repeated

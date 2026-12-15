@@ -31,10 +31,19 @@ void main() {
       r'^\| ([A-Z]{3}\d{2}) (.+?) \|',
       multiLine: true,
     ).allMatches(directive);
-    final required = {
+    final base = {
       for (final entry in entries) entry[1]!: entry[2]!.endsWith(' [F]'),
     };
-    expect(required.length, 155);
+    expect(base.length, 155);
+    expect(base.values.where((free) => free).length, 25);
+    // Owner-approved additions beyond the master prompt.
+    final expansion = RegExp(r'^\| ([A-Z]{3}\d{2}) (.+?) \|', multiLine: true)
+        .allMatches(File('docs/CATALOG_EXPANSION.md').readAsStringSync());
+    final required = {
+      ...base,
+      for (final entry in expansion) entry[1]!: entry[2]!.endsWith(' [F]'),
+    };
+    expect(required.length, GameDefinition.values.length);
     expect(required.values.where((free) => free).length, 25);
     expect(
       GameDefinition.values
