@@ -1174,6 +1174,12 @@ final _noRepeatSessions = _ReferenceSessions(
   const NoRepeatConflict(),
 );
 
+final _drumBeatSessions = _ReferenceSessions(
+  DrumBeatDeck.gameId,
+  DrumBeatSession.decode,
+  const DrumBeatConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

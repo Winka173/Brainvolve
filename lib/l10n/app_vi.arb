@@ -3758,5 +3758,19 @@
   "noRepeatRight": "Kho báu mới!",
   "noRepeatWrong": "Bạn đã mở kho báu này rồi.",
   "noRepeatTreasures": "kim cương|ngôi sao|trái tim|mỏ neo|bánh|chìa khóa|nốt nhạc|bông hoa",
-  "noRepeatPlay": "Mở mỗi kho báu một lần khi chúng bị xáo"
+  "noRepeatPlay": "Mở mỗi kho báu một lần khi chúng bị xáo",
+  "drumBeatTitle": "Gõ trống",
+  "drumBeatIntro": "Một nhịp điệu chạy qua tám ô sau hai nhịp đếm. Gõ trống mỗi khi đèn tới ô có viền. Gõ lệch dưới 0,05 giây được điểm tối đa; lệch càng xa càng ít điểm.",
+  "drumBeatResult": "Đã xong Gõ trống",
+  "drumBeatScope": "{rounds} nhịp, {notes} nốt, {ms} ms mỗi ô",
+  "drumBeatSummary": "Độ chính xác {score}%",
+  "drumBeatReady": "Bấm Bắt đầu, rồi gõ trống ở các ô có viền.",
+  "drumBeatPlaying": "Gõ theo nhịp!",
+  "drumBeatStart": "Bắt đầu",
+  "drumBeatDrum": "Trống",
+  "drumBeatPattern": "Nốt ở các ô {steps}",
+  "drumBeatAccuracy": "Độ chính xác nhịp này: {score}%",
+  "drumBeatMissed": "lỡ nhịp",
+  "drumBeatOffset": "{ms} ms",
+  "drumBeatPlay": "Gõ trống đúng nhịp"
 }

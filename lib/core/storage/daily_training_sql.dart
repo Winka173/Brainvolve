@@ -410,6 +410,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.riverWatch ||
       GameDefinition.spatialMatch ||
       GameDefinition.noRepeat ||
+      GameDefinition.drumBeat ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

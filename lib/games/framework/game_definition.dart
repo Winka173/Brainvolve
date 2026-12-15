@@ -180,6 +180,7 @@ import '../memory/pinball_recall_rules.dart';
 import '../attention/river_watch_rules.dart';
 import '../speed/spatial_match_rules.dart';
 import '../memory/no_repeat_rules.dart';
+import '../patterns/drum_beat_rules.dart';
 
 enum SkillAxis {
   memory,
@@ -2072,6 +2073,16 @@ enum GameDefinition {
     secondary: {SkillAxis.attention},
     generatorVersion: NoRepeatDeck.generatorVersion,
     scoreVersion: noRepeatScoreVersion,
+    cues: {GameCue.shape},
+    dailyTraining: false,
+  ),
+  drumBeat(
+    DrumBeatDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.patterns,
+    secondary: {SkillAxis.attention},
+    generatorVersion: DrumBeatDeck.generatorVersion,
+    scoreVersion: drumBeatScoreVersion,
     cues: {GameCue.shape},
     dailyTraining: false,
   );

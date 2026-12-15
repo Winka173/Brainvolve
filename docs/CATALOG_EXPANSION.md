@@ -30,3 +30,4 @@ The owner approved growing the catalog past the 155 games in `COGNIVIA_MASTER_PR
 | ATT16 River Watch | Attention |
 | SPD11 Spatial Match | Speed |
 | MEM22 No Repeat | Memory |
+| PAT16 Drum Beat | Patterns |

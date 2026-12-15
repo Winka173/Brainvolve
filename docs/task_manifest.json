@@ -18,7 +18,7 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 156,
+    "implementedPremiumGamesAwaitingAccess": 157,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -2039,6 +2039,18 @@
       "expansion": true,
       "source": "lib/games/memory/no_repeat_screen.dart",
       "evidence": "GAME_REGISTRY.md#mem22-no-repeat",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
+    {
+      "id": "PAT16",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "expansion": true,
+      "source": "lib/games/patterns/drum_beat_screen.dart",
+      "evidence": "GAME_REGISTRY.md#pat16-drum-beat",
       "generatorVersion": 1,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000

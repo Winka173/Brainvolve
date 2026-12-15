@@ -258,6 +258,7 @@ import '../../games/memory/pinball_recall_rules.dart';
 import '../../games/attention/river_watch_rules.dart';
 import '../../games/speed/spatial_match_rules.dart';
 import '../../games/memory/no_repeat_rules.dart';
+import '../../games/patterns/drum_beat_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -345,6 +346,7 @@ import '../../games/memory/pinball_recall_session.dart';
 import '../../games/attention/river_watch_session.dart';
 import '../../games/speed/spatial_match_session.dart';
 import '../../games/memory/no_repeat_session.dart';
+import '../../games/patterns/drum_beat_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -575,6 +577,7 @@ final class ProgressBackup {
     Iterable<RiverWatchSession>? riverWatchSessions,
     Iterable<SpatialMatchSession>? spatialMatchSessions,
     Iterable<NoRepeatSession>? noRepeatSessions,
+    Iterable<DrumBeatSession>? drumBeatSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -760,6 +763,7 @@ final class ProgressBackup {
          riverWatchSessions,
          spatialMatchSessions,
          noRepeatSessions,
+         drumBeatSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -942,6 +946,7 @@ final class ProgressBackup {
              riverWatchSessions != null ||
              spatialMatchSessions != null ||
              noRepeatSessions != null ||
+             drumBeatSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -1128,7 +1133,8 @@ final class ProgressBackup {
     Iterable<PinballRecallSession>? pinballRecallSessions,
     Iterable<RiverWatchSession>? riverWatchSessions,
     Iterable<SpatialMatchSession>? spatialMatchSessions,
-    Iterable<NoRepeatSession>? noRepeatSessions, {
+    Iterable<NoRepeatSession>? noRepeatSessions,
+    Iterable<DrumBeatSession>? drumBeatSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -1576,6 +1582,9 @@ final class ProgressBackup {
        noRepeatSessions = noRepeatSessions == null
            ? null
            : List.unmodifiable(noRepeatSessions),
+       drumBeatSessions = drumBeatSessions == null
+           ? null
+           : List.unmodifiable(drumBeatSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1924,6 +1933,7 @@ final class ProgressBackup {
     RiverWatchDeck.gameId,
     SpatialMatchDeck.gameId,
     NoRepeatDeck.gameId,
+    DrumBeatDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -2120,6 +2130,7 @@ final class ProgressBackup {
   final List<RiverWatchSession>? riverWatchSessions;
   final List<SpatialMatchSession>? spatialMatchSessions;
   final List<NoRepeatSession>? noRepeatSessions;
+  final List<DrumBeatSession>? drumBeatSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -2326,6 +2337,7 @@ final class ProgressBackup {
     RiverWatchDeck.gameId: ?riverWatchSessions,
     SpatialMatchDeck.gameId: ?spatialMatchSessions,
     NoRepeatDeck.gameId: ?noRepeatSessions,
+    DrumBeatDeck.gameId: ?drumBeatSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -2729,6 +2741,7 @@ final class ProgressBackup {
     final riverWatchSessions = <RiverWatchSession>[];
     final spatialMatchSessions = <SpatialMatchSession>[];
     final noRepeatSessions = <NoRepeatSession>[];
+    final drumBeatSessions = <DrumBeatSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -3490,6 +3503,10 @@ final class ProgressBackup {
         noRepeatSessions.add(NoRepeatSession.decode(value));
         continue;
       }
+      if (value['game'] == DrumBeatDeck.gameId) {
+        drumBeatSessions.add(DrumBeatSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -3795,6 +3812,7 @@ final class ProgressBackup {
       games.contains(RiverWatchDeck.gameId) ? riverWatchSessions : null,
       games.contains(SpatialMatchDeck.gameId) ? spatialMatchSessions : null,
       games.contains(NoRepeatDeck.gameId) ? noRepeatSessions : null,
+      games.contains(DrumBeatDeck.gameId) ? drumBeatSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

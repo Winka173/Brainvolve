@@ -9323,6 +9323,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _noRepeatSessions.discard(db, session));
 
   @override
+  Future<DrumBeatSession?> activeDrumBeat() async =>
+      _drumBeatSessions.active(await _connect());
+
+  @override
+  Future<DrumBeatSession?> latestDrumBeat() async =>
+      _drumBeatSessions.latest(await _connect());
+
+  @override
+  Future<DrumBeatSession> startDrumBeat({
+    required int seed,
+    required DrumBeatTier tier,
+  }) => _transaction(
+    (db) => _drumBeatSessions.begin(
+      db,
+      (id) => DrumBeatSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<DrumBeatSession> saveDrumBeat(
+    DrumBeatSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _drumBeatSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<DrumBeatSession> saveDrumBeatTime(
+    DrumBeatSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _drumBeatSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardDrumBeat(DrumBeatSession session) =>
+      _transaction((db) => _drumBeatSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

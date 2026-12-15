@@ -12071,5 +12071,60 @@
   "noRepeatRight": "A new one!",
   "noRepeatWrong": "You opened that one already.",
   "noRepeatTreasures": "diamond|star|heart|anchor|cake|key|music note|flower",
-  "noRepeatPlay": "Open every treasure once as they shuffle"
+  "noRepeatPlay": "Open every treasure once as they shuffle",
+  "drumBeatTitle": "Drum Beat",
+  "drumBeatIntro": "A rhythm plays across eight steps after a two-step count-in. Tap the drum each time the light reaches an outlined note. Taps within 0.05 seconds of the beat score fully; the further off, the less they score.",
+  "drumBeatResult": "Drum Beat complete",
+  "drumBeatScope": "{rounds} rhythms, {notes} notes, {ms} ms per step",
+  "@drumBeatScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "notes": {
+        "type": "int"
+      },
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "drumBeatSummary": "Timing {score}%",
+  "@drumBeatSummary": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "drumBeatReady": "Press Play, then tap the drum on the outlined notes.",
+  "drumBeatPlaying": "Tap on the beat!",
+  "drumBeatStart": "Play",
+  "drumBeatDrum": "Drum",
+  "drumBeatPattern": "Notes on steps {steps}",
+  "@drumBeatPattern": {
+    "placeholders": {
+      "steps": {
+        "type": "String"
+      }
+    }
+  },
+  "drumBeatAccuracy": "Timing for this rhythm: {score}%",
+  "@drumBeatAccuracy": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "drumBeatMissed": "missed",
+  "drumBeatOffset": "{ms} ms",
+  "@drumBeatOffset": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "drumBeatPlay": "Tap a drum in time with a rhythm"
 }

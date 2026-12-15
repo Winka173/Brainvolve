@@ -163,6 +163,7 @@ import '../memory/pinball_recall_session.dart';
 import '../attention/river_watch_session.dart';
 import '../speed/spatial_match_session.dart';
 import '../memory/no_repeat_session.dart';
+import '../patterns/drum_beat_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -342,4 +343,5 @@ abstract interface class ExpansionGameStore
         PinballRecallStore,
         RiverWatchStore,
         SpatialMatchStore,
-        NoRepeatStore {}
+        NoRepeatStore,
+        DrumBeatStore {}

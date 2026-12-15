@@ -184,6 +184,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.riverWatch => copy.riverWatchTitle,
     GameDefinition.spatialMatch => copy.spatialMatchTitle,
     GameDefinition.noRepeat => copy.noRepeatTitle,
+    GameDefinition.drumBeat => copy.drumBeatTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -368,6 +369,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.riverWatch => copy.riverWatchPlay,
     GameDefinition.spatialMatch => copy.spatialMatchPlay,
     GameDefinition.noRepeat => copy.noRepeatPlay,
+    GameDefinition.drumBeat => copy.drumBeatPlay,
   };
 }
 

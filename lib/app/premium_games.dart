@@ -158,6 +158,7 @@ import '../games/memory/pinball_recall_screen.dart';
 import '../games/attention/river_watch_screen.dart';
 import '../games/speed/spatial_match_screen.dart';
 import '../games/memory/no_repeat_screen.dart';
+import '../games/patterns/drum_beat_screen.dart';
 
 /// Opens a premium game once access is granted; the screens are the same
 /// ones exercised in the debug previews.
@@ -321,6 +322,7 @@ Widget premiumGameScreen(
   'ATT16' => RiverWatchScreen(initialSeed: seed, store: store),
   'SPD11' => SpatialMatchScreen(initialSeed: seed, store: store),
   'MEM22' => NoRepeatScreen(initialSeed: seed, store: store),
+  'PAT16' => DrumBeatScreen(initialSeed: seed, store: store),
   _ when game == GameDefinition.objectRecall => ObjectRecallScreen(
     initialSeed: seed,
     store: store,

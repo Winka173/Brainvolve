@@ -1269,3 +1269,8 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### MEM22 No Repeat
 
 - Self-ordered pointing: treasures are reshuffled every turn; open one not opened before until each has been opened once (4 to 8 treasures). Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="pat16-drum-beat"></a>
+### PAT16 Drum Beat
+
+- Tap a drum in time with an eight-step rhythm after a count-in; each note scores by how close the tap lands (full within 50 ms, nothing at 250 ms). Tap offsets are stored in 10 ms steps so runs replay exactly. Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.
