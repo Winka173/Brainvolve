@@ -3827,5 +3827,15 @@
   "dailyPuzzlesPlayDay": "Chơi đề ngày {day}",
   "dailyPuzzlesNoPlays": "Chưa chơi lần nào",
   "dailyPuzzlesStats": "Đã chơi {plays} · cao nhất {best} · trung bình {average}",
-  "wordGuessShare": "Chia sẻ ô màu"
+  "wordGuessShare": "Chia sẻ ô màu",
+  "yearRecapTitle": "Năm {year} của bạn",
+  "yearRecapSummary": "Một năm chơi của bạn, từ lịch sử của chính bạn",
+  "yearRecapIntro": "Nhìn lại năm của bạn, được tính ngay trên máy từ lịch sử của chính bạn. Chỉ so sánh bạn với chính mình.",
+  "yearRecapEmpty": "Năm nay bạn chưa hoàn thành lượt chơi nào.",
+  "yearRecapSessions": "Đã chơi xong {count} lượt",
+  "yearRecapDays": "Đã chơi trong {count} ngày",
+  "yearRecapRun": "Chuỗi dài nhất: {count} ngày liền",
+  "yearRecapSkill": "Kỹ năng luyện nhiều nhất: {skill}",
+  "yearRecapGame": "Trò chơi nhiều nhất: {game}",
+  "yearRecapPerfect": "{count} lần đạt điểm tuyệt đối"
 }

@@ -1,0 +1,10 @@
+{"yearRecapTitle":{"en":"Your {year}","vi":"Năm {year} của bạn","args":["year"]},
+"yearRecapSummary":{"en":"Your year in games, from your own history","vi":"Một năm chơi của bạn, từ lịch sử của chính bạn"},
+"yearRecapIntro":{"en":"A look back at your year, worked out on this device from your own history. It only compares you with yourself.","vi":"Nhìn lại năm của bạn, được tính ngay trên máy từ lịch sử của chính bạn. Chỉ so sánh bạn với chính mình."},
+"yearRecapEmpty":{"en":"No games finished this year yet.","vi":"Năm nay bạn chưa hoàn thành lượt chơi nào."},
+"yearRecapSessions":{"en":"{count, plural, =1{1 game finished} other{{count} games finished}}","vi":"Đã chơi xong {count} lượt","meta":{"placeholders":{"count":{"type":"int"}}}},
+"yearRecapDays":{"en":"{count, plural, =1{Played on 1 day} other{Played on {count} days}}","vi":"Đã chơi trong {count} ngày","meta":{"placeholders":{"count":{"type":"int"}}}},
+"yearRecapRun":{"en":"{count, plural, =1{Longest run: 1 day} other{Longest run: {count} days in a row}}","vi":"Chuỗi dài nhất: {count} ngày liền","meta":{"placeholders":{"count":{"type":"int"}}}},
+"yearRecapSkill":{"en":"Most trained skill: {skill}","vi":"Kỹ năng luyện nhiều nhất: {skill}","meta":{"placeholders":{"skill":{"type":"String"}}}},
+"yearRecapGame":{"en":"Most played game: {game}","vi":"Trò chơi nhiều nhất: {game}","meta":{"placeholders":{"game":{"type":"String"}}}},
+"yearRecapPerfect":{"en":"{count, plural, =1{1 perfect score} other{{count} perfect scores}}","vi":"{count} lần đạt điểm tuyệt đối","meta":{"placeholders":{"count":{"type":"int"}}}}}

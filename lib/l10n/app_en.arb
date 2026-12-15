@@ -12416,5 +12416,64 @@
       }
     }
   },
-  "wordGuessShare": "Share colours"
+  "wordGuessShare": "Share colours",
+  "yearRecapTitle": "Your {year}",
+  "@yearRecapTitle": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "yearRecapSummary": "Your year in games, from your own history",
+  "yearRecapIntro": "A look back at your year, worked out on this device from your own history. It only compares you with yourself.",
+  "yearRecapEmpty": "No games finished this year yet.",
+  "yearRecapSessions": "{count, plural, =1{1 game finished} other{{count} games finished}}",
+  "@yearRecapSessions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yearRecapDays": "{count, plural, =1{Played on 1 day} other{Played on {count} days}}",
+  "@yearRecapDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yearRecapRun": "{count, plural, =1{Longest run: 1 day} other{Longest run: {count} days in a row}}",
+  "@yearRecapRun": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yearRecapSkill": "Most trained skill: {skill}",
+  "@yearRecapSkill": {
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "yearRecapGame": "Most played game: {game}",
+  "@yearRecapGame": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "yearRecapPerfect": "{count, plural, =1{1 perfect score} other{{count} perfect scores}}",
+  "@yearRecapPerfect": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

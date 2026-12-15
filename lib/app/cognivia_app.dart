@@ -113,6 +113,7 @@ import 'today_card.dart';
 import '../core/audio/game_music.dart';
 import '../core/design/finite_motion.dart';
 import '../features/modes/daily_puzzles_screen.dart';
+import '../features/insights/year_recap.dart';
 
 class CogniviaApp extends StatefulWidget {
   const CogniviaApp({
@@ -282,6 +283,27 @@ class _CogniviaAppState extends State<CogniviaApp> {
       context,
       ModesScreen(
         entries: (copy) => [
+          (
+            title: copy.yearRecapTitle(DateTime.now().year),
+            subtitle: copy.yearRecapSummary,
+            icon: Icons.auto_awesome_rounded,
+            open: (context) => _push(
+              context,
+              YearRecapScreen(
+                history: () async {
+                  try {
+                    return await widget.historyStore.historyForExport();
+                  } on HistoryExportTooLarge {
+                    return (await widget.historyStore.completedHistory(
+                      limit: 500,
+                    )).entries;
+                  }
+                },
+                gameTitle: (copy, game) => game.title(copy),
+                skillName: (copy, skill) => skill.label(copy),
+              ),
+            ),
+          ),
           (
             title: copy.dailyPuzzlesTitle,
             subtitle: copy.dailyPuzzlesSummary,
