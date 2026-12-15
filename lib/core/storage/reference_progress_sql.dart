@@ -1066,6 +1066,12 @@ final _themeSearchSessions = _ReferenceSessions(
   const ThemeSearchConflict(),
 );
 
+final _nonogramSessions = _ReferenceSessions(
+  NonogramDeck.gameId,
+  NonogramSession.decode,
+  const NonogramConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

@@ -1,0 +1,10 @@
+{"nonogramTitle":{"en":"Nonogram","vi":"Tô hình theo số"},
+"nonogramIntro":{"en":"Fill cells to match the numbers. Each number is a run of filled cells in that row or column, in order, with at least one gap between runs. Tap once to fill, again to mark a cross, again to clear. The finished grid shows a picture.","vi":"Tô các ô cho khớp với dãy số. Mỗi số là một đoạn ô liền nhau được tô trong hàng hoặc cột đó, theo đúng thứ tự, giữa các đoạn có ít nhất một ô trống. Chạm một lần để tô, lần nữa để đánh dấu X, lần nữa để xóa. Giải xong sẽ hiện ra một bức hình."},
+"nonogramResult":{"en":"Nonogram complete","vi":"Đã xong Tô hình theo số"},
+"nonogramPrompt":{"en":"Fill the grid to match the numbers.","vi":"Tô lưới cho khớp với các số."},
+"nonogramFilled":{"en":"filled","vi":"đã tô"},
+"nonogramCrossed":{"en":"crossed out","vi":"đánh dấu X"},
+"nonogramPicture":{"en":"The picture you uncovered","vi":"Bức hình bạn vừa tìm ra"},
+"gridSolvedCount":{"en":"{solved} of {total} solved","vi":"Giải được {solved}/{total}","meta":{"placeholders":{"solved":{"type":"int"},"total":{"type":"int"}}}},
+"gridScope":{"en":"{count} puzzles, {rows} × {columns}","vi":"{count} câu đố, lưới {rows} × {columns}","meta":{"placeholders":{"count":{"type":"int"},"rows":{"type":"int"},"columns":{"type":"int"}}}},
+"nonogramPlay":{"en":"Fill cells from number clues to reveal a picture","vi":"Tô ô theo số để hiện ra bức hình"}}

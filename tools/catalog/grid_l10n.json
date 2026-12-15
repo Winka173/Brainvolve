@@ -1,0 +1,10 @@
+{"gridSolved":{"en":"Solved!","vi":"Đã giải xong!"},
+"gridChecked":{"en":"Checked. Green cells are right, red cells are not.","vi":"Đã kiểm tra. Ô xanh là đúng, ô đỏ là chưa đúng."},
+"gridUndo":{"en":"Undo","vi":"Hoàn tác"},
+"gridRestart":{"en":"Restart","vi":"Làm lại"},
+"gridCheck":{"en":"Check","vi":"Kiểm tra"},
+"gridErase":{"en":"Erase","vi":"Xóa"},
+"gridBoard":{"en":"Puzzle grid, {rows} rows by {columns} columns","vi":"Lưới {rows} hàng × {columns} cột","meta":{"placeholders":{"rows":{"type":"int"},"columns":{"type":"int"}}}},
+"gridCellLabel":{"en":"Row {row}, column {column}: {state}","vi":"Hàng {row}, cột {column}: {state}","meta":{"placeholders":{"row":{"type":"int"},"column":{"type":"int"},"state":{"type":"String"}}}},
+"gridEmpty":{"en":"empty","vi":"trống"},
+"gridGiven":{"en":"{state}, given","vi":"{state}, cho sẵn","meta":{"placeholders":{"state":{"type":"String"}}}}}

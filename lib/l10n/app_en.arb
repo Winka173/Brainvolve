@@ -11445,5 +11445,78 @@
   "themeSearchHint": "Tap the first letter of a word.",
   "themeSearchEnd": "Now tap its last letter.",
   "themeSearchMiss": "No theme word there.",
-  "themeSearchPlay": "Find theme words hidden in a letter grid"
+  "themeSearchPlay": "Find theme words hidden in a letter grid",
+  "gridSolved": "Solved!",
+  "gridChecked": "Checked. Green cells are right, red cells are not.",
+  "gridUndo": "Undo",
+  "gridRestart": "Restart",
+  "gridCheck": "Check",
+  "gridErase": "Erase",
+  "gridBoard": "Puzzle grid, {rows} rows by {columns} columns",
+  "@gridBoard": {
+    "placeholders": {
+      "rows": {
+        "type": "int"
+      },
+      "columns": {
+        "type": "int"
+      }
+    }
+  },
+  "gridCellLabel": "Row {row}, column {column}: {state}",
+  "@gridCellLabel": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "gridEmpty": "empty",
+  "gridGiven": "{state}, given",
+  "@gridGiven": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "nonogramTitle": "Nonogram",
+  "nonogramIntro": "Fill cells to match the numbers. Each number is a run of filled cells in that row or column, in order, with at least one gap between runs. Tap once to fill, again to mark a cross, again to clear. The finished grid shows a picture.",
+  "nonogramResult": "Nonogram complete",
+  "nonogramPrompt": "Fill the grid to match the numbers.",
+  "nonogramFilled": "filled",
+  "nonogramCrossed": "crossed out",
+  "nonogramPicture": "The picture you uncovered",
+  "gridSolvedCount": "{solved} of {total} solved",
+  "@gridSolvedCount": {
+    "placeholders": {
+      "solved": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "gridScope": "{count} puzzles, {rows} × {columns}",
+  "@gridScope": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "int"
+      },
+      "columns": {
+        "type": "int"
+      }
+    }
+  },
+  "nonogramPlay": "Fill cells from number clues to reveal a picture"
 }

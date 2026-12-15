@@ -8324,6 +8324,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _themeSearchSessions.discard(db, session));
 
   @override
+  Future<NonogramSession?> activeNonogram() async =>
+      _nonogramSessions.active(await _connect());
+
+  @override
+  Future<NonogramSession?> latestNonogram() async =>
+      _nonogramSessions.latest(await _connect());
+
+  @override
+  Future<NonogramSession> startNonogram({
+    required int seed,
+    required NonogramTier tier,
+  }) => _transaction(
+    (db) => _nonogramSessions.begin(
+      db,
+      (id) => NonogramSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<NonogramSession> saveNonogram(
+    NonogramSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _nonogramSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<NonogramSession> saveNonogramTime(
+    NonogramSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _nonogramSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardNonogram(NonogramSession session) =>
+      _transaction((db) => _nonogramSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

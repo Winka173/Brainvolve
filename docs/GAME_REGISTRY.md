@@ -1179,3 +1179,8 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### LAN23 Theme Search
 
 - Find the four words of a theme hidden in straight lines (across and down; diagonals; any direction including backwards), by drag or two taps; themes and words come from the authored Four Groups content and each word appears exactly once. Content awaits native review (AUD-020). Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="log21-nonogram"></a>
+### LOG21 Nonogram
+
+- Fill cells to match row and column run clues on 5 x 5, 6 x 6 or 8 x 8 grids; each picture is the silhouette of a Flat Candy illustration (tools/asset_pipeline/nonogram_pictures.py), every picture has exactly one solution (checked by an independent solver), and the illustration grows into view after a solve. Uses the shared grid puzzle framework with undo and restart. Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.

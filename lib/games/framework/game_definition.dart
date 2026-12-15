@@ -162,6 +162,7 @@ import '../language/word_ladder_rules.dart';
 import '../language/letter_hive_rules.dart';
 import '../language/mini_crossword_rules.dart';
 import '../language/theme_search_rules.dart';
+import '../logic/nonogram_rules.dart';
 
 enum SkillAxis {
   memory,
@@ -1876,6 +1877,16 @@ enum GameDefinition {
     cues: {GameCue.word},
     dailyTraining: false,
     authoredContent: true,
+  ),
+  nonogram(
+    NonogramDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.logic,
+    secondary: {SkillAxis.spatial},
+    generatorVersion: NonogramDeck.generatorVersion,
+    scoreVersion: nonogramScoreVersion,
+    cues: {GameCue.shape},
+    dailyTraining: false,
   );
 
   const GameDefinition(
