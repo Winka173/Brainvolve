@@ -1192,6 +1192,12 @@ final _numberLinkSessions = _ReferenceSessions(
   const NumberLinkConflict(),
 );
 
+final _flightPathSessions = _ReferenceSessions(
+  FlightPathDeck.gameId,
+  FlightPathSession.decode,
+  const FlightPathConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

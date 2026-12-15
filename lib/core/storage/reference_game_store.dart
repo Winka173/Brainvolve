@@ -9491,6 +9491,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _numberLinkSessions.discard(db, session));
 
   @override
+  Future<FlightPathSession?> activeFlightPath() async =>
+      _flightPathSessions.active(await _connect());
+
+  @override
+  Future<FlightPathSession?> latestFlightPath() async =>
+      _flightPathSessions.latest(await _connect());
+
+  @override
+  Future<FlightPathSession> startFlightPath({
+    required int seed,
+    required FlightPathTier tier,
+  }) => _transaction(
+    (db) => _flightPathSessions.begin(
+      db,
+      (id) => FlightPathSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<FlightPathSession> saveFlightPath(
+    FlightPathSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _flightPathSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<FlightPathSession> saveFlightPathTime(
+    FlightPathSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _flightPathSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardFlightPath(FlightPathSession session) =>
+      _transaction((db) => _flightPathSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

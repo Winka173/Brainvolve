@@ -1284,3 +1284,8 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### PRB18 Number Link
 
 - Join matching number pairs with non-crossing paths that fill the board (5 x 5 to 7 x 7); boards are cut from a random path through every cell, so a filling layout always exists, and any layout that follows the rules is accepted. Drag or tap, with undo and restart. Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="prb17-flight-path"></a>
+### PRB17 Flight Path
+
+- Turn-based air traffic: each turn turn one plane left or right, then all planes fly one square; land each on its runway without leaving the map or colliding. Every map is checked solvable by search (turn limit = farthest distance + 3). Turn-based rather than real-time line drawing. Validated over 900 seeded decks in tests. Access: premium, locked. Not production accepted.

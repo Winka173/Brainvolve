@@ -12234,5 +12234,102 @@
       }
     }
   },
-  "numberLinkPlay": "Join matching numbers and fill the board"
+  "numberLinkPlay": "Join matching numbers and fill the board",
+  "flightPathTitle": "Flight Path",
+  "flightPathIntro": "Each turn you may turn one plane left or right, then every plane flies one square forward. Land each plane on the runway of its colour. Planes that leave the map or meet another plane crash.",
+  "flightPathResult": "Flight Path complete",
+  "flightPathScope": "{rounds} maps, {size} × {size}, {planes} planes",
+  "@flightPathScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      },
+      "planes": {
+        "type": "int"
+      }
+    }
+  },
+  "flightPathSummary": "{landed} of {total} planes landed",
+  "@flightPathSummary": {
+    "placeholders": {
+      "landed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "flightPathTurns": "{count, plural, =1{1 turn left} other{{count} turns left}}",
+  "@flightPathTurns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "flightPathAllLanded": "Every plane landed safely!",
+  "flightPathEnded": "Not every plane made it.",
+  "flightPathColours": "Red plane|Blue plane|Green plane",
+  "flightPathHeadings": "north|east|south|west",
+  "flightPathPlaneStatus": "{plane} at row {row}, column {column}, flying {heading}; its runway is row {runwayRow}, column {runwayColumn}",
+  "@flightPathPlaneStatus": {
+    "placeholders": {
+      "plane": {
+        "type": "String"
+      },
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "heading": {
+        "type": "String"
+      },
+      "runwayRow": {
+        "type": "int"
+      },
+      "runwayColumn": {
+        "type": "int"
+      }
+    }
+  },
+  "flightPathLanded": "{plane}: landed",
+  "@flightPathLanded": {
+    "placeholders": {
+      "plane": {
+        "type": "String"
+      }
+    }
+  },
+  "flightPathCrashed": "{plane}: crashed",
+  "@flightPathCrashed": {
+    "placeholders": {
+      "plane": {
+        "type": "String"
+      }
+    }
+  },
+  "flightPathTurnLeft": "Turn {plane} left",
+  "@flightPathTurnLeft": {
+    "placeholders": {
+      "plane": {
+        "type": "String"
+      }
+    }
+  },
+  "flightPathTurnRight": "Turn {plane} right",
+  "@flightPathTurnRight": {
+    "placeholders": {
+      "plane": {
+        "type": "String"
+      }
+    }
+  },
+  "flightPathStraight": "Fly straight",
+  "flightPathPlay": "Steer planes to their runways turn by turn"
 }

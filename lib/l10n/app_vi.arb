@@ -3792,5 +3792,22 @@
   "numberLinkChecked": "Chưa đúng: phải nối đủ các cặp và lấp kín mọi ô.",
   "numberLinkEnd": "số {pair}",
   "numberLinkPath": "đường {pair}",
-  "numberLinkPlay": "Nối các số giống nhau và lấp kín bảng"
+  "numberLinkPlay": "Nối các số giống nhau và lấp kín bảng",
+  "flightPathTitle": "Đường bay",
+  "flightPathIntro": "Mỗi lượt bạn được quay một máy bay sang trái hoặc phải, sau đó mọi máy bay bay thẳng một ô. Đưa mỗi máy bay hạ cánh xuống đường băng cùng màu. Máy bay bay ra khỏi bản đồ hoặc gặp máy bay khác sẽ rơi.",
+  "flightPathResult": "Đã xong Đường bay",
+  "flightPathScope": "{rounds} bản đồ {size} × {size}, {planes} máy bay",
+  "flightPathSummary": "Hạ cánh {landed}/{total} máy bay",
+  "flightPathTurns": "Còn {count} lượt",
+  "flightPathAllLanded": "Mọi máy bay đã hạ cánh an toàn!",
+  "flightPathEnded": "Chưa phải máy bay nào cũng tới nơi.",
+  "flightPathColours": "Máy bay đỏ|Máy bay xanh dương|Máy bay xanh lá",
+  "flightPathHeadings": "hướng bắc|hướng đông|hướng nam|hướng tây",
+  "flightPathPlaneStatus": "{plane} ở hàng {row}, cột {column}, bay {heading}; đường băng ở hàng {runwayRow}, cột {runwayColumn}",
+  "flightPathLanded": "{plane}: đã hạ cánh",
+  "flightPathCrashed": "{plane}: bị rơi",
+  "flightPathTurnLeft": "Quay {plane} sang trái",
+  "flightPathTurnRight": "Quay {plane} sang phải",
+  "flightPathStraight": "Bay thẳng",
+  "flightPathPlay": "Lái máy bay về đường băng theo từng lượt"
 }

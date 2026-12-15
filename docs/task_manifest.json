@@ -18,7 +18,7 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 159,
+    "implementedPremiumGamesAwaitingAccess": 160,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -2078,6 +2078,18 @@
       "generatorVersion": 1,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000
+    },
+    {
+      "id": "PRB17",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "expansion": true,
+      "source": "lib/games/problem_solving/flight_path_screen.dart",
+      "evidence": "GAME_REGISTRY.md#prb17-flight-path",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 900
     }
   ],
   "verification": {

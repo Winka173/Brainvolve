@@ -413,6 +413,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.drumBeat ||
       GameDefinition.towerStack ||
       GameDefinition.numberLink ||
+      GameDefinition.flightPath ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

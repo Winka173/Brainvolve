@@ -166,6 +166,7 @@ import '../memory/no_repeat_session.dart';
 import '../patterns/drum_beat_session.dart';
 import '../spatial/tower_stack_session.dart';
 import '../problem_solving/number_link_session.dart';
+import '../problem_solving/flight_path_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -348,4 +349,5 @@ abstract interface class ExpansionGameStore
         NoRepeatStore,
         DrumBeatStore,
         TowerStackStore,
-        NumberLinkStore {}
+        NumberLinkStore,
+        FlightPathStore {}
