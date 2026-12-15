@@ -1186,6 +1186,12 @@ final _towerStackSessions = _ReferenceSessions(
   const TowerStackConflict(),
 );
 
+final _numberLinkSessions = _ReferenceSessions(
+  NumberLinkDeck.gameId,
+  NumberLinkSession.decode,
+  const NumberLinkConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

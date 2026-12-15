@@ -160,6 +160,7 @@ import '../games/speed/spatial_match_screen.dart';
 import '../games/memory/no_repeat_screen.dart';
 import '../games/patterns/drum_beat_screen.dart';
 import '../games/spatial/tower_stack_screen.dart';
+import '../games/problem_solving/number_link_screen.dart';
 
 /// Opens a premium game once access is granted; the screens are the same
 /// ones exercised in the debug previews.
@@ -325,6 +326,7 @@ Widget premiumGameScreen(
   'MEM22' => NoRepeatScreen(initialSeed: seed, store: store),
   'PAT16' => DrumBeatScreen(initialSeed: seed, store: store),
   'SPA16' => TowerStackScreen(initialSeed: seed, store: store),
+  'PRB18' => NumberLinkScreen(initialSeed: seed, store: store),
   _ when game == GameDefinition.objectRecall => ObjectRecallScreen(
     initialSeed: seed,
     store: store,

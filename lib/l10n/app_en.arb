@@ -12188,5 +12188,51 @@
     }
   },
   "towerStackDrop": "Drop",
-  "towerStackPlay": "Drop sliding blocks to build a tall tower"
+  "towerStackPlay": "Drop sliding blocks to build a tall tower",
+  "numberLinkTitle": "Number Link",
+  "numberLinkIntro": "Join each pair of matching numbers with a path through neighbouring cells. Paths may not cross or share cells, and together they must fill the whole board. Drag from a number, or tap a number and then the cells one by one.",
+  "numberLinkResult": "Number Link complete",
+  "numberLinkScope": "{rounds} boards, {size} × {size}, {pairs} pairs",
+  "@numberLinkScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      },
+      "pairs": {
+        "type": "int"
+      }
+    }
+  },
+  "numberLinkStatus": "Pairs joined: {linked} of {pairs}",
+  "@numberLinkStatus": {
+    "placeholders": {
+      "linked": {
+        "type": "int"
+      },
+      "pairs": {
+        "type": "int"
+      }
+    }
+  },
+  "numberLinkChecked": "Not quite: every pair must be joined and every cell filled.",
+  "numberLinkEnd": "number {pair}",
+  "@numberLinkEnd": {
+    "placeholders": {
+      "pair": {
+        "type": "int"
+      }
+    }
+  },
+  "numberLinkPath": "path {pair}",
+  "@numberLinkPath": {
+    "placeholders": {
+      "pair": {
+        "type": "int"
+      }
+    }
+  },
+  "numberLinkPlay": "Join matching numbers and fill the board"
 }

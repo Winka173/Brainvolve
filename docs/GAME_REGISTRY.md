@@ -1279,3 +1279,8 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### SPA16 Tower Stack
 
 - Drop a sliding block on the tower; overhangs are cut so the tower narrows unless the drop lines up (within one unit it snaps and keeps the width). Build 8, 12 or 16 blocks high; drop positions are stored so runs replay exactly. Validated over 300 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="prb18-number-link"></a>
+### PRB18 Number Link
+
+- Join matching number pairs with non-crossing paths that fill the board (5 x 5 to 7 x 7); boards are cut from a random path through every cell, so a filling layout always exists, and any layout that follows the rules is accepted. Drag or tap, with undo and restart. Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.

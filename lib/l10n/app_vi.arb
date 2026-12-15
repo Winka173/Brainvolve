@@ -3783,5 +3783,14 @@
   "towerStackMissed": "Thả trượt khỏi tháp. Độ cao đạt được: {height}.",
   "towerStackBoard": "Tháp cao {height} khối; khối đang trượt rộng {width}. Chạm để thả.",
   "towerStackDrop": "Thả",
-  "towerStackPlay": "Thả khối đang trượt để xây tháp cao"
+  "towerStackPlay": "Thả khối đang trượt để xây tháp cao",
+  "numberLinkTitle": "Nối số",
+  "numberLinkIntro": "Nối mỗi cặp số giống nhau bằng một đường đi qua các ô kề nhau. Các đường không được cắt nhau hay dùng chung ô, và phải lấp kín cả bảng. Vuốt từ một số, hoặc chạm vào số rồi chạm từng ô.",
+  "numberLinkResult": "Đã xong Nối số",
+  "numberLinkScope": "{rounds} bảng {size} × {size}, {pairs} cặp",
+  "numberLinkStatus": "Đã nối {linked}/{pairs} cặp",
+  "numberLinkChecked": "Chưa đúng: phải nối đủ các cặp và lấp kín mọi ô.",
+  "numberLinkEnd": "số {pair}",
+  "numberLinkPath": "đường {pair}",
+  "numberLinkPlay": "Nối các số giống nhau và lấp kín bảng"
 }

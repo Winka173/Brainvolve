@@ -262,6 +262,7 @@ import '../../games/speed/spatial_match_rules.dart';
 import '../../games/memory/no_repeat_rules.dart';
 import '../../games/patterns/drum_beat_rules.dart';
 import '../../games/spatial/tower_stack_rules.dart';
+import '../../games/problem_solving/number_link_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -351,6 +352,7 @@ import '../../games/speed/spatial_match_session.dart';
 import '../../games/memory/no_repeat_session.dart';
 import '../../games/patterns/drum_beat_session.dart';
 import '../../games/spatial/tower_stack_session.dart';
+import '../../games/problem_solving/number_link_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -742,6 +744,7 @@ final class MemorySqlStore
       noRepeatSessions: await _noRepeatSessions.export(db),
       drumBeatSessions: await _drumBeatSessions.export(db),
       towerStackSessions: await _towerStackSessions.export(db),
+      numberLinkSessions: await _numberLinkSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -1698,6 +1701,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<TowerStackSession>,
     );
+    final numberLink = await _numberLinkSessions.restore(
+      db,
+      backup.numberLinkSessions,
+      mode,
+      _shouldAdvanceOrdered<NumberLinkSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -2058,6 +2067,7 @@ final class MemorySqlStore
       noRepeat,
       drumBeat,
       towerStack,
+      numberLink,
       dual,
       assessment,
     ];

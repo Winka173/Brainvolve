@@ -186,6 +186,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.noRepeat => copy.noRepeatTitle,
     GameDefinition.drumBeat => copy.drumBeatTitle,
     GameDefinition.towerStack => copy.towerStackTitle,
+    GameDefinition.numberLink => copy.numberLinkTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -372,6 +373,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.noRepeat => copy.noRepeatPlay,
     GameDefinition.drumBeat => copy.drumBeatPlay,
     GameDefinition.towerStack => copy.towerStackPlay,
+    GameDefinition.numberLink => copy.numberLinkPlay,
   };
 }
 

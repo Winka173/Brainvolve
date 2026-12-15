@@ -9435,6 +9435,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _towerStackSessions.discard(db, session));
 
   @override
+  Future<NumberLinkSession?> activeNumberLink() async =>
+      _numberLinkSessions.active(await _connect());
+
+  @override
+  Future<NumberLinkSession?> latestNumberLink() async =>
+      _numberLinkSessions.latest(await _connect());
+
+  @override
+  Future<NumberLinkSession> startNumberLink({
+    required int seed,
+    required NumberLinkTier tier,
+  }) => _transaction(
+    (db) => _numberLinkSessions.begin(
+      db,
+      (id) => NumberLinkSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<NumberLinkSession> saveNumberLink(
+    NumberLinkSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _numberLinkSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<NumberLinkSession> saveNumberLinkTime(
+    NumberLinkSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _numberLinkSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardNumberLink(NumberLinkSession session) =>
+      _transaction((db) => _numberLinkSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

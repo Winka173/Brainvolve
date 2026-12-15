@@ -32,3 +32,4 @@ The owner approved growing the catalog past the 155 games in `COGNIVIA_MASTER_PR
 | MEM22 No Repeat | Memory |
 | PAT16 Drum Beat | Patterns |
 | SPA16 Tower Stack | Spatial |
+| PRB18 Number Link | Problem solving |

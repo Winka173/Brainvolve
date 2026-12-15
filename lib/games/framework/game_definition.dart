@@ -182,6 +182,7 @@ import '../speed/spatial_match_rules.dart';
 import '../memory/no_repeat_rules.dart';
 import '../patterns/drum_beat_rules.dart';
 import '../spatial/tower_stack_rules.dart';
+import '../problem_solving/number_link_rules.dart';
 
 enum SkillAxis {
   memory,
@@ -2094,6 +2095,16 @@ enum GameDefinition {
     secondary: {SkillAxis.speed},
     generatorVersion: TowerStackDeck.generatorVersion,
     scoreVersion: towerStackScoreVersion,
+    cues: {GameCue.shape},
+    dailyTraining: false,
+  ),
+  numberLink(
+    NumberLinkDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.problemSolving,
+    secondary: {SkillAxis.logic},
+    generatorVersion: NumberLinkDeck.generatorVersion,
+    scoreVersion: numberLinkScoreVersion,
     cues: {GameCue.shape},
     dailyTraining: false,
   );

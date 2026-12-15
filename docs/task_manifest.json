@@ -18,7 +18,7 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 158,
+    "implementedPremiumGamesAwaitingAccess": 159,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -2066,6 +2066,18 @@
       "generatorVersion": 1,
       "scoreVersion": 1,
       "proceduralDecksValidated": 300
+    },
+    {
+      "id": "PRB18",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "expansion": true,
+      "source": "lib/games/problem_solving/number_link_screen.dart",
+      "evidence": "GAME_REGISTRY.md#prb18-number-link",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
     }
   ],
   "verification": {

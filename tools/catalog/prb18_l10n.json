@@ -1,0 +1,9 @@
+{"numberLinkTitle":{"en":"Number Link","vi":"Nối số"},
+"numberLinkIntro":{"en":"Join each pair of matching numbers with a path through neighbouring cells. Paths may not cross or share cells, and together they must fill the whole board. Drag from a number, or tap a number and then the cells one by one.","vi":"Nối mỗi cặp số giống nhau bằng một đường đi qua các ô kề nhau. Các đường không được cắt nhau hay dùng chung ô, và phải lấp kín cả bảng. Vuốt từ một số, hoặc chạm vào số rồi chạm từng ô."},
+"numberLinkResult":{"en":"Number Link complete","vi":"Đã xong Nối số"},
+"numberLinkScope":{"en":"{rounds} boards, {size} × {size}, {pairs} pairs","vi":"{rounds} bảng {size} × {size}, {pairs} cặp","meta":{"placeholders":{"rounds":{"type":"int"},"size":{"type":"int"},"pairs":{"type":"int"}}}},
+"numberLinkStatus":{"en":"Pairs joined: {linked} of {pairs}","vi":"Đã nối {linked}/{pairs} cặp","meta":{"placeholders":{"linked":{"type":"int"},"pairs":{"type":"int"}}}},
+"numberLinkChecked":{"en":"Not quite: every pair must be joined and every cell filled.","vi":"Chưa đúng: phải nối đủ các cặp và lấp kín mọi ô."},
+"numberLinkEnd":{"en":"number {pair}","vi":"số {pair}","args":["pair"]},
+"numberLinkPath":{"en":"path {pair}","vi":"đường {pair}","args":["pair"]},
+"numberLinkPlay":{"en":"Join matching numbers and fill the board","vi":"Nối các số giống nhau và lấp kín bảng"}}
