@@ -1078,6 +1078,12 @@ final _logicMinesSessions = _ReferenceSessions(
   const LogicMinesConflict(),
 );
 
+final _takuzuSessions = _ReferenceSessions(
+  TakuzuDeck.gameId,
+  TakuzuSession.decode,
+  const TakuzuConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

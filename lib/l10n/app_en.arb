@@ -11557,5 +11557,10 @@
   },
   "logicMinesFlag": "flagged",
   "logicMinesSafe": "marked safe",
-  "logicMinesPlay": "Flag hidden mines from number clues, no guessing"
+  "logicMinesPlay": "Flag hidden mines from number clues, no guessing",
+  "takuzuTitle": "Zeros and Ones",
+  "takuzuIntro": "Fill every cell with 0 or 1. No three equal digits may sit next to each other in a row or column, each row and column has as many 0s as 1s, and no two rows or columns are the same. Tap to cycle 0, 1 and empty.",
+  "takuzuResult": "Zeros and Ones complete",
+  "takuzuPrompt": "Fill the grid with 0s and 1s.",
+  "takuzuPlay": "Balance 0s and 1s with no three in a row"
 }

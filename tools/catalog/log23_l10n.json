@@ -1,0 +1,5 @@
+{"takuzuTitle":{"en":"Zeros and Ones","vi":"Số 0 và 1"},
+"takuzuIntro":{"en":"Fill every cell with 0 or 1. No three equal digits may sit next to each other in a row or column, each row and column has as many 0s as 1s, and no two rows or columns are the same. Tap to cycle 0, 1 and empty.","vi":"Điền 0 hoặc 1 vào mọi ô. Không được có ba số giống nhau đứng liền nhau theo hàng hoặc cột, mỗi hàng và cột có số chữ 0 bằng số chữ 1, và không có hai hàng hay hai cột giống hệt nhau. Chạm để đổi giữa 0, 1 và trống."},
+"takuzuResult":{"en":"Zeros and Ones complete","vi":"Đã xong Số 0 và 1"},
+"takuzuPrompt":{"en":"Fill the grid with 0s and 1s.","vi":"Điền 0 và 1 vào lưới."},
+"takuzuPlay":{"en":"Balance 0s and 1s with no three in a row","vi":"Cân bằng số 0 và 1, không ba số liền nhau"}}

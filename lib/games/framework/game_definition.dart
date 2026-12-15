@@ -164,6 +164,7 @@ import '../language/mini_crossword_rules.dart';
 import '../language/theme_search_rules.dart';
 import '../logic/nonogram_rules.dart';
 import '../logic/logic_mines_rules.dart';
+import '../logic/takuzu_rules.dart';
 
 enum SkillAxis {
   memory,
@@ -1896,6 +1897,16 @@ enum GameDefinition {
     secondary: {SkillAxis.attention},
     generatorVersion: LogicMinesDeck.generatorVersion,
     scoreVersion: logicMinesScoreVersion,
+    cues: {GameCue.shape},
+    dailyTraining: false,
+  ),
+  takuzu(
+    TakuzuDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.logic,
+    secondary: {SkillAxis.patterns},
+    generatorVersion: TakuzuDeck.generatorVersion,
+    scoreVersion: takuzuScoreVersion,
     cues: {GameCue.shape},
     dailyTraining: false,
   );

@@ -244,6 +244,7 @@ import '../../games/language/mini_crossword_rules.dart';
 import '../../games/language/theme_search_rules.dart';
 import '../../games/logic/nonogram_rules.dart';
 import '../../games/logic/logic_mines_rules.dart';
+import '../../games/logic/takuzu_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -315,6 +316,7 @@ import '../../games/language/mini_crossword_session.dart';
 import '../../games/language/theme_search_session.dart';
 import '../../games/logic/nonogram_session.dart';
 import '../../games/logic/logic_mines_session.dart';
+import '../../games/logic/takuzu_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -688,6 +690,7 @@ final class MemorySqlStore
       themeSearchSessions: await _themeSearchSessions.export(db),
       nonogramSessions: await _nonogramSessions.export(db),
       logicMinesSessions: await _logicMinesSessions.export(db),
+      takuzuSessions: await _takuzuSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -1536,6 +1539,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<LogicMinesSession>,
     );
+    final takuzu = await _takuzuSessions.restore(
+      db,
+      backup.takuzuSessions,
+      mode,
+      _shouldAdvanceOrdered<TakuzuSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1878,6 +1887,7 @@ final class MemorySqlStore
       themeSearch,
       nonogram,
       logicMines,
+      takuzu,
       dual,
       assessment,
     ];

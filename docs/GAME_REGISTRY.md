@@ -1189,3 +1189,8 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### LOG22 Logic Mines
 
 - Flag every mine among the blank cells from neighbour counts on 5 x 5 to 7 x 7 grids; safe cells are blanked only while the mine layout stays unique, so no guessing is needed (checked by brute force). Validated over 1120 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="log23-zeros-and-ones"></a>
+### LOG23 Zeros and Ones
+
+- Binary puzzle (Takuzu) on 4 x 4, 6 x 6 or 8 x 8 grids: no three equal digits in a line, balanced rows and columns, no repeated lines; clues are removed only while the solution stays unique (checked by an independent row-based search). Validated over 732 seeded decks in tests. Access: premium, locked. Not production accepted.

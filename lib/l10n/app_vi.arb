@@ -3600,5 +3600,10 @@
   "logicMinesNumber": "{count} mìn xung quanh",
   "logicMinesFlag": "đã cắm cờ",
   "logicMinesSafe": "đánh dấu an toàn",
-  "logicMinesPlay": "Tìm mìn theo số gợi ý, không cần đoán"
+  "logicMinesPlay": "Tìm mìn theo số gợi ý, không cần đoán",
+  "takuzuTitle": "Số 0 và 1",
+  "takuzuIntro": "Điền 0 hoặc 1 vào mọi ô. Không được có ba số giống nhau đứng liền nhau theo hàng hoặc cột, mỗi hàng và cột có số chữ 0 bằng số chữ 1, và không có hai hàng hay hai cột giống hệt nhau. Chạm để đổi giữa 0, 1 và trống.",
+  "takuzuResult": "Đã xong Số 0 và 1",
+  "takuzuPrompt": "Điền 0 và 1 vào lưới.",
+  "takuzuPlay": "Cân bằng số 0 và 1, không ba số liền nhau"
 }

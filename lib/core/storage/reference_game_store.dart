@@ -8436,6 +8436,59 @@ mixin _ReferenceGameStore
       _transaction((db) => _logicMinesSessions.discard(db, session));
 
   @override
+  Future<TakuzuSession?> activeTakuzu() async =>
+      _takuzuSessions.active(await _connect());
+
+  @override
+  Future<TakuzuSession?> latestTakuzu() async =>
+      _takuzuSessions.latest(await _connect());
+
+  @override
+  Future<TakuzuSession> startTakuzu({
+    required int seed,
+    required TakuzuTier tier,
+  }) => _transaction(
+    (db) => _takuzuSessions.begin(
+      db,
+      (id) => TakuzuSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<TakuzuSession> saveTakuzu(
+    TakuzuSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _takuzuSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<TakuzuSession> saveTakuzuTime(TakuzuSession previous, int activeMs) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _takuzuSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardTakuzu(TakuzuSession session) =>
+      _transaction((db) => _takuzuSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 
