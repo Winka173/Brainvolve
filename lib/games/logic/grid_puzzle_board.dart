@@ -18,6 +18,7 @@ final class GridLook<P extends GridPuzzle> {
     this.valueLabel,
     this.lineDone,
     this.maxCell = 56,
+    this.conflict,
   });
 
   /// Draws a cell's content.
@@ -51,6 +52,26 @@ final class GridLook<P extends GridPuzzle> {
   lineDone;
 
   final double maxCell;
+
+  /// A plain reason the current grid breaks a rule (shown under the
+  /// heading), or null.
+  final String? Function(AppLocalizations copy, P puzzle, List<int> cells)?
+  conflict;
+}
+
+/// Hint progress for a puzzle: 0 none, 1 row shown, 2 cell shown.
+final _hints = Expando<ValueNotifier<(int, int?)>>();
+
+ValueNotifier<(int, int?)> _hintFor(GridPuzzle p) =>
+    _hints[p] ??= ValueNotifier((0, null));
+
+/// The first player cell that is not right yet, or null.
+int? _firstWrong(GridPuzzleRun run) {
+  final p = run.puzzle;
+  for (var i = 0; i < p.rows * p.cols; i++) {
+    if (!run.isGiven(i) && !run.cellRight(i)) return i;
+  }
+  return null;
 }
 
 /// The shared board: heading, grid with clues, value keys for pad input,
@@ -77,8 +98,32 @@ List<Widget> gridPuzzleBoard<P extends GridPuzzle>(
             : prompt,
       ),
     ),
+    if (!run.reviewing)
+      Builder(
+        builder: (context) {
+          final reason = look.conflict?.call(copy, run.puzzle, run.cells);
+          return reason == null
+              ? const SizedBox.shrink()
+              : Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      reason,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                    ),
+                  ),
+                );
+        },
+      ),
     const SizedBox(height: 12),
     _GridView<P>(run: run, look: look, send: input == null ? null : send),
+    if (!run.reviewing) ...[
+      const SizedBox(height: 8),
+      _HintBar(run: run, send: input == null ? null : send),
+    ],
     if (!run.reviewing) ...[
       if (run.input == GridInput.pad) ...[
         const SizedBox(height: 12),
@@ -190,10 +235,15 @@ class _GridView<P extends GridPuzzle> extends StatelessWidget {
                           )) *
                   textScale.clamp(1, 1.6);
         final bottomH = bottom == null ? 0.0 : 22.0 * textScale.clamp(1, 1.6);
-        final cell = ((constraints.maxWidth - leftW - rightW) / p.cols).clamp(
-          18.0,
+        // Fit the grid in roughly half the screen height too, so the
+        // board and its buttons need no scrolling on most phones.
+        final byHeight =
+            (MediaQuery.sizeOf(context).height * .5 - topH - bottomH) / p.rows;
+        final cell = [
+          (constraints.maxWidth - leftW - rightW) / p.cols,
+          byHeight,
           look.maxCell,
-        );
+        ].reduce((a, b) => a < b ? a : b).clamp(18.0, look.maxCell);
         final w = cell * p.cols, h = cell * p.rows;
         bool done(int i, {required bool row}) =>
             look.lineDone?.call(p, run.cells, i, row: row) ?? false;
@@ -262,11 +312,17 @@ class _GridView<P extends GridPuzzle> extends StatelessWidget {
                       ),
                   for (var i = 0; i < p.rows * p.cols; i++)
                     Positioned(
+                      key: ValueKey('cell-${identityHashCode(p)}-$i'),
                       left: leftW + (i % p.cols) * cell,
                       top: topH + (i ~/ p.cols) * cell,
                       width: cell,
                       height: cell,
                       child: _Cell(
+                        order: i ~/ p.cols + i % p.cols,
+                        hint: _hintFor(p),
+                        row: i ~/ p.cols,
+                        cols: p.cols,
+                        index: i,
                         label: look.cellLabel(copy, p, i, run.cells[i]),
                         given: run.isGiven(i),
                         selected: run.selected == i,
@@ -302,6 +358,11 @@ class _GridView<P extends GridPuzzle> extends StatelessWidget {
 
 class _Cell extends StatelessWidget {
   const _Cell({
+    required this.order,
+    required this.hint,
+    required this.row,
+    required this.cols,
+    required this.index,
     required this.label,
     required this.given,
     required this.selected,
@@ -311,6 +372,12 @@ class _Cell extends StatelessWidget {
     required this.child,
   });
 
+  /// Diagonal position, for the staggered entrance.
+  final int order;
+  final ValueNotifier<(int, int?)> hint;
+  final int row;
+  final int cols;
+  final int index;
   final String label;
   final bool given;
   final bool selected;
@@ -321,6 +388,46 @@ class _Cell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cell = ValueListenableBuilder<(int, int?)>(
+      valueListenable: hint,
+      builder: (context, h, child) {
+        final (step, target) = h;
+        final lit =
+            target != null &&
+            ((step == 1 && target ~/ cols == row) ||
+                (step == 2 && target == index));
+        return DecoratedBox(
+          position: DecorationPosition.foreground,
+          decoration: BoxDecoration(
+            border: lit
+                ? Border.all(color: const Color(0xfff59e0b), width: 3)
+                : null,
+          ),
+          child: child,
+        );
+      },
+      child: _face(context),
+    );
+    if (Motion.still(context)) return cell;
+    // The board deals itself in, corner first.
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: Duration(milliseconds: 220 + 25 * order),
+      builder: (context, t, child) {
+        final local = ((t * (220 + 25 * order) - 25 * order) / 220).clamp(
+          0.0,
+          1.0,
+        );
+        return Opacity(
+          opacity: local,
+          child: Transform.scale(scale: .7 + .3 * local, child: child),
+        );
+      },
+      child: cell,
+    );
+  }
+
+  Widget _face(BuildContext context) {
     return Semantics(
       button: !given,
       selected: selected,
@@ -352,6 +459,80 @@ class _Cell extends StatelessWidget {
           child: child,
         ),
       ),
+    );
+  }
+}
+
+/// Hints in three steps: which row to look at, which cell, then the answer
+/// for that cell (entered through the normal actions).
+class _HintBar extends StatelessWidget {
+  const _HintBar({required this.run, required this.send});
+
+  final GridPuzzleRun run;
+  final ValueChanged<String>? send;
+
+  void _next() {
+    final hint = _hintFor(run.puzzle);
+    final target = _firstWrong(run);
+    if (target == null) {
+      hint.value = (0, null);
+      return;
+    }
+    final (step, last) = hint.value;
+    if (last != target || step == 0) {
+      hint.value = (1, target);
+    } else if (step == 1) {
+      hint.value = (2, target);
+    } else {
+      hint.value = (0, null);
+      final p = run.puzzle;
+      final want = List.generate(
+        p.states,
+        (v) => v,
+      ).firstWhere((v) => p.accepts(target, v));
+      if (run.input == GridInput.cycle) {
+        final taps = (want - run.cells[target]) % p.states;
+        for (var t = 0; t < taps; t++) {
+          send?.call(GridPuzzleRun.cellAction(target));
+        }
+      } else {
+        send?.call(GridPuzzleRun.cellAction(target));
+        send?.call(GridPuzzleRun.valueAction(want));
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    return ValueListenableBuilder<(int, int?)>(
+      valueListenable: _hintFor(run.puzzle),
+      builder: (context, h, _) {
+        final (step, target) = h;
+        final cols = run.puzzle.cols;
+        return Column(
+          children: [
+            if (target != null)
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  step == 1
+                      ? copy.gridHintRow(target ~/ cols + 1)
+                      : copy.gridHintCell(
+                          target ~/ cols + 1,
+                          target % cols + 1,
+                        ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            TextButton.icon(
+              onPressed: send == null ? null : _next,
+              icon: const Icon(Icons.lightbulb_outline_rounded),
+              label: Text(step == 2 ? copy.gridHintFill : copy.gridHint),
+            ),
+          ],
+        );
+      },
     );
   }
 }

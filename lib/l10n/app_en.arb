@@ -12331,5 +12331,50 @@
     }
   },
   "flightPathStraight": "Fly straight",
-  "flightPathPlay": "Steer planes to their runways turn by turn"
+  "flightPathPlay": "Steer planes to their runways turn by turn",
+  "gridHint": "Hint",
+  "gridHintFill": "Show the answer for this cell",
+  "gridHintRow": "Look at row {row}: something there is not right yet.",
+  "@gridHintRow": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      }
+    }
+  },
+  "gridHintCell": "This cell is not right yet: row {row}, column {column}.",
+  "@gridHintCell": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "gridConflictRow": "Row {row} has {value} twice.",
+  "@gridConflictRow": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "gridConflictColumn": "Column {column} has {value} twice.",
+  "@gridConflictColumn": {
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "gridConflictThree": "Three of the same digit sit together in a line.",
+  "gridConflictBalance": "A line has more than half of one digit."
 }

@@ -49,6 +49,25 @@ class TakuzuScreen extends StatelessWidget {
 }
 
 final _look = GridLook<TakuzuPuzzle>(
+  conflict: (copy, p, cells) {
+    final n = p.size;
+    for (var line = 0; line < n; line++) {
+      for (final row in [true, false]) {
+        int at(int i) => row ? cells[line * n + i] : cells[i * n + line];
+        var zeros = 0, ones = 0;
+        for (var i = 0; i < n; i++) {
+          final v = at(i);
+          if (v == 1) zeros++;
+          if (v == 2) ones++;
+          if (i >= 2 && v != 0 && v == at(i - 1) && v == at(i - 2)) {
+            return copy.gridConflictThree;
+          }
+        }
+        if (zeros > n ~/ 2 || ones > n ~/ 2) return copy.gridConflictBalance;
+      }
+    }
+    return null;
+  },
   cell: (context, p, cell, value) => value == 0
       ? const SizedBox.shrink()
       : Center(

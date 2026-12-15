@@ -89,6 +89,7 @@ String latinLabel(
 }
 
 final futoshikiLook = GridLook<FutoshikiPuzzle>(
+  conflict: (copy, p, cells) => latinConflict(copy, p.size, cells),
   cell: (context, p, cell, value) =>
       latinDigit(context, value, given: p.givens[cell] != null),
   cellLabel: (copy, p, cell, value) {
@@ -150,4 +151,17 @@ class _SignPainter extends CustomPainter {
   @override
   bool shouldRepaint(_SignPainter old) =>
       old.puzzle != puzzle || old.cell != cell;
+}
+
+/// The first repeated number in a row or column, as a plain reason.
+String? latinConflict(AppLocalizations copy, int n, List<int> cells) {
+  for (var i = 0; i < n; i++) {
+    final row = <int>{}, col = <int>{};
+    for (var k = 0; k < n; k++) {
+      final r = cells[i * n + k], c = cells[k * n + i];
+      if (r != 0 && !row.add(r)) return copy.gridConflictRow(i + 1, r);
+      if (c != 0 && !col.add(c)) return copy.gridConflictColumn(i + 1, c);
+    }
+  }
+  return null;
 }

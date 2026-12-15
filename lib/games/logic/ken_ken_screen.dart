@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
-import 'futoshiki_screen.dart' show latinLabel;
+import 'futoshiki_screen.dart' show latinConflict, latinLabel;
 import 'grid_puzzle.dart';
 import 'grid_puzzle_board.dart';
 import 'ken_ken_rules.dart';
@@ -72,6 +72,7 @@ String _cageWords(AppLocalizations copy, KenKenCage cage) => switch (cage.op) {
 };
 
 final kenKenLook = GridLook<KenKenPuzzle>(
+  conflict: (copy, p, cells) => latinConflict(copy, p.size, cells),
   cell: (context, p, cell, value) {
     final cage = p.cages[p.cageOf[cell]];
     return Stack(

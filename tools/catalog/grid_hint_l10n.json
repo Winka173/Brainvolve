@@ -1,0 +1,8 @@
+{"gridHint":{"en":"Hint","vi":"Gợi ý"},
+"gridHintFill":{"en":"Show the answer for this cell","vi":"Cho xem đáp án ô này"},
+"gridHintRow":{"en":"Look at row {row}: something there is not right yet.","vi":"Xem hàng {row}: có chỗ chưa đúng.","args":["row"]},
+"gridHintCell":{"en":"This cell is not right yet: row {row}, column {column}.","vi":"Ô này chưa đúng: hàng {row}, cột {column}.","meta":{"placeholders":{"row":{"type":"int"},"column":{"type":"int"}}}},
+"gridConflictRow":{"en":"Row {row} has {value} twice.","vi":"Hàng {row} có hai số {value}.","meta":{"placeholders":{"row":{"type":"int"},"value":{"type":"int"}}}},
+"gridConflictColumn":{"en":"Column {column} has {value} twice.","vi":"Cột {column} có hai số {value}.","meta":{"placeholders":{"column":{"type":"int"},"value":{"type":"int"}}}},
+"gridConflictThree":{"en":"Three of the same digit sit together in a line.","vi":"Có ba chữ số giống nhau đứng liền nhau."},
+"gridConflictBalance":{"en":"A line has more than half of one digit.","vi":"Có hàng hoặc cột chứa quá nửa một chữ số."}}

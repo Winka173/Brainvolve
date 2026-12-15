@@ -3809,5 +3809,13 @@
   "flightPathTurnLeft": "Quay {plane} sang trái",
   "flightPathTurnRight": "Quay {plane} sang phải",
   "flightPathStraight": "Bay thẳng",
-  "flightPathPlay": "Lái máy bay về đường băng theo từng lượt"
+  "flightPathPlay": "Lái máy bay về đường băng theo từng lượt",
+  "gridHint": "Gợi ý",
+  "gridHintFill": "Cho xem đáp án ô này",
+  "gridHintRow": "Xem hàng {row}: có chỗ chưa đúng.",
+  "gridHintCell": "Ô này chưa đúng: hàng {row}, cột {column}.",
+  "gridConflictRow": "Hàng {row} có hai số {value}.",
+  "gridConflictColumn": "Cột {column} có hai số {value}.",
+  "gridConflictThree": "Có ba chữ số giống nhau đứng liền nhau.",
+  "gridConflictBalance": "Có hàng hoặc cột chứa quá nửa một chữ số."
 }

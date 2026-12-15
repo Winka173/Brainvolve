@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
-import 'futoshiki_screen.dart' show latinDigit, latinLabel;
+import 'futoshiki_screen.dart' show latinConflict, latinDigit, latinLabel;
 import 'grid_puzzle.dart';
 import 'grid_puzzle_board.dart';
 import 'skyscrapers_rules.dart';
@@ -66,6 +66,7 @@ class SkyscrapersScreen extends StatelessWidget {
 String _clue(int v) => v == 0 ? '' : '$v';
 
 final skyscrapersLook = GridLook<SkyscrapersPuzzle>(
+  conflict: (copy, p, cells) => latinConflict(copy, p.size, cells),
   cell: (context, p, cell, value) =>
       latinDigit(context, value, given: p.givens[cell] != null),
   cellLabel: (copy, p, cell, value) =>
