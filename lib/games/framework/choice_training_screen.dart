@@ -24,6 +24,7 @@ import 'session_storage_notice.dart';
 import 'session_storage_state.dart';
 import '../../core/design/mascot.dart';
 import '../../core/audio/haptics.dart';
+import '../../core/design/rive_art.dart';
 
 typedef ChoiceSessionActions<S> = ({
   Future<S?> Function() active,
@@ -453,7 +454,7 @@ class _ChoiceTrainingScreenState<
                 child: Mascot(
                   key: ValueKey('dot-${_run?.round}-${_run?.reviewing}'),
                   mood: _run?.reviewing == true
-                      ? (_run!.correct ? MascotMood.happy : MascotMood.hello)
+                      ? (_run!.correct ? MascotMood.happy : MascotMood.sad)
                       : MascotMood.hello,
                   size: 30,
                 ),
@@ -849,8 +850,19 @@ class _ResultCard extends StatelessWidget {
         ],
       ),
     );
-    // A perfect score is the one result that gets confetti.
-    return points == 100 ? CelebrationBurst(child: withDot) : withDot;
+    // A perfect score is the one result that gets confetti: the code-drawn
+    // burst plus, with the Rive runtime, "Confetti Animation" by
+    // sergeyz-GVQH4 (CC BY 4.0) for a couple of seconds.
+    if (points != 100) return withDot;
+    return CelebrationBurst(
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          withDot,
+          const Positioned.fill(child: IgnorePointer(child: _RiveConfetti())),
+        ],
+      ),
+    );
   }
 }
 
@@ -1013,6 +1025,43 @@ class _Comparison extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Plays the Rive confetti once over the result card, then removes it.
+class _RiveConfetti extends StatefulWidget {
+  const _RiveConfetti();
+
+  @override
+  State<_RiveConfetti> createState() => _RiveConfettiState();
+}
+
+class _RiveConfettiState extends State<_RiveConfetti> {
+  Timer? _end;
+  var _done = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (riveReady.value) {
+      _end = Timer(const Duration(milliseconds: 2400), () {
+        if (mounted) setState(() => _done = true);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _end?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => _done || !Motion.celebrate(context)
+      ? const SizedBox.shrink()
+      : const RiveArt(
+          asset: 'assets/rive/confetti.riv',
+          fallback: SizedBox.shrink(),
+        );
 }
 
 final _celebratedIds = <String>{};

@@ -5,8 +5,9 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import 'motion.dart';
+import 'rive_art.dart';
 
-enum MascotMood { hello, happy, cheer }
+enum MascotMood { hello, happy, cheer, sad, attention }
 
 /// "Dot", an abstract rounded shape with two eyes, drawn in code to match
 /// the Flat Candy art. It reacts once when it appears, its eyes follow the
@@ -115,6 +116,25 @@ class _MascotState extends State<Mascot> {
         ),
       ),
     );
+    // With the Rive runtime, Dot is played by "Gummo" (charmotion, CC BY
+    // 4.0); the code-drawn shape stays as its fallback.
+    final rive = SizedBox.square(
+      dimension: widget.size,
+      child: RiveArt(
+        asset: 'assets/rive/gummo.riv',
+        stateMachine: 'CharacterViewModelMachine',
+        numbers: {
+          'mood': switch (_taps > 0 ? MascotMood.cheer : mood) {
+            MascotMood.hello => 2,
+            MascotMood.happy || MascotMood.cheer => 1,
+            MascotMood.sad => 4,
+            MascotMood.attention => 9,
+          },
+        },
+        booleans: const {'accents': true},
+        fallback: body,
+      ),
+    );
     final speech = _line;
     return Semantics(
       button: widget.interactive,
@@ -126,7 +146,7 @@ class _MascotState extends State<Mascot> {
         children: [
           GestureDetector(
             onTap: widget.interactive ? () => _tap(copy) : null,
-            child: body,
+            child: rive,
           ),
           if (widget.sign case final sign?)
             Positioned(
@@ -230,11 +250,13 @@ class _MascotPainter extends CustomPainter {
     // One reaction: hello tilts, happy hops, cheer jumps twice.
     final wave = math.sin(t * math.pi * (mood == MascotMood.cheer ? 2 : 1));
     final lift = switch (mood) {
-      MascotMood.hello => 0.0,
+      MascotMood.hello || MascotMood.sad || MascotMood.attention => 0.0,
       MascotMood.happy => wave.abs() * s * .1,
       MascotMood.cheer => wave.abs() * s * .16,
     };
-    final tilt = mood == MascotMood.hello ? wave * .18 : 0.0;
+    final tilt = mood == MascotMood.hello || mood == MascotMood.sad
+        ? wave * .18
+        : 0.0;
     canvas.save();
     canvas.translate(s / 2, s * .55 - lift);
     canvas.rotate(tilt);
@@ -259,7 +281,9 @@ class _MascotPainter extends CustomPainter {
       ..style = PaintingStyle.stroke;
     final gaze = look * s * .03;
     for (final x in [-s * .14, s * .14]) {
-      if (mood == MascotMood.hello) {
+      if (mood == MascotMood.hello ||
+          mood == MascotMood.sad ||
+          mood == MascotMood.attention) {
         canvas.drawCircle(
           Offset(x, -s * .04),
           s * .07,

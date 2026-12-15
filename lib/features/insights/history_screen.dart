@@ -237,6 +237,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         Padding(
                           padding: const EdgeInsets.only(right: 120),
                           child: Mascot(
+                            mood: MascotMood.attention,
                             size: 64,
                             interactive: true,
                             sign: copy.mascotEmptySign,

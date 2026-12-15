@@ -5,6 +5,7 @@ import 'app/cognivia_app.dart';
 import 'core/audio/game_music.dart';
 import 'core/audio/haptics.dart';
 import 'core/design/motion.dart';
+import 'core/design/rive_art.dart';
 import 'core/platform/review_prompt.dart';
 import 'core/storage/backup_files_native.dart'
     if (dart.library.js_interop) 'core/storage/backup_files_web.dart';
@@ -16,6 +17,7 @@ import 'core/storage/progress_database_native.dart'
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  startRive();
   final store = MemorySqlStore.open(openProgressDatabase);
   ReviewPrompt.loadText = store.loadAppText;
   ReviewPrompt.saveText = store.saveAppText;

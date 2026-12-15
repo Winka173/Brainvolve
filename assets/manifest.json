@@ -4939,6 +4939,45 @@
       "usedBy": [
         "app"
       ]
+    },
+    {
+      "id": "rive.gummo",
+      "path": "assets/rive/gummo.riv",
+      "sha256": "5505656a3b739830a91d60e7533aeef4eeb75db59361c7f63c9277a8cd633f78",
+      "author": "charmotion (Rive Marketplace)",
+      "source": "https://rive.app/marketplace/29301-55491-gummo-interactive-blob-mascot-with-10-moods/ (runtime file https://public.rive.app/community/runtime-files/29301-55491-gummo-interactive-blob-mascot-with-10-moods.riv)",
+      "license": "CC-BY-4.0",
+      "provenance": "\"Gummo: interactive blob mascot with 10 moods\" by charmotion, unmodified, renamed",
+      "review": "Licence field read on the Marketplace page 15 Dec 2026; credited in Settings > Credits",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "rive.streak_fire",
+      "path": "assets/rive/streak_fire.riv",
+      "sha256": "9f150ad3293cac8903df5fca7910b74b2e4f4946ed37b05996f64dac6e10bfd0",
+      "author": "margaritas (Rive Marketplace)",
+      "source": "https://rive.app/marketplace/16671-31362-fire/ (runtime file https://public.rive.app/community/runtime-files/16671-31362-fire.riv)",
+      "license": "CC-BY-4.0",
+      "provenance": "\"Fire\" by margaritas, unmodified, renamed",
+      "review": "Licence field read on the Marketplace page 15 Dec 2026; credited in Settings > Credits",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "rive.confetti",
+      "path": "assets/rive/confetti.riv",
+      "sha256": "c58a57f8f0558685cdc027d07f4ff3aece90bc07c56bdd67c7d2a4886540deed",
+      "author": "sergeyz-GVQH4 (Rive Marketplace)",
+      "source": "https://rive.app/marketplace/15318-28910-confetti-animation/ (runtime file https://public.rive.app/community/runtime-files/15318-28910-confetti-animation.riv)",
+      "license": "CC-BY-4.0",
+      "provenance": "\"Confetti Animation\" by sergeyz-GVQH4, unmodified, renamed",
+      "review": "Licence field read on the Marketplace page 15 Dec 2026; credited in Settings > Credits",
+      "usedBy": [
+        "app"
+      ]
     }
   ]
 }

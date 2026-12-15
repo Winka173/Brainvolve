@@ -1,0 +1,7 @@
+{"settingsCredits":{"en":"Credits","vi":"Ghi công"},
+"creditsIntro":{"en":"Cognivia uses these works by other creators. Thank you!","vi":"Cognivia dùng các tác phẩm sau của những người sáng tạo khác. Xin cảm ơn!"},
+"creditsAnimations":{"en":"Animations (Rive)","vi":"Hoạt ảnh (Rive)"},
+"creditsSounds":{"en":"Sounds and music","vi":"Âm thanh và nhạc"},
+"creditsFonts":{"en":"Fonts","vi":"Phông chữ"},
+"creditsArt":{"en":"Illustrations","vi":"Hình minh họa"},
+"creditsArtBody":{"en":"Game and skill illustrations were generated for Cognivia with OpenAI image generation through Codex CLI, from no third-party images.","vi":"Hình minh họa trò chơi và kỹ năng được tạo riêng cho Cognivia bằng công cụ tạo ảnh của OpenAI qua Codex CLI, không dùng ảnh của bên thứ ba."}}

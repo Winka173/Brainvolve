@@ -9,6 +9,7 @@ import '../../core/audio/haptics.dart';
 import '../../core/design/motion.dart';
 import '../../core/audio/game_music.dart';
 import '../../core/design/finite_motion.dart';
+import 'credits_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({
@@ -286,6 +287,15 @@ class SettingsScreen extends StatelessWidget {
                       onPressed: () => openBackup(context),
                       icon: const Icon(Icons.inventory_2_outlined),
                       label: Text(copy.backupTitle),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const CreditsScreen(),
+                        ),
+                      ),
+                      icon: const Icon(Icons.favorite_outline_rounded),
+                      label: Text(copy.settingsCredits),
                     ),
                   ],
                 ),

@@ -10965,5 +10965,12 @@
   "mascotSay4": "Try a skill you haven't played yet.",
   "mascotSay5": "Rest days keep your streak safe.",
   "mascotSay6": "Whee!",
-  "mascotEmptySign": "Play your first game!"
+  "mascotEmptySign": "Play your first game!",
+  "settingsCredits": "Credits",
+  "creditsIntro": "Cognivia uses these works by other creators. Thank you!",
+  "creditsAnimations": "Animations (Rive)",
+  "creditsSounds": "Sounds and music",
+  "creditsFonts": "Fonts",
+  "creditsArt": "Illustrations",
+  "creditsArtBody": "Game and skill illustrations were generated for Cognivia with OpenAI image generation through Codex CLI, from no third-party images."
 }

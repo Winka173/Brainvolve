@@ -7,6 +7,7 @@ import '../../core/platform/review_prompt.dart';
 import '../../core/storage/game_history.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'streak.dart';
+import '../../core/design/rive_art.dart';
 
 /// The streak on home: a flame and the day count; tapping opens the
 /// calendar of played days and the rest-day rules.
@@ -131,13 +132,25 @@ class _StreakPillState extends State<StreakPill> with RouteAware {
                   trigger: lit,
                   child: Swing(
                     amount: .22,
-                    child: Icon(
-                      Icons.local_fire_department_rounded,
-                      size: 20,
-                      color: lit
-                          ? const Color(0xffea580c)
-                          : const Color(0xff9ca3af),
-                    ),
+                    // A lit streak shows the animated "Fire" by margaritas
+                    // (CC BY 4.0); the icon is its fallback and the unlit look.
+                    child: lit
+                        ? const SizedBox.square(
+                            dimension: 22,
+                            child: RiveArt(
+                              asset: 'assets/rive/streak_fire.riv',
+                              fallback: Icon(
+                                Icons.local_fire_department_rounded,
+                                size: 20,
+                                color: Color(0xffea580c),
+                              ),
+                            ),
+                          )
+                        : const Icon(
+                            Icons.local_fire_department_rounded,
+                            size: 20,
+                            color: Color(0xff9ca3af),
+                          ),
                   ),
                 ),
                 const SizedBox(width: 4),

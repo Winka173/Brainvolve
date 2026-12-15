@@ -3460,5 +3460,12 @@
   "mascotSay4": "Thử một kỹ năng bạn chưa chơi xem.",
   "mascotSay5": "Ngày nghỉ vẫn giữ được chuỗi của bạn.",
   "mascotSay6": "Yeah!",
-  "mascotEmptySign": "Chơi trò đầu tiên nào!"
+  "mascotEmptySign": "Chơi trò đầu tiên nào!",
+  "settingsCredits": "Ghi công",
+  "creditsIntro": "Cognivia dùng các tác phẩm sau của những người sáng tạo khác. Xin cảm ơn!",
+  "creditsAnimations": "Hoạt ảnh (Rive)",
+  "creditsSounds": "Âm thanh và nhạc",
+  "creditsFonts": "Phông chữ",
+  "creditsArt": "Hình minh họa",
+  "creditsArtBody": "Hình minh họa trò chơi và kỹ năng được tạo riêng cho Cognivia bằng công cụ tạo ảnh của OpenAI qua Codex CLI, không dùng ảnh của bên thứ ba."
 }
