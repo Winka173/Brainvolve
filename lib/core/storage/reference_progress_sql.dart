@@ -1024,6 +1024,12 @@ final _wordGridSessions = _ReferenceSessions(
   const WordGridConflict(),
 );
 
+final _wordGuessSessions = _ReferenceSessions(
+  WordGuessDeck.gameId,
+  WordGuessSession.decode,
+  const WordGuessConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

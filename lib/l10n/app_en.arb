@@ -11074,5 +11074,115 @@
       }
     }
   },
-  "wordGridPlay": "Trace words through touching letters"
+  "wordGridPlay": "Trace words through touching letters",
+  "wordGuessTitle": "Word Guess",
+  "wordGuessIntro": "Guess the hidden word. After each guess, green means the letter is in the right place, yellow means it is in the word somewhere else, and grey means it is not in the word.",
+  "wordGuessResult": "Word Guess complete",
+  "wordGuessResultSummary": "{solved} of {total} words found",
+  "@wordGuessResultSummary": {
+    "placeholders": {
+      "solved": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wordGuessScope": "{words} words, {length} letters, {guesses} guesses each",
+  "@wordGuessScope": {
+    "placeholders": {
+      "words": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      },
+      "guesses": {
+        "type": "int"
+      }
+    }
+  },
+  "wordGuessGuesses": "Guess {used} of {total}",
+  "@wordGuessGuesses": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wordGuessRow": "Guess {number}: {letters}",
+  "@wordGuessRow": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "letters": {
+        "type": "String"
+      }
+    }
+  },
+  "wordGuessCorrectLetter": "{letter} right place",
+  "@wordGuessCorrectLetter": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "wordGuessPresentLetter": "{letter} elsewhere",
+  "@wordGuessPresentLetter": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "wordGuessAbsentLetter": "{letter} not in word",
+  "@wordGuessAbsentLetter": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "wordGuessTyping": "Typing: {letters}",
+  "@wordGuessTyping": {
+    "placeholders": {
+      "letters": {
+        "type": "String"
+      }
+    }
+  },
+  "wordGuessEmpty": "Type a word with the keys below.",
+  "wordGuessKey": "Letter {letter}",
+  "@wordGuessKey": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "wordGuessDelete": "Delete",
+  "wordGuessEnter": "Enter",
+  "wordGuessSolved": "You found it in {count, plural, =1{1 guess} other{{count} guesses}}!",
+  "@wordGuessSolved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "wordGuessMissed": "The word was {word}.",
+  "@wordGuessMissed": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "wordGuessPlay": "Find the hidden word from letter colours"
 }

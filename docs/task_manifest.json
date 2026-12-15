@@ -18,7 +18,7 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 131,
+    "implementedPremiumGamesAwaitingAccess": 132,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -1739,6 +1739,18 @@
       "expansion": true,
       "source": "lib/games/language/word_grid_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan16-word-grid",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
+    {
+      "id": "LAN17",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "expansion": true,
+      "source": "lib/games/language/word_guess_screen.dart",
+      "evidence": "GAME_REGISTRY.md#lan17-word-guess",
       "generatorVersion": 1,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000

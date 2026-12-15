@@ -1144,3 +1144,8 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### LAN16 Word Grid
 
 - Trace words through touching letters (across or diagonally) on 4 x 4 or 5 x 5 boards built from the Word Builder lexicon; every board lists exactly the traceable words. English and Vietnamese word lists await native review (AUD-020). Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="lan17-word-guess"></a>
+### LAN17 Word Guess
+
+- Find a hidden word from letter colours (right place, elsewhere, absent) in five or six guesses; English uses 4- and 5-letter words, Vietnamese 3- and 4-letter words from the Word Builder lexicon, with an on-screen keyboard and physical keys. Word lists await native review (AUD-020). Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.

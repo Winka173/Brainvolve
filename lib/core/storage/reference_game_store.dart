@@ -7918,6 +7918,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _wordGridSessions.discard(db, session));
 
   @override
+  Future<WordGuessSession?> activeWordGuess() async =>
+      _wordGuessSessions.active(await _connect());
+
+  @override
+  Future<WordGuessSession?> latestWordGuess() async =>
+      _wordGuessSessions.latest(await _connect());
+
+  @override
+  Future<WordGuessSession> startWordGuess({
+    required int seed,
+    required WordGuessTier tier,
+    required WordLanguage language,
+  }) => _transaction(
+    (db) => _wordGuessSessions.begin(
+      db,
+      (id) => WordGuessSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        language: language,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<WordGuessSession> saveWordGuess(
+    WordGuessSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _wordGuessSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<WordGuessSession> saveWordGuessTime(
+    WordGuessSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _wordGuessSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardWordGuess(WordGuessSession session) =>
+      _transaction((db) => _wordGuessSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

@@ -233,6 +233,7 @@ import '../../games/language/word_categories_rules.dart';
 import '../../games/language/verbal_analogy_rules.dart';
 import '../../games/language/context_clues_rules.dart';
 import '../../games/language/word_grid_rules.dart';
+import '../../games/language/word_guess_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -295,6 +296,7 @@ import '../../games/language/word_categories_session.dart';
 import '../../games/language/verbal_analogy_session.dart';
 import '../../games/language/context_clues_session.dart';
 import '../../games/language/word_grid_session.dart';
+import '../../games/language/word_guess_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -500,6 +502,7 @@ final class ProgressBackup {
     Iterable<VerbalAnalogySession>? verbalAnalogySessions,
     Iterable<ContextCluesSession>? contextCluesSessions,
     Iterable<WordGridSession>? wordGridSessions,
+    Iterable<WordGuessSession>? wordGuessSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -660,6 +663,7 @@ final class ProgressBackup {
          verbalAnalogySessions,
          contextCluesSessions,
          wordGridSessions,
+         wordGuessSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -817,6 +821,7 @@ final class ProgressBackup {
              verbalAnalogySessions != null ||
              contextCluesSessions != null ||
              wordGridSessions != null ||
+             wordGuessSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -978,7 +983,8 @@ final class ProgressBackup {
     Iterable<WordCategoriesSession>? wordCategoriesSessions,
     Iterable<VerbalAnalogySession>? verbalAnalogySessions,
     Iterable<ContextCluesSession>? contextCluesSessions,
-    Iterable<WordGridSession>? wordGridSessions, {
+    Iterable<WordGridSession>? wordGridSessions,
+    Iterable<WordGuessSession>? wordGuessSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -1351,6 +1357,9 @@ final class ProgressBackup {
        wordGridSessions = wordGridSessions == null
            ? null
            : List.unmodifiable(wordGridSessions),
+       wordGuessSessions = wordGuessSessions == null
+           ? null
+           : List.unmodifiable(wordGuessSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1674,6 +1683,7 @@ final class ProgressBackup {
     VerbalAnalogyDeck.gameId,
     ContextCluesDeck.gameId,
     WordGridDeck.gameId,
+    WordGuessDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -1845,6 +1855,7 @@ final class ProgressBackup {
   final List<VerbalAnalogySession>? verbalAnalogySessions;
   final List<ContextCluesSession>? contextCluesSessions;
   final List<WordGridSession>? wordGridSessions;
+  final List<WordGuessSession>? wordGuessSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -2026,6 +2037,7 @@ final class ProgressBackup {
     VerbalAnalogyDeck.gameId: ?verbalAnalogySessions,
     ContextCluesDeck.gameId: ?contextCluesSessions,
     WordGridDeck.gameId: ?wordGridSessions,
+    WordGuessDeck.gameId: ?wordGuessSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -2404,6 +2416,7 @@ final class ProgressBackup {
     final verbalAnalogySessions = <VerbalAnalogySession>[];
     final contextCluesSessions = <ContextCluesSession>[];
     final wordGridSessions = <WordGridSession>[];
+    final wordGuessSessions = <WordGuessSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -3065,6 +3078,10 @@ final class ProgressBackup {
         wordGridSessions.add(WordGridSession.decode(value));
         continue;
       }
+      if (value['game'] == WordGuessDeck.gameId) {
+        wordGuessSessions.add(WordGuessSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -3345,6 +3362,7 @@ final class ProgressBackup {
       games.contains(VerbalAnalogyDeck.gameId) ? verbalAnalogySessions : null,
       games.contains(ContextCluesDeck.gameId) ? contextCluesSessions : null,
       games.contains(WordGridDeck.gameId) ? wordGridSessions : null,
+      games.contains(WordGuessDeck.gameId) ? wordGuessSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

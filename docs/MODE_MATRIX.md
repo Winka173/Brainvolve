@@ -44,20 +44,20 @@ Schema v15 adds a `mode_runs` table that keeps one open run per seeded mode: the
 <!-- mode-matrix:start -->
 | Mode | Runs today | Compatible games | Not compatible |
 | --- | --- | --- | --- |
-| dailyTraining | Yes | 9 | 147 games; see the rule |
-| quickTraining | Yes | 156 | None |
-| deepTraining | Yes | 156 | None |
-| skillFocus | Yes | 156 | None |
-| freePlay | Yes | 156 | None |
-| endless | Yes | 139 | LAN01, LAN02, MEM14, LOG20, LAN03, LAN04, LAN05, LAN06, LAN07, LAN08, LAN09, LAN10, LAN11, LAN12, LAN13, LAN14, LAN15 |
-| zen | Yes | 155 | SPD01 |
-| timeAttack | Yes | 24 | 132 games; see the rule |
-| dailyChallenge | Yes | 156 | None |
-| weeklyChallenge | Yes | 156 | None |
-| brainMarathon | Yes | 156 | None |
-| personalBest | Yes | 156 | None |
-| assessment | Yes | 1 | 155 games; see the rule |
-| campaign | Yes | 156 | None |
-| practice | Yes | 156 | None |
-| localDuel | Yes | 156 | None |
+| dailyTraining | Yes | 9 | 148 games; see the rule |
+| quickTraining | Yes | 157 | None |
+| deepTraining | Yes | 157 | None |
+| skillFocus | Yes | 157 | None |
+| freePlay | Yes | 157 | None |
+| endless | Yes | 140 | LAN01, LAN02, MEM14, LOG20, LAN03, LAN04, LAN05, LAN06, LAN07, LAN08, LAN09, LAN10, LAN11, LAN12, LAN13, LAN14, LAN15 |
+| zen | Yes | 156 | SPD01 |
+| timeAttack | Yes | 24 | 133 games; see the rule |
+| dailyChallenge | Yes | 157 | None |
+| weeklyChallenge | Yes | 157 | None |
+| brainMarathon | Yes | 157 | None |
+| personalBest | Yes | 157 | None |
+| assessment | Yes | 1 | 156 games; see the rule |
+| campaign | Yes | 157 | None |
+| practice | Yes | 157 | None |
+| localDuel | Yes | 157 | None |
 <!-- mode-matrix:end -->

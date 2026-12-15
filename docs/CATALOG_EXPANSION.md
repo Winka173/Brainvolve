@@ -5,3 +5,4 @@ The owner approved growing the catalog past the 155 games in `COGNIVIA_MASTER_PR
 | ID Name | Skill |
 | --- | --- |
 | LAN16 Word Grid | Language |
+| LAN17 Word Guess | Language |
