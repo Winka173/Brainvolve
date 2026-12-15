@@ -18,7 +18,7 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 145,
+    "implementedPremiumGamesAwaitingAccess": 146,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -1910,6 +1910,18 @@
       "generatorVersion": 1,
       "scoreVersion": 1,
       "proceduralDecksValidated": 620
+    },
+    {
+      "id": "LOG28",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "expansion": true,
+      "source": "lib/games/logic/star_battle_screen.dart",
+      "evidence": "GAME_REGISTRY.md#log28-star-places",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 660
     }
   ],
   "verification": {

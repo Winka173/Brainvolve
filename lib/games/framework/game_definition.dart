@@ -169,6 +169,7 @@ import '../logic/futoshiki_rules.dart';
 import '../logic/skyscrapers_rules.dart';
 import '../logic/akari_rules.dart';
 import '../logic/ken_ken_rules.dart';
+import '../logic/star_battle_rules.dart';
 
 enum SkillAxis {
   memory,
@@ -1951,6 +1952,16 @@ enum GameDefinition {
     secondary: {SkillAxis.logic},
     generatorVersion: KenKenDeck.generatorVersion,
     scoreVersion: kenKenScoreVersion,
+    cues: {GameCue.shape},
+    dailyTraining: false,
+  ),
+  starBattle(
+    StarBattleDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.logic,
+    secondary: {SkillAxis.spatial},
+    generatorVersion: StarBattleDeck.generatorVersion,
+    scoreVersion: starBattleScoreVersion,
     cues: {GameCue.shape},
     dailyTraining: false,
   );

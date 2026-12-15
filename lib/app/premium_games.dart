@@ -147,6 +147,7 @@ import '../games/logic/futoshiki_screen.dart';
 import '../games/logic/skyscrapers_screen.dart';
 import '../games/logic/akari_screen.dart';
 import '../games/logic/ken_ken_screen.dart';
+import '../games/logic/star_battle_screen.dart';
 
 /// Opens a premium game once access is granted; the screens are the same
 /// ones exercised in the debug previews.
@@ -299,6 +300,7 @@ Widget premiumGameScreen(
   'LOG25' => SkyscrapersScreen(initialSeed: seed, store: store),
   'LOG26' => AkariScreen(initialSeed: seed, store: store),
   'LOG27' => KenKenScreen(initialSeed: seed, store: store),
+  'LOG28' => StarBattleScreen(initialSeed: seed, store: store),
   _ when game == GameDefinition.objectRecall => ObjectRecallScreen(
     initialSeed: seed,
     store: store,

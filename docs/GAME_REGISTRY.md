@@ -1214,3 +1214,8 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### LOG27 Cage Sums
 
 - KenKen on 4 x 4 to 6 x 6 Latin squares: random cages with add, subtract, multiply or divide targets, kept only when they allow exactly one square (checked by an independent row-permutation search). Number pad input. Validated over 620 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="log28-star-places"></a>
+### LOG28 Star Places
+
+- Star Battle on 5 x 5 to 7 x 7 grids: one star per row, column and coloured region with no stars touching; regions are grown from a random layout and kept only when that layout is the only one (checked by an independent permutation search). Validated over 660 seeded decks in tests. Access: premium, locked. Not production accepted.

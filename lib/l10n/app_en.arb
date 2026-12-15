@@ -11674,5 +11674,20 @@
       }
     }
   },
-  "kenKenPlay": "Fill a number grid where cages make their targets"
+  "kenKenPlay": "Fill a number grid where cages make their targets",
+  "starBattleTitle": "Star Places",
+  "starBattleIntro": "Place one star in every row, every column and every coloured region. Stars may not touch each other, not even at the corners. Tap once for a star, again for a no-star dot, again to clear.",
+  "starBattleResult": "Star Places complete",
+  "starBattlePrompt": "One star per row, column and region.",
+  "starBattleRegion": "region {number}",
+  "@starBattleRegion": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "starBattleStar": "star",
+  "starBattleDot": "no star",
+  "starBattlePlay": "Place stars, one per row, column and region"
 }

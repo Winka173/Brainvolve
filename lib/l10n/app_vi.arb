@@ -3635,5 +3635,13 @@
   "kenKenSubtract": "hai ô có hiệu bằng {target}",
   "kenKenMultiply": "khung {cells} ô, tích bằng {target}",
   "kenKenDivide": "hai ô, số này gấp {target} lần số kia",
-  "kenKenPlay": "Điền lưới số cho mỗi khung ra đúng kết quả"
+  "kenKenPlay": "Điền lưới số cho mỗi khung ra đúng kết quả",
+  "starBattleTitle": "Đặt sao",
+  "starBattleIntro": "Đặt một ngôi sao vào mỗi hàng, mỗi cột và mỗi vùng màu. Các ngôi sao không được chạm nhau, kể cả ở góc. Chạm một lần để đặt sao, lần nữa để chấm ô không có sao, lần nữa để xóa.",
+  "starBattleResult": "Đã xong Đặt sao",
+  "starBattlePrompt": "Mỗi hàng, cột và vùng có một ngôi sao.",
+  "starBattleRegion": "vùng {number}",
+  "starBattleStar": "ngôi sao",
+  "starBattleDot": "không có sao",
+  "starBattlePlay": "Đặt sao, mỗi hàng, cột và vùng một ngôi"
 }

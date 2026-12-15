@@ -1108,6 +1108,12 @@ final _kenKenSessions = _ReferenceSessions(
   const KenKenConflict(),
 );
 
+final _starBattleSessions = _ReferenceSessions(
+  StarBattleDeck.gameId,
+  StarBattleSession.decode,
+  const StarBattleConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

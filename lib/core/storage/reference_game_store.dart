@@ -8707,6 +8707,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _kenKenSessions.discard(db, session));
 
   @override
+  Future<StarBattleSession?> activeStarBattle() async =>
+      _starBattleSessions.active(await _connect());
+
+  @override
+  Future<StarBattleSession?> latestStarBattle() async =>
+      _starBattleSessions.latest(await _connect());
+
+  @override
+  Future<StarBattleSession> startStarBattle({
+    required int seed,
+    required StarBattleTier tier,
+  }) => _transaction(
+    (db) => _starBattleSessions.begin(
+      db,
+      (id) => StarBattleSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<StarBattleSession> saveStarBattle(
+    StarBattleSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _starBattleSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<StarBattleSession> saveStarBattleTime(
+    StarBattleSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _starBattleSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardStarBattle(StarBattleSession session) =>
+      _transaction((db) => _starBattleSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

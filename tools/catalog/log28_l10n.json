@@ -1,0 +1,8 @@
+{"starBattleTitle":{"en":"Star Places","vi":"Đặt sao"},
+"starBattleIntro":{"en":"Place one star in every row, every column and every coloured region. Stars may not touch each other, not even at the corners. Tap once for a star, again for a no-star dot, again to clear.","vi":"Đặt một ngôi sao vào mỗi hàng, mỗi cột và mỗi vùng màu. Các ngôi sao không được chạm nhau, kể cả ở góc. Chạm một lần để đặt sao, lần nữa để chấm ô không có sao, lần nữa để xóa."},
+"starBattleResult":{"en":"Star Places complete","vi":"Đã xong Đặt sao"},
+"starBattlePrompt":{"en":"One star per row, column and region.","vi":"Mỗi hàng, cột và vùng có một ngôi sao."},
+"starBattleRegion":{"en":"region {number}","vi":"vùng {number}","args":["number"]},
+"starBattleStar":{"en":"star","vi":"ngôi sao"},
+"starBattleDot":{"en":"no star","vi":"không có sao"},
+"starBattlePlay":{"en":"Place stars, one per row, column and region","vi":"Đặt sao, mỗi hàng, cột và vùng một ngôi"}}
