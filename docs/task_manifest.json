@@ -1456,8 +1456,8 @@
     },
     {
       "id": "LAN02",
-      "access": "free",
-      "status": "playable_expansion",
+      "access": "premium",
+      "status": "implemented_locked",
       "productionAccepted": false,
       "source": "lib/games/language/anagram_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan02-anagram",
@@ -1578,8 +1578,8 @@
     },
     {
       "id": "LOG04",
-      "access": "free",
-      "status": "playable_expansion",
+      "access": "premium",
+      "status": "implemented_locked",
       "productionAccepted": false,
       "source": "lib/games/logic/odd_one_out_screen.dart",
       "evidence": "GAME_REGISTRY.md#log04-odd-one-out",
@@ -1733,8 +1733,8 @@
     },
     {
       "id": "LAN16",
-      "access": "premium",
-      "status": "implemented_locked",
+      "access": "free",
+      "status": "implemented_free",
       "productionAccepted": false,
       "expansion": true,
       "source": "lib/games/language/word_grid_screen.dart",
@@ -1829,8 +1829,8 @@
     },
     {
       "id": "LOG21",
-      "access": "premium",
-      "status": "implemented_locked",
+      "access": "free",
+      "status": "implemented_free",
       "productionAccepted": false,
       "expansion": true,
       "source": "lib/games/logic/nonogram_screen.dart",

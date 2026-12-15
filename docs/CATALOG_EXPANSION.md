@@ -4,7 +4,7 @@ The owner approved growing the catalog past the 155 games in `COGNIVIA_MASTER_PR
 
 | ID Name | Skill |
 | --- | --- |
-| LAN16 Word Grid | Language |
+| LAN16 Word Grid [F] | Language |
 | LAN17 Word Guess | Language |
 | LAN18 Four Groups | Language |
 | LAN19 Brevity | Language |
@@ -12,7 +12,7 @@ The owner approved growing the catalog past the 155 games in `COGNIVIA_MASTER_PR
 | LAN21 Letter Hive | Language |
 | LAN22 Mini Crossword | Language |
 | LAN23 Theme Search | Language |
-| LOG21 Nonogram | Logic |
+| LOG21 Nonogram [F] | Logic |
 | LOG22 Logic Mines | Logic |
 | LOG23 Zeros and Ones | Logic |
 | LOG24 Greater Than | Logic |
@@ -34,3 +34,10 @@ The owner approved growing the catalog past the 155 games in `COGNIVIA_MASTER_PR
 | SPA16 Tower Stack | Spatial |
 | PRB18 Number Link | Problem solving |
 | PRB17 Flight Path | Problem solving |
+
+## Moved to premium (round 5 free swap, owner approved)
+
+Word Grid and Nonogram joined the free set in place of these two, so exactly 25 games stay free.
+
+- LAN02 Anagram
+- LOG04 Odd One Out

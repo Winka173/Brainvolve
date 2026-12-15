@@ -43,6 +43,18 @@ void main() {
       r'^\| ([A-Z]{3}\d{2}) (.+?) \|',
       multiLine: true,
     ).allMatches(File('docs/CATALOG_EXPANSION.md').readAsStringSync());
+    // Games the owner moved from free to premium in round 5.
+    final moved = RegExp(r'^- ([A-Z]{3}\d{2}) ', multiLine: true)
+        .allMatches(
+          File(
+            'docs/CATALOG_EXPANSION.md',
+          ).readAsStringSync().split('## Moved to premium').last,
+        )
+        .map((m) => m[1]!)
+        .toSet();
+    for (final id in moved) {
+      base[id] = false;
+    }
     final required = {
       ...base,
       for (final entry in expansion) entry[1]!: entry[2]!.endsWith(' [F]'),

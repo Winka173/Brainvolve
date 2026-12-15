@@ -282,7 +282,7 @@ enum GameDefinition {
   ),
   oddOneOut(
     OddOneOutDeck.gameId,
-    access: GameAccess.free,
+    access: GameAccess.premium,
     primary: SkillAxis.logic,
     secondary: {SkillAxis.attention, SkillAxis.patterns},
     generatorVersion: OddOneOutDeck.generatorVersion,
@@ -469,7 +469,7 @@ enum GameDefinition {
   ),
   anagram(
     AnagramDeck.gameId,
-    access: GameAccess.free,
+    access: GameAccess.premium,
     primary: SkillAxis.language,
     secondary: {SkillAxis.logic},
     generatorVersion: AnagramDeck.generatorVersion,
@@ -1817,7 +1817,7 @@ enum GameDefinition {
   ),
   wordGrid(
     WordGridDeck.gameId,
-    access: GameAccess.premium,
+    access: GameAccess.free,
     primary: SkillAxis.language,
     secondary: {SkillAxis.attention},
     generatorVersion: WordGridDeck.generatorVersion,
@@ -1901,7 +1901,7 @@ enum GameDefinition {
   ),
   nonogram(
     NonogramDeck.gameId,
-    access: GameAccess.premium,
+    access: GameAccess.free,
     primary: SkillAxis.logic,
     secondary: {SkillAxis.spatial},
     generatorVersion: NonogramDeck.generatorVersion,

@@ -679,6 +679,14 @@ class _CogniviaAppState extends State<CogniviaApp> {
 
   Widget _gameScreen(GameDefinition game, {int? seed, bool? timed}) {
     int pick(int maximum) => seed ?? _seed(maximum);
+    // Free games that live in the premium factory (the round 5 swap).
+    if (game == GameDefinition.wordGrid || game == GameDefinition.nonogram) {
+      return premiumGameScreen(
+        game,
+        seed: pick(SeededRandom.maxSeed),
+        store: widget.expansionStore,
+      );
+    }
     if (game.access == GameAccess.premium) {
       final premium = widget.premium;
       if ((premium != null && premium.entitled) ||

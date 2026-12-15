@@ -1,4 +1,3 @@
-import 'package:characters/characters.dart';
 import 'package:cognivia/features/modes/daily_puzzles_screen.dart';
 import 'package:cognivia/games/framework/game_definition.dart';
 import 'package:cognivia/games/framework/seeded_random.dart';

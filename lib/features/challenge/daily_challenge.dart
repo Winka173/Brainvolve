@@ -21,11 +21,12 @@ final class DailyChallenge {
     return DailyChallenge(day: day, game: gameFor(day), seed: seedFor(day));
   }
 
-  static const version = 2;
+  static const version = 3;
 
-  /// Version 2 pool: all 25 free games; version 1 left out Memory Grid,
-  /// which could not open a set puzzle. The order is fixed so that adding
-  /// games later needs a new version.
+  /// Version 3 pool: all 25 free games after the round 5 swap (Nonogram and
+  /// Word Grid in place of Odd One Out and Anagram); version 2 had the old
+  /// free set and version 1 left out Memory Grid, which could not open a set
+  /// puzzle. The order is fixed so that changing games needs a new version.
   static const pool = [
     GameDefinition.memory,
     GameDefinition.logic,
@@ -40,7 +41,7 @@ final class DailyChallenge {
     GameDefinition.sequence,
     GameDefinition.cardMatch,
     GameDefinition.numberSequence,
-    GameDefinition.oddOneOut,
+    GameDefinition.nonogram,
     GameDefinition.sudoku,
     GameDefinition.focusTarget,
     GameDefinition.visualSearch,
@@ -51,7 +52,7 @@ final class DailyChallenge {
     GameDefinition.hanoi,
     GameDefinition.shapeSequence,
     GameDefinition.taskSwitching,
-    GameDefinition.anagram,
+    GameDefinition.wordGrid,
   ];
 
   final int day;

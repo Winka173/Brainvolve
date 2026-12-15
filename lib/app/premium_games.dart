@@ -162,6 +162,8 @@ import '../games/patterns/drum_beat_screen.dart';
 import '../games/spatial/tower_stack_screen.dart';
 import '../games/problem_solving/number_link_screen.dart';
 import '../games/problem_solving/flight_path_screen.dart';
+import '../games/logic/odd_one_out_screen.dart';
+import '../games/language/anagram_screen.dart';
 
 /// Opens a premium game once access is granted; the screens are the same
 /// ones exercised in the debug previews.
@@ -195,6 +197,8 @@ Widget premiumGameScreen(
   'LAN13' => WordCategoriesScreen(initialSeed: seed, store: store),
   'LAN14' => VerbalAnalogyScreen(initialSeed: seed, store: store),
   'LAN15' => ContextCluesScreen(initialSeed: seed, store: store),
+  'LAN02' => AnagramScreen(initialSeed: seed, store: store),
+  'LOG04' => OddOneOutScreen(initialSeed: seed, store: store),
   'LAN16' => WordGridScreen(initialSeed: seed, store: store),
   'LAN17' => WordGuessScreen(initialSeed: seed, store: store),
   'LAN18' => FourGroupsScreen(initialSeed: seed, store: store),

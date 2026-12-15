@@ -26,7 +26,8 @@ void main() {
     expect(games, isNot(contains(GameDefinition.words)));
     expect(games, isNot(contains(GameDefinition.anagram)));
     expect(games, contains(GameDefinition.memory));
-    expect(games, hasLength(23));
+    // The 25 free games minus those without endless generation.
+    expect(games, hasLength(24));
     expect(games.every((g) => !g.authoredContent), isTrue);
   });
 
