@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/design/motion.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/shake_to_undo.dart';
 import 'grid_puzzle.dart';
 
 /// What one game supplies to draw its grid.
@@ -119,7 +120,15 @@ List<Widget> gridPuzzleBoard<P extends GridPuzzle>(
         },
       ),
     const SizedBox(height: 12),
-    _GridView<P>(run: run, look: look, send: input == null ? null : send),
+    // Shaking the phone undoes the last edit, like the Undo button.
+    ShakeToUndo(
+      onShake: input == null ? null : () => send(GridPuzzleRun.undoAction),
+      child: _GridView<P>(
+        run: run,
+        look: look,
+        send: input == null ? null : send,
+      ),
+    ),
     if (!run.reviewing) ...[
       const SizedBox(height: 8),
       _HintBar(run: run, send: input == null ? null : send),
