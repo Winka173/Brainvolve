@@ -135,6 +135,11 @@ Package rive 0.14.11 (stable). Keep code-drawn fallbacks (reduced motion, load f
 - Rive runs on Android/iOS only (web runtime would fetch WASM from jsDelivr). Before the first Android build on a machine: `dart run rive_native:setup --platform android`.
 - IMPORTANT: build Android/iOS release WITHOUT `--no-pub` (or run `flutter pub get` first). The gitignored GeneratedPluginRegistrant was stale, so APKs built with --no-pub after adding plugins lacked home_widget, quick_actions, in_app_review, audioplayers and rive_native registrations. Verified fixed 16 Dec 2026 (librive_native loads, Gummo renders).
 
+## Round 5: new games + puzzle UX (owner: "làm hết", Dec 16 2026)
+Catalog grows past 155 (new games premium by default). Keep exactly 25 free: item 34 swaps a word game + Nonogram into free for two weaker free games.
+Order: games 1 Word Grid, 2 Five-letter guess (daily, share grid), 3 Four Groups, 4 Brevity, 5 Word Ladder, 6 Letter Hive, 7 Mini Crossword, 8 Theme Word Search, 9 Nonogram, 10 Logic Mines, 11 Takuzu, 12 Futoshiki, 13 Skyscrapers, 14 Akari, 15 Kakuro/KenKen, 16 Lights Out, 17 Star Battle/Hitori/Slitherlink, 18 Mate in 1-2, 19 2048 lite, 20 Dot estimate, 21 More or less, 22 Make 24, 23 Pinball recall, 24 No-repeat treasure, 25 Spatial speed match, 26 River watch, 27 Drum beat, 28 Tower stack, 29 Flight path, 30 Numberlink; then 31 daily shared puzzles + share, 32 archive, 33 year recap, 34 free swap; UX 35-51 (3-step hints, invalid-move reasons, unified undo/restart, region-clear moment, no-scroll boards, board intro, notes, shake undo, countdown, share card, per-game stats, letter/wordle/nonogram/groups animations, semantic sounds, on-device metrics).
+Use the per-game loop above (rules/session/screen, wire.py, gen-l10n, tests: rules oracle, screen VI/200%/dark/320, storage). Language content flagged for native review (AUD-020). Commit per game.
+
 ## Rules
 - Never claim tests or builds passed unless you ran them this session. Record real counts. A failing test is a task, so do not hide it.
 - Release decision is **no-go** and 0 games are production-accepted. Playable, access state and production-accepted are separate numbers in the manifest. Do not merge them.
