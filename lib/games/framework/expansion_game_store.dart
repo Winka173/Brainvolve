@@ -164,6 +164,7 @@ import '../attention/river_watch_session.dart';
 import '../speed/spatial_match_session.dart';
 import '../memory/no_repeat_session.dart';
 import '../patterns/drum_beat_session.dart';
+import '../spatial/tower_stack_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -344,4 +345,5 @@ abstract interface class ExpansionGameStore
         RiverWatchStore,
         SpatialMatchStore,
         NoRepeatStore,
-        DrumBeatStore {}
+        DrumBeatStore,
+        TowerStackStore {}

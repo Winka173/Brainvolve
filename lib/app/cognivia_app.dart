@@ -898,6 +898,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
       GameDefinition.spatialMatch ||
       GameDefinition.noRepeat ||
       GameDefinition.drumBeat ||
+      GameDefinition.towerStack ||
       GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
       GameDefinition.taskSwitching => TaskSwitchingScreen(
         initialSeed: pick(SwitchingDeck.maxSeed),

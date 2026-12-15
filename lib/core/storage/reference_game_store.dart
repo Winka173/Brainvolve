@@ -9379,6 +9379,62 @@ mixin _ReferenceGameStore
       _transaction((db) => _drumBeatSessions.discard(db, session));
 
   @override
+  Future<TowerStackSession?> activeTowerStack() async =>
+      _towerStackSessions.active(await _connect());
+
+  @override
+  Future<TowerStackSession?> latestTowerStack() async =>
+      _towerStackSessions.latest(await _connect());
+
+  @override
+  Future<TowerStackSession> startTowerStack({
+    required int seed,
+    required TowerStackTier tier,
+  }) => _transaction(
+    (db) => _towerStackSessions.begin(
+      db,
+      (id) => TowerStackSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<TowerStackSession> saveTowerStack(
+    TowerStackSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _towerStackSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<TowerStackSession> saveTowerStackTime(
+    TowerStackSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _towerStackSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardTowerStack(TowerStackSession session) =>
+      _transaction((db) => _towerStackSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

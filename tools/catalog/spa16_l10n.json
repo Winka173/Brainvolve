@@ -1,0 +1,11 @@
+{"towerStackTitle":{"en":"Tower Stack","vi":"Xếp tháp"},
+"towerStackIntro":{"en":"A block slides back and forth above the tower. Tap to drop it. Any part hanging over the block below is cut off, so the tower gets narrower unless you line it up. Build to the target height.","vi":"Một khối trượt qua lại phía trên tòa tháp. Chạm để thả. Phần nhô ra ngoài khối bên dưới sẽ bị cắt, nên tháp hẹp dần nếu thả lệch. Xây tới độ cao mục tiêu."},
+"towerStackResult":{"en":"Tower Stack complete","vi":"Đã xong Xếp tháp"},
+"towerStackScope":{"en":"Build {target} blocks high","vi":"Xây cao {target} khối","args":["target"]},
+"towerStackSummary":{"en":"{height} blocks, {perfect} perfect drops","vi":"{height} khối, {perfect} lần thả khít","meta":{"placeholders":{"height":{"type":"int"},"perfect":{"type":"int"}}}},
+"towerStackStatus":{"en":"Height {height} of {target}","vi":"Cao {height}/{target}","meta":{"placeholders":{"height":{"type":"int"},"target":{"type":"int"}}}},
+"towerStackDone":{"en":"Tower finished at {height} blocks!","vi":"Xong tháp cao {height} khối!","args":["height"]},
+"towerStackMissed":{"en":"Missed the tower. Height reached: {height}.","vi":"Thả trượt khỏi tháp. Độ cao đạt được: {height}.","args":["height"]},
+"towerStackBoard":{"en":"Tower {height} blocks high; sliding block {width} units wide. Tap to drop.","vi":"Tháp cao {height} khối; khối đang trượt rộng {width}. Chạm để thả.","meta":{"placeholders":{"height":{"type":"int"},"width":{"type":"int"}}}},
+"towerStackDrop":{"en":"Drop","vi":"Thả"},
+"towerStackPlay":{"en":"Drop sliding blocks to build a tall tower","vi":"Thả khối đang trượt để xây tháp cao"}}

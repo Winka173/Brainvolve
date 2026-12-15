@@ -3772,5 +3772,16 @@
   "drumBeatAccuracy": "Độ chính xác nhịp này: {score}%",
   "drumBeatMissed": "lỡ nhịp",
   "drumBeatOffset": "{ms} ms",
-  "drumBeatPlay": "Gõ trống đúng nhịp"
+  "drumBeatPlay": "Gõ trống đúng nhịp",
+  "towerStackTitle": "Xếp tháp",
+  "towerStackIntro": "Một khối trượt qua lại phía trên tòa tháp. Chạm để thả. Phần nhô ra ngoài khối bên dưới sẽ bị cắt, nên tháp hẹp dần nếu thả lệch. Xây tới độ cao mục tiêu.",
+  "towerStackResult": "Đã xong Xếp tháp",
+  "towerStackScope": "Xây cao {target} khối",
+  "towerStackSummary": "{height} khối, {perfect} lần thả khít",
+  "towerStackStatus": "Cao {height}/{target}",
+  "towerStackDone": "Xong tháp cao {height} khối!",
+  "towerStackMissed": "Thả trượt khỏi tháp. Độ cao đạt được: {height}.",
+  "towerStackBoard": "Tháp cao {height} khối; khối đang trượt rộng {width}. Chạm để thả.",
+  "towerStackDrop": "Thả",
+  "towerStackPlay": "Thả khối đang trượt để xây tháp cao"
 }

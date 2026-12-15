@@ -1274,3 +1274,8 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### PAT16 Drum Beat
 
 - Tap a drum in time with an eight-step rhythm after a count-in; each note scores by how close the tap lands (full within 50 ms, nothing at 250 ms). Tap offsets are stored in 10 ms steps so runs replay exactly. Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="spa16-tower-stack"></a>
+### SPA16 Tower Stack
+
+- Drop a sliding block on the tower; overhangs are cut so the tower narrows unless the drop lines up (within one unit it snaps and keeps the width). Build 8, 12 or 16 blocks high; drop positions are stored so runs replay exactly. Validated over 300 seeded decks in tests. Access: premium, locked. Not production accepted.

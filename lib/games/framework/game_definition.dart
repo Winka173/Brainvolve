@@ -181,6 +181,7 @@ import '../attention/river_watch_rules.dart';
 import '../speed/spatial_match_rules.dart';
 import '../memory/no_repeat_rules.dart';
 import '../patterns/drum_beat_rules.dart';
+import '../spatial/tower_stack_rules.dart';
 
 enum SkillAxis {
   memory,
@@ -2083,6 +2084,16 @@ enum GameDefinition {
     secondary: {SkillAxis.attention},
     generatorVersion: DrumBeatDeck.generatorVersion,
     scoreVersion: drumBeatScoreVersion,
+    cues: {GameCue.shape},
+    dailyTraining: false,
+  ),
+  towerStack(
+    TowerStackDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.spatial,
+    secondary: {SkillAxis.speed},
+    generatorVersion: TowerStackDeck.generatorVersion,
+    scoreVersion: towerStackScoreVersion,
     cues: {GameCue.shape},
     dailyTraining: false,
   );

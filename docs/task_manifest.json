@@ -18,7 +18,7 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 157,
+    "implementedPremiumGamesAwaitingAccess": 158,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -2054,6 +2054,18 @@
       "generatorVersion": 1,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000
+    },
+    {
+      "id": "SPA16",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "expansion": true,
+      "source": "lib/games/spatial/tower_stack_screen.dart",
+      "evidence": "GAME_REGISTRY.md#spa16-tower-stack",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 300
     }
   ],
   "verification": {

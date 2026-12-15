@@ -1180,6 +1180,12 @@ final _drumBeatSessions = _ReferenceSessions(
   const DrumBeatConflict(),
 );
 
+final _towerStackSessions = _ReferenceSessions(
+  TowerStackDeck.gameId,
+  TowerStackSession.decode,
+  const TowerStackConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

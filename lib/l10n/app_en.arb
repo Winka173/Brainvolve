@@ -12126,5 +12126,67 @@
       }
     }
   },
-  "drumBeatPlay": "Tap a drum in time with a rhythm"
+  "drumBeatPlay": "Tap a drum in time with a rhythm",
+  "towerStackTitle": "Tower Stack",
+  "towerStackIntro": "A block slides back and forth above the tower. Tap to drop it. Any part hanging over the block below is cut off, so the tower gets narrower unless you line it up. Build to the target height.",
+  "towerStackResult": "Tower Stack complete",
+  "towerStackScope": "Build {target} blocks high",
+  "@towerStackScope": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "towerStackSummary": "{height} blocks, {perfect} perfect drops",
+  "@towerStackSummary": {
+    "placeholders": {
+      "height": {
+        "type": "int"
+      },
+      "perfect": {
+        "type": "int"
+      }
+    }
+  },
+  "towerStackStatus": "Height {height} of {target}",
+  "@towerStackStatus": {
+    "placeholders": {
+      "height": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "towerStackDone": "Tower finished at {height} blocks!",
+  "@towerStackDone": {
+    "placeholders": {
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "towerStackMissed": "Missed the tower. Height reached: {height}.",
+  "@towerStackMissed": {
+    "placeholders": {
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "towerStackBoard": "Tower {height} blocks high; sliding block {width} units wide. Tap to drop.",
+  "@towerStackBoard": {
+    "placeholders": {
+      "height": {
+        "type": "int"
+      },
+      "width": {
+        "type": "int"
+      }
+    }
+  },
+  "towerStackDrop": "Drop",
+  "towerStackPlay": "Drop sliding blocks to build a tall tower"
 }
