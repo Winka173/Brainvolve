@@ -8654,6 +8654,59 @@ mixin _ReferenceGameStore
       _transaction((db) => _akariSessions.discard(db, session));
 
   @override
+  Future<KenKenSession?> activeKenKen() async =>
+      _kenKenSessions.active(await _connect());
+
+  @override
+  Future<KenKenSession?> latestKenKen() async =>
+      _kenKenSessions.latest(await _connect());
+
+  @override
+  Future<KenKenSession> startKenKen({
+    required int seed,
+    required KenKenTier tier,
+  }) => _transaction(
+    (db) => _kenKenSessions.begin(
+      db,
+      (id) => KenKenSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<KenKenSession> saveKenKen(
+    KenKenSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _kenKenSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<KenKenSession> saveKenKenTime(KenKenSession previous, int activeMs) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _kenKenSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardKenKen(KenKenSession session) =>
+      _transaction((db) => _kenKenSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

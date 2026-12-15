@@ -151,6 +151,7 @@ import '../logic/takuzu_session.dart';
 import '../logic/futoshiki_session.dart';
 import '../logic/skyscrapers_session.dart';
 import '../logic/akari_session.dart';
+import '../logic/ken_ken_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -318,4 +319,5 @@ abstract interface class ExpansionGameStore
         TakuzuStore,
         FutoshikiStore,
         SkyscrapersStore,
-        AkariStore {}
+        AkariStore,
+        KenKenStore {}

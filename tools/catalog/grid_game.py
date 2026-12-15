@@ -16,9 +16,10 @@ lo = lambda s: s[0].lower() + s[1:]
 prev_dir = next(pathlib.Path("lib/games").glob(f"*/{snake(prev)}_session.dart")).parent
 
 src = (prev_dir / f"{snake(prev)}_session.dart").read_text(encoding="utf-8")
-out = (src.replace(f"{snake(prev)}_rules.dart", "@@RULES@@")
-          .replace(title(prev), "@@TITLE@@")
-          .replace(prev, new).replace(lo(prev), lo(new))
+out = src.replace(f"{snake(prev)}_rules.dart", "@@RULES@@")
+for word in ("Invalid", "Unsupported"):
+    out = out.replace(f"'{word} {title(prev)} ", f"'{word} @@TITLE@@ ")
+out = (out.replace(prev, new).replace(lo(prev), lo(new))
           .replace("@@RULES@@", f"{snake(new)}_rules.dart")
           .replace("@@TITLE@@", title(new)))
 pathlib.Path(f"lib/games/{family}/{snake(new)}_session.dart").write_text(out, encoding="utf-8")

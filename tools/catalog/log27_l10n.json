@@ -1,0 +1,9 @@
+{"kenKenTitle":{"en":"Cage Sums","vi":"Khung phép tính"},
+"kenKenIntro":{"en":"Fill each row and column with every number from 1 up to the grid size, once each. The numbers inside a cage must make its target with its sign: add, subtract, multiply or divide. Tap a cell, then a number.","vi":"Điền mỗi số từ 1 tới cỡ lưới vào mỗi hàng và mỗi cột, mỗi số đúng một lần. Các số trong một khung phải cho ra kết quả ghi ở góc theo phép tính của khung: cộng, trừ, nhân hoặc chia. Chạm vào ô rồi chọn số."},
+"kenKenResult":{"en":"Cage Sums complete","vi":"Đã xong Khung phép tính"},
+"kenKenEquals":{"en":"cage of one cell: {target}","vi":"khung một ô: {target}","args":["target"]},
+"kenKenAdd":{"en":"cage of {cells} cells adding to {target}","vi":"khung {cells} ô, tổng bằng {target}","meta":{"placeholders":{"target":{"type":"int"},"cells":{"type":"int"}}}},
+"kenKenSubtract":{"en":"two cells with a difference of {target}","vi":"hai ô có hiệu bằng {target}","args":["target"]},
+"kenKenMultiply":{"en":"cage of {cells} cells multiplying to {target}","vi":"khung {cells} ô, tích bằng {target}","meta":{"placeholders":{"target":{"type":"int"},"cells":{"type":"int"}}}},
+"kenKenDivide":{"en":"two cells where one is {target} times the other","vi":"hai ô, số này gấp {target} lần số kia","args":["target"]},
+"kenKenPlay":{"en":"Fill a number grid where cages make their targets","vi":"Điền lưới số cho mỗi khung ra đúng kết quả"}}

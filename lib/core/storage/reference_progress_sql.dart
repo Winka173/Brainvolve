@@ -1102,6 +1102,12 @@ final _akariSessions = _ReferenceSessions(
   const AkariConflict(),
 );
 
+final _kenKenSessions = _ReferenceSessions(
+  KenKenDeck.gameId,
+  KenKenSession.decode,
+  const KenKenConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

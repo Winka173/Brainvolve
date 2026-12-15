@@ -18,3 +18,4 @@ The owner approved growing the catalog past the 155 games in `COGNIVIA_MASTER_PR
 | LOG24 Greater Than | Logic |
 | LOG25 Skyscrapers | Logic |
 | LOG26 Light Up | Logic |
+| LOG27 Cage Sums | Math |

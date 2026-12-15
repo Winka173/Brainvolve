@@ -168,6 +168,7 @@ import '../logic/takuzu_rules.dart';
 import '../logic/futoshiki_rules.dart';
 import '../logic/skyscrapers_rules.dart';
 import '../logic/akari_rules.dart';
+import '../logic/ken_ken_rules.dart';
 
 enum SkillAxis {
   memory,
@@ -1940,6 +1941,16 @@ enum GameDefinition {
     secondary: {SkillAxis.spatial},
     generatorVersion: AkariDeck.generatorVersion,
     scoreVersion: akariScoreVersion,
+    cues: {GameCue.shape},
+    dailyTraining: false,
+  ),
+  kenKen(
+    KenKenDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.math,
+    secondary: {SkillAxis.logic},
+    generatorVersion: KenKenDeck.generatorVersion,
+    scoreVersion: kenKenScoreVersion,
     cues: {GameCue.shape},
     dailyTraining: false,
   );

@@ -11624,5 +11624,55 @@
   },
   "akariBulb": "bulb",
   "akariDot": "no bulb",
-  "akariPlay": "Place bulbs to light every white cell"
+  "akariPlay": "Place bulbs to light every white cell",
+  "kenKenTitle": "Cage Sums",
+  "kenKenIntro": "Fill each row and column with every number from 1 up to the grid size, once each. The numbers inside a cage must make its target with its sign: add, subtract, multiply or divide. Tap a cell, then a number.",
+  "kenKenResult": "Cage Sums complete",
+  "kenKenEquals": "cage of one cell: {target}",
+  "@kenKenEquals": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "kenKenAdd": "cage of {cells} cells adding to {target}",
+  "@kenKenAdd": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      },
+      "cells": {
+        "type": "int"
+      }
+    }
+  },
+  "kenKenSubtract": "two cells with a difference of {target}",
+  "@kenKenSubtract": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "kenKenMultiply": "cage of {cells} cells multiplying to {target}",
+  "@kenKenMultiply": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      },
+      "cells": {
+        "type": "int"
+      }
+    }
+  },
+  "kenKenDivide": "two cells where one is {target} times the other",
+  "@kenKenDivide": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "kenKenPlay": "Fill a number grid where cages make their targets"
 }

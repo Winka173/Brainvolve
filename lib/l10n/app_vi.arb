@@ -3626,5 +3626,14 @@
   "akariWallNumber": "ô đen số {count}",
   "akariBulb": "bóng đèn",
   "akariDot": "không có bóng",
-  "akariPlay": "Đặt đèn chiếu sáng mọi ô trắng"
+  "akariPlay": "Đặt đèn chiếu sáng mọi ô trắng",
+  "kenKenTitle": "Khung phép tính",
+  "kenKenIntro": "Điền mỗi số từ 1 tới cỡ lưới vào mỗi hàng và mỗi cột, mỗi số đúng một lần. Các số trong một khung phải cho ra kết quả ghi ở góc theo phép tính của khung: cộng, trừ, nhân hoặc chia. Chạm vào ô rồi chọn số.",
+  "kenKenResult": "Đã xong Khung phép tính",
+  "kenKenEquals": "khung một ô: {target}",
+  "kenKenAdd": "khung {cells} ô, tổng bằng {target}",
+  "kenKenSubtract": "hai ô có hiệu bằng {target}",
+  "kenKenMultiply": "khung {cells} ô, tích bằng {target}",
+  "kenKenDivide": "hai ô, số này gấp {target} lần số kia",
+  "kenKenPlay": "Điền lưới số cho mỗi khung ra đúng kết quả"
 }

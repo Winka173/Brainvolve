@@ -1209,3 +1209,8 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### LOG26 Light Up
 
 - Akari on 5 x 5 to 7 x 7 grids: place bulbs so every white cell is lit, no bulb shines on another and numbered walls touch that many bulbs; wall numbers are dropped only while the answer stays unique (solver plus brute force on small boards). Lit cells glow as bulbs are placed. Validated over 1000 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="log27-cage-sums"></a>
+### LOG27 Cage Sums
+
+- KenKen on 4 x 4 to 6 x 6 Latin squares: random cages with add, subtract, multiply or divide targets, kept only when they allow exactly one square (checked by an independent row-permutation search). Number pad input. Validated over 620 seeded decks in tests. Access: premium, locked. Not production accepted.

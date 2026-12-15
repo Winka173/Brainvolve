@@ -18,7 +18,7 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 144,
+    "implementedPremiumGamesAwaitingAccess": 145,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -1898,6 +1898,18 @@
       "generatorVersion": 1,
       "scoreVersion": 1,
       "proceduralDecksValidated": 1000
+    },
+    {
+      "id": "LOG27",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "expansion": true,
+      "source": "lib/games/logic/ken_ken_screen.dart",
+      "evidence": "GAME_REGISTRY.md#log27-cage-sums",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 620
     }
   ],
   "verification": {

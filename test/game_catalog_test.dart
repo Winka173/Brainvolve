@@ -6,6 +6,8 @@ import 'package:cognivia/features/library/game_library_screen.dart';
 import 'package:cognivia/features/training/daily_training.dart';
 import 'package:cognivia/games/framework/game_definition.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
+import 'package:cognivia/l10n/game_copy.dart';
+import 'package:cognivia/features/purchases/premium_access.dart';
 import 'package:flutter/foundation.dart'
     show debugDefaultTargetPlatformOverride;
 import 'package:flutter/material.dart';
@@ -71,18 +73,22 @@ void main() {
     'mobile exposes a truthful lock and preserves the free catalog',
     (tester) => _onPlatform(TargetPlatform.android, () async {
       await _open(tester, const Locale('en'));
-      await tester.enterText(find.byType(TextField), 'MEM04');
+      // Any premium game except this week's free preview stays locked.
+      final game = [
+        GameDefinition.objectRecall,
+        GameDefinition.colorRecall,
+      ].firstWhere((g) => g != weeklyFreeGame(DateTime.now()));
+      final copy = lookupAppLocalizations(const Locale('en'));
+      final title = game.title(copy);
+      await tester.enterText(find.byType(TextField), game.id);
       await tester.pumpAndSettle();
       expect(find.text('Premium · Locked'), findsOneWidget);
-      await tester.tap(find.text('Object Recall'));
+      await tester.tap(find.text(title));
       await tester.pumpAndSettle();
-      expect(
-        find.textContaining('This game is part of Cognivia Premium'),
-        findsOneWidget,
-      );
+      expect(find.text(copy.gamePremiumUnavailable), findsOneWidget);
       await tester.tap(find.text('Back to games'));
       await tester.pumpAndSettle();
-      expect(find.text('Object Recall'), findsOneWidget);
+      expect(find.text(title), findsOneWidget);
     }),
   );
 
