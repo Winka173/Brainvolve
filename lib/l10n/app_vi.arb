@@ -3518,5 +3518,15 @@
   "fourGroupsOneAway": "Chỉ sai một từ: ba từ trong đó cùng nhóm.",
   "fourGroupsWrong": "Chưa đúng nhóm. Thử lại nhé.",
   "fourGroupsSubmit": "Gửi bốn từ",
-  "fourGroupsPlay": "Chia các từ thành nhóm bốn từ"
+  "fourGroupsPlay": "Chia các từ thành nhóm bốn từ",
+  "brevityTitle": "Câu gọn",
+  "brevityIntro": "Mỗi câu có một từ thừa. Chạm vào từ có thể bỏ đi mà nghĩa của câu không đổi.",
+  "brevityResult": "Đã xong Câu gọn",
+  "brevityScope": "{count} câu",
+  "brevityPrompt": "Từ nào có thể bỏ?",
+  "brevityRight": "Đúng, từ đó là thừa.",
+  "brevityWrong": "Chưa đúng. Từ màu xanh mới là từ thừa.",
+  "brevityWord": "Từ {number}: {word}",
+  "brevityTrimmed": "Câu gọn: {sentence}",
+  "brevityPlay": "Chạm vào từ thừa trong câu"
 }

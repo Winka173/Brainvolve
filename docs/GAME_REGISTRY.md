@@ -1154,3 +1154,8 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### LAN18 Four Groups
 
 - Sort 12 or 16 words into groups of four that share something, with one-away feedback and three or four mistakes allowed; 10 authored puzzles per language await native review (AUD-020). Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="lan19-brevity"></a>
+### LAN19 Brevity
+
+- Tap the one word a sentence does not need; the word is struck through and the shorter sentence shown. 20 authored sentences per language await native review (AUD-020). Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.

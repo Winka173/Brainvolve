@@ -8034,6 +8034,64 @@ mixin _ReferenceGameStore
       _transaction((db) => _fourGroupsSessions.discard(db, session));
 
   @override
+  Future<BrevitySession?> activeBrevity() async =>
+      _brevitySessions.active(await _connect());
+
+  @override
+  Future<BrevitySession?> latestBrevity() async =>
+      _brevitySessions.latest(await _connect());
+
+  @override
+  Future<BrevitySession> startBrevity({
+    required int seed,
+    required BrevityTier tier,
+    required WordLanguage language,
+  }) => _transaction(
+    (db) => _brevitySessions.begin(
+      db,
+      (id) => BrevitySession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        language: language,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<BrevitySession> saveBrevity(
+    BrevitySession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _brevitySessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<BrevitySession> saveBrevityTime(
+    BrevitySession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _brevitySessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardBrevity(BrevitySession session) =>
+      _transaction((db) => _brevitySessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 

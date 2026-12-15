@@ -237,6 +237,7 @@ import '../../games/language/context_clues_rules.dart';
 import '../../games/language/word_grid_rules.dart';
 import '../../games/language/word_guess_rules.dart';
 import '../../games/language/four_groups_rules.dart';
+import '../../games/language/brevity_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -301,6 +302,7 @@ import '../../games/language/context_clues_session.dart';
 import '../../games/language/word_grid_session.dart';
 import '../../games/language/word_guess_session.dart';
 import '../../games/language/four_groups_session.dart';
+import '../../games/language/brevity_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -667,6 +669,7 @@ final class MemorySqlStore
       wordGridSessions: await _wordGridSessions.export(db),
       wordGuessSessions: await _wordGuessSessions.export(db),
       fourGroupsSessions: await _fourGroupsSessions.export(db),
+      brevitySessions: await _brevitySessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -1473,6 +1476,12 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<FourGroupsSession>,
     );
+    final brevity = await _brevitySessions.restore(
+      db,
+      backup.brevitySessions,
+      mode,
+      _shouldAdvanceOrdered<BrevitySession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1808,6 +1817,7 @@ final class MemorySqlStore
       wordGrid,
       wordGuess,
       fourGroups,
+      brevity,
       dual,
       assessment,
     ];

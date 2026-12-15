@@ -140,6 +140,7 @@ import '../language/context_clues_session.dart';
 import '../language/word_grid_session.dart';
 import '../language/word_guess_session.dart';
 import '../language/four_groups_session.dart';
+import '../language/brevity_session.dart';
 import '../memory/symbol_recall_session.dart';
 import '../multitasking/task_switching_session.dart';
 import '../patterns/shape_sequence_session.dart';
@@ -296,4 +297,5 @@ abstract interface class ExpansionGameStore
         ContextCluesStore,
         WordGridStore,
         WordGuessStore,
-        FourGroupsStore {}
+        FourGroupsStore,
+        BrevityStore {}

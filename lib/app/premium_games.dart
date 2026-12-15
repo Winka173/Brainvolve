@@ -135,6 +135,7 @@ import '../games/speed/symbol_sprint_screen.dart';
 import '../games/language/word_grid_screen.dart';
 import '../games/language/word_guess_screen.dart';
 import '../games/language/four_groups_screen.dart';
+import '../games/language/brevity_screen.dart';
 
 /// Opens a premium game once access is granted; the screens are the same
 /// ones exercised in the debug previews.
@@ -171,6 +172,7 @@ Widget premiumGameScreen(
   'LAN16' => WordGridScreen(initialSeed: seed, store: store),
   'LAN17' => WordGuessScreen(initialSeed: seed, store: store),
   'LAN18' => FourGroupsScreen(initialSeed: seed, store: store),
+  'LAN19' => BrevityScreen(initialSeed: seed, store: store),
   'LOG03' => SymbolSequenceScreen(initialSeed: seed, store: store),
   'LOG05' => TruthLiesScreen(initialSeed: seed, store: store),
   'LOG07' => ConstraintPuzzleScreen(initialSeed: seed, store: store),

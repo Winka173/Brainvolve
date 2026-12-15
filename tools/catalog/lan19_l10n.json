@@ -1,0 +1,10 @@
+{"brevityTitle":{"en":"Brevity","vi":"Câu gọn"},
+"brevityIntro":{"en":"Each sentence has one word it does not need. Tap the word you can remove without changing the meaning.","vi":"Mỗi câu có một từ thừa. Chạm vào từ có thể bỏ đi mà nghĩa của câu không đổi."},
+"brevityResult":{"en":"Brevity complete","vi":"Đã xong Câu gọn"},
+"brevityScope":{"en":"{count} sentences","vi":"{count} câu","args":["count"]},
+"brevityPrompt":{"en":"Which word can go?","vi":"Từ nào có thể bỏ?"},
+"brevityRight":{"en":"Right, that word was not needed.","vi":"Đúng, từ đó là thừa."},
+"brevityWrong":{"en":"Not that one. The green word was not needed.","vi":"Chưa đúng. Từ màu xanh mới là từ thừa."},
+"brevityWord":{"en":"Word {number}: {word}","vi":"Từ {number}: {word}","meta":{"placeholders":{"number":{"type":"int"},"word":{"type":"String"}}}},
+"brevityTrimmed":{"en":"Shorter: {sentence}","vi":"Câu gọn: {sentence}","meta":{"placeholders":{"sentence":{"type":"String"}}}},
+"brevityPlay":{"en":"Tap the word a sentence does not need","vi":"Chạm vào từ thừa trong câu"}}

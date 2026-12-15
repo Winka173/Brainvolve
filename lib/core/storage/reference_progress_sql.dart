@@ -1036,6 +1036,12 @@ final _fourGroupsSessions = _ReferenceSessions(
   const FourGroupsConflict(),
 );
 
+final _brevitySessions = _ReferenceSessions(
+  BrevityDeck.gameId,
+  BrevitySession.decode,
+  const BrevityConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

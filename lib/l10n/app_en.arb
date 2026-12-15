@@ -11223,5 +11223,39 @@
   "fourGroupsOneAway": "One away: three of those belong together.",
   "fourGroupsWrong": "Not a group. Try again.",
   "fourGroupsSubmit": "Submit four",
-  "fourGroupsPlay": "Sort words into groups of four"
+  "fourGroupsPlay": "Sort words into groups of four",
+  "brevityTitle": "Brevity",
+  "brevityIntro": "Each sentence has one word it does not need. Tap the word you can remove without changing the meaning.",
+  "brevityResult": "Brevity complete",
+  "brevityScope": "{count} sentences",
+  "@brevityScope": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "brevityPrompt": "Which word can go?",
+  "brevityRight": "Right, that word was not needed.",
+  "brevityWrong": "Not that one. The green word was not needed.",
+  "brevityWord": "Word {number}: {word}",
+  "@brevityWord": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "brevityTrimmed": "Shorter: {sentence}",
+  "@brevityTrimmed": {
+    "placeholders": {
+      "sentence": {
+        "type": "String"
+      }
+    }
+  },
+  "brevityPlay": "Tap the word a sentence does not need"
 }

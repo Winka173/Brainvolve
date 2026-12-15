@@ -18,7 +18,7 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 133,
+    "implementedPremiumGamesAwaitingAccess": 134,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -1763,6 +1763,18 @@
       "expansion": true,
       "source": "lib/games/language/four_groups_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan18-four-groups",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
+    {
+      "id": "LAN19",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "expansion": true,
+      "source": "lib/games/language/brevity_screen.dart",
+      "evidence": "GAME_REGISTRY.md#lan19-brevity",
       "generatorVersion": 1,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000
