@@ -160,6 +160,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.contextClues => copy.contextCluesTitle,
     GameDefinition.wordGrid => copy.wordGridTitle,
     GameDefinition.wordGuess => copy.wordGuessTitle,
+    GameDefinition.fourGroups => copy.fourGroupsTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -320,6 +321,7 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.contextClues => copy.contextCluesPlay,
     GameDefinition.wordGrid => copy.wordGridPlay,
     GameDefinition.wordGuess => copy.wordGuessPlay,
+    GameDefinition.fourGroups => copy.fourGroupsPlay,
   };
 }
 

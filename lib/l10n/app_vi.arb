@@ -3506,5 +3506,17 @@
   "wordGuessEnter": "Nhập",
   "wordGuessSolved": "Bạn đã tìm ra sau {count} lượt!",
   "wordGuessMissed": "Từ cần tìm là {word}.",
-  "wordGuessPlay": "Tìm từ bí mật nhờ màu của các chữ"
+  "wordGuessPlay": "Tìm từ bí mật nhờ màu của các chữ",
+  "fourGroupsTitle": "Bốn nhóm",
+  "fourGroupsIntro": "Tìm các nhóm bốn từ có điểm chung. Chọn bốn từ rồi gửi. Đoán sai sẽ mất một lượt; đúng ba trên bốn từ thì được báo là chỉ sai một từ.",
+  "fourGroupsResult": "Đã xong Bốn nhóm",
+  "fourGroupsResultSummary": "Tìm được {count} nhóm",
+  "fourGroupsScope": "{puzzles} đề, mỗi đề {groups} nhóm, được sai {mistakes} lần",
+  "fourGroupsMistakes": "Còn {count} lần sai",
+  "fourGroupsPick": "Chọn bốn từ cùng một nhóm.",
+  "fourGroupsFoundGroup": "Đúng một nhóm!",
+  "fourGroupsOneAway": "Chỉ sai một từ: ba từ trong đó cùng nhóm.",
+  "fourGroupsWrong": "Chưa đúng nhóm. Thử lại nhé.",
+  "fourGroupsSubmit": "Gửi bốn từ",
+  "fourGroupsPlay": "Chia các từ thành nhóm bốn từ"
 }

@@ -11184,5 +11184,44 @@
       }
     }
   },
-  "wordGuessPlay": "Find the hidden word from letter colours"
+  "wordGuessPlay": "Find the hidden word from letter colours",
+  "fourGroupsTitle": "Four Groups",
+  "fourGroupsIntro": "Find groups of four words that have something in common. Pick four words and submit. A wrong guess costs a mistake; three right words out of four count as one away.",
+  "fourGroupsResult": "Four Groups complete",
+  "fourGroupsResultSummary": "{count, plural, =1{1 group found} other{{count} groups found}}",
+  "@fourGroupsResultSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fourGroupsScope": "{puzzles} puzzles, {groups} groups each, {mistakes} mistakes allowed",
+  "@fourGroupsScope": {
+    "placeholders": {
+      "puzzles": {
+        "type": "int"
+      },
+      "groups": {
+        "type": "int"
+      },
+      "mistakes": {
+        "type": "int"
+      }
+    }
+  },
+  "fourGroupsMistakes": "{count, plural, =1{1 mistake left} other{{count} mistakes left}}",
+  "@fourGroupsMistakes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fourGroupsPick": "Pick four words that belong together.",
+  "fourGroupsFoundGroup": "Group found!",
+  "fourGroupsOneAway": "One away: three of those belong together.",
+  "fourGroupsWrong": "Not a group. Try again.",
+  "fourGroupsSubmit": "Submit four",
+  "fourGroupsPlay": "Sort words into groups of four"
 }

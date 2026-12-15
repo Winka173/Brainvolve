@@ -1149,3 +1149,8 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### LAN17 Word Guess
 
 - Find a hidden word from letter colours (right place, elsewhere, absent) in five or six guesses; English uses 4- and 5-letter words, Vietnamese 3- and 4-letter words from the Word Builder lexicon, with an on-screen keyboard and physical keys. Word lists await native review (AUD-020). Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="lan18-four-groups"></a>
+### LAN18 Four Groups
+
+- Sort 12 or 16 words into groups of four that share something, with one-away feedback and three or four mistakes allowed; 10 authored puzzles per language await native review (AUD-020). Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.

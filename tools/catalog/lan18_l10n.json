@@ -1,0 +1,12 @@
+{"fourGroupsTitle":{"en":"Four Groups","vi":"Bốn nhóm"},
+"fourGroupsIntro":{"en":"Find groups of four words that have something in common. Pick four words and submit. A wrong guess costs a mistake; three right words out of four count as one away.","vi":"Tìm các nhóm bốn từ có điểm chung. Chọn bốn từ rồi gửi. Đoán sai sẽ mất một lượt; đúng ba trên bốn từ thì được báo là chỉ sai một từ."},
+"fourGroupsResult":{"en":"Four Groups complete","vi":"Đã xong Bốn nhóm"},
+"fourGroupsResultSummary":{"en":"{count, plural, =1{1 group found} other{{count} groups found}}","vi":"Tìm được {count} nhóm","meta":{"placeholders":{"count":{"type":"int"}}}},
+"fourGroupsScope":{"en":"{puzzles} puzzles, {groups} groups each, {mistakes} mistakes allowed","vi":"{puzzles} đề, mỗi đề {groups} nhóm, được sai {mistakes} lần","meta":{"placeholders":{"puzzles":{"type":"int"},"groups":{"type":"int"},"mistakes":{"type":"int"}}}},
+"fourGroupsMistakes":{"en":"{count, plural, =1{1 mistake left} other{{count} mistakes left}}","vi":"Còn {count} lần sai","meta":{"placeholders":{"count":{"type":"int"}}}},
+"fourGroupsPick":{"en":"Pick four words that belong together.","vi":"Chọn bốn từ cùng một nhóm."},
+"fourGroupsFoundGroup":{"en":"Group found!","vi":"Đúng một nhóm!"},
+"fourGroupsOneAway":{"en":"One away: three of those belong together.","vi":"Chỉ sai một từ: ba từ trong đó cùng nhóm."},
+"fourGroupsWrong":{"en":"Not a group. Try again.","vi":"Chưa đúng nhóm. Thử lại nhé."},
+"fourGroupsSubmit":{"en":"Submit four","vi":"Gửi bốn từ"},
+"fourGroupsPlay":{"en":"Sort words into groups of four","vi":"Chia các từ thành nhóm bốn từ"}}

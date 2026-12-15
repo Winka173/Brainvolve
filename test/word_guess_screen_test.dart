@@ -1,4 +1,3 @@
-import 'package:characters/characters.dart';
 import 'package:cognivia/core/storage/memory_sql_store.dart';
 import 'package:cognivia/games/language/word_guess_screen.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';

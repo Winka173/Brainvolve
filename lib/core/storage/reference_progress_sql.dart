@@ -1030,6 +1030,12 @@ final _wordGuessSessions = _ReferenceSessions(
   const WordGuessConflict(),
 );
 
+final _fourGroupsSessions = _ReferenceSessions(
+  FourGroupsDeck.gameId,
+  FourGroupsSession.decode,
+  const FourGroupsConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

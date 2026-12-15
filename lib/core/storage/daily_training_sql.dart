@@ -386,6 +386,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.contextClues ||
       GameDefinition.wordGrid ||
       GameDefinition.wordGuess ||
+      GameDefinition.fourGroups ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),
