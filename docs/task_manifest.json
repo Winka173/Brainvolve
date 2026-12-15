@@ -18,7 +18,7 @@
   "current": {
     "playableGames": 25,
     "freePlayableGames": 25,
-    "implementedPremiumGamesAwaitingAccess": 152,
+    "implementedPremiumGamesAwaitingAccess": 156,
     "acceptedGames": 0,
     "releaseDecision": "no-go"
   },
@@ -1994,6 +1994,54 @@
       "generatorVersion": 1,
       "scoreVersion": 1,
       "proceduralDecksValidated": 900
+    },
+    {
+      "id": "MEM21",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "expansion": true,
+      "source": "lib/games/memory/pinball_recall_screen.dart",
+      "evidence": "GAME_REGISTRY.md#mem21-pinball-recall",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
+    {
+      "id": "ATT16",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "expansion": true,
+      "source": "lib/games/attention/river_watch_screen.dart",
+      "evidence": "GAME_REGISTRY.md#att16-river-watch",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
+    {
+      "id": "SPD11",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "expansion": true,
+      "source": "lib/games/speed/spatial_match_screen.dart",
+      "evidence": "GAME_REGISTRY.md#spd11-spatial-match",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
+    },
+    {
+      "id": "MEM22",
+      "access": "premium",
+      "status": "implemented_locked",
+      "productionAccepted": false,
+      "expansion": true,
+      "source": "lib/games/memory/no_repeat_screen.dart",
+      "evidence": "GAME_REGISTRY.md#mem22-no-repeat",
+      "generatorVersion": 1,
+      "scoreVersion": 1,
+      "proceduralDecksValidated": 3000
     }
   ],
   "verification": {

@@ -406,6 +406,10 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.dotEstimate ||
       GameDefinition.moreOrLess ||
       GameDefinition.makeTarget ||
+      GameDefinition.pinballRecall ||
+      GameDefinition.riverWatch ||
+      GameDefinition.spatialMatch ||
+      GameDefinition.noRepeat ||
       GameDefinition.shapeSequence => throw StateError(
         'This game is outside the Daily Training plan.',
       ),

@@ -256,6 +256,10 @@ import '../../games/math/tile_merge_rules.dart';
 import '../../games/math/dot_estimate_rules.dart';
 import '../../games/math/more_or_less_rules.dart';
 import '../../games/math/make_target_rules.dart';
+import '../../games/memory/pinball_recall_rules.dart';
+import '../../games/attention/river_watch_rules.dart';
+import '../../games/speed/spatial_match_rules.dart';
+import '../../games/memory/no_repeat_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -339,6 +343,10 @@ import '../../games/math/tile_merge_session.dart';
 import '../../games/math/dot_estimate_session.dart';
 import '../../games/math/more_or_less_session.dart';
 import '../../games/math/make_target_session.dart';
+import '../../games/memory/pinball_recall_session.dart';
+import '../../games/attention/river_watch_session.dart';
+import '../../games/speed/spatial_match_session.dart';
+import '../../games/memory/no_repeat_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -724,6 +732,10 @@ final class MemorySqlStore
       dotEstimateSessions: await _dotEstimateSessions.export(db),
       moreOrLessSessions: await _moreOrLessSessions.export(db),
       makeTargetSessions: await _makeTargetSessions.export(db),
+      pinballRecallSessions: await _pinballRecallSessions.export(db),
+      riverWatchSessions: await _riverWatchSessions.export(db),
+      spatialMatchSessions: await _spatialMatchSessions.export(db),
+      noRepeatSessions: await _noRepeatSessions.export(db),
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
@@ -1644,6 +1656,30 @@ final class MemorySqlStore
       mode,
       _shouldAdvanceOrdered<MakeTargetSession>,
     );
+    final pinballRecall = await _pinballRecallSessions.restore(
+      db,
+      backup.pinballRecallSessions,
+      mode,
+      _shouldAdvanceOrdered<PinballRecallSession>,
+    );
+    final riverWatch = await _riverWatchSessions.restore(
+      db,
+      backup.riverWatchSessions,
+      mode,
+      _shouldAdvanceOrdered<RiverWatchSession>,
+    );
+    final spatialMatch = await _spatialMatchSessions.restore(
+      db,
+      backup.spatialMatchSessions,
+      mode,
+      _shouldAdvanceOrdered<SpatialMatchSession>,
+    );
+    final noRepeat = await _noRepeatSessions.restore(
+      db,
+      backup.noRepeatSessions,
+      mode,
+      _shouldAdvanceOrdered<NoRepeatSession>,
+    );
     final symbolRecall = await _symbolRecalls.restore(
       db,
       backup.symbolRecallSessions,
@@ -1998,6 +2034,10 @@ final class MemorySqlStore
       dotEstimate,
       moreOrLess,
       makeTarget,
+      pinballRecall,
+      riverWatch,
+      spatialMatch,
+      noRepeat,
       dual,
       assessment,
     ];

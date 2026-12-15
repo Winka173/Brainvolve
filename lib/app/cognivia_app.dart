@@ -893,6 +893,10 @@ class _CogniviaAppState extends State<CogniviaApp> {
       GameDefinition.dotEstimate ||
       GameDefinition.moreOrLess ||
       GameDefinition.makeTarget ||
+      GameDefinition.pinballRecall ||
+      GameDefinition.riverWatch ||
+      GameDefinition.spatialMatch ||
+      GameDefinition.noRepeat ||
       GameDefinition.numberRecall => PremiumGameLockedScreen(game: game),
       GameDefinition.taskSwitching => TaskSwitchingScreen(
         initialSeed: pick(SwitchingDeck.maxSeed),

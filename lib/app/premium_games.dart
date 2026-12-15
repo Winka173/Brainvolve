@@ -154,6 +154,10 @@ import '../games/math/tile_merge_screen.dart';
 import '../games/math/dot_estimate_screen.dart';
 import '../games/math/more_or_less_screen.dart';
 import '../games/math/make_target_screen.dart';
+import '../games/memory/pinball_recall_screen.dart';
+import '../games/attention/river_watch_screen.dart';
+import '../games/speed/spatial_match_screen.dart';
+import '../games/memory/no_repeat_screen.dart';
 
 /// Opens a premium game once access is granted; the screens are the same
 /// ones exercised in the debug previews.
@@ -313,6 +317,10 @@ Widget premiumGameScreen(
   'MAT22' => DotEstimateScreen(initialSeed: seed, store: store),
   'MAT23' => MoreOrLessScreen(initialSeed: seed, store: store),
   'MAT24' => MakeTargetScreen(initialSeed: seed, store: store),
+  'MEM21' => PinballRecallScreen(initialSeed: seed, store: store),
+  'ATT16' => RiverWatchScreen(initialSeed: seed, store: store),
+  'SPD11' => SpatialMatchScreen(initialSeed: seed, store: store),
+  'MEM22' => NoRepeatScreen(initialSeed: seed, store: store),
   _ when game == GameDefinition.objectRecall => ObjectRecallScreen(
     initialSeed: seed,
     store: store,

@@ -11940,5 +11940,136 @@
       }
     }
   },
-  "makeTargetPlay": "Find the calculation that makes the target"
+  "makeTargetPlay": "Find the calculation that makes the target",
+  "pinballRecallTitle": "Pinball Recall",
+  "pinballRecallIntro": "Bumpers show on the board for a few seconds, then hide. The ball rolls in from the orange dot and turns at every bumper it hits. Pick the lettered spot where it leaves the board.",
+  "pinballRecallResult": "Pinball Recall complete",
+  "pinballRecallScope": "{rounds} boards, {size} × {size}, {bumpers} bumpers",
+  "@pinballRecallScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      },
+      "bumpers": {
+        "type": "int"
+      }
+    }
+  },
+  "pinballRecallPrompt": "The ball enters at {point}. Where does it leave?",
+  "@pinballRecallPrompt": {
+    "placeholders": {
+      "point": {
+        "type": "String"
+      }
+    }
+  },
+  "pinballRecallPoint": "{side} {number}",
+  "@pinballRecallPoint": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "pinballRecallTop": "top",
+  "pinballRecallRight": "right",
+  "pinballRecallBottom": "bottom",
+  "pinballRecallLeft": "left",
+  "pinballRecallShown": "Bumpers showing; remember them",
+  "pinballRecallHidden": "Bumpers hidden",
+  "pinballRecallPlay": "Remember the bumpers and trace the ball",
+  "riverWatchTitle": "River Watch",
+  "riverWatchIntro": "Things float down the river one at a time. For each one, say whether it has floated past before.",
+  "riverWatchResult": "River Watch complete",
+  "riverWatchScope": "{rounds} things from {kinds} kinds",
+  "@riverWatchScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "kinds": {
+        "type": "int"
+      }
+    }
+  },
+  "riverWatchPrompt": "Seen this one before?",
+  "riverWatchNew": "New",
+  "riverWatchSeen": "Seen before",
+  "riverWatchThings": "fish|leaf|boat|paw print|flower|water drop|tree|rabbit|bee|beetle|bird|lotus",
+  "riverWatchPlay": "Spot what floats past twice",
+  "spatialMatchTitle": "Spatial Match",
+  "spatialMatchIntro": "A shape flashes in the grid, then another appears. Is the second one in the same place? The shape itself does not matter.",
+  "spatialMatchResult": "Spatial Match complete",
+  "spatialMatchScope": "{rounds} pairs on a {rows} × {columns} grid",
+  "@spatialMatchScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "int"
+      },
+      "columns": {
+        "type": "int"
+      }
+    }
+  },
+  "spatialMatchPrompt": "Same place as the first one?",
+  "spatialMatchFirst": "First shape at row {row}, column {column}",
+  "@spatialMatchFirst": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "spatialMatchSecond": "Second shape at row {row}, column {column}",
+  "@spatialMatchSecond": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "spatialMatchSame": "Same place",
+  "spatialMatchDifferent": "Different place",
+  "spatialMatchPlay": "Judge fast whether a shape stayed in place",
+  "noRepeatTitle": "No Repeat",
+  "noRepeatIntro": "Each turn the treasures are shuffled. Open one you have not opened yet. Keep track of what you have taken; every treasure should be opened once.",
+  "noRepeatResult": "No Repeat complete",
+  "noRepeatScope": "{count} treasures",
+  "@noRepeatScope": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noRepeatPrompt": "Turn {turn} of {total}: open a new treasure.",
+  "@noRepeatPrompt": {
+    "placeholders": {
+      "turn": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "noRepeatRight": "A new one!",
+  "noRepeatWrong": "You opened that one already.",
+  "noRepeatTreasures": "diamond|star|heart|anchor|cake|key|music note|flower",
+  "noRepeatPlay": "Open every treasure once as they shuffle"
 }

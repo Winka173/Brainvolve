@@ -254,6 +254,10 @@ import '../../games/math/tile_merge_rules.dart';
 import '../../games/math/dot_estimate_rules.dart';
 import '../../games/math/more_or_less_rules.dart';
 import '../../games/math/make_target_rules.dart';
+import '../../games/memory/pinball_recall_rules.dart';
+import '../../games/attention/river_watch_rules.dart';
+import '../../games/speed/spatial_match_rules.dart';
+import '../../games/memory/no_repeat_rules.dart';
 import '../../games/spatial/block_construction_session.dart';
 import '../../games/spatial/maze_navigation_session.dart';
 import '../../games/spatial/object_orientation_session.dart';
@@ -337,6 +341,10 @@ import '../../games/math/tile_merge_session.dart';
 import '../../games/math/dot_estimate_session.dart';
 import '../../games/math/more_or_less_session.dart';
 import '../../games/math/make_target_session.dart';
+import '../../games/memory/pinball_recall_session.dart';
+import '../../games/attention/river_watch_session.dart';
+import '../../games/speed/spatial_match_session.dart';
+import '../../games/memory/no_repeat_session.dart';
 import '../../games/memory/symbol_recall_rules.dart';
 import '../../games/memory/symbol_recall_session.dart';
 import '../../games/multitasking/dual_task_rules.dart';
@@ -563,6 +571,10 @@ final class ProgressBackup {
     Iterable<DotEstimateSession>? dotEstimateSessions,
     Iterable<MoreOrLessSession>? moreOrLessSessions,
     Iterable<MakeTargetSession>? makeTargetSessions,
+    Iterable<PinballRecallSession>? pinballRecallSessions,
+    Iterable<RiverWatchSession>? riverWatchSessions,
+    Iterable<SpatialMatchSession>? spatialMatchSessions,
+    Iterable<NoRepeatSession>? noRepeatSessions,
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
@@ -744,6 +756,10 @@ final class ProgressBackup {
          dotEstimateSessions,
          moreOrLessSessions,
          makeTargetSessions,
+         pinballRecallSessions,
+         riverWatchSessions,
+         spatialMatchSessions,
+         noRepeatSessions,
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
@@ -922,6 +938,10 @@ final class ProgressBackup {
              dotEstimateSessions != null ||
              moreOrLessSessions != null ||
              makeTargetSessions != null ||
+             pinballRecallSessions != null ||
+             riverWatchSessions != null ||
+             spatialMatchSessions != null ||
+             noRepeatSessions != null ||
              garden != null ||
              progression != null ||
              additionAssessments != null,
@@ -1104,7 +1124,11 @@ final class ProgressBackup {
     Iterable<TileMergeSession>? tileMergeSessions,
     Iterable<DotEstimateSession>? dotEstimateSessions,
     Iterable<MoreOrLessSession>? moreOrLessSessions,
-    Iterable<MakeTargetSession>? makeTargetSessions, {
+    Iterable<MakeTargetSession>? makeTargetSessions,
+    Iterable<PinballRecallSession>? pinballRecallSessions,
+    Iterable<RiverWatchSession>? riverWatchSessions,
+    Iterable<SpatialMatchSession>? spatialMatchSessions,
+    Iterable<NoRepeatSession>? noRepeatSessions, {
     required bool scoped,
     this.garden,
     this.progression,
@@ -1540,6 +1564,18 @@ final class ProgressBackup {
        makeTargetSessions = makeTargetSessions == null
            ? null
            : List.unmodifiable(makeTargetSessions),
+       pinballRecallSessions = pinballRecallSessions == null
+           ? null
+           : List.unmodifiable(pinballRecallSessions),
+       riverWatchSessions = riverWatchSessions == null
+           ? null
+           : List.unmodifiable(riverWatchSessions),
+       spatialMatchSessions = spatialMatchSessions == null
+           ? null
+           : List.unmodifiable(spatialMatchSessions),
+       noRepeatSessions = noRepeatSessions == null
+           ? null
+           : List.unmodifiable(noRepeatSessions),
        symbolRecallSessions = symbolRecallSessions == null
            ? null
            : List.unmodifiable(symbolRecallSessions),
@@ -1884,6 +1920,10 @@ final class ProgressBackup {
     DotEstimateDeck.gameId,
     MoreOrLessDeck.gameId,
     MakeTargetDeck.gameId,
+    PinballRecallDeck.gameId,
+    RiverWatchDeck.gameId,
+    SpatialMatchDeck.gameId,
+    NoRepeatDeck.gameId,
   };
   static const supportedGames = {
     MemorySession.gameId,
@@ -2076,6 +2116,10 @@ final class ProgressBackup {
   final List<DotEstimateSession>? dotEstimateSessions;
   final List<MoreOrLessSession>? moreOrLessSessions;
   final List<MakeTargetSession>? makeTargetSessions;
+  final List<PinballRecallSession>? pinballRecallSessions;
+  final List<RiverWatchSession>? riverWatchSessions;
+  final List<SpatialMatchSession>? spatialMatchSessions;
+  final List<NoRepeatSession>? noRepeatSessions;
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
@@ -2278,6 +2322,10 @@ final class ProgressBackup {
     DotEstimateDeck.gameId: ?dotEstimateSessions,
     MoreOrLessDeck.gameId: ?moreOrLessSessions,
     MakeTargetDeck.gameId: ?makeTargetSessions,
+    PinballRecallDeck.gameId: ?pinballRecallSessions,
+    RiverWatchDeck.gameId: ?riverWatchSessions,
+    SpatialMatchDeck.gameId: ?spatialMatchSessions,
+    NoRepeatDeck.gameId: ?noRepeatSessions,
   };
 
   int get version => _referenceGames.keys.any(_expansionGames.contains)
@@ -2677,6 +2725,10 @@ final class ProgressBackup {
     final dotEstimateSessions = <DotEstimateSession>[];
     final moreOrLessSessions = <MoreOrLessSession>[];
     final makeTargetSessions = <MakeTargetSession>[];
+    final pinballRecallSessions = <PinballRecallSession>[];
+    final riverWatchSessions = <RiverWatchSession>[];
+    final spatialMatchSessions = <SpatialMatchSession>[];
+    final noRepeatSessions = <NoRepeatSession>[];
     for (final value in data) {
       if (value is! Map<String, dynamic> || !games.contains(value['game'])) {
         throw const FormatException('Backup row is outside the game scope.');
@@ -3422,6 +3474,22 @@ final class ProgressBackup {
         makeTargetSessions.add(MakeTargetSession.decode(value));
         continue;
       }
+      if (value['game'] == PinballRecallDeck.gameId) {
+        pinballRecallSessions.add(PinballRecallSession.decode(value));
+        continue;
+      }
+      if (value['game'] == RiverWatchDeck.gameId) {
+        riverWatchSessions.add(RiverWatchSession.decode(value));
+        continue;
+      }
+      if (value['game'] == SpatialMatchDeck.gameId) {
+        spatialMatchSessions.add(SpatialMatchSession.decode(value));
+        continue;
+      }
+      if (value['game'] == NoRepeatDeck.gameId) {
+        noRepeatSessions.add(NoRepeatSession.decode(value));
+        continue;
+      }
       final row = _record(value, {
         'game',
         'id',
@@ -3723,6 +3791,10 @@ final class ProgressBackup {
       games.contains(DotEstimateDeck.gameId) ? dotEstimateSessions : null,
       games.contains(MoreOrLessDeck.gameId) ? moreOrLessSessions : null,
       games.contains(MakeTargetDeck.gameId) ? makeTargetSessions : null,
+      games.contains(PinballRecallDeck.gameId) ? pinballRecallSessions : null,
+      games.contains(RiverWatchDeck.gameId) ? riverWatchSessions : null,
+      games.contains(SpatialMatchDeck.gameId) ? spatialMatchSessions : null,
+      games.contains(NoRepeatDeck.gameId) ? noRepeatSessions : null,
       scoped: scoped,
       garden: garden,
       progression: progression,

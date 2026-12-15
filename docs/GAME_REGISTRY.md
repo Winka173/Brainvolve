@@ -1249,3 +1249,23 @@ Owner-approved additions beyond the 155-game catalog (see CATALOG_EXPANSION.md).
 ### MAT24 Make 24
 
 - Four numbers and four calculations that use each number once; exactly one makes the target (10, or 24 on Standard and Advanced). Multiple choice rather than free building, checked with an independent evaluator. Validated over 900 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="mem21-pinball-recall"></a>
+### MEM21 Pinball Recall
+
+- Remember bumpers shown for a few seconds, then predict where a ball leaves the board after bouncing (at least two to four bounces); exits are checked by an independent tracer. Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="att16-river-watch"></a>
+### ATT16 River Watch
+
+- Things float past one at a time; say whether each has appeared before (a running recognition memory task with 6 to 12 kinds). Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="spd11-spatial-match"></a>
+### SPD11 Spatial Match
+
+- A shape flashes in a grid cell for 0.9 to 0.5 seconds, then a second appears; say whether it is in the same place regardless of shape. Untimed answers. Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.
+
+<a id="mem22-no-repeat"></a>
+### MEM22 No Repeat
+
+- Self-ordered pointing: treasures are reshuffled every turn; open one not opened before until each has been opened once (4 to 8 treasures). Validated over 3000 seeded decks in tests. Access: premium, locked. Not production accepted.

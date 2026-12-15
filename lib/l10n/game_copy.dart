@@ -180,6 +180,10 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.dotEstimate => copy.dotEstimateTitle,
     GameDefinition.moreOrLess => copy.moreOrLessTitle,
     GameDefinition.makeTarget => copy.makeTargetTitle,
+    GameDefinition.pinballRecall => copy.pinballRecallTitle,
+    GameDefinition.riverWatch => copy.riverWatchTitle,
+    GameDefinition.spatialMatch => copy.spatialMatchTitle,
+    GameDefinition.noRepeat => copy.noRepeatTitle,
   };
 
   String playLabel(AppLocalizations copy) => switch (this) {
@@ -360,6 +364,10 @@ extension LocalizedGameCopy on GameDefinition {
     GameDefinition.dotEstimate => copy.dotEstimatePlay,
     GameDefinition.moreOrLess => copy.moreOrLessPlay,
     GameDefinition.makeTarget => copy.makeTargetPlay,
+    GameDefinition.pinballRecall => copy.pinballRecallPlay,
+    GameDefinition.riverWatch => copy.riverWatchPlay,
+    GameDefinition.spatialMatch => copy.spatialMatchPlay,
+    GameDefinition.noRepeat => copy.noRepeatPlay,
   };
 }
 

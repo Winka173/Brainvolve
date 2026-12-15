@@ -1,5 +1,4 @@
 import 'package:cognivia/core/storage/memory_sql_store.dart';
-import 'package:cognivia/core/storage/progress_backup.dart';
 import 'package:cognivia/games/framework/game_definition.dart';
 import 'package:cognivia/games/math/dot_estimate_rules.dart';
 import 'package:cognivia/games/math/dot_estimate_screen.dart';
@@ -7,12 +6,11 @@ import 'package:cognivia/games/math/make_target_rules.dart';
 import 'package:cognivia/games/math/make_target_screen.dart';
 import 'package:cognivia/games/math/more_or_less_rules.dart';
 import 'package:cognivia/games/math/more_or_less_screen.dart';
-import 'package:cognivia/games/framework/choice_run.dart';
 import 'package:cognivia/games/math/quick_choice.dart';
-import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'support/quick_choice_checks.dart';
 
 /// Independent evaluator for the calculation text: brackets, then the
 /// four operations left to right inside each bracket level.
@@ -53,86 +51,6 @@ double _eval(String text) {
     return v;
   };
   return expr();
-}
-
-Future<void> _storage<S>({
-  required Future<S> Function(MemorySqlStore) start,
-  required Future<S> Function(MemorySqlStore, S, String, int) save,
-  required Future<S?> Function(MemorySqlStore) active,
-  required QuickChoiceRun Function(S) replay,
-  required Map<String, Object?> Function(S) row,
-  required int? Function(S) completed,
-  required GameDefinition game,
-}) async {
-  final source = MemorySqlStore(NativeDatabase.memory());
-  final target = MemorySqlStore(NativeDatabase.memory());
-  addTearDown(source.close);
-  addTearDown(target.close);
-  var s = await start(source);
-  s = await save(source, s, replay(s).puzzle.answerIndex.toRadixString(20), 20);
-  final checkpoint = s;
-  final backup = ProgressBackup.decode(
-    (await source.exportProgress()).encode(),
-  );
-  expect(backup.version, 18);
-  expect(backup.coversAllGames, isTrue);
-  await target.restoreProgress(backup, RestoreMode.merge);
-  s = (await active(target)) as S;
-  expect(row(s), row(checkpoint));
-  var ms = 30;
-  while (completed(s) == null) {
-    final run = replay(s);
-    s = await save(
-      target,
-      s,
-      run.reviewing
-          ? ChoiceRun.advanceAction
-          : run.puzzle.answerIndex.toRadixString(20),
-      ms += 3,
-    );
-  }
-  expect((await target.completedHistory(game: game)).entries.single.score, 100);
-}
-
-Future<void> _practice(
-  WidgetTester tester,
-  Widget screen,
-  QuickChoiceRun practice,
-  String Function(AppLocalizations, int) label,
-) async {
-  final semantics = tester.ensureSemantics();
-  await tester.binding.setSurfaceSize(const Size(320, 1800));
-  addTearDown(() => tester.binding.setSurfaceSize(null));
-  tester.platformDispatcher.textScaleFactorTestValue = 2;
-  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-  tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-  const locale = Locale('vi');
-  final copy = lookupAppLocalizations(locale);
-  await tester.pumpWidget(
-    MaterialApp(
-      locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      theme: ThemeData.dark(),
-      home: screen,
-    ),
-  );
-  await tester.pumpAndSettle();
-  final start = find.text(copy.tutorial);
-  await tester.ensureVisible(start);
-  await tester.tap(start);
-  await tester.pumpAndSettle();
-  final answer = find.widgetWithText(
-    OutlinedButton,
-    label(copy, practice.puzzle.answerIndex),
-  );
-  await tester.ensureVisible(answer);
-  await tester.tap(answer);
-  await tester.pump(const Duration(seconds: 3));
-  await tester.pumpAndSettle();
-  expect(find.text(copy.quickChoiceRight), findsOneWidget);
-  expect(tester.takeException(), isNull);
-  semantics.dispose();
 }
 
 void main() {
@@ -197,7 +115,7 @@ void main() {
   });
 
   test('snapshots restore and history scores for all three', () async {
-    await _storage(
+    await checkQuickStorage(
       start: (s) => s.startDotEstimate(seed: 9, tier: DotEstimateTier.starter),
       save: (s, x, a, ms) => s.saveDotEstimate(x, a, activeMs: ms),
       active: (s) => s.activeDotEstimate(),
@@ -206,7 +124,7 @@ void main() {
       completed: (x) => x.completedMs,
       game: GameDefinition.dotEstimate,
     );
-    await _storage(
+    await checkQuickStorage(
       start: (s) => s.startMoreOrLess(seed: 9, tier: MoreOrLessTier.starter),
       save: (s, x, a, ms) => s.saveMoreOrLess(x, a, activeMs: ms),
       active: (s) => s.activeMoreOrLess(),
@@ -215,7 +133,7 @@ void main() {
       completed: (x) => x.completedMs,
       game: GameDefinition.moreOrLess,
     );
-    await _storage(
+    await checkQuickStorage(
       start: (s) => s.startMakeTarget(seed: 9, tier: MakeTargetTier.starter),
       save: (s, x, a, ms) => s.saveMakeTarget(x, a, activeMs: ms),
       active: (s) => s.activeMakeTarget(),
@@ -230,7 +148,7 @@ void main() {
     final store = MemorySqlStore(NativeDatabase.memory());
     addTearDown(store.close);
     final run = QuickChoiceRun(DotEstimateDeck.practice().questions);
-    await _practice(
+    await checkQuickPractice(
       tester,
       DotEstimateScreen(initialSeed: 61, store: store),
       run,
@@ -242,7 +160,7 @@ void main() {
     final store = MemorySqlStore(NativeDatabase.memory());
     addTearDown(store.close);
     final run = QuickChoiceRun(MoreOrLessDeck.practice().questions);
-    await _practice(
+    await checkQuickPractice(
       tester,
       MoreOrLessScreen(initialSeed: 61, store: store),
       run,
@@ -255,7 +173,7 @@ void main() {
     final store = MemorySqlStore(NativeDatabase.memory());
     addTearDown(store.close);
     final run = QuickChoiceRun(MakeTargetDeck.practice().questions);
-    await _practice(
+    await checkQuickPractice(
       tester,
       MakeTargetScreen(initialSeed: 61, store: store),
       run,

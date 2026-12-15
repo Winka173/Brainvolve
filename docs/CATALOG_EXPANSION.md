@@ -26,3 +26,7 @@ The owner approved growing the catalog past the 155 games in `COGNIVIA_MASTER_PR
 | MAT22 Dot Estimate | Math |
 | MAT23 More or Less | Math |
 | MAT24 Make 24 | Math |
+| MEM21 Pinball Recall | Memory |
+| ATT16 River Watch | Attention |
+| SPD11 Spatial Match | Speed |
+| MEM22 No Repeat | Memory |

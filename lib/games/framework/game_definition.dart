@@ -176,6 +176,10 @@ import '../math/tile_merge_rules.dart';
 import '../math/dot_estimate_rules.dart';
 import '../math/more_or_less_rules.dart';
 import '../math/make_target_rules.dart';
+import '../memory/pinball_recall_rules.dart';
+import '../attention/river_watch_rules.dart';
+import '../speed/spatial_match_rules.dart';
+import '../memory/no_repeat_rules.dart';
 
 enum SkillAxis {
   memory,
@@ -2028,6 +2032,46 @@ enum GameDefinition {
     secondary: {SkillAxis.problemSolving},
     generatorVersion: MakeTargetDeck.generatorVersion,
     scoreVersion: makeTargetScoreVersion,
+    cues: {GameCue.shape},
+    dailyTraining: false,
+  ),
+  pinballRecall(
+    PinballRecallDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.memory,
+    secondary: {SkillAxis.spatial},
+    generatorVersion: PinballRecallDeck.generatorVersion,
+    scoreVersion: pinballRecallScoreVersion,
+    cues: {GameCue.shape},
+    dailyTraining: false,
+  ),
+  riverWatch(
+    RiverWatchDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.attention,
+    secondary: {SkillAxis.memory},
+    generatorVersion: RiverWatchDeck.generatorVersion,
+    scoreVersion: riverWatchScoreVersion,
+    cues: {GameCue.shape},
+    dailyTraining: false,
+  ),
+  spatialMatch(
+    SpatialMatchDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.speed,
+    secondary: {SkillAxis.spatial},
+    generatorVersion: SpatialMatchDeck.generatorVersion,
+    scoreVersion: spatialMatchScoreVersion,
+    cues: {GameCue.shape},
+    dailyTraining: false,
+  ),
+  noRepeat(
+    NoRepeatDeck.gameId,
+    access: GameAccess.premium,
+    primary: SkillAxis.memory,
+    secondary: {SkillAxis.attention},
+    generatorVersion: NoRepeatDeck.generatorVersion,
+    scoreVersion: noRepeatScoreVersion,
     cues: {GameCue.shape},
     dailyTraining: false,
   );

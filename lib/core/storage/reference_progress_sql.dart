@@ -1150,6 +1150,30 @@ final _makeTargetSessions = _ReferenceSessions(
   const MakeTargetConflict(),
 );
 
+final _pinballRecallSessions = _ReferenceSessions(
+  PinballRecallDeck.gameId,
+  PinballRecallSession.decode,
+  const PinballRecallConflict(),
+);
+
+final _riverWatchSessions = _ReferenceSessions(
+  RiverWatchDeck.gameId,
+  RiverWatchSession.decode,
+  const RiverWatchConflict(),
+);
+
+final _spatialMatchSessions = _ReferenceSessions(
+  SpatialMatchDeck.gameId,
+  SpatialMatchSession.decode,
+  const SpatialMatchConflict(),
+);
+
+final _noRepeatSessions = _ReferenceSessions(
+  NoRepeatDeck.gameId,
+  NoRepeatSession.decode,
+  const NoRepeatConflict(),
+);
+
 final _symbolRecalls = _ReferenceSessions(
   SymbolRecallDeck.gameId,
   SymbolRecallSession.decode,

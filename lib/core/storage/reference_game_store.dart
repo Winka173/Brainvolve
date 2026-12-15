@@ -9099,6 +9099,230 @@ mixin _ReferenceGameStore
       _transaction((db) => _makeTargetSessions.discard(db, session));
 
   @override
+  Future<PinballRecallSession?> activePinballRecall() async =>
+      _pinballRecallSessions.active(await _connect());
+
+  @override
+  Future<PinballRecallSession?> latestPinballRecall() async =>
+      _pinballRecallSessions.latest(await _connect());
+
+  @override
+  Future<PinballRecallSession> startPinballRecall({
+    required int seed,
+    required PinballRecallTier tier,
+  }) => _transaction(
+    (db) => _pinballRecallSessions.begin(
+      db,
+      (id) => PinballRecallSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<PinballRecallSession> savePinballRecall(
+    PinballRecallSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _pinballRecallSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<PinballRecallSession> savePinballRecallTime(
+    PinballRecallSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _pinballRecallSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardPinballRecall(PinballRecallSession session) =>
+      _transaction((db) => _pinballRecallSessions.discard(db, session));
+
+  @override
+  Future<RiverWatchSession?> activeRiverWatch() async =>
+      _riverWatchSessions.active(await _connect());
+
+  @override
+  Future<RiverWatchSession?> latestRiverWatch() async =>
+      _riverWatchSessions.latest(await _connect());
+
+  @override
+  Future<RiverWatchSession> startRiverWatch({
+    required int seed,
+    required RiverWatchTier tier,
+  }) => _transaction(
+    (db) => _riverWatchSessions.begin(
+      db,
+      (id) => RiverWatchSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<RiverWatchSession> saveRiverWatch(
+    RiverWatchSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _riverWatchSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<RiverWatchSession> saveRiverWatchTime(
+    RiverWatchSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _riverWatchSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardRiverWatch(RiverWatchSession session) =>
+      _transaction((db) => _riverWatchSessions.discard(db, session));
+
+  @override
+  Future<SpatialMatchSession?> activeSpatialMatch() async =>
+      _spatialMatchSessions.active(await _connect());
+
+  @override
+  Future<SpatialMatchSession?> latestSpatialMatch() async =>
+      _spatialMatchSessions.latest(await _connect());
+
+  @override
+  Future<SpatialMatchSession> startSpatialMatch({
+    required int seed,
+    required SpatialMatchTier tier,
+  }) => _transaction(
+    (db) => _spatialMatchSessions.begin(
+      db,
+      (id) => SpatialMatchSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<SpatialMatchSession> saveSpatialMatch(
+    SpatialMatchSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _spatialMatchSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<SpatialMatchSession> saveSpatialMatchTime(
+    SpatialMatchSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _spatialMatchSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardSpatialMatch(SpatialMatchSession session) =>
+      _transaction((db) => _spatialMatchSessions.discard(db, session));
+
+  @override
+  Future<NoRepeatSession?> activeNoRepeat() async =>
+      _noRepeatSessions.active(await _connect());
+
+  @override
+  Future<NoRepeatSession?> latestNoRepeat() async =>
+      _noRepeatSessions.latest(await _connect());
+
+  @override
+  Future<NoRepeatSession> startNoRepeat({
+    required int seed,
+    required NoRepeatTier tier,
+  }) => _transaction(
+    (db) => _noRepeatSessions.begin(
+      db,
+      (id) => NoRepeatSession(
+        id: id,
+        seed: seed,
+        tier: tier,
+        actions: '',
+        activeMs: 0,
+      ),
+    ),
+  );
+
+  @override
+  Future<NoRepeatSession> saveNoRepeat(
+    NoRepeatSession previous,
+    String action, {
+    required int activeMs,
+  }) {
+    final next = previous.advance(
+      action,
+      DateTime.now().millisecondsSinceEpoch,
+      activeMs,
+    );
+    return _transaction(
+      (db) => _noRepeatSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<NoRepeatSession> saveNoRepeatTime(
+    NoRepeatSession previous,
+    int activeMs,
+  ) {
+    final next = previous.withActiveTime(activeMs);
+    return _transaction(
+      (db) => _noRepeatSessions.save(db, previous, next, next.isPrefixOf),
+    );
+  }
+
+  @override
+  Future<void> discardNoRepeat(NoRepeatSession session) =>
+      _transaction((db) => _noRepeatSessions.discard(db, session));
+
+  @override
   Future<SoundMemorySession?> activeSoundMemory() async =>
       _soundMemories.active(await _connect());
 
