@@ -43,7 +43,12 @@ def main():
             prompt = (folder / "prompt.txt").read_text(encoding="utf-8")
             task = "TASK: Write only these files (others are already done): " + ", ".join(
                 f"{n}.txt" for n in missing) + ". Use the sizes from the earlier task: "
-            prompt = re.sub(r"TASK: ", task, prompt, count=1)
+            marker = "Use the sizes from the earlier task: "
+            start = prompt.index("TASK: ")
+            rest = prompt[start + len("TASK: "):]
+            if marker in rest:
+                rest = rest[rest.rindex(marker) + len(marker):]
+            prompt = prompt[:start] + task + rest
             (folder / "prompt.txt").write_text(prompt, encoding="utf-8")
             narrowed += 1
     for folder in sorted((ROOT / "build/l10n-jobs").glob("*/*")):

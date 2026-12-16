@@ -621,6 +621,68 @@ a punctuation mark used to end a question | question mark | apostrophe, hyphen, 
 a word that names an action | sprint | carpet, cheerful, softly
 a word that describes a texture | velvety | yesterday, enormous, yellow
 ''',
+  'clues': r'''
+The hikers were exhausted after climbing all day and fell asleep at once. What does "exhausted" mean? | very tired | very hungry, very happy, very lost
+The cottage was cosy, with a warm fire and soft cushions. What does "cosy" mean? | warm and comfortable | cold and empty, large and noisy, old and broken
+The puppy was so inquisitive that it sniffed every corner of the room. What does "inquisitive" mean? | curious | sleepy, angry, frightened
+The silence in the library was absolute; not a single page rustled. What does "absolute" mean? | complete | partial, noisy, brief
+The crowd was jubilant when the home team scored in the last minute. What does "jubilant" mean? | full of joy | very tired, very angry, quite bored
+He gave a feeble wave because he was still weak from the flu. What does "feeble" mean? | weak | cheerful, rude, quick
+The river was so shallow that we could walk across it. What does "shallow" mean? | not deep | very wide, very cold, very fast
+The baker's bread was famous for its crisp golden crust. What does "crisp" mean? | firm and crunchy | soft and soggy, wet and cold, burnt and black
+After the storm the beach was littered with seaweed and driftwood. What does "littered" mean? | covered untidily | cleaned carefully, painted brightly, flooded deeply
+The old map was so fragile that it tore when he unfolded it. What does "fragile" mean? | easily damaged | very heavy, brightly coloured, completely new
+She spoke in a hushed voice so she would not wake the baby. What does "hushed" mean? | quiet | angry, shrill, cheerful
+The vast desert stretched in every direction as far as we could see. What does "vast" mean? | very large | very hot, very dry, very small
+The soup was so bland that we added pepper and herbs. What does "bland" mean? | without much flavour | too salty, very spicy, too sweet
+The cat was wary of the new dog and kept its distance. What does "wary" mean? | cautious | friendly, playful, hungry
+The children were drenched after playing in the rain. What does "drenched" mean? | completely wet | very muddy, very cold, very tired
+The mountain path was steep, so we climbed slowly. What does "steep" mean? | rising sharply | very flat, very narrow, very smooth
+The museum had a rare stamp that only a few people had ever seen. What does "rare" mean? | not common | very cheap, very large, very new
+The magician's trick left the audience baffled. What does "baffled" mean? | confused | delighted, frightened, bored
+His handwriting was so legible that everyone could read it easily. What does "legible" mean? | easy to read | very small, very messy, very slow
+The garden was overgrown because nobody had cut the grass for months. What does "overgrown" mean? | covered with wild plants | neatly trimmed, freshly planted, completely dry
+The sky grew gloomy as dark clouds rolled in. What does "gloomy" mean? | dark and dull | bright and clear, warm and sunny, pink and gold
+The teacher was patient and explained the sum three times. What does "patient" mean? | calm and willing to wait | quick and rushed, strict and loud, bored and tired
+The thief crept stealthily past the sleeping guard. What does "stealthily" mean? | quietly and secretly | loudly and openly, quickly and clumsily, happily and proudly
+The rope was taut, pulled tight between the two posts. What does "taut" mean? | stretched tight | loose and slack, broken in two, wet and heavy
+The kitten looked forlorn sitting alone in the rain. What does "forlorn" mean? | sad and lonely | happy and playful, warm and dry, angry and loud
+The village was remote, hours away from the nearest town. What does "remote" mean? | far away | very busy, very modern, very large
+She was frugal and saved most of the money she earned. What does "frugal" mean? | careful with money | wasteful, generous, careless
+The water in the bay was tranquil, without a single wave. What does "tranquil" mean? | calm and peaceful | rough and stormy, muddy and dark, icy and cold
+His story was so absurd that everyone burst out laughing. What does "absurd" mean? | silly and unreasonable | sad and serious, short and simple, true and sensible
+The athlete was agile, jumping over every hurdle with ease. What does "agile" mean? | able to move quickly and easily | slow and heavy, tired and weak, tall and thin
+The baby's cheeks were plump and rosy. What does "plump" mean? | pleasantly round | thin and pale, cold and hard, rough and dry
+The noise from the building site was constant all day. What does "constant" mean? | never stopping | very quiet, very rare, very short
+The explorer was determined to reach the summit despite the snow. What does "determined" mean? | firmly decided | very unsure, very lazy, very scared
+The meal was so scrumptious that we asked for second helpings. What does "scrumptious" mean? | delicious | disgusting, tiny, cold
+The road was congested with cars, buses and lorries. What does "congested" mean? | blocked and crowded | empty and quiet, wide and smooth, wet and slippery
+The lake was murky after the storm stirred up the mud. What does "murky" mean? | dark and unclear | clear and blue, frozen solid, warm and still
+He was reluctant to leave the party because he was having fun. What does "reluctant" mean? | unwilling | eager, ready, happy
+The tower was immense, rising far above the other buildings. What does "immense" mean? | extremely large | very old, very short, very thin
+The coat was waterproof, so she stayed dry in the downpour. What does "waterproof" mean? | keeping water out | soaking up water, very light, very warm
+The puppy was timid and hid behind the sofa when visitors came. What does "timid" mean? | shy and easily frightened | bold and loud, tired and lazy, greedy and fast
+The fruit was ripe, soft and sweet, ready to eat. What does "ripe" mean? | fully grown and ready | green and hard, old and rotten, frozen and icy
+Her room was immaculate, with everything in its place. What does "immaculate" mean? | perfectly clean and tidy | messy and dusty, small and dark, cold and bare
+The traveller was famished after a day without food. What does "famished" mean? | very hungry | very thirsty, very sleepy, very rich
+The ancient temple had stood for more than two thousand years. What does "ancient" mean? | very old | very new, very tall, very small
+The sea was turbulent, tossing the little boat up and down. What does "turbulent" mean? | rough and violent | calm and flat, clear and shallow, warm and gentle
+She was elated to hear that she had passed every exam. What does "elated" mean? | very happy | very worried, very bored, very angry
+The path through the forest was dim even at midday. What does "dim" mean? | not bright | very wide, very noisy, very dry
+He gave a brief answer of only three words. What does "brief" mean? | short | long, loud, rude
+The cake was so dense that it sank to the bottom of the tin. What does "dense" mean? | thick and heavy | light and fluffy, thin and crisp, hollow and dry
+The town was deserted at night; not a soul was on the streets. What does "deserted" mean? | empty of people | very crowded, very bright, very noisy
+The glass vase was transparent, so we could see the flowers' stems. What does "transparent" mean? | see-through | coloured, cracked, heavy
+The dog was obedient and sat as soon as it was told. What does "obedient" mean? | doing what it is told | naughty, lazy, nervous
+The winter wind was bitter and stung our faces. What does "bitter" mean? | very cold and sharp | warm and gentle, wet and heavy, calm and still
+Her voice was hoarse after cheering at the match for hours. What does "hoarse" mean? | rough and low | high and clear, soft and sweet, loud and strong
+The kitten was mischievous and kept knocking things off the table. What does "mischievous" mean? | playfully naughty | sleepy and calm, sad and lonely, shy and quiet
+The castle walls were sturdy enough to survive many storms. What does "sturdy" mean? | strong and solid | weak and thin, old and crumbling, tall and narrow
+The fog was so thick that the road ahead was invisible. What does "invisible" mean? | impossible to see | very bright, very wet, very close
+The bakery was bustling with customers on Saturday morning. What does "bustling" mean? | busy and lively | quiet and empty, dark and closed, clean and tidy
+The task was tedious, sorting thousands of buttons by colour. What does "tedious" mean? | long and boring | exciting and quick, easy and fun, short and simple
+He was so courteous that he held the door for everyone. What does "courteous" mean? | polite | rude, clumsy, shy
+''',
   'definitions': r'''
 a set of connected shelves with steps for displaying potted plants at several levels | plant stand | window box, seed rack, hanging basket
 a long flat piece of wool or cloth worn around the neck for warmth | scarf | belt, cuff, mitten

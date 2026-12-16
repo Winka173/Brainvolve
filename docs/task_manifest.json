@@ -30,7 +30,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/context_clues_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan15-context-clues",
-      "generatorVersion": 3,
+      "generatorVersion": 4,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
