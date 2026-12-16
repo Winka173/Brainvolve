@@ -147,6 +147,20 @@ final class ChessPosition {
 
   bool mated(bool white) => inCheck(white) && legalMoves(white).isEmpty;
 
+  /// White first moves that force mate next move whatever black replies
+  /// (black must have a reply; immediate mates are excluded).
+  List<ChessMove> mateInTwoKeys() => [
+    for (final m in legalMoves(true))
+      if (() {
+        final after = play(m);
+        if (after.mated(false)) return false;
+        final replies = after.legalMoves(false);
+        if (replies.isEmpty) return false;
+        return replies.every((r) => after.play(r).matingMoves().isNotEmpty);
+      }())
+        m,
+  ];
+
   /// White moves that checkmate black.
   List<ChessMove> matingMoves() => [
     for (final m in legalMoves(true))
