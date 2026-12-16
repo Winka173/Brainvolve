@@ -8,7 +8,7 @@ void main() {
     for (final puzzles in [
       for (final l in WordLanguage.values) FourGroupsDeck.content(l),
     ]) {
-      expect(puzzles.length, greaterThanOrEqualTo(10));
+      expect(puzzles.length, greaterThanOrEqualTo(60));
       for (final puzzle in puzzles) {
         expect(puzzle, hasLength(4));
         final words = <String>[];

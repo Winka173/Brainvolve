@@ -1,6 +1,8 @@
 import '../framework/choice_run.dart';
 import '../framework/seeded_random.dart';
 import 'four_groups_content.dart';
+import 'four_groups_extra_en.dart';
+import 'four_groups_extra_vi.dart';
 import 'four_groups_more_en.dart';
 import 'four_groups_more_vi.dart';
 import 'word_builder_rules.dart';
@@ -57,9 +59,21 @@ final class FourGroupsDeck {
   final List<FourGroupsPuzzle> puzzles;
 
   static List<FourGroupsPuzzleContent> content(WordLanguage language) =>
-      language == WordLanguage.english
-      ? const [...fourGroupsEnglish, ...fourGroupsMoreEnglish]
-      : const [...fourGroupsVietnamese, ...fourGroupsMoreVietnamese];
+      _content[language] ??= List.unmodifiable(
+        language == WordLanguage.english
+            ? [
+                ...fourGroupsEnglish,
+                ...fourGroupsMoreEnglish,
+                ...parseFourGroups(fourGroupsExtraEnglish),
+              ]
+            : [
+                ...fourGroupsVietnamese,
+                ...fourGroupsMoreVietnamese,
+                ...parseFourGroups(fourGroupsExtraVietnamese),
+              ],
+      );
+
+  static final _content = <WordLanguage, List<FourGroupsPuzzleContent>>{};
 
   static List<FourGroupsPuzzle> _generate(
     int seed,
