@@ -62,7 +62,7 @@ final class StoryRecallDeck {
       ]);
 
   static const gameId = 'MEM14';
-  static const generatorVersion = 1;
+  static const generatorVersion = 2;
   static const maxSeed = SeededRandom.maxSeed;
 
   final WordLanguage language;

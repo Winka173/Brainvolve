@@ -1,0 +1,42 @@
+# Chủ nhật nào bà cũng nấu một nồi chè đỗ đen. Cả nhà ăn chè sau bữa trưa và để phần cho bác hàng xóm.
+Bà nấu chè gì? | chè đỗ đen | chè bưởi, chè sen, chè ngô
+Cả nhà ăn chè khi nào? | sau bữa trưa | trước bữa sáng, buổi tối, nửa đêm
+# Lớp 4A trồng mười cây phượng quanh sân trường. Mỗi tổ chăm sóc hai cây và tưới nước vào sáng thứ hai.
+Lớp 4A trồng bao nhiêu cây phượng? | mười | năm, hai mươi, ba
+Mỗi tổ chăm sóc mấy cây? | hai | một, bốn, mười
+# Chiếc xe buýt số 9 chạy từ bến xe đến chợ lớn. Xe có màu xanh lá và chuyến đầu tiên khởi hành lúc năm giờ sáng.
+Xe buýt số 9 có màu gì? | xanh lá | đỏ, vàng, trắng
+Chuyến đầu tiên khởi hành lúc mấy giờ? | năm giờ sáng | sáu giờ sáng, bảy giờ tối, giữa trưa
+# Nam nuôi một chú chó tên là Mực. Mỗi chiều, Nam dắt Mực ra bờ sông chơi rồi về nhà trước khi trời tối.
+Chú chó của Nam tên là gì? | Mực | Vàng, Bông, Lu
+Nam dắt chó đi chơi ở đâu? | bờ sông | công viên, chợ, sân trường
+# Thư viện trường mở cửa từ bảy giờ sáng đến bốn giờ chiều. Mỗi bạn được mượn tối đa ba quyển sách trong một tuần.
+Mỗi bạn được mượn tối đa mấy quyển sách? | ba | một, năm, mười
+Thư viện trường đóng cửa lúc mấy giờ? | bốn giờ chiều | bảy giờ sáng, mười giờ tối, giữa trưa
+# Mẹ mua một giỏ cam ở chợ Đồng Xuân. Về nhà, mẹ vắt cam lấy nước cho cả nhà uống.
+Mẹ mua giỏ gì? | cam | táo, xoài, nho
+Mẹ mua ở chợ nào? | chợ Đồng Xuân | chợ Bến Thành, chợ Hàn, chợ Cái Răng
+# Ông Tư có một mảnh vườn trồng rau cải và hành lá. Sáng nào ông cũng ra vườn nhổ cỏ và bắt sâu.
+Ông Tư trồng những rau gì? | rau cải và hành lá | rau muống và mồng tơi, cà chua và ớt, bí và mướp
+Sáng nào ông cũng làm gì? | nhổ cỏ và bắt sâu | tưới hoa, cho gà ăn, đi chợ
+# Tối thứ bảy, cả nhà Linh đi xem múa rối nước. Buổi diễn kéo dài một tiếng và có tiết mục rồng phun nước.
+Cả nhà Linh đi xem gì? | múa rối nước | xiếc, phim, ca nhạc
+Buổi diễn kéo dài bao lâu? | một tiếng | hai tiếng, nửa tiếng, cả ngày
+# Chiếc diều của Tuấn làm bằng giấy màu đỏ. Tuấn thả diều trên đê vào những chiều có gió.
+Chiếc diều làm bằng gì? | giấy màu đỏ | vải xanh, nhựa trắng, lá chuối
+Tuấn thả diều ở đâu? | trên đê | trên mái nhà, trong lớp, ngoài chợ
+# Năm nay mùa đông đến sớm. Đầu tháng mười một, gió mùa đông bắc tràn về và nhiệt độ giảm xuống mười lăm độ.
+Gió mùa về vào lúc nào? | đầu tháng mười một | cuối tháng tám, giữa tháng năm, đầu tháng hai
+Nhiệt độ giảm xuống bao nhiêu độ? | mười lăm độ | ba mươi độ, năm độ, hai mươi lăm độ
+# Hoa được bố tặng một chiếc xe đạp nhân dịp sinh nhật. Chiếc xe màu hồng và có một cái giỏ nhỏ phía trước.
+Hoa được tặng xe đạp nhân dịp gì? | sinh nhật | Tết, Trung thu, khai giảng
+Chiếc xe có thêm thứ gì? | cái giỏ | cái chuông vàng, cái ô, cái đèn lớn
+# Trên đảo Lý Sơn, người dân trồng rất nhiều tỏi. Tỏi được phơi khô dưới nắng rồi bán đi khắp nơi.
+Người dân trên đảo trồng gì? | tỏi | lúa, chè, cà phê
+Tỏi được phơi ở đâu? | dưới nắng | trong bếp, trong tủ lạnh, dưới mưa
+# Mỗi sáng, bác bảo vệ mở cổng trường lúc sáu giờ rưỡi. Bác còn quét lá trong sân trước khi học sinh đến.
+Bác bảo vệ mở cổng lúc mấy giờ? | sáu giờ rưỡi | bảy giờ, năm giờ, tám giờ rưỡi
+Bác quét gì trong sân? | lá | rác giấy, cát, tuyết
+# Chuyến tàu hỏa từ Hà Nội vào Huế chạy dọc bờ biển miền Trung. Trên đường đi, tàu dừng ở ga Vinh khoảng mười phút.
+Tàu dừng ở ga nào? | ga Vinh | ga Sài Gòn, ga Đà Lạt, ga Lào Cai
+Tàu chạy dọc theo đâu? | bờ biển miền Trung | biên giới phía Bắc, dãy núi phía Tây, đồng bằng sông Cửu Long

@@ -167,6 +167,58 @@ ngư dân | biển cả
 kế toán | văn phòng
 thợ làm bánh | lò bánh
 ''',
+  'brevity': r'''
+Bà kể *lại chuyện cổ tích cho cháu nghe
+Mẹ đi chợ *mua từ sáng sớm
+Bạn Nam chạy *nhanh nhanh về đích
+Em bé ngủ *rất say trong nôi
+Chú mèo nằm *yên lặng im bên cửa sổ
+Cả lớp *cùng đồng thanh hát vang
+Ông tưới *nước cho cây mỗi chiều
+Bố đọc báo *xem sau bữa sáng
+Cô giáo *mỉm cười tươi với chúng em
+Những chú chim hót líu lo *ở trên cành
+Chiếc lá rơi *rụng xuống mặt đất
+Em giúp mẹ *làm quét nhà
+Bé tập *bước đi từng bước
+Mẹ nấu *một nồi canh rất ngon
+Trời đổ *xuống mưa rất to
+Chúng em xếp hàng *thẳng ngay ngắn chào cờ
+Anh trai *tôi em đá bóng rất giỏi
+Bạn Lan *vui mừng rỡ khi được khen
+Cả nhà quây quần bên *cạnh mâm cơm
+Bà hái *lấy rau ngoài vườn
+Chú chó vẫy *cái đuôi mừng chủ
+Những bông hoa *đang nở rộ vào mùa xuân
+Em làm *xong bài tập trước khi đi ngủ
+Đàn cò bay *trở về tổ khi chiều xuống
+Ông chơi cờ tướng *cùng với bạn già
+Bé Na *thì rất thích vẽ tranh
+Mặt trời mọc *lên ở đằng đông
+Mưa rơi *rất lộp độp trên mái tôn
+Các bạn nhỏ thả *những diều trên đê
+Mẹ cắm *một bình hoa thật đẹp
+Bác sĩ khám *bệnh cho bà rất kỹ
+Em tặng *cho mẹ một bông hoa hồng
+Chú bộ đội *đang canh gác nơi biên giới
+Cây bàng tỏa bóng mát *rượi cho sân trường
+Cả lớp đi *đến tham quan bảo tàng
+Gió thổi rì rào qua *những rặng tre
+Em *đi đánh răng trước khi ngủ
+Những con thuyền ra khơi *để đánh cá
+Bạn Minh đọc *quyển sách ở thư viện
+Ông mặt trời lặn *xuống sau rặng núi
+Bố dạy em *tập bơi ở hồ bơi
+Cô phát *ra phần thưởng cho học sinh giỏi
+Bạn Hoa giúp *đỡ bà cụ qua đường
+Những ngôi sao lấp lánh *sáng trên trời đêm
+Chim én bay *trở về báo hiệu mùa xuân
+Em học *chơi đàn piano mỗi tối thứ bảy
+Gia đình em *cùng ăn cơm cùng nhau
+Chiếc xe buýt dừng *lại ở bến
+Dòng sông uốn *cong quanh ngôi làng nhỏ
+Cô bé mặc *vào chiếc váy hồng
+''',
   'categories': r'''
 một loại hoa quả nhiệt đới | quả xoài | củ cải, cái thìa, dòng suối
 một loài thú sống dưới nước | cá heo | con hổ, con dê, con gà
@@ -1822,6 +1874,112 @@ Thứ màu cam: cà rốt, quả cam, bí đỏ, hoàng hôn
 Thứ màu hồng: hoa đào, kẹo bông, má đỏ, tôm luộc
 Thứ màu xám: tro, mây mưa, chuột, xi măng
 ''',
+  'inferences': r'''
+# Hoa vội cất sách vở, đội mũ và chạy ra cổng khi nghe tiếng trống.
+Hoa sắp làm gì? | đi về nhà | vào lớp học, đi ngủ, nấu cơm | chạy ra cổng
+Tiếng trống báo hiệu điều gì? | tan học | vào lớp, giờ ăn trưa, lễ hội | nghe tiếng trống
+# Bà đeo kính, cầm kim chỉ và ngồi bên cửa sổ với chiếc áo rách.
+Bà sắp làm gì? | khâu áo | giặt áo, nấu ăn, đi chợ | cầm kim chỉ
+Vì sao bà đeo kính? | để nhìn rõ | để che nắng, để đẹp, để đi bơi | đeo kính
+# Đường phố ướt nhẹp, những vũng nước còn đọng và mọi người cụp ô lại.
+Trời vừa như thế nào? | vừa tạnh mưa | đang nắng gắt, đang có tuyết, đang có bão | cụp ô lại
+Đường phố có khô không? | không | có, rất khô, khô nứt | ướt nhẹp
+# Nam ôm bụng, nhìn đồng hồ rồi chạy xuống bếp hỏi mẹ khi nào có cơm.
+Nam đang cảm thấy thế nào? | đói bụng | buồn ngủ, no căng, mệt mỏi | hỏi mẹ khi nào có cơm
+Nam có muốn ăn không? | có | không, đã ăn rồi, đang ăn | khi nào có cơm
+# Cô bé đứng trên bục, tay cầm giấy khen, mặt đỏ ửng và mỉm cười.
+Cô bé vừa được gì? | được khen | bị phạt, bị ốm, bị lạc | cầm giấy khen
+Cô bé cảm thấy thế nào? | vui và ngượng | tức giận, buồn bã, sợ hãi | mặt đỏ ửng và mỉm cười
+# Ông tắt ti vi, vươn vai, ngáp dài rồi đi về phía phòng ngủ.
+Ông sắp làm gì? | đi ngủ | đi chợ, đi làm, nấu cơm | đi về phía phòng ngủ
+Ông có buồn ngủ không? | có | không, rất tỉnh, vừa dậy | ngáp dài
+# Cả sân trường im lặng, các bạn đứng nghiêm và nhìn lên lá cờ đỏ.
+Mọi người đang làm gì? | chào cờ | ra chơi, tan học, ăn trưa | nhìn lên lá cờ đỏ
+Không khí như thế nào? | trang nghiêm | ồn ào, vui nhộn, hỗn loạn | im lặng
+# Bếp có mùi khét, mẹ vội tắt bếp và mở cửa sổ cho thoáng.
+Chuyện gì vừa xảy ra? | thức ăn bị cháy | trời mưa, có khách đến, mất điện | mùi khét
+Mẹ mở cửa sổ để làm gì? | cho bay mùi | để ngắm cảnh, để đón khách, để phơi đồ | cho thoáng
+# Chú Ba mặc áo mưa, đội nón và dắt xe ra khỏi nhà dưới trời âm u.
+Chú Ba nghĩ trời sẽ thế nào? | sắp mưa | nắng to, có tuyết, rất nóng | mặc áo mưa
+Chú Ba sắp làm gì? | đi ra ngoài | đi ngủ, nấu cơm, xem phim | dắt xe ra khỏi nhà
+# Lan nhìn mãi chiếc váy trong cửa hàng nhưng lắc đầu khi thấy giá tiền.
+Lan có thích chiếc váy không? | có | không, ghét lắm, chưa thấy | nhìn mãi chiếc váy
+Vì sao Lan không mua? | váy quá đắt | váy quá to, váy bị rách, cửa hàng đóng cửa | thấy giá tiền
+# Bé Bin cầm xẻng nhựa, xô nhỏ và chạy về phía bãi cát cạnh biển.
+Bé Bin sắp làm gì? | chơi cát | đi học, đi ngủ, ăn cơm | xẻng nhựa
+Bé Bin đang ở đâu? | ở biển | ở trường, ở chợ, ở rừng | bãi cát cạnh biển
+# Ông bà nội treo câu đối đỏ, bày mâm ngũ quả và cắm cành đào.
+Gia đình đang chuẩn bị gì? | đón Tết | Trung thu, sinh nhật, đám cưới | cắm cành đào
+Lúc này là mùa nào? | mùa xuân | mùa hè, mùa thu, mùa đông | cành đào
+# Cả đội reo hò, ôm nhau nhảy cẫng lên khi trọng tài thổi còi kết thúc trận đấu.
+Đội ấy đã thắng hay thua? | thắng | thua, hòa, bỏ cuộc | reo hò
+Trận đấu đã kết thúc chưa? | rồi | chưa, mới bắt đầu, đang nghỉ | thổi còi kết thúc trận đấu
+# Mai đặt bát cơm và đĩa cá xuống sàn rồi gọi chú mèo lại gần.
+Mai định làm gì? | cho mèo ăn | tắm cho mèo, đuổi mèo đi, vẽ con mèo | gọi chú mèo lại gần
+Bát cơm dành cho ai? | chú mèo | Mai, mẹ Mai, khách | đặt bát cơm và đĩa cá xuống sàn
+''',
+  'sentences': r'''
+bà ngoại / kể chuyện cổ tích / cho cháu / nghe
+mẹ em / đi chợ / từ sáng sớm || từ sáng sớm / mẹ em / đi chợ
+những chú chim / hót líu lo / trên cành cây
+cả lớp / chăm chú / nghe cô giảng bài
+bố em / đọc báo / sau bữa sáng || sau bữa sáng / bố em / đọc báo
+dòng sông / uốn quanh / ngôi làng nhỏ
+em bé / ngủ say / trong nôi
+chú mèo / nằm sưởi nắng / bên cửa sổ
+các bạn nhỏ / chơi kéo co / ngoài sân trường
+ông em / tưới cây / mỗi buổi chiều || mỗi buổi chiều / ông em / tưới cây
+cô giáo / khen / bạn Lan / chăm ngoan
+chúng em / trồng cây / trong vườn trường
+những bông hoa / nở rộ / vào mùa xuân || vào mùa xuân / những bông hoa / nở rộ
+anh trai em / đá bóng / rất giỏi
+chiếc thuyền / lướt nhẹ / trên mặt hồ
+mặt trời / mọc / ở đằng đông
+em / làm bài tập / trước khi đi ngủ || trước khi đi ngủ / em / làm bài tập
+bác nông dân / cày ruộng / bằng máy cày
+những đám mây / trôi / lững lờ / trên bầu trời
+gió / thổi / rì rào / qua rặng tre
+đàn cò trắng / bay / về tổ
+mẹ / nấu / một nồi canh chua / rất ngon
+em gái tôi / thích / vẽ tranh
+bà / ngồi / khâu áo / bên hiên nhà
+chú bộ đội / canh gác / nơi biên giới
+lũ trẻ / thả diều / trên đê
+cả nhà em / đi biển / vào mùa hè || vào mùa hè / cả nhà em / đi biển
+những quả xoài / chín vàng / trên cây
+người thợ / sửa / chiếc xe đạp / cho em
+trời / đổ mưa / rất to
+con gà trống / gáy / vang / mỗi sáng || mỗi sáng / con gà trống / gáy / vang
+bố / dạy em / bơi / ở hồ bơi
+chiếc lá vàng / rơi / xuống mặt đất
+em / giúp mẹ / quét nhà
+các cầu thủ / chạy / trên sân cỏ
+ông mặt trời / lặn / sau rặng núi || sau rặng núi / ông mặt trời / lặn
+cô bé / mặc / chiếc váy hồng
+những ngôi sao / lấp lánh / trên trời đêm
+chú chó / vẫy đuôi / mừng chủ
+bạn Minh / đọc sách / ở thư viện
+mẹ / mua / một bó hoa / để cắm
+gia đình em / ăn cơm / cùng nhau
+những con thuyền / ra khơi / đánh cá
+em / đánh răng / trước khi ngủ || trước khi ngủ / em / đánh răng
+bác sĩ / khám bệnh / cho bà
+học sinh / xếp hàng / chào cờ
+chiếc xe buýt / dừng / ở bến
+em / tặng mẹ / một bông hoa
+cây bàng / tỏa bóng mát / cho sân trường
+cơn gió / làm / lá cây / xào xạc
+bé / tập đi / từng bước
+ông / chơi cờ tướng / với bạn
+bà / hái rau / ngoài vườn
+cả lớp / đi tham quan / bảo tàng
+chim én / bay về / báo hiệu mùa xuân
+em / học / đàn piano / mỗi tối thứ bảy || mỗi tối thứ bảy / em / học / đàn piano
+dòng người / đi lại / tấp nập / trên phố
+những hạt mưa / rơi / lộp độp / trên mái tôn
+bạn Hoa / giúp / bà cụ / qua đường
+cô / phát / phần thưởng / cho học sinh giỏi
+''',
   'spellings': r'''
 rất vui mừng | sung sướng | xung sướng, sung xướng, xung xướng
 không còn gì | trống trơn | chống trơn, trống chơn, chống chơn
@@ -1892,6 +2050,163 @@ dòng nước lớn chảy ra biển | dòng sông | giòng sông, dòng xông, 
 bông hoa mới hé | nụ hoa | nữ hoa, nụ hoà, nủ hoa
 làm việc vất vả | cực nhọc | cựt nhọc, cực nhọt, cựt nhọt
 sự giúp đỡ lẫn nhau | đoàn kết | đoàng kết, đoàn kếc, đoàng kếc
+''',
+  'sprint': r'''
+# Chủ nhật nào bà cũng nấu một nồi chè đỗ đen. Cả nhà ăn chè sau bữa trưa và để phần cho bác hàng xóm.
+Bà nấu chè gì? | chè đỗ đen | chè bưởi, chè sen, chè ngô
+Cả nhà ăn chè khi nào? | sau bữa trưa | trước bữa sáng, buổi tối, nửa đêm
+# Lớp 4A trồng mười cây phượng quanh sân trường. Mỗi tổ chăm sóc hai cây và tưới nước vào sáng thứ hai.
+Lớp 4A trồng bao nhiêu cây phượng? | mười | năm, hai mươi, ba
+Mỗi tổ chăm sóc mấy cây? | hai | một, bốn, mười
+# Chiếc xe buýt số 9 chạy từ bến xe đến chợ lớn. Xe có màu xanh lá và chuyến đầu tiên khởi hành lúc năm giờ sáng.
+Xe buýt số 9 có màu gì? | xanh lá | đỏ, vàng, trắng
+Chuyến đầu tiên khởi hành lúc mấy giờ? | năm giờ sáng | sáu giờ sáng, bảy giờ tối, giữa trưa
+# Nam nuôi một chú chó tên là Mực. Mỗi chiều, Nam dắt Mực ra bờ sông chơi rồi về nhà trước khi trời tối.
+Chú chó của Nam tên là gì? | Mực | Vàng, Bông, Lu
+Nam dắt chó đi chơi ở đâu? | bờ sông | công viên, chợ, sân trường
+# Thư viện trường mở cửa từ bảy giờ sáng đến bốn giờ chiều. Mỗi bạn được mượn tối đa ba quyển sách trong một tuần.
+Mỗi bạn được mượn tối đa mấy quyển sách? | ba | một, năm, mười
+Thư viện trường đóng cửa lúc mấy giờ? | bốn giờ chiều | bảy giờ sáng, mười giờ tối, giữa trưa
+# Mẹ mua một giỏ cam ở chợ Đồng Xuân. Về nhà, mẹ vắt cam lấy nước cho cả nhà uống.
+Mẹ mua giỏ gì? | cam | táo, xoài, nho
+Mẹ mua ở chợ nào? | chợ Đồng Xuân | chợ Bến Thành, chợ Hàn, chợ Cái Răng
+# Ông Tư có một mảnh vườn trồng rau cải và hành lá. Sáng nào ông cũng ra vườn nhổ cỏ và bắt sâu.
+Ông Tư trồng những rau gì? | rau cải và hành lá | rau muống và mồng tơi, cà chua và ớt, bí và mướp
+Sáng nào ông cũng làm gì? | nhổ cỏ và bắt sâu | tưới hoa, cho gà ăn, đi chợ
+# Tối thứ bảy, cả nhà Linh đi xem múa rối nước. Buổi diễn kéo dài một tiếng và có tiết mục rồng phun nước.
+Cả nhà Linh đi xem gì? | múa rối nước | xiếc, phim, ca nhạc
+Buổi diễn kéo dài bao lâu? | một tiếng | hai tiếng, nửa tiếng, cả ngày
+# Chiếc diều của Tuấn làm bằng giấy màu đỏ. Tuấn thả diều trên đê vào những chiều có gió.
+Chiếc diều làm bằng gì? | giấy màu đỏ | vải xanh, nhựa trắng, lá chuối
+Tuấn thả diều ở đâu? | trên đê | trên mái nhà, trong lớp, ngoài chợ
+# Năm nay mùa đông đến sớm. Đầu tháng mười một, gió mùa đông bắc tràn về và nhiệt độ giảm xuống mười lăm độ.
+Gió mùa về vào lúc nào? | đầu tháng mười một | cuối tháng tám, giữa tháng năm, đầu tháng hai
+Nhiệt độ giảm xuống bao nhiêu độ? | mười lăm độ | ba mươi độ, năm độ, hai mươi lăm độ
+# Hoa được bố tặng một chiếc xe đạp nhân dịp sinh nhật. Chiếc xe màu hồng và có một cái giỏ nhỏ phía trước.
+Hoa được tặng xe đạp nhân dịp gì? | sinh nhật | Tết, Trung thu, khai giảng
+Chiếc xe có thêm thứ gì? | cái giỏ | cái chuông vàng, cái ô, cái đèn lớn
+# Trên đảo Lý Sơn, người dân trồng rất nhiều tỏi. Tỏi được phơi khô dưới nắng rồi bán đi khắp nơi.
+Người dân trên đảo trồng gì? | tỏi | lúa, chè, cà phê
+Tỏi được phơi ở đâu? | dưới nắng | trong bếp, trong tủ lạnh, dưới mưa
+# Mỗi sáng, bác bảo vệ mở cổng trường lúc sáu giờ rưỡi. Bác còn quét lá trong sân trước khi học sinh đến.
+Bác bảo vệ mở cổng lúc mấy giờ? | sáu giờ rưỡi | bảy giờ, năm giờ, tám giờ rưỡi
+Bác quét gì trong sân? | lá | rác giấy, cát, tuyết
+# Chuyến tàu hỏa từ Hà Nội vào Huế chạy dọc bờ biển miền Trung. Trên đường đi, tàu dừng ở ga Vinh khoảng mười phút.
+Tàu dừng ở ga nào? | ga Vinh | ga Sài Gòn, ga Đà Lạt, ga Lào Cai
+Tàu chạy dọc theo đâu? | bờ biển miền Trung | biên giới phía Bắc, dãy núi phía Tây, đồng bằng sông Cửu Long
+''',
+  'stories': r'''
+# Buổi sáng ở chợ quê
+> Sáng sớm, bà Hai gánh một thúng khoai lang ra chợ.
+> Bà ngồi bán dưới gốc cây đa đầu chợ.
+> Trước khi về, bà mua cho cháu một gói kẹo lạc.
+? Bà Hai gánh gì ra chợ? | khoai lang | sắn dây; ngô nếp; bí đỏ
+? Bà ngồi bán ở đâu? | gốc cây đa | mái hiên đình; cạnh giếng làng; bên bờ ao
+? Bà mua gì cho cháu? | kẹo lạc | bánh đa; quả na; kẹo dừa
+
+# Chiếc diều của Tí
+> Chiều thứ bảy, Tí cùng bố làm một con diều bằng giấy báo.
+> Hai bố con dán thêm một cái đuôi dài màu tím.
+> Tí thả diều trên bãi cỏ cạnh bờ đê.
+? Tí làm diều bằng gì? | giấy báo | vải dù; nilon trắng; lá chuối
+? Cái đuôi diều màu gì? | màu tím | màu xanh; màu đỏ; màu vàng
+? Tí thả diều ở đâu? | bãi cỏ cạnh bờ đê | sân thượng nhà; ngoài bãi biển; trong sân trường
+
+# Bữa cơm ngày mưa
+> Trời mưa suốt buổi chiều nên mẹ nấu một nồi canh cua.
+> Bố mang về một đĩa đậu phụ rán còn nóng.
+> Cả nhà ăn cơm xong thì cùng xem phim hoạt hình.
+? Mẹ nấu canh gì? | canh cua | canh chua; canh bí; canh rau muống
+? Bố mang về món gì? | đậu phụ rán | gà luộc; chả cá; nem rán
+? Ăn cơm xong cả nhà làm gì? | xem phim hoạt hình | đi dạo phố; chơi cờ tướng; đọc truyện tranh
+
+# Lớp học vẽ
+> Thứ tư, cô giáo cho cả lớp vẽ một bức tranh về mùa thu.
+> Lan dùng màu vàng cam để tô những chiếc lá rụng.
+> Bức tranh của Lan được dán lên bảng tin của lớp.
+? Cả lớp vẽ tranh về gì? | mùa thu | mùa xuân; biển cả; gia đình
+? Lan dùng màu gì tô lá? | màu vàng cam | màu xanh lá; màu tím; màu nâu
+? Bức tranh được dán ở đâu? | bảng tin của lớp | cửa phòng hiệu trưởng; tường thư viện; cửa sổ lớp
+
+# Chuyến đi thăm ông bà
+> Dịp hè, Minh về quê thăm ông bà bằng xe khách.
+> Ông dẫn Minh ra ao bắt cá rô.
+> Buổi tối, bà nướng ngô cho Minh ăn.
+? Minh về quê bằng gì? | xe khách | tàu hỏa; máy bay; xe máy
+? Ông dẫn Minh đi bắt gì? | cá rô | cua đồng; châu chấu; ốc ao
+? Buổi tối bà nướng gì? | ngô | khoai lang; bánh đa; thịt xiên
+
+# Chú mèo đi lạc
+> Sáng nay, chú mèo Mướp của nhà Hà bỗng biến mất.
+> Hà đi tìm khắp xóm và hỏi bác bán tạp hóa.
+> Cuối cùng, Mướp được tìm thấy đang ngủ trong thùng các tông sau bếp.
+? Chú mèo tên là gì? | Mướp | Mun; Mi; Bông
+? Hà hỏi ai? | bác bán tạp hóa | cô giáo; bác bảo vệ; chú đưa thư
+? Mướp ngủ ở đâu? | thùng các tông sau bếp | gầm giường; trên mái nhà; trong tủ quần áo
+
+# Ngày hội thể thao
+> Trường em tổ chức ngày hội thể thao vào sáng chủ nhật.
+> Lớp em giành giải nhất môn kéo co.
+> Mỗi bạn được thưởng một chiếc huy hiệu nhỏ.
+? Ngày hội diễn ra khi nào? | sáng chủ nhật | chiều thứ sáu; tối thứ bảy; sáng thứ hai
+? Lớp em giành giải nhất môn gì? | kéo co | nhảy dây; chạy tiếp sức; đá cầu
+? Mỗi bạn được thưởng gì? | một chiếc huy hiệu nhỏ | một quyển vở; một chiếc bút; một hộp bánh
+
+# Cây bưởi trong vườn
+> Ông trồng một cây bưởi ở góc vườn từ năm năm trước.
+> Năm nay, cây ra hoa trắng thơm ngát vào tháng ba.
+> Đến Trung thu, cả nhà hái được mười quả bưởi.
+? Cây bưởi được trồng ở đâu? | góc vườn | trước cổng; cạnh giếng; sau bếp
+? Cây ra hoa vào tháng mấy? | tháng ba | tháng tám; tháng mười; tháng chạp
+? Cả nhà hái được bao nhiêu quả? | mười quả | năm quả; hai mươi quả; ba quả
+
+# Buổi tham quan bảo tàng
+> Lớp 5B đi tham quan bảo tàng lịch sử vào thứ năm.
+> Các bạn được xem một chiếc trống đồng rất lớn.
+> Cuối buổi, cả lớp chụp ảnh trước cổng bảo tàng.
+? Lớp 5B tham quan bảo tàng gì? | bảo tàng lịch sử | bảo tàng mỹ thuật; bảo tàng dân tộc học; bảo tàng hải dương
+? Các bạn được xem vật gì? | trống đồng | thanh kiếm cổ; chiếc thuyền gỗ; bức tượng đá
+? Cả lớp chụp ảnh ở đâu? | trước cổng bảo tàng | trong sân trường; bên bờ hồ; trên xe buýt
+
+# Chiếc bánh sinh nhật
+> Hôm nay là sinh nhật lần thứ tám của bé Na.
+> Mẹ làm một chiếc bánh kem có hình con gấu.
+> Na thổi tắt tám ngọn nến và ước một điều thật đẹp.
+? Na tròn mấy tuổi? | tám | sáu; mười; năm
+? Bánh kem có hình gì? | con gấu | con thỏ; bông hoa; ngôi sao
+? Na thổi tắt mấy ngọn nến? | tám ngọn nến | năm ngọn nến; mười ngọn nến; ba ngọn nến
+
+# Người đưa thư
+> Mỗi sáng, chú Hùng đi xe máy màu xanh để đưa thư.
+> Chú mang đến nhà Lan một bưu thiếp từ Đà Lạt.
+> Lan mời chú một cốc nước chanh mát lạnh.
+? Chú Hùng đi xe máy màu gì? | màu xanh | màu đỏ; màu đen; màu trắng
+? Bưu thiếp được gửi từ đâu? | Đà Lạt | Hải Phòng; Cần Thơ; Nha Trang
+? Lan mời chú uống gì? | nước chanh | trà nóng; nước dừa; sữa đậu nành
+
+# Đêm Trung thu
+> Đêm rằm tháng tám, Bin rước một chiếc đèn ông sao màu đỏ.
+> Cả xóm tập trung ở sân đình để xem múa lân.
+> Bà chia cho mỗi cháu một miếng bánh nướng nhân thập cẩm.
+? Bin rước đèn gì? | đèn ông sao | đèn kéo quân; đèn cá chép; đèn lồng giấy
+? Cả xóm tập trung ở đâu? | sân đình | sân trường; bờ sông; nhà văn hóa
+? Bà chia cho mỗi cháu gì? | bánh nướng | bánh dẻo; kẹo bông; quả bưởi
+
+# Bể cá của Huy
+> Huy được bố mua cho một bể cá nhỏ đặt trên bàn học.
+> Trong bể có ba con cá vàng và một cây rong xanh.
+> Mỗi tối, Huy cho cá ăn một nhúm thức ăn viên.
+? Bể cá đặt ở đâu? | trên bàn học | cạnh cửa sổ; trong phòng khách; dưới gầm cầu thang
+? Trong bể có mấy con cá vàng? | ba con cá vàng | hai con cá vàng; năm con cá vàng; một con cá vàng
+? Huy cho cá ăn gì? | thức ăn viên | cơm nguội; bánh mì; giun đất
+
+# Ngày đầu đi học
+> Sáng nay, Mai mặc bộ đồng phục mới để đi học lớp một.
+> Mẹ đưa Mai đến trường bằng xe đạp.
+> Cô giáo tặng Mai một chiếc bút chì có gắn tẩy.
+? Mai mặc gì đi học? | bộ đồng phục mới | áo dài trắng; váy hoa; áo len đỏ
+? Mẹ đưa Mai đến trường bằng gì? | xe đạp | xe máy; ô tô; xe buýt
+? Cô giáo tặng Mai gì? | bút chì | quyển vở; hộp màu; cục tẩy
 ''',
   'synonyms': r'''
 lo lắng, bồn chồn, thấp thỏm

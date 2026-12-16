@@ -59,7 +59,7 @@ final class SentenceOrderDeck {
   }
 
   static const gameId = 'LAN06';
-  static const generatorVersion = 3;
+  static const generatorVersion = 4;
   static const maxSeed = SeededRandom.maxSeed;
 
   final int seed;

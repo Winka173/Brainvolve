@@ -96,7 +96,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/reading_comprehension_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan09-reading-comprehension",
-      "generatorVersion": 2,
+      "generatorVersion": 3,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -107,7 +107,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/reading_sprint_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan08-reading-sprint",
-      "generatorVersion": 3,
+      "generatorVersion": 4,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -129,7 +129,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/sentence_order_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan06-sentence-order",
-      "generatorVersion": 3,
+      "generatorVersion": 4,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -1340,7 +1340,7 @@
       "productionAccepted": false,
       "source": "lib/games/memory/story_recall_screen.dart",
       "evidence": "GAME_REGISTRY.md#mem14-story-recall",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -1775,7 +1775,7 @@
       "expansion": true,
       "source": "lib/games/language/brevity_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan19-brevity",
-      "generatorVersion": 3,
+      "generatorVersion": 4,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000
     },

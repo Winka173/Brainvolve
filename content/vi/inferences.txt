@@ -1,0 +1,42 @@
+# Hoa vội cất sách vở, đội mũ và chạy ra cổng khi nghe tiếng trống.
+Hoa sắp làm gì? | đi về nhà | vào lớp học, đi ngủ, nấu cơm | chạy ra cổng
+Tiếng trống báo hiệu điều gì? | tan học | vào lớp, giờ ăn trưa, lễ hội | nghe tiếng trống
+# Bà đeo kính, cầm kim chỉ và ngồi bên cửa sổ với chiếc áo rách.
+Bà sắp làm gì? | khâu áo | giặt áo, nấu ăn, đi chợ | cầm kim chỉ
+Vì sao bà đeo kính? | để nhìn rõ | để che nắng, để đẹp, để đi bơi | đeo kính
+# Đường phố ướt nhẹp, những vũng nước còn đọng và mọi người cụp ô lại.
+Trời vừa như thế nào? | vừa tạnh mưa | đang nắng gắt, đang có tuyết, đang có bão | cụp ô lại
+Đường phố có khô không? | không | có, rất khô, khô nứt | ướt nhẹp
+# Nam ôm bụng, nhìn đồng hồ rồi chạy xuống bếp hỏi mẹ khi nào có cơm.
+Nam đang cảm thấy thế nào? | đói bụng | buồn ngủ, no căng, mệt mỏi | hỏi mẹ khi nào có cơm
+Nam có muốn ăn không? | có | không, đã ăn rồi, đang ăn | khi nào có cơm
+# Cô bé đứng trên bục, tay cầm giấy khen, mặt đỏ ửng và mỉm cười.
+Cô bé vừa được gì? | được khen | bị phạt, bị ốm, bị lạc | cầm giấy khen
+Cô bé cảm thấy thế nào? | vui và ngượng | tức giận, buồn bã, sợ hãi | mặt đỏ ửng và mỉm cười
+# Ông tắt ti vi, vươn vai, ngáp dài rồi đi về phía phòng ngủ.
+Ông sắp làm gì? | đi ngủ | đi chợ, đi làm, nấu cơm | đi về phía phòng ngủ
+Ông có buồn ngủ không? | có | không, rất tỉnh, vừa dậy | ngáp dài
+# Cả sân trường im lặng, các bạn đứng nghiêm và nhìn lên lá cờ đỏ.
+Mọi người đang làm gì? | chào cờ | ra chơi, tan học, ăn trưa | nhìn lên lá cờ đỏ
+Không khí như thế nào? | trang nghiêm | ồn ào, vui nhộn, hỗn loạn | im lặng
+# Bếp có mùi khét, mẹ vội tắt bếp và mở cửa sổ cho thoáng.
+Chuyện gì vừa xảy ra? | thức ăn bị cháy | trời mưa, có khách đến, mất điện | mùi khét
+Mẹ mở cửa sổ để làm gì? | cho bay mùi | để ngắm cảnh, để đón khách, để phơi đồ | cho thoáng
+# Chú Ba mặc áo mưa, đội nón và dắt xe ra khỏi nhà dưới trời âm u.
+Chú Ba nghĩ trời sẽ thế nào? | sắp mưa | nắng to, có tuyết, rất nóng | mặc áo mưa
+Chú Ba sắp làm gì? | đi ra ngoài | đi ngủ, nấu cơm, xem phim | dắt xe ra khỏi nhà
+# Lan nhìn mãi chiếc váy trong cửa hàng nhưng lắc đầu khi thấy giá tiền.
+Lan có thích chiếc váy không? | có | không, ghét lắm, chưa thấy | nhìn mãi chiếc váy
+Vì sao Lan không mua? | váy quá đắt | váy quá to, váy bị rách, cửa hàng đóng cửa | thấy giá tiền
+# Bé Bin cầm xẻng nhựa, xô nhỏ và chạy về phía bãi cát cạnh biển.
+Bé Bin sắp làm gì? | chơi cát | đi học, đi ngủ, ăn cơm | xẻng nhựa
+Bé Bin đang ở đâu? | ở biển | ở trường, ở chợ, ở rừng | bãi cát cạnh biển
+# Ông bà nội treo câu đối đỏ, bày mâm ngũ quả và cắm cành đào.
+Gia đình đang chuẩn bị gì? | đón Tết | Trung thu, sinh nhật, đám cưới | cắm cành đào
+Lúc này là mùa nào? | mùa xuân | mùa hè, mùa thu, mùa đông | cành đào
+# Cả đội reo hò, ôm nhau nhảy cẫng lên khi trọng tài thổi còi kết thúc trận đấu.
+Đội ấy đã thắng hay thua? | thắng | thua, hòa, bỏ cuộc | reo hò
+Trận đấu đã kết thúc chưa? | rồi | chưa, mới bắt đầu, đang nghỉ | thổi còi kết thúc trận đấu
+# Mai đặt bát cơm và đĩa cá xuống sàn rồi gọi chú mèo lại gần.
+Mai định làm gì? | cho mèo ăn | tắm cho mèo, đuổi mèo đi, vẽ con mèo | gọi chú mèo lại gần
+Bát cơm dành cho ai? | chú mèo | Mai, mẹ Mai, khách | đặt bát cơm và đĩa cá xuống sàn
