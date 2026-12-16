@@ -73,6 +73,18 @@ flutter:
     - family: Roboto
       fonts:
         - asset: assets/fonts/Roboto-Variable.ttf
+    - family: Noto Sans Thai
+      fonts:
+        - asset: assets/fonts/NotoSansThai-Variable.ttf
+    - family: Noto Sans Arabic
+      fonts:
+        - asset: assets/fonts/NotoSansArabic-Variable.ttf
+    - family: Noto Sans Devanagari
+      fonts:
+        - asset: assets/fonts/NotoSansDevanagari-Variable.ttf
+    - family: Noto Sans Bengali
+      fonts:
+        - asset: assets/fonts/NotoSansBengali-Variable.ttf
     - family: Brainvolve Math Symbols
       fonts:
         - asset: assets/fonts/BrainvolveMathSymbols-Regular.ttf

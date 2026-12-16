@@ -56,7 +56,13 @@ ThemeData cogniviaTheme(
   final theme = ThemeData(
     colorScheme: colors,
     fontFamily: readable ? 'Lexend' : 'Be Vietnam Pro',
-    fontFamilyFallback: const ['Roboto'],
+    fontFamilyFallback: const [
+      'Roboto',
+      'Noto Sans Thai',
+      'Noto Sans Arabic',
+      'Noto Sans Devanagari',
+      'Noto Sans Bengali',
+    ],
     // Transparent: every route sits on BvBackdrop (see BvPageTransitions).
     scaffoldBackgroundColor: Colors.transparent,
     visualDensity: VisualDensity.standard,
