@@ -1,3 +1,4 @@
+import '../../content/content_index.dart';
 import '../framework/choice_run.dart';
 import '../framework/seeded_random.dart';
 import 'brevity_content.dart';
@@ -50,10 +51,29 @@ final class BrevityDeck {
   final WordLanguage language;
   final List<BrevityItem> items;
 
-  static List<String> content(WordLanguage language) =>
-      language == WordLanguage.english
-      ? const [...brevityEnglish, ...brevityMoreEnglish]
-      : const [...brevityVietnamese, ...brevityMoreVietnamese];
+  static List<String> content(WordLanguage language) => switch (language) {
+    WordLanguage.english => const [...brevityEnglish, ...brevityMoreEnglish],
+    WordLanguage.vietnamese => const [
+      ...brevityVietnamese,
+      ...brevityMoreVietnamese,
+    ],
+    _ => _other[language] ??= [
+      for (final line
+          in (contentText(language, ContentKey.brevity) ?? '').split('\n'))
+        if (line.trim().isNotEmpty) line.trim(),
+    ],
+  };
+
+  static final _other = <WordLanguage, List<String>>{};
+
+  /// Languages with Brevity sentences.
+  static List<WordLanguage> get languages => [
+    WordLanguage.english,
+    WordLanguage.vietnamese,
+    ...languagesWith(const [
+      ContentKey.brevity,
+    ]).where((l) => l != WordLanguage.english && l != WordLanguage.vietnamese),
+  ];
 
   static List<BrevityItem> _generate(
     int seed,

@@ -25,7 +25,7 @@ enum WordGridTier {
 
   /// Shortest accepted word, in letters (Vietnamese words are shorter).
   int minimum(WordLanguage language) =>
-      language == WordLanguage.english ? _englishMinimum : _vietnameseMinimum;
+      language.compact ? _vietnameseMinimum : _englishMinimum;
 
   /// Words needed per board for full marks on that board.
   final int goal;
@@ -70,10 +70,11 @@ final class WordGridDeck {
   /// A fixed 3 x 3 board for the guided practice round.
   WordGridDeck.practice(this.language)
     : boards = List.unmodifiable([
-        _fixed(switch (language) {
-          WordLanguage.english => 'catorsden',
-          WordLanguage.vietnamese => 'nhàcomáyt',
-        }, language),
+        switch (language) {
+          WordLanguage.english => _fixed('catorsden', language),
+          WordLanguage.vietnamese => _fixed('nhàcomáyt', language),
+          _ => _generate(1, WordGridTier.values.first, language).first,
+        },
       ]);
 
   static WordGridBoard _fixed(String letters, WordLanguage language) {

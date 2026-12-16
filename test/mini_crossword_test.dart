@@ -67,7 +67,7 @@ void _checkLayout(CrosswordPuzzle p) {
 
 void main() {
   test('crosswords are valid layouts with distinct answers', () {
-    for (final language in WordLanguage.values) {
+    for (final language in MiniCrosswordDeck.languages) {
       for (final tier in MiniCrosswordTier.values) {
         for (var seed = 1; seed <= 500; seed++) {
           final deck = MiniCrosswordDeck(

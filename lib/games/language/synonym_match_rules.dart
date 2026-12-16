@@ -1,7 +1,7 @@
+import '../../content/content_index.dart';
 import '../framework/choice_run.dart';
 import '../framework/seeded_random.dart';
 import 'language_choice.dart';
-import 'synonym_match_content.dart';
 
 export 'language_choice.dart' show ContentLanguage, LanguageChoiceRun;
 
@@ -23,10 +23,7 @@ List<List<String>> parseGroups(String source) => [
       [for (final word in line.split(',')) word.trim()],
 ];
 
-final synonymGroups = {
-  ContentLanguage.english: parseGroups(englishSynonyms),
-  ContentLanguage.vietnamese: parseGroups(vietnameseSynonyms),
-};
+final synonymGroups = ContentItems(ContentKey.synonyms, parseGroups);
 
 final class SynonymQuestion implements ChoiceQuestion {
   SynonymQuestion(this.word, Iterable<String> choices, this.answer)
@@ -84,17 +81,22 @@ final class SynonymMatchDeck {
   }
 
   static List<SynonymQuestion> practice(ContentLanguage language) =>
-      language == ContentLanguage.english
-      ? [
+      switch (language) {
+        WordLanguage.english => [
           SynonymQuestion('big', const ['tiny', 'large', 'quiet'], 'large'),
-        ]
-      : [
+        ],
+        WordLanguage.vietnamese => [
           SynonymQuestion('nhanh', const [
             'mau',
             'chậm chạp',
             'yên lặng',
           ], 'mau'),
-        ];
+        ],
+        _ => SynonymMatchDeck(
+          seed: 1,
+          tier: SynonymMatchTier.values.first,
+        ).build(language).take(1).toList(),
+      };
 }
 
 final class SynonymMatchRun extends LanguageChoiceRun<SynonymQuestion> {

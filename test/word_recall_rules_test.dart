@@ -7,7 +7,7 @@ void main() {
   test(
     '6,000 bilingual decks use deterministic unique prompts from their own lexicon',
     () {
-      for (final language in WordLanguage.values) {
+      for (final language in WordBoard.languages) {
         for (final tier in WordRecallTier.values) {
           for (var seed = 1; seed <= 1000; seed++) {
             final deck = WordRecallDeck(

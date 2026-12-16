@@ -13,6 +13,7 @@ import '../framework/session_start_actions.dart';
 import '../framework/tier_picker.dart';
 import 'word_builder_rules.dart';
 import 'word_builder_session.dart';
+import 'language_choice.dart';
 
 enum _Stage { setup, tray, review, paused, result }
 
@@ -68,9 +69,10 @@ class _WordBuilderScreenState
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _language ??= Localizations.localeOf(context).languageCode == 'vi'
-        ? WordLanguage.vietnamese
-        : WordLanguage.english;
+    _language ??= languageForLocale(
+      Localizations.localeOf(context),
+      WordBoard.languages,
+    );
   }
 
   @override
@@ -466,7 +468,11 @@ class _WordBuilderScreenState
   );
 
   String _languageLabel(AppLocalizations copy, WordLanguage language) =>
-      language == WordLanguage.english ? copy.english : copy.vietnamese;
+      switch (language) {
+        WordLanguage.english => copy.english,
+        WordLanguage.vietnamese => copy.vietnamese,
+        _ => language.nativeName,
+      };
 
   Widget _setup(AppLocalizations copy) {
     final theme = Theme.of(context);
@@ -500,7 +506,7 @@ class _WordBuilderScreenState
         Wrap(
           spacing: 8,
           children: [
-            for (final language in WordLanguage.values)
+            for (final language in WordBoard.languages)
               ChoiceChip(
                 label: Text(_languageLabel(copy, language)),
                 selected: language == _language,

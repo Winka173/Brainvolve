@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('content groups are disjoint, normalised and big enough', () {
-    for (final language in ContentLanguage.values) {
+    for (final language in synonymGroups.languages) {
       final groups = synonymGroups[language]!;
       expect(groups.length, greaterThanOrEqualTo(40));
       final seen = <String>{};
@@ -20,7 +20,7 @@ void main() {
   });
 
   test('3,000 seeded decks in each language have one synonym per question', () {
-    for (final language in ContentLanguage.values) {
+    for (final language in synonymGroups.languages) {
       final groupOf = <String, int>{
         for (final (i, g) in synonymGroups[language]!.indexed)
           for (final w in g) w: i,

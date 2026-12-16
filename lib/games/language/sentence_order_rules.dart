@@ -1,7 +1,7 @@
+import '../../content/content_index.dart';
 import '../framework/choice_run.dart';
 import '../framework/seeded_random.dart';
 import 'language_choice.dart';
-import 'sentence_order_content.dart';
 
 export 'language_choice.dart' show ContentLanguage;
 
@@ -42,10 +42,7 @@ List<SentenceItem> parseSentences(String source) => [
       ]),
 ];
 
-final sentences = {
-  ContentLanguage.english: parseSentences(englishSentences),
-  ContentLanguage.vietnamese: parseSentences(vietnameseSentences),
-};
+final sentences = ContentItems(ContentKey.sentences, parseSentences);
 
 /// A sentence to rebuild and the fragments in the order they are offered.
 final class OrderPuzzle {

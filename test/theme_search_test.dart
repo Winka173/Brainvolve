@@ -8,13 +8,14 @@ import 'package:cognivia/games/language/word_builder_rules.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
+import 'package:cognivia/games/language/four_groups_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test(
     'every theme word lies on its straight line in an allowed direction',
     () {
-      for (final language in WordLanguage.values) {
+      for (final language in FourGroupsDeck.languages) {
         for (final tier in ThemeSearchTier.values) {
           for (var seed = 1; seed <= 500; seed++) {
             final deck = ThemeSearchDeck(

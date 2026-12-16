@@ -5,6 +5,7 @@ import '../framework/choice_training_screen.dart';
 import 'anagram_rules.dart';
 import 'anagram_session.dart';
 import 'word_builder_rules.dart';
+import 'language_choice.dart';
 
 class AnagramScreen extends StatelessWidget {
   const AnagramScreen({
@@ -19,9 +20,10 @@ class AnagramScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final language = Localizations.localeOf(context).languageCode == 'vi'
-        ? WordLanguage.vietnamese
-        : WordLanguage.english;
+    final language = languageForLocale(
+      Localizations.localeOf(context),
+      WordBoard.languages,
+    );
     return ChoiceTrainingScreen<AnagramRun, AnagramSession, AnagramConflict>(
       initialSeed: initialSeed,
       title: copy.anagramTitle,
@@ -65,9 +67,11 @@ List<Widget> _board(
   final theme = Theme.of(context);
   final tiles = run.puzzle.tiles;
   final picked = run.selected;
-  final language = run.deck.language == WordLanguage.english
-      ? copy.anagramEnglish
-      : copy.anagramVietnamese;
+  final language = switch (run.deck.language) {
+    WordLanguage.english => copy.anagramEnglish,
+    WordLanguage.vietnamese => copy.anagramVietnamese,
+    final other => other.nativeName,
+  };
   return [
     Text(language),
     const SizedBox(height: 4),

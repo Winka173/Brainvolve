@@ -9,6 +9,8 @@ import 'training_suggestion_card.dart';
 import '../../core/design/bv_kit.dart';
 import '../../core/design/game_thumbnail.dart';
 import '../../core/design/skill_palette.dart';
+import '../../games/language/language_choice.dart';
+import '../../games/language/word_builder_rules.dart';
 
 class DailyTrainingScreen extends StatefulWidget {
   const DailyTrainingScreen({
@@ -49,6 +51,10 @@ class _DailyTrainingScreenState extends State<DailyTrainingScreen> {
         await widget.store.startDailyActivity(
           entry,
           vietnameseWords: copy.localeName.startsWith('vi'),
+          wordLanguage: languageForLocale(
+            Localizations.localeOf(context),
+            WordBoard.languages,
+          ),
         );
         if (!mounted) return;
         await Navigator.of(context).push(

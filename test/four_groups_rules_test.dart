@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('content has four distinct words per group and no repeats', () {
     for (final puzzles in [
-      for (final l in WordLanguage.values) FourGroupsDeck.content(l),
+      for (final l in FourGroupsDeck.languages) FourGroupsDeck.content(l),
     ]) {
       expect(puzzles.length, greaterThanOrEqualTo(100));
       for (final puzzle in puzzles) {
@@ -32,7 +32,7 @@ void main() {
   });
 
   test('decks show each picked group word exactly once', () {
-    for (final language in WordLanguage.values) {
+    for (final language in FourGroupsDeck.languages) {
       for (final tier in FourGroupsTier.values) {
         for (var seed = 1; seed <= 500; seed++) {
           final deck = FourGroupsDeck(
@@ -52,7 +52,7 @@ void main() {
   });
 
   test('guess outcomes follow an independent count of shared groups', () {
-    for (final language in WordLanguage.values) {
+    for (final language in FourGroupsDeck.languages) {
       for (var seed = 1; seed <= 200; seed++) {
         final deck = FourGroupsDeck(
           seed: seed,

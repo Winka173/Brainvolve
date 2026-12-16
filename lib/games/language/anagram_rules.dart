@@ -24,9 +24,9 @@ enum AnagramTier {
   final int _vietnameseMaximum;
 
   int minimum(WordLanguage language) =>
-      language == WordLanguage.english ? _englishMinimum : _vietnameseMinimum;
+      language.compact ? _vietnameseMinimum : _englishMinimum;
   int maximum(WordLanguage language) =>
-      language == WordLanguage.english ? _englishMaximum : _vietnameseMaximum;
+      language.compact ? _vietnameseMaximum : _englishMaximum;
 }
 
 final class AnagramPuzzle {
@@ -56,6 +56,7 @@ final class AnagramDeck {
             const ['à', 'h', 'n'],
             const {'hàn', 'nhà'},
           ),
+          _ => _generate(1, AnagramTier.values.first, language).first,
         },
       ]);
 

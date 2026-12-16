@@ -6,6 +6,7 @@ import '../framework/choice_training_screen.dart';
 import 'word_builder_rules.dart';
 import 'word_ladder_rules.dart';
 import 'word_ladder_session.dart';
+import 'language_choice.dart';
 
 class WordLadderScreen extends StatelessWidget {
   const WordLadderScreen({
@@ -20,9 +21,10 @@ class WordLadderScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final language = Localizations.localeOf(context).languageCode == 'vi'
-        ? WordLanguage.vietnamese
-        : WordLanguage.english;
+    final language = languageForLocale(
+      Localizations.localeOf(context),
+      WordBoard.languages,
+    );
     return ChoiceTrainingScreen<
       WordLadderRun,
       WordLadderSession,

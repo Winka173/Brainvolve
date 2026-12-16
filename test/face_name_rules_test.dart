@@ -6,7 +6,7 @@ void main() {
   test(
     '6,000 bilingual decks retain unique and fully matchable identities',
     () {
-      for (final language in WordLanguage.values) {
+      for (final language in FaceNameDeck.languages) {
         for (final tier in FaceNameTier.values) {
           for (var seed = 1; seed <= 1000; seed++) {
             final deck = FaceNameDeck(

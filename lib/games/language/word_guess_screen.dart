@@ -10,6 +10,7 @@ import '../framework/choice_training_screen.dart';
 import 'word_builder_rules.dart';
 import 'word_guess_rules.dart';
 import 'word_guess_session.dart';
+import 'language_choice.dart';
 
 class WordGuessScreen extends StatelessWidget {
   const WordGuessScreen({
@@ -24,9 +25,10 @@ class WordGuessScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final language = Localizations.localeOf(context).languageCode == 'vi'
-        ? WordLanguage.vietnamese
-        : WordLanguage.english;
+    final language = languageForLocale(
+      Localizations.localeOf(context),
+      WordBoard.languages,
+    );
     return ChoiceTrainingScreen<
       WordGuessRun,
       WordGuessSession,

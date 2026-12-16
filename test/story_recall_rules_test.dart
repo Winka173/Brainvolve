@@ -7,7 +7,7 @@ void main() {
   test(
     'each localized story supports every question with one textual fact',
     () {
-      for (final language in WordLanguage.values) {
+      for (final language in StoryRecallDeck.languages) {
         for (final tier in StoryRecallTier.values) {
           for (var seed = 1; seed <= 1000; seed++) {
             final deck = StoryRecallDeck(

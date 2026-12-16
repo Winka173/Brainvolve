@@ -1,7 +1,7 @@
+import '../../content/content_index.dart';
 import '../framework/choice_run.dart';
 import '../framework/seeded_random.dart';
 import 'language_choice.dart';
-import 'word_association_content.dart';
 
 export 'language_choice.dart' show ContentLanguage, LanguageChoiceRun;
 
@@ -47,10 +47,7 @@ List<Association> parseAssociations(String source) {
   return out;
 }
 
-final associations = {
-  ContentLanguage.english: parseAssociations(englishAssociations),
-  ContentLanguage.vietnamese: parseAssociations(vietnameseAssociations),
-};
+final associations = ContentItems(ContentKey.associations, parseAssociations);
 
 final class AssociationQuestion implements ChoiceQuestion {
   AssociationQuestion(this.fact, Iterable<String> choices)

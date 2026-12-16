@@ -8,17 +8,18 @@ typedef FourGroupsPuzzleContent = List<FourGroup>;
 /// Reads compact puzzles: one group per line as "Name: a, b, c, d", puzzles
 /// separated by blank lines.
 List<FourGroupsPuzzleContent> parseFourGroups(String text) => [
-  for (final block in text.trim().split(RegExp(r'\n\s*\n')))
-    [
-      for (final line in block.trim().split('\n'))
-        (
-          name: line.substring(0, line.indexOf(':')).trim(),
-          words: [
-            for (final w in line.substring(line.indexOf(':') + 1).split(','))
-              w.trim(),
-          ],
-        ),
-    ],
+  if (text.trim().isNotEmpty)
+    for (final block in text.trim().split(RegExp(r'\n\s*\n')))
+      [
+        for (final line in block.trim().split('\n'))
+          (
+            name: line.substring(0, line.indexOf(':')).trim(),
+            words: [
+              for (final w in line.substring(line.indexOf(':') + 1).split(','))
+                w.trim(),
+            ],
+          ),
+      ],
 ];
 
 const fourGroupsEnglish = <FourGroupsPuzzleContent>[

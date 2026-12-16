@@ -6,6 +6,7 @@ import '../framework/hidden_study_interval.dart';
 import '../language/word_builder_rules.dart';
 import 'word_recall_rules.dart';
 import 'word_recall_session.dart';
+import '../language/language_choice.dart';
 
 class WordRecallScreen extends StatelessWidget {
   const WordRecallScreen({
@@ -20,9 +21,10 @@ class WordRecallScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final language = Localizations.localeOf(context).languageCode == 'vi'
-        ? WordLanguage.vietnamese
-        : WordLanguage.english;
+    final language = languageForLocale(
+      Localizations.localeOf(context),
+      WordBoard.languages,
+    );
     return ChoiceTrainingScreen<
       WordRecallRun,
       WordRecallSession,

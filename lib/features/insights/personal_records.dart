@@ -5,6 +5,7 @@ typedef ScoreGroup = ({
   String tier,
   HistoryTiming timing,
   HistoryVariant variant,
+  String? language,
   int scoreVersion,
   int maximum,
 });
@@ -13,6 +14,7 @@ ScoreGroup scoreGroup(HistoryEntry entry) => (
   tier: entry.tier,
   timing: entry.timing,
   variant: entry.variant,
+  language: entry.language,
   scoreVersion: entry.scoreVersion,
   maximum: entry.maximum,
 );

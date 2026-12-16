@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('spelling items are well formed and normalised', () {
-    for (final language in ContentLanguage.values) {
+    for (final language in spellingItems.languages) {
       final items = spellingItems[language]!;
       expect(items.length, greaterThanOrEqualTo(12));
       expect({for (final i in items) i.sentence}, hasLength(items.length));
@@ -19,7 +19,7 @@ void main() {
   });
 
   test('3,000 seeded decks per language offer the answer once', () {
-    for (final language in ContentLanguage.values) {
+    for (final language in spellingItems.languages) {
       for (final tier in SpellingChallengeTier.values) {
         for (var seed = 1; seed <= 1000; seed++) {
           final deck = SpellingChallengeDeck(seed: seed * 127, tier: tier);

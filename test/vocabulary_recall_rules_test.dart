@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('content items are well formed and normalised', () {
-    for (final language in ContentLanguage.values) {
+    for (final language in definitionItems.languages) {
       final items = definitionItems[language]!;
       expect(items.length, greaterThanOrEqualTo(16));
       expect({for (final i in items) i.sentence}, hasLength(items.length));
@@ -19,7 +19,7 @@ void main() {
   });
 
   test('3,000 seeded decks per language offer the answer once', () {
-    for (final language in ContentLanguage.values) {
+    for (final language in definitionItems.languages) {
       for (final tier in VocabularyRecallTier.values) {
         for (var seed = 1; seed <= 1000; seed++) {
           final deck = VocabularyRecallDeck(seed: seed * 127, tier: tier);

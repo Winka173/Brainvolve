@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('every answer has evidence quoted from its passage', () {
-    for (final language in ContentLanguage.values) {
+    for (final language in inferenceItems.languages) {
       final items = inferenceItems[language]!;
       expect(items.length, greaterThanOrEqualTo(12));
       expect({for (final i in items) i.question}, hasLength(items.length));
@@ -30,7 +30,7 @@ void main() {
   });
 
   test('3,000 seeded decks per language offer the answer once', () {
-    for (final language in ContentLanguage.values) {
+    for (final language in inferenceItems.languages) {
       for (final tier in ReadingComprehensionTier.values) {
         for (var seed = 1; seed <= 1000; seed++) {
           final deck = ReadingComprehensionDeck(seed: seed * 127, tier: tier);

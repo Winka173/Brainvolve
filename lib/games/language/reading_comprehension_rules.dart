@@ -1,7 +1,7 @@
+import '../../content/content_index.dart';
 import '../framework/choice_run.dart';
 import '../framework/seeded_random.dart';
 import 'language_choice.dart';
-import 'reading_comprehension_content.dart';
 
 export 'language_choice.dart' show ContentLanguage, LanguageChoiceRun;
 
@@ -47,10 +47,7 @@ List<ReadingItem> parsePassages(String source) {
   return out;
 }
 
-final inferenceItems = {
-  ContentLanguage.english: parsePassages(englishInferences),
-  ContentLanguage.vietnamese: parsePassages(vietnameseInferences),
-};
+final inferenceItems = ContentItems(ContentKey.inferences, parsePassages);
 
 final class ReadingQuestion implements ChoiceQuestion {
   ReadingQuestion(this.item, Iterable<String> choices)

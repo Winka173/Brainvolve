@@ -2,17 +2,24 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_run.dart';
+import 'word_language.dart';
 
-/// Content language for language games; the code is the replayed action.
-enum ContentLanguage {
-  english('e'),
-  vietnamese('v');
+export 'word_language.dart';
 
-  const ContentLanguage(this.action);
-  final String action;
+/// Content language for language choice games (the replayed first action
+/// is [WordLanguage.action]).
+typedef ContentLanguage = WordLanguage;
 
-  static ContentLanguage forLocale(Locale locale) =>
-      locale.languageCode == 'vi' ? vietnamese : english;
+/// The content language for an interface [locale]: its own language when
+/// [available] has it, otherwise English.
+WordLanguage languageForLocale(
+  Locale locale, [
+  Iterable<WordLanguage>? available,
+]) {
+  final match = WordLanguage.fromCode(locale.languageCode);
+  final options = available ?? WordLanguage.values;
+  if (match != null && options.contains(match)) return match;
+  return WordLanguage.english;
 }
 
 /// A choice deck whose questions depend on the content language picked as
@@ -101,20 +108,25 @@ class LanguageChoiceRun<Q extends ChoiceQuestion> implements RoundRun {
 /// Lets the player choose the content language before the first question,
 /// suggesting the interface language first.
 class ContentLanguagePicker extends StatelessWidget {
-  const ContentLanguagePicker({super.key, required this.onPick});
+  const ContentLanguagePicker({
+    super.key,
+    required this.onPick,
+    this.languages = const [WordLanguage.english, WordLanguage.vietnamese],
+  });
 
   final ValueChanged<ContentLanguage> onPick;
+
+  /// Languages that have content for this game.
+  final List<WordLanguage> languages;
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final suggested = ContentLanguage.forLocale(
+    final suggested = languageForLocale(
       Localizations.localeOf(context),
+      languages,
     );
-    final order = [
-      suggested,
-      ...ContentLanguage.values.where((l) => l != suggested),
-    ];
+    final order = [suggested, ...languages.where((l) => l != suggested)];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -142,7 +154,11 @@ class ContentLanguagePicker extends StatelessWidget {
   }
 
   static String _name(AppLocalizations copy, ContentLanguage language) =>
-      language == ContentLanguage.english ? copy.english : copy.vietnamese;
+      switch (language) {
+        WordLanguage.english => copy.english,
+        WordLanguage.vietnamese => copy.vietnamese,
+        _ => language.nativeName,
+      };
 }
 
 /// Lets the player type the answer instead of choosing it. Only the verdict

@@ -27,7 +27,7 @@ List<LetterMark> _oracle(String guess, String answer) {
 
 void main() {
   test('answers come only from the everyday word list', () {
-    for (final language in WordLanguage.values) {
+    for (final language in WordBoard.languages) {
       for (final tier in WordGuessTier.values) {
         for (var seed = 1; seed <= 200; seed++) {
           final deck = WordGuessDeck(
@@ -69,7 +69,7 @@ void main() {
   });
 
   test('decks draw distinct lexicon words of the tier length', () {
-    for (final language in WordLanguage.values) {
+    for (final language in WordBoard.languages) {
       final lexicon = WordBoard.lexicon(language);
       for (final tier in WordGuessTier.values) {
         for (var seed = 1; seed <= 500; seed++) {
@@ -91,7 +91,7 @@ void main() {
   });
 
   test('solving on the first guess scores 100 and missing scores 0', () {
-    for (final language in WordLanguage.values) {
+    for (final language in WordBoard.languages) {
       final deck = WordGuessDeck.practice(language);
       final win = WordGuessRun(deck, 6);
       for (final letter in deck.answers.single.characters) {

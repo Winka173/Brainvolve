@@ -12,7 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('hives list exactly the lexicon words they allow', () {
-    for (final language in WordLanguage.values) {
+    for (final language in WordBoard.languages) {
       final lexicon = WordBoard.lexicon(language);
       for (final tier in LetterHiveTier.values) {
         for (var seed = 1; seed <= 500; seed++) {

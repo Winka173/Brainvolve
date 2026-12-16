@@ -1,11 +1,13 @@
 import 'package:characters/characters.dart';
 
+import '../../content/content_index.dart';
 import '../framework/seeded_random.dart';
-import 'word_builder_content.dart';
 import 'lexicon_en.dart';
 import 'lexicon_vi.dart';
+import 'word_builder_content.dart';
+import 'word_language.dart';
 
-enum WordLanguage { english, vietnamese }
+export 'word_language.dart';
 
 enum WordTier {
   starter(tiles: 5, goal: 3, rounds: 4, minRack: 4),
@@ -24,9 +26,9 @@ enum WordTier {
   final int rounds;
   final int minRack;
 
-  int minimum(WordLanguage language) => language == WordLanguage.english
-      ? (this == WordTier.advanced ? 4 : 3)
-      : (this == WordTier.advanced ? 3 : 2);
+  int minimum(WordLanguage language) => language.compact
+      ? (this == WordTier.advanced ? 3 : 2)
+      : (this == WordTier.advanced ? 4 : 3);
 }
 
 final class WordBoard {
@@ -45,7 +47,11 @@ final class WordBoard {
   static const maxSeed = SeededRandom.maxSeed;
 
   static WordBoard practice(WordLanguage language) => WordBoard.generate(
-    seed: language == WordLanguage.english ? 19 : 7,
+    seed: switch (language) {
+      WordLanguage.english => 19,
+      WordLanguage.vietnamese => 7,
+      _ => 1,
+    },
     tier: WordTier.starter,
     language: language,
   );
@@ -56,7 +62,7 @@ final class WordBoard {
     required WordLanguage language,
   }) {
     RangeError.checkValueInInterval(seed, 1, maxSeed, 'seed');
-    final catalogue = _catalogues[language]!;
+    final catalogue = _catalogue(language);
     final tiles = _tiles(seed, tier, catalogue);
     return WordBoard._(
       seed,
@@ -110,44 +116,99 @@ final class WordBoard {
   /// catalogue, so its decks do not change.
   static Set<String> lexicon(WordLanguage language) =>
       _lexicons[language] ??= Set.unmodifiable({
-        ..._catalogues[language]!.words,
-        ...switch (language) {
-          WordLanguage.english => englishLexicon,
-          WordLanguage.vietnamese => vietnameseLexicon,
-        }.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty),
+        if (supports(language)) ..._catalogue(language).words,
+        ...commonWords(language),
       });
+
+  /// Words accepted when a player types or guesses: [lexicon] plus the
+  /// language's open-data list (never used to build puzzles).
+  static Set<String> accepted(WordLanguage language) =>
+      _accepted[language] ??= Set.unmodifiable({
+        ...lexicon(language),
+        ..._split(contentText(language, ContentKey.valid)),
+      });
+
+  static final _accepted = <WordLanguage, Set<String>>{};
+
+  /// Languages with an everyday word list for the word games.
+  static List<WordLanguage> get languages => [
+    for (final language in WordLanguage.values)
+      if (supports(language)) language,
+  ];
+
+  /// Whether [language] has an everyday word list for the word games.
+  static bool supports(WordLanguage language) =>
+      commonWords(language).length >= 200;
+
+  static Iterable<String> _split(String? text) =>
+      (text ?? '').trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty);
 
   static final _lexicons = <WordLanguage, Set<String>>{};
 
   /// Word Builder's own accepted words (its boards score only these).
   static Set<String> catalogue(WordLanguage language) =>
-      _catalogues[language]!.words;
+      _catalogue(language).words;
 
   /// Only the authored everyday words: answers players should know.
   static Set<String> commonWords(WordLanguage language) =>
       _common[language] ??= Set.unmodifiable(
-        switch (language) {
+        _split(switch (language) {
           WordLanguage.english => englishLexicon,
           WordLanguage.vietnamese => vietnameseLexicon,
-        }.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty),
+          _ => contentText(language, ContentKey.words),
+        }),
       );
 
   static final _common = <WordLanguage, Set<String>>{};
 
-  static final _catalogues = {
-    WordLanguage.english: _Catalogue(
-      WordLanguage.english,
-      englishWords,
-      englishRacks,
-      'etaoinshrdlu',
-    ),
-    WordLanguage.vietnamese: _Catalogue(
-      WordLanguage.vietnamese,
-      vietnameseWords,
-      vietnameseRacks,
-      'aăâbchnmoteàáảạó',
-    ),
-  };
+  static final _catalogues = <WordLanguage, _Catalogue>{};
+
+  /// English and Vietnamese keep their authored catalogues. Other languages
+  /// use their everyday words: racks are words that fit a tier, and filler
+  /// tiles are the twelve most frequent letters.
+  static _Catalogue _catalogue(WordLanguage language) =>
+      _catalogues[language] ??= switch (language) {
+        WordLanguage.english => _Catalogue(
+          language,
+          englishWords,
+          englishRacks,
+          'etaoinshrdlu',
+        ),
+        WordLanguage.vietnamese => _Catalogue(
+          language,
+          vietnameseWords,
+          vietnameseRacks,
+          'aăâbchnmoteàáảạó',
+        ),
+        _ => _derived(language),
+      };
+
+  static _Catalogue _derived(WordLanguage language) {
+    final words = commonWords(language).toList()..sort();
+    final counts = <String, int>{};
+    for (final word in words) {
+      for (final letter in word.characters) {
+        counts.update(letter, (n) => n + 1, ifAbsent: () => 1);
+      }
+    }
+    final letters = counts.keys.toList()
+      ..sort((a, b) {
+        final byCount = counts[b]!.compareTo(counts[a]!);
+        return byCount != 0 ? byCount : a.compareTo(b);
+      });
+    final racks = [
+      for (final word in words)
+        if (word.characters.length >= WordTier.starter.minRack &&
+            word.characters.length <= WordTier.advanced.tiles)
+          word,
+    ];
+    return _Catalogue(
+      language,
+      words.join(' '),
+      racks,
+      letters.take(12).join(),
+    );
+  }
 }
 
 final class _Catalogue {

@@ -1,3 +1,4 @@
+import '../../content/content_index.dart';
 import '../framework/choice_run.dart';
 import '../framework/seeded_random.dart';
 import '../language/word_builder_rules.dart';
@@ -53,7 +54,7 @@ final class StoryRecallDeck {
     : delay = const Duration(seconds: 1),
       rounds = List.unmodifiable([
         _localize(
-          storyPassages.first,
+          stories(language).first,
           StoryRecallTier.starter,
           language,
           SeededRandom(150),
@@ -75,7 +76,7 @@ final class StoryRecallDeck {
   ) {
     RangeError.checkValueInInterval(seed, 1, maxSeed, 'seed');
     final random = SeededRandom(seed);
-    final content = [...storyPassages];
+    final content = [...stories(language)];
     random.shuffle(content);
     return List.unmodifiable([
       for (final passage in content.take(tier.rounds))
@@ -83,41 +84,121 @@ final class StoryRecallDeck {
     ]);
   }
 
+  /// Stories in [language]: the authored bilingual passages for English and
+  /// Vietnamese, otherwise `content/<code>/stories.txt`.
+  static List<StoryText> stories(WordLanguage language) =>
+      _stories[language] ??= switch (language) {
+        WordLanguage.english => [
+          for (final p in storyPassages)
+            (
+              title: p.titleEnglish,
+              paragraphs: [p.shortEnglish, p.detailEnglish, p.extraEnglish],
+              questions: [
+                for (final q in p.questions)
+                  (
+                    prompt: q.english,
+                    answer: q.answerEnglish,
+                    alternatives: q.alternativesEnglish,
+                  ),
+              ],
+            ),
+        ],
+        WordLanguage.vietnamese => [
+          for (final p in storyPassages)
+            (
+              title: p.titleVietnamese,
+              paragraphs: [
+                p.shortVietnamese,
+                p.detailVietnamese,
+                p.extraVietnamese,
+              ],
+              questions: [
+                for (final q in p.questions)
+                  (
+                    prompt: q.vietnamese,
+                    answer: q.answerVietnamese,
+                    alternatives: q.alternativesVietnamese,
+                  ),
+              ],
+            ),
+        ],
+        _ => parseStories(contentText(language, ContentKey.stories) ?? ''),
+      };
+
+  static final _stories = <WordLanguage, List<StoryText>>{};
+
+  /// Languages with enough stories for every tier.
+  static List<WordLanguage> get languages => [
+    for (final language in WordLanguage.values)
+      if (stories(language).length >= StoryRecallTier.advanced.rounds) language,
+  ];
+
   static StoryRecallRound _localize(
-    StoryPassage passage,
+    StoryText story,
     StoryRecallTier tier,
     WordLanguage language,
     SeededRandom random,
   ) {
-    final en = language == WordLanguage.english;
-    final paragraphs = [
-      en ? passage.shortEnglish : passage.shortVietnamese,
-      if (tier.depth >= 2)
-        en ? passage.detailEnglish : passage.detailVietnamese,
-      if (tier.depth >= 3) en ? passage.extraEnglish : passage.extraVietnamese,
-    ];
+    final paragraphs = story.paragraphs.take(tier.depth).toList();
     final questions = <StoryQuestion>[];
-    for (final (index, source) in passage.questions.take(tier.depth).indexed) {
-      final correct = en ? source.answerEnglish : source.answerVietnamese;
-      final alternatives = en
-          ? source.alternativesEnglish
-          : source.alternativesVietnamese;
-      final options = [correct, ...alternatives.take(tier.options - 1)];
+    for (final (index, source) in story.questions.take(tier.depth).indexed) {
+      final options = [
+        source.answer,
+        ...source.alternatives.take(tier.options - 1),
+      ];
       random.shuffle(options);
       questions.add((
-        prompt: en ? source.english : source.vietnamese,
+        prompt: source.prompt,
         options: List.unmodifiable(options),
-        answer: options.indexOf(correct),
+        answer: options.indexOf(source.answer),
         paragraph: index,
       ));
     }
-    return StoryRecallRound(
-      en ? passage.titleEnglish : passage.titleVietnamese,
-      paragraphs,
-      questions,
-    );
+    return StoryRecallRound(story.title, paragraphs, questions);
   }
 }
+
+/// One story in one language: three paragraphs, one question each.
+typedef StoryText = ({
+  String title,
+  List<String> paragraphs,
+  List<({String prompt, String answer, List<String> alternatives})> questions,
+});
+
+/// Reads stories: blocks separated by blank lines, each "# title", three
+/// "> paragraph" lines and three "? question | answer | alt; alt; alt"
+/// lines (alternatives are separated by semicolons).
+List<StoryText> parseStories(String text) => [
+  if (text.trim().isNotEmpty)
+    for (final block in text.trim().split(RegExp(r'\n\s*\n')))
+      () {
+        final lines = [
+          for (final l in block.trim().split('\n'))
+            if (l.trim().isNotEmpty) l.trim(),
+        ];
+        return (
+          title: lines.first.substring(1).trim(),
+          paragraphs: [
+            for (final l in lines)
+              if (l.startsWith('>')) l.substring(1).trim(),
+          ],
+          questions: [
+            for (final l in lines)
+              if (l.startsWith('?'))
+                () {
+                  final parts = l.substring(1).split('|');
+                  return (
+                    prompt: parts[0].trim(),
+                    answer: parts[1].trim(),
+                    alternatives: [
+                      for (final a in parts[2].split(';')) a.trim(),
+                    ],
+                  );
+                }(),
+          ],
+        );
+      }(),
+];
 
 enum StoryRecallPhase { read, delay, questions, review }
 

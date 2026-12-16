@@ -7,6 +7,9 @@ enum HistoryVariant {
   shapeCues,
   englishWords,
   vietnameseWords,
+
+  /// Word content in another language; [HistoryEntry.language] says which.
+  otherWords,
   soundCues,
   visualPitchCues,
   continuousTracking,
@@ -28,6 +31,7 @@ final class HistoryEntry {
     required this.variant,
     required this.scoreVersion,
     this.activeMs,
+    this.language,
   });
 
   final GameDefinition game;
@@ -40,6 +44,9 @@ final class HistoryEntry {
   final HistoryVariant variant;
   final int scoreVersion;
   final int? activeMs;
+
+  /// Content language code for [HistoryVariant.otherWords].
+  final String? language;
 }
 
 typedef HistoryPage = ({List<HistoryEntry> entries, HistoryCursor? next});

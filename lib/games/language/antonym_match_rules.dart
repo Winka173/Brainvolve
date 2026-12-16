@@ -1,7 +1,7 @@
+import '../../content/content_index.dart';
 import '../framework/choice_run.dart';
 import '../framework/seeded_random.dart';
 import 'language_choice.dart';
-import 'antonym_match_content.dart';
 
 export 'language_choice.dart' show ContentLanguage, LanguageChoiceRun;
 
@@ -23,10 +23,7 @@ List<List<String>> parseGroups(String source) => [
       [for (final word in line.split(',')) word.trim()],
 ];
 
-final antonymPairs = {
-  ContentLanguage.english: parseGroups(englishAntonyms),
-  ContentLanguage.vietnamese: parseGroups(vietnameseAntonyms),
-};
+final antonymPairs = ContentItems(ContentKey.antonyms, parseGroups);
 
 final class AntonymQuestion implements ChoiceQuestion {
   AntonymQuestion(this.word, Iterable<String> choices, this.answer)
@@ -84,13 +81,18 @@ final class AntonymMatchDeck {
   }
 
   static List<AntonymQuestion> practice(ContentLanguage language) =>
-      language == ContentLanguage.english
-      ? [
+      switch (language) {
+        WordLanguage.english => [
           AntonymQuestion('hot', const ['cold', 'heavy', 'early'], 'cold'),
-        ]
-      : [
+        ],
+        WordLanguage.vietnamese => [
           AntonymQuestion('nóng', const ['lạnh', 'nặng', 'sớm'], 'lạnh'),
-        ];
+        ],
+        _ => AntonymMatchDeck(
+          seed: 1,
+          tier: AntonymMatchTier.values.first,
+        ).build(language).take(1).toList(),
+      };
 }
 
 final class AntonymMatchRun extends LanguageChoiceRun<AntonymQuestion> {

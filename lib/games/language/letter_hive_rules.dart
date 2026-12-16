@@ -26,7 +26,7 @@ enum LetterHiveTier {
   final int rounds;
 
   int minimum(WordLanguage language) =>
-      language == WordLanguage.english ? _englishMinimum : _vietnameseMinimum;
+      language.compact ? _vietnameseMinimum : _englishMinimum;
 }
 
 final class LetterHive {
@@ -54,14 +54,21 @@ final class LetterHiveDeck {
 
   LetterHiveDeck.practice(this.language)
     : hives = List.unmodifiable([
-        _make(
-          language == WordLanguage.english ? 'a' : 'a',
-          language == WordLanguage.english
-              ? ['t', 'c', 'r', 'e', 's', 'p']
-              : ['n', 'h', 'c', 'm', 't', 'b'],
-          language,
-          3,
-        ),
+        switch (language) {
+          WordLanguage.english => _make(
+            'a',
+            ['t', 'c', 'r', 'e', 's', 'p'],
+            language,
+            3,
+          ),
+          WordLanguage.vietnamese => _make(
+            'a',
+            ['n', 'h', 'c', 'm', 't', 'b'],
+            language,
+            3,
+          ),
+          _ => _generate(1, LetterHiveTier.values.first, language).first,
+        },
       ]);
 
   static const gameId = 'LAN21';

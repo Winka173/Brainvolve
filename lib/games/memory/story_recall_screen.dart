@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import '../framework/hidden_study_interval.dart';
-import '../language/word_builder_rules.dart';
 import 'story_recall_rules.dart';
 import 'story_recall_session.dart';
+import '../language/language_choice.dart';
 
 class StoryRecallScreen extends StatelessWidget {
   const StoryRecallScreen({
@@ -20,9 +20,10 @@ class StoryRecallScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final language = Localizations.localeOf(context).languageCode == 'vi'
-        ? WordLanguage.vietnamese
-        : WordLanguage.english;
+    final language = languageForLocale(
+      Localizations.localeOf(context),
+      StoryRecallDeck.languages,
+    );
     return ChoiceTrainingScreen<
       StoryRecallRun,
       StoryRecallSession,

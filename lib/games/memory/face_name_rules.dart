@@ -1,3 +1,4 @@
+import '../../content/content_index.dart';
 import '../framework/choice_run.dart';
 import '../framework/seeded_random.dart';
 import '../language/word_builder_rules.dart';
@@ -79,7 +80,7 @@ final class FaceNameDeck {
   final Duration delay;
   final List<FaceNamePuzzle> puzzles;
 
-  static const _names = {
+  static const _authored = {
     WordLanguage.english: [
       'Ari',
       'Casey',
@@ -134,8 +135,28 @@ final class FaceNameDeck {
     ],
   };
 
+  static final _other = <WordLanguage, List<String>>{};
+
+  /// Given names: authored lists for English and Vietnamese, otherwise
+  /// `content/<code>/names.txt` (one name per line).
+  static List<String> _names(WordLanguage language) =>
+      _authored[language] ??
+      (_other[language] ??= [
+        for (final line
+            in (contentText(language, ContentKey.names) ?? '').split(
+              RegExp(r'\n'),
+            ))
+          if (line.trim().isNotEmpty) line.trim(),
+      ]);
+
+  /// Languages with enough names for every tier.
+  static List<WordLanguage> get languages => [
+    for (final language in WordLanguage.values)
+      if (_names(language).length >= 7) language,
+  ];
+
   static FaceNamePuzzle _practice(WordLanguage language) {
-    final names = _names[language]!;
+    final names = _names(language);
     final first = FaceBinding(
       const FictionalPortrait(PortraitHair.curls, PortraitAccessory.glasses),
       names[0],
@@ -170,7 +191,7 @@ final class FaceNameDeck {
     WordLanguage language,
   ) {
     final hairstyles = [...PortraitHair.values];
-    final names = [..._names[language]!];
+    final names = [..._names(language)];
     random.shuffle(hairstyles);
     random.shuffle(names);
     final portraits = <FictionalPortrait>[];

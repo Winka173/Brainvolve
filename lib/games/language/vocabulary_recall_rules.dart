@@ -1,7 +1,7 @@
+import '../../content/content_index.dart';
 import '../framework/choice_run.dart';
 import '../framework/seeded_random.dart';
 import 'language_choice.dart';
-import 'vocabulary_recall_content.dart';
 
 export 'language_choice.dart' show ContentLanguage, LanguageChoiceRun;
 
@@ -32,10 +32,7 @@ List<GapItem> parseGaps(String source) => [
       }(),
 ];
 
-final definitionItems = {
-  ContentLanguage.english: parseGaps(englishDefinitions),
-  ContentLanguage.vietnamese: parseGaps(vietnameseDefinitions),
-};
+final definitionItems = ContentItems(ContentKey.definitions, parseGaps);
 
 final class GapQuestion implements ChoiceQuestion {
   GapQuestion(this.item, Iterable<String> choices)

@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('every accepted order uses the same fragments', () {
-    for (final language in ContentLanguage.values) {
+    for (final language in sentences.languages) {
       final items = sentences[language]!;
       expect(items.length, greaterThanOrEqualTo(20));
       for (final item in items) {
@@ -22,7 +22,7 @@ void main() {
   });
 
   test('3,000 seeded decks per language start out of order', () {
-    for (final language in ContentLanguage.values) {
+    for (final language in sentences.languages) {
       for (final tier in SentenceOrderTier.values) {
         for (var seed = 1; seed <= 1000; seed++) {
           final deck = SentenceOrderDeck(seed: seed * 131, tier: tier);

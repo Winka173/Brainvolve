@@ -24,7 +24,7 @@ void main() {
   test(
     '3,000 seeds per locale produce solvable boards with an independent tile oracle',
     () {
-      for (final language in WordLanguage.values) {
+      for (final language in WordBoard.languages) {
         for (final tier in WordTier.values) {
           final racks = <String>{};
           for (var seed = 1; seed <= 1000; seed++) {

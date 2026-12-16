@@ -1243,7 +1243,14 @@ mixin _CompletedGameHistoryStore
       GameDefinition.anagram ||
       GameDefinition.faceName ||
       GameDefinition.storyRecall ||
-      GameDefinition.wordRecall => HistoryVariant.vietnameseWords,
+      GameDefinition.wordRecall
+          when snapshot!['language'] == WordLanguage.vietnamese.name =>
+        HistoryVariant.vietnameseWords,
+      GameDefinition.words ||
+      GameDefinition.anagram ||
+      GameDefinition.faceName ||
+      GameDefinition.storyRecall ||
+      GameDefinition.wordRecall => HistoryVariant.otherWords,
       GameDefinition.soundMemory
           when snapshot!['mode'] == SoundMemoryMode.audio.name =>
         HistoryVariant.soundCues,
@@ -1265,6 +1272,9 @@ mixin _CompletedGameHistoryStore
       tier: tier,
       timing: result.timed ? HistoryTiming.timed : HistoryTiming.selfPaced,
       variant: variant,
+      language: variant == HistoryVariant.otherWords
+          ? WordLanguage.values.byName(snapshot!['language'] as String).code
+          : null,
       scoreVersion: memory
           ? row.read<int>('score_version')
           : snapshot!['scoreVersion'] as int,

@@ -2,8 +2,7 @@ import 'package:characters/characters.dart';
 
 import '../framework/choice_run.dart';
 import '../framework/seeded_random.dart';
-import 'antonym_match_content.dart';
-import 'synonym_match_content.dart';
+import '../../content/content_index.dart';
 import 'word_builder_rules.dart';
 
 /// Mini Crossword: small crosswords whose clues come from the authored
@@ -63,12 +62,8 @@ final class CrosswordPuzzle {
 
 /// Clues whose answers are single words without spaces.
 List<CrosswordClue> crosswordClues(WordLanguage language) {
-  final synonyms = language == WordLanguage.english
-      ? englishSynonyms
-      : vietnameseSynonyms;
-  final antonyms = language == WordLanguage.english
-      ? englishAntonyms
-      : vietnameseAntonyms;
+  final synonyms = contentText(language, ContentKey.synonyms) ?? '';
+  final antonyms = contentText(language, ContentKey.antonyms) ?? '';
   List<List<String>> lines(String text) => [
     for (final line in text.trim().split('\n'))
       [for (final w in line.split(',')) w.trim()],
@@ -98,6 +93,12 @@ List<CrosswordClue> crosswordClues(WordLanguage language) {
 }
 
 final class MiniCrosswordDeck {
+  /// Languages with enough clue words to build crosswords.
+  static List<WordLanguage> get languages => [
+    for (final language in WordLanguage.values)
+      if (crosswordClues(language).length >= 40) language,
+  ];
+
   MiniCrosswordDeck({
     required int seed,
     required MiniCrosswordTier tier,

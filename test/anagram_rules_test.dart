@@ -7,7 +7,7 @@ void main() {
   test(
     '6,000 bilingual decks expose scrambled racks and every matching word',
     () {
-      for (final language in WordLanguage.values) {
+      for (final language in WordBoard.languages) {
         final lexicon = WordBoard.lexicon(language);
         final index = <String, Set<String>>{};
         for (final word in lexicon) {
@@ -56,7 +56,7 @@ void main() {
   test(
     'every intended answer grades correctly and tile edits are reversible',
     () {
-      for (final language in WordLanguage.values) {
+      for (final language in WordBoard.languages) {
         final deck = AnagramDeck.practice(language);
         for (final word in deck.puzzles.single.answers) {
           final run = AnagramRun(deck);

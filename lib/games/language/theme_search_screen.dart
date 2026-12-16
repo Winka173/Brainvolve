@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import 'four_groups_rules.dart';
 import 'theme_search_rules.dart';
 import 'theme_search_session.dart';
-import 'word_builder_rules.dart';
+import 'language_choice.dart';
 
 class ThemeSearchScreen extends StatelessWidget {
   const ThemeSearchScreen({
@@ -19,9 +20,10 @@ class ThemeSearchScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final language = Localizations.localeOf(context).languageCode == 'vi'
-        ? WordLanguage.vietnamese
-        : WordLanguage.english;
+    final language = languageForLocale(
+      Localizations.localeOf(context),
+      FourGroupsDeck.languages,
+    );
     return ChoiceTrainingScreen<
       ThemeSearchRun,
       ThemeSearchSession,

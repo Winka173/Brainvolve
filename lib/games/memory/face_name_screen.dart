@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import '../framework/hidden_study_interval.dart';
-import '../language/word_builder_rules.dart';
 import 'face_name_art.dart';
 import 'face_name_rules.dart';
 import 'face_name_session.dart';
+import '../language/language_choice.dart';
 
 class FaceNameScreen extends StatelessWidget {
   const FaceNameScreen({
@@ -21,9 +21,10 @@ class FaceNameScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final local = Localizations.localeOf(context).languageCode == 'vi'
-        ? WordLanguage.vietnamese
-        : WordLanguage.english;
+    final local = languageForLocale(
+      Localizations.localeOf(context),
+      FaceNameDeck.languages,
+    );
     return ChoiceTrainingScreen<FaceNameRun, FaceNameSession, FaceNameConflict>(
       initialSeed: initialSeed,
       title: copy.faceNameTitle,

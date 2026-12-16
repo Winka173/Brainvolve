@@ -1,4 +1,5 @@
 import '../../games/framework/game_definition.dart';
+import '../../games/language/word_language.dart';
 
 enum DailyActivityState { ready, started, completed, skipped }
 
@@ -86,9 +87,13 @@ final class DailyTrainingActiveGame implements Exception {
 
 abstract interface class DailyTrainingStore {
   Future<DailyTrainingPlan> loadDailyTraining(DateTime localDate);
+
+  /// [vietnameseWords] is the old switch; [wordLanguage], when given,
+  /// picks the Word Builder content language instead.
   Future<void> startDailyActivity(
     DailyActivity activity, {
     required bool vietnameseWords,
+    WordLanguage? wordLanguage,
   });
   Future<void> editDailyActivity(
     DailyActivity activity,

@@ -24,7 +24,7 @@ enum WordGuessTier {
 
   /// Letters in the hidden word (Vietnamese words are shorter).
   int length(WordLanguage language) =>
-      language == WordLanguage.english ? _englishLength : _vietnameseLength;
+      language.compact ? _vietnameseLength : _englishLength;
 }
 
 /// The colour of one guessed letter.
@@ -62,12 +62,33 @@ final class WordGuessDeck {
        length = tier.length(language),
        keyboard = keyboardFor(language, tier.length(language));
 
-  WordGuessDeck.practice(this.language)
-    : length = 3,
-      answers = List.unmodifiable([
-        language == WordLanguage.english ? 'cat' : 'nhà',
-      ]),
-      keyboard = keyboardFor(language, 3);
+  WordGuessDeck._(this.language, this.length, this.answers, this.keyboard);
+
+  /// One short word: a fixed one in English and Vietnamese, otherwise the
+  /// first answer of the easiest generated deck.
+  factory WordGuessDeck.practice(WordLanguage language) {
+    final fixed = switch (language) {
+      WordLanguage.english => 'cat',
+      WordLanguage.vietnamese => 'nhà',
+      _ => null,
+    };
+    if (fixed != null) {
+      return WordGuessDeck._(
+        language,
+        3,
+        List.unmodifiable([fixed]),
+        keyboardFor(language, 3),
+      );
+    }
+    final tier = WordGuessTier.values.first;
+    final length = tier.length(language);
+    return WordGuessDeck._(
+      language,
+      length,
+      List.unmodifiable([_generate(1, tier, language).first]),
+      keyboardFor(language, length),
+    );
+  }
 
   static const gameId = 'LAN17';
   static const generatorVersion = 3;

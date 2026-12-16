@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('content pairs are disjoint, normalised and big enough', () {
-    for (final language in ContentLanguage.values) {
+    for (final language in antonymPairs.languages) {
       final groups = antonymPairs[language]!;
       expect(groups.length, greaterThanOrEqualTo(40));
       final seen = <String>{};
@@ -22,7 +22,7 @@ void main() {
   test(
     '3,000 seeded decks in each language have one opposite per question',
     () {
-      for (final language in ContentLanguage.values) {
+      for (final language in antonymPairs.languages) {
         final groupOf = <String, int>{
           for (final (i, g) in antonymPairs[language]!.indexed)
             for (final w in g) w: i,

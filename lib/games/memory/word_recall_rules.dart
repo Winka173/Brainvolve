@@ -32,13 +32,21 @@ final class WordRecallDeck {
 
   WordRecallDeck.practice(this.language)
     : delay = const Duration(seconds: 1),
-      rounds = language == WordLanguage.english
-          ? const [
-              ['leaf', 'boat', 'stone'],
-            ]
-          : const [
-              ['lúa', 'mèo', 'thuyền'],
-            ];
+      rounds = switch (language) {
+        WordLanguage.english => const [
+          ['leaf', 'boat', 'stone'],
+        ],
+        WordLanguage.vietnamese => const [
+          ['lúa', 'mèo', 'thuyền'],
+        ],
+        _ => [
+          _generate(
+            1,
+            WordRecallTier.values.first,
+            language,
+          ).first.take(3).toList(),
+        ],
+      };
 
   static const gameId = 'MEM15';
   // Version 1 uses the Word Builder v1 lexicon. Keep these prompts stable
@@ -57,11 +65,18 @@ final class WordRecallDeck {
   ) {
     RangeError.checkValueInInterval(seed, 1, maxSeed, 'seed');
     final random = SeededRandom(seed);
-    final en = language == WordLanguage.english;
-    final bank = WordBoard.lexicon(language).where((word) {
-      final length = word.characters.length;
-      return en ? length >= 3 && length <= 6 : length >= 2 && length <= 4;
-    }).toList()..sort();
+    final bank =
+        switch (language) {
+            WordLanguage.english ||
+            WordLanguage.vietnamese => WordBoard.lexicon(language),
+            _ => WordBoard.commonWords(language),
+          }.where((word) {
+            final length = word.characters.length;
+            return language.compact
+                ? length >= 2 && length <= 4
+                : length >= 3 && length <= 6;
+          }).toList()
+          ..sort();
     random.shuffle(bank);
     return List<List<String>>.unmodifiable([
       for (var round = 0; round < tier.rounds; round++)
@@ -123,6 +138,9 @@ class RecallSpelling {
   static final _letter = RegExp(r'^[a-zđ]$');
   static final _englishWord = RegExp(r'^[a-z]+$');
 
+  /// Letters and combining marks of any script, without spaces or digits.
+  static final _anyWord = RegExp(r'^[\p{L}\p{M}]+$', unicode: true);
+
   static String? clean(String input, WordLanguage language) {
     final word = input.trim().toLowerCase();
     if (word.isEmpty || word.length > 32 || word.characters.length > 8) {
@@ -130,6 +148,9 @@ class RecallSpelling {
     }
     if (language == WordLanguage.english) {
       return _englishWord.hasMatch(word) ? word : null;
+    }
+    if (language != WordLanguage.vietnamese) {
+      return _anyWord.hasMatch(word) ? word : null;
     }
     for (final grapheme in word.characters) {
       final letter = _sortMarks(_decompose(grapheme));
@@ -141,7 +162,7 @@ class RecallSpelling {
   }
 
   static String key(String word, WordLanguage language) {
-    if (language == WordLanguage.english) return word;
+    if (language != WordLanguage.vietnamese) return word;
     return word.characters
         .map((grapheme) => _sortMarks(_decompose(grapheme)))
         .join();

@@ -1,3 +1,4 @@
+import '../../content/content_index.dart';
 import '../framework/choice_run.dart';
 import '../framework/seeded_random.dart';
 import 'four_groups_content.dart';
@@ -59,21 +60,27 @@ final class FourGroupsDeck {
   final List<FourGroupsPuzzle> puzzles;
 
   static List<FourGroupsPuzzleContent> content(WordLanguage language) =>
-      _content[language] ??= List.unmodifiable(
-        language == WordLanguage.english
-            ? [
-                ...fourGroupsEnglish,
-                ...fourGroupsMoreEnglish,
-                ...parseFourGroups(fourGroupsExtraEnglish),
-              ]
-            : [
-                ...fourGroupsVietnamese,
-                ...fourGroupsMoreVietnamese,
-                ...parseFourGroups(fourGroupsExtraVietnamese),
-              ],
-      );
+      _content[language] ??= List.unmodifiable(switch (language) {
+        WordLanguage.english => [
+          ...fourGroupsEnglish,
+          ...fourGroupsMoreEnglish,
+          ...parseFourGroups(fourGroupsExtraEnglish),
+        ],
+        WordLanguage.vietnamese => [
+          ...fourGroupsVietnamese,
+          ...fourGroupsMoreVietnamese,
+          ...parseFourGroups(fourGroupsExtraVietnamese),
+        ],
+        _ => parseFourGroups(contentText(language, ContentKey.groups) ?? ''),
+      });
 
   static final _content = <WordLanguage, List<FourGroupsPuzzleContent>>{};
+
+  /// Languages with Four Groups puzzles.
+  static List<WordLanguage> get languages => [
+    for (final language in WordLanguage.values)
+      if (content(language).length >= 10) language,
+  ];
 
   static List<FourGroupsPuzzle> _generate(
     int seed,

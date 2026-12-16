@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('content relations are unambiguous and normalised', () {
-    for (final language in ContentLanguage.values) {
+    for (final language in associations.languages) {
       final facts = associations[language]!;
       expect(facts.length, greaterThanOrEqualTo(30));
       final relations = {for (final f in facts) f.relation};
@@ -28,7 +28,7 @@ void main() {
   });
 
   test('3,000 seeded decks per language offer one stated answer', () {
-    for (final language in ContentLanguage.values) {
+    for (final language in associations.languages) {
       final facts = associations[language]!;
       for (final tier in WordAssociationTier.values) {
         for (var seed = 1; seed <= 1000; seed++) {

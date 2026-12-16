@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../games/language/word_language.dart';
 import '../../core/design/game_icons.dart';
 import '../../core/storage/game_history.dart';
 import '../../games/framework/game_definition.dart';
@@ -18,6 +19,9 @@ String? historyVariantLabel(AppLocalizations copy, HistoryEntry entry) =>
       HistoryVariant.shapeCues => copy.historyShapeCues,
       HistoryVariant.englishWords => copy.english,
       HistoryVariant.vietnameseWords => copy.vietnamese,
+      HistoryVariant.otherWords => WordLanguage.fromCode(
+        entry.language ?? '',
+      )?.nativeName,
       HistoryVariant.soundCues => copy.soundMemoryAudio,
       HistoryVariant.visualPitchCues => copy.soundMemoryVisual,
       HistoryVariant.continuousTracking => copy.movingTargetMotion,

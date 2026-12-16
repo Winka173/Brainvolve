@@ -53,6 +53,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
   Future<void> startDailyActivity(
     DailyActivity activity, {
     required bool vietnameseWords,
+    WordLanguage? wordLanguage,
   }) => _transaction((db) async {
     final current = await _openDailyActivity(db, activity);
     final active = await _activeDailyGame(db, current.game);
@@ -60,7 +61,11 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       if (active.id == current.sessionId && active.seed == current.seed) return;
       throw const DailyTrainingActiveGame();
     }
-    final id = await _createDailySession(current, vietnameseWords);
+    final id = await _createDailySession(
+      current,
+      wordLanguage ??
+          (vietnameseWords ? WordLanguage.vietnamese : WordLanguage.english),
+    );
     await db.customStatement(
       '''
       UPDATE daily_training SET session_id = ?, state = 'started', revision = revision + 1
@@ -184,7 +189,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
 
   Future<String> _createDailySession(
     DailyActivity activity,
-    bool vietnameseWords,
+    WordLanguage wordLanguage,
   ) async {
     final seed = activity.seed;
     return switch (activity.game) {
@@ -219,9 +224,7 @@ mixin _DailyTrainingSqlStore on _ReferenceGameStore
       GameDefinition.words => (await startWords(
         seed: seed,
         tier: WordTier.starter,
-        language: vietnameseWords
-            ? WordLanguage.vietnamese
-            : WordLanguage.english,
+        language: wordLanguage,
         measureActiveTime: true,
       )).id,
       GameDefinition.water => (await startWater(

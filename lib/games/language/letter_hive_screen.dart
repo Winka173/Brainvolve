@@ -8,6 +8,7 @@ import '../framework/choice_training_screen.dart';
 import 'letter_hive_rules.dart';
 import 'letter_hive_session.dart';
 import 'word_builder_rules.dart';
+import 'language_choice.dart';
 
 class LetterHiveScreen extends StatelessWidget {
   const LetterHiveScreen({
@@ -22,9 +23,10 @@ class LetterHiveScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
-    final language = Localizations.localeOf(context).languageCode == 'vi'
-        ? WordLanguage.vietnamese
-        : WordLanguage.english;
+    final language = languageForLocale(
+      Localizations.localeOf(context),
+      WordBoard.languages,
+    );
     return ChoiceTrainingScreen<
       LetterHiveRun,
       LetterHiveSession,

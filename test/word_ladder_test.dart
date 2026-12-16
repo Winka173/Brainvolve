@@ -39,7 +39,7 @@ int? _distance(Set<String> words, String from, String to) {
 
 void main() {
   test('ladders are shortest paths with exactly one option closer', () {
-    for (final language in WordLanguage.values) {
+    for (final language in WordBoard.languages) {
       final words = WordBoard.lexicon(language).toSet();
       for (final tier in WordLadderTier.values) {
         for (var seed = 1; seed <= 100; seed++) {
