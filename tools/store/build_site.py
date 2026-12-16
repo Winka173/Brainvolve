@@ -26,16 +26,16 @@ a{color:#4338ca}.lang{float:right;color:#fff}footer{padding:24px;color:#555;font
 """
 COPY = {
     "en": {
-        "lang": "en", "title": "Cognivia: 155 brain games", "other": "vi", "otherLabel": "Tiếng Việt",
+        "lang": "en", "title": "Brainvolve: 185 brain games", "other": "vi", "otherLabel": "Tiếng Việt",
         "intro": "Short, colourful games for memory, logic, focus and more. 25 free forever, offline, no ads, no account.",
         "free": "Free", "premium": "Premium", "back": "All games",
-        "note": "Scores show in-app performance only. Cognivia does not measure IQ and is not a medical product.",
+        "note": "Scores show in-app performance only. Brainvolve does not measure IQ and is not a medical product.",
     },
     "vi": {
-        "lang": "vi", "title": "Cognivia: 155 trò luyện não", "other": "en", "otherLabel": "English",
+        "lang": "vi", "title": "Brainvolve: 185 trò luyện não", "other": "en", "otherLabel": "English",
         "intro": "Những trò ngắn, nhiều màu sắc luyện trí nhớ, logic, tập trung và hơn thế. 25 trò miễn phí mãi mãi, offline, không quảng cáo, không cần tài khoản.",
         "free": "Miễn phí", "premium": "Premium", "back": "Tất cả trò",
-        "note": "Điểm chỉ thể hiện kết quả trong ứng dụng. Cognivia không đo IQ và không phải sản phẩm y tế.",
+        "note": "Điểm chỉ thể hiện kết quả trong ứng dụng. Brainvolve không đo IQ và không phải sản phẩm y tế.",
     },
 }
 
@@ -64,7 +64,7 @@ for lang, c in COPY.items():
         for g in games
     )
     header = (f'<header><a class="lang" href="../{c["other"]}/index.html">{c["otherLabel"]}</a>'
-              f'<h1>Cognivia</h1><p>{html.escape(c["intro"])}</p></header>')
+              f'<h1>Brainvolve</h1><p>{html.escape(c["intro"])}</p></header>')
     (base / "index.html").write_text(
         page(lang, c["title"], f'{header}<main><div class="grid">{cards}</div></main>', 1), encoding="utf-8")
     for g in games:
@@ -74,8 +74,8 @@ for lang, c in COPY.items():
                 f'<img src="../../art/{g["name"]}.webp" alt="{html.escape(g["title"][lang])}" width="320" height="320" '
                 f'style="border-radius:28px"><p>{html.escape(c["intro"])}</p></main>')
         (base / "games" / f'{g["id"]}.html').write_text(
-            page(lang, f'{g["title"][lang]} · Cognivia', body, 2), encoding="utf-8")
+            page(lang, f'{g["title"][lang]} · Brainvolve', body, 2), encoding="utf-8")
 (SITE / "index.html").write_text(
     '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=en/index.html">'
-    '<link rel="alternate" hreflang="vi" href="vi/index.html"><a href="en/index.html">Cognivia</a>', encoding="utf-8")
+    '<link rel="alternate" hreflang="vi" href="vi/index.html"><a href="en/index.html">Brainvolve</a>', encoding="utf-8")
 print(len(games), "games,", sum(1 for _ in SITE.rglob("*.html")), "pages")
