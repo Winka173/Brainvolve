@@ -30,7 +30,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/context_clues_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan15-context-clues",
-      "generatorVersion": 2,
+      "generatorVersion": 3,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -63,7 +63,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/grammar_fix_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan12-grammar-fix",
-      "generatorVersion": 2,
+      "generatorVersion": 3,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -74,7 +74,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/spelling_challenge_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan10-spelling-challenge",
-      "generatorVersion": 2,
+      "generatorVersion": 3,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -85,7 +85,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/vocabulary_recall_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan10-vocabulary-recall",
-      "generatorVersion": 3,
+      "generatorVersion": 4,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -118,7 +118,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/missing_word_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan07-missing-word",
-      "generatorVersion": 3,
+      "generatorVersion": 4,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
