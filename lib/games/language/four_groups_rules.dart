@@ -2,6 +2,7 @@ import '../framework/choice_run.dart';
 import '../framework/seeded_random.dart';
 import 'four_groups_content.dart';
 import 'four_groups_more_en.dart';
+import 'four_groups_more_vi.dart';
 import 'word_builder_rules.dart';
 
 /// Four Groups: sort the words into groups of four that share something.
@@ -58,7 +59,7 @@ final class FourGroupsDeck {
   static List<FourGroupsPuzzleContent> content(WordLanguage language) =>
       language == WordLanguage.english
       ? const [...fourGroupsEnglish, ...fourGroupsMoreEnglish]
-      : fourGroupsVietnamese;
+      : const [...fourGroupsVietnamese, ...fourGroupsMoreVietnamese];
 
   static List<FourGroupsPuzzle> _generate(
     int seed,
