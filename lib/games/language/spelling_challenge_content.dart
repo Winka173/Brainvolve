@@ -25,6 +25,24 @@ a person who lives in a country | citizen | citizan, sitizen, citezen
 to be different from | differ | diffur, differr, difer
 a short trip for pleasure | holiday | holliday, holyday, holidey
 to say sorry | apologise | apologyse, appologise, apolegise
+a day of the week after Tuesday | Wednesday | Wensday, Wednsday, Wedensday
+a person you know and like | friend | freind, frend, friand
+very beautiful | gorgeous | gorgous, gorjeous, gorgeuos
+the second month of the year | February | Febuary, Februry, Febraury
+to start something | begin | beggin, begine, bigin
+a place where people learn | school | skool, scool, shcool
+not the same | different | diffrent, diferent, differant
+something you do for fun | hobby | hobbie, hoby, hobbey
+to think something is true | believe | beleive, belive, beleave
+a short trip to see someone | visit | vissit, visitt, vizit
+the place you go to learn about the past | museum | musuem, museam, mueseum
+a large building with many flats | apartment | appartment, apartmant, apartement
+a thing that happens | event | evant, evvent, eavent
+without any doubt | definitely | definately, definitly, defenitely
+the opposite of loose | tight | tite, tigth, tieght
+to know again when you see it | recognise | reconise, recongise, recconise
+the place for planes | airport | airpot, aireport, airporte
+a cook who works in a restaurant | chef | cheff, shef, chefe
 ''';
 
 const vietnameseSpellings = '''
@@ -48,4 +66,23 @@ không nói được gì vì quá bất ngờ | sững sờ | xững sờ, sửn
 mát mẻ, dễ chịu | mát mẻ | mác mẻ, mát mẽ, mát mẹ
 rất chăm làm việc | cần cù | cầng cù, cần cừ, cần cu
 món ăn làm từ gạo | cơm | cớm, cơn, cờm
+chăm chỉ học hành | siêng năng | siêng năn, xiêng năng, siên năng
+rất đẹp | xinh xắn | xinh sắn, sinh xắn, xin xắn
+không còn gì bên trong | trống rỗng | trống rổng, chống rỗng, trống giỗng
+có nhiều cây cối xanh tươi | xanh tươi | sanh tươi, xanh tưới, xan tươi
+cho người khác thứ của mình | chia sẻ | chia sẽ, cha sẻ, chia xẻ
+rất cẩn thận, không cẩu thả | chu đáo | tru đáo, chu đáu, chu đạo
+vui vẻ, hay cười | tươi cười | tươi cừơi, tưới cười, tươi cưởi
+thời gian buổi sáng sớm | bình minh | bình mình, bìn minh, bình mịnh
+ở bên cạnh nhau | gần gũi | gần gủi, gầng gũi, gần gụi
+mặt trời lặn | hoàng hôn | hoàn hôn, hoàng hông, hoàng hồn
+nói to lên | la hét | la hết, ra hét, la hẹt
+yên lặng, không có tiếng động | im lặng | im lặn, iêm lặng, im lạng
+người ở cạnh nhà | hàng xóm | hàng sóm, hàn xóm, hàng xốm
+rất mạnh mẽ, không sợ hãi | dũng cảm | dũng cãm, dủng cảm, dũn cảm
+trời có nhiều nắng | nắng chang chang | nắng trang trang, nắn chang chang, nắng chan chan
+khi gió thổi nhẹ | gió hiu hiu | gió hiu hiêu, dó hiu hiu, gió hiêu hiu
+biết ơn người khác | cảm ơn | cám ơng, cảm ơng, cảm ởn
+cây có quả màu vàng, vị chua | quả chanh | quả trang, quả chang, quả chăn
+không nói dối | trung thực | chung thực, trung thựt, trun thực
 ''';

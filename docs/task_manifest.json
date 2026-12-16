@@ -30,7 +30,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/context_clues_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan15-context-clues",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -41,7 +41,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/verbal_analogy_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan14-verbal-analogy",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -52,7 +52,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/word_categories_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan13-word-categories",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -63,7 +63,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/grammar_fix_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan12-grammar-fix",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -74,7 +74,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/spelling_challenge_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan10-spelling-challenge",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -85,7 +85,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/vocabulary_recall_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan10-vocabulary-recall",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -96,7 +96,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/reading_comprehension_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan09-reading-comprehension",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -107,7 +107,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/reading_sprint_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan08-reading-sprint",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -118,7 +118,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/missing_word_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan07-missing-word",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -129,7 +129,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/sentence_order_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan06-sentence-order",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },

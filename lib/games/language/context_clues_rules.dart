@@ -56,7 +56,7 @@ final class ContextCluesDeck {
   }
 
   static const gameId = 'LAN15';
-  static const generatorVersion = 1;
+  static const generatorVersion = 2;
   static const maxSeed = SeededRandom.maxSeed;
 
   final int seed;

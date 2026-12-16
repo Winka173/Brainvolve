@@ -29,6 +29,30 @@ Had Minh just come inside? | yes | no, he was leaving, he never went out | left 
 # The cake had no candles left, the plates were stacked in the sink, and balloons were tied to every chair.
 What event had just happened? | a party | a test, a funeral, a race | balloons were tied to every chair
 Had people eaten the cake? | yes | no, only one person, nobody came | plates were stacked in the sink
+# Lan yawned, rubbed her eyes and turned off the lamp beside her bed.
+What is Lan about to do? | go to sleep | go to school, cook dinner, go for a run | turned off the lamp
+How does Lan feel? | tired | excited, angry, hungry | yawned
+# The football pitch was covered in puddles, and the referee pointed at the dark sky and shook his head.
+Will the match go ahead? | no | yes, only the first half, it already finished | shook his head
+Why might the match stop? | the weather is bad | a player is hurt, the ball is lost, the crowd left | covered in puddles
+# Minh's mother smiled when she saw the clean kitchen and the plates stacked neatly by the sink.
+Who probably cleaned the kitchen? | Minh | a cleaner, the neighbour, nobody | clean kitchen
+Is his mother pleased? | yes | no, she is angry, she did not notice | smiled
+# The dog stood by the front door with its lead in its mouth, wagging its tail.
+What does the dog want? | to go for a walk | to sleep, to eat, to have a bath | its lead in its mouth
+Is the dog happy? | yes | no, it is scared, it is sick | wagging its tail
+# Tuan put on his gloves, wrapped a thick scarf round his neck and stepped out into the snow.
+What season is it? | winter | summer, spring, autumn | into the snow
+Is it cold outside? | yes | no, it is mild, it is very hot | thick scarf
+# The cinema was silent except for the sound of popcorn, and every eye was on the screen.
+Has the film started? | yes | no, it has ended, it was cancelled | every eye was on the screen
+Are people enjoying the film? | yes | no, they are bored, they are leaving | every eye
+# Grandma's suitcase was packed and waiting by the door, and she kept checking her ticket.
+Is Grandma going on a trip? | yes | no, she just came back, she is moving house | suitcase was packed
+Is she worried about missing it? | yes | no, she is calm, she forgot the ticket | kept checking her ticket
+# The candles were lit, the table was covered with presents, and everyone started singing.
+What is happening? | a birthday party | a wedding, a school lesson, a funeral | presents
+Are people happy? | yes | no, they are sad, they are bored | started singing
 ''';
 
 const vietnameseInferences = '''
@@ -56,4 +80,28 @@ Minh vừa từ ngoài vào phải không? | đúng vậy | không, cậu đang 
 # Bánh kem không còn nến, đĩa xếp chồng trong bồn rửa, và bóng bay buộc ở mọi chiếc ghế.
 Vừa có sự kiện gì? | một bữa tiệc | một bài kiểm tra, một đám tang, một cuộc đua | bóng bay buộc ở mọi chiếc ghế
 Mọi người đã ăn bánh chưa? | rồi | chưa, chỉ một người ăn, không ai đến | đĩa xếp chồng trong bồn rửa
+# Lan ngáp dài, dụi mắt rồi tắt chiếc đèn cạnh giường.
+Lan sắp làm gì? | đi ngủ | đi học, nấu cơm, chạy bộ | tắt chiếc đèn
+Lan đang cảm thấy thế nào? | buồn ngủ | háo hức, tức giận, đói bụng | ngáp dài
+# Sân bóng đầy vũng nước, trọng tài chỉ lên bầu trời u ám rồi lắc đầu.
+Trận đấu có diễn ra không? | không | có, chỉ hiệp một, đã kết thúc rồi | lắc đầu
+Vì sao trận đấu có thể bị hoãn? | thời tiết xấu | cầu thủ bị thương, mất bóng, khán giả về hết | đầy vũng nước
+# Mẹ Minh mỉm cười khi thấy căn bếp sạch sẽ và chồng bát xếp gọn bên bồn rửa.
+Ai có lẽ đã dọn bếp? | Minh | người giúp việc, hàng xóm, không ai cả | căn bếp sạch sẽ
+Mẹ có hài lòng không? | có | không, mẹ đang giận, mẹ không để ý | mỉm cười
+# Chú chó đứng cạnh cửa, ngậm sợi dây dắt trong miệng và vẫy đuôi rối rít.
+Chú chó muốn gì? | đi dạo | đi ngủ, được ăn, được tắm | ngậm sợi dây dắt
+Chú chó có vui không? | có | không, nó đang sợ, nó bị ốm | vẫy đuôi
+# Tuấn đeo găng tay, quấn khăn len dày quanh cổ rồi bước ra ngoài trời tuyết.
+Đang là mùa nào? | mùa đông | mùa hè, mùa xuân, mùa thu | trời tuyết
+Bên ngoài có lạnh không? | có | không, trời ấm, trời rất nóng | khăn len dày
+# Rạp chiếu phim im phăng phắc, chỉ có tiếng nhai bỏng ngô, mọi ánh mắt đều hướng lên màn hình.
+Phim đã bắt đầu chưa? | rồi | chưa, phim đã hết, phim bị hủy | hướng lên màn hình
+Khán giả có thích phim không? | có | không, họ đang chán, họ đang ra về | mọi ánh mắt
+# Va li của bà đã xếp xong đặt cạnh cửa, và bà cứ xem đi xem lại tấm vé.
+Bà sắp đi xa phải không? | phải | không, bà vừa về, bà đang chuyển nhà | Va li của bà đã xếp xong
+Bà có lo bị lỡ chuyến không? | có | không, bà rất bình tĩnh, bà quên vé rồi | xem đi xem lại tấm vé
+# Nến đã thắp, bàn đầy quà và mọi người bắt đầu cất tiếng hát.
+Chuyện gì đang diễn ra? | tiệc sinh nhật | đám cưới, giờ học, buổi họp | bàn đầy quà
+Mọi người có vui không? | có | không, họ đang buồn, họ đang chán | cất tiếng hát
 ''';

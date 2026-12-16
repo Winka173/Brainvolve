@@ -24,6 +24,18 @@ a piece of furniture | wardrobe | lemon, thunder, violin
 a sport | tennis | spoon, garden, honey
 a job | baker | carpet, orange, storm
 a fish | salmon | parrot, lamp, ribbon
+a room | kitchen | parrot, hammer, apple
+a month | October | candle, salmon, ruler
+an insect | beetle | onion, saucer, mountain
+a weather word | drizzle | spoon, castle, carrot
+a metal | copper | penguin, lettuce, blanket
+a season | autumn | basket, giraffe, pencil
+a kitchen item | saucepan | donkey, comet, sweater
+a feeling | joy | brick, kettle, apple
+a kind of tool | hammer | peach, owl, cloud
+a kind of drink | lemonade | pebble, jacket, beetle
+a kind of job | dentist | cherry, pillow, river
+a kind of flower | daisy | wrench, lizard, brick
 ''';
 
 const vietnameseCategories = '''
@@ -47,4 +59,19 @@ một món đồ nội thất | tủ quần áo | quả chanh, sấm sét, đàn
 một môn thể thao | quần vợt | cái thìa, khu vườn, mật ong
 một nghề | thợ làm bánh | tấm thảm, quả cam, cơn bão
 một loài cá | cá hồi | con vẹt, cái đèn, dải ruy băng
+một đồ uống | nước chanh | hòn sỏi, áo khoác, con bọ
+một hình | hình tam giác | bơ, chó con, cơn mưa
+một căn phòng | nhà bếp | con vẹt, cái búa, quả táo
+một tháng | tháng mười | cây nến, cá hồi, thước kẻ
+một loài côn trùng | bọ cánh cứng | củ hành, cái đĩa, ngọn núi
+một đồ nội thất | tủ quần áo | dưa hấu, chim sẻ, sấm sét
+một kim loại | đồng | chim cánh cụt, rau diếp, cái chăn
+một mùa | mùa thu | cái giỏ, hươu cao cổ, bút chì
+một đồ dùng nhà bếp | cái nồi | con lừa, sao chổi, áo len
+một cảm xúc | niềm vui | viên gạch, ấm nước, quả táo
+thuộc nhóm dụng cụ | cái búa | quả đào, con cú, đám mây
+thuộc nhóm nghề | nha sĩ | quả anh đào, cái gối, dòng sông
+thuộc nhóm loài hoa | hoa cúc | cờ lê, thằn lằn, viên gạch
+thuộc nhóm hiện tượng thời tiết | mưa phùn | cái thìa, lâu đài, cà rốt
+thuộc nhóm loài cá | cá thu | hoa tulip, cái thang, cái đệm
 ''';

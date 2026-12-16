@@ -20,6 +20,23 @@ water falling from clouds | rain | fog, snow, hail
 a small round fruit that grows in bunches | grape | melon, mango, pear
 a machine that keeps food cold | fridge | oven, kettle, toaster
 a person who writes books | author | editor, painter, singer
+a person who fixes teeth | dentist | farmer, painter, pilot
+a place where you can see many animals | zoo | bank, bakery, office
+a small house for a dog | kennel | stable, barn, hive
+the season after summer | autumn | spring, winter, noon
+a sweet food made by bees | honey | butter, cheese, flour
+a long seat for several people | bench | stool, shelf, drawer
+the number after nine | ten | seven, twelve, eight
+a large body of salt water | ocean | pond, puddle, stream
+a tool for sweeping the floor | broom | ladder, hammer, kettle
+a building where films are shown | cinema | prison, factory, temple
+a baby cat | kitten | puppy, calf, chick
+a vegetable that makes you cry when you cut it | onion | carrot, potato, pea
+a vehicle with two wheels and pedals | bicycle | tractor, lorry, canoe
+the cold white flakes that fall in winter | snow | rain, fog, hail
+a person who looks after sick animals | vet | chef, judge, clerk
+a book of maps | atlas | diary, novel, menu
+a room where you sleep | bedroom | kitchen, hallway, attic
 ''';
 
 const vietnameseDefinitions = '''
@@ -39,4 +56,23 @@ nước rơi xuống từ mây | mưa | sương mù, tuyết, mưa đá
 quả nhỏ tròn mọc thành chùm | quả nho | quả dưa, quả xoài, quả lê
 máy giữ cho thức ăn lạnh | tủ lạnh | lò nướng, ấm đun nước, máy nướng bánh
 người viết sách | tác giả | biên tập viên, họa sĩ, ca sĩ
+người chữa răng | nha sĩ | nông dân, họa sĩ, phi công
+nơi có thể xem nhiều loài thú | sở thú | ngân hàng, tiệm bánh, văn phòng
+ngôi nhà nhỏ cho chó | chuồng chó | chuồng ngựa, nhà kho, tổ ong
+mùa đến sau mùa hè | mùa thu | mùa xuân, mùa đông, buổi trưa
+món ngọt do ong làm ra | mật ong | bơ, phô mai, bột mì
+ghế dài cho nhiều người ngồi | ghế băng | ghế đẩu, kệ sách, ngăn kéo
+số đứng sau số chín | mười | bảy, mười hai, tám
+vùng nước mặn rất rộng | đại dương | ao, vũng nước, con suối
+dụng cụ để quét nhà | chổi | thang, búa, ấm nước
+nơi chiếu phim | rạp chiếu phim | nhà tù, nhà máy, chùa
+trái nghĩa với ban ngày | ban đêm | buổi trưa, bình minh, tuần lễ
+mèo còn nhỏ | mèo con | chó con, bê, gà con
+loại củ làm cay mắt khi cắt | củ hành | cà rốt, khoai tây, đậu Hà Lan
+xe hai bánh có bàn đạp | xe đạp | máy cày, xe tải, ca nô
+những bông trắng lạnh rơi vào mùa đông | tuyết | mưa, sương mù, mưa đá
+người chữa bệnh cho vật nuôi | bác sĩ thú y | đầu bếp, thẩm phán, thư ký
+máy giữ thức ăn lạnh | tủ lạnh | máy nướng bánh, ấm điện, lò sưởi
+cuốn sách gồm nhiều bản đồ | tập bản đồ | nhật ký, tiểu thuyết, thực đơn
+căn phòng để ngủ | phòng ngủ | nhà bếp, hành lang, gác xép
 ''';
