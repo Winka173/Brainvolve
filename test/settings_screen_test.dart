@@ -85,7 +85,7 @@ void main() {
     );
     await _open(tester, store);
     await _openSettings(tester);
-    final context = tester.element(find.text('Appearance'));
+    final context = tester.element(find.byType(Scaffold).last);
     final deviceTextSize = MediaQueryData.fromView(
       tester.view,
     ).textScaler.scale(20);
