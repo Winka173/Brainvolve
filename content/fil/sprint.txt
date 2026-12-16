@@ -1,0 +1,96 @@
+# Maagang nagpunta si Nita sa palengke para bumili ng talong. Umuwi siyang may apat na talong sa bayong at nagluto siya ng torta.
+Anong gulay ang binili ni Nita? | talong | kalabasa, sayote, okra
+Ano ang niluto ni Nita pag-uwi? | torta | ginataan, pinakbet, sinigang
+# Inilipat ni Mario ang bangko sa ilalim ng puno ng mangga. Doon niya hinintay ang karpintero na dumating bago magtanghali.
+Sa ilalim ng anong puno inilagay ni Mario ang bangko? | mangga | bayabas, santol, duhat
+Sino ang hinintay ni Mario? | karpintero | tubero, pintor, mananahi
+# Bumaba si Cora sa harap ng botika. Tinawagan niya ang kapatid niya para ipaalam na dala na niya ang payong.
+Sa harap ng anong lugar bumaba si Cora? | botika | panaderya, munisipyo, paaralan
+Ano ang dala ni Cora nang tumawag siya? | payong | sumbrero, pamaypay, dyaket
+# Natanggap ni Lina ang kahon noong Huwebes. May laman itong tatlong rolyo ng asul na sinulid para sa mga punda na tinatahi niya.
+Anong araw natanggap ni Lina ang kahon? | Huwebes | Martes, Biyernes, Sabado
+Anong kulay ng sinulid ang nasa kahon? | asul | dilaw, rosas, lila
+# Sa pinakadulong mesa umupo si Ben. Umorder siya ng lugaw at humingi ng dagdag na kalamansi sa tindera.
+Ano ang inorder ni Ben? | lugaw | pansit, sopas, champorado
+Ano ang hiningi ni Ben na dagdag? | kalamansi | sili, bawang, sibuyas
+# Nagdala si Lita ng banig sa parke. Nang magdilim ang langit ay itiniklop niya ang banig at nagtungo sa silungan sa may tarangkahan.
+Ano ang dinala ni Lita sa parke? | banig | duyan, kumot, bangko
+Saang bahagi ng parke naroon ang silungan? | sa may tarangkahan | sa tabi ng lawa, sa likod ng entablado, sa ilalim ng tulay
+# Kulay pula ang marka sa susi ng bodega. Isinabit ito ni Noel sa kawit na pinakamalapit sa bintana.
+Anong kulay ang marka ng susi ng bodega? | pula | berde, itim, kayumanggi
+Ano ang pinakamalapit sa kawit na pinagsabitan ni Noel? | bintana | lababo, kalan, hagdan
+# Tuwing Linggo ay nagdidilig si Eva ng mga halaman sa balkonahe. Nitong umaga ay napansin niyang namumulaklak na ang sampaguita.
+Anong araw nagdidilig ng halaman si Eva? | Linggo | Lunes, Miyerkules, Sabado
+Anong halaman ang namumulaklak na? | sampaguita | santan, gumamela, dama de noche
+# Nakita ni Ruel ang lumang pitaka sa ilalim ng kutson. May isang kupas na litrato sa pinakamaliit na bulsa nito.
+Saan nakita ni Ruel ang lumang pitaka? | sa ilalim ng kutson | sa ibabaw ng kama, sa loob ng aparador, sa likod ng pinto
+Ano ang laman ng pinakamaliit na bulsa ng pitaka? | litrato | tiket, resibo, selyo
+# Sa unang paghinto ng bus ay bumili si Paz ng nilagang mani. Naghihintay sa terminal ang pinsan niya kaya itinabi niya ang isang supot para rito.
+Ano ang binili ni Paz nang unang huminto ang bus? | nilagang mani | nilagang mais, pritong saging, inihaw na kamote
+Para kanino ang itinabing supot ni Paz? | pinsan niya | kapatid niya, tiyahin niya, kapitbahay niya
+# Nakatanggap si Dino ng paanyaya sa isang palihan sa paggawa ng palayok. Sa Sabado ito gaganapin sa lumang bulwagan sa tabi ng plasa.
+Ano ang gagawin sa palihang dadaluhan ni Dino? | palayok | basket, kandila, sabon
+Saang gusali gaganapin ang palihan? | lumang bulwagan | bagong aklatan, malaking gym, maliit na museo
+# Nasa ikalawang palapag ang bagong pagawaan ng sapatos. Dinala roon ni Mila ang sandalyas niyang napigtas ang tali.
+Saang palapag ang pagawaan ng sapatos? | ikalawang palapag | unang palapag, ikatlong palapag, ikaapat na palapag
+Aling bahagi ng sandalyas ni Mila ang napigtas? | tali | suwelas, takong, padron
+# Pinapili ni Lolo si Dely ng garapon para sa mga butones. Pinili niya ang garapong may takip na dilaw at inilagay iyon sa ibabaw ng aparador.
+Ano ang ilalagay sa garapong pinili ni Dely? | mga butones | mga holen, mga barya, mga buto
+Saan ipinatong ni Dely ang garapon? | sa ibabaw ng aparador | sa loob ng kabinet, sa ilalim ng kama, sa ibabaw ng mesa
+# Nagsimula ang paligsahan sa paglangoy nang alas-otso. Sa tabi ng hagdan ng palanguyan iniwan ni Rina ang tsinelas niya.
+Anong oras nagsimula ang paligsahan sa paglangoy? | alas-otso | alas-siyete, alas-nuwebe, alas-diyes
+Ano ang iniwan ni Rina sa tabi ng hagdan? | tsinelas | tuwalya, supot, relo
+# May bitbit na ekis na gawa sa karton si Lando nang pumasok siya sa silid. Gagamitin iyon ng grupo niya bilang tanda sa mapa ng grupo.
+Anong hugis ang bitbit ni Lando? | ekis | bilog, tatsulok, parisukat
+Saan gagamiting tanda ang karton? | sa mapa | sa bintana, sa kahon, sa kisame
+# Sa tindahang kaharap ng sakayan bumili si Belen ng panyo. Pinili niya ang may guhit na puti dahil kapareho iyon ng guhit sa blusa niya.
+Ano ang binili ni Belen? | panyo | tuwalya, medyas, laso
+Anong kulay ang guhit sa pinili ni Belen? | puti | rosas, kahel, luntian
+# Inihanda ni Jun ang martilyo at mga pako para maikabit ang estante. Bago siya magsimula ay humiram siya ng metro sa katabing bahay.
+Ano ang ikakabit ni Jun? | estante | kurtina, salamin, gripo
+Ano ang hiniram ni Jun sa katabing bahay? | metro | lagari, plais, liyabe
+# Binasa ni Aida ang unang pahina habang naghihintay ng tawag. Ginamit niyang pananda ang lumang resibo mula sa panaderya.
+Ano ang ginamit na pananda ni Aida? | lumang resibo | tuyong dahon, manipis na laso, tiklop na papel
+Saan galing ang ginamit na pananda ni Aida? | panaderya | parmasya, karinderya, palengke
+# Inihulog ni Roy ang sulat sa kahon na kulay pula sa labas ng koreo. Malapit sa dagat nakatira ang tiyahin niya na padadalhan niya ng sulat.
+Anong kulay ng kahong hinulugan ni Roy? | pula | dilaw, berde, asul
+Para kanino ang sulat ni Roy? | tiyahin niya | kaibigan niya, guro niya, lola niya
+# Naglaga si Nora ng anim na itlog para sa meryenda. Inilagay niya ang tatlo sa maliit na baunan ng kapatid niya.
+Ilang itlog ang nilaga ni Nora? | anim | apat, lima, pito
+Kaninong baunan ang nilagyan ni Nora ng tatlong itlog? | kapatid niya | sa anak niya, sa kapitbahay niya, sa pinsan niya
+# Sa may plasa nag-abang ng traysikel si Bert. May dala siyang raketa dahil pupunta siya sa ensayo ng badminton.
+Anong sasakyan ang inabangan ni Bert? | traysikel | jeep, bus, taksi
+Anong gamit pang-ensayo ang dala ni Bert? | raketa | bola, lubid, lambat
+# Pinintahan ni Beth ang pinto ng silid ng kulay berde. Nilagyan niya ng nakatiklop na karton ang ilalim para manatiling bukas ang pinto.
+Anong kulay ang ipininta ni Beth sa pinto? | berde | pula, puti, lila
+Ano ang ipinasak ni Beth sa ilalim ng pinto? | nakatiklop na karton | piraso ng goma, bilog na bato, lumang tuwalya
+# Dalawa ang pitsel ng malamig na tubig na dinala ni Marlon sa pulong. Inilapag niya ang mga iyon sa maliit na mesa sa tabi ng bentilador.
+Ilang pitsel ng tubig ang dinala ni Marlon? | dalawa | isa, tatlo, apat
+Ano ang nasa tabi ng mesang pinaglagyan ng mga pitsel? | bentilador | bintana, kabinet, pisara
+# May bagong oras ang paghakot ng basura sa kalye nina Cely. Sa halip na hapon ay alas-siyete na ng umaga ang daan ng trak.
+Ano ang hinahakot ng trak na dumaraan sa kalye nina Cely? | basura | gulay, buhangin, kahoy
+Anong oras na ngayon dumaraan ang trak? | alas-siyete | alas-sais, alas-otso, alas-diyes
+# Sa tabi ng pinto nakita ni Ines ang ekstrang tali para sa sampayan. Ginamit niya iyon para itali ang mga lumang dyaryo.
+Saan nakita ni Ines ang ekstrang tali? | sa tabi ng pinto | sa tabi ng hagdan, sa loob ng bag, sa ibabaw ng bubong
+Ano ang itinali gamit ang ekstrang tali? | mga lumang dyaryo | mga lumang damit, mga lumang kahon, mga lumang banig
+# Dumating si Lorna sa terminal na may dalang supot ng suman. Sa ikatlong bay siya naghintay dahil doon nakaparada ang bus pauwi sa kanila.
+Ano ang nasa supot na dala ni Lorna? | suman | kutsinta, puto, bibingka
+Saang bay naghintay si Lorna? | ikatlong bay | unang bay, ikalawang bay, ikaapat na bay
+# May patikim na sariwang pinya sa puwesto sa tabi ng timbangan. Tinikman iyon ni Erwin bago siya bumili ng pinya. Dalawa ang binili niya at parehong buo ang mga ito.
+Saan naroon ang puwesto na may patikim? | sa tabi ng timbangan | sa ilalim ng hagdan, sa tapat ng bintana, sa gilid ng paradahan
+Ilang buong pinya ang binili ni Erwin? | dalawa | isa, tatlo, apat
+# Naglinis si Teresa ng lumang makinang panahi. Sa maliit na dibuhista nito ay nakakita siya ng isang tansong didal.
+Anong makina ang nilinis ni Teresa? | makinang panahi | makinilya, gilingan, makinang pangkape
+Ano ang nakita ni Teresa sa dibuhista? | didal | karayom, aspile, gunting
+# Nagluto si Anita ng ginataang kalabasa para sa hapunan. Nagtabi siya ng isang mangkok para sa kapitbahay na nagbigay sa kaniya ng kalabasa.
+Anong ulam ang inihanda ni Anita? | ginataang kalabasa | nilagang kalabasa, pritong kalabasa, ginisang kalabasa
+Kanino galing ang gulay na niluto ni Anita? | sa kapitbahay | sa kapatid, sa pinsan, sa tindera
+# Dumaan si Luning sa silid-aklatan bago umuwi. Ibinalik niya ang aklat tungkol sa mga ibon at humiram ng aklat tungkol sa mga puno.
+Saang lugar dumaan si Luning bago umuwi? | silid-aklatan | museo, munisipyo, tindahan
+Ano ang paksa ng bagong hiniram ni Luning? | mga puno | mga bato, mga isda, mga ulap
+# Sa munting pantalan ay hinintay ni Perla ang bangkang may bubong na puti. Nang dumaong iyon ay iniabot niya ang bayad sa bangkero.
+Anong kulay ng bubong ng bangkang hinintay ni Perla? | puti | dilaw, asul, pula
+Kanino iniabot ni Perla ang bayad? | sa bangkero | sa tindera, sa guwardiya, sa tagalinis
+# Naghanda si Tess ng mga tasa bago dumating ang mga kasama niya sa ensayo. May mainit na salabat sa takure at may nilagang saba sa pinggan.
+Anong inumin ang nasa takure? | salabat | kape, gatas, tsokolate
+Ano ang inihain ni Tess sa pinggan? | nilagang saba | nilagang mani, nilagang kamote, nilagang mais

@@ -1,0 +1,130 @@
+@young: ay anak ng
+tuta | aso
+kuting | pusa
+sisiw | manok
+bisiro | kabayo
+bulo | kalabaw
+guya | baka
+biik | baboy
+batang kambing | kambing
+batang tupa | tupa
+sisiw ng pato | pato
+sisiw ng gansa | gansa
+sisiw ng pugo | pugo
+sisiw ng pabo | pabo
+inakay ng kalapati | kalapati
+inakay ng agila | agila
+inakay ng kuwago | kuwago
+inakay ng maya | maya
+bagong pisang pagong | pagong
+bagong pisang buwaya | buwaya
+bagong pisang pawikan | pawikan
+batang kuneho | kuneho
+batang usa | usa
+batang elepante | elepante
+batang unggoy | unggoy
+batang leon | leon
+@home: ay nakatira sa
+bubuyog | bahay-pukyutan
+anay | punso
+pugita | siwang ng bato sa dagat
+tilapya | palaisdaan
+kalabaw | kulungan sa bukid
+baboy | babuyan
+manok | manukan
+kabayo | kuwadra
+kalapati | kulungan ng kalapati
+ginintuang kuhol | palayan
+tahong | kumpol sa batuhang baybayin
+talaba | mga tukod sa tubig-alat
+alimango | bakawan
+alimasag | mabuhanging sahig ng dagat
+dilis | tubig-alat
+butanding | malawak na karagatan
+dugong | mababaw na dagat na maraming damong-dagat
+isdang payaso | anemona sa dagat
+isdang paru-paro | bahurang korales
+hipong tabang | ilog
+bulating lupa | mamasa-masang lupa
+surot | tahi ng kutson
+gamugamo ng damit | loob ng aparador
+paniki sa kuweba | yungib
+gagambang bahay | sulok ng kisame
+@use: ay ginagamit para
+walis | maglinis ng sahig
+suklay | magtanggal ng buhol sa buhok
+kutsara | sumandok ng sabaw
+gunting | gumupit ng papel
+karayom | manahi ng damit
+plantsa | magtanggal ng gusot sa damit
+pambura | magbura ng marka ng lapis
+pambutas | bumutas ng papel
+termometro | sumukat ng temperatura
+orasan | malaman ang oras
+timbangan | sumukat ng bigat
+payong | sumilong sa ulan
+pito | magbigay ng senyas sa laro
+kalaykay | magtipon ng tuyong dahon
+pala | maghukay ng lupa
+pamaypay | magpahangin sa sarili
+sandok | magsalin ng ulam mula sa kaldero
+sipit ng damit | ikabit ang labada sa sampayan
+lente na pampalaki | makitang mas malaki ang maliliit na bagay
+kandado | siguruhing hindi mabuksan ang tarangkahan
+pamunas | magpunas ng mesa
+pambukas ng lata | magbukas ng de-latang pagkain
+metro | sumukat ng haba
+salaan | maghiwalay ng buto sa katas
+kudkuran | magkayod ng niyog
+@source: ay gawa sa
+kuwintas na kabibe | kabibe
+gata | pinigang laman ng niyog
+boteng salamin | salamin
+tubong tanso | tanso
+kurtinang seda | seda
+tsokolate | buto ng kakaw
+toyo | butil ng soya
+tokwa | gatas ng soya
+kesong puti | gatas ng kalabaw
+itlog na maalat | itlog ng pato
+pinipig | murang butil ng palay
+tinapa | pinausukang isda
+daing na bangus | bangus
+bagoong alamang | binurong alamang
+giniling na kape | inihaw na butil ng kape
+tsaa ng tanglad | dahon ng tanglad
+maskobado | katas ng tubo
+latik na buo-buo | gata na niluto hanggang magmantika
+pamaypay na anahaw | dahon ng anahaw
+banig na pandan | hinabing dahon ng pandan
+palayok | luwad na pinatigas sa init
+pasong semento | semento
+walis tingting | tadyang ng dahon ng niyog
+lamesang kahoy | tabla
+lubid na abaka | hibla ng abaka
+@work: ay nagtatrabaho sa
+guro | paaralan
+dentista | klinika sa ngipin
+serbedor | restawran
+parmasyutiko | botika
+kartero | tanggapan ng koreo
+panadero | panaderya
+barbero | barberya
+mekaniko | talyer
+magsasaka | bukid
+mangingisda | bangkang pangisda
+kusinero | kusina
+karpintero | pagawaan ng muwebles
+tagalaba | labahan
+tagapag-alaga ng hayop | zoo
+tagapagturo ng paglangoy | languyan
+laybraryan | aklatan
+aktor sa entablado | teatro
+mananahi | patahian
+tindera ng gulay | palengke
+resepsiyonista | resepsiyon
+nars | ospital
+tekniko sa pagsusuri ng sampol | laboratoryo
+tagatanggap ng deposito | bangko
+tagapagtimpla ng kape | kapihan
+tagapag-alaga ng mga punla | punlaan

@@ -1,0 +1,110 @@
+graine : germer :: œuf : ? | éclore | mûrir, fleurir, bourgeonner
+poussin : poule :: caneton : ? | cane | dinde, pintade, perdrix
+renard : terrier :: abeille domestique : ? | ruche | toile, étable, volière
+mouton : bêler :: cheval : ? | hennir | grogner, miauler, coasser
+sanglier : groin :: chien : ? | truffe | griffe, babine, coussinet
+poisson : nageoire :: libellule : ? | aile | antenne, abdomen, patte
+renard : renarde :: cerf : ? | biche | faon, chèvre, jument
+chêne : gland :: noisetier : ? | noisette | noix, châtaigne, amande
+châtaigne : bogue :: petit pois : ? | cosse | noyau, calice, pépin
+bambou : panda géant :: eucalyptus : ? | koala | lémurien, paresseux, castor
+boulanger : pain :: potier : ? | pot | écharpe, savon, chaussure
+raisin : jus de raisin :: olive : ? | huile d’olive | vinaigre de cidre, lait d’amande, sirop d’érable
+vache : lait :: poule : ? | œuf | pain, tourte, fromage
+maïs : polenta :: pois chiches : ? | houmous | ratatouille, gaspacho, tapenade
+cueillette : fraises :: vendanges : ? | raisins | figues, prunes, abricots
+abricot : noyau :: pomme : ? | pépin | tige, feuille, peau
+miel : abeille :: soie : ? | ver à soie | mouton, alpaga, papillon de jour
+thé : théière :: café : ? | cafetière | salière, soupière, passoire
+pain : grille-pain :: gaufre : ? | gaufrier | fouet, éplucheur, presse-agrumes
+noix : coque :: pomme de terre : ? | pelure | noyau, cosse, pépin
+rabot : raboter :: lime : ? | limer | lier, visser, tracer
+vis : tournevis :: clou : ? | marteau | pinceau, ciseau, mètre pliant
+papier : ciseaux :: bois épais : ? | scie | spatule, pelle, pince à épiler
+eau de cuisson : passoire :: poussière : ? | aspirateur | radiateur, bouilloire, lampe
+courrier : boîte aux lettres :: bouteilles en verre à recycler : ? | borne à verre | armoire à pharmacie, mangeoire, bac à compost
+boussole : orientation :: chronomètre : ? | durée | masse, température, longueur
+centimètre : règle graduée :: degré Celsius : ? | thermomètre | compteur de pas, baromètre, balance
+peinture : pinceau :: encre : ? | plume d’écriture | taille-crayon, gomme, compas
+photographe : appareil photo :: géomètre : ? | théodolite | stéthoscope, sismographe, microphone
+cordonnier : chaussures :: horloger : ? | montres | lunettes, chapeaux, sacs
+vélo : guidon :: voiture : ? | volant | capot, essuie-glace, klaxon
+piéton : trottoir :: cycliste : ? | piste cyclable | escalier mécanique, passage souterrain pour piétons, voie ferrée
+avion : aéroport :: train : ? | gare | port, parking, péage
+métro : rame :: téléphérique : ? | cabine | nacelle de montgolfière, cale, roulotte
+marin : naviguer :: pilote d’avion : ? | voler | plonger, pédaler, grimper
+bateau : proue :: avion : ? | nez | aile, moteur, train d’atterrissage
+bagage enregistré : soute :: valise de cabine : ? | compartiment supérieur | poste de pilotage, passerelle, tapis roulant
+patineur : glisser :: rameur : ? | ramer | pédaler, courir, plonger
+visiteur d’un musée : billet d’entrée :: voyageur du métro : ? | titre de transport | ticket de caisse, carte de fidélité, carte postale
+clignotant : signaler un changement de direction :: feu stop : ? | signaler un freinage | éclairer la plaque, indiquer une marche arrière, marquer une priorité
+guitare : cordes :: trompette : ? | pistons | anche, archet, soufflet
+violon : archet :: tambour : ? | baguettes | pédales, touches, coulisse
+partition : notes :: carte routière : ? | routes | horaires, titres, chapitres
+théâtre : comédien :: cirque : ? | acrobate | documentaliste, cadreur, huissier
+photographie : photographe :: sculpture : ? | sculpteur | chanteur, relieur, danseur
+galerie : tableaux :: bibliothèque : ? | livres | outils, plantes, bijoux
+piano : pianiste :: orgue : ? | organiste | choriste, accordeur, violoniste
+tempo : métronome :: hauteur de référence : ? | diapason | microphone, haut-parleur, casque
+potier : argile :: vannier : ? | osier | zinc, granit, cuir
+trombone : coulisse :: accordéon : ? | soufflet | chevalet, pavillon, maillet
+carré : quatre côtés :: hexagone : ? | six côtés | cinq côtés, sept côtés, huit côtés
+cercle : circonférence :: rectangle : ? | périmètre | diamètre, aire, volume
+triangle : trois sommets :: cube : ? | huit sommets | quatre sommets, six sommets, dix sommets
+demi-heure : trente minutes :: quart d’heure : ? | quinze minutes | cinq minutes, dix minutes, vingt minutes
+jour : vingt-quatre heures :: semaine : ? | sept jours | cinq jours, dix jours, trente jours
+litre : volume :: mètre : ? | longueur | masse, vitesse, intensité
+eau gelée : solide :: vapeur d’eau : ? | gaz | liquide, métal, poudre
+glace : fondre :: eau liquide : ? | s’évaporer | rouiller, brûler, fermenter
+addition : somme :: multiplication : ? | produit | différence, quotient, reste
+double : deux fois :: triple : ? | trois fois | quatre fois, cinq fois, six fois
+repeindre : peindre de nouveau :: relire : ? | lire de nouveau | lire très vite, lire à voix haute, arrêter de lire
+nageur : nager :: patineur : ? | patiner | galoper, pédaler, skier
+sous-sol : sous le sol :: sous-marin : ? | sous la surface de la mer | au bord de la mer, au-dessus de la mer, derrière la digue
+heureux : bonheur :: triste : ? | tristesse | impatience, surprise, confiance
+généreux : générosité :: curieux : ? | curiosité | politesse, prudence, timidité
+cuisinier : cuisinière :: boulanger : ? | boulangère | boulangerie, fournil, fournée
+hôpital : hôpitaux :: journal : ? | journaux | journées, journaliers, journalistes
+prune : pruneau :: raisin : ? | raisin sec | jus de raisin, raisin blanc, pépin de raisin
+lavable : laver :: pliable : ? | plier | plisser, déchirer, repasser
+phrase interrogative : point d’interrogation :: phrase exclamative : ? | point d’exclamation | virgule, point-virgule, parenthèse
+rassurer : apaiser :: décevoir : ? | désappointer | divertir, émerveiller, amuser
+bruit : ouïe :: parfum : ? | odorat | toucher, vue, équilibre
+papier de verre : rugueux :: soie : ? | lisse | granuleuse, collante, friable
+journée ensoleillée : soleil :: nuit étoilée : ? | étoiles | pluie, brouillard, neige
+est : ouest :: nord : ? | sud | nord-est, sud-ouest, nord-ouest
+aube : lever du soleil :: crépuscule du soir : ? | coucher du soleil | midi solaire, pleine lune, éclaircie
+source : début du cours d’eau :: embouchure : ? | fin du cours d’eau | versant de la vallée, fond du lit, milieu du cours d’eau
+île : entourée d’eau :: péninsule : ? | reliée au continent par un côté | entièrement sous l’eau, en pleine mer, séparée du continent de tous côtés
+grêle : grêlon :: neige : ? | flocon | goutte, cristal de sel, glaçon de gouttière
+éclair : lumière :: tonnerre : ? | bruit | odeur, couleur, reflet
+football : ballon :: hockey sur glace : ? | palet | dé, frisbee, bouchon
+tennis : raquette :: aviron : ? | rame | pelle, canne, bâton de ski
+piscine : natation :: patinoire : ? | patinage | ski alpin, plongée, escalade
+basket-ball : panier :: tir à l’arc : ? | cible | filet de tennis, plot, ligne de touche
+rugby : ovale :: pétanque : ? | sphérique | cubique, conique, cylindrique
+marathon : course à pied :: régate : ? | course de bateaux | course de vélos, course de chevaux, course de voitures
+judo : tatami :: escrime : ? | piste | terrain en terre battue, bassin, patinoire
+surf : planche :: luge : ? | traîneau | kayak, raquettes de neige, vélo
+escalade : chaussons :: danse classique sur pointes : ? | pointes | bottes, palmes, sandales
+gardien de but : arrêter les tirs :: arbitre au football : ? | faire respecter les règles | remplacer un joueur, ramasser les ballons, marquer des buts
+oreille : boucle d’oreille :: poignet : ? | bracelet | collier, broche, ceinture
+serviette : sécher :: savon : ? | laver | éponger, plier, parfumer
+oreiller : taie :: matelas : ? | drap-housse | serviette, store, nappe
+armoire : vêtements :: vaisselier : ? | vaisselle | chaussures, outils, jouets
+chambre : lit :: salle de bain : ? | lavabo | bureau, four, établi
+veste : manche :: pantalon : ? | jambe | col, revers de manche, capuche
+chaussure : lacet :: manteau boutonné : ? | bouton | passant, doublure, ourlet
+parapluie : pluie :: parasol : ? | soleil | grésil, brouillard, verglas
+cadenas : clé :: bouchon en liège : ? | tire-bouchon | écumoire, pelle, entonnoir
+boîte de conserve : ouvre-boîte :: noix : ? | casse-noix | râpe, saladier, fouet
+bibliothèque : emprunter un livre :: bureau de poste : ? | envoyer un colis | faire réparer un vélo, réserver une piscine, cueillir des fleurs
+préface : début du livre :: épilogue : ? | fin du récit | titre du chapitre, milieu du récit, liste des personnages
+livre : page :: calendrier à effeuiller : ? | feuillet | reliure, marge, légende
+roman : chapitre :: pièce de théâtre : ? | acte | préface, couplet, rime
+heure : horloge :: date : ? | calendrier | minuteur, boussole, pluviomètre
+couplet : chanson :: strophe : ? | poème | facture, recette, notice
+lettre : enveloppe :: lunettes : ? | étui | étiquette, timbre, agrafe
+fidélité : fidèle :: patience : ? | patient | passager, pressant, pesant
+opaque : bloque la lumière :: transparent : ? | laisse passer la lumière | absorbe l’eau, renvoie les sons, retient la chaleur
+fondu au noir : image :: baisse progressive du volume : ? | son | décor, cadrage, lumière

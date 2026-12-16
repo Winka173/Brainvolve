@@ -1,0 +1,255 @@
+# Sa huling biyahe
+> May dalang bayong si Nena pagdating sa terminal.
+> Umupo siya sa tabi ng bintana.
+> Inabot niya sa konduktor ang isang nakatiklop na tiket.
+? Ano ang dalang lalagyan ni Nena? | bayong | backpack; kahon; maleta
+? Sa tabi ng ano siya umupo? | bintana | drayber; pinto; hagdan
+? Ano ang iniabot niya sa konduktor? | isang nakatiklop na tiket | isang lumang resibo; isang lukot na bayarin; isang dilaw na sobre
+
+# Ang bagong paso
+> Pumili si Lina ng pasong kulay abo.
+> Naglagay siya ng maliliit na bato sa ilalim nito.
+> Nagtanim siya roon ng isang punla ng sili.
+? Anong kulay ng napiling paso? | abo | kahel; berde; lila
+? Ano ang inilagay niya sa ilalim ng paso? | maliliit na bato | ginutay na papel; pinatuyong dahon; durog na kabibe
+? Anong punla ang itinanim niya? | punla ng sili | punla ng kamatis; punla ng talong; punla ng okra
+
+# Meryenda sa silong
+> Nagdala si Roy ng suman para sa meryenda.
+> Naglatag si Beth ng banig sa silong.
+> Nagsalin si Roy ng salabat sa dalawang baso.
+? Anong pagkain ang dinala ni Roy? | suman | turon; kutsinta; puto
+? Ano ang inilatag ni Beth? | banig | kumot; tuwalya; mantel
+? Anong inumin ang isinalin ni Roy? | salabat | kape; gatas; tsokolate
+
+# Ang lumuwag na hawakan
+> Napansin ni Dindo na maluwag ang hawakan ng dibuhista.
+> Kinuha niya ang birador mula sa kabinet.
+> Nang masikipan ang hawakan ay ibinalik niya sa loob ang mga medyas.
+? Aling bahagi ng dibuhista ang lumuwag? | hawakan | ilalim; gilid; likod
+? Anong kagamitan ang kinuha ni Dindo? | birador | martilyo; plais; liyabe
+? Anong damit ang ibinalik niya sa dibuhista? | mga medyas | mga panyo; mga kamiseta; mga shorts
+
+# Abot sa kabila
+> Tumawid si Vina sa tulay na yari sa kahoy.
+> Huminto siya sa tapat ng puwesto ng bulaklak.
+> Bumili siya ng tatlong tangkay ng santan.
+? Sa ano yari ang tinawirang tulay? | kahoy | bakal; kawayan; semento
+? Ano ang tinda sa tapat ng hinintuan niya? | bulaklak | gulay; prutas; tinapay
+? Anong uri ng bulaklak ang binili ni Vina? | santan | gumamela; sampaguita; rosal
+
+# Ang hiniram na aklat
+> Nagbalik si Perla ng aklat tungkol sa mga isda.
+> Iniabot ng tagapangasiwa ang kard na may tatak na berde.
+> Dumiretso si Perla sa estanteng malapit sa hagdan.
+? Ano ang paksa ng aklat na ibinalik ni Perla? | mga isda | mga ibon; mga halaman; mga ulap
+? Anong kulay ang tatak sa kard? | berde | asul; rosas; pula
+? Saan malapit ang estanteng pinuntahan niya? | hagdan | orasan; mesa; bintana
+
+# Bago dumilim
+> Inilipat ni Ruel ang sampayan sa tapat ng bodega.
+> Sinigurado niya ang mga damit gamit ang sipit.
+> Huli niyang isinampay ang makapal na kumot.
+? Ano ang nasa tapat ng bagong puwesto ng sampayan? | bodega | garahe; kusina; bakuran
+? Ano ang ginamit ni Ruel para hindi mahulog ang mga damit? | sipit | aspile; pisi; teyp
+? Ano ang huli niyang isinampay? | makapal na kumot | manipis na punda; bagong pantalon; basang tuwalya
+
+# Kahon mula sa itaas
+> Umakyat si Paz sa tuntungan na may dalawang baitang.
+> Inabot niya ang maliit na kahon sa ibabaw ng aparador.
+> Sa loob ng kahon ay may mga lumang litrato.
+? Ilang baitang mayroon ang tuntungan? | dalawang baitang | tatlong baitang; apat na baitang; limang baitang
+? Saan nakalagay ang kahong inabot ni Paz? | sa ibabaw ng aparador | sa loob ng kabinet; sa ibabaw ng mesa; sa ilalim ng lababo
+? Ano ang nakita niya sa kahon? | mga lumang litrato | mga lumang tiket; mga bagong sobre; mga bagong tasa
+
+# Ang puwang sa estante
+> Pinunasan ni Tomas ang estante gamit ang basang bimpo.
+> Inihanay niya sa ibabang patungan ang mga mangkok.
+> Sa pinakadulo niya inilagay ang basong may hawakan.
+? Ano ang ginamit na pamunas ni Tomas? | basang bimpo | lumang dyaryo; tuyong medyas; basang espongha
+? Ano ang inihanay niya sa ibabang patungan? | mga mangkok | mga plato; mga tinidor; mga kutsilyo
+? Anong detalye ang taglay ng basong inilagay sa pinakadulo? | may hawakan | may guhit; may takip; may bitak
+
+# Pahabol sa palengke
+> Isinulat ni Nora ang bibilhin sa likod ng resibo.
+> Sa unang tindahan ay nakabili siya ng kalahating kilong sibuyas.
+> Sa puwestong malapit sa pasukan niya kinuha ang hinog na pinya.
+? Saan isinulat ni Nora ang bibilhin? | sa likod ng resibo | sa pabalat ng kuwaderno; sa gilid ng karton; sa loob ng sobre
+? Gaano karaming sibuyas ang binili niya? | kalahating kilong sibuyas | isang kilong sibuyas; dalawang kilong sibuyas; tatlong kilong sibuyas
+? Anong prutas ang kinuha niya sa puwestong malapit sa pasukan? | hinog na pinya | hinog na papaya; hinog na mangga; hinog na suha
+
+# Hapunan sa balkonahe
+> Naglapag si Tess ng bilog na mesa sa balkonahe.
+> Nasa gitna ng mesa ang pitsel ng tubig.
+> Nagsalin siya ng nilagang mais sa isang malaking mangkok.
+? Anong hugis ng mesang ginamit ni Tess? | bilog | parisukat; tatsulok; parihaba
+? Ano ang nasa gitna ng mesa? | pitsel ng tubig | garapon ng asin; plato ng kanin; plorera ng rosas
+? Anong pagkain ang isinalin niya sa mangkok? | nilagang mais | inihaw na kamote; ginisang munggo; pritong saging
+
+# Sa may pantalan
+> Maagang dumating si Rina sa pantalan na may dalang dilaw na payong.
+> Sa ilalim ng karatula siya naghintay.
+> Sa bangkang may bubong na asul siya sumakay.
+? Anong kulay ng payong ni Rina? | dilaw | pula; puti; itim
+? Sa ilalim ng ano naghintay si Rina? | karatula | puno; tolda; balkonahe
+? Anong kulay ng bubong ng bangkang sinakyan niya? | asul | berde; rosas; abo
+
+# Sapatos sa labas
+> Isinuot ni Ben ang bota nang mapansing maputik ang daan.
+> Pag-uwi ay binanlawan niya ang bota sa may gripo.
+> Iniwan niya iyon sa ibabaw ng lumang dyaryo.
+? Ano ang isinuot ni Ben dahil maputik ang daan? | bota | sandalyas; tsinelas; sapatos na tela
+? Saang bahagi siya nagbanlaw? | sa may gripo | sa may bintana; sa may balon; sa may hagdan
+? Saan niya ipinatong ang binanlawang pares? | sa ibabaw ng lumang dyaryo | sa tabi ng bakod; sa loob ng kahon; sa ilalim ng upuan
+
+# Huling salang
+> Minasa ni Linda ang timpla sa lamesang kahoy.
+> Nilagyan niya ng linga ang ibabaw ng mga bilog na tinapay.
+> Sa pangalawang salang ay gumamit siya ng malaking bandeha.
+? Sa anong uri ng lamesa nagmasa si Linda? | lamesang kahoy | lamesang plastik; lamesang bakal; lamesang salamin
+? Ano ang inilagay niya sa ibabaw ng tinapay? | linga | keso; niyog; mani
+? Ano ang ginamit niya sa pangalawang salang? | malaking bandeha | maliit na kawali; parisukat na plato; bilog na kawali
+
+# Isang bagong punda
+> Pumili si Alma ng telang may maliliit na tuldok.
+> Gumamit siya ng sinulid na kulay puti sa pagtahi.
+> Sa bukana ng punda niya ikinabit ang tatlong butones.
+? Ano ang padron ng telang pinili ni Alma? | maliliit na tuldok | malalapad na guhit; maliliit na bituin; malalaking dahon
+? Anong kulay ng sinulid ang ginamit niya? | puti | itim; berde; kahel
+? Ilang butones ang ikinabit niya? | tatlong butones | dalawang butones; apat na butones; limang butones
+
+# Isang tahimik na ikot
+> Inilabas ni Lito ang bisikleta mula sa garahe.
+> Dumaan siya sa likod ng munisipyo.
+> Huminto siya sa tabi ng bilihan ng sorbetes.
+? Saan galing ang bisikleta? | garahe | bodega; silong; kusina
+? Sa likod ng anong gusali dumaan si Lito? | munisipyo | paaralan; museo; ospital
+? Ano ang itinitinda sa tabi ng hinintuan niya? | sorbetes | taho; turon; nilagang mani
+
+# Timpla para sa bisita
+> Nagsalin si Cora ng mainit na tubig sa maliit na takure.
+> Naglagay siya ng dalawang hiwa ng luya.
+> Inihain niya ang inumin sa tasang may dilaw na guhit.
+? Saan nagsalin ng tubig si Cora? | maliit na takure | malaking pitsel; maliit na bote; malalim na mangkok
+? Ano ang hiniwa at inilagay niya? | luya | dayap; pinya; tanglad
+? Anong kulay ang guhit sa tasa? | dilaw | asul; berde; lila
+
+# Sa sinehan
+> Sa ikatlong hanay umupo si Marlon sa sinehan.
+> Inilagay niya ang supot ng mani sa kandungan niya.
+> Mula sa kaliwang pasukan dumating ang kasama niya.
+? Saang hanay umupo si Marlon? | ikatlong hanay | unang hanay; ikalawang hanay; ikaapat na hanay
+? Ano ang laman ng supot sa kandungan niya? | mani | butong pakwan; sitsirya; kendi
+? Saang pasukan nanggaling ang kasama niya? | kaliwang pasukan | kanang pasukan; pangunahing pasukan; pinakalikurang pasukan
+
+# Laman ng supot
+> May dalang supot na papel si Luning mula sa panaderya.
+> Inilagay niya sa plato ang apat na pandesal.
+> Tinakpan niya ang natirang ensaymada ng malinis na tuwalya.
+? Ano ang materyal ng supot ni Luning? | papel | plastik; tela; kawayan
+? Ilang pandesal ang inilagay niya sa plato? | apat na pandesal | dalawang pandesal; tatlong pandesal; limang pandesal
+? Anong tinapay ang tinakpan niya? | ensaymada | monay; pan de coco; pan de regla
+
+# Ilaw sa hagdan
+> Umakyat si Cely sa maliit na hagdan na dala ang bagong bombilya.
+> Inalis niya ang takip na salamin ng ilaw.
+> Pagkatapos magpalit ay inilagay niya sa karton ang lumang bombilya.
+? Ano ang dala ni Cely pag-akyat? | bagong bombilya | bagong saksakan; lumang kawad; bagong bentilador
+? Sa anong materyal gawa ang takip na inalis niya? | salamin | kahoy; tela; lata
+? Saan niya inilagay ang lumang bombilya? | sa karton | sa garapon; sa supot na papel; sa bilog na kahon
+
+# Ang kuwadernong naiwan
+> May nakita si Erwin na kuwaderno sa ibabaw ng bangko.
+> Sa takip nito ay may guhit na bangkang de-sagwan.
+> Dinala niya ang kuwaderno sa opisina ng tagapangasiwa.
+? Saan nakita ni Erwin ang kuwaderno? | sa ibabaw ng bangko | sa loob ng bag; sa gilid ng bintana; sa ilalim ng mesa
+? Ano ang nakaguhit sa takip ng kuwaderno? | bangkang de-sagwan | bisikletang may basket; punong may bunga; ibong nakadapo
+? Saan niya dinala ang kuwaderno? | sa opisina ng tagapangasiwa | sa silid ng guro; sa plasa; sa restawran
+
+# Hiwang pantay
+> Naghugas si Aida ng dalawang pipino.
+> Gumamit siya ng sangkalan na yari sa kawayan.
+> Inihain niya ang mga hiwa sa platong kulay puti.
+? Ilang pipino ang hinugasan ni Aida? | dalawang pipino | tatlong pipino; apat na pipino; limang pipino
+? Ano ang materyal ng sangkalang ginamit niya? | kawayan | plastik; goma; salamin
+? Anong kulay ng plato ang ginamit niya? | puti | pula; asul; lila
+
+# Malamig na umaga
+> Nagsuot si Ines ng manipis na dyaket bago lumabas.
+> Huminto siya sa kariton ng magtataho.
+> Iniuwi niya ang taho sa sarili niyang basong may takip.
+? Ano ang isinuot ni Ines bago siya lumabas? | manipis na dyaket | makapal na suwiter; maliit na sombrero; mahabang bandana
+? Sa kaninong kariton huminto si Ines? | magtataho | magbabalot; magpuputo; magsosorbetes
+? Ano ang katangian ng basong pinaglagyan ng taho? | may takip | may hawakan; may guhit; may bitak
+
+# Sa gitna ng ambon
+> Iniwan ni Mario ang bisikleta sa lilim ng puno ng duhat.
+> Sinilong niya ang bag sa ilalim ng bangko.
+> Nang tumila ang ambon ay pinunasan niya ng panyo ang upuan ng bisikleta.
+? Sa lilim ng anong puno iniwan ang bisikleta? | duhat | santol; bayabas; langka
+? Saan pinasilong ni Mario ang bag? | sa ilalim ng bangko | sa loob ng aparador; sa ilalim ng tolda; sa may tarangkahan
+? Ano ang ginamit niyang pamunas sa upuan ng bisikleta? | panyo | lumang kamiseta; bagong bimpo; malinis na basahan
+
+# Larawan sa dingding
+> Sinukat ni Nestor ang pagitan ng dalawang pako.
+> Kumuha siya ng kuwadro na hugis parihaba.
+> Sa loob ng kuwadro ay inilagay niya ang larawan ng palayan.
+? Ano ang pinagitan na sinukat ni Nestor? | dalawang pako | dalawang bintana; dalawang ilaw; dalawang kurtina
+? Ano ang hugis ng kuwadro? | parihaba | bilog; tatsulok; parisukat
+? Ano ang makikita sa larawang inilagay niya? | palayan | pantalan; bundok; tabing-ilog
+
+# Ang ekstrang susi
+> Nakatali sa pulang laso ang ekstrang susi.
+> Iniabot ito ni Mila sa kapitbahay niyang si Lita.
+> Inilagay ni Lita ang susi sa bulsa ng tapis niya.
+? Saan nakatali ang susi? | pulang laso | itim na pisi; bughaw na sinulid; berdeng goma
+? Sino ang pinag-abutan ni Mila ng susi? | Lita | Nena; Belen; Vina
+? Saan inilagay ang susi matapos itong iabot? | sa bulsa ng tapis | sa loob ng bag; sa gitna ng mesa; sa tabi ng aparador
+
+# Guhit sa mapa
+> Ibinuka ni Noel ang mapa sa sahig.
+> Minarkahan niya ng ekis ang sakayan ng bus.
+> Sa munting kaha niya ibinalik ang lapis.
+? Saan inilatag ni Noel ang mapa? | sa sahig | sa ibabaw ng mesa; sa kama; sa patungan
+? Anong tanda ang inilagay niya sa mapa? | ekis | bilog; tatsulok; puso
+? Saan niya ibinalik ang lapis? | munting kaha | maliit na garapon; malaking supot; lumang kahon ng sapatos
+
+# Patlang sa iskedyul
+> Nakapaskil sa pinto ang bagong iskedyul ng pagdilig.
+> Nakatalaga kay Dely ang Miyerkules.
+> Sa ilalim ng paskil ay may nakasabit na susi ng tarangkahan.
+? Saan nakapaskil ang bagong iskedyul? | sa pinto | sa dingding; sa bintana; sa tabi ng gripo
+? Anong araw ang nakatalaga kay Dely? | Miyerkules | Lunes; Martes; Huwebes
+? Ano ang nakasabit sa ilalim ng paskil? | susi ng tarangkahan | gunting sa halaman; rolyo ng tali; lumang basahan
+
+# Balot para sa biyahe
+> May ipinadalang kutsinta si Belen sa pinsan niya.
+> Pinatungan niya ito ng ginadgad na niyog.
+> Isinilid niya ang baunan sa supot na may hawakan.
+? Anong pagkain ang ipinadala ni Belen? | kutsinta | bibingka; sapin-sapin; suman
+? Ano ang ipinatong niya sa pagkain? | ginadgad na niyog | tinadtad na mani; dinurog na biskwit; pulbos na gatas
+? Anong detalye ang taglay ng supot? | may hawakan | may siper; may lukot; may guhit
+
+# Sa kabila ng bakod
+> May puno ng bayabas na nakasungaw sa bakod nina Olan.
+> Kumuha si Olan ng mahabang sungkit.
+> Sinalo ni Mina ang napitas sa isang bilog na basket.
+? Anong puno ang nakasungaw sa bakod? | bayabas | mangga; sampalok; santol
+? Ano ang ginamit ni Olan sa pagpitas? | mahabang sungkit | maliit na lambat; lumang payong; malaking gunting
+? Ano ang ginamit ni Mina sa pagsalo? | bilog na basket | parisukat na kahon; malapad na bandeha; mahabang bayong
+
+# Sa tabi ng mababang pader
+> Naglakad si Eva sa gilid ng plasa na may dalang raketa.
+> Sa tabi ng mababang pader niya nakita ang kalarong si Dino.
+> Naglabas si Dino ng tatlong shuttlecock mula sa lalagyan.
+? Ano ang dalang gamit ni Eva? | raketa | bola; batuta; lubid
+? Sino ang nakita ni Eva sa tabi ng pader? | Dino | Jun; Lito; Bert
+? Ilang shuttlecock ang inilabas ng kalaro niya? | tatlong shuttlecock | dalawang shuttlecock; apat na shuttlecock; limang shuttlecock
+
+# Bagong puwesto
+> Inilipat ni Lorna ang bentilador sa tabi ng pasukan.
+> Idinaan niya ang kawad sa ilalim ng maliit na alpombra.
+> Pinindot niya ang pindutan para sa pinakamahinang antas ng hangin.
+? Ano ang inilipat ni Lorna? | bentilador | radyo; lampara; orasan
+? Saan idinaan ni Lorna ang kawad? | sa ilalim ng maliit na alpombra | sa ibabaw ng estante; sa likod ng aparador; sa pagitan ng mga bintana
+? Anong antas ng hangin ang pinili niya? | pinakamahinang antas | katamtamang antas; pinakamalakas na antas; pabago-bagong antas

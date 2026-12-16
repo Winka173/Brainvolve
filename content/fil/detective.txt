@@ -1,0 +1,272 @@
+The orchid label	Ang etiketa ng orkidya
+A greenhouse volunteer moved an orchid to the mist bench and left the name card behind. The staff need to know who moved it before they update the watering log.	Inilipat ng isang boluntaryo sa greenhouse ang isang orkidya sa mesang may pambuga ng ambon at naiwan ang kard na may pangalan nito. Kailangang malaman ng mga kawani kung sino ang naglipat bago nila baguhin ang talaan ng pagdidilig.
+Entry	Pasukan
+East door	Pinto sa silangan
+West door	Pinto sa kanluran
+Carrier	Lalagyan
+Tray	Bandeha
+Basket	Basket
+Token	Token
+Cedar	Sedro
+Pine	Pino
+Door log	Talaan sa pinto
+The mover came through the east door.	Sa pinto sa silangan dumaan ang naglipat.
+Bench attendant	Tagabantay ng mesa
+The orchid arrived on a tray.	Nasa bandeha ang orkidya nang dumating.
+Checked tag	Sinuring tag
+The mover checked in with a cedar token.	Nagpakita ng token na yari sa sedro ang naglipat nang magpalista siya sa pagpasok.
+A shifted atlas	Ang atlas na nailipat
+An atlas intended for the print table reached the reading alcove. The librarian is tracing the handoff to correct the next delivery.	Napunta sa sulok ng pagbabasa ang atlas na para sana sa mesa ng paglilimbag. Inaalam ng librarian kung kanino ito dumaan para maitama ang susunod na paghahatid.
+Pickup	Lugar ng pagkuha
+Oak desk	Mesang yari sa oak
+Return shelf	Estante ng mga isinauli
+Slip	Papel na kalakip
+Blue	Asul
+White	Puti
+Cart	Karitong pantulak
+Short	Maikli
+Tall	Mataas
+Desk tally	Tala sa mesa
+The courier collected it from the oak desk.	Kinuha ito ng tagahatid sa mesang yari sa oak.
+Paper sleeve	Balot na papel
+The atlas kept its original blue slip.	Kasama pa rin ng atlas ang orihinal nitong asul na papel.
+Aisle camera	Kamera sa pasilyo
+Only the tall cart entered the alcove with the atlas.	Ang mataas na kariton lang ang pumasok sa sulok ng pagbabasa na may dalang atlas.
+A glaze test	Pagsubok ng glaze
+A studio shelf holds a test cup with an unfamiliar finish. The potters want to credit the maker on their firing chart.	May tasang pangsubok sa estante ng pagawaan na kakaiba ang patong na glaze. Gustong ilagay ng mga magpapalayok ang pangalan ng gumawa sa talaan ng mga isinalang sa pugon.
+Clay	Luwad
+Red	Pula
+Ivory	Kulay garing
+Kiln rack	Patungan sa pugon
+Upper	Sa itaas
+Lower	Sa ibaba
+Stamp	Tatak
+Leaf	Dahon
+Wave	Alon
+Bare foot	Ilalim na walang glaze
+The unglazed base is red clay.	Pulang luwad ang ilalim ng tasa na walang glaze.
+Firing map	Ayos ng laman ng pugon
+The test cup was unloaded from the upper rack.	Mula sa patungan sa itaas inilabas ang tasang pangsubok.
+Maker’s mark	Marka ng gumawa
+The stamp under the handle is a wave.	Alon ang tatak sa ilalim ng hawakan.
+The ferry lantern	Ang parol sa pantalan
+A lantern meant for the landing is now hanging at the ticket booth. The team needs the person who relocated it to confirm the new closing checklist.	Nakabitin na sa bilihan ng tiket ang parol na para sana sa daungan ng lantsa. Kailangang kumpirmahin ng naglipat ng parol ang bagong checklist sa pagsasara.
+Shift	Oras ng duty
+Dawn	Bukang-liwayway
+Noon	Tanghali
+Hook	Kawit
+Brass	Laton
+Iron	Bakal
+Tie	Pantali
+Cotton	Bulak
+Jute	Hiblang dyut
+Clock sheet	Talaan ng oras
+The lantern was moved at dawn.	Inilipat ang parol noong bukang-liwayway.
+Fitting invoice	Listahan ng singil sa piyesa
+The fitted hook is brass.	Laton ang ikinabit na kawit.
+Knot photo	Larawan ng buhol
+The rope runner identified a cotton tie.	Natukoy ng tagahawak ng lubid na hibla ng bulak ang pantali.
+The seed exchange	Palitan ng mga binhi
+Winter beans were shelved with the spring stock. The seed library needs the handoff record before the exchange opens.	Naisama sa estante ng mga binhi para sa tagsibol ang mga binhi ng beans para sa taglamig. Kailangan ng tagapangasiwa ng imbakan ng binhi ang tala ng pagpapasa bago magsimula ang palitan.
+Box	Kahon
+Green	Berde
+Orange	Kahel
+Label	Etiketa
+Handwritten	Sulat-kamay
+Stamped	Tinatakan
+Shelf time	Oras ng paglalagay sa estante
+09:20	09:20
+10:10	10:10
+Seal	Pansara
+Twine	Pisi
+Paper strip	Piraso ng papel
+Shelf note	Tala sa estante
+The packet arrived in a green box.	Dumating ang supot ng binhi sa isang berdeng kahon.
+Packet label	Etiketa ng supot
+The label is handwritten.	Sulat-kamay ang etiketa.
+Handoff entry	Tala ng pagpapasa
+The handoff was recorded at 09:20.	Naitala ang pagpapasa sa oras na 09:20.
+Seal photo	Larawan ng pansara
+Twine is still wrapped around the packet.	Nakapulupot pa rin ang pisi sa supot.
+The unsigned poster	Ang poster na walang pirma
+The river fair hung a hand-printed poster without its maker’s name. Four signed work records remain at the studio.	Nagsabit sa perya sa tabing-ilog ng poster na inimprenta nang mano-mano at walang pangalan ng gumawa. May apat na pirmadong tala ng paggawa na naiwan sa pagawaan.
+Paper	Papel
+Cream	Kulay krema
+Gray	Kulay-abo
+Ink	Tinta
+Indigo	Indigo
+Umber	Kayumangging umber
+Press	Pang-imprenta
+Hand press	De-kamay na imprenta
+Roller	Rolyong pang-imprenta
+Drying line	Sampayan
+Window	Bintana
+Hall	Pasilyo
+Paper sample	Sampol ng papel
+The blank margin is cream.	Kulay krema ang bakanteng gilid ng papel.
+Ink swatch	Sampol ng tinta
+The pigment is the studio’s indigo.	Indigo ng pagawaan ang ginamit na pangkulay.
+Print master	Punong tagapaglimbag
+The edge impression came from the hand press.	Mula sa de-kamay na imprenta ang bakas sa gilid.
+Drying tag	Tag sa pagpapatuyo
+The drying tag names the window line.	Nakasulat sa tag na sa sampayan sa may bintana ito pinatuyo.
+Clockwork bird	Ang ibong de-muwelye
+A mechanical bird has a new spring. The conservator needs its repairer to confirm the interval between test runs.	May bagong muwelye ang mekanikal na ibon. Kailangang tiyakin ng tagapangalaga sa nag-ayos nito kung gaano katagal ang pagitan ng mga pagsubok.
+Spring	Muwelye
+Fine	Manipis
+Heavy	Makapal
+Bench	Mesang gawaan
+Front	Sa harap
+Side	Sa gilid
+Back	Sa likod
+Test length	Tagal ng pagsubok
+30 seconds	30 segundo
+60 seconds	60 segundo
+Padding	Sapín
+Felt	Telang felt
+Cork	Cork
+Parts list	Listahan ng piyesa
+The replacement was a fine spring.	Manipis na muwelye ang ipinalit.
+Bench marshal	Tagapangasiwa ng mga mesa
+The bird was repaired at the front or side bench.	Inayos ang ibon sa mesang nasa harap o sa mesang nasa gilid.
+Timer tape	Printout ng timer
+The first run lasted 30 seconds.	Tumagal nang 30 segundo ang unang pagsubok.
+Packing sample	Sampol ng sapín
+The work tray was lined with felt.	May sapin na telang felt ang bandehang gamit sa pag-aayos.
+A tide chart redraw	Ang iginuhit ulit na tsart ng taas ng tubig sa dagat
+The harbor classroom received a corrected tide chart without a signature. The instructor wants the author to explain the new readings.	Nakatanggap ang silid-aralan sa pantalan ng itinamang tsart ng taas ng tubig sa dagat na walang pirma. Gusto ng guro na ipaliwanag ng gumawa ang mga bagong sukat.
+Paper size	Sukat ng papel
+A3	A3
+A4	A4
+Reference	Batayan
+Morning gauge	Panukat sa umaga
+Evening gauge	Panukat sa gabi
+Pencil	Lapis
+Graphite	Grapito
+Wax	Waks
+Delivery	Lugar ng paghahatid
+Map drawer	Drower ng mga mapa
+Classroom desk	Mesa sa silid-aralan
+Sheet gauge	Panukat ng papel
+The redraw is on A3 paper.	Sa papel na A3 iginuhit ulit ang tsart.
+Reading correction	Pagtatama ng sukat
+The revised points use the morning gauge.	Panukat sa umaga ang batayan ng mga binagong puntong minarkahan sa tsart.
+Margin test	Pagsubok sa gilid ng papel
+The marks were made with graphite.	Grapito ang ginamit sa paggawa ng mga marka.
+Delivery tray	Bandeha ng paghahatid
+The redraw was collected from the map drawer.	Kinuha sa drower ng mga mapa ang iginuhit ulit na tsart.
+The observatory mount	Ang patungan ng modelo sa obserbatoryo
+Someone realigned the hand-cranked sky model before the demonstration. The instructor needs to confirm the adjustment with that worker.	May naghanay ulit sa tamang puwesto ng de-manibelang modelo ng kalangitan bago ang demonstrasyon. Kailangang kumpirmahin ng guro ang ginawang pagbabago sa taong nag-ayos nito.
+Station	Puwesto
+Dome	Simboryo
+Yard	Bakuran
+Hex key	Liyabeng heksagonal
+Long	Mahaba
+Mark	Marka
+Checklist	Checklist
+Printed	Nakalimbag
+Digital	Dihital
+Lens cover	Takip ng lente
+Velvet	Pelus
+Canvas	Kanvas
+Bell	Kampana
+Single	Isang tunog
+Double	Dalawang tunog
+Floor log	Talaan ng lugar
+The mount was adjusted inside the dome.	Inayos ang patungan sa loob ng simboryo.
+Tool check	Pagsuri sa gamit
+The worker used the short hex key.	Maikling liyabeng heksagonal ang ginamit ng nag-ayos.
+Witness pair	Dalawang pahayag ng saksi
+The worker used the white mark or the printed checklist.	Ginamit ng nag-ayos ang puting marka o ang nakalimbag na checklist.
+Cover and bell	Takip at kampana
+The cover was velvet, and the handoff used a single bell.	Pelus ang takip, at isang beses pinatunog ang kampana sa pagpapasa.
+Cover sample	Sampol ng takip
+The cover’s fabric is velvet.	Pelus ang tela ng takip.
+Puppet theatre cue	Ang hudyat sa palabas ng mga papet
+A new cue raises the paper moon in the final scene. The crew wants to find the person who rehearsed it and confirm the timing.	May bagong hudyat para itaas ang buwang papel sa huling eksena. Gustong hanapin ng pangkat ang nag-ensayo nito para matiyak ang tiyempo.
+Script	Iskrip
+Green copy	Berdeng kopya
+Red copy	Pulang kopya
+Curtain left	Kaliwa ng kurtina
+Curtain right	Kanan ng kurtina
+Signal	Hudyat
+Finger snap	Pitík ng daliri
+Wood tap	Pagkatok sa kahoy
+Cord	Tali
+Silver	Kulay pilak
+Gold	Kulay ginto
+Moon material	Materyal ng buwan
+Rice paper	Papel mula sa bigas
+Tracing paper	Papel na pangbakat
+Desk key	Susi ng mesa
+Round	Bilog
+Square	Parisukat
+Script tab	Pananda sa iskrip
+The cue is written in the green copy.	Nakasulat ang hudyat sa berdeng kopya.
+Stage watcher	Tagamasid sa entablado
+The rehearsing operator entered at curtain left.	Sa kaliwa ng kurtina pumasok ang nag-ensayo.
+Sound or cord	Tunog o tali
+The cue used a finger snap or a silver cord.	Pitík ng daliri o taling kulay pilak ang ginamit na hudyat.
+Materials and key	Mga materyal at susi
+The moon was rice paper, and the desk key was round.	Papel mula sa bigas ang ginamit sa buwan at bilog ang susi ng mesa.
+Key receipt	Resibo ng paghiram ng susi
+The key checked out for this rehearsal was round.	Bilog ang susing hiniram para sa ensayo.
+The ribbon gallery	Galeriya ng laso
+A woven ribbon was rotated to show a different edge. The gallery must identify the installer who measured the new angle.	Inikot ang hinabing laso para ibang gilid ang makita. Kailangang matukoy ng mga taga-galeriya kung sinong tagapagkabit ang sumukat sa bagong anggulo.
+Frame	Kuwardro
+Walnut	Kahoy na walnut
+Birch	Kahoy na birch
+Angle	Anggulo
+30 degrees	30 digri
+45 degrees	45 digri
+Tool	Kasangkapan
+Protractor	Protraktor
+Square rule	Iskwala
+Record tag	Tag na pantala
+Cloth	Tela
+Card	Kard
+Lamp	Ilawan
+Low	Mababa
+High	Mataas ang puwesto
+Fastener	Pangkabit
+Pin	Aspile
+Clip	Pang-ipit
+Frame record	Talaan ng kuwardro
+The installer worked on a walnut frame.	Kuwardrong yari sa walnut ang pinagtatrabahuhan ng tagapagkabit.
+Angle mark	Marka ng anggulo
+The final angle was 30 degrees.	30 digri ang huling anggulo.
+Tools or tag	Kasangkapan o tag
+The installer used a protractor or logged the work on cloth.	Gumamit ang tagapagkabit ng protraktor o itinala niya ang ginawa sa tela.
+Photo details	Mga detalye sa larawan
+The photo shows the low lamp and a pin fastener.	Makikita sa larawan ang ilawang nasa mababang puwesto at ang aspileng pangkabit.
+Fastener drawer	Drower ng mga pangkabit
+The matching fastener was filed with the pins.	Itinabi kasama ng mga aspile ang katugmang pangkabit.
+The music box trial	Pagsubok sa kahong pangmusika
+A music box plays a slower tune after a workshop trial. The curator wants the technician who logged the new tempo.	Mas mabagal ang tugtog ng kahong pangmusika matapos itong subukan sa pagawaan. Hinahanap ng tagapangasiwa ang teknisyang nagtala ng bagong tempo.
+Test room	Silid ng pagsubok
+Quiet room	Tahimik na silid
+Main hall	Pangunahing bulwagan
+Tempo	Tempo
+72 bpm	72 bpm
+84 bpm	84 bpm
+Oil	Langis
+Light	Malabnaw
+Medium	Katamtaman ang lapot
+Timing card	Kard na pantala ng oras
+Striped	May guhit
+Plain	Walang disenyo
+Lid rest	Patungan ng takip
+Wood	Kahoy
+Rubber	Goma
+Meter	Panukat
+Analog	Analog
+Room booking	Tala ng pagpapareserba ng silid
+The trial happened in the quiet room.	Sa tahimik na silid ginawa ang pagsubok.
+Tempo sheet	Talaan ng tempo
+The logged tempo was 72 bpm.	72 bpm ang naitalang tempo.
+Oil or card	Langis o kard
+The trial used light oil or a striped timing card.	Malabnaw na langis o kard na may guhit ang ginamit sa pagsubok.
+Work photo	Larawan ng pagsubok
+The lid rested on wood and the meter was analog.	Nasa patungang kahoy ang takip at analog ang panukat.
+Meter return	Pagsasauli ng panukat
+An analog meter was returned after the trial.	Isinauli ang isang analog na panukat pagkatapos ng pagsubok.

@@ -1,0 +1,96 @@
+# La médiathèque ouvre exceptionnellement à dix heures samedi. Les retours se feront à l’accueil pendant les travaux sur la boîte extérieure.
+À quelle heure la médiathèque ouvre-t-elle samedi ? | à dix heures | à neuf heures, à onze heures, à midi
+Où déposera-t-on les livres à rendre ? | à l’accueil | dans la salle de lecture, au premier étage, à l’entrée du parking
+# Pour son premier cours de poterie, Élise a fabriqué un bol. Elle a gravé une spirale sous le pied avant de le mettre à sécher.
+Quel objet Élise a-t-elle fabriqué ? | un bol | un vase, une tasse, une assiette
+Quel motif Élise a-t-elle gravé ? | une spirale | une étoile, une feuille, un losange
+# Le premier ferry part à sept heures du quai nord. Les voyageurs à vélo doivent se présenter vingt minutes avant le départ.
+D’où part le premier ferry ? | du quai nord | du port de pêche, du quai sud, de la cale municipale
+Combien de temps à l’avance les cyclistes doivent-ils arriver ? | vingt minutes | cinq minutes, dix minutes, trente minutes
+# Au marché, Noé a acheté des poires pour le goûter. Le vendeur lui a donné un bouquet de menthe en plus.
+Quel fruit Noé a-t-il acheté ? | des poires | des figues, des pommes, des prunes
+Qu’a ajouté le vendeur ? | un bouquet de menthe | un sachet de noix, un pot de miel, une botte de radis
+# Le jardin partagé se réunit le mercredi soir. Ce mois-ci, l’équipe prépare une jardinière pour la cour de l’école.
+Quel jour les membres du jardin se réunissent-ils ? | le mercredi | le lundi, le mardi, le jeudi
+Où l’équipe prévoit-elle d’installer la jardinière ? | la cour de l’école | le parvis de la mairie, le balcon du gymnase, le patio de la médiathèque
+# Le ciné-club projette un documentaire sur les oiseaux de mer. La projection aura lieu au sous-sol, où la salle peut accueillir quarante personnes.
+Quel est le sujet du documentaire ? | les oiseaux de mer | les arbres centenaires, les volcans, les poissons de rivière
+Où la projection aura-t-elle lieu ? | au sous-sol | dans le hall, au deuxième étage, dans la cour
+# Nina a remplacé la sangle de son sac par un ruban de coton. Elle a récupéré la vieille boucle pour réparer sa trousse.
+En quelle matière est la nouvelle sangle ? | coton | cuir, lin, laine
+Quel objet Nina compte-t-elle réparer avec la boucle ? | sa trousse | son manteau, sa casquette, son porte-monnaie
+# À la piscine, les casiers du fond sont réservés aux groupes. Les baigneurs qui viennent seuls utilisent les casiers près des douches.
+À qui les casiers du fond sont-ils réservés ? | aux groupes | aux maîtres-nageurs, aux familles nombreuses, aux abonnés du matin
+Où se trouvent les casiers prévus pour les baigneurs venus seuls ? | près des douches | sous l’escalier, près du bassin, derrière la caisse
+# Simon a semé des capucines le long du grillage. Pour savoir ce qu’il avait planté, il a écrit le nom des fleurs sur une ardoise.
+Qu’a semé Simon le long du grillage ? | des capucines | des bleuets, des pensées, des soucis
+Sur quoi Simon a-t-il écrit le nom des fleurs ? | sur une ardoise | sur un bâtonnet, sur une brique, sur une feuille de papier
+# La chorale répète dans la salle des fêtes pendant les vacances. Chaque séance commence par dix minutes d’échauffement.
+Où la chorale répète-t-elle pendant les vacances ? | dans la salle des fêtes | dans un studio, dans le préau, dans l’auditorium
+Combien de temps dure l’échauffement ? | dix minutes | deux minutes, cinq minutes, quinze minutes
+# Le club de randonnée distribue des cartes au kiosque du parc. Pour la sortie de dimanche, il faudra apporter un pique-nique.
+Où le club distribue-t-il les cartes ? | au kiosque du parc | au café de la gare, devant le gymnase, à l’office de tourisme
+Que faut-il apporter pour la sortie de dimanche ? | un pique-nique | une lampe frontale, une serviette, une paire de jumelles
+# Au pressing, Luc a déposé une veste grise. Le ticket indique qu’il pourra la reprendre vendredi.
+Quel vêtement Luc a-t-il déposé ? | une veste grise | un pantalon beige, une jupe noire, un manteau bleu
+Quel jour Luc pourra-t-il récupérer son vêtement ? | vendredi | lundi, mercredi, samedi
+# Pour la fête du quartier, Dounia prépare un gâteau au citron. Elle l’apportera à seize heures au stand des desserts.
+À quoi est le gâteau de Dounia ? | au citron | au chocolat, à la vanille, à l’orange
+À quelle heure Dounia apportera-t-elle son gâteau ? | à seize heures | à midi, à quatorze heures, à dix-huit heures
+# Le bus de la ligne six fait son terminus devant le musée pendant les travaux. La déviation dure jusqu’au vingt juin.
+Où se trouve le terminus provisoire ? | devant le musée | sur la place du marché, derrière la poste, au rond-point
+Jusqu’à quelle date dure la déviation ? | jusqu’au vingt juin | jusqu’au premier juin, jusqu’au quinze juin, jusqu’au trente juin
+# Salomé a réservé trois places pour le spectacle de marionnettes. Son frère gardera les billets dans la poche de son manteau.
+Combien de places Salomé a-t-elle réservées ? | trois | deux, quatre, cinq
+Où son frère gardera-t-il les billets ? | dans la poche de son manteau | dans son portefeuille, sous son siège, dans une enveloppe
+# Lors de l’atelier de couture, Mehdi a raccourci un rideau. Il a gardé la chute de tissu pour faire une housse de coussin.
+Qu’a raccourci Mehdi à l’atelier ? | un rideau | un pantalon, une nappe, une écharpe
+Que fera Mehdi avec le tissu restant ? | une housse de coussin | un sac de courses, un tablier, une pochette à lunettes
+# La crêperie du village ferme le mardi. Les tables sous le tilleul sont les premières à être occupées dès qu’il fait beau.
+Quel jour la crêperie est-elle fermée ? | le mardi | le lundi, le jeudi, le dimanche
+Sous quel arbre se trouvent les tables les plus demandées ? | sous le tilleul | sous le platane, sous le marronnier, sous le saule
+# Yanis a fait le tour du lac à vélo. Il s’est arrêté près d’un ponton pour regonfler sa roue arrière.
+Comment Yanis a-t-il fait le tour du lac ? | à vélo | à pied, en courant, en trottinette
+Pourquoi Yanis s’est-il arrêté ? | pour regonfler sa roue arrière | pour prendre une photo, pour manger, pour consulter le plan
+# Aurore range ses timbres dans un classeur vert. Elle les classe par pays et réserve la dernière page aux échanges.
+De quelle couleur est le classeur d’Aurore ? | vert | rouge, bleu, jaune
+À quoi Aurore réserve-t-elle la dernière page ? | aux échanges | aux enveloppes, aux timbres abîmés, aux timbres non triés
+# Le cordonnier a livré les chaussures de scène jeudi matin. La costumière les a rangées dans une malle.
+Quand le cordonnier a-t-il livré les chaussures ? | jeudi matin | mardi matin, jeudi soir, samedi midi
+Dans quoi la costumière a-t-elle rangé les chaussures ? | dans une malle | dans un panier, dans un sac en toile, dans une boîte à chapeau
+# Les bénévoles de la ressourcerie reçoivent les dons le samedi. Ils déposent les petits meubles dans l’ancien atelier du rez-de-chaussée.
+Quel jour la ressourcerie reçoit-elle les dons ? | le samedi | le lundi, le mercredi, le vendredi
+Où vont les petits meubles donnés ? | dans l’ancien atelier du rez-de-chaussée | dans la vitrine, dans le hangar, dans la réserve à l’étage
+# Léonie a posé deux coussins sur le banc de son balcon. Elle rentre les coussins chaque soir pour les protéger de l’humidité.
+Combien de coussins Léonie a-t-elle posés sur le banc ? | deux | un, trois, quatre
+De quoi Léonie veut-elle protéger les coussins ? | de l’humidité | du soleil, de la poussière, du gel
+# Le loueur de kayaks prête un sac étanche à chaque groupe. Sur le plan qu’il distribue, les zones de faible profondeur sont en jaune.
+Que prête le loueur à chaque groupe ? | un sac étanche | une gourde, une trousse de secours, un appareil photo
+En quelle couleur sont indiquées les zones peu profondes ? | en jaune | en bleu, en vert, en rouge
+# Cédric a peint une fresque dans le couloir de son immeuble. Il a utilisé un petit rouleau pour les grandes surfaces.
+Dans quelle partie de son immeuble Cédric a-t-il peint la fresque ? | dans le couloir | dans la cour, dans la cave, dans la loge
+Quel outil Cédric a-t-il utilisé pour les grandes surfaces ? | un petit rouleau | une éponge, un pinceau fin, un grattoir
+# Le samedi matin, un affûteur s’installe devant la halle. Il prévoit de repartir à midi pour rejoindre un autre marché.
+Qui s’installe devant la halle le samedi matin ? | un affûteur | un fleuriste, un vannier, un fripier
+À quelle heure prévoit-il de repartir ? | à midi | à neuf heures, à onze heures, à treize heures
+# Maud a rempli un thermos de bouillon de légumes. Elle l’a emporté à la patinoire pour la pause.
+Qu’y a-t-il dans le thermos de Maud ? | bouillon de légumes | café, lait chaud, eau citronnée
+Où Maud a-t-elle emporté son thermos ? | à la patinoire | au théâtre, à la piscine, à la bibliothèque
+# Rami a collé une étiquette orange sur chaque boîte de vis. Les boîtes sont rangées de la plus lourde à la plus légère.
+De quelle couleur sont les étiquettes ? | orange | blanches, bleues, grises
+Dans quel ordre les boîtes sont-elles rangées ? | de la plus lourde à la plus légère | de la plus légère à la plus lourde, de la plus basse à la plus haute, de la plus large à la plus étroite
+# Dans le parc, les agents ramassent les feuilles près de la mare le lundi. Ils les déposent au compost derrière la serre.
+Quel jour les agents ramassent-ils les feuilles près de la mare ? | le lundi | le mercredi, le samedi, le dimanche
+Où se trouve le compost ? | derrière la serre | près du portail, sous les platanes, au bord de la mare
+# Pour raccourcir ses lacets, Sacha a coupé quatre centimètres à chaque bout. Il a recouvert les extrémités avec du ruban adhésif.
+Quelle longueur a-t-il coupée à chaque bout ? | quatre centimètres | un centimètre, deux centimètres, six centimètres
+Qu’a utilisé Sacha pour recouvrir les extrémités ? | du ruban adhésif | de la cire, de la ficelle, de la colle
+# Dès neuf heures, la visite de la ferme commence par le poulailler. Les visiteurs passent ensuite au potager pour planter des salades.
+Par quel endroit commence la visite de la ferme ? | le poulailler | le verger, la grange, l’étable
+Que plantent les visiteurs au potager ? | des salades | des radis, des fraisiers, des tomates
+# La radio locale a reçu une illustratrice mardi. À la fin de l’émission, elle a dessiné un renard sur une carte.
+Quel jour l’illustratrice est-elle passée à la radio ? | mardi | lundi, mercredi, jeudi
+Qu’a dessiné l’illustratrice sur la carte ? | un renard | un écureuil, un hibou, un lièvre
+# Dans sa boîte à outils, Iris garde une vieille brosse à dents. Elle s’en sert pour nettoyer les pas de vis avant de remonter son vélo.
+Quel objet Iris garde-t-elle dans sa boîte à outils ? | une vieille brosse à dents | un bouchon de liège, une éponge usée, une pince à linge
+Que nettoie-t-elle avec cet objet ? | les pas de vis | la selle, les poignées, les jantes

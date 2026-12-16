@@ -1,0 +1,130 @@
+@young: est le petit de
+agneau | la brebis
+ânon | l’ânesse
+cabri | la chèvre
+caneton | la cane
+chaton | la chatte
+chiot | la chienne
+dindonneau | la dinde
+faon | la biche
+louveteau | la louve
+marcassin | la laie
+oison | l’oie
+ourson | l’ourse
+porcelet | la truie
+poulain | la jument
+poussin | la poule
+renardeau | la renarde
+veau | la vache
+levraut | la hase
+lapereau | la lapine
+lionceau | la lionne
+tigreau | la tigresse
+éléphanteau | l’éléphante
+baleineau | la baleine
+girafon | la girafe
+têtard | la grenouille
+@home: vit dans
+abeille domestique | une ruche
+fourmi | une fourmilière
+termite | une termitière
+chien de ferme | une niche
+vache laitière | une étable
+cheval de concours | une écurie
+brebis d’élevage | une bergerie
+chèvre d’élevage | une chèvrerie
+lapin d’élevage | un clapier
+poule pondeuse | un poulailler
+pigeon domestique | un pigeonnier
+perruche en captivité | une volière
+cochon d’élevage | une porcherie
+huître | une coquille à deux valves
+bernard-l’ermite | une coquille vide d’escargot de mer
+poisson rouge domestique | un aquarium
+rat-taupe nu | un réseau de galeries souterraines
+castor | une hutte de branches
+loutre d’Europe | un abri de berge appelé catiche
+cigogne blanche | un nid de branchages en hauteur
+larve de phrygane | un étui de sable ou de débris
+bactérie du yaourt | du lait en fermentation
+ver de compost | un tas de matière en décomposition
+poisson-clown | un récif corallien
+panda géant | une forêt de bambous
+@use: sert à
+arrosoir | arroser les plantes
+balance | peser des ingrédients
+boussole | repérer le nord
+chronomètre | mesurer une durée
+cintre | suspendre un vêtement
+compas | tracer des cercles
+corde à linge | étendre le linge
+coussin chauffant | réchauffer une partie du corps
+dé à coudre | protéger un doigt de l’aiguille
+écumoire | retirer l’écume d’un bouillon
+éplucheur | peler les légumes
+entonnoir | verser dans un récipient à col étroit
+essuie-glace | chasser l’eau du pare-brise
+fer à repasser | défroisser le linge
+fouet de cuisine | battre des blancs en neige
+jumelles | observer des objets éloignés
+loupe | grossir les petits détails
+mètre ruban | mesurer un tour de taille
+parapluie | se protéger de la pluie
+passoire | égoutter les pâtes
+pinceau | étaler de la peinture
+râpe | réduire un aliment en copeaux
+sécateur | tailler les tiges
+thermomètre | mesurer la température
+tournevis | serrer ou desserrer une vis
+@source: se fabrique à partir de
+beurre | crème de lait
+chocolat | fèves de cacao
+compote de pommes | pommes
+confiture de fraises | fraises et sucre
+corde en sisal | fibres d’agave
+couverture en laine | laine de mouton
+farine de blé | grains de blé
+fonte | fer et carbone
+huile de colza | graines de colza
+jus de raisin | raisins pressés
+lait de coco | chair de noix de coco
+limonade au citron maison | jus de citron et eau gazeuse
+massepain | amandes moulues et sucre
+mouchoir en papier recyclé | fibres de papier récupérées
+moutarde | graines de moutarde
+nouilles de riz | farine de riz
+pain de seigle | farine de seigle
+planche en pin | bois de pin
+purée de pois chiches | pois chiches cuits
+semoule de maïs | grains de maïs
+sirop d’érable | sève d’érable
+sucre de betterave | betteraves sucrières
+tissu de lin | fibres de lin
+tofu | lait de soja
+vase en porcelaine | pâte à base de kaolin
+@work: travaille dans
+boulanger | une boulangerie
+bibliothécaire | une bibliothèque
+horticulteur | une pépinière
+fleuriste | une boutique de fleurs
+bijoutier | une bijouterie
+cordonnier | une cordonnerie
+garagiste | un garage
+grutier | une cabine de grue
+réceptionniste | le hall d’un hôtel
+caissier | un supermarché
+pharmacien | une pharmacie
+cuisinier | une cuisine professionnelle
+coiffeur | un salon de coiffure
+pilote de ligne | le poste de pilotage d’un avion
+contrôleur aérien | une tour de contrôle
+instituteur | une école primaire
+sage-femme | une maternité
+maître-nageur | une piscine
+projectionniste | une cabine de projection
+marionnettiste | un théâtre de marionnettes
+accastilleur | un chantier naval
+fromager | une fromagerie
+observateur météo | une station météorologique
+taxidermiste | un atelier de naturalisation
+saunier | un marais salant

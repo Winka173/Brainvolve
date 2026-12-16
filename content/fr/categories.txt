@@ -1,0 +1,110 @@
+un agrume | le citron | la poire, le pruneau, la figue
+un légume-feuille | la laitue | la betterave, le navet, le radis
+une légumineuse | la lentille | le millet, le maïs, le riz
+une herbe aromatique | le basilic | la tulipe, la jonquille, le glaïeul
+un fromage à pâte persillée | le roquefort | le gouda, la mozzarella, le cantal
+une pâte alimentaire | la penne | le croûton, le chausson, la gaufre
+un poisson d’eau douce | la truite | la sardine, le hareng, l’anchois
+un coquillage à deux valves | la moule | la crevette, le homard, le tourteau
+une boisson qui se prépare par infusion | la tisane | le jus d’orange, le lait, l’eau gazeuse
+une pâtisserie garnie de crème | l’éclair | le sablé, la meringue, la tuile aux amandes
+un arbre à aiguilles | le sapin | le chêne, le bouleau, le marronnier
+un arbre fruitier | le prunier | le platane, le peuplier, le hêtre
+une plante grimpante | le lierre | le pissenlit, la pâquerette, le crocus
+une plante à bulbe | la tulipe | le chardon, la ronce, le houx
+un champignon comestible | la girolle | la fougère, la bruyère, le genêt
+un oiseau incapable de voler | l’autruche | le merle, la pie, la mésange
+un mammifère marin | le dauphin | la raie, le thon, le mérou
+un amphibien | le triton | le gecko, l’iguane, la couleuvre
+un animal à huit pattes | le scorpion | l’abeille, la sauterelle, la libellule
+un animal qui tisse une toile | l’épeire | le cloporte, le mille-pattes, le bourdon
+un ustensile pour égoutter | la passoire | la spatule, le pilon, la louche
+un meuble pour ranger le linge | la commode | le pouf, le tabouret, le banc
+un objet qui donne de la lumière | la lampe | le miroir, le tapis, le rideau
+un objet qui s’enfile à la main | le gant | la ceinture, le foulard, le béret
+une fermeture de vêtement | la fermeture éclair | l’ourlet, la doublure, la manche
+un appareil qui réchauffe un plat | le micro-ondes | le réfrigérateur, le ventilateur, le congélateur
+un outil pour planter un clou | le marteau | le tournevis, la lime, le rabot
+un outil de jardin pour couper des tiges | le sécateur | le râteau, la bêche, la binette
+un objet pour tracer un cercle | le compas | la règle, l’équerre, le rapporteur
+un objet pour essuyer la vaisselle | le torchon | le tablier, la manique, le gant de toilette
+un instrument à cordes frottées | le violoncelle | la guitare, la harpe, la mandoline
+un instrument à anche | la clarinette | la flûte traversière, la trompette, le triangle
+un instrument à clavier | le clavecin | le cor, la contrebasse, le trombone
+une percussion munie de cymbalettes | le tambourin | le xylophone, le djembé, les maracas
+une voix aiguë de femme | le soprano | le baryton, la basse, le ténor
+un matériel d’enregistrement du son | le microphone | le pupitre, le métronome, le diapason
+une danse à trois temps | la valse | le tango, la samba, le cha-cha-cha
+une personne qui dirige un orchestre | le chef d’orchestre | le luthier, le machiniste, le costumier
+un texte destiné à être chanté dans un opéra | le livret | l’index, la préface, le sommaire
+un signe de silence en musique | le soupir | la blanche, la croche, la ronde
+un sport de raquette pratiqué avec un volant | le badminton | le tennis, le squash, le ping-pong
+un sport collectif de ballon joué dans l’eau | le water-polo | le volley-ball, le rugby, le basket-ball
+une nage | la brasse | le slalom, le sprint, le dribble
+un agrès de gymnastique | la poutre | le portique de départ, le panier, le filet de but
+un accessoire pour plonger sous l’eau | le tuba | les bâtons de marche, les coudières, le brassard réfléchissant
+une surface de jeu de tennis | la terre battue | le gravier de ballast, la moquette de salon, le sable mouvant
+une donnée mesurée à l’arrivée d’un sprint | le temps de course | la pointure, le tour de taille, le volume pulmonaire
+un équipement de cycliste | le cuissard | les gants de four, le kimono de judo, les palmes
+un exercice d’équilibre sur les mains | le poirier | les abdominaux, la corde à sauter, la marche rapide
+un accessoire à lancer au jeu de pétanque | la boule | le dé, le palet de hockey, le volant
+un métier du bâtiment | le maçon | le libraire, le facteur, le fleuriste
+un métier de la restauration | le serveur | le géomètre, le jardinier, le pépiniériste
+un métier de la couture | le retoucheur | le vitrier, le serrurier, le frigoriste
+un métier qui consiste à traduire à l’oral | l’interprète | le graphiste, le correcteur, le typographe
+un métier qui consiste à réparer des montres | l’horloger | le verrier, le soudeur, le couvreur
+un lieu où l’on emprunte des livres | la bibliothèque | la mairie, la boulangerie, la piscine
+un lieu où l’on expose des tableaux | la galerie | la gare routière, la patinoire, la laverie
+un lieu de culture de jeunes plants | la pépinière | le gymnase, le grenier, la buanderie
+un lieu couvert où l’on achète des produits frais sur des étals | la halle | l’amphithéâtre, le chalet, le garage
+un endroit aménagé pour passer la nuit sous la tente | le camping | le rond-point, le belvédère, le moulin
+un véhicule à deux roues sans moteur | le vélo | le scooter, la moto, le quad
+un transport sur rails | le tramway | l’autocar, le ferry, le taxi
+un bateau propulsé par le vent | le voilier | le remorqueur, le jet-ski, le bateau à vapeur
+une partie d’avion | l’aileron | le guidon, la quille, la béquille
+un équipement qui règle le passage aux carrefours | le feu tricolore | la borne kilométrique, le parcmètre, le ralentisseur
+une voie réservée aux vélos | la piste cyclable | la piste de ski, la voie ferrée, la piste d’atterrissage
+une pièce qui freine une roue de vélo | le patin de frein | la selle, la sonnette, le porte-bidon
+un document qui permet de voyager en train | le billet | la carte de cantine, le bon de livraison, le carnet de santé
+un bagage rigide pour les vêtements | la valise à coque | le filet à provisions, le panier à linge, la trousse souple
+un terminal pour les passagers d’un ferry | la gare maritime | la gare routière, la gare de triage, la station de métro
+un métal | le cuivre | le granite, l’argile, le sable
+une roche volcanique | le basalte | le gypse, la craie, le grès
+une source d’énergie renouvelable | le vent | le charbon, le pétrole, le fioul
+un état de la matière | le liquide | le lourd, le rond, le rouge
+un appareil qui mesure la température | le thermomètre | le baromètre, le pluviomètre, le dynamomètre
+une unité de masse | le kilogramme | le kilomètre, le litre, la seconde
+une unité de durée | la minute | le degré, le watt, le centimètre
+un phénomène lumineux lié à des gouttes d’eau | l’arc-en-ciel | l’éclipse, le mirage, l’étoile filante
+un solide qui a six faces carrées | le cube | le cône, la sphère, le cylindre
+un quadrilatère | le losange | le cercle, le triangle, le pentagone
+un signe de ponctuation | le point-virgule | l’accent grave, l’accent aigu, le tréma
+un verbe à l’infinitif | grandir | souriant, repas, ailleurs
+un adjectif de couleur | violet | tiède, vaste, souple
+un nom de sentiment agréable | le soulagement | la crainte, le regret, le dégoût
+un nom lié au toucher | la douceur | la lueur, le tintement, le parfum
+un verbe exprimant un déplacement à pied | trottiner | flotter, naviguer, planer
+un mot contenant la lettre œ | le cœur | le beurre, le feu, le bleu
+un nombre ordinal | quatrième | quatre, quarante, quatre-vingts
+un pronom personnel | nous | demain, entre, selon
+une préposition | chez | bientôt, presque, parfois
+un accessoire pour peindre à l’aquarelle | le pinceau | la bobine, le crochet, le dé à coudre
+une technique de gravure | l’eau-forte | le modelage, le collage, le tissage
+un outil de potier | le tour | le diapason, la loupe de bijoutier, la navette de métier à tisser
+une création en papier plié | l’origami | la mosaïque, la broderie, la fresque
+un métier qui travaille le cuir | le maroquinier | le mosaïste, le peintre, le céramiste
+un tissu à boucles qui absorbe l’eau | le tissu éponge | le tulle, le velours ras, la mousseline
+une matière première filée par un insecte | la soie | le coton, le lin, le jute
+un point de broderie | le point de croix | le point cardinal, le point de fusion, le point de rosée
+un objet qui sert à défaire une couture | le découd-vite | le chausse-pied, le porte-mine, le tire-bouchon
+une pièce de tissu pour la table | la nappe | la taie, la housse de couette, le drap-housse
+un relief qui descend presque à pic dans la mer | la falaise littorale | le col de montagne, le cratère volcanique, le glacier alpin
+un cours d’eau qui se jette dans la mer | le fleuve | l’étang, la mare, le lac
+une terre entourée d’eau | l’île | la vallée, le versant, le sommet
+une formation de glace suspendue | la stalactite de glace | la flaque, la congère, le flocon
+un phénomène de précipitation | la grêle | le brouillard, la canicule, le vent
+une saison | le printemps | juin, mardi, l’aube
+un moment de la journée | le crépuscule | le semestre, le week-end, la semaine
+une plante qui produit le raisin | la vigne | le blé, la luzerne, la carotte
+un lieu où poussent des oliviers | l’oliveraie | la roseraie, la chênaie, la pinède
+une zone humide d’eau souvent stagnante | le marais | la dune, le talus, le plateau

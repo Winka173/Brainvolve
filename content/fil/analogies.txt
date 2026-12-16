@@ -1,0 +1,110 @@
+aso : tuta :: pusa : ? | kuting | bulo, biik, sisiw
+kalabaw : bulo :: baboy : ? | biik | kuting, tuta, sisiw
+gitara : kinakalabit ang kuwerdas :: biyolin : ? | hinihila ang arko sa mga kuwerdas | hinihipan sa isang dulo, pinapalo ng pamalo, inaalog para tumunog
+manok : manukan :: kabayo : ? | kuwadra | palaisdaan, silid-aklatan, pantalan
+gatas : baka :: balahibo para sa lana : ? | tupa | kalapati, kuhol, pagong
+bubuyog : pulot :: gagamba : ? | sapot | pugad na putik, tumpok ng dahon, balat na may tinik
+isda : palikpik :: ibon : ? | pakpak | sungay, sipit, talukap
+kuneho : tumatalon :: ahas : ? | gumagapang | lumilipad, pumapadyak, pumapalakpak
+aso : tumatahol :: pusa : ? | ngumingiyaw | humahalinghing, kumokak, humuhuni
+punò : ugat :: bahay : ? | pundasyon | bubong, hagdanan, kisame
+asin : maalat :: asukal : ? | matamis | maanghang, mapait, maasim
+sampalok : maasim :: siling labuyo : ? | maanghang | mapakla, maalat, matamis
+pinya : kinakain :: salabat : ? | iniinom | isinusuot, isinasabit, ipinipinta
+kakaw : tsokolate :: soya : ? | tokwa | suka ng tubo, sago, kesong puti
+gatang niyog : niyog :: katas ng dalandan : ? | dalandan | langka, santol, saging
+puno ng niyog : buko :: puno ng mangga : ? | mangga | talong, sitaw, pinya
+lutuang de-singaw : pagpapasingaw :: ihawan : ? | pag-iihaw | pagpapakulo, pagbuburo, pagpapalamig
+sabaw : sinisimsim :: biskwit : ? | nginunguya | sinasala, sinisipsip, nilalanghap
+mangkok : lugaw :: baso : ? | gatas | hiniwang keso, pritong itlog, tinapay
+tinapay : panaderya :: gamot : ? | botika | talyer, bodega ng gulay, palaruan
+gunting : paggupit :: pambura : ? | pagbura | pagtupi, pagpinta, pagtahi
+sandok : pagsandok :: salaan : ? | pagsala | pagprito, paghiwa, pagbati
+pala : paghukay :: walis : ? | pagwawalis | pagpupunas, pagtatali, pagdidilig
+kudkuran : pagkayod :: pigaang pangkatas : ? | pagpiga | pagpapakulo, paghahalo, pagbabalat
+plantsa : pagtanggal ng gusot :: bentilador : ? | pagpapahangin | pagpapatamis, pagpapatigas, pagpapaalat
+termometro : temperatura :: timbangan : ? | bigat | haba, oras, bilis
+kompas : direksiyon :: orasan : ? | oras | temperatura, lalim, bigat
+braso : manggas :: paa : ? | medyas | kurbata, guwantes, panyo
+sinturon : baywang :: pulseras : ? | pulsuhan | balikat, talampakan, leeg
+tuwalya : pagpapatuyo ng katawan :: bimpo : ? | pagpupunas ng mukha | paggupit ng kuko, pagsusuklay ng buhok, pagsisipilyo ng ngipin
+sinturon : hebilya :: sapatos na de-tali : ? | sintas | sipit ng damit, kandado, aspile
+gunting : dalawang talim :: bisikleta : ? | dalawang gulong | dalawang hagdanan, dalawang bintana, dalawang susi
+susi : kandado :: pambukas ng lata : ? | lata | supot na tela, tubong goma, palayok
+aklat : pahina :: hagdan : ? | baitang | laylayan, sakong, hawakan
+kapote : ulan :: salamin sa araw : ? | silaw | hamog sa damo, batong nasa daan, alon sa dagat
+istante : aklat :: sabitan : ? | amerikana | sabaw, hamog, liwanag
+pitaka : pera :: kamalig : ? | ani | putik, disenyo, yelo
+bote : nakasara sa tansan :: sobre : ? | nakasara sa pandikit | nakatupi sa aparador, nakatali sa poste, nakasabit sa pako
+lapis : grapito :: kandila : ? | pagkit | sintas, tansan, bulaklak
+pamaypay na anahaw : dahon :: palayok : ? | luwad | tela, goma, karton
+panadero : panaderya :: barbero : ? | barberya | palaisdaan, sinehan, palayan
+mekaniko : nagkukumpuni ng sasakyan :: mananahi : ? | nagtatahi ng damit | nagtuturo ng sayaw, naggugupit ng buhok, nagtitinda ng isda
+guro : mag-aaral :: beterinaryo : ? | alagang hayop | pyesa ng kotse, bungkos ng gulay, pasaherong sasakay
+pintor : pinta :: eskultor : ? | eskultura | resibo, biskwit, tiket
+tsuper : sasakyang panlupa :: piloto : ? | sasakyang panghimpapawid | bangkang de-sagwan, bisikleta, kariton
+arkitekto : plano ng gusali :: kartograpo : ? | mapa | resipe, liham, kuwento
+dentista : ngipin :: barbero : ? | buhok | balat ng saging, sahig, gulong
+plomero : tubo :: elektrisyan : ? | kawad | pamunas, sinulid, panukat na tasa
+panadero : pugon :: hardinero : ? | kalaykay | makinilya, takure, karayom sa pananahi
+magsasaka : palay :: mangingisda : ? | isda | luwad, tanso, kawayan
+luwad : palayok :: dahon ng pandan : ? | banig | salamin, kalderong bakal, takure
+asukal : natutunaw sa tubig :: buhangin : ? | lumulubog sa tubig | nagiging yelo, nagiging singaw, nagiging matamis
+pantalan : barko :: paliparan : ? | eroplano | kariton, tren, bisikleta
+tanghalian : tanghali :: hapunan : ? | gabi | umaga, madaling-araw, bukang-liwayway
+riles : tren :: landas na pangbisikleta : ? | bisikleta | bapor, eroplano, bangka
+sagwan : bangka :: pedales : ? | bisikleta | dyip, bus, taksi
+manibela : kotse :: timon : ? | bangka | hagdan, palayok, aparador
+daanan sa ibabaw ng ilog : tulay :: daanan sa ilalim ng lupa : ? | tunel | bulwagan, tabing-ilog, alulod
+pagbaba ng pasahero : babaan :: pagtawid ng naglalakad : ? | tawiran | kainan, puntahan, bakuran
+dyip : kalsada :: barko : ? | dagat | bangketa, riles, palaruan
+simula : wakas :: bungad : ? | dulo | paligid, sulok, gitna
+bukas : sarado :: punô : ? | walang laman | mabigat, may takip, matibay
+liwanag : dilim :: ingay : ? | katahimikan | kalungkutan, pagod, galit
+mataas : mababa :: mahaba : ? | maikli | malawak, manipis, maliit
+magaan : mabigat :: malambot : ? | matigas | makunat, malalim, magaspang
+malinis : marumi :: basa : ? | tuyo | malamig, maputik, maalikabok
+tagumpay : kabiguan :: tapang : ? | kaduwagan | kabutihan, pagkagulat, katapatan
+hilaga : timog :: silangan : ? | kanluran | hilagang-silangan, timog-silangan, timog-kanluran
+pataas : pababa :: papasok : ? | palabas | paharap, pakanan, pabalik
+tag-init : madalas na init :: tag-ulan : ? | madalas na pag-ulan | madalas na pagyeyelo, madalas na tagtuyot, madalas na pag-ulan ng niyebe
+maingay : ingay :: mabango : ? | bango | halumigmig, linaw, kislap
+mabilis : bilis :: mabagal : ? | bagal | tigas, gaspang, nipis
+tumakbo : takbo :: tumalon : ? | talon | sayaw, higa, sipol
+magluto : luto :: maghugas : ? | hugas | punas, kalat, tupi
+taon : taon-taon :: buwan : ? | buwan-buwan | maghapon, sandali, maya-maya
+takip : pantakip :: sulat : ? | pansulat | imbakan, pansara, labasan
+tanim : taniman :: laba : ? | labahan | lutuan, silungan, ibabaw
+ligo : paliguan :: laro : ? | palaruan | hugasan, hagdanan, lutuan
+linis : maglinis :: tahi : ? | magtahi | gumupit, magbihis, tumayo
+ulan : maulan :: hangin : ? | mahangin | maulap, maalinsangan, mahalumigmig
+bubong : ibabaw ng bahay :: pundasyon : ? | ilalim ng bahay | bungad ng bintana, gitna ng pinto, kisame ng kuwarto
+metro : haba :: litro : ? | dami ng likido | bilis, temperatura, direksiyon
+kilogramo : isang libong gramo :: kilometro : ? | isang libong metro | isang daang metro, sampung metro, isang milyong metro
+minuto : animnapung segundo :: oras : ? | animnapung minuto | anim na minuto, sandaang minuto, labindalawang minuto
+isang linggo : pitong araw :: isang taon : ? | labindalawang buwan | apat na buwan, walong buwan, sampung buwan
+tatsulok : tatlong gilid :: parisukat : ? | apat na gilid | limang gilid, anim na gilid, walang gilid
+dosenang itlog : labindalawang itlog :: pares ng medyas : ? | dalawang medyas | tatlong medyas, apat na medyas, anim na medyas
+yelo : tubig na solido :: singaw ng kumukulong tubig : ? | tubig na nasa anyong gas | mantika, asin, tubig na tumigas
+alat : dila :: amoy : ? | ilong | mata, talampakan, buhok
+paghawak : kamay :: pagdinig : ? | tainga | tuhod, siko, batok
+karot : ugat ang kinakain :: pechay : ? | dahon ang kinakain | buto ang kinakain, balat ng bunga ang kinakain, bulaklak ang kinakain
+sapa : umaagos :: hangin : ? | umiihip | napipitas, natitiklop, nahihiwa
+umaga : pagsikat ng araw :: dapithapon : ? | paglubog ng araw | tanghaling tapat, pagdating ng hatinggabi, paglitaw ng bahaghari
+kutsara : sabaw :: tinidor : ? | pansit | katas ng prutas, gatas, tubig
+kapote : katawan :: botang goma : ? | paa | mata, daliri sa kamay, tainga
+punla : halaman :: guya : ? | baka | manok, kabayo, pusa
+buto : loob ng bunga :: pula ng itlog : ? | loob ng itlog | talukap ng tahong, gilid ng dahon, dulo ng tangkay
+amihan : hangin :: ambon : ? | ulan | hamog, kidlat, kulog
+tubig-alat : dagat :: tubig-tabang : ? | sapa sa bundok | bukas na karagatan, maalat na look, laot
+mirasol : bulaklak :: narra : ? | punò | ugat ng gulay, butil, prutas
+hikaw : tainga :: singsing : ? | daliri | batok, siko, talampakan
+siko : braso :: tuhod : ? | binti | panga, likod, baywang
+kumindat : mata :: ngumiti : ? | bibig | balikat, noo, sakong
+nagugutom : kumain :: nauuhaw : ? | uminom | maupo, tumakbo, magsuklay
+ngiti : tuwa :: pagsimangot : ? | pagkayamot | pananabik, pagkagiliw, kapanatagan
+tahimik : payapa :: masaya : ? | maligaya | maingay, maluwag, pagal
+mabilis : matulin :: mabagal : ? | makupad | antukin, balisa, matipid
+kapitbahay : katabi ng bahay :: kaklase : ? | kasama sa klase | kasama sa bus, katabi sa palengke, kapatid sa ama
+larawang kuha ng litratista : kamera :: liham na sulat-kamay : ? | panulat | kaldero, busina, pihitan
+kurtina : bintana :: punda : ? | unan | aparador, sahig, salamin

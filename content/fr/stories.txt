@@ -1,0 +1,255 @@
+# Le panier du marché
+> Emma a pris un panier en osier avant de sortir.
+> Au premier étal, elle a acheté des mirabelles.
+> En rentrant, elle a posé son panier sur le banc de l’entrée.
+? Qu’a pris Emma avant de sortir ? | un panier en osier | un sac en toile; un cabas à roulettes; un filet à provisions
+? Qu’a-t-elle acheté au premier étal ? | des mirabelles | des abricots; des cerises; des groseilles
+? Où a-t-elle posé son panier ? | sur le banc de l’entrée | sur la table du salon; sous l’escalier; au pied de la fenêtre
+
+# Une chaise à réparer
+> Malik a retourné une chaise de cuisine aux pieds branlants.
+> Il a retiré les vis usées à l’aide d’un tournevis plat.
+> Après avoir resserré les pieds, il a déplacé la chaise près du radiateur.
+? Quel meuble Malik a-t-il retourné ? | une chaise de cuisine | un tabouret pliant; un banc de jardin; une table basse
+? De quel outil s’est-il servi ? | un tournevis plat | un tournevis cruciforme; une pince multiprise; une clé plate
+? Où a-t-il déplacé la chaise ? | près du radiateur | devant la bibliothèque; sous la fenêtre; contre le réfrigérateur
+
+# La traversée
+> Elsa et son frère ont embarqué sur un petit ferry.
+> Pendant la traversée, ils ont vu un voilier rouge.
+> À l’arrivée, ils ont attendu leur tante sous l’auvent du quai.
+? Sur quel bateau Elsa et son frère sont-ils montés ? | un petit ferry | une barque de pêche; un canoë; un voilier de plaisance
+? Qu’ont-ils vu pendant la traversée ? | un voilier rouge | une bouée jaune; un phare blanc; un canot bleu
+? Où ont-ils attendu leur tante ? | sous l’auvent du quai | près de la billetterie; devant la gare; au pied de la passerelle
+
+# Le gâteau de Salima
+> Salima a versé la pâte dans un moule carré.
+> Avant d’enfourner le gâteau, elle l’a parsemé d’amandes effilées.
+> À la sortie du four, elle a posé le moule sur une grille.
+? Quel moule Salima a-t-elle choisi ? | un moule carré | un moule rond; un moule à cake; des ramequins
+? De quoi a-t-elle parsemé le gâteau ? | d’amandes effilées | de noisettes concassées; de noix de coco râpée; de pépites de chocolat
+? Où a-t-elle posé le moule après la cuisson ? | sur une grille | près de la fenêtre; sur une planche; dans l’évier
+
+# À la mercerie
+> Juliette est entrée avec un gilet gris sur le bras.
+> La vendeuse lui a montré des boutons en bois.
+> Juliette en a acheté cinq pour remplacer ceux du gilet.
+? Quel vêtement Juliette avait-elle sur le bras ? | un gilet gris | une jupe bleue; un manteau beige; un pull vert
+? Qu’a montré la vendeuse à Juliette ? | des boutons en bois | des agrafes en métal; des perles en verre; des pressions en plastique
+? Combien de boutons Juliette a-t-elle achetés ? | cinq | trois; quatre; six
+
+# Le tour du jardin
+> Oscar a pris l’allée des rosiers pour faire le tour du jardin.
+> À hauteur de la serre, il s’est penché pour observer une coccinelle.
+> Il a terminé sa promenade devant le bassin aux nénuphars.
+? Quelle allée Oscar a-t-il empruntée ? | l’allée des rosiers | le chemin des iris; l’allée des platanes; le sentier des lavandes
+? Quel insecte a-t-il observé ? | une coccinelle | une libellule; un bourdon; un papillon
+? Où a-t-il terminé sa promenade ? | devant le bassin aux nénuphars | contre la grille du jardin; près du compost; sous le grand tilleul
+
+# Les chaussures de Zoé
+> En sortant du travail, Zoé s’est arrêtée chez le cordonnier.
+> Elle lui a confié des bottines marron.
+> Le cordonnier lui a fixé un rendez-vous pour jeudi après-midi.
+? Où Zoé s’est-elle arrêtée ? | chez le cordonnier | chez le fleuriste; à la poste; chez le boulanger
+? Quelles chaussures a-t-elle confiées à réparer ? | des bottines marron | des sandales dorées; des baskets blanches; des bottes noires
+? Quand pourra-t-elle venir les chercher ? | jeudi après-midi | lundi matin; vendredi après-midi; samedi matin
+
+# À l’atelier d’aquarelle
+> Dany a fixé sa feuille avec du ruban de masquage.
+> Il a tracé au crayon la silhouette d’une barque.
+> Pour terminer, il a bordé la rive d’un trait violet.
+? Avec quoi Dany a-t-il fixé sa feuille ? | du ruban de masquage | des punaises; des pinces en métal; de la pâte adhésive
+? Qu’a-t-il dessiné au crayon ? | la silhouette d’une barque | le toit d’une cabane; le contour d’un pont; une rangée de saules
+? De quelle couleur est le dernier trait ? | violet | bleu; gris; vert
+
+# La permanence du samedi
+> Flora a ouvert la salle avec une clé à tête ronde.
+> Elle a laissé un bol de trombones sur la table d’inscription.
+> À midi, elle a clos le registre en glissant un ticket dedans.
+? Quelle clé Flora a-t-elle utilisée ? | une clé à tête ronde | une clé à languette; une clé à tête carrée; une clé à molette
+? Quel récipient a-t-elle laissé sur la table d’inscription ? | un bol de trombones | une boîte d’élastiques; un pot de crayons; une coupelle de boutons
+? Qu’a-t-elle glissé dans le registre ? | un ticket | une craie; un timbre; un autocollant
+
+# Une visite guidée
+> Les visiteurs ont attendu la guide au pied du grand escalier.
+> Pendant la visite, elle leur a montré une mosaïque à motif de poisson.
+> Avant de se séparer, ils ont pris une photo dans la cour.
+? Où les visiteurs ont-ils attendu la guide ? | au pied du grand escalier | près du vestiaire; sur le parvis; devant la boutique
+? Quel motif ont-ils vu sur la mosaïque ? | poisson | oiseau; cerf; feuille
+? Où ont-ils pris une photo ? | dans la cour | sur le balcon; dans l’entrée; près des réserves
+
+# Un coin pour lire
+> Théo a tiré un fauteuil en rotin près de la fenêtre.
+> Il a posé une lampe articulée à côté du fauteuil.
+> Avant de s’asseoir, il a apporté un coussin rayé.
+? Quel fauteuil Théo a-t-il déplacé ? | un fauteuil en rotin | un fauteuil à bascule; un fauteuil en cuir; un fauteuil en velours
+? Qu’a-t-il placé à côté du fauteuil ? | une lampe articulée | une table roulante; une petite étagère; une corbeille
+? Qu’a-t-il apporté avant de s’asseoir ? | un coussin rayé | une couverture à carreaux; un plaid uni; un repose-pieds
+
+# Le colis de Gabrielle
+> Gabrielle a enveloppé le vase dans du papier journal.
+> Elle l’a calé dans la boîte avec une vieille serviette.
+> Au bureau de poste, elle a tendu le colis au guichet du milieu.
+? Dans quoi Gabrielle a-t-elle enveloppé le vase ? | du papier journal | du papier kraft; du papier de soie; du papier bulle
+? Avec quoi a-t-elle empêché le vase de bouger dans la boîte ? | une vieille serviette | de la paille; une écharpe; des copeaux de bois
+? À quel guichet a-t-elle remis son colis ? | au guichet du milieu | au guichet de gauche; au guichet du fond; au guichet près de la vitre
+
+# Les semis de Nora
+> Nora a étalé ses pots sur une bâche verte.
+> Elle a semé du basilic dans le plus profond.
+> Après l’arrosage, elle a placé ce pot sur le rebord de la cuisine.
+? Sur quoi Nora a-t-elle étalé ses pots ? | une bâche verte | un drap blanc; un carton brun; une nappe bleue
+? Qu’a-t-elle semé dans le pot le plus profond ? | du basilic | du persil; du thym; de la coriandre
+? Où a-t-elle placé ce pot ? | sur le rebord de la cuisine | près de la porte du garage; sur la table du séjour; dans la véranda
+
+# Un dépannage à vélo
+> Mehdi a rangé son vélo près de la fontaine.
+> Il a emprunté une pompe à pied au kiosque.
+> Une fois son vélo prêt, il a repris le chemin du canal.
+? Où Mehdi a-t-il laissé son vélo ? | près de la fontaine | contre le mur de la mairie; derrière le kiosque; devant le café
+? Qu’a-t-il emprunté au kiosque ? | une pompe à pied | un manomètre; une chambre à air; un jeu de clés
+? Quel chemin a-t-il repris ? | le chemin du canal | l’allée du parc; la route de la colline; le sentier de la forêt
+
+# Le plateau du petit déjeuner
+> Diane a sorti deux bols du buffet.
+> Elle a grillé des tranches de pain aux noix.
+> Elle a apporté le plateau sur la terrasse.
+? Qu’a sorti Diane du buffet ? | deux bols | deux tasses; trois verres; quatre assiettes
+? Quel pain Diane a-t-elle fait griller ? | pain aux noix | pain de seigle; pain aux olives; pain de mie
+? Où Diane a-t-elle apporté le plateau ? | sur la terrasse | au salon; dans la chambre; sous la tonnelle
+
+# Les clés du local
+> Simon a attendu la remise des clés devant la porte vitrée.
+> La gardienne lui a donné un trousseau à anneau orange.
+> Simon a attaché le trousseau à la sangle de son sac.
+? Où Simon a-t-il attendu la gardienne ? | devant la porte vitrée | près de la grille; sur le trottoir; devant l’interphone
+? Quel trousseau a-t-elle remis à Simon ? | un trousseau à anneau orange | un trousseau à anneau vert; un trousseau à ruban blanc; un trousseau à étiquette bleue
+? Où Simon a-t-il attaché le trousseau ? | à la sangle de son sac | à une boucle de sa ceinture; à la tirette de sa trousse; à la poignée de sa valise
+
+# La boîte de photos
+> André a retrouvé une boîte en fer dans le haut de l’armoire.
+> La première photo qu’il a tirée montrait un manège.
+> Il a glissé la photo entre les pages de son agenda.
+? Quel contenant André a-t-il retrouvé ? | une boîte en fer | une caisse en bois; un étui en cuir; un panier en paille
+? Que montrait la première photo ? | un manège | un pont; une gare; un kiosque
+? Où a-t-il glissé la photo ? | entre les pages de son agenda | derrière un cadre; dans sa poche; sous un cahier
+
+# Le goûter au parc
+> Louise a déplié une couverture à carreaux sur l’herbe.
+> Elle a partagé des quartiers de pomme avec son frère.
+> Avant de partir, ils ont jeté les trognons au compost.
+? Qu’a déplié Louise ? | une couverture à carreaux | une nappe à pois; une serviette rayée; un tapis uni
+? Qu’a-t-elle partagé avec son frère ? | des quartiers de pomme | des morceaux de poire; des rondelles de banane; des tranches de melon
+? Où ont-ils jeté les trognons ? | au compost | dans la poubelle du quai; dans leur sac; au pied d’un arbre
+
+# La commande du tapissier
+> Sami a apporté un coussin déchiré chez le tapissier.
+> Parmi les échantillons, il a choisi un tissu vert olive.
+> Le tapissier a noté les mesures avec un crayon de papier.
+? Qu’a apporté Sami ? | un coussin déchiré | un tabouret cassé; une housse tachée; un rideau troué
+? Quel tissu a-t-il choisi ? | un tissu vert olive | un tissu jaune moutarde; un tissu bleu marine; un tissu rouge brique
+? Avec quoi le tapissier a-t-il noté les mesures ? | un crayon de papier | un stylo à plume; un feutre noir; une craie blanche
+
+# La montagne au matin
+> Pauline a glissé une paire de jumelles dans la poche de devant.
+> Sur le sentier, elle s’est arrêtée pour regarder des marmottes.
+> De retour au refuge, elle a commandé un chocolat chaud.
+? Qu’a emporté Pauline pour observer les alentours ? | une paire de jumelles | un petit télescope; un appareil photo; une loupe
+? Quels animaux a-t-elle regardés ? | des marmottes | des chamois; des écureuils; des bouquetins
+? Qu’a-t-elle commandé au refuge ? | un chocolat chaud | une tisane; un café au lait; un jus de pomme
+
+# Une pile de livres
+> Louise a pris un chariot bas pour vider une étagère.
+> Elle a mis à part les livres de jardinage pour refaire leurs étiquettes.
+> Elle a poussé le chariot jusqu’à la grande table.
+? Qu’a pris Louise pour vider l’étagère ? | un chariot bas | un diable pliant; un sac à roulettes; une caisse à poignées
+? Quels livres a-t-elle mis à part ? | les livres de jardinage | les guides de voyage; les albums jeunesse; les recueils de poésie
+? Jusqu’où a-t-elle poussé le chariot ? | jusqu’à la grande table | jusqu’au comptoir; jusqu’au vestiaire; jusqu’à la réserve
+
+# Le stand de poterie
+> Victor a disposé ses bols sur une nappe écrue.
+> Un client lui a acheté un bol au bord bleu.
+> Victor a emballé le bol dans une boîte à poignée.
+? Sur quoi Victor a-t-il disposé ses bols ? | une nappe écrue | du feutre vert; une toile cirée grise; une nappe à fleurs
+? Quel bol le client a-t-il choisi ? | un bol au bord bleu | un bol au fond jaune; un bol à pois rouges; un bol à rayures vertes
+? Dans quoi Victor a-t-il emballé le bol ? | une boîte à poignée | un sac en toile; un panier rond; une caisse en bois
+
+# Le premier cours de danse
+> Nina a déposé ses chaussures sur l’étagère basse.
+> La professeure a lancé un morceau de piano.
+> Pour le dernier exercice, Nina a dansé face au miroir.
+? Où Nina a-t-elle posé ses chaussures ? | sur l’étagère basse | dans son casier; sous la chaise; derrière la porte
+? Quel morceau la professeure a-t-elle lancé ? | un morceau de piano | un morceau de violon; un solo de guitare; une chanson à plusieurs voix
+? Où Nina s’est-elle placée pour le dernier exercice ? | face au miroir | près de l’entrée; derrière le rideau; au fond du couloir
+
+# Un après-midi de tri
+> Émilien a vidé une caisse de câbles sur son établi.
+> Il a enroulé les plus longs autour d’un tube en carton.
+> Il a remis les adaptateurs dans le tiroir du haut.
+? Que contenait la caisse vidée par Émilien ? | câbles | piles; douilles; ampoules
+? Autour de quoi a-t-il enroulé les plus longs ? | un tube en carton | un manche en bois; une bouteille vide; un anneau en métal
+? Où a-t-il rangé les adaptateurs ? | dans le tiroir du haut | dans une boîte ronde; sur une étagère; dans le placard du bas
+
+# Une table sur la place
+> L’équipe a déplié sa table devant la fontaine.
+> Sur un chevalet, elle a affiché un plan du quartier.
+> En fin de matinée, elle a plié la toile du parasol.
+? Où l’équipe a-t-elle installé sa table ? | devant la fontaine | sous les arcades; près du kiosque; au pied des marches
+? Qu’a-t-elle affiché sur le chevalet ? | un plan du quartier | une liste de prénoms; un horaire de bus; un tableau des tarifs
+? Qu’a-t-elle plié en fin de matinée ? | la toile du parasol | une banderole; la nappe; un panneau de carton
+
+# Le grelot
+> Léa a ramassé une petite enveloppe matelassée dans sa boîte aux lettres.
+> En l’ouvrant, elle a trouvé un grelot argenté.
+> Elle a attaché le grelot au collier de son chat.
+? Qu’a trouvé Léa dans sa boîte aux lettres ? | une petite enveloppe matelassée | un carton plat; une grande enveloppe kraft; une pochette en tissu
+? Quel objet contenait l’enveloppe ? | un grelot argenté | un médaillon doré; une clé plate; une clochette en cuivre
+? Où Léa a-t-elle accroché son nouvel objet ? | au collier de son chat | à la poignée de sa fenêtre; au ruban de son chapeau; à la tirette de son manteau
+
+# Les repères du sentier
+> Au départ du sentier, Romain a lu le panneau en bois.
+> Plus haut, il a suivi des marques jaunes sur les rochers.
+> Pour faire une pause, il s’est assis sur une souche.
+? Qu’a lu Romain au départ ? | le panneau en bois | une carte plastifiée; une affiche en papier; une feuille épinglée
+? Quels repères Romain a-t-il suivis ? | des marques jaunes | des triangles rouges; des flèches bleues; des bandes blanches
+? Sur quoi Romain s’est-il assis ? | sur une souche | sur un banc; sur un muret; sur un rocher plat
+
+# Le parapluie retrouvé
+> En remontant dans le bus, Assia a montré un ancien ticket de transport.
+> Le conducteur lui a remis un parapluie à pois oublié la veille.
+> Assia est descendue avec le parapluie à l’arrêt du théâtre.
+? Qu’a montré Assia en montant ? | un ancien ticket de transport | un reçu de pressing; une carte de bibliothèque; une lettre fermée
+? Quel parapluie le conducteur lui a-t-il rendu ? | un parapluie à pois | un parapluie transparent; un parapluie rayé; un parapluie à carreaux
+? À quel arrêt Assia est-elle descendue ? | à l’arrêt du théâtre | à l’arrêt de la mairie; à l’arrêt du musée; à l’arrêt du stade
+
+# La caisse du verger
+> Ana a transporté une caisse vide jusqu’au pied du poirier.
+> Elle a ramassé les poires avec des gants fins.
+> Elle a laissé la caisse à l’ombre du mur.
+? Qu’a transporté Ana jusqu’à l’arbre ? | une caisse vide | un seau percé; un panier rond; un sac en jute
+? Que portait-elle aux mains pour ramasser les poires ? | des gants fins | des moufles épaisses; des mitaines en laine; des gants de four
+? Où a-t-elle laissé la caisse ? | à l’ombre du mur | près de la cuve; au milieu du chemin; sur un tabouret
+
+# Les affiches du hall
+> Célia a nettoyé le panneau avec un chiffon humide.
+> Elle y a fixé une affiche sur le troc de plantes.
+> Elle a gardé les punaises restantes dans une petite boîte ronde.
+? Avec quoi Célia a-t-elle nettoyé le panneau ? | un chiffon humide | une brosse souple; un plumeau; une éponge sèche
+? Sur quoi portait l’affiche ? | le troc de plantes | le vide-grenier du quartier; une exposition de photos; une collecte de livres
+? Où a-t-elle rangé les punaises restantes ? | dans une petite boîte ronde | dans un gobelet; dans la poche de son tablier; dans une enveloppe
+
+# La soupe du soir
+> Amina a commencé par éplucher une grosse carotte.
+> Elle a ajouté du cumin quand l’eau s’est mise à frémir.
+> Elle a servi la soupe dans des bols à anse.
+? Quel légume Amina a-t-elle épluché en premier ? | une grosse carotte | une petite courgette; un navet; un panais
+? Quelle épice a-t-elle ajoutée ? | du cumin | du paprika; du curcuma; de la muscade
+? Dans quoi a-t-elle servi la soupe ? | dans des bols à anse | dans des tasses; dans des assiettes creuses; dans des bols sans anse
+
+# Le retour de la plage
+> Maé a replié une serviette jaune avant de quitter la plage.
+> En chemin, elle a rincé ses pieds à la douche publique.
+> Elle a rangé ses sandales sous la banquette.
+? Qu’a replié Maé avant son départ ? | une serviette jaune | un tapis de plage beige; un drap bleu; une serviette rose
+? Où Maé s’est-elle rincé les pieds ? | à la douche publique | au robinet du camping; dans une bassine; au bord de l’eau
+? Où a-t-elle rangé ses sandales ? | sous la banquette | dans le coffre; dans un casier; sur le marchepied

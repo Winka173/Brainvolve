@@ -138,7 +138,16 @@ final class WordBoard {
 
   /// Whether [language] has an everyday word list for the word games.
   static bool supports(WordLanguage language) =>
-      commonWords(language).length >= 200;
+      _supported[language] ??= commonWords(language).length >= 200 && () {
+        try {
+          _catalogue(language);
+          return true;
+        } on StateError {
+          return false;
+        }
+      }();
+
+  static final _supported = <WordLanguage, bool>{};
 
   static Iterable<String> _split(String? text) =>
       (text ?? '').trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty);

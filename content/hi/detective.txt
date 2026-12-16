@@ -1,0 +1,272 @@
+The orchid label	ऑर्किड की नाम-पट्टी
+A greenhouse volunteer moved an orchid to the mist bench and left the name card behind. The staff need to know who moved it before they update the watering log.	ग्रीनहाउस के एक स्वयंसेवक ने ऑर्किड को फुहार वाली मेज़ पर रख दिया, लेकिन उसकी नाम-पट्टी पुरानी जगह पर ही रह गई। सिंचाई का रजिस्टर अपडेट करने से पहले कर्मचारियों को पता करना है कि पौधे को किसने हटाया।
+Entry	प्रवेश
+East door	पूर्वी दरवाज़ा
+West door	पश्चिमी दरवाज़ा
+Carrier	ले जाने का साधन
+Tray	ट्रे
+Basket	टोकरी
+Token	टोकन
+Cedar	देवदार
+Pine	चीड़
+Door log	प्रवेश रजिस्टर
+The mover came through the east door.	ऑर्किड ले जाने वाला पूर्वी दरवाज़े से आया।
+Bench attendant	मेज़ का परिचारक
+The orchid arrived on a tray.	ऑर्किड ट्रे में लाया गया।
+Checked tag	जाँचा गया टैग
+The mover checked in with a cedar token.	ऑर्किड ले जाने वाले ने देवदार का टोकन दिखाकर प्रवेश दर्ज कराया।
+A shifted atlas	गलत जगह पहुँचा एटलस
+An atlas intended for the print table reached the reading alcove. The librarian is tracing the handoff to correct the next delivery.	एटलस छपाई की मेज़ पर जाना था, पर पढ़ने के कोने में पहुँच गया। अगली बार एटलस सही जगह पहुँचे, इसलिए पुस्तकालयाध्यक्ष पता लगा रहे हैं कि उसे किसने किसे सौंपा।
+Pickup	उठाने की जगह
+Oak desk	ओक की मेज़
+Return shelf	वापसी की शेल्फ़
+Slip	पर्ची
+Blue	नीला
+White	सफ़ेद
+Cart	ठेला
+Short	छोटा
+Tall	ऊँचा
+Desk tally	मेज़ का रजिस्टर
+The courier collected it from the oak desk.	एटलस पहुँचाने वाले ने उसे ओक की मेज़ से उठाया।
+Paper sleeve	कागज़ का खोल
+The atlas kept its original blue slip.	एटलस के साथ पहले वाली नीली पर्ची ही रही।
+Aisle camera	गलियारे का कैमरा
+Only the tall cart entered the alcove with the atlas.	एटलस लेकर पढ़ने के कोने में सिर्फ़ ऊँचा ठेला गया।
+A glaze test	कप की परत की परख
+A studio shelf holds a test cup with an unfamiliar finish. The potters want to credit the maker on their firing chart.	कार्यशाला की शेल्फ़ पर एक नमूना कप रखा है, जिसकी सतह पर अनजानी परत चढ़ी है। कुम्हार भट्ठी के चार्ट में उसे बनाने वाले का नाम लिखना चाहते हैं।
+Clay	चिकनी मिट्टी
+Red	लाल
+Ivory	हाथीदाँत के रंग की
+Kiln rack	भट्ठी का रैक
+Upper	ऊपरी
+Lower	निचला
+Stamp	मुहर
+Leaf	पत्ता
+Wave	लहर
+Bare foot	कप का बिना परत वाला तला
+The unglazed base is red clay.	बिना परत वाला तला लाल चिकनी मिट्टी का है।
+Firing map	भट्ठी का नक्शा
+The test cup was unloaded from the upper rack.	नमूना कप ऊपरी रैक से निकाला गया।
+Maker’s mark	कारीगर का निशान
+The stamp under the handle is a wave.	हत्थे के नीचे लहर की मुहर है।
+The ferry lantern	घाट की लालटेन
+A lantern meant for the landing is now hanging at the ticket booth. The team needs the person who relocated it to confirm the new closing checklist.	घाट के लिए रखी लालटेन अब टिकट की खिड़की पर टँगी है। टीम को उस व्यक्ति से जगह बंद करने के कामों की नई सूची की पुष्टि करानी है जिसने लालटेन वहाँ टाँगी।
+Shift	पाली
+Dawn	भोर
+Noon	दोपहर
+Hook	हुक
+Brass	पीतल
+Iron	लोहा
+Tie	बंधन
+Cotton	सूती डोरी
+Jute	जूट की डोरी
+Clock sheet	समय का रजिस्टर
+The lantern was moved at dawn.	लालटेन भोर में हटाई गई।
+Fitting invoice	हुक का बिल
+The fitted hook is brass.	लगा हुआ हुक पीतल का है।
+Knot photo	गाँठ की तस्वीर
+The rope runner identified a cotton tie.	रस्सियों का काम देखने वाले ने सूती डोरी की पहचान की।
+The seed exchange	बीजों की अदला-बदली
+Winter beans were shelved with the spring stock. The seed library needs the handoff record before the exchange opens.	सर्दियों की फलियों के बीज वसंत के भंडार के साथ रख दिए गए। अदला-बदली शुरू होने से पहले बीज पुस्तकालय को बीज सौंपे जाने का रिकॉर्ड चाहिए।
+Box	डिब्बा
+Green	हरा
+Orange	नारंगी
+Label	लेबल
+Handwritten	हाथ से लिखा
+Stamped	मुहर लगा
+Shelf time	शेल्फ़ पर रखने का समय
+09:20	09:20
+10:10	10:10
+Seal	मुहरबंदी
+Twine	सुतली
+Paper strip	कागज़ की पट्टी
+Shelf note	शेल्फ़ पर रखा नोट
+The packet arrived in a green box.	पैकेट हरे डिब्बे में आया।
+Packet label	पैकेट का लेबल
+The label is handwritten.	लेबल हाथ से लिखा है।
+Handoff entry	सौंपने की प्रविष्टि
+The handoff was recorded at 09:20.	पैकेट सौंपने का समय 09:20 दर्ज हुआ।
+Seal photo	मुहरबंदी की तस्वीर
+Twine is still wrapped around the packet.	पैकेट पर अब भी सुतली लिपटी है।
+The unsigned poster	बिना हस्ताक्षर वाला पोस्टर
+The river fair hung a hand-printed poster without its maker’s name. Four signed work records remain at the studio.	नदी किनारे के मेले में हाथ से छपा एक पोस्टर टाँगा गया, जिस पर उसे बनाने वाले का नाम नहीं है। कार्यशाला में काम के चार रिकॉर्ड बचे हैं, जिन पर हस्ताक्षर हैं।
+Paper	कागज़
+Cream	क्रीम रंग
+Gray	स्लेटी
+Ink	स्याही
+Indigo	नील
+Umber	मिट्टी जैसा भूरा
+Press	छपाई का साधन
+Hand press	हाथ से चलने वाली प्रेस
+Roller	रोलर
+Drying line	सुखाने की रस्सी
+Window	खिड़की
+Hall	हॉल
+Paper sample	कागज़ का नमूना
+The blank margin is cream.	कोरा किनारा क्रीम रंग का है।
+Ink swatch	स्याही का नमूना
+The pigment is the studio’s indigo.	छपाई में कार्यशाला का नील लगा है।
+Print master	मुख्य छपाई कारीगर
+The edge impression came from the hand press.	किनारे की छाप हाथ से चलने वाली प्रेस की है।
+Drying tag	सुखाने का टैग
+The drying tag names the window line.	टैग पर खिड़की वाली रस्सी लिखी है।
+Clockwork bird	मशीनी चिड़िया
+A mechanical bird has a new spring. The conservator needs its repairer to confirm the interval between test runs.	मशीनी चिड़िया में नई स्प्रिंग लगी है। उसकी देखरेख करने वाले को मरम्मत करने वाले से दो परीक्षणों के बीच के अंतर की पुष्टि करानी है।
+Spring	स्प्रिंग
+Fine	पतली
+Heavy	भारी
+Bench	काम की मेज़
+Front	सामने
+Side	बगल
+Back	पीछे
+Test length	परीक्षण की अवधि
+30 seconds	30 सेकंड
+60 seconds	60 सेकंड
+Padding	गद्दी
+Felt	फ़ेल्ट
+Cork	कॉर्क
+Parts list	पुर्ज़ों की सूची
+The replacement was a fine spring.	बदले में पतली स्प्रिंग लगाई गई।
+Bench marshal	मेज़ों का प्रभारी
+The bird was repaired at the front or side bench.	चिड़िया की मरम्मत सामने या बगल की मेज़ पर हुई।
+Timer tape	टाइमर की पट्टी
+The first run lasted 30 seconds.	पहला परीक्षण 30 सेकंड चला।
+Packing sample	पैकिंग का नमूना
+The work tray was lined with felt.	काम की ट्रे में फ़ेल्ट बिछा था।
+A tide chart redraw	ज्वार-भाटे का नया चार्ट
+The harbor classroom received a corrected tide chart without a signature. The instructor wants the author to explain the new readings.	बंदरगाह की कक्षा में ज्वार-भाटे का सुधारा हुआ चार्ट पहुँचा, जिस पर हस्ताक्षर नहीं हैं। प्रशिक्षक चाहते हैं कि चार्ट बनाने वाला नई रीडिंग समझाए।
+Paper size	कागज़ का आकार
+A3	A3
+A4	A4
+Reference	माप का आधार
+Morning gauge	सुबह की रीडिंग
+Evening gauge	शाम की रीडिंग
+Pencil	पेंसिल
+Graphite	ग्रेफ़ाइट
+Wax	मोम
+Delivery	पहुँचाने की जगह
+Map drawer	नक्शों की दराज़
+Classroom desk	कक्षा की मेज़
+Sheet gauge	कागज़ की नाप
+The redraw is on A3 paper.	नया चार्ट A3 कागज़ पर है।
+Reading correction	रीडिंग में सुधार
+The revised points use the morning gauge.	सुधारे गए बिंदु सुबह की रीडिंग पर आधारित हैं।
+Margin test	किनारे की जाँच
+The marks were made with graphite.	निशान ग्रेफ़ाइट से बनाए गए थे।
+Delivery tray	पहुँचाने की ट्रे
+The redraw was collected from the map drawer.	नया चार्ट नक्शों की दराज़ से उठाया गया।
+The observatory mount	वेधशाला का स्टैंड
+Someone realigned the hand-cranked sky model before the demonstration. The instructor needs to confirm the adjustment with that worker.	प्रदर्शन से पहले किसी ने हाथ से घुमाए जाने वाले आकाश के मॉडल की दिशा ठीक की। प्रशिक्षक को उसी कर्मचारी से पूछकर पुष्टि करनी है कि क्या बदलाव किया गया।
+Station	कार्यस्थल
+Dome	गुंबद
+Yard	आँगन
+Hex key	षट्कोणीय चाबी
+Long	लंबी
+Mark	निशान
+Checklist	जाँच सूची
+Printed	छपी हुई
+Digital	डिजिटल
+Lens cover	लेंस का कवर
+Velvet	मखमल
+Canvas	कैनवस
+Bell	घंटी
+Single	एक बार
+Double	दो बार
+Floor log	कार्यस्थल का रजिस्टर
+The mount was adjusted inside the dome.	स्टैंड को गुंबद के अंदर ठीक किया गया।
+Tool check	औज़ार की जाँच
+The worker used the short hex key.	कर्मचारी ने छोटी षट्कोणीय चाबी इस्तेमाल की।
+Witness pair	दो गवाह
+The worker used the white mark or the printed checklist.	कर्मचारी ने सफ़ेद निशान या छपी हुई जाँच सूची का इस्तेमाल किया।
+Cover and bell	कवर और घंटी
+The cover was velvet, and the handoff used a single bell.	कवर मखमल का था और सौंपते समय घंटी एक बार बजी।
+Cover sample	कवर का नमूना
+The cover’s fabric is velvet.	कवर का कपड़ा मखमल है।
+Puppet theatre cue	कठपुतली नाटक का संकेत
+A new cue raises the paper moon in the final scene. The crew wants to find the person who rehearsed it and confirm the timing.	आखिरी दृश्य में एक नए संकेत पर कागज़ का चाँद ऊपर उठता है। दल उस व्यक्ति को ढूँढ़ना चाहता है जिसने इसकी रिहर्सल की, ताकि सही समय की पुष्टि हो सके।
+Script	नाटक की स्क्रिप्ट
+Green copy	हरी प्रति
+Red copy	लाल प्रति
+Curtain left	पर्दे के बाईं ओर
+Curtain right	पर्दे के दाईं ओर
+Signal	संकेत
+Finger snap	चुटकी बजाना
+Wood tap	लकड़ी पर थपकी
+Cord	डोरी
+Silver	चाँदी के रंग की
+Gold	सुनहरे रंग की
+Moon material	चाँद की सामग्री
+Rice paper	राइस पेपर
+Tracing paper	ट्रेसिंग पेपर
+Desk key	मेज़ की चाबी
+Round	गोल
+Square	चौकोर
+Script tab	स्क्रिप्ट का पन्ना-चिह्न
+The cue is written in the green copy.	संकेत हरी प्रति में लिखा है।
+Stage watcher	मंच का गवाह
+The rehearsing operator entered at curtain left.	जिसने रिहर्सल की, उसने पर्दे के बाईं ओर से प्रवेश किया।
+Sound or cord	आवाज़ या डोरी
+The cue used a finger snap or a silver cord.	संकेत के लिए चुटकी बजाई गई या चाँदी के रंग की डोरी इस्तेमाल हुई।
+Materials and key	सामग्री और चाबी
+The moon was rice paper, and the desk key was round.	चाँद राइस पेपर का था और मेज़ की चाबी गोल थी।
+Key receipt	चाबी की रसीद
+The key checked out for this rehearsal was round.	इस रिहर्सल के लिए ली गई चाबी गोल थी।
+The ribbon gallery	फ़ीते की प्रदर्शनी
+A woven ribbon was rotated to show a different edge. The gallery must identify the installer who measured the new angle.	एक बुना हुआ फ़ीता घुमा दिया गया ताकि उसका दूसरा किनारा दिखे। गैलरी को पता लगाना है कि फ़ीता लगाने वाले किस कर्मचारी ने नया कोण नापा था।
+Frame	फ़्रेम
+Walnut	अखरोट की लकड़ी
+Birch	भोजपत्र की लकड़ी
+Angle	कोण
+30 degrees	30 डिग्री
+45 degrees	45 डिग्री
+Tool	औज़ार
+Protractor	चाँदा
+Square rule	समकोण पट्टी
+Record tag	रिकॉर्ड का टैग
+Cloth	कपड़ा
+Card	कार्ड
+Lamp	बत्ती
+Low	नीची
+High	ऊँची
+Fastener	कसने का साधन
+Pin	पिन
+Clip	क्लिप
+Frame record	फ़्रेम का रिकॉर्ड
+The installer worked on a walnut frame.	कर्मचारी ने अखरोट की लकड़ी के फ़्रेम पर काम किया।
+Angle mark	कोण का निशान
+The final angle was 30 degrees.	अंतिम कोण 30 डिग्री था।
+Tools or tag	औज़ार या टैग
+The installer used a protractor or logged the work on cloth.	कर्मचारी ने चाँदा इस्तेमाल किया या काम का ब्यौरा कपड़े के टैग पर दर्ज किया।
+Photo details	तस्वीर में दिखी चीज़ें
+The photo shows the low lamp and a pin fastener.	तस्वीर में नीची बत्ती और फ़ीते को थामने वाली पिन दिख रही है।
+Fastener drawer	पिन और क्लिप की दराज़
+The matching fastener was filed with the pins.	उससे मेल खाने वाला पुर्ज़ा पिनों के साथ रखा गया था।
+The music box trial	संगीत पेटी की परख
+A music box plays a slower tune after a workshop trial. The curator wants the technician who logged the new tempo.	कार्यशाला में परीक्षण के बाद संगीत पेटी की धुन धीमी हो गई है। संग्रह प्रभारी उस तकनीशियन को ढूँढ़ना चाहते हैं जिसने धुन की नई गति दर्ज की।
+Test room	परीक्षण का कमरा
+Quiet room	शांत कमरा
+Main hall	मुख्य हॉल
+Tempo	धुन की गति
+72 bpm	72 बीट प्रति मिनट
+84 bpm	84 बीट प्रति मिनट
+Oil	तेल
+Light	हल्का
+Medium	मध्यम
+Timing card	समय दर्ज करने का कार्ड
+Striped	धारीदार
+Plain	सादा
+Lid rest	ढक्कन का सहारा
+Wood	लकड़ी
+Rubber	रबर
+Meter	मीटर
+Analog	एनालॉग
+Room booking	कमरे की बुकिंग
+The trial happened in the quiet room.	परीक्षण शांत कमरे में हुआ।
+Tempo sheet	गति की पर्ची
+The logged tempo was 72 bpm.	दर्ज गति 72 बीट प्रति मिनट थी।
+Oil or card	तेल या कार्ड
+The trial used light oil or a striped timing card.	परीक्षण में हल्का तेल या समय दर्ज करने का धारीदार कार्ड इस्तेमाल हुआ।
+Work photo	काम की तस्वीर
+The lid rested on wood and the meter was analog.	ढक्कन लकड़ी पर टिका था और मीटर एनालॉग था।
+Meter return	मीटर की वापसी
+An analog meter was returned after the trial.	परीक्षण के बाद एक एनालॉग मीटर लौटाया गया।
