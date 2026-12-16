@@ -16,14 +16,14 @@ OUT = ROOT / "docs/store/screens"
 URL = "http://127.0.0.1:8091/"
 CAPTIONS = {
     "en": [
-        "155 colourful brain games",
+        "185 colourful brain games",
         "Play a game in minutes",
         "Free for real: no ads, offline",
         "Ten skills, one profile",
         "Daily Training made for you",
     ],
     "vi": [
-        "155 trò luyện não nhiều màu",
+        "185 trò luyện não nhiều màu",
         "Chơi ngay trong vài phút",
         "Miễn phí thật: không quảng cáo",
         "Mười kỹ năng, một hồ sơ",

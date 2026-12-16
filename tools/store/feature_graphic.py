@@ -21,8 +21,8 @@ def font(weight, size):
             return ImageFont.truetype(str(path), size)
     return ImageFont.load_default()
 
-draw.text((56, 150), "Cognivia", font=font("ExtraBold", 84), fill="white")
-draw.text((60, 260), "155 brain games · 25 free", font=font("SemiBold", 34), fill="white")
+draw.text((56, 150), "Brainvolve", font=font("ExtraBold", 84), fill="white")
+draw.text((60, 260), "185 brain games · 25 free", font=font("SemiBold", 34), fill="white")
 draw.text((60, 312), "Offline · No ads · No account", font=font("Medium", 28), fill=(224, 231, 255))
 
 games = ["memory", "logic", "water", "matrix", "words", "rotation"]
