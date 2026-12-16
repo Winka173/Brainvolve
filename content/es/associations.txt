@@ -1,0 +1,130 @@
+@young: es la cría de
+cachorro de perro | perra
+gatito | gata
+potro | yegua
+ternero | vaca
+cordero | oveja
+cabrito | cabra
+lechón | cerda
+pollito | gallina
+patito | pata
+gansito | gansa
+pavito | pava
+renacuajo de rana | rana
+gazapo | coneja
+cría de elefante | elefanta
+cachorro de tigre | tigresa
+cachorro de león | leona
+cachorro de lobo | loba
+osezno | osa
+ballenato | ballena
+cría de jirafa | jirafa
+pichón | paloma
+burrito | burra
+cervatillo | cierva
+cría de foca | foca
+cría de delfín | delfín
+@home: vive en
+conejo silvestre | madriguera
+abeja melífera | colmena
+hormiga | hormiguero
+termita | termitero
+gallina | gallinero
+vaca de granja | establo
+cerdo de granja | pocilga
+perro doméstico | casa
+caballo de carreras | caballeriza
+oveja de granja | redil
+pez dorado doméstico | acuario
+periquito doméstico | jaula
+murciélago cavernícola | cueva
+oso polar | Ártico
+camello bactriano | desierto de Gobi
+mono aullador | selva tropical
+pingüino emperador | Antártida
+koala | bosque de eucaliptos
+panda gigante | bosque de bambú
+coral tropical | arrecife
+cangrejo violinista | manglar
+trucha común | río
+caracol de jardín | jardín
+rana de estanque | estanque
+lombriz | suelo húmedo
+@use: sirve para
+tijeras | recortar papel
+colador | escurrir pasta
+batidor | batir huevos
+llave | abrir una cerradura
+linterna | alumbrar en la oscuridad
+paraguas | resguardarse de la lluvia
+peine | desenredar el pelo
+escoba | barrer el suelo
+regadera de jardín | regar plantas
+embudo | verter líquido en una botella
+sacapuntas | afilar lápices
+borrador | borrar trazos de lápiz
+termómetro | medir la temperatura
+brújula | orientarse
+reloj | consultar la hora
+balanza | pesar objetos
+lupa | ver detalles pequeños
+aguja de coser | dar puntadas
+destornillador | ajustar tornillos
+rallador | rallar queso
+exprimidor | sacar jugo de naranjas
+abrelatas | abrir latas
+calzador | ponerse los zapatos
+grapadora | unir hojas con grapas
+perforadora de papel | hacer orificios en hojas
+@source: se elabora a partir de
+pan de trigo | harina de trigo
+tortilla de maíz | masa de maíz
+mermelada de fresa | fresas
+aceite de oliva | aceitunas
+jugo de manzana | manzanas
+leche de almendras | almendras
+puré de papa | papas
+compota de pera | peras
+pasas | uvas
+palomitas | granos de maíz
+café molido | granos de café tostados
+queso de cabra | leche de cabra
+tofu | soja
+mazapán de almendra | almendra molida
+guacamole | aguacate
+tahini | semillas de sésamo
+chocolate | cacao
+caramelo de azúcar | azúcar
+suéter de lana | lana
+botella de vidrio | vidrio
+ladrillo cocido | arcilla
+baldosa de mármol | mármol
+tapón de corcho | corcho
+cuerda de cáñamo | cáñamo
+tela de lino | lino
+@work: trabaja en
+panadero | panadería
+bibliotecaria | biblioteca
+farmacéutico | farmacia
+docente | escuela
+recepcionista de hotel | hotel
+actor de teatro | teatro
+jardinera de un vivero | vivero
+pastelera | pastelería
+carnicero | carnicería
+pescadera | pescadería
+florista | floristería
+zapatero | zapatería
+estilista | peluquería
+mecánica de automóviles | taller mecánico
+barista | cafetería
+dentista | clínica dental
+enfermero de urgencias | hospital
+camarera | restaurante
+astrónoma | observatorio
+piloto comercial | avión
+capitana de barco | barco
+socorrista de piscina | piscina
+guía de museo | museo
+taquillera de cine | cine
+guardabosques | bosque

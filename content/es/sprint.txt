@@ -1,0 +1,96 @@
+# Julia dejó un paraguas amarillo en el perchero de la entrada. Antes de salir guardó las llaves en el bolsillo de su chaqueta.
+¿De qué color era el paraguas? | amarillo | rojo, verde, violeta
+¿Dónde guardó Julia las llaves? | en el bolsillo de su chaqueta | debajo de una maceta, en una mochila, en un cajón
+# La clase de cerámica se reunió en el patio cubierto. Cada participante recibió un cuenco de barro para decorarlo.
+¿Dónde se reunió la clase de cerámica? | en el patio cubierto | en la plaza, en la biblioteca, en una terraza
+¿Qué recibió cada participante? | un cuenco de barro | una taza de vidrio, una cesta de mimbre, un plato de madera
+# El autobús al puerto salía a las nueve. Andrés eligió un asiento junto a la ventana.
+¿A qué hora salía el autobús al puerto? | a las nueve | a las siete, a las diez, a las doce
+¿Junto a qué se sentó Andrés? | la ventana | el conductor, la puerta, la escalera
+# En el mercado Salomé compró seis peras. Llevó la compra a casa en una bolsa de tela.
+¿Cuántas peras compró Salomé? | seis | cuatro, ocho, diez
+¿De qué material era la bolsa de Salomé? | tela | papel, plástico, cuero
+# Al abrir la caja de costura Emilio encontró un dedal de metal. En un compartimento pequeño había tres botones verdes.
+¿Qué objeto de metal encontró Emilio? | un dedal | una aguja, un anillo, un broche
+¿De qué color eran los botones de la caja? | verdes | negros, blancos, naranjas
+# La biblioteca prestaba juegos de mesa los miércoles. Clara se llevó un rompecabezas de paisajes.
+¿Qué día prestaba juegos de mesa la biblioteca? | los miércoles | los lunes, los jueves, los sábados
+¿Qué mostraba el rompecabezas de Clara? | paisajes | animales, edificios, retratos
+# Para celebrar el aniversario del club prepararon una tarta de naranja. La sirvieron en el salón del primer piso.
+¿De qué sabor era la tarta del club? | de naranja | de vainilla, de manzana, de coco
+¿En qué piso estaba el salón? | primer piso | segundo piso, tercer piso, cuarto piso
+# La excursión empezó junto a una fuente. El grupo hizo su primera pausa bajo un nogal.
+¿Junto a qué empezó la excursión? | una fuente | un puente, un molino, una estatua
+¿Bajo qué árbol se detuvo primero el grupo? | un nogal | un olivo, un pino, un sauce
+# Eva tenía una lámpara de pie junto al sofá. El domingo cambió la pantalla por una de color crema.
+¿Dónde estaba la lámpara de pie? | junto al sofá | al pie de la cama, detrás de la puerta, cerca del balcón
+¿De qué color era la pantalla nueva? | crema | azul, negra, gris
+# Teo encontró una postal en el bolsillo de un abrigo. En la imagen se veía un faro con rayas.
+¿En qué prenda estaba la postal? | un abrigo | un chaleco, un pantalón, un impermeable
+¿Qué se veía en la imagen de la postal? | un faro con rayas | una torre cuadrada, una cabaña de nieve, un barco de pesca
+# La florista vendía ramos de lavanda junto a la entrada. En el fondo del local tenía un cubo lleno de tulipanes.
+¿Qué ramos vendía la florista junto a la entrada? | de lavanda | de jazmín, de rosas, de margaritas
+¿Qué flores había en el cubo? | tulipanes | claveles, lirios, violetas
+# El torneo de ajedrez comenzó a media tarde. Había doce mesas y las piezas de cada tablero eran de madera.
+¿Cuándo comenzó el torneo? | a media tarde | al amanecer, al mediodía, por la noche
+¿Cuántas mesas había en el torneo? | doce | seis, nueve, quince
+# Durante la mudanza Cecilia embaló los vasos con papel. Marcó la caja con una pegatina azul.
+¿Con qué protegió Cecilia los vasos? | con papel | con toallas, con cartón, con plástico
+¿Cómo identificó Cecilia la caja? | con una pegatina azul | con una cruz roja, con una cinta gris, con un sello verde
+# El panadero sacó dos bandejas de galletas del horno. Dejó las que llevaban coco cerca de la caja.
+¿Cuántas bandejas de galletas sacó el panadero? | dos | tres, cinco, siete
+¿Qué ingrediente tenían las galletas que dejó cerca de la caja? | coco | almendras, canela, pasas
+# Carmen recogió el libro de recetas en casa de su tía. La primera página tenía una mancha de tinta.
+¿Dónde recogió Carmen el libro de recetas? | en casa de su tía | en un puesto del mercado, en una librería, en el comedor del club
+¿Qué tenía la primera página? | una mancha de tinta | un dibujo a lápiz, un borde doblado, una etiqueta
+# El taller de escritura usó la sala del fondo. La coordinadora repartió cuadernos de tapas verdes.
+¿Qué sala usó el taller de escritura? | la sala del fondo | la sala de arriba, la sala del sótano, la sala de la entrada
+¿Cómo eran las tapas de los cuadernos? | verdes | negras, azules, naranjas
+# El encargado del huerto plantó las semillas de rábano cerca de la manguera. Al terminar dejó la pala apoyada contra el muro.
+¿Qué semillas quedaron cerca de la manguera? | de rábano | de tomate, de girasol, de calabaza
+¿Dónde dejó la pala el encargado? | contra el muro | junto a la puerta, sobre una mesa, debajo de un árbol
+# Teresa colgó un espejo ovalado en el recibidor. Debajo colocó una repisa para las llaves.
+¿Cómo era el espejo? | ovalado | cuadrado, circular, triangular
+¿Para qué colocó Teresa una repisa? | para las llaves | para las bufandas, para las bolsas, para los zapatos
+# La tienda de telas abría a las diez los sábados. Óscar compró medio metro de lino.
+¿A qué hora abría la tienda de telas los sábados? | a las diez | a las ocho, a las once, a las doce
+¿Qué tela compró Óscar? | lino | seda, algodón, lana
+# El vivero vendía macetas pequeñas en el pasillo central. Diana eligió una con un borde ondulado.
+¿En qué pasillo estaban las macetas pequeñas? | en el pasillo central | en el primer pasillo, en el último pasillo, en el pasillo lateral
+¿Cómo era el borde de la maceta de Diana? | ondulado | dentado, recto, enrollado
+# Raúl encontró una hoja seca dentro de un atlas. La guardó en un sobre de color gris.
+¿Dentro de qué libro encontró Raúl una hoja seca? | de un atlas | de una novela, de un diccionario, de un manual
+¿De qué color era el sobre? | gris | blanco, rosa, azul
+# Elena hizo limonada para la reunión del patio. Sirvió la bebida en vasos pequeños de vidrio.
+¿Qué bebida hizo Elena? | limonada | té frío, agua de coco, jugo de pera
+¿De qué material eran los vasos? | vidrio | metal, barro, plástico
+# Los vecinos instalaron una estantería al lado del ascensor. En el estante inferior dejaron revistas de jardinería.
+¿Al lado de qué instalaron la estantería? | del ascensor | de una ventana, de la recepción, del buzón
+¿De qué tema eran las revistas? | jardinería | cocina, música, fotografía
+# La guía del museo llevaba un pañuelo rojo. La visita empezó en una sala con mosaicos.
+¿De qué color era el pañuelo de la guía? | rojo | rosa, amarillo, azul
+¿Qué había en la primera sala de la visita? | mosaicos | relojes, maquetas, pinturas
+# Para el paseo en bicicleta Hugo se puso un casco blanco. Llevó agua en una botella de acero.
+¿De qué color era el casco de Hugo? | blanco | negro, verde, amarillo
+¿De qué material era la botella de Hugo? | acero | vidrio, barro, plástico
+# Lidia llevó un mantel de cuadros a la comida del parque. Al final envolvió las sobras de empanada en papel.
+¿Qué estampado tenía el mantel de Lidia? | cuadros | rayas, puntos, flores
+¿Qué sobras envolvió Lidia? | de empanada | de tortilla, de bizcocho, de pizza
+# Para decorar el salón colgaron cuatro guirnaldas. Apoyaron el cartel de bienvenida en una silla.
+¿Cuántas guirnaldas colgaron en el salón? | cuatro | dos, seis, ocho
+¿En qué apoyaron el cartel de bienvenida? | en una silla | en una caja, en un banco, en un taburete
+# Mauro compró un paquete de arroz y otro de garbanzos. Pagó en la caja que estaba junto al escaparate.
+¿Qué compró Mauro además de arroz? | garbanzos | lentejas, avena, harina
+¿Junto a qué estaba la caja donde pagó Mauro? | al escaparate | a la panadería, a una columna, al ascensor
+# Rebeca llevó un cojín amarillo al taller de arreglos. Pidió que le cambiaran la cremallera.
+¿Qué llevó Rebeca al taller de arreglos? | un cojín | una cortina, un abrigo, una mochila
+¿Qué pidió que le cambiaran? | la cremallera | el forro, el botón, el borde
+# El taller de acuarela tenía lugar los jueves. Cada mesa tenía un tarro con dos pinceles limpios.
+¿Qué día se celebraba el taller de acuarela? | los jueves | los martes, los viernes, los domingos
+¿Cuántos pinceles había en cada tarro? | dos | uno, tres, cuatro
+# Inés dejó una nota en la puerta del frigorífico. La sujetó con un imán en forma de hoja.
+¿En qué puerta dejó Inés la nota? | la puerta del frigorífico | la puerta del horno, la puerta de la despensa, la puerta del balcón
+¿Qué forma tenía el imán de Inés? | de hoja | de estrella, de flor, de luna
+# El club abrió el salón para la exposición de maquetas. La mesa más cercana a la puerta mostraba un puente de cartón.
+¿Qué exposición organizó el club en el salón? | de maquetas | de bordados, de fotografías, de cerámica
+¿De qué material era el puente de la primera mesa? | cartón | arcilla, metal, madera

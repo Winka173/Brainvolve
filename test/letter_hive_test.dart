@@ -14,7 +14,7 @@ import 'language_seeds.dart';
 
 void main() {
   test('hives list exactly the lexicon words they allow', () {
-    for (final language in WordBoard.languages) {
+    for (final language in LetterHiveDeck.languages) {
       final lexicon = WordBoard.lexicon(language);
       for (final tier in LetterHiveTier.values) {
         for (var seed = 1; seed <= seedsFor(language, 500); seed++) {

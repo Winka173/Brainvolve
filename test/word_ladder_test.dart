@@ -13,24 +13,36 @@ import 'package:flutter_test/flutter_test.dart';
 import 'language_seeds.dart';
 
 /// Independent oracle: breadth-first distance between two lexicon words.
+/// Words are split into letters once and grouped by length.
+final _byLength = Expando<Map<int, List<(String, List<String>)>>>();
+
 int? _distance(Set<String> words, String from, String to) {
-  bool apart(String a, String b) {
-    final x = a.characters.toList(), y = b.characters.toList();
-    if (x.length != y.length) return false;
+  final groups = _byLength[words] ??= () {
+    final map = <int, List<(String, List<String>)>>{};
+    for (final w in words) {
+      final letters = w.characters.toList();
+      map.putIfAbsent(letters.length, () => []).add((w, letters));
+    }
+    return map;
+  }();
+  bool apart(List<String> x, List<String> y) {
     var d = 0;
     for (var i = 0; i < x.length; i++) {
-      if (x[i] != y[i]) d++;
+      if (x[i] != y[i] && ++d > 1) return false;
     }
     return d == 1;
   }
 
+  final group = groups[from.characters.length] ?? const [];
+  final letters = {for (final (w, l) in group) w: l};
   final seen = {from: 0};
   final queue = [from];
   for (var i = 0; i < queue.length; i++) {
     final w = queue[i];
     if (w == to) return seen[w];
-    for (final n in words) {
-      if (!seen.containsKey(n) && apart(w, n)) {
+    final x = letters[w]!;
+    for (final (n, y) in group) {
+      if (!seen.containsKey(n) && apart(x, y)) {
         seen[n] = seen[w]! + 1;
         queue.add(n);
       }
@@ -41,7 +53,7 @@ int? _distance(Set<String> words, String from, String to) {
 
 void main() {
   test('ladders are shortest paths with exactly one option closer', () {
-    for (final language in WordBoard.languages) {
+    for (final language in WordLadderDeck.languages) {
       final words = WordBoard.lexicon(language).toSet();
       for (final tier in WordLadderTier.values) {
         for (var seed = 1; seed <= seedsFor(language, 100); seed++) {

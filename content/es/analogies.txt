@@ -1,0 +1,110 @@
+abeja : colmena :: hormiga : ? | hormiguero | panal, nido de golondrina, madriguera
+caballo : relincho :: gato : ? | maullido | mugido, zumbido, cacareo
+pingüino : plumas :: lagarto : ? | escamas | pelo, lana, cerdas
+vaca : ternero :: cabra : ? | cabrito | lechón, pollito, osezno
+delfín : mar :: trucha de río : ? | río | desierto, glaciar, pradera
+pato : nada :: serpiente : ? | repta | galopa, pedalea, vuela
+caracol : concha :: tortuga : ? | caparazón | melena, bigotes, cresta
+perro : canino :: lince : ? | felino | bovino, ovino, equino
+gallina : gallinero :: caballo : ? | caballeriza | colmenar, corral de aves, acuario
+sardina : branquias :: ballena : ? | pulmones | aletas, cola, dientes
+manzano : manzana :: peral : ? | pera | uva, cereza, naranja
+uva : pasa :: ciruela : ? | ciruela pasa | mermelada de ciruela, jugo de ciruela, ciruela en almíbar
+oliva : aceite de oliva :: semilla de girasol : ? | aceite de girasol | harina de trigo, jugo de naranja, leche de coco
+roble : bellota :: castaño : ? | castaña | almendra, avellana, nuez
+narciso : bulbo :: papa : ? | tubérculo | corteza, espina, vaina
+cafeto : cafetal :: vid : ? | viñedo | olivar, pinar, huerto de manzanos
+zanahoria : raíz :: espárrago : ? | tallo | semilla, pétalo, fruto
+naranjo : árbol :: rosal : ? | arbusto | alga, hongo, musgo
+lechuga : hojas :: coliflor : ? | flores | raíces, corteza, frutos
+mantequilla : crema de leche :: tofu : ? | soja | avena, arroz, avellana
+tijeras : cortar :: aguja de coser : ? | coser | hervir, barrer, colar
+termómetro : temperatura :: balanza : ? | peso | hora, rumbo, color
+llave : cerradura :: enchufe : ? | toma de corriente | pantalla, batería, bombilla
+lápiz : grafito :: bolígrafo : ? | tinta | tiza, pegamento, pintura al óleo
+cepillo : cerdas :: peine : ? | dientes | bisagras, ruedas, botones
+libro : páginas :: collar de perlas : ? | perlas | páginas, eslabones de hierro, tornillos
+zapato : pie :: guante : ? | mano | nuca, rodilla, oreja
+telescopio : observar objetos lejanos :: microscopio : ? | observar objetos diminutos | captar sonidos, medir el tiempo, pesar objetos
+abrelatas : lata :: cascanueces : ? | nuez | bolsa, caja, sobre
+rallador : rallar :: colador : ? | colar | freír, pelar, asar
+panadero : panadería :: bibliotecaria : ? | biblioteca | piscina, museo, farmacia
+sastre : traje :: alfarera : ? | vasija de barro | collar de plata, jersey de lana, maqueta de cartón
+profesora : estudiante :: médica : ? | paciente | clienta de zapatería, pasajera, lectora
+peluquero : tijeras :: carpintero : ? | serrucho | estetoscopio, rodillo de cocina, red de pesca
+piano : pianista :: violín : ? | violinista | flautista, trompetista, baterista
+pintor de retratos : lienzo :: escultora en piedra : ? | bloque de mármol | papel pautado, tela de algodón, plancha de vidrio
+fotógrafa : fotografía :: novelista : ? | novela | escultura, manual de instrucciones, partitura
+locutor de radio : micrófono :: camarógrafa : ? | cámara de video | brújula, telescopio, megáfono
+cerrajera : cerradura :: relojero : ? | reloj | lámpara, chaqueta, neumático
+veterinaria : animales :: botánico : ? | plantas | estrellas, minerales, edificios
+sartén : freír :: horno : ? | hornear | congelar, batir, exprimir
+naranja : exprimir :: café en grano : ? | moler | pelar, laminar, rallar
+olla : tapa :: botella : ? | tapón | bandeja, asa, rejilla
+sopa : cuchara :: espaguetis : ? | tenedor | jarra, rallador, colador
+tostada : pan :: palomitas : ? | maíz | garbanzos, trigo, chocolate
+leche : líquido :: harina : ? | sólido | vapor, espuma, gas
+diente : ajo :: gajo : ? | mandarina | pepino, calabacín, zanahoria
+docena : doce :: centena : ? | cien | diez, veinte, mil
+desayuno : mañana :: cena : ? | noche | amanecer, alba, mediodía
+limón : ácido :: miel : ? | dulce | amargo, salado, picante
+ponerse : quitarse :: encender : ? | apagar | iluminar, calentar, chispear
+oír : oído :: oler : ? | olfato | vista, tacto, gusto
+estudiar : estudio :: viajar : ? | viaje | viajero, viajado, viajante
+saltar : saltaba :: correr : ? | corría | corrí, correré, correría
+nadar : piscina :: patinar sobre hielo : ? | pista de hielo | cancha de baloncesto, velódromo, campo de golf
+susurrar : voz baja :: gritar : ? | voz alta | voz entrecortada, voz ronca, voz temblorosa
+dormir : sueño :: descansar : ? | descanso | cansancio, actividad, prisa
+dibujar : dibujo :: traducir : ? | traducción | lectura, recorte, borrado
+abrir : cerrado :: destapar : ? | tapado | agujereado, rajado, inclinado
+leer : lector :: repartir : ? | repartidor | reparto, repartido, repartía
+tren : vía férrea :: automóvil : ? | carretera | pista de despegue, canal navegable, sendero peatonal
+bicicleta : dos ruedas :: triciclo : ? | tres ruedas | una rueda, cuatro ruedas, cinco ruedas
+tren : estación de tren :: avión : ? | aeropuerto | puerto fluvial, aparcamiento, gasolinera
+barco : ancla :: automóvil : ? | freno de estacionamiento | volante, limpiaparabrisas, velocímetro
+avión : piloto :: barco mercante : ? | capitán | pasajero, timonel auxiliar, cocinero
+adelante : atrás :: este : ? | oeste | norte, sur, sureste
+viaje : destino :: carrera : ? | meta | dorsal, cronómetro, calentamiento
+automóvil : maletero :: avión de pasajeros : ? | bodega de equipaje | cabina de mando, ala, ventanilla
+barco : proa :: avión : ? | morro | cola, tren de aterrizaje, turbina
+peatón : acera :: ciclista : ? | carril bici | pasarela de embarque, vía férrea, pista de hielo
+guitarra : vibración de cuerdas :: flauta : ? | vibración del aire | vibración de un parche, vibración de una lengüeta, vibración de láminas
+dúo : dos :: cuarteto : ? | cuatro | tres, seis, siete
+pentagrama : cinco líneas :: triángulo : ? | tres lados | dos lados, cuatro lados, cinco lados
+partitura : notas :: mapa : ? | símbolos cartográficos | ingredientes, fotogramas, viñetas
+trompeta : viento :: timbal : ? | percusión | cuerda, teclado, canto
+orquesta : director :: coro : ? | director coral | bailarín de ballet, pintor, escenógrafa
+ballet : bailarín :: cine : ? | actor | tenista, oyente, lector
+melodía : música :: rima : ? | poesía | escultura, natación, cerámica
+fotografía : álbum :: canción : ? | cancionero | atlas, diccionario, recetario
+película : fotogramas :: cómic : ? | viñetas | estrofas, párrafos, acordes
+triángulo : tres :: cuadrado : ? | cuatro | cinco, seis, siete
+kilómetro : longitud :: kilogramo : ? | masa | temperatura, duración, velocidad
+minuto : segundos :: hora : ? | minutos | semanas, días, meses
+hexágono : seis lados :: pentágono : ? | cinco lados | tres lados, cuatro lados, siete lados
+rectángulo : plano :: prisma rectangular : ? | espacio | línea, punto, vértice
+doble de tres : seis :: triple de tres : ? | nueve | doce, ocho, quince
+uno : primero :: siete : ? | séptimo | quinto, sexto, octavo
+adelantar : antes :: aplazar : ? | después | ayer, ahora, nunca
+lunes : martes :: viernes : ? | sábado | jueves, miércoles, domingo
+ayer : pasado :: mañana : ? | futuro | presente, recuerdo, niñez
+hilo : bobina :: papel higiénico : ? | rollo | frasco, lata, bolsa
+casa : habitación :: edificio residencial : ? | apartamento | calle, barrio, ciudad
+puerta : manija :: cajón : ? | tirador | pata, respaldo, bisagra
+cama : dormir :: escritorio : ? | escribir | lavarse, nadar, pedalear
+cerradura : llave :: candado de combinación : ? | código numérico | manija, interruptor, bisagra
+techo : arriba :: suelo : ? | abajo | dentro, fuera, enfrente
+escoba : barrer :: aspiradora : ? | aspirar | enjuagar, doblar, colgar
+ropa sucia : lavadora :: platos sucios : ? | lavavajillas | refrigerador, cafetera, tostadora
+picaporte : puerta :: pedal : ? | bicicleta | paraguas, perchero, maleta
+bufanda : cuello :: cinturón : ? | cintura | muñeca, frente, tobillo
+pie : dos letras vocales :: flor : ? | una letra vocal | dos letras vocales, tres letras vocales, cuatro letras vocales
+lluvia : lluvioso :: sol : ? | soleado | nevado, nublado, ventoso
+yo : primera persona :: tú : ? | segunda persona | tercera persona, infinitivo, participio
+cuaderno : cuadernos :: lápiz : ? | lápices | lápiz, lapicería, lapicero
+miedo : temer :: duda : ? | dudar | confiar, asegurar, acertar
+ayer : caminé :: mañana : ? | caminaré | caminaba, caminé, había caminado
+descortés : cortés :: injusto : ? | justo | riguroso, ilegible, informal
+pollito : pollo :: librito : ? | libro | librería, libreta, librero
+comprar : compro :: vender : ? | vendo | vendes, venden, vendemos
+poco : escaso :: mucho : ? | abundante | limitado, insuficiente, mínimo

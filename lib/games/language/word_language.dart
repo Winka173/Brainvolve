@@ -37,8 +37,8 @@ enum WordLanguage {
   chinese('zh', 'z', '繁體中文', LanguageScript.hanzi, compact: true),
   arabic('ar', 'a', 'العربية', LanguageScript.arabic),
   urdu('ur', 'o', 'اردو', LanguageScript.arabic),
-  hindi('hi', 'w', 'हिन्दी', LanguageScript.devanagari),
-  bengali('bn', 'b', 'বাংলা', LanguageScript.bengali);
+  hindi('hi', 'w', 'हिन्दी', LanguageScript.devanagari, compact: true),
+  bengali('bn', 'b', 'বাংলা', LanguageScript.bengali, compact: true);
 
   const WordLanguage(
     this.code,

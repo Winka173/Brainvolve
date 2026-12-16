@@ -1,0 +1,110 @@
+una fruta cítrica | mandarina | ciruela, pera, kiwi
+una legumbre seca | lenteja | avena, arroz, cebada
+un fruto seco | avellana | cereza, sandía, melón
+una seta comestible | champiñón | calabacín, coliflor, espárrago
+un queso | mozzarella | yogur, mantequilla, crema
+una hierba aromática | albahaca | acelga, espinaca, lechuga
+un cereal | centeno | garbanzo, haba, almendra
+una especia hecha de corteza | canela | pimienta, comino, nuez moscada
+una raíz comestible | zanahoria | apio, pepino, berenjena
+un postre | flan | lasaña, tortilla, empanada
+un ave que no vuela | avestruz | golondrina, garza, colibrí
+un mamífero marino | delfín | sardina, pulpo, tiburón
+un reptil | iguana | sapo, anguila, salamandra
+un anfibio | rana | lagarto, tortuga, serpiente
+un insecto | libélula | araña, escorpión, caracol
+un crustáceo | cangrejo | calamar, medusa, erizo de mar
+un molusco con dos valvas | almeja | pulpo, babosa, caracol
+un felino | lince | zorro, lobo, coyote
+un marsupial | canguro | castor, nutria, conejo
+un primate | gorila | oso, panda, mapache
+una conífera | pino | olivo, peral, manzano
+una planta trepadora | hiedra | cactus, tulipán, girasol
+un árbol frutal | ciruelo | abeto, ciprés, álamo
+una parte de una flor | pétalo | tronco, rama, raíz
+una planta acuática | nenúfar | romero, lavanda, orégano
+una piedra preciosa | rubí | caliza, basalto, granito
+un metal | cobre | vidrio, mármol, yeso
+un combustible fósil | carbón mineral | leña, viento, luz solar
+una masa de agua salada | mar | lago de agua dulce, arroyo, manantial
+una zona de tierra rodeada de agua | isla | península, istmo, cabo
+un utensilio para colar | colador | espátula, cazo, cuchillo
+un recipiente pensado para beber | taza | plato, bandeja, sartén
+un aparato para hornear | horno | licuadora, batidora, congelador
+un mueble para sentarse | sillón | cómoda, vitrina, escritorio
+un objeto para cubrir una ventana | cortina | alfombra, mantel, funda
+una pieza de ropa de cama | sábana | bufanda, delantal, pañuelo
+un electrodoméstico para la ropa | lavadora | microondas, tostadora, frigorífico
+una herramienta para cortar madera | serrucho | llave inglesa, alicate, martillo
+un material textil | algodón | acero, porcelana, piedra
+un cierre de prenda con dientes | cremallera | botón, broche, cordón
+un instrumento de cuerda | guitarra | flauta, trompeta, tambor
+un instrumento de viento metal | trombón | clarinete, oboe, fagot
+un instrumento de percusión | xilófono | violín, acordeón, arpa
+una figura musical | corchea | estribillo, compás, partitura
+un estilo musical | jazz | novela, mosaico, bordado
+un baile en pareja | tango | natación, esgrima, escalada
+una voz grave masculina | bajo | soprano, mezzosoprano, contralto
+una técnica de pintura | acuarela | costura, cestería, carpintería
+una prenda de danza clásica | tutú | delantal, corbata, chaleco
+una obra para representar en un escenario | comedia teatral | diccionario, receta, mapa
+un deporte de raqueta | tenis | baloncesto, patinaje, ciclismo
+un deporte con tabla sobre las olas | surf | remo, waterpolo, buceo
+una prueba de salto del atletismo | salto de altura | maratón, marcha atlética, carrera de relevos
+un juego con fichas que llevan puntos | dominó | ajedrez, damas, tres en raya
+una pieza de ajedrez | alfil | dado, naipe, canica
+un estilo de natación | braza | trote, regate, giro
+un objeto que usa el árbitro para emitir un pitido | silbato | cronómetro, red, rodillera
+un calzado con ruedas | patines | botas, sandalias, pantuflas
+un objeto que ayuda a flotar | flotador | gorro de baño, gafas de natación, toalla
+un deporte de invierno | esquí | vela, pádel, ciclismo de pista
+un medio de transporte ferroviario | tranvía | autobús, ferry, helicóptero
+un medio de transporte aéreo | globo aerostático | velero, motocicleta, metro
+una embarcación que se impulsa con pala | kayak | transatlántico, lancha motora, carguero
+una vía para cruzar por encima de un río | puente | túnel, rotonda, acera
+un documento de viaje internacional | pasaporte | recibo, factura, menú
+un lugar para abordar un avión | aeropuerto | puerto, garaje, taller
+un objeto que señala el norte magnético | brújula | calculadora, linterna, despertador
+un lugar de hospedaje | albergue | biblioteca, farmacia, mercado
+un objeto diseñado para llevar ropa de viaje | maleta | bandeja, maceta, cubeta
+una parte de una bicicleta | pedal | hélice, ancla, chimenea
+un profesional de la salud dental | dentista | arquitecta, electricista, florista
+un profesional que fabrica muebles de madera | carpintero | ceramista, vidriero, peluquero
+un profesional que pronostica el tiempo | meteoróloga | geógrafa, arqueóloga, astrónoma
+un profesional que mide la graduación de la vista | optometrista | panadero, relojero, sastre
+un lugar donde se cultivan plantas para venderlas | vivero | molino, almacén, estación
+un lugar que presta libros | biblioteca | museo, observatorio, gimnasio
+un lugar para ver películas | cine | ferretería, mercado, estación de tren
+un lugar donde arreglan suelas | taller de calzado | tintorería, librería, veterinaria
+un lugar para nadar | piscina | pista de atletismo, cancha de tenis, velódromo
+un lugar para comprar medicamentos | farmacia | mercería, papelería, joyería
+un número par | ocho | cinco, siete, nueve
+un número primo | once | quince, veintiuno, veintisiete
+una figura de tres lados | triángulo | cuadrado, pentágono, hexágono
+un cuerpo geométrico sin caras planas | esfera | cilindro, cubo, cono
+una unidad de tiempo | minuto | metro, litro, gramo
+una unidad de longitud | kilómetro | segundo, hectárea, tonelada
+un instrumento para medir temperatura | termómetro | báscula, regla, transportador
+un estado de la materia | sólido | materia prima, mezcla, aleación
+un planeta del sistema solar | Marte | Luna, Sol, Vía Láctea
+un satélite natural de la Tierra | Luna | Venus, Júpiter, Saturno
+un mes con treinta días | septiembre | enero, marzo, julio
+un día del fin de semana | domingo | lunes, miércoles, viernes
+una estación que sigue al invierno | primavera | otoño, verano, enero
+una emoción | alegría | peso, altura, distancia
+un color | violeta | áspero, tibio, dulce
+un adjetivo de textura | rugoso | lejano, tenue, agudo
+un sabor básico | amargo | crujiente, caliente, jugoso
+un mamífero capaz de volar | murciélago | ardilla, liebre, comadreja
+un sonido propio del caballo | relincho | ladrido, maullido, aullido
+una cría de oveja | cordero | lechón, potro, ternero
+una letra vocal | u | m, r, s
+un verbo en infinitivo | pintar | dibujo, pintado, pinta
+una palabra esdrújula | pájaro | jardín, papel, reloj
+una palabra con cinco letras | pluma | libros, tren, parque
+un signo que abre una pregunta | ¿ | ¡, ., ?
+una parte de la mano | pulgar | rodilla, tobillo, hombro
+un órgano que bombea sangre | corazón | hígado, pulmón, estómago
+un sentido del cuerpo | olfato | digestión, respiración, circulación
+una acción que se hace con los pies | caminar | aplaudir, parpadear, estornudar
+un objeto para secarse al salir de la ducha | toalla | cepillo, peine, jabón

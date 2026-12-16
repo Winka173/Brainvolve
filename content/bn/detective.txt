@@ -1,0 +1,272 @@
+The orchid label	অর্কিডের নামের কার্ড
+A greenhouse volunteer moved an orchid to the mist bench and left the name card behind. The staff need to know who moved it before they update the watering log.	গ্রিনহাউসের এক স্বেচ্ছাসেবক অর্কিডটি জল ছিটানোর বেঞ্চে সরিয়ে নিয়ে যান। গাছের নাম লেখা কার্ডটি আগের জায়গাতেই রয়ে যায়। জল দেওয়ার খাতা হালনাগাদ করার আগে কর্মীদের জানতে হবে কে গাছটি সরিয়েছেন।
+Entry	প্রবেশপথ
+East door	পূর্বের দরজা
+West door	পশ্চিমের দরজা
+Carrier	বহনপাত্র
+Tray	ট্রে
+Basket	ঝুড়ি
+Token	টোকেন
+Cedar	সিডার
+Pine	পাইন
+Door log	দরজার নথি
+The mover came through the east door.	যিনি গাছটি সরিয়েছেন তিনি পূর্বের দরজা দিয়ে ঢুকেছিলেন।
+Bench attendant	বেঞ্চের দায়িত্বে থাকা কর্মী
+The orchid arrived on a tray.	অর্কিডটি ট্রেতে করে আনা হয়েছিল।
+Checked tag	যাচাই করা ট্যাগ
+The mover checked in with a cedar token.	যিনি গাছটি সরিয়েছেন তিনি ঢোকার সময় সিডার কাঠের টোকেন দিয়ে নাম লিখিয়েছিলেন।
+A shifted atlas	অ্যাটলাসের ঠিকানা বদল
+An atlas intended for the print table reached the reading alcove. The librarian is tracing the handoff to correct the next delivery.	অ্যাটলাসটি ছাপার টেবিলে যাওয়ার কথা থাকলেও পৌঁছেছে পড়ার কোণে। পরের বার ঠিক জায়গায় পাঠাতে গ্রন্থাগারিক খুঁজে দেখছেন বইটি কীভাবে হাতবদল হয়েছিল।
+Pickup	সংগ্রহের জায়গা
+Oak desk	ওক কাঠের ডেস্ক
+Return shelf	বই ফেরতের তাক
+Slip	চিরকুট
+Blue	নীল
+White	সাদা
+Cart	ঠেলাগাড়ি
+Short	খাটো
+Tall	উঁচু
+Desk tally	ডেস্কের হিসাব
+The courier collected it from the oak desk.	বই পৌঁছে দেওয়ার কর্মী ওক কাঠের ডেস্ক থেকে অ্যাটলাসটি নিয়েছিলেন।
+Paper sleeve	কাগজের খাপ
+The atlas kept its original blue slip.	অ্যাটলাসের সঙ্গে আগের নীল চিরকুটটিই ছিল।
+Aisle camera	চলাচলের পথের ক্যামেরা
+Only the tall cart entered the alcove with the atlas.	শুধু উঁচু ঠেলাগাড়িটিই অ্যাটলাস নিয়ে পড়ার কোণে ঢুকেছিল।
+A glaze test	প্রলেপের পরীক্ষা
+A studio shelf holds a test cup with an unfamiliar finish. The potters want to credit the maker on their firing chart.	মৃৎশালার তাকে পরীক্ষার জন্য তৈরি একটি কাপ আছে। তার প্রলেপটা চেনা যাচ্ছে না। কুমোরেরা পোড়ানোর তালিকায় কাপটির কারিগরের নাম লিখতে চান।
+Clay	মাটি
+Red	লাল
+Ivory	হাতির দাঁতের রং
+Kiln rack	চুল্লির তাক
+Upper	ওপরের
+Lower	নিচের
+Stamp	ছাপ
+Leaf	পাতা
+Wave	ঢেউ
+Bare foot	প্রলেপহীন তলা
+The unglazed base is red clay.	কাপটির প্রলেপহীন তলা লাল মাটির।
+Firing map	চুল্লিতে সাজানোর ছক
+The test cup was unloaded from the upper rack.	পরীক্ষার কাপটি ওপরের তাক থেকে নামানো হয়েছিল।
+Maker’s mark	কারিগরের চিহ্ন
+The stamp under the handle is a wave.	কাপের হাতলের নিচে ঢেউয়ের ছাপ আছে।
+The ferry lantern	ফেরিঘাটের লণ্ঠন
+A lantern meant for the landing is now hanging at the ticket booth. The team needs the person who relocated it to confirm the new closing checklist.	ঘাটে রাখার লণ্ঠনটি এখন টিকিটঘরে ঝুলছে। ঘাট বন্ধ করার নতুন তালিকাটি মিলিয়ে নিতে কর্মীদের খুঁজে বের করতে হবে কে লণ্ঠনটি সরিয়েছেন।
+Shift	কাজের পালা
+Dawn	ভোর
+Noon	দুপুর
+Hook	হুক
+Brass	পিতল
+Iron	লোহা
+Tie	বাঁধন
+Cotton	সুতি
+Jute	পাট
+Clock sheet	সময়ের খাতা
+The lantern was moved at dawn.	লণ্ঠনটি ভোরে সরানো হয়েছিল।
+Fitting invoice	হুক লাগানোর বিল
+The fitted hook is brass.	লাগানো হুকটি পিতলের।
+Knot photo	গিঁটের ছবি
+The rope runner identified a cotton tie.	দড়ির দায়িত্বে থাকা কর্মী জানালেন যে বাঁধনটি সুতির।
+The seed exchange	বীজ বিনিময়
+Winter beans were shelved with the spring stock. The seed library needs the handoff record before the exchange opens.	বসন্তের বীজের সঙ্গে শীতের শিমের বীজও তাকে রাখা হয়েছে। বিনিময় শুরু হওয়ার আগে বীজ সংগ্রহশালার কর্মীদের হস্তান্তরের নথি দরকার।
+Box	বাক্স
+Green	সবুজ
+Orange	কমলা
+Label	লেবেল
+Handwritten	হাতে লেখা
+Stamped	ছাপ মারা
+Shelf time	তাকে রাখার সময়
+09:20	০৯:২০
+10:10	১০:১০
+Seal	মোড়কের বাঁধন
+Twine	সরু দড়ি
+Paper strip	কাগজের ফালি
+Shelf note	তাকের নোট
+The packet arrived in a green box.	প্যাকেটটি সবুজ বাক্সে এসেছিল।
+Packet label	প্যাকেটের লেবেল
+The label is handwritten.	লেবেলটি হাতে লেখা।
+Handoff entry	হস্তান্তরের নথি
+The handoff was recorded at 09:20.	হস্তান্তরটি ০৯:২০-তে নথিভুক্ত করা হয়েছিল।
+Seal photo	বাঁধনের ছবি
+Twine is still wrapped around the packet.	প্যাকেটের চারপাশে এখনো সরু দড়ি প্যাঁচানো আছে।
+The unsigned poster	স্বাক্ষরহীন পোস্টার
+The river fair hung a hand-printed poster without its maker’s name. Four signed work records remain at the studio.	নদীর ধারের মেলায় হাতে ছাপা একটি পোস্টার টাঙানো হয়েছে। তাতে যিনি বানিয়েছেন তাঁর নাম নেই। ছাপার কর্মশালায় স্বাক্ষরসহ কাজের চারটি নথি আছে।
+Paper	কাগজ
+Cream	ক্রিম
+Gray	ধূসর
+Ink	কালি
+Indigo	নীল রঞ্জক
+Umber	আম্বার বাদামি
+Press	ছাপার যন্ত্র
+Hand press	হাতচালিত প্রেস
+Roller	রোলার
+Drying line	শুকানোর দড়ি
+Window	জানালা
+Hall	হলঘর
+Paper sample	কাগজের নমুনা
+The blank margin is cream.	পোস্টারের খালি কিনারাটা ক্রিম রঙের।
+Ink swatch	কালির নমুনা
+The pigment is the studio’s indigo.	এতে কর্মশালার নীল রঞ্জক ব্যবহার করা হয়েছে।
+Print master	প্রধান ছাপাকর্মী
+The edge impression came from the hand press.	কিনারার ছাপটি হাতচালিত প্রেসে পড়েছে।
+Drying tag	শুকানোর ট্যাগ
+The drying tag names the window line.	শুকানোর ট্যাগে জানালার পাশের দড়ির কথা লেখা আছে।
+Clockwork bird	দমচালিত পাখি
+A mechanical bird has a new spring. The conservator needs its repairer to confirm the interval between test runs.	যান্ত্রিক পাখিটিতে নতুন স্প্রিং লাগানো হয়েছে। সংরক্ষণকর্মী মেরামতকারীর কাছে যাচাই করে নিতে চান দুই দফা পরীক্ষার মাঝে কতক্ষণ বিরতি ছিল।
+Spring	স্প্রিং
+Fine	সরু
+Heavy	ভারী
+Bench	কাজের বেঞ্চ
+Front	সামনে
+Side	পাশে
+Back	পেছনে
+Test length	পরীক্ষার সময়কাল
+30 seconds	৩০ সেকেন্ড
+60 seconds	৬০ সেকেন্ড
+Padding	সুরক্ষার আস্তরণ
+Felt	ফেল্ট
+Cork	কর্ক
+Parts list	যন্ত্রাংশের তালিকা
+The replacement was a fine spring.	নতুন স্প্রিংটি সরু ছিল।
+Bench marshal	বেঞ্চের তত্ত্বাবধায়ক
+The bird was repaired at the front or side bench.	পাখিটি সামনের বা পাশের বেঞ্চে মেরামত করা হয়েছিল।
+Timer tape	টাইমারের ফিতা
+The first run lasted 30 seconds.	প্রথম দফার পরীক্ষা ৩০ সেকেন্ড চলেছিল।
+Packing sample	আস্তরণের নমুনা
+The work tray was lined with felt.	কাজের ট্রেতে ফেল্টের আস্তরণ ছিল।
+A tide chart redraw	নতুন করে আঁকা জোয়ারভাটার ছক
+The harbor classroom received a corrected tide chart without a signature. The instructor wants the author to explain the new readings.	বন্দরের শ্রেণিকক্ষে জোয়ারভাটার সংশোধিত ছক এসেছে। ছকটিতে স্বাক্ষর নেই। শিক্ষক চান যিনি ছকটি এঁকেছেন তিনি নতুন মাপগুলো বুঝিয়ে বলুন।
+Paper size	কাগজের মাপ
+A3	A3
+A4	A4
+Reference	মাপের উৎস
+Morning gauge	সকালের জলস্তরের মাপ
+Evening gauge	সন্ধ্যার জলস্তরের মাপ
+Pencil	পেনসিল
+Graphite	গ্রাফাইট
+Wax	মোম
+Delivery	পৌঁছে দেওয়ার জায়গা
+Map drawer	মানচিত্রের ড্রয়ার
+Classroom desk	শ্রেণিকক্ষের ডেস্ক
+Sheet gauge	কাগজ মাপার যন্ত্র
+The redraw is on A3 paper.	নতুন করে আঁকা ছকটি A3 কাগজে।
+Reading correction	মাপের সংশোধন
+The revised points use the morning gauge.	ছকে বদলানো বিন্দুগুলো সকালের জলস্তরের মাপ থেকে নেওয়া হয়েছে।
+Margin test	কিনারার দাগ পরীক্ষা
+The marks were made with graphite.	দাগগুলো গ্রাফাইট দিয়ে টানা হয়েছিল।
+Delivery tray	বিতরণের ট্রে
+The redraw was collected from the map drawer.	নতুন করে আঁকা ছকটি মানচিত্রের ড্রয়ার থেকে নেওয়া হয়েছিল।
+The observatory mount	মানমন্দিরের মডেলের স্ট্যান্ড
+Someone realigned the hand-cranked sky model before the demonstration. The instructor needs to confirm the adjustment with that worker.	প্রদর্শনের আগে কেউ একজন হাতল ঘুরিয়ে চালানো আকাশের মডেলটি আবার ঠিক দিকে বসিয়েছেন। শিক্ষক সেই কর্মীর সঙ্গে কথা বলে মডেলের অবস্থান যাচাই করতে চান।
+Station	কাজের জায়গা
+Dome	গম্বুজঘর
+Yard	উঠান
+Hex key	হেক্স চাবি
+Long	লম্বা
+Mark	চিহ্ন
+Checklist	যাচাইয়ের তালিকা
+Printed	ছাপা
+Digital	ডিজিটাল
+Lens cover	লেন্সের ঢাকনা
+Velvet	মখমল
+Canvas	ক্যানভাস
+Bell	ঘণ্টা
+Single	একবার
+Double	দুবার
+Floor log	কর্মস্থলের নথি
+The mount was adjusted inside the dome.	মডেলের স্ট্যান্ডটি গম্বুজঘরের ভেতরে ঠিক করা হয়েছিল।
+Tool check	সরঞ্জাম যাচাই
+The worker used the short hex key.	কর্মী খাটো হেক্স চাবিটি ব্যবহার করেছিলেন।
+Witness pair	দুই সাক্ষী
+The worker used the white mark or the printed checklist.	কর্মী সাদা চিহ্ন বা ছাপা যাচাইয়ের তালিকাটি ব্যবহার করেছিলেন।
+Cover and bell	ঢাকনা ও ঘণ্টা
+The cover was velvet, and the handoff used a single bell.	ঢাকনাটি ছিল মখমলের আর হস্তান্তরের সময় ঘণ্টা একবার বাজানো হয়েছিল।
+Cover sample	ঢাকনার নমুনা
+The cover’s fabric is velvet.	ঢাকনার কাপড়টি মখমল।
+Puppet theatre cue	পুতুলনাট্যের সংকেত
+A new cue raises the paper moon in the final scene. The crew wants to find the person who rehearsed it and confirm the timing.	শেষ দৃশ্যে নতুন এক সংকেতে কাগজের চাঁদ ওপরে ওঠে। দলের লোকেরা খুঁজে বের করতে চান কে এর মহড়া দিয়েছেন এবং ঠিক কখন সংকেতটি দিতে হবে।
+Script	নাটকের পাণ্ডুলিপি
+Green copy	সবুজ কপি
+Red copy	লাল কপি
+Curtain left	পর্দার বাঁ পাশ
+Curtain right	পর্দার ডান পাশ
+Signal	সংকেত
+Finger snap	আঙুলের তুড়ি
+Wood tap	কাঠে টোকা
+Cord	দড়ি
+Silver	রুপালি
+Gold	সোনালি
+Moon material	চাঁদ তৈরির উপকরণ
+Rice paper	রাইস পেপার
+Tracing paper	ট্রেসিং পেপার
+Desk key	ডেস্কের চাবি
+Round	গোল
+Square	বর্গাকার
+Script tab	পাণ্ডুলিপির পাতা চেনার ট্যাগ
+The cue is written in the green copy.	সংকেতটি সবুজ কপিতে লেখা আছে।
+Stage watcher	মঞ্চের পর্যবেক্ষক
+The rehearsing operator entered at curtain left.	মহড়ার কর্মী পর্দার বাঁ পাশ দিয়ে ঢুকেছিলেন।
+Sound or cord	শব্দ বা দড়ি
+The cue used a finger snap or a silver cord.	সংকেত দিতে আঙুলের তুড়ি বা রুপালি দড়ি ব্যবহার করা হয়েছিল।
+Materials and key	উপকরণ ও চাবি
+The moon was rice paper, and the desk key was round.	চাঁদটি রাইস পেপার দিয়ে তৈরি আর ডেস্কের চাবিটি গোল ছিল।
+Key receipt	চাবির রসিদ
+The key checked out for this rehearsal was round.	এই মহড়ার জন্য যে চাবিটি নেওয়া হয়েছিল সেটি গোল ছিল।
+The ribbon gallery	ফিতার প্রদর্শনী
+A woven ribbon was rotated to show a different edge. The gallery must identify the installer who measured the new angle.	বোনা একটি ফিতা ঘুরিয়ে বসানো হয়েছে যাতে অন্য ধারটি দেখা যায়। নতুন কোণটি মেপে যিনি ফিতাটি বসিয়েছেন তাঁকে প্রদর্শনীর কর্মীদের খুঁজে বের করতে হবে।
+Frame	ফ্রেম
+Walnut	আখরোট কাঠ
+Birch	বার্চ কাঠ
+Angle	কোণ
+30 degrees	৩০ ডিগ্রি
+45 degrees	৪৫ ডিগ্রি
+Tool	সরঞ্জাম
+Protractor	চাঁদা
+Square rule	সমকোণী স্কেল
+Record tag	নথির ট্যাগ
+Cloth	কাপড়
+Card	কার্ড
+Lamp	বাতি
+Low	নিচু
+High	উঁচু
+Fastener	আটকানোর উপকরণ
+Pin	পিন
+Clip	ক্লিপ
+Frame record	ফ্রেমের নথি
+The installer worked on a walnut frame.	ফিতা বসানোর কর্মী আখরোট কাঠের ফ্রেমে কাজ করেছেন।
+Angle mark	কোণের দাগ
+The final angle was 30 degrees.	শেষে কোণটি ছিল ৩০ ডিগ্রি।
+Tools or tag	সরঞ্জাম বা ট্যাগ
+The installer used a protractor or logged the work on cloth.	কর্মী চাঁদা ব্যবহার করেছেন অথবা কাপড়ে কাজের বিবরণ লিখেছেন।
+Photo details	ছবিতে যা দেখা যায়
+The photo shows the low lamp and a pin fastener.	ছবিতে নিচু বাতিটি আর ফিতা আটকানোর একটি পিন দেখা যাচ্ছে।
+Fastener drawer	আটকানোর সরঞ্জামের ড্রয়ার
+The matching fastener was filed with the pins.	মিলে যাওয়া উপকরণটি পিনের সঙ্গে গুছিয়ে রাখা হয়েছিল।
+The music box trial	সুরের বাক্সের পরীক্ষা
+A music box plays a slower tune after a workshop trial. The curator wants the technician who logged the new tempo.	কর্মশালায় পরীক্ষার পর সুরের বাক্সটি আগের চেয়ে ধীরে বাজছে। সংগ্রহশালার তত্ত্বাবধায়ক সেই কারিগরকে খুঁজছেন যিনি নতুন তালগতি নথিতে লিখেছিলেন।
+Test room	পরীক্ষার ঘর
+Quiet room	নিরিবিলি ঘর
+Main hall	প্রধান হলঘর
+Tempo	তালগতি
+72 bpm	মিনিটে ৭২ বিট
+84 bpm	মিনিটে ৮৪ বিট
+Oil	তেল
+Light	হালকা
+Medium	মাঝারি
+Timing card	সময় মাপার কার্ড
+Striped	ডোরাকাটা
+Plain	সাদামাটা
+Lid rest	ঢাকনার ঠেকনা
+Wood	কাঠ
+Rubber	রাবার
+Meter	মিটার
+Analog	অ্যানালগ
+Room booking	ঘর বরাদ্দের নথি
+The trial happened in the quiet room.	পরীক্ষাটি নিরিবিলি ঘরে হয়েছিল।
+Tempo sheet	তালগতির নথি
+The logged tempo was 72 bpm.	নথিতে তালগতি লেখা আছে মিনিটে ৭২ বিট।
+Oil or card	তেল বা কার্ড
+The trial used light oil or a striped timing card.	পরীক্ষায় হালকা তেল অথবা ডোরাকাটা সময় মাপার কার্ড ব্যবহার করা হয়েছিল।
+Work photo	কাজের ছবি
+The lid rested on wood and the meter was analog.	ঢাকনাটি কাঠের ওপর রাখা ছিল আর মিটারটি ছিল অ্যানালগ।
+Meter return	মিটার ফেরতের নথি
+An analog meter was returned after the trial.	পরীক্ষার পরে একটি অ্যানালগ মিটার ফেরত দেওয়া হয়েছিল।

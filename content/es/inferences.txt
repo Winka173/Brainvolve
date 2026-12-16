@@ -1,0 +1,96 @@
+# Desde el vestíbulo Mara vio gotas caer de los paraguas que la gente acababa de cerrar. Los felpudos estaban empapados.
+¿Cómo estaba el tiempo al llegar esas personas? | lluvioso | soleado, seco, despejado | vio gotas caer de los paraguas que la gente acababa de cerrar
+¿Qué precaución convenía tener al pasar por la entrada? | pisar con cuidado | ponerse gafas de sol, caminar de puntillas para evitar el ruido, usar una linterna | Los felpudos estaban empapados.
+# Cuando Pablo inclinó la jarra sobre el vaso no cayó ni una gota. Desde la cocina pidió que le trajeran otra para seguir sirviendo.
+¿Cómo estaba la primera jarra? | vacía | llena hasta el borde, llena a la mitad, recién rellenada | no cayó ni una gota
+¿Qué pretendía hacer Pablo con la segunda jarra? | repartir más bebida | guardar los vasos, medir harina, regar una planta | pidió que le trajeran otra para seguir sirviendo
+# Al leer la etiqueta del frasco Eva lo sostuvo cada vez más lejos hasta distinguir las letras. Luego buscó en el bolso las gafas que usa para leer.
+¿Qué le costaba a Eva? | enfocar de cerca | reconocer colores, oír un aviso, calcular el peso | lo sostuvo cada vez más lejos hasta distinguir las letras
+¿Para qué quería sacar las gafas? | para leer la etiqueta con facilidad | para protegerse del viento, para mirar el paisaje, para distinguir un sonido | buscó en el bolso las gafas que usa para leer
+# En el cajón solo quedaban dos pilas nuevas y el mando necesitaba tres. Ana anotó pilas en la lista que llevaría al supermercado.
+¿Por qué no bastaban las pilas del cajón? | faltaba una | sobraba una, estaban gastadas, eran de otro tamaño | solo quedaban dos pilas nuevas y el mando necesitaba tres
+¿Qué pensaba hacer Ana en el supermercado? | reponer las pilas | cambiar el cajón, devolver el mando, pesar la compra | Ana anotó pilas en la lista que llevaría al supermercado.
+# El portero colocó un cubo bajo una mancha del techo de la que caían gotas. Nada más subir al piso superior cerró la llave de paso.
+¿Qué problema intentaba contener con el cubo? | una filtración | una corriente de aire, una avería del timbre, un atasco de la puerta | colocó un cubo bajo una mancha del techo de la que caían gotas
+¿Qué buscaba al cerrar la llave de paso? | cortar el suministro de agua | encender la luz, ventilar el piso, bajar la temperatura | cerró la llave de paso
+# Mientras el resto seguía conversando Leo se apartó de la mesa para contestar el teléfono. En el pasillo bajó la voz y cerró la puerta detrás de él.
+¿Por qué se levantó Leo de la mesa? | para atender una llamada | para recoger los platos, para buscar sus llaves, para ponerse el abrigo | Leo se apartó de la mesa para contestar el teléfono
+¿Qué intentó conseguir al cerrar la puerta y hablar bajo? | algo de privacidad | una habitación más iluminada, una mejor cobertura, más sitio en la mesa | bajó la voz y cerró la puerta detrás de él
+# Los patinadores tuvieron que esperar porque el portón seguía cerrado con candado. La encargada llegó enseguida con un manojo en la mano.
+¿Por qué esperaban los patinadores? | no podían entrar todavía | no quedaban patines, había acabado la clase, faltaba un participante | el portón seguía cerrado con candado
+¿Qué traía probablemente la encargada? | las llaves | unos guantes, unas entradas, unos cordones | un manojo en la mano
+# Las luces del salón se apagaron justo cuando se encendió el proyector. Nora dejó de buscar su asiento y volvió la vista hacia la pantalla.
+¿En qué punto estaba la proyección? | a punto de empezar | acababa de terminar, se había cancelado, estaba en el descanso | Las luces del salón se apagaron justo cuando se encendió el proyector.
+¿Qué decidió aplazar Nora? | acomodarse | apagar las luces, ajustar el proyector, abrir el salón | Nora dejó de buscar su asiento
+# Sin pulsar ningún botón la puerta se abrió en cuanto Iván acercó la tarjeta al lector. Guardó la tarjeta en el bolsillo antes de entrar.
+¿Qué función cumplía la tarjeta? | autorizaba el acceso | indicaba el horario, marcaba su turno, daba instrucciones | la puerta se abrió en cuanto Iván acercó la tarjeta al lector
+¿Dónde tendría que buscarla Iván si quisiera volver a usarla? | en su ropa | en la mesa, en el suelo, detrás del lector | Guardó la tarjeta en el bolsillo
+# Marta sacó la masa del horno y al pinchar el centro el palillo salió cubierto de masa cruda. Volvió a meter el molde y puso cinco minutos más en el temporizador.
+¿Qué indicó el estado del palillo? | faltaba cocción | la masa se había enfriado, faltaba azúcar, el molde era pequeño | el palillo salió cubierto de masa cruda
+¿Por qué añadió tiempo Marta? | para terminar de hornear la masa | para dejarla enfriar, para amasar otra vez, para preparar el molde | Volvió a meter el molde y puso cinco minutos más en el temporizador.
+# Sergio llegó a la piscina con la bolsa al hombro y vio la persiana bajada. Un papel en la entrada indicaba que reabrirían el lunes.
+¿Por qué no entró Sergio en la piscina? | estaba cerrada al público | no llevaba bañador, perdió su entrada, la clase ya había empezado | Un papel en la entrada indicaba que reabrirían el lunes.
+¿Qué esperaba hacer Sergio al llegar con la bolsa? | bañarse | recoger un paquete, comprar pan, devolver un libro | Sergio llegó a la piscina con la bolsa al hombro
+# Antes de colocar el macetero Ada midió el ancho de la repisa y descubrió que era menor que el de la base. Apartó el macetero del borde y lo puso en el suelo.
+¿Qué descubrió Ada sobre la repisa? | era demasiado estrecha para el macetero | era más ancha que la base, tenía espacio de sobra, estaba a ras del suelo | midió el ancho de la repisa y descubrió que era menor que el de la base
+¿Qué quiso evitar al mover el macetero? | que se cayera | que se secara la tierra, que brotaran hojas, que cambiara de color | Apartó el macetero del borde y lo puso en el suelo.
+# En el rellano olía a pan recién hecho y por la ventana de la cocina salía aire caliente. La vecina apareció con un paño entre las manos para sostener una hogaza humeante.
+¿Qué acababa de hacer la vecina? | hornear pan | lavar un paño, abrir un negocio, barrer el rellano | la ventana de la cocina salía aire caliente. La vecina apareció con un paño entre las manos para sostener una hogaza humeante.
+¿Por qué usaba un paño la vecina? | para no quemarse | para no manchar la ventana, para tapar una corriente, para quitar el polvo | con un paño entre las manos para sostener una hogaza humeante
+# Dos personas se levantaron al mismo tiempo y la pequeña mesa se inclinó hacia una esquina. Julia dobló una servilleta y la metió debajo de la pata que quedaba en el aire.
+¿Qué le pasaba a la mesa? | se tambaleaba | estaba pegada al suelo, tenía el tablero mojado, estaba cubierta de migas | la pequeña mesa se inclinó hacia una esquina
+¿Para qué puso Julia la servilleta debajo de la pata? | para nivelar la mesa | para secar el tablero, para señalar su lugar, para quitar una mancha | la metió debajo de la pata que quedaba en el aire
+# Nadia apoyó el reloj contra la oreja y no oyó nada. Sacó la pila del reloj y vio que su fecha de caducidad había pasado hacía años.
+¿Qué pudo comprobar Nadia al escuchar el reloj? | no funcionaba | sonaba demasiado alto, iba unos minutos adelantado, tenía una alarma encendida | apoyó el reloj contra la oreja y no oyó nada
+¿Qué probaría primero para ponerlo en marcha? | cambiar la pila | ajustar la hora, limpiar el cristal, cambiar la correa | vio que su fecha de caducidad había pasado hacía años
+# El contador de la pantalla bajó de cinco a cero mientras todos miraban a la cámara. Al oír el clic se soltaron del abrazo y fueron a mirar la imagen.
+¿Por qué miraban todos a la cámara durante la cuenta? | estaban posando | estaban aprendiendo a repararla, buscaban una dirección, leían una receta | El contador de la pantalla bajó de cinco a cero mientras todos miraban a la cámara
+¿Qué anunció el clic? | se había tomado la foto | se había agotado la batería, se había encendido el foco, se había perdido la imagen | Al oír el clic se soltaron del abrazo y fueron a mirar la imagen.
+# Desde la fila más alta del teatro Alberto solo distinguía las siluetas de los artistas. En el descanso preguntó si podía cambiarse a un asiento de la primera fila.
+¿Qué le dificultaba ver los detalles del espectáculo? | la distancia al escenario | el reflejo del sol, una puerta abierta, una cortina entre los artistas | Desde la fila más alta del teatro Alberto solo distinguía las siluetas de los artistas.
+¿Qué esperaba conseguir con el cambio de asiento? | ver mejor a los artistas | salir antes del teatro, oír al público, tener sitio para un abrigo | preguntó si podía cambiarse a un asiento de la primera fila
+# En pleno ensayo Tomás movía los labios pero por los altavoces no salía su voz. La técnica volvió a enchufar el cable del micrófono y la voz se oyó enseguida.
+¿Qué intentaba hacer Tomás mientras movía los labios? | hablar por el micrófono | imitar a la técnica, leer en silencio, avisar con las manos | Tomás movía los labios pero por los altavoces no salía su voz
+¿Qué fallaba antes de que interviniera la técnica? | la conexión del micrófono | la iluminación, las pilas del reloj, la ventilación | volvió a enchufar el cable del micrófono y la voz se oyó enseguida
+# A la hora acordada para el picnic Óscar solo vio bancos mojados y gente refugiada bajo los aleros. Sacó el teléfono y propuso al grupo reunirse en su comedor.
+¿Qué inconveniente encontró Óscar para el picnic? | el parque estaba demasiado mojado | el parque estaba lleno de mesas reservadas, el comedor era muy pequeño, olvidó la hora | solo vio bancos mojados y gente refugiada bajo los aleros
+¿Qué ofreció Óscar al grupo? | un sitio bajo techo | una excursión por el campo, un paseo en bicicleta, un cambio de fecha | propuso al grupo reunirse en su comedor
+# Alicia comparó el plano de montaje con el contenido de la caja y vio que había dos tornillos cortos donde debía haber cuatro. Dejó las piezas en el suelo y llamó al servicio de la tienda para pedir los que faltaban.
+¿Cuántos tornillos cortos tendría que pedir Alicia? | otros dos | otros cuatro, otros seis, otro más | había dos tornillos cortos donde debía haber cuatro
+¿Por qué dejó a medias el trabajo? | le faltaban piezas | perdió el plano, se quedó sin espacio, recibió una pieza de otro color | llamó al servicio de la tienda para pedir los que faltaban
+# En el andén el panel mostraba la nueva salida a las ocho y media en vez de las ocho. Sara aprovechó para sentarse y abrir la novela que llevaba en el bolso.
+¿Qué había pasado con la hora de salida? | se había retrasado | se había adelantado, se había mantenido, se había borrado | la nueva salida a las ocho y media en vez de las ocho
+¿Cómo decidió pasar la espera Sara? | leyendo | caminando, merendando, escribiendo | Sara aprovechó para sentarse y abrir la novela
+# Tras varios días sin riego la tierra se había separado de las paredes de la maceta. Cuando Luisa vertió un poco de agua la superficie se oscureció enseguida.
+¿Cómo estaba la tierra antes de que Luisa usara el agua? | muy seca | encharcada, helada, cubierta de musgo | Tras varios días sin riego la tierra se había separado de las paredes de la maceta.
+¿Qué provocó el cambio de color? | la humedad que absorbió la tierra | la sombra de las hojas, una capa de barro seco, el reflejo de la maceta | Cuando Luisa vertió un poco de agua la superficie se oscureció enseguida.
+# La maleta de Pilar ocupaba todo el ancho del compartimento y la tapa no cerraba. Sacó una mochila plegada de la maleta y empezó a pasar cosas de un equipaje al otro.
+¿Por qué no pudo cerrar Pilar la tapa del compartimento? | la maleta era demasiado grande | la tapa se había roto, la mochila se había quedado fuera, la cerradura no tenía llave | La maleta de Pilar ocupaba todo el ancho del compartimento y la tapa no cerraba
+¿Qué intentaba hacer Pilar al pasar objetos a la mochila? | reducir el volumen de la maleta | limpiar el compartimento, buscar una etiqueta, identificar su equipaje | empezó a pasar cosas de un equipaje al otro
+# El lector rechazó el primer billete y la pantalla indicó que correspondía a la función del día anterior. Rocío buscó en su correo la confirmación de la fecha de hoy.
+¿Por qué no servía el primer billete? | tenía la fecha equivocada | era de otro recinto, estaba doblado, tenía una fila incorrecta | la pantalla indicó que correspondía a la función del día anterior
+¿Qué esperaba encontrar Rocío en su correo? | una entrada válida para esa función | la dirección del recinto, el nombre de la obra, el precio de las bebidas | Rocío buscó en su correo la confirmación de la fecha de hoy.
+# Al terminar el curso Martín puso el diploma en un marco con la parte impresa hacia el cristal. Luego marcó con lápiz un punto en la pared sobre el escritorio.
+¿Qué quería hacer Martín con el diploma? | exhibirlo | fotocopiarlo, archivarlo en una carpeta, enviarlo por correo | puso el diploma en un marco con la parte impresa hacia el cristal
+¿Para qué le serviría la marca a lápiz? | para saber dónde colgar el marco | para medir la altura del escritorio, para copiar la firma, para centrar la hoja sobre el cristal | marcó con lápiz un punto en la pared sobre el escritorio
+# Carmen programó el despertador antes de acostarse porque su cita era a primera hora. Puso los zapatos y el abrigo junto a la puerta.
+¿Qué temía Carmen si no ponía el despertador? | despertarse demasiado tarde | olvidar la dirección, perder los zapatos, quedarse sin abrigo | Carmen programó el despertador antes de acostarse porque su cita era a primera hora.
+¿Para qué dejó la ropa junto a la puerta? | para salir más rápido | para limpiarla al despertar, para acordarse de lavarla, para airearla durante la noche | Puso los zapatos y el abrigo junto a la puerta.
+# Carla tocó la pared y al retirar la mano tenía pintura azul en los dedos. Puso un cartel de aviso para que nadie se apoyara allí.
+¿Cómo estaba la pintura? | todavía húmeda | totalmente seca, cubierta de barniz seco, endurecida | al retirar la mano tenía pintura azul en los dedos
+¿Qué quería evitar Carla con el aviso? | que otros se mancharan | que entrara luz, que abrieran la ventana, que se oyera ruido | Puso un cartel de aviso para que nadie se apoyara allí.
+# El quiosco tenía una hucha junto al rótulo que pedía dejar una moneda por cada periódico. Estaba desatendido y Julián depositó dos monedas antes de escoger sus ejemplares.
+¿Cómo funcionaba el pago en el quiosco? | cada cliente dejaba el importe por su cuenta | el vendedor cobraba al salir, se pagaba con tarjeta, todos pagaban al final de la semana | El quiosco tenía una hucha junto al rótulo que pedía dejar una moneda por cada periódico. Estaba desatendido
+¿Cuántos ejemplares pensaba llevarse Julián? | un par | uno solo, tres, cuatro | Julián depositó dos monedas antes de escoger sus ejemplares.
+# Alejandra vertió el agua de cocción en el colador y la pasta quedó encima de la rejilla. Apartó el colador y levantó el recipiente que había colocado debajo.
+¿Para qué usó Alejandra el colador? | para separar la pasta del agua | para medir una ración, para calentar el agua, para triturar la pasta | vertió el agua de cocción en el colador y la pasta quedó encima de la rejilla
+¿Qué recogió el recipiente de abajo? | el líquido de la cocción | la pasta entera, el queso rallado, la salsa de tomate | vertió el agua de cocción en el colador y la pasta quedó encima de la rejilla. Apartó el colador y levantó el recipiente que había colocado debajo.
+# El estante superior estaba vacío y en el de abajo todos los libros estaban apretados. Alba sacó varios de abajo y los subió de uno en uno.
+¿Qué le faltaba al estante inferior? | espacio libre | libros que colocar, una superficie plana, una etiqueta | en el de abajo todos los libros estaban apretados
+¿Cómo solucionó Alba el problema? | repartió los libros en dos alturas | los cambió de sala, quitó el estante inferior, ordenó los títulos por tamaño | Alba sacó varios de abajo y los subió de uno en uno.
+# Al oír su número Mateo se levantó del banco y se acercó al mostrador. Entregó un resguardo y la persona que atendía salió con un paquete que llevaba su nombre.
+¿Por qué se levantó Mateo en ese momento? | le tocaba el turno | el local iba a cerrar, vio llegar a un conocido, había perdido un papel | Al oír su número Mateo se levantó del banco y se acercó al mostrador.
+¿Para qué había ido Mateo al mostrador? | a recoger un envío | a solicitar una cita, a cambiar una moneda, a pedir un formulario | Entregó un resguardo y la persona que atendía salió con un paquete que llevaba su nombre.
+# Clara fue inclinando el cuaderno hasta que el sol dejó de reflejarse en el plástico de la cubierta. Entonces distinguió el nombre escrito bajo el forro.
+¿Qué le impedía a Clara ver el nombre al principio? | el resplandor | la suciedad, una etiqueta opaca, el tamaño de la letra | el sol dejó de reflejarse en el plástico de la cubierta
+¿Para qué le serviría leer el nombre del cuaderno? | para identificar a su dueño | para saber cuántas hojas quedaban, para elegir una pluma, para comprobar el tamaño de la cubierta | distinguió el nombre escrito bajo el forro

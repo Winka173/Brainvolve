@@ -42,7 +42,7 @@ bool _oracle(List<String> letters, int side, String word) {
 
 void main() {
   test('every board lists exactly the traceable lexicon words', () {
-    for (final language in WordBoard.languages) {
+    for (final language in WordGridDeck.languages) {
       final lexicon = WordBoard.lexicon(language);
       for (final tier in WordGridTier.values) {
         for (var seed = 1; seed <= seedsFor(language, 500); seed++) {
@@ -82,7 +82,7 @@ void main() {
   });
 
   test('traces accept board words once and reject broken paths', () {
-    for (final language in WordBoard.languages) {
+    for (final language in WordGridDeck.languages) {
       final deck = WordGridDeck.practice(language);
       expect(deck.boards.single.words, isNotEmpty);
       final run = WordGridRun(deck, WordGridTier.starter);

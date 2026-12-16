@@ -626,19 +626,19 @@ Der mürbe Keks zerfiel schon beim ersten Biss in viele kleine Brösel. Was bede
 Der Salat war welk und seine Blätter hingen schlapp über den Rand der Schüssel. Was heißt welk? | nicht mehr frisch und straff | mit Essig angemacht, eben erst gepflückt, besonders knackig
 Das Glas war randvoll. Schon ein kleiner Stoß ließ Saft überschwappen. Was bedeutet randvoll? | bis ganz oben gefüllt | bis zur Hälfte gefüllt, besonders breit gebaut, fest verschlossen
 Die Soße war sämig und blieb als gleichmäßige dicke Schicht am Löffel hängen. Was bedeutet sämig? | glatt und dickflüssig | trocken und bröselig, dünn und wässrig, scharf und salzig
-Die Birne schmeckte herb. Ihr Saft zog mir den Mund leicht zusammen. Was heißt herb hier? | kräftig und wenig süß | angenehm zuckrig, lauwarm und weich, leicht nach Minze duftend
+Der Tee schmeckte herb. Seine leichte Bitternote blieb noch eine Weile auf der Zunge. Was heißt herb hier? | leicht bitter im Geschmack | angenehm zuckrig, erfrischend sauer, deutlich salzig
 Die Nüsse waren ranzig und rochen nach verdorbenem Fett. Was heißt ranzig? | durch altes Fett verdorben | mit Zucker überzogen, zu fein gehackt, kurz angeröstet
-Die Schüssel war undicht. Durch einen feinen Riss tropfte Wasser auf den Tisch. Was bedeutet undicht? | Flüssigkeit durchlassend | schwer zu tragen, von außen beschlagen, ganz ohne Inhalt
-Das Tischtuch war fleckig. Schon beim Ausbreiten sah man runde Kaffeeabdrücke. Was heißt fleckig? | mit sichtbaren Spuren bedeckt | sorgfältig gefaltet, durch Hitze geschrumpft, gleichmäßig gefärbt
+Die Schüssel war undicht. Durch einen feinen Riss tropfte Wasser auf den Tisch. Was bedeutet undicht? | an einer Stelle durchlässig | schwer zu tragen, von außen beschlagen, ganz ohne Inhalt
+Das Tischtuch war fleckig. Schon beim Ausbreiten sah man die braunen Ränder der getrockneten Kaffeetropfen. Was heißt fleckig? | mit sichtbaren verfärbten Stellen | sorgfältig gefaltet, durch Hitze geschrumpft, gleichmäßig gefärbt
 Das Messer war stumpf. Die Schneide glitt nur über die Tomatenhaut und hinterließ keinen Schnitt. Was bedeutet stumpf hier? | nicht scharf genug zum Schneiden | an der Spitze verbogen, ungewöhnlich leicht, am Griff locker
-Die Suppe köchelte. Nur hin und wieder stiegen kleine Bläschen auf. Was bedeutet köcheln? | mit geringer Hitze sanft kochen | ohne Hitze langsam auftauen, kräftig abkühlen, mit hoher Hitze sprudelnd kochen
+Die Suppe köchelte. Nur hin und wieder stiegen kleine Bläschen auf. Was bedeutet köcheln? | bei geringer Hitze sanft kochen | ohne Hitze langsam auftauen, kräftig abkühlen, bei hoher Hitze sprudelnd kochen
 Der Pfad war abschüssig und schon nach wenigen Schritten waren wir deutlich tiefer im Tal. Was bedeutet abschüssig? | nach unten geneigt | gleichmäßig eben, nach oben gewölbt, von Bäumen gesäumt
 Die Straße verlief kurvenreich. Hinter fast jeder Biegung kam gleich die nächste. Was bedeutet kurvenreich? | mit vielen Richtungswechseln | mit mehreren Fahrspuren, dicht am Fluss gelegen, schnurgerade
 Am Bahnsteig drängten sich die Fahrgäste. Zwischen ihnen blieb kaum Platz zum Durchgehen. Was heißt sich drängen hier? | sehr dicht beieinanderstehen | gleichmäßig verteilt warten, leise miteinander sprechen, langsam fortgehen
 Nach der Reparatur fuhr der Aufzug ruckfrei und glitt ohne jeden Stoß nach oben. Was bedeutet ruckfrei? | gleichmäßig ohne plötzliche Stöße | besonders langsam, mit quietschendem Geräusch, nur in eine Richtung
 Das Vorderrad eierte. Bei jeder Umdrehung bewegte es sich sichtbar nach links und rechts. Was bedeutet eiern? | sich mit seitlichem Schwanken drehen | auf glattem Boden rutschen, beim Bremsen lauter werden, sich gar nicht drehen
 Das Dorf liegt abgelegen. Die nächste größere Ortschaft ist eine Stunde entfernt. Was bedeutet abgelegen? | weit von anderen Orten entfernt | dicht bebaut, sehr hoch gelegen, von vielen besucht
-Der Zug fuhr im Schritttempo am Bahnsteig entlang. Ein Fußgänger neben ihm blieb auf gleicher Höhe. Was bedeutet im Schritttempo? | so langsam wie man zu Fuß geht | gerade schnell genug zum Überholen, mit ständig zunehmendem Tempo, im Abstand von wenigen Metern
+Der Zug fuhr im Schritttempo am Bahnsteig entlang. Ein Fußgänger neben ihm blieb auf gleicher Höhe. Was bedeutet im Schritttempo? | im Tempo eines Fußgängers | mit ständig zunehmendem Tempo, mit vielen kurzen Stopps, so schnell wie ein Auto auf der Landstraße
 Sie machte einen Abstecher zum See und fuhr danach auf ihrer ursprünglichen Route weiter. Was bedeutet Abstecher? | kurzer Besuch abseits der geplanten Strecke | hastige Rückkehr zum Start, Fahrt ohne festes Ziel, letzter Halt vor dem Ziel
 Die Haltestelle war provisorisch. Für die Dauer der Bauarbeiten stand dort nur ein Schild auf einem Ständer. Was bedeutet provisorisch? | vorläufig eingerichtet | aus Stein gebaut, früher bereits aufgegeben, dauerhaft gesperrt
 Der Rucksack war sperrig und ließ sich im engen Gepäckfach kaum wenden. Was bedeutet sperrig? | wegen Größe oder Form unhandlich | durch Feuchtigkeit schwer, innen schlecht gepolstert, aus besonders weichem Stoff
@@ -647,8 +647,8 @@ Der wackelige Stuhl bewegte sich bei jeder Gewichtsverlagerung hin und her. Was 
 Der Kellerboden war klamm und fühlte sich kühl und leicht feucht an. Was bedeutet klamm? | unangenehm feucht und kühl | glatt und warm, vollkommen trocken, dick und elastisch
 Das Zimmer war zugig. Durch die Spalten am Fenster wehte ständig kalte Luft herein. Was heißt zugig? | von spürbarem Luftzug durchzogen | durch Sonneneinfall aufgeheizt, vollständig windgeschützt, mit Möbeln vollgestellt
 Die Matte war rutschfest. Selbst auf glatten Fliesen bewegte sie sich beim Auftreten nicht. Was bedeutet rutschfest? | gegen Wegrutschen geschützt | wasserabweisend, leicht zusammenfaltbar, besonders dünn gewebt
-Der Dachboden war vollgestellt. Zwischen den vielen Kisten blieb kaum Platz zum Gehen. Was bedeutet vollgestellt? | mit vielen Gegenständen zugestellt | frisch aufgeräumt, mit lauter Stimme angekündigt, gegen Witterung abgedichtet
-Aus dem Hahn kam nur ein Rinnsal. Den Eimer zu füllen dauerte deshalb sehr lange. Was ist ein Rinnsal? | ein sehr dünner Wasserlauf | ein lauter Wasserschwall, ein ausgetrocknetes Rohr, eine gefüllte Regentonne
+Der Dachboden war vollgestellt. Zwischen den vielen Kisten blieb kaum Platz zum Gehen. Was bedeutet vollgestellt? | durch viele abgestellte Dinge eingeengt | frisch aufgeräumt, bis unter das Dach ausgebaut, gegen Witterung abgedichtet
+Aus dem Hahn kam nur ein Rinnsal. Auf einen vollen Eimer mussten wir deshalb lange warten. Was ist ein Rinnsal? | ein sehr dünner Wasserlauf | ein lauter Wasserschwall, ein ausgetrocknetes Rohr, eine gefüllte Regentonne
 Die Decke war brüchig. Schon bei leichtem Druck lösten sich kleine Stücke aus dem Putz. Was bedeutet brüchig? | leicht zerbrechend | erst kürzlich gestrichen, durchgehend feucht, besonders biegsam
 Im dämmerigen Flur erkannte sie kaum die Umrisse der Möbel. Was bedeutet dämmerig? | nur schwach beleuchtet | hell ausgeleuchtet, eng möbliert, sorgfältig gewischt
 Die Flecken waren hartnäckig. Auch nach mehreren Wäschen blieben sie sichtbar. Was bedeutet hartnäckig hier? | schwer zu entfernen | kaum zu erkennen, besonders großflächig, frisch entstanden
@@ -656,33 +656,33 @@ Nach dem Regenguss war der Boden aufgeweicht und wir sanken beim Gehen bis zu de
 Die Äste waren kahl. Auch an den Spitzen war kein Blatt mehr zu sehen. Was bedeutet kahl? | ohne Blätter | dicht bewachsen, frisch geschnitten, waagerecht gewachsen
 Der Schnee taute in der Sonne und am Wegrand floss Wasser in die Rinne. Was bedeutet tauen? | durch Wärme schmelzen | in der Luft wirbeln, im Frost gefrieren, sich vom Wind anhäufen
 Das Laub raschelte leise unter meinen Schuhen. Bei jedem Schritt hörte ich ein trockenes Knistern. Was heißt rascheln? | ein leises trockenes Geräusch machen | kräftig nach Erde duften, eine tiefe Spur hinterlassen, am Boden festkleben
-Der schmale Bach mäanderte über die Wiese. Von oben sah man eine Folge von S-förmigen Bögen. Was bedeutet mäandern? | in vielen Schleifen verlaufen | mitten auf der Wiese versickern, sich in zwei Bäche teilen, schnurgerade fließen
+Der schmale Bach mäanderte über die Wiese. Von oben sah man mehrere Bögen in Form eines S. Was bedeutet mäandern? | in vielen Schleifen verlaufen | mitten auf der Wiese versickern, sich in zwei Bäche teilen, schnurgerade fließen
 Der Teich verlandete. Unter dem Schilf sammelte sich immer mehr Schlamm und die freie Wasserfläche wurde kleiner. Was bedeutet verlanden? | sich nach und nach mit Bodenmaterial füllen | nach einem Sturm überlaufen, im Winter zufrieren, sich durch Regen vertiefen
 Die Amsel hüpfte über den Rasen. Mit jedem kurzen Sprung kam sie der Hecke ein Stück näher. Was bedeutet hüpfen? | sich mit kleinen Sprüngen fortbewegen | langsam auf dem Bauch kriechen, lange in der Luft gleiten, sich im Kreis drehen
 Der frostige Wind ließ uns die Jacken bis zum Kinn schließen. Was heißt frostig hier? | sehr kalt | angenehm lau, regnerisch und warm, trocken und heiß
 Das Ufer war morastig. Die Stiefel versanken im nassen Schlamm. Was bedeutet morastig? | weich und schlammig | hart und steinig, hell und sandig, glatt und gefroren
 Der Himmel klarte auf. Die Wolken lösten sich auf und am Abend waren Sterne zu sehen. Was bedeutet aufklaren? | allmählich wolkenfrei werden | langsam dunkler werden, von Nebel verdeckt werden, sich dicht mit Wolken überziehen
-Die Vorräte waren knapp. Im Regal standen nur noch zwei Packungen Reis. Was bedeutet knapp hier? | nur in geringer Menge vorhanden | für lange Zeit ausreichend, sorgfältig beschriftet, besonders günstig
-Auf dem Flohmarkt konnte ich mit einem Händler um den Preis handeln. Gemeinsam einigten wir uns schließlich auf einen niedrigeren Betrag. Was bedeutet handeln hier? | über den Preis verhandeln | die Ware einpacken, das Geld zählen, einen Laden schließen
+Die Vorräte waren knapp. Für die ganze Gruppe waren nur noch zwei Portionen Reis da. Was bedeutet knapp hier? | nur in geringer Menge vorhanden | für lange Zeit ausreichend, sorgfältig beschriftet, besonders günstig
+Die Verkäuferin wollte zwölf Euro für die Vase. Wir handelten eine Weile und einigten uns schließlich auf zehn Euro. Was bedeutet handeln hier? | über den Preis verhandeln | die Ware einpacken, das Geld zählen, einen Laden schließen
 Das Heft war vergriffen. Auch im Lager war kein einziges Exemplar mehr zu finden. Was heißt vergriffen? | derzeit ausverkauft | falsch einsortiert, sichtbar beschädigt, nur unter der Ladentheke erhältlich
-Der Automat nahm nur passendes Geld. Mit einer zu großen Münze konnte ich die Fahrkarte gar nicht kaufen. Was heißt passend hier? | genau in der nötigen Höhe | in möglichst großen Münzen, nur in fremder Währung, nur nachträglich eingezahlt
+Der Automat verlangte passendes Geld. Die eingeworfenen Münzen mussten zusammen genau den Preis der Fahrkarte ergeben. Was heißt passend hier? | genau in der nötigen Höhe | in möglichst großen Münzen, nur in fremder Währung, nur nachträglich eingezahlt
 Mit dem großzügigen Preisnachlass kostete der Mantel nur noch halb so viel. Was bedeutet Preisnachlass? | Verringerung des Verkaufspreises | Erhöhung der Versandkosten, Ablauf der Zahlungsfrist, Erstattung nach einer Rückgabe
-Die Kasse war außer Betrieb. Alle mussten an der anderen Kasse bezahlen. Was bedeutet außer Betrieb? | gerade nicht funktionsfähig oder nicht in Gebrauch | nur für Bargeld zugelassen, von einer neuen Person besetzt, zur Hälfte gefüllt
-Ich habe meine Schuhgröße vorbestellt. Das Paar kommt nächste Woche und liegt dann für mich bereit. Was heißt vorbestellen? | schon vor der Verfügbarkeit bestellen | vor dem Bezahlen zurückgeben, mit einer anderen Person tauschen, nach der Lieferung abholen
+Die Kasse war außer Betrieb. Alle mussten an der anderen Kasse bezahlen. Was bedeutet außer Betrieb? | gerade nicht benutzbar | nur für Bargeld zugelassen, von einer neuen Person besetzt, zur Hälfte gefüllt
+Ich habe die neuen Schuhe vorbestellt. Das Modell kommt erst nächste Woche in den Laden und ein Paar liegt dann für mich bereit. Was heißt vorbestellen? | schon vor der Verfügbarkeit bestellen | vor dem Bezahlen zurückgeben, mit einer anderen Person tauschen, nach der Lieferung abholen
 Die Tasche war gebraucht. Ihre Ecken zeigten schon deutliche Spuren vom Tragen. Was bedeutet gebraucht hier? | schon einmal benutzt | erst heute hergestellt, eigens angefertigt, dringend benötigt
 Für den Umtausch verlangte der Laden einen Beleg. Ich zeigte den Kassenzettel mit Datum und Preis. Was ist ein Beleg hier? | ein Nachweis für den Kauf | ein Mittel zum Reinigen, ein ausgedrucktes Schaufensterbild, eine Reservierung für später
 Die Kiste war versandfertig. Sie war verschlossen und trug schon das Etikett mit der Zieladresse. Was bedeutet versandfertig? | bereit zum Verschicken | bereits beim Empfänger angekommen, noch ohne passende Hülle, für die Rückgabe geöffnet
-Der Entwurf blieb im Postfach liegen. Ich hatte die Nachricht geschrieben und noch nicht abgeschickt. Was bedeutet Entwurf hier? | noch nicht versandte Fassung | endgültig gelöschte Datei, Antwort eines anderen, automatisch gedruckte Kopie
+Ich speicherte den Entwurf der Nachricht und las ihn am Abend noch einmal durch. Vor dem Abschicken änderte ich die Anrede. Was bedeutet Entwurf hier? | vorläufige Fassung eines Textes | endgültig gelöschte Datei, Antwort eines anderen, automatisch gedruckte Kopie
 Das Formular war unvollständig. Die Felder für Datum und Anschrift waren noch leer. Was bedeutet unvollständig? | mit fehlenden Teilen oder Angaben | mit zu vielen Seiten, schwer lesbar, bereits unterschrieben
 Die Schrift war unleserlich. Trotz guten Lichts konnte keiner die Buchstaben entziffern. Was bedeutet unleserlich? | kaum oder gar nicht zu lesen | sehr groß gedruckt, mit Bleistift geschrieben, in einer anderen Farbe geschrieben
 Die Nachricht war knapp gehalten. Ihre Antwort bestand aus einem einzigen Satz. Was heißt knapp gehalten? | mit wenigen Worten geschrieben | in mehrere Sprachen übersetzt, voller Rechtschreibfehler, über Monate gesammelt
-Die Datei war schreibgeschützt. Beim Lesen ging alles wie gewohnt und der Versuch einer Änderung wurde blockiert. Was heißt schreibgeschützt? | gegen Änderungen gesichert | nicht zu öffnen, gegen Kopieren auf Papier gesichert, nur ohne Bildschirm lesbar
+Die Datei war schreibgeschützt. Ich konnte sie öffnen und lesen. Eine Änderung ließ sich nicht speichern. Was heißt schreibgeschützt? | gegen Änderungen gesichert | nicht zu öffnen, nur als Ausdruck lesbar, nur auf einem Handy zu öffnen
 Sie ergänzte die Liste um die fehlenden Telefonnummern. Danach waren alle Adressen und Nummern eingetragen. Was bedeutet ergänzen? | Fehlendes hinzufügen | vorhandene Einträge löschen, alles neu sortieren, Zahlen verdecken
-Der vereinbarte Termin ist verbindlich. Beide Seiten haben sich verpflichtet ihn einzuhalten. Was bedeutet verbindlich hier? | fest vereinbart und einzuhalten | zufällig vorgeschlagen, leicht zu verschieben, bislang geheim gehalten
+Der Termin ist verbindlich. Beide Seiten haben die Vereinbarung unterschrieben und müssen sich daran halten. Was bedeutet verbindlich hier? | fest vereinbart und einzuhalten | zufällig vorgeschlagen, leicht zu verschieben, bislang geheim gehalten
 Die beiden Rechnungen waren identisch. Sogar Datum und Rechnungsnummer stimmten überein. Was bedeutet identisch? | in allen Einzelheiten gleich | nur entfernt ähnlich, in der Höhe verschieden, zeitlich weit auseinander
 Die alte Liste war überholt. Mehrere Telefonnummern galten längst nicht mehr. Was bedeutet überholt hier? | nicht mehr auf dem neuesten Stand | noch nicht vervielfältigt, nochmals sorgfältig geprüft, falsch herum abgelegt
 Auf dem Aushang war der letzte Satz hervorgehoben. Er stand fett und fiel sofort ins Auge. Was bedeutet hervorgehoben? | besonders auffällig gestaltet | aus Versehen weggelassen, in den Anhang verschoben, kleiner als der Rest gedruckt
-Beim Lauf wurde sie gegen Ende langsamer und keuchte nach Luft. Was bedeutet keuchen? | schwer und hörbar atmen | leise vor sich hin summen, schnell durch die Nase riechen, vor Freude laut lachen
+Nach dem Sprint keuchte sie. Ihr schwerer Atem war sogar am anderen Ende der Bank zu hören. Was bedeutet keuchen? | schwer und hörbar atmen | leise vor sich hin summen, schnell durch die Nase riechen, vor Freude laut lachen
 Sie balancierte mit ausgebreiteten Armen auf einem schmalen Baumstamm. Bei jedem Schwanken verlagerte sie ihr Gewicht und blieb auf dem Stamm. Was heißt balancieren? | das Gleichgewicht halten | sich fest anlehnen, mit Anlauf springen, sich hinsetzen und warten
 Sie warf den Ball flach. Er flog knapp über dem Boden. Was heißt flach hier? | nur wenig über dem Boden | mit hohem Bogen, mit großem Abstand zum Ziel, ganz ohne Seitendrehung
 Die neue Übung war anstrengend. Nach einer Minute zitterten seine Beine und er brauchte eine Pause. Was bedeutet anstrengend? | viel Kraft kostend | fast ohne Bewegung auszuführen, mit wenig Zeit verbunden, nur schwer zu erklären
@@ -693,14 +693,14 @@ Der Übungsraum war geräumig. Selbst bei ausgebreiteten Armen stieß niemand an
 Auf dem Boden war der Start deutlich markiert. Ein dicker weißer Strich zeigte allen die Stelle. Was bedeutet markiert? | durch ein sichtbares Zeichen gekennzeichnet | mit einem Hindernis versperrt, durch Unebenheiten verdeckt, vom Rest des Bodens getrennt
 Der Weg war uneben. Wir stiegen über Wurzeln und in kleine Mulden hinab. Was bedeutet uneben? | mit Erhöhungen und Vertiefungen | glatt und waagerecht, besonders breit ausgebaut, gleichmäßig ansteigend
 Der zweite Ton klang schrill und wir hielten uns die Ohren zu. Was bedeutet schrill? | unangenehm hoch und durchdringend | tief und kaum hörbar, weich und harmonisch, langsam und regelmäßig
-Ihr Ruf hallte im leeren Treppenhaus nach. Man hörte ihn nach einer kurzen Verzögerung ein zweites Mal. Was bedeutet nachhallen? | als Echo noch eine Weile hörbar sein | beim Sprechen plötzlich verstummen, von vornherein gedämpft sein, gleichmäßig lauter gesprochen werden
-Am Ende der Aufführung spendete das Publikum Applaus. Viele Leute klatschten und blieben dafür noch stehen. Was bedeutet Applaus? | Beifall für eine Darbietung | leises Flüstern im Saal, Pause zwischen zwei Stücken, langsames Verlassen des Saals
+Der letzte Akkord hallte im leeren Saal nach. Nach dem Ende des Stücks war er noch kurz zu hören. Was bedeutet nachhallen? | nach dem Verstummen der Schallquelle noch eine Weile hörbar sein | beim Spielen plötzlich verstummen, von vornherein gedämpft sein, gleichmäßig lauter gespielt werden
+Am Ende der Aufführung spendete das Publikum Applaus. Viele Leute standen auf und klatschten. Was bedeutet Applaus? | Beifall für eine Darbietung | leises Flüstern im Saal, Pause zwischen zwei Stücken, langsames Verlassen des Saals
 Der Abschnitt war eintönig. Über mehrere Minuten wiederholten sich dieselben zwei Takte ohne jede Änderung. Was bedeutet eintönig? | ohne Abwechslung | besonders schnell gespielt, sehr leise vorgetragen, häufig von Pausen unterbrochen
 Sie improvisierte auf dem Klavier. Keine der Melodien war vorher geplant und alle entstanden beim Spielen. Was heißt improvisieren? | spontan etwas entstehen lassen | sich genau an Noten halten, vor Beginn lange üben, nur Töne anderer nachspielen
-Der Stoff war durchsichtig. Hinter ihm konnte man die Bücher im Regal erkennen. Was heißt durchsichtig? | so beschaffen dass man hindurchsehen kann | auf beiden Seiten gleich bedruckt, mit feinen Falten versehen, besonders dicht gewebt
+Der Stoff war durchsichtig. Hinter ihm konnte man die Bücher im Regal erkennen. Was heißt durchsichtig? | den Blick auf Dinge dahinter freigebend | auf beiden Seiten gleich bedruckt, mit feinen Falten versehen, besonders dicht gewebt
 Die Farbe verblasste in der Sonne. Aus dem kräftigen Rot wurde im Laufe des Sommers ein fahles Rosa. Was bedeutet verblassen? | an Farbintensität verlieren | allmählich dunkler werden, in dünnen Schichten abblättern, sich in Wasser auflösen
-Das Bild war schief und eine Ecke hing viel tiefer als die andere. Was bedeutet schief? | nicht gerade ausgerichtet | zu weit oben angebracht, schlecht beleuchtet, besonders fest befestigt
-Das Plakat war spiegelverkehrt gedruckt. Anfang und Ende der Zeile standen auf den jeweils entgegengesetzten Seiten. Was bedeutet spiegelverkehrt? | mit vertauschter linker und rechter Seite | von oben nach unten lesbar, mit andersfarbigem Hintergrund, in doppelter Größe abgebildet
+Das Bild hing schief. Die obere Kante des Rahmens fiel nach links ab. Was bedeutet schief? | nicht gerade ausgerichtet | zu weit oben angebracht, schlecht beleuchtet, besonders fest befestigt
+Das Plakat war spiegelverkehrt gedruckt. Die Schrift ließ sich nur mit einem Spiegel auf Anhieb lesen. Was bedeutet spiegelverkehrt? | mit vertauschter linker und rechter Seite | von oben nach unten lesbar, mit andersfarbigem Hintergrund, in doppelter Größe abgebildet
 Die Zeichnung war detailreich. Selbst die kleinen Risse in den Backsteinen waren einzeln eingezeichnet. Was bedeutet detailreich? | mit vielen Einzelheiten versehen | nur grob angedeutet, ohne erkennbare Formen, in schnellen Strichen begonnen
 Sie zögerte vor der Tür. Ihre Hand blieb am Griff und erst nach einer Weile trat sie ein. Was heißt zögern? | aus Unsicherheit erst einmal abwarten | aus Ärger laut werden, voller Überzeugung handeln, sich an den Weg erinnern
 Er war erleichtert. Die vermisste Tasche war wieder da und er musste sich keine Sorgen mehr machen. Was heißt erleichtert? | von einer Sorge befreit | an etwas anderem interessiert, wegen einer Nachricht enttäuscht, durch ungewohnte Arbeit erschöpft
@@ -709,21 +709,21 @@ Sie war baff. Die Überraschung verschlug ihr für einen Moment die Sprache. Was
 Er hörte aufmerksam zu und erinnerte sich später noch an jedes Detail des Gesprächs. Was bedeutet aufmerksam? | sehr konzentriert bei der Sache | schnell von anderem abgelenkt, etwas unangenehm berührt, kaum ansprechbar
 Sie war unentschlossen. Mal legte sie das Hemd in den Korb und mal hängte sie es wieder zurück. Was bedeutet unentschlossen? | noch ohne feste Entscheidung | mit dem Kauf rundum zufrieden, beim Bezahlen besonders eilig, ohne Interesse an Kleidung
 Der Nachbar blieb gelassen. Um ihn herum ging alles durcheinander und er sprach ruhig weiter. Was bedeutet gelassen? | ruhig und ausgeglichen | hilfsbereit und großzügig, hektisch und fahrig, müde und abwesend
-Beim Lob wurde er verlegen. Er sah zu Boden und schob unsicher die Hände in die Hosentaschen. Was bedeutet verlegen hier? | unsicher durch eine peinliche Situation | müde vom Arbeiten, nachtragend wegen eines Streits, in fröhlicher Erwartung
+Beim Lob wurde er verlegen. Er sah zu Boden und brachte kaum ein Wort heraus. Was bedeutet verlegen hier? | befangen und unsicher | müde vom Arbeiten, nachtragend wegen eines Streits, in fröhlicher Erwartung
 Wir waren uns einig. Keine Person erhob Einwände gegen den Vorschlag. Was bedeutet sich einig sein? | derselben Meinung sein | gemeinsam zuerst abstimmen wollen, unterschiedliche Pläne haben, einzeln nach Hause gehen
 Sie kam sich übergangen vor. Die anderen hatten die Sache unter sich entschieden und sie gar nicht erst gefragt. Was bedeutet übergangen? | bei einer Entscheidung nicht berücksichtigt | ohne Pause im Gespräch unterbrochen, versehentlich falsch verstanden, mit viel Lob bedacht
-Die Schere war schwergängig. Schon zum Öffnen der beiden Griffe brauchte sie viel Kraft. Was bedeutet schwergängig? | nur mit Mühe zu bewegen | zu schwer zum Tragen, nicht scharf genug, für kleine Hände gebaut
+Die Schere war schwergängig. Schon beim Auseinanderziehen der Griffe spürte sie deutlichen Widerstand. Was bedeutet schwergängig? | nur mit Mühe zu bewegen | zu schwer zum Tragen, nicht scharf genug, für kleine Hände gebaut
 Der Lack splitterte ab. Kleine harte Stücke fielen von der Oberfläche auf den Boden. Was heißt absplittern? | sich in kleinen harten Stücken ablösen | sich als feiner Film verteilen, in einer Pfütze zusammenlaufen, sich weich nach innen biegen
 Sie setzte den neuen Deckel bündig auf den Kasten. An den Seiten stand keine Kante über. Was bedeutet bündig? | ohne vorstehenden Rand anliegend | durch einen breiten Spalt getrennt, leicht gegeneinander verdreht, nur an einer Ecke befestigt
 Das neue Schleifpapier war grobkörnig. Auf der rauen Fläche spürte sie einzelne große Körner. Was heißt grobkörnig? | aus relativ großen Körnern bestehend | spiegelglatt poliert, mit einer Farbe überzogen, aus vielen weichen Schichten zusammengesetzt
-Die Holzkante war ausgefranst. Am Schnitt standen überall lose Fasern ab. Was bedeutet ausgefranst? | am Rand mit losen Fasern besetzt | bis zum Rand glatt geschliffen, mit Leim fest verklebt, an der Spitze sauber gebogen
+Der Stoff war an der Schnittkante ausgefranst. Überall standen kleine Fäden ab. Was bedeutet ausgefranst? | am Rand mit losen Fasern besetzt | bis zum Rand glatt gebügelt, am Rand fest vernäht, an der Spitze sauber gefaltet
 Wasser perlte vom neuen Stoff ab. Die Tropfen rutschten auf der Oberfläche herunter und drangen nicht ein. Was heißt abperlen? | in Tropfen von einer Fläche ablaufen | gleichmäßig in Stoff einziehen, als Dampf nach oben steigen, direkt auf der Fläche gefrieren
 Sie entwirrte die Schnur. Nach ein paar Handgriffen waren die verschlungenen Schlaufen gelöst. Was bedeutet entwirren? | Knoten und Verschlingungen lösen | ein Ende abschneiden, zwei Enden fest zusammenbinden, eine Schnur straff ziehen
-Der Lack war spröde. Schon bei einer leichten Biegung bildeten sich feine Risse. Was heißt spröde? | hart und bei Biegung leicht brechend | glatt und sehr dehnbar, klebrig und weich, feucht glänzend
+Der Lack auf der Kunststoffplatte war spröde. Schon bei leichtem Biegen der Platte bekam die Lackschicht feine Risse. Was heißt spröde? | hart und bei Biegung leicht brechend | glatt und sehr dehnbar, klebrig und weich, feucht glänzend
 Das Wasser verdunstete aus der offenen Schale. Nach ein paar warmen Tagen stand die leere Schale noch am selben Platz. Was bedeutet verdunsten? | in den gasförmigen Zustand übergehen | zu Eis erstarren, durch ein Loch ablaufen, sich mit Wasser vermischen
 Die Aufhängung gab nach. Unter dem Gewicht des Blumentopfs bog sie sich immer weiter. Was heißt nachgeben hier? | sich unter Belastung verformen | sich automatisch ausrichten, sich aus eigener Kraft anheben, plötzlich an Stabilität gewinnen
 Sie spülte das Glas aus. Das frische Wasser nahm die klebrigen Saftreste aus dem Glas mit. Was bedeutet ausspülen? | das Innere mit Wasser reinigen | von außen trocken reiben, mit Flüssigkeit auffüllen, den Rand mit Zucker bestreuen
-Das Notizbuch war handlich. Es passte in seine Jackentasche und ließ sich bequem mitnehmen. Was heißt handlich? | gut zu greifen und leicht mitzunehmen | sehr groß und auffällig, nur für große Hände passend, trotz kleiner Größe sehr schwer
+Das Notizbuch war handlich. Es passte in die Jackentasche und ließ sich beim Schreiben gut in einer Hand halten. Was heißt handlich? | gut zu greifen und bequem zu benutzen | sehr groß und auffällig, nur für große Hände passend, trotz kleiner Größe sehr schwer
 Die Etiketten waren ablösbar. Sie ließen sich ohne Rückstände vom Glas ziehen. Was bedeutet ablösbar? | wieder leicht zu entfernen | besonders gut zu lesen, mit Wasser zu befeuchten, nur von innen zu befestigen
 Das Schild war unauffällig. Die blasse Schrift auf der kleinen Tafel fiel an der hellen Wand kaum auf. Was bedeutet unauffällig? | kaum zu bemerken | stark beleuchtet, überall gleich groß, deutlich lesbar
 Ich hörte eine gedämpfte Stimme hinter der dicken Tür. Die Worte klangen leise und undeutlich. Was bedeutet gedämpft hier? | in der Lautstärke abgeschwächt | absichtlich schneller gesprochen, schrill und durchdringend, genau zu verstehen
@@ -734,22 +734,22 @@ Der Wecker war verstellt. Er klingelte bereits eine Stunde vor der gewünschten 
 Die schlaksige Gestalt ragte mit langen Armen und Beinen aus der Gruppe heraus. Beim Gehen wirkte sie etwas unbeholfen. Was bedeutet schlaksig? | langgliedrig und eher ungelenk | klein und gedrungen, kräftig und breit gebaut, ruhig und sehr geschickt
 ''',
   'definitions': r'''
-Schöpfgerät mit langem Stiel und tiefer Mulde für Suppe | Kelle | Schneebesen, Nudelholz, Zange
+Tiefer Löffel mit langem Stiel zum Auffüllen von Suppentellern | Kelle | Schneebesen, Nudelholz, Zange
 Gefäß mit gelochtem Boden zum Abgießen von Nudeln | Sieb | Pfanne, Mörser, Krug
 Flache Unterlage zum gleichzeitigen Tragen mehrerer Tassen | Tablett | Topflappen, Vorratsglas, Brotkasten
 Kleidungsstück zum Schutz der Kleidung beim Kochen | Schürze | Weste, Bluse, Strickjacke
 Runder Stab zum Ausrollen von Teig | Nudelholz | Pfannenwender, Backpinsel, Teigschaber
-Werkzeug mit gebogener Spirale zum Herausziehen von Flaschenverschlüssen | Korkenzieher | Dosenöffner, Sparschäler, Pfeffermühle
+Werkzeug zum Auftrennen des Metalldeckels einer Konservendose | Dosenöffner | Backpinsel, Sparschäler, Pfeffermühle
 Kleines Tuch zum Abwischen von Mund und Fingern beim Essen | Serviette | Tischläufer, Platzset, Topflappen
 Gerät zum Zerkleinern von Käse an einer Fläche mit scharfen Öffnungen | Reibe | Obstmesser, Brotschneidemaschine, Sieb
 Flaches Metallblech für Plätzchen im Ofen | Backblech | Grillzange, Teigrolle, Suppentopf
 Harte Außenschicht eines gebackenen Brotes | Kruste | Krume, Füllung, Glasur
 Staufach für größeres Gepäck meist am Heck eines Autos | Kofferraum | Fußraum, Handschuhfach, Tank
 Erhöhter Bereich an den Gleisen zum Einsteigen in den Zug | Bahnsteig | Haltestellenschild, Unterführung, Wartehalle
-Gemeinsame Fahrt mehrerer Personen in einem Auto zur selben Arbeitsstelle | Fahrgemeinschaft | Wandergruppe, Reisebüro, Fahrradverleih
+Gruppe von Personen mit einem gemeinsamen Arbeitsweg in einem Auto | Fahrgemeinschaft | Wandergruppe, Reisebüro, Fahrradverleih
 Kasten mit farbigen Lichtsignalen zur Regelung des Verkehrs | Ampel | Parkschild, Schranke, Leitplanke
 Zwei parallele Metallschienen als Fahrweg eines Zuges | Gleis | Fahrspur, Radweg, Bürgersteig
-Pendelfahrzeug auf dem Wasser zum Übersetzen ans andere Ufer | Fähre | Leuchtturm, Güterzug, Seilbahn
+Schiff zum regelmäßigen Transport von Menschen oder Fahrzeugen zwischen zwei Ufern | Fähre | Leuchtturm, Güterzug, Seilbahn
 Fahrradteil zum Abstützen des Fußes beim Treten | Pedal | Sattel, Lenker, Gepäckträger
 Gestreifte Markierung auf der Fahrbahn für zu Fuß Gehende | Zebrastreifen | Mittelstreifen, Bordstein, Überholspur
 Strecke um eine gesperrte Straße herum | Umleitung | Sackgasse, Auffahrt, Parkbucht
@@ -762,22 +762,22 @@ Waagerechte Ablage unmittelbar unter einem Fenster | Fensterbank | Türschwelle,
 Waagerechte Fläche zwischen zwei Treppenläufen | Treppenabsatz | Geländer, Stufe, Fußleiste
 Schiene am Fuß der Wand über dem Rand des Bodenbelags | Sockelleiste | Fenstergriff, Türrahmen, Vorhangstange
 Raum unter dem Dach zum Abstellen seltener gebrauchter Dinge | Dachboden | Waschküche, Keller, Vorratskammer
-Stoffbahn oder Lamellen vor dem Fenster zum Abdunkeln | Rollo | Klingel, Fußmatte, Fliegengitter
+Aufrollbare Stoffbahn vor einem Fenster zum Abdunkeln des Raums | Rollo | Klingel, Fußmatte, Fliegengitter
 Flaches Becken unter dem Brausekopf zum Auffangen und Ableiten des Wassers | Duschwanne | Spülkasten, Waschbrett, Handtuchhalter
 Wassertropfen auf Blättern nach einer kühlen Nacht | Tau | Hagel, Reif, Schnee
 Kleine Eiskristalle auf Gräsern und Zäunen nach einer Frostnacht | Reif | Nebel, Nieselregen, Tau
 Anstieg des Meeresspiegels von Niedrigwasser zu Hochwasser | Flut | Ebbe, Wellental, Gezeitenkalender
 Kleine Wasseransammlung nach Regen in einer Vertiefung | Pfütze | Quelle, Bach, Wasserfall
 Hauptachse eines ausgewachsenen Baumes zwischen Wurzeln und Krone | Stamm | Ast, Blatt, Samen
-Natürliches Fließgewässer von geringerer Breite und Tiefe als ein Fluss | Bach | Tümpel, Weiher, Lagune
+Kleines natürliches Fließgewässer | Bach | Tümpel, Weiher, Lagune
 Schmale Landspitze weit in ein Gewässer hinein | Kap | Bucht, Riff, Insel
-Bucht mit steilen Hängen und tiefem Meerwasser in einem Gletschertal | Fjord | Düne, Ebene, Wasserfall
+Langer schmaler Meeresarm zwischen steilen Hängen in einem früheren Gletschertal | Fjord | Düne, Ebene, Wasserfall
 Ansammlung feinster Wassertröpfchen in der Luft nahe am Boden | Nebel | Sonnenschein, Luftzug, Staubschicht
 Natürliche Austrittsstelle für Wasser aus dem Boden | Quelle | Mündung, Küste, Wassergraben
 Schriftlicher Beleg über den Erhalt einer Zahlung | Quittung | Angebot, Preisschild, Mahnung
 Beim Barzahlen zurückgegebene Differenz zwischen überreichtem Betrag und Preis | Wechselgeld | Trinkgeld, Warengutschein, Startgeld
 Verpackung aus Papier mit einer Klappe zum Verschicken eines Briefes | Umschlag | Rolle, Mappe, Kartonstreifen
-Liste mit den in einem Laden verfügbaren Artikeln und ihren Preisen | Preisliste | Speisezettel, Kassenbuch, Deckblatt
+Übersicht über die Preise eines Warenangebots | Preisliste | Bestellformular, Kassenbuch, Deckblatt
 Großes Fenster eines Ladens zur Präsentation der angebotenen Waren | Schaufenster | Hintereingang, Lagertür, Ankleidekabine
 Rückgabe einer Ware gegen eine andere Ware | Umtausch | Versand, Bestellung, Auszahlung
 Betrag zur Absicherung möglicher Forderungen aus einem Mietvertrag | Kaution | Rabatt, Guthaben, Spesen
@@ -788,12 +788,12 @@ Behältnis für Münzen und Scheine zum Mitnehmen | Geldbörse | Schlüsselring,
 Öffnung an einem Behälter zum Einwerfen von Briefen | Einwurfschlitz | Sichtfenster, Schlüsselhaken, Kartenfach
 Leiste am Bildschirmrand zum Bewegen des sichtbaren Ausschnitts | Bildlaufleiste | Titelleiste, Statusanzeige, Bildschirmrahmen
 Taste zum Löschen von Zeichen links der Schreibmarke | Rücktaste | Leertaste, Umschalttaste, Eingabetaste
-Kleine Karte mit Name und beruflichen Kontaktdaten | Visitenkarte | Ansichtskarte, Eintrittskarte, Aushang
+Kleine Karte zur Weitergabe des eigenen Namens und der beruflichen Kontaktdaten | Visitenkarte | Ansichtskarte, Eintrittskarte, Aushang
 Gerät zur Digitalisierung gedruckter Dokumente und Fotos | Scanner | Bildschirm, Lautsprecher, Kopfhörer
 Schriftliche Aufstellung des für Waren oder Leistungen zu zahlenden Betrags | Rechnung | Bewerbung, Einladung, Gebrauchsanleitung
 Kleines Heft zum Festhalten kurzer Gedanken oder Aufgaben | Notizbuch | Kalenderuhr, Stiftetui, Klappmappe
 Zusammen mit einer E-Mail verschickte Datei | Anhang | Betreff, Entwurf, Empfänger
-Seite am Ende eines Sachbuchs mit Stichwörtern und Seitenangaben | Register | Vorwort, Klappentext, Inhaltsverzeichnis
+Alphabetische Stichwortliste am Ende eines Buches mit Verweisen auf die Fundstellen | Register | Vorwort, Klappentext, Inhaltsverzeichnis
 Feines Band zum Verschließen eines Schnürschuhs | Schnürsenkel | Einlegesohle, Absatz, Schnalle
 Weiche Unterlage für Bodenübungen auf einer harten Fläche | Turnmatte | Springseil, Hantel, Maßband
 Gerät zur Messung der Dauer eines Laufs vom Start bis ins Ziel | Stoppuhr | Schrittzähler, Thermometer, Kompass
@@ -812,37 +812,37 @@ Gesamtheit der gemalten oder gebauten Hintergrundteile auf einer Bühne | Bühne
 Musikalischer Leiter eines Orchesters bei der Aufführung | Dirigent | Geiger, Tontechniker, Komponist
 Aus mehreren Einzelbildern bestehende gezeichnete Geschichte | Comic | Gedicht, Plakat, Landkarte
 Weiches Zeichenmaterial aus gepressten Farbpigmenten in Stiftform | Pastellkreide | Pinsel, Füller, Bleistift
-Vorlage zum Übertragen desselben Umrisses auf mehrere Flächen | Schablone | Staffelei, Palette, Bilderrahmen
+Feste Vorlage zum wiederholten Übertragen einer Form | Schablone | Staffelei, Palette, Bilderrahmen
 Steife Haare an einem Pinsel oder einer Bürste | Borsten | Griff, Zwinge, Holzschaft
 Freude in Erwartung eines schönen Erlebnisses | Vorfreude | Rücksicht, Ungeduld, Verwunderung
 Bedauern über das Ausbleiben eines erhofften Ergebnisses | Enttäuschung | Erleichterung, Gelassenheit, Zufriedenheit
-Bereitschaft lange zu warten ohne unruhig zu werden | Geduld | Eile, Ärger, Begeisterung
-Drang etwas Unbekanntes zu erfahren | Neugier | Müdigkeit, Gleichmut, Sicherheit
+Fähigkeit zum langen und gelassenen Warten | Geduld | Eile, Ärger, Begeisterung
+Starkes Interesse an neuen Informationen oder Erfahrungen | Neugier | Müdigkeit, Gleichmut, Sicherheit
 Gefühl nach dem Wegfall einer Sorge oder Belastung | Erleichterung | Verlegenheit, Ehrgeiz, Unruhe
 Einigung durch gegenseitige Zugeständnisse | Kompromiss | Ankündigung, Absage, Vorschrift
 Umlaufende Nachricht ohne gesicherte Bestätigung | Gerücht | Beweis, Protokoll, Vollmacht
 Höflicher Ausdruck des Bedauerns für das eigene Fehlverhalten | Entschuldigung | Begrüßung, Einladung, Glückwunsch
-Verbindliche Zusage künftig etwas Bestimmtes zu tun | Versprechen | Rückfrage, Hinweis, Vermutung
+Ausdrückliche Zusage für ein bestimmtes zukünftiges Handeln | Versprechen | Rückfrage, Hinweis, Vermutung
 Ungefähre Einschätzung ohne genaue Messung | Schätzung | Nachweis, Rechnung, Anleitung
 Werkzeug mit Schneidbacken zum Kürzen von Draht | Seitenschneider | Flachfeile, Bohrer, Nähnadel
-Gerät mit einer Flüssigkeitsblase zur Prüfung einer waagerechten Fläche | Wasserwaage | Messbecher, Maßband, Thermometer
+Messwerkzeug mit einer Luftblase in einem flüssigkeitsgefüllten Röhrchen zur Prüfung der waagerechten Ausrichtung | Wasserwaage | Messbecher, Maßband, Thermometer
 Handwerkzeug mit geriffelter Fläche zum Abtragen von Material | Feile | Hammer, Hobelbank, Schraubstock
 Handwerkzeug mit passender Spitze zum Drehen von Schrauben | Schraubendreher | Zollstock, Schleifklotz, Kneifzange
 Werkzeug zum festen Einspannen eines Werkstücks auf der Werkbank | Schraubstock | Handsäge, Ölkännchen, Lochzange
 Hitzefeste Unterlage unter einem heißen Topf zum Schutz der Tischplatte | Untersetzer | Kochlöffel, Messbecher, Gewürzstreuer
 Nachgiebiges Stück Material mit vielen Poren zum Aufnehmen von Wasser | Schwamm | Bürste, Stein, Kabel
 Elektrisches Gerät zum Erzeugen von Luftbewegung mithilfe drehender Flügel | Ventilator | Heizkissen, Lampe, Lautsprecher
-Kleines abgedichtetes Gefäß aus Glas für flüssige Arznei | Ampulle | Malpalette, Zuckerdose, Tischglocke
+Kleines verschlossenes Glasgefäß mit einer abbrechbaren Spitze | Ampulle | Malpalette, Zuckerdose, Tischglocke
 Äußere Schutzhülle um die Adern eines elektrischen Kabels | Kabelmantel | Prüflampe, Kupferader, Sicherung
 Aufrollbares Band mit Zahlen zum Messen von Strecken | Maßband | Anschlagwinkel, Briefwaage, Schraubzwinge
 Durchsichtiges Gefäß mit Teilstrichen für kleinere Flüssigkeitsmengen | Messbecher | Gabel, Brotdose, Topfdeckel
-Kegelförmiges Hilfsmittel mit einem Rohr zum Befüllen von Flaschen | Trichter | Tropfschutz, Untertasse, Flaschendeckel
+Einfüllhilfe mit breiter Öffnung und schmalem Auslauf | Trichter | Tropfschutz, Untertasse, Flaschendeckel
 Gerät mit magnetischer Nadel zur Bestimmung der Himmelsrichtung | Kompass | Kalender, Küchenwaage, Stoppuhr
 Vorlage zum Zuschneiden der Stoffteile eines Kleidungsstücks | Schnittmuster | Bügelbrett, Fingerhut, Strickrahmen
 Stoffstück zum Ausbessern einer schadhaften Stelle in einem Kleidungsstück | Flicken | Knopfloch, Saum, Nähnadel
 Biegsamer Verschluss mit zwei Zahnreihen und einem Schieber | Reißverschluss | Druckknopf, Haken, Stoffgürtel
 Kleines längliches Stück Holz als Abfall beim Hobeln | Span | Rinde, Baumknoten, Wurzel
-Seit dem Zurücksetzen eines Teilstreckenzählers gefahrene Kilometer | Tageskilometer | Höchstgeschwindigkeit, Füllstand, Außentemperatur
+Messgerät zur Anzeige der Geschwindigkeit eines Fahrzeugs | Tacho | Kompass, Thermometer, Stoppuhr
 Schlüssel für mehrere unterschiedliche Schlösser derselben Anlage | Generalschlüssel | Fahrradschlüssel, Haustürklinke, Vorhängeschloss
 ''',
   'detective': r'''
@@ -1123,7 +1123,7 @@ An analog meter was returned after the trial.	Nach dem Test wurde ein analoges M
 Für den Tee goss ich kochendes Wasser in die ___. | Tasse | Schublade, Socke, Brotdose
 Beim Backen las ich die Zutaten im ___ nach. | Rezept | Fahrplan, Mietvertrag, Wörterbuch
 Gegen das Anbrennen am Topfboden muss man die Suppe regelmäßig ___. | umrühren | einfrieren, sieben, abwiegen
-Die Banane war außen schon braun und innen noch ___. | essbar | getoastet, eingewickelt, ungeschält
+Die Banane hatte schon braune Flecken auf der Schale. Das Fruchtfleisch roch frisch und war noch ___. | essbar | gefroren, verschimmelt, verbrannt
 Die Waage zeigte für das Mehl genau ein ___ an. | Kilo | Meter, Liter, Grad
 Bei 180 Grad ließ ich den Kuchenteig im Ofen ___. | backen | auftauen, quellen, abkühlen
 Aus dem harten Brot wollte ich feine Brösel machen und musste es dafür ___. | reiben | schälen, häuten, entkernen
@@ -1137,18 +1137,18 @@ Vom zweiten Stock fuhr ich mit dem ___ ins Erdgeschoss. | Aufzug | Dachstuhl, Ba
 Der Schaffner prüfte im Zug meine ___. | Fahrkarte | Speisekarte, Visitenkarte, Grußkarte
 Auf der glatten Straße musste ich besonders vorsichtig ___ und kam erst kurz vor der Ampel zum Stehen. | bremsen | hupen, blinken, lüften
 Für den Umstieg blieb kaum Zeit und wir liefen zum nächsten ___. | Bahnsteig | Schreibtisch, Badeplatz, Marktplatz
-Das Navi meldete eine gesperrte Straße und schlug eine ___ vor. | Umleitung | Pause, Probefahrt, Raststätte
-Beim Rückwärtsfahren schaute sie in den ___. | Rückspiegel | Tankdeckel, Fußraum, Schalthebel
+Das Navi meldete eine gesperrte Straße und zeigte eine ___ über das Nachbardorf an. | Umleitung | Sackgasse, Parklücke, Einfahrt
+Vor dem Rückwärtsfahren prüfte sie im ___ den Bereich hinter dem Auto. | Rückspiegel | Tankdeckel, Fußraum, Schalthebel
 Über den Zebrastreifen konnten die beiden die Straße gefahrlos ___. | überqueren | vermessen, pflastern, sperren
 Die Wäsche hing zum Trocknen auf der ___. | Leine | Spule, Rolle, Kette
 Ich drehte den ___ zu und das Wasser hörte auf zu laufen. | Hahn | Abfluss, Brausekopf, Wassereimer
 Der Schlüssel drehte sich im ___ und die Tür sprang auf. | Schloss | Griff, Scharnier, Rahmen
-Ich strich die Decke weiß und benutzte dafür eine ___. | Farbrolle | Fußmatte, Gießkanne, Schöpfkelle
+Ich verteilte die weiße Farbe mit einer ___ gleichmäßig auf der Zimmerdecke. | Farbrolle | Fußmatte, Gießkanne, Schöpfkelle
 Vor dem Schlafengehen zog ich die ___ am Fenster zu. | Vorhänge | Teppiche, Polster, Bettdecken
 Unter dem tropfenden Rohr fing ein ___ das Wasser auf. | Eimer | Kissen, Sieb, Besen
 Ich drückte auf den ___ und das Licht im Flur ging an. | Schalter | Wasserhahn, Türgriff, Ablauf
 Das Gemälde hing schief und ich rückte den ___ gerade. | Rahmen | Nagellack, Vorhangstoff, Fußboden
-Die mittig stehende Blase in der ___ zeigte ihr die waagerechte Lage des Regals an. | Wasserwaage | Küchenwaage, Luftpumpe, Drahtbürste
+Die Blase in der ___ stand genau zwischen den beiden Strichen. Das Regal war waagerecht. | Wasserwaage | Küchenwaage, Luftpumpe, Drahtbürste
 Ich strich Kleister auf die Rückseite der ___ und klebte sie an die Wand. | Tapete | Steckdose, Sockelleiste, Türklinke
 Nach Sonnenuntergang wurde es allmählich ___. | dunkel | sonnig, blendend, taghell
 Beim ersten Frost bildete sich eine dünne ___ auf der Pfütze. | Eisschicht | Staubwolke, Erdscholle, Rasenfläche
@@ -1156,46 +1156,46 @@ Ein starker Wind riss mehrere Äste vom ___. | Baum | Bach, Kiesel, Rasen
 Die Kaulquappen schwammen dicht unter der Oberfläche des ___. | Teichs | Felsens, Hügels, Pfades
 Im Herbst harkt man das ___ auf dem Gehweg zusammen. | Laub | Moosbeet, Grasbüschel, Blütenstaub
 Aus dem winzigen Samen wuchs zuerst ein grüner ___. | Keimling | Kiesel, Tautropfen, Blumentopf
-Die Bienen sammelten ___ in den Blüten. | Nektar | Tauwasser, Sand, Wachs
+Die Bienen saugten mit ihrem Rüssel süßen ___ aus den Blüten. | Nektar | Blütenstaub, Sand, Wachs
 Die Schnecke hinterließ auf der Steinplatte eine glänzende ___. | Schleimspur | Kratzspur, Kreidelinie, Risskante
 Am frühen Morgen lag dichter ___ über der Wiese und verdeckte den Zaun. | Nebel | Tau, Reif, Frost
 Das Wasser sickerte nach dem Regen durch den lockeren ___. | Boden | Zaun, Lichtschein, Regenschirm
 Ich warf den frankierten Brief in den ___. | Briefkasten | Kleiderschrank, Werkzeugkasten, Einkaufswagen
 Für das Geschenk wählte ich eine Schleife und buntes ___. | Packpapier | Besteck, Spülmittel, Schleifpapier
-Der Laden war ausverkauft. Laut Aushang ist die Ware erst morgen wieder ___. | vorrätig | fällig, abgelaufen, vergriffen
+Das Brot war ausverkauft. Laut Aushang ist es nach der nächsten Lieferung morgen früh wieder ___. | vorrätig | fällig, abgelaufen, vergriffen
 Beim Bezahlen legte ich das Kleingeld auf den ___. | Kassentresen | Türrahmen, Kleiderbügel, Wäscheständer
 Auf dem ___ standen die Preise aller Artikel aus meinem Einkauf. | Kassenbon | Kalenderblatt, Namensschild, Werbeplakat
 Die Jacke war zu eng und ich probierte sie in einer größeren ___ an. | Größe | Farbe, Filiale, Entfernung
 Im Laden standen die Preise auf kleinen ___ direkt unter der Ware. | Schildern | Griffen, Lampen, Tüten
-Die Münze fiel in den Schlitz und der Automat gab eine Fahrkarte ___. | aus | mit, nach, zurück
+Ich bezahlte am Automaten. Er druckte eine neue Fahrkarte und gab sie unten ___. | aus | zu, nach, ein
 Die Verkäuferin wog die Kartoffeln ab und ___ anschließend den Preis. | berechnete | belieferte, beantwortete, bereiste
 Das Paket war zu groß für den Briefschlitz. Ich musste es stattdessen am Schalter ___. | abgeben | einwerfen, falten, bügeln
 Der Besuch fiel aus. Im Kalender strich ich den ___ Termin durch. | abgesagten | bestätigten, dringenden, nachgeholten
-Ich heftete die losen Blätter mit einer ___ zusammen. | Büroklammer | Kreide, Lupe, Wasserwaage
+Die ___ hielt die losen Blätter zusammen und ließ sich wieder abziehen. | Büroklammer | Kreide, Lupe, Wasserwaage
 Am Ende des Gesprächs legte sie den Hörer ___. | auf | um, an, vor
 Für spätere Änderungen sollte man eine bearbeitbare Version der Datei ___. | speichern | löschen, schreddern, wegwerfen
 Für die Anmeldung schrieb ich meine Anschrift in das ___. | Formular | Geodreieck, Tonband, Lineal
 Zum Drucken füllte ich den kleinen Tank des Geräts mit schwarzer ___. | Tinte | Kreide, Kohle, Ölfarbe
 Beim Lesen des Kleingedruckten half mir eine ___. | Lupe | Schere, Kelle, Zange
 Als Markierung für die zuletzt gelesene Seite legte ich ein ___ ins Buch. | Lesezeichen | Postfach, Titelblatt, Registerfach
-Den mit ___ geschriebenen Text konnte ich mit einem gewöhnlichen Radiergummi spurlos wegradieren. | Bleistift | Filzstift, Füller, Kugelschreiber
+Den mit ___ geschriebenen Text konnte ich mit einem Radiergummi spurlos entfernen. | Bleistift | Filzstift, Füller, Kugelschreiber
 Die Datei war zu groß für den Anhang und ich musste sie erst ___. | verkleinern | vergrößern, umbenennen, duplizieren
 Nach dem Schwimmen trocknete sie sich mit einem ___ ab. | Handtuch | Regenschirm, Schuhanzieher, Schwimmring
 Vor dem Lauf knüpfte ich noch einmal die ___ meiner Schuhe. | Schnürsenkel | Sohlen, Absätze, Einlagen
 Der Ball prallte vom Boden ab und ___ wieder hoch. | sprang | rollte, kroch, glitt
 Beim Badminton flog der Federball über das ___. | Netz | Parkett, Handtuch, Trikot
-Zur Pulsmessung legte sie zwei Finger ans ___. | Handgelenk | Schulterblatt, Schienbein, Ohrläppchen
+Sie fühlte mit zwei Fingern ihren Puls am ___. Gleich daneben begann der Daumen. | Handgelenk | Schulterblatt, Schienbein, Ohrläppchen
 Die Tänzerin hielt sich beim Drehen an der ___ fest. | Stange | Tonspur, Atemluft, Bodenlinie
-Nach dem Training dehnte sie die ___ in ihren Waden. | Muskeln | Knochen, Nägel, Haare
+Nach dem Training dehnte sie ihre ___ mit einer Übung für die Waden. | Muskeln | Knochen, Nägel, Haare
 Auf dem steilen Weg gab mir der Wanderstock zusätzlichen ___. | Halt | Schatten, Proviant, Zeitplan
 Die Brille schützte meine Augen beim Schwimmen vor dem ___. | Chlorwasser | Straßenstaub, Schneetreiben, Kaminrauch
 Die Yogamatte rollte ich nach der Stunde wieder ___. | zusammen | hinzu, voraus, vorbei
 Die Gitarre klang zu tief und sie musste ihre Saiten neu ___. | stimmen | pflegen, zählen, erwärmen
-Der Chor sang die letzte Strophe ohne Begleitung und ganz ___. | leise | eckig, steil, trocken
-Auf dem Notenblatt stand ein Zeichen für eine Stelle ohne Ton. Es hieß ___. | Pause | Akkord, Auftakt, Dreiklang
-Der Pianist setzte sich auf den Hocker und legte die Finger auf die Tasten am ___. | Klavier | Cello, Schlagzeug, Notenpult
+Hinten im Saal war die letzte Strophe kaum zu hören. Der Chor sang besonders ___. | leise | laut, kräftig, lautstark
+Das Zeichen auf dem Notenblatt steht für eine ___. An dieser Stelle erklingt kein Ton. | Pause | Melodie, Wiederholung, Betonung
+Am ___ spielte sie mit der linken Hand tiefe Töne und mit der rechten Hand die Melodie. | Klavier | Cello, Schlagzeug, Notenpult
 Im Kino wurde der Saal dunkel und auf der Leinwand begann der ___. | Film | Vorhang, Sitzplatz, Kartenverkauf
-Für die Ausstellung hängte sie ihre gerahmten Drucke an die ___. | Wand | Deckenlampe, Türklinke, Fußleiste
+Für die Ausstellung hängte sie ihre gerahmten Drucke auf Augenhöhe an die ___. | Wand | Deckenlampe, Fußleiste, Zimmerdecke
 Die Keramikerin formte aus feuchtem ___ eine Schale. | Ton | Marmor, Glas, Eisen
 Ein Blick durchs Fernglas ließ die Vögel auf dem fernen Dach viel näher ___. | erscheinen | verschwinden, entkommen, einschlafen
 Die Gäste klatschten nach dem Konzert lange und laut ___. | Beifall | Einlass, Taktstock, Abspann
@@ -1204,26 +1204,26 @@ Nach dem langen Arbeitstag fielen mir vor ___ fast die Augen zu. | Müdigkeit | 
 Der verlegte Schlüssel steckte noch im Schloss. Sie hatte ihn endlich ___. | gefunden | verloren, verlegt, vergessen
 Er sagte den Besuch ab und bat dafür um ___. | Entschuldigung | Auskunft, Anleitung, Beifall
 Auf den bevorstehenden Ausflug freute sie sich schon seit Tagen. Vor lauter ___ plante sie sogar schon das Picknick. | Vorfreude | Langeweile, Gleichgültigkeit, Enttäuschung
-Niemand meldete sich zu Wort und es blieb im Raum eine Weile ___. | still | lärmig, lautstark, geräuschvoll
+Niemand meldete sich zu Wort und es blieb im Raum eine Weile ___. | still | laut, lebhaft, turbulent
 Das Lachen steckte alle an und hob die ___ am Tisch. | Stimmung | Tischplatte, Lautsprecherbox, Rechnung
 Für den Weg zum Bahnhof bat ich eine Passantin um ___. | Auskunft | Wechselgeld, Einlass, Unterschrift
-Das neue Regal stand endlich zusammengebaut an der Wand. Sie hatte es allein ___. | aufgebaut | versteigert, ausgeliehen, verschenkt
+Das Regal kam in Einzelteilen an. Sie schraubte alle Bretter zusammen und hat es damit ganz allein ___. | aufgebaut | abgebaut, zersägt, gestrichen
 Ich gab ihm mein Wort und hielt mein ___ ein. | Versprechen | Geständnis, Gerücht, Bedenken
-Nach dem Streit redeten wir in Ruhe miteinander. Bald ___ wir uns wieder. | vertrugen | verirrten, versteckten, verspäteten
+Nach dem Streit redeten wir in Ruhe miteinander. Wir gaben uns die Hand und ___ uns wieder. | vertrugen | verirrten, versteckten, verspäteten
 Ein kleiner ___ im Fahrradreifen ließ langsam Luft entweichen. | Riss | Fleck, Aufdruck, Farbton
-Bei leerem Akku blieb das Display des Geräts ___. | schwarz | beleuchtet, eingeschaltet, blendend hell
+Bei leerem Akku blieb das Display des Geräts ___. | schwarz | beleuchtet, eingeschaltet, weiß
 Das Fernglas beschlug beim Wechsel aus der Kälte in die warme Wohnung. Feuchtigkeit setzte sich auf den ___ ab. | Linsen | Tasten, Pedalen, Steckern
 Für Licht bei einem Stromausfall legte ich eine batteriebetriebene ___ bereit. | Taschenlampe | Gabel, Sanduhr, Fahrradklingel
 Das heiße Bügeleisen glättete die ___ im Hemd. | Falten | Knöpfe, Manschetten, Knopflöcher
 Mit dem Schraubendreher zog ich die lockere Schraube wieder ___. | fest | schief, glatt, krumm
-Die saugfähige Küchenrolle nahm die verschüttete Milch ___. | auf | vor, hin, an
+Mit dem Küchenpapier konnte ich die verschüttete Milch ___. | aufsaugen | ausgießen, aufschäumen, umfüllen
 Beim Zusammendrücken des nassen Schwamms tropfte ___ heraus. | Wasser | Kreide, Eisen, Holz
 Der Ventilator brachte die Luft im Raum in ___. | Bewegung | Ordnung, Sicherheit, Verlegenheit
 Nach dem Aufladen zog ich den Netzstecker aus der ___. | Steckdose | Fensterbank, Steckschachtel, Werkzeugkiste
 Auf dem Umschlag fehlte die ___ und deshalb wurde der Brief nicht zugestellt. | Anschrift | Überschrift, Inhaltsangabe, Bildunterschrift
 Zum Einwickeln des zerbrechlichen Glases nahm ich weiches ___. | Seidenpapier | Eisengitter, Bauholz, Steinzeug
 Das Kind hielt den Luftballon an einer dünnen ___ fest. | Schnur | Schiene, Stütze, Strebe
-Die Schaukel hing an zwei Ketten und bewegte sich vor und ___. | zurück | seitwärts, oben, hinaus
+Die Schaukel schwang abwechselnd nach vorn und wieder ___. | zurück | seitwärts, hoch, hinaus
 In der Werkstatt trug ich eine Schutzbrille gegen herumfliegende ___. | Späne | Gerüche, Geräusche, Luftzüge
 Die Uhr blieb stehen und brauchte eine neue ___. | Batterie | Quittung, Rechnung, Anleitung
 Der Papierstern sollte erst an die Fensterscheibe kommen. Der Leim musste noch ___. | trocknen | zählen, auffalten, aufblühen
@@ -1244,29 +1244,29 @@ Das Fahrrad gehört mich. | Das Fahrrad gehört mir. | Das Fahrrad gehört mein.
 Ohne meinen Brille erkenne ich die Schrift kaum. | Ohne meine Brille erkenne ich die Schrift kaum. | Ohne meinem Brille erkenne ich die Schrift kaum., Ohne meiner Brille erkenne ich die Schrift kaum., Mit meiner Brille erkenne ich die Schrift kaum.
 Die Lampe stehen neben dem Bett. | Die Lampe steht neben dem Bett. | Die Lampe stehe neben dem Bett., Die Lampe standest neben dem Bett., Die Lampe steht vor dem Bett.
 Meine Eltern fährt heute nach Hause. | Meine Eltern fahren heute nach Hause. | Meine Eltern fährst heute nach Hause., Meine Eltern fahre heute nach Hause., Meine Eltern fahren morgen nach Hause.
-Du lest heute besonders schnell. | Du liest heute besonders schnell. | Du lesen heute besonders schnell., Du leset heute besonders schnell., Du liest heute besonders langsam.
+Du lest den Aushang besonders schnell. | Du liest den Aushang besonders schnell. | Du lesen den Aushang besonders schnell., Du lest den Aushang besonders langsam., Du liest den Aushang besonders langsam.
 Wir nehmt die nächste Abfahrt. | Wir nehmen die nächste Abfahrt. | Wir nimmt die nächste Abfahrt., Wir nehme die nächste Abfahrt., Wir nehmen die letzte Abfahrt.
 Das Fenster klappern bei starkem Wind. | Das Fenster klappert bei starkem Wind. | Das Fenster klappere bei starkem Wind., Das Fenster klapperst bei starkem Wind., Das Fenster klappert bei leichtem Wind.
 Ihr wissen den Weg schon. | Ihr wisst den Weg schon. | Ihr weiß den Weg schon., Ihr weißt den Weg schon., Ihr wisst den Weg noch nicht.
 Die Amsel sitzen auf dem Zaun. | Die Amsel sitzt auf dem Zaun. | Die Amsel sitze auf dem Zaun., Die Amsel sitzst auf dem Zaun., Die Amsel sitzt unter dem Zaun.
-Ich schließt heute das Büro ab. | Ich schließe heute das Büro ab. | Ich schließen heute das Büro ab., Ich schließtete heute das Büro ab., Ich schließe heute die Werkstatt ab.
+Ich schließt heute das Büro ab. | Ich schließe heute das Büro ab. | Ich schließen heute das Büro ab., Ich schließst heute das Büro ab., Ich schließe heute die Werkstatt ab.
 Die beiden Fahrräder passt in den Aufzug. | Die beiden Fahrräder passen in den Aufzug. | Die beiden Fahrräder passest in den Aufzug., Die beiden Fahrräder passe in den Aufzug., Die beiden Fahrräder passen in die Garage.
 Der Hund laufst hinter dem Ball her. | Der Hund läuft hinter dem Ball her. | Der Hund laufe hinter dem Ball her., Der Hund laufen hinter dem Ball her., Der Hund läuft hinter der Katze her.
 Ich habe gestern früh aufgestanden. | Ich bin gestern früh aufgestanden. | Ich ist gestern früh aufgestanden., Ich bist gestern früh aufgestanden., Ich bin gestern spät aufgestanden.
 Der Zug hat pünktlich angekommen. | Der Zug ist pünktlich angekommen. | Der Zug sind pünktlich angekommen., Der Zug hast pünktlich angekommen., Der Zug ist zu spät angekommen.
 Sie ist die Pflanzen gegossen. | Sie hat die Pflanzen gegossen. | Sie hast die Pflanzen gegossen., Sie seid die Pflanzen gegossen., Sie hat die Pflanzen umgetopft.
 Wir haben am See geblieben. | Wir sind am See geblieben. | Wir seid am See geblieben., Wir ist am See geblieben., Wir sind am Meer geblieben.
-Ich habe den Schlüssel bereits findete. | Ich habe den Schlüssel bereits gefunden. | Ich habe den Schlüssel bereits gefindet., Ich habe den Schlüssel bereits gefinden., Ich habe den Schlüssel bereits versteckt.
+Ich habe den Schlüssel bereits gefindet. | Ich habe den Schlüssel bereits gefunden. | Ich habe den Schlüssel bereits finden., Ich habe den Schlüssel bereits gefinden., Ich habe den Schlüssel bereits versteckt.
 Du hast den Text falsch abschreibt. | Du hast den Text falsch abgeschrieben. | Du hast den Text falsch abschrieb., Du hast den Text falsch abgegeschreibt., Du hast den Text richtig abgeschrieben.
-Er hat das Fenster geöffnen. | Er hat das Fenster geöffnet. | Er hat das Fenster geöffnest., Er hat das Fenster öffnet., Er hat das Fenster geschlossen.
-Die Katze ist unter das Bett gekrichte. | Die Katze ist unter das Bett gekrochen. | Die Katze ist unter das Bett gekriechen., Die Katze ist unter das Bett kriecht., Die Katze ist unter das Sofa gekrochen.
+Er hat das Fenster öffnen. | Er hat das Fenster geöffnet. | Er hat das Fenster öffnete., Er hat das Fenster öffnet., Er hat das Fenster geschlossen.
+Die Katze ist unter das Bett gekriecht. | Die Katze ist unter das Bett gekrochen. | Die Katze ist unter das Bett gekriechen., Die Katze ist unter das Bett kriecht., Die Katze ist unter das Sofa gekrochen.
 Ihr hast den Boden gewischt. | Ihr habt den Boden gewischt. | Ihr hat den Boden gewischt., Ihr habe den Boden gewischt., Ihr habt den Boden gefegt.
-Ich habte gestern genug Zeit. | Ich hatte gestern genug Zeit. | Ich hattet gestern genug Zeit., Ich hastete gestern genug Zeit., Ich hatte gestern keine Zeit.
+Ich hatten gestern genug Zeit. | Ich hatte gestern genug Zeit. | Ich hattet gestern genug Zeit., Ich hast gestern genug Zeit., Ich hatte gestern keine Zeit.
 Am Samstag ich kaufe frisches Gemüse. | Am Samstag kaufe ich frisches Gemüse. | Am Samstag frisches Gemüse kaufe ich., Am Samstag ich frisches Gemüse kaufe., Am Sonntag kaufe ich frisches Gemüse.
 Heute Abend wir räumen den Keller auf. | Heute Abend räumen wir den Keller auf. | Heute Abend aufräumen wir den Keller., Heute Abend den Keller wir räumen auf., Heute Abend räumen wir die Küche auf.
 Nach der Pause die Gruppe geht weiter. | Nach der Pause geht die Gruppe weiter. | Nach der Pause weitergeht die Gruppe., Nach der Pause die Gruppe weitergeht., Vor der Pause geht die Gruppe weiter.
-Im Sommer ich fahre oft ans Meer. | Im Sommer fahre ich oft ans Meer. | Im Sommer ans Meer ich oft fahre., Im Sommer fahre ich oft an das Meer morgen., Im Winter fahre ich oft ans Meer.
-Vielleicht das Paket kommt heute noch. | Vielleicht kommt das Paket heute noch. | Vielleicht das Paket heute noch kommt., Vielleicht kommt heute noch., Vielleicht kommt das Paket erst morgen.
+Im Sommer ich fahre oft ans Meer. | Im Sommer fahre ich oft ans Meer. | Im Sommer ans Meer ich oft fahre., Im Sommer fahren ich oft ans Meer., Im Winter fahre ich oft ans Meer.
+Vielleicht das Paket kommt heute noch. | Vielleicht kommt das Paket heute noch. | Vielleicht das Paket heute noch kommt., Vielleicht kommen das Paket heute noch., Vielleicht kommt das Paket erst morgen.
 Auf dem Regal die Bücher stehen in zwei Reihen. | Auf dem Regal stehen die Bücher in zwei Reihen. | Auf dem Regal in zwei Reihen die Bücher stehen., Auf dem Regal stehen die Bücher zwei in Reihen., Auf dem Regal stehen die Bücher in einer Reihe.
 Deshalb ich nehme lieber den späteren Bus. | Deshalb nehme ich lieber den späteren Bus. | Deshalb den späteren Bus ich lieber nehme., Deshalb ich lieber den späteren Bus nehme., Deshalb nehme ich lieber den früheren Bus.
 Vor dem Frühstück wir lüften alle Zimmer. | Vor dem Frühstück lüften wir alle Zimmer. | Vor dem Frühstück alle Zimmer wir lüften., Vor dem Frühstück wir alle Zimmer lüften., Nach dem Frühstück lüften wir alle Zimmer.
@@ -1289,7 +1289,7 @@ An der Decke hängen drei alte Lampe. | An der Decke hängen drei alte Lampen. |
 Die beiden Buch sind ausgeliehen. | Die beiden Bücher sind ausgeliehen. | Die beiden Buchens sind ausgeliehen., Die beiden Büchern sind ausgeliehen., Die beiden Hefte sind ausgeliehen.
 Aus den blauen Tasse trinken wir Tee. | Aus den blauen Tassen trinken wir Tee. | Aus den blauen Tasses trinken wir Tee., Aus den blauen Tassern trinken wir Tee., Aus den weißen Tassen trinken wir Tee.
 Zwischen den Häuser führt ein Weg zum Park. | Zwischen den Häusern führt ein Weg zum Park. | Zwischen den Häusers führt ein Weg zum Park., Zwischen den Hauses führt ein Weg zum Park., Hinter den Häusern führt ein Weg zum Park.
-Auf diesen Banke ist noch Platz. | Auf diesen Bänken ist noch Platz. | Auf diesen Bänkes ist noch Platz., Auf diesen Bankens ist noch Platz., Auf diesen Stühlen ist noch Platz.
+Auf diesen Stühle ist noch Platz. | Auf diesen Stühlen ist noch Platz. | Auf diese Stühlen ist noch Platz., Auf dieser Stühlen ist noch Platz., Auf diesen Bänken ist noch Platz.
 Im Garten stehen mehrere Baumen. | Im Garten stehen mehrere Bäume. | Im Garten stehen mehrere Baumes., Im Garten stehen mehrere Bäumer., Im Garten stehen mehrere Büsche.
 Im Flur stehen zwei Schrank nebeneinander. | Im Flur stehen zwei Schränke nebeneinander. | Im Flur stehen zwei Schrankes nebeneinander., Im Flur stehen zwei Schränken nebeneinander., Im Wohnzimmer stehen zwei Schränke nebeneinander.
 Ich kann morgen länger schläft. | Ich kann morgen länger schlafen. | Ich kann morgen länger geschlafen., Ich kann morgen länger schlief., Ich kann heute länger schlafen.
@@ -1300,21 +1300,21 @@ Du sollst bitte die Tür schließenst. | Du sollst bitte die Tür schließen. | 
 Ihr könnt die Stunde im Hof verbracht. | Ihr könnt die Stunde im Hof verbringen. | Ihr könnt die Stunde im Hof verbrachten., Ihr könnt die Stunde im Hof verbringt., Ihr könnt die Stunde im Garten verbringen.
 Ich möchte die Hose anprobiert. | Ich möchte die Hose anprobieren. | Ich möchte die Hose anprobierte., Ich möchte die Hose anprobierst., Ich möchte die Hose umtauschen.
 Wir müssen auf den Ersatzbus gewartet. | Wir müssen auf den Ersatzbus warten. | Wir müssen auf den Ersatzbus warteten., Wir müssen auf den Ersatzbus wartet., Wir müssen auf den Zug warten.
-Er kann das Fenster allein zugezogen. | Er kann das Fenster allein zuziehen. | Er kann das Fenster allein zuzog., Er kann das Fenster allein zuzieht., Er kann das Fenster allein öffnen.
-Dieses Stück Stoff darf noch nicht trocknet. | Dieses Stück Stoff darf noch nicht trocknen. | Dieses Stück Stoff darf noch nicht getrocknet., Dieses Stück Stoff darf noch nicht trocknete., Dieses Stück Stoff darf schon trocknen.
-Du gieße die Blumen jeden Morgen. | Du gießt die Blumen jeden Morgen. | Du gießen die Blumen jeden Morgen., Du gießestet die Blumen jeden Morgen., Du gießt die Blumen jeden Abend.
-Du schlaft in letzter Zeit besser. | Du schläfst in letzter Zeit besser. | Du schläft in letzter Zeit besser., Du schlafe in letzter Zeit besser., Du schläfst in letzter Zeit schlechter.
-Er tragst heute einen blauen Pullover. | Er trägt heute einen blauen Pullover. | Er tragen heute einen blauen Pullover., Er trägst heute einen blauen Pullover., Er trägt heute einen grünen Pullover.
-Du spricht am Telefon sehr leise. | Du sprichst am Telefon sehr leise. | Du spreche am Telefon sehr leise., Du sprechen am Telefon sehr leise., Du sprichst am Telefon sehr laut.
-Du vergisstet ständig den Schirm. | Du vergisst ständig den Schirm. | Du vergessen ständig den Schirm., Du vergesse ständig den Schirm., Du vergisst ständig den Schlüssel.
-Der Aufzug hältst im dritten Stock. | Der Aufzug hält im dritten Stock. | Der Aufzug halten im dritten Stock., Der Aufzug haltet im dritten Stock., Der Aufzug hält im zweiten Stock.
-Du hilft heute in der Küche. | Du hilfst heute in der Küche. | Du helfen heute in der Küche., Du helfe heute in der Küche., Du hilfst heute im Garten.
-Der Kollege lest die Nachricht. | Der Kollege liest die Nachricht. | Der Kollege lesen die Nachricht., Der Kollege lasen die Nachricht., Der Kollege löscht die Nachricht.
-Du wascht dir zuerst die Hände. | Du wäschst dir zuerst die Hände. | Du wäscht dir zuerst die Hände., Du waschen dir zuerst die Hände., Du wäschst dir zuerst das Gesicht.
-Die Nachbarin laden uns morgen zum Essen ein. | Die Nachbarin lädt uns morgen zum Essen ein. | Die Nachbarin lädst uns morgen zum Essen ein., Die Nachbarin ladest uns morgen zum Essen ein., Die Nachbarin lädt uns morgen zum Frühstück ein.
+Er kann den Vorhang allein zugezogen. | Er kann den Vorhang allein zuziehen. | Er kann den Vorhang allein zuzog., Er kann den Vorhang allein zuzieht., Er kann den Vorhang allein aufziehen.
+Der Klebstoff muss über Nacht trocknet. | Der Klebstoff muss über Nacht trocknen. | Der Klebstoff muss über Nacht getrocknet., Der Klebstoff muss über Nacht trocknete., Der Klebstoff muss nur eine Stunde trocknen.
+Wir haben uns an den Lärm gewöhnen. | Wir haben uns an den Lärm gewöhnt. | Wir haben uns an den Lärm gewöhntest., Wir haben sich an den Lärm gewöhnt., Wir haben uns nie an den Lärm gewöhnt.
+Ihr habt euch auf den Spaziergang freut. | Ihr habt euch auf den Spaziergang gefreut. | Ihr habt euch auf den Spaziergang freuen., Ihr habt sich auf den Spaziergang gefreut., Ihr habt euch auf das Picknick gefreut.
+Der Kurs fängt morgen um neun Uhr. | Der Kurs fängt morgen um neun Uhr an. | Der Kurs anfangen morgen um neun Uhr., Der Kurs fangen morgen um neun Uhr an., Der Kurs fängt morgen um zehn Uhr an.
+Sie erinnert ihr an den ersten Tag im Kurs. | Sie erinnert sich an den ersten Tag im Kurs. | Sie erinnert ihrer an den ersten Tag im Kurs., Sie erinnerst sich an den ersten Tag im Kurs., Sie erinnert sich an den letzten Tag im Kurs.
+Ich bin heute zu Fuß zur Arbeit gehen. | Ich bin heute zu Fuß zur Arbeit gegangen. | Ich habe heute zu Fuß zur Arbeit gegangen., Ich bin heute zu Fuß zur Arbeit gegeht., Ich bin heute mit dem Fahrrad zur Arbeit gefahren.
+Wir haben die Tische am Abend abgeräumen. | Wir haben die Tische am Abend abgeräumt. | Wir haben die Tische am Abend abräumt., Wir haben die Tische am Abend räumte ab., Wir haben die Tische am Mittag abgeräumt.
+Ich interessiere mich an alte Landkarten. | Ich interessiere mich für alte Landkarten. | Ich interessiere mich bei alte Landkarten., Ich interessiere mir für alte Landkarten., Ich interessiere mich für alte Stadtpläne.
+Beim Umzug hat der Nachbar uns gehelft. | Beim Umzug hat der Nachbar uns geholfen. | Beim Umzug hat der Nachbar uns helfen., Beim Umzug hat der Nachbar uns half., Beim Umzug hat unsere Nachbarin uns geholfen.
+Ihr putzt sich nach dem Essen die Zähne. | Ihr putzt euch nach dem Essen die Zähne. | Ihr putzt euer nach dem Essen die Zähne., Ihr putzt ihr nach dem Essen die Zähne geputzt., Ihr putzt euch vor dem Essen die Zähne.
+Ich freue mir auf deinen Besuch. | Ich freue mich auf deinen Besuch. | Ich freue ich auf deinen Besuch., Ich freuen mich auf deinen Besuch., Ich freue mich auf ihren Besuch.
 Diese Kiste ist leichter als der alte Kiste. | Diese Kiste ist leichter als die alte Kiste. | Diese Kiste ist leichter als dem alte Kiste., Diese Kiste ist leichter als den alte Kiste., Diese Kiste ist schwerer als die alte Kiste.
-An Regentagen ist dieser Weg rutschiger wie der gepflasterte Weg. | An Regentagen ist dieser Weg rutschiger als der gepflasterte Weg. | An Regentagen ist dieser Weg rutschiger wenn der gepflasterte Weg., An Regentagen ist dieser Weg rutschiger so der gepflasterte Weg., An Regentagen ist dieser Weg genauso rutschig wie der gepflasterte Weg.
-Der Treffpunkt liegt näher am Bahnhof als den Park. | Der Treffpunkt liegt näher am Bahnhof als der Park. | Der Treffpunkt liegt näher am Bahnhof als dem Park., Der Treffpunkt liegt näher am Bahnhof als des Parks., Der Treffpunkt liegt weiter vom Bahnhof entfernt als der Park.
+An Regentagen ist dieser Weg viel rutschig als der gepflasterte Weg. | An Regentagen ist dieser Weg viel rutschiger als der gepflasterte Weg. | An Regentagen ist dieser Weg viel rutschigere als der gepflasterte Weg., An Regentagen ist dieser Weg viel rutschigsten als der gepflasterte Weg., An Regentagen ist dieser Weg genauso rutschig wie der gepflasterte Weg.
+Die Birnen sind reifer als den Äpfel. | Die Birnen sind reifer als die Äpfel. | Die Birnen sind reifer als das Äpfel., Die Birnen sind reifer als dem Äpfel., Die Äpfel sind reifer als die Birnen.
 Von allen Läden am Platz bleibt die Bäckerei zu längsten offen. | Von allen Läden am Platz bleibt die Bäckerei am längsten offen. | Von allen Läden am Platz bleibt die Bäckerei im längsten offen., Von allen Läden am Platz bleibt die Bäckerei für längsten offen., Von allen Läden am Platz bleibt die Bäckerei am kürzesten offen.
 Der zweite Film war viel lustiger als den ersten. | Der zweite Film war viel lustiger als der erste. | Der zweite Film war viel lustiger als dem ersten., Der zweite Film war viel lustiger als die erste., Der zweite Film war viel trauriger als der erste.
 Der Rollkoffer ist genauso breit als der Schrank. | Der Rollkoffer ist genauso breit wie der Schrank. | Der Rollkoffer ist genauso breit dass der Schrank., Der Rollkoffer ist genauso breit je der Schrank., Der Rollkoffer ist breiter als der Schrank.
@@ -1338,7 +1338,7 @@ Die Kante des Dach wirft einen langen Schatten. | Die Kante des Dachs wirft eine
 Der Eingang die Halle liegt um die Ecke. | Der Eingang der Halle liegt um die Ecke. | Der Eingang den Halle liegt um die Ecke., Der Eingang des Halle liegt um die Ecke., Der Ausgang der Halle liegt um die Ecke.
 Ich habe während die Pause einen Apfel gegessen. | Ich habe während der Pause einen Apfel gegessen. | Ich habe während den Pause einen Apfel gegessen., Ich habe während des Pause einen Apfel gegessen., Ich habe nach der Pause einen Apfel gegessen.
 Vor Beginn des Konzert war der Saal fast leer. | Vor Beginn des Konzerts war der Saal fast leer. | Vor Beginn des Konzerten war der Saal fast leer., Vor Beginn des Konzerte war der Saal fast leer., Vor Beginn des Konzerts war der Saal fast voll.
-Der Duft frisch gebackenen Brote zog durch den Flur. | Der Duft frisch gebackener Brote zog durch den Flur. | Der Duft frisch gebackene Brote zog durch den Flur., Der Duft frisch gebackenes Brote zog durch den Flur., Der Duft frisch gebackener Brote zog durch die Küche.
+Der Duft des frisch gebackenem Brotes zog durch den Flur. | Der Duft des frisch gebackenen Brotes zog durch den Flur. | Der Duft des frisch gebackene Brotes zog durch den Flur., Der Duft des frisch gebackener Brotes zog durch den Flur., Der Duft des frisch gebackenen Brotes zog durch die Küche.
 Die Farbe des frisch gestrichene Zauns gefällt mir. | Die Farbe des frisch gestrichenen Zauns gefällt mir. | Die Farbe des frisch gestrichener Zauns gefällt mir., Die Farbe des frisch gestrichenem Zauns gefällt mir., Die Farbe des frisch gestrichenen Zauns gefällt mir gar nicht.
 Am Rand der neu Beete stehen niedrige Steine. | Am Rand der neuen Beete stehen niedrige Steine. | Am Rand der neues Beete stehen niedrige Steine., Am Rand der neuem Beete stehen niedrige Steine., Am Rand der neuen Beete stehen hohe Steine.
 Die Rückseite meines Schreibtisch ist aus dünnem Holz. | Die Rückseite meines Schreibtischs ist aus dünnem Holz. | Die Rückseite meines Schreibtischen ist aus dünnem Holz., Die Rückseite meines Schreibtische ist aus dünnem Holz., Die Rückseite meines Schreibtischs ist aus Metall.
@@ -2269,25 +2269,25 @@ Stücke vom Baum: zweig, rinde, ast, wurzelholz
 Zum Wäschetrocknen im Freien: wäscheleine, wäscheklammer, wäscheständer, wäschespinne
 Schnecken mit Gehäuse: napfschnecke, turmschnecke, deckelschnecke, tellerschnecke
 
-Tasten mit Funktion: leertaste, eingabetaste, umschalttaste, fluchttaste
+Tasten zum Schreiben: leertaste, eingabetaste, umschalttaste, löschtaste
 Alte Schreibgeräte: gänsefeder, griffel, schilfrohr, stahlfeder
-Deutschschweizer Kantonshauptorte: aarau, frauenfeld, herisau, altdorf
+Kantonshauptorte der Deutschschweiz: aarau, frauenfeld, herisau, altdorf
 Einheiten für Masse: gramm, pfund, karat, tonne
 
 Silben beim Solmisieren: do, re, mi, fa
-Körpermaße als Längenmaß: fingerbreite, handspanne, elle, schrittlänge
+Längen nach Körpermaßen: fingerbreite, handspanne, elle, schrittlänge
 Bekannte Zitrusfrüchte: mandarine, orange, zitrone, pomelo
 Reimt sich auf Nacht: acht, bedacht, pracht, sacht
 
-Formen ohne Ecken: kreis, ellipse, oval, ring
+Ebene Formen ohne Ecken: kreis, ellipse, oval, kreisring
 Arbeiten mit einer Nadel: nähen, sticken, stopfen, heften
-Klassische Malgründe: leinwand, holztafel, papyrus, pergament
+Historische Malgründe: leinwand, holztafel, papyrus, pergament
 Städte im Ruhrgebiet: essen, bochum, herne, witten
 
-Verben für vorsichtige Fortbewegung: schleichen, pirschen, vortasten, balancieren
-Einheiten für Zeit: sekunde, minute, stunde, tag
+Sich vorsichtig fortbewegen: schleichen, pirschen, vortasten, balancieren
+Uhren für besondere Funktionen: stoppuhr, eieruhr, wecker, schachuhr
 Blechbläser im Orchester: trompete, posaune, tuba, waldhorn
-Gegenden mit Dünen: sahara, gobi, namib, atacama
+Große trockene Wüsten: sahara, gobi, namib, atacama
 
 Farbtöne von Blau: kobaltblau, himmelblau, ultramarin, indigo
 Ausdrücke für Freude: jubel, entzücken, wonne, vergnügen
@@ -2295,28 +2295,28 @@ Analoge Fotomedien: dia, filmrolle, fotoplatte, fotonegativ
 Städte am Neckar: stuttgart, heilbronn, tübingen, heidelberg
 
 Wörter mit zer-: zerlegen, zerbröseln, zerdrücken, zersägen
-Lichtquellen vor dem Strom: kienspan, talglicht, öllampe, gaslaterne
+Historische künstliche Lichtquellen: kienspan, talglicht, öllampe, gaslaterne
 Gewürze der indischen Küche: kurkuma, kreuzkümmel, koriander, kardamom
-Tierlaute von Vögeln: krächzen, zwitschern, gurren, schnattern
+Laute von Vögeln: krächzen, zwitschern, gurren, schnattern
 
-Kugelige Formen im Alltag: murmel, pingpongball, bowlingkugel, erdglobus
-Schnittwerkzeuge im Garten: astschere, baumsäge, hippe, heckenschere
+Kugelige Dinge im Alltag: murmel, gummiball, bowlingkugel, globus
+Schnittwerkzeuge im Garten: astschere, baumsäge, rasenschere, heckenschere
 Berge und Höhen im Harz: brocken, wurmberg, achtermann, bruchberg
 Gefühle der Anspannung: nervosität, unruhe, bammel, beklemmung
 
-Rechenzeichen beim Vorlesen: plus, minus, mal, geteilt
-Geschirr zum Trinken: tasse, becher, kelch, krug
-Veranstaltungen mit Marktständen: adventsmarkt, kirmes, dult, jahrmarkt
+Wörter mit Endung fach: dreifach, vielfach, neunfach, mehrfach
+Gefäße zum Servieren: tasse, schüssel, schale, krug
+Angebote auf dem Jahrmarkt: riesenrad, losbude, karussell, entenangeln
 Teile einer Spieluhr: federwerk, walze, stifte, tonkamm
 
-Papier lässt sich so bearbeiten: falten, lochen, schneiden, knüllen
+Papier von Hand bearbeiten: falten, lochen, schneiden, knüllen
 Häufige Gesteine im Hausbau: sandstein, granit, schiefer, kalkstein
 Städte auf Rügen: bergen, sassnitz, garz, putbus
 Wörter mit wieder-: wiedersehen, wiederkommen, wiederholen, wiederfinden
 
-Stücke vom Blech: bienenstich, streuselkuchen, pflaumenkuchen, butterkuchen
+Kuchen vom Blech: bienenstich, streuselkuchen, pflaumenkuchen, butterkuchen
 Geräte zum Wiegen: briefwaage, personenwaage, küchenwaage, federwaage
-Gebrochene Linien im Alltag: zickzack, blitzsymbol, sägezahn, treppenprofil
+Dinge mit Zickzackform: blitzsymbol, sägezahn, zickzacklitze, zackenborte
 Verben fürs Hören: lauschen, horchen, zuhören, hinhören
 
 Vier bekannte Edelmetalle: gold, silber, platin, palladium
@@ -2324,140 +2324,140 @@ Wörter mit ur-: urwald, urzeit, urgestein, urform
 Bildkarten und Ass: ass, könig, dame, bube
 Wetter mit gefrorenem Wasser: schneefall, eisregen, hagel, graupel
 
-Küchenmaße im Rezept: esslöffel, teelöffel, messerspitze, prise
-Reimt sich auf Stein: bein, schrein, schein, klein
-Bekannte Ostfriesische Inseln: juist, borkum, norderney, spiekeroog
+Zutaten für Gewürzzucker: vanille, kardamom, zimt, tonkabohne
+Reim auf Stein: bein, schrein, schein, klein
+Ostfriesische Inseln: juist, borkum, norderney, spiekeroog
 Notenwerte im Takt: ganze, halbe, viertel, achtel
 
-Wörter für Enttäuschung: enttäuschung, ernüchterung, desillusion, frust
-Outdoor-Spiele mit Kugeln: boßeln, pétanque, murmelspiel, boccia
-Werkzeuge für Schrauben: inbusschlüssel, bitsatz, ratsche, bitadapter
-Stoffe für Regenkleidung: gummi, wachstuch, nylon, polyurethan
+Wörter für Enttäuschung: enttäuschung, ernüchterung, frust, desillusion
+Kugelspiele im Freien: boßeln, pétanque, murmelspiel, boccia
+Werkzeuge für Schrauben: stiftschlüssel, bitsatz, ratsche, bitadapter
+Materialien für Regenkleidung: gummi, wachstuch, nylon, polyurethan
 
-Wörter für Oberflächen: glatt, rau, samtig, körnig
-Geldaufbewahrung zu Hause: sparstrumpf, sparschwein, geldkassette, sparbüchse
+Eigenschaften von Oberflächen: glatt, rau, samtig, körnig
+Geld daheim aufbewahren: sparstrumpf, sparschwein, geldkassette, sparbüchse
 Reimt sich auf Tisch: fisch, frisch, wisch, misch
-Gewässer in Wien: donau, wienfluss, liesing, donaukanal
+Fließgewässer in Wien: donau, wienfluss, liesing, donaukanal
 
-Handgriffe beim Paddeln: eintauchen, durchziehen, ausheben, umsetzen
+Schritte beim Ruderschlag: eintauchen, durchziehen, ausheben, vorrollen
 Bilder aus Einzelteilen: collage, mosaik, intarsie, fotomontage
 Instrumente mit Balg: akkordeon, bandoneon, konzertina, harmonium
 Städte in Thüringen: erfurt, sömmerda, weimar, gotha
 
 Kartenfarben im Skat: kreuz, pik, herz, karo
 Textilfasern aus Tierhaaren: kaschmir, mohair, alpaka, angora
-Klopflaute im Alltag: pochen, hämmern, trommeln, poltern
+Verben für Klopfgeräusche: pochen, hämmern, trommeln, poltern
 Wörter mit miss-: missachten, misslingen, missverstehen, missbilligen
 
 Runde Haushaltsbehälter: dose, eimer, topf, fass
 Tiere im und am Watt: wattwurm, strandkrabbe, möwe, herzmuschel
-Verben für schnelle Fußwege: rennen, sprinten, flitzen, spurten
-Malwerkzeug für Flächen: flachpinsel, schwamm, spachtel, farbrolle
+Sich zu Fuß beeilen: rennen, sprinten, flitzen, spurten
+Malwerkzeug für Flächen: flachpinsel, schwamm, malerspachtel, farbrolle
 
 Brauntöne nach Lebensmitteln: zimtbraun, kakaobraun, mokkabraun, karamellbraun
 Bauteile am Fahrrad: tretlager, schaltwerk, sattelstütze, lenker
 Wörter mit -heit: schönheit, freiheit, wahrheit, klarheit
 Gerichte aus Österreich: kasnocken, tafelspitz, kaiserschmarrn, mohnnudeln
 
-Alte Geräte für Musik: grammophon, walzenklavier, drehorgel, tonbandgerät
+Historische Musikgeräte: grammophon, walzenklavier, drehorgel, tonbandgerät
 Gefühle nach einem Fehler: scham, reue, zerknirschung, schuldgefühl
-Formen mit vier Seiten: quadrat, rechteck, trapez, raute
-Boten durch die Zeit: postreiter, brieftaube, laufbote, fahrradkurier
+Maße in der Geometrie: umfang, flächeninhalt, volumen, winkelmaß
+Zustellung vor der E-Mail: postreiter, brieftaube, laufbote, fahrradkurier
 
-Gängige Himmelsrichtungen: norden, osten, süden, westen
+Vier Haupthimmelsrichtungen: norden, osten, süden, westen
 Gemüse mit essbaren Wurzeln: karotte, pastinake, rettich, schwarzwurzel
 Wörter mit -nis: erlebnis, ergebnis, gedächtnis, geheimnis
 Geräusche im Bach: gluckern, plätschern, sprudeln, rauschen
 
-Jahreszeiten im Kalender: frühling, sommer, herbst, winter
-Räume zum Wohnen: wohnzimmer, schlafzimmer, arbeitszimmer, kinderzimmer
+Monate mit 30 Tagen: april, juni, september, november
+Zimmer in einer Wohnung: wohnzimmer, schlafzimmer, arbeitszimmer, kinderzimmer
 Streichinstrumente im Sinfonieorchester: violine, bratsche, cello, kontrabass
 Stellenwerte im Dezimalsystem: einer, zehner, hunderter, tausender
 
 Blattsalate in der Küche: kopfsalat, endivie, radicchio, feldsalat
-Befestigung ohne Kleber: dübel, niete, schraube, splint
+Befestigungsmittel ohne Klebstoff: dübel, niete, schraube, splint
 Reimt sich auf Wand: band, hand, land, stand
 Kantone am Vierwaldstättersee: uri, schwyz, luzern, nidwalden
 
 Geometrische Begriffe am Würfel: ecke, kante, fläche, diagonale
-Süßspeisen mit Quark: quarkkeulchen, käsekuchen, quarkspeise, quarkbällchen
+Süßspeisen mit Quark: quarkkeulchen, quarkknödel, quarkspeise, quarkbällchen
 Tiergeräusche an Sommerabenden: zirpen, summen, quaken, brummen
 Länder mit deutscher Amtssprache: deutschland, österreich, schweiz, liechtenstein
 
-Süßes aus der Schweiz: meringue, nusstorte, biberli, vermicelles
+Süßes aus der Schweiz: brunsli, nusstorte, biberli, vermicelles
 Wörter mit un-: ungerade, unlesbar, unsichtbar, unendlich
-Werkzeuge in der Schneiderei: stoffschere, fingerhut, trenner, maßband
+Zubehör zum Nähen: stoffschere, fingerhut, nahttrenner, maßband
 Rechteckige Dinge im Alltag: tablet, fensterscheibe, zeitung, schreibblock
 
 Begriffe zur Mehrstimmigkeit: kanon, choralsatz, gegenstimme, fugato
-Verben fürs Schweben: schweben, gleiten, dahintreiben, segeln
-Manuelle Küchenhelfer zum Zerkleinern: schneebesen, handquirl, mörser, passiermühle
+Ohne Flügelschlag in der Luft: schweben, gleiten, dahintreiben, segeln
+Kräuter und Gewürze zerkleinern: mörser, gewürzmühle, wiegemesser, kräuterschere
 Reimt sich auf Haus: maus, laus, graus, schmaus
 
-Materialien für Münzen: kupfer, nickel, messing, neusilber
+Metalle in Münzen: kupfer, nickel, messing, neusilber
 Blühende Hecken im Garten: forsythie, flieder, schlehe, weißdorn
 Wörter mit über-: überfahren, übersehen, überhören, überlesen
-Gesellschaftstänze aus vier Stilen: walzer, polka, tango, foxtrott
+Bekannte Paartänze: walzer, polka, tango, foxtrott
 
-Spiele mit einem Spielfeld: völkerball, badminton, volleyball, basketball
-Schattierungen von Rot: karminrot, weinrot, zinnoberrot, ziegelrot
-Verben für sanftes Garen: aufkochen, köcheln, simmern, garziehen
-Geräte mit Kurbel: nudelmaschine, salatschleuder, winde, kaffeemühle
+In der Sporthalle: völkerball, badminton, volleyball, basketball
+Schattierungen von Rot: karminrot, korallenrot, zinnoberrot, ziegelrot
+Verben für sanftes Garen: dünsten, köcheln, simmern, garziehen
+Küchengeräte mit Kurbel: nudelmaschine, fleischwolf, handquirl, kaffeemühle
 
 Schichten eines Gemäldes: grundierung, untermalung, lasur, firnis
-Fließende Gewässer nach Größe: rinnsal, bach, fluss, strom
+Fließgewässer nach Größenordnung: rinnsal, bach, fluss, strom
 Wörter mit vor-: vorbeugen, vorschlagen, vorlesen, vortäuschen
 Geräusche an der Tür: klingeln, quietschen, knarzen, klopfen
 
 Primzahlen über zehn: elf, dreizehn, siebzehn, neunzehn
 Orte im Berner Oberland: spiez, kandersteg, adelboden, interlaken
 Klassische Zeichenmittel auf Papier: bleistift, tintenfeder, kohle, kreide
-Verben fürs Aufwärtsschauen: aufblicken, aufschauen, hinaufblicken, hochschauen
+Nach oben schauen: aufblicken, aufschauen, hinaufblicken, hochschauen
 
-Pflanzenfasern für Kleidung: baumwolle, leinen, hanf, ramie
+Pflanzliche Fasern für Kleidung: baumwolle, flachs, hanf, ramie
 Wörter auf -sam: einsam, sparsam, langsam, wachsam
 Orte für Ausstellungen: galerie, museum, kunsthalle, pavillon
-Gerichte mit geschichtetem Teig: baklava, strudel, croissant, lasagne
+Gebäck aus Blätterteig: palmiers, apfeltasche, schweinsohr, schaumrolle
 
-Geräusche beim Lachen: glucksen, kichern, prusten, schnauben
+Lautäußerungen beim Lachen: glucksen, kichern, prusten, wiehern
 Werkzeuge für runde Löcher: lochsäge, locheisen, bohrer, lochzange
-Städte in der Westschweiz: genf, lausanne, neuenburg, yverdon
-Weiche Knetmassen zum Formen: ton, plastilin, salzteig, modellierwachs
+Städte in der Westschweiz: genf, lausanne, neuenburg, freiburg
+Massen zum Modellieren: ton, knetmasse, salzteig, modellierwachs
 
-Bewegungen auf glattem Boden: rutschen, schlittern, schlingern, ausgleiten
+Unkontrolliert ins Rutschen geraten: schlittern, ausrutschen, wegrutschen, ausgleiten
 Teile einer Geige: steg, wirbel, griffbrett, schnecke
-Gebackene Ringe: ringkrapfen, bagel, donut, spritzring
+Ringförmiges Gebäck: ringkrapfen, bagel, donut, spritzring
 Reimt sich auf Licht: dicht, sicht, nicht, schlicht
 
-Drehende Bewegungen: rotieren, kreiseln, trudeln, wirbeln
-Schweizer Seen mit Alpenblick: thunersee, brienzersee, walensee, zugersee
-Werkzeuge alter Setzereien: winkelhaken, setzkasten, ahle, pinzette
+Sich um sich drehen: rotieren, kreiseln, trudeln, wirbeln
+Schweizer Seen am Alpenrand: thunersee, brienzersee, walensee, zugersee
+Zubehör im Bleisatz: winkelhaken, setzkasten, setzlinie, reglette
 Wörter mit mit-: mitlaufen, mitreden, mitlesen, mitspielen
 
-Bräuche zu Silvester: countdown, feuerwerk, wachsgießen, glücksklee
-Dunkle Töne beim Zeichnen: anthrazit, graphitgrau, tiefschwarz, schiefergrau
+Zum Jahreswechsel: countdown, feuerwerk, wachsgießen, glücksklee
+Dunkle Farbtöne: anthrazit, graphitgrau, tiefschwarz, schiefergrau
 Einheiten der elektrischen Spannung: volt, millivolt, kilovolt, mikrovolt
-Wörter für entspannte Stimmung: gelassenheit, ruhe, heiterkeit, zufriedenheit
+Angenehme innere Zustände: gelassenheit, ruhe, heiterkeit, zufriedenheit
 
-Gläser im Haushalt: einmachglas, trinkglas, gewürzglas, gurkenglas
-Signale an einem Bahnsteig: abfahrtspfiff, gong, pfeifton, durchsage
+Schraubgläser für Vorräte: einmachglas, gewürzglas, gurkenglas, honigglas
+Anzeigen am Bahnsteig: wagenstand, gleisnummer, abfahrtszeit, zugnummer
 Wörter mit aus-: auspacken, auslöffeln, ausbürsten, aussortieren
 Dynamikangaben in der Musik: piano, forte, pianissimo, fortissimo
 
 Muster auf Stoff: karos, streifen, punkte, hahnentritt
 Verben für Zuwendung: trösten, aufmuntern, beruhigen, ermutigen
-Städte an der Adria: triest, rijeka, ancona, split
-Mengeneinheiten für Papier: blatt, bogen, ries, lage
+Halogene im Periodensystem: fluor, chlor, brom, iod
+Papier in der Druckerei: blatt, bogen, ries, ballen
 
-Helfer für glatte Wäsche: plätteisen, handmangel, bügelbrett, bügelkissen
-Merkmale am Schmetterling: saugrüssel, flügelpaar, fühler, facettenauge
+Wäsche faltenfrei bekommen: plätteisen, handmangel, bügelbrett, bügelkissen
+Körpermerkmale eines Falters: saugrüssel, flügelpaar, fühler, facettenauge
 Wörter mit ent-: entwirren, entknoten, entladen, entstauben
 Reimt sich auf Boot: brot, lot, rot, schrot
 
 Städte an der Spree: bautzen, cottbus, lübben, berlin
 Saiteninstrumente zum Zupfen: laute, mandoline, harfe, zither
-Verben für hastiges Essen: schlingen, verschlingen, reinschaufeln, hineinstopfen
-Teile von Holzverbindungen: zapfen, zinken, nut, feder
+Hastig essen: schlingen, verschlingen, reinschaufeln, hineinstopfen
+Teile von Holzverbindungen: zapfen, zinken, nut, dübel
 
 Grüntöne nach Pflanzen: olivgrün, moosgrün, lindgrün, schilfgrün
 Bauteile einer Standuhr: pendel, zifferblatt, zeiger, gewicht
@@ -2465,11 +2465,11 @@ Formen von Laugengebäck: laugenbrezel, laugenstange, laugenknoten, laugenbrötc
 Wörter mit -bar: essbar, sichtbar, lesbar, tragbar
 
 Reimt sich auf Mund: hund, rund, bund, grund
-Helfer beim Pflanzengießen: gießkanne, schlauch, regentonne, rasensprenger
-Formate für Musiksammlungen: single, album, mixtape, sampler
+Den Garten bewässern: gießkanne, schlauch, tropfschlauch, rasensprenger
+Formate für Musikveröffentlichungen: single, album, ep, sampler
 Orte im Erzgebirge: schneeberg, marienberg, seiffen, oberwiesenthal
 
-Formen mit drei Ecken: dreieck, wimpel, geodreieck, tortenstück
+Dinge in Dreiecksform: wimpel, geodreieck, pizzastück, dreieckstuch
 Kopfbedeckungen im Beruf: kochmütze, haarhaube, bauhelm, dienstkappe
 Wörter für inneren Widerstand: unbehagen, widerwille, abneigung, unlust
 Städte am Bodensee: konstanz, bregenz, lindau, romanshorn
@@ -2477,14 +2477,14 @@ Städte am Bodensee: konstanz, bregenz, lindau, romanshorn
 Schriftzeichen der Mathematik: summenzeichen, wurzelzeichen, pluszeichen, bruchstrich
 Teile eines klassischen Telefons: hörer, wählscheibe, gabel, schnur
 Geschirr für den Ofen: bräter, kastenform, springform, auflaufform
-Tänze im Dreivierteltakt: ländler, menuett, walzer, mazurka
+Tänze im Dreiertakt: ländler, menuett, walzer, mazurka
 
-Lichter am Nachthimmel: mond, venus, jupiter, polarstern
+Helle Himmelskörper bei Nacht: mond, venus, jupiter, polarstern
 Wörter mit -los: tadellos, nahtlos, drahtlos, lautlos
 Geräusche aus dem Bauch: knurren, rumoren, grummeln, blubbern
-Für Fahrradrahmen verwendete Werkstoffe: stahl, aluminium, titan, carbon
+Werkstoffe für Fahrradrahmen: stahl, aluminium, titan, carbon
 
-Backwaren aus Hefeteig: hefezopf, buchtel, dampfnudel, streuseltaler
+Gebäck aus Hefeteig: hefezopf, buchtel, rosinenbrot, streuseltaler
 Schmucksteine aus Quarz: amethyst, citrin, rauchquarz, rosenquarz
 Reimt sich auf Ohr: chor, tor, rohr, moor
 Breite Wege zum Flanieren: allee, boulevard, promenade, uferstraße
@@ -2494,59 +2494,59 @@ Teile einer Stehleiter: stufen, holme, standfüße, spreizband
 Wörter mit hin-: hinknien, hinschauen, hinlegen, hinschreiben
 Grüße in der Deutschschweiz: grüezi, salü, hoi, grüessech
 
-Alte Geräte fürs Waschen: waschbrett, waschkessel, waschzuber, stampfer
+Wäschewaschen von früher: waschbrett, waschkessel, waschzuber, waschstampfer
 Teile eines Lamellenpilzes: hut, stiel, lamellen, myzel
-Dinge mit Scharnier: klappstuhl, puderbüchse, tür, laptop
+Dinge mit Scharnier: klappstuhl, schmuckdose, tür, laptop
 Wörter mit Doppel-l: rolle, wille, quelle, stille
 
-Lieder zu Anlässen: ständchen, wiegenlied, begrüßungslied, abschiedslied
-Werkzeuge zum Glätten von Holz: hobel, ziehklinge, schleifpapier, schleifklotz
+Lieder für besondere Anlässe: ständchen, wiegenlied, begrüßungslied, abschiedslied
+Werkzeuge zum Holzglätten: hobel, ziehklinge, schleifpapier, schleifklotz
 Wörter mit Doppelvokal: meer, beet, boot, haar
 Kleine Säugetiere im Garten: igel, feldmaus, spitzmaus, maulwurf
 
 Orte im Schwarzwald: triberg, todtnau, hinterzarten, gutach
 Farbtöne nach Metallen: goldgelb, silbergrau, kupferrot, bronzebraun
 Verben rund ums Sehen: blinzeln, zwinkern, starren, spähen
-Teile eines Schlagzeugs: snaredrum, hihat, tomtom, bassdrum
+Teile eines Schlagzeugs: snare, hihat, tomtom, bassdrum
 
 Aus Papier gefaltete Figuren: papierboot, papierhut, papierflieger, papierkranich
-Wörter für Zuversicht: hoffnung, vertrauen, optimismus, gewissheit
+Wörter für Zuversicht: hoffnung, vertrauen, optimismus, zukunftsglaube
 Küchenkräuter zum Würzen: schnittlauch, petersilie, thymian, salbei
 Einheiten fürs Datenvolumen: byte, kilobyte, megabyte, gigabyte
 
 Teile einer Bühne: vorhang, kulisse, rampe, schnürboden
-Gerichte aus Brot vom Vortag: brotsuppe, semmelknödel, scheiterhaufen, brotauflauf
+Gerichte aus altem Brot: brotsuppe, semmelknödel, scheiterhaufen, brotauflauf
 Wörter mit -ung: lösung, hoffnung, zeichnung, ordnung
-Viereckige Dinge im Büro: ordner, notizblock, briefumschlag, schreibmappe
+Rechteckiges im Büro: ordner, notizblock, briefumschlag, schreibmappe
 
 Bergpässe in der Schweiz: gotthard, simplon, furka, bernina
-Werkzeuge für die Metallbearbeitung: feile, metallsäge, körner, blechschere
-Niedrige Männerstimmen im Chor: bass, bariton, tiefbass, bassbariton
-Wörter für schlagartige Bewegung: zucken, schnellen, rucken, zusammenfahren
+Werkzeuge zur Metallbearbeitung: feile, metallsäge, körner, blechschere
+Tiefe männliche Singstimmen: bass, bariton, tiefbass, bassbariton
+Sich ruckartig bewegen: zucken, schnellen, rucken, zusammenfahren
 
 Wörter mit Doppel-s: klasse, kasse, tasse, masse
-Anlässe zum Verkleiden: fasching, halloween, mottoparty, maskenball
+Anlässe für Kostüme: fasching, halloween, mottoparty, maskenball
 Einheiten für Leistung: watt, kilowatt, megawatt, gigawatt
-Rechteckige Dinge mit Aufdruck: spielkarte, fahrkarte, postkarte, visitenkarte
+Karten aus bedrucktem Papier: postkarte, visitenkarte, grußkarte, fahrkarte
 
 Formen der Druckgrafik: holzschnitt, linolschnitt, radierung, lithografie
-Eigenschaften von Glas: durchsichtig, spröde, glatt, hart
-Farben ohne Buntton: weiß, grau, schwarz, silbergrau
+Typische Eigenschaften von Fensterglas: durchsichtig, spröde, glatt, hart
+Abstufungen zwischen Weiß und Schwarz: weiß, hellgrau, dunkelgrau, schwarz
 Verben für den Aufstieg: aufsteigen, kraxeln, emporklettern, hochsteigen
 
 Deutsche Städte an der Elbe: dresden, meißen, torgau, hamburg
 Bauteile eines Reißverschlusses: schieber, ziehlasche, zähne, endstück
 Verkleinerungen auf -chen: häuschen, brötchen, bäumchen, tässchen
-Sprechen von leise bis laut: flüstern, murmeln, reden, rufen
+Stimmgebrauch beim Sprechen: flüstern, murmeln, reden, rufen
 
-Helfer zum Abmessen: messbecher, messlöffel, waage, tassenmaß
+Mengen in der Küche bestimmen: messbecher, messlöffel, waage, tassenmaß
 Reimt sich auf Tier: hier, vier, mir, dir
 Arten von Fluggeräten: segelflieger, gleitschirm, heißluftballon, hubschrauber
-Waldboden im Herbst: laub, buchecker, eichel, tannenzapfen
+Funde am herbstlichen Waldboden: laub, buchecker, eichel, fichtenzapfen
 
 Bestandteile eines Webstuhls: kettbaum, webschiffchen, webblatt, trittpedal
 Gebirgszüge in Deutschland: harz, taunus, spessart, erzgebirge
-Portionen von Schokolade: täfelchen, stück, rippe, tafel
+Schokoladengrößen und Bruchstücke: täfelchen, stück, rippe, tafel
 Wörter mit -keit: genauigkeit, einsamkeit, heiterkeit, müdigkeit
 
 Wörter mit ab-: abbiegen, abheben, absteigen, abfahren
@@ -2556,83 +2556,83 @@ Spiele mit flachen Spielsteinen: dame, mühle, reversi, backgammon
 
 Schritte in der Töpferei: kneten, formen, glasieren, brennen
 Nordfriesische Inseln in Deutschland: sylt, föhr, amrum, pellworm
-Wörter für Stille: ruhe, lautlosigkeit, schweigen, stillschweigen
+Ohne hörbaren Laut: still, geräuschlos, stumm, lautlos
 Dinge für Brillenträger: nasenpad, brillenbügel, etui, putztuch
 
-Verben rund ums Springen: hüpfen, hopsen, springen, federn
-Spiele mit den Händen: daumenringen, fadenfiguren, klatschspiele, fingerhakeln
+Federnde Fortbewegung: hüpfen, hopsen, springen, aufhüpfen
+Spiele mit Hand oder Fingern: daumenringen, fadenfiguren, klatschspiele, schattentiere
 Hilfsmittel zur Himmelsbeobachtung: teleskop, fernglas, sternkarte, planisphäre
-Rote Gemüse für Salat: radieschen, randen, tomate, radicchio
+Rote Zutaten für Salate: radieschen, randen, tomate, radicchio
 
-Bezugspunkte und Kreise der Erde: nordpol, südpol, äquator, polarkreis
+Pole und Breitenkreise: nordpol, südpol, äquator, polarkreis
 Begriffe aus der Schuhmacherei: leiste, ahle, pechdraht, absatz
-Tongeschlechter und Kirchentonarten: dur, moll, dorisch, lydisch
-Kleine Backwaren zur Fasnacht: krapfen, mutzen, küchle, berliner
+Vorzeichen beim Notenschreiben: kreuz, be, doppelkreuz, doppelbe
+Fasnachtsgebäck aus heißem Fett: krapfen, mutzen, küchle, schmalzkuchen
 
 Wörter mit Dehnungs-h: zahm, lahm, kühn, kühl
-Gefühle in Erwartung: vorfreude, neugier, ungeduld, spannung
-Werkzeuge zum Messen von Winkeln: geodreieck, gradbogen, winkelmesser, schmiege
-Typische Fahrradgeräusche: ratschen, klingeln, pumpenzischen, kettenrasseln
+Was beim Warten aufkommt: vorfreude, neugier, ungeduld, spannung
+Winkel messen oder übertragen: geodreieck, gradbogen, winkelmesser, schmiege
+Typische Fahrradgeräusche: freilaufklick, klingelton, pumpenzischen, kettenrasseln
 
 Natürliche Schattenspender im Park: platanen, linden, buchen, kastanien
-Typografie mit Blei: setzkasten, letter, zeilenmaß, winkelhaken
+Bleisatz in der Druckerei: setzkasten, letter, zeilenmaß, winkelhaken
 Geometrische Körper im Raum: würfel, kegel, zylinder, quader
 Reimt sich auf Meer: speer, quer, schwer, leer
 
-Orte an der Mosel: trier, cochem, zell, bernkastel
+Orte an der Mosel: trier, cochem, bullay, bernkastel
 Füllungen für Kissen: daunen, federn, dinkelspelz, flocken
 Bausteine im Notensatz: notenkopf, notenhals, fähnchen, pausenzeichen
-Verben für langes Anschauen: mustern, betrachten, beäugen, studieren
+Etwas aufmerksam anschauen: mustern, betrachten, beäugen, studieren
 
 Wörter mit auf-: auffalten, aufwickeln, aufdrehen, aufschieben
-Handarbeit mit Wolle: stricken, häkeln, filzen, weben
+Wolle von Hand verarbeiten: stricken, häkeln, filzen, weben
 Uhren ohne Zahnräder: sonnenuhr, sanduhr, wasseruhr, kerzenuhr
 Seen im Salzkammergut: attersee, mondsee, traunsee, wolfgangsee
 
-Grundformen in der Architektur: kuppel, säule, bogen, giebel
-Verben für zittrige Bewegungen: beben, vibrieren, bibbern, flirren
-Stoffe mit rauer Oberfläche: bouclé, tweed, leinen, jute
-Arten von Rechenoperationen: addition, subtraktion, multiplikation, division
+Bauformen in der Architektur: kuppel, säule, bogen, giebel
+Unruhige feine Bewegungen: beben, vibrieren, bibbern, flirren
+Stoffe mit rauer Oberfläche: bouclé, tweed, sackleinen, jute
+Die vier Grundrechenarten: addition, subtraktion, multiplikation, division
 
-Wörter für Schneeformen: schneeflocke, schneewehe, schneekruste, schneematsch
+Formen von Schnee: schneeflocke, schneewehe, schneekruste, schneematsch
 Bauteile eines Füllers: kappe, feder, tintenleiter, patrone
 Kohlsorten mit dichtem Kopf: rotkohl, weißkohl, spitzkohl, wirsing
 Wörter mit Doppel-t: butter, wetter, mitte, watte
 
 Landeshauptstädte in Österreich: graz, salzburg, innsbruck, linz
-Grafische Linien beim Zeichnen: schraffur, kontur, strich, umriss
+Linien in einer Zeichnung: schraffur, kontur, strich, umriss
 Helfer zum Befestigen von Papier: büroklammer, heftklammer, reißzwecke, klebestreifen
-Lautwörter fürs Unwohlsein: hatschi, ächz, stöhn, seufz
+Geschriebene Laute und Ausrufe: hatschi, ächz, stöhn, seufz
 
-Getrocknete Fruchtsnacks: rosine, dörrpflaume, apfelring, bananenchip
-Küchenmaterialien aus Gestein: speckstein, schiefer, granit, marmor
+Snacks aus getrocknetem Obst: rosine, dörrpflaume, apfelring, bananenchip
+Gesteine für Arbeitsplatten: granit, marmor, speckstein, schiefer
 Wörter mit -schaft: freundschaft, mannschaft, nachbarschaft, kundschaft
-Streichweisen auf Geigensaiten: legato, détaché, spiccato, tremolo
+Spielweisen auf der Geige: legato, détaché, spiccato, tremolo
 
 Motive für Ausstechplätzchen: herz, stern, halbmond, tannenbaum
 Töne der offenen Geigensaiten: g, d, a, e
-Helfer bei der Maniküre: nagelknipser, nagelfeile, nagelschere, polierblock
+Zubehör für gepflegte Nägel: nagelknipser, nagelfeile, nagelschere, polierblock
 Flüsse im Berner Oberland: aare, kander, simme, lütschine
 
 Mit Wasser verdünnbare Farben: aquarellfarbe, gouache, deckfarbe, tusche
-Jahrmärkte nach Regionen: send, dult, kerwe, chilbi
-Bezeichnungen für kurze Luftströme: böe, windstoß, zugluft, luftzug
-Vorgänge beim Magneten: anziehen, abstoßen, ausrichten, magnetisieren
+Regionale Wörter für Volksfeste: dult, kerwe, chilbi, kirmes
+Plötzlich spürbarer Wind: böe, windstoß, zugluft, luftzug
+Vorgänge rund um Magnete: anziehen, abstoßen, ausrichten, magnetisieren
 
-Tiere mit Nagezähnen: eichhörnchen, biber, hamster, siebenschläfer
+Säugetiere mit Nagezähnen: eichhörnchen, biber, hamster, siebenschläfer
 Reimt sich auf Rat: rad, bad, pfad, grat
-Handgriffe bei der Teezubereitung: aufsetzen, abmessen, erwärmen, übergießen
+Schritte beim Teekochen: aufsetzen, dosieren, übergießen, abseihen
 Schattierungen von Gelb: honiggelb, dottergelb, pastellgelb, zitronengelb
 
-Gegenstände aus Blech: backblech, konservendose, kuchenform, abtropfschale
+Dinge aus Blech: backblech, konservendose, kuchenform, abtropfschale
 Alte Hilfsmittel im Unterricht: schiefertafel, schreibgriffel, tintenfass, rechenrahmen
 Wörter mit her-: herkommen, herbringen, herschieben, hertragen
 Alpenflüsse im deutschen Vorland: lech, isar, inn, iller
 
 Positionen beim Brettspiel: startfeld, zielfeld, eckfeld, randfeld
 Instrumente für Hausmusik: klavier, blockflöte, gitarre, ukulele
-Gefühle bei ungleicher Behandlung: neid, missgunst, eifersucht, empörung
-Werkzeuge für dünne Äste: rebschere, astsäge, gartenschere, klappsäge
+Gefühle bei unfairer Behandlung: ärger, empörung, enttäuschung, ohnmacht
+Geräte zum Messen von Längen: zollstock, maßband, messlatte, lineal
 
 Stoffe fürs Gießen: wachs, gips, beton, zinn
 Wörter mit vier Silben: bananenbrot, gurkensalat, regenjacke, zitronensaft
@@ -2641,10 +2641,10 @@ Gezeiten an der Nordsee: ebbe, flut, niedrigwasser, hochwasser
 
 Abschnitte der Erdgeschichte: trias, jura, kreidezeit, quartär
 Werkzeuge zum Auftragen von Kleber: pinsel, spatel, düse, roller
-Sorten von Lebkuchen: printen, lebkuchenherz, pfeffernuss, honigkuchen
+Varianten von Lebkuchen: printen, lebkuchentaler, pfeffernuss, honigkuchen
 Gefühle der Verbundenheit: zuneigung, nähe, geborgenheit, zugehörigkeit
 
-Optische Teile einer Kamera: linse, objektiv, sucher, blende
+Teile im Strahlengang: linse, objektiv, spiegel, blende
 Wörter mit Doppel-m: schimmer, sommer, flamme, kamm
 Obst für warme Desserts: apfel, birne, zwetschge, pfirsich
 Instrumente im Blasorchester: klarinette, querflöte, saxofon, euphonium
@@ -2652,130 +2652,130 @@ Instrumente im Blasorchester: klarinette, querflöte, saxofon, euphonium
 Städte an der Saar: saarbrücken, saarlouis, merzig, völklingen
 Knoten für Seile: palstek, mastwurf, kreuzknoten, schotstek
 Verben für nachlassenden Lärm: verstummen, verklingen, verhallen, abklingen
-Farben von Verkehrszeichen: gelb, schwarz, blau, weiß
+Markierungen auf der Fahrbahn: mittellinie, haltelinie, zebrastreifen, richtungspfeil
 
-Mengen zu mehreren Stück: paar, trio, dutzend, gros
-Teile eines Türschlosses: riegel, falle, schließblech, schlüssel
-Reimt sich auf Hand: sand, rand, pfand, gewand
-Trockene Getreidespeisen: zwieback, knäckebrot, cracker, grissini
+Feste Anzahlen von Dingen: paar, trio, dutzend, gros
+Bauteile eines Türschlosses: riegel, falle, schließblech, zylinder
+Reimt sich auf Kran: bahn, plan, schwan, zahn
+Knuspriges Gebäck ohne Belag: zwieback, knäckebrot, cracker, grissini
 
 Städte in Südtirol: bozen, meran, brixen, sterzing
 Bestandteile einer Blüte: kelchblatt, kronblatt, staubblatt, narbe
 Brettspiele mit Würfeln: backgammon, paschisi, gänsespiel, leiterspiel
-Wörter für sprunghafte Bewegung: aufhüpfen, aufspringen, loshopsen, herumhüpfen
+Verben mit hop: aufhopsen, loshopsen, hopsen, herumhopsen
 
-Wolkengattungen am Himmel: cirrus, cumulus, stratus, altocumulus
-Wörter mit -sel: rätsel, pinsel, insel, wechsel
+Wolkengattungen in der Wetterkunde: cirrus, cumulus, stratus, altocumulus
+Wörter mit Endung sel: rätsel, pinsel, insel, wechsel
 Schlaginstrumente im Orchester: pauke, gong, triangel, becken
 Wagentypen im Reisezug: sitzwagen, liegewagen, schlafwagen, speisewagen
 
 Begriffe aus der Farblehre: farbton, sättigung, helligkeit, kontrast
-Wurzeln im Essen: maniok, süßkartoffel, karotte, schwarzwurzel
-Sportarten auf Rollen: rollkunstlauf, inlinehockey, skateboarding, rollstuhlrugby
-Material für alte Briefe: briefbogen, briefmarke, siegelwachs, löschpapier
+Essbare Speicherwurzeln: maniok, süßkartoffel, karotte, schwarzwurzel
+Sport auf Rollschuhen: rollkunstlauf, inlinehockey, rollerderby, speedskating
+Zubehör beim handgeschriebenen Brief: schreibfeder, tintenfass, siegelwachs, löschpapier
 
 Städte im Münsterland: münster, coesfeld, warendorf, telgte
-Werkstoffe aus Erdöl: acryl, polyester, polyethylen, polystyrol
+Verbreitete Kunststoffe: acrylglas, polyester, polyethylen, polystyrol
 Geräusche beim Lagerfeuer: knistern, zischen, prasseln, knacken
 Stimmlagen im Chor: sopran, mezzosopran, alt, tenor
 
-Zutaten für Seifenblasenlösung: wasser, seife, glycerin, zucker
+Was Flüssigkeiten schäumen lässt: seife, spülmittel, shampoo, badeschaum
 Positive Quadratzahlen unter zwanzig: eins, vier, neun, sechzehn
-Dinge am Hals getragen: halskette, schal, halstuch, fliege
+Accessoires für den Hals: halskette, schal, halstuch, fliege
 Reimt sich auf Teich: reich, weich, bleich, gleich
 
-Metalle an Lötstellen: zinn, kupfer, messing, silber
+Metalle in Lötlegierungen: zinn, kupfer, silber, bismut
 Wörter mit -wärts: aufwärts, abwärts, seitwärts, rückwärts
-Konzerträume im Freien: musikpavillon, freibühne, konzertmuschel, amphitheater
-Knollen und verdickte Rüben: kartoffel, kohlrabi, steckrübe, topinambur
+Bühnen unter freiem Himmel: musikpavillon, freibühne, konzertmuschel, amphitheater
+Gemüse mit verdickten Pflanzenteilen: kartoffel, kohlrabi, steckrübe, topinambur
 
-Magnetische Werkstoffe: eisen, nickel, kobalt, stahl
+Ferromagnetische Stoffe: eisen, nickel, kobalt, magnetit
 Brettspiele mit Quadratraster: schach, dame, reversi, halma
 Ruheplätze für Reisende: bahnhofsbank, wartehalle, rastplatz, schutzhütte
-Formen von Schachteln: faltschachtel, steckschachtel, klappschachtel, schubladenbox
+Schachteln nach ihrer Bauart: faltschachtel, steckschachtel, klappschachtel, schubladenbox
 
-Tasteninstrumente mit Pfeifen: orgel, positiv, portativ, regal
-Anlässe für Freudentränen: erleichterung, rührung, glück, dankbarkeit
+Typische Orgelbauteile: pfeife, windlade, register, pedal
+Regungen hinter Freudentränen: erleichterung, rührung, glück, dankbarkeit
 Dünne Fladen mit Belag: flammkuchen, pizza, pide, lahmacun
 Orte an der Weser: bremen, hameln, minden, nienburg
 
 Nomen auf -ig: honig, käfig, könig, essig
 Werkzeuge beim Gravieren: stichel, feinmeißel, gravurnadel, diamantspitze
-Bestandteile eines alten Koffers: ledergriff, schnappriegel, packriemen, eckbeschlag
+Details an alten Koffern: ledergriff, schnappriegel, packriemen, eckbeschlag
 Einstellige Primzahlen: zwei, drei, fünf, sieben
 
 Schnelle Tempi in Noten: allegro, vivace, presto, prestissimo
-Werkzeuge für Schneearbeiten: schneeschieber, schaufel, streuwagen, schneefräse
-Holz als Halbzeug: furnier, latte, brett, rundstab
+Geräte für den Winterdienst: schneeschieber, streuer, streuwagen, schneefräse
+Holz für den Zuschnitt: furnier, latte, brett, rundstab
 Wörter mit hinauf-: hinaufgehen, hinaufsehen, hinauftragen, hinauflaufen
 
-Kartoffelgerichte aus dem Alpenraum: rösti, gröstl, maluns, bratkartoffeln
-Märkte unter freiem Himmel: wochenmarkt, flohmarkt, bauernmarkt, trödelmarkt
+Kartoffelspeisen aus dem Alpenraum: rösti, gröstl, maluns, bratkartoffeln
+Orte in Luxemburg: differdingen, diekirch, vianden, echternach
 Wörter mit Buch-: buchladen, buchrücken, buchtitel, buchdruck
 Körper im Sonnensystem: komet, asteroid, planet, mond
 
 Werkzeuge zum Messen und Anreißen: zirkel, schmiege, messschieber, reißnadel
-Adjektive für geringen Lichteinfall: schummrig, dämmrig, düster, finster
+Adjektive für wenig Licht: schummrig, dämmrig, düster, finster
 Getreidearten auf dem Acker: roggen, dinkel, gerste, hafer
-Verben mit kurzem a: backen, packen, hacken, tackern
+Verben auf acken: backen, packen, hacken, knacken
 
-Klangmerkmale beim Sprechen: tonhöhe, betonung, sprechtempo, sprechpause
+Merkmale gesprochener Sprache: tonhöhe, betonung, sprechtempo, sprechpause
 Vielecke nach Eckenzahl: fünfeck, sechseck, achteck, zehneck
-Teile einer antiken Öllampe: behälter, docht, füllloch, schnauze
+Teile einer antiken Öllampe: ölbehälter, docht, füllloch, schnauze
 Wörter auf -lein: vöglein, büchlein, bäumlein, häuslein
 
-Reimt sich auf Feld: geld, held, welt, zelt
-Arten von öffentlichen Bädern: freibad, hallenbad, thermalbad, naturbad
-Kreisformen im Alltag: münze, teller, deckel, lenkrad
+Reimt sich auf Zelt: welt, hält, stellt, gefällt
+Arten von Schwimmbädern: freibad, hallenbad, thermalbad, naturbad
+Kreisrunde Alltagsgegenstände: münze, teller, deckel, lenkrad
 Tierlaute von Vierbeinern: iahen, wiehern, meckern, muhen
 
-Teile eines Papierbogens: ecke, rand, falz, schnittkante
+Merkmale eines gefalteten Blatts: ecke, rand, falz, papierkante
 Orte an der Lahn: marburg, gießen, wetzlar, limburg
 Verben für langsames Gehen: schlendern, bummeln, trotten, schlurfen
-Saiten einer Ukulele: g, c, e, a
+Saitentöne der Sopranukulele: g, c, e, a
 
-Tischspiele mit Karten: skat, doppelkopf, canasta, rommé
+Kartenspiele am Tisch: skat, doppelkopf, canasta, rommé
 Farbtöne im Herbstlaub: rostrot, ocker, bernsteingelb, kupferbraun
-Dinge für den ersten Schultag: schultüte, turnbeutel, ranzen, federmappe
+Ausstattung zum Schulanfang: schultüte, turnbeutel, ranzen, federmappe
 Wörter mit Pf-: pflock, pfanne, pflaume, pfote
 
 Gefäße für Milchprodukte: butterdose, milchkanne, sahnekännchen, käseglocke
 Verben fürs Rollen: rollen, kugeln, kullern, abrollen
-Motive auf alten Postkarten: kurhaus, seebrücke, leuchtturm, bergpanorama
+Motive klassischer Ansichtskarten: kurhaus, seebrücke, leuchtturm, bergpanorama
 Wörter mit Doppel-n: rinne, kanne, sonne, tonne
 
-Formen für ganze Kuchen: gugelhupfform, tarteform, springform, kastenform
+Backformen für Kuchen: bundform, tarteform, springform, kastenform
 Flüsse im Schweizer Mittelland: aare, limmat, reuss, saane
-Geräusche bei Wohnungsarbeiten: sägen, hämmern, bohren, schleifen
-Wörter für grobe Oberflächen: rau, körnig, rissig, uneben
+Heimwerken mit Geräusch: sägen, hämmern, bohren, schleifen
+Adjektive für unebene Oberflächen: rau, körnig, rissig, uneben
 
 Teile einer mittelalterlichen Buchbindung: holzdeckel, buchschließe, heftfaden, buchrücken
-Hörbare Vorgänge beim Essen: schmatzen, kauen, schlürfen, knabbern
+Geräusche beim Essen: schmatzen, schlürfen, knuspern, knabbern
 Bauteile eines Klaviers: taste, saite, hammer, dämpfer
-Beeren an Sträuchern: johannisbeere, stachelbeere, heidelbeere, himbeere
+Beeren an Sträuchern: johannisbeere, stachelbeere, heidelbeere, brombeere
 
 Geräte zur Wetterbeobachtung: windfahne, barometer, hygrometer, regenmesser
 Wörter mit -werk: uhrwerk, laufwerk, stellwerk, druckwerk
-Süße Cremefüllungen: vanillecreme, zitronencreme, nougatcreme, mandelcreme
+Reim auf Flasche: tasche, masche, lasche, asche
 Städte im Saarland: homburg, bexbach, neunkirchen, ottweiler
 
 Begriffe für musikalischen Rhythmus: taktart, auftakt, synkope, zählzeit
-Wörter mit W-: welle, wolke, wiese, wange
-Material für Fensterscheiben: floatglas, isolierglas, milchglas, gussglas
+Wörter mit Schw: schwan, schwelle, schwung, schwalbe
+Glas für Fenster: floatglas, isolierglas, milchglas, gussglas
 Spiele auf Papier: käsekästchen, wortgitter, sudoku, labyrinthe
 
-Wörter für besonders klein: winzig, klitzeklein, mikroskopisch, miniklein
-Textilien im Bühnenraum: vorhang, prospekt, molton, gassenvorhang
+Adjektive für winzige Dinge: winzig, klitzeklein, mikroskopisch, miniaturhaft
+Textilien auf der Bühne: vorhang, prospekt, molton, gassenvorhang
 Messer für die Küche: brotmesser, gemüsemesser, wiegemesser, filetiermesser
 Zahlwörter mit vier Buchstaben: eins, zwei, vier, neun
 
-Behälter für Picknick: brotdose, isolierkanne, picknickkorb, wasserflasche
-Beete nach Bauweise oder Nutzung: saatbeet, frühbeet, hochbeet, kräuterbeet
-Wörter mit Lehnendung -tion: rotation, station, portion, funktion
+Behälter fürs Picknick: brotdose, isolierkanne, picknickkorb, wasserflasche
+Unterschiedliche Gartenbeete: saatbeet, frühbeet, hochbeet, kräuterbeet
+Nomen auf tion: rotation, station, portion, funktion
 Orte in Liechtenstein: vaduz, schaan, triesen, balzers
 
-Arten von Gebäck mit Löchern: kranz, brezel, kringel, ringkuchen
-Geräusche im Holzhaus: knarzen, knarren, ächzen, knacken
+Gebäck mit Loch: kringel, bagel, donut, savarin
+Geräusche eines Holzhauses: knarzen, knarren, ächzen, knacken
 Wörter mit Viel-: vielfalt, vielfraß, vieleck, vielfaches
 Begriffe am Bildschirm: pixel, cursor, fenster, taskleiste
 
@@ -2785,234 +2785,234 @@ Wörter mit ks-Laut: hexe, achse, fuchs, wachs
 Rotationskörper in der Geometrie: kugel, zylinder, kegel, torus
 
 Stiche beim Sticken: kreuzstich, plattstich, stielstich, kettenstich
-Wörter für sanften Klang: zart, weich, leise, sanft
+Adjektive für sanfte Klänge: zart, weich, leise, sanft
 Pflanzen trockener Regionen: kaktus, dattelpalme, aloe, agave
 Verben auf -ieren: probieren, studieren, jonglieren, kopieren
 
-Formen der Preisangabe: stückpreis, kilopreis, grundpreis, rabattpreis
+Bezugsgrößen für Preise: stückpreis, kilopreis, literpreis, meterpreis
 Möbel für Lesen und Schreiben: sekretär, schreibpult, schreibtisch, lesepult
-Flüsse mit u im Namen: unstrut, ruhr, fulda, mulde
-Geräusche von Wetter und Wasser: regenprasseln, windrauschen, meeresrauschen, donnerrollen
+Flüsse mit U im Namen: unstrut, ruhr, fulda, mulde
+Laute bei schlechtem Wetter: regenprasseln, windrauschen, sturmheulen, donnerrollen
 
 Verben für Handarbeit am Teig: kneten, ausrollen, falten, formen
-Formen der Sehnsucht: heimweh, fernweh, reisefieber, wanderlust
+Arten von Sehnsucht: heimweh, fernweh, wanderlust, reiselust
 Teile einer Sonnenuhr: schattenstab, zifferblatt, stundenskala, sockel
-Arten von Papier fürs Zeichnen: skizzenpapier, zeichenkarton, pastellpapier, pauspapier
+Papier für Zeichenarbeiten: skizzenpapier, zeichenkarton, pastellpapier, pauspapier
 
 Zahlen mit genau zwei Silben: sieben, achtzehn, dreißig, tausend
 Wörter aus der Weberei: schuss, kette, webkante, faden
-Darstellung durch Bewegung: pantomime, ausdruckstanz, schattenspiel, ballett
+Kunst mit Bewegung: pantomime, ausdruckstanz, schattenspiel, ballett
 Deutsche Mittelgebirgslandschaften: harz, eifel, rhön, odenwald
 
 Nüsse mit harter Schale: walnuss, haselnuss, pekannuss, macadamia
 Verben mit langem i: bieten, sieden, liegen, wiegen
 Fahrgastschiffe auf Seen: raddampfer, fähre, katamaran, ausflugsboot
-Kurzzeitige Wetterwechsel: platzregen, schneeschauer, windböen, sonnenlücke
+Kurze Wettererscheinungen: platzregen, schneeschauer, windböe, graupelschauer
 
-Wörter mit -fach: einfach, zweifach, dreifach, vierfach
+Verben mit nach-: nachfüllen, nachrechnen, nachfragen, nachzahlen
 Orte im Breisgau: freiburg, kirchzarten, emmendingen, staufen
 Süßungsmittel in der Backstube: honig, agavendicksaft, ahornsirup, puderzucker
 Baumaterial für Straßen: asphalt, pflasterstein, schotter, beton
 
 Bauteile an einer Hausfassade: fenstersims, regenrinne, fallrohr, haustür
 Alte Verfahren der Vervielfältigung: siebdruck, hektografie, holzschnitt, lichtdruck
-Wortanfang mit Kn-: knopf, knoten, knospe, knöchel
+Wortanfang mit Kn: knopf, knoten, knospe, knöchel
 Speisen zum Löffeln: eintopf, grießbrei, pudding, joghurt
 
-Schlägel fürs Musizieren: klanghölzer, drumsticks, klöppel, schlegel
+Schlägel und Klanghölzer: claves, drumsticks, paukenschlägel, klöppel
 Tätigkeiten beim Pflanzen: pikieren, umtopfen, angießen, düngen
-Wörter für fehlenden Halt: wacklig, kippelig, locker, instabil
+Zustände ohne festen Halt: wacklig, kippelig, locker, instabil
 Planeten unseres Sonnensystems: saturn, neptun, merkur, uranus
 
-Namen für Vorfrühlingsblumen: krokus, märzbecher, winterling, blaustern
+Frühblüher mit Speicherorganen: krokus, märzenbecher, blaustern, schneeruhm
 Instrumente mit Metallplatten: metallofon, celesta, vibrafon, glockenspiel
 Wörter mit Weich-: weichholz, weichkäse, weichspüler, weichzeichner
 Orte am Zürichsee: zürich, horgen, stäfa, rapperswil
 
 Formen für Nudelteig: röhrchen, schleifen, spiralen, muscheln
-Wörter fürs Wanken: taumeln, schwanken, torkeln, straucheln
+Verben für unsicheren Gang: taumeln, torkeln, straucheln, stolpern
 Teile eines Tonbandgeräts: tonkopf, spule, andruckrolle, zählwerk
 Gewürze im Wintergebäck: zimt, anis, kardamom, piment
 
 Einrichtungen für Gebäudesicherheit: notausgang, blitzableiter, feuerlöscher, rauchmelder
 Wörter mit kurzem ö: löffel, töpfe, stöcke, löcher
 Bäume mit essbaren Früchten: apfelbaum, birnbaum, kirschbaum, pflaumenbaum
-Quellen für mechanischen Antrieb: windrad, wasserrad, dampfmaschine, elektromotor
+Geräte mit Muskelkraft: handmixer, handbohrer, fahrradpumpe, handwagen
 
-Arten von Zeichenlinealen: maßstab, stahllineal, kurvenlineal, dreikantlineal
+Lineale zum technischen Zeichnen: stahllineal, kurvenlineal, dreikantlineal, reißschiene
 Flüsse in Oberbayern: ammer, mangfall, würm, loisach
 Wörter mit -tum: reichtum, brauchtum, wachstum, eigentum
-Bälle für Rückschlagspiele: squashball, tennisball, federball, padelball
+Spielgeräte für Rückschlagspiele: squashball, tennisball, federball, padelball
 
 Gefühle bei gelungener Arbeit: stolz, freude, zufriedenheit, erleichterung
-Anlässe für Festumzüge: fasnacht, blumenkorso, almabtrieb, trachtenfest
+Traditionelle Umzüge und Paraden: fasnacht, blumenkorso, almabtrieb, trachtenumzug
 Vertiefungen im Gelände: mulde, rinne, senke, graben
-Wörter mit -ei bei Betrieben: bäckerei, druckerei, färberei, tischlerei
+Betriebe mit Endung ei: bäckerei, druckerei, färberei, tischlerei
 
-Pigmente aus farbiger Erde: ocker, umbra, sienna, bolusrot
-Werkzeuge zum Verdichten: stampfer, rüttelplatte, walze, handramme
+Erdfarben in der Malerei: ocker, umbra, sienaerde, bolusrot
+Geräte zum Bodenverdichten: stampfer, rüttelplatte, walze, handramme
 Reimt sich auf Wind: rind, kind, blind, geschwind
 Städte in Vorarlberg: bregenz, dornbirn, feldkirch, hohenems
 
-Formen in Verkehrsschildern: dreieck, kreis, raute, achteck
+Umrisse von Verkehrszeichen: dreieck, kreis, quadrat, achteck
 Süßes mit gemahlenen Nüssen: marzipan, nougat, nussecke, mandelhörnchen
-Dinge, die ticken: wecker, taschenuhr, metronom, küchenuhr
-Verben für steigende Lautstärke: aufdrehen, hochregeln, anschwellen, aufheulen
+Gegenstände mit hörbarem Ticken: wecker, taschenuhr, metronom, küchenuhr
+Einen Ton lauter machen: aufdrehen, hochregeln, verstärken, aufpegeln
 
 Wörter mit Stein-: steinobst, steinbruch, steinboden, steinpilz
 Werkzeuge zum Entgraten: schaber, entgrater, feile, schleifstein
-Weiche instrumentale Töne: hauchig, samtig, rund, gedämpft
+Wörter für gedämpfte Klänge: hauchig, samtig, weich, gedämpft
 Städte am Hochrhein: basel, laufenburg, rheinfelden, schaffhausen
 
 Wettkämpfe im Schwimmbecken: kraulstaffel, lagenschwimmen, brustschwimmen, wasserball
-Kleingeld in der Schweiz: rappen, zweifränkler, fünfliber, einfränkler
-Dinge fürs Einfädeln: nähnadel, garn, einfädler, öhr
-Verben für die Stimmpflege: einsingen, aufwärmen, summen, gähnen
+Schweizer Münzen im Alltag: rappen, zweifränkler, fünfliber, einfränkler
+Eine Nadel einfädeln: nähnadel, garn, einfädler, öhr
+Verben fürs stimmliche Aufwärmen: einsingen, summen, brummen, trällern
 
 Holz aus heimischen Laubbäumen: buche, ahorn, eiche, birke
-Teile einer Handkurbel: kurbelarm, kurbelgriff, achse, lager
+Teile einer Handkurbel: kurbelarm, kurbelgriff, welle, lager
 Wörter mit Doppel-p: gruppe, mappe, wippe, klappe
-Orte mit alter Stadtmauer: dinkelsbühl, nördlingen, rothenburg, zons
+Orte mit historischer Stadtmauer: dinkelsbühl, nördlingen, rothenburg, zons
 
 Geräusche eines lauten Festes: johlen, jubeln, klatschen, pfeifen
-Begriffe für Spiegelungen: achse, spiegelbild, seitenverkehrt, symmetrie
-Süße Hauptspeisen in Österreich: palatschinken, topfenknödel, scheiterhaufen, marillenknödel
+Begriffe für Spiegelungen: spiegelachse, spiegelbild, seitenverkehrt, symmetrie
+Süße Hauptspeisen in Österreich: palatschinken, topfenknödel, kaiserschmarrn, marillenknödel
 Materialien für Trinkhalme: papier, edelstahl, silikon, bambus
 
 Wörter auf -lich: endlich, höflich, gemütlich, friedlich
-Geräte für die Bodenpflege: spaten, grubber, wurzelstecher, unkrautmesser
-Wörter für tiefe Klänge: dumpf, bassig, brummig, basslastig
-Bauformen von Brücken: bogenbrücke, hängebrücke, balkenbrücke, zugbrücke
+Gartengeräte zur Bodenpflege: spaten, grubber, wurzelstecher, unkrautmesser
+Wörter für tiefe Klänge: dumpf, bassig, sonor, basslastig
+Brückenformen nach Tragwerk: bogenbrücke, hängebrücke, balkenbrücke, fachwerkbrücke
 
 Leuchten für den Wohnraum: deckenfluter, leselampe, nachtlicht, tischleuchte
-Werkzeuge bei der Buchreparatur: falzbein, leimpinsel, buchbinderahle, buchpresse
+Werkzeuge der Buchbinderei: falzbein, leimpinsel, buchbinderahle, buchpresse
 Schlaginstrumente aus Holz: claves, holzblock, tempelblock, holztrommel
 Orte im Allgäu: kempten, füssen, sonthofen, immenstadt
 
 Wörter mit -ling: lehrling, neuling, schützling, frischling
-Alte Formen der Kühlung: eiskeller, erdkeller, eisblock, kühlschiff
+Kühlung vor dem Kühlschrank: eiskeller, erdkeller, eisblock, kühleimer
 Dinge mit Drehgriff: wasserhahn, radioregler, türknauf, herdknopf
-Pflanzen mit flugfähigen Samen: ahorn, löwenzahn, weide, pappel
+Pflanzen mit flugfähigen Samen: löwenzahn, weide, pappel, distel
 
-Verben für Gruppenbewegungen: strömen, drängen, ausschwärmen, zusammenlaufen
-Übliche Notenwerte: halbe, viertel, achtel, sechzehntel
+Sich als Gruppe fortbewegen: strömen, drängen, ausschwärmen, nachrücken
+Notenwerte unter einer Ganzen: halbe, viertel, achtel, sechzehntel
 Vorgänge beim Papierschöpfen: schöpfen, abtropfen, gautschen, pressen
 Orte in Nordhessen: kassel, hofgeismar, grebenstein, vellmar
 
 Wörter mit Qu-: qualle, quelle, quarz, quirl
-Stoffe mit Faserflor: samt, velours, plüsch, frottee
+Flauschige Stoffe mit Flor: samt, velours, plüsch, kunstfell
 Backwaren mit Mohn: mohnzopf, mohnstrudel, mohnbrötchen, mohntorte
-Alte Träger für Daten: lochkarte, lochstreifen, diskette, magnetband
+Frühere Datenträger: lochkarte, lochstreifen, diskette, magnetband
 
-Keramikarten für Geschirr: steingut, steinzeug, porzellan, fayence
+Keramik für Geschirr: steingut, steinzeug, porzellan, fayence
 Verben für den Richtungswechsel: umkehren, abbiegen, einschwenken, wenden
-Werkzeuge am Küchentopf: schaumlöffel, schöpfkelle, pfannenwender, kochlöffel
+Kochlöffel und Schöpfgeräte: schaumlöffel, schöpfkelle, sieblöffel, kochlöffel
 Wörter mit drei Silben: kamera, mineral, telefon, kalender
 
-Kurze Wörter mit äu: säule, käufer, bäume, träume
-Werkzeug fürs Glas: glasschneider, saugheber, glaszange, bleimesser
-Verben für Gangarten: schleichen, stolzieren, tänzeln, marschieren
-Schweizer Spiele im Freien: hornussen, schwingen, steinstossen, platzgen
+Wörter mit äu: säule, käufer, bäume, träume
+Werkzeuge zur Glasbearbeitung: glasschneider, saugheber, glaszange, bleimesser
+Auffällige Gangarten: schleichen, stolzieren, tänzeln, marschieren
+Schweizer Traditionswettkämpfe: hornussen, schwingen, steinstossen, platzgen
 
 Einheiten für Flächen: quadratmeter, hektar, ar, quadratmeile
 Wörter für Unentschlossenheit: unsicherheit, ratlosigkeit, zweifel, zwiespalt
-Mal- und Bastelmittel: ölmalfarbe, acrylfarbe, tusche, flüssigkleber
-Eingangsbereiche alter Häuser: windfang, vorhalle, flur, diele
+Farben zum Malen: ölmalfarbe, acrylfarbe, tusche, aquarellfarbe
+Räume beim Hauseingang: windfang, vorhalle, flur, diele
 
 Teile optischer Instrumente: okular, objektiv, prisma, fassung
 Reimt sich auf Ton: lohn, sohn, mohn, schon
-Helfer für heiße Mahlzeiten: topflappen, untersetzer, kochhandschuh, suppenkelle
-Beliebte Ausflugsziele in Sachsen: frauenkirche, bastei, zwinger, fichtelberg
+Heiße Töpfe anfassen: topflappen, ofenhandschuh, topfgriff, greifzange
+Ausflugsziele in Sachsen: bastei, zwinger, fichtelberg, moritzburg
 
 Küchenarbeiten an Obst: entkernen, schälen, achteln, pürieren
-Stücke im Musikschulunterricht: etüde, sonatine, kanon, vorspiel
+Kurze Stücke im Musikunterricht: etüde, sonatine, kanon, vorspiel
 Wörter mit Doppel-a: haar, paar, saal, waage
 Werkzeuge für Feinarbeit: lupe, messuhr, pinzette, messschieber
 
-Wörter mit Doppel-r: karre, irre, narr, sperre
+Wörter mit Doppel-r: karre, irre, sperre, wirrwarr
 Stützen am Haus: pilaster, säule, pfeiler, strebe
 Verben für Bewegung im Wasser: waten, tauchen, schwimmen, paddeln
-Herkömmliche Werkzeuge zum Brotbacken: brotschieber, gärkörbchen, backstein, teigkarte
+Zubehör beim Brotbacken: brotschieber, gärkörbchen, backstein, teigkarte
 
 Klänge bei Werkstattarbeiten: scheppern, klirren, rattern, klackern
-Grüne Gemüse aus der Kohlfamilie: brokkoli, grünkohl, rosenkohl, wirsing
-Dinge in alter Post: siegel, briefmarke, stempel, postkarte
+Grüne Kohlsorten: brokkoli, grünkohl, rosenkohl, wirsing
+Dinge des klassischen Postverkehrs: siegel, briefmarke, poststempel, postkarte
 Städte am Main: würzburg, aschaffenburg, miltenberg, schweinfurt
 
 Fremdwörter mit -grafie: topografie, fotografie, typografie, choreografie
-Eigenschaften eines Vierecks: seitenlänge, innenwinkel, diagonale, umfang
+Maße am Viereck: seitenlänge, innenwinkel, diagonale, umfang
 Süße Aufstriche mit Obst: konfitüre, marmelade, gelee, pflaumenmus
 Holzbläser mit einfachem Rohrblatt: klarinette, bassklarinette, bassetthorn, saxofon
 
-Bestandteile eines Nähkästchens: fingerhut, nadelkissen, faden, nahttrenner
+Inhalt eines Nähkästchens: fingerhut, nadelkissen, stopfgarn, nahttrenner
 Farbtöne von Gelb: senfgelb, maisgelb, strohgelb, rapsgelb
 Wörter mit Nuss-: nussknacker, nussschale, nussbaum, nusskern
-Böden für Sporthallen: parkett, linoleum, kautschuk, vinyl
+Bodenbeläge für Sporthallen: parkett, linoleum, kautschuk, vinyl
 
-Befestigungsmittel im Gestein: spreizdübel, felsanker, verbundanker, keilbolzen
+Befestigungsmittel in Mauerwerk: spreizdübel, nageldübel, verbundanker, rahmendübel
 Einheiten für Energie: joule, kilojoule, kalorie, kilowattstunde
-Wörter mit abschließendem -z: pelz, herz, schmerz, scherz
+Wörter mit Schluss-z: pelz, herz, schmerz, scherz
 Städte an der Aare: bern, solothurn, olten, aarau
 
 Hörbare Atemvorgänge: schnarchen, seufzen, keuchen, niesen
-Arbeiten an der Pflasterung: abziehen, abrütteln, verfugen, einkehren
-Arten von Winkeln: spitz, stumpf, recht, gestreckt
+Schritte beim Pflastern: abziehen, abrütteln, verfugen, einkehren
+Winkel nach ihrer Größe: spitz, stumpf, recht, gestreckt
 Wiener Gemeindebezirke: favoriten, meidling, döbling, hernals
 
-Sorten von Hefegebäck: rosinenzopf, zimtschnecke, buchtel, streuseltaler
+Hefespezialitäten aus dem Ofen: rosinenzopf, zimtschnecke, buchtel, hefehörnchen
 Werkzeuge für Steinmetze: schlageisen, spitzeisen, fäustel, zahneisen
-Anordnungen von Geraden: parallel, senkrecht, schräg, kreuzend
+Lage zweier Geraden: parallel, senkrecht, schräg, identisch
 Wörter mit alt-: altholz, altpapier, altglas, altöl
 
 Küchenformen für Gebäck: stollenform, kastenform, springform, ringform
-Berufe an Musikinstrumenten: pianist, organist, geiger, flötist
+Wer ein Instrument spielt: pianist, organist, geiger, flötist
 Waldgeräusche bei Wind: rauschen, knarren, pfeifen, rascheln
-Teile einer Draisine: rahmen, lenker, räder, sattel
+Teile einer historischen Laufmaschine: rahmen, lenker, räder, sattel
 
-Straßenformen auf Karten: kreisverkehr, sackgasse, kreuzung, abzweig
-Tastende Handbewegungen: tasten, erfühlen, betasten, abtasten
+Straßenmerkmale auf Karten: kreisverkehr, sackgasse, kreuzung, abzweig
+Mit den Händen erspüren: tasten, erfühlen, betasten, abtasten
 Wörter mit langem u: schule, blume, ufer, stuhl
-Schweizer Backwaren zum Frühstück: zopf, weggen, gipfeli, birnbrot
+Backwaren aus der Schweiz: zopf, weggen, gipfeli, birnbrot
 
-Stufen einer Holzoberfläche: sägerau, gehobelt, geschliffen, lackiert
-Frühe Schreibflächen: wachstafel, tontafel, rinde, steintafel
+Zustände von bearbeitetem Holz: sägerau, gehobelt, geschliffen, lackiert
+Historische Flächen zum Beschriften: wachstafel, tontafel, birkenrinde, steintafel
 Planeten mit Ringsystem: jupiter, saturn, uranus, neptun
 Reimt sich auf Spur: schnur, uhr, nur, flur
 
 Grundformen von Bewegung: schwingung, drehung, rollbewegung, gleitbewegung
-Käsegerichte aus dem Alpenraum: käsespätzle, kasknödel, fondue, käseschnitte
+Herzhafte Käsespeisen der Alpen: käsespätzle, kasknödel, raclette, käseschnitte
 Vorgänge bei einer Orchesterprobe: einspielen, einstimmen, anspielen, wiederholen
-Material zum Trocknen: löschblatt, leinentuch, geschirrtuch, handtuch
+Saugfähiges zum Trocknen: löschblatt, leinentuch, geschirrtuch, handtuch
 
 Wörter mit -nuss: kokosnuss, walnuss, paranuss, erdnuss
-Behälter im Versand: paket, karton, holzkiste, versandtasche
-Gefühle im Wartezimmer: sorge, ungeduld, unruhe, beklommenheit
-Arten musikalischer Ensembles: trio, quartett, quintett, sextett
+Formen von Versandverpackungen: paket, karton, holzkiste, versandtasche
+Was im Wartezimmer aufkommt: sorge, ungeduld, unruhe, beklommenheit
+Ensembles nach Personenanzahl: trio, quartett, quintett, sextett
 
-Formen von Blütenständen: dolde, ähre, traube, rispe
+Wörter auf Schlaf: schlaf, halbschlaf, tiefschlaf, winterschlaf
 Wörter zur Schnelligkeit: flink, rasch, schnell, hurtig
-Werkzeuge zur Montage: kneifzange, maulschlüssel, ringratsche, inbusschlüssel
-Festlichkeiten zur Erntezeit: erntefest, kürbisfest, apfelfest, zwiebelmarkt
+Werkzeuge für die Montage: schraubzwinge, maulschlüssel, ringratsche, stiftschlüssel
+Feste rund um Ernteprodukte: erntefest, kürbisfest, apfelfest, zwiebelmarkt
 
 Materialien für Handschuhe: latex, leder, wolle, neopren
-Wörter mit -hof: bahnhof, bauernhof, innenhof, schulhof
+Wörter auf Hof: bahnhof, bauernhof, innenhof, schulhof
 Adjektive mit Doppel-n: sonnig, dünn, sinnig, gönnerhaft
 Merkmale am Kreis: radius, durchmesser, kreisbogen, sehne
 
 Teile einer Pumpe: kolben, ventil, zylinder, dichtung
-Alte Spiele im Pausenhof: seilspringen, gummitwist, fangen, kästchenhüpfen
+Klassische Pausenhofspiele: seilspringen, gummitwist, fangen, kästchenhüpfen
 Einheiten für Frequenz: hertz, kilohertz, megahertz, gigahertz
 Wörter mit Heiß-: heißwasser, heißluft, heißkleber, heißhunger
 
 Teile einer Waage: zeiger, skala, waagschale, wägebalken
 Farben nach Schmucksteinen: rubinrot, smaragdgrün, saphirblau, topasgelb
 Orte im Aargau: baden, brugg, aarau, zofingen
-Begriffe bei wenig Licht: schatten, schummerlicht, dämmerung, dunkelheit
+Nomen für wenig Licht: schatten, schummerlicht, dämmerung, dunkelheit
 
-Trennverfahren im Labor: filtrieren, destillieren, dekantieren, eindampfen
+Verfahren zum Stofftrennen: filtrieren, destillieren, dekantieren, eindampfen
 Wörter mit Vogel-: vogelhaus, vogelfutter, vogelzug, vogelstimme
 Berge in den Bayerischen Alpen: zugspitze, watzmann, hochfelln, wendelstein
-Schlüssel für Schraubenköpfe: maulschlüssel, ringschlüssel, steckschlüssel, inbusschlüssel
+Schraubenschlüssel nach Bauform: maulschlüssel, ringschlüssel, steckschlüssel, stiftschlüssel
 
 Teile eines Fahrradrads: nabe, felge, speiche, ventil
 Grautöne nach Material: aschgrau, steingrau, bleigrau, zementgrau
@@ -3020,33 +3020,33 @@ Kleine Süßigkeiten aus Zucker: kandis, lutscher, bonbon, zuckerwatte
 Wörter mit Doppel-f: kaffeebohne, affe, koffein, schiff
 
 Sterne mit bekannten Namen: sirius, aldebaran, rigel, deneb
-Ausstattung zur Brotzeit: brotzeitbrett, brotmesser, brotbeutel, serviette
-Tanzformen für Gruppen: quadrille, formationstanz, reigen, linientanz
+Zubehör für die Brotzeit: brotzeitbrett, brotmesser, brotbeutel, serviette
+Tänze für Gruppen: quadrille, formationstanz, reigen, linientanz
 Reimt sich auf Faden: laden, baden, schaden, waden
 
 Werkzeuge zum Schneiden von Papier: papierschere, rollschneider, cutter, schneidemesser
-Regionsnamen in Österreich: wachau, salzkammergut, mühlviertel, weinviertel
+Landschaften in Österreich: wachau, salzkammergut, mühlviertel, weinviertel
 Spielgeräte zum Hüpfen: trampolin, hüpfball, hüpfstab, sprungseil
-Wörter für Neugier: wissensdurst, interesse, entdeckerlust, wissbegier
+Ausdrücke für Neugier: wissensdurst, interesse, entdeckerlust, wissbegierde
 
-Fasermaterial für Papier: zellstoff, holzschliff, hadern, stroh
-Käse mit sichtbaren Löchern: emmentaler, tilsiter, gouda, maasdamer
-Verben für plötzliches Licht: blinken, aufleuchten, flackern, aufblitzen
+Faserrohstoffe in der Papierherstellung: zellstoff, holzschliff, hadern, stroh
+Schweizer Käsesorten: emmentaler, sbrinz, gruyère, vacherin
+Verben für wechselndes Licht: blinken, aufleuchten, flackern, aufblitzen
 Begrüßungen im Alltag: moin, tach, hallo, servus
 
 Wörter mit -zone: zeitzone, fußgängerzone, klimazone, parkzone
-Alte Geräte zur Tonaufzeichnung: phonograph, drahttongerät, tonbandgerät, kassettendeck
-Kantone in der französischsprachigen Schweiz: genf, waadt, neuenburg, jura
+Geräte zur analogen Tonaufnahme: phonograph, drahttongerät, tonbandgerät, kassettendeck
+Kantone der Romandie: genf, waadt, neuenburg, jura
 Formen von Pflastersteinen: kreis, sechseck, rechteck, dreieck
 
-Verben zum Entfernen von Nässe: föhnen, auswringen, abtupfen, trockenreiben
-Zahlen, durch drei teilbar: sechs, neun, achtzehn, dreißig
-Stoffe zum Stopfen von Fugen: mörtel, silikon, acryl, hanffaser
+Methoden zum Trocknen: föhnen, auswringen, abtupfen, trockenreiben
+Durch drei teilbare Zahlen: sechs, neun, achtzehn, dreißig
+Materialien zum Fugenfüllen: mörtel, silikon, acryl, hanffaser
 Geräusche an Gläsern: klirren, klimpern, klingen, scheppern
 
 Linienmuster in Zeichnungen: gestrichelt, gepunktet, gewellt, gezackt
-Weißes Gemüse in der Küche: blumenkohl, spargel, chicorée, rettich
-Wörter mit -hund: dachshund, hirtenhund, blindenhund, spürhund
+Helle Gemüsesorten: blumenkohl, spargel, chicorée, rettich
+Wörter auf Hund: dachshund, hirtenhund, blindenhund, spürhund
 Geräte im Nähatelier: nähmaschine, overlock, bügelpresse, dämpfbüste
 
 Alte Geräte zur Zeitmessung: sanduhr, sonnenuhr, wasseruhr, pendeluhr
@@ -3055,123 +3055,123 @@ Städte an der Salzach: salzburg, hallein, bischofshofen, burghausen
 Wörter für Schreck: entsetzen, schrecken, panik, bestürzung
 
 Angaben am Notensystem: bassschlüssel, taktzeichen, vorzeichen, wiederholung
-Böden im Haus: fliesen, laminat, parkett, korkboden
+Bodenbeläge im Haus: fliesen, laminat, parkett, korkboden
 Winterliches Gebäck aus dem Ofen: kokosmakrone, zimtstern, vanillekipferl, lebkuchen
-Kleine Dinge mit Spirale: schraube, korkenzieher, spirelli, feder
+Dinge mit Schraubenform: schraube, korkenzieher, fusilli, schraubenfeder
 
-Bewegungen beim Abschied: winken, zuwinken, weggehen, losfahren
+Sich beim Abschied bewegen: winken, zuwinken, weggehen, losfahren
 Holzwerkstoffe in Plattenform: sperrholz, multiplex, spanplatte, faserplatte
-Bauformen von Gelenken: kugelgelenk, drehgelenk, sattelgelenk, eigelenk
+Gelenkformen im Körper: kugelgelenk, drehgelenk, sattelgelenk, eigelenk
 Wörter mit langem o: ofen, boden, rose, bohne
 
-Bergpässe in Österreich: brenner, arlberg, fernpass, reschenpass
+Alpenpässe in Österreich: arlberg, fernpass, gerlospass, präbichl
 Klangeffekte in der Sprache: assonanz, alliteration, reim, lautmalerei
-Handwerkzeuge für Papierkanten: falzbein, schneidelineal, locher, eckenstanzer
+Werkzeuge für Papierkanten: falzbein, schneidelineal, eckenstanzer, papierschere
 Fruchtteile von Zitrusfrüchten: schale, fruchtfleisch, kern, segment
 
-Bestandteile einer Fahrradbeleuchtung: dynamo, vorderlicht, rücklicht, reflektor
+Fahrradzubehör fürs Gesehenwerden: reflektor, rücklicht, speichenlicht, vorderlicht
 Wörter mit -hals: flaschenhals, geigenhals, gitarrenhals, schwanenhals
-Naturformen aus Kalk: tropfstein, karst, sinterterrasse, kalktuff
+Kalk in der Natur: tropfstein, karst, kalktuff, sinterkruste
 Klangfarben von Stimmen: rauchig, nasal, hauchig, kehlig
 
-Gewässer und Wasserfälle im Gebirge: gletschersee, wasserfall, bergquelle, bergbach
-Drahtwerkzeuge in der Werkstatt: kombizange, rundzange, flachzange, abisolierer
-Glasformen im Labor: reagenzglas, messzylinder, rundkolben, uhrglas
+Wasser im Gebirge: gletschersee, wasserfall, bergquelle, bergbach
+Werkzeug für Drahtarbeiten: kombizange, rundzange, flachzange, abisolierer
+Glasgefäße im Labor: reagenzglas, messzylinder, rundkolben, becherglas
 Dinge mit Zahnreihe: zahnrad, sägeblatt, kamm, rechen
 
-Wörter rund um einen Kalender: kalenderwoche, datum, monat, feiertag
-Stoffe für Schürzen: denim, leinen, baumwolle, kunstleder
+Angaben in einem Kalender: kalenderwoche, datum, monat, feiertag
+Materialien für Schürzen: denim, leinen, baumwolle, kunstleder
 Teile eines Trompetenmundstücks: rand, kessel, bohrung, schaft
-Verben für rasche Reaktion: ausweichen, wegspringen, ducken, umdrehen
+Bei Bedarf rasch reagieren: ausweichen, wegspringen, ducken, umdrehen
 
-Anschlagarten am Klavier: staccato, portato, legato, nonlegato
+Artikulation beim Klavierspiel: staccato, portato, legato, tenuto
 Feste im Freien: gartenfest, straßenfest, sommerfest, seefest
-Reaktionen auf ein schönes Panorama: staunen, ergriffenheit, begeisterung, entzücken
+Sich von Schönheit berühren lassen: staunen, ergriffenheit, begeisterung, entzücken
 Wörter mit Vier-: vierradantrieb, viereck, vierling, viertakt
 
-Teile eines Farbkastens: pinsel, mischpalette, farbnapf, deckel
+Teile eines Farbkastens: farbnapf, mischmulde, deckel, pinselrinne
 Wörter mit langem e: see, tee, reh, schnee
-Wärmebezogene Metallarbeiten: löten, schweißen, schmieden, härten
+Metall mit Wärme bearbeiten: löten, schweißen, schmieden, härten
 Geografische Gegenden der Schweiz: jura, mittelland, voralpen, hochalpen
 
 Rückstände nach dem Kochen: schalen, krümel, fettfilm, teigreste
-Verben für prüfende Blicke: spähen, mustern, beäugen, beobachten
+Etwas genauer ansehen: spähen, mustern, beäugen, beobachten
 Teile für Kabelverbindungen: lüsterklemme, steckklemme, aderendhülse, kabelschuh
-Schritte beim Holzstreichen: anschleifen, entstauben, grundieren, lackieren
+Arbeitsschritte beim Holzlackieren: anschleifen, entstauben, grundieren, lackieren
 
 Wörter mit Eis-: eisbahn, eiskristall, eisblume, eistüte
-Geländeformen im Alpenraum: talboden, alm, felsgrat, geröllfeld
+Geländeformen im Alpenraum: talboden, hochplateau, felsgrat, geröllfeld
 Begriffe aus dem Chorgesang: einsatz, chorleitung, register, atemzeichen
-Rohstoffe für Salben: lanolin, vaseline, bienenwachs, sheabutter
+Fette und Wachse für Salben: lanolin, kakaobutter, bienenwachs, sheabutter
 
 Gestaltung von Heftseiten: kariert, liniert, blanko, punktiert
 Gefüllte Teigtaschen: ravioli, pierogi, gyoza, maultaschen
-Feste Materialien, die schwimmen: kork, balsaholz, paraffin, eis
+Feste Stoffe leichter als Wasser: kork, balsaholz, paraffin, eis
 Reimt sich auf Kamm: lamm, schwamm, stamm, stramm
 
-Frisuren mit gebundenem Haar: dutt, pferdeschwanz, flechtzopf, flechtkranz
+Zusammengebundene Frisuren: dutt, pferdeschwanz, flechtzopf, flechtkranz
 Türbeschläge im Altbau: klinke, türknauf, scharnier, türband
-Messgeräte mit Zeigern: tachometer, barometer, manometer, voltmeter
+Analoge Messgeräte mit Zeiger: tachometer, barometer, manometer, voltmeter
 Baumarten an Flussufern: erle, weide, pappel, ulme
 
 Laute ohne geschriebene Vokale: psst, hm, pff, brr
-Tees aus Blüten: lindenblüte, kamille, hibiskus, holunderblüte
-Museumsobjekte aus der Steinzeit: faustkeil, steinbeil, reibstein, töpferware
+Aufgüsse aus Blüten: lindenblüte, kamille, hibiskus, holunderblüte
+Gegenstände aus der Steinzeit: töpferscherbe, mahlstein, lochperle, knochenahle
 Zuflüsse des Rheins: mosel, main, neckar, lahn
 
 Farbwörter auf -blau: eisblau, taubenblau, azurblau, enzianblau
-Verben fürs Riechen: schnuppern, beschnuppern, wittern, erschnuppern
-Stempel für Papier: datumstempel, adressstempel, rundstempel, nummernstempel
+Verben fürs Riechen: schnuppern, duften, wittern, erschnuppern
+Stempel für Papier: datumsstempel, adressstempel, siegelstempel, nummernstempel
 Orte im Sauerland: winterberg, meschede, schmallenberg, olsberg
 
 Helfer zum Dehnen: gymnastikband, matte, yogablock, dehngurt
 Elemente am Briefschluss: grußformel, unterschrift, postskriptum, anlage
-Blasinstrumente aus Messing: flügelhorn, kornett, tenorhorn, sousafon
+Blechbläser mit Ventilen: flügelhorn, kornett, tenorhorn, sousafon
 Reimt sich auf Baum: raum, saum, traum, kaum
 
-Wörter fürs Lauschen: horchen, lauschen, hinlauschen, hinhören
-Hilfsmittel zum Kartenlesen: kompass, kartenmesser, planzeiger, kartenlineal
+Verben fürs genaue Hinhören: horchen, lauschen, aufhorchen, hinhören
+Hilfsmittel zur Orientierung: kompass, planzeiger, höhenmesser, wegweiser
 Aufbewahrung für Nähzubehör: nadelbüchse, nähkorb, knopfkästchen, nähkasten
-Tiere mit großem Geweih: elch, rentier, rothirsch, damhirsch
+Tiere mit Geweih: elch, rentier, rothirsch, damhirsch
 
 Gerade Zahlen über zehn: zwölf, zwanzig, vierzig, vierundachtzig
 Teile von Kleiderverschlüssen: haken, öse, schieber, druckknopf
-Landwirtschaftlich genutzte Flächen: acker, weide, wiese, rebland
-Verben mit -lauf-: laufen, anlaufen, auslaufen, weiterlaufen
+Landwirtschaftlich genutzte Flächen: acker, weide, obstwiese, rebland
+Verben mit Wortstamm lauf: laufen, anlaufen, auslaufen, weiterlaufen
 
-Arten von abgepressten Säften: apfelsaft, traubensaft, birnensaft, orangensaft
-Verben rund um die Obsternte: pflücken, aufsammeln, sortieren, einlagern
-Begriffe für Taktgruppen: zweiertakt, dreiertakt, vierertakt, sechsertakt
+Gepresste Obstsäfte: apfelsaft, traubensaft, birnensaft, orangensaft
+Arbeiten bei der Obsternte: pflücken, aufsammeln, sortieren, einlagern
+Taktarten nach Schlagzahl: zweiertakt, dreiertakt, vierertakt, sechsertakt
 Nachbarländer von Deutschland: polen, tschechien, dänemark, niederlande
 
-Baustoffe mit mineralischen Bestandteilen: terrazzo, mineralguss, betonwerkstein, gipskarton
-Geräusche des Kaffeekochens: dampfzischen, mahlgeräusch, blubbern, tropfen
+Mineralisch geprägte Baustoffe: terrazzo, mineralguss, betonwerkstein, gipskarton
+Geräusche beim Kaffeekochen: dampfzischen, mahlgeräusch, blubbern, tropfen
 Wörter mit Fehl-: fehlstart, fehldruck, fehltritt, fehlalarm
 Kartenspiele im Alpenraum: schafkopf, jassen, watten, tarock
 
-Töne in einer Glocke: oberton, unterton, schlagton, summton
-Glasgefäße für Flüssigkeiten: flasche, karaffe, pipette, trinkglas
-Teigzutaten ohne Mehl: eier, butter, zucker, salz
-Verben zum behutsamen Bewegen: bugsieren, manövrieren, schieben, schwenken
+Aus der Glockengießerei: lehmform, bronze, schmelzofen, gusskanal
+Glasgefäße für Flüssigkeiten: flasche, karaffe, glaskanne, trinkglas
+Zutaten für süßen Mürbeteig: mehl, butter, zucker, salz
+Etwas gezielt bewegen: bugsieren, manövrieren, schieben, schwenken
 
 Wörter mit Klang-: klangfarbe, klangprobe, klangschale, klangbild
-Helfer zum Zerkleinern von Gemüse: hobel, raspel, reibe, schälmesser
-Dinge, die gut schwimmen: korken, rettungsring, surfbrett, badeente
+Gemüse in Stücke teilen: gemüsehobel, raspel, reibe, küchenmesser
+Gut schwimmende Gegenstände: korken, rettungsring, surfbrett, badeente
 Alpenseen in Österreich: achensee, grundlsee, toplitzsee, plansee
 
 Faltformen für Tischservietten: fächer, spitztüte, schiffchen, bestecktasche
 Zahlwörter ohne e: fünf, acht, null, achtzig
-Stoffe für Wintermäntel: loden, wollfilz, vlies, tuch
-Gefühle bei Rätseln und Spielen: ehrgeiz, spielfreude, neugier, frustration
+Stoffe für Wintermäntel: loden, wollfilz, tweed, walkstoff
+Gefühle und Antrieb beim Spielen: ehrgeiz, spielfreude, neugier, frustration
 
 Schuhteile beim Besohlen: laufsohle, zwischensohle, absatz, rahmen
-Gerichte aus geriebenen Kartoffeln: reibekuchen, rösti, latkes, kartoffelklöße
+Schweizer Wörter für Alltagsdinge: velo, trottoir, lavabo, billett
 Wörter mit -uck-: zucker, zucken, drucken, schlucken
-Dinge mit Dreieckform: wimpel, geodreieck, dreieckstuch, pizzastück
+Italienische Musikbegriffe: crescendo, diminuendo, andante, adagio
 
-Musiknotation für Pausenlängen: achtelpause, viertelpause, ganztaktpause, mehrtaktpause
-Küstenformen an der Ostsee: bodden, förde, haff, steilküste
-Handwerkzeuge zum Fügen: zange, hammer, nietzange, tacker
+Pausen in der Notenschrift: achtelpause, viertelpause, ganztaktpause, mehrtaktpause
+Formen der Ostseeküste: bodden, förde, haff, steilküste
+Werkzeuge zum mechanischen Fügen: nietzange, tacker, nagler, hammer
 Wörter mit -ruf: anruf, zuruf, notruf, weckruf
 
 Abschnitte an einem Hemd: kragen, manschette, saum, vorderteil
@@ -3182,17 +3182,17 @@ Reimt sich auf Bach: dach, fach, schach, wach
 Zubehör im Geigenkasten: ersatzsaiten, stimmgerät, kolophonium, reinigungstuch
 Geeiste Nachtische: sorbet, granita, parfait, wassereis
 Stoffe mit gutem Wärmeschutz: kork, wollfilz, holzfaser, mineralwolle
-Verben mit Durch-: durchzählen, durchsehen, durchlesen, durchrechnen
+Verben mit durch-: durchzählen, durchsehen, durchlesen, durchrechnen
 
-Vierecke mit parallelen Seiten: quadrat, rechteck, raute, parallelogramm
-Hauptorte Schweizer Kantone: sarnen, stans, glarus, schwyz
-Wörter für Zufallsgeräusche: plopp, klack, klirr, platsch
+Vierecke mit parallelen Gegenseiten: quadrat, rechteck, raute, parallelogramm
+Kantonshauptorte in der Zentralschweiz: sarnen, stans, schwyz, zug
+Kurze lautmalerische Wörter: plopp, klack, klirr, platsch
 Spielzeug zum Stapeln: holzwürfel, stapelbecher, steckringe, bauklötze
 
 Vielfache von fünf: fünf, zehn, fünfzehn, zwanzig
-Helfer fürs Verzieren von Gebäck: spritzbeutel, sterntülle, streudose, zuckerpinzette
+Backzubehör zum Verzieren: spritzbeutel, sterntülle, streudose, zuckerpinzette
 Städte am Teutoburger Wald: detmold, bielefeld, oerlinghausen, borgholzhausen
-Wörter mit Kurz-: kurzfilm, kurzstrecke, kurzurlaub, kurzgeschichte
+Wörter mit kurzem ü: mütze, küste, hüfte, lücke
 ''',
   'inferences': r'''
 # Jana stellt vor dem Aufbruch eine Flasche Wasser ins Gefrierfach. Vor die Haustür legt sie ein Paar Wanderstöcke.
@@ -3291,6 +3291,88 @@ Worauf bereitet Bea sich mit der Zusatzbatterie vor? | Auf möglichen Strombedar
 # Jannis macht ein Foto von den Kabeln am alten Monitor. Vor dem Abziehen ordnet er jedem Kabel ein Stück Klebeband mit einer Zahl zu.
 Wann könnte Jannis das Foto wieder ansehen? | Beim Anschließen der Kabel an die richtigen Stellen. | Beim Regeln der Lautstärke auf dem Handy., Beim Lüften des Arbeitszimmers., Beim Kaufen eines Computertischs. | macht ein Foto von den Kabeln am alten Monitor
 Welche Funktion haben die Zahlen auf dem Klebeband? | Sie machen die einzelnen Kabel unterscheidbar. | Sie erhöhen die Auflösung des Bildschirms., Sie messen die Stärke des Klebers., Sie geben die Raumtemperatur an. | ordnet er jedem Kabel ein Stück Klebeband mit einer Zahl zu
+''',
+  'names': r'''
+Anna
+Paul
+Emma
+Emil
+Mia
+Elias
+Lina
+Jonas
+Lena
+Leon
+Lisa
+Finn
+Laura
+Felix
+Julia
+Ben
+Marie
+Max
+Maria
+Moritz
+Lea
+Anton
+Luisa
+Theo
+Hannah
+Oskar
+Johanna
+Noah
+Clara
+Luca
+Paula
+Tom
+Sarah
+Jan
+Jana
+Leo
+Nina
+Tim
+Nora
+Luis
+Eva
+Lukas
+Lara
+David
+Mara
+Daniel
+Mila
+Simon
+Emilia
+Julian
+Sophie
+Jakob
+Sofia
+Nils
+Leonie
+Niklas
+Leni
+Robin
+Nele
+Fabian
+Greta
+Tobias
+Frieda
+Nico
+Tilda
+Mats
+Ella
+Erik
+Ida
+Arthur
+Lotta
+Hannes
+Maja
+Linus
+Jule
+Henry
+Alina
+Karl
+Amelie
+Bruno
 ''',
   'sentences': r'''
 Im obersten Fach / des Küchenschranks / stehen die großen / Glasschüsseln.
@@ -3406,114 +3488,114 @@ Der letzte Rest / vom Kerzenwachs löste / sich mit warmem / Wasser aus dem Glas
 ''',
   'spellings': r'''
 Fahrzeug mit zwei Rädern und Pedalen | Fahrrad | Fahrad, Fahrrat, Farrad
-Gerät zur Vergrößerung sehr kleiner Dinge für die Betrachtung | Mikroskop | Mickroskop, Mikroskopp, Mikroskob
-Gerät zum Messen der Temperatur | Thermometer | Termometer, Thermomeder, Thermometa
-Harte Hülle eines Baumstamms | Rinde | Rinte, Rihnde, Rindde
-Warmer Stoffstreifen zum Umwickeln des Halses | Schal | Schahl, Schall, Schaal
-Gegenstand zum Aufschließen einer Tür | Schlüssel | Schlüsel, Schlüßel, Schlüsell
-Gegenstück zur Vorderseite | Rückseite | Rükseite, Rückseide, Rüggseite
-Klappbare Abdeckung außen am Fenster | Fensterladen | Fenstaladen, Fensterladden, Fenstarladen
+Gerät zum Betrachten winziger Zellen | Mikroskop | Mickroskop, Mikroskob, Microskop
+Gerät zum Messen der Temperatur | Thermometer | Termometer, Termometa, Thermomenter
+Bei niedriger Temperatur fest werden | gefrieren | gefriren, gefriehren, geffrieren
+Farbe von hellem Sand | beige | bège, beesch, beije
+Gegenstand zum Aufschließen einer Tür | Schlüssel | Schlüsel, Schlüßell, Schlüsell
+Gegenstück zur Vorderseite | Rückseite | Rükseite, Ruckseite, Rückseide
+Vorgang des Wechsels in ein anderes Verkehrsmittel | Umstieg | Umstiek, Umstig, Ummstieg
 Tageszeit um zwölf Uhr | Mittag | Mitag, Mittak, Mittack
-Feine Wassertröpfchen auf einer kalten Fensterscheibe | Beschlag | Beschlack, Beschlahg, Beschlagg
-Tragetasche mit zwei Gurten zum Tragen auf dem Rücken | Rucksack | Ruksack, Rucksak, Ruckzak
-Kleine Zeitspanne von einem Sechzigstel einer Stunde | Minute | Minnute, Minutte, Minude
-Kurz nach dem eben genannten Zeitpunkt | anschließend | anschliesend, anschließent, anschlißend
+Feine Wassertröpfchen auf einer kalten Fensterscheibe | Beschlag | Beschlak, Beschlack, Beschlach
+Tasche zum Tragen auf dem Rücken | Rucksack | Ruksack, Rucksak, Ruckzack
+Einzelner Augenblick | Moment | Momment, Momendt, Mohment
+Direkt nach dem eben erwähnten Vorgang | anschließend | anschliesend, anschließent, anschlißend
 Süßer Brotaufstrich aus gekochten Früchten und Zucker | Konfitüre | Konfittüre, Konfitühre, Konfietüre
-Lebensmittel aus gesäuerter Milch | Joghurt | Jogurth, Joghurth, Joghurrt
-Zwei Keksplatten mit einer Füllung dazwischen | Doppelkeks | Dopelkeks, Doppelkex, Doppelkekks
-Rote Salatzutat mit saftigem Fruchtfleisch und vielen kleinen Kernen | Tomate | Tommatte, Tohmate, Tommade
-Essbare Wurzel mit orangefarbenem Fruchtfleisch | Karotte | Karote, Karrotte, Karodde
-Gemüse mit vielen dünnen übereinanderliegenden Schichten | Zwiebel | Zwibel, Zwiebl, Zwiebell
+Leicht säuerliches Milchprodukt zum Löffeln | Joghurt | Jogurth, Joghurth, Joggurt
+Im Ganzen betrachtet | insgesamt | insgesammt, in gesamt, insgesampt
+Fliegende Insekten mit großen Augen und zwei Paar langen Flügeln | Libellen | Liebellen, Libelen, Libbellen
+Essbare Wurzel mit orangefarbenem Fruchtfleisch | Karotte | Karote, Karrotte, Karrote
+Gemüse mit vielen dünnen übereinanderliegenden Schichten | Zwiebel | Zwibel, Zwibbel, Zwiebl
 Obst mit samtiger Schale und großem Stein | Pfirsich | Pfirschich, Pfirssich, Pfirsisch
-Kräuterpflanze mit typischem Duft für viele Tomatengerichte | Basilikum | Bazilikum, Basillickum, Basillikum
-Gerät zum Erhitzen von Brotscheiben | Toaster | Toster, Toastter, Toasta
-Leuchtender Teil einer brennenden Kerze über dem Docht | Flamme | Flame, Flahme, Flammeh
-Zeitraum von Montag bis Sonntag | Woche | Wocke, Wohche, Wocche
-Gleichmäßige Abfolge von Schlägen in der Musik | Rhythmus | Rythmus, Rhytmus, Rythmuss
-Große Gruppe für die gemeinsame Aufführung von Instrumentalmusik | Orchester | Orchesta, Orkester, Orchestter
-Tasteninstrument mit Pfeifen | Orgel | Orrgel, Orgl, Orkel
-Holzblasinstrument mit einfachem Rohrblatt und Metallrohr | Saxofon | Saxoffon, Saxofong, Saxofan
-Blechblasinstrument mit nach vorn gerichtetem Schalltrichter und meist drei Ventilen | Trompete | Trompette, Trompähte, Trommpete
-Gehäuse für die Stimmwirbel am oberen Ende einer Geige | Wirbelkasten | Wirbellkasten, Wirbelkassten, Wirbelkastenn
-Rand des Bahnsteigs unmittelbar neben den Gleisen | Bahnsteigkante | Bansteigkante, Bahnsteickante, Bahnsteigkannte
+Duftendes Kraut für Tomatensoße und grünes Pesto | Basilikum | Bazilikum, Basillicum, Basillikum
+Gerät zum Rösten von Brotscheiben | Toaster | Toster, Toastter, Toasta
+Kleine weiße Blume mit gelber Mitte auf dem Rasen | Gänseblümchen | Genseblümchen, Gänseblühmchen, Gänzeblümchen
+Eine von mehreren Ausführungen derselben Sache | Variante | Varjante, Varriante, Wariante
+Muster aus betonten und unbetonten Schlägen in der Musik | Rhythmus | Rythmus, Rhytmus, Rytmus
+Große Gruppe für die gemeinsame Aufführung von Instrumentalmusik | Orchester | Orchesta, Orkester, Orchesther
+Mit einem leisen hohen Ton vibrieren | surren | suren, suhren, zurren
+Bild aus kleinen bunten Glasstücken | Glasmosaik | Glasmosaiik, Glasmossaik, Glasmosaick
+Blechblasinstrument mit Schalltrichter und meist drei Ventilen | Trompete | Trompette, Trommpete, Trompedde
+Den Klang oder das Hören betreffend | akustisch | akkustisch, akustich, ackustisch
+Längs markierter Teil der Fahrbahn für eine Reihe von Fahrzeugen | Fahrstreifen | Farstreifen, Fahrstreiffen, Fahrstraifen
 Mitfahrende Person in einem öffentlichen Verkehrsmittel | Fahrgast | Fargast, Fahrgasst, Farrgast
 Behälter zum Transport von Kleidung auf Reisen | Koffer | Kofer, Koffa, Kohfer
-Riemen zum Sichern angeschnallter Personen im Fahrzeug | Sicherheitsgurt | Sicheheitsgurt, Sicherheitsgurd, Sicherheitzgurt
+Vorab festgelegte zeitliche Abfolge von Arbeitsschritten | Zeitplan | Zeidplan, Zeitplahn, Zaitplan
 Weg um eine gesperrte Straße herum | Umleitung | Umleittung, Uhmleitung, Umleitunk
-Verkehrsmittel auf Schienen in einem Tunnel unter der Stadt | Untergrundbahn | Untergrunbahn, Untergruntbahn, Untergrundban
+Reisetaschen und Koffer zusammen | Gepäck | Gepeck, Gepäk, Geppäck
 Senkrechter Teil des Rahmens seitlich einer Türöffnung | Türpfosten | Türfosten, Türpfossten, Türpfohsten
-Stockwerk direkt unter den Dachschrägen | Dachgeschoss | Dahchgeschoss, Dageschoss, Dachgeschos
-Gewebe zum Verdunkeln eines Fensters | Vorhang | Vohrhang, Forhang, Vorhank
-Lange gepolsterte Sitzgelegenheit für mehrere Personen | Sofa | Soffa, Sohfa, Sofah
-Elektrischer Signalgeber an der Haustür | Klingel | Klingell, Klinggel, Kliengel
-Behälter zum Sammeln getragener Kleidung | Wäschekorb | Wäschkorb, Wäschekorp, Wäschekorbb
-Einzelnes Strickkleidungsstück für einen Fuß | Socke | Soke, Sogge, Sokke
-Strickkleidungsstück zum Überziehen über Kopf und Arme | Pullover | Pullovver, Pulover, Pullower
-Verbindungsstelle zwischen Unterarm und Hand | Handgelenk | Handgelenck, Hantgelenk, Handgelehnk
-Teil des Gesichts zwischen Augenbrauen und Haaransatz | Stirn | Stiern, Stirnn, Stin
-Harte Schicht an der Oberseite einer Fingerspitze | Fingernagel | Fingernahgel, Fingernagell, Fingernagl
+Stockwerk direkt unter den Dachschrägen | Dachgeschoss | Dachgeschohs, Dageschoss, Dachgeschos
+Stoffbahn vor einem Fenster | Vorhang | Vohrhang, Forhang, Vorhank
+Zur selben Zeit | gleichzeitig | gleichzeidig, gleichzeittig, gleichzaitig
+Gerät an der Haustür zum akustischen Anmelden eines Besuchs | Klingel | Klingell, Klinggel, Kliengel
+Behälter zum Sammeln getragener Kleidung | Wäschekorb | Wäschkorb, Wäschekorp, Weschekorb
+Kurzer gestrickter Überzug für einen Fuß | Socke | Soke, Sogge, Sokke
+Wetterfeste Jacke zum Schutz vor Nässe | Regenjacke | Reegenjacke, Regenjake, Regenjakke
+Verbindungsstelle zwischen Unterarm und Hand | Handgelenk | Handgelenck, Hantgelenk, Hantgelenck
+Senkrecht von oben nach unten ausgerichtet | lotrecht | lottrecht, lohtrecht, lodrecht
+Harte Platte auf der Oberseite einer Fingerspitze | Fingernagel | Fingernahgel, Fingernagl, Fingernaggel
 Winterjacke mit einer Füllung aus besonders weichen Vogelfedern | Daunenjacke | Daunenjake, Daunnenjacke, Daunenjakke
-Drahtgestell zum Trocknen nasser Kleidung | Wäscheständer | Wäschständer, Wäschestännder, Wescheständer
-Zu einer Schlaufe gelegtes Band mit zwei freien Enden | Schleife | Schleiffe, Schleive, Shleife
-Festes stärkeres Papier für Schachteln | Pappe | Pape, Pabbe, Pahpe
+Gestell zum Trocknen nasser Kleidung | Wäscheständer | Wäschständer, Wäschestender, Wescheständer
+Knoten aus zwei Schlaufen mit freien Enden | Schleife | Schleiffe, Schleive, Shleife
+Festes dickes Papier für Schachteln | Pappe | Pape, Pabbe, Pahpe
 Schreibstift mit einer Mine aus Graphit | Bleistift | Bleisstift, Bleistiefft, Bleischtift
 Schreibstift mit Feder und integriertem Tintenvorrat | Füller | Fülla, Fühler, Füler
-Werkzeug mit zwei drehbar verbundenen Schneiden | Schere | Schäre, Schehre, Scherre
-Schmaler Streifen zum Wiederfinden einer Buchseite | Lesezeichen | Lessezeichen, Lesetzeichen, Lesezeischen
+Flüssigkeit zum Schreiben mit einer Feder | Tinte | Tinde, Tintte, Tihnte
+Schmaler Streifen zum Wiederfinden einer Buchseite | Lesezeichen | Lessezeichen, Lesezeihen, Lesezeischen
 Gegenstand zum Wegreiben von Bleistiftstrichen | Radiergummi | Raddiergummi, Radirgummi, Radiergumi
-Kleine gebogene Metallspange für lose Blätter | Büroklammer | Bürokklammer, Büroklarmer, Büroklamer
-Zusammenstellung von Tagen und Monaten eines Jahres | Kalender | Kallender, Kahlender, Kalenda
-Auszufüllendes Blatt mit Feldern und festen Fragen | Formular | Formullar, Formulahr, Formolahr
+Kleine gebogene Metallspange für lose Blätter | Büroklammer | Bürokklammer, Büroklahmer, Büroklamer
+Übersicht über Tage und Monate eines Jahres | Kalender | Kallender, Kahlender, Kalenda
+Auszufüllendes Blatt mit vorgegebenen Feldern | Formular | Formullar, Formulahr, Formolar
 Kurzer schriftlicher Vermerk als Gedächtnisstütze | Notiz | Notitz, Notizt, Nottiz
-Wasservogel mit breitem Schnabel und typischem Quaken | Ente | Endte, Ennte, Entte
-Tier mit Haus auf dem Rücken und langsamem Kriechgang | Schnecke | Schneke, Schnegge, Schnäcke
-Kleines Insekt mit schwarzen Punkten auf roten Flügeldecken | Marienkäfer | Marienkefer, Marihenkäfer, Marienkäffer
+Straßenbelag mit einem Bindemittel aus Erdöl | Asphalt | Asfalt, Aspahlt, Asphald
+Langsames Weichtier mit Fühlern und oft einem Haus auf dem Rücken | Schnecke | Schneke, Schnegge, Schnäcke
+Kleiner Käfer mit schwarzen Punkten auf roten Flügeldecken | Marienkäfer | Marienkefer, Marienkäffer, Marienkäver
 Pelziges Insekt mit tiefem Summton beim Blütenbesuch | Hummel | Humel, Hummell, Huhmel
 Insekt mit großen und oft bunten Flügeln | Schmetterling | Schmeterling, Schmetterlink, Schmäterling
 Laubbaum mit heller Rinde und oft dreieckigen Blättern | Birke | Birkke, Bierke, Birge
-Dünne Schicht aus Eiskristallen auf Blättern | Reif | Reiff, Raif, Reiph
-Niederschlag in Form kleiner Eiskörner | Hagel | Haagel, Hahgel, Hagell
-Weitgehend flache Landschaft mit wenig Höhenunterschied | Ebene | Ehbene, Eebene, Ebäne
-Plötzlicher kurzer Windstoß | Böe | Böhe, Böeh, Böh
-Natürlicher Begleiter der Erde am Himmel | Mond | Mont, Mohnd, Monnd
+Dünne Schicht aus Eiskristallen auf Blättern | Reif | Raif, Reiff, Reiph
+Regen aus einer dichten Folge sehr feiner Tropfen | Nieselregen | Nisselregen, Niselregen, Niesellregen
+Flache Landschaft mit geringen Höhenunterschieden | Ebene | Ehbene, Eebene, Ebäne
+Plötzlich und ohne Vorwarnung | unvermittelt | unvermitelt, unvermitteld, unvermietelt
+Dunkler Umriss auf einer beleuchteten Fläche hinter einem Gegenstand | Schatten | Schaten, Schadden, Shatten
 Aufmerksam und ohne Ablenkung bei der Sache | konzentriert | konzetriert, konzentrirt, konzenntiert
-Waagerechtes Brett zum Abstoßen vor dem Sprung ins Wasser | Sprungbrett | Sprungbret, Sprunkbrett, Sprungbrätt
+Brett zum Abstoßen vor einem Sprung ins Wasser | Sprungbrett | Sprungbret, Sprunkbrett, Sprungbrätt
 Fester Griff zum Festhalten an einer Treppe | Handlauf | Hantlauf, Handlauff, Handlauv
-Stiel mit breitem flachem Blatt zum Fortbewegen eines kleinen Boots | Paddel | Padel, Paddell, Paddäl
-Vorgang des gezielten Streckens eines Muskels | Dehnung | Denung, Dehnunng, Dehnnug
-Wasserbecken mit abgegrenzten Bahnen für den Sport | Schwimmbecken | Schwimbecken, Schwimmbeken, Schwimmbeggen
-Flache Unterlage aus Schaumstoff für Gymnastik | Turnmatte | Turnmate, Turnmadde, Turmnatze
+Stiel mit flachem Blatt zum Fortbewegen eines kleinen Boots | Paddel | Padel, Paddell, Paddäl
+Stark geneigt und mühsam hinaufzugehen | steil | stail, steihl, steill
+Wasserbecken zum Ziehen von Bahnen beim Sport | Schwimmbecken | Schwimbecken, Schwimmbeken, Schwimmbeggen
+Weiche Unterlage für Gymnastik am Boden | Turnmatte | Turnmate, Turnmadde, Turnmahte
 Bewegung einer Scheibe um ihre eigene Achse | Drehung | Dreung, Drehunk, Dreuhung
 Freude auf ein bevorstehendes schönes Ereignis | Vorfreude | Vorfreute, Vorfroide, Forfreude
 Fähigkeit zum ruhigen Warten auch über längere Zeit | Geduld | Gedult, Geduhld, Gedduld
 Ausdruck von Bedauern über einen eigenen Fehler | Entschuldigung | Endschuldigung, Entschuldickung, Entschulldigung
-Gefühl nach dem Wegfall einer Sorge | Erleichterung | Erleichterrung, Erleichterunk, Ehrleichterung
-Höfliche Aufforderung zu einem Besuch | Einladung | Einladdung, Einlatung, Einladunng
-Mitteilung über den Ausfall einer Verabredung | Absage | Absaage, Absahge, Absagge
-Wunsch etwas Unbekanntes zu erfahren | Neugier | Neugir, Neugiehr, Noigier
-Zusage zum späteren Einhalten | Versprechen | Fersprechen, Versprehen, Versprechhen
-Einigung nach gegenseitigem Nachgeben | Kompromiss | Kompromis, Kommpromiss, Kompromißs
+Bemerkenswert und keineswegs alltäglich | außergewöhnlich | aussergewönlich, außergwöhnlich, außergewehnlich
+Festlicher Anlass mit Gästen | Feier | Faier, Fejer, Feyer
+Nicht zueinander passend oder einander ausschließend | widersprüchlich | wiedersprüchlich, widersprüglich, wiedersprüglig
+Starkes Interesse an Unbekanntem | Neugier | Neugir, Neugiehr, Noigier
+Ausdrückliche Zusage für ein bestimmtes zukünftiges Handeln | Versprechen | Fersprechen, Versprehen, Versprechhen
+Einigung nach gegenseitigem Nachgeben | Kompromiss | Kompromis, Kommpromiss, Komprommiss
 Umlaufende Nachricht aus ungesicherter Quelle | Gerücht | Gerühcht, Gerüchd, Gerrücht
 Beleg für eine erfolgte Zahlung | Quittung | Quitung, Kuitung, Quittunk
 Verringerung des ursprünglichen Preises | Rabatt | Rabat, Rabbatt, Rabadd
-Ausgedruckter Beleg aus der Ladenkasse für einen Einkauf | Kassenbon | Kasebon, Kassenbong, Kassenbohn
-Aufforderung zum Bezahlen einer Ware mit Aufstellung der Beträge | Rechnung | Rechung, Rechnug, Rehnung
+Ausgedruckter Einkaufsbeleg aus der Ladenkasse | Kassenbon | Kasebon, Kassenbong, Kassenbohn
+Aufstellung der zu zahlenden Beträge | Rechnung | Rechung, Rechnug, Rehnung
 Kleines Behältnis für Bargeld und Karten zum Mitnehmen | Geldbörse | Geltbörse, Geldböhrse, Geldbörrse
-Briefhülle aus Papier mit verschließbarer Lasche | Briefumschlag | Brifumschlag, Briefumschlak, Briefunschlag
-Stück Klebeband zum Verschließen eines Versandkartons | Paketband | Packetband, Pakettband, Pakedband
-Tor an der Zufahrt zu einem Hof | Einfahrtstor | Einfartstor, Einfahrtstohr, Einfahrrtstor
+Papierhülle zum Verschicken eines Briefes | Briefumschlag | Brifumschlag, Briefumschlak, Briefunschlag
+Breites Klebeband zum Verschließen von Versandkartons | Paketband | Packetband, Pakettband, Pakedband
+Fester Termin für eine Verabredung oder Besprechung | Termin | Termien, Terrmin, Tärmin
 Weitergegebene Information in schriftlicher oder mündlicher Form | Mitteilung | Mitteilunk, Miteilung, Mittteilung
-Zeitraum mit einem festen Ende zum Erledigen einer Aufgabe | Frist | Friest, Frisst, Frisd
-Handwerkzeug mit Stiel und schwerem Kopf zum Einschlagen von Nägeln | Hammer | Hamer, Hamma, Hahmer
+Aus diesem Grund | deswegen | desswegen, desweegen, deswegn
+Handwerkzeug zum Einschlagen von Nägeln | Hammer | Hamer, Hamma, Hahmer
 Werkzeug zum festen Einspannen eines Werkstücks | Schraubstock | Schraupstock, Schraubstok, Schraubstog
-Rundes Gefäß mit Bügel zum Tragen von Wasser | Eimer | Eimerr, Aimer, Eihmer
-Kleines Glas zum Vergrößern von Schrift | Lupe | Luppe, Luhpe, Lube
+Fahrgerät für eine Person mit Trittbrett und Lenker | Roller | Roler, Rolla, Rohler
+Vergrößerungsglas mit Griff oder Rahmen | Lupe | Luppe, Luhpe, Lube
 Werkzeug mit vielen Zähnen zum Durchtrennen von Holz | Säge | Sege, Sägge, Sähge
 Kleines Holzteilchen als Abfall beim Hobeln | Span | Spahn, Spaan, Spann
-Aufgerollte Messhilfe aus flexiblem Material | Maßband | Massbant, Maßbahnd, Maßbant
-Feste Buchse in der Wand für einen Netzstecker | Steckdose | Stekdose, Stäckdose, Steckdosse
-Gerät mit drehenden Flügeln für einen kühlenden Luftstrom | Ventilator | Fentilator, Ventilllator, Wentilator
-Getrocknete Farbschicht auf einer Wand oder einem Holzstück | Anstrich | Annstrich, Anstriech, Anstrisch
+Flexibles Band mit Strichen und Zahlen zum Messen von Längen | Maßband | Masband, Maßbahnd, Maßbant
+Feste Buchse an der Wand für einen Netzstecker | Steckdose | Stekdose, Stäckdose, Steckdosse
+Gerät mit drehenden Flügeln für einen kühlenden Luftstrom | Ventilator | Fentilator, Ventillator, Wentilator
+Ohne Glanz | matt | mat, madd, maht
 Sehr genau und bis in die Einzelheiten stimmig | präzise | prezise, prätzise, präziese
 ''',
   'sprint': r'''
@@ -3694,6 +3776,254 @@ Wo befindet sich die Ablage in der Werkstatt? | hinter dem Aufsteller mit den Ö
 ? Womit legt Marit die Form aus? | mit Backpapier | mit Alufolie; mit einem Küchentuch; mit einer Silikonmatte
 ? Wie viele Aprikosenhälften liegen auf dem Teig? | zwölf | sechs; acht; zehn
 ? Was streut Marit nach dem Abkühlen auf den Kuchen? | gehackte Mandeln | gehackte Walnüsse; zerstoßene Haferflocken; feine Kokosraspeln
+
+# Rückgabe am Abend
+> Vor der Stadtbibliothek zieht Nela ihren Roman aus einem Stoffbeutel.
+> Über der Rückgabeklappe hängt eine Wanduhr.
+> Nachdem das Buch durch die Klappe gerutscht ist, steckt sie den Rückgabebeleg in ihr Portemonnaie.
+? Woraus holt Nela ihren Roman? | aus einem Stoffbeutel | aus einem Rucksack; aus einer Einkaufstasche; aus einem Fahrradkorb
+? Was hängt über der Rückgabeklappe? | eine Wanduhr | eine Kellerlampe; eine Klingel; eine Hausnummer
+? Wohin steckt Nela den Rückgabebeleg? | in ihr Portemonnaie | in ihre Manteltasche; in ihr Notizbuch; in ihre Handyhülle
+
+# Luft für den Hinterreifen
+> Vor der Radtour stellt Levin sein Fahrrad neben das Gartentor.
+> Zum Aufpumpen holt er die Standpumpe aus dem Schuppen.
+> Anschließend steckt er eine Ersatzkappe fürs Ventil in die Satteltasche.
+? Wo stellt Levin sein Fahrrad ab? | neben das Gartentor | hinter die Garage; vor die Haustür; unter die Kellertreppe
+? Welche Pumpe holt Levin? | die Standpumpe | die Fußpumpe; die Minipumpe; die Akkupumpe
+? Wohin steckt Levin die Ersatzkappe? | in die Satteltasche | ins Seitenfach; in den Lenkerkorb; in die Jackentasche
+
+# Erste Runde an der Töpferscheibe
+> Im Töpferkurs formt Aylin aus einem Klumpen Ton eine kleine Schale.
+> Den Rand glättet sie mit einem feuchten Schwamm.
+> Zum Trocknen stellt sie ihr Werk auf ein Holzbrett.
+? Was formt Aylin im Kurs? | eine kleine Schale | einen flachen Teller; einen hohen Becher; eine runde Vase
+? Womit glättet Aylin den Rand? | mit einem feuchten Schwamm | mit einem weichen Pinsel; mit einem trockenen Tuch; mit einem dünnen Draht
+? Worauf stellt Aylin ihr Werk zum Trocknen? | auf ein Holzbrett | auf ein Blech; auf eine Glasplatte; auf einen Korbdeckel
+
+# Der Weg durch die Wiesen
+> An der Weggabelung folgt Jochen dem Schild zur alten Mühle.
+> Hinter der nächsten Kurve überquert er einen Bach auf einer Holzbrücke.
+> Am Ziel bleibt er vor dem stillstehenden Mühlrad stehen.
+? Wohin weist das Schild, dem Jochen folgt? | zur alten Mühle | zum Aussichtsturm; zum Dorfplatz; zur Obstwiese
+? Worauf überquert Jochen den Bach? | auf einer Holzbrücke | auf einer Steinbrücke; auf einem Metallsteg; auf großen Trittsteinen
+? Wovor bleibt Jochen am Ziel stehen? | vor dem stillstehenden Mühlrad | vor der verschlossenen Scheune; vor einem runden Brunnen; vor einer Schautafel
+
+# Ein Paket für die Schwester
+> Für seine Schwester legt Mehmet einen gestrickten Schal in einen Karton.
+> Den freien Platz im Karton stopft er mit zerknülltem Packpapier aus.
+> Auf das fertige Paket klebt er das Adressetikett oben rechts.
+? Was legt Mehmet für seine Schwester in den Karton? | einen gestrickten Schal | eine gefaltete Decke; ein genähtes Kissen; ein bemaltes Brettspiel
+? Womit füllt Mehmet den freien Platz im Karton? | mit zerknülltem Packpapier | mit kleinen Stoffresten; mit einer Lage Wellpappe; mit Holzwolle
+? Wo bringt Mehmet das Adressetikett an? | oben rechts | oben links; unten rechts; unten links
+
+# Probe im Saal
+> Vor der Probe stellt Carla ihren Notenständer ans Fenster.
+> Auf dem Notenblatt markiert sie die Wiederholung mit einem Bleistift.
+> Als alle bereit sind, gibt die Kursleiterin das Zeichen zum Einsatz mit einem Nicken.
+? Wohin stellt Carla ihren Notenständer? | ans Fenster | an die Tür; neben das Klavier; vor den Spiegel
+? Womit markiert Carla die Wiederholung? | einem Bleistift | einem Textmarker; einem Kugelschreiber; einem Filzstift
+? Wie gibt die Kursleiterin das Zeichen zum Einsatz? | mit einem Nicken | mit einem Klatschen; mit einem Fingerschnipsen; mit einem Handzeichen
+
+# Der wackelige Griff
+> Beim Öffnen der Kommode fällt Pia der rechte Griff entgegen.
+> Unter der Kommode findet sie die lose Schraube.
+> Nach dem Festziehen testet sie den Griff an der obersten Schublade.
+? Welches Teil fällt Pia entgegen? | der rechte Griff | ein Holzknopf; eine Zierleiste; der linke Griff
+? Was findet Pia unter der Kommode? | die lose Schraube | eine Unterlegscheibe; einen Dübel; eine Mutter
+? An welcher Schublade testet Pia den Griff? | an der obersten Schublade | an der mittleren Schublade; an der untersten Schublade; an der zweiten Schublade von oben
+
+# Kräuter fürs Abendessen
+> Für den Kartoffelsalat schneidet Timo frischen Schnittlauch.
+> Die Salatsoße rührt er mit einem Schneebesen an.
+> Bis zum Abend deckt er die Schüssel mit einem Teller ab.
+? Welches Kraut schneidet Timo für den Kartoffelsalat? | frischen Schnittlauch | frischen Dill; glatte Petersilie; frischen Kerbel
+? Womit rührt Timo die Salatsoße an? | mit einem Schneebesen | mit einer Gabel; mit einem Holzlöffel; mit einem Teigschaber
+? Womit deckt Timo die Schüssel ab? | mit einem Teller | mit einem Küchentuch; mit einer Haube; mit Frischhaltefolie
+
+# Einkauf für die Suppe
+> Auf dem Wochenmarkt nimmt Greta zwei Stangen Lauch mit.
+> An der Kasse zieht sie einen zerknitterten Einkaufszettel aus der Jackentasche.
+> Für den Heimweg packt sie den Einkauf in einen Weidenkorb.
+? Welches Gemüse kauft Greta auf dem Wochenmarkt? | Lauch | Sellerie; Fenchel; Kohlrabi
+? Was zieht Greta an der Kasse aus der Jackentasche? | einen zerknitterten Einkaufszettel | einen alten Kassenbon; ein gefaltetes Taschentuch; einen leeren Umschlag
+? Wohinein packt Greta ihren Einkauf? | in einen Weidenkorb | in eine Papiertüte; in einen Rucksack; in eine Klappkiste
+
+# Empfang im Gästehaus
+> Beim Einchecken bekommt Arne ein Zimmer im Erdgeschoss.
+> Am Zimmerschlüssel hängt ein eckiger Anhänger.
+> Vor dem Auspacken hängt Arne seine Jacke an die Garderobe.
+? Wo liegt Arnes Zimmer? | im Erdgeschoss | im Dachgeschoss; im ersten Stock; im zweiten Stock
+? Welche Form hat der Anhänger am Zimmerschlüssel? | eckig | rund; oval; herzförmig
+? Wohin hängt Arne seine Jacke? | an die Garderobe | über die Stuhllehne; an die Türklinke; an den Fenstergriff
+
+# Das erste Foto am Morgen
+> Für ihr erstes Foto richtet Maja die Kamera auf einen Baumstumpf.
+> Auf der Schnittfläche liegen ein paar Eicheln.
+> Für die Nahaufnahme fotografiert Maja aus der Hocke.
+? Worauf richtet Maja zuerst die Kamera? | auf einen Baumstumpf | auf eine Parkbank; auf eine Hecke; auf einen Findling
+? Was liegt auf der Schnittfläche? | ein paar Eicheln | ein paar Kastanien; ein paar Bucheckern; ein paar Haselnüsse
+? Aus welcher Haltung fotografiert Maja bei der Nahaufnahme? | aus der Hocke | im Sitzen; im Stehen; im Liegen
+
+# An der Bäckertheke
+> An der Bäckertheke entscheidet sich Benno für eine Mohnschnecke.
+> Die Verkäuferin legt das Gebäck auf einen kleinen Pappteller.
+> Benno nimmt am Tresen noch eine Serviette mit.
+? Welches Gebäck sucht sich Benno aus? | eine Mohnschnecke | ein Rosinenbrötchen; einen Mandelkeks; einen Nusszopf
+? Worauf legt die Verkäuferin das Gebäck? | auf einen kleinen Pappteller | auf ein Holzbrett; auf eine Porzellanplatte; auf ein Tablett
+? Was nimmt Benno am Tresen zusätzlich mit? | eine Serviette | einen Teelöffel; einen Zuckerwürfel; einen Strohhalm
+
+# Ein Platz fürs Puzzle
+> Rike breitet das Puzzle auf dem Esstisch aus.
+> Für den Anfang sammelt sie alle Randteile in einer flachen Schachtel.
+> Als der Rahmen fertig ist, setzt sie zuerst den Leuchtturm zusammen.
+? Wo breitet Rike das Puzzle aus? | auf dem Esstisch | auf dem Teppich; auf der Fensterbank; auf dem Schreibtisch
+? Worin sammelt Rike die Randteile? | in einer flachen Schachtel | in einer tiefen Schüssel; in einem Stoffbeutel; in einem Schuhkarton
+? Welches Motiv setzt Rike nach dem Rahmen zuerst zusammen? | den Leuchtturm | das Segelboot; die Strandkörbe; die Möwen
+
+# Warten auf die Fähre
+> Am Anleger kauft Nils die Fahrkarte an einem Automaten.
+> Auf der Anzeigetafel liest er als Abfahrtszeit Viertel nach drei.
+> Bis zum Einsteigen stellt er sich unter ein Vordach.
+? Wo kauft Nils seine Fahrkarte? | an einem Automaten | am Schalter; an einem Kiosk; an der Bordkasse
+? Welche Abfahrtszeit steht auf der Anzeigetafel? | Viertel nach drei | halb drei; Viertel vor vier; halb vier
+? Wo stellt sich Nils während der Wartezeit hin? | unter ein Vordach | hinter einen Windschutz; neben eine Sitzbank; vor den Fahrplan
+
+# Der neue Platz für den Farn
+> Als Silke den Farn umtopft, nimmt sie einen Topf aus Ton.
+> Das Loch im Boden deckt sie mit einer Tonscherbe ab.
+> Den umgetopften Farn stellt sie ins Treppenhaus.
+? Aus welchem Material besteht der neue Topf? | Ton | Kunststoff; Metall; Glas
+? Womit deckt Silke das Loch im Topfboden ab? | mit einer Tonscherbe | mit einem Stück Gitter; mit einem flachen Stein; mit einem Kaffeefilter
+? Wohin stellt Silke den Farn nach dem Umtopfen? | ins Treppenhaus | auf den Balkon; neben die Spüle; auf die Veranda
+
+# Feierabend im Schwimmbad
+> Im Schwimmbad verstaut Daniel seine Schuhe im untersten Fach.
+> Vor dem Start hängt er sein Handtuch über das Geländer.
+> Zum Abschluss schwimmt er noch zwei Bahnen auf dem Rücken.
+? In welchem Fach verstaut Daniel seine Schuhe? | im untersten Fach | im obersten Fach; im mittleren Fach; im zweiten Fach von unten
+? Wohin hängt Daniel sein Handtuch? | über das Geländer | an einen Haken; über die Stuhllehne; an die Sprossenwand
+? In welcher Lage schwimmt Daniel zum Abschluss? | auf dem Rücken | auf dem Bauch; auf der linken Seite; auf der rechten Seite
+
+# Ein Tisch für zwei
+> Im Café sucht sich Jule einen Tisch neben der Bücherwand.
+> Auf der Tageskarte fällt ihr die Zitronentarte auf.
+> Als ihre Freundin dazukommt, schiebt Jule ihr die Speisekarte hin.
+? Wo steht der Tisch, den Jule auswählt? | neben der Bücherwand | neben dem Eingang; vor dem Tresen; hinten im Garten
+? Welches Gebäck fällt Jule auf der Tageskarte auf? | Zitronentarte | Pflaumenkuchen; Apfelstrudel; Streuseltaler
+? Was schiebt Jule ihrer Freundin hin? | die Speisekarte | den Zuckerstreuer; die Rechnung; den Brotkorb
+
+# Am Ausleihtresen
+> In der Werkzeugausleihe bittet Jan um eine Wasserwaage.
+> Die Mitarbeiterin schreibt die Rückgabefrist auf einen abreißbaren Zettel.
+> Auf dem Weg nach draußen steckt Jan den Zettel in sein Brillenetui.
+? Welches Werkzeug möchte Jan ausleihen? | eine Wasserwaage | eine Holzfeile; eine Rohrzange; einen Seitenschneider
+? Worauf schreibt die Mitarbeiterin die Rückgabefrist? | auf einen abreißbaren Zettel | auf einen Briefumschlag; auf eine Visitenkarte; auf ein Haftetikett
+? Wohin steckt Jan den Zettel? | in sein Brillenetui | in seine Hosentasche; in seine Werkzeugtasche; in sein Kartenfach
+
+# Ein Knopf für die Jacke
+> Für ihre Jacke wählt Derya einen Knopf aus Holz.
+> Beim Garn entscheidet sie sich für Dunkelblau.
+> Nach dem letzten Stich schneidet sie den Faden mit der kleinen Schere ab.
+? Aus welchem Material ist der Knopf? | Holz | Metall; Perlmutt; Kunststoff
+? Welche Farbe hat das Garn, das Derya auswählt? | Dunkelblau | Hellgrau; Schwarz; Dunkelgrün
+? Womit schneidet Derya den Faden ab? | mit der kleinen Schere | mit einem Fadentrenner; mit einer Klinge; mit einer Nagelzange
+
+# Gäste auf dem Balkon
+> Auf dem Balkon schiebt Ronja den Tisch an die Hauswand.
+> Damit die Tischdecke nicht rutscht, befestigt sie die Ecken mit Klammern.
+> Für den kühlen Abend legt sie eine Wolldecke auf die Bank.
+? Wohin schiebt Ronja den Tisch? | an die Hauswand | an das Geländer; vor die Balkontür; neben das Blumenregal
+? Womit befestigt Ronja die Ecken der Tischdecke? | mit Klammern | mit Magneten; mit Schnüren; mit Gewichten
+? Was legt Ronja für den Abend auf die Bank? | eine Wolldecke | ein Sitzpolster; ein Schaffell; eine Strickjacke
+
+# Beim Basketballtraining
+> Vor dem Basketballtraining bindet Oskar seine Schnürsenkel mit einem Doppelknoten.
+> Zum Aufwärmen dribbelt er zwischen den Hütchen hindurch.
+> Beim ersten Wurf trifft der Ball nur den Ring.
+? Wie bindet Oskar seine Schnürsenkel? | mit einem Doppelknoten | mit einer einfachen Schleife; mit einem Kreuzknoten; mit einem Dreifachknoten
+? Wo dribbelt Oskar beim Aufwärmen entlang? | zwischen den Hütchen hindurch | an der Seitenlinie entlang; um den Mittelkreis herum; bis zur Hallenwand
+? Was trifft der Ball beim ersten Wurf? | den Ring | das Brett; das Netz; den Pfosten
+
+# Die erste Naht
+> Im Nähkurs zeichnet Bea den Schnitt auf kariertes Papier.
+> Die zugeschnittenen Stoffstücke hält sie mit Stecknadeln zusammen.
+> Am Ende bügelt sie die erste Naht auf einem Reisebügelbrett glatt.
+? Worauf zeichnet Bea den Schnitt? | auf kariertes Papier | auf braunes Packpapier; auf weißes Seidenpapier; auf grauen Karton
+? Womit hält Bea die Stoffstücke zusammen? | mit Stecknadeln | mit Wäscheklammern; mit Klebestreifen; mit Sicherheitsnadeln
+? Worauf bügelt Bea die erste Naht glatt? | auf einem Reisebügelbrett | auf einem Küchentisch; auf einem Ärmelbrett; auf einer Bügelmatte
+
+# Die Runde um den See
+> Frank beginnt seinen Spaziergang am Nordufer.
+> An einer Schilfbucht sieht er zwei Enten auf dem Wasser.
+> Für die Pause setzt er sich auf einen flachen Felsen.
+? Wo startet Frank seinen Spaziergang? | am Nordufer | am Südufer; am Westufer; am Ostufer
+? Welche Tiere sieht Frank an der Schilfbucht? | zwei Enten | zwei Schwäne; drei Gänse; vier Frösche
+? Worauf setzt sich Frank in der Pause? | auf einen flachen Felsen | auf eine niedrige Mauer; auf einen Baumstamm; auf eine Treppenstufe
+
+# Die kleine Ausstellung
+> Für die Fotoausstellung hängt Cem sein erstes Bild neben das Eingangsschild.
+> Auf dem Kärtchen unter dem Bild steht das Aufnahmedatum.
+> Die restlichen Bilder richtet er mit einer Wasserwaage aus.
+? Wohin hängt Cem sein erstes Bild? | neben das Eingangsschild | unter das Fenster; über die Sitzbank; neben den Lichtschalter
+? Welche Angabe steht auf dem Kärtchen unter dem ersten Bild? | das Aufnahmedatum | der Aufnahmeort; der Bildtitel; der Name des Fotografen
+? Womit richtet Cem die übrigen Bilder aus? | mit einer Wasserwaage | mit einem Zollstock; mit einer Schablone; mit einem Maßband
+
+# Ein ruhiger Platz zum Arbeiten
+> Im Lesesaal wählt Hanna einen Platz in der hintersten Reihe.
+> Ihren Laptop schließt sie an die Steckdose unter dem Tisch an.
+> Beim Schreiben legt sie ihre Notizen links neben die Tastatur.
+? In welcher Reihe sitzt Hanna? | in der hintersten Reihe | in der ersten Reihe; in der mittleren Reihe; in der zweiten Reihe
+? Wo befindet sich die Steckdose, die Hanna benutzt? | unter dem Tisch | an der Fensterbank; hinter dem Regal; neben der Tür
+? Wo legt Hanna ihre Notizen ab? | links neben die Tastatur | rechts neben den Bildschirm; hinter den Laptop; unter das Mauspad
+
+# Eine Wand wird frei
+> Beim Umräumen schiebt Erik das Bücherregal in die Nische.
+> Aus dem obersten Fach nimmt er einen Stapel alter Kalender.
+> An die freigewordene Wand hängt er einen ovalen Spiegel.
+? Wohin schiebt Erik das Bücherregal? | in die Nische | in den Flur; vor die Heizung; neben den Schreibtisch
+? Was nimmt Erik aus dem obersten Fach? | einen Stapel alter Kalender | ein Bündel Briefe; einen Karton mit Heften; eine Mappe mit Zeichnungen
+? Was hängt Erik an die freigewordene Wand? | einen ovalen Spiegel | eine runde Uhr; einen gerahmten Stadtplan; ein schmales Wandregal
+
+# Ein Versuch mit Papier
+> Am Basteltisch nimmt Sina für ihren Flieger ein rechteckiges Blatt.
+> Den ersten Falz streicht sie mit dem Daumennagel nach.
+> Beim Probeflug landet der Flieger auf der Fußmatte.
+? Welches Blatt nimmt Sina für den Papierflieger? | ein rechteckiges Blatt | ein quadratisches Blatt; ein rundes Blatt; ein dreieckiges Blatt
+? Womit streicht Sina den ersten Falz nach? | mit dem Daumennagel | mit einem Lineal; mit einer Münze; mit einem Falzbein
+? Wo landet der Flieger beim Probeflug? | auf der Fußmatte | auf dem Sofa; unter dem Esstisch; hinter der Tür
+
+# Schilder für den Stand
+> Für den Pflanzenstand malt Miro die Schilder auf kleine Holztafeln.
+> Die Pflanzennamen schreibt er mit weißer Kreide.
+> Das fertige Schild für die Minze steckt er in einen Blumentopf.
+? Worauf malt Miro die Schilder? | auf kleine Holztafeln | auf Streifen aus Pappe; auf flache Kiesel; auf leere Dosen
+? Womit schreibt Miro die Pflanzennamen? | mit weißer Kreide | mit grüner Tusche; mit schwarzer Farbe; mit rotem Filzstift
+? Wohin steckt Miro das Schild für die Minze? | in einen Blumentopf | zwischen zwei Kisten; in einen Strohballen; hinter eine Glasscheibe
+
+# Ein Morgen im Fundbüro
+> Im Fundbüro beschreibt Fatma ihren Regenschirm als gelb.
+> Zum Abgleich nennt sie den runden Griff aus Kunststoff.
+> Nachdem sie den Schirm zurückbekommen hat, legt sie ihn auf den Gepäckträger.
+? Welche Farbe nennt Fatma für ihren Regenschirm? | gelb | orange; violett; grau
+? Aus welchem Material ist der Griff des Schirms? | Kunststoff | Holz; Leder; Metall
+? Wohin legt Fatma den wiedergefundenen Schirm? | auf den Gepäckträger | in den Fahrradkorb; in den Kofferraum; auf den Beifahrersitz
+
+# Die Pflanzen auf der Fensterbank
+> Auf der Fensterbank gießt Vera zuerst den Basilikum.
+> Unter den wackelnden Topf schiebt sie einen Korkuntersetzer.
+> Zum Schluss rückt sie den Rosmarin näher ans Fenster.
+? Welche Pflanze gießt Vera zuerst? | den Basilikum | den Thymian; die Petersilie; die Zitronenmelisse
+? Was schiebt Vera unter den wackelnden Topf? | einen Korkuntersetzer | eine Holzscheibe; einen Filzstreifen; eine Schieferplatte
+? Welche Pflanze rückt Vera zum Schluss näher ans Fenster? | den Rosmarin | den Oregano; den Salbei; die Minze
+
+# Die Runde am Abend
+> Beim Brettspiel wählt Paul die grüne Spielfigur.
+> Nach seinem ersten Zug steht die Figur auf einem Stern.
+> Als er wieder an der Reihe ist, würfelt er eine Sechs.
+? Welche Spielfigur wählt Paul? | die grüne Spielfigur | die rote Spielfigur; die blaue Spielfigur; die gelbe Spielfigur
+? Worauf steht Pauls Figur nach dem ersten Zug? | auf einem Stern | auf einem Dreieck; auf einer Raute; auf einem Kreis
+? Welche Zahl würfelt Paul, als er wieder dran ist? | eine Sechs | eine Zwei; eine Drei; eine Fünf
 ''',
   'synonyms': r'''
 anfangen, beginnen
@@ -4850,5 +5180,157 @@ zäune zögere zögern zögerst zögert zöpfe züchten züchtet züge zügel z�
 östliche übe übel übelkeit übelste übelsten üben über überall überaus überein überfall überfiel überfuhr übergab übergabe übergang übergebe übergebt übergibt
 überholt überhört überkam überlass überlebe überlebt überleg überlege überlegt überließ überm übern übernahm übernehm übernimm überprüf übers übersee übersehe übersät
 übertrug übertönt überzahl üble üblen übler übles üblich übliche üblichen übrig übrige übrigen übrigens übst übt übte übung übungen üppig
+''',
+  'words': r'''
+klecks teich klima oder besuch porös bummeln fair schreiben decken auswahl mulch turbine keimen quer klarinette postkarte landen erwarten schlick
+anbau bezahlen kamel frech aussage haube zufrieden prüfen tönen mittag papa gießkanne zeitlos dialog abenteuer puppe sahne samtig otter april
+piano sporthalle pop rolle pink paket notiz gesund dürr schüler stativ onkel paddeln rein knarzen raps pony birke malen dürfen
+bienenstock kuchen praxis vorrat gewicht mango morsch zanken schälen diele farbe garn straff dame wütend starren reden keiner zehntel kauen
+bieten sein kasse husten cousin weinen probe tabelle rennen akkurat gewebe tonart schmutz fuchs entdecken wetter kummer legende öfter ziege
+blumig kitz schwan dinkel zettel gießen witz methode würfel mild hupen süden elefant campen pyjama purpur bluse zeichen klumpen norm
+kamera gang mail fassade reiz handy breite ausflug pixel grantig kühlen danken bus wach tonband loben feld ankunft verschicken weiche
+heck taupe muhen wollen steak lieb wurzel rütteln bemüht frist matsch pulli hörsaal gedanke federn schwarm dusche fleißig buch grüßen
+tackern pedale rezept parkett gesellig heften ebenso hocker fisch rarität erholen riss bild januar haar schaukeln wut spät leimen wellig
+rasseln zorn traube mole flocken lernen lau flosse hügelig klinken nachricht storch reife gaumen keim ende reifen garten becher wels
+eben klee familie beben krug linie wickeln hitze tadeln bad garage fiedeln abschied hängen klicken kleben jugend poncho edel truhe
+roller basilikum sanft nageln zuerst schrauben gehege fahrer pinsel rauch eisblau artist abfahrt pfeffer stiel polenta haken chefin tümpel mulde
+bulette seufzen box vogel mischen scham prall schmal fußweg strudel borstig knäcke brücke traurig abseits öde raunen feierabend fagott speck
+opa papier drängen winklig gasse rodel stil menü monitor heizen tier rahmen bulgur hellrot tango retten klammer wachsam denken klein
+fliese salbei basteln knospe regen ei fenster abends brot arena glockenspiel tinte putz lade knollig gereizt butter clown klönen walken
+mauern lasche liegen nougat musiker herz versand vorlaut beifall kastanie ewig mitnehmen ebbe akazie pech ziegel samstag tracht weit muskel
+gong rotkohl profi lauch krimi minze zitrone treten scheune semmel tauchen zerren brunnen gelee keks lippe jacke hauchen alarm stören
+pilz zimmer härten stall dreher sechs eiweiß allein ware meise floß aufwind drehen wortschatz geschichte uhrzeit schneebesen gipfel rohr parkhaus
+solide decke plane router forsch pappe gut beutel besichtigen kleid zwei niesen maßstab belag planen ausruhen kurbel dorsch kreis schein
+feilen hinter außen sinken basketball mühe miauen löffel quaken tänzer wissen geweih dübel kiwi vlies enden kelle friseur zink birne
+agil pelz essig rar redner eilig knäuel fahrrad marker lästern klagen altbau tanz korn tüchtig erlesen glühen mittags strophe makler
+platte ärztin kapuze klasse lama käse brei torte wahl sauber zutat lot kämmen würfeln alt luchs tafel mixer pfirsich fehler
+regel rauchig linde radspur föhnen heide ast spalt anker spieler insel savanne teddy trödeln rupfen spazieren refrain grat hasel lasagne
+mantel naschen gewitter kalk filet knobeln sagen welken sturm stumm timer ruhig handtuch vater nähzeug badetuch typ ohr winkel temperatur
+wirken diktat höhe fort werben hämmern schneiden perle imker gleiten tag puls kehren jahr katze leise asphalt störrig sushi waage
+slipper drehung trüffel daten lakritz bolzen zäh dösen schwer grad zweig spielen trösten paprika danklos horchen unartig wedeln außer stadion
+strick dick rabatt spross lachs umschlag überweg ähnlich fläche kalken hören lust buche träge goldfisch portion zwieback trumpf albern locker
+froh geben saite spray dankbar tollen stoff pfand murmeln eng singen tief auspacken haltestelle fidel leiste fanclub spülmaschine oval pfosten
+stapeln läufer silbe iris blenden laut bucklig klemmen rechnen wiehern sonnenblume donnern gemälde nie knick pusten koala eule schub arm
+deckel bäuerin fladen schnute suchen zügel heimweg toast fassen licht kran sorgsam omelett staffel krümeln flur wind mittagessen hegen kaum
+essen munkeln ekel verpacken sesam note moos räkeln braun löwenzahn mast ring hobel zackig metall wolf spalte tau fröhlich kühlung
+wohnzimmer bericht flagge zwiebel voll dünsten milchig pfau aufräumen gepäck recht leitung zuspiel flott wüste figur einschalten lahm böe besen
+steril trüb bibbern steuern biegen mut senior eis besuchen wärmen pfropf petunie paste minute diesel aquarium anmalen massiv gasherd endlos
+gehweg eifern wasser kalt riff himmel tonne cockpit turnier scholle artig möhre einige schief witzig segel modem imbiss redlich laune
+nische wirr flugzeug winseln radweg fließen höflich karo haustür flockig planet klotz fahrkarte meinen raster bereuen bühne radfahrer deutsch binden
+füllen optiker schmuck pressen zähmen aufsatz scannen aal tritt vortrag spenden eibisch quiz sohn sonne nelke knien blicken teuer jäten
+schnittlauch dunst wippe fest feder spitzer dämpfen stroh proben erdbeere günstig geranie dennoch bildschirm abwärts karre löten bein kantine pelzig
+wulst hose nudelsalat garen morgen wimper vergessen babbeln pflegen weben kiesel sehne stadt knauf klebrig mai sieden schwein knicken bündel
+lexikon nerven takt ferkel luftzug moll joker laufrad halle malve heidelbeere kopf ocker rotkehlchen jeans heil räumen rand haarbürste deuten
+grieß rumpf absagen tasse köchin werden farn bongos lunge sanduhr filzen sieben lenken breit achse gardine nudel gitter jammern kennen
+tiger rücken zischen teller baumkrone starten stundenplan kuh pute ziffer erfahren strumpf stimmig rodeln kinderzimmer knüpfen jahreszeit region schnee zusagen
+tippen ablösen kosten hasten mieten rohbau ahorn anstieg zecke kruste garzeit mund brühe stemmen taxi fühlen kamm porree spreu bahn
+seltsam bestellen zugriff dauer knöchel stück kino laptop braten vorbereiten achtsam raum trudeln blockflöte halma blau roh umarmen summen horn
+lachen bäcker filzig erfinden glimmer pfote hirte bauen dorn rachen blass wand werktag naht knochen tat rötlich clip überall abendessen
+zugabe woche sandkasten see trommel verstehen ohne zahlen wespe wachtel graben enkelin leopard kantig sausen blumentopf getränk serie sänger weizen
+zwanzig tatze erinnerung besteck futter karg urlaub oma abflug faser schal wipfel raspeln mutter riegel buddeln färben gemeinsam braue wochenende
+freund pferd angst band stützen baumhaus wandern alter fenchel tal frucht umtauschen schauen umfang klaue stiften spulen ostwind mutig fischer
+rühren sendung pfad tee schmalz murmel grasen kompott biene rechts viele kitzeln gemütlich dehnen lehnen überraschung falter spiegel täglich duften
+tonleiter text erdteil empfehlen ablauf bieder februar ausgabe fach spitz rollen stark matt nektar kommen fernglas einladung graupel knoten schule
+pochen grübeln rollo wischen osten tupfer innen würzen klinik eisenbahn entlang rennrad pfanne märz ananas tastatur stinken umsteigen gerät stickig
+hoch viereck fünf krokus eigelb gratin trocken strom nah gehalt kofferraum leihen fragil fischen tunika aussicht straßenbahn winken hand schulferien
+trennen linse eichhörnchen uralt stumpf bürste gitarre felge schaben kaffee nilpferd stärke waffel dreimal kajak quirlig ochse brüchig dampf mailen
+schneien gürtel leser applaus grinsen punkt mikado wohl werten server schmücken keck haferflocken studium pappel löchrig schürze novelle wählen gas
+schritt ruder stirn hüpfen müffeln drucken wenden heilen rippe bank bitten stocken schwalbe handball karpfen hefe offen klang test schuh
+köcheln verpackung fleckig august zug tankstelle kissen gelb streit streuen schlank absage selbst tiefrot roman spatz puder zottig salat kratzig
+ärger bucht nähen grünen tannenzapfen vorgestern holpern boje nagel schlitten azubi brise kupfer hier bezirk artikel hart zählen hase heben
+suche strecke ski piepen apfelmus nötig lila flechte türrahmen filiale latte radio rechner sofort spröde baden taille klausur wanderkarte sieb
+hammer milch nähgarn seilzug kanne gericht dreirad gründlich glimmen ölig wurm auflauf reif post schwimmbad obst emsig zahm hütte abheben
+schlagzeug wenig hostel eisig stange vormittag dach faul rieseln quinoa heu shorts bonbon hautnah silber quitte fleece joggen bohne kälte
+wortlos busch sport autor pauke käfer wühlen ding service püree schlau kräuter mus elend mengen leguan winter chef briefmarke feiertag
+stürzen hemd korb hantel zahn südwind unten schrank juni primel spaten robust person neuling drüben chaos mitfahren motor lautlos üppig
+aufstehen mannschaft nacht ragout napf yacht winzig unter sparsam eilen top kopfweh schonen zeigen abfahren daneben kinn glatt warnung neubau
+verbessern bahnhof listig torkeln feige bewegen kraft kresse schwül nicken faltbar reserve polka total dehnbar wolle hut chor kost sache
+zweck gemüse finger szene grillen schreibtisch handschuh ferien gurren geheim mensch nacken tanzen igel frieren klick station satt pier flunder
+anfrage badesee häufeln eintopf pedal hefter anlass prägen mehl becken lektor weiter hafen haut eisberg acht saison briefkasten dreist leinen
+larve kartoffel muschel sägen brille experte empfang reimen abdruck tuba oft gruppe sprung frage staude spähen viertel senf drittel hinten
+gischt angenehm parkplatz dichter tasten lose zupfen gruß ebnen lehre wunderbar sommer grün hinken reisen sitz beleg gedicht flugtag zocken
+neugierig rätsel handgriff nieseln melodie antik entspannen abfrage ablage brösel reisepass wirbeln betrübt pokal treffer enkel ampel rosa pilot heiter
+anrufen greifen kopie markt koffer lerner tausch funkeln hund humor zahl scharf danach brause dampfer kränken palme holen hai rasch
+heizöl mal flasche sorge aroma beige woher ankommen trense zuckeln fernweh durstig zwölf brocken limo backen kochen wachsen gold tapete
+jubel krachen laken inliner billig damm fähre curry walzer saxofon rasen datum langsam felsig blinker tonfall volleyball tasche neulich tuch
+eins bargeld flau schote ganz füllung feier tragbar wasserfall bistro route frosch glänzen gehen rüsche jeher pudrig wunder nickel cashew
+zufall korrekt gierig viadukt remis luftig ruhe hocke taumeln mokka prellen spucken salz raten block konto tiefe folgen idee falten
+bunkern muskat harfe streu reisezeit zelten erben barsch stöbern eisen fade freitag nadel handel einfall sekunde matte mächtig wall liste
+angebot leer aufmerksam messer sonntag munter adapter chatten keuchen freudig locke tischtennis dumpf melisse pinseln signal honig kompakt seil laute
+titel auster pampig wäsche erfahrung öl schwimmen bord erbse brosche blinken gebühr badminton abholen urkunde taumlig karotte teppich sprint fusslig
+schnitt klinker ehrung bleich bücherei anstoß pudding datei tochter antwort ahnen wacklig kraxeln tüfteln baumeln nagen mixstab höchst schluck amsel
+rissig vorsichtig dill schwarz kleie pfleger meißel pullover föhn witzeln geiger samba hof parka lektüre regenbogen ventil förster hilfe echse
+saftig ravioli knacken krähe warm cremen nass schirm geselle kerbel eislaufen öse marke kabine selten klar schneidebrett cursor formen lichten
+balkon kamin spinne wal ohrring putzen putzig schiff motzen kürbis nett bequem album flitzen rucola organ leber wollig brötchen qualle
+sämig knarren wippen weiß sanitär seidig denn rang tür neu brokkoli salsa beschreiben beton sperre mandel lerche abschalten reise pianist
+beere windrad düse schliff laufen kalb öffner toppen pumpen eckig verkehr ertrag rahm bauteil kragen baum salbe geburtstag fernseher bellen
+baff funken rings heim bronze kröte laden kordel spaziergang span gerste wortart fein drucker flamme mais vier frühling erdnuss gehören
+hering ameisenbau flügel teig welk zuhören muster fußball zuckern schelle richtig mausrad vermerk kippen oktave zoom bündig nutzen riemen händler
+kümmel packen anruf anzug roggen orchester kerze gangart rad ballen scheu häufig träumen fettig bohrer melone art frost papaya welt
+ingwer spange herr stülpen bockig satz ordner partie lagern huhn rock motte hörbuch sohle lotse groß senke bug sirup fächeln
+später wachs folge walze nippen wichtig mappe ameise zart klappe clever senken oktober ausweis zeitschrift bauhof falafel lack aufzug über
+bange flug lehmig nachher nehmen uhrband senden heimat fahrstuhl hülle küste buchen efeu langweilig saugen nachbar kaninchen wink können mond
+robben buchung brief grafik aussteigen loge hirsch zucker fliegen internet ölen pikant stufe leine trainer grunzen pinguin brownie modern quadrat
+schaum handeln wund normal dessert hell kiste borgen mitte kraut steg abfall grell gras toaster assel schlapp symbol kasten zement
+vorne tante kontakt collage fädeln blase flötist sammeln voliere akkordeon schütteln preisen reiben sorbet tränken zucken hecht fahrplan schrift film
+haus hoffen panda beginn tank rufen duo pult trauen spinat reservieren warten niete kopfhörer saal schwamm farbig beißen radeln pausenbrot
+züchten porträt kehre immer glücklich daumen einzeln mensa vorort waschmaschine vokal spielplatz makrele rinde körnig völlig faust grob eiche moosig
+ufer allee bagger falke sprache flieder holz spannen wuchern aster sandale anmut turm müde gängig bügeln holzig tonhöhe leder strähne
+rettich necken beherzt gestern hebamme harren faserig mitbringen toll wade morgens feucht brummen esel laie stöpsel anorak himbeere galopp koch
+grund zahnrad hinweis rest trauern strauß drossel simpel baby borte trompete lavendel abitur lustig stauen texter hüfte absatz fiepen drücken
+pause mauer verein piste münze seite längs biegsam kneten jubeln rose buchse unnötig sehen falte nest einfalt eile passen beat
+höhle mähen kurier blumenvase kralle star säge dauernd jeder funk genug ecke schaufeln mager tresen forst schlittschuh planlos filter brust
+liefern naiv wehen zusatz wackeln bote dran antenne loipe klären links raupe scheren stecker weile bausatz gern teil zehn kulisse
+endlich flut granit hinsetzen fit fliege spülung wiegen mohn kern ansäen jazz bügel älter zentrum chance soße komisch lösen stern
+laub dose gnocchi stuhl öltuch hangeln ballade rentner filzer elegant lehren wasserkocher hageln bär produkt regal avocado statt juli lügen
+maus spargel blühen volumen oboe hastig lüfter heizung surfen fallen deck rede stulle flughafen einsam maunzen lob tanne pfeifen gurt
+kappe kakao achat liebe kiesig abend creme gast kante lamm meldung marder lächeln appetit tunnel dreieck luft rudern dahlie neun
+lesen zuhause knallen frust klirren ruhen eieruhr kirsche moor link kurios krabbe tulpe garnele üblich ruhetag weise stets vase rund
+still majoran brombeere musik herum robbe lok erklären zelt aprikose stolz zurück cremig anders salami leergut verlauf weide spielzeug wiese
+fleisch mandarine hundert bauplan abgeben berg seicht druck vorhang masche molch lampion cape lehrer füttern pfütze balsam machbar sender knackig
+hast drei johlen wurst gestell reich pendeln saum tempo lenkrad eltern form norden molke ort kittel riffe atlas auszeit fluse
+säuseln hagel samt strand scheibe franse auflage neblig geld frostig reh wohnung alltag apfelsaft fehlen kaufen herbst rinne upload öffnen
+arbeit müll ausgang mörtel halten hain donner bald pflaume zunge bunt spur sammlung näher ulme topf kurkuma fahrschein kefir fluten
+morchel bleiben wanze rekord zaubertrick zeiger staubig pass lemur krebs socke nebel vokabel ordentlich zopf sardine bürsten beinahe kunde limette
+flach hügel puma muffin schauer theke hocken niere schorle dunkel rucksack kreisel leuchte kiefer waldweg kaugummi loyal bass kugel skizze
+brunch duschen mähne petersilie löwe gepard weiden ton gutshof bibliothek fies blumenkohl teilbar rechen haltung furche arg seminar apfel ofen
+nützen falz gecko fluss höcker locher längst krank campus spiel atmen tun plural wagen riesig kiesweg rudel kombi verkaufen kompass
+ratte pflügen ziehen hektik herd horten reis stängel lawine blech dip hummel tor salzig lockern giraffe rat basalt lösung heimweh
+suppe null thymian deich fink filz latsche wartung laich hüten schlafen karaffe kurs trio freibad tarte schrott wolkig schloss schaf
+cello dünn grütze rabe flocke umweg lautsprecher tünche rasten freuen schiene gurke dozent biber griff akku gar knopf küken strömen
+herde radtour jasmin kübel zeh rüssel gips freizeit toffee runde lager fabel student dafür trinkflasche erinnern vanille häufen fahne eibe
+specht dur esche uhu auge stehen geizig erledigen losfahren unreif wanne brezel maler hacken gucken hochbeet tropfen sage gerne meute
+glas reiher prüfung beifahrer üben halsweh nashorn angeln karton kommode steigen hörer alpaka badezimmer pesto orgel sonnig neben länge erden
+riechen metzger gans wohin mehlig tablet tomate arzt anhang elf stopfen gelten hupe lilie stoppuhr zeder halb bach team eingabe
+sumpf solist eichel zeugnis malerei kenner genau reizbar wange lied klops plus daheim ginster adler tipp rind zuletzt probieren leicht
+gelenk bruder hobeln oben fremd örtlich gerade rot darm nachmittag quarz doppelt sorgen stapfen fleck rätseln jung bogen teilen nichte
+platz fanpost plan stachel orange geige anlegen flicken quelle uni hungrig mürbe krümel start mühsam trinken hopfen mücke flink fragen
+glätten sticken tusche reigen unrat kies essbar lift papagei bandmaß bedacht bringen kraulen stift schale mieter schwach kreide pollen sickern
+treu kratzen steinig mangold metro liege gel trotzig küche violett schilf chutney sand boot komma grille verband fussel wässrig leuchtfeuer
+ramen wild auto kette einschlafen ernst klopfen stetig merken zeichnen tofu sollen frühstück uniform häuten flöte trab fahren leim nuss
+ablegen bude inhaber blasen ticken riskant polster welle geschenkband prima montag weg dorf lehm stutzen stabil fahl sattel glaser rohkost
+steil hecke zebrastreifen lasur balken mittel waschen zange fern lohn huf display regnen lasten bauch zielen gorilla duft name nur
+piepsen einkauf arznei kreuzen bett säen rührei hamster zusage kichern schlamm fegen werk lappen acker debatte fernsehen biskuit kalender libelle
+dichten spüren schlafzimmer spülen ente panne abwägen staunen rutsche hülse schräg spinnen meer sack ehrlich einkaufen posaune laster lineal forelle
+bohren weich eingang ebene surren flieger zebra büffel gleich lang seide einsteigen wanderweg knolle wochentag heulen rassel kanal vergleichen parken
+kitten minus folie muffig tennis kutsche blitz sofa tupfen erdkern kür märchen eckball lochen harke käfig ordnung privat klinke schick
+möwe wärme lecker rübe schach walnuss gleis termin stramm spule vorname punkten shampoo sparen keller gasthof entscheiden bissen kiosk preis
+bingo gültig werfen meister lampe elster freude roulade boden gähnen fell ferse freundlich röhren fuß häkeln nobel ferienhaus spaß eklig
+müsli fällig hohl böse joghurt stunde laterne ratlos zügig gärtner korken exakt glück stahl zappeln segeln burger dort schweif anfang
+pelikan nachts knie federball erde düngen klamm kind erlebnis geduld aufgabe telefon ball uhr lüften chrom lärche frack herb klingel
+topfen ranken zaun mögen holprig pizza brett wimpel büro watt mama salzen vorraum kühl wort schnur dauern kühle döner klug
+steckdose torwart affe adresse stiefel treiben zirkel radius kabel banane vornehm tarif tränen kamille wirbel sorte lieben welche sakko kajüte
+buchstabe käsebrot weste niedrig frisch summe blank laib partner bauholz anreisen seife füller risotto heft hafer nörgeln geschenk pflege wonne
+müssen haltbar heiß autobahn fels pinie asche werkeln eigen mops fußnote domino glocke app taste trick erbe puzzle henne sandig
+schokolade kork tram kanu bademantel dachs wolke staub sitzen sperren hummer cousine knotig champignon panade ziel lenker bremsen wald rampe
+eilends spüle blüte pension verb glanz speiche akut straße pfeife ärgern park zimt etage blatt grau karte knoblauch reibe blitzen
+ordnen axt paar mopp zittern fangen hirse helfen türkis feile stock fichte lauf anemone saft entspannung fledermaus messen beet krumm
+klavier rasur haben theater treppe ernten hieven marmor kapitel heute taube früh windbeutel turnschuh finden kollege armband rösten rechtzeitig wortspiel
+tonspur hals rau knapp auftrag humpeln ernte anis outfit ozean faden mangel wirsing gefühl trikot paddel farblos falsch samen nase
+frisur sauce krake sauer hälfte wecker sicher liga zander schwanz nutzlos kullern leeren kleber wispern süßen lauter praline foto eimer
+nebenan grenze villa snack prüfer erle turnen sichern gönnen bilden kammer westen hahn käufer fast nomen zeit tisch lid einfach
+ladegerät stein bitter hang rost trieb vorlage klippe dicht blende oregano fördern welpe quark meckern loch einpacken würzig dattel speise
+steif stamm garbe sessel zeile tragen drinnen neffe kebab hetzen spätzle hotel reihe gabel monat draußen mütze lotion jolle netz
+delfin kurve bremse tonlos harmlos stanzen magen lecken sinn made aufwachen süß schere kitt couch kühlschrank tausend telefonieren opal schildkröte
 ''',
 };

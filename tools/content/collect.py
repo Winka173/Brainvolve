@@ -110,6 +110,8 @@ def check_passages(text, log, evidence=False):
             and parts[0] not in seen and len({parts[1], *three(parts[2])}) == 4
         if ok and evidence:
             ok = parts[3] in passage
+        elif ok:
+            ok = parts[1].split(" ")[-1].lower() in passage.lower()
         if ok:
             seen.add(parts[0])
             block.append(line)

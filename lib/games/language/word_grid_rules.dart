@@ -61,6 +61,24 @@ final class WordGridBoard {
 }
 
 final class WordGridDeck {
+  /// Languages whose word list builds a deck at every tier.
+  static List<WordLanguage> get languages => _languages ??= [
+    for (final language in WordBoard.languages)
+      if (() {
+        try {
+          for (final tier in WordGridTier.values) {
+            _generate(1, tier, language);
+          }
+          return true;
+        } on StateError {
+          return false;
+        }
+      }())
+        language,
+  ];
+
+  static List<WordLanguage>? _languages;
+
   WordGridDeck({
     required int seed,
     required WordGridTier tier,

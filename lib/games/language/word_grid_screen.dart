@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
-import 'word_builder_rules.dart';
 import 'word_grid_rules.dart';
 import 'word_grid_session.dart';
 import 'language_choice.dart';
@@ -22,7 +21,7 @@ class WordGridScreen extends StatelessWidget {
     final copy = AppLocalizations.of(context);
     final language = languageForLocale(
       Localizations.localeOf(context),
-      WordBoard.languages,
+      WordGridDeck.languages,
     );
     return ChoiceTrainingScreen<WordGridRun, WordGridSession, WordGridConflict>(
       initialSeed: initialSeed,

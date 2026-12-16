@@ -46,6 +46,24 @@ final class LetterHive {
 }
 
 final class LetterHiveDeck {
+  /// Languages whose word list builds a deck at every tier.
+  static List<WordLanguage> get languages => _languages ??= [
+    for (final language in WordBoard.languages)
+      if (() {
+        try {
+          for (final tier in LetterHiveTier.values) {
+            _generate(1, tier, language);
+          }
+          return true;
+        } on StateError {
+          return false;
+        }
+      }())
+        language,
+  ];
+
+  static List<WordLanguage>? _languages;
+
   LetterHiveDeck({
     required int seed,
     required LetterHiveTier tier,

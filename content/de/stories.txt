@@ -77,3 +77,251 @@
 ? Womit legt Marit die Form aus? | mit Backpapier | mit Alufolie; mit einem Küchentuch; mit einer Silikonmatte
 ? Wie viele Aprikosenhälften liegen auf dem Teig? | zwölf | sechs; acht; zehn
 ? Was streut Marit nach dem Abkühlen auf den Kuchen? | gehackte Mandeln | gehackte Walnüsse; zerstoßene Haferflocken; feine Kokosraspeln
+
+# Rückgabe am Abend
+> Vor der Stadtbibliothek zieht Nela ihren Roman aus einem Stoffbeutel.
+> Über der Rückgabeklappe hängt eine Wanduhr.
+> Nachdem das Buch durch die Klappe gerutscht ist, steckt sie den Rückgabebeleg in ihr Portemonnaie.
+? Woraus holt Nela ihren Roman? | aus einem Stoffbeutel | aus einem Rucksack; aus einer Einkaufstasche; aus einem Fahrradkorb
+? Was hängt über der Rückgabeklappe? | eine Wanduhr | eine Kellerlampe; eine Klingel; eine Hausnummer
+? Wohin steckt Nela den Rückgabebeleg? | in ihr Portemonnaie | in ihre Manteltasche; in ihr Notizbuch; in ihre Handyhülle
+
+# Luft für den Hinterreifen
+> Vor der Radtour stellt Levin sein Fahrrad neben das Gartentor.
+> Zum Aufpumpen holt er die Standpumpe aus dem Schuppen.
+> Anschließend steckt er eine Ersatzkappe fürs Ventil in die Satteltasche.
+? Wo stellt Levin sein Fahrrad ab? | neben das Gartentor | hinter die Garage; vor die Haustür; unter die Kellertreppe
+? Welche Pumpe holt Levin? | die Standpumpe | die Fußpumpe; die Minipumpe; die Akkupumpe
+? Wohin steckt Levin die Ersatzkappe? | in die Satteltasche | ins Seitenfach; in den Lenkerkorb; in die Jackentasche
+
+# Erste Runde an der Töpferscheibe
+> Im Töpferkurs formt Aylin aus einem Klumpen Ton eine kleine Schale.
+> Den Rand glättet sie mit einem feuchten Schwamm.
+> Zum Trocknen stellt sie ihr Werk auf ein Holzbrett.
+? Was formt Aylin im Kurs? | eine kleine Schale | einen flachen Teller; einen hohen Becher; eine runde Vase
+? Womit glättet Aylin den Rand? | mit einem feuchten Schwamm | mit einem weichen Pinsel; mit einem trockenen Tuch; mit einem dünnen Draht
+? Worauf stellt Aylin ihr Werk zum Trocknen? | auf ein Holzbrett | auf ein Blech; auf eine Glasplatte; auf einen Korbdeckel
+
+# Der Weg durch die Wiesen
+> An der Weggabelung folgt Jochen dem Schild zur alten Mühle.
+> Hinter der nächsten Kurve überquert er einen Bach auf einer Holzbrücke.
+> Am Ziel bleibt er vor dem stillstehenden Mühlrad stehen.
+? Wohin weist das Schild, dem Jochen folgt? | zur alten Mühle | zum Aussichtsturm; zum Dorfplatz; zur Obstwiese
+? Worauf überquert Jochen den Bach? | auf einer Holzbrücke | auf einer Steinbrücke; auf einem Metallsteg; auf großen Trittsteinen
+? Wovor bleibt Jochen am Ziel stehen? | vor dem stillstehenden Mühlrad | vor der verschlossenen Scheune; vor einem runden Brunnen; vor einer Schautafel
+
+# Ein Paket für die Schwester
+> Für seine Schwester legt Mehmet einen gestrickten Schal in einen Karton.
+> Den freien Platz im Karton stopft er mit zerknülltem Packpapier aus.
+> Auf das fertige Paket klebt er das Adressetikett oben rechts.
+? Was legt Mehmet für seine Schwester in den Karton? | einen gestrickten Schal | eine gefaltete Decke; ein genähtes Kissen; ein bemaltes Brettspiel
+? Womit füllt Mehmet den freien Platz im Karton? | mit zerknülltem Packpapier | mit kleinen Stoffresten; mit einer Lage Wellpappe; mit Holzwolle
+? Wo bringt Mehmet das Adressetikett an? | oben rechts | oben links; unten rechts; unten links
+
+# Probe im Saal
+> Vor der Probe stellt Carla ihren Notenständer ans Fenster.
+> Auf dem Notenblatt markiert sie die Wiederholung mit einem Bleistift.
+> Als alle bereit sind, gibt die Kursleiterin das Zeichen zum Einsatz mit einem Nicken.
+? Wohin stellt Carla ihren Notenständer? | ans Fenster | an die Tür; neben das Klavier; vor den Spiegel
+? Womit markiert Carla die Wiederholung? | einem Bleistift | einem Textmarker; einem Kugelschreiber; einem Filzstift
+? Wie gibt die Kursleiterin das Zeichen zum Einsatz? | mit einem Nicken | mit einem Klatschen; mit einem Fingerschnipsen; mit einem Handzeichen
+
+# Der wackelige Griff
+> Beim Öffnen der Kommode fällt Pia der rechte Griff entgegen.
+> Unter der Kommode findet sie die lose Schraube.
+> Nach dem Festziehen testet sie den Griff an der obersten Schublade.
+? Welches Teil fällt Pia entgegen? | der rechte Griff | ein Holzknopf; eine Zierleiste; der linke Griff
+? Was findet Pia unter der Kommode? | die lose Schraube | eine Unterlegscheibe; einen Dübel; eine Mutter
+? An welcher Schublade testet Pia den Griff? | an der obersten Schublade | an der mittleren Schublade; an der untersten Schublade; an der zweiten Schublade von oben
+
+# Kräuter fürs Abendessen
+> Für den Kartoffelsalat schneidet Timo frischen Schnittlauch.
+> Die Salatsoße rührt er mit einem Schneebesen an.
+> Bis zum Abend deckt er die Schüssel mit einem Teller ab.
+? Welches Kraut schneidet Timo für den Kartoffelsalat? | frischen Schnittlauch | frischen Dill; glatte Petersilie; frischen Kerbel
+? Womit rührt Timo die Salatsoße an? | mit einem Schneebesen | mit einer Gabel; mit einem Holzlöffel; mit einem Teigschaber
+? Womit deckt Timo die Schüssel ab? | mit einem Teller | mit einem Küchentuch; mit einer Haube; mit Frischhaltefolie
+
+# Einkauf für die Suppe
+> Auf dem Wochenmarkt nimmt Greta zwei Stangen Lauch mit.
+> An der Kasse zieht sie einen zerknitterten Einkaufszettel aus der Jackentasche.
+> Für den Heimweg packt sie den Einkauf in einen Weidenkorb.
+? Welches Gemüse kauft Greta auf dem Wochenmarkt? | Lauch | Sellerie; Fenchel; Kohlrabi
+? Was zieht Greta an der Kasse aus der Jackentasche? | einen zerknitterten Einkaufszettel | einen alten Kassenbon; ein gefaltetes Taschentuch; einen leeren Umschlag
+? Wohinein packt Greta ihren Einkauf? | in einen Weidenkorb | in eine Papiertüte; in einen Rucksack; in eine Klappkiste
+
+# Empfang im Gästehaus
+> Beim Einchecken bekommt Arne ein Zimmer im Erdgeschoss.
+> Am Zimmerschlüssel hängt ein eckiger Anhänger.
+> Vor dem Auspacken hängt Arne seine Jacke an die Garderobe.
+? Wo liegt Arnes Zimmer? | im Erdgeschoss | im Dachgeschoss; im ersten Stock; im zweiten Stock
+? Welche Form hat der Anhänger am Zimmerschlüssel? | eckig | rund; oval; herzförmig
+? Wohin hängt Arne seine Jacke? | an die Garderobe | über die Stuhllehne; an die Türklinke; an den Fenstergriff
+
+# Das erste Foto am Morgen
+> Für ihr erstes Foto richtet Maja die Kamera auf einen Baumstumpf.
+> Auf der Schnittfläche liegen ein paar Eicheln.
+> Für die Nahaufnahme fotografiert Maja aus der Hocke.
+? Worauf richtet Maja zuerst die Kamera? | auf einen Baumstumpf | auf eine Parkbank; auf eine Hecke; auf einen Findling
+? Was liegt auf der Schnittfläche? | ein paar Eicheln | ein paar Kastanien; ein paar Bucheckern; ein paar Haselnüsse
+? Aus welcher Haltung fotografiert Maja bei der Nahaufnahme? | aus der Hocke | im Sitzen; im Stehen; im Liegen
+
+# An der Bäckertheke
+> An der Bäckertheke entscheidet sich Benno für eine Mohnschnecke.
+> Die Verkäuferin legt das Gebäck auf einen kleinen Pappteller.
+> Benno nimmt am Tresen noch eine Serviette mit.
+? Welches Gebäck sucht sich Benno aus? | eine Mohnschnecke | ein Rosinenbrötchen; einen Mandelkeks; einen Nusszopf
+? Worauf legt die Verkäuferin das Gebäck? | auf einen kleinen Pappteller | auf ein Holzbrett; auf eine Porzellanplatte; auf ein Tablett
+? Was nimmt Benno am Tresen zusätzlich mit? | eine Serviette | einen Teelöffel; einen Zuckerwürfel; einen Strohhalm
+
+# Ein Platz fürs Puzzle
+> Rike breitet das Puzzle auf dem Esstisch aus.
+> Für den Anfang sammelt sie alle Randteile in einer flachen Schachtel.
+> Als der Rahmen fertig ist, setzt sie zuerst den Leuchtturm zusammen.
+? Wo breitet Rike das Puzzle aus? | auf dem Esstisch | auf dem Teppich; auf der Fensterbank; auf dem Schreibtisch
+? Worin sammelt Rike die Randteile? | in einer flachen Schachtel | in einer tiefen Schüssel; in einem Stoffbeutel; in einem Schuhkarton
+? Welches Motiv setzt Rike nach dem Rahmen zuerst zusammen? | den Leuchtturm | das Segelboot; die Strandkörbe; die Möwen
+
+# Warten auf die Fähre
+> Am Anleger kauft Nils die Fahrkarte an einem Automaten.
+> Auf der Anzeigetafel liest er als Abfahrtszeit Viertel nach drei.
+> Bis zum Einsteigen stellt er sich unter ein Vordach.
+? Wo kauft Nils seine Fahrkarte? | an einem Automaten | am Schalter; an einem Kiosk; an der Bordkasse
+? Welche Abfahrtszeit steht auf der Anzeigetafel? | Viertel nach drei | halb drei; Viertel vor vier; halb vier
+? Wo stellt sich Nils während der Wartezeit hin? | unter ein Vordach | hinter einen Windschutz; neben eine Sitzbank; vor den Fahrplan
+
+# Der neue Platz für den Farn
+> Als Silke den Farn umtopft, nimmt sie einen Topf aus Ton.
+> Das Loch im Boden deckt sie mit einer Tonscherbe ab.
+> Den umgetopften Farn stellt sie ins Treppenhaus.
+? Aus welchem Material besteht der neue Topf? | Ton | Kunststoff; Metall; Glas
+? Womit deckt Silke das Loch im Topfboden ab? | mit einer Tonscherbe | mit einem Stück Gitter; mit einem flachen Stein; mit einem Kaffeefilter
+? Wohin stellt Silke den Farn nach dem Umtopfen? | ins Treppenhaus | auf den Balkon; neben die Spüle; auf die Veranda
+
+# Feierabend im Schwimmbad
+> Im Schwimmbad verstaut Daniel seine Schuhe im untersten Fach.
+> Vor dem Start hängt er sein Handtuch über das Geländer.
+> Zum Abschluss schwimmt er noch zwei Bahnen auf dem Rücken.
+? In welchem Fach verstaut Daniel seine Schuhe? | im untersten Fach | im obersten Fach; im mittleren Fach; im zweiten Fach von unten
+? Wohin hängt Daniel sein Handtuch? | über das Geländer | an einen Haken; über die Stuhllehne; an die Sprossenwand
+? In welcher Lage schwimmt Daniel zum Abschluss? | auf dem Rücken | auf dem Bauch; auf der linken Seite; auf der rechten Seite
+
+# Ein Tisch für zwei
+> Im Café sucht sich Jule einen Tisch neben der Bücherwand.
+> Auf der Tageskarte fällt ihr die Zitronentarte auf.
+> Als ihre Freundin dazukommt, schiebt Jule ihr die Speisekarte hin.
+? Wo steht der Tisch, den Jule auswählt? | neben der Bücherwand | neben dem Eingang; vor dem Tresen; hinten im Garten
+? Welches Gebäck fällt Jule auf der Tageskarte auf? | Zitronentarte | Pflaumenkuchen; Apfelstrudel; Streuseltaler
+? Was schiebt Jule ihrer Freundin hin? | die Speisekarte | den Zuckerstreuer; die Rechnung; den Brotkorb
+
+# Am Ausleihtresen
+> In der Werkzeugausleihe bittet Jan um eine Wasserwaage.
+> Die Mitarbeiterin schreibt die Rückgabefrist auf einen abreißbaren Zettel.
+> Auf dem Weg nach draußen steckt Jan den Zettel in sein Brillenetui.
+? Welches Werkzeug möchte Jan ausleihen? | eine Wasserwaage | eine Holzfeile; eine Rohrzange; einen Seitenschneider
+? Worauf schreibt die Mitarbeiterin die Rückgabefrist? | auf einen abreißbaren Zettel | auf einen Briefumschlag; auf eine Visitenkarte; auf ein Haftetikett
+? Wohin steckt Jan den Zettel? | in sein Brillenetui | in seine Hosentasche; in seine Werkzeugtasche; in sein Kartenfach
+
+# Ein Knopf für die Jacke
+> Für ihre Jacke wählt Derya einen Knopf aus Holz.
+> Beim Garn entscheidet sie sich für Dunkelblau.
+> Nach dem letzten Stich schneidet sie den Faden mit der kleinen Schere ab.
+? Aus welchem Material ist der Knopf? | Holz | Metall; Perlmutt; Kunststoff
+? Welche Farbe hat das Garn, das Derya auswählt? | Dunkelblau | Hellgrau; Schwarz; Dunkelgrün
+? Womit schneidet Derya den Faden ab? | mit der kleinen Schere | mit einem Fadentrenner; mit einer Klinge; mit einer Nagelzange
+
+# Gäste auf dem Balkon
+> Auf dem Balkon schiebt Ronja den Tisch an die Hauswand.
+> Damit die Tischdecke nicht rutscht, befestigt sie die Ecken mit Klammern.
+> Für den kühlen Abend legt sie eine Wolldecke auf die Bank.
+? Wohin schiebt Ronja den Tisch? | an die Hauswand | an das Geländer; vor die Balkontür; neben das Blumenregal
+? Womit befestigt Ronja die Ecken der Tischdecke? | mit Klammern | mit Magneten; mit Schnüren; mit Gewichten
+? Was legt Ronja für den Abend auf die Bank? | eine Wolldecke | ein Sitzpolster; ein Schaffell; eine Strickjacke
+
+# Beim Basketballtraining
+> Vor dem Basketballtraining bindet Oskar seine Schnürsenkel mit einem Doppelknoten.
+> Zum Aufwärmen dribbelt er zwischen den Hütchen hindurch.
+> Beim ersten Wurf trifft der Ball nur den Ring.
+? Wie bindet Oskar seine Schnürsenkel? | mit einem Doppelknoten | mit einer einfachen Schleife; mit einem Kreuzknoten; mit einem Dreifachknoten
+? Wo dribbelt Oskar beim Aufwärmen entlang? | zwischen den Hütchen hindurch | an der Seitenlinie entlang; um den Mittelkreis herum; bis zur Hallenwand
+? Was trifft der Ball beim ersten Wurf? | den Ring | das Brett; das Netz; den Pfosten
+
+# Die erste Naht
+> Im Nähkurs zeichnet Bea den Schnitt auf kariertes Papier.
+> Die zugeschnittenen Stoffstücke hält sie mit Stecknadeln zusammen.
+> Am Ende bügelt sie die erste Naht auf einem Reisebügelbrett glatt.
+? Worauf zeichnet Bea den Schnitt? | auf kariertes Papier | auf braunes Packpapier; auf weißes Seidenpapier; auf grauen Karton
+? Womit hält Bea die Stoffstücke zusammen? | mit Stecknadeln | mit Wäscheklammern; mit Klebestreifen; mit Sicherheitsnadeln
+? Worauf bügelt Bea die erste Naht glatt? | auf einem Reisebügelbrett | auf einem Küchentisch; auf einem Ärmelbrett; auf einer Bügelmatte
+
+# Die Runde um den See
+> Frank beginnt seinen Spaziergang am Nordufer.
+> An einer Schilfbucht sieht er zwei Enten auf dem Wasser.
+> Für die Pause setzt er sich auf einen flachen Felsen.
+? Wo startet Frank seinen Spaziergang? | am Nordufer | am Südufer; am Westufer; am Ostufer
+? Welche Tiere sieht Frank an der Schilfbucht? | zwei Enten | zwei Schwäne; drei Gänse; vier Frösche
+? Worauf setzt sich Frank in der Pause? | auf einen flachen Felsen | auf eine niedrige Mauer; auf einen Baumstamm; auf eine Treppenstufe
+
+# Die kleine Ausstellung
+> Für die Fotoausstellung hängt Cem sein erstes Bild neben das Eingangsschild.
+> Auf dem Kärtchen unter dem Bild steht das Aufnahmedatum.
+> Die restlichen Bilder richtet er mit einer Wasserwaage aus.
+? Wohin hängt Cem sein erstes Bild? | neben das Eingangsschild | unter das Fenster; über die Sitzbank; neben den Lichtschalter
+? Welche Angabe steht auf dem Kärtchen unter dem ersten Bild? | das Aufnahmedatum | der Aufnahmeort; der Bildtitel; der Name des Fotografen
+? Womit richtet Cem die übrigen Bilder aus? | mit einer Wasserwaage | mit einem Zollstock; mit einer Schablone; mit einem Maßband
+
+# Ein ruhiger Platz zum Arbeiten
+> Im Lesesaal wählt Hanna einen Platz in der hintersten Reihe.
+> Ihren Laptop schließt sie an die Steckdose unter dem Tisch an.
+> Beim Schreiben legt sie ihre Notizen links neben die Tastatur.
+? In welcher Reihe sitzt Hanna? | in der hintersten Reihe | in der ersten Reihe; in der mittleren Reihe; in der zweiten Reihe
+? Wo befindet sich die Steckdose, die Hanna benutzt? | unter dem Tisch | an der Fensterbank; hinter dem Regal; neben der Tür
+? Wo legt Hanna ihre Notizen ab? | links neben die Tastatur | rechts neben den Bildschirm; hinter den Laptop; unter das Mauspad
+
+# Eine Wand wird frei
+> Beim Umräumen schiebt Erik das Bücherregal in die Nische.
+> Aus dem obersten Fach nimmt er einen Stapel alter Kalender.
+> An die freigewordene Wand hängt er einen ovalen Spiegel.
+? Wohin schiebt Erik das Bücherregal? | in die Nische | in den Flur; vor die Heizung; neben den Schreibtisch
+? Was nimmt Erik aus dem obersten Fach? | einen Stapel alter Kalender | ein Bündel Briefe; einen Karton mit Heften; eine Mappe mit Zeichnungen
+? Was hängt Erik an die freigewordene Wand? | einen ovalen Spiegel | eine runde Uhr; einen gerahmten Stadtplan; ein schmales Wandregal
+
+# Ein Versuch mit Papier
+> Am Basteltisch nimmt Sina für ihren Flieger ein rechteckiges Blatt.
+> Den ersten Falz streicht sie mit dem Daumennagel nach.
+> Beim Probeflug landet der Flieger auf der Fußmatte.
+? Welches Blatt nimmt Sina für den Papierflieger? | ein rechteckiges Blatt | ein quadratisches Blatt; ein rundes Blatt; ein dreieckiges Blatt
+? Womit streicht Sina den ersten Falz nach? | mit dem Daumennagel | mit einem Lineal; mit einer Münze; mit einem Falzbein
+? Wo landet der Flieger beim Probeflug? | auf der Fußmatte | auf dem Sofa; unter dem Esstisch; hinter der Tür
+
+# Schilder für den Stand
+> Für den Pflanzenstand malt Miro die Schilder auf kleine Holztafeln.
+> Die Pflanzennamen schreibt er mit weißer Kreide.
+> Das fertige Schild für die Minze steckt er in einen Blumentopf.
+? Worauf malt Miro die Schilder? | auf kleine Holztafeln | auf Streifen aus Pappe; auf flache Kiesel; auf leere Dosen
+? Womit schreibt Miro die Pflanzennamen? | mit weißer Kreide | mit grüner Tusche; mit schwarzer Farbe; mit rotem Filzstift
+? Wohin steckt Miro das Schild für die Minze? | in einen Blumentopf | zwischen zwei Kisten; in einen Strohballen; hinter eine Glasscheibe
+
+# Ein Morgen im Fundbüro
+> Im Fundbüro beschreibt Fatma ihren Regenschirm als gelb.
+> Zum Abgleich nennt sie den runden Griff aus Kunststoff.
+> Nachdem sie den Schirm zurückbekommen hat, legt sie ihn auf den Gepäckträger.
+? Welche Farbe nennt Fatma für ihren Regenschirm? | gelb | orange; violett; grau
+? Aus welchem Material ist der Griff des Schirms? | Kunststoff | Holz; Leder; Metall
+? Wohin legt Fatma den wiedergefundenen Schirm? | auf den Gepäckträger | in den Fahrradkorb; in den Kofferraum; auf den Beifahrersitz
+
+# Die Pflanzen auf der Fensterbank
+> Auf der Fensterbank gießt Vera zuerst den Basilikum.
+> Unter den wackelnden Topf schiebt sie einen Korkuntersetzer.
+> Zum Schluss rückt sie den Rosmarin näher ans Fenster.
+? Welche Pflanze gießt Vera zuerst? | den Basilikum | den Thymian; die Petersilie; die Zitronenmelisse
+? Was schiebt Vera unter den wackelnden Topf? | einen Korkuntersetzer | eine Holzscheibe; einen Filzstreifen; eine Schieferplatte
+? Welche Pflanze rückt Vera zum Schluss näher ans Fenster? | den Rosmarin | den Oregano; den Salbei; die Minze
+
+# Die Runde am Abend
+> Beim Brettspiel wählt Paul die grüne Spielfigur.
+> Nach seinem ersten Zug steht die Figur auf einem Stern.
+> Als er wieder an der Reihe ist, würfelt er eine Sechs.
+? Welche Spielfigur wählt Paul? | die grüne Spielfigur | die rote Spielfigur; die blaue Spielfigur; die gelbe Spielfigur
+? Worauf steht Pauls Figur nach dem ersten Zug? | auf einem Stern | auf einem Dreieck; auf einer Raute; auf einem Kreis
+? Welche Zahl würfelt Paul, als er wieder dran ist? | eine Sechs | eine Zwei; eine Drei; eine Fünf

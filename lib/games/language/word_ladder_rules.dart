@@ -52,6 +52,14 @@ bool oneLetterApart(List<String> a, List<String> b) {
 }
 
 final class WordLadderDeck {
+  /// Languages whose word list builds a deck at every tier.
+  static List<WordLanguage> get languages => _languages ??= [
+    for (final language in WordBoard.languages)
+      if (!language.compact || language == WordLanguage.vietnamese) language,
+  ];
+
+  static List<WordLanguage>? _languages;
+
   WordLadderDeck({
     required int seed,
     required WordLadderTier tier,

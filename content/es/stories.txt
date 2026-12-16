@@ -1,0 +1,255 @@
+# El banco del mirador
+> Antes de emprender la subida al mirador Inés se ajustó una bufanda de lana.
+> A mitad del camino se detuvo al ver un caracol sobre una piedra.
+> Al llegar arriba se sentó en un banco de madera.
+? ¿Qué se ajustó Inés? | una bufanda de lana | un pañuelo de seda; una gorra de tela; un cinturón de cuero
+? ¿Qué vio Inés sobre la piedra? | un caracol | una mariposa; una lagartija; un escarabajo
+? ¿En qué se sentó al llegar al mirador? | un banco de madera | un muro bajo; una roca plana; un escalón de piedra
+
+# La mesa del desayuno
+> Para preparar el desayuno Teo sacó un mantel de cuadros del cajón.
+> En el centro de la mesa puso un frasco de mermelada.
+> Antes de sentarse sirvió el café en una taza azul.
+? ¿Qué sacó Teo del cajón? | un mantel de cuadros | una servilleta bordada; un plato de barro; una cuchara de madera
+? ¿Qué puso en el centro de la mesa? | un frasco de mermelada | un plato de queso; una jarra de leche; una cesta de pan
+? ¿En qué sirvió el café? | una taza azul | una taza blanca; un vaso alto; un cuenco gris
+
+# La página doblada
+> Berta eligió de la estantería un libro de poemas.
+> Al abrirlo por la mitad encontró una entrada de cine entre las páginas.
+> Antes de devolvérselo a su hermano alisó una esquina doblada.
+? ¿Qué eligió Berta de la estantería? | un libro de poemas | una novela corta; un manual de dibujo; un atlas de montaña
+? ¿Qué había entre las páginas? | una entrada de cine | una flor seca; una foto antigua; un billete de tren
+? ¿Qué alisó Berta? | una esquina doblada | una etiqueta arrugada; una cubierta abollada; una cinta suelta
+
+# El puesto de fruta
+> En el mercado Luis se acercó a un puesto con un toldo naranja.
+> Pidió que le pesaran medio kilo de ciruelas.
+> Al terminar le dieron la compra en una bolsa de papel.
+? ¿Qué cubría el puesto del mercado? | un toldo naranja | un toldo verde; una sombrilla azul; una lona blanca
+? ¿Cuánta fruta pidió Luis? | medio kilo de ciruelas | un kilo de ciruelas; medio kilo de peras; un kilo de peras
+? ¿En qué le dieron la compra? | una bolsa de papel | una caja de cartón; un saco de tela; una cesta de mimbre
+
+# Una tarde de lluvia
+> Al empezar a llover Alma puso sus botas junto a la puerta.
+> Para pasar la tarde sacó un rompecabezas del armario.
+> Encontró la última pieza debajo de una silla.
+? ¿Qué puso Alma junto a la puerta? | sus botas | su chaqueta; su paraguas; sus zapatillas
+? ¿Qué sacó del armario? | un rompecabezas | una baraja; un ovillo; un libro
+? ¿Debajo de qué estaba la última pieza? | una silla | una cama; una mesa baja; una estantería
+
+# El arreglo en el balcón
+> Bruno dejó una caja de herramientas junto a la ventana del balcón.
+> Luego ajustó una bisagra que se había aflojado.
+> Al acabar recogió un tornillo del suelo.
+? ¿Qué dejó Bruno junto a la ventana? | una caja de herramientas | una bolsa de tela; un cesto de ropa; una bandeja de metal
+? ¿Qué ajustó Bruno? | una bisagra | un tirador; una repisa; una manivela
+? ¿Qué recogió del suelo al acabar? | un tornillo | una arandela; una tuerca; un clavo
+
+# El dibujo de la plaza
+> Para dibujar la plaza Irene se sentó junto a la fuente.
+> En el centro del dibujo trazó un quiosco con techo redondo.
+> Guardó el dibujo en una carpeta gris antes de levantarse.
+? ¿Junto a qué se sentó Irene? | la fuente | el reloj; una escalera; una farola
+? ¿Qué dibujó en el centro? | un quiosco con techo redondo | una caseta con techo plano; una torre con reloj; un banco con respaldo
+? ¿En qué guardó el dibujo? | una carpeta gris | una carpeta amarilla; un cuaderno abierto; un sobre verde
+
+# La maceta nueva
+> Clara eligió una maceta de barro para el balcón.
+> Puso en el fondo varias piedras planas antes de echar la tierra.
+> En el centro plantó una mata de romero.
+? ¿Qué maceta eligió Clara? | una maceta de barro | un recipiente de vidrio; una maceta de metal; una maceta de plástico
+? ¿Qué puso Clara en el fondo? | varias piedras planas | hojas secas; arena fina; trozos de corcho
+? ¿Qué plantó en el centro? | una mata de romero | un tallo de menta; una planta de albahaca; un brote de tomillo
+
+# El paseo en tren
+> Alba llegó a la estación con una mochila verde.
+> Se acomodó en un asiento junto a la ventana.
+> Al cruzar el valle se quedó mirando un puente de piedra.
+? ¿Qué llevaba Alba al llegar a la estación? | una mochila verde | una mochila negra; una maleta gris; una bolsa azul
+? ¿Junto a qué estaba su asiento? | la ventana | la puerta; el pasillo; la escalera
+? ¿Qué miró Alba al cruzar el valle? | un puente de piedra | una torre de madera; un túnel oscuro; un molino blanco
+
+# El ensayo del jueves
+> Al entrar al salón Mario apoyó su estuche junto al piano.
+> Durante el ensayo leyó la partitura en un atril de metal.
+> Antes de irse se puso un abrigo gris.
+? ¿Dónde dejó Mario su estuche? | junto al piano | sobre la mesa; debajo del escritorio; cerca de la ventana
+? ¿Dónde leyó la partitura? | un atril de metal | un cuaderno de anillas; un atril de madera; una pantalla
+? ¿Qué prenda se puso Mario antes de irse? | un abrigo gris | un suéter verde; una bufanda azul; un chaleco marrón
+
+# El sobre perdido
+> Nora revisó primero el cajón del escritorio.
+> Dentro de una revista encontró un sobre amarillo.
+> El sobre contenía una foto del jardín.
+? ¿Qué revisó Nora primero? | el cajón del escritorio | el armario de la entrada; el cesto de la ropa; la repisa del salón
+? ¿Qué había dentro de la revista? | un sobre amarillo | una hoja seca; una nota doblada; un sobre blanco
+? ¿Qué contenía el sobre? | una foto del jardín | una lista de compras; un dibujo del patio; una postal del campo
+
+# El pan de la merienda
+> Noelia compró una hogaza de centeno para la merienda.
+> Al llegar a casa la cortó sobre una tabla de madera.
+> Untó la primera rebanada con queso fresco.
+? ¿Qué compró Noelia para la merienda? | una hogaza de centeno | una barra de trigo; un pan de avena; un bollo de maíz
+? ¿Sobre qué cortó el pan? | una tabla de madera | un plato de loza; una bandeja de vidrio; una tabla de plástico
+? ¿Con qué untó la primera rebanada? | queso fresco | crema de avellanas; mermelada de moras; mantequilla
+
+# La vuelta del perro
+> Antes de salir al parque Vera le puso al perro una correa roja.
+> En el sendero el perro se detuvo a olfatear un tronco caído.
+> De vuelta en casa bebió agua de un cuenco azul.
+? ¿Qué le puso Vera al perro? | una correa roja | un arnés verde; una correa violeta; un collar gris
+? ¿Qué olfateó el perro en el sendero? | un tronco caído | una mata de hierba; un banco de piedra; una cesta vacía
+? ¿De qué recipiente bebió al volver? | un cuenco azul | un cuenco blanco; un plato amarillo; un cubo verde
+
+# El toldo del patio
+> Al mediodía César extendió un toldo de rayas sobre el patio.
+> En la zona de sombra colocó dos sillas plegables.
+> Para refrescarse trajo una jarra de limonada.
+? ¿Qué extendió César sobre el patio? | un toldo de rayas | una lona lisa; un toldo de cuadros; una red de cuerda
+? ¿Qué colocó en la zona de sombra? | dos sillas plegables | tres sillas plegables; dos bancos bajos; cuatro cojines
+? ¿Qué trajo César para refrescarse? | una jarra de limonada | una botella de agua; un vaso de jugo; una jarra de té frío
+
+# La caja de botones
+> Lidia abrió una caja redonda que había heredado de su abuela.
+> En el fondo encontró un botón de nácar.
+> Lo cosió en el puño de su camisa.
+? ¿Qué abrió Lidia? | una caja redonda | una maleta pequeña; un estuche rectangular; una bolsa de lino
+? ¿Qué encontró en el fondo? | un botón de nácar | una hebilla de cobre; un botón de madera; un carrete de hilo
+? ¿Dónde cosió Lidia la pieza? | el puño de su camisa | el cuello de su abrigo; el forro del bolso; la manga de su chaqueta
+
+# El taller de mosaico
+> Para su mosaico Gabriel eligió un plato blanco como base.
+> Sobre el borde pegó varias piezas azules.
+> Cuando terminó dejó el plato secándose en una repisa alta.
+? ¿Qué eligió Gabriel como base? | un plato blanco | una bandeja roja; un cuenco gris; un plato verde
+? ¿Qué pegó sobre el borde? | varias piezas azules | dos hojas verdes; varias piezas amarillas; una tira de papel
+? ¿Dónde dejó secar el plato? | una repisa alta | una mesa baja; un estante del pasillo; un banco del patio
+
+# Las bicicletas del paseo
+> Para salir en bicicleta Sara se puso un casco negro.
+> En el primer descanso llenó su botella en un grifo del parque.
+> Volvió a casa por un camino de grava.
+? ¿Qué se puso Sara para salir? | un casco negro | un sombrero gris; un casco blanco; una gorra roja
+? ¿Dónde llenó Sara su botella? | un grifo del parque | una fuente de la plaza; un grifo de la estación; un bebedero del jardín
+? ¿Por dónde volvió a casa? | un camino de grava | una calle de adoquines; un puente peatonal; un sendero de tierra
+
+# La lámpara del pasillo
+> Samuel compró una bombilla en la tienda de la esquina.
+> Para cambiarla se subió a un taburete de madera.
+> Después de probar la luz tiró el envoltorio en el cubo del papel.
+? ¿Qué compró Samuel? | una bombilla | una pantalla; un enchufe; un interruptor
+? ¿A qué se subió para hacer el cambio? | un taburete de madera | una escalera de metal; un banco de piedra; una silla plegable
+? ¿Dónde tiró el envoltorio? | el cubo del papel | la caja de herramientas; el cesto del baño; el cubo del vidrio
+
+# El paquete en el portal
+> Al llegar al portal Elías encontró un paquete atado con cordel.
+> En la etiqueta figuraba el nombre de su vecina.
+> Se lo llevó al segundo piso.
+? ¿Con qué estaba atado el paquete? | cordel | cinta adhesiva; una goma; una tira de tela
+? ¿Qué figuraba en la etiqueta? | el nombre de su vecina | el teléfono del portero; el horario del edificio; el sello de una tienda
+? ¿A qué piso llevó Elías el paquete? | al segundo piso | al primer piso; al tercer piso; al cuarto piso
+
+# El puesto de flores
+> En la entrada del mercado Rosa vio un cubo lleno de claveles.
+> Eligió un ramo de margaritas para llevar a casa.
+> Al llegar puso las flores en una jarra de vidrio.
+? ¿Qué flores llenaban el cubo de la entrada? | claveles | tulipanes; lirios; crisantemos
+? ¿Qué ramo eligió Rosa? | un ramo de margaritas | un ramo de rosas; un ramo de lavanda; un ramo de jazmín
+? ¿En qué puso las flores al llegar a casa? | una jarra de vidrio | una botella de plástico; un florero de barro; una taza de loza
+
+# La mesa de las fichas
+> En el salón del club Damián desplegó un tablero de cartón.
+> Del estuche sacó un dado de madera.
+> Al terminar escribió el resultado en una libreta.
+? ¿Qué desplegó Damián? | un tablero de cartón | un mantel de lino; un mapa de papel; un tablero de plástico
+? ¿Qué sacó del estuche? | un dado de madera | un lápiz de color; una ficha de metal; un dado de vidrio
+? ¿Dónde escribió el resultado? | una libreta | una tarjeta; una pizarra; un calendario
+
+# La caja del ático
+> En el ático Lara encontró una caja bajo la escalera.
+> Dentro había un par de patines con cordones azules.
+> Lara limpió las ruedas con un paño seco.
+? ¿Dónde estaba la caja? | bajo la escalera | encima del armario; junto a la ventana; detrás de la puerta
+? ¿Qué había dentro de la caja? | un par de patines | dos pelotas; unos guantes; unas botas
+? ¿Con qué limpió Lara las ruedas? | un paño seco | una esponja mojada; un cepillo pequeño; una toalla húmeda
+
+# El reloj de bolsillo
+> Sonia encontró un reloj de bolsillo en la cómoda.
+> Lo abrió presionando un botón plateado.
+> En la cara interior de la tapa vio una estrella grabada.
+? ¿Qué encontró Sonia en la cómoda? | un reloj de bolsillo | un reloj de pared; una brújula pequeña; una pulsera
+? ¿Qué presionó para abrirlo? | un botón plateado | un botón dorado; una pestaña negra; un broche de cobre
+? ¿Qué vio en el interior de la tapa? | una estrella grabada | una fecha pintada; un círculo grabado; una flor estampada
+
+# La vista del río
+> Daniel llegó al río por un camino entre sauces.
+> En la orilla vio pasar una barca amarilla.
+> Antes de volver se detuvo a llenar su cantimplora en la fuente del parque.
+? ¿Por dónde llegó Daniel al río? | un camino entre sauces | un puente de hierro; un sendero entre pinos; una calle estrecha
+? ¿Qué vio pasar desde la orilla? | una barca amarilla | una barca azul; una tabla de surf; una canoa roja
+? ¿Dónde llenó su cantimplora Daniel? | la fuente del parque | el grifo de su casa; el surtidor del paseo; el baño de la estación
+
+# La vuelta al mercado
+> Carmen tomó una cesta de mimbre antes de salir.
+> En el mercado escogió un queso redondo.
+> De camino a casa descansó en un banco de piedra.
+? ¿Qué tomó Carmen antes de salir? | una cesta de mimbre | una bolsa de lona; una mochila azul; un carrito de metal
+? ¿Qué escogió en el mercado? | un queso redondo | un queso cuadrado; una hogaza alargada; un pastel pequeño
+? ¿En qué descansó de camino a casa? | un banco de piedra | un asiento de madera; un escalón de cemento; una silla de metal
+
+# La tarde de costura
+> Celia extendió sobre la mesa una tela con lunares.
+> Cortó el borde con unas tijeras de mango rojo.
+> Guardó los recortes en una bolsa de tela.
+? ¿Qué extendió Celia sobre la mesa? | una tela con lunares | una tela de rayas; una hoja de cartón; una tela lisa
+? ¿Qué usó Celia para cortar el borde? | unas tijeras de mango rojo | un cuchillo de mango negro; unas tijeras de mango verde; una cuchilla plegable
+? ¿Dónde guardó los recortes? | una bolsa de tela | una caja de cartón; una cesta de plástico; un sobre de papel
+
+# Un asiento al sol
+> Violeta llevó al parque un libro de tapas claras.
+> Se instaló en un banco al pie de un olmo.
+> Al cerrar el libro marcó la página con una hoja seca.
+? ¿Qué llevó Violeta al parque? | un libro de tapas claras | un cuaderno de tapas negras; una revista de ciencia; un libro de tapas rojas
+? ¿Al pie de qué árbol estaba el banco? | un olmo | un nogal; un pino; un abeto
+? ¿Con qué marcó la página? | una hoja seca | un trozo de cinta; un boleto doblado; un pétalo fresco
+
+# Las ruedas del carrito
+> Félix sacó del cobertizo un carrito con ruedas pequeñas.
+> Cuando llegó al huerto lo llenó de ramas secas.
+> Después de vaciarlo limpió la base con un cepillo.
+? ¿Qué sacó Félix del cobertizo? | un carrito con ruedas pequeñas | un carro con ruedas grandes; una caja con asas; un cubo de metal
+? ¿Con qué llenó el carrito? | ramas secas | piedras redondas; hojas húmedas; macetas vacías
+? ¿Con qué limpió Félix la base? | un cepillo | un paño; una esponja; una manguera
+
+# El álbum abierto
+> Matilde abrió el álbum por una página con bordes verdes.
+> Entre las fotos escogió un retrato de su abuela.
+> Puso la foto en un marco de madera.
+? ¿Qué página abrió Matilde? | una página con bordes verdes | una página con bordes negros; una página con círculos; una página sin adornos
+? ¿Qué foto escogió? | un retrato de su abuela | una vista del pueblo; un retrato de su tío; una foto del mar
+? ¿En qué puso Matilde la foto? | un marco de madera | un marco de plástico; un sobre azul; una caja de metal
+
+# La primera fila
+> Lucía entró al teatro con una entrada doblada.
+> Su asiento tenía el número seis.
+> Antes de la función guardó su abrigo debajo del asiento.
+? ¿Qué llevaba Lucía al entrar? | una entrada doblada | un folleto abierto; una nota arrugada; una tarjeta plastificada
+? ¿Qué número tenía su asiento? | seis | tres; siete; nueve
+? ¿Dónde guardó Lucía el abrigo? | debajo del asiento | en el guardarropa; sobre el respaldo; junto a la puerta
+
+# La mesa de los mapas
+> Víctor desplegó un mapa del barrio sobre el escritorio.
+> Marcó con un lápiz verde la plaza donde empezaba el recorrido.
+> Para que el mapa no se enrollara apoyó un diccionario en una esquina.
+? ¿Qué desplegó Víctor? | un mapa del barrio | un plano del museo; un mapa del país; una guía del parque
+? ¿Con qué marcó la plaza? | un lápiz verde | un rotulador negro; un lápiz naranja; un bolígrafo azul
+? ¿Qué apoyó en una esquina? | un diccionario | una piedra lisa; un cuaderno grueso; una caja de madera
+
+# La maleta de la abuela
+> Ester abrió una maleta con cierres de metal.
+> Entre los pliegues de un vestido encontró una cinta de terciopelo.
+> Dejó la cinta en el cajón de la mesita.
+? ¿Cómo era la maleta que abrió Ester? | con cierres de metal | con correas de tela; con ruedas pequeñas; con costuras azules
+? ¿Qué encontró entre los pliegues del vestido? | una cinta de terciopelo | un lazo de seda; una hebilla de cobre; una nota de papel
+? ¿Dónde dejó Ester la cinta? | en el cajón de la mesita | sobre la cómoda; en una caja del armario; debajo del espejo
