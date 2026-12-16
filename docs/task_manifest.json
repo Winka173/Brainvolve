@@ -1751,7 +1751,7 @@
       "expansion": true,
       "source": "lib/games/language/word_guess_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan17-word-guess",
-      "generatorVersion": 2,
+      "generatorVersion": 3,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000
     },

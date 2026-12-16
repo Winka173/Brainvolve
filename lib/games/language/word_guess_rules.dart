@@ -70,7 +70,7 @@ final class WordGuessDeck {
       keyboard = keyboardFor(language, 3);
 
   static const gameId = 'LAN17';
-  static const generatorVersion = 2;
+  static const generatorVersion = 3;
   static const maxSeed = SeededRandom.maxSeed;
 
   final WordLanguage language;
@@ -98,8 +98,9 @@ final class WordGuessDeck {
   ) {
     RangeError.checkValueInInterval(seed, 1, maxSeed, 'seed');
     final random = SeededRandom(seed);
+    // Answers come from the everyday list; guesses may use any known word.
     final pool = [
-      for (final w in WordBoard.lexicon(language))
+      for (final w in WordBoard.commonWords(language))
         if (w.characters.length == tier.length(language)) w,
     ]..sort();
     random.shuffle(pool);

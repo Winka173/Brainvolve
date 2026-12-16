@@ -26,6 +26,23 @@ List<LetterMark> _oracle(String guess, String answer) {
 }
 
 void main() {
+  test('answers come only from the everyday word list', () {
+    for (final language in WordLanguage.values) {
+      for (final tier in WordGuessTier.values) {
+        for (var seed = 1; seed <= 200; seed++) {
+          final deck = WordGuessDeck(
+            seed: seed,
+            tier: tier,
+            language: language,
+          );
+          for (final a in deck.answers) {
+            expect(WordBoard.commonWords(language), contains(a));
+          }
+        }
+      }
+    }
+  });
+
   test('letter marks match the oracle, including repeated letters', () {
     expect(
       markGuess('speed'.characters.toList(), 'abide'.characters.toList()),

@@ -119,6 +119,17 @@ final class WordBoard {
 
   static final _lexicons = <WordLanguage, Set<String>>{};
 
+  /// Only the authored everyday words: answers players should know.
+  static Set<String> commonWords(WordLanguage language) =>
+      _common[language] ??= Set.unmodifiable(
+        switch (language) {
+          WordLanguage.english => englishLexicon,
+          WordLanguage.vietnamese => vietnameseLexicon,
+        }.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty),
+      );
+
+  static final _common = <WordLanguage, Set<String>>{};
+
   static final _catalogues = {
     WordLanguage.english: _Catalogue(
       WordLanguage.english,
