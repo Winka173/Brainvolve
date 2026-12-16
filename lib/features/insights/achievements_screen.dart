@@ -97,6 +97,7 @@ String _title(AppLocalizations copy, Achievement a) => switch (a.kind) {
   ),
   AchievementKind.streak => copy.achievementStreak(a.target),
   AchievementKind.hardTier => copy.achievementHardTier(a.target),
+  AchievementKind.gamesTried => copy.achievementGamesTried(a.target),
 };
 
 class _AchievementTile extends StatelessWidget {
@@ -126,6 +127,7 @@ class _AchievementTile extends StatelessWidget {
                 AchievementKind.skillDepth => 'badges/depth',
                 AchievementKind.streak => 'badges/streak',
                 AchievementKind.hardTier => 'badges/hard',
+                AchievementKind.gamesTried => 'badges/skills',
               },
               size: 56,
               grey: !a.earned,

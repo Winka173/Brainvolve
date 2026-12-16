@@ -12488,5 +12488,13 @@
   "mascotNewYear": "Happy New Year!",
   "mascotLunarNewYear": "Happy Lunar New Year!",
   "mascotMidAutumn": "Happy Mid-Autumn Festival!",
-  "mascotChristmas": "Merry Christmas!"
+  "mascotChristmas": "Merry Christmas!",
+  "achievementGamesTried": "Try {count} different games",
+  "@achievementGamesTried": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

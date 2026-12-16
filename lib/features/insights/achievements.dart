@@ -9,6 +9,7 @@ enum AchievementKind {
   skillDepth,
   streak,
   hardTier,
+  gamesTried,
 }
 
 /// One personal goal, measured only against the player's own history.
@@ -27,6 +28,7 @@ const _sessionTargets = [1, 10, 50, 100, 500];
 const _perfectTargets = [1, 10, 50];
 const _streakTargets = [3, 7, 30, 100];
 const _depthTarget = 10;
+const _gamesTargets = [10, 50, 100, 185];
 
 /// Builds the achievement list from completed sessions. Each family shows
 /// its next unearned step (or the last one, once all are earned), so the
@@ -49,6 +51,11 @@ List<Achievement> achievementsFrom(List<HistoryEntry> history, DateTime now) {
   final streak = computeStreak([for (final e in history) e.completedAt], now);
   return [
     step(AchievementKind.sessions, _sessionTargets, history.length),
+    step(
+      AchievementKind.gamesTried,
+      _gamesTargets,
+      {for (final e in history) e.game}.length,
+    ),
     step(AchievementKind.perfect, _perfectTargets, perfect),
     (
       kind: AchievementKind.skillsTried,

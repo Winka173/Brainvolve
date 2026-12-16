@@ -3850,5 +3850,6 @@
   "mascotNewYear": "Chúc mừng năm mới!",
   "mascotLunarNewYear": "Chúc mừng năm mới! Vạn sự như ý!",
   "mascotMidAutumn": "Trung thu vui vẻ!",
-  "mascotChristmas": "Giáng sinh an lành!"
+  "mascotChristmas": "Giáng sinh an lành!",
+  "achievementGamesTried": "Thử {count} trò khác nhau"
 }
