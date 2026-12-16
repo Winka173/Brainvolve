@@ -1,6 +1,8 @@
 import 'package:cognivia/games/language/reading_sprint_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'language_seeds.dart';
+
 void main() {
   test('every answer is stated in its passage', () {
     for (final language in readingItems.languages) {
@@ -33,7 +35,7 @@ void main() {
   test('3,000 seeded decks per language offer the answer once', () {
     for (final language in readingItems.languages) {
       for (final tier in ReadingSprintTier.values) {
-        for (var seed = 1; seed <= 1000; seed++) {
+        for (var seed = 1; seed <= seedsFor(language, 1000); seed++) {
           final deck = ReadingSprintDeck(seed: seed * 127, tier: tier);
           final questions = deck.build(language);
           final again = deck.build(language);

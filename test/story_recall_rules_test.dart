@@ -3,13 +3,15 @@ import 'package:cognivia/games/language/word_builder_rules.dart';
 import 'package:cognivia/games/memory/story_recall_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'language_seeds.dart';
+
 void main() {
   test(
     'each localized story supports every question with one textual fact',
     () {
       for (final language in StoryRecallDeck.languages) {
         for (final tier in StoryRecallTier.values) {
-          for (var seed = 1; seed <= 1000; seed++) {
+          for (var seed = 1; seed <= seedsFor(language, 1000); seed++) {
             final deck = StoryRecallDeck(
               seed: seed,
               tier: tier,

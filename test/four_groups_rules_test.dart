@@ -3,6 +3,8 @@ import 'package:cognivia/games/language/four_groups_rules.dart';
 import 'package:cognivia/games/language/word_builder_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'language_seeds.dart';
+
 void main() {
   test('content has four distinct words per group and no repeats', () {
     for (final puzzles in [
@@ -34,7 +36,7 @@ void main() {
   test('decks show each picked group word exactly once', () {
     for (final language in FourGroupsDeck.languages) {
       for (final tier in FourGroupsTier.values) {
-        for (var seed = 1; seed <= 500; seed++) {
+        for (var seed = 1; seed <= seedsFor(language, 500); seed++) {
           final deck = FourGroupsDeck(
             seed: seed,
             tier: tier,
@@ -53,7 +55,7 @@ void main() {
 
   test('guess outcomes follow an independent count of shared groups', () {
     for (final language in FourGroupsDeck.languages) {
-      for (var seed = 1; seed <= 200; seed++) {
+      for (var seed = 1; seed <= seedsFor(language, 200); seed++) {
         final deck = FourGroupsDeck(
           seed: seed,
           tier: FourGroupsTier.standard,

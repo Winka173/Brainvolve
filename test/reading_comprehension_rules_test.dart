@@ -1,6 +1,8 @@
 import 'package:cognivia/games/language/reading_comprehension_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'language_seeds.dart';
+
 void main() {
   test('every answer has evidence quoted from its passage', () {
     for (final language in inferenceItems.languages) {
@@ -32,7 +34,7 @@ void main() {
   test('3,000 seeded decks per language offer the answer once', () {
     for (final language in inferenceItems.languages) {
       for (final tier in ReadingComprehensionTier.values) {
-        for (var seed = 1; seed <= 1000; seed++) {
+        for (var seed = 1; seed <= seedsFor(language, 1000); seed++) {
           final deck = ReadingComprehensionDeck(seed: seed * 127, tier: tier);
           final questions = deck.build(language);
           final again = deck.build(language);

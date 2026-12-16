@@ -10,12 +10,14 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'language_seeds.dart';
+
 void main() {
   test('hives list exactly the lexicon words they allow', () {
     for (final language in WordBoard.languages) {
       final lexicon = WordBoard.lexicon(language);
       for (final tier in LetterHiveTier.values) {
-        for (var seed = 1; seed <= 500; seed++) {
+        for (var seed = 1; seed <= seedsFor(language, 500); seed++) {
           final deck = LetterHiveDeck(
             seed: seed,
             tier: tier,

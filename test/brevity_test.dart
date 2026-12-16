@@ -11,6 +11,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'language_seeds.dart';
+
 void main() {
   test('every sentence marks exactly one removable word', () {
     for (final lines in [
@@ -37,7 +39,7 @@ void main() {
   test('decks draw distinct sentences and score the removable word', () {
     for (final language in BrevityDeck.languages) {
       for (final tier in BrevityTier.values) {
-        for (var seed = 1; seed <= 500; seed++) {
+        for (var seed = 1; seed <= seedsFor(language, 500); seed++) {
           final deck = BrevityDeck(seed: seed, tier: tier, language: language);
           expect(deck.items, hasLength(tier.rounds));
           expect(

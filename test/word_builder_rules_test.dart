@@ -2,6 +2,8 @@ import 'package:characters/characters.dart';
 import 'package:cognivia/games/language/word_builder_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'language_seeds.dart';
+
 void main() {
   bool fits(String word, List<String> tiles) {
     final remaining = tiles.toList();
@@ -27,7 +29,7 @@ void main() {
       for (final language in WordBoard.languages) {
         for (final tier in WordTier.values) {
           final racks = <String>{};
-          for (var seed = 1; seed <= 1000; seed++) {
+          for (var seed = 1; seed <= seedsFor(language, 1000); seed++) {
             final board = WordBoard.generate(
               seed: seed,
               tier: tier,

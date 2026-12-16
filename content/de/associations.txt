@@ -1,0 +1,130 @@
+@young: ist das Jungtier von
+fohlen | pferd
+ferkel | schwein
+lamm | schaf
+rehkitz | reh
+hühnerküken | huhn
+rinderkalb | rind
+kaulquappe | frosch
+hundewelpe | hund
+kätzchen | katze
+gössel | gans
+entenküken | ente
+junghase | hase
+igeljunges | igel
+robbenbaby | robbe
+kängurujunges | känguru
+elefantenkalb | elefant
+giraffenkalb | giraffe
+fuchswelpe | fuchs
+pandababy | Großer Panda
+fischotterjunges | fischotter
+eichhörnchenbaby | eichhörnchen
+schwanenküken | schwan
+storchenjunges | storch
+pinguinküken | pinguin
+junges Meerschweinchen | meerschweinchen
+@home: lebt in
+honigbiene | bienenstock
+biber | biberburg
+eichhörnchen | kobel
+dachs | dachsbau
+maulwurf | maulwurfsgang
+weißstorch | storchenhorst
+wildkaninchen | kaninchenbau
+uferschwalbe | Brutröhre am Steilufer
+mauersegler | Nistspalte unter dem Dach
+hügelbauende Termiten | termitenhügel
+feldhamster | Hamsterbau im Acker
+dromedar | trockenwüste
+eisbär | arktische Packeiszone
+alpenschneehuhn | Felsregion oberhalb der Baumgrenze
+kompostwurm | komposthaufen
+ostseehering | Brackwasser der Ostsee
+clownfisch | seeanemone
+einsiedlerkrebs | leeres Schneckenhaus
+koala | eukalyptuswald
+bachforelle | kalter Bach
+borkenkäfer | Gänge unter der Baumrinde
+hausstaubmilbe | matratze
+silberfischchen | badezimmerfugen
+miesmuschel | Muschelbank im Watt
+grottenolm | unterirdischer Höhlensee
+@use: dient dazu
+besen | Krümel zusammenzufegen
+schreibstift | ein Wort aufzuschreiben
+schneebesen | Eiweiß steif zu schlagen
+locher | Blätter zum Abheften zu lochen
+zollstock | die Länge eines Bretts zu messen
+thermometer | die Temperatur abzulesen
+luftpumpe | einen Fahrradreifen aufzupumpen
+reibe | Käse zu raspeln
+nadel | einen Knopf anzunähen
+gürtelschnalle | einen Gürtel zu schließen
+wäscheständer | feuchte Wäsche aufzuhängen
+schaumkelle | Schaum von einer Brühe abzuschöpfen
+lupe | Kleingedrucktes zu vergrößern
+pürierstab | Gemüse zu pürieren
+waage | Mehl abzuwiegen
+kamm | das Haar zu entwirren
+fahrradklingel | sich auf dem Rad bemerkbar zu machen
+sparschäler | eine Karotte zu schälen
+trichter | Flüssigkeit in eine schmale Flasche zu füllen
+tacker | Zettel mit Heftklammern zu verbinden
+schuhanzieher | mit der Ferse leichter in den Schuh zu kommen
+wasserwaage | ein Regal waagerecht auszurichten
+nussknacker | Nussschalen zu knacken
+bügeleisen | Falten in einem Hemd zu glätten
+saugglocke | einen verstopften Abfluss freizubekommen
+@source: wird hergestellt aus
+rosinen | trauben
+apfelmus | äpfeln
+käse | milch
+haferflocken | haferkörnern
+tofu | sojabohnen
+reiswaffel | reis
+leinenstoff | flachsfasern
+baumwollgarn | baumwollfasern
+leder | tierhaut
+backstein | ton
+kerze | wachs
+kartoffelstärke | kartoffeln
+kokosraspel | kokosfleisch
+ahornsirup | ahornsaft
+papier | zellstoff
+naturkorken | korkrinde
+popcorn | puffmais
+filzpantoffel | wollfilz
+kakaobutter | kakaobohnen
+tomatenmark | tomaten
+birnenkompott | birnen
+olivenöl | oliven
+sesampaste | sesamkörnern
+pflaumenmus | pflaumen
+seide | seidenraupenkokons
+@work: arbeitet in
+bäcker | backstube
+floristin | blumenladen
+zahnarzt | zahnarztpraxis
+buchhändlerin | buchhandlung
+bibliothekar | bibliothek
+augenoptikerin | brillengeschäft
+friseur | friseursalon
+gärtnerin | gärtnerei
+goldschmied | goldschmiedewerkstatt
+tierärztin | tierarztpraxis
+tischler | tischlerei
+schulsekretärin | schulsekretariat
+radiomoderator | radiostudio
+schwimmmeisterin | schwimmbad
+pilot | cockpit
+chemielaborantin | chemielabor
+lokführer | Führerstand einer Lok
+pferdepflegerin | reitstall
+koch | restaurantküche
+postschalterkraft | postfiliale
+orthopädieschuhmacher | orthopädieschuhwerkstatt
+imkerin | imkerei
+töpfer | töpferwerkstatt
+hotelrezeptionistin | hotellobby
+bühnenbeleuchter | theater

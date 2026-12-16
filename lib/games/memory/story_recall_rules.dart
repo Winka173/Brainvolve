@@ -102,6 +102,7 @@ final class StoryRecallDeck {
                   ),
               ],
             ),
+          ...parseStories(addedText(language, ContentKey.stories) ?? ''),
         ],
         WordLanguage.vietnamese => [
           for (final p in storyPassages)
@@ -121,6 +122,7 @@ final class StoryRecallDeck {
                   ),
               ],
             ),
+          ...parseStories(addedText(language, ContentKey.stories) ?? ''),
         ],
         _ => parseStories(contentText(language, ContentKey.stories) ?? ''),
       };

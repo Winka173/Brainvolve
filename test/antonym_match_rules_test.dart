@@ -1,6 +1,8 @@
 import 'package:cognivia/games/language/antonym_match_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'language_seeds.dart';
+
 void main() {
   test('content pairs are disjoint, normalised and big enough', () {
     for (final language in antonymPairs.languages) {
@@ -28,7 +30,7 @@ void main() {
             for (final w in g) w: i,
         };
         for (final tier in AntonymMatchTier.values) {
-          for (var seed = 1; seed <= 1000; seed++) {
+          for (var seed = 1; seed <= seedsFor(language, 1000); seed++) {
             final deck = AntonymMatchDeck(seed: seed * 139, tier: tier);
             final questions = deck.build(language);
             final again = deck.build(language);

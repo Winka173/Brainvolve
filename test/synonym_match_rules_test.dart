@@ -1,6 +1,8 @@
 import 'package:cognivia/games/language/synonym_match_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'language_seeds.dart';
+
 void main() {
   test('content groups are disjoint, normalised and big enough', () {
     for (final language in synonymGroups.languages) {
@@ -26,7 +28,7 @@ void main() {
           for (final w in g) w: i,
       };
       for (final tier in SynonymMatchTier.values) {
-        for (var seed = 1; seed <= 1000; seed++) {
+        for (var seed = 1; seed <= seedsFor(language, 1000); seed++) {
           final deck = SynonymMatchDeck(seed: seed * 139, tier: tier);
           final questions = deck.build(language);
           final again = deck.build(language);

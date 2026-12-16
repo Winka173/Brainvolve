@@ -1,6 +1,8 @@
 import 'package:cognivia/games/language/sentence_order_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'language_seeds.dart';
+
 void main() {
   test('every accepted order uses the same fragments', () {
     for (final language in sentences.languages) {
@@ -24,7 +26,7 @@ void main() {
   test('3,000 seeded decks per language start out of order', () {
     for (final language in sentences.languages) {
       for (final tier in SentenceOrderTier.values) {
-        for (var seed = 1; seed <= 1000; seed++) {
+        for (var seed = 1; seed <= seedsFor(language, 1000); seed++) {
           final deck = SentenceOrderDeck(seed: seed * 131, tier: tier);
           final puzzles = deck.build(language);
           final again = deck.build(language);

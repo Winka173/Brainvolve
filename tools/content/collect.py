@@ -144,9 +144,12 @@ def check_stories(text, log):
         paras = [r for r in rows if r.startswith(">")]
         qs = [r for r in rows if r.startswith("?")]
         ok = rows and rows[0].startswith("#") and len(paras) == 3 and len(qs) == 3
-        for q in qs:
+        for i, q in enumerate(qs):
             parts = q[1:].split("|")
             ok = ok and len(parts) == 3 and len([a for a in parts[2].split(";") if a.strip()]) >= 3
+            ok = ok and i < len(paras) and parts[1].strip().lower() in paras[i].lower()
+            story = " ".join(paras).lower()
+            ok = ok and not any(a.strip().lower() in story for a in parts[2].split(";") if a.strip())
         (out if ok else log).append("\n".join(rows) if ok else (rows[0] if rows else ""))
     return out
 
@@ -207,7 +210,7 @@ def collect(code, copy=True):
     for path in src.glob("*/*.txt"):
         if path.name in ("prompt.txt", "detective_en.txt"):
             continue
-        key = path.stem.split("_")[0] if path.stem.startswith("groups") else path.stem
+        key = path.stem.split("_")[0] if path.stem.startswith(("groups", "stories")) else path.stem
         files.setdefault(key, []).append(nfc(path.read_text(encoding="utf-8")))
     report = []
     for key, texts in sorted(files.items()):

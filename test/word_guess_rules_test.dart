@@ -4,6 +4,8 @@ import 'package:cognivia/games/language/word_builder_rules.dart';
 import 'package:cognivia/games/language/word_guess_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'language_seeds.dart';
+
 /// Independent oracle for letter colours: count answer letters, take exact
 /// matches out first, then hand out "elsewhere" left to right.
 List<LetterMark> _oracle(String guess, String answer) {
@@ -29,7 +31,7 @@ void main() {
   test('answers come only from the everyday word list', () {
     for (final language in WordBoard.languages) {
       for (final tier in WordGuessTier.values) {
-        for (var seed = 1; seed <= 200; seed++) {
+        for (var seed = 1; seed <= seedsFor(language, 200); seed++) {
           final deck = WordGuessDeck(
             seed: seed,
             tier: tier,
@@ -72,7 +74,7 @@ void main() {
     for (final language in WordBoard.languages) {
       final lexicon = WordBoard.lexicon(language);
       for (final tier in WordGuessTier.values) {
-        for (var seed = 1; seed <= 500; seed++) {
+        for (var seed = 1; seed <= seedsFor(language, 500); seed++) {
           final deck = WordGuessDeck(
             seed: seed,
             tier: tier,

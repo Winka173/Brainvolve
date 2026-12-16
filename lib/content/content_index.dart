@@ -86,15 +86,24 @@ const _vietnamese = {
   ContentKey.clues: vietnameseClues,
 };
 
-/// The text for [key] in [language], or null when not written yet.
+/// The text for [key] in [language], or null when not written yet. English
+/// and Vietnamese return their original constant followed by any added
+/// text from `content/en` or `content/vi`.
 String? contentText(WordLanguage language, ContentKey key) {
   final original = switch (language) {
     WordLanguage.english => _english[key],
     WordLanguage.vietnamese => _vietnamese[key],
     _ => null,
   };
-  return original ?? generatedContent[language.code]?[key.name];
+  final added = addedText(language, key);
+  if (original == null) return added;
+  return added == null ? original : '${original.trimRight()}\n$added';
 }
+
+/// Text from `content/<code>/<key>.txt` only (for English and Vietnamese,
+/// what was added on top of the original constants).
+String? addedText(WordLanguage language, ContentKey key) =>
+    generatedContent[language.code]?[key.name];
 
 /// Languages that have every key in [keys].
 List<WordLanguage> languagesWith(Iterable<ContentKey> keys) => [

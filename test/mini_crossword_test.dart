@@ -10,6 +10,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'language_seeds.dart';
+
 /// Independent check of a crossword layout: letters agree where words cross,
 /// every word crosses another, and each maximal run of filled cells in a row
 /// or column of length 2+ is exactly one entry.
@@ -69,7 +71,7 @@ void main() {
   test('crosswords are valid layouts with distinct answers', () {
     for (final language in MiniCrosswordDeck.languages) {
       for (final tier in MiniCrosswordTier.values) {
-        for (var seed = 1; seed <= 500; seed++) {
+        for (var seed = 1; seed <= seedsFor(language, 500); seed++) {
           final deck = MiniCrosswordDeck(
             seed: seed,
             tier: tier,

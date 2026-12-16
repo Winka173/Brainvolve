@@ -1,6 +1,8 @@
 import 'package:cognivia/games/language/missing_word_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'language_seeds.dart';
+
 void main() {
   test('content gaps are well formed and normalised', () {
     for (final language in gapItems.languages) {
@@ -22,7 +24,7 @@ void main() {
   test('3,000 seeded decks per language offer the answer once', () {
     for (final language in gapItems.languages) {
       for (final tier in MissingWordTier.values) {
-        for (var seed = 1; seed <= 1000; seed++) {
+        for (var seed = 1; seed <= seedsFor(language, 1000); seed++) {
           final deck = MissingWordDeck(seed: seed * 127, tier: tier);
           final questions = deck.build(language);
           final again = deck.build(language);

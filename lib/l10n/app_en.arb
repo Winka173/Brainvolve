@@ -12527,5 +12527,6 @@
       }
     }
   },
-  "weeklyPuzzlePlay": "Play this week's puzzle"
+  "weeklyPuzzlePlay": "Play this week's puzzle",
+  "creditsWords": "Word lists"
 }

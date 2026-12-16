@@ -1,0 +1,96 @@
+# Am Samstag verkauft eine Gärtnerei überzählige Pflanzen. Ab neun Uhr stehen die Töpfe im Innenhof zur Abholung bereit.
+An welchem Tag findet der Pflanzenverkauf statt? | Samstag | Mittwoch, Freitag, Sonntag
+Wo stehen die Töpfe zur Abholung? | im Innenhof | am Haupteingang, vor dem Gewächshaus, neben der Kasse
+# Ronja leiht sich in der Bücherei einen Wanderführer aus. Der Rückgabetermin ist am achtzehnten Mai.
+Was leiht sich Ronja aus? | einen Wanderführer | einen Bildband, ein Kochbuch, einen Stadtplan
+Wann muss Ronja den Band spätestens zurückbringen? | am achtzehnten Mai | am achten Mai, am elften Mai, am einundzwanzigsten Mai
+# Bei der Radtour macht die Gruppe ihre erste Pause an einer Holzbrücke. Für alle gibt es dort Apfelschorle aus einer großen Flasche.
+Wo macht die Radgruppe ihre erste Pause? | an einer Holzbrücke | an einer alten Mühle, auf dem Marktplatz, neben einem Aussichtsturm
+Was trinkt die Gruppe bei der Rast? | Apfelschorle | Mineralwasser, Kräutertee, Orangensaft
+# Ein kleiner Textilladen bietet am Dienstag einen Nähkurs an. Die Teilnehmenden nähen eine Tasche aus festem Leinen.
+An welchem Wochentag läuft der Nähkurs? | Dienstag | Montag, Donnerstag, Samstag
+Aus welchem Stoff wird die Tasche genäht? | aus festem Leinen | aus dickem Filz, aus weicher Baumwolle, aus feiner Wolle
+# Um halb elf beginnt die Führung durch den Stadtgarten. Die Gruppe trifft sich am Brunnen am Südeingang.
+Wann beginnt die Gartenführung? | um halb elf | um zehn Uhr, um halb zwölf, um zwölf Uhr
+Woran trifft sich die Gruppe im Stadtgarten? | am Brunnen | an einer Sonnenuhr, an einem Beet, an einem Pavillon
+# Silke lässt eine Fußmatte für den Flur zuschneiden. Die gewählte Matte ist vierzig Zentimeter breit und passt genau in die Vertiefung vor der Haustür.
+Für welchen Raum braucht Silke die Fußmatte? | für den Flur | für das Bad, für die Küche, für das Arbeitszimmer
+Wie breit ist die zugeschnittene Matte? | vierzig Zentimeter | dreißig Zentimeter, fünfzig Zentimeter, siebzig Zentimeter
+# Das Schwimmbad bleibt wegen neuer Fliesen bis einschließlich Montag geschlossen. Ab Dienstag öffnet es wieder um sieben Uhr.
+Bis zu welchem Tag bleibt das Schwimmbad geschlossen? | Montag | Samstag, Mittwoch, Freitag
+Um wie viel Uhr öffnet das Bad nach der Schließung? | um sieben Uhr | um sechs Uhr, um acht Uhr, um neun Uhr
+# Erik bringt am Freitag eine Lampe zur Reparatur. Auf dem Abholschein steht die Nummer achtundzwanzig.
+Was lässt Erik reparieren? | eine Lampe | einen Wecker, einen Wasserkocher, eine Klingel
+Welche Nummer steht auf Eriks Abholschein? | achtundzwanzig | siebzehn, neununddreißig, sechsundfünfzig
+# Der Stand mit den frischen Birnen steht diese Woche am Rand des Marktes. Drei Birnen kosten dort zwei Euro.
+Welche Früchte werden an dem Stand verkauft? | Birnen | Kirschen, Pflaumen, Nektarinen
+Was kosten drei Stück von diesen Früchten? | zwei Euro | einen Euro, drei Euro, vier Euro
+# Für das Nachbarschaftsfrühstück stellt Melina acht Stühle in den Hof. Die Decke auf dem Tisch ist gelb.
+Wie viele Stühle stellt Melina für das Frühstück hinaus? | acht | vier, sechs, zehn
+Welche Farbe hat die Decke auf dem Frühstückstisch? | gelb | grün, weiß, rot
+# Ein Aushang im Waschraum kündigt neue Öffnungszeiten an. Sonntags kann man den Raum jetzt von zehn bis sechzehn Uhr nutzen.
+Wo hängt der Aushang zu den Öffnungszeiten? | im Waschraum | im Fahrradkeller, im Treppenhaus, in der Waschküche des Nachbarhauses
+Bis wann ist der Raum sonntags zugänglich? | bis sechzehn Uhr | bis vierzehn Uhr, bis fünfzehn Uhr, bis achtzehn Uhr
+# Die neue Werkbank steht vor dem Fenster der Garage. Darunter hat Britta zwei Kisten untergebracht. Darin sammelt sie Holzreste.
+Wo steht Brittas neue Werkbank? | vor dem Fenster der Garage | neben dem Garagentor, unter der Treppe, hinter dem Gartentor
+Was bewahrt Britta in den Kisten auf? | Holzreste | alte Zeitungen, Schraubgläser, leere Blumentöpfe
+# Tobias bäckt für einen Besuch einen Mohnkuchen. Den Kuchen holt seine Schwester am Vormittag ab.
+Was bäckt Tobias für den Besuch? | einen Mohnkuchen | einen Zitronenkuchen, einen Nusskuchen, einen Pflaumenkuchen
+Wer holt den fertigen Kuchen ab? | seine Schwester | sein Bruder, seine Mutter, sein Nachbar
+# Das Regal für getauschte Bücher steht im Erdgeschoss neben dem Aufzug. Für Hefte gibt es ein eigenes Fach ganz unten.
+Wo steht das Regal zum Büchertausch? | neben dem Aufzug | hinter der Eingangstür, beim Gartentor, am Ende der Treppe
+Wo befindet sich das Fach für Hefte? | ganz unten | ganz oben, in der Mitte, auf Augenhöhe
+# Im Topf auf Jules Terrasse wächst Minze. Sie gießt die Pflanze meistens nach dem Abendessen.
+Was wächst in Jules Topf auf der Terrasse? | Minze | Salbei, Thymian, Basilikum
+Wann gießt Jule die Pflanze meistens? | nach dem Abendessen | vor dem Frühstück, gleich nach dem Aufstehen, in der Mittagspause
+# Der Zug nach Lindenau hält heute an Gleis vier. Die geplante Abfahrt um fünfzehn Uhr bleibt bestehen.
+An welchem Gleis hält der Zug heute? | an Gleis vier | an Gleis zwei, an Gleis drei, an Gleis sechs
+Wann soll der Zug abfahren? | um fünfzehn Uhr | um dreizehn Uhr, um vierzehn Uhr, um siebzehn Uhr
+# Im Eingangsbereich der Volkshochschule steht ein Tisch für die Anmeldung. Der Stift zum Eintragen ist blau.
+Wo meldet man sich in der Volkshochschule an? | im Eingangsbereich | im Innenhof, im zweiten Stock, im Kursraum
+Welche Farbe hat der Stift für die Anmeldung? | blau | schwarz, violett, grün
+# Rike hängt im Flur drei kleine Zeichnungen auf. Die mittlere zeigt einen Birnbaum mit vielen Blättern.
+Wie viele Zeichnungen hängt Rike auf? | drei | zwei, vier, fünf
+Was zeigt die Zeichnung in der Mitte? | einen Birnbaum | einen Apfelbaum, eine Linde, eine Eiche
+# Auf der Wanderkarte ist die Quelle mit einem grünen Punkt markiert. Von dort bis zur nächsten Bank sind es laut Karte zweihundert Meter.
+Wie ist die Quelle auf der Wanderkarte markiert? | mit einem grünen Punkt | mit einem blauen Pfeil, mit einem roten Strich, mit einem gelben Stern
+Wie weit ist es von der Quelle bis zur nächsten Bank? | zweihundert Meter | einhundert Meter, dreihundert Meter, fünfhundert Meter
+# Das Fundbüro verwahrt einen Schal in Fach zwölf. Das Muster ist kariert. Der Schal wurde neben einem Fahrscheinautomaten gefunden.
+Welches Muster hat der abgegebene Schal? | kariert | gestreift, gepunktet, einfarbig
+In welchem Fach liegt der Schal? | in Fach zwölf | in Fach sieben, in Fach acht, in Fach zehn
+# Aylin bringt zum Bastelkurs eine Schachtel mit Stoffresten mit. Der erste Streifen für ihr Muster ist orange.
+Was nimmt Aylin in der Schachtel mit? | Stoffreste | Wollknäuel, Holzperlen, Buntstifte
+Welche Farbe hat der erste Streifen? | orange | rosa, grau, braun
+# Leon reserviert für das Tischtennis am Mittwoch eine Halle. Die Buchung gilt für eine Stunde.
+Für welchen Wochentag hat Leon die Halle reserviert? | Mittwoch | Dienstag, Donnerstag, Sonntag
+Wie lange dauert die Buchung der Halle? | eine Stunde | eine halbe Stunde, zwei Stunden, drei Stunden
+# In der Kühlbox liegt ein Stück Käse für den Ausflug. Im kleinen Seitenfach steckt ein Holzbrett zum Schneiden.
+Welches Lebensmittel liegt in der Kühlbox? | ein Stück Käse | ein Becher Joghurt, ein Päckchen Butter, ein Glas Marmelade
+Was steckt im kleinen Seitenfach? | ein Holzbrett | ein Stofftuch, eine Reibe, ein Korkuntersetzer
+# Anja findet hinter dem Schuppen einen unbenutzten Pflanzkübel. Sie setzt zwei Erdbeerpflanzen hinein.
+Wo findet Anja den freien Pflanzkübel? | hinter dem Schuppen | neben der Regentonne, vor der Haustür, unter der Bank
+Was pflanzt Anja in den Kübel? | zwei Erdbeerpflanzen | drei Tomatenpflanzen, eine Gurkenpflanze, vier Salatpflanzen
+# Beim Töpferkurs formt Emil zuerst eine kleine Schale. Am Ende ritzt er einen Stern in den Boden der Schale.
+Was formt Emil im Kurs zuerst? | eine kleine Schale | eine flache Platte, einen hohen Krug, eine runde Vase
+Welches Zeichen ritzt Emil in den Schalenboden? | einen Stern | einen Halbmond, ein Dreieck, eine Welle
+# Auf der Nordseite der Sporthalle gibt es einen Trinkbrunnen. Der Knopf für das Wasser ist rund.
+Auf welcher Seite der Halle befindet sich der Trinkbrunnen? | auf der Nordseite | auf der Südseite, auf der Ostseite, auf der Westseite
+Welche Form hat der Knopf am Trinkbrunnen? | rund | eckig, oval, dreieckig
+# Im Schaufenster hängt diese Woche ein großes Foto. Es zeigt den alten Bahnhof. Der Rahmen um das Bild ist aus dunklem Holz.
+Was zeigt das Foto im Schaufenster? | den alten Bahnhof | die kleine Dorfbrücke, die frühere Schule, den Marktplatz
+Woraus besteht der Rahmen um das Foto? | aus dunklem Holz | aus blankem Metall, aus rotem Kunststoff, aus hellem Kork
+# Vor dem Regen räumt Jan die Sitzkissen in eine Kiste auf dem Balkon. Obenauf legt er das größte Kissen.
+Wohin räumt Jan die Sitzkissen? | in eine Kiste auf dem Balkon | in einen Schrank im Flur, in eine Truhe im Keller, in einen Korb in der Küche
+Welches Kissen liegt in der Kiste obenauf? | das größte Kissen | das kleinste Kissen, das dünnste Kissen, das leichteste Kissen
+# Der Laden für gebrauchte Haushaltswaren nimmt dienstags Geschirr an. Für die Abgabe ist die Seitentür neben dem Parkplatz vorgesehen.
+Wann nimmt der Laden Geschirr entgegen? | dienstags | montags, donnerstags, freitags
+Welche Tür ist für die Abgabe vorgesehen? | die Seitentür neben dem Parkplatz | die Glastür am Haupteingang, die Kellertür hinter der Treppe, die Schiebetür zum Lager
+# Für das Regal in der Küche kauft Greta zwei Winkel aus Metall. Die passenden Schrauben findet sie in einer Blechdose.
+Wie viele Winkel kauft Greta für das Regal? | zwei | drei, vier, fünf
+Worin findet Greta die passenden Schrauben? | in einer Blechdose | in einer Pappschachtel, in einem Stoffbeutel, in einer Holzkiste
+# Der Plan für die Hofarbeiten hängt an einem Pfeiler neben dem Tor. Am Donnerstag sollen die Sträucher am Zaun geschnitten werden.
+Wo ist der Plan für die Hofarbeiten befestigt? | an einem Pfeiler neben dem Tor | an einer Bank unter dem Baum, an der Tür zum Keller, am Geländer vor der Küche
+Welche Pflanzen werden am Donnerstag geschnitten? | die Sträucher am Zaun | die Rosen an der Terrasse, die Bäume am Eingang, die Gräser neben dem Weg
+# Am Eingang der Werkstatt steht ein Hocker als Ablage für Taschen bereit. Er befindet sich hinter dem Aufsteller mit den Öffnungszeiten.
+Was dient in der Werkstatt als Ablage für Taschen? | ein Hocker | ein Klapptisch, eine Truhe, ein Wandbrett
+Wo befindet sich die Ablage in der Werkstatt? | hinter dem Aufsteller mit den Öffnungszeiten | vor dem Schaufenster, unter dem Handlauf, neben der Kassenschublade

@@ -3,8 +3,10 @@
 Usage: python -X utf8 tools/content/make_jobs.py <code> [<code> ...]
 Creates build/content-jobs/<code>/<job>/prompt.txt. Run them with
 tools/content/run_jobs.sh, then collect with tools/content/collect.py.
+English and Vietnamese jobs also get the app's current text as
+existing_<key>.txt (from tools/content/dump_existing.dart) so they only add.
 """
-import pathlib, re, sys
+import pathlib, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 JOBS = ROOT / "build/content-jobs"
@@ -36,16 +38,49 @@ TASKS = {
          "logic game: case titles, briefs, ledger labels and values, evidence sources and "
          "reports). Keep meaning and any names exactly; keep it concise and natural.",
 }
+EXISTING = {
+    "a": ["words"], "b": ["groups"], "c": ["groups"],
+    "d": ["synonyms", "antonyms", "associations", "categories", "analogies"],
+    "e": ["gaps", "definitions", "spellings", "grammar", "clues"],
+    "f": ["sentences", "brevity", "sprint", "inferences", "stories"],
+}
+ADD_ONLY = (
+    "\nThe app already has the content in the existing_*.txt files of this folder: "
+    "write only NEW items that repeat none of it (no word already used in synonyms or "
+    "antonyms, no repeated question, puzzle, group name or sentence).\n"
+)
+VI_WORDS = (
+    "Vietnamese words.txt holds SINGLE SYLLABLES only (one syllable per word, lowercase, "
+    "with tone marks). Do not write names.txt.\n"
+)
+
+
+def existing_text(code, key):
+    out = subprocess.run(
+        ["dart", "run", "tools/content/dump_existing.dart", code, key],
+        cwd=ROOT, capture_output=True, text=True, encoding="utf-8", shell=True)
+    return out.stdout.replace("Running build hooks...", "")
 
 
 def main(codes):
     formats = (ROOT / "tools/content/prompts/formats.txt").read_text(encoding="utf-8")
-    detective = (ROOT / "build/content-jobs/detective_en.txt")
+    detective = ROOT / "build/content-jobs/detective_en.txt"
     for code in codes:
         for job, task in TASKS.items():
+            if code in ("en", "vi") and job == "g":
+                continue
             folder = JOBS / code / job
             folder.mkdir(parents=True, exist_ok=True)
+            if code in ("en", "vi") and job == "a":
+                task = "Write words.txt with 3000 different everyday words."
             prompt = f"{formats}\nTARGET LANGUAGE: {NAMES[code]} (code {code}).\n\nTASK: {task}\n"
+            if code in ("en", "vi"):
+                for key in EXISTING[job]:
+                    (folder / f"existing_{key}.txt").write_text(
+                        existing_text(code, key), encoding="utf-8")
+                prompt += ADD_ONLY
+                if code == "vi" and job == "a":
+                    prompt += VI_WORDS
             (folder / "prompt.txt").write_text(prompt, encoding="utf-8")
             if job == "g" and detective.exists():
                 (folder / "detective_en.txt").write_text(
@@ -53,5 +88,21 @@ def main(codes):
     print("jobs:", ", ".join(codes))
 
 
+def stories_job(codes):
+    """A stories-only job, for languages whose stories missed the rules."""
+    formats = (ROOT / "tools/content/prompts/formats.txt").read_text(encoding="utf-8")
+    for code in codes:
+        folder = JOBS / code / "s"
+        folder.mkdir(parents=True, exist_ok=True)
+        task = "Write stories_more.txt (same format as stories.txt) with 32 stories."
+        (folder / "prompt.txt").write_text(
+            f"{formats}\nTARGET LANGUAGE: {NAMES[code]} (code {code}).\n\nTASK: {task}\n",
+            encoding="utf-8")
+    print("stories jobs:", ", ".join(codes))
+
+
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    if sys.argv[1] == "--stories":
+        stories_job(sys.argv[2:])
+    else:
+        main(sys.argv[1:])

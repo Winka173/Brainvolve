@@ -3,6 +3,8 @@ import 'package:cognivia/games/language/word_builder_rules.dart';
 import 'package:cognivia/games/language/word_grid_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'language_seeds.dart';
+
 /// Independent oracle: can [word] be traced through touching, unused cells?
 bool _oracle(List<String> letters, int side, String word) {
   final target = word.characters.toList();
@@ -43,7 +45,7 @@ void main() {
     for (final language in WordBoard.languages) {
       final lexicon = WordBoard.lexicon(language);
       for (final tier in WordGridTier.values) {
-        for (var seed = 1; seed <= 500; seed++) {
+        for (var seed = 1; seed <= seedsFor(language, 500); seed++) {
           final deck = WordGridDeck(seed: seed, tier: tier, language: language);
           expect(deck.boards, hasLength(tier.rounds));
           for (final board in deck.boards) {

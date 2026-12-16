@@ -1,0 +1,79 @@
+# Die neue Auslage
+> Am frühen Morgen stellt Kirsten einen Korb mit Brötchen ins Schaufenster.
+> Neben dem Korb richtet sie ein Preisschild aus gelber Pappe auf.
+> Kurz vor dem Öffnen legt sie ein kariertes Tuch unter den Korb.
+? Was stellt Kirsten ins Schaufenster? | einen Korb mit Brötchen | eine Schale mit Äpfeln; ein Glas mit Keksen; eine Kanne mit Tee
+? Welche Farbe hat die Pappe des Preisschilds? | gelb | grün; rot; weiß
+? Welches Muster hat das Tuch unter dem Korb? | kariert | gestreift; gepunktet; geblümt
+
+# Am Bahnsteig
+> Ute wartet am Bahnhof auf Gleis sechs.
+> Während der Wartezeit setzt sie sich auf eine Bank mit grüner Lehne.
+> Bei der Einfahrt des Zugs verschließt sie ihre Tasche mit einer Metallschnalle.
+? An welchem Gleis wartet Ute? | Gleis sechs | Gleis drei; Gleis sieben; Gleis neun
+? Welche Farbe hat die Lehne der Bank? | grün | blau; gelb; weiß
+? Womit verschließt Ute ihre Tasche? | mit einer Metallschnalle | mit einem Druckknopf; mit einer Kordel; mit einem Reißverschluss
+
+# Ein Beet für den Hof
+> Drei Nachbarn füllen einen langen Trog auf dem Hof mit Erde.
+> Dicht am hinteren Rand stecken sie eine Reihe Holzstäbe in die Erde.
+> Vorn säen sie Radieschen in eine flache Rille.
+? Womit füllen die Nachbarn den Trog? | mit Erde | mit Sand; mit Kies; mit Holzschnitzeln
+? Was kommt dicht an den hinteren Rand? | eine Reihe Holzstäbe | ein breites Gitter; eine Reihe Steine; ein flaches Brett
+? Was säen die Nachbarn vorn? | Radieschen | Möhren; Erbsen; Kresse
+
+# Die Pausenbank
+> Nach einer langen Runde durch den Park bleibt Celina an einer Bank aus dunklem Holz stehen.
+> Auf der Sitzfläche liegt ein einzelner Handschuh.
+> Celina legt den Handschuh gut sichtbar oben auf die Lehne.
+? Woraus besteht die Bank im Park? | aus dunklem Holz | aus blankem Metall; aus glattem Stein; aus hellem Kunststoff
+? Was liegt auf der Sitzfläche? | ein einzelner Handschuh | ein Taschenbuch; ein geknickter Hut; ein kleiner Ball
+? Wohin legt Celina den Fund? | oben auf die Lehne | auf den Kiesweg; unter die Bank; auf einen nahen Poller
+
+# Die reifen Birnen
+> Falk stellt seine Leiter an die Südseite des Birnbaums.
+> Er pflückt nur die Früchte mit gelber Schale.
+> Die gepflückten Birnen trägt er in einer Holzkiste ins Haus.
+? An welche Seite des Baums stellt Falk die Leiter? | an die Südseite | an die Nordseite; an die Westseite; an die Ostseite
+? Welche Schalenfarbe haben die Birnen beim Pflücken? | gelb | grün; rot; braun
+? Worin trägt Falk das Obst ins Haus? | in einer Holzkiste | in einem Stoffbeutel; in einem Metalleimer; in einer Pappschachtel
+
+# Die Fundsache
+> Vor dem Hallenbad entdeckt Karim ein kleines Portemonnaie auf einer Fensterbank.
+> Es hat außen eine Naht aus rotem Garn.
+> Am Empfang schreibt eine Mitarbeiterin die Uhrzeit des Funds auf einen Zettel.
+? Wo findet Karim das Portemonnaie? | auf einer Fensterbank | unter einer Bank; neben dem Drehkreuz; hinter einem Blumentopf
+? Welche Farbe hat das Garn an der Naht? | rot | grün; blau; gelb
+? Was notiert die Mitarbeiterin auf ihrem Zettel? | die Uhrzeit des Funds | die Adresse des Bads; die Telefonnummer von Karim; den Preis des Portemonnaies
+
+# Die Kiste im Kleinbus
+> Am Umzugstag schiebt Lene eine lange Kiste zuerst in den Kleinbus.
+> Auf der Kiste klebt ein Aufkleber mit einem Pfeil nach oben.
+> Zwischen die Kiste und die Seitenwand stopft Lene eine zusammengerollte Decke.
+? Welche Form hat die Kiste beim Einladen? | lang | würfelförmig; rund; dreieckig
+? Wohin zeigt der Pfeil auf dem Aufkleber? | nach oben | nach unten; nach rechts; nach links
+? Was steckt Lene zwischen die Kiste und die Seitenwand? | eine zusammengerollte Decke | einen zusammengerollten Teppich; zwei Pappstücke; ein dickes Sitzkissen
+
+# Der Saftstand
+> Beim Hoffest füllt Roman einen großen Krug mit Apfelsaft.
+> Neben den Krug stellt er einen Stapel durchsichtiger Becher.
+> Den Wechselgeldbeutel befestigt er mit einer Klammer unter der Tischplatte.
+? Was füllt Roman in den Krug? | Apfelsaft | Traubensaft; Mineralwasser; Zitronenwasser
+? Wie sehen die Becher neben dem Krug aus? | durchsichtig | dunkelgrün; blau gestreift; rot gepunktet
+? Wo befestigt Roman den Wechselgeldbeutel? | unter der Tischplatte | am Griff des Krugs; hinter dem Fensterrahmen; am Geländer
+
+# Das Glas am Weiher
+> Im Naturkurs schöpft Malte Wasser von der Oberfläche eines Weihers in ein Einmachglas.
+> Das Glas stellt er auf ein weißes Tablett.
+> An der Wasseroberfläche im Glas schwimmt ein winziges Stück Rinde.
+? Wo nimmt Malte die Wasserprobe? | von der Oberfläche eines Weihers | vom Grund eines Bachs; aus einer Quelle; aus einer Pfütze am Weg
+? Welche Farbe hat das Tablett unter dem Glas? | weiß | grau; blau; schwarz
+? Was schwimmt im Glas oben? | ein winziges Stück Rinde | ein Grashalm; ein abgeknickter Stängel; ein kleines Blatt
+
+# Der runde Kuchen
+> Marit legt die Kuchenform mit Backpapier aus und füllt den Teig hinein.
+> Auf dem Teig verteilt sie zwölf Aprikosenhälften.
+> Nach dem Abkühlen streut sie gehackte Mandeln über den Kuchen.
+? Womit legt Marit die Form aus? | mit Backpapier | mit Alufolie; mit einem Küchentuch; mit einer Silikonmatte
+? Wie viele Aprikosenhälften liegen auf dem Teig? | zwölf | sechs; acht; zehn
+? Was streut Marit nach dem Abkühlen auf den Kuchen? | gehackte Mandeln | gehackte Walnüsse; zerstoßene Haferflocken; feine Kokosraspeln

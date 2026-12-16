@@ -47,7 +47,7 @@ sprint.txt: blocks of "# passage" (2 to 3 sentences) followed by 2 or 3 question
 
 inferences.txt: blocks of "# passage" (1 to 2 sentences) followed by 2 question lines "question | answer | three distractors | evidence". The answer is inferred, not copied; "evidence" is an exact substring copied from the passage that supports it. Every question text in the file is different.
 
-stories.txt: stories separated by one blank line. Each story is: "# title", then exactly three paragraph lines starting with "> " (each 1 to 2 sentences, each adding one observable detail), then exactly three question lines "? question | answer | alt; alt; alt" (question 1 about paragraph 1, 2 about paragraph 2, 3 about paragraph 3; alternatives separated by "; ").
+stories.txt: stories separated by one blank line. Each story is: "# title", then exactly three paragraph lines starting with "> " (each 1 to 2 sentences, each adding one observable detail), then exactly three question lines "? question | answer | alt; alt; alt" (question 1 about paragraph 1, 2 about paragraph 2, 3 about paragraph 3; alternatives separated by "; "). Each answer is copied EXACTLY, word for word, from its paragraph (a short phrase that appears in that paragraph); alternatives do not appear in the story.
 
 detective.txt: translation lines "English text<TAB>translation", one per English source line given to you, same order, the English copied exactly, a real TAB character between.
 

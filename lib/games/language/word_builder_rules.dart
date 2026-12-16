@@ -151,13 +151,14 @@ final class WordBoard {
 
   /// Only the authored everyday words: answers players should know.
   static Set<String> commonWords(WordLanguage language) =>
-      _common[language] ??= Set.unmodifiable(
-        _split(switch (language) {
+      _common[language] ??= Set.unmodifiable([
+        ..._split(switch (language) {
           WordLanguage.english => englishLexicon,
           WordLanguage.vietnamese => vietnameseLexicon,
-          _ => contentText(language, ContentKey.words),
+          _ => null,
         }),
-      );
+        ..._split(addedText(language, ContentKey.words)),
+      ]);
 
   static final _common = <WordLanguage, Set<String>>{};
 

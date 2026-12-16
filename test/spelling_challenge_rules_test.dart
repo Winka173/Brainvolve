@@ -1,6 +1,8 @@
 import 'package:cognivia/games/language/spelling_challenge_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'language_seeds.dart';
+
 void main() {
   test('spelling items are well formed and normalised', () {
     for (final language in spellingItems.languages) {
@@ -21,7 +23,7 @@ void main() {
   test('3,000 seeded decks per language offer the answer once', () {
     for (final language in spellingItems.languages) {
       for (final tier in SpellingChallengeTier.values) {
-        for (var seed = 1; seed <= 1000; seed++) {
+        for (var seed = 1; seed <= seedsFor(language, 1000); seed++) {
           final deck = SpellingChallengeDeck(seed: seed * 127, tier: tier);
           final questions = deck.build(language);
           final again = deck.build(language);

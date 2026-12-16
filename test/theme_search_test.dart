@@ -11,13 +11,15 @@ import 'package:flutter/material.dart';
 import 'package:cognivia/games/language/four_groups_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'language_seeds.dart';
+
 void main() {
   test(
     'every theme word lies on its straight line in an allowed direction',
     () {
       for (final language in FourGroupsDeck.languages) {
         for (final tier in ThemeSearchTier.values) {
-          for (var seed = 1; seed <= 500; seed++) {
+          for (var seed = 1; seed <= seedsFor(language, 500); seed++) {
             final deck = ThemeSearchDeck(
               seed: seed,
               tier: tier,

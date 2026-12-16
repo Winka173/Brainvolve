@@ -3,6 +3,8 @@ import 'package:cognivia/games/language/anagram_rules.dart';
 import 'package:cognivia/games/language/word_builder_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'language_seeds.dart';
+
 void main() {
   test(
     '6,000 bilingual decks expose scrambled racks and every matching word',
@@ -14,7 +16,7 @@ void main() {
           (index[_key(word)] ??= {}).add(word);
         }
         for (final tier in AnagramTier.values) {
-          for (var seed = 1; seed <= 1000; seed++) {
+          for (var seed = 1; seed <= seedsFor(language, 1000); seed++) {
             final deck = AnagramDeck(
               seed: seed,
               tier: tier,

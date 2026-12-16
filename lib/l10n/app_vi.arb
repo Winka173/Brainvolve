@@ -3868,5 +3868,6 @@
   "skillAboutNote": "Điểm cho biết bạn chơi các trò này thế nào. Đây không phải thước đo y khoa hay IQ.",
   "weeklyPuzzleTitle": "Câu đố của tuần",
   "weeklyPuzzleBody": "{game}: cùng một đề cho mọi người từ thứ hai tới chủ nhật.",
-  "weeklyPuzzlePlay": "Chơi câu đố của tuần"
+  "weeklyPuzzlePlay": "Chơi câu đố của tuần",
+  "creditsWords": "Danh sách từ"
 }

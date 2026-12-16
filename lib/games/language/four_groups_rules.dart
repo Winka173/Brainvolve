@@ -65,11 +65,13 @@ final class FourGroupsDeck {
           ...fourGroupsEnglish,
           ...fourGroupsMoreEnglish,
           ...parseFourGroups(fourGroupsExtraEnglish),
+          ...parseFourGroups(addedText(language, ContentKey.groups) ?? ''),
         ],
         WordLanguage.vietnamese => [
           ...fourGroupsVietnamese,
           ...fourGroupsMoreVietnamese,
           ...parseFourGroups(fourGroupsExtraVietnamese),
+          ...parseFourGroups(addedText(language, ContentKey.groups) ?? ''),
         ],
         _ => parseFourGroups(contentText(language, ContentKey.groups) ?? ''),
       });

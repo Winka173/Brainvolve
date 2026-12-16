@@ -23,6 +23,9 @@ for folder in sorted(p for p in SRC.iterdir() if p.is_dir()):
     for f in files:
         text = unicodedata.normalize("NFC", f.read_text(encoding="utf-8")).strip("\n")
         assert "'''" not in text, f
+        if f.stem == "valid":
+            lines.append("  // Derived from FrequencyWords (OpenSubtitles 2018) and, for ja, JMdict;")
+            lines.append("  // CC BY-SA 4.0 (see tools/content/build_valid.py). Input checks only.")
         lines.append(f"  '{f.stem}': r'''\n{text}\n''',")
     lines.append("};")
     (OUT / f"content_{code}.dart").write_text("\n".join(lines) + "\n", encoding="utf-8")

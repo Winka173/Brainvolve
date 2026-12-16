@@ -10,6 +10,8 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'language_seeds.dart';
+
 /// Independent oracle: breadth-first distance between two lexicon words.
 int? _distance(Set<String> words, String from, String to) {
   bool apart(String a, String b) {
@@ -42,7 +44,7 @@ void main() {
     for (final language in WordBoard.languages) {
       final words = WordBoard.lexicon(language).toSet();
       for (final tier in WordLadderTier.values) {
-        for (var seed = 1; seed <= 100; seed++) {
+        for (var seed = 1; seed <= seedsFor(language, 100); seed++) {
           final deck = WordLadderDeck(
             seed: seed,
             tier: tier,

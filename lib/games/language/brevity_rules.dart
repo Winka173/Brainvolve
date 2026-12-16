@@ -51,18 +51,20 @@ final class BrevityDeck {
   final WordLanguage language;
   final List<BrevityItem> items;
 
-  static List<String> content(WordLanguage language) => switch (language) {
-    WordLanguage.english => const [...brevityEnglish, ...brevityMoreEnglish],
-    WordLanguage.vietnamese => const [
-      ...brevityVietnamese,
-      ...brevityMoreVietnamese,
-    ],
-    _ => _other[language] ??= [
-      for (final line
-          in (contentText(language, ContentKey.brevity) ?? '').split('\n'))
-        if (line.trim().isNotEmpty) line.trim(),
-    ],
-  };
+  static List<String> content(WordLanguage language) => _other[language] ??= [
+    ...switch (language) {
+      WordLanguage.english => const [...brevityEnglish, ...brevityMoreEnglish],
+      WordLanguage.vietnamese => const [
+        ...brevityVietnamese,
+        ...brevityMoreVietnamese,
+      ],
+      _ => const <String>[],
+    },
+    for (final line in (contentText(language, ContentKey.brevity) ?? '').split(
+      '\n',
+    ))
+      if (line.trim().isNotEmpty) line.trim(),
+  ];
 
   static final _other = <WordLanguage, List<String>>{};
 

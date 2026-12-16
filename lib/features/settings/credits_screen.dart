@@ -57,6 +57,21 @@ class CreditsScreen extends StatelessWidget {
     ),
   ];
 
+  static const _words = <_Credit>[
+    (
+      what: 'FrequencyWords word lists (OpenSubtitles 2018), filtered',
+      author: 'Hermit Dave',
+      licence: 'CC BY-SA 4.0',
+      source: 'github.com/hermitdave/FrequencyWords',
+    ),
+    (
+      what: 'JMdict common kana readings (via jmdict-simplified)',
+      author: 'Electronic Dictionary Research and Development Group',
+      licence: 'CC BY-SA 4.0',
+      source: 'edrdg.org/jmdict/j_jmdict.html',
+    ),
+  ];
+
   static const _fonts = <_Credit>[
     (
       what: 'Be Vietnam Pro',
@@ -112,6 +127,7 @@ class CreditsScreen extends StatelessWidget {
                 section(copy.creditsAnimations, _animations),
                 section(copy.creditsSounds, _sounds),
                 section(copy.creditsFonts, _fonts),
+                section(copy.creditsWords, _words),
                 const SizedBox(height: 18),
                 Semantics(
                   header: true,
