@@ -1,4 +1,64 @@
-enum AppLanguage { system, english, vietnamese }
+import 'dart:ui' show Locale;
+
+enum AppLanguage {
+  system(null, null, null),
+  english('en', 'English', null),
+  vietnamese('vi', 'Tiếng Việt', null),
+  spanish('es', 'Español', null),
+  portugueseBrazil('pt', 'Português (Brasil)', 'BR'),
+  french('fr', 'Français', null),
+  german('de', 'Deutsch', null),
+  italian('it', 'Italiano', null),
+  dutch('nl', 'Nederlands', null),
+  russian('ru', 'Русский', null),
+  ukrainian('uk', 'Українська', null),
+  polish('pl', 'Polski', null),
+  turkish('tr', 'Türkçe', null),
+  indonesian('id', 'Bahasa Indonesia', null),
+  malay('ms', 'Bahasa Melayu', null),
+  filipino('fil', 'Filipino', null),
+  thai('th', 'ไทย', null),
+  japanese('ja', '日本語', null),
+  korean('ko', '한국어', null),
+  chineseTraditional('zh', '繁體中文', 'Hant'),
+  arabic('ar', 'العربية', null),
+  urdu('ur', 'اردو', null),
+  hindi('hi', 'हिन्दी', null),
+  bengali('bn', 'বাংলা', null);
+
+  const AppLanguage(this.code, this.nativeName, this.variant);
+
+  final String? code;
+  final String? nativeName;
+
+  /// Country code (pt-BR) or script (zh-Hant) when the language code alone is not enough.
+  final String? variant;
+
+  Locale? get locale {
+    final code = this.code;
+    if (code == null) return null;
+    final variant = this.variant;
+    if (variant == null) return Locale(code);
+    if (variant.length == 4) {
+      return Locale.fromSubtags(languageCode: code, scriptCode: variant);
+    }
+    return Locale(code, variant);
+  }
+
+  static AppLanguage fromLocale(Locale locale) {
+    for (final language in values) {
+      final candidate = language.locale;
+      if (candidate == null) continue;
+      if (candidate.languageCode != locale.languageCode) continue;
+      if (candidate.scriptCode != null &&
+          candidate.scriptCode != locale.scriptCode) {
+        continue;
+      }
+      return language;
+    }
+    return AppLanguage.english;
+  }
+}
 
 enum AppAppearance { system, light, dark }
 

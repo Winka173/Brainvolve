@@ -500,11 +500,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
         onGenerateTitle: (context) => AppLocalizations.of(context).brand,
         navigatorObservers: [homeRouteObserver],
         debugShowCheckedModeBanner: false,
-        locale: switch (settings.language) {
-          AppLanguage.system => null,
-          AppLanguage.english => const Locale('en'),
-          AppLanguage.vietnamese => const Locale('vi'),
-        },
+        locale: settings.language.locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         theme: cogniviaTheme(
@@ -645,11 +641,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
                 !settings.trainingSetupSeen,
             settingsBusy: _settings.busy,
             onLocaleChanged: (locale) => _settings.change(
-              SettingsChange(
-                language: locale.languageCode == 'vi'
-                    ? AppLanguage.vietnamese
-                    : AppLanguage.english,
-              ),
+              SettingsChange(language: AppLanguage.fromLocale(locale)),
             ),
           ),
         ),
@@ -1046,9 +1038,9 @@ class _Home extends StatelessWidget {
           BvSheetOption(
             icon: Icons.language_rounded,
             label: copy.language,
-            subtitle: Localizations.localeOf(context).languageCode == 'vi'
-                ? copy.vietnamese
-                : copy.english,
+            subtitle: AppLanguage.fromLocale(
+              Localizations.localeOf(context),
+            ).nativeName,
             color: Theme.of(context).colorScheme.secondary,
             onTap: () {
               Navigator.of(sheet).pop();
@@ -1061,25 +1053,23 @@ class _Home extends StatelessWidget {
   }
 
   void _chooseLanguage(BuildContext context, AppLocalizations copy) {
-    final current = Localizations.localeOf(context).languageCode;
+    final current = AppLanguage.fromLocale(Localizations.localeOf(context));
     showBvSheet<void>(
       context,
       title: copy.language,
       builder: (sheet) => Column(
         children: [
-          for (final (code, label) in [
-            ('en', copy.english),
-            ('vi', copy.vietnamese),
-          ])
-            BvSheetOption(
-              icon: Icons.translate_rounded,
-              label: label,
-              selected: current == code,
-              onTap: () {
-                Navigator.of(sheet).pop();
-                if (!settingsBusy) onLocaleChanged(Locale(code));
-              },
-            ),
+          for (final language in AppLanguage.values)
+            if (language.locale != null)
+              BvSheetOption(
+                icon: Icons.translate_rounded,
+                label: language.nativeName!,
+                selected: current == language,
+                onTap: () {
+                  Navigator.of(sheet).pop();
+                  if (!settingsBusy) onLocaleChanged(language.locale!);
+                },
+              ),
         ],
       ),
     );

@@ -69,8 +69,7 @@ class TrainingSetupScreen extends StatelessWidget {
                     values.language,
                     (option) => switch (option) {
                       AppLanguage.system => copy.settingsSystem,
-                      AppLanguage.english => copy.english,
-                      AppLanguage.vietnamese => copy.vietnamese,
+                      _ => option.nativeName!,
                     },
                     (option) => SettingsChange(language: option),
                   ),

@@ -62,8 +62,7 @@ class SettingsScreen extends StatelessWidget {
                         _choice(
                           label: switch (language) {
                             AppLanguage.system => copy.settingsSystem,
-                            AppLanguage.english => copy.english,
-                            AppLanguage.vietnamese => copy.vietnamese,
+                            _ => language.nativeName!,
                           },
                           selected: values.language == language,
                           change: SettingsChange(language: language),
