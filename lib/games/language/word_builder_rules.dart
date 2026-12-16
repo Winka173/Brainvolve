@@ -2,6 +2,8 @@ import 'package:characters/characters.dart';
 
 import '../framework/seeded_random.dart';
 import 'word_builder_content.dart';
+import 'lexicon_en.dart';
+import 'lexicon_vi.dart';
 
 enum WordLanguage { english, vietnamese }
 
@@ -103,8 +105,19 @@ final class WordBoard {
   final Set<String> solutions;
   int get minimum => tier.minimum(language);
 
+  /// Every accepted word for the word games: the Word Builder catalogue plus
+  /// the larger authored everyday list. Word Builder itself keeps its own
+  /// catalogue, so its decks do not change.
   static Set<String> lexicon(WordLanguage language) =>
-      _catalogues[language]!.words;
+      _lexicons[language] ??= Set.unmodifiable({
+        ..._catalogues[language]!.words,
+        ...switch (language) {
+          WordLanguage.english => englishLexicon,
+          WordLanguage.vietnamese => vietnameseLexicon,
+        }.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty),
+      });
+
+  static final _lexicons = <WordLanguage, Set<String>>{};
 
   static final _catalogues = {
     WordLanguage.english: _Catalogue(

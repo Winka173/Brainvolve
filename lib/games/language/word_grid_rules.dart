@@ -86,7 +86,7 @@ final class WordGridDeck {
   }
 
   static const gameId = 'LAN16';
-  static const generatorVersion = 1;
+  static const generatorVersion = 2;
   static const maxSeed = SeededRandom.maxSeed;
 
   final WordLanguage language;

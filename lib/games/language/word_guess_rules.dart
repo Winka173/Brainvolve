@@ -70,7 +70,7 @@ final class WordGuessDeck {
       keyboard = keyboardFor(language, 3);
 
   static const gameId = 'LAN17';
-  static const generatorVersion = 1;
+  static const generatorVersion = 2;
   static const maxSeed = SeededRandom.maxSeed;
 
   final WordLanguage language;

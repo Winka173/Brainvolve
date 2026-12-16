@@ -1461,7 +1461,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/anagram_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan02-anagram",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -1739,7 +1739,7 @@
       "expansion": true,
       "source": "lib/games/language/word_grid_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan16-word-grid",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000
     },
@@ -1751,7 +1751,7 @@
       "expansion": true,
       "source": "lib/games/language/word_guess_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan17-word-guess",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000
     },
@@ -1787,7 +1787,7 @@
       "expansion": true,
       "source": "lib/games/language/word_ladder_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan20-word-ladder",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "scoreVersion": 1,
       "proceduralDecksValidated": 600
     },
@@ -1799,7 +1799,7 @@
       "expansion": true,
       "source": "lib/games/language/letter_hive_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan21-letter-hive",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000
     },
