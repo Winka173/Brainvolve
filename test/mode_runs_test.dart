@@ -42,7 +42,7 @@ void main() {
       NativeDatabase(
         file,
         setup: (database) {
-          if (database.userVersion == 16) {
+          if (database.userVersion == 17) {
             database.execute('DROP TABLE mode_runs');
             database.execute('PRAGMA user_version = 14');
           }

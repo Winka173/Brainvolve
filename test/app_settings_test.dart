@@ -19,6 +19,48 @@ void _removeTrainingSettings(void Function(String) execute) {
 }
 
 void main() {
+  test('a version 16 database learns every interface language', () async {
+    final folder = await Directory.systemTemp.createTemp('settings-languages');
+    addTearDown(() => folder.delete(recursive: true));
+    final file = File('${folder.path}/progress.sqlite');
+    var store = MemorySqlStore(NativeDatabase(file));
+    await store.updateSettings(
+      const SettingsChange(language: AppLanguage.vietnamese),
+    );
+    await store.close();
+    store = MemorySqlStore(
+      NativeDatabase(
+        file,
+        setup: (database) {
+          if (database.userVersion != 17) return;
+          // Rebuild the version 16 table, which allowed only three values.
+          final sql =
+              database
+                      .select(
+                        "SELECT sql FROM sqlite_master WHERE name = 'app_settings'",
+                      )
+                      .single['sql']
+                  as String;
+          final narrow = sql.replaceFirst(
+            RegExp(r"language IN \([^)]*\)"),
+            "language IN ('system', 'english', 'vietnamese')",
+          );
+          database.execute('ALTER TABLE app_settings RENAME TO s16');
+          database.execute(narrow);
+          database.execute('INSERT INTO app_settings SELECT * FROM s16');
+          database.execute('DROP TABLE s16');
+          database.execute('PRAGMA user_version = 16');
+        },
+      ),
+    );
+    addTearDown(store.close);
+    expect((await store.readSettings()).language, AppLanguage.vietnamese);
+    await store.updateSettings(
+      const SettingsChange(language: AppLanguage.german),
+    );
+    expect((await store.readSettings()).language, AppLanguage.german);
+  });
+
   test(
     'preferences update independently and survive a database reopen',
     () async {

@@ -2412,7 +2412,7 @@ final class _SessionDatabase extends GeneratedDatabase {
   _SessionDatabase(super.executor);
 
   @override
-  int get schemaVersion => 16;
+  int get schemaVersion => 17;
 
   static const _activeTimeColumn =
       'active_ms INTEGER CHECK (active_ms BETWEEN 0 AND ${ActiveTrainingClock.maxMilliseconds})';
@@ -2461,7 +2461,7 @@ final class _SessionDatabase extends GeneratedDatabase {
       await _createAppState();
     }),
     onUpgrade: (_, from, to) => transaction(() async {
-      if (from < 1 || from >= 16 || to != 16) {
+      if (from < 1 || from >= 17 || to != 17) {
         throw StateError('Unsupported progress database schema.');
       }
       if (from == 1) {
@@ -2510,6 +2510,7 @@ final class _SessionDatabase extends GeneratedDatabase {
       await _createHistoryExportRevision();
       if (from < 15) await _createModeRuns();
       if (from < 16) await _createAppState();
+      if (from >= 4 && from < 17) await _widenSettingsLanguages();
     }),
   );
 
@@ -2619,11 +2620,31 @@ final class _SessionDatabase extends GeneratedDatabase {
       "training_duration TEXT NOT NULL DEFAULT 'none' "
       "CHECK (training_duration IN ('none', 'brief', 'regular', 'extended'))";
 
+  static final _languageNames = AppLanguage.values
+      .map((l) => "'${l.name}'")
+      .join(', ');
+
+  /// Schema 17: every interface language may be saved (the table was
+  /// created with only system, English and Vietnamese allowed).
+  Future<void> _widenSettingsLanguages() async {
+    await customStatement('ALTER TABLE app_settings RENAME TO app_settings_old');
+    await _createSettings();
+    await customStatement('''
+      INSERT INTO app_settings (id, language, appearance, reduce_motion,
+        sound_effects, high_contrast, text_size, training_setup_seen,
+        training_goal, training_duration)
+      SELECT id, language, appearance, reduce_motion, sound_effects,
+        high_contrast, text_size, training_setup_seen, training_goal,
+        training_duration FROM app_settings_old
+    ''');
+    await customStatement('DROP TABLE app_settings_old');
+  }
+
   Future<void> _createSettings() => customStatement('''
     CREATE TABLE app_settings (
       id INTEGER PRIMARY KEY CHECK (id = 1),
       language TEXT NOT NULL DEFAULT 'system'
-        CHECK (language IN ('system', 'english', 'vietnamese')),
+        CHECK (language IN ($_languageNames)),
       appearance TEXT NOT NULL DEFAULT 'system'
         CHECK (appearance IN ('system', 'light', 'dark')),
       reduce_motion INTEGER NOT NULL DEFAULT 0 CHECK (reduce_motion IN (0, 1)),
