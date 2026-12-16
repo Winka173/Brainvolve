@@ -53,7 +53,7 @@ final class VerbalAnalogyDeck {
   }
 
   static const gameId = 'LAN14';
-  static const generatorVersion = 3;
+  static const generatorVersion = 4;
   static const maxSeed = SeededRandom.maxSeed;
 
   final int seed;

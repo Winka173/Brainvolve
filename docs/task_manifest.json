@@ -41,7 +41,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/verbal_analogy_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan14-verbal-analogy",
-      "generatorVersion": 3,
+      "generatorVersion": 4,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -52,7 +52,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/word_categories_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan13-word-categories",
-      "generatorVersion": 3,
+      "generatorVersion": 4,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -140,7 +140,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/word_association_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan05-word-association",
-      "generatorVersion": 2,
+      "generatorVersion": 3,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -151,7 +151,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/antonym_match_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan04-antonym-match",
-      "generatorVersion": 3,
+      "generatorVersion": 4,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -162,7 +162,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/synonym_match_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan03-synonym-match",
-      "generatorVersion": 3,
+      "generatorVersion": 4,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -1811,7 +1811,7 @@
       "expansion": true,
       "source": "lib/games/language/mini_crossword_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan22-mini-crossword",
-      "generatorVersion": 3,
+      "generatorVersion": 4,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000
     },

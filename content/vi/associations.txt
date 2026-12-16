@@ -1,0 +1,47 @@
+@young: là con non của
+nghé | trâu
+dê con | dê
+hổ con | hổ
+gấu con | gấu
+voi con | voi
+ngỗng con | ngỗng
+sâu bướm | bướm
+cá con | cá
+khỉ con | khỉ
+chim non | chim
+@home: sống trong
+kiến | tổ kiến
+gà | chuồng gà
+lợn | chuồng lợn
+dơi | hang động
+cá heo | biển
+gấu trắng | vùng băng
+lạc đà | sa mạc
+khỉ | rừng rậm
+@use: dùng để
+dao | thái
+ô | che mưa
+cân | cân đồ
+nồi | nấu
+quạt | làm mát
+đèn | chiếu sáng
+lược | chải tóc
+xẻng | xúc đất
+@source: được làm từ
+bơ | kem sữa
+nước mắm | cá cơm
+đường | mía
+bánh chưng | gạo nếp
+sữa chua | sữa tươi
+chiếu cói | cói
+nón lá | lá cọ
+áo lụa | tơ tằm
+@work: làm việc ở
+y tá | phòng khám
+thợ mỏ | hầm mỏ
+người bán hàng | cửa hàng
+thủy thủ | tàu thủy
+diễn viên | sân khấu
+ngư dân | biển cả
+kế toán | văn phòng
+thợ làm bánh | lò bánh
