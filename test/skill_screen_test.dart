@@ -13,9 +13,7 @@ void main() {
     }
   });
 
-  testWidgets('the skill page explains the skill at 200% text', (
-    tester,
-  ) async {
+  testWidgets('the skill page explains the skill at 200% text', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('vi'),
