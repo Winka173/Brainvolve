@@ -59,8 +59,7 @@ List<Widget> _board(
 ) {
   final copy = AppLocalizations.of(context);
   final puzzle = run.puzzle;
-  final vietnamese = Localizations.localeOf(context).languageCode == 'vi';
-  String text(CaseText value) => vietnamese ? value.vi : value.en;
+  final text = caseTextIn(Localizations.localeOf(context).languageCode);
   final cited = run.proof;
   final verdict = run.suspect;
   return [

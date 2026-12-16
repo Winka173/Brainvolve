@@ -49,6 +49,9 @@ enum ContentKey {
 
   /// Story Recall stories.
   stories,
+
+  /// Detective Logic translations: "English<TAB>translation" per line.
+  detective,
 }
 
 const _english = {

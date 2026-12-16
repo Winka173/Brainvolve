@@ -1,4 +1,29 @@
+import '../../content/content_index.dart';
+import '../language/word_language.dart';
+
 typedef CaseText = ({String en, String vi});
+
+/// Shows case text in an interface language: the authored English or
+/// Vietnamese, otherwise `content/<code>/detective.txt` keyed by the English
+/// text (English when a line is missing).
+String Function(CaseText) caseTextIn(String languageCode) {
+  if (languageCode == 'vi') return (value) => value.vi;
+  final language = WordLanguage.fromCode(languageCode);
+  if (language == null || language == WordLanguage.english) {
+    return (value) => value.en;
+  }
+  final table = _tables[language] ??= {
+    for (final line
+        in (contentText(language, ContentKey.detective) ?? '').split('\n'))
+      if (line.contains('\t'))
+        line.substring(0, line.indexOf('\t')): line
+            .substring(line.indexOf('\t') + 1)
+            .trim(),
+  };
+  return (value) => table[value.en] ?? value.en;
+}
+
+final _tables = <WordLanguage, Map<String, String>>{};
 typedef CaseCheck = ({int field, List<int> values});
 
 final class CaseField {
