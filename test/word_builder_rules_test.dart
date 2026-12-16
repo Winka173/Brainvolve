@@ -45,7 +45,7 @@ void main() {
               isTrue,
             );
             expect(board.solutions.length, greaterThanOrEqualTo(tier.goal));
-            final solutions = WordBoard.lexicon(language)
+            final solutions = WordBoard.catalogue(language)
                 .where(
                   (word) =>
                       word.characters.length >= board.minimum &&

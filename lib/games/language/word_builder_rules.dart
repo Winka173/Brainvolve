@@ -119,6 +119,10 @@ final class WordBoard {
 
   static final _lexicons = <WordLanguage, Set<String>>{};
 
+  /// Word Builder's own accepted words (its boards score only these).
+  static Set<String> catalogue(WordLanguage language) =>
+      _catalogues[language]!.words;
+
   /// Only the authored everyday words: answers players should know.
   static Set<String> commonWords(WordLanguage language) =>
       _common[language] ??= Set.unmodifiable(

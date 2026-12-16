@@ -1329,7 +1329,7 @@
       "productionAccepted": false,
       "source": "lib/games/memory/word_recall_screen.dart",
       "evidence": "GAME_REGISTRY.md#mem15-word-recall",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },

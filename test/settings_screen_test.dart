@@ -143,9 +143,22 @@ Future<void> _open(WidgetTester tester, MemorySqlStore store) async {
 }
 
 /// Settings now sit in the Home menu sheet.
+/// The app reads a real database; under a busy full suite the first read
+/// can land after pumpAndSettle, so wait (bounded) until [finder] appears.
+Future<void> _settle(WidgetTester tester, Finder finder) async {
+  for (var i = 0; i < 100 && finder.evaluate().isEmpty; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await tester.pumpAndSettle();
+  }
+}
+
 Future<void> _openSettings(WidgetTester tester) async {
+  await _settle(tester, find.byTooltip('Menu'));
   await tester.tap(find.byTooltip('Menu'));
   await tester.pumpAndSettle();
   await tester.tap(find.text('Settings'));
   await tester.pumpAndSettle();
+  await _settle(tester, find.byType(Scaffold));
 }

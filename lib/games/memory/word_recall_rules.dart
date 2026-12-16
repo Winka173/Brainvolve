@@ -43,7 +43,7 @@ final class WordRecallDeck {
   static const gameId = 'MEM15';
   // Version 1 uses the Word Builder v1 lexicon. Keep these prompts stable
   // when expanding that lexicon so existing recall checkpoints replay.
-  static const generatorVersion = 1;
+  static const generatorVersion = 2;
   static const maxSeed = SeededRandom.maxSeed;
 
   final WordLanguage language;
