@@ -192,4 +192,169 @@ Things made of wool: jumper, scarf, beanie, blanket
 Things made of glass: window, bottle, lens, marble
 Things made of paper: envelope, napkin, poster, ticket
 Things made of rubber: tyre, eraser, boot, band
+
+Things with keys: piano, keyboard, map, locksmith
+Things with teeth: comb, saw, zip, gear
+Things with eyes: needle, potato, storm, peacock
+Things with hands: clock, watch, farm, ship
+
+Words before cake: cup, pan, cheese, sponge
+Words before corn: pop, sweet, uni, pepper
+Words before bread: short, ginger, flat, corn
+Words before fish: gold, sword, star, cat
+
+Sports with a net: tennis, volleyball, badminton, netball
+Sports with a bat: cricket, baseball, rounders, table tennis
+Sports on ice: hockey, curling, skating, bobsleigh
+Sports in water: rowing, diving, canoeing, swimming
+
+Things that are blue: sky, ocean, sapphire, bluebell
+Things that are green: grass, frog, emerald, lime
+Things that are white: snow, milk, swan, chalk
+Things that are black: coal, crow, ink, night
+
+Units of length: metre, inch, mile, yard
+Units of weight: kilogram, pound, tonne, stone
+Units of volume: millilitre, gallon, quart, cup
+Units of speed: knot, mph, mach, kph
+
+Ball games: rugby, golf, bowling, snooker
+Racket sports: tennis, padel, badminton, racquetball
+Combat sports: boxing, judo, karate, fencing
+Winter sports: skiing, snowboarding, luge, biathlon
+
+Words with silent k: knee, knock, knight, knot
+Words with silent w: write, wrist, wrong, wrap
+Words with silent b: lamb, comb, thumb, climb
+Words with silent h: hour, honest, ghost, rhyme
+
+Parts of the eye: iris, pupil, lens, retina
+Parts of the hand: palm, knuckle, thumb, wrist
+Parts of the leg: knee, shin, thigh, ankle
+Parts of the head: forehead, temple, scalp, jaw
+
+Shades of red: crimson, scarlet, maroon, ruby
+Shades of green: olive, jade, mint, sage
+Shades of yellow: lemon, mustard, gold, amber
+Shades of purple: lilac, plum, violet, mauve
+
+Things in space: asteroid, satellite, rocket, astronaut
+Things underground: tunnel, mine, root, worm
+Things underwater: submarine, coral reef, wreck, diver
+Things in the air: helicopter, glider, parachute, pigeon
+
+Pirates: parrot, treasure, plank, eyepatch
+Knights: armour, sword, shield, horse
+Wizards: wand, cloak, potion, spell
+Astronauts: helmet, rocket, orbit, moonwalk
+
+Toys: yo-yo, teddy, puzzle, doll
+Games consoles words: controller, joystick, level, save
+Playground: seesaw, climbing frame, sandpit, roundabout
+Beach toys: bucket, spade, frisbee, beach ball
+
+Bread shapes: loaf, roll, plait, stick
+Coffee drinks: espresso, mocha, cappuccino, americano
+Tea types: green, black, herbal, oolong
+Juice fruits: apple, cranberry, pineapple, orange
+
+Trees with fruit: apple tree, cherry tree, olive tree, lemon tree
+Trees with needles: fir, pine, larch, yew
+Trees in autumn: maple, oak, beech, birch
+Tropical trees: palm, banyan, mangrove, teak
+
+Words meaning happy: jolly, merry, content, joyful
+Words meaning sad: blue, down, low, miserable
+Words meaning clever: bright, smart, brainy, sharp
+Words meaning tired: sleepy, weary, drained, exhausted
+
+Things in a library: shelf, librarian, catalogue, reading room
+Things in a museum: exhibit, statue, curator, fossil
+Things in a theatre: stage, curtain, usher, script
+Things in a stadium: pitch, stand, scoreboard, floodlight
+
+Dances from Latin America: salsa, rumba, mambo, cha cha
+Music instruments with strings: violin, guitar, viola, ukulele
+Instruments you blow: flute, clarinet, oboe, tuba
+Instruments you hit: xylophone, cymbal, tambourine, triangle
+
+Shapes with corners: square, triangle, pentagon, rectangle
+Shapes without corners: circle, oval, ellipse, sphere
+3D shapes: cube, cone, cylinder, pyramid
+Lines: straight, curved, zigzag, dotted
+
+Bird foods: seed, worm, berry, insect
+Cat things: whisker, purr, litter, scratch
+Dog things: leash, kennel, bone, collar
+Fish things: fin, gill, tank, bubble
+
+Big ships: liner, tanker, ferry, freighter
+Small boats: dinghy, kayak, raft, rowboat
+Old ships: galleon, longship, clipper, junk
+Ship jobs: captain, sailor, cook, navigator
+
+Kinds of nuts: hazelnut, pecan, pistachio, macadamia
+Kinds of beans: kidney, broad, runner, soy
+Kinds of seeds: sunflower, pumpkin, sesame, poppy
+Kinds of grain: wheat, barley, oats, rye
+
+Weather tools: umbrella, raincoat, wellies, sunhat
+Things in a suitcase: passport, toothbrush, pyjamas, charger
+Things in a tent: sleeping bag, torch, mat, pillow
+Things in a backpack: water bottle, map, snack, jumper
+
+Words that go with bright: sunny, colourful, clever, shiny
+Words that go with dark: night, cave, shadow, gloomy
+Words that go with sweet: sugar, candy, honey, jam
+Words that go with sour: lemon, vinegar, pickle, lime
+
+Opposites of hot: cold, cool, chilly, icy
+Opposites of fast: slow, unhurried, sluggish, steady
+Opposites of loud: quiet, silent, hushed, soft
+Opposites of full: empty, hollow, bare, vacant
+
+Mountain animals: goat, yak, eagle, snow leopard
+Desert animals: camel, scorpion, fennec, meerkat
+Jungle animals: jaguar, toucan, sloth, anaconda
+Arctic animals: polar bear, seal, walrus, arctic fox
+
+Words with ee: bee, tree, sheep, feet
+Words with oo: moon, spoon, book, wood
+Words with ai: rain, train, snail, paint
+Words with ou: house, mouse, cloud, mouth
+
+Pizza toppings: mushroom, olive, pepperoni, onion
+Sandwich fillings: ham, tuna, egg, cucumber
+Salad items: tomato, lettuce, radish, beetroot
+Burger parts: bun, patty, pickle, relish
+
+Ways to travel: walk, cycle, drive, sail
+Ways to talk: whisper, shout, mumble, chat
+Ways to eat: nibble, gobble, munch, chew
+Ways to sleep: nap, doze, snooze, rest
+
+Paper things: notebook, magazine, newspaper, card
+Wooden things: chair, pencil, spoon, fence
+Metal things: key, coin, paperclip, nail
+Plastic things: bottle, bag, straw, lunchbox
+
+Words before day: birth, holi, sun, week
+Words before room: bed, class, mush, bath
+Words before ship: friend, champion, owner, wor
+Words before port: air, pass, sea, sup
+
+Things you can fold: paper, towel, napkin, map
+Things you can tie: shoelace, ribbon, knot, tie
+Things you can pour: water, tea, syrup, gravy
+Things you can peel: banana, orange, sticker, potato
+
+Breakfast toppings: jam, butter, honey, marmalade
+Hot meals: stew, curry, roast, casserole
+Street foods: taco, kebab, hot dog, crepe
+Snacks: crisps, popcorn, pretzel, nuts
+
+Night animals: owl, bat, badger, moth
+Animals that hop: rabbit, frog, kangaroo, grasshopper
+Animals that swim: salmon, penguin, turtle, beaver
+Animals that climb: monkey, squirrel, gecko, koala
 ''';
