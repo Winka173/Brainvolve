@@ -53,7 +53,7 @@ final class VocabularyRecallDeck {
   }
 
   static const gameId = 'LAN10';
-  static const generatorVersion = 2;
+  static const generatorVersion = 3;
   static const maxSeed = SeededRandom.maxSeed;
 
   final int seed;

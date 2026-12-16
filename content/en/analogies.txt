@@ -1,0 +1,110 @@
+inch : foot :: minute : ? | hour | clock, calendar, stopwatch
+triangle : three :: pentagon : ? | five | six, eight, ten
+rectangle : four corners :: cube : ? | eight corners | six corners, ten corners, twelve corners
+dozen : twelve :: score : ? | twenty | fifty, thirty, eleven
+second : first :: fourth : ? | third | fifth, seventh, ninth
+September : October :: February : ? | March | July, November, January
+Monday : Wednesday :: Thursday : ? | Saturday | Friday, Sunday, Tuesday
+centimeter : length :: kilogram : ? | mass | speed, time, area
+half : two equal parts :: quarter : ? | four equal parts | five equal parts, ten equal parts, eight equal parts
+kilometer : one thousand meters :: decade : ? | ten years | twelve years, fifty years, a hundred years
+whisper : murmur :: chuckle : ? | giggle | whistle, yawn, frown
+reheat : heat again :: reread : ? | read again | read silently, read aloud, read quickly
+untie : undo a knot :: unpack : ? | empty a bag | close a bag, carry a bag, weigh a bag
+wide : width :: long : ? | length | depth, height, thickness
+kind : kindness :: loyal : ? | loyalty | humor, patience, honesty
+dance : dancer :: swim : ? | swimmer | skater, diver, runner
+goose : geese :: mouse : ? | mice | rats, hamsters, gerbils
+foot : feet :: tooth : ? | teeth | gums, jaws, tongues
+ring : rang :: sing : ? | sang | sung, sings, singing
+bad : worse :: good : ? | better | well, best, finest
+duet : two performers :: trio : ? | three performers | four performers, five performers, one performer
+runner : baton :: conductor : ? | baton | flute, drum, cymbal
+piano : piano keys :: drum kit : ? | drumheads | frets, valves, pedals
+guitar : pluck :: trumpet : ? | blow | shake, tap, rub
+string quartet : strings :: brass band : ? | brass instruments | tuned bells, reed organs, wooden flutes
+song : chorus :: book : ? | chapter | author, bookstore, bookmark
+music : listen :: sculpture : ? | view | hum, whistle, hear
+pianist : piano :: organist : ? | organ | harp, cello, violin
+verse : poem :: panel : ? | comic strip | photograph, essay, song lyric
+portrait : person :: landscape : ? | scenery | timetable, recipe, dialogue
+carpenter : wood :: potter : ? | clay | rubber, copper wire, paper
+shovel : garden soil :: paddle : ? | water | gravel, flour, wool
+brush : bristles :: comb : ? | teeth | buttons, hinges, spokes
+bike : pedals :: rowboat : ? | oars | tires, seat belts, handlebars
+wrench : turn a nut :: corkscrew : ? | remove a cork | grind pepper, slice cheese, mix batter
+mop : floor :: toothbrush : ? | teeth | hands, fingernails, hair
+drawer : pull out :: hinged lid : ? | lift up | fold in half, roll up, slide down
+towel : dry :: soap : ? | wash | weigh, warm, fold
+rake : leaves :: colander : ? | pasta | butter, frosting, oil
+strainer : separate solids from liquids :: magnet : ? | attract iron | reflect light, dissolve salt, hold water
+honey : bee :: silk : ? | silkworm | butterfly, grasshopper, ant
+paper : pulp :: pottery : ? | clay | cotton, sandpaper, leather
+juice : fruit :: olive oil : ? | olives | apples, peas, oats
+maple syrup : maple sap :: orange juice : ? | oranges | lemons, limes, grapefruits
+raisins : grapes :: prunes : ? | plums | cherries, peaches, pears
+milk : dairy :: lentils : ? | legumes | grains, herbs, spices
+basil : herb :: cinnamon : ? | spice | root vegetable, flower, leafy green
+pasta : cook in water :: toast : ? | brown with dry heat | steam over water, chill in a fridge, grate into shreds
+melon : rind :: walnut : ? | shell | stalk, wing, spine
+peach : pit :: pea pod : ? | peas | beans, roots, leaves
+river : current :: ocean : ? | tide | pavement, shade, soil
+cloud : sky :: stalactite : ? | cave | beach, meadow, marsh
+lake : still water :: stream : ? | flowing water | frozen water, salt water, rain barrel
+cliff : steep :: plain : ? | flat | curved, pointed, rounded
+brook : stream :: peak : ? | summit | coast, canyon, valley
+thermometer : temperature :: wind vane : ? | wind direction | wind speed, rainfall, cloud cover
+snow : melt :: puddle : ? | evaporate | sprout, rust, bloom
+fog : low visibility :: breeze : ? | moving air | falling snow, still air, rising water
+seed : germination :: egg : ? | hatching | flowering, ripening, wilting
+lily : petals :: clover : ? | leaflets | cones, needle clusters, fronds
+octopus : eight arms :: spider : ? | eight legs | six legs, ten legs, four legs
+horse : neigh :: goose : ? | honk | hiss, moo, purr
+swan : cygnet :: deer : ? | fawn | foal, lamb, piglet
+rabbit : hopper :: salmon : ? | swimmer | crawler, burrower, flier
+beaver : lodge :: badger : ? | sett | coop, stable, cage
+pigeon : feathers :: lizard : ? | scales | wool, fur, skin folds
+penguin : flippers :: eagle : ? | wings | beak, claws, tail feathers
+sheep : flock :: wolves : ? | pack | swarm, shoal, litter
+cow : herd :: fish : ? | school | litter, pride, hive
+cat : feline :: dog : ? | canine | aquatic, equine, avian
+driver : bus :: cyclist : ? | bicycle | sidewalk, helmet, garage
+ticket : admit one person :: receipt : ? | record a purchase | show a route, announce an event, tell the time
+picture frame : photograph :: envelope : ? | letter | stamp, postbox, signature
+post office : mail letters :: laundromat : ? | wash clothes | buy groceries, borrow books, plant seeds
+suitcase : luggage :: wallet : ? | cash | jackets, shoes, keys
+platform : train :: dock : ? | boat | tractor, van, helicopter
+red signal : stop :: green signal : ? | go | park, reverse, turn around
+bridge : over a river :: tunnel : ? | through a hill | above a tree, beside a lake, around a cone
+hiker : trail :: train : ? | tracks | wheels, gates, benches
+street : address :: book : ? | page number | back cover, title page, font size
+shoe : heel :: hat : ? | brim | seam, button, buckle
+necklace : neck :: bracelet : ? | wrist | ankle, waist, chin
+shoe : pair :: bicycle wheel : ? | pair | trio, quartet, dozen
+shirt : collar :: trousers : ? | waistband | lapel, hood, visor
+sock : knit :: basket : ? | weave | pour, carve, hammer
+stove : heat :: refrigerator : ? | cool | slice, strain, knead
+bowl : concave :: ball : ? | convex | flat, square, recessed
+photo : camera :: recording : ? | microphone | speaker, calculator, compass
+lamp : switch :: faucet : ? | handle | basin, drain, sponge
+roof : ceiling :: ground : ? | floor | door, window, chimney
+soccer : goal :: basketball : ? | basket | foul, whistle, court
+baseball : bat :: hockey : ? | stick | puck, skate, helmet
+swimmer : pool :: bowler : ? | bowling lane | rink, track, putting green
+finish line : race :: checkmate : ? | chess | dominoes, backgammon, checkers
+golf : club :: table tennis : ? | paddle | board, net, ball
+tennis court : net :: running track : ? | lane lines | goalposts, hoops, bases
+sprint : short race :: marathon : ? | long race | relay race, obstacle race, bike race
+referee : enforce rules :: coach : ? | train players | sell tickets, mop floors, paint seats
+volleyball : team :: pairs skating : ? | pair | soloist, quartet, crowd
+puck : disk :: bowling ball : ? | sphere | cylinder, cone, prism
+comma : brief pause :: period : ? | end of a statement | beginning of a word, a missing letter, a longer word
+question mark : question :: exclamation mark : ? | exclamation | heading, abbreviation, quotation
+index : find a topic :: glossary : ? | find a definition | find a price, count pages, check the time
+dictionary : word meanings :: atlas : ? | maps | poems, puzzles, receipts
+paragraph : sentences :: sentence : ? | words | pages, chapters, paragraphs
+reading : eyes :: whistling : ? | lips | knees, elbows, shoulders
+friendship : friend :: partnership : ? | partner | customer, neighbor, visitor
+garden : gardener :: exhibit : ? | curator | florist, plumber, hairdresser
+news article : headline :: chart : ? | title | paragraph, chapter, stanza
+schedule : times :: menu : ? | dishes | directions, weights, distances

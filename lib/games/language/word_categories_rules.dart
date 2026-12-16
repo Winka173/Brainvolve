@@ -53,7 +53,7 @@ final class WordCategoriesDeck {
   }
 
   static const gameId = 'LAN13';
-  static const generatorVersion = 2;
+  static const generatorVersion = 3;
   static const maxSeed = SeededRandom.maxSeed;
 
   final int seed;

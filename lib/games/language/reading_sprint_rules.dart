@@ -66,7 +66,7 @@ final class ReadingSprintDeck {
   }
 
   static const gameId = 'LAN08';
-  static const generatorVersion = 2;
+  static const generatorVersion = 3;
   static const maxSeed = SeededRandom.maxSeed;
 
   final int seed;

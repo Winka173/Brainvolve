@@ -1,0 +1,110 @@
+a root vegetable | parsnip | broccoli, cucumber, lettuce
+a citrus fruit | grapefruit | plum, mango, pear
+a pitted fruit | apricot | raspberry, pineapple, fig
+a legume | lentil | walnut, barley, spinach
+a culinary herb | basil | turnip, paprika, sugar
+an edible seed | sunflower seed | lemon zest, potato skin, celery stalk
+a hard cheese | parmesan | sour cream, cream cheese, yogurt
+a fermented dairy food | kefir | ghee, coconut cream, olive oil
+a flatbread | pita | baguette, cupcake, noodle
+a type of filled pasta | ravioli | spaghetti, penne, linguine
+a cooking method that uses steam | steaming | grilling, roasting, toasting
+a frozen dessert | sorbet | custard tart, banana bread, rice pudding
+a baked pastry | croissant | porridge, fruit salad, scrambled eggs
+a spread for toast | marmalade | baking soda, broth, cornmeal
+a sweetener | maple syrup | mustard, vinegar, garlic
+a type of cooking oil | canola oil | lemon juice, molasses, tomato paste
+a thickener for sauces | cornstarch | black pepper, sea salt, lemon peel
+a type of rice | basmati | couscous, quinoa, bulgur
+a cut of poultry | drumstick | rib eye, pork loin, lamb chop
+a way to preserve food | drying | whisking, garnishing, grating
+a marine mammal | manatee | seahorse, stingray, octopus
+a marsupial | wombat | raccoon, panda, hedgehog
+a freshwater fish | perch | sardine, mackerel, anchovy
+a crustacean | crab | mussel, squid, sea urchin
+a mollusk with a hinged shell | clam | jellyfish, starfish, coral
+a flightless bird | emu | falcon, pelican, stork
+a waterfowl species | mallard | woodpecker, ostrich, hummingbird
+a long-legged wading bird | heron | robin, pigeon, finch
+a reptile | gecko | salamander, toad, hamster
+an amphibian | newt | iguana, tortoise, trout
+an arachnid | scorpion | dragonfly, shrimp, slug
+a wild member of the cat family | lynx | hyena, coyote, badger
+a primate | lemur | otter, zebra, tapir
+a rodent | capybara | ferret, skunk, mole
+an animal with cloven hooves | bison | pony, camel, zebra
+an animal that spins a cocoon | silkworm | ant, centipede, tadpole
+an insect usually active at night | moth | dragonfly, grasshopper, honeybee
+an animal that lives in a colony underground | prairie dog | moose, chipmunk, kangaroo
+a conifer | spruce | willow, beech, maple
+a plant grown from a bulb | hyacinth | sunflower, cactus, fern
+a climbing plant | ivy | wheat, dandelion, lavender
+a succulent | aloe | moss, rye, bamboo
+a common lawn weed | plantain | oak, pine, rose
+a berry used to make sauce | cranberry | plum, apple, peach
+a fungus | mushroom | kelp, fern, cactus
+a tropical tree | coconut palm | birch, larch, fir
+a type of seaweed | kelp | cattail, pennyroyal, water lily
+a rock formed from cooled lava | basalt | chalk, sandstone, marble
+a form of precipitation | sleet | fog, wind, sunshine
+a landform shaped like a broad flat plateau | mesa | ravine, cave, valley
+a place where a river meets the sea | estuary | glacier, crater, hilltop
+a body of water partly enclosed by land | bay | canal, waterfall, spring
+a landform made of windblown sand | dune | ridge of ice, cliff, pebble beach
+a way to cross water | ferry | taxi, tram, scooter
+a road feature that slows traffic | speed bump | mailbox, garden gate, bus shelter
+a place where trains stop | railway station | airport, marina, bicycle shop
+a document for international travel | passport | menu, invoice, receipt
+a place to pitch a tent | campsite | bus stop, food court, train platform
+a place to borrow books | public library | shoe shop, garage, post office
+a place to see live plays | theater | ice rink, pharmacy, laundromat
+a place to watch fish in tanks | aquarium | observatory, greenhouse, planetarium
+an aid for finding your way | map | calendar, cookbook, stopwatch
+a line that measures distance north or south of the equator | line of latitude | coastline, street grid, contour line
+a unit of length | meter | second, liter, gram
+a unit of volume | gallon | inch, pound, hour
+a unit of time | minute | mile, hectare, quart
+a unit of mass | kilogram | watt, volt, acre
+a source of renewable energy | sunlight | coal, petroleum, natural gas
+a material drawn to a magnet | iron | glass, wood, rubber
+a gemstone | sapphire | plaster, pumice, granite
+a precious metal | silver | tin, lead, zinc
+a gas found in air | nitrogen | sodium, calcium, graphite
+a tool for measuring temperature | thermometer | barometer, compass, ruler
+a weather instrument that measures rainfall | rain gauge | wind vane, sundial, hygrometer
+a part of a plant that absorbs water | root | petal, pollen, fruit
+a joint in the leg | knee | wrist, neck, shoulder
+a type of tooth | molar | ankle, eyelid, palm
+a bone in the chest | rib | kneecap, shinbone, jawbone
+a sense organ | tongue | kneecap, fingernail, shin
+a fastening for clothing | zipper | hem, cuff, collar
+a covering for the hands | mittens | slippers, leggings, earmuffs
+a garment worn around the waist | belt | scarf, tie, headband
+a piece of protective sports gear | shin guard | scoreboard, whistle, goalpost
+a tool for joining paper | stapler | pencil sharpener, eraser, bookmark
+an item used to strain food | colander | tray, rolling pin, oven mitt
+a tool for smoothing wood | sander | vise, pliers, tape measure
+a tool with a toothed blade | saw | drill, mallet, chisel
+a container for growing seedlings | seed tray | lunch box, litter tray, soap dish
+a tool for clearing fallen leaves | rake | hose, watering can, secateurs
+a surface for ironing clothes | ironing board | drying rack, shoe rack, laundry basket
+a timepiece worn on the wrist | watch | cuff link, ring, pendant
+a piece of bedding | duvet | doormat, shower curtain, tablecloth
+a window covering | blinds | shelf, headboard, coat hook
+a light fixture that hangs from the ceiling | chandelier | flashlight, desk lamp, lantern
+an item for washing dishes by hand | sponge | dustpan, lint roller, mop
+a tool used to paint a wall | paint roller | whisk, peeler, ladle
+a decorative trim for gift wrapping | ribbon | gravel, putty, sandpaper
+a percussion instrument | tambourine | flute, cello, clarinet
+a brass instrument | trumpet | oboe, harp, marimba
+a woodwind instrument with a double reed | bassoon | trombone, recorder, guitar
+a way of playing a string instrument | plucking | humming, whistling, clapping
+a musical term for getting louder | crescendo | pause, refrain, solo
+a dance performed in triple time | waltz | tango, swing, jive
+a swimming stroke | backstroke | cartwheel, pirouette, somersault
+a sport played with a shuttlecock | badminton | squash, volleyball, bowling
+a sport practiced on an ice rink | figure skating | water polo, rowing, surfing
+a board game piece | pawn | shuttlecock, domino tile, bowling pin
+a punctuation mark used to end a question | question mark | apostrophe, hyphen, comma
+a word that names an action | sprint | carpet, cheerful, softly
+a word that describes a texture | velvety | yesterday, enormous, yellow

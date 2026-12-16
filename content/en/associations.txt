@@ -1,0 +1,130 @@
+@young: is the young of
+cub | bear
+joey | kangaroo
+fawn | deer
+gosling | goose
+cygnet | swan
+kid | goat
+fry | salmon
+caterpillar | butterfly
+maggot | housefly
+nymph | dragonfly
+wriggler | mosquito
+grub | scarab beetle
+elver | eel
+squab | pigeon
+eaglet | eagle
+owlet | owl
+cria | alpaca
+polliwog | toad
+leveret | hare
+hatchling | turtle
+puggle | echidna
+poult | turkey
+eyas | falcon
+whelp | wolf
+kit | fox
+@home: lives in a
+termite | mound
+beaver | lodge
+badger | sett
+bat | roost
+salmon | river
+clownfish | sea anemone
+woodpecker | tree cavity
+coral polyp | reef
+fox | den
+hamster | cage
+dairy cow | barn
+chicken | coop
+squirrel | drey
+garden snail | flower bed
+earthworm | compost heap
+tree frog | rainforest
+goldfish | fish tank
+water strider | pond
+sea otter | kelp forest
+hippopotamus | freshwater lake
+dromedary | desert
+reindeer | tundra
+crayfish | stream
+barnacle | tidal zone
+mussel | mussel bed
+@use: is used to
+colander | drain pasta
+whisk | beat eggs
+grater | shred cheese
+sieve | sift flour
+funnel | pour into a narrow opening
+measuring tape | measure length
+compass | find north
+stapler | fasten sheets of paper
+eraser | remove pencil marks
+hole punch | make holes in paper
+flashlight | see in the dark
+thermometer | check temperature
+stopwatch | time a race
+binoculars | see distant objects
+microscope | view tiny specimens
+rolling pin | flatten dough
+can opener | open a tin
+peeler | remove vegetable skins
+rake | gather fallen leaves
+watering can | water plants
+trowel | dig small planting holes
+vacuum cleaner | remove dust from carpets
+lint roller | lift lint from clothing
+squeegee | wipe water from glass
+iron | smooth wrinkles in fabric
+@source: is made from
+butter | cream
+raisin | dried grape
+prune | dried plum
+applesauce | apples
+cider vinegar | fermented apple juice
+maple syrup | maple sap
+cornmeal | ground corn
+oatmeal | oats
+peanut butter | ground peanuts
+cocoa powder | cocoa beans
+black tea | tea leaves
+edamame flour | green soybeans
+coconut oil | coconut flesh
+potato starch | potatoes
+tapioca | cassava roots
+burlap | jute
+linen | flax fiber
+cork stopper | cork oak bark
+rubber band | rubber
+porcelain bowl | porcelain clay
+steel beam | steel
+bronze bell | bronze
+wicker basket | woven reeds
+felt hat | felt
+cardboard box | cardboard
+@work: works in a
+baker | bakery
+barber | barbershop
+florist | flower shop
+projectionist | movie theater
+lifeguard | swimming pool
+teller | bank
+pharmacist | pharmacy
+receptionist | lobby
+carpenter | woodshop
+laboratory technician | laboratory
+veterinarian | pet clinic
+curator | museum
+cashier | supermarket
+server | restaurant
+usher | concert hall
+gardener | botanical garden
+potter | pottery studio
+mechanic | repair garage
+tailor | tailor shop
+dentist | dental office
+bookseller | bookstore
+mail sorter | postal depot
+meteorologist | weather station
+dispatcher | control room
+machine operator | factory

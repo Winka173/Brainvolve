@@ -82,7 +82,7 @@ final class ThemeSearchDeck {
       ]);
 
   static const gameId = 'LAN23';
-  static const generatorVersion = 2;
+  static const generatorVersion = 3;
   static const maxSeed = SeededRandom.maxSeed;
 
   final WordLanguage language;

@@ -1,0 +1,98 @@
+# At the tool library members can borrow a drill for three days. Returns go through the side door on Birch Street.
+How long can members keep a drill? | three days | one day, five days, two weeks
+Which street is the return entrance on? | Birch Street | Willow Lane, Cedar Avenue, Ash Road
+# The community pool sets aside two lanes for beginners. The lanes nearest the windows are for lessons.
+How many lanes does the pool set aside for beginners? | two lanes | three lanes, one lane, four lanes
+What are the lanes nearest the windows for? | lessons | team practice, timed races, water aerobics
+# The knitters meet in the back room of the cafe. Each person brings a ball of blue yarn for the blanket.
+In which room do the knitters meet? | the back room | the kitchen, the dining room, the storeroom
+What color yarn does each knitter bring? | blue | yellow, gray, red
+# A pottery studio keeps its clay in sealed buckets under the sink. Brushes dry on a wire rack.
+Where does the studio store its clay? | under the sink | beside the kiln, by the entrance, near the stairs
+What do the brushes dry on? | a wire rack | a wooden tray, a cotton towel, a stone shelf
+# The community choir rehearses on Tuesdays. Its sheet music is kept in green folders.
+On which day does the community choir rehearse? | Tuesdays | Thursdays, Mondays, Saturdays
+What color are the choir's folders? | green | purple, orange, white
+# A path around the reservoir is three miles long. There is a shaded bench beside the spillway.
+What distance does the reservoir path cover? | three miles | two miles, five miles, six miles
+What sits beside the spillway? | a shaded bench | a water fountain, a picnic shelter, a bicycle rack
+# The repair stall replaces watch batteries and fixes bag straps. Work orders go into a shallow wooden box.
+Which part of a watch does the stall replace? | batteries | straps, hands, faces
+Where does the stall put its work orders? | a shallow wooden box | a metal drawer, a canvas pouch, a glass jar
+# The book swap charges no entry fee. The only rule is to bring a paperback.
+How much does it cost to enter the book swap? | no entry fee | two dollars, five dollars, ten dollars
+What type of book must visitors bring? | a paperback | a hardback, an audiobook, an e-book
+# A cheese stall offers samples on thin oat crackers. The newest cheese on display contains chives.
+What are the cheese samples served on? | thin oat crackers | rye toast, breadsticks, rice cakes
+Which herb is in the stall's newest cheese? | chives | dill, thyme, parsley
+# The community garden has a tap beside the compost bins. Hose nozzles hang from hooks in the shed.
+What stands beside the tap at the garden? | the compost bins | the seed trays, the picnic tables, the raised beds
+Where are the hose nozzles kept? | in the shed | against the fence, under a bench, under the tap
+# At the ceramics fair visitors pay at a desk near the entrance. Each purchase is wrapped in brown paper.
+Where can visitors pay at the ceramics fair? | near the entrance | behind the booths, near the restrooms, upstairs
+What does the fair use to wrap purchases? | brown paper | clear plastic, tissue paper, cotton cloth
+# A rain gauge stands on a post by the weather station. A volunteer checks it at sunrise.
+What supports the rain gauge at the station? | a post | a tripod, a wall bracket, a fence rail
+At what time does the volunteer check the gauge? | at sunrise | at sunset, at noon, at midnight
+# The first stop on the walking tour is a stone arch. Participants receive a map at the ticket booth. The tour takes forty minutes.
+What is the first landmark on the walking tour? | a stone arch | a brick fountain, a wooden bridge, an iron gate
+What do tour participants collect at the ticket booth? | a map | a guidebook, a badge, a coupon
+How long does the walking tour last? | forty minutes | thirty minutes, an hour, ninety minutes
+# A shop sells repaired bicycles and includes a bell with each one. The bikes with small frames stand in the front row.
+What comes with each repaired bicycle? | a bell | a basket, a pump, a lock
+Where are the bikes with small frames displayed? | in the front row | by the repair bench, downstairs, outside the shop
+# The theater lends seat cushions at the coat check. Cushions for the balcony are marked with yellow dots.
+Where does the theater lend out seat cushions? | the coat check | the ticket office, the lobby kiosk, the balcony stairs
+How are the balcony cushions marked? | yellow dots | blue stripes, green squares, red circles
+# The camp kitchen serves lentil stew on Wednesdays. Guests help themselves from a pot on a low counter.
+Which dish is served at camp on Wednesdays? | lentil stew | vegetable curry, noodle soup, baked potatoes
+Where is the serving pot set? | on a low counter | on a folding table, on a cart, on a stovetop
+# A wildlife lookout has a shelf for binoculars. The best view of the reed beds is from its upper deck.
+What is the shelf at the lookout for? | binoculars | guidebooks, notebooks, cameras
+Where can visitors get the best view of the reed beds? | the upper deck | the entrance steps, the lower platform, the boardwalk
+# The clerk at the seed exchange records each trade in a ledger. The exchange accepts only unopened packets.
+What does the clerk use to keep track of trades? | a ledger | a tablet, a calendar, an index card
+Which packets will the seed exchange take? | unopened packets | clipped packets, torn packets, empty packets
+# The clock in the station waiting room runs five minutes slow. A reminder is posted above the ticket machines.
+How far behind is the waiting room clock? | five minutes | two minutes, ten minutes, fifteen minutes
+Where is the notice about the clock posted? | above the ticket machines | beside the clock, on the timetable, below the windows
+# The bakery's evening class teaches people to shape pretzels. Participants take their work home in paper sacks.
+What do participants learn to shape in the evening class? | pretzels | bagels, breadsticks, dinner rolls
+What do the participants carry their baking home in? | paper sacks | cake boxes, wire baskets, cloth bags
+# At a flea market stalls with furniture line the north wall. Shoppers can pick up a floor plan by the main stairs.
+Which wall is lined with furniture stalls? | the north wall | the south wall, the west wall, the east wall
+What can shoppers find by the main stairs? | a floor plan | a lost property box, a drinking fountain, a noticeboard
+# The nature center prints leaf guides on cream paper. Visitors can borrow a magnifying glass for an hour.
+What color paper does the center use for its leaf guides? | cream | pink, pale blue, white
+How long can visitors borrow a magnifying glass? | an hour | half an hour, two hours, all day
+# The fabric shop keeps sample books on its lowest shelf. A large cutting table stands near the back window.
+Which shelf holds the fabric sample books? | its lowest shelf | its middle shelf, its top shelf, its narrow shelf
+What stands near the fabric shop's back window? | A large cutting table | a display cabinet, a checkout desk, a sewing machine
+# The park cafe serves soup in wide mugs. Today's soup is made with butternut squash.
+What does the park cafe use to serve soup? | wide mugs | deep bowls, tall cups, shallow plates
+Which vegetable is used in the park cafe's soup today? | butternut squash | sweet potato, cauliflower, zucchini
+# The photo club meets on the second floor of the arts center. Members bring one print to each meeting.
+On which floor does the photo club meet? | the second floor | the ground floor, the first floor, the third floor
+How many prints does each member bring? | one print | two prints, three prints, four prints
+# The community center loans out folding chairs for neighborhood events. Pickup starts at four. The chairs are kept in the storeroom behind the gym.
+What can neighbors borrow for an event? | folding chairs | folding tables, floor mats, shade tents
+When can people start collecting their loans? | at four | at three, at five, at six
+Where does the center store the chairs? | in the storeroom behind the gym | in the hall beside the office, in a shed by the gate, in a closet next to the kitchen
+# The shuttle from the trailhead leaves from bay six. Bicycles go on a rack at the back of the vehicle.
+Which bay does the trailhead shuttle leave from? | bay six | bay two, bay four, bay eight
+Where does the shuttle carry bicycles? | at the back | on the roof, underneath, at the front
+# The local paper runs a crossword on the last page. On Thursdays that page also has a spot-the-difference puzzle.
+Where in the local paper is the crossword? | on the last page | on the cover, on the first page, on the middle page
+When does the paper include a spot-the-difference puzzle? | On Thursdays | on Fridays, on Tuesdays, on Saturdays
+# The sewing room has a separate basket for denim scraps. The scissors on the pegboard are for fabric only.
+What kind of scraps have their own basket? | denim scraps | linen scraps, felt scraps, silk scraps
+What may the pegboard scissors be used to cut? | fabric only | paper only, cord only, cardboard only
+# The host of a cooking class puts name tags beside the mixing bowls. The first recipe is for corn bread.
+Where does the cooking instructor set the name tags? | beside the mixing bowls | below the recipe cards, next to the aprons, near the door
+What is the class's first recipe for? | corn bread | apple crumble, scones, oat biscuits
+# A shoe repair shop leaves finished orders on numbered shelves. Customers collect them by showing a pink ticket.
+Where do completed orders wait at the shoe repair shop? | on numbered shelves | in wooden drawers, under the counter, by the window
+What color ticket must customers show at pickup? | pink | yellow, green, white
+# The indoor market lends shopping baskets at the east entrance. Borrowers leave a coin in a slot and get it back when they return the basket.
+Which entrance lends out baskets at the indoor market? | the east entrance | the north entrance, the west entrance, the south entrance
+What do shoppers put in the slot to borrow a basket? | a coin | a card, a key, a receipt

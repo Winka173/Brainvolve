@@ -41,7 +41,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/verbal_analogy_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan14-verbal-analogy",
-      "generatorVersion": 2,
+      "generatorVersion": 3,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -52,7 +52,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/word_categories_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan13-word-categories",
-      "generatorVersion": 2,
+      "generatorVersion": 3,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -85,7 +85,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/vocabulary_recall_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan10-vocabulary-recall",
-      "generatorVersion": 2,
+      "generatorVersion": 3,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -107,7 +107,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/reading_sprint_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan08-reading-sprint",
-      "generatorVersion": 2,
+      "generatorVersion": 3,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -118,7 +118,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/missing_word_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan07-missing-word",
-      "generatorVersion": 2,
+      "generatorVersion": 3,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -129,7 +129,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/sentence_order_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan06-sentence-order",
-      "generatorVersion": 2,
+      "generatorVersion": 3,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -140,7 +140,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/word_association_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan05-word-association",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -151,7 +151,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/antonym_match_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan04-antonym-match",
-      "generatorVersion": 2,
+      "generatorVersion": 3,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -162,7 +162,7 @@
       "productionAccepted": false,
       "source": "lib/games/language/synonym_match_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan03-synonym-match",
-      "generatorVersion": 2,
+      "generatorVersion": 3,
       "scoreVersion": 1,
       "proceduralDecksValidated": 6000
     },
@@ -1763,7 +1763,7 @@
       "expansion": true,
       "source": "lib/games/language/four_groups_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan18-four-groups",
-      "generatorVersion": 2,
+      "generatorVersion": 3,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000
     },
@@ -1775,7 +1775,7 @@
       "expansion": true,
       "source": "lib/games/language/brevity_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan19-brevity",
-      "generatorVersion": 2,
+      "generatorVersion": 3,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000
     },
@@ -1811,7 +1811,7 @@
       "expansion": true,
       "source": "lib/games/language/mini_crossword_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan22-mini-crossword",
-      "generatorVersion": 2,
+      "generatorVersion": 3,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000
     },
@@ -1823,7 +1823,7 @@
       "expansion": true,
       "source": "lib/games/language/theme_search_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan23-theme-search",
-      "generatorVersion": 2,
+      "generatorVersion": 3,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000
     },
