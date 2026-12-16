@@ -12496,5 +12496,15 @@
         "type": "int"
       }
     }
-  }
+  },
+  "mateInOnePickTwo": "Mate in two: pick the white piece for the first move",
+  "mateInOneReply": "Black replied {move}. Now checkmate.",
+  "@mateInOneReply": {
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "mateInOneTwoMoves": "Advanced is mate in two: a first move, black's reply, then checkmate."
 }

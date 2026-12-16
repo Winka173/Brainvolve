@@ -3851,5 +3851,8 @@
   "mascotLunarNewYear": "Chúc mừng năm mới! Vạn sự như ý!",
   "mascotMidAutumn": "Trung thu vui vẻ!",
   "mascotChristmas": "Giáng sinh an lành!",
-  "achievementGamesTried": "Thử {count} trò khác nhau"
+  "achievementGamesTried": "Thử {count} trò khác nhau",
+  "mateInOnePickTwo": "Chiếu hết sau hai nước: chọn quân trắng cho nước đầu",
+  "mateInOneReply": "Đen đi {move}. Giờ hãy chiếu hết.",
+  "mateInOneTwoMoves": "Mức Nâng cao là chiếu hết sau hai nước: nước đầu, Đen đỡ, rồi chiếu hết."
 }

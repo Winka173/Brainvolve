@@ -1931,7 +1931,7 @@
       "expansion": true,
       "source": "lib/games/logic/mate_in_one_screen.dart",
       "evidence": "GAME_REGISTRY.md#log29-mate-in-one",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "scoreVersion": 1,
       "proceduralDecksValidated": 120
     },

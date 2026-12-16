@@ -27,7 +27,7 @@ class MateInOneScreen extends StatelessWidget {
     >(
       initialSeed: initialSeed,
       title: copy.mateInOneTitle,
-      introduction: copy.mateInOneIntro,
+      introduction: '${copy.mateInOneIntro} ${copy.mateInOneTwoMoves}',
       resultTitle: copy.mateInOneResult,
       resultSummary: (copy, run) =>
           copy.choiceCorrectCount(run.totalCorrect, run.roundCount),
@@ -90,7 +90,11 @@ List<Widget> _board(
         run.reviewing
             ? (run.correct ? copy.mateInOneRight : copy.mateInOneWrong)
             : run.selected == null
-            ? copy.mateInOnePick
+            ? (run.reply != null
+                  ? copy.mateInOneReply(_replyText(copy, run))
+                  : run.awaitingKey
+                  ? copy.mateInOnePickTwo
+                  : copy.mateInOnePick)
             : copy.mateInOneWhere(
                 pieceName(copy, run.position.pieces[run.selected!]!),
               ),
@@ -129,14 +133,18 @@ List<Widget> _board(
                             : null,
                       ),
                     ),
-                  if (run.reviewing)
+                  if (run.reviewing || run.reply != null)
                     IgnorePointer(
                       child: CustomPaint(
                         size: Size.square(size),
                         painter: _ArrowPainter([
-                          (answer, const Color(0xcc15803d)),
-                          if (played != null && played != answer)
-                            (played, const Color(0xccdc2626)),
+                          if (run.reply != null)
+                            (run.reply!, const Color(0x99475569)),
+                          if (run.reviewing) ...[
+                            (answer, const Color(0xcc15803d)),
+                            if (played != null && played != answer)
+                              (played, const Color(0xccdc2626)),
+                          ],
                         ], cell),
                       ),
                     ),
@@ -276,4 +284,10 @@ class _ArrowPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_ArrowPainter old) => old.moves.length != moves.length;
+}
+
+String _replyText(AppLocalizations copy, MateInOneRun run) {
+  final m = run.reply!;
+  return '${pieceName(copy, run.position.pieces[m.to]!)} '
+      '${squareName(m.from)}-${squareName(m.to)}';
 }

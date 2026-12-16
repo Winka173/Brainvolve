@@ -3,15 +3,20 @@ import '../framework/seeded_random.dart';
 
 /// Mate in One: white to move; find the single move that checkmates.
 /// Positions use kings, queens, rooks, bishops and knights only (no pawns,
-/// castling or en passant), and each has exactly one mating move.
+/// castling or en passant), and each has exactly one mating move. The
+/// Advanced tier is mate in two: one key move, a fixed black reply, then
+/// any mating move.
 enum MateInOneTier {
   starter(4, 1, 0),
   standard(5, 2, 1),
-  advanced(6, 3, 2);
+  advanced(5, 2, 1);
 
   const MateInOneTier(this.rounds, this.whiteExtras, this.blackExtras);
 
   final int rounds;
+
+  /// Advanced positions are mate in two.
+  bool get twoMoves => this == advanced;
 
   /// White pieces besides the king (one of them a queen or rook).
   final int whiteExtras;
@@ -184,7 +189,7 @@ final class MateInOneDeck {
       ]);
 
   static const gameId = 'LOG29';
-  static const generatorVersion = 1;
+  static const generatorVersion = 2;
   static const maxSeed = SeededRandom.maxSeed;
 
   final MateInOneTier tier;
@@ -256,14 +261,23 @@ final class MateInOneDeck {
       if (!kingsApart || position.inCheck(false) || position.inCheck(true)) {
         continue;
       }
-      if (position.matingMoves().length == 1) return position;
+      final mates = position.matingMoves();
+      if (tier.twoMoves) {
+        if (mates.isEmpty && position.mateInTwoKeys().length == 1) {
+          return position;
+        }
+      } else if (mates.length == 1) {
+        return position;
+      }
     }
   }
 }
 
 /// Single-character actions: a square character ('0' is a8) first picks a
 /// white piece, then its destination (graded at once); picking another
-/// white piece switches the selection. [advanceAction] moves on.
+/// white piece switches the selection. [advanceAction] moves on. In mate in
+/// two, the right key move plays black's first legal reply and the round
+/// continues; a wrong key move ends the round.
 final class MateInOneRun implements RoundRun {
   MateInOneRun(this.deck);
 
@@ -276,9 +290,21 @@ final class MateInOneRun implements RoundRun {
   var _correct = 0;
   int? _selected;
   ChessMove? _played;
+  ChessPosition? _board;
+  ChessMove? _reply;
+  var _won = false;
 
-  ChessPosition get position => deck.positions[_round];
-  ChessMove get answer => position.matingMoves().single;
+  /// The board in play: the puzzle, or the position after black's reply.
+  ChessPosition get position => _board ?? deck.positions[_round];
+
+  /// Black's reply to the key move, once played (mate in two only).
+  ChessMove? get reply => _reply;
+  bool get awaitingKey => deck.tier.twoMoves && _reply == null;
+
+  /// The key move before black's reply, otherwise a mating move.
+  ChessMove get answer => awaitingKey
+      ? position.mateInTwoKeys().single
+      : position.matingMoves().first;
   int? get selected => _selected;
   ChessMove? get played => _played;
   int get totalCorrect => _correct;
@@ -300,7 +326,7 @@ final class MateInOneRun implements RoundRun {
   @override
   bool get reviewing => _played != null;
   @override
-  bool get correct => _played == answer;
+  bool get correct => _won;
   @override
   bool get complete => reviewing && round + 1 == roundCount;
   @override
@@ -327,6 +353,9 @@ final class MateInOneRun implements RoundRun {
       _round++;
       _selected = null;
       _played = null;
+      _board = null;
+      _reply = null;
+      _won = false;
       return true;
     }
     final sq = action.codeUnitAt(0) - 48;
@@ -334,9 +363,21 @@ final class MateInOneRun implements RoundRun {
     if (piece != null && piece.white) {
       _selected = sq;
     } else {
-      _played = (from: _selected!, to: sq);
+      final move = (from: _selected!, to: sq);
       _selected = null;
-      if (correct) _correct++;
+      if (awaitingKey) {
+        if (move == answer) {
+          final after = position.play(move);
+          _reply = after.legalMoves(false).first;
+          _board = after.play(_reply!);
+        } else {
+          _played = move;
+        }
+        return true;
+      }
+      _played = move;
+      _won = position.play(move).mated(false);
+      if (_won) _correct++;
     }
     return true;
   }

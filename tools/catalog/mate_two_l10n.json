@@ -1,0 +1,3 @@
+{"mateInOnePickTwo":{"en":"Mate in two: pick the white piece for the first move","vi":"Chiếu hết sau hai nước: chọn quân trắng cho nước đầu"},
+"mateInOneReply":{"en":"Black replied {move}. Now checkmate.","vi":"Đen đi {move}. Giờ hãy chiếu hết.","args":["move"],"types":{"move":"String"}},
+"mateInOneTwoMoves":{"en":"Advanced is mate in two: a first move, black's reply, then checkmate.","vi":"Mức Nâng cao là chiếu hết sau hai nước: nước đầu, Đen đỡ, rồi chiếu hết."}}

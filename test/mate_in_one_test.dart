@@ -61,14 +61,58 @@ int _mates(Map<int, Piece> b) => _moves(
   true,
 ).where((next) => _check(next, false) && _moves(next, false).isEmpty).length;
 
+/// First white moves after which every black reply allows a mate.
+int _keys(Map<int, Piece> b) => _moves(b, true).where((next) {
+  if (_check(next, false) && _moves(next, false).isEmpty) return false;
+  final replies = _moves(next, false);
+  return replies.isNotEmpty && replies.every((r) => _mates(r) > 0);
+}).length;
+
 void main() {
+  test('mate in two: key move, black reply, then mate', () {
+    final run = MateInOneRun(
+      MateInOneDeck(seed: 3, tier: MateInOneTier.advanced),
+    );
+    for (var round = 0; round < run.roundCount; round++) {
+      expect(run.awaitingKey, isTrue);
+      final key = run.answer;
+      run.apply(MateInOneRun.squareAction(key.from));
+      run.apply(MateInOneRun.squareAction(key.to));
+      expect(run.reviewing, isFalse);
+      expect(run.reply, isNotNull);
+      final mate = run.answer;
+      expect(run.position.play(mate).mated(false), isTrue);
+      run.apply(MateInOneRun.squareAction(mate.from));
+      run.apply(MateInOneRun.squareAction(mate.to));
+      expect(run.correct, isTrue);
+      if (!run.complete) run.apply(MateInOneRun.advanceAction);
+    }
+    expect(run.points, 100);
+
+    final wrong = MateInOneRun(
+      MateInOneDeck(seed: 3, tier: MateInOneTier.advanced),
+    );
+    final key = wrong.answer;
+    final other = wrong.position.legalMoves(true).firstWhere((m) => m != key);
+    wrong.apply(MateInOneRun.squareAction(other.from));
+    wrong.apply(MateInOneRun.squareAction(other.to));
+    expect(wrong.reviewing, isTrue);
+    expect(wrong.correct, isFalse);
+    expect(wrong.answer, key);
+  });
+
   test('each position is legal and has exactly one mating move', () {
     for (final tier in MateInOneTier.values) {
       for (var seed = 1; seed <= 40; seed++) {
         for (final p in MateInOneDeck(seed: seed, tier: tier).positions) {
           expect(_check(p.pieces, false), isFalse);
           expect(_check(p.pieces, true), isFalse);
-          expect(_mates(p.pieces), 1, reason: '$tier $seed');
+          if (tier.twoMoves) {
+            expect(_mates(p.pieces), 0, reason: '$tier $seed');
+            expect(_keys(p.pieces), 1, reason: '$tier $seed');
+          } else {
+            expect(_mates(p.pieces), 1, reason: '$tier $seed');
+          }
           expect(
             p.pieces.values.where((x) => x.white).length,
             tier.whiteExtras + 1,
