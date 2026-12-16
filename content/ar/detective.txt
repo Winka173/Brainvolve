@@ -1,0 +1,272 @@
+The orchid label	بطاقة الأوركيد
+A greenhouse volunteer moved an orchid to the mist bench and left the name card behind. The staff need to know who moved it before they update the watering log.	نقل أحد المتطوعين في الدفيئة نبتة أوركيد إلى طاولة الرذاذ وترك بطاقة اسمها في مكانها. يحتاج العاملون إلى معرفة من نقلها قبل تحديث سجل الري.
+Entry	المدخل
+East door	الباب الشرقي
+West door	الباب الغربي
+Carrier	وعاء النقل
+Tray	صينية
+Basket	سلة
+Token	بطاقة الدخول
+Cedar	خشب الأرز
+Pine	خشب الصنوبر
+Door log	سجل الأبواب
+The mover came through the east door.	دخل من نقل النبتة عبر الباب الشرقي.
+Bench attendant	مسؤول طاولة الرذاذ
+The orchid arrived on a tray.	وصلت نبتة الأوركيد على صينية.
+Checked tag	بطاقة جرى التحقق منها
+The mover checked in with a cedar token.	سجل من نقل النبتة دخوله ببطاقة من خشب الأرز.
+A shifted atlas	الأطلس في غير مكانه
+An atlas intended for the print table reached the reading alcove. The librarian is tracing the handoff to correct the next delivery.	وصل أطلس مخصص لطاولة الطباعة إلى ركن القراءة. يتتبع أمين المكتبة عملية التسليم لتصحيح مسار التوصيل القادم.
+Pickup	مكان الاستلام
+Oak desk	مكتب من خشب البلوط
+Return shelf	رف المرتجعات
+Slip	قصاصة
+Blue	أزرق
+White	أبيض
+Cart	عربة
+Short	قصير
+Tall	طويل
+Desk tally	كشف المكتب
+The courier collected it from the oak desk.	تسلم عامل التوصيل الأطلس من المكتب المصنوع من خشب البلوط.
+Paper sleeve	غلاف ورقي
+The atlas kept its original blue slip.	بقيت القصاصة الزرقاء الأصلية مع الأطلس.
+Aisle camera	كاميرا الممر
+Only the tall cart entered the alcove with the atlas.	وحدها العربة الطويلة دخلت ركن القراءة وهي تحمل الأطلس.
+A glaze test	اختبار الطلاء الزجاجي
+A studio shelf holds a test cup with an unfamiliar finish. The potters want to credit the maker on their firing chart.	على رف في ورشة الخزف كوب تجريبي بطبقة نهائية غير مألوفة. يريد الخزافون تدوين اسم صانعه في جدول الحرق.
+Clay	الطين
+Red	أحمر
+Ivory	عاجي
+Kiln rack	رف الفرن
+Upper	علوي
+Lower	سفلي
+Stamp	الختم
+Leaf	ورقة شجر
+Wave	موجة
+Bare foot	قاعدة بلا طلاء
+The unglazed base is red clay.	قاعدة الكوب من طين أحمر بلا طلاء.
+Firing map	مخطط الحرق
+The test cup was unloaded from the upper rack.	أُنزل الكوب التجريبي عن الرف العلوي.
+Maker’s mark	علامة الصانع
+The stamp under the handle is a wave.	الختم تحت المقبض على شكل موجة.
+The ferry lantern	فانوس العبّارة
+A lantern meant for the landing is now hanging at the ticket booth. The team needs the person who relocated it to confirm the new closing checklist.	عُلّق فانوس عند شباك التذاكر بعدما كان مخصصا لرصيف الرسو. يحتاج الفريق إلى من نقله لتأكيد قائمة إجراءات الإغلاق الجديدة.
+Shift	الوردية
+Dawn	الفجر
+Noon	الظهر
+Hook	الخطاف
+Brass	نحاس أصفر
+Iron	حديد
+Tie	رباط
+Cotton	قطن
+Jute	جوت
+Clock sheet	كشف الأوقات
+The lantern was moved at dawn.	نُقل الفانوس عند الفجر.
+Fitting invoice	فاتورة التركيب
+The fitted hook is brass.	الخطاف المركب من النحاس الأصفر.
+Knot photo	صورة العقدة
+The rope runner identified a cotton tie.	أكد مسؤول الحبال أن الرباط من القطن.
+The seed exchange	تبادل البذور
+Winter beans were shelved with the spring stock. The seed library needs the handoff record before the exchange opens.	وُضعت بذور فاصولياء الشتاء على الرف مع مخزون الربيع. تحتاج مكتبة البذور إلى سجل التسليم قبل بدء التبادل.
+Box	الصندوق
+Green	أخضر
+Orange	برتقالي
+Label	الملصق
+Handwritten	مكتوب بخط اليد
+Stamped	مختوم
+Shelf time	وقت الوضع على الرف
+09:20	09:20
+10:10	10:10
+Seal	رباط الإغلاق
+Twine	خيط
+Paper strip	شريط ورقي
+Shelf note	ملاحظة الرف
+The packet arrived in a green box.	وصلت عبوة البذور في صندوق أخضر.
+Packet label	ملصق العبوة
+The label is handwritten.	الملصق مكتوب بخط اليد.
+Handoff entry	قيد التسليم
+The handoff was recorded at 09:20.	سُجلت عملية التسليم الساعة 09:20.
+Seal photo	صورة رباط الإغلاق
+Twine is still wrapped around the packet.	ما زال الخيط ملفوفا حول العبوة.
+The unsigned poster	الملصق بلا توقيع
+The river fair hung a hand-printed poster without its maker’s name. Four signed work records remain at the studio.	علق القائمون على معرض النهر ملصقا مطبوعا يدويا بلا اسم صانعه. ما زالت في الورشة أربعة سجلات عمل موقعة.
+Paper	الورق
+Cream	كريمي
+Gray	رمادي
+Ink	الحبر
+Indigo	نيلي
+Umber	بني ترابي
+Press	المكبس
+Hand press	مكبس يدوي
+Roller	أسطوانة
+Drying line	حبل التجفيف
+Window	النافذة
+Hall	الرواق
+Paper sample	عينة ورق
+The blank margin is cream.	الهامش الفارغ لونه كريمي.
+Ink swatch	عينة حبر
+The pigment is the studio’s indigo.	الصبغة هي صبغة الورشة النيلية.
+Print master	كبير عمال الطباعة
+The edge impression came from the hand press.	الأثر على الحافة من المكبس اليدوي.
+Drying tag	بطاقة التجفيف
+The drying tag names the window line.	تشير بطاقة التجفيف إلى الحبل عند النافذة.
+Clockwork bird	طائر بآلية ساعة
+A mechanical bird has a new spring. The conservator needs its repairer to confirm the interval between test runs.	رُكّب نابض جديد لطائر آلي. يحتاج مسؤول الترميم إلى من أصلحه لتأكيد الفاصل الزمني بين جولات الاختبار.
+Spring	النابض
+Fine	رفيع
+Heavy	ثقيل
+Bench	طاولة العمل
+Front	أمامية
+Side	جانبية
+Back	خلفية
+Test length	مدة الاختبار
+30 seconds	30 ثانية
+60 seconds	60 ثانية
+Padding	البطانة
+Felt	لباد
+Cork	فلين
+Parts list	قائمة القطع
+The replacement was a fine spring.	كان النابض البديل رفيعا.
+Bench marshal	مشرف طاولات العمل
+The bird was repaired at the front or side bench.	جرى إصلاح الطائر على الطاولة الأمامية أو الجانبية.
+Timer tape	شريط المؤقت
+The first run lasted 30 seconds.	استغرقت الجولة الأولى 30 ثانية.
+Packing sample	عينة البطانة
+The work tray was lined with felt.	كانت صينية العمل مبطنة باللباد.
+A tide chart redraw	إعادة رسم مخطط المد والجزر
+The harbor classroom received a corrected tide chart without a signature. The instructor wants the author to explain the new readings.	تلقى الصف في الميناء مخططا مصححا للمد والجزر بلا توقيع. يريد المدرس من أعد المخطط أن يشرح القراءات الجديدة.
+Paper size	مقاس الورق
+A3	A3
+A4	A4
+Reference	المرجع
+Morning gauge	قياس الصباح
+Evening gauge	قياس المساء
+Pencil	قلم الرسم
+Graphite	غرافيت
+Wax	شمع
+Delivery	مكان التسليم
+Map drawer	درج الخرائط
+Classroom desk	مكتب الصف
+Sheet gauge	مقياس أبعاد الورق
+The redraw is on A3 paper.	أُعيد رسم المخطط على ورق بمقاس A3.
+Reading correction	تصحيح القراءات
+The revised points use the morning gauge.	تستند النقاط المصححة إلى قياس الصباح.
+Margin test	فحص الهامش
+The marks were made with graphite.	العلامات مرسومة بالغرافيت.
+Delivery tray	صينية التسليم
+The redraw was collected from the map drawer.	أُخذ المخطط المعاد رسمه من درج الخرائط.
+The observatory mount	حامل النموذج في المرصد
+Someone realigned the hand-cranked sky model before the demonstration. The instructor needs to confirm the adjustment with that worker.	أعاد أحد العاملين محاذاة نموذج للسماء يدور بذراع يدوية قبل العرض. يحتاج المدرس إلى تأكيد التعديل مع من أجراه.
+Station	موقع العمل
+Dome	القبة
+Yard	الساحة
+Hex key	مفتاح سداسي
+Long	طويل
+Mark	الخط
+Checklist	قائمة التحقق
+Printed	مطبوعة
+Digital	رقمي
+Lens cover	غطاء العدسة
+Velvet	مخمل
+Canvas	قماش شراعي
+Bell	الجرس
+Single	رنة واحدة
+Double	رنتان
+Floor log	سجل الموقع
+The mount was adjusted inside the dome.	ضُبط الحامل داخل القبة.
+Tool check	فحص الأدوات
+The worker used the short hex key.	استخدم العامل المفتاح السداسي القصير.
+Witness pair	إفادتا شاهدين
+The worker used the white mark or the printed checklist.	استعان العامل بالخط الأبيض أو بقائمة التحقق المطبوعة.
+Cover and bell	الغطاء والجرس
+The cover was velvet, and the handoff used a single bell.	كان الغطاء من المخمل، واستُخدمت رنة جرس واحدة عند التسليم.
+Cover sample	عينة الغطاء
+The cover’s fabric is velvet.	قماش الغطاء مخمل.
+Puppet theatre cue	إشارة في مسرح الدمى
+A new cue raises the paper moon in the final scene. The crew wants to find the person who rehearsed it and confirm the timing.	في المشهد الأخير إشارة جديدة لرفع القمر الورقي. يريد الفريق معرفة من تدرب على تنفيذها وتأكيد توقيتها.
+Script	النص
+Green copy	النسخة الخضراء
+Red copy	النسخة الحمراء
+Curtain left	يسار الستار
+Curtain right	يمين الستار
+Signal	الإشارة
+Finger snap	فرقعة بالأصابع
+Wood tap	طرقة على الخشب
+Cord	الحبل
+Silver	فضي
+Gold	ذهبي
+Moon material	مادة صنع القمر
+Rice paper	ورق الأرز
+Tracing paper	ورق شفاف للنسخ
+Desk key	مفتاح المكتب
+Round	دائري
+Square	مربع
+Script tab	علامة في النص
+The cue is written in the green copy.	الإشارة مكتوبة في النسخة الخضراء.
+Stage watcher	مراقب المسرح
+The rehearsing operator entered at curtain left.	دخل من تدرب على تنفيذ الإشارة من يسار الستار.
+Sound or cord	الصوت أو الحبل
+The cue used a finger snap or a silver cord.	استُخدمت في الإشارة فرقعة بالأصابع أو حبل فضي.
+Materials and key	المواد والمفتاح
+The moon was rice paper, and the desk key was round.	كان القمر من ورق الأرز، وكان مفتاح المكتب دائريا.
+Key receipt	إيصال المفتاح
+The key checked out for this rehearsal was round.	كان المفتاح المستلم لهذه البروفة دائريا.
+The ribbon gallery	الشريط في المعرض
+A woven ribbon was rotated to show a different edge. The gallery must identify the installer who measured the new angle.	أُدير شريط منسوج لإبراز حافة أخرى منه. على فريق المعرض معرفة من تولى تركيبه وقاس الزاوية الجديدة.
+Frame	الإطار
+Walnut	خشب الجوز
+Birch	خشب البتولا
+Angle	الزاوية
+30 degrees	30 درجة
+45 degrees	45 درجة
+Tool	الأداة
+Protractor	منقلة
+Square rule	مسطرة زاوية قائمة
+Record tag	بطاقة التسجيل
+Cloth	قماش
+Card	ورق مقوى
+Lamp	المصباح
+Low	منخفض
+High	مرتفع
+Fastener	وسيلة التثبيت
+Pin	دبوس
+Clip	مشبك
+Frame record	سجل الإطار
+The installer worked on a walnut frame.	عمل مسؤول التركيب على إطار من خشب الجوز.
+Angle mark	علامة الزاوية
+The final angle was 30 degrees.	بلغت الزاوية النهائية 30 درجة.
+Tools or tag	الأداة أو البطاقة
+The installer used a protractor or logged the work on cloth.	استخدم مسؤول التركيب منقلة أو سجل العمل على بطاقة قماشية.
+Photo details	تفاصيل الصورة
+The photo shows the low lamp and a pin fastener.	تظهر الصورة المصباح المنخفض ودبوس تثبيت.
+Fastener drawer	درج أدوات التثبيت
+The matching fastener was filed with the pins.	حُفظ المثبت المطابق مع الدبابيس.
+The music box trial	تجربة صندوق الموسيقى
+A music box plays a slower tune after a workshop trial. The curator wants the technician who logged the new tempo.	يعزف صندوق الموسيقى لحنا أبطأ بعد تجربة في الورشة. يريد المشرف معرفة الفني الذي سجل الإيقاع الجديد.
+Test room	غرفة الاختبار
+Quiet room	الغرفة الهادئة
+Main hall	القاعة الرئيسية
+Tempo	سرعة الإيقاع
+72 bpm	72 نبضة في الدقيقة
+84 bpm	84 نبضة في الدقيقة
+Oil	الزيت
+Light	خفيف
+Medium	متوسط
+Timing card	بطاقة التوقيت
+Striped	مخططة
+Plain	بلا نقوش
+Lid rest	مسند الغطاء
+Wood	خشب
+Rubber	مطاط
+Meter	جهاز القياس
+Analog	تناظري
+Room booking	سجل حجز الغرفة
+The trial happened in the quiet room.	أُجريت التجربة في الغرفة الهادئة.
+Tempo sheet	ورقة الإيقاع
+The logged tempo was 72 bpm.	سرعة الإيقاع المسجلة 72 نبضة في الدقيقة.
+Oil or card	الزيت أو البطاقة
+The trial used light oil or a striped timing card.	استُخدم في التجربة زيت خفيف أو بطاقة توقيت مخططة.
+Work photo	صورة العمل
+The lid rested on wood and the meter was analog.	كان الغطاء مسنودا على الخشب، وكان جهاز القياس تناظريا.
+Meter return	إعادة جهاز القياس
+An analog meter was returned after the trial.	أُعيد جهاز قياس تناظري بعد التجربة.
