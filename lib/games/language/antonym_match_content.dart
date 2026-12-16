@@ -96,4 +96,10 @@ ngủ, thức
 sống, chết
 hỏi, đáp
 lối vào, lối ra
+dài, ngắn
+xa, gần
+mới, cũ
+nóng bức, mát mẻ
+sáng, tối
+vào, ra
 ''';

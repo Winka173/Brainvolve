@@ -97,4 +97,20 @@ siêng năng, chăm chỉ, cần cù
 lười biếng, biếng nhác, lười nhác
 buồn bã, buồn rầu, u sầu
 vui vẻ, vui tươi, hớn hở
+mập, béo
+ốm, gầy
+nhìn, ngó, xem
+nói, bảo
+hiền, lành
+dữ, ác
+giận, tức
+khóc, mếu
+đẹp, xinh
+xấu, tồi
+nhút nhát, rụt rè
+yên tĩnh, im ắng
+mệt, mỏi
+sợ, hãi
+thương, mến
+ghét, ghê
 ''';
