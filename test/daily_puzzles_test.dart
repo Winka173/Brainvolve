@@ -19,6 +19,9 @@ void main() {
     final next = weeklyPuzzle(monday.add(const Duration(days: 7)));
     expect(next.$1, isNot(week.$1));
     expect(week.$2, inInclusiveRange(1, SeededRandom.maxSeed));
+    for (final game in weeklyPuzzleGames) {
+      expect(game.access, GameAccess.free, reason: game.name);
+    }
   });
 
   test('daily seeds are stable per day and game, and in range', () {
@@ -75,16 +78,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(copy.dailyPuzzlesNext(2, 30)), findsOneWidget);
     expect(find.text(copy.dailyPuzzlesStats(2, 100, 90)), findsOneWidget);
-    expect(find.text(GameDefinition.wordGuess.title(copy)), findsOneWidget);
+    expect(find.text(dailyPuzzleGames.first.title(copy)), findsOneWidget);
     await tester.tap(find.text(copy.dailyPuzzlesPlayToday).first);
     expect(opened.single, (
-      GameDefinition.wordGuess,
-      dailySeed(DateTime(2026, 12, 16), GameDefinition.wordGuess),
+      dailyPuzzleGames.first,
+      dailySeed(DateTime(2026, 12, 16), dailyPuzzleGames.first),
     ));
     await tester.tap(find.byType(ActionChip).first);
     expect(
       opened.last.$2,
-      dailySeed(DateTime(2026, 12, 15), GameDefinition.wordGuess),
+      dailySeed(DateTime(2026, 12, 15), dailyPuzzleGames.first),
     );
   });
 }

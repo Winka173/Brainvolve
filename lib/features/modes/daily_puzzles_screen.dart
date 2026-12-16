@@ -16,8 +16,10 @@ int dailySeed(DateTime day, GameDefinition game) {
   return 1 + h % SeededRandom.maxSeed;
 }
 
-/// Games offered as shared daily puzzles.
+/// Games offered as shared daily puzzles (free games first).
 const dailyPuzzleGames = [
+  GameDefinition.wordGrid,
+  GameDefinition.sudoku,
   GameDefinition.wordGuess,
   GameDefinition.fourGroups,
   GameDefinition.nonogram,
@@ -25,13 +27,14 @@ const dailyPuzzleGames = [
   GameDefinition.miniCrossword,
 ];
 
-/// Games that take turns as the puzzle of the week.
+/// Games that take turns as the puzzle of the week: free games only, so
+/// every player can play the shared puzzle.
 const weeklyPuzzleGames = [
-  GameDefinition.themeSearch,
-  GameDefinition.kenKen,
-  GameDefinition.starBattle,
-  GameDefinition.skyscrapers,
-  GameDefinition.akari,
+  GameDefinition.sudoku,
+  GameDefinition.nonogram,
+  GameDefinition.wordGrid,
+  GameDefinition.logic,
+  GameDefinition.water,
 ];
 
 /// Monday of the week containing [day].
