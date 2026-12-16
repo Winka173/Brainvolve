@@ -5758,6 +5758,32 @@
       "usedBy": [
         "app"
       ]
+    },
+    {
+      "id": "audio.drum_hit",
+      "path": "assets/audio/drum_hit.wav",
+      "sha256": "1c54e885b3b8e91447fadfd12a45f8d1b6196bce7d4eb2d0b139fdf896d7a8eb",
+      "author": "Brainvolve (synthesised in Python)",
+      "source": "Generated for Brainvolve with a short Python script (sine sweep and decay); no samples used",
+      "license": "Original work",
+      "provenance": "Drum hit for Drum Beat",
+      "review": "Generated 16 Dec 2026",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "audio.drum_click",
+      "path": "assets/audio/drum_click.wav",
+      "sha256": "eee06eef85b62f64aa909ae79ecdea478e127d2e7d0dc336eef5418645ed2e4a",
+      "author": "Brainvolve (synthesised in Python)",
+      "source": "Generated for Brainvolve with a short Python script (sine sweep and decay); no samples used",
+      "license": "Original work",
+      "provenance": "Beat click for Drum Beat",
+      "review": "Generated 16 Dec 2026",
+      "usedBy": [
+        "app"
+      ]
     }
   ]
 }

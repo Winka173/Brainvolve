@@ -28,7 +28,7 @@ internal class FeedbackSounds(assets: AssetManager, assetPath: (String) -> Strin
         }
         val voices = listOf("soft", "bell", "reed")
         val memory = voices.flatMap { voice -> (1..5).map { "memory_${voice}_$it" } }
-        for (name in listOf("correct", "review", "complete", "miss") + skills + memory) {
+        for (name in listOf("correct", "review", "complete", "miss", "drum_hit", "drum_click") + skills + memory) {
             try {
                 assets.openFd(assetPath("assets/audio/$name.wav")).use {
                     clips[name] = soundPool.load(it, 1)

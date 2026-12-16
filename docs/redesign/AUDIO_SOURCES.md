@@ -28,3 +28,7 @@ All files come from Kenney's Interface Sounds 1.0 pack (https://kenney.nl/assets
 Used as optional loops in Zen (the player picks one), off by default, at 35% volume. Credit is not required by the author but is given here.
 
 The same four loops serve as optional in-game music, one per group of skills: memory and patterns use Heavenly Loop; logic and problem solving use Calm Loop; attention, speed and multitasking use Ambient Relaxing Loop; math, spatial and language use relax_background1. In-game music is off by default and plays at 25% volume.
+
+## Drum Beat sounds (generated)
+
+`assets/audio/drum_hit.wav` and `assets/audio/drum_click.wav` were synthesised for Brainvolve with a short Python script (a pitch-swept sine with decay, and a 1.6 kHz tick). No recordings or third-party samples were used.

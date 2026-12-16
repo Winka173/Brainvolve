@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/audio/feedback_audio.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import 'drum_beat_rules.dart';
@@ -72,6 +73,7 @@ class _DrumState extends State<_Drum> with SingleTickerProviderStateMixin {
   )..addListener(_tick);
   var _settled = 0;
   var _flash = 0;
+  var _lastStep = -99;
 
   int get _now => (_clock.value * _clock.duration!.inMilliseconds).round();
   int _noteTime(int k) => (lead + pattern.notes[k]) * pattern.stepMs;
@@ -89,6 +91,12 @@ class _DrumState extends State<_Drum> with SingleTickerProviderStateMixin {
   }
 
   void _tick() {
+    // A click on every step, count-in included, keeps the beat audible.
+    final step = _now ~/ pattern.stepMs;
+    if (step != _lastStep && step < lead + DrumPattern.steps) {
+      _lastStep = step;
+      FeedbackAudio.drum(context, hit: false);
+    }
     while (_settled < pattern.notes.length &&
         _now > _noteTime(_settled) + DrumBeatRun.window) {
       _settled++;
@@ -100,6 +108,7 @@ class _DrumState extends State<_Drum> with SingleTickerProviderStateMixin {
   void _hit() {
     if (!_clock.isAnimating) return;
     HapticFeedback.lightImpact();
+    FeedbackAudio.drum(context, hit: true);
     setState(() => _flash++);
     for (var k = _settled; k < pattern.notes.length; k++) {
       final offset = _now - _noteTime(k);

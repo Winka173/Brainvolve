@@ -22,6 +22,16 @@ class FeedbackAudio extends InheritedWidget {
     }
   }
 
+  /// Drum Beat's drum hit or beat click, when feedback sounds are on.
+  static void drum(BuildContext context, {required bool hit}) {
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    if ((lifecycle == null || lifecycle == AppLifecycleState.resumed) &&
+        context.getInheritedWidgetOfExactType<FeedbackAudio>()?.enabled ==
+            true) {
+      unawaited(_play(hit ? 'drum_hit' : 'drum_click'));
+    }
+  }
+
   static void outcome(BuildContext context, {required bool correct}) =>
       play(context, correct ? FeedbackCue.correct : FeedbackCue.review);
 
