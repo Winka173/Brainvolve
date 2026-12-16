@@ -3838,5 +3838,17 @@
   "yearRecapRun": "Chuỗi dài nhất: {count} ngày liền",
   "yearRecapSkill": "Kỹ năng luyện nhiều nhất: {skill}",
   "yearRecapGame": "Trò chơi nhiều nhất: {game}",
-  "yearRecapPerfect": "{count} lần đạt điểm tuyệt đối"
+  "yearRecapPerfect": "{count} lần đạt điểm tuyệt đối",
+  "mascotSay7": "Từng bước nhỏ cũng thành quãng dài.",
+  "mascotSay8": "Chơi một câu đố nhé? Mình biết câu hay lắm.",
+  "mascotSay9": "Sai cũng là một gợi ý.",
+  "mascotSay10": "Hít một hơi rồi thử lại nào.",
+  "mascotSay11": "Mình thích cách bạn chơi!",
+  "mascotSay12": "Hôm nay chơi chữ, số hay hình?",
+  "mascotSay13": "Ơ, nhột quá!",
+  "mascotSay14": "Mai gặp lại nhé?",
+  "mascotNewYear": "Chúc mừng năm mới!",
+  "mascotLunarNewYear": "Chúc mừng năm mới! Vạn sự như ý!",
+  "mascotMidAutumn": "Trung thu vui vẻ!",
+  "mascotChristmas": "Giáng sinh an lành!"
 }

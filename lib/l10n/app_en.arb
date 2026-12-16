@@ -12476,5 +12476,17 @@
         "type": "int"
       }
     }
-  }
+  },
+  "mascotSay7": "Tiny steps add up.",
+  "mascotSay8": "Want a puzzle? I know a good one.",
+  "mascotSay9": "Mistakes are clues too.",
+  "mascotSay10": "Take a breath, then try again.",
+  "mascotSay11": "I like your style!",
+  "mascotSay12": "Words, numbers or shapes today?",
+  "mascotSay13": "Hey, that tickles!",
+  "mascotSay14": "See you tomorrow?",
+  "mascotNewYear": "Happy New Year!",
+  "mascotLunarNewYear": "Happy Lunar New Year!",
+  "mascotMidAutumn": "Happy Mid-Autumn Festival!",
+  "mascotChristmas": "Merry Christmas!"
 }

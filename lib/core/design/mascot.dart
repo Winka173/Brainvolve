@@ -76,7 +76,25 @@ class _MascotState extends State<Mascot> {
       copy.mascotSay4,
       copy.mascotSay5,
       copy.mascotSay6,
+      copy.mascotSay7,
+      copy.mascotSay8,
+      copy.mascotSay9,
+      copy.mascotSay10,
+      copy.mascotSay11,
+      copy.mascotSay12,
+      copy.mascotSay13,
+      copy.mascotSay14,
     ];
+    // On a holiday the first tap of the day greets you for it.
+    final holiday = mascotHoliday(copy, now);
+    if (holiday != null && _taps == 0) {
+      setState(() {
+        _burst = 1;
+        _taps++;
+        _line = holiday;
+      });
+      return;
+    }
     setState(() {
       _burst = quick ? _burst + 1 : 1;
       _taps++;
@@ -318,4 +336,18 @@ class _MascotPainter extends CustomPainter {
   @override
   bool shouldRepaint(_MascotPainter old) =>
       old.t != t || old.mood != mood || old.look != look;
+}
+
+/// A greeting for fixed-date holidays and approximate lunar festivals
+/// (Lunar New Year and Mid-Autumn dates from a small table), or null.
+String? mascotHoliday(AppLocalizations copy, DateTime day) {
+  final md = day.month * 100 + day.day;
+  if (md == 101) return copy.mascotNewYear;
+  if (md >= 1224 && md <= 1225) return copy.mascotChristmas;
+  const lunarNewYear = {2026: 217, 2027: 206, 2028: 126, 2029: 213, 2030: 203};
+  const midAutumn = {2026: 925, 2027: 915, 2028: 1003, 2029: 922, 2030: 912};
+  final tet = lunarNewYear[day.year];
+  if (tet != null && md >= tet && md <= tet + 2) return copy.mascotLunarNewYear;
+  if (midAutumn[day.year] == md) return copy.mascotMidAutumn;
+  return null;
 }
