@@ -3854,5 +3854,16 @@
   "achievementGamesTried": "Thử {count} trò khác nhau",
   "mateInOnePickTwo": "Chiếu hết sau hai nước: chọn quân trắng cho nước đầu",
   "mateInOneReply": "Đen đi {move}. Giờ hãy chiếu hết.",
-  "mateInOneTwoMoves": "Mức Nâng cao là chiếu hết sau hai nước: nước đầu, Đen đỡ, rồi chiếu hết."
+  "mateInOneTwoMoves": "Mức Nâng cao là chiếu hết sau hai nước: nước đầu, Đen đỡ, rồi chiếu hết.",
+  "skillAboutMemory": "Các trò này yêu cầu bạn giữ thông tin trong đầu một lúc rồi nhớ lại: vị trí, chuỗi, từ ngữ và hình ảnh.",
+  "skillAboutLogic": "Các trò này yêu cầu bạn làm theo luật từng bước và loại trừ những gì không thể đúng cho tới khi còn một đáp án.",
+  "skillAboutAttention": "Các trò này yêu cầu bạn để ý đúng chi tiết và bỏ qua phần còn lại, có khi trong lúc mọi thứ đang chuyển động.",
+  "skillAboutMath": "Các trò này yêu cầu bạn làm việc nhanh với con số: tính nhẩm, ước lượng, so sánh và câu đố số.",
+  "skillAboutSpatial": "Các trò này yêu cầu bạn hình dung hình khối trong đầu: xoay, gấp, ghép và tìm đường.",
+  "skillAboutSpeed": "Các trò này yêu cầu bạn nhìn và quyết định nhanh, và thưởng cho câu trả lời vừa nhanh vừa đúng.",
+  "skillAboutLanguage": "Các trò này yêu cầu bạn làm việc với từ ngữ: nghĩa, chính tả, ngữ pháp, đọc hiểu và tìm từ.",
+  "skillAboutProblemSolving": "Các trò này yêu cầu bạn tính trước vài nước đi và tìm đường tới đích.",
+  "skillAboutPatterns": "Các trò này yêu cầu bạn tìm ra quy luật sau một chuỗi, một nhịp hay một hình ảnh rồi tiếp tục nó.",
+  "skillAboutMultitasking": "Các trò này yêu cầu bạn theo dõi nhiều thứ cùng lúc và chuyển qua lại giữa chúng.",
+  "skillAboutNote": "Điểm cho biết bạn chơi các trò này thế nào. Đây không phải thước đo y khoa hay IQ."
 }

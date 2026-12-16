@@ -12506,5 +12506,16 @@
       }
     }
   },
-  "mateInOneTwoMoves": "Advanced is mate in two: a first move, black's reply, then checkmate."
+  "mateInOneTwoMoves": "Advanced is mate in two: a first move, black's reply, then checkmate.",
+  "skillAboutMemory": "These games ask you to hold things in mind for a moment and bring them back: positions, sequences, words and pictures.",
+  "skillAboutLogic": "These games ask you to follow rules step by step and rule out what cannot be true until one answer is left.",
+  "skillAboutAttention": "These games ask you to notice the right detail and ignore the rest, sometimes while things move or change.",
+  "skillAboutMath": "These games ask you to work with numbers quickly: mental arithmetic, estimates, comparisons and number puzzles.",
+  "skillAboutSpatial": "These games ask you to picture shapes in your head: rotating, folding, fitting and finding your way.",
+  "skillAboutSpeed": "These games ask you to see and decide quickly, and reward quick answers that are also right.",
+  "skillAboutLanguage": "These games ask you to work with words: meanings, spelling, grammar, reading and finding words.",
+  "skillAboutProblemSolving": "These games ask you to plan a few moves ahead and find a route to the goal.",
+  "skillAboutPatterns": "These games ask you to spot the rule behind a sequence, a rhythm or a picture and continue it.",
+  "skillAboutMultitasking": "These games ask you to keep track of more than one thing at once and switch between them.",
+  "skillAboutNote": "Scores show how you play these games. They are not a medical or IQ measure."
 }

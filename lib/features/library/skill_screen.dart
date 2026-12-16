@@ -90,6 +90,13 @@ class _SkillScreenState extends State<SkillScreen> {
                       : copy.skillLevel(_played, (_share! * 100).round()),
                   style: theme.textTheme.bodyMedium,
                 ),
+                const SizedBox(height: 12),
+                Text(
+                  skillAbout(copy, widget.skill),
+                  style: theme.textTheme.bodyLarge,
+                ),
+                const SizedBox(height: 4),
+                Text(copy.skillAboutNote, style: theme.textTheme.bodySmall),
                 const SizedBox(height: 16),
                 for (final game in games)
                   Card(
@@ -131,3 +138,17 @@ class _SkillScreenState extends State<SkillScreen> {
     );
   }
 }
+
+/// What the games of a skill family ask of the player (no medical claims).
+String skillAbout(AppLocalizations copy, SkillAxis skill) => switch (skill) {
+  SkillAxis.memory => copy.skillAboutMemory,
+  SkillAxis.logic => copy.skillAboutLogic,
+  SkillAxis.attention => copy.skillAboutAttention,
+  SkillAxis.math => copy.skillAboutMath,
+  SkillAxis.spatial => copy.skillAboutSpatial,
+  SkillAxis.speed => copy.skillAboutSpeed,
+  SkillAxis.language => copy.skillAboutLanguage,
+  SkillAxis.problemSolving => copy.skillAboutProblemSolving,
+  SkillAxis.patterns => copy.skillAboutPatterns,
+  SkillAxis.multitasking => copy.skillAboutMultitasking,
+};
