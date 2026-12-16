@@ -6,12 +6,14 @@
 
 | Phạm vi | Trạng thái |
 | --- | --- |
-| Catalog trong manifest | **155/155 cơ chế chơi** gồm **25 trò miễn phí chơi được** và **130 trò premium chơi được trong debug preview, khóa trong bản mobile release**. Web và Windows dùng catalog miễn phí. Còn **0 cơ chế chưa có trong mã**. |
-| Bộ kiểm thử | **843 test pass** trong lần chạy full suite có coverage ngày 11/12/2026, sau khi chốt LAN15. |
+| Catalog trong manifest | **185 cơ chế chơi** (155 theo đặc tả + 30 trò mở rộng ghi trong `docs/CATALOG_EXPANSION.md`): **25 trò miễn phí** (Word Grid và Nonogram thay Anagram và Odd One Out) và **160 trò premium**. Còn **0 cơ chế chưa có trong mã**. |
+| Bộ kiểm thử | **1046 test pass** trong full suite ngày 16/12/2026 (sau đợt nội dung round 6); `flutter analyze` không còn lỗi. |
 | Phát hành | **No-go, 0 trò đạt nghiệm thu production.** Cơ chế chơi, trạng thái quyền truy cập và nghiệm thu production là ba số riêng trong manifest. |
 | Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15, Processing Speed 10/10, Pattern 15/15, Problem Solving 15/15, Multitasking 10/10. Language 15/15. |
 
 Agent nhận việc chạy `git status --short --branch` và `git log -1 --oneline` trước khi sửa. LAN15 Context Clues đã được chốt: manifest `implemented_locked`, bằng chứng PNG trong `docs/audit-evidence/`, mục trong registry, audit, QA report, checklist và whitelist backup Android. [Audit LAN15](PRODUCTION_AUDIT.md#context-clues-verification)
+
+Round 6 (16/12/2026, nội dung): từ điển EN ~2.100 / VI ~800 từ (`lexicon_en.dart`, `lexicon_vi.dart`), Bốn nhóm 101/100 đề, Câu gọn 50 câu, +~20 mục mỗi ngôn ngữ cho LAN06-07 và LAN10-15, +8 đoạn văn cho LAN08-09, tiếng trống cho Gõ trống, Chiếu hết hai nước (mức Advanced của LOG29), câu đố của tuần (trò miễn phí), đoạn mô tả kỹ năng, thành tựu thử 10/50/100/185 trò, Dot 14 câu + lời chào ngày lễ, trang web tĩnh và bộ ảnh store cho 185 trò. Toàn bộ nội dung chữ mới chờ người bản ngữ duyệt (AUD-020). Các khóa chuỗi mới chưa có bản dịch de/es/fr/pt/pt_BR (đang hiện tiếng Anh).
 
 ## Catalog tiếp theo · 0 cơ chế cần triển khai
 

@@ -2,6 +2,8 @@
 
 ## Current state
 
+December 16 2026: the catalog has 185 games (155 from the spec plus 30 approved expansion games in `docs/CATALOG_EXPANSION.md`), 25 free and 160 premium. Full suite: 1046 passing; analyzer clean. Round 6 added content (larger word lists, 100+ Four Groups puzzles per language, more items for the language games, mate in two, a weekly puzzle on free games). Release decision is still no-go; the owner-only gates below are unchanged.
+
 The supplied workspace contained two identical copies of the Cognivia directive and no application. All 25 required free games are playable. Fifteen free expansion games have verified offline recovery and v18 backup transfer. One hundred thirty premium games have verified debug previews and locked public mobile entries. The remaining catalog work is 0 games. Word Builder, Anagram, Story Recall and Word Recall await independent language review. Zero games are production-accepted. The release decision is no-go. [Audit](PRODUCTION_AUDIT.md) · [Task manifest](task_manifest.json) · [Reference acceptance](REFERENCE_ACCEPTANCE.md)
 
 Application entry is `lib/main.dart`. The app shell is in `lib/app/`. Memory Grid rules and rendering live in `lib/games/memory/`. EN and VI catalogs live in `lib/l10n/`. Flutter generates the ignored `lib/l10n/generated/` files from the checked-in ARB files. Original launcher artwork is reproducible with `python tools/asset_pipeline/render_app_icons.py`. [Asset provenance](../assets/manifest.json)
