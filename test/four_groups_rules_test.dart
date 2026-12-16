@@ -1,12 +1,13 @@
 import 'package:characters/characters.dart';
-import 'package:cognivia/games/language/four_groups_content.dart';
 import 'package:cognivia/games/language/four_groups_rules.dart';
 import 'package:cognivia/games/language/word_builder_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('content has four distinct words per group and no repeats', () {
-    for (final puzzles in [fourGroupsEnglish, fourGroupsVietnamese]) {
+    for (final puzzles in [
+      for (final l in WordLanguage.values) FourGroupsDeck.content(l),
+    ]) {
       expect(puzzles.length, greaterThanOrEqualTo(10));
       for (final puzzle in puzzles) {
         expect(puzzle, hasLength(4));

@@ -3,6 +3,7 @@ import 'package:characters/characters.dart';
 import '../framework/choice_run.dart';
 import '../framework/seeded_random.dart';
 import 'four_groups_content.dart';
+import 'four_groups_rules.dart';
 import 'word_builder_rules.dart';
 
 /// Theme Search: find the four words of a theme hidden in a letter grid.
@@ -81,7 +82,7 @@ final class ThemeSearchDeck {
       ]);
 
   static const gameId = 'LAN23';
-  static const generatorVersion = 1;
+  static const generatorVersion = 2;
   static const maxSeed = SeededRandom.maxSeed;
 
   final WordLanguage language;
@@ -91,10 +92,7 @@ final class ThemeSearchDeck {
 
   /// Themes whose four words all fit in a grid of [side].
   static List<FourGroup> _themes(WordLanguage language, int side) => [
-    for (final puzzle
-        in language == WordLanguage.english
-            ? fourGroupsEnglish
-            : fourGroupsVietnamese)
+    for (final puzzle in FourGroupsDeck.content(language))
       for (final group in puzzle)
         if (group.words.every(
           (w) =>
@@ -116,6 +114,8 @@ final class ThemeSearchDeck {
     final boards = <ThemeSearchBoard>[];
     for (final theme in themes) {
       if (boards.length == tier.rounds) break;
+      // Two puzzles may share a theme name; show each theme once per run.
+      if (boards.any((b) => b.theme == theme.name)) continue;
       final board = _place(theme, tier, language, random);
       if (board != null) boards.add(board);
     }

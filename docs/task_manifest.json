@@ -1763,7 +1763,7 @@
       "expansion": true,
       "source": "lib/games/language/four_groups_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan18-four-groups",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000
     },
@@ -1823,7 +1823,7 @@
       "expansion": true,
       "source": "lib/games/language/theme_search_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan23-theme-search",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000
     },
