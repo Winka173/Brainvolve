@@ -240,10 +240,7 @@ class _DigitEntryState extends State<_DigitEntry> {
           onSubmitted: (value) {
             if (_ready) widget.submit!(value);
           },
-          decoration: InputDecoration(
-            border: const OutlineInputBorder(),
-            labelText: copy.numberRecallInput,
-          ),
+          decoration: InputDecoration(labelText: copy.numberRecallInput),
         ),
         const SizedBox(height: 8),
         FilledButton(

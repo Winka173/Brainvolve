@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+
+import '../../core/design/bv_kit.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/design/game_thumbnail.dart';
@@ -47,10 +49,8 @@ class PaywallScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(
-                            Icons.workspace_premium_rounded,
-                            color: Colors.white,
-                            size: 40,
+                          const Center(
+                            child: BrandArt('paywall-hero', width: 300),
                           ),
                           const SizedBox(height: 8),
                           Semantics(
@@ -108,26 +108,36 @@ class PaywallScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 12),
-                    for (final benefit in [
-                      copy.premiumBenefitGames,
-                      copy.premiumBenefitModes,
-                      copy.premiumBenefitOffline,
-                    ])
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                    const SizedBox(height: 12),
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                        child: Column(
                           children: [
-                            Icon(
-                              Icons.check_circle_rounded,
-                              color: theme.colorScheme.primary,
-                              size: 22,
-                            ),
-                            const SizedBox(width: 10),
-                            Expanded(child: Text(benefit)),
+                            for (final benefit in [
+                              copy.premiumBenefitGames,
+                              copy.premiumBenefitModes,
+                              copy.premiumBenefitOffline,
+                            ])
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 8),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Icon(
+                                      Icons.check_circle_rounded,
+                                      color: theme.colorScheme.primary,
+                                      size: 22,
+                                    ),
+                                    const SizedBox(width: 10),
+                                    Expanded(child: Text(benefit)),
+                                  ],
+                                ),
+                              ),
                           ],
                         ),
                       ),
+                    ),
                     const SizedBox(height: 12),
                     Semantics(
                       liveRegion: true,

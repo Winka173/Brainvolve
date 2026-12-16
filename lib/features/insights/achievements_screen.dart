@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../core/design/bv_kit.dart';
+
 import '../../core/design/skill_palette.dart';
 import '../../core/storage/game_history.dart';
 import '../../games/framework/game_definition.dart';
@@ -116,17 +118,17 @@ class _AchievementTile extends StatelessWidget {
         padding: const EdgeInsets.all(14),
         child: Row(
           children: [
-            Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                color: a.earned ? color : color.withValues(alpha: .18),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                a.earned ? Icons.emoji_events_rounded : Icons.flag_outlined,
-                color: a.earned ? Colors.white : color,
-              ),
+            BrandArt(
+              switch (a.kind) {
+                AchievementKind.sessions => 'badges/sessions',
+                AchievementKind.perfect => 'badges/perfect',
+                AchievementKind.skillsTried => 'badges/skills',
+                AchievementKind.skillDepth => 'badges/depth',
+                AchievementKind.streak => 'badges/streak',
+                AchievementKind.hardTier => 'badges/hard',
+              },
+              size: 56,
+              grey: !a.earned,
             ),
             const SizedBox(width: 14),
             Expanded(

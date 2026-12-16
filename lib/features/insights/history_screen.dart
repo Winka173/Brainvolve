@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../core/design/skill_palette.dart';
+import '../../core/design/bv_kit.dart';
 
 import '../../core/design/game_icons.dart';
 import '../../core/storage/backup_files.dart';
@@ -11,7 +13,6 @@ import 'history_export_screen.dart';
 import 'personal_records_screen.dart';
 import 'personal_score_trends_screen.dart';
 import 'training_activity_screen.dart';
-import '../../core/design/mascot.dart';
 
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen({
@@ -74,30 +75,27 @@ class _HistoryScreenState extends State<HistoryScreen> {
   }
 
   Future<void> _pickGame(AppLocalizations copy) async {
-    final choice = await showModalBottomSheet<(GameDefinition?,)>(
-      context: context,
-      isScrollControlled: true,
-      builder: (context) => SafeArea(
-        child: FractionallySizedBox(
-          heightFactor: .75,
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
-            children: [
-              ListTile(
-                title: Text(copy.historyAllGames),
-                selected: _filter == null,
-                onTap: () => Navigator.of(context).pop((null,)),
-              ),
-              for (final game in GameDefinition.values)
-                ListTile(
-                  title: Text(game.title(copy)),
-                  leading: Icon(game.primary.icon),
-                  selected: _filter == game,
-                  onTap: () => Navigator.of(context).pop((game,)),
-                ),
-            ],
+    final brightness = Theme.of(context).brightness;
+    final choice = await showBvSheet<(GameDefinition?,)>(
+      context,
+      title: copy.historyAllGames,
+      builder: (sheet) => Column(
+        children: [
+          BvSheetOption(
+            icon: Icons.apps_rounded,
+            label: copy.historyAllGames,
+            selected: _filter == null,
+            onTap: () => Navigator.of(sheet).pop((null,)),
           ),
-        ),
+          for (final game in GameDefinition.values)
+            BvSheetOption(
+              icon: game.primary.icon,
+              label: game.title(copy),
+              color: game.primary.colors(brightness).glow,
+              selected: _filter == game,
+              onTap: () => Navigator.of(sheet).pop((game,)),
+            ),
+        ],
       ),
     );
     if (!mounted || choice == null || choice.$1 == _filter) return;
@@ -109,19 +107,22 @@ class _HistoryScreenState extends State<HistoryScreen> {
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.insights ? copy.navInsights : copy.historyTitle),
-      ),
+      appBar: widget.insights ? null : AppBar(title: Text(copy.historyTitle)),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 760),
             child: ListView.builder(
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 28),
+              padding: EdgeInsets.fromLTRB(
+                16,
+                widget.insights ? 0 : 10,
+                16,
+                28,
+              ),
               itemCount: _entries.length + 2,
               itemBuilder: (context, index) {
                 if (index == 0) {
-                  return Align(
+                  final tools = Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: Padding(
                       padding: const EdgeInsets.only(bottom: 12),
@@ -131,7 +132,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           if (widget.insights)
-                            TextButton.icon(
+                            FilledButton.tonalIcon(
                               onPressed: () => Navigator.of(context).push(
                                 MaterialPageRoute<void>(
                                   builder: (_) => TrainingActivityScreen(
@@ -150,7 +151,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                             onPressed: () => _pickGame(copy),
                           ),
                           if (_filter case final game?)
-                            TextButton.icon(
+                            FilledButton.tonalIcon(
                               onPressed: () => Navigator.of(context).push(
                                 MaterialPageRoute<void>(
                                   builder: (_) => PersonalRecordsScreen(
@@ -163,7 +164,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                               label: Text(copy.historyPersonalBests),
                             ),
                           if (_filter case final game?)
-                            TextButton.icon(
+                            FilledButton.tonalIcon(
                               onPressed: () => Navigator.of(context).push(
                                 MaterialPageRoute<void>(
                                   builder: (_) => PersonalScoreTrendsScreen(
@@ -175,7 +176,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                               icon: const Icon(Icons.bar_chart_rounded),
                               label: Text(copy.historyScoreTrends),
                             ),
-                          TextButton.icon(
+                          FilledButton.tonalIcon(
                             onPressed: () {
                               final game = _filter;
                               Navigator.of(context).push(
@@ -195,9 +196,22 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       ),
                     ),
                   );
+                  return widget.insights
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            BvPageHeader(title: copy.navInsights),
+                            const SizedBox(height: 4),
+                            tools,
+                          ],
+                        )
+                      : tools;
                 }
                 if (index <= _entries.length) {
-                  return HistoryEntryCard(entry: _entries[index - 1]);
+                  return BvReveal(
+                    index: index,
+                    child: HistoryEntryCard(entry: _entries[index - 1]),
+                  );
                 }
                 if (_loading) {
                   return LinearProgressIndicator(
@@ -234,14 +248,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.only(right: 120),
-                          child: Mascot(
-                            mood: MascotMood.attention,
-                            size: 64,
-                            interactive: true,
-                            sign: copy.mascotEmptySign,
-                          ),
+                        const Center(
+                          child: BrandArt('empty/history', size: 150),
                         ),
                         const SizedBox(height: 12),
                         Text(

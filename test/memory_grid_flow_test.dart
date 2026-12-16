@@ -8,6 +8,7 @@ import 'package:cognivia/games/memory/memory_grid_screen.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
+import 'package:cognivia/core/design/bv_kit.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -100,7 +101,7 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        expect(find.widgetWithText(AppBar, page), findsOneWidget);
+        expect(find.text(page), findsWidgets);
         expect(tester.takeException(), isNull);
       }
       await tester.binding.handlePopRoute();
@@ -438,7 +439,14 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Language'));
+      await tester.tap(find.byTooltip('Menu'));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: find.byType(BvSheetOption),
+          matching: find.text('Language'),
+        ),
+      );
       await tester.pumpAndSettle();
       await press(tester, 'Tiếng Việt');
       await press(tester, 'Chơi Ô nhớ vị trí');

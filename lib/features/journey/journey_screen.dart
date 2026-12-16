@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/design/bv_kit.dart';
+
 import '../../l10n/generated/app_localizations.dart';
 import '../garden/garden_art.dart';
 import '../garden/garden_layout.dart';
@@ -26,7 +28,6 @@ class _JourneyScreenState extends State<JourneyScreen> {
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(copy.journeyTitle)),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -34,8 +35,9 @@ class _JourneyScreenState extends State<JourneyScreen> {
             child: FutureBuilder<TrainingProgress>(
               future: _progress,
               builder: (context, snapshot) => ListView(
-                padding: const EdgeInsets.fromLTRB(14, 14, 14, 30),
+                padding: const EdgeInsets.fromLTRB(14, 0, 14, 30),
                 children: [
+                  BvPageHeader(title: copy.journeyTitle),
                   if (snapshot.connectionState != ConnectionState.done)
                     LinearProgressIndicator(semanticsLabel: copy.historyLoading)
                   else if (snapshot.data case final progress?)
@@ -68,36 +70,74 @@ class _JourneyScreenState extends State<JourneyScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Container(
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            color: colors.secondaryContainer,
-            borderRadius: BorderRadius.circular(24),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Semantics(
-                header: true,
-                child: Text(
-                  copy.journeyLevel(level),
-                  style: theme.textTheme.displaySmall?.copyWith(
-                    color: colors.onSecondaryContainer,
+        BvReveal(
+          child: Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: colors.primary,
+              borderRadius: BorderRadius.circular(32),
+            ),
+            child: Row(
+              children: [
+                SizedBox.square(
+                  dimension: 112,
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween(
+                      end: requirement == 0 ? 1 : levelExperience / requirement,
+                    ),
+                    duration: const Duration(milliseconds: 900),
+                    curve: Curves.easeOutCubic,
+                    builder: (context, value, child) => Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        CircularProgressIndicator(
+                          value: value,
+                          strokeWidth: 10,
+                          strokeCap: StrokeCap.round,
+                          color: colors.onPrimary,
+                          backgroundColor: colors.onPrimary.withValues(
+                            alpha: .22,
+                          ),
+                          semanticsLabel: target,
+                        ),
+                        child!,
+                      ],
+                    ),
+                    child: Center(child: BrandArt(levelMedal(level), size: 66)),
                   ),
                 ),
-              ),
-              const SizedBox(height: 5),
-              Text(copy.journeyExperience(progress.experience)),
-              const SizedBox(height: 15),
-              LinearProgressIndicator(
-                value: requirement == 0 ? 1 : levelExperience / requirement,
-                minHeight: 8,
-                borderRadius: BorderRadius.circular(6),
-                semanticsLabel: target,
-              ),
-              const SizedBox(height: 9),
-              ExcludeSemantics(child: Text(target)),
-            ],
+                const SizedBox(width: 18),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          copy.journeyLevel(level),
+                          style: theme.textTheme.headlineSmall?.copyWith(
+                            color: colors.onPrimary,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      DefaultTextStyle.merge(
+                        style: TextStyle(color: colors.onPrimary),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(copy.journeyExperience(progress.experience)),
+                            const SizedBox(height: 4),
+                            ExcludeSemantics(child: Text(target)),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 12),
@@ -126,31 +166,68 @@ class _JourneyScreenState extends State<JourneyScreen> {
           copy,
           copy.journeyFirstSession,
           progress.creditedSessions > 0,
+          'badges/sessions',
         ),
         const SizedBox(height: 6),
-        _milestone(copy, copy.journeyThreeSkills, progress.skillFamilies >= 3),
+        _milestone(
+          copy,
+          copy.journeyThreeSkills,
+          progress.skillFamilies >= 3,
+          'badges/skills',
+        ),
         const SizedBox(height: 18),
-        OutlinedButton.icon(
-          onPressed: () => widget.openGarden(context),
-          icon: const SizedBox(
-            width: 28,
-            height: 28,
-            child: GardenArt(decor: GardenDecor.fern),
+        Material(
+          color: colors.tertiaryContainer,
+          borderRadius: BorderRadius.circular(28),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: () => widget.openGarden(context),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  const SizedBox(
+                    width: 56,
+                    height: 56,
+                    child: GardenArt(decor: GardenDecor.fern),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Text(
+                      copy.gardenTitle,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: colors.onTertiaryContainer,
+                      ),
+                    ),
+                  ),
+                  Icon(
+                    Icons.chevron_right_rounded,
+                    color: colors.onTertiaryContainer,
+                  ),
+                ],
+              ),
+            ),
           ),
-          label: Text(copy.gardenTitle),
         ),
       ],
     );
   }
 
-  Widget _milestone(AppLocalizations copy, String title, bool earned) => Card(
-    margin: EdgeInsets.zero,
-    child: ListTile(
-      leading: Icon(
-        earned ? Icons.check_circle_rounded : Icons.circle_outlined,
+  Widget _milestone(
+    AppLocalizations copy,
+    String title,
+    bool earned,
+    String badge,
+  ) {
+    return Card(
+      margin: EdgeInsets.zero,
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+        leading: BrandArt(badge, size: 50, grey: !earned),
+        title: Text(title),
+        subtitle: Text(earned ? copy.journeyEarned : copy.journeyKeepPlaying),
       ),
-      title: Text(title),
-      subtitle: Text(earned ? copy.journeyEarned : copy.journeyKeepPlaying),
-    ),
-  );
+    );
+  }
 }

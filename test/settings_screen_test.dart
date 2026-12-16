@@ -24,8 +24,7 @@ void main() {
     });
     addTearDown(() => messenger.setMockMethodCallHandler(audio, null));
     await _open(tester, store);
-    await tester.tap(find.byTooltip('Settings'));
-    await tester.pumpAndSettle();
+    await _openSettings(tester);
     await tester.scrollUntilVisible(find.text('Game sounds'), 150);
     expect(find.text('Preview sound'), findsNothing);
     await _press(tester, 'Game sounds');
@@ -45,8 +44,7 @@ void main() {
     final store = MemorySqlStore(NativeDatabase.memory());
     addTearDown(store.close);
     await _open(tester, store);
-    await tester.tap(find.byTooltip('Settings'));
-    await tester.pumpAndSettle();
+    await _openSettings(tester);
     final en = lookupAppLocalizations(const Locale('en'));
     final vi = lookupAppLocalizations(const Locale('vi'));
     await _press(tester, en.vietnamese);
@@ -60,8 +58,8 @@ void main() {
     expect(settings.textSize, AppTextSize.large);
     await tester.pumpWidget(const SizedBox());
     await _open(tester, store);
-    expect(find.byTooltip('Cài đặt'), findsOneWidget);
-    final context = tester.element(find.byTooltip('Cài đặt'));
+    expect(find.byTooltip('Menu'), findsOneWidget);
+    final context = tester.element(find.byTooltip('Menu'));
     expect(Theme.of(context).brightness, Brightness.dark);
     expect(MediaQuery.textScalerOf(context).scale(20), 26);
     expect(MediaQuery.disableAnimationsOf(context), isTrue);
@@ -86,8 +84,7 @@ void main() {
       const SettingsChange(textSize: AppTextSize.comfortable),
     );
     await _open(tester, store);
-    await tester.tap(find.byTooltip('Settings'));
-    await tester.pumpAndSettle();
+    await _openSettings(tester);
     final context = tester.element(find.text('Appearance'));
     final deviceTextSize = MediaQueryData.fromView(
       tester.view,
@@ -142,5 +139,13 @@ Future<void> _open(WidgetTester tester, MemorySqlStore store) async {
       backupFiles: platformBackupFiles(),
     ),
   );
+  await tester.pumpAndSettle();
+}
+
+/// Settings now sit in the Home menu sheet.
+Future<void> _openSettings(WidgetTester tester) async {
+  await tester.tap(find.byTooltip('Menu'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Settings'));
   await tester.pumpAndSettle();
 }

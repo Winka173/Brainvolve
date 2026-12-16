@@ -226,7 +226,6 @@ class _RecallEntryState extends State<_RecallEntry> {
               labelText: copy.wordRecallField,
               errorText: _error,
               errorMaxLines: 3,
-              border: const OutlineInputBorder(),
             ),
           ),
           const SizedBox(height: 10),

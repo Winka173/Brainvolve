@@ -6,7 +6,9 @@ import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'daily_training.dart';
 import 'training_suggestion_card.dart';
+import '../../core/design/bv_kit.dart';
 import '../../core/design/game_thumbnail.dart';
+import '../../core/design/skill_palette.dart';
 
 class DailyTrainingScreen extends StatefulWidget {
   const DailyTrainingScreen({
@@ -76,7 +78,6 @@ class _DailyTrainingScreenState extends State<DailyTrainingScreen> {
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(copy.dailyTitle)),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -111,23 +112,22 @@ class _DailyTrainingScreenState extends State<DailyTrainingScreen> {
                 final goal = widget.settings.trainingGoal;
                 final duration = widget.settings.trainingDuration;
                 return ListView(
-                  padding: const EdgeInsets.fromLTRB(18, 14, 18, 26),
+                  padding: const EdgeInsets.fromLTRB(18, 0, 18, 26),
                   children: [
-                    Text(
-                      MaterialLocalizations.of(
+                    BvPageHeader(
+                      title: copy.dailyTitle,
+                      subtitle: MaterialLocalizations.of(
                         context,
                       ).formatFullDate(plan.date),
-                      style: Theme.of(context).textTheme.titleLarge,
                     ),
-                    const SizedBox(height: 6),
-                    Text(plan.closed ? copy.dailyClosed : copy.dailyIntro),
-                    const SizedBox(height: 8),
-                    Semantics(
-                      liveRegion: true,
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
                       child: Text(
-                        copy.dailyProgress(plan.completed, plan.skipped),
+                        plan.closed ? copy.dailyClosed : copy.dailyIntro,
                       ),
                     ),
+                    const SizedBox(height: 14),
+                    _progress(plan, copy),
                     const SizedBox(height: 14),
                     if (_message case final message?) ...[
                       Semantics(liveRegion: true, child: Text(message)),
@@ -140,8 +140,11 @@ class _DailyTrainingScreenState extends State<DailyTrainingScreen> {
                         openGame: widget.openGame,
                         active: enabled,
                       ),
-                    for (final entry in plan.activities)
-                      _activity(entry, copy, enabled),
+                    for (final (i, entry) in plan.activities.indexed)
+                      BvReveal(
+                        index: i,
+                        child: _activity(entry, copy, enabled),
+                      ),
                     const SizedBox(height: 6),
                     Align(
                       alignment: AlignmentDirectional.centerStart,
@@ -161,82 +164,168 @@ class _DailyTrainingScreenState extends State<DailyTrainingScreen> {
     );
   }
 
+  Widget _progress(DailyTrainingPlan plan, AppLocalizations copy) {
+    final total = plan.activities.length;
+    final done = plan.completed + plan.skipped;
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TweenAnimationBuilder<double>(
+            tween: Tween(end: total == 0 ? 0 : done / total),
+            duration: const Duration(milliseconds: 600),
+            curve: Curves.easeOutCubic,
+            builder: (context, value, _) => LinearProgressIndicator(
+              value: value,
+              minHeight: 12,
+              borderRadius: BorderRadius.circular(8),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              copy.dailyProgress(plan.completed, plan.skipped),
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _more(DailyActivity entry, AppLocalizations copy, String title) {
+    showBvSheet<void>(
+      context,
+      title: title,
+      builder: (sheet) => Column(
+        children: [
+          BvSheetOption(
+            icon: Icons.swap_horiz_rounded,
+            label: copy.dailyReplaceGame(title),
+            onTap: () {
+              Navigator.of(sheet).pop();
+              _act(entry, edit: DailyActivityEdit.replace);
+            },
+          ),
+          BvSheetOption(
+            icon: Icons.skip_next_rounded,
+            label: copy.dailySkipGame(title),
+            color: Theme.of(context).colorScheme.tertiary,
+            onTap: () {
+              Navigator.of(sheet).pop();
+              _act(entry, edit: DailyActivityEdit.skip);
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _activity(DailyActivity entry, AppLocalizations copy, bool enabled) {
     final title = entry.game.title(copy);
-    return Card(
-      margin: const EdgeInsets.only(bottom: 10),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                SizedBox.square(
-                  dimension: 52,
-                  child: GameThumbnail(game: entry.game, radius: 14),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Semantics(
-                    header: true,
-                    child: Text(
-                      title,
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 6),
-            if (entry.closed)
-              Text(
-                entry.state == DailyActivityState.completed
-                    ? copy.dailyCompleted
-                    : copy.dailySkipped,
-              )
-            else
-              Wrap(
-                spacing: 6,
-                crossAxisAlignment: WrapCrossAlignment.center,
+    final theme = Theme.of(context);
+    final skill = entry.game.primary.colors(theme.brightness);
+    final closed = entry.closed;
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: BvPress(
+        child: Material(
+          color: closed ? theme.colorScheme.surfaceContainerLow : skill.tint,
+          borderRadius: BorderRadius.circular(28),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: closed || !enabled ? null : () => _act(entry),
+            onLongPress: closed || !enabled
+                ? null
+                : () => _more(entry, copy, title),
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Row(
                 children: [
-                  FilledButton.tonal(
-                    onPressed: enabled ? () => _act(entry) : null,
-                    child: Semantics(
-                      label: entry.state == DailyActivityState.started
-                          ? copy.dailyResumeGame(title)
-                          : entry.game.playLabel(copy),
-                      excludeSemantics: true,
-                      child: Text(
-                        entry.state == DailyActivityState.started
-                            ? copy.resume
-                            : copy.dailyPlay,
-                      ),
+                  SizedBox.square(
+                    dimension: 76,
+                    child: GameThumbnail(game: entry.game, radius: 20),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Semantics(
+                          header: true,
+                          child: Text(
+                            title,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w800,
+                              color: closed ? null : skill.ink,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        if (closed)
+                          Row(
+                            children: [
+                              Icon(
+                                entry.state == DailyActivityState.completed
+                                    ? Icons.check_circle_rounded
+                                    : Icons.skip_next_rounded,
+                                size: 20,
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                              const SizedBox(width: 6),
+                              Flexible(
+                                child: Text(
+                                  entry.state == DailyActivityState.completed
+                                      ? copy.dailyCompleted
+                                      : copy.dailySkipped,
+                                ),
+                              ),
+                            ],
+                          )
+                        else
+                          FilledButton.icon(
+                            style: FilledButton.styleFrom(
+                              backgroundColor: skill.glow,
+                              foregroundColor: Colors.white,
+                              minimumSize: const Size(48, 44),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 18,
+                              ),
+                            ),
+                            onPressed: enabled ? () => _act(entry) : null,
+                            icon: const Icon(Icons.play_arrow_rounded),
+                            label: Semantics(
+                              label: entry.state == DailyActivityState.started
+                                  ? copy.dailyResumeGame(title)
+                                  : entry.game.playLabel(copy),
+                              excludeSemantics: true,
+                              child: Text(
+                                entry.state == DailyActivityState.started
+                                    ? copy.resume
+                                    : copy.dailyPlay,
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
-                  TextButton(
-                    onPressed: enabled
-                        ? () => _act(entry, edit: DailyActivityEdit.skip)
-                        : null,
-                    child: Semantics(
-                      label: copy.dailySkipGame(title),
-                      excludeSemantics: true,
-                      child: Text(copy.dailySkip),
+                  if (!closed)
+                    IconButton(
+                      tooltip: copy.dailyReplace,
+                      icon: Icon(Icons.more_horiz_rounded, color: skill.ink),
+                      onPressed: enabled
+                          ? () => _more(entry, copy, title)
+                          : null,
                     ),
-                  ),
-                  TextButton(
-                    onPressed: enabled
-                        ? () => _act(entry, edit: DailyActivityEdit.replace)
-                        : null,
-                    child: Semantics(
-                      label: copy.dailyReplaceGame(title),
-                      excludeSemantics: true,
-                      child: Text(copy.dailyReplace),
-                    ),
-                  ),
                 ],
               ),
-          ],
+            ),
+          ),
         ),
       ),
     );

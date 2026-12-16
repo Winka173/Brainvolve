@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
 
+import 'bv_kit.dart';
+
 ThemeData cogniviaTheme(
   Brightness brightness, {
   bool highContrast = false,
@@ -55,7 +57,8 @@ ThemeData cogniviaTheme(
     colorScheme: colors,
     fontFamily: readable ? 'Lexend' : 'Be Vietnam Pro',
     fontFamilyFallback: const ['Roboto'],
-    scaffoldBackgroundColor: colors.surface,
+    // Transparent: every route sits on BvBackdrop (see BvPageTransitions).
+    scaffoldBackgroundColor: Colors.transparent,
     visualDensity: VisualDensity.standard,
     materialTapTargetSize: MaterialTapTargetSize.padded,
     focusColor: highContrast ? colors.primary.withValues(alpha: .28) : null,
@@ -91,6 +94,7 @@ ThemeData cogniviaTheme(
       style: FilledButton.styleFrom(
         minimumSize: const Size(48, 54),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+        elevation: 0,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         textStyle: typography.labelLarge?.copyWith(fontWeight: FontWeight.w700),
       ),
@@ -99,22 +103,172 @@ ThemeData cogniviaTheme(
       style: OutlinedButton.styleFrom(
         minimumSize: const Size(48, 54),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+        side: BorderSide(color: colors.outlineVariant, width: 1.5),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        minimumSize: const Size(48, 48),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        textStyle: typography.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+      ),
+    ),
+    iconButtonTheme: IconButtonThemeData(
+      style: IconButton.styleFrom(
+        minimumSize: const Size(48, 48),
+        highlightColor: colors.primary.withValues(alpha: .10),
+      ),
+    ),
+    appBarTheme: AppBarThemeData(
+      backgroundColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
+      scrolledUnderElevation: 0,
+      centerTitle: false,
+      titleSpacing: 8,
+      titleTextStyle: typography.titleLarge?.copyWith(
+        fontWeight: FontWeight.w800,
+        letterSpacing: -.3,
       ),
     ),
     cardTheme: CardThemeData(
       elevation: 0,
       color: colors.surfaceContainerLowest,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
+        side: BorderSide(
+          color: colors.outlineVariant.withValues(
+            alpha: highContrast ? 1 : .55,
+          ),
+        ),
+      ),
     ),
-    chipTheme: theme.chipTheme.copyWith(shape: const StadiumBorder()),
+    listTileTheme: ListTileThemeData(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      titleTextStyle: typography.titleMedium?.copyWith(
+        fontWeight: FontWeight.w700,
+      ),
+      subtitleTextStyle: typography.bodyMedium?.copyWith(
+        color: colors.onSurfaceVariant,
+      ),
+    ),
+    chipTheme: theme.chipTheme.copyWith(
+      shape: const StadiumBorder(),
+      side: BorderSide(color: colors.outlineVariant),
+      backgroundColor: colors.surfaceContainerLowest,
+      selectedColor: colors.primaryContainer,
+      labelStyle: typography.labelLarge?.copyWith(fontWeight: FontWeight.w600),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+    ),
+    inputDecorationTheme: InputDecorationThemeData(
+      filled: true,
+      fillColor: colors.surfaceContainerLowest,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(20),
+        borderSide: BorderSide(color: colors.outlineVariant),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(20),
+        borderSide: BorderSide(color: colors.outlineVariant),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(20),
+        borderSide: BorderSide(color: colors.primary, width: 2),
+      ),
+    ),
+    switchTheme: SwitchThemeData(
+      thumbIcon: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? const Icon(Icons.check_rounded)
+            : null,
+      ),
+      trackOutlineColor: WidgetStateProperty.resolveWith(
+        (states) =>
+            states.contains(WidgetState.selected) ? Colors.transparent : null,
+      ),
+    ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: SegmentedButton.styleFrom(
+        minimumSize: const Size(48, 48),
+        side: BorderSide(color: colors.outlineVariant),
+        textStyle: typography.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+      ),
+    ),
+    progressIndicatorTheme: ProgressIndicatorThemeData(
+      linearMinHeight: 8,
+      borderRadius: BorderRadius.circular(8),
+      linearTrackColor: colors.primary.withValues(alpha: .14),
+    ),
+    sliderTheme: SliderThemeData(
+      trackHeight: 10,
+      inactiveTrackColor: colors.primary.withValues(alpha: .16),
+      thumbSize: const WidgetStatePropertyAll(Size(6, 34)),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: colors.surfaceContainerLowest,
+      surfaceTintColor: Colors.transparent,
+      showDragHandle: true,
+      dragHandleColor: colors.outlineVariant,
+      constraints: const BoxConstraints(maxWidth: 640),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
+      ),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: colors.surfaceContainerLowest,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(32)),
+      titleTextStyle: typography.titleLarge?.copyWith(
+        fontWeight: FontWeight.w800,
+      ),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      insetPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+    ),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: colors.surfaceContainerLowest,
+      surfaceTintColor: Colors.transparent,
+      indicatorColor: colors.primaryContainer,
+      indicatorShape: const StadiumBorder(),
+      height: 72,
+      elevation: 0,
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (states) => typography.labelMedium?.copyWith(
+          fontWeight: states.contains(WidgetState.selected)
+              ? FontWeight.w800
+              : FontWeight.w600,
+          color: states.contains(WidgetState.selected)
+              ? colors.primary
+              : colors.onSurfaceVariant,
+        ),
+      ),
+    ),
+    navigationRailTheme: NavigationRailThemeData(
+      backgroundColor: Colors.transparent,
+      indicatorColor: colors.primaryContainer,
+      indicatorShape: const StadiumBorder(),
+    ),
     pageTransitionsTheme: const PageTransitionsTheme(
       builders: {
-        TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
-        TargetPlatform.windows: FadeForwardsPageTransitionsBuilder(),
-        TargetPlatform.linux: FadeForwardsPageTransitionsBuilder(),
-        TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
-        TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.android: BvPageTransitions(
+          FadeForwardsPageTransitionsBuilder(),
+        ),
+        TargetPlatform.windows: BvPageTransitions(
+          FadeForwardsPageTransitionsBuilder(),
+        ),
+        TargetPlatform.linux: BvPageTransitions(
+          FadeForwardsPageTransitionsBuilder(),
+        ),
+        TargetPlatform.iOS: BvPageTransitions(
+          CupertinoPageTransitionsBuilder(),
+        ),
+        TargetPlatform.macOS: BvPageTransitions(
+          CupertinoPageTransitionsBuilder(),
+        ),
       },
     ),
   );

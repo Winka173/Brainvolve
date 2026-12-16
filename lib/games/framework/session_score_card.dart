@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/design/motion.dart';
 import '../../core/design/skill_palette.dart';
 import '../../l10n/generated/app_localizations.dart';
 
@@ -43,24 +44,60 @@ class SessionScoreCard extends StatelessWidget {
         colors.onTertiaryContainer,
       ),
     };
+    final fraction = maximum == 0 ? 0.0 : (points / maximum).clamp(0.0, 1.0);
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: background,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(28),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            label ?? copy.sessionScore,
-            style: theme.textTheme.titleMedium?.copyWith(color: foreground),
+          Row(
+            children: [
+              SizedBox.square(
+                dimension: 84,
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(end: fraction),
+                  duration: Motion.still(context)
+                      ? Duration.zero
+                      : const Duration(milliseconds: 900),
+                  curve: Curves.easeOutCubic,
+                  builder: (context, value, _) => CircularProgressIndicator(
+                    value: value,
+                    strokeWidth: 9,
+                    strokeCap: StrokeCap.round,
+                    color: foreground,
+                    backgroundColor: foreground.withValues(alpha: .18),
+                    semanticsLabel: copy.scoreCount(points, maximum),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 18),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      label ?? copy.sessionScore,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: foreground,
+                      ),
+                    ),
+                    Text(
+                      copy.scoreCount(points, maximum),
+                      style: theme.textTheme.displaySmall?.copyWith(
+                        color: foreground,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-          Text(
-            copy.scoreCount(points, maximum),
-            style: theme.textTheme.displaySmall?.copyWith(color: foreground),
-          ),
-          if (details.isNotEmpty) const SizedBox(height: 8),
+          if (details.isNotEmpty) const SizedBox(height: 12),
           ...details,
         ],
       ),

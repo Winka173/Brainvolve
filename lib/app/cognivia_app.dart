@@ -101,6 +101,7 @@ import '../games/speed/reaction_tap_screen.dart';
 import '../games/speed/reaction_tap_session.dart';
 import '../l10n/game_copy.dart';
 import '../l10n/generated/app_localizations.dart';
+import '../core/design/bv_kit.dart';
 import 'primary_navigation.dart';
 import '../features/purchases/paywall_screen.dart';
 import '../features/purchases/premium_access.dart';
@@ -671,9 +672,12 @@ class _CogniviaAppState extends State<CogniviaApp> {
           game: game,
           limit: 11,
         )).entries,
-        child: GameMusic(
+        child: SkillTheme(
           skill: game.primary,
-          child: _gameScreen(game, seed: seed, timed: timed),
+          child: GameMusic(
+            skill: game.primary,
+            child: _gameScreen(game, seed: seed, timed: timed),
+          ),
         ),
       );
 
@@ -1009,6 +1013,78 @@ class _Home extends StatelessWidget {
   final ValueChanged<BuildContext>? openQuick;
   final Future<List<HistoryActivityDay>> Function(DateTime asOf) activity;
 
+  void _openMenu(BuildContext context, AppLocalizations copy) {
+    showBvSheet<void>(
+      context,
+      title: copy.menuTitle,
+      builder: (sheet) => Column(
+        children: [
+          BvSheetOption(
+            icon: Icons.grid_view_rounded,
+            label: copy.gameLibrary,
+            onTap: () {
+              Navigator.of(sheet).pop();
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => GameLibraryScreen(
+                    openGame: openGame,
+                    premiumUnlocked: premiumUnlocked,
+                  ),
+                ),
+              );
+            },
+          ),
+          BvSheetOption(
+            icon: Icons.settings_rounded,
+            label: copy.settingsTitle,
+            color: Theme.of(context).colorScheme.tertiary,
+            onTap: () {
+              Navigator.of(sheet).pop();
+              openSettings(context);
+            },
+          ),
+          BvSheetOption(
+            icon: Icons.language_rounded,
+            label: copy.language,
+            subtitle: Localizations.localeOf(context).languageCode == 'vi'
+                ? copy.vietnamese
+                : copy.english,
+            color: Theme.of(context).colorScheme.secondary,
+            onTap: () {
+              Navigator.of(sheet).pop();
+              _chooseLanguage(context, copy);
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _chooseLanguage(BuildContext context, AppLocalizations copy) {
+    final current = Localizations.localeOf(context).languageCode;
+    showBvSheet<void>(
+      context,
+      title: copy.language,
+      builder: (sheet) => Column(
+        children: [
+          for (final (code, label) in [
+            ('en', copy.english),
+            ('vi', copy.vietnamese),
+          ])
+            BvSheetOption(
+              icon: Icons.translate_rounded,
+              label: label,
+              selected: current == code,
+              onTap: () {
+                Navigator.of(sheet).pop();
+                if (!settingsBusy) onLocaleChanged(Locale(code));
+              },
+            ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
@@ -1052,49 +1128,24 @@ class _Home extends StatelessWidget {
                               const _BrandMark(),
                               const SizedBox(width: 10),
                               Expanded(
-                                child: Text(
-                                  copy.brand,
-                                  style: theme.textTheme.titleLarge,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: AlignmentDirectional.centerStart,
+                                  child: Text(
+                                    copy.brand,
+                                    maxLines: 1,
+                                    style: theme.textTheme.titleLarge,
+                                  ),
                                 ),
                               ),
                               StreakPill(activity: activity),
-                              IconButton(
-                                tooltip: copy.gameLibrary,
-                                icon: const Icon(Icons.grid_view_rounded),
-                                onPressed: () => Navigator.of(context).push(
-                                  MaterialPageRoute<void>(
-                                    builder: (_) => GameLibraryScreen(
-                                      openGame: openGame,
-                                      premiumUnlocked: premiumUnlocked,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              IconButton(
-                                tooltip: copy.settingsTitle,
+                              IconButton.filledTonal(
+                                tooltip: copy.menuTitle,
                                 icon: const SpinOnTap(
-                                  child: Icon(Icons.settings_outlined),
+                                  turns: .25,
+                                  child: Icon(Icons.apps_rounded),
                                 ),
-                                onPressed: () => openSettings(context),
-                              ),
-                              PopupMenuButton<Locale>(
-                                enabled: !settingsBusy,
-                                tooltip: copy.language,
-                                icon: const SpinOnTap(
-                                  turns: .5,
-                                  child: Icon(Icons.language_rounded),
-                                ),
-                                onSelected: onLocaleChanged,
-                                itemBuilder: (_) => [
-                                  PopupMenuItem(
-                                    value: const Locale('en'),
-                                    child: Text(copy.english),
-                                  ),
-                                  PopupMenuItem(
-                                    value: const Locale('vi'),
-                                    child: Text(copy.vietnamese),
-                                  ),
-                                ],
+                                onPressed: () => _openMenu(context, copy),
                               ),
                             ],
                           ),
@@ -1167,12 +1218,18 @@ class _Home extends StatelessWidget {
                             runSpacing: 8,
                             children: [
                               FilledButton.tonalIcon(
+                                style: FilledButton.styleFrom(
+                                  minimumSize: const Size(48, 40),
+                                ),
                                 onPressed: () => openModes(context),
                                 icon: const Icon(Icons.auto_awesome_rounded),
                                 label: Text(copy.modesTitle),
                               ),
                               if (showTrainingSetup)
-                                TextButton.icon(
+                                OutlinedButton.icon(
+                                  style: OutlinedButton.styleFrom(
+                                    minimumSize: const Size(48, 40),
+                                  ),
                                   onPressed: () => openTrainingSetup(context),
                                   icon: const Icon(Icons.tune_rounded),
                                   label: Text(copy.setupTitle),
@@ -1340,10 +1397,10 @@ class _BrandMark extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
         alignment: Alignment.center,
-        child: Icon(
-          Icons.auto_awesome_rounded,
-          size: 19,
-          color: colors.onPrimary,
+        child: Image.asset(
+          'assets/art/brand/logo-fg.png',
+          width: 34,
+          height: 34,
         ),
       ),
     );

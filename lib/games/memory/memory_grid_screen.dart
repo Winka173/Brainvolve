@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import '../../core/design/skill_palette.dart';
+import '../../core/design/game_thumbnail.dart';
 
 import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
@@ -413,6 +415,10 @@ class _MemoryGridScreenState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (GameSkillScope.gameOf(context) case final game?) ...[
+          GameSetupBanner(game: game),
+          const SizedBox(height: 16),
+        ],
         Container(
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(

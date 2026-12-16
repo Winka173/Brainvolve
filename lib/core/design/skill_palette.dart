@@ -72,3 +72,34 @@ class GameSkillScope extends InheritedWidget {
   bool updateShouldNotify(GameSkillScope old) =>
       old.skill != skill || old.game != game;
 }
+
+/// Gives every screen under it the skill's colours in the app bar and
+/// progress bars, so each game feels like its own room.
+class SkillTheme extends StatelessWidget {
+  const SkillTheme({super.key, required this.skill, required this.child});
+
+  final SkillAxis skill;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final base = Theme.of(context);
+    final c = skill.colors(base.brightness);
+    return Theme(
+      data: base.copyWith(
+        appBarTheme: base.appBarTheme.copyWith(
+          backgroundColor: c.tint,
+          foregroundColor: c.ink,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
+          ),
+        ),
+        progressIndicatorTheme: base.progressIndicatorTheme.copyWith(
+          color: c.glow,
+          linearTrackColor: c.glow.withValues(alpha: .18),
+        ),
+      ),
+      child: child,
+    );
+  }
+}

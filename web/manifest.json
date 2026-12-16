@@ -1,11 +1,11 @@
 {
-    "name": "Cognivia",
-    "short_name": "Cognivia",
+    "name": "Brainvolve",
+    "short_name": "Brainvolve",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#f8f7f2",
     "theme_color": "#235844",
-    "description": "Remember the marked tiles in Cognivia’s Memory Grid.",
+    "description": "Remember the marked tiles in Brainvolve’s Memory Grid.",
     "prefer_related_applications": false,
     "icons": [
         {

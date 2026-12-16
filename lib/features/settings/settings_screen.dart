@@ -6,6 +6,7 @@ import '../../core/storage/app_settings.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'settings_controller.dart';
 import '../../core/audio/haptics.dart';
+import '../../core/design/bv_kit.dart';
 import '../../core/design/motion.dart';
 import '../../core/audio/game_music.dart';
 import '../../core/design/finite_motion.dart';
@@ -265,37 +266,42 @@ class SettingsScreen extends StatelessWidget {
                         ],
                       ),
                     ),
+                    const SizedBox(height: 8),
                     if (openTrainingSetup case final openSetup?)
-                      OutlinedButton.icon(
-                        onPressed: () => openSetup(context),
-                        icon: const Icon(Icons.tune_rounded),
-                        label: Text(copy.setupTitle),
+                      BvSheetOption(
+                        icon: Icons.tune_rounded,
+                        label: copy.setupTitle,
+                        onTap: () => openSetup(context),
                       ),
                     if (openTrainingReminder case final openReminder?)
-                      OutlinedButton.icon(
-                        onPressed: () => openReminder(context),
-                        icon: const Icon(Icons.notifications_none_rounded),
-                        label: Text(copy.reminderTitle),
+                      BvSheetOption(
+                        icon: Icons.notifications_none_rounded,
+                        label: copy.reminderTitle,
+                        color: Theme.of(context).colorScheme.tertiary,
+                        onTap: () => openReminder(context),
                       ),
                     if (openPremium case final open?)
-                      OutlinedButton.icon(
-                        onPressed: () => open(context),
-                        icon: const Icon(Icons.workspace_premium_outlined),
-                        label: Text(copy.premiumTitle),
+                      BvSheetOption(
+                        icon: Icons.workspace_premium_rounded,
+                        label: copy.premiumTitle,
+                        color: const Color(0xffd97706),
+                        onTap: () => open(context),
                       ),
-                    OutlinedButton.icon(
-                      onPressed: () => openBackup(context),
-                      icon: const Icon(Icons.inventory_2_outlined),
-                      label: Text(copy.backupTitle),
+                    BvSheetOption(
+                      icon: Icons.inventory_2_outlined,
+                      label: copy.backupTitle,
+                      color: Theme.of(context).colorScheme.secondary,
+                      onTap: () => openBackup(context),
                     ),
-                    OutlinedButton.icon(
-                      onPressed: () => Navigator.of(context).push(
+                    BvSheetOption(
+                      icon: Icons.favorite_outline_rounded,
+                      label: copy.settingsCredits,
+                      color: const Color(0xffdb2777),
+                      onTap: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
                           builder: (_) => const CreditsScreen(),
                         ),
                       ),
-                      icon: const Icon(Icons.favorite_outline_rounded),
-                      label: Text(copy.settingsCredits),
                     ),
                   ],
                 ),
@@ -335,7 +341,12 @@ class SettingsScreen extends StatelessWidget {
         children: [
           Semantics(
             header: true,
-            child: Text(title, style: Theme.of(context).textTheme.titleMedium),
+            child: Text(
+              title,
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+            ),
           ),
           if (help != null) ...[const SizedBox(height: 4), Text(help)],
           const SizedBox(height: 7),

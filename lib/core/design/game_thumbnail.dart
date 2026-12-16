@@ -573,3 +573,29 @@ class _PopOutArtState extends State<PopOutArt> {
 /// Shared-art flights follow an arc, like an object being carried.
 RectTween artHeroArc(Rect? begin, Rect? end) =>
     MaterialRectArcTween(begin: begin, end: end);
+
+/// The banner at the top of a game's setup page: the game's art on its own
+/// skill colour, flying in from the card it was chosen from.
+class GameSetupBanner extends StatelessWidget {
+  const GameSetupBanner({super.key, required this.game});
+
+  final GameDefinition game;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    height: 160,
+    decoration: BoxDecoration(
+      color: GameThumbnail.background(game),
+      borderRadius: BorderRadius.circular(28),
+    ),
+    alignment: Alignment.center,
+    child: AspectRatio(
+      aspectRatio: 1,
+      child: Hero(
+        tag: 'art-${game.id}',
+        createRectTween: artHeroArc,
+        child: PopOutArt(game: game, radius: 0, lift: 18),
+      ),
+    ),
+  );
+}

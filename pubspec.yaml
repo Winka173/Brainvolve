@@ -48,6 +48,12 @@ flutter:
     - assets/art/skills/
     - assets/art/games/
     - assets/art/subjects/
+    - assets/art/brand/
+    - assets/art/brand/badges/
+    - assets/art/brand/levels/
+    - assets/art/brand/empty/
+    - assets/art/brand/welcome/
+    - assets/art/brand/streak/
     - assets/rive/
   fonts:
     - family: Lexend

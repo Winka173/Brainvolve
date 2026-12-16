@@ -669,7 +669,6 @@ class _QuickAdditionScreenState
               if (_invalid) setState(() => _invalid = false);
             },
             decoration: InputDecoration(
-              border: const OutlineInputBorder(),
               labelText: copy.addAnswer,
               errorText: _invalid ? copy.addInvalid : null,
             ),

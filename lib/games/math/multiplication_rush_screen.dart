@@ -148,7 +148,6 @@ class _MultiplicationBoardState extends State<_MultiplicationBoard> {
             decoration: InputDecoration(
               labelText: copy.multiplicationInput,
               floatingLabelBehavior: FloatingLabelBehavior.always,
-              border: const OutlineInputBorder(),
             ),
             inputFormatters: [
               TextInputFormatter.withFunction(

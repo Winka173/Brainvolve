@@ -743,7 +743,6 @@ class _LogicGridScreenState
       decoration: InputDecoration(
         label: ExcludeSemantics(child: Text(label)),
         isDense: true,
-        border: const OutlineInputBorder(),
         floatingLabelBehavior: FloatingLabelBehavior.always,
       ),
       child: DropdownButtonHideUnderline(

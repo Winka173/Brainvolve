@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 
 import '../l10n/generated/app_localizations.dart';
 import '../core/design/motion.dart';
@@ -36,6 +37,7 @@ class _PrimaryNavigationState extends State<PrimaryNavigation> {
   /// Choosing a tab plays its icon; choosing the open tab again bounces it
   /// and scrolls that page back to the top.
   void _select(int index) => setState(() {
+    HapticFeedback.selectionClick();
     if (_selected.index == index) {
       scrollToTopTick.value++;
     } else {
@@ -67,7 +69,7 @@ class _PrimaryNavigationState extends State<PrimaryNavigation> {
       (Icons.insights_outlined, Icons.insights_rounded, copy.navInsights),
       (Icons.route_outlined, Icons.route_rounded, copy.journeyTitle),
     ];
-    final page = AnimatedSwitcher(
+    final switcher = AnimatedSwitcher(
       duration: Motion.of(context, MotionToken.slowEffects),
       switchInCurve: MotionToken.slowEffects.curve,
       switchOutCurve: Curves.easeIn,
@@ -88,6 +90,17 @@ class _PrimaryNavigationState extends State<PrimaryNavigation> {
           _Destination.journey => widget.journey(),
         },
       ),
+    );
+    // Swipe sideways on empty ground to move to the next or previous tab.
+    final page = GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onHorizontalDragEnd: (d) {
+        final v = d.primaryVelocity ?? 0;
+        if (v.abs() < 700) return;
+        final next = _selected.index + (v < 0 ? 1 : -1);
+        if (next >= 0 && next < _Destination.values.length) _select(next);
+      },
+      child: switcher,
     );
     return PopScope(
       canPop: _selected == _Destination.home,
@@ -133,27 +146,55 @@ class _PrimaryNavigationState extends State<PrimaryNavigation> {
                 child: AnimatedSize(
                   duration: Motion.of(context, MotionToken.fastSpatial),
                   curve: Motion.curve(context, MotionToken.fastSpatial),
-                  child: NavigationBar(
-                    height: _compact ? 62 : null,
-                    animationDuration: Motion.of(context, MotionToken.effects),
-                    selectedIndex: _selected.index,
-                    onDestinationSelected: _select,
-                    labelBehavior:
-                        _compact || MediaQuery.sizeOf(context).width < 350
-                        ? NavigationDestinationLabelBehavior.onlyShowSelected
-                        : NavigationDestinationLabelBehavior.alwaysShow,
-                    destinations: [
-                      for (final (i, (icon, selected, label)) in items.indexed)
-                        NavigationDestination(
-                          icon: Icon(icon),
-                          selectedIcon: _NavIcon(
-                            index: i,
-                            tick: _taps,
-                            child: Icon(selected),
-                          ),
-                          label: label,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.surfaceContainerLowest,
+                      borderRadius: const BorderRadius.vertical(
+                        top: Radius.circular(28),
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: .07),
+                          blurRadius: 20,
+                          offset: const Offset(0, -4),
                         ),
-                    ],
+                      ],
+                    ),
+                    child: ClipRRect(
+                      borderRadius: const BorderRadius.vertical(
+                        top: Radius.circular(28),
+                      ),
+                      child: NavigationBar(
+                        backgroundColor: Colors.transparent,
+                        height: _compact ? 62 : null,
+                        animationDuration: Motion.of(
+                          context,
+                          MotionToken.effects,
+                        ),
+                        selectedIndex: _selected.index,
+                        onDestinationSelected: _select,
+                        labelBehavior:
+                            _compact || MediaQuery.sizeOf(context).width < 350
+                            ? NavigationDestinationLabelBehavior
+                                  .onlyShowSelected
+                            : NavigationDestinationLabelBehavior.alwaysShow,
+                        destinations: [
+                          for (final (i, (icon, selected, label))
+                              in items.indexed)
+                            NavigationDestination(
+                              icon: Icon(icon),
+                              selectedIcon: _NavIcon(
+                                index: i,
+                                tick: _taps,
+                                child: Icon(selected),
+                              ),
+                              label: label,
+                            ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),

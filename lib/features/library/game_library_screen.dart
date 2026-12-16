@@ -7,6 +7,7 @@ import '../../core/design/game_icons.dart';
 import '../../games/framework/game_definition.dart';
 import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../core/design/bv_kit.dart';
 import '../../core/design/game_thumbnail.dart';
 import '../../core/design/skill_palette.dart';
 import '../purchases/paywall_screen.dart';
@@ -125,31 +126,27 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
   ).push(MaterialPageRoute<void>(builder: (_) => widget.openGame(game)));
 
   Future<void> _chooseSkill(AppLocalizations copy) async {
-    final choice = await showModalBottomSheet<(SkillAxis?,)>(
-      context: context,
-      isScrollControlled: true,
-      builder: (context) => SafeArea(
-        child: FractionallySizedBox(
-          heightFactor: .80,
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(14, 12, 14, 22),
-            children: [
-              ListTile(
-                title: Text(copy.gameAllSkills),
-                selected: _skill == null,
-                leading: const Icon(Icons.apps_rounded),
-                onTap: () => Navigator.of(context).pop((null,)),
-              ),
-              for (final skill in SkillAxis.values)
-                ListTile(
-                  title: Text(skill.label(copy)),
-                  selected: _skill == skill,
-                  leading: Icon(skill.icon),
-                  onTap: () => Navigator.of(context).pop((skill,)),
-                ),
-            ],
+    final brightness = Theme.of(context).brightness;
+    final choice = await showBvSheet<(SkillAxis?,)>(
+      context,
+      title: copy.gameAllSkills,
+      builder: (sheet) => Column(
+        children: [
+          BvSheetOption(
+            icon: Icons.apps_rounded,
+            label: copy.gameAllSkills,
+            selected: _skill == null,
+            onTap: () => Navigator.of(sheet).pop((null,)),
           ),
-        ),
+          for (final skill in SkillAxis.values)
+            BvSheetOption(
+              icon: skill.icon,
+              label: skill.label(copy),
+              color: skill.colors(brightness).glow,
+              selected: _skill == skill,
+              onTap: () => Navigator.of(sheet).pop((skill,)),
+            ),
+        ],
       ),
     );
     if (mounted && choice != null) setState(() => _skill = choice.$1);
@@ -218,10 +215,12 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
       color: tint ?? Theme.of(context).scaffoldBackgroundColor,
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: AppBar(
-          title: Text(copy.gameLibrary, key: _shelfKey),
-          backgroundColor: Colors.transparent,
-        ),
+        appBar: (ModalRoute.of(context)?.canPop ?? false)
+            ? AppBar(
+                title: Text(copy.gameLibrary, key: _shelfKey),
+                backgroundColor: Colors.transparent,
+              )
+            : null,
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
@@ -233,6 +232,11 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                     controller: controller,
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
                     children: [
+                      if (!(ModalRoute.of(context)?.canPop ?? false))
+                        KeyedSubtree(
+                          key: _shelfKey,
+                          child: BvPageHeader(title: copy.gameLibrary),
+                        ),
                       TextField(
                         controller: _query,
                         onChanged: (_) => setState(() {}),
@@ -240,7 +244,6 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                         decoration: InputDecoration(
                           labelText: copy.gameSearch,
                           prefixIcon: const Icon(Icons.search_rounded),
-                          border: const OutlineInputBorder(),
                           suffixIcon: _query.text.isEmpty
                               ? null
                               : IconButton(
@@ -297,25 +300,43 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                               style: Theme.of(context).textTheme.titleMedium,
                             ),
                           ),
-                          PopupMenuButton<_LibrarySort>(
+                          IconButton.filledTonal(
                             tooltip: copy.librarySort,
                             icon: const Icon(Icons.sort_rounded),
-                            initialValue: _sort,
-                            onSelected: (sort) => setState(() => _sort = sort),
-                            itemBuilder: (_) => [
-                              PopupMenuItem(
-                                value: _LibrarySort.catalog,
-                                child: Text(copy.librarySortSkill),
+                            onPressed: () => showBvSheet<void>(
+                              context,
+                              title: copy.librarySort,
+                              builder: (sheet) => Column(
+                                children: [
+                                  for (final (value, label, icon) in [
+                                    (
+                                      _LibrarySort.catalog,
+                                      copy.librarySortSkill,
+                                      Icons.category_rounded,
+                                    ),
+                                    (
+                                      _LibrarySort.name,
+                                      copy.librarySortName,
+                                      Icons.sort_by_alpha_rounded,
+                                    ),
+                                    (
+                                      _LibrarySort.recent,
+                                      copy.librarySortRecent,
+                                      Icons.history_rounded,
+                                    ),
+                                  ])
+                                    BvSheetOption(
+                                      icon: icon,
+                                      label: label,
+                                      selected: _sort == value,
+                                      onTap: () {
+                                        Navigator.of(sheet).pop();
+                                        setState(() => _sort = value);
+                                      },
+                                    ),
+                                ],
                               ),
-                              PopupMenuItem(
-                                value: _LibrarySort.name,
-                                child: Text(copy.librarySortName),
-                              ),
-                              PopupMenuItem(
-                                value: _LibrarySort.recent,
-                                child: Text(copy.librarySortRecent),
-                              ),
-                            ],
+                            ),
                           ),
                         ],
                       ),
@@ -323,9 +344,14 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                       if (games.isEmpty) ...[
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 16),
-                          child: Semantics(
-                            liveRegion: true,
-                            child: Text(copy.gameSearchEmpty),
+                          child: Column(
+                            children: [
+                              const BrandArt('empty/search', size: 140),
+                              Semantics(
+                                liveRegion: true,
+                                child: Text(copy.gameSearchEmpty),
+                              ),
+                            ],
                           ),
                         ),
                         Align(

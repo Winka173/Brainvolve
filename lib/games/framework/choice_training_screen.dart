@@ -566,22 +566,7 @@ class _ChoiceTrainingScreenState<
       if (game != null) ...[
         // The square art sits on its own skill colour, so the banner never
         // crops it.
-        Container(
-          height: 160,
-          decoration: BoxDecoration(
-            color: GameThumbnail.background(game),
-            borderRadius: BorderRadius.circular(24),
-          ),
-          alignment: Alignment.center,
-          child: AspectRatio(
-            aspectRatio: 1,
-            child: Hero(
-              tag: 'art-${game.id}',
-              createRectTween: artHeroArc,
-              child: PopOutArt(game: game, radius: 0, lift: 18),
-            ),
-          ),
-        ),
+        GameSetupBanner(game: game),
         const SizedBox(height: 16),
       ],
       Text(widget.introduction, style: Theme.of(context).textTheme.titleLarge),

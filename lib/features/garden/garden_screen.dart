@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/design/bv_kit.dart';
+
 import '../../l10n/generated/app_localizations.dart';
 import 'garden_art.dart';
 import 'garden_layout.dart';
@@ -468,7 +470,12 @@ class _GardenScreenState extends State<GardenScreen> {
         if (saved.layout.placements.isEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 8),
-            child: Text(copy.gardenEmpty),
+            child: Column(
+              children: [
+                const BrandArt('empty/garden', size: 130),
+                Text(copy.gardenEmpty),
+              ],
+            ),
           ),
         for (final placed in saved.layout.placements)
           ListTile(
