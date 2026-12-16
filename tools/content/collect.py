@@ -36,8 +36,11 @@ def three(field):
     return items if len(items) == 3 and all(items) else None
 
 
+PRIOR = set()
+
+
 def check_choice(text, log, extra=None):
-    out, seen = [], set()
+    out, seen = [], set(PRIOR)
     for line in lines(text):
         parts = [p.strip() for p in line.split("|")]
         ok = len(parts) == 3 and all(parts) and three(parts[2]) and clean_marks(line)
@@ -55,7 +58,7 @@ def check_choice(text, log, extra=None):
 
 
 def check_pairs(text, log, low=2, high=3):
-    out, seen = [], set()
+    out, seen = [], set(PRIOR)
     for line in lines(text):
         words = [w.strip() for w in line.split(",")]
         if low <= len(words) <= high and all(words) and not (set(words) & seen) \
@@ -68,7 +71,7 @@ def check_pairs(text, log, low=2, high=3):
 
 
 def check_groups(text, log):
-    out, names = [], set()
+    out, names = [], set(PRIOR)
     for block in text.strip().split("\n\n"):
         rows = lines(block)
         words, ok = [], len(rows) == 4
@@ -90,7 +93,7 @@ def check_groups(text, log):
 
 
 def check_passages(text, log, evidence=False):
-    out, seen, block = [], set(), []
+    out, seen, block = [], set(PRIOR), []
     passage = None
     def flush():
         if passage and len(block) >= 2:
@@ -123,7 +126,7 @@ def check_sentences(text, log):
         base = sorted(orders[0])
         ok = 3 <= len(orders[0]) <= 6 and len(set(orders[0])) == len(orders[0]) \
             and all(sorted(o) == base for o in orders) and all(all(o) for o in orders)
-        (out if ok and line not in out else log).append(line)
+        (out if ok and line not in out and line not in PRIOR else log).append(line)
     return out
 
 
@@ -132,7 +135,7 @@ def check_brevity(text, log):
     for line in lines(text):
         words = line.split(" ")
         marked = [w for w in words if w.startswith("*")]
-        ok = 4 <= len(words) <= 12 and len(marked) == 1 and len(marked[0]) > 1 and line not in out
+        ok = 4 <= len(words) <= 12 and len(marked) == 1 and len(marked[0]) > 1 and line not in out and line not in PRIOR
         (out if ok else log).append(line)
     return out
 
@@ -171,7 +174,7 @@ def check_associations(text, log):
 
 
 def check_words(text, log):
-    seen, out = set(), []
+    seen, out = set(PRIOR), []
     for w in text.split():
         if all(unicodedata.category(c)[0] in "LM" for c in w) and w not in seen:
             seen.add(w); out.append(w)
@@ -204,17 +207,40 @@ CHECKS = {
 }
 
 
+def prior(code, key):
+    """Identifiers already used by the app's English or Vietnamese text."""
+    found = set()
+    for path in (JOBS / code).glob(f"*/existing_{key}.txt"):
+        text = nfc(path.read_text(encoding="utf-8"))
+        if key == "words":
+            found.update(text.split())
+        elif key == "groups":
+            for block in text.strip().split(chr(10) * 2):
+                rows = lines(block)
+                found.add(tuple(sorted(r.split(":", 1)[0].strip() for r in rows)))
+        elif key in ("synonyms", "antonyms"):
+            for line in lines(text):
+                found.update(w.strip() for w in line.split(","))
+        elif key in ("sentences", "brevity"):
+            found.update(lines(text))
+        else:
+            found.update(l.split("|")[0].strip() for l in lines(text))
+    return found
+
+
 def collect(code, copy=True):
     src = JOBS / code
     files = {}
     for path in src.glob("*/*.txt"):
-        if path.name in ("prompt.txt", "detective_en.txt"):
+        if path.name in ("prompt.txt", "detective_en.txt") or path.name.startswith(("existing_", "dropped_")):
             continue
         key = path.stem.split("_")[0] if path.stem.startswith(("groups", "stories")) else path.stem
         files.setdefault(key, []).append(nfc(path.read_text(encoding="utf-8")))
     report = []
     for key, texts in sorted(files.items()):
         log = []
+        PRIOR.clear()
+        PRIOR.update(prior(code, key))
         if key == "groups":
             items = check_groups("\n\n".join(t.strip() for t in texts), log)
             body, count = "\n\n".join(items), len(items)
