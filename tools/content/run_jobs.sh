@@ -12,7 +12,10 @@ run() {
   cd "$dir" || return
   [ -f done ] && return
   ( set -o noclobber; echo "$$" > running ) 2>/dev/null || return
-  "$C" exec --skip-git-repo-check --sandbox workspace-write - < prompt.txt > codex.log 2>&1
+  local effort=medium
+  case "$dir" in *l10n-jobs*) effort=low ;; esac
+  "$C" exec -c project_doc_max_bytes=0 -c model_reasoning_effort=$effort --skip-git-repo-check --sandbox workspace-write - < prompt.txt > codex.log 2>&1
+  if grep -qE "out of credits|usage limit" codex.log; then rm -f running; echo "no credits: $dir"; return; fi
   echo "$(date +%H:%M) done" > done
   rm -f running
   echo "finished $dir"

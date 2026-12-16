@@ -11,6 +11,26 @@ import 'package:flutter_test/flutter_test.dart';
 /// a small phone at 150% text without layout errors (Arabic and Urdu run
 /// right to left).
 void main() {
+  test('devices in an untranslated language get English', () {
+    const supported = AppLocalizations.supportedLocales;
+    expect(
+      resolveAppLocale(const [Locale('xx')], supported),
+      const Locale('en'),
+    );
+    expect(resolveAppLocale(null, supported), const Locale('en'));
+    expect(
+      resolveAppLocale(const [
+        Locale('xx'),
+        Locale('de'),
+      ], supported).languageCode,
+      'de',
+    );
+    expect(
+      resolveAppLocale(const [Locale('pt', 'BR')], supported).languageCode,
+      'pt',
+    );
+  });
+
   final languages = [
     for (final language in AppLanguage.values)
       if (language.locale != null &&

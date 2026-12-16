@@ -503,6 +503,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
         locale: settings.language.locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
+        localeListResolutionCallback: resolveAppLocale,
         theme: cogniviaTheme(
           Brightness.light,
           readable: readableFont.value,
@@ -1395,4 +1396,16 @@ class _BrandMark extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The device's first language that has a translation, otherwise English
+/// (Flutter would otherwise fall back to the first supported locale).
+Locale resolveAppLocale(List<Locale>? preferred, Iterable<Locale> supported) {
+  final wanted = preferred ?? const <Locale>[];
+  final known = wanted.any(
+    (p) => supported.any((s) => s.languageCode == p.languageCode),
+  );
+  return known
+      ? basicLocaleListResolution(wanted, supported)
+      : const Locale('en');
 }
