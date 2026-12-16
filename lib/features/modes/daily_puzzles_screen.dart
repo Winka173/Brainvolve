@@ -25,6 +25,33 @@ const dailyPuzzleGames = [
   GameDefinition.miniCrossword,
 ];
 
+/// Games that take turns as the puzzle of the week.
+const weeklyPuzzleGames = [
+  GameDefinition.themeSearch,
+  GameDefinition.kenKen,
+  GameDefinition.starBattle,
+  GameDefinition.skyscrapers,
+  GameDefinition.akari,
+];
+
+/// Monday of the week containing [day].
+DateTime weekStart(DateTime day) =>
+    DateTime(day.year, day.month, day.day - (day.weekday - 1));
+
+/// This week's game and its shared seed (the same all week for everyone).
+(GameDefinition, int) weeklyPuzzle(DateTime day) {
+  final monday = weekStart(day);
+  final week =
+      DateTime.utc(
+        monday.year,
+        monday.month,
+        monday.day,
+      ).difference(DateTime.utc(2026)).inDays ~/
+      7;
+  final game = weeklyPuzzleGames[week % weeklyPuzzleGames.length];
+  return (game, 1 + (dailySeed(monday, game) * 7 + 3) % SeededRandom.maxSeed);
+}
+
 /// Per-game scores from history, newest first.
 typedef GameScores = Future<List<int>> Function(GameDefinition game);
 
@@ -93,6 +120,7 @@ class _DailyPuzzlesScreenState extends State<DailyPuzzlesScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
+                _WeeklyCard(today: today, open: widget.open),
                 for (final game in dailyPuzzleGames)
                   _GameCard(
                     game: game,
@@ -181,6 +209,41 @@ class _GameCard extends StatelessWidget {
                     );
                   }(),
               ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _WeeklyCard extends StatelessWidget {
+  const _WeeklyCard({required this.today, required this.open});
+
+  final DateTime today;
+  final void Function(BuildContext context, GameDefinition game, int seed) open;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final (game, seed) = weeklyPuzzle(today);
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              copy.weeklyPuzzleTitle,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 4),
+            Text(copy.weeklyPuzzleBody(game.title(copy))),
+            const SizedBox(height: 10),
+            FilledButton(
+              onPressed: () => open(context, game, seed),
+              child: Text(copy.weeklyPuzzlePlay),
             ),
           ],
         ),

@@ -1,1 +1,3 @@
-{"premiumFreeThisWeek": {"en": "Free this week", "vi": "Miễn phí tuần này"}, "premiumTryWeekly": {"en": "Try premium free: {game} is open to everyone this week.", "vi": "Chơi thử premium miễn phí: tuần này ai cũng chơi được {game}.", "meta": {"placeholders": {"game": {"type": "String"}}}}}
+{"weeklyPuzzleTitle":{"en":"Puzzle of the week","vi":"Câu đố của tuần"},
+"weeklyPuzzleBody":{"en":"{game}: the same puzzle for everyone from Monday to Sunday.","vi":"{game}: cùng một đề cho mọi người từ thứ hai tới chủ nhật.","args":["game"],"types":{"game":"String"}},
+"weeklyPuzzlePlay":{"en":"Play this week's puzzle","vi":"Chơi câu đố của tuần"}}

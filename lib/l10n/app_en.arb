@@ -12517,5 +12517,15 @@
   "skillAboutProblemSolving": "These games ask you to plan a few moves ahead and find a route to the goal.",
   "skillAboutPatterns": "These games ask you to spot the rule behind a sequence, a rhythm or a picture and continue it.",
   "skillAboutMultitasking": "These games ask you to keep track of more than one thing at once and switch between them.",
-  "skillAboutNote": "Scores show how you play these games. They are not a medical or IQ measure."
+  "skillAboutNote": "Scores show how you play these games. They are not a medical or IQ measure.",
+  "weeklyPuzzleTitle": "Puzzle of the week",
+  "weeklyPuzzleBody": "{game}: the same puzzle for everyone from Monday to Sunday.",
+  "@weeklyPuzzleBody": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "weeklyPuzzlePlay": "Play this week's puzzle"
 }

@@ -10,6 +10,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('the weekly puzzle stays the same Monday to Sunday', () {
+    final monday = DateTime(2026, 12, 14);
+    final week = weeklyPuzzle(monday);
+    for (var d = 1; d < 7; d++) {
+      expect(weeklyPuzzle(monday.add(Duration(days: d))), week);
+    }
+    final next = weeklyPuzzle(monday.add(const Duration(days: 7)));
+    expect(next.$1, isNot(week.$1));
+    expect(week.$2, inInclusiveRange(1, SeededRandom.maxSeed));
+  });
+
   test('daily seeds are stable per day and game, and in range', () {
     final day = DateTime(2026, 12, 16);
     for (final game in dailyPuzzleGames) {

@@ -3865,5 +3865,8 @@
   "skillAboutProblemSolving": "Các trò này yêu cầu bạn tính trước vài nước đi và tìm đường tới đích.",
   "skillAboutPatterns": "Các trò này yêu cầu bạn tìm ra quy luật sau một chuỗi, một nhịp hay một hình ảnh rồi tiếp tục nó.",
   "skillAboutMultitasking": "Các trò này yêu cầu bạn theo dõi nhiều thứ cùng lúc và chuyển qua lại giữa chúng.",
-  "skillAboutNote": "Điểm cho biết bạn chơi các trò này thế nào. Đây không phải thước đo y khoa hay IQ."
+  "skillAboutNote": "Điểm cho biết bạn chơi các trò này thế nào. Đây không phải thước đo y khoa hay IQ.",
+  "weeklyPuzzleTitle": "Câu đố của tuần",
+  "weeklyPuzzleBody": "{game}: cùng một đề cho mọi người từ thứ hai tới chủ nhật.",
+  "weeklyPuzzlePlay": "Chơi câu đố của tuần"
 }
