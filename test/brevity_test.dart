@@ -13,7 +13,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('every sentence marks exactly one removable word', () {
-    for (final lines in [brevityEnglish, brevityVietnamese]) {
+    for (final lines in [
+      for (final l in WordLanguage.values) BrevityDeck.content(l),
+    ]) {
       expect(lines.length, greaterThanOrEqualTo(BrevityTier.advanced.rounds));
       expect(lines.toSet(), hasLength(lines.length));
       for (final line in lines) {

@@ -1,6 +1,7 @@
 import '../framework/choice_run.dart';
 import '../framework/seeded_random.dart';
 import 'brevity_content.dart';
+import 'brevity_more.dart';
 import 'word_builder_rules.dart';
 
 /// Brevity: tap the one word a sentence does not need.
@@ -43,14 +44,16 @@ final class BrevityDeck {
     : items = List.unmodifiable([BrevityItem.parse(content(language).first)]);
 
   static const gameId = 'LAN19';
-  static const generatorVersion = 1;
+  static const generatorVersion = 2;
   static const maxSeed = SeededRandom.maxSeed;
 
   final WordLanguage language;
   final List<BrevityItem> items;
 
   static List<String> content(WordLanguage language) =>
-      language == WordLanguage.english ? brevityEnglish : brevityVietnamese;
+      language == WordLanguage.english
+      ? const [...brevityEnglish, ...brevityMoreEnglish]
+      : const [...brevityVietnamese, ...brevityMoreVietnamese];
 
   static List<BrevityItem> _generate(
     int seed,

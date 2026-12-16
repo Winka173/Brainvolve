@@ -1775,7 +1775,7 @@
       "expansion": true,
       "source": "lib/games/language/brevity_screen.dart",
       "evidence": "GAME_REGISTRY.md#lan19-brevity",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "scoreVersion": 1,
       "proceduralDecksValidated": 3000
     },
