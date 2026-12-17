@@ -84,7 +84,7 @@ def check_groups(text, log):
             ok = ok and len(items) == 4 and all(0 < len(w) <= 14 for w in items) and name.strip()
             words += items
         key = tuple(sorted(r.split(":", 1)[0].strip() for r in rows))
-        if ok and len(set(words)) == 16 and key not in names and clean_marks(block):
+        if ok and len({w.lower() for w in words}) == 16 and key not in names and clean_marks(block):
             names.add(key)
             out.append("\n".join(rows))
         else:
@@ -160,18 +160,31 @@ def check_stories(text, log):
 
 
 def check_associations(text, log):
-    out, current, words, answers = [], None, set(), set()
+    """Keeps one header per relation; words and answers stay unique per
+    relation even when several files repeat the same header."""
+    sections, order, current, header = {}, [], None, {}
     for line in lines(text):
         if line.startswith("@"):
             current = line.split(":", 1)[0]
-            words, answers = set(), set()
-            out.append(line)
+            if current not in sections:
+                sections[current] = ([], {w.lower() for w in PRIOR}, set())
+                header[current] = line
+                order.append(current)
             continue
         parts = [p.strip() for p in line.split("|")]
-        if current and len(parts) == 2 and all(parts) and parts[0] not in words and parts[1] not in answers:
-            words.add(parts[0]); answers.add(parts[1]); out.append(line)
-        else:
+        if current is None or len(parts) != 2 or not all(parts):
             log.append(line)
+            continue
+        facts, words, answers = sections[current]
+        w, a = parts[0].lower(), parts[1].lower()
+        if w in words or a in answers or w in answers or a in words:
+            log.append(line)
+            continue
+        words.add(w); answers.add(a); facts.append(line)
+    out = []
+    for key in order:
+        out.append(header[key])
+        out.extend(sections[key][0])
     return out
 
 

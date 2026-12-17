@@ -1,0 +1,130 @@
+@young: jest młodym osobnikiem
+cielę | krowa
+jagnię | owca
+koźlę | koza
+źrebię | koń
+prosię | świnia
+szczenię | pies
+kocię | kot
+lwiątko | lew
+tygrysiątko | tygrys
+lisiątko | lis
+wilczek | wilk
+niedźwiadek | niedźwiedź
+słoniątko | słoń
+gąsiątko | gęś
+kaczątko | kaczka
+kurczę | kura
+indyczę | indyk
+orlę | orzeł
+sowiątko | sowa
+bocianię | bocian
+żubrzątko | żubr
+oślę | osioł
+króliczę | królik
+łabędziątko | łabędź
+sarniątko | sarna
+@home: mieszka w
+kret | kretowisko
+bóbr | żeremie
+mrówka | mrowisko
+pszczoła miodna | ul
+kura | kurnik
+krowa | obora
+koń | stajnia
+owca | owczarnia
+świnia | chlew
+gołąb domowy | gołębnik
+chomik domowy | klatka
+złota rybka | akwarium
+błazenek | ukwiał
+wiewiórka | dziupla
+lis | nora
+błotniarka | staw
+dorsz | morze
+szczupak | jezioro
+salamandra plamista | las liściasty
+wielbłąd jednogarbny | pustynia
+renifer | tundra
+jaguar | las tropikalny
+kozica | wysokie góry
+mewa srebrzysta | wybrzeże
+skowronek | pole
+@use: służy do
+nożyczki | cięcie papieru
+czajnik | gotowanie wody
+miotła | zamiatanie podłogi
+tarka | ścieranie sera
+grzebień | rozczesywanie włosów
+żelazko | prasowanie ubrań
+suszarka | suszenie włosów
+termos | utrzymywanie temperatury napoju
+otwieracz | otwieranie butelek
+dziurkacz | robienie otworów w kartkach
+zszywacz | spinanie kartek zszywkami
+linijka | rysowanie prostych linii
+cyrkiel | rysowanie okręgów
+kątomierz | mierzenie kątów
+termometr | mierzenie temperatury
+waga | ważenie produktów
+stoper | mierzenie czasu biegu
+durszlak | odcedzanie makaronu
+wałek | wałkowanie ciasta
+konewka | podlewanie kwiatów
+grabie | zgrabianie liści
+śrubokręt | dokręcanie śrub
+szczotka | czyszczenie butów
+gumka | ścieranie śladów ołówka
+lupa | powiększanie obrazu
+@source: powstaje z
+ser | mleko
+mąka pszenna | pszenica
+sok jabłkowy | jabłka
+dżem truskawkowy | truskawki
+powidła śliwkowe | śliwki
+marmolada pomarańczowa | pomarańcze
+rodzynki | winogrona
+olej rzepakowy | rzepak
+oliwa | oliwki
+masło orzechowe | orzeszki ziemne
+kakao w proszku | ziarna kakaowca
+syrop klonowy | sok z klonu
+płatki owsiane | owies
+kasza gryczana | gryka
+cukier buraczany | buraki cukrowe
+przecier malinowy | maliny
+popcorn | ziarna kukurydzy
+włóczka wełniana | wełna
+tkanina lniana | len
+tkanina bawełniana | bawełna
+deska sosnowa | drewno sosnowe
+świeca woskowa | wosk
+cegła ceramiczna | glina
+torebka papierowa | papier
+słoik szklany | szkło
+@work: pracuje w
+piekarz | piekarnia
+cukiernik | cukiernia
+bibliotekarz | biblioteka
+archiwista | archiwum
+farmaceuta | apteka
+weterynarz | lecznica dla zwierząt
+dentysta | gabinet dentystyczny
+chirurg | szpital
+kelner | restauracja
+barista | kawiarnia
+fryzjer | salon fryzjerski
+szewc | zakład szewski
+zegarmistrz | pracownia zegarmistrzowska
+mechanik samochodowy | warsztat samochodowy
+stolarz | stolarnia
+pszczelarz | pasieka
+ogrodnik | ogród
+florysta | kwiaciarnia
+aktor | teatr
+kustosz | muzeum
+instruktor pływania | pływalnia
+trener gimnastyki | sala gimnastyczna
+nauczyciel | szkoła
+recepcjonista | hotel
+lektor radiowy | studio radiowe

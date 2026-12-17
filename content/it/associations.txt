@@ -1,0 +1,130 @@
+@young: è il piccolo di
+pulcino | gallina
+anatroccolo | anatra
+paperotto | oca
+pulcino di tacchino | tacchina
+cignetto | cigno
+gufetto | gufo
+piccioncino | piccione
+aquilotto | aquila
+passerotto | passero
+rondinotto | rondine
+orsacchiotto | orso
+lupacchiotto | lupo
+leoncino | leone
+tigrotto | tigre
+elefantino | elefante
+cerbiatto | cervo
+agnello | pecora
+capretto | capra
+vitello | mucca
+puledro | cavalla
+asinello | asina
+porcellino | scrofa
+coniglietto | coniglio
+girino | rana
+avannotto di trota | trota
+@home: vive in
+scoiattolo rosso | bosco di conifere
+marmotta | prateria alpina
+talpa | galleria sotterranea
+cammello a due gobbe | deserto freddo
+bradipo | chioma della foresta tropicale
+suricato | savana arida
+tricheco | costa artica
+iguana marina | costa rocciosa
+murena | fessura di una scogliera sommersa
+corallo | barriera corallina
+cozza | grappolo fissato agli scogli
+paguro | conchiglia vuota
+lombrico | terreno umido
+castoro | tana con ingresso sott’acqua
+cavalluccio marino | prateria di posidonia
+pesce pagliaccio | anemone di mare
+verme delle mele | interno di una mela
+barbo | corso d’acqua dolce
+tonno rosso | mare aperto
+carpa | stagno
+lucertola muraiola | fessura di un muro
+picchio rosso | nido scavato nel legno
+termite | termitaio
+ape da miele | alveare
+formica | formicaio
+@use: si usa per
+colino | filtrare il tè sfuso
+scolapasta | scolare la pasta
+grattugia | grattugiare il formaggio
+mestolo | servire la minestra
+frusta | montare la panna
+imbuto | travasare liquidi
+mattarello | stendere la sfoglia
+pelapatate | sbucciare le patate
+cavatappi | estrarre un tappo di sughero
+schiaccianoci | rompere il guscio delle noci
+temperino | fare la punta alla matita
+spillatrice | unire fogli con punti metallici
+righello | tracciare linee dritte
+compasso | tracciare circonferenze
+gomma | cancellare segni a matita
+timbro | imprimere un contrassegno
+macchina da cucire | fare una cucitura
+ditale | proteggere il dito mentre si cuce
+innaffiatoio | bagnare le piante
+rastrello | radunare le foglie sul prato
+paletta | raccogliere la polvere spazzata
+zerbino | pulire le suole delle scarpe
+guinzaglio | condurre il cane a passeggio
+binocolo | osservare oggetti lontani
+clessidra | misurare intervalli con la sabbia
+@source: si ricava da
+farina di ceci | ceci secchi
+semola | grano duro
+polenta | farina di mais
+caffè macinato | chicchi di caffè tostati
+cacao in polvere | fave di cacao
+paprica | peperoni essiccati
+tahina | semi di sesamo
+tofu | latte di soia
+olio extravergine | olive
+succo di pera | pere
+spremuta d’arancia | arance
+olio di girasole | semi di girasole
+uvetta | uva essiccata
+marmellata di limoni | limoni
+pomodori pelati | pomodori
+granella di nocciole | nocciole
+zucchero di canna | canna da zucchero
+panna | latte
+ricotta | siero di latte
+filo di seta | bozzoli del baco da seta
+lino tessile | steli di lino
+feltro di lana | fibre di lana
+sughero | corteccia della quercia da sughero
+segatura | legno
+miele | nettare dei fiori
+@work: lavora in
+bibliotecario | biblioteca
+farmacista | farmacia
+calzolaio | bottega di riparazione delle scarpe
+fornaio | panificio
+pasticciere | pasticceria
+gelataio | gelateria
+fiorista | negozio di fiori
+meccanico | officina
+benzinaio | distributore di carburante
+bagnino | stabilimento balneare
+bancario | filiale di banca
+receptionist | albergo
+bigliettaio | biglietteria
+cuoco | cucina di un ristorante
+pizzaiolo | pizzeria
+falegname | falegnameria
+sarto | sartoria
+orafo | laboratorio orafo
+tipografo | tipografia
+dentista | studio odontoiatrico
+pediatra | ambulatorio pediatrico
+ottico | negozio di ottica
+maestra | scuola primaria
+ceramista | laboratorio di ceramica
+apicoltore | apiario

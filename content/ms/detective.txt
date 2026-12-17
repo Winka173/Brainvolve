@@ -1,0 +1,272 @@
+The orchid label	Label orkid
+A greenhouse volunteer moved an orchid to the mist bench and left the name card behind. The staff need to know who moved it before they update the watering log.	Seorang sukarelawan di rumah hijau memindahkan orkid ke meja pengabusan dan tertinggal kad nama orkid itu. Petugas perlu tahu siapa yang memindahkannya sebelum mengemas kini rekod siraman.
+Entry	Laluan masuk
+East door	Pintu timur
+West door	Pintu barat
+Carrier	Bekas angkut
+Tray	Dulang
+Basket	Bakul
+Token	Token
+Cedar	Kayu cedar
+Pine	Kayu pain
+Door log	Rekod pintu masuk
+The mover came through the east door.	Orang yang memindahkan orkid itu masuk melalui pintu timur.
+Bench attendant	Penjaga meja
+The orchid arrived on a tray.	Orkid itu dibawa di atas dulang.
+Checked tag	Tag yang disemak
+The mover checked in with a cedar token.	Orang yang memindahkan orkid itu mendaftar masuk dengan token kayu cedar.
+A shifted atlas	Atlas tersalah tempat
+An atlas intended for the print table reached the reading alcove. The librarian is tracing the handoff to correct the next delivery.	Atlas yang sepatutnya dihantar ke meja cetak sampai ke sudut bacaan. Pustakawan sedang menjejaki serahan itu supaya penghantaran seterusnya sampai ke tempat yang betul.
+Pickup	Tempat ambil
+Oak desk	Meja kayu oak
+Return shelf	Rak pemulangan
+Slip	Slip
+Blue	Biru
+White	Putih
+Cart	Troli
+Short	Pendek
+Tall	Tinggi
+Desk tally	Rekod di meja
+The courier collected it from the oak desk.	Penghantar mengambil atlas itu dari meja kayu oak.
+Paper sleeve	Sarung kertas
+The atlas kept its original blue slip.	Atlas itu masih bersama slip biru asalnya.
+Aisle camera	Kamera di lorong
+Only the tall cart entered the alcove with the atlas.	Hanya troli tinggi yang membawa atlas itu masuk ke sudut bacaan.
+A glaze test	Ujian salutan tembikar
+A studio shelf holds a test cup with an unfamiliar finish. The potters want to credit the maker on their firing chart.	Di rak bengkel ada cawan ujian dengan kemasan yang tidak dikenali. Tukang tembikar mahu mencatat nama pembuatnya pada carta pembakaran.
+Clay	Tanah liat
+Red	Merah
+Ivory	Putih gading
+Kiln rack	Rak relau
+Upper	Atas
+Lower	Bawah
+Stamp	Cap
+Leaf	Daun
+Wave	Ombak
+Bare foot	Tapak cawan
+The unglazed base is red clay.	Tapak yang tidak bersalut itu diperbuat daripada tanah liat merah.
+Firing map	Pelan susunan dalam relau
+The test cup was unloaded from the upper rack.	Cawan ujian itu dikeluarkan dari rak atas.
+Maker’s mark	Tanda pembuat
+The stamp under the handle is a wave.	Cap di bawah pemegang berbentuk ombak.
+The ferry lantern	Lantera feri
+A lantern meant for the landing is now hanging at the ticket booth. The team needs the person who relocated it to confirm the new closing checklist.	Lantera yang sepatutnya dipasang di jeti kini tergantung di kaunter tiket. Petugas perlu mendapatkan pengesahan senarai semak penutupan yang baharu daripada orang yang memindahkannya.
+Shift	Syif
+Dawn	Subuh
+Noon	Tengah hari
+Hook	Cangkuk
+Brass	Loyang
+Iron	Besi
+Tie	Tali pengikat
+Cotton	Kapas
+Jute	Jut
+Clock sheet	Lembaran catatan waktu
+The lantern was moved at dawn.	Lantera itu dipindahkan pada waktu subuh.
+Fitting invoice	Invois perkakasan
+The fitted hook is brass.	Cangkuk yang dipasang itu diperbuat daripada loyang.
+Knot photo	Gambar simpulan
+The rope runner identified a cotton tie.	Petugas yang menguruskan tali mengenal pasti pengikat itu sebagai tali kapas.
+The seed exchange	Pertukaran benih
+Winter beans were shelved with the spring stock. The seed library needs the handoff record before the exchange opens.	Benih kacang musim sejuk diletakkan di rak bersama stok musim bunga. Pusat pinjaman benih memerlukan rekod serahan sebelum acara pertukaran bermula.
+Box	Kotak
+Green	Hijau
+Orange	Jingga
+Label	Label
+Handwritten	Tulisan tangan
+Stamped	Dicap
+Shelf time	Masa masuk rak
+09:20	09:20
+10:10	10:10
+Seal	Pengedap
+Twine	Tali pintal
+Paper strip	Jalur kertas
+Shelf note	Nota pada rak
+The packet arrived in a green box.	Bungkusan itu tiba di dalam kotak hijau.
+Packet label	Label bungkusan
+The label is handwritten.	Label itu ditulis dengan tangan.
+Handoff entry	Catatan serahan
+The handoff was recorded at 09:20.	Serahan itu direkodkan pada pukul 09:20.
+Seal photo	Gambar pengedap
+Twine is still wrapped around the packet.	Tali pintal masih melilit bungkusan itu.
+The unsigned poster	Poster tanpa tandatangan
+The river fair hung a hand-printed poster without its maker’s name. Four signed work records remain at the studio.	Di pesta tepi sungai, sebuah poster cetakan tangan dipamerkan tanpa nama pembuatnya. Di bengkel masih ada empat rekod kerja yang ditandatangani.
+Paper	Kertas
+Cream	Krim
+Gray	Kelabu
+Ink	Dakwat
+Indigo	Indigo
+Umber	Coklat umber
+Press	Mesin cetak
+Hand press	Mesin cetak manual
+Roller	Penggelek
+Drying line	Ampaian
+Window	Tingkap
+Hall	Dewan
+Paper sample	Sampel kertas
+The blank margin is cream.	Ruang kosong di tepi kertas berwarna krim.
+Ink swatch	Sampel dakwat
+The pigment is the studio’s indigo.	Pigmen itu ialah indigo yang digunakan di bengkel.
+Print master	Ketua tukang cetak
+The edge impression came from the hand press.	Kesan tekanan di tepi kertas datang daripada mesin cetak manual.
+Drying tag	Tag ampaian
+The drying tag names the window line.	Tag itu menunjukkan ampaian di tepi tingkap.
+Clockwork bird	Burung mekanikal
+A mechanical bird has a new spring. The conservator needs its repairer to confirm the interval between test runs.	Seekor burung mekanikal dipasang dengan spring baharu. Penjaga koleksi perlu mendapatkan pengesahan daripada orang yang membaikinya tentang sela masa antara ujian.
+Spring	Spring
+Fine	Halus
+Heavy	Tebal
+Bench	Meja kerja
+Front	Depan
+Side	Sisi
+Back	Belakang
+Test length	Tempoh ujian
+30 seconds	30 saat
+60 seconds	60 saat
+Padding	Pelapik
+Felt	Kain felt
+Cork	Gabus
+Parts list	Senarai alat ganti
+The replacement was a fine spring.	Spring gantian itu jenis halus.
+Bench marshal	Penyelia meja kerja
+The bird was repaired at the front or side bench.	Burung itu dibaiki di meja depan atau meja sisi.
+Timer tape	Pita catatan pemasa
+The first run lasted 30 seconds.	Ujian pertama berlangsung selama 30 saat.
+Packing sample	Sampel pembungkusan
+The work tray was lined with felt.	Dulang kerja itu dilapik dengan kain felt.
+A tide chart redraw	Carta pasang surut dilukis semula
+The harbor classroom received a corrected tide chart without a signature. The instructor wants the author to explain the new readings.	Bilik darjah di pelabuhan menerima carta pasang surut yang dibetulkan tanpa tandatangan. Pengajar mahu orang yang membuat pembetulan itu menerangkan bacaan baharu.
+Paper size	Saiz kertas
+A3	A3
+A4	A4
+Reference	Rujukan
+Morning gauge	Tolok pagi
+Evening gauge	Tolok petang
+Pencil	Pensel
+Graphite	Grafit
+Wax	Lilin
+Delivery	Tempat serahan
+Map drawer	Laci peta
+Classroom desk	Meja bilik darjah
+Sheet gauge	Pengukur saiz kertas
+The redraw is on A3 paper.	Carta itu dilukis semula pada kertas A3.
+Reading correction	Pembetulan bacaan
+The revised points use the morning gauge.	Titik yang dibetulkan berdasarkan bacaan tolok pagi.
+Margin test	Ujian di jidar
+The marks were made with graphite.	Tanda itu dibuat dengan grafit.
+Delivery tray	Dulang serahan
+The redraw was collected from the map drawer.	Carta yang dilukis semula itu diambil dari laci peta.
+The observatory mount	Penyangga di balai cerap
+Someone realigned the hand-cranked sky model before the demonstration. The instructor needs to confirm the adjustment with that worker.	Seseorang melaraskan semula model langit yang diputar dengan engkol sebelum demonstrasi. Pengajar perlu mengesahkan pelarasan itu dengan petugas yang melakukannya.
+Station	Stesen
+Dome	Kubah
+Yard	Halaman
+Hex key	Kunci heksagon
+Long	Panjang
+Mark	Tanda
+Checklist	Senarai semak
+Printed	Bercetak
+Digital	Digital
+Lens cover	Penutup kanta
+Velvet	Baldu
+Canvas	Kanvas
+Bell	Loceng
+Single	Sekali
+Double	Dua kali
+Floor log	Log ruang kerja
+The mount was adjusted inside the dome.	Penyangga itu dilaraskan di dalam kubah.
+Tool check	Semakan alat
+The worker used the short hex key.	Petugas itu menggunakan kunci heksagon pendek.
+Witness pair	Dua saksi
+The worker used the white mark or the printed checklist.	Petugas itu menggunakan tanda putih atau senarai semak bercetak.
+Cover and bell	Penutup dan loceng
+The cover was velvet, and the handoff used a single bell.	Penutupnya daripada baldu dan loceng dibunyikan sekali semasa serahan.
+Cover sample	Sampel penutup
+The cover’s fabric is velvet.	Penutup itu diperbuat daripada kain baldu.
+Puppet theatre cue	Isyarat teater boneka
+A new cue raises the paper moon in the final scene. The crew wants to find the person who rehearsed it and confirm the timing.	Isyarat baharu digunakan untuk menaikkan bulan kertas dalam babak terakhir. Kru mahu mencari orang yang berlatih menggunakan isyarat itu dan mengesahkan bila isyarat itu perlu diberi.
+Script	Skrip
+Green copy	Salinan hijau
+Red copy	Salinan merah
+Curtain left	Kiri tirai
+Curtain right	Kanan tirai
+Signal	Jenis isyarat
+Finger snap	Petikan jari
+Wood tap	Ketukan pada kayu
+Cord	Tali
+Silver	Perak
+Gold	Emas
+Moon material	Bahan bulan
+Rice paper	Kertas beras
+Tracing paper	Kertas surih
+Desk key	Kunci meja
+Round	Bulat
+Square	Segi empat sama
+Script tab	Penanda skrip
+The cue is written in the green copy.	Isyarat itu tercatat dalam salinan hijau.
+Stage watcher	Pemerhati pentas
+The rehearsing operator entered at curtain left.	Petugas yang menjalani latihan itu masuk dari sebelah kiri tirai.
+Sound or cord	Bunyi atau tali
+The cue used a finger snap or a silver cord.	Isyarat itu menggunakan petikan jari atau tali berwarna perak.
+Materials and key	Bahan dan kunci
+The moon was rice paper, and the desk key was round.	Bulan itu diperbuat daripada kertas beras dan kunci mejanya berbentuk bulat.
+Key receipt	Resit pinjaman kunci
+The key checked out for this rehearsal was round.	Kunci yang dipinjam untuk latihan ini berbentuk bulat.
+The ribbon gallery	Galeri reben
+A woven ribbon was rotated to show a different edge. The gallery must identify the installer who measured the new angle.	Sehelai reben tenun diputar supaya sisi yang lain kelihatan. Pihak galeri perlu mengenal pasti petugas pemasangan yang mengukur sudut baharu itu.
+Frame	Bingkai
+Walnut	Kayu walnut
+Birch	Kayu birch
+Angle	Sudut
+30 degrees	30 darjah
+45 degrees	45 darjah
+Tool	Alat
+Protractor	Jangka sudut
+Square rule	Sesiku
+Record tag	Tag rekod
+Cloth	Kain
+Card	Kad
+Lamp	Lampu
+Low	Rendah
+High	Tinggi
+Fastener	Pengikat
+Pin	Pin
+Clip	Klip
+Frame record	Rekod bingkai
+The installer worked on a walnut frame.	Petugas pemasangan itu menggunakan bingkai kayu walnut.
+Angle mark	Tanda sudut
+The final angle was 30 degrees.	Sudut akhirnya ialah 30 darjah.
+Tools or tag	Alat atau tag
+The installer used a protractor or logged the work on cloth.	Petugas itu menggunakan jangka sudut atau mencatat kerja pada kain.
+Photo details	Butiran foto
+The photo shows the low lamp and a pin fastener.	Foto itu menunjukkan lampu yang dipasang rendah dan pengikat jenis pin.
+Fastener drawer	Laci pengikat
+The matching fastener was filed with the pins.	Pengikat yang sepadan disimpan bersama pin.
+The music box trial	Ujian kotak muzik
+A music box plays a slower tune after a workshop trial. The curator wants the technician who logged the new tempo.	Selepas diuji di bengkel, kotak muzik itu memainkan lagu pada tempo yang lebih perlahan. Kurator mahu mencari juruteknik yang mencatat tempo baharu itu.
+Test room	Bilik ujian
+Quiet room	Bilik senyap
+Main hall	Dewan utama
+Tempo	Tempo
+72 bpm	72 bpm
+84 bpm	84 bpm
+Oil	Minyak
+Light	Kelikatan rendah
+Medium	Kelikatan sederhana
+Timing card	Kad catatan masa
+Striped	Berjalur
+Plain	Polos
+Lid rest	Alas penutup
+Wood	Kayu
+Rubber	Getah
+Meter	Meter
+Analog	Analog
+Room booking	Tempahan bilik
+The trial happened in the quiet room.	Ujian itu dijalankan di bilik senyap.
+Tempo sheet	Lembaran tempo
+The logged tempo was 72 bpm.	Tempo yang direkodkan ialah 72 bpm.
+Oil or card	Minyak atau kad
+The trial used light oil or a striped timing card.	Ujian itu menggunakan minyak berkelikatan rendah atau kad catatan masa berjalur.
+Work photo	Foto kerja
+The lid rested on wood and the meter was analog.	Penutup itu diletakkan di atas alas kayu dan meter yang digunakan ialah meter analog.
+Meter return	Pemulangan meter
+An analog meter was returned after the trial.	Sebuah meter analog dipulangkan selepas ujian.

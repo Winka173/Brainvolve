@@ -40,7 +40,7 @@ claro, escuro
 opaco, transparente
 limpo, sujo
 novo, velho
-fresco, estragado
+fértil, estéril
 maduro, verde
 cru, cozido
 congelado, descongelado
@@ -136,7 +136,7 @@ ganhar, perder
 comprar, vender
 importar, exportar
 receber, enviar
-emprestar, devolver
+acalmar, inquietar
 encher, esvaziar
 aparecer, desaparecer
 aproximar, afastar

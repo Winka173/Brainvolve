@@ -1,0 +1,255 @@
+# Rak Sempit
+> Saat menata sudut baca, Nia menyelipkan satu rak tambahan di antara lemari dan jendela.
+> Bagian bawah rak itu sedikit miring, jadi ia mengganjalnya dengan sepotong gabus.
+> Agar buku tipis tidak mudah rebah, ia menaruh batu bulat di ujung deretan buku.
+? Di mana Nia menyelipkan rak tambahan? | di antara lemari dan jendela | di samping pintu belakang; di bawah meja baca; di depan dinding kaca
+? Apa yang dipakai untuk mengganjal rak? | sepotong gabus | lipatan kertas; sebuah kelereng; potongan kain
+? Apa yang menahan deretan buku agar tidak rebah? | batu bulat | vas keramik; kotak pensil; kaleng kosong
+
+# Bekal Pagi
+> Di dapur yang masih sepi, Adi membungkus nasi kuning dengan daun pisang.
+> Ia menyelipkan sendok bambu di balik karet pengikat bungkus.
+> Sebelum berangkat, ia memasukkan bekal itu ke tas kain biru.
+? Apa pembungkus nasi kuning Adi? | daun pisang | kertas minyak; kotak kaca; mangkuk plastik
+? Apa yang diselipkan Adi di balik karet? | sendok bambu | garpu kayu; tisu lipat; sumpit logam
+? Bekal Adi masuk ke tas apa? | tas kain biru | ransel hitam; tas rajut merah; tas kanvas putih
+
+# Jendela di Atas Tangga
+> Di tengah tangga, Yuni berhenti saat melihat seekor burung gereja di ambang jendela.
+> Burung itu meninggalkan sehelai rumput kering sebelum terbang lagi.
+> Yuni kemudian menaruh cawan dangkal berisi air di ambang itu.
+? Burung apa yang dilihat Yuni? | burung gereja | burung merpati; burung pipit; burung kutilang
+? Apa yang ditinggalkan burung di ambang? | sehelai rumput kering | ranting jambu; sobekan kertas; bulu putih
+? Wadah seperti apa yang digunakan Yuni untuk air? | cawan dangkal | botol kaca; kaleng tinggi; teko kecil
+
+# Kotak dari Lemari
+> Saat membereskan lemari, Sari menemukan sebuah kotak kayu di rak teratas.
+> Setelah dibuka, kotak itu ternyata berisi gulungan pita aneka warna.
+> Pada bagian dalam tutupnya tertempel potret hitam putih.
+? Di mana kotak kayu ditemukan? | di rak teratas | di dasar laci; di belakang pintu; di rak tengah
+? Apa isi kotak kayu? | gulungan pita | tumpukan kancing; benang sulam; lembaran perangko
+? Apa yang tertempel di dalam tutup kotak? | potret hitam putih | bunga kering; label harga; potongan koran
+
+# Pesanan dari Ujung Gang
+> Wawan memesan dua porsi bubur ayam dari gerobak di ujung gang.
+> Penjual menyerahkan kuahnya dalam wadah terpisah supaya tidak tumpah ke dalam kantong.
+> Di rumah, Wawan menambahkan irisan daun bawang sebelum menyantap bubur.
+? Berapa porsi bubur yang dipesan Wawan? | dua porsi | satu porsi; tiga porsi; empat porsi
+? Di mana penjual menaruh kuah? | dalam wadah terpisah | dalam termos besar; langsung di atas bubur; dalam botol kaca
+? Apa yang ditambahkan Wawan sebelum makan? | irisan daun bawang | taburan wijen; kerupuk udang; potongan mentimun
+
+# Perbaikan Tas
+> Rara membawa tas belanja ke penjahit karena jahitan pada salah satu pegangannya terlepas.
+> Penjahit menandai bagian yang akan dijahit dengan kapur putih.
+> Ketika diambil kembali, tas itu tersimpan di dalam keranjang rotan.
+? Bagian tas mana yang perlu dijahit? | salah satu pegangannya | bagian dasar tas; saku depan; kain pelapis tas
+? Apa yang dipakai penjahit untuk membuat tanda? | kapur putih | spidol biru; pensil merah; tinta hitam
+? Di mana tas tersimpan saat diambil? | di dalam keranjang rotan | di dalam kotak kaca; di dalam kantong kertas; di atas bangku kayu
+
+# Kunjungan ke Aula
+> Saat tiba di aula, Reno melihat daftar peserta ditempel di kaca pintu.
+> Di dalam ruangan, ia mengenali mejanya berkat kartu nama berwarna ungu.
+> Usai kegiatan, panitia memberi setiap peserta satu bibit tomat untuk dibawa pulang.
+? Di mana daftar peserta ditempel? | di kaca pintu | di papan tulis; di tiang tangga; di meja panitia
+? Apa warna kartu nama di meja Reno? | ungu | jingga; biru; hijau
+? Apa yang dibawa pulang setiap peserta? | satu bibit tomat | dua bibit cabai; satu kantong benih bayam; satu pot melati
+
+# Jejak di Tepi Kolam
+> Rima masuk ke halaman dan mendapati lumut menutupi tepi kolam.
+> Di sela lumut itu, ia melihat jejak kecil yang berakhir di bawah semak.
+> Saat membungkuk untuk melihat lebih dekat, ia melihat seekor katak di bawah semak.
+? Apa yang menutupi tepi kolam? | lumut | pasir; kerikil; daun kering
+? Di mana jejak kecil itu berakhir? | di bawah semak | di atas batu; di bawah kursi; di dekat pagar
+? Hewan apa yang dilihat Rima saat membungkuk? | seekor katak | seekor kadal; seekor siput; seekor capung
+
+# Tiket Siang
+> Putri tiba di stasiun dengan ransel merah yang sudah agak pudar.
+> Sambil menunggu kereta, ia membeli roti isi kelapa dari kios peron.
+> Pengumuman terakhir menyebutkan bahwa keretanya akan tiba di jalur empat.
+? Apa warna ransel Putri? | merah | kuning; hitam; abu-abu
+? Apa isi roti yang dibeli Putri? | kelapa | cokelat; keju; kacang
+? Di jalur berapa kereta Putri akan tiba? | jalur empat | jalur satu; jalur dua; jalur tiga
+
+# Meja Panjang
+> Di meja panjang dekat jendela, Ika membentangkan kain dengan motif kotak.
+> Ia menaruh penggaris kayu di salah satu ujung kain agar ujungnya tidak tergulung lagi.
+> Setelah menyiapkan kain, ia memotongnya dengan gunting bergagang merah.
+? Apa motif kain yang dibentangkan Ika? | motif kotak | motif garis; motif bunga; motif lingkaran
+? Apa yang menahan ujung kain? | penggaris kayu | batu pipih; kotak jahit; cangkir kaca
+? Gunting seperti apa yang dipakai Ika? | gunting bergagang merah | gunting bergagang hitam; gunting bergagang kuning; gunting bergagang hijau
+
+# Pot Cadangan
+> Rudi melihat akar tanaman mencuat dari lubang bawah pot.
+> Ia mengambil pot yang lebih besar dari rak belakang rumah.
+> Setelah tanaman dipindah, ia menaburkan kerikil putih di atas tanah.
+? Dari bagian pot mana akar tanaman terlihat? | lubang bawah pot | celah di bibir pot; retakan di dinding pot; pegangan di sisi pot
+? Dari mana Rudi mengambil pot pengganti? | rak belakang rumah | lemari dapur; gudang depan; meja teras
+? Apa yang ditaburkan Rudi di atas tanah? | kerikil putih | pasir hitam; serbuk kayu; serpihan kulit telur
+
+# Di Kedai Sudut
+> Dara memilih meja di bawah kipas karena bagian depan kedai terasa gerah.
+> Pelayan membawa air minum dalam gelas tinggi tanpa es.
+> Saat membayar, Dara melihat baki berisi permen jahe di dekat kasir.
+? Di bagian mana Dara memilih meja? | di bawah kipas | di samping etalase; di depan pintu; di balik tirai
+? Dalam wadah apa air minum disajikan? | gelas tinggi | botol kaca; cangkir tanah liat; kendi kecil
+? Apa isi baki dekat kasir? | permen jahe | biskuit kelapa; kacang rebus; manisan pepaya
+
+# Jembatan Kecil
+> Saat berjalan pulang, Dini berhenti di jembatan bambu yang melintasi aliran air.
+> Dari tengah jembatan ia melihat setangkai bunga kuning mengapung.
+> Di ujung jembatan, ia menemukan satu sandal anak tersangkut di sela papan.
+? Jembatan yang dilewati Dini terbuat dari apa? | bambu | beton; besi; batu bata
+? Apa yang terlihat mengapung? | setangkai bunga kuning | daun kering; ranting kecil; potongan kain
+? Apa yang tersangkut di sela papan? | satu sandal anak | sebuah sepatu kain; sepasang kaus kaki; sebilah penggaris
+
+# Laci Meja Kerja
+> Saat membuka laci meja kerja, Bayu melihat amplop cokelat di atas tumpukan kertas.
+> Di dalam amplop, ada salinan denah rumah yang dilipat dua.
+> Setelah membentangkan denahnya, ia melihat tanda silang kecil tepat di sebelah gambar pintu samping.
+? Amplop berwarna apa yang ditemukan Bayu? | cokelat | biru; hijau; merah
+? Apa isi amplop tersebut? | salinan denah rumah | salinan surat undangan; lembar jadwal bus; gambar pemandangan
+? Di mana posisi tanda silang pada denah? | di sebelah gambar pintu samping | di tengah halaman; di dekat gambar tangga; di bawah gambar jendela
+
+# Sepeda di Teras
+> Sepulang dari bengkel, Tio menyandarkan sepedanya pada dinding teras.
+> Ia melepas bel lama yang pegasnya sudah berkarat.
+> Sebelum menyimpan sepeda, ia melap setangnya dengan kain kotak-kotak.
+? Pada apa sepeda disandarkan? | dinding teras | pagar kayu; tiang besi; pintu garasi
+? Bagian mana dari bel lama yang berkarat? | pegasnya | klemnya; tuasnya; bautnya
+? Apa yang dipakai Tio untuk mengelap setang? | kain kotak-kotak | spons halus; tisu basah; kain bergaris
+
+# Kertas di Lemari Pendingin
+> Kakak menempelkan daftar belanja di pintu kulkas dengan magnet berbentuk ikan.
+> Di bagian paling bawah, ia menulis gula merah dengan huruf lebih besar.
+> Ibu kemudian melingkari tulisan itu dengan pena biru.
+? Apa bentuk magnet pada pintu kulkas? | ikan | daun; rumah; bintang
+? Bahan apa yang ditulis dengan huruf lebih besar? | gula merah | tepung beras; santan; garam
+? Apa yang dipakai Ibu untuk melingkari tulisan? | pena biru | spidol hijau; pensil hitam; kapur merah
+
+# Kain dari Pasar
+> Lina pulang dari pasar membawa segulung kain lurik.
+> Sesampainya di rumah, ia membentangkannya di lantai ruang makan.
+> Di ujung kain, ia menemukan label kecil yang dijahit pada tepinya.
+? Kain jenis apa yang dibawa Lina? | kain lurik | kain beludru; kain brokat; kain tenun ikat
+? Di mana Lina membentangkan kain? | di lantai ruang makan | di kursi ruang tamu; di atas lemari; di lantai kamar tidur
+? Apa yang ditemukan Lina di ujung kain? | label kecil | kancing perak; pita lebar; benang emas
+
+# Perahu Kertas
+> Di teras, Raka melipat selembar kertas ungu hingga berbentuk perahu.
+> Ia menulis namanya di sisi perahu dengan pensil.
+> Setelah hujan reda, ia meletakkan perahu di genangan dekat pohon jambu.
+? Apa warna kertas yang digunakan Raka? | ungu | abu-abu; hijau; merah muda
+? Dengan apa Raka menulis namanya? | pensil | pena; kapur; krayon
+? Di mana Raka meletakkan perahu? | di genangan dekat pohon jambu | di bak cuci; di pinggir kolam; di selokan depan pagar
+
+# Kamar yang Baru Dicat
+> Pagi itu Dila membuka pintu kamar dan melihat satu dinding sudah berwarna hijau muda.
+> Di ambang jendela, tukang cat meninggalkan kuas bergagang kayu.
+> Sore harinya, Dila memasang kembali tirai putih yang dilepas sebelum pengecatan.
+? Apa warna baru dinding kamar? | hijau muda | biru tua; cokelat muda; abu-abu
+? Apa yang tertinggal di ambang jendela? | kuas bergagang kayu | rol cat; potongan amplas; gulungan selotip
+? Apa yang dipasang kembali oleh Dila? | tirai putih | rak gantung; cermin kecil; tirai merah
+
+# Mangkuk di Atas Rak
+> Nur mengambil mangkuk tanah liat dari rak paling atas.
+> Ketika mangkuk itu dibalik, ia melihat cap berbentuk daun di bagian bawah.
+> Ia menyimpan mangkuk itu kembali di atas selembar kain flanel.
+? Dari mana Nur mengambil mangkuk? | rak paling atas | laci paling bawah; rak tengah; meja dapur
+? Apa bentuk cap pada bagian bawah mangkuk? | daun | awan; bulan; matahari
+? Apa alas mangkuk setelah disimpan kembali? | selembar kain flanel | lipatan kertas koran; potongan karton; selembar plastik
+
+# Pembukaan Kebun Warga
+> Hari pertama kebun warga berlangsung di lahan kosong di belakang aula.
+> Para pengunjung mengambil papan nama tanaman dari sebuah ember kuning.
+> Menjelang pulang, Nisa memasang papan bertuliskan kemangi di depan pot yang ia tanami.
+? Di mana kebun warga dibuka? | di lahan kosong di belakang aula | di halaman depan sekolah; di atap gedung; di halaman samping pasar
+? Apa warna ember tempat papan nama tanaman? | kuning | merah; biru; hitam
+? Nama tanaman apa yang tertulis pada papan Nisa? | kemangi | seledri; pandan; serai
+
+# Sampul Catatan
+> Hana menemukan buku catatan dengan sampul abu-abu di dalam tas lamanya.
+> Di halaman pertama, ia melihat gambar payung kecil.
+> Di halaman terakhir, ia menemukan tiket bus yang dipakai sebagai pembatas.
+? Apa warna sampul buku catatan? | abu-abu | hijau tua; merah muda; biru muda
+? Gambar apa yang ada di halaman pertama? | payung kecil | sepeda lipat; jam pasir; topi jerami
+? Apa yang dipakai sebagai pembatas? | tiket bus | kartu pos; pita kain; kartu antrean
+
+# Topi di Dermaga
+> Siska tiba di dermaga dengan membawa topi jerami di tangan.
+> Angin membuatnya menyelipkan topi itu di bawah tali ransel.
+> Saat naik ke kapal, ia duduk di kursi yang menghadap jendela bundar.
+? Jenis topi apa yang dibawa Siska? | topi jerami | topi kain; topi rajut; topi kulit
+? Di mana topi diselipkan? | di bawah tali ransel | di dalam saku; di bawah bangku; di balik jaket
+? Bagaimana bentuk jendela yang dihadapi Siska? | bundar | persegi; lonjong; segitiga
+
+# Dalam Ruang Baca
+> Intan duduk di ruang baca dengan membawa majalah berkebun.
+> Sebelum pergi mengambil air minum, ia menandai halamannya dengan secarik kertas hijau.
+> Setelah kembali, ia melanjutkan membaca di sebelah lampu meja.
+? Apa yang dibawa Intan ke ruang baca? | majalah berkebun | buku resep; koran sore; buku teka-teki
+? Apa yang dipakai Intan untuk menandai halaman? | secarik kertas hijau | pita merah; kartu putih; klip besi
+? Di sebelah benda apa Intan melanjutkan membaca? | lampu meja | pot bunga; jam pasir; lemari kayu
+
+# Menyusun Piring
+> Ketika merapikan dapur, Maya menemukan empat piring kecil di rak bagian belakang.
+> Ia menyisihkan satu piring yang pinggirnya retak di atas meja.
+> Piring yang lain ia susun di sebelah tumpukan mangkuk.
+? Berapa piring kecil yang ditemukan Maya? | empat piring kecil | dua piring kecil; tiga piring kecil; lima piring kecil
+? Di mana Maya menyisihkan piring yang retak? | di atas meja | di bawah bangku; di dekat pintu; di atas kulkas
+? Di sebelah apa piring lainnya disusun? | tumpukan mangkuk | keranjang buah; gelas tinggi; teko kaca
+
+# Satu Putaran Lagi
+> Jelang sore, Fikri mulai berlari mengelilingi lapangan dari dekat gerbang utara.
+> Di putaran kedua, ia melepas jaket dan menggantungkannya pada pagar.
+> Selesai berlari, ia beristirahat di bangku beton di sisi lapangan.
+? Di bagian mana Fikri mulai berlari? | dekat gerbang utara | dekat pintu selatan; samping pos satpam; depan kantin
+? Di putaran ke berapa Fikri melepas jaket? | putaran kedua | putaran pertama; putaran ketiga; putaran keempat
+? Di mana Fikri beristirahat setelah berlari? | di bangku beton | di tangga kayu; di kursi lipat; di tepian rumput
+
+# Bubur di Dapur
+> Pagi itu Bibi menyiapkan bubur sumsum di panci kecil.
+> Ia memanaskan gula merah di wajan sampai menjadi sirup.
+> Sebelum disajikan, setiap mangkuk bubur diberi taburan kelapa parut.
+? Bubur apa yang disiapkan Bibi? | bubur sumsum | bubur jagung; bubur ketan hitam; bubur kacang hijau
+? Apa yang dipanaskan Bibi untuk membuat sirup? | gula merah | madu; gula pasir; nira mentah
+? Taburan apa yang diberikan pada bubur? | kelapa parut | bawang goreng; kacang cincang; wijen sangrai
+
+# Tempat Menjemur
+> Selesai mencuci, Tami membawa seprai bergaris ke halaman.
+> Ia memilih tali jemuran yang direntangkan di antara dua pohon mangga.
+> Supaya seprai tidak melorot, ia memasang empat jepitan kayu.
+? Seprai bermotif apa yang dibawa Tami? | seprai bergaris | seprai polos; seprai bermotif bunga; seprai bermotif kotak
+? Di mana tali jemuran direntangkan? | di antara dua pohon mangga | di antara dua tiang besi; di sisi pagar bambu; di bawah atap teras
+? Berapa jepitan yang dipasang Tami? | empat jepitan kayu | dua jepitan logam; tiga jepitan kayu; enam jepitan plastik
+
+# Surat di Pintu Samping
+> Saat hendak menyapu, Nara melihat amplop terselip di bawah pintu samping.
+> Bagian depan amplop itu memuat tulisan tangan berwarna hijau.
+> Di dalamnya ada undangan untuk mengikuti kelas merajut.
+? Di mana amplop ditemukan Nara? | di bawah pintu samping | di kotak surat; di depan pagar; di atas gagang pintu
+? Apa warna tulisan tangan pada amplop? | hijau | hitam; biru; merah
+? Undangan di dalam amplop menyebutkan kegiatan apa? | kelas merajut | kelas memasak; latihan tari; pameran lukisan
+
+# Pemetik Jambu
+> Rina membawa keranjang kecil saat hendak memetik jambu.
+> Buah yang paling matang tumbuh di cabang yang mengarah ke atap gudang.
+> Setelah pulang, ia mencuci hasil petikannya di baskom logam.
+? Wadah apa yang dibawa Rina untuk memetik jambu? | keranjang kecil | kantong kain; kardus lebar; ember tinggi
+? Ke mana cabang dengan jambu paling matang mengarah? | ke atap gudang | ke pagar belakang; ke jendela dapur; ke jalan depan
+? Di mana Rina mencuci jambu yang dipetik? | di baskom logam | di ember plastik; di mangkuk keramik; di panci kaca
+
+# Lemari Barang Hilang
+> Setelah kelas selesai, Sela pergi ke meja petugas untuk mencari botol minumnya.
+> Petugas membuka lemari barang hilang dengan kunci kecil yang tergantung di tali leher.
+> Botol Sela akhirnya ditemukan di sebelah topi putih.
+? Apa yang dicari Sela? | botol minumnya | dompet kainnya; payung lipatnya; topi birunya
+? Di mana petugas menggantung kunci lemari? | di tali leher | di paku dinding; di ikat pinggang; di pegangan laci
+? Apa yang berada di sebelah botol Sela? | topi putih | tas cokelat; handuk hijau; jaket merah
+
+# Barang Titipan
+> Sebelum masuk ke kolam renang, Arum menyimpan sepatu di loker nomor tujuh.
+> Ia mengenakan gelang karet yang menahan kunci loker di pergelangan tangannya.
+> Ketika mengambil sepatu lagi, ia menemukan satu koin di sudut loker.
+? Loker nomor berapa yang digunakan Arum? | nomor tujuh | nomor dua; nomor lima; nomor sembilan
+? Apa yang menahan kunci loker? | gelang karet | tali sepatu; pita kain; penjepit plastik
+? Apa yang ditemukan Arum di sudut loker? | satu koin | satu kancing; satu kerikil; satu manik kaca

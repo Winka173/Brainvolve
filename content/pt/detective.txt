@@ -1,0 +1,272 @@
+The orchid label	A etiqueta da orquídea
+A greenhouse volunteer moved an orchid to the mist bench and left the name card behind. The staff need to know who moved it before they update the watering log.	Uma pessoa voluntária da estufa levou uma orquídea para a bancada de nebulização e deixou a plaquinha de identificação para trás. A equipe precisa saber quem a levou antes de atualizar o registro de rega.
+Entry	Entrada
+East door	Porta leste
+West door	Porta oeste
+Carrier	Recipiente
+Tray	Bandeja
+Basket	Cesta
+Token	Ficha
+Cedar	Cedro
+Pine	Pinheiro
+Door log	Registro de entrada
+The mover came through the east door.	Quem levou a orquídea entrou pela porta leste.
+Bench attendant	Responsável pela bancada
+The orchid arrived on a tray.	A orquídea chegou numa bandeja.
+Checked tag	Ficha conferida
+The mover checked in with a cedar token.	Quem levou a orquídea registrou a entrada com uma ficha de cedro.
+A shifted atlas	O atlas fora do lugar
+An atlas intended for the print table reached the reading alcove. The librarian is tracing the handoff to correct the next delivery.	Um atlas que deveria ir para a mesa de impressão acabou no canto de leitura. A pessoa responsável pela biblioteca está reconstituindo o trajeto para corrigir a próxima entrega.
+Pickup	Retirada
+Oak desk	Mesa de carvalho
+Return shelf	Estante de devoluções
+Slip	Papeleta
+Blue	Azul
+White	Branco
+Cart	Carrinho
+Short	Menor
+Tall	Alto
+Desk tally	Controle da mesa
+The courier collected it from the oak desk.	A pessoa encarregada da entrega retirou o atlas da mesa de carvalho.
+Paper sleeve	Envelope de papel
+The atlas kept its original blue slip.	O atlas ainda estava com a papeleta azul original.
+Aisle camera	Câmera do corredor
+Only the tall cart entered the alcove with the atlas.	Só o carrinho alto entrou no canto de leitura com o atlas.
+A glaze test	Um teste de esmalte
+A studio shelf holds a test cup with an unfamiliar finish. The potters want to credit the maker on their firing chart.	Na prateleira do ateliê há uma xícara de teste com um acabamento desconhecido. A equipe de cerâmica quer dar crédito a quem a fez na planilha de queima.
+Clay	Argila
+Red	Vermelha
+Ivory	Marfim
+Kiln rack	Prateleira do forno
+Upper	Superior
+Lower	Inferior
+Stamp	Carimbo
+Leaf	Folha
+Wave	Onda
+Bare foot	Base sem esmalte
+The unglazed base is red clay.	A base sem esmalte é de argila vermelha.
+Firing map	Mapa da queima
+The test cup was unloaded from the upper rack.	A xícara de teste foi retirada da prateleira superior do forno.
+Maker’s mark	Marca de autoria
+The stamp under the handle is a wave.	O carimbo sob a alça tem o formato de uma onda.
+The ferry lantern	A lanterna da balsa
+A lantern meant for the landing is now hanging at the ticket booth. The team needs the person who relocated it to confirm the new closing checklist.	Uma lanterna destinada ao embarcadouro agora está pendurada na bilheteria. A equipe precisa que a pessoa que a mudou de lugar confirme a nova lista de tarefas de fechamento.
+Shift	Turno
+Dawn	Amanhecer
+Noon	Meio-dia
+Hook	Gancho
+Brass	Latão
+Iron	Ferro
+Tie	Cordão de amarração
+Cotton	Algodão
+Jute	Juta
+Clock sheet	Folha de ponto
+The lantern was moved at dawn.	A lanterna foi mudada de lugar ao amanhecer.
+Fitting invoice	Nota fiscal da peça
+The fitted hook is brass.	O gancho instalado é de latão.
+Knot photo	Foto do nó
+The rope runner identified a cotton tie.	A pessoa encarregada das cordas identificou um cordão de algodão.
+The seed exchange	A troca de sementes
+Winter beans were shelved with the spring stock. The seed library needs the handoff record before the exchange opens.	As sementes de feijão de inverno foram guardadas junto com o estoque da primavera. A biblioteca de sementes precisa do registro de entrega antes do início da troca.
+Box	Caixa
+Green	Verde
+Orange	Laranja
+Label	Etiqueta
+Handwritten	Escrita à mão
+Stamped	Carimbada
+Shelf time	Horário de armazenamento
+09:20	09:20
+10:10	10:10
+Seal	Lacre
+Twine	Barbante
+Paper strip	Tira de papel
+Shelf note	Anotação da prateleira
+The packet arrived in a green box.	O pacote chegou numa caixa verde.
+Packet label	Etiqueta do pacote
+The label is handwritten.	A etiqueta foi escrita à mão.
+Handoff entry	Registro de entrega
+The handoff was recorded at 09:20.	A entrega foi registrada às 09:20.
+Seal photo	Foto do lacre
+Twine is still wrapped around the packet.	O barbante ainda está enrolado no pacote.
+The unsigned poster	O cartaz sem assinatura
+The river fair hung a hand-printed poster without its maker’s name. Four signed work records remain at the studio.	Na feira à beira do rio, penduraram um cartaz impresso à mão sem o nome de quem o fez. No ateliê, ainda há quatro registros de trabalho assinados.
+Paper	Papel
+Cream	Creme
+Gray	Cinza
+Ink	Tinta
+Indigo	Índigo
+Umber	Terra de sombra
+Press	Prensa
+Hand press	Prensa manual
+Roller	Rolo
+Drying line	Varal de secagem
+Window	Janela
+Hall	Corredor
+Paper sample	Amostra de papel
+The blank margin is cream.	A margem sem impressão é creme.
+Ink swatch	Amostra de tinta
+The pigment is the studio’s indigo.	O pigmento é o índigo do ateliê.
+Print master	Mestre de impressão
+The edge impression came from the hand press.	A marca na borda foi feita pela prensa manual.
+Drying tag	Etiqueta de secagem
+The drying tag names the window line.	A etiqueta de secagem indica o varal da janela.
+Clockwork bird	O pássaro de corda
+A mechanical bird has a new spring. The conservator needs its repairer to confirm the interval between test runs.	Um pássaro mecânico ganhou uma mola nova. A pessoa responsável pela conservação precisa que quem fez o conserto confirme o intervalo entre os testes.
+Spring	Mola
+Fine	Fina
+Heavy	Grossa
+Bench	Bancada
+Front	Da frente
+Side	Lateral
+Back	Do fundo
+Test length	Duração do teste
+30 seconds	30 segundos
+60 seconds	60 segundos
+Padding	Forro
+Felt	Feltro
+Cork	Cortiça
+Parts list	Lista de peças
+The replacement was a fine spring.	A mola de reposição era fina.
+Bench marshal	Responsável pelas bancadas
+The bird was repaired at the front or side bench.	O pássaro foi consertado na bancada da frente ou na lateral.
+Timer tape	Fita do cronômetro
+The first run lasted 30 seconds.	O primeiro teste durou 30 segundos.
+Packing sample	Amostra do forro
+The work tray was lined with felt.	A bandeja de trabalho estava forrada com feltro.
+A tide chart redraw	Uma nova versão da tábua de marés
+The harbor classroom received a corrected tide chart without a signature. The instructor wants the author to explain the new readings.	A sala de aula do porto recebeu uma tábua de marés corrigida e sem assinatura. O instrutor quer que a pessoa que a refez explique as novas leituras.
+Paper size	Formato do papel
+A3	A3
+A4	A4
+Reference	Referência
+Morning gauge	Medição da manhã
+Evening gauge	Medição da noite
+Pencil	Lápis
+Graphite	Grafite
+Wax	Cera
+Delivery	Entrega
+Map drawer	Gaveta de mapas
+Classroom desk	Mesa da sala de aula
+Sheet gauge	Régua de formatos
+The redraw is on A3 paper.	A nova versão foi feita em papel A3.
+Reading correction	Correção das leituras
+The revised points use the morning gauge.	Os pontos revistos usam a medição da manhã.
+Margin test	Teste na margem
+The marks were made with graphite.	As marcas foram feitas com grafite.
+Delivery tray	Bandeja de entregas
+The redraw was collected from the map drawer.	A nova versão foi retirada da gaveta de mapas.
+The observatory mount	O suporte do observatório
+Someone realigned the hand-cranked sky model before the demonstration. The instructor needs to confirm the adjustment with that worker.	Alguém realinhou o modelo do céu movido a manivela antes da demonstração. O instrutor precisa confirmar o ajuste com quem o fez.
+Station	Local de trabalho
+Dome	Cúpula
+Yard	Pátio
+Hex key	Chave sextavada
+Long	Maior
+Mark	Marca
+Checklist	Lista de verificação
+Printed	Impressa
+Digital	Digital
+Lens cover	Capa da lente
+Velvet	Veludo
+Canvas	Lona
+Bell	Toque do sino
+Single	Único
+Double	Duplo
+Floor log	Registro do local
+The mount was adjusted inside the dome.	O suporte foi ajustado dentro da cúpula.
+Tool check	Conferência das ferramentas
+The worker used the short hex key.	A pessoa usou a chave sextavada curta.
+Witness pair	Dupla de testemunhas
+The worker used the white mark or the printed checklist.	A pessoa usou a marca branca ou a lista de verificação impressa.
+Cover and bell	Capa e sino
+The cover was velvet, and the handoff used a single bell.	A capa era de veludo e a entrega foi sinalizada com um único toque do sino.
+Cover sample	Amostra da capa
+The cover’s fabric is velvet.	O tecido da capa é veludo.
+Puppet theatre cue	O sinal no teatro de bonecos
+A new cue raises the paper moon in the final scene. The crew wants to find the person who rehearsed it and confirm the timing.	Um novo sinal faz a lua de papel subir na cena final. A equipe quer encontrar quem ensaiou esse sinal e confirmar o momento certo de usá-lo.
+Script	Roteiro
+Green copy	Cópia verde
+Red copy	Cópia vermelha
+Curtain left	À esquerda da cortina
+Curtain right	À direita da cortina
+Signal	Sinal
+Finger snap	Estalo de dedos
+Wood tap	Batida na madeira
+Cord	Cordão
+Silver	Prateado
+Gold	Dourado
+Moon material	Material da lua
+Rice paper	Papel de arroz
+Tracing paper	Papel vegetal
+Desk key	Chave da mesa
+Round	Redonda
+Square	Quadrada
+Script tab	Marcador do roteiro
+The cue is written in the green copy.	O sinal está anotado na cópia verde.
+Stage watcher	Observador do palco
+The rehearsing operator entered at curtain left.	Quem ensaiou entrou pelo lado esquerdo da cortina.
+Sound or cord	Som ou cordão
+The cue used a finger snap or a silver cord.	O sinal foi dado com um estalo de dedos ou com um cordão prateado.
+Materials and key	Materiais e chave
+The moon was rice paper, and the desk key was round.	A lua era de papel de arroz e a chave da mesa era redonda.
+Key receipt	Comprovante da chave
+The key checked out for this rehearsal was round.	A chave retirada para esse ensaio era redonda.
+The ribbon gallery	A galeria das fitas
+A woven ribbon was rotated to show a different edge. The gallery must identify the installer who measured the new angle.	Uma fita tecida foi girada para mostrar outra borda. A galeria precisa identificar quem montou a peça e mediu o novo ângulo.
+Frame	Moldura
+Walnut	Nogueira
+Birch	Bétula
+Angle	Ângulo
+30 degrees	30 graus
+45 degrees	45 graus
+Tool	Ferramenta
+Protractor	Transferidor
+Square rule	Esquadro
+Record tag	Etiqueta de registro
+Cloth	Tecido
+Card	Cartão
+Lamp	Luminária
+Low	Baixa
+High	Alta
+Fastener	Fixador
+Pin	Alfinete
+Clip	Clipe
+Frame record	Registro da moldura
+The installer worked on a walnut frame.	A pessoa que fez a montagem trabalhou com uma moldura de nogueira.
+Angle mark	Marcação do ângulo
+The final angle was 30 degrees.	O ângulo final foi de 30 graus.
+Tools or tag	Ferramenta ou etiqueta
+The installer used a protractor or logged the work on cloth.	A pessoa usou um transferidor ou registrou o trabalho numa etiqueta de tecido.
+Photo details	Detalhes da foto
+The photo shows the low lamp and a pin fastener.	A foto mostra a luminária baixa e um alfinete usado como fixador.
+Fastener drawer	Gaveta de fixadores
+The matching fastener was filed with the pins.	O fixador correspondente foi guardado junto com os alfinetes.
+The music box trial	O teste da caixa de música
+A music box plays a slower tune after a workshop trial. The curator wants the technician who logged the new tempo.	Depois de um teste na oficina, uma caixa de música passou a tocar uma melodia mais lenta. O responsável pelo acervo quer saber quem registrou o novo andamento.
+Test room	Sala de teste
+Quiet room	Sala silenciosa
+Main hall	Salão principal
+Tempo	Andamento
+72 bpm	72 bpm
+84 bpm	84 bpm
+Oil	Óleo
+Light	Leve
+Medium	Médio
+Timing card	Ficha de cronometragem
+Striped	Listrada
+Plain	Lisa
+Lid rest	Apoio da tampa
+Wood	Madeira
+Rubber	Borracha
+Meter	Medidor
+Analog	Analógico
+Room booking	Reserva da sala
+The trial happened in the quiet room.	O teste aconteceu na sala silenciosa.
+Tempo sheet	Planilha de andamento
+The logged tempo was 72 bpm.	O andamento registrado foi de 72 bpm.
+Oil or card	Óleo ou ficha
+The trial used light oil or a striped timing card.	No teste, usaram óleo leve ou uma ficha de cronometragem listrada.
+Work photo	Foto do trabalho
+The lid rested on wood and the meter was analog.	A tampa estava apoiada sobre madeira e o medidor era analógico.
+Meter return	Devolução do medidor
+An analog meter was returned after the trial.	Um medidor analógico foi devolvido depois do teste.

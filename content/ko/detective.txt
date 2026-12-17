@@ -1,0 +1,272 @@
+The orchid label	난초 이름표
+A greenhouse volunteer moved an orchid to the mist bench and left the name card behind. The staff need to know who moved it before they update the watering log.	온실 자원봉사자가 난초를 분무대로 옮기면서 이름표를 두고 갔습니다. 직원들은 물 주기 기록을 고치기 전에 누가 난초를 옮겼는지 확인해야 합니다.
+Entry	출입구
+East door	동쪽 문
+West door	서쪽 문
+Carrier	운반 도구
+Tray	쟁반
+Basket	바구니
+Token	출입 패
+Cedar	삼나무
+Pine	소나무
+Door log	출입 기록
+The mover came through the east door.	난초를 옮긴 사람은 동쪽 문으로 들어왔습니다.
+Bench attendant	분무대 담당자
+The orchid arrived on a tray.	난초는 쟁반에 담겨 왔습니다.
+Checked tag	출입 패 확인
+The mover checked in with a cedar token.	난초를 옮긴 사람은 삼나무 출입 패로 출입 확인을 받았습니다.
+A shifted atlas	잘못 배달된 지도책
+An atlas intended for the print table reached the reading alcove. The librarian is tracing the handoff to correct the next delivery.	인쇄 작업대로 갈 지도책이 열람 공간에 도착했습니다. 사서는 다음 배달이 제대로 이루어지도록 전달 경로를 확인하고 있습니다.
+Pickup	수령 장소
+Oak desk	참나무 책상
+Return shelf	반납 선반
+Slip	쪽지
+Blue	파란색
+White	흰색
+Cart	운반 카트
+Short	낮은 카트
+Tall	높은 카트
+Desk tally	책상 수령 기록
+The courier collected it from the oak desk.	운반 담당자는 참나무 책상에서 지도책을 수령했습니다.
+Paper sleeve	종이 커버
+The atlas kept its original blue slip.	지도책에는 처음부터 있던 파란색 쪽지가 그대로 남아 있었습니다.
+Aisle camera	통로 카메라
+Only the tall cart entered the alcove with the atlas.	지도책을 싣고 열람 공간에 들어간 건 높은 카트뿐이었습니다.
+A glaze test	유약 시험
+A studio shelf holds a test cup with an unfamiliar finish. The potters want to credit the maker on their firing chart.	도예 작업실 선반에 마감이 낯선 시험용 컵이 놓여 있습니다. 도예가들은 소성 기록표에 이 컵을 만든 사람의 이름을 적으려 합니다.
+Clay	점토
+Red	붉은색
+Ivory	상아색
+Kiln rack	가마 선반
+Upper	위쪽
+Lower	아래쪽
+Stamp	도장 무늬
+Leaf	잎
+Wave	물결
+Bare foot	유약을 바르지 않은 굽
+The unglazed base is red clay.	유약을 바르지 않은 컵 바닥은 붉은색 점토로 되어 있습니다.
+Firing map	가마 배치도
+The test cup was unloaded from the upper rack.	시험용 컵은 가마의 위쪽 선반에서 꺼냈습니다.
+Maker’s mark	제작자 표시
+The stamp under the handle is a wave.	손잡이 아래에 물결 무늬 도장이 찍혀 있습니다.
+The ferry lantern	나루터의 등불
+A lantern meant for the landing is now hanging at the ticket booth. The team needs the person who relocated it to confirm the new closing checklist.	선착장에 둘 등불이 지금은 매표소에 걸려 있습니다. 팀은 등불을 옮긴 사람과 새 마감 점검표를 확인해야 합니다.
+Shift	근무 시간대
+Dawn	새벽
+Noon	정오
+Hook	걸이
+Brass	황동
+Iron	철
+Tie	묶음 끈
+Cotton	면
+Jute	황마
+Clock sheet	근무 시간표
+The lantern was moved at dawn.	등불은 새벽에 옮겨졌습니다.
+Fitting invoice	부품 구매 명세서
+The fitted hook is brass.	설치된 걸이는 황동으로 만들었습니다.
+Knot photo	매듭 사진
+The rope runner identified a cotton tie.	밧줄 담당자가 묶음 끈이 면으로 되어 있다고 확인했습니다.
+The seed exchange	씨앗 교환회
+Winter beans were shelved with the spring stock. The seed library needs the handoff record before the exchange opens.	겨울 콩 씨앗이 봄에 쓸 씨앗과 같은 선반에 놓였습니다. 씨앗 도서관은 교환회가 시작되기 전에 인계 기록을 확인해야 합니다.
+Box	상자
+Green	초록색
+Orange	주황색
+Label	라벨
+Handwritten	손글씨
+Stamped	도장
+Shelf time	선반에 놓은 시각
+09:20	09:20
+10:10	10:10
+Seal	봉인 재료
+Twine	노끈
+Paper strip	종이 띠
+Shelf note	선반 메모
+The packet arrived in a green box.	씨앗 봉투는 초록색 상자에 담겨 왔습니다.
+Packet label	봉투 라벨
+The label is handwritten.	라벨은 손으로 썼습니다.
+Handoff entry	인계 기록
+The handoff was recorded at 09:20.	인계 내역은 09:20에 기록됐습니다.
+Seal photo	봉인 사진
+Twine is still wrapped around the packet.	씨앗 봉투는 여전히 노끈으로 묶여 있습니다.
+The unsigned poster	서명 없는 포스터
+The river fair hung a hand-printed poster without its maker’s name. Four signed work records remain at the studio.	강변 축제에 손으로 인쇄한 포스터가 걸렸는데 만든 사람의 이름이 없습니다. 작업실에는 서명이 있는 작업 기록 네 건이 남아 있습니다.
+Paper	종이
+Cream	크림색
+Gray	회색
+Ink	잉크
+Indigo	남색
+Umber	암갈색
+Press	인쇄 도구
+Hand press	수동 인쇄기
+Roller	롤러
+Drying line	건조 줄
+Window	창가
+Hall	복도
+Paper sample	종이 견본
+The blank margin is cream.	인쇄되지 않은 여백은 크림색입니다.
+Ink swatch	잉크 견본
+The pigment is the studio’s indigo.	작업실에서 쓰는 남색 안료입니다.
+Print master	인쇄 전문가
+The edge impression came from the hand press.	가장자리에 눌린 자국은 수동 인쇄기로 생겼습니다.
+Drying tag	건조 표찰
+The drying tag names the window line.	건조 표찰에는 창가 줄이라고 적혀 있습니다.
+Clockwork bird	태엽으로 움직이는 새
+A mechanical bird has a new spring. The conservator needs its repairer to confirm the interval between test runs.	기계 새에 새 스프링이 달려 있습니다. 보존 담당자는 수리한 사람에게 시험 작동 간격을 확인해야 합니다.
+Spring	스프링
+Fine	가는 것
+Heavy	굵은 것
+Bench	작업대
+Front	앞쪽
+Side	옆쪽
+Back	뒤쪽
+Test length	시험 시간
+30 seconds	30초
+60 seconds	60초
+Padding	완충재
+Felt	펠트
+Cork	코르크
+Parts list	부품 목록
+The replacement was a fine spring.	가는 스프링으로 교체했습니다.
+Bench marshal	작업대 관리자
+The bird was repaired at the front or side bench.	기계 새는 앞쪽이나 옆쪽 작업대에서 수리했습니다.
+Timer tape	타이머 기록지
+The first run lasted 30 seconds.	첫 시험 작동은 30초 동안 이어졌습니다.
+Packing sample	포장재 견본
+The work tray was lined with felt.	작업용 쟁반에는 펠트가 깔려 있었습니다.
+A tide chart redraw	다시 그린 조석표
+The harbor classroom received a corrected tide chart without a signature. The instructor wants the author to explain the new readings.	항구 교실에 수정된 조석표가 도착했는데 서명이 없습니다. 강사는 작성자에게 새 관측값에 대한 설명을 듣고 싶어 합니다.
+Paper size	용지 크기
+A3	A3
+A4	A4
+Reference	참고 자료
+Morning gauge	아침 조위계 관측값
+Evening gauge	저녁 조위계 관측값
+Pencil	연필
+Graphite	흑연
+Wax	왁스
+Delivery	전달 장소
+Map drawer	지도 서랍
+Classroom desk	교실 책상
+Sheet gauge	용지 크기 확인
+The redraw is on A3 paper.	조석표를 A3 용지에 다시 그렸습니다.
+Reading correction	관측값 수정 기록
+The revised points use the morning gauge.	수정한 지점에는 아침 조위계 관측값을 사용했습니다.
+Margin test	여백 검사
+The marks were made with graphite.	표시는 흑연으로 그렸습니다.
+Delivery tray	전달용 쟁반
+The redraw was collected from the map drawer.	다시 그린 조석표는 지도 서랍에서 수령했습니다.
+The observatory mount	천문대의 받침대
+Someone realigned the hand-cranked sky model before the demonstration. The instructor needs to confirm the adjustment with that worker.	시연 전에 누군가 손잡이를 돌려 움직이는 하늘 모형의 정렬을 바로잡았습니다. 강사는 작업자에게 조정 내용을 확인해야 합니다.
+Station	작업 장소
+Dome	돔
+Yard	마당
+Hex key	육각 렌치
+Long	긴 렌치
+Mark	표시선
+Checklist	점검표
+Printed	인쇄본
+Digital	전자본
+Lens cover	렌즈 덮개
+Velvet	벨벳
+Canvas	캔버스 천
+Bell	종소리
+Single	한 번
+Double	두 번
+Floor log	현장 기록
+The mount was adjusted inside the dome.	받침대는 돔 안에서 조정했습니다.
+Tool check	도구 확인
+The worker used the short hex key.	작업자는 짧은 육각 렌치를 사용했습니다.
+Witness pair	목격자 두 명
+The worker used the white mark or the printed checklist.	작업자는 흰색 표시선이나 인쇄된 점검표를 사용했습니다.
+Cover and bell	덮개와 종소리
+The cover was velvet, and the handoff used a single bell.	덮개는 벨벳이었고 인계 신호로 종을 한 번 울렸습니다.
+Cover sample	덮개 견본
+The cover’s fabric is velvet.	덮개는 벨벳 천으로 만들었습니다.
+Puppet theatre cue	인형극의 무대 신호
+A new cue raises the paper moon in the final scene. The crew wants to find the person who rehearsed it and confirm the timing.	마지막 장면에는 종이 달을 올리는 새 신호가 있습니다. 공연팀은 이 신호에 맞춰 연습한 사람을 찾아 달을 올릴 때를 확인하려 합니다.
+Script	대본
+Green copy	초록색 대본
+Red copy	빨간색 대본
+Curtain left	막 왼쪽
+Curtain right	막 오른쪽
+Signal	신호
+Finger snap	손가락 튕기기
+Wood tap	나무 두드리기
+Cord	줄
+Silver	은색
+Gold	금색
+Moon material	달의 재료
+Rice paper	쌀종이
+Tracing paper	트레이싱지
+Desk key	책상 열쇠
+Round	원형
+Square	사각형
+Script tab	대본 책갈피
+The cue is written in the green copy.	신호는 초록색 대본에 적혀 있습니다.
+Stage watcher	무대 목격자
+The rehearsing operator entered at curtain left.	리허설을 한 무대 담당자는 막 왼쪽으로 들어왔습니다.
+Sound or cord	소리 또는 줄
+The cue used a finger snap or a silver cord.	신호에는 손가락을 튕기는 소리나 은색 줄이 쓰였습니다.
+Materials and key	재료와 열쇠
+The moon was rice paper, and the desk key was round.	달은 쌀종이로 만들었고 책상 열쇠는 원형이었습니다.
+Key receipt	열쇠 대여증
+The key checked out for this rehearsal was round.	이번 연습을 위해 빌린 열쇠는 원형이었습니다.
+The ribbon gallery	전시장의 리본
+A woven ribbon was rotated to show a different edge. The gallery must identify the installer who measured the new angle.	짜서 만든 리본을 돌려 다른 쪽 가장자리가 보이게 했습니다. 전시장에서는 새 각도를 잰 설치 담당자가 누구인지 확인해야 합니다.
+Frame	액자 틀
+Walnut	호두나무
+Birch	자작나무
+Angle	각도
+30 degrees	30도
+45 degrees	45도
+Tool	도구
+Protractor	각도기
+Square rule	직각자
+Record tag	기록 표찰
+Cloth	천
+Card	카드
+Lamp	조명
+Low	낮은 위치
+High	높은 위치
+Fastener	고정구
+Pin	핀
+Clip	클립
+Frame record	액자 틀 기록
+The installer worked on a walnut frame.	설치 담당자는 호두나무 액자 틀에서 작업했습니다.
+Angle mark	각도 표시
+The final angle was 30 degrees.	최종 각도는 30도였습니다.
+Tools or tag	도구 또는 표찰
+The installer used a protractor or logged the work on cloth.	설치 담당자는 각도기를 썼거나 천 표찰에 작업 내용을 적었습니다.
+Photo details	사진 속 단서
+The photo shows the low lamp and a pin fastener.	사진에는 낮은 위치의 조명과 고정용 핀이 보입니다.
+Fastener drawer	고정구 서랍
+The matching fastener was filed with the pins.	해당 고정구는 핀들과 함께 보관되어 있었습니다.
+The music box trial	오르골 시험
+A music box plays a slower tune after a workshop trial. The curator wants the technician who logged the new tempo.	작업실에서 시험한 뒤 오르골에서 곡이 더 느리게 흘러나옵니다. 전시 담당자는 새 빠르기를 기록한 기술자를 찾고 있습니다.
+Test room	시험실
+Quiet room	조용한 방
+Main hall	중앙 홀
+Tempo	빠르기
+72 bpm	분당 72박
+84 bpm	분당 84박
+Oil	윤활유
+Light	저점도
+Medium	중점도
+Timing card	시간 측정 카드
+Striped	줄무늬
+Plain	무늬 없음
+Lid rest	뚜껑 받침
+Wood	나무
+Rubber	고무
+Meter	계기
+Analog	아날로그
+Room booking	장소 예약 기록
+The trial happened in the quiet room.	시험은 조용한 방에서 진행됐습니다.
+Tempo sheet	빠르기 기록표
+The logged tempo was 72 bpm.	기록된 빠르기는 분당 72박이었습니다.
+Oil or card	윤활유 또는 카드
+The trial used light oil or a striped timing card.	시험에 저점도 윤활유나 줄무늬 시간 측정 카드를 사용했습니다.
+Work photo	작업 사진
+The lid rested on wood and the meter was analog.	뚜껑은 나무 받침 위에 놓여 있었고 계기는 아날로그였습니다.
+Meter return	계기 반납 기록
+An analog meter was returned after the trial.	시험 후 아날로그 계기를 반납했습니다.

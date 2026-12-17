@@ -1,0 +1,110 @@
+Małe zwierzę z kolcami na grzbiecie. | jeż | jerz, jesz, jęż
+Duży ptak o długich nogach i czerwonym dziobie. | bocian | boćan, bocjan, bocijan
+Świeci na niebie nocą i zmienia fazy. | księżyc | księrzyc, ksieńżyc, księżzyc
+Warzywo o pomarańczowym korzeniu. | marchew | marhew, marchef, marhef
+Posiłek jedzony zaraz po wstaniu. | śniadanie | śniadańe, sniadanie, śńadanie
+Kwiat często spotykany na łąkach z białymi płatkami i żółtym środkiem. | stokrotka | stokrodka, stogrotka, stokrottka
+Nasiona drzewa o charakterystycznej miseczce. | żołędzie | rzołędzie, żołendzie, żołęndzie
+Kremowa pasta z ciecierzycy i sezamu. | hummus | chumus, humus, chummus
+Krzak z drobnymi białymi kwiatami o silnym zapachu. | jaśmin | jaszmin, jaźmin, jashmin
+Osłona okna nawijana na wałek. | roleta | rolleda, rolleta, rolletta
+Wielobarwny łuk powstający po deszczu. | tęcza | tencza, tęcża, tęncza
+Gotowany deser z mleka i mąki ziemniaczanej. | budyń | budyn, budyńń, budyńj
+Wąski pas jezdni przy jej krawędzi pozwalający zjechać z głównego pasa ruchu. | pobocze | pobocże, poboczee, pobotcze
+Metalowy element podtrzymujący rower po zaparkowaniu. | podpórka | podpurka, potpurka, podbórka
+Pojazd poruszający się nad wodą na poduszce powietrznej. | poduszkowiec | podóżkowiec, podóśkowiec, poduszkowjec
+Ozdoba na szyję złożona z połączonych ogniw. | łańcuszek | łańcószek, łańcuzek, łancuszek
+Wypowiedź zapisana pod artykułem jako reakcja czytelnika. | komentarz | komętarz, komentaż, kommentaż
+Osłona zakładana na kolano podczas jazdy na rolkach. | ochraniacz | ohraniacz, ochranjacz, ochraniacż
+Występ muzyczny orkiestry lub zespołu przed publicznością. | koncert | koncęrt, kącert, konsert
+Dostarcza i odbiera przesyłki pod wskazanym adresem. | kurier | kurer, kurjer, kórjer
+Przyrząd do mierzenia czasu podczas zawodów sportowych. | stoper | stopper, stober, sdoper
+Mały walec z wosku lub parafiny z knotem. | świeca | śfieca, śwjeca, szwieca
+Ruchoma osłona okna złożona z równoległych listewek. | żaluzja | rzaluzja, żaluzia, rzaluźja
+Zadaszone miejsce oczekiwania na autobus. | przystanek | pszystanek, pżystanek, przystannek
+Pora po zachodzie słońca i przed nocą. | wieczór | wieczur, wiecżór, wjeczur
+Ręczne narzędzie z haczykiem do robienia oczek z włóczki. | szydełko | szydełkko, szydeuko, sydełko
+Wiotkie gałązki wierzby używane do wyplatania koszy. | wiklina | wiklyna, wikljna, wiklinna
+Przyprawa z kory o charakterystycznym zapachu. | cynamon | cynnamon, cinamon, cynamąn
+Brzeg drogi obok jezdni. | pobocze | pobocże, pobotsze, poboczee
+Lekkość i swoboda ruchów. | wdzięk | wdźięk, wdzienk, wdziąk
+Płat tkaniny na drzewcu noszony jako znak. | chorągiew | horągiew, chorongiew, chorągief
+Roztarty śnieg połączony z wodą i ziemią. | breja | breia, breya, brejja
+Mały walec na który nawija się nić. | szpulka | szpólka, szpullka, szpólkka
+Napój z owoców gotowanych w wodzie. | kompot | kąpot, kompott, kompod
+Masa małych pęcherzyków powstająca podczas mycia mydłem. | piana | pjana, pijana, pianna
+Miękka torba noszona na plecach. | plecak | plecakk, pleccak, plecag
+Płaskie naczynie do podawania potraw. | półmisek | pułmisek, półmissek, połmisek
+Roślina z jadalnymi łodygami o kwaśnym smaku. | rabarbar | rabarrbar, rabalbar, rambarbar
+Jasny proszek otrzymywany ze zmielonego ziarna. | mąka | monka, mąnka, mąkka
+Rodzaj grubego papieru do produkcji pudełek. | tektura | tektóra, tegtura, tekturra
+Warzywo używane jako dodatek do obiadu. | jarzyna | jażyna, jarzinna, jażinna
+Metalowe ręczne narzędzie do skracania pędów. | sekator | sekattor, sekkator, sekador
+Naczynie z uchem do nalewania wody. | dzbanek | dzbannek, dzbanekk, dzpanek
+Żółty owoc cytrusowy o kwaśnym miąższu. | cytryna | citryna, cytrynna, cytrinna
+Wysokie drzewo iglaste często sadzone w polskich lasach. | świerk | śfierk, śwjerk, szwierk
+Biały osad z kryształków lodu na roślinach. | szron | szrąn, szronn, srzon
+Wskaźnik temperatury używany za oknem. | termometr | termommetr, termmometr, termometrr
+Twardy fragment otaczający orzech. | łupina | łópina, łupinna, łupyna
+Lekka płaska łódź napędzana wiosłem o dwóch piórach. | kajak | kajakk, kaiak, kajack
+Zakład w którym wypieka się chleb. | piekarnia | piekarńa, pjekarnia, piegarnia
+Urządzenie do bezpiecznego przewożenia dziecka w aucie. | fotelik | fottelik, fotelic, fotellig
+Drobne kawałki szkła po stłuczeniu szklanki. | odłamki | otłamki, odłamci, odłammki
+Urządzenie do pomiaru ciśnienia atmosferycznego. | barometr | barommetr, barometrr, barrometr
+Sprzęty i urządzenia w które zaopatrzono pomieszczenie. | wyposażenie | wyposarzenie, wyposarzeńie, wyposażęnie
+Archiwalny tekst przepisany ze starego dokumentu w kilku egzemplarzach. | odpis | otpis, otpiss, odpiss
+Przytłumiony odgłos suszonych liści pod butem. | szelest | szelesst, szellest, szełest
+Skórzany lub gumowy spód buta. | podeszwa | podesfa, podeszffa, podesffa
+Właściwość pozwalająca określić masę substancji przypadającą na jednostkę objętości. | gęstość | genstość, gęstoźć, gęstosć
+Część koszuli wykładana wokół szyi. | kołnierz | kołnież, kolnierz, kołnieź
+Długi skok wykonany jednym odbiciem. | sus | suss, suz, sós
+Wąska linia pęknięcia na powierzchni szkła. | rysa | ryssa, risa, rissa
+Materiał z nitek przeplatanych na krośnie. | tkanina | tkannina, tkaninna, tkanyna
+Pasmo nici do robienia swetra na drutach. | włóczka | włuczka, włódżka, włóćka
+Biały ser otrzymywany z mleka przez oddzielenie skrzepu od serwatki. | twaróg | tvaróg, twarug, tfaróg
+Doświadczenie polegające na sprawdzaniu czegoś w praktyce. | próba | pruba, prubba, próppa
+Osoba uprawiająca ogród warzywny i ozdobny. | ogrodnik | ogrotnik, ogrodnig, ogrodńik
+Zgoda wyrażona z zapałem na propozycję. | entuzjazm | entuzjasm, entuziazm, ęntuzjazm
+Substancja do mycia rąk sprzedawana między innymi w kostkach. | mydło | mytło, mydłło, mydlo
+Odcinek łączący dwa punkty okręgu i przechodzący przez środek. | średnica | srednica, średńica, śriednica
+Pasek papieru wkładany do książki żeby zaznaczyć stronę. | zakładka | zakłatka, zakladka, zakładdka
+Zebrane i przechowywane dokumenty minionych lat. | archiwum | arhiwum, archiwóm, archiwumm
+Osoba zajmująca się dobieraniem opraw i wykonywaniem okularów. | optyk | obtyk, optykk, optik
+Człowiek obsługujący przyjezdnych w hotelowej recepcji. | recepcjonista | recepcionista, recępcjonista, recepcjoniśta
+Wypowiedź z uzasadnioną oceną filmu lub książki. | recenzja | recęzja, recenzia, recęnzja
+Przyrząd do ścierania warzyw na wiórki. | tarka | tarrka, tarkka, targa
+Dalsza wyprawa albo jazda do innej miejscowości. | podróż | podruż, podrórz, podrurz
+Piąty dzień tygodnia. | piątek | piontek, piąntek, pjątek
+Symbol zakończony grotem wskazujący kierunek. | strzałka | strzałkka, strzauka, sczałka
+Płyta pokryta warstwą odbijającą wyraźny obraz. | lustro | lóstro, lustrro, lóstrro
+Płaski przyrząd kuchenny do odwracania naleśników. | łopatka | łopatkka, łobatka, łopatca
+Wiszący sznur z dekoracjami takimi jak kwiaty lub liście. | girlanda | girlandda, girląda, ghirlanda
+Owoc z miękkimi włoskami na skórce i dużą pestką. | brzoskwinia | bżoskwinia, brzoskwinja, brzoskvinia
+Połączenie dwóch liter oznaczające jedną głoskę. | dwuznak | dwóznak, dwusnak, dwuznakk
+Kury wysiadujące jaja lub prowadzące pisklęta. | kwoki | kłoki, kwokki, kwoky
+Drobny pasek metalu do spinania dokumentów. | spinacz | spinacż, spinnacz, spinatsch
+Delikatny odgłos wydawany przez ptaka. | ćwierkanie | ćfierkanie, ćwierkańe, ćwjerkanie
+Płyta otrzymywana z kilku sklejonych cienkich warstw drewna. | sklejka | sklejcca, skleika, sklejjka
+Przedmiot służący do upiększania wnętrza lub ubrania. | ozdoba | ozdobba, osdoba, ozdoppa
+Wielkie pomieszczenie z rzędami miejsc dla publiczności w teatrze. | widownia | widownja, widownya, widownńa
+Książka do przechowywania i oglądania zdjęć. | album | albóm, alpum, albumm
+Miejsce w którym liść łączy się z łodygą. | nasada | nasadda, nassada, nasaada
+Dolna część otworu drzwiowego przy podłodze. | próg | prug, prók, prógg
+Przyrząd do odmierzania czasu przepływem piasku. | klepsydra | klepsidra, klepzydra, klepsydrra
+Pojemnik na ziemię służący do uprawy roślin w domu. | doniczka | dońiczka, donicżka, donićka
+Osoba lub firma dostarczająca zamówiony towar. | dostawca | dostafca, dostawcca, dostafcca
+Przebranie aktora dopasowane do odgrywanej postaci. | kostium | kostjum, kostijum, kostióm
+Mała ilość materiału pobrana do sprawdzenia jego właściwości. | próbka | próbcka, prupka, prubka
+Nakładana na palec ozdoba z kamieniem. | pierścionek | pierscionek, pierśćonek, pjerścionek
+Krótko przycięty pas trawy przy wejściu do domu. | trawnik | trafnik, trawwnik, trawnig
+Bardzo drobne opady w postaci kropel wody. | mżawka | mrzawka, mżafka, mżaffka
+Siatkowa osłona okna lub łóżka chroniąca przed owadami. | moskitiera | moskittiera, moskitjera, moskitijera
+Własnoręcznie zapisane nazwisko pod dokumentem. | podpis | potpis, podpiss, podpiz
+Odwrócenie strony książki na drugą stronę. | przewrócenie | przewrucenie, pszewrócenie, przewrócennie
+Sypki związek mineralny używany do odlewania figur. | gips | gipps, gibbs, gibs
+Niewielka przerwa między przylegającymi częściami podłogi. | szczelina | szczelinna, szcżelina, szcelina
+Spotkanie przy muzyce i głośnych rozmowach w gronie znajomych. | przyjęcie | pszyjęcie, przyjencie, przyjęćie
+Rozłożyste drzewo którego owocami są żołędzie. | dąb | domb, dąp, dąmb
+Ciasto w kształcie zaokrąglonych muszelek. | magdalenka | makdalenka, magdalęka, magdalenkka
+Wystająca część czapki osłaniająca oczy przed słońcem. | daszek | daszeg, daszekk, daszegk
+Płaska długa płytka do sprawdzania czy półka nie opada. | poziomica | poziommica, pozjomica, poziomitsa

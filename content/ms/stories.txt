@@ -1,0 +1,255 @@
+# Bakul untuk Pasar
+> Sebelum ke pasar pagi Nora mengambil bakul rotan di belakang pintu.
+> Di gerai pertama dia memasukkan seikat bayam ke dalam bakul.
+> Peniaga di gerai berikutnya memberikan wang baki sebanyak dua ringgit.
+? Bakul jenis apakah yang dibawa oleh Nora? | bakul rotan | beg kain; bakul plastik; guni kecil
+? Apakah yang dibeli oleh Nora di gerai pertama? | seikat bayam | seikat sawi; sebungkus taugeh; sebiji labu
+? Berapakah jumlah wang baki yang diterima Nora? | dua ringgit | tiga ringgit; empat ringgit; lima ringgit
+
+# Kotak Jahit Nenek
+> Nenek meletakkan kotak jahitnya di atas meja bulat.
+> Dia mengeluarkan segulung benang hitam untuk membaiki baju kakak.
+> Setelah selesai menjahit, dia menyimpan jarum di dalam kusyen kecil.
+? Di manakah Nenek meletakkan kotak jahit? | di atas meja bulat | di atas bangku panjang; di tepi tingkap; di dalam almari
+? Apakah yang Nenek keluarkan untuk membaiki baju kakak? | segulung benang hitam | segulung benang biru; segulung benang merah; segulung benang putih
+? Di manakah jarum disimpan selepas digunakan? | di dalam kusyen kecil | di dalam balang kaca; di celah lipatan kain; di atas dulang
+
+# Bekal di Tepi Tasik
+> Syam membawa tikar berjalur untuk duduk di tepi tasik.
+> Dia membuka bekal dan mengeluarkan dua ketul pulut panggang.
+> Sebelum berkemas dia mengisi semula botolnya di paip minuman.
+? Apakah jenis tikar yang dibawa oleh Syam? | tikar berjalur | tikar kosong; tikar buluh; tikar bercorak bunga
+? Apakah makanan yang dikeluarkan oleh Syam daripada bekalnya? | dua ketul pulut panggang | tiga biji karipap; empat keping lempeng; sepotong kek pandan
+? Di manakah Syam mengisi semula botolnya? | di paip minuman | di gerai jus; di singki tandas; di pondok pengawal
+
+# Kunci di Kaunter
+> Petugas pusat komuniti menyerahkan kunci bilik nombor empat kepada Farah.
+> Farah mendapati satu kotak kapur tersimpan di dalam bilik itu.
+> Selepas kelas, dia memulangkan kunci pada pukul tiga.
+? Apakah nombor bilik yang akan digunakan oleh Farah? | empat | dua; lima; enam
+? Apakah barang yang Farah jumpa di dalam bilik itu? | satu kotak kapur | sebatang penyapu; segulung tali; sebungkus tisu
+? Pukul berapakah Farah memulangkan kunci? | pukul tiga | pukul dua; pukul empat; pukul lima
+
+# Pokok di Beranda
+> Haikal memindahkan anak pokok limau ke dalam pasu yang lebih besar.
+> Dia mengalas dasar pasu dengan beberapa keping sabut kelapa.
+> Pasu itu kemudian diletakkan di sebelah bangku kayu di beranda.
+? Anak pokok apakah yang dipindahkan oleh Haikal? | anak pokok limau | anak pokok cili; anak pokok betik; anak pokok mangga
+? Apakah bahan yang digunakan untuk mengalas dasar pasu? | sabut kelapa | daun kering; batu sungai; kepingan span
+? Di manakah Haikal meletakkan pasu itu? | di sebelah bangku kayu | di hadapan rak kasut; di bawah meja makan; di belakang pintu dapur
+
+# Menunggu Tren
+> Hana tiba di stesen dengan membawa beg sandang kelabu.
+> Sementara menunggu, dia duduk di bangku berhampiran papan jadual.
+> Apabila tren tiba, dia masuk melalui pintu kedua.
+? Apakah yang dibawa oleh Hana ke stesen? | beg sandang kelabu | beg galas merah; beg kanvas hitam; beg kertas putih
+? Di manakah Hana menunggu tren? | di bangku berhampiran papan jadual | di hujung jambatan; di hadapan tandas; di luar pagar
+? Melalui pintu manakah Hana menaiki tren? | pintu kedua | pintu pertama; pintu ketiga; pintu keempat
+
+# Bingkai untuk Dapur
+> Amir menjumpai bingkai kayu di dalam laci meja.
+> Dia memasukkan gambar pokok pisang ke dalam bingkai itu.
+> Bingkai itu digantung di sebelah kalendar dapur.
+? Bingkai jenis apakah yang ditemui oleh Amir? | bingkai kayu | bingkai besi; bingkai plastik; bingkai rotan
+? Gambar apakah yang dipilih oleh Amir? | gambar pokok pisang | gambar bunga raya; gambar sawah padi; gambar rumah lama
+? Di manakah bingkai itu digantung? | di sebelah kalendar dapur | di atas pintu depan; di bawah jam dinding; di belakang rak pinggan
+
+# Kelapa Parut
+> Laila mengambil sebiji kelapa tua daripada bakul di dapur.
+> Isi yang sudah diparutnya dikumpulkan di dalam besen merah.
+> Dia menyimpan lebihan kelapa parut di dalam peti sejuk beku.
+? Apakah yang Laila ambil dari bakul? | sebiji kelapa tua | sebiji kelapa muda; sebiji labu; setongkol jagung
+? Di dalam bekas manakah Laila mengumpulkan isi kelapa? | besen merah | besen putih; mangkuk kaca; dulang biru
+? Di manakah Laila menyimpan lebihan kelapa parut? | di dalam peti sejuk beku | di dalam almari; di bawah meja; di atas rak
+
+# Lukisan di Tingkap
+> Nani mengeluarkan kertas lukisan dari fail kuning.
+> Dia melakar seekor burung pipit yang hinggap di pagar.
+> Lakaran itu ditampalnya pada pintu bilik untuk ditunjukkan kepada adiknya.
+? Apakah warna fail tempat Nani menyimpan kertas lukisan? | kuning | biru; hijau; jingga
+? Apakah yang dilakar oleh Nani? | seekor burung pipit | seekor burung merpati; seekor kumbang; seekor tupai
+? Di manakah Nani menampal lakarannya? | pada pintu bilik | pada peti sejuk; pada tingkap dapur; pada tepi almari
+
+# Pagi di Tapak Semaian
+> Mazlan memilih sepasang sarung tangan kain sebelum masuk ke tapak semaian.
+> Di rak rendah dia menjumpai pasu kecil berisi anak pokok pandan.
+> Sebelum pulang dia membeli sebungkus tanah campuran.
+? Apakah yang dipilih oleh Mazlan sebelum masuk? | sepasang sarung tangan kain | sepasang kasut getah; sebuah topi kain; sehelai apron plastik
+? Apakah tanaman yang ditemui oleh Mazlan di rak rendah? | anak pokok pandan | anak pokok bunga kertas; anak pokok terung; anak pokok halia
+? Apakah yang dibelinya sebelum pulang? | sebungkus tanah campuran | sebungkus benih sawi; seguni pasir halus; segulung dawai
+
+# Selipar di Beranda
+> Rasyid ternampak selipar biru di bawah bangku beranda.
+> Nama adiknya tertulis pada tapak selipar sebelah kiri.
+> Rasyid meletakkan selipar itu di atas rak kasut.
+? Apakah warna selipar yang ditemui oleh Rasyid? | biru | kelabu; putih; hitam
+? Di bahagian manakah nama adik Rasyid tertulis? | pada tapak selipar sebelah kiri | pada tali selipar sebelah kanan; pada sisi selipar sebelah kanan; pada kotak selipar
+? Di manakah Rasyid meletakkan selipar itu? | di atas rak kasut | di dalam bilik air; di tepi tangga dapur; di dalam almari
+
+# Jag di Bilik Mesyuarat
+> Sandra membawa jag kaca ke bilik mesyuarat.
+> Jag itu diisi dengan air barli yang disediakannya pagi tadi.
+> Dia menyusun enam cawan di hujung meja.
+? Apakah jenis jag yang digunakan oleh Sandra? | jag kaca | jag plastik; jag tanah liat; jag keluli
+? Apakah minuman di dalam jag itu? | air barli | air limau; teh suam; jus tembikai
+? Berapa cawan yang disusun oleh Sandra? | enam | empat; lima; tujuh
+
+# Hujung Lorong
+> Dina menemui kedai membaiki beg di hujung lorong.
+> Dia menyerahkan beg yang zipnya rosak kepada pekerja kedai.
+> Pekerja itu memberikan slip pengambilan berwarna merah jambu.
+? Di manakah kedai membaiki beg itu? | di hujung lorong | di dalam stesen; di seberang pasar; di tepi padang
+? Apakah bahagian beg Dina yang rosak? | zipnya | talinya; pelapiknya; gespernya
+? Apakah warna slip yang diterima oleh Dina? | merah jambu | biru muda; kuning pucat; ungu lembut
+
+# Buku di Rak Pulangan
+> Wani membawa novel nipis yang dipinjamnya minggu lepas.
+> Dia meletakkan novel itu di rak pulangan di tepi kaunter.
+> Sebelum keluar, dia membaca risalah tentang bengkel tembikar.
+? Apakah bahan bacaan yang dibawa oleh Wani ke perpustakaan? | novel nipis | majalah sukan; kamus tebal; buku resipi
+? Di manakah Wani meletakkan bahan yang dipulangkan? | di rak pulangan | di dalam peti surat; di atas meja bacaan; di bawah bangku
+? Risalah yang dibaca Wani berkaitan dengan bengkel apa? | bengkel tembikar | bengkel fotografi; bengkel jahitan; bengkel anyaman
+
+# Mengelap Cermin
+> Hasan mengambil kain lembut dari dalam baldi.
+> Dia mengelap cermin di ruang makan yang berbekas cap jari.
+> Selepas itu, kain tadi dijemurnya pada pagar besi.
+? Apakah yang diambil oleh Hasan dari dalam baldi? | kain lembut | berus kecil; span keras; sarung tangan
+? Apakah kesan yang terdapat pada cermin? | cap jari | kesan cat; debu tebal; percikan lumpur
+? Di manakah kain itu dijemur? | pada pagar besi | pada ampaian buluh; pada penyidai plastik; pada tali di dapur
+
+# Kepingan Kayu
+> Iqbal mengukur sekeping papan jati dengan pita ukur.
+> Dia menanda garisan potong menggunakan pensel merah.
+> Selepas memotong papan, dia melicinkan bahagian tepinya dengan kertas pasir.
+? Apakah jenis papan yang diukur oleh Iqbal? | papan jati | papan meranti; papan getah; papan lapis
+? Apakah yang digunakan untuk menanda garisan potong? | pensel merah | pen hitam; kapur putih; penanda biru
+? Apakah yang digunakan untuk melicinkan tepi papan? | kertas pasir | kain buruk; pita pelekat; berus cat
+
+# Bunyi di Halaman
+> Munah terdengar bunyi loceng basikal ketika menyapu halaman.
+> Di luar pagar, dia nampak penghantar dengan sebuah kotak kecil.
+> Pada kotak itu terdapat label yang tertera nama abangnya.
+? Apakah bunyi yang didengar oleh Munah? | bunyi loceng basikal | bunyi hon van; bunyi ketukan pintu; bunyi telefon
+? Apakah yang dibawa oleh penghantar? | sebuah kotak kecil | sejambak bunga; sehelai sampul surat; sebuah guni besar
+? Nama siapakah yang tertera pada label kotak? | nama abangnya | nama kakaknya; nama ayahnya; nama ibunya
+
+# Hiasan untuk Dewan
+> Salim membawa tiga gulung reben ke dewan.
+> Dia mengikat reben pada pemegang bakul hadiah.
+> Bakul yang sudah dihias diletakkan di atas meja pendaftaran.
+? Berapakah jumlah reben yang dibawa oleh Salim? | tiga gulung | dua gulung; empat gulung; lima gulung
+? Pada bahagian manakah Salim mengikat reben? | pada pemegang bakul hadiah | pada tiang dewan; pada kaki kerusi; pada tombol pintu
+? Di manakah bakul diletakkan setelah dihias? | di atas meja pendaftaran | di bawah pentas; di atas rak fail; di tepi tingkap
+
+# Guli di Bawah Almari
+> Afiq terdengar bunyi guli melantun pada lantai jubin.
+> Dia menunduk dan nampak guli hijau di bawah almari.
+> Kakaknya menggunakan pembaris panjang untuk mengeluarkan guli itu.
+? Pada permukaan apakah guli itu melantun? | lantai jubin | permaidani tebal; tikar mengkuang; lantai papan
+? Apakah warna guli yang dilihat oleh Afiq? | hijau | merah; jingga; biru
+? Apakah alat yang digunakan untuk mengeluarkan guli? | pembaris panjang | penyapu lidi; pencangkuk dawai; penyepit kayu
+
+# Tetamu di Kebun
+> Jamil mengajak sepupunya masuk melalui pagar kayu di tepi rumah.
+> Mereka memetik empat biji bendi dari batas yang paling hampir.
+> Jamil membasuh bendi itu di bawah paip luar.
+? Pagar jenis apakah yang dilalui oleh Jamil dan sepupunya? | pagar kayu | pagar besi; pagar buluh; pagar jaring
+? Berapakah jumlah bendi yang dipetik oleh mereka? | empat biji | dua biji; tiga biji; lima biji
+? Di manakah Jamil membasuh bendi? | di bawah paip luar | di singki dapur; di dalam besen biru; di tepi telaga
+
+# Selepas Hujan
+> Fauzi menjumpai sehelai daun mangga di atas pelana basikal.
+> Dia mengelap pelana yang basah dengan tuala kecil.
+> Sebelum mengayuh, dia mengambil topi keledar dari dalam stor.
+? Daun jenis apakah yang dijumpai pada basikal Fauzi? | daun mangga | daun pandan; daun pisang; daun jambu
+? Apakah yang digunakan Fauzi untuk mengelap pelana? | tuala kecil | surat khabar; span kering; kain batik
+? Dari manakah Fauzi mengambil topi keledar? | dari dalam stor | dari dalam almari; dari tepi pintu; dari bawah tangga
+
+# Pesanan di Gerai
+> Rohani memesan semangkuk mi sup di gerai hujung pasar.
+> Peniaga meletakkan hirisan cili di dalam piring kecil di sebelah mangkuk.
+> Sebelum pulang, Rohani membeli sebungkus tauhu untuk dibawa balik.
+? Apakah hidangan yang dipesan oleh Rohani? | semangkuk mi sup | sepinggan nasi goreng; semangkuk bubur; sepinggan mi goreng
+? Di manakah hirisan cili diletakkan? | di dalam piring kecil | di dalam balang kaca; di atas dulang kayu; di tepi papan pemotong
+? Apakah yang Rohani beli untuk dibawa balik? | sebungkus tauhu | sebekas rempah; seikat daun sup; sebungkus tempe
+
+# Cahaya di Beranda
+> Nadia memasang lampu kecil di atas pintu beranda.
+> Dia menguji lampu itu dengan menekan suis di belakang langsir.
+> Cahaya lampu jatuh tepat pada pasu ungu di lantai.
+? Di manakah Nadia memasang lampu? | di atas pintu beranda | di atas pintu stor; di bawah rak kasut; di sudut siling dapur
+? Di manakah suis lampu itu berada? | di belakang langsir | di atas meja; di tepi cermin; di bawah tingkap
+? Apakah warna pasu yang disinari lampu itu? | ungu | hijau; biru; merah
+
+# Pita di Dalam Laci
+> Karim membuka laci paling bawah untuk mencari pita pelekat.
+> Di dalam laci itu, dia menjumpai sekeping gambar lama.
+> Dia menyimpan gambar itu di dalam sampul coklat supaya tidak berlipat.
+? Laci manakah yang dibuka oleh Karim? | laci paling bawah | laci paling atas; laci sebelah kiri; laci tengah
+? Apakah yang dijumpai oleh Karim semasa mencari pita? | sekeping gambar lama | sebiji butang kayu; sehelai surat biru; sebatang pensel pendek
+? Di manakah gambar itu disimpan oleh Karim? | di dalam sampul coklat | di dalam kotak kasut; di celah buku; di bawah komputer
+
+# Laluan ke Pondok
+> Hani berhenti di papan tanda yang mempunyai anak panah putih.
+> Dia mengikut laluan berbatu yang ditunjukkan oleh anak panah itu.
+> Di pondok di hujung laluan, dia duduk di atas bangku panjang.
+? Apakah warna anak panah yang dilihat oleh Hani? | putih | kuning; hijau; biru
+? Apakah jenis laluan yang diikuti oleh Hani? | laluan berbatu | laluan bertangga; laluan berturap; laluan berpasir
+? Di manakah Hani duduk ketika sampai di pondok? | di atas bangku panjang | di atas tikar biru; di atas kerusi lipat; di atas tangga kayu
+
+# Tiket Feri
+> Aina menghampiri kaunter tiket di sebelah tangga.
+> Dia membeli tiket untuk perjalanan pukul lima petang.
+> Tiket itu disimpannya dalam poket depan sebelum menuju ke tempat menunggu.
+? Di manakah kaunter tiket terletak? | di sebelah tangga | di bawah jambatan; di hujung jeti; di tepi pagar
+? Pukul berapakah perjalanan feri yang dipilih oleh Aina? | pukul lima petang | pukul tiga petang; pukul empat petang; pukul enam petang
+? Di manakah Aina menyimpan tiketnya? | dalam poket depan | di dalam dompet kecil; di dalam beg galas; di celah buku
+
+# Apam untuk Jiran
+> Sakinah mengukus apam di dalam acuan bulat.
+> Dia meletakkan apam yang sudah sejuk ke dalam bekas hijau.
+> Bekas itu dihantarnya ke rumah jiran di seberang jalan.
+? Apakah bentuk acuan yang digunakan oleh Sakinah? | bulat | bujur; segi tiga; segi empat
+? Apakah warna bekas yang diisi dengan apam? | hijau | kuning; putih; kelabu
+? Di manakah rumah jiran yang menerima apam? | di seberang jalan | di hujung lorong; di belakang kedai; di tepi balai raya
+
+# Penanda di Kebun
+> Zaid membawa sebatang pancang buluh ke batas sayur.
+> Dia menulis nama kacang panjang pada kad penanda.
+> Dia mencacak pancang yang berlabel itu di sudut batas.
+? Apakah yang dibawa oleh Zaid ke batas sayur? | sebatang pancang buluh | sebatang paip besi; seutas tali rafia; sekeping papan lapis
+? Apakah nama tanaman yang ditulis pada kad? | kacang panjang | kacang botor; kacang tanah; kacang buncis
+? Di manakah Zaid mencacak pancang itu? | di sudut batas | di tepi longkang; di belakang stor; di bawah rak
+
+# Menjaga Akuarium
+> Siva mengisi sebaldi air di singki dapur.
+> Dia mengelap bahagian luar akuarium dengan kain putih.
+> Selepas itu, dia menyusun semula batu kerikil di dasar akuarium.
+? Di manakah Siva mengisi baldi dengan air? | di singki dapur | di kolam belakang; di paip taman; di bilik air
+? Apakah warna kain yang digunakan untuk mengelap akuarium? | putih | biru; kelabu; hijau
+? Apakah yang disusun semula oleh Siva? | batu kerikil | kulit kerang; pasu tanah liat; hiasan kayu
+
+# Lempeng di Dapur
+> Lisa mengacau adunan lempeng di dalam mangkuk kaca.
+> Dia menuang satu senduk adunan ke dalam kuali rata.
+> Lempeng yang sudah masak dihidangkan bersama sambal bilis.
+? Apakah jenis mangkuk yang digunakan untuk mengacau adunan? | mangkuk kaca | mangkuk besi; mangkuk plastik; mangkuk seramik
+? Berapa banyak adunan yang dituang oleh Lisa ke dalam kuali? | satu senduk | dua senduk; tiga senduk; empat senduk
+? Apakah yang dihidangkan bersama lempeng? | sambal bilis | kuah kacang; inti kelapa; hirisan pisang
+
+# Tag pada Beg
+> Suraya menjahit tag nama pada pemegang beg.
+> Untuk jahitan itu, dia menggunakan benang kelabu.
+> Setelah selesai, dia memasukkan begnya ke dalam almari bilik.
+? Di manakah Suraya menjahit tag namanya? | pada pemegang beg | pada poket seluar; pada kolar baju; pada tepi dompet
+? Apakah warna benang yang digunakan untuk menjahit tag itu? | kelabu | merah; kuning; hijau
+? Ke manakah Suraya memasukkan begnya selepas menjahit tag? | ke dalam almari bilik | ke dalam kotak besar; ke bawah meja; ke dalam bakul baju
+
+# Roda Troli
+> Kamal mendengar bunyi berdecit dari roda hadapan trolinya.
+> Dia menyapu sedikit minyak pada gandar roda.
+> Dia menguji troli itu dengan menolaknya di laluan simen.
+? Bahagian manakah yang mengeluarkan bunyi berdecit? | roda hadapan | roda belakang; pemegang troli; dasar troli
+? Berapa banyak minyak yang disapu oleh Kamal pada gandar? | sedikit minyak | satu sudu teh minyak; dua sudu teh minyak; satu senduk minyak
+? Di manakah Kamal menguji troli itu? | di laluan simen | di tepi sawah; di lantai kayu; di atas rumput

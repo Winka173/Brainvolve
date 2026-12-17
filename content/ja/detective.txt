@@ -1,0 +1,272 @@
+The orchid label	ランの名札
+A greenhouse volunteer moved an orchid to the mist bench and left the name card behind. The staff need to know who moved it before they update the watering log.	温室のボランティアがランを霧吹き台へ移した際、名札を置き忘れた。スタッフは水やりの記録を更新する前に、誰が移したかを確かめたい。
+Entry	入口
+East door	東の扉
+West door	西の扉
+Carrier	運搬容器
+Tray	トレー
+Basket	かご
+Token	受付札
+Cedar	杉
+Pine	松
+Door log	入館記録
+The mover came through the east door.	ランを移した人は東の扉から入った。
+Bench attendant	作業台の係員
+The orchid arrived on a tray.	ランはトレーに載せて運ばれてきた。
+Checked tag	受付札の確認
+The mover checked in with a cedar token.	ランを移した人は杉の札で受付を済ませた。
+A shifted atlas	別の場所に届いた地図帳
+An atlas intended for the print table reached the reading alcove. The librarian is tracing the handoff to correct the next delivery.	印刷台に届くはずの地図帳が、閲覧コーナーに届いた。司書は次の配達先を間違えないよう、受け渡しの経緯を調べている。
+Pickup	受取場所
+Oak desk	ナラ材の机
+Return shelf	返却棚
+Slip	伝票
+Blue	青
+White	白
+Cart	台車
+Short	ショート
+Tall	背が高い
+Desk tally	机の受取記録
+The courier collected it from the oak desk.	配達係はナラ材の机で地図帳を受け取った。
+Paper sleeve	紙カバー
+The atlas kept its original blue slip.	地図帳には元の青い伝票が付いたままだった。
+Aisle camera	通路のカメラ
+Only the tall cart entered the alcove with the atlas.	地図帳を載せて閲覧コーナーに入ったのは、背の高い台車だけだった。
+A glaze test	釉薬の試し焼き
+A studio shelf holds a test cup with an unfamiliar finish. The potters want to credit the maker on their firing chart.	陶芸工房の棚に、見慣れない仕上がりの試作カップがある。職人たちは焼成表に作者の名前を記したい。
+Clay	粘土
+Red	赤
+Ivory	象牙色
+Kiln rack	窯の棚
+Upper	上段
+Lower	下段
+Stamp	刻印
+Leaf	葉
+Wave	波
+Bare foot	カップの底
+The unglazed base is red clay.	釉薬のかかっていない底は赤い粘土でできている。
+Firing map	窯詰めの配置図
+The test cup was unloaded from the upper rack.	試作カップは窯の上段から取り出された。
+Maker’s mark	作者の刻印
+The stamp under the handle is a wave.	取っ手の下に波の刻印がある。
+The ferry lantern	渡し船のランタン
+A lantern meant for the landing is now hanging at the ticket booth. The team needs the person who relocated it to confirm the new closing checklist.	船着き場に置くはずのランタンが、今は切符売り場に掛かっている。係員たちは、ランタンを移した人に新しい営業終了時のチェックリストを確認してもらいたい。
+Shift	勤務時間帯
+Dawn	明け方
+Noon	正午
+Hook	フック
+Brass	真ちゅう
+Iron	鉄
+Tie	結びひも
+Cotton	綿
+Jute	ジュート
+Clock sheet	勤務時刻表
+The lantern was moved at dawn.	ランタンが移されたのは明け方だった。
+Fitting invoice	金具の請求書
+The fitted hook is brass.	取り付けられたフックは真ちゅう製だ。
+Knot photo	結び目の写真
+The rope runner identified a cotton tie.	ロープ係は結びひもが綿製だと確認した。
+The seed exchange	種の交換会
+Winter beans were shelved with the spring stock. The seed library needs the handoff record before the exchange opens.	冬まきの豆の種が春まき用の種と同じ棚に置かれた。種の貸出所は、交換会が始まる前に受け渡しの記録を確認する必要がある。
+Box	箱
+Green	緑
+Orange	オレンジ
+Label	ラベル
+Handwritten	手書き
+Stamped	はんこ
+Shelf time	棚入れ時刻
+09:20	09:20
+10:10	10:10
+Seal	封の材料
+Twine	よりひも
+Paper strip	紙帯
+Shelf note	棚のメモ
+The packet arrived in a green box.	種の袋は緑の箱に入って届いた。
+Packet label	種袋のラベル
+The label is handwritten.	ラベルは手書きだ。
+Handoff entry	受け渡し記録
+The handoff was recorded at 09:20.	受け渡しは09:20に記録された。
+Seal photo	封の写真
+Twine is still wrapped around the packet.	種の袋にはまだよりひもが巻いてある。
+The unsigned poster	署名のないポスター
+The river fair hung a hand-printed poster without its maker’s name. Four signed work records remain at the studio.	川辺の催しに、作者名のない手刷りのポスターが飾られた。工房には署名入りの作業記録が4件残っている。
+Paper	紙
+Cream	クリーム色
+Gray	灰色
+Ink	インク
+Indigo	藍色
+Umber	アンバー（暗褐色）
+Press	印刷器具
+Hand press	手動プレス
+Roller	ローラー
+Drying line	乾燥用のひも
+Window	窓辺
+Hall	廊下
+Paper sample	紙の見本
+The blank margin is cream.	印刷されていない余白はクリーム色だ。
+Ink swatch	インクの色見本
+The pigment is the studio’s indigo.	顔料は工房の藍色だ。
+Print master	版画職人
+The edge impression came from the hand press.	縁の圧痕は手動プレスで付いたものだ。
+Drying tag	乾燥札
+The drying tag names the window line.	乾燥札には窓辺のひもと書いてある。
+Clockwork bird	ぜんまい仕掛けの鳥
+A mechanical bird has a new spring. The conservator needs its repairer to confirm the interval between test runs.	からくり鳥のばねが新しくなった。保存担当者は、試運転の間隔を修理した人に確認したい。
+Spring	ばね
+Fine	細い
+Heavy	太い
+Bench	作業台
+Front	正面
+Side	脇
+Back	奥
+Test length	試運転時間
+30 seconds	30秒
+60 seconds	60秒
+Padding	緩衝材
+Felt	フェルト
+Cork	コルク
+Parts list	部品表
+The replacement was a fine spring.	交換に使ったのは細いばねだった。
+Bench marshal	作業台の管理係
+The bird was repaired at the front or side bench.	鳥は正面か脇の作業台で修理された。
+Timer tape	タイマーの記録紙
+The first run lasted 30 seconds.	初回の試運転は30秒だった。
+Packing sample	緩衝材の見本
+The work tray was lined with felt.	作業用トレーにはフェルトが敷いてあった。
+A tide chart redraw	描き直された潮汐表
+The harbor classroom received a corrected tide chart without a signature. The instructor wants the author to explain the new readings.	港の教室に、署名のない修正版の潮汐表が届いた。講師は新しい測定値について、表を描き直した人に説明してもらいたい。
+Paper size	用紙サイズ
+A3	A3
+A4	A4
+Reference	参照データ
+Morning gauge	朝の検潮値
+Evening gauge	夕方の検潮値
+Pencil	筆記具
+Graphite	黒鉛
+Wax	ろう
+Delivery	受け渡し場所
+Map drawer	地図用引き出し
+Classroom desk	教室の机
+Sheet gauge	用紙の採寸
+The redraw is on A3 paper.	修正版はA3用紙に描かれている。
+Reading correction	測定値の修正記録
+The revised points use the morning gauge.	修正箇所には朝の検潮値が使われている。
+Margin test	余白の筆跡調べ
+The marks were made with graphite.	書き込みには黒鉛が使われていた。
+Delivery tray	受け渡し用トレー
+The redraw was collected from the map drawer.	修正版は地図用引き出しから受け取られた。
+The observatory mount	天文台の架台
+Someone realigned the hand-cranked sky model before the demonstration. The instructor needs to confirm the adjustment with that worker.	実演前に、誰かが手回し式の天体模型の向きを調整した。講師は、作業した人に調整内容を確認したい。
+Station	作業場所
+Dome	ドーム
+Yard	屋外の作業場
+Hex key	六角レンチ
+Long	ロング
+Mark	目印
+Checklist	チェックリスト
+Printed	印刷版
+Digital	デジタル
+Lens cover	レンズカバー
+Velvet	ベルベット
+Canvas	帆布
+Bell	ベル
+Single	1回
+Double	2回
+Floor log	現場記録
+The mount was adjusted inside the dome.	架台はドームの中で調整された。
+Tool check	工具の確認
+The worker used the short hex key.	作業者は短い六角レンチを使った。
+Witness pair	2人の証言
+The worker used the white mark or the printed checklist.	作業者は白い目印か印刷版のチェックリストを使った。
+Cover and bell	カバーとベル
+The cover was velvet, and the handoff used a single bell.	カバーはベルベット製で、引き継ぎの合図にベルを1回鳴らした。
+Cover sample	カバーの生地見本
+The cover’s fabric is velvet.	カバーの生地はベルベットだ。
+Puppet theatre cue	人形劇の合図
+A new cue raises the paper moon in the final scene. The crew wants to find the person who rehearsed it and confirm the timing.	最後の場面で、新しい合図に合わせて紙の月がせり上がる。スタッフはリハーサルをした人を探し、合図のタイミングを確認したい。
+Script	台本
+Green copy	緑の台本
+Red copy	赤の台本
+Curtain left	幕の左
+Curtain right	幕の右
+Signal	合図
+Finger snap	指を鳴らす
+Wood tap	木をたたく
+Cord	ひも
+Silver	銀色
+Gold	金色
+Moon material	月の材料
+Rice paper	ライスペーパー
+Tracing paper	トレーシングペーパー
+Desk key	机の鍵
+Round	丸形
+Square	四角形
+Script tab	台本の付箋
+The cue is written in the green copy.	合図は緑の台本に書いてある。
+Stage watcher	舞台の見届け役
+The rehearsing operator entered at curtain left.	リハーサルをした係は幕の左から入った。
+Sound or cord	音かひも
+The cue used a finger snap or a silver cord.	合図には、指を鳴らす音か銀色のひもが使われた。
+Materials and key	材料と鍵
+The moon was rice paper, and the desk key was round.	月はライスペーパー製で、机の鍵は丸形だった。
+Key receipt	鍵の貸出記録
+The key checked out for this rehearsal was round.	このリハーサルで借りた鍵は丸形だった。
+The ribbon gallery	リボンの展示室
+A woven ribbon was rotated to show a different edge. The gallery must identify the installer who measured the new angle.	織りリボンの別の縁が見えるように、リボンの向きを変えた。展示室の担当者は、新しい角度を測った設営係を特定する必要がある。
+Frame	額縁
+Walnut	クルミ材
+Birch	カバ材
+Angle	角度
+30 degrees	30度
+45 degrees	45度
+Tool	道具
+Protractor	分度器
+Square rule	直角定規
+Record tag	記録札
+Cloth	布
+Card	厚紙
+Lamp	照明
+Low	低い位置
+High	高い位置
+Fastener	留め具
+Pin	ピン
+Clip	クリップ
+Frame record	額縁の記録
+The installer worked on a walnut frame.	設営係が作業したのはクルミ材の額縁だった。
+Angle mark	角度の目印
+The final angle was 30 degrees.	最終的な角度は30度だった。
+Tools or tag	道具か記録札
+The installer used a protractor or logged the work on cloth.	設営係は分度器を使ったか、作業を布の札に記録した。
+Photo details	写真の細部
+The photo shows the low lamp and a pin fastener.	写真には低い位置の照明と、留め具のピンが写っている。
+Fastener drawer	留め具の引き出し
+The matching fastener was filed with the pins.	該当する留め具はピンと一緒にしまってあった。
+The music box trial	オルゴールの試運転
+A music box plays a slower tune after a workshop trial. The curator wants the technician who logged the new tempo.	工房での試運転を終えたオルゴールは、前よりゆっくりと曲を奏でる。学芸員は、新しいテンポを記録した技術者を探している。
+Test room	試運転の部屋
+Quiet room	静かな部屋
+Main hall	大広間
+Tempo	テンポ
+72 bpm	72 bpm
+84 bpm	84 bpm
+Oil	潤滑油
+Light	低粘度
+Medium	中粘度
+Timing card	計時カード
+Striped	しま模様
+Plain	無地
+Lid rest	ふたの支え
+Wood	木
+Rubber	ゴム
+Meter	測定器
+Analog	アナログ
+Room booking	部屋の予約記録
+The trial happened in the quiet room.	試運転は静かな部屋で行われた。
+Tempo sheet	テンポの記録表
+The logged tempo was 72 bpm.	記録されたテンポは72 bpmだった。
+Oil or card	油かカード
+The trial used light oil or a striped timing card.	試運転では、低粘度の油か、しま模様の計時カードが使われた。
+Work photo	作業写真
+The lid rested on wood and the meter was analog.	ふたは木で支えられていて、測定器はアナログ式だった。
+Meter return	測定器の返却記録
+An analog meter was returned after the trial.	試運転後にアナログ式の測定器が返却された。

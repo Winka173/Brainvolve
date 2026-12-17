@@ -1,0 +1,110 @@
+pies : szczenię :: kot : ? | kocię | cielę, jagnię, prosię
+owca : jagnię :: koń : ? | źrebię | kurczę, kaczątko, cielę
+gęś : gąsiątko :: kaczka : ? | kaczątko | koźlę, lwiątko, szczenię
+kura : kurnik :: koń : ? | stajnia | ul, gołębnik, mrowisko
+pszczoła : ul :: krowa : ? | obora | pasieka, wędzarnia, gołębnik
+bóbr : żeremie :: kret : ? | kretowisko | karmnik, gniazdo, akwarium
+pies : szczekać :: kot : ? | miauczeć | rżeć, gdakać, krakać
+krowa : muczeć :: koń : ? | rżeć | ćwierkać, syczeć, wyć
+kukułka : kukać :: wrona : ? | krakać | rechotać, muczeć, gdakać
+owca : wełna :: kura : ? | pióra | futro, łuski, szczecina
+jaszczurka : gad :: ropucha : ? | płaz | ssak, ptak, owad
+oko : wzrok :: ucho : ? | słuch | dotyk, smak, węch
+język : smak :: nos : ? | węch | słuch, dotyk, wzrok
+głowa : kapelusz :: dłoń : ? | rękawiczka | kamizelka, pończocha, fartuch
+szyja : szalik :: talia : ? | pasek | beret, nausznik, skarpeta
+spodnie : nogawka :: koszula : ? | rękaw | sznurowadło, podeszwa, sprzączka
+but : podeszwa :: czapka z daszkiem : ? | daszek | nogawka, sznurówka, mankiet
+dłoń : palec :: stopa : ? | palec u nogi | łydka, kolano, goleń
+ręka : łokieć :: noga : ? | kolano | nadgarstek, kciuk, bark
+okulary : nos :: kolczyk : ? | ucho | skroń, policzek, broda
+grzebień : czesać :: żelazko : ? | prasować | odkurzać, mieszać, wałkować
+czajnik : gotować :: suszarka do włosów : ? | suszyć | obierać, cedzić, mielić
+igła : szyć :: nożyczki : ? | ciąć | ważyć, wiercić, malować
+tarka : ścierać :: durszlak : ? | odcedzać | ubijać, przesiewać, rozgniatać
+cyrkiel : okrąg :: kątomierz : ? | kąt | masa, czas, objętość
+waga : masa :: termometr : ? | temperatura | odległość, kierunek, czas
+zegar : godzina :: kompas : ? | kierunek | objętość, waga, wysokość
+barometr : ciśnienie :: deszczomierz : ? | opad | temperatura, kierunek, czas
+ołówek : grafit :: długopis : ? | tusz | kreda, wosk, glina
+lampa oliwna : oliwa :: świeca woskowa : ? | wosk | szkło, papier, kamień
+poduszka : poszewka :: kołdra : ? | poszwa | podkładka, firanka, zasłonka
+obraz : rama :: list : ? | koperta | szkatułka, segregator, słoik
+strona : książka :: scena : ? | sztuka teatralna | bileter, afisz, szatnia
+przycisk : klawiatura :: struna : ? | gitara | mikrofon, puzon, tamburyn
+fotografia : album :: definicja wyrazu : ? | słownik | wizytownik, notes adresowy, cennik
+papier : origami :: glina : ? | ceramika | hafciarstwo, drukarstwo, witraż
+wełniany sweter : wełna :: gliniany garnek : ? | glina | drewno, len, papier
+kamień : kamieniarz :: drewno : ? | stolarz | listonosz, szewc, piekarz
+piekarz : chleb :: cukiernik : ? | tort | surówka, rosół, bigos
+szewc : buty :: zegarmistrz : ? | zegarki | portfele, okulary, zasłony
+fryzjer : salon fryzjerski :: farmaceuta : ? | apteka | muzeum, drukarnia, szkółka leśna
+bibliotekarz : biblioteka :: archiwista : ? | archiwum | szatnia, sortownia, piekarnia
+pszczelarz : pasieka :: florysta : ? | kwiaciarnia | pływalnia, portiernia, hala sportowa
+aktor : grać :: dyrygent : ? | dyrygować | opalać się, sędziować, katalogować
+jabłko : sok jabłkowy :: śliwka : ? | sok śliwkowy | sok grejpfrutowy, sok gruszkowy, sok malinowy
+winogrono : rodzynka :: śliwka : ? | suszona śliwka | powidła śliwkowe, pestka śliwki, sok śliwkowy
+owies : płatki owsiane :: kukurydza : ? | płatki kukurydziane | mąka kukurydziana, kasza kukurydziana, olej kukurydziany
+rzepak : olej rzepakowy :: oliwka : ? | oliwa | masło, śmietana, wosk
+jajko : jajecznica :: ziemniak : ? | placki ziemniaczane | szarlotka, omlet, kluski serowe
+zamrażanie wody : lód :: zamrażanie soku : ? | zamrożony sok | kompot, dżem, mus
+kropla wody : kałuża :: ziarnko piasku : ? | wydma | strumień, liść, bańka
+pszczoły : rój :: wilki : ? | wataha | peleton, orkiestra, chmura
+muzyk : orkiestra :: piłkarz : ? | drużyna | publiczność, załoga samolotu, chór dziecięcy
+fortepian : pianista :: skrzypce : ? | skrzypek | dyrygent, trębacz, organista
+flet : dmuchać :: werbel : ? | uderzać pałką | szarpać strunę, obracać korbkę, przesuwać smyczek
+dyrygent : batuta :: skrzypek : ? | smyczek | rakietka, pałeczki, kamerton
+rolki : kółka :: łyżwy : ? | płozy | szyny, sprężyny, pedały
+kajak : wiosło :: rower : ? | pedał | żagiel, korba studni, lina holownicza
+tramwaj : tory :: kajak : ? | woda | pobocze, chodnik, pas startowy
+pociąg : maszynista :: samolot : ? | pilot | konduktor, pasażer, mechanik
+statek : port :: pociąg : ? | stacja | przystań, autostrada, lądowisko
+wiertarka : wiertło :: mikser kuchenny : ? | mieszadło | ostrze piły, korek, szpula
+tenis : rakieta :: hokej : ? | kij | oszczep, łyżka, batuta
+pływanie : basen :: jazda na łyżwach : ? | lodowisko | szatnia, tor rowerowy, bramka
+koszykówka : kosz :: kręgle : ? | kręgiel | poprzeczka, siatka, paletka
+biegacz : bieżnia :: kolarz torowy : ? | welodrom | bieżnia lekkoatletyczna, lodowisko, skocznia
+bieg : meta :: podróż : ? | cel | bilet, trasa, rozkład
+godzina : minuta :: minuta : ? | sekunda | tydzień, doba, miesiąc
+stulecie : dekada :: dekada : ? | rok | dzień, godzina, kwartał
+kwadrans : godzina :: kwartał : ? | rok | miesiąc, tydzień, dekada
+poniedziałek : wtorek :: czwartek : ? | piątek | środa, sobota, niedziela
+styczeń : luty :: maj : ? | czerwiec | lipiec, kwiecień, sierpień
+piątek : czwartek :: niedziela : ? | sobota | poniedziałek, wtorek, środa
+wrzesień : sierpień :: grudzień : ? | listopad | styczeń, luty, październik
+środa : dzień :: marzec : ? | miesiąc | pora roku, dekada, tydzień
+świt : początek dnia :: zmierzch : ? | koniec dnia | środek dnia, początek miesiąca, koniec zimy
+lato : lipiec :: zima : ? | styczeń | kwiecień, maj, październik
+wschód : zachód :: północ : ? | południe | północny wschód, północny zachód, południowy wschód
+nad : pod :: przed : ? | za | obok, koło, wzdłuż
+pion : poziom :: góra : ? | dół | środek, lewa strona, wierzchołek
+ciepły : zimny :: szeroki : ? | wąski | głęboki, cienki, płytki
+wypukły : wklęsły :: mokry : ? | suchy | śliski, topniejący, płynny
+pusty : pełny :: jawny : ? | tajny | uprzejmy, gładki, ważny
+pusty : pełny :: miękki : ? | twardy | gładki, mokry, ciężki
+dodać : odjąć :: pomnożyć : ? | podzielić | odwrócić, zaokrąglić, oszacować
+lepszy : najlepszy :: gorszy : ? | najgorszy | najprostszy, gorzki, najstarszy
+szybszy : szybciej :: cichszy : ? | ciszej | hałas, cichy, cichutki
+dom : domek :: ogród : ? | ogródek | ogrodnik, ogrodzenie, ogrodowy
+las : lasek :: stół : ? | stolik | stolarz, stół warsztatowy, stolarnia
+cisza : cichy :: radość : ? | radosny | radośnie, uradować, radzić
+łatwy : łatwo :: trudny : ? | trudno | trudność, trudzić, trudy
+nieśmiały : nieśmiałość :: cierpliwy : ? | cierpliwość | cierpliwie, niecierpliwy, cierpieć
+liczyć : liczenie :: czytać : ? | czytanie | czytelnik, czytelny, czytelnia
+malować : malarz :: tłumaczyć : ? | tłumacz | słuchacz, czytelnik, rozmówca
+złoto : złoty :: srebro : ? | srebrny | srebrzyć, srebrzyście, srebrzystość
+łąka : łąki :: rzeka : ? | rzeki | rzeką, rzekach, rzekom
+uszy : ucho :: oczy : ? | oko | oczami, oczu, okiem
+zwycięzca : zwyciężczyni :: przewodnik : ? | przewodniczka | przewodnictwo, przewodzenie, przewodniczący
+uczeń : uczennica :: kuzyn : ? | kuzynka | kuzynostwo, kuzyni, kuzynem
+jeden : pierwszy :: dwa : ? | drugi | dwójka, podwójny, dwoje
+trzy : potrójny :: cztery : ? | poczwórny | czwarty, czworaki, czworo
+para : dwa :: tuzin : ? | dwanaście | sześć, dziesięć, dwadzieścia
+kilometr : metr :: kilogram : ? | gram | litr, kilometr, dekagram
+trójkąt : trzy boki :: pięciokąt : ? | pięć boków | cztery boki, sześć boków, osiem boków
+kwadrat : pole :: sześcian : ? | objętość | gęstość, czas, temperatura
+kwadrat : cztery wierzchołki :: trójkąt : ? | trzy wierzchołki | dwa wierzchołki, pięć wierzchołków, sześć wierzchołków
+złotówka : grosz :: metr : ? | centymetr | milimetr, decymetr, kilometr
+równik : szerokość geograficzna :: południk zerowy : ? | długość geograficzna | wysokość nad poziomem morza, głębokość oceanu, temperatura powietrza
+komar : owad :: krab : ? | skorupiak | ptak, gad, ryba
+marchew : korzeń :: kalafior : ? | kwiatostan | bulwa, owoc, kłącze

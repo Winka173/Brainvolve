@@ -1,0 +1,272 @@
+The orchid label	Het naamkaartje van de orchidee
+A greenhouse volunteer moved an orchid to the mist bench and left the name card behind. The staff need to know who moved it before they update the watering log.	Een vrijwilliger in de kas zette een orchidee op de beneveltafel en liet het naamkaartje achter. Het personeel moet weten wie de plant verplaatste voordat het gietlogboek wordt bijgewerkt.
+Entry	Ingang
+East door	Oostdeur
+West door	Westdeur
+Carrier	Transportmiddel
+Tray	Dienblad
+Basket	Mand
+Token	Penning
+Cedar	Cederhout
+Pine	Grenenhout
+Door log	Deurregister
+The mover came through the east door.	Degene die de orchidee verplaatste, kwam binnen door de oostdeur.
+Bench attendant	Toezichthouder bij de beneveltafel
+The orchid arrived on a tray.	De orchidee kwam aan op een dienblad.
+Checked tag	Penningcontrole
+The mover checked in with a cedar token.	Degene die de orchidee verplaatste, meldde zich aan met een penning van cederhout.
+A shifted atlas	Een atlas op de verkeerde plek
+An atlas intended for the print table reached the reading alcove. The librarian is tracing the handoff to correct the next delivery.	Een atlas voor de druktafel belandde in de leesnis. De bibliothecaris gaat na hoe de atlas is overgedragen om de volgende levering goed te laten verlopen.
+Pickup	Afhaalplek
+Oak desk	Eiken bureau
+Return shelf	Retourplank
+Slip	Briefje
+Blue	Blauw
+White	Wit
+Cart	Kar
+Short	Laag
+Tall	Hoog
+Desk tally	Afhaallijst bij het bureau
+The courier collected it from the oak desk.	De koerier haalde de atlas op bij het eiken bureau.
+Paper sleeve	Papieren omslag
+The atlas kept its original blue slip.	Het oorspronkelijke blauwe briefje zat nog bij de atlas.
+Aisle camera	Camera in het gangpad
+Only the tall cart entered the alcove with the atlas.	Alleen de hoge kar reed met de atlas de leesnis in.
+A glaze test	Een glazuurproef
+A studio shelf holds a test cup with an unfamiliar finish. The potters want to credit the maker on their firing chart.	Op een plank in het atelier staat een proefkopje met een onbekende afwerking. De pottenbakkers willen de maker vermelden op hun bakoverzicht.
+Clay	Klei
+Red	Rood
+Ivory	Ivoorkleurig
+Kiln rack	Ovenrek
+Upper	Boven
+Lower	Onder
+Stamp	Stempel
+Leaf	Blad
+Wave	Golf
+Bare foot	Ongeglazuurde voet
+The unglazed base is red clay.	De ongeglazuurde onderkant is van rode klei.
+Firing map	Indeling van de oven
+The test cup was unloaded from the upper rack.	Het proefkopje kwam van het bovenste ovenrek.
+Maker’s mark	Makersteken
+The stamp under the handle is a wave.	De stempel onder het oor heeft de vorm van een golf.
+The ferry lantern	De lantaarn van de veerpont
+A lantern meant for the landing is now hanging at the ticket booth. The team needs the person who relocated it to confirm the new closing checklist.	Een lantaarn voor de aanlegplaats hangt nu bij het kaartjesloket. Het team wil de nieuwe afsluitlijst laten bevestigen door degene die de lantaarn verplaatste.
+Shift	Dienst
+Dawn	Dageraad
+Noon	Twaalf uur ’s middags
+Hook	Haak
+Brass	Messing
+Iron	IJzer
+Tie	Bindkoord
+Cotton	Katoen
+Jute	Jute
+Clock sheet	Urenstaat
+The lantern was moved at dawn.	De lantaarn is bij dageraad verplaatst.
+Fitting invoice	Factuur voor het beslag
+The fitted hook is brass.	De gemonteerde haak is van messing.
+Knot photo	Foto van de knoop
+The rope runner identified a cotton tie.	De medewerker die de koorden beheert, herkende een katoenen bindkoord.
+The seed exchange	De zadenruil
+Winter beans were shelved with the spring stock. The seed library needs the handoff record before the exchange opens.	De winterbonen zijn bij de voorjaarsvoorraad gelegd. De zadenbibliotheek heeft de registratie van de overdracht nodig voordat de ruil begint.
+Box	Doos
+Green	Groen
+Orange	Oranje
+Label	Etiket
+Handwritten	Handgeschreven
+Stamped	Gestempeld
+Shelf time	Tijdstip van plaatsing
+09:20	09:20
+10:10	10:10
+Seal	Verzegeling
+Twine	Bindtouw
+Paper strip	Papieren strook
+Shelf note	Notitie op de plank
+The packet arrived in a green box.	Het zakje kwam aan in een groene doos.
+Packet label	Etiket op het zakje
+The label is handwritten.	Het etiket is met de hand geschreven.
+Handoff entry	Registratie van de overdracht
+The handoff was recorded at 09:20.	De overdracht is om 09:20 genoteerd.
+Seal photo	Foto van de verzegeling
+Twine is still wrapped around the packet.	Het bindtouw zit nog om het zakje.
+The unsigned poster	De ongesigneerde poster
+The river fair hung a hand-printed poster without its maker’s name. Four signed work records remain at the studio.	Op de markt aan de rivier hangt een met de hand gedrukte poster zonder naam van de maker. In het atelier zijn nog vier ondertekende werkbonnen.
+Paper	Papier
+Cream	Crème
+Gray	Grijs
+Ink	Inkt
+Indigo	Indigo
+Umber	Omber
+Press	Pers
+Hand press	Handpers
+Roller	Roller
+Drying line	Drooglijn
+Window	Raam
+Hall	Hal
+Paper sample	Papiermonster
+The blank margin is cream.	De onbedrukte rand is crèmekleurig.
+Ink swatch	Inktstaal
+The pigment is the studio’s indigo.	Het pigment is het indigo van het atelier.
+Print master	Hoofddrukker
+The edge impression came from the hand press.	De afdruk aan de rand komt van de handpers.
+Drying tag	Kaartje aan de drooglijn
+The drying tag names the window line.	Op het kaartje staat de drooglijn bij het raam vermeld.
+Clockwork bird	De mechanische vogel
+A mechanical bird has a new spring. The conservator needs its repairer to confirm the interval between test runs.	Een mechanische vogel heeft een nieuwe veer. De conservator wil bij de reparateur nagaan hoeveel tijd er tussen de testrondes zat.
+Spring	Veer
+Fine	Dun
+Heavy	Dik
+Bench	Werkbank
+Front	Voor
+Side	Opzij
+Back	Achter
+Test length	Testduur
+30 seconds	30 seconden
+60 seconds	60 seconden
+Padding	Bekleding
+Felt	Vilt
+Cork	Kurk
+Parts list	Onderdelenlijst
+The replacement was a fine spring.	De vervangende veer was dun.
+Bench marshal	Toezichthouder in de werkplaats
+The bird was repaired at the front or side bench.	De vogel is gerepareerd aan de voorste werkbank of aan de werkbank aan de zijkant.
+Timer tape	Strook van de tijdmeter
+The first run lasted 30 seconds.	De eerste testronde duurde 30 seconden.
+Packing sample	Monster van het beschermmateriaal
+The work tray was lined with felt.	De werkbak was met vilt bekleed.
+A tide chart redraw	Een hertekende getijdenkaart
+The harbor classroom received a corrected tide chart without a signature. The instructor wants the author to explain the new readings.	Het leslokaal in de haven kreeg een gecorrigeerde getijdenkaart zonder handtekening. De docent wil dat de maker de nieuwe meetwaarden toelicht.
+Paper size	Papierformaat
+A3	A3
+A4	A4
+Reference	Meetgegevens
+Morning gauge	Ochtendpeiling
+Evening gauge	Avondpeiling
+Pencil	Potlood
+Graphite	Grafiet
+Wax	Was
+Delivery	Afleverplek
+Map drawer	Kaartenlade
+Classroom desk	Docentenbureau
+Sheet gauge	Formaatmeting
+The redraw is on A3 paper.	De nieuwe kaart staat op A3-papier.
+Reading correction	Correctie van de meetwaarden
+The revised points use the morning gauge.	De aangepaste punten zijn gebaseerd op de ochtendpeiling.
+Margin test	Proef in de kantlijn
+The marks were made with graphite.	De strepen zijn met grafiet gezet.
+Delivery tray	Afleverbak
+The redraw was collected from the map drawer.	De nieuwe kaart is opgehaald uit de kaartenlade.
+The observatory mount	De houder in de sterrenwacht
+Someone realigned the hand-cranked sky model before the demonstration. The instructor needs to confirm the adjustment with that worker.	Iemand heeft vóór de demonstratie het hemelmodel met handslinger opnieuw uitgelijnd. De docent moet bij die medewerker nagaan hoe het model is afgesteld.
+Station	Werkplek
+Dome	Koepel
+Yard	Binnenplaats
+Hex key	Inbussleutel
+Long	Lang
+Mark	Markering
+Checklist	Checklist
+Printed	Gedrukt
+Digital	Digitaal
+Lens cover	Lenshoes
+Velvet	Fluweel
+Canvas	Canvas
+Bell	Bel
+Single	Eén keer
+Double	Twee keer
+Floor log	Locatielogboek
+The mount was adjusted inside the dome.	De houder is in de koepel afgesteld.
+Tool check	Gereedschapscontrole
+The worker used the short hex key.	De medewerker gebruikte de korte inbussleutel.
+Witness pair	Twee getuigen
+The worker used the white mark or the printed checklist.	De medewerker gebruikte de witte markering of de gedrukte checklist.
+Cover and bell	Hoes en bel
+The cover was velvet, and the handoff used a single bell.	De hoes was van fluweel en bij de overdracht klonk de bel één keer.
+Cover sample	Stofstaal van de hoes
+The cover’s fabric is velvet.	De hoes is van fluweel.
+Puppet theatre cue	Een signaal in het poppentheater
+A new cue raises the paper moon in the final scene. The crew wants to find the person who rehearsed it and confirm the timing.	Bij een nieuw signaal gaat de papieren maan in de slotscène omhoog. De ploeg wil achterhalen wie dat heeft geoefend en met die persoon het juiste moment bevestigen.
+Script	Script
+Green copy	Groen exemplaar
+Red copy	Rood exemplaar
+Curtain left	Links van het doek
+Curtain right	Rechts van het doek
+Signal	Signaal
+Finger snap	Vingerknip
+Wood tap	Tik op hout
+Cord	Koord
+Silver	Zilver
+Gold	Goud
+Moon material	Materiaal van de maan
+Rice paper	Rijstpapier
+Tracing paper	Calqueerpapier
+Desk key	Bureausleutel
+Round	Rond
+Square	Vierkant
+Script tab	Tabblad in het script
+The cue is written in the green copy.	Het signaal staat in het groene exemplaar.
+Stage watcher	Toezichthouder bij het toneel
+The rehearsing operator entered at curtain left.	Degene die het signaal oefende, kwam links van het doek op.
+Sound or cord	Geluid of koord
+The cue used a finger snap or a silver cord.	Bij het signaal werd een vingerknip of een zilveren koord gebruikt.
+Materials and key	Materiaal en sleutel
+The moon was rice paper, and the desk key was round.	De maan was van rijstpapier en de bureausleutel was rond.
+Key receipt	Uitleenbon van de sleutel
+The key checked out for this rehearsal was round.	Voor deze repetitie is de ronde sleutel uitgeleend.
+The ribbon gallery	De lintengalerie
+A woven ribbon was rotated to show a different edge. The gallery must identify the installer who measured the new angle.	Een geweven lint is gedraaid om een andere rand te laten zien. De galerie moet achterhalen welke monteur de nieuwe hoek heeft gemeten.
+Frame	Lijst
+Walnut	Notenhout
+Birch	Berkenhout
+Angle	Hoek
+30 degrees	30 graden
+45 degrees	45 graden
+Tool	Gereedschap
+Protractor	Gradenboog
+Square rule	Winkelhaak
+Record tag	Registratielabel
+Cloth	Stof
+Card	Karton
+Lamp	Lamp
+Low	Laag
+High	Hoog
+Fastener	Bevestiging
+Pin	Speld
+Clip	Klem
+Frame record	Registratie van de lijst
+The installer worked on a walnut frame.	De monteur werkte aan een lijst van notenhout.
+Angle mark	Hoekmarkering
+The final angle was 30 degrees.	De uiteindelijke hoek was 30 graden.
+Tools or tag	Gereedschap of label
+The installer used a protractor or logged the work on cloth.	De monteur gebruikte een gradenboog of noteerde het werk op een stoffen label.
+Photo details	Details op de foto
+The photo shows the low lamp and a pin fastener.	Op de foto staan de lage lamp en een speld als bevestiging.
+Fastener drawer	Lade met bevestigingsmateriaal
+The matching fastener was filed with the pins.	Het bijpassende bevestigingsstuk is bij de spelden opgeborgen.
+The music box trial	De proef met het muziekdoosje
+A music box plays a slower tune after a workshop trial. The curator wants the technician who logged the new tempo.	Na een proef in de werkplaats speelt een muziekdoosje een langzamer wijsje. De conservator zoekt de technicus die het nieuwe tempo heeft genoteerd.
+Test room	Testruimte
+Quiet room	Stille kamer
+Main hall	Grote zaal
+Tempo	Tempo
+72 bpm	72 bpm
+84 bpm	84 bpm
+Oil	Olie
+Light	Licht
+Medium	Middelzwaar
+Timing card	Tijdkaart
+Striped	Gestreept
+Plain	Effen
+Lid rest	Steun voor het deksel
+Wood	Hout
+Rubber	Rubber
+Meter	Meter
+Analog	Analoog
+Room booking	Reservering van de ruimte
+The trial happened in the quiet room.	De proef vond plaats in de stille kamer.
+Tempo sheet	Tempoblad
+The logged tempo was 72 bpm.	Het genoteerde tempo was 72 bpm.
+Oil or card	Olie of kaart
+The trial used light oil or a striped timing card.	Bij de proef is lichte olie of een gestreepte tijdkaart gebruikt.
+Work photo	Werkfoto
+The lid rested on wood and the meter was analog.	Het deksel rustte op hout en de meter was analoog.
+Meter return	Inlevering van de meter
+An analog meter was returned after the trial.	Na de proef is een analoge meter ingeleverd.

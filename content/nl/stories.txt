@@ -1,0 +1,255 @@
+# Een plek bij het raam
+> In de leeszaal ging Fenna aan een ronde tafel zitten.
+> Tussen de bladzijden van haar boek stak een blauwe boekenlegger.
+> Toen ze opstond om het boek terug te zetten liet ze haar potlood op de vensterbank liggen.
+? Aan wat voor tafel ging Fenna zitten? | een ronde tafel | een vierkante tafel; een lange tafel; een klaptafel
+? Wat stak er tussen de bladzijden? | een blauwe boekenlegger | een groen lint; een gevouwen bon; een geel kaartje
+? Waar bleef haar potlood liggen? | op de vensterbank | op de vloer; onder de stoel; bij de balie
+
+# De eerste klant
+> De bakker zette een mand met sesambroodjes neer bij de deur.
+> De eerste klant droeg een sjaal met groene strepen.
+> Bij het afrekenen legde de klant een stoffen tas op de toonbank.
+? Wat zat er in de mand? | sesambroodjes | krentenbollen; puntjes; pistolets
+? Wat voor strepen had de sjaal van de klant? | groene strepen | rode strepen; witte strepen; grijze strepen
+? Wat legde de klant op de toonbank? | een stoffen tas | een plastic mand; een papieren zak; een houten kistje
+
+# Langs het jaagpad
+> Aan het begin van het jaagpad stond een geel routebordje.
+> Halverwege het pad gleed een aalscholver over het water.
+> Bij de laatste bocht zette Roos haar fiets tegen een stenen muurtje.
+? Wat stond aan het begin van het pad? | een geel routebordje | een blauw hek; een rode paal; een wit informatiebord
+? Welke vogel gleed over het water? | een aalscholver | een meerkoet; een meeuw; een zwaan
+? Waar zette Roos haar fiets tegenaan? | een stenen muurtje | een houten hek; een lage brugleuning; een boomstam
+
+# De kringloopvondst
+> Hidde zag in het rek van de kringloopwinkel een koperen kan staan.
+> Aan het oor van de kan hing een label aan een rood touwtje.
+> Thuis zette hij de kan op het dressoir.
+? Welk voorwerp viel Hidde op in het rek? | een koperen kan | een glazen karaf; een houten lepel; een zilveren schaal
+? Waaraan hing het label van de kan? | een rood touwtje | een blauw lint; een grijze draad; een wit elastiekje
+? Waar zette Hidde de kan thuis neer? | op het dressoir | op het aanrecht; naast de televisie; in de gangkast
+
+# De proefles schilderen
+> Voor de proefles lagen er brede penselen klaar op tafel.
+> De docent zette een schotel met citroenen midden in het lokaal.
+> Aan het eind van de les tikte ze met een potlood op haar ezel.
+? Wat voor penselen lagen klaar? | brede penselen | puntige penselen; ronde kwasten; verfrollers
+? Welk fruit lag op de schotel? | citroenen | peren; appels; sinaasappels
+? Waarmee tikte de docent op haar ezel? | met een potlood | met een lepel; met een liniaal; met een kwast
+
+# Een rondje met de veerpont
+> Op de kade stond Sef naast een bakfiets te wachten.
+> Aan boord klonk voor vertrek een korte bel.
+> Aan de overkant zag hij een houten bord met een rode pijl.
+? Naast welk voertuig stond Sef te wachten? | een bakfiets | een brommer; een driewieler; een step
+? Welk geluid klonk er voor vertrek? | een korte bel | een luide toeter; een hoge fluittoon; een zachte zoemer
+? Welk teken stond er op het bord aan de overkant? | een rode pijl | een groene cirkel; een blauw kruis; een gele stip
+
+# Na de markt
+> Na de markt telde de bloemist nog vijf bossen tulpen.
+> Hij goot het water uit zijn emmers in een putje naast de kraam.
+> Voor hij wegging vouwde hij zijn gestreepte schort op.
+? Hoeveel bossen had de bloemist nog over? | vijf bossen | drie bossen; zeven bossen; tien bossen
+? Waar goot hij het water in? | een putje | een gieter; een ton; een plantenbak
+? Wat vouwde hij op voor hij wegging? | zijn gestreepte schort | zijn grijze jas; zijn geruite hemd; zijn blauwe sjaal
+
+# Het gevonden doosje
+> Tussen de kussens van de bank zag Mina een plat metalen doosje.
+> Binnenin lagen drie losse knopen.
+> Ze schoof het doosje in de bovenste lade van haar bureau.
+? Wat vond Mina tussen de kussens? | een plat metalen doosje | een rond houten kistje; een klein glazen potje; een papieren envelop
+? Wat lag in het doosje? | drie losse knopen | twee kleine munten; vier paperclips; vijf kralen
+? In welke lade borg Mina het doosje op? | de bovenste lade | de onderste lade; de middelste lade; de rechterlade
+
+# Een nacht op de camping
+> Bij aankomst zette Thijs zijn tent naast een beukenhaag.
+> Na het eten hing hij een natte theedoek aan de scheerlijn.
+> Vlak voor het slapengaan hoorde hij een uil roepen.
+? Naast welke haag zette Thijs de tent op? | een beukenhaag | een ligusterhaag; een taxushaag; een meidoornhaag
+? Wat hing hij na het eten aan de scheerlijn? | een natte theedoek | een wollen trui; een paar sokken; een regenjas
+? Welk dier hoorde hij voor het slapengaan? | een uil | een egel; een kikker; een vos
+
+# Een nieuw nummer
+> Voor de repetitie legde de drummer zijn stokken op een kruk.
+> De bassist haalde een gevouwen vel met aantekeningen uit zijn tas.
+> Halverwege het nummer viel een wasknijper van de lessenaar.
+? Waar legde de drummer zijn stokken neer? | op een kruk | op de grond; op een tafel; op zijn trommel
+? Wat haalde de bassist uit zijn tas? | een gevouwen vel met aantekeningen | een rood stemapparaat; een rol plakband; een stapel visitekaartjes
+? Wat viel er tijdens het nummer? | een wasknijper | een plectrum; een potlood; een paperclip
+
+# Een jas voor de regen
+> Bij de ingang van de kledingwinkel stond een rek met regenjassen.
+> In het pashokje ontdekte Ayla dat het model dat ze aanhad een zak aan de binnenkant had.
+> Na het afrekenen kreeg ze de jas mee in een bruine papieren zak.
+? Wat stond bij de ingang van de kledingwinkel? | een rek met regenjassen | een mand met sjaals; een kast met laarzen; een tafel met truien
+? Welk detail ontdekte Ayla bij het passen? | een zak aan de binnenkant | een afneembare capuchon; een rits op de rug; een gesp aan de hals
+? Waarin kreeg Ayla de jas mee? | een bruine papieren zak | een witte draagtas; een groene doos; een zwarte hoes
+
+# De plantenruil
+> Voor de plantenruil zette Yaël haar stekjes in glazen potjes op een bankje.
+> Een buurman kwam aanlopen met een jonge vijgenboom.
+> Bij het weggaan kreeg Yaël een stekje met zilveren stippen op het blad mee.
+? Waarin zaten de stekjes die Yaël meenam? | glazen potjes | stenen schaaltjes; houten bakjes; plastic bekers
+? Welke plant bracht de buurman mee? | een jonge vijgenboom | een kleine olijfboom; een bloeiende sering; een rode rozenstruik
+? Wat was er aan het blad van haar nieuwe stekje te zien? | zilveren stippen | gele randen; roze nerven; witte strepen
+
+# Soep voor twee
+> Ravi sneed een kleine pompoen in blokjes voor de soep.
+> Tijdens het koken liet hij een houten lepel op de grond vallen.
+> Toen de soep op tafel stond strooide hij pompoenpitten in elke kom.
+? Wat sneed Ravi voor de soep in blokjes? | een kleine pompoen | een zoete aardappel; een grote courgette; een dikke wortel
+? Wat viel er tijdens het koken? | een houten lepel | een glazen deksel; een stalen vork; een stoffen pannenlap
+? Wat strooide Ravi in de soep? | pompoenpitten | gebakken uitjes; sesamzaad; broodblokjes
+
+# Een volle waslijn
+> Aan de waslijn op de binnenplaats hingen twee witte lakens.
+> Toen de wind opstak rolde een lege wasmand over de tegels.
+> Diede zette de wasmand terug onder het afdak.
+? Wat hing er aan de waslijn? | twee witte lakens | drie blauwe lakens; een grijze deken; vier rode handdoeken
+? Wat rolde er over de tegels? | een lege wasmand | een plastic emmer; een bloempot; een schoenenrek
+? Waar zette Diede de wasmand neer? | onder het afdak | naast de schutting; achter de achterdeur; tegen de lantaarnpaal
+
+# De bezorging op nummer tien
+> De fietskoerier stopte bij een voordeur met een gele brievenbus.
+> Op het raam naast de deur plakte een briefje waarop naar de achterom werd verwezen.
+> In de achtertuin kwam iemand het pakket aannemen met tuinhandschoenen aan.
+? Hoe wordt de brievenbus beschreven? | een gele brievenbus | een blauwe brievenbus; een groene brievenbus; een grijze brievenbus
+? Waar zat het briefje? | Op het raam naast de deur | Op de schutting; Tegen een boom; Op het tuinhek
+? Wat droeg de persoon die het pakket aannam aan de handen? | tuinhandschoenen | rubberen wanten; katoenen verband; wollen handschoenen
+
+# Een omweg door het park
+> Mirjam sloeg bij de muziektent rechtsaf.
+> In een plas op het pad lag een groot esdoornblad.
+> Bij de uitgang keek ze nog even naar een hond met een rode halsband.
+? Bij welk bouwwerk sloeg Mirjam rechtsaf? | de muziektent | de serre; de kiosk; het poortgebouw
+? Wat lag er in de plas? | een groot esdoornblad | een dun takje; een sparrenappel; een rieten hoed
+? Wat droeg de hond bij de uitgang? | een rode halsband | een blauw tuigje; een groene strik; een geel jasje
+
+# De tentoonstelling
+> In de hal van het museum hing een foto van een lege tribune.
+> In de zaal ernaast lag een bronzen medaille onder een glazen stolp.
+> Bij de uitgang zette Otto zijn naam met groene inkt in het gastenboek.
+? Wat stond op de foto in de hal? | een lege tribune | een vol plein; een oude kleedkamer; een gesloten stationshal
+? Wat lag onder de stolp? | een bronzen medaille | een zilveren munt; een houten beeldje; een geborduurde vlag
+? Met welke inkt schreef Otto in het gastenboek? | groene inkt | zwarte inkt; rode inkt; paarse inkt
+
+# De ochtendbus
+> Onder het afdak van de halte lag een opgevouwen krant.
+> Toen de bus stopte stapte er een passagier uit met een gele weekendtas.
+> Nur ging op de stoel direct achter de chauffeur zitten.
+? Wat lag onder het afdak van de halte? | een opgevouwen krant | een natte paraplu; een lege beker; een kinderwant
+? Wat droeg de uitstappende passagier? | een gele weekendtas | een rode rugzak; een blauwe koffer; een bruine aktetas
+? Op welke plek koos Nur een stoel? | direct achter de chauffeur | helemaal achteraan; naast de achterdeur; op de tweede rij links
+
+# Een snelle schets
+> Elin klapte haar schetsboek open op een bank met ijzeren leuningen.
+> Ze tekende eerst de drie dakramen van het huis aan de overkant.
+> Toen het papier omwaaide legde ze een steentje op de hoek.
+? Wat voor leuningen had Elins bank? | ijzeren leuningen | houten leuningen; kunststof leuningen; stenen leuningen
+? Wat tekende Elin als eerste? | de drie dakramen | het balkon; het lage tuinhek; de ronde deur
+? Wat legde Elin op het papier? | een steentje | een sleutelhanger; een kastanje; een muntstuk
+
+# Aan de werkbank
+> Sacha legde de losse lade ondersteboven op de werkbank.
+> Uit een blikje haalde ze twee korte schroeven.
+> Na de reparatie schoof ze een geruit vel papier op de bodem van de lade.
+? Hoe legde Sacha de lade op de werkbank? | ondersteboven | op haar kant; schuin tegen de rand; met de voorkant omhoog
+? Wat haalde Sacha uit het blikje? | twee korte schroeven | drie lange spijkers; vier metalen ringen; twee koperen bouten
+? Wat kwam op de bodem van de lade te liggen? | een geruit vel papier | een strook rubber; een lap rood vilt; een egaal stuk karton
+
+# De vroege zwemmers
+> Vlak voor opening zette de badmeester een bord op de stoep bij de ingang.
+> De eerste zwemmer legde een paarse handdoek op een bankje.
+> Na haar eerste baan zette ze haar bidon op het trapje.
+? Waar zette de badmeester het bord neer? | op de stoep bij de ingang | bij de fietsenrekken; in de hal; voor de kleedruimte
+? Wat legde de eerste zwemmer op het bankje? | een paarse handdoek | een witte badjas; een blauwe badmuts; een rode sporttas
+? Waar zette ze haar bidon na de eerste baan? | op het trapje | op de vensterbank; onder de douche; bij de balie
+
+# Een bestelling voor de buren
+> Vlak voor de lunch haalde Kim een plat pakje uit de gangkast.
+> Bij de buren deed iemand open met een grijs schort voor.
+> Als bedankje kreeg Kim een takje rozemarijn mee.
+? Wat haalde Kim uit de gangkast? | een plat pakje | een lange envelop; een zware krat; een grote papieren tas
+? Wat droeg degene die bij de buren opendeed? | een grijs schort | een blauw vest; een wit overhemd; een groen jasje
+? Wat kreeg Kim als bedankje? | een takje rozemarijn | een bosje bieslook; een stekje munt; een blaadje salie
+
+# De nieuwe route
+> Fons vouwde zijn wandelkaart open op de motorkap.
+> Bij het eerste kruispunt wees een groene pijl naar links.
+> Aan het einde van de wandeling at hij een mandarijn op de parkeerplaats.
+? Waarop vouwde Fons de kaart open? | op de motorkap | op een picknicktafel; op een muurtje; op het dashboard
+? Wat wees op het eerste kruispunt naar links? | een groene pijl | een rode driehoek; een blauwe hand; een wit wegwijzertje
+? Welk stuk fruit at Fons na de wandeling? | een mandarijn | een appel; een banaan; een peer
+
+# Stilte in het atelier
+> Op de werktafel in het atelier stond een kom met natte klei.
+> Naast de deur hing een draad waaraan drie kleine werkstukken bungelden.
+> Voordat ze naar huis ging maakte Mette de tafel schoon met een gele spons.
+? Wat zat er in de kom op de werktafel? | natte klei | droog zand; wit gips; blauw glazuur
+? Hoeveel werkstukken hingen aan de draad? | drie kleine werkstukken | twee hoge werkstukken; vier ronde werkstukken; zes platte werkstukken
+? Waarmee maakte Mette de tafel schoon? | een gele spons | een rode borstel; een grijze doek; een blauwe dweil
+
+# Het wiel in de schuur
+> Timo vond achter de grasmaaier een klein houten wiel.
+> In de rand van het wiel zaten twee ingekerfde streepjes.
+> Hij legde het wiel bij de andere onderdelen in een groene gereedschapskist.
+? Waar vond Timo het wiel? | achter de grasmaaier | onder een kast; naast de deur; boven op een ladder
+? Wat zat er in de rand van het wiel? | twee ingekerfde streepjes | drie spijkerkoppen; een stip rode verf; vier boorgaatjes
+? Waar borg Timo het wiel op? | een groene gereedschapskist | een rood laatje; een zwart krat; een blauwe emmer
+
+# De kaart op de stoep
+> Yara vond op de stoep een ansichtkaart met een vuurtoren erop.
+> Op de achterkant stond tussen de regels een klein hartje getekend.
+> Ze stopte de kaart in de brievenbus van nummer twaalf.
+? Wat stond op de voorkant van de ansichtkaart? | een vuurtoren | een watertoren; een windmolen; een zeilboot
+? Wat was op de achterkant getekend? | een klein hartje | een grote ster; een lachend gezicht; een open bloem
+? Bij welk adres stopte Yara haar vondst in de bus? | nummer twaalf | nummer acht; nummer tien; nummer veertien
+
+# Een laatste kop thee
+> In het zaaltje schonk de vrijwilliger de thee uit een witte kan.
+> Uit de rand van het laatste theekopje was een stukje porselein afgebroken.
+> Ada zette na het drinken haar kopje op het dienblad.
+? Waar schonk de vrijwilliger de thee uit? | een witte kan | een blauwe thermosfles; een glazen karaf; een rode pot
+? Wat ontbrak er aan de rand van het laatste kopje? | een stukje porselein | een gouden lijntje; een stukje glas; een blauwe stip
+? Waar zette Ada na het drinken haar kopje neer? | op het dienblad | naast de kan; onder de tafel; op het aanrecht
+
+# De eerste foto
+> De fotocursus begon op het plein bij een gietijzeren fontein.
+> Rens richtte zijn camera op een duif op de rand.
+> Voor de tweede foto hurkte hij naast een metalen paaltje.
+? Waar begon de fotocursus? | bij een gietijzeren fontein | bij een stenen trap; bij een houten brug; bij een glazen paviljoen
+? Welk dier fotografeerde Rens als eerste? | een duif | een spreeuw; een mus; een ekster
+? Naast welk voorwerp hurkte Rens voor de tweede foto? | een metalen paaltje | een lage prullenbak; een fietsenrek; een straatlantaarn
+
+# Op het perron
+> Mouna zag iemand met een bos gele tulpen op het perron.
+> De omroeper zei dat de trein naar spoor vier was verplaatst.
+> Op de roltrap naar het andere spoor hield Mouna haar tas met beide handen vast.
+? Wat droeg de persoon op het perron? | een bos gele tulpen | een bos rode rozen; een boeket witte lelies; een pot paarse viooltjes
+? Naar welk spoor was de trein verplaatst? | spoor vier | spoor één; spoor twee; spoor zes
+? Hoe hield Mouna haar tas vast op de roltrap? | met beide handen | aan één hengsel; tegen haar knie; onder één arm
+
+# Een blauwe draad
+> Eef haalde een rol blauwe draad uit haar naaidoos.
+> Uit het bakje naast de machine koos ze een knoop van parelmoer.
+> Toen de knoop vastzat hing ze het vest over de rugleuning van haar stoel.
+? Wat haalde Eef uit haar naaidoos? | een rol blauwe draad | een rode ritssluiting; een rol witte draad; een zakje kralen
+? Waar was de gekozen knoop van gemaakt? | parelmoer | hout; koper; kurk
+? Waar hing Eef het vest na het naaien? | over de rugleuning van haar stoel | aan een haak bij de deur; over de reling; naast het gordijn
+
+# Het laatste vakje
+> Op zondagochtend maakte Aart een kruiswoordraadsel met een vulpen.
+> Bij het laatste vakje zette hij een vraagteken in de kantlijn.
+> Nadat het antwoord hem te binnen was geschoten legde hij het blad naast zijn krant.
+? Waarmee vulde Aart het raadsel in? | een vulpen | een fineliner; een viltstift; een potlood
+? Welk teken zette hij in de kantlijn? | een vraagteken | een uitroepteken; een sterretje; een pijltje
+? Waar legde hij het blad neer toen hij klaar was? | naast zijn krant | onder zijn bord; op de vensterbank; in een la
+
+# De plank aan de muur
+> Jody legde een korte waterpas boven op de plank.
+> Daarna gaf ze met potlood twee stippen op de muur aan.
+> Toen de plank hing zette ze er een vaas met droogbloemen op.
+? Wat legde Jody op de plank? | een korte waterpas | een lange liniaal; een meetlint; een metalen winkelhaak
+? Welke markeringen zette Jody op de muur? | twee stippen | drie streepjes; één kruisje; vier cirkels
+? Wat zette Jody op de opgehangen plank? | een vaas met droogbloemen | een lamp met een linnen kap; een pot met een varen; een ingelijste foto

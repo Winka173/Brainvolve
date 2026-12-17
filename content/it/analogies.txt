@@ -1,0 +1,110 @@
+pecora : agnello :: capra : ? | capretto | vitello, puledro, cerbiatto
+cavallo : nitrisce :: asino : ? | raglia | abbaia, cinguetta, miagola
+cane : olfatto :: pipistrello : ? | ecolocalizzazione | fotosintesi, mimetismo, ibernazione
+gallina : pollaio :: ape : ? | alveare | formicaio, ovile, porcile
+ape : miele :: mucca : ? | latte | burro, yogurt, ricotta
+pesce : squame :: uccello : ? | piume | branchie, pelliccia, guscio
+farfalla : bruco :: rana : ? | girino | pulcino, avannotto, seme
+gatto : felino :: volpe : ? | canide | anfibio, roditore, rapace
+gufo : vola :: delfino : ? | nuota | striscia, galoppa, trotta
+gatto : miagolio :: maiale : ? | grugnito | belato, raglio, nitrito
+tre : triangolo :: cinque : ? | pentagono | esagono, ottagono, trapezio
+quadrato : quattro lati :: cubo : ? | sei facce | cinque facce, otto facce, dieci facce
+paio : due :: dozzina : ? | dodici | dieci, venti, cento
+metro : lunghezza :: litro : ? | volume | massa, velocità, temperatura
+anno : dodici mesi :: settimana : ? | sette giorni | cinque ore, otto giorni, dieci minuti
+doppio : due volte :: triplo : ? | tre volte | quattro volte, cinque volte, sei volte
+nove : otto :: sei : ? | cinque | sette, quattro, tre
+otto : sedici :: tre : ? | sei | sette, cinque, dieci
+mille : millennio :: cento : ? | secolo | decennio, lustro, semestre
+secondo : minuto :: minuto : ? | ora | mese, giorno, anno
+inverno : primavera :: estate : ? | autunno | luglio, settimana, febbraio
+lunedì : martedì :: giovedì : ? | venerdì | domenica, mercoledì, sabato
+maggio : aprile :: ottobre : ? | settembre | novembre, agosto, dicembre
+mattino : colazione :: mezzogiorno : ? | pranzo | cena, spuntino di mezzanotte, merenda pomeridiana
+ieri : oggi :: oggi : ? | domani | l’altro ieri, il mese scorso, ieri mattina
+alba : tramonto :: sorgere : ? | calare | splendere, ruotare, avanzare
+gennaio : inverno :: luglio : ? | estate | autunno, primavera, semestre
+inverno : solstizio :: primavera : ? | equinozio | plenilunio, temporale, aurora
+febbraio : secondo :: agosto : ? | ottavo | settimo, quinto, nono
+dicembre : gennaio :: domenica : ? | lunedì | martedì, sabato, mercoledì
+fornaio : pane :: vasaio : ? | vaso | violino, scarpa, camicia
+oculista : occhi :: dentista : ? | denti | capelli, piedi, unghie
+sarto : ago :: falegname : ? | pialla | bisturi, pennello da trucco, stetoscopio
+pilota : aereo :: macchinista : ? | treno | nave, taxi, trattore
+fiorista : mazzo :: gelataio : ? | cono gelato | filone di pane, matassa, bobina
+bibliotecario : biblioteca :: farmacista : ? | farmacia | panificio, sartoria, serra
+postino : lettere :: pescivendolo : ? | pesce | piante, gioielli, verdure
+fotografo : scattare :: pittore : ? | dipingere | accordare, cucire, potare
+giardiniere : siepe :: parrucchiere : ? | capelli | stoffa, legna, carta
+nuotatore : piscina :: ciclista su pista : ? | velodromo | ippodromo, pista di pattinaggio, maneggio
+termometro : temperatura :: bilancia : ? | peso | distanza, durata, velocità
+cavatappi : tappo :: apriscatole : ? | lattina | barattolo a vite, cassetta di legno, lattiera
+temperino : matita :: arrotino : ? | coltello | bicchiere, molletta, spazzola
+compasso : cerchio :: squadra da disegno : ? | angolo retto | ellisse, spirale, arco
+timone : barca :: manubrio : ? | bicicletta | zaino, cancello, tappeto
+ombrello : pioggia :: parasole : ? | sole | grandine, nebbia, vento
+frigorifero : raffreddare :: tostapane : ? | tostare | sciacquare, congelare, impastare
+rastrello : foglie :: scopa : ? | briciole | fili da cucire, francobolli, denti
+binocolo : lontano :: microscopio : ? | minuscolo | enorme, rumoroso, caldo
+rubinetto : acqua :: interruttore della luce : ? | corrente elettrica | aria, sabbia, vapore
+bicicletta : pedali :: barca a remi : ? | remi | ali, binari, ruote
+guanto : mano :: calza : ? | piede | polso, viso, gomito
+camicia : manica :: pantalone : ? | gamba | tasca, cintura, asola
+libro : pagine :: scala : ? | gradini | finestre, tegole, grondaie
+tavolo : appoggiare oggetti :: divano : ? | sedersi | innaffiare, stirare, bollire
+tappo : bottiglia :: coperchio : ? | pentola | forchetta, tovagliolo, strofinaccio
+quadro : cornice :: fotografia stampata : ? | portafoto | album musicale, diapositiva, fotocamera
+orologio analogico : lancetta :: bussola magnetica : ? | ago | cursore, catena, vite
+calamaio : inchiostro :: saliera : ? | sale | zucchero, olio, pepe
+bicchiere : vetro :: scatolone : ? | cartone | seta, terracotta, piombo
+grano : farina :: olive : ? | olio | sale, miele, caffè
+uva : uvetta :: prugna : ? | prugna secca | pera cotta, succo di mela, pesca sciroppata
+pomodori : passata :: mele : ? | purea di mele | succo di pera, scorza d’arancia, latte di cocco
+carota : radice :: sedano : ? | gambo | seme, nocciolo, bulbo
+riccio : castagna :: baccello : ? | pisello | fragola, noce, pesca
+nocciolo : pesca :: torsolo : ? | mela | ciliegia, susina, albicocca
+limone : aspro :: miele : ? | dolce | amaro, piccante, salato
+cannella : spezia :: basilico : ? | erba aromatica | cereale, legume, fungo
+spaghetti : pasta :: provolone : ? | formaggio | ortaggio, frutto, biscotto
+minestra : scodella :: caffè espresso : ? | tazzina | forchetta, cucchiaio, tagliere
+mare : salato :: ruscello : ? | dolce | amaro, secco, piccante
+fiume : sfociare :: ramo : ? | germogliare | grandinare, tuonare, piovigginare
+isola : acqua :: oasi : ? | deserto | mare, ghiacciaio, città
+montagna : vetta :: albero : ? | cima | radice, corteccia, tronco
+tronco : corteccia :: arancia : ? | buccia | succo, spicchio, polpa
+abisso : profondità :: vetta : ? | altezza | larghezza, durata, peso
+tuono : udito :: lampo : ? | vista | olfatto, gusto, tatto
+pioggia : goccia :: neve : ? | fiocco | pozzanghera, vapore, chicco
+brezza : vento :: pioviggine : ? | pioggia | sole, grandine, lampo
+duna : sabbia :: iceberg : ? | ghiaccio | ghiaia, argilla, granito
+violino : arco :: tamburo : ? | bacchetta | mantice, pedale, tastiera
+pianoforte : tasti :: arpa : ? | corde | valvole, cannucce, piatti
+orchestra : direttore :: squadra sportiva : ? | allenatore | spettatore, cronista, custode
+film : regista :: romanzo : ? | scrittore | lettore, proiezionista, libraio
+poesia : verso :: prosa : ? | frase | battuta musicale, accordo, cornice
+partitura : note :: ricetta : ? | ingredienti | date di calendario, numeri civici, nomi di strade
+quadro : galleria :: film : ? | cinema | negozio di dischi, biblioteca, bottega
+attore : recitare :: ballerino : ? | danzare | suturare, stampare, arrotolare
+chitarra : pizzicare :: flauto : ? | soffiare | percuotere, raschiare, sfregare
+canzone : strofa :: sonetto : ? | quartina | capitolo, fotogramma, inquadratura
+salire : scendere :: entrare : ? | uscire | spingere, piegare, bussare
+chiaro : scuro :: largo : ? | stretto | curvo, pieno, robusto
+prima : dopo :: sopra : ? | sotto | davanti, oltre, accanto
+aprire : aperto :: chiudere : ? | chiuso | diviso, piegato, stanco
+mangiare : mangiato :: correre : ? | corso | corsa, corridore, corre
+nuovo : nuovissimo :: fresco : ? | freschissimo | freschezza, freschetto, rinfrescante
+ragazzo : ragazza :: maestro : ? | maestra | maestre, maestri, maestria
+uovo : uova :: dito : ? | dita | ditale, ditata, ditino
+pesce : pesci :: fiore : ? | fiori | fiorire, fioraio, fioritura
+carro : carretto :: libro : ? | libretto | libreria, libraio, librone
+alunni : classe :: musicisti : ? | orchestra | mandria, branco, flotta
+francobollo : busta :: etichetta di prezzo : ? | confezione | spesa, saldo, sconto
+scarpa : calzolaio :: orologio : ? | orologiaio | barbiere, bagnino, muratore
+stivale : calzatura :: basco : ? | copricapo | arredo, stoviglia, borsetta
+pinzetta : afferrare :: forbici : ? | tagliare | misurare, incollare, levigare
+retina : occhio :: timpano : ? | orecchio | naso, polmone, ginocchio
+gomito : braccio :: ginocchio : ? | gamba | collo, spalla, schiena
+respirare : polmoni :: annusare : ? | naso | stomaco, denti, unghie
+occhiali : occhi :: guanti : ? | mani | piedi, ginocchia, polpacci
+agenda : appuntamenti :: rubrica : ? | recapiti | temperature, ricette, nuvole

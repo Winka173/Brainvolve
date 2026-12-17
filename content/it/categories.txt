@@ -1,0 +1,110 @@
+frutto con nocciolo | pesca | lampone, kiwi, mirtillo
+agrumi | mandarino | prugna, fico, ananas
+legumi | lenticchia | miglio, bietola, castagna
+cereali | orzo | sesamo, lupino, mandorla
+formaggi freschi | stracchino | pecorino stagionato, prosciutto cotto, tonno
+erbe aromatiche | maggiorana | cavolfiore, lattuga, radicchio
+ortaggi a foglia | spinacio | zucca, ravanello, peperone
+pasta lunga | linguine | fusilli, conchiglie, ditalini
+ingredienti che fanno lievitare il pane | lievito madre | sale fino, olio, semi di papavero
+dolci al cucchiaio | budino | crostata, cantucci, grissini
+uccelli rapaci diurni | falco | merlo, oca, rondine
+uccelli che non volano | struzzo | airone, cicogna, gabbiano
+anfibi | salamandra | lucertola, vipera, tartaruga
+mammiferi marini | delfino | squalo, merluzzo, polpo
+felini | lince | volpe, lontra, faina
+insetti | cicala | ragno, millepiedi, scorpione
+crostacei | granchio | seppia, medusa, spugna
+molluschi bivalvi | cozza | lumaca, aragosta, riccio di mare
+animali con gli aculei | istrice | tasso, lepre, marmotta
+animali che tessono ragnatele | ragno crociato | formica, cavalletta, libellula
+alberi da frutto | albicocco | betulla, cipresso, abete
+conifere | larice | acero, faggio, salice
+fiori che crescono da bulbi | tulipano | rosa, lavanda, geranio
+piante rampicanti | edera | basilico, tarassaco, girasole
+funghi | porcino | muschio, felce, cicoria
+pietre vulcaniche | pomice | marmo, gesso, arenaria
+pietre preziose | rubino | caolino, calcare, ghiaia
+forme di precipitazione | grandine | rugiada, arcobaleno, brina
+ambienti d’acqua dolce | torrente | mare, oceano, barriera corallina
+fenomeni legati ai fulmini | tuono | marea, tramonto, siccità
+utensili per cucire a mano | ago | scalpello, spatola, tenaglia
+utensili per avvitare viti con intaglio | cacciavite a taglio | pinza, lima, martello
+strumenti per misurare la febbre | termometro | barometro, cronometro, amperometro
+strumenti per orientarsi con il nord magnetico | bussola | livella, bilancia, bilanciere
+strumenti per pesare | bilancia da cucina | frullatore, colapasta, spremiagrumi
+attrezzi per tagliare l’erba alta | falce | zappa, rastrello, vanga
+utensili per forare il legno | trapano | raspa, morsetto, pialla
+strumenti per vedere oggetti microscopici | microscopio | periscopio, binocolo, telescopio
+strumenti per misurare il tempo | clessidra | tachimetro, contachilometri, igrometro
+oggetti per cancellare la matita | gomma da cancellare | temperino, pennarello, righello
+rivestimenti per i pavimenti | parquet | tendaggio, controsoffitto, mensola
+mobili su cui sedersi | sgabello | comodino, credenza, libreria
+biancheria da bagno | accappatoio | coprimaterasso, federa, sottopiatto
+biancheria da letto | lenzuolo | presina, strofinaccio, canovaccio
+stoviglie per bere | tazza | vassoio, zuppiera, insalatiera
+utensili per servire la minestra | mestolo | grattugia, schiaccianoci, pelapatate
+componenti che trattengono la polvere in un aspirapolvere | filtro | interruttore, rotella, cavo
+elettrodomestici per lavare i piatti | lavastoviglie | asciugatrice, tostapane, congelatore
+oggetti per riporre i vestiti piegati | cassettiera | portavasi, leggio, portombrelli
+recipienti progettati per innaffiare | annaffiatoio | scolapasta, portapenne, saliera
+calzature | mocassino | berretto, cintura, sciarpa
+copricapi | basco | guanto, bretella, sandalo
+tessuti di origine animale | seta | cotone, lino, canapa
+accessori per tenere su i pantaloni | bretelle | foulard, gemelli, collana
+chiusure per giacche | cerniera lampo | orlo, colletto, polsino
+abiti da indossare per dormire | pigiama | impermeabile, tailleur, tuta da sci
+indumenti da portare in piscina | costume da bagno | cappotto, mantella, jeans
+accessori da portare alle orecchie | orecchini | bracciali, cavigliere, spille
+parti della scarpa sotto il piede a contatto con il suolo | suola | linguetta, plantare, tomaia
+accessori che permettono di vedere sott’acqua | maschera subacquea | visiera da saldatore, mascherina antipolvere, mascherina da notte
+mezzi che viaggiano su rotaie | tram | traghetto, autobus, mongolfiera
+mezzi che volano senza motore | aliante | motoscafo, battello, elicottero
+mezzi con due ruote | bicicletta | quadriciclo, triciclo, slitta
+mezzi che trasportano auto per mare | traghetto | kayak, pedalò, pattino a rotelle
+parti di un ombrello | stecca | manubrio, tergicristallo, pedale
+luoghi dove si prendono gli aerei | aeroporto | autostazione, porto, maneggio
+strutture per attraversare un fiume a piedi | passerella | tettoia, campanile, chiosco
+luoghi di pernottamento | ostello | officina, museo, stadio
+documenti di viaggio | passaporto | ricetta, scontrino, pagella
+edifici con un fascio luminoso per i naviganti | faro | granaio, baita, frantoio
+strumenti a corde | violoncello | clarinetto, tromba, tamburo
+strumenti a fiato | oboe | arpa, viola, pianoforte
+strumenti a percussione | xilofono | flauto, chitarra, fisarmonica
+chi dirige un’orchestra | direttore | liutaio, accordatore, ballerino
+professioni che curano gli animali | veterinario | geometra, postino, archivista
+professioni che progettano edifici | architetto | farmacista, orologiaio, fotografo
+artigiani che fabbricano violini | liutaio | vasaio, fabbro, tappezziere
+mestieri che portano la posta | portalettere | muratore, cartolaio, pescivendolo
+persone che pilotano un aeroplano | aviatori | palombari, macchinisti ferroviari, tramvieri
+artisti che scolpiscono la pietra | scultori | cantanti, doppiatori, pianisti
+sport praticati sul ghiaccio | pattinaggio artistico | canottaggio, surf, pallamano
+sport con racchetta | badminton | golf, equitazione, nuoto
+discipline dell’atletica con lanci | getto del peso | salto in lungo, staffetta, marcia
+sport che prevedono una rete tra i giocatori | pallavolo | rugby, bowling, ciclismo
+giochi con tessere numerate da puntini | domino | dama, scacchi, tris
+giochi con pezzi chiamati alfieri | scacchi | bocce, lippa, campana
+sport praticati in acqua | nuoto sincronizzato | salto con l’asta, tiro con l’arco, salto triplo
+oggetti che i giocatori spingono nel curling | pietra | volano, birillo, disco da lancio
+attrezzi per vogare | remi | pinne, sci, bastoncini
+protezioni per gli occhi in piscina | occhialini | cuffia, ciabatte, pinne
+unità di lunghezza | centimetro | litro, secondo, grammo
+unità di tempo | minuto | metro, milligrammo, decilitro
+unità di massa | chilogrammo | ora, chilometro, millilitro
+figure piane con quattro lati | trapezio | triangolo, pentagono, esagono
+figure piane senza angoli | ellisse | rettangolo, rombo, ottagono
+solidi con due basi circolari | cilindro | cubo, cono, piramide
+organi che filtrano il sangue e producono urina | reni | polmoni, stomaco, orecchie
+organi di senso per percepire il suono | orecchie | occhi, naso, lingua
+articolazioni degli arti inferiori | caviglia | gomito, polso, spalla
+pianeti del sistema solare | Nettuno | Sole, Luna, Via Lattea
+mesi di trenta giorni | aprile | marzo, luglio, dicembre
+giorni del fine settimana | domenica | martedì, giovedì, venerdì
+fenomeni luminosi nel cielo | arcobaleno | eco, vento, rugiada
+verbi che indicano un modo di guardare | scrutare | afferrare, soffiare, sbucciare
+verbi che indicano un modo di parlare | bisbigliare | grattare, camminare, ritagliare
+parole che indicano un colore | indaco | gesso, quarzo, granito
+nomi di venti | maestrale | solstizio, equinozio, crepuscolo
+nomi che indicano parentela | nipote | collega, inquilino, cliente
+parole che indicano una quantità di dodici unità | dozzina | coppia, decina, metà
+aggettivi che indicano un sapore | amarognolo | tiepido, elastico, brillante

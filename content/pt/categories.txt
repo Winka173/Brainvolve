@@ -1,3 +1,113 @@
+Fruta cítrica | mexerica | mamão, banana, abacate
+Fruta com caroço grande | pêssego | amora, melancia, uva
+Raiz comestível | mandioca | agrião, vagem, couve
+Folha usada em salada | alface | rabanete, abobrinha, jiló
+Leguminosa | lentilha | milho, centeio, aveia
+Cereal | arroz | ervilha, castanha, gergelim
+Tempero de casca | canela | cravo, cominho, orégano
+Erva aromática | alecrim | noz-moscada, pimenta-do-reino, gengibre
+Queijo | muçarela | margarina, coalhada, manteiga
+Massa em formato de tubo | penne | talharim, nhoque, lasanha
+Doce feito com coco | cocada | goiabada, bananada, pé de moleque
+Bebida preparada por infusão | chá de hortelã | suco de maracujá, vitamina de banana, água de coco
+Preparação assada | pão de queijo | tapioca de frigideira, ovo pochê, purê de mandioquinha
+Fruta de polpa roxa | açaí | pitanga, graviola, carambola
+Ingrediente em pó | fubá | mel, vinagre, leite
+Mamífero que voa | morcego | gaivota, libélula, mariposa
+Ave que não voa | ema | beija-flor, tucano, pardal
+Ave de rapina noturna | coruja | andorinha, sabiá, garça
+Réptil | iguana | sapo, surubim, lesma
+Anfíbio | perereca | lagartixa, traíra, caracol
+Inseto | joaninha | aranha, carrapato, centopeia
+Aracnídeo | escorpião | vaga-lume, lacraia, grilo
+Crustáceo | siri | ostra, lula, estrela-do-mar
+Molusco com duas conchas | mexilhão | polvo, náutilo, caramujo
+Mamífero marinho | baleia | sardinha, arraia, moreia
+Peixe de água doce | pirarucu | cavalo-marinho, bacalhau, linguado
+Roedor | capivara | quati, tamanduá, tatu
+Felino | jaguatirica | anta, irara, preguiça
+Réptil com casco | tartaruga | cobra, lagarto, minhoca
+Animal que produz seda | bicho-da-seda | mosquito, cigarra, besouro
+Árvore frutífera | jabuticabeira | samambaia, violeta, capim
+Planta ornamental com espinhos | cacto | lírio, antúrio, orquídea
+Flor de jardim | margarida | almeirão, acelga, espinafre
+Parte subterrânea da planta | raiz | flor, folha, fruto
+Árvore de tronco fibroso típica de praia | coqueiro | araucária, ipê, amoreira
+Fungo comestível | champignon | tofu, pepino, palmito
+Bioma brasileiro | caatinga | savana africana, floresta boreal, pradaria canadense
+Curso de água natural | riacho | poço, lagoa, açude
+Água em estado sólido | granizo | garoa, orvalho, chuva
+Forma de relevo | planalto | baía, lago, canal
+Abertura por onde sai lava | cratera vulcânica | duna, planície, vale
+Ponto cardeal | oeste | frente, esquerda, centro
+Estação do ano | outono | janeiro, quinzena, madrugada
+Dia da semana | quinta-feira | setembro, verão, véspera
+Mês com 30 dias | abril | maio, janeiro, agosto
+Unidade de duração | minuto | metro, grama, litro
+Fase da Lua | lua cheia | pôr do sol, arco-íris, chuva de meteoros
+Planeta do Sistema Solar | Saturno | lua, sol, cometa
+Cor do arco-íris | violeta | marrom, cinza, bege
+Fenômeno meteorológico com trovões | trovoada | geada, neblina, sereno
+Unidade de massa | quilograma | quilômetro, centímetro, mililitro
+Unidade de volume | litro | minuto, hectare, quilômetro
+Instrumento que mede a massa | balança | régua, bússola, cronômetro
+Ferramenta para apertar parafusos | chave de fenda | lixa, pá, broca
+Ferramenta para cortar madeira | serrote | trincha, espátula, trena
+Instrumento para traçar círculos | compasso | esquadro, transferidor, fita métrica
+Material transparente | vidro incolor | concreto, cortiça, tijolo
+Metal | alumínio | borracha, algodão, argila
+Tecido de fibra vegetal | linho | seda, lã, náilon
+Fonte de energia renovável | vento | carvão mineral, petróleo, gás natural
+Móvel para guardar roupas | guarda-roupa | poltrona, escrivaninha, banco
+Utensílio de cozinha com furos | escorredor de macarrão | tábua de corte, frigideira, concha
+Aparelho para conservar comida fria | geladeira | liquidificador, cafeteira, torradeira
+Objeto para proteger os olhos do sol | óculos escuros | luva, meia, cinto
+Peça de roupa para os pés | meia | gravata, colete, blusa
+Tipo de calçado | sandália | tiara, broche, avental
+Material de papelaria para colar | fita adesiva | apontador, borracha, régua
+Objeto com espiral e folhas | caderno | estojo, clipe, carimbo
+Acessório para prender o cabelo | presilha | pulseira, tornozeleira, anel
+Item usado em costura manual | dedal | funil, peneira, pincel
+Brinquedo que gira sobre uma ponta | pião | peteca, bolinha de gude, dominó
+Jogo de tabuleiro | damas | esconde-esconde, pega-pega, amarelinha
+Jogo de cartas | buraco | bocha, bilhar, boliche
+Instrumento de cordas | cavaquinho | flauta, triângulo, reco-reco
+Instrumento musical de sopro | clarinete | tamborim, xilofone, pandeiro
+Instrumento musical com teclas | piano | berimbau, cuíca, trombone
+Instrumento musical de percussão | surdo | fagote, harpa, bandolim
+Gênero musical brasileiro | chorinho | tango, flamenco, polca
+Esporte praticado em piscina | nado artístico | skate, esgrima, beisebol
+Esporte com rede e sem raquete | vôlei | tênis, badminton, tênis de mesa
+Esporte com provas de velocidade em bicicleta | ciclismo | remo, patinação, atletismo
+Equipamento de badminton | peteca | taco, prancha, capacete de natação
+Profissional que faz pães | padeiro | fotógrafo, vidraceiro, contador
+Profissional que conserta sapatos | sapateiro | motorista, pintor, jardineiro
+Profissional que cuida de animais | veterinário | dentista, geólogo, arquiteto
+Profissional que pilota avião | aviador | maquinista, timoneiro, ciclista
+Profissional que desenha mapas | cartógrafo | pedreiro, encanador, confeiteiro
+Local para pegar livros emprestados | biblioteca | padaria, fliperama, borracharia
+Local para assistir a filmes | cinema | lavanderia, cartório, sapataria
+Local onde se fabricam produtos | fábrica | praça, trilha, ponto de ônibus
+Comércio de flores | floricultura | ótica, papelaria, açougue
+Transporte que anda sobre trilhos | metrô | balsa, caminhonete, teleférico
+Embarcação a remo | canoa | helicóptero, trator, bonde
+Veículo sem motor com pedais | bicicleta | patinete elétrico, motocicleta, ônibus
+Documento de viagem internacional | passaporte | diploma, holerite, contrato de aluguel
+Parte de um aeroporto | pista de pouso | corredor de ônibus, ciclovia, atracadouro
+Parte de uma bicicleta | guidão | leme, hélice, âncora
+Tipo de telhado | telhado de duas águas | piso de madeira, janela de correr, porta sanfonada
+Órgão que bombeia sangue | coração | estômago, pulmão, fígado
+Sentido que percebe odores | olfato | tato, visão, audição
+Parte do rosto | queixo | cotovelo, panturrilha, pulso
+Dedo da mão | polegar | clavícula, tornozelo, calcanhar
+Figura geométrica de três lados | triângulo | quadrado, círculo, losango
+Forma geométrica sem vértices | círculo | trapézio, pentágono, hexágono
+Sólido geométrico com seis faces quadradas | cubo | esfera, cone, cilindro
+Operação aritmética | divisão | parágrafo, quilate, adjetivo
+Sinal de pontuação | vírgula | algarismo, consoante, pronome
+Classe gramatical de correr e sorrir | verbo | artigo, preposição, conjunção
+Pronome pessoal | nós | ontem, apesar, aqui
+Palavra com acento agudo | café | avô, maçã, papel
 uma fruta | manga | cenoura, cadeira, rio
 um animal | coelho | lápis, nuvem, pão
 uma cor | roxo | mesa, inverno, sapato

@@ -1,0 +1,60 @@
+# W czwartek przed pracą Ania oddała do biblioteki atlas ptaków. Na weekend wypożyczyła poradnik o uprawie ziół.
+Którego dnia Ania poszła do biblioteki? | w czwartek | we wtorek, w piątek, w sobotę
+Co Ania zwróciła do biblioteki? | atlas ptaków | zbiór opowiadań, album o górach, mapę miasta
+# Na piknik Paweł zabrał kanapki w fioletowym pudełku. Koc rozłożył pod kasztanowcem.
+Jaki kolor miało pudełko z kanapkami? | fioletowy | pomarańczowy, zielony, granatowy
+Pod jakim drzewem Paweł rozłożył koc? | pod kasztanowcem | pod brzozą, pod lipą, pod wierzbą
+# Na przystanku obok kina Basia wsiadła do autobusu numer osiem. Wysiadła przy pływalni.
+Gdzie Basia wsiadła do autobusu? | obok kina | obok apteki, przed ratuszem, przy dworcu
+Jaki numer miał autobus Basi? | osiem | trzy, pięć, jedenaście
+# Tomek wyrabiał ciasto na bułki w metalowej misce. Przed pieczeniem posypał bułki makiem.
+W jakiej misce Tomek wyrabiał ciasto? | metalowej | szklanej, drewnianej, porcelanowej
+Czym Tomek posypał bułki? | makiem | sezamem, kminkiem, cukrem
+# W pracowni garncarskiej Halina ulepiła wazon. Do ozdobienia gliny użyła stempla w kształcie liścia.
+Co Halina ulepiła z gliny? | wazon | dzbanek, figurkę, świecznik
+Jaki kształt miał stempel Haliny? | liścia | gwiazdy, serca, trójkąta
+# W piątkowe popołudnie Karol znalazł rękawiczki na murku przy wejściu do parku. Zaniósł je do dyżurki strażnika.
+Co Karol znalazł na murku? | rękawiczki | klucze, okulary, słuchawki
+Dokąd Karol zaniósł znalezisko? | do dyżurki strażnika | na przystanek, do kiosku, na pocztę
+# Na strychu u cioci Marta otworzyła zieloną walizkę. W środku leżał plik pocztówek znad morza.
+Gdzie Marta znalazła walizkę? | na strychu | w piwnicy, w schowku, w garażu
+Co było w walizce Marty? | pocztówki znad morza | mapy szlaków, stare zeszyty, zdjęcia klasowe
+# W punkcie napraw Aneta oddała do zszycia pasek od torby. Umówiła się na odbiór w środę.
+Co Aneta oddała do zszycia? | pasek od torby | kieszeń kurtki, mankiet koszuli, uchwyt plecaka
+Na jaki dzień Aneta umówiła się po odbiór? | na środę | na poniedziałek, na czwartek, na sobotę
+# W sobotę na targu Marek wybrał trzy gruszki. Sprzedawczyni włożyła owoce do papierowej torebki.
+Ile gruszek kupował Marek? | trzy | dwie, cztery, pięć
+Do czego sprzedawczyni włożyła gruszki? | do papierowej torebki | do wytłaczanki, do płóciennego worka, do plastikowej siatki
+# W poniedziałek o dziewiątej Ewa zaczęła lekcję gry na skrzypcach. Nauczyciel poprosił ją o powtórzenie początku melodii.
+O której zaczęła się lekcja Ewy? | o dziewiątej | o ósmej, o dziesiątej, o jedenastej
+Na jakim instrumencie uczy się grać Ewa? | na skrzypcach | na flecie, na gitarze, na pianinie
+# Na wystawie fotografii Oskar najdłużej oglądał zdjęcie oszronionego mostu. Podpis głosił, że zrobiono je w styczniu.
+Co przedstawiało zdjęcie oglądane najdłużej przez Oskara? | oszroniony most | górską chatę, pusty peron, zapisany mur
+W którym miesiącu zrobiono zdjęcie mostu? | w styczniu | w lutym, w marcu, w listopadzie
+# Zosia zostawiła ciasto do ostygnięcia na parapecie. Po godzinie przykryła je lnianą ściereczką.
+Gdzie Zosia studziła ciasto? | na parapecie | na stole, na balkonie, na kuchence
+Czym Zosia przykryła ciasto? | lnianą ściereczką | papierem do pieczenia, pokrywką, folią spożywczą
+# Po zajęciach z rysunku Janek został w świetlicy kwadrans dłużej. W tym czasie ostrzył kredki.
+O ile dłużej Janek został w świetlicy? | o kwadrans | o pięć minut, o pół godziny, o godzinę
+Czym zajmował się Janek po lekcji rysunku? | ostrzył kredki | mył pędzle, składał sztalugę, ścierał tablicę
+# W schronisku górskim Kasia zamówiła zupę pomidorową. Usiadła przy oknie z widokiem na las.
+Jaką zupę zamówiła Kasia? | pomidorową | ogórkową, grzybową, cebulową
+Na co wychodziło okno obok Kasi? | na las | na potok, na stok narciarski, na parking
+# Na konkurs balkonowy Ula zgłosiła pelargonie. Przy doniczkach umieściła tabliczki z nazwami odmian.
+Jakie rośliny Ula zgłosiła na konkurs? | pelargonie | begonie, petunie, bratki
+Co było napisane na tabliczkach Uli? | nazwy odmian | daty sadzenia, ceny sadzonek, instrukcje podlewania
+# Na spotkanie klubu książki Agata upiekła ciasteczka owsiane. Przyniosła je w puszce w paski.
+Jakie ciasteczka upiekła Agata? | owsiane | maślane, kokosowe, migdałowe
+Jaki wzór miała puszka Agaty? | paski | kropki, kwiaty, kratkę
+# W nocnym pociągu Milena zajęła miejsce przy przejściu. Z plecaka wyjęła cienki szal.
+Gdzie siedziała Milena w pociągu? | przy przejściu | przy oknie, przy drzwiach wagonu, w wagonie restauracyjnym
+Co Milena wyjęła z plecaka? | cienki szal | grubą czapkę, małą poduszkę, bawełnianą koszulę
+# Przed pierwszą grą w bule Filip przeczytał zasady na tablicy. Na próbę zagrał z dwiema koleżankami.
+Gdzie Filip znalazł zasady gry w bule? | na tablicy | w zeszycie, w gazecie, na opakowaniu
+Ile koleżanek grało z Filipem? | dwie | trzy, cztery, pięć
+# Ewelina kupiła wejściówkę na sobotni seans o siedemnastej. W kasie poprosiła o miejsce w ostatnim rzędzie.
+O której miał się rozpocząć seans Eweliny? | o siedemnastej | o szesnastej, o osiemnastej, o dwudziestej
+W którym rzędzie Ewelina chciała usiąść? | w ostatnim | w pierwszym, w trzecim, w piątym
+# Ada zamówiła owocowy kompot do obiadu. Podano go w szklance z szerokim uchem.
+Co Ada zamówiła do picia? | owocowy kompot | sok jabłkowy, wodę z miętą, czarną herbatę
+W jakim naczyniu podano napój Ady? | w szklance z uchem | w glinianym kubku, w porcelanowej filiżance, w metalowym dzbanku

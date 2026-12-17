@@ -1,0 +1,96 @@
+# Bij de ingang van de buurttuin staat een kastje met zaden. Vandaag liggen er zakjes met radijszaad in en op het deurtje hangt een kaartje met de zaaitijd.
+Welke zaden liggen vandaag in het kastje? | radijszaad | wortelzaad, spinaziezaad, bonenzaad
+Waar staat de zaaitijd op? | een kaartje | een houten bord, een plantenlabel, een zakje
+# De leesclub komt deze maand bij Lotte thuis bijeen. Iedereen neemt zijn eigen boek mee en Lotte bakt een citroencake voor bij de thee.
+Bij wie thuis komt de leesclub bijeen? | Lotte | Eline, Rosa, Femke
+Wat bakt Lotte voor de leesclub? | een citroencake | een appeltaart, een boterkoek, een krentenbrood
+# De pont vaart op zondagochtend vanaf negen uur. Fietsers wachten op de strook naast het wachthokje totdat de schipper het hek opent.
+Hoe laat begint de pont op zondag te varen? | negen uur | acht uur, tien uur, elf uur
+Waar wachten fietsers op de pont? | naast het wachthokje | voor het loket, achter de slagboom, onder de brug
+# Tijdens de buurtmarkt staat de kraam met tweedehands boeken bij de fontein. De opbrengst van de kraam gaat naar de speeltuin in de wijk.
+Wat verkoopt de kraam bij de fontein? | tweedehands boeken | zelfgemaakte jam, houten speelgoed, wollen sokken
+Waar gaat de opbrengst van de boekenkraam naartoe? | de speeltuin | het zwembad, de bibliotheek, de fietsenstalling
+# Farid maakt een vogelhuisje van een oude plank. Hij boort de opening met een geleende boor en zet het huisje op een paal.
+Waarvan maakt Farid het vogelhuisje? | een oude plank | een houten krat, een dikke tak, een lege kist
+Waarop zet Farid het vogelhuisje? | op een paal | op een hek, op een tafel, op een muur
+# Vanmiddag krijgt het museum een groep bezoekers uit de buurt. Hun rondleiding begint bij de maquette van de haven en duurt drie kwartier.
+Bij welk voorwerp begint de rondleiding? | de maquette van de haven | het portret van de schipper, de oude havenkaart, het scheepsanker
+Hoelang duurt de rondleiding door het museum? | drie kwartier | een halfuur, een uur, anderhalf uur
+# De bloemenwinkel is dinsdag dicht omdat de vloer wordt vernieuwd. Woensdag gaat de winkel om tien uur weer open.
+Wat wordt er dinsdag vernieuwd in de bloemenwinkel? | de vloer | de toonbank, het plafond, de etalage
+Hoe laat gaat de bloemenwinkel woensdag weer open? | tien uur | negen uur, elf uur, twaalf uur
+# Voor de lange wandeling stopt Mees twee bananen in zijn rugzak. Halverwege de route vult hij zijn fles bij een kraantje aan de rand van het bos.
+Welk fruit neemt Mees mee op zijn wandeling? | bananen | peren, appels, mandarijnen
+Waar staat het kraantje dat Mees gebruikt? | aan de rand van het bos | aan de voet van de duinen, op het dorpsplein, bij de ingang van een park
+# Bij het naaiatelier ligt een mand met restjes stof voor bezoekers. Bovenop ligt een stuk geel katoen waar Vera een brillenzakje van maakt.
+Welke stof gebruikt Vera? | geel katoen | rood linnen, blauwe wol, groene zijde
+Wat maakt Vera van de stof? | een brillenzakje | een pannenlap, een kussenhoes, een boekenlegger
+# Achter het oude station is een wandelpad aangelegd. Het pad volgt de spoorlijn tot aan een bruggetje over een beek.
+Waar begint het nieuwe wandelpad? | achter het oude station | naast het gemeentehuis, bij een molen, tegenover het postkantoor
+Over welk water ligt het bruggetje? | een beek | een vaart, een rivier, een gracht
+# De schilder zet zijn ezel onder een kastanjeboom en kijkt uit over het weiland. Hij begint met de grijze lucht en schildert daarna het gras.
+Onder welke boom staat de ezel? | een kastanjeboom | een eik, een wilg, een linde
+Welk deel van het uitzicht schildert hij eerst? | de grijze lucht | de wolken boven de bomen, het hek langs het pad, de sloot bij de akker
+# Mila haalt bij de boerderij een doos met zes eieren. Op weg naar huis stopt ze bij de bakker voor een rozijnenbol.
+Hoeveel eieren haalt Mila bij de boerderij? | zes | vier, acht, twaalf
+Wat haalt Mila op weg naar huis bij de bakker? | een rozijnenbol | een sesambroodje, een volkorenbrood, een krentenstol
+# De cursisten verzamelen zich voor hun eerste roeiles op de steiger. Voordat ze in de boot stappen krijgen ze uitleg over het vasthouden van de riemen.
+Waar verzamelen de cursisten zich voor de roeiles? | op de steiger | in het botenhuis, bij de fietsenrekken, op het terras
+Waarover gaat de uitleg voor het instappen? | het vasthouden van de riemen | het sturen van de boot, het afmeren aan de kade, het drogen van de boot
+# Daan is terug van een kampeervakantie en sorteert zijn foto's. Hij kiest een foto van de tent in de ochtendmist voor de voorkant van het album.
+Wat voor vakantie staat op Daans foto's? | een kampeervakantie | een fietsvakantie, een stedentrip, een zeilvakantie
+Welk onderwerp kiest Daan voor de voorkant van zijn album? | de tent in de ochtendmist | de caravan in de regen, het meer in de avondzon, het bos in de sneeuw
+# De bibliotheek organiseert vrijdag een puzzelmiddag op de eerste verdieping. Wie mee wil doen kan bij de balie een deelnamekaart halen.
+Op welke dag is de puzzelmiddag? | vrijdag | dinsdag, donderdag, zaterdag
+Wat haal je bij de balie als je wilt meedoen? | een deelnamekaart | een potlood, een plattegrond, een puzzelboek
+# In de werkplaats probeert Esra een piepende deur stil te krijgen. Ze smeert de scharnieren en veegt met een doek de druppels van de vloer.
+Welk onderdeel smeert Esra? | de scharnieren | het slot, de deurklink, de dranger
+Waarmee veegt Esra de vloer schoon? | een doek | een spons, een dweil, een borstel
+# Op het strand maakt de strandwacht een smalle doorgang vrij tussen de spullen van badgasten. Aan het begin van de doorgang plaatst hij een bord met een blauwe pijl.
+Wie maakt de doorgang op het strand vrij? | de strandwacht | de kioskhouder, de vuurtorenwachter, de havenmeester
+Wat staat er op het bord bij de doorgang? | een blauwe pijl | een rode pijl, een gele pijl, een groene pijl
+# Elke donderdagochtend komt de rijdende bibliotheek naar het dorpsplein. De wagen staat dan naast de opticien en vertrekt om twaalf uur.
+Op welke ochtend komt de rijdende bibliotheek langs? | donderdagochtend | woensdagochtend, vrijdagochtend, zaterdagochtend
+Naast welke zaak staat de bibliotheekwagen? | de opticien | de apotheek, de drogist, de fietsenmaker
+# Imke maakt een kruidenrek voor haar keuken. Ze gebruikt schroeven die ze overhad van een boekenplank en hangt het rek naast het fornuis.
+Van welk klusje hield Imke schroeven over? | een boekenplank | een kapstok, een schoenenrek, een vensterbank
+Waar hangt Imke het kruidenrek? | naast het fornuis | boven de gootsteen, achter de deur, onder het raam
+# De wandelgroep vertrekt vanaf de parkeerplaats bij het bezoekerscentrum. Na de lunch bezoekt de groep een uitkijktoren aan de rand van de heide.
+Vanaf welke plek vertrekt de wandelgroep? | de parkeerplaats bij het bezoekerscentrum | de bushalte bij het dorpsplein, de fietsenstalling bij het station, de steiger bij de jachthaven
+Wat bezoekt de wandelgroep na de lunch? | een uitkijktoren | een watermolen, een beeldentuin, een vlindertuin
+# De groenteman heeft drie kisten met pompoenen voor zijn winkel gezet. Naast de deur hangt een krijtbord met een recept voor pompoensoep.
+Hoeveel kisten met pompoenen staan er? | drie | twee, vier, zes
+Wat staat er op het krijtbord bij de groentewinkel? | een recept voor pompoensoep | een lijst met aanbiedingen, de openingstijden, een bericht over bezorging
+# Het buurthuis leent op zaterdag gereedschap uit. Voor een ladder moet je vooraf reserveren maar een hamer kun je zonder afspraak ophalen.
+Op welke dag leent het buurthuis gereedschap uit? | zaterdag | maandag, woensdag, vrijdag
+Welk gereedschap kun je zonder afspraak ophalen? | een hamer | een zaag, een tang, een boormachine
+# Bij de stadsboerderij is vanochtend een geitje geboren. Het ligt op een laag stro in het hok naast de voerruimte.
+Wanneer is het geitje geboren? | vanochtend | gisteravond, vannacht, vanmiddag
+Waarop ligt het jonge geitje? | stro | hooi, zand, een deken
+# Otto koopt op de rommelmarkt een glazen schaal. De verkoper wikkelt die in een oude krant en geeft hem een papieren tas mee.
+Wat koopt Otto op de rommelmarkt? | een glazen schaal | een koperen pan, een stenen vaas, een houten kom
+Waarin wikkelt de verkoper de aankoop? | een oude krant | een katoenen doek, een theedoek, een stuk karton
+# De cursisten van de pottenbakles krijgen vandaag allemaal een bol klei. Ze mogen zelf een vorm kiezen maar moeten het werkstuk aan het einde van de les op het droogrek zetten.
+Wat krijgen de deelnemers aan de pottenbakles? | een bol klei | een zak gips, een stuk hout, een vel papier
+Waar zetten de cursisten hun werkstukken na de les neer? | op het droogrek | in de oven, op de vensterbank, bij de wasbak
+# Op maandagochtend vervangt een monteur de lampen in de stationshal. Hij begint boven de kaartautomaat en werkt daarna richting de uitgang.
+Wanneer worden de lampen in de stationshal vervangen? | op maandagochtend | op dinsdagmiddag, op vrijdagochtend, op zaterdagavond
+Boven welk apparaat begint de monteur? | de kaartautomaat | de liftbediening, de frisdrankautomaat, het informatiebord
+# In de boomgaard mag je zelf peren plukken. Bij de ingang staan manden van riet die je na het wegen weer kunt terugzetten.
+Welk fruit mogen bezoekers zelf plukken? | peren | pruimen, kersen, appels
+Waarvan zijn de manden bij de ingang gemaakt? | riet | plastic, metaal, karton
+# De sleutelmaker draagt een groen schort wanneer hij aan de slijpmachine werkt. Zijn klanten leggen hun oude sleutel in een houten bakje op de toonbank.
+Welke kleur heeft het schort van de sleutelmaker? | groen | blauw, grijs, rood
+Waar leggen klanten hun oude sleutel in? | een houten bakje | een papieren zak, een glazen kom, een metalen doos
+# De dirigent legt de bladmuziek voor de repetitie klaar op de piano. Als het koor binnenkomt vraagt ze de zangers eerst in een halve cirkel te gaan staan.
+Waar ligt de bladmuziek klaar? | op de piano | op de lessenaar, op de vensterbank, op de stapel stoelen
+In welke vorm gaat het koor staan? | een halve cirkel | een vierkant, een rechte rij, een driehoek
+# Op het balkon van Saar staat een pot met munt naast de gieter. Elke avond kijkt ze of de aarde droog is voordat ze water geeft.
+Wat groeit er in de pot naast Saars gieter? | munt | peterselie, tijm, salie
+Wanneer controleert Saar de aarde in de pot? | elke avond | elke ochtend, elke middag, één keer per week
+# De beheerder sluit het park vanavond een uur eerder vanwege onderhoud aan het hoofdpad. Bij beide hekken hangt een oranje briefje met de aangepaste sluitingstijd.
+Waarom sluit het park eerder? | vanwege onderhoud aan het hoofdpad | vanwege werkzaamheden aan een fontein, vanwege een buurtfeest, vanwege de aanleg van een fietsenrek
+Welke kleur heeft het briefje aan de hekken? | oranje | wit, groen, roze
+# Voor de open dag van de muziekschool hangt Joost papieren slingers in de gang. De proeflessen beginnen na de lunch en duren elk een kwartier.
+Wat hangt Joost in de gang? | papieren slingers | stoffen vlaggetjes, houten bordjes, kleurige ballonnen
+Hoelang duurt elke proefles? | een kwartier | een halfuur, drie kwartier, een uur

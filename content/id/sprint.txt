@@ -1,0 +1,96 @@
+# Setelah hujan reda, Rani berjalan ke kios di ujung gang. Ia membeli dua ikat kangkung untuk dimasak bersama tahu.
+Ke mana Rani pergi setelah hujan reda? | kios di ujung gang | pasar dekat stasiun, warung di seberang jalan, toko dekat jembatan
+Berapa ikat kangkung yang dibeli Rani? | dua ikat | satu ikat, tiga ikat, empat ikat
+# Di bengkel sepeda, Bayu menunggu di kursi kayu dekat pintu. Montir mengganti rantai sepeda dan menitipkan nota kepada kasir.
+Di mana Bayu duduk saat menunggu? | kursi kayu dekat pintu | bangku besi di halaman, kursi plastik dekat jendela, bangku lipat di lorong
+Bagian sepeda apa yang diganti montir? | rantai sepeda | ban sepeda, rem sepeda, sadel sepeda
+# Kelas membatik dimulai pukul sembilan pagi. Peserta membawa celemek sendiri, sedangkan kain disediakan oleh panitia.
+Pukul berapa kelas membatik dimulai? | pukul sembilan pagi | pukul delapan pagi, pukul sepuluh pagi, pukul sebelas pagi
+Apa yang harus dibawa sendiri oleh peserta kelas membatik? | celemek | sarung tangan, kuas, kain lap
+# Kapal pertama menuju pulau berangkat dari dermaga timur. Tiketnya dijual di loket yang beratap hijau. Seorang petugas berdiri di dekat loket sambil mencocokkan daftar penumpang.
+Dari dermaga mana kapal pertama berangkat? | dermaga timur | dermaga barat, dermaga utara, dermaga selatan
+Apa warna atap loket penjualan tiket kapal? | hijau | biru, merah, kuning
+# Tika membuat pembatas buku dari kertas karton sisa. Ia melubangi ujungnya lalu memasang benang jingga.
+Bahan apa yang dipakai Tika untuk membuat pembatas buku? | kertas karton sisa | kain perca, plastik bening, kulit jagung
+Apa yang dipasang Tika pada lubang pembatas buku? | benang jingga | tali putih, pita ungu, karet merah
+# Sebelum membuka warung, Fajar menaruh panci bubur di meja dekat jendela. Ia meletakkan semangkuk daun bawang cincang di samping panci.
+Di mana Fajar menaruh panci bubur? | meja dekat jendela | rak bawah, bangku dekat pintu, etalase depan
+Apa isi mangkuk yang diletakkan di samping panci? | daun bawang cincang | seledri iris, bawang goreng, irisan cabai
+# Di ruang tunggu klinik, Wati mengambil nomor antrean dari meja sebelah kiri. Ia menerima nomor empat belas dan duduk di bawah jam dinding.
+Berapa nomor antrean Wati? | empat belas | sebelas, dua belas, lima belas
+Di bawah benda apa Wati duduk? | jam dinding | papan pengumuman, kipas angin, lampu gantung
+# Perpustakaan keliling berhenti di dekat lapangan setiap Kamis. Pengunjung boleh meminjam dua buku selama satu minggu.
+Hari apa perpustakaan keliling berhenti di dekat lapangan? | Kamis | Selasa, Jumat, Sabtu
+Berapa lama buku dari perpustakaan keliling boleh dipinjam? | satu minggu | tiga hari, empat hari, dua minggu
+# Bima merendam kacang hijau sebelum membuat bubur. Saat bubur sudah matang, ia menyisihkan satu mangkuk untuk tetangganya.
+Apa yang direndam Bima sebelum dimasak? | kacang hijau | beras ketan, biji jagung, kacang tanah
+Untuk siapa Bima menyisihkan semangkuk bubur? | tetangganya | pamannya, kakaknya, teman kantornya
+# Sebuah papan kecil di pintu studio bertuliskan bahwa kelas tari dipindahkan ke lantai tiga. Peserta diminta masuk melalui tangga di sisi kanan gedung.
+Ke lantai berapa kelas tari dipindahkan? | lantai tiga | lantai dua, lantai empat, lantai lima
+Lewat mana peserta kelas tari diminta masuk? | tangga di sisi kanan gedung | lift di lobi, pintu belakang, tangga di sisi kiri gedung
+# Untuk mencatat tanaman baru di kebun, Siska memakai buku bersampul cokelat. Hari ini ia mencatat tiga bibit terung yang baru dipindahkan.
+Apa warna sampul buku catatan Siska? | cokelat | putih, hitam, ungu
+Bibit apa yang dicatat Siska hari ini? | bibit terung | bibit cabai, bibit tomat, bibit bayam
+# Di pasar pagi, penjual kelapa sedang mengasah pisau di belakang lapaknya. Pembeli pertama hari itu memesan kelapa parut untuk membuat urap.
+Di mana penjual kelapa mengasah pisau? | di belakang lapaknya | di bawah pohon, di lorong pasar, di tepi jalan
+Hidangan apa yang hendak dibuat pembeli pertama? | urap | serundeng, klepon, bubur sumsum
+# Nisa membawa selimut tipis saat piknik di tepi danau. Ia membentangkannya di bawah pohon ketapang dan meletakkan keranjang bekal di salah satu sudutnya.
+Apa yang dibentangkan Nisa saat piknik? | selimut tipis | tikar pandan, kain batik, terpal kecil
+Di bawah pohon apa Nisa memilih tempat piknik? | pohon ketapang | pohon mahoni, pohon mangga, pohon beringin
+# Kereta terlambat lima belas menit pagi ini. Sambil menunggu di peron, Sari membeli sebotol air di kios.
+Berapa lama keterlambatan kereta pagi itu? | lima belas menit | lima menit, sepuluh menit, dua puluh menit
+Apa yang dibeli Sari selama menunggu kereta? | sebotol air | sekotak susu, sebungkus biskuit, sebungkus roti
+# Pada pameran kerajinan, meja di dekat pintu menampilkan dompet dari kain perca. Di dekat tangga ada rak berisi mangkuk tanah liat.
+Apa yang dipajang di meja dekat pintu pameran? | dompet dari kain perca | kipas bambu, tas dari kulit, gelang kayu
+Benda apa yang mengisi rak dekat tangga? | mangkuk tanah liat | cangkir kaca, piring logam, sendok kayu
+# Tono menyimpan resep keluarga di dalam map kuning. Saat hendak membuat kue, ia membuka halaman yang memuat resep bolu pisang.
+Apa warna map tempat Tono menyimpan resep? | kuning | abu-abu, jingga, merah muda
+Resep kue apa yang dibuka Tono? | bolu pisang | bolu pandan, kue lapis, kue talam
+# Lapangan bulu tangkis ditutup setiap Senin untuk dibersihkan. Pemain yang biasa datang siang hari dipersilakan berlatih di aula serbaguna selama lapangan tutup.
+Kapan lapangan bulu tangkis dibersihkan? | Senin | Selasa, Rabu, Minggu
+Di mana pemain bisa berlatih saat lapangan tutup? | aula serbaguna | taman kota, halaman sekolah, gedung perpustakaan
+# Ratih membawa syal biru ke penjahit karena salah satu tepinya terurai. Ia diminta datang kembali pada Jumat sore.
+Apa warna syal yang dibawa Ratih? | biru | hijau, hitam, krem
+Kapan Ratih diminta datang kembali ke penjahit? | Jumat sore | Kamis siang, Jumat pagi, Sabtu sore
+# Andi mengisi teko kaca dengan air dingin dari kulkas. Ia menambahkan irisan jeruk nipis sebelum membawanya ke meja.
+Wadah apa yang diisi Andi dengan air dingin? | teko kaca | botol plastik, kendi tanah liat, termos baja
+Apa yang ditambahkan Andi ke air dingin? | irisan jeruk nipis | potongan nanas, daun pandan, irisan mentimun
+# Papan jadwal di halte menerangkan bahwa bus ke taman kota lewat setiap tiga puluh menit. Penumpang tujuan pasar harus naik bus dari halte di seberang jalan.
+Berapa lama selang waktu antarbus menuju taman kota? | tiga puluh menit | sepuluh menit, dua puluh menit, empat puluh menit
+Di mana penumpang tujuan pasar harus menunggu bus? | halte di seberang jalan | halte dekat pohon besar, pos di samping loket, shelter parkir sepeda
+# Damar menata empat pot kaktus di ambang jendela. Pot yang paling kecil terbuat dari kaleng bekas.
+Berapa pot kaktus yang ditata Damar? | empat pot | dua pot, tiga pot, lima pot
+Apa bahan pot kaktus yang paling kecil? | kaleng bekas | sabut kelapa, botol plastik, keramik putih
+# Di belakang rumah, Wulan menggelar koran untuk mengeringkan biji pepaya. Ia berencana menanam biji itu minggu depan.
+Apa yang digelar Wulan sebagai alas untuk mengeringkan biji? | koran | tikar, kain lap, kertas roti
+Kapan Wulan berencana menanam bijinya? | minggu depan | sore ini, besok pagi, bulan depan
+# Pemilik kedai memasang tirai bambu pada jendela yang menghadap jalan. Pot sirih gading ia letakkan di rak dekat kasir.
+Tirai dari bahan apa yang dipasang pemilik kedai? | bambu | kain, plastik, rotan sintetis
+Di mana pot sirih gading diletakkan? | rak dekat kasir | ambang jendela, meja dekat pintu, lantai di bawah tangga
+# Sebelum naik ke kebun teh, rombongan berkumpul di tempat parkir. Pemandu memakai topi merah agar mudah dikenali.
+Di mana rombongan berkumpul sebelum menuju kebun teh? | tempat parkir | pintu masuk kebun, pos penjaga, kedai pinggir jalan
+Apa yang dipakai pemandu agar mudah dikenali? | topi merah | jaket kuning, syal biru, sepatu putih
+# Fina membawa delapan bunga melati dari halaman. Ia memasukkan bunga itu ke mangkuk kecil di atas meja makan.
+Berapa kuntum melati yang dibawa Fina? | delapan | empat, enam, sepuluh
+Di mana Fina meletakkan mangkuk berisi melati? | di atas meja makan | di ambang jendela, di rak piring, di teras belakang
+# Pada lembar tugas, peserta diminta menggambar denah ruang tamu. Gambar harus dikumpulkan sebelum jam istirahat.
+Denah ruang apa yang diminta dalam tugas? | ruang tamu | ruang makan, kamar tidur, ruang kerja
+Kapan batas pengumpulan gambar denah? | sebelum jam istirahat | saat makan siang, menjelang waktu pulang, esok pagi
+# Lala datang ke kedai untuk mengambil kue pesanannya. Kotak kuenya bertuliskan nama pemesan dan diikat dengan pita putih.
+Mengapa Lala datang ke kedai? | mengambil kue pesanannya | menitipkan paket, membeli minuman, mengantar kotak kosong
+Apa yang dipakai untuk mengikat kotak kue Lala? | pita putih | tali rami, karet gelang, pita emas
+# Ruang baca di balai warga mendapat sumbangan dua belas majalah. Relawan menaruh semuanya di keranjang rotan dekat pintu.
+Berapa majalah yang disumbangkan ke ruang baca? | dua belas | delapan, sepuluh, empat belas
+Di mana relawan menaruh majalah sumbangan? | keranjang rotan dekat pintu | kotak kayu dekat jendela, lemari kaca di lorong, rak besi di belakang meja
+# Rudi menyusun perlengkapan berkebun di rak paling bawah. Ia menggantung sarung tangan di paku sebelah kiri rak.
+Rak bagian mana yang dipakai untuk menyusun perlengkapan berkebun? | rak paling bawah | rak paling atas, rak tengah, rak sebelah kanan
+Apa yang digantung Rudi pada paku? | sarung tangan | selang air, sekop kecil, topi kebun
+# Selesai berbelanja, Yana berjalan melewati jembatan kayu untuk pulang. Di tengah jembatan ia berhenti untuk melihat dua ekor bebek berenang.
+Jembatan yang dilewati Yana terbuat dari apa? | kayu | besi, beton, bambu
+Apa yang dilihat Yana dari tengah jembatan? | dua ekor bebek berenang | tiga ekor ikan melompat, seekor burung bertengger, dua ekor kucing tidur
+# Pada hari terakhir lokakarya, setiap peserta membawa pulang sebuah mangkuk yang mereka buat sendiri. Sebelum pulang, mereka berfoto di halaman belakang.
+Benda apa yang dibawa pulang oleh setiap peserta lokakarya? | sebuah mangkuk | sebuah vas, sepasang piring, sebuah cangkir
+Di mana peserta lokakarya berfoto? | halaman belakang | ruang depan, tangga masuk, teras samping
+# Mulai bulan ini pasar sayur buka pukul enam pagi. Pintu samping tetap terkunci sampai petugas selesai mengepel lantai lorong.
+Pasar sayur mulai buka pukul berapa? | pukul enam pagi | pukul lima pagi, pukul tujuh pagi, pukul delapan pagi
+Sampai kapan pintu samping pasar tetap terkunci? | sampai petugas selesai mengepel lantai lorong | saat pedagang selesai menata kios, sebelum sayuran diturunkan, setelah lampu pasar dinyalakan

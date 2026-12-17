@@ -1,0 +1,96 @@
+# Hana membawa bakul rotan ke pasar pagi untuk membeli dua biji nanas. Dalam perjalanan pulang dia singgah di kedai jahit.
+Hana membawa bakul yang diperbuat daripada apa? | rotan | plastik, buluh, dawai
+Berapa biji nanas yang hendak dibeli oleh Hana? | dua biji | tiga biji, empat biji, lima biji
+# Bas ke terminal bertolak dari hentian di hadapan klinik pada pukul tujuh. Tambangnya tiga ringgit dan penumpang membayar kepada pemandu.
+Di manakah letaknya hentian bas itu? | di hadapan klinik | di belakang balai raya, di sebelah pasar, di seberang pejabat pos
+Berapakah tambang bas ke terminal? | tiga ringgit | dua ringgit, empat ringgit, lima ringgit
+# Untuk membuat sirap pandan, Nuri menggunakan periuk kecil. Selepas sirap sejuk, dia menuangkannya ke dalam botol kaca.
+Apakah bekas yang digunakan oleh Nuri untuk memasak sirap? | periuk kecil | kuali besi, loyang bulat, kukusan buluh
+Ke dalam bekas apakah sirap itu dituang? | botol kaca | balang seramik, termos keluli, jag plastik
+# Di taman kejiranan terdapat enam bangku baharu. Sebuah tong sampah berwarna hijau diletakkan di sebelah pintu masuk.
+Berapakah jumlah bangku baharu di taman kejiranan itu? | enam | lima, tujuh, lapan
+Apakah warna tong sampah di pintu masuk? | hijau | hitam, kuning, jingga
+# Kelas membaiki basikal berlangsung pada hari Selasa. Setiap peserta diminta membawa sebatang pam tangan.
+Bilakah kelas membaiki basikal itu berlangsung? | hari Selasa | hari Rabu, hari Khamis, hari Jumaat
+Apakah peralatan yang perlu dibawa oleh peserta? | pam tangan | sepana boleh laras, pemutar skru, pengukur tekanan
+# Salmah membeli kain batik bermotif daun paku. Dia bercadang menjahit kain itu menjadi sarung kusyen.
+Apakah motif pada kain batik pilihan Salmah? | daun paku | bunga raya, sisik ikan, corak awan
+Apakah yang hendak dibuat oleh Salmah daripada kain itu? | sarung kusyen | beg sandang, alas meja, langsir
+# Kedai runcit Samad menerima bekalan telur setiap hari Isnin. Bekalan itu dihantar dengan van putih.
+Pada hari apa bekalan telur tiba di kedai Samad? | hari Isnin | hari Selasa, hari Rabu, hari Sabtu
+Apakah kenderaan yang membawa bekalan telur itu? | van putih | lori merah, motosikal biru, kereta kelabu
+# Razif menanam serai di dalam dua pasu panjang. Dia meletakkan pasu itu di sisi tangga dapur.
+Apakah tanaman yang dipilih oleh Razif? | serai | pandan, kesum, kunyit
+Di manakah Razif meletakkan pasu itu? | di sisi tangga dapur | di tepi pagar depan, di belakang stor, di bawah rak kasut
+# Farah meminjam payung kuning daripada penjaga kaunter. Dia menulis namanya di dalam buku rekod yang terletak di tepi telefon.
+Apakah warna payung yang dipinjam oleh Farah? | kuning | ungu, merah, biru
+Di manakah letaknya buku rekod pinjaman? | di tepi telefon | di atas mesin cetak, di dalam laci, di sisi pintu
+# Pengunjung bengkel anyaman diberikan jalur mengkuang berwarna merah. Mereka belajar membuat alas cawan berbentuk segi empat.
+Apakah bahan anyaman yang diberikan kepada pengunjung? | jalur mengkuang | tali jut, lidi kelapa, bilah rotan
+Apakah yang diajar dalam bengkel anyaman itu? | membuat alas cawan | membuat bekas pensel, membuat tikar, membuat bakul
+# Kedai dobi layan diri itu dibuka mulai pukul lapan pagi. Pelanggan boleh menukar wang kertas di mesin sebelah pintu.
+Pukul berapakah kedai dobi itu mula dibuka? | pukul lapan pagi | pukul tujuh pagi, pukul sembilan pagi, pukul sepuluh pagi
+Di manakah mesin penukar wang diletakkan? | sebelah pintu | tepi tingkap, tengah kedai, hadapan tandas
+# Iman membawa sebotol air limau ketika mendaki bukit. Dia berehat di pondok yang terletak selepas papan tanda kedua.
+Apakah minuman yang dibawa oleh Iman semasa mendaki? | air limau | air kelapa, air barli, teh suam
+Di manakah pondok tempat Iman berehat? | selepas papan tanda kedua | sebelum jambatan, di pintu masuk, selepas simpang ketiga
+# Kumpulan itu berlatih di dewan kecil selama empat puluh minit. Mereka menyanyikan lagu tentang musim buah.
+Berapa lamakah kumpulan itu berlatih? | empat puluh minit | dua puluh minit, tiga puluh minit, lima puluh minit
+Apakah tema lagu yang dinyanyikan oleh kumpulan itu? | musim buah | kehidupan nelayan, persahabatan, perjalanan pulang
+# Amir menghantar kad ucapan kepada sepupunya menggunakan sampul hijau. Kad itu dihias dengan lukisan seekor kura-kura.
+Apakah warna sampul yang digunakan oleh Amir? | hijau | coklat, merah jambu, biru muda
+Haiwan apakah yang dilukis pada kad Amir? | kura-kura | arnab, burung pipit, ikan emas
+# Kedai jahit berhampiran stesen akan ditutup selama tiga hari. Pelanggan boleh mengambil pakaian mereka pada hari Jumaat.
+Berapa lamakah kedai jahit itu akan ditutup? | tiga hari | dua hari, empat hari, lima hari
+Bilakah pelanggan boleh mengambil pakaian mereka? | hari Jumaat | hari Selasa, hari Rabu, hari Ahad
+# Nadia mengeluarkan sebungkus kacang kuda dari almari. Dia merendam kacang itu di dalam air selama enam jam.
+Kacang jenis apakah yang dikeluarkan oleh Nadia? | kacang kuda | kacang dhal, kacang tanah, kacang hijau
+Berapa lamakah Nadia merendam kacang itu? | enam jam | tiga jam, empat jam, lapan jam
+# Papan tanda laluan ke air terjun mempunyai anak panah biru. Dari papan tanda itu, pengunjung perlu berjalan sejauh lima ratus meter.
+Apakah warna anak panah ke air terjun? | biru | putih, kuning, hijau
+Berapakah jarak yang perlu dilalui dari papan tanda itu? | lima ratus meter | tiga ratus meter, empat ratus meter, enam ratus meter
+# Johan memilih bekas bertutup untuk membawa dua potong kek pisang. Dia menyimpannya di dalam beg sandang semasa menaiki tren.
+Kek apakah yang dibawa oleh Johan? | kek pisang | kek pandan, kek lobak, kek coklat
+Di manakah Johan menyimpan bekas kek semasa menaiki tren? | di dalam beg sandang | di dalam bakul rotan, di dalam kotak kasut, di dalam beg punggung
+# Bengkel tembikar itu menerima sepuluh orang peserta. Mereka membuat mangkuk kecil daripada tanah liat kelabu.
+Berapa ramaikah peserta bengkel tembikar itu? | sepuluh orang | lapan orang, sebelas orang, dua belas orang
+Apakah warna tanah liat yang digunakan dalam bengkel itu? | kelabu | merah, putih, hitam
+# Naim menukar tayar basikalnya pada petang Sabtu. Dia menggunakan pam lantai yang dipinjam daripada jirannya.
+Bilakah Naim menukar tayar basikalnya? | petang Sabtu | pagi Selasa, petang Jumaat, tengah hari Ahad
+Apakah jenis pam yang dipinjam oleh Naim? | pam lantai | pam tangan, pam kaki, pam elektrik
+# Buah salak di gerai itu dijual mengikut berat. Selepas membeli salak, Puan Rina meminta dua beg kertas.
+Bagaimanakah buah salak di gerai itu dijual? | mengikut berat | mengikut ikat, mengikut biji, mengikut kotak
+Apakah yang diminta oleh Puan Rina selepas membeli salak? | dua beg kertas | tiga bekas plastik, satu bakul kecil, empat sampul kain
+# Kamal membawa kompas ke tapak perkhemahan. Dia menyimpannya di dalam poket hadapan supaya mudah diambil.
+Apakah alat pandu arah yang dibawa oleh Kamal? | kompas | telefon pintar, buku peta, alat GPS
+Di bahagian manakah Kamal menyimpan alat itu? | di dalam poket hadapan | di dalam poket belakang, di bawah topi, di dalam bekas makanan
+# Pekerja taman mengutip daun kering setiap petang Rabu. Daun itu dikumpulkan di dalam guni biru sebelum dibawa pergi.
+Bilakah pekerja taman mengutip daun kering? | petang Rabu | pagi Isnin, petang Khamis, pagi Sabtu
+Apakah bekas yang digunakan untuk mengumpul daun kering? | guni biru | baldi hitam, tong hijau, bakul putih
+# Cikgu Ayu menampal gambar matahari pada carta cuaca di kelas. Carta itu digantung di dinding yang bertentangan dengan pintu.
+Gambar apakah yang ditampal oleh Cikgu Ayu? | gambar matahari | gambar awan, gambar pelangi, gambar bulan
+Di manakah carta cuaca itu digantung? | di dinding yang bertentangan dengan pintu | di atas papan putih, di belakang pintu, di bawah jam dinding
+# Jeti lama itu diperbuat daripada kayu. Sebuah lampu baharu dipasang pada tiang di hujung jeti.
+Apakah bahan binaan jeti lama itu? | kayu | besi, batu, konkrit
+Di manakah lampu baharu di jeti itu dipasang? | pada tiang di hujung jeti | pada pagar di pangkal jeti, pada bumbung pondok, pada dinding stor
+# Ros menyiram pokok bunga pada pukul enam petang. Selepas itu, dia mengelap bangku batu di halaman dengan kain lembap.
+Pukul berapakah Ros menyiram pokok bunga? | pukul enam petang | pukul lima petang, pukul tujuh pagi, pukul lapan pagi
+Apakah yang dilap oleh Ros selepas menyiram pokok? | bangku batu | meja kayu, rak besi, pagar buluh
+# Bengkel asas fotografi di perpustakaan bermula dengan sesi mengambil gambar daun. Peserta menggunakan cahaya dari tingkap besar di sebelah kiri bilik.
+Apakah yang mula-mula difoto oleh peserta bengkel? | daun | cawan, buku, pensel
+Di manakah tingkap yang membekalkan cahaya kepada peserta? | di sebelah kiri bilik | di sebelah kanan bilik, di siling bilik, di hujung koridor
+# Zana membeli enam keping apam di pasar. Dia memberikan dua keping kepada jirannya sebaik sahaja sampai di rumah.
+Apakah jenis kuih yang dibeli oleh Zana? | apam | karipap, bahulu, putu
+Berapakah bilangan kuih yang diberikan oleh Zana kepada jirannya? | dua keping | satu keping, tiga keping, empat keping
+# Pinggan hiasan itu sampai di dalam kotak berlapik surat khabar. Pada bahagian belakang pinggan itu terdapat lukisan seekor rama-rama.
+Apakah bahan pelapik di dalam kotak pinggan hiasan itu? | surat khabar | kain kapas, kertas tisu, span nipis
+Apakah gambar pada bahagian belakang pinggan itu? | rama-rama | kumbang, belalang, pepatung
+# Azmi menemui seutas tali di rak paling bawah. Dia menggunakan tali itu untuk mengikat gulungan tikar.
+Di manakah Azmi menemui tali itu? | di rak paling bawah | di dalam laci tengah, di belakang almari, di tepi tingkap
+Apakah yang diikat oleh Azmi dengan tali itu? | gulungan tikar | kotak buku, payung lipat, timbunan surat khabar
+# Wani mencari hadiah di sebuah kedai kraf. Dia akhirnya membeli penanda buku daripada buluh untuk kakaknya.
+Di kedai manakah Wani mencari hadiah? | kedai kraf | kedai alat tulis, kedai bunga, kedai pakaian
+Hadiah apakah yang dibeli oleh Wani? | penanda buku daripada buluh | kerongsang daripada kayu, bingkai daripada rotan, gelang daripada tali
+# Pekerja taman mengecat pagar di tepi gelanggang dengan warna jingga. Gelanggang itu dibuka semula pada tengah hari.
+Apakah warna cat pada pagar tepi gelanggang? | jingga | kelabu, hijau, biru
+Bilakah gelanggang itu dibuka semula? | tengah hari | awal pagi, lewat petang, malam

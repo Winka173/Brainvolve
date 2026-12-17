@@ -1,3 +1,113 @@
+vaca : bezerro :: ovelha : ? | cordeiro | leitão, potro, cabrito
+égua : potro :: cabra : ? | cabrito | pintinho, bezerro, leitão
+galinha : pintinho :: porca : ? | leitão | patinho, cordeiro, potro
+abelha : colmeia :: formiga : ? | formigueiro | curral, casulo, chiqueiro
+galinha : galinheiro :: porco : ? | chiqueiro | canil, colmeia, aquário
+abelha : zumbir :: sapo : ? | coaxar | mugir, latir, piar
+cavalo : relinchar :: vaca : ? | mugir | miar, rosnar, chiar
+ovelha : lã :: bicho-da-seda : ? | seda | algodão, linho, juta
+árvore : tronco :: planta de feijão : ? | caule | folha, flor, semente
+laranja : laranjeira :: manga : ? | mangueira | pitangueira, goiabeira, ameixeira
+banana : penca :: uva : ? | cacho | rebanho, cardume, buquê
+peixe : cardume :: lobo : ? | alcateia | enxame, arquipélago, frota
+ilha : arquipélago :: árvore frutífera : ? | pomar | lagoa, várzea, dunas
+pena : ave :: escama : ? | peixe | coelho, morcego, cavalo
+caracol : concha :: jabuti : ? | casco | bico, crista, antena
+pé : tornozelo :: mão : ? | punho | ombro, cotovelo, joelho
+cabeça : chapéu :: pé : ? | sapato | luva, cachecol, brinco
+ouvido : ouvir :: nariz : ? | cheirar | tocar, enxergar, mastigar
+nariz : olfato :: língua : ? | paladar | audição, visão, tato
+olho : pálpebra :: dente : ? | gengiva | unha, sobrancelha, nuca
+óculos : lente :: relógio analógico : ? | ponteiro | fivela, hélice, alça
+sapato : cadarço :: camisa : ? | botão | palmilha, guidão, agulha
+casaco : manga :: calça : ? | perna | gola, capuz, punho
+livro : página :: filme : ? | cena | capa, capítulo, parágrafo
+palavra : letra :: frase : ? | palavra | vírgula, capa, rodapé
+constelação : estrela :: arquipélago : ? | ilha | rio, deserto, península
+cacho : uva :: buquê : ? | flor | galho, fruto, semente
+escada : degrau :: cerca de arame : ? | fio | elo, tijolo, grampo
+colar de pérolas : pérola :: mosaico : ? | pastilha | carretel, moldura, pigmento
+corrente : elo :: parede de alvenaria : ? | tijolo | telha, janela, torneira
+casa : telhado :: caixa de sapatos : ? | tampa | cadarço, forro, fundo
+carro : volante :: bicicleta : ? | guidão | pedal, selim, corrente
+bicicleta : ciclovia :: trem : ? | ferrovia | porto, túnel de vento, pista de pouso
+trem : trilhos :: teleférico : ? | cabo | estrada, trilha, calçada
+avião : piloto :: trem : ? | maquinista | frentista, mecânico, carteiro
+navio : porto :: avião : ? | aeroporto | garagem, acostamento, estação de metrô
+barco a remo : remo :: carro a gasolina : ? | motor | volante, farol, buzina
+canoa : remar :: bicicleta : ? | pedalar | deslizar, saltar, marchar
+quarto : dormir :: cozinha : ? | cozinhar | plantar, pedalar, costurar
+quadra de basquete : jogar basquete :: piscina : ? | nadar | patinar, pedalar, correr
+padaria : pão :: sorveteria : ? | sorvete | tecido, tinta, sapato
+farmácia : remédio :: floricultura : ? | flor | tempero, pilha, parafuso
+bibliotecário : biblioteca :: padeiro : ? | padaria | rodoviária, serralheria, cinema
+dentista : dente :: oculista : ? | olho | joelho, pele, cabelo
+fotógrafo : câmera :: costureiro : ? | máquina de costura | serrote, secador, furadeira
+carteiro : carta :: entregador de pizza : ? | pizza | boleto, envelope, chá
+jardineiro : jardim :: cozinheiro : ? | cozinha | aquário, oficina, livraria
+padeiro : pão :: escultor : ? | escultura | sarau, romance, melodia
+autor : escrever :: desenhista : ? | desenhar | traduzir, soletrar, imprimir
+pintura : tela :: bordado : ? | tecido | vidro, porcelana, concreto
+café coado : coador :: suco de laranja espremido : ? | espremedor | ralador, torradeira, pilão
+vassoura : varrer :: aspirador : ? | aspirar | dobrar, costurar, peneirar
+lápis : escrever :: tesoura : ? | recortar | medir, colar, apagar
+borracha : apagar :: apontador : ? | apontar | pintar, grampear, dobrar
+termômetro : temperatura :: balança : ? | massa | comprimento, velocidade, idade
+cronômetro : duração :: trena : ? | comprimento | área, temperatura, brilho
+bússola : direção :: velocímetro : ? | velocidade | profundidade, volume, horário
+liquidificador : lâmina :: máquina de costura : ? | agulha | tela, peneira, hélice
+pilha : lanterna :: combustível : ? | motor | espelho, vidro, microfone
+interruptor : luz :: torneira : ? | água | sabão, vento, vapor
+sólido para líquido : derreter :: líquido para gás : ? | evaporar | sublimar, triturar, assar
+gás para líquido : condensar :: líquido para sólido : ? | congelar | torrar, carbonizar, fermentar
+gelo : sólido :: vapor de água : ? | gasoso | pastoso, líquido, granulado
+farinha de trigo : trigo :: fubá : ? | milho | arroz, feijão, cevada
+tofu : soja :: polvilho : ? | mandioca | abóbora, jiló, quiabo
+geleia de goiaba : goiaba :: doce de abóbora : ? | abóbora | batata, pepino, abacaxi
+pão : fatia :: pizza : ? | pedaço | copo, punhado, gota
+sabonete : barra :: papel : ? | folha | bloco de gelo, cartucho, lata
+par : dois :: dúzia : ? | doze | dez, seis, vinte
+quinzena : quinze dias :: semana : ? | sete dias | cinco dias, oito dias, dez dias
+minuto : segundo :: hora : ? | minuto | semana, mês, dia
+dia : hora :: ano : ? | mês | década, século, milênio
+século : cem anos :: década : ? | dez anos | cem dias, dez meses, mil anos
+metro : centímetro :: litro : ? | centilitro | quilograma, centímetro, milissegundo
+hora : tempo :: quilograma : ? | massa | volume, temperatura, distância
+triângulo : três lados :: hexágono : ? | seis lados | quatro lados, cinco lados, oito lados
+martelo : prego :: chave de fenda : ? | parafuso | porca, rebite, grampo
+quadrado : quatro vértices :: triângulo : ? | três vértices | dois vértices, cinco vértices, seis vértices
+radiante : feliz :: exausto : ? | cansado | curioso, esperto, distraído
+iniciar : começar :: terminar : ? | acabar | insistir, adiar, ampliar
+buscar : procurar :: voltar : ? | retornar | chegar, partir, ficar
+rápido : veloz :: silencioso : ? | quieto | alegre, antigo, ligeiro
+corajoso : valente :: teimoso : ? | obstinado | cuidadoso, carinhoso, animado
+entrada : saída :: chegada : ? | partida | permanência, descanso, espera
+superior : inferior :: interno : ? | externo | profundo, completo, extenso
+comprar : vender :: importar : ? | exportar | transportar, fabricar, encomendar
+lembrar : esquecer :: aparecer : ? | desaparecer | crescer, brilhar, sorrir
+aumentar : diminuir :: abrir : ? | fechar | mover, quebrar, ajustar
+subir : descer :: avançar : ? | recuar | acelerar, facilitar, expandir
+antes : depois :: cedo : ? | tarde | ontem, sempre, logo
+amanhã : futuro :: ontem : ? | passado | instante, presente, data
+janeiro : fevereiro :: outubro : ? | novembro | dezembro, setembro, julho
+segunda-feira : terça-feira :: quinta-feira : ? | sexta-feira | sábado, domingo, quarta-feira
+primavera : verão :: outono : ? | inverno | dezembro, agosto, colheita
+norte : sul :: leste : ? | oeste | nordeste, sudeste, noroeste
+nublado : nuvem :: chuvoso : ? | chuva | vento, neblina, geada
+agulha de costura : linha :: pincel : ? | tinta | tecido, carvão, borracha
+dormir : sono :: chorar : ? | choro | suspiro, tosse, espirro
+padaria : padeiro :: sapataria : ? | sapateiro | alfaiate, marceneiro, encanador
+sino : badalar :: campainha : ? | tocar | miar, estalar, roncar
+branco : brancura :: doce : ? | doçura | acidez, temperatura, palidez
+casa : casinha :: bola : ? | bolinha | bolão, bolada, rebola
+pé : pezão :: nariz : ? | narigão | narizinho, nasal, narina
+papel : papéis :: anel : ? | anéis | anel, anelado, anelzinho
+cão : cães :: pão : ? | pães | pãezinhos, pão, padeiros
+girassol : girassóis :: farol : ? | faróis | farol, faroleiro, farolete
+aula : aulas :: mês : ? | meses | mensal, mês, mesada
+leão : leoa :: pavão : ? | pavoa | égua, vaca, pata
+avô : avó :: irmão : ? | irmã | prima, sobrinha, tia
+escrever : escrito :: fazer : ? | feito | fazendo, faz, farei
 quente : frio :: alto : ? | baixo | largo, longe, cheio
 pássaro : ninho :: abelha : ? | colmeia | flor, mel, asa
 mão : luva :: pé : ? | meia | dedo, perna, chão
@@ -11,7 +121,6 @@ professor : escola :: médico : ? | hospital | remédio, enfermeiro, paciente
 inverno : frio :: verão : ? | calor | praia, chuva, junho
 copo : beber :: prato : ? | comer | faca, lavar, redondo
 livro : ler :: canção : ? | cantar | piano, papel, alto
-cabeça : chapéu :: pé : ? | sapato | cabelo, pescoço, rosto
 cachorro : latir :: gato : ? | miar | leite, pelo, rabo
 manhã : café da manhã :: noite : ? | jantar | lua, sono, almoço
 carro : estrada :: barco : ? | água | vela, peixe, porto

@@ -1,3 +1,113 @@
+Aquilo que foge à regra | exceção | excessão, exessão, esceção
+Quantidade acima do necessário | excesso | exesso, ecesso, escesso
+Possibilidade de entrar ou consultar | acesso | aceso, aceço, asseço
+Período em que um filme fica em exibição para o público numa sala de cinema | sessão | sesão, sesssão, seissão
+Parte em que se divide um documento | seção | secão, seçao, seçaõ
+Ato de ceder um direito a outra pessoa | cessão | cesão, cesssão, ceção
+Resultado favorável de uma tentativa | êxito | ésito, êzito, exíto
+Explicação do sentido de uma palavra | definição | definissão, denifição, defenição
+Informação adicional escrita junto a um mapa | legenda | lejenda, legênda, leganda
+Pessoa que ajuda em uma tarefa | auxiliar | auciliar, auxíliar, auksiliar
+Atividade feita para praticar uma habilidade | exercício | exersício, esercicio, exercísio
+Atividade feita para se divertir | brincadeira | bricadeira, brincadera, brincadeíra
+Condição de quem está em segurança | proteção | protesão, protecão, protessão
+Ato de dar de volta o que se recebeu | devolução | devolussão, devoluçao, devolusão
+Ato de oferecer algo a alguém sem cobrar | doação | doasão, doaçao, doassão
+Operação matemática que reparte uma quantidade | divisão | divizão, divissão, divizao
+Operação matemática que acrescenta uma quantidade a outra | adição | adissão, adicão, addição
+Operação matemática que tira uma quantidade de outra | subtração | subtrassão, subtrasão, subtracão
+Objeto que toca para avisar que chegou a hora de levantar | despertador | dispertador, desperdador, dezpertador
+Instrumento para ver objetos muito pequenos | microscópio | microscopio, micróscopio, microscópeo
+Instrumento para observar objetos muito distantes no céu | telescópio | telescopio, teléscopio, telescópeo
+Aparelho que mede a temperatura | termômetro | termometro, termômentro, térmometro
+Instrumento que mede intervalos de tempo com precisão | cronômetro | cronometro, cronómentro, crônometro
+Instrumento que indica a direção do norte magnético | bússola | bussola, búçola, bussóla
+Aparelho usado para aumentar a intensidade da voz | microfone | micrófone, microfoni, micofone
+Aparelho que movimenta o ar para refrescar um ambiente | ventilador | ventillador, ventelador, vetilador
+Ato de tirar o gelo acumulado no congelador | descongelamento | desconjelamento, descomgelamento, descongelamemto
+Recipiente onde se põe água para ferver | chaleira | xaleira, chalera, chaleíra
+Recipiente perfurado para passar farinha ou coar líquidos | peneira | penêra, peneyra, peneíra
+Tecido que se estende para cobrir a mesa | toalha | tualha, toalia, toálha
+Pequeno pano usado para limpar a boca à mesa | guardanapo | guarda-napo, guardanappo, guardanapu
+Utensílio de cozinha com cabo e lâmina achatada | espátula | espatúla, espatula, expátula
+Utensílio com uma lâmina para tirar a casca de legumes | descascador | descasscador, descaçador, descascadôr
+Objeto com superfície áspera usado para alisar madeira | lixa | licha, líxa, lixxa
+Ferramenta manual com dentes para serrar madeira | serrote | serrotte, serote, serrôte
+Peça que sustenta a porta e permite que ela gire | dobradiça | dobradissa, dobradisa, dobladiça
+Peça pela qual se abre uma porta com a mão | maçaneta | massaneta, mazaneta, macaneta
+Peça para trancar uma porta com chave | fechadura | fexadura, fechaddura, feixadura
+Componente que abre ou fecha o circuito de uma lâmpada | interruptor | interuptor, enteruptor, interruputor
+Ato de religar o contato entre aparelhos | reconexão | reconecsão, reconeção, reconessão
+Peça da pia pela qual sai água | torneira | tornêra, tornera, torneíra
+Passagem feita para os trens circularem | ferrovia | ferovia, ferro via, ferrovía
+Veículo coletivo que circula pela rua e faz paradas | ônibus | onibus, ônibuz, ónibus
+Veículo movido a pedais | bicicleta | bicicreta, bicliceta, bissicleta
+Faixa reservada para a circulação de bicicletas | ciclovia | siclovia, ciclo via, ciclovía
+Lugar de partida e chegada de ônibus intermunicipais | rodoviária | rodoviaria, rodóviaria, rodoviárea
+Lugar preparado para pouso e decolagem de aviões | aeroporto | aereoporto, aeropôrto, areoporto
+Local em que as pessoas compram entradas para um espetáculo | bilheteria | bileteria, bilhetería, bilheterea
+Passagem coberta por terra ou rocha | túnel | tunel, tunél, tunélh
+Barra que serve de apoio para as mãos ao subir uma escada | corrimão | corimão, corrimâo, corrinmão
+Pequeno degrau ou faixa na base de uma porta | soleira | solêra, solleira, soleíra
+Instalação onde se guardam e emprestam livros | biblioteca | bibioteca, bibloteca, bibliotéca
+Profissão de quem instala e conserta vidros | vidraceiro | vidrasseiro, vidrasseyro, vidraseiro
+Profissional que prepara pães | padeiro | padêro, padero, padeíro
+Profissão de quem conserta e faz chaves | chaveiro | xaveiro, chaverio, chavero
+Profissão de quem trabalha com instalações elétricas | eletricista | eletrissista, eletrisista, eletrecista
+Lugar em que se guardam alimentos e utensílios | despensa | dispensa, despença, despenssa
+Móvel em que se guardam roupas dobradas ou em cabides | guarda-roupa | guardaroupa, guarda roupa, guada-roupa
+Espaço aberto e coberto junto à frente de uma casa | varanda | varamda, barranda, varânda
+Profissional que cuida das plantas de um jardim | jardineiro | gardineiro, jardineíro, jardinero
+Espaço onde se cultivam hortaliças | horta | orta, hórta, hortta
+Material usado para fornecer nutrientes às plantas no solo | adubo | addubo, adubbo, adúbo
+Conjunto de árvores frutíferas cultivadas no mesmo terreno | pomar | pômar, pormar, pommar
+Queda natural de água de um ponto alto | cachoeira | caxoeira, cachuêra, cachuera
+Lugar em que um rio começa | nascente | nacente, nassente, nasçente
+Vento que gira em espiral | redemoinho | redemoino, redemuinho, redimoinho
+Gotas finas que caem das nuvens | garoa | garôa, garoá, garroa
+Pedras de gelo que caem durante certas tempestades | granizo | graniso, granisso, granízo
+Camada de gelo que pode cobrir a grama nas manhãs frias | geada | jeada, gêada, geáda
+Nuvem baixa que dificulta ver longe | neblina | neblína, nebrina, nebelina
+Massa usada para unir tijolos | argamassa | argamaça, argamasa, argamazsa
+Conjunto de folhas de uma planta | folhagem | folhajem, foliagem, folhagen
+Ato de higienizar as mãos com água e sabonete | lavagem | lavajem, lavagen, lavágem
+Aparelho portátil que ilumina no escuro | lanterna | lamterna, laterna, lanterra
+Peça de roupa com mangas compridas que se veste sobre a camisa | casaco | cazaco, cassaco, casako
+Abertura da roupa por onde o botão passa | botoeira | botuera, botueira, botôeira
+Peça que aperta e prende a correia de um cinto | fivela | fivéla, fivella, fivêla
+Fecho de roupa com duas fileiras de dentes | zíper | ziper, síper, zípper
+Tecido que costuma forrar o interior de uma peça de roupa | forro | foro, fôrro, fórro
+Ponta dobrada e costurada da calça | bainha | baínha, baínia, baina
+Pequeno saco preso à roupa para guardar objetos | bolso | boulso, bouso, bolço
+Parte de trás do pé | calcanhar | caucanhar, calcanar, calcanharr
+Pequeno conjunto de fios de cabelo separado do restante | mecha | mexa, mêcha, metcha
+Aparelho que seca o cabelo com ar quente | secador | seccador, sescador, secadôr
+Ato de pôr as coisas em ordem | arrumação | arumação, arrumassão, arrumasão
+Aquilo que deve ser cumprido a tempo | compromisso | comprimisso, compromiço, compromizo
+Ato de marcar uma atividade para depois | adiamento | adeamento, adiammento, adyamento
+Registro dos dias e meses de um ano | calendário | calendario, caléndario, calemdário
+Ato de comparecer ao local combinado | presença | presensa, prezensa, prezença
+Qualidade de chegar na hora combinada | pontualidade | pontuallidade, pontualidáde, pontualídade
+Conjunto de tarefas que se repetem no dia a dia | rotina | rutina, rrotina, rotína
+Espaço de tempo entre duas atividades | intervalo | interválo, intervalho, entervalo
+Capacidade de manter o foco no que se faz | atenção | atenssão, atencão, atensão
+Estado de quem mantém a calma diante da espera | paciência | paciencia, pasiência, paciênsia
+Ato de concentrar os esforços numa atividade | dedicação | dedicasão, dedicacão, dedicassão
+Capacidade de perceber os sentimentos dos outros com facilidade | sensibilidade | sencibilidade, senssibilidade, sensibillidade
+Aquilo que se espera que aconteça | expectativa | espectativa, expectatíva, espectatíva
+Qualidade de quem persiste diante da dificuldade | perseverança | perceverança, perseveransa, persseverança
+Desejo de conhecer ou entender algo | curiosidade | curiozidade, curiossidade, curiosídade
+Sensação de bem-estar quando uma preocupação acaba | alívio | alivio, alíveo, alivío
+Sentimento agradável de quem ficou contente com um resultado | satisfação | satisfassão, satisfasão, satisfaçao
+Sentimento de quem quer muito reencontrar alguém querido | saudade | saldade, saudadi, saudáde
+Sentimento que surge quando algo acontece de modo inesperado | surpresa | surpreza, surpressa, surprêsa
+Aquilo que ajuda a escolher entre alternativas | critério | criterio, critéreo, critérioo
+Resultado a que se chega após analisar os fatos | conclusão | concluzão, comclusão, conclussão
+Decisão tomada depois de avaliar as possibilidades | escolha | escolia, iscolha, esccolha
+Possibilidade que se pode escolher em lugar de outra | alternativa | alternatíva, allternativa, altenativa
+Colaboração com outra pessoa para alcançar um objetivo comum | parceria | parseria, parseira, parcería
+Encontro em que várias pessoas discutem um assunto | reunião | reuniâo, reuniao, rreunião
+Inseto que passa pela forma de lagarta antes de desenvolver asas geralmente coloridas | borboleta | borbolheta, borbuleta, borboletta
 algo muito importante e preciso | necessário | nescessário, necesário, nessessário
 receber de alguém | receber | recever, resseber, receeber
 lugar onde se mora | endereço | enderesso, endereso, enderêço

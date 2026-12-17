@@ -2,6 +2,116 @@
 
 const contentPt = <String, String>{
   'analogies': r'''
+vaca : bezerro :: ovelha : ? | cordeiro | leitão, potro, cabrito
+égua : potro :: cabra : ? | cabrito | pintinho, bezerro, leitão
+galinha : pintinho :: porca : ? | leitão | patinho, cordeiro, potro
+abelha : colmeia :: formiga : ? | formigueiro | curral, casulo, chiqueiro
+galinha : galinheiro :: porco : ? | chiqueiro | canil, colmeia, aquário
+abelha : zumbir :: sapo : ? | coaxar | mugir, latir, piar
+cavalo : relinchar :: vaca : ? | mugir | miar, rosnar, chiar
+ovelha : lã :: bicho-da-seda : ? | seda | algodão, linho, juta
+árvore : tronco :: planta de feijão : ? | caule | folha, flor, semente
+laranja : laranjeira :: manga : ? | mangueira | pitangueira, goiabeira, ameixeira
+banana : penca :: uva : ? | cacho | rebanho, cardume, buquê
+peixe : cardume :: lobo : ? | alcateia | enxame, arquipélago, frota
+ilha : arquipélago :: árvore frutífera : ? | pomar | lagoa, várzea, dunas
+pena : ave :: escama : ? | peixe | coelho, morcego, cavalo
+caracol : concha :: jabuti : ? | casco | bico, crista, antena
+pé : tornozelo :: mão : ? | punho | ombro, cotovelo, joelho
+cabeça : chapéu :: pé : ? | sapato | luva, cachecol, brinco
+ouvido : ouvir :: nariz : ? | cheirar | tocar, enxergar, mastigar
+nariz : olfato :: língua : ? | paladar | audição, visão, tato
+olho : pálpebra :: dente : ? | gengiva | unha, sobrancelha, nuca
+óculos : lente :: relógio analógico : ? | ponteiro | fivela, hélice, alça
+sapato : cadarço :: camisa : ? | botão | palmilha, guidão, agulha
+casaco : manga :: calça : ? | perna | gola, capuz, punho
+livro : página :: filme : ? | cena | capa, capítulo, parágrafo
+palavra : letra :: frase : ? | palavra | vírgula, capa, rodapé
+constelação : estrela :: arquipélago : ? | ilha | rio, deserto, península
+cacho : uva :: buquê : ? | flor | galho, fruto, semente
+escada : degrau :: cerca de arame : ? | fio | elo, tijolo, grampo
+colar de pérolas : pérola :: mosaico : ? | pastilha | carretel, moldura, pigmento
+corrente : elo :: parede de alvenaria : ? | tijolo | telha, janela, torneira
+casa : telhado :: caixa de sapatos : ? | tampa | cadarço, forro, fundo
+carro : volante :: bicicleta : ? | guidão | pedal, selim, corrente
+bicicleta : ciclovia :: trem : ? | ferrovia | porto, túnel de vento, pista de pouso
+trem : trilhos :: teleférico : ? | cabo | estrada, trilha, calçada
+avião : piloto :: trem : ? | maquinista | frentista, mecânico, carteiro
+navio : porto :: avião : ? | aeroporto | garagem, acostamento, estação de metrô
+barco a remo : remo :: carro a gasolina : ? | motor | volante, farol, buzina
+canoa : remar :: bicicleta : ? | pedalar | deslizar, saltar, marchar
+quarto : dormir :: cozinha : ? | cozinhar | plantar, pedalar, costurar
+quadra de basquete : jogar basquete :: piscina : ? | nadar | patinar, pedalar, correr
+padaria : pão :: sorveteria : ? | sorvete | tecido, tinta, sapato
+farmácia : remédio :: floricultura : ? | flor | tempero, pilha, parafuso
+bibliotecário : biblioteca :: padeiro : ? | padaria | rodoviária, serralheria, cinema
+dentista : dente :: oculista : ? | olho | joelho, pele, cabelo
+fotógrafo : câmera :: costureiro : ? | máquina de costura | serrote, secador, furadeira
+carteiro : carta :: entregador de pizza : ? | pizza | boleto, envelope, chá
+jardineiro : jardim :: cozinheiro : ? | cozinha | aquário, oficina, livraria
+padeiro : pão :: escultor : ? | escultura | sarau, romance, melodia
+autor : escrever :: desenhista : ? | desenhar | traduzir, soletrar, imprimir
+pintura : tela :: bordado : ? | tecido | vidro, porcelana, concreto
+café coado : coador :: suco de laranja espremido : ? | espremedor | ralador, torradeira, pilão
+vassoura : varrer :: aspirador : ? | aspirar | dobrar, costurar, peneirar
+lápis : escrever :: tesoura : ? | recortar | medir, colar, apagar
+borracha : apagar :: apontador : ? | apontar | pintar, grampear, dobrar
+termômetro : temperatura :: balança : ? | massa | comprimento, velocidade, idade
+cronômetro : duração :: trena : ? | comprimento | área, temperatura, brilho
+bússola : direção :: velocímetro : ? | velocidade | profundidade, volume, horário
+liquidificador : lâmina :: máquina de costura : ? | agulha | tela, peneira, hélice
+pilha : lanterna :: combustível : ? | motor | espelho, vidro, microfone
+interruptor : luz :: torneira : ? | água | sabão, vento, vapor
+sólido para líquido : derreter :: líquido para gás : ? | evaporar | sublimar, triturar, assar
+gás para líquido : condensar :: líquido para sólido : ? | congelar | torrar, carbonizar, fermentar
+gelo : sólido :: vapor de água : ? | gasoso | pastoso, líquido, granulado
+farinha de trigo : trigo :: fubá : ? | milho | arroz, feijão, cevada
+tofu : soja :: polvilho : ? | mandioca | abóbora, jiló, quiabo
+geleia de goiaba : goiaba :: doce de abóbora : ? | abóbora | batata, pepino, abacaxi
+pão : fatia :: pizza : ? | pedaço | copo, punhado, gota
+sabonete : barra :: papel : ? | folha | bloco de gelo, cartucho, lata
+par : dois :: dúzia : ? | doze | dez, seis, vinte
+quinzena : quinze dias :: semana : ? | sete dias | cinco dias, oito dias, dez dias
+minuto : segundo :: hora : ? | minuto | semana, mês, dia
+dia : hora :: ano : ? | mês | década, século, milênio
+século : cem anos :: década : ? | dez anos | cem dias, dez meses, mil anos
+metro : centímetro :: litro : ? | centilitro | quilograma, centímetro, milissegundo
+hora : tempo :: quilograma : ? | massa | volume, temperatura, distância
+triângulo : três lados :: hexágono : ? | seis lados | quatro lados, cinco lados, oito lados
+martelo : prego :: chave de fenda : ? | parafuso | porca, rebite, grampo
+quadrado : quatro vértices :: triângulo : ? | três vértices | dois vértices, cinco vértices, seis vértices
+radiante : feliz :: exausto : ? | cansado | curioso, esperto, distraído
+iniciar : começar :: terminar : ? | acabar | insistir, adiar, ampliar
+buscar : procurar :: voltar : ? | retornar | chegar, partir, ficar
+rápido : veloz :: silencioso : ? | quieto | alegre, antigo, ligeiro
+corajoso : valente :: teimoso : ? | obstinado | cuidadoso, carinhoso, animado
+entrada : saída :: chegada : ? | partida | permanência, descanso, espera
+superior : inferior :: interno : ? | externo | profundo, completo, extenso
+comprar : vender :: importar : ? | exportar | transportar, fabricar, encomendar
+lembrar : esquecer :: aparecer : ? | desaparecer | crescer, brilhar, sorrir
+aumentar : diminuir :: abrir : ? | fechar | mover, quebrar, ajustar
+subir : descer :: avançar : ? | recuar | acelerar, facilitar, expandir
+antes : depois :: cedo : ? | tarde | ontem, sempre, logo
+amanhã : futuro :: ontem : ? | passado | instante, presente, data
+janeiro : fevereiro :: outubro : ? | novembro | dezembro, setembro, julho
+segunda-feira : terça-feira :: quinta-feira : ? | sexta-feira | sábado, domingo, quarta-feira
+primavera : verão :: outono : ? | inverno | dezembro, agosto, colheita
+norte : sul :: leste : ? | oeste | nordeste, sudeste, noroeste
+nublado : nuvem :: chuvoso : ? | chuva | vento, neblina, geada
+agulha de costura : linha :: pincel : ? | tinta | tecido, carvão, borracha
+dormir : sono :: chorar : ? | choro | suspiro, tosse, espirro
+padaria : padeiro :: sapataria : ? | sapateiro | alfaiate, marceneiro, encanador
+sino : badalar :: campainha : ? | tocar | miar, estalar, roncar
+branco : brancura :: doce : ? | doçura | acidez, temperatura, palidez
+casa : casinha :: bola : ? | bolinha | bolão, bolada, rebola
+pé : pezão :: nariz : ? | narigão | narizinho, nasal, narina
+papel : papéis :: anel : ? | anéis | anel, anelado, anelzinho
+cão : cães :: pão : ? | pães | pãezinhos, pão, padeiros
+girassol : girassóis :: farol : ? | faróis | farol, faroleiro, farolete
+aula : aulas :: mês : ? | meses | mensal, mês, mesada
+leão : leoa :: pavão : ? | pavoa | égua, vaca, pata
+avô : avó :: irmão : ? | irmã | prima, sobrinha, tia
+escrever : escrito :: fazer : ? | feito | fazendo, faz, farei
 quente : frio :: alto : ? | baixo | largo, longe, cheio
 pássaro : ninho :: abelha : ? | colmeia | flor, mel, asa
 mão : luva :: pé : ? | meia | dedo, perna, chão
@@ -15,7 +125,6 @@ professor : escola :: médico : ? | hospital | remédio, enfermeiro, paciente
 inverno : frio :: verão : ? | calor | praia, chuva, junho
 copo : beber :: prato : ? | comer | faca, lavar, redondo
 livro : ler :: canção : ? | cantar | piano, papel, alto
-cabeça : chapéu :: pé : ? | sapato | cabelo, pescoço, rosto
 cachorro : latir :: gato : ? | miar | leite, pelo, rabo
 manhã : café da manhã :: noite : ? | jantar | lua, sono, almoço
 carro : estrada :: barco : ? | água | vela, peixe, porto
@@ -76,7 +185,7 @@ claro, escuro
 opaco, transparente
 limpo, sujo
 novo, velho
-fresco, estragado
+fértil, estéril
 maduro, verde
 cru, cozido
 congelado, descongelado
@@ -172,7 +281,7 @@ ganhar, perder
 comprar, vender
 importar, exportar
 receber, enviar
-emprestar, devolver
+acalmar, inquietar
 encher, esvaziar
 aparecer, desaparecer
 aproximar, afastar
@@ -196,25 +305,88 @@ acordar, dormir
 rir, chorar
 ''',
   'associations': r'''
-@young: é o filhote de
-cachorrinho | cachorro
-gatinho | gato
+@young: é filhote de
 bezerro | vaca
-potro | cavalo
-pintinho | galinha
+potro | égua
+leitão | porca
 cordeiro | ovelha
+cabrito | cabra
+pintinho | galinha
+patinho | pata
+gatinho | gata
+cachorro recém-nascido | cadela
 girino | sapo
-leitão | porco
+larva de borboleta | borboleta
+alevino de tilápia | tilápia
+filhote de pavão | pavoa
+filhote de coelho | coelha
+filhote de búfalo | búfala
+filhote de onça | onça-pintada
+filhote de canguru | canguru
+filhote de capivara | capivara
+filhote de tamanduá | tamanduá
+filhote de lontra | lontra
+filhote de pinguim | pinguim
+filhote de anta | anta
+filhote de golfinho | golfinho
+filhote de ema | ema
+filhote de zebra | zebra
+cachorrinho | cachorro
 @home: vive em
-abelha | colmeia
+abelha-doméstica | colmeia
+formiga-cortadeira | formigueiro
+cupim-de-montículo | cupinzeiro
+galinha criada no quintal | galinheiro
+porco de criação | chiqueiro
+cavalo de competição | baia
+cão de abrigo | canil
+hamster de estimação | gaiola
+peixe ornamental | aquário
+água-viva marinha | oceano
+truta de riacho | riacho
+peixe-palhaço | anêmona-do-mar
+craca costeira | costão rochoso
+caranguejo-uçá | manguezal
+bicho-da-goiaba | goiaba
+larva do mosquito-da-dengue | água parada
+minhoca de jardim | solo úmido
+morcego cavernícola | caverna
+mico-leão-dourado | mata atlântica
+lobo-guará | cerrado
+tatu-canastra | toca
+coruja-buraqueira | buraco no chão
+pinguim-imperador | região antártica
+camelo-bactriano selvagem | deserto frio
+camarão de água doce | rio
 aranha | teia
 cavalo | estábulo
-coelho | toca
 passarinho | ninho
-peixe | aquário
-formiga | formigueiro
-porco | chiqueiro
-@use: serve para
+@use: é usado para
+termômetro | medir a temperatura
+cronômetro | marcar o tempo decorrido
+calendário | consultar datas
+binóculo | observar objetos distantes
+microscópio | ampliar a imagem de objetos minúsculos
+ralador | ralar alimentos
+espremedor | extrair suco de frutas
+coador | separar o pó do café
+escorredor de macarrão | drenar a água da massa cozida
+abridor de latas | abrir latas fechadas
+funil | transferir líquido para um frasco de boca estreita
+rolo de massa | estender massa de pão
+pilão | triturar temperos
+pincel | aplicar tinta
+estilete | recortar papelão
+grampeador | prender folhas com grampos
+apontador | fazer a ponta do lápis
+barbante | amarrar pacotes
+espanador | tirar o pó dos móveis
+regador | molhar as plantas
+guarda-chuva | proteger da chuva
+cadeado | trancar um portão
+ferro de passar | desamassar roupas
+saca-rolhas | puxar rolhas de garrafas
+varal | pendurar roupas para secar
 tesoura | cortar
 caneta | escrever
 vassoura | varrer
@@ -222,27 +394,181 @@ chave | abrir portas
 escada | subir
 agulha | costurar
 forno | assar
-guarda-chuva | proteger da chuva
 @source: é feito de
+suco de laranja | laranja espremida
+café coado | grãos de café torrados e moídos
+chá de camomila | flores de camomila
+fubá | milho moído
+polvilho | fécula de mandioca
+tofu | leite de soja coagulado
+purê de batata | batata cozida e amassada
+manteiga | creme de leite batido
+geleia de morango | morango cozido com açúcar
+óleo de girassol | óleo extraído de sementes de girassol
+farinha de rosca | pão seco triturado
+farinha de aveia | aveia moída
+paçoca de amendoim | amendoim triturado com açúcar
+doce de abóbora | abóbora cozida com açúcar
+coco ralado | polpa de coco
+leite em pó | leite desidratado
+cubo de gelo | água congelada
+tijolo de barro | argila
+rolha natural | cortiça
+tábua de pinus | madeira de pinus
+sacola de algodão | tecido de algodão
+fio de cobre | cobre
+panela de alumínio | alumínio
+estaca de bambu | bambu
+assadeira de vidro | vidro
 pão | farinha
 queijo | leite
 papel | madeira
-vidro | areia
 vela | cera
 suéter | lã
-manteiga | creme
 suco de uva | uva
 @work: trabalha em
+padeiro | padaria
+açougueiro | açougue
+cabeleireiro | salão de beleza
+barbeiro | barbearia
+sapateiro | sapataria
+joalheiro | joalheria
+florista | floricultura
+bibliotecário | biblioteca
+livreiro | livraria
+frentista | posto de combustível
+veterinário | clínica veterinária
+dentista | consultório odontológico
+farmacêutico | farmácia
+merendeira | cozinha escolar
+professor | sala de aula
+pedreiro | canteiro de obras
+mecânico | oficina mecânica
+borracheiro | borracharia
+garçom | restaurante
+técnico de laboratório | laboratório
+bilheteiro | bilheteria
+camareira | hotel
+feirante | feira livre
+maquinista | trem
+comissário de bordo | avião
 médico | hospital
-professor | escola
 cozinheiro | cozinha
 fazendeiro | fazenda
-bibliotecário | biblioteca
 juiz | tribunal
 piloto | cabine
-padeiro | padaria
 ''',
   'brevity': r'''
+A costureira bordou as iniciais *manualmente à mão.
+Desci *abaixo até o térreo pelo elevador.
+O ator fez um monólogo *solo no palco.
+Repeti *novamente o refrão pela segunda vez.
+A marcenaria fabrica móveis *personalizados sob medida.
+O salão tinha capacidade *máxima para até cinquenta pessoas.
+Ela sussurrou *baixinho para não acordar o bebê.
+O gato subiu *acima até o último galho.
+O tablet mede a duração *temporal de cada tarefa.
+A *pequena miniatura da casa cabia na palma da mão.
+O fiscal conferiu *separadamente cada item um por um.
+A loja ofereceu um brinde *grátis aos clientes.
+O total *somado das compras apareceu na tela.
+A professora traçou um círculo *redondo no quadro.
+A placa sinalizava a saída *externa para a rua.
+O jardineiro retirou *fora as folhas secas do vaso.
+A recepcionista anotou *manualmente o endereço à mão.
+Dividimos o prêmio em duas metades *iguais entre os finalistas.
+O barulho veio da parte *traseira de trás do armário.
+As caixas ficaram *enfileiradas uma atrás da outra no corredor.
+Vi com meus *próprios olhos a espuma transbordar.
+A fotógrafa encontrou um banco *vazio sem ninguém sentado.
+A bilheteira entregou *pessoalmente o ingresso em mãos.
+Ela envolveu o presente *inteiramente por completo em papel pardo.
+O técnico examinou o interior *interno do aparelho.
+A mesa tem um tampo *superior de madeira maciça.
+A fila avançou *adiante alguns metros.
+O ônibus recuou *lentamente bem devagar na garagem.
+O aviso informa o prazo *limite final para inscrição.
+Ela piscou *rapidamente várias vezes em rápida sucessão.
+A lista *completa trazia todos os materiais da oficina.
+O saco continha *dentro três novelos de lã.
+O grupo adiou *posteriormente a visita para outra data.
+O vendedor acrescentou *mais outro item à lista.
+A loja fez uma liquidação *promocional com preços reduzidos.
+O padeiro cobriu a massa com queijo *ralado em raspas.
+A caixa *retangular tem a forma de um retângulo.
+Fiz uma pausa *breve de poucos segundos.
+O gato ficou *preso sem conseguir sair do cesto.
+Ela completou a coleção *completa com a última figurinha.
+O festival acontece *anualmente todos os anos em junho.
+As aulas ocorrem *semanalmente toda quinta à tarde.
+O porteiro recebe o jornal *diariamente todas as manhãs.
+O aluguel é cobrado *mensalmente todo mês no dia dez.
+A faxina é feita *quinzenalmente a cada quinze dias.
+O grupo se reúne *bimestralmente a cada dois meses.
+Os registros foram organizados *cronologicamente por ordem de data.
+O catálogo lista as peças *alfabeticamente pela ordem do alfabeto.
+A dupla cantou *junta em dueto na abertura da mostra.
+As duas luzes piscaram *simultaneamente ao mesmo tempo.
+O guia mostrou *primeiro a escadaria antes de tudo.
+A comissão reservou um quarto *individual para uma pessoa.
+O preço *total já incluía tudo.
+Os ingressos se esgotaram *totalmente antes do fim da manhã.
+O canteiro estava *totalmente coberto por completo de folhas secas.
+A gaveta estava *completamente vazia quando procurei meus óculos.
+O quarto ficou *totalmente sem luz durante a projeção.
+O corredor ficou *completamente sem ruído depois da aula.
+A jarra ficou *inteiramente cheia até a boca.
+A tela ocupava *inteiramente toda a parede.
+As janelas estavam *todas fechadas sem exceção.
+O guarda ficou *imóvel sem mexer um músculo.
+A roda girava *continuamente sem parar.
+A bailarina girou *circularmente pelo palco em círculos.
+O texto está publicado *integralmente na íntegra.
+A calçada segue *reta sem nenhuma curva até o portão.
+Ela terminou de passar *completamente toda a roupa.
+O retrato ficou *idêntico exatamente como o original.
+O jogo terminou *empatado em dois a dois.
+A receita pede *precisamente duas xícaras, nem mais nem menos.
+A conferência termina *pontualmente às três em ponto.
+O trem chegou *pontualmente às seis em ponto.
+O número de telefone tinha um prefixo *inicial de três dígitos.
+A artesã fez duas cópias *idênticas exatamente iguais do molde.
+Uma costura separa as metades *iguais do tecido.
+As caixas foram empilhadas *verticalmente umas sobre as outras.
+Os livros ficaram *horizontalmente deitados sobre a mesa.
+A praça foi aberta *publicamente à visitação do público.
+O restaurante aceita reservas *antecipadas feitas com antecedência.
+A empresa reembolsou *financeiramente o cliente pelo valor da passagem.
+O parque oferece entrada *gratuita sem cobrar ingresso.
+O mural exibe apenas *exclusivamente desenhos de alunos.
+A família alugou o salão apenas *somente para a festa.
+O guitarrista solou *sozinho sem nenhum acompanhamento.
+O zíper *ainda continua emperrado desde ontem.
+Lia continua *ainda esperando a encomenda.
+O vizinho manteve o portão *trancado fechado à chave.
+O público aplaudiu *sonoramente com palmas que ecoaram no salão.
+A oficina ensina a reutilizar *novamente potes de vidro.
+O músico relia *novamente a mesma partitura.
+O comerciante reabriu *novamente a loja após a reforma.
+A avó recontou *novamente a história do papagaio.
+O atleta recomeçou *novamente a série de alongamentos.
+Minha irmã releu *novamente a última página.
+O relógio reiniciou *novamente a contagem do tempo.
+O trem cruza *transversalmente a avenida de um lado ao outro.
+A balança digital mostrou *numericamente o peso em algarismos grandes.
+A água *líquida corria pela canaleta do quintal.
+O guia resumiu *brevemente a história em poucas frases.
+A equipe fez um planejamento *prévio antes de começar a obra.
+O aviso reproduziu *textualmente as mesmas palavras do mural.
+A aluna sublinhou *embaixo as palavras que não conhecia.
+O fornecedor entregou a quantidade *combinada que havia sido acertada.
+O vidro *transparente deixa ver com nitidez o que há atrás.
+A obra *inacabada ainda está em andamento.
+Os alunos levaram um lanche *individual para cada um.
+O anúncio ficou *publicamente acessível a qualquer pessoa.
+As *irmãs gêmeas se vestiram de azul para a festa.
+A aula *experimental serviu só para testar o método.
+O fotógrafo fez um autorretrato *próprio para o catálogo.
 Ela acenou com a *mão para o amigo
 Os dois gêmeos *ambos usavam bonés vermelhos
 Ele subiu *para cima as escadas correndo
@@ -270,6 +596,116 @@ O bebê dormiu *profundamente a noite toda
 Ela guardou *bem os brinquedos na caixa
 ''',
   'categories': r'''
+Fruta cítrica | mexerica | mamão, banana, abacate
+Fruta com caroço grande | pêssego | amora, melancia, uva
+Raiz comestível | mandioca | agrião, vagem, couve
+Folha usada em salada | alface | rabanete, abobrinha, jiló
+Leguminosa | lentilha | milho, centeio, aveia
+Cereal | arroz | ervilha, castanha, gergelim
+Tempero de casca | canela | cravo, cominho, orégano
+Erva aromática | alecrim | noz-moscada, pimenta-do-reino, gengibre
+Queijo | muçarela | margarina, coalhada, manteiga
+Massa em formato de tubo | penne | talharim, nhoque, lasanha
+Doce feito com coco | cocada | goiabada, bananada, pé de moleque
+Bebida preparada por infusão | chá de hortelã | suco de maracujá, vitamina de banana, água de coco
+Preparação assada | pão de queijo | tapioca de frigideira, ovo pochê, purê de mandioquinha
+Fruta de polpa roxa | açaí | pitanga, graviola, carambola
+Ingrediente em pó | fubá | mel, vinagre, leite
+Mamífero que voa | morcego | gaivota, libélula, mariposa
+Ave que não voa | ema | beija-flor, tucano, pardal
+Ave de rapina noturna | coruja | andorinha, sabiá, garça
+Réptil | iguana | sapo, surubim, lesma
+Anfíbio | perereca | lagartixa, traíra, caracol
+Inseto | joaninha | aranha, carrapato, centopeia
+Aracnídeo | escorpião | vaga-lume, lacraia, grilo
+Crustáceo | siri | ostra, lula, estrela-do-mar
+Molusco com duas conchas | mexilhão | polvo, náutilo, caramujo
+Mamífero marinho | baleia | sardinha, arraia, moreia
+Peixe de água doce | pirarucu | cavalo-marinho, bacalhau, linguado
+Roedor | capivara | quati, tamanduá, tatu
+Felino | jaguatirica | anta, irara, preguiça
+Réptil com casco | tartaruga | cobra, lagarto, minhoca
+Animal que produz seda | bicho-da-seda | mosquito, cigarra, besouro
+Árvore frutífera | jabuticabeira | samambaia, violeta, capim
+Planta ornamental com espinhos | cacto | lírio, antúrio, orquídea
+Flor de jardim | margarida | almeirão, acelga, espinafre
+Parte subterrânea da planta | raiz | flor, folha, fruto
+Árvore de tronco fibroso típica de praia | coqueiro | araucária, ipê, amoreira
+Fungo comestível | champignon | tofu, pepino, palmito
+Bioma brasileiro | caatinga | savana africana, floresta boreal, pradaria canadense
+Curso de água natural | riacho | poço, lagoa, açude
+Água em estado sólido | granizo | garoa, orvalho, chuva
+Forma de relevo | planalto | baía, lago, canal
+Abertura por onde sai lava | cratera vulcânica | duna, planície, vale
+Ponto cardeal | oeste | frente, esquerda, centro
+Estação do ano | outono | janeiro, quinzena, madrugada
+Dia da semana | quinta-feira | setembro, verão, véspera
+Mês com 30 dias | abril | maio, janeiro, agosto
+Unidade de duração | minuto | metro, grama, litro
+Fase da Lua | lua cheia | pôr do sol, arco-íris, chuva de meteoros
+Planeta do Sistema Solar | Saturno | lua, sol, cometa
+Cor do arco-íris | violeta | marrom, cinza, bege
+Fenômeno meteorológico com trovões | trovoada | geada, neblina, sereno
+Unidade de massa | quilograma | quilômetro, centímetro, mililitro
+Unidade de volume | litro | minuto, hectare, quilômetro
+Instrumento que mede a massa | balança | régua, bússola, cronômetro
+Ferramenta para apertar parafusos | chave de fenda | lixa, pá, broca
+Ferramenta para cortar madeira | serrote | trincha, espátula, trena
+Instrumento para traçar círculos | compasso | esquadro, transferidor, fita métrica
+Material transparente | vidro incolor | concreto, cortiça, tijolo
+Metal | alumínio | borracha, algodão, argila
+Tecido de fibra vegetal | linho | seda, lã, náilon
+Fonte de energia renovável | vento | carvão mineral, petróleo, gás natural
+Móvel para guardar roupas | guarda-roupa | poltrona, escrivaninha, banco
+Utensílio de cozinha com furos | escorredor de macarrão | tábua de corte, frigideira, concha
+Aparelho para conservar comida fria | geladeira | liquidificador, cafeteira, torradeira
+Objeto para proteger os olhos do sol | óculos escuros | luva, meia, cinto
+Peça de roupa para os pés | meia | gravata, colete, blusa
+Tipo de calçado | sandália | tiara, broche, avental
+Material de papelaria para colar | fita adesiva | apontador, borracha, régua
+Objeto com espiral e folhas | caderno | estojo, clipe, carimbo
+Acessório para prender o cabelo | presilha | pulseira, tornozeleira, anel
+Item usado em costura manual | dedal | funil, peneira, pincel
+Brinquedo que gira sobre uma ponta | pião | peteca, bolinha de gude, dominó
+Jogo de tabuleiro | damas | esconde-esconde, pega-pega, amarelinha
+Jogo de cartas | buraco | bocha, bilhar, boliche
+Instrumento de cordas | cavaquinho | flauta, triângulo, reco-reco
+Instrumento musical de sopro | clarinete | tamborim, xilofone, pandeiro
+Instrumento musical com teclas | piano | berimbau, cuíca, trombone
+Instrumento musical de percussão | surdo | fagote, harpa, bandolim
+Gênero musical brasileiro | chorinho | tango, flamenco, polca
+Esporte praticado em piscina | nado artístico | skate, esgrima, beisebol
+Esporte com rede e sem raquete | vôlei | tênis, badminton, tênis de mesa
+Esporte com provas de velocidade em bicicleta | ciclismo | remo, patinação, atletismo
+Equipamento de badminton | peteca | taco, prancha, capacete de natação
+Profissional que faz pães | padeiro | fotógrafo, vidraceiro, contador
+Profissional que conserta sapatos | sapateiro | motorista, pintor, jardineiro
+Profissional que cuida de animais | veterinário | dentista, geólogo, arquiteto
+Profissional que pilota avião | aviador | maquinista, timoneiro, ciclista
+Profissional que desenha mapas | cartógrafo | pedreiro, encanador, confeiteiro
+Local para pegar livros emprestados | biblioteca | padaria, fliperama, borracharia
+Local para assistir a filmes | cinema | lavanderia, cartório, sapataria
+Local onde se fabricam produtos | fábrica | praça, trilha, ponto de ônibus
+Comércio de flores | floricultura | ótica, papelaria, açougue
+Transporte que anda sobre trilhos | metrô | balsa, caminhonete, teleférico
+Embarcação a remo | canoa | helicóptero, trator, bonde
+Veículo sem motor com pedais | bicicleta | patinete elétrico, motocicleta, ônibus
+Documento de viagem internacional | passaporte | diploma, holerite, contrato de aluguel
+Parte de um aeroporto | pista de pouso | corredor de ônibus, ciclovia, atracadouro
+Parte de uma bicicleta | guidão | leme, hélice, âncora
+Tipo de telhado | telhado de duas águas | piso de madeira, janela de correr, porta sanfonada
+Órgão que bombeia sangue | coração | estômago, pulmão, fígado
+Sentido que percebe odores | olfato | tato, visão, audição
+Parte do rosto | queixo | cotovelo, panturrilha, pulso
+Dedo da mão | polegar | clavícula, tornozelo, calcanhar
+Figura geométrica de três lados | triângulo | quadrado, círculo, losango
+Forma geométrica sem vértices | círculo | trapézio, pentágono, hexágono
+Sólido geométrico com seis faces quadradas | cubo | esfera, cone, cilindro
+Operação aritmética | divisão | parágrafo, quilate, adjetivo
+Sinal de pontuação | vírgula | algarismo, consoante, pronome
+Classe gramatical de correr e sorrir | verbo | artigo, preposição, conjunção
+Pronome pessoal | nós | ontem, apesar, aqui
+Palavra com acento agudo | café | avô, maçã, papel
 uma fruta | manga | cenoura, cadeira, rio
 um animal | coelho | lápis, nuvem, pão
 uma cor | roxo | mesa, inverno, sapato
@@ -302,6 +738,116 @@ um calçado | sandália | boné, cinto, luva
 um dia da semana | quinta | março, verão, noite
 ''',
   'clues': r'''
+A tinta fez um contorno tão nítido que dava para ver cada risquinho da letra. O que significa nítido? | fácil de distinguir | difícil de alcançar, sem cor, cheio de poeira
+A alça da bolsa ficou frouxa e escapou do gancho ao primeiro balanço. O que significa frouxa? | pouco apertada | muito curta, bem pesada, bastante úmida
+O pacote era volumoso e ocupava quase todo o banco do carro. O que significa volumoso? | que ocupa muito espaço | que pesa pouco, que dobra facilmente, que tem muitas cores
+O corredor ficou estreito depois que instalaram o armário e só passava uma pessoa por vez. O que significa estreito? | com pouca largura | com pouca luz, com chão molhado, com teto alto
+A passarela parecia instável porque balançava a cada passo. O que significa instável? | que não se mantém firme | que está bem nivelada, que é estreita demais, que fica no escuro
+Era um caminho íngreme e subíamos devagar com o corpo inclinado para a frente. O que significa íngreme? | com inclinação acentuada | sem curvas, cercado de árvores, coberto de pedras
+O piso era irregular e a mesa apoiava dois pés mais altos que os outros. O que significa irregular? | com desníveis | coberto de pó, manchado de tinta, feito de metal
+O quintal era amplo e ainda sobrava espaço depois de colocar uma mesa e oito cadeiras. O que significa amplo? | espaçoso | sombreado, cercado, inclinado
+A bolsa era compacta e cabia numa gaveta rasa mesmo com tudo dentro. O que significa compacta? | que ocupa pouco espaço | que tem muitas divisões, que está malfeita, que fica aberta
+O lençol translúcido deixava a luz passar mas escondia os detalhes do quintal. O que significa translúcido? | que deixa passar parte da luz | que bloqueia toda a luz, que esquenta ao toque, que brilha sozinho
+A tinta era opaca e escondeu por completo as letras que havia por baixo. O que significa opaca? | que impede ver através dela | que reflete como espelho, que evapora depressa, que muda de cor
+O frasco era transparente e dava para ler um aviso atrás dele sem precisar tirá-lo do lugar. O que significa transparente? | que permite ver através dele | que retém calor, que tem paredes flexíveis, que veda a entrada de ar
+Mesmo sob o sol a placa ficou fosca e sem nenhum reflexo visível. O que significa fosca? | sem brilho | sem peso, sem borda, sem cor
+O barbante era resistente e não arrebentou nem com a sacola cheia. O que significa resistente? | que aguenta esforço sem se romper | que se desfaz na água, que se estica sem esforço, que corta com facilidade
+A tigela era frágil e rachou com uma batida leve na pia. O que significa frágil? | que se quebra com facilidade | que é difícil de limpar, que pesa demais, que esquenta rápido
+A tampa era flexível e eu consegui dobrá-la sem quebrar. O que significa flexível? | que se dobra com facilidade | que tem a superfície lisa, que afunda na água, que não deixa passar luz
+O material era rígido e nem com força conseguimos dobrá-lo. O que significa rígido? | que não se dobra facilmente | que está muito quente, que se dissolve em água, que se esfarela ao tocar
+O elástico voltou ao tamanho inicial quando deixei de puxá-lo. O que significa elástico? | material que recupera a forma depois de esticado | fio que conduz eletricidade, tecido que absorve água, plástico que se quebra ao dobrar
+O pano era absorvente e a água espalhada na mesa sumiu assim que o encostei nela. O que significa absorvente? | que consegue reter líquido | que libera calor, que repele água, que muda de formato
+A capa impermeável deixou o caderno seco mesmo depois de um banho de chuva. O que significa impermeável? | que não deixa a água passar | que perde a cor no sol, que seca muito devagar, que absorve líquidos
+A parede porosa chupou a água da esponja pelos buraquinhos. O que significa porosa? | com pequenas aberturas | de cor muito clara, com camada brilhante, feita de uma só peça
+O azulejo era liso e meus dedos passaram por ele sem sentir nenhum relevo. O que significa liso? | sem asperezas | sem umidade, com manchas escuras, com bordas quebradas
+A superfície era áspera e arranhava de leve quando eu passava a mão nela. O que significa áspera? | rugosa ao toque | fria ao toque, macia como pano, mole como massa
+A cesta era rasa e só cabia uma camada de pêssegos sem que caíssem pela borda. O que significa rasa? | que tem pouca profundidade | que tem uma alça curta, que é difícil de carregar, que tem o fundo furado
+A parede estava manchada com marcas escuras nos pontos onde a chuva escorria. O que significa manchada? | com marcas de outra cor | com um formato torto, com a pintura nova, com o reboco solto
+O tecido desbotado era de um verde bem mais claro do que antes das lavagens. O que significa desbotado? | que perdeu parte da cor | que encolheu muito, que ficou cheio de furos, que tem a cor mais viva
+Deixei o pano esticado no balcão e alisei cada dobra com as mãos. O que significa esticado? | estendido sem dobras | enrolado em camadas, amarrado no centro, rasgado de lado
+A folha ficou amassada depois de passar o dia espremida no bolso. O que significa amassada? | deformada por pressão | cortada em tiras, dobrada com cuidado, alisada com calor
+O galho estava oco e dava para enxergar pelo interior de uma ponta à outra. O que significa oco? | vazio por dentro | coberto de folhas, preso a outro galho, recém-cortado
+O quarto dos fundos ficou vago depois que a hóspede foi embora e ninguém mais dormia lá. O que significa vago? | desocupado | decorado, escuro, abafado
+Mesmo com todas as portas fechadas o ar entrava pela fresta estreita junto à janela. O que significa fresta? | abertura estreita | pedaço de vidro, faixa de tinta, cortina fechada
+O carro da mudança ficou diante do portão e começou a obstruir a entrada dos moradores. O que significa obstruir? | bloquear a passagem | indicar um trajeto, limpar a entrada, aumentar a largura
+Ela desligou o chuveiro para interromper o jato de água por um instante. O que significa interromper? | parar o que está em curso | fazer começar sem aviso, aumentar a intensidade, retomar após uma pausa
+Depois de um ano sem viajar os colegas decidiram retomar os passeios mensais. O que significa retomar? | voltar a fazer | deixar de planejar, fazer escondido, transferir a outra pessoa
+Foi preciso adiar a reunião de hoje para quinta-feira porque a sala estava ocupada. O que significa adiar? | passar para mais tarde | começar antes da hora, deixar sem assunto, mudar de local
+Como todos tinham chegado cedo foi possível antecipar o início do passeio em meia hora. O que significa antecipar? | fazer antes do horário previsto | repetir no mesmo horário, mudar de destino, prolongar o percurso
+O trem demorou tanto a chegar que a espera se estendeu até depois do almoço. O que significa estendeu? | continuou por mais tempo | acabou pontualmente, ficou mais organizada, passou para outro lugar
+A visita foi breve e mal deu tempo de terminar o café. O que significa breve? | de curta duração | de início tardio, feita sem aviso, realizada com frequência
+A feira é periódica e acontece na praça todo primeiro domingo do mês. O que significa periódica? | que ocorre em intervalos regulares | que ocorre apenas uma vez, que acontece sem data, que dura o dia todo
+A rua teve uma interdição temporária e reabriu assim que a limpeza terminou. O que significa temporária? | que dura por tempo limitado | que é anunciada com antecedência, que atinge todo o bairro, que começa de madrugada
+A biblioteca mudou de forma definitiva para o prédio novo e devolveu as chaves do endereço antigo. O que significa definitiva? | feita para durar | à espera de aprovação, feita aos poucos, anunciada em cima da hora
+O encontro foi casual porque os dois foram à padaria sem combinar nada. O que significa casual? | que aconteceu por acaso | que exigiu muito preparo, que ocorreu várias vezes, que durou pouco tempo
+A troca de plantão foi imprevista e alterou os planos feitos para a tarde. O que significa imprevista? | que não era esperada | que foi marcada cedo, que acontece toda semana, que já tinha acabado
+A divisão das tarefas foi consensual e todos concordaram sem precisar votar. O que significa consensual? | aceita de comum acordo | decidida por uma só pessoa, adiada várias vezes, aprovada por sorteio
+A anfitriã foi receptiva e acolheu com atenção quem chegava pela primeira vez. O que significa receptiva? | disposta a acolher bem | preocupada com o relógio, indiferente às visitas, insegura sobre o endereço
+Ela ficou hesitante e demorou a escolher mesmo segurando apenas dois modelos. O que significa hesitante? | indecisa | impaciente, desapontada, distraída
+O vizinho foi prestativo e logo se ofereceu para carregar as caixas. O que significa prestativo? | disposto a ajudar | cuidadoso com o dinheiro, desconfiado dos outros, acostumado a esperar
+Ela foi cautelosa e testou cada degrau antes de subir com a caixa. O que significa cautelosa? | que age com cuidado | que faz tudo às pressas, que gosta de improvisar, que segue sem olhar
+A resposta foi cordial e a pessoa agradeceu com gentileza mesmo sem poder aceitar o convite. O que significa cordial? | amável e educada | longa e detalhada, apressada e confusa, formal e agressiva
+O comentário foi discreto e só quem estava ao lado ouviu. O que significa discreto? | que não chama a atenção | que exige uma resposta, que se repete muito, que provoca risadas
+Eu estava distraído e só notei que o ônibus havia parado quando todos se levantaram. O que significa distraído? | com a atenção em outra coisa | de pé há muito tempo, com pressa de chegar, sem saber ler a placa
+Ela se manteve atenta e ouviu até o mais baixo dos avisos. O que significa atenta? | concentrada no que acontecia | cansada da espera, confusa com o caminho, irritada com a demora
+Ele ficou aliviado ao encontrar no bolso a chave que achava ter perdido. O que significa aliviado? | livre de uma preocupação | irritado com alguém, envergonhado em público, indeciso entre opções
+O atraso deixou a equipe impaciente e a cada minuto alguém perguntava quando iriam começar. O que significa impaciente? | com dificuldade para esperar | sem vontade de participar, satisfeito com a demora, ocupado com outra tarefa
+A notícia a deixou perplexa e ela ficou sem saber o que dizer por alguns segundos. O que significa perplexa? | tão surpresa que ficou sem reação | tão irritada que quis discutir, cansada de ouvir a mesma coisa, contente com o que já esperava
+O discurso foi conciso e transmitiu o recado em duas frases. O que significa conciso? | direto e com poucas palavras | engraçado e comprido, difícil de ouvir, cheio de repetições
+O aviso era ambíguo e uns acharam que a aula seria às duas enquanto outros entenderam que seria às três. O que significa ambíguo? | que permite mais de uma interpretação | que é escrito com abreviações, que foi lido em voz alta, que contém a resposta exata
+A instrução era explícita e dizia com todas as letras onde apertar. O que significa explícita? | apresentada de modo claro e direto | sugerida sem ser dita, impressa na parte de trás, transmitida pela metade
+O pedido ficou implícito quando ela comentou que ainda havia muita louça na pia e olhou para mim. O que significa implícito? | sugerido sem ser dito diretamente | repetido em voz alta, escrito com todas as letras, impossível de entender
+Ela precisou esclarecer a instrução porque ninguém tinha entendido como encaixar a tampa. O que significa esclarecer? | tornar mais fácil de entender | repetir sem mudar nada, esconder a informação, anotar para lembrar
+Ao resumir o artigo ele manteve as ideias centrais e deixou de fora os exemplos. O que significa resumir? | apresentar os pontos principais em menos palavras | ler em voz alta para outras pessoas, consultar as fontes do texto, reescrever com mais exemplos
+Para soletrar o nome da rua ela disse uma letra de cada vez. O que significa soletrar? | dizer as letras em sequência | dizer só as vogais, repetir em outro idioma, separar pelo número de sílabas
+O cliente pediu para confirmar se a reserva estava no sistema e recebeu o número do registro. O que significa confirmar? | verificar se é verdade | trocar por uma mais barata, cancelar sem aviso, procurar uma alternativa
+Antes de enviar o folheto ela resolveu revisar o texto e corrigiu duas palavras trocadas. O que significa revisar? | conferir para corrigir | decorar para repetir, recortar para guardar, ampliar para imprimir
+O rascunho tinha setas e trechos riscados que não apareceram na cópia final. O que significa rascunho? | versão preliminar de um texto | texto definitivo, trecho gravado em áudio, lista de assinaturas
+O envelope trazia um anexo com os comprovantes além do formulário principal. O que significa anexo? | documento juntado a outro | nome de quem recebe, endereço de entrega, selo do correio
+O recibo mostrava quanto ela pagou e a data da compra. O que significa recibo? | comprovante de pagamento | aviso de cobrança, previsão de gastos, formulário para devolução
+Antes de autorizar o reparo ela pediu um orçamento para saber quanto pagaria. O que significa orçamento nessa frase? | estimativa de custo | comprovante de entrega, relação de funcionários, divisão de horários
+O saldo da conta baixou quando ele fez o pagamento. O que significa saldo? | valor que resta na conta | prazo para fazer o pagamento, quantia paga na compra, total de parcelas contratadas
+O reembolso apareceu no extrato depois que a loja devolveu o valor da compra. O que significa reembolso? | devolução de um valor pago | cobrança de uma multa, desconto em nova compra, divisão do total em parcelas
+A mochila ficou com uma avaria no fecho depois de cair da esteira. O que significa avaria? | dano | etiqueta, garantia, sobra
+A fábrica despachou uma remessa de vinte caixas e mandou o código para acompanhar a entrega. O que significa remessa? | conjunto de itens enviados de uma vez | conjunto de produtos devolvidos por um cliente, lote reservado para retirada, grupo de pedidos cancelados
+O número do lote permitiu descobrir quais potes tinham sido produzidos juntos. O que significa lote nessa frase? | conjunto de unidades produzidas em grupo | quantidade de embalagens abertas, local em que se guarda o produto, intervalo entre entregas
+A despensa ficou cheia depois que guardaram nela o arroz e a farinha. O que significa despensa? | espaço para guardar mantimentos | local para lavar louça, depósito de ferramentas, área para fazer refeições
+Escorri a massa no escorredor e a água saiu pelos furos da base. O que significa escorredor? | utensílio que deixa o líquido sair e retém o alimento | utensílio que transforma alimentos em tiras, utensílio que mistura alimentos, utensílio que mantém água quente
+Usamos um funil para transferir o suco da jarra para a garrafa de boca estreita. O que significa funil? | peça que conduz líquidos para uma abertura menor | peça que fecha a boca da garrafa, peça que separa gelo da bebida, peça que mede a temperatura do líquido
+A gema do ovo se rompeu e a parte amarela se espalhou pela tigela. O que significa gema nessa frase? | parte amarela do ovo | parte branca do ovo, casca do ovo, membrana em volta da casca
+O caldo ficou ralo porque coloquei água demais e saiu da colher com facilidade. O que significa ralo nessa frase? | pouco espesso | muito salgado, quente demais, cheio de pedaços
+O purê ficou espesso e não escorreu nem quando inclinei o prato. O que significa espesso? | grosso e pouco fluido | leve e aerado, gelado por dentro, seco na superfície
+Separei a massa em porções para assar todos os pães com o mesmo tamanho. O que significa porções? | partes de uma quantidade maior | sobras de outra receita, formas de assar, etapas da mistura
+Para sovar a massa do pão ela apertou e dobrou a mistura crua com as duas mãos várias vezes. O que significa sovar? | trabalhar a massa apertando e dobrando | assar a massa em forno quente, separar a massa em bolinhas, adicionar recheio à massa
+As fatias começaram a dourar e ficaram com a cor do mel nas bordas. O que significa dourar? | ganhar um tom semelhante ao do ouro | ficar úmido por dentro, perder toda a cor, ficar frio ao toque
+Usei dois garfos para desfiar a carne cozida e separar as fibras bem finas. O que significa desfiar? | separar em fios | cortar em cubos, cozinhar em água, bater até virar pasta
+A cozinheira resolveu coar o caldo e só deixou passar o líquido pela peneira. O que significa coar? | filtrar para separar sólidos de líquido | acrescentar mais água a uma mistura, evaporar a parte líquida, esfriar antes de servir
+A casca do pão ficou crocante e quebrou com um estalo quando mordi. O que significa crocante? | que faz um estalo ao morder | que gruda nos dentes, que se dissolve sem mastigar, que está crua por dentro
+O abacate ainda estava verde e duro demais para amassar com o garfo. O que significa verde nessa frase? | que ainda não amadureceu | que começou a apodrecer, que foi descascado, que já passou do ponto
+A fruta estava passada e a polpa tinha começado a se desfazer sozinha. O que significa passada nessa frase? | madura demais | colhida antes da hora, recém-lavada, cortada em rodelas
+As sementes começaram a germinar e já dava para ver pontas verdes saindo da terra. O que significa germinar? | iniciar o crescimento de uma nova planta | perder água pela superfície, formar flores depois de adulto, secar no solo
+Depois de vários dias sem água as folhas começaram a murchar e ficaram caídas. O que significa murchar? | perder a firmeza por falta de água | ficar coberto de gotas, aumentar de tamanho, ficar mais firme
+O jardineiro decidiu podar a roseira e tirou os ramos que avançavam sobre a calçada. O que significa podar? | cortar partes de uma planta | cavar em volta das raízes, trocar uma planta de vaso, molhar as folhas
+Foi preciso irrigar a horta porque a terra passou uma semana sem receber chuva. O que significa irrigar? | fornecer água ao solo | misturar pedras à terra, colher os legumes, espalhar sementes
+Ele começou a capinar o quintal e retirou o mato entre os canteiros. O que significa capinar? | limpar o terreno retirando o mato | espalhar adubo em volta das plantas, aparar só as flores, cobrir o chão com areia
+No viveiro havia fileiras de mudas pequenas prontas para plantar em vasos maiores. O que significa mudas? | plantas jovens destinadas ao plantio | embalagens cheias de sementes, folhas que caíram no chão, raízes secas para descarte
+Ao amanhecer o orvalho deixou gotas nas folhas mesmo sem ter chovido. O que significa orvalho? | umidade do ar condensada em gotas | chuva fina que cai das nuvens, vapor que sai do solo quente, gelo que cai do céu
+A garoa deixou a calçada úmida com gotas tão finas que mal apareciam na luz. O que significa garoa? | chuva muito fina | vento leve, ar seco, nuvem baixa
+A neblina cobriu a estrada e escondeu os postes que ficavam mais longe. O que significa neblina? | névoa próxima ao chão | tempestade com raios, camada de gelo, chuva de granizo
+Uma rajada levantou as folhas do chão e logo o ar ficou calmo outra vez. O que significa rajada? | sopro forte e repentino de vento | chuva que dura o dia todo, onda que vem do mar, calor que sai da terra
+A água do açude ficou turva depois que a enxurrada trouxe barro. O que significa turva? | sem transparência por causa de partículas | gelada mesmo sob o sol, doce como água de nascente, rasa por causa da seca
+A margem do riacho estava coberta de capim até bem perto da água. O que significa margem nessa frase? | faixa de terra na beira da água | trecho mais profundo do riacho, lugar onde o riacho começa, caminho feito por uma ponte
+Vimos a foz do rio bem no ponto em que a água doce se encontrava com o mar. O que significa foz? | lugar onde o rio deságua | ponto onde nasce o rio, parte mais funda de um lago, queda formada no meio do rio
+A correnteza arrastou a folha rio abaixo assim que ela caiu na água. O que significa correnteza? | movimento da água que segue um curso | espuma que se forma na superfície, pedra que desvia a água, faixa de areia à beira do rio
+O barco ficou encalhado e só voltou a flutuar quando a água subiu. O que significa encalhado? | preso no fundo raso | virado de cabeça para baixo, parado por falta de vento, amarrado a outro barco
+Na clareira a luz chegava ao chão porque naquele trecho não havia árvores. O que significa clareira? | espaço aberto dentro da mata | caminho na borda da mata, copa de árvore iluminada, nascente cercada de pedras
+Paramos no cume e percebemos que todos os outros pontos da montanha estavam abaixo de nós. O que significa cume? | ponto mais alto | encosta mais lisa, base mais larga, trilha mais curta
+Descemos a encosta até o caminho plano que passava no pé do morro. O que significa encosta? | lado inclinado de um morro | ponto mais alto de um morro, buraco no meio da terra, passagem plana entre campos
+O abrigo era improvisado e foi feito na hora com uma lona e dois galhos. O que significa improvisado? | feito na hora com os recursos disponíveis | montado conforme um projeto detalhado, reservado para o dia seguinte, construído para durar muitos anos
+O atalho pelo parque reduziu a caminhada em dez minutos. O que significa atalho? | caminho mais curto | percurso com mais paradas, saída sem acesso à rua, trecho fechado para reforma
+Seguimos o desvio indicado na placa e chegamos ao mercado por outra rua enquanto a avenida estava fechada. O que significa desvio? | caminho alternativo | lugar de partida, ponto onde tudo termina, trecho reservado a pedestres
+Subimos pela rampa com o carrinho porque não havia degraus naquele acesso. O que significa rampa? | passagem inclinada entre alturas diferentes | corredor plano e estreito, conjunto de degraus baixos, cabine que sobe e desce
+A passagem era subterrânea e dava para ouvir os carros rodando acima do teto. O que significa subterrânea? | localizada abaixo do solo | apoiada sobre um rio, aberta para o céu, suspensa entre prédios
 O deserto árido não via chuva havia três anos. O que significa "árido"? | muito seco | muito molhado, muito frio, muito cheio
 Depois da longa caminhada, os meninos famintos comeram tudo. O que significa "famintos"? | com muita fome | com muito sono, muito ricos, muito quietos
 A sala estava tão escura que mal líamos os livros. O que significa "escura"? | sem luz | muito grande, muito barulhenta, muito quente
@@ -334,6 +880,116 @@ A mãe ficou aflita quando o filho não voltou na hora. O que significa "aflita"
 O bolo estava delicioso e todos repetiram. O que significa "delicioso"? | muito gostoso | queimado, frio, pequeno
 ''',
   'definitions': r'''
+Utensílio com um cabo e uma parte funda usado para servir sopa | concha | espátula, coador, ralador
+Parte estreita do calçado que se estende sob os cadarços | lingueta | palmilha, biqueira, sola
+Faixa junto ao chão que protege a base da parede | rodapé | beiral, soleira, peitoril
+Faixa de tecido que se coloca em volta do pescoço para se aquecer | cachecol | avental, colete, suspensório
+Lugar destinado a guardar potes e mantimentos | despensa | varanda, lavanderia, garagem
+Caminho estreito por onde se anda a pé em meio à natureza | trilha | barranco, clareira, margem
+Peça de metal pela qual uma porta gira ao abrir | dobradiça | trinco, maçaneta, ferrolho
+Superfície com dentes usada para reduzir alimentos a tirinhas | ralador | escorredor, espremedor, descascador
+Ferramenta com dentes usada para cortar madeira | serrote | broca, plaina, martelo
+Recipiente de boca larga usado para lavar roupa à mão | bacia | garrafa, saleiro, bule
+Peça de arame que o grampeador dobra para prender folhas | grampo | botão, puxador, rebite
+Extremidade do telhado que passa da linha da parede | beiral | alicerce, batente, calçada
+Instrumento usado para descobrir onde fica o norte magnético | bússola | ampulheta, esquadro, luneta
+Divisão interna de uma bolsa própria para guardar objetos pequenos | bolso | fecho, forro, punho
+Peça que permite acender ou apagar uma lâmpada com um toque | interruptor | tomada, bocal, plugue
+Superfície horizontal na base da abertura de uma janela | peitoril | rodapé, degrau, corrimão
+Pedaço pequeno que se desprende do pão | migalha | caldo, lasca, semente
+Parte que reveste por fora uma fruta como a laranja | casca | polpa, caroço, gomo
+Folha colorida que forma parte de uma flor | pétala | raiz, caule, espinho
+Parte achatada e cortante de uma faca | lâmina | cabo, rebite, ponta
+Suporte com vários ganchos para pendurar casacos ou chapéus | cabideiro | varal, biombo, gaveteiro
+Parte mais alta de um monte ou de uma montanha | cume | vale, vereda, foz
+Interior macio de um pão | miolo | borda, fatia, crosta
+Via escavada ou construída para conduzir água entre dois pontos | canal | ilha, encosta, lagoa
+Marca deixada pela passagem de uma pessoa ou de um objeto | rastro | lampejo, ruído, aroma
+Porção de terra cercada de água por todos os lados | ilha | planície, encosta, península
+Lugar onde um rio deságua | foz | nascente, leito, afluente
+Área mais baixa e alongada entre montanhas ou colinas | vale | morro, pico, penhasco
+Local onde se cultivam árvores frutíferas | pomar | horta, viveiro, curral
+Área sem árvores no meio de uma mata | clareira | copa, colina, campina
+Água que cai em gotas muito finas e espaçadas | garoa | rajada, neblina, granizo
+Camada fina de cristais de gelo na superfície das plantas | geada | orvalho, sereno, nevoeiro
+Gotas que se formam nas folhas durante a noite pela condensação da umidade | orvalho | granizo, fumaça, poeira
+Som que retorna ao bater numa superfície distante | eco | apito, sussurro, estalo
+Vento fraco e agradável | brisa | vendaval, trovoada, redemoinho
+Grãos pequenos de pedra acumulados no chão | cascalho | lodo, húmus, seiva
+Estrutura pequena de onde podem nascer folhas ou flores num ramo | gema | copa, raiz, semente
+Conjunto de ramos e folhas na parte superior de uma árvore | copa | tronco, casca, semente
+Parte da árvore que sustenta os galhos | tronco | folhagem, raiz, flor
+Marcação na pele deixada após a cicatrização de um corte | cicatriz | ruga, sarda, pinta
+Pele que cobre e protege o olho quando ele se fecha | pálpebra | cílio, pupila, íris
+Parte do corpo que liga a mão ao antebraço | punho | cotovelo, ombro, tornozelo
+Articulação que permite dobrar a perna entre a coxa e a canela | joelho | quadril, punho, tornozelo
+Parte de trás do pé que toca o chão ao caminhar | calcanhar | tornozelo, canela, joelho
+Movimento rápido que fecha e abre os olhos | piscada | bocejo, espirro, soluço
+Inspiração profunda e involuntária com a boca bem aberta | bocejo | risada, assobio, suspiro
+Som produzido ao soprar com os lábios quase fechados | assobio | fungada, tosse, tropeço
+Pessoa que faz e conserta móveis de madeira | marceneiro | vidraceiro, eletricista, azulejista
+Profissional que instala ou conserta canos de água | encanador | serralheiro, carpinteiro, chaveiro
+Profissional especializado no assentamento de azulejos | azulejista | jardineiro, tapeceiro, vidraceiro
+Pessoa que vai a um evento e assiste ao que acontece | espectador | narrador, diretor, autor
+Quem compartilha o mesmo local de trabalho ou de estudo | colega | vizinho, visitante, freguês
+Pessoa que está passando a pé por determinado local | transeunte | ciclista, passageiro, condutor
+Pessoa que administra um condomínio em nome dos moradores | síndico | carteiro, corretor, motorista
+Lugar onde os viajantes podem se hospedar por curtos períodos | pousada | padaria, oficina, cartório
+Local onde os ônibus ficam guardados quando saem de circulação | garagem | bilheteria, plataforma, guarita
+Local onde se faz pão para vender | padaria | papelaria, peixaria, sapataria
+Estabelecimento que oferece conserto e revisão de veículos | oficina | armazém, floricultura, cantina
+Área que recebe aviões para pousos e decolagens regulares | aeroporto | rodoviária, porto, usina
+Parte elevada de uma estação onde os passageiros esperam o trem | plataforma | portaria, catraca, cabine
+Encontro de duas ruas na ponta de um quarteirão | esquina | viaduto, túnel, calçada
+Passagem subterrânea ou escavada numa montanha | túnel | ponte, rampa, passarela
+Via pavimentada ao lado da rua feita para pedestres | calçada | canteiro, acostamento, ciclovia
+Barra firme ao lado da escada que serve de apoio para a mão | corrimão | ressalto, degrau, rodapé
+Caminho inclinado que liga dois níveis sem degraus | rampa | plataforma, escada, elevador
+Peça colocada sob um móvel para compensar um desnível | calço | pino, gancho, cabo
+Barra pequena movida com a mão para manter a porta fechada | ferrolho | cortina, dobradiça, batente
+Conjunto de objetos colocados um sobre o outro para formar uma coluna | pilha | fileira, camada, faixa
+Sequência de pessoas que esperam uma de cada vez para ser atendidas | fila | equipe, plateia, turma
+Grupo de peixes que nadam juntos | cardume | bando, matilha, rebanho
+Grupo de cães que andam juntos | matilha | enxame, manada, cardume
+Grupo de abelhas que se deslocam juntas | enxame | ninhada, cardume, rebanho
+Filhotes de uma mesma fêmea que nasceram de uma só vez | ninhada | manada, tropa, bando
+Planta de caule macio cujas folhas podem ser usadas como tempero | erva | pitada, caldo, salmoura
+Pequena quantidade de tempero que se pega entre dois dedos | pitada | porção, camada, fatia
+Preparação líquida obtida pelo cozimento de legumes ou carne em água | caldo | farinha, massa, creme
+Pasta feita ao amassar alimentos cozidos até ficarem lisos | purê | torrada, salada, farofa
+Preparação que leva farinha de mandioca torrada com temperos | farofa | pamonha, polenta, pipoca
+Parte interna e dura de algumas frutas que abriga a semente | caroço | polpa, bagaço, casca
+Líquido que se obtém ao espremer frutas | suco | grude, farelo, resíduo
+Pão de origem francesa feito com massa folhada e tradicionalmente encurvado nas pontas | croissant | biscoito, mingau, bolo
+Doce de frutas cozidas com açúcar que tem consistência gelatinosa | geleia | pudim, merengue, canjica
+Ação de transformar um alimento sólido em tiras usando um ralador | ralar | coar, sovar, fatiar
+Apertar e dobrar a massa repetidas vezes para deixá-la elástica | sovar | grelhar, descascar, peneirar
+Separar a parte líquida da parte sólida fazendo passar por um filtro | coar | torrar, fatiar, raspar
+Cozinhar até a superfície ficar com uma cor parecida com ouro | dourar | dissolver, congelar, desfiar
+Soltar em fios um tecido ou um alimento cozido | desfiar | bater, picar, enrolar
+Recolher os frutos ou grãos depois de prontos no pé | colher | semear, podar, capinar
+Cortar ramos de uma planta para controlar seu crescimento | podar | irrigar, adubar, transplantar
+Espalhar sementes na terra para que germinem | semear | colher, sachar, aparar
+Fornecer água ao solo por canais ou equipamentos | irrigar | capinar, enxertar, peneirar
+Fazer o ar entrar em um espaço para renová-lo | arejar | tampar, embalar, selar
+Remover os vincos de uma roupa com um ferro quente | passar | tingir, remendar, tricotar
+Usar linha e agulha para unir pedaços de tecido | costurar | dobrar, lavar, estampar
+Dobrar e costurar a ponta de uma roupa para fazer o acabamento | embainhar | desbotar, rasgar, franzir
+Fazer uma peça de tecido passando fios uns pelos outros no tear | tecer | polir, esculpir, fundir
+Alisar uma superfície até que brilhe | polir | manchar, descascar, enrugar
+Perder a cor original aos poucos pela exposição ao sol ou por lavagens | desbotar | engomar, cerzir, bordar
+Soltar o que estava preso com um nó ou laço | desatar | selar, amassar, enrolar
+Dispor itens de acordo com um critério como tamanho ou data | ordenar | embaralhar, apagar, rasurar
+Tornar um texto mais curto mantendo suas ideias principais | resumir | alongar, soletrar, copiar
+Dizer em voz alta uma de cada vez as letras de uma palavra | soletrar | abreviar, traduzir, desenhar
+Escrever um texto rapidamente para desenvolver as ideias antes da versão final | rascunhar | imprimir, carimbar, arquivar
+Juntar folhas ou um documento suplementar a outro documento | anexar | destacar, rasgar, excluir
+Guardar documentos em ordem para poder localizá-los e consultá-los depois | arquivar | amassar, recortar, molhar
+Calcular de modo aproximado quando um valor exato não é necessário | estimar | assinar, nomear, enumerar
+Substituir um número por outro próximo seguindo uma regra de precisão | arredondar | assinar, nomear, enumerar
+Colocar uma peça de modo que fique firme dentro de outra | encaixar | diluir, torcer, amassar
+Queixar-se em voz baixa e com mau humor | resmungar | elogiar, cochilar, brincar
+Deixar para uma data posterior algo marcado para agora | adiar | iniciar, apressar, manter
 pessoa que pilota um avião | piloto | padeiro, marinheiro, encanador
 lugar onde se emprestam livros | biblioteca | fábrica, estádio, garagem
 refeição feita de manhã | café da manhã | jantar, ceia, sobremesa
@@ -365,7 +1021,391 @@ instrumento com teclas brancas e pretas | piano | violão, flauta, tambor
 festa com fantasias e blocos de rua | carnaval | natal, páscoa, réveillon
 peça de roupa que se usa na cabeça | chapéu | meia, cinto, luva
 ''',
+  'detective': r'''
+The orchid label	A etiqueta da orquídea
+A greenhouse volunteer moved an orchid to the mist bench and left the name card behind. The staff need to know who moved it before they update the watering log.	Uma pessoa voluntária da estufa levou uma orquídea para a bancada de nebulização e deixou a plaquinha de identificação para trás. A equipe precisa saber quem a levou antes de atualizar o registro de rega.
+Entry	Entrada
+East door	Porta leste
+West door	Porta oeste
+Carrier	Recipiente
+Tray	Bandeja
+Basket	Cesta
+Token	Ficha
+Cedar	Cedro
+Pine	Pinheiro
+Door log	Registro de entrada
+The mover came through the east door.	Quem levou a orquídea entrou pela porta leste.
+Bench attendant	Responsável pela bancada
+The orchid arrived on a tray.	A orquídea chegou numa bandeja.
+Checked tag	Ficha conferida
+The mover checked in with a cedar token.	Quem levou a orquídea registrou a entrada com uma ficha de cedro.
+A shifted atlas	O atlas fora do lugar
+An atlas intended for the print table reached the reading alcove. The librarian is tracing the handoff to correct the next delivery.	Um atlas que deveria ir para a mesa de impressão acabou no canto de leitura. A pessoa responsável pela biblioteca está reconstituindo o trajeto para corrigir a próxima entrega.
+Pickup	Retirada
+Oak desk	Mesa de carvalho
+Return shelf	Estante de devoluções
+Slip	Papeleta
+Blue	Azul
+White	Branco
+Cart	Carrinho
+Short	Menor
+Tall	Alto
+Desk tally	Controle da mesa
+The courier collected it from the oak desk.	A pessoa encarregada da entrega retirou o atlas da mesa de carvalho.
+Paper sleeve	Envelope de papel
+The atlas kept its original blue slip.	O atlas ainda estava com a papeleta azul original.
+Aisle camera	Câmera do corredor
+Only the tall cart entered the alcove with the atlas.	Só o carrinho alto entrou no canto de leitura com o atlas.
+A glaze test	Um teste de esmalte
+A studio shelf holds a test cup with an unfamiliar finish. The potters want to credit the maker on their firing chart.	Na prateleira do ateliê há uma xícara de teste com um acabamento desconhecido. A equipe de cerâmica quer dar crédito a quem a fez na planilha de queima.
+Clay	Argila
+Red	Vermelha
+Ivory	Marfim
+Kiln rack	Prateleira do forno
+Upper	Superior
+Lower	Inferior
+Stamp	Carimbo
+Leaf	Folha
+Wave	Onda
+Bare foot	Base sem esmalte
+The unglazed base is red clay.	A base sem esmalte é de argila vermelha.
+Firing map	Mapa da queima
+The test cup was unloaded from the upper rack.	A xícara de teste foi retirada da prateleira superior do forno.
+Maker’s mark	Marca de autoria
+The stamp under the handle is a wave.	O carimbo sob a alça tem o formato de uma onda.
+The ferry lantern	A lanterna da balsa
+A lantern meant for the landing is now hanging at the ticket booth. The team needs the person who relocated it to confirm the new closing checklist.	Uma lanterna destinada ao embarcadouro agora está pendurada na bilheteria. A equipe precisa que a pessoa que a mudou de lugar confirme a nova lista de tarefas de fechamento.
+Shift	Turno
+Dawn	Amanhecer
+Noon	Meio-dia
+Hook	Gancho
+Brass	Latão
+Iron	Ferro
+Tie	Cordão de amarração
+Cotton	Algodão
+Jute	Juta
+Clock sheet	Folha de ponto
+The lantern was moved at dawn.	A lanterna foi mudada de lugar ao amanhecer.
+Fitting invoice	Nota fiscal da peça
+The fitted hook is brass.	O gancho instalado é de latão.
+Knot photo	Foto do nó
+The rope runner identified a cotton tie.	A pessoa encarregada das cordas identificou um cordão de algodão.
+The seed exchange	A troca de sementes
+Winter beans were shelved with the spring stock. The seed library needs the handoff record before the exchange opens.	As sementes de feijão de inverno foram guardadas junto com o estoque da primavera. A biblioteca de sementes precisa do registro de entrega antes do início da troca.
+Box	Caixa
+Green	Verde
+Orange	Laranja
+Label	Etiqueta
+Handwritten	Escrita à mão
+Stamped	Carimbada
+Shelf time	Horário de armazenamento
+09:20	09:20
+10:10	10:10
+Seal	Lacre
+Twine	Barbante
+Paper strip	Tira de papel
+Shelf note	Anotação da prateleira
+The packet arrived in a green box.	O pacote chegou numa caixa verde.
+Packet label	Etiqueta do pacote
+The label is handwritten.	A etiqueta foi escrita à mão.
+Handoff entry	Registro de entrega
+The handoff was recorded at 09:20.	A entrega foi registrada às 09:20.
+Seal photo	Foto do lacre
+Twine is still wrapped around the packet.	O barbante ainda está enrolado no pacote.
+The unsigned poster	O cartaz sem assinatura
+The river fair hung a hand-printed poster without its maker’s name. Four signed work records remain at the studio.	Na feira à beira do rio, penduraram um cartaz impresso à mão sem o nome de quem o fez. No ateliê, ainda há quatro registros de trabalho assinados.
+Paper	Papel
+Cream	Creme
+Gray	Cinza
+Ink	Tinta
+Indigo	Índigo
+Umber	Terra de sombra
+Press	Prensa
+Hand press	Prensa manual
+Roller	Rolo
+Drying line	Varal de secagem
+Window	Janela
+Hall	Corredor
+Paper sample	Amostra de papel
+The blank margin is cream.	A margem sem impressão é creme.
+Ink swatch	Amostra de tinta
+The pigment is the studio’s indigo.	O pigmento é o índigo do ateliê.
+Print master	Mestre de impressão
+The edge impression came from the hand press.	A marca na borda foi feita pela prensa manual.
+Drying tag	Etiqueta de secagem
+The drying tag names the window line.	A etiqueta de secagem indica o varal da janela.
+Clockwork bird	O pássaro de corda
+A mechanical bird has a new spring. The conservator needs its repairer to confirm the interval between test runs.	Um pássaro mecânico ganhou uma mola nova. A pessoa responsável pela conservação precisa que quem fez o conserto confirme o intervalo entre os testes.
+Spring	Mola
+Fine	Fina
+Heavy	Grossa
+Bench	Bancada
+Front	Da frente
+Side	Lateral
+Back	Do fundo
+Test length	Duração do teste
+30 seconds	30 segundos
+60 seconds	60 segundos
+Padding	Forro
+Felt	Feltro
+Cork	Cortiça
+Parts list	Lista de peças
+The replacement was a fine spring.	A mola de reposição era fina.
+Bench marshal	Responsável pelas bancadas
+The bird was repaired at the front or side bench.	O pássaro foi consertado na bancada da frente ou na lateral.
+Timer tape	Fita do cronômetro
+The first run lasted 30 seconds.	O primeiro teste durou 30 segundos.
+Packing sample	Amostra do forro
+The work tray was lined with felt.	A bandeja de trabalho estava forrada com feltro.
+A tide chart redraw	Uma nova versão da tábua de marés
+The harbor classroom received a corrected tide chart without a signature. The instructor wants the author to explain the new readings.	A sala de aula do porto recebeu uma tábua de marés corrigida e sem assinatura. O instrutor quer que a pessoa que a refez explique as novas leituras.
+Paper size	Formato do papel
+A3	A3
+A4	A4
+Reference	Referência
+Morning gauge	Medição da manhã
+Evening gauge	Medição da noite
+Pencil	Lápis
+Graphite	Grafite
+Wax	Cera
+Delivery	Entrega
+Map drawer	Gaveta de mapas
+Classroom desk	Mesa da sala de aula
+Sheet gauge	Régua de formatos
+The redraw is on A3 paper.	A nova versão foi feita em papel A3.
+Reading correction	Correção das leituras
+The revised points use the morning gauge.	Os pontos revistos usam a medição da manhã.
+Margin test	Teste na margem
+The marks were made with graphite.	As marcas foram feitas com grafite.
+Delivery tray	Bandeja de entregas
+The redraw was collected from the map drawer.	A nova versão foi retirada da gaveta de mapas.
+The observatory mount	O suporte do observatório
+Someone realigned the hand-cranked sky model before the demonstration. The instructor needs to confirm the adjustment with that worker.	Alguém realinhou o modelo do céu movido a manivela antes da demonstração. O instrutor precisa confirmar o ajuste com quem o fez.
+Station	Local de trabalho
+Dome	Cúpula
+Yard	Pátio
+Hex key	Chave sextavada
+Long	Maior
+Mark	Marca
+Checklist	Lista de verificação
+Printed	Impressa
+Digital	Digital
+Lens cover	Capa da lente
+Velvet	Veludo
+Canvas	Lona
+Bell	Toque do sino
+Single	Único
+Double	Duplo
+Floor log	Registro do local
+The mount was adjusted inside the dome.	O suporte foi ajustado dentro da cúpula.
+Tool check	Conferência das ferramentas
+The worker used the short hex key.	A pessoa usou a chave sextavada curta.
+Witness pair	Dupla de testemunhas
+The worker used the white mark or the printed checklist.	A pessoa usou a marca branca ou a lista de verificação impressa.
+Cover and bell	Capa e sino
+The cover was velvet, and the handoff used a single bell.	A capa era de veludo e a entrega foi sinalizada com um único toque do sino.
+Cover sample	Amostra da capa
+The cover’s fabric is velvet.	O tecido da capa é veludo.
+Puppet theatre cue	O sinal no teatro de bonecos
+A new cue raises the paper moon in the final scene. The crew wants to find the person who rehearsed it and confirm the timing.	Um novo sinal faz a lua de papel subir na cena final. A equipe quer encontrar quem ensaiou esse sinal e confirmar o momento certo de usá-lo.
+Script	Roteiro
+Green copy	Cópia verde
+Red copy	Cópia vermelha
+Curtain left	À esquerda da cortina
+Curtain right	À direita da cortina
+Signal	Sinal
+Finger snap	Estalo de dedos
+Wood tap	Batida na madeira
+Cord	Cordão
+Silver	Prateado
+Gold	Dourado
+Moon material	Material da lua
+Rice paper	Papel de arroz
+Tracing paper	Papel vegetal
+Desk key	Chave da mesa
+Round	Redonda
+Square	Quadrada
+Script tab	Marcador do roteiro
+The cue is written in the green copy.	O sinal está anotado na cópia verde.
+Stage watcher	Observador do palco
+The rehearsing operator entered at curtain left.	Quem ensaiou entrou pelo lado esquerdo da cortina.
+Sound or cord	Som ou cordão
+The cue used a finger snap or a silver cord.	O sinal foi dado com um estalo de dedos ou com um cordão prateado.
+Materials and key	Materiais e chave
+The moon was rice paper, and the desk key was round.	A lua era de papel de arroz e a chave da mesa era redonda.
+Key receipt	Comprovante da chave
+The key checked out for this rehearsal was round.	A chave retirada para esse ensaio era redonda.
+The ribbon gallery	A galeria das fitas
+A woven ribbon was rotated to show a different edge. The gallery must identify the installer who measured the new angle.	Uma fita tecida foi girada para mostrar outra borda. A galeria precisa identificar quem montou a peça e mediu o novo ângulo.
+Frame	Moldura
+Walnut	Nogueira
+Birch	Bétula
+Angle	Ângulo
+30 degrees	30 graus
+45 degrees	45 graus
+Tool	Ferramenta
+Protractor	Transferidor
+Square rule	Esquadro
+Record tag	Etiqueta de registro
+Cloth	Tecido
+Card	Cartão
+Lamp	Luminária
+Low	Baixa
+High	Alta
+Fastener	Fixador
+Pin	Alfinete
+Clip	Clipe
+Frame record	Registro da moldura
+The installer worked on a walnut frame.	A pessoa que fez a montagem trabalhou com uma moldura de nogueira.
+Angle mark	Marcação do ângulo
+The final angle was 30 degrees.	O ângulo final foi de 30 graus.
+Tools or tag	Ferramenta ou etiqueta
+The installer used a protractor or logged the work on cloth.	A pessoa usou um transferidor ou registrou o trabalho numa etiqueta de tecido.
+Photo details	Detalhes da foto
+The photo shows the low lamp and a pin fastener.	A foto mostra a luminária baixa e um alfinete usado como fixador.
+Fastener drawer	Gaveta de fixadores
+The matching fastener was filed with the pins.	O fixador correspondente foi guardado junto com os alfinetes.
+The music box trial	O teste da caixa de música
+A music box plays a slower tune after a workshop trial. The curator wants the technician who logged the new tempo.	Depois de um teste na oficina, uma caixa de música passou a tocar uma melodia mais lenta. O responsável pelo acervo quer saber quem registrou o novo andamento.
+Test room	Sala de teste
+Quiet room	Sala silenciosa
+Main hall	Salão principal
+Tempo	Andamento
+72 bpm	72 bpm
+84 bpm	84 bpm
+Oil	Óleo
+Light	Leve
+Medium	Médio
+Timing card	Ficha de cronometragem
+Striped	Listrada
+Plain	Lisa
+Lid rest	Apoio da tampa
+Wood	Madeira
+Rubber	Borracha
+Meter	Medidor
+Analog	Analógico
+Room booking	Reserva da sala
+The trial happened in the quiet room.	O teste aconteceu na sala silenciosa.
+Tempo sheet	Planilha de andamento
+The logged tempo was 72 bpm.	O andamento registrado foi de 72 bpm.
+Oil or card	Óleo ou ficha
+The trial used light oil or a striped timing card.	No teste, usaram óleo leve ou uma ficha de cronometragem listrada.
+Work photo	Foto do trabalho
+The lid rested on wood and the meter was analog.	A tampa estava apoiada sobre madeira e o medidor era analógico.
+Meter return	Devolução do medidor
+An analog meter was returned after the trial.	Um medidor analógico foi devolvido depois do teste.
+''',
   'gaps': r'''
+O sorvete ficou fora do congelador e começou a ___. | derreter | fermentar, congelar, germinar
+Quando acabou a tinta da caneta eu precisei ___ o refil. | trocar | dobrar, temperar, abotoar
+Para tirar o pó da estante usei um ___ seco. | pano | funil, garfo, tijolo
+O gato se encolheu dentro da ___ de papelão. | caixa | agulha, régua, colher
+Ela colocou uma ___ no envelope antes de enviá-lo pelo correio. | carta | poltrona, frigideira, vassoura
+Para identificar os símbolos do mapa consultei a ___. | legenda | lombada, moldura, capa
+A chaleira soltou um ___ agudo assim que a água ferveu. | apito | tapete, carvão, cabide
+Para chegar à outra margem do rio atravessamos a ___. | ponte | cortina, garagem, estante
+Quando pisou na poça ele molhou as ___. | meias | sobrancelhas, pulseiras, golas
+A costureira passou a linha pelo furo da ___. | agulha | tigela, fechadura, torneira
+Antes de sair ela conferiu se a porta estava ___. | trancada | madura, fervida, penteada
+Ali o solo é tão seco que quase nada consegue ___. | brotar | enferrujar, roncar, miar
+Para coar o suco coloque uma ___ sobre a jarra. | peneira | tampa, luva, vela
+A alça da sacola ___ com o peso das compras e tudo caiu. | arrebentou | floresceu, secou, encolheu
+A gráfica mandou imprimir mais ___ porque os folhetos acabaram. | exemplares | capítulos, balcões, molduras
+A roupa ainda estava ___ quando saiu da máquina de lavar. | molhada | assada, polida, trançada
+O caminho subia tanto que chegamos ao topo sem ___. | fôlego | telhado, costura, tinta
+A água do aquário ficou turva e tivemos de ___ a sujeira acumulada no filtro. | remover | enrolar, cercar, pendurar
+As peças do quebra-cabeça vieram ___ dentro da caixa e tivemos de montá-lo. | soltas | assadas, coladas, bordadas
+A janela rangeu porque estava aberta e ventava ___. | muito | nunca, ninguém, nada
+O tomate já estava ___ e se desfez quando o apertei. | mole | rígido, intacto, firme
+A tinta ainda estava fresca e ___ a manga da minha camisa. | manchou | mediu, esfriou, costurou
+A faixa pintada no chão indica onde os pedestres devem ___ a rua. | atravessar | afiar, semear, hidratar
+Ele bateu de leve no microfone para verificar se estava ___. | ligado | fatiado, bordado, cozido
+O alarme tocou às seis mas eu voltei a ___. | dormir | descascar, acender, desfiar
+Para saber quanto arroz havia sobrado ela colocou a tigela na ___. | balança | tomada, gaveta, lixeira
+A panela ficou no fogo e o molho começou a ___. | borbulhar | congelar, empoeirar, enferrujar
+Depois de descascar a laranja ela separou os ___. | gomos | rebites, parafusos, alfinetes
+A mesa está bamba porque um dos pés está mais ___ que os outros. | curto | salgado, morno, fosco
+O barco ficou preso na areia quando a maré ___. | baixou | ferveu, transbordou, endureceu
+O casaco ficou pequeno porque a criança ___ desde o inverno passado. | cresceu | espirrou, passeou, piscou
+Ela torceu o pano para tirar o ___ de água. | excesso | aroma, custo, gosto
+Para amarrar os dois pedaços de barbante fiz um ___. | nó | risco, sulco, molde
+Depois que a atendente abriu outro ___ de atendimento a fila começou a andar. | guichê | tapete, rodapé, azulejo
+Depois que o sino rachou ele passou a produzir um ___ diferente. | som | cheiro, gosto, brilho
+A fôrma foi untada para o bolo não ___ no fundo. | grudar | boiar, miar, apitar
+Uma nuvem passou na frente do sol e a sala ficou mais ___. | escura | barulhenta, salgada, estreita
+A porta ficou aberta porque um calço de madeira impediu que ela ___. | fechasse | brotasse, derretesse, acendesse
+O zíper travou porque um pedaço de tecido ficou ___ entre os dentes. | preso | solto, lavado, medido
+O café transbordou da xícara e pingou no ___. | pires | teto, trinco, interruptor
+O pedreiro misturou areia com cimento e água para preparar a ___. | argamassa | gelatina, coalhada, geleia
+Lavei os pincéis antes que a tinta ___ nas cerdas. | secasse | amadurecesse, brotasse, azedasse
+O ventilador parou assim que tirei o plugue da ___. | tomada | gaveta, cortina, antena
+Como a vela do barco estava rasgada o vento escapava pelo ___. | buraco | rótulo, remo, mastro
+Ela riscou a última tarefa da ___ assim que terminou de arrumar a casa. | lista | alça, torneira, luminária
+Para que o vapor saísse ela levantou a ___ da panela. | tampa | chama, borda, alça
+O cachorro roeu tanto o brinquedo que sobrou apenas um ___. | pedaço | suspiro, clarão, espirro
+A enxada abriu um ___ estreito para receber as sementes. | sulco | ninho, galho, barril
+A régua caiu no chão e se partiu ao ___. | meio | aroma, vento, sabor
+O portão de metal começou a ___ depois de vários meses de chuva. | enferrujar | germinar, coagular, levedar
+Para caber na gaveta o mapa teve de ser ___ em quatro. | dobrado | temperado, fervido, regado
+A mola ficou ___ entre os dedos e saltou assim que ele a soltou. | comprimida | perfumada, bordada, desenhada
+Ela abriu o guarda-chuva quando sentiu as primeiras ___ da garoa. | gotas | chamas, bolhas, faíscas
+O pote de vidro caiu da prateleira e se quebrou em ___. | cacos | fios, flocos, farelos
+Depois de varrer o chão reuni a sujeira num ___ perto da porta. | montinho | carimbo, bordado, cardume
+A lâmpada está queimada e precisa ser ___ por outra. | substituída | esticada, relida, colhida
+Para ver o desenho de cabeça para baixo ela precisou ___ a folha sem dobrá-la. | girar | furar, pesar, rasgar
+Ela colocou o chá na garrafa térmica para mantê-lo ___. | quente | áspero, quadrado, vazio
+O livro molhado ficou com as páginas ___ quando secou. | onduladas | pontuais, salgadas, metálicas
+O bolo cresceu no forno por causa do ___. | fermento | barbante, coador, azulejo
+Bati palmas no salão vazio e ouvi o som voltar como um ___. | eco | gosto, brilho, aroma
+O tênis ficou enlameado porque atravessei um trecho cheio de ___. | barro | brisa, vidro, algodão
+O ônibus parou no ponto para os passageiros ___. | embarcarem | germinarem, evaporarem, enferrujarem
+A fila saiu pelo portão e dobrou a ___ da rua. | esquina | colher, bacia, tampa
+O tecido foi costurado dos dois lados para formar um ___. | saco | grão, apito, prego
+A chaleira perdeu a tampa e deixou o ___ escapar por cima. | vapor | cascalho, carvão, giz
+As gotas escorreram pelo vidro e caíram no ___ da janela. | peitoril | cabide, telhado, miolo
+O tapete ficou ___ e deslizou quando pisei nele. | solto | fixo, pregado, colado
+A camiseta secou mais rápido depois que foi estendida no ___. | varal | azulejo, rodapé, fogão
+O caracol deixou um ___ viscoso no vidro. | rastro | casulo, ninho, espinho
+Para não perder a página em que parei usei um ___. | marcador | cadeado, ralador, funil
+A mochila já estava cheia e nenhum caderno ___ mais nela. | cabia | cantava, crescia, chovia
+O elevador parou no andar errado e as portas se ___ antes que eu pudesse apertar outro botão. | abriram | apagaram, plantaram, afiaram
+O plástico derreteu porque ficou ___ demais do fogo. | perto | longe, tarde, cedo
+As sementes foram guardadas num envelope para serem ___ na primavera. | plantadas | penteadas, amarradas, costuradas
+O barbeiro afiou a tesoura porque ela já não ___ direito. | cortava | fervia, brilhava, secava
+No escuro ela passou a mão pela parede até achar o ___. | interruptor | tapete, travesseiro, degrau
+A ponta da fita adesiva grudou no rolo e custou a ___. | descolar | florir, acenar, borbulhar
+Os funcionários do viveiro fecharam o portão telado para evitar que as aves pudessem ___. | escapar | ciscar, beber, piar
+A estudante apagou a conta do quadro com o ___. | apagador | grampeador, apontador, carregador
+Faltou eletricidade e o corredor ficou sem ___. | luz | piso, teto, janela
+A música estava tão alta que mal dava para ___ a campainha. | ouvir | saborear, cheirar, pentear
+A receita manda espalhar o queijo ralado por ___ para que ele doure na superfície. | cima | baixo, dentro, trás
+No chão inclinado a bolinha começou a ___ sozinha. | rolar | congelar, apitar, piscar
+Ela ralou a cenoura até obter tiras bem ___. | finas | líquidas, esféricas, maciças
+Quando a garrafa caiu a rolha saiu e a água ___. | derramou | brotou, endureceu, enferrujou
+A costura ficou torta porque o tecido ___ de lado sob a agulha. | escorregou | cochilou, miou, germinou
+Depois de cada uso o jardineiro enrola a ___ para evitar dobras. | mangueira | pá, enxada, tesoura
+Peguei a pá para recolher as ___ que se soltaram quando cortei o pão. | migalhas | etiquetas, frutas, sementes
+As folhas secas ___ sob os pés enquanto eu andava. | estalavam | descongelavam, amadureciam, floresciam
+O toque do sinal avisou que o intervalo havia ___. | terminado | miado, descascado, espirrado
+O balão estourou e os pedacinhos de ___ caíram no chão. | borracha | vidro, granito, louça
+A pintura da placa descascou e ficou difícil ___ o nome da rua. | ler | regar, pesar, dobrar
+A lasanha dourou por cima mas o centro ainda estava ___ e precisou de mais tempo no forno. | frio | tostado, queimado, torrado
+O balde se soltou da corda e foi parar no fundo do ___. | poço | armário, vaso, envelope
+A gaveta só fechou quando retirei o lápis que estava ___. | atravessado | molhado, pintado, numerado
+A escova de dentes ficou velha e perdeu várias ___. | cerdas | escamas, pétalas, penas
+Ela bateu o tapete do lado de fora para o ___ não ficar dentro de casa. | pó | sol, calor, piso
+Ele passou os dedos pela lixa e sentiu que o lado da frente era ___. | áspero | doce, azedo, salgado
+O ruído do motor sumiu quando o motorista girou a chave e ___ o carro. | desligou | lavou, pintou, abasteceu
+Em vez de abrir para fora a porta corre para o lado sobre um ___. | trilho | tapete, batente, espelho
+Antes de guardar a sacola apoiei os itens mais pesados no fundo para que ficassem por ___ dos mais frágeis. | baixo | cima, dentro, trás
+A fita ficou presa no papel porque o lado ___ estava virado para baixo. | adesivo | colorido, brilhante, numerado
+A água gelada embaçou o lado de fora do ___ transparente. | copo | guardanapo, garfo, prato
+Ao levantar a caixa pela primeira vez percebi que ela pesava mais do que eu ___. | imaginava | mastigava, costurava, pendurava
+A planta ficou com as folhas caídas porque passou vários dias sem receber ___. | água | verniz, farinha, tinta
+O pão de ontem recuperou a crocância depois de alguns minutos no ___ quente. | forno | congelador, armário, escorredor
+A câmera ficou apoiada no tripé para a imagem não ___. | tremer | derreter, enferrujar, fermentar
+Depois do banho ela pendurou a ___ aberta para secar. | toalha | escova, sabonete, torneira
+A caixa de som ficou muda quando o cabo se soltou da ___. | entrada | moldura, prateleira, etiqueta
 Coloquei o leite de volta na ___ para mantê-lo gelado. | geladeira | estante, gaveta, mochila
 Ela vestiu um ___ quente porque estava frio. | casaco | chinelo, colher, escada
 Precisamos de uma ___ para cortar o papel. | tesoura | panela, almofada, chaleira
@@ -398,6 +1438,116 @@ Ele pagou a conta com o ___. | dinheiro | sapato, lápis, copo
 A mãe cozinhou arroz na ___. | panela | gaveta, mochila, bolsa
 ''',
   'grammar': r'''
+As luzes do corredor apagou às dez. | As luzes do corredor apagaram às dez. | As luzes do corredor apagamos às dez., As luzes do corredor apagaste às dez., As luzes do corredor apagastes às dez.
+Nós guardou as compras logo que chegamos. | Nós guardamos as compras logo que chegamos. | Nós guardaram as compras logo que chegamos., Nós guardaste as compras logo que chegamos., Nós guardei as compras logo que chegamos.
+O relógio da cozinha atrasaram depois da queda. | O relógio da cozinha atrasou depois da queda. | O relógio da cozinha atrasei depois da queda., O relógio da cozinha atrasamos depois da queda., O relógio da cozinha atrasaste depois da queda.
+Eu trocaram a lâmpada antes do almoço. | Eu troquei a lâmpada antes do almoço. | Eu trocaste a lâmpada antes do almoço., Eu trocou a lâmpada antes do almoço., Eu trocamos a lâmpada antes do almoço.
+As duas torneiras pingava sem parar. | As duas torneiras pingavam sem parar. | As duas torneiras pingávamos sem parar., As duas torneiras pingavas sem parar., As duas torneiras pingáveis sem parar.
+O sapato e a bolsa sumiu do armário. | O sapato e a bolsa sumiram do armário. | O sapato e a bolsa sumimos do armário., O sapato e a bolsa sumiste do armário., O sapato e a bolsa sumi do armário.
+Tu encontraram a tampa da panela ontem. | Tu encontraste a tampa da panela ontem. | Tu encontrei a tampa da panela ontem., Tu encontramos a tampa da panela ontem., Tu encontrastes a tampa da panela ontem.
+Os vizinhos mudou de apartamento na semana passada. | Os vizinhos mudaram de apartamento na semana passada. | Os vizinhos mudei de apartamento na semana passada., Os vizinhos mudaste de apartamento na semana passada., Os vizinhos mudamos de apartamento na semana passada.
+Nós trouxe as cadeiras para a varanda. | Nós trouxemos as cadeiras para a varanda. | Nós trouxeram as cadeiras para a varanda., Nós trouxeste as cadeiras para a varanda., Nós trouxerdes as cadeiras para a varanda.
+A funcionária do balcão responderam à pergunta. | A funcionária do balcão respondeu à pergunta. | A funcionária do balcão respondemos à pergunta., A funcionária do balcão respondeste à pergunta., A funcionária do balcão respondi à pergunta.
+Eu não sabíamos o horário da feira. | Eu não sabia o horário da feira. | Eu não sabiam o horário da feira., Eu não sabias o horário da feira., Eu não sabíeis o horário da feira.
+O pacote de sementes chegaram na terça. | O pacote de sementes chegou na terça. | O pacote de sementes chegamos na terça., O pacote de sementes chegaste na terça., O pacote de sementes cheguei na terça.
+Os jornais da manhã ficou sobre a mesa. | Os jornais da manhã ficaram sobre a mesa. | Os jornais da manhã fiquei sobre a mesa., Os jornais da manhã ficaste sobre a mesa., Os jornais da manhã ficamos sobre a mesa.
+Eu e minha irmã pegou o primeiro ônibus. | Eu e minha irmã pegamos o primeiro ônibus. | Eu e minha irmã pegaste o primeiro ônibus., Eu e minha irmã peguei o primeiro ônibus., Eu e minha irmã pegastes o primeiro ônibus.
+A poltrona e a estante estava perto da porta. | A poltrona e a estante estavam perto da porta. | A poltrona e a estante estávamos perto da porta., A poltrona e a estante estavas perto da porta., A poltrona e a estante estáveis perto da porta.
+O cheiro das flores invadiram a sala. | O cheiro das flores invadiu a sala. | O cheiro das flores invadiste a sala., O cheiro das flores invadi a sala., O cheiro das flores invadimos a sala.
+O carteiro e a síndica conversava na portaria. | O carteiro e a síndica conversavam na portaria. | O carteiro e a síndica conversávamos na portaria., O carteiro e a síndica conversavas na portaria., O carteiro e a síndica conversáveis na portaria.
+Os botões do controle funciona sem pilhas. | Os botões do controle funcionam sem pilhas. | Os botões do controle funciono sem pilhas., Os botões do controle funcionamos sem pilhas., Os botões do controle funcionas sem pilhas.
+Só tu reparei na troca das placas. | Só tu reparaste na troca das placas. | Só tu reparamos na troca das placas., Só tu repararam na troca das placas., Só tu reparou na troca das placas.
+Eu e meus colegas voltou juntos da feira. | Eu e meus colegas voltamos juntos da feira. | Eu e meus colegas voltaste juntos da feira., Eu e meus colegas voltaram juntos da feira., Eu e meus colegas voltastes juntos da feira.
+Aquela toalha branco ficou no varal. | Aquela toalha branca ficou no varal. | Aquela toalha brancos ficou no varal., Aquela toalha brancas ficou no varal., Aquela toalha pretas ficou no varal.
+O piso ficou molhadas perto da pia. | O piso ficou molhado perto da pia. | O piso ficou molhada perto da pia., O piso ficou molhados perto da pia., O piso ficou umedecidas perto da pia.
+As canetas são azul e têm ponta fina. | As canetas são azuis e têm ponta fina. | As canetas são azula e têm ponta fina., As canetas são azulas e têm ponta fina., As canetas são azules e têm ponta fina.
+Os tomates estavam madura quando os colhemos. | Os tomates estavam maduros quando os colhemos. | Os tomates estavam maduro quando os colhemos., Os tomates estavam maduras quando os colhemos., Os tomates estavam vermelhas quando os colhemos.
+A xícara vermelho está ao lado do bule. | A xícara vermelha está ao lado do bule. | A xícara vermelhas está ao lado do bule., A xícara vermelhos está ao lado do bule., A xícara azuis está ao lado do bule.
+As pilhas novos estão na gaveta. | As pilhas novas estão na gaveta. | As pilhas novo estão na gaveta., As pilhas nova estão na gaveta., As pilhas velho estão na gaveta.
+Os pratos ficaram limpa depois da lavagem. | Os pratos ficaram limpos depois da lavagem. | Os pratos ficaram limpo depois da lavagem., Os pratos ficaram limpas depois da lavagem., Os pratos ficaram secas depois da lavagem.
+O bilhete foi entregues na recepção. | O bilhete foi entregue na recepção. | O bilhete foi entregas na recepção., O bilhete foi entrega na recepção., O bilhete foi entregados na recepção.
+Os convites já foram enviada pelo correio. | Os convites já foram enviados pelo correio. | Os convites já foram enviado pelo correio., Os convites já foram enviadas pelo correio., Os convites já foram devolvida pelo correio.
+As prateleiras estão vazio desde ontem. | As prateleiras estão vazias desde ontem. | As prateleiras estão vazios desde ontem., As prateleiras estão vazia desde ontem., As prateleiras estão cheio desde ontem.
+Essa caixa parece pesado. | Essa caixa parece pesada. | Essa caixa parece pesados., Essa caixa parece pesadas., Essa caixa parece leves.
+Estes vasos são antiga. | Estes vasos são antigos. | Estes vasos são antigas., Estes vasos são antigo., Estes vasos são modernas.
+Separei as folhas seca para a compostagem. | Separei as folhas secas para a compostagem. | Separei as folhas secos para a compostagem., Separei as folhas seco para a compostagem., Separei as folhas úmido para a compostagem.
+O caldo ficou salgada demais para o meu gosto. | O caldo ficou salgado demais para o meu gosto. | O caldo ficou salgados demais para o meu gosto., O caldo ficou salgadas demais para o meu gosto., O caldo ficou doces demais para o meu gosto.
+A jarra está cheio de água. | A jarra está cheia de água. | A jarra está cheios de água., A jarra está cheias de água., A jarra está vazios de água.
+Duas janelas ficaram aberto a noite inteira. | Duas janelas ficaram abertas a noite inteira. | Duas janelas ficaram abertos a noite inteira., Duas janelas ficaram aberta a noite inteira., Duas janelas ficaram fechado a noite inteira.
+O lençol está dobrada sobre a cama. | O lençol está dobrado sobre a cama. | O lençol está dobrados sobre a cama., O lençol está dobradas sobre a cama., O lençol está esticadas sobre a cama.
+As lâmpadas queimado foram retiradas. | As lâmpadas queimadas foram retiradas. | As lâmpadas queimada foram retiradas., As lâmpadas queimados foram retiradas., As lâmpadas aceso foram retiradas.
+A massa ficou pegajoso depois que adicionei água. | A massa ficou pegajosa depois que adicionei água. | A massa ficou pegajosos depois que adicionei água., A massa ficou pegajosas depois que adicionei água., A massa ficou secos depois que adicionei água.
+Os lápis estão apontada para o desenho. | Os lápis estão apontados para o desenho. | Os lápis estão apontado para o desenho., Os lápis estão apontadas para o desenho., Os lápis estão afiada para o desenho.
+As gaveta foram esvaziadas ontem. | As gavetas foram esvaziadas ontem. | As gavetão foram esvaziadas ontem., As gavetões foram esvaziadas ontem., As gaveteiro foram esvaziadas ontem.
+O cartões está dentro do envelope. | O cartão está dentro do envelope. | O cartas está dentro do envelope., O cartolina está dentro do envelope., O cartazes está dentro do envelope.
+Os tapete da sala foram lavados. | Os tapetes da sala foram lavados. | Os tapetinho da sala foram lavados., Os passadeira da sala foram lavados., Os carpete da sala foram lavados.
+A cortinas curta cobre a janela da cozinha. | A cortina curta cobre a janela da cozinha. | A cortinados curta cobre a janela da cozinha., A tecidos curta cobre a janela da cozinha., A tecido curta cobre a janela da cozinha.
+Estes recibo são da mesma loja. | Estes recibos são da mesma loja. | Estes nota são da mesma loja., Estes papel são da mesma loja., Estes notas são da mesma loja.
+Comprei três caderno para o curso. | Comprei três cadernos para o curso. | Comprei três agenda para o curso., Comprei três caderneta para o curso., Comprei três fichário para o curso.
+As lápis são recarregáveis e usam grafite fino. | As lapiseiras são recarregáveis e usam grafite fino. | As apontador são recarregáveis e usam grafite fino., As marcadores são recarregáveis e usam grafite fino., As estojos são recarregáveis e usam grafite fino.
+Dois pote de vidro ficaram vazios. | Dois potes de vidro ficaram vazios. | Dois garrafa de vidro ficaram vazios., Dois jarras de vidro ficaram vazios., Dois tigelas de vidro ficaram vazios.
+Colhi cinco limão maduros no quintal. | Colhi cinco limões maduros no quintal. | Colhi cinco laranja maduros no quintal., Colhi cinco fruta maduros no quintal., Colhi cinco limoeiro maduros no quintal.
+Essas almofada ficaram no chão. | Essas almofadas ficaram no chão. | Essas travesseiro ficaram no chão., Essas sofá ficaram no chão., Essas assentos ficaram no chão.
+Haviam dois copos na mesa. | Havia dois copos na mesa. | Havíamos dois copos na mesa., Haviam de dois copos na mesa., Havias dois copos na mesa.
+Fazem três semanas que comecei o curso. | Faz três semanas que comecei o curso. | Faço três semanas que comecei o curso., Fazemos três semanas que comecei o curso., Fazeis três semanas que comecei o curso.
+Houveram vários atrasos nas entregas. | Houve vários atrasos nas entregas. | Houvemos vários atrasos nas entregas., Houveste vários atrasos nas entregas., Houvestes vários atrasos nas entregas.
+Já faziam duas horas que o ônibus tinha saído. | Já fazia duas horas que o ônibus tinha saído. | Já fazíamos duas horas que o ônibus tinha saído., Já fazias duas horas que o ônibus tinha saído., Já fazíeis duas horas que o ônibus tinha saído.
+Devem haver mais toalhas no armário. | Deve haver mais toalhas no armário. | Devemos haver mais toalhas no armário., Deves haver mais toalhas no armário., Deveis haver mais toalhas no armário.
+Já devem fazer cinco meses que nos mudamos. | Já deve fazer cinco meses que nos mudamos. | Já devemos fazer cinco meses que nos mudamos., Já deves fazer cinco meses que nos mudamos., Já deveis fazer cinco meses que nos mudamos.
+Ontem haviam nuvens no céu desde cedo. | Ontem havia nuvens no céu desde cedo. | Ontem havíamos nuvens no céu desde cedo., Ontem havias nuvens no céu desde cedo., Ontem havíeis nuvens no céu desde cedo.
+Daqui a pouco farão um ano que me mudei. | Daqui a pouco fará um ano que me mudei. | Daqui a pouco farei um ano que me mudei., Daqui a pouco faremos um ano que me mudei., Daqui a pouco farás um ano que me mudei.
+No sábado chovemos a tarde inteira. | No sábado choveu a tarde inteira. | No sábado choveram a tarde inteira., No sábado choveste a tarde inteira., No sábado chovi a tarde inteira.
+Na serra nevaram duas vezes naquele mês. | Na serra nevou duas vezes naquele mês. | Na serra nevamos duas vezes naquele mês., Na serra nevaste duas vezes naquele mês., Na serra nevei duas vezes naquele mês.
+Vou entregar a encomenda quando eu ver o porteiro amanhã. | Vou entregar a encomenda quando eu vir o porteiro amanhã. | Vou entregar a encomenda quando eu vi o porteiro amanhã., Vou entregar a encomenda quando eu vejo o porteiro amanhã., Vou entregar a encomenda quando eu visse o porteiro amanhã.
+Ainda iremos juntas à feira se ela vir cedo amanhã. | Ainda iremos juntas à feira se ela vier cedo amanhã. | Ainda iremos juntas à feira se ela veio cedo amanhã., Ainda iremos juntas à feira se ela vem cedo amanhã., Ainda iremos juntas à feira se ela vinha cedo amanhã.
+Tu podes entregar o texto assim que o rever amanhã. | Tu podes entregar o texto assim que o revires amanhã. | Tu podes entregar o texto assim que o revês amanhã., Tu podes entregar o texto assim que o reviste amanhã., Tu podes entregar o texto assim que o reveres amanhã.
+Passaremos na papelaria quando nós iremos ao centro amanhã. | Passaremos na papelaria quando nós formos ao centro amanhã. | Passaremos na papelaria quando nós fomos ao centro amanhã., Passaremos na papelaria quando nós éramos ao centro amanhã., Passaremos na papelaria quando nós fôramos ao centro amanhã.
+Eu aviso você assim que a chave aparece amanhã. | Eu aviso você assim que a chave aparecer amanhã. | Eu aviso você assim que a chave aparecendo amanhã., Eu aviso você assim que a chave apareceu amanhã., Eu aviso você assim que a chave aparecida amanhã.
+Vamos passar no mercado se nós tivemos tempo amanhã. | Vamos passar no mercado se nós tivermos tempo amanhã. | Vamos passar no mercado se nós tínhamos tempo amanhã., Vamos passar no mercado se nós tiveram tempo amanhã., Vamos passar no mercado se nós tiverdes tempo amanhã.
+Você pode ligar o timer quando pôr a água no fogo daqui a pouco. | Você pode ligar o timer quando puser a água no fogo daqui a pouco. | Você pode ligar o timer quando punha a água no fogo daqui a pouco., Você pode ligar o timer quando pôs a água no fogo daqui a pouco., Você pode ligar o timer quando pondo a água no fogo daqui a pouco.
+A entrega chegará cedo se o carteiro manter o horário na semana que vem. | A entrega chegará cedo se o carteiro mantiver o horário na semana que vem. | A entrega chegará cedo se o carteiro manteve o horário na semana que vem., A entrega chegará cedo se o carteiro mantinha o horário na semana que vem., A entrega chegará cedo se o carteiro mantendo o horário na semana que vem.
+Começaremos as compras assim que vocês fizer a lista amanhã. | Começaremos as compras assim que vocês fizerem a lista amanhã. | Começaremos as compras assim que vocês fez a lista amanhã., Começaremos as compras assim que vocês fazendo a lista amanhã., Começaremos as compras assim que vocês fizestes a lista amanhã.
+Espero que vocês vêm cedo amanhã. | Espero que vocês venham cedo amanhã. | Espero que vocês veio cedo amanhã., Espero que vocês vindes cedo amanhã., Espero que vocês vim cedo amanhã.
+Talvez o técnico chegar antes do almoço. | Talvez o técnico chegue antes do almoço. | Talvez o técnico chegando antes do almoço., Talvez o técnico chegado antes do almoço., Talvez o técnico chegas antes do almoço.
+Tomara que a tinta secou logo. | Tomara que a tinta seque logo. | Tomara que a tinta secar logo., Tomara que a tinta secando logo., Tomara que a tinta secada logo.
+Duvido que ela guardar os copos nessa gaveta. | Duvido que ela guarde os copos nessa gaveta. | Duvido que ela guardando os copos nessa gaveta., Duvido que ela guardado os copos nessa gaveta., Duvido que ela guardas os copos nessa gaveta.
+A síndica pediu que os moradores fechou o portão. | A síndica pediu que os moradores fechassem o portão. | A síndica pediu que os moradores fechasse o portão., A síndica pediu que os moradores fechar o portão., A síndica pediu que os moradores fechando o portão.
+Chegarei mais cedo amanhã se eu pudesse escolher o horário. | Chegarei mais cedo amanhã se eu puder escolher o horário. | Chegarei mais cedo amanhã se eu possa escolher o horário., Chegarei mais cedo amanhã se eu podendo escolher o horário., Chegarei mais cedo amanhã se eu podido escolher o horário.
+Podemos usar a manta da poltrona caso nós sentimos frio. | Podemos usar a manta da poltrona caso nós sintamos frio. | Podemos usar a manta da poltrona caso nós sentir frio., Podemos usar a manta da poltrona caso nós sentem frio., Podemos usar a manta da poltrona caso nós sinta frio.
+É importante que os convidados traz o documento. | É importante que os convidados tragam o documento. | É importante que os convidados trazer o documento., É importante que os convidados trazendo o documento., É importante que os convidados trazido o documento.
+Vou ligar o forno antes que a massa cresceu demais. | Vou ligar o forno antes que a massa cresça demais. | Vou ligar o forno antes que a massa crescer demais., Vou ligar o forno antes que a massa crescendo demais., Vou ligar o forno antes que a massa crescida demais.
+Ela pediu que eu esperou na entrada. | Ela pediu que eu esperasse na entrada. | Ela pediu que eu esperar na entrada., Ela pediu que eu esperando na entrada., Ela pediu que eu esperado na entrada.
+Gostaria que tu trouxesse teu caderno amanhã. | Gostaria que tu trouxesses teu caderno amanhã. | Gostaria que tu trouxéssemos teu caderno amanhã., Gostaria que tu trouxessem teu caderno amanhã., Gostaria que tu trouxésseis teu caderno amanhã.
+Este envelope é para eu. | Este envelope é para mim. | Este envelope é para me., Este envelope é para lhe., Este envelope é para se.
+Separei as peças para mim montar a luminária. | Separei as peças para eu montar a luminária. | Separei as peças para me montar a luminária., Separei as peças para lhe montar a luminária., Separei as peças para comigo montar a luminária.
+Entre eu e você sempre houve respeito. | Entre mim e você sempre houve respeito. | Entre me e você sempre houve respeito., Entre lhe e você sempre houve respeito., Entre se e você sempre houve respeito.
+Leve o mapa com eu quando sair de casa. | Leve o mapa com você quando sair de casa. | Leve o mapa com te quando sair de casa., Leve o mapa com lhe quando sair de casa., Leve o mapa com me quando sair de casa.
+O presente é para tu. | O presente é para ti. | O presente é para te., O presente é para lhe., O presente é para se.
+Há um lugar entre tu e o corredor. | Há um lugar entre ti e o corredor. | Há um lugar entre te e o corredor., Há um lugar entre se e o corredor., Há um lugar entre lhe e o corredor.
+Guarde um ingresso para me na bilheteria. | Guarde um ingresso para mim na bilheteria. | Guarde um ingresso para lhe na bilheteria., Guarde um ingresso para se na bilheteria., Guarde um ingresso para te na bilheteria.
+Ela colocou o banco à disposição para mim alcançar a prateleira. | Ela colocou o banco à disposição para eu alcançar a prateleira. | Ela colocou o banco à disposição para me alcançar a prateleira., Ela colocou o banco à disposição para lhe alcançar a prateleira., Ela colocou o banco à disposição para conosco alcançar a prateleira.
+A instrutora trouxe uma amostra para mim testar antes da compra. | A instrutora trouxe uma amostra para eu testar antes da compra. | A instrutora trouxe uma amostra para me testar antes da compra., A instrutora trouxe uma amostra para lhe testar antes da compra., A instrutora trouxe uma amostra para comigo testar antes da compra.
+Reservaram a sala para eu duas ensaiarmos. | Reservaram a sala para nós duas ensaiarmos. | Reservaram a sala para nos duas ensaiarmos., Reservaram a sala para lhe duas ensaiarmos., Reservaram a sala para se duas ensaiarmos.
+Preciso em um envelope maior. | Preciso de um envelope maior. | Preciso a um envelope maior., Preciso ao um envelope maior., Preciso na um envelope maior.
+Ela gosta o cheiro de grama cortada. | Ela gosta do cheiro de grama cortada. | Ela gosta ao cheiro de grama cortada., Ela gosta no cheiro de grama cortada., Ela gosta pelo cheiro de grama cortada.
+O acabamento depende com qualidade da madeira. | O acabamento depende da qualidade da madeira. | O acabamento depende pela qualidade da madeira., O acabamento depende na qualidade da madeira., O acabamento depende à qualidade da madeira.
+A nova mesa pertence de zelador. | A nova mesa pertence ao zelador. | A nova mesa pertence do zelador., A nova mesa pertence no zelador., A nova mesa pertence com zelador.
+Esta tampa serve da garrafa menor. | Esta tampa serve para a garrafa menor. | Esta tampa serve pela da garrafa menor., Esta tampa serve na da garrafa menor., Esta tampa serve com a da garrafa menor.
+O funcionário discordou na estimativa que fizemos. | O funcionário discordou da estimativa que fizemos. | O funcionário discordou pela estimativa que fizemos., O funcionário discordou com a estimativa que fizemos., O funcionário discordou à estimativa que fizemos.
+Contamos ao seu apoio para terminar a mudança. | Contamos com o seu apoio para terminar a mudança. | Contamos do seu apoio para terminar a mudança., Contamos no seu apoio para terminar a mudança., Contamos pelo seu apoio para terminar a mudança.
+Eles abriram mão com último horário disponível. | Eles abriram mão do último horário disponível. | Eles abriram mão no último horário disponível., Eles abriram mão pelo último horário disponível., Eles abriram mão ao último horário disponível.
+A orientação da bibliotecária consistiu duas etapas bem simples. | A orientação da bibliotecária consistiu em duas etapas bem simples. | A orientação da bibliotecária consistiu para duas etapas bem simples., A orientação da bibliotecária consistiu nas de duas etapas bem simples., A orientação da bibliotecária consistiu sobre duas etapas bem simples.
+Ela se referia a janela do andar de cima. | Ela se referia à janela do andar de cima. | Ela se referia na janela do andar de cima., Ela se referia pela janela do andar de cima., Ela se referia da janela do andar de cima.
+Entreguei a chave à zelador antes de sair. | Entreguei a chave ao zelador antes de sair. | Entreguei a chave aos zelador antes de sair., Entreguei a chave no zelador antes de sair., Entreguei a chave dos zelador antes de sair.
+Fiz uma pergunta às única atendente do balcão. | Fiz uma pergunta à única atendente do balcão. | Fiz uma pergunta aos única atendente do balcão., Fiz uma pergunta no única atendente do balcão., Fiz uma pergunta dos única atendente do balcão.
+A feira funciona das oito aos doze horas. | A feira funciona das oito às doze horas. | A feira funciona das oito à doze horas., A feira funciona das oito ao doze horas., A feira funciona das oito nos doze horas.
+Voltei da caminhada a seis da tarde. | Voltei da caminhada às seis da tarde. | Voltei da caminhada ao seis da tarde., Voltei da caminhada à seis da tarde., Voltei da caminhada dos seis da tarde.
+O ônibus passou diante a estação. | O ônibus passou diante da estação. | O ônibus passou diante pela estação., O ônibus passou diante na estação., O ônibus passou diante com a estação.
+O vaso está embaixo a mesa. | O vaso está embaixo da mesa. | O vaso está embaixo para a mesa., O vaso está embaixo pela mesa., O vaso está embaixo com a mesa.
+O material ficou ao lado o balcão. | O material ficou ao lado do balcão. | O material ficou ao lado pelo balcão., O material ficou ao lado com o balcão., O material ficou ao lado ao balcão.
+Anotei o endereço do prédio que moro. | Anotei o endereço do prédio em que moro. | Anotei o endereço do prédio por que moro., Anotei o endereço do prédio de que moro., Anotei o endereço do prédio a que moro.
+Esta é a ferramenta de que apertei os parafusos. | Esta é a ferramenta com que apertei os parafusos. | Esta é a ferramenta na qual apertei os parafusos., Esta é a ferramenta para que apertei os parafusos., Esta é a ferramenta sobre a qual apertei os parafusos.
+O apartamento aonde moramos tem uma varanda. | O apartamento onde moramos tem uma varanda. | O apartamento de onde moramos tem uma varanda., O apartamento por onde moramos tem uma varanda., O apartamento para onde moramos tem uma varanda.
 Ela vai na escola todo dia. | Ela vai à escola todo dia. | Ela vão à escola todo dia., Ela ir à escola todo dia., Ela vai a escolas todo dia.
 Nós vai ao parque amanhã. | Nós vamos ao parque amanhã. | Nós vão ao parque amanhã., Nós ir ao parque amanhã., Nós indo ao parque amanhã.
 Os menino jogam bola. | Os meninos jogam bola. | Os menino joga bola., O meninos jogam bola., Os meninas jogam bola.
@@ -430,6 +1580,1856 @@ Eles vai viajar nas férias. | Eles vão viajar nas férias. | Eles vamos viajar
 Meu pai trabalha num escritório grandes. | Meu pai trabalha num escritório grande. | Meu pai trabalham num escritório grande., Meu pai trabalha numa escritório grande., Meu pai trabalha num escritórios grande.
 ''',
   'groups': r'''
+Formas para bolo: redonda, retangular, quadrada, com furo
+Cobertas de cama: edredom, manta, colcha, cobertor
+Animais com casco: cavalo, jumento, zebra, anta
+Frutas cítricas: laranja, limão, tangerina, toranja
+
+Recipientes para beber: copo, taça, caneca, caneco
+Frutas de cacho: uva, banana, tâmara, açaí
+Móveis para sentar: cadeira, poltrona, banqueta, sofá
+Estampas de tecido: listras, poás, florais, arabescos
+
+Partes da janela: vidro, peitoril, batente, caixilho
+Verduras de folha: alface, couve, rúcula, agrião
+Parentes mais velhos: avô, avó, bisavô, bisavó
+Esportes de raquete: tênis, badmínton, squash, padel
+
+Materiais escolares: lápis, borracha, apontador, caderno
+Peças de banho: maiô, sunga, biquíni, saída de praia
+Flores de jardim: rosa, margarida, tulipa, cravo
+Transportes sobre trilhos: trem, metrô, bonde, monotrilho
+
+Temperos de folha: manjericão, sálvia, louro, orégano
+Partes do pé: calcanhar, sola, dedão, tornozelo
+Roupas de dormir: pijama, camisola, babydoll, robe
+Publicações em série: gibi, revista, jornal, boletim
+
+Pontos de embarque: rodoviária, aeroporto, estação, porto
+Limpam o chão: vassoura, esfregão, aspirador, rodo
+Doces de aniversário: brigadeiro, beijinho, cajuzinho, camafeu
+Animais de brejo: sapo, rã, perereca, jacaré
+
+Marcas de pontuação: vírgula, ponto final, dois-pontos, reticências
+Roupas para frio: casaco, suéter, cardigã, parca
+Instrumentos de corda: violão, violino, viola, bandolim
+Instalações de fazenda: celeiro, estábulo, galinheiro, curral
+
+Peças de bicicleta: guidão, selim, pedal, corrente
+Sanduíches de lanchonete: bauru, misto, hambúrguer, beirute
+Sentidos do corpo: audição, visão, olfato, paladar
+Loja de roupa: provador, cabide, arara, etiqueta
+
+Noite sem eletricidade: vela, lamparina, lanterna, lampião
+Partes do ovo: clara, gema, casca, membrana
+Desenhos com régua: triângulo, quadrado, retângulo, trapézio
+Cuidados com os dentes: escova, fio dental, creme dental, enxaguante
+
+Sabores de sorvete: flocos, napolitano, creme, pistache
+Partes do rosto: queixo, testa, bochecha, nariz
+Espaços de praça: coreto, chafariz, canteiro, playground
+Meios de pagamento: dinheiro, cartão, cheque, pix
+
+Pequenos eletros de cozinha: batedeira, mixer, liquidificador, centrífuga
+Transporte por água: balsa, canoa, lancha, rebocador
+Sinais de frio: arrepio, tremedeira, pele arrepiada, mãos geladas
+Metais de oficina: ferro, aço, cobre, alumínio
+
+Documentos com valores: recibo, nota fiscal, cupom fiscal, orçamento
+Frutas de polpa amarela: manga, damasco, pêssego, abacaxi
+Profissões da construção: pedreiro, azulejista, encanador, gesseiro
+Aves de criação: galinha, peru, ganso, marreco
+
+Partes da camisa: gola, punho, manga, carcela
+Carnaval de rua: confete, serpentina, bloco, máscara
+Ações na horta: semear, regar, capinar, colher
+Sabores básicos: doce, salgado, amargo, azedo
+
+Cortes de calça: reta, cenoura, flare, pantalona
+Peças de bijuteria: brinco, anel, broche, pingente
+Sobremesas geladas: picolé, geladinho, raspadinha, sorvete
+Pontos cardeais básicos: norte, sul, leste, oeste
+
+Telhas por material: cerâmica, fibrocimento, concreto, zinco
+Profissões de cozinha: chef, confeiteiro, padeiro, pizzaiolo
+Períodos do dia: manhã, tarde, noite, madrugada
+Jogos de tabuleiro: xadrez, damas, gamão, ludo
+
+Ervas para chá: camomila, hortelã, erva-doce, capim-limão
+Objetos de costura: agulha, dedal, alfinete, carretel
+Corridas do atletismo: revezamento, maratona, meia maratona, com barreiras
+Movimentos da cabeça: inclinar, assentir, virar, erguer
+
+Partes do banheiro: pia, chuveiro, boxe, vaso sanitário
+Arroz por variedade: arbóreo, basmati, parboilizado, agulhinha
+Animais de jardim: minhoca, caracol, joaninha, tatuzinho
+Cursos de graduação: engenharia, arquitetura, pedagogia, letras
+
+Luzes do carro: farol, lanterna, seta, luz de freio
+Produtos de padaria: broa, bisnaga, pão francês, rosquinha
+Coleções de passatempo: selos, moedas, miniaturas, figurinhas
+Materiais de desenho: giz, pastel, carvão, canetinha
+
+Camas por tamanho: solteiro, casal, queen, king
+Ações da máquina de lavar: lavar, enxaguar, centrifugar, drenar
+Cães por raça: poodle, beagle, boxer, dálmata
+Família por casamento: sogro, sogra, genro, nora
+
+Instrumentos de tecla: piano, órgão, teclado, acordeão
+Usados na rega: regador, borrifador, mangueira, gotejador
+Pratos com feijão: feijoada, tutu, tropeiro, acarajé
+Precipitação do céu: chuva, granizo, neve, garoa
+
+Peças da lapiseira: corpo, clipe, grafite, mola
+Bebidas quentes: café, capuchino, chimarrão, chocolate
+Lugares de compras: shopping, feira, mercado, mercearia
+Frutas desidratadas: uva-passa, tâmara seca, ameixa seca, maçã seca
+
+Objetos para viagem: mala, mochila, nécessaire, frasqueira
+Peixes de rio: pacu, pintado, lambari, dourado
+Itens para remendar: retalho, linha, agulha, remendo
+Cereais de lavoura: aveia, sorgo, trigo, cevada
+
+Vestígios de chuva: poça, goteira, enxurrada, lama
+Estruturas de ponte: pilar, tabuleiro, guarda-corpo, vão
+Esportes em piscina: natação, polo aquático, nado artístico, mergulho
+Ingredientes de salada: alface, pepino, rabanete, tomate
+
+Etapas de contratação: triagem, entrevista, dinâmica, admissão
+Partes da mão: palma, dorso, punho, dedos
+Plantas com espinhos: cacto, roseira, limoeiro, buganvília
+Biscoitos por formato: rosquinha, palito, argolinha, estrela
+
+Partes do tênis: cadarço, palmilha, solado, lingueta
+Molhos de massa: pesto, bolonhesa, sugo, carbonara
+Recipientes de lixo: lixeira, contêiner, caçamba, cesto
+Brinquedos de parquinho: balanço, gangorra, escorregador, trepa-trepa
+
+Peças do telhado: telha, rufo, calha, cumeeira
+Órgãos da digestão: estômago, esôfago, intestino, fígado
+Doces de amendoim: paçoca, pé de moleque, pé de moça, praliné
+Atos do comprador: pechinchar, comparar, pagar, trocar
+
+Texturas do pão: crocante, macio, fofo, borrachudo
+Partes do guarda-chuva: cabo, varetas, tecido, ponteira
+Jornadas de trabalho: integral, parcial, noturna, alternada
+Pequenos roedores: esquilo, hamster, camundongo, preá
+
+Nuvens por forma: cirros, cúmulos, estratos, nimbos
+Frutas do quintal: acerola, pitanga, goiaba, graviola
+Usados na pintura: pincel, rolo, espátula, bandeja
+Espaços de escola: pátio, refeitório, quadra, secretaria
+
+Lanches de rua: pastel, coxinha, quibe, esfiha
+Partes da orelha: lóbulo, hélice, concha, trago
+Máquinas da lavoura: trator, semeadora, colheitadeira, ensiladeira
+Pontos de crochê: correntinha, ponto baixo, ponto alto, ponto baixinho
+
+Árvores da calçada: quaresmeira, ipê, flamboyant, pata-de-vaca
+Cargos de escritório: analista, assistente, recepcionista, gerente
+Massas em fita: talharim, fettuccine, tagliatelle, pappardelle
+Itens de primeiros socorros: gaze, atadura, esparadrapo, curativo
+
+Calor na cozinha: assar, fritar, tostar, grelhar
+Instrumentos de sopro: flauta, clarinete, oboé, fagote
+Locais de plantio: horta, pomar, lavoura, viveiro
+Partes da blusa: decote, barra, manga, costura
+
+Carnes para churrasco: picanha, maminha, fraldinha, alcatra
+Deformações na roupa: vinco, prega, dobra, amarrotado
+Partes da avenida: calçada, acostamento, canteiro, faixa
+Esportes com prancha: surfe, snowboard, skate, bodyboard
+
+Momentos na escola: recreio, aula, chamada, saída
+Pássaros de canto: canário, sabiá, coleiro, curió
+Tapetes por técnica: crochê, tear, tufado, agulhado
+Cobrança no pedágio: cancela, guichê, cabine, tag
+
+Utensílios para coar: peneira, coador, passador, filtro
+Partes do joelho: patela, menisco, cartilagem, ligamento
+Vestuário de corrida: viseira, bermuda, regata, meia
+Nomes de meses: janeiro, abril, agosto, novembro
+
+Organização de documentos: fichário, classificador, prancheta, pasta
+Peças do ventilador: hélice, grade, base, eixo
+Hortaliças de raiz: cenoura, beterraba, nabo, rabanete
+Jogos de palavras: forca, anagrama, cruzadinha, caça-palavras
+
+Na borda da piscina: escada, ducha, ralo, deck
+Partes da flor: pétala, sépala, estame, pistilo
+Coberturas de confeitaria: chantili, ganache, glacê, merengue
+Pavimentos de rua: asfalto, paralelepípedo, concreto, bloquete
+
+Ritmos para dançar: forró, samba, salsa, bolero
+Ações do vento: assobiar, balançar, espalhar, soprar
+Ferragens da porta: dobradiça, fechadura, maçaneta, trinco
+Laticínios de geladeira: iogurte, requeijão, coalhada, ricota
+
+Gatos por raça: persa, siamês, angorá, birmanês
+Embalagens de presente: caixa, sacola, envelope, saquinho
+Sabores de bolo: fubá, coco, chocolate, cenoura
+Enfeites de arraiá: bandeirinha, balão de papel, fitilho, espantalho
+
+Para lavar as mãos: sabonete, torneira, toalha, pia
+Partes do sofá: assento, encosto, braço, pé
+Árvores de fruta: mangueira, goiabeira, jaqueira, abacateiro
+Operações de matemática: soma, subtração, multiplicação, divisão
+
+Fechamentos de roupa: zíper, botão, velcro, colchete
+Assados de padaria: croissant, folhado, empada, pão de queijo
+Peças do relógio: mostrador, ponteiro, coroa, pulseira
+Transporte no ar: avião, helicóptero, planador, balão
+
+Fases da Lua: nova, crescente, cheia, minguante
+Tipos de açúcar: refinado, cristal, mascavo, demerara
+Máquinas sobre esteiras: escavadeira, trator, perfuratriz, colheitadeira
+Saltos do atletismo: em altura, em distância, triplo, com vara
+
+Cortes de cabelo: chanel, repicado, degradê, militar
+Festas de aniversário: convite, vela, balão, lembrancinha
+Aulas de ciências: lupa, becker, pipeta, microscópio
+Cantos da fazenda: pasto, terreiro, paiol, chiqueiro
+
+Máquinas que costuram: overloque, galoneira, interloque, reta
+Mudança de endereço: frete, caixote, embalagem, etiqueta
+Caldos de inverno: de ervilha, de feijão, verde, de mandioca
+Dentes por tipo: incisivo, canino, pré-molar, molar
+
+Materiais de copos: vidro, plástico, papel, metal
+Ciclo das formigas: ovo, larva, pupa, adulta
+Ações de fotógrafo: enquadrar, focar, disparar, revelar
+Horários de refeição: café da manhã, almoço, lanche, jantar
+
+Peças da bicicleta: quadro, garfo, aro, câmbio
+Répteis com patas: lagarto, jacaré, iguana, lagartixa
+Tecnologia de escritório: monitor, impressora, scanner, roteador
+Frutas com caroço: ameixa, pêssego, nectarina, cereja
+
+Usados para cavar: pá, enxadão, cavadeira, enxada
+Compromissos na agenda: aniversário, reunião, consulta, entrevista
+Sons de cachorro: latido, rosnado, uivo, ganido
+Pratos de arroz: risoto, arroz de forno, arroz-doce, baião de dois
+
+Trilhas de caminhada: subida, descida, atalho, mirante
+Sabores de pizza: calabresa, portuguesa, marguerita, muçarela
+Itens de barbear: espuma, lâmina, barbeador, pincel
+Trabalhos na escola: prova, resumo, seminário, redação
+
+Tipos de chuva: garoa, pancada, chuvisco, aguaceiro
+Caminhos da roça: carreador, estradão, trilha, picada
+Sabores de suco: maracujá, acerola, caju, abacaxi
+Jogos de cartas: truco, buraco, canastra, paciência
+
+Acessórios de cabelo: presilha, tiara, elástico, grampo
+Cozidos de milho: pamonha, curau, canjica, angu
+Animais com listras: tigre, zebra, ocapi, surucucu
+Sinais de cansaço: bocejo, sonolência, olhos pesados, fadiga
+
+Produtos da colmeia: mel, própolis, cera, geleia real
+Água no litoral: onda, maré, ressaca, arrebentação
+Objetos para servir sopa: sopeira, concha, cumbuca, colher
+Linguagem de trabalho: prazo, meta, relatório, planilha
+
+Brincadeiras tradicionais: ciranda, corre-cutia, passa-anel, pega-pega
+Equipamento de mergulho: nadadeiras, máscara, cilindro, regulador
+Verduras para refogar: couve, escarola, acelga, chicória
+Roupas de bebê: macacão, body, mijão, culote
+
+Objetos de correspondência: envelope, selo, cartão-postal, aerograma
+Plantas de apartamento: jiboia, zamioculca, maranta, peperômia
+Frutos do mar: camarão, lula, mexilhão, ostra
+Competições de quadra: vôlei, basquete, handebol, futsal
+
+Talheres de servir: pegador, concha, escumadeira, espátula
+Animais de chifre: boi, búfalo, bode, carneiro
+Recipientes de farmácia: ampola, frasco, bisnaga, blíster
+Decoração de festa: faixa, balão, pompom, flâmula
+
+Tipos de meia: soquete, de cano alto, invisível, meia-calça
+Maçãs por variedade: gala, fuji, verde, red delicious
+Peças da roda: pneu, calota, aro, válvula
+Materiais de aquarela: pigmento, pincel, godê, paleta
+
+Lanches no pão: misto, hambúrguer, bauru, beirute
+Começos das plantas: semente, broto, muda, plântula
+Itens de escritório: clipe, grampeador, perfurador, elástico
+Atendimentos de saúde: consulta, retorno, triagem, exame
+
+Lugares no cinema: poltrona, bilheteria, bomboniere, sala
+Medidas de cozinha: xícara, colher, pitada, copo
+Aves que nadam: pato, pinguim, cisne, mergulhão
+Formas de caminhada: passeio, trilha, marcha, trekking
+
+Partes da escada: degrau, corrimão, patamar, espelho
+Cereais de lavoura: trigo, aveia, cevada, sorgo
+Utensílios de escrita: caneta, lapiseira, lápis, marcador
+Placas de trânsito: pare, mão única, contramão, proibido parar
+
+Serviços na cidade: chaveiro, lavanderia, sapataria, gráfica
+Flores de buquê: gérbera, astromélia, lírio, rosa
+Equipamentos de academia: esteira, elíptico, supino, leg press
+Partes do braço: cotovelo, antebraço, ombro, bíceps
+
+Atenções ao bebê: banho, mamada, soneca, troca
+Papéis de embrulho: kraft, seda, crepom, celofane
+Habitantes da praia: siri, tatuí, caranguejo, gaivota
+Panificação em casa: sovar, fermentar, modelar, assar
+
+Correntes de água: riacho, arroio, córrego, ribeirão
+Torras de café: clara, média, escura, extraescura
+Brincos por fecho: gancho, pressão, pino, rosca
+Componentes da bateria: bumbo, caixa, prato, tom
+
+Queijos de massa branca: minas, ricota, cottage, coalho
+Rochas de bancada: granito, mármore, quartzito, ardósia
+Pessoas no ônibus: cobrador, motorista, passageiro, fiscal
+Itens de praia: canga, guarda-sol, boia, chinelo
+
+Enfeites de jardim: estátua, fonte, catavento, duende
+Ações para vestir: abotoar, ajustar, despir, calçar
+Frutas de polpa branca: pinha, graviola, lichia, pitaya
+Coisas do vôlei: saque, bloqueio, manchete, cortada
+
+Itens de lavanderia: tanque, varal, pregador, sabão
+Material para colagem: cola, tesoura, cartolina, revista
+Peças da árvore: raiz, tronco, galho, copa
+Ações da fila: esperar, avançar, ceder, furar
+
+Legumes para grelhar: berinjela, abobrinha, pimentão, abóbora
+Apicultura na roça: favo, colmeia, enxame, abelheiro
+Transporte de mercadoria: caminhão, carreta, furgão, van
+Tecidos leves: tule, voal, musselina, chifom
+
+Áreas da casa: sótão, porão, garagem, varanda
+Alimentos do café: torrada, manteiga, geleia, café
+Disciplinas de humanas: história, geografia, sociologia, filosofia
+Vestígios de animais: pegada, pena, pelo, ninho
+
+Trilhas de som: melodia, harmonia, ritmo, compasso
+Ações no elevador: acionar, subir, descer, embarcar
+Pés de tempero: cebolinha, coentro, salsinha, manjerona
+Peças de alfaiataria: blazer, colete, calça, paletó
+
+Família de sobrinhos: tio, tia, sobrinho, sobrinha
+Recipientes para flores: vaso, cachepô, floreira, jardineira
+Móveis de escritório: mesa, gaveteiro, estante, armário
+Itens de largada: pista, raia, bloco, cronômetro
+
+Encomendas da costureira: bainha, ajuste, zíper, remendo
+Escolas por etapa: creche, pré-escola, fundamental, médio
+Temperos de semente: cominho, mostarda, gergelim, erva-doce
+Mamíferos marinhos: golfinho, baleia, boto, peixe-boi
+
+Aves de rapina: coruja, gavião, águia, falcão
+Cores de cabelo: loiro, castanho, ruivo, grisalho
+Formas de macarrão: parafuso, gravatinha, conchinha, argolinha
+Utensílios de jardinagem: ancinho, tesourão, sacho, garfo
+
+Pontos de ônibus: abrigo, banco, totem, letreiro
+Formas de ovo cozido: pochê, duro, mollet, quente
+Lembranças de viagem: ímã, chaveiro, postal, miniatura
+Sons de fazenda: mugido, relincho, balido, grunhido
+
+Partes do ponto de ônibus: abrigo, banco, totem, letreiro
+Cozimentos da carne: malpassada, ao ponto, bem-passada, selada
+Lembranças de viagem: ímã, chaveiro, postal, miniatura
+Sons de fazenda: mugido, relincho, balido, grunhido
+
+Tipos de tênis: cano alto, slip-on, plataforma, de corrida
+Materiais de embalagem: isopor, papelão, plástico, celofane
+Insetos que polinizam: abelha, mamangava, borboleta, vespa
+Hortaliças de talo: salsão, aspargo, ruibarbo, palmito
+
+Pés de frutas: bananeira, abacaxizeiro, abacateiro, pitangueira
+Idiomas oferecidos em cursos: espanhol, inglês, francês, italiano
+Modos de dormir: de bruços, de lado, de costas, encolhido
+Apitos no esporte: início, falta, intervalo, término
+
+Enxoval de cama: lençol, fronha, cobre-leito, saia de cama
+Cosméticos de maquiagem: blush, batom, corretivo, rímel
+Aves de cor viva: arara, tucano, flamingo, pavão
+Partes do computador: processador, memória, placa-mãe, fonte
+
+Ferramentas de lixar: lixa, lixadeira, esmeril, lima
+Bagagens do avião: de mão, despachada, mochilão, item pessoal
+Colheitas de legumes: abóbora, berinjela, chuchu, quiabo
+Crianças na família: filho, enteado, neto, bisneto
+
+Verduras de horta: couve, acelga, escarola, almeirão
+Gestos de torcida: aplaudir, assobiar, acenar, gritar
+Comandos de dança: girar, saltar, deslizar, rodopiar
+Avós por afinidade: vovô, vovó, nonno, nonna
+
+Cozinha sem fogo: salpicão, gazpacho, ceviche, guacamole
+Profissionais do trânsito: taxista, frentista, manobrista, despachante
+Partes da perna: coxa, canela, panturrilha, joelho
+Insetos que voam: mosca, vespa, libélula, mosquito
+
+Artes com papel: dobradura, recorte, colagem, papietagem
+Roupa de chuva: capa, galocha, anorak, poncho
+Sons da tempestade: trovão, estrondo, rajada, gotejo
+Vizinhos na mata: quati, paca, cutia, tatu
+
+Móveis da cozinha: cristaleira, balcão, bancada, armário
+Animais que rastejam: lesma, cobra, minhoca, lombriga
+Atendimento de saúde: enfermeiro, fisioterapeuta, dentista, fonoaudiólogo
+Tipos de troféu: taça, placa, estatueta, medalhão
+
+Itens de baralho: ás, valete, dama, rei
+Cores de lápis: ocre, violeta, magenta, turquesa
+Ideias para piquenique: sanduíche, biscoito, uvas, suco
+Fechos de calçado: cadarço, fivela, velcro, elástico
+
+Movimentos da ginástica: rolamento, estrela, parada de mão, ponte
+Sinais de verão: mormaço, calorão, abafamento, suor
+Feitos com leite: nata, queijo, manteiga, iogurte
+Aves da cidade: pombo, rolinha, pardal, andorinha
+
+Modos de guardar: dobrar, empilhar, pendurar, encaixotar
+Veículos de entrega: utilitário, motoneta, bicicleta, furgão
+Árvores com castanhas: cajueiro, castanheira, nogueira, amendoeira
+Jogos de mesa: dominó, pebolim, sinuca, carteado
+
+Sementes de pães: papoula, abóbora, gergelim, linhaça
+Itens no chaveiro: chave, mosquetão, argola, controle
+Relevo do campo: colina, morro, valeta, chapada
+Utensílios da faxina: balde, esponja, pano, rodo
+
+Material de aquarela: godê, pincel, esponja, papel algodão
+Desenhos no tecido: xadrez, poá, paisley, risca de giz
+Lugares de pesca: represa, açude, lagoa, rio
+Do carrinho de mão: caçamba, roda, manopla, eixo
+
+Material de aquarela: godê, pincel, esponja, papel algodão
+Trechos do calendário: semana, mês, bimestre, trimestre
+Pratos com carne: picadinho, almôndega, bife, escondidinho
+Lojas especializadas: papelaria, floricultura, ótica, peixaria
+
+Travessas por formato: oval, redonda, retangular, quadrada
+Palavras de contabilidade: saldo, receita, despesa, balanço
+Aves do quintal: galinha, ganso, marreco, peru
+Acessórios de frio: cachecol, luvas, gorro, orelheira
+
+Medidas de tempo: segundo, minuto, hora, dia
+Petiscos de lanchonete: torresmo, mandioca frita, bolinho, batata frita
+Técnicas de arte: fotografia, gravura, aquarela, escultura
+Sinalização de aeroporto: embarque, desembarque, conexão, bagagem
+
+Deslocamentos na água: nadar, remar, velejar, boiar
+Alimentos de casca dura: noz, avelã, amêndoa, macadâmia
+Partes da torneira: arejador, bica, volante, vedante
+Matérias de exatas: física, matemática, química, estatística
+
+Ferramentas de medição: trena, paquímetro, régua, esquadro
+Material de fichário: folhas, plásticos, separadores, etiquetas
+Sons de gato: miado, ronronado, silvo, grunhido
+Comidas com coco: cocada, quindim, manjar, beijinho
+
+Grãos de feijão: carioca, preto, fradinho, branco
+Partes da prancha: bico, rabeta, quilha, borda
+Tarefas de hotel: recepcionar, arrumar, lavar, servir
+Cores de terra: terracota, bege, marrom, sépia
+
+Funções no cinema: diretor, roteirista, figurinista, dublê
+Cheiros de sabonete: lavanda, algodão, ervas, baunilha
+Obras da rua: recapeamento, pavimentação, sinalização, drenagem
+Frutas que dão suco: uva, maracujá, acerola, caju
+
+Compras por quantidade: quilo, dúzia, unidade, metro
+Brinquedos de papel: pipa, catavento, barquinho, aviãozinho
+Tamanhos de roupa: pequeno, médio, grande, extragrande
+Órgãos do sentido: olho, orelha, língua, nariz
+
+Aparelhos para passar: ferro, vaporizador, calandra, prensa
+Tubérculos da feira: batata, cará, inhame, batata-doce
+Ações de atendimento: acolher, orientar, esclarecer, encaminhar
+Festa com música: banda, caixa de som, microfone, playlist
+
+Vegetação em vasos: samambaia, begônia, antúrio, violeta
+Roupas para piscina: sunga, maiô, biquíni, burquíni
+Componentes de moto: manete, retrovisor, pedaleira, escapamento
+Chegadas de família: visita, reencontro, boas-vindas, recepção
+
+Peças para bordado: bastidor, meada, agulha, etamine
+Brincadeiras de pular: amarelinha, corda, elástico, cama elástica
+Recheios de bombom: caramelo, avelã, amora, framboesa
+Roedores brasileiros: capivara, paca, cutia, preá
+
+Materiais escolares de corte: tesoura, estilete, guilhotina, cortador
+Recheios de pastel: carne, queijo, palmito, camarão
+Viajar em família: roteiro, reserva, hospedagem, bilhetes
+Partes do olho: íris, pupila, retina, córnea
+
+Passos de crochê: correntinha, laçada, arremate, emenda
+Acessórios de banheiro: saboneteira, toalheiro, lixeira, porta-escova
+Espaços no aeroporto: hangar, pista, saguão, portão
+Verduras de cor roxa: radicchio, alface roxa, repolho roxo, couve roxa
+
+Artigos de papelaria: giz de cera, cola bastão, fita adesiva, cartolina
+Ruas por traçado: travessa, alameda, avenida, viela
+Frutas para compota: figo, pêssego, pera, abacaxi
+Partes da tartaruga: carapaça, plastrão, cauda, bico
+
+Tarefas de faxina: varrer, esfregar, aspirar, desempoeirar
+Nomes dos dedos: indicador, polegar, médio, anelar
+Cortes de tecido: viés, tira, retalho, quadrado
+Caixas de legumes: tomate, abobrinha, pepino, berinjela
+
+Pães alongados: cacetinho, bengala, baguete, filão
+Enfeites do pescoço: colar, gargantilha, corrente, gravata
+Roça de subsistência: milharal, mandiocal, feijoal, bananal
+Medidas de massa: grama, quilograma, tonelada, miligrama
+
+Tarifas do ônibus: inteira, meia, gratuidade, integração
+Veículos da limpeza urbana: varredeira, caminhão-pipa, coletor, compactador
+Flores que perfumam: jasmim, gardênia, lavanda, dama-da-noite
+Sabores de gelatina: uva, limão, abacaxi, morango
+
+Trocas no vestiário: armário, banco, chuveiro, cabide
+Produtos esfoliantes: bucha, esfoliante, pedra-pomes, luva de sisal
+Mariscos de concha: vieira, ostra, mexilhão, berbigão
+Tipos de gravata: borboleta, slim, tradicional, ascot
+
+Atividades de teatro: ensaio, leitura, improviso, estreia
+Salgados da bandeja: empada, quiche, quibe, esfiha
+Plantas de beira d’água: taboa, junco, aguapé, papiro
+Utensílios para mexer: fouet, colher de pau, espátula, batedor
+
+Alcances de iluminação: farol, lanterna, refletor, holofote
+Aves de pernas longas: garça, cegonha, flamingo, seriema
+Pratos para sobremesa: pires, cumbuca, taça, ramequim
+Tipos de mochila: escolar, executiva, cargueira, infantil
+
+Sintomas de resfriado: espirro, tosse, coriza, congestão
+Colheitas com casca: mexerica, maracujá, melão, banana
+Móveis de jardim: cadeira, banco, mesa, namoradeira
+Digitação no trabalho: teclas, atalhos, cursor, espaço
+
+Ações de confeiteiro: rechear, confeitar, polvilhar, cobrir
+No ônibus urbano: corrimão, catraca, letreiro, validador
+Peixes no aquário: guppy, betta, molinésia, neon
+Fenômenos no céu: arco-íris, relâmpago, aurora, halo
+
+Doces de milho: curau, pamonha, canjica, bolo de fubá
+Sujeitos da peça: público, elenco, diretor, figurante
+Peças de marcenaria: ripa, sarrafo, viga, tábua
+Acessórios de caminhada: bastão, cantil, polaina, boné
+
+Itens que flutuam: boia, prancha, colete, espaguete
+Palavras de caderno: margem, pauta, folha, espiral
+Verduras amargas: chicória, escarola, radicchio, almeirão
+Laços familiares: primo, irmão, tio, avô
+
+Plantas de sombra: lírio-da-paz, clorofito, maranta, samambaia
+Queijos de massa dura: parmesão, pecorino, grana, manchego
+Ações com dinheiro: poupar, sacar, depositar, transferir
+Estilos de natação: crawl, peito, costas, borboleta
+
+Potes da despensa: açucareiro, saleiro, biscoteira, farinheira
+Raças pequenas de cães: pinscher, pug, shih-tzu, maltês
+Partes da vassoura: cabo, cerdas, base, rosca
+Quadros de horário: entrada, saída, intervalo, plantão
+
+Conserto de sapatos: sapateiro, salto, sola, cola
+Grupos de estudantes: turma, dupla, trio, quarteto
+Cultivos de estação: abobrinha, berinjela, pimentão, pepino
+Rotas para transporte: circular, expressa, direta, alimentadora
+
+Pontos de tricô: meia, tricô, arroz, trança
+Cozinhas por região: mineira, baiana, gaúcha, paraense
+Acessórios de ouvido: brinco, fone, tampão, protetor
+Peças de portão: ferrolho, trilho, roldana, grade
+
+Eletros para esquentar: forno, micro-ondas, torradeira, sanduicheira
+Ferramentas de apertar: alicate, morsa, torquês, chave inglesa
+Transporte para passeio: charrete, táxi, tuk-tuk, bugue
+Movimentos no balé: plié, arabesco, pirueta, grand jeté
+
+Tipos de colchão: espuma, molas, látex, viscoelástico
+Verduras de salada: mizuna, alface, agrião, rúcula
+Modalidades de corrida: rua, trilha, pista, esteira
+Partes do nariz: narina, septo, dorso, ponta
+
+Usados para pregar: martelo, prego, tacha, grampeador
+Esportes de areia: futevôlei, beach tennis, beachsoccer, vôlei de praia
+Cardápio com peixe: moqueca, caldeirada, peixada, sardinhada
+Umidade da manhã: orvalho, névoa, neblina, cerração
+
+Flores em vasos: azaleia, begônia, violeta, gardênia
+Feitos de chocolate: trufa, bombom, barra, ovo
+Circulação da cidade: viaduto, túnel, rotatória, passarela
+Calçados de casa: pantufa, chinelo, alpargata, tamanco
+
+Causas de atraso: engarrafamento, pane, desvio, alagamento
+Peças de bijuteria: miçanga, fecho, pingente, entremeio
+Partes da uva: casca, polpa, semente, pedúnculo
+Higiene do cabelo: xampu, condicionador, máscara, tônico
+
+Camarins e palco: bastidor, cortina, refletor, plateia
+Profissionais da lavoura: agricultor, tratorista, agronomista, colhedor
+Roupas de festa: vestido, terno, smoking, macacão
+Passos de uma compra: escolha, pedido, pagamento, entrega
+
+Itens para acampar: barraca, saco de dormir, isolante, fogareiro
+Partes do óculos: aro, haste, plaqueta, lente
+Sementes oleaginosas: amendoim, soja, gergelim, girassol
+Datas de escola: matrícula, prova, conselho, formatura
+
+Pratos com batata: purê, nhoque, batata rosti, batata suíça
+Linhas do transporte: municipal, intermunicipal, interestadual, internacional
+Insetos no jardim: libélula, borboleta, formiga, joaninha
+Revestimentos do chão: tapete, carpete, passadeira, capacho
+
+Material para tricô: agulhas, novelos, marcadores, contador
+Cuidados do salão: manicure, pedicure, escova, hidratação
+Atores numa reunião: relator, mediador, convidado, anfitrião
+Componentes da fechadura: cilindro, lingueta, mola, miolo
+
+Treinos de força: agachamento, flexão, abdominal, remada
+Legumes de forno: berinjela, abóbora, abobrinha, pimentão
+Objetos de porta: campainha, capacho, olho mágico, batedor
+Comércios de vestuário: boutique, brechó, malharia, camisaria
+
+Peças do chuveiro: espalhador, resistência, registro, ducha
+Usados no violão: palheta, capotraste, afinador, correia
+Celebrações de família: noivado, casamento, bodas, aniversário
+Terrenos com água: brejo, pântano, charco, várzea
+
+Fotos de viagem: panorama, selfie, retrato, paisagem
+Recheios de tapioca: coco, banana, queijo, carne seca
+Suportes de livros: bibliocanto, prateleira, nicho, estante
+Partes da boca: gengiva, lábio, palato, bochecha
+
+Serviços de oficina: alinhamento, balanceamento, revisão, lubrificação
+Criação da fazenda: bovinos, caprinos, ovinos, suínos
+Bagas comestíveis: morango, amora, groselha, mirtilo
+Condições de compra: à vista, a prazo, no atacado, no varejo
+
+Recortes do mapa: país, estado, município, bairro
+Vidrarias de laboratório: proveta, balão, erlenmeyer, béquer
+Lanches de forno: empadão, esfiha, quiche, enroladinho
+Acessórios do ciclista: capacete, luvas, bermuda, sapatilha
+
+Ações do jardineiro: podar, adubar, transplantar, desbastar
+Eletrônicos de bolso: celular, gravador, calculadora, cronômetro
+Locais de livros: sebo, livraria, biblioteca, gibiteca
+Tipos de vinagre: de maçã, de arroz, balsâmico, de álcool
+
+Cerca da fazenda: arame, estaca, mourão, porteira
+Texturas de tecido: aveludado, sedoso, áspero, canelado
+Formas do céu: cirro, cúmulo, estrato, nimbo
+Aves criadas em casa: canário, periquito, calopsita, diamante-gould
+
+Itens da cabeceira: abajur, despertador, óculos, livro
+Partes da lição: enunciado, exemplo, exercício, resposta
+Equipamentos do goleiro: luvas, munhequeira, joelheira, caneleira
+Coníferas de jardim: pinheiro, tuia, cipreste, araucária
+
+Usados para adoçar: melado, açúcar, mel, estévia
+Frutos de palmeira: coco, açaí, buriti, tucumã
+Ações de espectador: assistir, aplaudir, comentar, torcer
+Veículos de trilho: locomotiva, vagão, metrô, bonde
+
+Espécies de tartaruga: verde, cabeçuda, oliva, de pente
+Gestos de saudação: aceno, abraço, aperto de mão, beijo no rosto
+Louças de servir: travessa, sopeira, saladeira, molheira
+Instrumentos de geometria: esquadro, compasso, transferidor, régua
+
+Feitos de massa folhada: mil-folhas, vol-au-vent, palmier, folhado
+Cômodos da casa: quarto, sala, cozinha, banheiro
+Gêneros audiovisuais: comédia, documentário, animação, aventura
+Organismos do solo: fungo, bactéria, minhoca, colêmbolo
+
+Padrões de azulejo: mosaico, listrado, escama, arabesco
+Escritório no computador: editor, planilha, slides, agenda
+Montagens de sanduíche: aberto, duplo, triplo, prensado
+Insetos de despensa: gorgulho, caruncho, traça, formiga
+
+Variedades de abóbora: cabotiá, moranga, paulista, menina
+Objetos de pingue-pongue: bolinha, raquete, rede, mesa
+Correção da visão: óculos, lente rígida, lente flexível, lente escleral
+Locais de estrada: retorno, trevo, rotatória, entroncamento
+
+Componentes de uma árvore: folha, raiz, tronco, galho
+Recheios de trufa: castanha, morango, maracujá, caramelo
+Gêneros de cinema: comédia, aventura, animação, documentário
+Itens do uniforme escolar: camiseta, bermuda, agasalho, saia
+
+Peças da cafeteira: jarra, filtro, reservatório, tampa
+Ferramentas de corte: serrote, tesoura, estilete, serra circular
+Animais com pinças: siri, caranguejo, lagosta, lagostim
+Componentes da tomada: espelho, módulo, borne, parafuso
+
+Luzes de casa: arandela, plafon, pendente, abajur
+Maquiagem dos olhos: sombra, delineador, rímel, primer
+Trechos de rodovia: reta, curva, ladeira, rampa
+Temperos frescos: salsa, coentro, cebolinha, hortelã
+
+Instrumentos com trastes: violão, cavaquinho, bandolim, ukulele
+Utensílios de limpeza: escova, pá, rodo, pano
+Doces com banana: bananada, cartola, cuca de banana, banana assada
+Palavras de parentesco: madrasta, padrasto, enteada, enteado
+
+Acessórios de mangueira: esguicho, bico, engate, abraçadeira
+Texturas de comida: cremoso, granulado, pegajoso, quebradiço
+Papel para arte: cartolina, vergê, sulfite, papel kraft
+Transportes sem motor: trenó, carroça, canoa, bicicleta
+
+Tipos de calçado: bota, tênis, mocassim, oxford
+Flores do quintal: hibisco, onze-horas, maravilha, ipomeia
+Festas no quintal: piquenique, churrasco, luau, sarau
+Sons da rua: buzina, sirene, apito, campainha
+
+Apoio para sentar: almofada, pufe, banco, banqueta
+Frutas para cristalizar: figo, laranja, abóbora, cidra
+Trabalhos com madeira: carpinteiro, marceneiro, entalhador, luthier
+Sinais de calor excessivo: sede, sudorese, tontura, cansaço
+
+Partes da mala: alça, rodinha, zíper, cadeado
+Mãos no vôlei: toque, manchete, saque, cortada
+Plantas de brejo: taboa, salvínia, aguapé, junco
+Ações de confeccionar: riscar, cortar, alinhavar, costurar
+
+Tipos de comércio: brechó, armazém, bazar, empório
+Ações do pescador: iscar, arremessar, recolher, fisgar
+Coberturas de torta: merengue, chantili, farofa, ganache
+Veículos da roça: trator, carroça, colheitadeira, quadriciclo
+
+Moradias por formato: sobrado, chalé, quitinete, bangalô
+Estruturas do movimento: músculo, tendão, articulação, osso
+Trabalhos de padaria: pesar, misturar, sovar, fornear
+Itens de entrega: rastreio, etiqueta, lacre, remetente
+
+Peças do ralador: base, alça, lâmina, corpo
+Sinais do árbitro: apito, cartão, gesto, bandeira
+Passatempos no papel: sudoku, labirinto, criptograma, cruzada
+Bichos com antenas: besouro, grilo, barata, mariposa
+
+Diferentes tipos de sal: grosso, refinado, marinho, rosa
+Equipamentos de piscina: filtro, bomba, skimmer, clorador
+Cortes de saia: godê, lápis, plissada, envelope
+Trilhas do emprego: estágio, trainee, aprendiz, efetivo
+
+Sacos para guardar: mochila, sacola, saco estanque, ecobag
+Aves que imitam sons: papagaio, maritaca, mainá, periquito
+Partes de um armário: porta, prateleira, gaveta, puxador
+Trechos de uma música: intro, verso, refrão, ponte
+
+Partes do violino: espelho, cavalete, cravelha, queixeira
+Períodos de férias: recesso, folga, licença, feriadão
+Feitos de batata-doce: doce, farinha, chips, purê
+Partes do pneu: banda, talão, flanco, carcaça
+
+Tipos de tijolo: maciço, furado, ecológico, refratário
+Partes da guitarra: captador, traste, tarraxa, braço
+Variedades de banana: prata, nanica, maçã, da terra
+Apresentações corporais: balé, mímica, capoeira, acrobacia
+
+Ingredientes de canjica: milho, canela, leite, coco
+Partes da motocicleta: tanque, manopla, carenagem, pedaleira
+Acessórios para tricô: agulha, novelo, marcador, contador
+Espaços de consulta: consultório, ambulatório, clínica, posto de saúde
+
+Répteis com carapaça: jabuti, tartaruga, cágado, muçuã
+Papéis no futsal: goleiro, fixo, ala, pivô
+Produtos de cabelo: gel, musse, pomada, leave-in
+Palavras de cartão: limite, anuidade, fatura, parcela
+
+Modelos de luminária: spot, plafon, pendente, arandela
+Massas recheadas: ravióli, capelete, agnolotti, tortelíni
+Vasos por material: barro, vidro, cimento, resina
+Controle de acesso: portaria, guarita, cancela, interfone
+
+Materiais de desenho: guache, giz de cera, canetinha, lápis de cor
+Horta de temperos: alecrim, tomilho, orégano, cebolinha
+Instrumentos para soprar: flauta, clarinete, oboé, fagote
+Roupas de trilha: anorak, calça cargo, segunda pele, polaina
+
+Peças de um telhado: calha, rufo, telha, cumeeira
+Miudezas de costura: colchete, botão, ilhós, alfinete
+Climas de viagem: seco, úmido, quente, frio
+Cozidos no caldo: pirão, sopa, ensopado, caldeirada
+
+Conexões de mangueira: registro, esguicho, adaptador, conector
+Partes do estômago: cárdia, fundo, antro, piloro
+Esportes com rede: vôlei, tênis, badmínton, padel
+Frutas de suco: melancia, melão, acerola, abacaxi
+
+Lugares onde passear: parque, bosque, praça, calçadão
+Temperos que ardem: pimenta, gengibre, mostarda, raiz-forte
+Dançar a dois: valsa, tango, bolero, forró
+Peças do armário: porta, gaveta, cabideiro, prateleira
+
+Pães de lanche: bisnaguinha, brioche, pão de leite, baguete
+Fases de uma planta: germinação, floração, frutificação, senescência
+Tons de azul: marinho, anil, celeste, royal
+Itens de caminhada: mochila, bastão, cantil, lanterna
+
+Serviços no dentista: obturação, clareamento, polimento, extração
+Tipos de bebedouro: de pressão, de galão, de coluna, de bancada
+Tarefas da escola: pesquisa, redação, maquete, resumo
+Ações do padeiro: sovar, dividir, fermentar, assar
+
+Bebidas de infância: refresco, vitamina, achocolatado, coalhada
+Telhado por desenho: duas águas, quatro águas, embutido, curvo
+Esportes com taco: golfe, beisebol, críquete, softbol
+Descanso no trabalho: folga, recesso, férias, intervalo
+
+Itens para bordar: bastidor, agulha, meada, tela
+Plantas por duração: anuais, bienais, perenes, efêmeras
+Sabores de suco: uva, manga, caju, pêssego
+Infraestrutura de metrô: trilhos, plataforma, túnel, catraca
+
+Ações de reparo: tapar, vedar, parafusar, calafetar
+Tipos de pipoca: doce, salgada, caramelada, amanteigada
+Coleções de museu: fósseis, cerâmicas, pinturas, esculturas
+Papéis na escola: professor, coordenador, inspetor, merendeira
+
+Cores de parede: gelo, palha, areia, off-white
+Feitos de couro: cinto, carteira, sela, bolsa
+Componentes da ferrovia: trilhos, dormentes, lastro, agulha
+Trabalhos com bichos: veterinário, tosador, adestrador, tratador
+
+Roupas da academia: legging, short, top, regata
+Especiarias aromáticas: cardamomo, canela, noz-moscada, anis-estrelado
+Ações de encanador: desentupir, vedar, rosquear, soldar
+Peixes comuns de feira: tilápia, sardinha, pescada, corvina
+
+Oficina de tecidos: tear, urdume, trama, lançadeira
+Partes da peteca: penas, base, enchimento, disco
+Ferramentas de marcar: giz, riscador, caneta, carimbo
+Caixas de chá: camomila, hortelã, erva-doce, capim-limão
+
+Fabricação com barro: torno, esmalte, argila, forno
+Grupos por tamanho: dupla, trio, quarteto, quinteto
+Edifícios de ensino: creche, escola, faculdade, conservatório
+Ossos da bacia: ílio, ísquio, púbis, sacro
+
+Jeitos de levar: carregar, arrastar, empurrar, puxar
+Panelas por material: inox, alumínio, cobre, ferro
+Partes da unha: cutícula, lúnula, lâmina, leito
+Vagas de garagem: coberta, descoberta, rotativa, demarcada
+
+Etapas do itinerário: origem, destino, parada, baldeação
+Sobremesas de leite: ambrosia, doce de leite, pudim, manjar
+Produtos de lavanderia: amaciante, alvejante, tira-manchas, sabão
+Clima na primavera: brisa, orvalho, calor, chuva
+
+Formas de artesanato: cerâmica, macramê, patchwork, marchetaria
+Sinais de frio no campo: geada, neblina, orvalho, cerração
+Legumes para conserva: pepininho, cebolinha, cenoura, couve-flor
+Ações de escritório: agendar, arquivar, protocolar, digitar
+
+Cozinha de restaurante: chapa, fritadeira, caldeirão, forno a gás
+Frutas do cerrado: pequi, cagaita, araticum, mangaba
+Palavras de intervalo: pausa, recreio, descanso, folga
+Peças de patins: rodas, bota, freio, rolamentos
+
+Serviços dos correios: postagem, entrega, rastreio, retirada
+Caminhos na mata: trilha, atalho, vereda, carreador
+Comidas da padaria: sonho, broinha, pão doce, rocambole
+Móveis de sala: estante, sofá, painel, rack
+
+Enfeites da mesa: arranjo, castiçal, vaso, trilho
+Utensílios de irrigação: mangueira, aspersor, gotejador, regador
+Veículos do turismo: ônibus, trem, barco, teleférico
+Artigos de penteadeira: pente, escova, espelho, porta-joias
+
+Leites por tratamento: pasteurizado, esterilizado, em pó, condensado
+Procedimentos de costura: alinhavo, chuleado, arremate, franzido
+Árvores de parque: figueira, paineira, sibipiruna, ipê
+Partes da rua: sarjeta, calçada, meio-fio, leito
+
+Estruturas do jardim: caramanchão, pergolado, treliça, floreira
+Animais que migram: andorinha, baleia, monarca, cegonha
+Organização de notas: fichas, abas, índice, marcadores
+Feitos com polvilho: beiju, biscoito frito, pão de queijo, sequilho
+
+Petiscos para dividir: azeitona, amendoim, torrada, torresmo
+Tipos de manta: crochê, fleece, chenile, flanela
+Partes do sistema urinário: rim, ureter, bexiga, uretra
+Locais para exercício: academia, quadra, piscina, velódromo
+
+Gestos de vizinhança: conversa, visita, cumprimento, ajuda
+Alimentos ricos em amido: mandioca, batata, cará, inhame
+Peças de flauta: embocadura, corpo, pé, chave
+Ações de pintar: lixar, selar, pintar, envernizar
+
+Fenômenos no inverno: geada, granizo, neve, sincelo
+Materiais de cadeira: vime, ratã, metal, madeira
+Mercado de peixe: peixeiro, balança, bancada, pescado
+Naipes do baralho: copas, ouros, paus, espadas
+
+Cargos de hotel: camareira, recepcionista, mensageiro, governanta
+Flores para chá: camomila, hibisco, lavanda, jasmim
+Peças de cabide: gancho, barra, ombros, presilha
+Registros de escola: boletim, histórico, diário, certificado
+
+Aves com bico longo: tuiuiú, garça, colhereiro, íbis
+Guias de viagem: roteiro, folheto, mapa, guia
+Comidas envoltas em massa: pastel, rissole, esfiha, empanada
+Peças de vestuário esportivo: agasalho, regata, calção, meião
+
+Cozinha para medir: balança, jarra medidora, xícara, colher
+Animais de casco fendido: cabra, ovelha, porco, veado
+Acessos de prédio: saguão, hall, portaria, recepção
+Itens de patinação: capacete, cotoveleira, joelheira, munhequeira
+
+Ações de banho: ensaboar, enxaguar, secar, esfregar
+Brinquedos de montar: blocos, engrenagens, cubos, encaixes
+Variedades de alface: lisa, crespa, romana, americana
+Equipamento de mochila: fivela, alça, fecho, bolso
+
+Bichos de cachoeira: libélula, lambari, rã, lontra
+Fechos de bolsa: ímã, botão, zíper, fecho de giro
+Pratos de festa junina: canjica, pamonha, cuscuz, bolo de milho
+Ferramentas de revisão: rascunho, dicionário, corretor, glossário
+
+Descanso em viagem: pousada, albergue, hotel, chalé
+Misturas de sementes: chia, linhaça, gergelim, girassol
+Peças para calçar: meia, palmilha, cadarço, calçadeira
+Vendas no varejo: liquidação, bazar, queima, oferta
+
+Achados no rio: seixo, galho, folhagem, lodo
+Cuidados faciais: limpeza, esfoliação, hidratação, proteção
+Frutas com gomos: laranja, tangerina, limão, toranja
+Materiais de mala: policarbonato, lona, nylon, couro
+
+Marcas na pista: faixa, seta, zebrado, linha de bordo
+Brincadeiras em movimento: pega-pega, amarelinha, pula-corda, cabo de guerra
+Partes da folha: nervura, pecíolo, limbo, bainha
+Feitos com mandioca: farofa, tapioca, beiju, pirão
+
+Espaços rurais de plantio: lavoura, roçado, pomar, horta
+Tipos de teclado: mecânico, de membrana, ergonômico, numérico
+Artigos de festa: convite, balão, fitilho, lembrancinha
+Adoçantes naturais: mel, melado, estévia, agave
+
+Planetas rochosos: Mercúrio, Vênus, Terra, Marte
+Frutas cítricas: laranja, limão, tangerina, lima
+Instrumentos de arco: violino, viola, violoncelo, contrabaixo
+Verbos de salto: pular, saltar, quicar, pinotear
+
+Fases da Lua: nova, crescente, cheia, minguante
+Ferramentas de corte: serrote, tesoura, estilete, cortador
+Capitais do Nordeste: Recife, Salvador, Fortaleza, Aracaju
+Rimas com janela: panela, canela, tigela, fivela
+
+Gases da atmosfera: nitrogênio, oxigênio, argônio, hélio
+Doces de festa: brigadeiro, beijinho, cajuzinho, casadinho
+Figuras de quatro lados: quadrado, retângulo, losango, trapézio
+Sons de cães: latido, rosnado, ganido, uivo
+
+Partes da flor: pétala, sépala, estame, pistilo
+Tons de azul: cobalto, turquesa, anil, índigo
+Jogos de adivinhação: mímica, senha, charada, quem sou eu
+Rimas com portão: botão, melão, sabão, balão
+
+Camadas da Terra: crosta, manto, núcleo externo, núcleo interno
+Danças de salão: tango, bolero, valsa, rumba
+Ferramentas de medição: trena, régua, esquadro, paquímetro
+Sentimentos de perda: saudade, pesar, luto, tristeza
+
+Fenômenos e objetos celestes: cometa, asteroide, meteoro, nebulosa
+Tipos de calçado: chinelo, sandália, tamanco, sapatilha
+Diminutivos em inho: livrinho, copinho, gatinho, potinho
+Pães de Portugal: broa de milho, pão de Mafra, pão alentejano, bolo do caco
+
+Ossos do membro inferior: fêmur, tíbia, fíbula, patela
+Materiais cerâmicos: porcelana, faiança, terracota, grés
+Jogos de tabuleiro: xadrez, damas, gamão, ludo
+Verbos de subida: subir, ascender, içar, erguer
+
+Sentidos do corpo: visão, audição, olfato, paladar
+Cordas dedilhadas: violão, ukulele, harpa, cavaquinho
+Aves do litoral: gaivota, fragata, atobá, trinta-réis
+Rimas com pente: dente, lente, gente, mente
+
+Grupos de vertebrados: mamíferos, aves, répteis, anfíbios
+Tons de vermelho: carmim, escarlate, grená, rubi
+Utensílios de costura: dedal, alfinete, agulha, bastidor
+Verbos de giro: girar, rodar, rodopiar, piruetar
+
+Mudanças de estado: fusão, evaporação, condensação, sublimação
+Danças do Nordeste: frevo, maracatu, xaxado, coco
+Derivados do leite: requeijão, iogurte, coalhada, manteiga
+Rimas com cozinha: espinha, farinha, vizinha, galinha
+
+Unidades de tempo: segundo, minuto, hora, semana
+Ilhas de Cabo Verde: Santiago, Fogo, Brava, Sal
+Ruídos metálicos: tinido, clangor, tilintar, retinir
+Técnicas de pintura: aquarela, guache, afresco, têmpera
+
+Pontas da bússola: norte, sul, leste, oeste
+Nomes de dedos: polegar, indicador, anelar, mindinho
+Massas recheadas: ravióli, capeletti, tortelíni, agnolote
+Qualidades de tecidos: macio, áspero, acetinado, felpudo
+
+Medidas de massa: grama, miligrama, quilo, tonelada
+Figuras de linguagem: metáfora, ironia, hipérbole, eufemismo
+Peças de um violão: traste, tarraxa, cavalete, roseta
+Reações de surpresa: espanto, susto, pasmo, assombro
+
+Unidades em litros: litro, mililitro, centilitro, decilitro
+Enfeites de cabelo: tiara, grampo, presilha, fivela
+Ritmos do Caribe: merengue, salsa, mambo, calipso
+Rimas com riso: aviso, piso, liso, improviso
+
+Meses com trinta dias: abril, junho, setembro, novembro
+Peças de iluminação: lâmpada, luminária, abajur, arandela
+Encontros com BR: brisa, breve, brinco, bronze
+Bolos brasileiros: bolo de rolo, bolo de fubá, bolo de aipim, bolo de milho
+
+Nomes de polígonos: triângulo, pentágono, hexágono, octógono
+Barulhos repentinos: estalo, estampido, estrondo, baque
+Ofícios de madeira: carpinteiro, marceneiro, tanoeiro, entalhador
+Frutas de casca grossa: abacaxi, jaca, melancia, cupuaçu
+
+Quadrados perfeitos: quatro, nove, dezesseis, vinte e cinco
+Materiais para desenhar: grafite, carvão, lápis de cor, giz pastel
+Sentimentos de apreensão: receio, temor, inquietação, aflição
+Objetos que boiam: rolha, boia, flutuador, jangada
+
+Tipos de voz coral: soprano, contralto, tenor, baixo
+Pedras de construção: granito, mármore, ardósia, quartzito
+Sufixo em mente: claramente, raramente, calmamente, livremente
+Cidades históricas mineiras: Ouro Preto, Mariana, Sabará, Tiradentes
+
+Sons de aves: canto, gorjeio, chilreio, grasnado
+Relevos submarinos: talude, dorsal, fossa, planície
+Bolinhos salgados: coxinha, quibe, croquete, rissole
+Compostos com guarda: guarda-chuva, guarda-sol, guarda-roupa, guarda-louça
+
+Organismos que fazem fotossíntese: capim, musgo, samambaia, alga verde
+Itens de papelaria: envelope, etiqueta, fichário, caderno
+Adjetivos de alegria: alegre, feliz, contente, radiante
+Rimas com calor: flor, cor, tambor, valor
+
+Recipientes para flores: vaso, floreira, jardineira, cachepô
+Grandes rios brasileiros: Amazonas, São Francisco, Tocantins, Araguaia
+Formas do pretérito: falei, correu, partimos, sorriram
+Peças de dominó: duplo zero, duplo três, duplo cinco, duplo seis
+
+Pontos entre cardeais: nordeste, noroeste, sudeste, sudoeste
+Sementes culinárias: gergelim, linhaça, chia, papoula
+Ferramentas de aperto: chave de boca, chave inglesa, chave Allen, torquímetro
+Rimas com feijão: mamão, fogão, pavão, colchão
+
+Elementos do clima: temperatura, umidade, vento, pressão
+Formatos de unha: quadrada, redonda, oval, amendoada
+Travessias a pé: caminhada, marcha, passeio, trilha
+Folguedos populares: bumba meu boi, cavalo-marinho, fandango, ciranda
+
+Grandezas elétricas: tensão, corrente, resistência, potência
+Técnicas de gravura: xilogravura, litografia, serigrafia, linoleogravura
+Peixes de rio: dourado, pacu, pintado, lambari
+Rimas com estrada: escada, camada, calçada, almofada
+
+Instrumentos de teclas: piano, órgão, cravo, acordeão
+Partes da encadernação: capa, lombada, miolo, guarda
+Estágios da borboleta: ovo, lagarta, crisálida, borboleta
+Verbos de desvio: contornar, desviar, esquivar, driblar
+
+Gêneros de nuvens: nimbostratus, cumulonimbus, cirrus, stratus
+Frutas vermelhas: morango, framboesa, amora, groselha
+Peças de relógio: ponteiro, mostrador, coroa, engrenagem
+Verbos com re: reler, reabrir, refazer, recontar
+
+Elementos de um vulcão: cratera, chaminé, cone, magma
+Doces de colher: curau, arroz-doce, canjica, sagu
+Sons de água: borbulho, marulho, murmúrio, respingo
+Tipos de papel: sulfite, cartolina, crepom, vegetal
+
+Medidas de comprimento: milímetro, centímetro, metro, quilômetro
+Posições no vôlei: levantador, líbero, central, oposto
+Ingredientes de salada: alface, rúcula, agrião, escarola
+Rimas com moinho: ninho, caminho, carinho, espinho
+
+Elementos da partitura: clave de sol, clave de fá, clave de dó, pentagrama
+Folhas perfumadas: manjericão, hortelã, louro, alecrim
+Termos de subtração: minuendo, subtraendo, diferença, menos
+Rochas vulcânicas: basalto, obsidiana, pedra-pomes, riolito
+
+Corpos geométricos comuns: cubo, esfera, cilindro, pirâmide
+Ingredientes da moqueca: peixe, cebola, pimentão, tomate
+Verbos de queda: cair, tombar, despencar, desabar
+Rimas com beleza: certeza, leveza, firmeza, clareza
+
+Cidades do sul brasileiro: Curitiba, Pelotas, Blumenau, Londrina
+Tons de verde: musgo, oliva, esmeralda, pistache
+Objetos de escrita antiga: pena, tinteiro, cálamo, pergaminho
+Alimentos fermentados: kefir, kimchi, kombucha, chucrute
+
+Peças de bicicleta: guidão, selim, pedal, catraca
+Rimas com calçada: risada, goiabada, pitada, empada
+Gelados brasileiros: sacolé, picolé, sorvete, raspadinha
+Palavras com auto: autoestima, autobiografia, autocuidado, autocrítica
+
+Sons de felinos: miado, ronronar, rugido, bufada
+Tipos de mapa: satélite, relevo, rodoviário, hidrográfico
+Pontos de costura: alinhavo, pesponto, ponto atrás, ponto caseado
+Rimas com mel: anel, papel, pincel, pastel
+
+Produtos da mandioca: polvilho, tapioca, tucupi, farinha d'água
+Pássaros de canto: sabiá, canário, curió, trinca-ferro
+Pedras para esculpir: alabastro, mármore, esteatita, arenito
+Verbos com des: desfazer, descascar, desmontar, desatar
+
+Tons de amarelo: ouro, âmbar, mostarda, açafrão
+Verbos de deslize: deslizar, escorregar, derrapar, patinar
+Tipos de quebra-cabeça: tangram, nonograma, labirinto, sudoku
+Mídias de som gravado: fita cassete, disco de vinil, CD, fita de rolo
+
+Planetas com anéis: Júpiter, Saturno, Urano, Netuno
+Dinâmicas da música: piano, forte, pianíssimo, fortíssimo
+Finais em dor: corredor, ventilador, secador, aspirador
+Utensílios para servir: concha, travessa, sopeira, molheira
+
+Ramos da biologia: zoologia, botânica, ecologia, genética
+Tipos de fio: lã, algodão, náilon, seda
+Brincadeiras de pular: amarelinha, pula-corda, elástico, pula-sela
+Rimas com raiz: giz, verniz, nariz, chafariz
+
+Estados sem litoral: Goiás, Tocantins, Rondônia, Minas Gerais
+Doçaria portuguesa: pastel de nata, pão de ló, ovos moles, queijada
+Fechos de roupa: zíper, velcro, botão, colchete
+Estilos de natação: crawl, costas, peito, borboleta
+
+Elementos do desfile carnavalesco: alegoria, bateria, comissão, estandarte
+Observação do céu: telescópio, binóculo, planetário, carta celeste
+Inícios com FL: florido, flanela, flauta, flutuar
+Materiais de embalagem: papelão, celofane, plástico-bolha, ráfia
+
+Ritmos de carnaval: samba, marchinha, frevo, axé
+Dobras de origami: vale, montanha, sanfona, invertida
+Frações por extenso: meio, terço, quarto, quinto
+Alimentos de casca roxa: berinjela, jabuticaba, ameixa, uva roxa
+
+Capitais do Sudeste: Vitória, Belo Horizonte, São Paulo, Rio de Janeiro
+Texturas de superfícies: lisa, rugosa, porosa, ondulada
+Prefixos de negação: incapaz, injusto, imoral, irregular
+Acompanhamentos de churrasco: farofa, vinagrete, pão de alho, salada
+
+Grãos para sopas: ervilha, lentilha, feijão, grão-de-bico
+Instrumentos de percussão: pandeiro, tantã, surdo, repinique
+Esportes com rede: tênis, badminton, vôlei, peteca
+Rimas com torrada: limonada, açucarada, garfada, colherada
+
+Partes de uma folha: pecíolo, limbo, nervura, margem
+Arte com tecido: bordado, tapeçaria, crochê, renda
+Verbos de passagem: cruzar, atravessar, transpor, passar
+Rimas com chapéu: céu, véu, troféu, escarcéu
+
+Sinais da respiração: suspiro, sopro, bocejo, arfada
+Tipos de ângulo: agudo, reto, obtuso, raso
+Ferramentas de pedreiro: prumo, desempenadeira, colher, nível
+Sobremesas geladas: mousse, pavê, sorvete, semifredo
+
+Palavras com NH: sonho, banho, lenha, punho
+Arquipélagos do Atlântico: Açores, Madeira, Canárias, Berlengas
+Produtos da abelha: mel, cera, própolis, geleia real
+Instrumentos com palheta: oboé, fagote, clarinete, saxofone
+
+Insetos que saltam: pulga, grilo, gafanhoto, cigarrinha
+Cidades de Santa Catarina: Joinville, Lages, Criciúma, Chapecó
+Objetos de impressão: carimbo, matriz, clichê, prelo
+Rimas com lago: afago, estrago, vago, trago
+
+Capitais africanas lusófonas: Luanda, Maputo, Praia, Bissau
+Apetrechos para tecer: tear, pente, urdideira, lançadeira
+Tipos de banana: prata, nanica, maçã, ouro
+Adjetivos de espanto: atônito, boquiaberto, pasmado, perplexo
+
+Nomes de direções: direita, esquerda, frente, trás
+Estruturas de pontes: arco, pilar, tabuleiro, tirante
+Variedades de laranja: pera, baía, seleta, lima
+Finais em ção: atenção, canção, vibração, coleção
+
+Fenômenos com gelo: granizo, geada, neve, sincelo
+Tons entre rosa e roxo: magenta, fúcsia, lavanda, malva
+Manobras de skate: ollie, manual, kickflip, heelflip
+Início em cha: chave, chaleira, charme, charco
+
+Emoções diante do novo: curiosidade, entusiasmo, ansiedade, surpresa
+Quitutes baianos: vatapá, caruru, acarajé, abará
+Antigos suportes de música: fita cassete, disco de vinil, rolo de cera, fita de rolo
+Alinhamentos no texto: centralizado, justificado, à esquerda, à direita
+
+Peixes do mar: sardinha, tainha, robalo, linguado
+Elementos do círculo: raio, diâmetro, corda, setor
+Ferramentas de jardim: rastelo, enxada, tesourão, sacho
+Verbos com contra: contrapor, contradizer, contrabalançar, contrariar
+
+Termos de adição: parcela, soma, total, mais
+Pássaros urbanos: pardal, bem-te-vi, rolinha, pombo
+Ruídos de atrito: rangido, raspagem, chiado, guincho
+Artes de palco: balé, ópera, teatro, mímica
+
+Elementos do teatro: cenário, figurino, bastidor, camarim
+Pães achatados: pita, naan, focaccia, tortilha
+Relevos elevados: planalto, chapada, serra, colina
+Rimas com jardim: capim, carmim, cetim, jasmim
+
+Partes de uma célula: membrana, citoplasma, núcleo, ribossomo
+Itens de festa junina: bandeirinha, balão de papel, quadrilha, pescaria
+Peças de telescópio: ocular, espelho, objetiva, tripé
+Prefixo com multi: multicolorido, multimídia, multifocal, multicultural
+
+Animais de casco: cavalo, burro, mula, zebra
+Para assar no forno: assadeira, refratário, ramequim, tabuleiro
+Compassos pela contagem: binário, ternário, quaternário, quinário
+Rimas com cidade: saudade, metade, vontade, novidade
+
+Medidas de área: hectare, acre, metro quadrado, alqueire
+Tecidos encorpados: juta, lona, brim, sarja
+Palavras com LH: telha, folha, orelha, baralho
+Modalidades sobre rodas: ciclismo, patinação, automobilismo, skate
+
+Capitais da região Norte: Manaus, Belém, Macapá, Boa Vista
+Termos da divisão: dividendo, divisor, quociente, resto
+Sabores de pipoca: caramelada, amanteigada, salgada, apimentada
+Escritas com dígrafo RR: jarra, serrote, barro, torresmo
+
+Partes de plantas: raiz, caule, folha, flor
+Vertentes do samba: samba-enredo, samba de roda, partido-alto, samba-canção
+Palavras com som de CH: chuva, chaminé, enxada, xale
+Rimas com calorão: verão, trovão, porão, portão
+
+Frutas amazônicas: açaí, bacuri, camu-camu, araçá-boi
+Utensílios para café: coador, filtro, chaleira, moedor
+Verbos de aproximação: chegar, aproximar, achegar, acercar
+Partes do teclado: espaço, enter, shift, tab
+
+Roupas do inverno: casaco, suéter, cachecol, sobretudo
+Conjuntos de números: naturais, inteiros, racionais, irracionais
+Partes de uma canção: estrofe, refrão, ponte, introdução
+Sons de desaprovação: resmungo, tsc, muxoxo, vaia
+
+Etapas do pão: mistura, sova, fermentação, assamento
+Palavras com til: lã, rã, ímã, avelã
+Cursos de água: rio, riacho, córrego, ribeirão
+Rimas com telhado: teclado, bordado, mercado, cuidado
+
+Prefixo com micro: microchip, microfilme, microclima, microscópio
+Nomes de árvores: ipê, cedro, jacarandá, flamboyant
+Jogos com cartas: truco, buraco, paciência, canastra
+Termos de multiplicação: fator, multiplicando, multiplicador, produto
+
+Serras do Brasil: Mantiqueira, Mar, Espinhaço, Canastra
+Instrumentos de metal: trompete, trombone, tuba, trompa
+Sons da garganta: pigarro, tosse, soluço, gargalhada
+Doces de coco: cocada, beijinho, maria-mole, bala de coco
+
+Brincadeiras de perseguir: pega-pega, mãe da rua, pega-gelo, pega-corrente
+Estações do ano: primavera, verão, outono, inverno
+Materiais de sapato: couro, borracha, camurça, cortiça
+Rimas com brasa: casa, asa, arrasa, vaza
+
+Polígonos acima de cinco: hexágono, heptágono, octógono, eneágono
+Itens para esfregar: bucha, esponja, escovão, palha de aço
+Escrita com QU: quase, queijo, quieto, quarto
+Passos da fotografia: enquadrar, focar, disparar, revelar
+
+Dígrafos do português: ch, lh, nh, rr
+Partes da orelha: tímpano, cóclea, martelo, bigorna
+Componentes de geladeira: compressor, evaporador, termostato, condensador
+Sabores de pizza: muçarela, calabresa, portuguesa, marguerita
+
+Verbos de saída: sair, partir, retirar-se, ir embora
+Plantas de aquário: elódea, anúbia, valisnéria, cabomba
+Números para ordenar: primeiro, segundo, terceiro, quarto
+Tons de branco: pérola, marfim, gelo, neve
+
+Classificação de retas: paralelas, concorrentes, coincidentes, reversas
+Termos de tecelagem: urdume, ourela, pente, liço
+Pratos com milho: pamonha, canjica, polenta, curau
+Começam com TR: trilho, trevo, troca, trunfo
+
+Movimentos da Terra: rotação, translação, precessão, nutação
+Ferramentas de acabamento: lixa, plaina, grosa, lima
+Adereços de carnaval: confete, serpentina, máscara, fantasia
+Sentimentos de tensão: nervosismo, angústia, preocupação, apreensão
+
+Sons do vento: assobio, silvo, sibilo, zunido
+Variedades de pimenta: biquinho, malagueta, dedo-de-moça, cumari
+Peças de louça: xícara, pires, prato, caneca
+Compostos com porta: porta-lápis, porta-malas, porta-moedas, porta-joias
+
+Frutas com caroço: pêssego, nectarina, manga, damasco
+Formatos de massa: penne, fusilli, espaguete, talharim
+Notas musicais naturais: dó, ré, mi, fá
+Peças de máquina fotográfica: lente, obturador, diafragma, visor
+
+Modos de locomoção animal: voo, corrida, rastejo, nado
+Termos de artes visuais: desenho, colagem, escultura, pintura
+Prefixo com super: supermercado, superlotação, superprodução, superpotência
+Objetos de palha: balaio, esteira, peneira, chapéu
+
+Formatos de lançamento musical: single, EP, álbum, coletânea
+Técnicas de construção: adobe, taipa, pau a pique, cob
+Rimas com toalha: palha, malha, medalha, falha
+Partes de uma semente: casca, embrião, cotilédone, endosperma
+
+Adjetivos de calma: sereno, tranquilo, sossegado, relaxado
+Cidades do litoral português: Cascais, Nazaré, Peniche, Lagos
+Itens para trilha: cantil, bota, mochila, bastão
+Operações matemáticas básicas: adição, subtração, divisão, multiplicação
+
+Arte em livros: ilustração, encadernação, diagramação, composição
+Aves que não voam: avestruz, ema, kiwi, pinguim
+Unidades de energia: joule, caloria, quilocaloria, quilowatt-hora
+Rimas com altura: costura, moldura, fritura, doçura
+
+Peças de uma bateria: bumbo, caixa, prato, tom
+Formatos de biscoito: rosquinha, palito, estrela, coração
+Cidades do interior paulista: Campinas, Itu, Taubaté, Sorocaba
+Rimas com pilha: ilha, trilha, ervilha, cartilha
+
+Rochas que guardam fósseis: arenito, calcário, folhelho, siltito
+Peças de fantasia: máscara, peruca, capa, coroa
+Ferramentas de desenho: compasso, transferidor, régua T, escalímetro
+Início em ple: pleito, pleno, plebe, pleura
+
+Potências e raízes: quadrado, cubo, raiz quadrada, raiz cúbica
+Componentes de um pincel: cabo, virola, cerdas, ponta
+Pratos com arroz: risoto, carreteiro, galinhada, baião de dois
+Verbos de oscilação: balançar, oscilar, gingar, bambolear
+
+Roedores do Brasil: capivara, preá, cutia, paca
+Formas de preparar ovos: mexido, cozido, poché, frito
+Tipos de engrenagem: cônica, helicoidal, hipoide, planetária
+Final em ista: paisagista, dentista, ciclista, pianista
+
+Unidades de informação: byte, quilobyte, megabyte, gigabyte
+Brinquedos de parque: gangorra, balanço, escorregador, gira-gira
+Formas de despedida: acenar, dar tchau, mandar beijo, dizer adeus
+Rimas com chinelo: novelo, castelo, martelo, caramelo
+
+Cidades do litoral nordestino: Maceió, Natal, Ilhéus, Tamandaré
+Objetos para acender chama: pederneira, fósforo, isqueiro, acendedor
+Atividades na piscina: hidroginástica, polo aquático, natação, mergulho
+Tons de roxo: lavanda, alfazema, glicínia, violeta
+
+Materiais de vedação: silicone, borracha, cortiça, espuma
+Doces em porções: bombom, pirulito, trufa, bala
+Rimas com formiga: amiga, fadiga, cantiga, barriga
+Animais que põem ovos: tartaruga, pato, avestruz, jacaré
+
+Enfeites na arquitetura: friso, cornija, rosácea, azulejo
+Intervalos musicais: terça, sexta, sétima, oitava
+Cortes de tecido: retalho, tira, viés, nesga
+Verbos com trans: transcrever, transportar, transmitir, transbordar
+
+Áreas de uma estação: plataforma, bilheteria, saguão, sala de espera
+Itens de um baralho: ás, valete, dama, rei
+Tipos de manga: Palmer, Ubá, espada, rosa
+Rimas com mato: gato, sapato, retrato, prato
+
+Vegetais de raiz: cenoura, beterraba, nabo, rabanete
+Luzes antes da lâmpada: vela, lamparina, lampião, candeia
+Adjetivos ligados à vaidade: orgulhoso, vaidoso, convencido, presunçoso
+Peças de xadrez: peão, rainha, cavalo, torre
+
+Nomes de satélites: Lua, Europa, Titã, Fobos
+Tipos de saia: godê, plissada, evasê, envelope
+Instrumentos da capoeira: berimbau, atabaque, pandeiro, agogô
+Rimas com portaria: padaria, livraria, papelaria, sorveteria
+
+Sons de animais de fazenda: mugido, balido, relincho, grunhido
+Formas de guardar fotos: álbum, porta-retrato, fotolivro, fototeca
+Pontos de crochê: correntinha, baixíssimo, baixo, alto
+Medidas de frequência: hertz, quilohertz, megahertz, gigahertz
+
+Partes do esqueleto: crânio, costela, clavícula, escápula
+Doces em pedaços: cocada, rapadura, pé de moleque, marmelada
+Técnicas de instrumentos de corda: pizzicato, glissando, vibrato, harmônico
+Palavras com prefixo sub: subsolo, submerso, subtítulo, subgrupo
+
+Fenômenos de visibilidade: neblina, cerração, névoa, bruma
+Pratos à mesa: fundo, raso, de sobremesa, de pão
+Peças de fixação: arruela, bucha, porca, parafuso
+Cantos da casa: varanda, corredor, despensa, lavanderia
+
+Anfíbios conhecidos: sapo, rã, perereca, salamandra
+Sinais de pontuação: vírgula, travessão, aspas, reticências
+Danças aos pares: soltinho, zouk, bachata, vanerão
+Rimas com poeira: cadeira, ladeira, bandeira, torneira
+
+Metais condutores de eletricidade: cobre, alumínio, prata, ouro
+Nomes de nós: nó direito, nó cego, lais de guia, nó em oito
+Numerais terminados em ze: onze, doze, treze, quinze
+Instrumentos do forró: sanfona, triângulo, zabumba, pandeiro
+
+Temperos frescos: coentro, salsa, cebolinha, sálvia
+Utensílios para legumes: descascador, mandolina, fatiador, boleador
+Sons agudos: guincho, chiado, piado, assovio
+Conceitos de fração: numerador, denominador, imprópria, equivalente
+
+Formas da energia: elétrica, térmica, química, luminosa
+Rios do Norte: Solimões, Negro, Juruá, Purus
+Estados de ânimo: euforia, apatia, desalento, empolgação
+Rimas com presente: semente, corrente, nascente, poente
+
+Pinturas pelo tema: paisagem, retrato, autorretrato, natureza morta
+Onomatopeias de bichos: miau, au-au, mé, cocoricó
+Peças de um fogão: forno, queimador, grelha, acendedor
+Múltiplos de dez: dez, vinte, quarenta, oitenta
+
+Especiarias aromáticas: canela, cúrcuma, gengibre, alcaçuz
+Materiais transparentes: vidro, acrílico, cristal, celofane
+Peças de um guarda-chuva: haste, varetas, empunhadura, tecido
+Verbos de deslocamento: mover, levar, deslocar, transferir
+
+Figuras com lados retos: quadrado, pentágono, hexágono, decágono
+Rimas com sereno: terreno, pequeno, moreno, aceno
+Capitais do Centro-Oeste: Goiânia, Cuiabá, Campo Grande, Brasília
+Movimentos de abertura: abrir, escancarar, entreabrir, destrancar
+
+Técnicas com argila: modelagem, torno, placa, rolinho
+Suportes de áudio: vinil, fita, áudio digital, cilindro
+Prefixo de posição: entrelinha, entressafra, entreposto, entremeio
+Sensações da pele: arrepio, coceira, formigamento, cócega
+
+Brinquedos de papel: dobradura, catavento, pipa, barquinho
+Moluscos do mar: polvo, lula, ostra, mexilhão
+Unidades de contagem: meia dúzia, dúzia, dezena, centena
+Rimas com gaveta: caneta, bicicleta, borboleta, careta
+
+Unidades de duração longa: década, século, milênio, biênio
+Ferramentas de fixação: grampeador, rebitador, pregador, sargento
+Áreas de um teatro: coxia, boca de cena, proscênio, fosso
+Verbos de retorno: voltar, retornar, regressar, recuar
+
+Instrumentos de som grave: contrabaixo, tuba, fagote, bumbo
+Fibras vegetais têxteis: linho, cânhamo, sisal, rami
+Municípios da ilha da Madeira: Funchal, Machico, Santana, Ponta do Sol
+Começam com GL: globo, glória, glacê, glicose
+
+Sensações de temperatura: frio, morno, quente, gelado
+Ações para fazer música: dedilhar, percutir, assobiar, solfejar
+Materiais de cestaria: vime, taquara, junco, cipó
+Rimas com tatu: caju, urubu, bambu, chuchu
+
+Tipos de meia: soquete, três quartos, sete oitavos, meia-calça
+Estruturas de tecido: prega, bainha, vinco, babado
+Áreas do aeroporto: saguão, embarque, pista, hangar
+Jogos com peças: dominó, batalha naval, damas, resta um
+
+Lugares do litoral baiano: Trancoso, Caraíva, Itacaré, Cumuruxatiba
+Materiais de desenho seco: carvão, grafite, giz, sanguínea
+Palavras com som de J: jardim, gengibre, jiló, geleira
+Palavras com prefixo semi: semicírculo, semibreve, semifinal, semitom
+
+Elementos de um mosaico: tessela, rejunte, base, argamassa
+Sanduíches de lanchonete: misto quente, bauru, beirute, x-salada
+Nomes de pequenos rios: arroio, regato, riacho, igarapé
+Rimas com anão: galpão, leão, limão, gavião
+
+Sensores de temperatura: termômetro, pirômetro, termopar, termistor
+Jeitos de rir: risadinha, gargalhada, riso preso, risada frouxa
+Encontros com DR: dragão, drible, drama, dreno
+Tipos de estampa: xadrez, poá, listras, floral
+
+Veículos movidos a remo: canoa, caiaque, bote, escaler
+Mapas por assunto: climático, demográfico, topográfico, geológico
+Ervas para chá: camomila, cidreira, erva-doce, capim-limão
+Finais nasais com EM: trem, vem, também, porém
+
+Termos de óptica: foco, lente, prisma, refração
+Itens de aniversário: convite, enfeite, lembrancinha, presente
+Objetos com cabo longo: vassoura, rodo, ancinho, esfregão
+Verbos de voo: voar, planar, pairar, sobrevoar
+
+Variações de azul claro: celeste, ciano, cerúleo, azul-bebê
+Praias cariocas conhecidas: Copacabana, Ipanema, Leblon, Leme
+Nomes de pães: ciabatta, baguete, brioche, bisnaguinha
+Rimas com sentido: ouvido, vestido, ruído, decidido
+
+Árvores de sementes comestíveis: nogueira, amendoeira, castanheira, pecaneira
+Peças que cobrem a canela: coturno, galocha, bota, polaina
+Vozes faladas sem gritar: sussurro, cochicho, murmúrio, cicio
+Nomes de seções musicais: prelúdio, interlúdio, coda, ponte
+
+Períodos de assinatura: mensal, trimestral, semestral, anual
+Esportes com prancha: surfe, bodyboard, windsurfe, snowboard
+Partes do projetor: lente, ventoinha, lâmpada, carcaça
+Encontros com PR: prova, prego, primo, prazo
+
+Elementos do tecido: fio, trama, urdume, ourela
+Formas de massa curta: penne, gravatinha, parafuso, conchinha
+Chegada em viagem: estacionar, pousar, atracar, desembarcar
+Rimas com tarde: alarde, covarde, arde, guarde
+
+Formas de contar histórias: fábula, conto, novela, crônica
+Tons de terra: ocre, terracota, siena, areia
+Ferramentas com dentes: pente, serra, rastelo, garfo
+Rimas com vizinho: pinho, vinho, sozinho, passarinho
+
+Elementos do relógio solar: gnômon, base, sombra, escala
+Tons entre azul e verde: turquesa, água-marinha, petróleo, azul-pavão
+Esportes com raquete: tênis, badminton, squash, padel
+Começam com FRA: frase, frasco, fraco, franja
+
+Teclas de comando: tab, enter, espaço, escape
+Doces à base de fruta: goiabada, bananada, marmelada, pessegada
+Membranas do corpo: pleura, meninge, peritônio, pericárdio
+Rimas com gingado: feriado, teclado, cadeado, azulejado
+
+Países lusófonos no Atlântico: Brasil, Portugal, Angola, Cabo Verde
+Sons escritos de impacto: pá, pum, ploc, tum
+Peças para pôr à mesa: toalha, guardanapo, talher, sousplat
+Ingredientes de pão caseiro: farinha, água, fermento, sal
+
+Andamentos em italiano: largo, adagio, andante, presto
+Divisões do espaço urbano: rua, quadra, lote, bairro
+Relações matemáticas: maior que, igual a, menor que, diferente de
+Palavras com três As: batata, barata, arara, salada
+
+Movimento numa pista: acelerar, frear, derrapar, ultrapassar
+Danças de origem africana: semba, kizomba, kuduro, funaná
+Formatos de azulejo: quadrados, triângulos, hexágonos, retângulos
+Rimas com certeza: nobreza, pobreza, riqueza, frieza
+
+Instrumentos de sopro: flautim, ocarina, gaita, flauta
+Partes de uma janela: batente, caixilho, peitoril, vidro
+Temperos de grão: mostarda, cominho, coentro, pimenta
+Tipos de logradouro: alameda, avenida, travessa, praça
+
+Meios antigos de escrita: tabuinha, papiro, pergaminho, papel
+Porções de terra emersa: continente, ilha, península, istmo
+Verbos escritos com se: lembrar-se, perder-se, sentar-se, deitar-se
+Rimas com metrô: maiô, tricô, judô, robô
+
+Termos de previsão: garoa, nevoeiro, rajada, trovoada
+Relógios de outros tempos: ampulheta, clepsidra, cuco, relógio solar
+Cores do arco-íris: vermelho, laranja, amarelo, verde
+Utensílios de confeitaria: batedor, bico pitanga, espátula, rolo
+
+Figuras de quadrilha junina: balancê, túnel, passeio, caracol
+Ações com moedas: cunhar, poupar, trocar, contar
+Animais com listras: zebra, tigre, suricato, peixe-palhaço
+Rimas com chinês: japonês, português, freguês, mês
+
+Formas de cortar legumes: cubinhos, rodelas, palitos, tiras
+Começam com ES: escola, estrada, escada, escova
+Ramos da física: acústica, óptica, mecânica, termologia
+Tons de preto: ébano, ônix, carvão, azeviche
+
+Pratos com feijão: feijoada, tutu, tropeiro, virado
+Plural em ões: limões, portões, balões, sabões
+Termos de maré: enchente, vazante, preamar, baixamar
+Cidades paulistas sem litoral: Marília, Assis, Araçatuba, Birigui
+
+Brinquedos com cordão: ioiô, bilboquê, pipa, pião
+Sinais das estações: brotação, geada, florada, folhas secas
+Tipos de pincel: redondo, chato, leque, chanfrado
+Rimas com tapete: sabonete, chiclete, foguete, sorvete
+
+Termos de probabilidade: evento, chance, amostra, acaso
+Andamentos do cavalo: passo, trote, galope, marcha
+Formas de papel dobrado: sanfona, leque, avião, barco
+Doces de forno: broinha, pudim, torta, queijadinha
+
+Componentes do sangue: plasma, hemácia, plaqueta, leucócito
+Cidades catarinenses no litoral: Laguna, Imbituba, Itajaí, Garopaba
+Instrumentos da escola de samba: cuíca, tamborim, surdo, chocalho
+Prefixo com pré: pré-escola, pré-estreia, pré-história, pré-moldado
+
+Unidades abaixo de um metro: centímetro, milímetro, decímetro, micrômetro
+Comidas servidas no palito: picolé, espetinho, pirulito, maçã do amor
+Chapas de madeira: compensado, OSB, aglomerado, MDF
+Gêneros de filmes: comédia, drama, animação, documentário
+
+Emoções de bem-estar: alívio, prazer, alegria, satisfação
+Áreas da página: margem, cabeçalho, rodapé, medianiz
+Partes de uma antena: base, mastro, cabo, conector
+Palavras terminadas em AR: lugar, devagar, pomar, colar
+
+Formas de montar um móvel: encaixar, aparafusar, colar, pregar
+Variedades de tangerina: poncã, murcote, clementina, cravo
+Partes do olho: íris, pupila, córnea, cristalino
+Rimas com passeio: correio, recheio, meio, freio
+
+Ligas metálicas: bronze, latão, aço, alpaca
+Termos de orientação terrestre: polo, equador, latitude, longitude
+Notas alteradas: dó sustenido, mi bemol, fá sustenido, si bemol
+Começam com CL: clave, clima, cloro, clube
+
+Jogos de arremesso: boliche, bocha, dardos, argolas
+Tecidos com brilho: cetim, tafetá, lamê, veludo
+Formas de cantar: falsete, a capela, em coro, em uníssono
+Cidades mato-grossenses: Cuiabá, Sinop, Cáceres, Rondonópolis
+
+Bacalhau à moda portuguesa: à Brás, com natas, à Gomes de Sá, à lagareiro
+Naipes de baralho: copas, espadas, ouros, paus
+Anotações do dia a dia: rabisco, rascunho, lembrete, bilhete
+Medidas com prefixo mili: miligrama, milímetro, mililitro, milissegundo
+
+Medidores de fenômenos naturais: sismógrafo, barômetro, pluviômetro, anemômetro
+Pratos em camadas: lasanha, pavê, escondidinho, mil-folhas
+Encontros com GR: gruta, grama, greve, grilo
+Verbos de consentimento: confirmar, concordar, assentir, aprovar
+
+Elementos da página: título, subtítulo, parágrafo, legenda
+Frutas do Cerrado: pequi, baru, mangaba, araticum
+Movimentos na água: remar, velejar, navegar, mergulhar
+Nomes de sinais musicais: sustenido, bemol, bequadro, fermata
+
+Partes de fechadura: cilindro, trinco, lingueta, ferrolho
+Regiões conhecidas de Portugal: Algarve, Alentejo, Minho, Douro
+Tipos de onda: sonora, luminosa, sísmica, marinha
+Rimas com caderno: terno, inverno, moderno, eterno
+
+Embalagens para guardar comida: pote, marmita, saco zip, papel-alumínio
+Modalidades de skate: street, park, vertical, downhill
+Termos de localização: altitude, latitude, longitude, coordenada
+Começam com INTE: inteiro, intenso, interino, inteirar
+
+Processos de formação de rochas: resfriamento, compactação, cimentação, metamorfismo
+Itens de um sapateiro: couro, camurça, sola, cordão
+Verbos de hesitação: titubear, vacilar, hesitar, duvidar
+Rimas com receita: feita, aceita, enfeita, ajeita
+
+Acessórios de áudio: microfone, fone, caixa acústica, amplificador
+Sabores de geleia: amora, damasco, pêssego, pitanga
+Etapas de uma viagem: partida, conexão, escala, chegada
+Figuras que não fecham: reta, semirreta, espiral, hélice
+
+Atividades do circo: malabarismo, equilibrismo, contorção, acrobacia
+Sabores de bolo: cenoura, chocolate, laranja, coco
+Aparelhos para aquecer comida: forno, fogão, micro-ondas, chapa elétrica
+Rimas com garoa: canoa, coroa, pessoa, boa
+
+Coletivos de animais: cardume, alcateia, bando, manada
+Objetos com espelho: penteadeira, retrovisor, caleidoscópio, periscópio
+Tipos de fita: isolante, dupla face, crepe, de cetim
+Palavras iniciadas por des: desânimo, deságue, desordem, desatenção
+
+Pedras de pequeno porte: seixo, cascalho, pedregulho, calhau
+Números de Fibonacci: um, dois, três, cinco
+Itens de um ceramista: torno, forno, esteca, engobe
+Verbos de movimento lento: engatinhar, rastejar, arrastar-se, cambalear
+
+Gêneros musicais do Brasil: choro, bossa nova, sertanejo, pagode
+Locais de varejo: mercearia, farmácia, bazar, sapataria
+Aparelhos que medem tempo: cronômetro, temporizador, relógio, ampulheta
+Rimas com escola: bola, cola, mola, sacola
+
+Guias para se orientar: mapa-múndi, planta, atlas, guia
+Estilos manuais de letra: cursiva, bastão, gótica, itálica
+Formas de misturar: mexer, bater, agitar, chacoalhar
+Doces de banana: bananada, cartola, cuca de banana, bananinha
+
+Palavras com GUE: guepardo, gueixa, foguete, mangueira
+Utensílios com furos: peneira, ralador, coador, escorredor
+Fontes renováveis: solar, eólica, hidráulica, geotérmica
+Partes de uma canoa: proa, popa, casco, banco
+
+Objetos que fazem som: chocalho, matraca, apito, reco-reco
+Avisos escritos: entrada, saída, proibido, aberto
+Frutas pequenas: mirtilo, pitanga, groselha, uvaia
+Palíndromos de uma palavra: arara, mirim, reviver, radar
+
+Advérbios de frequência: sempre, nunca, às vezes, raramente
+Formatos de assadeira: anel, quadrada, inglesa, coração
+Peças costuradas em roupa: bolso, gola, punho, manga
+Fibras têxteis sintéticas: poliéster, elastano, acrílico, náilon
+
+Tipos de solo: arenoso, argiloso, siltoso, humoso
+Cidades mineiras sem acento: Uberaba, Itabira, Nova Lima, Ouro Branco
+Versões de desenho: esboço, croqui, estudo, rascunho
+Verbos com V inicial: varrer, vestir, vender, valer
+
+Sons de água caindo: plim, ploc, chuá, tchibum
+Ingredientes de vela artesanal: pavio, parafina, pigmento, essência
+Percussão de lâminas: xilofone, metalofone, vibrafone, marimba
+Palavras com dois eles: lilás, leal, leilão, leiloar
+
+Líquidos de uma cozinha: óleo, vinagre, melado, caldo
+Começam com sílaba repetida: vovó, mamadeira, cucuruto, xixi
+Frutas de clima frio: mirtilo, pera, ameixa, cereja
+Comidas típicas do Sul: barreado, pinhão, cuca, entrevero
+
+Partes de um livro: capa, índice, prefácio, bibliografia
+Legumes de cor verde: vagem, quiabo, abobrinha, pepino
+Inícios com PAU: pauta, pausa, pauzinho, pauleira
+Reações de contentamento: risada, aplauso, vivas, sorriso
+
+Unidades de corrente: ampere, miliampere, microampere, quiloampere
+Encontros para dançar: baile, matinê, gafieira, forró
+Materiais de bandejas: bambu, madeira, inox, melamina
+Rimas com panela: vela, cela, tela, sequela
+
+Formas com eixo de revolução: cilindro, cone, esfera, toro
+Sobremesas de padaria: sonho, bomba, carolina, mil-folhas
+Cidades do Grande ABC: Santo André, Mauá, Diadema, Ribeirão Pires
+Prefixo com mini: minissaia, minissérie, minimercado, minidicionário
+
+Escrita com SS: passeio, massa, possível, assunto
+Tipos de amarração: laço, nó, volta, engate
+Linhas de um globo: equador, meridiano, trópico, paralelo
+Salgados com massa frita: pastel, coxinha, rissole, bolinho
+
+Ossos do membro superior: úmero, rádio, ulna, metacarpo
+Cidades da Serra Gaúcha: Gramado, Canela, Caxias do Sul, Farroupilha
+Maneiras de preparar batata: purê, frita, gratinada, assada
+Inícios com DO: dominó, domingo, doador, documento
+
+Formas de carvão: vegetal, mineral, ativado, coque
+Tipos de travesseiro: cervical, quadrado, rolo, cunha
+Equipamentos de palco: refletor, pedestal, retorno, mesa de som
+Rimas com pão: mão, chão, cão, vão
+
+Gêneros de texto breve: aviso, bilhete, recado, convite
+Chás de folhas: erva-mate, hortelã, melissa, capim-cidreira
+Peixes com corpo chato: linguado, solha, pregado, raia-viola
+Verbos terminados em uir: atribuir, incluir, instruir, possuir
+
+Partes de uma sanfona: fole, teclado, palheta, correia
+Cores de metal: prateado, dourado, acobreado, bronzeado
+Palavras com dígrafo SC: nascer, crescer, descer, piscina
+Comidas da mesa junina: pé de moleque, paçoca, pamonha, bolo de milho
+
+Veículos com duas rodas: bicicleta, motocicleta, ciclomotor, patinete
+Elementos de um mapa: escala, título, legenda, coordenadas
+Sensações de bem-estar: confiança, conforto, sossego, alívio
+Rimas com luva: chuva, uva, viúva, saúva
+
+Elementos do triângulo retângulo: cateto, hipotenusa, ângulo reto, vértice
+Usos da lã: manta, gorro, cachecol, luva
+Aves que mergulham: biguá, pinguim, atobá, mergulhão
+Inícios com PL: plano, placa, pluma, plural
+
+Comidas que esfarelam: torrada, suspiro, sequilho, paçoca
+Artigos de floricultura: buquê, muda, arranjo, terrário
+Múltiplos e divisores do litro: centilitro, decalitro, hectolitro, quilolitro
+Rimas com espelho: coelho, joelho, vermelho, aparelho
+
+Reações a um imprevisto: surpresa, espanto, susto, incredulidade
+Partes da roda: aro, raio, cubo, pneu
+Aparelhos de áudio portáteis: toca-fitas, rádio de pilha, toca-CD, gravador
+Verbos de plantio: semear, plantar, transplantar, cultivar
+
+Peças de um piano: tecla branca, tecla preta, pedal, martelo
+Pratos de mandioca: bobó, vaca atolada, escondidinho, maniçoba
+Famílias de linhas: reta, curva, quebrada, sinuosa
+Palavras com GUI: guia, guitarra, guirlanda, guizo
+
+Peças de uma caneta: tampa, ponta, carga, clipe
+Formações da costa: baía, enseada, cabo, estuário
+Tons de rosa: salmão, rosê, rosa-chá, rosa-bebê
+Rimas com camelo: gelo, pelo, selo, zelo
+
+Ferramentas de carpintaria: plaina, formão, serrote, arco de pua
+Potências de dois: dois, quatro, oito, dezesseis
+Sentimentos ao falhar: frustração, decepção, vergonha, arrependimento
+Doces típicos mineiros: doce de leite, goiabada, ambrosia, doce de figo
+
+Itens de faxina: bucha, esponja, rodo, pano de chão
+Advérbios de intensidade: muito, pouco, tão, bastante
+Ingredientes de suco roxo: uva, amora, jabuticaba, mirtilo
+Coisas antigas da escola: lousa, tinteiro, cartilha, mata-borrão
+
+Cidades portuguesas do interior: Évora, Viseu, Guarda, Beja
+Verbos de movimento circular: rodear, circundar, rotacionar, orbitar
+Especiarias de sobremesa: baunilha, cravo, canela, noz-moscada
+Rimas com planalto: alto, asfalto, salto, ressalto
+
+Tons de cinza: chumbo, ardósia, grafite, cinza-claro
+Recipientes para água: jarra, moringa, cantil, garrafão
+Termos de edição sonora: corte, montagem, mixagem, equalização
+Palavras com prefixo pós: pós-pago, pós-operatório, pós-graduação, pós-venda
+
+Formas de moradia: casa, apartamento, cabana, chalé
+Atividades em quadra: basquete, futsal, handebol, vôlei
+Fenômenos vistos no céu: aurora, eclipse, arco-íris, halo
+Rimas com penteado: recado, gradeado, gelado, dourado
+
+Formações de caverna: estalactite, estalagmite, coluna, cortina
+Ferramentas de bancada: morsa, lima, sargento, furadeira
+Verbos com som de Z: casar, pisar, pousar, usar
+Alimentos colhidos debaixo da terra: batata, mandioca, cenoura, beterraba
+
+Partes dos dentes: esmalte, dentina, polpa, cemento
+Meios de envio: carta, telegrama, cartão-postal, encomenda
+Tons de vermelho escuro: bordô, vinho, cereja, marsala
+Brincadeiras ao ar livre: queimada, pique-bandeira, amarelinha, peteca
+
+Símbolos matemáticos falados: mais, menos, vezes, dividido por
+Recipientes de barro: quartinha, moringa, botija, pote
+Etapas de um plantio: preparo, semeadura, desbaste, colheita
+Rimas com leveza: natureza, destreza, pureza, esperteza
+
+Parâmetros de uma foto: altura, largura, resolução, proporção
+Ingredientes de sabor ácido: limão, maracujá, vinagre, tamarindo
+Componentes de um navio: convés, popa, proa, leme
+Palavras com final AL: jornal, varal, quintal, avental
+
+Ferramentas que giram: furadeira, politriz, parafusadeira, esmeril
+Sentimentos de melancolia: nostalgia, melancolia, vazio, pesar
+Movimentos de arte: cubismo, surrealismo, futurismo, dadaísmo
+Tipos de gelo na bebida: em cubos, picado, triturado, em esfera
+
+Aves com P inicial: pavão, pardal, pelicano, pintassilgo
+Partes de uma flauta: cabeça, corpo, pé, embocadura
+Itens de mesa infantil: copinho, babador, pratinho, colherinha
+Rimas com canção: refrão, verão, avião, clarão
+
+Modelos de porta: de correr, sanfonada, pivotante, basculante
+Insetos de asas coloridas: borboleta, mariposa, libélula, joaninha
+Elementos de um dado: face, aresta, vértice, pontos
+Molhos com ervas: pesto, chimichurri, gremolata, salsa verde
+
+Famílias de instrumentos musicais: cordofone, aerofone, membranofone, idiofone
+Produtos do cacau: chocolate, nibs, cacau em pó, massa de cacau
+Materiais de arte infantil: giz de cera, canetinha, tinta a dedo, papel colorido
+Rimas com ouvido: unido, polido, caído, doído
+
+Palavras com prefixo anti: antialérgico, antiderrapante, antisséptico, antivírus
+Elementos da mesa de costura: fita métrica, dedal, carretilha, alfinete
+Jogadas de vôlei: saque, manchete, bloqueio, cortada
+Elementos de um mangue: caranguejo, lama, raízes aéreas, maré
+
+Ferramentas manuais de jardim: pá, sacho, enxadão, rastelo
+Movimentos de dança: passo, giro, salto, reverência
+Partes do telefone antigo: disco, monofone, campainha, fio
+Palavras com dígrafo SS: travesseiro, pássaro, osso, bússola
+
+Leguminosas na cozinha: ervilha, fava, lentilha, soja
+Formas de relevo: morro, serra, vale, chapada
+Objetos de armazenar dados: disquete, pendrive, cartão SD, disco rígido
+Rimas com pedaço: terraço, laço, abraço, bagaço
+
+Tipos de pressão: atmosférica, arterial, osmótica, hidrostática
+Tecidos de festa: renda, tule, organza, lamê
+Roupas da cintura para baixo: calça, bermuda, saia, short
+Prefixo com co: coautor, coexistir, cofundador, copiloto
+
+Lugares nas margens do Tejo: Lisboa, Almada, Seixal, Barreiro
+Temperos usados em doces: baunilha, canela, anis, cardamomo
+Partes de uma balança: prato, ponteiro, visor, contrapeso
+Rimas com ligação: estação, emoção, ilusão, animação
+
+Metais preciosos: ouro, prata, platina, paládio
+Formas de escrita manual: itálico, cursivo, bastão, redondo
+Partes de um fone: arco, almofada, plugue, microfone
+Começam com TRA: trapo, trave, trator, trago
+
+Fenômenos ligados à Lua: eclipse lunar, maré, lunação, fases
+Etapas de fazer queijo: coagular, dessorar, prensar, maturar
+Materiais laváveis: silicone, vidro, plástico, inox
+Rimas com ternura: pintura, escultura, mistura, leitura
+
+Dias de fim de mês: vinte e oito, vinte e nove, trinta, trinta e um
+Ações ao desenhar: rabiscar, traçar, sombrear, contornar
+Características do som: altura, duração, intensidade, timbre
+Finais em EZ: vez, xadrez, rapidez, lucidez
+
+Palmeiras do Brasil: buriti, babaçu, carnaúba, juçara
+Ações de ir a pé: andar, caminhar, passear, perambular
+Massas que recebem recheio: tapioca, crepe, panqueca, omelete
+Rimas com estante: distante, constante, elegante, brilhante
+
 Frutas: banana, manga, goiaba, caju
 Cores: azul, verde, roxo, laranja
 Animais da fazenda: vaca, porco, galinha, ovelha
@@ -531,6 +3531,102 @@ Coisas que cheiram bem: perfume, flor, café, bolo
 Coisas que pinicam: espinho, lã, barba, cacto
 ''',
   'inferences': r'''
+# Luana tirou os lençóis do varal quando o céu escureceu de repente. Na sala, deixou as peças ainda úmidas abertas sobre o encosto das cadeiras.
+O que Luana provavelmente esperava que acontecesse lá fora? | que chovesse | que o sol ficasse mais forte, que o portão abrisse, que o caminhão do lixo passasse | tirou os lençóis do varal quando o céu escureceu de repente
+Por que Luana evitou dobrar os lençóis? | para que terminassem de secar | para conferir a estampa, para medir o tamanho, para impedir que soltassem fiapos | deixou as peças ainda úmidas abertas sobre o encosto das cadeiras
+# No balcão da sapataria, um cliente tirou da sacola uma bota com a sola descolada. Antes de sair, anotou no celular a data escrita no canhoto que recebeu.
+O que o cliente provavelmente queria que fizessem com a bota? | que colassem a sola | que encurtassem o cadarço, que trocassem a cor, que alargassem o cano | uma bota com a sola descolada
+Para que a data anotada provavelmente serviria? | para saber quando buscar o calçado | para lembrar quando comprou a sacola, para conferir o horário de abertura, para calcular o preço da passagem | anotou no celular a data escrita no canhoto que recebeu
+# Ao voltar do mercado, Nuno colocou os ovos por cima das latas na sacola. Assim que chegou, levou as compras que estavam frias para a geladeira.
+Por que Nuno deixou os ovos por cima? | para evitar que o peso das latas os quebrasse | para facilitar a abertura das latas, para separar os itens por preço, para proteger o fundo da sacola de ferrugem | colocou os ovos por cima das latas na sacola
+O que Nuno quis evitar ao guardar parte das compras logo? | que os alimentos perecíveis esquentassem | que as embalagens ficassem sem rótulo, que os ovos se misturassem às latas, que a sacola rasgasse no caminho | Assim que chegou, levou as compras que estavam frias para a geladeira
+# No auditório, Cíntia se mudou para a primeira fila depois de franzir os olhos na direção do telão. Em seguida, colocou o celular no silencioso antes de apagar a tela.
+Que dificuldade Cíntia provavelmente tinha no lugar anterior? | enxergar a projeção | ouvir o toque do celular, encontrar a saída, apoiar a bolsa | se mudou para a primeira fila depois de franzir os olhos na direção do telão
+Por que ela silenciou o celular? | para que um toque não interrompesse a apresentação | para aumentar o brilho da tela, para carregar a bateria depressa, para melhorar o sinal de internet | colocou o celular no silencioso
+# No portão, o entregador pediu que Rita segurasse o cachorro antes de abrir. A caixa trazia setas apontando para cima e Rita a carregou mantendo as setas na vertical.
+Por que o entregador fez o pedido antes da abertura do portão? | para evitar que o cachorro saísse | para que o cachorro entrasse na caixa, para que Rita encontrasse as chaves, para que o portão fizesse barulho | pediu que Rita segurasse o cachorro antes de abrir
+Que indicação Rita seguiu ao carregar a caixa? | a de manter o pacote na posição correta | a de abrir a caixa pelo fundo, a de empilhar a caixa com outras, a de guardar a caixa na geladeira | A caixa trazia setas apontando para cima e Rita a carregou mantendo as setas na vertical
+# Caio estendeu uma fita métrica de um batente ao outro antes de encomendar a máquina de lavar. No dia da entrega, enrolou o tapete que cobria a passagem.
+O que Caio queria conferir antes de encomendar a máquina? | se o aparelho passaria pela porta | se o piso estava nivelado, se o cabo alcançaria a tomada, se o tambor caberia na bancada | estendeu uma fita métrica de um batente ao outro antes de encomendar a máquina de lavar
+Por que Caio recolheu o tapete? | para deixar o caminho livre para a entrega | para medir o comprimento do tecido, para estender a peça no varal, para cobrir a máquina nova | enrolou o tapete que cobria a passagem
+# Na plataforma, Júlia virou o bilhete para comparar o número do vagão com o da placa à sua frente. Quando o trem parou, esperou o último passageiro pisar na plataforma para só então entrar.
+O que Júlia procurava identificar? | onde embarcar no trem | o valor da passagem, o nome do maquinista, o destino do trem seguinte | comparar o número do vagão com o da placa à sua frente
+Por que Júlia aguardou antes de entrar no trem? | para dar passagem a quem desembarcava | para esperar a impressão do bilhete, para comprar comida na plataforma, para deixar o trem partir | esperou o último passageiro pisar na plataforma para só então entrar
+# O rascunho de Érica estava cheio de setas ligando trechos soltos. Na folha que entregou à turma, ela imprimiu o mesmo texto com letras maiores que as da primeira versão.
+Para que serviam as setas no rascunho? | para ajudar a organizar a sequência das ideias | para indicar a quantidade de exemplares, para marcar o lugar do grampo, para apontar defeitos na impressora | cheio de setas ligando trechos soltos
+Por que Érica provavelmente aumentou as letras? | para facilitar a leitura pela turma | para reduzir a quantidade de papel, para esconder as margens, para permitir que os alunos recortassem figuras | imprimiu o mesmo texto com letras maiores que as da primeira versão
+# Na feira, Fernando apertou de leve dois abacates e escolheu o mais macio para o jantar. Ao pagar, colocou as moedas na mão da feirante depois de ler a placa que dizia dinheiro trocado.
+Por que Fernando preferiu o abacate mais macio? | porque parecia maduro para comer logo | porque seria mais fácil de plantar, porque demoraria mais a amadurecer, porque tinha uma casca mais grossa | escolheu o mais macio para o jantar
+Que dificuldade Fernando ajudou a evitar no pagamento? | a falta de troco | a falha na balança, a perda do recibo, a falta de sacolas | colocou as moedas na mão da feirante depois de ler a placa que dizia dinheiro trocado
+# Ao sair com o cachorro, Andressa pôs uma garrafinha cheia e uma tigela dobrável na mochila. Antes de fechar o portão, empurrou a tranca até ouvir um estalo.
+Para que Andressa levou a tigela? | para oferecer água ao cachorro no caminho | para recolher folhas pelo caminho, para apoiar a mochila no chão, para guardar a chave do portão | pôs uma garrafinha cheia e uma tigela dobrável na mochila
+O que o estalo indicou a Andressa? | que a tranca tinha se encaixado | que o cachorro tinha voltado, que a garrafa estava vazia, que a tigela tinha aberto | empurrou a tranca até ouvir um estalo
+# A bússola de Rosa apontava uma direção diferente sempre que ela a aproximava do fecho magnético da bolsa. Depois de afastar a bússola e consultar o mapa, ela deixou a estrada asfaltada e seguiu pela linha pontilhada.
+O que provavelmente alterava a indicação da bússola? | a proximidade do ímã | a sombra das árvores, o peso do mapa, a largura da estrada | apontava uma direção diferente sempre que ela a aproximava do fecho magnético da bolsa
+O que a linha pontilhada provavelmente representava no mapa? | um caminho sem asfalto | uma ponte suspensa, o limite de um lago, uma via expressa | ela deixou a estrada asfaltada e seguiu pela linha pontilhada
+# Antes de viajar, Eduardo deixou um bilhete para a vizinha com os dias da semana ao lado do desenho de um regador. Também tirou todos os vasos de perto da beirada da varanda porque a previsão indicava ventania.
+O que Eduardo provavelmente pediu à vizinha? | que molhasse as plantas em dias determinados | que pintasse os vasos, que anotasse a temperatura diariamente, que comprasse uma mesa para a varanda | com os dias da semana ao lado do desenho de um regador
+Por que Eduardo afastou os vasos da beirada? | para reduzir o risco de que caíssem | para melhorar a vista da rua, para secar a tinta do piso, para alcançar as janelas com o regador | tirou todos os vasos de perto da beirada da varanda porque a previsão indicava ventania
+# O técnico viu uma luz vermelha piscando no roteador e pediu que ninguém mexesse nos cabos. Um minuto depois de desligar o aparelho da tomada e ligá-lo de novo, ele tentou abrir um site no computador.
+O que o técnico tentou fazer ao desligar e religar o aparelho? | reiniciar o roteador | trocar a senha da rede, substituir um cabo, baixar o brilho da luz | desligar o aparelho da tomada e ligá-lo de novo
+Por que ele tentou abrir um site no computador? | para testar se a conexão tinha voltado | para apagar arquivos antigos, para imprimir um comprovante, para ajustar o volume das caixas de som | ele tentou abrir um site no computador
+# Guilherme colocou o pão que acabara de tirar do forno sobre uma grade. Em vez de cortar logo o pão fumegante, guardou a faca e foi arrumar a mesa.
+Qual a vantagem de colocar o pão na grade? | deixar o ar passar por baixo | amolecer a casca com água, aquecer a mesa, conservar o calor por mais tempo | colocou o pão que acabara de tirar do forno sobre uma grade
+Em que momento Guilherme pretendia fatiar o pão? | depois de o pão esfriar um pouco | antes de o pão ir ao forno, enquanto a massa ainda crescia, logo ao tirar o pão do forno | Em vez de cortar logo o pão fumegante, guardou a faca e foi arrumar a mesa
+# Ao ver a fila dobrando a esquina, Bruna conferiu se tinha trazido a garrafa de água. Quando o funcionário anunciou que aceitaria o ingresso pelo celular, ela parou de procurar o papel na bolsa.
+O que a fila indicava a Bruna? | que talvez demorasse para entrar | que o endereço estava errado, que a entrada ficava no subsolo, que o evento tinha terminado | a fila dobrando a esquina
+Por que Bruna desistiu de procurar o papel? | porque podia usar uma versão digital | porque encontrou o ingresso no chão, porque decidiu ir embora, porque o evento passou a ser gratuito | o funcionário anunciou que aceitaria o ingresso pelo celular
+# Para montar a estante, Otto espalhou as peças sobre um cobertor e separou os parafusos pelo comprimento. Depois, encostou a estante pronta na parede e ajustou os pés até ela parar de balançar.
+Por que Otto agrupou os parafusos por tamanho? | para achar o tipo certo em cada etapa | para limpar a ferrugem das peças, para combinar a cor dos parafusos, para deixar a estante mais leve | separou os parafusos pelo comprimento
+O que Otto conseguiu corrigir ao mexer nos pés? | a instabilidade da estante | a cor da madeira, a profundidade das prateleiras, a altura do teto | ajustou os pés até ela parar de balançar
+# Mirela enfiou um palito no centro do bolo e o tirou com massa grudada. Depois de mais alguns minutos no forno, fez outro teste e o palito saiu limpo.
+Por que Mirela deixou o bolo no forno após o primeiro teste? | porque o centro ainda estava cru | porque faltava untar a forma, porque a cobertura estava muito doce, porque o bolo já tinha esfriado | o tirou com massa grudada
+O que o resultado do segundo teste indicava? | que o bolo podia sair do forno | que o forno estava desligado desde o início, que era preciso acrescentar farinha à massa, que a forma estava furada | fez outro teste e o palito saiu limpo
+# Ao escolher um presente, Renata perguntou se o recibo tinha o preço impresso. Na saída, guardou o pacote debaixo da capa quando viu as primeiras gotas no chão.
+Por que Renata provavelmente se preocupou com o valor no recibo? | para evitar que quem recebesse o presente soubesse quanto custou | para pedir que o preço fosse aumentado, para escolher o tamanho da capa, para medir o peso do pacote | perguntou se o recibo tinha o preço impresso
+O que Renata quis evitar ao cobrir o pacote? | que o embrulho se molhasse | que o embrulho amassasse dentro da loja, que o recibo sumisse no caixa, que a capa ficasse quente | guardou o pacote debaixo da capa quando viu as primeiras gotas no chão
+# Henrique tirou folhas da grelha no chão quando percebeu uma poça se formando no pátio. Ao ver a água baixar, colocou um capacho seco do lado de dentro da porta.
+O que atrapalhava a passagem da água pela grelha? | o acúmulo de folhas | o desnível no telhado, a falta de um capacho, a pintura recente da porta | tirou folhas da grelha no chão quando percebeu uma poça se formando no pátio
+Para que o capacho seco seria usado? | para enxugar as solas antes de entrar | para tampar a grelha, para secar a parede externa, para manter a porta aberta | colocou um capacho seco do lado de dentro da porta
+# No ensaio, a regente ergueu a mão e ninguém mais cantou. Na segunda tentativa, ela marcou batidas mais espaçadas com os dedos e o coro acompanhou.
+O que significou a mão erguida no primeiro momento? | um sinal para interromper o canto | um pedido para repetir o último verso, uma indicação para cantar mais alto, um convite para trocar de lugar | a regente ergueu a mão e ninguém mais cantou
+Como o ritmo mudou na segunda tentativa? | ficou mais lento | ficou mais rápido, ficou irregular, ficou mais acelerado a cada batida | ela marcou batidas mais espaçadas com os dedos e o coro acompanhou
+# Téo estendeu tiras de jornal sob o banco antes de abrir a lata de tinta. Ao terminar, passou o pincel pela água até ela sair sem cor.
+Para que Téo espalhou o jornal? | para proteger o piso de pingos | para esconder a cor do banco, para marcar a altura do assento, para engrossar a tinta | estendeu tiras de jornal sob o banco antes de abrir a lata de tinta
+Por que ele esperou a água sair sem cor? | para ter certeza de que removeu a tinta do pincel | para confirmar que o banco estava seco, para medir a quantidade de água da torneira, para decidir a cor da próxima demão | passou o pincel pela água até ela sair sem cor
+# No elevador lotado, Paula deu um passo para fora e segurou a porta quando viu a pessoa do fundo se aproximar. Em seguida, entrou de novo e apertou o botão do térreo.
+Por que Paula saiu por um instante? | para abrir espaço para quem ia descer | para buscar algo no corredor, para subir pela escada, para chamar outro elevador | deu um passo para fora e segurou a porta quando viu a pessoa do fundo se aproximar
+Onde Paula pretendia sair do elevador? | no andar ao nível da entrada | no último pavimento, na cobertura, no subsolo | entrou de novo e apertou o botão do térreo
+# No pomar, Laila pôs as goiabas com marcas na casca numa cesta para usar na mesma tarde. Envolveu as frutas restantes em folhas de papel antes de colocá-las lado a lado numa caixa para a viagem.
+O que Laila priorizou ao escolher quais frutas usar naquele dia? | aproveitar primeiro as que estavam machucadas | deixar as mais firmes para comer logo, usar só as de cor mais clara, separar as que vinham da árvore mais alta | pôs as goiabas com marcas na casca numa cesta para usar na mesma tarde
+Para que serviu o papel enrolado nas goiabas da viagem? | para evitar que raspassem umas nas outras | para mudar a cor das cascas, para contar quantas frutas havia no pomar, para descobrir se estavam doces | Envolveu as frutas restantes em folhas de papel antes de colocá-las lado a lado numa caixa
+# Sara marcou um ponto junto a cada cadeira na planta do salão. Na hora de montar a sala, deixou um corredor largo entre a entrada e a primeira fileira.
+O que Sara poderia descobrir contando os pontos na planta? | quantas pessoas poderiam se sentar | a altura das janelas, quantas lâmpadas seriam necessárias, o comprimento de cada parede | marcou um ponto junto a cada cadeira na planta do salão
+Para que servia o corredor deixado por Sara? | para facilitar a circulação | para esconder as primeiras cadeiras, para barrar a entrada de luz, para guardar materiais de limpeza | deixou um corredor largo entre a entrada e a primeira fileira
+# Ao tirar da mochila o pote que costumava levar na vertical, Hugo viu uma mancha de molho no forro. Depois de lavar a mochila, fechou o pote cheio de água e o virou sobre a pia.
+O que explica a mancha no forro da mochila? | o pote deixou escapar parte do conteúdo | a pia molhou a mochila, o forro soltou tinta, o pote bateu na parede | viu uma mancha de molho no forro
+O que Hugo quis verificar sobre a pia? | se o pote fechado vazava | se o forro tinha secado, se a água estava gelada, se o pote cabia no armário | fechou o pote cheio de água e o virou sobre a pia
+# Na quadra, Ivo tirou da mochila um par de tênis com as solas limpas e guardou os que usara na rua. Ao ver uma ponta do cadarço arrastando no chão, ele se abaixou antes de voltar a correr.
+Por que Ivo provavelmente trocou de tênis? | para evitar levar sujeira da rua para a quadra | para experimentar meias novas, para deixar os pés mais quentes, para comparar o peso da mochila | tirou da mochila um par de tênis com as solas limpas e guardou os que usara na rua
+O que Ivo provavelmente fez ao se abaixar? | prendeu a ponta solta para não tropeçar | fez uma marca na linha da quadra, procurou a bola embaixo do banco, limpou uma mancha no chão | Ao ver uma ponta do cadarço arrastando no chão, ele se abaixou antes de voltar a correr
+# Dina levou a câmera para fora assim que viu o sol começar a sumir atrás dos prédios. Encostou o aparelho no muro e só então apertou o botão para fotografar a rua pouco iluminada.
+Que momento do dia Dina queria registrar? | o fim da tarde | o começo da manhã, o nascer do sol, o meio-dia | viu o sol começar a sumir atrás dos prédios
+Por que ela apoiou a câmera? | para diminuir a chance de a foto sair tremida | para clarear a rua com o muro, para fotografar as próprias mãos, para fazer o botão subir | Encostou o aparelho no muro e só então apertou o botão para fotografar a rua pouco iluminada
+# A oficina começava às cinco tanto na terça quanto na quinta, mas Leo só conseguia chegar depois das seis na terça. Ao preencher a ficha, marcou a turma de quinta e pediu uma tesoura emprestada para a primeira aula.
+Por que Leo provavelmente escolheu a turma de quinta? | porque a terça era incompatível com seu horário | porque a turma de terça estava lotada, porque a oficina de quinta era mais barata, porque a ficha só tinha uma opção | mas Leo só conseguia chegar depois das seis na terça
+O que o pedido de Leo sugere sobre o material da primeira aula? | que haveria algo para cortar | que os alunos trabalhariam só com argila, que seria exigida uma régua, que a turma faria apenas exercícios orais | pediu uma tesoura emprestada para a primeira aula
+# Na fruteira, Marta puxou para a frente a caixa que chegara na véspera e pôs atrás a que acabou de receber. Antes de abrir a loja, retirou da bancada as frutas com casca rachada.
+Por que Marta deixou a caixa mais antiga na frente? | para vender primeiro a mercadoria que chegou antes | para esconder as frutas mais maduras, para diminuir o peso da caixa nova, para bloquear a passagem dos clientes | puxou para a frente a caixa que chegara na véspera e pôs atrás a que acabou de receber
+Que critério Marta usou para retirar algumas frutas da bancada? | a presença de danos visíveis | a altura da bancada, a ordem de chegada dos clientes, o formato das caixas | retirou da bancada as frutas com casca rachada
+# No ponto final, Raul subiu no ônibus e passou um pano no assento molhado antes de se acomodar. Quando viu pelo vidro a placa da rua de casa, apertou o botão perto da janela.
+O que Raul quis evitar ao limpar o assento? | ficar com a roupa molhada | esquecer onde sentou, sujar o vidro da janela, errar a rua de casa | passou um pano no assento molhado antes de se acomodar
+Por que Raul apertou o botão? | para sinalizar que queria descer | para acender a luz de leitura, para abrir o vidro da janela, para avisar que perdeu um objeto | Quando viu pelo vidro a placa da rua de casa, apertou o botão perto da janela
+# Enquanto guardava as compras, Ana escreveu a data de abertura na tampa da geleia. Depois, pôs os produtos mais altos no fundo da prateleira e deixou os baixos na frente.
+Em que a anotação vai ajudar Ana? | a saber há quanto tempo o pote está aberto | a recordar o preço da geleia, a medir o tamanho da tampa, a descobrir o sabor da geleia | escreveu a data de abertura na tampa da geleia
+Qual a vantagem da ordem que Ana deu aos produtos? | ver as embalagens menores sem tirar as maiores | diminuir a profundidade da prateleira, deixar todos os potes com a mesma altura, economizar eletricidade na cozinha | pôs os produtos mais altos no fundo da prateleira e deixou os baixos na frente
+# Ao ver o gato se encolher atrás da cortina quando a campainha tocou, Elisa abriu a porta sem chamar o animal. Depois que os visitantes foram embora, colocou a tigela de ração perto do esconderijo e se afastou.
+Por que o gato provavelmente se encolheu atrás da cortina? | porque se assustou com o barulho | porque queria rasgar o tecido, porque a tigela estava cheia, porque o sol brilhava na parede | o gato se encolher atrás da cortina quando a campainha tocou
+Que efeito Elisa esperava ao pôr a tigela perto da cortina? | que o gato se animasse a sair | que os visitantes tocassem a campainha de novo, que a cortina parasse de balançar, que o gato levasse a tigela até a porta | colocou a tigela de ração perto do esconderijo e se afastou
 # Nina vestiu o casaco, pegou o guarda-chuva e olhou para as nuvens escuras pela janela.
 Que tempo Nina espera? | chuva | sol forte, calor, céu limpo | nuvens escuras
 Nina vai sair? | sim | não, ela vai dormir, ela acabou de chegar | vestiu o casaco
@@ -558,8 +3654,85 @@ O jogo terminou? | sim | não, está começando, está no intervalo | apitou o f
 ''',
   'names': r'''
 Ana
+Alice
+Aline
+Amanda
 Beatriz
+Bianca
+Bruna
 Camila
+Carla
+Cecília
+Clara
+Daniela
+Débora
+Diana
+Elisa
+Eloá
+Eva
+Flávia
+Giovana
+Helena
+Inês
+Isabel
+Joana
+Júlia
+Laura
+Lívia
+Luana
+Luísa
+Luna
+Lígia
+Lúcia
+Maia
+Manuela
+Marina
+Marta
+Maya
+Nara
+Nina
+Paula
+Rosa
+André
+Artur
+Bento
+Bruno
+Caio
+César
+Davi
+Diego
+Edgar
+Elias
+Enzo
+Fábio
+Felipe
+Flávio
+Gael
+Hugo
+Ícaro
+Igor
+Isaac
+José
+João
+Jonas
+Jorge
+Júlio
+Leandro
+Léo
+Luan
+Lucas
+Luís
+Mário
+Murilo
+Natan
+Nilo
+Otávio
+Pedro
+Rafael
+Raul
+Renato
+Rui
+Vítor
 Fernanda
 Juliana
 Larissa
@@ -567,18 +3740,122 @@ Mariana
 Patrícia
 Renata
 Vitória
-Bruno
 Carlos
-Diego
 Eduardo
-Felipe
 Gabriel
-João
-Lucas
-Rafael
 Thiago
 ''',
   'sentences': r'''
+O gato / se escondeu / debaixo do sofá.
+A costureira / ajustou a barra / da calça nova.
+A encomenda / que eu esperava / chegou antes do almoço.
+Minha irmã / aprendeu a trocar / o pneu da bicicleta.
+O cheiro / de bolo quentinho / tomou conta da cozinha.
+A janela / do quarto / emperrou com a umidade.
+Quem perdeu / este molho de chaves / pode buscá-lo na portaria.
+O ônibus / que passa na avenida / também atende o bairro vizinho.
+Ninguém percebeu / que a etiqueta / ainda estava na blusa.
+O vendedor / embrulhou a caneca / que escolhi para presente.
+A planta / que você me deu / brotou de novo.
+Toda vez que chove, / a água entra / pela fresta da porta.
+Separei os livros / que quero doar / à biblioteca do bairro.
+O feijão / só ficou macio / depois de mais alguns minutos.
+A cortina / que dá para a rua / precisa de uma lavagem.
+A moça / da banca de flores / guardou um vaso para mim.
+Meu colega / conhece um atalho / que evita a ladeira.
+A panela / é grande demais / para essa boca do fogão.
+O porteiro avisou / que o elevador / já voltou a funcionar.
+A tia da Clara / faz um pudim / que nunca sobra.
+A criança / encostou o rosto / no vidro do ônibus.
+O casal / que mora no térreo / adotou um cachorro pequeno.
+Esse botão / serve para diminuir / o brilho da tela.
+O lanche / que trouxe de casa / está na geladeira.
+Desisti de comprar / a mesa / que não passava pela porta.
+A trilha / termina num mirante / com vista para o vale.
+O sapato / que aperta no calcanhar / ficou no fundo do armário.
+A moça pediu / que eu anotasse / o número do apartamento.
+O lençol / secou mais rápido / do que a toalha.
+Preciso devolver / a furadeira / que peguei emprestada.
+O molho / ficou grosso o bastante / para cobrir a massa.
+O técnico / descobriu por que / a máquina fazia tanto barulho.
+A faixa / que indica a ciclovia / perdeu a cor.
+Tem gente / que prefere comer / a banana ainda firme.
+O vizinho / colocou rodinhas / no pé da estante.
+A senha / que anotei no caderno / já venceu.
+O professor / pediu um exemplo / que coubesse no quadro.
+A loja / onde comprei a mochila / mudou de endereço.
+O banco da praça / ganhou uma camada / de tinta azul.
+Quem fez / esse café / acertou no ponto.
+A carteira / escorregou pelo rasgo / do bolso interno.
+O tapete / que fica na entrada / juntou areia da rua.
+O mecânico / apertou o parafuso / que prendia o guidão.
+Meu pai / sabe de cor / o nome de cada árvore.
+A tampa / não encaixa direito / nesse pote de vidro.
+O abacate / que estava duro ontem / cedeu ao toque.
+Faltou espaço / para pendurar / a última toalha.
+A rua / onde cresci / ainda tem calçada de pedra.
+O filtro / da máquina de lavar / estava cheio de fiapos.
+O cachorro / correu atrás / da própria sombra.
+A chave menor / abre o cadeado / do baú de ferramentas.
+Bastou apertar / a ponta da mola / para soltar o prendedor.
+O chão / da varanda / ficou liso depois da chuva.
+A caixa / que veio pelo correio / tinha um canto amassado.
+O rapaz / contou como aprendeu / a fazer pão de queijo.
+Meu caderno / tem uma divisória / para cada assunto.
+A lanterna / que fica na gaveta / precisa de pilhas novas.
+A sopa / demorou a esfriar / dentro da garrafa térmica.
+A sacola / rasgou bem na hora / em que cheguei ao portão.
+Luiza explicou / de onde vinha / aquele barulho no telhado.
+A manga / deixou uma mancha / que saiu com água fria.
+O casaco / que encomendei pelo telefone / veio no tamanho certo.
+A síndica / mostrou o canto / onde ficam as bicicletas.
+O varal / não aguenta o peso / dos cobertores molhados.
+Já achei / o papel / em que você anotou o endereço.
+A placa / ao lado da bilheteria / indica a entrada do salão.
+A gata / ficou de olho / na pena presa à cortina.
+O viajante / perguntou se dava / para ir a pé até a rodoviária.
+A cara de espanto / da minha prima / fez todo mundo rir.
+A gaveta / só fecha direito / quando tiro o pano de dentro.
+O barulho / que parecia vir do corredor / vinha da pia.
+O pão / ficou com uma casca / que estala quando a gente corta.
+A câmera / guardou uma foto / em que aparecemos de costas.
+O orvalho / deixou molhado / o assento de madeira.
+A feirante separou / as laranjas / que tinham a casca mais fina.
+Levei mais tempo / do que imaginava / para montar a prateleira.
+A sala / onde vai ser a oficina / tem duas portas.
+O zíper / que fecha a bolsa / perdeu um dente.
+A estampa / da almofada / combina com a parede.
+O funcionário / achou um carrinho / que cabia no elevador.
+Meu sobrinho / ainda confunde / a mão direita com a esquerda.
+O sino / pendurado perto da porta / toca quando venta.
+A toalha / cobriu só metade / da mesa comprida.
+O saquinho / onde guardei as sementes / ficou no parapeito.
+A caixa de som / soltou um chiado / que incomodou a turma.
+O bule / tem um bico largo / que facilita servir o chá.
+A chaleira começou / a apitar justamente quando / o telefone tocou.
+Eu nunca tinha visto / um caju / tão amarelo.
+A ponte / liga o bairro / à estação de trem.
+O caixa / devolveu a moeda / que caiu no balcão.
+A costura / que prende a alça / começou a desfiar.
+O vaso / é raso demais / para as raízes desse manjericão.
+Meu tio / contou por que prefere / guardar os mapas em papel.
+O relógio da cozinha / parou na hora / em que a pilha acabou.
+A pulseira / sumiu por entre / as almofadas da poltrona.
+A luz / que entrava pela veneziana / formava listras no chão.
+O pacote / pesava menos / do que indicava a etiqueta.
+A lombada / do livro de receitas / começou a se soltar.
+Quero saber / quem deixou / a mochila no degrau.
+O relógio / que meu avô consertou / voltou a marcar as horas.
+O carrinho / atolou no trecho / em que a areia estava fofa.
+A moça / tirou do bolso / um bilhete dobrado.
+A almofada / ficou perto demais / da borda da cadeira.
+A máquina / deixou de apitar / quando encaixei a bandeja.
+O graveto / que servia de apoio / caiu dentro do vaso.
+Minha mãe / percebeu que faltava / uma xícara no jogo.
+A passarela / termina bem em frente / ao mercado municipal.
+O embrulho / que parecia vazio / tinha um envelope no fundo.
+A lousa / ganhou uma moldura / feita de madeira reaproveitada.
+O pano / que usei para cobrir a massa / ficou polvilhado de farinha.
 o gato / dormiu / no sofá
 minha avó / faz bolo / todo domingo || todo domingo / minha avó / faz bolo
 as crianças / brincam / no parque
@@ -606,6 +3883,116 @@ minha tia / mora / perto da praia
 o bebê / sorriu / para a mãe
 ''',
   'spellings': r'''
+Aquilo que foge à regra | exceção | excessão, exessão, esceção
+Quantidade acima do necessário | excesso | exesso, ecesso, escesso
+Possibilidade de entrar ou consultar | acesso | aceso, aceço, asseço
+Período em que um filme fica em exibição para o público numa sala de cinema | sessão | sesão, sesssão, seissão
+Parte em que se divide um documento | seção | secão, seçao, seçaõ
+Ato de ceder um direito a outra pessoa | cessão | cesão, cesssão, ceção
+Resultado favorável de uma tentativa | êxito | ésito, êzito, exíto
+Explicação do sentido de uma palavra | definição | definissão, denifição, defenição
+Informação adicional escrita junto a um mapa | legenda | lejenda, legênda, leganda
+Pessoa que ajuda em uma tarefa | auxiliar | auciliar, auxíliar, auksiliar
+Atividade feita para praticar uma habilidade | exercício | exersício, esercicio, exercísio
+Atividade feita para se divertir | brincadeira | bricadeira, brincadera, brincadeíra
+Condição de quem está em segurança | proteção | protesão, protecão, protessão
+Ato de dar de volta o que se recebeu | devolução | devolussão, devoluçao, devolusão
+Ato de oferecer algo a alguém sem cobrar | doação | doasão, doaçao, doassão
+Operação matemática que reparte uma quantidade | divisão | divizão, divissão, divizao
+Operação matemática que acrescenta uma quantidade a outra | adição | adissão, adicão, addição
+Operação matemática que tira uma quantidade de outra | subtração | subtrassão, subtrasão, subtracão
+Objeto que toca para avisar que chegou a hora de levantar | despertador | dispertador, desperdador, dezpertador
+Instrumento para ver objetos muito pequenos | microscópio | microscopio, micróscopio, microscópeo
+Instrumento para observar objetos muito distantes no céu | telescópio | telescopio, teléscopio, telescópeo
+Aparelho que mede a temperatura | termômetro | termometro, termômentro, térmometro
+Instrumento que mede intervalos de tempo com precisão | cronômetro | cronometro, cronómentro, crônometro
+Instrumento que indica a direção do norte magnético | bússola | bussola, búçola, bussóla
+Aparelho usado para aumentar a intensidade da voz | microfone | micrófone, microfoni, micofone
+Aparelho que movimenta o ar para refrescar um ambiente | ventilador | ventillador, ventelador, vetilador
+Ato de tirar o gelo acumulado no congelador | descongelamento | desconjelamento, descomgelamento, descongelamemto
+Recipiente onde se põe água para ferver | chaleira | xaleira, chalera, chaleíra
+Recipiente perfurado para passar farinha ou coar líquidos | peneira | penêra, peneyra, peneíra
+Tecido que se estende para cobrir a mesa | toalha | tualha, toalia, toálha
+Pequeno pano usado para limpar a boca à mesa | guardanapo | guarda-napo, guardanappo, guardanapu
+Utensílio de cozinha com cabo e lâmina achatada | espátula | espatúla, espatula, expátula
+Utensílio com uma lâmina para tirar a casca de legumes | descascador | descasscador, descaçador, descascadôr
+Objeto com superfície áspera usado para alisar madeira | lixa | licha, líxa, lixxa
+Ferramenta manual com dentes para serrar madeira | serrote | serrotte, serote, serrôte
+Peça que sustenta a porta e permite que ela gire | dobradiça | dobradissa, dobradisa, dobladiça
+Peça pela qual se abre uma porta com a mão | maçaneta | massaneta, mazaneta, macaneta
+Peça para trancar uma porta com chave | fechadura | fexadura, fechaddura, feixadura
+Componente que abre ou fecha o circuito de uma lâmpada | interruptor | interuptor, enteruptor, interruputor
+Ato de religar o contato entre aparelhos | reconexão | reconecsão, reconeção, reconessão
+Peça da pia pela qual sai água | torneira | tornêra, tornera, torneíra
+Passagem feita para os trens circularem | ferrovia | ferovia, ferro via, ferrovía
+Veículo coletivo que circula pela rua e faz paradas | ônibus | onibus, ônibuz, ónibus
+Veículo movido a pedais | bicicleta | bicicreta, bicliceta, bissicleta
+Faixa reservada para a circulação de bicicletas | ciclovia | siclovia, ciclo via, ciclovía
+Lugar de partida e chegada de ônibus intermunicipais | rodoviária | rodoviaria, rodóviaria, rodoviárea
+Lugar preparado para pouso e decolagem de aviões | aeroporto | aereoporto, aeropôrto, areoporto
+Local em que as pessoas compram entradas para um espetáculo | bilheteria | bileteria, bilhetería, bilheterea
+Passagem coberta por terra ou rocha | túnel | tunel, tunél, tunélh
+Barra que serve de apoio para as mãos ao subir uma escada | corrimão | corimão, corrimâo, corrinmão
+Pequeno degrau ou faixa na base de uma porta | soleira | solêra, solleira, soleíra
+Instalação onde se guardam e emprestam livros | biblioteca | bibioteca, bibloteca, bibliotéca
+Profissão de quem instala e conserta vidros | vidraceiro | vidrasseiro, vidrasseyro, vidraseiro
+Profissional que prepara pães | padeiro | padêro, padero, padeíro
+Profissão de quem conserta e faz chaves | chaveiro | xaveiro, chaverio, chavero
+Profissão de quem trabalha com instalações elétricas | eletricista | eletrissista, eletrisista, eletrecista
+Lugar em que se guardam alimentos e utensílios | despensa | dispensa, despença, despenssa
+Móvel em que se guardam roupas dobradas ou em cabides | guarda-roupa | guardaroupa, guarda roupa, guada-roupa
+Espaço aberto e coberto junto à frente de uma casa | varanda | varamda, barranda, varânda
+Profissional que cuida das plantas de um jardim | jardineiro | gardineiro, jardineíro, jardinero
+Espaço onde se cultivam hortaliças | horta | orta, hórta, hortta
+Material usado para fornecer nutrientes às plantas no solo | adubo | addubo, adubbo, adúbo
+Conjunto de árvores frutíferas cultivadas no mesmo terreno | pomar | pômar, pormar, pommar
+Queda natural de água de um ponto alto | cachoeira | caxoeira, cachuêra, cachuera
+Lugar em que um rio começa | nascente | nacente, nassente, nasçente
+Vento que gira em espiral | redemoinho | redemoino, redemuinho, redimoinho
+Gotas finas que caem das nuvens | garoa | garôa, garoá, garroa
+Pedras de gelo que caem durante certas tempestades | granizo | graniso, granisso, granízo
+Camada de gelo que pode cobrir a grama nas manhãs frias | geada | jeada, gêada, geáda
+Nuvem baixa que dificulta ver longe | neblina | neblína, nebrina, nebelina
+Massa usada para unir tijolos | argamassa | argamaça, argamasa, argamazsa
+Conjunto de folhas de uma planta | folhagem | folhajem, foliagem, folhagen
+Ato de higienizar as mãos com água e sabonete | lavagem | lavajem, lavagen, lavágem
+Aparelho portátil que ilumina no escuro | lanterna | lamterna, laterna, lanterra
+Peça de roupa com mangas compridas que se veste sobre a camisa | casaco | cazaco, cassaco, casako
+Abertura da roupa por onde o botão passa | botoeira | botuera, botueira, botôeira
+Peça que aperta e prende a correia de um cinto | fivela | fivéla, fivella, fivêla
+Fecho de roupa com duas fileiras de dentes | zíper | ziper, síper, zípper
+Tecido que costuma forrar o interior de uma peça de roupa | forro | foro, fôrro, fórro
+Ponta dobrada e costurada da calça | bainha | baínha, baínia, baina
+Pequeno saco preso à roupa para guardar objetos | bolso | boulso, bouso, bolço
+Parte de trás do pé | calcanhar | caucanhar, calcanar, calcanharr
+Pequeno conjunto de fios de cabelo separado do restante | mecha | mexa, mêcha, metcha
+Aparelho que seca o cabelo com ar quente | secador | seccador, sescador, secadôr
+Ato de pôr as coisas em ordem | arrumação | arumação, arrumassão, arrumasão
+Aquilo que deve ser cumprido a tempo | compromisso | comprimisso, compromiço, compromizo
+Ato de marcar uma atividade para depois | adiamento | adeamento, adiammento, adyamento
+Registro dos dias e meses de um ano | calendário | calendario, caléndario, calemdário
+Ato de comparecer ao local combinado | presença | presensa, prezensa, prezença
+Qualidade de chegar na hora combinada | pontualidade | pontuallidade, pontualidáde, pontualídade
+Conjunto de tarefas que se repetem no dia a dia | rotina | rutina, rrotina, rotína
+Espaço de tempo entre duas atividades | intervalo | interválo, intervalho, entervalo
+Capacidade de manter o foco no que se faz | atenção | atenssão, atencão, atensão
+Estado de quem mantém a calma diante da espera | paciência | paciencia, pasiência, paciênsia
+Ato de concentrar os esforços numa atividade | dedicação | dedicasão, dedicacão, dedicassão
+Capacidade de perceber os sentimentos dos outros com facilidade | sensibilidade | sencibilidade, senssibilidade, sensibillidade
+Aquilo que se espera que aconteça | expectativa | espectativa, expectatíva, espectatíva
+Qualidade de quem persiste diante da dificuldade | perseverança | perceverança, perseveransa, persseverança
+Desejo de conhecer ou entender algo | curiosidade | curiozidade, curiossidade, curiosídade
+Sensação de bem-estar quando uma preocupação acaba | alívio | alivio, alíveo, alivío
+Sentimento agradável de quem ficou contente com um resultado | satisfação | satisfassão, satisfasão, satisfaçao
+Sentimento de quem quer muito reencontrar alguém querido | saudade | saldade, saudadi, saudáde
+Sentimento que surge quando algo acontece de modo inesperado | surpresa | surpreza, surpressa, surprêsa
+Aquilo que ajuda a escolher entre alternativas | critério | criterio, critéreo, critérioo
+Resultado a que se chega após analisar os fatos | conclusão | concluzão, comclusão, conclussão
+Decisão tomada depois de avaliar as possibilidades | escolha | escolia, iscolha, esccolha
+Possibilidade que se pode escolher em lugar de outra | alternativa | alternatíva, allternativa, altenativa
+Colaboração com outra pessoa para alcançar um objetivo comum | parceria | parseria, parseira, parcería
+Encontro em que várias pessoas discutem um assunto | reunião | reuniâo, reuniao, rreunião
+Inseto que passa pela forma de lagarta antes de desenvolver asas geralmente coloridas | borboleta | borbolheta, borbuleta, borboletta
 algo muito importante e preciso | necessário | nescessário, necesário, nessessário
 receber de alguém | receber | recever, resseber, receeber
 lugar onde se mora | endereço | enderesso, endereso, enderêço
@@ -638,6 +4025,102 @@ peixe muito grande | tubarão | tubarao, tuburão, tubarãu
 mês das festas juninas | junho | junhu, jùnho, junio
 ''',
   'sprint': r'''
+# Na feira da praça, Joana comprou três mangas de uma banca perto do coreto. A feirante colocou as frutas numa sacola de papel.
+Quantas mangas Joana comprou? | três | duas, quatro, cinco
+Em que tipo de sacola as frutas foram colocadas? | de papel | de pano, de plástico, de palha
+# Bruno chegou à rodoviária às sete da manhã. Enquanto aguardava o embarque, comeu um pão de queijo na lanchonete.
+A que horas Bruno chegou à rodoviária? | às sete da manhã | às seis da manhã, às oito da manhã, às nove da manhã
+O que Bruno comeu na lanchonete? | um pão de queijo | uma empada, um pastel, um sanduíche
+# A aula de costura foi transferida para a sala do fundo. Cada participante levou uma fronha para praticar o ponto novo.
+Para qual sala a aula de costura foi transferida? | para a sala do fundo | para a sala da entrada, para a sala do meio, para a sala do andar de cima
+Que peça os participantes levaram para praticar? | uma fronha | um avental, uma cortina, uma toalha
+# O zelador achou um guarda-chuva atrás do bebedouro. Na hora do almoço, deixou o objeto na portaria.
+O que o zelador encontrou? | um guarda-chuva | um casaco, uma mochila, um estojo
+Onde o zelador deixou o objeto? | na portaria | no almoxarifado, na garagem, no saguão
+# Paula separou seis potes de vidro para fazer geleia. Ela deixou os potes secando sobre um pano xadrez.
+Quantos potes Paula separou? | seis | três, cinco, oito
+Qual era a estampa do pano? | xadrez | floral, de bolinhas, listrada
+# No domingo, o grupo começou a trilha pela entrada perto da ponte. A primeira parada foi ao pé de uma figueira.
+Em que dia o grupo fez a trilha? | no domingo | no sábado, na sexta-feira, na segunda-feira
+Perto de que árvore aconteceu a primeira parada? | de uma figueira | de uma mangueira, de um ipê, de uma goiabeira
+# Marcos encomendou uma estante de pinus para a sala. Antes da entrega, ele tirou o tapete do caminho.
+De que madeira era a estante encomendada? | pinus | cedro, eucalipto, mogno
+O que Marcos tirou do caminho? | o tapete | a poltrona, o vaso, a luminária
+# A biblioteca recebe devoluções numa caixa junto à rampa. Às cinco da tarde, a funcionária recolhe os livros da caixa.
+Junto a que estrutura fica a caixa de devoluções? | à rampa | ao elevador, à escada, à catraca
+A que horas a funcionária recolhe os livros? | às cinco da tarde | às três da tarde, ao meio-dia, às nove da manhã
+# Davi levou uma broa de milho para o café da equipe. Na copa, cortou a broa em oito fatias.
+O que Davi levou para o café da equipe? | uma broa de milho | um bolo de fubá, uma cuca de banana, um pão de mel
+Em quantas fatias Davi cortou a broa? | oito | quatro, seis, dez
+# Na oficina de cerâmica, Lúcia escolheu um molde redondo. Quando a peça ficou pronta, guardou o avental num armário.
+Qual era o formato do molde escolhido por Lúcia? | redondo | quadrado, oval, retangular
+Onde Lúcia guardou o avental? | num armário | numa gaveta, numa sacola, numa caixa
+# A equipe da horta plantou alface no canteiro perto da cerca. Para juntar as folhas secas, usou um rastelo.
+O que a equipe plantou perto da cerca? | alface | couve, cebolinha, rúcula
+Qual ferramenta foi usada para juntar as folhas secas? | um rastelo | uma pá, uma enxada, uma vassoura
+# Vítor lavou a bicicleta com água que estava num balde. Depois da limpeza, pendurou o pano molhado no varal.
+Em que recipiente estava a água usada por Vítor? | num balde | numa bacia, num regador, numa jarra
+Onde Vítor pendurou o pano? | no varal | no portão, na torneira, no puxador
+# Helena fez o primeiro esboço da varanda numa folha quadriculada. Para indicar onde entrava sol, pintou uma faixa amarela.
+Que tipo de folha Helena usou para o esboço? | quadriculada | pautada, milimetrada, lisa
+Qual era a cor da faixa no esboço? | amarela | cinza, verde, roxa
+# À tarde, Mauro levou as almofadas da varanda para o sofá. A ventania já tinha derrubado o regador.
+Quando Mauro recolheu as almofadas? | à tarde | de manhã, ao meio-dia, à noite
+O que a ventania derrubou? | o regador | o banquinho, a vassoura, a cadeira
+# Nara encontrou uma receita anotada no verso de um envelope. A primeira instrução era deixar a farinha peneirada.
+Onde estava anotada a receita encontrada por Nara? | no verso de um envelope | na capa de um caderno, numa ficha de papelão, numa folha de jornal
+Qual ingrediente devia ser peneirado? | a farinha | o açúcar, o cacau, o fermento
+# Durante a mudança, Rafael guardou os copos numa caixa baixa. Usou meias limpas para proteger o vidro.
+O que Rafael guardou na caixa baixa? | os copos | os pratos, os garfos, as travessas
+O que Rafael usou para proteger o vidro? | meias limpas | folhas de jornal, panos de prato, tiras de papelão
+# Beatriz foi à praia cedo para fotografar as dunas. Antes de sair, lavou os pés numa torneira perto do calçadão.
+O que Beatriz foi fotografar na praia? | as dunas | os barcos, as conchas, as gaivotas
+Onde ficava a torneira usada por Beatriz? | perto do calçadão | junto ao quiosque, ao lado do estacionamento, atrás do posto de salva-vidas
+# A padaria do bairro começou a aceitar encomendas por telefone. O primeiro pedido da manhã foi de doze esfihas.
+Por qual meio a padaria passou a receber encomendas? | por telefone | por aplicativo, por e-mail, por formulário impresso
+O que foi encomendado no primeiro pedido da manhã? | doze esfihas | nove quibes, quinze empadas, vinte pães
+# Um grupo do bairro levou bancos de madeira para a pracinha. Os bancos foram instalados à sombra dos ipês.
+De que material eram os bancos? | de madeira | de concreto, de ferro, de pedra
+Quais árvores faziam sombra nos bancos? | ipês | flamboyants, coqueiros, jambeiros
+# Sérgio foi à papelaria trocar um bloco de folhas por cartolina. Para levar a cartolina sem dobrar, pediu um tubo.
+O que Sérgio levou à papelaria para trocar? | um bloco de folhas | um caderno, um pincel, um rolo de fita
+O que Sérgio pediu para transportar a cartolina? | um tubo | um envelope, uma sacola, um fichário
+# A oficina de dobradura começou com uma folha em forma de quadrado. A instrutora mostrou como fazer um barquinho.
+Qual era a forma da folha no início da oficina? | quadrado | círculo, retângulo, triângulo
+Qual figura a instrutora ensinou a dobrar? | um barquinho | uma flor, um chapéu, um sapo
+# À saída do cinema, Denise achou duas passagens e viu que a lateral estava fechada. Ela contornou o prédio e encontrou os amigos na banca de jornal.
+Qual passagem Denise encontrou fechada? | a lateral | a subterrânea, a principal, a coberta
+Onde Denise encontrou os amigos? | na banca de jornal | na cafeteria, na praça, na bilheteria
+# Na aula de música, Mateus usou um pandeiro para marcar o ritmo. A professora pediu que a turma tocasse em círculo.
+Que instrumento Mateus usou? | um pandeiro | um reco-reco, um ganzá, um tamborim
+Como a professora pediu que a turma se organizasse? | em círculo | em dupla, em fileiras, em quatro grupos
+# O ônibus de Cecília parou antes do ponto por causa de uma obra. Ela desceu e atravessou a praça para chegar ao mercado.
+Por que o ônibus parou antes do ponto? | por causa de uma obra | por causa de um alagamento, por causa de um desvio errado, por causa de uma falha no motor
+Para onde Cecília foi depois de atravessar a praça? | ao mercado | à farmácia, à escola, à agência de correio
+# Ícaro comprou duas mudas de manjericão e levou as plantas de bicicleta. Para o vaso não tombar, ele firmou cada muda na cesta.
+De que planta eram as mudas? | manjericão | alecrim, hortelã, orégano
+Onde Ícaro acomodou as mudas? | na cesta | na mochila, no bagageiro traseiro, numa sacola no guidão
+# A piscina do clube abre às nove nos dias úteis. Na quarta-feira, uma funcionária organizou as boias num carrinho azul.
+A que horas a piscina abre nos dias úteis? | às nove | às oito, às dez, às onze
+Qual era a cor do carrinho das boias? | azul | amarelo, vermelho, branco
+# O museu montou uma mostra de fotografias no corredor central. Junto à porta, os visitantes podiam deixar recados num livro de visitas.
+O que o museu expôs no corredor central? | fotografias | esculturas, bordados, mapas
+Em que objeto os visitantes podiam deixar recados? | num livro de visitas | num quadro branco, num fichário, numa prancheta
+# Para a viagem de trem, Bia levou uma garrafa de chá. Na plataforma, guardou o bilhete dentro do caderno.
+O que Bia levou para beber na viagem? | chá | café, água, suco
+Onde Bia guardou o bilhete? | dentro do caderno | no bolso da calça, dentro da carteira, no fundo da mochila
+# Clara colocou o forno para aquecer enquanto cortava as maçãs. Na hora de servir a torta, usou pratos verdes.
+Que fruta Clara cortou? | maçãs | peras, ameixas, bananas
+De que cor eram os pratos usados para servir a torta? | verdes | lilases, brancos, marrons
+# O carteiro deixou uma caixa pequena com a vizinha do número trinta. Na etiqueta, havia uma estrela desenhada a lápis.
+Em qual número morava a vizinha que recebeu a caixa? | trinta | vinte, quarenta, cinquenta
+Que figura estava desenhada na etiqueta? | uma estrela | uma lua, um coração, uma nuvem
+# Isa comprou um cinto numa banca da feira de artesanato. A vendedora fez mais um furo no couro antes de embalar a peça.
+Que peça Isa comprou na feira de artesanato? | um cinto | uma bolsa, uma pulseira, um chapéu
+Que material a vendedora furou? | couro | lona, feltro, papelão
+# No último dia da oficina de bordado, cada pessoa expôs seu trabalho numa varanda coberta. No fim da tarde, a turma tirou uma foto junto ao portão.
+Onde ficaram expostos os bordados? | numa varanda coberta | num pátio aberto, num corredor estreito, numa sala de aula
+Onde a turma tirou a foto? | junto ao portão | junto ao tanque, ao lado da escada, perto do bebedouro
 # Ana leva o cachorro para passear todas as manhãs antes da escola. Hoje choveu, então ela levou um guarda-chuva e uma toalha.
 O que Ana levou por causa da chuva? | um guarda-chuva | uma bicicleta, um sanduíche, uma bola
 Quando Ana passeia com o cachorro? | todas as manhãs | todas as noites, nos fins de semana, ao meio-dia
@@ -676,6 +4159,262 @@ Em que dia acontece a feira? | às quartas-feiras | aos domingos, às segundas, 
 O que o seu Jorge vende? | queijos da serra | frutas, flores, peixes
 ''',
   'stories': r'''
+# A mesa da oficina
+> Nina montou a mesa de trabalho embaixo da janela.
+> Ela estendeu uma toalha listrada sobre o tampo.
+> Antes de chamar a turma, deixou um pote de lápis no centro.
+? Onde Nina montou a mesa? | embaixo da janela | junto à porta; no meio do salão; ao lado do armário
+? Como era a toalha estendida por Nina? | listrada | florida; quadriculada; lisa
+? O que Nina deixou no centro da mesa? | um pote de lápis | um rolo de papel; uma bandeja de tintas; um estojo de pincéis
+
+# A bolsa da feira
+> Gil saiu para a feira com uma bolsa de pano.
+> Na primeira banca, pôs um maço de coentro na bolsa.
+> Na volta, parou para amarrar o tênis junto ao coreto.
+? Que tipo de bolsa Gil levou à feira? | de pano | de palha; de couro; de lona
+? O que Gil comprou na primeira banca? | um maço de coentro | uma cabeça de alho; uma dúzia de ovos; um pé de alface
+? Onde Gil parou para amarrar o tênis? | junto ao coreto | diante da banca de revistas; na esquina da farmácia; perto da estação
+
+# A placa da bicicletaria
+> Osvaldo cortou a placa nova em forma de seta.
+> Ele pintou as letras de verde.
+> Quando a tinta secou, fixou a placa acima do portão.
+? Que forma Osvaldo deu à placa? | seta | círculo; estrela; retângulo
+? De que cor ele pintou as letras? | verde | amarelo; branco; preto
+? Onde ele fixou a placa? | acima do portão | atrás do balcão; abaixo da janela; ao lado da campainha
+
+# O bolo de sábado
+> Sônia abriu o caderno de receitas na página do bolo de laranja.
+> Ela mexeu a massa com uma colher de pau.
+> Depois de desenformar o bolo, enfeitou o topo com raspas de laranja.
+? Qual bolo Sônia encontrou na página que abriu? | bolo de laranja | bolo de cenoura; bolo de milho; bolo de coco
+? Com que utensílio ela mexeu a massa? | uma colher de pau | um garfo de metal; uma espátula de silicone; um batedor de arame
+? O que ela colocou no topo do bolo? | raspas de laranja | coco ralado; folhas de hortelã; açúcar de confeiteiro
+
+# O barquinho de papel
+> Laís dobrou o barquinho com uma folha amarela.
+> Ela desenhou um coração na lateral.
+> Quando o barquinho ficou pronto, Laís o soltou numa bacia.
+? Qual era a cor da folha usada por Laís? | amarela | roxa; azul; branca
+? O que Laís desenhou na lateral do barquinho? | um coração | um peixe; um sol; uma nuvem
+? Onde ela soltou o barquinho? | numa bacia | num balde; numa fonte; num tanque
+
+# A estante baixa
+> Bento começou a montar a estante no corredor.
+> Para não riscar a madeira, apoiou as peças num cobertor cinza.
+> Na prateleira de baixo, guardou uma pilha de revistas.
+? Em que parte da casa Bento começou a montagem? | no corredor | no quarto; na cozinha; na área de serviço
+? Qual era a cor do cobertor? | cinza | bege; marrom; vermelho
+? O que Bento guardou na prateleira de baixo? | uma pilha de revistas | um par de botas; uma caixa de ferramentas; um jogo de xícaras
+
+# A viagem curta
+> André embarcou com uma mochila de lona.
+> Na janela do ônibus, viu passar um campo de girassóis.
+> Quando chegou, encontrou a prima debaixo da marquise.
+? De que material era a mochila de André? | lona | couro; algodão; feltro
+? Que flores André viu pela janela? | girassóis | margaridas; rosas; azaleias
+? Onde a prima esperava por André? | debaixo da marquise | perto do bicicletário; em frente à lanchonete; ao lado da fonte
+
+# A muda na varanda
+> Camila trouxe uma muda de alecrim para casa.
+> Ela cobriu o fundo do vaso com pedrinhas.
+> Depois de plantar a muda, colocou o vaso no parapeito.
+? De que planta era a muda de Camila? | alecrim | manjericão; hortelã; sálvia
+? O que ela pôs no fundo do vaso? | pedrinhas | cacos de tijolo; areia grossa; cascas de ovo
+? Em que lugar Camila colocou o vaso? | no parapeito | junto ao portão; na calçada; sobre o balcão
+
+# A primeira passada
+> Vera levou um lenço de seda para a aula de dança.
+> No começo do ensaio, a professora marcou os passos com palmas.
+> Ao sair, Vera guardou o lenço no bolso do casaco.
+? Qual era o tecido do lenço? | seda | linho; veludo; lã
+? Como a professora marcou os passos? | com palmas | com um apito; com um pandeiro; com batidas de pé
+? Onde Vera guardou o lenço depois da aula? | no bolso do casaco | na bolsa de mão; na capa do caderno; na mochila
+
+# Fim de tarde no lago
+> Ariel chegou ao lago com uma câmera pendurada no pescoço.
+> Para fotografar a água, parou sobre uma ponte de madeira.
+> Na volta, recolheu uma folha dourada para marcar o livro.
+? O que Ariel carregava no pescoço? | uma câmera | um binóculo; um cachecol; um crachá
+? De que material era a ponte? | madeira | concreto; aço; pedra
+? O que Ariel recolheu para marcar o livro? | uma folha dourada | uma flor seca; uma tira de tecido; um ingresso antigo
+
+# A banca de trocas
+> O cartaz da banca foi feito em cartolina azul.
+> Na entrada, Olívia deixou os livros de poesia em um caixote.
+> No fim da manhã, levou para casa um livro de jardinagem.
+? Qual era a cor da cartolina do cartaz? | azul | rosa; branca; laranja
+? Onde Olívia deixou os livros de poesia? | em um caixote | em uma sacola; em uma estante; em uma cesta
+? Qual era o assunto do livro que Olívia levou? | jardinagem | astronomia; culinária; fotografia
+
+# Um lugar na sombra
+> Mauro levou uma cadeira dobrável para a praça.
+> Abriu a cadeira à sombra do flamboyant.
+> Para não perder a página ao se levantar, usou um bilhete de ônibus como marcador.
+? O que Mauro levou para se sentar na praça? | uma cadeira dobrável | um banco de madeira; uma esteira; uma almofada
+? Que árvore fazia sombra no lugar escolhido? | flamboyant | ipê; jacarandá; jatobá
+? O que serviu de marcador de página? | um bilhete de ônibus | um recibo da feira; um cartão postal; uma folha seca
+
+# O som da sala
+> Rosa levou um reco-reco para o encontro de música.
+> Ela sentou na segunda fileira.
+> Depois do ensaio, copiou a letra da canção num caderno de espiral.
+? Qual instrumento Rosa levou? | um reco-reco | um chocalho; uma flauta; um triângulo
+? Em que fileira Rosa se sentou? | na segunda fileira | na primeira fileira; na terceira fileira; na quarta fileira
+? Onde Rosa copiou a letra? | num caderno de espiral | numa folha de pauta; num cartão de papelão; numa agenda de bolso
+
+# O embrulho na portaria
+> Chegou para Iara um pacote com fita verde.
+> Na etiqueta, o número do apartamento estava escrito a lápis.
+> Em casa, ela abriu o pacote com uma tesoura pequena.
+? Qual era a cor da fita do pacote? | verde | roxa; amarela; vermelha
+? Como estava escrito o número do apartamento? | a lápis | a caneta; com giz; com carimbo
+? O que Iara usou para abrir o pacote? | uma tesoura pequena | uma chave de casa; uma régua fina; uma espátula de plástico
+
+# Antes do café
+> Diego pendurou o avental no puxador da gaveta.
+> Ele colocou o pó de café num coador de pano.
+> Quando serviu a bebida, escolheu a caneca branca.
+? Onde Diego pendurou o avental? | no puxador da gaveta | no encosto da cadeira; na maçaneta da porta; no varal
+? Que tipo de coador Diego usou? | de pano | de papel; de metal; de plástico
+? Qual era a cor da caneca que ele escolheu? | branca | azul; amarela; cinza
+
+# A visita ao ateliê
+> A porta do ateliê tinha um sino de metal.
+> A artesã mostrou a Fábio uma tigela feita de barro.
+> Ao sair, ele pegou um cartão no balcão.
+? O que havia na porta do ateliê? | um sino de metal | uma placa de vidro; uma cortina de contas; um enfeite de palha
+? De que a tigela era feita? | barro | porcelana; vidro; bambu
+? Onde Fábio pegou o cartão? | no balcão | na prateleira; no chão; junto à janela
+
+# No ponto final
+> O ônibus de Elisa chegou com o letreiro apagado.
+> Ela se sentou no banco ao lado da porta traseira.
+> Na hora de descer, pegou a sacola que tinha posto entre os pés.
+? Como estava o letreiro do ônibus? | apagado | piscando; quebrado; torto
+? Onde Elisa se sentou? | ao lado da porta traseira | atrás do motorista; na última fileira; junto à porta da frente
+? O que Elisa recuperou antes de descer? | a sacola | a pasta; o chapéu; o guarda-chuva
+
+# Ponto por ponto
+> Marisa escolheu uma linha lilás para o bordado.
+> Ela prendeu o tecido num bastidor de madeira.
+> Na hora de guardar o trabalho, colocou a agulha numa almofadinha.
+? Qual era a cor da linha escolhida? | lilás | laranja; prata; azul
+? De que material era o bastidor? | madeira | plástico; ferro; bambu
+? Onde Marisa guardou a agulha? | numa almofadinha | num envelope; numa gaveta; numa lata
+
+# O bilhete do elevador
+> Leandro encontrou um bilhete preso ao espelho com um pedaço de fita crepe.
+> O aviso mencionava uma limpeza às quatro da tarde.
+> No horário indicado, o funcionário colocou um cavalete na frente do elevador.
+? O que prendia o bilhete ao espelho? | um pedaço de fita crepe | um ímã redondo; um clipe de papel; um pedaço de barbante
+? Para que horário estava marcada a limpeza? | às quatro da tarde | às duas da tarde; às dez da manhã; ao meio-dia
+? O que o funcionário pôs na frente do elevador? | um cavalete | um cone; um tapete; uma cadeira
+
+# A caixa de sementes
+> Flora trouxe do sítio uma caixa de papelão com sementes.
+> Antes de abrir a caixa, desenrolou o barbante.
+> Ela separou as sementes num prato fundo.
+? Qual era o material da caixa? | papelão | metal; madeira; plástico
+? O que Flora desenrolou antes de abrir a caixa? | o barbante | o arame; o elástico; a fita adesiva
+? Onde Flora separou as sementes? | num prato fundo | numa bandeja rasa; num pote fechado; num copo alto
+
+# O balcão de achados
+> Tomás achou uma luva na arquibancada.
+> No balcão de achados, escreveu o local num formulário.
+> A atendente colocou a luva na gaveta de cima.
+? Onde Tomás encontrou a luva? | na arquibancada | na quadra; no vestiário; na entrada
+? Onde ele registrou o local do achado? | num formulário | num mural; num bilhete; num envelope
+? Onde a atendente guardou o objeto? | na gaveta de cima | no armário do fundo; na última prateleira; numa cesta no chão
+
+# Uma receita de família
+> Ivone encontrou a receita dentro de um álbum antigo.
+> O papel trazia uma mancha de gordura no canto.
+> Para não molhar o original, Ivone prendeu uma cópia na geladeira.
+? Onde a receita estava guardada? | dentro de um álbum antigo | entre as páginas de uma agenda; no fundo de uma caixa; numa pasta de elástico
+? O que havia no canto do papel? | uma mancha de gordura | um carimbo redondo; um rasgo pequeno; uma data escrita
+? Em que lugar Ivone prendeu a cópia? | na geladeira | no armário; na parede da copa; na tampa da caixa
+
+# A volta de bicicleta
+> Dandara saiu de bicicleta com o capacete amarelo.
+> No meio do passeio, parou em frente à banca de flores.
+> Para voltar, escolheu a rua dos paralelepípedos.
+? Qual era a cor do capacete? | amarelo | azul; rosa; verde
+? Diante de que banca Dandara parou? | banca de flores | banca de revistas; banca de frutas; banca de temperos
+? O que havia no piso da rua escolhida para a volta? | paralelepípedos | asfalto; lajotas; terra batida
+
+# O desenho no vidro
+> Ao chegar à cozinha, Samuel viu a janela embaçada.
+> Com a ponta do dedo, desenhou um caracol no vidro.
+> Quando abriu a janela, ouviu um bem-te-vi do lado de fora.
+? Como estava a janela quando Samuel chegou à cozinha? | embaçada | rachada; manchada de tinta; coberta de poeira
+? O que Samuel desenhou no vidro? | um caracol | uma bicicleta; um barco; um peixe
+? Que pássaro Samuel ouviu ao abrir a janela? | um bem-te-vi | um sabiá; um canário; um quero-quero
+
+# A esteira no parque
+> Selma estendeu uma esteira de palha na grama.
+> Da bolsa térmica, tirou uma garrafa de suco de caju.
+> No fim do piquenique, recolheu os guardanapos num saco de papel.
+? De que material era a esteira? | palha | borracha; náilon; algodão
+? De que fruta era o suco? | caju | acerola; manga; uva
+? Onde Selma pôs os guardanapos usados? | num saco de papel | numa caixa de plástico; numa mochila; num pote de vidro
+
+# A etiqueta torta
+> Para identificar seu pote de biscoitos, Lídia usou uma etiqueta oval.
+> Como a etiqueta ficou torta, ela descolou a ponta com a unha.
+> Com o rótulo no lugar, guardou o pote na prateleira de cima.
+? Que formato tinha a etiqueta de Lídia? | oval | quadrado; triangular; retangular
+? O que Lídia usou para levantar a ponta da etiqueta? | a unha | uma pinça; uma régua; um palito
+? Onde ela guardou o pote? | na prateleira de cima | na bancada; na gaveta de baixo; num carrinho
+
+# Um mapa à mão
+> Roberta desenhou o mapa no verso de um folheto.
+> Para indicar a padaria, fez um quadrado vermelho.
+> Antes de sair, dobrou o mapa e o enfiou na capa do celular.
+? Em que superfície Roberta desenhou o mapa? | no verso de um folheto | numa página de agenda; na tampa de uma caixa; num cartão de visitas
+? Que marca indicava a padaria? | um quadrado vermelho | um círculo laranja; uma seta azul; uma cruz verde
+? Onde Roberta guardou o mapa? | na capa do celular | na carteira; no bolso do casaco; na mochila
+
+# As cadeiras do ensaio
+> Jairo montou as cadeiras em semicírculo.
+> Na primeira cadeira, deixou uma pasta de partituras.
+> Quando a turma chegou, fechou a porta do corredor.
+? Como Jairo dispôs as cadeiras? | em semicírculo | em duas fileiras; em círculo completo; em duplas
+? O que havia na primeira cadeira? | uma pasta de partituras | uma caixa de cabos; um estojo de flauta; um metrônomo
+? O que Jairo fechou quando a turma chegou? | a porta do corredor | a janela do fundo; a tampa do piano; a cortina do palco
+
+# A luz da escada
+> Maíra subiu a escada de serviço com uma lanterna de mão.
+> Ela encontrou uma pequena arruela no terceiro degrau.
+> Lá em cima, deixou a peça num pires junto às chaves.
+? O que Maíra usou para iluminar a escada? | uma lanterna de mão | uma luminária a pilha; a tela do celular; uma luz de cabeça
+? Em que degrau ela achou a peça? | no terceiro degrau | no primeiro degrau; no quarto degrau; no quinto degrau
+? Em que objeto Maíra deixou a peça? | num pires | num copo; numa caixinha; num porta-moedas
+
+# A primeira fornada
+> Augusto colocou quatro pães na assadeira.
+> Antes de levar a assadeira ao forno, pincelou os pães com gema.
+> Depois de assados, os pães foram para um cesto de vime.
+? Quantos pães Augusto colocou na assadeira? | quatro | três; cinco; sete
+? O que Augusto usou para pincelar os pães? | gema | manteiga; leite; azeite
+? Para onde foram os pães depois de assados? | para um cesto de vime | para uma travessa de vidro; para uma tábua de bambu; para um saco de pano
+
+# A pilha de fotografias
+> Bianca espalhou as fotos sobre a mesa da copa.
+> Ela pôs uma fotografia da praia no alto da pilha.
+> Depois, prendeu a pilha com um elástico largo.
+? Onde Bianca espalhou as fotos? | sobre a mesa da copa | no chão da sala; sobre o aparador; no banco da varanda
+? Que lugar aparecia na foto escolhida para o alto da pilha? | praia | praça; estação; sítio
+? O que Bianca usou para prender a pilha? | um elástico largo | um clipe grande; uma fita de tecido; um pregador de roupa
+
+# Os vasos no pátio
+> Para repintar os vasos, Omar os levou para o pátio.
+> O primeiro vaso ganhou uma faixa cor de cobre.
+> Enquanto esperava a tinta secar, Omar apoiou o pincel na borda de um balde.
+? Para onde Omar levou os vasos? | para o pátio | para a varanda; para o depósito; para a calçada
+? De que cor era a faixa no primeiro vaso? | cor de cobre | verde-escura; amarela; violeta
+? Na borda de que objeto Omar apoiou o pincel? | um balde | uma lata; um pote; uma bacia
+
 # A entrega cedo
 > Ao nascer do sol, Marta levou uma cesta de peras até a balsa.
 > O barqueiro pediu que ela deixasse a cesta ao lado de um banco de madeira.
@@ -734,7 +4473,7 @@ O que o seu Jorge vende? | queijos da serra | frutas, flores, peixes
 ''',
   'synonyms': r'''
 alegre, contente
-feliz, satisfeito
+feliz, jubiloso
 triste, abatido
 cansado, fatigado
 rápido, veloz
@@ -761,7 +4500,7 @@ habitual, costumeiro
 raro, incomum
 estranho, esquisito
 lindo, belo
-feio, horroroso
+horrível, horroroso
 enorme, imenso
 minúsculo, diminuto
 macio, fofo
@@ -770,13 +4509,13 @@ rígido, inflexível
 flexível, maleável
 frágil, quebradiço
 robusto, resistente
-pesado, massudo
+grudento, pegajoso
 redondo, arredondado
 úmido, molhado
 encharcado, ensopado
 árido, ressequido
 gelado, gélido
-quente, aquecido
+largo, amplo
 escuro, sombrio
 luzente, brilhante
 opaco, fosco
@@ -806,14 +4545,14 @@ nítido, claro
 evidente, óbvio
 incerto, duvidoso
 escondido, oculto
-vazio, desocupado
+desocupado, ocioso
 cheio, repleto
 lotado, apinhado
 alegria, júbilo
 tristeza, pesar
 medo, receio
 erro, engano
-acerto, êxito
+êxito, sucesso
 ajuda, auxílio
 meta, objetivo
 começo, início
@@ -821,10 +4560,10 @@ fim, término
 intervalo, pausa
 moradia, residência
 quarto, dormitório
-loja, estabelecimento
+loja, comércio
 cidade, urbe
 rosto, face
-cabelo, cabeleira
+redemoinho, remoinho
 barulho, ruído
 aroma, fragrância
 neblina, névoa
@@ -834,10 +4573,10 @@ trilha, vereda
 riacho, córrego
 cume, ápice
 beira, borda
-lagoa, laguna
+brejo, pântano
 fosso, vala
 brisa, aragem
-reboque, trailer
+alicerce, fundação
 bilhete, recado
 vestimenta, indumentária
 presente, mimo
@@ -849,8 +4588,8 @@ quantia, montante
 escolha, opção
 conserto, reparo
 rascunho, esboço
-desenho, traçado
-conversa, bate-papo
+desfecho, desenlace
+conversa, papo
 aviso, alerta
 demora, atraso
 abandonar, largar
@@ -878,11 +4617,11 @@ cuidar, zelar
 proteger, resguardar
 construir, edificar
 refazer, reconstruir
-lavar, higienizar
+embelezar, adornar
 enxugar, secar
 dobrar, vergar
 misturar, mesclar
-tentar, experimentar
+testar, experimentar
 pequeno, miúdo
 casa, lar
 carro, automóvel
@@ -1908,33 +5647,159 @@ zorro zoya zu zulu zumbi zumbido zumbindo zumbis zurique zé zíper àquela àqu
 ótimos óvulo óvulos óxido ômega ônibus úlcera última últimas último últimos úmida úmido única únicas único únicos úteis útero útil
 ''',
   'words': r'''
-casa mesa porta janela cadeira cama sofá tapete parede teto chão escada quarto sala cozinha banheiro jardim quintal portão muro
-telhado chave copo prato garfo faca colher panela forno fogão geladeira pia toalha sabão escova pente espelho relógio lâmpada vela
-livro caderno lápis caneta papel borracha régua mochila escola aula aluno professor quadro giz prova nota lição recreio amigo amiga
-irmão irmã pai mãe avó avô tio tia primo prima filho filha bebê menino menina homem mulher pessoa gente vizinho
-cidade bairro rua praça ponte rio mar praia lago ilha monte serra campo floresta árvore folha flor fruta raiz galho
-grama terra areia pedra rocha barro água fogo vento chuva neve nuvem sol lua estrela céu raio trovão frio calor
-verão inverno outono primavera manhã tarde noite dia semana mês ano hora minuto segundo hoje ontem amanhã cedo sempre nunca
-agora antes depois perto longe dentro fora cima baixo frente atrás lado meio comer beber dormir correr andar pular nadar
-voar cantar dançar falar ouvir olhar ver ler escrever desenhar pintar cozinhar lavar limpar varrer abrir fechar subir descer entrar
-sair chegar partir voltar ficar morar trabalhar estudar brincar jogar ganhar perder comprar vender pagar dar receber trazer levar pegar
-soltar puxar empurrar cortar colar dobrar rasgar quebrar consertar plantar regar pescar montar sentar deitar levantar acordar sonhar pensar saber
-querer poder dever gostar amar rir chorar gritar sorrir ajudar esperar procurar achar mostrar contar somar medir pesar grande pequeno
-alto gordo magro forte fraco rápido lento novo velho jovem bonito feio limpo sujo quente doce salgado amargo azedo cheio
-vazio claro escuro largo estreito longo curto pesado leve macio duro liso áspero molhado seco rico pobre feliz triste calmo
-bravo alegre cansado doente esperto bobo fácil difícil caro barato primeiro último certo errado vermelho azul verde amarelo branco preto
-cinza rosa roxo laranja marrom dourado prateado cachorro gato cavalo vaca porco galinha pato ganso ovelha cabra coelho rato peixe
-pássaro pombo coruja águia papagaio cobra sapo tartaruga jacaré leão tigre urso lobo raposa macaco elefante girafa zebra camelo baleia
-golfinho tubarão polvo caranguejo camarão formiga abelha mosca borboleta aranha minhoca caracol pão leite queijo manteiga ovo arroz feijão carne
-frango salada sopa bolo biscoito mel açúcar sal pimenta azeite café chá suco milho batata cenoura tomate cebola alho alface
-couve abóbora pepino banana maçã limão uva melancia melão abacaxi manga mamão goiaba caju coco morango pera ameixa pêssego carro
-ônibus trem barco navio avião moto bicicleta caminhão metrô táxi estrada caminho viagem mala passagem mapa bússola roupa camisa calça
-saia vestido casaco blusa meia sapato bota chinelo chapéu boné luva cachecol cinto bolsa carteira óculos anel brinco corpo cabeça
-rosto olho orelha nariz boca dente língua cabelo pescoço ombro braço mão dedo unha peito barriga costas perna joelho pé
-bola boneca pipa pião carrinho jogo dado carta tabuleiro apito tambor violão piano flauta música canto dança festa presente aniversário
-natal carnaval médico enfermeiro dentista bombeiro policial carteiro padeiro pedreiro pintor motorista piloto cozinheiro garçom vendedor fazendeiro pescador costureira cantor
-ator escritor juiz advogado hospital farmácia mercado padaria loja banco correio igreja museu teatro cinema biblioteca parque estádio fazenda fábrica
-escritório porto aeroporto estação alegria tristeza medo raiva amor saudade vergonha orgulho coragem calma paz sonho ideia história verdade mentira
-segredo pergunta resposta palavra frase letra número conta
+casa porta janela parede teto chão piso sala quarto cozinha banheiro corredor escada varanda quintal jardim garagem telhado muro portão
+cama berço colchão lençol manta coberta tapete cortina almofada sofá poltrona banco cadeira mesa balcão estante armário gaveta prateleira cômoda
+pia torneira ralo chuveiro banheira vaso espelho azulejo tijolo cimento areia pedra vidro madeira metal ferro cobre zinco gesso mármore
+prato copo taça xícara caneca tigela jarra garrafa pote tampa panela frigideira caçarola chaleira escorredor peneira concha colher garfo faca
+lâmina espátula pegador ralador tábua bandeja bacia batedor funil cesto sacola saco pacote caixa lata papel folha envelope pasta caderno
+livro bloco agenda revista jornal cartaz rótulo etiqueta ficha cartão bilhete folheto adesivo capa estojo lápis caneta giz borracha régua
+tesoura cola tinta pincel clipe grampo prego parafuso porca mola gancho fita corda barbante linha agulha alfinete botão zíper tecido
+pano toalha guardanapo lenço avental camisa camiseta blusa calça bermuda saia vestido casaco jaqueta colete suéter moletom uniforme pijama meia
+sapato tênis bota chinelo sandália salto sola cadarço palmilha luva touca boné chapéu cinto faixa fivela bolsa mochila carteira anel
+brinco colar pulseira pingente broche laço lareira fogão forno grelha brasa carvão lenha cinza fumaça vapor calor chama fogo geladeira
+freezer tomada fio cabo lâmpada lanterna pilha bateria rádio câmera relógio alarme campainha controle tela teclado mouse fone celular tablet
+monitor vídeo foto imagem retrato quadro moldura álbum rolo arquivo lista texto frase palavra letra sílaba som voz música canto
+ritmo nota tom acorde canção melodia pausa ruído eco silêncio barulho apito sino buzina motor roda freio carro ônibus metrô
+trem avião navio barco canoa bote jangada remo vela proa popa casco leme âncora boia porto cais viagem passeio rota
+trilha caminho rua avenida praça ponte túnel viaduto estrada pista esquina beco ladeira atalho acostamento calçada bairro cidade vila aldeia
+povoado estado país capital região mapa guia placa sinal farol poste terreno lote sítio chácara fazenda campo horta pomar pasto
+cerca curral estábulo celeiro galpão feira mercado padaria açougue loja banca salão hotel pousada parque clube cinema teatro museu escola
+creche curso aula prova tarefa lição dever classe aluno mestre colega amigo vizinho visita família mãe pai filho filha avó
+avô neto neta tio tia primo prima irmão irmã casal noiva noivo sogra sogro bebê criança jovem adulto idoso gente
+pessoa grupo equipe dupla trio fila par bando parente membro chefe líder corpo cabeça rosto face testa olho orelha ouvido
+nariz boca lábio dente língua gengiva queixo bochecha nuca pescoço ombro braço punho pulso dedo unha palma mão cotovelo peito
+costas cintura barriga umbigo quadril coxa joelho canela perna calcanhar pé pele osso músculo nervo veia sangue saliva lágrima suor
+fôlego hálito tosse espirro soluço bocejo sono sonho fome sede dor cansaço febre gripe resfriado corte mancha pinta ruga calo
+inchaço curativo algodão pomada creme loção sabão sabonete espuma escova pente escovão esponja balde vassoura rodo pá flanela espanador lixo
+poeira sujeira lama barro água rio lago lagoa riacho córrego fonte poço mina mar oceano praia ilha costa onda maré
+duna recife baía enseada monte morro colina pico serra vale gruta caverna rocha barranco planície bosque mata floresta selva clareira
+brejo pântano mangue nuvem sol lua estrela planeta cometa raio trovão chuva garoa granizo neve geada neblina névoa orvalho brisa
+vento vendaval tempo clima dia noite manhã tarde hora minuto semana mês ano década século data prazo turno férias feriado
+folga verão outono inverno primavera estação sombra luz brilho cor matiz escuro claro preto branco vermelho azul verde rosa roxo
+amarelo laranja lilás bege marrom dourado prateado turvo opaco fosco liso áspero rugoso macio duro mole fofo firme grosso fino
+raso fundo alto baixo curto longo largo estreito reto torto curvo plano oco cheio vazio leve pesado morno quente frio
+gelado seco úmido molhado gelatina gelo sal açúcar mel molho óleo azeite vinagre farinha massa trigo milho aveia cevada arroz
+feijão soja ervilha lentilha grão centeio pão torrada biscoito bolacha bolo torta pudim cocada paçoca doce geleia compota mingau iogurte
+coalhada leite queijo nata requeijão manteiga ricota ovo gema carne frango peixe camarão lula polvo ostra sardinha atum salmão tilápia
+bacalhau bife filé lombo costela linguiça presunto alface rúcula agrião couve repolho acelga batata mandioca aipim inhame cenoura nabo rabanete
+abóbora moranga vagem quiabo jiló tomate pepino chuchu abobrinha berinjela pimentão cebola alho gengibre talo broto raiz caule fruto semente
+caroço casca polpa baga cacho penca ramo galho tronco flor pétala espinho capim grama musgo fungo bolor mofo maçã pera
+uva banana manga abacate abacaxi mamão melão melancia goiaba pitanga acerola amora morango pêssego ameixa figo caqui romã limão lima
+mexerica tangerina bergamota caju coco jaca jabuticaba maracujá graviola açaí umbu araçá cupuaçu tamarindo cajá damasco kiwi pinha castanha noz
+amêndoa amendoim pistache avelã granola cacau café chá suco caldo sopa purê farofa pirão cuscuz canjica pamonha tapioca pizza pastel
+coxinha empada esfiha quibe omelete panqueca lasanha nhoque macarrão salada recheio tempero coentro salsa hortelã alecrim louro manjericão orégano cravo
+pimenta cominho cúrcuma açafrão anis baunilha mostarda gergelim sálvia tomilho granito quartzo argila cão gato rato coelho lebre porco vaca
+boi touro bezerro búfalo cabra bode ovelha carneiro cavalo égua potro mula jumento zebra girafa elefante rinoceronte hipopótamo leão tigre
+onça lobo raposa urso panda macaco gorila mico tatu cutia capivara lontra ariranha quati gambá tamanduá preguiça esquilo castor cervo
+alce rena camelo lhama alpaca avestruz ema pato ganso cisne galinha galo pavão peru pombo rolinha pardal sabiá canário coruja
+falcão águia urubu garça cegonha tucano arara papagaio periquito maritaca andorinha pinguim foca golfinho baleia orca tubarão arraia jacaré crocodilo
+lagarto lagartixa iguana cobra serpente jiboia sucuri cascavel sapo rã perereca tartaruga jabuti cágado caracol lesma minhoca larva abelha vespa
+marimbondo formiga cupim besouro joaninha grilo gafanhoto cigarra barata mosca mosquito pernilongo pulga piolho traça mariposa borboleta libélula aranha siri
+caranguejo lagosta marisco mexilhão vieira sururu lambari tainha pacu pintado merluza truta bagre piranha professor médico dentista enfermeiro padeiro confeiteiro
+copeiro garçom cozinheiro balconista vendedor gerente artista pintor cantor ator atleta árbitro técnico piloto motorista cobrador porteiro vigia zelador faxineiro
+jardineiro pedreiro marceneiro carpinteiro serralheiro soldador encanador eletricista mecânico chaveiro costureiro alfaiate barbeiro cabeleireiro manicure sapateiro carteiro lixeiro florista feirante
+fotógrafo cineasta editor autor escritor poeta livreiro repórter locutor radialista recepcionista artesão pescador produtor lavrador vaqueiro tratorista biólogo químico físico
+geólogo engenheiro arquiteto ceramista contador corretor estagiário aprendiz tutor balé dança circo palco cena ato elenco roteiro sessão ingresso plateia
+telão show ensaio peça fábula conto lenda romance prosa verso rima poema gibi desenho esboço traço risca risco rabisco caricatura
+pintura gravura escultura maquete molde modelo estilo tema violão viola guitarra piano harpa flauta trompete trombone tuba saxofone clarinete gaita
+acordeão sanfona tambor pandeiro triângulo cavaquinho agogô chocalho banda coral quarteto conjunto orquestra maestro solista partitura estrofe refrão samba choro
+frevo baião jogo partida rodada ponto gol cesta rede bola peteca raquete taco bastão chute passe saque trave goleiro lateral
+zaga corrida nado mergulho surfe skate patim pedal volante marcha pedalada quadra ginásio estádio arena piscina vestiário time torcida placar
+ouro prata bronze troféu medalha prêmio vitória empate derrota disputa torneio liga campeonato recorde treino esporte desafio lazer abrir fechar
+entrar sair subir descer cair ficar morar viver nascer crescer dormir acordar deitar sentar levantar parar seguir andar correr saltar
+pular pisar rolar girar rodar virar dobrar torcer prender soltar puxar empurrar bater tocar pegar largar levar trazer buscar achar
+perder ganhar vender comprar pagar cobrar gastar poupar juntar somar tirar pôr colocar botar dar pedir doar ceder trocar alugar
+guardar trancar travar destravar cobrir forrar vestir calçar despir usar lavar secar varrer limpar lustrar polir aspirar passar alisar sujar
+molhar encharcar enxugar enxaguar ensaboar esfregar raspar ralar lixar serrar cortar picar fatiar moer rachar partir quebrar descascar coar peneirar
+espremer misturar mexer amassar sovar untar assar fritar tostar grelhar ferver cozinhar refogar temperar salgar adoçar provar cheirar sentir sorver
+beber tomar comer morder roer engolir mastigar lamber cuspir pingar vazar brotar plantar semear regar podar capinar roçar catar cavar
+enterrar tapar tampar vedar lacrar selar furar pregar costurar fiar tecer bordar tingir pintar riscar traçar gravar filmar posar mirar
+focar render criar gerar formar moldar modelar montar desmontar consertar reparar ajustar apertar afrouxar alinhar manter fixar firmar atar amarrar
+enlaçar enrolar esticar estender inchar inflar soprar abanar ventar chover garoar nevar trovejar reluzir brilhar cintilar piscar acender queimar apagar
+arder esquentar esfriar gelar congelar derreter fundir entornar encher lotar esvaziar sugar extrair mergulhar boiar nadar surfar remar velejar navegar
+voar pousar planar decolar zarpar chegar voltar vir ir rever ver olhar notar espiar vigiar zelar ouvir escutar falar dizer
+contar narrar ler reler calar gritar berrar miar latir mugir uivar zumbir rugir piar cacarejar coaxar roncar tossir fungar assoar
+espirrar soluçar bocejar suspirar rir sorrir chorar gemer guiar dirigir pilotar frear acelerar cruzar atravessar desviar contornar rondar circular retornar
+recuar avançar mover mudar oscilar vibrar tremer sacudir balançar agitar saciar coçar arranhar sarar tratar cuidar doer latejar pulsar suar
+corar cansar relaxar alentar repousar pausar cochilar sonhar ninar pentear trançar barbear perfumar maquiar marcar carimbar rubricar assinar anotar grafar
+soletrar escrever copiar editar revisar corrigir rasurar sublinhar grifar rabiscar desenhar ilustrar fotografar ampliar reduzir captar revelar exibir mostrar ocultar
+sumir surgir aparecer espreitar fluir saber crer pensar supor julgar pesar medir avaliar testar comparar estimar prever calcular dividir subtrair
+triplicar ratear lucrar sobrar faltar bastar durar vencer falhar errar acertar tentar obter receber aceitar negar recusar rejeitar reter incluir
+excluir unir ligar casar adotar separar apartar abranger caber conter ocupar demorar atrasar tardar adiantar apressar agilizar esperar aguardar adiar
+cancelar agendar datar pautar listar emitir enviar postar remeter baixar salvar anexar clicar digitar teclar imprimir escanear folhear empilhar ordenar
+arrumar ajeitar faxinar coletar procurar detectar localizar omitir deixar abandonar locar mobiliar equipar lotear arar adubar lavrar irrigar cultivar germinar
+florescer desbotar murchar apodrecer mofar azedar talhar coalhar fermentar minguar diminuir engordar emagrecer alargar estreitar encurtar alongar animar alegrar chatear
+irritar zangar entediar aguentar sofrer temer amar adorar prezar gostar odiar detestar evitar ansiar desejar querer curtir brincar jogar treinar
+ensaiar dançar bailar cantar compor rimar decorar recitar declamar encenar atuar dublar fingir imitar simular empatar disputar competir apoiar ajudar
+acudir socorrer suprir servir prover ofertar sacar retirar reunir agrupar mesclar cooperar revezar alternar variar inovar inventar recriar lançar estrear
+começar iniciar acabar cessar concluir encerrar terminar deter impedir barrar liberar permitir optar decidir escolher definir propor sugerir indicar apontar
+opinar palpitar citar mencionar referir relatar alegar afirmar jurar avisar alertar noticiar informar anunciar orientar ensinar educar instruir estudar cursar
+aprender lembrar recordar esquecer prosar papear saudar chamar convidar acolher abraçar beijar acenar cumprimentar implorar clamar mandar exigir instigar responder
+replicar retrucar rebater explicar justificar declarar traduzir resumir redigir expor consultar sondar indagar cogitar refletir meditar deduzir inferir ponderar duvidar
+confiar partilhar investir aplicar quitar gerir chefiar liderar reger operar cumprir acatar honrar velar auditar fiscalizar demolir erguer refazer reformar
+renovar retocar restaurar reciclar reusar reutilizar remendar bainha crochê tricô renda tubo cano duto antigo velho novo recente moderno atual
+infantil sênior precoce tardio eterno breve rápido lento ágil veloz lerdo súbito pronto prévio futuro remoto perto longe próximo local
+rural urbano comum raro usual típico normal peculiar igual diverso único duplo triplo múltiplo ímpar zero meio metade terço décimo
+dúzia cento dezena centena milhão bilhão primeiro último anterior posterior seguinte central frontal traseiro direito esquerdo interno externo inteiro partido
+solto preso ardente fresco ardido ameno suave brando intenso forte fraco denso puro misto limpo sujo belo lindo feio tosco
+brega nobre pobre rico caro barato justo injusto grátis pago avulso fixo móvel fácil difícil hábil apto capaz útil inútil
+ideal real irreal falso certo errado exato vago nítido tênue visível invisível cego surdo mudo rouco gago destro canhoto loiro
+ruivo moreno grisalho crespo cacheado ondulado peludo gordo magro esguio magrelo roliço robusto frágil sadio são doente febril pálido corado
+rosado azedo amargo salgado picante insosso cru cozido assado frito tostado crocante murcho podre maduro passado manso calmo sereno tenso
+nervoso ansioso aflito triste feliz alegre contente pacato quieto ativo passivo calado falante gentil amável afável cordial cortês rude ríspido
+meigo terno dócil tímido discreto franco sincero honesto leal fiel infiel esperto sagaz astuto matreiro ingênuo distraído atento alerta sério
+cômico engraçado gracioso hilário chato tedioso banal gêmeo anão gigante miúdo graúdo mínimo máximo médio mediano vasto imenso enorme folgado
+frouxo rígido rijo esférico oval redondo quadrado triangular corcunda listrado xadrez riscado mesclado florido vistoso singelo simples elegante bonito asseado
+gasto roto puído rasgado usado íntegro intacto lacrado fechado amplo polar lunar solar terroso rochoso arenoso argiloso lodoso social vital
+final inicial legal geral total parcial global postal casual cético cênico solene formal informal caseiro doméstico agreste fértil estéril nativo
+férreo aéreo sonoro ruidoso musical vocal nasal labial dental oral visual tátil digital manual semestral mensal anual semanal diário bimestral
+bienal sazonal pontual ocioso alheio avesso contrário inverso igualzinho idêntico óbvio lógico ilógico coeso solúvel potável sutil fluido líquido sólido
+gasoso viscoso pastoso poroso leitoso oleoso sedoso aveludado felino canino bovino ovino suíno equino marinho costeiro aquoso aquático nublado chuvoso
+nevado ventoso ensolarado abafado calorento friorento vívido vivo grato ingrato molejo bacana sabido famoso oculto secreto público privado livre isento
+ileso seguro incerto indeciso prático penoso árduo gostoso saboroso cheiroso perfumado zeloso distante extenso correto ilusório concreto abstrato fraterno materno
+paterno juvenil viúvo viúva casado solteiro divorciado pleno rival querido amado mimoso mimado quase ainda muito pouco tanto quanto menos
+mais demais bastante cedo nunca sempre ontem hoje amanhã agora logo depois antes então assim aqui ali cá lá acolá
+além dentro fora acima abaixo adiante atrás diante junto rente sobre sob contra sem com entre até após cada todo
+tudo nada algo alguém ninguém algum nenhum outro mesmo cujo onde aonde qual quem mediante perante salvo exceto embora acaso
+talvez tampouco também sim não nem ora pois porém sequer enfim só somente aliás tão senão outrora arredor acerto adega
+afeto agente ajuste alvo alento alívio altura amor andaime ânimo anzol apego apoio aposta arame ardor aresta aro arte asma
+assunto astro atrito audácia aviso azia babado bagunça baixa balão bambu banho baqueta barraca barrica base batente batom bebedor beijo
+beleza beta bexiga bico bilha birra bisavó bobina boleira bolinha bombom borda bordão borra brecha brita bule busto buquê bujão
+caçamba cadela caibro calção calibre calma calota câmbio campina cana cancela cantiga canudo capote cará cargo carícia carona carreto cartola
+casulo caução causo cavaco cedro certeza chave cheque chiado choque ciclo cifra cima cinzel cílio citação clímax clínica coada cobaia
+cócega colégio colcha colmeia colorau coma comédia comando comadre convite cópia copião corante coroa correia corroer cosmo cotação couro covinha
+cratera criação crista crosta cuidado cultivo cunhado curva custeio dado dádiva degrau deleite demora decote desvio dívida dilema dique divã
+domingo dono dote drama dublê duende edredom eixo elo ementa empenho encaixe encanto enjoo ensino envio enxada escama escape esquema
+escrita esfera espaço estalo estanho estopa estudo estufa etapa êxito excesso extrato fachada façanha faísca fala fama farelo fartura fato
+faxina feltro fibra fígado filete filme fim floco florão flúor folião fonema fôrma formão forró fóssil fralda frieza fronha fubá
+fulano fundão furacão fusível gafe galão gama gargalo garra gastura gêmea germe giga globo glúten gole goma gongo gota grada
+gralha granja graveto greve grude guache guincho haras hélio hera hiato hífen hino honra humor ideia ímã impulso índigo início
+inseto invasão inveja isca jacinto jambo jantar jaula jasmim jeito joia jornada juíza julho junta juro lácteo lajota lambida lanche
+lapso latão latido laudo lavoura laxante leitoa leilão leque licença lida limbo limiar limpeza limpa lindeza locução lona louça luar
+lupa macacão maciez mágoa magma maleta malícia malte mamona manejo mangaba mania manto marca marfim marola marreta máscara matagal matutar
+média medição medusa melado mentira mérito meta mexida micro miolo milhar mínima mira mirante mistura mobília moda moeda moagem molusco
+montão morcego moringa mote muda muco multa mural namoro narina nervura ninhada nobreza nódulo norma novela núcleo oásis obra oca
+oferta oficina ogro ordem ossada ova oxente pactuar página paiol paladar palhaço palmada palpite pane papai papiro papoula parado parcela
+paródia passada patamar patota pavê pedaço pega pérola perícia permuta peruca petúnia pião picada picote pilão pino pinho pipoca pirueta
+pistilo pitada pivô planta pluma poça poleiro pólen poncho porão pose posta pouso prancha prega pressa primor produto prumo pufe
+punhado queda questão quilate quinta quota radinho rajada ralação rancho rasgo razão reboco reboque recanto recém redação rega regente rei
+relevo remada remate remendo renome resina resto retoque reúso ricaço rim riso rochedo rodela roedor rolha rombo ronda rotação rótula
+rubi ruela ruína ruptura sabor saca safanão sagu salame salsão sarau sarro saturar saudade saúva seca sela senha seta série
+serrote serviço sétimo sigilo slogan sóbrio solda soleira solo soma sonda sopro sorvete sotaque subsolo sujeito sumiço susto tabela tablado
+talco talha tamanco tanque tapume tarrafa taxa tear teco teima temor tensão tereré ternura terraço tese teú tico timão timidez
+tino tipo tirante titia toada tonel topada toque toranja tostão trama trapo trava travo treco tremor treze trinca triz troco
+trufa turbo úmero união urina vácuo vagão vaidade valeta varejo variz vazão veículo velhice venta verba verdura verniz versão veste
+via videira viga vinco vinte virada vírgula viseira vitral vivaz voga volta vontade xale xereta xodó zanzar zelo zurro abalo
+afiar agudo aguar amido anexo arado área ater auge babar bafo barca bazar beira bemol bojo bolão bonde breu buço
+bufar abatido abismo abraço acesso acetato adereço adição adepto adesão adverso afeição afetivo afiador afinado afinco afinar agência agradar alagado
+alagar alameda alarde alcance alergia aliado aliança alienar alocar alojar alterar amargor ambição amizade amparo análise animado anúncio apalpar apanhar
+aparar apatia apegar apelido apelar apenas aperto apetite apitar aplauso aprovar aquecer aquário arbusto arredar arredio arruda asfalto asseio assobio
+ateliê aterro aterrar atenção atentar atrair atração atrelar aturar aumento autoria avaria avidez avistar babador babosa bacuri badalo aberto céu
+turma xampu beirar apelidar balança banqueta baralho barbeador barbearia basquete bastidor beiral beliscar bilheteiro bimestre boliche bondade bondoso borbulha borrão
+borrifar botijão brecar brigadeiro brilhante butique casebre chiclete escalada especial favorito futebol caloroso leveza vilão edição dinheiro rechear geladinho sagui
+recreio amiga menino menina homem mulher árvore fruta terra segundo frente lado trabalhar rasgar pescar poder grande pequeno bravo cansado
+bobo cachorro pássaro moto bicicleta caminhão táxi mala passagem bússola roupa cachecol óculos cabelo boneca pipa carrinho carta tabuleiro festa
+presente aniversário natal carnaval bombeiro policial fazendeiro costureira juiz advogado hospital farmácia correio igreja biblioteca fábrica escritório aeroporto alegria tristeza
+medo raiva vergonha orgulho coragem paz história verdade segredo pergunta resposta número conta
 ''',
 };

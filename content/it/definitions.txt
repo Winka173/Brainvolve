@@ -1,0 +1,110 @@
+Recipiente con beccuccio usato per bagnare le piante | annaffiatoio | colapasta, portavaso, secchiello
+Ripiano fissato al muro per appoggiarvi oggetti | mensola | cerniera, pedana, tapparella
+Piccola sporgenza sotto una finestra | davanzale | gradino, corrimano, battiscopa
+Oggetto con setole usato per togliere briciole dal pavimento | scopa | paletta, spugna, straccio
+Utensile che riduce in scaglie il formaggio | grattugia | mestolo, imbuto, frusta
+Involucro di stoffa che riveste il cuscino del letto | federa | tovaglia, coprimaterasso, tenda
+Fermo a molla con cui si fissano i panni al filo | molletta | gancio, puntina, moschettone
+Contenitore forato per scolare la pasta | colapasta | casseruola, insalatiera, terrina
+Piccolo recipiente per versare il latte a tavola | lattiera | zuccheriera, saliera, oliera
+Ruota dentata che trasmette il movimento a un'altra ruota | ingranaggio | cuscinetto, volante, contrappeso
+Attrezzo con una lama larga per rivoltare la terra | vanga | rastrello, falce, cesoia
+Strumento che indica i punti cardinali con un ago magnetico | bussola | clessidra, livella, bilancia
+Sottile frammento appuntito che si stacca da un pezzo di legno | scheggia | listello, segatura, molletta
+Bastoncino di cera con uno stoppino | candela | torcia, fiammifero, lampadina
+Strumento che conta i passi di chi cammina | contapassi | cronometro, termometro, altimetro
+Ricambio sottile con cui scrive una matita meccanica | mina | gommino, temperino, pennino
+Arnese con cui si aprono le bottiglie chiuse da un tappo di sughero | cavatappi | apriscatole, schiaccianoci, pelapatate
+Chiusura che scorre lungo due file di dentini | cerniera | bottone, fibbia, spilla
+Tessuto a rete che impedisce alle zanzare di entrare | zanzariera | persiana, tapparella, saracinesca
+Parte della pianta che assorbe acqua dal terreno | radice | foglia, gemma, petalo
+Rivestimento esterno del tronco di un albero | corteccia | chioma, midollo, resina
+Liquido appiccicoso prodotto da alberi come il pino | resina | rugiada, linfa, schiuma
+Zona di sabbia o ciottoli lungo il mare | spiaggia | scogliera, laguna, foce
+Rilievo di sabbia modellato dal vento | duna | gola, scoglio, valico
+Punto in cui il fiume si riversa in mare | foce | sorgente, ansa, argine
+Terreno in pendenza sul fianco di una montagna | versante | altopiano, conca, pianura
+Stretta insenatura marina tra alte pareti rocciose di origine glaciale | fiordo | delta, promontorio, isolotto
+Goccioline che si depositano sull'erba durante la notte | rugiada | nebbia, brina, grandine
+Strato di cristalli di ghiaccio che si forma sull'erba nelle notti fredde | brina | foschia, vapore, rugiada
+Passaggio che consente di superare una catena montuosa | valico | abisso, radura, terrapieno
+Spazio privo di alberi all'interno di un bosco | radura | siepe, barriera, macchia
+Insieme dei rami e delle foglie di un albero | chioma | tronco, ceppo, corteccia
+Giovane pianta appena spuntata da un seme | germoglio | bulbo, tubero, pollone
+Piccola cavità del terreno dove si raccoglie acqua piovana | pozzanghera | ruscello, sorgente, cascata
+Insieme di pesci della stessa specie che nuotano uniti | banco | sciame, gregge, colonia
+Insieme di api che si spostano in gruppo | sciame | mandria, branco, stormo
+Insieme di uccelli che volano in gruppo | stormo | nidiata, mandria, banco
+Albero il cui frutto è la ghianda | quercia | faggio, betulla, castagno
+Custodia spinosa della castagna | riccio | baccello, guscio, nocciolo
+Somma restituita quando si paga più del prezzo dovuto | resto | anticipo, sconto, acconto
+Documento con cui il negozio attesta un acquisto alla cassa | scontrino | preventivo, catalogo, listino
+Calcolo anticipato del prezzo di un lavoro | preventivo | scontrino, saldo, rimborso
+Persona che ripara tubi e rubinetti | idraulico | falegname, calzolaio, tappezziere
+Persona che cuce o modifica abiti su misura | sarto | ebanista, geometra, vivaista
+Persona che produce vasi e altri oggetti in terracotta | ceramista | orafo, fabbro, vetraio
+Persona che cura un vivaio e vende le piante che vi crescono | vivaista | fornaio, corniciaio, tipografo
+Persona che realizza o ripara mobili in legno | falegname | vetraio, piastrellista, sellaio
+Tecnico che accorda un pianoforte | accordatore | direttore, copista, cantante
+Persona che rileva misure di terreni e ne rappresenta i confini | topografo | meteorologo, scenografo, bibliotecario
+Testo breve che spiega la foto accanto alla quale compare | didascalia | prefazione, indice, dedica
+Testo introduttivo posto prima dei capitoli di un libro | prefazione | appendice, epilogo, glossario
+Elenco alfabetico di termini accompagnati dalle loro spiegazioni | glossario | copertina, capoverso, sommario
+Breve racconto di un episodio curioso realmente accaduto | aneddoto | orario, ricetta, verbale
+Persona a cui è indirizzata una lettera | destinatario | mittente, postino, portinaio
+Chi spedisce una lettera | mittente | destinatario, corriere, doganiere
+Annotazione stampata in fondo a una pagina che chiarisce un passo del testo | nota | titolo, capitolo, frontespizio
+Segno ricurvo che apre o chiude un inciso | parentesi | trattino, asterisco, apostrofo
+Versione preliminare di un testo ancora da rivedere | bozza | ristampa, edizione, estratto
+Fascetta adesiva che reca il nome o il prezzo di un prodotto | etichetta | segnalibro, francobollo, cedolino
+Strada riservata alle biciclette | ciclabile | banchina, carreggiata, rotatoria
+Spazio rialzato lungo il binario dove si aspetta il treno | marciapiede | sottopasso, pensilina, atrio
+Locale o sportello dove si comprano i biglietti | biglietteria | guardaroba, edicola, deposito
+Tettoia che ripara chi aspetta alla fermata | pensilina | panchina, transenna, cabina
+Strada stretta e corta tra edifici di un centro abitato | vicolo | viale, corso, raccordo
+Struttura girevole che lascia passare una persona alla volta | tornello | cancello, paletto, recinto
+Locale di un edificio situato sotto il tetto | soffitta | cantina, androne, veranda
+Corridoio d'ingresso ampio di un palazzo | androne | ballatoio, soppalco, loggia
+Spazio orizzontale che separa due rampe di scale | pianerottolo | gradino, rampa, soglia
+Terreno su cui si pratica il gioco delle bocce | bocciodromo | velodromo, pattinodromo, ippodromo
+Strumento a fiato ad ancia doppia usato nell'orchestra | oboe | flauto, tromba, trombone
+Gruppo musicale formato da quattro esecutori | quartetto | trio, duetto, quintetto
+Oggetto con cui si percuotono i tamburi | bacchetta | archetto, plettro, ancia
+Attrezzo portatile con gradini per raggiungere un ripiano alto | scala | sgabello, mensola, parapetto
+Parte del violino su cui poggiano le corde prima di raggiungere la cordiera | ponticello | riccio, piolo, archetto
+Parte cantata che si ripete con le stesse parole dopo ciascuna strofa | ritornello | preludio, assolo, coda
+Insieme organizzato di persone che cantano simultaneamente | coro | orchestra, compagnia, platea
+Gara in cui i partecipanti si passano il testimone | staffetta | slalom, maratona, cronometro
+Sport in cui si fanno scivolare pietre di granito verso un bersaglio sul ghiaccio | curling | hockey, pattinaggio, slittino
+Suono acuto che l'arbitro produce soffiando in un piccolo strumento | fischio | applauso, rintocco, bagliore
+Girarsi da un fianco all'altro senza trovare una posizione comoda | rigirarsi | sedersi, stiracchiarsi, accovacciarsi
+Togliere il guscio a una noce per estrarne la parte commestibile | sgusciare | sgranare, sbucciare, sbriciolare
+Passare un ingrediente in polvere attraverso una rete sottile | setacciare | impastare, spalmare, glassare
+Mescolare un liquido con acqua per ridurne la concentrazione | diluire | addensare, emulsionare, congelare
+Aprire appena una porta lasciando soltanto uno spiraglio | socchiudere | sigillare, avvitare, martellare
+Ridurre in frammenti minuti schiacciando con le dita | sbriciolare | affettare, tritare, srotolare
+Decorare un ambiente con ornamenti per una festa | addobbare | sgomberare, intonacare, isolare
+Mettere insieme parti costruite separatamente | assemblare | smontare, sezionare, piallare
+Spingere qualcosa verso l'alto servendosi di una leva | sollevare | avvitare, appianare, livellare
+Cambiare il tessuto di rivestimento di una poltrona | rifoderare | ricamare, rammendare, sfilacciare
+Tremare per il freddo | rabbrividire | riscaldarsi, distendersi, sbadigliare
+Copiare un disegno seguendone le linee attraverso un foglio trasparente | ricalcare | ritagliare, sfumare, dipingere
+Fissare con punti di filo provvisori prima della cucitura definitiva | imbastire | tessere, orlare, stirare
+Staccare i chicchi dalla pannocchia | sgranare | snocciolare, pelare, spellare
+Disporre una serie di eventi dal più lontano al più recente | ordinare | mescolare, duplicare, sparpagliare
+Che si può lavare senza rovinarlo | lavabile | portatile, pieghevole, riciclabile
+Che lascia filtrare l'acqua attraverso piccoli fori | permeabile | opaco, rigido, ermetico
+Che si piega facilmente senza rompersi | flessibile | fragile, ruvido, massiccio
+Che non lascia passare la luce | opaco | brillante, trasparente, sottile
+Che presenta piccole asperità al tatto | ruvido | liscio, lucido, morbido
+Che si scioglie in un determinato liquido | solubile | poroso, stabile, pesante
+Che richiede poco sforzo per essere trasportato grazie al peso ridotto | leggero | compatto, lungo, elastico
+Che ha un odore piacevole e delicato | fragrante | insipido, untuoso, acerbo
+Che tende a sgretolarsi con facilità sotto i denti | friabile | filante, gommoso, cremoso
+Che ha poco sapore pur essendo commestibile | insipido | amaro, acidulo, sapido
+Non ancora giunto a maturazione come una pesca ancora dura | acerbo | secco, avariato, candito
+Che si può usare una volta sola prima di gettarlo | monouso | riutilizzabile, ricaricabile, reversibile
+Che si ripete ogni sette giorni | settimanale | giornaliero, mensile, annuale
+Che accade a intervalli non regolari | saltuario | quotidiano, puntuale, costante
+Che si può capovolgere e usare da entrambe le facce | reversibile | regolabile, estensibile, smontabile
+Che costa poco rispetto a quanto offre | conveniente | raffinato, esclusivo, costoso

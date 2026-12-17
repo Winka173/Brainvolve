@@ -1,0 +1,110 @@
+Buah sitrus | limau kasturi | betik, mangga, ciku
+Sayur berdaun | sawi | lobak putih, terung, timun
+Kekacang | kacang kuda | bijan, beras, oat
+Ubi | keledek | bendi, betik, saderi
+Rempah daripada kuntum bunga kering | bunga cengkih | jintan putih, lada hitam, biji ketumbar
+Bahan pemanis | gula Melaka | asam jawa, garam, serbuk lada
+Minyak yang biasa digunakan untuk menggoreng | minyak sawit | cuka, santan, air kapur
+Hasil tenusu | yogurt | tauhu, tempe, santan
+Makanan berasaskan soya | tempe | tapai pulut, dadih susu, bubur jagung
+Kuih yang dibungkus dengan daun pisang sebelum dikukus | lepat pisang | kuih keria, onde-onde, kuih cincin
+Minuman panas | teh tarik | air batu campur, jeli kelapa, aiskrim
+Bijirin | gandum | kuaci, badam, gajus
+Ikan air tawar | patin | tongkol, tenggiri, kembung
+Hidupan laut bercangkerang dua | kupang | sotong, kurita, udang
+Burung yang tidak boleh terbang | burung unta | merpati, pipit, helang
+Mamalia yang boleh terbang | kelawar | layang-layang, merbah, enggang
+Reptilia | biawak | tenggiling, tikus, kodok
+Amfibia | salamander | tokek, cicak, ular
+Serangga yang menghasilkan madu | lebah | pepatung, belalang, rama-rama
+Haiwan berkaki lapan | labah-labah | cengkerik, semut, lipas
+Haiwan tanpa kaki | lintah | lipan, ulat beluncas, kalajengking
+Kucing besar liar | harimau | musang, anjing hutan, serigala
+Mamalia laut | dugong | jerung, pari, penyu
+Haiwan yang membawa anak dalam kantung | kanggaru | zirafah, zebra, badak
+Burung pemangsa yang berkuku tajam | helang | tekukur, merak, kenari
+Organ deria penglihatan | mata | lidah, kulit, telinga
+Sendi di lengan | siku | lutut, buku lali, rahang
+Bahagian tumbuhan yang menyerap air dari tanah | akar | kelopak, bunga, buah
+Jenis buluh | buluh betung | pokok getah, pokok rambutan, pokok jambu
+Bunga yang tumbuh di permukaan kolam | teratai | bunga raya, bunga melur, bunga kenanga
+Buah berkulit duri tajam | durian | rambai, mata kucing, duku
+Pokok yang menghasilkan lateks komersial | pokok getah | pokok durian, pokok manggis, pokok rambutan
+Bentuk muka bumi pinggir laut | tanjung | kawah gunung berapi, bukit pasir gurun, lembah sungai pedalaman
+Aliran air semula jadi | sungai | kolam, tasik, telaga
+Kejadian cuaca yang mengurangkan jarak penglihatan | kabus | cahaya matahari, angin sepoi-sepoi, embun
+Bahan yang ditarik kuat oleh magnet | besi | kaca, getah, kayu
+Logam berharga | emas | besi, timah, zink
+Bahan lutsinar untuk tingkap | kaca | kadbod, papan lapis, kulit
+Bahan api fosil | arang batu | kayu api, sekam padi, tempurung kelapa
+Sumber tenaga boleh baharu | angin | petroleum, gas asli, arang batu
+Planet | Zuhrah | Bulan, Matahari, komet
+Satelit semula jadi Bumi | Bulan | Marikh, Zuhal, Utarid
+Bentuk tiga sisi | segi tiga | bulatan, segi empat, bujur
+Bentuk pepejal dengan enam muka segi empat sama | kubus | kon, sfera, silinder
+Unit panjang | sentimeter | saat, gram, liter
+Unit masa | minit | meter, watt, hektar
+Unit jisim | kilogram | kilometer, kiloliter, kilowatt
+Nombor perdana | tujuh | empat, sembilan, dua belas
+Nombor genap | lapan | tiga, lima, sebelas
+Bulan yang ada 28 atau 29 hari | Februari | April, Jun, Ogos
+Hari hujung minggu di Kuala Lumpur | Ahad | Isnin, Selasa, Rabu
+Alat muzik bertali | gitar | seruling, gendang, trompet
+Alat muzik tiupan | serunai | kompang, gong, rebana
+Alat muzik dengan bilah kayu yang diketuk | xilofon | gitar, akordion, seruling
+Alat muzik dengan kulit yang dipukul | rebana | gong, gitar, biola
+Sukan yang menggunakan bulu tangkis | badminton | bola jaring, bola baling, skuasy
+Sukan yang menggunakan kayu melengkung untuk menguis bola | hoki padang | bola tampar, ragbi, futsal
+Sukan air | terjun papan anjal | berbasikal, memanah, boling
+Acara larian pecut | 100 meter | lontar peluru, rejam lembing, lompat kijang
+Permainan tradisional dengan lubang dan buah kecil | congkak | galah panjang, gasing, sepak raga
+Permainan dengan buah raja dan permaisuri | catur | dam, congkak, batu seremban
+Permainan tradisional yang diterbangkan dengan tali | wau | gasing, congkak, batu seremban
+Kenderaan di atas landasan | kereta api | teksi, bas, motosikal
+Kenderaan air tanpa enjin | sampan dayung | feri bermotor, bot tunda, kapal kontena
+Kenderaan yang terbang dengan rotor | helikopter | belon udara panas, peluncur udara, kapal layar
+Tempat kapal berlabuh | pelabuhan | lapangan terbang, stesen kereta api, terminal bas
+Dokumen perjalanan antarabangsa | pasport | lesen memancing, sijil lahir, kad perpustakaan
+Orang yang membaiki paip bocor | tukang paip | jurugambar, tukang masak, tukang jahit
+Pekerja yang mengukur sempadan tanah | juruukur tanah | pustakawan, jurufoto, mekanik
+Pakar yang merawat haiwan | doktor haiwan | doktor gigi, ahli geologi, arkitek
+Orang yang mereka bentuk bangunan | arkitek | pemandu, posmen, pendandan rambut
+Pekerja yang menyediakan pastri | cef pastri | tukang kebun, pengawal, juruwang
+Tempat meminjam buku | perpustakaan | kedai kasut, kedai bunga, bengkel tayar
+Tempat menyaksikan filem | pawagam | klinik, balai bomba, farmasi
+Tempat melihat koleksi artifak bersejarah | muzium | gimnasium, pejabat pos, kedai runcit
+Tempat menanam padi | sawah | dusun, lombong, padang golf
+Tempat pokok buah ditanam untuk hasilnya | dusun | nurseri bunga, kolam ternakan, ladang teh
+Alat untuk memotong kain | gunting | jarum, pita ukur, pembaris
+Alat tangan untuk memutar skru | pemutar skru | penyepit, pita pelekat, baldi
+Alat untuk mencabut paku | tukul kuku kambing | gergaji, berus cat, sepana
+Alat pengukur suhu | termometer | jam randik, neraca, kompas
+Alat yang menunjukkan arah utara | kompas | kanta, mikroskop, kalkulator
+Alat yang digunakan untuk melihat sel | mikroskop | teleskop, barometer, pembesar suara
+Peralatan untuk memasak nasi secara automatik | periuk nasi | penapis teh, teko, jug
+Peralatan untuk menyejukbekukan makanan | peti sejuk beku | ketuhar, pembakar roti, pengisar
+Benda untuk alas kepala ketika tidur | bantal | besen, baldi, bakul
+Pakaian yang disarung pada kaki | stoking | tali pinggang, topi, sarung tangan
+Aksesori pada pergelangan tangan | gelang | rantai leher, anting-anting, kerongsang
+Pakaian luar untuk cuaca hujan | baju hujan | selendang, kemeja-T, tali leher
+Pakaian berlipat yang menutup kepala dalam busana Melayu | tengkolok | kain samping, kerongsang, capal
+Barang kemas pada cuping telinga | anting-anting | gelang, cincin, tali pinggang
+Alat untuk melekatkan butang dengan benang | jarum | pembaris, pemadam, pengokot
+Bahan untuk menulis pada papan hitam | kapur | krayon, cat minyak, dakwat pen
+Bekalan untuk melekatkan kertas | gam | pembaris, pen penanda, pemadam
+Tanda untuk mengakhiri soalan | tanda soal | tanda seru, tanda kurung, tanda hubung
+Kata ganti nama diri pertama | saya | awak, dia, mereka
+Kata sendi nama | daripada | sebelah, bawah, selari
+Kata bilangan pecahan | separuh | tiga, seratus, sembilan
+Perasaan yang menyenangkan | gembira | kecewa, cemas, gusar
+Perasaan yang menunjukkan kegusaran | gelisah | riang, bangga, lega
+Perbuatan menggunakan hidung | menghidu | mengintai, meraba, mendengar
+Perbuatan menggunakan gigi untuk memotong makanan | menggigit | menjilat, menelan, menghirup
+Cara bergerak dengan melonjak ke udara | melompat | merangkak, merayap, mengesot
+Tindakan menambah air pada pokok | menyiram | memangkas, merumput, mencangkul
+Cara memasak dengan wap air | mengukus | menumis, membakar, menggoreng
+Kerja mengasingkan ketulan daripada tepung | mengayak | menguli, mengadun, mengukus
+Aktiviti menyilangkan benang untuk menghasilkan kain | menenun | mengukir, menempa, memahat
+Barang untuk mengelap badan selepas mandi | tuala | besen, gayung, sabun
+Benda yang memancarkan cahaya | lampu suluh | cermin, langsir, tikar
+Peranti untuk merakam bunyi | perakam suara | tetikus, penghala, mesin pencetak

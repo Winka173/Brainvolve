@@ -1,3 +1,113 @@
+Utensílio com um cabo e uma parte funda usado para servir sopa | concha | espátula, coador, ralador
+Parte estreita do calçado que se estende sob os cadarços | lingueta | palmilha, biqueira, sola
+Faixa junto ao chão que protege a base da parede | rodapé | beiral, soleira, peitoril
+Faixa de tecido que se coloca em volta do pescoço para se aquecer | cachecol | avental, colete, suspensório
+Lugar destinado a guardar potes e mantimentos | despensa | varanda, lavanderia, garagem
+Caminho estreito por onde se anda a pé em meio à natureza | trilha | barranco, clareira, margem
+Peça de metal pela qual uma porta gira ao abrir | dobradiça | trinco, maçaneta, ferrolho
+Superfície com dentes usada para reduzir alimentos a tirinhas | ralador | escorredor, espremedor, descascador
+Ferramenta com dentes usada para cortar madeira | serrote | broca, plaina, martelo
+Recipiente de boca larga usado para lavar roupa à mão | bacia | garrafa, saleiro, bule
+Peça de arame que o grampeador dobra para prender folhas | grampo | botão, puxador, rebite
+Extremidade do telhado que passa da linha da parede | beiral | alicerce, batente, calçada
+Instrumento usado para descobrir onde fica o norte magnético | bússola | ampulheta, esquadro, luneta
+Divisão interna de uma bolsa própria para guardar objetos pequenos | bolso | fecho, forro, punho
+Peça que permite acender ou apagar uma lâmpada com um toque | interruptor | tomada, bocal, plugue
+Superfície horizontal na base da abertura de uma janela | peitoril | rodapé, degrau, corrimão
+Pedaço pequeno que se desprende do pão | migalha | caldo, lasca, semente
+Parte que reveste por fora uma fruta como a laranja | casca | polpa, caroço, gomo
+Folha colorida que forma parte de uma flor | pétala | raiz, caule, espinho
+Parte achatada e cortante de uma faca | lâmina | cabo, rebite, ponta
+Suporte com vários ganchos para pendurar casacos ou chapéus | cabideiro | varal, biombo, gaveteiro
+Parte mais alta de um monte ou de uma montanha | cume | vale, vereda, foz
+Interior macio de um pão | miolo | borda, fatia, crosta
+Via escavada ou construída para conduzir água entre dois pontos | canal | ilha, encosta, lagoa
+Marca deixada pela passagem de uma pessoa ou de um objeto | rastro | lampejo, ruído, aroma
+Porção de terra cercada de água por todos os lados | ilha | planície, encosta, península
+Lugar onde um rio deságua | foz | nascente, leito, afluente
+Área mais baixa e alongada entre montanhas ou colinas | vale | morro, pico, penhasco
+Local onde se cultivam árvores frutíferas | pomar | horta, viveiro, curral
+Área sem árvores no meio de uma mata | clareira | copa, colina, campina
+Água que cai em gotas muito finas e espaçadas | garoa | rajada, neblina, granizo
+Camada fina de cristais de gelo na superfície das plantas | geada | orvalho, sereno, nevoeiro
+Gotas que se formam nas folhas durante a noite pela condensação da umidade | orvalho | granizo, fumaça, poeira
+Som que retorna ao bater numa superfície distante | eco | apito, sussurro, estalo
+Vento fraco e agradável | brisa | vendaval, trovoada, redemoinho
+Grãos pequenos de pedra acumulados no chão | cascalho | lodo, húmus, seiva
+Estrutura pequena de onde podem nascer folhas ou flores num ramo | gema | copa, raiz, semente
+Conjunto de ramos e folhas na parte superior de uma árvore | copa | tronco, casca, semente
+Parte da árvore que sustenta os galhos | tronco | folhagem, raiz, flor
+Marcação na pele deixada após a cicatrização de um corte | cicatriz | ruga, sarda, pinta
+Pele que cobre e protege o olho quando ele se fecha | pálpebra | cílio, pupila, íris
+Parte do corpo que liga a mão ao antebraço | punho | cotovelo, ombro, tornozelo
+Articulação que permite dobrar a perna entre a coxa e a canela | joelho | quadril, punho, tornozelo
+Parte de trás do pé que toca o chão ao caminhar | calcanhar | tornozelo, canela, joelho
+Movimento rápido que fecha e abre os olhos | piscada | bocejo, espirro, soluço
+Inspiração profunda e involuntária com a boca bem aberta | bocejo | risada, assobio, suspiro
+Som produzido ao soprar com os lábios quase fechados | assobio | fungada, tosse, tropeço
+Pessoa que faz e conserta móveis de madeira | marceneiro | vidraceiro, eletricista, azulejista
+Profissional que instala ou conserta canos de água | encanador | serralheiro, carpinteiro, chaveiro
+Profissional especializado no assentamento de azulejos | azulejista | jardineiro, tapeceiro, vidraceiro
+Pessoa que vai a um evento e assiste ao que acontece | espectador | narrador, diretor, autor
+Quem compartilha o mesmo local de trabalho ou de estudo | colega | vizinho, visitante, freguês
+Pessoa que está passando a pé por determinado local | transeunte | ciclista, passageiro, condutor
+Pessoa que administra um condomínio em nome dos moradores | síndico | carteiro, corretor, motorista
+Lugar onde os viajantes podem se hospedar por curtos períodos | pousada | padaria, oficina, cartório
+Local onde os ônibus ficam guardados quando saem de circulação | garagem | bilheteria, plataforma, guarita
+Local onde se faz pão para vender | padaria | papelaria, peixaria, sapataria
+Estabelecimento que oferece conserto e revisão de veículos | oficina | armazém, floricultura, cantina
+Área que recebe aviões para pousos e decolagens regulares | aeroporto | rodoviária, porto, usina
+Parte elevada de uma estação onde os passageiros esperam o trem | plataforma | portaria, catraca, cabine
+Encontro de duas ruas na ponta de um quarteirão | esquina | viaduto, túnel, calçada
+Passagem subterrânea ou escavada numa montanha | túnel | ponte, rampa, passarela
+Via pavimentada ao lado da rua feita para pedestres | calçada | canteiro, acostamento, ciclovia
+Barra firme ao lado da escada que serve de apoio para a mão | corrimão | ressalto, degrau, rodapé
+Caminho inclinado que liga dois níveis sem degraus | rampa | plataforma, escada, elevador
+Peça colocada sob um móvel para compensar um desnível | calço | pino, gancho, cabo
+Barra pequena movida com a mão para manter a porta fechada | ferrolho | cortina, dobradiça, batente
+Conjunto de objetos colocados um sobre o outro para formar uma coluna | pilha | fileira, camada, faixa
+Sequência de pessoas que esperam uma de cada vez para ser atendidas | fila | equipe, plateia, turma
+Grupo de peixes que nadam juntos | cardume | bando, matilha, rebanho
+Grupo de cães que andam juntos | matilha | enxame, manada, cardume
+Grupo de abelhas que se deslocam juntas | enxame | ninhada, cardume, rebanho
+Filhotes de uma mesma fêmea que nasceram de uma só vez | ninhada | manada, tropa, bando
+Planta de caule macio cujas folhas podem ser usadas como tempero | erva | pitada, caldo, salmoura
+Pequena quantidade de tempero que se pega entre dois dedos | pitada | porção, camada, fatia
+Preparação líquida obtida pelo cozimento de legumes ou carne em água | caldo | farinha, massa, creme
+Pasta feita ao amassar alimentos cozidos até ficarem lisos | purê | torrada, salada, farofa
+Preparação que leva farinha de mandioca torrada com temperos | farofa | pamonha, polenta, pipoca
+Parte interna e dura de algumas frutas que abriga a semente | caroço | polpa, bagaço, casca
+Líquido que se obtém ao espremer frutas | suco | grude, farelo, resíduo
+Pão de origem francesa feito com massa folhada e tradicionalmente encurvado nas pontas | croissant | biscoito, mingau, bolo
+Doce de frutas cozidas com açúcar que tem consistência gelatinosa | geleia | pudim, merengue, canjica
+Ação de transformar um alimento sólido em tiras usando um ralador | ralar | coar, sovar, fatiar
+Apertar e dobrar a massa repetidas vezes para deixá-la elástica | sovar | grelhar, descascar, peneirar
+Separar a parte líquida da parte sólida fazendo passar por um filtro | coar | torrar, fatiar, raspar
+Cozinhar até a superfície ficar com uma cor parecida com ouro | dourar | dissolver, congelar, desfiar
+Soltar em fios um tecido ou um alimento cozido | desfiar | bater, picar, enrolar
+Recolher os frutos ou grãos depois de prontos no pé | colher | semear, podar, capinar
+Cortar ramos de uma planta para controlar seu crescimento | podar | irrigar, adubar, transplantar
+Espalhar sementes na terra para que germinem | semear | colher, sachar, aparar
+Fornecer água ao solo por canais ou equipamentos | irrigar | capinar, enxertar, peneirar
+Fazer o ar entrar em um espaço para renová-lo | arejar | tampar, embalar, selar
+Remover os vincos de uma roupa com um ferro quente | passar | tingir, remendar, tricotar
+Usar linha e agulha para unir pedaços de tecido | costurar | dobrar, lavar, estampar
+Dobrar e costurar a ponta de uma roupa para fazer o acabamento | embainhar | desbotar, rasgar, franzir
+Fazer uma peça de tecido passando fios uns pelos outros no tear | tecer | polir, esculpir, fundir
+Alisar uma superfície até que brilhe | polir | manchar, descascar, enrugar
+Perder a cor original aos poucos pela exposição ao sol ou por lavagens | desbotar | engomar, cerzir, bordar
+Soltar o que estava preso com um nó ou laço | desatar | selar, amassar, enrolar
+Dispor itens de acordo com um critério como tamanho ou data | ordenar | embaralhar, apagar, rasurar
+Tornar um texto mais curto mantendo suas ideias principais | resumir | alongar, soletrar, copiar
+Dizer em voz alta uma de cada vez as letras de uma palavra | soletrar | abreviar, traduzir, desenhar
+Escrever um texto rapidamente para desenvolver as ideias antes da versão final | rascunhar | imprimir, carimbar, arquivar
+Juntar folhas ou um documento suplementar a outro documento | anexar | destacar, rasgar, excluir
+Guardar documentos em ordem para poder localizá-los e consultá-los depois | arquivar | amassar, recortar, molhar
+Calcular de modo aproximado quando um valor exato não é necessário | estimar | assinar, nomear, enumerar
+Substituir um número por outro próximo seguindo uma regra de precisão | arredondar | assinar, nomear, enumerar
+Colocar uma peça de modo que fique firme dentro de outra | encaixar | diluir, torcer, amassar
+Queixar-se em voz baixa e com mau humor | resmungar | elogiar, cochilar, brincar
+Deixar para uma data posterior algo marcado para agora | adiar | iniciar, apressar, manter
 pessoa que pilota um avião | piloto | padeiro, marinheiro, encanador
 lugar onde se emprestam livros | biblioteca | fábrica, estádio, garagem
 refeição feita de manhã | café da manhã | jantar, ceia, sobremesa

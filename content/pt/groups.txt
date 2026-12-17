@@ -1,3 +1,1853 @@
+Formas para bolo: redonda, retangular, quadrada, com furo
+Cobertas de cama: edredom, manta, colcha, cobertor
+Animais com casco: cavalo, jumento, zebra, anta
+Frutas cítricas: laranja, limão, tangerina, toranja
+
+Recipientes para beber: copo, taça, caneca, caneco
+Frutas de cacho: uva, banana, tâmara, açaí
+Móveis para sentar: cadeira, poltrona, banqueta, sofá
+Estampas de tecido: listras, poás, florais, arabescos
+
+Partes da janela: vidro, peitoril, batente, caixilho
+Verduras de folha: alface, couve, rúcula, agrião
+Parentes mais velhos: avô, avó, bisavô, bisavó
+Esportes de raquete: tênis, badmínton, squash, padel
+
+Materiais escolares: lápis, borracha, apontador, caderno
+Peças de banho: maiô, sunga, biquíni, saída de praia
+Flores de jardim: rosa, margarida, tulipa, cravo
+Transportes sobre trilhos: trem, metrô, bonde, monotrilho
+
+Temperos de folha: manjericão, sálvia, louro, orégano
+Partes do pé: calcanhar, sola, dedão, tornozelo
+Roupas de dormir: pijama, camisola, babydoll, robe
+Publicações em série: gibi, revista, jornal, boletim
+
+Pontos de embarque: rodoviária, aeroporto, estação, porto
+Limpam o chão: vassoura, esfregão, aspirador, rodo
+Doces de aniversário: brigadeiro, beijinho, cajuzinho, camafeu
+Animais de brejo: sapo, rã, perereca, jacaré
+
+Marcas de pontuação: vírgula, ponto final, dois-pontos, reticências
+Roupas para frio: casaco, suéter, cardigã, parca
+Instrumentos de corda: violão, violino, viola, bandolim
+Instalações de fazenda: celeiro, estábulo, galinheiro, curral
+
+Peças de bicicleta: guidão, selim, pedal, corrente
+Sanduíches de lanchonete: bauru, misto, hambúrguer, beirute
+Sentidos do corpo: audição, visão, olfato, paladar
+Loja de roupa: provador, cabide, arara, etiqueta
+
+Noite sem eletricidade: vela, lamparina, lanterna, lampião
+Partes do ovo: clara, gema, casca, membrana
+Desenhos com régua: triângulo, quadrado, retângulo, trapézio
+Cuidados com os dentes: escova, fio dental, creme dental, enxaguante
+
+Sabores de sorvete: flocos, napolitano, creme, pistache
+Partes do rosto: queixo, testa, bochecha, nariz
+Espaços de praça: coreto, chafariz, canteiro, playground
+Meios de pagamento: dinheiro, cartão, cheque, pix
+
+Pequenos eletros de cozinha: batedeira, mixer, liquidificador, centrífuga
+Transporte por água: balsa, canoa, lancha, rebocador
+Sinais de frio: arrepio, tremedeira, pele arrepiada, mãos geladas
+Metais de oficina: ferro, aço, cobre, alumínio
+
+Documentos com valores: recibo, nota fiscal, cupom fiscal, orçamento
+Frutas de polpa amarela: manga, damasco, pêssego, abacaxi
+Profissões da construção: pedreiro, azulejista, encanador, gesseiro
+Aves de criação: galinha, peru, ganso, marreco
+
+Partes da camisa: gola, punho, manga, carcela
+Carnaval de rua: confete, serpentina, bloco, máscara
+Ações na horta: semear, regar, capinar, colher
+Sabores básicos: doce, salgado, amargo, azedo
+
+Cortes de calça: reta, cenoura, flare, pantalona
+Peças de bijuteria: brinco, anel, broche, pingente
+Sobremesas geladas: picolé, geladinho, raspadinha, sorvete
+Pontos cardeais básicos: norte, sul, leste, oeste
+
+Telhas por material: cerâmica, fibrocimento, concreto, zinco
+Profissões de cozinha: chef, confeiteiro, padeiro, pizzaiolo
+Períodos do dia: manhã, tarde, noite, madrugada
+Jogos de tabuleiro: xadrez, damas, gamão, ludo
+
+Ervas para chá: camomila, hortelã, erva-doce, capim-limão
+Objetos de costura: agulha, dedal, alfinete, carretel
+Corridas do atletismo: revezamento, maratona, meia maratona, com barreiras
+Movimentos da cabeça: inclinar, assentir, virar, erguer
+
+Partes do banheiro: pia, chuveiro, boxe, vaso sanitário
+Arroz por variedade: arbóreo, basmati, parboilizado, agulhinha
+Animais de jardim: minhoca, caracol, joaninha, tatuzinho
+Cursos de graduação: engenharia, arquitetura, pedagogia, letras
+
+Luzes do carro: farol, lanterna, seta, luz de freio
+Produtos de padaria: broa, bisnaga, pão francês, rosquinha
+Coleções de passatempo: selos, moedas, miniaturas, figurinhas
+Materiais de desenho: giz, pastel, carvão, canetinha
+
+Camas por tamanho: solteiro, casal, queen, king
+Ações da máquina de lavar: lavar, enxaguar, centrifugar, drenar
+Cães por raça: poodle, beagle, boxer, dálmata
+Família por casamento: sogro, sogra, genro, nora
+
+Instrumentos de tecla: piano, órgão, teclado, acordeão
+Usados na rega: regador, borrifador, mangueira, gotejador
+Pratos com feijão: feijoada, tutu, tropeiro, acarajé
+Precipitação do céu: chuva, granizo, neve, garoa
+
+Peças da lapiseira: corpo, clipe, grafite, mola
+Bebidas quentes: café, capuchino, chimarrão, chocolate
+Lugares de compras: shopping, feira, mercado, mercearia
+Frutas desidratadas: uva-passa, tâmara seca, ameixa seca, maçã seca
+
+Objetos para viagem: mala, mochila, nécessaire, frasqueira
+Peixes de rio: pacu, pintado, lambari, dourado
+Itens para remendar: retalho, linha, agulha, remendo
+Cereais de lavoura: aveia, sorgo, trigo, cevada
+
+Vestígios de chuva: poça, goteira, enxurrada, lama
+Estruturas de ponte: pilar, tabuleiro, guarda-corpo, vão
+Esportes em piscina: natação, polo aquático, nado artístico, mergulho
+Ingredientes de salada: alface, pepino, rabanete, tomate
+
+Etapas de contratação: triagem, entrevista, dinâmica, admissão
+Partes da mão: palma, dorso, punho, dedos
+Plantas com espinhos: cacto, roseira, limoeiro, buganvília
+Biscoitos por formato: rosquinha, palito, argolinha, estrela
+
+Partes do tênis: cadarço, palmilha, solado, lingueta
+Molhos de massa: pesto, bolonhesa, sugo, carbonara
+Recipientes de lixo: lixeira, contêiner, caçamba, cesto
+Brinquedos de parquinho: balanço, gangorra, escorregador, trepa-trepa
+
+Peças do telhado: telha, rufo, calha, cumeeira
+Órgãos da digestão: estômago, esôfago, intestino, fígado
+Doces de amendoim: paçoca, pé de moleque, pé de moça, praliné
+Atos do comprador: pechinchar, comparar, pagar, trocar
+
+Texturas do pão: crocante, macio, fofo, borrachudo
+Partes do guarda-chuva: cabo, varetas, tecido, ponteira
+Jornadas de trabalho: integral, parcial, noturna, alternada
+Pequenos roedores: esquilo, hamster, camundongo, preá
+
+Nuvens por forma: cirros, cúmulos, estratos, nimbos
+Frutas do quintal: acerola, pitanga, goiaba, graviola
+Usados na pintura: pincel, rolo, espátula, bandeja
+Espaços de escola: pátio, refeitório, quadra, secretaria
+
+Lanches de rua: pastel, coxinha, quibe, esfiha
+Partes da orelha: lóbulo, hélice, concha, trago
+Máquinas da lavoura: trator, semeadora, colheitadeira, ensiladeira
+Pontos de crochê: correntinha, ponto baixo, ponto alto, ponto baixinho
+
+Árvores da calçada: quaresmeira, ipê, flamboyant, pata-de-vaca
+Cargos de escritório: analista, assistente, recepcionista, gerente
+Massas em fita: talharim, fettuccine, tagliatelle, pappardelle
+Itens de primeiros socorros: gaze, atadura, esparadrapo, curativo
+
+Calor na cozinha: assar, fritar, tostar, grelhar
+Instrumentos de sopro: flauta, clarinete, oboé, fagote
+Locais de plantio: horta, pomar, lavoura, viveiro
+Partes da blusa: decote, barra, manga, costura
+
+Carnes para churrasco: picanha, maminha, fraldinha, alcatra
+Deformações na roupa: vinco, prega, dobra, amarrotado
+Partes da avenida: calçada, acostamento, canteiro, faixa
+Esportes com prancha: surfe, snowboard, skate, bodyboard
+
+Momentos na escola: recreio, aula, chamada, saída
+Pássaros de canto: canário, sabiá, coleiro, curió
+Tapetes por técnica: crochê, tear, tufado, agulhado
+Cobrança no pedágio: cancela, guichê, cabine, tag
+
+Utensílios para coar: peneira, coador, passador, filtro
+Partes do joelho: patela, menisco, cartilagem, ligamento
+Vestuário de corrida: viseira, bermuda, regata, meia
+Nomes de meses: janeiro, abril, agosto, novembro
+
+Organização de documentos: fichário, classificador, prancheta, pasta
+Peças do ventilador: hélice, grade, base, eixo
+Hortaliças de raiz: cenoura, beterraba, nabo, rabanete
+Jogos de palavras: forca, anagrama, cruzadinha, caça-palavras
+
+Na borda da piscina: escada, ducha, ralo, deck
+Partes da flor: pétala, sépala, estame, pistilo
+Coberturas de confeitaria: chantili, ganache, glacê, merengue
+Pavimentos de rua: asfalto, paralelepípedo, concreto, bloquete
+
+Ritmos para dançar: forró, samba, salsa, bolero
+Ações do vento: assobiar, balançar, espalhar, soprar
+Ferragens da porta: dobradiça, fechadura, maçaneta, trinco
+Laticínios de geladeira: iogurte, requeijão, coalhada, ricota
+
+Gatos por raça: persa, siamês, angorá, birmanês
+Embalagens de presente: caixa, sacola, envelope, saquinho
+Sabores de bolo: fubá, coco, chocolate, cenoura
+Enfeites de arraiá: bandeirinha, balão de papel, fitilho, espantalho
+
+Para lavar as mãos: sabonete, torneira, toalha, pia
+Partes do sofá: assento, encosto, braço, pé
+Árvores de fruta: mangueira, goiabeira, jaqueira, abacateiro
+Operações de matemática: soma, subtração, multiplicação, divisão
+
+Fechamentos de roupa: zíper, botão, velcro, colchete
+Assados de padaria: croissant, folhado, empada, pão de queijo
+Peças do relógio: mostrador, ponteiro, coroa, pulseira
+Transporte no ar: avião, helicóptero, planador, balão
+
+Fases da Lua: nova, crescente, cheia, minguante
+Tipos de açúcar: refinado, cristal, mascavo, demerara
+Máquinas sobre esteiras: escavadeira, trator, perfuratriz, colheitadeira
+Saltos do atletismo: em altura, em distância, triplo, com vara
+
+Cortes de cabelo: chanel, repicado, degradê, militar
+Festas de aniversário: convite, vela, balão, lembrancinha
+Aulas de ciências: lupa, becker, pipeta, microscópio
+Cantos da fazenda: pasto, terreiro, paiol, chiqueiro
+
+Máquinas que costuram: overloque, galoneira, interloque, reta
+Mudança de endereço: frete, caixote, embalagem, etiqueta
+Caldos de inverno: de ervilha, de feijão, verde, de mandioca
+Dentes por tipo: incisivo, canino, pré-molar, molar
+
+Materiais de copos: vidro, plástico, papel, metal
+Ciclo das formigas: ovo, larva, pupa, adulta
+Ações de fotógrafo: enquadrar, focar, disparar, revelar
+Horários de refeição: café da manhã, almoço, lanche, jantar
+
+Peças da bicicleta: quadro, garfo, aro, câmbio
+Répteis com patas: lagarto, jacaré, iguana, lagartixa
+Tecnologia de escritório: monitor, impressora, scanner, roteador
+Frutas com caroço: ameixa, pêssego, nectarina, cereja
+
+Usados para cavar: pá, enxadão, cavadeira, enxada
+Compromissos na agenda: aniversário, reunião, consulta, entrevista
+Sons de cachorro: latido, rosnado, uivo, ganido
+Pratos de arroz: risoto, arroz de forno, arroz-doce, baião de dois
+
+Trilhas de caminhada: subida, descida, atalho, mirante
+Sabores de pizza: calabresa, portuguesa, marguerita, muçarela
+Itens de barbear: espuma, lâmina, barbeador, pincel
+Trabalhos na escola: prova, resumo, seminário, redação
+
+Tipos de chuva: garoa, pancada, chuvisco, aguaceiro
+Caminhos da roça: carreador, estradão, trilha, picada
+Sabores de suco: maracujá, acerola, caju, abacaxi
+Jogos de cartas: truco, buraco, canastra, paciência
+
+Acessórios de cabelo: presilha, tiara, elástico, grampo
+Cozidos de milho: pamonha, curau, canjica, angu
+Animais com listras: tigre, zebra, ocapi, surucucu
+Sinais de cansaço: bocejo, sonolência, olhos pesados, fadiga
+
+Produtos da colmeia: mel, própolis, cera, geleia real
+Água no litoral: onda, maré, ressaca, arrebentação
+Objetos para servir sopa: sopeira, concha, cumbuca, colher
+Linguagem de trabalho: prazo, meta, relatório, planilha
+
+Brincadeiras tradicionais: ciranda, corre-cutia, passa-anel, pega-pega
+Equipamento de mergulho: nadadeiras, máscara, cilindro, regulador
+Verduras para refogar: couve, escarola, acelga, chicória
+Roupas de bebê: macacão, body, mijão, culote
+
+Objetos de correspondência: envelope, selo, cartão-postal, aerograma
+Plantas de apartamento: jiboia, zamioculca, maranta, peperômia
+Frutos do mar: camarão, lula, mexilhão, ostra
+Competições de quadra: vôlei, basquete, handebol, futsal
+
+Talheres de servir: pegador, concha, escumadeira, espátula
+Animais de chifre: boi, búfalo, bode, carneiro
+Recipientes de farmácia: ampola, frasco, bisnaga, blíster
+Decoração de festa: faixa, balão, pompom, flâmula
+
+Tipos de meia: soquete, de cano alto, invisível, meia-calça
+Maçãs por variedade: gala, fuji, verde, red delicious
+Peças da roda: pneu, calota, aro, válvula
+Materiais de aquarela: pigmento, pincel, godê, paleta
+
+Lanches no pão: misto, hambúrguer, bauru, beirute
+Começos das plantas: semente, broto, muda, plântula
+Itens de escritório: clipe, grampeador, perfurador, elástico
+Atendimentos de saúde: consulta, retorno, triagem, exame
+
+Lugares no cinema: poltrona, bilheteria, bomboniere, sala
+Medidas de cozinha: xícara, colher, pitada, copo
+Aves que nadam: pato, pinguim, cisne, mergulhão
+Formas de caminhada: passeio, trilha, marcha, trekking
+
+Partes da escada: degrau, corrimão, patamar, espelho
+Cereais de lavoura: trigo, aveia, cevada, sorgo
+Utensílios de escrita: caneta, lapiseira, lápis, marcador
+Placas de trânsito: pare, mão única, contramão, proibido parar
+
+Serviços na cidade: chaveiro, lavanderia, sapataria, gráfica
+Flores de buquê: gérbera, astromélia, lírio, rosa
+Equipamentos de academia: esteira, elíptico, supino, leg press
+Partes do braço: cotovelo, antebraço, ombro, bíceps
+
+Atenções ao bebê: banho, mamada, soneca, troca
+Papéis de embrulho: kraft, seda, crepom, celofane
+Habitantes da praia: siri, tatuí, caranguejo, gaivota
+Panificação em casa: sovar, fermentar, modelar, assar
+
+Correntes de água: riacho, arroio, córrego, ribeirão
+Torras de café: clara, média, escura, extraescura
+Brincos por fecho: gancho, pressão, pino, rosca
+Componentes da bateria: bumbo, caixa, prato, tom
+
+Queijos de massa branca: minas, ricota, cottage, coalho
+Rochas de bancada: granito, mármore, quartzito, ardósia
+Pessoas no ônibus: cobrador, motorista, passageiro, fiscal
+Itens de praia: canga, guarda-sol, boia, chinelo
+
+Enfeites de jardim: estátua, fonte, catavento, duende
+Ações para vestir: abotoar, ajustar, despir, calçar
+Frutas de polpa branca: pinha, graviola, lichia, pitaya
+Coisas do vôlei: saque, bloqueio, manchete, cortada
+
+Itens de lavanderia: tanque, varal, pregador, sabão
+Material para colagem: cola, tesoura, cartolina, revista
+Peças da árvore: raiz, tronco, galho, copa
+Ações da fila: esperar, avançar, ceder, furar
+
+Legumes para grelhar: berinjela, abobrinha, pimentão, abóbora
+Apicultura na roça: favo, colmeia, enxame, abelheiro
+Transporte de mercadoria: caminhão, carreta, furgão, van
+Tecidos leves: tule, voal, musselina, chifom
+
+Áreas da casa: sótão, porão, garagem, varanda
+Alimentos do café: torrada, manteiga, geleia, café
+Disciplinas de humanas: história, geografia, sociologia, filosofia
+Vestígios de animais: pegada, pena, pelo, ninho
+
+Trilhas de som: melodia, harmonia, ritmo, compasso
+Ações no elevador: acionar, subir, descer, embarcar
+Pés de tempero: cebolinha, coentro, salsinha, manjerona
+Peças de alfaiataria: blazer, colete, calça, paletó
+
+Família de sobrinhos: tio, tia, sobrinho, sobrinha
+Recipientes para flores: vaso, cachepô, floreira, jardineira
+Móveis de escritório: mesa, gaveteiro, estante, armário
+Itens de largada: pista, raia, bloco, cronômetro
+
+Encomendas da costureira: bainha, ajuste, zíper, remendo
+Escolas por etapa: creche, pré-escola, fundamental, médio
+Temperos de semente: cominho, mostarda, gergelim, erva-doce
+Mamíferos marinhos: golfinho, baleia, boto, peixe-boi
+
+Aves de rapina: coruja, gavião, águia, falcão
+Cores de cabelo: loiro, castanho, ruivo, grisalho
+Formas de macarrão: parafuso, gravatinha, conchinha, argolinha
+Utensílios de jardinagem: ancinho, tesourão, sacho, garfo
+
+Pontos de ônibus: abrigo, banco, totem, letreiro
+Formas de ovo cozido: pochê, duro, mollet, quente
+Lembranças de viagem: ímã, chaveiro, postal, miniatura
+Sons de fazenda: mugido, relincho, balido, grunhido
+
+Partes do ponto de ônibus: abrigo, banco, totem, letreiro
+Cozimentos da carne: malpassada, ao ponto, bem-passada, selada
+Lembranças de viagem: ímã, chaveiro, postal, miniatura
+Sons de fazenda: mugido, relincho, balido, grunhido
+
+Tipos de tênis: cano alto, slip-on, plataforma, de corrida
+Materiais de embalagem: isopor, papelão, plástico, celofane
+Insetos que polinizam: abelha, mamangava, borboleta, vespa
+Hortaliças de talo: salsão, aspargo, ruibarbo, palmito
+
+Pés de frutas: bananeira, abacaxizeiro, abacateiro, pitangueira
+Idiomas oferecidos em cursos: espanhol, inglês, francês, italiano
+Modos de dormir: de bruços, de lado, de costas, encolhido
+Apitos no esporte: início, falta, intervalo, término
+
+Enxoval de cama: lençol, fronha, cobre-leito, saia de cama
+Cosméticos de maquiagem: blush, batom, corretivo, rímel
+Aves de cor viva: arara, tucano, flamingo, pavão
+Partes do computador: processador, memória, placa-mãe, fonte
+
+Ferramentas de lixar: lixa, lixadeira, esmeril, lima
+Bagagens do avião: de mão, despachada, mochilão, item pessoal
+Colheitas de legumes: abóbora, berinjela, chuchu, quiabo
+Crianças na família: filho, enteado, neto, bisneto
+
+Verduras de horta: couve, acelga, escarola, almeirão
+Gestos de torcida: aplaudir, assobiar, acenar, gritar
+Comandos de dança: girar, saltar, deslizar, rodopiar
+Avós por afinidade: vovô, vovó, nonno, nonna
+
+Cozinha sem fogo: salpicão, gazpacho, ceviche, guacamole
+Profissionais do trânsito: taxista, frentista, manobrista, despachante
+Partes da perna: coxa, canela, panturrilha, joelho
+Insetos que voam: mosca, vespa, libélula, mosquito
+
+Artes com papel: dobradura, recorte, colagem, papietagem
+Roupa de chuva: capa, galocha, anorak, poncho
+Sons da tempestade: trovão, estrondo, rajada, gotejo
+Vizinhos na mata: quati, paca, cutia, tatu
+
+Móveis da cozinha: cristaleira, balcão, bancada, armário
+Animais que rastejam: lesma, cobra, minhoca, lombriga
+Atendimento de saúde: enfermeiro, fisioterapeuta, dentista, fonoaudiólogo
+Tipos de troféu: taça, placa, estatueta, medalhão
+
+Itens de baralho: ás, valete, dama, rei
+Cores de lápis: ocre, violeta, magenta, turquesa
+Ideias para piquenique: sanduíche, biscoito, uvas, suco
+Fechos de calçado: cadarço, fivela, velcro, elástico
+
+Movimentos da ginástica: rolamento, estrela, parada de mão, ponte
+Sinais de verão: mormaço, calorão, abafamento, suor
+Feitos com leite: nata, queijo, manteiga, iogurte
+Aves da cidade: pombo, rolinha, pardal, andorinha
+
+Modos de guardar: dobrar, empilhar, pendurar, encaixotar
+Veículos de entrega: utilitário, motoneta, bicicleta, furgão
+Árvores com castanhas: cajueiro, castanheira, nogueira, amendoeira
+Jogos de mesa: dominó, pebolim, sinuca, carteado
+
+Sementes de pães: papoula, abóbora, gergelim, linhaça
+Itens no chaveiro: chave, mosquetão, argola, controle
+Relevo do campo: colina, morro, valeta, chapada
+Utensílios da faxina: balde, esponja, pano, rodo
+
+Material de aquarela: godê, pincel, esponja, papel algodão
+Desenhos no tecido: xadrez, poá, paisley, risca de giz
+Lugares de pesca: represa, açude, lagoa, rio
+Do carrinho de mão: caçamba, roda, manopla, eixo
+
+Material de aquarela: godê, pincel, esponja, papel algodão
+Trechos do calendário: semana, mês, bimestre, trimestre
+Pratos com carne: picadinho, almôndega, bife, escondidinho
+Lojas especializadas: papelaria, floricultura, ótica, peixaria
+
+Travessas por formato: oval, redonda, retangular, quadrada
+Palavras de contabilidade: saldo, receita, despesa, balanço
+Aves do quintal: galinha, ganso, marreco, peru
+Acessórios de frio: cachecol, luvas, gorro, orelheira
+
+Medidas de tempo: segundo, minuto, hora, dia
+Petiscos de lanchonete: torresmo, mandioca frita, bolinho, batata frita
+Técnicas de arte: fotografia, gravura, aquarela, escultura
+Sinalização de aeroporto: embarque, desembarque, conexão, bagagem
+
+Deslocamentos na água: nadar, remar, velejar, boiar
+Alimentos de casca dura: noz, avelã, amêndoa, macadâmia
+Partes da torneira: arejador, bica, volante, vedante
+Matérias de exatas: física, matemática, química, estatística
+
+Ferramentas de medição: trena, paquímetro, régua, esquadro
+Material de fichário: folhas, plásticos, separadores, etiquetas
+Sons de gato: miado, ronronado, silvo, grunhido
+Comidas com coco: cocada, quindim, manjar, beijinho
+
+Grãos de feijão: carioca, preto, fradinho, branco
+Partes da prancha: bico, rabeta, quilha, borda
+Tarefas de hotel: recepcionar, arrumar, lavar, servir
+Cores de terra: terracota, bege, marrom, sépia
+
+Funções no cinema: diretor, roteirista, figurinista, dublê
+Cheiros de sabonete: lavanda, algodão, ervas, baunilha
+Obras da rua: recapeamento, pavimentação, sinalização, drenagem
+Frutas que dão suco: uva, maracujá, acerola, caju
+
+Compras por quantidade: quilo, dúzia, unidade, metro
+Brinquedos de papel: pipa, catavento, barquinho, aviãozinho
+Tamanhos de roupa: pequeno, médio, grande, extragrande
+Órgãos do sentido: olho, orelha, língua, nariz
+
+Aparelhos para passar: ferro, vaporizador, calandra, prensa
+Tubérculos da feira: batata, cará, inhame, batata-doce
+Ações de atendimento: acolher, orientar, esclarecer, encaminhar
+Festa com música: banda, caixa de som, microfone, playlist
+
+Vegetação em vasos: samambaia, begônia, antúrio, violeta
+Roupas para piscina: sunga, maiô, biquíni, burquíni
+Componentes de moto: manete, retrovisor, pedaleira, escapamento
+Chegadas de família: visita, reencontro, boas-vindas, recepção
+
+Peças para bordado: bastidor, meada, agulha, etamine
+Brincadeiras de pular: amarelinha, corda, elástico, cama elástica
+Recheios de bombom: caramelo, avelã, amora, framboesa
+Roedores brasileiros: capivara, paca, cutia, preá
+
+Materiais escolares de corte: tesoura, estilete, guilhotina, cortador
+Recheios de pastel: carne, queijo, palmito, camarão
+Viajar em família: roteiro, reserva, hospedagem, bilhetes
+Partes do olho: íris, pupila, retina, córnea
+
+Passos de crochê: correntinha, laçada, arremate, emenda
+Acessórios de banheiro: saboneteira, toalheiro, lixeira, porta-escova
+Espaços no aeroporto: hangar, pista, saguão, portão
+Verduras de cor roxa: radicchio, alface roxa, repolho roxo, couve roxa
+
+Artigos de papelaria: giz de cera, cola bastão, fita adesiva, cartolina
+Ruas por traçado: travessa, alameda, avenida, viela
+Frutas para compota: figo, pêssego, pera, abacaxi
+Partes da tartaruga: carapaça, plastrão, cauda, bico
+
+Tarefas de faxina: varrer, esfregar, aspirar, desempoeirar
+Nomes dos dedos: indicador, polegar, médio, anelar
+Cortes de tecido: viés, tira, retalho, quadrado
+Caixas de legumes: tomate, abobrinha, pepino, berinjela
+
+Pães alongados: cacetinho, bengala, baguete, filão
+Enfeites do pescoço: colar, gargantilha, corrente, gravata
+Roça de subsistência: milharal, mandiocal, feijoal, bananal
+Medidas de massa: grama, quilograma, tonelada, miligrama
+
+Tarifas do ônibus: inteira, meia, gratuidade, integração
+Veículos da limpeza urbana: varredeira, caminhão-pipa, coletor, compactador
+Flores que perfumam: jasmim, gardênia, lavanda, dama-da-noite
+Sabores de gelatina: uva, limão, abacaxi, morango
+
+Trocas no vestiário: armário, banco, chuveiro, cabide
+Produtos esfoliantes: bucha, esfoliante, pedra-pomes, luva de sisal
+Mariscos de concha: vieira, ostra, mexilhão, berbigão
+Tipos de gravata: borboleta, slim, tradicional, ascot
+
+Atividades de teatro: ensaio, leitura, improviso, estreia
+Salgados da bandeja: empada, quiche, quibe, esfiha
+Plantas de beira d’água: taboa, junco, aguapé, papiro
+Utensílios para mexer: fouet, colher de pau, espátula, batedor
+
+Alcances de iluminação: farol, lanterna, refletor, holofote
+Aves de pernas longas: garça, cegonha, flamingo, seriema
+Pratos para sobremesa: pires, cumbuca, taça, ramequim
+Tipos de mochila: escolar, executiva, cargueira, infantil
+
+Sintomas de resfriado: espirro, tosse, coriza, congestão
+Colheitas com casca: mexerica, maracujá, melão, banana
+Móveis de jardim: cadeira, banco, mesa, namoradeira
+Digitação no trabalho: teclas, atalhos, cursor, espaço
+
+Ações de confeiteiro: rechear, confeitar, polvilhar, cobrir
+No ônibus urbano: corrimão, catraca, letreiro, validador
+Peixes no aquário: guppy, betta, molinésia, neon
+Fenômenos no céu: arco-íris, relâmpago, aurora, halo
+
+Doces de milho: curau, pamonha, canjica, bolo de fubá
+Sujeitos da peça: público, elenco, diretor, figurante
+Peças de marcenaria: ripa, sarrafo, viga, tábua
+Acessórios de caminhada: bastão, cantil, polaina, boné
+
+Itens que flutuam: boia, prancha, colete, espaguete
+Palavras de caderno: margem, pauta, folha, espiral
+Verduras amargas: chicória, escarola, radicchio, almeirão
+Laços familiares: primo, irmão, tio, avô
+
+Plantas de sombra: lírio-da-paz, clorofito, maranta, samambaia
+Queijos de massa dura: parmesão, pecorino, grana, manchego
+Ações com dinheiro: poupar, sacar, depositar, transferir
+Estilos de natação: crawl, peito, costas, borboleta
+
+Potes da despensa: açucareiro, saleiro, biscoteira, farinheira
+Raças pequenas de cães: pinscher, pug, shih-tzu, maltês
+Partes da vassoura: cabo, cerdas, base, rosca
+Quadros de horário: entrada, saída, intervalo, plantão
+
+Conserto de sapatos: sapateiro, salto, sola, cola
+Grupos de estudantes: turma, dupla, trio, quarteto
+Cultivos de estação: abobrinha, berinjela, pimentão, pepino
+Rotas para transporte: circular, expressa, direta, alimentadora
+
+Pontos de tricô: meia, tricô, arroz, trança
+Cozinhas por região: mineira, baiana, gaúcha, paraense
+Acessórios de ouvido: brinco, fone, tampão, protetor
+Peças de portão: ferrolho, trilho, roldana, grade
+
+Eletros para esquentar: forno, micro-ondas, torradeira, sanduicheira
+Ferramentas de apertar: alicate, morsa, torquês, chave inglesa
+Transporte para passeio: charrete, táxi, tuk-tuk, bugue
+Movimentos no balé: plié, arabesco, pirueta, grand jeté
+
+Tipos de colchão: espuma, molas, látex, viscoelástico
+Verduras de salada: mizuna, alface, agrião, rúcula
+Modalidades de corrida: rua, trilha, pista, esteira
+Partes do nariz: narina, septo, dorso, ponta
+
+Usados para pregar: martelo, prego, tacha, grampeador
+Esportes de areia: futevôlei, beach tennis, beachsoccer, vôlei de praia
+Cardápio com peixe: moqueca, caldeirada, peixada, sardinhada
+Umidade da manhã: orvalho, névoa, neblina, cerração
+
+Flores em vasos: azaleia, begônia, violeta, gardênia
+Feitos de chocolate: trufa, bombom, barra, ovo
+Circulação da cidade: viaduto, túnel, rotatória, passarela
+Calçados de casa: pantufa, chinelo, alpargata, tamanco
+
+Causas de atraso: engarrafamento, pane, desvio, alagamento
+Peças de bijuteria: miçanga, fecho, pingente, entremeio
+Partes da uva: casca, polpa, semente, pedúnculo
+Higiene do cabelo: xampu, condicionador, máscara, tônico
+
+Camarins e palco: bastidor, cortina, refletor, plateia
+Profissionais da lavoura: agricultor, tratorista, agronomista, colhedor
+Roupas de festa: vestido, terno, smoking, macacão
+Passos de uma compra: escolha, pedido, pagamento, entrega
+
+Itens para acampar: barraca, saco de dormir, isolante, fogareiro
+Partes do óculos: aro, haste, plaqueta, lente
+Sementes oleaginosas: amendoim, soja, gergelim, girassol
+Datas de escola: matrícula, prova, conselho, formatura
+
+Pratos com batata: purê, nhoque, batata rosti, batata suíça
+Linhas do transporte: municipal, intermunicipal, interestadual, internacional
+Insetos no jardim: libélula, borboleta, formiga, joaninha
+Revestimentos do chão: tapete, carpete, passadeira, capacho
+
+Material para tricô: agulhas, novelos, marcadores, contador
+Cuidados do salão: manicure, pedicure, escova, hidratação
+Atores numa reunião: relator, mediador, convidado, anfitrião
+Componentes da fechadura: cilindro, lingueta, mola, miolo
+
+Treinos de força: agachamento, flexão, abdominal, remada
+Legumes de forno: berinjela, abóbora, abobrinha, pimentão
+Objetos de porta: campainha, capacho, olho mágico, batedor
+Comércios de vestuário: boutique, brechó, malharia, camisaria
+
+Peças do chuveiro: espalhador, resistência, registro, ducha
+Usados no violão: palheta, capotraste, afinador, correia
+Celebrações de família: noivado, casamento, bodas, aniversário
+Terrenos com água: brejo, pântano, charco, várzea
+
+Fotos de viagem: panorama, selfie, retrato, paisagem
+Recheios de tapioca: coco, banana, queijo, carne seca
+Suportes de livros: bibliocanto, prateleira, nicho, estante
+Partes da boca: gengiva, lábio, palato, bochecha
+
+Serviços de oficina: alinhamento, balanceamento, revisão, lubrificação
+Criação da fazenda: bovinos, caprinos, ovinos, suínos
+Bagas comestíveis: morango, amora, groselha, mirtilo
+Condições de compra: à vista, a prazo, no atacado, no varejo
+
+Recortes do mapa: país, estado, município, bairro
+Vidrarias de laboratório: proveta, balão, erlenmeyer, béquer
+Lanches de forno: empadão, esfiha, quiche, enroladinho
+Acessórios do ciclista: capacete, luvas, bermuda, sapatilha
+
+Ações do jardineiro: podar, adubar, transplantar, desbastar
+Eletrônicos de bolso: celular, gravador, calculadora, cronômetro
+Locais de livros: sebo, livraria, biblioteca, gibiteca
+Tipos de vinagre: de maçã, de arroz, balsâmico, de álcool
+
+Cerca da fazenda: arame, estaca, mourão, porteira
+Texturas de tecido: aveludado, sedoso, áspero, canelado
+Formas do céu: cirro, cúmulo, estrato, nimbo
+Aves criadas em casa: canário, periquito, calopsita, diamante-gould
+
+Itens da cabeceira: abajur, despertador, óculos, livro
+Partes da lição: enunciado, exemplo, exercício, resposta
+Equipamentos do goleiro: luvas, munhequeira, joelheira, caneleira
+Coníferas de jardim: pinheiro, tuia, cipreste, araucária
+
+Usados para adoçar: melado, açúcar, mel, estévia
+Frutos de palmeira: coco, açaí, buriti, tucumã
+Ações de espectador: assistir, aplaudir, comentar, torcer
+Veículos de trilho: locomotiva, vagão, metrô, bonde
+
+Espécies de tartaruga: verde, cabeçuda, oliva, de pente
+Gestos de saudação: aceno, abraço, aperto de mão, beijo no rosto
+Louças de servir: travessa, sopeira, saladeira, molheira
+Instrumentos de geometria: esquadro, compasso, transferidor, régua
+
+Feitos de massa folhada: mil-folhas, vol-au-vent, palmier, folhado
+Cômodos da casa: quarto, sala, cozinha, banheiro
+Gêneros audiovisuais: comédia, documentário, animação, aventura
+Organismos do solo: fungo, bactéria, minhoca, colêmbolo
+
+Padrões de azulejo: mosaico, listrado, escama, arabesco
+Escritório no computador: editor, planilha, slides, agenda
+Montagens de sanduíche: aberto, duplo, triplo, prensado
+Insetos de despensa: gorgulho, caruncho, traça, formiga
+
+Variedades de abóbora: cabotiá, moranga, paulista, menina
+Objetos de pingue-pongue: bolinha, raquete, rede, mesa
+Correção da visão: óculos, lente rígida, lente flexível, lente escleral
+Locais de estrada: retorno, trevo, rotatória, entroncamento
+
+Componentes de uma árvore: folha, raiz, tronco, galho
+Recheios de trufa: castanha, morango, maracujá, caramelo
+Gêneros de cinema: comédia, aventura, animação, documentário
+Itens do uniforme escolar: camiseta, bermuda, agasalho, saia
+
+Peças da cafeteira: jarra, filtro, reservatório, tampa
+Ferramentas de corte: serrote, tesoura, estilete, serra circular
+Animais com pinças: siri, caranguejo, lagosta, lagostim
+Componentes da tomada: espelho, módulo, borne, parafuso
+
+Luzes de casa: arandela, plafon, pendente, abajur
+Maquiagem dos olhos: sombra, delineador, rímel, primer
+Trechos de rodovia: reta, curva, ladeira, rampa
+Temperos frescos: salsa, coentro, cebolinha, hortelã
+
+Instrumentos com trastes: violão, cavaquinho, bandolim, ukulele
+Utensílios de limpeza: escova, pá, rodo, pano
+Doces com banana: bananada, cartola, cuca de banana, banana assada
+Palavras de parentesco: madrasta, padrasto, enteada, enteado
+
+Acessórios de mangueira: esguicho, bico, engate, abraçadeira
+Texturas de comida: cremoso, granulado, pegajoso, quebradiço
+Papel para arte: cartolina, vergê, sulfite, papel kraft
+Transportes sem motor: trenó, carroça, canoa, bicicleta
+
+Tipos de calçado: bota, tênis, mocassim, oxford
+Flores do quintal: hibisco, onze-horas, maravilha, ipomeia
+Festas no quintal: piquenique, churrasco, luau, sarau
+Sons da rua: buzina, sirene, apito, campainha
+
+Apoio para sentar: almofada, pufe, banco, banqueta
+Frutas para cristalizar: figo, laranja, abóbora, cidra
+Trabalhos com madeira: carpinteiro, marceneiro, entalhador, luthier
+Sinais de calor excessivo: sede, sudorese, tontura, cansaço
+
+Partes da mala: alça, rodinha, zíper, cadeado
+Mãos no vôlei: toque, manchete, saque, cortada
+Plantas de brejo: taboa, salvínia, aguapé, junco
+Ações de confeccionar: riscar, cortar, alinhavar, costurar
+
+Tipos de comércio: brechó, armazém, bazar, empório
+Ações do pescador: iscar, arremessar, recolher, fisgar
+Coberturas de torta: merengue, chantili, farofa, ganache
+Veículos da roça: trator, carroça, colheitadeira, quadriciclo
+
+Moradias por formato: sobrado, chalé, quitinete, bangalô
+Estruturas do movimento: músculo, tendão, articulação, osso
+Trabalhos de padaria: pesar, misturar, sovar, fornear
+Itens de entrega: rastreio, etiqueta, lacre, remetente
+
+Peças do ralador: base, alça, lâmina, corpo
+Sinais do árbitro: apito, cartão, gesto, bandeira
+Passatempos no papel: sudoku, labirinto, criptograma, cruzada
+Bichos com antenas: besouro, grilo, barata, mariposa
+
+Diferentes tipos de sal: grosso, refinado, marinho, rosa
+Equipamentos de piscina: filtro, bomba, skimmer, clorador
+Cortes de saia: godê, lápis, plissada, envelope
+Trilhas do emprego: estágio, trainee, aprendiz, efetivo
+
+Sacos para guardar: mochila, sacola, saco estanque, ecobag
+Aves que imitam sons: papagaio, maritaca, mainá, periquito
+Partes de um armário: porta, prateleira, gaveta, puxador
+Trechos de uma música: intro, verso, refrão, ponte
+
+Partes do violino: espelho, cavalete, cravelha, queixeira
+Períodos de férias: recesso, folga, licença, feriadão
+Feitos de batata-doce: doce, farinha, chips, purê
+Partes do pneu: banda, talão, flanco, carcaça
+
+Tipos de tijolo: maciço, furado, ecológico, refratário
+Partes da guitarra: captador, traste, tarraxa, braço
+Variedades de banana: prata, nanica, maçã, da terra
+Apresentações corporais: balé, mímica, capoeira, acrobacia
+
+Ingredientes de canjica: milho, canela, leite, coco
+Partes da motocicleta: tanque, manopla, carenagem, pedaleira
+Acessórios para tricô: agulha, novelo, marcador, contador
+Espaços de consulta: consultório, ambulatório, clínica, posto de saúde
+
+Répteis com carapaça: jabuti, tartaruga, cágado, muçuã
+Papéis no futsal: goleiro, fixo, ala, pivô
+Produtos de cabelo: gel, musse, pomada, leave-in
+Palavras de cartão: limite, anuidade, fatura, parcela
+
+Modelos de luminária: spot, plafon, pendente, arandela
+Massas recheadas: ravióli, capelete, agnolotti, tortelíni
+Vasos por material: barro, vidro, cimento, resina
+Controle de acesso: portaria, guarita, cancela, interfone
+
+Materiais de desenho: guache, giz de cera, canetinha, lápis de cor
+Horta de temperos: alecrim, tomilho, orégano, cebolinha
+Instrumentos para soprar: flauta, clarinete, oboé, fagote
+Roupas de trilha: anorak, calça cargo, segunda pele, polaina
+
+Peças de um telhado: calha, rufo, telha, cumeeira
+Miudezas de costura: colchete, botão, ilhós, alfinete
+Climas de viagem: seco, úmido, quente, frio
+Cozidos no caldo: pirão, sopa, ensopado, caldeirada
+
+Conexões de mangueira: registro, esguicho, adaptador, conector
+Partes do estômago: cárdia, fundo, antro, piloro
+Esportes com rede: vôlei, tênis, badmínton, padel
+Frutas de suco: melancia, melão, acerola, abacaxi
+
+Lugares onde passear: parque, bosque, praça, calçadão
+Temperos que ardem: pimenta, gengibre, mostarda, raiz-forte
+Dançar a dois: valsa, tango, bolero, forró
+Peças do armário: porta, gaveta, cabideiro, prateleira
+
+Pães de lanche: bisnaguinha, brioche, pão de leite, baguete
+Fases de uma planta: germinação, floração, frutificação, senescência
+Tons de azul: marinho, anil, celeste, royal
+Itens de caminhada: mochila, bastão, cantil, lanterna
+
+Serviços no dentista: obturação, clareamento, polimento, extração
+Tipos de bebedouro: de pressão, de galão, de coluna, de bancada
+Tarefas da escola: pesquisa, redação, maquete, resumo
+Ações do padeiro: sovar, dividir, fermentar, assar
+
+Bebidas de infância: refresco, vitamina, achocolatado, coalhada
+Telhado por desenho: duas águas, quatro águas, embutido, curvo
+Esportes com taco: golfe, beisebol, críquete, softbol
+Descanso no trabalho: folga, recesso, férias, intervalo
+
+Itens para bordar: bastidor, agulha, meada, tela
+Plantas por duração: anuais, bienais, perenes, efêmeras
+Sabores de suco: uva, manga, caju, pêssego
+Infraestrutura de metrô: trilhos, plataforma, túnel, catraca
+
+Ações de reparo: tapar, vedar, parafusar, calafetar
+Tipos de pipoca: doce, salgada, caramelada, amanteigada
+Coleções de museu: fósseis, cerâmicas, pinturas, esculturas
+Papéis na escola: professor, coordenador, inspetor, merendeira
+
+Cores de parede: gelo, palha, areia, off-white
+Feitos de couro: cinto, carteira, sela, bolsa
+Componentes da ferrovia: trilhos, dormentes, lastro, agulha
+Trabalhos com bichos: veterinário, tosador, adestrador, tratador
+
+Roupas da academia: legging, short, top, regata
+Especiarias aromáticas: cardamomo, canela, noz-moscada, anis-estrelado
+Ações de encanador: desentupir, vedar, rosquear, soldar
+Peixes comuns de feira: tilápia, sardinha, pescada, corvina
+
+Oficina de tecidos: tear, urdume, trama, lançadeira
+Partes da peteca: penas, base, enchimento, disco
+Ferramentas de marcar: giz, riscador, caneta, carimbo
+Caixas de chá: camomila, hortelã, erva-doce, capim-limão
+
+Fabricação com barro: torno, esmalte, argila, forno
+Grupos por tamanho: dupla, trio, quarteto, quinteto
+Edifícios de ensino: creche, escola, faculdade, conservatório
+Ossos da bacia: ílio, ísquio, púbis, sacro
+
+Jeitos de levar: carregar, arrastar, empurrar, puxar
+Panelas por material: inox, alumínio, cobre, ferro
+Partes da unha: cutícula, lúnula, lâmina, leito
+Vagas de garagem: coberta, descoberta, rotativa, demarcada
+
+Etapas do itinerário: origem, destino, parada, baldeação
+Sobremesas de leite: ambrosia, doce de leite, pudim, manjar
+Produtos de lavanderia: amaciante, alvejante, tira-manchas, sabão
+Clima na primavera: brisa, orvalho, calor, chuva
+
+Formas de artesanato: cerâmica, macramê, patchwork, marchetaria
+Sinais de frio no campo: geada, neblina, orvalho, cerração
+Legumes para conserva: pepininho, cebolinha, cenoura, couve-flor
+Ações de escritório: agendar, arquivar, protocolar, digitar
+
+Cozinha de restaurante: chapa, fritadeira, caldeirão, forno a gás
+Frutas do cerrado: pequi, cagaita, araticum, mangaba
+Palavras de intervalo: pausa, recreio, descanso, folga
+Peças de patins: rodas, bota, freio, rolamentos
+
+Serviços dos correios: postagem, entrega, rastreio, retirada
+Caminhos na mata: trilha, atalho, vereda, carreador
+Comidas da padaria: sonho, broinha, pão doce, rocambole
+Móveis de sala: estante, sofá, painel, rack
+
+Enfeites da mesa: arranjo, castiçal, vaso, trilho
+Utensílios de irrigação: mangueira, aspersor, gotejador, regador
+Veículos do turismo: ônibus, trem, barco, teleférico
+Artigos de penteadeira: pente, escova, espelho, porta-joias
+
+Leites por tratamento: pasteurizado, esterilizado, em pó, condensado
+Procedimentos de costura: alinhavo, chuleado, arremate, franzido
+Árvores de parque: figueira, paineira, sibipiruna, ipê
+Partes da rua: sarjeta, calçada, meio-fio, leito
+
+Estruturas do jardim: caramanchão, pergolado, treliça, floreira
+Animais que migram: andorinha, baleia, monarca, cegonha
+Organização de notas: fichas, abas, índice, marcadores
+Feitos com polvilho: beiju, biscoito frito, pão de queijo, sequilho
+
+Petiscos para dividir: azeitona, amendoim, torrada, torresmo
+Tipos de manta: crochê, fleece, chenile, flanela
+Partes do sistema urinário: rim, ureter, bexiga, uretra
+Locais para exercício: academia, quadra, piscina, velódromo
+
+Gestos de vizinhança: conversa, visita, cumprimento, ajuda
+Alimentos ricos em amido: mandioca, batata, cará, inhame
+Peças de flauta: embocadura, corpo, pé, chave
+Ações de pintar: lixar, selar, pintar, envernizar
+
+Fenômenos no inverno: geada, granizo, neve, sincelo
+Materiais de cadeira: vime, ratã, metal, madeira
+Mercado de peixe: peixeiro, balança, bancada, pescado
+Naipes do baralho: copas, ouros, paus, espadas
+
+Cargos de hotel: camareira, recepcionista, mensageiro, governanta
+Flores para chá: camomila, hibisco, lavanda, jasmim
+Peças de cabide: gancho, barra, ombros, presilha
+Registros de escola: boletim, histórico, diário, certificado
+
+Aves com bico longo: tuiuiú, garça, colhereiro, íbis
+Guias de viagem: roteiro, folheto, mapa, guia
+Comidas envoltas em massa: pastel, rissole, esfiha, empanada
+Peças de vestuário esportivo: agasalho, regata, calção, meião
+
+Cozinha para medir: balança, jarra medidora, xícara, colher
+Animais de casco fendido: cabra, ovelha, porco, veado
+Acessos de prédio: saguão, hall, portaria, recepção
+Itens de patinação: capacete, cotoveleira, joelheira, munhequeira
+
+Ações de banho: ensaboar, enxaguar, secar, esfregar
+Brinquedos de montar: blocos, engrenagens, cubos, encaixes
+Variedades de alface: lisa, crespa, romana, americana
+Equipamento de mochila: fivela, alça, fecho, bolso
+
+Bichos de cachoeira: libélula, lambari, rã, lontra
+Fechos de bolsa: ímã, botão, zíper, fecho de giro
+Pratos de festa junina: canjica, pamonha, cuscuz, bolo de milho
+Ferramentas de revisão: rascunho, dicionário, corretor, glossário
+
+Descanso em viagem: pousada, albergue, hotel, chalé
+Misturas de sementes: chia, linhaça, gergelim, girassol
+Peças para calçar: meia, palmilha, cadarço, calçadeira
+Vendas no varejo: liquidação, bazar, queima, oferta
+
+Achados no rio: seixo, galho, folhagem, lodo
+Cuidados faciais: limpeza, esfoliação, hidratação, proteção
+Frutas com gomos: laranja, tangerina, limão, toranja
+Materiais de mala: policarbonato, lona, nylon, couro
+
+Marcas na pista: faixa, seta, zebrado, linha de bordo
+Brincadeiras em movimento: pega-pega, amarelinha, pula-corda, cabo de guerra
+Partes da folha: nervura, pecíolo, limbo, bainha
+Feitos com mandioca: farofa, tapioca, beiju, pirão
+
+Espaços rurais de plantio: lavoura, roçado, pomar, horta
+Tipos de teclado: mecânico, de membrana, ergonômico, numérico
+Artigos de festa: convite, balão, fitilho, lembrancinha
+Adoçantes naturais: mel, melado, estévia, agave
+
+Planetas rochosos: Mercúrio, Vênus, Terra, Marte
+Frutas cítricas: laranja, limão, tangerina, lima
+Instrumentos de arco: violino, viola, violoncelo, contrabaixo
+Verbos de salto: pular, saltar, quicar, pinotear
+
+Fases da Lua: nova, crescente, cheia, minguante
+Ferramentas de corte: serrote, tesoura, estilete, cortador
+Capitais do Nordeste: Recife, Salvador, Fortaleza, Aracaju
+Rimas com janela: panela, canela, tigela, fivela
+
+Gases da atmosfera: nitrogênio, oxigênio, argônio, hélio
+Doces de festa: brigadeiro, beijinho, cajuzinho, casadinho
+Figuras de quatro lados: quadrado, retângulo, losango, trapézio
+Sons de cães: latido, rosnado, ganido, uivo
+
+Partes da flor: pétala, sépala, estame, pistilo
+Tons de azul: cobalto, turquesa, anil, índigo
+Jogos de adivinhação: mímica, senha, charada, quem sou eu
+Rimas com portão: botão, melão, sabão, balão
+
+Camadas da Terra: crosta, manto, núcleo externo, núcleo interno
+Danças de salão: tango, bolero, valsa, rumba
+Ferramentas de medição: trena, régua, esquadro, paquímetro
+Sentimentos de perda: saudade, pesar, luto, tristeza
+
+Fenômenos e objetos celestes: cometa, asteroide, meteoro, nebulosa
+Tipos de calçado: chinelo, sandália, tamanco, sapatilha
+Diminutivos em inho: livrinho, copinho, gatinho, potinho
+Pães de Portugal: broa de milho, pão de Mafra, pão alentejano, bolo do caco
+
+Ossos do membro inferior: fêmur, tíbia, fíbula, patela
+Materiais cerâmicos: porcelana, faiança, terracota, grés
+Jogos de tabuleiro: xadrez, damas, gamão, ludo
+Verbos de subida: subir, ascender, içar, erguer
+
+Sentidos do corpo: visão, audição, olfato, paladar
+Cordas dedilhadas: violão, ukulele, harpa, cavaquinho
+Aves do litoral: gaivota, fragata, atobá, trinta-réis
+Rimas com pente: dente, lente, gente, mente
+
+Grupos de vertebrados: mamíferos, aves, répteis, anfíbios
+Tons de vermelho: carmim, escarlate, grená, rubi
+Utensílios de costura: dedal, alfinete, agulha, bastidor
+Verbos de giro: girar, rodar, rodopiar, piruetar
+
+Mudanças de estado: fusão, evaporação, condensação, sublimação
+Danças do Nordeste: frevo, maracatu, xaxado, coco
+Derivados do leite: requeijão, iogurte, coalhada, manteiga
+Rimas com cozinha: espinha, farinha, vizinha, galinha
+
+Unidades de tempo: segundo, minuto, hora, semana
+Ilhas de Cabo Verde: Santiago, Fogo, Brava, Sal
+Ruídos metálicos: tinido, clangor, tilintar, retinir
+Técnicas de pintura: aquarela, guache, afresco, têmpera
+
+Pontas da bússola: norte, sul, leste, oeste
+Nomes de dedos: polegar, indicador, anelar, mindinho
+Massas recheadas: ravióli, capeletti, tortelíni, agnolote
+Qualidades de tecidos: macio, áspero, acetinado, felpudo
+
+Medidas de massa: grama, miligrama, quilo, tonelada
+Figuras de linguagem: metáfora, ironia, hipérbole, eufemismo
+Peças de um violão: traste, tarraxa, cavalete, roseta
+Reações de surpresa: espanto, susto, pasmo, assombro
+
+Unidades em litros: litro, mililitro, centilitro, decilitro
+Enfeites de cabelo: tiara, grampo, presilha, fivela
+Ritmos do Caribe: merengue, salsa, mambo, calipso
+Rimas com riso: aviso, piso, liso, improviso
+
+Meses com trinta dias: abril, junho, setembro, novembro
+Peças de iluminação: lâmpada, luminária, abajur, arandela
+Encontros com BR: brisa, breve, brinco, bronze
+Bolos brasileiros: bolo de rolo, bolo de fubá, bolo de aipim, bolo de milho
+
+Nomes de polígonos: triângulo, pentágono, hexágono, octógono
+Barulhos repentinos: estalo, estampido, estrondo, baque
+Ofícios de madeira: carpinteiro, marceneiro, tanoeiro, entalhador
+Frutas de casca grossa: abacaxi, jaca, melancia, cupuaçu
+
+Quadrados perfeitos: quatro, nove, dezesseis, vinte e cinco
+Materiais para desenhar: grafite, carvão, lápis de cor, giz pastel
+Sentimentos de apreensão: receio, temor, inquietação, aflição
+Objetos que boiam: rolha, boia, flutuador, jangada
+
+Tipos de voz coral: soprano, contralto, tenor, baixo
+Pedras de construção: granito, mármore, ardósia, quartzito
+Sufixo em mente: claramente, raramente, calmamente, livremente
+Cidades históricas mineiras: Ouro Preto, Mariana, Sabará, Tiradentes
+
+Sons de aves: canto, gorjeio, chilreio, grasnado
+Relevos submarinos: talude, dorsal, fossa, planície
+Bolinhos salgados: coxinha, quibe, croquete, rissole
+Compostos com guarda: guarda-chuva, guarda-sol, guarda-roupa, guarda-louça
+
+Organismos que fazem fotossíntese: capim, musgo, samambaia, alga verde
+Itens de papelaria: envelope, etiqueta, fichário, caderno
+Adjetivos de alegria: alegre, feliz, contente, radiante
+Rimas com calor: flor, cor, tambor, valor
+
+Recipientes para flores: vaso, floreira, jardineira, cachepô
+Grandes rios brasileiros: Amazonas, São Francisco, Tocantins, Araguaia
+Formas do pretérito: falei, correu, partimos, sorriram
+Peças de dominó: duplo zero, duplo três, duplo cinco, duplo seis
+
+Pontos entre cardeais: nordeste, noroeste, sudeste, sudoeste
+Sementes culinárias: gergelim, linhaça, chia, papoula
+Ferramentas de aperto: chave de boca, chave inglesa, chave Allen, torquímetro
+Rimas com feijão: mamão, fogão, pavão, colchão
+
+Elementos do clima: temperatura, umidade, vento, pressão
+Formatos de unha: quadrada, redonda, oval, amendoada
+Travessias a pé: caminhada, marcha, passeio, trilha
+Folguedos populares: bumba meu boi, cavalo-marinho, fandango, ciranda
+
+Grandezas elétricas: tensão, corrente, resistência, potência
+Técnicas de gravura: xilogravura, litografia, serigrafia, linoleogravura
+Peixes de rio: dourado, pacu, pintado, lambari
+Rimas com estrada: escada, camada, calçada, almofada
+
+Instrumentos de teclas: piano, órgão, cravo, acordeão
+Partes da encadernação: capa, lombada, miolo, guarda
+Estágios da borboleta: ovo, lagarta, crisálida, borboleta
+Verbos de desvio: contornar, desviar, esquivar, driblar
+
+Gêneros de nuvens: nimbostratus, cumulonimbus, cirrus, stratus
+Frutas vermelhas: morango, framboesa, amora, groselha
+Peças de relógio: ponteiro, mostrador, coroa, engrenagem
+Verbos com re: reler, reabrir, refazer, recontar
+
+Elementos de um vulcão: cratera, chaminé, cone, magma
+Doces de colher: curau, arroz-doce, canjica, sagu
+Sons de água: borbulho, marulho, murmúrio, respingo
+Tipos de papel: sulfite, cartolina, crepom, vegetal
+
+Medidas de comprimento: milímetro, centímetro, metro, quilômetro
+Posições no vôlei: levantador, líbero, central, oposto
+Ingredientes de salada: alface, rúcula, agrião, escarola
+Rimas com moinho: ninho, caminho, carinho, espinho
+
+Elementos da partitura: clave de sol, clave de fá, clave de dó, pentagrama
+Folhas perfumadas: manjericão, hortelã, louro, alecrim
+Termos de subtração: minuendo, subtraendo, diferença, menos
+Rochas vulcânicas: basalto, obsidiana, pedra-pomes, riolito
+
+Corpos geométricos comuns: cubo, esfera, cilindro, pirâmide
+Ingredientes da moqueca: peixe, cebola, pimentão, tomate
+Verbos de queda: cair, tombar, despencar, desabar
+Rimas com beleza: certeza, leveza, firmeza, clareza
+
+Cidades do sul brasileiro: Curitiba, Pelotas, Blumenau, Londrina
+Tons de verde: musgo, oliva, esmeralda, pistache
+Objetos de escrita antiga: pena, tinteiro, cálamo, pergaminho
+Alimentos fermentados: kefir, kimchi, kombucha, chucrute
+
+Peças de bicicleta: guidão, selim, pedal, catraca
+Rimas com calçada: risada, goiabada, pitada, empada
+Gelados brasileiros: sacolé, picolé, sorvete, raspadinha
+Palavras com auto: autoestima, autobiografia, autocuidado, autocrítica
+
+Sons de felinos: miado, ronronar, rugido, bufada
+Tipos de mapa: satélite, relevo, rodoviário, hidrográfico
+Pontos de costura: alinhavo, pesponto, ponto atrás, ponto caseado
+Rimas com mel: anel, papel, pincel, pastel
+
+Produtos da mandioca: polvilho, tapioca, tucupi, farinha d'água
+Pássaros de canto: sabiá, canário, curió, trinca-ferro
+Pedras para esculpir: alabastro, mármore, esteatita, arenito
+Verbos com des: desfazer, descascar, desmontar, desatar
+
+Tons de amarelo: ouro, âmbar, mostarda, açafrão
+Verbos de deslize: deslizar, escorregar, derrapar, patinar
+Tipos de quebra-cabeça: tangram, nonograma, labirinto, sudoku
+Mídias de som gravado: fita cassete, disco de vinil, CD, fita de rolo
+
+Planetas com anéis: Júpiter, Saturno, Urano, Netuno
+Dinâmicas da música: piano, forte, pianíssimo, fortíssimo
+Finais em dor: corredor, ventilador, secador, aspirador
+Utensílios para servir: concha, travessa, sopeira, molheira
+
+Ramos da biologia: zoologia, botânica, ecologia, genética
+Tipos de fio: lã, algodão, náilon, seda
+Brincadeiras de pular: amarelinha, pula-corda, elástico, pula-sela
+Rimas com raiz: giz, verniz, nariz, chafariz
+
+Estados sem litoral: Goiás, Tocantins, Rondônia, Minas Gerais
+Doçaria portuguesa: pastel de nata, pão de ló, ovos moles, queijada
+Fechos de roupa: zíper, velcro, botão, colchete
+Estilos de natação: crawl, costas, peito, borboleta
+
+Elementos do desfile carnavalesco: alegoria, bateria, comissão, estandarte
+Observação do céu: telescópio, binóculo, planetário, carta celeste
+Inícios com FL: florido, flanela, flauta, flutuar
+Materiais de embalagem: papelão, celofane, plástico-bolha, ráfia
+
+Ritmos de carnaval: samba, marchinha, frevo, axé
+Dobras de origami: vale, montanha, sanfona, invertida
+Frações por extenso: meio, terço, quarto, quinto
+Alimentos de casca roxa: berinjela, jabuticaba, ameixa, uva roxa
+
+Capitais do Sudeste: Vitória, Belo Horizonte, São Paulo, Rio de Janeiro
+Texturas de superfícies: lisa, rugosa, porosa, ondulada
+Prefixos de negação: incapaz, injusto, imoral, irregular
+Acompanhamentos de churrasco: farofa, vinagrete, pão de alho, salada
+
+Grãos para sopas: ervilha, lentilha, feijão, grão-de-bico
+Instrumentos de percussão: pandeiro, tantã, surdo, repinique
+Esportes com rede: tênis, badminton, vôlei, peteca
+Rimas com torrada: limonada, açucarada, garfada, colherada
+
+Partes de uma folha: pecíolo, limbo, nervura, margem
+Arte com tecido: bordado, tapeçaria, crochê, renda
+Verbos de passagem: cruzar, atravessar, transpor, passar
+Rimas com chapéu: céu, véu, troféu, escarcéu
+
+Sinais da respiração: suspiro, sopro, bocejo, arfada
+Tipos de ângulo: agudo, reto, obtuso, raso
+Ferramentas de pedreiro: prumo, desempenadeira, colher, nível
+Sobremesas geladas: mousse, pavê, sorvete, semifredo
+
+Palavras com NH: sonho, banho, lenha, punho
+Arquipélagos do Atlântico: Açores, Madeira, Canárias, Berlengas
+Produtos da abelha: mel, cera, própolis, geleia real
+Instrumentos com palheta: oboé, fagote, clarinete, saxofone
+
+Insetos que saltam: pulga, grilo, gafanhoto, cigarrinha
+Cidades de Santa Catarina: Joinville, Lages, Criciúma, Chapecó
+Objetos de impressão: carimbo, matriz, clichê, prelo
+Rimas com lago: afago, estrago, vago, trago
+
+Capitais africanas lusófonas: Luanda, Maputo, Praia, Bissau
+Apetrechos para tecer: tear, pente, urdideira, lançadeira
+Tipos de banana: prata, nanica, maçã, ouro
+Adjetivos de espanto: atônito, boquiaberto, pasmado, perplexo
+
+Nomes de direções: direita, esquerda, frente, trás
+Estruturas de pontes: arco, pilar, tabuleiro, tirante
+Variedades de laranja: pera, baía, seleta, lima
+Finais em ção: atenção, canção, vibração, coleção
+
+Fenômenos com gelo: granizo, geada, neve, sincelo
+Tons entre rosa e roxo: magenta, fúcsia, lavanda, malva
+Manobras de skate: ollie, manual, kickflip, heelflip
+Início em cha: chave, chaleira, charme, charco
+
+Emoções diante do novo: curiosidade, entusiasmo, ansiedade, surpresa
+Quitutes baianos: vatapá, caruru, acarajé, abará
+Antigos suportes de música: fita cassete, disco de vinil, rolo de cera, fita de rolo
+Alinhamentos no texto: centralizado, justificado, à esquerda, à direita
+
+Peixes do mar: sardinha, tainha, robalo, linguado
+Elementos do círculo: raio, diâmetro, corda, setor
+Ferramentas de jardim: rastelo, enxada, tesourão, sacho
+Verbos com contra: contrapor, contradizer, contrabalançar, contrariar
+
+Termos de adição: parcela, soma, total, mais
+Pássaros urbanos: pardal, bem-te-vi, rolinha, pombo
+Ruídos de atrito: rangido, raspagem, chiado, guincho
+Artes de palco: balé, ópera, teatro, mímica
+
+Elementos do teatro: cenário, figurino, bastidor, camarim
+Pães achatados: pita, naan, focaccia, tortilha
+Relevos elevados: planalto, chapada, serra, colina
+Rimas com jardim: capim, carmim, cetim, jasmim
+
+Partes de uma célula: membrana, citoplasma, núcleo, ribossomo
+Itens de festa junina: bandeirinha, balão de papel, quadrilha, pescaria
+Peças de telescópio: ocular, espelho, objetiva, tripé
+Prefixo com multi: multicolorido, multimídia, multifocal, multicultural
+
+Animais de casco: cavalo, burro, mula, zebra
+Para assar no forno: assadeira, refratário, ramequim, tabuleiro
+Compassos pela contagem: binário, ternário, quaternário, quinário
+Rimas com cidade: saudade, metade, vontade, novidade
+
+Medidas de área: hectare, acre, metro quadrado, alqueire
+Tecidos encorpados: juta, lona, brim, sarja
+Palavras com LH: telha, folha, orelha, baralho
+Modalidades sobre rodas: ciclismo, patinação, automobilismo, skate
+
+Capitais da região Norte: Manaus, Belém, Macapá, Boa Vista
+Termos da divisão: dividendo, divisor, quociente, resto
+Sabores de pipoca: caramelada, amanteigada, salgada, apimentada
+Escritas com dígrafo RR: jarra, serrote, barro, torresmo
+
+Partes de plantas: raiz, caule, folha, flor
+Vertentes do samba: samba-enredo, samba de roda, partido-alto, samba-canção
+Palavras com som de CH: chuva, chaminé, enxada, xale
+Rimas com calorão: verão, trovão, porão, portão
+
+Frutas amazônicas: açaí, bacuri, camu-camu, araçá-boi
+Utensílios para café: coador, filtro, chaleira, moedor
+Verbos de aproximação: chegar, aproximar, achegar, acercar
+Partes do teclado: espaço, enter, shift, tab
+
+Roupas do inverno: casaco, suéter, cachecol, sobretudo
+Conjuntos de números: naturais, inteiros, racionais, irracionais
+Partes de uma canção: estrofe, refrão, ponte, introdução
+Sons de desaprovação: resmungo, tsc, muxoxo, vaia
+
+Etapas do pão: mistura, sova, fermentação, assamento
+Palavras com til: lã, rã, ímã, avelã
+Cursos de água: rio, riacho, córrego, ribeirão
+Rimas com telhado: teclado, bordado, mercado, cuidado
+
+Prefixo com micro: microchip, microfilme, microclima, microscópio
+Nomes de árvores: ipê, cedro, jacarandá, flamboyant
+Jogos com cartas: truco, buraco, paciência, canastra
+Termos de multiplicação: fator, multiplicando, multiplicador, produto
+
+Serras do Brasil: Mantiqueira, Mar, Espinhaço, Canastra
+Instrumentos de metal: trompete, trombone, tuba, trompa
+Sons da garganta: pigarro, tosse, soluço, gargalhada
+Doces de coco: cocada, beijinho, maria-mole, bala de coco
+
+Brincadeiras de perseguir: pega-pega, mãe da rua, pega-gelo, pega-corrente
+Estações do ano: primavera, verão, outono, inverno
+Materiais de sapato: couro, borracha, camurça, cortiça
+Rimas com brasa: casa, asa, arrasa, vaza
+
+Polígonos acima de cinco: hexágono, heptágono, octógono, eneágono
+Itens para esfregar: bucha, esponja, escovão, palha de aço
+Escrita com QU: quase, queijo, quieto, quarto
+Passos da fotografia: enquadrar, focar, disparar, revelar
+
+Dígrafos do português: ch, lh, nh, rr
+Partes da orelha: tímpano, cóclea, martelo, bigorna
+Componentes de geladeira: compressor, evaporador, termostato, condensador
+Sabores de pizza: muçarela, calabresa, portuguesa, marguerita
+
+Verbos de saída: sair, partir, retirar-se, ir embora
+Plantas de aquário: elódea, anúbia, valisnéria, cabomba
+Números para ordenar: primeiro, segundo, terceiro, quarto
+Tons de branco: pérola, marfim, gelo, neve
+
+Classificação de retas: paralelas, concorrentes, coincidentes, reversas
+Termos de tecelagem: urdume, ourela, pente, liço
+Pratos com milho: pamonha, canjica, polenta, curau
+Começam com TR: trilho, trevo, troca, trunfo
+
+Movimentos da Terra: rotação, translação, precessão, nutação
+Ferramentas de acabamento: lixa, plaina, grosa, lima
+Adereços de carnaval: confete, serpentina, máscara, fantasia
+Sentimentos de tensão: nervosismo, angústia, preocupação, apreensão
+
+Sons do vento: assobio, silvo, sibilo, zunido
+Variedades de pimenta: biquinho, malagueta, dedo-de-moça, cumari
+Peças de louça: xícara, pires, prato, caneca
+Compostos com porta: porta-lápis, porta-malas, porta-moedas, porta-joias
+
+Frutas com caroço: pêssego, nectarina, manga, damasco
+Formatos de massa: penne, fusilli, espaguete, talharim
+Notas musicais naturais: dó, ré, mi, fá
+Peças de máquina fotográfica: lente, obturador, diafragma, visor
+
+Modos de locomoção animal: voo, corrida, rastejo, nado
+Termos de artes visuais: desenho, colagem, escultura, pintura
+Prefixo com super: supermercado, superlotação, superprodução, superpotência
+Objetos de palha: balaio, esteira, peneira, chapéu
+
+Formatos de lançamento musical: single, EP, álbum, coletânea
+Técnicas de construção: adobe, taipa, pau a pique, cob
+Rimas com toalha: palha, malha, medalha, falha
+Partes de uma semente: casca, embrião, cotilédone, endosperma
+
+Adjetivos de calma: sereno, tranquilo, sossegado, relaxado
+Cidades do litoral português: Cascais, Nazaré, Peniche, Lagos
+Itens para trilha: cantil, bota, mochila, bastão
+Operações matemáticas básicas: adição, subtração, divisão, multiplicação
+
+Arte em livros: ilustração, encadernação, diagramação, composição
+Aves que não voam: avestruz, ema, kiwi, pinguim
+Unidades de energia: joule, caloria, quilocaloria, quilowatt-hora
+Rimas com altura: costura, moldura, fritura, doçura
+
+Peças de uma bateria: bumbo, caixa, prato, tom
+Formatos de biscoito: rosquinha, palito, estrela, coração
+Cidades do interior paulista: Campinas, Itu, Taubaté, Sorocaba
+Rimas com pilha: ilha, trilha, ervilha, cartilha
+
+Rochas que guardam fósseis: arenito, calcário, folhelho, siltito
+Peças de fantasia: máscara, peruca, capa, coroa
+Ferramentas de desenho: compasso, transferidor, régua T, escalímetro
+Início em ple: pleito, pleno, plebe, pleura
+
+Potências e raízes: quadrado, cubo, raiz quadrada, raiz cúbica
+Componentes de um pincel: cabo, virola, cerdas, ponta
+Pratos com arroz: risoto, carreteiro, galinhada, baião de dois
+Verbos de oscilação: balançar, oscilar, gingar, bambolear
+
+Roedores do Brasil: capivara, preá, cutia, paca
+Formas de preparar ovos: mexido, cozido, poché, frito
+Tipos de engrenagem: cônica, helicoidal, hipoide, planetária
+Final em ista: paisagista, dentista, ciclista, pianista
+
+Unidades de informação: byte, quilobyte, megabyte, gigabyte
+Brinquedos de parque: gangorra, balanço, escorregador, gira-gira
+Formas de despedida: acenar, dar tchau, mandar beijo, dizer adeus
+Rimas com chinelo: novelo, castelo, martelo, caramelo
+
+Cidades do litoral nordestino: Maceió, Natal, Ilhéus, Tamandaré
+Objetos para acender chama: pederneira, fósforo, isqueiro, acendedor
+Atividades na piscina: hidroginástica, polo aquático, natação, mergulho
+Tons de roxo: lavanda, alfazema, glicínia, violeta
+
+Materiais de vedação: silicone, borracha, cortiça, espuma
+Doces em porções: bombom, pirulito, trufa, bala
+Rimas com formiga: amiga, fadiga, cantiga, barriga
+Animais que põem ovos: tartaruga, pato, avestruz, jacaré
+
+Enfeites na arquitetura: friso, cornija, rosácea, azulejo
+Intervalos musicais: terça, sexta, sétima, oitava
+Cortes de tecido: retalho, tira, viés, nesga
+Verbos com trans: transcrever, transportar, transmitir, transbordar
+
+Áreas de uma estação: plataforma, bilheteria, saguão, sala de espera
+Itens de um baralho: ás, valete, dama, rei
+Tipos de manga: Palmer, Ubá, espada, rosa
+Rimas com mato: gato, sapato, retrato, prato
+
+Vegetais de raiz: cenoura, beterraba, nabo, rabanete
+Luzes antes da lâmpada: vela, lamparina, lampião, candeia
+Adjetivos ligados à vaidade: orgulhoso, vaidoso, convencido, presunçoso
+Peças de xadrez: peão, rainha, cavalo, torre
+
+Nomes de satélites: Lua, Europa, Titã, Fobos
+Tipos de saia: godê, plissada, evasê, envelope
+Instrumentos da capoeira: berimbau, atabaque, pandeiro, agogô
+Rimas com portaria: padaria, livraria, papelaria, sorveteria
+
+Sons de animais de fazenda: mugido, balido, relincho, grunhido
+Formas de guardar fotos: álbum, porta-retrato, fotolivro, fototeca
+Pontos de crochê: correntinha, baixíssimo, baixo, alto
+Medidas de frequência: hertz, quilohertz, megahertz, gigahertz
+
+Partes do esqueleto: crânio, costela, clavícula, escápula
+Doces em pedaços: cocada, rapadura, pé de moleque, marmelada
+Técnicas de instrumentos de corda: pizzicato, glissando, vibrato, harmônico
+Palavras com prefixo sub: subsolo, submerso, subtítulo, subgrupo
+
+Fenômenos de visibilidade: neblina, cerração, névoa, bruma
+Pratos à mesa: fundo, raso, de sobremesa, de pão
+Peças de fixação: arruela, bucha, porca, parafuso
+Cantos da casa: varanda, corredor, despensa, lavanderia
+
+Anfíbios conhecidos: sapo, rã, perereca, salamandra
+Sinais de pontuação: vírgula, travessão, aspas, reticências
+Danças aos pares: soltinho, zouk, bachata, vanerão
+Rimas com poeira: cadeira, ladeira, bandeira, torneira
+
+Metais condutores de eletricidade: cobre, alumínio, prata, ouro
+Nomes de nós: nó direito, nó cego, lais de guia, nó em oito
+Numerais terminados em ze: onze, doze, treze, quinze
+Instrumentos do forró: sanfona, triângulo, zabumba, pandeiro
+
+Temperos frescos: coentro, salsa, cebolinha, sálvia
+Utensílios para legumes: descascador, mandolina, fatiador, boleador
+Sons agudos: guincho, chiado, piado, assovio
+Conceitos de fração: numerador, denominador, imprópria, equivalente
+
+Formas da energia: elétrica, térmica, química, luminosa
+Rios do Norte: Solimões, Negro, Juruá, Purus
+Estados de ânimo: euforia, apatia, desalento, empolgação
+Rimas com presente: semente, corrente, nascente, poente
+
+Pinturas pelo tema: paisagem, retrato, autorretrato, natureza morta
+Onomatopeias de bichos: miau, au-au, mé, cocoricó
+Peças de um fogão: forno, queimador, grelha, acendedor
+Múltiplos de dez: dez, vinte, quarenta, oitenta
+
+Especiarias aromáticas: canela, cúrcuma, gengibre, alcaçuz
+Materiais transparentes: vidro, acrílico, cristal, celofane
+Peças de um guarda-chuva: haste, varetas, empunhadura, tecido
+Verbos de deslocamento: mover, levar, deslocar, transferir
+
+Figuras com lados retos: quadrado, pentágono, hexágono, decágono
+Rimas com sereno: terreno, pequeno, moreno, aceno
+Capitais do Centro-Oeste: Goiânia, Cuiabá, Campo Grande, Brasília
+Movimentos de abertura: abrir, escancarar, entreabrir, destrancar
+
+Técnicas com argila: modelagem, torno, placa, rolinho
+Suportes de áudio: vinil, fita, áudio digital, cilindro
+Prefixo de posição: entrelinha, entressafra, entreposto, entremeio
+Sensações da pele: arrepio, coceira, formigamento, cócega
+
+Brinquedos de papel: dobradura, catavento, pipa, barquinho
+Moluscos do mar: polvo, lula, ostra, mexilhão
+Unidades de contagem: meia dúzia, dúzia, dezena, centena
+Rimas com gaveta: caneta, bicicleta, borboleta, careta
+
+Unidades de duração longa: década, século, milênio, biênio
+Ferramentas de fixação: grampeador, rebitador, pregador, sargento
+Áreas de um teatro: coxia, boca de cena, proscênio, fosso
+Verbos de retorno: voltar, retornar, regressar, recuar
+
+Instrumentos de som grave: contrabaixo, tuba, fagote, bumbo
+Fibras vegetais têxteis: linho, cânhamo, sisal, rami
+Municípios da ilha da Madeira: Funchal, Machico, Santana, Ponta do Sol
+Começam com GL: globo, glória, glacê, glicose
+
+Sensações de temperatura: frio, morno, quente, gelado
+Ações para fazer música: dedilhar, percutir, assobiar, solfejar
+Materiais de cestaria: vime, taquara, junco, cipó
+Rimas com tatu: caju, urubu, bambu, chuchu
+
+Tipos de meia: soquete, três quartos, sete oitavos, meia-calça
+Estruturas de tecido: prega, bainha, vinco, babado
+Áreas do aeroporto: saguão, embarque, pista, hangar
+Jogos com peças: dominó, batalha naval, damas, resta um
+
+Lugares do litoral baiano: Trancoso, Caraíva, Itacaré, Cumuruxatiba
+Materiais de desenho seco: carvão, grafite, giz, sanguínea
+Palavras com som de J: jardim, gengibre, jiló, geleira
+Palavras com prefixo semi: semicírculo, semibreve, semifinal, semitom
+
+Elementos de um mosaico: tessela, rejunte, base, argamassa
+Sanduíches de lanchonete: misto quente, bauru, beirute, x-salada
+Nomes de pequenos rios: arroio, regato, riacho, igarapé
+Rimas com anão: galpão, leão, limão, gavião
+
+Sensores de temperatura: termômetro, pirômetro, termopar, termistor
+Jeitos de rir: risadinha, gargalhada, riso preso, risada frouxa
+Encontros com DR: dragão, drible, drama, dreno
+Tipos de estampa: xadrez, poá, listras, floral
+
+Veículos movidos a remo: canoa, caiaque, bote, escaler
+Mapas por assunto: climático, demográfico, topográfico, geológico
+Ervas para chá: camomila, cidreira, erva-doce, capim-limão
+Finais nasais com EM: trem, vem, também, porém
+
+Termos de óptica: foco, lente, prisma, refração
+Itens de aniversário: convite, enfeite, lembrancinha, presente
+Objetos com cabo longo: vassoura, rodo, ancinho, esfregão
+Verbos de voo: voar, planar, pairar, sobrevoar
+
+Variações de azul claro: celeste, ciano, cerúleo, azul-bebê
+Praias cariocas conhecidas: Copacabana, Ipanema, Leblon, Leme
+Nomes de pães: ciabatta, baguete, brioche, bisnaguinha
+Rimas com sentido: ouvido, vestido, ruído, decidido
+
+Árvores de sementes comestíveis: nogueira, amendoeira, castanheira, pecaneira
+Peças que cobrem a canela: coturno, galocha, bota, polaina
+Vozes faladas sem gritar: sussurro, cochicho, murmúrio, cicio
+Nomes de seções musicais: prelúdio, interlúdio, coda, ponte
+
+Períodos de assinatura: mensal, trimestral, semestral, anual
+Esportes com prancha: surfe, bodyboard, windsurfe, snowboard
+Partes do projetor: lente, ventoinha, lâmpada, carcaça
+Encontros com PR: prova, prego, primo, prazo
+
+Elementos do tecido: fio, trama, urdume, ourela
+Formas de massa curta: penne, gravatinha, parafuso, conchinha
+Chegada em viagem: estacionar, pousar, atracar, desembarcar
+Rimas com tarde: alarde, covarde, arde, guarde
+
+Formas de contar histórias: fábula, conto, novela, crônica
+Tons de terra: ocre, terracota, siena, areia
+Ferramentas com dentes: pente, serra, rastelo, garfo
+Rimas com vizinho: pinho, vinho, sozinho, passarinho
+
+Elementos do relógio solar: gnômon, base, sombra, escala
+Tons entre azul e verde: turquesa, água-marinha, petróleo, azul-pavão
+Esportes com raquete: tênis, badminton, squash, padel
+Começam com FRA: frase, frasco, fraco, franja
+
+Teclas de comando: tab, enter, espaço, escape
+Doces à base de fruta: goiabada, bananada, marmelada, pessegada
+Membranas do corpo: pleura, meninge, peritônio, pericárdio
+Rimas com gingado: feriado, teclado, cadeado, azulejado
+
+Países lusófonos no Atlântico: Brasil, Portugal, Angola, Cabo Verde
+Sons escritos de impacto: pá, pum, ploc, tum
+Peças para pôr à mesa: toalha, guardanapo, talher, sousplat
+Ingredientes de pão caseiro: farinha, água, fermento, sal
+
+Andamentos em italiano: largo, adagio, andante, presto
+Divisões do espaço urbano: rua, quadra, lote, bairro
+Relações matemáticas: maior que, igual a, menor que, diferente de
+Palavras com três As: batata, barata, arara, salada
+
+Movimento numa pista: acelerar, frear, derrapar, ultrapassar
+Danças de origem africana: semba, kizomba, kuduro, funaná
+Formatos de azulejo: quadrados, triângulos, hexágonos, retângulos
+Rimas com certeza: nobreza, pobreza, riqueza, frieza
+
+Instrumentos de sopro: flautim, ocarina, gaita, flauta
+Partes de uma janela: batente, caixilho, peitoril, vidro
+Temperos de grão: mostarda, cominho, coentro, pimenta
+Tipos de logradouro: alameda, avenida, travessa, praça
+
+Meios antigos de escrita: tabuinha, papiro, pergaminho, papel
+Porções de terra emersa: continente, ilha, península, istmo
+Verbos escritos com se: lembrar-se, perder-se, sentar-se, deitar-se
+Rimas com metrô: maiô, tricô, judô, robô
+
+Termos de previsão: garoa, nevoeiro, rajada, trovoada
+Relógios de outros tempos: ampulheta, clepsidra, cuco, relógio solar
+Cores do arco-íris: vermelho, laranja, amarelo, verde
+Utensílios de confeitaria: batedor, bico pitanga, espátula, rolo
+
+Figuras de quadrilha junina: balancê, túnel, passeio, caracol
+Ações com moedas: cunhar, poupar, trocar, contar
+Animais com listras: zebra, tigre, suricato, peixe-palhaço
+Rimas com chinês: japonês, português, freguês, mês
+
+Formas de cortar legumes: cubinhos, rodelas, palitos, tiras
+Começam com ES: escola, estrada, escada, escova
+Ramos da física: acústica, óptica, mecânica, termologia
+Tons de preto: ébano, ônix, carvão, azeviche
+
+Pratos com feijão: feijoada, tutu, tropeiro, virado
+Plural em ões: limões, portões, balões, sabões
+Termos de maré: enchente, vazante, preamar, baixamar
+Cidades paulistas sem litoral: Marília, Assis, Araçatuba, Birigui
+
+Brinquedos com cordão: ioiô, bilboquê, pipa, pião
+Sinais das estações: brotação, geada, florada, folhas secas
+Tipos de pincel: redondo, chato, leque, chanfrado
+Rimas com tapete: sabonete, chiclete, foguete, sorvete
+
+Termos de probabilidade: evento, chance, amostra, acaso
+Andamentos do cavalo: passo, trote, galope, marcha
+Formas de papel dobrado: sanfona, leque, avião, barco
+Doces de forno: broinha, pudim, torta, queijadinha
+
+Componentes do sangue: plasma, hemácia, plaqueta, leucócito
+Cidades catarinenses no litoral: Laguna, Imbituba, Itajaí, Garopaba
+Instrumentos da escola de samba: cuíca, tamborim, surdo, chocalho
+Prefixo com pré: pré-escola, pré-estreia, pré-história, pré-moldado
+
+Unidades abaixo de um metro: centímetro, milímetro, decímetro, micrômetro
+Comidas servidas no palito: picolé, espetinho, pirulito, maçã do amor
+Chapas de madeira: compensado, OSB, aglomerado, MDF
+Gêneros de filmes: comédia, drama, animação, documentário
+
+Emoções de bem-estar: alívio, prazer, alegria, satisfação
+Áreas da página: margem, cabeçalho, rodapé, medianiz
+Partes de uma antena: base, mastro, cabo, conector
+Palavras terminadas em AR: lugar, devagar, pomar, colar
+
+Formas de montar um móvel: encaixar, aparafusar, colar, pregar
+Variedades de tangerina: poncã, murcote, clementina, cravo
+Partes do olho: íris, pupila, córnea, cristalino
+Rimas com passeio: correio, recheio, meio, freio
+
+Ligas metálicas: bronze, latão, aço, alpaca
+Termos de orientação terrestre: polo, equador, latitude, longitude
+Notas alteradas: dó sustenido, mi bemol, fá sustenido, si bemol
+Começam com CL: clave, clima, cloro, clube
+
+Jogos de arremesso: boliche, bocha, dardos, argolas
+Tecidos com brilho: cetim, tafetá, lamê, veludo
+Formas de cantar: falsete, a capela, em coro, em uníssono
+Cidades mato-grossenses: Cuiabá, Sinop, Cáceres, Rondonópolis
+
+Bacalhau à moda portuguesa: à Brás, com natas, à Gomes de Sá, à lagareiro
+Naipes de baralho: copas, espadas, ouros, paus
+Anotações do dia a dia: rabisco, rascunho, lembrete, bilhete
+Medidas com prefixo mili: miligrama, milímetro, mililitro, milissegundo
+
+Medidores de fenômenos naturais: sismógrafo, barômetro, pluviômetro, anemômetro
+Pratos em camadas: lasanha, pavê, escondidinho, mil-folhas
+Encontros com GR: gruta, grama, greve, grilo
+Verbos de consentimento: confirmar, concordar, assentir, aprovar
+
+Elementos da página: título, subtítulo, parágrafo, legenda
+Frutas do Cerrado: pequi, baru, mangaba, araticum
+Movimentos na água: remar, velejar, navegar, mergulhar
+Nomes de sinais musicais: sustenido, bemol, bequadro, fermata
+
+Partes de fechadura: cilindro, trinco, lingueta, ferrolho
+Regiões conhecidas de Portugal: Algarve, Alentejo, Minho, Douro
+Tipos de onda: sonora, luminosa, sísmica, marinha
+Rimas com caderno: terno, inverno, moderno, eterno
+
+Embalagens para guardar comida: pote, marmita, saco zip, papel-alumínio
+Modalidades de skate: street, park, vertical, downhill
+Termos de localização: altitude, latitude, longitude, coordenada
+Começam com INTE: inteiro, intenso, interino, inteirar
+
+Processos de formação de rochas: resfriamento, compactação, cimentação, metamorfismo
+Itens de um sapateiro: couro, camurça, sola, cordão
+Verbos de hesitação: titubear, vacilar, hesitar, duvidar
+Rimas com receita: feita, aceita, enfeita, ajeita
+
+Acessórios de áudio: microfone, fone, caixa acústica, amplificador
+Sabores de geleia: amora, damasco, pêssego, pitanga
+Etapas de uma viagem: partida, conexão, escala, chegada
+Figuras que não fecham: reta, semirreta, espiral, hélice
+
+Atividades do circo: malabarismo, equilibrismo, contorção, acrobacia
+Sabores de bolo: cenoura, chocolate, laranja, coco
+Aparelhos para aquecer comida: forno, fogão, micro-ondas, chapa elétrica
+Rimas com garoa: canoa, coroa, pessoa, boa
+
+Coletivos de animais: cardume, alcateia, bando, manada
+Objetos com espelho: penteadeira, retrovisor, caleidoscópio, periscópio
+Tipos de fita: isolante, dupla face, crepe, de cetim
+Palavras iniciadas por des: desânimo, deságue, desordem, desatenção
+
+Pedras de pequeno porte: seixo, cascalho, pedregulho, calhau
+Números de Fibonacci: um, dois, três, cinco
+Itens de um ceramista: torno, forno, esteca, engobe
+Verbos de movimento lento: engatinhar, rastejar, arrastar-se, cambalear
+
+Gêneros musicais do Brasil: choro, bossa nova, sertanejo, pagode
+Locais de varejo: mercearia, farmácia, bazar, sapataria
+Aparelhos que medem tempo: cronômetro, temporizador, relógio, ampulheta
+Rimas com escola: bola, cola, mola, sacola
+
+Guias para se orientar: mapa-múndi, planta, atlas, guia
+Estilos manuais de letra: cursiva, bastão, gótica, itálica
+Formas de misturar: mexer, bater, agitar, chacoalhar
+Doces de banana: bananada, cartola, cuca de banana, bananinha
+
+Palavras com GUE: guepardo, gueixa, foguete, mangueira
+Utensílios com furos: peneira, ralador, coador, escorredor
+Fontes renováveis: solar, eólica, hidráulica, geotérmica
+Partes de uma canoa: proa, popa, casco, banco
+
+Objetos que fazem som: chocalho, matraca, apito, reco-reco
+Avisos escritos: entrada, saída, proibido, aberto
+Frutas pequenas: mirtilo, pitanga, groselha, uvaia
+Palíndromos de uma palavra: arara, mirim, reviver, radar
+
+Advérbios de frequência: sempre, nunca, às vezes, raramente
+Formatos de assadeira: anel, quadrada, inglesa, coração
+Peças costuradas em roupa: bolso, gola, punho, manga
+Fibras têxteis sintéticas: poliéster, elastano, acrílico, náilon
+
+Tipos de solo: arenoso, argiloso, siltoso, humoso
+Cidades mineiras sem acento: Uberaba, Itabira, Nova Lima, Ouro Branco
+Versões de desenho: esboço, croqui, estudo, rascunho
+Verbos com V inicial: varrer, vestir, vender, valer
+
+Sons de água caindo: plim, ploc, chuá, tchibum
+Ingredientes de vela artesanal: pavio, parafina, pigmento, essência
+Percussão de lâminas: xilofone, metalofone, vibrafone, marimba
+Palavras com dois eles: lilás, leal, leilão, leiloar
+
+Líquidos de uma cozinha: óleo, vinagre, melado, caldo
+Começam com sílaba repetida: vovó, mamadeira, cucuruto, xixi
+Frutas de clima frio: mirtilo, pera, ameixa, cereja
+Comidas típicas do Sul: barreado, pinhão, cuca, entrevero
+
+Partes de um livro: capa, índice, prefácio, bibliografia
+Legumes de cor verde: vagem, quiabo, abobrinha, pepino
+Inícios com PAU: pauta, pausa, pauzinho, pauleira
+Reações de contentamento: risada, aplauso, vivas, sorriso
+
+Unidades de corrente: ampere, miliampere, microampere, quiloampere
+Encontros para dançar: baile, matinê, gafieira, forró
+Materiais de bandejas: bambu, madeira, inox, melamina
+Rimas com panela: vela, cela, tela, sequela
+
+Formas com eixo de revolução: cilindro, cone, esfera, toro
+Sobremesas de padaria: sonho, bomba, carolina, mil-folhas
+Cidades do Grande ABC: Santo André, Mauá, Diadema, Ribeirão Pires
+Prefixo com mini: minissaia, minissérie, minimercado, minidicionário
+
+Escrita com SS: passeio, massa, possível, assunto
+Tipos de amarração: laço, nó, volta, engate
+Linhas de um globo: equador, meridiano, trópico, paralelo
+Salgados com massa frita: pastel, coxinha, rissole, bolinho
+
+Ossos do membro superior: úmero, rádio, ulna, metacarpo
+Cidades da Serra Gaúcha: Gramado, Canela, Caxias do Sul, Farroupilha
+Maneiras de preparar batata: purê, frita, gratinada, assada
+Inícios com DO: dominó, domingo, doador, documento
+
+Formas de carvão: vegetal, mineral, ativado, coque
+Tipos de travesseiro: cervical, quadrado, rolo, cunha
+Equipamentos de palco: refletor, pedestal, retorno, mesa de som
+Rimas com pão: mão, chão, cão, vão
+
+Gêneros de texto breve: aviso, bilhete, recado, convite
+Chás de folhas: erva-mate, hortelã, melissa, capim-cidreira
+Peixes com corpo chato: linguado, solha, pregado, raia-viola
+Verbos terminados em uir: atribuir, incluir, instruir, possuir
+
+Partes de uma sanfona: fole, teclado, palheta, correia
+Cores de metal: prateado, dourado, acobreado, bronzeado
+Palavras com dígrafo SC: nascer, crescer, descer, piscina
+Comidas da mesa junina: pé de moleque, paçoca, pamonha, bolo de milho
+
+Veículos com duas rodas: bicicleta, motocicleta, ciclomotor, patinete
+Elementos de um mapa: escala, título, legenda, coordenadas
+Sensações de bem-estar: confiança, conforto, sossego, alívio
+Rimas com luva: chuva, uva, viúva, saúva
+
+Elementos do triângulo retângulo: cateto, hipotenusa, ângulo reto, vértice
+Usos da lã: manta, gorro, cachecol, luva
+Aves que mergulham: biguá, pinguim, atobá, mergulhão
+Inícios com PL: plano, placa, pluma, plural
+
+Comidas que esfarelam: torrada, suspiro, sequilho, paçoca
+Artigos de floricultura: buquê, muda, arranjo, terrário
+Múltiplos e divisores do litro: centilitro, decalitro, hectolitro, quilolitro
+Rimas com espelho: coelho, joelho, vermelho, aparelho
+
+Reações a um imprevisto: surpresa, espanto, susto, incredulidade
+Partes da roda: aro, raio, cubo, pneu
+Aparelhos de áudio portáteis: toca-fitas, rádio de pilha, toca-CD, gravador
+Verbos de plantio: semear, plantar, transplantar, cultivar
+
+Peças de um piano: tecla branca, tecla preta, pedal, martelo
+Pratos de mandioca: bobó, vaca atolada, escondidinho, maniçoba
+Famílias de linhas: reta, curva, quebrada, sinuosa
+Palavras com GUI: guia, guitarra, guirlanda, guizo
+
+Peças de uma caneta: tampa, ponta, carga, clipe
+Formações da costa: baía, enseada, cabo, estuário
+Tons de rosa: salmão, rosê, rosa-chá, rosa-bebê
+Rimas com camelo: gelo, pelo, selo, zelo
+
+Ferramentas de carpintaria: plaina, formão, serrote, arco de pua
+Potências de dois: dois, quatro, oito, dezesseis
+Sentimentos ao falhar: frustração, decepção, vergonha, arrependimento
+Doces típicos mineiros: doce de leite, goiabada, ambrosia, doce de figo
+
+Itens de faxina: bucha, esponja, rodo, pano de chão
+Advérbios de intensidade: muito, pouco, tão, bastante
+Ingredientes de suco roxo: uva, amora, jabuticaba, mirtilo
+Coisas antigas da escola: lousa, tinteiro, cartilha, mata-borrão
+
+Cidades portuguesas do interior: Évora, Viseu, Guarda, Beja
+Verbos de movimento circular: rodear, circundar, rotacionar, orbitar
+Especiarias de sobremesa: baunilha, cravo, canela, noz-moscada
+Rimas com planalto: alto, asfalto, salto, ressalto
+
+Tons de cinza: chumbo, ardósia, grafite, cinza-claro
+Recipientes para água: jarra, moringa, cantil, garrafão
+Termos de edição sonora: corte, montagem, mixagem, equalização
+Palavras com prefixo pós: pós-pago, pós-operatório, pós-graduação, pós-venda
+
+Formas de moradia: casa, apartamento, cabana, chalé
+Atividades em quadra: basquete, futsal, handebol, vôlei
+Fenômenos vistos no céu: aurora, eclipse, arco-íris, halo
+Rimas com penteado: recado, gradeado, gelado, dourado
+
+Formações de caverna: estalactite, estalagmite, coluna, cortina
+Ferramentas de bancada: morsa, lima, sargento, furadeira
+Verbos com som de Z: casar, pisar, pousar, usar
+Alimentos colhidos debaixo da terra: batata, mandioca, cenoura, beterraba
+
+Partes dos dentes: esmalte, dentina, polpa, cemento
+Meios de envio: carta, telegrama, cartão-postal, encomenda
+Tons de vermelho escuro: bordô, vinho, cereja, marsala
+Brincadeiras ao ar livre: queimada, pique-bandeira, amarelinha, peteca
+
+Símbolos matemáticos falados: mais, menos, vezes, dividido por
+Recipientes de barro: quartinha, moringa, botija, pote
+Etapas de um plantio: preparo, semeadura, desbaste, colheita
+Rimas com leveza: natureza, destreza, pureza, esperteza
+
+Parâmetros de uma foto: altura, largura, resolução, proporção
+Ingredientes de sabor ácido: limão, maracujá, vinagre, tamarindo
+Componentes de um navio: convés, popa, proa, leme
+Palavras com final AL: jornal, varal, quintal, avental
+
+Ferramentas que giram: furadeira, politriz, parafusadeira, esmeril
+Sentimentos de melancolia: nostalgia, melancolia, vazio, pesar
+Movimentos de arte: cubismo, surrealismo, futurismo, dadaísmo
+Tipos de gelo na bebida: em cubos, picado, triturado, em esfera
+
+Aves com P inicial: pavão, pardal, pelicano, pintassilgo
+Partes de uma flauta: cabeça, corpo, pé, embocadura
+Itens de mesa infantil: copinho, babador, pratinho, colherinha
+Rimas com canção: refrão, verão, avião, clarão
+
+Modelos de porta: de correr, sanfonada, pivotante, basculante
+Insetos de asas coloridas: borboleta, mariposa, libélula, joaninha
+Elementos de um dado: face, aresta, vértice, pontos
+Molhos com ervas: pesto, chimichurri, gremolata, salsa verde
+
+Famílias de instrumentos musicais: cordofone, aerofone, membranofone, idiofone
+Produtos do cacau: chocolate, nibs, cacau em pó, massa de cacau
+Materiais de arte infantil: giz de cera, canetinha, tinta a dedo, papel colorido
+Rimas com ouvido: unido, polido, caído, doído
+
+Palavras com prefixo anti: antialérgico, antiderrapante, antisséptico, antivírus
+Elementos da mesa de costura: fita métrica, dedal, carretilha, alfinete
+Jogadas de vôlei: saque, manchete, bloqueio, cortada
+Elementos de um mangue: caranguejo, lama, raízes aéreas, maré
+
+Ferramentas manuais de jardim: pá, sacho, enxadão, rastelo
+Movimentos de dança: passo, giro, salto, reverência
+Partes do telefone antigo: disco, monofone, campainha, fio
+Palavras com dígrafo SS: travesseiro, pássaro, osso, bússola
+
+Leguminosas na cozinha: ervilha, fava, lentilha, soja
+Formas de relevo: morro, serra, vale, chapada
+Objetos de armazenar dados: disquete, pendrive, cartão SD, disco rígido
+Rimas com pedaço: terraço, laço, abraço, bagaço
+
+Tipos de pressão: atmosférica, arterial, osmótica, hidrostática
+Tecidos de festa: renda, tule, organza, lamê
+Roupas da cintura para baixo: calça, bermuda, saia, short
+Prefixo com co: coautor, coexistir, cofundador, copiloto
+
+Lugares nas margens do Tejo: Lisboa, Almada, Seixal, Barreiro
+Temperos usados em doces: baunilha, canela, anis, cardamomo
+Partes de uma balança: prato, ponteiro, visor, contrapeso
+Rimas com ligação: estação, emoção, ilusão, animação
+
+Metais preciosos: ouro, prata, platina, paládio
+Formas de escrita manual: itálico, cursivo, bastão, redondo
+Partes de um fone: arco, almofada, plugue, microfone
+Começam com TRA: trapo, trave, trator, trago
+
+Fenômenos ligados à Lua: eclipse lunar, maré, lunação, fases
+Etapas de fazer queijo: coagular, dessorar, prensar, maturar
+Materiais laváveis: silicone, vidro, plástico, inox
+Rimas com ternura: pintura, escultura, mistura, leitura
+
+Dias de fim de mês: vinte e oito, vinte e nove, trinta, trinta e um
+Ações ao desenhar: rabiscar, traçar, sombrear, contornar
+Características do som: altura, duração, intensidade, timbre
+Finais em EZ: vez, xadrez, rapidez, lucidez
+
+Palmeiras do Brasil: buriti, babaçu, carnaúba, juçara
+Ações de ir a pé: andar, caminhar, passear, perambular
+Massas que recebem recheio: tapioca, crepe, panqueca, omelete
+Rimas com estante: distante, constante, elegante, brilhante
+
 Frutas: banana, manga, goiaba, caju
 Cores: azul, verde, roxo, laranja
 Animais da fazenda: vaca, porco, galinha, ovelha

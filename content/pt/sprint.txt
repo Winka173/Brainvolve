@@ -1,3 +1,99 @@
+# Na feira da praça, Joana comprou três mangas de uma banca perto do coreto. A feirante colocou as frutas numa sacola de papel.
+Quantas mangas Joana comprou? | três | duas, quatro, cinco
+Em que tipo de sacola as frutas foram colocadas? | de papel | de pano, de plástico, de palha
+# Bruno chegou à rodoviária às sete da manhã. Enquanto aguardava o embarque, comeu um pão de queijo na lanchonete.
+A que horas Bruno chegou à rodoviária? | às sete da manhã | às seis da manhã, às oito da manhã, às nove da manhã
+O que Bruno comeu na lanchonete? | um pão de queijo | uma empada, um pastel, um sanduíche
+# A aula de costura foi transferida para a sala do fundo. Cada participante levou uma fronha para praticar o ponto novo.
+Para qual sala a aula de costura foi transferida? | para a sala do fundo | para a sala da entrada, para a sala do meio, para a sala do andar de cima
+Que peça os participantes levaram para praticar? | uma fronha | um avental, uma cortina, uma toalha
+# O zelador achou um guarda-chuva atrás do bebedouro. Na hora do almoço, deixou o objeto na portaria.
+O que o zelador encontrou? | um guarda-chuva | um casaco, uma mochila, um estojo
+Onde o zelador deixou o objeto? | na portaria | no almoxarifado, na garagem, no saguão
+# Paula separou seis potes de vidro para fazer geleia. Ela deixou os potes secando sobre um pano xadrez.
+Quantos potes Paula separou? | seis | três, cinco, oito
+Qual era a estampa do pano? | xadrez | floral, de bolinhas, listrada
+# No domingo, o grupo começou a trilha pela entrada perto da ponte. A primeira parada foi ao pé de uma figueira.
+Em que dia o grupo fez a trilha? | no domingo | no sábado, na sexta-feira, na segunda-feira
+Perto de que árvore aconteceu a primeira parada? | de uma figueira | de uma mangueira, de um ipê, de uma goiabeira
+# Marcos encomendou uma estante de pinus para a sala. Antes da entrega, ele tirou o tapete do caminho.
+De que madeira era a estante encomendada? | pinus | cedro, eucalipto, mogno
+O que Marcos tirou do caminho? | o tapete | a poltrona, o vaso, a luminária
+# A biblioteca recebe devoluções numa caixa junto à rampa. Às cinco da tarde, a funcionária recolhe os livros da caixa.
+Junto a que estrutura fica a caixa de devoluções? | à rampa | ao elevador, à escada, à catraca
+A que horas a funcionária recolhe os livros? | às cinco da tarde | às três da tarde, ao meio-dia, às nove da manhã
+# Davi levou uma broa de milho para o café da equipe. Na copa, cortou a broa em oito fatias.
+O que Davi levou para o café da equipe? | uma broa de milho | um bolo de fubá, uma cuca de banana, um pão de mel
+Em quantas fatias Davi cortou a broa? | oito | quatro, seis, dez
+# Na oficina de cerâmica, Lúcia escolheu um molde redondo. Quando a peça ficou pronta, guardou o avental num armário.
+Qual era o formato do molde escolhido por Lúcia? | redondo | quadrado, oval, retangular
+Onde Lúcia guardou o avental? | num armário | numa gaveta, numa sacola, numa caixa
+# A equipe da horta plantou alface no canteiro perto da cerca. Para juntar as folhas secas, usou um rastelo.
+O que a equipe plantou perto da cerca? | alface | couve, cebolinha, rúcula
+Qual ferramenta foi usada para juntar as folhas secas? | um rastelo | uma pá, uma enxada, uma vassoura
+# Vítor lavou a bicicleta com água que estava num balde. Depois da limpeza, pendurou o pano molhado no varal.
+Em que recipiente estava a água usada por Vítor? | num balde | numa bacia, num regador, numa jarra
+Onde Vítor pendurou o pano? | no varal | no portão, na torneira, no puxador
+# Helena fez o primeiro esboço da varanda numa folha quadriculada. Para indicar onde entrava sol, pintou uma faixa amarela.
+Que tipo de folha Helena usou para o esboço? | quadriculada | pautada, milimetrada, lisa
+Qual era a cor da faixa no esboço? | amarela | cinza, verde, roxa
+# À tarde, Mauro levou as almofadas da varanda para o sofá. A ventania já tinha derrubado o regador.
+Quando Mauro recolheu as almofadas? | à tarde | de manhã, ao meio-dia, à noite
+O que a ventania derrubou? | o regador | o banquinho, a vassoura, a cadeira
+# Nara encontrou uma receita anotada no verso de um envelope. A primeira instrução era deixar a farinha peneirada.
+Onde estava anotada a receita encontrada por Nara? | no verso de um envelope | na capa de um caderno, numa ficha de papelão, numa folha de jornal
+Qual ingrediente devia ser peneirado? | a farinha | o açúcar, o cacau, o fermento
+# Durante a mudança, Rafael guardou os copos numa caixa baixa. Usou meias limpas para proteger o vidro.
+O que Rafael guardou na caixa baixa? | os copos | os pratos, os garfos, as travessas
+O que Rafael usou para proteger o vidro? | meias limpas | folhas de jornal, panos de prato, tiras de papelão
+# Beatriz foi à praia cedo para fotografar as dunas. Antes de sair, lavou os pés numa torneira perto do calçadão.
+O que Beatriz foi fotografar na praia? | as dunas | os barcos, as conchas, as gaivotas
+Onde ficava a torneira usada por Beatriz? | perto do calçadão | junto ao quiosque, ao lado do estacionamento, atrás do posto de salva-vidas
+# A padaria do bairro começou a aceitar encomendas por telefone. O primeiro pedido da manhã foi de doze esfihas.
+Por qual meio a padaria passou a receber encomendas? | por telefone | por aplicativo, por e-mail, por formulário impresso
+O que foi encomendado no primeiro pedido da manhã? | doze esfihas | nove quibes, quinze empadas, vinte pães
+# Um grupo do bairro levou bancos de madeira para a pracinha. Os bancos foram instalados à sombra dos ipês.
+De que material eram os bancos? | de madeira | de concreto, de ferro, de pedra
+Quais árvores faziam sombra nos bancos? | ipês | flamboyants, coqueiros, jambeiros
+# Sérgio foi à papelaria trocar um bloco de folhas por cartolina. Para levar a cartolina sem dobrar, pediu um tubo.
+O que Sérgio levou à papelaria para trocar? | um bloco de folhas | um caderno, um pincel, um rolo de fita
+O que Sérgio pediu para transportar a cartolina? | um tubo | um envelope, uma sacola, um fichário
+# A oficina de dobradura começou com uma folha em forma de quadrado. A instrutora mostrou como fazer um barquinho.
+Qual era a forma da folha no início da oficina? | quadrado | círculo, retângulo, triângulo
+Qual figura a instrutora ensinou a dobrar? | um barquinho | uma flor, um chapéu, um sapo
+# À saída do cinema, Denise achou duas passagens e viu que a lateral estava fechada. Ela contornou o prédio e encontrou os amigos na banca de jornal.
+Qual passagem Denise encontrou fechada? | a lateral | a subterrânea, a principal, a coberta
+Onde Denise encontrou os amigos? | na banca de jornal | na cafeteria, na praça, na bilheteria
+# Na aula de música, Mateus usou um pandeiro para marcar o ritmo. A professora pediu que a turma tocasse em círculo.
+Que instrumento Mateus usou? | um pandeiro | um reco-reco, um ganzá, um tamborim
+Como a professora pediu que a turma se organizasse? | em círculo | em dupla, em fileiras, em quatro grupos
+# O ônibus de Cecília parou antes do ponto por causa de uma obra. Ela desceu e atravessou a praça para chegar ao mercado.
+Por que o ônibus parou antes do ponto? | por causa de uma obra | por causa de um alagamento, por causa de um desvio errado, por causa de uma falha no motor
+Para onde Cecília foi depois de atravessar a praça? | ao mercado | à farmácia, à escola, à agência de correio
+# Ícaro comprou duas mudas de manjericão e levou as plantas de bicicleta. Para o vaso não tombar, ele firmou cada muda na cesta.
+De que planta eram as mudas? | manjericão | alecrim, hortelã, orégano
+Onde Ícaro acomodou as mudas? | na cesta | na mochila, no bagageiro traseiro, numa sacola no guidão
+# A piscina do clube abre às nove nos dias úteis. Na quarta-feira, uma funcionária organizou as boias num carrinho azul.
+A que horas a piscina abre nos dias úteis? | às nove | às oito, às dez, às onze
+Qual era a cor do carrinho das boias? | azul | amarelo, vermelho, branco
+# O museu montou uma mostra de fotografias no corredor central. Junto à porta, os visitantes podiam deixar recados num livro de visitas.
+O que o museu expôs no corredor central? | fotografias | esculturas, bordados, mapas
+Em que objeto os visitantes podiam deixar recados? | num livro de visitas | num quadro branco, num fichário, numa prancheta
+# Para a viagem de trem, Bia levou uma garrafa de chá. Na plataforma, guardou o bilhete dentro do caderno.
+O que Bia levou para beber na viagem? | chá | café, água, suco
+Onde Bia guardou o bilhete? | dentro do caderno | no bolso da calça, dentro da carteira, no fundo da mochila
+# Clara colocou o forno para aquecer enquanto cortava as maçãs. Na hora de servir a torta, usou pratos verdes.
+Que fruta Clara cortou? | maçãs | peras, ameixas, bananas
+De que cor eram os pratos usados para servir a torta? | verdes | lilases, brancos, marrons
+# O carteiro deixou uma caixa pequena com a vizinha do número trinta. Na etiqueta, havia uma estrela desenhada a lápis.
+Em qual número morava a vizinha que recebeu a caixa? | trinta | vinte, quarenta, cinquenta
+Que figura estava desenhada na etiqueta? | uma estrela | uma lua, um coração, uma nuvem
+# Isa comprou um cinto numa banca da feira de artesanato. A vendedora fez mais um furo no couro antes de embalar a peça.
+Que peça Isa comprou na feira de artesanato? | um cinto | uma bolsa, uma pulseira, um chapéu
+Que material a vendedora furou? | couro | lona, feltro, papelão
+# No último dia da oficina de bordado, cada pessoa expôs seu trabalho numa varanda coberta. No fim da tarde, a turma tirou uma foto junto ao portão.
+Onde ficaram expostos os bordados? | numa varanda coberta | num pátio aberto, num corredor estreito, numa sala de aula
+Onde a turma tirou a foto? | junto ao portão | junto ao tanque, ao lado da escada, perto do bebedouro
 # Ana leva o cachorro para passear todas as manhãs antes da escola. Hoje choveu, então ela levou um guarda-chuva e uma toalha.
 O que Ana levou por causa da chuva? | um guarda-chuva | uma bicicleta, um sanduíche, uma bola
 Quando Ana passeia com o cachorro? | todas as manhãs | todas as noites, nos fins de semana, ao meio-dia

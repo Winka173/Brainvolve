@@ -1,0 +1,110 @@
+Alat bertangkai dengan bagian cekung untuk menyendok makanan berkuah. | sendok | garpu, pisau, sumpit
+Tempat menyimpan dan meminjam buku untuk dibaca. | perpustakaan | percetakan, museum, laboratorium
+Orang yang pekerjaannya membuat atau memperbaiki pakaian dengan menjahit. | penjahit | pelukis, pengrajin kayu, penyiar
+Air yang turun dari awan dalam bentuk titik-titik. | hujan | embun, kabut, angin
+Butir air yang muncul pada permukaan dingin seperti daun pada pagi hari. | embun | asap, gerimis, debu
+Lubang pada dinding yang biasanya dilengkapi kaca agar cahaya bisa masuk. | jendela | trotoar, cerobong, atap
+Alat berupa bilah berangka untuk mengukur panjang dan menarik garis lurus. | penggaris | jangka, busur derajat, kompas
+Perubahan air atau cairan lain menjadi uap. | penguapan | pembekuan, pengembunan, pencairan
+Gurat di kulit yang tertinggal setelah luka sembuh. | bekas luka | tahi lalat, bintik, urat
+Hewan berkaki delapan yang beberapa jenisnya membuat jaring. | laba-laba | semut, belalang, capung
+Kumpulan air yang luas dan dikelilingi daratan. | danau | sungai, selat, tanjung
+Daratan yang menjorok ke laut. | tanjung | teluk, lembah, selat
+Bagian laut yang menjorok ke daratan. | teluk | pulau, tanjung, dataran
+Daerah rendah yang berada di antara bukit atau gunung. | lembah | puncak, tebing, dataran tinggi
+Bagian paling atas dari gunung. | puncak | lereng, kaki, lembah
+Tumbuhan menjalar yang buahnya banyak mengandung air dan umumnya berdaging merah dengan kulit hijau tebal. | semangka | nanas, pepaya, salak
+Buah berkulit seperti sisik cokelat dengan daging berwarna putih kekuningan. | salak | kelengkeng, durian, belimbing
+Bagian tumbuhan yang umumnya berada di dalam tanah dan menyerap air. | akar | bunga, tangkai, buah
+Lapisan terluar batang pohon yang melindungi bagian di dalamnya. | kulit kayu | serbuk kayu, akar serabut, mata tunas
+Tunas yang baru tumbuh dari biji yang mulai berkecambah. | kecambah | kelopak, putik, rimpang
+Alat untuk mengukur suhu. | termometer | barometer, meteran, neraca
+Alat untuk mengetahui arah dengan jarum yang menunjuk utara. | kompas | teropong, mikroskop, anemometer
+Alat dengan lensa untuk mengamati benda yang terlalu kecil untuk dilihat jelas dengan mata telanjang. | mikroskop | teleskop, proyektor, periskop
+Alat penyimpan panas atau dingin yang biasa dipakai untuk membawa minuman. | termos | ceret, gelas, mangkuk
+Tas bertali panjang yang dipakai dengan menyilangkan talinya dari bahu ke sisi tubuh yang berlawanan. | tas selempang | koper, dompet, ransel
+Peralatan penyaring untuk memisahkan ampas dari cairan. | saringan | sarung tangan, tutup botol, pengaduk
+Kain yang digunakan untuk mengeringkan badan setelah mandi. | handuk | selimut, taplak, tirai
+Penutup lantai di dekat pintu untuk membersihkan alas kaki. | keset | gorden, seprai, sandaran
+Perlengkapan tempat tidur yang dipasang untuk menutupi kasur. | seprai | selimut, sarung bantal, kelambu
+Kain berjaring halus yang dipasang mengelilingi tempat tidur untuk menghalangi nyamuk. | kelambu | bedung, seprai, celemek
+Penutup dada dan bagian depan pakaian yang dikenakan saat memasak. | celemek | manset, selendang, ikat pinggang
+Bagian yang memungkinkan daun pintu berayun saat dibuka. | engsel | bel, kenop, kait
+Bagian kursi tempat punggung bersandar. | sandaran | dudukan, kaki kursi, roda kursi
+Benda lunak untuk menyangga kepala ketika tidur. | bantal | bangku, talenan, kap lampu
+Tempat beratap untuk menunggu bus di tepi jalan. | halte | peron, pelabuhan, landasan
+Bagian stasiun tempat penumpang naik dan turun dari kereta. | peron | halte, dermaga, garasi
+Tempat perahu atau kapal ditambatkan untuk menaikkan dan menurunkan penumpang. | dermaga | landasan pacu, peron, terminal bus
+Tempat menyimpan kendaraan bermotor di rumah. | garasi | loteng, gudang bawah tanah, dapur
+Ruang di bawah atap dan di atas langit-langit rumah. | loteng | teras, balkon, selasar
+Buku yang memuat kata beserta arti atau penjelasannya. | kamus | novel, agenda, atlas
+Kumpulan peta yang dijilid menjadi buku. | atlas | indeks, antologi, katalog
+Daftar istilah yang dilengkapi penjelasan singkat dan sering diletakkan di bagian akhir buku. | glosarium | kata pengantar, daftar isi, sampul
+Buku atau daftar yang memuat barang koleksi beserta keterangannya. | katalog | memo, puisi, paragraf
+Tabel atau bagan yang menunjukkan urutan hari dan tanggal dalam satu tahun. | kalender | kalkulator, tiket, poster
+Catatan ringkas untuk mengingat pesan atau keperluan tertentu. | memo | novel, kamus, atlas
+Uraian singkat yang merangkum pokok isi suatu bacaan. | ringkasan | dialog, judul, kutipan
+Percakapan yang dilakukan oleh dua orang atau lebih. | dialog | monolog, pengantar, catatan kaki
+Cerita rekaan yang biasanya cukup singkat untuk dibaca sekali duduk. | cerpen | resep, poster, daftar belanja
+Baris dalam bait puisi. | larik | judul, halaman, bab
+Garis yang ditarik di bawah tulisan untuk memberi penekanan. | garis bawah | garis miring, tanda petik, tanda seru
+Lambang yang ditulis pada akhir kalimat pertanyaan langsung. | tanda tanya | tanda titik koma, tanda hubung, tanda kurung
+Orang yang memimpin jalannya diskusi agar pembicaraan tetap terarah. | moderator | pemirsa, pembaca, juru kamera
+Orang yang memimpin sekelompok pemusik ketika mereka memainkan lagu bersama. | dirigen | penata rias, penonton, penjaga panggung
+Alat musik berbentuk tabung dengan selaput yang dipukul. | kendang | seruling, kecapi, harmonika
+Alat musik tiup berbentuk tabung berlubang yang umumnya dimainkan dengan menutup dan membuka lubangnya. | seruling | rebab, gong, angklung
+Alat musik dari tabung-tabung bambu yang dibunyikan dengan cara digoyangkan. | angklung | kecapi, kendang, sasando
+Paduan nada yang terdengar berurutan dan membentuk lagu. | melodi | gema, judul, tempo
+Kecepatan ketukan dalam musik. | tempo | lirik, melodi, harmoni
+Bunyi pantul yang terdengar jelas setelah bunyi aslinya. | gema | bisikan, gumaman, dengung
+Suara rendah dan pelan yang terdengar seperti orang berbicara tanpa mengucapkan kata-kata dengan jelas. | gumaman | pekikan, sorakan, dentuman
+Wadah tempat sampah dapur dikumpulkan sebelum dibuang. | tong sampah | pot bunga, rak piring, kotak surat
+Tempat bertanam yang menampung tanah dan biasanya berlubang di bagian bawah untuk membuang kelebihan air. | pot | wajan, termos, selokan
+Bahan penyubur tanah yang berasal dari sisa tumbuhan atau bahan organik yang telah terurai. | kompos | kapur tulis, serutan logam, kerikil
+Batu kecil-kecil yang biasa ditemukan di jalan atau dasar sungai. | kerikil | debu, lempung, karang
+Campuran tanah dan air yang kental dan lengket. | lumpur | abu, pasir kering, serbuk
+Gambar yang menunjukkan kedudukan tempat-tempat di suatu wilayah. | peta | jadwal, bagan alir, neraca
+Tempat berlindung dari kain atau bahan lentur yang direntangkan pada tiang atau rangka. | tenda | pos, lumbung, kandang
+Kantong berlapis yang dapat dimasuki tubuh untuk tidur saat berkemah. | kantong tidur | jas hujan, kelambu, seprai
+Sepatu dengan roda kecil di bagian bawah untuk meluncur di permukaan yang rata. | sepatu roda | sepatu selam, sandal, sepatu bot
+Alat berjaring dengan gagang untuk memukul kok dalam bulu tangkis. | raket | bet, peluit, tongkat estafet
+Gerakan memulai permainan bola voli dengan memukul bola dari belakang garis akhir. | servis | blok, umpan, sundulan
+Perlombaan beregu yang pesertanya bergantian menempuh bagian dari jarak perlombaan. | estafet | maraton, lompat jauh, jalan cepat
+Bagian sepeda yang diinjak kaki agar roda penggerak berputar. | pedal | sadel, setang, pelek
+Bagian sepeda yang dipegang untuk mengarahkan roda depan. | setang | jari-jari, pedal, rantai
+Bagian sepeda yang menjadi tempat duduk pengendara. | sadel | rem, gir, ban
+Alat berputar dengan bilah untuk menggerakkan udara. | kipas | senter, pemanas, pemindai
+Alat untuk membuka dan mengencangkan sekrup dengan cara diputar. | obeng | gergaji, pahat, kikir
+Alat bergigi tajam untuk memotong kayu melalui gerakan maju mundur. | gergaji | palu, pengungkit, kuas
+Bahan dengan permukaan kasar yang dipakai untuk menghaluskan kayu. | amplas | plastik, kapur, selotip
+Pita berperekat yang bisa dipotong untuk merekatkan kertas atau menutup bungkusan. | selotip | benang, kawat, tali rafia
+Cairan berwarna yang dipakai untuk menulis dengan pena. | tinta | pernis, minyak, larutan gula
+Wadah kecil untuk menyimpan uang tunai dan kartu. | dompet | map, rantang, penyangga
+Kertas bercetak yang menunjukkan rincian barang dan jumlah uang yang telah dibayar. | struk | brosur, undangan, formulir
+Daftar yang memuat jenis barang dan jumlah persediaan masing-masing. | daftar stok | buku tamu, daftar isi, daftar nilai
+Pengembalian sebagian uang kepada pembeli saat uang yang diserahkan melebihi harga belanja. | uang kembalian | uang muka, uang saku, uang sewa
+Pertemuan bersama untuk membicarakan dan memutuskan suatu hal. | rapat | pameran, pertunjukan, perlombaan
+Lembaran berisi kolom yang harus diisi dengan data tertentu. | formulir | poster, amplop, buletin
+Daftar nama orang yang hadir dalam suatu kegiatan. | daftar hadir | daftar harga, denah ruang, jadwal piket
+Pembagian waktu untuk berbagai kegiatan dalam suatu periode. | jadwal | alamat, denah, anggaran
+Perkiraan pemasukan dan pengeluaran untuk kebutuhan tertentu. | anggaran | inventaris, catatan hadir, daftar pustaka
+Orang yang mengurus koleksi dan melayani pengunjung perpustakaan. | pustakawan | kurir, montir, kasir
+Orang yang mengantarkan barang atau dokumen ke alamat tujuan. | kurir | perajin, penjaga loket, pemandu wisata
+Orang yang memperbaiki mesin atau kendaraan bermotor. | montir | penakar, nelayan, penyunting
+Orang yang pekerjaannya menerima pembayaran pembeli di toko. | kasir | pramusaji, penyiar, penata kebun
+Orang yang menghidangkan makanan dan minuman kepada pengunjung rumah makan. | pramusaji | akuntan, fotografer, resepsionis
+Orang yang mengarahkan pengunjung hotel saat mereka mendaftar dan menerima kunci kamar. | resepsionis | kondektur, penyunting, penjual keliling
+Tempat duduk panjang untuk beberapa orang. | bangku | lemari, peti, bufet
+Tempat untuk menggoreng yang biasanya berbentuk cekung dengan dasar lebar. | wajan | teko, rantang, baskom
+Alat runcing kecil dari kayu untuk membersihkan sisa makanan di sela gigi. | tusuk gigi | sumpit, sedotan, sendok takar
+Nasi yang dimasak dalam daun kelapa muda yang dianyam. | ketupat | lontong, lemper, bubur
+Penganan berbahan ketan berisi suwiran daging dan biasanya dibungkus daun pisang. | lemper | serabi, klepon, nagasari
+Penganan bulat dari tepung ketan berisi gula merah dan berbalut kelapa parut. | klepon | getuk, risoles, onde-onde
+Makanan lunak dari beras yang dimasak dengan banyak air hingga mengental. | bubur | ketan bakar, rengginang, ketupat
+Sayuran mentah yang biasa disantap sebagai pelengkap bersama sambal. | lalapan | tumisan, urap, acar
+Cairan hasil rebusan bahan seperti tulang atau sayuran yang dipakai sebagai dasar kuah. | kaldu | cuka, santan, kecap
+Cairan putih yang diperoleh dengan memeras kelapa parut. | santan | minyak kelapa, air kelapa, sari kedelai
+Rasa seperti pada jeruk nipis atau cuka. | asam | asin, gurih, manis
+Perasaan kurang senang karena kenyataan berbeda dari yang diharapkan. | kecewa | lega, bangga, gembira
+Perasaan tenang setelah kekhawatiran berlalu. | lega | cemas, risih, heran
+Keinginan kuat untuk mengetahui sesuatu yang belum dipahami. | rasa ingin tahu | rasa rindu, rasa puas, rasa malu

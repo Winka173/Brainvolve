@@ -1,0 +1,110 @@
+Kegiatan atau kesibukan. | aktivitas | aktifitas, aktipitas, aktivtas
+Bahan kimia asal makanan yang diperlukan tubuh dalam jumlah kecil untuk menjaga kesehatan. | vitamin | fitamin, vitamim, vitamain
+Cara melihat atau menilai suatu persoalan. | perspektif | persfektif, perpektif, perspekif
+Garis yang melintasi titik pusat lingkaran dan menghubungkan dua titik pada kelilingnya. | diameter | diamater, diemeter, diametar
+Berhasil guna atau dapat mencapai hasil yang diinginkan. | efektif | efektip, epektif, efektiv
+Tidak membuang-buang waktu atau tenaga. | efisien | effisien, efesien, evisien
+Kajian atau penelaahan untuk mengetahui bagian dan hubungan dalam suatu masalah. | analisis | analisa, analysis, analisys
+Perkiraan atau taksiran berdasarkan data yang tersedia. | estimasi | estemasi, esthimasi, estimassi
+Tenaga yang dapat digunakan agar benda bekerja atau bergerak. | energi | enerji, ennergi, enargi
+Perbandingan antara jarak pada peta dan jarak sebenarnya. | skala | sekala, scala, skalla
+Kegiatan membuat atau mengolah barang. | produksi | produtksi, produsi, produksih
+Hal utama yang harus didahulukan. | prioritas | perioritas, priotitas, priorritas
+Perjalanan dengan tujuan meninjau atau menikmati tempat lain. | wisata | wisatha, wissata, wiisata
+Orang yang melakukan perjalanan untuk berlibur. | wisatawan | wisatwan, wissatawan, wisathawan
+Hal yang pernah dialami seseorang. | pengalaman | penggalaman, pengalamaan, pengalamman
+Kemungkinan timbulnya kerugian atau akibat buruk. | risiko | resiko, risko, risikko
+Catatan singkat mengenai jalannya rapat dan hal-hal yang dibicarakan. | notula | notulla, nottula, nothula
+Kedudukan yang menunjuk tanggung jawab seseorang dalam organisasi. | jabatan | jabbatan, jhabatan, jabatann
+Tempat untuk mencoba dan meneliti sesuatu secara ilmiah. | laboratorium | labolatorium, laboratarium, labroratorium
+Alat untuk memainkan musik. | instrumen | intrumen, instrument, instrumenn
+Orang yang pekerjaannya mengambil foto. | fotografer | photografer, fotogrefer, fotograper
+Bagian terkecil dari unsur kimia yang masih memiliki sifat unsur tersebut. | atom | attom, atoom, athom
+Orang yang merancang bangunan secara profesional. | arsitek | architect, arsittek, arsitekh
+Kepingan tanah liat atau bahan lain untuk menutup atap. | genting | genteng, genthing, gentinng
+Tempat menarik yang biasa didatangi wisatawan. | objek wisata | obyek wisata, objec wisata, obek wisata
+Unsur yang menyatakan siapa atau apa yang dibicarakan dalam kalimat. | subjek | subyek, subjec, subbjek
+Unsur kalimat yang menerangkan tindakan atau keadaan subjek. | predikat | predickat, predikkat, pridikat
+Ciri atau sifat yang membedakan watak seseorang. | karakter | kharakter, karackter, karakther
+Sesuatu yang memperlihatkan daya tarik dalam sebuah pertunjukan. | atraksi | atraxi, attraksi, atraxsi
+Kata atau rangkaian kata yang dipakai sebagai nama suatu karangan. | judul | jhudul, judull, juddul
+Bangunan besar berisi banyak toko dan tempat makan. | mal | mall, mahl, maall
+Gambar sederhana yang menunjukkan letak atau susunan ruangan. | denah | dennah, dhenah, denahh
+Kegiatan menjelajah atau meneliti tempat untuk memperoleh pengetahuan baru. | eksplorasi | ekplorasi, eskplorasi, explorasi
+Kunjungan singkat ke luar tempat kegiatan yang biasa untuk mengamati sesuatu. | ekskursi | excursi, ekkursi, eskursi
+Perhentian sementara dalam perjalanan sebelum menuju tempat lain. | transit | transitt, transid, tarnsit
+Lokasi datang dan berangkatnya pesawat terbang. | bandar udara | bandra udara, bandhar udara, bandar udhara
+Pemberitahuan yang disampaikan kepada orang banyak. | pengumuman | penggumuman, pengummuman, penummuman
+Surat yang dikirim melalui sarana elektronik. | surel | surrel, shurel, suerel
+Pembicaraan untuk bertukar pikiran tentang suatu topik. | diskusi | diskussy, diskussi, diskusih
+Tanggapan yang berisi penilaian terhadap karya atau gagasan. | kritik | keritik, kritick, krittik
+Tanggapan singkat terhadap sebuah tulisan atau pendapat. | komentar | commentar, komenthar, komentarr
+Cara mengucapkan kata atau bunyi. | lafal | lafadz, lapal, laffal
+Kata yang maknanya berlawanan dengan kata lain. | antonim | antonym, antonnim, anthonim
+Kata yang maknanya sama atau sangat mirip dengan kata lain. | sinonim | synonym, synonim, sinonimm
+Perkumpulan orang yang memiliki satu tujuan atau minat. | organisasi | organisassi, organizasi, organnisasi
+Bagian kata yang diucapkan dalam satu ketukan seperti me atau ja pada kata meja. | suku kata | sukhu kata, suku khata, sukku kata
+Berkaitan dengan cara yang sesuai aturan atau tata cara resmi. | formal | formall, phormal, formhal
+Kumpulan karangan atau puisi dari satu atau beberapa penulis. | antologi | anthologi, antalogi, antollogi
+Daftar rujukan yang digunakan dalam sebuah tulisan. | daftar pustaka | daptar pustaka, daftar phustaka, dafter pustaka
+Perbendaharaan kata yang dimiliki seseorang atau suatu bahasa. | kosakata | kosa kata, kosakkata, kosakhata
+Bahan lentur buatan yang sering dipakai sebagai pembungkus. | plastik | plastick, plasstik, plastikk
+Dokumen yang membuktikan bahwa seseorang telah menyelesaikan pendidikan. | ijazah | ijasah, ijajah, ijazzah
+Permintaan resmi yang biasanya disampaikan secara tertulis. | permohonan | pemohonan, permohonann, permohonnan
+Persetujuan untuk melakukan sesuatu. | izin | ijin, izzin, izhin
+Orang yang mempunyai kecakapan tinggi dalam bidang tertentu. | ahli | akhli, ahlii, ahlli
+Berisi campuran air dalam jumlah cukup sehingga terasa agak basah. | lembap | lembab, lempab, lembaap
+Makanan rebus dari beras yang padat karena dibungkus daun pisang. | lontong | lonthong, lonttong, lontonng
+Umbi bertepung yang juga disebut ketela pohon. | singkong | singkkong, singkhong, sinkong
+Penganan dari tepung beras dan santan yang berisi pisang dan dibungkus daun. | nagasari | nagassari, naggasari, naghasari
+Makanan dari tepung yang dimasak dan dikeringkan agar mengembang saat digoreng. | kerupuk | krupuk, kerupok, kerupukk
+Ukuran jumlah panas atau dinginnya suatu benda. | temperatur | tempratur, temperature, temperratur
+Penganan goreng dari ketan yang bagian luarnya biasanya ditaburi wijen. | onde-onde | ondeonde, onde onde, onnde-onde
+Cairan yang diperoleh dengan memeras daging buah. | sari buah | sari buhah, sarri buah, sari buwah
+Panganan yang dihidangkan untuk dimakan di antara jam makan utama. | kudapan | kuddapan, kudhapan, kudapann
+Makanan dari adonan tepung yang biasanya berbentuk untaian panjang. | mi | mie, mii, myi
+Tempat tinggal banyak orang dalam satu bangunan yang dibagi menjadi unit-unit. | apartemen | apartment, apartement, appartemen
+Alat yang menangkap suara agar dapat direkam atau diperkeras. | mikrofon | microphone, mikrophon, mikrofone
+Sayuran berpolong hijau panjang yang sering ditumis. | buncis | bunciss, bunccis, boencis
+Buah beraroma tajam dengan kulit keras berduri dan daging yang lunak. | durian | duren, durrian, dhurian
+Hiasan yang dililitkan pada pergelangan tangan. | gelang | ghelang, gellang, gelangg
+Alas kaki dengan bagian atas yang umumnya terbuka. | sandal | sandall, sandhal, sanndal
+Kain lebar berbentuk tabung yang dikenakan dari pinggang ke bawah. | sarung | sarrung, sarungh, sharung
+Tas berpita bahu yang dipakai di punggung. | ransel | rangsel, ransell, rannsel
+Kain kedap air untuk menutupi barang atau membuat atap darurat. | terpal | terphal, terrpal, terppal
+Tegak lurus terhadap bidang datar. | vertikal | fertikal, vertickal, verticall
+Sejajar dengan permukaan air yang tenang. | horizontal | horisontal, horrizontal, horijontal
+Arah garis yang menghubungkan dua sudut yang berhadapan pada persegi. | diagonal | diagonnal, dyagonal, diaganal
+Jangkauan dari bawah ke atas yang dinyatakan dalam satuan panjang. | tinggi | tingi, tingggi, thinggi
+Kemampuan mata untuk melihat. | penglihatan | pengelihatan, penglihatann, pengllihatan
+Benda yang mengitari benda langit lain atau alat buatan yang mengorbit Bumi. | satelit | satellite, sattelit, satelitt
+Benda langit seperti Bumi yang mengitari sebuah bintang. | planet | plannet, planeth, planett
+Alat untuk melihat benda langit yang jauh. | teleskop | telleskop, telescoop, teleskoph
+Makhluk hidup berukuran sangat kecil yang terdiri dari satu sel dan dapat berkembang biak dengan membelah diri. | bakteri | bacteri, bakterri, bhakteri
+Jenis sel kecil yang berperan dalam perkembangbiakan jamur. | spora | sporra, sphora, sporah
+Cairan yang keluar dari kulit saat tubuh panas. | keringat | kringat, kerringat, keringgat
+Bunyi yang dapat dihasilkan oleh getaran alat musik atau pita suara. | suara | suwara, suarra, suarah
+Wadah air untuk memelihara ikan yang biasanya berdinding kaca. | akuarium | aquarium, akurium, akquarium
+Alat bantu untuk memperjelas penglihatan dengan dua lensa di depan mata. | kacamata | kaca mata, kacammata, khacamata
+Tindakan menentukan arah atau rute perjalanan. | navigasi | nafigasi, navigacy, navigassi
+Udara yang dihirup dan dikeluarkan saat bernapas. | napas | nafas, naphas, nappas
+Tanda berbentuk gambar yang mewakili sebuah program atau fungsi pada layar. | ikon | icon, ikkon, icoon
+Tempat lewat khusus orang berjalan kaki di sisi jalan. | trotoar | trotoir, trottoar, trotoarr
+Pelat bernomor yang menunjukkan identitas kendaraan bermotor. | pelat nomor | plat nomor, pellat nomor, pelatt nomor
+Bukti pembayaran yang ditandatangani oleh penerima uang. | kuitansi | kwitansi, kwittansi, kuitanssi
+Daftar tanggal dan hari yang dipakai untuk mengetahui waktu dalam setahun. | kalender | kalendar, kalendder, kalennder
+Benda yang memantulkan bayangan wajah dengan jelas. | cermin | chermin, cerrmin, cerminn
+Alat untuk mengambil foto atau merekam gambar bergerak. | kamera | camera, kammera, kamra
+Bentuk angka yang menunjukkan bagian dari seratus. | persen | percent, persent, perssen
+Keterangan tentang keadaan atau peristiwa yang benar-benar terjadi. | fakta | facta, faktha, fackta
+Dasar atau tolok ukur untuk menilai sesuatu. | kriteria | kreteria, kritiria, kriteriya
+Cara teratur yang ditempuh untuk mencapai suatu tujuan. | metode | metoda, methode, mettode
+Tiruan suatu kegiatan atau kondisi yang dibuat untuk latihan atau pengamatan. | simulasi | simullasi, simmulasi, simulassi
+Catatan yang memuat keterangan tentang suatu peristiwa atau kegiatan. | laporan | laporran, lapporan, laporann
+Jaminan yang diberikan atas kualitas atau fungsi barang yang dijual. | garansi | garanssi, garransi, gharansi
+Tanda tertulis yang ditempelkan pada barang untuk menjelaskan isinya. | label | labell, labbel, lable
+Kumpulan dokumen yang disimpan agar dapat ditemukan kembali. | arsip | archip, arssip, arsiip
+Urutan langkah untuk melakukan suatu pekerjaan. | prosedur | proseedur, proseddur, prosedor
+Wadah kecil bertutup untuk menyimpan kue kering atau bumbu. | stoples | toples, stoppless, stopless
+Cairan yang dihasilkan oleh mamalia betina untuk memberi makan anaknya. | susu | soesoe, sussu, susuh
+Bagian tumbuhan berupa batang atau cabang yang baru muncul. | tunas | tunnas, thunas, tunass

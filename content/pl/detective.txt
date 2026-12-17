@@ -1,0 +1,272 @@
+The orchid label	Etykietka storczyka
+A greenhouse volunteer moved an orchid to the mist bench and left the name card behind. The staff need to know who moved it before they update the watering log.	Osoba pomagająca w szklarni przeniosła storczyk na stół do zamgławiania, a etykietkę z nazwą zostawiła na miejscu. Pracownicy muszą ustalić, kto go przeniósł, zanim zaktualizują rejestr podlewania.
+Entry	Wejście
+East door	Wschodnie drzwi
+West door	Zachodnie drzwi
+Carrier	Środek transportu
+Tray	Taca
+Basket	Koszyk
+Token	Żeton
+Cedar	Cedr
+Pine	Sosna
+Door log	Rejestr wejść
+The mover came through the east door.	Osoba, która przeniosła storczyk, weszła przez wschodnie drzwi.
+Bench attendant	Obsługa stołu
+The orchid arrived on a tray.	Storczyk przyniesiono na tacy.
+Checked tag	Weryfikacja żetonu
+The mover checked in with a cedar token.	Osoba, która przeniosła storczyk, przy wejściu okazała cedrowy żeton.
+A shifted atlas	Atlas nie na miejscu
+An atlas intended for the print table reached the reading alcove. The librarian is tracing the handoff to correct the next delivery.	Atlas przeznaczony na stół do druku trafił do kącika czytelniczego. Bibliotekarz sprawdza przebieg przekazania, żeby kolejna dostawa trafiła na miejsce.
+Pickup	Miejsce odbioru
+Oak desk	Dębowe biurko
+Return shelf	Półka zwrotów
+Slip	Karteczka
+Blue	Niebieska
+White	Biała
+Cart	Wózek
+Short	Krótki
+Tall	Wysoki
+Desk tally	Rejestr odbioru
+The courier collected it from the oak desk.	Kurier odebrał atlas z dębowego biurka.
+Paper sleeve	Papierowa obwoluta
+The atlas kept its original blue slip.	Przy atlasie została ta sama niebieska karteczka.
+Aisle camera	Kamera w przejściu
+Only the tall cart entered the alcove with the atlas.	Do kącika czytelniczego z atlasem wjechał tylko wysoki wózek.
+A glaze test	Próba szkliwa
+A studio shelf holds a test cup with an unfamiliar finish. The potters want to credit the maker on their firing chart.	Na półce w pracowni stoi kubek próbny o nietypowym wykończeniu. Garncarze chcą wpisać nazwisko wykonawcy do wykazu wypału.
+Clay	Glina
+Red	Czerwona
+Ivory	W kolorze kości słoniowej
+Kiln rack	Półka w piecu
+Upper	Górna
+Lower	Dolna
+Stamp	Odcisk stempla
+Leaf	Liść
+Wave	Fala
+Bare foot	Nieszkliwione dno
+The unglazed base is red clay.	Nieszkliwione dno kubka jest z czerwonej gliny.
+Firing map	Schemat wypału
+The test cup was unloaded from the upper rack.	Kubek próbny wyjęto z górnej półki pieca.
+Maker’s mark	Znak wykonawcy
+The stamp under the handle is a wave.	Pod uchem kubka jest odcisk stempla w kształcie fali.
+The ferry lantern	Latarnia z przystani promowej
+A lantern meant for the landing is now hanging at the ticket booth. The team needs the person who relocated it to confirm the new closing checklist.	Latarnia przeznaczona na pomost wisi teraz przy kasie biletowej. Obsługa potrzebuje potwierdzenia nowej listy czynności przy zamknięciu od osoby, która przeniosła latarnię.
+Shift	Zmiana
+Dawn	Świt
+Noon	Południe
+Hook	Hak
+Brass	Mosiądz
+Iron	Żelazo
+Tie	Sznurek do wiązania
+Cotton	Bawełna
+Jute	Juta
+Clock sheet	Ewidencja czasu
+The lantern was moved at dawn.	Latarnię przeniesiono o świcie.
+Fitting invoice	Faktura za mocowanie
+The fitted hook is brass.	Zamontowany hak jest z mosiądzu.
+Knot photo	Zdjęcie węzła
+The rope runner identified a cotton tie.	Osoba odpowiedzialna za liny rozpoznała bawełniany sznurek.
+The seed exchange	Wymiana nasion
+Winter beans were shelved with the spring stock. The seed library needs the handoff record before the exchange opens.	Nasiona fasoli ozimej trafiły na półkę z wiosennym zapasem. Bank nasion potrzebuje zapisu przekazania przed rozpoczęciem wymiany.
+Box	Pudełko
+Green	Zielone
+Orange	Pomarańczowe
+Label	Etykieta
+Handwritten	Odręczna
+Stamped	Stemplowana
+Shelf time	Godzina odłożenia
+09:20	09:20
+10:10	10:10
+Seal	Zamknięcie
+Twine	Sznurek
+Paper strip	Pasek papieru
+Shelf note	Notatka przy półce
+The packet arrived in a green box.	Paczkę dostarczono w zielonym pudełku.
+Packet label	Etykieta paczki
+The label is handwritten.	Etykietę wypisano odręcznie.
+Handoff entry	Zapis przekazania
+The handoff was recorded at 09:20.	Przekazanie odnotowano o 09:20.
+Seal photo	Zdjęcie zamknięcia
+Twine is still wrapped around the packet.	Paczka nadal jest przewiązana sznurkiem.
+The unsigned poster	Plakat bez podpisu
+The river fair hung a hand-printed poster without its maker’s name. Four signed work records remain at the studio.	Na nadrzecznym jarmarku zawisł ręcznie drukowany plakat bez nazwiska twórcy. W pracowni zostały cztery podpisane wpisy w rejestrze prac.
+Paper	Papier
+Cream	Kremowy
+Gray	Szary
+Ink	Farba drukarska
+Indigo	Indygo
+Umber	Umbra
+Press	Technika druku
+Hand press	Prasa ręczna
+Roller	Wałek
+Drying line	Sznur do suszenia
+Window	Przy oknie
+Hall	Na korytarzu
+Paper sample	Próbka papieru
+The blank margin is cream.	Niezadrukowany margines jest kremowy.
+Ink swatch	Próbka farby
+The pigment is the studio’s indigo.	Użyto indygo z pracowni.
+Print master	Mistrz druku
+The edge impression came from the hand press.	Ślad na krawędzi zostawiła prasa ręczna.
+Drying tag	Metka z suszenia
+The drying tag names the window line.	Metka wskazuje sznur przy oknie.
+Clockwork bird	Mechaniczny ptak
+A mechanical bird has a new spring. The conservator needs its repairer to confirm the interval between test runs.	Mechaniczny ptak ma nową sprężynę. Konserwator musi potwierdzić z osobą, która go naprawiła, ile czasu upłynęło między próbami.
+Spring	Sprężyna
+Fine	Cienka
+Heavy	Gruba
+Bench	Stół roboczy
+Front	Przedni
+Side	Boczny
+Back	Tylny
+Test length	Czas próby
+30 seconds	30 sekund
+60 seconds	60 sekund
+Padding	Wyściółka
+Felt	Filc
+Cork	Korek
+Parts list	Wykaz części
+The replacement was a fine spring.	Na wymianę użyto cienkiej sprężyny.
+Bench marshal	Nadzór nad stanowiskami
+The bird was repaired at the front or side bench.	Ptaka naprawiono przy przednim albo bocznym stole.
+Timer tape	Wydruk pomiaru
+The first run lasted 30 seconds.	Pierwsza próba trwała 30 sekund.
+Packing sample	Próbka wyściółki
+The work tray was lined with felt.	Tacę roboczą wyłożono filcem.
+A tide chart redraw	Poprawiony wykres pływów
+The harbor classroom received a corrected tide chart without a signature. The instructor wants the author to explain the new readings.	Do sali szkoleniowej w porcie trafił poprawiony wykres pływów bez podpisu. Prowadzący chce, by autor wyjaśnił nowe odczyty.
+Paper size	Format papieru
+A3	A3
+A4	A4
+Reference	Pomiar odniesienia
+Morning gauge	Poranny odczyt
+Evening gauge	Wieczorny odczyt
+Pencil	Ołówek
+Graphite	Grafitowy
+Wax	Woskowy
+Delivery	Miejsce dostawy
+Map drawer	Szuflada na mapy
+Classroom desk	Biurko w sali
+Sheet gauge	Pomiar arkusza
+The redraw is on A3 paper.	Poprawiony wykres sporządzono na papierze A3.
+Reading correction	Korekta odczytów
+The revised points use the morning gauge.	Poprawione punkty na wykresie oparto na porannym odczycie.
+Margin test	Próba na marginesie
+The marks were made with graphite.	Ślady zostawił ołówek grafitowy.
+Delivery tray	Taca na przesyłki
+The redraw was collected from the map drawer.	Poprawiony wykres odebrano z szuflady na mapy.
+The observatory mount	Mocowanie w obserwatorium
+Someone realigned the hand-cranked sky model before the demonstration. The instructor needs to confirm the adjustment with that worker.	Przed pokazem ktoś skorygował ustawienie modelu nieba obracanego korbką. Prowadzący musi potwierdzić korektę z osobą, która jej dokonała.
+Station	Stanowisko
+Dome	Kopuła
+Yard	Dziedziniec
+Hex key	Klucz imbusowy
+Long	Długi
+Mark	Oznaczenie
+Checklist	Lista kontrolna
+Printed	Drukowana
+Digital	Cyfrowa
+Lens cover	Osłona obiektywu
+Velvet	Aksamit
+Canvas	Płótno
+Bell	Dzwonek
+Single	Jeden sygnał
+Double	Dwa sygnały
+Floor log	Dziennik prac
+The mount was adjusted inside the dome.	Mocowanie wyregulowano pod kopułą.
+Tool check	Kontrola narzędzi
+The worker used the short hex key.	Do regulacji użyto krótkiego klucza imbusowego.
+Witness pair	Relacja dwojga świadków
+The worker used the white mark or the printed checklist.	Osoba regulująca mocowanie skorzystała z białego oznaczenia lub z drukowanej listy kontrolnej.
+Cover and bell	Osłona i dzwonek
+The cover was velvet, and the handoff used a single bell.	Osłona była z aksamitu, a przy przekazaniu dzwonek zabrzmiał raz.
+Cover sample	Próbka osłony
+The cover’s fabric is velvet.	Materiał osłony to aksamit.
+Puppet theatre cue	Sygnał w teatrze lalek
+A new cue raises the paper moon in the final scene. The crew wants to find the person who rehearsed it and confirm the timing.	W ostatniej scenie na nowy sygnał podnosi się papierowy księżyc. Zespół chce znaleźć osobę, która ćwiczyła ten sygnał, i potwierdzić, kiedy ma on paść.
+Script	Scenariusz
+Green copy	Zielony egzemplarz
+Red copy	Czerwony egzemplarz
+Curtain left	Z lewej strony kurtyny
+Curtain right	Z prawej strony kurtyny
+Signal	Sygnał
+Finger snap	Pstryknięcie palcami
+Wood tap	Stuknięcie w drewno
+Cord	Sznurek
+Silver	Srebrny
+Gold	Złoty
+Moon material	Materiał księżyca
+Rice paper	Papier ryżowy
+Tracing paper	Kalka kreślarska
+Desk key	Klucz do biurka
+Round	Okrągły
+Square	Kwadratowy
+Script tab	Zakładka w scenariuszu
+The cue is written in the green copy.	Sygnał zapisano w zielonym egzemplarzu.
+Stage watcher	Obserwator sceny
+The rehearsing operator entered at curtain left.	Osoba obsługująca mechanizm weszła podczas próby z lewej strony kurtyny.
+Sound or cord	Dźwięk lub sznurek
+The cue used a finger snap or a silver cord.	Do podania sygnału posłużyło pstryknięcie palcami lub srebrny sznurek.
+Materials and key	Materiały i klucz
+The moon was rice paper, and the desk key was round.	Księżyc zrobiono z papieru ryżowego, a klucz do biurka był okrągły.
+Key receipt	Potwierdzenie wydania klucza
+The key checked out for this rehearsal was round.	Na tę próbę pobrano okrągły klucz.
+The ribbon gallery	Galeria wstążek
+A woven ribbon was rotated to show a different edge. The gallery must identify the installer who measured the new angle.	Tkaną wstążkę obrócono, by pokazać inną krawędź. Galeria musi ustalić, kto podczas montażu zmierzył nowy kąt.
+Frame	Rama
+Walnut	Orzech
+Birch	Brzoza
+Angle	Kąt
+30 degrees	30 stopni
+45 degrees	45 stopni
+Tool	Narzędzie
+Protractor	Kątomierz
+Square rule	Kątownik
+Record tag	Etykieta z zapisem
+Cloth	Tkanina
+Card	Karton
+Lamp	Lampa
+Low	Niska
+High	Wysoka
+Fastener	Mocowanie
+Pin	Szpilka
+Clip	Klips
+Frame record	Rejestr ram
+The installer worked on a walnut frame.	Do montażu użyto ramy z drewna orzecha.
+Angle mark	Oznaczenie kąta
+The final angle was 30 degrees.	Ostateczny kąt wynosił 30 stopni.
+Tools or tag	Narzędzie lub etykieta
+The installer used a protractor or logged the work on cloth.	Osoba montująca wstążkę użyła kątomierza lub zapisała przebieg prac na tkaninie.
+Photo details	Szczegóły zdjęcia
+The photo shows the low lamp and a pin fastener.	Na zdjęciu widać niską lampę i szpilkę mocującą.
+Fastener drawer	Szuflada z elementami mocującymi
+The matching fastener was filed with the pins.	Pasujący element mocujący odłożono do szpilek.
+The music box trial	Próba pozytywki
+A music box plays a slower tune after a workshop trial. The curator wants the technician who logged the new tempo.	Po próbie w warsztacie pozytywka gra melodię wolniej. Opiekun zbiorów szuka technika, który zapisał nowe tempo.
+Test room	Pomieszczenie prób
+Quiet room	Cichy pokój
+Main hall	Sala główna
+Tempo	Tempo
+72 bpm	72 bpm
+84 bpm	84 bpm
+Oil	Olej
+Light	Lekki
+Medium	Średni
+Timing card	Karta pomiaru czasu
+Striped	W paski
+Plain	Gładka
+Lid rest	Podkładka pod pokrywę
+Wood	Drewno
+Rubber	Guma
+Meter	Miernik
+Analog	Analogowy
+Room booking	Rezerwacja sali
+The trial happened in the quiet room.	Próba odbyła się w cichym pokoju.
+Tempo sheet	Arkusz pomiaru tempa
+The logged tempo was 72 bpm.	Zapisane tempo wynosiło 72 bpm.
+Oil or card	Olej lub karta
+The trial used light oil or a striped timing card.	Podczas próby użyto lekkiego oleju lub karty pomiaru czasu w paski.
+Work photo	Zdjęcie z próby
+The lid rested on wood and the meter was analog.	Pokrywę oparto na drewnie, a miernik był analogowy.
+Meter return	Zwrot miernika
+An analog meter was returned after the trial.	Po próbie zwrócono miernik analogowy.

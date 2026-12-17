@@ -1,0 +1,272 @@
+The orchid label	L’etichetta dell’orchidea
+A greenhouse volunteer moved an orchid to the mist bench and left the name card behind. The staff need to know who moved it before they update the watering log.	Una persona che fa volontariato nella serra ha spostato un’orchidea sul banco di nebulizzazione e ha lasciato indietro il cartellino con il nome. Il personale deve scoprire chi l’ha spostata prima di aggiornare il registro delle annaffiature.
+Entry	Ingresso
+East door	Porta est
+West door	Porta ovest
+Carrier	Contenitore
+Tray	Vassoio
+Basket	Cesto
+Token	Gettone
+Cedar	Cedro
+Pine	Pino
+Door log	Registro degli ingressi
+The mover came through the east door.	Chi ha spostato l’orchidea è passato dalla porta est.
+Bench attendant	Addetto al banco
+The orchid arrived on a tray.	L’orchidea è arrivata su un vassoio.
+Checked tag	Gettone verificato
+The mover checked in with a cedar token.	Chi ha spostato l’orchidea si è registrato con un gettone di cedro.
+A shifted atlas	L’atlante fuori posto
+An atlas intended for the print table reached the reading alcove. The librarian is tracing the handoff to correct the next delivery.	Un atlante destinato al tavolo di stampa è finito nella nicchia di lettura. In biblioteca si cerca di ricostruire il passaggio di consegne per evitare errori alla prossima consegna.
+Pickup	Ritiro
+Oak desk	Scrivania di quercia
+Return shelf	Scaffale dei resi
+Slip	Foglietto
+Blue	Blu
+White	Colore bianco
+Cart	Carrello
+Short	Formato ridotto
+Tall	Alto
+Desk tally	Registro della scrivania
+The courier collected it from the oak desk.	Il corriere ha ritirato l’atlante dalla scrivania di quercia.
+Paper sleeve	Custodia di carta
+The atlas kept its original blue slip.	L’atlante aveva ancora il suo foglietto blu originale.
+Aisle camera	Telecamera del corridoio
+Only the tall cart entered the alcove with the atlas.	Solo il carrello alto è entrato nella nicchia con l’atlante.
+A glaze test	Una prova di smaltatura
+A studio shelf holds a test cup with an unfamiliar finish. The potters want to credit the maker on their firing chart.	Su uno scaffale del laboratorio c’è una tazza di prova con una finitura insolita. I ceramisti vogliono annotare sulla scheda di cottura chi l’ha realizzata.
+Clay	Argilla
+Red	Rossa
+Ivory	Avorio
+Kiln rack	Ripiano del forno
+Upper	Superiore
+Lower	Inferiore
+Stamp	Timbro
+Leaf	Foglia
+Wave	Onda
+Bare foot	Fondo senza smalto
+The unglazed base is red clay.	Il fondo senza smalto è di argilla rossa.
+Firing map	Schema di cottura
+The test cup was unloaded from the upper rack.	La tazza di prova è stata tolta dal ripiano superiore.
+Maker’s mark	Marchio del ceramista
+The stamp under the handle is a wave.	Il timbro sotto il manico raffigura un’onda.
+The ferry lantern	La lanterna del traghetto
+A lantern meant for the landing is now hanging at the ticket booth. The team needs the person who relocated it to confirm the new closing checklist.	Una lanterna destinata all’approdo è ora appesa alla biglietteria. La squadra ha bisogno che chi l’ha spostata confermi la nuova lista di controllo per la chiusura.
+Shift	Turno
+Dawn	Alba
+Noon	Mezzogiorno
+Hook	Gancio
+Brass	Ottone
+Iron	Ferro
+Tie	Cordino
+Cotton	Cotone
+Jute	Iuta
+Clock sheet	Foglio degli orari
+The lantern was moved at dawn.	La lanterna è stata spostata all’alba.
+Fitting invoice	Fattura del gancio
+The fitted hook is brass.	Il gancio montato è di ottone.
+Knot photo	Foto del nodo
+The rope runner identified a cotton tie.	L’addetto alle corde ha riconosciuto un cordino di cotone.
+The seed exchange	Lo scambio di semi
+Winter beans were shelved with the spring stock. The seed library needs the handoff record before the exchange opens.	I semi di fagiolo invernale sono stati messi sullo scaffale con le scorte primaverili. La biblioteca dei semi ha bisogno della registrazione del passaggio di consegne prima dell’apertura dello scambio.
+Box	Scatola
+Green	Verde
+Orange	Arancione
+Label	Etichetta
+Handwritten	Scritta a mano
+Stamped	Timbrata
+Shelf time	Ora di arrivo sullo scaffale
+09:20	09:20
+10:10	10:10
+Seal	Chiusura
+Twine	Spago
+Paper strip	Striscia di carta
+Shelf note	Nota sullo scaffale
+The packet arrived in a green box.	La bustina è arrivata in una scatola verde.
+Packet label	Etichetta della bustina
+The label is handwritten.	L’etichetta è scritta a mano.
+Handoff entry	Registrazione della consegna
+The handoff was recorded at 09:20.	Il passaggio di consegne è stato registrato alle 09:20.
+Seal photo	Foto della chiusura
+Twine is still wrapped around the packet.	Lo spago è ancora avvolto intorno alla bustina.
+The unsigned poster	Il manifesto senza firma
+The river fair hung a hand-printed poster without its maker’s name. Four signed work records remain at the studio.	Alla fiera sul fiume è stato appeso un manifesto stampato a mano senza il nome di chi l’ha realizzato. In laboratorio restano quattro schede di lavoro firmate.
+Paper	Carta
+Cream	Crema
+Gray	Grigia
+Ink	Inchiostro
+Indigo	Indaco
+Umber	Terra d’ombra
+Press	Pressa
+Hand press	Pressa manuale
+Roller	Rullo
+Drying line	Filo di asciugatura
+Window	Finestra
+Hall	Corridoio
+Paper sample	Campione di carta
+The blank margin is cream.	Il margine non stampato è color crema.
+Ink swatch	Campione d’inchiostro
+The pigment is the studio’s indigo.	Il pigmento è l’indaco del laboratorio.
+Print master	Responsabile della stampa
+The edge impression came from the hand press.	L’impronta sul bordo è stata lasciata dalla pressa manuale.
+Drying tag	Cartellino di asciugatura
+The drying tag names the window line.	Il cartellino di asciugatura indica il filo vicino alla finestra.
+Clockwork bird	L’uccellino a molla
+A mechanical bird has a new spring. The conservator needs its repairer to confirm the interval between test runs.	Un uccellino meccanico ha una molla nuova. Il conservatore deve chiedere a chi l’ha riparato di confermare l’intervallo tra le prove.
+Spring	Molla
+Fine	Sottile
+Heavy	Spessa
+Bench	Banco
+Front	Davanti
+Side	Di lato
+Back	Dietro
+Test length	Durata della prova
+30 seconds	30 secondi
+60 seconds	60 secondi
+Padding	Rivestimento protettivo
+Felt	Feltro
+Cork	Sughero
+Parts list	Elenco dei ricambi
+The replacement was a fine spring.	La molla di ricambio era sottile.
+Bench marshal	Responsabile dei banchi
+The bird was repaired at the front or side bench.	L’uccellino è stato riparato al banco davanti o a quello di lato.
+Timer tape	Striscia del cronometro
+The first run lasted 30 seconds.	La prima prova è durata 30 secondi.
+Packing sample	Campione di rivestimento
+The work tray was lined with felt.	Il vassoio da lavoro era rivestito di feltro.
+A tide chart redraw	La carta delle maree ridisegnata
+The harbor classroom received a corrected tide chart without a signature. The instructor wants the author to explain the new readings.	Nell’aula del porto è arrivata una carta delle maree corretta e priva di firma. L’insegnante vuole che chi l’ha ridisegnata spieghi le nuove letture.
+Paper size	Formato della carta
+A3	A3
+A4	A4
+Reference	Riferimento
+Morning gauge	Misurazione del mattino
+Evening gauge	Misurazione della sera
+Pencil	Matita
+Graphite	Grafite
+Wax	Cera
+Delivery	Consegna
+Map drawer	Cassetto delle carte
+Classroom desk	Scrivania dell’aula
+Sheet gauge	Misura del foglio
+The redraw is on A3 paper.	La carta è stata ridisegnata su un foglio A3.
+Reading correction	Correzione delle letture
+The revised points use the morning gauge.	I punti rivisti si basano sulla misurazione del mattino.
+Margin test	Prova sul margine
+The marks were made with graphite.	I segni sono stati tracciati con la grafite.
+Delivery tray	Vassoio delle consegne
+The redraw was collected from the map drawer.	La carta ridisegnata è stata ritirata dal cassetto delle carte.
+The observatory mount	Il supporto dell’osservatorio
+Someone realigned the hand-cranked sky model before the demonstration. The instructor needs to confirm the adjustment with that worker.	Prima della dimostrazione qualcuno ha riallineato il modello del cielo a manovella. L’insegnante deve verificare la regolazione con chi l’ha eseguita.
+Station	Postazione
+Dome	Cupola
+Yard	Cortile
+Hex key	Chiave a brugola
+Long	Lunga
+Mark	Tacca
+Checklist	Lista di controllo
+Printed	Stampata
+Digital	Digitale
+Lens cover	Copriobiettivo
+Velvet	Velluto
+Canvas	Tela
+Bell	Rintocchi
+Single	Uno
+Double	Due
+Floor log	Registro delle postazioni
+The mount was adjusted inside the dome.	Il supporto è stato regolato all’interno della cupola.
+Tool check	Controllo degli attrezzi
+The worker used the short hex key.	Per la regolazione è stata usata la chiave a brugola corta.
+Witness pair	Testimonianza di due persone
+The worker used the white mark or the printed checklist.	Chi ha eseguito la regolazione ha usato la tacca bianca o la lista di controllo stampata.
+Cover and bell	Copriobiettivo e rintocchi
+The cover was velvet, and the handoff used a single bell.	Il copriobiettivo era di velluto e il passaggio di consegne è stato segnalato con un solo rintocco.
+Cover sample	Campione del rivestimento
+The cover’s fabric is velvet.	Il copriobiettivo è di velluto.
+Puppet theatre cue	Il segnale del teatrino
+A new cue raises the paper moon in the final scene. The crew wants to find the person who rehearsed it and confirm the timing.	Nella scena finale un nuovo segnale fa salire la luna di carta. La compagnia vuole sapere chi l’ha provato e confermare quando dare il segnale.
+Script	Copione
+Green copy	Copia verde
+Red copy	Copia rossa
+Curtain left	A sinistra del sipario
+Curtain right	A destra del sipario
+Signal	Segnale
+Finger snap	Schiocco di dita
+Wood tap	Colpetto sul legno
+Cord	Cordicella
+Silver	Argento
+Gold	Oro
+Moon material	Materiale della luna
+Rice paper	Carta di riso
+Tracing paper	Carta da lucido
+Desk key	Chiave della scrivania
+Round	Rotonda
+Square	Quadrata
+Script tab	Linguetta del copione
+The cue is written in the green copy.	Il segnale è annotato nella copia verde.
+Stage watcher	Addetto al palco
+The rehearsing operator entered at curtain left.	Chi ha fatto la prova è entrato a sinistra del sipario.
+Sound or cord	Suono o cordicella
+The cue used a finger snap or a silver cord.	Per il segnale è stato usato uno schiocco di dita o una cordicella color argento.
+Materials and key	Materiali e chiave
+The moon was rice paper, and the desk key was round.	La luna era di carta di riso e la chiave della scrivania era rotonda.
+Key receipt	Ricevuta di ritiro della chiave
+The key checked out for this rehearsal was round.	La chiave ritirata per questa prova era rotonda.
+The ribbon gallery	Il nastro in galleria
+A woven ribbon was rotated to show a different edge. The gallery must identify the installer who measured the new angle.	Un nastro tessuto è stato ruotato per mostrare un bordo diverso. La galleria deve individuare chi, durante l’allestimento, ha misurato il nuovo angolo.
+Frame	Cornice
+Walnut	Noce
+Birch	Betulla
+Angle	Angolo
+30 degrees	30 gradi
+45 degrees	45 gradi
+Tool	Strumento
+Protractor	Goniometro
+Square rule	Squadra
+Record tag	Cartellino di registrazione
+Cloth	Tessuto
+Card	Cartoncino
+Lamp	Lampada
+Low	Bassa
+High	Alta
+Fastener	Fissaggio
+Pin	Spillo
+Clip	Molletta
+Frame record	Scheda della cornice
+The installer worked on a walnut frame.	L’addetto all’allestimento ha lavorato su una cornice di noce.
+Angle mark	Segno dell’angolo
+The final angle was 30 degrees.	L’angolo finale era di 30 gradi.
+Tools or tag	Strumento o cartellino
+The installer used a protractor or logged the work on cloth.	L’addetto all’allestimento ha usato un goniometro o ha registrato il lavoro su un cartellino di tessuto.
+Photo details	Dettagli della foto
+The photo shows the low lamp and a pin fastener.	La foto mostra la lampada bassa e uno spillo usato per il fissaggio.
+Fastener drawer	Cassetto dei fissaggi
+The matching fastener was filed with the pins.	Il pezzo di fissaggio corrispondente è stato riposto insieme agli spilli.
+The music box trial	La prova del carillon
+A music box plays a slower tune after a workshop trial. The curator wants the technician who logged the new tempo.	Dopo una prova in laboratorio, un carillon suona una melodia più lentamente. Il curatore vuole individuare il tecnico che ha registrato il nuovo tempo.
+Test room	Sala della prova
+Quiet room	Sala silenziosa
+Main hall	Sala principale
+Tempo	Tempo
+72 bpm	72 bpm
+84 bpm	84 bpm
+Oil	Olio
+Light	Leggero
+Medium	Medio
+Timing card	Scheda di cronometraggio
+Striped	A righe
+Plain	A tinta unita
+Lid rest	Supporto per il coperchio
+Wood	Legno
+Rubber	Gomma
+Meter	Strumento di misura
+Analog	Analogico
+Room booking	Prenotazione della sala
+The trial happened in the quiet room.	La prova si è svolta nella sala silenziosa.
+Tempo sheet	Scheda del tempo
+The logged tempo was 72 bpm.	Il tempo annotato era di 72 bpm.
+Oil or card	Olio o scheda
+The trial used light oil or a striped timing card.	Per la prova è stato usato olio leggero o una scheda di cronometraggio a righe.
+Work photo	Foto del lavoro
+The lid rested on wood and the meter was analog.	Il coperchio poggiava sul legno e lo strumento di misura era analogico.
+Meter return	Restituzione dello strumento
+An analog meter was returned after the trial.	Dopo la prova è stato restituito uno strumento di misura analogico.

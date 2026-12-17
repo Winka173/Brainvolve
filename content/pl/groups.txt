@@ -1,0 +1,1849 @@
+Meble do siedzenia: fotel, taboret, pufa, kanapa
+Sztućce stołowe: łyżka, widelec, nóż, łyżeczka
+Elementy pościeli: kołdra, poduszka, prześcieradło, poszewka
+Źródła światła: świeca, latarka, żarówka, lampion
+
+Naczynia do gotowania: garnek, rondel, patelnia, szybkowar
+Elementy okna: szyba, rama, okapnik, parapet
+Pokrycia podłogi: panele, parkiet, linoleum, gres
+Środki do prania: proszek, płyn, kapsułka, odplamiacz
+
+Pomieszczenia w domu: kuchnia, łazienka, sypialnia, garderoba
+Owoce cytrusowe: cytryna, limonka, mandarynka, grejpfrut
+Zapięcia ubrań: guzik, nap, haftka, rzep
+Ptaki śpiewające: kos, słowik, skowronek, szpak
+
+Sprzęty do sprzątania: miotła, mop, odkurzacz, szufelka
+Przybory do rękodzieła: szydełko, druty, krosno, tamborek
+Przyprawy korzenne: cynamon, imbir, kardamon, goździki
+Przydomowe budowle: garaż, altana, wiata, szopa
+
+Tekstylia do nakrycia stołu: obrus, bieżnik, serweta, podkładka
+Etapy prania: namaczanie, pranie, płukanie, wirowanie
+Rodzaje opadów: deszcz, śnieg, grad, mżawka
+Zwierzęta domowe: kot, pies, chomik, kanarek
+
+Składniki domowego rosołu: kurczak, marchew, seler, por
+Tkaniny obiciowe: welur, żakard, plusz, szenil
+Nazwy miesięcy: styczeń, kwiecień, sierpień, listopad
+Odgłosy wydawane ustami: mlaskanie, cmokanie, gwizdanie, nucenie
+
+Naczynia do picia: szklanka, kubek, filiżanka, czarka
+Słodkie smarowidła: dżem, miód, powidła, konfitura
+Meble do spania: łóżko, tapczan, wersalka, kołyska
+Zabezpieczenia drzwi: zamek, rygiel, zasuwa, łańcuch
+
+Pojemniki na zakupy: torba, koszyk, siatka, reklamówka
+Osłony okienne: firanka, zasłona, roleta, żaluzja
+Osprzęt instalacji wodnej: syfon, kran, zawór, kolanko
+Pojemniki na kwiaty: wazon, doniczka, flakon, osłonka
+
+Części klatki schodowej: stopień, poręcz, balustrada, podest
+Surowce na tkaniny: len, bawełna, wiskoza, jedwab
+Kwiaty z cebul: tulipan, narcyz, hiacynt, szafirek
+Sery pleśniowe: brie, camembert, roquefort, gorgonzola
+
+Przybory do przesiewania: sito, sitko, przesiewacz, przetak
+Sprzęt do pieczenia: piekarnik, blacha, tortownica, ruszt
+Ryby akwariowe: gupik, neon, mieczyk, skalar
+Części gitarowego gryfu: progi, podstrunnica, główka, klucze
+
+Przedmioty do zamiatania: miotła, szczotka, zmiotka, szufelka
+Napoje śniadaniowe: kakao, kawa, herbata, sok
+Osoby mieszkające obok: sąsiad, sąsiadka, sąsiedzi, sąsiadki
+Warzywa liściowe: szpinak, sałata, rukola, roszponka
+
+Sprzęt do prasowania: żelazko, deska, parownica, spryskiwacz
+Meble z szufladami: komoda, szyfoniera, toaletka, biurko
+Drzewa o igłach: sosna, świerk, jodła, modrzew
+Najbliżsi krewni wstępni: mama, tata, babcia, dziadek
+
+Nakrycia głowy: czapka, beret, kapelusz, kaszkiet
+Fasony spodni: rurki, bojówki, dzwony, joggery
+Buty noszone zimą: śniegowce, kozaki, walonki, trapery
+Wzory na tkaninach: kratka, grochy, paski, pepitka
+
+Nazwy fasonów spódnic: ołówkowa, plisowana, kopertowa, rozkloszowana
+Części koszuli: kołnierzyk, mankiet, karczek, listwa
+Wyroby pończosznicze: podkolanówki, stopki, zakolanówki, rajstopy
+Urządzenia do chłodzenia: wentylator, lodówka, zamrażarka, klimatyzator
+
+Ozdoby noszone na palcach: obrączka, sygnet, pierścionek, pierścień
+Składniki mizerii: ogórek, śmietana, koperek, sól
+Czynności przy praniu: wyżymać, namaczać, krochmalić, odplamiać
+Ssaki żyjące w Arktyce: renifer, piżmowół, rosomak, mors
+
+Określenia dekoltu: łódkowy, kopertowy, okrągły, kwadratowy
+Elementy buta: obcas, podeszwa, cholewka, wyściółka
+Dodatki noszone pod szyją: apaszka, krawat, muszka, komin
+Ozdoby do włosów: opaska, spinka, kokarda, wsuwka
+
+Czynności przy szyciu: haftować, fastrygować, obrębiać, podszywać
+Konstrukcje przy ogrodzeniu: furtka, brama, słupek, podmurówka
+Okrycia na chłód: płaszcz, kożuch, kurtka, peleryna
+Akcesoria do mycia ciała: gąbka, myjka, pumeks, szczotka
+
+Rozpinane okrycia: kardigan, kamizelka, żakiet, marynarka
+Kształty makaronu: świderki, muszelki, rurki, kokardki
+Zwierzęta o długich uszach: osioł, zając, królik, muł
+Przyrządy do golenia: maszynka, brzytwa, trymer, golarka
+
+Ubrania od pasa w dół: spódnica, szorty, rajstopy, legginsy
+Akcesoria do pakowania: taśma, folia, karton, sznurek
+Części drzewa: pień, gałąź, korzeń, korona
+Sprzęt fotograficzny: aparat, obiektyw, statyw, światłomierz
+
+Materiały izolujące ciepło: styropian, wełna, filc, pianka
+Apteczne opakowania: blister, fiolka, ampułka, saszetka
+Orzechy według rodzaju: laskowe, włoskie, nerkowce, pekany
+Określenia siły wiatru: słaby, porywisty, umiarkowany, silny
+
+Pieczywo z piekarni: bagietka, kajzerka, grahamka, ciabatta
+Owoce pestkowe: brzoskwinia, morela, śliwka, nektarynka
+Sprzęt do odmierzania czasu: zegarek, stoper, klepsydra, minutnik
+Ozdoby noszone na uszach: klipsy, kolczyki, nausznice, wkrętki
+
+Zupy na polskim stole: krupnik, żurek, grochówka, barszcz
+Warzywa korzeniowe: marchew, burak, rzodkiewka, pasternak
+Rodzaje kaszy: jaglana, gryczana, jęczmienna, manna
+Ozdoby stołu obiadowego: świecznik, bukiet, stroik, serweta
+
+Smaki lodów: wanilia, czekolada, truskawka, pistacja
+Zioła do zupy: majeranek, lubczyk, pietruszka, koperek
+Formy do wypieków: blacha, tortownica, keksówka, kokilka
+Nazwy posiłków: śniadanie, obiad, podwieczorek, kolacja
+
+Rodzaje uprawianej cebuli: szalotka, dymka, cukrowa, siedmiolatka
+Sposoby obróbki kamienia: ciosanie, szlifowanie, polerowanie, łupanie
+Słodkie drożdżowe wypieki: brioszka, chałka, drożdżówka, buchta
+Ptaki nadmorskich plaż: mewa, sieweczka, rybitwa, ostrygojad
+
+Dania z ziemniaków: kopytka, pyzy, frytki, kluski
+Jajka według sposobu podania: sadzone, gotowane, faszerowane, poszetowe
+Składniki kompotu z suszu: gruszka, jabłko, śliwka, morela
+Przybory do dekorowania ciast: szpryca, tylka, szablon, pędzelek
+
+Konserwowanie żywności: mrożenie, kiszenie, marynowanie, suszenie
+Nabiał do śniadania: jogurt, twaróg, kefir, maślanka
+Przybory do robienia ciasta: wałek, mikser, trzepaczka, stolnica
+Naczynia do podawania zupy: waza, bulionówka, miska, talerz
+
+Strączki w kuchni: fasola, groch, soczewica, ciecierzyca
+Nazwy sosów: beszamel, winegret, aioli, pesto
+Słodkie ozdoby tortu: lukier, posypka, marcepan, opłatek
+Ryby sprzedawane wędzone: makrela, węgorz, szprot, pstrąg
+
+Części szkolnego zeszytu: okładka, grzbiet, kartka, margines
+Podstawowe smaki: słodki, kwaśny, słony, gorzki
+Przybory do mycia podłogi: mop, wiadro, ścierka, ściągaczka
+Krzewy owocowe: porzeczka, agrest, malina, jeżyna
+
+Przybory do jedzenia: łyżka, widelec, pałeczki, nóż
+Sposoby krojenia: wzdłuż, wszerz, ukośnie, poprzecznie
+Potrawy z patelni: jajecznica, omlet, racuchy, naleśniki
+Cyfry zapisane słownie: dwa, trzy, siedem, osiem
+
+Mąki bezglutenowe: ryżowa, gryczana, kukurydziana, kokosowa
+Wymiary kawałka papieru: długość, szerokość, grubość, przekątna
+Przybory do odcedzania: sitko, durszlak, cedzak, sito
+Zioła w doniczce: bazylia, mięta, tymianek, rozmaryn
+
+Małe wypieki z cukierni: eklerki, ptysie, bezy, makaroniki
+Słone przekąski: precle, paluszki, krakersy, nachosy
+Części zamka błyskawicznego: suwak, ząbki, taśma, uchwyt
+Dodatki do kanapek: szynka, ser, sałata, kiełki
+
+Obróbka z użyciem ciepła: smażenie, duszenie, pieczenie, gotowanie
+Odcienie koloru czerwonego: karmin, szkarłat, burgund, amarant
+Części rękawa: mankiet, ściągacz, główka, rozporek
+Pojemniki na wodę: bidon, manierka, dzbanek, karafka
+
+Ziarna do posypania chleba: słonecznik, dynia, sezam, siemię
+Rodzaje miodu: lipowy, rzepakowy, spadziowy, wrzosowy
+Owoce obierane przed jedzeniem: banan, pomarańcza, granat, pomelo
+Miary kuchenne: szczypta, garść, łyżka, szklanka
+
+Zboża uprawiane w Polsce: pszenica, żyto, owies, jęczmień
+Grzyby z uprawy: pieczarka, boczniak, shiitake, enoki
+Słodkie polskie ciasta: sernik, makowiec, szarlotka, keks
+Dodatki do kiełbasek: musztarda, keczup, majonez, chrzan
+
+Fazy Księżyca: nów, pełnia, kwadra, sierp
+Desery podawane na zimno: galaretka, sorbet, mus, lody
+Formy terenu: kotlina, wąwóz, przełęcz, dolina
+Elementy rozkładanego stołu: blat, noga, prowadnica, wkładka
+
+Kawałki kurczaka: skrzydełko, udko, podudzie, pierś
+Owoce suszone: rodzynki, daktyle, figi, morele
+Dodatki używane przy szyciu: kreda, szpilka, naparstek, prujka
+Ozdoby z papieru: kotylion, rozetka, wycinanka, girlanda
+
+Zupy z różnych stron: ramen, minestrone, chłodnik, kapuśniak
+Potrawy z grilla: szaszłyk, karkówka, kiełbasa, kaszanka
+Kosmetyki do ust: pomadka, błyszczyk, konturówka, balsam
+Materiały do budowy ścian: cegła, beton, pustak, silikat
+
+Sposoby spędzania soboty: gotowanie, zakupy, spacer, sprzątanie
+Pokolenia w rodzinie: dzieci, rodzice, dziadkowie, pradziadkowie
+Formy składania życzeń: telefon, sms, kartka, list
+Wspólne rodzinne okazje: urodziny, imieniny, jubileusz, rocznica
+
+Rodzeństwo i kuzynostwo: brat, siostra, kuzyn, kuzynka
+Przybory do pisania: długopis, ołówek, pióro, cienkopis
+Miejsca w szkole: świetlica, stołówka, szatnia, sekretariat
+Pogoda sprzyjająca spacerom: słoneczna, bezchmurna, bezdeszczowa, bezwietrzna
+
+Zajęcia z niemowlęciem: karmienie, przewijanie, kołysanie, usypianie
+Wyprawka do plecaka: piórnik, zeszyt, podręcznik, śniadaniówka
+Zawody w budownictwie: murarz, tynkarz, dekarz, zbrojarz
+Części gitary: gryf, struna, próg, mostek
+
+Akcesoria dla niemowląt: smoczek, gryzak, pieluszka, śliniak
+Dokumenty szkolne: świadectwo, legitymacja, dziennik, arkusz
+Przedmioty humanistyczne: historia, polski, filozofia, etyka
+Rodzaje drożdżówek: serowa, makowa, cynamonowa, budyniowa
+
+Miejsca w budynku przedszkola: sala, korytarz, szatnia, łazienka
+Części drzew owocowych: konar, liść, pąk, owoc
+Nazwy figur płaskich: trójkąt, kwadrat, romb, trapez
+Pojemniki na śmieci: śmietnik, kontener, kubeł, worek
+
+Jednowyrazowe nazwy krewnych: kuzyn, wujek, szwagier, zięć
+Oceny szkolne: celujący, dobry, dostateczny, dopuszczający
+Rzeczy do wycierania tablicy: gąbka, czyścik, ścierka, szmatka
+Pojazdy szynowe: tramwaj, pociąg, drezyna, metro
+
+Szkolne nauki przyrodnicze: fizyka, chemia, biologia, geografia
+Czasowniki w czasie przyszłym: napiszę, przeczytam, zrobię, wrócę
+Przybory do geometrii: linijka, ekierka, kątomierz, cyrkiel
+Przerwy od nauki: wakacje, ferie, weekend, urlop
+
+Działania na liczbach: dodawanie, odejmowanie, mnożenie, dzielenie
+Części mowy: rzeczownik, czasownik, przymiotnik, liczebnik
+Materiały na lekcję plastyki: plastelina, farby, kredki, papier
+Sprzęty na sali gimnastycznej: drabinki, kozioł, materac, równoważnia
+
+Znaki przestankowe: kropka, przecinek, średnik, dwukropek
+Miary długości: milimetr, centymetr, metr, kilometr
+Sposoby okazania radości: uśmiech, śmiech, oklaski, podskoki
+Przyrządy do śrub: klucz, śrubokręt, wkrętarka, imbus
+
+Sprawdzanie wiedzy: kartkówka, sprawdzian, egzamin, odpytywanie
+Książki z hasłami: słownik, leksykon, encyklopedia, glosariusz
+Rysunki w podręczniku: mapa, schemat, diagram, wykres
+Tytuły zawodowe w kuchni: kucharz, cukiernik, piekarz, garmażer
+
+Krótkie formy opowieści: baśń, legenda, bajka, opowiadanie
+Elementy budowy wiersza: wers, strofa, rym, refren
+Urządzenia przy kasie: terminal, skaner, drukarka, przenośnik
+Punkty obsługi samochodu: myjnia, wulkanizacja, serwis, lakiernia
+
+Tytuły po ukończeniu studiów: magister, licencjat, inżynier, lekarz
+Przybory do rysowania: węgiel, sangwina, pastel, grafit
+Przyrządy do pomiaru masy: odważnik, waga, bezmian, szalka
+Trasy przejścia przez rzekę: kładka, most, bród, prom
+
+Druki używane w biurze: formularz, wniosek, protokół, zaświadczenie
+Zawody związane z odzieżą: krawiec, szwaczka, hafciarka, modystka
+Przydatne w wysyłce listu: koperta, znaczek, adres, kod
+Pojęcia z prognozy pogody: zachmurzenie, temperatura, wilgotność, ciśnienie
+
+Używane do spinania kartek: spinacz, zszywacz, klips, skoroszyt
+Role przy tworzeniu gazety: reporter, korektor, redaktor, fotoreporter
+Urządzenia do parzenia kawy: ekspres, kawiarka, zaparzacz, tygielek
+Warstwy lasu: ściółka, runo, podszyt, korony
+
+Urządzenia przy komputerze: monitor, mysz, klawiatura, drukarka
+Wyposażenie pralni: pralka, suszarka, magiel, żelazko
+Zawody przy samochodach: mechanik, blacharz, lakiernik, wulkanizator
+Owoce z ogrodu: truskawka, porzeczka, agrest, malina
+
+Rodzaje plików biurowych: prezentacja, dokument, arkusz, notatka
+Narzędzia do cięcia drewna: piła, piłka, wyrzynarka, pilarka
+Zakręty i połączenia dróg: łuk, rondo, skrzyżowanie, rozjazd
+Odgłosy ptaków: ćwierkanie, gruchanie, krakanie, pohukiwanie
+
+Czynności przy plikach: zapisać, skopiować, usunąć, przenieść
+Urządzenia do odbioru dźwięku: słuchawki, głośnik, soundbar, kolumna
+Akcesoria wspinaczkowe: lina, karabinek, uprząż, ekspres
+Wiosenne kwiaty w ogrodzie: prymulka, krokus, tulipan, narcyz
+
+Etapy robienia zakupów: wybieranie, ważenie, płacenie, pakowanie
+Dokumenty potwierdzające zakup: paragon, faktura, rachunek, pokwitowanie
+Rzeczy zabierane na basen: czepek, klapki, kąpielówki, szlafrok
+Domowe źródła ciepła: grzejnik, kominek, kaloryfer, piec
+
+Sposoby płacenia: gotówka, przelew, karta, czek
+Pojemniki na drobiazgi: szkatułka, pudełko, kasetka, puzderko
+Zawody pracujące z roślinami: ogrodnik, florysta, sadownik, szkółkarz
+Sporty na lodzie: hokej, curling, łyżwiarstwo, shorttrack
+
+Role w hurtowni: sprzedawca, kasjer, kierownik, magazynier
+Elementy metki ubrania: rozmiar, skład, piktogram, logo
+Odgłosy żab i ptaków: kumkanie, rechot, kląskanie, kwakanie
+Urządzenia do rozmów: telefon, domofon, radiotelefon, komórka
+
+Miejsca kupowania warzyw: targ, bazar, stragan, warzywniak
+Owady żyjące w koloniach: mrówka, pszczoła, osa, termit
+Wyposażenie wózka dziecięcego: gondola, budka, szelki, podnóżek
+Zawody związane z pisaniem: pisarz, poeta, scenarzysta, felietonista
+
+Branże sklepów w mieście: obuwniczy, spożywczy, odzieżowy, papierniczy
+Materiały na pokrycie dachu: dachówka, gont, łupek, blacha
+Stojące wody śródlądowe: jezioro, staw, zalew, starorzecze
+Kolory jesiennych liści: złoty, rudy, brązowy, czerwony
+
+Części witryny sklepowej: szyba, podest, oświetlenie, manekin
+Gatunki drewna na meble: dąb, buk, jesion, orzech
+Kształty pustych ramek: okrągła, owalna, prostokątna, kwadratowa
+Różne rodzaje urlopu: wypoczynkowy, wychowawczy, bezpłatny, szkoleniowy
+
+Stoiska w hali targowej: wędliniarnia, piekarnia, cukiernia, garmażerka
+Położenie w instrukcjach: wyżej, niżej, bliżej, dalej
+Pojęcia z gry w kręgle: kręgiel, kula, tor, rzut
+Narzędzia do lutowania: lutownica, cyna, kalafonia, topnik
+
+Opakowania na napoje: kartonik, puszka, butelka, bidon
+Umiejętności dobrego sprzedawcy: słuchanie, doradzanie, negocjowanie, prezentowanie
+Polskie tańce ludowe: mazur, krakowiak, kujawiak, oberek
+Ozdobne wiązania sznurków: kokarda, rozetka, supeł, pętelka
+
+Dane adresowe paczki: kod, numer, ulica, nazwisko
+Rodzaje stołów roboczych: stolarski, kreślarski, montażowy, warsztatowy
+Przybory do makijażu oka: tusz, kredka, cień, eyeliner
+Organizmy na pniu drzewa: mech, porost, huba, bluszcz
+
+Osoby na planie zdjęciowym: reżyser, operator, aktor, statysta
+Typowe ozdoby ogrodowe: fontanna, rzeźba, wiatraczek, krasnal
+Części garderoby na bal: frak, smoking, suknia, mucha
+Zjawiska pogodowe: burza, zamieć, ulewa, odwilż
+
+Wyrabianie ciasta rękami: ugniatanie, zagniatanie, wałkowanie, lepienie
+Materiały do pakowania przesyłek: tektura, folia, styropian, papier
+Przedmioty w portfelu: banknot, moneta, dowód, karta
+Słownictwo legendy mapy: skala, symbol, oznaczenie, objaśnienie
+
+Lokale z jedzeniem: bistro, jadłodajnia, restauracja, stołówka
+Części miejskiego roweru: kierownica, siodełko, pedał, przerzutka
+Zabiegi fryzjerskie: strzyżenie, farbowanie, modelowanie, cieniowanie
+Odgłosy urządzeń elektronicznych: pikanie, brzęczenie, buczenie, bzyczenie
+
+Zawody związane z morzem: marynarz, rybak, bosman, nawigator
+Rzeczy robione z gliny: dzbanek, doniczka, dachówka, cegła
+Czynności przy tablicy: pisać, ścierać, podkreślać, rysować
+Różne światła samochodu: mijania, drogowe, pozycyjne, awaryjne
+
+Artykuły z pasmanterii: tasiemka, lamówka, zamek, guzik
+Części aparatu fotograficznego: obiektyw, migawka, matryca, wizjer
+Zawody wykonywane na dachu: kominiarz, dekarz, blacharz, monter
+Kosmetyki do kąpieli: olejek, płyn, mydło, żel
+
+Obsługa książek w bibliotece: katalogowanie, wypożyczanie, zwracanie, rezerwowanie
+Pracownicy obsługujący przesyłki: listonosz, kurier, sortowacz, spedytor
+Gatunki sałaty: masłowa, lodowa, rzymska, dębolistna
+Środki na zadrapania: plaster, opatrunek, gazik, bandaż
+
+Zawody związane z teatrem: reżyser, aktor, sufler, scenograf
+Sprzęt do odkurzania: ssawka, filtr, wąż, turboszczotka
+Rozrywki na festynie: loteria, karuzela, konkurs, koncert
+Rodzaje podróży: rejs, przelot, przejazd, wędrówka
+
+Elementy drukarki laserowej: toner, bęben, podajnik, rolka
+Stanowiska w hotelu: recepcjonista, portier, pokojowa, konsjerż
+Sprzęt wypożyczany na stoku: narty, kask, kijki, snowboard
+Różne odmiany zup: jarzynowa, pomidorowa, ogórkowa, grzybowa
+
+Pracownicy przychodni: pediatra, pielęgniarka, internista, rejestratorka
+Zabawy słowne: kalambury, krzyżówka, rebus, anagram
+Czynności przy remoncie ściany: szpachlowanie, gruntowanie, gładzenie, malowanie
+Cechy dojrzałej śliwki: miękka, soczysta, słodka, fioletowa
+
+Części ucha środkowego: błona, młoteczek, kowadełko, strzemiączko
+Usługi w punkcie ksero: skanowanie, bindowanie, laminowanie, kopiowanie
+Akcesoria na dokumenty: segregator, teczka, koszulka, klaser
+Budynki dla zwierząt: obora, kurnik, stajnia, chlewnia
+
+Miejsca odbioru zakupów: sklep, hurtownia, paczkomat, kiosk
+Ręczne narzędzia ogrodnicze: grabie, sekator, motyka, łopata
+Elementy zamówienia z dostawą: adres, ilość, cena, termin
+Napoje podawane na gorąco: herbata, kawa, kakao, czekolada
+
+Pojazdy do przewozu pasażerów: autokar, taksówka, minibus, tramwaj
+Elementy pasa drogowego: jezdnia, chodnik, pobocze, krawężnik
+Warunki ograniczające widoczność: mgła, zadymka, smog, zmrok
+Drzewa widywane przy drogach: lipa, klon, topola, kasztanowiec
+
+Elementy wnętrza wagonu: siedzenie, stolik, kuszetka, wieszak
+Części toru kolejowego: szyna, podkład, zwrotnica, podsypka
+Osoby obsługujące lot: pilot, steward, stewardesa, dyspozytor
+Rzeczy z podręcznego bagażu: portfel, słuchawki, powerbank, książka
+
+Budowle nad przeszkodami: most, wiadukt, estakada, kładka
+Wyposażenie bagażnika: lewarek, trójkąt, linka, apteczka
+Służą pieszym w deszczu: parasol, peleryna, kalosze, sztormiak
+Krajobrazy związane z wodą: delta, laguna, fiord, zalew
+
+Części koła roweru: piasta, szprycha, obręcz, dętka
+Manewry na drodze: wyprzedzanie, omijanie, wymijanie, zawracanie
+Rodzaje przydrożnych upraw: kukurydza, rzepak, ziemniak, pszenica
+Obsługa ruchu kolejowego: dyżurny, dróżnik, nastawniczy, zwrotniczy
+
+Pojazdy na budowie: koparka, spychacz, wywrotka, betoniarka
+Określenia jakości drogi: gładka, dziurawa, wyboista, nierówna
+Pomieszczenia na dworcu: poczekalnia, przechowalnia, kasa, toaleta
+Różne typy lasu: grąd, łęg, ols, bór
+
+Bagaż podróżnego: walizka, plecak, sakwojaż, neseser
+Bilety wyróżniane na kolei: ulgowy, normalny, grupowy, okresowy
+Elementy przerzutki rowerowej: wózek, sprężyna, linka, pancerz
+Zjawiska występujące przy mrozie: szron, szadź, gołoledź, zawieja
+
+Urządzenia dla pasażerów metra: kasownik, biletomat, winda, bramka
+Pomieszczenia na statku: kajuta, kambuz, maszynownia, ładownia
+Kierunki świata: północ, południe, wschód, zachód
+Przybory do mierzenia pogody: termometr, barometr, higrometr, anemometr
+
+Rodzaje małych łodzi: kajak, kanu, ponton, żaglówka
+Elementy w kabinie auta: kierownica, zagłówek, pedał, schowek
+Wypukłości i zagłębienia drogi: koleina, mulda, wybój, garb
+Określenia pogody: bezchmurnie, pochmurnie, deszczowo, wietrznie
+
+Sprzęt do jazdy zimą: narty, sanki, łyżwy, snowboard
+Miejsca do parkowania: parking, garaż, wiata, podjazd
+Budowle wzdłuż wybrzeża: molo, falochron, nabrzeże, bulwar
+Naczynia do picia w podróży: termos, bidon, manierka, butelka
+
+Różne rodzaje autobusów: przegubowy, piętrowy, dalekobieżny, szkolny
+Przyrządy na desce rozdzielczej: obrotomierz, licznik, kontrolka, wskaźnik
+Zjawiska związane z mrozem: szadź, szron, gołoledź, zamarzanie
+Małe ssaki w parku: jeż, wiewiórka, kret, nornica
+
+Maszyny latające z napędem: samolot, śmigłowiec, wiatrakowiec, dron
+Rzeczy wyrzucane na brzeg: piana, muszle, wodorosty, otoczaki
+Odzież na górską wędrówkę: polar, kurtka, chusta, stuptuty
+Urządzenia na przejeździe kolejowym: rogatka, krzyż, sygnalizator, dzwonek
+
+Części hulajnogi: podest, kierownica, koło, hamulec
+Nazwy wiatrów: halny, bryza, pasat, monsun
+Zajęcia na wsi przy żniwach: koszenie, młócenie, prasowanie, zwożenie
+Elementy planu miasta: skala, legenda, siatka, symbole
+
+Wilgoć osiadająca na powierzchni: rosa, skropliny, szron, szadź
+Zjawiska podczas burzy: grzmot, błyskawica, piorun, ulewa
+Odcienie niebieskiego: błękit, granat, turkus, lazur
+Drzewa o białych kwiatach: robinia, grusza, jabłoń, czeremcha
+
+Krótkie określenia pogody: deszczowo, pochmurnie, słonecznie, wietrznie
+Osłony okienne od słońca: markiza, żaluzja, roleta, okiennica
+Miejsca występowania piasku: plaża, wydma, pustynia, piaskownica
+Błyszczące ozdoby do ubrania: cekin, brokat, kryształek, cyrkonia
+
+Obiekty na nocnym niebie: księżyc, gwiazda, planeta, kometa
+Kwiaty wczesnej wiosny: przebiśniegi, krokusy, przylaszczki, zawilce
+Drobne organizmy w glebie: nicienie, roztocza, skoczogonki, bakterie
+Warstwy na chłodny dzień: podkoszulek, polar, kurtka, bezrękawnik
+
+Zjawiska optyczne na niebie: tęcza, halo, zorza, gloria
+Odcienie zieleni: seledyn, mięta, oliwka, szmaragd
+Naturalne zagłębienia skalne: jaskinia, grota, nisza, pieczara
+Narzędzia do pracy z ziemią: szpadel, motyka, kilof, widły
+
+Odczucie wysokiej temperatury: skwar, upał, gorąco, żar
+Oznaki zepsucia jedzenia: pleśń, śluz, kwaśnienie, jełczenie
+Nazwy polnych ptaków: skowronek, przepiórka, kuropatwa, trznadel
+Przetwory z jabłek: mus, przecier, sok, susz
+
+Słowa kojarzone z potokiem: nurt, bystrze, koryto, źródło
+Ozdobne zakątki ogrodu: skalniak, różanka, alpinarium, rabatka
+Sposoby ochrony upraw: ściółkowanie, zraszanie, cieniowanie, okrywanie
+Drobne przedmioty z metalu: moneta, gwoździk, podkładka, nakrętka
+
+Elementy doliny rzecznej: koryto, starorzecze, taras, zakole
+Przeszklone miejsca dla roślin: szklarnia, oranżeria, inspekt, palmiarnia
+Materiały do wyplatania koszy: wiklina, rattan, juta, rafia
+Czynności przy łowieniu ryb: zarzucanie, zacinanie, holowanie, podbieranie
+
+Formy rzeźby skalnej: półka, grań, turnia, ostroga
+Nizinne wody płynące: rzeka, strumień, struga, rzeczka
+Składniki gleby: piasek, glina, próchnica, minerały
+Podpory ogrodowych pnączy: pergola, kratka, tyczka, trejaż
+
+Formy terenów podmokłych: bagno, mokradło, torfowisko, trzęsawisko
+Las według dominujących drzew: sosnowy, bukowy, brzozowy, świerkowy
+Sposoby rozmnażania roślin: siew, sadzonkowanie, szczepienie, odkłady
+Materiały na sztywne okładki: tektura, plastik, karton, sklejka
+
+Części typowego kwiatu: płatek, pręcik, słupek, szypułka
+Wieloletnie rośliny ogrodowe: funkia, piwonia, rudbekia, liliowiec
+Ozdobne pnącza: bluszcz, glicynia, winobluszcz, powojnik
+Żywioły w dawnych wyobrażeniach: ogień, ziemia, powietrze, woda
+
+Drzewa o liściach złożonych: jesion, jarząb, robinia, kasztanowiec
+Kolczaste krzewy ogrodowe: berberys, róża, ognik, pigwowiec
+Sadzonki z domowego parapetu: pomidor, papryka, bakłażan, ogórek
+Grzyby zbierane w lesie: borowik, podgrzybek, maślak, koźlarz
+
+Zjawiska związane z mrozem: przymrozek, gołoledź, szadź, szron
+Kwiaty na cięte bukiety: frezja, gerbera, goździk, eustoma
+Przybory do kompozycji florystycznych: gąbka, drut, taśma, rafia
+Części sprzętu namiotowego: tropik, stelaż, odciąg, śledź
+
+Białe warzywa korzeniowe: pietruszka, pasternak, seler, rzepa
+Barwy dojrzałych papryk: czerwona, zielona, żółta, pomarańczowa
+Drzewa o łuszczącej korze: brzoza, platan, sosna, wiśnia
+Sprzęt do podlewania: konewka, wąż, zraszacz, kroplownik
+
+Rośliny doniczkowe o ozdobnych liściach: monstera, kalatea, maranta, aglaonema
+Zioła do naparów: melisa, mięta, rumianek, pokrzywa
+Typowe minerały ozdobne: ametyst, agat, malachit, kwarc
+Miejsca przechowywania narzędzi: szopa, garaż, komórka, warsztat
+
+Rośliny o liściach igłowatych: cis, jałowiec, jodła, świerk
+Owoce dojrzewające na drzewach: jabłko, gruszka, wiśnia, renkloda
+Określenia gleby według składu: piaszczysta, gliniasta, ilasta, próchniczna
+Odgłosy wody w ruchu: plusk, bulgot, szum, chlupot
+
+Przybory do przycinania roślin: sekator, nożyce, piłka, nóż
+Resztki na kompost: obierki, fusy, skorupki, liście
+Kolory kwiatów róży: różowy, biały, żółty, czerwony
+Zjawiska zimowe: zamieć, śnieżyca, zawieja, roztopy
+
+Części typowego grzyba: kapelusz, trzon, blaszki, grzybnia
+Uprawiane dyniowate: dynia, kabaczek, patison, melon
+Rośliny na niski żywopłot: bukszpan, ligustr, irga, tawuła
+Prace z suchymi liśćmi: grabienie, zgarnianie, zamiatanie, kompostowanie
+
+Nadbrzeżne rośliny szuwarowe: trzcina, pałka, sitowie, tatarak
+Polne kwiaty: chaber, mak, rumianek, kąkol
+Osady nanoszone przez wodę: muł, ił, piasek, żwir
+Narzędzia do układania płytek: poziomica, paca, przecinarka, krzyżyki
+
+Zioła używane do doprawiania: kminek, cząber, estragon, kolendra
+Pojemniki do wysiewu: doniczka, tacka, kuweta, skrzynka
+Ptaki spotykane nad rzeką: zimorodek, pliszka, brodziec, czapla
+Przyrządy do obserwacji: lornetka, luneta, lupa, teleskop
+
+Drzewa o oskrzydlonych nasionach: klon, jesion, wiąz, brzoza
+Nazwy skalnych minerałów: mika, kwarc, kalcyt, skaleń
+Obudowy kwiatów balkonowych: skrzynka, osłonka, doniczka, ampla
+Przemiany stanów skupienia: parowanie, skraplanie, topnienie, zamarzanie
+
+Warzywa pnące się po tyczkach: fasola, groszek, ogórek, dynia
+Surowce z lasu na drobiazgi: drewno, kora, szyszka, żywica
+Ujęcia wody dla domu: studnia, odwiert, wodociąg, hydrofor
+Przymiotniki opisujące wiatr: porywisty, przenikliwy, lodowaty, rześki
+
+Drzewa na mokrym podłożu: olsza, wierzba, topola, jesion
+Rośliny o jadalnej cebuli: czosnek, szalotka, cebula, siedmiolatka
+Kroki sadzenia drzewa: wykopanie, umieszczenie, zasypanie, podlanie
+Sprzęt do pomiaru odległości: dalmierz, taśma, ruletka, miarka
+
+Przyrządy wskazujące kierunek: kompas, busola, wiatrowskaz, drogowskaz
+Ptaki gniazdujące w dziuplach: dzięcioł, kowalik, sikora, szpak
+Trawy uprawiane na ziarno: proso, owies, żyto, kukurydza
+Prace przy chodniku: brukowanie, odśnieżanie, solenie, zamiatanie
+
+Modyfikacje korzeni roślin: spichrzowe, czepne, podporowe, oddechowe
+Warzywa z jadalnym kwiatostanem: brokuł, kalafior, karczoch, romanesco
+Wiosenne prace z trawnikiem: grabienie, aeracja, wertykulacja, dosiewanie
+Prace przy malowaniu drewna: szlifowanie, odtłuszczanie, gruntowanie, lakierowanie
+
+Orzechy i podobne owoce: kokos, kasztan, pistacja, żołądź
+Dziko rosnące owoce leśne: borówki, poziomki, jeżyny, maliny
+Kruszywo różnej wielkości: piasek, żwir, grys, tłuczeń
+Mieszkańcy wilgotnej ściółki: stonoga, dżdżownica, krocionóg, wij
+
+Zwierzęta z obory: krowa, byk, cielę, jałówka
+Ptaki z podwórza: kura, kaczka, gęś, indyk
+Części końskiej uprzęży: chomąto, lejce, uzda, postronki
+Pokarm sypany do karmnika: proso, owies, słonecznik, konopie
+
+Ptaki spotykane na stawach: łabędź, łyska, kokoszka, krzyżówka
+Ptaki z zimowego karmnika: sikora, wróbel, mazurek, kowalik
+Zwierzęta często hodowane w klatkach: chomik, mysz, szynszyla, myszoskoczek
+Ryby znad dna morza: flądra, turbot, sola, gładzica
+
+Odgłosy konia: rżenie, parskanie, chrapanie, tętent
+Zwierzęta spokrewnione z koniem: osioł, zebra, kułan, onager
+Pokrycie ciała zwierząt: łuski, pióra, sierść, kolce
+Gromady kręgowców: ssaki, płazy, gady, ptaki
+
+Miejsca noclegu zwierząt: buda, nora, legowisko, gawra
+Płazy bez ogona: żaba, ropucha, rzekotka, kumak
+Części pszczelego ciała: czułek, odwłok, tułów, żądło
+Narzędzia do czyszczenia stajni: widły, łopata, miotła, taczka
+
+Młode zwierząt domowych: szczenię, kocię, cielę, źrebię
+Krukowate w polskich miastach: kruk, gawron, kawka, sroka
+Koty żyjące dziko: ryś, żbik, puma, ocelot
+Owady odwiedzające kwiaty: trzmiel, motyl, bzyg, pszczoła
+
+Psy różnych ras: jamnik, pudel, mops, sznaucer
+Wyposażenie dla psa: obroża, smycz, szelki, kaganiec
+Zwierzęta z porożem: jeleń, łoś, daniel, renifer
+Mięczaki spotykane w stawie: błotniarka, zatoczek, skójka, szczeżuja
+
+Owady z twardymi pokrywami: chrabąszcz, biedronka, jelonek, żuk
+Ryby z polskich rzek: brzana, kleń, jelec, świnka
+Części ciała bobra: siekacze, ogon, łapy, wibrysy
+Polne ssaki ryjące: kret, nornik, chomik, karczownik
+
+Ptaki odlatujące na zimę: bocian, jaskółka, wilga, kukułka
+Stadia rozwoju owadów: jajo, larwa, poczwarka, imago
+Akcesoria dla kota: kuweta, drapak, żwirek, transporterek
+Zwierzęta dostarczające mleka: owca, krowa, koza, bawolica
+
+Polskie tańce ludowe: polonez, mazur, kujawiak, oberek
+Ślady obecności zwierząt: tropy, odchody, pióra, sierść
+Określenia kociego umaszczenia: szylkretowe, pręgowane, dymne, białe
+Zwierzęta noszące muszle: ślimak, omułek, ostryga, przegrzebek
+
+Ssaki z błoną pławną: wydra, bóbr, dziobak, piżmak
+Ptaki nurkujące po pokarm: kormoran, perkoz, alka, nur
+Elementy wystroju akwarium: żwirek, korzeń, kamień, kryjówka
+Przyrządy do warsztatu stolarskiego: hebel, dłuto, strug, ścisk
+
+Narządy widoczne na twarzy: oczy, nos, usta, uszy
+Palce ludzkiej dłoni: kciuk, wskazujący, środkowy, serdeczny
+Elementy klatki piersiowej: żebra, mostek, chrząstki, przepona
+Narządy w jamie brzusznej: wątroba, trzustka, żołądek, śledziona
+
+Mięśnie ramienia i barku: biceps, triceps, naramienny, kruczoramienny
+Kości kończyny górnej: ramienna, łokciowa, promieniowa, łódeczkowata
+Naturalne kolory oczu: piwne, szare, zielone, niebieskie
+Elementy ludzkiej fryzury: grzywka, przedziałek, kucyk, warkocz
+
+Stawy ręki i nogi: kolano, biodro, łokieć, nadgarstek
+Cechy kształtu nosa: prosty, zadarty, orli, garbaty
+Elementy aparatu na zęby: łuk, zamki, ligatury, wyciągi
+Akcesoria ochronne na rower: kask, odblask, rękawiczki, kamizelka
+
+Zmysły odbierające bodźce: wzrok, słuch, dotyk, węch
+Włosy na twarzy: wąsy, broda, bokobrody, baczki
+Odcinki kręgosłupa: szyjny, piersiowy, lędźwiowy, krzyżowy
+Pomoce do czesania włosów: grzebień, szczotka, kartacz, rozczesywacz
+
+Widoczne elementy okolicy oka: rzęsa, brew, powieka, źrenica
+Zmiany barwnikowe skóry: piegi, przebarwienia, plamy, znamiona
+Rzeczy do pielęgnacji paznokci: pilnik, cążki, polerka, obcinacz
+Czynności wykonywane ustami: ziewanie, żucie, przełykanie, mlaskanie
+
+Rodzaje zębów człowieka: siekacze, kły, przedtrzonowe, trzonowce
+Wyposażenie łazienki: wanna, umywalka, prysznic, bidet
+Materiały na oprawki okularów: tytan, stal, acetat, poliamid
+Odczuwane stany i potrzeby: głód, pragnienie, senność, zmęczenie
+
+Akcesoria do mycia zębów: szczoteczka, pasta, nić, irygator
+Rzeczy do opatrywania skaleczeń: bandaż, plaster, gaza, kompres
+Pracownicy laboratorium: diagnosta, analityk, laborant, biochemik
+Aktywności piesze: spacer, marsz, trucht, bieg
+
+Oznaki przeziębienia: katar, kaszel, chrypka, kichanie
+Elementy ciśnieniomierza ręcznego: mankiet, gruszka, manometr, przewód
+Rodzaje wizyt lekarskich: kontrolna, domowa, planowa, pilna
+Przybory do robienia na drutach: druty, włóczka, motek, licznik
+
+Kosmetyki do mycia ciała: mydło, żel, emulsja, syndet
+Wyposażenie gabinetu stomatologa: fotel, lusterko, ślinociąg, wiertło
+Czynności na zakończenie dnia: wyciszanie, rozbieranie, zasypianie, ziewanie
+Produkty bogate w białko: twaróg, jajko, soczewica, tuńczyk
+
+Rzeczy do pielęgnacji włosów: szampon, odżywka, wcierka, szczotka
+Postacie leków doustnych: tabletka, kapsułka, syrop, granulat
+Osoby pracujące z metalem: spawacz, szlifierz, tokarz, hutnik
+Przyrządy do ćwiczeń siłowych: sztanga, hantel, odważnik, ekspander
+
+Przyrządy do mierzenia parametrów: termometr, pulsoksymetr, glukometr, ciśnieniomierz
+Części wyposażenia łóżka: materac, stelaż, wezgłowie, rama
+Ochrona przed słońcem: filtr, kapelusz, okulary, parasol
+Oznaki fizycznego wysiłku: pot, zadyszka, rumieniec, pragnienie
+
+Ćwiczenia bez przyborów: przysiad, pompka, brzuszki, wykrok
+Zespołowe gry z piłką: siatkówka, rugby, koszykówka, futsal
+Style pływackie: kraul, żabka, grzbiet, delfin
+Miejsca do treningu na lądzie: stadion, siłownia, boisko, bieżnia
+
+Sposoby przemieszczania pieszo: marsz, trucht, bieg, chód
+Nazwy chwytów w tenisie: kontynentalny, wschodni, zachodni, oburęczny
+Sprzęt zakładany na basen: czepek, okulary, kąpielówki, klapki
+Zwyczaje przy dekoracji sportowców: medal, dyplom, puchar, wieniec
+
+Typy rowerów: szosowy, torowy, górski, miejski
+Pozycje w siatkówce: libero, środkowy, rozgrywający, atakujący
+Zimowe sporty ze ślizgiem: biathlon, saneczkarstwo, bobsleje, curling
+Sprzęt do gimnastyki: poręcze, kółka, drążek, równoważnia
+
+Ruchy podczas rozgrzewki: krążenia, wymachy, skłony, skręty
+Części łodzi wioślarskiej: burta, wózek, dulka, podnóżek
+Sprzęt używany w badmintonie: lotka, rakietka, siatka, słupek
+Odgłosy na trybunach: oklaski, okrzyki, śpiew, gwizdy
+
+Miejsca na trasie biegu: start, zakręt, półmetek, meta
+Pozycje na boisku piłkarskim: bramkarz, obrońca, pomocnik, napastnik
+Części buta narciarskiego: klamra, skorupa, botek, język
+Nazwy wyciągów narciarskich: orczyk, talerzyk, krzesełko, gondola
+
+Figury szachowe: wieża, goniec, hetman, skoczek
+Dyscypliny z deską: snowboard, windsurfing, skateboarding, wakeboarding
+Służą do mierzenia czasu: minutnik, stoper, chronometr, zegarek
+Rzeczy wkładane do torby sportowej: klapki, ręcznik, bidon, koszulka
+
+Zagrania w tenisie: serwis, wolej, lob, smecz
+Warstwy ochraniacza sportowego: skorupa, wyściółka, pianka, podszewka
+Stroje noszone na treningu: dres, trykot, legginsy, spodenki
+Gesty powitania: ukłon, skinienie, uścisk, pomachanie
+
+Zabawy na dziecięcym podwórku: berek, klasy, chowany, podchody
+Wyposażenie placu zabaw: karuzela, huśtawka, zjeżdżalnia, piaskownica
+Przybory do popisów cyrkowych: jojo, diabolo, obręcz, maczugi
+Rymy do słowa biegi: śniegi, brzegi, szeregi, zabiegi
+
+Rodzaje wyścigów biegowych: maraton, półmaraton, sprint, ultramaraton
+Wodne przybory do snorkelingu: maska, fajka, płetwy, kamizelka
+Narządy zmysłów w głowie: ucho, oko, nos, język
+Napoje po wysiłku: woda, izotonik, koktajl, sok
+
+Pozycje ćwiczone na macie: deska, mostek, świeca, kołyska
+Miejsca zatrzymania pociągu: przystanek, stacja, mijanka, bocznica
+Czynności podczas zabawy z psem: aportowanie, turlanie, przeskakiwanie, szarpanie
+Miary objętości: litr, mililitr, dekalitr, hektolitr
+
+Sporty z wiosłowaniem: kajakarstwo, wioślarstwo, kanadyjkarstwo, rafting
+Pojęcia z treningu siłowego: seria, powtórzenie, obciążenie, przerwa
+Ubrania kolarskie: koszulka, spodenki, nogawki, rękawki
+Nawierzchnie kortów tenisowych: trawa, mączka, beton, dywan
+
+Środki ochrony stawów: ściągacz, stabilizator, orteza, opaska
+Części dziecięcego rowerka: siodełko, korba, kierownica, pedał
+Ryby hodowane w akwarium: neonki, danio, mieczyki, gupiki
+Punkty w różnych grach: gol, kosz, przyłożenie, trafienie
+
+Rekwizyty kibiców na trybunach: szalik, transparent, flaga, trąbka
+Przewinienia w piłce nożnej: faul, spalony, ręka, symulowanie
+Podpory na siłowni: ławka, stojak, podest, kozioł
+Typowe składniki granoli: płatki, orzechy, rodzynki, miód
+
+Odbijanie piłki w siatkówce: przyjęcie, wystawa, zbicie, kiwka
+Miejsca na odkrytym basenie: niecka, brodzik, plaża, pomost
+Sposoby wchodzenia do wody: brodzenie, skok, zsunięcie, zejście
+Zawody lekkoatletyczne wielobojowe: czwórbój, pięciobój, siedmiobój, dziesięciobój
+
+Przybory do gry w golfa: kij, piłeczka, tee, znacznik
+Akcesoria do gimnastyki artystycznej: skakanka, obręcz, wstążka, maczugi
+Formy spędzania dnia w górach: trekking, wspinanie, zjazd, biwak
+Miejsca rozgrywania meczów: stadion, boisko, hala, arena
+
+Czynności regulujące oddech: wdech, wydech, zatrzymanie, wznowienie
+Wyposażenie dla bramkarza: rękawice, ochraniacze, getry, bluza
+Miary wyniku sportowego: czas, dystans, punkty, wysokość
+Miejsca do zmiany stroju: przebieralnia, szatnia, kabina, garderoba
+
+Przedmioty zbierane przez filatelistów: znaczki, bloki, koperty, całostki
+Wyposażenie pracowni malarskiej: sztaluga, paleta, pędzel, płótno
+Miejskie nasadzenia: klomb, rabatka, żywopłot, trawnik
+Potrawy z grzybami: krokiety, uszka, zapiekanka, paszteciki
+
+Instrumenty z klawiszami: fortepian, pianino, akordeon, klawesyn
+Techniki pracy z włóczką: dzierganie, szydełkowanie, tkanie, filcowanie
+Potrawy piknikowe: kanapki, muffiny, wrapy, sałatka
+Drzewa tworzące cień w parku: platan, lipa, klon, kasztanowiec
+
+Instrumenty dęte blaszane: trąbka, puzon, tuba, waltornia
+Techniki używania farb: akwarela, gwasz, tempera, olej
+Dodatki do gry planszowej: plansza, pionek, kostka, żeton
+Akcesoria do noszenia bagażu: szelki, pas, rączka, pasek
+
+Przybory wędkarskie: wędka, kołowrotek, spławik, żyłka
+Instrumenty z pałeczkami: ksylofon, wibrafon, werbel, marimba
+Sposoby złożenia papieru: harmonijka, koperta, rulon, rożek
+Role przy organizacji koncertu: muzyk, wokalista, akustyk, konferansjer
+
+Gry z talią kart: remik, brydż, pasjans, makao
+Odmiany literatury pięknej: powieść, dramat, poezja, nowela
+Przybory do modelarstwa: pęseta, pilnik, klej, skalpel
+Zebrane na plaży pamiątki: muszla, bursztyn, kamyk, piórko
+
+Części zestawu perkusyjnego: werbel, talerz, stopa, tamburyn
+Rodzaje włóczki: moher, akryl, merynos, alpaka
+Odzież do jazdy konnej: frak, kamizelka, bryczesy, sztylpy
+Zabawy w basenie: nurkowanie, chlapanie, pluskanie, pływanie
+
+Przyrządy do ceramiki: cyklina, oczko, szpatułka, koło
+Zabiegi ozdobne na tkaninie: haftowanie, pikowanie, marszczenie, plisowanie
+Figury w tańcu: obrót, podskok, poślizg, przysiad
+Osoby w grupie wycieczkowej: przewodnik, pilot, turysta, kierowca
+
+Dekoracje do pakowania prezentów: wstążka, kokarda, bilecik, naklejka
+Różne rodzaje puzzli: klasyczne, panoramiczne, przestrzenne, magnetyczne
+Instrumenty smyczkowe: skrzypce, altówka, wiolonczela, kontrabas
+Przedmioty do pielęgnacji sadzonek: zraszacz, pikownik, sekator, konewka
+
+Drobne przybory rysownika: gumka, temperówka, ołówek, wiszer
+Instrumenty szarpane: gitara, harfa, ukulele, mandolina
+Tkaniny na zasłony: woal, żakard, welwet, tafta
+Wypieki do herbaty: babeczka, biszkopt, rogalik, sękacz
+
+Miejsca dla widowni: parter, balkon, loża, trybuna
+Części przedstawienia teatralnego: akt, scena, antrakt, prolog
+Prace nad scenografią: projektowanie, budowanie, malowanie, montaż
+Zespoły według liczby muzyków: kwartet, trio, duet, kwintet
+
+Rodzaje filmów: komedia, dokument, animacja, melodramat
+Kształty makaronu do zupy: gwiazdki, literki, kokardki, muszelki
+Części drukowanej książki: okładka, grzbiet, wyklejka, obwoluta
+Części napędu roweru: łańcuch, korba, pedał, kaseta
+
+Kwiaty do bukietu z łąki: rumianek, chaber, margerytka, krwawnik
+Przybory do szycia ręcznego: igła, nici, naparstek, szpilka
+Elementy infrastruktury kolejowej: rozjazd, zwrotnica, semafor, szyna
+Rzeczy na otwartym pikniku: koc, termos, kosz, sztućce
+
+Gry z drewnianymi figurami: szachy, warcaby, tryktrak, młynek
+Słowa z warsztatu introligatora: grzbiet, wyklejka, oklejka, kapitałka
+Narzędzia do formowania grządek: motyka, grabie, szpadel, łopata
+Akcesoria do robienia biżuterii: szczypce, bigle, koraliki, karabińczyk
+
+Potrzebne do pieczenia pierników: foremka, wałek, blacha, piekarnik
+Ozdoby wieszane na choince: bombka, łańcuch, zawieszka, gwiazda
+Odgłosy pod stopami: skrzypienie, chrzęst, chlupot, trzask
+Zimowe nakrycia głowy: kominiarka, uszatka, czapka, pilotka
+
+Rzeczy na słoneczną plażę: parawan, leżak, parasol, ręcznik
+Urlopy według pory: wiosenny, letni, jesienny, zimowy
+Miejsca letniego noclegu: pensjonat, hotel, hostel, schronisko
+Aktywności na jarmarku: targowanie, próbowanie, oglądanie, kupowanie
+
+Upominki z wycieczki: magnes, pocztówka, brelok, przypinka
+Waflowe dodatki do deserów: rożek, wafelek, rurka, opłatek
+Rzeczy przy ognisku: polano, rozpałka, pogrzebacz, krzesiwo
+Miejsca do kąpieli: morze, jezioro, basen, zalew
+
+Dni robocze: wtorek, środa, czwartek, piątek
+Ubrania noszone na plaży: pareo, kąpielówki, bikini, szorty
+Sygnały ostrzegawcze na kąpielisku: flaga, gwizd, komunikat, syrena
+Miejsca na spacer po zmroku: promenada, deptak, bulwar, aleja
+
+Elementy pocztówki: ilustracja, pozdrowienia, adres, znaczek
+Przybory do orientacji w terenie: kompas, busola, lornetka, mapnik
+Oznaczenia szlaków turystycznych: czerwony, niebieski, zielony, żółty
+Dodatki do posiłku w plenerze: chleb, masło, ogórki, musztarda
+
+Woda w stałej postaci: kra, sopel, tafla, gradzina
+Części narciarskiego ubioru: gogle, kurtka, rękawice, komin
+Opakowania na prezenty: torebka, pudełko, koperta, papier
+Dodatki do gorącej herbaty: cytryna, imbir, miód, maliny
+
+Dźwięki wielkiego miasta: klakson, syrena, stukot, turkot
+Miejsca przesiadek: dworzec, przystanek, pętla, węzeł
+Części ulicy: chodnik, jezdnia, zatoka, przejście
+Zieleń na balkonie: pelargonia, surfinia, lobelia, begonia
+
+Miejsca dostępne dla czytelników: biblioteka, czytelnia, księgarnia, antykwariat
+Usługi przy naprawie odzieży: cerowanie, łatanie, skracanie, zwężanie
+Wymienne części latarni: klosz, oprawa, żarówka, bezpiecznik
+Elementy dystrybutora paliwa: licznik, wyświetlacz, pistolet, wąż
+
+Nazwy części miasta: śródmieście, osiedle, dzielnica, przedmieście
+Miejsca występów artystycznych: teatr, filharmonia, opera, amfiteatr
+Obiekty z punktem widokowym: wieża, baszta, latarnia, platforma
+Materiały na nawierzchnie ulic: bruk, asfalt, kostka, beton
+
+Miejsca na formalności: urząd, sąd, starostwo, magistrat
+Punkty ze słodkim poczęstunkiem: lodziarnia, cukiernia, kawiarnia, gofrownia
+Elementy placu miejskiego: fontanna, pomnik, ławka, gazony
+Sposoby poruszania po mieście: pieszo, rowerem, tramwajem, metrem
+
+Budowle służące komunikacji: most, wiadukt, tunel, estakada
+Obiekty muzealne: eksponat, makieta, rzeźba, obraz
+Informacje dla kierowców: tablica, znak, sygnalizacja, drogowskaz
+Dostawcy i obsługa budynków: kurier, dozorca, konserwator, listonosz
+
+Publiczne miejsca relaksu: skwer, park, ogród, plaża
+Rzeczy do zabezpieczania roweru: łańcuch, linka, zapięcie, kłódka
+Typy budynków mieszkalnych: blok, kamienica, szeregowiec, bliźniak
+Urządzenia w pojeździe komunikacji: kasownik, głośnik, wyświetlacz, poręcz
+
+Pojazdy oczyszczające miasto: śmieciarka, zamiatarka, polewaczka, pług
+Formy zieleni miejskiej: klomb, rabatka, zieleniec, trawnik
+Ozdobne elewacyjne detale: gzyms, pilaster, rozeta, stiuk
+Czynności przy drzwiach windy: otwieranie, zamykanie, przytrzymanie, blokowanie
+
+W wiejskiej zagrodzie: obora, chlewnia, kurnik, stodoła
+Maszyny używane w polu: kombajn, siewnik, sadzak, rozsiewacz
+Krzewy przy domu: bez, forsycja, jaśminowiec, hortensja
+Produkty z mleczarni: masło, śmietana, twaróg, maślanka
+
+Rodzaje gruntów rolnych: pastwisko, łąka, pole, ugór
+Miejsca składowania ziarna: spichlerz, silos, zasiek, magazyn
+Przybory do pielęgnacji konia: zgrzebło, kopystka, szczotka, grzebień
+Sposoby utrwalania mięsa: wędzenie, peklowanie, suszenie, mrożenie
+
+Zabiegi przygotowujące pole: orka, bronowanie, wałowanie, włókowanie
+Konie według wieku i płci: ogier, klacz, wałach, źrebak
+Prace przy zagrodzie: dojenie, karmienie, pojenie, strzyżenie
+Typy pokrycia wiejskich dachów: strzecha, gont, dachówka, blacha
+
+Pasze dla zwierząt gospodarskich: siano, kiszonka, śruta, otręby
+Naczynia na zebrane owoce: łubianka, skrzynka, wiaderko, koszyk
+Utwardzone drogi poza miastem: szosa, autostrada, ekspresówka, obwodnica
+Gatunki sów w Polsce: puszczyk, pójdźka, uszatka, płomykówka
+
+Stare odmiany jabłek: reneta, antonówka, kosztela, papierówka
+Obrzeża pól i ogrodów: miedza, płot, żywopłot, mur
+Sprzęt do zbioru trawy: kosa, sierp, kosiarka, grabie
+Odgłosy wiejskiego podwórka: gdakanie, gęganie, rżenie, muczenie
+
+Maszyny doczepiane do traktora: brona, pług, siewnik, rozrzutnik
+Rodzaje dróg nieutwardzonych: gruntowa, żwirowa, polna, leśna
+Rośliny suszone w kuchni: tymianek, oregano, szałwia, cząber
+Pamiątki robione na szydełku: serwetka, obrus, podkładka, kołnierzyk
+
+Prace przy zbiorze jabłek: zrywanie, sortowanie, pakowanie, ważenie
+Siedziby dzikich pszczół: dziupla, barć, szczelina, norka
+Czyszczenie podwórka: grabienie, zamiatanie, zmywanie, spłukiwanie
+Przetwory w słoikach: konfitura, dżem, powidła, marmolada
+
+Części kombajnu zbożowego: heder, bęben, wytrząsacz, zbiornik
+Zboża siane na polach: żyto, pszenżyto, owies, proso
+Bezkręgowce na łące: trzmiel, stonka, motyl, pająk
+Organizatorzy zebrań na wsi: sołtys, radny, wójt, sekretarz
+
+Osłony wzrokowe na działce: parawan, mata, płotek, żywopłot
+Wyposażenie studni: krąg, pokrywa, kołowrót, cebrzyk
+Nawozy z gospodarstwa: obornik, kompost, gnojówka, gnojowica
+Kwiaty siane pod oknem: malwa, nagietek, kosmos, cynia
+
+Miejsca dla owiec: owczarnia, koszar, zagroda, bacówka
+Sery z górskiej tradycji: oscypek, bryndza, bundz, redykołka
+Sprzęt używany w pasiece: podkurzacz, miodarka, odsklepiacz, odstojnik
+Odcinki rzeki i strumienia: źródło, dopływ, zakole, ujście
+
+Meble plecione z wikliny: fotel, krzesło, stolik, szezlong
+Zioła aromatyczne na działce: tymianek, lawenda, szałwia, cząber
+Części drewnianego płotu: przęsło, sztacheta, rygiel, słupek
+Słowa bliskie znaczeniowo świtowi: jutrzenka, brzask, świt, zaranie
+
+Planety Układu Słonecznego: Merkury, Wenus, Mars, Neptun
+Drzewa z igłami: sosna, świerk, jodła, modrzew
+Instrumenty z klawiszami: pianino, fortepian, klawesyn, akordeon
+Części roweru: łańcuch, siodełko, kierownica, przerzutka
+
+Polskie rzeki: Wisła, Odra, Warta, Narew
+Kształty makaronu: świderki, muszelki, rurki, kokardki
+Nazwy odcieni zieleni: oliwkowy, pistacjowy, seledynowy, miętowy
+Słowa zakończone na usz: arkusz, kapelusz, scenariusz, fundusz
+
+Figury o czterech bokach: kwadrat, romb, trapez, prostokąt
+Sprzęt do malowania obrazów: sztaluga, paleta, pędzel, płótno
+Odgłosy psów: szczekanie, skomlenie, warczenie, ujadanie
+Zdrobnienia nazw ubrań: bluzeczka, spódniczka, sukieneczka, czapeczka
+
+Polskie miasta nad morzem: Gdynia, Sopot, Ustka, Kołobrzeg
+Miary długości: metr, centymetr, kilometr, milimetr
+Uczucia związane z obawą: niepokój, strach, lęk, trwoga
+Słowa z przedrostkiem prze: przelać, przejechać, przepisać, przeliczyć
+
+Elementy kwiatu: pręcik, słupek, płatek, kielich
+Rodzaje tańca: walc, polonez, tango, samba
+Rzeczy z zestawu do szycia: igła, naparstek, nici, szpulka
+Rymują się ze słowem płot: kot, lot, grot, młot
+
+Obiekty z lodu lub śniegu: igloo, bałwan, śnieżka, sopel
+Oznaczenia w zapisie nutowym: bemol, krzyżyk, kasownik, fermata
+Charakterystyczne kształty pieczywa: kajzerka, rogal, obwarzanek, bagietka
+Polskie miasta wojewódzkie: Opole, Lublin, Rzeszów, Białystok
+
+Przyrządy do wyznaczania czasu: zegar, zegarek, stoper, klepsydra
+Owoce cytrusowe: cytryna, limonka, mandarynka, grejpfrut
+Naśladują krótkie dźwięki: pstryk, brzdęk, trzask, plum
+Zaczynają się na szcz: szczotka, szczelina, szczebel, szczupak
+
+Skały używane w budownictwie: granit, marmur, wapień, piaskowiec
+Pory roku: wiosna, lato, jesień, zima
+Podstawowe działania rachunkowe: dodawanie, odejmowanie, mnożenie, dzielenie
+Łamigłówki z wyrazami: anagram, krzyżówka, rebus, logogryf
+
+Krainy polskich jezior: Mazury, Suwalszczyzna, Kaszuby, Warmia
+Sposoby przemieszczania się człowieka: maszerować, podskakiwać, spacerować, biec
+Sprzęt do pisania atramentem: pióro, kałamarz, stalówka, atrament
+Zaczynają się na chl: chleb, chlorek, chlapa, chluba
+
+Ślady obecności ptaków: pióro, gniazdo, skorupka, wypluwka
+Naczynia do serwowania potraw: półmisek, salaterka, patera, sosjerka
+Barwy od bieli do czerni: biały, szary, grafitowy, czarny
+Rymują się ze słowem klin: gmin, kin, lin, win
+
+Sąsiadują z Polską: Czechy, Słowacja, Litwa, Niemcy
+Liczby parzyste poniżej dziesięciu: dwa, cztery, sześć, osiem
+Materiały pochodzenia zwierzęcego: wełna, jedwab, skóra, kość
+Narzędzia do kopania ziemi: szpadel, łopata, motyka, kilof
+
+Polskie drzewa liściaste: grab, buk, wiąz, lipa
+Sprzęt do słuchania muzyki: gramofon, radio, słuchawki, kolumna
+Nazwy polskich klusek: kopytka, pyzy, leniwe, pampuchy
+Słowa zakończone na nik: karmnik, czytnik, licznik, pojemnik
+
+Odmiany węgla pierwiastkowego: diament, grafit, grafen, fuleren
+Polskie pasma górskie: Tatry, Pieniny, Bieszczady, Gorce
+Przyrządy do kreślenia figur: linijka, cyrkiel, ekierka, kątomierz
+Kojarzą się z radością: zachwyt, uciecha, zadowolenie, euforia
+
+Popularne polskie zupy: żurek, krupnik, ogórkowa, kapuśniak
+Instrumenty dęte drewniane: klarnet, saksofon, obój, fagot
+Rzeczy noszone na głowie: beret, czapka, kask, opaska
+Wyrazy z przedrostkiem od: odjechać, odpiąć, odkręcić, odczytać
+
+Naturalne włókna roślinne: len, bawełna, konopie, juta
+Polskie miasta portowe: Gdańsk, Gdynia, Świnoujście, Szczecin
+Figury o zaokrąglonym obrysie: koło, elipsa, owal, półkole
+Rymują się ze słowem sok: bok, mrok, rok, wzrok
+
+Jednostki masy: gram, dekagram, kilogram, tona
+Tańce polskiej tradycji: mazur, oberek, kujawiak, krakowiak
+Narzędzia do wygładzania: pilnik, tarnik, szlifierka, strug
+Wyrazy zaczynające się na dź: dźwięk, dźwig, dźwignia, dźwigać
+
+Dźwięki kojarzone z wodą: plusk, chlupot, szemranie, bulgot
+Miary czasu w kalendarzu: doba, tydzień, miesiąc, rok
+Części aparatu fotograficznego: obiektyw, migawka, matryca, wizjer
+Zielone warzywa liściowe: sałata, rukola, szpinak, roszponka
+
+Gazy obecne w powietrzu: azot, tlen, argon, neon
+Polskie miasta z tramwajami: Łódź, Poznań, Toruń, Elbląg
+Dawne środki transportu: dyliżans, kareta, dorożka, lektyka
+Zdrobnienia zakończone na ko: okienko, krzesełko, lusterko, wiaderko
+
+Kości górnej części ciała: żebro, mostek, obojczyk, łopatka
+Farby i techniki malarskie: akwarela, gwasz, tempera, akryl
+Pierwsze cztery liczby porządkowe: pierwszy, drugi, trzeci, czwarty
+Słowa z początkiem wrz: wrzos, wrzątek, wrzawa, wrzeciono
+
+Miesiące o trzydziestu dniach: kwiecień, czerwiec, wrzesień, listopad
+Naczynia do podawania napojów: kubek, filiżanka, szklanka, karafka
+Odcienie kojarzone z czerwienią: cynober, karmin, szkarłat, bordo
+Dzikie ssaki polskich lasów: bóbr, żubr, łoś, ryś
+
+Określenia ruchu obrotowego: wirowanie, kręcenie, obrót, piruet
+Polskie rzeki wpadające do Bałtyku: Łeba, Słupia, Parsęta, Wieprza
+Części gitary: gryf, struny, progi, mostek
+Przymiotniki od nazw metali: miedziany, srebrny, cynowy, żelazny
+
+Kształty tarcz zegarowych: okrągła, kwadratowa, owalna, prostokątna
+Dania z ziemniaków: babka, kartacze, placki, frytki
+Narzędzia do cięcia roślin: sekator, podkaszarka, kosa, sierp
+Rymują się z gratem: kwiatem, bratem, latem, światem
+
+Obieg wody w naturze: parowanie, skraplanie, opad, spływ
+Przybory do robienia na drutach: druty, włóczka, znaczniki, licznik
+Dawne źródła światła: pochodnia, łuczywo, świeca, kaganiec
+Słowa zakończone na awa: ława, trawa, strawa, wrzawa
+
+Niskie rośliny leśnego runa: konwalia, borówka, paproć, zawilec
+Nazwy przyjemnych uczuć: ulga, wdzięczność, sympatia, duma
+Naczynia z serwisu obiadowego: spodek, waza, talerz, miska
+Wyrazy zawierające cztery sylaby: fotografka, astronomia, kaloryfer, harmonijka
+
+Wartości rytmiczne nut: cała, półnuta, ćwierćnuta, ósemka
+Rośliny o cebulach: tulipan, narcyz, hiacynt, cebula
+Tradycyjne polskie wypieki: sękacz, cebularz, piernik, makowiec
+Czasowniki z przedrostkiem pod: podlać, podnieść, podsunąć, podgrzać
+
+Dawne źródła napędu: wiatr, para, mięśnie, woda
+Ptaki o wodnym trybie życia: łabędź, łyska, perkoz, kormoran
+Materiał na płaszcz: flausz, gabardyna, tweed, ortalion
+Wyrazy zakończone na ost: most, post, tost, wzrost
+
+Gry rozgrywane na planszy: szachy, warcaby, młynek, tryktrak
+Wyposażenie do pieczenia: piekarnik, blacha, tortownica, rękawica
+Części skrzypiec: podbródek, podstawek, dusza, ślimak
+Słowa zaczynające się na brz: brzeg, brzoza, brzuch, brzoskwinia
+
+Dary z polskiego sadu: gruszka, śliwka, czereśnia, wiśnia
+Miejsca startu i postoju: lotnisko, bocznica, przystań, zajezdnia
+Ozdobne techniki plastyczne: mozaika, intarsja, kolaż, witraż
+Odgłosy wydawane przez koty: miauczenie, mruczenie, syczenie, fukanie
+
+Narządy zmysłów: oko, ucho, nos, język
+Główne kierunki geograficzne: północ, południe, wschód, zachód
+Części zapinające ubranie: guzik, zatrzask, haftka, suwak
+Formy słowa iść: idę, idziesz, idziemy, idziecie
+
+Materiały na zimowe ubrania: wełna, polar, flanela, puch
+Polskie miasta nad Wartą: Konin, Sieradz, Poznań, Oborniki
+Liczebniki oznaczające grupę osób: dwoje, troje, czworo, pięcioro
+Instrumenty smyczkowe: skrzypce, altówka, wiolonczela, kontrabas
+
+Ostre przyprawy: pieprz, chili, imbir, chrzan
+Rodzaje i składniki gleby: glina, czarnoziem, bielica, mada
+Dawne dodatki do ubrań: kryza, mufka, monokl, żabot
+Słowa z początkiem trz: trzeba, trzcina, trzask, trzewik
+
+Techniki ręcznego zdobienia tkanin: haft, batik, aplikacja, malowanie
+Obniżenia powierzchni terenu: dolina, kotlina, niecka, wąwóz
+Określenia grupy dwóch: para, dwójka, duet, dublet
+Dźwięki głosu człowieka: szept, gwizd, krzyk, śmiech
+
+Słodkie nadzienia do wypieków: powidła, marcepan, konfitura, marmolada
+Naturalne zjawiska świetlne: tęcza, błyskawica, zorza, halo
+Małe przyrządy do odmierzania: pipeta, menzurka, miarka, strzykawka
+Rymują się z dachem: strachem, zamachem, zapachem, rozmachem
+
+Pojemniki kuchenne: słój, cukiernica, solniczka, pieprzniczka
+Polskie regiony historyczne: Pomorze, Mazowsze, Wielkopolska, Małopolska
+Uczucia przy niepowodzeniu: żal, zawód, frustracja, rozgoryczenie
+Czasowniki z przedrostkiem wy: wylać, wykroić, wyskoczyć, wyjechać
+
+Instrumenty brzmiące dzięki piszczałkom: dudy, organy, fujarka, multanki
+Nazwy części liścia: blaszka, ogonek, nerw, nasada
+Białe produkty mleczne: mleko, maślanka, kefir, twaróg
+Słowa zakończone na eń: jeleń, jesień, cień, pień
+
+Bryły o płaskich ścianach: sześcian, graniastosłup, ostrosłup, ośmiościan
+Przenośne naczynia na wodę: bidon, bukłak, manierka, termos
+Rzeczy spotykane w teatrze: kurtyna, scena, widownia, kulisy
+Słowa zaczynające się na strz: strzałka, strzęp, strzecha, strzemię
+
+Zjawiska związane z mrozem: gołoledź, szadź, szron, zamieć
+Ozdoby na przyjęcie: balon, serpentyna, girlanda, konfetti
+Słowa z przedrostkiem bez: bezkres, bezruch, bezdroże, bezsenność
+Sprzęt do ważenia: waga, bezmian, odważnik, ciężarek
+
+Pierwiastki będące metalami: miedź, cynk, nikiel, glin
+Rodzaje pieczywa żytniego: razowiec, pumpernikiel, sitkowy, pytlowy
+Przedmioty na biurku kaligrafa: obsadka, stalówka, tusz, papier
+Rymują się ze słowem kosa: rosa, bosa, osa, włosa
+
+Polskie miasta nad Wisłą: Tczew, Płock, Warszawa, Kraków
+Elementy zestawu perkusyjnego: werbel, talerze, tomy, stopa
+Dawne sposoby utrwalania obrazu: dagerotyp, litografia, drzeworyt, fresk
+Słowa zakończone na yba: ryba, szyba, chyba, gdyba
+
+Występują na niebie nocą: gwiazdy, meteory, galaktyki, Księżyc
+Dodatki do kiszenia ogórków: koper, czosnek, chrzan, sól
+Typy szczypiec warsztatowych: kombinerki, obcęgi, kleszcze, cążki
+Wyrazy zaczynające się na źr: źródło, źrenica, źrebak, źródełko
+
+Elementy rachunku mnożenia: czynnik, iloczyn, mnożna, mnożnik
+Budynki na wystawy: galeria, muzeum, pawilon, oranżeria
+Dźwięki z urządzeń elektrycznych: buczenie, brzęczenie, piknięcie, terkot
+Rodzaje butów bez obcasa: trampki, klapki, baleriny, kalosze
+
+Niewielkie wzniesienia: wzgórze, pagórek, kopiec, górka
+Odcienie żółtego: cytrynowy, kanarkowy, słomkowy, musztardowy
+Elementy karoserii samochodu: zderzak, błotnik, maska, nadkole
+Słowa zaczynają się na grz: grzebień, grządka, grzbiet, grzałka
+
+Rzędy w zapisie dziesiętnym: jedności, dziesiątki, setki, tysiące
+Słowa oznaczające ruch w dół: zlatywać, schodzić, opadać, zsuwać
+Tkaniny na letnie ubrania: batyst, len, muślin, kreton
+Polskie tradycyjne sery: oscypek, bundz, bryndza, gołka
+
+Tradycyjne gry podwórkowe: berek, klasy, podchody, ciuciubabka
+Przymiotniki określające trójkąty: równoboczny, różnoboczny, prostokątny, rozwartokątny
+Akcesoria do spinania papieru: spinacz, zszywacz, zszywka, klips
+Słowa kończące się na eść: cześć, treść, nieść, pleść
+
+Przyrządy do obserwacji z daleka: luneta, lornetka, teleskop, peryskop
+Dania podawane na zimno: chłodnik, mizeria, galareta, surówka
+Sposoby przesunięcia przedmiotu: pchnąć, ciągnąć, przesunąć, przetoczyć
+Rymują się ze słowem żar: bar, dar, czar, gwar
+
+Nazwy gatunków śpiewanych utworów: kołysanka, pieśń, ballada, serenada
+Przybory do ręcznych pomiarów: metrówka, suwmiarka, mikrometr, przymiar
+Popularne polskie grzyby jadalne: podgrzybek, maślak, rydz, kurka
+Wyrazy zaczynające się na książ: książka, książeczka, książnica, książkowy
+
+Polskie kurorty nad Bałtykiem: Łeba, Jurata, Jastarnia, Dziwnów
+Akcesoria do pakowania prezentu: wstążka, kokarda, papier, torebka
+Czasowniki powolnego ruchu: sunąć, pełzać, dryfować, człapać
+Nazwy jasnych neutralnych barw: kremowy, beżowy, perłowy, śmietankowy
+
+Nazwy typów zębów: siekacze, kły, przedtrzonowe, trzonowe
+Rzeczy związane z drukiem: matryca, czcionka, toner, raster
+Festiwalowe występy na żywo: recital, koncert, spektakl, pokaz
+Rymują się ze słowem góra: chmura, rura, kura, dziura
+
+Owoce z dużą pestką: morela, nektarynka, śliwka, brzoskwinia
+Obiekty Układu Słonecznego: Słońce, kometa, planeta, asteroida
+Ręczne narzędzia z warsztatu: klucz, śrubokręt, dłuto, przecinak
+Dźwięki małych ptaków: ćwierkanie, szczebiot, świergot, trel
+
+Nabiał do smarowania pieczywa: masło, serek, twarożek, bryndza
+Miasta Górnego Śląska: Zabrze, Katowice, Chorzów, Bytom
+Rodzaje obrazów według tematu: pejzaż, portret, weduta, maryna
+Czasowniki z przedrostkiem nad: nadpisać, nadrukować, nadbudować, nadpłacić
+
+Jadalne części roślin: bulwa, liść, łodyga, korzeń
+Materiały na poszycia dachowe: blacha, dachówka, gont, łupek
+Ruchy wykonywane w tańcu: obrót, dostawienie, przytup, wykrok
+Rymują się z zegarem: pucharem, koszmarem, darem, towarem
+
+Wyposażenie starych pralni: tara, balia, magiel, wyżymaczka
+Nazwy kwiatów ogrodowych: dalia, piwonia, cynia, begonia
+Dźwięki słyszalne podczas burzy: dudnienie, grzmot, łomot, huk
+Liczby z końcówką naście: jedenaście, dwanaście, trzynaście, czternaście
+
+Barwy kojarzone z błękitem: lazurowy, turkusowy, szafirowy, chabrowy
+Metody obróbki drewna: struganie, heblowanie, wiercenie, szlifowanie
+Uczucia związane z rozdrażnieniem: irytacja, niechęć, złość, gniew
+Części polskiego stroju ludowego: zapaska, gorset, sukmana, kierpce
+
+Polskie jeziora mazurskie: Śniardwy, Mamry, Niegocin, Tałty
+Słowa z głoską dż: dżem, dżdżownica, dżungla, dżudo
+Narzędzia używane w zegarmistrzostwie: pęseta, lupa, oliwiarka, wkrętak
+Skutki bardzo obfitych opadów: podtopienia, kałuże, rozlewiska, błoto
+
+Instrumenty dęte blaszane: trąbka, puzon, tuba, waltornia
+Gry wymagające piłki: siatkówka, koszykówka, futbol, szczypiorniak
+Naczynia do obróbki cieplnej: rondel, garnek, wok, brytfanna
+Rymują się ze słowem kładka: gładka, siatka, kratka, matka
+
+Nazwy ciał niebieskich: gwiazda, księżyc, planeta, asteroida
+Ubrania wkładane przez głowę: koszulka, podkoszulek, golf, bezrękawnik
+Szkło użytkowe i ozdobne: witraż, klosz, fiolka, akwarium
+Wyrazy z przedrostkiem roz: rozpiąć, rozpleść, rozwinąć, rozsupłać
+
+Przyrządy do rozcierania składników: moździerz, rozcierak, tłuczek, makutra
+Polskie miasta uzdrowiskowe: Ciechocinek, Nałęczów, Szczawnica, Krynica
+Słowa oznaczające poruszenie emocjonalne: wzruszenie, przejęcie, ekstaza, uniesienie
+Wyrazy kończące się na om: dom, grom, złom, łom
+
+Warzywa z rodziny kapustnych: brokuł, kalafior, kalarepa, jarmuż
+Części ściennego zegara: wahadło, wskazówka, tarcza, sprężyna
+Polskie zabawy karnawałowe: maskarada, przebieranki, kulig, bal
+Nazwy znanych wielokątów: pięciokąt, sześciokąt, siedmiokąt, ośmiokąt
+
+Co obraca się wokół gwiazdy: Merkury, Saturn, Jowisz, Uran
+Organiczne składniki gleby: próchnica, korzonki, liście, torf
+Cechy wykonania utworu muzycznego: tempo, dynamika, artykulacja, frazowanie
+Słowa z przedrostkiem anty: antypoślizg, antybakteryjny, antywirus, antyseptyk
+
+Sposoby rozchodzenia się światła: odbicie, załamanie, dyfrakcja, rozproszenie
+Warszawskie dzielnice: Mokotów, Ochota, Ursynów, Wawer
+Wzory wyplatane lub tkane: krata, pepitka, jodełka, prążki
+Słowa z przedrostkiem przy: przybić, przykręcić, przypiąć, przykleić
+
+Wyposażenie klasy z tablicą: kreda, tablica, gąbka, ławka
+Rodzaje klasycznych rzeźb: popiersie, posąg, płaskorzeźba, figurka
+Nasiona roślin strączkowych: groch, fasola, soczewica, ciecierzyca
+Czasowniki namysłu: wątpić, zwlekać, dumać, rozważać
+
+Tworzywa do modelowania ręcznego: glina, plastelina, modelina, wosk
+Miasta na polskim Pomorzu: Słupsk, Koszalin, Lębork, Bytów
+Akcesoria do wypieku chleba: dzieża, koszyk, łopata, piec
+Czasowniki z przedrostkiem prze: przeskoczyć, przefrunąć, przemaszerować, przepłynąć
+
+Złociste metale i stopy: złoto, mosiądz, brąz, tombak
+Czasowniki opisujące śpiewanie: nucić, zanucić, podśpiewywać, zaśpiewać
+Obiekty na górskim szlaku: schronisko, drogowskaz, mostek, wiatrołom
+Wyrazy zakończone na ach: dach, piach, strach, gmach
+
+Przyrządy do pomiaru ciśnienia: barometr, manometr, ciśnieniomierz, wakuometr
+Gry z rakietą: tenis, squash, padel, badminton
+Dźwięki pochodzące od metalu: brzęk, dzwonienie, szczęk, pobrzękiwanie
+Ruch po powierzchni wody: płynąć, wiosłować, żeglować, kajakować
+
+Są częścią układu oddechowego: krtań, tchawica, oskrzele, płuco
+Potrawy z ubitych jajek: omlet, suflet, beza, biszkopt
+Sposoby zabezpieczenia drzwiczek: haczyk, rygiel, skobel, zasuwa
+Słowa zakończone na ód: lód, miód, ogród, chłód
+
+Warzywa korzeniowe: marchew, burak, pietruszka, pasternak
+Odcienie związane z fioletem: lawendowy, liliowy, wrzosowy, bakłażanowy
+Określenia wyglądu Księżyca: nów, pełnia, kwadra, sierp
+Opakowania używane w magazynie: skrzynka, beczka, karton, worek
+
+Części koła roweru: piasta, szprycha, obręcz, dętka
+Czasowniki ruchu ptaków: szybować, pikować, wzlatywać, frunąć
+Elementy tkaniny i przędzy: nić, włókno, osnowa, wątek
+Wyrazy oznaczające zachwyt: podziw, urzeczenie, entuzjazm, oczarowanie
+
+Jednostki miary płynów: litr, mililitr, decylitr, hektolitr
+Stolice z metrem: Warszawa, Paryż, Praga, Berlin
+Zabawki z drewna: bączek, jojo, klocki, grzechotka
+Rymują się ze słowem mina: lina, malina, glina, godzina
+
+Rodzaje odzieżowych zapięć: klamra, rzep, sprzączka, troczek
+Skale przestrzeni geograficznej: miasto, powiat, region, kraj
+Powierzchnie porośnięte trawą: murawa, trawnik, gazon, łąka
+Wyrazy zaczynające się na chr: chrobot, chronić, chrom, chrypka
+
+Kształty obiektów przestrzennych: kula, walec, stożek, sześcian
+Instrumenty z napiętą membraną: bęben, kotły, tamburyn, bongosy
+Wyroby uzyskiwane z mleka: twaróg, śmietana, jogurt, serwatka
+Podpory i podkładki: klin, wspornik, dystans, podkładka
+
+Nazwy naturalnych zbiorników wodnych: jezioro, morze, laguna, ocean
+Dawne sprzęty kuchenne: sagan, prodiż, dzieża, makutra
+Służą do oddzielania kawałków: sito, cedzak, durszlak, przesiewacz
+Rymują się ze słowem wrona: strona, zasłona, korona, osłona
+
+Naturalne procesy zmieniające skały: wietrzenie, erozja, kruszenie, osuwanie
+Instrumenty strunowe szarpane: harfa, lutnia, cytra, mandolina
+Tekstylia do nakrycia stołu: serweta, podkładka, obrus, bieżnik
+Słowa z przedrostkiem po: pobiec, popłynąć, pojechać, pospacerować
+
+Miejsca nauki i badań: uczelnia, obserwatorium, laboratorium, czytelnia
+Materiały na ciężkie zasłony: aksamit, welur, żakard, brokat
+Ręczne techniki robótek: szydełkowanie, szycie, tkanie, plecenie
+Czasowniki oznaczające rysowanie: szkicować, kreślić, konturować, bazgrać
+
+Polskie miasta nad Odrą: Opole, Brzeg, Oława, Wrocław
+Narzędzia używane przy lepieniu: wałek, wykrawacz, szpatułka, skrobak
+Lekkie wyroby z ciasta: beza, ptyś, ekler, wafel
+Słowa zaczynające się na psz: pszczoła, pszenny, pszenica, pszczelarz
+
+Nazwy ułamkowych części: połowa, ćwierć, setna, tysięczna
+Kwiaty cięte do bukietu: goździk, frezja, gerbera, eustoma
+Części utworu wokalnego: zwrotka, refren, wstęp, finał
+Zaczynają się na śl: ślad, ślina, ślimak, ślizg
+
+Miasta nad polską Bzurą: Łowicz, Sochaczew, Łęczyca, Ozorków
+Wyposażenie przy malowaniu ścian: wałek, pędzel, szpachelka, kuweta
+Zioła do kuchennych doniczek: bazylia, melisa, oregano, tymianek
+Czasowniki z przedrostkiem do: dołączyć, dopisać, dokleić, dokręcić
+
+Przymiotniki od kierunków geograficznych: zachodni, wschodni, północny, południowy
+Części telefonu stacjonarnego: słuchawka, tarcza, przewód, dzwonek
+Odgłosy leśnych ptaków: pohukiwanie, krakanie, kukanie, pukanie
+Kończą się na yk: język, kamyk, patyk, smyk
+
+Określenia mgły: mgiełka, zamglenie, opar, mgła
+Sceniczne formy muzyczne: opera, operetka, musical, balet
+Białe minerały i skały: kreda, gips, kaolin, kalcyt
+Słowa z przedrostkiem za: zasunąć, zakleić, zamknąć, zakryć
+
+Sztuki wykonywane na scenie: balet, opera, pantomima, musical
+Formy terenu wybrzeża: klif, plaża, wydma, mierzeja
+Składniki słodkich wypieków: cukier, mąka, kakao, wanilia
+Rymują się ze słowem rzeka: apteka, teka, opieka, czeka
+
+Elementy łączące w stolarstwie: kołek, wkręt, wczep, czop
+Proste sposoby przemieszczania przedmiotu: przenosić, przestawiać, przesuwać, przekładać
+Odgłosy sprzętu na kółkach: turkot, skrzypienie, łoskot, grzechot
+Ozdobne kwiaty na rabaty: szałwia, nagietek, petunia, astry
+
+Składniki powietrza w śladowych ilościach: krypton, ksenon, hel, metan
+Ruchy spotykane w tańcu: przytup, podskok, obrót, ukłon
+Elementy buta: obcas, podeszwa, cholewka, zapiętek
+Wyrazy zaczynające się na ps: psotnik, psikus, psina, pstry
+
+Techniki powielania grafiki: sitodruk, linoryt, miedzioryt, akwaforta
+Polskie miasta Dolnego Śląska: Karpacz, Kowary, Lubin, Legnica
+Nazwy podstawowych emocji: gniew, radość, wstręt, smutek
+Słowa kończące się na yta: pyta, wizyta, płyta, czyta
+
+Polskie potrawy śniadaniowe: jajecznica, owsianka, twarożek, kanapka
+Surowce na przewiewną odzież: len, bawełna, bambus, wiskoza
+Przybory do wysłania listu: koperta, znaczek, papier, długopis
+Rymują się ze słowem las: pas, gaz, czas, głaz
+
+Przyrządy do pomiaru pogody: termometr, barometr, anemometr, deszczomierz
+Miasta na polskich Mazurach: Giżycko, Mikołajki, Mrągowo, Ryn
+Grzyby o drzewnym siedlisku: boczniak, opieńka, hubiak, uszak
+Czasowniki z przedrostkiem na: narysować, napisać, namalować, naszkicować
+
+Głosy w klasycznym chórze: sopran, alt, tenor, bas
+Mrożone desery i półprodukty: lody, pierogi, frytki, sorbet
+Budowle gospodarcze na wsi: stodoła, obora, kurnik, spichlerz
+Nazwy dużych liczb: milion, miliard, bilion, trylion
+
+Materiały do budowy muru: cegła, pustak, bloczek, zaprawa
+Prace wykonane farbą: gwasz, akwarela, fresk, tempera
+Przykładowe składniki farszu: cebula, ser, bułka, natka
+Wyrazy z przedrostkiem ob: obwiązać, obkleić, obrysować, obłożyć
+
+Co widać po zachodzie: gwiazdozbiór, Księżyc, meteor, planeta
+Polskie kurorty w górach: Zakopane, Karpacz, Szczyrk, Wisła
+Oznaki zmęczenia po wysiłku: zadyszka, pot, osłabienie, ziewanie
+Słowa kończące się na ole: pole, przedszkole, swawole, niedole
+
+Instrumenty klawiszowe: pianino, fisharmonia, wirginał, klawikord
+Motywy w martwej naturze: kwiaty, owoce, warzywa, naczynia
+Materiały z odzysku: makulatura, stłuczka, ścinki, złom
+Pełne dziesiątki od dwudziestu: dwadzieścia, trzydzieści, czterdzieści, pięćdziesiąt
+
+Numerowane części książki: rozdział, strona, tom, część
+Odcienie brązu: kawowy, kasztanowy, kakaowy, czekoladowy
+Podstawowe narzędzia stolarskie: strug, dłuto, wiertło, piła
+Wyrazy naśladujące nagłe dźwięki: trzask, bach, bęc, plusk
+
+Liczebniki od dziesięciu wzwyż: dziesięć, jedenaście, siedemnaście, dziewiętnaście
+Desery jedzone łyżeczką: kisiel, budyń, mus, galaretka
+Bryły z okrągłym przekrojem: kula, walec, stożek, torus
+Słowa z przedrostkiem pod: podbiec, podskoczyć, podjechać, podfrunąć
+
+Zegar słoneczny i wskazania: wskazówka, cień, podziałka, tarcza
+Wydarzenia dla publiczności: wernisaż, premiera, recital, festiwal
+Przydomowe elementy zieleni: żywopłot, rabata, trawnik, klomb
+Rymują się ze słowem paczka: kaczka, taczka, praczka, śpiewaczka
+
+Ruch pod wpływem ciężaru: spadanie, osuwanie, opadanie, staczanie
+Letnie gry z rzucaniem: bule, ringo, frisbee, kubb
+Pojazdy na szynach: parowóz, drezyna, wagon, tramwaj
+Słodkie wypieki do podwieczorku: biszkopt, babka, drożdżówka, keks
+
+Skupiska domów i budynków: miasto, wieś, osada, przysiółek
+Narządy z układu pokarmowego: przełyk, żołądek, jelito, trzustka
+Prace przy porannej kawie: mielenie, parzenie, filtrowanie, spienianie
+Słowa zaczynające się na skrz: skrzynia, skrzydło, skrzat, skrzypce
+
+Podstawowe barwy druku: magenta, cyjan, żółć, czerń
+Tańce z Ameryki Łacińskiej: rumba, salsa, samba, merengue
+Dania z kaszą jako bazą: krupnik, kaszotto, jaglanka, gryczanka
+Słowa z przedrostkiem przed: przedpokój, przedwiośnie, przedmieście, przedświt
+
+Części układu krążenia: serce, aorta, żyła, tętnica
+Górskie miejscowości na Podhalu: Zakopane, Poronin, Kościelisko, Szaflary
+Przybory do ręcznego pisania: pióro, ołówek, długopis, cienkopis
+Słowa zaczynające się na świ: światło, świt, świder, świnka
+
+Wieloosobowe zespoły muzyczne: orkiestra, kapela, chór, bigband
+Tradycyjne słodkie wyroby smażone: faworek, pączek, racuch, oponka
+Materiały budowlane po wypaleniu: cegła, szamot, klinkier, ceramika
+Zaczynają się głoską j: jarzębina, jabłoń, jagoda, jaskier
+
+Co zawiera cebula roślinna: łuski, pąk, piętka, korzenie
+Środki transportu po wodzie: kajak, tratwa, żaglówka, prom
+Określenia używane przy pomiarach: pion, poziom, kąt, średnica
+Rymują się ze słowem motek: płotek, psotek, pieszczotek, stokrotek
+
+Miasta na Kaszubach: Kartuzy, Kościerzyna, Żukowo, Bytów
+Określenia głosów chóralnych: sopranowy, altowy, tenorowy, basowy
+Małe ilości jedzenia: kęs, gryz, okruszek, szczypta
+Słowa zakończone na acz: tkacz, gracz, tułacz, biegacz
+
+Sprzęt do przesiewania i odcedzania: cedzak, przesiewacz, durszlak, sączek
+Terminy dotyczące prostej geometrii: punkt, odcinek, prosta, półprosta
+Efekty robótek z włóczki: szalik, sweter, czapka, rękawiczka
+Słowa zaczynające się na trz: trzepak, trzmiel, trzpień, trzon
+
+Posadzki z surowców mineralnych: lastryko, terakota, gres, marmur
+Warzywa jedzone na surowo: ogórek, rzodkiewka, seler, papryka
+Instrumenty samobrzmiące: trójkąt, gong, kastaniety, ksylofon
+Rymują się ze słowem trawa: potrawa, zabawa, sława, sprawa
+
+Elementy rośliny w sadzonce: korzonek, listek, pęd, łodyżka
+Upominki z polskich wyjazdów: magnes, pocztówka, brelok, przypinka
+Wydania drukowane do czytania: broszura, gazeta, książka, tygodnik
+Wyrazy zaczynające się na zm: zmrok, zmiana, zmęczenie, zmarszczka
+
+Sposoby obróbki powierzchni metali: polerowanie, niklowanie, lakierowanie, piaskowanie
+Polskie miasta nad Bugiem: Włodawa, Terespol, Drohiczyn, Brok
+Gry karciane: makao, remik, tysiąc, kuku
+Słowa z początkiem śp: śpiew, śpiwór, śpioch, śpiący
+
+Przedmioty do znakowania stron: zakładka, wstążka, znaczek, naklejka
+Odmiany linii w geometrii: łamana, krzywa, prosta, falista
+Terminy z prób orkiestry: pulpit, batuta, strojenie, dyrygent
+Zaczynają się na szcz: szczaw, szczypior, szczudła, szczypce
+
+Elementy pracowni rzeźbiarskiej: dłuto, pobijak, glina, stelaż
+Łamigłówki na papierze: labirynt, sudoku, wykreślanka, krzyżówka
+Miejscowości nad polską Notecią: Ujście, Pakość, Nakło, Czarnków
+Rymują się ze słowem lata: łata, krata, szata, chata
+
+Części mechanicznego budzika: sprężyna, przekładnia, tarcza, wskazówka
+Przykłady różowych odcieni: łososiowy, amarantowy, malinowy, pudrowy
+Nadzienia wytrawnych pierogów: kapusta, soczewica, twaróg, szpinak
+Wyrazy z przedrostkiem u: upiec, ugotować, usmażyć, udusić
+
+Źródła ulicznych sygnałów dźwiękowych: klakson, dzwonek, syrena, gwizdek
+Grzyby z rurkami pod kapeluszem: borowik, podgrzybek, koźlarz, maślak
+Sprzęt do odmierzania czasu: minutnik, stoper, zegarek, klepsydra
+Rymują się ze słowem moda: woda, broda, uroda, pogoda
+
+Składniki do domowych kiszonek: ogórek, rzodkiew, kapusta, kalafior
+Materiały do ochrony paczek: tektura, styropian, folia, wełna
+Figury o symetrii osiowej: koło, prostokąt, romb, deltoid
+Czasowniki z przedrostkiem od: odsunąć, odstąpić, odskoczyć, odbiec
+
+Obszary górskie w Polsce: Beskidy, Sudety, Karpaty, Podhale
+Części ogrodowego ogrodzenia: siatka, przęsło, słupek, furtka
+Tendencje w malarstwie XX wieku: kubizm, fowizm, futuryzm, dadaizm
+Słowa z początkiem zwi: zwitek, zwierzak, zwiastun, zwis
+
+Ptaki przylatujące do karmnika: sikora, dzwoniec, gil, grubodziób
+Ceramika i szkło stołowe: porcelana, fajans, kamionka, kryształ
+Sprzęt do obsługi nagłośnienia: mikrofon, mikser, wzmacniacz, kolumna
+Rymują się ze słowem rogi: nogi, progi, drogi, stogi
+
+Kształty spotykane w naturze: spirala, helisa, fraktal, rozeta
+Sposoby noszenia pojemników: dźwigać, targać, taszczyć, nieść
+Dawne wyposażenie izby szkolnej: liczydło, piórnik, tabliczka, ławka
+Zwyczaje i wydarzenia sezonowe: dożynki, majówka, juwenalia, winobranie
+
+Zewnętrzne części drzewa: kora, gałąź, pień, korona
+Środki lokomocji na wodzie: barka, katamaran, motorówka, gondola
+Przyrządy kuchenne do rozdrabniania: tarka, blender, siekacz, rozdrabniacz
+Słowa z przedrostkiem współ: współautor, współlokator, współgospodarz, współtwórca
+
+Zjawiska świetlne w atmosferze: tęcza, zorza, halo, miraż
+Polskie kąpieliska nad Bałtykiem: Darłówko, Mrzeżyno, Rewal, Pobierowo
+Jasne kremowe odcienie: śmietankowy, waniliowy, lniany, piaskowy
+Czasowniki z przedrostkiem pod: podkreślić, podpisać, podrobić, podmalować
+
+Rośliny uprawiane dla ziarna: jęczmień, owies, proso, pszenica
+Dawne pojazdy konne: bryczka, powóz, landara, fiakier
+Przybory do rozdrabniania warzyw: tarka, szatkownica, mandolina, obieraczka
+Rymują się ze słowem sowa: mowa, głowa, podkowa, rozmowa
+
+Tłuste ryby morskie: śledź, makrela, sardynka, łosoś
+Określenia prac z igłą: mereżka, fastryga, obrębek, ścieg
+Czasowniki powolnego ruchu: człapać, dreptać, pełzać, stąpać
+Zaczynają się na krz: krzak, krzem, krzew, krzyżówka
+
+Polskie miary dawne: łokieć, sążeń, łut, garniec
+Składniki ciepłej kanapki: pieczywo, ser, pomidor, szynka
+Części fontanny: niecka, strumień, dysza, cokół
+Słowa z cząstką aero: aerodynamika, aerograf, aerobik, aerozol
+
+Techniki gry na skrzypcach: pizzicato, flażolet, glissando, staccato
+Ukształtowanie podłoża na mapie: nizina, wyżyna, równina, płaskowyż
+Odgłosy wydawane ustami: cmoknięcie, mlaśnięcie, prychnięcie, gwizd
+Rymują się ze słowem lód: miód, chłód, ogród, bród
+
+Ciemne surowce mineralne: obsydian, węgiel, grafit, bazalt
+Świętowanie w czasie karnawału: zapusty, ostatki, przebierańcy, maskarada
+Rośliny o kłujących pędach: róża, jeżyna, tarnina, agrest
+Słowa kończące się na oła: pszczoła, szkoła, czoła, koła
+
+Dawne urządzenia mierzące czas: klepsydra, gnomon, zegar, chronometr
+Pomoc przy wałkowaniu ciasta: wałek, stolnica, mata, podsypka
+Główne grupy instrumentów: strunowe, dęte, perkusyjne, elektroniczne
+Wyrazy z przedrostkiem za: zawinąć, zawiązać, zacerować, zaszyć
+
+Nazwy gleb mineralnych: bielica, rędzina, mada, czarnoziem
+Przedmioty na sztaludze: płótno, blejtram, obraz, deska
+Naczynia i sztućce na piknik: menażka, kubek, łyżka, widelec
+Czasowniki z przedrostkiem przy: przybiec, przypłynąć, przyfrunąć, przyjść
+
+Sprzęt do parzenia herbaty: czajniczek, imbryk, zaparzacz, samowar
+Rzeki Pomorza Środkowego: Rega, Parsęta, Wieprza, Słupia
+Pojęcia z akustyki: głośność, natężenie, częstotliwość, pogłos
+Rymują się ze słowem beczka: teczka, rzeczka, kreseczka, pszczółeczka
+
+Wiatry i ruch powietrza: powiew, bryza, podmuch, przeciąg
+Części maszyny do szycia: stopka, chwytacz, bębenek, igielnica
+Reakcje na zaskoczenie: zdumienie, zdziwienie, osłupienie, zaskoczenie
+Popularne nadzienia do pączków: marmolada, powidła, budyń, dżem
+
+Wielkopolskie miasta powiatowe: Kalisz, Leszno, Pleszew, Turek
+Części koła samochodowego: felga, opona, wentyl, kołpak
+Sposoby utrwalania napisu: druk, grawerowanie, tłoczenie, wypalanie
+Wyrazy naśladujące uderzenie: stuk, puk, łup, łomot
+
+Części krzesła: oparcie, siedzisko, noga, podłokietnik
+Ziarna dla ptaków: proso, słonecznik, owies, rzepak
+Chłodzenie żywności przed lodówkami: lodownia, piwnica, śnieg, lód
+Słowa kończące się na ełko: pudełko, szkiełko, siodełko, krzesełko
+
+Dźwięki z warsztatu: stukot, szuranie, świst, zgrzyt
+Chłodne odcienie barw: granatowy, lodowy, kobaltowy, lazurowy
+Przybory do picia na wynos: słomka, kubek, bidon, termos
+Motyle spotykane w Polsce: paź, latolistek, rusałka, modraszek
+
+Przykłady stadiów rozwoju owada: jajo, larwa, poczwarka, imago
+Sprzęty na placu zabaw: huśtawka, karuzela, zjeżdżalnia, piaskownica
+Przybory do formowania krawędzi: strug, pilnik, dłuto, szlifierka
+Wyrazy zaczynające się na pół: północ, półmrok, półsen, półmetek
+
+Terminy związane z kinem: seans, zwiastun, projekcja, ekranizacja
+Ruch w górę: podlatywać, wzlatywać, wstępować, podskakiwać
+Drzewa uprawiane w sadzie: jabłoń, grusza, śliwa, czereśnia
+Słowa zaczynające się od na: nawóz, nazwa, napis, nagranie
+
+Aromatyczne przyprawy korzenne: cynamon, kardamon, goździki, anyż
+Części żaglówki: maszt, bom, ster, fok
+Terminy odlewnicze: forma, matryca, model, wlew
+Rymują się ze słowem rura: góra, chmura, kura, dziura
+
+Włoskie określenia tempa: largo, andante, allegro, presto
+Polskie miasta nad Sanem: Sanok, Przemyśl, Jarosław, Leżajsk
+Materiały izolacyjne w domu: korek, styropian, wełna, celuloza
+Wyrazy z przedrostkiem między: międzyczas, międzywojnie, międzygórze, międzyrzecze
+
+Elementy budowy owocu: skórka, miąższ, pestka, szypułka
+Służą do zamknięcia opakowań: taśma, klej, zszywka, plomba
+Odcienie kojarzone z niebem: błękit, lazur, ultramaryna, granat
+Jedyna samogłoska to a: las, dach, sad, mak
+
+Wyposażenie pracowni ceramicznej: piec, koło, angoba, szkliwo
+Nazwy wrażeń na podniebieniu: słodycz, gorycz, kwaśność, słoność
+Odgłosy w czasie snu: sapanie, pochrapywanie, posapywanie, chrapanie
+Słowa kończące się na ur: mur, sznur, żur, kaptur
+
+Płazy żyjące w Polsce: traszka, ropucha, kumak, salamandra
+Ruchy wykonywane w tańcu: przytup, podskok, obrót, wymach
+Wzory powierzchni na naczyniach: grochy, paski, fale, kratka
+Przyrostek isko w rzeczownikach: kartoflisko, ściernisko, wrzosowisko, ognisko
+
+Przybory do wymieszania ciasta: trzepaczka, łopatka, mikser, łyżka
+Przymiotnikowe nazwy linii: prosta, krzywa, łamana, zygzakowata
+Polskie miasta nad ujściami rzek: Ustka, Darłowo, Łeba, Dziwnów
+Wyrazy z przedrostkiem w: włożyć, wkręcić, wcisnąć, wsunąć
+
+Woda płynąca w terenie: potok, kaskada, strumień, rzeka
+Drzewa o skrzydlatych owocach: klon, jesion, wiąz, brzoza
+Przedmioty spinające i mocujące: spinka, klips, klamerka, zatrzask
+Rymują się ze słowem karta: warta, otwarta, uparta, podarta
+
+Tradycyjne potrawy z burakami: barszcz, ćwikła, chłodnik, buraczki
+Owoce z ciepłych krajów: figa, daktyl, mango, granat
+Techniki pracy z farbą: lawowanie, laserunek, impast, tapowanie
+Słowa z przedrostkiem za: zaszumieć, zagwizdać, zabrzęczeć, zadudnić
+
+Widoczne części dłoni: kciuk, palec, paznokieć, knykieć
+Miasta na polskim Podkarpaciu: Jasło, Krosno, Dębica, Rzeszów
+Terminy związane z elektrycznością: prąd, napięcie, opór, ładunek
+Nazwy zakończone na orek: worek, korek, wtorek, gąsiorek
+
+Malarstwo na wielkich powierzchniach: mural, fresk, polichromia, panorama
+Kształty pokrojonych warzyw: kostka, plasterki, słupki, talarki
+Dźwięki wydawane ustami: nawoływanie, okrzyk, gwizd, szept
+Czasowniki z przedrostkiem prze: przeczytać, przeglądać, przejrzeć, przestudiować
+
+Słowa związane z wulkanem: lawa, krater, magma, komin
+Naczynia ze szkła: słoik, wazon, karafka, butelka
+Ruchy podczas tańca: ukłon, przysiad, obrót, wykrok
+Rymują się ze słowem krowa: sowa, mowa, głowa, podkowa
+
+Naczynia z dawnej kuchni: makutra, dzieża, sagan, gąsior
+Punkty na szlaku górskim: przełęcz, wierzchołek, grań, schronisko
+Powolne ruchy zwierząt: trucht, stęp, pełzanie, człapanie
+Zaczynają się na pł: płot, płatek, płytka, płuco
+
+Części instalacji domowego oświetlenia: włącznik, żarówka, oprawka, przewód
+Ozdoby na ludowych strojach: tasiemka, haft, cekin, koralik
+Instrumenty z przyciskami: akordeon, harmonia, bandoneon, koncertyna
+Rymują się ze słowem mak: rak, znak, ptak, szlak
+
+Odmiany kamieni szlachetnych: rubin, szafir, szmaragd, topaz
+Nakrycia głowy na słońce: panama, kapelusz, daszek, chustka
+Maszyny do prac polowych: kombajn, ciągnik, przyczepa, siewnik
+Wyrazy kończące się na ół: stół, dół, wół, zespół
+
+Aromaty używane w słodyczach: wanilia, kakao, cynamon, kardamon
+Rzeki przepływające przez Pomorze: Radunia, Łeba, Reda, Wda
+Przybory do czytania wieczorem: lampka, okulary, zakładka, podpórka
+Czasowniki z przedrostkiem od: odlać, odsypać, odmierzyć, odważyć
+
+Radio i jego części: antena, membrana, gałka, obudowa
+Cienkie materiały do opakowań: folia, pergamin, celofan, papier
+Uczucia związane z oczekiwaniem: niepewność, nadzieja, ciekawość, ekscytacja
+Zaczynają się na gł: głaz, głóg, głoska, głębia
+
+Głębokie naczynia stołowe: miska, waza, bulionówka, czarka
+Gleby na terenach podmokłych: torfowa, murszowa, bagienna, glejowa
+Dawne sprzęty gospodarstw wiejskich: cep, żarna, sierp, kosa
+Rymują się ze słowem smok: krok, skok, tłok, obłok
+
+Miejsca koncertów plenerowych: amfiteatr, muszla, estrada, scena
+Liczebniki główne poniżej pięciu: jeden, dwa, trzy, cztery
+Sprzęt do nagrywania głosu: dyktafon, telefon, mikrofon, rejestrator
+Zaczynają się na chrzą: chrząszcz, chrząstka, chrząkać, chrząknięcie
+
+Podstawowe elementy mapy: skala, legenda, siatka, tytuł
+Owocowe przetwory w słoikach: dżem, konfitura, powidła, marmolada
+Nazwy naczyń dawnej zastawy: czara, puchar, dzban, misa
+Słowa z przedrostkiem nie: niezgoda, nieład, niepokój, niewygoda
+
+Minerały w kolekcji: agat, ametyst, kwarc, turmalin
+Zespoły według liczby wykonawców: duet, trio, kwartet, kwintet
+Przybory do rysowania technicznego: krzywik, rapitograf, ekierka, cyrkiel
+Rymują się ze słowem otwarty: uparty, karty, żarty, warty
+
+Odczucia związane z temperaturą: chłód, mróz, upał, gorąc
+Instrumenty z drewnianymi płytkami: ksylofon, marimba, balafon, gambang
+Różne pojemniki na kwiaty: donica, osłonka, gazon, wazon
+Wyrazy z przedrostkiem bez: bezwład, bezmiar, bezdech, bezład
+
+Przysmaki z polskich stoisk: gofr, precel, obwarzanek, cebularz
+Polskie miasta przy granicy: Zgorzelec, Cieszyn, Terespol, Gubin
+Widoczne części góry: szczyt, stok, zbocze, podnóże
+Słowa kończące się na uch: duch, ruch, zuch, słuch
+
+Małe urządzenia na baterie: latarka, pilot, kalkulator, krokomierz
+Nazwy fasadowych elementów architektury: gzyms, pilaster, portal, attyka
+Stawy i kości nogi: biodro, rzepka, piszczel, kolano
+Słowa kończące się na aza: waza, baza, gaza, skaza
+
+Przybory do ręcznego haftu: tamborek, igła, mulina, kanwa
+Formy osadnictwa w Polsce: metropolia, miasteczko, wieś, osada
+Nazwy stanów zobojętnienia: apatia, beznamiętność, zobojętnienie, obojętność
+Zaczynają się na sre: srebro, srebrnik, srebrzysty, srebrzyć
+
+Małe okrągłe przedmioty: moneta, żeton, kapsel, podkładka
+Nazwy efektów akustycznych: echo, pogłos, dudnienie, rezonans
+Metody przyrządzania potraw: gotowanie, pieczenie, duszenie, smażenie
+Czasowniki od nazw kolorów: bieleć, czernieć, czerwienieć, szarzeć
+
+Miasta nad polskim Bałtykiem: Hel, Łeba, Ustka, Władysławowo
+Drobne owoce leśne: poziomka, jagoda, malina, jeżyna
+Instrumenty z metalowymi płytkami: metalofon, wibrafon, dzwonki, czelesta
+Rymują się ze słowem fala: sala, skala, szala, ocala
+
+Powierzchnie do rysowania kredą: tablica, chodnik, asfalt, beton
+Zupy podawane z makaronem: rosół, pomidorowa, grzybowa, mleczna
+Typowe akcesoria do drzeworytu: deska, dłutko, wałek, farba
+Słowa zaczynające się na bły: błysk, błyszczeć, błyskotka, błyskawica
+
+Elementy ubioru na deszcz: peleryna, kalosze, sztormiak, kaptur
+Materiały do odzysku w sortowni: aluminium, makulatura, szkło, plastik
+Nazwy dźwięków na po: pomruk, poszum, pogłos, pobrzęk
+Słowa zakończone na et: flet, balet, beret, kotlet
+
+Przyprawy o wyglądzie nasion: kminek, gorczyca, koper, kolendra
+Formy geometryczne w ornamentach: rozeta, meander, spirala, zygzak
+Miejsca przystosowane do występów: estrada, amfiteatr, scena, teatr
+Czasowniki oznaczające szybkie odejście: umknąć, czmychnąć, pomknąć, wybiec
+
+Polskie rzeki wpływające do Wisły: Dunajec, San, Bzura, Pilica
+Jednostki krótsze od godziny: minuta, sekunda, milisekunda, mikrosekunda
+Zwyczajne materiały na naczynia: szkło, stal, porcelana, kamionka
+Słowa zaczynające się na ob: obszar, obraz, obrót, obłok
+
+Części mechanicznej wagi: szalka, ramię, podziałka, odważnik
+Trawy o kłosach: żyto, jęczmień, pszenica, perz
+Odgłosy kojarzone z końmi: rżenie, parskanie, stukot, tętent
+Rymują się ze słowem kłos: nos, los, stos, głos
+
+Liczebniki pełnych setek: sto, dwieście, trzysta, czterysta
+Akcenty dekoracyjne na ceramice: relief, szkliwo, angoba, złocenie
+Uzdrowiska z dopiskiem Zdrój: Kudowa, Duszniki, Polanica, Rabka
+Słowa z literą ń: bańka, słońce, łańcuszek, tańce
+
+Akcesoria do gry w tenisa: rakieta, piłka, siatka, owijka
+Rodzaje stołowego pieczywa: bułka, chleb, chałka, paluch
+Doznania przy nowych wyzwaniach: trema, obawa, ciekawość, ekscytacja
+Słowa z podwójnym n: panna, rynna, fontanna, wanna
+
+Ozdoby z papieru na zabawę: girlanda, serpentyna, konfetti, rozeta
+Jednostki długości poza układem metrycznym: cal, stopa, jard, mila
+Tkaniny o ażurowej strukturze: koronka, siatka, tiul, gaza
+Nazwy wybranych ssaków morskich: foka, morświn, delfin, płetwal
+
+Płaskie figury o wielu bokach: pięciokąt, dziesięciokąt, sześciokąt, ośmiokąt
+Odgłosy jedzenia i picia: chrupanie, mlaskanie, siorbanie, przełykanie
+Miejsca czerpania surowców: kopalnia, żwirownia, kamieniołom, glinianka
+Słowa zaczynające się na trz: trzoda, trzmielina, trzewia, trzepać
+
+Miasta województwa kujawsko-pomorskiego: Bydgoszcz, Tuchola, Grudziądz, Koronowo
+Dodatki do naleśników na słodko: twaróg, konfitura, banan, kakao
+Przyrządy do wykonywania obliczeń: abakus, kalkulator, liczydło, suwak
+Czasowniki z przedrostkiem wz: wzrosnąć, wzlecieć, wznieść, wzburzyć
+
+Ciemne odcienie zieleni: butelkowy, leśny, szmaragdowy, jodłowy
+Gatunki muzyki tanecznej: disco, techno, house, trance
+Ręczne narzędzia z ostrzem: strug, sierp, nóż, dłuto
+Rymują się ze słowem czapka: łapka, klapka, mapka, kanapka
+
+Składniki podłoża do kwiatów: keramzyt, perlit, torf, piasek
+Podstawowe części lampy: klosz, oprawka, przewód, żarówka
+Sposoby poruszania się bez chodzenia: skakać, jechać, płynąć, lecieć
+Słowa kończące się na otka: ulotka, stokrotka, kotka, plotka
+
+Części mechanizmu pianina: klawisz, młoteczek, tłumik, dźwignia
+Miejscowości na polskim wybrzeżu: Frombork, Tolkmicko, Rewa, Rewal
+Wyposażenie ulicznego kiermaszu: kram, stragan, markiza, lada
+Rymują się ze słowem mapa: kanapa, łapa, klapa, kapa
+
+Pieczywo posypywane makiem: obwarzanek, bajgiel, precel, chałka
+Kształty z obwodem kolistym: okrąg, pierścień, obręcz, aureola
+Końcówki narzędzi obrotowych: wiertło, otwornica, pogłębiacz, frez
+Czasowniki oznaczające krótkie spojrzenie: zerknąć, spojrzeć, popatrzeć, zajrzeć
+
+Napoje podawane na ciepło: kakao, herbata, kawa, napar
+Nazwy podłużnych wgłębień: rowek, wpust, żłobek, nacięcie
+Układanki z gotowych elementów: tangram, puzzle, mozaika, pentomino
+Czasowniki pochodzące od dźwięków: brzęczeć, skrzypieć, szumieć, stukać
+
+Gatunki polskiej muzyki wiejskiej: oberek, mazurek, polka, kujawiak
+Części dawnego warsztatu tkackiego: czółenko, osnowa, wątek, płochy
+Owoce o jadalnym miąższu: awokado, melon, gruszka, brzoskwinia
+Rymują się ze słowem koza: brzoza, proza, groza, diagnoza
+
+Materiały na zimowe dodatki: filc, polar, wełna, futerko
+Polskie dopływy Odry: Warta, Oława, Stobrawa, Osobłoga
+Odgłosy drzew na wietrze: szmer, szelest, szum, skrzypienie
+Słowa zaczynające się na dł: dłoń, długopis, dłubać, dławić
+
+Nieduże naczynia do picia: filiżanka, kubeczek, czarka, szklaneczka
+Efekty krótkotrwałego światła: błysk, rozbłysk, migotanie, iskrzenie
+Sposoby ruszania się w miejscu: tańczyć, podrygiwać, kołysać, podskakiwać
+Słowa z przedrostkiem prze: przestawić, przełożyć, przesunąć, przekręcić
+
+Zwierzęta aktywne także nocą: puszczyk, nocek, kuna, jeż
+Polskie miasta uzdrowiskowe: Krynica, Rabka, Iwonicz, Ciechocinek
+Elementy kanapowego zestawu: oparcie, poducha, podłokietnik, szezlong
+Rymują się ze słowem beczka: świeczka, deseczka, miseczka, porzeczka
+
+Instrumenty z ustnikiem wargowym: trąbka, puzon, tuba, eufonium
+Akcesoria potrzebne do żeglowania: liny, knaga, żagiel, kabestan
+Żywe emocje przy sporze: złość, irytacja, oburzenie, gniew
+Słowa kończące się na ura: brawura, procedura, faktura, struktura
+
+Nazwy małych cieków wodnych: strużka, strumyk, potok, struga
+Części ręcznego młynka: korbka, żarno, pokrętło, zasobnik
+Wyroby z plecionej wikliny: kosz, tacka, kuferek, osłonka
+Wyrazy zakończone na arnia: piekarnia, drukarnia, malarnia, kawiarnia
+
+Budowle umożliwiające przejazd: wiadukt, estakada, tunel, most
+Barwy kojarzone z jesienią: rdzawy, ochrowy, miedziany, bursztynowy
+Sylaby ze śpiewanej gamy: do, re, fa, sol
+Czasowniki opisujące wędrówkę: wędrować, maszerować, spacerować, przemierzać
+
+Części lodówki z zamrażalnikiem: półka, szuflada, termostat, uszczelka
+Proste techniki z gliną: lepienie, żłobienie, toczenie, szkliwienie
+Kluski gotowane w wodzie: kopytka, pyzy, knedle, leniwe
+Słowa zaczynające się na gw: gwóźdź, gwiazda, gwizdek, gwarek
+
+Polskie miasta nad Narwią: Łomża, Ostrołęka, Pułtusk, Tykocin
+Instrumenty o stukającym brzmieniu: kastaniety, klawesy, terkotka, grzechotka
+Małe elementy do napraw: śruba, tulejka, nakrętka, nit
+Wyrazy zaczynające się na pod: poddasze, podłoga, podziemie, podcień
+
+Tańce w żywym tempie: polka, oberek, galop, twist
+Dawne szklane pojemniki: flakon, ampułka, fiolka, słój
+Przybory do szkolnej geometrii: cyrkiel, kątomierz, linijka, taśma
+Rymują się ze słowem lawa: ława, trawa, kawa, zabawa
+
+Papierowe formy sztuki: origami, wycinanka, wydzieranka, kolaż
+Ciepłe potrawy z serem: zapiekanka, fondue, pizza, quesadilla
+Elementy geograficzne mapy Polski: półwysep, zatoka, pojezierze, nizina
+Zaczynają się na czk: czkawka, czkać, czknąć, czkanie
+
+Rzeczy robione na kole: misa, dzbanek, doniczka, kubek
+Rodzaje fal w fizyce: radiowe, świetlne, dźwiękowe, sejsmiczne
+Czasowniki opisujące dźwiganie: unieść, dźwignąć, dźwigać, taszczyć
+Słowa z przedrostkiem nie: nieprawda, niewiara, niepewność, nieufność
+
+Tradycyjne polskie dania mączne: łazanki, pierogi, kopytka, racuchy
+Elementy składu farby: pigment, spoiwo, rozpuszczalnik, wypełniacz
+Narzędzia do grabienia i zamiatania: grabie, miotła, szczotka, zmiotka
+Rymują się ze słowem dzień: cień, pień, sień, leń
+
+Widoczne części ciała koguta: grzebień, ogon, dziób, skrzydło
+Reakcje widowni słyszane w teatrze: śmiech, brawa, oklaski, wiwat
+Czasowniki o trudnym marszu: brnąć, grzęznąć, kluczyć, człapać
+Handlowe stoiska i wyposażenie: kram, budka, kiosk, lada
+
+Nazwy form wykresów: liniowy, słupkowy, kołowy, punktowy
+Kwiaty uprawiane dla zapachu: maciejka, lewkonia, piwonia, lawenda
+Ludowe wyroby ze słomy: koszyk, mata, kapelusz, pająk
+Zaczynają się na śc: ściana, ścieżka, ścieg, ścianka
+
+Słowa kojarzone z lodowcem: morena, szczelina, firn, topnienie
+Obsady od jednego wykonawcy: solo, duet, trio, kwartet
+Produkty do odnawiania mebli: lakier, bejca, szpachla, wosk
+Rymują się ze słowem płatki: kwiatki, gratki, klatki, siatki
+
+Naczynia do transportu płynów: bańka, beczka, cysterna, kanister
+Polskie ośrodki nad jeziorami: Ełk, Giżycko, Augustów, Ostróda
+Rośliny typowe dla lasu sosnowego: sosna, borówka, wrzos, jałowiec
+Słowa kończące się na on: dzwon, balon, salon, żeton
+
+Odcienie koloru pomarańczowego: morelowy, brzoskwiniowy, dyniowy, mandarynkowy
+Wypieki z polskich cukierni: kremówka, wuzetka, napoleonka, rurka
+Części otwieranego okna: rama, skrzydło, zawias, klamka
+Czasowniki związane z powrotem: wrócić, zawrócić, powrócić, wracać

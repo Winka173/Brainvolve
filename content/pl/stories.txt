@@ -1,0 +1,255 @@
+# Na pierwszych zajęciach
+> Do pracowni ceramicznej Basia przyniosła fartuch w kratkę.
+> Instruktorka położyła przed nią drewniany wałek.
+> Po zajęciach Basia postawiła na półce miseczkę z karbowanym brzegiem.
+? Jaki fartuch przyniosła Basia? | fartuch w kratkę | fartuch w kropki; fartuch w paski; gładki fartuch
+? Co instruktorka położyła przed Basią? | drewniany wałek | metalową foremkę; gąbkę; pędzel
+? Co Basia zostawiła na półce? | miseczkę z karbowanym brzegiem | wazon z wąską szyjką; kubek z uchem; talerz z gładkim brzegiem
+
+# Przesyłka od cioci
+> Kurier wręczył Hubertowi płaskie pudełko.
+> Pod pokrywką leżał album w płóciennej oprawie.
+> Ze środka albumu wysunęła się fotografia stawu.
+? Co kurier wręczył Hubertowi? | płaskie pudełko | dużą kopertę; okrągłą puszkę; płócienną torbę
+? Co Hubert znalazł pod pokrywką? | album w płóciennej oprawie | książkę kucharską; notes w skórzanej oprawie; kalendarz biurkowy
+? Co wysunęło się ze środka albumu? | fotografia stawu | kartka z przepisem; zasuszony liść; bilet do kina
+
+# Przystanek za mostem
+> Na przystanku za mostem Hania odczytała z rozkładu godzinę 10.20.
+> Pod wiatą wisiał plakat z rysunkiem bociana.
+> Kiedy wreszcie podjechał autobus, jego przednie drzwi otworzyły się z cichym sykiem.
+? Jaką godzinę odczytała Hania? | 10.20 | 10.10; 10.40; 11.20
+? Co wisiało pod wiatą? | plakat z rysunkiem bociana | mapa miasta; zdjęcie mostu; ogłoszenie o targu
+? Jaki dźwięk towarzyszył otwarciu drzwi? | cichym sykiem | głośnym trzaskiem; krótkim dzwonkiem; metalicznym zgrzytem
+
+# Druga półka
+> Podczas porządków w spiżarni Mirek znalazł woreczek z goździkami.
+> Na drugiej półce przesunął na bok pustą puszkę po herbacie.
+> Za puszką stał słoik z etykietą z zeszłego maja.
+? Co znalazł Mirek podczas porządków? | woreczek z goździkami | paczkę cynamonu; torebkę pieprzu; pudełko z wanilią
+? Co Mirek przesunął na drugiej półce? | pustą puszkę po herbacie | koszyk z cebulą; karton po mleku; pudełko z ryżem
+? Co stało za puszką? | słoik z etykietą z zeszłego maja | butelka z syropem; worek z mąką; szklanka z nakrętkami
+
+# Mgła na ścieżce
+> Przy rozwidleniu w lesie Zofia zauważyła zielony znak na sośnie.
+> Po kilkunastu krokach zobaczyła w poprzek ścieżki kładkę z desek.
+> Po drugiej stronie kładki usłyszała stukot dzięcioła.
+? Co Zofia zauważyła na sośnie? | zielony znak | żółtą strzałkę; czerwoną kropkę; biały kwadrat
+? Co Zofia zobaczyła w poprzek ścieżki? | kładkę z desek | kamienny mostek; metalową kratę; niski płotek
+? Co Zofia usłyszała po przejściu na drugą stronę? | stukot dzięcioła | szelest trawy; szum strumienia; odgłos kroków
+
+# Ostatnie spojrzenie w lustro
+> Do białej koszuli Jarek przypiął broszkę w kształcie liścia.
+> Przed lustrem zauważył nitkę przy mankiecie.
+> Schował do kieszeni małe nożyczki, żeby oddać je po drodze sąsiadce.
+? Co Jarek przypiął do koszuli? | broszkę w kształcie liścia | odznakę z numerem; srebrną spinkę; wstążkę
+? Co Jarek zauważył przy mankiecie? | nitkę | guzik; plamę; dziurkę
+? Co Jarek schował do kieszeni? | małe nożyczki | naparstek; grzebień; paczkę chusteczek
+
+# Próba przed występem
+> Na stojaku przed Olą leżał zeszyt z nutami.
+> Dyrygentka poprosiła, żeby zagrać od miejsca oznaczonego cyfrą osiem.
+> Gdy przebrzmiały ostatnie dźwięki, Ola usłyszała oklaski z korytarza.
+? Co leżało na stojaku Oli? | zeszyt z nutami | kartka z planem sali; program koncertu; podręcznik
+? Jaka cyfra oznaczała miejsce rozpoczęcia gry? | osiem | dwa; cztery; sześć
+? Co Ola usłyszała po zakończeniu gry? | oklaski z korytarza | dzwonek z holu; głos z głośnika; szuranie krzeseł
+
+# Własny zapas
+> Alicja kupiła na targu koszyk śliwek.
+> W domu ustawiła na blacie sześć małych słoików.
+> Kiedy dżem ostygł, na wieczkach przykleiła żółte naklejki.
+? Co Alicja kupiła na targu? | koszyk śliwek | woreczek gruszek; tackę malin; skrzynkę moreli
+? Ile słoików Alicja ustawiła na blacie? | sześć | cztery; pięć; osiem
+? Co Alicja przykleiła na wieczkach? | żółte naklejki | czerwone kółka; paski papieru w kratkę; białe serduszka
+
+# Stary zegar
+> Przy zdejmowaniu zegara ze ściany Paweł znalazł za nim złożony paragon.
+> Z szuflady biurka wyjął zapasową baterię.
+> Po wymianie baterii ustawił wskazówki na kwadrans po drugiej.
+? Co Paweł znalazł za zegarem? | złożony paragon | stary list; wizytówkę; fotografię
+? Co Paweł wyjął z szuflady? | zapasową baterię | śrubokręt; taśmę mierniczą; zapasowy haczyk
+? Jaką godzinę ustawił Paweł? | kwadrans po drugiej | wpół do drugiej; kwadrans po pierwszej; za kwadrans druga
+
+# Torba na plażę
+> Do torby na plażę Ewa zapakowała ręcznik w paski.
+> Na wydmie znalazła miejsce w cieniu drewnianej osłony.
+> Po spacerze wzdłuż brzegu przyniosła jeden płaski kamyk.
+? Co Ewa zapakowała do torby? | ręcznik w paski | koc w kratę; zieloną matę; biały szlafrok
+? W cieniu czego usiadła Ewa? | drewnianej osłony | płóciennego daszku; sosny; dużego parasola
+? Co Ewa przyniosła ze spaceru? | jeden płaski kamyk | małą białą muszlę; dwa kawałki drewna; nadmorską trawę
+
+# Doniczka na kuchennym oknie
+> Marcel przesadził rozmaryn do glinianej doniczki.
+> Przy przesadzaniu wsypał na dno garść drobnych kamyków.
+> Pod gotową doniczkę podsunął niebieski spodek.
+? Jakiej doniczki użył Marcel? | glinianej doniczki | stalowej doniczki; szklanej doniczki; plastikowej doniczki
+? Co Marcel wsypał na dno? | garść drobnych kamyków | łyżkę piasku; garść kory; kilka łupin orzecha
+? Co Marcel podsunął pod doniczkę? | niebieski spodek | zieloną tackę; drewnianą deskę; białą miseczkę
+
+# Książka z zakładką
+> Na regale z książkami do wymiany Lena wypatrzyła zbiór legend.
+> Między stronami zobaczyła zakładkę z czerwonej wstążki.
+> Przed wyjściem położyła na regale własny atlas chmur.
+? Co Lena wypatrzyła na regale? | zbiór legend | książkę z przepisami; poradnik ogrodniczy; słownik wyrazów
+? Co Lena zobaczyła między stronami? | zakładkę z czerwonej wstążki | rachunek z księgarni; kawałek niebieskiego sznurka; kartkę w kratę
+? Co Lena zostawiła w zamian? | własny atlas chmur | przewodnik po lesie; tomik wierszy; album zdjęć gór
+
+# Próba nowego przepisu
+> Do miski z ciastem Grzegorz dodał startą skórkę cytryny.
+> Z szafki wyciągnął formę w kształcie serca.
+> Gotowe ciasto posypał cukrem pudrem.
+? Co Grzegorz dodał do ciasta? | startą skórkę cytryny | mielony cynamon; otartą skórkę pomarańczy; garść rodzynek
+? Jaką formę wyciągnął Grzegorz? | formę w kształcie serca | formę w kształcie gwiazdy; prostokątną formę; małą tortownicę
+? Czym Grzegorz posypał gotowe ciasto? | cukrem pudrem | płatkami migdałów; kakao; sezamem
+
+# Przed deszczem
+> Ze swojego okna Kamila zobaczyła ciemne chmury nad blokami.
+> Z balkonu zabrała do środka poduszkę z frędzlami.
+> Kiedy zamknęła drzwi balkonowe, na szybie pojawiły się pierwsze krople.
+? Co Kamila zobaczyła nad blokami? | ciemne chmury | jasną tęczę; smugę za samolotem; klucz gęsi
+? Co Kamila zabrała z balkonu? | poduszkę z frędzlami | wełniany koc; płócienny leżak; wiklinowy kosz
+? Co pojawiło się na szybie? | pierwsze krople | płatki śniegu; drobne kryształki szronu; ziarenka piasku
+
+# Naprawa roweru
+> Przed jazdą Antek zauważył poluzowany dzwonek.
+> Z warsztatu przyniósł mały śrubokręt.
+> Po przykręceniu dzwonka przejechał próbnie od bramy do furtki.
+? Co zwróciło uwagę Antka przed jazdą? | poluzowany dzwonek | krzywe siodełko; pęknięta opona; zabrudzona lampka
+? Co Antek przyniósł z warsztatu? | mały śrubokręt | szczypce; pompkę; klucz nasadowy
+? Jaki odcinek Antek pokonał na próbę? | od bramy do furtki | wokół osiedla; od domu do lasu; do końca alejki
+
+# Na zapleczu kina
+> Przed wieczornym pokazem Monika znalazła w szatni zagubioną czapkę.
+> Odłożyła ją do kosza obok stanowiska kasjerki.
+> Otwierając salę, przytrzymała drzwi ciężkim klinem.
+? Co Monika znalazła w szatni? | zagubioną czapkę | jedną rękawiczkę; złożony parasol; etui na okulary
+? Gdzie Monika odłożyła znalezisko? | do kosza obok stanowiska kasjerki | na parapet przy wejściu; do szafy na piętrze; na wieszak w sali
+? Czym Monika przytrzymała drzwi? | ciężkim klinem | stosikiem ulotek; metalowym stołkiem; pudełkiem po taśmie
+
+# Na małym targu
+> Na pierwszym stoisku Roman kupił pęczek koperku.
+> Pod zielonym daszkiem zobaczył piramidę z jabłek.
+> Z ostatniego straganu odszedł z kostką twarogu w ręku.
+? Co Roman kupił na pierwszym stoisku? | pęczek koperku | garść szczypiorku; worek ziemniaków; pęczek pietruszki
+? Co Roman zobaczył pod daszkiem? | piramidę z jabłek | rząd słoików; stertę gruszek; skrzynkę pomidorów
+? Z czym Roman odszedł od ostatniego straganu? | kostką twarogu | bochenkiem chleba; pakunkiem z makaronem; główką kapusty
+
+# Próba światła
+> Przed fotografowaniem filiżanki Ada rozłożyła na stole biały brystol.
+> Lampę skierowała w stronę ściany.
+> Po pierwszym zdjęciu obróciła filiżankę uchem do okna.
+? Co Ada rozłożyła na stole? | biały brystol | szary obrus; czarną matę; drewnianą podkładkę
+? Gdzie Ada skierowała lampę? | w stronę ściany | w stronę sufitu; na parapet; pod stół
+? Ku czemu Ada obróciła ucho filiżanki? | do okna | do drzwi; do aparatu; do lampy
+
+# W ogródku działkowym
+> Szymon otworzył składzik kluczem z zieloną nasadką.
+> Za grabiami zobaczył zwinięty wąż ogrodowy.
+> Kiedy podłączył wąż, spod kranu wyciekła cienka strużka wody.
+? Czym Szymon otworzył składzik? | kluczem z zieloną nasadką | kluczem z białą nasadką; kluczem z niebieską wstążką; kluczem z czerwonym brelokiem
+? Co Szymon zobaczył za grabiami? | zwinięty wąż ogrodowy | nową konewkę; stare wiadro; stos doniczek
+? Co wyciekło spod kranu? | cienka strużka wody | gęsta piana; sypki piasek; kropla oleju
+
+# W drodze na peron
+> Na dworcu Dorota sprawdziła numer wagonu zapisany na bilecie.
+> Przy schodach prowadzących na peron minęła zamknięty kiosk.
+> W wagonie wsunęła walizkę pod dolną półkę.
+? Co Dorota sprawdziła na bilecie? | numer wagonu | godzinę przyjazdu; nazwę miasta; cenę przejazdu
+? Co Dorota minęła przy schodach? | zamknięty kiosk | czynny punkt informacji; pustą kasę; automat z napojami
+? Gdzie Dorota wsunęła walizkę? | pod dolną półkę | na górny bagażnik; za fotel; pod stolik
+
+# Rysunek zza okna
+> Na parapecie pracowni Marta ustawiła figurkę ptaka.
+> Do pierwszych kresek wzięła miękki ołówek.
+> Po chwili dorysowała na skrzydle trzy pióra.
+? Co Marta ustawiła na parapecie? | figurkę ptaka | glinianą misę; drewniany domek; bukiet z suszu
+? Co Marta wzięła do rysowania pierwszych kresek? | miękki ołówek | czarny tusz; cienki flamaster; biały węgiel
+? Co Marta dorysowała na skrzydle? | trzy pióra | dwie kreski; pięć kropek; jeden duży wzór
+
+# Cichy poranek
+> Po przebudzeniu Łucja poczuła zapach pieczonego chleba.
+> W kuchni zobaczyła bochenek na bambusowej desce.
+> Do śniadania wyjęła też z lodówki dżem z czarnej porzeczki.
+? Jaki zapach poczuła Łucja po przebudzeniu? | zapach pieczonego chleba | zapach cynamonu; zapach kawy; zapach smażonej cebuli
+? Na czym leżał bochenek? | na bambusowej desce | na metalowej kratce; na talerzu; na lnianej serwecie
+? Co Łucja wyjęła z lodówki do śniadania? | dżem z czarnej porzeczki | masło orzechowe; plaster żółtego sera; dżem z wiśni
+
+# Kartka z podróży
+> W poczekalni Kacper kupił pocztówkę ze zdjęciem rynku.
+> Na odwrocie wpisał adres kuzynki.
+> Pocztówkę wrzucił do skrzynki obok wejścia na dworzec.
+? Jaką pocztówkę kupił Kacper? | pocztówkę ze zdjęciem rynku | pocztówkę z widokiem na las; pocztówkę z rysunkiem kota; pocztówkę z panoramą gór
+? Co Kacper wpisał na odwrocie? | adres kuzynki | datę powrotu; tytuł zdjęcia; numer telefonu
+? Dokąd Kacper wrzucił pocztówkę? | do skrzynki obok wejścia na dworzec | do skrzynki na rynku; przy okienku pocztowym; w kiosku przy peronie
+
+# Dwie kieszenie
+> Z przedniej kieszeni plecaka Natalia wyjęła mapę parku.
+> Do bocznej przełożyła zamknięty bidon.
+> Przed wyjściem do uchwytu plecaka przypięła odblask w kształcie sowy.
+? Co Natalia wyjęła z przedniej kieszeni? | mapę parku | notes w kratkę; chusteczki; okulary słoneczne
+? Co Natalia przełożyła do bocznej kieszeni? | zamknięty bidon | zwinięty szalik; opakowanie ciastek; zapasowy długopis
+? Co Natalia przypięła do uchwytu? | odblask w kształcie sowy | brelok z literą; małą latarkę; zawieszkę w kształcie ryby
+
+# Niedzielne rozgrywki
+> Przy stoliku z planszą Dagmara wylosowała niebieski pionek.
+> W pierwszym rzucie na kostce wypadło pięć oczek.
+> Kiedy zamknęła pudełko po grze, przykryła je kartą wyników.
+? Jaki pionek wylosowała Dagmara? | niebieski pionek | zielony pionek; żółty pionek; czerwony pionek
+? Ile oczek wypadło w pierwszym rzucie? | pięć oczek | jedno oczko; trzy oczka; sześć oczek
+? Czym Dagmara przykryła pudełko? | kartą wyników | złożoną planszą; instrukcją; grubym zeszytem
+
+# Drobna przeróbka
+> Na przymiarkę Wera przyniosła spodnie z za długimi nogawkami.
+> Krawcowa zaznaczyła długość białą kredą.
+> Termin odbioru zapisała na bileciku w kształcie prostokąta.
+? Co Wera przyniosła na przymiarkę? | spodnie z za długimi nogawkami | bluzkę z szerokimi rękawami; spódnicę do zwężenia; płaszcz bez guzików
+? Czym krawcowa zaznaczyła długość? | białą kredą | czerwoną nicią; czarnym flamastrem; niebieską taśmą
+? Gdzie zapisano termin odbioru? | na bileciku w kształcie prostokąta | w notesie klientki; na odwrocie paragonu; na okrągłej etykiecie
+
+# Przestawianie mebli
+> Zanim Kamil przesunął regał, zdjął z niego dwa stosy książek.
+> Pod nogi mebla podłożył kawałki filcu.
+> Za regałem dostrzegł ołówek bez gumki.
+? Co Kamil zdjął z regału? | dwa stosy książek | trzy doniczki z ziołami; stertę ręczników; kosz z gazetami
+? Co Kamil podłożył pod nogi regału? | kawałki filcu | kawałki tektury; paski gumy; drewniane listwy
+? Co Kamil dostrzegł za regałem? | ołówek bez gumki | linijkę z pęknięciem; zszywacz; zakrętkę od pióra
+
+# Nowe lokatorki
+> W sklepie zoologicznym Agnieszka wybrała dwie krewetki do akwarium.
+> W domu zawiesiła przy szybie mały termometr.
+> Wieczorem obie krewetki schowały się pod kępą mchu.
+? Co Agnieszka wybrała w sklepie? | dwie krewetki | trzy rybki; dwa ślimaki; cztery rośliny wodne
+? Co Agnieszka zawiesiła przy szybie? | mały termometr | karmnik w kształcie kółka; lampkę; siatkę na rośliny
+? Gdzie schowały się krewetki? | pod kępą mchu | pod płaskim kamieniem; za korzeniem; wewnątrz glinianej rurki
+
+# Przed wystawą
+> Do galerii Michał przyniósł grafikę owiniętą szarym papierem.
+> Przy wejściu organizatorka wręczyła mu kartonik z numerem dwanaście.
+> Michał powiesił swoją pracę na ścianie naprzeciwko wysokiego okna.
+? Jak zapakowano grafikę Michała? | owiniętą szarym papierem | włożoną do białej koperty; zabezpieczoną folią; przywiązaną do kawałka drewna
+? Jaki numer miał kartonik Michała? | dwanaście | sześć; dziewięć; piętnaście
+? Gdzie Michał powiesił pracę? | na ścianie naprzeciwko wysokiego okna | za wejściem do galerii; w kącie przy ławce; obok drzwi na zaplecze
+
+# Spacer pod latarniami
+> Na wieczorny spacer Jola włożyła czapkę z pomponem.
+> Przy fontannie minęła rower oparty o ławkę.
+> Na ostatniej ulicy podniosła z chodnika zgubiony szalik.
+? Co Jola włożyła na spacer? | czapkę z pomponem | kapelusz z rondem; płaszcz w kratę; rękawiczki z jednym palcem
+? Co Jola minęła przy fontannie? | rower oparty o ławkę | hulajnogę opartą o mur; wózek schowany za krzewem; skuter przypięty do znaku
+? Co Jola podniosła z chodnika? | zgubiony szalik | skórzaną rękawiczkę; złożoną mapę; tasiemkę
+
+# Przed obiadem
+> Przed obiadem Milena rozłożyła na stole obrus w drobne kwiaty.
+> Po lewej stronie talerzy ułożyła widelce.
+> Na wolnym rogu stołu postawiła koszyk z bułkami.
+? Jaki obrus rozłożyła Milena? | obrus w drobne kwiaty | obrus w kratę; lniany obrus bez wzoru; obrus w szerokie pasy
+? Co Milena ułożyła po lewej stronie talerzy? | widelce | łyżki; noże; szklanki
+? Co Milena postawiła na rogu stołu? | koszyk z bułkami | miseczkę z masłem; dzbanek z wodą; tackę z jabłkami
+
+# Szyld na furtce
+> W pracowni Natalia wycięła szyld z cienkiej sklejki.
+> Do napisania numeru domu użyła małego pędzla.
+> Przy furtce zamocowała szyld na dwóch haczykach.
+? Z czego Natalia wycięła szyld? | z cienkiej sklejki | z grubej tektury; z blachy; z płyty korkowej
+? Jakiego narzędzia Natalia użyła do napisania numeru? | małego pędzla | ołówka; stalówki; szerokiego wałka
+? Na czym Natalia zamocowała szyld? | na dwóch haczykach | na jednej śrubie; na kawałku sznurka; na taśmie dwustronnej

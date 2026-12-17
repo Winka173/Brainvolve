@@ -1,3 +1,259 @@
+# A mesa da oficina
+> Nina montou a mesa de trabalho embaixo da janela.
+> Ela estendeu uma toalha listrada sobre o tampo.
+> Antes de chamar a turma, deixou um pote de lápis no centro.
+? Onde Nina montou a mesa? | embaixo da janela | junto à porta; no meio do salão; ao lado do armário
+? Como era a toalha estendida por Nina? | listrada | florida; quadriculada; lisa
+? O que Nina deixou no centro da mesa? | um pote de lápis | um rolo de papel; uma bandeja de tintas; um estojo de pincéis
+
+# A bolsa da feira
+> Gil saiu para a feira com uma bolsa de pano.
+> Na primeira banca, pôs um maço de coentro na bolsa.
+> Na volta, parou para amarrar o tênis junto ao coreto.
+? Que tipo de bolsa Gil levou à feira? | de pano | de palha; de couro; de lona
+? O que Gil comprou na primeira banca? | um maço de coentro | uma cabeça de alho; uma dúzia de ovos; um pé de alface
+? Onde Gil parou para amarrar o tênis? | junto ao coreto | diante da banca de revistas; na esquina da farmácia; perto da estação
+
+# A placa da bicicletaria
+> Osvaldo cortou a placa nova em forma de seta.
+> Ele pintou as letras de verde.
+> Quando a tinta secou, fixou a placa acima do portão.
+? Que forma Osvaldo deu à placa? | seta | círculo; estrela; retângulo
+? De que cor ele pintou as letras? | verde | amarelo; branco; preto
+? Onde ele fixou a placa? | acima do portão | atrás do balcão; abaixo da janela; ao lado da campainha
+
+# O bolo de sábado
+> Sônia abriu o caderno de receitas na página do bolo de laranja.
+> Ela mexeu a massa com uma colher de pau.
+> Depois de desenformar o bolo, enfeitou o topo com raspas de laranja.
+? Qual bolo Sônia encontrou na página que abriu? | bolo de laranja | bolo de cenoura; bolo de milho; bolo de coco
+? Com que utensílio ela mexeu a massa? | uma colher de pau | um garfo de metal; uma espátula de silicone; um batedor de arame
+? O que ela colocou no topo do bolo? | raspas de laranja | coco ralado; folhas de hortelã; açúcar de confeiteiro
+
+# O barquinho de papel
+> Laís dobrou o barquinho com uma folha amarela.
+> Ela desenhou um coração na lateral.
+> Quando o barquinho ficou pronto, Laís o soltou numa bacia.
+? Qual era a cor da folha usada por Laís? | amarela | roxa; azul; branca
+? O que Laís desenhou na lateral do barquinho? | um coração | um peixe; um sol; uma nuvem
+? Onde ela soltou o barquinho? | numa bacia | num balde; numa fonte; num tanque
+
+# A estante baixa
+> Bento começou a montar a estante no corredor.
+> Para não riscar a madeira, apoiou as peças num cobertor cinza.
+> Na prateleira de baixo, guardou uma pilha de revistas.
+? Em que parte da casa Bento começou a montagem? | no corredor | no quarto; na cozinha; na área de serviço
+? Qual era a cor do cobertor? | cinza | bege; marrom; vermelho
+? O que Bento guardou na prateleira de baixo? | uma pilha de revistas | um par de botas; uma caixa de ferramentas; um jogo de xícaras
+
+# A viagem curta
+> André embarcou com uma mochila de lona.
+> Na janela do ônibus, viu passar um campo de girassóis.
+> Quando chegou, encontrou a prima debaixo da marquise.
+? De que material era a mochila de André? | lona | couro; algodão; feltro
+? Que flores André viu pela janela? | girassóis | margaridas; rosas; azaleias
+? Onde a prima esperava por André? | debaixo da marquise | perto do bicicletário; em frente à lanchonete; ao lado da fonte
+
+# A muda na varanda
+> Camila trouxe uma muda de alecrim para casa.
+> Ela cobriu o fundo do vaso com pedrinhas.
+> Depois de plantar a muda, colocou o vaso no parapeito.
+? De que planta era a muda de Camila? | alecrim | manjericão; hortelã; sálvia
+? O que ela pôs no fundo do vaso? | pedrinhas | cacos de tijolo; areia grossa; cascas de ovo
+? Em que lugar Camila colocou o vaso? | no parapeito | junto ao portão; na calçada; sobre o balcão
+
+# A primeira passada
+> Vera levou um lenço de seda para a aula de dança.
+> No começo do ensaio, a professora marcou os passos com palmas.
+> Ao sair, Vera guardou o lenço no bolso do casaco.
+? Qual era o tecido do lenço? | seda | linho; veludo; lã
+? Como a professora marcou os passos? | com palmas | com um apito; com um pandeiro; com batidas de pé
+? Onde Vera guardou o lenço depois da aula? | no bolso do casaco | na bolsa de mão; na capa do caderno; na mochila
+
+# Fim de tarde no lago
+> Ariel chegou ao lago com uma câmera pendurada no pescoço.
+> Para fotografar a água, parou sobre uma ponte de madeira.
+> Na volta, recolheu uma folha dourada para marcar o livro.
+? O que Ariel carregava no pescoço? | uma câmera | um binóculo; um cachecol; um crachá
+? De que material era a ponte? | madeira | concreto; aço; pedra
+? O que Ariel recolheu para marcar o livro? | uma folha dourada | uma flor seca; uma tira de tecido; um ingresso antigo
+
+# A banca de trocas
+> O cartaz da banca foi feito em cartolina azul.
+> Na entrada, Olívia deixou os livros de poesia em um caixote.
+> No fim da manhã, levou para casa um livro de jardinagem.
+? Qual era a cor da cartolina do cartaz? | azul | rosa; branca; laranja
+? Onde Olívia deixou os livros de poesia? | em um caixote | em uma sacola; em uma estante; em uma cesta
+? Qual era o assunto do livro que Olívia levou? | jardinagem | astronomia; culinária; fotografia
+
+# Um lugar na sombra
+> Mauro levou uma cadeira dobrável para a praça.
+> Abriu a cadeira à sombra do flamboyant.
+> Para não perder a página ao se levantar, usou um bilhete de ônibus como marcador.
+? O que Mauro levou para se sentar na praça? | uma cadeira dobrável | um banco de madeira; uma esteira; uma almofada
+? Que árvore fazia sombra no lugar escolhido? | flamboyant | ipê; jacarandá; jatobá
+? O que serviu de marcador de página? | um bilhete de ônibus | um recibo da feira; um cartão postal; uma folha seca
+
+# O som da sala
+> Rosa levou um reco-reco para o encontro de música.
+> Ela sentou na segunda fileira.
+> Depois do ensaio, copiou a letra da canção num caderno de espiral.
+? Qual instrumento Rosa levou? | um reco-reco | um chocalho; uma flauta; um triângulo
+? Em que fileira Rosa se sentou? | na segunda fileira | na primeira fileira; na terceira fileira; na quarta fileira
+? Onde Rosa copiou a letra? | num caderno de espiral | numa folha de pauta; num cartão de papelão; numa agenda de bolso
+
+# O embrulho na portaria
+> Chegou para Iara um pacote com fita verde.
+> Na etiqueta, o número do apartamento estava escrito a lápis.
+> Em casa, ela abriu o pacote com uma tesoura pequena.
+? Qual era a cor da fita do pacote? | verde | roxa; amarela; vermelha
+? Como estava escrito o número do apartamento? | a lápis | a caneta; com giz; com carimbo
+? O que Iara usou para abrir o pacote? | uma tesoura pequena | uma chave de casa; uma régua fina; uma espátula de plástico
+
+# Antes do café
+> Diego pendurou o avental no puxador da gaveta.
+> Ele colocou o pó de café num coador de pano.
+> Quando serviu a bebida, escolheu a caneca branca.
+? Onde Diego pendurou o avental? | no puxador da gaveta | no encosto da cadeira; na maçaneta da porta; no varal
+? Que tipo de coador Diego usou? | de pano | de papel; de metal; de plástico
+? Qual era a cor da caneca que ele escolheu? | branca | azul; amarela; cinza
+
+# A visita ao ateliê
+> A porta do ateliê tinha um sino de metal.
+> A artesã mostrou a Fábio uma tigela feita de barro.
+> Ao sair, ele pegou um cartão no balcão.
+? O que havia na porta do ateliê? | um sino de metal | uma placa de vidro; uma cortina de contas; um enfeite de palha
+? De que a tigela era feita? | barro | porcelana; vidro; bambu
+? Onde Fábio pegou o cartão? | no balcão | na prateleira; no chão; junto à janela
+
+# No ponto final
+> O ônibus de Elisa chegou com o letreiro apagado.
+> Ela se sentou no banco ao lado da porta traseira.
+> Na hora de descer, pegou a sacola que tinha posto entre os pés.
+? Como estava o letreiro do ônibus? | apagado | piscando; quebrado; torto
+? Onde Elisa se sentou? | ao lado da porta traseira | atrás do motorista; na última fileira; junto à porta da frente
+? O que Elisa recuperou antes de descer? | a sacola | a pasta; o chapéu; o guarda-chuva
+
+# Ponto por ponto
+> Marisa escolheu uma linha lilás para o bordado.
+> Ela prendeu o tecido num bastidor de madeira.
+> Na hora de guardar o trabalho, colocou a agulha numa almofadinha.
+? Qual era a cor da linha escolhida? | lilás | laranja; prata; azul
+? De que material era o bastidor? | madeira | plástico; ferro; bambu
+? Onde Marisa guardou a agulha? | numa almofadinha | num envelope; numa gaveta; numa lata
+
+# O bilhete do elevador
+> Leandro encontrou um bilhete preso ao espelho com um pedaço de fita crepe.
+> O aviso mencionava uma limpeza às quatro da tarde.
+> No horário indicado, o funcionário colocou um cavalete na frente do elevador.
+? O que prendia o bilhete ao espelho? | um pedaço de fita crepe | um ímã redondo; um clipe de papel; um pedaço de barbante
+? Para que horário estava marcada a limpeza? | às quatro da tarde | às duas da tarde; às dez da manhã; ao meio-dia
+? O que o funcionário pôs na frente do elevador? | um cavalete | um cone; um tapete; uma cadeira
+
+# A caixa de sementes
+> Flora trouxe do sítio uma caixa de papelão com sementes.
+> Antes de abrir a caixa, desenrolou o barbante.
+> Ela separou as sementes num prato fundo.
+? Qual era o material da caixa? | papelão | metal; madeira; plástico
+? O que Flora desenrolou antes de abrir a caixa? | o barbante | o arame; o elástico; a fita adesiva
+? Onde Flora separou as sementes? | num prato fundo | numa bandeja rasa; num pote fechado; num copo alto
+
+# O balcão de achados
+> Tomás achou uma luva na arquibancada.
+> No balcão de achados, escreveu o local num formulário.
+> A atendente colocou a luva na gaveta de cima.
+? Onde Tomás encontrou a luva? | na arquibancada | na quadra; no vestiário; na entrada
+? Onde ele registrou o local do achado? | num formulário | num mural; num bilhete; num envelope
+? Onde a atendente guardou o objeto? | na gaveta de cima | no armário do fundo; na última prateleira; numa cesta no chão
+
+# Uma receita de família
+> Ivone encontrou a receita dentro de um álbum antigo.
+> O papel trazia uma mancha de gordura no canto.
+> Para não molhar o original, Ivone prendeu uma cópia na geladeira.
+? Onde a receita estava guardada? | dentro de um álbum antigo | entre as páginas de uma agenda; no fundo de uma caixa; numa pasta de elástico
+? O que havia no canto do papel? | uma mancha de gordura | um carimbo redondo; um rasgo pequeno; uma data escrita
+? Em que lugar Ivone prendeu a cópia? | na geladeira | no armário; na parede da copa; na tampa da caixa
+
+# A volta de bicicleta
+> Dandara saiu de bicicleta com o capacete amarelo.
+> No meio do passeio, parou em frente à banca de flores.
+> Para voltar, escolheu a rua dos paralelepípedos.
+? Qual era a cor do capacete? | amarelo | azul; rosa; verde
+? Diante de que banca Dandara parou? | banca de flores | banca de revistas; banca de frutas; banca de temperos
+? O que havia no piso da rua escolhida para a volta? | paralelepípedos | asfalto; lajotas; terra batida
+
+# O desenho no vidro
+> Ao chegar à cozinha, Samuel viu a janela embaçada.
+> Com a ponta do dedo, desenhou um caracol no vidro.
+> Quando abriu a janela, ouviu um bem-te-vi do lado de fora.
+? Como estava a janela quando Samuel chegou à cozinha? | embaçada | rachada; manchada de tinta; coberta de poeira
+? O que Samuel desenhou no vidro? | um caracol | uma bicicleta; um barco; um peixe
+? Que pássaro Samuel ouviu ao abrir a janela? | um bem-te-vi | um sabiá; um canário; um quero-quero
+
+# A esteira no parque
+> Selma estendeu uma esteira de palha na grama.
+> Da bolsa térmica, tirou uma garrafa de suco de caju.
+> No fim do piquenique, recolheu os guardanapos num saco de papel.
+? De que material era a esteira? | palha | borracha; náilon; algodão
+? De que fruta era o suco? | caju | acerola; manga; uva
+? Onde Selma pôs os guardanapos usados? | num saco de papel | numa caixa de plástico; numa mochila; num pote de vidro
+
+# A etiqueta torta
+> Para identificar seu pote de biscoitos, Lídia usou uma etiqueta oval.
+> Como a etiqueta ficou torta, ela descolou a ponta com a unha.
+> Com o rótulo no lugar, guardou o pote na prateleira de cima.
+? Que formato tinha a etiqueta de Lídia? | oval | quadrado; triangular; retangular
+? O que Lídia usou para levantar a ponta da etiqueta? | a unha | uma pinça; uma régua; um palito
+? Onde ela guardou o pote? | na prateleira de cima | na bancada; na gaveta de baixo; num carrinho
+
+# Um mapa à mão
+> Roberta desenhou o mapa no verso de um folheto.
+> Para indicar a padaria, fez um quadrado vermelho.
+> Antes de sair, dobrou o mapa e o enfiou na capa do celular.
+? Em que superfície Roberta desenhou o mapa? | no verso de um folheto | numa página de agenda; na tampa de uma caixa; num cartão de visitas
+? Que marca indicava a padaria? | um quadrado vermelho | um círculo laranja; uma seta azul; uma cruz verde
+? Onde Roberta guardou o mapa? | na capa do celular | na carteira; no bolso do casaco; na mochila
+
+# As cadeiras do ensaio
+> Jairo montou as cadeiras em semicírculo.
+> Na primeira cadeira, deixou uma pasta de partituras.
+> Quando a turma chegou, fechou a porta do corredor.
+? Como Jairo dispôs as cadeiras? | em semicírculo | em duas fileiras; em círculo completo; em duplas
+? O que havia na primeira cadeira? | uma pasta de partituras | uma caixa de cabos; um estojo de flauta; um metrônomo
+? O que Jairo fechou quando a turma chegou? | a porta do corredor | a janela do fundo; a tampa do piano; a cortina do palco
+
+# A luz da escada
+> Maíra subiu a escada de serviço com uma lanterna de mão.
+> Ela encontrou uma pequena arruela no terceiro degrau.
+> Lá em cima, deixou a peça num pires junto às chaves.
+? O que Maíra usou para iluminar a escada? | uma lanterna de mão | uma luminária a pilha; a tela do celular; uma luz de cabeça
+? Em que degrau ela achou a peça? | no terceiro degrau | no primeiro degrau; no quarto degrau; no quinto degrau
+? Em que objeto Maíra deixou a peça? | num pires | num copo; numa caixinha; num porta-moedas
+
+# A primeira fornada
+> Augusto colocou quatro pães na assadeira.
+> Antes de levar a assadeira ao forno, pincelou os pães com gema.
+> Depois de assados, os pães foram para um cesto de vime.
+? Quantos pães Augusto colocou na assadeira? | quatro | três; cinco; sete
+? O que Augusto usou para pincelar os pães? | gema | manteiga; leite; azeite
+? Para onde foram os pães depois de assados? | para um cesto de vime | para uma travessa de vidro; para uma tábua de bambu; para um saco de pano
+
+# A pilha de fotografias
+> Bianca espalhou as fotos sobre a mesa da copa.
+> Ela pôs uma fotografia da praia no alto da pilha.
+> Depois, prendeu a pilha com um elástico largo.
+? Onde Bianca espalhou as fotos? | sobre a mesa da copa | no chão da sala; sobre o aparador; no banco da varanda
+? Que lugar aparecia na foto escolhida para o alto da pilha? | praia | praça; estação; sítio
+? O que Bianca usou para prender a pilha? | um elástico largo | um clipe grande; uma fita de tecido; um pregador de roupa
+
+# Os vasos no pátio
+> Para repintar os vasos, Omar os levou para o pátio.
+> O primeiro vaso ganhou uma faixa cor de cobre.
+> Enquanto esperava a tinta secar, Omar apoiou o pincel na borda de um balde.
+? Para onde Omar levou os vasos? | para o pátio | para a varanda; para o depósito; para a calçada
+? De que cor era a faixa no primeiro vaso? | cor de cobre | verde-escura; amarela; violeta
+? Na borda de que objeto Omar apoiou o pincel? | um balde | uma lata; um pote; uma bacia
+
 # A entrega cedo
 > Ao nascer do sol, Marta levou uma cesta de peras até a balsa.
 > O barqueiro pediu que ela deixasse a cesta ao lado de um banco de madeira.

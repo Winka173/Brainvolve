@@ -1,0 +1,110 @@
+owoc pestkowy | brzoskwinia | gruszka, malina, agrest
+cytrus | mandarynka | śliwka, morela, jabłko
+warzywo liściowe | sałata | rzepa, dynia, kalarepa
+warzywo korzeniowe | marchew | fasola, por, ogórek
+roślina strączkowa | soczewica | bazylia, żyto, rabarbar
+zboże | jęczmień | orzech, słonecznik, szpinak
+grzyb jadalny | kurka | ostrokrzew, porzeczka, koniczyna
+rodzaj orzecha | orzech laskowy | ryż, śliwka, burak
+zioło do przyprawiania potraw | tymianek | tuja, kaktus, buk
+przyprawa z kory | cynamon | kminek, wanilia, anyż
+produkt mleczny | kefir | pasztet warzywny, kasza, tofu
+ser pleśniowy | camembert | twaróg, jogurt, śmietana
+słodki wypiek drożdżowy | chałka | kisiel, budyń, galaretka
+zupa | pomidorowa | kopytka, naleśnik, zapiekanka
+rodzaj makaronu | świderki | pęczak, kuskus, otręby
+napój zwykle podawany na gorąco | herbata | lemoniada, kefir, koktajl lodowy
+sztuciec | widelec | talerz, salaterka, dzbanek
+naczynie do pieczenia | brytfanna | durszlak, pieprzniczka, cukiernica
+przyrząd do odmierzania objętości w kuchni | miarka | rondel, tarka, cedzak
+narzędzie z zębami do pracy w ogrodzie | grabie | łopata, szpadel, motyka
+ptak drapieżny | jastrząb | wróbel, jaskółka, łabędź
+ptak domowy | indyk | dudek, gawron, sroka
+owad | ważka | pająk, ślimak, żaba
+pajęczak | skorpion | mucha, ślimak, mrówka
+ryba słodkowodna | szczupak | makrela, śledź, sardynka
+ssak morski | delfin | rekin, dorsz, ośmiornica
+płaz | traszka | jaszczurka, pstrąg, zaskroniec
+gad | żółw | pingwin, ropucha, karp
+ssak latający | nietoperz | bocian, wiewiórka, chrabąszcz
+odgłos konia | rżenie | gdakanie, rechotanie, bzyczenie
+młode owcy | jagnię | źrebię, cielę, koźlę
+drzewo iglaste | modrzew | wiąz, lipa, kasztanowiec
+drzewo liściaste | brzoza | świerk, sosna, jodła
+krzew owocowy | porzeczka | dąb, żyto, paproć
+kwiat o cebuli | tulipan | róża, hortensja, piwonia
+pnącze | bluszcz | rumianek, wrzos, cis
+naturalny zbiornik wód stojących | jezioro | potok, rzeka, kanał
+forma terenu | wąwóz | most, fontanna, chodnik
+opad atmosferyczny | grad | mgła, rosa, szron
+zjawisko widoczne dzięki załamaniu światła w kroplach wody | tęcza | szadź, gołoledź, zawieja
+planeta | Saturn | Słońce, kometa, asteroida
+metal | miedź | szkło, węgiel, bursztyn
+skała | granit | bawełna, guma, stal
+materiał włókienniczy | len | marmur, żwir, granit
+paliwo stałe | węgiel | para wodna, benzyna, olej
+urządzenie do mierzenia czasu | stoper | barometr, kompas, woltomierz
+jednostka długości | kilometr | gram, godzina, litr
+jednostka pojemności | litr | metr, minuta, kilogram
+bryła geometryczna | sześcian | wycinek koła, romb, trójkąt
+czworokąt | trapez | okrąg, kula, stożek
+liczba parzysta | osiem | trzy, siedem, dziewięć
+znak interpunkcyjny | średnik | cyfra, sylaba, spacja
+samogłoska | ę | k, l, n
+spółgłoska | ł | a, e, u
+słowo o trzech sylabach | kapelusz | stół, mostek, dom
+czasownik | liczyć | wynik, liczbowy, suma
+przymiotnik | śliski | ślisko, poślizg, ślizgać
+przysłówek | ostrożnie | ostrożny, ostrożność, uważać
+zaimek osobowy | ona | albo, pod, kiedy
+przyimek | między | oraz, nigdy, potem
+nazwa miesiąca | styczeń | poniedziałek, wiosna, kwartał
+dzień tygodnia | środa | sierpień, lato, wieczór
+pora dnia | poranek | stulecie, weekend, wrzesień
+pora roku | jesień | sobota, grudzień, zmierzch
+kierunek świata | północ | góra, lewo, przód
+kolor | turkusowy | ciasny, kwaśny, miękki
+odcień zieleni | seledynowy | różowy, beżowy, granatowy
+smak | gorzki | wilgotny, szorstki, ciemny
+uczucie | radość | wilgoć, prędkość, długość
+mebel do siedzenia | taboret | komoda, regał, szafa
+element pościeli | poszewka | obrus, chodnik, zasłona
+osłona okienna | roleta | podnóżek, półka, narzuta
+źródło światła | żarówka | abażur, lustro, szyba
+część schodów | stopień | futryna, parapet, komin
+element instalacji odpływowej | syfon | klamka, karnisz, płytka podłogowa
+urządzenie do prania | pralka | lodówka, toster, odkurzacz
+narzędzie do odmierzania kątów | kątomierz | pędzel, sekator, młotek
+przybór do pisania | długopis | temperówka, teczka, linijka
+przybór do malowania farbami | pędzel | zszywacz, gumka, spinacz
+przybór do szycia | igła | durszlak, kielnia, pęseta do brwi
+materiał na sweter | wełna | blacha, porcelana, cegła
+część obuwia | podeszwa | mankiet, nogawka, daszek
+nakrycie głowy | beret | szalik, pasek, rękawiczka
+ubranie z nogawkami | spodnie | koszula, płaszcz, sweter
+zapięcie w ubraniu | suwak | kołnierz, rękaw, podszewka
+część roweru | pedał | wiosło, pantograf, ster okrętu
+pojazd szynowy | tramwaj | kajak, autobus, szybowiec
+jednostka pływająca | tratwa | ciężarówka, helikopter, trolejbus
+statek powietrzny | szybowiec | prom, sanie, lokomotywa
+dokument uprawniający do przejazdu | bilet | paragon sklepowy, ulotka, wizytówka
+miejsce do wypożyczania książek | biblioteka | dworzec, apteka, pływalnia
+miejsce do oglądania filmu | kino | piekarnia, kwiaciarnia, przystanek
+budowla wskazująca drogę statkom | latarnia morska | wiadukt, altana, szklarnia
+zawód związany z pieczeniem chleba | piekarz | tapicer, księgowy, listonosz
+zawód związany z naprawą butów | szewc | stolarz, malarz, ogrodnik
+osoba odgrywająca rolę w filmie | aktor | widz, bileter, kasjer
+osoba dyrygująca orkiestrą | dyrygent | fotograf, introligator, kierowca
+instrument smyczkowy | wiolonczela | trąbka, harfa, werbel
+instrument dęty blaszany | puzon | skrzypce, klarnet, ksylofon
+instrument klawiszowy | fortepian | kontrabas, flet, trójkąt
+instrument perkusyjny | tamburyn | gitara, obój, akordeon
+taniec towarzyski | walc | origami, szachy, jogging
+gra planszowa | warcaby | tenis, siatkówka, pływanie
+sport na lodzie | łyżwiarstwo | badminton, kolarstwo, wspinaczka
+sport z rakietą | squash | piłka nożna, bieganie, wioślarstwo
+sprzęt do zjazdów po śniegu | narty | wrotki, trampolina, płetwy
+styl pływacki | kraul | sprint, slalom, trucht
+ruch wykonywany ręką | machnięcie | mrugnięcie, przełknięcie, tupnięcie
+narząd słuchu | ucho | oko, nos, język
+element układu oddechowego | płuco | żołądek, nerka, łokieć

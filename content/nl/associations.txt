@@ -1,0 +1,130 @@
+@young: is het jong van
+kalf | koe
+veulen | paard
+lam | schaap
+big | varken
+kitten | kat
+puppy | hond
+kuiken | kip
+reuzenpandawelp | reuzenpanda
+ezelsveulen | ezel
+geitenlam | geit
+hertenkalf | hert
+olifantenkalf | olifant
+giraffenkalf | giraf
+zebraveulen | zebra
+vossenwelp | vos
+zwanenkuiken | zwaan
+eendenkuiken | eend
+ganzenkuiken | gans
+struisvogelkuiken | struisvogel
+pinguïnkuiken | pinguïn
+kangoeroejong | kangoeroe
+dolfijnenkalf | dolfijn
+leeuwenwelp | leeuw
+kikkervisje | kikker
+rups | vlinder
+@home: leeft in
+mier | mierenhoop
+honingbij | bijenkorf
+mol | gangenstelsel
+das | burcht
+schaap | schaapskooi
+kip | kippenhok
+paard | paardenstal
+kanarie | vogelkooi
+goudvis | aquarium
+mossel | schelp
+heremietkreeft | slakkenhuis
+termiet | termietenheuvel
+zeester | getijdenpoel
+kikker | vijver
+forel | bergbeek
+orang-oetan | regenwoud
+zebra | savanne
+stokstaartje | halfwoestijn
+marmot | hooggebergte
+rendier | toendra
+zeepaardje | zeegrasveld
+veenmos | hoogveen
+helmgras | duinen
+krabbenscheer | sloot
+anemoonvis | zeeanemoon
+@use: dient om
+schaar | te knippen
+hamer | spijkers in te slaan
+naald | te naaien
+nietmachine | papieren aan elkaar te hechten
+perforator | gaatjes in papier te maken
+kompas | het noorden te vinden
+weegschaal | gewicht te meten
+thermometer | temperatuur te meten
+liniaal | rechte lijnen te trekken
+vergiet | pasta af te gieten
+rasp | kaas fijn te raspen
+spons | oppervlakken schoon te vegen
+bezem | de vloer te vegen
+stofzuiger | stof op te zuigen
+zaklamp | in het donker bij te lichten
+verrekijker | verre voorwerpen dichterbij te laten lijken
+wekker | op tijd wakker te worden
+trechter | een fles zonder morsen te vullen
+gieter | planten water te geven
+kurkentrekker | een kurk uit een fles te halen
+deegroller | deeg uit te rollen
+broodrooster | brood te roosteren
+strijkijzer | kreukels uit kleding te halen
+passer | cirkels te tekenen
+snoeischaar | takken te snoeien
+@source: wordt gemaakt van
+baksteen | klei
+boter | room
+glas | kwartszand
+tofoe | sojabonen
+rozijn | druif
+appelmoes | appel
+olijfolie | olijven
+mosterd | mosterdzaad
+pindakaas | geroosterde pinda’s
+amandelspijs | amandelen
+popcorn | pofmaïs
+zuurkool | witte kool
+tomatenpuree | tomaten
+ahornsiroop | esdoornsap
+kokosmelk | kokosvruchtvlees
+havermout | haver
+hummus | kikkererwten
+tahin | sesamzaad
+polenta | maïsgries
+linnen | vlas
+vilt | samengeperste vezels
+krantenpapier | papiervezels
+kaneelpoeder | kaneelschors
+aardappelmeel | aardappelen
+roggebrood | rogge
+@work: werkt in
+bakker | bakkerij
+slager | slagerij
+apotheker | apotheek
+bibliothecaris | bibliotheek
+laborant | laboratorium
+tandarts | tandartspraktijk
+dierenarts | dierenkliniek
+bloemist | bloemenwinkel
+conservator | museum
+receptionist | hotellobby
+banketbakker | patisserie
+treinmachinist | treincabine
+boekverkoper | boekhandel
+schoenmaker | schoenmakerij
+glazenier | glasatelier
+meubelmaker | werkplaats
+kassamedewerker | supermarkt
+hovenier | tuin
+badmeester | zwembad
+molenaar | molen
+opticien | brillenwinkel
+leerkracht | basisschool
+barista | koffiebar
+kok | keuken
+geluidstechnicus | opnamestudio

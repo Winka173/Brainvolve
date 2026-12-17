@@ -1,0 +1,96 @@
+# Il mercato del quartiere si tiene il giovedì. Di fronte al banco della frutta c'è la farmacia.
+In quale giorno si tiene il mercato? | il giovedì | il martedì, il sabato, il lunedì
+Che cosa si trova di fronte al banco della frutta? | la farmacia | la scuola, la biblioteca, la stazione
+# Nadia ha comprato quattro cuscini per il terrazzo. Quelli vecchi sono finiti in una cesta in soffitta.
+Quanti cuscini nuovi ha comprato Nadia? | quattro | due, tre, sei
+Dove ha messo i vecchi cuscini? | in una cesta | in un armadio, sotto una panca, in un baule
+# La visita alle saline parte alle nove dal cancello verde. Il giro dura due ore e termina dove sorge il mulino.
+A che ora comincia la visita alle saline? | alle nove | alle sette, alle dieci, alle undici
+Quale costruzione si trova alla fine del giro? | il mulino | il faro, il ponte, la serra
+# Per decorare il vaso Pietro ha usato un pennello sottile. Ha dipinto una fila di rombi sotto il bordo.
+Quale strumento ha usato Pietro per decorare il vaso? | un pennello sottile | una spugna, un rullo, una spatola
+Quale motivo ha dipinto sul vaso? | una fila di rombi | una spirale, una fascia a pois, una serie di foglie
+# La targa del sentiero riporta il numero sette. Dopo il primo tornante si incontra un abbeveratoio di pietra.
+Che numero compare sulla targa del sentiero? | sette | otto, dodici, cinque
+Che cosa c'è dopo il primo tornante? | un abbeveratoio di pietra | una panchina di legno, un cancello di ferro, una torre bassa
+# L'ascensore della biblioteca è fermo per manutenzione. La sala lettura è al secondo piano e si raggiunge dalla scala a destra.
+Perché l'ascensore della biblioteca è fermo? | per manutenzione | per pulizia, per un guasto alla porta, per un calo di corrente
+A quale piano si trova la sala lettura? | al secondo piano | al primo piano, al terzo piano, al piano terra
+# Anita ha prenotato due posti in ultima fila per lo spettacolo di sabato. Ritirerà i biglietti in biglietteria mezz'ora prima dell'inizio.
+Dove si trovano i posti prenotati da Anita? | in ultima fila | in prima fila, in galleria, in un palco laterale
+Quanto prima ritirerà Anita i biglietti? | mezz'ora prima dell'inizio | un giorno prima, un'ora prima, dieci minuti prima
+# Lidia ha portato in ufficio una focaccia al rosmarino. Per il pranzo l'ha divisa in otto pezzi.
+Quale erba aromatica ha usato Lidia nella focaccia? | rosmarino | salvia, basilico, timo
+In quanti pezzi ha tagliato Lidia la focaccia? | otto | sei, nove, dodici
+# Il rifugio mette a disposizione pantofole all'ingresso. Gli zaini vanno lasciati sugli scaffali del corridoio.
+Che cosa offre il rifugio all'ingresso? | pantofole | asciugamani, bastoncini, thermos
+Dove si lasciano gli zaini al rifugio? | sugli scaffali del corridoio | ai piedi del letto, sotto i tavoli, in cortile
+# Gabriele ha seminato ravanelli in una cassetta sul balcone. Per riconoscerla ha scritto il nome della pianta su un bastoncino di legno.
+Che cosa ha seminato Gabriele? | ravanelli | prezzemolo, carote, piselli
+Su che cosa ha scritto il nome della pianta? | un bastoncino di legno | un sasso piatto, una targhetta di metallo, una bustina di carta
+# La lente d'ingrandimento è nel cassetto sotto il bancone. Sul manico c'è un nastro rosso.
+Dove si trova la lente d'ingrandimento? | nel cassetto sotto il bancone | sul davanzale, sopra lo scaffale, dentro la vetrina
+Di che colore è il nastro sul manico? | rosso | giallo, verde, blu
+# La piscina riserva la corsia centrale al corso per principianti. La prima lezione dura quaranta minuti.
+Quale corsia usa il corso per principianti? | la corsia centrale | la corsia più larga, la corsia vicino all'ingresso, la corsia a bordo vasca
+Quanto dura la prima lezione di nuoto? | quaranta minuti | venti minuti, mezz'ora, un'ora
+# Le foto della mostra sono appese con mollette da bucato. L'immagine più vicina alla porta ritrae una serra.
+Che cosa regge le fotografie della mostra? | mollette da bucato | cornici di plastica, nastro adesivo, puntine da disegno
+Che cosa ritrae la fotografia vicino alla porta? | una serra | un frutteto, un terrazzo, una veranda
+# Il meccanico ha smontato la ruota posteriore per cambiare la camera d'aria. La bici si potrà ritirare dopo le cinque.
+Su quale ruota ha lavorato il meccanico? | la ruota posteriore | la ruota anteriore, entrambe le ruote, la ruota di scorta
+Da che ora si può ritirare la bici? | dopo le cinque | dopo le tre, dalle quattro, dalle sei
+# Nel cestino della merenda ci sono due pere. Le posate sono avvolte in un tovagliolo di stoffa.
+Che frutta c'è nel cestino? | pere | pesche, prugne, mele
+Come sono state avvolte le posate? | in un tovagliolo di stoffa | in un foglio di giornale, in carta da forno, in un sacchetto di carta
+# Il laboratorio di mosaico si svolge nel cortile coperto. Ogni partecipante riceve una tavoletta quadrata.
+Dove si svolge il laboratorio di mosaico? | nel cortile coperto | in un'aula al primo piano, nel giardino, nel salone
+Che forma ha la tavoletta del laboratorio? | quadrata | rotonda, rettangolare, ovale
+# Marco ha tolto il maglione dall'acqua dopo dieci minuti. Lo ha steso in piano sopra un asciugamano.
+Quanto tempo è rimasto nell'acqua il maglione di Marco? | dieci minuti | cinque minuti, un quarto d'ora, mezz'ora
+Su che cosa ha steso il maglione? | un asciugamano | una gruccia, una sedia, un lenzuolo
+# Il traghetto per l'isola parte dal molo est. A bordo è possibile portare la bicicletta.
+Da quale molo salpa il traghetto? | dal molo est | dal molo ovest, dal molo nord, dal molo sud
+Quale mezzo si può portare sul traghetto? | la bicicletta | il furgone, il camper, l'automobile
+# Il corriere ha lasciato il pacco in portineria. Il destinatario deve mostrare un documento per ritirarlo.
+Dov'è stato lasciato il pacco dal corriere? | in portineria | sotto il portico, accanto al citofono, nell'atrio
+Che cosa serve per ritirare il pacco? | un documento | una fotografia, una tessera magnetica, una ricevuta di pagamento
+# Serena ha appeso la ghirlanda sopra la porta. L'ha fatta intrecciando rami di salice.
+Dove ha appeso Serena la ghirlanda? | sopra la porta | sul cancello, alla finestra, in cucina
+Con quali rami è stata fatta la ghirlanda? | rami di salice | rami di ulivo, rami di pino, rami di nocciolo
+# La mensa serve la zuppa di farro il mercoledì. A fine pranzo offre uno spicchio di arancia.
+In quale giorno si trova la zuppa di farro? | il mercoledì | il venerdì, il giovedì, il martedì
+Che cosa offre la mensa a fine pranzo? | uno spicchio di arancia | una fetta di mela, una coppetta di fragole, una manciata d'uva
+# Il capolinea della navetta è dietro il municipio. Le corse del mattino partono ogni venti minuti.
+Dove si trova il capolinea della navetta? | dietro il municipio | davanti al teatro, vicino all'ospedale, sotto il cavalcavia
+Qual è l'intervallo tra le corse del mattino? | ogni venti minuti | ogni dieci minuti, ogni mezz'ora, ogni ora
+# Greta tiene il suo ricettario in una scatola di latta. Le ricette dei dolci sono segnate con una linguetta azzurra.
+In che cosa conserva Greta il ricettario? | in una scatola di latta | in una busta di tela, in un cestino di vimini, in una cartellina di plastica
+Di che colore è la linguetta che distingue le ricette dei dolci? | azzurra | rosa, bianca, gialla
+# L'apicoltrice ha disposto i vasetti più piccoli sulla mensola bassa. Ogni vasetto porta la data di confezionamento sul tappo.
+Su quale mensola sono i vasetti più piccoli? | sulla mensola bassa | sulla mensola centrale, sulla mensola in vetrina, sulla mensola alta
+Quale dato compare sul tappo dei vasetti? | la data di confezionamento | il prezzo, il peso, il luogo di raccolta
+# Il chiosco del parco chiude alle sei in primavera. Quando piove serve le merende dalla finestra laterale.
+A che ora chiude il chiosco in primavera? | alle sei | alle quattro, alle otto, alle nove
+Da dove vengono servite le merende quando piove? | dalla finestra laterale | dal banco all'aperto, dal portone, dalla veranda
+# Il falegname ha levigato il ripiano con carta abrasiva. Prima di montarlo ha passato uno straccio asciutto sul legno.
+Che cosa ha usato il falegname per levigare il ripiano? | carta abrasiva | una lima tonda, una pialla, una spazzola
+Con che cosa ha pulito il legno prima del montaggio? | uno straccio asciutto | uno straccio umido, un pennello, una spugna bagnata
+# I pattini si noleggiano accanto all'ingresso della pista. Il prezzo comprende anche un armadietto per le scarpe.
+Dove si noleggiano i pattini? | accanto all'ingresso della pista | dietro la tribuna, nel parcheggio, al bar
+Che cosa è incluso nel noleggio dei pattini? | un armadietto per le scarpe | un paio di guanti, una lezione, una bevanda calda
+# Elia legge le indicazioni sul retro della bustina dei semi. Scopre che le piantine vanno distanziate di venti centimetri.
+Dove sono stampate le indicazioni per la semina? | sul retro della bustina | sul coperchio della cassetta, su un foglio allegato, sulla targhetta del vaso
+Quanto spazio va lasciato tra le piantine? | venti centimetri | dieci centimetri, quindici centimetri, trenta centimetri
+# La fornaia usa uno stampo tondo per il pane ai cereali. Prima di infornarlo sparge sulla superficie dei semi di sesamo.
+Che forma ha lo stampo del pane ai cereali? | tondo | quadrato, ovale, lungo e stretto
+Quali semi mette la fornaia sul pane? | semi di sesamo | semi di lino, semi di papavero, semi di girasole
+# Lo sportello per le iscrizioni è al piano terra. Chi arriva in anticipo può aspettare nella stanza con le poltrone verdi.
+A quale piano si trova lo sportello delle iscrizioni? | al piano terra | al terzo piano, al quarto piano, al piano interrato
+Di che colore sono le poltrone della stanza d'attesa? | verdi | nere, viola, arancioni
+# Paola ha rilegato il suo album con uno spago. Sulla copertina ha incollato una foglia di acero.
+Con che cosa ha rilegato Paola l'album? | uno spago | un nastro, un filo elastico, del cordoncino di pelle
+Quale foglia ha incollato sulla copertina? | una foglia di acero | una foglia di quercia, una foglia di noce, una foglia di fico
+# Il giardiniere ha raccolto i rami potati in tre fasci. Li ha sistemati vicino al cancello piccolo.
+In quanti fasci sono stati raccolti i rami? | tre | due, quattro, cinque
+Dove ha lasciato il giardiniere i fasci? | vicino al cancello piccolo | dietro la siepe, sotto la tettoia, davanti al capanno

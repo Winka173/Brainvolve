@@ -1,0 +1,130 @@
+@young: ialah anak kepada
+berudu | katak
+ulat beluncas | rama-rama
+jentik-jentik | nyamuk
+ulat sutera | kupu-kupu sutera
+anak ikan bilis | ikan bilis
+anak angsa | angsa
+anak ayam | ayam
+anak badak | badak
+anak beruang | beruang
+anak buaya | buaya
+anak cicak | cicak
+anak gajah | gajah
+anak itik | itik
+anak kambing | kambing
+anak kerbau | kerbau
+anak kucing | kucing
+anak kuda | kuda
+anak lembu | lembu
+anak merak | merak
+anak monyet | monyet
+anak penyu | penyu
+anak pipit | pipit
+anak puyuh | puyuh
+anak rusa | rusa
+anak tupai | tupai
+@home: tinggal di
+kuda ternakan | kandang kuda
+ayam kampung | reban ayam
+merpati jinak | rumah merpati
+arnab peliharaan | sangkar arnab
+anjing peliharaan | rumah anjing
+ikan emas peliharaan | akuarium air tawar
+koi peliharaan | kolam hiasan
+lebah madu | sarang lebah
+anai-anai | busut anai-anai
+umang-umang laut | cangkerang siput kosong
+kelawar gua | gua batu kapur
+orang utan | hutan hujan tropika
+unta liar | gurun
+beruang kutub | kawasan ais Artik
+penguin maharaja | pesisir Antartika
+kanggaru merah | padang rumput kering
+enggang | hutan tanah rendah
+ikan badut | celah tentakel anemon laut
+ikan belacak | dataran lumpur pasang surut
+ketam bakau | hutan paya bakau
+ikan keli liar | paya air tawar
+belut sawah | sawah padi
+sotong kurita | celah batu di dasar laut
+kambing gunung | lereng gunung berbatu
+kerbau ternakan | kandang kerbau
+@use: digunakan untuk
+penyapu | menyapu habuk di lantai
+sikat | merapikan rambut
+gunting kuku | memotong kuku
+tukul | mengetuk paku
+lesen memandu | membuktikan kelayakan memandu
+termometer | mengukur suhu
+jam randik | mengukur tempoh masa
+penimbang | menimbang berat barang
+pita ukur | mengukur lilit pinggang
+pembaris | melukis garis lurus
+pengasah pensel | meruncingkan mata pensel
+pemadam | memadam tulisan pensel
+jaring ikan | menangkap ikan
+kompas | menentukan arah mata angin
+kanta pembesar | membesarkan rupa tulisan kecil
+penapis teh | menahan hampas teh
+baldi | mencedok air
+corong | menuang cecair ke dalam botol bermulut kecil
+seterika | melicinkan kedutan pada pakaian
+pengisar | mengisar bahan masakan
+senduk | mencedok kuah
+pemutar skru | mengetatkan skru
+payung | melindungi kepala daripada hujan
+penebuk kertas | menebuk lubang pada kertas
+sarung tangan ketuhar | memegang dulang panas
+@source: diperbuat daripada
+tempe | kacang soya
+cincau hitam | daun cincau hitam
+minyak kelapa | isi kelapa
+minyak zaitun | buah zaitun
+minyak bijan | biji bijan
+mentega | krim susu
+jem nanas | buah nanas
+jus tembikai | isi tembikai
+serbuk koko | biji koko
+serbuk kunyit | rizom kunyit
+gula Melaka | nira kelapa
+gula pasir tebu | air tebu
+bihun beras | tepung beras
+mi kuning | tepung gandum
+sagu rumbia | pati batang rumbia
+kopi kisar | biji kopi panggang
+kerisik | kelapa parut sangai
+kain sutera | benang sutera
+pasu tembikar | tanah liat
+tikar mengkuang | daun mengkuang
+bakul rotan | batang rotan
+pagar buluh | batang buluh
+gelang perak | logam perak
+jubin marmar | batu marmar
+dawai tembaga | logam tembaga
+@work: bekerja di
+doktor | hospital
+guru | sekolah
+pustakawan | perpustakaan
+posmen | pejabat pos
+pelayan | restoran
+juruwang | pasar raya
+nelayan | bot nelayan
+penternak | ladang ternakan
+mekanik | bengkel kereta
+pendandan rambut | salun rambut
+tukang jahit | kedai jahit
+tukang kasut | kedai membaiki kasut
+ahli farmasi | farmasi
+doktor gigi | klinik pergigian
+doktor haiwan | klinik veterinar
+juruteknik makmal | makmal
+cef pastri | kedai pastri
+pesawah | sawah padi
+juruhebah radio | studio radio
+jurupandu muzium | muzium
+pengawal trafik udara | menara kawalan udara
+penjaga zoo | zoo
+jurulatih renang | kolam renang
+pelombong | lombong
+penjaga rumah api | rumah api

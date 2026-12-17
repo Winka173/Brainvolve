@@ -1,0 +1,110 @@
+guru : sekolah :: pustakawan : ? | perpustakaan | klinik, kilang, bengkel
+mekanik : kereta :: tukang kasut : ? | kasut | seluar, dompet, payung
+doktor gigi : gigi :: pakar mata : ? | mata | telinga, hati, kulit
+tukang jahit : jarum :: tukang cat : ? | berus | pembaris, penebuk, penukul
+posmen : surat :: penghantar makanan : ? | makanan | perabot, alat ganti, kain
+pustakawan : buku :: penjaga zoo : ? | haiwan | artifak, setem, jubin
+jurugambar : kamera :: tukang kebun : ? | cangkul | stapler, termometer, mikrofon
+nelayan : ikan :: penternak lebah : ? | lebah | ulat, tebuan, belalang
+tukang paip : paip air :: juruelektrik : ? | pendawaian | longkang, tingkap, perabot
+pengadil : perlawanan :: konduktor : ? | persembahan orkestra | pameran lukisan, bengkel jahitan, pasar tani
+penyanyi : lagu :: penyair : ? | puisi | lakonan, arca, tarian
+novelis : novel :: pengukir : ? | arca | risalah, lagu, filem
+jam : masa :: termometer : ? | suhu | jarak, jisim, isi padu
+penimbang : berat :: pita ukur : ? | panjang | suhu, masa, bunyi
+kompas : arah :: jam randik : ? | tempoh | tekanan, kelajuan, suhu
+teropong : objek jauh :: mikroskop : ? | objek amat kecil | objek terlalu terang, objek terlalu berat, objek terlalu panas
+mikrofon : bunyi :: kamera : ? | gambar | bau, rasa, suhu
+pen : menulis :: gunting : ? | menggunting | mengikat, menggam, mengukur
+penyapu : lantai :: berus gigi : ? | gigi | rambut, kuku, bibir
+sikat : rambut :: seterika : ? | pakaian | pinggan, tingkap, permaidani
+pengasah pensel : pensel :: pengilat kasut : ? | kasut | kertas, tepung, kapas
+kunci : membuka mangga :: pembuka tin : ? | membuka tin | memecahkan ais, mengikat tali, mengetuk paku
+peti sejuk beku : membekukan :: ketuhar : ? | membakar | menapis, menjemur, mengayak
+tukul : paku :: pemutar skru : ? | skru | bolt, tali, dawai
+penyepit : menyepit :: senduk : ? | mencedok | mengisar, meniris, memerah
+pinggan : makanan :: cawan : ? | minuman | alat tulis, cucian, buku
+sarung bantal : bantal :: sarung tangan : ? | tangan | lengan, telinga, kaki
+sarung tilam : tilam :: sarung telefon : ? | telefon | tetikus, pembesar suara, kamera
+kotak pensel : pensel :: bekas kanta lekap : ? | kanta lekap | sikat, cermin mata, berus gigi
+rak kasut : kasut :: rak buku : ? | buku | pinggan, pasu, botol
+poket seluar : seluar :: laci meja : ? | meja | tikar, pemadam, tuala
+pintu : tombol :: laci : ? | pemegang | alas kaki, pengelap, engsel
+rumah : bumbung :: botol : ? | penutup botol | label, rak, dulang
+buku : halaman :: bangunan : ? | tingkat | lorong, perabot, lampu
+motosikal : hendal :: kereta : ? | stereng | tali sawat, bonet, pengelap cermin
+kereta api : landasan kereta api :: kereta : ? | jalan raya | sungai, laluan udara, laluan pejalan kaki
+sampan dayung : dayung :: perahu layar : ? | layar | roda, hos, stereng
+kapal : pelabuhan :: pesawat : ? | lapangan terbang | terminal bas, stesen kereta api, jeti
+kapten kapal : kapal :: juruterbang : ? | pesawat | kereta api, feri, bas
+bas penumpang : penumpang :: lori kargo : ? | barang | jururawat, pelancong, penonton
+lampu merah : berhenti :: lampu hijau : ? | teruskan perjalanan | matikan enjin, undur, letak kenderaan
+jalan raya : kenderaan :: laluan pejalan kaki : ? | orang berjalan kaki | kereta lumba, bas sekolah, kereta api
+air membeku : ais :: air menyejat : ? | wap air | hujan batu, embun, salji
+ais : air :: coklat pepejal : ? | coklat cair | gula pasir, serbuk koko, susu sejuk
+air mendidih : wap :: kayu terbakar : ? | asap | embun, kabus, hujan
+limau : jus limau :: kelapa parut : ? | santan | tepung gandum, air tebu, cuka
+susu : yogurt :: kacang soya : ? | tempe | bihun, jem, kerisik
+biji kopi : kopi :: daun teh : ? | teh | sirap, cuka, madu
+tanah liat : pasu :: rotan : ? | bakul | jubin, kaca, kapur
+plastik : botol plastik :: buluh : ? | penyepit buluh | periuk besi, tikar getah, gelas kaca
+tebu : gula tebu :: kelapa sawit : ? | minyak sawit | santan, susu soya, kopi
+gandum : tepung gandum :: beras : ? | tepung beras | serbuk koko, gula pasir, bijirin jagung
+jagung : bertongkol :: pisang : ? | bertandan | berkelopak, berumbi, berduri
+bunga : kelopak :: daun : ? | urat | putik, debunga, isi buah
+pokok : akar :: rumah : ? | asas | tingkap, pintu, bumbung
+pokok kelapa : darat :: teratai : ? | kolam | gurun, gua, kawasan berais
+durian : duri :: kelapa : ? | sabut | sisik, bulu, taring
+udang : kulit keras :: ikan bersisik : ? | sisik | tanduk, bulu, sayap
+burung : sayap :: ikan : ? | sirip | tanduk, kaki, misai
+kuda : meringkik :: lembu : ? | menguak | berkokok, mendengkur, berkicau
+ayam jantan : berkokok :: kucing : ? | mengiau | menguak, berkokok, berkicau
+katak : berudu :: nyamuk : ? | jentik-jentik | anak cicak, ulat bulu, anak ikan
+rama-rama : ulat beluncas :: lalat : ? | belatung | berudu, anak kura-kura, anak itik
+lembu : kandang :: ayam : ? | reban | kolam, akuarium, pasu
+ikan peliharaan : akuarium :: burung peliharaan : ? | sangkar | bakul beras, pasu, dulang
+lebah : madu :: ayam betina : ? | telur | sirip, gading, cangkerang
+kambing : mamalia :: penyu : ? | reptilia | burung, ikan, amfibia
+ladam : kuda :: kasut : ? | manusia | ikan, burung, ulat
+mata : melihat :: telinga : ? | mendengar | merasa, menghidu, menyentuh
+lidah : rasa :: hidung : ? | bau | cahaya, suhu, bunyi
+tangan : jari tangan :: kaki : ? | jari kaki | kuku tangan, siku, pergelangan tangan
+lengan : siku :: kaki : ? | lutut | bahu, leher, pergelangan tangan
+dada : jantung :: kepala : ? | otak | paru-paru, usus, buah pinggang
+gitar : dipetik :: seruling : ? | ditiup | digesek, diketuk, digoncang
+biola : penggesek :: genderang : ? | pemukul | pemetik, peniup, pengapit
+badminton : bulu tangkis :: boling : ? | bola boling | bola pingpong, bola ragbi, bola golf
+bola keranjang : gelung :: bola sepak : ? | gawang | pelantar, papan lonjak, tiang penamat
+pelari : berlari :: perenang : ? | berenang | meluncur, melompat, merangkak
+acara pecut : trek :: acara renang : ? | kolam | gelanggang, padang, balapan
+kek : dibakar :: pau : ? | dikukus | dijemur, dikisar, direneh
+bawang putih : ulas :: tebu : ? | ruas | tangkai, helai, kuntum
+sudu : menyuap :: penyedut minuman : ? | menyedut | mencincang, mengisar, menguli
+pisau : menghiris :: lesung dan alu : ? | menumbuk | menapis, mengayak, meniris
+telur : kulit telur :: pisang : ? | kulit pisang | sabut, duri, sisik
+aiskrim : sejuk :: sup baru mendidih : ? | panas | masam, tawar, rangup
+garam : masin :: gula : ? | manis | pahit, kelat, masam
+asam jawa : masam :: peria : ? | pahit | manis, masin, tawar
+sejuk : panas :: gelap : ? | terang | redup, kelam, malap
+pendek : panjang :: cetek : ? | dalam | dangkal, landai, rata
+tajam : tumpul :: halus : ? | kasar | licin, lembut, jernih
+bersih : kotor :: kosong : ? | penuh | lapang, cetek, sesak
+siang : malam :: awal : ? | lewat | segera, sempat, cepat
+masuk : keluar :: naik : ? | turun | tiba, undur, singgah
+rajin : malas :: berani : ? | takut | tabah, tenang, sabar
+untung : rugi :: menang : ? | kalah | seri, mara, lulus
+cepat : pantas :: harum : ? | wangi | hapak, hangit, hanyir
+duka : sedih :: riang : ? | ceria | risau, geram, murung
+aman : damai :: lihai : ? | mahir | cuai, lalai, kekok
+gelisah : resah :: gerun : ? | gentar | girang, tenang, bangga
+beli : pembeli :: jual : ? | penjual | jualan, berjual, menjual
+tulis : penulis :: lukis : ? | pelukis | lukisan, melukis, dilukis
+renang : berenang :: lari : ? | berlari | pelari, larian, dilarikan
+baca : bacaan :: tulis : ? | tulisan | penulis, menulis, ditulis
+besar : membesar :: kecil : ? | mengecil | diperkecil, terkecil, kekecilan
+dua : genap :: tiga : ? | ganjil | pecahan, negatif, perpuluhan
+tiga : segi tiga :: empat : ? | segi empat | segi lima, segi enam, bulatan
+meter : panjang :: liter : ? | isi padu | suhu, jisim, masa
+Isnin : Selasa :: Rabu : ? | Khamis | Jumaat, Sabtu, Ahad
+Januari : Februari :: September : ? | Oktober | November, Julai, Ogos
+minit : saat :: jam : ? | minit | hari, minggu, bulan

@@ -1,22 +1,85 @@
-@young: é o filhote de
-cachorrinho | cachorro
-gatinho | gato
+@young: é filhote de
 bezerro | vaca
-potro | cavalo
-pintinho | galinha
+potro | égua
+leitão | porca
 cordeiro | ovelha
+cabrito | cabra
+pintinho | galinha
+patinho | pata
+gatinho | gata
+cachorro recém-nascido | cadela
 girino | sapo
-leitão | porco
+larva de borboleta | borboleta
+alevino de tilápia | tilápia
+filhote de pavão | pavoa
+filhote de coelho | coelha
+filhote de búfalo | búfala
+filhote de onça | onça-pintada
+filhote de canguru | canguru
+filhote de capivara | capivara
+filhote de tamanduá | tamanduá
+filhote de lontra | lontra
+filhote de pinguim | pinguim
+filhote de anta | anta
+filhote de golfinho | golfinho
+filhote de ema | ema
+filhote de zebra | zebra
+cachorrinho | cachorro
 @home: vive em
-abelha | colmeia
+abelha-doméstica | colmeia
+formiga-cortadeira | formigueiro
+cupim-de-montículo | cupinzeiro
+galinha criada no quintal | galinheiro
+porco de criação | chiqueiro
+cavalo de competição | baia
+cão de abrigo | canil
+hamster de estimação | gaiola
+peixe ornamental | aquário
+água-viva marinha | oceano
+truta de riacho | riacho
+peixe-palhaço | anêmona-do-mar
+craca costeira | costão rochoso
+caranguejo-uçá | manguezal
+bicho-da-goiaba | goiaba
+larva do mosquito-da-dengue | água parada
+minhoca de jardim | solo úmido
+morcego cavernícola | caverna
+mico-leão-dourado | mata atlântica
+lobo-guará | cerrado
+tatu-canastra | toca
+coruja-buraqueira | buraco no chão
+pinguim-imperador | região antártica
+camelo-bactriano selvagem | deserto frio
+camarão de água doce | rio
 aranha | teia
 cavalo | estábulo
-coelho | toca
 passarinho | ninho
-peixe | aquário
-formiga | formigueiro
-porco | chiqueiro
-@use: serve para
+@use: é usado para
+termômetro | medir a temperatura
+cronômetro | marcar o tempo decorrido
+calendário | consultar datas
+binóculo | observar objetos distantes
+microscópio | ampliar a imagem de objetos minúsculos
+ralador | ralar alimentos
+espremedor | extrair suco de frutas
+coador | separar o pó do café
+escorredor de macarrão | drenar a água da massa cozida
+abridor de latas | abrir latas fechadas
+funil | transferir líquido para um frasco de boca estreita
+rolo de massa | estender massa de pão
+pilão | triturar temperos
+pincel | aplicar tinta
+estilete | recortar papelão
+grampeador | prender folhas com grampos
+apontador | fazer a ponta do lápis
+barbante | amarrar pacotes
+espanador | tirar o pó dos móveis
+regador | molhar as plantas
+guarda-chuva | proteger da chuva
+cadeado | trancar um portão
+ferro de passar | desamassar roupas
+saca-rolhas | puxar rolhas de garrafas
+varal | pendurar roupas para secar
 tesoura | cortar
 caneta | escrever
 vassoura | varrer
@@ -24,22 +87,66 @@ chave | abrir portas
 escada | subir
 agulha | costurar
 forno | assar
-guarda-chuva | proteger da chuva
 @source: é feito de
+suco de laranja | laranja espremida
+café coado | grãos de café torrados e moídos
+chá de camomila | flores de camomila
+fubá | milho moído
+polvilho | fécula de mandioca
+tofu | leite de soja coagulado
+purê de batata | batata cozida e amassada
+manteiga | creme de leite batido
+geleia de morango | morango cozido com açúcar
+óleo de girassol | óleo extraído de sementes de girassol
+farinha de rosca | pão seco triturado
+farinha de aveia | aveia moída
+paçoca de amendoim | amendoim triturado com açúcar
+doce de abóbora | abóbora cozida com açúcar
+coco ralado | polpa de coco
+leite em pó | leite desidratado
+cubo de gelo | água congelada
+tijolo de barro | argila
+rolha natural | cortiça
+tábua de pinus | madeira de pinus
+sacola de algodão | tecido de algodão
+fio de cobre | cobre
+panela de alumínio | alumínio
+estaca de bambu | bambu
+assadeira de vidro | vidro
 pão | farinha
 queijo | leite
 papel | madeira
-vidro | areia
 vela | cera
 suéter | lã
-manteiga | creme
 suco de uva | uva
 @work: trabalha em
+padeiro | padaria
+açougueiro | açougue
+cabeleireiro | salão de beleza
+barbeiro | barbearia
+sapateiro | sapataria
+joalheiro | joalheria
+florista | floricultura
+bibliotecário | biblioteca
+livreiro | livraria
+frentista | posto de combustível
+veterinário | clínica veterinária
+dentista | consultório odontológico
+farmacêutico | farmácia
+merendeira | cozinha escolar
+professor | sala de aula
+pedreiro | canteiro de obras
+mecânico | oficina mecânica
+borracheiro | borracharia
+garçom | restaurante
+técnico de laboratório | laboratório
+bilheteiro | bilheteria
+camareira | hotel
+feirante | feira livre
+maquinista | trem
+comissário de bordo | avião
 médico | hospital
-professor | escola
 cozinheiro | cozinha
 fazendeiro | fazenda
-bibliotecário | biblioteca
 juiz | tribunal
 piloto | cabine
-padeiro | padaria

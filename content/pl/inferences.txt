@@ -1,0 +1,78 @@
+# Gdy Nina wysiadła z tramwaju, z parasoli przechodniów kapała woda. Jej telefon pokazywał drugą po południu, a biblioteka miała być otwarta od trzeciej.
+Co najpewniej padało tuż przed przyjazdem Niny? | deszcz | grad wielkości orzechów, suchy śnieg, pył niesiony wiatrem | z parasoli przechodniów kapała woda
+Ile czasu zostało do otwarcia biblioteki? | godzina | kwadrans, pół godziny, dwie godziny | telefon pokazywał drugą po południu, a biblioteka miała być otwarta od trzeciej
+# W sklepie Emil przymierzył kurtkę i dwa razy podwinął mankiety. Przy kasie oddał banknot dwudziestozłotowy za czapkę z metką na piętnaście złotych.
+Co Emil zauważył przy przymierzaniu kurtki? | rękawy były za długie | suwak był zepsuty, kieszenie były za płytkie, kołnierz był za ciasny | dwa razy podwinął mankiety
+Ile reszty powinien dostać Emil? | pięć złotych | dwa złote, trzy złote, dziesięć złotych | oddał banknot dwudziestozłotowy za czapkę z metką na piętnaście złotych
+# Kuchenny zegar nie tykał, a jego wskazówki stały mimo ruchu wskazówek na zegarku Tosi. Kiedy Tosia przesunęła zegar, zobaczyła na ścianie jasny okrąg na tle pożółkłej farby.
+Co stało się z kuchennym zegarem? | przestał działać | chodził za szybko, wybijał pełną godzinę, wskazywał godzinę w innej strefie | Kuchenny zegar nie tykał, a jego wskazówki stały
+Dlaczego fragment ściany za zegarem był jaśniejszy? | zegar przez dłuższy czas go zasłaniał | na ścianę padała wiązka z latarki, fragment ściany był pokryty lustrem, ktoś nakleił kartkę na tarczę | Kiedy Tosia przesunęła zegar, zobaczyła na ścianie jasny okrąg na tle pożółkłej farby
+# Przed wyprawą Michał zobaczył, że na mapie most przekreślono i dorysowano strzałki do kładki. Na końcu leśnej ścieżki zaznaczono kran z wodą pitną.
+Którędy Michał powinien przeprawić się na drugi brzeg? | po wąskim przejściu dla pieszych | po przekreślonym moście, tunelem, promem | most przekreślono i dorysowano strzałki do kładki
+Co Michał może uzupełnić na końcu ścieżki? | zapas wody w bidonie | zapas pieczywa, baterie w latarce, powietrze w oponach | Na końcu leśnej ścieżki zaznaczono kran z wodą pitną
+# W pracowni florystycznej na cztery bukiety przygotowano po trzy gałązki eukaliptusa. Gotowe bukiety pracownica wstawiła łodygami do wiadra z wodą.
+Ile gałązek eukaliptusa przygotowano w sumie? | dwanaście | siedem, osiem, szesnaście | na cztery bukiety przygotowano po trzy gałązki eukaliptusa
+Po co pracownica wstawiła bukiety do wody? | żeby dłużej zachowały świeżość | żeby szybciej wyschły, żeby łodygi zmieniły kolor na niebieski, żeby rozdzielić bukiety | Gotowe bukiety pracownica wstawiła łodygami do wiadra z wodą
+# Na podłodze w przedpokoju Kaśka zauważyła ślady małych łap prowadzące od otwartej furtki do miski. Na dnie miski leżało kilka okruszków karmy, choć rano była pełna.
+Co zostawiło ślady w przedpokoju? | zwierzę | rower, konewka, buty ogrodowe | ślady małych łap prowadzące od otwartej furtki do miski
+Co najprawdopodobniej stało się z większością karmy? | została zjedzona | napęczniała od wody, zamieniła się w lód, nadal wypełniała miskę | Na dnie miski leżało kilka okruszków karmy, choć rano była pełna
+# Jagoda zeszła do garażu z pompką, bo obręcz roweru niemal dotykała ziemi. Po chwili opona stwardniała, ale kiedy Jagoda odłączyła pompkę, usłyszała syk.
+Czego brakowało w oponie przed użyciem pompki? | powietrza | smaru, wody, bieżnika | zeszła do garażu z pompką, bo obręcz roweru niemal dotykała ziemi
+Co najpewniej działo się po odłączeniu pompki? | opona znowu traciła ciśnienie | obręcz sama się prostowała, koło obracało się szybciej, pompka zasysała wodę | kiedy Jagoda odłączyła pompkę, usłyszała syk
+# Przy wejściu na wystawę Iga podała bilet z wczorajszą datą. Kiedy tego samego dnia wróciła z właściwym biletem, po drodze z kasy obejrzała jeszcze dwa zdjęcia w holu.
+Czemu pierwszy bilet Igi mógł nie zostać przyjęty? | obowiązywał poprzedniego dnia | był zbyt duży, miał złą cenę, należał do innej osoby | Iga podała bilet z wczorajszą datą
+Czy Iga musiała wejść na wystawę, by obejrzeć jakiekolwiek prace? | można było coś obejrzeć już przed wejściem | wszystkie prace były za wejściem, pokazano je wyłącznie w kasie, hol służył wyłącznie jako przejście | po drodze z kasy obejrzała jeszcze dwa zdjęcia w holu
+# W kolejce w piekarni stało pięć osób przed Andrzejem. Jedna osoba z początku kolejki odłożyła tackę i wyszła, zanim obsłużono kogokolwiek.
+Które miejsce zajmował początkowo Andrzej? | szóste | czwarte, piąte, siódme | W kolejce w piekarni stało pięć osób przed Andrzejem
+Który w kolejce był Andrzej po wyjściu klienta? | piąty | trzeci, szósty, siódmy | W kolejce w piekarni stało pięć osób przed Andrzejem. Jedna osoba z początku kolejki odłożyła tackę i wyszła
+# Na próbie chóru przed koncertem jedna osoba tylko poruszała ustami, a dyrygentka zawołała, że jej nie słyszy. W połowie utworu śpiewacy bez nut zwrócili się do osób z otwartymi śpiewnikami.
+Czego zabrakło, gdy ta osoba poruszała ustami? | słyszalnego głosu | ruchu dyrygentki, miejsca w sali, światła nad sceną | jedna osoba tylko poruszała ustami, a dyrygentka zawołała, że jej nie słyszy
+Do czego przydały się otwarte śpiewniki? | do sprawdzenia dalszego tekstu | do strojenia pianina, do liczenia miejsc, do wyciszenia sali | W połowie utworu śpiewacy bez nut zwrócili się do osób z otwartymi śpiewnikami
+# Na tablicy w schronisku zapisano, że do jeziora idzie się godzinę w jedną stronę, a na polanę dwadzieścia minut. Łukasz musi wrócić pod schronisko za pięćdziesiąt minut i w obie strony będzie szedł tą samą drogą.
+Który cel spaceru zmieści się w czasie Łukasza? | miejsce oddalone o dwadzieścia minut | brzeg jeziora, oba miejsca po kolei, miejsce oddalone o godzinę | do jeziora idzie się godzinę w jedną stronę, a na polanę dwadzieścia minut. Łukasz musi wrócić pod schronisko za pięćdziesiąt minut
+Ile czasu Łukasz może spędzić na polanie przy marszu w podanym tempie? | dziesięć minut | dwadzieścia minut, pół godziny, czterdzieści minut | na polanę dwadzieścia minut. Łukasz musi wrócić pod schronisko za pięćdziesiąt minut i w obie strony będzie szedł tą samą drogą
+# Z czajnika stojącego na blacie nie dochodził żaden dźwięk, choć włącznik był opuszczony, a wtyczka leżała obok gniazdka. Hania postawiła obok trzy filiżanki, po jednej dla każdego gościa.
+Dlaczego czajnik nie zaczął grzać? | nie miał zasilania | zabrakło pokrywki, stał na mokrym blacie, miał zbyt duży uchwyt | wtyczka leżała obok gniazdka
+Ilu gości spodziewała się Hania? | trojga | dwojga, czworga, pięciorga | trzy filiżanki, po jednej dla każdego gościa
+# W drodze do pracy Adam widział szron na trawie i swój oddech w powietrzu. Dotarł przed otwarciem piekarni i przez szybę patrzył, jak piekarz wyjmuje blachę z pieca.
+Jaki był poranek, sądząc po widoku trawnika? | mroźny | upalny, parny i gorący, łagodny i ciepły | Adam widział szron na trawie
+Co wskazywało, że w piekarni pracowano już przed otwarciem? | trwało pieczenie | sprzedawano już chleb, ustawiono kolejkę przy kasie, rozstawiono stoliki dla klientów | Dotarł przed otwarciem piekarni i przez szybę patrzył, jak piekarz wyjmuje blachę z pieca
+# Renata odmierzyła do ciasta dwie szklanki mąki, po czym postanowiła zrobić podwójną porcję według tej samej receptury. Z dwóch foremek wybrała tę, z której papier wystawał ponad brzegi, żeby mieć za co go złapać.
+Ile mąki potrzeba na podwójną porcję? | cztery szklanki | trzy szklanki, pięć szklanek, sześć szklanek | dwie szklanki mąki, po czym postanowiła zrobić podwójną porcję
+W czym pomoże papier podczas wyjmowania gotowego ciasta? | pozwoli je unieść z formy | zapobiegnie przypaleniu wierzchu, zastąpi wałek do ciasta, ułatwi podzielenie na równe porcje | papier wystawał ponad brzegi, żeby mieć za co go złapać
+# W kawiarni na stole zostały dwa nakrycia i jeden rachunek. Goście ustalili, że zapłacą po równo, a na rachunku widniało czterdzieści złotych.
+Dla ilu osób przygotowano stół? | dla dwojga | dla jednej osoby, dla trojga, dla czworga | na stole zostały dwa nakrycia
+Ile przypada do zapłaty na osobę? | dwadzieścia złotych | dziesięć złotych, piętnaście złotych, trzydzieści złotych | dwa nakrycia i jeden rachunek. Goście ustalili, że zapłacą po równo, a na rachunku widniało czterdzieści złotych
+# Gdy Bartek zobaczył kałużę przed drzwiami balkonowymi, sięgnął po ścierkę i zamknął rozwarte drzwi. Z kosza przy balkonie wyjął też poduszki, z których po ściśnięciu ciekła woda.
+Skąd najprawdopodobniej dostała się woda przed drzwi balkonowe? | z zewnątrz przez otwarte drzwi | z pralki w łazience, z kosza na papier, ze szklanki na stole | zobaczył kałużę przed drzwiami balkonowymi, sięgnął po ścierkę i zamknął rozwarte drzwi
+Co trzeba zrobić z poduszkami przed położeniem ich na suchej kanapie? | wysuszyć je | napełnić je powietrzem, rozprasować ich pokrowce, włożyć do nich baterie | poduszki, z których po ściśnięciu ciekła woda
+# Na tablicy odjazdów przy kursie o piętnastej pojawiło się dwadzieścia minut opóźnienia. Pasażer wstał z ławki i przeszedł na peron trzeci, gdy pod numerem kursu zmieniono oznaczenie peronu z drugiego na trzeci.
+Na którą godzinę przesunął się odjazd? | na piętnastą dwadzieścia | na czternastą czterdzieści, na piętnastą dziesięć, na szesnastą | przy kursie o piętnastej pojawiło się dwadzieścia minut opóźnienia
+Gdzie pasażer zgodnie z wcześniejszą informacją miał wsiąść? | przy peronie numer dwa | przy peronie numer jeden, przy peronie numer cztery, przy peronie bez numeru | zmieniono oznaczenie peronu z drugiego na trzeci
+# Na stawie kaczki chodziły po gładkiej powierzchni, choć latem w tym miejscu pływały. Przy brzegu ogrodnik owinął włókniną donicę, w której zimuje mały krzew.
+Co utrzymywało kaczki nad wodą? | warstwa lodu | drewniany pomost, płaska tratwa, liście na powierzchni | kaczki chodziły po gładkiej powierzchni, choć latem w tym miejscu pływały
+Po co ogrodnik owinął donicę? | żeby chronić korzenie przed zimnem | żeby szybciej wysuszyć ziemię, żeby korzenie miały więcej słońca, żeby zwiększyć średnicę dna | ogrodnik owinął włókniną donicę, w której zimuje mały krzew
+# Przy wytyczaniu grządki Borys ustawił dwa paliki i naciągnął między nimi sznurek. Na koniec wyściółkował świeżo podlane grządki słomą, bo zapowiadano kilka gorących dni.
+W czym pomoże napięty sznurek? | w wyznaczeniu prostej krawędzi | w odmierzaniu ilości wody, w sprawdzeniu wilgotności ziemi, w liczeniu dni do zbiorów | ustawił dwa paliki i naciągnął między nimi sznurek
+Po co Borys przykrył mokrą ziemię słomą przed upałem? | żeby ziemia wolniej wysychała | żeby gleba szybciej wyparowała, żeby wodę wymieszać ze słomą, żeby ułatwić spływ wody z grządki | wyściółkował świeżo podlane grządki słomą, bo zapowiadano kilka gorących dni
+# W pierwszym pudełku leżało pięć świeczek na tort, a w drugim cztery. Przed zapaleniem zabrano jedną z pierwszego pudełka i odłożono do szuflady.
+Ile świeczek było w obu pudełkach przed zmianą? | dziewięć | siedem, osiem, dziesięć | W pierwszym pudełku leżało pięć świeczek na tort, a w drugim cztery
+Jak przedstawiały się liczby świeczek w pudełkach po zmianie? | w obu było tyle samo | w pierwszym były dwie więcej, w drugim zostało o jedną więcej, pierwsze pudełko było puste | W pierwszym pudełku leżało pięć świeczek na tort, a w drugim cztery. Przed zapaleniem zabrano jedną z pierwszego pudełka i odłożono do szuflady
+# W piwnicy Jola ustawiła słoik z datą zbiorów sprzed dwóch lat na przodzie półki. Na tegorocznych przetworach sprawdziła, czy nakrętka nie ugina się pod palcem i nie klika.
+Który słoik zawiera starsze przetwory? | ten stojący z przodu | ten stojący z tyłu, oba z tej samej partii, ten bez daty | ustawiła słoik z datą zbiorów sprzed dwóch lat na przodzie półki
+Co Jola chciała sprawdzić przy drugim słoiku? | czy słoik jest szczelnie zamknięty | czy zawartość jest słodka, czy słoik zmieści się pod półką, czy etykieta jest czytelna | sprawdziła, czy nakrętka nie ugina się pod palcem i nie klika
+# Marta czekała na przejściu, aż czerwona postać na sygnalizatorze zmieni się w zieloną. Po drugiej stronie zauważyła, że na wyświetlaczu tramwaju numer zastąpił napis Zjazd do zajezdni.
+Kiedy Marta mogła ruszyć przez ulicę? | po pojawieniu się sygnału zezwalającego pieszym na przejście | w chwili pojawienia się czerwonej postaci, dopiero po wyłączeniu sygnalizatora, dopiero po odjeździe tramwaju | czerwona postać na sygnalizatorze zmieni się w zieloną
+Co napis sugerował w sprawie kursu tramwaju? | tramwaj kończył zwykłą jazdę po linii | tramwaj rozpoczynał stały kurs do centrum, tramwaj jedzie bez przystanków do najbliższej pętli pasażerskiej, tramwaj zmienił się w autobus | na wyświetlaczu tramwaju numer zastąpił napis Zjazd do zajezdni
+# Po kolacji pozostały dwie porcje zupy, a Magda nalała jedną do pojemnika na jutrzejszy obiad. Pojemnik postawiła na najniższej półce w lodówce, obok termometru pokazującego cztery stopnie.
+Ile porcji Magda zostawiła poza pojemnikiem? | jedną | zero, dwie, trzy | pozostały dwie porcje zupy, a Magda nalała jedną do pojemnika
+Co można powiedzieć o temperaturze przy pojemniku? | była powyżej zera | była poniżej zera, wynosiła dokładnie zero, była pokojowa | w lodówce, obok termometru pokazującego cztery stopnie
+# Na kursie szycia Marysia zrobiła sześć oczek ściegu, zanim zauważyła, że nitka wysunęła się z igły. Przed następną próbą zrobiła supeł na wolnym końcu nawleczonej nitki.
+Co trzeba było zrobić z nitką, żeby ponownie szyć? | przewlec ją przez ucho igły | przykleić ją do nożyczek, zamoczyć ją w wodzie, przeciąć tkaninę wzdłuż szwu | nitka wysunęła się z igły
+Do czego przyda się supeł na końcu nitki? | nie pozwoli nitce przejść do końca przez tkaninę | będzie ostrzyć igłę przy każdym wkłuciu, zapobiegnie fałdowaniu całej tkaniny, zmieni kolor szwu | zrobiła supeł na wolnym końcu nawleczonej nitki
+# W sobotę rano opiekun szklarni uchylił okna po tym, jak termometr pokazał trzydzieści pięć stopni. Wieczorem zamknął okna przed zapowiadanym nocnym ochłodzeniem.
+Po co opiekun uchylił okna? | żeby wypuścić nadmiar ciepła | żeby jeszcze rozgrzać szklarnię, żeby zatrzymać dopływ powietrza, żeby szybciej zamoczyć szyby | uchylił okna po tym, jak termometr pokazał trzydzieści pięć stopni
+Jaki efekt miało dać wieczorne zamknięcie okien? | ograniczyć utratę ciepła | przyspieszyć wychładzanie, zwiększyć przeciąg, ułatwić dopływ zimnego powietrza | Wieczorem zamknął okna przed zapowiadanym nocnym ochłodzeniem
+# Przed lekcją Jacek wpisał do zeszytu datę 7 maja, a nauczycielka zwróciła uwagę, że lekcja jest dzień później. Jacek wytarł gumką tylko jeden znak i dopisał inny.
+Jaka była data lekcji według uwagi nauczycielki? | 8 maja | 6 maja, 9 maja, 7 czerwca | datę 7 maja, a nauczycielka zwróciła uwagę, że lekcja jest dzień później
+Jakiego przyboru najpewniej użył Jacek do wpisania daty? | ołówka | pióra maczanego w atramencie, pędzla z farbą, markera permanentnego | Jacek wytarł gumką tylko jeden znak i dopisał inny

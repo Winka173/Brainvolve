@@ -1,0 +1,130 @@
+@young: adalah anak dari
+anak kucing | kucing
+anak anjing | anjing
+anak kambing | kambing
+anak domba | domba
+pedet | sapi
+anak kerbau | kerbau
+anak kuda | kuda
+anak keledai | keledai
+anak kelinci | kelinci
+anak marmut | marmut
+anak ayam | ayam
+anak bebek | bebek
+anak angsa | angsa
+piyik merpati | merpati
+anak burung unta | burung unta
+anak merak | merak
+berudu | katak
+tukik | penyu
+jentik | nyamuk
+ulat sutra | ngengat sutra
+nimfa capung | capung
+anak buaya | buaya
+anak kanguru | kanguru
+anak panda | panda
+anak koala | koala
+@home: hidup di
+semut rangrang | sarang daun
+laba-laba jaring corong | liang berlapis sutra
+lebah madu | sarang bersisir
+burung walet liar | gua
+ikan badut | anemon laut
+ikan mas koki | akuarium
+belut sawah | sawah berlumpur
+ikan bandeng budidaya | tambak
+kepiting bakau | hutan bakau
+kerang darah | dasar perairan berlumpur
+bintang laut | dasar laut
+udang karang | celah karang
+teritip | permukaan batu di pantai
+cacing tanah | tanah lembap
+larva kumbang tanduk | kayu lapuk
+kutu rambut | rambut manusia
+berang-berang cakar kecil | tepian sungai
+kukang | tajuk pohon
+bekantan | hutan tepi sungai
+unta baktria liar | gurun berbatu
+penguin kaisar | kawasan es Antarktika
+kuda laut | padang lamun
+ayam petelur | kandang ayam
+bebek peliharaan | kandang bebek
+domba peliharaan | kandang domba
+@use: digunakan untuk
+gunting | memotong kertas
+sapu | menyapu lantai
+sisir | merapikan rambut
+penghapus | menghapus tulisan pensil
+penggaris | membuat garis lurus
+timbangan | menimbang bahan makanan
+termometer | mengukur suhu
+kompas | menentukan arah
+corong | menuang cairan ke botol
+saringan | menyaring ampas
+obeng | mengencangkan sekrup
+kunci pas | memutar mur
+amplas | menghaluskan permukaan kayu
+pompa | mengisi angin ban
+palu | menancapkan paku
+jangkar | menahan kapal di tempat
+dayung | menggerakkan perahu
+kelambu | menghalau nyamuk saat tidur
+parutan | memarut kelapa
+spatula | membalik telur di wajan
+penjepit jemuran | menahan pakaian di tali
+sekop | menggali tanah
+stempel | membubuhkan cap
+pembuka kaleng | membuka kaleng
+serokan | mengangkat gorengan dari minyak
+@source: terbuat dari
+tempe kedelai | kacang kedelai
+tape singkong | singkong
+ketan kukus | beras ketan
+bihun beras | tepung beras
+mi sagu | tepung sagu
+keripik pisang | pisang
+selai nanas | nanas
+dodol durian | durian
+susu oat | oat
+teh melati | daun teh beraroma melati
+kopi bubuk | biji kopi sangrai
+gula aren | nira aren
+santan | daging kelapa
+maizena | pati jagung
+yoghurt tawar | susu
+celemek denim | kain denim
+keranjang rotan | rotan
+tikar pandan | daun pandan
+keset sabut | sabut kelapa
+sapu lidi | lidi
+pot terakota | tanah liat
+kertas daur ulang | kertas bekas
+gelang perak | perak
+paku baja | baja
+cincin emas | emas
+@work: bekerja di
+apoteker | apotek
+pustakawan | perpustakaan
+guru | sekolah
+dosen | perguruan tinggi
+montir | bengkel
+tukang roti | toko roti
+barista | kedai kopi
+koki | dapur restoran
+resepsionis hotel | lobi hotel
+penyelam akuarium | akuarium umum
+penjaga satwa | kebun binatang
+kurator seni | galeri seni
+pemandu museum | museum
+penyiar | stasiun radio
+penyunting film | studio pascaproduksi
+teknisi pesawat | hanggar
+masinis | kabin lokomotif
+nakhoda | anjungan kapal
+ahli meteorologi | stasiun cuaca
+analis laboratorium | laboratorium
+terapis gigi | klinik gigi
+perangkai bunga | toko bunga
+penjaga mercusuar | mercusuar
+petani padi | sawah
+pemetik teh | perkebunan teh

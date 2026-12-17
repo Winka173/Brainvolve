@@ -1,0 +1,110 @@
+citrusvrucht | mandarijn | mango, pruim, vijg
+steenvrucht | perzik | appel, citroen, druif
+bladgroente | spinazie | radijs, pompoen, ui
+peulvrucht | linze | hazelnoot, zonnebloempit, boekweit
+graansoort | gerst | aardappel, lijnzaad, keker
+koolsoort | broccoli | prei, witlof, venkel
+keukenkruid | dille | kaneel, cacao, vanille
+eetbare paddenstoel | oesterzwam | zeekraal, andijvie, taugé
+zuivelproduct | yoghurt | kokosroom, olijfolie, appelstroop
+broodsoort | stokbrood | stroopwafel, pannenkoek, eierkoek
+pasta in buisjesvorm | penne | spaghetti, lasagne, tagliatelle
+harde kaas | parmezaan | brie, ricotta, mascarpone
+eetbare zeewiersoort | nori | waterkers, munt, peterselie
+keukenapparaat om te verhitten | magnetron | koelkast, keukenweegschaal, blikopener
+keukengerei om te zeven | vergiet | soeplepel, garde, deegroller
+snijgerei | koksmes | spatel, eierdop, maatbeker
+bestek | vork | servet, mok, kom
+serviesstuk | schoteltje | onderzetter, tafellaken, notenkraker
+tuingereedschap om te graven | spade | grasmaaier, gieter, takkenschaar
+materiaal om te tekenen | houtskool | klei, gips, touw
+kantoorartikel om te schrijven | balpen | liniaal, rekenmachine, ordner
+bevestigingsmateriaal | schroef | boor, vijl, rolmaat
+handgereedschap met tanden | handzaag | nijptang, hamer, kwast
+meetgereedschap | schuifmaat | moersleutel, koevoet, beitel
+onderdeel van een fiets | fietsketting | bougie, ruitenwisser, rugzak
+onderdeel van een auto | uitlaat | fietspomp, peddel, schaats
+motorloos vaartuig | roeiboot | veerboot, passagiersvliegtuig, bromfiets
+railvoertuig | tram | trolleybus, bakfiets, camper
+luchtvaartuig | zweefvliegtuig | onderzeeër, kabelwagen, driewieler
+luchthavenvoorziening | startbaan | spoorwegovergang, bushalte, aanlegsteiger
+wegmarkering | zebrapad | verkeerslicht, parkeermeter, vangrail
+verkeersdeelnemer te voet | wandelaar | treinreiziger, automobilist, passagier
+draagbare reisbagage | koffer | bureau, boekenkast, dressoir
+vervoerbewijs | treinkaartje | bibliotheekpas, kassabon, ansichtkaart
+plaats om te overnachten | hostel | station, zwembad, kapper
+werkruimte voor een kunstenaar | atelier | tribune, laadperron, fietsenstalling
+verkooppunt voor bloemen | bloemenkraam | schoenwinkel, fietsenzaak, bakkerij
+winkelmeubilair om iets uit te stallen | vitrine | bureaustoel, ladekast, kapstok
+plek om boeken te lenen | bibliotheek | bioscoop, buurttuin, wasserette
+ruimte om muziek op te nemen | opnamestudio | wachtruimte, bijkeuken, kleedkamer
+meubel om op te zitten | fauteuil | salontafel, nachtkastje, kledingkast
+beddengoed | hoeslaken | badmat, deurmat, theedoek
+raambekleding | rolgordijn | vloerkleed, bankhoes, tafelloper
+verlichtingsarmatuur | vloerlamp | wandklok, tijdschakelaar, stopcontact
+onderdeel van een deur | deurklink | vensterbank, dakpan, regenpijp
+dakbedekking | leisteen | behang, tapijt, laminaat
+vloerbekleding | parket | glaswol, muurverf, gordijnstof
+natuurlijk textiel | linnen | nylon, polyester, acryl
+handwerkgerei voor haken | haaknaald | verfroller, snijmat, griptang
+sluiting van kleding | rits | zoom, mouw, voering
+schoeisel | laars | want, muts, sjaal
+hoofdbedekking | pet | colbert, ceintuur, rok
+sieraad voor de pols | armband | broche, oorbel, haarspeld
+kleding voor de regen | regenpak | zwembroek, zomerjurk, strandhoed
+kleding om te slapen | pyjama | tuinbroek, regenjas, blazer
+slagwerkinstrument | tamboerijn | klarinet, viool, gitaar
+houten blaasinstrument | hobo | trompet, tuba, triangel
+strijkinstrument | cello | harp, accordeon, mandoline
+toetsinstrument | piano | fagot, ukelele, xylofoon
+muziekteken voor stilte | rustteken | bassleutel, maatstreep, kruis
+muzikale dansvorm in driekwartsmaat | wals | mars, polka, tango
+balsport met een net | volleybal | schaken, boogschieten, roeien
+wintersport op ijs | curling | veldhockey, handbal, wielrennen
+turnonderdeel | evenwichtsbalk | discus, surfplank, tennisracket
+atletiekonderdeel met een landingsbak | verspringen | hordenlopen, snelwandelen, estafette
+zwemslag | schoolslag | sprint, salto, opslag
+schaakstuk | loper | dominosteen, joker, dobbelsteen
+kaartkleur | klaveren | boer, koning, aas
+puzzel met cijfers | sudoku | cryptogram, rebus, woordzoeker
+digitale invoerapparatuur | toetsenbord | beeldscherm, luidspreker, projector
+opslagmedium | geheugenkaart | webcam, microfoon, koptelefoon
+leesteken | puntkomma | hoofdletter, alinea, lettergreep
+persoonlijk voornaamwoord | zij | onder, erg, ook
+telwoord | twaalf | weinig, blauw, lopen
+tijdseenheid | minuut | gram, liter, meter
+lengtemaat | kilometer | hectare, kilogram, milliliter
+inhoudsmaat | centiliter | decimeter, duizendtal, kilogram
+vlakke figuur met vier gelijke zijden | vierkant | zeshoek, cirkel, ellips
+ruimtelijke vorm | kubus | lijn, punt, driehoek
+even getal | achttien | drie, negen, elf
+priemgetal | dertien | vier, vijftien, twintig
+soort planeet | gasreus | komeet, nevel, meteoriet
+edelgas | helium | zuurstof, stikstof, waterstof
+metaal | koper | rubber, porselein, graniet
+halfedelsteen | amethist | krijt, kalksteen, basalt
+vloeibare neerslag | motregen | hagel, sneeuw, korrelsneeuw
+soort mist | grondmist | dauw, windvlaag, rijp
+wintermaand | januari | april, juni, september
+weekenddag | zondag | maandag, woensdag, vrijdag
+windrichting | zuidoost | zijwaarts, rechtdoor, bergaf
+soort hernieuwbare energie | zonne-energie | aardolie, steenkool, aardgas
+kunstmatig meer | stuwmeer | oceaan, zandbank, golf
+landvorm tussen twee hellingen | dal | schiereiland, duintop, kaap
+gebied waar een rivier zich vertakt aan zee | delta | gletsjer, rotswand, hoogvlakte
+loofboom | esdoorn | spar, lariks, den
+bolgewas | tulp | klimop, varen, lavendel
+klimplant | kamperfoelie | madeliefje, paardenbloem, heide
+plant met samengestelde bladeren | klaver | gras, weegbree, waterlelie
+vrucht van een eik | eikel | hazelnoot, kastanje, walnoot
+watervogel | fuut | merel, specht, huismus
+insect | lieveheersbeestje | teek, naaktslak, regenworm
+spinachtige | hooiwagen | mier, vlo, duizendpoot
+knaagdier | bever | egel, mol, vleermuis
+hoefdier | ree | haas, konijn, fret
+buideldier | wombat | luiaard, gordeldier, ijsbeer
+amfibie | vuursalamander | hagedis, ringslang, zeekrab
+schelpdier met twee kleppen | oester | kwal, bloedzuiger, inktvis
+platvis | schol | kabeljauw, haring, paling
+zeezoogdier | bruinvis | tonijn, rog, zeepaling
+lichaamsdeel met teennagels | voet | hand, schouder, knie
