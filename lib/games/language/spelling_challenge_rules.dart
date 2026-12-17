@@ -53,7 +53,7 @@ final class SpellingChallengeDeck {
   }
 
   static const gameId = 'LAN11';
-  static const generatorVersion = 5;
+  static const generatorVersion = 6;
   static const maxSeed = SeededRandom.maxSeed;
 
   final int seed;

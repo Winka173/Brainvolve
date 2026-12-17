@@ -11,7 +11,7 @@ một môn thể thao có lưới | bóng chuyền | bánh mì, cái tủ, hạt
 một bộ phận trên khuôn mặt | cái mũi | cái tay, bàn chân, đầu gối
 một loại côn trùng | con chuồn chuồn | con chó, con cá, con gà
 một dụng cụ để rán | cái chảo | cái thước, quyển vở, cái mũ
-hiện tượng làm khó nhìn xa | sương mù | cái bát, con trâu, quả na
+một hiện tượng làm giảm tầm nhìn | sương mù | cái bát, con trâu, quả na
 một ngày lễ | Tết Trung thu | buổi sáng, cái bàn, con sông
 một loại rau ăn lá | rau cải | quả bóng, cái kéo, ngôi sao
 màu của quả cam chín | màu cam | con mèo, cái ghế, cơn gió
@@ -19,9 +19,9 @@ một đồ dùng cá nhân | bàn chải đánh răng | cột điện, mái nh�
 một đồ uống từ cây mía | nước mía | viên gạch, cái lược, đôi giày
 một loài vật nuôi trong nhà | con mèo | con hổ, con sói, con báo
 một loại bánh truyền thống | bánh chưng | bánh xe, bánh lái, cái ấm
-hành tinh lớn nhất hệ Mặt Trời | sao Mộc | sao biển, hoa sao, ngôi nhà
+hành tinh lớn nhất trong hệ Mặt Trời | sao Mộc | sao biển, hoa sao, ngôi nhà
 một loài cá nước ngọt | cá chép | con chim, con ngựa, con ốc sên
-một đơn vị đo độ dài | mét | lít, ki lô gam, giây
+một đơn vị đo độ dài | mét | lít, kilôgam, giây
 một đơn vị đo thời gian | phút | mét, lít, gam
 một đồ chơi | con quay | cái cày, cái chổi, cái thớt
 một loại trang phục | áo dài | đôi đũa, cái nồi, quyển sách
@@ -47,14 +47,13 @@ một loại nước chấm | nước mắm | nước giếng, nước mưa, nư
 một loại vải | vải lụa | giấy bạc, gỗ thông, đá hoa
 một bộ phận của cây | cành cây | cánh chim, vây cá, sừng trâu
 một loài bò sát | con thằn lằn | con chim sẻ, con cá chép, con thỏ
-một loại kim loại | sắt | gỗ, nhựa, vải
 một loại cảm xúc | niềm vui | cái bàn, con đường, quả cam
 một đồ dùng trong phòng tắm | vòi hoa sen | cái cày, cái bút, cái bảng
 một dụng cụ đo | cái cân | cái kéo, cái kìm, cái búa
 một hoạt động thể dục | chạy bộ | ngủ trưa, xem phim, ăn cơm
 một loại cây ăn quả | cây nhãn | cây tre, cây thông, cây phi lao
 một con vật sống ở Bắc Cực | gấu trắng | lạc đà, hươu cao cổ, voi
-một loại hình nghệ thuật | hội họa | nấu ăn, giặt giũ, quét nhà
+một loại hình nghệ thuật dùng màu sắc và đường nét để tạo hình | hội họa | nấu ăn, giặt giũ, quét nhà
 một loại giày dép | đôi guốc | cái mũ, cái áo, cái khăn
 một loài cây có gai | cây xương rồng | cây chuối, cây lúa, cây sen
 một loại nhạc cụ gõ | cái trống | cây sáo, cây đàn bầu, cây kèn
@@ -64,7 +63,7 @@ một loại thực phẩm từ sữa | sữa chua | bánh mì, cơm nắm, rau 
 một loại phương tiện công cộng | xe buýt | xe đạp, xe máy, xe lăn
 một phòng trong nhà | phòng bếp | sân bay, bến xe, sân bóng
 một loại đá quý | ngọc bích | đá cuội, gạch, xi măng
-một thứ có ở biển | san hô | cây thông, núi lửa, đồng lúa
+một sinh vật sống ở biển | san hô | cây thông, núi lửa, đồng lúa
 một con vật ăn cỏ | con bò | con hổ, con sói, cá mập
-một loại chim biết bơi | con vịt | con sẻ, con cú, con đại bàng
+một loại chim biết bơi | con vịt | chim sẻ, con cú, con đại bàng
 một ngày trong tuần | thứ năm | tháng ba, mùa hạ, buổi tối

@@ -5,17 +5,17 @@ loài cây thân gỗ cho bóng mát | cây xà cừ | cây sà cừ, cây xà c
 nơi nhiều cây mọc tự nhiên | rừng rậm | dừng rậm, rừng dậm, dừng dậm
 nói chuyện vui vẻ với nhau | trò chuyện | chò chuyện, trò truyện, chò truyện
 cảm thấy xấu hổ | ngượng ngùng | ngượn ngùng, ngượng ngùn, nguợng ngùng
-không nói được thành lời | nghẹn ngào | nghẹng ngào, nghẹn nghào, ngẹn ngào
+xúc động đến mức khó nói thành lời | nghẹn ngào | nghẹng ngào, nghẹn ngàu, ngẹn ngào
 màu như lá cây | xanh lá | sanh lá, xanh lả, sanh lả
 dòng nước nhỏ chảy từ trên núi | con suối | con xuối, con suổi, con xuổi
-tiếng động rất nhỏ | khe khẽ | khe khẻ, khẽ khe, khe khễ
+với âm lượng rất nhỏ | khe khẽ | khe khẻ, khẽ khe, khe khễ
 bước đi chậm chạp | lững thững | lửng thửng, lững thửng, lửng thững
-cây có hoa vàng nở dịp Tết miền Nam | hoa mai | hoa may, hoa mải, hoa mãi
+hoa vàng nở dịp Tết ở miền Nam | hoa mai | hoa may, hoa mải, hoa mãi
 đồ ăn ngọt làm từ đường | kẹo | kẹu, kẻo, cẹo
 cái dùng để ngồi | ghế | ghê, ghé, gế
 dụng cụ bắt cá | cái lưới | cái lưởi, cái lướn, cái lưỡi
 vật nuôi kêu gâu gâu | con chó | con tró, con chõ, con chọ
-mặt trời mới mọc | bình minh | bình mính, bìn minh, bình mình
+lúc mặt trời mọc, bắt đầu một ngày mới | bình minh | bình mính, bìn minh, bình mình
 giọt nước đọng trên lá buổi sớm | giọt sương | dọt sương, giọt xương, dọt xương
 chỉ người có tuổi | người già | người dà, ngưới già, người giả
 trang phục mặc vào mùa đông | áo len | áo leng, áo lèn, áo lén
@@ -24,14 +24,14 @@ làm cho sạch bằng nước | rửa | rữa, dửa, rủa
 đồ dùng để quạt cho mát | cái quạt | cái quạc, cái quạ, cái quặt
 bận rộn suốt ngày | tất bật | tấc bật, tất bậc, tấc bậc
 cảm thấy rất mệt | mệt mỏi | mệt mõi, mệc mỏi, mệc mõi
-sạch sẽ gọn gàng | ngăn nắp | ngăng nắp, ngăn nắc, ngăng nắc
+gọn gàng, có trật tự | ngăn nắp | ngăng nắp, ngăn nắc, ngăng nắc
 âm thanh của mưa rơi | lộp độp | lộp đột, lộc độp, lộc độc
 cây cho quả để ăn | cây ăn quả | cây ăn quã, cây ăng quả, cây ăn của
 người đứng đầu một lớp học | lớp trưởng | lớp chưởng, lớp trưỡng, lớp trưởn
-lời hứa phải giữ | giữ lời | dữ lời, giữ lờy, dữ lờy
+làm đúng điều đã hứa | giữ lời | dữ lời, giữ lờy, dữ lờy
 không giống ai | đặc biệt | đặt biệt, đặc biệc, đặt biệc
-nhìn rất lâu | chăm chú | trăm chú, chăm trú, trăm trú
-đồ ăn có vị chua | chua chua | trua trua, chua trua, trua chua
+tập trung vào điều mình đang nhìn, nghe hoặc làm | chăm chú | trăm chú, chăm trú, trăm trú
+có vị hơi chua | chua chua | trua trua, chua trua, trua chua
 thời tiết lạnh buốt | rét buốt | dét buốt, rét buốc, dét buốc
 cây tre còn non | măng tre | mang tre, măng che, mang che
 giữ cho khỏi mất | gìn giữ | gìn dữ, ghìn giữ, dìn giữ
@@ -42,28 +42,28 @@ nói to để gọi người khác | gọi to | gọi tô, gọi tó, gội to
 nước mắt chảy ra | rơi lệ | dơi lệ, rơi lễ, dơi lễ
 cơn gió nhẹ thổi qua | làn gió | làng gió, làn dó, làng dó
 tạm thời không làm việc | nghỉ ngơi | nghĩ ngơi, ngỉ ngơi, nghỉ ngời
-suy nghĩ trong đầu | suy nghĩ | xuy nghĩ, suy nghỉ, xuy nghỉ
-nghe thấy âm thanh | lắng nghe | lắn nghe, lắng nge, lắn nge
+dùng trí óc để xem xét một vấn đề | suy nghĩ | xuy nghĩ, suy nghỉ, xuy nghỉ
+chú ý nghe | lắng nghe | lắn nghe, lắng nge, lắn nge
 đi qua một con sông bằng thuyền | sang sông | xang sông, sang xông, xang xông
 cầu vượt qua sông | cây cầu | cây câu, cây cẩu, cây cấu
 đồ vật làm bằng gốm | đồ gốm | đồ gôm, đồ gốn, đồ gồm
-cây có trái màu đỏ chứa nhiều hạt | quả lựu | quả lựa, quả lữu, quả lừu
+quả có nhiều hạt mọng nước, thường màu đỏ | quả lựu | quả lựa, quả lữu, quả lừu
 loại côn trùng kêu vào mùa hè | ve sầu | ve xầu, ve sấu, ve xấu
 màu của bầu trời ban ngày | xanh lam | sanh lam, xanh lâm, sanh lâm
 học thuộc lòng | thuộc bài | thuột bài, thuộc bãi, thuột bãi
 người sinh ra mình | cha mẹ | tra mẹ, cha mẽ, tra mẽ
 tình cảm giữa bạn bè | tình bạn | tìn bạn, tình bặn, tìn bặn
-cảm giác khi được khen | tự hào | tự hảo, tựu hào, tự hàu
-nhìn xa xăm | trầm ngâm | chầm ngâm, trầm ngân, chầm ngân
-ánh sáng rực rỡ | chói lọi | trói lọi, chói lội, trói lội
+cảm thấy hãnh diện về điều đáng quý hoặc đáng khen | tự hào | tự hảo, tựu hào, tự hàu
+lặng lẽ suy nghĩ sâu xa | trầm ngâm | chầm ngâm, trầm ngân, chầm ngân
+sáng rực đến mức chói mắt | chói lọi | trói lọi, chói lội, trói lội
 người cùng lớp | bạn cùng lớp | bạn cùn lớp, bạn cùng lớc, bạng cùng lớp
 có nhiều người qua lại | tấp nập | tấc nập, tấp nậc, tấc nậc
 từ chỉ sự im lặng | lặng lẽ | lặn lẽ, lặng lẻ, lặn lẻ
 dụng cụ để viết lên bảng | viên phấn | viên phân, viên phấng, viêng phấn
 món ăn nấu từ gạo và nước, rất loãng | cháo | cháu, chảo, trao
-ngồi xuống thấp | ngồi xổm | ngồi sổm, ngồi xỗm, ngồi xồm
+ngồi thấp, gập gối, mông không chạm đất | ngồi xổm | ngồi sổm, ngồi xỗm, ngồi xồm
 đồ chơi bay lên nhờ gió | con diều | con riều, con diêu, con dìu
-dòng nước lớn chảy ra biển | dòng sông | giòng sông, dòng xông, giòng xông
-bông hoa mới hé | nụ hoa | nữ hoa, nụ hoà, nủ hoa
+dòng nước tự nhiên lớn chảy qua đất liền | dòng sông | dòng xông, giồng sông, dòng sônh
+bông hoa còn chưa nở | nụ hoa | nữ hoa, nụ hoà, nủ hoa
 làm việc vất vả | cực nhọc | cựt nhọc, cực nhọt, cựt nhọt
-sự giúp đỡ lẫn nhau | đoàn kết | đoàng kết, đoàn kếc, đoàng kếc
+gắn bó và chung sức vì mục tiêu chung | đoàn kết | đoàng kết, đoàn kếc, đoàng kếc

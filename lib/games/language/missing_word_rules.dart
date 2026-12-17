@@ -53,7 +53,7 @@ final class MissingWordDeck {
   }
 
   static const gameId = 'LAN07';
-  static const generatorVersion = 6;
+  static const generatorVersion = 7;
   static const maxSeed = SeededRandom.maxSeed;
 
   final int seed;

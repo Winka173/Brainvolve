@@ -1,7 +1,7 @@
 người chữa bệnh cho người ốm | bác sĩ | thợ xây, ca sĩ, tài xế
 người dạy học ở trường | giáo viên | bác sĩ, nông dân, thợ may
 người trồng lúa trên đồng | nông dân | phi công, nhà báo, thợ điện
-người lái tàu thủy | thuyền trưởng | phi công, tài xế, kỹ sư
+người chỉ huy trên tàu thủy | thuyền trưởng | phi công, tài xế, kỹ sư
 người viết bài cho báo | nhà báo | đầu bếp, thợ hồ, thủ thư
 người cắt tóc cho khách | thợ cắt tóc | thợ mộc, thợ rèn, thợ điện
 người làm bánh mì | thợ làm bánh | thợ sửa xe, thợ may, thợ lặn
@@ -13,7 +13,7 @@ nơi xem phim trên màn hình lớn | rạp chiếu phim | thư viện, nhà kh
 nơi gửi tiền và rút tiền | ngân hàng | bưu điện, siêu thị, nhà sách
 nơi mua bán rau, thịt, cá hằng ngày | chợ | trường học, bảo tàng, bệnh viện
 nơi trưng bày cổ vật | bảo tàng | nhà máy, sân bóng, bến cảng
-nơi các em nhỏ học trước khi vào lớp một | mẫu giáo | đại học, nhà máy, ngân hàng
+nơi các em nhỏ học trước khi vào lớp một | trường mẫu giáo | trường đại học, nhà máy, ngân hàng
 nơi tàu thuyền neo đậu | bến cảng | sân bay, nhà ga, bến xe
 nơi nuôi nhiều loài thú cho mọi người xem | sở thú | nông trại, nhà kho, chợ
 nơi người ta đến để cầu nguyện và lễ Phật | chùa | chợ, trường, bệnh viện
@@ -33,13 +33,13 @@ con vật có cái vòi dài | con voi | con hươu, con ngựa, con trâu
 con vật có cổ rất dài | hươu cao cổ | ngựa vằn, lạc đà, voi
 con vật cho mật ngọt | con ong | con kiến, con ruồi, con muỗi
 con vật nhảy và có túi trước bụng | chuột túi | gấu túi, thỏ, khỉ
-con vật bò chậm và mang mai trên lưng | con rùa | con ếch, con cua, con cá
+con vật đi chậm, có mai cứng và có thể rụt đầu vào mai | con rùa | con ếch, con cua, con cá
 con vật kêu ò ó o mỗi sáng | gà trống | gà mái, vịt, ngỗng
 con vật sống dưới nước và thở bằng mang | con cá | con chim, con mèo, con thỏ
-con vật nhả tơ làm kén | con tằm | con nhện, con bướm, con sâu đo
+con vật được nuôi để lấy tơ dệt lụa | con tằm | con nhện, con bướm, con sâu đo
 mùa có hoa đào và hoa mai nở | mùa xuân | mùa hạ, mùa thu, mùa đông
 mùa nóng nhất trong năm | mùa hè | mùa xuân, mùa thu, mùa đông
-ngày cuối cùng của năm âm lịch | giao thừa | rằm, mùng một, Tết Đoan Ngọ
+thời khắc chuyển từ năm cũ sang năm mới | giao thừa | rằm, mùng một, Tết Đoan Ngọ
 lễ hội có rước đèn và phá cỗ | Trung thu | Tết, Giáng sinh, Thanh minh
 phần cơ thể dùng để nhìn | mắt | tai, mũi, miệng
 phần cơ thể dùng để nghe | tai | mắt, tay, chân
@@ -49,7 +49,7 @@ hiện tượng nước từ trên trời rơi xuống | mưa | nắng, gió, s�
 dải màu xuất hiện sau cơn mưa | cầu vồng | cực quang, sao băng, tia chớp
 ánh sáng lóe lên trên trời khi có giông | tia chớp | cầu vồng, ánh trăng, đom đóm
 lớp băng mỏng phủ cây cối vào sáng rét | sương muối | mưa phùn, sương mù, nắng sớm
-món ăn nước có bánh phở và thịt bò | phở bò | bún chả, cơm tấm, bánh mì
+món nước có bánh phở và thịt bò | phở bò | bún chả, cơm tấm, bánh mì
 bánh gói lá dong ăn vào ngày Tết | bánh chưng | bánh mì, bánh bao, bánh xèo
 đồ uống pha từ hạt rang xay | cà phê | trà, sữa, nước chanh
 quả có vỏ xanh, ruột đỏ, nhiều nước | dưa hấu | dưa chuột, bí đỏ, đu đủ
@@ -58,12 +58,12 @@ loại rau thường luộc và chấm nước mắm | rau muống | rau mùi, h
 người kể chuyện vui làm mọi người cười | người hài hước | người khó tính, người nghiêm khắc, người nhút nhát
 người chăm chỉ làm việc không ngừng | người cần cù | người lười biếng, người hay quên, người vụng về
 người hay giúp đỡ người khác | người tốt bụng | người keo kiệt, người ích kỷ, người nóng tính
-người không sợ nguy hiểm | người dũng cảm | người nhát gan, người lười biếng, người cẩu thả
+người dám đối mặt với nguy hiểm | người dũng cảm | người nhát gan, người lười biếng, người cẩu thả
 từ chỉ trạng thái muốn ăn | đói | no, khát, mệt
 từ chỉ trạng thái muốn uống | khát | đói, buồn ngủ, no
 từ chỉ việc ngủ một lát vào buổi trưa | ngủ trưa | thức khuya, dậy sớm, ăn trưa
 trò chơi hai đội cùng kéo một sợi dây | kéo co | nhảy dây, đá cầu, trốn tìm
-trò chơi đá một quả có lông gà | đá cầu | bóng đá, bóng rổ, cầu lông
+trò chơi dùng chân đá quả cầu qua lưới | đá cầu | bóng đá, bóng rổ, cầu lông
 dụng cụ âm nhạc có một dây của Việt Nam | đàn bầu | đàn tranh, đàn nguyệt, đàn nhị
 chiếc áo truyền thống của phụ nữ Việt Nam | áo dài | áo phông, áo khoác, áo len
 chiếc nón làm từ lá để che nắng | nón lá | mũ len, mũ bảo hiểm, mũ lưỡi trai

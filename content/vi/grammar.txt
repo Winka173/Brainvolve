@@ -2,16 +2,16 @@ Em đã đang học bài. | Em đang học bài. | Em đã đã học bài., Em 
 Ngày mai bố đã đi công tác. | Ngày mai bố sẽ đi công tác. | Ngày mai bố đang đã đi công tác., Ngày mai đã bố đi công tác., Ngày mai bố đã đang đi công tác.
 Hôm qua trời sẽ mưa rất to. | Hôm qua trời mưa rất to. | Hôm qua trời sẽ sẽ mưa rất to., Hôm qua sẽ trời mưa rất to., Hôm qua trời đang sẽ mưa rất to.
 Cái áo này rất đẹp lắm. | Cái áo này rất đẹp. | Cái áo này lắm rất đẹp., Cái áo này đẹp rất lắm., Cái áo này rất lắm đẹp.
-Các những quyển sách này của em. | Những quyển sách này của em. | Các những sách quyển này của em., Những các quyển sách này của em., Quyển các sách này của em.
+Các những quyển sách này đều là của em. | Những quyển sách này đều là của em. | Các những sách quyển này đều là của em., Những các quyển sách này đều là của em., Quyển các sách này đều là của em.
 Vì trời mưa nhưng em vẫn đi học. | Tuy trời mưa nhưng em vẫn đi học. | Vì trời mưa mà nhưng em vẫn đi học., Nên trời mưa nhưng em vẫn đi học., Vì trời mưa nên nhưng em vẫn đi học.
-Tuy em ốm nên em nghỉ học. | Vì em ốm nên em nghỉ học. | Tuy em ốm mà nên em nghỉ học., Nhưng em ốm nên em nghỉ học., Tuy em ốm thì nên em nghỉ học.
-Nếu trời nắng nhưng chúng em đi dã ngoại. | Nếu trời nắng thì chúng em đi dã ngoại. | Nếu trời nắng mà nhưng chúng em đi dã ngoại., Nhưng trời nắng thì chúng em đi dã ngoại., Nếu trời nắng nên nhưng chúng em đi dã ngoại.
+Tuy em ốm nên em nghỉ học. | Vì em ốm nên em nghỉ học. | Tuy em ốm mà nên em nghỉ học., Nhưng nên em ốm em nghỉ học., Tuy em ốm thì nên em nghỉ học.
+Nếu trời nắng nhưng chúng em đi dã ngoại. | Nếu trời nắng thì chúng em đi dã ngoại. | Nếu trời nắng mà nhưng chúng em đi dã ngoại., Nhưng nếu trời thì nắng chúng em đi dã ngoại., Nếu trời nắng nên nhưng chúng em đi dã ngoại.
 Bạn Nam cao hơn nhất lớp. | Bạn Nam cao nhất lớp. | Bạn Nam hơn cao nhất lớp., Bạn Nam cao nhất hơn lớp., Bạn Nam nhất cao hơn lớp.
 Quả cam này ngọt nhất hơn quả kia. | Quả cam này ngọt hơn quả kia. | Quả cam này nhất ngọt hơn quả kia., Quả cam này hơn ngọt nhất quả kia., Quả cam này ngọt hơn nhất quả kia.
 Em được bị cô khen. | Em được cô khen. | Em bị được cô khen., Em được cô bị khen., Bị em được cô khen.
 Bạn ấy được phạt vì đi muộn. | Bạn ấy bị phạt vì đi muộn. | Bạn ấy được bị phạt vì đi muộn., Bạn ấy phạt được vì đi muộn., Bị bạn ấy được phạt vì đi muộn.
 Mẹ em là một người rất là hiền lắm. | Mẹ em là một người rất hiền. | Mẹ em là một rất người hiền lắm., Mẹ em là người một rất hiền., Mẹ em lắm là người rất hiền.
-Con chó nó sủa rất to. | Con chó sủa rất to. | Con chó nó nó sủa rất to., Nó con chó sủa rất to., Con chó sủa nó rất to.
+Con chó nó nó sủa rất to. | Con chó sủa rất to. | Con chó sủa rất to nó nó., Nó con chó sủa rất to., Con chó sủa nó rất to.
 Chúng em cùng nhau cùng chơi. | Chúng em cùng nhau chơi. | Chúng em nhau cùng chơi cùng., Cùng chúng em nhau chơi., Chúng em cùng cùng nhau nhau chơi.
 Bà em đang nấu cơm ở trong bếp ở. | Bà em đang nấu cơm ở trong bếp. | Bà em đang nấu cơm ở ở trong bếp., Bà em đang ở nấu cơm trong bếp ở., Ở bà em đang nấu cơm trong bếp ở.
 Em thích ăn cam và em cũng thích ăn cam. | Em thích ăn cam. | Em thích ăn cam và cam cũng thích., Em cũng thích và ăn cam thích., Em thích cam và em cũng ăn cam thích.
@@ -23,8 +23,8 @@ Lan và Hoa họ là bạn thân. | Lan và Hoa là bạn thân. | Lan và Hoa h
 Mỗi buổi sáng em thường hay dậy sớm. | Mỗi buổi sáng em thường dậy sớm. | Mỗi buổi sáng em hay thường hay dậy sớm., Mỗi buổi sáng thường em hay dậy sớm hay., Mỗi buổi sáng em dậy thường hay sớm.
 Chiếc xe đạp của em màu là xanh. | Chiếc xe đạp của em màu xanh. | Chiếc xe đạp của em là màu là xanh., Chiếc xe đạp là của em màu xanh là., Chiếc xe là đạp của em màu xanh.
 Em rất là thích môn toán lắm. | Em rất thích môn toán. | Em thích rất là môn toán lắm., Em lắm rất là thích môn toán., Em thích môn toán rất là lắm.
-Anh trai em đang đi học ở trường đại học Hà Nội ở. | Anh trai em đang đi học ở trường đại học Hà Nội. | Anh trai em đang ở đi học trường đại học Hà Nội ở., Ở anh trai em đang đi học trường đại học Hà Nội., Anh trai em ở đang đi học ở trường đại học Hà Nội ở.
-Hôm nay em không có đi học. | Hôm nay em không đi học. | Hôm nay em có không có đi học., Hôm nay không em có đi học., Hôm nay em đi không có học.
+Anh trai em đang học tại Trường Đại học Hà Nội ở. | Anh trai em đang học tại Trường Đại học Hà Nội. | Anh trai em đang tại học Trường Đại học Hà Nội ở., Tại anh trai em đang học Trường Đại học Hà Nội., Anh trai em ở đang học tại Trường Đại học Hà Nội ở.
+Hôm nay em không không đi học. | Hôm nay em không đi học. | Hôm nay không em không đi học., Hôm nay không em đi học không., Hôm nay em đi không học không.
 Bạn có đã ăn cơm chưa? | Bạn đã ăn cơm chưa? | Bạn đã có ăn cơm có chưa?, Bạn ăn có đã cơm chưa?, Có bạn đã ăn cơm chưa?
 Con mèo đang ngủ trên ghế ở. | Con mèo đang ngủ trên ghế. | Con mèo đang ở ngủ trên ghế ở., Ở con mèo đang ngủ trên ghế., Con mèo ở đang ngủ ở trên ghế.
 Em đã làm xong bài tập rồi xong. | Em đã làm xong bài tập rồi. | Em đã xong làm bài tập rồi xong., Em xong đã làm bài tập rồi., Em đã làm bài tập xong rồi xong.
@@ -34,16 +34,16 @@ Em và bạn em chúng em đi chơi công viên. | Em và bạn em đi chơi cô
 Cây bàng trước cửa lớp rất là cao to lớn. | Cây bàng trước cửa lớp rất cao lớn. | Cây bàng trước cửa lớp rất là to lớn cao., Cây bàng rất là trước cửa lớp cao to lớn., Cây bàng trước cửa lớp cao to lớn rất là.
 Ông em thường đọc báo vào mỗi buổi sáng sớm mai. | Ông em thường đọc báo vào mỗi buổi sáng. | Ông em thường đọc báo vào mỗi buổi mai sáng sớm., Ông em thường mai đọc báo vào mỗi buổi sáng sớm., Ông em sớm thường đọc báo vào mỗi buổi sáng mai.
 Em cảm ơn cô vì cô đã giúp đỡ em ạ cảm ơn. | Em cảm ơn cô vì cô đã giúp đỡ em ạ. | Em cảm ơn cô vì cô đã cảm ơn giúp đỡ em ạ., Cảm ơn em cảm ơn cô vì cô đã giúp đỡ em ạ., Em cảm ơn cô cảm ơn vì cô đã giúp đỡ em ạ.
-Bức tranh này do em vẽ bởi. | Bức tranh này do em vẽ. | Bức tranh này bởi do em vẽ., Bức tranh này do bởi em vẽ bởi., Bởi bức tranh này do em vẽ.
+Bức tranh này do em vẽ bởi. | Bức tranh này do em vẽ. | Bức tranh này bởi do em vẽ., Bức tranh này do bởi em vẽ bởi., Bởi bức tranh này do em vẽ bởi.
 Chú chim nhỏ hót líu lo trên cành cây ở. | Chú chim nhỏ hót líu lo trên cành cây. | Chú chim nhỏ ở hót líu lo trên cành cây ở., Ở chú chim nhỏ hót líu lo trên cành cây., Chú chim nhỏ hót ở líu lo trên cành cây ở.
-Em đi học bằng xe đạp đi. | Em đi học bằng xe đạp. | Em đi đi học bằng xe đạp đi., Đi em đi học bằng xe đạp., Em học đi bằng xe đạp đi.
+Em đi đi học bằng xe đạp. | Em đi học bằng xe đạp. | Em đi đi học bằng xe đạp đi., Đi em đi học bằng xe đạp., Em học đi bằng xe đạp đi.
 Bạn Minh là học sinh giỏi nhất lớp em nhất. | Bạn Minh là học sinh giỏi nhất lớp em. | Bạn Minh là nhất học sinh giỏi lớp em nhất., Nhất bạn Minh là học sinh giỏi lớp em., Bạn Minh là học sinh nhất giỏi lớp em nhất.
 Ăn cơm xong thì sau đó em rửa bát. | Ăn cơm xong thì em rửa bát. | Ăn cơm xong thì sau đó sau đó em rửa bát., Sau đó ăn cơm xong em rửa bát thì., Thì ăn cơm xong sau đó em rửa bát.
 Chị em cao bằng với mẹ bằng. | Chị em cao bằng mẹ. | Chị em bằng cao với mẹ bằng., Bằng chị em cao với mẹ., Chị em cao với bằng mẹ bằng.
 Những bông hoa hồng này rất là thơm ngát lắm. | Những bông hoa hồng này rất thơm. | Những bông hoa hồng này lắm rất là thơm ngát., Những rất bông hoa hồng này thơm ngát lắm., Những bông hoa hồng này thơm ngát rất là lắm.
 Em xin phép cô cho em được ra ngoài được. | Em xin phép cô cho em ra ngoài. | Em xin phép cô được cho em ra ngoài được., Được em xin phép cô cho em ra ngoài., Em được xin phép cô cho em ra ngoài được.
 Ngôi nhà của bà em ở quê nằm ở bên cạnh dòng sông ở. | Ngôi nhà của bà em ở quê nằm bên cạnh dòng sông. | Ngôi nhà của bà em ở quê ở nằm bên cạnh dòng sông ở., Ở ngôi nhà của bà em ở quê nằm bên cạnh dòng sông., Ngôi nhà của bà em quê nằm ở bên cạnh ở dòng sông.
-Em rất muốn được đi tham quan Vịnh Hạ Long một lần đi. | Em rất muốn được đi tham quan Vịnh Hạ Long một lần. | Em rất muốn được đi đi tham quan Vịnh Hạ Long một lần., Đi em rất muốn được tham quan Vịnh Hạ Long một lần., Em rất muốn đi được tham quan Vịnh Hạ Long một lần đi.
+Em rất muốn được đi tham quan vịnh Hạ Long một lần đi. | Em rất muốn được đi tham quan vịnh Hạ Long một lần. | Em rất muốn được đi đi tham quan vịnh Hạ Long một lần., Đi em rất muốn được tham quan vịnh Hạ Long một lần., Em rất muốn đi được tham quan vịnh Hạ Long một lần đi.
 Lớp em có ba mươi lăm các bạn học sinh. | Lớp em có ba mươi lăm bạn học sinh. | Lớp em các có ba mươi lăm bạn học sinh., Lớp em có các ba mươi lăm học sinh bạn., Các lớp em có ba mươi lăm bạn học sinh.
 Bố em làm nghề là bác sĩ. | Bố em làm bác sĩ. | Bố em là làm nghề là bác sĩ., Bố em nghề làm là bác sĩ là., Là bố em làm nghề bác sĩ.
 Hôm nay trời nóng quá là. | Hôm nay trời nóng quá. | Hôm nay trời là nóng quá là., Là hôm nay trời nóng quá., Hôm nay là trời quá nóng là.

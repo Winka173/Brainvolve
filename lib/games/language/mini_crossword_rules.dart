@@ -111,7 +111,7 @@ final class MiniCrosswordDeck {
       ]);
 
   static const gameId = 'LAN22';
-  static const generatorVersion = 6;
+  static const generatorVersion = 7;
   static const maxSeed = SeededRandom.maxSeed;
   static const maxSide = 9;
 

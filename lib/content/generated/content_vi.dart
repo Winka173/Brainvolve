@@ -7,8 +7,7 @@ bút : viết :: kéo : ? | cắt | vẽ, đọc, nghe
 mắt : nhìn :: mũi : ? | ngửi | nghe, nói, đi
 chim : tổ :: người : ? | nhà | hang, chuồng, tổ ong
 ngày : đêm :: sáng : ? | tối | trưa, sớm, nắng
-bò : sữa :: ong : ? | mật | sáp, hoa, cánh
-lúa : gạo :: ngô : ? | bắp | lá, rễ, thân
+thóc : gạo :: lạc : ? | nhân lạc | lá lạc, rễ lạc, thân lạc
 gà con : gà :: bê : ? | bò | dê, ngựa, lợn
 nóng : lạnh :: cao : ? | thấp | dài, to, xa
 bác sĩ : bệnh viện :: giáo viên : ? | trường học | chợ, nhà máy, ngân hàng
@@ -16,7 +15,7 @@ bàn chân : giày :: bàn tay : ? | găng tay | mũ, khăn, kính
 mùa đông : rét :: mùa hè : ? | nóng | mưa phùn, se lạnh, sương muối
 đầu bếp : nấu ăn :: thợ may : ? | may áo | xây nhà, lái xe, trồng lúa
 ô : mưa :: kính râm : ? | nắng | gió, tuyết, sương
-cây : rễ :: nhà : ? | móng | mái, cửa, tường
+cây : rễ :: nhà : ? | móng | rèm, ổ khóa, bóng đèn
 xe đạp : bàn đạp :: thuyền : ? | mái chèo | bánh xe, cánh, đường ray
 thìa : ăn cháo :: đũa : ? | gắp thức ăn | cắt giấy, quét nhà, viết bài
 trứng : gà con :: hạt : ? | cây con | quả chín, lá khô, rễ già
@@ -26,19 +25,19 @@ lá : xanh :: tuyết : ? | trắng | đỏ, tím, đen
 tai : nghe :: miệng : ? | nói | nhìn, ngửi, cầm
 ấm : pha trà :: nồi : ? | nấu cơm | đựng sách, quét nhà, giặt đồ
 khỉ : chuối :: thỏ : ? | cà rốt | thịt, cá, xương
-chân : đi :: cánh : ? | bay | bơi, bò, nhảy
+chân : đi :: cánh : ? | bay | ngửi, nhai, nghe
 giày : dây giày :: áo : ? | cúc áo | đế, gót, mũi
 cha : con trai :: mẹ : ? | con gái | ông, bà, chú
 xe máy : xăng :: xe điện : ? | điện | dầu ăn, nước, gió
 mưa : ướt :: nắng : ? | khô | lạnh, ẩm, tối
 bắt đầu : kết thúc :: mở : ? | đóng | bật, khởi, chạy
-cây bút : mực :: bút chì : ? | than chì | nước, sơn, phấn
+bút máy : mực :: bút chì : ? | than chì | nước, sơn, phấn
 thư viện : sách :: tủ lạnh : ? | thức ăn | quần áo, giày dép, sách vở
 một : hai :: thứ hai : ? | thứ ba | chủ nhật, thứ năm, tháng hai
 đói : ăn :: khát : ? | uống | ngủ, chạy, hát
 giáo viên : học trò :: bác sĩ : ? | bệnh nhân | y tá, thuốc, giường
 kim : chỉ :: búa : ? | đinh | kéo, vải, keo
-sư tử : rừng :: cá voi : ? | biển | sông nhỏ, ao, giếng
+sư tử : đồng cỏ :: cá voi : ? | biển | ao, giếng, vũng nước
 đông : tây :: bắc : ? | nam | trên, dưới, giữa
 nến : sáp :: áo len : ? | sợi len | sợi tơ, da, giấy
 bức tranh : họa sĩ :: bài thơ : ? | nhà thơ | ca sĩ, diễn viên, kiến trúc sư
@@ -49,7 +48,7 @@ lửa : nóng :: băng : ? | lạnh | mềm, ấm, sáng
 học : giỏi :: chạy : ? | nhanh | đẹp, cao, xanh
 đàn : gảy :: trống : ? | đánh | thổi, kéo, bấm
 mắt : kính :: đầu : ? | mũ | tất, găng tay, giày
-quả cam : vỏ :: quả trứng : ? | vỏ trứng | lòng trắng, lòng đỏ, gà con
+quả cam : vỏ cam :: quả trứng : ? | vỏ trứng | lòng trắng, lòng đỏ, gà con
 chim : hót :: ếch : ? | kêu ộp ộp | gáy, sủa, rống
 bút chì : gọt :: dao : ? | mài | giặt, rửa, phơi
 nước : uống :: cơm : ? | ăn | nghe, xem, viết
@@ -57,9 +56,9 @@ cái chổi : quét :: cái khăn : ? | lau | cắt, viết, nấu
 tàu hỏa : đường ray :: ô tô : ? | đường bộ | bầu trời, dòng sông, đại dương
 mùa xuân : hoa đào :: mùa thu : ? | lá vàng | tuyết trắng, nắng gắt, hoa mai
 đồng hồ : giờ :: nhiệt kế : ? | nhiệt độ | cân nặng, chiều dài, tốc độ
-con tằm : tơ :: con nhện : ? | mạng | tổ, mật, sáp
-xe cứu hỏa : lính cứu hỏa :: xe cứu thương : ? | bác sĩ cấp cứu | thợ điện, đầu bếp, người đưa thư
-cười : vui :: khóc : ? | buồn | no, mệt, đói
+con tằm : tơ :: con nhện : ? | tơ nhện | mật, sáp, phấn hoa
+xe cứu hỏa : lính cứu hỏa :: xe cứu thương : ? | nhân viên cấp cứu | thợ điện, đầu bếp, người đưa thư
+cười : vui :: khóc : ? | buồn | no, khát, ngứa
 bàn chải : đánh răng :: lược : ? | chải tóc | cắt móng, rửa mặt, buộc dây
 tem : thư :: vé : ? | tàu xe | sách, bút, cơm
 máy bay : phi công :: tàu thủy : ? | thuyền trưởng | tài xế, phi hành gia, kỹ sư
@@ -71,10 +70,9 @@ voi : to :: kiến : ? | nhỏ | dài, nặng, cao
 ''',
   'antonyms': r'''
 đặc, loãng
-chín, xanh non
 thơm, hôi
 ngọt, đắng
-cay, nhạt
+đậm đà, nhạt nhẽo
 béo, gầy
 nhanh nhẹn, chậm chạp
 siêng năng, lười biếng
@@ -100,7 +98,6 @@ trơn, nhám
 nổi, chìm
 đầu, cuối
 phải, trái
-mua sắm, bán hàng
 xuất phát, về đích
 ngoan, hư
 vui vẻ, buồn bã
@@ -174,46 +171,46 @@ Bạn Nam chạy *nhanh nhanh về đích
 Em bé ngủ *rất say trong nôi
 Chú mèo nằm *yên lặng im bên cửa sổ
 Cả lớp *cùng đồng thanh hát vang
-Ông tưới *nước cho cây mỗi chiều
+Ông tưới *tưới nước cho cây mỗi chiều
 Bố đọc báo *xem sau bữa sáng
-Cô giáo *mỉm cười tươi với chúng em
+Cô giáo cười *cười tươi với chúng em
 Những chú chim hót líu lo *ở trên cành
 Chiếc lá rơi *rụng xuống mặt đất
 Em giúp mẹ *làm quét nhà
-Bé tập *bước đi từng bước
-Mẹ nấu *một nồi canh rất ngon
+Bé *tập tập đi từng bước
+Mẹ nấu một *một nồi canh rất ngon
 Trời đổ *xuống mưa rất to
 Chúng em xếp hàng *thẳng ngay ngắn chào cờ
 Anh trai *tôi em đá bóng rất giỏi
 Bạn Lan *vui mừng rỡ khi được khen
 Cả nhà quây quần bên *cạnh mâm cơm
 Bà hái *lấy rau ngoài vườn
-Chú chó vẫy *cái đuôi mừng chủ
+Chú chó vẫy *vẫy đuôi mừng chủ
 Những bông hoa *đang nở rộ vào mùa xuân
-Em làm *xong bài tập trước khi đi ngủ
+Em *đã làm xong bài tập trước khi đi ngủ
 Đàn cò bay *trở về tổ khi chiều xuống
 Ông chơi cờ tướng *cùng với bạn già
 Bé Na *thì rất thích vẽ tranh
 Mặt trời mọc *lên ở đằng đông
 Mưa rơi *rất lộp độp trên mái tôn
-Các bạn nhỏ thả *những diều trên đê
-Mẹ cắm *một bình hoa thật đẹp
-Bác sĩ khám *bệnh cho bà rất kỹ
+Các bạn nhỏ thả *bay diều trên đê
+Mẹ cắm một *một bình hoa thật đẹp
+Bác sĩ khám *khám bệnh cho bà rất kỹ
 Em tặng *cho mẹ một bông hoa hồng
 Chú bộ đội *đang canh gác nơi biên giới
-Cây bàng tỏa bóng mát *rượi cho sân trường
+Cây bàng tỏa bóng mát *mát khắp sân trường
 Cả lớp đi *đến tham quan bảo tàng
 Gió thổi rì rào qua *những rặng tre
 Em *đi đánh răng trước khi ngủ
 Những con thuyền ra khơi *để đánh cá
-Bạn Minh đọc *quyển sách ở thư viện
+Bạn Minh đọc *đọc sách ở thư viện
 Ông mặt trời lặn *xuống sau rặng núi
-Bố dạy em *tập bơi ở hồ bơi
+Bố dạy em *tập bơi ở bể bơi
 Cô phát *ra phần thưởng cho học sinh giỏi
-Bạn Hoa giúp *đỡ bà cụ qua đường
+Bạn Hoa giúp *giúp bà cụ qua đường
 Những ngôi sao lấp lánh *sáng trên trời đêm
 Chim én bay *trở về báo hiệu mùa xuân
-Em học *chơi đàn piano mỗi tối thứ bảy
+Em *học học đàn dương cầm mỗi tối thứ bảy
 Gia đình em *cùng ăn cơm cùng nhau
 Chiếc xe buýt dừng *lại ở bến
 Dòng sông uốn *cong quanh ngôi làng nhỏ
@@ -233,7 +230,7 @@ một môn thể thao có lưới | bóng chuyền | bánh mì, cái tủ, hạt
 một bộ phận trên khuôn mặt | cái mũi | cái tay, bàn chân, đầu gối
 một loại côn trùng | con chuồn chuồn | con chó, con cá, con gà
 một dụng cụ để rán | cái chảo | cái thước, quyển vở, cái mũ
-hiện tượng làm khó nhìn xa | sương mù | cái bát, con trâu, quả na
+một hiện tượng làm giảm tầm nhìn | sương mù | cái bát, con trâu, quả na
 một ngày lễ | Tết Trung thu | buổi sáng, cái bàn, con sông
 một loại rau ăn lá | rau cải | quả bóng, cái kéo, ngôi sao
 màu của quả cam chín | màu cam | con mèo, cái ghế, cơn gió
@@ -241,9 +238,9 @@ một đồ dùng cá nhân | bàn chải đánh răng | cột điện, mái nh�
 một đồ uống từ cây mía | nước mía | viên gạch, cái lược, đôi giày
 một loài vật nuôi trong nhà | con mèo | con hổ, con sói, con báo
 một loại bánh truyền thống | bánh chưng | bánh xe, bánh lái, cái ấm
-hành tinh lớn nhất hệ Mặt Trời | sao Mộc | sao biển, hoa sao, ngôi nhà
+hành tinh lớn nhất trong hệ Mặt Trời | sao Mộc | sao biển, hoa sao, ngôi nhà
 một loài cá nước ngọt | cá chép | con chim, con ngựa, con ốc sên
-một đơn vị đo độ dài | mét | lít, ki lô gam, giây
+một đơn vị đo độ dài | mét | lít, kilôgam, giây
 một đơn vị đo thời gian | phút | mét, lít, gam
 một đồ chơi | con quay | cái cày, cái chổi, cái thớt
 một loại trang phục | áo dài | đôi đũa, cái nồi, quyển sách
@@ -269,14 +266,13 @@ một loại nước chấm | nước mắm | nước giếng, nước mưa, nư
 một loại vải | vải lụa | giấy bạc, gỗ thông, đá hoa
 một bộ phận của cây | cành cây | cánh chim, vây cá, sừng trâu
 một loài bò sát | con thằn lằn | con chim sẻ, con cá chép, con thỏ
-một loại kim loại | sắt | gỗ, nhựa, vải
 một loại cảm xúc | niềm vui | cái bàn, con đường, quả cam
 một đồ dùng trong phòng tắm | vòi hoa sen | cái cày, cái bút, cái bảng
 một dụng cụ đo | cái cân | cái kéo, cái kìm, cái búa
 một hoạt động thể dục | chạy bộ | ngủ trưa, xem phim, ăn cơm
 một loại cây ăn quả | cây nhãn | cây tre, cây thông, cây phi lao
 một con vật sống ở Bắc Cực | gấu trắng | lạc đà, hươu cao cổ, voi
-một loại hình nghệ thuật | hội họa | nấu ăn, giặt giũ, quét nhà
+một loại hình nghệ thuật dùng màu sắc và đường nét để tạo hình | hội họa | nấu ăn, giặt giũ, quét nhà
 một loại giày dép | đôi guốc | cái mũ, cái áo, cái khăn
 một loài cây có gai | cây xương rồng | cây chuối, cây lúa, cây sen
 một loại nhạc cụ gõ | cái trống | cây sáo, cây đàn bầu, cây kèn
@@ -286,23 +282,23 @@ một loại thực phẩm từ sữa | sữa chua | bánh mì, cơm nắm, rau 
 một loại phương tiện công cộng | xe buýt | xe đạp, xe máy, xe lăn
 một phòng trong nhà | phòng bếp | sân bay, bến xe, sân bóng
 một loại đá quý | ngọc bích | đá cuội, gạch, xi măng
-một thứ có ở biển | san hô | cây thông, núi lửa, đồng lúa
+một sinh vật sống ở biển | san hô | cây thông, núi lửa, đồng lúa
 một con vật ăn cỏ | con bò | con hổ, con sói, cá mập
-một loại chim biết bơi | con vịt | con sẻ, con cú, con đại bàng
+một loại chim biết bơi | con vịt | chim sẻ, con cú, con đại bàng
 một ngày trong tuần | thứ năm | tháng ba, mùa hạ, buổi tối
 ''',
   'clues': r'''
 Sau trận mưa lớn, con đường làng lầy lội khó đi. "Lầy lội" nghĩa là gì? | nhiều bùn và nước | rất khô ráo, rất rộng, rất đông
 Cô bé rụt rè đứng nép sau lưng mẹ khi gặp người lạ. "Rụt rè" nghĩa là gì? | nhút nhát, e ngại | mạnh dạn, ồn ào, vui vẻ
 Bữa cơm hôm nay thịnh soạn với rất nhiều món ngon. "Thịnh soạn" nghĩa là gì? | nhiều món, đầy đủ | ít ỏi, đơn sơ, nguội lạnh
-Căn phòng bừa bộn quần áo và đồ chơi vứt khắp nơi. "Bừa bộn" nghĩa là gì? | lộn xộn, không gọn | sạch sẽ, gọn gàng, sáng sủa
+Quần áo và đồ chơi vứt khắp nơi khiến căn phòng trông thật bừa bộn. "Bừa bộn" nghĩa là gì? | lộn xộn, không gọn gàng | sạch sẽ, gọn gàng, sáng sủa
 Ông cụ đi lom khom vì lưng đã còng. "Lom khom" nghĩa là gì? | lưng cúi xuống | thẳng người, nhảy nhót, chạy nhanh
 Mặt hồ phẳng lặng như một tấm gương lớn. "Phẳng lặng" nghĩa là gì? | yên, không gợn sóng | dậy sóng, đục ngầu, cạn khô
 Chiếc bánh vừa ra lò còn nóng hổi và thơm phức. "Nóng hổi" nghĩa là gì? | còn rất nóng | đã nguội, bị cháy, còn sống
 Cậu bé tinh nghịch trèo lên cây hái trộm ổi. "Tinh nghịch" nghĩa là gì? | hay nghịch ngợm | ngoan hiền, lười biếng, nhút nhát
 Đêm khuya, cả xóm im phăng phắc, không một tiếng động. "Im phăng phắc" nghĩa là gì? | hoàn toàn yên lặng | rất ồn ào, rất sáng, rất lạnh
 Nghe tin được đi chơi, lũ trẻ reo hò hớn hở. "Hớn hở" nghĩa là gì? | vui mừng lộ ra mặt | buồn bã, sợ hãi, tức giận
-Bà cụ móm mém nhai trầu bên hiên nhà. "Móm mém" nghĩa là gì? | miệng không còn răng | miệng rất rộng, rất béo, rất cao
+Bà cụ móm mém nhai trầu bên hiên nhà. "Móm mém" nghĩa là gì? | miệng móm vì rụng răng | miệng rất rộng, môi rất dày, má phúng phính
 Cánh đồng lúa chín vàng óng trải dài tít tắp. "Tít tắp" nghĩa là gì? | rất xa, đến hết tầm mắt | rất gần, rất hẹp, rất ngắn
 Anh ấy lúng túng không biết trả lời ra sao. "Lúng túng" nghĩa là gì? | bối rối, không biết xử trí | tự tin, bình tĩnh, vui vẻ
 Trời oi bức khiến ai cũng ướt đẫm mồ hôi. "Oi bức" nghĩa là gì? | nóng và ngột ngạt | mát mẻ, se lạnh, mưa phùn
@@ -315,19 +311,19 @@ Chú mèo lười biếng nằm cả ngày bên bếp. "Lười biếng" nghĩa 
 Ngôi nhà hoang vắng lặng không một bóng người. "Vắng lặng" nghĩa là gì? | không có người, yên ắng | đông vui, náo nhiệt, chật chội
 Bạn Hà rất thông minh, giải bài nào cũng nhanh. "Thông minh" nghĩa là gì? | sáng dạ, hiểu nhanh | chậm hiểu, hay quên, lười học
 Sau chuyến đi dài, cả đoàn mệt nhoài nằm nghỉ. "Mệt nhoài" nghĩa là gì? | mệt rã rời | khỏe khoắn, hăng hái, vui vẻ
-Gió thổi lồng lộng trên đỉnh đồi cao. "Lồng lộng" nghĩa là gì? | gió mạnh, thoáng rộng | lặng gió, ẩm ướt, nóng nực
+Gió thổi lồng lộng trên đỉnh đồi cao. "Lồng lộng" nghĩa là gì? | thổi mạnh ở nơi trống trải | lặng gió, ẩm ướt, nóng nực
 Bé Na ngơ ngác nhìn quanh khi lạc mẹ ở chợ. "Ngơ ngác" nghĩa là gì? | bỡ ngỡ, không hiểu gì | vui mừng, bình thản, buồn ngủ
 Những quả xoài chín mọng treo lủng lẳng trên cành. "Lủng lẳng" nghĩa là gì? | treo đung đưa | nằm dưới đất, mọc thẳng, rơi rụng
 Người lính kiên cường bám trụ nơi biên giới. "Kiên cường" nghĩa là gì? | bền bỉ, không lùi bước | yếu đuối, sợ hãi, chán nản
 Dòng sông hiền hòa chảy qua làng em. "Hiền hòa" nghĩa là gì? | êm đềm, dịu dàng | dữ dội, cuồn cuộn, khô cạn
 Món canh nhạt thếch vì mẹ quên nêm muối. "Nhạt thếch" nghĩa là gì? | rất nhạt, không có vị | rất mặn, rất cay, rất ngọt
 Chiếc áo cũ đã sờn vai vì mặc quá lâu. "Sờn" nghĩa là gì? | mòn, mỏng đi | mới tinh, dày dặn, rực rỡ
-Bầu trời trong vắt không một gợn mây. "Trong vắt" nghĩa là gì? | trong suốt, sạch | u ám, mù mịt, xám xịt
+Bầu trời trong vắt không một gợn mây. "Trong vắt" nghĩa là gì? | rất trong, không chút vẩn đục | u ám, mù mịt, xám xịt
 Cô bé thỏ thẻ kể chuyện với bà. "Thỏ thẻ" nghĩa là gì? | nói nhỏ nhẹ, dễ thương | quát tháo, la hét, nói to
 Chú bộ đội ân cần hỏi han các cụ già. "Ân cần" nghĩa là gì? | chu đáo, quan tâm | lạnh nhạt, vội vàng, cáu kỉnh
 Bãi biển vào mùa hè đông nghịt người tắm. "Đông nghịt" nghĩa là gì? | rất đông người | vắng tanh, yên tĩnh, sạch sẽ
 Đôi mắt em bé long lanh như hai hòn bi ve. "Long lanh" nghĩa là gì? | sáng và trong | đục mờ, nhắm nghiền, mệt mỏi
-Lũ trẻ nô đùa ríu rít ngoài sân trường. "Ríu rít" nghĩa là gì? | tiếng nói cười liên tục, vui | im lặng, buồn rầu, thì thầm
+Lũ trẻ nô đùa, nói cười ríu rít ngoài sân trường. "Ríu rít" nghĩa là gì? | phát ra những tiếng nhỏ, cao và liên tiếp | im lặng, buồn rầu, thì thầm
 Bác nông dân cần mẫn làm việc từ sáng tới tối. "Cần mẫn" nghĩa là gì? | chăm chỉ, chịu khó | lười nhác, chậm chạp, vội vàng
 Khu vườn um tùm cỏ dại vì lâu không ai chăm. "Um tùm" nghĩa là gì? | rậm rạp, mọc dày | trơ trụi, gọn gàng, khô héo
 Thằng bé ngượng nghịu cúi đầu khi được khen. "Ngượng nghịu" nghĩa là gì? | xấu hổ, không tự nhiên | tự hào, kiêu ngạo, buồn chán
@@ -346,7 +342,7 @@ Trời rét căm căm, ai ra đường cũng co ro. "Co ro" nghĩa là gì? | th
 Nồi canh sôi sùng sục trên bếp lửa. "Sùng sục" nghĩa là gì? | sôi mạnh, bọt nổi lên | nguội lạnh, đông đặc, bay hơi hết
 Cô ấy thướt tha trong tà áo dài trắng. "Thướt tha" nghĩa là gì? | mềm mại, duyên dáng | thô kệch, vụng về, cứng nhắc
 Đường phố giờ cao điểm chật như nêm. "Chật như nêm" nghĩa là gì? | rất chật, đông kín | rộng rãi, vắng tanh, thoáng mát
-Hoa sen thoang thoảng hương trong đầm. "Thoang thoảng" nghĩa là gì? | thơm nhẹ, lúc có lúc không | rất nồng, hôi thối, khét lẹt
+Hương sen thoang thoảng trong gió. "Thoang thoảng" nghĩa là gì? | có mùi nhẹ, lúc nhận ra lúc không | rất nồng, hôi thối, khét lẹt
 Trên cành, chú chim chích bé xíu nhảy nhót. "Bé xíu" nghĩa là gì? | rất nhỏ | rất to, rất béo, rất dài
 Mưa rả rích suốt đêm không dứt. "Rả rích" nghĩa là gì? | kéo dài, đều đều | ào ạt rồi tạnh, rất to, rất ngắn
 Anh ấy hì hục sửa chiếc xe đạp cả buổi chiều. "Hì hục" nghĩa là gì? | cặm cụi, gắng sức làm | nhàn nhã, ngủ say, chơi đùa
@@ -357,7 +353,7 @@ Giọng hát của chị ngọt ngào như rót mật. "Ngọt ngào" nghĩa là
 người chữa bệnh cho người ốm | bác sĩ | thợ xây, ca sĩ, tài xế
 người dạy học ở trường | giáo viên | bác sĩ, nông dân, thợ may
 người trồng lúa trên đồng | nông dân | phi công, nhà báo, thợ điện
-người lái tàu thủy | thuyền trưởng | phi công, tài xế, kỹ sư
+người chỉ huy trên tàu thủy | thuyền trưởng | phi công, tài xế, kỹ sư
 người viết bài cho báo | nhà báo | đầu bếp, thợ hồ, thủ thư
 người cắt tóc cho khách | thợ cắt tóc | thợ mộc, thợ rèn, thợ điện
 người làm bánh mì | thợ làm bánh | thợ sửa xe, thợ may, thợ lặn
@@ -369,7 +365,7 @@ nơi xem phim trên màn hình lớn | rạp chiếu phim | thư viện, nhà kh
 nơi gửi tiền và rút tiền | ngân hàng | bưu điện, siêu thị, nhà sách
 nơi mua bán rau, thịt, cá hằng ngày | chợ | trường học, bảo tàng, bệnh viện
 nơi trưng bày cổ vật | bảo tàng | nhà máy, sân bóng, bến cảng
-nơi các em nhỏ học trước khi vào lớp một | mẫu giáo | đại học, nhà máy, ngân hàng
+nơi các em nhỏ học trước khi vào lớp một | trường mẫu giáo | trường đại học, nhà máy, ngân hàng
 nơi tàu thuyền neo đậu | bến cảng | sân bay, nhà ga, bến xe
 nơi nuôi nhiều loài thú cho mọi người xem | sở thú | nông trại, nhà kho, chợ
 nơi người ta đến để cầu nguyện và lễ Phật | chùa | chợ, trường, bệnh viện
@@ -389,13 +385,13 @@ con vật có cái vòi dài | con voi | con hươu, con ngựa, con trâu
 con vật có cổ rất dài | hươu cao cổ | ngựa vằn, lạc đà, voi
 con vật cho mật ngọt | con ong | con kiến, con ruồi, con muỗi
 con vật nhảy và có túi trước bụng | chuột túi | gấu túi, thỏ, khỉ
-con vật bò chậm và mang mai trên lưng | con rùa | con ếch, con cua, con cá
+con vật đi chậm, có mai cứng và có thể rụt đầu vào mai | con rùa | con ếch, con cua, con cá
 con vật kêu ò ó o mỗi sáng | gà trống | gà mái, vịt, ngỗng
 con vật sống dưới nước và thở bằng mang | con cá | con chim, con mèo, con thỏ
-con vật nhả tơ làm kén | con tằm | con nhện, con bướm, con sâu đo
+con vật được nuôi để lấy tơ dệt lụa | con tằm | con nhện, con bướm, con sâu đo
 mùa có hoa đào và hoa mai nở | mùa xuân | mùa hạ, mùa thu, mùa đông
 mùa nóng nhất trong năm | mùa hè | mùa xuân, mùa thu, mùa đông
-ngày cuối cùng của năm âm lịch | giao thừa | rằm, mùng một, Tết Đoan Ngọ
+thời khắc chuyển từ năm cũ sang năm mới | giao thừa | rằm, mùng một, Tết Đoan Ngọ
 lễ hội có rước đèn và phá cỗ | Trung thu | Tết, Giáng sinh, Thanh minh
 phần cơ thể dùng để nhìn | mắt | tai, mũi, miệng
 phần cơ thể dùng để nghe | tai | mắt, tay, chân
@@ -405,7 +401,7 @@ hiện tượng nước từ trên trời rơi xuống | mưa | nắng, gió, s�
 dải màu xuất hiện sau cơn mưa | cầu vồng | cực quang, sao băng, tia chớp
 ánh sáng lóe lên trên trời khi có giông | tia chớp | cầu vồng, ánh trăng, đom đóm
 lớp băng mỏng phủ cây cối vào sáng rét | sương muối | mưa phùn, sương mù, nắng sớm
-món ăn nước có bánh phở và thịt bò | phở bò | bún chả, cơm tấm, bánh mì
+món nước có bánh phở và thịt bò | phở bò | bún chả, cơm tấm, bánh mì
 bánh gói lá dong ăn vào ngày Tết | bánh chưng | bánh mì, bánh bao, bánh xèo
 đồ uống pha từ hạt rang xay | cà phê | trà, sữa, nước chanh
 quả có vỏ xanh, ruột đỏ, nhiều nước | dưa hấu | dưa chuột, bí đỏ, đu đủ
@@ -414,18 +410,18 @@ loại rau thường luộc và chấm nước mắm | rau muống | rau mùi, h
 người kể chuyện vui làm mọi người cười | người hài hước | người khó tính, người nghiêm khắc, người nhút nhát
 người chăm chỉ làm việc không ngừng | người cần cù | người lười biếng, người hay quên, người vụng về
 người hay giúp đỡ người khác | người tốt bụng | người keo kiệt, người ích kỷ, người nóng tính
-người không sợ nguy hiểm | người dũng cảm | người nhát gan, người lười biếng, người cẩu thả
+người dám đối mặt với nguy hiểm | người dũng cảm | người nhát gan, người lười biếng, người cẩu thả
 từ chỉ trạng thái muốn ăn | đói | no, khát, mệt
 từ chỉ trạng thái muốn uống | khát | đói, buồn ngủ, no
 từ chỉ việc ngủ một lát vào buổi trưa | ngủ trưa | thức khuya, dậy sớm, ăn trưa
 trò chơi hai đội cùng kéo một sợi dây | kéo co | nhảy dây, đá cầu, trốn tìm
-trò chơi đá một quả có lông gà | đá cầu | bóng đá, bóng rổ, cầu lông
+trò chơi dùng chân đá quả cầu qua lưới | đá cầu | bóng đá, bóng rổ, cầu lông
 dụng cụ âm nhạc có một dây của Việt Nam | đàn bầu | đàn tranh, đàn nguyệt, đàn nhị
 chiếc áo truyền thống của phụ nữ Việt Nam | áo dài | áo phông, áo khoác, áo len
 chiếc nón làm từ lá để che nắng | nón lá | mũ len, mũ bảo hiểm, mũ lưỡi trai
 ''',
   'gaps': r'''
-Trời tối rồi, con nhớ bật ___ lên nhé. | đèn | quạt, nồi, gối
+Trời tối rồi, con nhớ bật ___ lên để đọc sách nhé. | đèn | quạt, nồi, gối
 Mẹ dùng ___ để cắt rau trên thớt. | dao | thìa, bút, lược
 Muốn gọi điện cho bà, em cầm ___ lên. | điện thoại | đôi dép, cái bát, quyển vở
 Bé buồn ngủ nên mẹ cho bé lên ___. | giường | mái nhà, bàn ăn, xe đạp
@@ -439,8 +435,8 @@ Con mèo nằm sưởi nắng bên ___ sổ. | cửa | bàn, nồi, ghế
 Em viết bài bằng ___ mực tím. | bút | thước, tẩy, kéo
 Trời nóng quá, em bật ___ cho mát. | quạt | bếp, đèn bàn, lò sưởi
 Cô giáo viết bài lên ___ đen. | bảng | tường, cửa, giấy
-Bà kể chuyện cổ tích cho cháu nghe trước khi ___. | ngủ | ăn sáng, đi học, tắm biển
-Mẹ cất thức ăn thừa vào ___ để giữ tươi. | tủ lạnh | tủ giày, ngăn kéo, lò vi sóng
+Đến giờ đi ngủ, bà kể chuyện cổ tích cho cháu nghe trước khi ___. | ngủ | ăn sáng, đi học, tắm biển
+Mẹ cất thức ăn thừa vào ___ để bảo quản. | tủ lạnh | tủ giày, ngăn kéo, lò vi sóng
 Em đội ___ bảo hiểm khi ngồi sau xe máy. | mũ | nón lá, khăn, kính
 Bé đánh răng bằng ___ và kem đánh răng. | bàn chải | khăn mặt, lược, thìa
 Anh dùng ___ để mở cửa nhà. | chìa khóa | điều khiển, bút chì, dây giày
@@ -451,14 +447,14 @@ Bác nông dân dùng ___ để cày ruộng. | trâu | mèo, gà, vịt
 Em mua tem để dán lên ___ thư. | phong bì | quyển sách, chai nước, hộp bút
 Bé thổi ___ trên bánh sinh nhật. | nến | quạt, bóng, đèn pin
 Mùa hè, các em được nghỉ ___ dài ngày. | hè | ốm, trưa, phép
-Chú tài xế dừng xe khi đèn ___ bật sáng. | đỏ | xanh, vàng nhạt, tím
+Chú tài xế dừng xe trước vạch khi đèn ___ bật sáng. | đỏ | xanh, trắng, tím
 Mẹ đi ___ mua rau, thịt và cá. | chợ | trường, rạp, sân bay
 Em bỏ rác vào ___ rác. | thùng | túi áo, ngăn bàn, cặp sách
 Bố treo ___ lên tường phòng khách. | bức tranh | cái nồi, đôi giày, bao gạo
 Bé uống ___ để lớn nhanh. | sữa | xăng, mực, giấm
 Ông đeo ___ để đọc chữ nhỏ. | kính lão | găng tay, khẩu trang, đồng hồ
 Trời sắp mưa, mây ___ kéo đến. | đen | trắng tinh, hồng, vàng óng
-Bạn Lan bị ốm nên phải đi khám ___. | bác sĩ | thợ may, đầu bếp, ca sĩ
+Bạn Lan bị ốm nên mẹ đưa bạn ấy đến gặp ___. | bác sĩ | thợ may, đầu bếp, ca sĩ
 Em dùng ___ để đo độ dài đoạn thẳng. | thước | kéo, keo, tẩy
 Chị phơi quần áo ngoài ___ cho khô. | nắng | mưa, bếp, tủ
 Đội bóng vui mừng vì vừa ghi được một ___. | bàn thắng | quả trứng, chiếc lá, bức thư
@@ -466,7 +462,7 @@ Bé sợ tiếng ___ vang rền giữa cơn giông. | sấm | chim hót, nhạc 
 Ông bà trồng hoa đào để đón ___. | Tết | mùa hè, sinh nhật, Trung thu
 Trung thu, các em rước ___ ông sao. | đèn | bánh, hoa, cờ
 Mẹ dùng ___ để nấu cơm. | nồi cơm điện | máy giặt, máy sấy, quạt
-Em nhờ bạn ___ bút vì quên ở nhà. | mượn | bán, vứt, tặng lại
+Vì để quên bút ở nhà, em xin ___ bút của bạn rồi trả lại sau giờ học. | mượn | bán, vứt, tặng
 Chiếc xe đạp bị thủng ___ nên không đi được. | lốp | yên, giỏ, chuông
 Bố lau mồ hôi bằng chiếc ___. | khăn | thìa, thước, bát
 Em hái ___ ngoài vườn để bày lên bàn thờ. | hoa | đá, gạch, cát
@@ -482,11 +478,11 @@ Em lấy ___ để xúc cơm ăn. | thìa | kéo, lược, bút
 Chúng em xếp hàng ngay ngắn khi chào ___. | cờ | cơm, chợ, xe
 Mùa thu, lá cây chuyển sang màu ___. | vàng | xanh dương, tím than, đen tuyền
 Em mở ___ để xem dự báo thời tiết. | ti vi | tủ lạnh, máy xay, nồi
-Bà cụ chống ___ để đi lại cho vững. | gậy | ô, chổi, quạt
+Bà cụ chống ___ để đi lại cho vững. | gậy | khăn, mũ, dép
 Người thợ ___ đang xây tường nhà. | hồ | may, cắt tóc, làm bánh
 Lớp em tổ chức đi ___ ở công viên vào cuối tuần. | dã ngoại | ngủ trưa, thi cử, họp phụ huynh
-Mẹ thắp ___ trên bàn thờ ông bà. | hương | đèn pin, pháo, nến thơm
-Em gấp ___ giấy để thả xuống ao. | thuyền | máy giặt, tủ lạnh, ô tô
+Mẹ thắp một nén ___ trên bàn thờ ông bà. | hương | đèn pin, pháo, nến thơm
+Em gấp ___ giấy để thả cho trôi trên mặt ao. | thuyền | máy giặt, tủ lạnh, ô tô
 Bé khóc vì làm rơi chiếc ___ kem. | que | lá, đá, gạch
 Bố bơm ___ cho xe đạp của em. | lốp | yên, khung, chuông
 Ông đưa cháu đi ___ ở hồ Gươm. | dạo | ngủ, nấu, giặt
@@ -501,16 +497,16 @@ Em đã đang học bài. | Em đang học bài. | Em đã đã học bài., Em 
 Ngày mai bố đã đi công tác. | Ngày mai bố sẽ đi công tác. | Ngày mai bố đang đã đi công tác., Ngày mai đã bố đi công tác., Ngày mai bố đã đang đi công tác.
 Hôm qua trời sẽ mưa rất to. | Hôm qua trời mưa rất to. | Hôm qua trời sẽ sẽ mưa rất to., Hôm qua sẽ trời mưa rất to., Hôm qua trời đang sẽ mưa rất to.
 Cái áo này rất đẹp lắm. | Cái áo này rất đẹp. | Cái áo này lắm rất đẹp., Cái áo này đẹp rất lắm., Cái áo này rất lắm đẹp.
-Các những quyển sách này của em. | Những quyển sách này của em. | Các những sách quyển này của em., Những các quyển sách này của em., Quyển các sách này của em.
+Các những quyển sách này đều là của em. | Những quyển sách này đều là của em. | Các những sách quyển này đều là của em., Những các quyển sách này đều là của em., Quyển các sách này đều là của em.
 Vì trời mưa nhưng em vẫn đi học. | Tuy trời mưa nhưng em vẫn đi học. | Vì trời mưa mà nhưng em vẫn đi học., Nên trời mưa nhưng em vẫn đi học., Vì trời mưa nên nhưng em vẫn đi học.
-Tuy em ốm nên em nghỉ học. | Vì em ốm nên em nghỉ học. | Tuy em ốm mà nên em nghỉ học., Nhưng em ốm nên em nghỉ học., Tuy em ốm thì nên em nghỉ học.
-Nếu trời nắng nhưng chúng em đi dã ngoại. | Nếu trời nắng thì chúng em đi dã ngoại. | Nếu trời nắng mà nhưng chúng em đi dã ngoại., Nhưng trời nắng thì chúng em đi dã ngoại., Nếu trời nắng nên nhưng chúng em đi dã ngoại.
+Tuy em ốm nên em nghỉ học. | Vì em ốm nên em nghỉ học. | Tuy em ốm mà nên em nghỉ học., Nhưng nên em ốm em nghỉ học., Tuy em ốm thì nên em nghỉ học.
+Nếu trời nắng nhưng chúng em đi dã ngoại. | Nếu trời nắng thì chúng em đi dã ngoại. | Nếu trời nắng mà nhưng chúng em đi dã ngoại., Nhưng nếu trời thì nắng chúng em đi dã ngoại., Nếu trời nắng nên nhưng chúng em đi dã ngoại.
 Bạn Nam cao hơn nhất lớp. | Bạn Nam cao nhất lớp. | Bạn Nam hơn cao nhất lớp., Bạn Nam cao nhất hơn lớp., Bạn Nam nhất cao hơn lớp.
 Quả cam này ngọt nhất hơn quả kia. | Quả cam này ngọt hơn quả kia. | Quả cam này nhất ngọt hơn quả kia., Quả cam này hơn ngọt nhất quả kia., Quả cam này ngọt hơn nhất quả kia.
 Em được bị cô khen. | Em được cô khen. | Em bị được cô khen., Em được cô bị khen., Bị em được cô khen.
 Bạn ấy được phạt vì đi muộn. | Bạn ấy bị phạt vì đi muộn. | Bạn ấy được bị phạt vì đi muộn., Bạn ấy phạt được vì đi muộn., Bị bạn ấy được phạt vì đi muộn.
 Mẹ em là một người rất là hiền lắm. | Mẹ em là một người rất hiền. | Mẹ em là một rất người hiền lắm., Mẹ em là người một rất hiền., Mẹ em lắm là người rất hiền.
-Con chó nó sủa rất to. | Con chó sủa rất to. | Con chó nó nó sủa rất to., Nó con chó sủa rất to., Con chó sủa nó rất to.
+Con chó nó nó sủa rất to. | Con chó sủa rất to. | Con chó sủa rất to nó nó., Nó con chó sủa rất to., Con chó sủa nó rất to.
 Chúng em cùng nhau cùng chơi. | Chúng em cùng nhau chơi. | Chúng em nhau cùng chơi cùng., Cùng chúng em nhau chơi., Chúng em cùng cùng nhau nhau chơi.
 Bà em đang nấu cơm ở trong bếp ở. | Bà em đang nấu cơm ở trong bếp. | Bà em đang nấu cơm ở ở trong bếp., Bà em đang ở nấu cơm trong bếp ở., Ở bà em đang nấu cơm trong bếp ở.
 Em thích ăn cam và em cũng thích ăn cam. | Em thích ăn cam. | Em thích ăn cam và cam cũng thích., Em cũng thích và ăn cam thích., Em thích cam và em cũng ăn cam thích.
@@ -522,8 +518,8 @@ Lan và Hoa họ là bạn thân. | Lan và Hoa là bạn thân. | Lan và Hoa h
 Mỗi buổi sáng em thường hay dậy sớm. | Mỗi buổi sáng em thường dậy sớm. | Mỗi buổi sáng em hay thường hay dậy sớm., Mỗi buổi sáng thường em hay dậy sớm hay., Mỗi buổi sáng em dậy thường hay sớm.
 Chiếc xe đạp của em màu là xanh. | Chiếc xe đạp của em màu xanh. | Chiếc xe đạp của em là màu là xanh., Chiếc xe đạp là của em màu xanh là., Chiếc xe là đạp của em màu xanh.
 Em rất là thích môn toán lắm. | Em rất thích môn toán. | Em thích rất là môn toán lắm., Em lắm rất là thích môn toán., Em thích môn toán rất là lắm.
-Anh trai em đang đi học ở trường đại học Hà Nội ở. | Anh trai em đang đi học ở trường đại học Hà Nội. | Anh trai em đang ở đi học trường đại học Hà Nội ở., Ở anh trai em đang đi học trường đại học Hà Nội., Anh trai em ở đang đi học ở trường đại học Hà Nội ở.
-Hôm nay em không có đi học. | Hôm nay em không đi học. | Hôm nay em có không có đi học., Hôm nay không em có đi học., Hôm nay em đi không có học.
+Anh trai em đang học tại Trường Đại học Hà Nội ở. | Anh trai em đang học tại Trường Đại học Hà Nội. | Anh trai em đang tại học Trường Đại học Hà Nội ở., Tại anh trai em đang học Trường Đại học Hà Nội., Anh trai em ở đang học tại Trường Đại học Hà Nội ở.
+Hôm nay em không không đi học. | Hôm nay em không đi học. | Hôm nay không em không đi học., Hôm nay không em đi học không., Hôm nay em đi không học không.
 Bạn có đã ăn cơm chưa? | Bạn đã ăn cơm chưa? | Bạn đã có ăn cơm có chưa?, Bạn ăn có đã cơm chưa?, Có bạn đã ăn cơm chưa?
 Con mèo đang ngủ trên ghế ở. | Con mèo đang ngủ trên ghế. | Con mèo đang ở ngủ trên ghế ở., Ở con mèo đang ngủ trên ghế., Con mèo ở đang ngủ ở trên ghế.
 Em đã làm xong bài tập rồi xong. | Em đã làm xong bài tập rồi. | Em đã xong làm bài tập rồi xong., Em xong đã làm bài tập rồi., Em đã làm bài tập xong rồi xong.
@@ -533,16 +529,16 @@ Em và bạn em chúng em đi chơi công viên. | Em và bạn em đi chơi cô
 Cây bàng trước cửa lớp rất là cao to lớn. | Cây bàng trước cửa lớp rất cao lớn. | Cây bàng trước cửa lớp rất là to lớn cao., Cây bàng rất là trước cửa lớp cao to lớn., Cây bàng trước cửa lớp cao to lớn rất là.
 Ông em thường đọc báo vào mỗi buổi sáng sớm mai. | Ông em thường đọc báo vào mỗi buổi sáng. | Ông em thường đọc báo vào mỗi buổi mai sáng sớm., Ông em thường mai đọc báo vào mỗi buổi sáng sớm., Ông em sớm thường đọc báo vào mỗi buổi sáng mai.
 Em cảm ơn cô vì cô đã giúp đỡ em ạ cảm ơn. | Em cảm ơn cô vì cô đã giúp đỡ em ạ. | Em cảm ơn cô vì cô đã cảm ơn giúp đỡ em ạ., Cảm ơn em cảm ơn cô vì cô đã giúp đỡ em ạ., Em cảm ơn cô cảm ơn vì cô đã giúp đỡ em ạ.
-Bức tranh này do em vẽ bởi. | Bức tranh này do em vẽ. | Bức tranh này bởi do em vẽ., Bức tranh này do bởi em vẽ bởi., Bởi bức tranh này do em vẽ.
+Bức tranh này do em vẽ bởi. | Bức tranh này do em vẽ. | Bức tranh này bởi do em vẽ., Bức tranh này do bởi em vẽ bởi., Bởi bức tranh này do em vẽ bởi.
 Chú chim nhỏ hót líu lo trên cành cây ở. | Chú chim nhỏ hót líu lo trên cành cây. | Chú chim nhỏ ở hót líu lo trên cành cây ở., Ở chú chim nhỏ hót líu lo trên cành cây., Chú chim nhỏ hót ở líu lo trên cành cây ở.
-Em đi học bằng xe đạp đi. | Em đi học bằng xe đạp. | Em đi đi học bằng xe đạp đi., Đi em đi học bằng xe đạp., Em học đi bằng xe đạp đi.
+Em đi đi học bằng xe đạp. | Em đi học bằng xe đạp. | Em đi đi học bằng xe đạp đi., Đi em đi học bằng xe đạp., Em học đi bằng xe đạp đi.
 Bạn Minh là học sinh giỏi nhất lớp em nhất. | Bạn Minh là học sinh giỏi nhất lớp em. | Bạn Minh là nhất học sinh giỏi lớp em nhất., Nhất bạn Minh là học sinh giỏi lớp em., Bạn Minh là học sinh nhất giỏi lớp em nhất.
 Ăn cơm xong thì sau đó em rửa bát. | Ăn cơm xong thì em rửa bát. | Ăn cơm xong thì sau đó sau đó em rửa bát., Sau đó ăn cơm xong em rửa bát thì., Thì ăn cơm xong sau đó em rửa bát.
 Chị em cao bằng với mẹ bằng. | Chị em cao bằng mẹ. | Chị em bằng cao với mẹ bằng., Bằng chị em cao với mẹ., Chị em cao với bằng mẹ bằng.
 Những bông hoa hồng này rất là thơm ngát lắm. | Những bông hoa hồng này rất thơm. | Những bông hoa hồng này lắm rất là thơm ngát., Những rất bông hoa hồng này thơm ngát lắm., Những bông hoa hồng này thơm ngát rất là lắm.
 Em xin phép cô cho em được ra ngoài được. | Em xin phép cô cho em ra ngoài. | Em xin phép cô được cho em ra ngoài được., Được em xin phép cô cho em ra ngoài., Em được xin phép cô cho em ra ngoài được.
 Ngôi nhà của bà em ở quê nằm ở bên cạnh dòng sông ở. | Ngôi nhà của bà em ở quê nằm bên cạnh dòng sông. | Ngôi nhà của bà em ở quê ở nằm bên cạnh dòng sông ở., Ở ngôi nhà của bà em ở quê nằm bên cạnh dòng sông., Ngôi nhà của bà em quê nằm ở bên cạnh ở dòng sông.
-Em rất muốn được đi tham quan Vịnh Hạ Long một lần đi. | Em rất muốn được đi tham quan Vịnh Hạ Long một lần. | Em rất muốn được đi đi tham quan Vịnh Hạ Long một lần., Đi em rất muốn được tham quan Vịnh Hạ Long một lần., Em rất muốn đi được tham quan Vịnh Hạ Long một lần đi.
+Em rất muốn được đi tham quan vịnh Hạ Long một lần đi. | Em rất muốn được đi tham quan vịnh Hạ Long một lần. | Em rất muốn được đi đi tham quan vịnh Hạ Long một lần., Đi em rất muốn được tham quan vịnh Hạ Long một lần., Em rất muốn đi được tham quan vịnh Hạ Long một lần đi.
 Lớp em có ba mươi lăm các bạn học sinh. | Lớp em có ba mươi lăm bạn học sinh. | Lớp em các có ba mươi lăm bạn học sinh., Lớp em có các ba mươi lăm học sinh bạn., Các lớp em có ba mươi lăm bạn học sinh.
 Bố em làm nghề là bác sĩ. | Bố em làm bác sĩ. | Bố em là làm nghề là bác sĩ., Bố em nghề làm là bác sĩ là., Là bố em làm nghề bác sĩ.
 Hôm nay trời nóng quá là. | Hôm nay trời nóng quá. | Hôm nay trời là nóng quá là., Là hôm nay trời nóng quá., Hôm nay là trời quá nóng là.
@@ -554,9 +550,9 @@ Củ: củ cải, củ dền, củ đậu, củ sắn
 Chim biển: hải âu, bồ nông, chim cốc, nhạn biển
 Vật có nắp: hũ, nồi, ấm, hộp
 
-Vật cần mài: dao, kéo, rìu, bút chì
+Dụng cụ có lưỡi cần mài: dao, kéo, rìu, đục
 Vật cần bơm: lốp xe, bóng bay, phao bơi, đệm hơi
-Vật cần cắm điện: máy sấy, đèn bàn, bàn là, lò sưởi
+Thiết bị gia dụng có dây điện: nồi cơm điện, đèn bàn, bàn là, ấm siêu tốc
 Vật cần lên dây: đồng hồ cơ, đàn ghi ta, đồ chơi cót, diều
 
 Món ăn sáng miền Bắc: phở bò, bánh cuốn, xôi xéo, bún thang
@@ -566,7 +562,7 @@ Món tráng miệng: chè bưởi, tào phớ, kem xôi, sữa chua nếp
 
 Chim trong vườn: chích chòe, chim sẻ, chào mào, khướu
 Gia cầm: gà, vịt, ngan, ngỗng
-Chim ăn đêm: cú mèo, cú lợn, diệc, vạc
+Chim thường hoạt động về đêm: cú mèo, cú lợn, vạc, cú muỗi
 Chim cảnh: vẹt, yến phụng, họa mi, sáo sậu
 
 Đồ trong lớp học: bảng phấn, quả địa cầu, máy chiếu, sổ đầu bài
@@ -580,14 +576,14 @@ Bộ phận của sách: gáy, bìa, chương, mục lục
 Bộ phận của giày: đế, gót, dây giày, lưỡi gà
 
 Cách thái: thái lát, thái hạt lựu, băm, thái sợi
-Cách lau dọn: cọ, lau, tráng, đánh bóng
+Cách làm sạch bề mặt: cọ, lau, chà, đánh bóng
 Cách nấu trứng: luộc, ốp la, chiên, hấp
-Cách làm ướt: tưới, phun, vẩy, nhúng
+Cách đưa nước lên cây: tưới gốc, phun sương, tưới nhỏ giọt, tưới phun mưa
 
 Từ chỉ thời tiết: âm u, oi nồng, lộng gió, mưa dầm
 Từ chỉ ánh sáng: lấp lánh, le lói, rực rỡ, chói chang
 Từ chỉ âm thanh: ầm ầm, lạch cạch, xào xạc, cót két
-Từ chỉ cảm giác tay: trơn, nhám, gồ ghề, mịn
+Từ tả bề mặt khi sờ: trơn, nhám, gồ ghề, mịn
 
 Đồ trong đám cưới: khăn voan, hoa cưới, nhẫn cưới, phong bì
 Đồ trong tiệc sinh nhật: nến, bóng bay, bánh kem, mũ giấy
@@ -600,21 +596,21 @@ Nghề trong trường: hiệu trưởng, bảo vệ, thủ thư, giáo viên
 Nghề ở nông thôn: nông dân, thợ cày, người chăn vịt, thợ đan
 
 Vải mặc mùa đông: len, nỉ, dạ, nhung
-Vải mặc mùa hè: lanh, đũi, cotton, voan
+Vải mặc mùa hè: lanh, đũi, vải bông, voan
 Họa tiết: kẻ sọc, chấm bi, hoa nhí, ca rô
 Đồ cài áo: khuy, khóa kéo, cúc bấm, ghim
 
 Quân cờ tướng: tướng, sĩ, tượng, pháo
 Quân cờ vua: hậu, mã, xe, tốt
 Lá bài: át, già, đầm, bồi
-Trò chơi ô cờ: cờ cá ngựa, cờ caro, cờ vây, cờ đam
+Trò chơi có bàn kẻ ô: cờ cá ngựa, cờ ca rô, cờ vây, cờ đam
 
 Con vật có sọc: ngựa vằn, hổ, cá ngựa vằn, ong
 Con vật có đốm: báo, hươu sao, bò sữa, bọ rùa
 Con vật có mai: rùa, cua, ghẹ, ba ba
-Con vật có gai: nhím, cá nóc, sao biển, nhím biển
+Con vật có gai: nhím, cá nóc nhím, sao biển gai, nhím biển
 
-Dưới ao: bèo tây, sen, nòng nọc, cá rô
+Sinh vật ở ao: bèo tây, sen, nòng nọc, cá rô
 Trong rừng: rêu, dương xỉ, nấm, quả sồi
 Trên đồng cỏ: cỏ may, hoa dại, trâu, diều sáo
 Trên núi: đỉnh, sườn núi, mây mù, thác
@@ -622,7 +618,7 @@ Trên núi: đỉnh, sườn núi, mây mù, thác
 Phần của bánh mì: vỏ, ruột, vụn, đầu bánh
 Phần của trái cây: hạt, cùi, cuống, múi
 Phần của trứng: lòng đỏ, lòng trắng, vỏ trứng, màng
-Phần của gạo: cám, trấu, tấm, mầm
+Thành phần của hạt thóc: vỏ trấu, lớp cám, phôi, nội nhũ
 
 Nhạc cụ dây: đàn tì bà, đàn nhị, vĩ cầm, đàn bầu
 Nhạc cụ hơi: sáo trúc, kèn bầu, kèn đồng, khèn
@@ -630,8 +626,8 @@ Nhạc cụ gõ: trống đồng, mõ, phách, chiêng
 Nhạc cụ phím: đàn piano, đàn organ, đàn accordion, đàn phím
 
 Vật kêu tích tắc: đồng hồ, máy đếm nhịp, bom hẹn giờ, quả lắc
-Vật kêu vo ve: muỗi, ong, quạt trần, ruồi
-Vật kêu ù ù: tủ lạnh, động cơ, gió mùa, máy bơm
+Con vật kêu vo ve: muỗi, ong, ruồi, bọ vò vẽ
+Thứ phát tiếng ù ù: tủ lạnh, động cơ, gió lùa, máy bơm
 Vật kêu lép bép: củi khô, bỏng ngô, pháo, mỡ rán
 
 Từ ghép với nước: nước mắm, nước dừa, nước mía, nước chè
@@ -644,7 +640,7 @@ Vật lạnh: kem que, đá viên, sương muối, tuyết
 Vật ướt: vũng nước, khăn tắm, giọt sương, bọt biển
 Vật khô: cát sa mạc, bánh đa, lá rụng, phấn viết
 
-Từ về vũ trụ: quỹ đạo, tên lửa, miệng hố, thiên hà
+Từ về vũ trụ: quỹ đạo, sao lùn, tinh vân, thiên hà
 Từ về biển: thủy triều, rạn san hô, hải lưu, bãi bồi
 Từ về sa mạc: cồn cát, ốc đảo, ảo ảnh, xương rồng
 Từ về rừng mưa: tán cây, dây leo, đầm lầy, thác ghềnh
@@ -652,39 +648,39 @@ Từ về rừng mưa: tán cây, dây leo, đầm lầy, thác ghềnh
 Đồ trong tủ thuốc: băng cá nhân, dao cạo, chỉ nha khoa, tăm bông
 Đồ trong tủ áo: móc treo, áo khoác, váy, com lê
 Đồ trong hộp kim chỉ: đê khâu, kim khâu, gối cắm kim, cuộn chỉ
-Đồ trong hộp bút: tẩy, gọt bút chì, com pa, thước đo độ
+Đồ trong hộp bút: tẩy, gọt bút chì, compa, thước đo độ
 
-Loại bánh ngọt: bánh bò, bánh da lợn, bánh chuối, bánh tiêu
+Loại bánh ngọt: bánh bò, bánh da lợn, bánh chuối, bánh mật
 Loại bánh mặn: bánh giầy giò, bánh nậm, bánh bột lọc, bánh ít
-Loại mì: mì vằn thắn, mì xào giòn, mì trộn, mì quảng
+Món mì: mì vằn thắn, mì xào giòn, mì trộn, mì Quảng
 Món cơm: cơm gà, cơm sườn, cơm niêu, cơm chiên
 
 Cảm giác khi mệt: buồn ngủ, rã rời, uể oải, đuối sức
 Cảm giác khi vui: phấn chấn, hào hứng, hớn hở, sung sướng
-Cảm giác khi sợ: run sợ, hồi hộp, hoảng hốt, chột dạ
+Cảm giác khi sợ: run sợ, khiếp đảm, hoảng hốt, hãi hùng
 Cảm giác khi giận: tức tối, bực mình, cáu gắt, giận dữ
 
 Vật có nút bấm: điều khiển, máy tính, thang máy, chuông cửa
 Vật có tay cầm: cốc sứ, cửa, va li, xô
 Vật có bánh xe: xe nôi, ván trượt, xe đẩy hàng, xe cút kít
-Vật có dây: đàn ghi ta, diều giấy, con rối, võng
+Vật dùng dây để hoạt động: đàn ghi ta, diều giấy, con rối dây, cần câu tay
 
 Cầu nổi tiếng: cầu Long Biên, cầu Rồng, cầu Thê Húc, cầu Vàng
 Chùa nổi tiếng: chùa Một Cột, chùa Hương, chùa Thiên Mụ, chùa Bái Đính
 Chợ nổi tiếng: chợ Bến Thành, chợ Đồng Xuân, chợ Cái Răng, chợ Hàn
 Hồ nổi tiếng: hồ Gươm, hồ Tây, hồ Ba Bể, hồ Xuân Hương
 
-Đơn vị thời gian: phút, thập kỷ, nửa tháng, thế kỷ
+Đơn vị thời gian: phút, thập kỷ, tháng, thế kỷ
 Đơn vị độ dài: phân, dặm, mét, sải tay
 Đơn vị khối lượng: lạng, gam, yến, tấn
-Đơn vị thể tích: lít, ca, xị, thùng
+Đơn vị thể tích: lít, mililít, mét khối, xentimét khối
 
-Trên trời đêm: mặt trăng, sao chổi, sao băng, hành tinh
-Trên trời ngày: đám mây, mặt trời, cầu vồng, cánh diều
+Hiện tượng và thiên thể thường ngắm về đêm: dải Ngân Hà, chòm sao, sao băng, hành tinh
+Thứ thường thấy trên trời ban ngày: mây trắng, mặt trời, cầu vồng, cánh diều
 Dưới biển: cá voi, rong biển, sứa, san hô
 Trong đất: giun, rễ cây, bọ hung, chuột chũi
 
-Từ chỉ nhỏ: tí xíu, nhỏ xinh, bé bỏng, lí nhí
+Từ chỉ kích thước nhỏ: tí xíu, nhỏ xinh, bé bỏng, bé tẹo
 Từ chỉ lớn: to tướng, khổng lồ, mênh mông, đồ sộ
 Từ chỉ cũ: cổ xưa, cũ kỹ, lâu đời, xưa cũ
 Từ chỉ mới: mới toanh, tươi mới, hiện đại, mới mẻ
@@ -704,8 +700,8 @@ Vật màu xanh lá: lá chuối, ếch xanh, cốm, ngọc bích
 Vật màu đỏ: quả ớt, hoa phượng, lá cờ, gấc
 Vật màu xanh dương: bầu trời, mực xanh, áo hải quân, quả việt quất
 
-Thứ có thể đếm: tiền, bước chân, ngày, ngôi sao
-Thứ có thể đo: chiều cao, nhiệt độ, cân nặng, quãng đường
+Số đếm theo đơn vị: số người, số bước chân, số ngày, số ngôi sao
+Đại lượng đo bằng thước, nhiệt kế hoặc đồng hồ: chiều cao, nhiệt độ, thời gian, quãng đường
 Thứ có thể cân: gạo, thịt, hành lý, vàng
 Thứ có thể đong: nước, dầu, sữa, rượu
 
@@ -719,13 +715,13 @@ Từ ghép với mặt: mặt trời, mặt đất, mặt nước, mặt bàn
 Từ ghép với tay: tay nghề, tay lái, tay vịn, tay áo
 Từ ghép với chân: chân trời, chân núi, chân dung, chân lý
 
-Thứ cần sạc: điện thoại, máy tính bảng, xe điện, tai nghe
+Thiết bị dùng pin sạc: điện thoại, máy tính bảng, xe điện, pin dự phòng
 Thứ cần thay pin: điều khiển, đồng hồ, cân điện tử, đèn pin
 Thứ cần đổ xăng: xe máy, ô tô, máy phát điện, ca nô
 Thứ cần tưới: cây cảnh, vườn rau, bãi cỏ, chậu hoa
 
-Món ăn từ đậu phụ: đậu sốt cà, đậu rán, đậu nhồi thịt, đậu hũ non
-Món ăn từ trứng: trứng rán, trứng hấp, trứng chiên, trứng đúc thịt
+Món ăn từ đậu phụ: đậu sốt cà, đậu rán, đậu nhồi thịt, đậu kho nấm
+Món ăn từ trứng: trứng rán, trứng hấp, trứng luộc, trứng đúc thịt
 Món ăn từ gà: gà rang gừng, gà luộc, gà nướng mật, gà kho sả
 Món ăn từ cá: cá rán, cá hấp, cá kho, chả cá
 
@@ -739,12 +735,12 @@ Nghề thể thao: cầu thủ, vận động viên, trọng tài, bình luận 
 Nghề kỹ thuật: kỹ sư, lập trình viên, thợ điện, thợ máy
 Nghề phục vụ: phục vụ bàn, lễ tân, tiếp viên, hướng dẫn viên
 
-Đồ dùng khi trời nóng: quạt nan, điều hòa, nước đá, mũ nan
+Đồ làm mát chạy điện: quạt bàn, điều hòa, quạt trần, máy làm mát
 Đồ dùng khi trời lạnh: lò sưởi, túi chườm, chăn điện, mũ trùm
-Đồ dùng khi mất điện: nến, đèn sạc, quạt tay, pin dự phòng
+Đồ chiếu sáng khi mất điện: nến, đèn sạc, đèn dầu, đèn pin
 Đồ dùng khi đi xa: va li, gối cổ, sạc dự phòng, bản đồ
 
-Nơi có nhiều sách: thư viện, nhà sách, phòng đọc, kệ sách
+Nơi có nhiều sách: thư viện, nhà sách, phòng đọc, kho sách
 Nơi có nhiều cây: rừng, công viên, vườn ươm, khu sinh thái
 Nơi có nhiều nước: biển, hồ, sông, thác nước
 Nơi có nhiều người: chợ, sân vận động, lễ hội, quảng trường
@@ -756,37 +752,37 @@ Từ chỉ dáng đi: khệnh khạng, thoăn thoắt, lom khom, khập khiễng
 
 Bộ phận cây: thân cây, cành cây, ngọn cây, gốc cây
 Bộ phận chim: mỏ chim, cánh chim, móng chim, lông đuôi
-Bộ phận cá voi: lỗ phun nước, vây lưng, đuôi cá voi, hàm
+Bộ phận cá voi: lỗ thở, vây lưng, đuôi cá voi, tấm sừng hàm
 Bộ phận xe máy: đèn pha, gương xe, yên xe, bình xăng
 
 Thứ trong hộp đồ nghề điện: bút thử điện, băng keo điện, kìm điện, dây điện
-Thứ trong hộp trang điểm: phấn nền, cọ trang điểm, son dưỡng, kẻ mày
+Thứ trong hộp trang điểm: phấn nền, cọ trang điểm, son dưỡng, chì kẻ mày
 Thứ trong hộp cơm trưa: cơm trắng, rau xào, trứng cuộn, cá kho tiêu
 Thứ trong hộp quà Tết: hộp mứt, chai rượu, trà sen, bánh quy bơ
 
 Thứ mang theo khi đi chợ: làn, tiền lẻ, túi vải, danh sách
-Thứ mang theo khi đi học: cặp, bình nước, áo khoác, hộp cơm
+Thứ mang theo để học trên lớp: cặp sách, vở ghi, sách giáo khoa, hộp bút
 Thứ mang theo khi đi làm: thẻ nhân viên, máy tính, chìa khóa xe, ví
-Thứ mang theo khi đi chơi: máy ảnh, mũ, kính râm, sạc dự phòng
+Thứ mang theo khi đi chụp ảnh: máy ảnh, ống kính, chân máy, thẻ nhớ
 
 Từ chỉ màu đỏ: đỏ tươi, đỏ thắm, đỏ rực, đỏ au
 Từ chỉ màu xanh: xanh lơ, xanh biếc, xanh rì, xanh mướt
-Từ chỉ màu vàng: vàng tươi, vàng rực, vàng chanh, vàng hoe hoe
+Từ chỉ màu vàng: vàng tươi, vàng rực, vàng chanh, vàng hoe
 Từ chỉ màu trắng: trắng xóa, trắng phau, trắng bệch, trắng hồng
 
 Đồ chơi bằng giấy: máy bay giấy, thuyền giấy, chong chóng, hạc giấy
 Đồ chơi bằng gỗ: ngựa gỗ, xếp hình gỗ, búp bê gỗ, cờ gỗ
-Đồ chơi bằng nhựa: súng nước, xô cát, ô tô nhựa, búp bê nhựa
+Đồ chơi bằng nhựa: súng nước nhựa, xô cát nhựa, ô tô nhựa, búp bê nhựa
 Đồ chơi bằng vải: thú nhồi bông, búp bê vải, rối tay, gối hình thú
 
 Từ về bóng đá: thủ môn, phạt góc, việt vị, bàn thắng
-Từ về bóng rổ: rổ, ném phạt, úp rổ, bật bảng
+Từ đặc trưng của bóng rổ: vành rổ, úp rổ, ném ba điểm, lên rổ
 Từ về cầu lông: vợt cầu, lưới, đập cầu, phát cầu
 Từ về bơi lội: làn bơi, đường đua, quay vòng, xuất phát
 
 Thứ trong bếp ngày xưa: bếp củi, nồi đồng, chạn bát, ống thổi lửa
 Thứ trong bếp ngày nay: bếp hồng ngoại, máy rửa bát, lò nướng điện, máy lọc nước
-Thứ trong phòng khách ngày xưa: tràng kỷ, đèn dầu, ấm giỏ, quạt mo
+Thứ trong phòng khách ngày xưa: tràng kỷ, đèn dầu, ấm tích, quạt mo
 Thứ trong phòng khách ngày nay: sofa, ti vi phẳng, đèn led, máy lọc khí
 
 Trò chơi dưới nước: lặn ngụp, té nước, bơi thi, chơi phao
@@ -805,23 +801,23 @@ Từ về mạng: đường truyền, mật khẩu, trình duyệt, tải xuốn
 Từ về máy ảnh: ống kính, đèn flash, chân máy, thẻ nhớ
 
 Loài cây ở sân trường: phượng vĩ, bàng, bằng lăng, xà cừ
-Loài cây ở bờ ao: tre, chuối, dừa nước, rau muống ao
+Cây ven ao nước ngọt: tre, chuối, rau muống nước, khoai nước
 Loài cây ở bãi biển: phi lao, dừa biển, muống biển, bàng biển
 Loài cây ở đồi núi: thông, sim, mua, chè
 
-Món ăn có nước: phở, bún, miến, hủ tiếu
+Món ăn có nước dùng: phở nước, bún riêu, miến gà nước, hủ tiếu nước
 Món ăn khô: mì trộn, phở trộn, bún trộn, cơm chiên
-Món ăn cuốn: nem cuốn, cuốn diếp, bánh tráng, cuốn lá cải
+Món ăn cuốn: nem cuốn, cuốn diếp, bò bía, cuốn lá cải
 Món ăn chấm: kho quẹt, gà chấm muối, bánh đúc chấm, ốc chấm gừng
 
 Từ về thời gian: hôm qua, hôm nay, ngày mai, ngày kia
 Từ về tuổi tác: trẻ con, thanh niên, trung niên, người già
-Từ về khoảng cách: gần, xa, sát bên, cách trở
+Từ chỉ khoảng cách: gần, xa, sát bên, liền kề
 Từ về tốc độ: phi nhanh, ì ạch, từ từ, vun vút
 
 Thứ cần giữ lạnh: kem, sữa tươi, thịt sống, rau sống
 Thứ cần giữ khô: gạo, bột mì, bánh quy, muối
-Thứ cần giữ kín: bí mật, mật khẩu, lọ đường, kẹo
+Thông tin cần giữ kín: bí mật, mật khẩu, mã mở két, mã PIN
 Thứ cần giữ sạch: tay, bát đĩa, răng, quần áo
 
 Người làm nghề ở biển: ngư dân, thợ lặn, người làm muối, thuyền viên
@@ -835,18 +831,18 @@ Người làm nghề ở phố: tài xế, bán hàng, bảo vệ, thợ cắt t
 Đồ trang trí: tranh, bình gốm, cây cảnh, đèn trang trí
 
 Thứ có thể vẽ: tranh, bản đồ, sơ đồ, chân dung
-Thứ có thể hát: bài hát, ru con, hò, quan họ hát
+Thể loại hoặc làn điệu để hát: hát ru, hò, quan họ, ca trù
 Thứ có thể kể: chuyện, kỷ niệm, giấc mơ, truyện cười
 Thứ có thể viết: thư, nhật ký, thơ, báo cáo
 
-Loài chim biết nói: vẹt, sáo, yểng, két
+Loài chim bắt chước tiếng người: vẹt xám, sáo nâu, yểng, vẹt yến phụng
 Loài chim bơi: vịt trời, thiên nga, chim cánh cụt, le le
 Loài chim chạy: đà điểu, gà tây, chim cút, chim emu
 Loài chim săn mồi: đại bàng, chim ưng, diều hâu, cú vọ
 
 Đồ dùng một lần: khăn giấy, cốc giấy, ống hút nhựa, đũa tre
 Đồ dùng lâu dài: bàn gỗ lim, nồi gang, dao inox, tủ sắt
-Đồ dùng tái chế: chai nhựa, giấy báo, lon nhôm, thùng các tông
+Đồ có thể đem tái chế: chai nhựa, giấy báo, lon nhôm, thùng các tông
 Đồ dùng tiết kiệm điện: đèn led, quạt điện cơ, pin mặt trời, ổ cắm hẹn giờ
 
 Từ chỉ ánh nắng: chói chang, gay gắt, dịu nhẹ, ấm áp
@@ -887,10 +883,10 @@ Từ chỉ sự khiêm tốn: khiêm nhường, nhún nhường, giản dị, kh
 Thứ trong túi xách nữ: son, gương nhỏ, lược, ví tiền
 Thứ trong cặp công sở: tài liệu, bút ký, laptop, danh thiếp
 Thứ trong túi thể thao: giày tập, khăn lau, bình nước, áo thun
-Thứ trong túi em bé: tã giấy, bình sữa, khăn sữa, bỉm
+Thứ trong túi đồ em bé: tã giấy, bình sữa, khăn sữa, núm vú giả
 
 Thứ làm từ gạo: bánh đa, bún, phở, rượu nếp
-Thứ làm từ đậu nành: đậu phụ, sữa đậu, tương, tàu hũ
+Thứ làm từ đậu nành: đậu phụ, sữa đậu nành, tương đậu, đậu nành rang
 Thứ làm từ dừa: kẹo dừa, nước cốt dừa, dầu dừa, thạch dừa
 Thứ làm từ sữa: sữa chua, bơ, phô mai, váng sữa
 
@@ -909,20 +905,20 @@ Món ăn vặt mặn: khô gà, khô bò, hạt dưa, bim bim
 Món ăn vặt chua: cóc lắc, me ngâm, ô mai, xoài xanh
 Món ăn vặt cay: bánh tráng cay, cánh gà cay, mì cay, chân gà sả ớt
 
-Thứ có thể bật: đèn, quạt, ti vi, bếp
-Thứ có thể tắt: nến, máy tính, nhạc, lửa
-Thứ có thể mở to: âm lượng, mắt, cửa, cửa sổ
-Thứ có thể vặn: ốc, vòi nước, nắp chai, núm radio
+Cụm từ với bật chỉ phản ứng đột ngột: bật cười, bật khóc, bật dậy, bật ngửa
+Cụm từ với tắt: tắt thở, tắt tiếng, tắt nắng, tắt máy
+Cụm từ với mở chỉ sự bắt đầu: mở màn, mở đầu, mở hội, mở cuộc họp
+Cụm từ với vặn: vặn ốc, vặn vòi nước, vặn nắp chai, vặn mình
 
-Thứ dài như sông: sông Hồng, sông Mê Kông, sông Đà, sông Mã
-Thứ cao như núi: Phan Xi Păng, núi Bà Đen, Tây Côn Lĩnh, Ngọc Linh
-Thứ rộng như hồ: hồ Thác Bà, hồ Dầu Tiếng, hồ Trị An, hồ Hòa Bình
-Thứ đẹp như vịnh: Hạ Long, Nha Trang, Lan Hạ, Vân Phong
+Sông: sông Hồng, sông Mê Kông, sông Đà, sông Mã
+Núi: Phan Xi Păng, núi Bà Đen, Tây Côn Lĩnh, Ngọc Linh
+Hồ: hồ Thác Bà, hồ Dầu Tiếng, hồ Trị An, hồ Hòa Bình
+Vịnh: vịnh Hạ Long, vịnh Nha Trang, vịnh Lan Hạ, vịnh Vân Phong
 
 Trẻ em thích: kẹo, đồ chơi, phim hoạt hình, công viên
 Người già thích: trà, cờ tướng, chăm cây, đi chùa
 Thanh niên thích: du lịch, cà phê, âm nhạc, thể thao
-Học sinh thích: nghỉ hè, giờ ra chơi, điểm mười, đi dã ngoại
+Thứ gắn với đời sống học sinh: giờ ra chơi, sổ đầu bài, trực nhật lớp, điểm kiểm tra
 
 Từ mượn tiếng Pháp: ga, xà phòng, ô tô, cà phê
 Từ mượn tiếng Anh: internet, email, video, game
@@ -969,13 +965,13 @@ Bánh truyền thống: bánh cốm, bánh phu thê, bánh khảo, bánh ít lá
 Món ăn truyền thống: nem rán, giò lụa, canh cua, cá kho làng
 Trang phục truyền thống: áo dài, áo tứ thân, khăn mỏ quạ, áo bà ba
 
-Thứ phải tưới mỗi ngày: rau, hoa, cây cảnh, cỏ
-Thứ phải cho ăn mỗi ngày: chó, mèo, cá, gà
-Thứ phải lau mỗi ngày: bàn, sàn, bếp, gương
+Thứ cần tưới nước: luống rau, bồn hoa, cây cảnh, thảm cỏ
+Thứ cần cho ăn khi nuôi: chó, mèo, cá, gà
+Thứ cần lau chùi: mặt bàn, sàn nhà, mặt bếp, gương
 Thứ phải sạc mỗi ngày: điện thoại, đồng hồ, tai nghe, máy tính
 
 Sinh vật nhỏ trong vườn: giun đất, ốc sên, bọ rùa, sâu róm
-Sinh vật nhỏ trong nhà: kiến, gián, muỗi, nhện nhà
+Sinh vật nhỏ thường gặp trong nhà: gián, nhện nhà, mọt gạo, rệp giường
 Sinh vật nhỏ dưới nước: tép, cá con, bọ gậy, nòng nọc nhỏ
 Sinh vật nhỏ trên cây: ve sầu, sâu đo, chim sâu, kiến vàng
 
@@ -984,7 +980,7 @@ Lời chúc sinh nhật: tuổi mới vui, hạnh phúc, mạnh khỏe, thành c
 Lời chúc thi cử: đỗ đạt, thi tốt, đạt điểm cao, may mắn
 Lời chúc đám cưới: trăm năm, đầu bạc, sớm có tin vui, bên nhau
 
-Thứ trẻ con sợ: tiêm, bóng tối, sấm, ma
+Điều thường khiến trẻ nhỏ sợ: tiêm, bóng tối, sấm, ma
 Thứ người lớn lo: hóa đơn, công việc, sức khỏe, con cái
 Thứ học sinh sợ: kiểm tra, điểm kém, lên bảng, quên bài
 Thứ người đi đường ngại: tắc đường, mưa to, ổ gà, ngập nước
@@ -1005,24 +1001,24 @@ Từ chỉ sự khỏe mạnh: cường tráng, dẻo dai, khỏe khoắn, rắn
 Từ chỉ sự yếu ớt: ốm yếu, xanh xao, gầy gò, mệt lả
 
 Thứ làm từ tre: rổ rá, phên, đòn tre, sáo tre
-Thứ làm từ lá: nón, áo tơi lá, mái lá, gói bánh
+Thứ làm từ lá: nón lá, áo tơi lá, mái lá, túi đan lá dừa
 Thứ làm từ đất sét: gạch nung, chum đất, nồi đất, tượng đất
-Thứ làm từ sắt: cuốc sắt, cổng sắt, đinh sắt, chảo gang
+Thứ làm từ sắt: cuốc sắt, cổng sắt, đinh sắt, song sắt
 
-Từ chỉ nụ cười: tươi rói, rạng ngời, hiền hậu, nhoẻn miệng
+Từ chỉ nụ cười: tươi rói, rạng rỡ, hiền hậu, chúm chím
 Từ chỉ ánh mắt: long lanh, trìu mến, sắc sảo, ngơ ngác
-Từ chỉ mái tóc: óng ả, bồng bềnh, xơ xác, mượt mà
+Từ chỉ mái tóc: óng ả, bồng bềnh, xơ rối, mượt mà
 Từ chỉ làn da: hồng hào, rám nắng, trắng trẻo, sạm đen
 
 Quả có múi: cam, quýt, bưởi, chanh
-Quả có hạt to: xoài, bơ, vải, nhãn
-Quả mọng: dâu tây, nho, việt quất, mâm xôi
-Quả có gai: sầu riêng, mít, chôm chôm, mãng cầu
+Quả có một hạt lớn: xoài, bơ, vải, nhãn
+Quả nhỏ, mọng nước: dâu tây, nho, việt quất, mâm xôi
+Quả có gai: sầu riêng, mít, chôm chôm, mây gai
 
 Vật dính: mật ong, hồ dán, kẹo kéo, nhựa mít
 Vật trơn: xà bông, lươn, dầu ăn, rêu
 Vật có gai nhọn: xương rồng, hoa hồng, nhím, cá nóc
-Vật mềm xốp: bông, bánh bông lan, đệm mút, mây trắng
+Vật mềm xốp: bông, bánh bông lan, đệm mút, miếng bọt biển
 
 Cách chào: xin chào, chào bạn, chào buổi tối, hân hạnh
 Cách tạm biệt: chào nhé, hẹn gặp lại, đi nhé, tạm biệt
@@ -1041,7 +1037,7 @@ Thời tiết miền Bắc: nồm, rét, gió mùa, mưa phùn
 
 Giống chó: chó cỏ, chó Phú Quốc, chó H'Mông, chó Bắc Hà
 Giống gà: gà ri, gà Đông Tảo, gà ác, gà tre
-Giống trâu bò: trâu ngố, bò vàng, bò sữa, bò tót
+Giống trâu bò nuôi: trâu ngố, bò vàng, bò sữa Hà Lan, bò u
 Giống cá cảnh: cá vàng, cá bảy màu, cá chọi, cá rồng
 
 Loại phô mai: phô mai que, phô mai con bò, phô mai lát, phô mai sợi
@@ -1055,8 +1051,8 @@ Loại nước sốt: sốt cà chua, nước tương, sốt me, tương ớt
 Đồ trong nhà hát: màn nhung, khán đài, kịch bản, đèn sân khấu
 
 Đồ nghề họa sĩ: toan vẽ, giá vẽ, khay màu, bút lông
-Đồ nghề thợ xây: bay, thước thủy, gạch, vữa
-Đồ nghề cắm trại: lều, đèn pin, la bàn, túi ngủ
+Đồ nghề thợ xây: bay, thước thủy, bàn xoa, dây xây
+Dụng cụ cắm trại: lều, đèn pin, la bàn, túi ngủ
 Đồ nghề thợ may: thước dây, máy khâu, phấn may, kéo cắt vải
 
 Vật lớn dần: tóc, móng tay, cây, trẻ con
@@ -1065,7 +1061,7 @@ Vật uốn cong: ống hút, dây thép, cành tre, dòng sông
 Vật dễ vỡ: bát sứ, gương, cốc thủy tinh, trứng
 
 Món ăn vặt cổng trường: bánh tráng, xoài lắc, bò bía, kem ốc quế
-Món ăn vặt ven biển: ốc luộc, mực nướng, ghẹ hấp, sò điệp
+Hải sản ăn vặt ven biển: ốc luộc, mực nướng, ghẹ hấp, sò điệp nướng
 Món ăn trong tiệc: nem rán, gà luộc, xôi gấc, giò thủ
 Món ăn lành mạnh: rau luộc, salad, khoai lang, yến mạch
 
@@ -1079,12 +1075,12 @@ Trong đĩa salad: xà lách, dưa chuột, cà chua bi, hành tây
 Trong nồi lẩu: nấm, đậu phụ, rau muống, tôm
 Trong ly sinh tố: bơ, dâu, sữa đặc, đá xay
 
-Từ chỉ nhanh: nhanh nhẹn, lanh lẹ, thoăn thoắt, vội vã
+Từ chỉ sự nhanh nhẹn: nhanh nhẹn, lanh lẹ, thoăn thoắt, mau lẹ
 Từ chỉ chậm: chậm chạp, rề rà, ì ạch, lững thững
-Từ chỉ thông minh: sáng dạ, nhanh trí, giỏi giang, thông thái
+Từ chỉ sự thông minh: sáng dạ, nhanh trí, sáng trí, thông tuệ
 Từ chỉ dũng cảm: gan dạ, quả cảm, can đảm, anh dũng
 
-Trên trời đêm hè: đom đóm, sao Hôm, dải Ngân Hà, trăng khuyết
+Trên bầu trời đêm hè: sao băng, sao Hôm, dải Ngân Hà, trăng khuyết
 Trong cơn bão: sấm, chớp, mưa đá, gió giật
 Trong nhà kho: bao tải, thùng gỗ, xe rùa, cuốc xẻng
 Trong vườn ươm: cây giống, bầu đất, bình tưới, lưới che
@@ -1092,7 +1088,7 @@ Trong vườn ươm: cây giống, bầu đất, bình tưới, lưới che
 Mũ nón: nón lá, mũ bảo hiểm, mũ len, mũ lưỡi trai
 Giày dép: dép lào, giày vải, guốc mộc, xăng đan
 Áo khoác: áo phao, áo gió, áo dạ, áo bành tô
-Túi xách: ba lô, túi đeo chéo, ví cầm tay, túi cói
+Túi và ví mang theo người: ba lô, túi đeo chéo, ví cầm tay, túi cói
 
 Dụng cụ đo: thước, cân, nhiệt kế, đồng hồ bấm
 Dụng cụ cắt: kéo, cưa, dao, kéo tỉa
@@ -1100,7 +1096,7 @@ Dụng cụ nối: keo, ghim, kim chỉ, băng dính
 Dụng cụ đào: xẻng, mai, thuổng, cuốc chim
 
 Vị kem: kem dừa, kem sầu riêng, kem cốm, kem khoai môn
-Vị chè: chè đỗ đen, chè khúc bạch, chè sen, chè thái
+Món chè: chè đỗ đen, chè khúc bạch, chè sen, chè Thái
 Loại trà: trà sen, trà nhài, trà ô long, trà shan tuyết
 Đồ uống cà phê: cà phê đen, cà phê sữa, bạc xỉu, cà phê trứng
 
@@ -1109,9 +1105,9 @@ Vật nổi: bè, phao, nút chai, lục bình
 Vật lăn: bi ve, thùng phuy, bánh xe, quả bóng
 Vật trượt: ván trượt, xe trượt tuyết, ngăn kéo, cầu trượt
 
-Vật đáng sợ: ma, nhện, sấm sét, bóng tối
+Thứ thường gây sợ: ma, nhện, vực sâu, bóng tối
 Vật may mắn: cỏ bốn lá, móng ngựa, bao lì xì, hoa đào
-Vật êm: gối bông, nhung, lông vũ, kẹo dẻo
+Vật mềm êm: gối bông, nhung, lông vũ, đệm mút
 Vật kêu to: còi báo động, trống hội, sấm, còi tàu
 
 Trong công viên: ghế đá, đài phun nước, đường dạo, hồ cá
@@ -1119,17 +1115,17 @@ Trong thành phố: nhà cao tầng, đèn giao thông, cầu vượt, quảng t
 Trong làng quê: cây đa, giếng làng, đình, ao làng
 Trong sân vận động: khán đài, sân cỏ, bảng điện tử, đèn pha
 
-Mèo lớn hoang dã: hổ, báo đen, sư tử, báo hoa mai
-Loài khỉ: khỉ đột, đười ươi, tinh tinh, voọc chà vá
-Thú có túi: chuột túi, gấu túi, chồn túi, thú có túi
+Mèo lớn hoang dã: hổ, báo tuyết, sư tử, báo hoa mai
+Linh trưởng không đuôi: khỉ đột, đười ươi, tinh tinh, vượn
+Thú có túi: chuột túi, gấu túi, quỷ Tasmania, chồn túi
 Loài gặm nhấm: sóc, chuột lang, hải ly, chuột đồng
 
 Côn trùng: bọ ngựa, kiến, dế mèn, bướm đêm
-Họ nhện: nhện, bọ cạp, ve chó, mạt
+Động vật hình nhện: nhện, bọ cạp, ve chó, mạt
 Giáp xác: cua, tôm hùm, tép, ghẹ
 Thân mềm: ốc sên, bạch tuộc, trai, mực
 
-Trong quán cà phê: phin, ly sứ, bàn ghế gỗ, menu
+Trong quán cà phê: phin, ly sứ, hũ cà phê, bảng đồ uống
 Trong ngân hàng: két sắt, quầy giao dịch, sổ tiết kiệm, cây ATM
 Trong khách sạn: sảnh, lễ tân, thẻ phòng, phòng đôi
 Trong sân bay: đường băng, cửa ra máy bay, băng chuyền, quầy thủ tục
@@ -1144,27 +1140,27 @@ Vật hình vuông: bàn cờ, viên gạch, khăn tay, con tem
 Vật hình tam giác: cánh buồm, kim tự tháp, miếng pizza, biển báo
 Vật hình bầu dục: quả trứng, bóng bầu dục, gương soi, đường chạy
 
-Món ăn sáng: bánh mì pate, cháo sườn, xôi lạc, bún riêu cua
+Món thường bán vào buổi sáng: bánh mì pa tê, cháo sườn, xôi lạc, bún riêu cua
 Món ăn trưa: cơm văn phòng, bún chả, bún đậu, cơm rang
 Món ăn tối: cơm gia đình, lẩu, canh chua cá, thịt kho tàu
-Món ăn khuya: cháo, bánh mì nướng, mì tôm, ngô nướng
+Món ăn khuya: cháo trắng, bánh mì nướng, mì tôm, ngô nướng
 
 Kiểu tóc: tóc ngắn, tóc tết, tóc đuôi ngựa, tóc xoăn
 Kiểu râu: râu quai nón, ria mép, chòm râu, râu cằm
 Trang sức: trâm cài, vòng bạc, mặt dây chuyền, lắc chân
-Đồ trang điểm: son môi, phấn má, chì kẻ mắt, mascara
+Đồ trang điểm: son môi, phấn má, chì kẻ mắt, ống chuốt mi
 
 Vật gấp được: bản đồ, khăn mặt, giấy ăn, lá thư
-Vật buộc được: nút dây, ruy băng, dây giày, nơ
-Vật rót được: trà, nước mắm, gạo, ngũ cốc
+Dây dùng để buộc: dây thừng, ruy băng, dây giày, dây dù
+Chất lỏng có thể rót: trà, nước mắm, nước cam, dầu ăn
 Vật bóc được: cam, chuối, nhãn dán, khoai
 
 Hành tinh: sao Thủy, sao Kim, sao Thổ, sao Hải Vương
-Chòm sao: Bắc Đẩu, Thần Nông, Lạp Hộ, Thiên Yết
+Chòm sao: Thiên Cầm, Thiên Nga, Lạp Hộ, Thiên Yết
 Hiện tượng trên trời: nhật thực, nguyệt thực, cực quang, mưa sao băng
 Vật thể vũ trụ: tiểu hành tinh, lỗ đen, tinh vân, sao lùn
 
-Con số đặc biệt: chục, tá, trăm, vạn
+Từ chỉ số lượng theo nhóm: chục, tá, trăm, vạn
 Từ toán học: tổng, hiệu, tích, thương
 Hình học: góc vuông, đường chéo, bán kính, chu vi
 Phân số: một nửa, một phần ba, một phần tư, ba phần tư
@@ -1184,7 +1180,7 @@ Sắc vàng: vàng óng, vàng ươm, vàng hoe, vàng nhạt
 Đồ đi biển: kem chống nắng, khăn tắm, dép tông, kính bơi
 Đồ trong cặp sách: sách giáo khoa, hộp bút, thước kẻ, vở nháp
 
-Nhân vật cổ tích: ông Bụt, bà tiên, phù thủy, chằn tinh
+Nhân vật có phép trong truyện cổ tích: ông Bụt, bà tiên, phù thủy, ông thần
 Đồ vật cổ tích: chiếc hài, cây đàn thần, niêu cơm, cây tre
 Nơi chốn cổ tích: lâu đài, khu rừng, túp lều, cung điện
 Con vật cổ tích: cá bống, chim đại bàng, rắn thần, gà mái
@@ -1194,7 +1190,7 @@ Vật có chấm: con xúc xắc, quân domino, bọ rùa, bánh mè
 Vật có lỗ: cái rây, miếng bọt biển, lưới, rổ
 Vật có nhiều lớp: củ hành, bánh da lợn, đá trầm tích, bánh chưng
 
-Dụng cụ khí tượng: khí áp kế, vũ lượng kế, phong kế, cột đo gió
+Dụng cụ khí tượng: khí áp kế, vũ lượng kế, phong kế, ẩm kế
 Đồ điện bếp: máy xay, máy ép, nồi cơm điện, ấm siêu tốc
 Đồ phòng tắm: bồn rửa, vòi hoa sen, bồn tắm, giá treo khăn
 Máy làm vườn: máy cắt cỏ, máy thổi lá, máy xới, máy phun
@@ -1224,7 +1220,7 @@ Hoa mùa đông: hoa cải, hoa dã quỳ, hoa tầm xuân, hoa trà
 Động vật Bắc Cực: gấu trắng, hải mã, cáo bắc cực, kỳ lân biển
 Động vật Nam Mỹ: alpaca, con lười, báo đốm, capybara
 
-Sinh vật huyền thoại: rồng, kỳ lân, phượng hoàng, rùa thần
+Tứ linh: long, lân, quy, phượng
 Thủy quái: thuồng luồng, giao long, cá kình, thủy tinh
 Ma quỷ dân gian: ma lai, ma da, quỷ nhập tràng, ma xó
 Người tí hon: chú lùn, tiên nữ, yêu tinh, thần đèn
@@ -1234,24 +1230,24 @@ Người tí hon: chú lùn, tiên nữ, yêu tinh, thần đèn
 Đồ của giáo viên: giáo án, phấn trắng, sổ điểm, thời khóa biểu
 Đồ của người làm vườn: xe cút kít, kéo tỉa, phân bón, vòi tưới
 
-Phòng trong cung điện: điện chính, hậu cung, thư phòng, ngự hoa viên
+Nơi trong hoàng cung: điện chính, hậu cung, thư phòng, ngự hoa viên
 Phòng trong trường: phòng học, hội trường, phòng hội đồng, phòng máy
-Phòng trong bệnh viện: phòng mổ, phòng khám, khoa nhi, phòng chờ
+Khu vực trong bệnh viện: phòng mổ, phòng khám, khoa nhi, phòng chờ
 Phòng trên tàu: khoang, bếp tàu, buồng lái, hầm hàng
 
 Trước cuộc đua: khởi động, giãn cơ, xếp hàng, súng hiệu
 Sau cuộc đua: huy chương, bục nhận giải, thả lỏng, chụp ảnh
-Trong cuộc đua: vòng chạy, rào chắn, gậy tiếp sức, vạch đích
+Dấu mốc và vật dụng trên đường đua: số làn, vòng chạy, vạch đích, cọc tiêu
 Kiểu đua: chạy tiếp sức, chạy marathon, chạy nước rút, vượt rào
 
-Vật nhanh: báo săn, máy bay, tên lửa, chim cắt
+Vật nổi bật về tốc độ: báo săn, chim cắt, xe đua, tàu cao tốc
 Vật chậm: ốc sên, con lười, rùa, sông băng
 Vật cao: hươu cao cổ, tháp, cây chò, nhà chọc trời
 Vật dài: dòng sông, đoàn tàu, con trăn, đường cao tốc
 
 Lời khen: tuyệt vời, xuất sắc, quá giỏi, hoàn hảo
 Lời chê: dở tệ, kém cỏi, tồi, chán
-Từ chỉ rất to: khổng lồ, kếch xù, vĩ đại, to đùng
+Từ chỉ kích thước rất lớn: khổng lồ, kếch xù, đồ sộ, to đùng
 Từ chỉ rất nhỏ: tí tẹo, bé tí, nhỏ xíu, li ti
 
 Đồ mặc khi mưa: áo mưa, ủng, nón lá, áo tơi
@@ -1260,7 +1256,7 @@ Từ chỉ rất nhỏ: tí tẹo, bé tí, nhỏ xíu, li ti
 Đồ mặc đi ngủ: đồ ngủ, váy ngủ, dép lê, áo choàng tắm
 
 Tiếng nước: róc rách, tí tách, ào ào, lõm bõm
-Tiếng lửa: lách tách, phừng phừng, xèo xèo, bập bùng
+Tiếng lửa cháy: lách tách, phừng phừng, lép bép, nổ tí tách
 Tiếng gió: vi vu, rì rào, hú hú, xào xạc
 Tiếng đám đông: reo hò, la ó, xôn xao, rì rầm
 
@@ -1269,9 +1265,9 @@ Trong rạp xiếc: đu bay, chú hề, ảo thuật gia, rạp lều
 Trong vườn thú: chuồng thú, người chăm thú, lồng chim, bể cá lớn
 Trong hội làng: đấu vật, kéo co, chọi gà, đánh đu
 
-Thứ để mở: cửa, quà, tài khoản, cửa sổ
-Thứ để đóng: sách, cổng, hợp đồng, mắt
-Thứ để khóa: xe máy, két, tủ, điện thoại
+Từ đi với mở theo nghĩa khởi đầu: mở màn, mở đầu, mở cuộc họp, mở phiên tòa
+Từ đi với đóng: đóng tiền, đóng dấu, đóng phim, đóng gói
+Thứ có thể khóa: xe máy, két sắt, tủ hồ sơ, điện thoại
 Thứ để dỡ: va li, đồ đi chợ, thùng hàng, hành lý
 
 Trò chơi cờ: cờ vua, cờ tướng, cờ cá ngựa, cờ vây
@@ -1284,45 +1280,45 @@ Nơi lạnh: tủ đông, sông băng, vùng cực, nhà tuyết
 Nơi yên tĩnh: thư viện, chùa, rừng sâu, bảo tàng
 Nơi đông đúc: chợ, nhà ga, sân bay, phố đi bộ
 
-Vật có vỏ cứng: bánh mì, bánh pizza, bánh dày, trái đất
-Vật có vỏ để gọt: chanh, chuối, khoai tây, xoài
-Vật có cùi: dưa hấu, dừa, nhãn, vải
+Vật có vỏ cứng: hạt óc chó, quả trứng, hạt dẻ, vỏ ốc
+Củ thường được gọt vỏ: khoai tây, khoai lang, củ sắn, khoai môn
+Quả có cùi ăn được: dừa, nhãn, vải, chôm chôm
 Vật có trấu: lúa, ngô, kê, đại mạch
 
-Từ đứng trước hộp: hộp thư, hộp cơm, hộp bút, hộp quà
-Từ đứng trước sổ: sổ tay, sổ đỏ, sổ điểm, sổ hộ khẩu
-Từ đứng trước phòng: phòng tắm, phòng ngủ, phòng khách, phòng ăn
-Từ đứng trước đèn: đèn pin, đèn lồng, đèn trời, đèn bàn
+Từ ghép bắt đầu bằng hộp: hộp thư, hộp cơm, hộp bút, hộp quà
+Từ ghép bắt đầu bằng sổ: sổ tay, sổ đỏ, sổ điểm, sổ hộ khẩu
+Từ ghép bắt đầu bằng phòng: phòng tắm, phòng ngủ, phòng khách, phòng ăn
+Từ ghép bắt đầu bằng đèn: đèn pin, đèn lồng, đèn trời, đèn bàn
 
 Ở bến xe: vé xe, phòng chờ, xe khách, nhà xe
 Ở nhà ga: sân ga, đường ray, còi tàu, toa ngủ
-Ở bến cảng: cầu cảng, container, cần cẩu, hải quan
+Ở bến cảng: cầu cảng, thùng hàng, cần cẩu, hải quan
 Ở cây xăng: cột bơm, vòi xăng, bơm lốp, rửa xe
 
-Giống lúa: lúa nếp, lúa tẻ, lúa tám, lúa nương
-Giống chè: chè xanh, chè tuyết, chè búp, chè móc câu
-Giống cà phê: cà phê chè, cà phê vối, cà phê mít, cà phê moka
+Nhóm và giống lúa: lúa nếp, lúa tẻ, lúa tám, lúa nương
+Các loại chè: chè xanh, chè tuyết, chè búp, chè móc câu
+Các loại cà phê: cà phê chè, cà phê vối, cà phê mít, cà phê moka
 Giống chuối: chuối tiêu, chuối tây, chuối ngự, chuối hột
 
-Nhân bánh mì: chả, pate, xíu mại, trứng ốp
+Nhân bánh mì: chả lụa, pa tê, xíu mại, trứng ốp la
 Đồ trên pizza: ô liu, xúc xích, nấm, phô mai
-Đồ trong bánh cuốn: mộc nhĩ, thịt băm, hành phi, chả quế
-Đồ ăn kèm bún chả: rau sống, nước chấm, tỏi ớt, chả nướng
+Thành phần nhân bánh cuốn: mộc nhĩ, thịt băm, nấm hương, hành khô băm
+Thành phần của suất bún chả: bún, rau sống, nước chấm, chả nướng
 
 Vật kêu vù vù: máy xay, quạt điện, máy sấy tóc, cánh quạt
 Vật kêu huýt: ấm nước sôi, còi trọng tài, gió lùa, chim sáo
 Vật kêu chít chít: chuột, bản lề, giày mới, đồ chơi bóp
-Vật kêu thình thịch: tim, bước chân, tiếng cửa, trống da
+Thứ phát tiếng thình thịch: tim đập, chân chạy, tiếng đập cửa, tiếng trống
 
-Từ chỉ đàn chim: đàn, bầy, tốp, đoàn
-Từ chỉ đàn cá: đàn cá, luồng cá, mẻ cá, bè cá
+Tập hợp chim: đàn cò, bầy sẻ, đàn én, đàn vịt trời
+Tập hợp cá: đàn cá cơm, đàn cá mòi, đàn cá nục, đàn cá trích
 Từ chỉ đàn gia súc: đàn trâu, bầy dê, lũ ngựa, đàn bò
 Từ chỉ đàn côn trùng: bầy ong, đàn kiến, đám muỗi, đàn châu chấu
 
 Thứ có thể trồng: rau, hoa, cây ăn quả, cây cảnh
 Thứ có thể tiết kiệm: tiền, thời gian, điện, nước
-Thứ có thể phá vỡ: kỷ lục, im lặng, lời hứa, thói quen
-Thứ có thể bắt: xe buýt, cá, bóng, cảm lạnh
+Thứ có thể phá vỡ: kỷ lục, im lặng, vòng luẩn quẩn, thế bế tắc
+Cụm từ với bắt: bắt xe buýt, bắt cá, bắt bóng, bắt tay
 
 Đảo Việt Nam: Phú Quốc, Côn Đảo, Lý Sơn, Bạch Long Vĩ
 Biển và vịnh: vịnh Hạ Long, vịnh Cam Ranh, vịnh Lan Hạ, vịnh Xuân Đài
@@ -1330,9 +1326,9 @@ Dãy núi: Hoàng Liên Sơn, Trường Sơn, Bạch Mã, Ngân Sơn
 Đèo nổi tiếng: đèo Hải Vân, đèo Mã Pí Lèng, đèo Ô Quy Hồ, đèo Khau Phạ
 
 Thứ có trang: sách, tạp chí, nhật ký, tập bản đồ
-Thứ có chương: tiểu thuyết, cuộc đời, lịch sử, câu chuyện
-Thứ có khổ: bài thơ, bài hát, câu đối, bài vè
-Thứ có tập: phim bộ, truyện tranh, vở, từ điển
+Mục chia nội dung sách: chương, phần, mục, tiểu mục
+Hình thức tổ chức câu thơ: khổ thơ, cặp lục bát, câu bát, câu lục
+Từ chỉ các phần của phim bộ: tập mở màn, tập cuối, mùa phim, tập đặc biệt
 
 Thứ có mỏ: vịt, vẹt, đại bàng, gà
 Thứ có vỏ cứng: óc chó, trứng, rùa, ốc
@@ -1355,9 +1351,9 @@ Nghề xây nhà: kiến trúc sư, thợ ống nước, thợ lợp mái, thợ
 Nghề với con chữ: nhà văn, biên tập viên, nhà thơ, dịch giả
 
 Vật đầy khí: bóng bay, săm xe, phổi, bong bóng
-Vật đầy nước: hồ, bồn tắm, ấm, đám mây
+Vật chứa nhiều nước: hồ chứa, bể nước, can nước đầy, bồn tắm đầy
 Vật đầy cát: đồng hồ cát, bao cát, sa mạc, bãi biển
-Vật đầy hạt: lựu, dưa hấu, hướng dương, thanh long
+Quả chứa nhiều hạt: lựu, dưa hấu, đu đủ, thanh long
 
 Thứ giữ ấm: chăn bông, bếp lửa, áo len, lò sưởi
 Thứ giữ khô: ô, mái nhà, khăn bông, áo mưa
@@ -1367,25 +1363,25 @@ Thứ giữ tỉnh táo: cà phê, báo thức, tiếng ồn, nước lạnh
 Chất bài: cơ, rô, chuồn, bích
 Trò chơi xúc xắc: bầu cua, cá ngựa, lắc xí ngầu, cờ tỷ phú
 Trò chơi dân gian: đánh khăng, đánh quay, thả đỉa ba ba, oẳn tù tì
-Trò chơi bi a: lỗ, phấn, gậy, bi cái
+Từ về bi a: lỗ, phấn, gậy, bi cái
 
 Trên giường: chăn, gối, ga trải, màn
 Trên bàn ăn: khăn trải bàn, lót cốc, đĩa, lọ hoa
 Trên tường: đồng hồ treo, tranh, kệ, lịch
-Trên sàn: thảm, gạch hoa, chiếu, len chân tường
+Trên mặt sàn: thảm, gạch hoa, chiếu, ván lót sàn
 
 Trong ao vườn: cá chép, súng, chuồn chuồn, ếch
-Trong hồ bãi đá: hà, sao biển, cua đá, tôm
+Trong vũng triều ven biển: hà, sao biển, cua đá, cầu gai
 Trong sông: cá lăng, rái cá, bói cá, sỏi
 Trong đầm lầy: cá sấu, muỗi, lau sậy, bùn
 
 Loại trà uống: trà đá, trà chanh, trà sữa, trà gừng
 Loại bánh mì: bánh mì que, bánh mì gối, bánh mì đen, bánh sừng bò
 Loại gạo ăn: gạo lứt, gạo nếp cái, gạo tám thơm, gạo ST25
-Loại bún phở: bún lá, phở cuốn, bánh đa, miến dong
+Biến thể của bún và phở: bún lá, phở cuốn, bún rối, phở khô
 
 Vật chỉ hướng: mũi tên, la bàn, ngón tay, biển chỉ đường
-Vật xoay: chìa khóa, trang sách, chong chóng, vô lăng
+Vật thường quay quanh trục: bánh xe, kim đồng hồ, chong chóng, vô lăng
 Vật mọc trên cây: lá, quả, hoa, chồi
 Vật đi theo đôi: tất, găng tay, đũa, khuyên tai
 
@@ -1395,28 +1391,28 @@ Từ ghép với tàu: tàu ngầm, tàu thủy, tàu hỏa, tàu vũ trụ
 Từ ghép với vỏ: vỏ sò, vỏ chăn, vỏ gối, vỏ xe
 
 Thứ để chơi: đàn, cờ, bóng đá, bài
-Thứ để luyện: chó, cơ bắp, giọng hát, chữ đẹp
+Thứ có thể rèn luyện: cơ bắp, giọng hát, chữ viết, trí nhớ
 Thứ để nướng: bánh mì, khoai lang, ngô, thịt xiên
 Thứ để pha: trà, cà phê, sữa, nước chanh
 
 Trong phòng bệnh: giường bệnh, chai truyền, máy đo, rèm che
-Trong phòng nha: ghế nha khoa, máy khoan, gương nha, nước súc miệng
+Trong phòng nha: ghế nha khoa, máy khoan răng, gương nha khoa, nước súc miệng
 Trong phòng khám thú y: lồng, rọ mõm, cân, đồ ăn thưởng
 Trong tiệm cắt tóc: tông đơ, áo choàng, dao cạo, lược
 
 Trong lâu đài: ngục tối, tháp canh, hào nước, cờ hiệu
-Trong cung vua: ngai vàng, đèn chùm, lính gác, vườn ngự
+Trong cung vua: ngai vàng, đèn chùm, lính gác, ngự hoa viên
 Trong chùa: nhang, bàn thờ, chuông chùa, đèn dầu
 Trong nhà tranh: mái rạ, bếp củi, ghế tre, ấm đất
 
-Cách nấu khoai: luộc, nướng, chiên, hấp
-Cách nấu rau: xào, luộc chín, nấu canh, trộn gỏi
-Cách nấu thịt: kho, rang, quay, hầm
-Cách làm bánh: hấp cách thủy, rán, nướng lò, đổ khuôn
+Món từ khoai: khoai luộc, khoai nướng, khoai chiên, khoai hấp
+Món từ rau: rau xào, rau luộc, canh rau, gỏi rau sống
+Món từ thịt: thịt kho, thịt rang, thịt quay, thịt hầm
+Cách tạo hình bánh: cán bột, nặn tay, bắt bột, đổ khuôn
 
 Vật đông lạnh: kem que, sông băng, nước đá, thịt đông
-Vật đang sôi: nồi canh, ấm nước, dung nham, suối nước nóng
-Vật đang tan: người tuyết, nến, đá viên, bơ
+Chất lỏng đang sôi: canh trên bếp, nước trong ấm, dầu sôi, si rô đang đun
+Thứ tan khi nóng lên: người tuyết, sáp nến, bơ, sô cô la
 Vật bốc hơi: nồi cơm, ấm trà, bàn là hơi, tàu hơi nước
 
 Từ chỉ vui vẻ: vui tươi, hân hoan, mừng rỡ, rạng rỡ
@@ -1427,7 +1423,7 @@ Từ chỉ tức giận: nổi giận, cáu kỉnh, điên tiết, bực dọc
 Đồ đi chân: tất, dép lê, giày, ủng
 Đồ đeo tay: găng tay, bao tay, vòng, đồng hồ
 Đồ đội đầu: mũ, nón, khăn xếp, mũ bảo hộ
-Đồ quàng cổ: khăn quàng, cà vạt, cổ áo, nơ cổ
+Đồ đeo hoặc quàng cổ: khăn quàng, cà vạt, vòng cổ, nơ cổ
 
 Trong nhà kho: xẻng, ghế gấp, thùng sơn, xe đạp cũ
 Trên gác mái: thùng giấy, bồn nước, mái tôn, thanh xà
@@ -1437,12 +1433,12 @@ Dưới tầng hầm: giá rượu, nồi hơi, than, mạng nhện
 Trong vườn cây ăn trái: thang tre, sọt, hoa bưởi, cây vú sữa
 Trong ruộng lúa: bờ ruộng, mạ, bù nhìn, con cò
 Trong lò bánh: lò nướng, khay, cây cán bột, bao bột
-Trong trại bò sữa: thùng sữa, kem tươi, bơ, máy vắt sữa
+Trong trại bò sữa: thùng sữa, máng ăn, bò sữa, máy vắt sữa
 
-Vật đốt: ong, sứa, kiến lửa, lá han
-Vật cắn: cá mập, muỗi, chó dữ, rét cắt da
-Vật cào: mèo, len thô, gai, móng vuốt
-Vật gây nhột: lông gà, cỏ non, râu, tiếng cười
+Thứ có thể chích hoặc gây bỏng rát: ong, sứa, kiến lửa, lá han
+Con vật có thể cắn: cá mập, muỗi, chó dữ, cá sấu
+Thứ có thể cào xước da: vuốt mèo, gai, móng tay, cành khô
+Thứ có thể gây nhột: lông gà, cỏ non, râu, đầu cọ mềm
 
 Thứ có tuyết: người tuyết, xe trượt, nhà băng, cáp treo
 Thứ có cát: bãi biển, cồn cát, sa mạc, hố cát
@@ -1450,14 +1446,14 @@ Thứ có đá: vách đá, mỏ đá, hẻm núi, tảng đá
 Thứ có cỏ: bãi cỏ, đồng cỏ, sân bóng, thảo nguyên
 
 Trong cửa hàng đồ chơi: gấu bông, diều, con rối, xếp hình
-Trong cửa hàng thú cưng: chuột hamster, hạt cho chim, vòng cổ, bể kính
+Trong cửa hàng thú cưng: chuột cảnh, hạt cho chim, vòng cổ, bể kính
 Trong cửa hàng giày: dây giày, lót giày, cây đón gót, hộp giày
 Trong cửa hàng hoa: bó hoa, bình hoa, ruy băng, vòng hoa
 
-Thứ đi theo nải: chuối, nho, chìa khóa, hoa
-Thứ đi theo gói: kẹo, mì, thuốc, quà
+Cụm từ chỉ số lượng với chùm: chùm nho, chùm nhãn, chùm chìa khóa, chùm đèn
+Cụm từ chỉ đơn vị đóng gói: gói kẹo, gói mì, gói thuốc, gói quà
 Thứ đi theo cuộn: băng dính, giấy vệ sinh, phim, len
-Thứ đi theo tấm: giấy, kính, ảnh, ván
+Cụm từ chỉ đơn vị tấm: tấm giấy, tấm kính, tấm ảnh, tấm ván
 
 Câu cửa miệng thầy bói: tốt số, có lộc, gặp quý nhân, đại cát
 Câu ảo thuật gia: biến, xuất hiện, ta đa, phép màu
@@ -1465,12 +1461,12 @@ Câu bác sĩ hay nói: thở sâu, ho đi, thư giãn, há miệng
 Câu huấn luyện viên: nhanh lên, lần nữa, tập trung, phòng thủ
 
 Cách cài: cài khuy, kéo khóa, thắt nút, gài móc
-Cách dán: keo dán, băng keo, ghim, đóng dấu
-Cách nối gỗ: đóng đinh, bắt vít, chốt gỗ, mộng
+Vật dùng để dán: keo dán, băng keo, hồ dán, keo hai mặt
+Cách nối gỗ: đóng đinh, bắt vít, đóng chốt, ghép mộng
 Cách nối vải: khâu, viền, chần bông, mạng
 
 Đồ uống nóng: trà nóng, sữa nóng, ca cao, cà phê nóng
-Đồ uống lạnh: nước chanh, sinh tố bơ, sữa lắc, trà đào
+Đồ uống lạnh: cà phê đá, sinh tố bơ, sữa lắc, trà đá
 Đồ uống có ga: nước ngọt, soda, nước tăng lực, bia hơi
 Nước trái cây: nước cam ép, nước dứa, nước ổi, nước táo
 
@@ -1481,23 +1477,23 @@ Trong xưởng mộc: máy tiện, ê tô, bàn mộc, mùn cưa
 
 Từ láy có âm s: sạch sẽ, sáng sủa, sẵn sàng, sung sướng
 Từ láy có âm l: lung linh, long lanh, lấp ló, lững lờ
-Từ láy có âm t: tươi tắn, tủm tỉm, thướt tha, tí tách
+Từ láy có âm đầu t: tươi tắn, tủm tỉm, tất tả, tí tách
 Từ láy có âm m: mênh mông, mịn màng, mũm mĩm, mơ màng
 
 Thứ để cho ăn: em bé, thú cưng, cá cảnh, gà
-Thứ để gieo: hạt, giống, mầm, ý tưởng
+Thứ có thể gieo: hạt giống, mạ, lúa, đậu
 Thứ để rửa: bát, xe, tay, mặt
 Thứ để xây: nhà, cầu, đội ngũ, lâu đài cát
 
 Vật có đốm: chó đốm, báo hoa, nấm độc, bọ rùa
-Vật có vằn: kẹo cây, hổ, cờ, cột cắt tóc
+Vật có vằn: kẹo gậy sọc, hổ, ngựa vằn, cá ngựa vằn
 Vật có ô vuông: khăn trải bàn, bàn cờ, áo sơ mi, vở ô li
 Vật trơn: bánh mì không, sữa chua, giấy trắng, phong bì
 
-Quả có hạt bên trong: cà chua, dưa chuột, ớt chuông, bí ngô
-Quả có hột cứng: anh đào, ô liu, đào, chà là
-Quả có hạt lớn: bơ, xoài, vải thiều, mận
-Quả có nhiều hạt: táo, cam, nho, lựu
+Quả có nhiều hạt nhỏ li ti: thanh long, kiwi, sung, dâu tằm
+Quả có một hạch cứng thuộc chi Mận: anh đào, mận hậu, đào, mơ
+Quả nhiệt đới thường có một hạt lớn: bơ, xoài, vải thiều, nhãn
+Quả thường có nhiều hạt to, nhìn rõ: lựu, na, đu đủ, mít
 
 Nơi đi nghỉ: biển, núi, thành phố, du thuyền
 Đồ du lịch: hộ chiếu, bưu thiếp, quà lưu niệm, kem chống nắng
@@ -1510,33 +1506,33 @@ Vật nặng: cái đe, con voi, đàn piano, tảng đá
 Vật nhẹ: lông vũ, chiếc lá, khăn giấy, bọt
 
 Trên trời: mây, máy bay, diều, đại bàng
-Dưới đáy biển: san hô, tàu ngầm, bạch tuộc, xác tàu
+Dưới đáy biển: san hô, sao biển, bạch tuộc, xác tàu
 Dưới lòng đất: đường hầm, chuột chũi, ống nước, hang động
 Trên mái nhà: ống khói, ăng ten, máng nước, ngói
 
-Thứ để vắt: chanh, kem đánh răng, khăn ướt, quần áo
+Thứ có thể vắt ra nước: chanh, cam, khăn ướt, quần áo ướt
 Thứ để khuấy: canh, trà, sơn, cháo
 Thứ để lắc: tay, lọ muối, xúc xắc, bình sữa
-Thứ để nhào: bột, đất sét, cơ bắp, bột nặn
+Thứ có thể nhào: bột bánh mì, đất sét, bột nặn, bột làm mì sợi
 
 Ở nông trại: nhà kho thóc, máy gặt, chuồng lợn, bù nhìn rơm
 Trong rừng già: cú, dương xỉ, khúc gỗ, nai
 Trong sa mạc: lạc đà, xương rồng gai, bọ cạp, cồn cát vàng
 Trong phố thị: xe buýt, văn phòng, taxi, quán ăn
 
-Đồ mùa đông: sương giá, khăn len, lò sưởi điện, chăn ấm
-Đồ mùa xuân: cành đào, câu đối đỏ, bánh chưng, chồi non
-Đồ mùa hè: quạt máy, bể bơi, kem que dừa, ve sầu
-Đồ mùa thu: cốm, lá vàng, bánh trung thu, đèn ông sao
+Thứ gợi mùa đông: sương giá, khăn len, lò sưởi điện, chăn ấm
+Thứ gợi mùa xuân: cành đào, câu đối đỏ, bánh chưng, chồi non
+Thứ gợi mùa hè: quạt máy, bể bơi, kem que dừa, ve sầu
+Thứ gợi mùa thu: cốm, lá vàng, bánh trung thu, đèn ông sao
 
 Vật rỗng: ống tre, trống, ống hút, đường hầm
 Vật đặc: đá, gạch, sắt, gỗ lim
 Chất lỏng: sữa, dầu, nước, mực
-Chất khí: hơi nước, oxy, khí heli, khói
+Chất khí: hơi nước, oxy, khí heli, khí nitơ
 
 Thứ để ngồi: ghế, yên xe, ghế băng, ghế đẩu
-Thứ để nằm: giường, sô pha, võng, ghế xếp
-Thứ để đứng: thang, cân sức khỏe, bục, sân khấu
+Thứ để nằm ngủ: giường, nôi, võng, đệm ngủ
+Thứ đứng lên để cân hoặc lên cao: cân sức khỏe, thang, bục, ghế kê chân
 Thứ để dựa: tường, nạng, lan can, vai
 
 Trong hộp trang sức: nhẫn, dây chuyền, bông tai, mặt dây
@@ -1560,7 +1556,7 @@ Cách kết thúc: kết thúc, đóng cửa, khép lại, hoàn thành
 Đồ của y tá: thẻ tên, đồng hồ y tá, găng y tế, áo blu
 
 Thứ đi lên: bóng bay, tên lửa, thang máy, nhiệt độ
-Thứ đi xuống: mặt trời lặn, cầu thang, mỏ neo, giá cả
+Thứ rơi hoặc chìm xuống: lá rụng, mỏ neo thả, hòn đá chìm, giọt mưa rơi
 Thứ mở vào mùa xuân: nụ hoa, cửa sổ, quán cà phê, lễ hội
 Thứ đóng vào mùa đông: bể bơi, khu cắm trại, bãi tắm, vườn thú
 
@@ -1575,19 +1571,19 @@ Trong tổ kiến: đường hầm, ấu trùng, kiến thợ, kiến lính
 Trong hang: thỏ rừng, cáo, lửng, dơi
 
 Vật nhỏ giọt: vòi nước, nhũ băng, mũi, nến chảy
-Vật rò rỉ: mái dột, bút mực, thuyền thủng, bí mật
+Vật có thể bị rò rỉ: mái dột, bút mực hỏng, thuyền thủng, ống nước nứt
 Vật chảy: sông, dung nham, dòng xe, câu chuyện
-Vật đổ ào: mưa rào, thác, đám đông, nước lũ
+Thứ đổ ào ạt: mưa rào, thác nước, dòng lũ quét, nước xả đập
 
 Thứ để sưu tầm: tem, tiền xu, vỏ ốc, hình dán
 Thứ để mượn: sách, bút, tiền, thang
 Thứ để chia sẻ: bánh, bí mật, ô, chuyện vui
-Thứ để giúp: một tay, lời khuyên, chỗ ở, công sức
+Cách giúp người khác: góp công, chỉ đường, cho lời khuyên, cho ở nhờ
 
 Hình dạng bánh: bánh chữ nhật, bánh tròn, bánh gối, bánh xoắn
 Hình dạng mì: mì sợi, mì ống, mì xoắn, mì lá
 Hình dạng kẹo: kẹo mút, kẹo dẻo, kẹo que, kẹo viên
-Hình dạng đèn lồng: đèn tròn, đèn ông sao, đèn kéo quân, đèn cá chép
+Đèn lồng phân theo hình dạng: đèn tròn, đèn ông sao, đèn cá chép, đèn hình thỏ
 
 Thứ có điều khiển từ xa: ti vi, máy lạnh, cửa cuốn, xe đồ chơi
 Thứ có hẹn giờ: lò vi sóng, nồi cơm, máy giặt, đèn ngủ
@@ -1601,11 +1597,11 @@ Từ có dấu sắc: sắc, cá, lá, bánh
 
 Vật nhấp nháy: mắt, đèn xi nhan, con trỏ, đèn nháy
 Vật lóe sáng: đèn flash, tia chớp, đèn báo, pháo sáng
-Vật phát sáng: than hồng, đom đóm, đèn ngủ, trăng rằm
-Vật lấp lánh: kim cương, kim tuyến, mặt hồ, ánh mắt
+Thứ phát sáng liên tục khi đang hoạt động hoặc cháy: than hồng, đèn ngủ, que phát sáng, ngọn nến
+Vật lấp lánh do phản chiếu ánh sáng: kim cương, kim tuyến, mặt hồ, giọt sương
 
 Trong vườn rau thơm: hẹ, kinh giới, bạc hà, tía tô
-Trong luống rau: cà rốt, đậu Hà Lan, đỗ, xà lách
+Trong luống rau: cà rốt, đậu Hà Lan, củ cải, xà lách
 Trong vườn hồng: gai hồng, giàn hoa, cánh hồng, rệp
 Trong vườn đá: sen đá, sỏi, đá cuội, rêu
 
@@ -1614,12 +1610,12 @@ Kiểu mái: mái ngói, mái bằng, mái tôn, mái lá
 Kiểu cửa: cửa sắt, cửa gỗ, cửa kéo, cửa xếp
 Kiểu cầu thang: cầu thang xoắn, thang cuốn, thang máy, cầu thang gỗ
 
-Trên bàn phím: phím cách, phím enter, phím shift, phím esc
+Trên bàn phím: phím cách, phím Enter, phím Shift, phím Esc
 Trên máy tính bỏ túi: dấu cộng, dấu trừ, dấu bằng, phần trăm
 Trên mặt đồng hồ: con số, kim giờ, kim phút, vạch chia
 Trên bản đồ: chú giải, tỉ lệ, lưới tọa độ, hoa gió
 
-Thời tiết ngày nóng: nắng gắt, oi ả, hầm hập, nồm nóng
+Thời tiết ngày nóng: nắng gắt, oi ả, hầm hập, nóng bức
 Thời tiết ngày lạnh: rét buốt, giá lạnh, sương giá, căm căm
 Thời tiết ngày mưa: mưa bụi, mưa rào, mưa như trút, ngập nước
 Thời tiết ngày gió: gió giật, gió mạnh, gió nhẹ, lốc xoáy
@@ -1630,8 +1626,8 @@ Vật hiếm: kim cương, sao chổi, nhật thực, trăng xanh
 Vật phổ biến: chim sẻ, cảm cúm, cỏ dại, bồ công anh
 
 Thứ bắt đầu cuộc đua: còi, súng hiệu, cờ, đếm ngược
-Thứ kết thúc cuộc đua: dây đích, cờ ca rô, vạch về, ảnh đích
-Thứ mở đầu bữa ăn: mời cơm, món khai vị, khăn ăn, chén đũa
+Từ về đích cuộc đua: dây đích, vạch đích, ảnh về đích, người về nhất
+Thứ mở đầu bữa ăn: lời mời cơm, món khai vị, món súp mở đầu, món chào bàn
 Thứ kết thúc bữa ăn: tráng miệng, trà, thanh toán, tăm
 
 Món nhắm: lạc rang, dưa góp, nem chua, chân gà
@@ -1639,14 +1635,14 @@ Món chay: đậu phụ sốt, nấm xào, chả chay, canh nấm
 Món nướng: chả nướng, nem lụi, sườn nướng, cá nướng
 Món luộc: gà luộc, rau muống luộc, trứng luộc, thịt luộc
 
-Con giáp: tý, sửu, dần, mão
-Con giáp tiếp: thìn, tỵ, ngọ, mùi
-Con giáp cuối: thân, dậu, tuất, hợi
-Can: giáp, ất, bính, đinh
+Bốn địa chi đầu: Tý, Sửu, Dần, Mão
+Bốn địa chi giữa: Thìn, Tỵ, Ngọ, Mùi
+Bốn địa chi cuối: Thân, Dậu, Tuất, Hợi
+Bốn thiên can đầu: Giáp, Ất, Bính, Đinh
 
-Ngày lễ trong năm: Tết Nguyên Đán, Tết Hàn Thực, Tết Đoan Ngọ, Vu Lan
+Lễ và Tết theo âm lịch: Tết Nguyên đán, Tết Hàn thực, Tết Đoan ngọ, lễ Vu Lan
 Ngày kỷ niệm: ngày Nhà giáo, ngày Phụ nữ, ngày Thiếu nhi, ngày Gia đình
-Lễ hội miền Bắc: hội Lim, hội Gióng, chùa Hương, đền Hùng
+Lễ hội miền Bắc: hội Lim, hội Gióng, hội chùa Hương, hội đền Hùng
 Lễ hội miền Nam: Nghinh Ông, Bà Chúa Xứ, đua ghe ngo, Ok Om Bok
 
 Món Huế: bún bò Huế, cơm hến, bánh khoái, chè Huế
@@ -1655,12 +1651,12 @@ Món Sài Gòn: cơm tấm sườn, bánh tráng, hủ tiếu gõ, phá lấu
 Món miền Tây: lẩu mắm, bánh xèo, cá lóc nướng, chuột đồng
 
 Bộ phận nhà: mái, cột, xà, nền
-Bộ phận cửa sổ: khung, kính, then cài, rèm
+Bộ phận cửa sổ: khung, kính, then cài, bản lề
 Bộ phận bếp: bếp ga, chậu rửa, tủ bếp, máy hút mùi
 Bộ phận cầu thang: bậc, tay vịn, chiếu nghỉ, lan can
 
 Đồ chơi Trung thu: đèn kéo quân, mặt nạ, trống ếch, tò he
-Đồ cúng Tết: mâm ngũ quả, bánh chưng, cành đào, hương trầm
+Đồ thường bày ngày Tết: mâm ngũ quả, bánh chưng, cành đào, câu đối đỏ
 Đồ cưới hỏi: tráp ăn hỏi, trầu cau, áo dài cưới, nhẫn
 Đồ thờ cúng: bát hương, đèn dầu, lọ hoa, mâm bồng
 
@@ -1669,10 +1665,10 @@ Quả miền Nam: măng cụt, chôm chôm, sầu riêng, bòn bon
 Quả miền Trung: thanh trà, dâu da, sim, quả trâm
 Quả Tây Nguyên: bơ sáp, chanh dây, cà phê chín, mắc ca
 
-Từ chỉ nhiều: đông đúc, chi chít, la liệt, ngổn ngang
+Từ chỉ nhiều: đông đúc, chi chít, la liệt, vô số
 Từ chỉ ít: lác đác, thưa thớt, lưa thưa, hiếm hoi
-Từ chỉ sạch: sạch bong, tinh tươm, ngăn nắp, gọn gàng
-Từ chỉ bẩn: lem luốc, nhếch nhác, bừa bộn, dơ dáy
+Từ chỉ sạch: sạch bong, sạch tinh, sạch sẽ, sạch bóng
+Từ chỉ bẩn: lem luốc, nhếch nhác, lấm bẩn, dơ dáy
 
 Đồ dùng học sinh tiểu học: bảng con, phấn màu, vở tập viết, bút mực
 Đồ dùng sinh viên: laptop, giáo trình, thẻ sinh viên, ba lô
@@ -1680,36 +1676,36 @@ Từ chỉ bẩn: lem luốc, nhếch nhác, bừa bộn, dơ dáy
 Đồ dùng người nội trợ: tạp dề, rổ rá, nồi niêu, giỏ đi chợ
 
 Loài cá biển: cá thu, cá ngừ, cá nục, cá bớp
-Loài cá sông: cá chép, cá trắm, cá mè, cá lăng
-Loài cá ao: cá rô đồng, cá trê, cá diếc, cá chuối
+Loài cá sông: cá lăng, cá chiên, cá bống sông, cá anh vũ
+Cá thường nuôi trong ao để lấy thịt: cá trắm cỏ, cá mè trắng, cá rô phi, cá chép nuôi
 Loài cá cảnh: cá koi, cá vàng, cá dĩa, cá thần tiên
 
-Hải sản có vỏ: sò huyết, nghêu, hàu, ốc hương
-Hải sản có càng: cua biển, ghẹ xanh, tôm hùm, tôm tít
-Hải sản có râu: mực ống, bạch tuộc, mực nang, tôm sú
-Hải sản phơi khô: cá khô, mực khô, tôm khô, ruốc
+Hải sản có vỏ dùng trong món nghêu sò ốc: sò huyết, nghêu, hàu, ốc hương
+Hải sản có càng lớn: cua biển, ghẹ xanh, tôm hùm, tôm càng xanh
+Hải sản thuộc nhóm chân đầu: mực ống, bạch tuộc, mực nang, mực lá
+Hải sản phơi khô: cá khô, mực khô, tôm khô, tép khô
 
 Đồ chơi dân gian: con quay, diều sáo, tò he, đèn cù
 Nhạc cụ dân tộc: đàn đáy, đàn nguyệt, đàn tranh, trống cơm
 Điệu múa: múa lân, múa sạp, múa quạt, múa nón
-Lối hát: quan họ, chèo, cải lương, ca trù
+Lối hát và loại hình sân khấu có hát: quan họ, chèo, cải lương, ca trù
 
-Vật bằng tre: rổ tre, đũa tre, ống điếu, cầu khỉ
-Vật bằng gốm: bát đĩa, chum, bình gốm, lọ sứ
+Vật bằng tre: rổ tre, đũa tre, ống tre, sáo tre
+Vật bằng gốm sứ: bát sứ, chum gốm, bình gốm, lọ sứ
 Vật bằng đồng: trống đồng, mâm đồng, chiêng đồng, lư hương
 Vật bằng mây: ghế mây, giỏ mây, mành mây, đèn mây
 
 Làng nghề gốm: Bát Tràng, Phù Lãng, Chu Đậu, Biên Hòa
 Làng nghề lụa: Vạn Phúc, Mã Châu, Tân Châu, Bảo Lộc
 Làng nghề tranh: Đông Hồ, Hàng Trống, Kim Hoàng, Làng Sình
-Làng nghề nón: Chuông, Phú Cam, Gò Găng, Thanh Hà
+Làng nghề nón: Chuông, Phú Cam, Gò Găng, Tây Hồ
 
 Món bánh Tết: bánh chưng, bánh tét, bánh giầy, bánh tổ
 Món mứt Tết: mứt gừng, mứt dừa, mứt bí, mứt sen
-Món kho Tết: thịt kho trứng, cá kho tộ, thịt đông, giò thủ
+Món mặn ngày Tết: thịt kho trứng, canh măng, thịt đông, giò thủ
 Món gỏi: gỏi cuốn tôm, gỏi đu đủ, gỏi ngó sen, gỏi cá
 
-Thứ ở chợ quê: thúng, mẹt, đòn gánh, quang gánh
+Thứ ở chợ quê: thúng, mẹt, đòn gánh, rổ rá
 Thứ ở siêu thị: xe đẩy, quầy thu ngân, kệ hàng, mã vạch
 Thứ ở chợ đêm: đèn lồng, quầy ăn, quần áo, đồ lưu niệm
 Thứ ở chợ nổi: ghe, xuồng, cây bẹo, trái cây
@@ -1721,12 +1717,12 @@ Thứ ở chợ nổi: ghe, xuồng, cây bẹo, trái cây
 
 Thứ có cánh: chim, quạt trần, máy bay, bướm
 Thứ có sừng: tê giác, dê, bò tót, kỳ lân
-Thứ có đuôi: diều, sao chổi, chó, áo dài
+Thứ có đuôi: diều, sao chổi, chó, cá chép
 Thứ có vòi: voi, muỗi, ấm trà, bình tưới
 
-Người trong họ hàng: chú, bác, cô, dì
+Từ gọi chung người có quan hệ họ hàng: họ hàng, bà con, thân thích, người trong họ
 Người họ ngoại: ông ngoại, bà ngoại, cậu, mợ
-Người họ nội: ông nội, bà nội, thím, chú út
+Người họ nội: ông nội, bà nội, thím, cô ruột
 Người cùng thế hệ: anh họ, chị họ, em họ, anh em
 
 Địa danh Hà Nội: hồ Hoàn Kiếm, phố cổ, Văn Miếu, Lăng Bác
@@ -1735,8 +1731,8 @@ Người cùng thế hệ: anh họ, chị họ, em họ, anh em
 Địa danh Đà Nẵng: cầu Rồng, Ngũ Hành Sơn, Sơn Trà, biển Mỹ Khê
 
 Từ chỉ âm thanh động vật: ủn ỉn, quác quác, ò ó o, be be
-Từ chỉ tiếng xe: bíp bíp, tin tin, xình xịch, rì rì
-Từ chỉ tiếng mưa: lộp độp, rả rích, ầm ào, tí tách mưa
+Từ chỉ tiếng còi xe: bíp bíp, tin tin, toe toe, tu tu
+Từ chỉ tiếng mưa: lộp độp, rả rích, rào rào, tí tách
 Từ chỉ tiếng cười: khanh khách, hô hố, hi hi, ha hả
 
 Đồ trong túi áo: tiền lẻ, chìa khóa, hóa đơn, khăn mùi xoa
@@ -1744,15 +1740,15 @@ Từ chỉ tiếng cười: khanh khách, hô hố, hi hi, ha hả
 Đồ dưới gầm giường: dép, bụi, va li, tất lạc
 Đồ trên cửa tủ lạnh: nam châm, giấy nhắn, ảnh, lịch
 
-Thứ có lá: cây, sách vở, rau, bài
-Thứ có rễ: cây đa, răng, tóc, củ gừng
+Thứ ghép được với từ lá: lá thư, lá bài, lá cờ, lá phiếu
+Bộ phận hoặc vật có rễ: cây đa, răng, cỏ, bèo
 Thứ có cánh hoa: hoa hồng, hoa cúc, hoa sen, hoa mai
 Thứ có lông vũ: gà trống, gối lông, quả cầu, chim công
 
 Việc ở nha sĩ: súc miệng, há miệng, cạo vôi, nhổ răng
-Việc ở phòng gym: nâng tạ, chạy máy, gập bụng, kéo xà
+Bài tập ở phòng tập thể hình: nâng tạ, chạy trên máy, gập bụng, kéo xà
 Việc ở thư viện: mượn, trả, tra cứu, gia hạn
-Việc ở chợ: mặc cả, trả giá, chọn hàng, nếm thử
+Việc ở chợ: mặc cả, cân hàng, chọn hàng, nếm thử
 
 Cảm xúc ở trường: tò mò, buồn chán, tự hào, hồi hộp
 Cảm xúc khi đi chơi: thư thái, háo hức, nhớ nhà, mệt nhoài
@@ -1760,7 +1756,7 @@ Cảm xúc khi làm việc: bận rộn, tập trung, căng thẳng, hăng say
 Cảm xúc ở bữa tiệc: vui nhộn, rôm rả, ngại ngùng, phấn khích
 
 Trong ngăn kéo bếp: thìa dĩa, khăn lau, giấy bạc, đồ mở nắp
-Trong phòng ngủ trẻ em: gấu bông, đèn sao, giường tầng, tranh tô
+Trong phòng ngủ trẻ em: gấu bông, đèn sao, giường tầng, sách tô màu
 Trong phòng khách nhà quê: sập gụ, tủ chè, ấm tích, đồng hồ treo
 Ở hành lang: móc áo, giá ô, thảm, gương lớn
 
@@ -1776,7 +1772,7 @@ Thứ nảy: quả bóng, bạt nhún, lò xo, chuột túi
 
 Vần ao: bao, cao, sao, dao
 Vần ươn: vườn, lườn, mượn, sườn
-Vần anh nh: cành, tranh, bánh, xanh
+Vần anh: cành, tranh, bánh, xanh
 Vần ôi: tôi, môi, đôi, nồi
 
 Làm bằng len: áo len, khăn len, chăn len, găng len
@@ -1789,12 +1785,12 @@ Từ ở đại học: bài giảng, khuôn viên, bằng cấp, hội thảo
 Từ về thi cử: ôn bài, chấm điểm, đỗ, thi lại
 Từ về thư viện: phiếu mượn, quá hạn, mã sách, kho lưu trữ
 
-Gia vị: quế, hồi, nghệ, tiêu
-Rau gia vị: hành lá, rau mùi, thì là, lá lốt
-Các loại hạt: hạt sen, hạt dẻ, hạt bí, hạt điều
+Gia vị khô: quế, hồi, nghệ bột, tiêu
+Rau thơm dùng làm gia vị: hành lá, rau mùi, thì là, lá lốt
+Hạt dùng làm món ăn vặt: hạt sen sấy, hạt dẻ rang, hạt bí rang, hạt điều rang
 Các loại đỗ: đỗ xanh, đỗ đen, đỗ đỏ, đỗ tương
 
-Điệu nhảy: van, tango, cha cha cha, rumba
+Điệu nhảy: van-xơ, tango, cha cha cha, rumba
 Võ cổ truyền: vovinam, võ Bình Định, võ vật, võ gậy
 Động tác thể dục: bật nhảy, chống đẩy, giãn cơ, xoay hông
 Kiểu bơi: bơi ếch, bơi sải, bơi ngửa, bơi bướm
@@ -1805,17 +1801,17 @@ Bộ phận ngôi đình: mái cong, cột lim, sân đình, cổng tam quan
 Bộ phận khu vườn: thảm cỏ, bồn hoa, hòn non bộ, giàn leo
 
 Thứ trong ví: tiền, thẻ ngân hàng, căn cước, ảnh nhỏ
-Thứ trong hộp quà: thiệp, ruy băng, giấy gói, nơ
+Đồ dùng để gói và trang trí quà: thiệp đề tặng, ruy băng, giấy gói, nơ
 Thứ trong hộp thư: thư từ, hóa đơn điện, tờ rơi, bưu thiếp
 Thứ trong tủ giày: giày thể thao, dép tông, xi đánh giày, tất
 
 Con vật ăn cỏ: trâu, dê, cừu, thỏ
-Con vật ăn thịt: hổ, sói, cá mập, đại bàng
+Thú và chim chuyên săn mồi: hổ, sói, đại bàng, chim ưng
 Con vật ăn tạp: lợn, gấu, quạ, chuột
-Con vật ăn côn trùng: ếch, thằn lằn, chim sâu, thú ăn kiến
+Con vật thường săn côn trùng: ếch, thằn lằn, chim sâu, thú ăn kiến
 
-Từ chỉ trời đẹp: trong xanh, quang đãng, nắng ấm, mát mẻ
-Từ chỉ trời xấu: u ám, giông bão, mưa gió, mù mịt
+Từ tả trời đẹp: trời quang, ít mây, nắng ấm, trời mát
+Từ tả trời xấu: trời u ám, giông bão, mưa gió, trời mù mịt
 Từ chỉ nước trong: trong vắt, trong veo, trong suốt, xanh ngắt
 Từ chỉ nước đục: ngầu, đục ngầu, vẩn đục, đục lờ
 
@@ -1826,31 +1822,31 @@ Từ chỉ nước đục: ngầu, đục ngầu, vẩn đục, đục lờ
 
 Món ăn ngày mưa: lẩu nóng, ngô nướng, khoai nướng, cháo gà
 Món ăn ngày nắng: chè đá, kem, sinh tố, nước mía
-Món ăn ngày Tết: giò lụa, dưa hành, nem rán Tết, canh măng
+Món ăn ngày Tết: giò lụa, dưa hành, nem rán, canh măng
 Món ăn ngày rằm: xôi đỗ, chè trôi nước, gà cúng, bánh trôi
 
 Thứ có mùi thơm: hoa nhài, cà phê rang, bánh mì nóng, nước hoa
-Thứ có mùi hôi: rác, cống, trứng thối, sầu riêng chín
-Thứ có mùi cay: ớt, gừng, tỏi, tiêu đen
+Thứ có mùi hôi: rác, cống, trứng thối, thức ăn ôi
+Gia vị có mùi hăng: ớt, gừng, tỏi, tiêu đen
 Thứ có mùi khói: bếp củi, nhang, khói xe, rơm đốt
 
-Đồ chơi thể thao: vợt, cầu lông, bóng rổ, ván trượt
+Dụng cụ thể thao: vợt cầu lông, quả bóng rổ, ván trượt, gậy đánh gôn
 Dụng cụ âm nhạc: nhạc cụ, giá nhạc, máy đếm nhịp, bản nhạc
 Dụng cụ vẽ tranh: màu nước, giấy vẽ, bút chì màu, tẩy
 Dụng cụ nấu ăn ngoài trời: bếp nướng, than hoa, kẹp gắp, xiên
 
-Từ trái nghĩa với cao: thấp, lùn, ngắn, bé
-Từ trái nghĩa với nóng: lạnh, mát, giá, rét
-Từ trái nghĩa với vui: buồn, sầu, rầu, chán
-Từ trái nghĩa với giàu: nghèo, túng, khó, thiếu
+Từ chỉ chiều cao hoặc vị trí thấp: thấp, lùn, thấp tè, sát đất
+Từ chỉ mức độ lạnh: lạnh, mát, buốt, rét
+Từ chỉ tâm trạng buồn: buồn, sầu, rầu, chán
+Từ chỉ cảnh nghèo: nghèo, túng quẫn, khó khăn, thiếu thốn
 
-Cây có hoa thơm: hoa ngọc lan, hoa sữa, hoa ngâu, dạ lý hương
+Cây có hoa thơm: ngọc lan, hoa sữa, ngâu, dạ lý hương
 Cây làm thuốc: ngải cứu, lá lốt, tía tô đất, nghệ vàng
 Cây lấy gỗ: lim, gụ, sến, táu
 Cây lấy dầu: dừa, lạc, vừng, cọ dầu
 
-Phương tiện cũ: xe đạp cũ, xe Cub, xích lô, tàu điện cổ
-Phương tiện mới: xe điện, tàu điện ngầm, xe tự lái, flycam
+Phương tiện gắn với giao thông xưa: xe kéo tay, xe thổ mộ, xích lô, tàu điện cổ
+Phương tiện giao thông hiện đại: ô tô điện, tàu điện ngầm, xe tự lái, tàu đệm từ
 Phương tiện miền sông nước: ghe, xuồng ba lá, tắc ráng, đò
 Phương tiện miền núi: ngựa thồ, xe máy cày, cáp treo, xe trâu
 
@@ -1871,7 +1867,7 @@ Loại từ: danh từ, động từ, tính từ, đại từ
 
 Thứ màu nâu: cà phê, đất, gỗ, sô cô la
 Thứ màu cam: cà rốt, quả cam, bí đỏ, hoàng hôn
-Thứ màu hồng: hoa đào, kẹo bông, má đỏ, tôm luộc
+Thứ màu hồng: hoa đào, kẹo bông hồng, má ửng hồng, thạch dâu hồng
 Thứ màu xám: tro, mây mưa, chuột, xi măng
 ''',
   'inferences': r'''
@@ -1967,14 +1963,14 @@ bác sĩ / khám bệnh / cho bà
 học sinh / xếp hàng / chào cờ
 chiếc xe buýt / dừng / ở bến
 em / tặng mẹ / một bông hoa
-cây bàng / tỏa bóng mát / cho sân trường
+cây bàng / tỏa bóng mát / khắp sân trường
 cơn gió / làm / lá cây / xào xạc
 bé / tập đi / từng bước
 ông / chơi cờ tướng / với bạn
 bà / hái rau / ngoài vườn
 cả lớp / đi tham quan / bảo tàng
 chim én / bay về / báo hiệu mùa xuân
-em / học / đàn piano / mỗi tối thứ bảy || mỗi tối thứ bảy / em / học / đàn piano
+em / học / đàn dương cầm / mỗi tối thứ bảy || mỗi tối thứ bảy / em / học / đàn dương cầm
 dòng người / đi lại / tấp nập / trên phố
 những hạt mưa / rơi / lộp độp / trên mái tôn
 bạn Hoa / giúp / bà cụ / qua đường
@@ -1988,17 +1984,17 @@ loài cây thân gỗ cho bóng mát | cây xà cừ | cây sà cừ, cây xà c
 nơi nhiều cây mọc tự nhiên | rừng rậm | dừng rậm, rừng dậm, dừng dậm
 nói chuyện vui vẻ với nhau | trò chuyện | chò chuyện, trò truyện, chò truyện
 cảm thấy xấu hổ | ngượng ngùng | ngượn ngùng, ngượng ngùn, nguợng ngùng
-không nói được thành lời | nghẹn ngào | nghẹng ngào, nghẹn nghào, ngẹn ngào
+xúc động đến mức khó nói thành lời | nghẹn ngào | nghẹng ngào, nghẹn ngàu, ngẹn ngào
 màu như lá cây | xanh lá | sanh lá, xanh lả, sanh lả
 dòng nước nhỏ chảy từ trên núi | con suối | con xuối, con suổi, con xuổi
-tiếng động rất nhỏ | khe khẽ | khe khẻ, khẽ khe, khe khễ
+với âm lượng rất nhỏ | khe khẽ | khe khẻ, khẽ khe, khe khễ
 bước đi chậm chạp | lững thững | lửng thửng, lững thửng, lửng thững
-cây có hoa vàng nở dịp Tết miền Nam | hoa mai | hoa may, hoa mải, hoa mãi
+hoa vàng nở dịp Tết ở miền Nam | hoa mai | hoa may, hoa mải, hoa mãi
 đồ ăn ngọt làm từ đường | kẹo | kẹu, kẻo, cẹo
 cái dùng để ngồi | ghế | ghê, ghé, gế
 dụng cụ bắt cá | cái lưới | cái lưởi, cái lướn, cái lưỡi
 vật nuôi kêu gâu gâu | con chó | con tró, con chõ, con chọ
-mặt trời mới mọc | bình minh | bình mính, bìn minh, bình mình
+lúc mặt trời mọc, bắt đầu một ngày mới | bình minh | bình mính, bìn minh, bình mình
 giọt nước đọng trên lá buổi sớm | giọt sương | dọt sương, giọt xương, dọt xương
 chỉ người có tuổi | người già | người dà, ngưới già, người giả
 trang phục mặc vào mùa đông | áo len | áo leng, áo lèn, áo lén
@@ -2007,14 +2003,14 @@ làm cho sạch bằng nước | rửa | rữa, dửa, rủa
 đồ dùng để quạt cho mát | cái quạt | cái quạc, cái quạ, cái quặt
 bận rộn suốt ngày | tất bật | tấc bật, tất bậc, tấc bậc
 cảm thấy rất mệt | mệt mỏi | mệt mõi, mệc mỏi, mệc mõi
-sạch sẽ gọn gàng | ngăn nắp | ngăng nắp, ngăn nắc, ngăng nắc
+gọn gàng, có trật tự | ngăn nắp | ngăng nắp, ngăn nắc, ngăng nắc
 âm thanh của mưa rơi | lộp độp | lộp đột, lộc độp, lộc độc
 cây cho quả để ăn | cây ăn quả | cây ăn quã, cây ăng quả, cây ăn của
 người đứng đầu một lớp học | lớp trưởng | lớp chưởng, lớp trưỡng, lớp trưởn
-lời hứa phải giữ | giữ lời | dữ lời, giữ lờy, dữ lờy
+làm đúng điều đã hứa | giữ lời | dữ lời, giữ lờy, dữ lờy
 không giống ai | đặc biệt | đặt biệt, đặc biệc, đặt biệc
-nhìn rất lâu | chăm chú | trăm chú, chăm trú, trăm trú
-đồ ăn có vị chua | chua chua | trua trua, chua trua, trua chua
+tập trung vào điều mình đang nhìn, nghe hoặc làm | chăm chú | trăm chú, chăm trú, trăm trú
+có vị hơi chua | chua chua | trua trua, chua trua, trua chua
 thời tiết lạnh buốt | rét buốt | dét buốt, rét buốc, dét buốc
 cây tre còn non | măng tre | mang tre, măng che, mang che
 giữ cho khỏi mất | gìn giữ | gìn dữ, ghìn giữ, dìn giữ
@@ -2025,31 +2021,31 @@ nói to để gọi người khác | gọi to | gọi tô, gọi tó, gội to
 nước mắt chảy ra | rơi lệ | dơi lệ, rơi lễ, dơi lễ
 cơn gió nhẹ thổi qua | làn gió | làng gió, làn dó, làng dó
 tạm thời không làm việc | nghỉ ngơi | nghĩ ngơi, ngỉ ngơi, nghỉ ngời
-suy nghĩ trong đầu | suy nghĩ | xuy nghĩ, suy nghỉ, xuy nghỉ
-nghe thấy âm thanh | lắng nghe | lắn nghe, lắng nge, lắn nge
+dùng trí óc để xem xét một vấn đề | suy nghĩ | xuy nghĩ, suy nghỉ, xuy nghỉ
+chú ý nghe | lắng nghe | lắn nghe, lắng nge, lắn nge
 đi qua một con sông bằng thuyền | sang sông | xang sông, sang xông, xang xông
 cầu vượt qua sông | cây cầu | cây câu, cây cẩu, cây cấu
 đồ vật làm bằng gốm | đồ gốm | đồ gôm, đồ gốn, đồ gồm
-cây có trái màu đỏ chứa nhiều hạt | quả lựu | quả lựa, quả lữu, quả lừu
+quả có nhiều hạt mọng nước, thường màu đỏ | quả lựu | quả lựa, quả lữu, quả lừu
 loại côn trùng kêu vào mùa hè | ve sầu | ve xầu, ve sấu, ve xấu
 màu của bầu trời ban ngày | xanh lam | sanh lam, xanh lâm, sanh lâm
 học thuộc lòng | thuộc bài | thuột bài, thuộc bãi, thuột bãi
 người sinh ra mình | cha mẹ | tra mẹ, cha mẽ, tra mẽ
 tình cảm giữa bạn bè | tình bạn | tìn bạn, tình bặn, tìn bặn
-cảm giác khi được khen | tự hào | tự hảo, tựu hào, tự hàu
-nhìn xa xăm | trầm ngâm | chầm ngâm, trầm ngân, chầm ngân
-ánh sáng rực rỡ | chói lọi | trói lọi, chói lội, trói lội
+cảm thấy hãnh diện về điều đáng quý hoặc đáng khen | tự hào | tự hảo, tựu hào, tự hàu
+lặng lẽ suy nghĩ sâu xa | trầm ngâm | chầm ngâm, trầm ngân, chầm ngân
+sáng rực đến mức chói mắt | chói lọi | trói lọi, chói lội, trói lội
 người cùng lớp | bạn cùng lớp | bạn cùn lớp, bạn cùng lớc, bạng cùng lớp
 có nhiều người qua lại | tấp nập | tấc nập, tấp nậc, tấc nậc
 từ chỉ sự im lặng | lặng lẽ | lặn lẽ, lặng lẻ, lặn lẻ
 dụng cụ để viết lên bảng | viên phấn | viên phân, viên phấng, viêng phấn
 món ăn nấu từ gạo và nước, rất loãng | cháo | cháu, chảo, trao
-ngồi xuống thấp | ngồi xổm | ngồi sổm, ngồi xỗm, ngồi xồm
+ngồi thấp, gập gối, mông không chạm đất | ngồi xổm | ngồi sổm, ngồi xỗm, ngồi xồm
 đồ chơi bay lên nhờ gió | con diều | con riều, con diêu, con dìu
-dòng nước lớn chảy ra biển | dòng sông | giòng sông, dòng xông, giòng xông
-bông hoa mới hé | nụ hoa | nữ hoa, nụ hoà, nủ hoa
+dòng nước tự nhiên lớn chảy qua đất liền | dòng sông | dòng xông, giồng sông, dòng sônh
+bông hoa còn chưa nở | nụ hoa | nữ hoa, nụ hoà, nủ hoa
 làm việc vất vả | cực nhọc | cựt nhọc, cực nhọt, cựt nhọt
-sự giúp đỡ lẫn nhau | đoàn kết | đoàng kết, đoàn kếc, đoàng kếc
+gắn bó và chung sức vì mục tiêu chung | đoàn kết | đoàng kết, đoàn kếc, đoàng kếc
 ''',
   'sprint': r'''
 # Chủ nhật nào bà cũng nấu một nồi chè đỗ đen. Cả nhà ăn chè sau bữa trưa và để phần cho bác hàng xóm.
@@ -2230,21 +2226,21 @@ siêng học, chăm học
 lễ phép, lễ độ
 thân thiết, thân mật
 xa lạ, lạ lẫm
-cổ kính, cổ xưa
+cổ xưa, xa xưa
 hiện đại, tân tiến
 tối tăm, tối om
-sáng sủa, sáng choang
+sáng choang, sáng rực
 đông vui, nhộn nhịp
 vắng vẻ, hiu quạnh
 bé nhỏ, nhỏ nhắn
-cao ráo, cao lớn
+cao lớn, cao to
 mập mạp, béo tròn
 gầy gò, ốm nhom
 trung thực, thật thà
 dối trá, gian dối
 kiên nhẫn, nhẫn nại
 nóng nảy, nóng tính
-vui tính, dễ mến
+vui tính, hài hước
 cáu kỉnh, khó chịu
 đi bộ, cuốc bộ
 ngắm nhìn, chiêm ngưỡng

@@ -3,8 +3,7 @@ bút : viết :: kéo : ? | cắt | vẽ, đọc, nghe
 mắt : nhìn :: mũi : ? | ngửi | nghe, nói, đi
 chim : tổ :: người : ? | nhà | hang, chuồng, tổ ong
 ngày : đêm :: sáng : ? | tối | trưa, sớm, nắng
-bò : sữa :: ong : ? | mật | sáp, hoa, cánh
-lúa : gạo :: ngô : ? | bắp | lá, rễ, thân
+thóc : gạo :: lạc : ? | nhân lạc | lá lạc, rễ lạc, thân lạc
 gà con : gà :: bê : ? | bò | dê, ngựa, lợn
 nóng : lạnh :: cao : ? | thấp | dài, to, xa
 bác sĩ : bệnh viện :: giáo viên : ? | trường học | chợ, nhà máy, ngân hàng
@@ -12,7 +11,7 @@ bàn chân : giày :: bàn tay : ? | găng tay | mũ, khăn, kính
 mùa đông : rét :: mùa hè : ? | nóng | mưa phùn, se lạnh, sương muối
 đầu bếp : nấu ăn :: thợ may : ? | may áo | xây nhà, lái xe, trồng lúa
 ô : mưa :: kính râm : ? | nắng | gió, tuyết, sương
-cây : rễ :: nhà : ? | móng | mái, cửa, tường
+cây : rễ :: nhà : ? | móng | rèm, ổ khóa, bóng đèn
 xe đạp : bàn đạp :: thuyền : ? | mái chèo | bánh xe, cánh, đường ray
 thìa : ăn cháo :: đũa : ? | gắp thức ăn | cắt giấy, quét nhà, viết bài
 trứng : gà con :: hạt : ? | cây con | quả chín, lá khô, rễ già
@@ -22,19 +21,19 @@ lá : xanh :: tuyết : ? | trắng | đỏ, tím, đen
 tai : nghe :: miệng : ? | nói | nhìn, ngửi, cầm
 ấm : pha trà :: nồi : ? | nấu cơm | đựng sách, quét nhà, giặt đồ
 khỉ : chuối :: thỏ : ? | cà rốt | thịt, cá, xương
-chân : đi :: cánh : ? | bay | bơi, bò, nhảy
+chân : đi :: cánh : ? | bay | ngửi, nhai, nghe
 giày : dây giày :: áo : ? | cúc áo | đế, gót, mũi
 cha : con trai :: mẹ : ? | con gái | ông, bà, chú
 xe máy : xăng :: xe điện : ? | điện | dầu ăn, nước, gió
 mưa : ướt :: nắng : ? | khô | lạnh, ẩm, tối
 bắt đầu : kết thúc :: mở : ? | đóng | bật, khởi, chạy
-cây bút : mực :: bút chì : ? | than chì | nước, sơn, phấn
+bút máy : mực :: bút chì : ? | than chì | nước, sơn, phấn
 thư viện : sách :: tủ lạnh : ? | thức ăn | quần áo, giày dép, sách vở
 một : hai :: thứ hai : ? | thứ ba | chủ nhật, thứ năm, tháng hai
 đói : ăn :: khát : ? | uống | ngủ, chạy, hát
 giáo viên : học trò :: bác sĩ : ? | bệnh nhân | y tá, thuốc, giường
 kim : chỉ :: búa : ? | đinh | kéo, vải, keo
-sư tử : rừng :: cá voi : ? | biển | sông nhỏ, ao, giếng
+sư tử : đồng cỏ :: cá voi : ? | biển | ao, giếng, vũng nước
 đông : tây :: bắc : ? | nam | trên, dưới, giữa
 nến : sáp :: áo len : ? | sợi len | sợi tơ, da, giấy
 bức tranh : họa sĩ :: bài thơ : ? | nhà thơ | ca sĩ, diễn viên, kiến trúc sư
@@ -45,7 +44,7 @@ lửa : nóng :: băng : ? | lạnh | mềm, ấm, sáng
 học : giỏi :: chạy : ? | nhanh | đẹp, cao, xanh
 đàn : gảy :: trống : ? | đánh | thổi, kéo, bấm
 mắt : kính :: đầu : ? | mũ | tất, găng tay, giày
-quả cam : vỏ :: quả trứng : ? | vỏ trứng | lòng trắng, lòng đỏ, gà con
+quả cam : vỏ cam :: quả trứng : ? | vỏ trứng | lòng trắng, lòng đỏ, gà con
 chim : hót :: ếch : ? | kêu ộp ộp | gáy, sủa, rống
 bút chì : gọt :: dao : ? | mài | giặt, rửa, phơi
 nước : uống :: cơm : ? | ăn | nghe, xem, viết
@@ -53,9 +52,9 @@ cái chổi : quét :: cái khăn : ? | lau | cắt, viết, nấu
 tàu hỏa : đường ray :: ô tô : ? | đường bộ | bầu trời, dòng sông, đại dương
 mùa xuân : hoa đào :: mùa thu : ? | lá vàng | tuyết trắng, nắng gắt, hoa mai
 đồng hồ : giờ :: nhiệt kế : ? | nhiệt độ | cân nặng, chiều dài, tốc độ
-con tằm : tơ :: con nhện : ? | mạng | tổ, mật, sáp
-xe cứu hỏa : lính cứu hỏa :: xe cứu thương : ? | bác sĩ cấp cứu | thợ điện, đầu bếp, người đưa thư
-cười : vui :: khóc : ? | buồn | no, mệt, đói
+con tằm : tơ :: con nhện : ? | tơ nhện | mật, sáp, phấn hoa
+xe cứu hỏa : lính cứu hỏa :: xe cứu thương : ? | nhân viên cấp cứu | thợ điện, đầu bếp, người đưa thư
+cười : vui :: khóc : ? | buồn | no, khát, ngứa
 bàn chải : đánh răng :: lược : ? | chải tóc | cắt móng, rửa mặt, buộc dây
 tem : thư :: vé : ? | tàu xe | sách, bút, cơm
 máy bay : phi công :: tàu thủy : ? | thuyền trưởng | tài xế, phi hành gia, kỹ sư
