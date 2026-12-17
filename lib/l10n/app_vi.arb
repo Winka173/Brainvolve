@@ -2248,7 +2248,7 @@
   "paperFoldingStep": "Nếp gấp {step} trên {total}",
   "paperFoldingPunchInstruction": "Mỗi lỗ xuyên qua tất cả các lớp giấy tại vị trí được đánh dấu.",
   "paperFoldingPrevious": "Xem bước trước",
-  "paperFoldingNext": "Gấp giấy",
+  "paperFoldingNext": "Gấp tờ giấy",
   "paperFoldingBeginMarking": "Đánh dấu trên tờ giấy đã mở",
   "paperFoldingReview": "Xem các lỗ trên tờ giấy đã mở",
   "paperFoldingPrompt": "Đánh dấu tất cả lỗ trên tờ giấy đã mở",
