@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'app/cognivia_app.dart';
 import 'core/audio/game_music.dart';
 import 'core/audio/haptics.dart';
+import 'core/design/moment_memory.dart';
 import 'core/design/motion.dart';
 import 'core/design/rive_art.dart';
 import 'core/platform/review_prompt.dart';
@@ -21,6 +22,8 @@ void main() {
   final store = MemorySqlStore.open(openProgressDatabase);
   ReviewPrompt.loadText = store.loadAppText;
   ReviewPrompt.saveText = store.saveAppText;
+  MomentMemory.load = store.loadAppText;
+  MomentMemory.save = store.saveAppText;
   store.loadAppText('effects_level').then((value) {
     effectsLevel.value = EffectsLevel.values.firstWhere(
       (level) => level.name == value,

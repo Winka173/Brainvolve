@@ -2,7 +2,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../core/audio/haptics.dart';
 import '../../core/design/bv_kit.dart';
+import '../../core/design/finite_motion.dart';
+import '../../core/design/moment_memory.dart';
+import '../../core/design/motion.dart';
 
 import '../../core/design/skill_palette.dart';
 import '../../core/storage/game_history.dart';
@@ -26,12 +30,35 @@ class AchievementsScreen extends StatefulWidget {
 class _AchievementsScreenState extends State<AchievementsScreen> {
   List<HistoryEntry>? _history;
 
+  /// Achievements earned since this screen was last opened: they unveil
+  /// once and carry a dot for this visit.
+  var _fresh = const <String>{};
+
   @override
   void initState() {
     super.initState();
-    widget.history().then((h) {
-      if (mounted) setState(() => _history = h);
-    });
+    _load();
+  }
+
+  Future<void> _load() async {
+    final h = await widget.history();
+    final earned = {
+      for (final a in achievementsFrom(h, widget.now?.call() ?? DateTime.now()))
+        if (a.earned) achievementId(a),
+    };
+    final stored = await MomentMemory.read(achievementsSeenKey);
+    final seen = stored == null || stored.isEmpty
+        ? const <String>{}
+        : stored.split(',').toSet();
+    if (!seen.containsAll(earned)) {
+      await MomentMemory.write(achievementsSeenKey, earned.join(','));
+    }
+    if (mounted) {
+      setState(() {
+        _history = h;
+        _fresh = earned.difference(seen);
+      });
+    }
   }
 
   @override
@@ -77,7 +104,10 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
                         history,
                         widget.now?.call() ?? DateTime.now(),
                       ))
-                        _AchievementTile(achievement: a),
+                        _AchievementTile(
+                          achievement: a,
+                          fresh: _fresh.contains(achievementId(a)),
+                        ),
                     ],
                   ),
                 ),
@@ -100,10 +130,41 @@ String _title(AppLocalizations copy, Achievement a) => switch (a.kind) {
   AchievementKind.gamesTried => copy.achievementGamesTried(a.target),
 };
 
+/// Where the achievements already unveiled are remembered.
+const achievementsSeenKey = 'achievements_seen';
+
+/// A stable id for one achievement (kind, target and skill).
+String achievementId(Achievement a) =>
+    '${a.kind.name}-${a.target}-${a.skill?.name ?? ''}';
+
 class _AchievementTile extends StatelessWidget {
-  const _AchievementTile({required this.achievement});
+  const _AchievementTile({required this.achievement, this.fresh = false});
 
   final Achievement achievement;
+
+  /// Earned since the last visit: the badge flips from locked to earned.
+  final bool fresh;
+
+  Widget _badge(Achievement a) {
+    final art = switch (a.kind) {
+      AchievementKind.sessions => 'badges/sessions',
+      AchievementKind.perfect => 'badges/perfect',
+      AchievementKind.skillsTried => 'badges/skills',
+      AchievementKind.skillDepth => 'badges/depth',
+      AchievementKind.streak => 'badges/streak',
+      AchievementKind.hardTier => 'badges/hard',
+      AchievementKind.gamesTried => 'badges/skills',
+    };
+    if (!fresh || !a.earned) return BrandArt(art, size: 56, grey: !a.earned);
+    return Badge(
+      smallSize: 10,
+      backgroundColor: const Color(0xfff97316),
+      child: _Unveil(
+        locked: BrandArt(art, size: 56, grey: true),
+        earned: BrandArt(art, size: 56),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -119,19 +180,7 @@ class _AchievementTile extends StatelessWidget {
         padding: const EdgeInsets.all(14),
         child: Row(
           children: [
-            BrandArt(
-              switch (a.kind) {
-                AchievementKind.sessions => 'badges/sessions',
-                AchievementKind.perfect => 'badges/perfect',
-                AchievementKind.skillsTried => 'badges/skills',
-                AchievementKind.skillDepth => 'badges/depth',
-                AchievementKind.streak => 'badges/streak',
-                AchievementKind.hardTier => 'badges/hard',
-                AchievementKind.gamesTried => 'badges/skills',
-              },
-              size: 56,
-              grey: !a.earned,
-            ),
+            _badge(a),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
@@ -281,4 +330,48 @@ class _RadarPainter extends CustomPainter {
   @override
   bool shouldRepaint(_RadarPainter old) =>
       old.profile != profile || old.brightness != brightness;
+}
+
+/// A newly earned badge turns over from its locked face to its earned
+/// face (500 ms), then swings; a light tick marks it. Without
+/// celebrations it is simply earned.
+class _Unveil extends StatefulWidget {
+  const _Unveil({required this.locked, required this.earned});
+
+  final Widget locked, earned;
+
+  @override
+  State<_Unveil> createState() => _UnveilState();
+}
+
+class _UnveilState extends State<_Unveil> {
+  @override
+  void initState() {
+    super.initState();
+    Haptics.selection();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!Motion.celebrate(context)) return widget.earned;
+    final flip = Motion.of(context, MotionToken.spatial).inMilliseconds;
+    const wait = 250;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: Duration(milliseconds: wait + flip),
+      builder: (context, t, _) {
+        if (t >= 1) return Swing(child: widget.earned);
+        final local = ((t * (wait + flip) - wait) / flip).clamp(0.0, 1.0);
+        final angle = MotionToken.spatial.curve.transform(local) * math.pi;
+        final back = angle > math.pi / 2;
+        return Transform(
+          alignment: Alignment.center,
+          transform: Matrix4.identity()
+            ..setEntry(3, 2, .0015)
+            ..rotateY(back ? angle - math.pi : angle),
+          child: back ? widget.earned : widget.locked,
+        );
+      },
+    );
+  }
 }

@@ -2,7 +2,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../core/audio/feedback_audio.dart';
+import '../core/audio/feedback_cue.dart';
 import '../core/design/finite_motion.dart';
+import '../core/design/moment_memory.dart';
 import '../core/design/game_thumbnail.dart';
 import '../core/platform/home_widget_sync.dart';
 import '../core/storage/game_history.dart';
@@ -60,6 +63,12 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
   SkillAxis? _suggestion;
   var _loading = false;
 
+  /// The finished day's cards lie in a neat stack with a seal on it; the
+  /// first time each day they slide together and Dot cheers.
+  var _stacked = false;
+  var _dayMoment = false;
+  var _cheers = 0;
+
   DateTime get _now => widget.now?.call() ?? DateTime.now();
 
   @override
@@ -95,6 +104,16 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
       if (!mounted) return;
       final before = _plan?.activities.where((a) => a.closed).length;
       final after = plan.activities.where((a) => a.closed).length;
+      final dayDone =
+          plan.activities.isNotEmpty && after == plan.activities.length;
+      final day = '${DailyTrainingPlan.calendarDay(_now)}';
+      final finishing =
+          dayDone &&
+          before != null &&
+          after > before &&
+          await MomentMemory.read(dayCompleteKey) != day;
+      if (finishing) await MomentMemory.write(dayCompleteKey, day);
+      if (!mounted) return;
       if (before != null && after > before) {
         // The finished game's art flies back into the day's progress ring.
         final game = plan.activities.lastWhere((a) => a.closed).game;
@@ -109,7 +128,15 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
           ),
           onArrive: () {
             if (!mounted) return;
-            setState(() => _arrivals++);
+            setState(() {
+              _arrivals++;
+              if (finishing) {
+                _stacked = true;
+                _dayMoment = true;
+                _cheers++;
+              }
+            });
+            if (finishing) FeedbackAudio.play(context, FeedbackCue.complete);
             // Then a seed drops into the Mind Garden button.
             flyTo(
               context,
@@ -130,6 +157,12 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
       setState(() {
         _plan = plan;
         _suggestion = _quietSkill(recent);
+        if (!dayDone) {
+          _stacked = false;
+          _dayMoment = false;
+        } else if (!finishing) {
+          _stacked = true;
+        }
       });
       final closed = plan.activities.where((a) => a.closed).length;
       syncHomeWidget(
@@ -289,47 +322,61 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
                           alignment: Alignment.center,
                           children: [
                             for (final (i, game) in games.indexed)
-                              Transform.translate(
-                                offset: Offset(
+                              _Fanned(
+                                stacked: _stacked,
+                                fan: Offset(
                                   (i - (games.length - 1) / 2) * size * .78,
                                   i == 1 ? -8 : 4,
                                 ),
-                                child: Transform.rotate(
-                                  angle: (i - (games.length - 1) / 2) * .12,
-                                  child: SizedBox.square(
-                                    dimension: size,
-                                    child: _FlipCard(
-                                      done:
-                                          i < activities.length &&
-                                          activities[i].closed,
-                                      front: Breathe(
-                                        delay: Duration(milliseconds: 220 * i),
-                                        child: DecoratedBox(
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(
-                                              18,
-                                            ),
-                                            border: Border.all(
-                                              color: Colors.white,
-                                              width: 3,
-                                            ),
-                                            boxShadow: const [
-                                              BoxShadow(
-                                                color: Color(0x33000000),
-                                                blurRadius: 10,
-                                                offset: Offset(0, 4),
-                                              ),
-                                            ],
+                                fanAngle: (i - (games.length - 1) / 2) * .12,
+                                stack: Offset(
+                                  (i - (games.length - 1) / 2) * 5,
+                                  (i - (games.length - 1) / 2) * -3,
+                                ),
+                                stackAngle: (i - (games.length - 1) / 2) * .05,
+                                child: SizedBox.square(
+                                  dimension: size,
+                                  child: _FlipCard(
+                                    done:
+                                        i < activities.length &&
+                                        activities[i].closed,
+                                    front: Breathe(
+                                      delay: Duration(milliseconds: 220 * i),
+                                      child: DecoratedBox(
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(
+                                            18,
                                           ),
-                                          child: GameThumbnail(
-                                            game: game,
-                                            radius: 15,
+                                          border: Border.all(
+                                            color: Colors.white,
+                                            width: 3,
                                           ),
+                                          boxShadow: const [
+                                            BoxShadow(
+                                              color: Color(0x33000000),
+                                              blurRadius: 10,
+                                              offset: Offset(0, 4),
+                                            ),
+                                          ],
+                                        ),
+                                        child: GameThumbnail(
+                                          game: game,
+                                          radius: 15,
                                         ),
                                       ),
                                     ),
                                   ),
                                 ),
+                              ),
+                            if (_stacked)
+                              Positioned(
+                                bottom: -6,
+                                child: _dayMoment
+                                    ? const Swing(
+                                        amount: .5,
+                                        child: _DoneSeal(),
+                                      )
+                                    : const _DoneSeal(),
                               ),
                           ],
                         );
@@ -376,9 +423,14 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
               end: 18,
               child: ScrollSway(
                 child: Mascot(
-                  // Pull-to-refresh makes Dot react again.
-                  key: ValueKey(homeRefreshTick.value),
-                  mood: done ? MascotMood.happy : MascotMood.hello,
+                  // Pull-to-refresh makes Dot react again; so does the
+                  // day's last game (a cheer, once).
+                  key: ValueKey('${homeRefreshTick.value}-$_cheers'),
+                  mood: _dayMoment
+                      ? MascotMood.cheer
+                      : done
+                      ? MascotMood.happy
+                      : MascotMood.hello,
                   size: 52,
                   interactive: true,
                 ),
@@ -517,4 +569,69 @@ class _FlipCard extends StatelessWidget {
       },
     );
   }
+}
+
+/// Where the day whose "Day complete" moment already played is remembered.
+const dayCompleteKey = 'day_complete_shown';
+
+/// A Today card that moves from its place in the fan into the finished
+/// day's stack ([MotionToken.spatial]); reduced motion just swaps.
+class _Fanned extends StatelessWidget {
+  const _Fanned({
+    required this.stacked,
+    required this.fan,
+    required this.fanAngle,
+    required this.stack,
+    required this.stackAngle,
+    required this.child,
+  });
+
+  final bool stacked;
+  final Offset fan, stack;
+  final double fanAngle, stackAngle;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+    tween: Tween(end: stacked ? 1 : 0),
+    duration: Motion.of(context, MotionToken.spatial),
+    curve: Motion.curve(context, MotionToken.spatial),
+    builder: (context, s, child) => Transform.translate(
+      offset: Offset.lerp(fan, stack, s)!,
+      child: Transform.rotate(
+        angle: fanAngle + (stackAngle - fanAngle) * s,
+        child: child,
+      ),
+    ),
+    child: child,
+  );
+}
+
+/// The gold seal on the finished day's stack (the button says the words).
+class _DoneSeal extends StatelessWidget {
+  const _DoneSeal();
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+      decoration: BoxDecoration(
+        color: const Color(0xfffcd34d),
+        borderRadius: BorderRadius.circular(99),
+        border: Border.all(color: Colors.white, width: 2),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x33000000),
+            blurRadius: 8,
+            offset: Offset(0, 3),
+          ),
+        ],
+      ),
+      child: const Icon(
+        Icons.check_rounded,
+        color: Color(0xff312e81),
+        size: 22,
+      ),
+    ),
+  );
 }
