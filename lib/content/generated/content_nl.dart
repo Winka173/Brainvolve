@@ -4,7 +4,7 @@ const contentNl = <String, String>{
   'analogies': r'''
 hand : handschoen :: voet : ? | sok | sjaal, riem, muts
 hoofd : pet :: middel : ? | ceintuur | oorbel, laars, bril
-trui : mouw :: broek : ? | pijp | kraag, manchet, boord
+trui : mouw :: broek : ? | pijp | kraag, strik, medaille
 schoen : veter :: jas : ? | rits | voering, zoom, zak
 bed : slaapkamer :: douche : ? | badkamer | woonkamer, zolder, hal
 auto : garage :: fiets : ? | fietsenstalling | perron, bushalte, jachthaven
@@ -44,7 +44,7 @@ schrijven : schrijver :: tekenen : ? | tekenaar | vertaler, lezer, luisteraar
 bakken : bakker :: metselen : ? | metselaar | stukadoor, schilder, loodgieter
 schrijver : boek :: componist : ? | muziekstuk | podium, instrument, microfoon
 bakker : brood :: imker : ? | honing | hooi, suiker, melk
-tandarts : gebit :: opticien : ? | bril | steunzool, beugel, pleister
+oogarts : ogen :: tandarts : ? | gebit | enkels, schouders, polsen
 leraar : klaslokaal :: laborant : ? | laboratorium | leeszaal, kleedkamer, loket
 acteur : toneel :: zwemmer : ? | zwembad | ijsbaan, fietspad, sporthal
 dirigent : orkest :: trainer : ? | sportploeg | publiek, koorbank, tribune
@@ -74,7 +74,7 @@ zaaien : zaad :: planten : ? | stekje | mest, hark, potgrond
 druif : rozijn :: pruim : ? | gedroogde pruim | pruimensap, pruimenjam, pruimengebak
 appel : appelmoes :: tomaat : ? | tomatenpuree | wortelsap, appelstroop, aardappelpuree
 pinda : pindakaas :: sesamzaad : ? | tahin | margarine, honing, mosterd
-vlas : linnen :: schaap : ? | wol | zijde, katoen, nylon
+vlasvezel : linnen :: schapenhaar : ? | wol | zijde, katoen, nylon
 bloem : boeket :: kraal : ? | kralenketting | knoop, broche, ritssluiting
 graankorrel : meel :: cacaoboon : ? | cacaopoeder | kokosrasp, poedersuiker, paneermeel
 aardappel : schillen :: erwt : ? | doppen | roosteren, zeven, raspen
@@ -108,7 +108,7 @@ leerling : school :: student : ? | universiteit | supermarkt, station, schouwbur
 schaken : schaakbord :: darten : ? | dartbord | dominosteen, speelkaart, sjoelbak
 schaatsen : ijsbaan :: tennissen : ? | tennisbaan | atletiekbaan, bowlingbaan, wielerbaan
 wedstrijd : scheidsrechter :: debat : ? | gespreksleider | lijnrechter, deelnemer, bezoeker
-voetbal : voet :: volleybal : ? | hand | mond, oor, hiel
+tennis : racket :: hockey : ? | stick | helm, net, schoen
 driehoek : drie :: vijfhoek : ? | vijf | vier, zes, acht
 vierkant : kubus :: cirkel : ? | bol | piramide, driehoek, vierhoek
 een half : één :: een kwart : ? | een half | een derde, een vijfde, een achtste
@@ -123,7 +123,7 @@ aangeboren, aangeleerd
 aanvaarden, weigeren
 aanbinden, losbinden
 aaneen, uiteen
-actie, stilstand
+beweging, stilstand
 achter, voor
 achteruit, vooruit
 afbreken, opbouwen
@@ -401,11 +401,11 @@ geluidstechnicus | opnamestudio
 Na de uitleg knikte ze *bevestigend en pakte haar tas.
 We keerden *weer terug naar het station.
 De deelnemers kregen de tas *gratis cadeau bij aankomst.
-Wil je het formulier *schriftelijk op papier invullen?
+Wil je het formulier *schriftelijk met pen invullen?
 Op de tegel staat een *ronde cirkel rond het huisnummer.
-We hebben *allebei dezelfde jas gekocht.
-De atleet verbeterde zijn *persoonlijke eigen record op de baan.
-De buurvrouw herhaalde haar vraag *opnieuw bij de deur.
+We hebben dezelfde jas gekocht. Nu hebben we ieder *afzonderlijk een exemplaar.
+De atleet verbeterde zijn *eigen record op de baan.
+De buurvrouw *herhaalde stelde haar vraag nog een keer bij de deur.
 Ze vouwde het vel *dubbel doormidden voor de envelop.
 Mijn dochter fluisterde *zachtjes iets in mijn oor.
 De twee planten naast de schuur zijn *volkomen identiek.
@@ -419,7 +419,7 @@ Ze zette haar tas *neer op de stoel.
 Op het plein zag ik een *klein minihuisje staan.
 De wandelaars gingen *lopend te voet naar het uitkijkpunt.
 Na het eerste rondje kregen we *kosteloos gratis water bij de ingang.
-We nemen *gezamenlijk samen de bus naar huis.
+We nemen *gezamenlijk met de hele klas de bus naar huis.
 In het schrift stond een *korte samenvatting in drie zinnen.
 Oma schoof haar bril *omhoog hoger op haar neus.
 We haalden de kast *uiteen uit elkaar voor de verhuizing.
@@ -429,85 +429,85 @@ Via de trap klom ik *omhoog naar zolder.
 We planden de route *vooraf voordat we vertrokken.
 Hij liet mij *zwijgend zonder een woord voorbijgaan.
 De ruit is *weer opnieuw gebarsten bij de hoek.
-Ze zette *uiteindelijk ten slotte haar handtekening onderaan.
-De machinist hield *kort even stil bij het station.
+Ze zette *uiteindelijk pas aan het einde van het gesprek haar handtekening.
+De machinist hield *kort slechts enkele seconden stil.
 De kinderen kwamen *rennend aanhollen voor een stuk taart.
 Ik betaalde het bedrag *contant met muntgeld.
 Ze droeg een *mouwloos topje zonder mouwen onder haar trui.
 Na de excursie keerden de cursisten *weer terug naar school.
 De winkel is *overdag van negen uur tot vijf uur open.
 Na de wandeling was de waterfles *volledig helemaal leeg.
-Ik heb het lied *zelf persoonlijk geschreven.
+Ik heb dit lied *zelf geschreven, zonder hulp van iemand anders.
 Op de markt gaf hij me een muntje *terug als wisselgeld.
 De wandelaar bleef *onbeweeglijk stokstijf staan op het pad.
 De renovatie was in april *volledig helemaal klaar.
-De tegel brak *doormidden middendoor toen hij viel.
-De fietsen stonden *bijeen bij elkaar onder een afdak.
-Kun je hier *kort een ogenblik op mij wachten?
+Toen de tegel viel, brak hij *middendoor precies in twee gelijke stukken.
+De fietsen stonden *bijeen op één plek onder een afdak.
+Kun je *kort één tel op mij wachten?
 Haar handen waren *helemaal ijskoud na de wandeling.
 De hond haalde de bal *weer terug uit de struiken.
 We kwamen *toevallig bij toeval in dezelfde trein terecht.
 Naast het pad stond een *houten eikenhouten bank.
-De hele groep ging *unaniem eensgezind met het voorstel mee.
-De stoel stond *gereed klaar voor de volgende bezoeker.
+De hele groep stemde *unaniem voor het voorstel.
+Ze had de stoel *gereed klaargezet voor de volgende bezoeker.
 De planken lagen *gestapeld boven op elkaar.
 Ze las het gedicht *hardop voor aan de groep.
-De lamp gaf een *flauw zwak schijnsel.
+De lamp gaf een *flauw schijnsel waarbij je nauwelijks iets kon zien.
 Later op de avond wordt het *buiten fris in de tuin.
 Mijn sleutel viel *omlaag op de grond.
 De schilder mengde de kleuren *dooreen door elkaar.
-Ze proefde een *klein hapje van de taart.
+Ik proefde één *enkel hapje van de taart.
 Het open raam liet *koude vrieslucht binnen.
-Na de pauze gingen we *verder door met opruimen.
+Na de pauze zetten we het opruimen *verder voort.
 Ze legde de kaart *omgekeerd met de achterkant naar boven.
 De zon kwam *omhoog op achter de bomen.
 De dweil is *helemaal kletsnat na het schoonmaken.
 Ik heb *ooit eens een nacht in een boomhut geslapen.
-De zangers begonnen *samen tegelijk aan het refrein.
+Op de eerste tel zetten alle zangers *tegelijk het refrein in.
 De schuur staat *direct pal naast de woning.
-Het koor zette het refrein *tegelijk gezamenlijk in.
+Om exact twaalf uur zetten alle koorleden *tegelijk het refrein in.
 Met zijn *beide twee handen tilde hij de pot op.
 Bij de ingang stond een *voormalige ex-voorzitter van de club.
-De bel rinkelde *hoorbaar door de hele gang.
-Ze duwde de lade *toe helemaal dicht.
-De kapper hield mijn *opgevouwen bril met ingeklapte pootjes vast.
+Ik kon de bel *hoorbaar horen rinkelen.
+Ze duwde de lade *toe tot die helemaal dichtzat.
+De kapper gaf me mijn *opgevouwen bril terug met de pootjes ingeklapt.
 De ronde tafel stond *centraal midden in de zaal.
-Ik heb de tafel *volledig in zijn geheel geschuurd.
+Ik heb de tafel *volledig geschuurd, zonder één stukje over te slaan.
 We konden de top *nauwelijks amper zien door de mist.
 Iedere speler kreeg *elk één kaart van de deler.
-Uit de pan kwam *hete stoom van kokend water.
+Uit de pan met kokend water kwam *gasvormige waterdamp.
 Ik heb de kamer *pas net opgeruimd.
-Hij kwam *vervolgens daarna naar de balie.
+Nadat hij zijn formulier had ingevuld, kwam hij *vervolgens naar de balie.
 Die brief heb ik *zeker beslist niet geschreven.
 De hond blafte *onophoudelijk aan één stuk door.
 De doos bleef *dicht dichtgeplakt tot de verhuizing.
 Het papier was *helemaal spierwit toen ik het kocht.
-Hij vond *plotseling ineens zijn geduld terug.
+Na een korte pauze herwon hij *opnieuw zijn geduld.
 We zijn *recent onlangs naar een andere wijk verhuisd.
 De sneeuw was *volkomen volledig verdwenen van het terras.
-De vergadering duurt *ongeveer om en nabij een uur.
-Ze hield het touw *stevig muurvast tussen haar vingers.
+De vergadering duurt *ongeveer tussen de vijfenvijftig en vijfenzestig minuten.
+Ze hield het touw *vast in haar greep.
 De groenteboer woog precies *exact een kilo uien af.
 Naast het raam hangt een *zwart gitzwart gordijn.
 De hond bleef *voortdurend de hele tijd naast me lopen.
-De klok slaat *telkens steeds op het hele uur.
+De klok slaat *telkens op ieder heel uur.
 De zak met zand was *helemaal kletsnat na de bui.
-Het gordijn in de zaal was *gitzwart van kleur.
+Het gordijn in de zaal had een *zwarte gitzwarte kleur.
 Ze bindt de dozen *samen aaneen met touw.
 Na het eten veegde hij de kruimels *weg van tafel.
 De twee straten lopen *evenwijdig parallel aan elkaar.
 De verf was *groen smaragdgroen toen die opdroogde.
 In het gras glinsterden *natte waterdruppels na de regen.
 Het danspaar bewoog *synchroon gelijktijdig naar links.
-Na de wandeling dronk ik *warme thee die nog bijna kookte.
-Het pakket was *loodzwaar zwaar als lood.
-Ik telde *samen in totaal twaalf fietsen in het rek.
+Na de wandeling dronk ik *warme thee die bijna kookte.
+Ik kon het *zware loodzware pakket nauwelijks optillen.
+In totaal telde ik in het rek twaalf *afzonderlijke fietsen.
 Ze las het boek *helemaal van kaft tot kaft.
 Die opmerking was *volstrekt totaal overbodig in het verslag.
-De winkel sluit *precies stipt om zes uur.
+De winkel sluit *precies om zes uur, op de seconde af.
 Ze hebben de borden *afzonderlijk stuk voor stuk ingepakt.
 De verhuizers droegen de dozen *afzonderlijk één voor één naar buiten.
-Na de wandeling dronk ik *hete thee van net gekookt water.
+Ik schonk wat *heet kokend water uit de ketel in mijn kopje.
 ''',
   'categories': r'''
 citrusvrucht | mandarijn | mango, pruim, vijg
@@ -573,7 +573,7 @@ muziekteken voor stilte | rustteken | bassleutel, maatstreep, kruis
 muzikale dansvorm in driekwartsmaat | wals | mars, polka, tango
 balsport met een net | volleybal | schaken, boogschieten, roeien
 wintersport op ijs | curling | veldhockey, handbal, wielrennen
-turnonderdeel | evenwichtsbalk | discus, surfplank, tennisracket
+turntoestel | evenwichtsbalk | discus, surfplank, tennisracket
 atletiekonderdeel met een landingsbak | verspringen | hordenlopen, snelwandelen, estafette
 zwemslag | schoolslag | sprint, salto, opslag
 schaakstuk | loper | dominosteen, joker, dobbelsteen
@@ -583,7 +583,7 @@ digitale invoerapparatuur | toetsenbord | beeldscherm, luidspreker, projector
 opslagmedium | geheugenkaart | webcam, microfoon, koptelefoon
 leesteken | puntkomma | hoofdletter, alinea, lettergreep
 persoonlijk voornaamwoord | zij | onder, erg, ook
-telwoord | twaalf | weinig, blauw, lopen
+telwoord voor een exact aantal | twaalf | weinig, blauw, lopen
 tijdseenheid | minuut | gram, liter, meter
 lengtemaat | kilometer | hectare, kilogram, milliliter
 inhoudsmaat | centiliter | decimeter, duizendtal, kilogram
@@ -636,19 +636,19 @@ Zij was opgelucht toen de tas die ze kwijt was nog gewoon aan de kapstok bleek t
 Hij antwoordde weifelend en begon zijn zin twee keer opnieuw omdat hij niet wist wat hij moest kiezen. Wat betekent weifelend? | aarzelend | luid en duidelijk, zonder ophouden, vrolijk lachend
 Ik werd ongeduldig toen ik na twintig minuten wachten steeds op de klok begon te kijken. Wat betekent ongeduldig? | moeite hebbend met wachten | in slaap vallend, de tijd vergetend, snel afgeleid door geluid
 Ze was beduusd door het onverwachte applaus en wist even niet wat ze moest zeggen. Wat betekent beduusd? | even van haar stuk gebracht | erg boos, diep in gedachten verzonken, vol nieuwe plannen
-De gastheer was attent en zette het licht hoger toen hij zag dat ik mijn boek niet goed kon lezen. Wat betekent attent hier? | opmerkzaam en behulpzaam | druk en luidruchtig, streng en ongeduldig, stil en afwezig
+De gastheer was attent en deed een extra lamp aan toen hij zag dat ik mijn boek niet goed kon lezen. Wat betekent attent hier? | opmerkzaam en behulpzaam | druk en luidruchtig, streng en ongeduldig, stil en afwezig
 De deelnemers waren eensgezind en kozen allemaal dezelfde datum. Wat betekent eensgezind? | het met elkaar eens | erg benieuwd naar elkaar, zonder vaste afspraak, ieder apart
 Ze voelde zich bezwaard toen ze de buurvrouw opnieuw om hulp moest vragen omdat die deze week al zo veel had gedaan. Wat betekent bezwaard hier? | ongemakkelijk om iets te vragen | tevreden met hulp, vrij om te kiezen, klaar om te vertrekken
 Hij bleef nuchter toen iedereen opgewonden door elkaar praatte en vroeg rustig wat er precies was gebeurd. Wat betekent nuchter hier? | rustig en praktisch | moe na lang wachten, luid en uitbundig, snel beledigd
 Ze keek sceptisch naar de schets en wilde eerst zien of de tafel echt zo stevig kon staan. Wat betekent sceptisch? | twijfelend of iets klopt | blij met wat ze ziet, zeker van de uitkomst, afgeleid door iets anders
 De cursist was leergierig en vroeg na elke les welk boek ze kon lezen om meer te weten te komen. Wat betekent leergierig? | graag nieuwe dingen willen leren | liever alleen willen werken, snel tevreden zijn, graag les willen geven
 De bakker kneedde het deeg door het steeds in te drukken en weer dubbel te vouwen. Wat betekent kneedde? | bewerkte met drukkende bewegingen | verwarmde zonder te bewegen, sneed in gelijke stukken, liet uitlekken
-Laat de rijst uitlekken in een zeef tot er geen water meer uit druppelt. Wat betekent uitlekken hier? | vocht laten weglopen | nog even doorkoken, in water laten weken, tot korrels malen
+Laat de rijst uitlekken in een zeef tot er geen water meer uit druppelt. Wat betekent uitlekken hier? | overtollig vocht kwijtraken doordat het wegloopt | nog even doorkoken, in water laten weken, tot korrels malen
 Het brood werd taai en ik moest flink kauwen om een hap weg te krijgen. Wat betekent taai hier? | moeilijk door te bijten | hard vanbuiten en zacht vanbinnen, makkelijk te verkruimelen, waterig van smaak
 De kok proefde de flauwe soep en deed er wat zout bij om meer smaak te krijgen. Wat betekent flauw hier? | met weinig smaak | veel te zoet, net niet gaar, te heet om te eten
-Ze liet het ijs ontdooien totdat het weer zacht was en er nergens een hard bevroren stuk zat. Wat betekent ontdooien? | door opwarming niet langer bevroren zijn | door kou hard worden, door warmte uitdrogen, met ijsblokjes mengen
+Ze liet de bevroren aardbeien ontdooien totdat ze weer zacht waren. Wat betekent ontdooien? | door opwarming niet langer bevroren zijn | door kou hard worden, door warmte uitdrogen, met ijsblokjes mengen
 Ik houd van smeuïge aardappelpuree die lekker zacht is en makkelijk van de lepel glijdt. Wat betekent smeuïg hier? | zacht en makkelijk te roeren | droog en korrelig, hard en bros, dun als water
-Met een lepel haalde ze het bezinksel onder uit de kan nadat de kleine deeltjes naar de bodem waren gezakt. Wat betekent bezinksel? | deeltjes die op de bodem liggen | laagje schuim bovenop, druppels aan de buitenkant, vloeistof die verdampt
+Met een lepel schepte ze het bezinksel van de bodem van de kan. Wat betekent bezinksel? | deeltjes die naar de bodem zijn gezakt | laagje schuim op de vloeistof, druppels aan de buitenkant, vloeistof die verdampt
 Na een paar minuten sudderde de saus nog zachtjes en kwamen er af en toe kleine belletjes boven. Wat betekent sudderde? | kookte heel zachtjes | koelde plotseling af, bruiste heel hevig, werd met de garde opgeklopt
 De groente was geslonken en vulde na het bakken nog maar een kwart van de pan. Wat betekent geslonken? | kleiner geworden | veel zachter geworden, donkerder van kleur geworden, in stukken gevallen
 Ze proefde een wrange bes en haar mond trok samen van de scherpe smaak. Wat betekent wrang hier? | scherp en samentrekkend van smaak | zacht en zoet, pittig en zout, waterig en fris
@@ -658,7 +658,7 @@ Met beits bracht hij een laagje kleur op het hout aan waardoor de houtnerf nog g
 De kleermaker herstelde de zoom door de omgeslagen onderrand van de rok opnieuw vast te naaien. Wat is een zoom hier? | een afgewerkte rand van stof | een opening voor een knoop, een losse draad, een voering van zijde
 We maakten een mal van karton en trokken die tien keer om zodat alle stukken dezelfde vorm kregen. Wat betekent mal hier? | voorbeeld om een vorm te herhalen | lijst met benodigdheden, versiering van karton, maat voor de dikte
 De tafel wiebelde omdat een van de poten telkens loskwam van de vloer. Wat betekent wiebelde? | bewoog onvast heen en weer | draaide snel rond, zakte in één keer weg, schoof langzaam vooruit
-De tape hechtte niet aan het vochtige raam en liet meteen los. Wat betekent hechtte hier? | bleef vastzitten | liet licht door, verloor zijn kleur, werd aan stukken geknipt
+De tape hechtte niet aan het vochtige raam en liet meteen los. Wat betekent hechtte hier? | plakte vast | liet licht door, verloor zijn kleur, werd aan stukken geknipt
 De plank was poreus en nam het gemorste water vrijwel direct op. Wat betekent poreus? | met kleine openingen die vocht kunnen opnemen | met scherpe randen, met een gladde afwerking, bestand tegen krassen
 De oude krant verpulverde tussen mijn vingers en viel als kleine kruimels op de grond. Wat betekent verpulverde? | viel uiteen tot heel kleine stukjes | werd nat en zwaar, krulde aan de rand, waaide hard weg
 Met een dun houtje onder de tafelpoot stutte ik de tafel zodat die niet meer scheef stond. Wat betekent stutte? | gaf steun | maakte schoon, schoof opzij, zette in de verf
@@ -666,7 +666,7 @@ De eerste editie was uitverkocht en in de winkel lag alleen de tweede druk nog. 
 Ze reserveerde een stoel zodat die bij aankomst voor haar vrij was. Wat betekent reserveerde? | liet van tevoren vrijhouden | vergat te betalen, verplaatste naar achteren, deelde met anderen
 We moesten uitwijken naar een kleinere zaal omdat de grote zaal niet beschikbaar was. Wat betekent uitwijken hier? | naar een andere plek gaan | langer op dezelfde plek wachten, de hele afspraak afzeggen, de zaal uitbreiden
 Het uitstapje ging voorlopig niet door en pas volgende week zouden we weten wanneer het wel kon. Wat betekent voorlopig? | voor nu | voor altijd, lang geleden, uit gewoonte
-Er was amper plek in de bus en we konden alleen nog staan. Wat betekent amper? | bijna geen | meer dan genoeg, later pas, onverwacht veel
+Er was amper plaats in de bus en we konden alleen nog staan. Wat betekent amper? | nauwelijks | meer dan genoeg, later pas, onverwacht veel
 Het loket was bemand en achter het raam zat iemand die kaartjes verkocht. Wat betekent bemand? | met personeel aanwezig | voorgoed gesloten, zonder glas, met muntgeld gevuld
 De omweg leidde ons om het afgesloten fietspad heen en maakte de tocht een kilometer langer. Wat betekent omweg? | langere route langs een ander traject | korte pauze onderweg, route heen en terug, weg waar je niet mag fietsen
 De volgende halte was tevens het eindpunt en daar moest iedereen uitstappen. Wat betekent tevens? | ook | zelden, later, bijna
@@ -688,7 +688,7 @@ De affiche hing op het prikbord en vermeldde in grote letters de datum van het b
 Met een alinea per deelonderwerp kreeg de tekst een duidelijke indeling. Wat betekent alinea? | blok samenhangende zinnen | afzonderlijk leesteken, paginanummer, korte titel boven het hele stuk
 Omdat de krabbel op het recept nauwelijks leesbaar was schreef ze hem opnieuw. Wat betekent krabbel hier? | haastig geschreven tekst of teken | net gedrukte tekst, afbeelding in kleur, vouw in het papier
 Zijn reactie was dubbelzinnig want je kon zijn woorden op twee manieren opvatten. Wat betekent dubbelzinnig? | op meer dan één manier te begrijpen | op twee plekken opgeschreven, tweemaal achter elkaar gezegd, rechtstreeks en helder
-Ze raadpleegde de woordenlijst om te zien wat het nieuwe woord betekende. Wat betekent raadpleegde? | keek na voor informatie | trok een streep door, gaf meteen weg, schreef zonder te kijken
+Ze raadpleegde de woordenlijst om te zien wat het nieuwe woord betekende. Wat betekent raadpleegde? | zocht er informatie in op | trok een streep door, gaf meteen weg, schreef zonder te kijken
 Bovenaan stond een opsomming van de spullen die we moesten meenemen. Wat betekent opsomming? | rijtje van punten | beschrijving met plaatjes, verhaal over één voorwerp, vraag met één antwoord
 Ik onderstreepte de vertrektijd met een pen zodat die meteen opviel. Wat betekent onderstreepte hier? | zette een lijn onder | zette een cirkel om, wiste zorgvuldig uit, schreef bovenaan
 Ze ving een flard van het gesprek op en hoorde alleen dat iemand morgen terug zou zijn. Wat is een flard hier? | een klein los fragment | een volledig gesprek, een lang stil moment, een afsluitende groet
@@ -701,30 +701,30 @@ Er zat een rafel aan de mouw omdat een draad aan de rand van de stof was losgeko
 De broekband knelde en liet een rode afdruk om mijn middel achter. Wat betekent knelde? | zat te strak | trok scheef, zakte af, was veel te lang
 Ze hing het laken uit over de volle breedte van de waslijn zodat de vouwen eruit konden zakken. Wat betekent hing uit? | hing helemaal open | vouwde dubbel, legde onderop, rolde stevig op
 De nieuwe rits liep stroef en ik moest er hard aan trekken om hem dicht te krijgen. Wat betekent stroef hier? | met veel weerstand | snel en soepel, scheef naar links, met een hard geluid
-Door het dunne gordijn schemerde de lamp van de overkant vaag heen. Wat betekent schemerde hier? | was zwakjes zichtbaar | ging plotseling helemaal uit, brandde buitengewoon fel, weerkaatste op de vloer
+Door het dunne gordijn schemerde het licht van de straatlantaarn heen. Wat betekent schemerde hier? | was zwakjes zichtbaar | ging plotseling helemaal uit, brandde buitengewoon fel, weerkaatste op de vloer
 Het orkest speelde ingetogen en zelfs op het hoogtepunt klonk de muziek rustig en beheerst. Wat betekent ingetogen hier? | zonder uitbundigheid | snel en luid, rommelig en onregelmatig, buiten adem
 De zanger viel in zodra de pianist klaar was met de eerste maat. Wat betekent viel in hier? | begon op dat moment mee te doen | hield midden in het stuk op, vergat de woorden, wisselde van instrument
 Bij de herhaling speelde de gitarist precies hetzelfde stukje nog eens. Wat betekent herhaling? | hetzelfde opnieuw doen | sneller gaan spelen, een ander stuk kiezen, een pauze houden
-Vanuit de gang klonk gedempt geroezemoes en ik kon geen enkel woord boven de zachte stemmen uit verstaan. Wat is geroezemoes? | zacht door elkaar pratende stemmen | één harde knal, een helder fluitsignaal, een lang aanhoudende toon
+Vanuit de gang klonk gedempt geroezemoes en ik kon geen enkel woord verstaan. Wat is geroezemoes? | het geluid van veel mensen die zachtjes door elkaar praten | één harde knal, een helder fluitsignaal, een lang aanhoudende toon
 In de lege hal galmden onze voetstappen nog even na. Wat betekent galmden? | bleven hoorbaar door weerkaatsing | werden onmiddellijk stil, werden steeds lager, werden expres zachter gezet
 De turnster landde beheerst met beide voeten stil op de mat en zonder haar evenwicht te verliezen. Wat betekent beheerst hier? | goed onder controle | in volle vaart, met gesloten ogen, van grote hoogte
 De verdediger onderschepte de pass door de bal te pakken voordat die bij de andere speler kwam. Wat betekent onderschepte? | ving onderweg af | gaf netjes terug, rolde zachtjes vooruit, trapte langs de kant
 De hardloper versnelde in de laatste ronde en liep ineens een stuk harder. Wat betekent versnelde? | ging sneller | stond even stil, sloeg een rondje over, liep langer door
-De twee spelers eindigden onbeslist want ze hadden na afloop evenveel punten. Wat betekent onbeslist hier? | zonder winnaar | met één punt verschil, voortijdig afgebroken, zonder punten te tellen
+De wedstrijd eindigde onbeslist, want de twee spelers hadden na afloop evenveel punten. Wat betekent onbeslist hier? | zonder winnaar | met één punt verschil, voortijdig afgebroken, zonder punten te tellen
 De ploeg liep een achterstand in en stond vijf minuten voor tijd weer gelijk. Wat betekent liep een achterstand in? | maakte het verschil goed | ging verder achterstaan, stopte met meedoen, vroeg om extra speeltijd
 De thermometer was defect en gaf zelfs in ijswater dertig graden aan. Wat betekent defect? | kapot | bijzonder nauwkeurig, te klein, pas gereinigd
-Ik monteerde de plank door de beugels met schroeven aan de wand vast te maken. Wat betekent monteerde? | zette in elkaar of maakte vast | knipte op lengte, maakte helemaal schoon, liet stevig drogen
+Ik monteerde de plank door haar op twee muurbeugels vast te schroeven. Wat betekent monteerde? | zette in elkaar of maakte vast | knipte op lengte, maakte helemaal schoon, liet stevig drogen
 Op het scherm verscheen een melding die aangaf dat mijn bestand was opgeslagen. Wat betekent melding? | kort bericht | persoonlijke map, grote afbeelding, los onderdeel
 Er was genoeg opslagruimte en ik kon nog honderden foto's op mijn telefoon bewaren. Wat betekent opslagruimte hier? | plek voor digitale bestanden | bereik van een antenne, sterkte van het schermlicht, duur dat de batterij meegaat
 De monteur stelde de klok nauwkeurig af zodat die geen seconde meer achterliep. Wat betekent nauwkeurig? | heel precies | zonder gereedschap, buiten het zicht, met grote haast
 Het materiaal is elastisch en krijgt zijn oude vorm terug zodra je het loslaat. Wat betekent elastisch? | rekbaar en veerkrachtig | hard en breekbaar, poreus en ruw, zwaar en glad
 Een smalle bundel licht viel door de kier en vormde een streep op de vloer. Wat betekent bundel hier? | groep stralen dicht bij elkaar | schaduw in een kamer, spiegel op de vloer, flits in alle richtingen
 Na het douchen zat er condens op de spiegel en door de kleine waterdruppels kon ik mijn gezicht nauwelijks zien. Wat betekent condens? | waterdruppels die uit damp ontstaan | vlekken van zeep, krassen in het glas, stof op een rand
-De naald week af naar links en stond dus niet meer op haar gewone plek. Wat betekent week af hier? | ging van de normale stand weg | bleef volkomen stil, brak in tweeën, ging harder draaien
+Bij harde wind week de naald af van de nulstand. Wat betekent week af hier? | ging uit de gebruikelijke stand | bleef op nul staan, gaf een geluidssignaal, brak in tweeën
 De accu liep leeg en na een uur had het apparaat helemaal geen stroom meer. Wat betekent liep leeg hier? | raakte zijn lading kwijt | liet water weglopen, werd steeds zwaarder, laadde zichzelf op
 Ze hield een slag om de arm en zei dat ze misschien kon komen als haar werk op tijd klaar was. Wat betekent een slag om de arm houden? | nog geen definitieve toezegging doen | onmiddellijk een afspraak maken, geen enkele reden geven, iemand anders laten wachten
 De weg was tijdelijk afgesloten en ging volgens het bord morgen weer open. Wat betekent tijdelijk? | voor een beperkte tijd | voor eens en altijd, vanaf morgen pas, op veel plekken tegelijk
-Zij werkte zelfstandig aan de puzzel en vroeg niemand om hulp. Wat betekent zelfstandig? | zonder hulp van anderen | samen met een groep, onder streng toezicht, volgens toeval
+Zij werkte zelfstandig aan de puzzel en vroeg niemand om hulp. Wat betekent zelfstandig? | zonder hulp van anderen | samen met een groep, onder streng toezicht, bij toeval
 We kozen om beurten een liedje zodat iedereen een keer aan de beurt kwam. Wat betekent om beurten? | afwisselend | tegelijk, voorgoed, buiten gehoor
 De reservebatterij was overbodig want het apparaat werkte de hele dag op één lading. Wat betekent overbodig? | niet nodig | te duur, moeilijk te vinden, nodig voor later
 Voor de ochtendwandeling was het raadzaam een jas mee te nemen omdat er regen werd verwacht. Wat betekent raadzaam? | verstandig om te doen | verboden om te doen, lastig om te plannen, verplicht op elke dag
@@ -735,8 +735,8 @@ Ze liepen tevergeefs naar de winkel want bij aankomst bleek die gesloten. Wat be
 ''',
   'definitions': r'''
 Afdruk die een schoenzool op een zachte ondergrond achterlaat | voetspoor | vingerafdruk, schaduw, schaafplek
-Klein gaatje waardoor je vanaf binnen kunt zien wie er voor de voordeur staat | deurspion | deurslot, deurklink, deurbel
-Gereedschap met een metalen blad en kartels om hout door te snijden | zaag | beitel, hamer, tang
+Kijkgaatje in een voordeur waardoor je van binnenuit kunt zien wie er buiten staat | deurspion | deurslot, deurklink, deurbel
+Gereedschap met een getand metalen blad waarmee je bijvoorbeeld hout kunt doorzagen | zaag | beitel, hamer, tang
 Klein papieren bakje met een geribbelde rand om één cakeje in te bakken | cupcakevormpje | steelpan, broodtrommel, eierdop
 Smalle opening tussen twee oppervlakken die net niet aansluiten | kier | voegmiddel, kozijn, drempel
 Tijdmeter waarin zand door een nauwe opening naar de onderste glazen helft loopt | zandloper | draaiknop, snelheidsmeter, balans
@@ -748,7 +748,7 @@ Lange groente met een eetbare witte schacht en platte groene bladeren | prei | a
 Oranje citrusvrucht die meestal makkelijk met de hand te pellen is en kleiner is dan een sinaasappel | mandarijn | perzik, ananas, grapefruit
 Gedroogde druif | rozijn | pruim, hazelnoot, abrikoos
 Dun buitenste laagje van een ui dat droog en papierachtig is | vlies | pit, steel, stronk
-Vloeistof van gekookte groenten waarin je bijvoorbeeld soep kunt maken | groentebouillon | appelsap, olijfolie, room
+Aftreksel van gekookte groenten dat je bijvoorbeeld als basis voor soep kunt gebruiken | groentebouillon | appelsap, olijfolie, room
 Kneedbaar mengsel van bloem en vocht waarvan je bijvoorbeeld brood bakt | deeg | puree, glazuur, stroop
 Harde buitenste laag van een gebakken brood | korst | kruim, snede, deegbal
 Het harde materiaal dat om het eiwit en de dooier zit | eierschaal | eierdopje, zaadhuid, notendop
@@ -791,16 +791,16 @@ Vakman die bijvoorbeeld meubels opnieuw met stof bekleedt | stoffeerder | dakdek
 Iemand die vaatwerk of andere voorwerpen maakt van klei en die in een oven bakt | pottenbakker | goudsmid, houtbewerker, glasblazer
 Plat rond draaiblad waarop een pottenbakker klei in vorm kan brengen | draaischijf | zeef, klem, droogrek
 Werkruimte waar een kunstenaar bijvoorbeeld schilderijen of beelden maakt | atelier | foyer, etalage, archief
-Verhoogd vlak in een winkelraam waarop artikelen voor voorbijgangers te zien zijn | etalagebodem | voorraadplank, toonbank, kassalade
+De bodem van een etalage waarop de uitgestalde artikelen staan | etalagebodem | voorraadplank, toonbank, kassalade
 Waterbak met doorzichtige wanden waarin vissen en waterplanten worden gehouden | aquarium | plantenkas, planetarium, boomhut
 Plek met rekken waar je je fiets kunt parkeren | fietsenstalling | fietsenmaker, fietspad, fietsenlift
 Baan waarop mensen met schaatsen rondjes kunnen rijden | ijsbaan | tribune, grasveld, klimmuur
 Persoon die tijdens een wedstrijd controleert of de spelers zich aan de regels houden | scheidsrechter | aanvoerder, coach, doelman
-Eerste oefening voor een inspanning waarmee je je spieren voorbereidt | opwarming | afkoeling, rustpauze, slotronde
+Lichte oefeningen die je doet om je lichaam op een grotere inspanning voor te bereiden | opwarming | afkoeling, rustpauze, slotronde
 Lijn waarover deelnemers moeten komen om bij een race de eindtijd te bepalen | finishlijn | middellijn, zijlijn, wachtstreep
 Uitsteeksel van hard materiaal onder een voetbalschoen dat grip geeft | nop | veter, zoolrand, hak
 Rond voorwerp dat je over een baan laat rollen om kegels om te gooien | bowlingbal | tennisbal, honkbal, biljartbal
-Keer dat iedereen in een spel één voor één aan de beurt is geweest | speelronde | wisselpauze, openingszet, scorelijst
+Deel van een spel waarin iedere speler één keer aan de beurt komt | speelronde | wisselpauze, openingszet, scorelijst
 Bord waarop het aantal punten of doelpunten van een wedstrijd te zien is | scorebord | spandoek, reclamebord, speelveld
 Plat rechthoekig hulpmiddel waarop je bij oefeningen op de grond kunt liggen | sportmat | discus, springtouw, wedstrijdbal
 Hoge stoel waarop een badmeester overzicht over het zwembad heeft | uitkijkstoel | ligbed, startblok, drijflijn
@@ -824,7 +824,7 @@ Draaibeweging van de aarde om haar eigen as | aardrotatie | aardbaan, maansverdu
 Gas in de lucht dat je lichaam bij het ademen nodig heeft | zuurstof | glucose, krijt, kwik
 Buiging van licht bij de overgang van lucht naar water | lichtbreking | terugslag, lichtbron, warmtegeleiding
 Apparaat dat de trilling van de grond bij een aardbeving registreert | seismograaf | windmeter, waterpas, snelheidsmeter
-Repareren door een wat ouder voorwerp weer netjes en bruikbaar te maken | opknappen | opvouwen, ophangen, wegleggen
+Een ouder voorwerp herstellen of weer netjes maken | opknappen | opvouwen, ophangen, wegleggen
 Ongepland blijven hangen op dezelfde plek zonder ergens heen te gaan | rondhangen | doorlopen, opschieten, vertrekken
 Moeilijk een beslissing kunnen nemen en heen en weer blijven denken | twijfelen | beweren, verklaren, besluiten
 Bewust iets niet vertellen terwijl het van belang is | verzwijgen | napraten, opnoemen, toegeven
@@ -840,7 +840,7 @@ Vol vrolijke verwachting of zin om ergens aan te beginnen | enthousiast | verleg
 Bang om jezelf in het gezelschap van anderen naar voren te brengen | verlegen | brutaal, zorgzaam, kieskeurig
 Klein of licht genoeg om mee te nemen | draagbaar | roestig, breekbaar, vastgeschroefd
 Zo teer dat het gemakkelijk in stukken kan vallen | breekbaar | buigzaam, wasbaar, opvouwbaar
-Geen zicht doorlatend | ondoorzichtig | doorzichtig, doorschijnend, waterdicht
+Waar je niet doorheen kunt kijken | ondoorzichtig | doorzichtig, doorschijnend, waterdicht
 Met een ruw oppervlak dat grip geeft en niet gauw glad wordt | stroef | glad, diep, rond
 Zo schaars dat je het maar zelden tegenkomt | zeldzaam | alledaags, voorspelbaar, ruim
 Zo duidelijk dat er geen uitleg nodig is | overduidelijk | dubbelzinnig, onleesbaar, voorlopig
@@ -1134,7 +1134,7 @@ Aan de kust hield de dijk het hoge ___ tegen. | water | zonlicht, zandpad, vogel
 De hond kwispelde zo hard dat zijn ___ tegen mijn been tikte. | staart | snuit, tong, vacht
 De wind blies het droge ___ van de boom over het terras. | blad | slokje, zandpad, dakraam
 Tussen de dunne takjes zag ik drie eieren in het ___. | nest | hol, web, spoor
-De kikker trok zijn lange ___ in en zette zich ermee af voor de volgende sprong. | achterpoten | voelsprieten, vleugels, snorharen
+Kort voor de sprong boog de kikker zijn lange ___. Daarna zette hij zich ermee af. | achterpoten | voelsprieten, vleugels, snorharen
 Uit de donkere wolk vielen de eerste druppels ___. | regen | licht, wind, zonneschijn
 Boven de berg verscheen na de bui een ___ in de vorm van een gekleurde boog. | regenboog | sneeuwvlok, wolkenlaag, bliksemflits
 De zon deed het ijs in het vogelbadje ___. | smelten | bevriezen, ontkiemen, stollen
@@ -1146,11 +1146,11 @@ Ik bekeek op de ___ welke straat ik moest nemen. | plattegrond | prijslijst, ver
 Bij de kassa kreeg ik een ___ waarop alle bedragen stonden. | bon | munt, folder, stempel
 Ze betaalde met een briefje van tien euro en kreeg twee euro ___ terug. | wisselgeld | korting, spaargeld, leengeld
 Door een lekke ___ kon hij niet verder fietsen. | band | bel, ketting, trapper
-Hij stak op de fiets zijn linkerarm uit om te laten zien dat hij links zou ___. | afslaan | terugtrappen, inhalen, stilstaan
+Hij stak op de fiets zijn linkerarm uit om te laten zien dat hij links zou ___. | afslaan | terugtrappen, afstappen, stilstaan
 De kapotte lantaarn ging pas weer branden toen de monteur de ___ had vervangen. | lamp | deurbel, waterkraan, vensterbank
 Bij de bagageband op het vliegveld wachtte ik tot mijn ___ voorbijkwam. | koffer | instapkaart, taxichauffeur, vluchtnummer
 In de lift drukte ik op de knop voor de bovenste ___. | verdieping | drempel, stoep, gevel
-Hij sneed de citroen doormidden en kneep het ___ boven de kom eruit. | sap | klokhuis, vruchtvlees, zaad
+Voor de limonade sneed hij een citroen doormidden en kneep hij het ___ eruit. | sap | klokhuis, steeltje, schijfje
 Ik schepte de soep met een ___ in de kommen. | soeplepel | vork, broodmes, deegschraper
 De bakker liet het deeg ___ tot het bijna twee keer zo groot was. | rijzen | invriezen, uitlekken, schiften
 De kok legde de gesneden groenten in een pan en zette die op het ___. | fornuis | vergiet, kaasmes, theeblad
@@ -1168,7 +1168,7 @@ Met een soepel ___ kon ik de omtrek van de ronde tafel meten. | meetlint | horlo
 Met een ___ klemde ze de natte sok aan de waslijn. | wasknijper | wasmand, strijkijzer, zeeppomp
 Door de smalle ___ tussen de dichte deur en de vloer kwam koude lucht naar binnen. | kier | klink, bel, verflaag
 Met de stofzuiger zoog hij alle ___ van het kleed. | kruimels | stoelen, vloertegels, boekenkasten
-Toen de kraan dicht zat hoorde ik nog steeds water ___ in de gootsteen. | druppelen | roosteren, schuren, rijpen
+Ook nadat ik de kraan had dichtgedraaid, hoorde ik nog water ___ in de gootsteen. | druppelen | roosteren, schuren, rijpen
 Bij het inpakken beschermde ik de glazen tegen stoten met een vel ___. | noppenfolie | schuurpapier, bakpapier, carbonpapier
 De fietser die als eerste over de ___ kwam won de wedstrijd. | finish | inschrijving, kleedkamer, startlijst
 Vanaf de tribune zagen we de keeper de bal met beide handen ___. | vangen | fluiten, schieten, passen
@@ -1187,7 +1187,7 @@ Omdat het buiten donker was kon ik zonder lamp de letters nauwelijks ___. | leze
 De fotograaf drukte op de knop om een ___ van het uitzicht te maken. | foto | wandeling, schetsboek, kaartspel
 Met één klik stuurde ze de e-mail naar de juiste ___. | ontvanger | afzender, bijlage, onderwerp
 Ik maakte het venster groter om de hele tabel op mijn ___ te kunnen zien. | scherm | muis, stekker, oplader
-Na het ___ tolde de munt door de lucht en viel met de kop boven op tafel. | opgooien | opmeten, afwassen, bewaren
+De scheidsrechter moest een munt ___ om te bepalen wie er mocht beginnen. | opgooien | opmeten, afwassen, bewaren
 Ik zette de reservekopie terug om het verdwenen bestand te ___. | herstellen | afdrukken, uitlenen, ondertekenen
 De presentator hield de ___ dicht bij zijn mond zodat iedereen hem kon horen. | microfoon | luidspreker, koptelefoon, mengtafel
 Omdat ik de grap zo leuk vond moest ik hardop ___. | lachen | geeuwen, niezen, fluisteren
@@ -1209,7 +1209,7 @@ Toen ik de stekker uit het stopcontact trok viel het apparaat meteen ___. | uit 
 Het tijdschrift komt eens per ___ uit en de editie van juni lag net in de winkel. | maand | uur, ochtendspits, middagpauze
 De timmerman gebruikte een ___ om te zien of de plank horizontaal lag. | waterpas | hamer, groefzaag, houtvijl
 Op de tegel zag ik het glimmende ___ van slijm dat de slak had achtergelaten. | spoor | ei, huis, blad
-Over de rivier lag een smalle ___ waarop we naar de andere oever wandelden. | brug | tunnel, steiger, vlonder
+Over de rivier lag een smalle ___ waarop we naar de andere oever wandelden. | brug | tunnel, steiger, fontein
 Mijn horloge loopt tien minuten achter dus ik moet het ___. | gelijkzetten | oppoetsen, inpakken, vastmaken
 Om de temperatuur van het water te meten gebruikte ik een ___. | thermometer | barometer, kompas, liniaal
 Ik maakte een stevige ___ in het touw zodat het bootje niet van de steiger kon afdrijven. | knoop | knip, snede, scheur
@@ -1217,14 +1217,14 @@ Ze veegde met een ___ de bladeren van het tuinpad. | bezem | harksteel, gieter, 
 Bij het zagen van de lat viel er ___ op de vloer. | zaagsel | kalksteen, folie, verf
 Met een ___ trok ze vanaf haar voorhoofd een rechte scheiding in haar natte haar. | kam | sleutelbos, spons, nagelvijl
 Voor stroom onderweg nam ik een opgeladen ___ mee voor mijn telefoon. | powerbank | verlengsnoer, stekkerdoos, wandcontactdoos
-Ik zocht bij elke losse sok de bijpassende sok en legde ze in ___. | paren | pakken, drietallen, bundels
+Ik zocht bij elke losse sok de bijpassende sok en legde ze in ___. | paren | stapels van drie, losse rijen, grote hopen
 Toen hij de lade opende rinkelden de losse ___ tegen elkaar. | sleutels | doeken, elastieken, potloden
 Door de wind draaiden de wieken van de ___. | molen | vuurtoren, sluis, schoorsteen
-Bij het rivierpontje wachten we tot de pont aan de steiger ___ en de klep laat zakken. | aanlegt | opstijgt, ontspoort, omkeert
+Bij het rivierpontje wachten we tot de pont aan de steiger ___ en de klep laat zakken. | aanlegt | opstijgt, ontspoort, wegvaart
 Met een ___ maakte ze kleine gaatjes in het papier voor de ringband. | perforator | nietmachine, papiersnijder, liniaal
 Met een ___ bepaalde hij waar het noorden lag. | kompas | zandloper, maatbeker, kalender
 Ik legde het deksel schuin op de pan zodat de ___ kon ontsnappen. | stoom | rijstkorrel, panbodem, pollepel
-Met gekleurde ___ tekenden de kinderen op de stoep en de bui spoelde alles weg. | krijtjes | stempels, potloden, knopen
+Met gekleurde ___ tekenden de kinderen op de stoep. De regen spoelde de tekeningen weg. | krijtjes | kurken, knopen, kralen
 De horlogemaker bekeek het kleine tandwiel door een ___. | loep | prisma, verrekijker, spiegel
 Bij een hoge golf sloeg het water over de ___ van de boot. | rand | kiel, schroef, kajuitvloer
 De rits bleef haken doordat er een stukje ___ van de voering tussen de tandjes zat. | stof | lucht, water, geluid
@@ -1276,18 +1276,18 @@ Die rood jas zit heerlijk. | Die rode jas zit heerlijk. | Die rode jas zitten he
 Het nieuw station heeft vier sporen. | Het nieuwe station heeft vier sporen. | De nieuwe station heeft vier sporen., Het nieuwe station hebben vier sporen., Het nieuwe station heeft vijf sporen.
 De leeg dozen staan in de gang. | De lege dozen staan in de gang. | De lege dozen staat in de gang., De legen dozen staan in de gang., De volle dozen staan in de gang.
 Een grote raam geeft veel licht. | Een groot raam geeft veel licht. | Een groot raam geven veel licht., Een groot raam geeft vele licht., Een groot raam geeft weinig licht.
-Ik hoorde het zacht gefluit van een vogel. | Ik hoorde het zachte gefluit van een vogel. | Ik hoorde de zachte gefluit van een vogel., Ik hoorden het zachte gefluit van een vogel., Ik hoorde het zachte gefluit van een buur.
+Het kapot raam liet tocht door. | Het kapotte raam liet tocht door. | De kapotte raam liet tocht door., Het kapotte raam lieten tocht door., Het kapotte raam liet regen door.
 We namen een korte pad door het bos. | We namen een kort pad door het bos. | We nam een kort pad door het bos., We namen een kort pad door de bos., We namen een lang pad door het bos.
 De smal straat loopt langs de gracht. | De smalle straat loopt langs de gracht. | De smalle straat lopen langs de gracht., Het smalle straat loopt langs de gracht., De smalle straat loopt langs het park.
 Hij houdt van vers aardbeien. | Hij houdt van verse aardbeien. | Hij houden van verse aardbeien., Hij houdt van versen aardbeien., Hij houdt van verse frambozen.
-Ze droeg een dikke vest. | Ze droeg een dik vest. | Ze droegen een dikke vest., Ze droeg een dikken vest., Ze droeg een dun vest.
+Ze droeg een zware horloge. | Ze droeg een zwaar horloge. | Ze droegen een zwaar horloge., Ze droeg een zwaars horloge., Ze droeg een licht horloge.
 Het klein bootje ligt aan de steiger. | Het kleine bootje ligt aan de steiger. | De kleine bootje ligt aan de steiger., Het kleine bootje liggen aan de steiger., Het kleine bootje ligt aan de oever.
 We blijven binnen omdat regent het hard. | We blijven binnen omdat het hard regent. | We blijven binnen omdat het hard regen., We blijven binnen omdat hard regent het., We blijven binnen omdat het hard waait.
 Ik weet dat dicht de winkel is. | Ik weet dat de winkel dicht is. | Ik weet dat de winkel dicht zijn., Ik weten dat de winkel dicht is., Ik weet dat de winkel open is.
 Ze vraagt of hier stopt de trein. | Ze vraagt of de trein hier stopt. | Ze vraagt of de trein hier stoppen., Ze vraagt of de treinen hier stoppen., Ze vraagt of de bus hier stopt.
 Hij hoopt dat komt vandaag het pakket. | Hij hoopt dat het pakket vandaag komt. | Hij hoopt dat vandaag komt het pakket., Hij hopen dat het pakket vandaag komt., Hij hoopt dat het pakket morgen komt.
 We eten zodra klaar de soep is. | We eten zodra de soep klaar is. | We eten zodra zijn de soep klaar., We eet zodra de soep klaar is., We eten zodra het brood klaar is.
-Ik blijf hier totdat de lift terug komen. | Ik blijf hier totdat de lift terugkomt. | Ik blijf hier totdat terugkomt de lift., Ik blijven hier totdat de lift terugkomt., Ik blijf hier totdat de bus terugkomt.
+Ik wacht hier totdat de lift weer open gaan. | Ik wacht hier totdat de lift weer opengaat. | Ik wacht hier totdat de lift weer opengaan., Ik wachten hier totdat de lift weer opengaat., Ik wacht hier totdat de lift weer dichtgaat.
 Ze fietst om omdat openstaat de brug. | Ze fietst om omdat de brug openstaat. | Ze fietst om omdat open de brug staat., Ze fietst om omdat de brug openstaan., Ze loopt om omdat de brug openstaat.
 Ik lees verder terwijl het water al kook. | Ik lees verder terwijl het water al kookt. | Ik lees verder terwijl al kookt het water., Ik lees verder terwijl het water al koken., Ik lees verder terwijl het water al afkoelt.
 Ze doet het raam dicht voordat weg ze gaat. | Ze doet het raam dicht voordat ze weggaat. | Ze doet het raam dicht voordat weggaat ze., Ze doet het raam dicht voordat ze weggaan., Ze doet het raam open voordat ze weggaat.
@@ -1325,7 +1325,7 @@ De bloem die op tafel stonden is geel. | De bloem die op tafel stond is geel. | 
 Wil je de dozen even optilt? | Wil je de dozen even optillen? | Wil je de dozen even opgetild?, Wil je het dozen even optillen?, Wil je de dozen even neerzetten?
 Ik kan het bord vanaf hier niet leest. | Ik kan het bord vanaf hier niet lezen. | Ik kan het bord vanaf hier niet lees., Ik kan de bord vanaf hier niet lezen., Ik kan het bord vanaf hier lezen.
 We mogen de ramen openzet. | We mogen de ramen openzetten. | We mogen de ramen opengezet., We mag de ramen openzetten., We mogen de ramen dichtdoen.
-De bewoners moeten de afvalbak buiten zet. | De bewoners moeten de afvalbak buiten zetten. | De bewoners moet de afvalbak buiten zetten., De bewoners moeten het afvalbak buiten zetten., De bewoners moeten de afvalbak binnen zetten.
+De bewoners moeten de afvalbak buiten zet. | De bewoners moeten de afvalbak buitenzetten. | De bewoners moet de afvalbak buitenzetten., De bewoners moeten het afvalbak buitenzetten., De bewoners moeten de afvalbak binnenzetten.
 Wil jij deze tas even vasthoudt? | Wil jij deze tas even vasthouden? | Wil jij deze tas even vastgehouden?, Wil jij dit tas even vasthouden?, Wil jij deze tas even neerzetten?
 Je moet de soep nog even roert. | Je moet de soep nog even roeren. | Je moet de soep nog even geroerd., Je moet het soep nog even roeren., Je moet de soep nog even opwarmen.
 Hij wil morgen langer slaapt. | Hij wil morgen langer slapen. | Hij wil morgen langer geslapen., Hij willen morgen langer slapen., Hij wil morgen korter slapen.
@@ -1392,7 +1392,7 @@ Fietsen voor een rit: bakfiets, vouwfiets, racefiets, stadsfiets
 Spullen in een badkamer: wastafel, douchekop, badmat, tandenborstel
 Handwerken met garen: breien, haken, borduren, punniken
 Vruchten van struiken: bosbes, braam, framboos, vlierbes
-Zachte vormen van regen: motregen, miezerregen, spetterbui, gespetter
+Woorden voor lichte regen: motregen, miezerregen, druilregen, gemiezer
 
 Onderdelen van een schoen: zool, tong, veter, hak
 Soorten straatverlichting: lantaarnpaal, gevelspot, grondspot, lichtmast
@@ -1402,7 +1402,7 @@ Kaartjes voor het reizen: dagkaart, retourtje, enkeltje, weekkaart
 Verblijven op vakantie: pension, vakantiehuis, jeugdherberg, strandhotel
 Groen in de straat: plantsoen, bloemenperk, groenstrook, boomspiegel
 Stemtypen in een koor: sopraan, alt, tenor, bas
-Afmetingen van een kamer: lengte, breedte, hoogte, oppervlakte
+Maten van een kamer: lengte, breedte, hoogte, oppervlakte
 
 Onderdelen van een fiets: trapas, kettingkast, snelbinder, bagagedrager
 Broodjes bij het ontbijt: pistolet, kadetje, croissant, bagel
@@ -1435,7 +1435,7 @@ Vakken over mens en samenleving: psychologie, sociologie, pedagogiek, antropolog
 Spullen voor het verpotten: potgrond, hydrokorrel, binnenpot, plantenschop
 
 Noten door het gebak: amandel, walnoot, hazelnoot, pecannoot
-Mensen op de radio: nieuwslezer, presentator, verslaggever, sidekick
+Bijdragers aan een radioprogramma: nieuwslezer, presentator, verslaggever, studiogast
 Onderdelen van een bed: matras, hoofdbord, lattenbodem, bedpoot
 Handelingen in een teksteditor: knippen, kopiëren, plakken, opslaan
 
@@ -1555,7 +1555,7 @@ Handelingen bij het schoonmaken: stofzuigen, dweilen, afstoffen, ramenlappen
 Water bij het boerenland: sloot, vaart, greppel, wetering
 
 Ruimte onder het dak: logeerzolder, vliering, bergzolder, zolderkamer
-Delen van een paddenstoel: hoed, lamellen, ring, zwamvlok
+Delen van het vruchtlichaam van een paddenstoel: hoed, lamellen, ring, steel
 Hartige lunchgerechten: tosti, uitsmijter, clubsandwich, panini
 Bij de atletiekbaan: hordes, startblok, werpring, landingsmat
 
@@ -1567,7 +1567,7 @@ Bewoners van een vijver: kikkervisje, karper, salamander, poelslak
 Gegevens over de wind: windstoot, windsnelheid, windrichting, windkracht
 Materialen voor een trui: kasjmier, katoen, mohair, acryl
 Op de speelplaats: klimrek, zandbak, glijbaan, duikelrek
-Gebak van de banketbakker: tompouce, moorkop, soezen, appelflap
+Gebak van de banketbakker: tompouce, slagroomsoes, appelflap, citroentaartje
 
 Spullen voor hardlopers: loopschoen, sporthorloge, hardloopshirt, startnummer
 Op een spoorwegstation: perronkap, spoorbord, kaartautomaat, stationsklok
@@ -1649,7 +1649,7 @@ Kanalen voor een bestelling: webwinkel, bestelapp, bestelzuil, telefoonlijn
 Uit de naaikamer: stofschaar, naaigaren, naaimachine, stofkrijt
 Op een muziekspeler: afspeellijst, volumeknop, pauzeknop, herhaalstand
 
-Onderdelen van een deur: kozijn, scharnier, klink, slotplaat
+Onderdelen van een deur: deurblad, scharnier, klink, slot
 Dieren met lange oren: ezel, haas, konijn, muildier
 Planten voor kruidenthee: citroenmelisse, pepermunt, rooibos, verbena
 Manieren om te lopen: kuieren, dribbelen, joggen, sprinten
@@ -1775,7 +1775,7 @@ Beroepen in de keuken: kok, souschef, keukenhulp, patissier
 Handelingen bij het opstaan: gapen, uitrekken, opstaan, aankleden
 
 Fietsen met ondersteuning: e-bike, e-tandem, e-bakfiets, e-vouwfiets
-Stevige stoffen voor meubels: velours, ribfluweel, meubelleer, canvas
+Bekleding voor meubels: velours, ribfluweel, meubelleer, canvas
 Schoonmaken in de keuken: ontvetten, ontkalken, afnemen, schrobben
 Zoete gerechten met appel: appelmoes, appelbeignet, appeltaart, appelcompote
 
@@ -1785,11 +1785,11 @@ Oefenen voor een dictee: spellen, overschrijven, nalezen, verbeteren
 Dieren uit het duin: zandhagedis, konijn, zandbij, duinslak
 
 Voorwerpen van een kapper: kam, haarschaar, föhn, tondeuse
-Gereedschap voor een metselaar: troffel, voegspijker, metseldraad, kuip
+Bij het metselen: troffel, voegspijker, metseldraad, speciekuip
 Verse zachte kaassoorten: ricotta, mozzarella, roomkaas, burrata
 Onderweg in heuvelachtig gebied: horizon, heuvelrug, dal, bergrug
 
-Kleding zonder lange pijpen: bermuda, hotpants, fietsbroek, korte broek
+Korte broeken voor verschillende toepassingen: bermuda, zwembroek, fietsbroek, hardloopshort
 Trekvogels in het voorjaar: ooievaar, koekoek, gierzwaluw, tjiftjaf
 Op een toetsenbord: escapetoets, pijltjestoets, enter, spatiebalk
 Gebakjes met een vulling: soes, éclair, moorkop, berlinerbol
@@ -1841,7 +1841,7 @@ Papier voor schoolwerk: werkblad, lesmap, werkboek, oefenschrift
 
 Meten in de keuken: maatbeker, weegschaal, maatkan, maatschep
 Vachtkleuren van paarden: schimmel, vos, bont, valk
-Bij het afhalen van pakketten: afhaalpunt, afhaalcode, tracknummer, klantnummer
+Bij het volgen en afhalen van pakketten: afhaalpunt, afhaalcode, zendingsnummer, bezorgstatus
 Veelgebruikte muurafwerking: latexverf, stucwerk, wandtegel, glasvlies
 
 Veelgebruikte knopen in touw: paalsteek, achtknoop, platte knoop, mastworp
@@ -1922,7 +1922,7 @@ Soorten vloer in huis: parket, laminaat, terrazzo, kurkvloer
 Op een stadskaart: straatnaam, symbool, legenda, schaalbalk
 Eigenschappen van keukenpapier: absorberend, scheurbaar, meerlaags, wegwerpbaar
 Wintersporten op sneeuw: skiën, langlaufen, snowboarden, rodelen
-Spieren in beweging: buigen, strekken, aanspannen, ontspannen
+Wat spieren kunnen doen: aanspannen, ontspannen, samentrekken, trillen
 
 Balkonplanten met bloemen: geranium, petunia, lobelia, begonia
 Duur van muzieknoten: hele noot, halve noot, kwartnoot, achtste noot
@@ -1930,7 +1930,7 @@ In een keukenlade: blikopener, knoflookpers, dunschiller, notenkraker
 Plekken in een station: perron, loket, tunnel, stationshal
 
 Lessen zonder klaslokaal: veldwerk, excursie, afstandsles, buitenles
-Broodsoorten met korrels: volkorenbrood, meergranenbol, mueslibrood, sesambrood
+Broodsoorten met granen en zaden: volkorenbrood, meergranenbol, mueslibrood, sesambrood
 Delen van een plantencel: celwand, celkern, celmembraan, vacuole
 Apparaten voor het kantoor: printer, scanner, bureautelefoon, papiershredder
 
@@ -1944,19 +1944,19 @@ Handelingen in een kas: opbinden, afharden, bestuiven, toppen
 Schakelen in een auto: koppeling, pook, vrijstand, achteruit
 Zacht licht voor binnen: nachtlampje, bedlamp, zoutlamp, theelicht
 
-Koekjes met granen: haverkoek, ontbijtkoek, mueslikoek, tarwebiscuit
+Koek met granen: haverkoek, ontbijtkoek, mueslikoek, tarwebiscuit
 Beroepen rond een woning: architect, aannemer, timmerman, makelaar
 Manieren van rustig bewegen: sluipen, slenteren, schuifelen, kuieren
 Met een naald: rijgen, stikken, zoomen, stoppen
 
-In een schoenendoos: veters, inlegzool, schoenlepel, schoenspanner
+Onderdelen en accessoires van schoenen: veter, inlegzool, schoenlepel, schoenspanner
 Open ruimten rond gebouwen: voortuin, achtertuin, binnenplaats, voorplein
 Aanwijzingen op verkeersborden: voorrang, inhaalverbod, stopverbod, omleiding
 Toppings voor een salade: crouton, pijnboompit, feta, olijf
 
 Lepels bij het koken: opscheplepel, sauslepel, schuimspaan, pollepel
 Rondes in een tennistoernooi: kwalificatie, achtste finale, kwartfinale, halve finale
-Bij buitenwater zwemmen: zwemboei, zwemtrap, zwemsteiger, zwemzone
+Bij zwemmen in open water: zwemboei, zwemtrap, zwemsteiger, zwemzone
 Boerderijdieren met hoeven: pony, geit, schaap, koe
 
 Schrijfwerk op papier: brief, verslag, gedicht, lijstje
@@ -1987,11 +1987,11 @@ Bewoners van een aquarium: guppy, neonvis, zwaarddrager, goudvis
 Vulling voor een hartige taart: geitenkaas, spinazie, spekreepjes, preiringen
 Precisiesporten met een bal: golf, bowling, snooker, bocce
 Vervoer met spierkracht: step, tandem, kano, skelter
-Bij de voordeur hangen: deurkrans, huisnummer, deurklopper, tochtgordijn
+Bij de voordeur: deurkrans, huisnummer, deurklopper, tochtgordijn
 
 Stof op de naaiplank: denim, fleece, organza, flanel
 Sappen van fruit: sinaasappelsap, appelsap, perensap, druivensap
-Delen van het middenoor: trommelvlies, aambeeld, stijgbeugel, hamer
+Trommelvlies en gehoorbeentjes: trommelvlies, aambeeld, stijgbeugel, hamer
 Bedden voor de tuin: plantbed, zaaibed, bloembed, moestuinbed
 
 Handelingen bij het sorteren: scheiden, groeperen, stapelen, rangschikken
@@ -2020,7 +2020,7 @@ Koolbladeren in de keuken: boerenkoolblad, spitskoolblad, wittekoolblad, rodekoo
 Klassieke ijsdesserts: ijstaart, ijscoupe, roomijs, sorbet
 
 Aan een horlogeband: horlogespeld, bandgaatje, gesp, bandlus
-Voorwerpen op een podium: lessenaar, microfoon, monitorspeaker, spot
+Voorwerpen op een podium: lessenaar, microfoon, podiummonitor, spot
 Zeewier op het bord: nori, zeesla, wakame, kombu
 Dieren die webben maken: kruisspin, huisspin, wielwebspin, trechterspin
 
@@ -2042,17 +2042,17 @@ Zoete sauzen voor ijs: karamelsaus, chocoladesaus, aardbeiensaus, toffeesaus
 Koel bewaren in huis: koelkast, vriezer, kelder, koelvak
 Op een rommelmarkt: kraam, koopjesbak, kleedje, prijslijst
 Spullen voor tafeltennis: batje, pingpongbal, speeltafel, pingpongnet
-Waternevel in de lucht: mistbank, grondmist, zeemist, motregen
+Soorten mist: grondmist, zeemist, stralingsmist, ijsmist
 
 Kleding in de was: shirt, slip, broek, nachthemd
 Vormen van getij: eb, vloed, springtij, doodtij
-Huisdier eten geven: voerzak, voerschep, voerbak, drinkbak
+Om een huisdier te voeren of water te geven: voerzak, voerschep, voerbak, drinkbak
 Licht regelen op school: zonwering, lichtknop, dimmer, verduistering
 
 Mechanismen met een veer: wasknijper, deurdranger, niettang, balpen
 Delen van het oog: hoornvlies, ooglens, netvlies, oogzenuw
 Op een muziekfestival: polsband, buitenpodium, festivalweide, blokkenschema
-Onderdelen van een naad: stiksel, rijggaren, naadtoeslag, zoom
+Woorden rond naden en zomen: stiksel, rijggaren, naadtoeslag, zoom
 
 Benamingen voor tuingrond: zandgrond, kleigrond, veengrond, leemgrond
 Kleine onderdelen in elektronica: diode, weerstand, transistor, condensator
@@ -2064,7 +2064,7 @@ Handgereedschap voor keramiek: mirette, lomer, snijdraad, kleispatel
 Warm op een broodje: rookworst, gehaktbal, hamburger, groenteburger
 Mensen in de kinderopvang: gastouder, oppas, groepsleider, peuterleidster
 
-In een regenbui: regendruppel, regenplas, plensbui, regenboog
+Rond een regenbui: regendruppel, regenplas, nat wegdek, regenboog
 Ontbijtgranen in een kom: muesli, granola, cornflakes, zemelen
 Mensen op een redactie: redacteur, vormgever, columnist, fotograaf
 Bijhouden van de boekhouding: inboeken, factureren, verrekenen, afschrijven
@@ -2105,7 +2105,7 @@ Op de informatiebalie: stadskaart, folderhouder, openingstijden, plattegrond
 Deegwaren met een vorm: lasagneblad, macaroni, tagliatelle, orecchiette
 
 Papieren rond je werk: loonstrook, contract, urenstaat, jaaropgave
-Krachtsport met gewichten: halter, kettlebell, dumbbell, gewichtsschijf
+Materiaal voor krachttraining: halterstang, kettlebell, halterbank, gewichtsschijf
 Naalden van een naaimachine: jeansnaald, tweelingnaald, stretchnaald, quiltnaald
 Buiten tussen de duinen: duinpan, duintop, duinpad, helmgras
 
@@ -2154,7 +2154,7 @@ Kledingtextiel van wol: loden, tweed, vilt, kamgaren
 Plekken bij een rivier: uiterwaard, krib, rivierduin, stroomdal
 Sluitingen aan een hek: grendel, schuifslot, haak, hangslot
 
-Verpakkingen van karton: eierdoos, schoendoos, fruittray, verzendkoker
+Verpakkingen van karton: eierdoos, schoendoos, fruitschaaltje, verzendkoker
 Snel van richting veranderen: zwenken, afslaan, omkeren, uitwijken
 Kaas met blauwe aders: roquefort, stilton, gorgonzola, danablu
 Spullen in de paardenstal: rosborstel, halster, hoefkrabber, strobed
@@ -2177,7 +2177,7 @@ Dingen onder een zadeldak: dakbalk, spant, gording, dakbeschot
 Onderdelen van een boodschappentas: draaglus, bodem, zijvak, naad
 Waar water wordt opgeslagen: regenton, reservoir, watertoren, waterkelder
 Tijdens het rijexamen: examinator, rijopdracht, noodstop, kijkgedrag
-Kleine voorwerpen om te tellen: fiche, telraam, telblokje, kralensnoer
+Hulpmiddelen om te tellen: fiche, telraam, telblokje, kralensnoer
 
 Broden met iets zoets: paasstol, krentenbol, rozijnenbrood, suikerbrood
 Leermiddelen bij taal: woordkaart, werkboek, woordenboek, taalschrift
@@ -2195,7 +2195,7 @@ Dingen bij de yogales: yogamat, zitkussen, deken, yogablok
 Rode groenten op tafel: radijs, rode biet, radicchio, rode paprika
 
 Hulpmiddelen bij het verven: verfroller, kwast, verfbak, afplaktape
-Voorwerpen in een aquarium: luchtpomp, waterfilter, bodemgrind, aquariumlamp
+In en rond een aquarium: luchtpomp, waterfilter, bodemgrind, aquariumlamp
 Keuzes bij een lunchzaak: dagsoep, clubsandwich, omelet, dagschotel
 Lichaamsdelen van een paard: manen, hoef, schoft, spronggewricht
 
@@ -2206,7 +2206,7 @@ Begrippen bij het vermenigvuldigen: factor, product, tafelsom, keersom
 
 Onder een naaldboom: dennenkegel, sparrenappel, naaldstrooisel, bosgrond
 Spullen uit een breimand: breinaald, wolbol, meetlint, stopnaald
-Bezigheden op het strand: zonnebaden, beachsoccer, vliegeren, pootjebaden
+Bezigheden op het strand: zonnebaden, strandvoetbal, vliegeren, pootjebaden
 Huisdieren aan het eten: knagen, likken, kauwen, schrokken
 
 Materiaal voor een tuinpad: tegels, kiezels, houtsnippers, boomschors
@@ -2215,13 +2215,13 @@ Activiteiten bij het handballen: stuiten, passen, vangen, werpen
 Hulpmiddelen bij revalidatie: looprek, kruk, oefenband, rollator
 
 Kleding van een doelman: keepersshirt, handschoen, lange sok, keepersbroek
-Reizen tussen de Wadden: veerpont, veerdam, getij, wadroute
+Reizen naar en tussen de Waddeneilanden: veerpont, veerdam, getij, wadroute
 Spullen bij een rijsttafel: rijstkom, rijstlepel, eetstokjes, sauskom
 Plantenverzorging in de zomer: begieten, sproeien, bijmesten, opbinden
 
 Tekeningen voor een woning: bouwtekening, doorsnede, gevelaanzicht, detailschets
-Aan een viool: strijkstok, snaren, stemschroef, klankkast
-Delen van de wervelkolom: halswervel, borstwervel, lendewervel, heiligbeen
+Onderdelen van een viool: toets, snaren, stemschroef, klankkast
+Delen van de wervelkolom: halswervel, borstwervel, lendenwervel, heiligbeen
 Plantendelen onder de grond: wortel, wortelstok, knol, bol
 
 Op een schoolbank: schrift, gum, potlood, boekenlegger
@@ -2240,7 +2240,7 @@ Op een weerkaart: isobaar, koufront, warmtefront, hogedrukgebied
 Onderdelen van een voet: hiel, teen, voetboog, wreef
 
 Bomen met eetbare noten: walnotenboom, tamme kastanje, amandelboom, hazelaar
-Vormen van beweegbare brug: draaibrug, ophaalbrug, hefbrug, rolbrug
+Soorten beweegbare bruggen: draaibrug, ophaalbrug, hefbrug, rolbrug
 Mensen in de keuken: chef, kok, afwasser, keukenhulp
 Handelingen bij een verkoop: prijzen, aanbieden, onderhandelen, afrekenen
 
@@ -2264,14 +2264,14 @@ Raambeslag om te sluiten: raamboom, espagnolet, raamgrendel, raamsluiting
 Spelletjes met balletjes: knikkeren, boccia, kegelspel, biljart
 Gedroogde specerijen in korrels: peperkorrel, korianderzaad, komijnzaad, mosterdzaad
 
-Verschillende broodkorsten: roggekorst, sesamkorst, maankorst, tijgerkorst
+Afwerkingen van een broodkorst: sesamzaad, maanzaad, havervlokken, tijgerpapje
 Op een autowiel: wieldop, velg, ventiel, wielbout
 Dierenvachten die warm houden: wintervacht, onderwol, dekhaar, dons
 Stadsgroen op een plein: plantenbak, leiboom, groenperkje, gevelgroen
 
 Nederlandse Waddeneilanden: Texel, Vlieland, Terschelling, Ameland
 Metalen voor constructies: staal, aluminium, gietijzer, titanium
-Witte pianotoetsen: c, d, e, f
+Notennamen van witte pianotoetsen: c, d, e, f
 Spelletjes op papier: galgje, zeeslag, sudoku, nonogram
 
 Steden in Vlaanderen: Antwerpen, Gent, Brugge, Leuven
@@ -2285,7 +2285,7 @@ Landen in Noord-Europa: Denemarken, Noorwegen, Zweden, Finland
 Materialen om te boetseren: klei, was, gips, deeg
 
 Havens in Nederland: Rotterdam, IJmuiden, Delfzijl, Harlingen
-Houten blaasinstrumenten: hobo, fagot, klarinet, dwarsfluit
+Houtblazers: hobo, fagot, klarinet, dwarsfluit
 Rijmt op acht: kracht, vracht, pracht, gracht
 Verkleinwoorden op etje: balletje, belletje, ringetje, dingetje
 
@@ -2296,7 +2296,7 @@ Blauwe kleurbenamingen: hemelsblauw, ijsblauw, kobaltblauw, staalblauw
 
 Provincies in België: Antwerpen, Limburg, Namen, Henegouwen
 Eetbare paddenstoelen: cantharel, shiitake, champignon, oesterzwam
-Krijgt ee in verleden tijd: bijten, glijden, krijgen, rijden
+ij wordt ee in de verleden tijd: bijten, glijden, krijgen, rijden
 Zitmeubels voor een werkplek: kniestoel, kruk, zadelstoel, balstoel
 
 Hoofdsteden in Europa: Parijs, Brussel, Oslo, Rome
@@ -2400,7 +2400,7 @@ Woorden met her: herdruk, herstart, herkansing, hergebruik
 Traditionele lastdieren: kameel, dromedaris, lama, ezel
 
 Oude rekenhulpmiddelen: telraam, rekenschijf, rekenliniaal, rekentabel
-Snaren op een basgitaar: e, a, d, g
+Open snaren van laag naar hoog op een viersnarige basgitaar: E, A, D, G
 Gevoelens bij onzekerheid: twijfel, onrust, spanning, bezorgdheid
 Rijmt op brein: plein, trein, klein, fijn
 
@@ -2480,7 +2480,7 @@ Begint met stam: stamgast, stamboom, stamppot, stamtafel
 Werkwoorden voor vogelgeluiden: koeren, kwaken, krassen, kwetteren
 
 Ruimtelijke vormen met ribben: kubus, prisma, piramide, balk
-Nederlandse gebakjes: tompouce, moorkop, mergpijp, appelflap
+Nederlandse gebakjes: tompouce, Bossche bol, mergpijpje, appelflap
 Tekenen met een lijn: schetsen, omlijnen, overtrekken, arceren
 Voortbewegen dicht bij de grond: kruipen, tijgeren, laagvliegen, sluipen
 
@@ -2490,7 +2490,7 @@ Rijmt op wal: bal, val, stal, knal
 Instrumenten met balg: accordeon, trekharmonica, bandoneon, concertina
 
 Eenheden uit de elektriciteitsleer: volt, ohm, ampère, watt
-Verbindingen bij houtwerk: deuvel, zwaluwstaart, penverbinding, lamel
+Houtverbindingen en hulpmiddelen ervoor: deuvel, zwaluwstaart, penverbinding, lamel
 Samenstellingen met blad: bladgoud, bladzijde, bladluis, bladmuziek
 Podiumspullen voor het hoofd: grime, masker, pruik, nepneus
 
@@ -2537,7 +2537,7 @@ Materiaal voor een werkblad: graniet, composiet, laminaat, terrazzo
 Delen van het oor: oorschelp, gehoorgang, trommelvlies, slakkenhuis
 Eetbare peulvruchten: kapucijner, kikkererwt, linze, bruine boon
 Woorden met over: overbuur, overjas, overname, overnachting
-Oude meetmaten voor lengte: el, duim, voet, vadem
+Oude lengtematen: el, duim, voet, vadem
 
 Onderdelen van het oog: iris, pupil, netvlies, hoornvlies
 Snacks uit de frituur: frikandel, kroket, bamischijf, kaassoufflé
@@ -2545,7 +2545,7 @@ Rijmt op boek: broek, hoek, doek, koek
 Noten met standaardduur: hele noot, halve noot, kwartnoot, achtste noot
 
 Organen voor de spijsvertering: maag, slokdarm, dunne darm, dikke darm
-Houwen of hakken in steen: reliëf, beeldnis, zuil, kapiteel
+Gebeeldhouwde elementen in een gebouw: reliëf, waterspuwer, zuil, kapiteel
 Woorden op baar: zichtbaar, deelbaar, houdbaar, leesbaar
 Geluiden van regen: tikken, kletteren, spatten, ruisen
 
@@ -2560,7 +2560,7 @@ Woorden met los: losgeld, losprijs, losbladig, losstaand
 Traditionele dakbedekkingen: riet, dakpan, leisteen, daklei
 
 Soorten tanden en kiezen: snijtand, hoektand, kleine kies, grote kies
-Tijdluiders voor de keuken: kookwekker, eierwekker, oventimer, zandloper
+Hulpmiddelen om de kooktijd bij te houden: kookwekker, oventimer, zandloper, stopwatch
 Rijmt op wei: klei, karwei, schilderij, brij
 In een vensterbanktuin: plantenpot, onderschotel, gieter, stekgrond
 
@@ -2697,7 +2697,7 @@ Klankfamilies in een orkest: strijkers, houtblazers, koperblazers, slagwerk
 Steden in Oost-Vlaanderen: Gent, Aalst, Ronse, Deinze
 Decoratietechnieken voor textiel: batik, tie-dye, ikat, borduren
 Woorden met school: schoolbord, schoolplein, schooltas, schoolbel
-Gevoelens bij eigen succes: trots, voldoening, zelfrespect, zelfvertrouwen
+Gevoelens bij eigen succes: trots, voldoening, opluchting, blijdschap
 
 Steden in de Kempen: Turnhout, Geel, Herentals, Mol
 Steken in een haakwerk: kettingsteek, losse, stokje, halve vaste
@@ -2717,7 +2717,7 @@ Zoete deeglekkernijen: krakeling, wafel, oliebol, donut
 Plaatsen op Terschelling: Midsland, Formerum, Lies, Hoorn
 Onderdelen van een hengel: dobber, molen, lijn, loodje
 Woorden op koop: verkoop, aankoop, miskoop, afkoop
-Schalen om af te meten: maatcilinder, maatglas, maatkan, maatfles
+Maatgerei voor vloeistoffen: maatcilinder, maatglas, maatkan, maatkolf
 
 Plaatsen op Texel: Den Burg, De Koog, Oudeschild, Oosterend
 Bij museumbeheer: depot, restaurator, inventaris, klimaatmeting
@@ -2732,7 +2732,7 @@ Spelvormen met een bal: trefbal, korfbal, lijnbal, handbal
 Kustplaatsen in Noord-Holland: Zandvoort, Callantsoog, Petten, Egmond aan Zee
 Gerechten met een bodem: quiche, pizza, vlaai, plaattaart
 Rijmt op zonneschijn: gordijn, konijn, festijn, fontein
-Met een spade graven: omspitten, uitgraven, afsteken, omscheppen
+Met een spade graven: omspitten, uitgraven, afsteken, uitdiepen
 
 Plaatsen in de Achterhoek: Aalten, Borculo, Ruurlo, Winterswijk
 Ritmes uit Brazilië: samba, bossa nova, choro, forró
@@ -2810,7 +2810,7 @@ Woorden die eindigen op gang: ingang, overgang, ondergang, zijgang
 Namen voor kleine gebakjes: madeleine, cupcake, soesje, tartelette
 
 Rivieren in Noord-Brabant: Dommel, Aa, Mark, Dintel
-Schepwerk op het strand: emmer, schop, zandvorm, schepnet
+Spullen voor zandkastelen: emmer, schepje, zandvorm, zeef
 Rijmt op negen: wegen, vegen, regen, bewegen
 Gevoelens bij een fout: spijt, schaamte, wroeging, gêne
 
@@ -2822,7 +2822,7 @@ Losse passen op ijs: overstappen, glijden, remmen, afzetten
 Op een oude landkaart: windroos, legenda, schaalstok, plaatsnaam
 Groene kruiden voor saus: basilicum, peterselie, kervel, bieslook
 Rijmt op ring: ding, ging, kring, spring
-Varianten van hoge schoenen: rijlaars, regenlaars, veterlaars, enkellaars
+Verschillende soorten laarzen: rijlaars, regenlaars, veterlaars, enkellaars
 
 Parken in Brussel: Warandepark, Jubelpark, Leopoldpark, Josaphatpark
 Op tafel bij het ontbijt: karaf, eierdop, botervloot, limonadeglas
@@ -2905,7 +2905,7 @@ Woorden met achter: achterdeur, achtertuin, achterbank, achterhoofd
 Gevoelens van groot geluk: extase, verrukking, jubel, blijdschap
 
 Veelhoeken vanaf vijf hoeken: vijfhoek, zeshoek, zevenhoek, achthoek
-Voor mengen met de hand: pollepel, spatel, garde, deegkrabber
+Voor mengen met de hand: pollepel, spatel, garde, vork
 Rijmt op mond: pond, stond, wond, gezond
 Klinkt bij een voertuig: claxon, sirene, motorgeronk, remgepiep
 
@@ -3022,7 +3022,7 @@ Deeg platter maken: uitrollen, aandrukken, pletten, platdrukken
 Activiteiten op Koningsdag: vrijmarkt, koekhappen, zaklopen, ringsteken
 Zuivere metalen uit de werkplaats: zink, nikkel, tin, aluminium
 Rijmt op droom: boom, loom, room, zoom
-Vormen van vindplaatsen: kuil, greppel, sleuf, put
+Uitgegraven vormen in de grond: kuil, greppel, sleuf, put
 
 Bij een carnavalsoptocht: confetti, nar, praalwagen, optochtlied
 Granen van de akker: tarwe, rogge, haver, gerst
@@ -3114,7 +3114,7 @@ Afwerking voor keramiek: glazuur, engobe, slib, pigment
 Rijmt op dans: kans, lans, krans, glans
 Werktuigen met een steel: hamer, pikhouweel, schop, schoffel
 
-In de opstelling van bowling: kegel, bowlingbal, aanloop, goot
+Bij een bowlingbaan: kegel, bowlingbal, aanloop, goot
 Soorten korrelige zoetmakers: kristalsuiker, rietsuiker, palmsuiker, poedersuiker
 Woorden met speel: speelplaats, speeldoos, speelkaart, speeltuin
 Geluiden bij onweer: gerommel, gedonder, geknetter, gekletter
@@ -3159,7 +3159,7 @@ Begrippen rond een zwerm: bijenkoningin, werkster, dar, zwermcel
 Woorden met tafel: tafelkleed, tafelmes, tafelpoot, tafelzout
 Manieren om te gaan zitten: neerploffen, plaatsnemen, neerstrijken, gaan zitten
 
-Traditioneel koel bewaren: ijskast, ijskelder, kelderraam, voorraadkelder
+Traditionele manieren om eten koel te bewaren: ijskast, ijskelder, voorraadkelder, kelderkast
 Bij een partijtje badminton: shuttle, racket, net, servicelijn
 Rijmt op zacht: vacht, kracht, nacht, pracht
 Gevoelens als iets tegenvalt: ontgoocheling, teleurstelling, desillusie, frustratie
@@ -3167,7 +3167,7 @@ Gevoelens als iets tegenvalt: ontgoocheling, teleurstelling, desillusie, frustra
 Blauwdrukken en vroege foto's: cyanotypie, daguerreotypie, tintype, calotypie
 Bescherming tijdens het klussen: stofmasker, spatbril, werkhandschoen, oordop
 Woorden met lijn: lijnbus, lijnvlucht, lijnzaad, lijntekening
-Bij het rollen van deeg: deegroller, werkmat, bloemstrooier, uitsteekvorm
+Bij het uitrollen en uitsteken van deeg: deegroller, werkmat, bloemstrooier, uitsteekvorm
 
 Houten speelgoed op wielen: loopfiets, loopwagen, trekauto, duwkar
 Gevoelens bij een compliment: trots, blijdschap, voldoening, verlegenheid
@@ -3399,7 +3399,7 @@ Onder de stoel / vond ik / een knoop van mijn jas.
 Wij zijn / gisteren met de trein / naar zee gegaan.
 De bel / van mijn fiets / doet het weer.
 Toen ik naar buiten keek, / zat er / een merel / op het hek / te zingen. || Toen ik naar buiten keek, / zat er / op het hek / een merel / te zingen.
-De oude klok / slaat nog altijd / om het hele uur.
+De oude klok / slaat nog altijd / op het hele uur.
 Een vriendin / heeft me geleerd / hoe ik zelf brood bak.
 Hij wilde weten / of de bus / hier op zondag stopt.
 De eerste appels / die van de boom vielen, / zaten vol deukjes.
@@ -3408,7 +3408,7 @@ Ze kon zich / de titel / van het boek / niet herinneren.
 Met die wind / is het / lastig / om rechtdoor / te fietsen.
 Tijdens de pauze / deelden we / de laatste mandarijn.
 Bij de kassa / bleek dat / ik mijn tas was vergeten.
-De kat bleef / voor de kast / zitten / tot iemand / de deur opendeed.
+De kat bleef / voor de kast / zitten / tot iemand / de deur opendeed. || De kat bleef / zitten / voor de kast / tot iemand / de deur opendeed.
 Ook zonder recept / kan hij / lekkere tomatensoep maken.
 Terwijl ik de tafel dekte, / sneed Noor / het brood in plakken.
 Een fietser / wees ons / de weg naar het pontje.
@@ -3541,7 +3541,7 @@ Klein voertuig dat je met pedalen voortbeweegt | fiets | viets, fietz, fiez
 Vervoermiddel dat langs rails door de stad rijdt | tram | tramm, tramb, trram
 Korte reis die je maakt om een plek te bekijken | excursie | exkursie, excurrsie, excurssie
 Plek waar vliegtuigen opstijgen en landen | luchthaven | lugthaven, lucht haven, luchthaaven
-Grote loods waarin vliegtuigen gestald worden | hangar | hangaar, hanger, hanggar
+Grote loods waarin vliegtuigen gestald worden | hangar | hangarre, hanger, hanggar
 Spullen die je op reis in tassen en koffers meeneemt | bagage | bagagee, bagaazje, bagagge
 Trap waarmee je vanaf buiten in een vliegtuig stapt | vliegtuigtrap | vliegtuig trap, vliegtuichtrap, vliegtuigtrapp
 Weg die je volgt om je bestemming te bereiken | route | roete, routte, roette
@@ -3566,7 +3566,7 @@ Afzonderlijke uitgave van een boek of tijdschrift | editie | edittie, edisie, ed
 Korte tekst onder een afbeelding | bijschrift | beischrift, bijschrijft, bijschrifd
 Inleidende tekst vóór het eerste hoofdstuk van een boek | voorwoord | voor woort, voor woord, voorwoort
 Uitnodiging | invitatie | inviteatie, inventatie, invietatie
-Streepje om een woorddeel aan te geven dat tussen twee regels wordt afgebroken | afbreekteken | afbreek teken, afbreektekken, afbreektéken
+Streepje dat aan het einde van een regel staat als het woord op de volgende regel verdergaat | afbreekteken | afbreek teken, afbreektekken, afbreektéken
 Hulpmiddel in de vorm van een lijst om klusjes af te vinken | checklist | checlist, cheklist, check list
 Kopie die je gebruikt om bestanden terug te zetten | reservekopie | rezervekopie, reservekoppië, reserve kopie
 Machine die tekst of foto's op papier afdrukt | printer | printter, prienter, prinnter
@@ -3596,7 +3596,7 @@ Waarschijnlijk | vermoedelijk | vermoeddelijk, vermoedeleik, vermoedelijck
 Op hetzelfde moment | gelijktijdig | geleiktijdig, gelijktijdich, gelijktijdeg
 Het liefst | bij voorkeur | bij voorkuur, bijvoorkeur, bei voorkeur
 Met opzet langer laten duren | rekken | recken, reken, reckken
-Langs de kortst mogelijke weg | rechtstreeks | rechstreeks, rechtstreex, regtstreeks
+Zonder omweg of tussenstop | rechtstreeks | rechstreeks, rechtstreex, regtstreeks
 ''',
   'sprint': r'''
 # Bij de ingang van de buurttuin staat een kastje met zaden. Vandaag liggen er zakjes met radijszaad in en op het deurtje hangt een kaartje met de zaaitijd.
@@ -3982,7 +3982,7 @@ beroemd, befaamd
 bescheiden, nederig
 beslissen, besluiten
 bespreken, doornemen
-bestellen, orderen
+bestellen, een order plaatsen
 bestuderen, onderzoeken
 bevestigen, beamen
 bestuurder, chauffeur
@@ -4003,7 +4003,7 @@ buitengewoon, uitzonderlijk
 cadeau, geschenk
 checken, nakijken
 controle, inspectie
-dagelijks, alledaags
+dagelijks, elke dag
 dapper, moedig
 deelnemen, meedoen
 dennenappel, dennenkegel
@@ -4053,7 +4053,7 @@ grap, geintje
 griezelig, eng
 grootmoeder, oma
 grootvader, opa
-haasten, voortmaken
+zich haasten, voortmaken
 handig, behendig
 hartelijk, joviaal
 hachelijk, riskant

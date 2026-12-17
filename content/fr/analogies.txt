@@ -3,7 +3,7 @@ poussin : poule :: caneton : ? | cane | dinde, pintade, perdrix
 renard : terrier :: abeille domestique : ? | ruche | toile, étable, volière
 mouton : bêler :: cheval : ? | hennir | grogner, miauler, coasser
 sanglier : groin :: chien : ? | truffe | griffe, babine, coussinet
-poisson : nageoire :: libellule : ? | aile | antenne, abdomen, patte
+poisson en pleine nage : nageoire caudale :: libellule en vol : ? | aile | antenne, abdomen, patte
 renard : renarde :: cerf : ? | biche | faon, chèvre, jument
 chêne : gland :: noisetier : ? | noisette | noix, châtaigne, amande
 châtaigne : bogue :: petit pois : ? | cosse | noyau, calice, pépin
@@ -39,7 +39,7 @@ patineur : glisser :: rameur : ? | ramer | pédaler, courir, plonger
 visiteur d’un musée : billet d’entrée :: voyageur du métro : ? | titre de transport | ticket de caisse, carte de fidélité, carte postale
 clignotant : signaler un changement de direction :: feu stop : ? | signaler un freinage | éclairer la plaque, indiquer une marche arrière, marquer une priorité
 guitare : cordes :: trompette : ? | pistons | anche, archet, soufflet
-violon : archet :: tambour : ? | baguettes | pédales, touches, coulisse
+violon : archet :: tambour : ? | baguettes | anches, touches, coulisse
 partition : notes :: carte routière : ? | routes | horaires, titres, chapitres
 théâtre : comédien :: cirque : ? | acrobate | documentaliste, cadreur, huissier
 photographie : photographe :: sculpture : ? | sculpteur | chanteur, relieur, danseur
@@ -79,13 +79,13 @@ source : début du cours d’eau :: embouchure : ? | fin du cours d’eau | vers
 grêle : grêlon :: neige : ? | flocon | goutte, cristal de sel, glaçon de gouttière
 éclair : lumière :: tonnerre : ? | bruit | odeur, couleur, reflet
 football : ballon :: hockey sur glace : ? | palet | dé, frisbee, bouchon
-tennis : raquette :: aviron : ? | rame | pelle, canne, bâton de ski
+tennis : raquette :: aviron : ? | rame | pagaie double, canne à pêche, bâton de ski
 piscine : natation :: patinoire : ? | patinage | ski alpin, plongée, escalade
 basket-ball : panier :: tir à l’arc : ? | cible | filet de tennis, plot, ligne de touche
-rugby : ovale :: pétanque : ? | sphérique | cubique, conique, cylindrique
+ballon de rugby : ovale :: boule de pétanque : ? | sphérique | cubique, conique, cylindrique
 marathon : course à pied :: régate : ? | course de bateaux | course de vélos, course de chevaux, course de voitures
 judo : tatami :: escrime : ? | piste | terrain en terre battue, bassin, patinoire
-surf : planche :: luge : ? | traîneau | kayak, raquettes de neige, vélo
+surf : planche :: luge : ? | traîneau | kayak, raquettes à neige, vélo
 escalade : chaussons :: danse classique sur pointes : ? | pointes | bottes, palmes, sandales
 gardien de but : arrêter les tirs :: arbitre au football : ? | faire respecter les règles | remplacer un joueur, ramasser les ballons, marquer des buts
 oreille : boucle d’oreille :: poignet : ? | bracelet | collier, broche, ceinture

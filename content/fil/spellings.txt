@@ -11,7 +11,7 @@ Patunay na nakapagbayad na sa binili | resibo | resebo, risibo, recebo
 Lalagyan ng liham na gawa sa papel | sobre | sorbe, sobbre, sobrre
 Silid na mahihiraman ng aklat | aklatan | aklattan, alkalatan, aklatna
 Gusaling pinag-iimbakan ng maraming gamit | bodega | budega, bodiga, bodgea
-Bukas na lugar kung saan namimili ng sariwang pagkain | palengke | palenke, palingke, palegnke
+Lugar na maraming puwestong nagtitinda ng sariwang pagkain | palengke | palengkie, palingke, palegnke
 Malalim na sisidlang may hawakan na ginagamit sa pagluluto | kaserola | kasirola, kaserula, kaserloa
 Sisidlang ginagamit sa pagpapakulo ng tubig | takure | takrue, takore, takkure
 Maliit na panalok ng tubig na may hawakan | tabo | tabbo, taobbo, taabo
@@ -32,7 +32,7 @@ Maliit na sisidlang bahagi ng pantalon | bulsa | bulsah, bullsa, bulas
 Kabit na ipinapasok sa butas para isara ang polo | butones | butonnez, butoens, butonis
 Panakip sa kamay na may puwang para sa bawat daliri | guwantes | guwantez, guwanets, guwantis
 Damit na pang-itaas na may butones at kuwelyo | polo | pohlo, poolo, poloo
-Parisukat na telang itinatali sa ulo bilang panakip | bandana | bandanaa, badnana, bandanna
+Parisukat na telang itinatali sa ulo bilang panakip | bandana | bandanaa, badnana, bannada
 Palamuting isinusuot sa tainga | hikaw | hikaww, hikwa, hikkaw
 Palamuting isinusuot sa leeg | kuwintas | kuwintaz, kuwintsa, kuwtinas
 Palamuting isinusuot sa daliri | singsing | singsnig, singsinng, singsgin
@@ -65,7 +65,7 @@ Patak na namumuo sa malamig na damo sa umaga | hamog | hamug, hamogg, hamgo
 Kislap mula sa ulap na kadalasang may kasunod na kulog | kidlat | kedlat, kidalt, kidllat
 Dagundong na maririnig kapag kumidlat | kulog | kolog, kulogg, kulgo
 Makulay na arkong nakikita sa kalangitan pagkatapos umulan | bahaghari | bahagharri, bahagahri, bahgahari
-Larawang madilim na nabubuo kapag naharangan ang liwanag | anino | anenu, annino, aninno
+Madilim na hugis na nabubuo kapag naharangan ang liwanag | anino | anenu, annino, aninno
 Liwanag na nagmumula sa araw at tumatama sa isang lugar | sinag | sinnag, sinagg, singag
 Tunog na karaniwang ginagawa ng ibon | huni | honee, hone, huin
 Tunog ng hangin na pinadaan sa halos nakatikom na labi | sipol | sepol, sippol, siplo
@@ -83,7 +83,7 @@ Malalim na lungkot | lumbay | lombay, lumbayy, lumaby
 Pansamantalang paghinto sa gawain para makabawi ng lakas | pahinga | pahenga, pahigna, pahingaa
 Lugar na napagkasunduang pagkikitaan | tagpuan | tagpaun, tagpuann, tagpuaan
 Bahaging madaraanan sa ibabaw ng ilog para makatawid | tulay | tullay, tulayy, tualy
-Nakausling gilid ng kalsada para sa mga naglalakad | bangketa | bangkita, bangekta, bangketaa
+Daanan sa gilid ng kalsada na nakalaan sa mga naglalakad | bangketa | bangkita, bangekta, bangketaa
 Daanan sa loob ng gusali na nagdurugtong sa mga silid | pasilyo | pasillio, pasiylo, pasilyu
 Lugar na dinadaungan ng mga barko | pantalan | pantallan, pantaaln, pantalann
 Patag na lugar na tinatayuan ng mga nagtatanghal | entablado | intablado, entabaldo, entabladdo
@@ -107,4 +107,4 @@ Papel o kard na patunay na maaari nang pumasok o sumakay | tiket | teket, tikett
 Inuming karaniwang ginagawa sa pagbabad ng pinatuyong dahon sa mainit na tubig | tsaa | tsaah, tzaa, tsaea
 Pinatamis na pagkaing gawa sa kakaw | tsokolate | tsokolati, tsokloate, tsokollate
 Maliliit na butil na ipinangpapatamis sa inumin | asukal | asokal, asukall, asukla
-Manipis na salaming tumutulong na palakihin ang anyo ng maliliit na bagay | lente | lenti, leente, lentte
+Piraso ng salamin o plastik na nagpapalihis sa liwanag at maaaring magpalaki ng nakikitang anyo | lente | lenti, leente, lentte

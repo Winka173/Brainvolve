@@ -1,4 +1,4 @@
-Costruzione circolare usata per spettacoli nell'antichità | anfiteatro | anfitteatro, amfiteatro, anfiteadro
+Edificio circolare od ovale usato per spettacoli nell'antichità | anfiteatro | anfitteatro, amfiteatro, anfiteadro
 Corso d'acqua stretto e poco profondo | ruscello | ruscelo, rusciello, russcello
 Sguardo dato in fretta | occhiata | ochiata, occhiatta, occiata
 Superficie interna che chiude una stanza in alto | soffitto | sofito, soffito, sofitto
@@ -7,7 +7,7 @@ Chi appartiene alla stessa città di un'altra persona | concittadino | concitadi
 Espressione di approvazione per un risultato | complimento | conplimento, complimmento, complimeto
 Pioggia intensa e improvvisa | acquazzone | aquazzone, acquazone, acquazzzone
 Insieme delle conoscenze acquisite con la pratica | esperienza | esperiensa, esperrienza, esperienzia
-Reazione di piacere per qualcosa che succede | soddisfazione | sodisfazione, soddissfazione, soddisfazzione
+Reazione di piacere per qualcosa che succede | soddisfazione | soddifazione, soddissfazione, soddisfazzione
 Giornale pubblicato ogni giorno | quotidiano | cuotidiano, quottidiano, quotiddiano
 Insieme degli oggetti che si portano in viaggio | bagaglio | bagalio, baggaglio, bagallio
 Vivace desiderio di conoscere | curiosità | curiosita, curiositá, curriosità
@@ -21,10 +21,10 @@ Attrezzo con denti allineati per raccogliere foglie secche | rastrello | rastrel
 Strumento per misurare la temperatura | termometro | termmometro, termonetro, termommetro
 Locale sotto il livello della strada | scantinato | scantinnato, scanttinato, scanttinnato
 Apertura nel muro per far entrare luce | finestra | finesstra, finestrra, finnestra
-Piccola costruzione per riparare gli uccelli domestici | pollaio | polaio, pollaglio, pollaijo
+Ricovero per galline e polli | pollaio | polaio, pollaglio, pollaijo
 Ritrovo organizzato in una data e a un'ora fissate | appuntamento | apuntamento, appuntamentto, appunttamento
-Spazio sopraelevato sotto il tetto | soffitta | sofitta, soffita, sofita
-Prima di ogni altra cosa | soprattutto | sopratutto, sopprattutto, soprattuto
+Locale ricavato sotto il tetto di un edificio | soffitta | sofitta, soffita, sofita
+Prima di ogni altra cosa | soprattutto | soppratutto, sopprattutto, soprattuto
 Piano con bordi rialzati per portare piatti e bicchieri | vassoio | vasoio, vassoglio, vassioio
 Striscia che si porta in vita per tenere su i pantaloni | cintura | cinntura, cinturra, cinttura
 Grande recipiente d'acqua per allevare pesci | acquario | aquario, accquario, acquarrio
@@ -63,7 +63,7 @@ Ridurre in pezzetti un biscotto | sbriciolare | sbricciolare, sbrichiolare, sbri
 Girare per vedere posti diversi | viaggiare | viagiare, viaggiarre, viagggiare
 Raccogliere i frutti maturi a mano | cogliere | coliere, coglere, coggliere
 Togliere la polvere con una scopa | spazzare | spazare, spazzzare, spazzarre
-Rendere diritto un foglio spiegazzato | appiattire | apiattire, appiatire, apiatire
+Rendere piatto un foglio stropicciato | appiattire | apiattire, appiatire, apiatire
 Sentire il sapore per provarlo | assaggiare | asaggiare, assagiare, asagiare
 Coprire le parti scolorite passando di nuovo il colore | ritoccare | ritocare, rittoccare, ritocchare
 Accennare un motivo cantandolo tra sé a bassa voce | canticchiare | cantichiare, canticciare, cantticchiare
@@ -74,7 +74,7 @@ Riempire d'aria un palloncino | gonfiare | gommfiare, gomfiare, gonffiare
 Portare con sé fino alla destinazione | accompagnare | acompagnare, accompaniare, acconpagnare
 Recuperare le forze dopo una fatica | riprendersi | riprenderrsi, ripprenderrsi, ripprendersi
 Ripiegare un foglio su se stesso | piegare | pieggare, piegarre, pieghare
-Aggiustare un buco con ago e filo | rammendare | ramendare, rammenddare, rammendarre
+Riparare con ago e filo un buco in un tessuto | rammendare | ramendare, rammenddare, rammendarre
 Disporre due elementi in modo che formino una croce | incrociare | incrocciare, incrochiare, inccrociare
 Rompere le zolle ancora dure con un attrezzo da giardino | zappare | zapare, zzappare, zapparre
 Dare acqua alle piante con una brocca | annaffiare | anaffiare, annafiare, annaffiarre
@@ -90,7 +90,7 @@ Circostanza favorevole che permette di fare qualcosa | occasione | ocasione, occ
 Singolo chicco di un grappolo d'uva | acino | accino, achino, asino
 Ramo di studio che tratta numeri e forme | matematica | mattematica, matemattica, matemmatica
 Luogo dove si allenano i ginnasti | palestra | pallestra, palesstra, palesdra
-Arbusto con fiori vistosi da cui si raccolgono le rose | rosaio | rossaio, rosaglio, rosaijo
+Arbusto spinoso che produce rose | rosaio | rossaio, rosaglio, rosaijo
 Breve motivo musicale che apre una trasmissione | sigla | siggla, sighla, sgila
 Utensile per estrarre tappi di sughero | cavatappi | cavatapi, cavatapppi, cavattappi
 Cucchiaio grande per distribuire la minestra | mestolo | messtolo, mestollo, meztolo
@@ -100,7 +100,7 @@ Grande tenda che si apre e si chiude sul palcoscenico | sipario | siparrio, sipp
 Valore espresso come proporzione su cento | percentuale | percentualle, persentuale, perchentuale
 Persona che abita nella casa lì accanto | vicino | viccino, vichino, vizzino
 Edificio di montagna dove gli escursionisti possono fermarsi a riposare | rifugio | rifuggio, riffugio, riffuggio
-Prolungamento orizzontale di una finestra nella parte bassa | davanzale | davansale, davvanzale, davanzalle
+Ripiano orizzontale alla base di una finestra | davanzale | davansale, davvanzale, davanzalle
 Spiraglio lungo e stretto in una superficie | fessura | fesura, fessurra, fesssura
 Monumento che spruzza acqua in una piazza | fontana | fonttana, fonttanna, fontanna
 Volume con pagine in cui si conservano le fotografie | album | allbum, albbum, alboom

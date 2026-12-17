@@ -5,7 +5,7 @@ Malagkit na likidong lumalabas sa hiwa sa ilang puno | dagta | hamog, buhangin, 
 Murang bahagi ng halaman na bagong sumusulpot at magiging dahon o sanga | usbong | himaymay, dagta, tinik
 Tuyong bahagi ng palay na inaalis para makuha ang bigas | ipa | dayami, talbos, mumo
 Maliliit na pirasong nalalaglag sa tinapay o biskwit | mumo | sapal, latak, abo
-Nahuhuling namuong laman sa ilalim ng tasang pinag-inuman ng kape | latak | bula, sabaw, singaw
+Mga butil na naiwan sa ilalim ng tasang pinag-inuman ng kape | latak | bula, sabaw, singaw
 Katas na malapot at matamis na iniimbak ng mga bubuyog | pulot | asin, suka, sabaw
 Pinong pulbos na natitira matapos masunog ang kahoy | abo | hiyas, palay, talbos
 Matigas at matulis na bahaging tumutubo sa sanga o dahon ng ilang halaman | tinik | talulot, tabon, tangkay
@@ -33,29 +33,29 @@ Gamit na ipinanghaharang sa mga butil habang pinalulusot ang likido | salaan | s
 Malalim na kutsarang may mahabang hawakan para kumuha ng sabaw | sandok | kutsarita, tinidor, platito
 Kagamitan na karaniwang kahoy kung saan ipinapatong at hinihiwa ang mga sangkap | sangkalan | tabo, palayok, palanggana
 Matulis na kasangkapang may butas para sa sinulid na ginagamit sa pagtahi | karayom | pako, gunting, sipit
-Manipis na hiblang ginagamit sa pananahi | sinulid | karayom, butones, zipper
+Manipis na hiblang ginagamit sa pananahi | sinulid | karayom, butones, siper
 Maliit na piyesang ipinapasok sa butas ng damit para magsara ito | butones | sintas, bulsa, kuwelyo
 Bahagi ng damit na tumatakip sa braso | manggas | laylayan, bulsa, kuwelyo
 Pinakagilid sa ibabang bahagi ng damit kung saan karaniwang nakatupi at natahi ang tela | laylayan | butones, kuwelyo, manggas
 Bahagi ng damit na nakapalibot sa leeg | kuwelyo | manggas, laylayan, siper
-Taling isinusuot sa mga butas ng sapatos para sumikip ang kapit nito | sintas | suwelas, medyas, takong
+Taling ipinapasok sa mga butas ng sapatos para sumikip ang kapit nito | sintas | suwelas, medyas, takong
 Bahagi sa ilalim ng sapatos na dumidikit sa lupa kapag naglalakad | suwelas | sintas, dila, tahi
 Maliit na bag na ginagamit sa pag-iingat ng pera at mga kard | pitaka | banga, paminggalan, platito
-Lalagyang papel ng liham na karaniwang sinasarhan bago ipadala | sobre | kuwaderno, polder, resibo
-Papel na patunay na nabayaran ang isang binili | resibo | menu, tiket, kuwenta
+Lalagyang papel ng liham na karaniwang sinasarhan bago ipadala | sobre | kuwaderno, talaksan, resibo
+Papel na patunay na nabayaran ang isang binili | resibo | talaan ng putahe, tiket, kuwenta
 Talaang nagpapakita ng mga araw at buwan ng taon | kalendaryo | iskedyul, mapa, liham
 Larawang nagpapakita kung saan matatagpuan ang mga lugar at daan | mapa | selyo, kuwadro, salamin
 Kasangkapang may karayom na tumuturo sa hilaga para matukoy ang direksiyon | kompas | termometro, orasan, timbangan
 Instrumentong sumusukat sa temperatura | termometro | kompas, mikroskopyo, teleskopyo
 Kasangkapang ginagamit para malaman ang bigat ng isang bagay | timbangan | salaan, talahanayan, kalendaryo
 Kasangkapang may talim na puno ng ngipin na pampamutol ng kahoy | lagari | martilyo, bareta, liyabe
-Kasangkapang ipinampupukpok ng pako sa kahoy | martilyo | lagari, pait, plays
+Kasangkapang ipinampupukpok ng pako sa kahoy | martilyo | lagari, pait, sipit
 Kasangkapang karaniwang may patag at matalim na dulo para umukit sa kahoy | pait | sipit, liha, metro
 Magaspang na papel na ipinangkikinis sa ibabaw ng kahoy | liha | karton, sobre, pulbos
 Piraso ng metal na may ulo at matulis na dulong ibinabaon sa kahoy sa pamamagitan ng pagpukpok | pako | turnilyo, sipit, bisagra
 Piyesang nakakabit sa gilid ng pinto at hamba para makabukas at makasara ang pinto | bisagra | kandado, susi, pasamano
 Kandadong naisasabit at may piyesang hugis titik U na binubuksan gamit ang susi o kumbinasyon | padlak | bisagra, tansan, trangka
-Maliit na metal na takip na karaniwang binubuksan sa pamamagitan ng pagsikwat mula sa bote | tansan | pasador, palamuti, tubog
+Maliit na takip na metal na karaniwang inaalis sa bote sa pamamagitan ng pagsikwat | tansan | pasador, palamuti, tubog
 Piraso ng basag na salamin na maaaring makahiwa | bubog | graba, bula, balahibo
 Mga maliliit na batong karaniwang inihahalo sa semento at buhangin | graba | ipa, tisa, buhangin
 Mapulang kayumangging patong na nabubuo kapag matagal na nababasa o nalalantad sa halumigmig ang bakal | kalawang | uling, latak, mantsa ng langis
@@ -73,7 +73,7 @@ Tunog na nagagawa kapag pinadaan ang hangin sa bahagyang nakatikom na labi | sip
 Tunog ng bagay na nahulog at tumama sa matigas na ibabaw | lagapak | bulong, himig, huni
 Pagkakasunod-sunod ng mga tono na bumubuo sa tunog na naaawit o natutugtog | himig | indak, kilos, bulalas
 Pagkilos o paghakbang ng katawan kasabay ng tugtog | indak | hikab, hingal, titig
-Mahaba at tuwirang pagtingin nang halos hindi inaalis ang mata | titig | kindat, kisap, sulyap
+Matagal at tuwirang pagtingin sa iisang bagay | titig | kindat, kisap, sulyap
 Mabilis na pagtingin bago muling ibaling ang mga mata | sulyap | titig, kindat, hikbi
 Sandaling pagpikit ng isang mata bilang hudyat | kindat | hikab, sulyap, bulong
 Pagbuka ng bibig nang malaki at malalim na paghinga na karaniwan kapag inaantok | hikab | hikbi, hilik, tawa
@@ -90,7 +90,7 @@ Pagkawala ng katiyakan kung alin sa mga pagpipilian ang dapat sundin | pag-aalin
 Pansamantalang paghinto sa gawain para makabawi ng lakas | pahinga | gawain, pasok, paglalakbay
 Napagkasunduang oras at lugar ng pagkikita | tipanan | bilihan, sakayan, pamamasyal
 Mabilis o malalim na paghinga matapos mapagod sa pagtakbo | hingal | hikab, hilik, huni
-Bawat isa sa magkakapantay na tuntungan ng hagdan | baitang | tarangkahan, pasimano, landas
+Bawat tuntungan sa pag-akyat o pagbaba sa hagdan | baitang | tarangkahan, pasimano, landas
 Madadaanan na idinisenyo para makatawid sa ibabaw ng tubig o daan | tulay | bakod, hagdan, bintana
 Makitid na daan na karaniwang nilalakaran sa gubat o bukid | landas | bukirin, paanan, pader
 Lugar na pinaghihintuan para makasakay o makababa ng pampasaherong sasakyan | hintuan | pamilihan, imbakan, tanggapan

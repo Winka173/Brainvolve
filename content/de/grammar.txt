@@ -1,4 +1,4 @@
-Ich warte auf der Bus. | Ich warte auf den Bus. | Ich warte auf dem Bus., Ich warte auf des Bus., Ich warte auf die Bus.
+Ich warte auf der Bus. | Ich warte auf den Bus. | Ich warte auf den Busses., Ich warte auf des Bus., Ich warte auf die Bus.
 Sie hilft ihren Nachbarin beim Tragen. | Sie hilft ihrer Nachbarin beim Tragen. | Sie hilft ihre Nachbarin beim Tragen., Sie hilft ihrem Nachbarin beim Tragen., Sie hilft ihrer Nachbarin beim Auspacken.
 Morgen besuchen wir dem Zoo. | Morgen besuchen wir den Zoo. | Morgen besuchen wir des Zoos., Morgen besuchen wir der Zoo., Morgen besuchen wir das Museum.
 Die Schlüssel liegen auf den Tisch. | Die Schlüssel liegen auf dem Tisch. | Die Schlüssel liegen auf die Tisch., Die Schlüssel liegen auf des Tisch., Die Schlüssel liegen unter dem Tisch.
@@ -96,8 +96,8 @@ Wir haben keine warmes Zimmer frei. | Wir haben kein warmes Zimmer frei. | Wir h
 Findet dem Hund seinen Ball nicht wieder? | Findet der Hund seinen Ball nicht wieder? | Findet der Hund seinen Ball nicht wiederst?, Findet des Hundes seinen Ball nicht wieder?, Findet der Hund seinen Knochen nicht wieder?
 Heute fährt keine Zug zum Flughafen. | Heute fährt kein Zug zum Flughafen. | Heute fährt keinem Zug zum Flughafen., Heute fährt keinen Zug zum Flughafen., Heute fährt ein Zug zum Flughafen.
 Außer mich wusste niemand die Antwort. | Außer mir wusste niemand die Antwort. | Außer meine wusste niemand die Antwort., Außer meines wusste niemand die Antwort., Außer dir wusste niemand die Antwort.
-Ich kenne keiner der abgebildeten Personen. | Ich kenne keine der abgebildeten Personen. | Ich kenne keinem der abgebildeten Personen., Ich kenne keines der abgebildeten Personen., Ich kenne alle der abgebildeten Personen.
-Du hast noch nicht der Knopf gefunden. | Du hast noch nicht den Knopf gefunden. | Du hast noch nicht dem Knopf gefunden., Du hast noch nicht des Knopf gefunden., Du hast den Knopf schon gefunden.
+Ich kenne keiner der abgebildeten Personen. | Ich kenne keine der abgebildeten Personen. | Ich kenne keinem der abgebildeten Personen., Ich kenne keines der abgebildeten Personen., Ich kenne alle abgebildeten Personen.
+Du hast der Knopf noch nicht gefunden. | Du hast den Knopf noch nicht gefunden. | Du hast dem Knopf noch nicht gefunden., Du hast des Knopf noch nicht gefunden., Du hast den Knopf schon gefunden.
 Der Griff des Koffer ist locker. | Der Griff des Koffers ist locker. | Der Griff des Koffern ist locker., Der Griff des Kofferen ist locker., Der Griff des Koffers ist fest.
 Aufgrund ein Missverständnisses kam ich zu früh. | Aufgrund eines Missverständnisses kam ich zu früh. | Aufgrund einem Missverständnisses kam ich zu früh., Aufgrund einen Missverständnisses kam ich zu früh., Aufgrund eines Missverständnisses kam ich zu spät.
 Die Kante des Dach wirft einen langen Schatten. | Die Kante des Dachs wirft einen langen Schatten. | Die Kante des Dächern wirft einen langen Schatten., Die Kante des Dächer wirft einen langen Schatten., Die Kante des Dachs wirft einen kurzen Schatten.

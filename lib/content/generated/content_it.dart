@@ -20,7 +20,7 @@ anno : dodici mesi :: settimana : ? | sette giorni | cinque ore, otto giorni, di
 doppio : due volte :: triplo : ? | tre volte | quattro volte, cinque volte, sei volte
 nove : otto :: sei : ? | cinque | sette, quattro, tre
 otto : sedici :: tre : ? | sei | sette, cinque, dieci
-mille : millennio :: cento : ? | secolo | decennio, lustro, semestre
+mille anni : millennio :: cento anni : ? | secolo | decennio, lustro, semestre
 secondo : minuto :: minuto : ? | ora | mese, giorno, anno
 inverno : primavera :: estate : ? | autunno | luglio, settimana, febbraio
 lunedì : martedì :: giovedì : ? | venerdì | domenica, mercoledì, sabato
@@ -35,26 +35,26 @@ dicembre : gennaio :: domenica : ? | lunedì | martedì, sabato, mercoledì
 fornaio : pane :: vasaio : ? | vaso | violino, scarpa, camicia
 oculista : occhi :: dentista : ? | denti | capelli, piedi, unghie
 sarto : ago :: falegname : ? | pialla | bisturi, pennello da trucco, stetoscopio
-pilota : aereo :: macchinista : ? | treno | nave, taxi, trattore
-fiorista : mazzo :: gelataio : ? | cono gelato | filone di pane, matassa, bobina
+pilota : aereo :: macchinista ferroviario : ? | treno | nave, taxi, trattore
+fiorista : mazzo :: gelataio : ? | cono di gelato | filone di pane, matassa, bobina
 bibliotecario : biblioteca :: farmacista : ? | farmacia | panificio, sartoria, serra
 postino : lettere :: pescivendolo : ? | pesce | piante, gioielli, verdure
 fotografo : scattare :: pittore : ? | dipingere | accordare, cucire, potare
 giardiniere : siepe :: parrucchiere : ? | capelli | stoffa, legna, carta
 nuotatore : piscina :: ciclista su pista : ? | velodromo | ippodromo, pista di pattinaggio, maneggio
 termometro : temperatura :: bilancia : ? | peso | distanza, durata, velocità
-cavatappi : tappo :: apriscatole : ? | lattina | barattolo a vite, cassetta di legno, lattiera
+cavatappi : tappo :: apriscatole : ? | scatoletta di latta | barattolo a vite, cassetta di legno, lattiera
 temperino : matita :: arrotino : ? | coltello | bicchiere, molletta, spazzola
 compasso : cerchio :: squadra da disegno : ? | angolo retto | ellisse, spirale, arco
 timone : barca :: manubrio : ? | bicicletta | zaino, cancello, tappeto
 ombrello : pioggia :: parasole : ? | sole | grandine, nebbia, vento
 frigorifero : raffreddare :: tostapane : ? | tostare | sciacquare, congelare, impastare
-rastrello : foglie :: scopa : ? | briciole | fili da cucire, francobolli, denti
+rastrello : foglie :: scopa : ? | briciole | mattonelle, libri, denti
 binocolo : lontano :: microscopio : ? | minuscolo | enorme, rumoroso, caldo
 rubinetto : acqua :: interruttore della luce : ? | corrente elettrica | aria, sabbia, vapore
 bicicletta : pedali :: barca a remi : ? | remi | ali, binari, ruote
 guanto : mano :: calza : ? | piede | polso, viso, gomito
-camicia : manica :: pantalone : ? | gamba | tasca, cintura, asola
+camicia : manica :: pantalone : ? | gamba | visiera, tesa, bavero
 libro : pagine :: scala : ? | gradini | finestre, tegole, grondaie
 tavolo : appoggiare oggetti :: divano : ? | sedersi | innaffiare, stirare, bollire
 tappo : bottiglia :: coperchio : ? | pentola | forchetta, tovagliolo, strofinaccio
@@ -65,7 +65,7 @@ bicchiere : vetro :: scatolone : ? | cartone | seta, terracotta, piombo
 grano : farina :: olive : ? | olio | sale, miele, caffè
 uva : uvetta :: prugna : ? | prugna secca | pera cotta, succo di mela, pesca sciroppata
 pomodori : passata :: mele : ? | purea di mele | succo di pera, scorza d’arancia, latte di cocco
-carota : radice :: sedano : ? | gambo | seme, nocciolo, bulbo
+carota : radice :: sedano : ? | picciolo | seme, nocciolo, bulbo
 riccio : castagna :: baccello : ? | pisello | fragola, noce, pesca
 nocciolo : pesca :: torsolo : ? | mela | ciliegia, susina, albicocca
 limone : aspro :: miele : ? | dolce | amaro, piccante, salato
@@ -73,7 +73,7 @@ cannella : spezia :: basilico : ? | erba aromatica | cereale, legume, fungo
 spaghetti : pasta :: provolone : ? | formaggio | ortaggio, frutto, biscotto
 minestra : scodella :: caffè espresso : ? | tazzina | forchetta, cucchiaio, tagliere
 mare : salato :: ruscello : ? | dolce | amaro, secco, piccante
-fiume : sfociare :: ramo : ? | germogliare | grandinare, tuonare, piovigginare
+fiume : sfociare :: seme : ? | germogliare | grandinare, tuonare, piovigginare
 isola : acqua :: oasi : ? | deserto | mare, ghiacciaio, città
 montagna : vetta :: albero : ? | cima | radice, corteccia, tronco
 tronco : corteccia :: arancia : ? | buccia | succo, spicchio, polpa
@@ -401,7 +401,7 @@ apicoltore | apiario
 Ho ripreso *nuovamente a usare la vecchia bicicletta.
 Le due stanze sono unite *insieme da un arco.
 Il gatto è rientrato *dentro dalla finestra socchiusa.
-Ho sostituito la guarnizione usurata con una *nuova di ricambio.
+Ho sostituito la guarnizione usurata con un ricambio *sostitutivo.
 La lezione riprende *nuovamente dopo la pausa.
 Il negozio ha riaperto *nuovamente dopo i lavori.
 I nostri orari si sovrappongono *insieme il giovedì.
@@ -419,19 +419,19 @@ Il pacco è stato restituito *indietro al mittente.
 La temperatura scende *giù appena tramonta il sole.
 Ha riletto *nuovamente l'ultima pagina per controllare una data.
 Puoi riutilizzare *nuovamente il nastro della confezione.
-Ho ripiegato *nuovamente il foglio seguendo le vecchie pieghe.
+Ho piegato il foglio in due metà *uguali seguendo la vecchia piega.
 Ogni ospite ha ricevuto una mappa *individuale della città.
-La tenda copre *interamente tutta la finestra.
-La scatola misura circa *approssimativamente trenta centimetri.
+Per oscurare la stanza ho abbassato *giù la tenda.
+La scatola misura più o meno *approssimativamente trenta centimetri.
 La palla è rotolata *giù fino ai piedi della discesa.
 Sono risalita *su in camera per prendere la sciarpa.
-Metti ogni vite in un sacchetto *separato diverso.
+Metti le viti in sacchetti *separati, uno per vite.
 Ho rimesso *nuovamente i libri al loro posto.
 I due lembi combaciano *insieme lungo la cucitura.
-Per entrare devi prima *preventivamente mostrare il biglietto.
+Devi mostrare il biglietto *preventivamente prima di varcare la soglia.
 Hanno unito *insieme i due tavoli per il pranzo.
 Il fumo saliva *su dal comignolo di pietra.
-Il campione non costa *assolutamente nulla.
+Ho ricevuto in regalo un campione *gratuito di profumo.
 Il foglio è piegato in due metà *uguali.
 Gli orari sono elencati *ordinatamente in ordine di partenza.
 La sarta ha ricucito *nuovamente l'orlo dei pantaloni.
@@ -442,9 +442,9 @@ Il custode ha riacceso *nuovamente le luci dell'atrio.
 Le rondini si sono radunate *insieme sul filo.
 Tre persone hanno collaborato *insieme al restauro della cornice.
 Devi scendere *giù di un piano per trovare l'uscita.
-Nel cestino è rimasta una sola *unica pera.
+Nel cestino è rimasta una pera *sola e nient'altro.
 L'ascensore risale *su al quinto piano in pochi secondi.
-Era ancora *tuttora aperto quando siamo arrivati.
+Il negozio è rimasto *ininterrottamente aperto dall'inizio alla fine della pausa pranzo.
 Ho riscritto *nuovamente sul quaderno il titolo che avevo cancellato.
 Dal bozzolo è emersa *fuori una piccola falena.
 Quel giorno ci siamo rivisti *nuovamente dopo il lavoro.
@@ -460,8 +460,8 @@ Il cappello è caduto *giù dal ripiano alto.
 Il vialetto prosegue *diritto in linea retta fino al cancello.
 Le due aiole sono adiacenti e hanno un bordo *comune in comune.
 Puoi rientrare *dentro quando il pavimento sarà asciutto.
-La sveglia suonerà esattamente *precisamente alle sette.
-L'acqua ha allagato *completamente tutto il seminterrato.
+La sveglia suonerà alle sette *esattamente in punto.
+Il livello dell'acqua si è alzato *su di dieci centimetri.
 Il guasto ha interrotto *temporaneamente il servizio per due ore.
 Il ghiaccio si è sciolto *completamente fino all'ultima scaglia.
 Entrate *dentro pure dalla porta in fondo a destra.
@@ -469,45 +469,45 @@ Nel vaso ho messo fiori *freschi appena recisi.
 Ci vediamo ogni sabato *settimanalmente davanti al mercato.
 I quattro soci si spartiscono *insieme le spese.
 Mi ha fatto un cenno *muto senza parlare.
-Il negozio vende *esclusivamente solo prodotti sfusi.
+Il negozio vende *esclusivamente prodotti sfusi e nient'altro.
 Dal seme è spuntato *fuori un germoglio.
 La bottega riapre *nuovamente dopo la pausa pranzo.
-Le due linee corrono parallele *affiancate senza mai incontrarsi.
+Le due rette parallele mantengono *costantemente la stessa distanza in ogni punto.
 Il basilico è *tuttora ancora sul davanzale della cucina.
 La serratura si chiude *automaticamente da sé.
 Lo sconto vale *esclusivamente solo per oggi.
 Le due colleghe si scrivono *reciprocamente ogni settimana.
 Piega il foglio in due metà *uguali.
-Il treno non si ferma *mai in nessuna delle stazioni intermedie.
-Ho diviso la pasta in due parti *uguali della stessa lunghezza.
-La lampada illumina tutto *interamente il piano di lavoro.
-Conserva *esclusivamente soltanto i fogli già firmati.
-Non è rimasto più *assolutamente nulla nel sacchetto.
+Il treno è entrato *dentro in galleria senza rallentare.
+Ho tagliato la sfoglia in due metà *uguali.
+La lampada illumina *interamente il piano di lavoro da un capo all'altro.
+Conserva *esclusivamente i fogli già firmati e nient'altro.
+Ho svuotato *completamente il sacchetto senza lasciarci neanche una briciola.
 I biscotti sbriciolati formano *insieme uno strato uniforme.
 Ho improvvisato una risposta *estemporanea alla domanda.
-Il totale è aumentato *ulteriormente ancora di due euro.
+Il totale è salito *su di due euro.
 L'appuntamento è stato fissato *preventivamente prima della partenza.
 Il ponte congiunge *insieme le due rive del fiume.
 Ho allungato il succo con *altra acqua in più.
-La barca resta *ferma immobile al centro del lago.
+La barca non si è mossa *affatto di un millimetro.
 Le piastrelle ricoprono *interamente tutta la parete.
-Mi manca *soltanto ancora un solo pezzo del mosaico.
+Mi manca un pezzo *soltanto, e con quello il mosaico è finito.
 Il numero è lo stesso *identico in entrambe le tabelle.
-La borsa non contiene *assolutamente nulla dopo il trasloco.
+Nella borsa vuota non c'è neppure un *singolo oggetto.
 La panna viene montata *manualmente a mano con una frusta.
 Il sentiero è coperto *interamente di foglie dall'inizio alla fine.
-Quattro panchine sono disposte *intorno tutt'attorno alla fontana.
-Ho usato *soltanto solo riso e brodo.
-La bici è posteggiata *fuori all'esterno del garage.
-La piazza dista *circa all'incirca cento metri da qui.
+Le panchine circondano *intorno la fontana.
+Non ho usato altro che *soltanto riso e brodo.
+Prima di uscire *fuori dal garage ho preso il casco.
+La piazza dista più o meno *approssimativamente cento metri da qui.
 Ha riconsegnato *indietro il libro prima della scadenza.
 Tornerò *nuovamente in ufficio dopo la pausa.
 Ho premuto due volte *consecutive di seguito il tasto.
 Il portone è rimasto chiuso *ininterrottamente per tutto il giorno.
 Lucia ha abbassato *giù la tapparella prima di uscire.
-La mensola misura esattamente *precisamente mezzo metro.
-Il foglio era intatto e privo di *qualsiasi strappo.
-La sarta ha allungato *ulteriormente ancora un po' le maniche.
+La mensola misura *esattamente mezzo metro, al millimetro.
+Ho allegato *insieme al modulo un foglio con le istruzioni.
+La sarta ha abbassato *giù l'orlo per allungare un po' le maniche.
 ''',
   'categories': r'''
 frutto con nocciolo | pesca | lampone, kiwi, mirtillo
@@ -517,7 +517,7 @@ cereali | orzo | sesamo, lupino, mandorla
 formaggi freschi | stracchino | pecorino stagionato, prosciutto cotto, tonno
 erbe aromatiche | maggiorana | cavolfiore, lattuga, radicchio
 ortaggi a foglia | spinacio | zucca, ravanello, peperone
-pasta lunga | linguine | fusilli, conchiglie, ditalini
+pasta lunga | linguine | orecchiette, conchiglie, ditalini
 ingredienti che fanno lievitare il pane | lievito madre | sale fino, olio, semi di papavero
 dolci al cucchiaio | budino | crostata, cantucci, grissini
 uccelli rapaci diurni | falco | merlo, oca, rondine
@@ -566,7 +566,7 @@ tessuti di origine animale | seta | cotone, lino, canapa
 accessori per tenere su i pantaloni | bretelle | foulard, gemelli, collana
 chiusure per giacche | cerniera lampo | orlo, colletto, polsino
 abiti da indossare per dormire | pigiama | impermeabile, tailleur, tuta da sci
-indumenti da portare in piscina | costume da bagno | cappotto, mantella, jeans
+indumenti da indossare per nuotare in piscina | costume da bagno | cappotto, mantella, jeans
 accessori da portare alle orecchie | orecchini | bracciali, cavigliere, spille
 parti della scarpa sotto il piede a contatto con il suolo | suola | linguetta, plantare, tomaia
 accessori che permettono di vedere sott’acqua | maschera subacquea | visiera da saldatore, mascherina antipolvere, mascherina da notte
@@ -584,20 +584,20 @@ strumenti a corde | violoncello | clarinetto, tromba, tamburo
 strumenti a fiato | oboe | arpa, viola, pianoforte
 strumenti a percussione | xilofono | flauto, chitarra, fisarmonica
 chi dirige un’orchestra | direttore | liutaio, accordatore, ballerino
-professioni che curano gli animali | veterinario | geometra, postino, archivista
-professioni che progettano edifici | architetto | farmacista, orologiaio, fotografo
+chi cura gli animali per professione | veterinario | geometra, postino, archivista
+chi progetta edifici per professione | architetto | farmacista, orologiaio, fotografo
 artigiani che fabbricano violini | liutaio | vasaio, fabbro, tappezziere
-mestieri che portano la posta | portalettere | muratore, cartolaio, pescivendolo
+chi consegna la posta per professione | portalettere | muratore, cartolaio, pescivendolo
 persone che pilotano un aeroplano | aviatori | palombari, macchinisti ferroviari, tramvieri
 artisti che scolpiscono la pietra | scultori | cantanti, doppiatori, pianisti
 sport praticati sul ghiaccio | pattinaggio artistico | canottaggio, surf, pallamano
 sport con racchetta | badminton | golf, equitazione, nuoto
 discipline dell’atletica con lanci | getto del peso | salto in lungo, staffetta, marcia
 sport che prevedono una rete tra i giocatori | pallavolo | rugby, bowling, ciclismo
-giochi con tessere numerate da puntini | domino | dama, scacchi, tris
+giochi con tessere su cui i numeri sono rappresentati da puntini | domino | dama, scacchi, tris
 giochi con pezzi chiamati alfieri | scacchi | bocce, lippa, campana
 sport praticati in acqua | nuoto sincronizzato | salto con l’asta, tiro con l’arco, salto triplo
-oggetti che i giocatori spingono nel curling | pietra | volano, birillo, disco da lancio
+oggetti che i giocatori fanno scivolare sul ghiaccio nel curling | pietra | volano, birillo, disco da lancio
 attrezzi per vogare | remi | pinne, sci, bastoncini
 protezioni per gli occhi in piscina | occhialini | cuffia, ciabatte, pinne
 unità di lunghezza | centimetro | litro, secondo, grammo
@@ -660,7 +660,7 @@ Lo scaffale era ingombrante e occupava quasi tutto il corridoio. Che cosa signif
 La lamiera era duttile e riuscivano a piegarla in forme diverse senza romperla. Che cosa significa duttile? | facile da modellare | difficile da lucidare, soggetta alla ruggine, pesante da spostare
 La maniglia era allentata e si muoveva a ogni tocco perché le viti non erano ben strette. Che cosa significa allentata? | fissata male | troppo calda, appena sostituita, coperta di vernice
 Il vetro era appannato e vedevamo solo sagome indistinte dietro le goccioline. Che cosa significa appannato? | velato da minuscole gocce d'acqua | rotto in più punti, verniciato di bianco, coperto da una tenda
-Il tessuto era variopinto e aveva strisce rosse gialle verdi e azzurre. Che cosa significa variopinto? | di molti colori | a tinta unita, ricamato a mano, tinto di recente
+Il tessuto era variopinto e aveva strisce rosse, gialle, verdi e azzurre. Che cosa significa variopinto? | di molti colori | a tinta unita, ricamato a mano, tinto di recente
 Il cuscino era soffice e la testa ci affondava senza incontrare resistenza. Che cosa significa soffice? | morbido e cedevole | duro e compatto, umido e freddo, piatto e lungo
 La luce era intermittente e si accendeva e si spegneva a intervalli. Che cosa significa intermittente? | che si interrompe e riprende | che aumenta senza fermarsi, che cambia colore, che illumina solo dall'alto
 Il ronzio era incessante e non smise neanche per un istante durante la riunione. Che cosa significa incessante? | senza interruzione | sempre più debole, quasi impercettibile, limitato a pochi secondi
@@ -669,7 +669,7 @@ Il movimento era impercettibile e a occhio nudo sembrava che l'ago stesse fermo.
 La salita era impervia e tra i sassi e le radici non c'era un passo facile. Che cosa significa impervia? | difficile da percorrere | breve e pianeggiante, protetta dal vento, ben segnalata
 La sosta è stata prolungata. Invece di dieci minuti siamo rimasti fermi quasi un'ora. Che cosa significa prolungata? | fatta durare più a lungo | annullata all'ultimo, decisa sul momento, spostata al giorno dopo
 Il guasto era ricorrente e si ripresentava ogni volta che accendevamo la lampada. Che cosa significa ricorrente? | che torna a presentarsi | che capita una volta sola, che si risolve da sé, che dipende dal clima
-Il rinvio era provvisorio e l'organizzatrice avrebbe comunicato la data definitiva il giorno dopo. Che cosa significa provvisorio? | valido solo per il momento | impossibile da cambiare, deciso da un'altra persona, senza effetti sul programma
+La data era provvisoria e l'organizzatrice avrebbe comunicato quella definitiva il giorno dopo. Che cosa significa provvisoria? | valida solo per il momento | impossibile da cambiare, decisa da un'altra persona, senza effetti sul programma
 La scadenza era imminente e mancavano appena dieci minuti alla chiusura delle iscrizioni. Che cosa significa imminente? | sul punto di arrivare | ormai superata, ancora lontana, rinviata
 Il tuo arrivo era inatteso e nessuno sapeva che saresti venuto quel pomeriggio. Che cosa significa inatteso? | non previsto | molto tardivo, atteso da settimane, rinviato due volte
 Ho esitato prima di rispondere e ho lasciato passare qualche secondo per scegliere le parole. Che cosa significa esitato? | indugiato per incertezza | risposto con decisione, interrotto per sbaglio, dimenticato la domanda
@@ -683,7 +683,7 @@ Ha srotolato il tappeto finché era disteso per terra da un capo all'altro. Che 
 Ha setacciato la farina passandola attraverso una rete sottile per eliminare i grumi. Che cosa significa setacciato? | filtrato con una rete | sbattuto con la frusta, mischiato con acqua, scaldato in un tegame
 Ha sciacquato i bicchieri sotto l'acqua corrente finché non è rimasta più schiuma. Che cosa significa sciacquato? | passato in acqua per togliere residui | asciugato con un panno, insaponato con cura, lucidato con la cera
 Ha avvolto il vaso nella carta piegandola tutt'intorno prima di metterlo nella scatola. Che cosa significa avvolto? | circondato con un involucro | appoggiato su un bordo, riempito fino all'orlo, svuotato con cura
-Ha incastrato i due pezzi spingendoli finché i bordi hanno combaciato. Che cosa significa incastrato? | unito facendo combaciare le parti | separato con una leva, verniciato uno per volta, accorciato della stessa misura
+Ha incastrato i due pezzi spingendoli finché la linguetta di uno è entrata nella fessura dell'altro. Che cosa significa incastrato? | unito inserendo una parte nell'altra | separato con una leva, verniciato uno per volta, accorciato della stessa misura
 Ha scartato la bozza e ha deciso di partire da capo senza usarne una riga. Che cosa significa scartato? | escluso perché non adatto | conservato per intero, riletto con attenzione, approvato senza modifiche
 Ha riposto il quaderno sullo scaffale dopo averlo usato. Che cosa significa riposto? | messo al proprio posto | prestato a qualcuno, aperto a metà, portato con sé
 Ha appiattito la pasta con il mattarello fino a renderla bassa e uniforme. Che cosa significa appiattito? | reso piatto | reso più gonfio, diviso in cubetti, lasciato lievitare
@@ -727,7 +727,7 @@ Sulla ricevuta c'era una discrepanza. Il prezzo stampato era diverso da quello e
 Per raggiungere il rifugio abbiamo seguito un itinerario che passava per tre piccoli borghi. Che cosa significa itinerario? | percorso da seguire | luogo di riposo, mezzo di trasporto, punto di partenza
 Dopo il ponte abbiamo preso una diramazione che si staccava dalla strada principale verso il lago. Che cosa significa diramazione? | via che si stacca da un percorso principale | curva cieca sulla strada principale, ponte sopra un torrente, piazza dove finiscono tutte le vie
 Al mercato il banco all'estremità era l'ultimo della fila. Che cosa significa estremità? | punto finale | punto centrale, lato più largo, parte più alta
-La casa era adiacente alla scuola e condivideva con essa una parete. Che cosa significa adiacente? | direttamente a fianco | sullo stesso piano, dalla parte opposta della città, di fronte a distanza
+La casa era adiacente alla scuola e condivideva con essa una parete. Che cosa significa adiacente? | proprio accanto | sullo stesso piano, dalla parte opposta della città, di fronte a distanza
 Tra i due appuntamenti c'era un intervallo di mezz'ora durante il quale ho fatto una passeggiata. Che cosa significa intervallo? | tempo che separa due eventi | ritardo dovuto al traffico, orario del secondo evento, durata del primo appuntamento
 Il dislivello era di quattrocento metri. Il paese era a quota seicento e il rifugio a quota mille. Che cosa significa dislivello? | differenza di altezza | lunghezza del sentiero, pendenza media, larghezza della valle
 All'imbocco della galleria ci siamo fermati prima di entrare. Che cosa significa imbocco? | punto in cui si entra | punto al centro del percorso, distanza tra due uscite, punto più alto del soffitto
@@ -767,7 +767,7 @@ Passaggio che consente di superare una catena montuosa | valico | abisso, radura
 Spazio privo di alberi all'interno di un bosco | radura | siepe, barriera, macchia
 Insieme dei rami e delle foglie di un albero | chioma | tronco, ceppo, corteccia
 Giovane pianta appena spuntata da un seme | germoglio | bulbo, tubero, pollone
-Piccola cavità del terreno dove si raccoglie acqua piovana | pozzanghera | ruscello, sorgente, cascata
+Piccolo accumulo d'acqua piovana in una depressione del terreno | pozzanghera | ruscello, sorgente, cascata
 Insieme di pesci della stessa specie che nuotano uniti | banco | sciame, gregge, colonia
 Insieme di api che si spostano in gruppo | sciame | mandria, branco, stormo
 Insieme di uccelli che volano in gruppo | stormo | nidiata, mandria, banco
@@ -793,7 +793,7 @@ Annotazione stampata in fondo a una pagina che chiarisce un passo del testo | no
 Segno ricurvo che apre o chiude un inciso | parentesi | trattino, asterisco, apostrofo
 Versione preliminare di un testo ancora da rivedere | bozza | ristampa, edizione, estratto
 Fascetta adesiva che reca il nome o il prezzo di un prodotto | etichetta | segnalibro, francobollo, cedolino
-Strada riservata alle biciclette | ciclabile | banchina, carreggiata, rotatoria
+Corsia o percorso riservato alle biciclette | pista ciclabile | banchina, carreggiata, rotatoria
 Spazio rialzato lungo il binario dove si aspetta il treno | marciapiede | sottopasso, pensilina, atrio
 Locale o sportello dove si comprano i biglietti | biglietteria | guardaroba, edicola, deposito
 Tettoia che ripara chi aspetta alla fermata | pensilina | panchina, transenna, cabina
@@ -806,7 +806,7 @@ Terreno su cui si pratica il gioco delle bocce | bocciodromo | velodromo, pattin
 Strumento a fiato ad ancia doppia usato nell'orchestra | oboe | flauto, tromba, trombone
 Gruppo musicale formato da quattro esecutori | quartetto | trio, duetto, quintetto
 Oggetto con cui si percuotono i tamburi | bacchetta | archetto, plettro, ancia
-Attrezzo portatile con gradini per raggiungere un ripiano alto | scala | sgabello, mensola, parapetto
+Attrezzo portatile con una serie di pioli per salire | scala | sgabello, mensola, parapetto
 Parte del violino su cui poggiano le corde prima di raggiungere la cordiera | ponticello | riccio, piolo, archetto
 Parte cantata che si ripete con le stesse parole dopo ciascuna strofa | ritornello | preludio, assolo, coda
 Insieme organizzato di persone che cantano simultaneamente | coro | orchestra, compagnia, platea
@@ -814,7 +814,7 @@ Gara in cui i partecipanti si passano il testimone | staffetta | slalom, maraton
 Sport in cui si fanno scivolare pietre di granito verso un bersaglio sul ghiaccio | curling | hockey, pattinaggio, slittino
 Suono acuto che l'arbitro produce soffiando in un piccolo strumento | fischio | applauso, rintocco, bagliore
 Girarsi da un fianco all'altro senza trovare una posizione comoda | rigirarsi | sedersi, stiracchiarsi, accovacciarsi
-Togliere il guscio a una noce per estrarne la parte commestibile | sgusciare | sgranare, sbucciare, sbriciolare
+Togliere il guscio a una noce per estrarne la parte commestibile | sgusciare | sgranare, affettare, sbriciolare
 Passare un ingrediente in polvere attraverso una rete sottile | setacciare | impastare, spalmare, glassare
 Mescolare un liquido con acqua per ridurne la concentrazione | diluire | addensare, emulsionare, congelare
 Aprire appena una porta lasciando soltanto uno spiraglio | socchiudere | sigillare, avvitare, martellare
@@ -828,7 +828,7 @@ Copiare un disegno seguendone le linee attraverso un foglio trasparente | ricalc
 Fissare con punti di filo provvisori prima della cucitura definitiva | imbastire | tessere, orlare, stirare
 Staccare i chicchi dalla pannocchia | sgranare | snocciolare, pelare, spellare
 Disporre una serie di eventi dal più lontano al più recente | ordinare | mescolare, duplicare, sparpagliare
-Che si può lavare senza rovinarlo | lavabile | portatile, pieghevole, riciclabile
+Che si può lavare senza che si rovini | lavabile | portatile, pieghevole, riciclabile
 Che lascia filtrare l'acqua attraverso piccoli fori | permeabile | opaco, rigido, ermetico
 Che si piega facilmente senza rompersi | flessibile | fragile, ruvido, massiccio
 Che non lascia passare la luce | opaco | brillante, trasparente, sottile
@@ -839,7 +839,7 @@ Che ha un odore piacevole e delicato | fragrante | insipido, untuoso, acerbo
 Che tende a sgretolarsi con facilità sotto i denti | friabile | filante, gommoso, cremoso
 Che ha poco sapore pur essendo commestibile | insipido | amaro, acidulo, sapido
 Non ancora giunto a maturazione come una pesca ancora dura | acerbo | secco, avariato, candito
-Che si può usare una volta sola prima di gettarlo | monouso | riutilizzabile, ricaricabile, reversibile
+Che si può usare una volta sola e poi va gettato | monouso | riutilizzabile, ricaricabile, reversibile
 Che si ripete ogni sette giorni | settimanale | giornaliero, mensile, annuale
 Che accade a intervalli non regolari | saltuario | quotidiano, puntuale, costante
 Che si può capovolgere e usare da entrambe le facce | reversibile | regolabile, estensibile, smontabile
@@ -1121,7 +1121,7 @@ An analog meter was returned after the trial.	Dopo la prova è stato restituito 
 ''',
   'gaps': r'''
 Per misurare la febbre ho preso il ___ dal cassetto. | termometro | righello, cronometro, metro
-Prima di coricarmi ho infilato il cuscino nella ___ pulita. | federa | doccia, valigia, credenza
+Prima di coricarmi ho rivestito il cuscino con una ___ pulita. | federa | doccia, valigia, credenza
 La marmellata si conserva in ___ di vetro con il tappo a vite. | barattoli | sacchetti, cestini, vassoi
 Ho tolto le pieghe dalla camicia con il ___ caldo. | ferro da stiro | cavatappi, tagliere, pelapatate
 Per evitare che la pentola bollente rovini il tavolo usiamo un ___. | sottopentola | coperchio, grembiule, colapasta
@@ -1145,8 +1145,8 @@ La pianta assorbe l'acqua dal terreno attraverso le ___. | radici | foglie, gemm
 La luna piena spuntava da dietro la collina come un ___ luminoso e perfettamente tondo. | disco | raggio, anello, spicchio
 All'alba l'erba era umida per la ___ che si era formata durante la notte. | rugiada | siccità, polvere, cenere
 Sulla riva si vedevano le impronte di un uccello nella ___ bagnata. | sabbia | nebbia, luce, brezza
-Il sentiero usciva dal bosco in una ___ al sole dove non cresceva nessun albero. | radura | siepe, grotta, boscaglia
-Dopo l'acquazzone è apparso un ___ colorato da un lato all'altro del cielo. | arcobaleno | fulmine, temporale, fiocco
+Il sentiero sbucava in una ___ soleggiata senza alberi, in mezzo al bosco. | radura | siepe, grotta, boscaglia
+Dopo l'acquazzone è apparso un ___ le cui bande colorate formavano un arco nel cielo. | arcobaleno | fulmine, temporale, fiocco
 I bambini guardavano girare le pale del mulino a ___ nelle folate più forti. | vento | acqua, vapore, corrente
 La nebbia era così fitta che non vedevamo nemmeno il ___ dall'altro lato della strada. | marciapiede | soffitto, fondale, cratere
 Abbiamo raccolto le pigne cadute sotto i ___. | pini | salici, lecci, faggi
@@ -1168,16 +1168,16 @@ Per scendere al piano di sotto senza fare le scale abbiamo preso l'___. | ascens
 Ho fatto il pieno prima di partire perché il ___ era quasi vuoto. | serbatoio | parabrezza, contachilometri, pedale
 Sotto la pioggia il ___ puliva il vetro davanti al conducente. | tergicristallo | contagiri, retrovisore, clacson
 Alla rotonda abbiamo preso la seconda ___ verso il centro. | uscita | frenata, barriera, pensilina
-Il conducente del ___ ha spento l'insegna sul tetto appena sono salito per farmi accompagnare a casa. | taxi | traghetto, treno, tram
+Quando sono salito sul ___ il conducente ha spento l'insegna luminosa sul tetto e mi ha chiesto l'indirizzo. | taxi | traghetto, treno, tram
 Siamo entrati nel sottopasso per attraversare la strada senza passare tra le ___. | auto | panchine, vetrine, scale
 In biblioteca ho restituito un libro preso in ___. | prestito | saldo, consegna, permuta
 Una macchia di caffè copriva quasi tutto il titolo stampato sulla ___ del libro. | copertina | risguardo, colophon, prefazione
-Nel fumetto il disegnatore ha cancellato l'ultima vignetta e al suo posto ne ha ___ un'altra. | disegnata | letta, saltata, cancellata
+Nel fumetto il disegnatore ha cancellato l'ultima vignetta e al suo posto ne ha ___ un'altra. | disegnata | letta, saltata, piegata
 Una freccia rossa sul grafico indica il ___ più alto raggiunto in estate. | valore | bordo, colore, carattere
 Ho cancellato il segno della matita con la ___. | gomma | penna, riga, colla
 Per sapere come si scrive quella parola ho consultato il ___. | dizionario | calendario, ricettario, catalogo
 Per spedire la cartolina ho incollato il ___ nell'angolo in alto a destra. | francobollo | biglietto, segnalibro, timbro
-Ho scritto il nome del ___ sulla busta a cui era indirizzata la lettera. | destinatario | mittente, tipografo, giornalaio
+Sulla busta ho scritto il nome del ___ a cui volevo far arrivare la lettera. | destinatario | mittente, tipografo, giornalaio
 Prima di archiviare il contratto l'ho messo in una ___ con il nome del cliente. | cartellina | lavagna, mensola, lavatrice
 La segretaria mi ha chiesto di ___ il numero perché non lo aveva sentito bene. | ripetere | dimenticare, tacere, nascondere
 La violinista ha teso i crini dell'___ prima di suonare. | archetto | accordo, amplificatore, altoparlante
@@ -1188,7 +1188,7 @@ Il pianista leggeva lo ___ aperto davanti a sé mentre suonava. | spartito | sga
 Il pubblico ha applaudito quando si è chiuso il ___ sul palco. | sipario | corridoio, finestrino, giardino
 Per la fotografia di gruppo il fotografo ci ha chiesto di sorridere guardando l'___. | obiettivo | otturatore, orologio, ombrello
 Ho messo a fuoco il primo piano e ho lasciato lo ___ sfocato. | sfondo | scatto, zoom, cavalletto
-La ceramista ha modellato la ciotola sul ___ mentre girava veloce. | tornio | telaio, leggio, banco
+La ceramista ha modellato la ciotola sul ___ in rapida rotazione. | tornio | telaio, leggio, banco
 Il pittore ha mescolato il blu e il giallo sulla ___ per ottenere il verde. | tavolozza | squadra, matita, cavalletto
 Ho preso l'___ per ripararmi dalla pioggia senza bagnarmi i capelli. | ombrello | orologio, apriscatole, accendino
 La zuppa era così ___ che ho aspettato qualche minuto prima di assaggiarla. | bollente | fredda, insipida, salata
@@ -1200,7 +1200,7 @@ La pellicola aderente è ___ perciò riesco a vedere cosa c'è nella ciotola. | 
 Ti conviene mettere il succo in frigo se lo vuoi bere ben ___. | freddo | salato, secco, caldo
 Il limone era così ___ che mi ha fatto stringere le labbra al primo assaggio. | aspro | dolce, morbido, profumato
 Ho scelto una valigia ___ per ridurre il peso del bagaglio. | leggera | ingombrante, massiccia, pesante
-Il puzzle è ancora ___ perché manca un pezzo in mezzo al cielo. | incompleto | intatto, finito, verticale
+Il puzzle è ancora ___ perché manca un pezzo in mezzo al cielo. | incompleto | sostituito, finito, verticale
 Il tavolo traballa perché ha una gamba più ___ delle altre. | corta | lucida, chiara, decorata
 Il ghiaccio si è ___ e nel bicchiere è rimasta solo acqua. | sciolto | asciugato, solidificato, congelato
 L'impasto è ___ nel forno ed è diventato alto il doppio. | cresciuto | calato, ristretto, rassodato
@@ -1213,16 +1213,16 @@ Per evitare che la minestra si attacchi al fondo bisogna ___ con il cucchiaio. |
 La folata ha spento il fornello e ho dovuto riaccendere la ___. | fiamma | brace, spia, stufa
 Le scarpe bagnate si sono ___ al sole e ora posso rimetterle. | asciugate | congelate, disfatte, inzuppate
 Per far entrare un po' d'aria ho ___ la finestra di pochi centimetri. | socchiuso | tappezzato, sigillato, murato
-Per riempire senza rovesciare il liquido nella bottiglia dal collo stretto uso un ___. | imbuto | mestolo, cavatappi, mortaio
+Per versare il liquido in una bottiglia dal collo stretto senza spanderlo uso un ___. | imbuto | mestolo, cavatappi, mortaio
 Ho trovato posto solo in ultima ___ e da lì vedevo tutto il palco. | fila | tenda, scena, quinta
 La sveglia non ha suonato perché le pile si sono ___. | scaricate | caricate, gonfiate, allungate
 Per sapere quanto manca alle otto ho guardato l'___. | orologio | album, altimetro, ombrello
 Se il totale è nove euro e pago con dieci mi spetta un euro di ___. | resto | anticipo, ritardo, caparra
-Sono arrivata alle nove e cinquanta a un appuntamento fissato per le dieci. Ero in ___. | anticipo | ritardo, attesa, coda
+Sono arrivata alle nove e cinquanta a un appuntamento fissato per le dieci. Ero in ___. | anticipo | ritardo, debito, difficoltà
 Chi ha una domanda può alzare la ___ e aspettare che gli diano la parola. | mano | sedia, campanella, carta
 La stampante ha finito la ___ e non può stampare altre pagine. | carta | colla, stoffa, plastica
 Questa pianta si è ___ perché sono partito senza annaffiarla. | seccata | irrobustita, ripresa, rinverdita
-Ho messo i calzini spaiati da parte in attesa di ritrovare i loro ___. | gemelli | bottoni, passanti, fiocchi
+Non trovo il ___ di questo calzino: ho guardato anche nel cestello della lavatrice. | compagno | bottone, passante, fiocco
 Ho fissato le chiavi a un anello per tenerle tutte ___. | insieme | aperte, accese, spente
 A forza di sfregare il bordo con la carta abrasiva l'ho reso ___. | liscio | ruvido, unto, umido
 Avevo le mani occupate perciò ho chiesto a chi era vicino di ___ alla porta per me. | bussare | scendere, cucire, versare
@@ -1232,116 +1232,116 @@ Il cane muoveva così forte la ___ che con la punta spazzava il pavimento da una
 Ho ridotto la fiamma quando l'acqua ha cominciato a ___. | bollire | gelare, solidificarsi, raffreddarsi
 ''',
   'grammar': r'''
-Le finestre sono rimasto aperte tutta la notte. | Le finestre sono rimaste aperte tutta la notte. | Le finestre sono rimasti aperte tutta la notte., Le finestre sono rimasta aperte tutta la notte., Le finestre sono rimaste chiuse tutta la notte.
-La porta del salotto è chiuso a chiave. | La porta del salotto è chiusa a chiave. | La porta del salotto è chiuse a chiave., La porta del salotto è chiusi a chiave., La porta del salotto è aperta.
-I fiori sul balcone sono gialla. | I fiori sul balcone sono gialli. | I fiori sul balcone sono giallo., I fiori sul balcone sono gialle., I fiori sul balcone sono rossi.
-Gli asciugamani nel cassetto sono ancora umida. | Gli asciugamani nel cassetto sono ancora umidi. | Gli asciugamani nel cassetto sono ancora umide., Gli asciugamani nel cassetto sono ancora umido., Gli asciugamani nel cassetto sono già asciutti.
-Le pesche sul tavolo sembrano maturo. | Le pesche sul tavolo sembrano mature. | Le pesche sul tavolo sembrano maturi., Le pesche sul tavolo sembrano matura., Le pesche sul tavolo sembrano acerbe.
-Le sedie di paglia sono tutti occupate. | Le sedie di paglia sono tutte occupate. | Le sedie di paglia sono tutta occupate., Le sedie di paglia sono tutto occupate., Le sedie di paglia sono tutte libere.
-Questo zaini ha uno strappo sul fondo. | Questo zaino ha uno strappo sul fondo. | Questi zaino ha uno strappo sul fondo., Queste zaino ha uno strappo sul fondo., Questo zaino è intatto.
-Queste libro è ancora da leggere. | Questo libro è ancora da leggere. | Questi libro è ancora da leggere., Quella libro è ancora da leggere., Questo libro è già stato letto.
-Quella bambini aspettano davanti al cancello. | Quei bambini aspettano davanti al cancello. | Quegli bambini aspettano davanti al cancello., Quel bambini aspettano davanti al cancello., Quei bambini aspettano in cucina.
-Le mie scarpa sono piene di sabbia. | Le mie scarpe sono piene di sabbia. | Le mia scarpe sono piene di sabbia., I mie scarpe sono piene di sabbia., Le mie scarpe sono pulite.
-Ho rimesso i tuoi occhiale sul comodino. | Ho rimesso i tuoi occhiali sul comodino. | Ho rimesso i tuo occhiali sul comodino., Ho rimesso il tuoi occhiali sul comodino., Ho rimesso i tuoi occhiali in bagno.
-Le chiavi nuove sono appesa vicino alla porta. | Le chiavi nuove sono appese vicino alla porta. | Le chiavi nuove sono appeso vicino alla porta., Le chiavi nuove sono appesi vicino alla porta., Le chiavi nuove sono nel cassetto.
-Le sedie erano allineato contro il muro. | Le sedie erano allineate contro il muro. | Le sedie erano allineati contro il muro., Le sedie erano allineata contro il muro., Le sedie erano sparse per la stanza.
-Questa gonna è più lungo dell'altra. | Questa gonna è più lunga dell'altra. | Questa gonna è più lunghi dell'altra., Questa gonna è più lunghe dell'altra., Questa gonna è più corta dell'altra.
-L'acqua nel secchio è ancora tiepido. | L'acqua nel secchio è ancora tiepida. | L'acqua nel secchio è ancora tiepide., L'acqua nel secchio è ancora tiepidi., L'acqua nel secchio è ghiacciata.
-Il latte è rimasta fuori dal frigo. | Il latte è rimasto fuori dal frigo. | Il latte è rimaste fuori dal frigo., Il latte è rimasti fuori dal frigo., Il latte è rimasto in frigo.
-Le uova sono caduti dal ripiano più alto. | Le uova sono cadute dal ripiano più alto. | Le uova sono caduta dal ripiano più alto., Le uova sono caduto dal ripiano più alto., Le uova sono cadute dal ripiano più basso.
-Il bambino si è addormentata sul divano. | Il bambino si è addormentato sul divano. | Il bambino si è addormentati sul divano., Il bambino si è addormentate sul divano., Il bambino si è addormentato sul tappeto.
-La panchina era bagnati per la pioggia. | La panchina era bagnata per la pioggia. | La panchina era bagnato per la pioggia., La panchina era bagnate per la pioggia., La panchina era asciutta.
-In vetrina c'erano tre cappello di paglia. | In vetrina c'erano tre cappelli di paglia. | In vetrina c'erano tre cappelle di paglia., In vetrina c'erano tre cappello di paglie., In vetrina c'erano tre cappelli di lana.
-Sul ramo c'erano due scoiattolo. | Sul ramo c'erano due scoiattoli. | Sul ramo c'erano uno scoiattolo., Sul ramo c'era due scoiattoli., Sul ramo c'erano due passeri.
-Mi serve due matite ben temperate. | Mi servono due matite ben temperate. | Mi servi due matite ben temperate., Mi serviva due matite ben temperate., Mi servono due penne nuove.
-A che ora partono il primo treno? | A che ora parte il primo treno? | A che ora partite il primo treno?, A che ora parto il primo treno?, A che ora parte l'ultimo treno?
-Dove finisce i binari di servizio? | Dove finiscono i binari di servizio? | Dove finisci i binari di servizio?, Dove finisco i binari di servizio?, Dove iniziano i binari di servizio?
-Nel cassetto c'è ancora quattro tovaglioli. | Nel cassetto ci sono ancora quattro tovaglioli. | Nel cassetto ci sei ancora quattro tovaglioli., Nel cassetto ci siamo ancora quattro tovaglioli., Nel cassetto ci sono ancora quattro cucchiai.
-Le rondini torna ogni primavera sotto il tetto. | Le rondini tornano ogni primavera sotto il tetto. | Le rondini torni ogni primavera sotto il tetto., Le rondini torno ogni primavera sotto il tetto., Le rondini tornano ogni primavera sotto il ponte.
-I due traghetti parte dallo stesso molo. | I due traghetti partono dallo stesso molo. | I due traghetti partiamo dallo stesso molo., I due traghetti partite dallo stesso molo., I due traghetti partono da due moli diversi.
-La stampante si accendono con il tasto verde. | La stampante si accende con il tasto verde. | La stampante si accendi con il tasto verde., La stampante si accendo con il tasto verde., La stampante si accende con il tasto rosso.
-Io e mia sorella abita nello stesso quartiere. | Io e mia sorella abitiamo nello stesso quartiere. | Io e mia sorella abitate nello stesso quartiere., Io e mia sorella abitano nello stesso quartiere., Io e mia sorella abitiamo in quartieri diversi.
-Quando tu arrivate mi fai uno squillo? | Quando tu arrivi mi fai uno squillo? | Quando tu arrivo mi fai uno squillo?, Quando tu arrivano mi fai uno squillo?, Quando tu parti mi fai uno squillo?
-Io vado al mercato e voi restiamo a casa. | Io vado al mercato e voi restate a casa. | Io vado al mercato e voi restano a casa., Io vado al mercato e voi resto a casa., Io vado al mercato e voi andate al parco.
-Noi mi alziamo tutti i giorni alle sette. | Noi ci alziamo tutti i giorni alle sette. | Noi vi alziamo tutti i giorni alle sette., Noi ti alziamo tutti i giorni alle sette., Noi ci alziamo tutti i giorni alle otto.
-I clienti si ferma davanti alla vetrina. | I clienti si fermano davanti alla vetrina. | I clienti si fermo davanti alla vetrina., I clienti si fermate davanti alla vetrina., I clienti si fermano davanti all'edicola.
-Oggi io hanno voglia di passeggiare. | Oggi io ho voglia di passeggiare. | Oggi io hai voglia di passeggiare., Oggi io avete voglia di passeggiare., Oggi io ho voglia di riposare.
-Ieri noi siamo restati a casa perché piovevano. | Ieri noi siamo restati a casa perché pioveva. | Ieri noi siamo restati a casa perché piovevi., Ieri noi siamo restati a casa perché piovevate., Ieri noi siamo restati a casa perché nevicava.
-Domani voi andremo in biblioteca a studiare. | Domani voi andrete in biblioteca a studiare. | Domani voi andranno in biblioteca a studiare., Domani voi andrai in biblioteca a studiare., Domani voi andrete in piscina a nuotare.
-Stamattina noi hanno aspettato il tram per mezz'ora. | Stamattina noi abbiamo aspettato il tram per mezz'ora. | Stamattina noi avete aspettato il tram per mezz'ora., Stamattina noi ha aspettato il tram per mezz'ora., Stamattina noi abbiamo aspettato il tram per un'ora.
-I miei vicini ha raccolto tutte le foglie dal vialetto. | I miei vicini hanno raccolto tutte le foglie dal vialetto. | I miei vicini avete raccolto tutte le foglie dal vialetto., I miei vicini abbiamo raccolto tutte le foglie dal vialetto., I miei vicini hanno sparso tutte le foglie sul vialetto.
-La prossima settimana io cambierete la lampadina in cucina. | La prossima settimana io cambierò la lampadina in cucina. | La prossima settimana io cambierai la lampadina in cucina., La prossima settimana io cambieremo la lampadina in cucina., La prossima settimana io cambierò la lampadina in bagno.
-Abbiamo scrivuto il nostro recapito sul modulo. | Abbiamo scritto il nostro recapito sul modulo. | Abbiamo scrivere il nostro recapito sul modulo., Abbiamo scritti il nostro recapito sul modulo., Abbiamo scritto il prezzo sul modulo.
-Ho aprito il cancello prima che arrivasse il corriere. | Ho aperto il cancello prima che arrivasse il corriere. | Ho aprendo il cancello prima che arrivasse il corriere., Ho aprì il cancello prima che arrivasse il corriere., Ho chiuso il cancello prima che arrivasse il corriere.
-Hai leggiuto il messaggio sulla bacheca? | Hai letto il messaggio sulla bacheca? | Hai leggere il messaggio sulla bacheca?, Hai leggendo il messaggio sulla bacheca?, Hai letto il messaggio sul telefono?
-Il vento ha rompito il ramo più sottile. | Il vento ha rotto il ramo più sottile. | Il vento ha rompe il ramo più sottile., Il vento ha rompendo il ramo più sottile., Il vento ha rotto il ramo più robusto.
-La sarta ha correggiuto la lunghezza delle maniche. | La sarta ha corretto la lunghezza delle maniche. | La sarta ha corregge la lunghezza delle maniche., La sarta ha correggere la lunghezza delle maniche., La sarta ha corretto la larghezza delle maniche.
-Ho prenduto il sentiero che passa dietro il fienile. | Ho preso il sentiero che passa dietro il fienile. | Ho prendendo il sentiero che passa dietro il fienile., Ho prende il sentiero che passa dietro il fienile., Ho preso il sentiero che passa davanti al fienile.
-Il treno è partiti alle otto in punto. | Il treno è partito alle otto in punto. | Il treno è partita alle otto in punto., Il treno è partite alle otto in punto., Il treno è partito alle nove in punto.
-La porta si è chiuduta da sola. | La porta si è chiusa da sola. | La porta si è chiudere da sola., La porta si è chiuso da sola., La porta si è aperta da sola.
-Le foglie sono caduto tutte insieme con la prima gelata. | Le foglie sono cadute tutte insieme con la prima gelata. | Le foglie sono caduti tutte insieme con la prima gelata., Le foglie sono caduta tutte insieme con la prima gelata., Le foglie sono cadute tutte insieme con la seconda gelata.
-Il cane è corse verso il cancello. | Il cane è corso verso il cancello. | Il cane è corsa verso il cancello., Il cane è corsi verso il cancello., Il cane è corso verso il portone.
-I fiori è appassiti per il caldo. | I fiori sono appassiti per il caldo. | I fiori sei appassiti per il caldo., I fiori siamo appassiti per il caldo., I fiori sono appassiti per il freddo.
-Ho messo la cartella nel armadio dell'ingresso. | Ho messo la cartella nell'armadio dell'ingresso. | Ho messo la cartella nello armadio dell'ingresso., Ho messo la cartella nei armadio dell'ingresso., Ho messo la cartella sotto l'armadio dell'ingresso.
-Ho incontrato mia cugina allo uscita del cinema. | Ho incontrato mia cugina all'uscita del cinema. | Ho incontrato mia cugina alle uscita del cinema., Ho incontrato mia cugina al uscita del cinema., Ho incontrato mia cugina all'entrata del cinema.
-Le biciclette sono dentro dello rimessa. | Le biciclette sono dentro la rimessa. | Le biciclette sono dentro nei rimessa., Le biciclette sono dentro dei rimessa., Le biciclette sono accanto alla rimessa.
-Il gatto si è nascosto sotto gli letto. | Il gatto si è nascosto sotto il letto. | Il gatto si è nascosto sotto i letto., Il gatto si è nascosto sotto ai letto., Il gatto si è nascosto sopra il letto.
-Ci vediamo alle ingresso del parco. | Ci vediamo all'ingresso del parco. | Ci vediamo al ingresso del parco., Ci vediamo ai ingresso del parco., Ci vediamo all'uscita del parco.
-Ho lasciato il cappotto sulla appendiabiti. | Ho lasciato il cappotto sull'appendiabiti. | Ho lasciato il cappotto sullo appendiabiti., Ho lasciato il cappotto sulle appendiabiti., Ho lasciato il cappotto sulla sedia.
-Le tazze sono nello mensola sopra il lavello. | Le tazze sono sulla mensola sopra il lavello. | Le tazze sono sul mensola sopra il lavello., Le tazze sono sulla mensole sopra il lavello., Le tazze sono nella credenza.
-I semi cadono dalle ramo più alto. | I semi cadono dal ramo più alto. | I semi cadono dai ramo più alto., I semi cadono dalla ramo più alto., I semi cadono dal ramo più basso.
-Abbiamo passeggiato lungo dei fiume. | Abbiamo passeggiato lungo il fiume. | Abbiamo passeggiato lungo i fiume., Abbiamo passeggiato lungo al fiume., Abbiamo passeggiato lungo il viale.
-Le scarpe sono accanto allo porta d'ingresso. | Le scarpe sono accanto alla porta d'ingresso. | Le scarpe sono accanto ai porta d'ingresso., Le scarpe sono accanto al porta d'ingresso., Le scarpe sono accanto alla porta del bagno.
-Stasera ceniamo dai casa di mia zia. | Stasera ceniamo a casa di mia zia. | Stasera ceniamo alle casa di mia zia., Stasera ceniamo dallo casa di mia zia., Stasera ceniamo a casa di mia nonna.
-Per arrivare in piazza passiamo dentro allo galleria. | Per arrivare in piazza passiamo dentro alla galleria. | Per arrivare in piazza passiamo dentro agli galleria., Per arrivare in piazza passiamo dentro al galleria., Per arrivare in piazza passiamo dietro la galleria.
-Ho poggiato le borse sullo tavolo dell'ingresso. | Ho poggiato le borse sul tavolo dell'ingresso. | Ho poggiato le borse sulla tavolo dell'ingresso., Ho poggiato le borse sui tavolo dell'ingresso., Ho poggiato le borse sotto il tavolo dell'ingresso.
-Mi piace passeggiare tra il alberi del parco. | Mi piace passeggiare tra gli alberi del parco. | Mi piace passeggiare tra lo alberi del parco., Mi piace passeggiare tra i alberi del parco., Mi piace passeggiare tra gli alberi del frutteto.
-Sul vassoio c'è uno fetta di torta. | Sul vassoio c'è una fetta di torta. | Sul vassoio c'è un fetta di torta., Sul vassoio c'è alcuni fetta di torta., Sul vassoio c'è una fetta di pane.
-Mi presti il zaino da montagna? | Mi presti lo zaino da montagna? | Mi presti gli zaino da montagna?, Mi presti la zaino da montagna?, Mi presti lo zaino da scuola?
-La guida ha fermato i gruppo davanti alla fontana. | La guida ha fermato il gruppo davanti alla fontana. | La guida ha fermato gli gruppo davanti alla fontana., La guida ha fermato la gruppo davanti alla fontana., La guida ha fermato il gruppo davanti al museo.
-L'ortolano ha pesato le mele e gli pere. | L'ortolano ha pesato le mele e le pere. | L'ortolano ha pesato le mele e i pere., L'ortolano ha pesato le mele e il pere., L'ortolano ha pesato le mele e le prugne.
-Lo specchi si è appannato dopo la doccia. | Lo specchio si è appannato dopo la doccia. | Gli specchio si è appannato dopo la doccia., Lo specchio si sono appannato dopo la doccia., Lo specchio si è rotto dopo la doccia.
-La scatola contiene un cucchiaio e una coltello. | La scatola contiene un cucchiaio e un coltello. | La scatola contiene un cucchiaio e uno coltello., La scatola contiene un cucchiaio e alcuni coltello., La scatola contiene un cucchiaio e una forchetta.
-Ho visto alcuni cigni e una anatre. | Ho visto alcuni cigni e alcune anatre. | Ho visto alcuni cigni e uno anatre., Ho visto alcuni cigni e una sola anatre., Ho visto alcuni cigni e un airone.
-Abbiamo comprato uno ombrello a righe per la terrazza. | Abbiamo comprato un ombrello a righe per la terrazza. | Abbiamo comprato una ombrello a righe per la terrazza., Abbiamo comprato alcuni ombrello a righe per la terrazza., Abbiamo comprato un ombrello a pois per la terrazza.
-Gli gradini erano coperti di foglie. | I gradini erano coperti di foglie. | Lo gradini erano coperti di foglie., Il gradini erano coperti di foglie., I gradini erano coperti di sabbia.
-Ho portato le scontrini alla cassa per il cambio. | Ho portato gli scontrini alla cassa per il cambio. | Ho portato il scontrini alla cassa per il cambio., Ho portato i scontrini alla cassa per il cambio., Ho portato i pacchi alla cassa per il cambio.
-Sara ha perso il biglietto e non la trova più. | Sara ha perso il biglietto e non lo trova più. | Sara ha perso il biglietto e non li trova più., Sara ha perso il biglietto e non le trova più., Sara ha trovato il biglietto sotto il tappeto.
-Ho comprato le zucchine e li ho messe in frigo. | Ho comprato le zucchine e le ho messe in frigo. | Ho comprato le zucchine e lo ho messe in frigo., Ho comprato le zucchine e la ho messe in frigo., Ho comprato le zucchine e le ho messe in forno.
-La sciarpa era sul divano e l'ho trovato subito. | La sciarpa era sul divano e l'ho trovata subito. | La sciarpa era sul divano e l'ho trovate subito., La sciarpa era sul divano e l'ho trovati subito., La sciarpa era sul divano e l'ho trovata dopo un'ora.
-I biscotti erano nel vaso e le ho mangiati tutti. | I biscotti erano nel vaso e li ho mangiati tutti. | I biscotti erano nel vaso e la ho mangiati tutti., I biscotti erano nel vaso e lo ho mangiati tutti., I biscotti erano nel vaso e li ho lasciati lì.
-Eleonora si ha seduta sul gradino all'ombra. | Eleonora si è seduta sul gradino all'ombra. | Eleonora si sei seduta sul gradino all'ombra., Eleonora si hanno seduta sul gradino all'ombra., Eleonora si è seduta sul gradino al sole.
-Lucia si è lavati le mani prima di servire la cena. | Lucia si è lavata le mani prima di servire la cena. | Lucia si è lavando le mani prima di servire la cena., Lucia si ha lavata le mani prima di servire la cena., Lucia si è asciugata le mani prima di servire la cena.
-Dopo pranzo siamo rimaste a tavola e abbiamo parlati del viaggio. | Dopo pranzo siamo rimaste a tavola e abbiamo parlato del viaggio. | Dopo pranzo siamo rimaste a tavola e abbiamo parlate del viaggio., Dopo pranzo siamo rimaste a tavola e abbiamo parlando del viaggio., Dopo pranzo siamo rimaste a tavola e abbiamo parlato del lavoro.
-Luca e Anna si è incontrati davanti alla fontana. | Luca e Anna si sono incontrati davanti alla fontana. | Luca e Anna si siamo incontrati davanti alla fontana., Luca e Anna si siete incontrati davanti alla fontana., Luca e Anna si sono incontrati davanti al forno.
-Luca si hanno alzato prima della sveglia. | Luca si è alzato prima della sveglia. | Luca si sei alzato prima della sveglia., Luca si siete alzato prima della sveglia., Luca si è alzato dopo la sveglia.
-Non so dove voi avete messa la custodia. | Non so dove voi avete messo la custodia. | Non so dove voi avete messe la custodia., Non so dove voi avete mettono la custodia., Non so dove voi avete messo la borsa.
-Il falegname hanno montato le mensole ieri mattina. | Il falegname ha montato le mensole ieri mattina. | Il falegname abbiamo montato le mensole ieri mattina., Il falegname è montato le mensole ieri mattina., Il falegname ha smontato le mensole ieri mattina.
-Sofia era stanca e si è coricare presto. | Sofia era stanca e si è coricata presto. | Sofia era stanca e si è coricato presto., Sofia era stanca e si è coricati presto., Sofia era stanca e si è coricata tardi.
-Fabio ha uscito di casa con i guanti. | Fabio è uscito di casa con i guanti. | Fabio sono uscito di casa con i guanti., Fabio è uscita di casa con i guanti., Fabio è uscito di casa senza guanti.
-Chiara sono andata a piedi fino al mercato. | Chiara è andata a piedi fino al mercato. | Chiara ha andata a piedi fino al mercato., Chiara sei andata a piedi fino al mercato., Chiara è andata in bici fino al mercato.
-Marta e Lucia sono entrato dal cancello laterale. | Marta e Lucia sono entrate dal cancello laterale. | Marta e Lucia sono entrata dal cancello laterale., Marta e Lucia sono entrare dal cancello laterale., Marta e Lucia sono entrate dal cancello principale.
-Spero che tu possa venendo a cena da noi. | Spero che tu possa venire a cena da noi. | Spero che tu possa vieni a cena da noi., Spero che tu possa venuto a cena da noi., Spero che tu possa venire a pranzo da noi.
-Preferisco che voi resti al caldo fino a domani. | Preferisco che voi restiate al caldo fino a domani. | Preferisco che voi restino al caldo fino a domani., Preferisco che voi restiamo al caldo fino a domani., Preferisco che voi restiate al caldo fino a stasera.
-Bisogna che i pacchi arriviamo entro venerdì. | Bisogna che i pacchi arrivino entro venerdì. | Bisogna che i pacchi arrivi entro venerdì., Bisogna che i pacchi arriviate entro venerdì., Bisogna che i pacchi arrivino entro martedì.
-Sarebbe meglio che noi esca dopo pranzo. | Sarebbe meglio che noi uscissimo dopo pranzo. | Sarebbe meglio che noi usciste dopo pranzo., Sarebbe meglio che noi uscissero dopo pranzo., Sarebbe meglio che noi uscissimo prima di pranzo.
-Vorrei che voi mi facessi sapere l'orario oggi. | Vorrei che voi mi faceste sapere l'orario oggi. | Vorrei che voi mi faccio sapere l'orario oggi., Vorrei che voi mi facessimo sapere l'orario oggi., Vorrei che voi mi faceste sapere l'orario domani.
-Vorrei che le due tende fosse della stessa lunghezza. | Vorrei che le due tende fossero della stessa lunghezza. | Vorrei che le due tende fossimo della stessa lunghezza., Vorrei che le due tende foste della stessa lunghezza., Vorrei che le due tende fossero dello stesso colore.
-Se il cielo fosse sereno noi si potremmo cenare fuori. | Se il cielo fosse sereno noi potremmo cenare fuori. | Se il cielo fosse sereno noi potrei cenare fuori., Se il cielo fosse sereno noi potreste cenare fuori., Se il cielo fosse sereno noi potremmo cenare dentro.
-Prima di uscito ricordati di prendere le chiavi. | Prima di uscire ricordati di prendere le chiavi. | Prima di esci ricordati di prendere le chiavi., Prima di uscivi ricordati di prendere le chiavi., Prima di uscire ricordati di prendere il portafoglio.
-Invece di aspetta il bus ho fatto la strada a piedi. | Invece di aspettare il bus ho fatto la strada a piedi. | Invece di aspettando il bus ho fatto la strada a piedi., Invece di aspettato il bus ho fatto la strada a piedi., Invece di aspettare il bus ho fatto la strada in bici.
-Vorrei assaggi il dolce prima di servirlo. | Vorrei assaggiare il dolce prima di servirlo. | Vorrei assaggiando il dolce prima di servirlo., Vorrei assaggiato il dolce prima di servirlo., Vorrei tagliare il dolce prima di servirlo.
-Smetti di ride e ascolta fino alla fine. | Smetti di ridere e ascolta fino alla fine. | Smetti di ridendo e ascolta fino alla fine., Smetti di ridevi e ascolta fino alla fine., Smetti di leggere e ascolta fino alla fine.
-Possiamo accendiamo la luce in corridoio? | Possiamo accendere la luce in corridoio? | Possiamo acceso la luce in corridoio?, Possiamo accendendo la luce in corridoio?, Possiamo spegnere la luce in corridoio?
-Non riesco a trovando il numero della ricevuta. | Non riesco a trovare il numero della ricevuta. | Non riesco a trovo il numero della ricevuta., Non riesco a trovato il numero della ricevuta., Non riesco a trovare la data della ricevuta.
-Ha appena finito di stira le camicie. | Ha appena finito di stirare le camicie. | Ha appena finito di stirando le camicie., Ha appena finito di stirato le camicie., Ha appena finito di lavare le camicie.
-Mi sono ripromesso di leggendo almeno dieci pagine al giorno. | Mi sono ripromesso di leggere almeno dieci pagine al giorno. | Mi sono ripromesso di leggo almeno dieci pagine al giorno., Mi sono ripromesso di letto almeno dieci pagine al giorno., Mi sono ripromesso di leggere almeno venti pagine al giorno.
-Per vedo meglio il disegno ho acceso la lampada. | Per vedere meglio il disegno ho acceso la lampada. | Per vediamo meglio il disegno ho acceso la lampada., Per visto meglio il disegno ho acceso la lampada., Per vedere meglio il disegno ho aperto le tende.
-Sto scrivere un biglietto per il vicino. | Sto scrivendo un biglietto per il vicino. | Sto scrivo un biglietto per il vicino., Sto scritto un biglietto per il vicino., Sto scrivendo un biglietto per mia sorella.
-Ti chiedo di sposti la bicicletta dal passaggio. | Ti chiedo di spostare la bicicletta dal passaggio. | Ti chiedo di spostando la bicicletta dal passaggio., Ti chiedo di spostato la bicicletta dal passaggio., Ti chiedo di spostare la bicicletta dal cortile.
-Vorremmo prenotiamo un tavolo per quattro. | Vorremmo prenotare un tavolo per quattro. | Vorremmo prenotando un tavolo per quattro., Vorremmo prenotato un tavolo per quattro., Vorremmo prenotare un tavolo per due.
-Dovete consegnate il modulo entro mezzogiorno. | Dovete consegnare il modulo entro mezzogiorno. | Dovete consegnando il modulo entro mezzogiorno., Dovete consegnato il modulo entro mezzogiorno., Dovete consegnare il modulo entro sera.
-Era così buio che non potevo vedevo il sentiero. | Era così buio che non potevo vedere il sentiero. | Era così buio che non potevo vedendo il sentiero., Era così buio che non potevo visto il sentiero., Era così buio che non potevo vedere il ponte.
+Le finestre sono rimasto aperte tutta la notte. | Le finestre sono rimaste aperte tutta la notte. | Le finestre sono rimasti aperte tutta la notte., Le finestre sono rimasta aperte tutta la notte., Le finestre è rimaste chiuse tutta la notte.
+La porta del salotto è chiuso a chiave. | La porta del salotto è chiusa a chiave. | La porta del salotto è chiuse a chiave., La porta del salotto è chiusi a chiave., La porta del salotto sono aperta.
+I fiori sul balcone sono gialla. | I fiori sul balcone sono gialli. | I fiori sul balcone sono giallo., I fiori sul balcone sono gialle., I fiori sul balcone sono rosse.
+Gli asciugamani nel cassetto sono ancora umida. | Gli asciugamani nel cassetto sono ancora umidi. | Gli asciugamani nel cassetto sono ancora umide., Gli asciugamani nel cassetto sono ancora umido., Gli asciugamani nel cassetto sono già asciutta.
+Le pesche sul tavolo sembrano maturo. | Le pesche sul tavolo sembrano mature. | Le pesche sul tavolo sembrano maturi., Le pesche sul tavolo sembrano matura., Le pesche sul tavolo sembrano acerbi.
+Le sedie di paglia sono tutti occupate. | Le sedie di paglia sono tutte occupate. | Le sedie di paglia sono tutta occupate., Le sedie di paglia sono tutto occupate., Le sedie di paglia sono tutte libero.
+Questo zaini ha uno strappo sul fondo. | Questo zaino ha uno strappo sul fondo. | Questi zaino ha uno strappo sul fondo., Queste zaino ha uno strappo sul fondo., Questo zaino è intatti.
+Queste libro è ancora da leggere. | Questo libro è ancora da leggere. | Questi libro è ancora da leggere., Quella libro è ancora da leggere., Questo libro è già stato letta.
+Quella bambini aspettano davanti al cancello. | Quei bambini aspettano davanti al cancello. | Quegli bambini aspettano davanti al cancello., Quel bambini aspettano davanti al cancello., Quegli bambini aspettano in cucina.
+Le mie scarpa sono piene di sabbia. | Le mie scarpe sono piene di sabbia. | Le mia scarpe sono piene di sabbia., I mie scarpe sono piene di sabbia., Le mie scarpe sono pulita.
+Ho rimesso i tuoi occhiale sul comodino. | Ho rimesso i tuoi occhiali sul comodino. | Ho rimesso i tuo occhiali sul comodino., Ho rimesso il tuoi occhiali sul comodino., Ho rimesso i tuoi occhiale in bagno.
+Le chiavi nuove sono appesa vicino alla porta. | Le chiavi nuove sono appese vicino alla porta. | Le chiavi nuove sono appeso vicino alla porta., Le chiavi nuove sono appesi vicino alla porta., Le chiavi nuove è nel cassetto.
+Le sedie erano allineato contro il muro. | Le sedie erano allineate contro il muro. | Le sedie erano allineati contro il muro., Le sedie erano allineata contro il muro., Le sedie erano sparso per la stanza.
+Questa gonna è più lungo dell'altra. | Questa gonna è più lunga dell'altra. | Questa gonna è più lunghi dell'altra., Questa gonna è più lunghe dell'altra., Questa gonna è più corti dell'altra.
+L'acqua nel secchio è ancora tiepido. | L'acqua nel secchio è ancora tiepida. | L'acqua nel secchio è ancora tiepide., L'acqua nel secchio è ancora tiepidi., L'acqua nel secchio è ghiacciate.
+Il latte è rimasta fuori dal frigo. | Il latte è rimasto fuori dal frigo. | Il latte è rimaste fuori dal frigo., Il latte è rimasti fuori dal frigo., Il latte è rimasti in frigo.
+Le uova sono caduti dal ripiano più alto. | Le uova sono cadute dal ripiano più alto. | Le uova sono caduta dal ripiano più alto., Le uova sono caduto dal ripiano più alto., Le uova sono caduto dal ripiano più basso.
+Il bambino si è addormentata sul divano. | Il bambino si è addormentato sul divano. | Il bambino si è addormentati sul divano., Il bambino si è addormentate sul divano., Il bambino si è addormentati sul tappeto.
+La panchina era bagnati per la pioggia. | La panchina era bagnata per la pioggia. | La panchina era bagnato per la pioggia., La panchina era bagnate per la pioggia., La panchina era asciutte.
+In vetrina c'erano tre cappello di paglia. | In vetrina c'erano tre cappelli di paglia. | In vetrina c'erano tre cappelle di paglia., In vetrina c'erano tre cappello di paglie., In vetrina c'erano tre cappello di lana.
+Sul ramo c'erano due scoiattolo. | Sul ramo c'erano due scoiattoli. | Sul ramo c'erano uno scoiattolo., Sul ramo c'era due scoiattoli., Sul ramo c'erano due passero.
+Mi serve due matite ben temperate. | Mi servono due matite ben temperate. | Servono due matita ben temperate., Mi serviva due matite ben temperate., Mi serviamo due penne nuove.
+A che ora partono il primo treno? | A che ora parte il primo treno? | A che ora partite il primo treno?, A che ora parto il primo treno?, A che ora partiamo l'ultimo treno?
+Dove finisce i binari di servizio? | Dove finiscono i binari di servizio? | Dove finisci i binari di servizio?, Dove finiscono il binario di servizio?, Dove inizia i binari di servizio?
+Nel cassetto c'è ancora quattro tovaglioli. | Nel cassetto ci sono ancora quattro tovaglioli. | Nel cassetto ci sei ancora quattro tovaglioli., Nel cassetto ci siamo ancora quattro tovaglioli., Nel cassetto c'è ancora quattro cucchiai.
+Le rondini torna ogni primavera sotto il tetto. | Le rondini tornano ogni primavera sotto il tetto. | Le rondini torni ogni primavera sotto il tetto., Le rondini torno ogni primavera sotto il tetto., Le rondini torni ogni primavera sotto il ponte.
+I due traghetti parte dallo stesso molo. | I due traghetti partono dallo stesso molo. | I due traghetti partiamo dallo stesso molo., I due traghetti partite dallo stesso molo., I due traghetti parto da due moli diversi.
+La stampante si accendono con il tasto verde. | La stampante si accende con il tasto verde. | La stampante si accendi con il tasto verde., La stampante si accendo con il tasto verde., La stampante si accendiamo con il tasto rosso.
+Io e mia sorella abita nello stesso quartiere. | Io e mia sorella abitiamo nello stesso quartiere. | Io e mia sorella abitate nello stesso quartiere., Io e mia sorella abitano nello stesso quartiere., Io e mia sorella abitano in quartieri diversi.
+Quando tu arrivate mi fai uno squillo? | Quando tu arrivi mi fai uno squillo? | Quando tu arrivo mi fai uno squillo?, Quando tu arrivano mi fai uno squillo?, Quando tu partiamo mi fai uno squillo?
+Io vado al mercato e voi restiamo a casa. | Io vado al mercato e voi restate a casa. | Io vado al mercato e voi restano a casa., Io vado al mercato e voi resto a casa., Io vado al mercato e voi andiamo al parco.
+Noi mi alziamo tutti i giorni alle sette. | Noi ci alziamo tutti i giorni alle sette. | Noi ci alzano tutti i giorni alle sette., Noi ci alzi tutti i giorni alle sette., Noi ci alzate tutti i giorni alle otto.
+I clienti si ferma davanti alla vetrina. | I clienti si fermano davanti alla vetrina. | I clienti si fermo davanti alla vetrina., I clienti si fermate davanti alla vetrina., I clienti si fermo davanti all'edicola.
+Oggi io hanno voglia di passeggiare. | Oggi io ho voglia di passeggiare. | Oggi io hai voglia di passeggiare., Oggi io avete voglia di passeggiare., Oggi io ha voglia di riposare.
+Ieri noi siamo restati a casa perché piovevano. | Ieri noi siamo restati a casa perché pioveva. | Ieri noi siamo restati a casa perché piovevi., Ieri noi siamo restati a casa perché piovevate., Ieri noi siamo restati a casa perché nevicavano.
+Domani voi andremo in biblioteca a studiare. | Domani voi andrete in biblioteca a studiare. | Domani voi andranno in biblioteca a studiare., Domani voi andrai in biblioteca a studiare., Domani voi andrai in piscina a nuotare.
+Stamattina noi hanno aspettato il tram per mezz'ora. | Stamattina noi abbiamo aspettato il tram per mezz'ora. | Stamattina noi avete aspettato il tram per mezz'ora., Stamattina noi ha aspettato il tram per mezz'ora., Stamattina noi hanno aspettato il tram per un'ora.
+I miei vicini ha raccolto tutte le foglie dal vialetto. | I miei vicini hanno raccolto tutte le foglie dal vialetto. | I miei vicini avete raccolto tutte le foglie dal vialetto., I miei vicini abbiamo raccolto tutte le foglie dal vialetto., I miei vicini ha sparso tutte le foglie sul vialetto.
+La prossima settimana io cambierete la lampadina in cucina. | La prossima settimana io cambierò la lampadina in cucina. | La prossima settimana io cambierai la lampadina in cucina., La prossima settimana io cambieremo la lampadina in cucina., La prossima settimana io cambierete la lampadina in bagno.
+Abbiamo scrivuto il nostro recapito sul modulo. | Abbiamo scritto il nostro recapito sul modulo. | Abbiamo scrivere il nostro recapito sul modulo., Abbiamo scritti il nostro recapito sul modulo., Abbiamo scrivuto il prezzo sul modulo.
+Ho aprito il cancello prima che arrivasse il corriere. | Ho aperto il cancello prima che arrivasse il corriere. | Ho aprendo il cancello prima che arrivasse il corriere., Ho aprì il cancello prima che arrivasse il corriere., Ho chiuduto il cancello prima che arrivasse il corriere.
+Hai leggiuto il messaggio sulla bacheca? | Hai letto il messaggio sulla bacheca? | Hai leggere il messaggio sulla bacheca?, Hai leggendo il messaggio sulla bacheca?, Hai leggiuto il messaggio sul telefono?
+Il vento ha rompito il ramo più sottile. | Il vento ha rotto il ramo più sottile. | Il vento ha rompe il ramo più sottile., Il vento ha rompendo il ramo più sottile., Il vento ha rompito il ramo più robusto.
+La sarta ha correggiuto la lunghezza delle maniche. | La sarta ha corretto la lunghezza delle maniche. | La sarta ha corregge la lunghezza delle maniche., La sarta ha correggere la lunghezza delle maniche., La sarta ha correggiuto la larghezza delle maniche.
+Ho prenduto il sentiero che passa dietro il fienile. | Ho preso il sentiero che passa dietro il fienile. | Ho prendendo il sentiero che passa dietro il fienile., Ho prende il sentiero che passa dietro il fienile., Ho prenduto il sentiero che passa davanti al fienile.
+Il treno è partiti alle otto in punto. | Il treno è partito alle otto in punto. | Il treno è partita alle otto in punto., Il treno è partite alle otto in punto., Il treno è partiti alle nove in punto.
+La porta si è chiuduta da sola. | La porta si è chiusa da sola. | La porta si è chiudere da sola., La porta si è chiuso da sola., La porta si è aperto da sola.
+Le foglie sono caduto tutte insieme con la prima gelata. | Le foglie sono cadute tutte insieme con la prima gelata. | Le foglie sono caduti tutte insieme con la prima gelata., Le foglie sono caduta tutte insieme con la prima gelata., Le foglie sono caduti tutte insieme con la seconda gelata.
+Il cane è corse verso il cancello. | Il cane è corso verso il cancello. | Il cane è corsa verso il cancello., Il cane è corsi verso il cancello., Il cane è corsi verso il portone.
+I fiori è appassiti per il caldo. | I fiori sono appassiti per il caldo. | I fiori sei appassiti per il caldo., I fiori siamo appassiti per il caldo., I fiori sono appassito per il freddo.
+Ho messo la cartella nel armadio dell'ingresso. | Ho messo la cartella nell'armadio dell'ingresso. | Ho messo la cartella nello armadio dell'ingresso., Ho messo la cartella nei armadio dell'ingresso., Ho messo la cartella sotto gli armadio dell'ingresso.
+Ho incontrato mia cugina allo uscita del cinema. | Ho incontrato mia cugina all'uscita del cinema. | Ho incontrato mia cugina alle uscita del cinema., Ho incontrato mia cugina al uscita del cinema., Ho incontrato mia cugina allo entrata del cinema.
+Le biciclette sono dentro dello rimessa. | Le biciclette sono dentro la rimessa. | Le biciclette sono dentro nei rimessa., Le biciclette sono dentro dei rimessa., Le biciclette sono accanto alle rimessa.
+Il gatto si è nascosto sotto gli letto. | Il gatto si è nascosto sotto il letto. | Il gatto si è nascosto sotto i letto., Il gatto si è nascosto sotto ai letto., Il gatto si è nascosto sopra lo letto.
+Ci vediamo alle ingresso del parco. | Ci vediamo all'ingresso del parco. | Ci vediamo al ingresso del parco., Ci vediamo ai ingresso del parco., Ci vediamo al uscita del parco.
+Ho lasciato il cappotto sulla appendiabiti. | Ho lasciato il cappotto sull'appendiabiti. | Ho lasciato il cappotto sullo appendiabiti., Ho lasciato il cappotto sulle appendiabiti., Ho lasciato il cappotto sullo sedia.
+Le tazze sono nello mensola sopra il lavello. | Le tazze sono sulla mensola sopra il lavello. | Le tazze sono sul mensola sopra il lavello., Le tazze sono sulla mensole sopra il lavello., Le tazze sono nello credenza.
+I semi cadono dalle ramo più alto. | I semi cadono dal ramo più alto. | I semi cadono dai ramo più alto., I semi cadono dalla ramo più alto., I semi cadono dalla ramo più basso.
+Abbiamo passeggiato lungo dei fiume. | Abbiamo passeggiato lungo il fiume. | Abbiamo passeggiato lungo i fiume., Abbiamo passeggiato lungo al fiume., Abbiamo passeggiato lungo i viale.
+Le scarpe sono accanto allo porta d'ingresso. | Le scarpe sono accanto alla porta d'ingresso. | Le scarpe sono accanto ai porta d'ingresso., Le scarpe sono accanto al porta d'ingresso., Le scarpe sono accanto allo porta del bagno.
+Stasera ceniamo dai casa di mia zia. | Stasera ceniamo a casa di mia zia. | Stasera ceniamo alle casa di mia zia., Stasera ceniamo dallo casa di mia zia., Stasera ceniamo alle casa di mia nonna.
+Per arrivare in piazza passiamo dentro allo galleria. | Per arrivare in piazza passiamo dentro alla galleria. | Per arrivare in piazza passiamo dentro agli galleria., Per arrivare in piazza passiamo dentro al galleria., Per arrivare in piazza passiamo dietro lo galleria.
+Ho poggiato le borse sullo tavolo dell'ingresso. | Ho poggiato le borse sul tavolo dell'ingresso. | Ho poggiato le borse sulla tavolo dell'ingresso., Ho poggiato le borse sui tavolo dell'ingresso., Ho poggiato le borse sotto la tavolo dell'ingresso.
+Mi piace passeggiare tra il alberi del parco. | Mi piace passeggiare tra gli alberi del parco. | Mi piace passeggiare tra lo alberi del parco., Mi piace passeggiare tra i alberi del parco., Mi piace passeggiare tra il alberi del frutteto.
+Sul vassoio c'è uno fetta di torta. | Sul vassoio c'è una fetta di torta. | Sul vassoio c'è un fetta di torta., Sul vassoio c'è alcuni fetta di torta., Sul vassoio c'è uno fetta di pane.
+Mi presti il zaino da montagna? | Mi presti lo zaino da montagna? | Mi presti gli zaino da montagna?, Mi presti la zaino da montagna?, Mi presti il zaino da scuola?
+La guida ha fermato i gruppo davanti alla fontana. | La guida ha fermato il gruppo davanti alla fontana. | La guida ha fermato gli gruppo davanti alla fontana., La guida ha fermato la gruppo davanti alla fontana., La guida ha fermato la gruppo davanti al museo.
+L'ortolano ha pesato le mele e gli pere. | L'ortolano ha pesato le mele e le pere. | L'ortolano ha pesato le mele e i pere., L'ortolano ha pesato le mele e il pere., L'ortolano ha pesato le mele e gli prugne.
+Lo specchi si è appannato dopo la doccia. | Lo specchio si è appannato dopo la doccia. | Gli specchio si è appannato dopo la doccia., Lo specchio si sono appannato dopo la doccia., Lo specchio si sono rotto dopo la doccia.
+La scatola contiene un cucchiaio e una coltello. | La scatola contiene un cucchiaio e un coltello. | La scatola contiene un cucchiaio e uno coltello., La scatola contiene un cucchiaio e alcuni coltello., La scatola contiene un cucchiaio e uno forchetta.
+Ho visto alcuni cigni e una anatre. | Ho visto alcuni cigni e alcune anatre. | Ho visto alcuni cigni e uno anatre., Ho visto alcuni cigni e una sola anatre., Ho visto alcuni cigni e uno airone.
+Abbiamo comprato uno ombrello a righe per la terrazza. | Abbiamo comprato un ombrello a righe per la terrazza. | Abbiamo comprato una ombrello a righe per la terrazza., Abbiamo comprato alcuni ombrello a righe per la terrazza., Abbiamo comprato uno ombrello a pois per la terrazza.
+Gli gradini erano coperti di foglie. | I gradini erano coperti di foglie. | Lo gradini erano coperti di foglie., Il gradini erano coperti di foglie., Gli gradini erano coperti di sabbia.
+Ho portato le scontrini alla cassa per il cambio. | Ho portato gli scontrini alla cassa per il cambio. | Ho portato il scontrini alla cassa per il cambio., Ho portato i scontrini alla cassa per il cambio., Ho portato gli pacchi alla cassa per il cambio.
+Sara ha perso il biglietto e non la trova più. | Sara ha perso il biglietto e non lo trova più. | Sara ha perso il biglietto e non li trova più., Sara ha perso il biglietto e non le trova più., Sara ha trovato la biglietto sotto il tappeto.
+Ho comprato le zucchine e li ho messe in frigo. | Ho comprato le zucchine e le ho messe in frigo. | Ho comprato le zucchine e lo ho messe in frigo., Ho comprato le zucchine e la ho messe in frigo., Ho comprato le zucchine e li ho messe in forno.
+La sciarpa era sul divano e l'ho trovato subito. | La sciarpa era sul divano e l'ho trovata subito. | La sciarpa era sul divano e l'ho trovate subito., La sciarpa era sul divano e l'ho trovati subito., La sciarpa era sul divano e l'ho trovate dopo un'ora.
+I biscotti erano nel vaso e le ho mangiati tutti. | I biscotti erano nel vaso e li ho mangiati tutti. | I biscotti erano nel vaso e la ho mangiati tutti., I biscotti erano nel vaso e lo ho mangiati tutti., I biscotti erano nel vaso e le ho lasciati lì.
+Eleonora si ha seduta sul gradino all'ombra. | Eleonora si è seduta sul gradino all'ombra. | Eleonora si sei seduta sul gradino all'ombra., Eleonora si hanno seduta sul gradino all'ombra., Eleonora si ha seduta sul gradino al sole.
+Lucia si è lavati le mani prima di servire la cena. | Lucia si è lavata le mani prima di servire la cena. | Lucia si è lavando le mani prima di servire la cena., Lucia si ha lavata le mani prima di servire la cena., Lucia si ha asciugata le mani prima di servire la cena.
+Dopo pranzo siamo rimaste a tavola e abbiamo parlati del viaggio. | Dopo pranzo siamo rimaste a tavola e abbiamo parlato del viaggio. | Dopo pranzo siamo rimaste a tavola e abbiamo parlate del viaggio., Dopo pranzo siamo rimaste a tavola e abbiamo parlando del viaggio., Dopo pranzo siamo rimaste a tavola e abbiamo parlando del lavoro.
+Luca e Anna si è incontrati davanti alla fontana. | Luca e Anna si sono incontrati davanti alla fontana. | Luca e Anna si siamo incontrati davanti alla fontana., Luca e Anna si siete incontrati davanti alla fontana., Luca e Anna si siamo incontrati davanti al forno.
+Luca si hanno alzato prima della sveglia. | Luca si è alzato prima della sveglia. | Luca si sei alzato prima della sveglia., Luca si siete alzato prima della sveglia., Luca si siete alzato dopo la sveglia.
+Non so dove voi avete mettuto la custodia. | Non so dove voi avete messo la custodia. | Non so dove voi avete messo le custodia., Non so dove voi avete mettono la custodia., Non so dove voi avete mettono la borsa.
+Il falegname hanno montato le mensole ieri mattina. | Il falegname ha montato le mensole ieri mattina. | Il falegname abbiamo montato le mensole ieri mattina., Il falegname è montato le mensole ieri mattina., Il falegname hanno smontato le mensole ieri mattina.
+Sofia era stanca e si è coricare presto. | Sofia era stanca e si è coricata presto. | Sofia era stanca e si è coricato presto., Sofia era stanca e si è coricati presto., Sofia era stanca e si è coricati tardi.
+Fabio ha uscito di casa con i guanti. | Fabio è uscito di casa con i guanti. | Fabio sono uscito di casa con i guanti., Fabio è uscita di casa con i guanti., Fabio ha uscito di casa senza guanti.
+Chiara sono andata a piedi fino al mercato. | Chiara è andata a piedi fino al mercato. | Chiara ha andata a piedi fino al mercato., Chiara sei andata a piedi fino al mercato., Chiara ha andata in bici fino al mercato.
+Marta e Lucia sono entrato dal cancello laterale. | Marta e Lucia sono entrate dal cancello laterale. | Marta e Lucia sono entrata dal cancello laterale., Marta e Lucia sono entrare dal cancello laterale., Marta e Lucia sono entrato dal cancello principale.
+Spero che tu possa venendo a cena da noi. | Spero che tu possa venire a cena da noi. | Spero che tu possa vieni a cena da noi., Spero che tu possa venuto a cena da noi., Spero che tu possa venendo a pranzo da noi.
+Preferisco che voi resti al caldo fino a domani. | Preferisco che voi restiate al caldo fino a domani. | Preferisco che voi restino al caldo fino a domani., Preferisco che voi restiamo al caldo fino a domani., Preferisco che voi restino al caldo fino a stasera.
+Bisogna che i pacchi arriviamo entro venerdì. | Bisogna che i pacchi arrivino entro venerdì. | Bisogna che i pacchi arrivi entro venerdì., Bisogna che i pacchi arriviate entro venerdì., Bisogna che i pacchi arriviate entro martedì.
+Sarebbe meglio che noi esca dopo pranzo. | Sarebbe meglio che noi uscissimo dopo pranzo. | Sarebbe meglio che noi usciste dopo pranzo., Sarebbe meglio che noi uscissero dopo pranzo., Sarebbe meglio che noi uscissero prima di pranzo.
+Vorrei che voi mi facessi sapere l'orario oggi. | Vorrei che voi mi faceste sapere l'orario oggi. | Vorrei che voi mi faccio sapere l'orario oggi., Vorrei che voi mi facessimo sapere l'orario oggi., Vorrei che voi mi facessimo sapere l'orario domani.
+Vorrei che le due tende fosse della stessa lunghezza. | Vorrei che le due tende fossero della stessa lunghezza. | Vorrei che le due tende fossimo della stessa lunghezza., Vorrei che le due tende foste della stessa lunghezza., Vorrei che le due tende foste dello stesso colore.
+Se il cielo fosse sereno noi si potremmo cenare fuori. | Se il cielo fosse sereno noi potremmo cenare fuori. | Se il cielo fosse sereno noi potrei cenare fuori., Se il cielo fosse sereno noi potreste cenare fuori., Se il cielo fosse sereno noi potreste cenare dentro.
+Prima di uscito ricordati di prendere le chiavi. | Prima di uscire ricordati di prendere le chiavi. | Prima di esci ricordati di prendere le chiavi., Prima di uscivi ricordati di prendere le chiavi., Prima di uscito ricordati di prendere il portafoglio.
+Invece di aspetta il bus ho fatto la strada a piedi. | Invece di aspettare il bus ho fatto la strada a piedi. | Invece di aspettando il bus ho fatto la strada a piedi., Invece di aspettato il bus ho fatto la strada a piedi., Invece di aspettato il bus ho fatto la strada in bici.
+Vorrei assaggi il dolce prima di servirlo. | Vorrei assaggiare il dolce prima di servirlo. | Vorrei assaggiando il dolce prima di servirlo., Vorrei assaggiato il dolce prima di servirlo., Vorrei tagliando il dolce prima di servirlo.
+Smetti di ride e ascolta fino alla fine. | Smetti di ridere e ascolta fino alla fine. | Smetti di ridendo e ascolta fino alla fine., Smetti di ridevi e ascolta fino alla fine., Smetti di leggendo e ascolta fino alla fine.
+Possiamo accendiamo la luce in corridoio? | Possiamo accendere la luce in corridoio? | Possiamo acceso la luce in corridoio?, Possiamo accendendo la luce in corridoio?, Possiamo spegnendo la luce in corridoio?
+Non riesco a trovando il numero della ricevuta. | Non riesco a trovare il numero della ricevuta. | Non riesco a trovo il numero della ricevuta., Non riesco a trovato il numero della ricevuta., Non riesco a trovato la data della ricevuta.
+Ha appena finito di stira le camicie. | Ha appena finito di stirare le camicie. | Ha appena finito di stirando le camicie., Ha appena finito di stirato le camicie., Ha appena finito di lavato le camicie.
+Mi sono ripromesso di leggendo almeno dieci pagine al giorno. | Mi sono ripromesso di leggere almeno dieci pagine al giorno. | Mi sono ripromesso di leggo almeno dieci pagine al giorno., Mi sono ripromesso di letto almeno dieci pagine al giorno., Mi sono ripromesso di letto almeno venti pagine al giorno.
+Per vedo meglio il disegno ho acceso la lampada. | Per vedere meglio il disegno ho acceso la lampada. | Per vediamo meglio il disegno ho acceso la lampada., Per visto meglio il disegno ho acceso la lampada., Per visto meglio il disegno ho aperto le tende.
+Sto scrivere un biglietto per il vicino. | Sto scrivendo un biglietto per il vicino. | Sto scrivo un biglietto per il vicino., Sto scritto un biglietto per il vicino., Sto scritto un biglietto per mia sorella.
+Ti chiedo di sposti la bicicletta dal passaggio. | Ti chiedo di spostare la bicicletta dal passaggio. | Ti chiedo di spostando la bicicletta dal passaggio., Ti chiedo di spostato la bicicletta dal passaggio., Ti chiedo di spostato la bicicletta dal cortile.
+Vorremmo prenotiamo un tavolo per quattro. | Vorremmo prenotare un tavolo per quattro. | Vorremmo prenotando un tavolo per quattro., Vorremmo prenotato un tavolo per quattro., Vorremmo prenotato un tavolo per due.
+Dovete consegnate il modulo entro mezzogiorno. | Dovete consegnare il modulo entro mezzogiorno. | Dovete consegnando il modulo entro mezzogiorno., Dovete consegnato il modulo entro mezzogiorno., Dovete consegnato il modulo entro sera.
+Era così buio che non potevo vedevo il sentiero. | Era così buio che non potevo vedere il sentiero. | Era così buio che non potevo vedendo il sentiero., Era così buio che non potevo visto il sentiero., Era così buio che non potevo vedendo il ponte.
 ''',
   'groups': r'''
 Stanze di casa: cucina, soggiorno, bagno, corridoio
@@ -1367,7 +1367,7 @@ Parti della mano: pollice, unghia, palmo, nocca
 Frutti di bosco: mirtillo, lampone, mora, ribes
 Oggetti da scrivania: cucitrice, calcolatrice, portapenne, levapunti
 Luoghi per nuotare: piscina, lago, mare, laguna
-Parentele femminili: sorella, nonna, cugina, nipote
+Parentele femminili: sorella, nonna, cugina, zia
 
 Indicazioni per chi guida: stop, precedenza, senso unico, divieto
 Dolci al cucchiaio: tiramisù, budino, bavarese, panna cotta
@@ -1380,7 +1380,7 @@ Zone del volto: fronte, mento, guancia, tempia
 Voci di pagamento: acconto, saldo, rata, caparra
 
 Cotture senza forno: bollire, friggere, lessare, saltare
-Locali per spettacoli: teatro, cinema, auditorium, arena
+Luoghi per spettacoli: teatro, cinema, auditorium, arena
 Calzature aperte: sandali, infradito, zoccoli, ciabatte
 Fiori da bulbo: tulipano, narciso, giacinto, amarillide
 
@@ -1401,11 +1401,11 @@ Ortaggi da foglia: lattuga, bietola, spinacio, scarola
 
 Legumi comuni: fagiolo, cece, lenticchia, pisello
 Attrezzi per dipingere: pennello, spatola, rullo, aerografo
-Zone della stazione: binario, atrio, sottopasso, pensilina
+Elementi di una stazione ferroviaria: binario, atrio, sottopasso, pensilina
 Parti del piede: tallone, alluce, pianta, collo
 
 Soffi di vento: raffica, brezza, folata, refolo
-Capi da collo: sciarpa, foulard, cravatta, papillon
+Accessori da portare al collo: sciarpa, foulard, cravatta, papillon
 Attività con la carta: origami, collage, découpage, cartapesta
 Punti della strada: incrocio, rotonda, svincolo, bivio
 
@@ -1434,12 +1434,12 @@ Tagli di capelli: caschetto, scalato, mullet, rasato
 Elementi della pista: corsia, traguardo, cordolo, partenza
 Condimenti per insalata: olio, aceto, senape, citronette
 
-Correzione della vista: occhiali, lenti, montatura, diottria
+Componenti degli occhiali: lenti, montatura, stanghette, naselli
 Alberi da frutto: melo, pero, pesco, susino
 Aperture nella parete: finestra, porta, oblò, feritoia
 Giochi da tavolo: dama, scacchi, domino, tombola
 
-Dove si ripone: armadio, credenza, cassettiera, madia
+Mobili in cui riporre oggetti: armadio, credenza, cassettiera, madia
 Oggetti di palestra: manubri, bilanciere, tapis roulant, cyclette
 Voci della busta paga: stipendio, trattenuta, straordinario, contributo
 Zone della costa: lido, baia, promontorio, scogliera
@@ -1526,7 +1526,7 @@ Forme di terreno: collina, pianura, altopiano, vallata
 
 Attrezzatura da equitazione: sella, redini, briglie, sottopancia
 Professioni del suono: fonico, doppiatore, accordatore, cantante
-Verdure in baccello: fave, taccole, fagiolini, piselli
+Legumi i cui baccelli si raccolgono verdi: fave, taccole, fagiolini, piselli
 Parti dell’albero: fusto, radice, chioma, ramo
 
 Oggetti per apparecchiare: tovaglia, tovagliolo, sottopiatto, portapane
@@ -1552,7 +1552,7 @@ Mestieri del cibo: pasticciere, cuoco, pizzaiolo, macellaio
 Frutta spesso venduta essiccata: prugne, datteri, fichi, uvetta
 Strade tra edifici: corso, via, viale, vicolo
 Usi delle tende: oscurare, schermare, ombreggiare, arredare
-Accessori da banco: goniometro, compasso, righello, squadra
+Strumenti da disegno geometrico: goniometro, compasso, righello, squadra
 
 Lavori con ago e filo: imbastire, ricamare, orlare, rammendare
 Mezzi di città: autobus, filobus, taxi, tram
@@ -1574,15 +1574,15 @@ Cose che illuminano: torcia, candela, lampadina, lanterna
 Incarichi in albergo: portiere, receptionist, concierge, governante
 Sport con racchetta: tennis, padel, badminton, squash
 
-Oggetti da finestra: persiana, tapparella, zanzariera, davanzale
+Elementi e accessori della finestra: persiana, tapparella, zanzariera, davanzale
 Materie con calcoli: algebra, aritmetica, statistica, trigonometria
-Voci della musica: melodia, ritmo, armonia, timbro
+Elementi della musica: melodia, ritmo, armonia, timbro
 Piante delle zone aride: agave, aloe, opunzia, cereo
 
 Recipienti da forno: teglia, pirofila, tortiera, cocotte
 Interventi sulla viabilità: asfaltare, pedonalizzare, deviare, transennare
 Dettagli di un curriculum: recapito, formazione, competenze, esperienze
-Animali con aculei: istrice, echidna, riccio, tenrec
+Animali con aculei: istrice, echidna, riccio, tenrec striato
 
 Parti della camicia: colletto, polsino, taschino, cannoncino
 Piante rampicanti: edera, glicine, passiflora, vite
@@ -1596,10 +1596,10 @@ Spazi della scuola: aula, palestra, mensa, presidenza
 
 Pietre per gioielli: rubino, smeraldo, zaffiro, ametista
 Oggetti da ferramenta: bullone, vite, dado, rondella
-Verbi del nuoto: galleggiare, tuffarsi, sgambettare, immergersi
+Verbi legati al nuoto: galleggiare, tuffarsi, nuotare, immergersi
 Frutti a grappolo: uva, ribes, sambuco, sorbo
 
-Contenitori a chiusura ermetica: vasetto, barattolo, bottiglione, ampolla
+Recipienti di vetro: vasetto, barattolo, bottiglione, ampolla
 Voci del biglietto aereo: gate, imbarco, posto, volo
 Unità del tempo: secondo, minuto, ora, settimana
 Tipi di bosco: faggeta, pineta, querceto, lariceto
@@ -1636,7 +1636,7 @@ Veicoli da cantiere: ruspa, betoniera, escavatore, dumper
 
 Isolanti di origine vegetale: sughero, paglia, cellulosa, canapa
 Oggetti per profumare: essenza, diffusore, pot-pourri, candela
-Voci di biblioteca: catalogo, scaffale, prestito, tessera
+Termini della biblioteca: catalogo, scaffale, prestito, tessera
 Minestre da servire calde: zuppa, passato, vellutata, minestrone
 
 Chi vola per lavoro: pilota, copilota, hostess, steward
@@ -1671,12 +1671,12 @@ Nomi di itinerari: anello, traversata, variante, deviazione
 
 Abitudini del mattino: alzarsi, radersi, vestirsi, pettinarsi
 Elementi di un fiume: ansa, riva, foce, sorgente
-Abitanti dello stagno: rospo, tritone, biscia, rana
+Animali che frequentano gli stagni: rospo, tritone, biscia d’acqua, rana
 Strumenti a tastiera: pianoforte, organo, clavicembalo, celesta
 
 Accessori per le orecchie: orecchini, tappi, cuffie, paraorecchie
 Elementi della spiaggia: sabbia, battigia, duna, risacca
-Piogge di diversa intensità: pioggia, pioviggine, acquazzone, scroscio
+Parole per indicare la pioggia: pioviggine, acquazzone, scroscio, rovescio
 Bontà di pasticceria: bignè, cannoncino, meringa, sfogliatella
 
 Decorazioni di casa: festone, ghirlanda, quadro, centrotavola
@@ -1687,7 +1687,7 @@ Tipi di strada extraurbana: statale, provinciale, autostrada, tangenziale
 Crostacei da mercato: gambero, canocchia, mazzancolla, granseola
 Tessuti per tende: lino, voile, organza, velluto
 Parole della posta elettronica: allegato, mittente, oggetto, destinatario
-Materiali per decorare le unghie: smalto, adesivo, brillantini, top coat
+Materiali per decorare le unghie: smalto, adesivo, brillantini, strass
 
 Parti del divano: seduta, schienale, bracciolo, piedino
 Voci del conto: addebito, accredito, bonifico, versamento
@@ -1697,7 +1697,7 @@ Gusti di gelateria: crema, nocciola, pistacchio, fragola
 Quantità da ricetta: manciata, pizzico, cucchiaio, tazza
 Articoli per bambini piccoli: bavaglino, ciuccio, fasciatoio, sonaglio
 Infrastrutture dei porti: molo, banchina, darsena, frangiflutti
-Voci di un romanzo: narratore, capitoli, protagonista, vicenda
+Elementi di un romanzo: narratore, capitoli, protagonista, vicenda
 
 In cucina coi tuberi: sbucciare, schiacciare, grattugiare, affettare
 Utensili per aggiustare: cacciavite, martello, tenaglia, brugola
@@ -1706,7 +1706,7 @@ Fiori delle aiuole: viola, begonia, petunia, tagete
 
 Elementi della valigia: rotella, divisorio, maniglia, fodera
 Termini degli scacchi: arrocco, alfiere, pedone, scacco
-Volatili allevati per le uova: quaglia, gallina, anatra, oca
+Volatili da cortile: quaglia, gallina, anatra, oca
 Elementi del paesaggio carsico: dolina, grotta, inghiottitoio, stalattite
 
 Pulizia dei tessuti: sapone, smacchiatore, lisciva, percarbonato
@@ -1715,7 +1715,7 @@ Lavori di montagna: guida alpina, rifugista, pastore, malgaro
 Colture oleaginose: girasole, colza, olivo, arachide
 
 Rami della matematica: analisi, geometria, probabilità, algebra
-Ortaggi a bulbo: cipolla, aglio, scalogno, porro
+Ortaggi del genere Allium: cipolla, aglio, scalogno, porro
 Mezzi a due ruote: bici, moto, ciclomotore, monopattino
 Parentele maschili: fratello, zio, nonno, cugino
 
@@ -1739,7 +1739,7 @@ Parti dell’arto superiore: spalla, gomito, avambraccio, polso
 Specialità di corsa: maratona, mezzofondo, ostacoli, staffetta
 Gusti di gelato: vaniglia, nocciola, stracciatella, fiordilatte
 
-Elementi di copertura: tegola, coppo, colmo, pluviale
+Elementi di un tetto: tegola, coppo, colmo, scossalina
 Movimenti del mare: corrente, onda, marea, risacca
 Termini della cartoleria: risma, blocchetto, album, rubrica
 Paste da modellare: argilla, plastilina, pasta di sale, cartapesta
@@ -1752,12 +1752,12 @@ Canali per annunci: giornale, radio, bacheca, volantino
 Preparazioni di patate: purè, gnocchi, crocchette, rösti
 Verbi della potatura: sfoltire, spuntare, recidere, diradare
 Oggetti del lavandino: spazzolino, dentifricio, portasapone, collutorio
-Informazioni in stazione: tabellone, orologio, altoparlante, monitor
+Dispositivi informativi in stazione: tabellone, orologio, altoparlante, monitor
 
 Pelli lavorate: cuoio, scamosciato, nabuk, nappa
 Felini selvatici: lince, puma, ghepardo, leopardo
 Oggetti da picnic: cestino, termos, tovaglietta, borsa frigo
-Strutture del terrazzo: ringhiera, pavimento, parapetto, fioriera
+Parti fisse del terrazzo: ringhiera, pavimento, parapetto, soletta
 
 Stuzzichini salati: taralli, grissini, salatini, olive
 Mestieri del libro: libraio, tipografo, rilegatore, editore
@@ -1794,7 +1794,7 @@ Stanze d'albergo: singola, doppia, tripla, suite
 Supporti per disegnare: cartoncino, pergamena, foglio, tela
 Termini della ginnastica: capovolta, ribaltata, verticale, ruota
 
-Caldi accessori d’inverno: muffole, scaldacollo, berretto, scaldamani
+Accessori per tenersi al caldo: muffole, scaldacollo, berretto, scaldamani
 Rettili di piccola taglia: geco, lucertola, orbettino, ramarro
 Unità di lunghezza: millimetro, centimetro, metro, chilometro
 Ingredienti di un sugo: soffritto, passata, pelati, concentrato
@@ -1804,7 +1804,7 @@ Lavori dello spettacolo dal vivo: coreografo, macchinista, costumista, trovarobe
 Animali con piume vistose: pavone, fagiano, fenicottero, cacatua
 Cose da idraulico: sifone, raccordo, rubinetto, tubo
 
-Vento dai punti cardinali: tramontana, levante, ostro, ponente
+Venti dai punti cardinali: tramontana, levante, ostro, ponente
 Parti della scrivania: cassetto, maniglia, piano, traversa
 Dolci croccanti: torrone duro, cialda, croccante, cantuccio
 Tecniche a maglia: rasata, legaccio, coste, trecce
@@ -1814,7 +1814,7 @@ Scarpe senza lacci: ballerine, mocassini, sabot, pantofole
 Parti dell’apparato digerente: stomaco, esofago, duodeno, colon
 Salse da spalmare: hummus, tapenade, guacamole, ajvar
 
-Verbi del riordino: spolverare, riordinare, riporre, sgomberare
+Verbi del riordino: sistemare, riordinare, riporre, sgomberare
 Materiale per stampare: toner, cartuccia, risma, tamburo
 Oggetti del parco: altalena, scivolo, giostra, dondolo
 Superfici del tennis: terra rossa, erba, cemento, sintetico
@@ -1822,7 +1822,7 @@ Superfici del tennis: terra rossa, erba, cemento, sintetico
 Attività dell’orto: vangare, trapiantare, rincalzare, innaffiare
 Scolli per maglie: rotondo, a barchetta, quadrato, a V
 Carta per assorbire: carta cucina, fazzoletto, salvietta, tovagliolo
-Nodi per una corda: parlato, piano, savoia, gassa
+Nodi per una corda: parlato, piano, savoia, gassa d’amante
 
 Locali del commercio: panetteria, ferramenta, merceria, gioielleria
 Piccoli animali notturni: pipistrello, civetta, ghiro, falena
@@ -1859,7 +1859,7 @@ Tipi di cuciture: punto croce, imbastitura, sopraggitto, impuntura
 Elementi del tappeto: trama, ordito, vello, frangia
 Preparazione del campo: aratura, fresatura, erpicatura, rullatura
 
-Cibi delle mense: contorno, primo, secondo, dessert
+Portate di un pasto: contorno, primo, secondo, dessert
 Animali del fondale: stella marina, riccio marino, spugna, oloturia
 Riconoscimenti di gara: coppa, trofeo, medaglia, coccarda
 Elementi del volto: sopracciglio, pupilla, narice, zigomo
@@ -1881,7 +1881,7 @@ Passi della toeletta: insaponare, risciacquare, asciugare, pettinare
 
 Parti dei funghi: cappello, gambo, lamella, volva
 Strumenti da forno: mattarello, tarocco, stampino, gratella
-Fiere e mercatini: antiquariato, artigianato, modernariato, collezionismo
+Temi di fiere e mercatini: antiquariato, artigianato, modernariato, collezionismo
 Accessori per un compleanno: candeline, palloncini, festoni, piattini
 
 Forme di pane: baguette, rosetta, ciabatta, filone
@@ -1900,7 +1900,7 @@ Discipline sulla neve: slalom, snowboard, sci di fondo, slittino
 Legni per mobili chiari: betulla, acero, abete, faggio
 
 Parti del grembiule: pettorina, laccio, tasca, cintura
-Oggetti da disegno tecnico: tecnigrafo, compasso, curvilinee, normografo
+Strumenti da disegno tecnico: tecnigrafo, compasso, curvilineo, normografo
 Corsi d’acqua: torrente, ruscello, rio, fiume
 Preparazioni con le uova: frittata, omelette, occhio di bue, strapazzate
 
@@ -1929,17 +1929,17 @@ Parti dell’occhio: iride, cornea, retina, palpebra
 Mobili della cucina: pensile, credenza, madia, vetrinetta
 Cura del prato: rasatura, arieggiatura, irrigazione, bordatura
 
-Da controllare in bozze: refuso, accento, concordanza, maiuscola
+Da controllare in una bozza: refuso, accento, concordanza, maiuscola
 Fiori a campana: mughetto, campanula, digitale, fritillaria
 Pasti da asporto: piadina, panino, tramezzino, toast
 Stoviglie per il tè: teiera, lattiera, zuccheriera, tazzina
 
-Meccanismi d’orologio: molla, bilanciere, scappamento, rotore
+Componenti dei meccanismi degli orologi: molla, bilanciere, scappamento, rotore
 Elementi del lungomare: scalinata, belvedere, parapetto, caletta
 Tipi di cioccolato: fondente, bianco, al latte, gianduia
 Stoffe a pelo: velluto, ciniglia, peluche, fustagno
 
-Azioni dello sguardo: fissare, sbirciare, strizzare, scrutare
+Azioni dello sguardo: fissare, sbirciare, adocchiare, scrutare
 Dolci fritti tradizionali: chiacchiere, castagnole, graffe, frittelle
 Lavori nella sanità: fisioterapista, ostetrica, radiologo, oculista
 Arnesi del contadino: falce, zappa, forca, vanga
@@ -1949,7 +1949,7 @@ Parentele acquisite: genero, nuora, cognata, suocera
 Capi per uscire al freddo: scarponcini, sciarpa, cappotto, berretto
 Parti del palcoscenico: sipario, fondale, quinta, graticcia
 
-Movimenti di danza: piroetta, giro, salto, inchino
+Movimenti di danza: piroetta, plié, salto, chassé
 Contenitori termici: borraccia, termos, scaldavivande, borsa frigo
 Voci della cartina stradale: snodo, rampa, viadotto, uscita
 Fiori profumati: gelsomino, gardenia, fresia, lillà
@@ -1980,7 +1980,7 @@ Verbi del bucato a mano: ammollare, insaponare, sciacquare, strizzare
 Oggetti di piccola pelletteria: portamonete, portachiavi, portacarte, portafoglio
 
 Parti alte di una stanza: solaio, controsoffitto, volta, cassettoni
-Oggetti da giornalaio: quotidiano, settimanale, mensile, rivista
+Pubblicazioni vendute in edicola: quotidiano, settimanale, mensile, rivista
 Termini dell’arrampicata: appiglio, falesia, traverso, imbrago
 Lavorazioni a maglia: calare, aumentare, intrecciare, smagliare
 
@@ -1994,7 +1994,7 @@ Tipi di vetro per finestre: satinato, temprato, stratificato, retinato
 Coltivazioni in terrazza: pomodorino, peperoncino, basilico, menta
 Materiale per pattinare: ginocchiere, gomitiere, polsiere, rotelle
 
-Parti del computer: schermo, mouse, tastiera, processore
+Componenti di una postazione informatica: schermo, mouse, tastiera, processore
 Ingredienti da grattugiare: pecorino, noce moscata, scorza, rafano
 Verbi della salita: ascendere, scalare, inerpicarsi, arrampicarsi
 Oggetti che erogano acqua: rubinetto, doccetta, annaffiatoio, irrigatore
@@ -2009,7 +2009,7 @@ Accessori della cameretta: lampada, poster, peluche, lavagnetta
 Verdure da mettere sott’olio: melanzane, peperoni, carciofini, zucchine
 Parole della prova d’abito: ripresa, pince, orlo, misura
 
-Materiale per l’uncinetto: ago da lana, uncino, segnapunti, filato
+Materiale per lavorare all’uncinetto: ago da lana, uncinetto, segnapunti, filato
 Tipi di pozzo: artesiano, freatico, a carrucola, di drenaggio
 Volumi a scaffale: manuale, saggio, fumetto, romanzo
 Formati di pasta ripiena: ravioli, tortellini, agnolotti, cappelletti
@@ -2019,7 +2019,7 @@ Arredi per l’attesa: panca, portariviste, tavolino, poltroncina
 Emozioni piacevoli: gioia, sollievo, fiducia, gratitudine
 Sapori della granita: limone, mandorla, caffè, fragola
 
-Specie di ortensie: rampicante, paniculata, serrata, quercifolia
+Tipi di ortensia: rampicante, paniculata, serrata, quercifolia
 Tipi di finestre: abbaino, lucernario, bifora, trifora
 Scarichi dell’acqua: grondaia, canaletta, tombino, piletta
 Capi per il caldo: canotta, bermuda, pareo, prendisole
@@ -2031,7 +2031,7 @@ Insetti dal verso stridulo: grillo, cicala, tettigonia, cavalletta
 
 Articoli della merceria: cerniera, elastico, gros-grain, passamaneria
 Pesci d’acquario: guppy, scalare, neon, pesce rosso
-Cosa studia la grammatica: verbo, articolo, avverbio, pronome
+Parti del discorso: verbo, articolo, avverbio, pronome
 Sedute per rilassarsi: amaca, sdraio, poltrona, chaise longue
 
 Modi per cucinare le uova: sode, alla coque, in camicia, al tegamino
@@ -2045,7 +2045,7 @@ Barche a vela: catamarano, deriva, dinghy, trimarano
 Elementi su un tronco: corteccia, muschio, resina, licheni
 
 Strade per passeggiare: lungomare, passeggiata, portico, vialetto
-Scarpe con la zeppa: espadrillas, sandalo, sabot, zoccolo
+Calzature disponibili con la zeppa: espadrillas, sandalo, sabot, ciabatta
 Parti della colonna: base, fusto, capitello, plinto
 Azioni con il telecomando: accendere, spegnere, cambiare, silenziare
 
@@ -2060,7 +2060,7 @@ Ruoli al banco del mercato: fruttivendolo, pescivendolo, salumiere, fioraio
 Movimenti dell’acqua: gorgo, vortice, onda, risacca
 
 Compiti del corriere: ritirare, smistare, trasportare, consegnare
-Comandi sul volante: clacson, frecce, tergicristalli, abbaglianti
+Comandi azionabili dal posto di guida: clacson, frecce, tergicristalli, abbaglianti
 Punti cardinali: nord, sud, est, ovest
 Dolci alle mandorle: marzapane, amaretti, ricciarelli, mandorlato
 
@@ -2156,8 +2156,8 @@ Voci del calendario lavorativo: orario, pausa, turno, ferie
 
 Accessori da annodare: stringhe, cravatta, bandana, fazzoletto
 Elementi della fontana: vasca, getto, ugello, bordo
-Mestieri dell’assistenza animale: veterinario, toelettatore, educatore, maniscalco
-Punti di riferimento celesti: zenit, nadir, polo celeste, eclittica
+Mestieri a contatto con gli animali: veterinario, toelettatore, addestratore, maniscalco
+Punti di riferimento celesti: zenit, nadir, polo celeste, punto vernale
 
 Ortaggi verdi da cuocere: spinaci, bietole, cime di rapa, broccoletti
 Punti del trasporto urbano: fermata, interscambio, stazione, capolinea
@@ -2176,7 +2176,7 @@ Sport sulla sabbia: beach volley, beach soccer, sandboard, beach tennis
 
 Pietre per lastricare: porfido, basalto, pietra serena, ardesia
 Parole sullo scontrino: prezzo, totale, sconto, quantità
-Piante con spine: biancospino, prugnolo, rovo, rosa
+Piante con spine o aculei: biancospino, prugnolo, rovo, rosa
 Strumenti di taglio: forbici, taglierino, tagliafili, rotella
 
 Animali che fanno la muta: serpente, granchio, aragosta, cicala
@@ -2191,13 +2191,13 @@ Mestieri con lo scalpello: scultore, scalpellino, marmista, intagliatore
 
 Parti del termosifone: valvola, detentore, sfiato, elemento
 Semi delle carte francesi: cuori, quadri, fiori, picche
-Cotture in acqua: lessatura, bollitura, sbollentatura, bagnomaria
+Cotture per immersione in acqua: lessatura, bollitura, sbollentatura, sobbollitura
 Ruoli aeroportuali: controllore, addetto rampa, marshaller, addetto gate
 
 Preparazioni del latte: cagliata, panna, burro, mascarpone
 Accessori per leggere: lente, leggio, segnalibro, luce da libro
 Ruoli all’università: rettore, preside, docente, ricercatore
-Paesaggi con poca vegetazione: pietraia, deserto, tundra, steppa
+Paesaggi con pochi alberi: pietraia, deserto, tundra, steppa
 
 Parti della lavastoviglie: cestello, irroratore, filtro, vaschetta
 Verbi per le foto: sviluppare, stampare, ingrandire, esporre
@@ -2239,7 +2239,7 @@ Modelli di cappello: basco, bombetta, coppola, cilindro
 Cose del lungomare: passeggiata, lidi, chioschi, panchine
 Piccoli frutti esotici: litchi, kumquat, longan, rambutan
 
-Cose di una ricevuta: importo, data, causale, firma
+Dati riportati su una ricevuta: importo, data, causale, firma
 Occorrente per acquerelli: pennello, godet, tavolozza, carta ruvida
 Capi per bambini: scamiciato, tutù, vestitino, grembiulino
 Animali che rosicchiano: scoiattolo, castoro, criceto, cincillà
@@ -2265,11 +2265,11 @@ Voci del diario: data, luogo, titolo, annotazione
 Verbi per fare ordine: riordinare, raggruppare, riporre, sistemare
 
 Accessori per servire il gelato: cono, coppetta, paletta, cialda
-Manufatti al tornio: brocca, ciotola, anfora, orciolo
+Utensili del vasaio: tornio, stecca, miretta, filo da taglio
 Parti degli arti: braccio, gamba, mano, piede
 Voci di un circuito: curva, rettilineo, chicane, tornante
 
-Pianeti del sistema: Mercurio, Venere, Saturno, Nettuno
+Pianeti del sistema solare: Mercurio, Venere, Saturno, Nettuno
 Parti del fiore: petalo, sepalo, pistillo, stame
 Strumenti ad arco: violino, viola, violoncello, contrabbasso
 Forme di pasta: fusilli, penne, rigatoni, farfalle
@@ -2366,7 +2366,7 @@ Sillaba iniziale spi: spilla, spigolo, spina, spiedino
 
 Isole della Toscana: Elba, Capraia, Gorgona, Pianosa
 Fossili comuni: ammonite, trilobite, belemnite, crinoide
-Alterazioni della voce: raucedine, afonia, nasalità, falsetto
+Disturbi della voce: raucedine, afonia, disfonia, ipernasalità
 Rime con mattone: sapone, limone, bidone, bastone
 
 Città sulla Via Emilia: Piacenza, Parma, Modena, Bologna
@@ -2389,7 +2389,7 @@ Toni del viola: lilla, malva, glicine, ametista
 Supporti antichi di scrittura: pietra, papiro, pergamena, tavoletta
 Strumenti da disegno: matita, carboncino, pastello, pennarello
 
-Generi di nubi: cirro, cumulo, strato, altocumulo
+Generi di nubi: cirro, cumulo, cumulonembo, altocumulo
 Attrezzi per tagliare: sega, accetta, taglierino, tronchese
 Iniziano per stra: strada, straccio, strano, strappo
 Danze italiane: tarantella, pizzica, saltarello, tammurriata
@@ -2407,11 +2407,11 @@ Iniziano con sba: sbaglio, sbarco, sbadato, sbalzo
 Alberi con aghi: pino, larice, cedro, tasso
 Tracce lasciate passando: orma, impronta, scia, solco
 In vendita alla fiera: dolciumi, palloncini, giocattoli, bigiotteria
-Con la doppia f: baffo, caffè, soffitto, tuffo
+Con la doppia f: baffo, schiaffo, soffitto, tuffo
 
 Superfici per sport: ghiaccio, erba, tartan, cemento
 Figure degli scacchi: alfiere, cavallo, regina, torre
-Numeri della decina ottanta: ottantadue, ottantatré, ottantasei, ottantotto
+Numeri da ottanta a ottantanove: ottantadue, ottantatré, ottantasei, ottantotto
 Parole con chi: conchiglia, chitarra, chioma, chiocciola
 
 Emozioni di disagio: imbarazzo, vergogna, inquietudine, soggezione
@@ -2440,7 +2440,7 @@ Spettacoli musicali: recital, musical, concerto, operetta
 Suoni dell'acqua: gorgoglio, scroscio, sciabordio, gocciolio
 
 Misure di lunghezza: centimetro, miglio, spanna, chilometro
-Elementi allo stato gassoso: ossigeno, neon, argon, elio
+Elementi gassosi a temperatura ambiente: ossigeno, neon, argon, elio
 Toni del blu: cobalto, oltremare, indaco, zaffiro
 Rime con candela: mela, vela, tela, ragnatela
 
@@ -2455,19 +2455,19 @@ Spezie in cucina: cannella, curcuma, cumino, zenzero
 Stati di calma: quiete, pace, tranquillità, distensione
 
 Materiali per imballare: cartone, polistirolo, pluriball, cellophane
-Sagome con quattro punte: rombo, quadrato, rettangolo, aquilone
+Figure con quattro vertici: rombo, quadrato, rettangolo, deltoide
 Volano in stormi: storni, gru, oche, colombi
 Iniziano con spu: spuma, spuntino, spuntare, sputo
 
 Frutti con nocciolo: pesca, albicocca, susina, ciliegia
 Rumori secchi improvvisi: crac, schianto, schiocco, botto
 Colori pastello: celeste, lavanda, cipria, pervinca
-Verbi con prefisso tras: trasportare, trasferire, traslocare, trapiantare
+Verbi con il prefisso tras-: trasportare, trasferire, traslocare, trascrivere
 
 Rilievi appenninici: Terminillo, Cimone, Majella, Pollino
 Attività di cucito: rammendo, imbastitura, orlatura, ricamo
 Materiali da scultura: argilla, alabastro, gesso, granito
-Note tra mi e do: fa, sol, la, si
+Note tra mi e il do successivo: fa, sol, la, si
 
 Insetti con ali: vespa, mosca, libellula, falena
 Verbi per attraversare: guadare, varcare, oltrepassare, traghettare
@@ -2477,7 +2477,7 @@ Forme da biscotti: stella, cuore, fiore, omino
 Dolci di festa: panettone, colomba, pandoro, torrone
 Hanno la doppia z: tazza, pizza, mezzo, razzo
 Tecniche con colori liquidi: tempera, acrilico, gouache, olio
-Modi di ridere: ridacchiare, sghignazzare, sogghignare, sbellicarsi
+Modi di ridere: ridacchiare, sganasciarsi, sogghignare, sbellicarsi
 
 Parti del giradischi: piatto, puntina, braccio, testina
 Supporti audio del passato: vinile, musicassetta, bobina, cartuccia
@@ -2545,7 +2545,7 @@ Ripari all'aperto: tenda, gazebo, tettoia, pergola
 Hanno la doppia d: freddo, addetto, addome, addio
 
 Unità di misura elettriche: volt, ampere, ohm, watt
-Parole con accento finale: città, metà, caffè, virtù
+Parole con accento grafico finale: città, metà, caffè, virtù
 Utensili da forno: pala, stampo, teglia, griglia
 Scarti di falegnameria: segatura, truciolo, sfrido, scheggia
 
@@ -2564,7 +2564,7 @@ Monete del passato: lira, ducato, fiorino, zecchino
 Parti della serratura: cilindretto, scrocco, chiavistello, toppa
 Rime con parete: rete, sete, mete, monete
 
-Carte francesi per seme: cuori, quadri, fiori, picche
+Semi delle carte francesi: cuori, quadri, fiori, picche
 Legumi da cuocere: ceci, lenticchie, fave, cannellini
 Iniziano con pro: problema, profumo, progetto, promessa
 Motivi per tessuti: righe, pois, tartan, zigzag
@@ -2579,7 +2579,7 @@ Fiumi dell'Emilia: Enza, Taro, Trebbia, Secchia
 Sul quadrante dell'orologio: lancetta, tacca, cifra, indice
 Iniziano con bre: breccia, bretella, breve, brezza
 
-Nodi di uso nautico: parlato, savoia, gassa, bandiera
+Nodi di uso nautico: parlato, savoia, gassa d’amante, bandiera
 Tinte ispirate ai fiori: magnolia, fucsia, iris, pervinca
 Rime con grillo: birillo, mirtillo, spillo, squillo
 Percussioni di metallo: triangolo, piatti, campanaccio, gong
@@ -2610,7 +2610,7 @@ Creme da spalmare: burro, paté, hummus, marmellata
 Parole con zza: piazza, tazza, corazza, carrozza
 
 Acque che si muovono: torrente, fiume, ruscello, cascata
-Opere dipinte su parete: affresco, murale, graffito, quadratura
+Decorazioni sulle pareti: affresco, murale, graffito, quadratura
 Direzioni verticali: sopra, sotto, su, giù
 Finiscono con acchio: pistacchio, pennacchio, batacchio, spauracchio
 
@@ -2669,7 +2669,7 @@ Varietà di riso: arborio, carnaroli, vialone, baldo
 Manovre per evitare: schivare, scansare, aggirare, dribblare
 Con la doppia s: sasso, cassa, fossa, tosse
 
-Scoperte nel sottosuolo: geode, filone, falda, giacimento
+Formazioni e risorse del sottosuolo: geode, vena mineraria, falda, giacimento
 Fonti di profumo: incenso, pot-pourri, essenza, deodorante
 Apparecchi per registrare suoni: magnetofono, registratore, dittafono, fonografo
 Rime con sapone: timone, pallone, barbone, portone
@@ -2732,10 +2732,10 @@ Prodotti raccolti dall'apicoltore: miele, propoli, cera, polline
 Strumenti per pesare: stadera, bascula, bilancino, dinamometro
 Oggetti delle poste: bollo, francobollo, cartolina, busta
 Verbi di scivolamento: scivolare, slittare, pattinare, sdrucciolare
-Con la doppia l: gallo, ballo, giallo, callo
+Finiscono con allo: gallo, ballo, giallo, callo
 
 Meccanismi per aprire: pomello, maniglia, levetta, tirante
-Stadi degli insetti: uovo, larva, pupa, adulto
+Stadi della metamorfosi completa: uovo, larva, pupa, adulto
 Emozioni della lontananza: nostalgia, solitudine, malinconia, struggimento
 Rime con castagna: montagna, lavagna, campagna, lasagna
 
@@ -2769,7 +2769,7 @@ Accessori e parti del violino: ponticello, archetto, mentoniera, pirolo
 Finiscono con anza: distanza, stanza, danza, speranza
 Animali con antenne: farfalla, gambero, astice, scarabeo
 
-Località sul Garda: Sirmione, Salò, Riva, Bardolino
+Località sul Garda: Sirmione, Salò, Riva del Garda, Bardolino
 Unità di capacità: litro, decilitro, centilitro, millilitro
 Lampi di luce: flash, baleno, scintilla, bagliore
 Iniziano con sf: sfera, sforzo, sfoglia, sfondo
@@ -2781,12 +2781,12 @@ Movimenti nel ballo: casqué, plié, arabesque, chassé
 
 Velocità in musica: largo, adagio, andante, presto
 Finiture di un indumento: orlo, bordo, balza, bordura
-Porzioni di agrumi: spicchio, polpa, scorza, albedo
+Parti di un agrume: spicchio, polpa, scorza, albedo
 Termini con cq: acqua, acquario, acquisto, acquazzone
 
 Fasi della lavorazione del legno: sgrossatura, piallatura, levigatura, lucidatura
-Strumenti con lama: bisturi, temperino, rasoio, falcetto
-Nomi di colori: turchino, porpora, scarlatto, amaranto
+Strumenti con lama: bisturi, taglierino, rasoio, falcetto
+Nomi di colori: turchese, porpora, scarlatto, amaranto
 Rime con sassolino: giardino, vicino, canarino, mattino
 
 Oggetti da scrivania: fermacarte, portapenne, sottomano, schedario
@@ -2810,7 +2810,7 @@ Attività con racchetta: tennis, padel, squash, badminton
 Tinte tra rosso e blu: porpora, violetto, magenta, borgogna
 
 Confini naturali: mare, fiume, cresta, spartiacque
-Accessori del telaio: subbio, liccio, navetta, pettine
+Componenti del telaio per tessere: subbio, liccio, navetta, pettine
 Oggetti in aula d'arte: cavalletto, tavolozza, spatola, pennello
 Verbi della felicità: gioire, esultare, rallegrarsi, tripudiare
 
@@ -2856,7 +2856,7 @@ Rime con acquaio: telaio, notaio, guaio, cucchiaio
 
 Utensili da idraulico: sturalavello, pinza, filiera, tagliatubi
 Si cuociono nel guscio: uova, cozze, vongole, fasolari
-Nuvole di particelle: foschia, pulviscolo, fumo, spray
+Sospensioni di particelle nell’aria: foschia, pulviscolo, fumo, smog
 Con la doppia n: gonna, penna, sonno, panna
 
 Attrezzi per incidere: bulino, sgorbia, punta, pirografo
@@ -2937,7 +2937,7 @@ Stati di tensione: stress, ansia, agitazione, nervosismo
 Fiumi in Svizzera: Aare, Reuss, Limmat, Linth
 Oggetti con schermo: tablet, navigatore, smartphone, portatile
 Strumenti a membrana: bongo, darbuka, djembé, tamburello
-Parole con amb: ambulanza, ambiente, ambra, ambizione
+Iniziano con amb: ambulanza, ambiente, ambra, ambizione
 
 Corpi del sistema solare: asteroide, cometa, satellite, pianeta
 Elementi degli origami: piega, vertice, lembo, diagonale
@@ -2945,7 +2945,7 @@ Tessuti per tende: tulle, organza, voile, damasco
 Rime con quaderno: inverno, governo, interno, esterno
 
 Stadi di una pianta: seme, germoglio, plantula, pianta
-Hockey e pattinaggio: disco, mazza, pattino, balaustra
+Termini dell’hockey su ghiaccio: disco, mazza, pattino, balaustra
 Materiali elastomerici: caucciù, gomma, silicone, neoprene
 Iniziano con avam: avambraccio, avamposto, avamporto, avampiede
 
@@ -2965,9 +2965,9 @@ Parti di un ombrello: cupola, stecca, puntale, manico
 Finiscono con ero: fiero, nero, zero, vero
 
 Frutti del sottobosco: lampone, mirtillo, fragolina, mora
-Disegni su tessuto: batik, ikat, tie-dye, stampa
+Tecniche di decorazione dei tessuti: batik, ikat, tintura a nodi, stampa
 Balli in gruppo: quadriglia, sardana, sirtaki, girotondo
-Iniziano con sciol: sciolto, sciogliere, scioltezza, scioglimento
+Iniziano con scio: sciolto, sciogliere, scioltezza, scioglimento
 
 Monti della Svizzera: Pilatus, Rigi, Säntis, Cervino
 Connettivi di tempo: prima, poi, intanto, infine
@@ -2979,7 +2979,7 @@ Segni su una carta: reticolo, legenda, scala, toponimo
 Parti di una lampada: paralume, portalampada, interruttore, lampadina
 Verbi per tirare: trainare, trascinare, rimorchiare, strascicare
 
-Danza classica in teatro: tutù, scaldamuscoli, mezzepunte, calzamaglia
+Abbigliamento da danza classica: tutù, scaldamuscoli, mezzepunte, calzamaglia
 Ambienti delle terme: sauna, tepidario, frigidario, calidario
 Materiali da vetreria: silice, soda, calcare, potassa
 Iniziano con schi: schiena, schiuma, schiera, schizzo
@@ -2995,7 +2995,7 @@ Giocattoli da far muovere: birillo, trottola, yo-yo, biglia
 Finiscono con ore: fiore, vapore, attore, fervore
 
 Cibi delle sagre: polenta, caldarroste, arrosticini, porchetta
-Veicoli con ruote alte: calesse, carrozza, diligenza, biroccio
+Veicoli a trazione animale: calesse, carrozza, diligenza, biroccio
 Parti di una scala: gradino, corrimano, alzata, pianerottolo
 Rime con ballerina: vetrina, tendina, figurina, regina
 
@@ -3004,7 +3004,7 @@ Attrezzi per battere lamiera: incudine, mazzuolo, tasso, martello
 Parti di una pera: buccia, torsolo, seme, picciolo
 Rime con cotone: portone, barcone, torrone, piccione
 
-Passi di confine alpini: Brennero, Resia, Sempione, Monginevro
+Valichi alpini internazionali: Brennero, Resia, Sempione, Monginevro
 Preparazioni con farina di ceci: farinata, panelle, panissa, cecina
 Fissaggi per capelli: forcina, mollettina, fermaglio, elastico
 Hanno il gruppo nch: banchina, tronchetto, fianchi, panchina
@@ -3014,7 +3014,7 @@ Forme delle piastrelle: quadrata, esagonale, rettangolare, ottagonale
 Rumori del vento forte: ululato, fischio, sibilo, boato
 Iniziano con avvi: avvio, avviso, avviare, avvitare
 
-Mari attorno alla Grecia: Egeo, Ionio, Mediterraneo, Cretese
+Mari che bagnano la Grecia: Egeo, Ionio, mare di Creta, mar di Tracia
 Tinte di rossetto: nude, ciliegia, fragola, malva
 Qualità degli accordi: maggiore, minore, diminuito, aumentato
 Rime con cortile: fienile, barile, canile, campanile
@@ -3034,7 +3034,7 @@ Lagune italiane: Venezia, Grado, Marano, Orbetello
 Supporti storici per fotografie: lastra, pellicola, negativo, diapositiva
 Iniziano con pl: plastica, plettro, placca, plinto
 
-Strumenti per orientarsi: bussola, sestante, cartina, GPS
+Strumenti per orientarsi: bussola, sestante, girobussola, GPS
 Fatti di carta piegata: aeroplanino, ventaglio, barchetta, gru
 Rumori di legna accesa: crepitio, scoppiettio, sfrigolio, scricchiolio
 Rime con rocchetto: galletto, rametto, braccialetto, sacchetto
@@ -3044,7 +3044,7 @@ Animali da soma tradizionali: cavallo, mulo, asino, cammello
 Stoviglie per dessert: coppetta, forchettina, piattino, cucchiaino
 Hanno il gruppo mb: ombra, gamba, lembo, imbuto
 
-Parti del piede: tallone, alluce, caviglia, pianta
+Parti del piede: tallone, alluce, dorso, pianta
 Scale musicali modali: dorica, lidia, frigia, misolidia
 Rumori molto forti: botto, fragore, boato, schianto
 Rime con poltrona: corona, padrona, ladrona, dormigliona
@@ -3069,7 +3069,7 @@ Piccoli corsi d'acqua: ruscello, rio, rivolo, rigagnolo
 Oggetti da geometra: teodolite, stadia, rotella, treppiede
 Rime con balcone: falcone, barone, carbone, stanzone
 
-Tinte del rosa: confetto, salmone, antico, shocking
+Tinte del rosa: confetto, salmone, rosa antico, rosa ciclamino
 Pezzi da orologiaio: molla, ruotismo, bariletto, bilanciere
 Gare delle feste storiche: giostra, quintana, palio, regata
 Rime con pianura: frittura, serratura, scrittura, premura
@@ -3086,7 +3086,7 @@ Iniziano con sb: sbraitare, sbobinare, sbirciare, sbottonare
 
 Laghi alpini italiani: Braies, Carezza, Resia, Misurina
 Nodi di arrampicata: otto, prusik, barcaiolo, machard
-Verbi del naso: annusare, fiutare, odorare, sniffare
+Verbi usati per percepire gli odori: annusare, fiutare, odorare, sentire
 Iniziano con tac: tacco, tacca, tacchino, taccuino
 
 Attrezzi del rilegatore: pressa, pieghetta, cucitoio, tagliacarte
@@ -3126,7 +3126,7 @@ Oggetti con chiusura: lucchetto, fibbia, moschettone, cerniera
 
 Giochi di lancio: bocce, freccette, cornhole, pétanque
 Movimenti distinti delle dita: flettere, distendere, schioccare, incrociare
-Oggetti per il bagaglio: valigia, zaino, baule, borsone
+Contenitori da viaggio: valigia, zaino, baule, borsone
 Iniziano con trav: traversa, travetto, travaso, travaglio
 
 Località storiche del Friuli: Udine, Cividale, Palmanova, Aquileia
@@ -3140,14 +3140,14 @@ Segnali silenziosi d'intesa: occhiolino, cenno, ammicco, sorriso
 Iniziano con gri: grido, grillo, griglia, grigio
 
 Accessori dei vecchi scrittoi: calamaio, pennino, portapiuma, ceralacca
-Minerali usati come pigmenti: lapislazzuli, malachite, cinabro, ematite
+Materiali minerali usati come pigmenti: lapislazzuli, malachite, cinabro, ematite
 Verbi per avanzare: procedere, proseguire, camminare, progredire
 Hanno la doppia p: zuppa, zappa, pappa, tappeto
 
 Movimenti meccanici: rotazione, oscillazione, traslazione, vibrazione
 Figure geometriche concave: stella, chevron, freccia, falce
 Tipi di inchiostro: china, ferrogallico, indelebile, cancellabile
-Rime con soffione: girone, balcone, piccone, salmone
+Rime con banana: campana, fontana, settimana, collana
 
 Sedi di festival musicali: Sanremo, Spoleto, Perugia, Pesaro
 Forme dei bottoni: tondo, ovale, quadrato, bombato
@@ -3182,7 +3182,7 @@ Rime con medaglia: battaglia, tovaglia, frattaglia, avvisaglia
 Piatti a base di pane: panzanella, pancotto, frisella, bruschetta
 Stampati da affiggere: avviso, locandina, poster, manifesto
 Verbi delle onde: infrangersi, incresparsi, frangersi, spumeggiare
-Rime con scodella: ciambella, rotella, fontanella, pennichella
+Rime con ombrello: anello, fratello, mantello, cappello
 
 Località sul Lago di Como: Como, Lecco, Bellagio, Varenna
 Carta per lavori creativi: velina, crespa, lucida, millimetrata
@@ -3385,12 +3385,12 @@ La lampadina che illumina / il pianerottolo del terzo piano / è da cambiare.
 Ho messo da parte / il vaso con il bordo / leggermente scheggiato.
 Ti ricordi il nome / del sentiero che costeggia / il lago?
 La vicina mi ha prestato / uno stampo che va / anche nel forno piccolo.
-Il cane che si era nascosto / dietro la tenda / è uscito al rumore dei croccantini.
+Il cane che si era nascosto / dietro la tenda / è uscito quando ha sentito il rumore dei croccantini nella ciotola.
 Per il cuscino della sedia / ho usato un avanzo / di stoffa a righe.
 Il messaggio che aspettavo / dalla segreteria del corso / è arrivato stamattina.
 Il rumore che sentivamo / nella parete / veniva da un tubo.
 La finestra si appanna / ogni volta che lascio / la pentola sul fuoco.
-Tienimi una sedia / se trovi un posto all'ombra / vicino alla fontana.
+Tienimi un posto / se trovi una panchina / all'ombra vicino alla fontana.
 Puoi sederti qui mentre / aspetti che si liberi / la lavatrice del piano terra.
 Prestami il libro quando / hai finito di leggere / la pagina con la mappa.
 Metti il basilico in un bicchiere / d'acqua se vuoi conservarlo / fino a domani.
@@ -3413,7 +3413,7 @@ Il gatto osservava / l'ombra che i rami / proiettavano sul muro.
 Mi è bastato un foglio / per annotare tutto quello / che mancava in dispensa.
 Il viaggio è durato / meno di quanto / mi aspettassi.
 Il tecnico ha spiegato / come riavviare il proiettore / senza scollegare i cavi.
-Il signore con cui ho diviso / la panchina alla fermata / stava completando un cruciverba.
+Il signore che sedeva accanto a me / sulla panchina alla fermata / stava completando un cruciverba.
 La cesta in cui tengo / i gomitoli di cotone / non entra più nell'armadio.
 In fondo al corridoio / c'è una porta che dà / su un piccolo cortile.
 Ti ho mandato la foto / del graffio che ho trovato / sulla cornice.
@@ -3426,7 +3426,7 @@ Ho scelto una scatola / abbastanza larga da contenere / tutte le fotografie.
 La sabbia che si era infilata / nelle scarpe / è finita sul tappeto.
 Alla riunione hanno mostrato / il disegno del nuovo ingresso / della scuola.
 Prova a svuotare / il cassetto se continua / a bloccarsi.
-Puoi infornare il pane / quando la luce del forno / si spegne.
+Puoi infornare il pane / quando la spia del termostato / si spegne.
 Il cane si ferma sempre / dove il marciapiede / incontra il prato.
 La custode ci ha indicato / la sala in cui si teneva / il laboratorio di ceramica.
 La squadra si allena / nella palestra che si trova / dietro il municipio.
@@ -3439,7 +3439,7 @@ Abbiamo spostato il divano / quanto bastava per aprire / la porta del balcone.
 Mi chiedo se dal ponte / si riescano a vedere / i pesci vicino alla riva.
 La statua che si intravede / oltre la siepe / è fatta di pietra chiara.
 Guarda l'ultimo disegno per capire / come si monta / il ripiano superiore.
-Il filo da stendere / che abbiamo comprato / è troppo corto per il terrazzo.
+Il filo per stendere i panni / che abbiamo comprato / è troppo corto per il terrazzo.
 Basta alzare appena la tenda / per vedere il mare / tra i tetti del paese.
 Ho tolto dalla borsa / il quaderno che mi serve / per il corso di disegno.
 La mensola su cui poggia / il vaso più grande / è fissata al muro.
@@ -3487,7 +3487,7 @@ Ci vuole un po' di pazienza / per staccare l'etichetta / senza strappare la cart
 La sarta ha lasciato / abbastanza stoffa nell'orlo / per allungare i pantaloni.
 ''',
   'spellings': r'''
-Costruzione circolare usata per spettacoli nell'antichità | anfiteatro | anfitteatro, amfiteatro, anfiteadro
+Edificio circolare od ovale usato per spettacoli nell'antichità | anfiteatro | anfitteatro, amfiteatro, anfiteadro
 Corso d'acqua stretto e poco profondo | ruscello | ruscelo, rusciello, russcello
 Sguardo dato in fretta | occhiata | ochiata, occhiatta, occiata
 Superficie interna che chiude una stanza in alto | soffitto | sofito, soffito, sofitto
@@ -3496,7 +3496,7 @@ Chi appartiene alla stessa città di un'altra persona | concittadino | concitadi
 Espressione di approvazione per un risultato | complimento | conplimento, complimmento, complimeto
 Pioggia intensa e improvvisa | acquazzone | aquazzone, acquazone, acquazzzone
 Insieme delle conoscenze acquisite con la pratica | esperienza | esperiensa, esperrienza, esperienzia
-Reazione di piacere per qualcosa che succede | soddisfazione | sodisfazione, soddissfazione, soddisfazzione
+Reazione di piacere per qualcosa che succede | soddisfazione | soddifazione, soddissfazione, soddisfazzione
 Giornale pubblicato ogni giorno | quotidiano | cuotidiano, quottidiano, quotiddiano
 Insieme degli oggetti che si portano in viaggio | bagaglio | bagalio, baggaglio, bagallio
 Vivace desiderio di conoscere | curiosità | curiosita, curiositá, curriosità
@@ -3510,10 +3510,10 @@ Attrezzo con denti allineati per raccogliere foglie secche | rastrello | rastrel
 Strumento per misurare la temperatura | termometro | termmometro, termonetro, termommetro
 Locale sotto il livello della strada | scantinato | scantinnato, scanttinato, scanttinnato
 Apertura nel muro per far entrare luce | finestra | finesstra, finestrra, finnestra
-Piccola costruzione per riparare gli uccelli domestici | pollaio | polaio, pollaglio, pollaijo
+Ricovero per galline e polli | pollaio | polaio, pollaglio, pollaijo
 Ritrovo organizzato in una data e a un'ora fissate | appuntamento | apuntamento, appuntamentto, appunttamento
-Spazio sopraelevato sotto il tetto | soffitta | sofitta, soffita, sofita
-Prima di ogni altra cosa | soprattutto | sopratutto, sopprattutto, soprattuto
+Locale ricavato sotto il tetto di un edificio | soffitta | sofitta, soffita, sofita
+Prima di ogni altra cosa | soprattutto | soppratutto, sopprattutto, soprattuto
 Piano con bordi rialzati per portare piatti e bicchieri | vassoio | vasoio, vassoglio, vassioio
 Striscia che si porta in vita per tenere su i pantaloni | cintura | cinntura, cinturra, cinttura
 Grande recipiente d'acqua per allevare pesci | acquario | aquario, accquario, acquarrio
@@ -3552,7 +3552,7 @@ Ridurre in pezzetti un biscotto | sbriciolare | sbricciolare, sbrichiolare, sbri
 Girare per vedere posti diversi | viaggiare | viagiare, viaggiarre, viagggiare
 Raccogliere i frutti maturi a mano | cogliere | coliere, coglere, coggliere
 Togliere la polvere con una scopa | spazzare | spazare, spazzzare, spazzarre
-Rendere diritto un foglio spiegazzato | appiattire | apiattire, appiatire, apiatire
+Rendere piatto un foglio stropicciato | appiattire | apiattire, appiatire, apiatire
 Sentire il sapore per provarlo | assaggiare | asaggiare, assagiare, asagiare
 Coprire le parti scolorite passando di nuovo il colore | ritoccare | ritocare, rittoccare, ritocchare
 Accennare un motivo cantandolo tra sé a bassa voce | canticchiare | cantichiare, canticciare, cantticchiare
@@ -3563,7 +3563,7 @@ Riempire d'aria un palloncino | gonfiare | gommfiare, gomfiare, gonffiare
 Portare con sé fino alla destinazione | accompagnare | acompagnare, accompaniare, acconpagnare
 Recuperare le forze dopo una fatica | riprendersi | riprenderrsi, ripprenderrsi, ripprendersi
 Ripiegare un foglio su se stesso | piegare | pieggare, piegarre, pieghare
-Aggiustare un buco con ago e filo | rammendare | ramendare, rammenddare, rammendarre
+Riparare con ago e filo un buco in un tessuto | rammendare | ramendare, rammenddare, rammendarre
 Disporre due elementi in modo che formino una croce | incrociare | incrocciare, incrochiare, inccrociare
 Rompere le zolle ancora dure con un attrezzo da giardino | zappare | zapare, zzappare, zapparre
 Dare acqua alle piante con una brocca | annaffiare | anaffiare, annafiare, annaffiarre
@@ -3579,7 +3579,7 @@ Circostanza favorevole che permette di fare qualcosa | occasione | ocasione, occ
 Singolo chicco di un grappolo d'uva | acino | accino, achino, asino
 Ramo di studio che tratta numeri e forme | matematica | mattematica, matemattica, matemmatica
 Luogo dove si allenano i ginnasti | palestra | pallestra, palesstra, palesdra
-Arbusto con fiori vistosi da cui si raccolgono le rose | rosaio | rossaio, rosaglio, rosaijo
+Arbusto spinoso che produce rose | rosaio | rossaio, rosaglio, rosaijo
 Breve motivo musicale che apre una trasmissione | sigla | siggla, sighla, sgila
 Utensile per estrarre tappi di sughero | cavatappi | cavatapi, cavatapppi, cavattappi
 Cucchiaio grande per distribuire la minestra | mestolo | messtolo, mestollo, meztolo
@@ -3589,7 +3589,7 @@ Grande tenda che si apre e si chiude sul palcoscenico | sipario | siparrio, sipp
 Valore espresso come proporzione su cento | percentuale | percentualle, persentuale, perchentuale
 Persona che abita nella casa lì accanto | vicino | viccino, vichino, vizzino
 Edificio di montagna dove gli escursionisti possono fermarsi a riposare | rifugio | rifuggio, riffugio, riffuggio
-Prolungamento orizzontale di una finestra nella parte bassa | davanzale | davansale, davvanzale, davanzalle
+Ripiano orizzontale alla base di una finestra | davanzale | davansale, davvanzale, davanzalle
 Spiraglio lungo e stretto in una superficie | fessura | fesura, fessurra, fesssura
 Monumento che spruzza acqua in una piazza | fontana | fonttana, fonttanna, fontanna
 Volume con pagine in cui si conservano le fotografie | album | allbum, albbum, alboom

@@ -52,7 +52,7 @@ Klein voertuig dat je met pedalen voortbeweegt | fiets | viets, fietz, fiez
 Vervoermiddel dat langs rails door de stad rijdt | tram | tramm, tramb, trram
 Korte reis die je maakt om een plek te bekijken | excursie | exkursie, excurrsie, excurssie
 Plek waar vliegtuigen opstijgen en landen | luchthaven | lugthaven, lucht haven, luchthaaven
-Grote loods waarin vliegtuigen gestald worden | hangar | hangaar, hanger, hanggar
+Grote loods waarin vliegtuigen gestald worden | hangar | hangarre, hanger, hanggar
 Spullen die je op reis in tassen en koffers meeneemt | bagage | bagagee, bagaazje, bagagge
 Trap waarmee je vanaf buiten in een vliegtuig stapt | vliegtuigtrap | vliegtuig trap, vliegtuichtrap, vliegtuigtrapp
 Weg die je volgt om je bestemming te bereiken | route | roete, routte, roette
@@ -77,7 +77,7 @@ Afzonderlijke uitgave van een boek of tijdschrift | editie | edittie, edisie, ed
 Korte tekst onder een afbeelding | bijschrift | beischrift, bijschrijft, bijschrifd
 Inleidende tekst vóór het eerste hoofdstuk van een boek | voorwoord | voor woort, voor woord, voorwoort
 Uitnodiging | invitatie | inviteatie, inventatie, invietatie
-Streepje om een woorddeel aan te geven dat tussen twee regels wordt afgebroken | afbreekteken | afbreek teken, afbreektekken, afbreektéken
+Streepje dat aan het einde van een regel staat als het woord op de volgende regel verdergaat | afbreekteken | afbreek teken, afbreektekken, afbreektéken
 Hulpmiddel in de vorm van een lijst om klusjes af te vinken | checklist | checlist, cheklist, check list
 Kopie die je gebruikt om bestanden terug te zetten | reservekopie | rezervekopie, reservekoppië, reserve kopie
 Machine die tekst of foto's op papier afdrukt | printer | printter, prienter, prinnter
@@ -107,4 +107,4 @@ Waarschijnlijk | vermoedelijk | vermoeddelijk, vermoedeleik, vermoedelijck
 Op hetzelfde moment | gelijktijdig | geleiktijdig, gelijktijdich, gelijktijdeg
 Het liefst | bij voorkeur | bij voorkuur, bijvoorkeur, bei voorkeur
 Met opzet langer laten duren | rekken | recken, reken, reckken
-Langs de kortst mogelijke weg | rechtstreeks | rechstreeks, rechtstreex, regtstreeks
+Zonder omweg of tussenstop | rechtstreeks | rechstreeks, rechtstreex, regtstreeks

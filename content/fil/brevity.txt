@@ -11,29 +11,24 @@ Hinila ni Berto *papalapit ang kariton patungo sa kaniya.
 Inilabas *palabas ni Nilo ang aso mula sa garahe.
 Ipinasok *paloob ni Ines ang payong sa supot.
 Itinaas ni Nora *pataas ang kamay niya.
-Ibinaba ni Rene *pababa ang rolyo ng kurtina.
-Itinuro ni Gina ang *kinalalagyang lokasyon ng gusali.
+Ibinaba ni Rene *pababa ang kurtina.
 Yumuko si Norma *pababa para pulutin ang barya.
 Muling binasa *ulit ni Inay ang mensahe.
-Sinuri ni Mel ang bawat *indibidwal na resibo.
-Pinagsama ni Roy ang dalawang *magkahiwalay na pila.
+Sinuri ni Mel nang isa-isa ang mga resibo *paisahan.
 Sa likod ng bahay talaga nakatira *doon ang pusa.
 Sa oras na ito ay nag-eehersisyo *ngayon ang grupo.
 Sa kasalukuyan ay sarado *ngayon ang tulay.
 Ipinagdiwang ni Alex ang kaarawan niya kahapon *noon.
 Bawat bisita ay may kani-kaniyang *sariling sipi.
-Nagbigay si Ernesto ng *paunang babala bago tumaas ang tubig.
-Si Elsa mismo ang *personal na nagbukas ng garapon.
+Si Elsa mismo ang *siyang nagbukas ng garapon.
 Inuna *muna ni Cita ang pagsasaing bago maghugas.
 Tanging si Lita *lang ang may susi sa kabinet.
-Saktong alas-otso *mismo nang magsimula ang pulong.
+Nagsimula ang pulong nang saktong alas-otso *mismo.
 Sandali lang *lamang kaming mauupo sa labas.
 Saglit *lamang lang kaming huminto sa kanto.
-Sinagot *agad ni Nora ang tawag pagkaring na pagkaring.
+Agad na sinagot ni Nora ang tawag *kaagad nang tumunog ang telepono.
 Biglang namatay *bigla ang ilaw sa kusina.
-Pinuno niya ang baso hanggang *mismong labi.
-Bagong pitas ang *sariwang santol na kinain namin.
-Ang tubig sa balon ay walang *anumang amoy.
+Kapipitas *lamang lang sa santol na kinain namin.
 Marahil ay nasa bahay na *siguro ang mga bisita.
 Parang *tila bumigat ang bag matapos mabasa.
 Magkapareho *pareho ang apelyido ng magkapatid.
@@ -43,18 +38,16 @@ Bawat alagang pusa ay may kani-kaniyang *sariling mangkok.
 Ipinamahagi sa bawat tindera ang kani-kanilang *sariling supot.
 Isa-isang *paisahang binuksan ni Rose ang mga bintana.
 Saktong isandaang piso ang *eksaktong bayad namin.
-Ibinigay ni Dina ang *natitirang balanse sa tindera.
+Isinara *pasara ni Dina ang kaha ng tindera.
 Magkasinglapad *pareho ang dalawang sapin sa mesa.
 Magkasinghaba *pareho ang dalawang piraso ng pisi.
 Magkasinglaki *pareho ang dalawang kaldero sa istante.
 Magkamukha *pareho ang dalawang selyong idinikit ni Nilo.
 Nagtipon *sama-sama ang mga tindera sa isang mesa.
-Bagong gawa ang *bagong tulay sa baryo.
 Nakita namin ang *buong kabuuan ng disenyo.
 Pinalamig *muna ni Lorna ang sabaw bago iyon ininom.
 Binuksan ni Bert ang bintana upang makapasok *paloob ang hangin.
 Kaunting asin lang *lamang ang kailangan sa sabaw.
-Pinagsama *sabay ni Minda ang dalawang timpla.
 Tumulo ang tubig *pababa mula sa bubong.
 Umangat *pataas ang talukap ng mata nang magising siya.
 Lumubog *pababa sa tubig ang batong inihulog niya.
@@ -74,16 +67,13 @@ Inuna *muna ni Lina ang pagwawalis bago magpunas.
 Tanging ang pangkat ninyo *lang ang pinayagang pumasok.
 Sinulid at karayom lang *lamang ang kailangan.
 Iisa lang *lamang ang natirang tasa sa mesa.
-Walang *anumang laman ang supot na iniabot sa kaniya.
 Sa mismong sandaling ito ay bumubuhos *ngayon ang ulan.
-Tapat *mismo ng hagdan ang puwesto ni Mina.
+Nasa mismong tapat ng hagdan *mismo ang puwesto ni Mina.
 Lumabas si Nora *palabas upang magwalis ng bakuran.
 Noong nakaraang Lunes *noon kami huling nagkita.
-Sa susunod na Sabado *pa gaganapin ang ensayo.
 Agad kaming pumasok *kaagad pagkatila ng ulan.
-Itinala niya ang *kabuuang total ng gastos sa pagkain.
-Dito *mismo sa palaruan kami unang nagkakilala.
-May guhit ang bawat *indibidwal na gilid ng kahon.
+Itinala niya ang *buong kabuuan ng gastos sa pagkain.
+May guhit sa bawat *isang gilid ng kahon.
 Kaninang umaga ay nagdilig si Lolo *kanina.
 Una *muna naming tiningnan ang loob ng kahon.
 Sinukat *muna namin ang pinto bago bumili ng kurtina.
@@ -106,5 +96,4 @@ Tuyo na *ngayon ang sampay ngayong hapon.
 Talagang *sadyang napakalakas ng ulan kagabi.
 Handa na *ngayon ang meryenda sa kasalukuyan.
 Pansamantalang isinara *muna ang lagusan habang nagkukumpuni.
-Nasa ilalim *mismo ng kama ang pares ng tsinelas.
-Walang *kahit anumang laman ang pitsel sa kusina.
+Naubos *lahat ang tubig sa pitsel sa kusina.

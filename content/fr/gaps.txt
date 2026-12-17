@@ -39,10 +39,10 @@ Dans un rond-point, elle actionne son ___ droit avant de sortir. | clignotant | 
 Dans l’avion, je glisse mon sac sous le ___ du passager assis devant moi. | siège | quai, volant, coffre
 Pour traverser le fleuve avec leur voiture, ils embarquent sur le ___. | bac | radeau, canoë, pédalo
 À la médiathèque, je présente ma carte pour ___ un roman que je rendrai la semaine prochaine. | emprunter | relier, imprimer, traduire
-Je glisse un ___ entre les pages pour reprendre ma lecture au bon endroit. | marque-page | sous-main, presse-papier, protège-cahier
+Je glisse un ___ entre les pages pour reprendre ma lecture au bon endroit. | marque-page | sous-main, presse-papiers, protège-cahier
 Pour retrouver un chapitre et le numéro de sa première page, consulte la table des ___. | matières | mesures, températures, conversions
 La lettre est prête à poster, il ne manque que le ___ sur l’enveloppe. | timbre | trombone, carton, classeur
-Au dos du livre, un court ___ présente l’intrigue en quelques lignes. | résumé | index, sommaire, glossaire
+Au dos du livre, un ___ présente l’intrigue en quelques lignes. | résumé | index, sommaire, glossaire
 Pour effacer les traits de crayon, elle utilise une ___. | gomme | agrafe, plume, règle
 Elle maintient les feuilles ensemble avec un ___ qui ne laisse pas de trou. | trombone | compas, poinçon, perforateur
 On range les dossiers dans l’ordre ___ en suivant les lettres de A à Z. | alphabétique | chronologique, décroissant, numérique
@@ -62,7 +62,7 @@ Le musicien accorde sa guitare en réglant la tension des ___. | cordes | touche
 Pour jouer du violon, elle fait glisser l’___ sur les cordes. | archet | accordeur, onglet, amplificateur
 Le pianiste pose sa partition sur le ___ de l’instrument. | pupitre | pédalier, tabouret, clavier
 Le ___ donne des battements réguliers pour aider les élèves à garder le tempo. | métronome | micro, diapason, projecteur
-Dans la chorale, chaque chanteur suit sa voix sur la ___. | partition | estrade, coulisse, baguette
+Dans la chorale, chaque choriste suit sa partie sur la ___. | partition | estrade, coulisse, baguette
 Sur un piano, les touches produisent des sons de plus en plus ___ vers la droite. | aigus | graves, lents, feutrés
 Les cinq lignes d’une portée sont horizontales et ___. | parallèles | perpendiculaires, brisées, concentriques
 Le flûtiste prend une ___ avant d’attaquer la longue phrase musicale. | inspiration | répétition, mesure, croche
@@ -71,7 +71,7 @@ L’animateur parle dans un ___ pour que tout le public l’entende. | micro | �
 Au tennis, le ___ est tendu au milieu du court et la balle doit passer par-dessus. | filet | poteau, banc, tableau
 Avant de plonger, la nageuse ajuste ses ___ pour que l’eau ne lui entre pas dans les yeux. | lunettes | palmes, bouchons, flotteurs
 Avant de commencer sa course, il fait quelques exercices d’___. | échauffement | arrosage, éclairage, étiquetage
-Le compteur avance d’une unité à chaque pas que je fais avec mon ___. | podomètre | thermomètre, baromètre, voltmètre
+Mon ___ compte mes pas quand je marche. | podomètre | thermomètre, baromètre, voltmètre
 Sur un terrain de badminton, on frappe un ___ avec une raquette. | volant | palet, cerceau, disque
 La marcheuse serre les lacets de ses ___ avant de partir. | chaussures | moufles, lunettes, chaussettes
 Pour savoir en combien de secondes elle parcourt la distance, elle lance son ___. | chronomètre | podomètre, thermomètre, baromètre
@@ -97,7 +97,7 @@ Pour transporter les bouteilles sans qu’elles se cognent, elle les glisse dans
 Le marchand replie son ___ pour libérer la place du marché. | étal | ticket, tarif, panier
 Elle essaie le manteau dans une ___ d’essayage. | cabine | rampe, caisse, vitrine
 Les horaires sont collés sur la ___ vitrée que les clients poussent pour entrer. | porte | étagère, réserve, housse
-Il pousse un ___ à roulettes pour transporter ses courses jusqu’à la caisse. | chariot | panier repas, plateau repas, carton
+Il pousse un ___ à roulettes pour transporter ses courses jusqu’à la caisse. | chariot | tabouret, chevalet, portemanteau
 Pour lire un courriel sans agrandir toute la fenêtre, elle augmente la taille des ___. | caractères | câbles, touches, dossiers
 Il branche le chargeur pour recharger la ___ de son téléphone. | batterie | housse, lentille, coque
 Pour retrouver le document plus tard, elle le range dans un ___ sur son ordinateur. | dossier | bouton, câble, écran

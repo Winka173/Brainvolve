@@ -22,8 +22,8 @@ Fruta cítrica de cáscara gruesa y sabor normalmente ácido. | limón | limon, 
 Fruta de piel aterciopelada y hueso grande. | melocotón | melocoton, melokotón, melócotón
 Sensación que se percibe al probar un alimento. | sabor | savor, sábor, zabor
 Líquido espeso y dulce que elaboran las abejas. | miel | miél, mielh, miell
-Ingrediente aromático de sabor dulce que se obtiene de una orquídea. | vainilla | bainilla, vainiya, vainílla
-Pan pequeño con forma de media luna y capas de masa. | cruasán | cruasan, cruazán, cruasam
+Ingrediente aromático que se obtiene del fruto de una orquídea. | vainilla | bainilla, vainiya, vainílla
+Bollo de masa hojaldrada que suele tener forma de media luna. | cruasán | cruasan, cruazán, cruasam
 Recipiente donde se ponen flores cortadas. | florero | floréro, florrero, floreroz
 Abertura en una pared que deja pasar la luz. | ventana | bentana, ventána, ventanna
 Abertura entre dos piezas por la que apenas pasa la luz. | resquicio | resquisio, resquizio, resquício
@@ -45,7 +45,7 @@ Gotas de agua que se forman sobre la hierba durante la noche. | rocío | rocio, 
 Capa de hielo cristalino que se forma sobre superficies frías. | escarcha | hescarcha, escárcha, ezcarcha
 Periodo en que apenas llueve y falta agua. | sequía | sequia, cequía, sequíha
 Tiempo en el que una tienda deja de atender al público a mediodía. | receso | reseso, recezo, recéso
-Rastro luminoso que aparece de noche al entrar un fragmento de roca en la atmósfera. | meteoro | metéoro, metheoro, metioro
+Fenómeno luminoso que se produce cuando un pequeño fragmento de roca entra en la atmósfera. | meteoro | metéoro, metheoro, metioro
 Conjunto de estrellas que se reconoce por la figura que parece dibujar en el cielo. | constelación | constelacion, constelasión, comstelación
 Objeto que gira en órbita alrededor de un planeta. | satélite | satelite, sátelite, zatélite
 Línea aparente donde parecen juntarse la tierra o el mar y el cielo. | horizonte | orizonte, horisonte, horízonte
@@ -57,7 +57,7 @@ Terreno rodeado de agua por todos lados. | isla | hísla, ísla, izla
 Elevación natural del terreno de menor altura que una montaña. | colina | kolina, colína, collina
 Grieta grande y profunda abierta en el terreno. | barranco | varranco, baranco, barránco
 Corriente de aire suave que se nota al aire libre. | brisa | briza, brísa, vrisa
-Mamífero marino muy grande que respira por un orificio en el lomo. | ballena | bayena, vallena, balléna
+Mamífero marino muy grande que respira por uno o dos orificios en la parte superior de la cabeza. | ballena | bayena, vallena, balléna
 Pez marino de cuerpo aplanado con dos ojos del mismo lado. | lenguado | lenguádo, lengguado, lenguáo
 Ave que suele construir nidos de barro bajo los aleros y vuelve en primavera. | golondrina | golondrrina, golondrína, golondina
 Insecto que produce luz en la parte posterior del cuerpo. | luciérnaga | luciernaga, lusiérnaga, luciérnagga
@@ -69,7 +69,7 @@ Ave nocturna de ojos grandes con penachos en la cabeza en varias especies. | bú
 Animal que pone huevos para reproducirse. | ovíparo | obíparo, oviparo, hovíparo
 Persona que dirige una orquesta con una batuta. | director | direcctor, diréctor, diretcor
 Quien repara y ajusta relojes. | relojero | relogero, relogjero, relojéro
-Quien cultiva abejas para obtener miel. | apicultor | hapicultor, apicúltor, apiculltor
+Quien cría abejas para obtener miel. | apicultor | hapicultor, apicúltor, apiculltor
 Persona que hace prendas de vestir a medida. | sastre | saztre, sástre, sasstre
 Profesional que proyecta edificios. | arquitecto | arqitecto, arquitécto, arkitecto
 Quien redacta noticias para un medio de comunicación. | periodista | perriodista, periodizta, periódista
@@ -97,7 +97,7 @@ Conjunto de músicos que tocan bajo la dirección de una persona. | orquesta | o
 Manera de caminar sin hacer ruido apoyando solo la parte delantera del pie. | puntillas | puntiyas, puntíllas, puntilas
 Movimiento de vuelta alrededor de un punto. | giro | jiro, guiro, gíro
 Persona que hace el camino al lado de otra. | acompañante | hacompañante, acompáñante, acompañamte
-Zona por la que circulan a pie los peatones junto a una calle. | acera | asera, azera, acéra
+Franja al borde de una calle destinada a los peatones. | acera | asera, azera, acéra
 Figura de tres lados y tres ángulos. | triángulo | triangulo, triánggulo, triangúlo
 Línea curva cerrada cuyos puntos están a la misma distancia del centro. | circunferencia | sircunferencia, circunferensia, circunferéncia
 Superficie plana delimitada por una circunferencia. | círculo | circulo, sírculo, circuló

@@ -13,6 +13,26 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 JOBS = ROOT / "build/review-jobs"
 sys.path.insert(0, str(ROOT / "tools/l10n"))
 from ui_jobs import ok  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools/content"))
+import collect  # noqa: E402
+
+
+def passes(key, lines, i, new):
+    """The edited line (or its Four Groups block) still passes collect.py."""
+    log = []
+    if key == "groups":
+        start = i
+        while start > 0 and lines[start - 1].strip():
+            start -= 1
+        end = i
+        while end + 1 < len(lines) and lines[end + 1].strip():
+            end += 1
+        block = lines[start:i] + [new] + lines[i + 1:end + 1]
+        return len(collect.check_groups(chr(10).join(block), log)) == 1
+    check = collect.CHECKS.get(key)
+    if check is None or key in ("associations", "stories", "sprint", "inferences"):
+        return False
+    return len(check(new, log)) == 1
 
 FILES = ["groups", "analogies", "categories", "definitions", "gaps", "clues", "grammar",
          "spellings", "synonyms", "antonyms", "associations", "brevity", "sentences"]
@@ -84,6 +104,8 @@ def apply(code):
             if old not in lines or ("|" in old and new != "DELETE" and old.count("|") != new.count("|")):
                 continue
             i = lines.index(old)
+            if new != "DELETE" and not passes(path.stem, lines, i, collect.nfc(new)):
+                continue
             if new == "DELETE":
                 if path.stem == "groups":
                     continue

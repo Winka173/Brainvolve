@@ -7,7 +7,7 @@ una hierba aromática | albahaca | acelga, espinaca, lechuga
 un cereal | centeno | garbanzo, haba, almendra
 una especia hecha de corteza | canela | pimienta, comino, nuez moscada
 una raíz comestible | zanahoria | apio, pepino, berenjena
-un postre | flan | lasaña, tortilla, empanada
+un postre | flan | lasaña, ensalada de garbanzos, sopa de cebolla
 un ave que no vuela | avestruz | golondrina, garza, colibrí
 un mamífero marino | delfín | sardina, pulpo, tiburón
 un reptil | iguana | sapo, anguila, salamandra
@@ -27,7 +27,7 @@ una piedra preciosa | rubí | caliza, basalto, granito
 un metal | cobre | vidrio, mármol, yeso
 un combustible fósil | carbón mineral | leña, viento, luz solar
 una masa de agua salada | mar | lago de agua dulce, arroyo, manantial
-una zona de tierra rodeada de agua | isla | península, istmo, cabo
+una zona de tierra rodeada de agua por todos lados | isla | península, istmo, cabo
 un utensilio para colar | colador | espátula, cazo, cuchillo
 un recipiente pensado para beber | taza | plato, bandeja, sartén
 un aparato para hornear | horno | licuadora, batidora, congelador
@@ -71,7 +71,7 @@ una parte de una bicicleta | pedal | hélice, ancla, chimenea
 un profesional de la salud dental | dentista | arquitecta, electricista, florista
 un profesional que fabrica muebles de madera | carpintero | ceramista, vidriero, peluquero
 un profesional que pronostica el tiempo | meteoróloga | geógrafa, arqueóloga, astrónoma
-un profesional que mide la graduación de la vista | optometrista | panadero, relojero, sastre
+un profesional que evalúa la visión y determina la graduación de los lentes | optometrista | panadero, relojero, sastre
 un lugar donde se cultivan plantas para venderlas | vivero | molino, almacén, estación
 un lugar que presta libros | biblioteca | museo, observatorio, gimnasio
 un lugar para ver películas | cine | ferretería, mercado, estación de tren

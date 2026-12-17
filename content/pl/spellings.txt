@@ -4,13 +4,13 @@ Duży ptak o długich nogach i czerwonym dziobie. | bocian | boćan, bocjan, boc
 Warzywo o pomarańczowym korzeniu. | marchew | marhew, marchef, marhef
 Posiłek jedzony zaraz po wstaniu. | śniadanie | śniadańe, sniadanie, śńadanie
 Kwiat często spotykany na łąkach z białymi płatkami i żółtym środkiem. | stokrotka | stokrodka, stogrotka, stokrottka
-Nasiona drzewa o charakterystycznej miseczce. | żołędzie | rzołędzie, żołendzie, żołęndzie
+Owoce dębu osadzone w charakterystycznych miseczkach. | żołędzie | rzołędzie, żołendzie, żołęndzie
 Kremowa pasta z ciecierzycy i sezamu. | hummus | chumus, humus, chummus
 Krzak z drobnymi białymi kwiatami o silnym zapachu. | jaśmin | jaszmin, jaźmin, jashmin
 Osłona okna nawijana na wałek. | roleta | rolleda, rolleta, rolletta
 Wielobarwny łuk powstający po deszczu. | tęcza | tencza, tęcża, tęncza
 Gotowany deser z mleka i mąki ziemniaczanej. | budyń | budyn, budyńń, budyńj
-Wąski pas jezdni przy jej krawędzi pozwalający zjechać z głównego pasa ruchu. | pobocze | pobocże, poboczee, pobotcze
+Pas terenu przylegający do jezdni. | pobocze | pobocże, poboczee, pobotcze
 Metalowy element podtrzymujący rower po zaparkowaniu. | podpórka | podpurka, potpurka, podbórka
 Pojazd poruszający się nad wodą na poduszce powietrznej. | poduszkowiec | podóżkowiec, podóśkowiec, poduszkowjec
 Ozdoba na szyję złożona z połączonych ogniw. | łańcuszek | łańcószek, łańcuzek, łancuszek
@@ -30,12 +30,12 @@ Brzeg drogi obok jezdni. | pobocze | pobocże, pobotsze, poboczee
 Lekkość i swoboda ruchów. | wdzięk | wdźięk, wdzienk, wdziąk
 Płat tkaniny na drzewcu noszony jako znak. | chorągiew | horągiew, chorongiew, chorągief
 Roztarty śnieg połączony z wodą i ziemią. | breja | breia, breya, brejja
-Mały walec na który nawija się nić. | szpulka | szpólka, szpullka, szpólkka
+Mały walec, na który nawija się nić. | szpulka | szpólka, szpullka, szpólkka
 Napój z owoców gotowanych w wodzie. | kompot | kąpot, kompott, kompod
 Masa małych pęcherzyków powstająca podczas mycia mydłem. | piana | pjana, pijana, pianna
 Miękka torba noszona na plecach. | plecak | plecakk, pleccak, plecag
 Płaskie naczynie do podawania potraw. | półmisek | pułmisek, półmissek, połmisek
-Roślina z jadalnymi łodygami o kwaśnym smaku. | rabarbar | rabarrbar, rabalbar, rambarbar
+Roślina z jadalnymi ogonkami liściowymi o kwaśnym smaku. | rabarbar | rabarrbar, rabalbar, rambarbar
 Jasny proszek otrzymywany ze zmielonego ziarna. | mąka | monka, mąnka, mąkka
 Rodzaj grubego papieru do produkcji pudełek. | tektura | tektóra, tegtura, tekturra
 Warzywo używane jako dodatek do obiadu. | jarzyna | jażyna, jarzinna, jażinna
@@ -47,13 +47,13 @@ Biały osad z kryształków lodu na roślinach. | szron | szrąn, szronn, srzon
 Wskaźnik temperatury używany za oknem. | termometr | termommetr, termmometr, termometrr
 Twardy fragment otaczający orzech. | łupina | łópina, łupinna, łupyna
 Lekka płaska łódź napędzana wiosłem o dwóch piórach. | kajak | kajakk, kaiak, kajack
-Zakład w którym wypieka się chleb. | piekarnia | piekarńa, pjekarnia, piegarnia
+Zakład, w którym wypieka się chleb. | piekarnia | piekarńa, pjekarnia, piegarnia
 Urządzenie do bezpiecznego przewożenia dziecka w aucie. | fotelik | fottelik, fotelic, fotellig
 Drobne kawałki szkła po stłuczeniu szklanki. | odłamki | otłamki, odłamci, odłammki
 Urządzenie do pomiaru ciśnienia atmosferycznego. | barometr | barommetr, barometrr, barrometr
-Sprzęty i urządzenia w które zaopatrzono pomieszczenie. | wyposażenie | wyposarzenie, wyposarzeńie, wyposażęnie
-Archiwalny tekst przepisany ze starego dokumentu w kilku egzemplarzach. | odpis | otpis, otpiss, odpiss
-Przytłumiony odgłos suszonych liści pod butem. | szelest | szelesst, szellest, szełest
+Sprzęty i urządzenia, w które zaopatrzono pomieszczenie. | wyposażenie | wyposarzenie, wyposarzeńie, wyposażęnie
+Kopia dokumentu sporządzona przez przepisanie jego treści. | odpis | otpis, otpiss, odpiss
+Przytłumiony odgłos suchych liści pod butem. | szelest | szelesst, szellest, szełest
 Skórzany lub gumowy spód buta. | podeszwa | podesfa, podeszffa, podesffa
 Właściwość pozwalająca określić masę substancji przypadającą na jednostkę objętości. | gęstość | genstość, gęstoźć, gęstosć
 Część koszuli wykładana wokół szyi. | kołnierz | kołnież, kolnierz, kołnieź
@@ -64,10 +64,10 @@ Pasmo nici do robienia swetra na drutach. | włóczka | włuczka, włódżka, w�
 Biały ser otrzymywany z mleka przez oddzielenie skrzepu od serwatki. | twaróg | tvaróg, twarug, tfaróg
 Doświadczenie polegające na sprawdzaniu czegoś w praktyce. | próba | pruba, prubba, próppa
 Osoba uprawiająca ogród warzywny i ozdobny. | ogrodnik | ogrotnik, ogrodnig, ogrodńik
-Zgoda wyrażona z zapałem na propozycję. | entuzjazm | entuzjasm, entuziazm, ęntuzjazm
+Silny zapał i ożywienie wywołane czymś, co się komuś podoba. | entuzjazm | entuzjasm, entuziazm, ęntuzjazm
 Substancja do mycia rąk sprzedawana między innymi w kostkach. | mydło | mytło, mydłło, mydlo
 Odcinek łączący dwa punkty okręgu i przechodzący przez środek. | średnica | srednica, średńica, śriednica
-Pasek papieru wkładany do książki żeby zaznaczyć stronę. | zakładka | zakłatka, zakladka, zakładdka
+Pasek papieru wkładany do książki, żeby zaznaczyć stronę. | zakładka | zakłatka, zakladka, zakładdka
 Zebrane i przechowywane dokumenty minionych lat. | archiwum | arhiwum, archiwóm, archiwumm
 Osoba zajmująca się dobieraniem opraw i wykonywaniem okularów. | optyk | obtyk, optykk, optik
 Człowiek obsługujący przyjezdnych w hotelowej recepcji. | recepcjonista | recepcionista, recępcjonista, recepcjoniśta
@@ -88,7 +88,7 @@ Płyta otrzymywana z kilku sklejonych cienkich warstw drewna. | sklejka | sklejc
 Przedmiot służący do upiększania wnętrza lub ubrania. | ozdoba | ozdobba, osdoba, ozdoppa
 Wielkie pomieszczenie z rzędami miejsc dla publiczności w teatrze. | widownia | widownja, widownya, widownńa
 Książka do przechowywania i oglądania zdjęć. | album | albóm, alpum, albumm
-Miejsce w którym liść łączy się z łodygą. | nasada | nasadda, nassada, nasaada
+Miejsce, w którym liść łączy się z łodygą. | nasada | nasadda, nassada, nasaada
 Dolna część otworu drzwiowego przy podłodze. | próg | prug, prók, prógg
 Przyrząd do odmierzania czasu przepływem piasku. | klepsydra | klepsidra, klepzydra, klepsydrra
 Pojemnik na ziemię służący do uprawy roślin w domu. | doniczka | dońiczka, donicżka, donićka
@@ -100,11 +100,11 @@ Krótko przycięty pas trawy przy wejściu do domu. | trawnik | trafnik, trawwni
 Bardzo drobne opady w postaci kropel wody. | mżawka | mrzawka, mżafka, mżaffka
 Siatkowa osłona okna lub łóżka chroniąca przed owadami. | moskitiera | moskittiera, moskitjera, moskitijera
 Własnoręcznie zapisane nazwisko pod dokumentem. | podpis | potpis, podpiss, podpiz
-Odwrócenie strony książki na drugą stronę. | przewrócenie | przewrucenie, pszewrócenie, przewrócennie
+Przeniesienie kartki książki z jednej strony na drugą podczas czytania. | przewrócenie | przewrucenie, pszewrócenie, przewrócennie
 Sypki związek mineralny używany do odlewania figur. | gips | gipps, gibbs, gibs
 Niewielka przerwa między przylegającymi częściami podłogi. | szczelina | szczelinna, szcżelina, szcelina
 Spotkanie przy muzyce i głośnych rozmowach w gronie znajomych. | przyjęcie | pszyjęcie, przyjencie, przyjęćie
-Rozłożyste drzewo którego owocami są żołędzie. | dąb | domb, dąp, dąmb
-Ciasto w kształcie zaokrąglonych muszelek. | magdalenka | makdalenka, magdalęka, magdalenkka
+Rozłożyste drzewo, którego owocami są żołędzie. | dąb | domb, dąp, dąmb
+Małe francuskie ciastko w kształcie muszelki. | magdalenka | makdalenka, magdalęka, magdalenkka
 Wystająca część czapki osłaniająca oczy przed słońcem. | daszek | daszeg, daszekk, daszegk
-Płaska długa płytka do sprawdzania czy półka nie opada. | poziomica | poziommica, pozjomica, poziomitsa
+Przyrząd z pęcherzykiem powietrza do sprawdzania, czy powierzchnia jest pozioma. | poziomica | poziommica, pozjomica, poziomitsa

@@ -2,7 +2,7 @@ abeja : colmena :: hormiga : ? | hormiguero | panal, nido de golondrina, madrigu
 caballo : relincho :: gato : ? | maullido | mugido, zumbido, cacareo
 pingüino : plumas :: lagarto : ? | escamas | pelo, lana, cerdas
 vaca : ternero :: cabra : ? | cabrito | lechón, pollito, osezno
-delfín : mar :: trucha de río : ? | río | desierto, glaciar, pradera
+delfín oceánico : mar :: trucha común : ? | río | desierto, glaciar, pradera
 pato : nada :: serpiente : ? | repta | galopa, pedalea, vuela
 caracol : concha :: tortuga : ? | caparazón | melena, bigotes, cresta
 perro : canino :: lince : ? | felino | bovino, ovino, equino
@@ -16,7 +16,7 @@ narciso : bulbo :: papa : ? | tubérculo | corteza, espina, vaina
 cafeto : cafetal :: vid : ? | viñedo | olivar, pinar, huerto de manzanos
 zanahoria : raíz :: espárrago : ? | tallo | semilla, pétalo, fruto
 naranjo : árbol :: rosal : ? | arbusto | alga, hongo, musgo
-lechuga : hojas :: coliflor : ? | flores | raíces, corteza, frutos
+lechuga : hojas :: coliflor : ? | inflorescencia | raíces, corteza, frutos
 mantequilla : crema de leche :: tofu : ? | soja | avena, arroz, avellana
 tijeras : cortar :: aguja de coser : ? | coser | hervir, barrer, colar
 termómetro : temperatura :: balanza : ? | peso | hora, rumbo, color
@@ -62,7 +62,7 @@ tren : vía férrea :: automóvil : ? | carretera | pista de despegue, canal nav
 bicicleta : dos ruedas :: triciclo : ? | tres ruedas | una rueda, cuatro ruedas, cinco ruedas
 tren : estación de tren :: avión : ? | aeropuerto | puerto fluvial, aparcamiento, gasolinera
 barco : ancla :: automóvil : ? | freno de estacionamiento | volante, limpiaparabrisas, velocímetro
-avión : piloto :: barco mercante : ? | capitán | pasajero, timonel auxiliar, cocinero
+avión : piloto :: barco mercante : ? | capitán | pasajero, estibador, cocinero
 adelante : atrás :: este : ? | oeste | norte, sur, sureste
 viaje : destino :: carrera : ? | meta | dorsal, cronómetro, calentamiento
 automóvil : maletero :: avión de pasajeros : ? | bodega de equipaje | cabina de mando, ala, ventanilla

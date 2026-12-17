@@ -10,7 +10,7 @@ second : first :: fourth : ? | third | fifth, seventh, ninth
 September : October :: February : ? | March | July, November, January
 Monday : Wednesday :: Thursday : ? | Saturday | Friday, Sunday, Tuesday
 centimeter : length :: kilogram : ? | mass | speed, time, area
-half : two equal parts :: quarter : ? | four equal parts | five equal parts, ten equal parts, eight equal parts
+half : one of two equal parts :: quarter : ? | one of four equal parts | one of five equal parts, one of ten equal parts, one of eight equal parts
 kilometer : one thousand meters :: decade : ? | ten years | twelve years, fifty years, a hundred years
 whisper : murmur :: chuckle : ? | giggle | whistle, yawn, frown
 reheat : heat again :: reread : ? | read again | read silently, read aloud, read quickly
@@ -24,11 +24,11 @@ ring : rang :: sing : ? | sang | sung, sings, singing
 bad : worse :: good : ? | better | well, best, finest
 duet : two performers :: trio : ? | three performers | four performers, five performers, one performer
 runner : baton :: conductor : ? | baton | flute, drum, cymbal
-piano : piano keys :: drum kit : ? | drumheads | frets, valves, pedals
+piano : piano keys :: drum kit : ? | drumheads | frets, valves, reeds
 guitar : pluck :: trumpet : ? | blow | shake, tap, rub
 string quartet : strings :: brass band : ? | brass instruments | tuned bells, reed organs, wooden flutes
 song : chorus :: book : ? | chapter | author, bookstore, bookmark
-music : listen :: sculpture : ? | view | hum, whistle, hear
+music : listen to :: sculpture : ? | look at | hum, whistle, hear
 pianist : piano :: organist : ? | organ | harp, cello, violin
 verse : poem :: panel : ? | comic strip | photograph, essay, song lyric
 portrait : person :: landscape : ? | scenery | timetable, recipe, dialogue
@@ -42,7 +42,7 @@ drawer : pull out :: hinged lid : ? | lift up | fold in half, roll up, slide dow
 towel : dry :: soap : ? | wash | weigh, warm, fold
 rake : leaves :: colander : ? | pasta | butter, frosting, oil
 strainer : separate solids from liquids :: magnet : ? | attract iron | reflect light, dissolve salt, hold water
-honey : bee :: silk : ? | silkworm | butterfly, grasshopper, ant
+honey : bee :: silk : ? | silkworm | grasshopper, ladybird, dragonfly
 paper : pulp :: pottery : ? | clay | cotton, sandpaper, leather
 juice : fruit :: olive oil : ? | olives | apples, peas, oats
 maple syrup : maple sap :: orange juice : ? | oranges | lemons, limes, grapefruits
@@ -55,26 +55,26 @@ peach : pit :: pea pod : ? | peas | beans, roots, leaves
 river : current :: ocean : ? | tide | pavement, shade, soil
 cloud : sky :: stalactite : ? | cave | beach, meadow, marsh
 lake : still water :: stream : ? | flowing water | frozen water, salt water, rain barrel
-cliff : steep :: plain : ? | flat | curved, pointed, rounded
+cliff : steep :: plain : ? | flat | pointed, spiral, jagged
 brook : stream :: peak : ? | summit | coast, canyon, valley
 thermometer : temperature :: wind vane : ? | wind direction | wind speed, rainfall, cloud cover
 snow : melt :: puddle : ? | evaporate | sprout, rust, bloom
-fog : low visibility :: breeze : ? | moving air | falling snow, still air, rising water
+fog : suspended water droplets :: breeze : ? | moving air | falling snow, still air, rising water
 seed : germination :: egg : ? | hatching | flowering, ripening, wilting
 lily : petals :: clover : ? | leaflets | cones, needle clusters, fronds
 octopus : eight arms :: spider : ? | eight legs | six legs, ten legs, four legs
-horse : neigh :: goose : ? | honk | hiss, moo, purr
+horse : neigh :: goose : ? | honk | moo, purr, bleat
 swan : cygnet :: deer : ? | fawn | foal, lamb, piglet
 rabbit : hopper :: salmon : ? | swimmer | crawler, burrower, flier
 beaver : lodge :: badger : ? | sett | coop, stable, cage
 pigeon : feathers :: lizard : ? | scales | wool, fur, skin folds
-penguin : flippers :: eagle : ? | wings | beak, claws, tail feathers
+seal : flippers :: eagle : ? | wings | feelers, hooves, paws
 sheep : flock :: wolves : ? | pack | swarm, shoal, litter
 cow : herd :: fish : ? | school | litter, pride, hive
 cat : feline :: dog : ? | canine | aquatic, equine, avian
 driver : bus :: cyclist : ? | bicycle | sidewalk, helmet, garage
 ticket : admit one person :: receipt : ? | record a purchase | show a route, announce an event, tell the time
-picture frame : photograph :: envelope : ? | letter | stamp, postbox, signature
+picture frame : photograph :: envelope : ? | letter | mailbox, signature, printer
 post office : mail letters :: laundromat : ? | wash clothes | buy groceries, borrow books, plant seeds
 suitcase : luggage :: wallet : ? | cash | jackets, shoes, keys
 platform : train :: dock : ? | boat | tractor, van, helicopter
@@ -82,7 +82,7 @@ red signal : stop :: green signal : ? | go | park, reverse, turn around
 bridge : over a river :: tunnel : ? | through a hill | above a tree, beside a lake, around a cone
 hiker : trail :: train : ? | tracks | wheels, gates, benches
 street : address :: book : ? | page number | back cover, title page, font size
-shoe : heel :: hat : ? | brim | seam, button, buckle
+shoe : heel :: baseball cap : ? | visor | heel counter, zipper, sole
 necklace : neck :: bracelet : ? | wrist | ankle, waist, chin
 shoe : pair :: bicycle wheel : ? | pair | trio, quartet, dozen
 shirt : collar :: trousers : ? | waistband | lapel, hood, visor
@@ -96,13 +96,13 @@ soccer : goal :: basketball : ? | basket | foul, whistle, court
 baseball : bat :: hockey : ? | stick | puck, skate, helmet
 swimmer : pool :: bowler : ? | bowling lane | rink, track, putting green
 finish line : race :: checkmate : ? | chess | dominoes, backgammon, checkers
-golf : club :: table tennis : ? | paddle | board, net, ball
+golf : club :: table tennis : ? | paddle | cleat, net, ball
 tennis court : net :: running track : ? | lane lines | goalposts, hoops, bases
 sprint : short race :: marathon : ? | long race | relay race, obstacle race, bike race
 referee : enforce rules :: coach : ? | train players | sell tickets, mop floors, paint seats
 volleyball : team :: pairs skating : ? | pair | soloist, quartet, crowd
 puck : disk :: bowling ball : ? | sphere | cylinder, cone, prism
-comma : brief pause :: period : ? | end of a statement | beginning of a word, a missing letter, a longer word
+comma : separates items in a list :: period : ? | ends a statement | begins a word, marks a missing letter, indicates a question
 question mark : question :: exclamation mark : ? | exclamation | heading, abbreviation, quotation
 index : find a topic :: glossary : ? | find a definition | find a price, count pages, check the time
 dictionary : word meanings :: atlas : ? | maps | poems, puzzles, receipts
@@ -114,7 +114,7 @@ news article : headline :: chart : ? | title | paragraph, chapter, stanza
 schedule : times :: menu : ? | dishes | directions, weights, distances
 ''',
   'antonyms': r'''
-absent, available
+absent, present
 abstract, concrete
 active, inactive
 add, subtract
@@ -146,10 +146,9 @@ best, worst
 better, worse
 bitter, sweet
 bland, flavorful
-boiled, raw
+cooked, raw
 bottom, top
 brighten, dim
-broad, slender
 busy, free
 capable, incapable
 care, neglect
@@ -172,14 +171,12 @@ constant, variable
 convex, concave
 cool, warm
 crease, flatten
-crooked, even
 crowded, deserted
 dawn, dusk
 decorated, plain
 debit, credit
 dependent, independent
 desirable, undesirable
-diagonal, orthogonal
 direct, indirect
 distinct, indistinct
 divide, multiply
@@ -187,7 +184,7 @@ domestic, foreign
 doubt, believe
 double, halve
 durable, flimsy
-elastic, rigid
+elastic, inelastic
 eligible, ineligible
 employed, unemployed
 encourage, discourage
@@ -202,7 +199,7 @@ familiar, unfamiliar
 flexible, inflexible
 float, sink
 fold, unfold
-forgetful, attentive
+forgetful, retentive
 formed, unformed
 fresh, stale
 frothy, flat
@@ -398,13 +395,13 @@ dispatcher | control room
 machine operator | factory
 ''',
   'brevity': r'''
-The shop offers *complimentary samples at the tasting.
+The shop gives away *free samples at the tasting.
 We reversed *backward into the only empty space.
-She raised the blind to see outside the *window.
+She raised the blind *up to see outside.
 The printer made a *paper printout of the schedule.
 I found a *matching pair of identical socks.
 The guide gave a *short summary in two sentences.
-Both seats were *unoccupied and had nobody in them.
+Neither seat was *currently occupied at the time.
 The bakery sells *individual rolls one at a time.
 The spilled milk left a *wet puddle by the fridge.
 He erased the *written pencil marks from the margin.
@@ -415,48 +412,48 @@ She tied the *loose shoelace that had come undone.
 The brass bell made an *audible sound across the yard.
 You can reserve a place *online through the website.
 The latch keeps the gate *securely shut.
-That *specific example illustrates the first rule.
+She gave one *single example to illustrate the rule.
 Let's start with the *opening introduction to the workshop.
 The walkers ascended *upward to the ridge.
-Two sheets of paper *separately covered the two trays respectively.
+Each sheet of paper covered a *separate tray of its own.
 I found a *vacant seat that nobody was using.
 She rinsed the cup under *running water from the open tap.
 We stored our *extra spare blankets in the trunk.
 The footbridge connects the two paths *together.
-The quilt felt *warm and snug on my lap.
+She buttoned up her coat to keep *warm and avoid getting cold.
 We need a *square tile with four equal sides and right angles.
-The shopkeeper unlocked the display case with a *metal key.
+The shopkeeper reopened the display case *again after lunch.
 The schedule lists the *exact times down to the minute.
-The two sisters wore *identical copies of the same scarf.
+The two sisters wore *identical scarves that looked exactly alike.
 The catalog lists each item *individually on its own page.
 Bring your *own personal mug to the break room.
 He dialed the number on the *telephone keypad.
 The repair took *roughly about an hour.
 The box weighs *approximately around five pounds.
-We waited *until midnight to see the date change.
+We waited until *12 midnight to see the date change.
 The seeds lay *scattered here and there along the path.
 Please *briefly summarize the article in one sentence.
 The box held a *dozen eggs in two rows of six.
-The clerk checked the *actual price on the receipt.
+The clerk double-checked the price *again before printing the receipt.
 They compared *both of the two fabric samples.
 The light came on *automatically by itself.
 We found a *completely empty drawer in the dresser.
 She added another *additional cushion to the bench.
 The beans were *completely dry and contained no moisture.
-The bike path loops *around the pond in a circle.
+The bike path circles *around the pond.
 The label shows the *written name of the maker.
-We walked through the *open doorway without touching a door.
-The pouch contains *loose coins that aren't rolled.
-The recipe calls for finely *chopped pieces of diced onion.
-The plates were *stacked one on top of another.
+We walked *inside through the doorway into the hall.
+The pouch contains *unrolled coins that aren't in rolls.
+The recipe calls for *diced onion cut into quarter-inch cubes.
+We stacked the plates *vertically, one on top of another.
 The *former manager used to run this branch.
 I used the *remaining leftover yarn to make a coaster.
-The guide described a *temporary exhibit that closes next week.
+The guide *verbally described the exhibit out loud.
 The snow *completely covered every inch of the lawn.
 The stand sells *fresh apples picked this morning.
 They reserved a *private room just for their group.
 I read *through the whole booklet from cover to cover.
-The corner shop has *shut its doors for good and closed.
+The corner shop has *permanently closed for good.
 Her *handwritten note was written by hand on lined paper.
 The cafe serves only *vegetarian dishes with no meat or fish.
 The caller left a *short message lasting only five seconds.
@@ -487,26 +484,26 @@ The compartment opens *up when you press this button.
 The *new recruit joined our volunteer team yesterday.
 We *jointly shared the last slice of pie.
 The bus was *fully packed with standing passengers.
-The tray *slid smoothly along its smooth rails.
-The *unpaid balance is the amount still owed.
+The tray slid *smoothly along its rails without a hitch.
+The balance is the amount that *still remains unpaid.
 The pot has a *detachable handle that comes off.
 The train stopped *moving when it reached the platform.
 The *weekly class meets once a week.
 She peeled the *outer skin off the pear.
 This notebook belongs to me *personally.
 The parcel arrived *unexpectedly as a surprise.
-We moved to an *outdoor table outside.
+We sat *outdoors at a table outside.
 The center offers *yearly memberships that renew every twelve months.
-There were *zero seats available in the sold-out theater.
+The theater was *completely sold out, with no seats available.
 The cleaner uses a *moist cloth dampened with water.
 The room *gradually grew brighter little by little.
-We have *three spare cups left over from the set.
+We have three *extra spare cups left over from the set.
 The class takes place *daily every day this week.
 The pothole left a *visible mark that we could see.
 We need the *combined total for all departments.
-The package was small *enough to fit inside the mailbox.
-The fence stretches *horizontally from left to right.
-I used a *soft pencil that made easy marks.
+The package was *sufficiently small enough to fit in the mailbox.
+The fence runs *straight in a straight line between the two posts.
+The pencil left *visible marks we could see from across the room.
 She chose the *nearest desk closest to the entrance.
 ''',
   'categories': r'''
@@ -559,7 +556,7 @@ a tropical tree | coconut palm | birch, larch, fir
 a type of seaweed | kelp | cattail, pennyroyal, water lily
 a rock formed from cooled lava | basalt | chalk, sandstone, marble
 a form of precipitation | sleet | fog, wind, sunshine
-a landform shaped like a broad flat plateau | mesa | ravine, cave, valley
+a flat-topped landform with steep sides | mesa | ravine, cave, valley
 a place where a river meets the sea | estuary | glacier, crater, hilltop
 a body of water partly enclosed by land | bay | canal, waterfall, spring
 a landform made of windblown sand | dune | ridge of ice, cliff, pebble beach
@@ -572,7 +569,7 @@ a place to borrow books | public library | shoe shop, garage, post office
 a place to see live plays | theater | ice rink, pharmacy, laundromat
 a place to watch fish in tanks | aquarium | observatory, greenhouse, planetarium
 an aid for finding your way | map | calendar, cookbook, stopwatch
-a line that measures distance north or south of the equator | line of latitude | coastline, street grid, contour line
+an imaginary line that connects places the same distance north or south of the equator | line of latitude | coastline, street grid, contour line
 a unit of length | meter | second, liter, gram
 a unit of volume | gallon | inch, pound, hour
 a unit of time | minute | mile, hectare, quart
@@ -591,7 +588,7 @@ a bone in the chest | rib | kneecap, shinbone, jawbone
 a sense organ | tongue | kneecap, fingernail, shin
 a fastening for clothing | zipper | hem, cuff, collar
 a covering for the hands | mittens | slippers, leggings, earmuffs
-a garment worn around the waist | belt | scarf, tie, headband
+an accessory worn around the waist | belt | scarf, tie, headband
 a piece of protective sports gear | shin guard | scoreboard, whistle, goalpost
 a tool for joining paper | stapler | pencil sharpener, eraser, bookmark
 an item used to strain food | colander | tray, rolling pin, oven mitt
@@ -603,7 +600,7 @@ a surface for ironing clothes | ironing board | drying rack, shoe rack, laundry 
 a timepiece worn on the wrist | watch | cuff link, ring, pendant
 a piece of bedding | duvet | doormat, shower curtain, tablecloth
 a window covering | blinds | shelf, headboard, coat hook
-a light fixture that hangs from the ceiling | chandelier | flashlight, desk lamp, lantern
+a decorative light fixture with several lights that hangs from the ceiling | chandelier | flashlight, desk lamp, lantern
 an item for washing dishes by hand | sponge | dustpan, lint roller, mop
 a tool used to paint a wall | paint roller | whisk, peeler, ladle
 a decorative trim for gift wrapping | ribbon | gravel, putty, sandpaper
@@ -616,7 +613,7 @@ a dance performed in triple time | waltz | tango, swing, jive
 a swimming stroke | backstroke | cartwheel, pirouette, somersault
 a sport played with a shuttlecock | badminton | squash, volleyball, bowling
 a sport practiced on an ice rink | figure skating | water polo, rowing, surfing
-a board game piece | pawn | shuttlecock, domino tile, bowling pin
+a chess piece | pawn | shuttlecock, domino tile, bowling pin
 a punctuation mark used to end a question | question mark | apostrophe, hyphen, comma
 a word that names an action | sprint | carpet, cheerful, softly
 a word that describes a texture | velvety | yesterday, enormous, yellow
@@ -670,12 +667,12 @@ The sea was turbulent, tossing the little boat up and down. What does "turbulent
 She was elated to hear that she had passed every exam. What does "elated" mean? | very happy | very worried, very bored, very angry
 The path through the forest was dim even at midday. What does "dim" mean? | not bright | very wide, very noisy, very dry
 He gave a brief answer of only three words. What does "brief" mean? | short | long, loud, rude
-The cake was so dense that it sank to the bottom of the tin. What does "dense" mean? | thick and heavy | light and fluffy, thin and crisp, hollow and dry
+The cake was unusually dense, with a heavy crumb and almost no air pockets. What does "dense" mean? | compact and heavy | light and fluffy, thin and crisp, hollow and dry
 The town was deserted at night; not a soul was on the streets. What does "deserted" mean? | empty of people | very crowded, very bright, very noisy
 The glass vase was transparent, so we could see the flowers' stems. What does "transparent" mean? | see-through | coloured, cracked, heavy
 The dog was obedient and sat as soon as it was told. What does "obedient" mean? | doing what it is told | naughty, lazy, nervous
 The winter wind was bitter and stung our faces. What does "bitter" mean? | very cold and sharp | warm and gentle, wet and heavy, calm and still
-Her voice was hoarse after cheering at the match for hours. What does "hoarse" mean? | rough and low | high and clear, soft and sweet, loud and strong
+Her voice was hoarse after cheering at the match for hours. What does "hoarse" mean? | rough and raspy | high and clear, soft and sweet, loud and strong
 The kitten was mischievous and kept knocking things off the table. What does "mischievous" mean? | playfully naughty | sleepy and calm, sad and lonely, shy and quiet
 The castle walls were sturdy enough to survive many storms. What does "sturdy" mean? | strong and solid | weak and thin, old and crumbling, tall and narrow
 The fog was so thick that the road ahead was invisible. What does "invisible" mean? | impossible to see | very bright, very wet, very close
@@ -687,17 +684,17 @@ He was so courteous that he held the door for everyone. What does "courteous" me
 a set of connected shelves with steps for displaying potted plants at several levels | plant stand | window box, seed rack, hanging basket
 a long flat piece of wool or cloth worn around the neck for warmth | scarf | belt, cuff, mitten
 a loop at the side of a saddle where a rider rests a foot | stirrup | harness, bridle, saddlebag
-a horizontal beam that swings from side to side to block or allow vehicle access | barrier arm | speed bump, traffic island, guardrail
+a long bar across a driveway that lifts to let vehicles pass | barrier arm | speed bump, traffic island, guardrail
 an area with fruit or nut trees grown for their crops | orchard | meadow, pasture, wetland
 a building with transparent walls and a roof where plants are grown | greenhouse | grain silo, stable, shed
-a loose outer layer on a tree trunk or branch | bark | sap, pith, resin
-the pointed lower part of a leaf stalk where it meets the blade | leaf base | midrib, bud, leaf tip
+the protective outer covering of a tree trunk or branch | bark | sap, pith, resin
+the part of the leaf blade closest to where it attaches to the stalk or stem | leaf base | midrib, bud, leaf tip
 a model of the Earth in the shape of a ball | globe | diagram, mural, timeline
 an area shaped by a river dropping sediment where it flows into a lake or sea | delta | canyon, peninsula, plateau
 one of the long curved bones that protect the chest | rib | shin, wrist, jaw
 the part of a flower that produces pollen | anther | petal, stigma, sepal
 a wall built across a river to hold back water | dam | pier, quay, boardwalk
-a winding passage dug underground by an animal for shelter | burrow | pasture, ledge, reef
+a hole or tunnel dug by an animal for shelter | burrow | pasture, ledge, reef
 a steep wall of rock beside the sea or on a mountainside | cliff | cove, basin, dune
 a steep slope of loose rock fragments at the foot of a mountain | scree slope | tidal flat, floodplain, pebble beach
 the lowest part of a roof that projects past the walls | eaves | ridge, steps, foundation
@@ -735,7 +732,7 @@ a bowl with holes used to drain water from food | colander | ramekin, canister, 
 a hand tool with rows of raised holes that cut food into shreds | grater | juicer, masher, scoop
 a utensil with wire loops used to beat or stir ingredients together | whisk | pastry brush, ladle, spatula
 a cooking surface consisting of a flat metal plate | griddle | salad spinner, steamer, roasting rack
-a pile of loose grains or powder shaped into a peak | mound | hollow, trench, slope
+a raised pile of loose material such as earth or sand | mound | hollow, trench, slope
 a partially enclosed area at the front of a store for showing goods to people passing by | display window | storeroom, loading dock, cashier station
 a list of chapters or sections in the order they occur in a book | table of contents | glossary, bibliography, index
 an alphabetical list of names and topics with page numbers showing where they occur in a book | index | foreword, dedication, appendix
@@ -747,19 +744,19 @@ a brief account of the main points of a longer text | summary | dialogue, draft,
 a piece of writing that gives a personal account of part of the writer's life | memoir | manual, fable, directory
 a written version of spoken words from a meeting or recording | transcript | schedule, map, flyer
 an early version of a document that can still be revised | draft | signature, cover, stamp
-a recording or broadcast in which two or more people sing or play the same piece at the same time in different parts | ensemble performance | monologue, solo rehearsal, spoken introduction
+a musical performance by a group of singers or instrumentalists | ensemble performance | monologue, solo rehearsal, spoken introduction
 a device that marks the beat at a steady rate for musicians to follow | metronome | amplifier, microphone, tuner
 the pace at which a piece of music is played | tempo | pitch, chord, verse
 a set of notes sounded together in music | chord | pause, beat, rest
 the main sequence of notes you can hum from a piece of music | melody | tempo, volume, harmony
 a section of a song with the same words and tune each time it returns | refrain | verse, prelude, bridge
-a single musician playing or singing a piece or passage alone | solo | duet, choir, quartet
+a piece or passage sung or played by a single performer | solo | duet, choir, quartet
 a person who directs a group of musicians during a performance with hand movements | conductor | tuner, stagehand, usher
 a person who guides arrivals to their seats in a theater | usher | narrator, set designer, composer
 a person who fits and alters clothing to match someone's measurements | tailor | potter, mason, locksmith
 a person who lays bricks to build walls | bricklayer | carpenter, roofer, plasterer
 a person who prepares and sells arrangements of cut flowers | florist | cobbler, optician, upholsterer
-a person who builds or restores the roofing on a building | roofer | glazier, joiner, plumber
+a person who installs and repairs roofs | roofer | glazier, joiner, plumber
 a person who fits glass into windows or doors | glazier | roofer, welder, gardener
 a person who pads chairs or couches and covers them with fabric | upholsterer | watchmaker, bookbinder, surveyor
 a person who plans and draws maps | cartographer | choreographer, geologist, photographer
@@ -768,7 +765,7 @@ a scientist who studies the atmosphere and forecasts weather | meteorologist | b
 a person who designs buildings and draws the plans for construction | architect | illustrator, mechanic, curator
 a calculation of how much work or supplies are likely to cost | estimate | itinerary, warranty, license
 a plan listing the places and times for a period of travel | itinerary | transcript, invoice, brochure
-a written request for payment for goods or services already provided | invoice | voucher, statement, contract
+an itemized bill requesting payment for goods or services | invoice | voucher, schedule, contract
 a written promise to replace or service a product under specified conditions | warranty | delivery slip, price tag, inventory
 a complete list of goods held by a store or organization | inventory | payroll, floor plan, timetable
 a piece of paper or card that can be exchanged for specified goods or services | voucher | poster, receipt, bookmark
@@ -777,7 +774,7 @@ a portable stand that supports a canvas while a person paints | easel | palette,
 a flat surface that an artist holds and mixes paints on | palette | paint tray liner, frame, canvas
 a shaped sheet used to put the same design on several surfaces by painting through cutouts | stencil | tracing paper, mold, ruler
 an image made by arranging pieces of colored stone or glass | mosaic | watercolor, charcoal sketch, collage
-a standing figure carved or shaped from stone or another material | statue | mural, tapestry, photograph
+a three-dimensional figure of a person or animal made from stone, metal, or another material | statue | mural, tapestry, photograph
 a picture painted directly on a wall | mural | engraving, mosaic, collage
 a pattern or image produced by scratching lines into a metal surface | engraving | fresco, drawing, photograph
 a picture consisting of pieces of material pasted onto a surface | collage | engraving, tapestry, pencil sketch
@@ -792,8 +789,8 @@ a marked place where people on foot can cross a road | crosswalk | shoulder, med
 a walkway leading from land out over water on posts or similar supports | pier | canal, levee, courtyard
 a barrier built along a river to keep it from flooding nearby land | levee | canal, breakwater, dock
 a pool where water is held for later use by homes or farms | reservoir | fountain, whirlpool, spring
-a curved pile of sand formed by wind | dune | reef, ridge of ice, mudflat
-a hillside where the land meets the sea at an outward point | headland | inlet, sandbar, valley
+a hill or ridge of sand formed by wind | dune | reef, ridge of ice, mudflat
+a high point of land that juts out into the sea | headland | inlet, sandbar, valley
 a row of shrubs grown as a boundary | hedge | orchard, flower bed, lawn
 ''',
   'gaps': r'''
@@ -806,7 +803,7 @@ The sun was behind me so my ___ stretched out across the footpath. | shadow | re
 We heard an ___ of our voices bouncing back from the canyon wall. | echo | accent, anthem, alarm
 The shop assistant tore the printed ___ from the register and handed it to me as proof of purchase. | receipt | label, brochure, schedule
 The boat's crew lowered the ___ to the seabed to keep the boat in place. | anchor | sail, oar, rudder
-I used the long handle of the ___ to scoop one serving of soup into each bowl. | ladle | spatula, rolling pin, meat fork
+I dipped the ___ into the pot to scoop one serving of soup into each bowl. | ladle | spatula, rolling pin, meat fork
 The ___ showed me how many grams of flour I had put in the mixing bowl. | scale | timer, mixer, oven mitt
 I adjusted the two pedals on the exercise ___ so my feet would stay in place as I cycled. | bike | treadmill, trampoline, rowing machine
 A ring of ___ from the damp mug marked the table exactly where I had set it. | moisture | ink, wax, sawdust
@@ -827,9 +824,9 @@ The baker tapped an egg on the rim of the bowl to crack its ___. | shell | yolk,
 The photographer waited for the clouds to part so the moon would be ___ through the lens. | visible | audible, fragrant, edible
 At the bottom of the garden we toss vegetable scraps into the ___ bin so they can decompose and feed the soil. | compost | recycling, tool, storage
 The ___ hanging from the roof was nearly a foot long and melted when the sun reached it. | icicle | gutter, awning, chimney
-I used the pointed end of a ___ to draw a perfect circle around a fixed center on my sketch. | compass | protractor, ruler, set square
+I planted one point of the ___ at the center and swung the pencil end around to draw a circle. | compass | protractor, ruler, set square
 The pool attendant used a long net to skim floating ___ from the surface beneath the trees. | leaves | tiles, roots, pebbles
-The ticket printer stamped a ___ at the top so I could tell which calendar date the ticket was issued. | date | fare, route, zone
+The ticket printer stamped a ___ at the top so I could tell what day the ticket was issued. | date | fare, route, zone
 The ___ in my right glove split where the two pieces of fabric had been sewn together. | seam | lining, cuff, hem
 We placed a wedge under the ___ to keep it from swinging shut. | door | ceiling, radiator, floor
 The trail ___ at the junction showed which branch led to the lake. | sign | puddle, railing, stump
@@ -840,14 +837,14 @@ I slid a paper ___ over the corner to hold the three loose pages together withou
 The cabinetmaker bored a series of holes with an electric ___. | drill | sander, planer, file
 She carried the soup in a ___ bottle designed to keep it warm for several hours. | vacuum | spray, squeeze, dropper
 I asked for the shoe size printed on the ___ beneath the arch of the sample shoe. | sole | tongue, buckle, lace
-The sailor checked the ___ to see which direction the wind was blowing from the way it pointed. | vane | barometer, depth gauge, tide chart
+The sailor watched the wind ___ turn to show which direction the wind was coming from. | vane | gauge, chart, meter
 My ___ went flat when a tack stuck into the rubber and let the air escape. | tire | pedal, saddle, spoke
 The kettle let out a steady ___ as steam escaped through the cap on the spout. | whistle | spark, flash, rattle
 A spinning ___ in the window drew warm air out of the room. | fan | blind, curtain, screen
 A quick turn of the hand crank lowered the ___ over the storefront to shade the sidewalk. | awning | doorbell, mailbox, flowerpot
-The potter set the bowls in a ___ to fire the clay at a very elevated temperature. | kiln | pantry, sink, display case
-I set a ___ on the photobook to save my place at the page with the waterfall. | bookmark | bookend, book cover, spine
-The florist tied the stems into a ___ so I could carry the flowers as one bunch. | bouquet | garland, wreath, corsage
+The potter set the bowls in a ___ to fire the clay at a high temperature. | kiln | pantry, sink, display case
+I slipped a ___ between the pages of the photo book to mark the picture of the waterfall. | bookmark | bookend, cover, spine
+The florist tied long-stemmed roses into a ___ for me to carry down the aisle. | bouquet | garland, wreath, corsage
 At the field site I lifted the ___ to my eyes for a magnified view of both birds across the marsh. | binoculars | goggles, safety glasses, sunglasses
 The tailor measured my waist by wrapping a flexible tape ___ around it. | measure | dispenser, cartridge, cutter
 The coin slipped through the narrow ___ in the top of the savings jar. | slot | rim, stopper, lip
@@ -855,38 +852,38 @@ We tasted the sauce with a spoon and added a ___ of salt between two fingers. | 
 The wall ___ at the foot of the stairs was missing its switch plate. | switch | poster, cabinet, clock
 When the sunlight hit the prism we saw a ___ of colors from red to violet. | spectrum | sketch, mosaic, silhouette
 The moving stairs at the shopping center are called an ___. | escalator | elevator, overpass, underpass
-The sketch has no color and no shading except for the ___ that traces the object's outer edge. | outline | texture, caption, shadowing
+The sketch has no color or shading, just an ___ tracing the object's outer edge. | outline | overprint, annotation, caption
 She looked at the restaurant ___ to see which dishes were available. | menu | receipt, calendar, reservation list
 The hiker filled a ___ with drinking water and screwed on its cap for the walk. | canteen | flask sleeve, lunch tray, map case
 The lawn needed mowing so I rolled the ___ out of the shed and checked its blade. | mower | hose, sprinkler, wheelbarrow
 The poppy pods rattled when I shook them because they were filled with loose ___. | seeds | petals, stalks, roots
-A loose ball of yarn rolled across the floor as I pulled the ___ for my knitting. | strand | spool, skein, shuttle
+The ball of yarn rolled across the floor as I pulled on a loose ___ to start knitting. | strand | spool, skein, shuttle
 I set the ___ for twelve minutes so it would beep when the biscuits were due out of the oven. | timer | burner, thermostat, exhaust fan
-The moving belt carried our suitcases around the baggage ___ so each passenger could take their own. | carousel | counter, cart, trolley
-At the deli they cut the ham into paper-like ___ that lay flat on the bread. | slices | cubes, wedges, shreds
-I bought a new ___ for the pillow so I could wash the outer cover separately. | pillowcase | bedsheet, bed skirt, mattress
+We waited at the baggage ___ and lifted our suitcases off its moving belt. | carousel | counter, cart, trolley
+At the deli they cut the ham into paper-thin ___ that lay flat on the bread. | slices | cubes, wedges, shreds
+I bought a new ___ for the pillow so I could change and wash its cover regularly. | pillowcase | bedsheet, bed skirt, mattress
 A paper ___ on every box gave the contents in writing without anyone having to lift the lid. | label | filler, sleeve, liner
-The machine squeezed water from the cloth between two rollers called a ___. | wringer | strainer, sifter, spinner
+The laundry ___ squeezed water from the cloth by passing it between two rollers. | wringer | strainer, sifter, spinner
 The frosted glass door lets in sunlight but keeps faces on the other side from being ___. | recognizable | portable, reusable, adjustable
 The store posts its opening ___ in the front window so customers know when they can come in. | hours | prices, policies, offers
-We poured the milk through a ___ so it would flow from a broad opening into the bottle's narrow neck. | funnel | measuring cup, jug, pitcher
-I gripped the handle of the ___ as the bus took the bend so I could stay on my feet. | handrail | headrest, windscreen, sunshade
+We poured the milk through a ___ with a cone-shaped top and a narrow stem that fit into the bottle. | funnel | measuring cup, jug, pitcher
+I gripped the ___ as the bus took the bend so I could stay on my feet. | handrail | headrest, windscreen, sunshade
 I used the ___ on the map to work out how many kilometers one centimeter represented. | scale bar | grid line, route marker, compass rose
-I laid the worn ___ between the cover and the book's page block where the title is printed along the back. | spine | index, chapter, appendix
+I repaired the book's worn ___ where the title was printed between the front and back covers. | spine | index, chapter, appendix
 I kept the loose receipts together by wrapping a rubber ___ around the stack. | band | stamp, cap, seal
 The ___ chirped from the grass and fell silent when I stepped near it. | cricket | snail, earthworm, slug
 The plumber twisted off the ___ at the end of the hose and rinsed the little holes where the water sprays out. | nozzle | washer, clamp, gasket
 The cliffs amplified each clap until its sound ___ across the valley. | reverberated | evaporated, glistened, melted
 The bundle of kindling was tied with a length of thin ___. | twine | cardboard, foil, glass
-The baker pressed the seal into the wax and left an ___ of a leaf. | imprint | ingredient, outline drawing, inscription
+The baker pressed a leaf-shaped seal into soft wax, leaving an ___ of the design. | imprint | ingredient, illustration on paper, ink stain
 A clear ___ formed on the window as warm indoor air met the cool glass and left beads of water. | film | scratch, crack, chip
 The gardener turned the ___ to let water flow into the hose. | tap | trellis, scoop, seed tray
 The moving van had a folding ___ so we could roll the heaviest boxes straight from the ground into the cargo area. | ramp | shelf, partition, wheel
-We poured the wheat into a grinder and caught the ___ from its outlet in a bowl. | meal | husks, kernels, sprouts
+The grinder turned the dried corn kernels into a coarse powder called corn ___. | meal | husk, cob, silk
 The wall ___ read ninety percent humidity even though it was barely warm in the room. | gauge | planner, hook, bracket
 The ___ of the beach feels gritty between my toes because the grains are coarse. | sand | foam, seaweed, driftwood
 I need to ___ the jersey numbers from this list into the spreadsheet without changing them. | copy | round, estimate, invent
-A new ___ under the table leg stopped the table from wobbling by raising that corner a fraction. | shim | coaster, tablecloth, shelf
+A thin wedge-shaped ___ under the short table leg stopped the table from wobbling. | shim | coaster, tablecloth, shelf
 We have to ___ the frozen berries so they warm enough to blend without ice crystals. | thaw | strain, grate, toast
 A bright stripe of reflective ___ on the roadside marker sends headlights back toward the driver. | material | fuel, vapor, powder
 When I released the end of the measuring tape it quickly ___ into the case. | retracted | expanded, fractured, detached
@@ -902,17 +899,17 @@ The office shredder reduced each page to narrow ___ of paper. | strips | sheets,
 The little metal ___ inside the pen pushes the tip back when I release the top button. | spring | cap, clip, nib
 The old wooden chest has a ___ across the lid where the boards split apart. | crack | knot, stain, dent
 They attached a bright ___ to the mooring line so it would float where boats could see it. | buoy | weight, chain, anchor
-We wrapped the glass vase in ___ paper shaped like tiny air pockets to cushion it during the move. | bubble | graph, wax, tracing
+We wrapped the vase in ___ wrap, which has small air pockets that cushion fragile items. | bubble | stretch, foil, fabric
 The electrician ran a ___ through the conduit to carry power to the new outlet. | cable | pipe, strap, dowel
 The plant pot stood in a ___ that caught drips from the hole in the base. | saucer | basket, jar, pouch
-We used a long ___ to shoehorn our feet into the boots without crushing the heels. | shoehorn | bootjack, footrest, insole
-The shade of paint on the shelf looked every bit as green as the dried ___ we used to match it. | sample | roller, brush, drop cloth
+We used a long ___ to guide our heels into the boots without crushing the backs. | shoehorn | bootjack, footrest, insole
+The new coat of paint matched the green paint ___ we'd used to choose the color. | sample | roller, brush, drop cloth
 The stack of papers was held flat on the desk by a glass ___. | paperweight | tumbler, magnifier, vase
 ''',
   'groups': r'''
 Bed linen: fitted sheet, flat sheet, duvet cover, pillowcase
 Fruit spreads: apple butter, lemon curd, fig preserve, plum jelly
-City rail stops: platform, fare barrier, ticket machine, station sign
+Things at a rail station: platform, fare barrier, ticket machine, station sign
 Garden butterflies: monarch, painted lady, red admiral, swallowtail
 
 Bathroom fittings: basin, bidet, showerhead, towel rail
@@ -941,17 +938,17 @@ Bike safety equipment: bike light, reflector, cycling helmet, bike bell
 Ways to praise: applaud, commend, compliment, congratulate
 
 Floor coverings: linoleum, cork tile, area rug, vinyl plank
-Layers of a sandwich: roast beef, arugula, swiss cheese, red onion
+Layers of a sandwich: roast beef, arugula, Swiss cheese, red onion
 School report grades: a plus, b minus, c plus, d minus
 Daytime weather readings: uv index, visibility, dew point, heat index
 
 Blank wall fixtures: picture rail, pegboard, floating ledge, coat hook
-Creamy salad dressings: ranch, blue cheese, caesar, green goddess
+Creamy salad dressings: ranch, blue cheese, Caesar, green goddess
 Indoor pool features: lane rope, diving block, depth marker, pool ladder
 Family gathering roles: host, guest, greeter, chaperone
 
 Things for dusting: microfiber, feather duster, dust cloth, dust mitt
-Appliance door labels: preheat, defrost, convection, self clean
+Oven settings: preheat, broil, convection, self-clean
 Wading shorebirds: avocet, curlew, sandpiper, godwit
 Cash register functions: void, refund, subtotal, no sale
 
@@ -995,7 +992,7 @@ Pizza crust styles: thin crust, deep dish, stuffed crust, pan crust
 Mileage record fields: start mileage, end mileage, distance, trip purpose
 Winter birds at feeders: nuthatch, junco, titmouse, cardinal
 
-Dining room linens: placemat, tablecloth, table runner, napkin ring
+Dining room linens: placemat, tablecloth, table runner, cloth napkin
 Griddle breakfast dishes: French toast, flapjacks, eggs over easy, griddle cakes
 Types of bus fare: day pass, single fare, weekly pass, child fare
 Music note durations: whole note, half note, quarter note, eighth note
@@ -1022,7 +1019,7 @@ Shellfish with hinged shells: scallop, cockle, razor clam, geoduck
 
 Denim wash labels: raw denim, acid wash, stonewashed, dark wash
 Food served with dips: breadstick, bread cube, celery stick, tortilla chip
-Given family namesakes: namesake, junior, senior, the third
+Suffixes after family names: Jr., Sr., II, III
 Tennis court surfaces: clay, hard court, grass court, carpet court
 
 Parts of a cupboard: hinge, backing, shelf pin, face frame
@@ -1032,7 +1029,7 @@ Common garden ferns: maidenhair, sword fern, lady fern, ostrich fern
 
 Kitchen storage wraps: foil, wax paper, parchment, cling film
 Sweet tropical produce: guava, lychee, starfruit, passion fruit
-Text shortcuts in recipes: tsp, tbsp, fl oz, ml
+Abbreviations in recipes: tsp, tbsp, fl oz, mL
 Morning commute delays: roadworks, detour, breakdown, school traffic
 
 Parts of a hoodie: front pocket, hem, cuff, drawstring
@@ -1043,10 +1040,10 @@ Signals in a race: on your marks, get set, start signal, final lap bell
 Underwear styles: briefs, boxers, boyshorts, trunks
 Toppings for sundae bowls: sprinkles, butterscotch, whipped cream, chopped nuts
 Actions in a spreadsheet: sort, filter, freeze panes, insert row
-Trail direction signs: trailhead, milepost, waymark, junction sign
+Trail signs and markers: trailhead sign, milepost, waymark, junction sign
 
 Rainwater drainage parts: gutter, downspout, splash block, drainpipe
-Cherry varieties by color: red cherry, yellow cherry, black cherry, pink cherry
+Cherry varieties: Bing, Rainier, Montmorency, Morello
 Kinds of sleeves: cap sleeve, raglan sleeve, bell sleeve, puff sleeve
 Indoor bowling equipment: bowling ball, bowling shoes, pinsetter, ball return
 
@@ -1073,7 +1070,7 @@ Work shift types: day shift, swing shift, night shift, split shift
 Types of countertop: butcher block, quartz, granite, laminate
 Breads for flatbread wraps: lavash, tortilla, roti, yufka
 Library book identifiers: call number, barcode, isbn, spine label
-Garden paths by layout: serpentine, looped, meandering, straightaway
+Garden path layouts: straight, curved, zigzag, looped
 
 Folding outdoor seating: camp chair, deckchair, folding stool, beach lounger
 Things made with cabbage: sauerkraut, kimchi, coleslaw, cabbage rolls
@@ -1092,7 +1089,7 @@ Flowers used in bouquets: peony, ranunculus, sweet pea, lisianthus
 
 Items for hanging curtains: rod bracket, finial, drapery ring, tieback
 Words on food labels: gluten free, sugar free, low fat, whole grain
-Math figures for comparison: mean, median, mode, range
+Summary statistics: mean, median, mode, range
 Mammals with pouches: wallaby, wombat, opossum, quokka
 
 Air conditioner settings: cool mode, dry mode, fan mode, eco mode
@@ -1100,7 +1097,7 @@ Foods with edible leaves: bok choy, chard, watercress, collards
 Common tailoring requests: take in, let out, shorten, lengthen
 Car rental fare additions: young driver, extra driver, mileage fee, late return
 
-Types of light bulbs: incandescent, fluorescent, halogen, led
+Types of light bulbs: incandescent, fluorescent, halogen, LED
 Foods preserved in brine: capers, cornichons, olives, feta cubes
 Tickets showing admission time: museum entry, matinee, zoo entry, timed exhibit
 Moves on a skateboard: ollie, kickflip, manual, heelflip
@@ -1110,19 +1107,19 @@ Cold noodle dishes: soba salad, sesame noodles, cold ramen, pasta salad
 After school clubs: chess club, debate team, yearbook club, science club
 Coastal erosion features: sea stack, sea cave, sea arch, wave cut notch
 
-Ways to cook corn: boil, char, roast ears, microwave
-Rooms for clothes: wardrobe room, dressing room, fitting room, cloakroom
+Ways to cook corn on the cob: boil, grill, roast, microwave
+Places to change clothes: dressing room, fitting room, locker room, changing booth
 Station pickup options: taxi rank, shuttle stop, rideshare zone, kiss and ride
-Birdwatching movements: forage, soar, preen, roost
+Bird behaviors: forage, soar, preen, roost
 
 Clothing necklines: boat neck, v neck, scoop neck, crew neck
 Types of edible seaweed: nori, wakame, kombu, dulse
 Airplane seat choices: window seat, aisle seat, middle seat, exit row
 Weather reports for sailors: sea state, swell height, wave period, water temp
 
-Ways to preserve jam: hot pack, freezer jam, shelf canning, water bath
-About a gym membership: joining fee, monthly dues, guest pass, access hours
-Flowers from spring bulbs: crocus, hyacinth, daffodil, grape hyacinth
+Jam-making terms: pectin, setting point, rolling boil, gel test
+Gym membership terms: joining fee, monthly dues, guest pass, access hours
+Spring flowers grown from bulbs: tulip, hyacinth, daffodil, grape hyacinth
 Things with a flap: mudflap, mail slot, parka pocket, satchel
 
 Types of sweater: cardigan, pullover, turtleneck, sweater vest
@@ -1143,12 +1140,12 @@ Tropical storm stages: disturbance, depression, tropical storm, hurricane
 Words for trouser fit: straight leg, relaxed fit, tapered fit, slim fit
 Crunchy breakfast cereals: wheat flakes, bran flakes, granola, puffed rice
 Things carried in pockets: pocket diary, coin purse, keyring, pocket tissues
-Garden bed treatments: topdress, aerate, mulch, deadhead
+Garden bed maintenance: topdress, aerate, mulch, weed
 
 Footwear for specific sports: track spikes, cycling shoes, court shoes, soccer cleats
 Flavors of fruit yogurt: peach yogurt, berry yogurt, mango yogurt, banana yogurt
 In a postal address: town, state, country, postal code
-Textures used for yarn: bouclé, chenille, slub, tweed
+Yarns with distinctive textures: bouclé, chenille, slub, ribbon yarn
 
 Ways to style scarves: drape, loop, hitch, fold
 Types of chocolate filling: ganache, fruit cream, nougat, fondant
@@ -1171,7 +1168,7 @@ Outdoor temperature terms: wind chill, feels like, daily high, overnight low
 Figures drawn on clocks: roman numbers, arabic numbers, hour marks, minute ticks
 
 Types of coat fabric: gabardine, melton, fleece, felt
-Methods for making tea: cold brew, loose leaf, tea bag, sun tea
+Ways to brew tea: hot infusion, cold brew, sun brewing, simmering
 Types of taxi reservation: advance fare, airport pickup, hourly hire, curb pickup
 Words used by referees: offside, foul, timeout, advantage
 
@@ -1183,7 +1180,7 @@ Disc golf throws: backhand, forehand, roller, tomahawk
 Sewing tools for marking: tailor chalk, tracing wheel, fabric pencil, seam gauge
 Foods folded around fillings: calzone, turnover, samosa, empanada
 Train parts for riders: carriage, berth, luggage rack, vestibule
-Hedges that stay green: privet, boxwood, holly, arborvitae
+Evergreen plants used for hedges: yew, boxwood, holly, arborvitae
 
 Trouser pocket styles: coin pocket, welt pocket, patch pocket, slash pocket
 Cooked breakfasts with oats: baked oatmeal, oat pancakes, oat waffles, oat muffins
@@ -1202,12 +1199,12 @@ Ways to move soil: shovel, scoop, dig, excavate
 
 Makers of home furnishings: upholsterer, cabinetmaker, weaver, joiner
 Root vegetables served mashed: turnip, parsnip, rutabaga, celeriac
-Fares reserved for riders: senior fare, student fare, group fare, off peak fare
+Discounted fares: senior fare, student fare, group fare, off-peak fare
 Greenhouse materials: acrylic panel, plastic film, glass pane, shade cloth
 
 Dryer control labels: air fluff, tumble dry low, timed dry, wrinkle guard
 Things sliced with a mandoline: zucchini, fennel bulb, kohlrabi, daikon
-Apartment listings by size: studio, one bedroom, two bedroom, loft
+Apartment listings by size: studio, one-bedroom, two-bedroom, three-bedroom
 Kinds of antelope: impala, gazelle, eland, kudu
 
 Sizes of gathering tables: card table, trestle table, drop leaf, bistro table
@@ -1233,14 +1230,14 @@ Reasons to visit opticians: vision test, frame fitting, lens repair, new glasses
 Words on footwear boxes: wide fit, regular fit, waterproof, slip resistant
 Kinds of noodle soup: pho, udon soup, wonton soup, soba soup
 Woodshop measuring tools: try square, framing square, marking gauge, tape measure
-Hillside terrain features: ravine, escarpment, hillside, gully
+Hillside terrain features: ravine, escarpment, ridge, gully
 
 Uses for a towel: dry hands, blot a spill, wrap wet hair, pad a seat
 Natural sweeteners for baking: agave nectar, date syrup, molasses, maple syrup
 Short trips by road: school run, day trip, scenic drive, test drive
 Common writing layouts: bulleted list, numbered list, block quote, table
 
-Times for doing laundry: wash cycle, rinse cycle, spin cycle, soak cycle
+Washing machine cycles: wash cycle, rinse cycle, spin cycle, soak cycle
 Types of sweet buns: sticky bun, cinnamon roll, milk bun, cardamom bun
 Freight transport containers: boxcar, cargo hold, pallet cage, cargo pod
 Photography shooting modes: portrait, landscape, macro, panorama
@@ -1273,12 +1270,12 @@ Things you wind up: clock, toy, yarn, window
 Breakfast cereals: muesli, granola, oats, cornflakes
 Pastries: danish, eclair, strudel, turnover
 Cold desserts: sorbet, gelato, parfait, mousse
-Hot drinks at night: cocoa, chamomile, warm milk, malted
+Hot drinks at night: cocoa, chamomile tea, warm milk, malted milk
 
 Garden birds: robin, wren, blackbird, finch
 Farm birds: hen, goose, turkey, duck
-Night birds: owl, nightjar, nightingale, heron
-Tropical birds: parrot, toucan, flamingo, macaw
+Birds active at night: owl, nightjar, nightingale, kiwi
+Tropical birds: parrot, toucan, flamingo, sunbird
 
 Things in a classroom: globe, whiteboard, projector, register
 Things in a gym: treadmill, dumbbell, bench press, rowing machine
@@ -1308,26 +1305,26 @@ Things at a concert: stage, encore, speakers, crowd
 Jobs in a hospital: surgeon, porter, midwife, radiographer
 Jobs on a ship: captain, deckhand, purser, engineer
 Jobs in a school: teacher, caretaker, headteacher, librarian
-Jobs on a farm: shepherd, milker, harvester, ploughman
+Jobs on a farm: shepherd, dairy farmer, fruit picker, ploughman
 
 Fabrics for winter: fleece, flannel, tweed, corduroy
 Fabrics for summer: cotton, linen, seersucker, chiffon
 Patterns: tartan, polka dot, paisley, stripes
 Fastenings: zip, button, buckle, velcro
 
-Board game pieces: dice, counter, token, card
+Board game accessories: dice, sand timer, score pad, rulebook
 Chess pieces: king, queen, bishop, knight
-Card ranks: ace, jack, joker, ten
+Card ranks: ace, jack, seven, ten
 Darts words: bullseye, treble, oche, double
 
 Animals with stripes: zebra, tiger, skunk, bee
 Animals with spots: leopard, ladybird, dalmatian, giraffe
 Animals with shells: tortoise, snail, crab, armadillo
-Animals with quills: porcupine, hedgehog, echidna, tenrec
+Mammals with spines: porcupine, hedgehog, echidna, spiny tenrec
 
 Things in a pond: lily pad, reed, newt, frogspawn
 Things in a forest: moss, fern, acorn, toadstool
-Things in a meadow: buttercup, clover, hay, daisy chain
+Plants found in meadows: buttercup, clover, oxeye daisy, yarrow
 Things on a mountain: summit, ridge, scree, glacier
 
 Bread words: crust, crumb, loaf, dough
@@ -1341,8 +1338,8 @@ Orchestra sections: strings, brass, woodwind, percussion
 Music symbols: clef, rest, sharp, flat
 
 Things that tick: clock, metronome, bomb, watch
-Things that buzz: bee, doorbell, phone, fly
-Things that hum: fridge, motor, bumblebee, singer
+Things that buzz: bee, door buzzer, electric razor, mosquito
+Things that hum: transformer, fridge, hummingbird, singer
 Things that pop: balloon, cork, bubble, popcorn
 
 Words before ball: foot, hand, meat, basket
@@ -1350,7 +1347,7 @@ Words before man: snow, post, fire, sales
 Words before fall: rain, water, night, land
 Words before flake: corn, soap, chocolate, bran
 
-Things that are hot: chilli, lava, oven, kettle
+Things that are hot: chilli, lava, oven, hotplate
 Things that are cold: ice, snow, frost, freezer
 Things that are wet: puddle, rain, dew, sponge
 Things that are dry: desert, toast, sand, chalk
@@ -1358,11 +1355,11 @@ Things that are dry: desert, toast, sand, chalk
 Space words: orbit, rocket, crater, galaxy
 Ocean words: current, tide, reef, trench
 Desert words: dune, oasis, mirage, cactus
-Jungle words: canopy, vine, liana, swamp
+Rainforest features: canopy, vine, buttress roots, epiphyte
 
 Things in a bathroom cabinet: plaster, razor, floss, cotton bud
 Things in a wardrobe: hanger, coat, dress, suit
-Things in a sewing box: thimble, needle, pin cushion, spool
+Things in a sewing box: thimble, needle, pincushion, spool
 Things in a pencil case: rubber, sharpener, compass, protractor
 
 Cake types: carrot, lemon drizzle, red velvet, battenberg
@@ -1376,22 +1373,22 @@ Feelings when scared: nervous, jumpy, terrified, uneasy
 Feelings when angry: furious, cross, irate, livid
 
 Things with buttons: remote, shirt, calculator, lift
-Things with handles: mug, door, suitcase, bucket
+Things with handles: mug, door, watering can, bucket
 Things with wheels: pram, skateboard, trolley, wheelbarrow
 Things with strings: guitar, kite, puppet, harp
 
 Bridges: suspension, arch, beam, drawbridge
-Towers: lighthouse, belfry, minaret, turret
-Gates: stile, turnstile, portcullis, wicket
-Walls: fence, hedge, rampart, partition
+Types of tower: lighthouse, belfry, minaret, turret
+Gates: kissing gate, turnstile, portcullis, wicket
+Types of wall: retaining wall, partition, parapet, seawall
 
 Units of time: minute, decade, fortnight, century
 Units of length: inch, mile, metre, furlong
 Units of weight: ounce, gram, stone, tonne
 Units of volume: pint, litre, gallon, quart
 
-Things in the sky at night: moon, comet, meteor, planet
-Things in the sky by day: cloud, sun, rainbow, kite
+Astronomical objects visible at night: moon, comet, meteor, planet
+Daylight sky phenomena: sunbeam, rainbow, sundog, sun halo
 Things in the sea: whale, seaweed, jellyfish, coral
 Things in the soil: worm, root, beetle, mole
 
@@ -1402,7 +1399,7 @@ Words that mean new: fresh, modern, recent, novel
 
 Garden tools: trowel, hoe, rake, shears
 Kitchen tools: whisk, ladle, peeler, colander
-Office tools: stapler, hole punch, guillotine, ruler
+Office tools: stapler, hole punch, paper shredder, label maker
 Art tools: easel, palette, brush, charcoal
 
 Things that are yellow: lemon, banana, canary, daffodil
@@ -1412,7 +1409,7 @@ Things that are blue: sapphire, bluebell, sky, denim
 
 Things you climb: ladder, stairs, rope, tree
 Things you ride: horse, bike, wave, roller coaster
-Things you blow: whistle, bubble, trumpet, candle
+Things you blow: whistle, bubble, trumpet, horn
 Things you throw: dart, frisbee, javelin, ball
 
 Things in a toolbox: hammer, pliers, wrench, tape measure
@@ -1425,14 +1422,14 @@ Shades of grey: slate, silver, charcoal, ash
 Shades of pink: rose, salmon, coral, fuchsia
 Shades of orange: amber, apricot, tangerine, rust
 
-Trees that lose leaves: oak, maple, beech, birch
+Deciduous trees grown mainly for shade: maple, beech, birch, aspen
 Evergreen trees: pine, holly, spruce, cedar
-Fruit trees: apple, pear, plum, cherry
-Nut trees: walnut, hazel, chestnut, almond
+Orchard trees grown for fruit: apple, pear, plum, cherry
+Trees grown for edible nuts: walnut, hazel, chestnut, almond
 
 Water sports: kayaking, surfing, rowing, diving
 Winter sports: skiing, curling, luge, snowboarding
-Team sports: hockey, rugby, netball, cricket
+Team field sports: field hockey, rugby, football, cricket
 Racket sports: tennis, squash, badminton, padel
 
 Bakery words: knead, prove, rise, glaze
@@ -1450,15 +1447,15 @@ Things that rust: nail, chain, gate, bicycle
 Things that rot: apple, log, leaf, tooth
 Things that fade: jeans, photo, memory, sunset
 
-Containers for liquid: bottle, jug, flask, can
-Containers for food: tin, tub, lunchbox, jar
+Containers for pouring liquids: pitcher, teapot, watering can, carafe
+Containers for packed meals: lunchbox, bento box, sandwich bag, snack cup
 Containers for clothes: suitcase, drawer, hamper, wardrobe
-Containers for letters: envelope, postbox, pigeonhole, folder
+Containers for letters: envelope, postbox, pigeonhole, mail sack
 
-Shapes in nature: spiral, hexagon, star, crescent
+Natural patterns: spiral, branching, ripple, fractal
 Shapes of pasta: shell, bow, tube, twist
 Shapes of biscuits: round, finger, heart, ring
-Shapes of road signs: triangle, octagon, circle, rectangle
+Shapes of road signs: triangle, octagon, pentagon, rectangle
 
 Bird sounds: tweet, caw, hoot, coo
 Dog sounds: bark, howl, yap, growl
@@ -1467,7 +1464,7 @@ Farm sounds: moo, baa, oink, cluck
 
 Things on a beach: sandcastle, shell, pebble, deckchair
 Things in a harbour: pier, buoy, trawler, crane
-Things on a river: barge, lock, weir, ferry
+Canal navigation terms: lock, narrowboat, towpath, pound
 Things on a lake: canoe, jetty, swan, island
 
 Words after sun: flower, rise, burn, glasses
@@ -1510,8 +1507,8 @@ Times of day: dawn, noon, dusk, midnight
 Days of rest: sunday, holiday, weekend, day off
 Seasons of the year: spring, summer, autumn, winter
 
-Dog breeds: beagle, poodle, collie, terrier
-Cat breeds: siamese, persian, sphynx, ragdoll
+Dog breeds: beagle, poodle, collie, dachshund
+Cat breeds: Siamese, Persian, Sphynx, Ragdoll
 Horse types: pony, stallion, mare, foal
 Rabbit relatives: hare, pika, cottontail, jackrabbit
 
@@ -1533,7 +1530,7 @@ Things in a theatre: curtain, interval, stalls, script
 Famous detectives' tools: magnifier, notebook, fingerprint, clue
 Camping tools: tent peg, torch, compass, sleeping bag
 Painter's tools: canvas, easel, palette, brush
-Builder's tools: trowel, spirit level, brick, mortar
+Builder's tools: trowel, spirit level, plumb bob, masonry saw
 
 Things that grow: hair, nails, plants, children
 Things that shrink: wool, ice cube, puddle, balloon
@@ -1542,11 +1539,11 @@ Things that break: glass, record, promise, wave
 
 Seaside snacks: candyfloss, ice cream, chips, rock
 Cinema snacks: popcorn, nachos, hot dog, fizzy drink
-Party snacks: crisps, cupcake, sausage roll, pretzel
+Party finger foods: mini quiche, cupcake, sausage roll, devilled egg
 Healthy snacks: carrot sticks, apple, nuts, rice cake
 
 Things you read: novel, map, poster, menu
-Things you write: letter, essay, list, diary
+Written school assignments: essay, book report, research paper, lab report
 Things you sign: contract, card, cheque, petition
 Things you post: parcel, postcard, invitation, form
 
@@ -1562,8 +1559,8 @@ Words that mean brave: bold, fearless, daring, plucky
 
 Things in the night sky: aurora, satellite, constellation, shooting star
 Things in a storm: thunder, lightning, hail, gust
-Things in a garden shed: lawnmower, flowerpot, seed tray, hose
-Things in a greenhouse: seedling, tomato vine, watering can, heater
+Garden tools kept in a shed: lawnmower, pruning saw, leaf rake, spade
+Things used to grow seedlings in a greenhouse: seed tray, heat mat, grow light, humidity dome
 
 Hats: beret, bowler, beanie, sombrero
 Shoes: loafer, sandal, clog, slipper
@@ -1577,10 +1574,10 @@ Tools for digging: spade, shovel, trowel, pickaxe
 
 Ice cream flavours: vanilla, pistachio, mint choc chip, rum raisin
 Crisp flavours: vinegar, paprika, salted, prawn cocktail
-Tea varieties: earl grey, green, jasmine, peppermint
+Tea varieties: Earl Grey, sencha, Assam, Darjeeling
 Coffee drinks: latte, espresso, mocha, flat white
 
-Things that fly: kite, drone, balloon, glider
+Things that fly: kite, drone, glider, helicopter
 Things that float: raft, buoy, cork, lily pad
 Things that roll: marble, barrel, wheel, snowball
 Things that slide: sledge, puck, drawer, toboggan
@@ -1588,7 +1585,7 @@ Things that slide: sledge, puck, drawer, toboggan
 Scary things: ghost, spider, thunder, shadow
 Lucky things: horseshoe, clover, rabbit's foot, wishbone
 Soft things: pillow, velvet, feather, marshmallow
-Loud things: siren, drum, thunderclap, foghorn
+Loud warning sounds: siren, foghorn, air horn, fire alarm
 
 Things in a park: bench, fountain, bandstand, duck pond
 Things in a city: skyscraper, subway, traffic light, plaza
@@ -1612,31 +1609,31 @@ Things in an airport: runway, check-in desk, gate, carousel
 
 Things that are round: coin, plate, wheel, button
 Things that are square: chessboard, tile, napkin, stamp
-Things that are triangular: sail, pyramid, slice of pizza, yield sign
-Things that are oval: egg, rugby ball, mirror, racetrack
+Things that are triangular: set square, pennant, slice of pizza, yield sign
+Things that are oval: egg, rugby ball, running track, oval mirror
 
 Morning foods: toast, porridge, kipper, muffin
-Lunch foods: sandwich, wrap, soup, salad
-Dinner foods: roast, curry, lasagne, casserole
-Supper foods: cocoa, biscuit, crumpet, rarebit
+Lunch items served cold: pasta salad, gazpacho, chicken wrap, coleslaw
+Main dishes baked in the oven: pot roast, lasagne, casserole, shepherd's pie
+Evening drinks: cocoa, chamomile tea, warm milk, nightcap
 
 Hair styles: bob, plait, ponytail, mohawk
 Facial hair: beard, moustache, goatee, stubble
 Jewellery: brooch, bangle, pendant, anklet
 Make-up: mascara, blusher, lipstick, eyeliner
 
-Things with a screen: phone, television, laptop, cash machine
+Devices with touchscreens: smartphone, tablet, ticket kiosk, cash machine
 Things with a dial: radio, safe, oven, compass
 Things with a switch: lamp, kettle, fan, torch
 Things with a battery: watch, remote, car, hearing aid
 
-Rivers of Britain: thames, severn, trent, tyne
-Mountains of Britain: snowdon, ben nevis, scafell, helvellyn
-Islands of Britain: skye, anglesey, wight, arran
-Lakes of Britain: windermere, loch ness, coniston, bala
+Rivers of Britain: Thames, Severn, Trent, Tyne
+Mountains of Britain: Snowdon, Ben Nevis, Scafell, Helvellyn
+Islands of Britain: Skye, Anglesey, Isle of Wight, Arran
+Lakes of Britain: Windermere, Loch Ness, Coniston Water, Bala Lake
 
 Kinds of boats: canoe, yacht, ferry, dinghy
-Kinds of trucks: lorry, tanker, pickup, dumper
+Types of trucks: tanker, pickup, dump truck, flatbed
 Kinds of trains: steam, freight, express, tram
 Kinds of aircraft: jet, helicopter, glider, airship
 
@@ -1651,7 +1648,7 @@ Things you do at a library: borrow, return, browse, renew
 Things you do at a market: haggle, bargain, buy, sample
 
 Feelings at school: curious, bored, proud, nervous
-Feelings on holiday: relaxed, excited, sunburnt, homesick
+Feelings on holiday: relaxed, excited, carefree, homesick
 Feelings at work: busy, focused, stressed, motivated
 Feelings at a party: cheerful, chatty, shy, giddy
 
@@ -1671,7 +1668,7 @@ Things that spin: top, fan, wheel, record
 Things that bounce: ball, trampoline, spring, kangaroo
 
 Words that rhyme with cake: lake, snake, bake, flake
-Words that rhyme with moon: spoon, tune, soon, balloon
+Words that rhyme with moon: spoon, noon, soon, balloon
 Words that rhyme with tree: bee, sea, key, knee
 Words that rhyme with cat: hat, mat, bat, rat
 
@@ -1705,19 +1702,19 @@ Things you find on a desk: lamp, mouse, notepad, stapler
 Things you find under a bed: slippers, dust, suitcase, lost sock
 Things you find on a fridge: magnet, note, photo, calendar
 
-Planets: mercury, venus, jupiter, neptune
-Moons: titan, europa, phobos, io
-Stars: sirius, vega, polaris, rigel
-Constellations: orion, cassiopeia, draco, lyra
+Planets: Mercury, Venus, Jupiter, Neptune
+Moons: Titan, Europa, Phobos, Io
+Stars: Sirius, Vega, Polaris, Rigel
+Constellations: Orion, Cassiopeia, Draco, Lyra
 
 Greek letters: alpha, gamma, delta, omega
-Roman numerals: ten, fifty, hundred, thousand
+Roman numerals: X, L, C, M
 Number words: dozen, score, gross, pair
 Maths words: sum, product, quotient, remainder
 
 Things that hop: frog, rabbit, flea, grasshopper
 Things that crawl: baby, caterpillar, crab, ant
-Things that slither: snake, eel, worm, slug
+Things that slither: snake, eel, slowworm, legless lizard
 Things that gallop: horse, zebra, pony, deer
 
 Shades of white: ivory, cream, pearl, snow
@@ -1758,19 +1755,19 @@ Things that are bitter: coffee, kale, dark chocolate, grapefruit
 Flowers in spring: daffodil, tulip, crocus, bluebell
 Flowers in summer: rose, lavender, poppy, sunflower
 Flowers in autumn: aster, dahlia, chrysanthemum, sedum
-Flowers in winter: snowdrop, hellebore, winter jasmine, cyclamen
+Winter flowers: snowdrop, hellebore, winter jasmine, winter aconite
 
 Things in a toolbox drawer: screws, washers, bolts, nuts
 Things in a desk drawer: paperclips, envelopes, pens, sticky notes
 Things in a junk drawer: batteries, string, rubber bands, old keys
-Things in a cutlery drawer: forks, spoons, knives, teaspoons
+Things in a cutlery drawer: forks, dessert spoons, knives, teaspoons
 
 Animals in Africa: lion, hippo, giraffe, meerkat
 Animals in Australia: kangaroo, platypus, dingo, kookaburra
 Animals in the Arctic: polar bear, walrus, arctic fox, narwhal
 Animals in South America: llama, sloth, jaguar, capybara
 
-Mythical creatures: dragon, unicorn, phoenix, griffin
+Mythical creatures that fly: dragon, pegasus, phoenix, griffin
 Sea monsters: kraken, leviathan, siren, serpent
 Night creatures: vampire, werewolf, ghost, banshee
 Little folk: elf, pixie, gnome, leprechaun
@@ -1781,19 +1778,19 @@ Things a teacher uses: register, marker, textbook, timetable
 Things a gardener uses: wheelbarrow, secateurs, compost, hose
 
 Rooms in a palace: ballroom, throne room, banquet hall, gallery
-Rooms in a school: classroom, hall, staffroom, lab
+Rooms in a school: classroom, gymnasium, staffroom, science lab
 Rooms in a hospital: ward, theatre, clinic, waiting room
 Rooms on a ship: cabin, galley, bridge, hold
 
 Things before a race: warm up, stretch, line up, starting gun
-Things after a race: medal, podium, cool down, photo
+Things after a race: medal, podium, cool-down, results
 Things in a race: lap, hurdle, baton, finish line
 Kinds of race: relay, marathon, sprint, steeplechase
 
-Things that are fast: cheetah, jet, rocket, falcon
-Things that are slow: snail, sloth, tortoise, glacier
-Things that are tall: giraffe, tower, redwood, skyscraper
-Things that are long: river, train, snake, motorway
+Things that travel fast through the air: jet, rocket, falcon, meteor
+Things that move slowly: snail, sloth, tortoise, glacier
+Tall structures: bell tower, skyscraper, obelisk, radio mast
+Things that stretch far along the ground: river, railway, motorway, pipeline
 
 Ways to say very good: superb, brilliant, splendid, marvellous
 Ways to say very bad: dreadful, awful, terrible, appalling
@@ -1808,7 +1805,7 @@ Things you wear to bed: pyjamas, nightie, slippers, dressing gown
 Sounds of water: splash, drip, gurgle, trickle
 Sounds of fire: crackle, roar, hiss, spit
 Sounds of wind: howl, whistle, sigh, moan
-Sounds of a crowd: cheer, boo, chant, murmur
+Sounds of a crowd: cheer, boo, chant, applause
 
 Things at a fair: carousel, dodgems, candy apple, coconut shy
 Things at a circus: trapeze, ringmaster, juggler, big top
@@ -1818,11 +1815,11 @@ Things at a farm show: tractor, rosette, sheepdog, marquee
 Things you open: door, present, account, window
 Things you close: book, gate, deal, eyes
 Things you lock: car, safe, diary, bike
-Things you unpack: suitcase, shopping, box, groceries
+Things you unpack after a trip: suitcase, rucksack, overnight bag, trunk
 
 Board games: chess, draughts, ludo, backgammon
 Video game words: level, boss, save point, joystick
-Toy brands of play: blocks, puzzles, dolls, trains
+Indoor toys: blocks, puzzles, dolls, train sets
 Outdoor toys: swing, slide, trampoline, sandpit
 
 Hot places: desert, oven, sauna, volcano
@@ -1831,8 +1828,8 @@ Quiet places: library, chapel, forest, museum
 Busy places: market, station, airport, high street
 
 Things with a crust: pie, bread, pizza, earth
-Things with a peel: lemon, banana, potato, mango
-Things with a rind: melon, bacon, brie, lime
+Vegetables commonly peeled: potato, carrot, beet, turnip
+Cheeses with a soft edible rind: Brie, Camembert, Coulommiers, Cambozola
 Things with a husk: corn, rice, coconut, barley
 
 Words before box: post, lunch, tool, letter
@@ -1847,18 +1844,18 @@ Words after head: band, light, line, phones
 
 Things that need water: plant, fish, bath, kettle
 Things that need wind: kite, sailboat, windmill, chime
-Things that need fire: barbecue, candle, kiln, forge
+Things that need a flame: candle, gas lantern, gas stove, charcoal grill
 Things that need sun: solar panel, sundial, tan, washing line
 
 Shapes: circle, square, oval, diamond
 Solids: cube, sphere, cone, cylinder
-Lines: diagonal, curve, zigzag, parallel
+Line descriptions: diagonal, curved, zigzag, parallel
 Angles: right, acute, obtuse, reflex
 
-Things in the morning: alarm, shower, breakfast, commute
+Morning routines: wake up, get dressed, eat breakfast, leave for work
 Things in the afternoon: lunch break, school run, siesta, tea
 Things in the evening: dinner, sunset, homework, film
-Things at night: dream, moonlight, owl, nightlight
+Things associated with sleep: dream, pillow, snoring, blanket
 
 Things with legs: table, chair, spider, journey
 Things with arms: sofa, octopus, starfish, armchair
@@ -1885,15 +1882,15 @@ Things at a train station: platform, signal, guard, barrier
 Things at a port: dock, cargo, crane, customs
 Things at a petrol station: pump, forecourt, car wash, air line
 
-Breeds of sheep: merino, suffolk, jacob, texel
-Breeds of cattle: angus, jersey, hereford, highland
-Breeds of chicken: leghorn, bantam, silkie, orpington
+Breeds of sheep: Merino, Suffolk, Jacob, Texel
+Breeds of cattle: Angus, Jersey, Hereford, Highland
+Breeds of chicken: Leghorn, Silkie, Orpington, Wyandotte
 Breeds of pig: tamworth, berkshire, large white, gloucester
 
-Things in a sandwich: ham, lettuce, cheese, pickle
-Things on a pizza: olives, pepperoni, mushrooms, basil
-Things in a burger: patty, gherkin, bun, relish
-Things in a fry up: bacon, eggs, beans, black pudding
+Common sandwich fillings: ham, tuna salad, sliced turkey, egg salad
+Classic pizza toppings: olives, pepperoni, anchovies, basil
+Parts of a hamburger: beef patty, burger bun, relish, tomato slice
+Full English breakfast staples: bacon, fried eggs, baked beans, black pudding
 
 Things that buzz: bee, wasp, phone, shaver
 Things that whistle: kettle, referee, train, wind
@@ -1901,8 +1898,8 @@ Things that squeak: mouse, hinge, trainers, toy
 Things that thud: door, book, heartbeat, footstep
 
 Words for a group of birds: flock, flight, murder, parliament
-Words for a group of fish: shoal, school, run, catch
-Words for a group of cows: herd, drove, team, yoke
+Words for a group of fish: shoal, school, run, aggregation
+Words for a group of cattle: herd, drove, team, yoke
 Words for a group of insects: swarm, colony, cloud, plague
 
 Things you can grow: beard, tomatoes, business, garden
@@ -1910,14 +1907,14 @@ Things you can save: money, time, energy, file
 Things you can break: record, silence, news, habit
 Things you can catch: cold, bus, ball, fish
 
-Islands: sicily, crete, iceland, tasmania
-Seas: baltic, adriatic, caspian, coral
-Deserts: sahara, gobi, kalahari, atacama
-Mountain ranges: andes, alps, himalayas, rockies
+Islands: Sicily, Crete, Iceland, Tasmania
+Seas: Baltic Sea, Adriatic Sea, Caspian Sea, Coral Sea
+Deserts: Sahara, Gobi, Kalahari, Atacama
+Mountain ranges: Andes, Alps, Himalayas, Rockies
 
-Things with a trunk at home: chest, tree trunk, car boot, suitcase
-Things that have pages: book, magazine, diary, atlas
-Things that have chapters: novel, history, life, story
+Kinds of storage trunk: steamer trunk, footlocker, cedar chest, travel trunk
+Types of periodicals: newspaper, magazine, newsletter, journal
+Things described as having chapters: novel, textbook, memoir, life
 Things that have verses: poem, song, hymn, rhyme
 
 Things with a beak: duck, parrot, eagle, octopus
@@ -1925,14 +1922,14 @@ Things with a shell: walnut, egg, turtle, snail
 Things with a mane: lion, horse, zebra, hyena
 Things with whiskers: cat, seal, rat, otter
 
-Things in a newspaper: headline, crossword, editorial, weather
-Things in a magazine: cover, interview, horoscope, advert
+Newspaper sections: local news, sports results, obituaries, classifieds
+Magazine cover elements: masthead, issue date, cover photo, cover lines
 Things on a website: homepage, link, menu, search bar
 Things in an email: subject, inbox, attachment, signature
 
 Things at the post office: stamp, parcel, counter, postcode
 Things at the bank: loan, savings, cashpoint, statement
-Things at the chemist: tablets, plasters, lotion, prescription
+Things at a pharmacy: tablets, bandages, lotion, prescription
 Things at the library: borrowing, quiet, shelves, reading list
 
 Animal jobs: vet, zookeeper, farrier, groomer
@@ -1941,14 +1938,14 @@ Building trades: architect, plumber, roofer, joiner
 Word jobs: author, editor, poet, translator
 
 Things that are full of air: balloon, tyre, lung, bubble
-Things that are full of water: lake, bath, kettle, cloud
+Things built to hold water: reservoir, bath, kettle, cistern
 Things that are full of sand: hourglass, sandbag, desert, beach
-Things that are full of seeds: pomegranate, melon, sunflower, kiwi
+Fruits with many seeds inside: pomegranate, melon, kiwi, papaya
 
 Things that keep you warm: blanket, fire, jumper, duvet
 Things that keep you dry: umbrella, roof, towel, raincoat
-Things that keep you safe: helmet, seatbelt, lifejacket, lock
-Things that keep you awake: coffee, alarm, noise, worry
+Personal safety equipment: helmet, seat belt, life jacket, safety harness
+Things that keep you awake: caffeine, toothache, snoring, worry
 
 Card suits: hearts, clubs, diamonds, spades
 Dice games: yahtzee, craps, liar's dice, farkle
@@ -1960,14 +1957,14 @@ Things on a table: cloth, coaster, placemat, vase
 Things on a wall: clock, painting, shelf, calendar
 Things on a floor: rug, carpet, tile, skirting
 
-Things in a garden pond: frog, goldfish, water lily, dragonfly
-Things in a rock pool: limpet, anemone, crab, prawn
+Garden pond features: water lily, goldfish, pond liner, filter pump
+Rock pool animals: limpet, sea anemone, shore crab, prawn
 Things in a river: trout, otter, kingfisher, pebble
 Things in a swamp: alligator, mosquito, reed, bog
 
 Kinds of tea: builder's, herbal, iced, chai
 Kinds of bread: wholemeal, sourdough, brioche, pitta
-Kinds of rice: basmati, jasmine, arborio, wild
+Varieties of cultivated rice: basmati, jasmine, arborio, carnaroli
 Kinds of noodle: udon, ramen, soba, vermicelli
 
 Things that point: arrow, compass, finger, signpost
@@ -1976,7 +1973,7 @@ Things that grow on trees: leaf, nut, apple, blossom
 Things that come in pairs: socks, gloves, twins, shoes
 
 Words that come before cake: cup, pan, fish, sponge
-Words that come before corn: pop, sweet, pepper, uni
+Words that go before corn: pop, sweet, pepper, candy
 Words that come before ship: friend, relation, war, space
 Words that come before shell: egg, nut, sea, bomb
 
@@ -1986,9 +1983,9 @@ Things you bake: bread, cake, potato, biscuit
 Things you brew: tea, coffee, beer, trouble
 
 Things in a hospital ward: bed, drip, monitor, curtain
-Things in a dentist's room: chair, drill, mirror, mouthwash
+Dental equipment: dental chair, dental drill, mouth mirror, suction tool
 Things in a vet's room: cage, muzzle, scales, treats
-Things in a barber's shop: clippers, cape, razor, comb
+Barber's tools: hair clippers, barber cape, straight razor, barber comb
 
 Things in a castle: dungeon, tower, moat, banner
 Things in a palace: throne, chandelier, guard, garden
@@ -1996,12 +1993,12 @@ Things in a temple: incense, altar, bell, lantern
 Things in a cottage: thatch, hearth, rocking chair, kettle
 
 Ways to cook potatoes: mash, roast, bake, chip
-Ways to cook vegetables: steam, stir fry, grill, blanch
+Ways to cook vegetables briefly: steam, stir-fry, blanch, parboil
 Ways to cook meat: stew, braise, barbecue, sear
 Ways to cook bread: toast, griddle, fry, tandoor
 
 Things that are frozen: ice lolly, glacier, pond, peas
-Things that are boiling: kettle, soup, lava, geyser
+Liquids brought to a boil in the kitchen: pasta water, stock, jam, sugar syrup
 Things that are melting: snowman, candle, ice cube, butter
 Things that are steaming: shower, teapot, iron, train
 
@@ -2011,7 +2008,7 @@ Words for tired: weary, drained, exhausted, spent
 Words for angry: cross, mad, livid, fuming
 
 Clothes for the feet: socks, slippers, boots, sandals
-Clothes for the hands: gloves, mittens, gauntlets, cuffs
+Hand coverings: gloves, mittens, gauntlets, hand wraps
 Clothes for the head: cap, hood, helmet, turban
 Clothes for the neck: scarf, tie, collar, bow tie
 
@@ -2020,18 +2017,18 @@ Things in a loft: boxes, insulation, water tank, rafters
 Things in a cellar: wine rack, boiler, coal, cobweb
 Things in a porch: shoe rack, welly boots, doormat, coat peg
 
-Famous painters' tools: oils, watercolour, pastels, charcoal
+Art media for painting or drawing: oils, watercolour, pastels, charcoal
 Kinds of photo: selfie, portrait, landscape, snapshot
 Kinds of film: comedy, thriller, western, musical
 Kinds of book: biography, novel, atlas, cookbook
 
-Things that open with a key: door, padlock, diary, car
-Things that open with a code: safe, phone, laptop, gate
-Things that open with a pull: drawer, curtain, ring pull, zip
+Things unlocked with a key: deadbolt, padlock, ignition, bicycle lock
+Things unlocked with a code: keypad safe, phone, laptop, coded gate
+Things sold in ring-pull cans: canned tuna, baked beans, canned soup, soda
 Things that open with a push: swing door, button, lid, window
 
 Things in an orchard: ladder, basket, blossom, cider press
-Things in a vineyard: grape, vine, barrel, trellis
+Things in a vineyard: grape, vine, trellis wire, vine stakes
 Things in a bakery: oven, tray, rolling pin, flour sack
 Things in a dairy: churn, milk, cream, butter
 
@@ -2052,7 +2049,7 @@ Things in a flower shop: bouquet, vase, ribbon, wreath
 
 Things that come in bunches: bananas, grapes, keys, flowers
 Things that come in packs: cards, wolves, gum, batteries
-Things that come in rolls: tape, toilet paper, film, dice
+Things that come in rolls: tape, toilet paper, film, wallpaper
 Things that come in sheets: paper, ice, rain, glass
 
 Things a pirate says: ahoy, avast, shiver, matey
@@ -2065,15 +2062,15 @@ Ways to stick: glue, tape, pin, staple
 Ways to join wood: nail, screw, dowel, dovetail
 Ways to join fabric: stitch, hem, quilt, darn
 
-Hot drinks: tea, coffee, cocoa, cider
-Cold drinks: lemonade, smoothie, milkshake, iced tea
-Fizzy drinks: cola, soda, tonic, ginger beer
+Hot drinks: cocoa, mulled cider, black coffee, hot toddy
+Cold dairy drinks: milkshake, iced latte, lassi, chocolate milk
+Fizzy soft drinks: cola, club soda, tonic water, ginger beer
 Fruit drinks: juice, squash, punch, cordial
 
 Things in a lab: beaker, microscope, test tube, bunsen
-Things in a forge: anvil, bellows, tongs, horseshoe
+Things in a blacksmith's forge: anvil, bellows, smithing tongs, horseshoe
 Things in a studio: easel, spotlight, backdrop, microphone
-Things in a workshop: lathe, vice, workbench, sawdust
+Things in a woodworking shop: wood lathe, bench vise, jointer, sawdust
 
 Words with double o: moon, book, food, wool
 Words with double e: tree, sheep, feet, cheese
@@ -2087,15 +2084,15 @@ Things you build: house, bridge, team, sandcastle
 
 Things that are spotted: dalmatian, leopard, toadstool, ladybird
 Things that are striped: humbug, tiger, flag, candy cane
-Things that are checked: tablecloth, chessboard, shirt, flag pole
+Things with a checked pattern: tablecloth, chessboard, gingham shirt, racing flag
 Things that are plain: bagel, yoghurt, paper, envelope
 
-Things with seeds inside: tomato, cucumber, pepper, pumpkin
+Salad or cooking vegetables with seeds inside: tomato, cucumber, pepper, pumpkin
 Things with a stone inside: cherry, olive, peach, date
-Things with a pit inside: avocado, mango, lychee, plum
-Things with pips inside: apple, orange, grape, lemon
+Fruits with spiky skins: pineapple, durian, jackfruit, soursop
+Citrus fruits: orange, lemon, lime, grapefruit
 
-Holiday places: beach, mountains, city break, cruise
+Holiday destinations: beach, mountains, lakeside, island resort
 Holiday things: passport, postcard, souvenir, suncream
 Holiday activities: snorkelling, hiking, sightseeing, sunbathing
 Holiday stays: hotel, campsite, hostel, villa
@@ -2126,9 +2123,9 @@ Summer things: picnic, paddling pool, sunburn, ice lolly
 Autumn things: conker, harvest, bonfire, falling leaves
 
 Things that are hollow: pipe, drum, straw, tunnel
-Things that are solid: rock, brick, ice, iron
+Solid materials at room temperature: granite, ceramic, copper, iron
 Things that are liquid: milk, oil, water, ink
-Things that are gas: steam, oxygen, helium, smoke
+Gases: water vapor, oxygen, helium, nitrogen
 
 ___fly: butter, dragon, fire, house
 ___bow: rain, el, cross, long
@@ -2141,7 +2138,7 @@ Things you stand on: ladder, scale, podium, stage
 Things you lean on: wall, crutch, railing, shoulder
 
 Things in a jewellery box: ring, necklace, earring, locket
-Things in a sewing basket: thread, bobbin, tape measure, buttons
+Things in a sewing basket: thread, bobbin, tape measure, needle
 Things in a picnic basket: flask, plates, napkins, sandwiches
 Things in a laundry basket: socks, shirts, towels, jeans
 
@@ -2161,9 +2158,9 @@ Things a soldier has: uniform, helmet, boots, medal
 Things a nurse has: badge, fob watch, gloves, scrubs
 
 Things that open in spring: buds, windows, cafes, umbrellas
-Things that close in winter: pools, campsites, piers, gardens
+Signs of winter: frozen ponds, bare trees, hoarfrost, shorter days
 Things that go up: balloon, rocket, lift, temperature
-Things that go down: sun, stairs, anchor, price
+Things that go down: sun, anchor, price, lead weight
 
 Sea travel: ferry, yacht, liner, canoe
 Air travel: airliner, glider, helicopter, airship
@@ -2171,19 +2168,19 @@ Rail travel: tram, monorail, sleeper, funicular
 Road travel: coach, minibus, scooter, taxi
 
 Things in a bird's nest: egg, twig, feather, chick
-Things in a beehive: honeycomb, queen, wax, drone
+Things in a beehive: honeycomb, queen bee, beeswax, drone bee
 Things in an anthill: tunnel, larva, worker, soldier
 Things in a burrow: rabbit, fox, badger, mole
 
 Things that drip: tap, icicle, nose, candle
 Things that leak: roof, pen, boat, secret
 Things that flow: river, lava, traffic, conversation
-Things that pour: rain, jug, crowd, cereal
+Things that can be poured: milk, syrup, flour, cereal
 
 Things you collect: stamps, coins, shells, stickers
 Things you borrow: book, pen, money, ladder
 Things you share: pizza, secret, umbrella, joke
-Things you lend: hand, ear, support, tools
+Things you can lend figuratively: a hand, an ear, support, credibility
 
 Bread shapes: bloomer, cob, plait, baguette
 Cake shapes: bundt, layer, loaf, roulade
@@ -2200,20 +2197,20 @@ Words with a silent g: gnome, sign, design, gnat
 Words with a silent l: walk, talk, half, calm
 Words with a silent n: autumn, column, hymn, solemn
 
-Things that blink: eye, light, cursor, indicator
-Things that flash: camera, lightning, siren, torch
-Things that glow: ember, firefly, nightlight, moon
+Things that blink: eye, cursor, turn signal, standby light
+Sources of a brief flash: camera flash, lightning, flashbulb, static spark
+Things that glow: ember, firefly, nightlight, glow stick
 Things that sparkle: diamond, glitter, sea, eyes
 
 Things in a herb garden: chives, sage, mint, thyme
-Things in a vegetable patch: carrots, peas, beans, lettuce
+Vegetables grown for food: carrots, peas, beans, lettuce
 Things in a rose garden: thorns, trellis, petals, aphids
 Things in a rock garden: alpines, gravel, boulders, moss
 
 Kinds of tree house: lookout, den, cabin, fort
-Kinds of boat house: shed, dock, slip, mooring
-Kinds of farm house: grange, homestead, ranch, croft
-Kinds of light house: beacon, lamp, tower, keeper
+Things at a boathouse: oar rack, slipway, mooring rope, floating dock
+Things in a farmhouse kitchen: range cooker, farmhouse sink, butcher block, pantry shelves
+Parts of a lighthouse: beacon, lantern room, gallery, tower
 
 Things on a keyboard: space bar, enter, shift, escape
 Things on a calculator: plus, minus, equals, percent
@@ -2222,7 +2219,7 @@ Things on a map: key, scale, grid, compass rose
 
 Weather on a hot day: heatwave, sunshine, haze, humidity
 Weather on a cold day: frost, sleet, snow, chill
-Weather on a wet day: drizzle, shower, downpour, puddles
+Rain descriptions: drizzle, shower, downpour, cloudburst
 Weather on a windy day: gust, gale, breeze, squall
 
 Things that are ancient: pyramid, fossil, ruin, scroll
@@ -2234,7 +2231,7 @@ Things that are common: pigeon, cold, grass, dandelion
 The tailor / replaced / the zipper on / my favorite jacket.
 Our next-door neighbor / offered to / water the plants / while we were away.
 The loose wheel / on my suitcase / squeaked as / I crossed the lobby.
-I saved / the last peach / for the neighbor / who brought them over.
+I saved / the last peach / for the neighbor / who brought us the fruit.
 The mechanic / showed me / how to check / the tire pressure.
 The kettle / began to whistle / just as / the phone rang.
 The cashier / handed me / the receipt that / I'd left on the counter.
@@ -2268,7 +2265,7 @@ The small sponge / was dry enough / to soak up / the spilled juice.
 Our kitchen clock / had stopped / at the exact minute / the power went out.
 The hardest part / was finding / a box shallow enough / to fit under the bed.
 The oldest coat / in the closet / still has / its original buttons.
-My sister / left enough room / at the top of / each jar for the lid.
+My sister / left enough room / at the top of / each jar for the jam to expand.
 The tag on / the scarf explained / why it had / to be washed by hand.
 The fork / that fell behind / the stove belonged to / a matching set.
 The folding table / wobbled because / one of its legs / was shorter than the others.
@@ -2285,7 +2282,7 @@ The loose handle / made the saucepan / hard to lift / with one hand.
 The curtains / that came with / the apartment were / too short for the windows.
 I wrote down / the name of / the spice that / gave the stew its color.
 The shopping carts / clicked into place / when we pushed / them together.
-The shallower bowl / worked better because / the spoon / didn't slide into it.
+The shallower bowl / worked better because / the spoon / didn't slip below the rim.
 The blankets / on the lower shelf / are for guests / who stay overnight.
 I wondered / why the front of / the envelope felt / slightly damp.
 The new mattress / fit snugly in / the frame we'd / bought secondhand.
@@ -2301,7 +2298,7 @@ The pool attendant / showed us / which lane was / open for practice.
 A string of beads / on her bag / rattled whenever / she took a step.
 The bakery boxes / were stacked so neatly / that I could carry / three at once.
 We waited / for the kettle to cool / before wiping / its wooden handle.
-The cleaner / put all the pencils / that had fallen / behind the radiator into a cup.
+The cleaner / put all the pencils / from behind the radiator / into a cup.
 The thin ruler / fit between / the frame and / the stuck drawer.
 A gap in / the hedge was / just big enough / for the rabbit to slip through.
 The basket / looked empty until / I lifted / the folded cloth.
@@ -2338,7 +2335,7 @@ The runner / in the gray shirt / slowed down / to tie a loose lace.
 The corner shelf / held the mug / I'd been looking for / since breakfast.
 The gravel path / was too rough / for the small wheels / on the suitcase.
 The empty water jug / made a hollow sound / when it bumped / against the rail.
-I picked / the soft pencil / because it was / easier to erase.
+I picked / the soft pencil / because it left / a darker line.
 The open umbrella / was wider than / the gap between / the two benches.
 The van / wouldn't fit under / the beam that / ran across the garage.
 ''',
@@ -2494,7 +2491,7 @@ behave, act
 belongings, possessions
 bend, curve
 beverage, refreshment
-blade, leaflet
+blade, leaf blade
 blemish, flaw
 blend, mix
 blossom, flower
@@ -2513,7 +2510,7 @@ cabin, hut
 cafeteria, canteen
 cajole, coax
 calculate, compute
-cancel, calloff
+cancel, call off
 candid, frank
 carpet, rug
 casual, informal
@@ -2546,7 +2543,7 @@ comprise, encompass
 concentrate, focus
 concern, worry
 concur, agree
-confident, selfassured
+confident, self-assured
 confine, restrict
 confirm, verify
 confuse, puzzle
@@ -2582,7 +2579,7 @@ dazzle, impress
 debris, rubble
 deceive, mislead
 decent, respectable
-deck, terrace
+deck, platform
 deduce, infer
 defer, postpone
 deform, distort

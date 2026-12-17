@@ -16,7 +16,7 @@ anno : dodici mesi :: settimana : ? | sette giorni | cinque ore, otto giorni, di
 doppio : due volte :: triplo : ? | tre volte | quattro volte, cinque volte, sei volte
 nove : otto :: sei : ? | cinque | sette, quattro, tre
 otto : sedici :: tre : ? | sei | sette, cinque, dieci
-mille : millennio :: cento : ? | secolo | decennio, lustro, semestre
+mille anni : millennio :: cento anni : ? | secolo | decennio, lustro, semestre
 secondo : minuto :: minuto : ? | ora | mese, giorno, anno
 inverno : primavera :: estate : ? | autunno | luglio, settimana, febbraio
 lunedì : martedì :: giovedì : ? | venerdì | domenica, mercoledì, sabato
@@ -31,26 +31,26 @@ dicembre : gennaio :: domenica : ? | lunedì | martedì, sabato, mercoledì
 fornaio : pane :: vasaio : ? | vaso | violino, scarpa, camicia
 oculista : occhi :: dentista : ? | denti | capelli, piedi, unghie
 sarto : ago :: falegname : ? | pialla | bisturi, pennello da trucco, stetoscopio
-pilota : aereo :: macchinista : ? | treno | nave, taxi, trattore
-fiorista : mazzo :: gelataio : ? | cono gelato | filone di pane, matassa, bobina
+pilota : aereo :: macchinista ferroviario : ? | treno | nave, taxi, trattore
+fiorista : mazzo :: gelataio : ? | cono di gelato | filone di pane, matassa, bobina
 bibliotecario : biblioteca :: farmacista : ? | farmacia | panificio, sartoria, serra
 postino : lettere :: pescivendolo : ? | pesce | piante, gioielli, verdure
 fotografo : scattare :: pittore : ? | dipingere | accordare, cucire, potare
 giardiniere : siepe :: parrucchiere : ? | capelli | stoffa, legna, carta
 nuotatore : piscina :: ciclista su pista : ? | velodromo | ippodromo, pista di pattinaggio, maneggio
 termometro : temperatura :: bilancia : ? | peso | distanza, durata, velocità
-cavatappi : tappo :: apriscatole : ? | lattina | barattolo a vite, cassetta di legno, lattiera
+cavatappi : tappo :: apriscatole : ? | scatoletta di latta | barattolo a vite, cassetta di legno, lattiera
 temperino : matita :: arrotino : ? | coltello | bicchiere, molletta, spazzola
 compasso : cerchio :: squadra da disegno : ? | angolo retto | ellisse, spirale, arco
 timone : barca :: manubrio : ? | bicicletta | zaino, cancello, tappeto
 ombrello : pioggia :: parasole : ? | sole | grandine, nebbia, vento
 frigorifero : raffreddare :: tostapane : ? | tostare | sciacquare, congelare, impastare
-rastrello : foglie :: scopa : ? | briciole | fili da cucire, francobolli, denti
+rastrello : foglie :: scopa : ? | briciole | mattonelle, libri, denti
 binocolo : lontano :: microscopio : ? | minuscolo | enorme, rumoroso, caldo
 rubinetto : acqua :: interruttore della luce : ? | corrente elettrica | aria, sabbia, vapore
 bicicletta : pedali :: barca a remi : ? | remi | ali, binari, ruote
 guanto : mano :: calza : ? | piede | polso, viso, gomito
-camicia : manica :: pantalone : ? | gamba | tasca, cintura, asola
+camicia : manica :: pantalone : ? | gamba | visiera, tesa, bavero
 libro : pagine :: scala : ? | gradini | finestre, tegole, grondaie
 tavolo : appoggiare oggetti :: divano : ? | sedersi | innaffiare, stirare, bollire
 tappo : bottiglia :: coperchio : ? | pentola | forchetta, tovagliolo, strofinaccio
@@ -61,7 +61,7 @@ bicchiere : vetro :: scatolone : ? | cartone | seta, terracotta, piombo
 grano : farina :: olive : ? | olio | sale, miele, caffè
 uva : uvetta :: prugna : ? | prugna secca | pera cotta, succo di mela, pesca sciroppata
 pomodori : passata :: mele : ? | purea di mele | succo di pera, scorza d’arancia, latte di cocco
-carota : radice :: sedano : ? | gambo | seme, nocciolo, bulbo
+carota : radice :: sedano : ? | picciolo | seme, nocciolo, bulbo
 riccio : castagna :: baccello : ? | pisello | fragola, noce, pesca
 nocciolo : pesca :: torsolo : ? | mela | ciliegia, susina, albicocca
 limone : aspro :: miele : ? | dolce | amaro, piccante, salato
@@ -69,7 +69,7 @@ cannella : spezia :: basilico : ? | erba aromatica | cereale, legume, fungo
 spaghetti : pasta :: provolone : ? | formaggio | ortaggio, frutto, biscotto
 minestra : scodella :: caffè espresso : ? | tazzina | forchetta, cucchiaio, tagliere
 mare : salato :: ruscello : ? | dolce | amaro, secco, piccante
-fiume : sfociare :: ramo : ? | germogliare | grandinare, tuonare, piovigginare
+fiume : sfociare :: seme : ? | germogliare | grandinare, tuonare, piovigginare
 isola : acqua :: oasi : ? | deserto | mare, ghiacciaio, città
 montagna : vetta :: albero : ? | cima | radice, corteccia, tronco
 tronco : corteccia :: arancia : ? | buccia | succo, spicchio, polpa

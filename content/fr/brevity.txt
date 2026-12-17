@@ -4,16 +4,16 @@ Nous sommes sortis *dehors pour prendre le frais.
 La grue a hissé la caisse *verticalement à la verticale.
 Le facteur est entré *dedans dans le hall.
 Elle s’est levée *debout pour mieux voir la scène.
-Nous réservons *d’avance les places pour le spectacle.
+Nous réservons *d’avance nos places plusieurs semaines avant le spectacle.
 La boutique offre *gratuitement des échantillons à l’entrée.
 Le club réserve *exclusivement cette salle aux adhérents.
 Les deux voisins s’entraident *mutuellement pour les courses.
-Peux-tu répéter *encore la dernière phrase ?
+Peux-tu répéter *oralement la dernière phrase à voix haute ?
 La réunion de lundi est reportée *ultérieurement à jeudi.
 Le compas sert à tracer des cercles *circulaires nets.
 Je remplis *entièrement le seau jusqu’au bord.
 Il a vidé *complètement le tiroir jusqu’au dernier trombone.
-Cette notice *explicative explique comment monter la table.
+La notice *écrite indique par écrit comment assembler la table.
 Les abeilles reviennent *ensemble par groupes à la ruche.
 Le train termine sa course au terminus *final de la ligne.
 Elle a payé un supplément *additionnel pour le bagage.
@@ -32,7 +32,7 @@ Je vais reculer *derrière pour te faire de la place.
 Le pont enjambe la rivière *transversalement d’une rive à l’autre.
 Les deux équipes coopèrent *ensemble sur ce projet.
 Les deux voisins discutent *ensemble l’un avec l’autre.
-Les trois collègues déjeuneront *collectivement tous ensemble sur la terrasse.
+Les trois collègues déjeuneront *collectivement tous les trois à la même table.
 René a réuni *ensemble tous les morceaux du puzzle.
 Lina a assemblé *ensemble les pièces du tabouret.
 Les deux diagonales se coupent *mutuellement en leur milieu.
@@ -40,7 +40,7 @@ Les moineaux se sont dispersés *séparément dans les arbres.
 Les enfants ont partagé *ensemble le reste du gâteau.
 Ce guide s’adresse exclusivement *uniquement aux débutants.
 Les billets sont vendus à l’unité *individuellement au guichet.
-Elles ont toutes *chacune reçu un exemplaire du livret.
+Chacune des participantes a *individuellement reçu son exemplaire du livret.
 Le service envoie *ensuite le reçu après chaque achat.
 Il faut recopier *textuellement le passage mot pour mot.
 Léo a transcrit *littéralement le dialogue sans changer un mot.
@@ -48,19 +48,19 @@ Le refrain revient *encore une deuxième fois après le couplet.
 La pluie reprendra *encore de nouveau en fin de journée.
 Les lettres se succèdent *consécutivement dans l’ordre alphabétique.
 Les dossiers sont triés *alphabétiquement par ordre alphabétique.
-Le jardin ferme exactement *précisément à midi.
+Le jardin ferme *précisément à midi, à la seconde près.
 Nous partirons à l’aube *matinale pour éviter les bouchons.
 Jules a chuchoté *doucement à voix basse dans le couloir.
 La neige a *entièrement fondu sans laisser de trace.
 Le brouillard a disparu *entièrement sans laisser de trace.
 La salle est *complètement vide de tout occupant.
-Je ferme parfois *occasionnellement la boutique plus tôt.
-L’atelier est ouvert uniquement *seulement le samedi.
+Certains jours, je ferme *occasionnellement la boutique plus tôt.
+L’atelier est ouvert *seulement le samedi à l’exclusion des autres jours.
 Il téléphone à sa sœur *quotidiennement tous les soirs.
 Il nous rend visite chaque lundi *hebdomadairement après son cours.
 Elle note *quotidiennement chaque jour ses heures de travail.
-Le paiement est mensualisé *mensuellement depuis janvier.
-La médiathèque prépare son bilan *annuel tous les ans en janvier.
+Depuis janvier, cette facture est payée *mensuellement tous les mois.
+Chaque année, la médiathèque prépare *annuellement son bilan en janvier.
 L’ascenseur est remonté *encore une deuxième fois à vide.
 Le technicien est repassé *ensuite après le déjeuner.
 Rentre *dedans avant que la pluie se mette à tomber.
@@ -68,43 +68,43 @@ Recule *derrière un peu pour dégager le passage.
 La barque s’éloigne *progressivement peu à peu du bord.
 Le facteur passe *quotidiennement tous les jours à la même heure.
 Le sentier se termine *finalement à l’aire de pique-nique.
-Nous avons *finalement fini par prendre le bus.
+Après plusieurs hésitations, nous avons *finalement fini par prendre le bus.
 La recette indique un repos *minimal d’au moins quatre heures.
-Ce mur mesure approximativement *environ trois mètres de haut.
-J’ai attendu presque *quasiment une heure devant le cabinet.
+Ce mur mesure *approximativement trois mètres, à quelques centimètres près.
+J’ai attendu *quasiment une heure : mon attente a duré cinquante-huit minutes.
 Le trajet dure environ *approximativement vingt minutes en tram.
 L’entrée coûte *exactement huit euros tout rond le dimanche.
 L’exposition ouvre seulement *uniquement le week-end en hiver.
 Le ticket donne droit à une seule *unique entrée.
 Lina a pris les deux derniers *ultimes fauteuils libres.
-Le plafond fixe une limite *maximale de huit inscriptions.
-Pour finir, le guide a raconté *finalement une anecdote.
+Le règlement fixe un plafond *maximal de huit inscriptions.
+Pour terminer la visite, le guide a raconté *finalement une anecdote.
 Nous commencerons *initialement par un tour du jardin.
 Elle a assisté à l’inauguration *inaugurale du nouveau local.
-Elle a anticipé *préalablement la hausse des commandes.
+Elle avait *préalablement anticipé la hausse des commandes dès le mois précédent.
 Mélanie a préparé sa pâte *préalablement la veille au soir.
-Marius a déjà *auparavant visité cet atelier la semaine dernière.
+Marius a découvert cet atelier *auparavant la semaine dernière.
 Les carnets sont classés *chronologiquement par date de publication.
 Ce pupitre *centenaire a cent ans cette année.
 Il roule *lentement à faible vitesse dans cette rue.
-Un énorme navire *immense est apparu à l’horizon.
+Un navire *immense aux dimensions gigantesques est apparu à l’horizon.
 Les bords de la feuille sont *légèrement un peu froissés.
 Le bouchon a refait surface *encore une seconde fois.
 Cet escalier *descendant descend jusqu’à la cave.
-L’étiquette est *solidement bien fixée sur le bocal.
+L’étiquette *adhésive tient au bocal grâce à sa face autocollante.
 Le manteau est doublé *intérieurement d’un tissu léger.
 Ce panier est tapissé *intérieurement de papier kraft.
 Maya a fermé le bocal *hermétiquement de façon étanche.
-On distingue *difficilement à peine le sommet dans la brume.
+Dans la brume, on distingue *difficilement le sommet avec beaucoup de peine.
 Le tissu est *complètement sec et sans la moindre trace d’humidité.
 Le carreau présente une fissure *visible que l’on voit de loin.
 Il n’y avait *absolument pas la moindre place libre dans la salle.
-Quelques *rares gouttes seulement sont tombées sur le toit.
+De fines gouttes *liquides de pluie tombaient sur le toit.
 Nous calculons *mentalement de tête le montant des courses.
 Sa montre affiche *visuellement l’heure sur un petit écran.
 La sorbetière fait refroidir *progressivement peu à peu la préparation.
 La bougie diffuse une lumière *lumineuse dans l’entrée.
-Vous devez nécessairement *obligatoirement présenter votre billet à l’entrée.
+Vous devez *obligatoirement présenter votre billet à l’entrée, comme l’exige le règlement.
 Les danseurs tournent *circulairement sur eux-mêmes au signal.
 Regarde *visuellement le dessin au bas de la page.
 Le sentier revient *finalement à son point de départ.

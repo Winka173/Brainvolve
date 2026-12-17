@@ -12,11 +12,11 @@ Mi abuela guarda los hilos de colores en una caja de ___. | costura | lluvia, vi
 El bibliotecario me pidió que ___ el libro antes del viernes. | devolviera | devuelvo, devolveré, devolví
 Como la sopa estaba muy caliente esperé a que se ___. | enfriara | bordara, barajara, doblara
 Para que entre el aire abre un poco la ___. | ventana | cuchara, manta, toalla
-El sastre tomó las medidas con una cinta ___. | métrica | adhesiva, magnética, decorativa
+El sastre tomó las medidas con una cinta ___ graduada en centímetros. | métrica | adhesiva, magnética, decorativa
 Voy a ___ las plantas antes de que se seque la tierra. | regar | freír, doblar, abrochar
 Si no encuentras el norte puedes orientarte con una ___. | brújula | balanza, grapadora, regadera
 La nota está escrita en lápiz y se puede quitar con un ___. | borrador | embudo, delantal, colador
-El hielo se ___ al dejarlo al sol. | derrite | enrolla, desata, agrieta
+El hielo se ___ al dejarlo al sol. | derrite | enrolla, desata, arruga
 Puse un plato debajo de la maceta para recoger el ___ que sale al regar. | agua | papel, algodón, vidrio
 La pescadera puso el pescado en la balanza para ___. | pesarlo | barrerlo, doblarlo, abrocharlo
 El panadero empezó a ___ la masa con las manos. | amasar | talar, bucear, remar
@@ -25,7 +25,7 @@ Al final de la función los espectadores empezaron a ___. | aplaudir | germinar,
 En la señal figuraba una flecha que ___ hacia la salida. | apuntaba | apuntaban, apuntaste, apuntabas
 El jardinero usó unas tijeras para ___ las ramas secas. | podar | planchar, batir, colar
 Se oyó el trueno unos segundos después de ver el ___. | relámpago | semáforo, mediodía, arcoíris
-No puedo entrar porque olvidé la llave y la puerta está ___. | cerrada | abierta, desmontada, descosida
+No puedo entrar porque olvidé la llave y la puerta está ___. | cerrada con llave | abierta de par en par, recién pintada, bien engrasada
 Al llegar al hotel nos dieron la llave de la ___. | habitación | carretera, montaña, moneda
 En aquella foto salimos todos menos Ana porque ella ___ la foto. | tomó | tomaron, tomaste, tomamos
 No hay sitio para otro vaso porque la bandeja está ___. | llena | vacía, hueca, desierta
@@ -42,7 +42,7 @@ En el andén esperamos a que llegara el ___. | tren | taxi, velero, ascensor
 La niña dobló una hoja para hacer un avión de ___. | papel | humo, harina, agua
 Para saber si tenía fiebre usó un ___. | termómetro | caleidoscopio, velocímetro, metrónomo
 Retiramos los muebles para poder ___ el suelo con la escoba. | barrer | fundir, untar, pelar
-Cada primavera vuelven a crecer las hojas que los árboles perdieron en ___ con la llegada de los primeros fríos después del verano. | otoño | mayo, martes, verano
+Los árboles de hoja caduca suelen perder sus hojas en ___, antes de que llegue el invierno. | otoño | mayo, martes, verano
 Marta se ató el pelo para que no le cayera sobre la ___ y le tapara los ojos. | cara | suela, mesa, muñeca
 Te devolveré el libro cuando ___ de leerlo. | termine | terminaba, terminaré, terminé
 La sopa quedó insípida porque olvidé echarle ___. | sal | hielo, agua, vapor
@@ -59,7 +59,7 @@ Para no dejar huellas en el piso mojado esperamos a que se ___. | secara | afila
 La costurera usó un dedal para protegerse el ___. | dedo | codo, tobillo, hombro
 Si quiero que la mesa quede nivelada necesito ajustar una de sus ___. | patas | servilletas, esquinas, bandejas
 El túnel atraviesa la montaña de un lado a ___. | otro | este, ambos, aquí
-Hay que dejar que la pintura se seque antes de ___ el mueble. | tocarlo | tocarla, tocarlas, tocarnos
+Hay que dejar que la pintura se seque antes de ___ el mueble. | tocar | tocarla, tocarlas, tocarnos
 Cuando el agua empezó a ___ añadí la pasta. | hervir | coser, fruncir, teclear
 El correo llegó justo cuando ___ preparando el desayuno. | estaba | estuve, estaré, esté
 El niño separó las piezas del rompecabezas por ___ antes de buscar las esquinas. | color | sabor, aroma, ruido
@@ -94,8 +94,8 @@ La nieve cubría el camino y borraba las ___ de los caminantes. | huellas | somb
 Queremos salir antes de que ___ a llover. | empiece | empieza, empezó, empezará
 Debajo de la alfombra había tanto polvo que tuve que pasar la ___. | aspiradora | tostadora, batidora, cafetera
 Cuando tiró de la cuerda sonó la ___ del patio. | campana | maceta, ventana, escalera
-El agua dulce del grifo no tiene el sabor ___ del agua de mar. | salado | amargo, dulce, ácido
-Para que el arroz no se pegue hay que ___ con una cuchara de madera. | removerlo | exprimirlo, cortarlo, rallarlo
+El agua dulce del grifo no tiene el sabor ___ del agua de mar. | salado | azucarado, avainillado, ahumado
+Para que el arroz con leche no se pegue al fondo de la olla, hay que ___ con una cuchara de madera. | removerlo | exprimirlo, cortarlo, rallarlo
 Ojalá el tiempo ___ mañana para poder salir de paseo. | mejore | mejoró, mejora, mejorará
 Deja la caja térmica a la sombra para que el hielo tarde más en ___. | derretirse | evaporarse, congelarse, endurecerse
 El carpintero usó papel de lija para dejar la superficie ___. | lisa | pegajosa, húmeda, oscura

@@ -68,7 +68,7 @@ kuat, lemah
 rajin, malas
 bijak, bodoh
 amatur, profesional
-cekap, kekok
+mahir, kekok
 berani, takut
 tenang, cemas
 sabar, gopoh
@@ -85,8 +85,8 @@ ikhlas, pura-pura
 adil, berat sebelah
 cermat, cuai
 taat, ingkar
-setuju, menentang
-setia, khianat
+bersetuju, membantah
+setia, curang
 aman, kacau
 kawan, lawan
 perdamaian, persengketaan
@@ -94,7 +94,7 @@ asli, tiruan
 tulen, palsu
 betul, salah
 benar, dusta
-laku, luput
+sah, luput
 muncul, lenyap
 kelihatan, tersembunyi
 jelas, kabur
@@ -123,10 +123,10 @@ memasang, menanggalkan
 ikat, urai
 lipat, bentang
 gulung, hampar
-isi, buang
-kumpul, serak
+isi, kosongkan
+kumpulkan, taburkan
 implisit, eksplisit
-bina, roboh
+bina, robohkan
 tanam, cabut
 cantum, pisah
 timbul, tenggelam
@@ -143,7 +143,7 @@ benarkan, larang
 persetujuan, bantahan
 menang, kalah
 lulus, gagal
-terjumpa, kehilangan
+menjumpai, kehilangan
 ingat, lupa
 subjektif, objektif
 ketawa, menangis

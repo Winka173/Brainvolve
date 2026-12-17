@@ -6,7 +6,7 @@ abeja : colmena :: hormiga : ? | hormiguero | panal, nido de golondrina, madrigu
 caballo : relincho :: gato : ? | maullido | mugido, zumbido, cacareo
 pingüino : plumas :: lagarto : ? | escamas | pelo, lana, cerdas
 vaca : ternero :: cabra : ? | cabrito | lechón, pollito, osezno
-delfín : mar :: trucha de río : ? | río | desierto, glaciar, pradera
+delfín oceánico : mar :: trucha común : ? | río | desierto, glaciar, pradera
 pato : nada :: serpiente : ? | repta | galopa, pedalea, vuela
 caracol : concha :: tortuga : ? | caparazón | melena, bigotes, cresta
 perro : canino :: lince : ? | felino | bovino, ovino, equino
@@ -20,7 +20,7 @@ narciso : bulbo :: papa : ? | tubérculo | corteza, espina, vaina
 cafeto : cafetal :: vid : ? | viñedo | olivar, pinar, huerto de manzanos
 zanahoria : raíz :: espárrago : ? | tallo | semilla, pétalo, fruto
 naranjo : árbol :: rosal : ? | arbusto | alga, hongo, musgo
-lechuga : hojas :: coliflor : ? | flores | raíces, corteza, frutos
+lechuga : hojas :: coliflor : ? | inflorescencia | raíces, corteza, frutos
 mantequilla : crema de leche :: tofu : ? | soja | avena, arroz, avellana
 tijeras : cortar :: aguja de coser : ? | coser | hervir, barrer, colar
 termómetro : temperatura :: balanza : ? | peso | hora, rumbo, color
@@ -66,7 +66,7 @@ tren : vía férrea :: automóvil : ? | carretera | pista de despegue, canal nav
 bicicleta : dos ruedas :: triciclo : ? | tres ruedas | una rueda, cuatro ruedas, cinco ruedas
 tren : estación de tren :: avión : ? | aeropuerto | puerto fluvial, aparcamiento, gasolinera
 barco : ancla :: automóvil : ? | freno de estacionamiento | volante, limpiaparabrisas, velocímetro
-avión : piloto :: barco mercante : ? | capitán | pasajero, timonel auxiliar, cocinero
+avión : piloto :: barco mercante : ? | capitán | pasajero, estibador, cocinero
 adelante : atrás :: este : ? | oeste | norte, sur, sureste
 viaje : destino :: carrera : ? | meta | dorsal, cronómetro, calentamiento
 automóvil : maletero :: avión de pasajeros : ? | bodega de equipaje | cabina de mando, ala, ventanilla
@@ -399,7 +399,7 @@ guardabosques | bosque
 ''',
   'brevity': r'''
 Hice una copia *duplicada del plano del taller.
-Releí *nuevamente la última página del folleto.
+Releí la última página *final del folleto.
 La tienda ofrece un regalo *gratuito con cada compra.
 Los dos gemelos *hermanos atendían el puesto por turnos.
 Añadió un apéndice *final al manual del taller.
@@ -427,10 +427,10 @@ Desde la mudanza el cajón seguía totalmente *completamente vacío.
 La botella rebosó *afuera cuando le eché más agua.
 Puse el jarrón *encima sobre la repisa.
 Nos reunimos *juntos en la plaza al mediodía.
-La piscina estaba llena *completa hasta el borde.
-Hizo un plan *previo para organizar la mudanza.
+La piscina estaba llena *repleta hasta el borde.
+Ya habíamos planeado *previamente cómo organizar la mudanza.
 Dos perros *caninos dormían junto a la entrada.
-Abrí el frasco *cerrado con un paño seco.
+Con cuidado, destapé el frasco *tapado.
 El grupo hizo un recorrido *circular en círculo por el parque.
 Una pareja de *dos senderistas nos indicó el camino.
 El coro volvió a interpretar *nuevamente la última canción.
@@ -446,11 +446,11 @@ Retiramos de la mesa las migas *sobrantes de pan.
 Giré la manivela *giratoria para desplegar el toldo.
 Los resultados finales *definitivos se publicarán el lunes.
 El ensayo duró un lapso *temporal de una hora.
-Encontré una nota *escrita debajo del plato.
+Dejó una nota *manuscrita escrita a mano debajo del plato.
 Me dio la bienvenida *inicial al entrar en la sala.
 Primero *inicialmente abrimos las ventanas y después barrimos el suelo.
 Al amanecer *matutino se oyeron las primeras aves.
-La luna *nocturna iluminaba el patio esa noche.
+La luna llena *redonda iluminaba el patio esa noche.
 Oímos un débil *tenue susurro desde el fondo.
 Ella murmuró *quedamente para no interrumpir la lectura.
 Una niebla densa *espesa cubría el cerro al amanecer.
@@ -503,10 +503,10 @@ El sobre tenía forma *cuadrada de cuadrado.
 El río siguió su curso *fluvial hacia el valle.
 La luz se encendió *automáticamente sola al abrir el armario.
 El vecino inventó una excusa *inventada para llegar tarde.
-El patio *interior quedaba dentro del edificio.
+El patio interior quedaba *ubicado dentro del edificio.
 El florero se desplomó *abajo sobre la alfombra.
 Los equipos quedaron empatados *igualados al final del partido.
-Al regresar *nuevamente a casa pasamos por la panadería.
+De regreso a casa, pasamos *brevemente un momento por la panadería.
 Firmé *manualmente a mano al pie del formulario.
 ''',
   'categories': r'''
@@ -519,7 +519,7 @@ una hierba aromática | albahaca | acelga, espinaca, lechuga
 un cereal | centeno | garbanzo, haba, almendra
 una especia hecha de corteza | canela | pimienta, comino, nuez moscada
 una raíz comestible | zanahoria | apio, pepino, berenjena
-un postre | flan | lasaña, tortilla, empanada
+un postre | flan | lasaña, ensalada de garbanzos, sopa de cebolla
 un ave que no vuela | avestruz | golondrina, garza, colibrí
 un mamífero marino | delfín | sardina, pulpo, tiburón
 un reptil | iguana | sapo, anguila, salamandra
@@ -539,7 +539,7 @@ una piedra preciosa | rubí | caliza, basalto, granito
 un metal | cobre | vidrio, mármol, yeso
 un combustible fósil | carbón mineral | leña, viento, luz solar
 una masa de agua salada | mar | lago de agua dulce, arroyo, manantial
-una zona de tierra rodeada de agua | isla | península, istmo, cabo
+una zona de tierra rodeada de agua por todos lados | isla | península, istmo, cabo
 un utensilio para colar | colador | espátula, cazo, cuchillo
 un recipiente pensado para beber | taza | plato, bandeja, sartén
 un aparato para hornear | horno | licuadora, batidora, congelador
@@ -583,7 +583,7 @@ una parte de una bicicleta | pedal | hélice, ancla, chimenea
 un profesional de la salud dental | dentista | arquitecta, electricista, florista
 un profesional que fabrica muebles de madera | carpintero | ceramista, vidriero, peluquero
 un profesional que pronostica el tiempo | meteoróloga | geógrafa, arqueóloga, astrónoma
-un profesional que mide la graduación de la vista | optometrista | panadero, relojero, sastre
+un profesional que evalúa la visión y determina la graduación de los lentes | optometrista | panadero, relojero, sastre
 un lugar donde se cultivan plantas para venderlas | vivero | molino, almacén, estación
 un lugar que presta libros | biblioteca | museo, observatorio, gimnasio
 un lugar para ver películas | cine | ferretería, mercado, estación de tren
@@ -639,7 +639,7 @@ El sofá era voluminoso y apenas pasó por la puerta doble. ¿Qué significa vol
 El material era elástico y recuperó su forma cuando dejé de tirar de él. ¿Qué significa elástico? | que vuelve a su forma después de estirarse | que resiste sin doblarse, que se rompe al enfriarse, que se disuelve en agua
 Con la luz tenue del pasillo apenas se distinguían los escalones. ¿Qué significa tenue? | de poca intensidad | de color rojizo, de duración breve, de origen natural
 La foto quedó nítida y hasta se podían leer las letras pequeñas del cartel. ¿Qué significa nítida? | clara y bien definida | muy oscura, tomada desde lejos, de colores apagados
-La sopa estaba insípida y seguía sin saber a nada tras el primer sorbo. ¿Qué significa insípida? | que apenas tiene sabor | que quema la lengua, que cuesta tragar, que huele a humo
+Probé la sopa y me pareció insípida: apenas tenía sabor. ¿Qué significa insípida? | que apenas tiene sabor | que quema la lengua, que cuesta tragar, que huele a humo
 El jugo de limón era tan agrio que hice una mueca al primer sorbo. ¿Qué significa agrio? | de sabor ácido | de sabor ahumado, de textura granulosa, de olor dulzón
 La salsa quedó tan espesa que caía de la cuchara muy despacio. ¿Qué significa espesa? | densa y poco fluida | fría y cristalizada, ligera y aguada, ácida y amarga
 Me pidieron rallar el queso y lo froté sobre la lámina con dientes hasta obtener tiras finas. ¿Qué significa rallar? | reducir a tiras o partículas pequeñas por fricción | cocer en agua, quitar la piel con la mano, mezclar con un líquido
@@ -653,13 +653,13 @@ La fruta estaba madura y ya tenía el color y la dulzura propios del momento de 
 La salsa era homogénea y tenía la misma consistencia en todo el recipiente. ¿Qué significa homogénea? | uniforme en toda la mezcla | compuesta solo de agua, recién preparada, de sabor muy fuerte
 En la despensa de la cocina colocamos paquetes de pasta y frascos de lentejas en los estantes. ¿Qué significa despensa? | lugar donde se guardan alimentos | bandeja para llevar platos, espacio para lavar ropa, recipiente para preparar café
 El gato se instaló en el alféizar y miró el jardín desde la parte baja de la ventana. ¿Qué significa alféizar? | saliente en la base de la ventana | peldaño de la puerta, borde del tejado, respaldo de un sillón
-El toldo daba sombra sobre la terraza al extender la tela por encima de las mesas. ¿Qué significa toldo? | cubierta de tela que da sombra | valla que delimita un jardín, banco para sentarse afuera, lámpara para iluminar una terraza
+Al extender el toldo sobre las mesas, la terraza quedó a la sombra. ¿Qué significa toldo? | cubierta de tela que da sombra | valla que delimita un jardín, banco para sentarse afuera, lámpara para iluminar una terraza
 Movió el pestillo de un lado al otro y dejó la puerta cerrada sin usar la llave. ¿Qué significa pestillo? | pieza que se mueve para asegurar una puerta | moldura que tapa el marco, muelle que sujeta el pomo, agujero que deja ver quién llama
 Puse una arandela entre la tuerca y la madera para que la pieza circular repartiera mejor la presión. ¿Qué significa arandela? | disco con un orificio central | cuerda para atar piezas, hoja fina de una sierra, tornillo de punta redonda
 El canalón del tejado recogía la lluvia y la llevaba hasta el tubo de bajada. ¿Qué significa canalón? | conducto que recoge el agua del tejado | abertura que ventila el ático, cinta que sella una ventana, saliente que sostiene una maceta
 La barandilla impedía que nos acercáramos al borde de la escalera y servía de apoyo al subir. ¿Qué significa barandilla? | barrera que protege un borde | plataforma que se mueve entre pisos, alfombra que cubre los escalones, luz que se enciende con el movimiento
 Al colgar la cortina pasó cada gancho por uno de los ojales del borde de la tela. ¿Qué significa ojales? | aberturas que permiten pasar un gancho o un botón | pliegues que se hacen al planchar, costuras de los bordes de una tela, tiras con las que se ata una cortina
-Pasé la lija por la madera para quitar las asperezas con su superficie rugosa. ¿Qué significa lija? | material abrasivo para alisar superficies | pasta que pega dos piezas, líquido que da color a la madera, pinza que sujeta una tabla
+Froté la madera con la cara rugosa de la lija hasta dejarla lisa. ¿Qué significa lija? | material abrasivo para alisar superficies | pasta que pega dos piezas, líquido que da color a la madera, pinza que sujeta una tabla
 La luz entró por una rendija tan estrecha que apenas cabía el borde de un papel. ¿Qué significa rendija? | abertura larga y estrecha | superficie lisa y brillante, pieza cuadrada de metal, sombra sobre el suelo
 El estante cedió bajo el peso de los libros y se dobló por el centro. ¿Qué significa cedió? | dejó de resistir la presión | se limpió por completo, cambió de posición al girar, se volvió más liviano
 El sendero serpenteaba entre los árboles con una curva detrás de otra. ¿Qué significa serpenteaba? | avanzaba formando curvas | subía en línea recta, terminaba de repente, se cubría de hojas
@@ -719,7 +719,7 @@ Me pidió sintetizar el texto y lo dejé en tres líneas con solo las ideas prin
 La nota fue concisa y comunicó todo lo necesario en una sola frase. ¿Qué significa concisa? | breve y sin detalles innecesarios | difícil de leer por la letra, poco clara por falta de datos, copiada de una nota anterior
 Había una contradicción en el aviso porque una línea decía que abrían hoy y la siguiente decía que hoy estaba cerrado. ¿Qué significa contradicción? | oposición entre dos afirmaciones | falta de una letra en una palabra, repetición de una misma idea, explicación que aclara una duda
 La cita textual reproducía palabra por palabra lo que decía el aviso. ¿Qué significa textual? | que conserva las palabras exactas del original | que explica algo con otras palabras, que se comunica de viva voz, que se añade al final de un libro
-Quiere corroborar el horario y llamó al taller para confirmar lo que ponía en el cartel. ¿Qué significa corroborar? | confirmar que algo es cierto | anotar solo una parte, cambiar el orden de los datos, dar a conocer por primera vez
+Quería corroborar el horario y llamó al taller para confirmar lo que ponía en el cartel. ¿Qué significa corroborar? | confirmar que algo es cierto | anotar solo una parte, cambiar el orden de los datos, dar a conocer por primera vez
 El resultado era aproximado porque lo calculamos sin instrumentos y podía variar unos centímetros. ¿Qué significa aproximado? | cercano al valor real sin ser exacto | medido con absoluta precisión, escrito en orden inverso, obtenido por un error evidente
 Colocamos un identificador en cada bolsa para reconocerla sin tener que abrirla. ¿Qué significa identificador? | marca que permite distinguir algo | pieza que refuerza un asa, tira que cierra un paquete, desprendible para anotar un precio
 El plano era provisional y lo reemplazaron cuando terminaron de medir el local. ¿Qué significa provisional? | preparado para usarse por un tiempo limitado | guardado para evitar que se pierda, dibujado a tamaño real, confirmado como versión definitiva
@@ -734,7 +734,7 @@ El árbol tenía una copa frondosa y sus ramas estaban cubiertas de hojas. ¿Qu�
 Los resultados eran idénticos y coincidían hasta en el último decimal. ¿Qué significa idénticos? | exactamente iguales | casi iguales salvo por un detalle, difíciles de calcular, diferentes en cada intento
 ''',
   'definitions': r'''
-Instrumento que señala el norte mediante una aguja imantada. | brújula | balanza, termómetro, compás
+Instrumento que señala el norte mediante una aguja imantada. | brújula | balanza, termómetro, transportador
 Rama flexible de la vid que brota cada año. | sarmiento | tronco, raíz, corcho
 Pieza que protege la punta del dedo al coser. | dedal | hebilla, carrete, broche
 Lámina fina y translúcida que se usa para copiar un dibujo por transparencia. | papel vegetal | papel de lija, cartón corrugado, papel absorbente
@@ -786,7 +786,7 @@ Mamífero volador que tiene una membrana entre los dedos formando alas. | murci�
 Ave de patas largas y pico ancho curvado que suele tener plumaje rosado. | flamenco | gorrión, paloma, cuervo
 Insecto que sale de una oruga y suele tener grandes alas cubiertas de escamas. | mariposa | libélula, hormiga, pulga
 Insecto de alas transparentes y abdomen largo que vuela con frecuencia cerca del agua. | libélula | grillo, escarabajo, oruga
-Animal marino de cuerpo blando con ocho brazos provistos de ventosas. | pulpo | calamar, mejillón, cangrejo
+Animal marino de cuerpo blando con ocho brazos provistos de ventosas. | pulpo | medusa, mejillón, cangrejo
 Pez que nada erguido y tiene la cabeza parecida a la de un caballo. | caballito de mar | pez espada, lenguado, salmonete
 Reptil que cambia de color y mueve los ojos de forma independiente. | camaleón | boa, iguana, tortuga
 Cría del caballo desde que nace hasta que alcanza cierta edad. | potro | ternero, cordero, jabato
@@ -812,10 +812,10 @@ Instrumento de percusión con láminas de madera que se golpean con baquetas. | 
 Soporte con una superficie inclinada donde se coloca una partitura para leerla. | atril | pedal, estuche, batuta
 Vara corta que usa quien dirige una orquesta para marcar el ritmo. | batuta | arco, clavija, diapasón
 Persona que corrige el texto de una publicación antes de que salga. | corrector | lector, ilustrador, encuadernador
-Persona que se ocupa de cultivar y cuidar abejas. | apicultor | hortelano, pescador, florista
+Persona que se ocupa de criar y cuidar abejas. | apicultor | hortelano, pescador, florista
 Persona que fabrica vasijas con barro. | alfarero | vidriero, herrero, sastre
 Persona que diseña edificios y elabora sus planos. | arquitecto | relojero, zapatero, taxista
-Persona que interpreta de viva voz entre dos lenguas. | intérprete | locutor, narrador, calígrafo
+Persona que traduce oralmente lo que se dice en otra lengua. | intérprete | locutor, narrador, calígrafo
 Persona que confecciona prendas de vestir a medida como trajes y chaquetas. | sastre | barbero, tintorero, joyero
 Persona que repara el calzado. | zapatero | carpintero, ceramista, platero
 Pieza que se pega a un sobre como comprobante de pago del envío postal. | sello | remite, etiqueta de precio, membrete
@@ -841,7 +841,7 @@ Plataforma junto a las vías donde se espera la llegada del tren. | andén | vag
 Zona del puerto donde atracan los barcos para cargar y descargar. | muelle | faro, rompeolas, cabo
 Torre con una luz potente que orienta a los barcos desde la costa. | faro | boya, puente, malecón
 Camino estrecho que se abre entre plantas o terrenos naturales. | sendero | autopista, avenida, explanada
-Bolsa flexible que se llena de aire caliente para elevar una cesta con pasajeros. | globo aerostático | parapente, planeador, dirigible
+Aeronave que se eleva al calentar el aire dentro de su envoltura y suele llevar una cesta para los pasajeros. | globo aerostático | parapente, planeador, dirigible
 Viento fuerte y repentino que dura poco. | ráfaga | calma, marea, niebla
 Fin del plazo de validez de algo. | vencimiento | comienzo, anticipo, intervalo
 ''',
@@ -1134,11 +1134,11 @@ Mi abuela guarda los hilos de colores en una caja de ___. | costura | lluvia, vi
 El bibliotecario me pidió que ___ el libro antes del viernes. | devolviera | devuelvo, devolveré, devolví
 Como la sopa estaba muy caliente esperé a que se ___. | enfriara | bordara, barajara, doblara
 Para que entre el aire abre un poco la ___. | ventana | cuchara, manta, toalla
-El sastre tomó las medidas con una cinta ___. | métrica | adhesiva, magnética, decorativa
+El sastre tomó las medidas con una cinta ___ graduada en centímetros. | métrica | adhesiva, magnética, decorativa
 Voy a ___ las plantas antes de que se seque la tierra. | regar | freír, doblar, abrochar
 Si no encuentras el norte puedes orientarte con una ___. | brújula | balanza, grapadora, regadera
 La nota está escrita en lápiz y se puede quitar con un ___. | borrador | embudo, delantal, colador
-El hielo se ___ al dejarlo al sol. | derrite | enrolla, desata, agrieta
+El hielo se ___ al dejarlo al sol. | derrite | enrolla, desata, arruga
 Puse un plato debajo de la maceta para recoger el ___ que sale al regar. | agua | papel, algodón, vidrio
 La pescadera puso el pescado en la balanza para ___. | pesarlo | barrerlo, doblarlo, abrocharlo
 El panadero empezó a ___ la masa con las manos. | amasar | talar, bucear, remar
@@ -1147,7 +1147,7 @@ Al final de la función los espectadores empezaron a ___. | aplaudir | germinar,
 En la señal figuraba una flecha que ___ hacia la salida. | apuntaba | apuntaban, apuntaste, apuntabas
 El jardinero usó unas tijeras para ___ las ramas secas. | podar | planchar, batir, colar
 Se oyó el trueno unos segundos después de ver el ___. | relámpago | semáforo, mediodía, arcoíris
-No puedo entrar porque olvidé la llave y la puerta está ___. | cerrada | abierta, desmontada, descosida
+No puedo entrar porque olvidé la llave y la puerta está ___. | cerrada con llave | abierta de par en par, recién pintada, bien engrasada
 Al llegar al hotel nos dieron la llave de la ___. | habitación | carretera, montaña, moneda
 En aquella foto salimos todos menos Ana porque ella ___ la foto. | tomó | tomaron, tomaste, tomamos
 No hay sitio para otro vaso porque la bandeja está ___. | llena | vacía, hueca, desierta
@@ -1164,7 +1164,7 @@ En el andén esperamos a que llegara el ___. | tren | taxi, velero, ascensor
 La niña dobló una hoja para hacer un avión de ___. | papel | humo, harina, agua
 Para saber si tenía fiebre usó un ___. | termómetro | caleidoscopio, velocímetro, metrónomo
 Retiramos los muebles para poder ___ el suelo con la escoba. | barrer | fundir, untar, pelar
-Cada primavera vuelven a crecer las hojas que los árboles perdieron en ___ con la llegada de los primeros fríos después del verano. | otoño | mayo, martes, verano
+Los árboles de hoja caduca suelen perder sus hojas en ___, antes de que llegue el invierno. | otoño | mayo, martes, verano
 Marta se ató el pelo para que no le cayera sobre la ___ y le tapara los ojos. | cara | suela, mesa, muñeca
 Te devolveré el libro cuando ___ de leerlo. | termine | terminaba, terminaré, terminé
 La sopa quedó insípida porque olvidé echarle ___. | sal | hielo, agua, vapor
@@ -1181,7 +1181,7 @@ Para no dejar huellas en el piso mojado esperamos a que se ___. | secara | afila
 La costurera usó un dedal para protegerse el ___. | dedo | codo, tobillo, hombro
 Si quiero que la mesa quede nivelada necesito ajustar una de sus ___. | patas | servilletas, esquinas, bandejas
 El túnel atraviesa la montaña de un lado a ___. | otro | este, ambos, aquí
-Hay que dejar que la pintura se seque antes de ___ el mueble. | tocarlo | tocarla, tocarlas, tocarnos
+Hay que dejar que la pintura se seque antes de ___ el mueble. | tocar | tocarla, tocarlas, tocarnos
 Cuando el agua empezó a ___ añadí la pasta. | hervir | coser, fruncir, teclear
 El correo llegó justo cuando ___ preparando el desayuno. | estaba | estuve, estaré, esté
 El niño separó las piezas del rompecabezas por ___ antes de buscar las esquinas. | color | sabor, aroma, ruido
@@ -1216,8 +1216,8 @@ La nieve cubría el camino y borraba las ___ de los caminantes. | huellas | somb
 Queremos salir antes de que ___ a llover. | empiece | empieza, empezó, empezará
 Debajo de la alfombra había tanto polvo que tuve que pasar la ___. | aspiradora | tostadora, batidora, cafetera
 Cuando tiró de la cuerda sonó la ___ del patio. | campana | maceta, ventana, escalera
-El agua dulce del grifo no tiene el sabor ___ del agua de mar. | salado | amargo, dulce, ácido
-Para que el arroz no se pegue hay que ___ con una cuchara de madera. | removerlo | exprimirlo, cortarlo, rallarlo
+El agua dulce del grifo no tiene el sabor ___ del agua de mar. | salado | azucarado, avainillado, ahumado
+Para que el arroz con leche no se pegue al fondo de la olla, hay que ___ con una cuchara de madera. | removerlo | exprimirlo, cortarlo, rallarlo
 Ojalá el tiempo ___ mañana para poder salir de paseo. | mejore | mejoró, mejora, mejorará
 Deja la caja térmica a la sombra para que el hielo tarde más en ___. | derretirse | evaporarse, congelarse, endurecerse
 El carpintero usó papel de lija para dejar la superficie ___. | lisa | pegajosa, húmeda, oscura
@@ -1284,7 +1284,7 @@ Ana y Leo llamó desde la estación. | Ana y Leo llamaron desde la estación. | 
 Tú leí el aviso ayer por la tarde. | Tú leíste el aviso ayer por la tarde. | Tú leyó el aviso ayer por la tarde., Tú leyeron el aviso ayer por la tarde., Tú leímos el aviso ayer por la tarde.
 Yo tiraste el vaso de la mesa sin querer. | Yo tiré el vaso de la mesa sin querer. | Yo tiró el vaso de la mesa sin querer., Yo tiramos el vaso de la mesa sin querer., Yo tiraron el vaso de la mesa sin querer.
 Nosotros reservaron una mesa para cuatro el domingo pasado. | Nosotros reservamos una mesa para cuatro el domingo pasado. | Nosotros reservaste una mesa para cuatro el domingo pasado., Nosotros reservé una mesa para cuatro el domingo pasado., Nosotros reservó una mesa para cuatro el domingo pasado.
-Los niños pintó el suelo de tiza ayer. | Los niños pintaron el suelo de tiza ayer. | Los niños pinté el suelo de tiza ayer., Los niños pintaste el suelo de tiza ayer., Los niños pintamos el suelo de tiza ayer.
+Los niños pintó el suelo con tiza ayer. | Los niños pintaron el suelo con tiza ayer. | Los niños pinté el suelo con tiza ayer., Los niños pintaste el suelo con tiza ayer., Los niños pintamos el suelo con tiza ayer.
 La impresora arrastraron dos hojas a la vez esta mañana. | La impresora arrastró dos hojas a la vez esta mañana. | La impresora arrastraste dos hojas a la vez esta mañana., La impresora arrastramos dos hojas a la vez esta mañana., La impresora arrastré dos hojas a la vez esta mañana.
 Ayer tú caminé el último tramo por la sombra. | Ayer tú caminaste el último tramo por la sombra. | Ayer tú caminó el último tramo por la sombra., Ayer tú caminamos el último tramo por la sombra., Ayer tú caminaron el último tramo por la sombra.
 Mientras yo cosía tú dibujaba el patrón en papel. | Mientras yo cosía tú dibujabas el patrón en papel. | Mientras yo cosía tú dibujábamos el patrón en papel., Mientras yo cosía tú dibujaban el patrón en papel., Mientras yo cosía tú dibujabais el patrón en papel.
@@ -1296,9 +1296,9 @@ Una de las lámparas parpadean desde anoche. | Una de las lámparas parpadea des
 La botella de la derecha contienen un litro. | La botella de la derecha contiene un litro. | La botella de la derecha contienes un litro., La botella de la derecha contenemos un litro., La botella de la derecha contengo un litro.
 El botón de la derecha encienden el ventilador. | El botón de la derecha enciende el ventilador. | El botón de la derecha enciendes el ventilador., El botón de la derecha enciendo el ventilador., El botón de la derecha encendemos el ventilador.
 El borde de las baldosas siguen húmedo. | El borde de las baldosas sigue húmedo. | El borde de las baldosas sigues húmedo., El borde de las baldosas sigo húmedo., El borde de las baldosas seguimos húmedo.
-Me quitéis los zapatos para no mojar el piso. | Me quité los zapatos para no mojar el piso. | Me quitasteis los zapatos para no mojar el piso., Me quitaste los zapatos para no mojar el piso., Me quitaron los zapatos para no mojar el piso.
+Yo me quitéis los zapatos para no mojar el piso. | Yo me quité los zapatos para no mojar el piso. | Yo me quitasteis los zapatos para no mojar el piso., Yo me quitaste los zapatos para no mojar el piso., Yo me quitaron los zapatos para no mojar el piso.
 Tú te pongo la bufanda antes de salir. | Tú te pones la bufanda antes de salir. | Tú te pone la bufanda antes de salir., Tú te ponemos la bufanda antes de salir., Tú te ponen la bufanda antes de salir.
-Nos lavasteis las manos antes de comer. | Nos lavamos las manos antes de comer. | Nos lavas las manos antes de comer., Nos lavaste las manos antes de comer., Nos lavaré las manos antes de comer.
+Nosotros nos lavasteis las manos antes de comer. | Nosotros nos lavamos las manos antes de comer. | Nosotros nos lavas las manos antes de comer., Nosotros nos lavaste las manos antes de comer., Nosotros nos lavaré las manos antes de comer.
 Las dos hermanas se sentó junto a la ventana ayer. | Las dos hermanas se sentaron junto a la ventana ayer. | Las dos hermanas se sentaste junto a la ventana ayer., Las dos hermanas se senté junto a la ventana ayer., Las dos hermanas se sentamos junto a la ventana ayer.
 Él se levanto temprano todos los días. | Él se levanta temprano todos los días. | Él se levantamos temprano todos los días., Él se levantas temprano todos los días., Él se levantan temprano todos los días.
 A mí me falta dos páginas por leer. | A mí me faltan dos páginas por leer. | A mí me faltas dos páginas por leer., A mí me faltamos dos páginas por leer., A mí me falto dos páginas por leer.
@@ -1332,7 +1332,7 @@ Quiero que el pan queda en la bolsa para que no se seque. | Quiero que el pan qu
 Se alegró de que sus plantas creciera tanto durante el mes. | Se alegró de que sus plantas crecieran tanto durante el mes. | Se alegró de que sus plantas crecieras tanto durante el mes., Se alegró de que sus plantas creciéramos tanto durante el mes., Se alegró de que sus plantas crecierais tanto durante el mes.
 Cuando terminaré el informe mañana podremos revisarlo juntos. | Cuando termine el informe mañana podremos revisarlo juntos. | Cuando terminábamos el informe mañana podremos revisarlo juntos., Cuando terminasteis el informe mañana podremos revisarlo juntos., Cuando terminaban el informe mañana podremos revisarlo juntos.
 En cuanto tú llegarás al hotel mañana avísame. | En cuanto tú llegues al hotel mañana avísame. | En cuanto tú llegabas al hotel mañana avísame., En cuanto tú llegaste al hotel mañana avísame., En cuanto tú lleguen al hotel mañana avísame.
-Busca un sitio donde podremos sentarnos a la sombra. | Busca un sitio donde podamos sentarnos a la sombra. | Busca un sitio donde pueden sentarnos a la sombra., Busca un sitio donde podéis sentarnos a la sombra., Busca un sitio donde puedo sentarnos a la sombra.
+Busca un sitio donde nosotros podrá sentarnos a la sombra. | Busca un sitio donde nosotros podamos sentarnos a la sombra. | Busca un sitio donde nosotros pueden sentarnos a la sombra., Busca un sitio donde nosotros podéis sentarnos a la sombra., Busca un sitio donde nosotros puedo sentarnos a la sombra.
 Voy beber un vaso de agua antes de salir. | Voy a beber un vaso de agua antes de salir. | Voy de beber un vaso de agua antes de salir., Voy con beber un vaso de agua antes de salir., Voy por de beber un vaso de agua antes de salir.
 Acabo leer la última página del libro. | Acabo de leer la última página del libro. | Acabo que leer la última página del libro., Acabo con leer la última página del libro., Acabo desde leer la última página del libro.
 Tengo en entregar el informe antes del jueves. | Tengo que entregar el informe antes del jueves. | Tengo a entregar el informe antes del jueves., Tengo para de entregar el informe antes del jueves., Tengo con que entregar el informe antes del jueves.
@@ -1361,7 +1361,7 @@ Deportes con raqueta: tenis, pádel, bádminton, squash
 
 Recipientes con asa: taza, jarra, cubeta, regadera
 Calzado de verano: sandalia, alpargata, chancla, zueco
-Animales con caparazón: tortuga, armadillo, cangrejo, caracol
+Animales con caparazón: tortuga, armadillo, cangrejo, bogavante
 Formas de precipitación: lluvia, granizo, nieve, llovizna
 
 Peinados recogidos: moño, coleta, trenza, rodete
@@ -1369,7 +1369,7 @@ Huesos de la pierna: fémur, tibia, peroné, rótula
 Objetos de una mercería: bobina, carrete, dedal, alfiletero
 Parientes de otra generación: abuela, abuelo, nieta, nieto
 
-Tipos de pasta: macarrón, espagueti, ravioli, tallarín
+Tipos de pasta: macarrón, espagueti, raviol, tallarín
 Voces del coro: soprano, contralto, tenor, barítono
 Señales de un resfriado: tos, estornudo, congestión, moqueo
 Construcciones junto al agua: puente, presa, dique, muelle
@@ -1391,7 +1391,7 @@ Oficios de reparación: mecánico, cerrajero, relojero, zapatero
 
 Especias aromáticas: canela, comino, pimienta, cardamomo
 Insectos de jardín: abeja, mariposa, mariquita, saltamontes
-Formatos para leer: novela, cuento, cómic, ensayo
+Tipos de obras escritas: novela, cuento, cómic, ensayo
 Sensaciones al tacto: cosquilleo, presión, picor, calor
 
 Utensilios para colar: colador, tamiz, cedazo, escurridor
@@ -1430,7 +1430,7 @@ Tipos de cámara: compacta, réflex, instantánea, panorámica
 Dulces de panadería: magdalena, rosquilla, bizcocho, palmera
 
 Recipientes para sembrar: maceta, jardinera, tiesto, semillero
-Accesorios para la lluvia: paraguas, impermeable, chubasquero, botas
+Prendas y accesorios para la lluvia: paraguas, impermeable, chubasquero, botas
 Movimientos en el agua: nadar, bucear, flotar, chapotear
 Muebles para guardar: armario, cómoda, aparador, vitrina
 
@@ -1481,7 +1481,7 @@ Utensilios para servir: cucharón, pinzas, pala, salsera
 
 Partes del pantalón: pretina, bragueta, pernera, dobladillo
 Camélidos de los Andes: guanaco, alpaca, llama, vicuña
-Tipos de nubes: cúmulo, cirro, estrato, nimbo
+Tipos de nubes: cúmulo, cirro, estrato, estratocúmulo
 Bebidas sin gas: zumo, licuado, batido, horchata
 
 Gestos de cariño: abrazo, beso, caricia, mimo
@@ -1494,7 +1494,7 @@ Términos de baloncesto: rebote, triple, mate, drible
 Rocas y minerales: granito, cuarzo, mármol, pizarra
 Utensilios de manicura: lima, alicate, cortaúñas, pulidor
 
-Masas saladas con relleno: empanada, calzone, ravioli, canelón
+Masas saladas con relleno: empanada, calzone, raviol, canelón
 Animales que excavan túneles: topo, tuza, lombriz, termita
 Aparatos para iluminar: lámpara, linterna, farol, foco
 Cosas que se archivan: contrato, recibo, oficio, certificado
@@ -1505,7 +1505,7 @@ Pruebas de atletismo: maratón, vallas, relevo, decatlón
 Flores de jardín: rosa, tulipán, dalia, clavel
 
 Piezas de vajilla: plato, cuenco, fuente, sopera
-Tareas de un bibliotecario: prestar, devolver, catalogar, renovar
+Tareas de un bibliotecario: prestar, catalogar, renovar, recomendar
 Señales de cansancio: bostezo, ojeras, somnolencia, cabeceo
 Cuerpos de agua dulce: río, lago, arroyo, laguna
 
@@ -1545,7 +1545,7 @@ Figuras de cuatro lados: cuadrado, rombo, trapecio, rectángulo
 Productos de papelería: carpeta, sobre, cartulina, cuaderno
 
 Flores blancas de jardín: jazmín, gardenia, azucena, nardo
-Encargados de una obra: albañil, electricista, fontanero, yesero
+Oficios de la construcción: albañil, electricista, fontanero, yesero
 Partes de una camisa: cuello, puño, manga, canesú
 Términos de una carrera: salida, zancada, meta, dorsal
 
@@ -1606,10 +1606,10 @@ Dispositivos para cobrar: datáfono, registradora, lector, escáner
 
 Actividades de una huerta: abonar, escardar, acolchar, sembrar
 Animales de compañía: perro, gato, hámster, canario
-Instrumentos para medir el clima: pluviómetro, barómetro, higrómetro, anemómetro
+Instrumentos meteorológicos: pluviómetro, barómetro, higrómetro, anemómetro
 Café según su preparación: filtrado, expreso, instantáneo, prensado
 
-Hortalizas de tallo: espárrago, apio, cardo, ruibarbo
+Hortalizas de las que se comen tallos o pencas: espárrago, apio, cardo, ruibarbo
 Palabras de una reunión: agenda, acta, acuerdo, moderador
 Moluscos marinos con concha: lapa, litorina, berberecho, navaja
 Objetos de un escenario: telón, reflector, atril, micrófono
@@ -1642,7 +1642,7 @@ Elementos de un mapa: escala, leyenda, símbolo, coordenada
 Palabras de un correo: remitente, destinatario, asunto, adjunto
 Huesos de la muñeca: escafoides, semilunar, piramidal, pisiforme
 Ruidos de animales: maullido, ladrido, relincho, mugido
-Técnicas para cocer: hervir, escalfar, sofreír, hornear
+Técnicas de cocción: hervir, escalfar, sofreír, hornear
 
 Prendas impermeables: poncho, chubasquero, gabardina, anorak
 Verduras de inflorescencia: brócoli, coliflor, alcachofa, romanesco
@@ -1689,9 +1689,9 @@ Verbos de la carpintería: serrar, cepillar, ensamblar, lijar
 Animales con cornamenta: alce, reno, gamo, corzo
 Formas de la Luna: creciente, menguante, llena, nueva
 
-Verduras que son tubérculos: patata, batata, ñame, oca
+Verduras que son tubérculos: patata, ulluco, ñame, oca
 Accidentes de la costa: cabo, bahía, golfo, acantilado
-Objetos de una consulta: torno, babero, enjuague, espejo
+Utensilios de una consulta dental: torno, espejo, sonda, pinza
 Cierres para recipientes: tapón, tapa, corcho, obturador
 
 Acciones de un peatón: cruzar, caminar, detenerse, esquivar
@@ -1775,7 +1775,7 @@ Zonas de la cabeza: sien, coronilla, nuca, frente
 Vehículos de reparto: furgoneta, camión, triciclo, camioneta
 
 Cuatro rellenos de tarta: manzana, crema, limón, chocolate
-Piezas de un enchufe: clavija, toma, borne, aislante
+Piezas de una clavija eléctrica: patilla, carcasa, borne, aislante
 Trabajos para el huerto: regar, entutorar, desherbar, cavar
 Aves de cuello largo: flamenco, avestruz, cisne, cigüeña
 
@@ -1790,7 +1790,7 @@ Palabras de un sendero: bifurcación, atajo, curva, pendiente
 Reacciones de alegría: regocijo, júbilo, euforia, gozo
 
 Trajes de baño: bañador, bikini, triquini, tankini
-Verbos del tiempo frío: helar, escarchar, nevar, tiritar
+Verbos asociados con el frío: helar, escarchar, nevar, tiritar
 Frutos secos de árbol: avellana, nuez, almendra, pistacho
 Personas de una escuela: docente, alumno, conserje, tutor
 
@@ -1804,7 +1804,7 @@ Materiales de una esponja: celulosa, silicona, espuma, lufa
 Formas de un terreno: plano, ondulado, abrupto, escarpado
 Vocabulario del voleibol: saque, remate, bloqueo, recepción
 
-Términos de puntuación: coma, punto, paréntesis, diéresis
+Signos de puntuación: coma, punto, paréntesis, dos puntos
 Accesorios para la muñeca: pulsera, brazalete, reloj, esclava
 Minerales en la dieta: calcio, magnesio, potasio, zinc
 Acciones de un nadador: impulsarse, sumergirse, deslizarse, emerger
@@ -1816,7 +1816,7 @@ Cosas de un auditorio: platea, atril, acústica, altavoz
 
 Mamíferos que nadan: delfín, manatí, nutria, castor
 Herramientas para desgastar: lija, lima, escofina, pulidora
-Fenómenos de una nevada: copos, ventisca, nevisca, acumulación
+Vocabulario de una nevada: copos, ventisca, nevisca, acumulación
 Partes de un huevo: clara, yema, cáscara, membrana
 
 Accesorios de una instalación: adaptador, alargador, conector, regleta
@@ -1837,10 +1837,10 @@ Etapas de una mudanza: embalaje, carga, transporte, descarga
 Partes de un mejillón: concha, valva, manto, músculo
 Formas de caminar: pasear, cojear, deambular, desfilar
 Cursos de agua pequeños: arroyo, riachuelo, regato, arroyuelo
-Cosas de visita médica: fonendo, camilla, consulta, diagnóstico
+Vocabulario de una consulta médica: fonendo, camilla, consulta, diagnóstico
 
 Tipos de clima: tropical, templado, polar, desértico
-Frutas de gran tamaño: sandía, melón, jaca, calabaza
+Frutas de gran tamaño: sandía, melón, jaca, papaya
 Ropa de trabajo: uniforme, delantal, mono, bata
 Juegos de mesa tradicionales: dominó, lotería, damas, parchís
 
@@ -1887,7 +1887,7 @@ Aves de compañía: canario, jilguero, cacatúa, periquito
 Platos de verdura: pisto, escalivada, menestra, ratatouille
 Áreas de un hospital: urgencias, quirófano, maternidad, laboratorio
 Acciones de una secretaria: agendar, transcribir, coordinar, confirmar
-Muebles hechos para exhibir: vitrina, estante, expositor, escaparate
+Soportes para exhibir objetos: vitrina, estante, expositor, pedestal
 
 Herramientas de mango largo: rastrillo, escoba, azadón, pala
 Materiales para embalar: cartón, cordel, cinta, plástico
@@ -1932,7 +1932,7 @@ Detalles de un queso: corteza, vetas, agujeros, maduración
 Embarcaciones de remo: kayak, piragua, canoa, chalupa
 Trabajos de un sastre: zurcir, entallar, hilvanar, remendar
 Verbos de cuidado personal: peinarse, ducharse, secarse, afeitarse
-Cosas que quedan de comer: hueso, miga, espina, cáscara
+Restos de comida: hueso, miga, espina, cáscara
 
 Sabores básicos: dulce, salado, amargo, ácido
 Animales de arrecife: morena, pulpo, coral, erizo
@@ -1957,7 +1957,7 @@ Piezas de un micrófono: cápsula, rejilla, diafragma, conector
 Deportes acuáticos: surf, remo, piragüismo, waterpolo
 Cosas en una fachada: balcón, cornisa, zócalo, moldura
 Verbos de limpieza dental: cepillar, enjuagar, raspar, pulir
-Panes dulces de fiesta: panetón, roscón, colomba, stollen
+Panes dulces de fiesta: panetón, roscón, colomba, pan de Pascua
 
 Órganos para los sentidos: ojo, oído, nariz, lengua
 Comidas con legumbres: hummus, faláfel, fabada, dhal
@@ -2009,7 +2009,7 @@ Bolsillos según su posición: delantero, lateral, trasero, interior
 Sitios con salas de espera: consultorio, clínica, terminal, peluquería
 Actividades de un músico: ensayar, tocar, componer, improvisar
 
-Piezas de un violín: arco, clavija, cuerda, mentonera
+Piezas de un violín: clavija, cuerda, mentonera, cordal
 Preparaciones hechas con papa: tortilla, puré, ñoqui, rösti
 Cosas de una caminata: mochila, bastón, cantimplora, cortavientos
 Mascotas que comen semillas: canario, periquito, hámster, gerbo
@@ -2060,7 +2060,7 @@ Partes de una piscina: bordillo, fondo, desagüe, rebosadero
 Verbos de una excursión urbana: recorrer, visitar, callejear, pasear
 
 Frutas verdes por fuera: aguacate, lima, lúcuma, guanábana
-Objetos que miden el tiempo: reloj, cronómetro, temporizador, minutería
+Objetos que miden el tiempo: reloj, cronómetro, temporizador, reloj de arena
 Animales de charca: sapo, libélula, zapatero, renacuajo
 Palabras de un concierto: repertorio, bis, aplauso, telonero
 
@@ -2094,7 +2094,7 @@ Alimentos ricos en almidón: arroz, yuca, patata, plátano
 Objetos de un conserje: llaves, interfono, registro, uniforme
 Términos de un coro: unísono, armonía, respiración, afinación
 
-Alimentos de un desayuno: tostada, café, fruta, yogur
+Cosas que se toman en el desayuno: tostada, café, fruta, yogur
 Partes de una guitarra: mástil, traste, puente, clavijero
 Animales que hacen madrigueras: tejón, zorro, conejo, suricata
 Áreas de un supermercado: frutería, charcutería, panadería, pescadería
@@ -2127,7 +2127,7 @@ Términos de una reserva: fecha, tarifa, anticipo, cancelación
 Puestos en un partido: delantero, defensa, centrocampista, portero
 Lugares para pasar vacaciones: cabaña, hotel, albergue, hostal
 Formas de roca volcánica: basalto, pómez, obsidiana, escoria
-Cosas de un aparcamiento: plaza, barrera, ticket, rampa
+Cosas de un aparcamiento: plaza, barrera, comprobante, rampa
 
 Verbos de un sembrador: esparcir, cubrir, regar, aclarar
 Palabras de una obra teatral: escena, acto, reparto, diálogo
@@ -2179,7 +2179,7 @@ Acciones con las uñas: limar, pintar, cortar, esmaltar
 Equipamiento de un cine: butaca, pantalla, proyector, taquilla
 Invertebrados que excavan túneles: hormiga, termita, lombriz, escarabajo
 
-Óptica para mirar lejos: telescopio, binoculares, catalejo, prismáticos
+Instrumentos ópticos para mirar lejos: telescopio, prismáticos, catalejo, visor nocturno
 Dulces con fruta cocida: compota, confitura, mermelada, jalea
 Acciones con un marco: ensamblar, escuadrar, encolar, lijar
 Palabras de la primavera: deshielo, brote, floración, verdor
@@ -2262,9 +2262,9 @@ Materiales para un bolso: cuero, tela, rafia, nailon
 Espacios en una escuela: patio, aula, gimnasio, laboratorio
 Roedores de campo: ratón, topillo, ardilla, lirón
 Objetos para una siesta: almohada, manta, hamaca, antifaz
-Acciones para contar puntos: sumar, restar, anotar, desempatar
+Acciones para contar puntos: sumar, restar, anotar, registrar
 
-Formas de los ramos: redondo, triangular, colgante, asimétrico
+Ramos según su forma: redondo, triangular, colgante, asimétrico
 Rellenos de un pastel: crema, trufa, mermelada, merengue
 Cosas para viajar en tren: billete, andén, vagón, horario
 Materiales para un disfraz: fieltro, gomaespuma, lentejuelas, cartulina
@@ -2294,9 +2294,9 @@ Verbos de movimiento a pie: andar, pasear, marchar, caminar
 Emociones de haber acertado: orgullo, alivio, satisfacción, contento
 Onomatopeyas de animales: miau, guau, mu, cuac
 
-Riman con grillo: amarillo, brillo, flequillo, pasillo
+Riman con grillo: amarillo, brillo, martillo, pasillo
 Verbos con prefijo sobre: sobrecargar, sobrevolar, sobreponer, sobresalir
-Empiezan por sonido fl: flauta, fleco, flor, flujo
+Empiezan por fl: flauta, fleco, flor, flujo
 Se leen igual al revés: anilina, radar, reconocer, somos
 
 Platos típicos de Lima: ceviche, causa limeña, lomo saltado, ají de gallina
@@ -2304,7 +2304,7 @@ Juegos para saltar: rayuela, comba, elástico, salto de rana
 En los patios cordobeses: geranio, clavel, jazmín, maceta
 Palabras con sufijo anza: mudanza, crianza, enseñanza, tardanza
 
-Máquinas antiguas de imprenta: linotipia, mimeógrafo, multicopista, minerva
+Máquinas antiguas de composición e impresión: linotipia, mimeógrafo, minerva, prensa de mano
 Pliegues de papel: monte, valle, doble, inverso
 Animales con púas: erizo, puercoespín, equidna, pez erizo
 Palabras con prefijo foto: fotocopia, fotomontaje, fotómetro, fotoeléctrico
@@ -2335,9 +2335,9 @@ Sentimientos hacia lo perdido: nostalgia, añoranza, morriña, melancolía
 Sonidos de vegetación movida: crujido, susurro, roce, frufrú
 
 Riman con cordón: melón, cartón, buzón, salón
-Empiezan por sonido br: brisa, brazo, brecha, brote
+Empiezan por br: brisa, brazo, brecha, brote
 Palabras con sufijo mente: claramente, suavemente, felizmente, lentamente
-Palabras con dos íes: vivir, imprimir, fingir, dividir
+Palabras con dos íes: vivir, civil, fingir, ciclista
 
 Formas de maíz mexicanas: tortilla, tostada, tlacoyo, sope
 Vocabulario de dominó: ficha, doble, blanco, capicúa
@@ -2375,7 +2375,7 @@ Sensaciones tras una carrera: fatiga, sed, calor, mareo
 Utensilios de una lechería: colador, cántara, ordeñadora, pasteurizador
 
 Riman con pajita: margarita, visita, cita, casita
-Empiezan por sonido gl: globo, glifo, glotón, gloria
+Empiezan por gl: globo, glifo, glotón, gloria
 Verbos con prefijo entre: entreabrir, entrelazar, entrever, entretejer
 Palabras que acaban en año: baño, paño, caño, peldaño
 
@@ -2407,14 +2407,14 @@ Sentimientos de seguridad: confianza, calma, serenidad, sosiego
 Primeros ordinales: primero, segundo, tercero, cuarto
 Colores de nombres minerales: malaquita, turquesa, jade, lapislázuli
 Herramientas para unir piezas: grapadora, remachadora, soldador, clavadora
-Verbos de descenso controlado: rapelar, deslizarse, agacharse, arrodillarse
+Movimientos controlados hacia abajo: rapelar, deslizarse, agacharse, arrodillarse
 
 Herramientas para sujetar piezas: sargento, mordaza, prensa, pinza de banco
 Acciones relacionadas con flotación: flotar, boyar, sobrenadar, hundirse
 Cualidades de un sonido: timbre, tono, duración, intensidad
 Señales de vergüenza: rubor, sonrojo, azoramiento, bochorno
 
-Riman con cortés: después, revés, francés, ciprés
+Riman con cortés: interés, revés, francés, ciprés
 Palabras con diptongo ue: fuerte, puente, sueño, rueda
 Palabras con prefijo mono: monoplaza, monocromo, monorriel, monosílabo
 Contienen las cinco vocales: murciélago, abuelito, estuario, educación
@@ -2442,7 +2442,7 @@ Palabras con hiato aa: azahar, albahaca, contraataque, portaaviones
 Instrumentos con membrana: tambor, timbal, bombo, bongó
 Estilos arquitectónicos europeos: gótico, románico, barroco, neoclásico
 Palabras con prefijo anti: antirrobo, antideslizante, antiniebla, antigrasa
-Prendas para la cabeza: boina, gorra, sombrero, casco
+Lo que se lleva en la cabeza: boina, gorra, sombrero, casco
 
 Nombres de potencias grandes: millón, billón, trillón, cuatrillón
 Ángulos según su abertura: agudo, recto, obtuso, llano
@@ -2455,7 +2455,7 @@ Sensaciones en la piel: picor, cosquilleo, hormigueo, tirantez
 Riman con farol: caracol, girasol, crisol, frijol
 
 Riman con salón: limón, cajón, jarrón, colchón
-Empiezan por sonido pl: pluma, plato, pliego, pleno
+Empiezan por pl: pluma, plato, pliego, pleno
 Verbos con prefijo co: cooperar, coexistir, coordinar, coeditar
 Palabras con h intercalada: ahora, ahijado, moho, almohada
 
@@ -2492,7 +2492,7 @@ Verbos de contacto suave: rozar, acariciar, palpar, tantear
 Herramientas para marcar líneas: tiralíneas, escuadra, regla, gramil
 Verbos para empujar algo: empujar, propulsar, impeler, impulsar
 Sentimientos de cariño: afecto, ternura, apego, estima
-Sonidos de reloj y campana: tictac, tantán, tilín, ding dong
+Sonidos de reloj y campana: tictac, tantán, tilín, talán
 
 Riman con pradera: primavera, pera, cera, cartera
 Empiezan con gu: guiso, guante, gusano, guitarra
@@ -2500,7 +2500,7 @@ Verbos con prefijo trans: transcribir, transbordar, transformar, transmitir
 Palabras con sufijo ísimo: buenísimo, clarísimo, lentísimo, finísimo
 
 En las Fallas valencianas: ninot, falla, cremá, mascletá
-Tapas de barra española: croqueta, banderilla, brava, montadito
+Tapas de barra española: croqueta, banderilla, patatas bravas, montadito
 Juegos de lanzar objetos: petanca, bolos, aros, dardos
 Riman con paloma: goma, loma, aroma, diploma
 
@@ -2535,7 +2535,7 @@ Familia de la palabra miedo: miedoso, miedito, amedrentar, medroso
 Sonidos de lluvia y agua: chapoteo, gorgoteo, chorreo, goteo
 
 Riman con linterna: moderna, eterna, caverna, terna
-Empiezan por sonido dr: drama, drenar, dron, dromedario
+Empiezan por dr: drama, drenar, dron, dromedario
 Palabras que doblan vocal: zoológico, cooperativa, creer, releer
 Palabras con prefijo multi: multicolor, multilingüe, multimedia, multiforme
 
@@ -2562,7 +2562,7 @@ Palabras de la familia sal: salero, salmuera, salina, salazón
 Marcas de intensidad musical: piano, forte, pianissimo, fortissimo
 Herramientas para tallar piedra: cincel, mazo, gradina, bujarda
 Colores de tierra: ocre, terracota, siena, umbra
-Verbos de movimiento marítimo: zarpar, navegar, fondear, bogar
+Verbos de movimiento marítimo: zarpar, navegar, costear, bogar
 
 Palabras relacionadas con doce: duodécimo, docena, dodecágono, dodecasílabo
 Tipos de triángulo: equilátero, isósceles, escaleno, acutángulo
@@ -2615,7 +2615,7 @@ Adjetivos de quien duda: indeciso, vacilante, inseguro, dubitativo
 Sonidos de motor: ronquido, petardeo, tableteo, traqueteo
 
 Riman con cemento: talento, momento, argumento, pensamiento
-Empiezan por sonido tr: tramo, trébol, trineo, trapo
+Empiezan por tr: tramo, trébol, trineo, trapo
 Palabras con hiato oe: poeta, poema, aloe, cohete
 Verbos con prefijo tele: telefonear, televisar, teletrabajar, teledirigir
 
@@ -2635,11 +2635,11 @@ Riman con botella: centella, huella, doncella, estrella
 Verbos para entrar: ingresar, adentrarse, internarse, colarse
 
 Ríos de la península ibérica: Tajo, Duero, Guadiana, Guadalquivir
-Estados del golfo mexicano: Veracruz, Campeche, Tamaulipas, Tabasco
+Estados mexicanos con costa en el golfo de México: Veracruz, Campeche, Tamaulipas, Tabasco
 Capas de pintura: imprimación, base, esmalte, barniz
-Verbos de giro rápido: voltear, torcer, virar, pivotar
+Verbos de giro: voltear, torcer, virar, pivotar
 
-Imágenes en movimiento antiguas: zoótropo, praxinoscopio, taumátropo, folioscopio
+Juguetes ópticos antiguos: zoótropo, praxinoscopio, taumátropo, folioscopio
 Calidades de la voz: áspera, nasal, ronca, aterciopelada
 Objetos con pantalla: televisor, portátil, tableta, monitor
 Palabras con prefijo pos: posgrado, posdata, posventa, posproducción
@@ -2655,7 +2655,7 @@ Expresiones de cansancio: extenuado, agotado, rendido, exhausto
 Riman con coraje: traje, linaje, lenguaje, follaje
 
 Riman con cumbre: lumbre, costumbre, pesadumbre, herrumbre
-Empiezan por sonido gr: grano, grada, grito, grúa
+Empiezan por gr: grano, grada, grito, grúa
 Palabras con prefijo aero: aeródromo, aerolínea, aeronave, aeropuerto
 Prefijo ex de anterioridad: exalumno, exdirector, exsocio, exalcalde
 
@@ -2676,7 +2676,7 @@ Verbos de luz intermitente: titilar, parpadear, destellar, centellear
 
 Departamentos del Caribe colombiano: Atlántico, Bolívar, Cesar, La Guajira
 Ciudades de la costa chilena: Valparaíso, Iquique, Antofagasta, Coquimbo
-Fibras usadas para tejer: merino, algodón, cáñamo, alpaca
+Fibras usadas para tejer: lana merina, algodón, cáñamo, alpaca
 Palabras terminadas en aje: paisaje, garaje, mensaje, bagaje
 
 Partes de un nudo: gaza, seno, vuelta, chicote
@@ -2685,22 +2685,22 @@ Tintes vegetales conocidos: índigo, henna, cúrcuma, achiote
 Riman con mañana: ventana, manzana, campana, semana
 
 Palabras de cantidad colectiva: par, tríada, cuarteto, decena
-Formas de algunas nubes: cúmulo, cirro, estrato, nimbo
+Tipos de nubes: cúmulo, cirro, estrato, cirroestrato
 Materiales de papel grueso: cartulina, cartón, cartoncillo, papel kraft
 Verbos de desviación de ruta: desviarse, rodear, circunvalar, bordear
 
 Utensilios para tamizar: cedazo, tamiz, cernidor, colador
 Verbos de paso al frente: avanzar, adelantarse, progresar, acercarse
 Emociones antes de actuar: nervios, miedo, ilusión, expectativa
-Sonidos de los electrodomésticos: pitido, zumbido, vibración, chasquido
+Sonidos de los electrodomésticos: pitido, zumbido, traqueteo, chasquido
 
 Riman con pimiento: cimiento, asiento, viento, alimento
-Empiezan por sonido fr: fruta, frase, frente, freno
+Empiezan por fr: fruta, frase, frente, freno
 Palabras de la familia tierra: terrestre, terrenal, terraplén, terreno
 Terminan en la letra z: paz, voz, luz, vez
 
 Panes planos tradicionales: arepa, pita, chapati, naan
-Juegos al aire libre: escondite, persecución, cometa, rayuela
+Juegos al aire libre: escondite, persecución, volar cometas, rayuela
 Oficios de artesanía tradicional: alfarero, cestero, cantero, talabartero
 Palabras con final icho: bicho, dicho, capricho, nicho
 
@@ -2730,7 +2730,7 @@ Palabras de acuerdo: conforme, vale, sí, acepto
 Sonidos de viento fuerte: silbido, aullido, bufido, bramido
 
 Riman con rastro: astro, catastro, alabastro, arrastro
-Empiezan por sonido cl: clase, clave, clavo, clima
+Empiezan por cl: clase, clave, clavo, clima
 Palabras con prefijo auto: autocuidado, autocrítica, autorretrato, autógrafo
 Verbos que acaban en uir: fluir, huir, influir, intuir
 
@@ -2774,7 +2774,7 @@ En el juego de bolos: zapatillas, bola, pino, pista
 Piezas de una bicicleta: plato, piñón, cambio, manillar
 Palabras emparentadas con pez: pecera, pececito, pececillo, peje
 
-Animales con caparazón: tortuga, armadillo, cangrejo, caracol
+Animales con caparazón: tortuga, armadillo, cangrejo, bogavante
 Materiales de origen animal: lana, seda, cuero, cachemira
 Deportes de raqueta: tenis, pádel, bádminton, squash
 Acciones para alejarse: huir, retirarse, largarse, escaparse
@@ -2800,11 +2800,11 @@ Sentimientos de espera ilusionada: ilusión, esperanza, optimismo, anhelo
 Sonidos cortos y secos: clic, crac, clac, tac
 
 Riman con nevera: macetera, acera, tetera, escalera
-Empiezan por sonido pr: premio, prado, prisa, prueba
+Empiezan por pr: premio, prado, prisa, prueba
 Palabras solo con vocal e: beber, ceder, verde, césped
 Palabras con prefijo contra: contraluz, contrapeso, contraplano, contrarreloj
 
-Especialidades con arroz español: paella, arroz negro, arroz caldoso, arroz al horno
+Platos españoles de arroz: paella, arroz negro, arroz caldoso, arroz al horno
 En una feria del libro: firma, lectura, editorial, ejemplar
 Objetos para volar cometas: carrete, hilo, cola, travesaño
 Palabras que acaban en ancia: fragancia, distancia, elegancia, constancia
@@ -2819,18 +2819,18 @@ Volcanes de México: Popocatépetl, Paricutín, Citlaltépetl, Iztaccíhuatl
 Recipientes para flores: florero, jarrón, maceta, jardinera
 Palabras con prefijo re: releer, rehacer, recoser, reponer
 
-Duraciones de notas musicales: redonda, blanca, negra, corchea
+Figuras musicales: redonda, blanca, negra, corchea
 Técnicas de trabajo textil: tejer, bordar, hilvanar, zurcir
 Iluminación doméstica de antaño: bujía, quinqué, candil, palmatoria
 Elementos de una plaza: glorieta, quiosco, estatua, banco
 
 Ordinales de la segunda decena: undécimo, duodécimo, decimotercero, decimocuarto
 Figuras planas redondeadas: disco, aro, elipse, óvalo
-Cremas para untar: mantequilla, queso crema, paté, hummus
+Alimentos para untar: mantequilla, queso crema, paté, hummus
 Verbos de paso estrecho: escurrirse, filtrarse, deslizarse, colarse
 
 Herramientas para airear tierra: horquilla, cultivador, rastrillo, aireador
-Verbos de movimiento lateral: ladearse, desplazarse, sesgar, apartarse
+Verbos de movimiento lateral: ladearse, desplazarse, desviarse, apartarse
 Adjetivos de sorpresa: atónito, boquiabierto, pasmado, estupefacto
 Ruidos hechos por insectos: zumbido, chirrido, estridulación, aleteo
 
@@ -2840,7 +2840,7 @@ Palabras con prefijo hiper: hipermercado, hipervínculo, hiperactivo, hipertenso
 Palabras con doble erre: carrera, barrera, correa, serrano
 
 Platos de Venezuela: pabellón, cachapa, hallaca, tequeño
-Piezas de un rompecabezas: esquina, borde, pieza central, pestaña
+Vocabulario de un rompecabezas: esquina, borde, pieza central, pestaña
 Oficios tras bambalinas: tramoyista, utilero, iluminador, sonidista
 Riman con zapatero: florero, salero, perchero, limonero
 
@@ -2852,7 +2852,7 @@ Palabras de la familia papel: papelera, papeleta, papelito, papelería
 Ciudades de la República Dominicana: Santiago, La Romana, Puerto Plata, Higüey
 Ciudades del sur de Chile: Temuco, Osorno, Valdivia, Puerto Montt
 Géneros de textos breves: aforismo, refrán, adivinanza, chiste
-Llevan h entre vocales: búho, almohada, zanahoria, alhaja
+Llevan h entre vocales: búho, almohada, zanahoria, ahora
 
 Bailes del siglo veinte: charlestón, twist, jive, breakdance
 Herramientas para cortar círculos: troquel, cortacírculos, sierra copa, broca corona
@@ -2896,7 +2896,7 @@ Riman con hormiga: amiga, barriga, espiga, miga
 
 Divisores de treinta: tres, cinco, seis, quince
 Trazos abiertos de geometría: recta, semirrecta, sinusoide, zigzag
-Materiales elásticos de suelas: goma, caucho, silicona, poliuretano
+Materiales elásticos de suelas: caucho, espuma EVA, PVC flexible, poliuretano
 Verbos de eliminar texto: borrar, tachar, suprimir, eliminar
 
 Útiles para rebajar madera: cepillo, formón, garlopa, guillame
@@ -2921,7 +2921,7 @@ Movimientos de baile: zapatear, balancearse, ondular, taconear
 
 Países fronterizos con Colombia: Panamá, Ecuador, Perú, Brasil
 Ciudades fronterizas de México: Tijuana, Mexicali, Nogales, Matamoros
-Figuras de barro: cántaro, botijo, cazuela, tinaja
+Recipientes de barro: cántaro, botijo, cazuela, tinaja
 Riman con canela: abuela, escuela, secuela, suela
 
 Géneros de música mexicana: ranchera, huapango, son jarocho, norteña
@@ -2986,7 +2986,7 @@ Riman con turrón: gorrión, buzón, renglón, tapón
 
 Objetos de magnetismo: imán, brújula, electroimán, gausímetro
 Órganos para respirar: pulmón, branquia, tráquea, bronquio
-Colores inspirados en minerales: rubí, esmeralda, ámbar, jade
+Colores inspirados en gemas: rubí, esmeralda, ámbar, jade
 Riman con abeja: oreja, madeja, reja, bandeja
 
 Ciudades del centro colombiano: Bogotá, Tunja, Ibagué, Armenia
@@ -3019,7 +3019,7 @@ Juegos de tablero cuadriculado: ajedrez, damas, reversi, go
 Piezas de una noria: góndola, radio, eje, aro
 Palabras terminadas en acho: gazpacho, despacho, mostacho, muchacho
 
-Polígonos regulares habituales: pentágono, hexágono, heptágono, octógono
+Polígonos de cinco a ocho lados: pentágono, hexágono, heptágono, octógono
 Familia de la col: repollo, brócoli, coliflor, col rizada
 Sonidos de voces bajas: susurro, murmullo, bisbiseo, cuchicheo
 Verbos para enfriar: refrigerar, congelar, helar, enfriar
@@ -3045,7 +3045,7 @@ Palabras para el reposo: descanso, relax, distensión, pausa
 Sonidos muy agudos: chillido, pitido, silbido, chirrido
 
 Riman con lazo: abrazo, brazo, plazo, trazo
-Palabras con sonido final is: tenis, iris, crisis, dosis
+Palabras que terminan en is: tenis, iris, crisis, dosis
 Palabras con prefijo peri: perímetro, pericardio, periscopio, perinatal
 Palabras con diéresis escrita: lingüista, güiro, antigüedad, paragüero
 
@@ -3077,12 +3077,12 @@ Verbos de aparición súbita: irrumpir, brotar, estallar, aflorar
 Herramientas de un electricista: pelacables, multímetro, buscapolos, pasacables
 Verbos para cruzar límites: atravesar, franquear, traspasar, cruzar
 Sentimientos de trato amable: simpatía, estima, cordialidad, afecto
-Riman con locura: cordura, espesura, ternura, dulzura
+Riman con locura: cordura, espesura, basura, herradura
 
 Riman con atleta: meta, planeta, bicicleta, carpeta
 Con efe entre vocales: sofá, jirafa, búfalo, café
 Palabras con prefijo proto: prototipo, protolengua, protohistoria, protocélula
-Empiezan por sonido esl: eslabón, eslogan, eslora, eslavo
+Empiezan por esl: eslabón, eslogan, eslora, eslavo
 
 Platos con papa andina: carapulcra, causa, ocopa, papa rellena
 Actividades de equilibrio corporal: surf, cuerda floja, zancos, monociclo
@@ -3099,7 +3099,7 @@ Ciudades de Extremadura: Badajoz, Cáceres, Mérida, Plasencia
 En un taller textil: telar, huso, devanadera, lanzadera
 Palabras con sufijo ista: violinista, dentista, florista, ciclista
 
-Percusión que se raspa: güiro, güira, reco-reco, carraca
+Percusión que se raspa: güiro, güira, reco-reco, tabla de lavar
 Enseres de escritura antiguos: tintero, plumín, secante, pluma
 Composiciones para cantar: aria, canción, serenata, romanza
 Palabras con prefijo bi: bicolor, bilateral, bicéfalo, bicentenario
@@ -3111,7 +3111,7 @@ Palabras con la letra ñ: montaña, pañuelo, caña, peldaño
 
 Herramientas para tapizar: grapadora, quitagrapas, tensor, aguja curva
 Verbos de contracción física: encogerse, replegarse, contraerse, acurrucarse
-Sentimientos ante lo ridículo: risa, hilaridad, diversión, regocijo
+Reacciones ante lo ridículo: risa, hilaridad, diversión, regocijo
 Palabras emparentadas con oveja: ovejero, ovejuno, ovejita, ovejería
 
 Riman con paseo: deseo, museo, trofeo, correo
@@ -3179,7 +3179,7 @@ Formas que tienen hueco: anillo, rosca, aro, arandela
 Tonos de rojo vivo: escarlata, bermellón, amapola, grana
 Objetos para pesar: balanza, báscula, pesas, dinamómetro
 
-Cuchillas de cocina: cuchillo, mandolina, pelador, cortapizza
+Utensilios de cocina para cortar: cuchillo, mandolina, pelador, cortapizza
 Verbos de movimiento reptante: serpentear, arrastrarse, culebrear, reptar
 Ruidos de algo quebrado: crac, crujido, estallido, chasquido
 Palabras emparentadas con nudo: anudar, nudoso, anudado, desanudar
@@ -3460,7 +3460,7 @@ La chaqueta olía / al jabón con el que / la habían lavado.
 El sobre de papel / tenía una mancha / en la esquina superior.
 La monitora pidió / que dejáramos las mochilas / junto a la entrada.
 El pan aún estaba / lo bastante caliente para / derretir la mantequilla.
-La maceta se inclinó / hacia el lado que / recibía más luz.
+La planta se inclinó / hacia el lado que / recibía más luz.
 Solo faltaba / recoger las tazas que / seguían en el patio.
 La campanilla tintineó / cuando alguien empujó / la puerta de la tienda.
 El pincel fino servía / para dibujar las rayas / del borde.
@@ -3511,8 +3511,8 @@ Fruta cítrica de cáscara gruesa y sabor normalmente ácido. | limón | limon, 
 Fruta de piel aterciopelada y hueso grande. | melocotón | melocoton, melokotón, melócotón
 Sensación que se percibe al probar un alimento. | sabor | savor, sábor, zabor
 Líquido espeso y dulce que elaboran las abejas. | miel | miél, mielh, miell
-Ingrediente aromático de sabor dulce que se obtiene de una orquídea. | vainilla | bainilla, vainiya, vainílla
-Pan pequeño con forma de media luna y capas de masa. | cruasán | cruasan, cruazán, cruasam
+Ingrediente aromático que se obtiene del fruto de una orquídea. | vainilla | bainilla, vainiya, vainílla
+Bollo de masa hojaldrada que suele tener forma de media luna. | cruasán | cruasan, cruazán, cruasam
 Recipiente donde se ponen flores cortadas. | florero | floréro, florrero, floreroz
 Abertura en una pared que deja pasar la luz. | ventana | bentana, ventána, ventanna
 Abertura entre dos piezas por la que apenas pasa la luz. | resquicio | resquisio, resquizio, resquício
@@ -3534,7 +3534,7 @@ Gotas de agua que se forman sobre la hierba durante la noche. | rocío | rocio, 
 Capa de hielo cristalino que se forma sobre superficies frías. | escarcha | hescarcha, escárcha, ezcarcha
 Periodo en que apenas llueve y falta agua. | sequía | sequia, cequía, sequíha
 Tiempo en el que una tienda deja de atender al público a mediodía. | receso | reseso, recezo, recéso
-Rastro luminoso que aparece de noche al entrar un fragmento de roca en la atmósfera. | meteoro | metéoro, metheoro, metioro
+Fenómeno luminoso que se produce cuando un pequeño fragmento de roca entra en la atmósfera. | meteoro | metéoro, metheoro, metioro
 Conjunto de estrellas que se reconoce por la figura que parece dibujar en el cielo. | constelación | constelacion, constelasión, comstelación
 Objeto que gira en órbita alrededor de un planeta. | satélite | satelite, sátelite, zatélite
 Línea aparente donde parecen juntarse la tierra o el mar y el cielo. | horizonte | orizonte, horisonte, horízonte
@@ -3546,7 +3546,7 @@ Terreno rodeado de agua por todos lados. | isla | hísla, ísla, izla
 Elevación natural del terreno de menor altura que una montaña. | colina | kolina, colína, collina
 Grieta grande y profunda abierta en el terreno. | barranco | varranco, baranco, barránco
 Corriente de aire suave que se nota al aire libre. | brisa | briza, brísa, vrisa
-Mamífero marino muy grande que respira por un orificio en el lomo. | ballena | bayena, vallena, balléna
+Mamífero marino muy grande que respira por uno o dos orificios en la parte superior de la cabeza. | ballena | bayena, vallena, balléna
 Pez marino de cuerpo aplanado con dos ojos del mismo lado. | lenguado | lenguádo, lengguado, lenguáo
 Ave que suele construir nidos de barro bajo los aleros y vuelve en primavera. | golondrina | golondrrina, golondrína, golondina
 Insecto que produce luz en la parte posterior del cuerpo. | luciérnaga | luciernaga, lusiérnaga, luciérnagga
@@ -3558,7 +3558,7 @@ Ave nocturna de ojos grandes con penachos en la cabeza en varias especies. | bú
 Animal que pone huevos para reproducirse. | ovíparo | obíparo, oviparo, hovíparo
 Persona que dirige una orquesta con una batuta. | director | direcctor, diréctor, diretcor
 Quien repara y ajusta relojes. | relojero | relogero, relogjero, relojéro
-Quien cultiva abejas para obtener miel. | apicultor | hapicultor, apicúltor, apiculltor
+Quien cría abejas para obtener miel. | apicultor | hapicultor, apicúltor, apiculltor
 Persona que hace prendas de vestir a medida. | sastre | saztre, sástre, sasstre
 Profesional que proyecta edificios. | arquitecto | arqitecto, arquitécto, arkitecto
 Quien redacta noticias para un medio de comunicación. | periodista | perriodista, periodizta, periódista
@@ -3586,7 +3586,7 @@ Conjunto de músicos que tocan bajo la dirección de una persona. | orquesta | o
 Manera de caminar sin hacer ruido apoyando solo la parte delantera del pie. | puntillas | puntiyas, puntíllas, puntilas
 Movimiento de vuelta alrededor de un punto. | giro | jiro, guiro, gíro
 Persona que hace el camino al lado de otra. | acompañante | hacompañante, acompáñante, acompañamte
-Zona por la que circulan a pie los peatones junto a una calle. | acera | asera, azera, acéra
+Franja al borde de una calle destinada a los peatones. | acera | asera, azera, acéra
 Figura de tres lados y tres ángulos. | triángulo | triangulo, triánggulo, triangúlo
 Línea curva cerrada cuyos puntos están a la misma distancia del centro. | circunferencia | sircunferencia, circunferensia, circunferéncia
 Superficie plana delimitada por una circunferencia. | círculo | circulo, sírculo, circuló

@@ -54,7 +54,7 @@ versehentlich, unbeabsichtigt
 gemeinsam, zusammen
 geruchlos, geruchsfrei
 reden, sprechen
-kleingeld, münzgeld
+Kleingeld, Münzgeld
 antworten, erwidern, entgegnen
 erzählen, berichten
 loben, rühmen
@@ -63,11 +63,11 @@ erklären, erläutern
 überlegen, nachdenken, nachsinnen
 nachforschen, recherchieren
 einwickeln, umhüllen
-kiesel, kieselstein
+Kiesel, Kieselstein
 anschauen, ansehen, betrachten
 versuchen, probieren
 prüfen, überprüfen, kontrollieren
-putzmittel, reinigungsmittel
+Putzmittel, Reinigungsmittel
 schätzen, überschlagen
 auswählen, aussuchen
 entscheiden, beschließen
@@ -98,53 +98,53 @@ fegen, kehren
 klingeln, läuten
 frieren, frösteln
 nennen, benennen
-werkzeug, arbeitsgerät
-anfang, beginn, auftakt
-ende, schluss, abschluss
-antwort, erwiderung
-gespräch, unterhaltung
-rat, ratschlag, tipp
-hilfe, beistand, unterstützung
-fehlgriff, fehlentscheidung
-ergebnis, resultat
-auswahl, auslese
-beispiel, muster
-möglichkeit, option
-gefahr, risiko
-grund, ursache
-idee, einfall
-ziel, absicht
-probe, test
-erlaubnis, genehmigung
-vorschlag, anregung
-nachricht, mitteilung
-abstand, distanz, entfernung
-tempo, geschwindigkeit
-menge, quantität
-abschnitt, teilstück
-krach, lärm, radau
-mundharmonika, mundorgel
-bürgersteig, gehweg, trottoir
-rolltreppe, fahrtreppe
-fahrstuhl, aufzug, lift
-briefumschlag, kuvert
-pappschachtel, pappkarton
-kleiderschrank, garderobenschrank
-sofa, couch
-bettdecke, zudecke
-kopfkissen, kopfpolster
-rotkohl, rotkraut, blaukraut
-geldbörse, portemonnaie, geldbeutel
-fahrrad, rad, velo
-möhre, karotte
-kartoffel, erdapfel
-apfelsine, orange
-blumenkohl, karfiol
-meerrettich, kren
-quark, topfen
-sahne, rahm
-brötchen, semmel, schrippe
-hackfleisch, faschiertes
+Werkzeug, Arbeitsgerät
+Anfang, Beginn, Auftakt
+Ende, Schluss, Abschluss
+Antwort, Erwiderung
+Gespräch, Unterhaltung
+Rat, Ratschlag, Tipp
+Hilfe, Beistand, Unterstützung
+Fehlgriff, Fehlentscheidung
+Ergebnis, Resultat
+Auswahl, Auslese
+Beispiel, Muster
+Möglichkeit, Option
+Gefahr, Risiko
+Grund, Ursache
+Idee, Einfall
+Ziel, Absicht
+Probe, Test
+Erlaubnis, Genehmigung
+Vorschlag, Anregung
+Nachricht, Mitteilung
+Abstand, Distanz, Entfernung
+Tempo, Geschwindigkeit
+Menge, Quantität
+Abschnitt, Teilstück
+Krach, Lärm, Radau
+Mundharmonika, Mundorgel
+Bürgersteig, Gehweg, Trottoir
+Rolltreppe, Fahrtreppe
+Fahrstuhl, Aufzug, Lift
+Briefumschlag, Kuvert
+Pappschachtel, Pappkarton
+Kleiderschrank, Garderobenschrank
+Sofa, Couch
+Bettdecke, Zudecke
+Kopfkissen, Kopfpolster
+Rotkohl, Rotkraut, Blaukraut
+Geldbörse, Portemonnaie, Geldbeutel
+Fahrrad, Rad, Velo
+Möhre, Karotte
+Kartoffel, Erdapfel
+Apfelsine, Orange
+Blumenkohl, Karfiol
+Meerrettich, Kren
+Quark, Topfen
+Sahne, Rahm
+Brötchen, Semmel, Schrippe
+Hackfleisch, Faschiertes
 reserviert, zurückhaltend
 großzügig, freigebig
 aufmachen, öffnen

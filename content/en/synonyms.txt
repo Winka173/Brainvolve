@@ -49,7 +49,7 @@ behave, act
 belongings, possessions
 bend, curve
 beverage, refreshment
-blade, leaflet
+blade, leaf blade
 blemish, flaw
 blend, mix
 blossom, flower
@@ -68,7 +68,7 @@ cabin, hut
 cafeteria, canteen
 cajole, coax
 calculate, compute
-cancel, calloff
+cancel, call off
 candid, frank
 carpet, rug
 casual, informal
@@ -101,7 +101,7 @@ comprise, encompass
 concentrate, focus
 concern, worry
 concur, agree
-confident, selfassured
+confident, self-assured
 confine, restrict
 confirm, verify
 confuse, puzzle
@@ -137,7 +137,7 @@ dazzle, impress
 debris, rubble
 deceive, mislead
 decent, respectable
-deck, terrace
+deck, platform
 deduce, infer
 defer, postpone
 deform, distort

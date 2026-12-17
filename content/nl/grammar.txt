@@ -42,18 +42,18 @@ Die rood jas zit heerlijk. | Die rode jas zit heerlijk. | Die rode jas zitten he
 Het nieuw station heeft vier sporen. | Het nieuwe station heeft vier sporen. | De nieuwe station heeft vier sporen., Het nieuwe station hebben vier sporen., Het nieuwe station heeft vijf sporen.
 De leeg dozen staan in de gang. | De lege dozen staan in de gang. | De lege dozen staat in de gang., De legen dozen staan in de gang., De volle dozen staan in de gang.
 Een grote raam geeft veel licht. | Een groot raam geeft veel licht. | Een groot raam geven veel licht., Een groot raam geeft vele licht., Een groot raam geeft weinig licht.
-Ik hoorde het zacht gefluit van een vogel. | Ik hoorde het zachte gefluit van een vogel. | Ik hoorde de zachte gefluit van een vogel., Ik hoorden het zachte gefluit van een vogel., Ik hoorde het zachte gefluit van een buur.
+Het kapot raam liet tocht door. | Het kapotte raam liet tocht door. | De kapotte raam liet tocht door., Het kapotte raam lieten tocht door., Het kapotte raam liet regen door.
 We namen een korte pad door het bos. | We namen een kort pad door het bos. | We nam een kort pad door het bos., We namen een kort pad door de bos., We namen een lang pad door het bos.
 De smal straat loopt langs de gracht. | De smalle straat loopt langs de gracht. | De smalle straat lopen langs de gracht., Het smalle straat loopt langs de gracht., De smalle straat loopt langs het park.
 Hij houdt van vers aardbeien. | Hij houdt van verse aardbeien. | Hij houden van verse aardbeien., Hij houdt van versen aardbeien., Hij houdt van verse frambozen.
-Ze droeg een dikke vest. | Ze droeg een dik vest. | Ze droegen een dikke vest., Ze droeg een dikken vest., Ze droeg een dun vest.
+Ze droeg een zware horloge. | Ze droeg een zwaar horloge. | Ze droegen een zwaar horloge., Ze droeg een zwaars horloge., Ze droeg een licht horloge.
 Het klein bootje ligt aan de steiger. | Het kleine bootje ligt aan de steiger. | De kleine bootje ligt aan de steiger., Het kleine bootje liggen aan de steiger., Het kleine bootje ligt aan de oever.
 We blijven binnen omdat regent het hard. | We blijven binnen omdat het hard regent. | We blijven binnen omdat het hard regen., We blijven binnen omdat hard regent het., We blijven binnen omdat het hard waait.
 Ik weet dat dicht de winkel is. | Ik weet dat de winkel dicht is. | Ik weet dat de winkel dicht zijn., Ik weten dat de winkel dicht is., Ik weet dat de winkel open is.
 Ze vraagt of hier stopt de trein. | Ze vraagt of de trein hier stopt. | Ze vraagt of de trein hier stoppen., Ze vraagt of de treinen hier stoppen., Ze vraagt of de bus hier stopt.
 Hij hoopt dat komt vandaag het pakket. | Hij hoopt dat het pakket vandaag komt. | Hij hoopt dat vandaag komt het pakket., Hij hopen dat het pakket vandaag komt., Hij hoopt dat het pakket morgen komt.
 We eten zodra klaar de soep is. | We eten zodra de soep klaar is. | We eten zodra zijn de soep klaar., We eet zodra de soep klaar is., We eten zodra het brood klaar is.
-Ik blijf hier totdat de lift terug komen. | Ik blijf hier totdat de lift terugkomt. | Ik blijf hier totdat terugkomt de lift., Ik blijven hier totdat de lift terugkomt., Ik blijf hier totdat de bus terugkomt.
+Ik wacht hier totdat de lift weer open gaan. | Ik wacht hier totdat de lift weer opengaat. | Ik wacht hier totdat de lift weer opengaan., Ik wachten hier totdat de lift weer opengaat., Ik wacht hier totdat de lift weer dichtgaat.
 Ze fietst om omdat openstaat de brug. | Ze fietst om omdat de brug openstaat. | Ze fietst om omdat open de brug staat., Ze fietst om omdat de brug openstaan., Ze loopt om omdat de brug openstaat.
 Ik lees verder terwijl het water al kook. | Ik lees verder terwijl het water al kookt. | Ik lees verder terwijl al kookt het water., Ik lees verder terwijl het water al koken., Ik lees verder terwijl het water al afkoelt.
 Ze doet het raam dicht voordat weg ze gaat. | Ze doet het raam dicht voordat ze weggaat. | Ze doet het raam dicht voordat weggaat ze., Ze doet het raam dicht voordat ze weggaan., Ze doet het raam open voordat ze weggaat.
@@ -91,7 +91,7 @@ De bloem die op tafel stonden is geel. | De bloem die op tafel stond is geel. | 
 Wil je de dozen even optilt? | Wil je de dozen even optillen? | Wil je de dozen even opgetild?, Wil je het dozen even optillen?, Wil je de dozen even neerzetten?
 Ik kan het bord vanaf hier niet leest. | Ik kan het bord vanaf hier niet lezen. | Ik kan het bord vanaf hier niet lees., Ik kan de bord vanaf hier niet lezen., Ik kan het bord vanaf hier lezen.
 We mogen de ramen openzet. | We mogen de ramen openzetten. | We mogen de ramen opengezet., We mag de ramen openzetten., We mogen de ramen dichtdoen.
-De bewoners moeten de afvalbak buiten zet. | De bewoners moeten de afvalbak buiten zetten. | De bewoners moet de afvalbak buiten zetten., De bewoners moeten het afvalbak buiten zetten., De bewoners moeten de afvalbak binnen zetten.
+De bewoners moeten de afvalbak buiten zet. | De bewoners moeten de afvalbak buitenzetten. | De bewoners moet de afvalbak buitenzetten., De bewoners moeten het afvalbak buitenzetten., De bewoners moeten de afvalbak binnenzetten.
 Wil jij deze tas even vasthoudt? | Wil jij deze tas even vasthouden? | Wil jij deze tas even vastgehouden?, Wil jij dit tas even vasthouden?, Wil jij deze tas even neerzetten?
 Je moet de soep nog even roert. | Je moet de soep nog even roeren. | Je moet de soep nog even geroerd., Je moet het soep nog even roeren., Je moet de soep nog even opwarmen.
 Hij wil morgen langer slaapt. | Hij wil morgen langer slapen. | Hij wil morgen langer geslapen., Hij willen morgen langer slapen., Hij wil morgen korter slapen.

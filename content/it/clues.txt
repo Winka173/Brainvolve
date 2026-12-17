@@ -36,7 +36,7 @@ Lo scaffale era ingombrante e occupava quasi tutto il corridoio. Che cosa signif
 La lamiera era duttile e riuscivano a piegarla in forme diverse senza romperla. Che cosa significa duttile? | facile da modellare | difficile da lucidare, soggetta alla ruggine, pesante da spostare
 La maniglia era allentata e si muoveva a ogni tocco perché le viti non erano ben strette. Che cosa significa allentata? | fissata male | troppo calda, appena sostituita, coperta di vernice
 Il vetro era appannato e vedevamo solo sagome indistinte dietro le goccioline. Che cosa significa appannato? | velato da minuscole gocce d'acqua | rotto in più punti, verniciato di bianco, coperto da una tenda
-Il tessuto era variopinto e aveva strisce rosse gialle verdi e azzurre. Che cosa significa variopinto? | di molti colori | a tinta unita, ricamato a mano, tinto di recente
+Il tessuto era variopinto e aveva strisce rosse, gialle, verdi e azzurre. Che cosa significa variopinto? | di molti colori | a tinta unita, ricamato a mano, tinto di recente
 Il cuscino era soffice e la testa ci affondava senza incontrare resistenza. Che cosa significa soffice? | morbido e cedevole | duro e compatto, umido e freddo, piatto e lungo
 La luce era intermittente e si accendeva e si spegneva a intervalli. Che cosa significa intermittente? | che si interrompe e riprende | che aumenta senza fermarsi, che cambia colore, che illumina solo dall'alto
 Il ronzio era incessante e non smise neanche per un istante durante la riunione. Che cosa significa incessante? | senza interruzione | sempre più debole, quasi impercettibile, limitato a pochi secondi
@@ -45,7 +45,7 @@ Il movimento era impercettibile e a occhio nudo sembrava che l'ago stesse fermo.
 La salita era impervia e tra i sassi e le radici non c'era un passo facile. Che cosa significa impervia? | difficile da percorrere | breve e pianeggiante, protetta dal vento, ben segnalata
 La sosta è stata prolungata. Invece di dieci minuti siamo rimasti fermi quasi un'ora. Che cosa significa prolungata? | fatta durare più a lungo | annullata all'ultimo, decisa sul momento, spostata al giorno dopo
 Il guasto era ricorrente e si ripresentava ogni volta che accendevamo la lampada. Che cosa significa ricorrente? | che torna a presentarsi | che capita una volta sola, che si risolve da sé, che dipende dal clima
-Il rinvio era provvisorio e l'organizzatrice avrebbe comunicato la data definitiva il giorno dopo. Che cosa significa provvisorio? | valido solo per il momento | impossibile da cambiare, deciso da un'altra persona, senza effetti sul programma
+La data era provvisoria e l'organizzatrice avrebbe comunicato quella definitiva il giorno dopo. Che cosa significa provvisoria? | valida solo per il momento | impossibile da cambiare, decisa da un'altra persona, senza effetti sul programma
 La scadenza era imminente e mancavano appena dieci minuti alla chiusura delle iscrizioni. Che cosa significa imminente? | sul punto di arrivare | ormai superata, ancora lontana, rinviata
 Il tuo arrivo era inatteso e nessuno sapeva che saresti venuto quel pomeriggio. Che cosa significa inatteso? | non previsto | molto tardivo, atteso da settimane, rinviato due volte
 Ho esitato prima di rispondere e ho lasciato passare qualche secondo per scegliere le parole. Che cosa significa esitato? | indugiato per incertezza | risposto con decisione, interrotto per sbaglio, dimenticato la domanda
@@ -59,7 +59,7 @@ Ha srotolato il tappeto finché era disteso per terra da un capo all'altro. Che 
 Ha setacciato la farina passandola attraverso una rete sottile per eliminare i grumi. Che cosa significa setacciato? | filtrato con una rete | sbattuto con la frusta, mischiato con acqua, scaldato in un tegame
 Ha sciacquato i bicchieri sotto l'acqua corrente finché non è rimasta più schiuma. Che cosa significa sciacquato? | passato in acqua per togliere residui | asciugato con un panno, insaponato con cura, lucidato con la cera
 Ha avvolto il vaso nella carta piegandola tutt'intorno prima di metterlo nella scatola. Che cosa significa avvolto? | circondato con un involucro | appoggiato su un bordo, riempito fino all'orlo, svuotato con cura
-Ha incastrato i due pezzi spingendoli finché i bordi hanno combaciato. Che cosa significa incastrato? | unito facendo combaciare le parti | separato con una leva, verniciato uno per volta, accorciato della stessa misura
+Ha incastrato i due pezzi spingendoli finché la linguetta di uno è entrata nella fessura dell'altro. Che cosa significa incastrato? | unito inserendo una parte nell'altra | separato con una leva, verniciato uno per volta, accorciato della stessa misura
 Ha scartato la bozza e ha deciso di partire da capo senza usarne una riga. Che cosa significa scartato? | escluso perché non adatto | conservato per intero, riletto con attenzione, approvato senza modifiche
 Ha riposto il quaderno sullo scaffale dopo averlo usato. Che cosa significa riposto? | messo al proprio posto | prestato a qualcuno, aperto a metà, portato con sé
 Ha appiattito la pasta con il mattarello fino a renderla bassa e uniforme. Che cosa significa appiattito? | reso piatto | reso più gonfio, diviso in cubetti, lasciato lievitare
@@ -103,7 +103,7 @@ Sulla ricevuta c'era una discrepanza. Il prezzo stampato era diverso da quello e
 Per raggiungere il rifugio abbiamo seguito un itinerario che passava per tre piccoli borghi. Che cosa significa itinerario? | percorso da seguire | luogo di riposo, mezzo di trasporto, punto di partenza
 Dopo il ponte abbiamo preso una diramazione che si staccava dalla strada principale verso il lago. Che cosa significa diramazione? | via che si stacca da un percorso principale | curva cieca sulla strada principale, ponte sopra un torrente, piazza dove finiscono tutte le vie
 Al mercato il banco all'estremità era l'ultimo della fila. Che cosa significa estremità? | punto finale | punto centrale, lato più largo, parte più alta
-La casa era adiacente alla scuola e condivideva con essa una parete. Che cosa significa adiacente? | direttamente a fianco | sullo stesso piano, dalla parte opposta della città, di fronte a distanza
+La casa era adiacente alla scuola e condivideva con essa una parete. Che cosa significa adiacente? | proprio accanto | sullo stesso piano, dalla parte opposta della città, di fronte a distanza
 Tra i due appuntamenti c'era un intervallo di mezz'ora durante il quale ho fatto una passeggiata. Che cosa significa intervallo? | tempo che separa due eventi | ritardo dovuto al traffico, orario del secondo evento, durata del primo appuntamento
 Il dislivello era di quattrocento metri. Il paese era a quota seicento e il rifugio a quota mille. Che cosa significa dislivello? | differenza di altezza | lunghezza del sentiero, pendenza media, larghezza della valle
 All'imbocco della galleria ci siamo fermati prima di entrare. Che cosa significa imbocco? | punto in cui si entra | punto al centro del percorso, distanza tra due uscite, punto più alto del soffitto

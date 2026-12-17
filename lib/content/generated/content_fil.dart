@@ -4,7 +4,7 @@ const contentFil = <String, String>{
   'analogies': r'''
 aso : tuta :: pusa : ? | kuting | bulo, biik, sisiw
 kalabaw : bulo :: baboy : ? | biik | kuting, tuta, sisiw
-gitara : kinakalabit ang kuwerdas :: biyolin : ? | hinihila ang arko sa mga kuwerdas | hinihipan sa isang dulo, pinapalo ng pamalo, inaalog para tumunog
+gitara : kinakalabit ang kuwerdas :: biyolin : ? | ikinikiskis ang arko sa mga kuwerdas | hinihipan sa isang dulo, pinapalo ng pamalo, inaalog para tumunog
 manok : manukan :: kabayo : ? | kuwadra | palaisdaan, silid-aklatan, pantalan
 gatas : baka :: balahibo para sa lana : ? | tupa | kalapati, kuhol, pagong
 bubuyog : pulot :: gagamba : ? | sapot | pugad na putik, tumpok ng dahon, balat na may tinik
@@ -25,7 +25,7 @@ tinapay : panaderya :: gamot : ? | botika | talyer, bodega ng gulay, palaruan
 gunting : paggupit :: pambura : ? | pagbura | pagtupi, pagpinta, pagtahi
 sandok : pagsandok :: salaan : ? | pagsala | pagprito, paghiwa, pagbati
 pala : paghukay :: walis : ? | pagwawalis | pagpupunas, pagtatali, pagdidilig
-kudkuran : pagkayod :: pigaang pangkatas : ? | pagpiga | pagpapakulo, paghahalo, pagbabalat
+kudkuran : pagkayod :: pigaang pangprutas : ? | pagpiga | pagpapakulo, paghahalo, pagbabalat
 plantsa : pagtanggal ng gusot :: bentilador : ? | pagpapahangin | pagpapatamis, pagpapatigas, pagpapaalat
 termometro : temperatura :: timbangan : ? | bigat | haba, oras, bilis
 kompas : direksiyon :: orasan : ? | oras | temperatura, lalim, bigat
@@ -36,11 +36,11 @@ sinturon : hebilya :: sapatos na de-tali : ? | sintas | sipit ng damit, kandado,
 gunting : dalawang talim :: bisikleta : ? | dalawang gulong | dalawang hagdanan, dalawang bintana, dalawang susi
 susi : kandado :: pambukas ng lata : ? | lata | supot na tela, tubong goma, palayok
 aklat : pahina :: hagdan : ? | baitang | laylayan, sakong, hawakan
-kapote : ulan :: salamin sa araw : ? | silaw | hamog sa damo, batong nasa daan, alon sa dagat
+kapote : ulan :: salaming pang-araw : ? | silaw | hamog sa damo, batong nasa daan, alon sa dagat
 istante : aklat :: sabitan : ? | amerikana | sabaw, hamog, liwanag
 pitaka : pera :: kamalig : ? | ani | putik, disenyo, yelo
-bote : nakasara sa tansan :: sobre : ? | nakasara sa pandikit | nakatupi sa aparador, nakatali sa poste, nakasabit sa pako
-lapis : grapito :: kandila : ? | pagkit | sintas, tansan, bulaklak
+bote : tinatakpan ng tansan :: sobre : ? | sineselyuhan ng pandikit | nakatupi sa aparador, nakatali sa poste, nakasabit sa pako
+lapis : grapito :: kandila : ? | waks | sintas, tansan, bulaklak
 pamaypay na anahaw : dahon :: palayok : ? | luwad | tela, goma, karton
 panadero : panaderya :: barbero : ? | barberya | palaisdaan, sinehan, palayan
 mekaniko : nagkukumpuni ng sasakyan :: mananahi : ? | nagtatahi ng damit | nagtuturo ng sayaw, naggugupit ng buhok, nagtitinda ng isda
@@ -49,7 +49,7 @@ pintor : pinta :: eskultor : ? | eskultura | resibo, biskwit, tiket
 tsuper : sasakyang panlupa :: piloto : ? | sasakyang panghimpapawid | bangkang de-sagwan, bisikleta, kariton
 arkitekto : plano ng gusali :: kartograpo : ? | mapa | resipe, liham, kuwento
 dentista : ngipin :: barbero : ? | buhok | balat ng saging, sahig, gulong
-plomero : tubo :: elektrisyan : ? | kawad | pamunas, sinulid, panukat na tasa
+plomero : tubo :: elektrisista : ? | kawad | pamunas, sinulid, panukat na tasa
 panadero : pugon :: hardinero : ? | kalaykay | makinilya, takure, karayom sa pananahi
 magsasaka : palay :: mangingisda : ? | isda | luwad, tanso, kawayan
 luwad : palayok :: dahon ng pandan : ? | banig | salamin, kalderong bakal, takure
@@ -83,7 +83,7 @@ ligo : paliguan :: laro : ? | palaruan | hugasan, hagdanan, lutuan
 linis : maglinis :: tahi : ? | magtahi | gumupit, magbihis, tumayo
 ulan : maulan :: hangin : ? | mahangin | maulap, maalinsangan, mahalumigmig
 bubong : ibabaw ng bahay :: pundasyon : ? | ilalim ng bahay | bungad ng bintana, gitna ng pinto, kisame ng kuwarto
-metro : haba :: litro : ? | dami ng likido | bilis, temperatura, direksiyon
+metro : haba :: litro : ? | bolyum | bilis, temperatura, direksiyon
 kilogramo : isang libong gramo :: kilometro : ? | isang libong metro | isang daang metro, sampung metro, isang milyong metro
 minuto : animnapung segundo :: oras : ? | animnapung minuto | anim na minuto, sandaang minuto, labindalawang minuto
 isang linggo : pitong araw :: isang taon : ? | labindalawang buwan | apat na buwan, walong buwan, sampung buwan
@@ -109,7 +109,7 @@ nagugutom : kumain :: nauuhaw : ? | uminom | maupo, tumakbo, magsuklay
 ngiti : tuwa :: pagsimangot : ? | pagkayamot | pananabik, pagkagiliw, kapanatagan
 tahimik : payapa :: masaya : ? | maligaya | maingay, maluwag, pagal
 mabilis : matulin :: mabagal : ? | makupad | antukin, balisa, matipid
-kapitbahay : katabi ng bahay :: kaklase : ? | kasama sa klase | kasama sa bus, katabi sa palengke, kapatid sa ama
+kapitbahay : nakatira sa kalapit na bahay :: kaklase : ? | kasama sa klase | kasama sa bus, katabi sa palengke, kapatid sa ama
 larawang kuha ng litratista : kamera :: liham na sulat-kamay : ? | panulat | kaldero, busina, pihitan
 kurtina : bintana :: punda : ? | unan | aparador, sahig, salamin
 ''',
@@ -154,7 +154,6 @@ bukang-liwayway, takipsilim
 araw, gabi
 umaga, hapon
 tanghali, hatinggabi
-maaga, atrasado
 kahapon, bukas
 nakaraan, hinaharap
 noon, ngayon
@@ -196,7 +195,6 @@ hayag, lihim
 tiyak, alanganin
 payak, masalimuot
 organisado, magulo
-maingay, matahimik
 pareho, magkaiba
 kalakasan, kahinaan
 magkakabit, magkakahiwalay
@@ -205,7 +203,7 @@ sobra, kulang
 marami, kaunti
 masagana, salat
 taos-puso, pakitang-tao
-kapaki-pakinabang, walang-silbi
+kapaki-pakinabang, walang silbi
 permanente, pansamantala
 matatag, mabuway
 mura, mahal
@@ -411,29 +409,24 @@ Hinila ni Berto *papalapit ang kariton patungo sa kaniya.
 Inilabas *palabas ni Nilo ang aso mula sa garahe.
 Ipinasok *paloob ni Ines ang payong sa supot.
 Itinaas ni Nora *pataas ang kamay niya.
-Ibinaba ni Rene *pababa ang rolyo ng kurtina.
-Itinuro ni Gina ang *kinalalagyang lokasyon ng gusali.
+Ibinaba ni Rene *pababa ang kurtina.
 Yumuko si Norma *pababa para pulutin ang barya.
 Muling binasa *ulit ni Inay ang mensahe.
-Sinuri ni Mel ang bawat *indibidwal na resibo.
-Pinagsama ni Roy ang dalawang *magkahiwalay na pila.
+Sinuri ni Mel nang isa-isa ang mga resibo *paisahan.
 Sa likod ng bahay talaga nakatira *doon ang pusa.
 Sa oras na ito ay nag-eehersisyo *ngayon ang grupo.
 Sa kasalukuyan ay sarado *ngayon ang tulay.
 Ipinagdiwang ni Alex ang kaarawan niya kahapon *noon.
 Bawat bisita ay may kani-kaniyang *sariling sipi.
-Nagbigay si Ernesto ng *paunang babala bago tumaas ang tubig.
-Si Elsa mismo ang *personal na nagbukas ng garapon.
+Si Elsa mismo ang *siyang nagbukas ng garapon.
 Inuna *muna ni Cita ang pagsasaing bago maghugas.
 Tanging si Lita *lang ang may susi sa kabinet.
-Saktong alas-otso *mismo nang magsimula ang pulong.
+Nagsimula ang pulong nang saktong alas-otso *mismo.
 Sandali lang *lamang kaming mauupo sa labas.
 Saglit *lamang lang kaming huminto sa kanto.
-Sinagot *agad ni Nora ang tawag pagkaring na pagkaring.
+Agad na sinagot ni Nora ang tawag *kaagad nang tumunog ang telepono.
 Biglang namatay *bigla ang ilaw sa kusina.
-Pinuno niya ang baso hanggang *mismong labi.
-Bagong pitas ang *sariwang santol na kinain namin.
-Ang tubig sa balon ay walang *anumang amoy.
+Kapipitas *lamang lang sa santol na kinain namin.
 Marahil ay nasa bahay na *siguro ang mga bisita.
 Parang *tila bumigat ang bag matapos mabasa.
 Magkapareho *pareho ang apelyido ng magkapatid.
@@ -443,18 +436,16 @@ Bawat alagang pusa ay may kani-kaniyang *sariling mangkok.
 Ipinamahagi sa bawat tindera ang kani-kanilang *sariling supot.
 Isa-isang *paisahang binuksan ni Rose ang mga bintana.
 Saktong isandaang piso ang *eksaktong bayad namin.
-Ibinigay ni Dina ang *natitirang balanse sa tindera.
+Isinara *pasara ni Dina ang kaha ng tindera.
 Magkasinglapad *pareho ang dalawang sapin sa mesa.
 Magkasinghaba *pareho ang dalawang piraso ng pisi.
 Magkasinglaki *pareho ang dalawang kaldero sa istante.
 Magkamukha *pareho ang dalawang selyong idinikit ni Nilo.
 Nagtipon *sama-sama ang mga tindera sa isang mesa.
-Bagong gawa ang *bagong tulay sa baryo.
 Nakita namin ang *buong kabuuan ng disenyo.
 Pinalamig *muna ni Lorna ang sabaw bago iyon ininom.
 Binuksan ni Bert ang bintana upang makapasok *paloob ang hangin.
 Kaunting asin lang *lamang ang kailangan sa sabaw.
-Pinagsama *sabay ni Minda ang dalawang timpla.
 Tumulo ang tubig *pababa mula sa bubong.
 Umangat *pataas ang talukap ng mata nang magising siya.
 Lumubog *pababa sa tubig ang batong inihulog niya.
@@ -474,16 +465,13 @@ Inuna *muna ni Lina ang pagwawalis bago magpunas.
 Tanging ang pangkat ninyo *lang ang pinayagang pumasok.
 Sinulid at karayom lang *lamang ang kailangan.
 Iisa lang *lamang ang natirang tasa sa mesa.
-Walang *anumang laman ang supot na iniabot sa kaniya.
 Sa mismong sandaling ito ay bumubuhos *ngayon ang ulan.
-Tapat *mismo ng hagdan ang puwesto ni Mina.
+Nasa mismong tapat ng hagdan *mismo ang puwesto ni Mina.
 Lumabas si Nora *palabas upang magwalis ng bakuran.
 Noong nakaraang Lunes *noon kami huling nagkita.
-Sa susunod na Sabado *pa gaganapin ang ensayo.
 Agad kaming pumasok *kaagad pagkatila ng ulan.
-Itinala niya ang *kabuuang total ng gastos sa pagkain.
-Dito *mismo sa palaruan kami unang nagkakilala.
-May guhit ang bawat *indibidwal na gilid ng kahon.
+Itinala niya ang *buong kabuuan ng gastos sa pagkain.
+May guhit sa bawat *isang gilid ng kahon.
 Kaninang umaga ay nagdilig si Lolo *kanina.
 Una *muna naming tiningnan ang loob ng kahon.
 Sinukat *muna namin ang pinto bago bumili ng kurtina.
@@ -506,8 +494,7 @@ Tuyo na *ngayon ang sampay ngayong hapon.
 Talagang *sadyang napakalakas ng ulan kagabi.
 Handa na *ngayon ang meryenda sa kasalukuyan.
 Pansamantalang isinara *muna ang lagusan habang nagkukumpuni.
-Nasa ilalim *mismo ng kama ang pares ng tsinelas.
-Walang *kahit anumang laman ang pitsel sa kusina.
+Naubos *lahat ang tubig sa pitsel sa kusina.
 ''',
   'categories': r'''
 prutas | mangga | talong, upo, sibuyas
@@ -523,7 +510,7 @@ pampalasa na nagbibigay ng alat | patis | suka, pulot, harina ng bigas
 uri ng sitrus | dalandan | papaya, bayabas, atis
 halamang-ugat na nakakain | kamote | okra, ampalaya, sitaw
 isda | bangus | tahong, hipon, pusit
-kabibeng pahaba at madilim ang kulay | tahong | alimasag, pusit, dilis
+lamang-dagat na may pahaba at madilim na kabibe | tahong | alimasag, pusit, dilis
 pagkaing may palamang nakabalot sa manipis na balat | lumpia | lugaw, inihaw na mais, pinakuluang itlog
 sangkap na kulay kahel ang laman | karot | labanos, repolyo, bawang
 uri ng bigas na karaniwang ginagamit sa suman | malagkit | munggo, pinipig, dawa
@@ -537,7 +524,7 @@ hayop na may paikot na kabibe sa likod | suso | palaka, butiki, tipaklong
 insektong gumagawa ng pulot | bubuyog | langaw, salagubang, anay
 hayop na may tuka at balahibo na hindi nakalilipad | abestrus | kalapati, maya, lawin
 halamang may tinik na naiipunan ng tubig sa katawan | kaktus | pako, pandan, damong-dagat
-prutas na tumutubo nang kumpol sa isang piling | saging | santol, makopa, kamatsile
+prutas na magkakadikit ang mga bunga sa bawat piling | saging | santol, makopa, kamatsile
 halamang may hungkag na tangkay na madalas gawing bakod | kawayan | bayabas, gumamela, kamote
 halamang namumulaklak at may dahong lumulutang sa tubig | liryo ng tubig | sampagita, mirasol, santan
 pagbabago ng tubig tungo sa yelo | pagyeyelo | pagkulo, pagsingaw, pagkatunaw
@@ -553,7 +540,7 @@ yunit ng tagal | segundo | kilometro, mililitro, kilo
 bagay na umaakit ng bakal | magnet | goma, karton, kahoy
 materyal na malambot bago ihurno bilang palayok | luwad | marmol, tanso, salamin
 panukat ng temperatura | termometro | orasan, kompas, timbangan
-gamit na panggupit ng papel | gunting | burador, ruler, pandikit
+gamit na panggupit ng papel | gunting | burador, pamalo, pandikit
 gamit na pambutas sa dingding | barena | lagari, liha, liyabe
 gamit na pandilig | regadera | kalaykay, pala, kariton
 gamit na pangsala ng sabaw | salaan | sipit, sangkalan, sandok
@@ -578,7 +565,7 @@ bahagi ng katawan na nakaaamoy | ilong | dila, tainga, balikat
 bahagi ng katawan na ginagamit sa pagdinig | tainga | tuhod, pisngi, talampakan
 kasukasuan sa gitna ng braso | siko | bukung-bukong, balakang, tuhod
 bahagi ng mukha sa ibabaw ng mga mata | kilay | baba, labi, pisngi
-bahagi ng paa na nasa likod ng talampakan | sakong | tuhod, balikat, siko
+bahagi ng paa na nasa hulihan at nasa ilalim ng bukung-bukong | sakong | tuhod, balikat, siko
 taong nagtatahi ng damit bilang hanapbuhay | mananahi | barbero, panadero, tsuper
 taong naghahatid ng liham sa mga bahay | kartero | kusinero, karpintero, pintor
 taong gumagawa at nagtitinda ng tinapay | panadero | dentista, mekaniko, plomero
@@ -596,8 +583,8 @@ sasakyang umaandar sa riles | tren | bangka, traysikel, eroplano
 sasakyang lumulutang at ginagamitan ng sagwan | bangkang de-sagwan | tren, motorsiklo, kariton
 bahagi ng bahay na dinadaluyan ng tubig-ulan mula sa bubong | alulod | bintana, baitang, kisame
 bahaging iniikutan ng pinto kapag binubuksan | bisagra | kandado, trangka, hawakan
-kilos na ginagawa sa pagtawa | humagikgik | bumahing, humilik, humikab
-kilos na ginagawa sa mababang boses | bumulong | gumuhit, sumipol, pumalakpak
+kilos na tumutukoy sa mahina at pigil na pagtawa | humagikgik | bumahing, humilik, humikab
+kilos na ginagawa sa napakahinang boses | bumulong | gumuhit, sumipol, pumalakpak
 kilos na ginagawa gamit ang dalawang palad na pinagtatama | pumalakpak | kumindat, humalukipkip, tumango
 kilos na nagpapakita ng pagsang-ayon gamit ang ulo | tumango | umiling, pumadyak, kumaway
 kilos na mabilis na pagsara at pagbukas ng mga mata | kumurap | pumitik, sumulat, sumalok
@@ -629,7 +616,7 @@ Umupo ang magpinsan sa pampang kung saan nagtatagpo ang damuhan at tubig ng ilog
 Sa dalisdis na pahilig pababa mula sa tuktok ay mabagal silang naglakad. Ano ang ibig sabihin ng dalisdis? | pahilig na tagiliran ng bundok | patag na bukirin, pinakamataas na taluktok, malawak na lawa
 Mula sa talampas ay tanaw ang mga bukid sa ibaba pero patag ang malawak na lupang kinatatayuan namin. Ano ang ibig sabihin ng talampas? | mataas na lupang patag | mababaw na dagat, makitid na kuweba, mababang lupain
 Ang kapatagan ay malawak at halos walang ahon kaya madaling magbisikleta roon. Ano ang ibig sabihin ng kapatagan? | malawak na lupang pantay | mataas na bahagi ng bundok, makipot na landas sa gubat, mabatong dalampasigan
-Sa kipot ay halos abot-tanaw ang magkabilang baybayin habang tumatawid ang bangka mula sa isang dagat patungo sa isa pa. Ano ang ibig sabihin ng kipot? | makitid na daanang-tubig | malawak na lupain, matarik na hagdan, mababaw na balon
+Sa kipot ay tanaw ang magkabilang baybayin habang tumatawid ang bangka mula sa isang dagat patungo sa isa pa. Ano ang ibig sabihin ng kipot? | makitid na daanang-tubig | malawak na lupain, matarik na hagdan, mababaw na balon
 Mula sa bangka ay nakita namin ang tangway na nakausli sa dagat pero konektado pa rin sa malaking lupain. Ano ang ibig sabihin ng tangway? | lupang nakausli sa dagat | bato sa ilalim ng ilog, pulong hiwalay sa lupa, malalim na bahagi ng lawa
 Mula sa eroplano ay kitang-kita namin ang kapuluan at ang dagat sa pagitan ng bawat pulo. Ano ang ibig sabihin ng kapuluan? | pangkat ng mga pulo | ilog na maraming sanga, hanay ng matataas na bundok, pangkat ng mga ulap
 Sa bungad pa lang ng gusali ay sinalubong na kami ng guwardiya bago kami nakapasok sa loob. Ano ang ibig sabihin ng bungad? | unang bahagi ng pasukan | pinakamalayong sulok, pinakamataas na palapag, gitna ng silid
@@ -646,7 +633,7 @@ Nalaglag ang isang talulot ng rosas pero nanatili sa bulaklak ang ibang makukula
 May manipis na usbong na sumilip sa lupa mula sa binhing itinanim noong nakaraang linggo. Ano ang ibig sabihin ng usbong? | bagong sibol ng halaman | natuyong dahon, nalaglag na bunga, nalantang damo
 Lanta na ang mga dahon at nakalaylay na ang mga bulaklak dahil ilang araw silang hindi nadiligan. Ano ang ibig sabihin ng lanta? | nawalan ng sigla at nanlaylay | bagong dilig, kabubukas pa lang, punô ng sariwang dahon
 Hinimay niya ang langka at pinaghiwa-hiwalay ang mga himaymay nito. Ano ang ibig sabihin ng himaymay? | manipis na hibla | matigas na balat, bilog na buto, matamis na katas
-Nasilaw si Lita sa talbog ng sikat ng araw mula sa salamin kaya napapikit siya. Ano ang ibig sabihin ng nasilaw? | nahirapang makakita dahil sa matinding liwanag | nahirapang pandinig dahil sa ingay, napaubo dahil sa alikabok, nalamigan dahil sa hangin
+Nasilaw si Lita sa sikat ng araw na nasasalamin kaya napapikit siya. Ano ang ibig sabihin ng nasilaw? | nahirapang makakita dahil sa matinding liwanag | nahirapang makarinig dahil sa ingay, napaubo dahil sa alikabok, nalamigan dahil sa hangin
 Sumilip ang unang sinag ng araw sa siwang ng kurtina at gumawa ng malinaw na guhit ng liwanag sa dingding. Ano ang ibig sabihin ng sinag? | guhit ng liwanag | guhit ng lapis, anino ng tao, hibla ng tela
 Nadungisan ng putik ang dating malinis na sapatos. Ano ang ibig sabihin ng nadungisan? | nalagyan ng dumi | nahati sa dalawa, nabawasan ang timbang, lumuwag ang tali
 Nakilala ni Cora ang lumang silya sa gasgas na nag-iwan ng mababaw na guhit sa kahoy. Ano ang ibig sabihin ng gasgas? | bakas ng pagkakaskas | patak ng pintura, malalim na butas, maluwag na piyesa
@@ -657,7 +644,7 @@ Umupo kami sa silong ng nakataas na bahay habang hinihintay naming humina ang ul
 Mahigpit ang hawak ni Nena sa pasamano habang isa-isa siyang bumababa sa mga baitang. Ano ang ibig sabihin ng pasamano? | hawakan sa gilid ng hagdan | baitang na tinatapakan, ilaw sa kisame, takip sa bintana
 Tinanggal ni Nilo ang tansan sa bote gamit ang pambukas kaya nakita na ang bunganga nito. Ano ang ibig sabihin ng tansan? | maliit na takip na metal ng bote | papel na tatak ng bote, salaming katawan ng bote, likidong laman ng bote
 Dumaan ang tubig mula sa bubong sa alulod bago bumagsak sa timba sa ibaba. Ano ang ibig sabihin ng alulod? | daluyan ng tubig mula sa bubong | pangharang sa pinto, lagayan ng yelo, hawakan ng timba
-Umingit ang bisagra sa gilid ng pinto tuwing iniindayog iyon para buksan o isara. Ano ang ibig sabihin ng bisagra? | piyesang nagpapagalaw sa pinto sa hamba | telang panakip sa bintana, tablang tinatapakan sa pasukan, hawakang pangbukas sa gitna ng pinto
+Umingit ang bisagra sa gilid ng pinto tuwing binubuksan o isinasara iyon. Ano ang ibig sabihin ng bisagra? | piyesang nagdurugtong sa pinto at sa hamba upang mabuksan at maisara ang pinto | telang panakip sa bintana, tablang tinatapakan sa pasukan, hawakang pangbukas sa gitna ng pinto
 Kinuskos niya ng liha ang magaspang na kahoy hanggang kuminis ang ibabaw nito. Ano ang ibig sabihin ng liha? | magaspang na papel na pangkinis | manipis na telang pamunas, pandikit sa kahoy, likidong pampintura
 Bawat hakbang niya ay dahan-dahan dahil makitid ang mga baitang na tinatapakan sa hagdan. Ano ang ibig sabihin ng baitang? | tuntungan ng hagdan | hawakan ng pinto, bintana sa kusina, harang sa bubong
 Sa pantalan ay nakahanay ang malalaking barko habang ibinababa ang kanilang kargamento. Ano ang ibig sabihin ng pantalan? | lugar na dinadaungan ng barko | daanan ng bisikleta, lugar na nilalandingan ng eroplano, pahingahan sa bundok
@@ -667,7 +654,7 @@ Sa bangketa naglakad ang mga namili habang dumaraan ang mga sasakyan sa kalsada 
 Isang sulyap lang sa orasan ang ginawa ni Fe bago bumalik agad sa binabasang pahina. Ano ang ibig sabihin ng sulyap? | mabilis na tingin | matagal na pagtitig, matinis na tawag, biglang pagtalon
 Alam kong nakita niya ako dahil kumindat siya sa akin gamit ang isang mata. Ano ang ibig sabihin ng kumindat? | pumikit sandali gamit ang isang mata | tumingin nang matagal, umiling nang sunod-sunod, pumalakpak nang mahina
 Walang nakarinig kundi ako dahil ibinulong niya sa tainga ko ang sagot. Ano ang ibig sabihin ng ibinulong? | sinabi sa napakahinang boses | sinabi nang pasigaw, kinanta nang malakas, isinulat sa papel
-Nang matumba ang makapal na aklat mula sa estante ay malakas ang lagapak nito sa sahig. Ano ang ibig sabihin ng lagapak? | tunog ng bagay na bumagsak | tunog ng bulong, tunog ng mahinang hangin, tunog ng kumukulong tubig
+Nang mahulog ang makapal na aklat mula sa estante ay malakas ang lagapak nito sa sahig. Ano ang ibig sabihin ng lagapak? | tunog ng bagay na bumagsak | tunog ng bulong, tunog ng mahinang hangin, tunog ng kumukulong tubig
 Narinig ang lagaslas sa batis habang mabilis na umaagos ang tubig sa pagitan ng maliliit na bato. Ano ang ibig sabihin ng lagaslas? | tuloy-tuloy na tunog ng umaagos na tubig | kaluskos ng papel, tunog ng kampana, mahinang yapak
 Napatigil ako sa paghahanap ng susi nang marinig ang kaluskos ng papel na gusot sa loob ng bag. Ano ang ibig sabihin ng kaluskos? | mahinang ingay ng pagkilos o pagkiskis | malakas na dagundong, matinis na awit, tunog ng tambol
 Napaigtad si Lina sa matinis na tili mula sa biglang natuwang bata. Ano ang ibig sabihin ng matinis? | mataas at tumatagos ang tunog | mababa at malalim ang tunog, halos hindi marinig, mabagal ang ritmo
@@ -676,7 +663,7 @@ Hindi maituloy ni Mila ang kuwento dahil napahalakhak siya sa sobrang tuwa. Ano 
 Kahit hindi kumakanta si Nena ay mahuhulaan mo ang awit sa himig na tinutugtog niya sa plawta. Ano ang ibig sabihin ng himig? | ayos ng mga tonong bumubuo sa awit | mga salitang nakasulat sa programa, anyo ng instrumentong pangmusika, lakas ng palakpak
 Sumabay sa indak ng mga bata si Pia at inilipat ang mga paa ayon sa tugtog. Ano ang ibig sabihin ng indak? | pagkilos ng katawan kasabay ng tugtog | pagtigil sa paglakad, pag-ayos ng damit, pagsigaw sa entablado
 Hingal na hingal si Dino sa pagtakbo kaya mabilis ang paghinga niya at hindi siya agad nakapagsalita. Ano ang ibig sabihin ng hingal? | mabilis na paghinga dahil sa pagod | mahinahong paghinga habang natutulog, malakas na pagtawa, paulit-ulit na pag-ubo
-Sa bawat hikbi ay humihinto muna ang iyak ng bata bago iyon magpatuloy. Ano ang ibig sabihin ng hikbi? | putol-putol na tunog o paghinga sa pag-iyak | malakas na tawa, matinis na sipol, malalim na hilik
+Naputol-putol ang paghinga ng bata sa bawat hikbi. Ano ang ibig sabihin ng hikbi? | putol-putol na tunog o paghinga sa pag-iyak | malakas na tawa, matinis na sipol, malalim na hilik
 Sa sobrang antok ay napahikab siya at bumuka nang malaki ang bibig. Ano ang ibig sabihin ng napahikab? | napabuka ang bibig at napahinga nang malalim | napapikit ang isang mata, napatawa nang malakas, napabulong sa katabi
 Naumay na si Lito sa matatamis na kakanin at ayaw na niyang dumagdag kahit paborito niya ang mga iyon. Ano ang ibig sabihin ng naumay? | nagsawa sa isang lasa | nagutom pagkatapos kumain, natuwa sa unang subo, nauhaw dahil sa init
 Kahit kalahating araw pa lang siyang nasa bahay ay nainip na siya dahil wala siyang magawa habang naghihintay. Ano ang ibig sabihin ng nainip? | nabagot sa paghihintay | natuwa sa paghihintay, napagod sa pagtakbo, nahilo sa pagbiyahe
@@ -686,7 +673,7 @@ Nalugod ang tagapagturo nang makita niyang marunong nang magbasa ng mapa ang mga
 Nabahala si Lina nang mapansin niyang may tumutulong tubig mula sa kisame. Ano ang ibig sabihin ng nabahala? | nag-alala | natawa, napahanga, napayapa
 Napanatag si Liza nang makauwi nang maayos ang anak niyang naabutan ng ulan. Ano ang ibig sabihin ng napanatag? | gumaan ang loob | lalong nag-alala, naubusan ng lakas, nainis sa ingay
 Nanghinayang si Rina nang matapon ang sabaw na matagal niyang niluto. Ano ang ibig sabihin ng nanghinayang? | nalungkot sa pagkasayang ng isang bagay | natuwa sa pagtatapos ng gawain, nasabik sa susunod na luto, nagtaka kung sino ang dumating
-Nanabik si Nena sa pagdating ng kapatid niyang ilang buwan niyang hindi nakita. Ano ang ibig sabihin ng nanabik? | tuwang-tuwang naghintay | nabagot sa paulit-ulit na gawain, nangamba sa taas ng hagdan, nahiyang lumapit
+Nanabik si Nena sa pagdating ng kapatid niyang ilang buwan niyang hindi nakita. Ano ang ibig sabihin ng nanabik? | naghintay nang may pananabik | nabagot sa paulit-ulit na gawain, nangamba sa taas ng hagdan, nahiyang lumapit
 Aliw na aliw si Mila sa nakakatawang mga guhit kahit mag-isa siyang nagbabasa. Ano ang ibig sabihin ng aliw na aliw? | lubos na nasisiyahan sa pinapanood o binabasa | sabik na umalis, pilit na umaalala, hirap na hirap bumasa
 Dahil sa lumbay ay tahimik na lamang siya buong hapon matapos umalis ang matalik niyang kaibigan. Ano ang ibig sabihin ng lumbay? | matinding lungkot | malaking tuwa, biglang pagtataka, matinding gutom
 Humingi ng paumanhin si Pia dahil naantala siya at isang oras na siyang hinihintay ng mga kasama. Ano ang ibig sabihin ng naantala? | nahuli dahil may pumigil o nakaabala | nakarating nang mas maaga, nakalimot sa pangalan, napili nang hindi inaasahan
@@ -695,7 +682,7 @@ Napansin ko ang bakas ng paa sa basang buhangin kung saan ka dumaan. Ano ang ibi
 Kumalansing ang susi sa bulsa ni Lando nang tumama ito sa mga baryang dinadala niya. Ano ang ibig sabihin ng kumalansing? | tumunog tulad ng nagbabanggaang metal | natunaw sa init, kumintab sa liwanag, nagdikit dahil sa tubig
 Umalingawngaw sa gusaling walang laman ang tawag ni Belen at narinig pa niya itong bumalik. Ano ang ibig sabihin ng umalingawngaw? | umulit o kumalat ang tunog | naglaho agad ang liwanag, naputol ang hininga, lumamig ang hangin
 Kailangan niyang halungkatin ang buong bag at galawin ang mga laman para mahanap ang susi sa ilalim. Ano ang ibig sabihin ng halungkatin? | kalkalin ang laman sa paghahanap | ipatong sa mesa, ipamigay ang lahat, itali nang mahigpit
-Kinalkal ng bata ang lumang kahon hanggang mailabas niya ang card na nasa ilalim ng mga papel. Ano ang ibig sabihin ng kinalkal? | ginalaw ang laman para maghanap | pinunasan ang takip, binalot bilang regalo, isinabit sa pader
+Kinalkal ng bata ang lumang kahon hanggang mailabas niya ang kard na nasa ilalim ng mga papel. Ano ang ibig sabihin ng kinalkal? | ginalaw ang laman para maghanap | pinunasan ang takip, binalot bilang regalo, isinabit sa pader
 Kalagin mo muna ang pagkakatali ng lubid bago mo buksan ang bungkos. Ano ang ibig sabihin ng kalagin? | luwagan at alisin ang pagkakatali | putulin sa gitna, higpitan ang pagkakahawak, paikliin ang dulo
 Hiniwa ni Lito ang keso sa maliliit na tipak na mas makapal pa rin kaysa karaniwang mga hiwa. Ano ang ibig sabihin ng tipak? | makapal na piraso | manipis na hibla, pinong pulbos, pabilog na guhit
 Binanlawan ng bata ang tasa ng malinis na tubig hanggang mawala ang bula ng sabon. Ano ang ibig sabihin ng binanlawan? | hinugasan sa tubig para mawala ang natira | pinatuyo sa araw, kinuskos ng liha, tinakpan ng tela
@@ -715,7 +702,7 @@ Nasukol ang kuting sa sulok nang matumba ang kahon at matakpan ang tanging labas
 Ang daan ay baku-bako kaya umuuga ang bisikleta sa bawat lubak at umbok. Ano ang ibig sabihin ng baku-bako? | hindi pantay ang ibabaw | madulas kapag basa, napakalapad ang daan, bagong sementado
 Pudpod na ang pambura at manipis na lang ito dahil ilang buwan nang ginagamit. Ano ang ibig sabihin ng pudpod? | numipis o umikli dahil sa paggamit | nadagdagan ang kapal, bagong hugas, maluwag ang kabit
 Kumupas ang asul na kurtina at halos abuhin na matapos mabilad sa araw nang matagal. Ano ang ibig sabihin ng kumupas? | nawala ang dating tindi ng kulay | naging mas mabango, naging mas mabigat, tumigas ang mga gilid
-Kahit ilang ulit niyang hubugin ang malambot na luad ay hindi ito nabibitak. Ano ang ibig sabihin ng hubugin? | bigyan ng nais na anyo | hugasan sa umaagos na tubig, putulin sa pantay na haba, patuyuin sa ilalim ng araw
+Kahit ilang ulit niyang hubugin ang malambot na luwad ay hindi ito nabibitak. Ano ang ibig sabihin ng hubugin? | bigyan ng nais na anyo | hugasan sa umaagos na tubig, putulin sa pantay na haba, patuyuin sa ilalim ng araw
 Salat sa tubig ang hardin sa tag-init kaya tinitipid ang laman ng tangke. Ano ang ibig sabihin ng salat? | kulang ang mayroon | marami ang mapagkukunan, bagong dating ang gamit, mabilis ang daloy
 Sagana sa bunga ang puno ng bayabas ngayong tag-araw kaya may naipamigay pa kami. Ano ang ibig sabihin ng sagana? | maraming taglay | halos wala, mahirap buksan, madaling malanta
 Masinop si Belen sa pag-iingat ng resibo kaya nakaayos ang mga ito ayon sa petsa sa isang sobre. Ano ang ibig sabihin ng masinop? | maingat at maayos | padalos-dalos, makakalimutin, madaling malinlang
@@ -728,7 +715,7 @@ Ang timpla ng kape ay matabang dahil nasobrahan ng tubig at halos wala nang lasa
 Napangiwi si Lando sa asim ng kalamansi at biglang kumunot ang mukha niya. Ano ang ibig sabihin ng napangiwi? | napakunot ang mukha dahil sa naramdaman | napangiti sa tuwa, napapikit sa antok, napayuko para pumulot
 Pinakuluan ang sarsa hanggang lumapot at dahan-dahan na itong dumaloy mula sa sandok. Ano ang ibig sabihin ng lumapot? | kumapal at bumagal ang daloy | lumabnaw at bumilis ang daloy, lumiit ang sisidlan, lumamig sa ibabaw
 Bumulas ang tanim na sili nang mailipat ito sa mas malaking paso at nagkaroon agad ng maraming dahon at sanga. Ano ang ibig sabihin ng bumulas? | lumago nang masigla | natuyo sa init, nabali sa hangin, nababad sa tubig
-Malasado pa ang itlog nang balatan ni Nena dahil buo na ang puti pero umaagos pa nang kaunti ang pula. Ano ang ibig sabihin ng malasado? | bahagya pa lamang ang pagkakaluto | sunog ang gilid, luto hanggang tumigas, hilaw pa ang buong itlog
+Malasado pa ang itlog nang balatan ni Nena dahil buo na ang puti pero malambot pa ang pula. Ano ang ibig sabihin ng malasado? | bahagya pa lamang ang pagkakaluto | sunog ang gilid, luto hanggang tumigas, hilaw pa ang buong itlog
 Nangingimi si Fe na pumasok sa bagong grupo kaya nanatili muna siya sa tabi ng kakilala. Ano ang ibig sabihin ng nangingimi? | nahihiyang kumilos | nasasabik magsalita, nagagalit sa ingay, nagmamadaling umalis
 Inilaan ni Lina ang huling pandesal para sa kapatid niyang hindi pa kumakain. Ano ang ibig sabihin ng inilaan? | itinabi para sa isang tao o layunin | ipinamigay nang walang pagpili, pinainit bago kainin, itinapon dahil luma
 Hinuha ni Dina na umulan noong gabi dahil basa ang bakuran nang magising siya. Ano ang ibig sabihin ng hinuha? | palagay na nabuo mula sa mga palatandaan | tiyak na alaala ng nakita, utos na dapat sundin, kagustuhang hindi nasabi
@@ -741,7 +728,7 @@ Malagkit na likidong lumalabas sa hiwa sa ilang puno | dagta | hamog, buhangin, 
 Murang bahagi ng halaman na bagong sumusulpot at magiging dahon o sanga | usbong | himaymay, dagta, tinik
 Tuyong bahagi ng palay na inaalis para makuha ang bigas | ipa | dayami, talbos, mumo
 Maliliit na pirasong nalalaglag sa tinapay o biskwit | mumo | sapal, latak, abo
-Nahuhuling namuong laman sa ilalim ng tasang pinag-inuman ng kape | latak | bula, sabaw, singaw
+Mga butil na naiwan sa ilalim ng tasang pinag-inuman ng kape | latak | bula, sabaw, singaw
 Katas na malapot at matamis na iniimbak ng mga bubuyog | pulot | asin, suka, sabaw
 Pinong pulbos na natitira matapos masunog ang kahoy | abo | hiyas, palay, talbos
 Matigas at matulis na bahaging tumutubo sa sanga o dahon ng ilang halaman | tinik | talulot, tabon, tangkay
@@ -769,29 +756,29 @@ Gamit na ipinanghaharang sa mga butil habang pinalulusot ang likido | salaan | s
 Malalim na kutsarang may mahabang hawakan para kumuha ng sabaw | sandok | kutsarita, tinidor, platito
 Kagamitan na karaniwang kahoy kung saan ipinapatong at hinihiwa ang mga sangkap | sangkalan | tabo, palayok, palanggana
 Matulis na kasangkapang may butas para sa sinulid na ginagamit sa pagtahi | karayom | pako, gunting, sipit
-Manipis na hiblang ginagamit sa pananahi | sinulid | karayom, butones, zipper
+Manipis na hiblang ginagamit sa pananahi | sinulid | karayom, butones, siper
 Maliit na piyesang ipinapasok sa butas ng damit para magsara ito | butones | sintas, bulsa, kuwelyo
 Bahagi ng damit na tumatakip sa braso | manggas | laylayan, bulsa, kuwelyo
 Pinakagilid sa ibabang bahagi ng damit kung saan karaniwang nakatupi at natahi ang tela | laylayan | butones, kuwelyo, manggas
 Bahagi ng damit na nakapalibot sa leeg | kuwelyo | manggas, laylayan, siper
-Taling isinusuot sa mga butas ng sapatos para sumikip ang kapit nito | sintas | suwelas, medyas, takong
+Taling ipinapasok sa mga butas ng sapatos para sumikip ang kapit nito | sintas | suwelas, medyas, takong
 Bahagi sa ilalim ng sapatos na dumidikit sa lupa kapag naglalakad | suwelas | sintas, dila, tahi
 Maliit na bag na ginagamit sa pag-iingat ng pera at mga kard | pitaka | banga, paminggalan, platito
-Lalagyang papel ng liham na karaniwang sinasarhan bago ipadala | sobre | kuwaderno, polder, resibo
-Papel na patunay na nabayaran ang isang binili | resibo | menu, tiket, kuwenta
+Lalagyang papel ng liham na karaniwang sinasarhan bago ipadala | sobre | kuwaderno, talaksan, resibo
+Papel na patunay na nabayaran ang isang binili | resibo | talaan ng putahe, tiket, kuwenta
 Talaang nagpapakita ng mga araw at buwan ng taon | kalendaryo | iskedyul, mapa, liham
 Larawang nagpapakita kung saan matatagpuan ang mga lugar at daan | mapa | selyo, kuwadro, salamin
 Kasangkapang may karayom na tumuturo sa hilaga para matukoy ang direksiyon | kompas | termometro, orasan, timbangan
 Instrumentong sumusukat sa temperatura | termometro | kompas, mikroskopyo, teleskopyo
 Kasangkapang ginagamit para malaman ang bigat ng isang bagay | timbangan | salaan, talahanayan, kalendaryo
 Kasangkapang may talim na puno ng ngipin na pampamutol ng kahoy | lagari | martilyo, bareta, liyabe
-Kasangkapang ipinampupukpok ng pako sa kahoy | martilyo | lagari, pait, plays
+Kasangkapang ipinampupukpok ng pako sa kahoy | martilyo | lagari, pait, sipit
 Kasangkapang karaniwang may patag at matalim na dulo para umukit sa kahoy | pait | sipit, liha, metro
 Magaspang na papel na ipinangkikinis sa ibabaw ng kahoy | liha | karton, sobre, pulbos
 Piraso ng metal na may ulo at matulis na dulong ibinabaon sa kahoy sa pamamagitan ng pagpukpok | pako | turnilyo, sipit, bisagra
 Piyesang nakakabit sa gilid ng pinto at hamba para makabukas at makasara ang pinto | bisagra | kandado, susi, pasamano
 Kandadong naisasabit at may piyesang hugis titik U na binubuksan gamit ang susi o kumbinasyon | padlak | bisagra, tansan, trangka
-Maliit na metal na takip na karaniwang binubuksan sa pamamagitan ng pagsikwat mula sa bote | tansan | pasador, palamuti, tubog
+Maliit na takip na metal na karaniwang inaalis sa bote sa pamamagitan ng pagsikwat | tansan | pasador, palamuti, tubog
 Piraso ng basag na salamin na maaaring makahiwa | bubog | graba, bula, balahibo
 Mga maliliit na batong karaniwang inihahalo sa semento at buhangin | graba | ipa, tisa, buhangin
 Mapulang kayumangging patong na nabubuo kapag matagal na nababasa o nalalantad sa halumigmig ang bakal | kalawang | uling, latak, mantsa ng langis
@@ -809,7 +796,7 @@ Tunog na nagagawa kapag pinadaan ang hangin sa bahagyang nakatikom na labi | sip
 Tunog ng bagay na nahulog at tumama sa matigas na ibabaw | lagapak | bulong, himig, huni
 Pagkakasunod-sunod ng mga tono na bumubuo sa tunog na naaawit o natutugtog | himig | indak, kilos, bulalas
 Pagkilos o paghakbang ng katawan kasabay ng tugtog | indak | hikab, hingal, titig
-Mahaba at tuwirang pagtingin nang halos hindi inaalis ang mata | titig | kindat, kisap, sulyap
+Matagal at tuwirang pagtingin sa iisang bagay | titig | kindat, kisap, sulyap
 Mabilis na pagtingin bago muling ibaling ang mga mata | sulyap | titig, kindat, hikbi
 Sandaling pagpikit ng isang mata bilang hudyat | kindat | hikab, sulyap, bulong
 Pagbuka ng bibig nang malaki at malalim na paghinga na karaniwan kapag inaantok | hikab | hikbi, hilik, tawa
@@ -826,7 +813,7 @@ Pagkawala ng katiyakan kung alin sa mga pagpipilian ang dapat sundin | pag-aalin
 Pansamantalang paghinto sa gawain para makabawi ng lakas | pahinga | gawain, pasok, paglalakbay
 Napagkasunduang oras at lugar ng pagkikita | tipanan | bilihan, sakayan, pamamasyal
 Mabilis o malalim na paghinga matapos mapagod sa pagtakbo | hingal | hikab, hilik, huni
-Bawat isa sa magkakapantay na tuntungan ng hagdan | baitang | tarangkahan, pasimano, landas
+Bawat tuntungan sa pag-akyat o pagbaba sa hagdan | baitang | tarangkahan, pasimano, landas
 Madadaanan na idinisenyo para makatawid sa ibabaw ng tubig o daan | tulay | bakod, hagdan, bintana
 Makitid na daan na karaniwang nilalakaran sa gubat o bukid | landas | bukirin, paanan, pader
 Lugar na pinaghihintuan para makasakay o makababa ng pampasaherong sasakyan | hintuan | pamilihan, imbakan, tanggapan
@@ -1126,20 +1113,20 @@ Sa ilalim ng mainit na araw binuksan niya ang ___ para may lilim siya habang nag
 Isinuksok ni Mila sa ___ ang sobreng may selyo para maipadala iyon. | buson | aparador, makinilya, bentilador
 Bago ibuhos ang bagong kape ay ___ niya ang tasa para mawala ang natirang sabon. | binanlawan | binalot, tinakpan, inalog
 Tumulo ang tubig mula sa ___ ng bahay tuwing umuulan kaya pinaayos namin ang mga yero. | bubong | bakod, hagdan, sahig
-Gumamit si Lina ng ___ para alisin ang balat ng patatas nang manipis. | pambalat | panala, pang-ipit, pansalok
+Gumamit si Lina ng ___ para manipis lang ang matanggal na balat ng patatas. | pambalat | panala, pang-ipit, pansalok
 Naputol ang ___ ng sapatos ko kaya hindi ko na maitali iyon nang maayos. | sintas | sakong, suwelas, dila
 Umusad kami nang ilang hakbang nang magbukas ang bintana sa unahan ng ___. | pila | kapatagan, lawa, bukirin
 Sa ___ dumaan ang mga tao para makatawid sa ilog nang hindi nababasa. | tulay | latian, talon, bukal
 Pinatong ko sa makapal na ___ na gawa sa kawayan ang mainit na kaldero para hindi masira ang mesa. | sapin | sinulid, posporo, balahibo
 Dahan-dahang hiniwa ng panadero ang bagong lutong ___. | tinapay | mumo, harina, lebadura
 Isinuot ko ang ___ bago maghugas ng pinggan para hindi mabasa ang harap ng damit ko. | tapis | medyas, hikaw, kuwintas
-Naubos ang ___ ng lapis kaya tinasahan niya ito. | tingga | pambura, pintura, etiketa
+Naputol ang dulo ng ___ sa lapis kaya tinasahan niya ito. | grapito | pambura, pintura, etiketa
 Napuno ng ___ ang balde matapos naming kolektahin ang tubig na tumutulo mula sa alulod tuwing bumubuhos ang ulan. | tubig-ulan | hamog, putik, singaw
 Pinagdugtong ni Belen ang dalawang piraso ng tela gamit ang karayom at ___. | sinulid | pulbos, bulaklak, krayola
 Habang lumalalim ang gabi ay ___ ang paligid hanggang huni na lang ng kuliglig ang marinig. | tumahimik | luminaw, lumiit, lumuwag
 Itinutok niya sa noo ng bata ang ___ para malaman kung gaano ito kainit. | termometro | timbangan, metro, kompas
-Kinuha ni Dina ang ___ sa dingding para malaman kung anong petsa matatapat ang susunod na Sabado. | kalendaryo | orasan, mapa, resibo
-Nakita ko ang baryang nahulog sa bag nang kapain ko ang ___ nito matapos ilabas ang ibang laman. | pinakailalim | hawakan, sintas, takip
+Kinuha ni Dina ang ___ sa dingding para malaman kung sa anong petsa matatapat ang susunod na Sabado. | kalendaryo | orasan, mapa, resibo
+Natagpuan ko ang baryang nahulog sa bag nang kapain ko ang ___ nito matapos ilabas ang ibang laman. | pinakailalim | hawakan, sintas, takip
 Bago tumawid ay ___ siya sa kaliwa at kanan para masigurong walang sasakyan. | tumingin | umubo, yuyuko, umawit
 Inilapit ni Nena ang bangko sa ___ para makita nang malinaw ang tinatahi sa liwanag ng araw. | bintana | ilalim ng kama, loob ng aparador, likod ng kabinet
 Dumulas ang sabon sa kamay ko habang naliligo ako at nahulog sa sahig ng ___. | banyo | aklatan, sinehan, sakayan
@@ -1149,7 +1136,7 @@ Nag-iwan ng bilog na ___ sa unan ang tubig na tumulo mula sa buhok niya. | mants
 Hinipan niya ang sabaw sa kutsara para ___ ito bago tikman. | lumamig | kumalat, pumait, umalat
 Minarkahan ni Pina ng ___ ang pahina para mabilis niyang mahanap kung saan siya tumigil sa pagbabasa. | pananda | tansan, salaan, talukap
 Sa sobrang sikip ng ___ ay nahirapan siyang ipasok ang mga paa niya. | sapatos | kuwintas, hikaw, singsing
-Inilagay niya sa ___ ang natirang ulam para manatili itong malamig hanggang bukas. | pridyider | sampayan, pugon, estante
+Inilagay niya sa ___ ang natirang ulam para hindi ito mapanis hanggang bukas. | pridyider | sampayan, pugon, estante
 Sinalok ni Nilo ang sabaw sa malaking kaserola gamit ang ___ na may mahabang hawakan. | sandok | tinidor, sipit, kayuran
 Nawala ang ___ ng garapon kaya tinakpan ko muna ang bunganga nito ng platito. | takip | hawakan, marka, ilalim
 Iginulong ng bata ang ___ sa sahig at dumeretso ito sa ilalim ng sopa. | bola | karton, plato, tuwalya
@@ -1172,17 +1159,17 @@ Pinulot niya ang matitigas na ___ ng itlog na nagkalat sa sahig matapos mabasag 
 Ang matulis na ___ ng kutsilyo ang unang pumasok nang itusok niya iyon sa patatas. | dulo | hawakan, lalagyan, palad
 Sinuklay niya ang ___ bago lumabas para hindi ito mukhang magulo. | buhok | mata, palad, labi
 Matapos kaming maglakad nang nakapaa sa tabing-dagat ay may mga ___ ng aming mga talampakan sa buhangin. | bakas | butil, patak, tipak
-Hinabol ni Lando ang bus pero nakaalis na ito sa ___. | hintuan | tukador, bintana, estante
+Hinabol ni Lando ang bus pero nakaalis na ito sa ___. | hintuan | aparador, bintana, estante
 Humigpit ang ___ ng lubid nang sabay naming hinila ang magkabilang dulo. | buhol | hibla, kulay, haba
 Inalis muna ni Cora ang ___ ng bote bago niya sinalinan ng tubig ang baso. | tansan | hawakan, etiketa, katawan
-Itinaas ng panadero ang temperatura ng ___ bago ipasok ang mga hilaw na tinapay. | pugon | pridyider, bentilador, lababo
+Itinaas ng panadero ang temperatura ng ___ bago ipasok ang mga minasang tinapay. | pugon | pridyider, bentilador, lababo
 Binalutan niya ng ___ ang nasugatang daliri para hindi direktang dumikit sa sugat ang alikabok. | benda | sintas, kuwintas, suklay
-Maliit pa ang sisiw kaya hindi pa buo ang mga ___ nito para makalipad. | pakpak | paa, kuko, tuka
+Maliit pa ang sisiw kaya hindi pa sapat ang lakas ng mga ___ nito para makalipad. | pakpak | paa, kuko, tuka
 Bumuo sila ng munting bundok gamit ang pinong ___ na sinalok nila mula sa dalampasigan. | buhangin | putik sa palayan, niyebe, graba sa kalsada
 Nang matikman niyang kulang sa alat ang sabaw ay dinagdagan niya ito ng ___. | asin | asukal, harina, tubig
 Ipinahid ko sa tinapay ang ___ na niluto ko mula sa dinurog na presa at asukal. | minatamis na presa | dinurog na bawang, ginadgad na keso, ginisang sibuyas
 Hinalungkat niya ang pitaka para makahanap ng ___ na eksaktong panukli. | barya | susi, tiket, hikaw
-Nawala ang ___ kaya hindi namin nabuksan ang nakakandadong kabinet. | susi | panyo, doormat, pang-ipit
+Nawala ang ___ kaya hindi namin nabuksan ang nakakandadong kabinet. | susi | panyo, punasan ng paa, pang-ipit
 Isinara mo ba ang ___ para hindi makapasok ang lamok sa kuwarto? | bintana | kuwaderno, garapon, pitaka
 Nagkulay rosas ang langit nang lumubog ang ___ sa likod ng bundok. | araw | ulan, ulap, alon
 Nahinog ang mangga at unti-unting naging ___ ang dating luntiang balat. | dilaw | asul, itim, lila
@@ -1196,7 +1183,7 @@ Nilagyan ng ___ ang sobre bago ipinadala sa koreo. | selyo | butones, sintas, ba
 Sa ibabaw ng kumukulong tubig ay may ___ na umakyat at kumapit bilang maliliit na patak sa malamig na takip. | singaw | abo, usok, alikabok
 Tinabunan ng ___ ang mesa nang iwan itong walang takip nang maraming linggo sa saradong bodega. | alikabok | hamog, putik, lumot
 Inipon ng langgam ang ___ ng biskwit na nalaglag sa ilalim ng mesa. | mumo | sapal, latak, tinik
-Umabot sa ___ ang tubig-baha kaya nabasa pati ang bahaging nasa ibabaw ng mga binti niya. | baywang | bukung-bukong, talampakan, tuhod
+Umabot sa ___ ang tubig-baha kaya nabasa pati ang sinturon niya. | baywang | bukung-bukong, talampakan, tuhod
 Inilabas ni Cora ang kakanin mula sa ___ na umuusok dahil sa kumukulong tubig sa ilalim. | pasingawan | ihawan, pridyider, aparador
 Kumapal ang ___ sa ibabaw ng mga bato dahil mamasa-masa at malilim ang paligid ng sapa. | lumot | kalawang, pulot, yelo
 May maliliit na patak ng ___ sa damo paglabas ko sa bakuran bago sumikat ang araw. | hamog | dagta, sarsa, katas
@@ -1210,15 +1197,15 @@ Natapilok siya sa hindi pantay na ___ ng hagdan. | baitang | silahis, pasamano, 
 Gamit ang ___ ay tiningnan ng mag-aaral kung saan ang hilaga. | kompas | lente, orasan, timbangan
 Ikinabit ang larawan sa dingding sa pamamagitan ng ___ na ibinaon sa kahoy. | pako | goma, laso, bulak
 Ginupit ng mananahi ang tela gamit ang matalim na ___. | gunting | karayom, plantsa, tisa
-Sa itaas ng ___ ay umiilaw ang numero ng palapag na kinaroroonan ng elevator. | pinto ng elevator | ilalim ng karpet, loob ng kabinet, likod ng kisame
+Sa ibabaw ng ___ ay umiilaw ang numero ng palapag na kinaroroonan ng asensor. | pinto ng asensor | ilalim ng karpet, loob ng kabinet, likod ng kisame
 Napansin ni Iya ang ___ sa pisi kaya kinalag muna niya iyon bago muling itinali ang magkabilang dulo. | pagkakabuhol | pagkabasa, pagkupas, pagkabulok
-Ipinasok niya ang mga dokumento sa karton na ___ na may pamigkis para manatiling magkakasama ang mga papel. | polder | sapatos, balde, latang walang takip
-Bago sumakay sa eroplano ay tiningnan namin kung saang ___ kami dapat pumila. | tarangkahan | kusina, balkonaheng pambahay, hagdan ng bodega
+Ipinasok niya ang mga dokumento sa karton na ___ na may pamigkis para manatiling magkakasama ang mga papel. | talaksan | sapatos, balde, latang walang takip
+Bago sumakay sa eroplano ay tiningnan namin kung saang ___ kami dapat pumila. | pintuan ng sakayan | kusina, balkonaheng pambahay, hagdan ng bodega
 Magsasalita sana ako pero inilapat ni Cora ang hintuturo sa sarili niyang labi bilang hudyat na kailangan kong ___. | tumahimik | bumilis, tumayo, lumapit
 Isinilong muna namin ang mga upuan sa ilalim ng bubong para hindi ___. | mabasa | mapagod, mahulog, madulas
 Sa ___ pumuwesto ang pasaherong nakasakay sa likod ng nagmamaneho. | hulihang upuan | manibela, harapang gulong, pedal
 Naglagay ng karatulang Basa ang Sahig dahil bagong ___ ang pasilyo. | punas | pintura, lagari, tabas
-Sumipol muli ang takure nang ___ ang lamang tubig. | kumulo | nagyelo, natuyo, lumamig
+Sumipol muli ang takure nang ___ ang tubig sa loob. | kumulo | nagyelo, natuyo, lumamig
 Ipinatong ni Dan ang mga hiniwang mangga sa ___ para madaling makakuha ang bawat isa. | pinggan | pitaka, unan, paso
 Nagpahid siya ng ___ sa pandesal at natunaw iyon sa init ng tinapay. | mantikilya | paminta, harina, asin
 Sa tabi ng kama niya hinanap ang ___ na tumunog pagsapit ng alas-sais. | orasan | salamin, kuwaderno, panyo
@@ -1241,21 +1228,21 @@ Diniligan ang hardinero ang mga bagong tanim na sili. | Diniligan ng hardinero a
 Binilang ang kahera ang perang nasa kahon. | Binilang ng kahera ang perang nasa kahon. | Binilang si kahera ang perang nasa kahon., Binilang sina kahera ang perang nasa kahon., Binilang kay kahera ang perang nasa kahon.
 Inikot ang mekaniko ang manibela. | Inikot ng mekaniko ang manibela. | Inikot si mekaniko ang manibela., Inikot sina mekaniko ang manibela., Inikot kay mekaniko ang manibela.
 Sinukat ang karpintero ang lapad ng bintana. | Sinukat ng karpintero ang lapad ng bintana. | Sinukat si karpintero ang lapad ng bintana., Sinukat sina karpintero ang lapad ng bintana., Sinukat kay karpintero ang lapad ng bintana.
-Pinalamig ang panadero ang tinapay sa rehas. | Pinalamig ng panadero ang tinapay sa rehas. | Pinalamig si panadero ang tinapay sa rehas., Pinalamig sina panadero ang tinapay sa rehas., Pinalamig kay panadero ang tinapay sa rehas.
+Pinalamig ang panadero ang tinapay sa patungang kawad. | Pinalamig ng panadero ang tinapay sa patungang kawad. | Pinalamig si panadero ang tinapay sa patungang kawad., Pinalamig sina panadero ang tinapay sa patungang kawad., Pinalamig kay panadero ang tinapay sa patungang kawad.
 Binalot ang bata ang regalo sa makulay na papel. | Binalot ng bata ang regalo sa makulay na papel. | Binalot si bata ang regalo sa makulay na papel., Binalot sina bata ang regalo sa makulay na papel., Binalot kay bata ang regalo sa makulay na papel.
 Nakabitin ng tuwalya sa likod ng pinto. | Nakabitin ang tuwalya sa likod ng pinto. | Nakabitin ni tuwalya sa likod ng pinto., Nakabitin nina tuwalya sa likod ng pinto., Nakabitin kay tuwalya sa likod ng pinto.
-Nasa ibabaw ng mesa ng bagong linis na mga baso. | Nasa ibabaw ng mesa ang bagong linis na mga baso. | Nasa ibabaw ng mesa ni bagong linis na mga baso., Nasa ibabaw ng mesa nina bagong linis na mga baso., Nasa ibabaw ng mesa kay bagong linis na mga baso.
+Nasa ibabaw ng mesa ng mga bagong hugas na baso. | Nasa ibabaw ng mesa ang mga bagong hugas na baso. | Nasa ibabaw ng mesa ni mga bagong hugas na baso., Nasa ibabaw ng mesa nina mga bagong hugas na baso., Nasa ibabaw ng mesa kay mga bagong hugas na baso.
 Bukas pa ng tindahan sa kabilang kanto. | Bukas pa ang tindahan sa kabilang kanto. | Bukas pa ni tindahan sa kabilang kanto., Bukas pa nina tindahan sa kabilang kanto., Bukas pa kay tindahan sa kabilang kanto.
 Malinis na ng mga plato sa lababo. | Malinis na ang mga plato sa lababo. | Malinis na ni mga plato sa lababo., Malinis na nina mga plato sa lababo., Malinis na kay mga plato sa lababo.
 Nakasandal ng bisikleta sa bakod. | Nakasandal ang bisikleta sa bakod. | Nakasandal ni bisikleta sa bakod., Nakasandal nina bisikleta sa bakod., Nakasandal kay bisikleta sa bakod.
 Basang-basa ng sahig sa may bintana. | Basang-basa ang sahig sa may bintana. | Basang-basa ni sahig sa may bintana., Basang-basa nina sahig sa may bintana., Basang-basa kay sahig sa may bintana.
 Nasa bulsa niya ng susi ng garahe. | Nasa bulsa niya ang susi ng garahe. | Nasa bulsa niya ni susi ng garahe., Nasa bulsa niya nina susi ng garahe., Nasa bulsa niya kay susi ng garahe.
 Nakasulat sa pisara ng iskedyul ngayong linggo. | Nakasulat sa pisara ang iskedyul ngayong linggo. | Nakasulat sa pisara ni iskedyul ngayong linggo., Nakasulat sa pisara nina iskedyul ngayong linggo., Nakasulat sa pisara kay iskedyul ngayong linggo.
-Puno na ng lalagyan ng asukal. | Puno na ang lalagyan ng asukal. | Puno na ni lalagyan ng asukal., Puno na nina lalagyan ng asukal., Puno na kay lalagyan ng asukal.
+Umaapaw na ng lalagyan ng asukal. | Umaapaw na ang lalagyan ng asukal. | Umaapaw na ni lalagyan ng asukal., Umaapaw na nina lalagyan ng asukal., Umaapaw na kay lalagyan ng asukal.
 Nasa labas pa ng sisidlan ng tubig. | Nasa labas pa ang sisidlan ng tubig. | Nasa labas pa ni sisidlan ng tubig., Nasa labas pa nina sisidlan ng tubig., Nasa labas pa kay sisidlan ng tubig.
 Nakatupi na ng mga kumot sa aparador. | Nakatupi na ang mga kumot sa aparador. | Nakatupi na ni mga kumot sa aparador., Nakatupi na nina mga kumot sa aparador., Nakatupi na kay mga kumot sa aparador.
 Nakita ko si Mila kay sakayan kanina. | Nakita ko si Mila sa sakayan kanina. | Nakita ko si Mila si sakayan kanina., Nakita ko si Mila sina sakayan kanina., Nakita ko si Mila ni sakayan kanina.
-Inilagay ko ang tuyong mga dahon kay basket. | Inilagay ko ang tuyong mga dahon sa basket. | Inilagay ko ang tuyong mga dahon si basket., Inilagay ko ang tuyong mga dahon sina basket., Inilagay ko ang tuyong mga dahon ni basket.
+Inilagay ko ang tuyong mga dahon kay bakol. | Inilagay ko ang tuyong mga dahon sa bakol. | Inilagay ko ang tuyong mga dahon si bakol., Inilagay ko ang tuyong mga dahon sina bakol., Inilagay ko ang tuyong mga dahon ni bakol.
 Naiwan ni Nilo ang payong kay opisina. | Naiwan ni Nilo ang payong sa opisina. | Naiwan ni Nilo ang payong si opisina., Naiwan ni Nilo ang payong sina opisina., Naiwan ni Nilo ang payong ni opisina.
 Naghugas si Pina ng kamay kay lababo. | Naghugas si Pina ng kamay sa lababo. | Naghugas si Pina ng kamay si lababo., Naghugas si Pina ng kamay sina lababo., Naghugas si Pina ng kamay ni lababo.
 Idinikit ni Nena ang karatula kay pintuan. | Idinikit ni Nena ang karatula sa pintuan. | Idinikit ni Nena ang karatula si pintuan., Idinikit ni Nena ang karatula sina pintuan., Idinikit ni Nena ang karatula ni pintuan.
@@ -1287,17 +1274,17 @@ Lumiko ni Fe sa unang kanto. | Lumiko si Fe sa unang kanto. | Lumiko nina Fe sa 
 Nakaupo ni Liza malapit sa bintana. | Nakaupo si Liza malapit sa bintana. | Nakaupo nina Liza malapit sa bintana., Nakaupo nang Liza malapit sa bintana., Nakaupo kay Liza malapit sa bintana.
 Naglakad ni Belen mula sa bahay hanggang sa palengke. | Naglakad si Belen mula sa bahay hanggang sa palengke. | Naglakad nina Belen mula sa bahay hanggang sa palengke., Naglakad nang Belen mula sa bahay hanggang sa palengke., Naglakad kay Belen mula sa bahay hanggang sa palengke.
 Umuwi ni Lito bago bumuhos ang ulan. | Umuwi si Lito bago bumuhos ang ulan. | Umuwi nina Lito bago bumuhos ang ulan., Umuwi nang Lito bago bumuhos ang ulan., Umuwi kay Lito bago bumuhos ang ulan.
-Pumunta nina Mila at Dino sa panaderya. | Pumunta sina Mila at Dino sa panaderya. | Pumunta ng Mila at Dino sa panaderya., Pumunta nang Mila at Dino sa panaderya., Pumunta kina Mila at Dino sa panaderya.
-Magkasamang namili nina Rene at Belen ng mga gulay. | Magkasamang namili sina Rene at Belen ng mga gulay. | Magkasamang namili ng Rene at Belen ng mga gulay., Magkasamang namili nang Rene at Belen ng mga gulay., Magkasamang namili kina Rene at Belen ng mga gulay.
-Nagwalis nina Lando at Lina sa bakuran. | Nagwalis sina Lando at Lina sa bakuran. | Nagwalis ng Lando at Lina sa bakuran., Nagwalis nang Lando at Lina sa bakuran., Nagwalis kina Lando at Lina sa bakuran.
-Nakaupo nina Lito at Cora sa iisang bangko. | Nakaupo sina Lito at Cora sa iisang bangko. | Nakaupo ng Lito at Cora sa iisang bangko., Nakaupo nang Lito at Cora sa iisang bangko., Nakaupo kina Lito at Cora sa iisang bangko.
-Umalis nina Nena at Pina bago magtanghali. | Umalis sina Nena at Pina bago magtanghali. | Umalis ng Nena at Pina bago magtanghali., Umalis nang Nena at Pina bago magtanghali., Umalis kina Nena at Pina bago magtanghali.
-Naghintay nina Pia at Fe sa lilim ng puno. | Naghintay sina Pia at Fe sa lilim ng puno. | Naghintay ng Pia at Fe sa lilim ng puno., Naghintay nang Pia at Fe sa lilim ng puno., Naghintay kina Pia at Fe sa lilim ng puno.
-Nagkita nina Liza at Dino sa bungad ng gusali. | Nagkita sina Liza at Dino sa bungad ng gusali. | Nagkita ng Liza at Dino sa bungad ng gusali., Nagkita nang Liza at Dino sa bungad ng gusali., Nagkita kina Liza at Dino sa bungad ng gusali.
-Dumaan nina Mila at Rene sa palengke. | Dumaan sina Mila at Rene sa palengke. | Dumaan ng Mila at Rene sa palengke., Dumaan nang Mila at Rene sa palengke., Dumaan kina Mila at Rene sa palengke.
-Sabay na umuwi nina Belen at Lando mula sa paaralan. | Sabay na umuwi sina Belen at Lando mula sa paaralan. | Sabay na umuwi ng Belen at Lando mula sa paaralan., Sabay na umuwi nang Belen at Lando mula sa paaralan., Sabay na umuwi kina Belen at Lando mula sa paaralan.
-Nagpatuyo ng mga dahon nina Lina at Nena. | Nagpatuyo ng mga dahon sina Lina at Nena. | Nagpatuyo ng mga dahon ng Lina at Nena., Nagpatuyo ng mga dahon nang Lina at Nena., Nagpatuyo ng mga dahon kina Lina at Nena.
-Sumakay nina Lito at Pina sa pinakahuling bus. | Sumakay sina Lito at Pina sa pinakahuling bus. | Sumakay ng Lito at Pina sa pinakahuling bus., Sumakay nang Lito at Pina sa pinakahuling bus., Sumakay kina Lito at Pina sa pinakahuling bus.
+Pumunta nina Mila at Dino sa panaderya. | Pumunta sina Mila at Dino sa panaderya. | Pumunta ng Mila at Dino sa panaderya., Pumunta nang Mila at Dino sa panaderya., Pumunta sina si Mila at Dino sa panaderya.
+Magkasamang namili nina Rene at Belen ng mga gulay. | Magkasamang namili sina Rene at Belen ng mga gulay. | Magkasamang namili ng Rene at Belen ng mga gulay., Magkasamang namili nang Rene at Belen ng mga gulay., Magkasamang namili sina si Rene at Belen ng mga gulay.
+Nagwalis nina Lando at Lina sa bakuran. | Nagwalis sina Lando at Lina sa bakuran. | Nagwalis ng Lando at Lina sa bakuran., Nagwalis nang Lando at Lina sa bakuran., Nagwalis sina si Lando at Lina sa bakuran.
+Nakaupo nina Lito at Cora sa iisang bangko. | Nakaupo sina Lito at Cora sa iisang bangko. | Nakaupo ng Lito at Cora sa iisang bangko., Nakaupo nang Lito at Cora sa iisang bangko., Nakaupo sina si Lito at Cora sa iisang bangko.
+Umalis nina Nena at Pina bago magtanghali. | Umalis sina Nena at Pina bago magtanghali. | Umalis ng Nena at Pina bago magtanghali., Umalis nang Nena at Pina bago magtanghali., Umalis sina si Nena at Pina bago magtanghali.
+Naghintay nina Pia at Fe sa lilim ng puno. | Naghintay sina Pia at Fe sa lilim ng puno. | Naghintay ng Pia at Fe sa lilim ng puno., Naghintay nang Pia at Fe sa lilim ng puno., Naghintay sina si Pia at Fe sa lilim ng puno.
+Nagkita nina Liza at Dino sa bungad ng gusali. | Nagkita sina Liza at Dino sa bungad ng gusali. | Nagkita ng Liza at Dino sa bungad ng gusali., Nagkita nang Liza at Dino sa bungad ng gusali., Nagkita sina si Liza at Dino sa bungad ng gusali.
+Dumaan nina Mila at Rene sa palengke. | Dumaan sina Mila at Rene sa palengke. | Dumaan ng Mila at Rene sa palengke., Dumaan nang Mila at Rene sa palengke., Dumaan sina si Mila at Rene sa palengke.
+Sabay na umuwi nina Belen at Lando mula sa paaralan. | Sabay na umuwi sina Belen at Lando mula sa paaralan. | Sabay na umuwi ng Belen at Lando mula sa paaralan., Sabay na umuwi nang Belen at Lando mula sa paaralan., Sabay na umuwi sina si Belen at Lando mula sa paaralan.
+Nagpatuyo nina Lina at Nena ng mga dahon. | Nagpatuyo sina Lina at Nena ng mga dahon. | Nagpatuyo ng Lina at Nena ng mga dahon., Nagpatuyo nang Lina at Nena ng mga dahon., Nagpatuyo kay Lina at Nena ng mga dahon.
+Sumakay nina Lito at Pina sa pinakahuling bus. | Sumakay sina Lito at Pina sa pinakahuling bus. | Sumakay ng Lito at Pina sa pinakahuling bus., Sumakay nang Lito at Pina sa pinakahuling bus., Sumakay sina si Lito at Pina sa pinakahuling bus.
 Lumakad siya ng dahan-dahan para hindi magising ang bata. | Lumakad siya nang dahan-dahan para hindi magising ang bata. | Lumakad siya ang dahan-dahan para hindi magising ang bata., Lumakad siya si dahan-dahan para hindi magising ang bata., Lumakad siya ni dahan-dahan para hindi magising ang bata.
 Tinupi ni Cora ng maayos ang mga tuwalya. | Tinupi ni Cora nang maayos ang mga tuwalya. | Tinupi ni Cora ang maayos ang mga tuwalya., Tinupi ni Cora si maayos ang mga tuwalya., Tinupi ni Cora ni maayos ang mga tuwalya.
 Mag-usap tayo ng mahina habang may natutulog. | Mag-usap tayo nang mahina habang may natutulog. | Mag-usap tayo ang mahina habang may natutulog., Mag-usap tayo si mahina habang may natutulog., Mag-usap tayo ni mahina habang may natutulog.
@@ -1331,17 +1318,17 @@ Lumabas ko ng bahay pagkalipas ng alas-otso. | Lumabas ako ng bahay pagkalipas n
 Nakita ako ang bisikleta sa likod ng garahe. | Nakita ko ang bisikleta sa likod ng garahe. | Nakita sa ko ang bisikleta sa likod ng garahe., Nakita kayo ang bisikleta sa likod ng garahe., Nakita tayo ang bisikleta sa likod ng garahe.
 Nagsuklay ko bago humarap sa mga bisita. | Nagsuklay ako bago humarap sa mga bisita. | Nagsuklay sa ko bago humarap sa mga bisita., Nagsuklay namin bago humarap sa mga bisita., Nagsuklay iyo bago humarap sa mga bisita.
 Inayos ako ang gusot na manggas bago kami umalis. | Inayos ko ang gusot na manggas bago kami umalis. | Inayos sa ko ang gusot na manggas bago kami umalis., Inayos kayo ang gusot na manggas bago kami umalis., Inayos tayo ang gusot na manggas bago kami umalis.
-Bumili si Nena ng dalawa mangga. | Bumili si Nena ng dalawang mangga. | Bumili si Nena ng dalawang pakwan., Bumili si Nena ng tatlong mangga., Bumili si Nena ng apat na mangga.
-Ang bag na ko ay nasa ilalim ng mesa. | Ang bag ko ay nasa ilalim ng mesa. | Ang bag niya ay nasa ilalim ng mesa., Ang bag ko ay nasa ibabaw ng mesa., Ang bag ng ko ay nasa ilalim ng mesa.
-May na bagong tuwalya sa aparador. | May bagong tuwalya sa aparador. | May bagong kumot sa aparador., May bagong tuwalya sa sampayan., May ang bagong tuwalya sa aparador.
-Kahapon lang kami bibili ng bagong kutson at nagamit na namin ito kagabi. | Kahapon lang kami bumili ng bagong kutson at nagamit na namin ito kagabi. | Kahapon lang kami bumili ng bagong unan at nagamit na namin ito kagabi., Kahapon lang kami bumili ng bagong kutson at nagamit na namin ito kaninang umaga., Kahapon lang kami bibilhin ng bagong kutson at nagamit na namin ito kagabi.
-Ang maliit aso ay natutulog sa ilalim ng silya. | Ang maliit na aso ay natutulog sa ilalim ng silya. | Ang maliit na pusa ay natutulog sa ilalim ng silya., Ang maliit na aso ay natutulog sa ibabaw ng silya., Ang maliit nang aso ay natutulog sa ilalim ng silya.
-Maghanda ka ng ng dalawang malinis na baso. | Maghanda ka ng dalawang malinis na baso. | Maghanda ka ng dalawang malinis na tasa., Maghanda ka ng tatlong malinis na baso., Maghanda ka ng ang dalawang malinis na baso.
-Kanina pa ako naghihintay ang unang bus. | Kanina pa ako naghihintay ng unang bus. | Kanina pa ako naghihintay ng huling bus., Kanina pa kami naghihintay ng unang bus., Kanina pa ako hinihintay ng unang bus.
-Hindi nagdala ang payong si Cora ngayon. | Hindi nagdala ng payong si Cora ngayon. | Hindi nagdala ng sumbrero si Cora ngayon., Nagdala ng payong si Cora ngayon., Hindi nagdala ang payong ni Cora ngayon.
-Gustong ko pang magbasa ng isa pang pahina. | Gusto ko pang magbasa ng isa pang pahina. | Gusto ko pang magsulat ng isa pang pahina., Gusto niya pang magbasa ng isa pang pahina., Gusto ng ko pang magbasa ng isa pang pahina.
-Mas mabigat ito kaysa sa sa lumang bag. | Mas mabigat ito kaysa sa lumang bag. | Mas magaan ito kaysa sa lumang bag., Mas mabigat ito kaysa sa bagong bag., Mas mabigat ito kaysa sa ng lumang bag.
-Bukas pa namin isinauli ang hiniram naming aklat. | Bukas pa namin isasauli ang hiniram naming aklat. | Mamaya na namin isasauli ang hiniram naming aklat., Bukas pa namin isasauli ang hiniram naming susi., Sa susunod na linggo pa namin isasauli ang hiniram naming aklat.
+Bumili si Nena ng dalawa mangga. | Bumili si Nena ng dalawang mangga. | Bumili si Nena ng dalawang na mangga., Bumili si Nena ng dalawa ng mangga., Bumili si Nena ng dalawa nang mangga.
+Ang bag na ko ay nasa ilalim ng mesa. | Ang bag ko ay nasa ilalim ng mesa. | Ang bag nang ko ay nasa ilalim ng mesa., Ang bag ko na ay nasa ilalim ng mesa., Ang bag ng ko ay nasa ilalim ng mesa.
+May na bagong tuwalya sa aparador. | May bagong tuwalya sa aparador. | May bagong na tuwalya sa aparador., May bago tuwalya sa aparador., May ang bagong tuwalya sa aparador.
+Kahapon lang kami bibili ng bagong kutson at nagamit na namin ito kagabi. | Kahapon lang kami bumili ng bagong kutson at nagamit na namin ito kagabi. | Kahapon lang kami bumibili ng bagong kutson at nagamit na namin ito kagabi., Kahapon lang kami bumili bagong kutson at nagamit na namin ito kagabi., Kahapon lang kami bibilhin ng bagong kutson at nagamit na namin ito kagabi.
+Ang maliit aso ay natutulog sa ilalim ng silya. | Ang maliit na aso ay natutulog sa ilalim ng silya. | Ang maliit ng aso ay natutulog sa ilalim ng silya., Ang maliit na ng aso ay natutulog sa ilalim ng silya., Ang maliit nang aso ay natutulog sa ilalim ng silya.
+Maghanda ka ng ng dalawang malinis na baso. | Maghanda ka ng dalawang malinis na baso. | Maghanda ka ng dalawa malinis na baso., Maghanda ka nang dalawang malinis na baso., Maghanda ka ng ang dalawang malinis na baso.
+Kanina pa ako naghihintay ang unang bus. | Kanina pa ako naghihintay ng unang bus. | Kanina pa ako naghihintay nang unang bus., Kanina pa ako naghihintay unang bus., Kanina pa ako naghihintay ng una bus.
+Hindi nagdala ang payong si Cora ngayon. | Hindi nagdala ng payong si Cora ngayon. | Hindi nagdala nang payong si Cora ngayon., Hindi nagdala payong si Cora ngayon., Hindi nagdala sa payong si Cora ngayon.
+Gustong ko pang magbasa ng isa pang pahina. | Gusto ko pang magbasa ng isa pang pahina. | Gusto ko pang magbasa ng isa na pahina., Gusto ko pang magbasa ng isang pang pahina., Gusto ng ko pang magbasa ng isa pang pahina.
+Mas mabigat ito kaysa sa sa lumang bag. | Mas mabigat ito kaysa sa lumang bag. | Mas mabigat ito kaysa ng lumang bag., Mas mabigat ito kaysa sa nang lumang bag., Mas mabigat ito kaysa sa ng lumang bag.
+Bukas pa namin isinauli ang hiniram naming aklat. | Bukas pa namin isasauli ang hiniram naming aklat. | Bukas pa namin isinasauli ang hiniram naming aklat., Bukas pa namin isasauli ng hiniram naming aklat., Bukas pa namin isasauli ang hiniram namin aklat.
 ''',
   'groups': r'''
 Gamit sa higaan: unan, kumot, punda, sapin
@@ -1355,7 +1342,7 @@ Prutas na maasim: kamias, kalamansi, santol, dayap
 Karaniwang sasakyang panlupa: dyip, bus, traysikel, kotse
 
 Gamit sa paglalaba: batya, sabong panlaba, sipit, sampayan
-Apat na bantas: kuwit, tuldok, tutuldok, kudlit
+Mga bantas: kuwit, tuldok, tutuldok, gitling
 Panghimagas na malamig: sorbetes, halo-halo, mais con yelo, buko pandan
 Karaniwang nararamdamang sintomas: sipon, ubo, lagnat, hilo
 
@@ -1376,7 +1363,7 @@ Pang-ayos ng buhok: suklay, pomada, gel, sipit
 
 Bahagi ng pinto: bisagra, seradura, hawakan, hamba
 Matamis na kakanin: sapin-sapin, kalamay, biko, kutsinta
-Mga puwesto sa paaralan: guro, punongguro, guwardiya, tagapayo
+Mga nagtatrabaho sa paaralan: guro, punongguro, guwardiya, tagapayo
 Hayop sa pastulan: baka, kalabaw, kambing, tupa
 
 Gamit sa pananahi: sinulid, didal, karayom, metro
@@ -1386,18 +1373,18 @@ Mga bilihang bukas: palengke, talipapa, tiyangge, puwesto
 
 Tumatakip sa katawan: dyaket, balabal, kapote, roba
 Halamang pampalasa: luya, luyang dilaw, tanglad, siling labuyo
-Mga kamag-anak sa kasal: biyenan, bayaw, hipag, manugang
+Mga kamag-anak sa bisa ng kasal: biyenan, bayaw, hipag, manugang
 Bahagi ng bisikleta: pedal, kadena, manibela, rayos
 
 Mga damit pang-itaas: blusa, polo, kamiseta, sando
 Hayop na pinagkukunan ng karne: baboy, baka, manok, kambing
 Apat na patinig: a, e, i, u
-Pook na may tubig: ilog, lawa, dagat, sapa
+Mga anyong-tubig: ilog, lawa, dagat, sapa
 
 Mga damit pang-ibaba: palda, pantalon, salawal, shorts
 Mga hulmahan ng pagkain: lyanera, molde ng puto, molde ng keyk, molde ng yelo
 Gawaing ginagawa sa bibig: ngumunguya, lumulunok, dumudura, humahalik
-Mga bulaklak na pantanim: sampagita, rosal, santan, gumamela
+Mga halamang namumulaklak sa hardin: sampagita, rosal, santan, gumamela
 
 Mga isinusuot sa ulo: sombrero, gora, turbante, salakot
 Pampaasim sa ulam: suka, sampalok, batwan, kamias
@@ -1416,7 +1403,7 @@ Mga dekorasyon sa dingding: kuwadro, poster, mural, tapiserya
 
 Tawag sa mga magulang: inay, itay, nanay, tatay
 Pangunahing galaw sa lupa: lakad, takbo, talon, gapang
-Mga lutong may mais: binatog, nilagang mais, popcorn, maja blanca
+Mga lutong may mais: binatog, nilagang mais, binusang mais, maja blanca
 Mga tunog ng hayop: tahol, tilaok, huni, unga
 
 Mga ninuno sa pamilya: lolo, lola, lolo sa tuhod, lola sa tuhod
@@ -1431,7 +1418,7 @@ Mga hugis sa papel: bilog, parisukat, parihaba, tatsulok
 
 Lalagyan ng inumin: tasa, pitsel, termos, baso
 Libangang gumagamit ng papel: origami, collage, paper cutting, paper mache
-Mga malalaking sasakyang panlupa: trak, bus, van, dyip
+Malalaking sasakyang panlupa: trak, bus, traktora, pison
 Hayop na gumagapang: butiki, ahas, bayawak, bulati
 
 Panghiwa sa kusina: kutsilyo, balisong, maliit na itak, kitchen shears
@@ -1449,7 +1436,7 @@ Mga maalat na panimpla: asin, patis, toyo, bagoong
 Mga gawain sa bahay: pamamalantsa, pamamalengke, paglilinis, paghuhugas
 Pasilidad para sa palakasan: gimnasio, oval, palanguyan, palaruan
 
-Mga oras ng pagkain: almusal, tanghalian, meryenda, hapunan
+Mga tawag sa pagkain ayon sa oras: almusal, tanghalian, meryenda, hapunan
 Sukat gamit ang katawan: dangkal, dipa, talampakan, hakbang
 Mga damit na panloob: kamison, kamiseta, salawal, sando
 Bahagi ng gitara: kuwerdas, fret, tulay, tuner
@@ -1460,9 +1447,9 @@ Mga tunog sa paligid: busina, kalabog, lagapak, dagundong
 Laruan na pinaiikot: trumpo, yo-yo, roleta, windmill
 
 Mga asignatura sa paaralan: matematika, agham, kasaysayan, Filipino
-Mga tindang pang-almusal: taho, lugaw, pandesal, champorado
+Mga tindang pang-almusal: taho, lugaw, pandesal, tsamporado
 Pampatakip ng lalagyan: takip, tansan, tapunan, selyo
-Mga tanawing tabing-dagat: alon, batuhan, buhangin, kabibe
+Mga nakikita sa tabing-dagat: alon, batuhan, buhangin, kabibe
 
 Mga gamit sa maleta: damit, medyas, tsinelas, suklay
 Mga lamang-ugat: kamote, gabi, kamoteng kahoy, ube
@@ -1481,22 +1468,22 @@ Pangunahing pandama: paningin, pang-amoy, pandinig, panlasa
 
 Tindahan ayon sa paninda: botika, panaderya, karniserya, talipapa
 Mga hayop na may sungay: kalabaw, kambing, usa, tupa
-Takbo ng tubig: agos, ragasa, alon, buhos
-Panglinis ng sahig: walis, basahan, mop, pandakot
+Mga galaw ng tubig: pag-agos, pagragasa, pag-alon, pagbuhos
+Panglinis ng sahig: walis, basahan, lampaso, pandakot
 
 Mga laman ng pitaka: lisensiya, ID, perang papel, barya
 Karaniwang isdang maliliit: dilis, biya, dulong, tawilis
-Mga uri ng ulap: cirrus, cumulus, stratus, nimbus
+Mga uri ng ulap: cirrus, cumulus, stratus, nimbostratus
 Mga gamit sa pagtugtog: piyano, plawta, tambol, biyolin
 
 Panukat ng oras: relo, orasan, stopwatch, hourglass
-Ibon na nangangaso: agila, lawin, kuwago, tagak
+Mga ibong mandaragit: agila, lawin, kuwago, palkon
 Mga may hawakang kasangkapan: pitsel, pala, tabo, palakol
 Mga bahagi ng paa: sakong, talampakan, bukung-bukong, hinlalaki
 
 Mga tawag sa kamag-anak: pamangkin, pinsan, tiya, tiyo
 Gulay na puwedeng igisa: monggo, sayote, sitaw, repolyo
-Mga sisidlang hinabi: bayong, bakol, buslo, basket
+Mga sisidlang hinabi: bayong, bakol, buslo, tiklis
 Panghiwalay sa trapiko: guhit, isla, kono, barikada
 
 Gamit sa pagmamarka: pananda, krayola, tisa, marker
@@ -1506,7 +1493,7 @@ Likas na anyong lupa: bundok, burol, kapatagan, lambak
 
 Panlinis ng bahay: detergent, bleach, disinfectant, glass cleaner
 Malalaking hayop sa dagat: pating, balyena, lumba-lumba, pawikan
-Mga papel sa paligsahan: atleta, hurado, reperi, tagasanay
+Mga tungkulin sa paligsahan: atleta, hurado, reperi, tagasanay
 Pampalapot sa pagluluto: arina, gawgaw, galapong, sago
 
 Pampainit ng katawan: dyaket, suwiter, kardigan, balabal
@@ -1515,12 +1502,12 @@ Mga bungang may buto: abokado, mangga, melokoton, duhat
 Maliliit na tunog: bulong, kaluskos, lagaslas, tikatik
 
 Mga guhit sa kalsada: gitnang guhit, tawiran, palaso, guhit-hinto
-Mga uri ng damo: kugon, talahib, bermuda, tanglad
+Mga uri ng damo: kugon, talahib, damong Bermuda, tanglad
 Mga sawsawang maanghang: sukang sili, toyong sili, bagoong sili, langis ng sili
 Mga galaw ng kamay: kaway, turo, palakpak, pitik
 
 Pampatakbo ng sasakyan: gasolina, krudo, baterya, kuryente
-Mga hugis na may bolyum: kubo, kono, silindro, espera
+Mga hugis na tatlong-dimensiyonal: kubo, kono, silindro, globo
 Mga meryendang pinirito: turon, maruya, karioka, banana cue
 Tanim na may mabangong dahon: pandan, tanglad, yerbabuena, romero
 
@@ -1540,13 +1527,13 @@ Nilulutong mula sa bigas: lugaw, biko, sinangag, puto
 Mga bahagi ng pelikula: eksena, diyalogo, tauhan, wakas
 
 Mga gamit sa hardin: asarol, pala, kalaykay, karit
-Mga bungang may himulmol: rambutan, milokoton, kiwi, mabolo
+Mga bungang may himulmol: rambutan, melokoton, prutas na kiwi, mabolo
 Mga larong nasa mesa: dama, ahedres, domino, sungka
 Mga planeta sa kalawakan: mundo, marte, benus, saturno
 
-Mga likidong panlinis: suka, sabong likido, bleach, peroxide
+Mga likidong panlinis: suka, sabong likido, pampaputi, alkohol
 Mga insektong naaakit sa ilaw: salagubang, gamu-gamo, kuliglig, tipaklong
-Mga inuming pampalamig: samalamig, sago't gulaman, buko juice, melon juice
+Mga inuming pampalamig: samalamig, sago't gulaman, tubig ng buko, katas ng melon
 Makikita sa bus: drayber, konduktor, pasahero, upuan
 
 Mga lalagyan sa kusina: garapon, bilao, banga, mangkok
@@ -1559,8 +1546,8 @@ Mga bahagi ng aklat: pabalat, pahina, paunang salita, talasalitaan
 Makikita sa pamilihan: puwesto, pasilyo, kahera, bodega
 Bahagi ng ibon: tuka, balahibo, pakpak, buntot
 
-Mga kubyertos sa pagkain: kutsara, tinidor, kutsilyo, chopsticks
-Mga larong may net: badminton, tenis, volleyball, sepak takraw
+Mga kubyertos sa pagkain: kutsara, tinidor, kutsilyo, kutsarita
+Mga larong may lambat: badminton, tenis, balibol, sepak takraw
 Pangkaraniwang lamang-dagat: pusit, tahong, hipon, alimasag
 Mga opisyal na dokumento: resibo, sertipiko, diploma, lisensiya
 
@@ -1570,18 +1557,18 @@ Makikita sa ilalim ng dagat: korales, perlas, damong-dagat, bituing-dagat
 Gawaing nakaupo sa mesa: pagbabasa, pagsusulat, pagguhit, pagbibilang
 
 Pampasarap na mabango: laurel, paminta, kanela, anis
-Sumasakay sa barko: kapitan, tripulante, pasahero, marinero
+Mga nasa barko: kapitan, marinero, pasahero, kusinero
 Mga lamang-loob ng tao: bituka, atay, lapay, bato
 Mga tunog ng kampana: ting, tong, ding, dong
 
 Mga gamit sa pamamalantsa: plantsa, plantsahan, pamwisik, almirol
-Mga pagkaing may masa: lumpia, siomai, empanada, siopao
+Mga pagkaing may balot na gawa sa harina: lumpia, siomai, empanada, siopao
 Mga anyong tubig sa panahon: hamog, ambon, ulan, niyebe
 Mga uri ng pangungusap: patanong, padamdam, pautos, pasalaysay
 
 Mga salita sa bilihan: tawad, hulugan, suki, diskuwento
 Mga lamang-dagat na may kabibi: talaba, tulya, halaan, tahong
-Hugis ng mga linya: tuwid, alon-alon, kurbado, zigzag
+Hugis ng mga linya: tuwid, alon-alon, kurbado, pasigsag
 Mga pasyalang may tuluyan: resort, kampuhan, hotel, bahay-bakasyun
 
 Madalas ihanda sa pista: pansit, lumpia, embutido, sapin-sapin
@@ -1614,19 +1601,19 @@ Mga halamang gumagapang: kalabasa, patola, sitaw, sigarilyas
 Mga bahagi ng sasakyan: preno, gulong, silinyador, klats
 Mga sayaw na pang-entablado: tinikling, singkil, maglalatik, pandanggo
 
-Malalaking lalagyan ng tubig: drum, tangke, galon, balde
-Mga piraso ng damit: manggas, kuwelyo, laylayan, butones
+Malalaking lalagyan ng tubig: bariles, tangke, galon, balde
+Mga bahagi ng damit: manggas, kuwelyo, laylayan, butones
 Mga tirahan ng hayop: kulungan, pugad, lungga, kuwadra
 Mga anyong lupang mataas: burol, bundok, bulkan, talampas
 
-Tinda sa tindahang bakal: pako, turnilyo, bisagra, kadena
+Tinda sa tindahan ng mga kasangkapang pambahay at pangkumpuni: pako, turnilyo, bisagra, kadena
 Mga inuming pang-almusal: kape, tsaa, kakaw, gatas
 Mga panghimagas na may gatas: pastilyas, yema, leche flan, sorbetes
 Mga ibon sa bukid: maya, tagak, pugo, kalapati
 
 Mga lutuang panghapag: adobo, sinigang, menudo, mechado
 Mga kulay ng bandila: pula, asul, dilaw, puti
-Paraan ng pagluto: prito, ihaw, laga, singaw
+Mga paraan ng pagluluto: pagprito, pag-ihaw, pagpapakulo, pagpapasingaw
 Mga kasukasuan ng katawan: siko, tuhod, balikat, pulsuhan
 
 Mga daanang patawid: tulay, tawirang tao, overpass, underpass
@@ -1645,7 +1632,7 @@ Libangang may tugtog: pagkanta, pagsayaw, pagtugtog, paghimig
 Mga isdang mabubuhay sa lawa: tilapya, karpa, hito, dalag
 
 Mga dinig sa kalsada: busina, sirena, kalabog, pito
-Mga parte ng bag: hawakan, bulsa, siper, strap
+Mga parte ng bag: hawakan, bulsa, siper, bretel
 Mga taba sa kusina: mantika, margarina, mantikilya, sebo
 Trabaho na kaharap ang mamimili: manlalako, tindera, kahera, weyter
 
@@ -1664,7 +1651,7 @@ Kanlungan sa ulan: payong, tolda, silong, bubong
 Mga bahagi ng kalsada: bangketa, kanal, tawiran, kanto
 Mga nakikilala sa restawran: kusinero, weyter, kahera, tagahugas
 
-Mga pagkaing karaniwang tinutuhog: isaw, fishball, kikiam, kwek-kwek
+Mga pagkaing karaniwang tinutuhog: isaw, bolang isda, kikiam, kwek-kwek
 Mga dalang pangtakbo: sapatos, stopwatch, numero, botelya
 Mga alagang may balahibo: pusa, hamster, aso, kuneho
 Mga ilaw sa loob: bombilya, lampara, ilawang mesa, ilawang kisame
@@ -1682,10 +1669,10 @@ Mga kasangkapan sa pagguhit: krayola, lapis, pastel, ruler
 Mga gawain sa paliguan: pagsasabon, pagbabanlaw, pagpupunas, pagsusuklay
 Mga bahagi ng maikling kuwento: tauhan, tagpuan, banghay, wakas
 Mga makikita sa balat: pekas, nunal, galos, peklat
-Mga halamang may tinik: rosas, cactus, bougainvillea, kalamansi
+Mga halamang may tinik: rosas, kaktus, bugambilya, kalamansi
 
 Mga nakasabit sa dingding: kalendaryo, orasan, larawan, salamin
-Mga larong de-koponan: basketbol, futbol, volleyball, softball
+Mga larong de-koponan: basketbol, putbol, balibol, sepak takraw
 Mga anyo ng tinapay: pandesal, panderegla, pan de leche, ensaymada
 Mga bahagi ng estasyon: riles, peron, tarangkahan, silid-hintayan
 
@@ -1696,8 +1683,8 @@ Mga nakasabit na bunga: niyog, papaya, bayabas, duhat
 
 Gawaing pampista sa baryo: parada, sayawan, kantahan, palaro
 Makukuhang gulay sa bukid: sitaw, kalabasa, malunggay, okra
-Mga pantapal sa malamig: kumot, dyaket, termal, suwiter
-Mga panlinis sa banyo: eskoba, bleach, mop, timba
+Mga pampainit ng katawan: kumot, dyaket, balabal, suwiter
+Mga panlinis sa banyo: eskoba, pampaputi, lampaso, timba
 
 Mga sangkap ng palamig: yelo, asukal, sago, pandan
 Mga laman ng pangunang lunas: bulak, benda, gasa, plaster
@@ -1724,15 +1711,15 @@ Mga karera sa paglangoy: freestyle, backstroke, breaststroke, butterfly
 Malalamig na panghimagas: halo-halo, sorbetes, ice candy, mais con yelo
 Mga hugis sa kuwaderno: tatsulok, parisukat, rombo, biluhaba
 
-Mga lamang-dagat na may sipit: alimango, alimasag, ulang, lobster
+Mga lamang-dagat na may matigas na baluti: alimango, alimasag, sugpo, pitik-pitik
 Mga bulaklak na mababango: sampagita, ilang-ilang, rosal, liryo
-Pantanggal ng dumi: espongha, basahan, brush, sabon
+Pantanggal ng dumi: espongha, basahan, eskoba, sabon
 Mga tawag sa kamag-anak: kapatid, pinsan, tiyahin, tiyuhin
 
 Mga bahagi ng payong: tela, hawakan, tadyang, tangkay
 Mga dinidikdik na pampalasa: bawang, luya, paminta, tanglad
 Mga buwan bago Mayo: Enero, Pebrero, Marso, Abril
-Mga palayaw sa magulang: mama, papa, nanay, tatay
+Mga tawag sa magulang: mama, papa, nanay, tatay
 
 Mga punong namumunga: santol, duhat, kaymito, mabolo
 Mga tulak na sasakyan: kariton, kareta, andador, trolley
@@ -1749,13 +1736,13 @@ Mga handaan sa pamilya: kaarawan, anibersaryo, pagtatapos, salu-salo
 Mga sukat sa resipi: tasa, kutsara, kutsarita, kurot
 Mga bahagi ng bahay: silong, kisame, pasamano, haligi
 
-Mga bahagi ng palay: uhay, butil, ipa, dayami
+Mga bahagi at tira ng palay: uhay, butil, ipa, dayami
 Mga imbakang may takip: garapon, lata, kahon, sisidlan
 Mga inilulubog sa sawsawan: lumpia, tokwa, siomai, kwek-kwek
 Mga tauhan sa biyahe: piloto, konduktor, tsuper, kapitan
 
 Mga gamit na tinutupi: banig, kumot, damit, mantel
-Mga prutas na pinatutuyo: ubas, datiles, igos, plum
+Mga prutas na pinatutuyo: ubas, datiles, igos, sirwelas
 Mga galaw ng manlalangoy: sipa, sagwan, sisid, lutang
 Mga tao sa kalsada: pedestrian, drayber, enforcer, manininda
 
@@ -1765,7 +1752,7 @@ Mga suot sa pulsuhan: pulseras, relo, wristband, bangle
 Mga prutas na may katas: pinya, pakwan, melon, dalandan
 
 Panggatong sa kalan: uling, tuyong kahoy, gaas, gasul
-Mga larong may goal: futbol, futsal, hockey, handball
+Mga larong may tarangkahang pinupuntirya: putbol, futsal, hoki, handbol
 Mga bahagi ng makinilya: teklado, rolyo, ribbon, baras
 Mga halamang may amoy: pandan, tanglad, yerbabuena, balanoy
 
@@ -1789,14 +1776,14 @@ Mga ginagawa sa labada: pagbababad, pagkuskos, pagpiga, pagsasampay
 Mga prutas na may dagta: langka, marang, santol, mangga
 Mga panandaliang pakiramdam: antok, gutom, uhaw, ginaw
 
-Mga hugis ng pasta: espageti, makaroni, penne, lasagna
+Mga uri ng pasta: espageti, makaroni, pene, lasanya
 Mga kagamitang pantanim: punlaan, pandilig, paso, pala
 Mga sasakyang pampubliko: bus, dyip, traysikel, tren
 Bahagi ng bibig: labi, ngalangala, gilagid, dila
 
 Mga pinipitas sa bakuran: sili, kalamansi, bayabas, malunggay
 Mga kagamitang panglarong de-gulong: scooter, roller skate, bisikleta, skateboard
-Mga karaniwang almusal: sinangag, champorado, pandesal, itlog
+Mga karaniwang almusal: sinangag, tsamporado, pandesal, itlog
 Gamit sa pagpapadala: sobre, selyo, kahon, balot
 
 Mga inilalatag sa higaan: kutson, sapin, kumot, kubrekama
@@ -1806,10 +1793,10 @@ Mga pampalamig sa pagkain: pridyider, freezer, cooler, yelo
 
 Mga telang pangdamit: seda, pelus, maong, lino
 Mga dahong ginagawang salad: letsugas, arugula, spinach, kale
-Bahagi ng punong niyog: puno, palapa, bunga, ugat
+Bahagi ng punong niyog: katawan, palapa, bunga, ugat
 Mga ginagawa sa hapag: sumubo, ngumunguya, lumulunok, uminom
 
-Mga sinasawsaw sa suka: chicharon, tokneneng, tokwa, lumpia
+Mga sinasawsaw sa suka: sitsaron, tokneneng, tokwa, lumpia
 Pangalan ng magkakasunod na araw: Lunes, Martes, Miyerkules, Huwebes
 Yari sa luwad: palayok, banga, laryo, paso
 Mga gamit sa tugtugang etniko: kulintang, agong, kubing, gangsa
@@ -1825,7 +1812,7 @@ Mga ibong nasa palayan: tikling, tagak, maya, kalapati
 Mga karamdaman sa tiyan: kabag, pagtatae, impatso, pagtitibi
 
 Mga itinitinda sa panaderya: hopia, monay, pandesal, ensaymada
-Mga mapusyaw na kulay: rosas, lila, krema, mint
+Mga mapusyaw na kulay: murang rosas, murang lila, krema, murang luntian
 Mga aksesorya sa kasuotan: brotsa, bandana, sinturon, pulseras
 Buhay sa bakawan: alimango, talangka, talaba, butete
 
@@ -1837,7 +1824,7 @@ Lalong nararamdaman sa tag-init: init, alinsangan, uhaw, banas
 Mga gamit sa pagpipinta: paleta, pinsel, pintura, kambas
 Mga bahagi ng insekto: ulo, dibdib, tiyan, antena
 Mga hintuan ng sasakyan: kanto, hintayan, terminal, estasyon
-Mga handa kapag may kaarawan: keyk, spaghetti, sorbetes, lumpia
+Mga handa kapag may kaarawan: keyk, espageti, sorbetes, lumpia
 
 Mga bahagi ng maong: bulsa, siper, laylayan, butones
 Mga tulang may sukat: tanaga, dalit, awit, korido
@@ -1846,25 +1833,25 @@ Mga insektong peste sa bahay: lamok, langaw, ipis, pulgas
 
 Mga sinasakyan sa lalawigan: habal-habal, kuliglig, traysikel, dyip
 Mga lutong may tokwa: tokwa't baboy, sisig na tokwa, adobong tokwa, pritong tokwa
-Mga kilos ng hangin: ihip, bugso, simoy, hagibis
+Mga galaw ng hangin: ihip, bugso, simoy, pag-ikot
 Mga bahagi ng pahina: pamagat, talababa, palugit, bilang-pahina
 
 Mga suot sa paa: bakya, medyas, bota, tsinelas
-Prutas na maitim ang balat: duhat, ubas, mangosteen, plum
+Mga prutas na maitim ang balat: duhat, maitim na ubas, mangostan, bignay
 Mga basurang nabubulok: balat ng ube, tirang kanin, dahon, balat ng itlog
-Mga lugar na nakatago: silong, lungga, kuweba, yungib
+Mga lugar na nakatago: silong, lungga, kuweba, tagong silid
 
 Gamit sa pagputol: gunting, lagari, itak, kuter
-Mga piyesa ng ahedres: hari, reyna, obispo, kabayo
+Mga piyesa ng ahedres: hari, reyna, alpil, kabayo
 Mga dekorasyon sa pista: banderitas, arko, lobo, telang makulay
 Mga alagang may pakpak: manok, loro, gansa, pato
 
-Mga daanan ng hininga: ilong, lalamunan, bronkyo, baga
-Mga maliliit na pagkaing maalat: kropek, chichirya, mani, pretzel
+Mga daluyan ng hangin sa katawan: ilong, trakea, bronkyo, bronkyolo
+Maliliit na pagkaing maalat: kropek, sitsaron, mani, butong pakwan
 Mga naglalako sa lansangan: magtataho, magbabalut, magmamani, magpuputo
 Mga pook sa kuwento: gubat, palasyo, kuweba, hardin
 
-Mga kayumangging pampalasa: kanela, anis, nutmeg, kumin
+Mga kayumangging pampalasa: kanela, anis, moskada, kumin
 Mga hugis sa papel: bilog, tatsulok, parisukat, biluhaba
 Mga inuming mainit: kape, salabat, tsaa, kakaw
 Mga malalakas na hangin: bagyo, buhawi, unos, sigwa
@@ -1886,7 +1873,7 @@ Mga ginagamit sa paggantsilyo: gantsilyo, sinulid, gunting, pantanda
 
 Mga bahagi ng pinto: bisagra, hawakan, trangka, susian
 Mga naririnig sa umaga: tilaok, huni, tahol, sipol
-Mga prutas sa salad: mansanas, ubas, peras, pinya
+Mga prutas sa ensalada: mansanas, ubas, peras, pinya
 Mga inuming hindi matamis: tubig, tsaa, kape, salabat
 
 Matatagpuan sa palaruan: seesaw, slide, swing, monkey bars
@@ -1910,7 +1897,7 @@ Pampalapot ng sarsa: arina, gawgaw, galapong, durog na mani
 Mga pagkaing niluto sa mantika: turon, maruya, kwek-kwek, lumpia
 
 Mga pasilidad sa barangay: barangay hall, health center, day care, covered court
-Mga pampatamis mula sa tubo: asukal na pula, panutsa, muscovado, molasses
+Mga pampatamis mula sa tubo: asukal na pula, panutsa, maskobado, pulot ng tubo
 Gumagawa ng damit: modista, mananahi, sastre, tagaburda
 Mga nakikita sa salu-salo: handa, bisita, regalo, lobo
 
@@ -1922,11 +1909,11 @@ Mga gamit sa heometriya: ruler, compass, protractor, set square
 Mga halamang may baging: sitaw, upo, patola, kalabasa
 Mga hiwa ng karneng baboy: liyempo, kasim, pigi, lomo
 Gawain sa silid-aklatan: magbasa, maghiram, magsauli, magsaliksik
-Mga bahagi ng pantalon: bewang, bulsa, siper, laylayan
+Mga bahagi ng pantalon: baywang, bulsa, siper, laylayan
 
 Bahagi ng tren: bagon, makina, pinto, bintana
 Mga produktong binilad: tuyong pusit, dilis, daing, pasas
-Mga buto ng katawan: bungo, tadyang, gulugod, balagat
+Mga bahagi ng kalansay: bungo, tadyang, gulugod, balagat
 Mga alagang nangingitlog: manok, pato, pugo, gansa
 
 Mga pampahid sa labi: lip balm, lipstick, lip gloss, lip tint
@@ -1959,13 +1946,13 @@ Mga inilalagay sa pansit: repolyo, karot, gisantes, sitaw
 Mga panukat ng haba: yarda, pulgada, sentimetro, metro
 Sinusulat sa kuwaderno: tala, takdang-aralin, burador, talaarawan
 
-Inilalatag sa kama: punda, kumot, sapin, kubrekama
+Inilalatag sa kama: kutson, kumot, sapin, kubrekama
 Mga larong pangkalsada: tumbang preso, luksong tinik, sipa, habulan
 Mga sangkap ng sawsawan: suka, sibuyas, kamatis, sili
 Mga lagayan ng damit: aparador, estante, kabinet, maleta
 
 Mga gusaling panglungsod: munisipyo, paaralan, ospital, sinehan
-Mga bahagi ng pagsulat: burador, balangkas, rebisyon, kopya
+Mga yugto ng pagsulat: pagbabalangkas, pagbuburador, pagrerebisa, pagwawasto
 Gamit sa paghahabi: karete, sinulid, habihan, panusok
 Mga madulas na ibabaw: yelo, salamin, baldosa, marmol
 
@@ -1975,7 +1962,7 @@ Mga bungang may tinik: durian, langka, guyabano, rambutan
 Mga gawaing may bilang: magdagdag, magbawas, maghati, magparami
 
 Mga tanim na ginagawang tsaa: tsaang gubat, tanglad, luya, yerbabuena
-Laman ng toolbox: martilyo, plais, liyabe, distornilyador
+Laman ng kahon ng kasangkapan: martilyo, plais, liyabe, distornilyador
 Mga marka sa balat: pekas, nunal, peklat, pantal
 Mga ulam na may sabaw: pochero, tinola, sinigang, nilaga
 
@@ -1994,7 +1981,7 @@ Mga tradisyonal na meryenda: biko, puto, suman, palitaw
 Mga hayop na may galamay: pugita, pusit, dikya, anemona
 Katulong sa pagkatuto: guro, kaklase, tutor, tagapayo
 
-Mga isinasabit sa rak: tuwalya, kapote, dyaket, sumbrero
+Mga isinasabit sa sabitan: tuwalya, kapote, dyaket, sumbrero
 Mga pagkaing kinakakamay: pandesal, lumpia, turon, siopao
 Mga bahagi ng orasan: segundero, minutero, orasero, mukha
 Mga bulkan sa Pilipinas: Mayon, Taal, Kanlaon, Bulusan
@@ -2002,7 +1989,7 @@ Mga bulkan sa Pilipinas: Mayon, Taal, Kanlaon, Bulusan
 Mga pook na may pananim: halamanan, bukirin, punlaan, taniman
 Mga tinda sa panaderya: mamon, kababayan, biskwit, hopia
 Mga bahagi ng balangkas: bungo, tadyang, gulugod, balakang
-Mga dinaraanan sa mall: pasilyo, eskalador, elevator, hagdan
+Mga dinaraanan sa sentrong pamilihan: pasilyo, eskalador, asensor, hagdan
 
 Mga nakikita sa dalampasigan: kabibe, alon, buhangin, pawikan
 Kasuotang mahaba: pantalon, saya, toga, balabal
@@ -2014,13 +2001,13 @@ Salitang naglalarawan ng amoy: mabango, mabaho, maanggo, masangsang
 Mga meryenda na maalat: kropek, kraker, mani, chicharon
 Mga tawag sa naglalakbay: turista, pasahero, biyahero, manlalakbay
 
-Mga halamang nabubuhay sa tubig: lotus, kangkong, water lily, kiyapo
+Mga halamang nabubuhay sa tubig: loto, kangkong, liryo ng tubig, kiyapo
 Karne mula sa ibon: pabo, pato, manok, pugo
 Mga kasuotang yari sa maong: dyaket, shorts, palda, pantalon
 Mga gawaing kasama ang kaibigan: kuwentuhan, piknik, tawanan, kantahan
 
 Mga sumasagot sa tawag: resepsiyonista, operator, sekretarya, ahente
-Nagbibigay ng malamig na lilim: puno, payong, silong, tolda
+Mga nagbibigay ng lilim: puno, payong, silong, tolda
 Mga tinapay na pangmeryenda: pandesal, monay, mamon, pandekoko
 Mga ugat na gulay: kamote, singkamas, karot, labanos
 
@@ -2031,13 +2018,13 @@ Mga isinusuot sa pagtulog: padyama, pantulog, roba, daster
 
 Mga ulam na may toyo: adobo, bistek, humba, estofado
 Mga katangian ng kalangitan: maulap, maaliwalas, makulimlim, mahamog
-Mga instrumentong de-kuwerdas: biyolin, biyola, tselo, kontrabaho
+Mga instrumentong de-kuwerdas: biyolin, biyola, tselo, kontrabaso
 Mga kilos sa pagbati: pakikipagkamay, kaway, halik, tango
 
 Pinagkukunan ng tubig: gripo, balon, bukal, tangke
 Mga dinaraanan sa bukid: pilapil, daang lupa, tulay, sapa
-Mga uri ng lagayan: basket, bayong, tampipi, bakol
-Prutas na pang-shake: mangga, melon, abokado, saging
+Mga uri ng lagayan: kaing, bayong, tampipi, bakol
+Mga prutas na ginagawang malamig na inuming may gatas: mangga, melon, abokado, saging
 
 Gamit sa pag-aalaga ng aso: tali, kuwelyo, pakainan, kulungan
 Mga gamit panlaba: batya, sabong panlaba, sipit, almirol
@@ -2055,16 +2042,16 @@ Mga prutas sa bakuran: bayabas, papaya, santol, duhat
 Mga kilos na may tunog: palakpak, padyak, sipol, pitik
 
 Mga sasakyan sa lalawigan: habal-habal, kuliglig, bisikleta, traktora
-Mga bahagi ng daliri: kuko, buko, dulo, kasukasuan
+Mga bahagi ng daliri: kuko, buko, dulo, balat
 Pampaasim sa sinigang: sampalok, kamias, bayabas, kalamansi
 Mga hugis ng kuwelyo: bilog, patulis, parisukat, hugis V
 
 Mga isdang pang-ihaw: bangus, dalag, hito, tambakol
 Mga nahuhulog sa puno: dahon, bunga, sanga, bulaklak
-Panulat na may tinta: bolpen, pluma, marker, gel pen
+Panulat na may tinta: bolpen, pluma, plumon, estilograpo
 Mga katangiang kailangan sa palakasan: tibay, liksi, bilis, lakas
 
-Mga marka sa baraha: puso, diyamante, klab, pala
+Mga marka sa baraha: puso, diyamante, trebol, espada
 Mga batang hayop: tuta, kuting, sisiw, bisiro
 Mga karaniwang pagbati: kumusta, mabuhay, magandang araw, magandang gabi
 Mga bahagi ng kariton: gulong, hawakan, ehe, kargahan
@@ -2097,12 +2084,12 @@ Mga kasangkapang pantugtog: biyolin, plawta, gitara, trombon
 Mga handog sa kaarawan: regalo, kard, bulaklak, keyk
 Mga nakikita sa palayan: pilapil, araro, palay, kalabaw
 Mga pangguhit na materyal: uling, lapis, pastel, tinta
-Mga pamatid-uhaw: tubig, salabat, buko juice, tsaa
+Mga pamatid-uhaw: tubig, salabat, tubig ng buko, tsaa
 
 Mga inihahandang pangkaarawan: keyk, pansit, lumpia, sorbetes
 Mga nasa tabing-dagat: talangka, kabibe, alon, buhangin
 Mga hinahalo sa sarsa: kamatis, bawang, suka, asin
-Mga gamit ng panadero: bandehado, oven, pangmasa, rolyo
+Mga gamit ng panadero: bandeha, hurno, pangmasa, rodilyo
 
 Mga nakikita sa palengke: tindera, mamimili, paninda, puwesto
 Mga panugtog na hinihipan: plawta, trumpeta, klarinete, trombon
@@ -2111,21 +2098,21 @@ Kulay ng hinog na prutas: dilaw, pula, lila, kahel
 
 Mga makikita sa daungan: pantalan, bapor, angkla, boya
 Mga pangalan ng hugis: tatsulok, biluhaba, rombo, parihaba
-Mga materyales sa muwebles: ratan, kawayan, narra, playwud
-Mga matamis na pamahagi: yema, pastilyas, polboron, hopia
+Mga materyales sa muwebles: yantok, kawayan, narra, playwud
+Mga matatamis na ipinamimigay: yema, pastilyas, polboron, hopia
 
 Mga pagkaing tinitinda sa lata: sardinas, karneng giling, corned beef, tuna flakes
-Mga halamang ginagawang tela: abaka, koton, ramie, pinya
+Mga halamang ginagawang tela: abaka, koton, rami, pinya
 Mga pantabing sa liwanag: kurtina, blinds, tolda, payong
 Mga lakad sa bakasyon: pamimingwit, pamamasyal, paglangoy, pamimitas
 
 Mga tanawin mula sa itaas: lambak, kapatagan, bundok, talampas
 Mga karaniwang meryenda: maruya, lumpia, pandesal, taho
-Mga tunog ng aso: kahol, ungol, alulong, impit
+Mga tunog ng aso: kahol, ungol, alulong, pag-iyak
 Mga isinusuot sa ehersisyo: jersey, shorts, medyas, bandana
 
 Mga gamit sa pangingisda: kawil, pain, lambat, bingwit
-Mga boses sa koro: soprano, alto, tenor, baho
+Mga boses sa koro: soprano, alto, tenor, bajo
 Mga isinusuot sa trabaho: apron, uniporme, ID, hairnet
 Mga lutong mula sa galapong: palitaw, kutsinta, bibingka, puto
 
@@ -2136,7 +2123,7 @@ Mga malutong na meryenda: mani, sitsaron, kropek, kraker
 
 Mga damit na pormal: barong, amerikana, blazer, terno
 Mga butil na nakakain: bigas, mais, munggo, gisantes
-Ibon na mahaba ang leeg: tagak, gansa, sisne, ostrich
+Ibon na mahaba ang leeg: tagak, gansa, sisne, abestrus
 Mga uri ng pintura: acrylic, watercolor, gouache, oil paint
 
 Mga bagay sa tag-init: abaniko, pamaypay, payong, salaming araw
@@ -2145,7 +2132,7 @@ Mga laruang pambakuran: sipa, holen, trumpo, yo-yo
 Mga lamang-ugat sa kusina: kamote, luya, ube, kamoteng kahoy
 
 Mga tawag sa tahanan: bahay, tirahan, silungan, tahanan
-Mga inilalagay sa burger: litsugas, kamatis, pipino, sibuyas
+Mga inilalagay sa hamburgesa: litsugas, kamatis, pipino, sibuyas
 Mga laro sa mesa: bilyar, dama, domino, sungka
 Mga bahagi ng utak: cerebrum, cerebellum, thalamus, brainstem
 
@@ -2160,7 +2147,7 @@ Mga bahagi ng hagdan: baitang, barandilya, tuntungan, pasamano
 Mga larong hindi de-koponan: hula hoop, takbuhan, luksong lubid, trumpo
 
 Mga pang-itaas na damit: polo, blusa, kamiseta, barong
-Mga hayop na maguhit: sebra, tigre, bubuyog, putakti
+Mga hayop na may guhit sa katawan: sebra, tigre, bubuyog, putakti
 Mga binusang meryenda: mais, pinipig, mani, monggo
 Mga gawaing pangkumpuni: pagpukpok, paghinang, pagkiskis, pagbarena
 
@@ -2170,7 +2157,7 @@ Gamit sa pagtimpla ng kape: salaan, takure, tasa, kutsarita
 Mga gawain sa papel: pagtupi, paggupit, pagdidikit, pagguhit
 
 Mga kinukunan sa kalikasan: bahaghari, kabundukan, talon, bukirin
-Mga ibon na hindi lumilipad: ostrich, emu, kiwi, pengguwin
+Mga ibon na hindi lumilipad: abestrus, emu, kiwi, pengguwin
 Makikita sa larong bowling: pin, bola, lane, sapatos
 Mga bahagi ng salamin: lente, tulay, bisagra, tangkay
 
@@ -2187,7 +2174,7 @@ Mga damdaming magaan: saya, tuwa, ligaya, galak
 Gawaing panglinis ng bakuran: pagwawalis, pagdadamo, pagpupulot, pagtatabas
 Mga kagamitan sa bangka: angkla, layag, sagwan, timon
 Mga inuming may gatas: milkshake, latte, kakaw, yogurt drink
-Mga gamit sa pisara: tisa, pamunas, marker, patungan
+Mga gamit sa pisara: tisa, pamunas, plumon, patungan
 
 Mga bahagi ng relo: mukha, strap, korona, segundero
 Sangkap sa halo-halo: sago, gulaman, kaong, nata de coco
@@ -2196,8 +2183,8 @@ Mga hakbang sa pananahi: paggupit, pagtatahi, pagmamarka, pagsukat
 
 Mga kilalang uri ng saging: saba, latundan, lakatan, senyorita
 Mga libangang pangsining: pagguhit, pagpipinta, pag-ukit, paghulma
-Matatagpuan sa klinika: timbangan, istetoskop, termometro, gasa
-Bahagi ng traysikel: sidecar, gulong, bubong, manibela
+Matatagpuan sa klinika: timbangan, estetoskop, termometro, gasa
+Bahagi ng traysikel: kabit na upuan, gulong, bubong, manibela
 
 Mga palatandaan ng sipon: bahing, singhot, baradong ilong, uhog
 Kakaning binubudburan ng niyog: kutsinta, palitaw, pichi-pichi, puto
@@ -2207,7 +2194,7 @@ Mga tumutubo sa puno: pugad na pako, lumot, orkidyas, bromelia
 Mga babasahing binubuklat: diyaryo, aklat, atlas, diksiyonaryo
 Mga libangan sa tubig: paglangoy, pagsagwan, pagsisid, pangingisda
 Mga lagayan ng pagkain: baunan, mangkok, kaserola, bandehado
-Mga binibili sa tindang bulaklak: rosal, liryo, orkidyas, gerbera
+Mga binibili sa tindahan ng bulaklak: rosal, liryo, orkidyas, gerbera
 
 Mga pasalubong mula sa bukid: itlog, kesong puti, suman, buko
 Mga bahagi sa halaman: binhi, dahon, tangkay, ugat
@@ -2224,14 +2211,14 @@ Mga tinda sa karinderya: kanin, menudo, paksiw, ginisang gulay
 Bahagi ng isang gulong: goma, rim, rayos, pito
 Mga nakikita sa ilog: pampang, batuhan, agos, talon
 
-Mga tumutubong butong gulay: sitaw, bataw, patani, gisantes
+Mga gulay na may nakakain na buto: sitaw, bataw, patani, gisantes
 Mga sangkap sa atsara: papaya, suka, karot, pasas
 Mga bahagi ng kasuotan: manggas, laylayan, siper, kuwelyo
 Mga gawain tuwing umaga: maghilamos, maligo, mag-almusal, magsipilyo
 
 Mga pangtabas sa halaman: karit, gunting-hardin, itak, lagari
-Makikita sa isang opisina: printer, mesa, kompyuter, papel
-Mga yunit ng dami: litro, mililitro, galon, pinta
+Makikita sa isang opisina: palimbagan, mesa, kompyuter, papel
+Mga yunit ng bolyum: litro, mililitro, galon, pinta
 Mga pagkaing may niyog: buko pie, kalamay, sapin-sapin, laing
 
 Mga bahagi ng pandinig: tainga, kanal, eardrum, cochlea
@@ -2245,7 +2232,7 @@ Mga gamit na de-gulong: traysikel, bisikleta, scooter, rollerblade
 Mga halamang mabango: sampagita, pandan, tanglad, ilang-ilang
 
 Mga bahagi ng kutsilyo: talim, dulo, hawakan, likod
-Mga pantanim na pangbakod: gumamela, santan, bougainvillea, kawayan
+Mga pantanim na pangbakod: gumamela, santan, bugambilya, kawayan
 Mga pagkaing may hipon: sinigang, ginataan, halabos, okoy
 Mga tawag sa dami: pares, dosena, tatluhan, isahan
 
@@ -2284,7 +2271,7 @@ Gamit sa pagpipinta: pinsel, paleta, kambas, easel
 Mga hugis na kurbado: bilog, habilog, singsing, gasuklay
 Kilos na walang imik: kindat, kaway, ngiti, tango
 
-Hugis na may kanto: parisukat, tatsulok, rombo, trapezoid
+Mga hugis na may kanto: parisukat, tatsulok, rombo, trapesoyde
 Tunog sa kusina: sitsit, kalansing, lagitik, kulo
 Bunga ng punongkahoy: mangga, santol, langka, atis
 Mga bahagi ng silid: pinto, dingding, kisame, sahig
@@ -2307,11 +2294,11 @@ Galaw sa tubig: langoy, sisid, sagwan, lutang
 Mga uring saging: saba, bungulan, latundan, lakatan
 Mga yunit ng oras: segundo, minuto, oras, araw
 Mga anyong lupa: bundok, burol, lambak, kapatagan
-Larong may bola: basketbol, balibol, putbol, tenis
+Mga larong may bola: basketbol, balibol, putbol, tenis
 
 Hulihang tunog na og: ilog, bilog, itlog, hulog
 Mga sisidlan ng tubig: banga, pitsel, batya, timba
-Mababangong uri ng bulaklak: sampaguita, ilang-ilang, dama de noche, rosal
+Mababangong uri ng bulaklak: sampagita, ilang-ilang, dama de noche, rosal
 Matatamis na kakanin: sapin-sapin, biko, kutsinta, suman
 
 Gamit sa pagkukumpuni ng tela: gunting, didal, aspile, karayom
@@ -2319,7 +2306,7 @@ Pagkaing binabalot sa dahon: suman, pastil, binutong, pinuso
 Mga uri ng ulap: cirrus, cumulus, stratus, altostratus
 Mga damdaming hindi kaayaaya: lungkot, kaba, inggit, inis
 
-Mga panakip sa ulo: sombrero, gora, turbante, helmet
+Mga panakip sa ulo: sombrero, gora, turbante, salakot
 Mga bahagi ng dahon: himaymay, talim, tangkay, gilid
 Hulihang tunog na od: likod, pagod, tuhod, bukod
 Mga materyal ng bintana: salamin, aluminyo, kahoy, bakal
@@ -2329,8 +2316,8 @@ Maliliit na bilang: isa, dalawa, tatlo, apat
 Mga gamit sa pagguhit: lapis, tisa, krayola, uling
 Mga pagkaing pinasingawan: puto, siomai, sapin-sapin, kutsinta
 
-Mga lalawigan sa Ilocos: Ilocos Norte, Ilocos Sur, La Union, Pangasinan
-Mga hudyat ng kamay: kaway, kumpas, turo, senyas
+Mga lalawigan sa Rehiyon ng Ilocos: Ilocos Norte, Ilocos Sur, La Union, Pangasinan
+Mga hudyat ng kamay: kaway, kumpas, turo, palakpak
 Mga putaheng may sabaw: sinigang, nilaga, bulalo, tinola
 Mga bagay na hinihipan: plauta, silbato, trumpeta, trombon
 
@@ -2346,7 +2333,7 @@ Mga produktong mula sa soya: taho, tokwa, gatas na soya, miso
 
 Mga lalawigan sa Calabarzon: Cavite, Laguna, Batangas, Quezon
 Mga gamit ng karpintero: lagari, katam, pait, martilyo
-Bilang bago mag-sampu: lima, anim, pito, walo
+Mga bilang mula lima hanggang walo: lima, anim, pito, walo
 Mga panangga sa ulan: kapote, bota, poncho, payong
 
 Mga pulo ng Mimaropa: Mindoro, Marinduque, Romblon, Palawan
@@ -2395,14 +2382,14 @@ Prutas na tumutubo sa puno: rambutan, lanzones, durian, mangostan
 Mga tingin at sulyap: silip, lingon, titig, sulyap
 
 Mga lungsod sa Mindanao: Davao, Cotabato, Zamboanga, Iligan
-Hulihang tunog na yo: radyo, yoyo, ensayo, kabayo
+Hulihang tunog na yo: radyo, yo-yo, ensayo, kabayo
 Mga tunog ng panahon: kulog, ugong, ihip, patak
-Mga sangkap ng haluhalo: gulaman, kaong, nata de coco, sago
+Mga sangkap ng halo-halo: gulaman, kaong, nata de coco, sago
 
 Mga pulo sa Batanes: Batan, Sabtang, Itbayat, Ivuhos
-Mga materyal na tela: denim, pelus, satin, lino
+Mga uri ng tela: maong, pelus, satin, lino
 Mga pagkaing may niyog: tupig, bukayo, espasol, bibingka
-Mga larong panloob: dama, sungka, ahedres, baraha
+Mga larong panloob: dama, sungka, ahedres, pusoy
 
 Mga pulo sa Luzon: Corregidor, Batan, Mindoro, Lubang
 Malalaking anyong tubig: look, golpo, karagatan, dagat
@@ -2412,7 +2399,7 @@ Magkasingkahulugan ng kalmado: matiwasay, panatag, payapa, relaks
 Mga bayan sa Pampanga: Porac, Guagua, Floridablanca, Arayat
 Mga kasangkapan sa pagsusukat: ruler, teyp, kaliper, iskwala
 Unang dalawang titik ay lu: luya, lubid, luwad, luha
-Hugis na lampas kuwadrilateral: pentagono, heksagono, heptagono, oktagono
+Mga hugis na may higit sa apat na gilid: pentagono, heksagono, heptagono, oktagono
 
 Mga lalawigan sa Luzon: Isabela, Nueva Ecija, Zambales, Rizal
 Mga uri ng bag: bayong, maleta, tampipi, mochila
@@ -2426,7 +2413,7 @@ Mga salitang may paki-: pakisara, pakibukas, pakiabot, pakikuha
 
 Mga ilog sa Pilipinas: Pasig, Agno, Pampanga, Marikina
 Mga produktong galing sa puno: dagta, troso, kusot, papel
-Mga damdaming may pag-aalala: balisa, tensiyon, pangamba, nerbiyos
+Mga damdaming may pag-aalala: pagkabalisa, tensiyon, pangamba, nerbiyos
 Tunog na likha ng tubig: lagaslas, tilamsik, patak, bulwak
 
 Mga kilalang bulkan: Mayon, Taal, Pinatubo, Kanlaon
@@ -2445,9 +2432,9 @@ Mga materyales sa lansangan: aspalto, graba, kongkreto, buhangin
 Mga kilos ng paningin: titig, silip, dungaw, lingon
 
 Mga lungsod sa Laguna: Biñan, Cabuyao, Calamba, Santa Rosa
-Mga gamit sa paghanda: kudkuran, dikdikan, tadtaran, pambalat
+Mga gamit sa paghahanda ng sangkap: kudkuran, dikdikan, tadtaran, pambalat
 May gitlaping -um-: tumakbo, lumakad, sumayaw, gumapang
-Meryendang may sawsawan: lumpia, siomai, kwek-kwek, fishball
+Meryendang may sawsawan: lumpia, siomai, kwek-kwek, bolang isda
 
 Mga pulo sa Palawan: Busuanga, Culion, Coron, Balabac
 Mga parte ng bulaklak: talulot, polen, pistilo, estamen
@@ -2474,7 +2461,7 @@ Mga uri ng kabibe: tahong, talaba, tulya, halaan
 Mga salitang inuulit nang buo: gabi-gabi, sunod-sunod, dahan-dahan, halo-halo
 Materyales sa pag-ukit: marmol, yelo, kahoy, luwad
 
-Mga larong may guhit: piko, patintero, tumbang preso, tsato
+Mga larong kalye na may guhit sa lupa: piko, patintero, tumbang preso, tatsing
 Mga putaheng isda: pangat, pinais, paksiw, tinapa
 Unang dalawang titik ay ki: kilay, kiliti, kislap, kisame
 Mga bahagi ng pantalon: laylayan, baywang, bulsa, siper
@@ -2486,7 +2473,7 @@ Hulihang tunog na aw: araw, sayaw, galaw, ilaw
 
 Mga lalawigan sa Gitnang Luzon: Aurora, Bulacan, Bataan, Pampanga
 Mga anyo ng niyog: buko, gata, latik, sapal
-Mga kulay mula sa bunga: dalandan, oliba, kahel, seresa
+Mga kulay mula sa bunga: kahel, luntiang oliba, pulang seresa, lilang duhat
 Mga bagay na may lente: kamera, mikroskopyo, binokular, teleskopyo
 
 Pistang dinarayo sa Pilipinas: Panagbenga, Kadayawan, MassKara, Lanzones
@@ -2500,12 +2487,12 @@ Mga telang hinabi: piña, inabel, t'nalak, hablon
 Unang dalawang titik ay du: dugo, dumi, dulo, duyan
 
 Mga bundok sa Mindanao: Apo, Kitanglad, Kalatungan, Matutum
-Materyales na hindi metal: goma, cork, kawayan, tela
+Materyales na hindi metal: goma, kork, kawayan, tela
 Mga tunog na napakabanayad: bulong, ungol, kaluskos, singhot
 Mga tinapay na karaniwan: pandesal, monay, ensaymada, pan de coco
 
 Mga munisipalidad sa Rizal: Angono, Binangonan, Cainta, Taytay
-Mga anyong kuwadrilateral: kuwadrado, rombo, parihaba, trapezoid
+Mga anyong kuwadrilateral: kuwadrado, rombo, parihaba, trapesoyde
 Kulay na hango sa hiyas: rubi, aquamarine, esmeralda, turkesa
 Mga galaw sa sayaw: indak, sayaw, kembot, padyak
 
@@ -2517,7 +2504,7 @@ Mga larong panggrupo: charades, taguan, patintero, agawang base
 Mga planetang batuhan: Merkuryo, Benus, Daigdig, Mars
 Mga bilang na pares: dalawa, apat, anim, walo
 Mga sangkap ng adobo: suka, toyo, bawang, paminta
-Galaw na may hataw: hampas, hagupit, pukpok, palo
+Mga kilos na may malakas na pagtama: hampas, hagupit, pukpok, palo
 
 Mga higanteng planeta: Hupiter, Saturno, Urano, Neptuno
 Mga sangkap ng ensalada: kamatis, sibuyas, pipino, letsugas
@@ -2527,15 +2514,15 @@ Mga dating sisidlan: banga, tapayan, tampipi, bayong
 Mga bahagi ng selula: nukleo, membrana, sitoplasma, ribosoma
 Hulihang tunog na it: bitbit, guhit, langit, awit
 Mga bunga sa baging: ubas, upo, patola, kalabasa
-Mga hugis na pasulok: heksagono, pentagono, oktagono, tatsulok
+Mga hugis na maraming sulok: heksagono, pentagono, oktagono, tatsulok
 
 Mga buto sa ulo: mandibula, maksila, frontal, parietal
 Maiikling tunog na ginagaya: klik, tik, blag, tok
 Mga pagkaing binalot sa masa: empanada, siopao, hopia, piyaya
 Mga gamit sa komunikasyon: pager, telegrama, telepono, radyo
 
-Mga daluyan ng dugo: arterya, bena, kapilaryo, aorta
-Mga woodwind sa orkestra: plauta, klarinete, oboe, fagot
+Mga daluyan ng dugo: arterya, bena, kapilaryo, arteriola
+Mga instrumentong de-hangin sa orkestra: plauta, klarinete, oboe, fagot
 Mga halamang pampalasa: balanoy, luya, luyang dilaw, tanglad
 Mga bilang na lampas sampu: onse, dose, trese, katorse
 
@@ -2544,7 +2531,7 @@ Mga gamit sa pagbuburda: bastidor, karayom, sinulid, didal
 Mga tawag sa taong mautak: tuso, wais, matalas, matalino
 Mga hiwa ng gulay: bilog, pakuwadrado, pahaba, pahilis
 
-Mga bahagi ng baga: bronkyo, bronkyolo, alveolo, pleura
+Mga bahagi ng baga: bronkyo, bronkyolo, alveolo, lobo ng baga
 Mga pampalasa sa kakanin: pandan, anis, banilya, kanela
 Mga gamit sa palimbagan: imprenta, tinta, papel, rolyo
 Unang dalawang titik ay li: liwanag, liham, libis, limot
@@ -2554,7 +2541,7 @@ Mga pasalitang epiko: Darangen, Hudhud, Ullalim, Hinilawod
 Mga gamit sa pagmamarka: tisa, plumon, lapis, pananda
 Mga kilos ng paa: padyak, sipà, hakbang, tingkayad
 
-Mga bahagi ng ngipin: ugat, enamel, dentina, pulpa
+Mga bahagi ng ngipin: ugat, esmalte, dentina, pulpa
 Mga tawag sa kamag-anak: tiyuhin, pinsan, apo, kapatid
 Mga galaw na mabilis: bulusok, karipas, sibad, hagibis
 Mga sisidlan na may hawakan: timba, tabo, tasa, pitsel
@@ -2562,9 +2549,9 @@ Mga sisidlan na may hawakan: timba, tabo, tasa, pitsel
 Mga bahagi ng ilong: butas, septum, tulay, dulo
 Mga pantig sa solfege: do, re, fa, la
 Mga prutas na maasim: dayap, kalamansi, kamias, sampalok
-Mga sisidlang hinabi: bayong, bilao, tampipi, basket
+Mga sisidlang hinabi: bayong, bilao, tampipi, bakol
 
-Mga bahagi ng puso: atrium, bentrikulo, balbula, perikardyo
+Mga bahagi ng puso: atriyo, bentrikulo, balbula, septum
 Mga yunit ng masa: gramo, kilo, libra, onsa
 Unang dalawang titik ay ta: talaba, takure, tabo, tapis
 Mga galaw sa sayaw: ikot, indak, padyak, kembot
@@ -2580,13 +2567,13 @@ Hulihang tunog na as: wagas, bigas, lakas, katas
 Mga muwebles sa bahay: mesa, silya, bangko, kama
 
 Mga yunit ng bolyum: litro, galon, mililitro, tasa
-Mga pandugtong na gamit: turnilyo, pako, rematse, staple
+Mga pangkabit na metal: turnilyo, pako, rematse, alambre
 Mga bungang pampaasim: kamias, sampalok, kalamansi, batuan
 Mga reaksiyon sa lungkot: humikbi, mapaluha, umiyak, dumaing
 
 Mga bahagi ng halaman: ugat, dahon, tangkay, bulaklak
 Mga kulay ng lupa: kayumanggi, okre, itim, abuhin
-Mga lumang laruan: trumpo, saranggola, holen, yoyo
+Mga lumang laruan: trumpo, saranggola, holen, yo-yo
 Mga salitang may ma-: malinis, mabango, matamis, maamo
 
 Mga gas sa atmospera: nitroheno, oksiheno, argon, neon
@@ -2600,9 +2587,9 @@ Unang dalawang titik ay pi: piraso, pilak, pino, piko
 Mga damdamin ng lungkot: dalamhati, hapis, lumbay, hinagpis
 
 Mga uri ng puwersa: grabidad, magnetismo, alitan, tensiyon
-Mga batong bulkaniko: basalt, andesite, obsidian, pumice
+Mga batong bulkaniko: basalto, andesita, obsidyano, batong buga
 Mga teknik sa pagbuburda: krus na tusok, tahing kadena, satin stitch, appliqué
-Mga kilos na palingon: lumingon, sumulyap, dumungaw, tumalikod
+Mga kilos na may paglingon o pagbaling ng tingin: lumingon, sumulyap, dumungaw, tumalikod
 
 Mga batong latak: apog, shale, sandstone, konglomerado
 Mga uri ng tinapay: monay, pandesal, panderegla, pan de coco
@@ -2610,7 +2597,7 @@ Unang dalawang titik ay ra: radyo, rasyon, rampa, rason
 Mga utos na pakisuyo: pakibasa, pakikuha, pakisara, pakiabot
 
 Mga bahagi ng mikroskopyo: lente, sipit, entablado, ilaw
-Mga sining na biswal: potograpiya, pagpipinta, paglililok, collage
+Mga sining na biswal: potograpiya, pagpipinta, paglililok, kolahe
 Meryendang may palaman: pan de coco, pan de regla, hopia, pianono
 Hulihang tunog na yo: tuyo, suyo, kabayo, malayo
 
@@ -2621,12 +2608,12 @@ Unang dalawang titik ay se: seda, selda, seresa, segundo
 
 Mga bahagi ng kalansay: bungo, tadyang, gulugod, balakang
 Mga gamit na de-kuryente: barena, plantsa, blender, bentilador
-Pagkaing isinasawsaw sa suka: okoy, chicharon, kwek-kwek, longganisa
+Mga pagkaing isinasawsaw sa suka: okoy, sitsaron, kwek-kwek, longganisa
 Hulihang tunog na ay: sabay, gabay, kulay, saklay
 
 Mga mineral sa pagkain: kalsiyum, potasyo, magnesiyo, sink
 Mga kulay sa bahaghari: pula, luntian, indigo, lila
-Mga pinipindot na instrumento: piyano, organo, akordiyon, keyboard
+Mga pinipindot na instrumento: piyano, organo, akordiyon, melodika
 Mga kilos na mabilis: kumaripas, sumibad, humarurot, rumagasa
 
 Mga lagay ng panahon: maambon, maulap, maaraw, mahangin
@@ -2635,7 +2622,7 @@ Mga prutas na maliliit: duhat, bignay, seresa, ubas
 Mga anyong pampanitikang bayan: alamat, pabula, bugtong, kasabihan
 
 Mga anyong tubig sa baybayin: look, golpo, kipot, estuwaryo
-Mga telang may himulmol: fleece, pelus, flannel, felt
+Mga telang may himulmol: pelus, pranela, korduroy, telang tuwalya
 Mga salitang may unlaping naka: nakaupo, nakatayo, nakahiga, nakaluhod
 Mga palamuting pangkatawan: hikaw, kuwintas, pulseras, singsing
 
@@ -2692,25 +2679,25 @@ Unang dalawang titik ay la: lababo, lamesa, lagnat, lason
 Mga teknik sa pagpipinta: patak, pahid, wisik, guhit
 Mga pigurang may mukha: maskara, manika, rebulto, papet
 Mga bahagi ng sapatos: suwelas, takong, sintas, dila
-Mga nahuhuli sa lambat: dilis, pusit, sardinas, hipon
+Mga nahuhuli sa lambat: galunggong, pusit, tamban, hipon
 
 Mga produktong yari sa papel: karton, kartolina, sobre, tisyu
 Gamit sa lumang paaralan: pisara, tisa, pambura, pantasa
 Hulihang tunog na ay: bantay, kulay, sabay, lakbay
-Mga galaw na padulas: dumulas, sumadsad, dumausdos, lumagapak
+Mga kilos na maaaring mangyari sa madulas na daan: dumulas, sumadsad, dumausdos, matumba
 
 Mga kasangkapang pinapanday: itak, piko, palakol, asarol
 Mga kulay ng dapithapon: lila, rosas, kahel, ginto
 Mga pantig sa solfege: do, mi, la, si
 Mga nilulutong sabaw na pansit: mami, lomi, batchoy, sotanghon
 
-Mga bagay sa lumang radyo: antena, dayal, speaker, baterya
+Mga bagay sa lumang radyo: antena, dayal, ispiker, baterya
 Mga gamit sa pagbukas: susi, abrelata, abrebotelya, pambukas
 Pagkaing kapares ng bagoong: kare-kare, singkamas, manggang hilaw, kamias
 Hulihang tunog na is: lapis, tamis, inis, linis
 
 Mga pagkaing may bawang: sinangag, adobo, salpicao, longganisa
-Mga operasyon sa aritmetika: dagdag, bawas, hati, multiplikasyon
+Mga operasyon sa aritmetika: pagdaragdag, pagbabawas, paghahati, pagpaparami
 Mga bahagi ng saranggola: balangkas, buntot, papel, pisi
 Damdamin sa magandang balita: galak, tuwa, ginhawa, ligaya
 
@@ -2719,17 +2706,17 @@ Mga galaw sa ehersisyo: unat, yuko, dapa, lundag
 Gamit sa pagtimpla ng kape: takure, salaan, gilingan, pitsel
 Mga gamit na natitiklop: payong, pamaypay, mapa, tolda
 
-Mga kagamitan sa lumang lampara: mitsa, tangke, tsimenea, gas
+Mga bahagi ng gasera: mitsa, tangke, tubong salamin, pihitan
 Mga materyal na pinapakinis: marmol, tanso, pilak, granayt
-Mga pagkaing may kanin: tapsilog, bangsilog, champorado, lugaw
+Mga pagkaing may kanin: tapsilog, bangsilog, tsamporado, lugaw
 Unang dalawang titik ay sa: sabon, saging, sako, salop
 
 Mga sasakyang hinihila noon: kalesa, karwahe, paragos, kariton
 Mga bahaging nasa mukha: kilay, labi, ilong, baba
-Mga uri ng triad: major, minor, diminished, augmented
+Mga uri ng akordeng tatluhan: mayor, menor, pinaliit, pinalaki
 Mga gulay na ugat: karot, labanos, singkamas, remolatsa
 
-Mga sisidlang hinabi: basket, bayong, tampipi, kaing
+Mga sisidlang hinabi: bakol, bayong, tampipi, kaing
 Mga instrumento sa martsa: trumpeta, trombon, tambol, simbal
 Mga kilos sa paglalakbay: umakyat, bumaba, tumawid, gumapang
 Unang dalawang titik ay bi: bintana, biyaya, bisagra, bisa
@@ -2741,11 +2728,11 @@ Mga kasangkapang may tulis: karit, tinidor, kalaykay, barena
 
 Mga panulat noon: pluma, lapis, tisa, uling
 Mga galaw ng mga daliri: pitik, kurot, pindot, kalabit
-Mga patungang malalapad: bilao, tray, bandeha, plato
+Mga patungang malalapad: bilao, bandeha, plato, sangkalan
 Mga pagkaing may gata: laing, bicol express, gising-gising, bilo-bilo
 
-Mga bahagi ng makinilya: tiklado, laso, rolyo, pingga
-Mga uri ng pinta: larawan, tanawin, abstrakto, mural
+Mga bahagi ng makinilya: teklado, laso, rolyo, pingga
+Mga uri ng ipinipintang larawan: larawan, tanawin, abstrakto, mural
 Mga ugat na nilalaga: kamote, ube, gabi, tugì
 Hulihang tunog na os: puspos, ubos, tapos, haplos
 
@@ -2761,7 +2748,7 @@ Mga larong pambata: taguan, siatong, piko, sipa
 
 Mga hugis na may kurba: pabilog, pabiluhaba, pakono, pasilindro
 Mga panukat ng oras: relo, orasan ng araw, kronometro, timer
-Mga tunog sa paglalakad: lagapak, yabag, kalabog, tapak
+Mga tunog sa paglalakad: lagapak, yabag, kalabog, yapak
 Mga sangkap ng bibingka: galapong, gata, keso, itlog na pula
 
 Mga bahagi ng plantsa: hawakan, suwelas, dial, kable
@@ -2769,15 +2756,15 @@ Mga tradisyonal na sawsawan: bagoong, patis, suka, toyo
 Mga bagay na pambalot: dahon, papel, tela, plastik
 Mga tunog mula sa pintuan: katok, langitngit, kalansing, lagabog
 
-Mga bahagi ng payong: hawakan, tadyang, tungkod, tela
-Mga sayaw sa entablado: ballet, hip-hop, jazz, tap
+Mga bahagi ng payong: hawakan, tadyang, tangkay, tela
+Mga sayaw sa entablado: bale, tinikling, singkil, maglalatik
 Mga pampatamis sa kusina: pulot, asukal, arnibal, panutsa
 Mga kilos sa paghinga: suminghot, humikab, huminga, suminghap
 
-Bahagi ng lumang relo: segundero, minutero, dial, korona
+Bahagi ng lumang relo: segundero, minutero, mukha ng relo, korona
 Mga ginagawang atsara: papaya, labanos, ampalaya, pipino
 Mga hugis na kurbado: bilog, habilog, gasuklay, disk
-Mga damdaming kaugnay ng paghanga: mangha, hanga, bighani, pagbilib
+Mga reaksiyon sa kahanga-hangang bagay: namangha, humanga, nabighani, napabilib
 
 Mga gamit sa pagbubungkal: asarol, pala, piko, araro
 Mga instrumentong may lamad: tambol, tamburin, bongo, timpani
@@ -2786,13 +2773,13 @@ Mga pansahog sa miswa: hipon, patola, bola-bola, sardinas
 
 Mga panghiwa ng gulay: pambalat, mandolina, kutsilyo, panggadgad
 Mga pintura sa telon: tempera, langis, akriliko, latex
-Mga salitang tumutukoy sa tag-araw: tag-init, maalinsangan, mainit, tirik
+Mga paglalarawan sa mainit na panahon: mainit, maalinsangan, napakaaraw, nakapapaso
 Hulihang tunog na aw: hilaw, sigaw, sayaw, ilaw
 
 Mga aparatong pampainit: kalan, pugon, heater, oven
 Mga dekorasyong nakasabit: parol, banderitas, karatula, bandila
 Mga pagkaing may malagkit: suman, palitaw, biko, puto bumbong
-Mga galaw sa pag-abot: unat, abot, tungkay, sungkit
+Mga galaw sa pag-abot: unat, abot, tingkayad, sungkit
 
 Mga uri ng seramika: porselana, stoneware, terakota, earthenware
 Mga kasuotan sa katutubong sayaw: tapis, baro, saya, salakot
@@ -2800,22 +2787,22 @@ Mga yunit ng oras: oras, minuto, linggo, buwan
 Mga kilos na palayo: lumayo, tumakas, umatras, humiwalay
 
 Mga bagay na pangsulat: bolpen, lapis, krayola, plumon
-Mga metal na pangkabit: pako, turnilyo, bolt, rematse
-Mga sangkap ng champorado: malagkit, tsokolate, gatas, asukal
+Mga metal na pangkabit: pako, turnilyo, perno, rematse
+Mga sangkap ng tsamporado: malagkit, tsokolate, gatas, asukal
 Mga salitang may ka-: kaedad, kasalo, kababayan, kaklase
 
-Mga bahagi ng tiklado: enter, shift, space bar, backspace
+Mga pindutan sa teklado: Enter, Shift, espasyo, Backspace
 Mga sangkap sa pansit: repolyo, karot, toge, bihon
 Mga guhit na sarado: rombo, bilog, parihaba, tatsulok
 Mga galaw ng likido: tumulo, umagos, umapaw, bumulwak
 
 Mga ginagamit sa hardin: pala, asarol, kalaykay, karit
 Mga instrumentong pantugtog: piyano, biyolin, plauta, gitara
-Mga salita para sa lamig: ginaw, lamig, presko, maginaw
+Mga salita para sa lamig: ginaw, lamig, panggiginaw, panlalamig
 Unang dalawang titik ay ha: harana, haraya, habol, halaman
 
-Mga disenyong may linya: guhit-guhit, kudlit, zigzag, dayagonal
-Mga bulaklak sa bakuran: gumamela, santan, kalachuchi, rosal
+Mga disenyong may linya: guhit-guhit, kudlit, pasigsag, dayagonal
+Mga bulaklak sa bakuran: gumamela, santan, kalatsutsi, rosal
 Mga anak ng hayop: biik, guya, sisiw, tuta
 Mga paggalaw nang pataas: umakyat, umangat, pumailanlang, umalsa
 
@@ -2839,9 +2826,9 @@ Mga ayos ng guhit: salit-salit, pahilis, paikot, patayo
 Mga nilulutong may sabaw: batchoy, lomi, mami, sopas
 Kilos na hindi sinasadya: madulas, matisod, mabangga, mahulog
 
-Mga uri ng de-gulong: bisikleta, traysikel, kariton, kotse
+Mga sasakyang de-gulong: bisikleta, traysikel, kariton, kotse
 Mga bahagi ng kaserola: takip, hawakan, ilalim, gilid
-Mga hugis na patag: bilog, tatsulok, rombo, habilog
+Mga hugis na patag: bilog, tatsulok, rombo, biluhaba
 Unang dalawang titik ay pa: pala, panyo, papel, paskil
 
 Mga sangkap ng sinukmani: malagkit, gata, latik, asukal
@@ -2867,11 +2854,11 @@ Mga tunog ng aso: tahol, alulong, ungol, angil
 Unang dalawang titik ay da: daga, dapa, damo, dahan
 Mga hugis na may kurba: gasuklay, puso, habilog, bilog
 Mga instrumentong de-kuwerdas: biyolin, alpa, gitara, ukulele
-Sining na may sinulid: burda, gantsilyo, habi, niting
+Mga sining na gumagamit ng sinulid: pagbuburda, paggagantsilyo, paghahabi, pagniniting
 
 Unang dalawang titik ay pu: puto, pula, puso, pukyutan
 Mga hangganan ng silid: sahig, kisame, dingding, pintuan
-Mga pampatamis sa kusina: asukal, panutsa, arnibal, muscovado
+Mga pampatamis sa kusina: asukal, panutsa, arnibal, maskobado
 Mga hudyat sa trapiko: busina, silbato, ilaw, karatula
 
 Unang dalawang titik ay ga: gabi, galon, gata, gasa
@@ -2880,7 +2867,7 @@ Mga gamit sa pangingisda: lambat, bingwit, baklad, bubo
 Mga hugis na may kurba: bilog, habilog, likaw, puso
 
 Unang dalawang titik ay pe: perlas, pechay, pera, pelikula
-Mga gamit sa himpilan: antena, kamera, mikropono, monitor
+Mga gamit sa himpilan: antena, kamera, mikropono, iskrin
 Mga kilos sa pag-iwas: umurong, umiwas, umilag, lumihis
 Mga sangkap ng kari: luyang dilaw, luya, kumin, kulantro
 
@@ -2892,7 +2879,7 @@ Mga damdamin ng pagkayamot: inis, irita, suya, yamot
 Unang dalawang titik ay ki: kilay, kisap, kiliti, kislap
 Mga halamang nasa tubigan: kangkong, loto, bakawan, nipa
 Tunog mula sa metal: kalansing, kalantog, ting, kalimpag
-Mga sukat sa pagluluto: kutsarita, kutsara, tasa, sangkurot
+Mga sukat sa pagluluto: kutsarita, kutsara, tasa, kurot
 
 Unang dalawang titik ay bu: bulak, bubong, buto, bukas
 Mga gamit sa paghahasa: hasaan, pinong bato, kikil, liha
@@ -2905,7 +2892,7 @@ Mga yunit ng temperatura: Celsius, Fahrenheit, kelvin, rankine
 Mga panakip sa mukha: maskara, belo, face shield, piring
 
 Unang dalawang titik ay ti: tinapay, tisa, tinali, timba
-Mga bahagi ng kuwintas: bato, kawit, kadena, sabitan
+Mga bahagi ng kuwintas: bato, kawit, kadena, palawit
 Mga tunog sa gabi: hilik, huni, tahol, kokak
 Mga bilang na pares: apat, anim, walo, sampu
 
@@ -2921,17 +2908,17 @@ Mga instrumentong mula sa Asya: koto, sitar, erhu, shamisen
 
 Hulihang tunog na ot: kulot, supot, kurot, takot
 Mga materyales na pang-atip: yero, aluminyo, tisa, nipa
-Mga gamit sa pagbubungkal: asarol, pala, araro, kalaykay
+Mga gamit sa pagbubungkal: asarol, pala, araro, suyod
 Mga palaman sa tinapay: mantikilya, keso, yema, palamang mani
 
 Hulihang tunog na is: bilis, anis, inis, panis
-Mga kasangkapan ng beterinaryo: hiringgilya, termometro, stethoscope, timbangan
+Mga kasangkapan ng beterinaryo: hiringgilya, termometro, estetoskop, timbangan
 Mga prutas na matamis: lanzones, rambutan, marang, kaimito
 Galaw ng palad: haplos, hipo, dampi, himas
 
 Hulihang tunog na os: kuskos, ubos, ayos, tapos
 Mga bahagi ng kabinet: istante, hawakan, bisagra, pinto
-Mga pagkaing de-lata: sardinas, giniling, tuna, mackerel
+Mga pagkaing de-lata: sardinas, giniling, tuna, alumahan
 Mga instrumentong hinihipan: plauta, harmonika, trombon, klarinete
 
 Hulihang tunog na ip: silip, isip, idlip, sikip
@@ -2946,7 +2933,7 @@ Mga kulay na madilim: uling, tsokolate, maroon, navy
 
 Mga pantukoy sa gamit: pantahi, pansulat, panggupit, pangkulay
 Mga prutas na binabalatan: mangga, rambutan, dalandan, durian
-Mga lutong may luya: tinola, pesang isda, arroz caldo, salabat
+Mga lutong may luya: tinola, pesang isda, arroz caldo, pesang manok
 Mga larong may pamato: tsato, piko, tumbang preso, holen
 
 Mga salitang may tag-: tag-ulan, tag-init, tagtuyot, taglamig
@@ -2967,7 +2954,7 @@ Mga bahagi ng balikat: deltoid, scapula, clavicle, acromion
 Mga salitang may hulaping -an: tambayan, paliguan, laruan, higaan
 Gamit sa bangkang kahoy: katig, sagwan, timon, layag
 Mga kulay na metaliko: pilak, ginto, tanso, bronse
-Sangkap sa fruit salad: mansanas, ubas, pinya, kaong
+Sangkap sa ensaladang prutas: mansanas, ubas, pinya, kaong
 
 Mga salitang may mala-: malasutla, malakristal, malasalamin, malaginto
 Mga pampalasa sa atsara: bawang, luya, sili, paminta
@@ -3001,11 +2988,11 @@ Mga hayop na dambuhala: elepante, balyena, hipopotamo, rinosero
 
 Mga salitang may maka-: makakalikasan, makalupa, makatao, makahayop
 Mga tunog ng kahoy: tok, lagitik, kalatok, langitngit
-Mga gulay na may liso: patani, munggo, gisantes, balatong
-Mga anyo ng kurba: arko, spiral, parabola, alon
+Mga butong gulay: patani, munggo, gisantes, garbansos
+Mga anyo ng kurba: arko, likaw, parabola, alon
 
 Mga salitang may pagka-: pagkapagod, pagkatuwa, pagkahiya, pagkagutom
-Mga panlaro sa mesa: baraha, dais, domino, ahedres
+Mga panlaro sa mesa: baraha, dado, domino, ahedres
 Mga bagay na pansala: lambat, salaan, saringan, tela
 Mga disenyong nakaukit: bulaklak, dahon, monograma, palaso
 
@@ -3029,7 +3016,7 @@ Mga sangkap sa ensalada: pipino, kamatis, letsugas, labanos
 Hulihang tunog na ap: ulap, sarap, harap, hanap
 Mga instrumentong may kuwerdas: alpa, biyola, tselo, gitara
 
-Mga isdang pang-alaga: karpa, goldfish, guppy, betta
+Mga isdang pang-alaga: karpa, isdang ginto, gupi, betta
 Mga pistang Pilipino: Kadayawan, Lanzones, Manggahan, Panagbenga
 Mga salitang may ka-: kaklase, kasapi, kakampi, kabahay
 Mga kilos na pabalik: bumalik, umurong, umatras, tumalikod
@@ -3040,9 +3027,9 @@ Unang dalawang titik ay pu: puwit, pusa, puso, pukol
 Mga bahagi ng damit: kuwelyo, manggas, butones, laylayan
 
 Mga bantas na ginagamit: kuwit, tutuldok, gitling, tuldok-kuwit
-Mga punong may mabangong bulaklak: ilang-ilang, champaca, kalachuchi, magnolya
+Mga punong may mabangong bulaklak: ilang-ilang, tsampaka, kalatsutsi, magnolya
 Mga solido sa heometriya: torus, kono, kubo, silindro
-Mga laruang may pisi: saranggola, trumpo, yoyo, papet
+Mga laruang may pisi: saranggola, trumpo, yo-yo, papet
 
 Mga bilis sa musika: largo, adagio, andante, presto
 Maliliit na sukat sa kusina: kutsarita, kutsara, tasa, kurot
@@ -3054,25 +3041,25 @@ Mga instrumentong de-arko: biyola, tselo, biyolin, kontrabaso
 Mga halamang may baging: ampalaya, sitaw, upo, patola
 Hulihang tunog na ap: ulap, hirap, yakap, sarap
 
-Mga isinusuot na alahas: hikaw, pulseras, kuwintas, brotse
+Mga isinusuot na alahas: hikaw, pulseras, kuwintas, brotsa
 Mga bagay na bilog: bilao, rolyo, gulong, disk
-Mga pagkain noong merienda: maruya, turon, banana cue, kamote cue
+Mga pagkaing pangmeryenda: maruya, turon, banana cue, kamote cue
 Mga pangamba sa dilim: sindak, kaba, kilabot, takot
 
 Mga organismong mikroskopiko: bakterya, amiba, lebadura, arkeya
 Kulay na mula sa pagkain: tsokolate, ube, kahel, mustasa
-Mga silid sa bahay: kusina, sala, silid, banyo
+Mga silid sa bahay: kusina, sala, silid-tulugan, banyo
 Mga tawag sa ingay: alingawngaw, ugong, dagundong, kalampag
 
-Mga yunit ng enerhiya: dyul, kaloriya, kilowat-oras, electronvolt
+Mga yunit ng enerhiya: dyul, kaloriya, kilowat-oras, elektronbolta
 Mga karaniwang larong pangkalsada: patintero, piko, tumbang preso, sipa
 Mga prutas na panghimagas: guyabano, pinya, kaimito, langka
 Mga uri ng papel: karton, kraft, manila paper, kartolina
 
-Mga bahagi ng binti: hita, tuhod, lulod, sakong
+Mga bahagi ng binti: hita, tuhod, lulod, guya
 Mga uri ng sining: pagguhit, paglililok, paghahabi, pagbuburda
 Mga pangalan ng buwan: Enero, Marso, Abril, Mayo
-Tunog ng malakas na agos: lagaslas, lagapak, tilamsik, dagundong
+Tunog ng malakas na agos: lagaslas, lagapak, ugong, dagundong
 
 Mga konsepto sa heometriya: linya, anggulo, punto, plano
 Mga instrumentong katutubo: gangsa, kubing, kulintang, kudyapi
@@ -3086,7 +3073,7 @@ Unang dalawang titik ay sa: sahig, sanga, sapi, sakit
 
 Mga gawang papel: taka, parol, origami, banderitas
 Mga bahagi ng sistemang pantunaw: esopago, sikmura, bituka, lapay
-Mga kulisap na tumatalon: pulgas, tipaklong, kuliglig, katydid
+Mga kulisap sa damuhan: tipaklong, kuliglig, tutubi, salagubang
 Mga putaheng may sarsa: kare-kare, menudo, afritada, mechado
 
 Mga salitang may paki-: pakiabot, pakibasa, pakisulat, pakikuha
@@ -3099,23 +3086,23 @@ Mga senyas sa musika: piano, forte, crescendo, ritardando
 Mga putaheng may gulay: ginisang pako, laing, pinakbet, dinengdeng
 Hulihang tunog na an: ulan, daan, unan, halaman
 
-Mga pamamaraan sa pagluluto: pakulo, prito, ihaw, singaw
+Mga paraan ng pagluluto: pagpapakulo, pagprito, pag-ihaw, pagpapasingaw
 Mga elemento ng tula: sukat, tugma, taludtod, saknong
 Mga kilos na palundag: dumamba, tumalon, lumukso, lumundag
 Mga materyales na likas: abaka, buli, yantok, lino
 
-Mga hugis na kuwadrilateral: parisukat, parihaba, rombo, trapezoid
-Mga bahagi ng maghapon: madaling-araw, umaga, tanghali, hapon
+Mga hugis na kuwadrilateral: parisukat, parihaba, rombo, trapesoyde
+Mga bahagi ng araw: madaling-araw, umaga, tanghali, hapon
 Mga gamit sa pagtahi: karayom, didal, sinulid, gunting
 Mga tunog na napuputol: tik-tak, klik, pitik, blag
 
 Mga kubyertos sa mesa: kutsara, tinidor, kutsilyo, kutsarita
 Mga salitang may ka-…-an: kabataan, katandaan, kagandahan, kabaitan
 Mga gulay na binhi: munggo, patani, garbansos, gisantes
-Mga bahagi ng mukha: tainga, mata, ilong, bibig
+Mga bahagi ng mukha: noo, mata, ilong, bibig
 
 Mga pang-ukit ng kahoy: pait, maso, gouge, kikil
-Mga kilos ng pagsunod: tumalima, sumunod, gumaya, tumugon
+Mga kilos na nagpapakita ng pagsunod: tumalima, tumupad, sumunod, magpaakay
 Mga bagay na umiikot: gulong, elisi, trumpo, roleta
 Mga pangalan ng damdamin: pangamba, galak, lumbay, hiya
 
@@ -3129,12 +3116,12 @@ Mga bagay na pandikit: teyp, kola, almirol, epoksi
 Pagkaing ibinabalot sa dahon: suman, tupig, pastil, tamales
 Mga kilos sa pagpapahinga: umupo, humiga, sumandal, humilata
 
-Mga halamang ugat: labanos, karot, singkamas, kamote
+Mga gulay na ugat: labanos, karot, singkamas, kamote
 Mga parte ng barong: kuwelyo, manggas, burda, butones
-Mga gamit noon sa pakikinig: gramopono, radyo, plaka, cassette
+Mga gamit noon sa pakikinig: gramopono, radyo, plaka, kaset
 Mga lugaw sa agahan: lugaw, goto, arroz caldo, champorado
 
-Mga pook sa baybayin: pantalan, dalampasigan, daungan, bahura
+Mga pook sa baybayin: pantalan, dalampasigan, daungan, look
 Mga kulay na mapusyaw: krema, rosas, murang asul, murang dilaw
 Mga pang-ayos ng halaman: pising panali, kawad, tukod, sipit
 Unang dalawang titik ay mo: moda, monay, modelo, motor
@@ -3149,7 +3136,7 @@ Mga butong pampalasa: kumin, anis, linga, mustasa
 Mga panangga sa liwanag: tabing, kurtina, tolda, payong
 Mga ibabaw na makinis: salamin, marmol, porselana, gres
 
-Mga instrumentong hinihipan: plauta, klarinete, oboe, recorder
+Mga instrumentong hinihipan: plauta, klarinete, oboe, plautang tuwid
 Mga yunit ng haba: sentimetro, metro, yarda, milya
 Mga babasahing inililimbag: pahayagan, polyeto, komiks, aklat
 Mga kilos na walang yabag: dumulas, gumapang, lumutang, lumipad
@@ -3160,11 +3147,11 @@ Mga digit sa desimal: sero, isa, dalawa, tatlo
 Mahahabang gamit sa bakuran: pala, asarol, kalaykay, palakol
 
 Mga pook na may puno: gubat, bakawan, kakahuyan, taniman
-Mga telang pambalot: lino, koton, seda, muslin
+Mga telang pambalot: lino, koton, seda, muselina
 Mga asal na may galang: pagmamano, pagyuko, pagpapaalam, pagbati
 Mga larong may habulan: agawang base, habulang taya, habulang tulos, habulang kulay
 
-Mga batong hiyas: topasyo, amatista, jade, rubi
+Mga batong hiyas: topasyo, amatista, hade, rubi
 Mga matinis na tunog: tili, sipol, sitsit, tiktik
 Mga lumang panggatong: uling, kahoy, gaas, kusot
 Mga prutas sa ensalada: pinya, mansanas, ubas, melon
@@ -3176,7 +3163,7 @@ Mga pandiwang palusong: lumusong, bumaba, pumanaog, dumausdos
 
 Mga pangalan ng nota: do, re, mi, fa
 Mga bahagi ng bulkang pumutok: bunganga, dalisdis, paanan, lagusan
-Mga gamit para sa masa: sangkalan, rolyo, mangkok, spatula
+Mga gamit para sa masa: sangkalan, rolyo, mangkok, espatula
 Mga kasuotang pananggalang: guwantes, helmet, botas, goggles
 
 Mga kulay na neutral: puti, abuhin, kayumanggi, krema
@@ -3184,12 +3171,12 @@ Mga galaw ng paa: sipa, padyak, hakbang, kaladkad
 Mga meryendang may saging: nilagang saba, maruya, turon, banana cue
 Mga gamit na katad: sinturon, pitaka, sapatos, pulseras
 
-Mga laro sa pista: palo sebo, pabitin, pukpok-palayok, karerang sako
+Mga laro sa pista: palo-sebo, pabitin, pukpok-palayok, karera sa sako
 Mga gamit na pangmusika: metronomo, batuta, diapason, mikropono
 May unlaping mala-: malarosas, malaginto, malasutla, malakristal
 Mga hugis na patag: gasuklay, tatsulok, parihaba, pentagono
 
-Mga awiting may tinig: oyayi, kundiman, harana, balada
+Mga uri ng awit: oyayi, kundiman, harana, balada
 Mga tanawin sa dalampasigan: buhanginan, look, bahura, bakawan
 Mga sangkap ng sawsawan: suka, toyo, sili, kalamansi
 Mga kilos na paakyat: umakyat, umahon, umangat, pumailanlang
@@ -3412,7 +3399,7 @@ Inilipat ni Mario / ang paso / sa mas maaraw na lugar.
 Kapag maaga akong nagising, / naglalakad ako / sa paligid ng parke.
 Ipinatong ni Lorna / ang takure / sa ibabaw ng kalan.
 Binuksan ni Manny / ang gripo / upang mapuno ang palanggana.
-Habang nagpapatuyo ang pintura, / nagwalis kami / sa labas ng bahay.
+Habang natutuyo ang pintura, / nagwalis kami / sa labas ng bahay.
 Nagsalin si Rica / ng suka / sa garapong may takip.
 Tinapik ni Olan / ang gilid ng sapatos / para matanggal ang putik.
 Isinara ni Nelia / ang payong / bago siya pumasok sa tindahan.
@@ -3447,7 +3434,7 @@ Tinawag ni Romy / ang kapatid niya / mula sa may balkonahe.
 Nagdikit si Cita / ng etiketa / sa takip ng lalagyan.
 Ibinalik ni Nardo / ang hiniram na martilyo / noong Sabado.
 Itinaas ni Letty / ang laylayan ng pantalon / para makatawid sa baha.
-Inilabas ni Mel / ang natirang kanin / mula sa repridyereytor.
+Inilabas ni Mel / ang natirang kanin / mula sa pridyider.
 Tinimbang ni Lala / ang mga sibuyas / bago niya binayaran ang mga ito.
 Nagtimpla si Minda / ng kape / habang nag-iinit ang pandesal.
 Kinuha ni Bert / ang bisikleta / na nakasandal sa bakod.
@@ -3459,8 +3446,8 @@ Tinakpan ni Luning / ang mangkok / gamit ang maliit na plato.
 Pinunasan ni Aida / ang mga patak ng tubig / sa tabi ng lababo.
 Sa likod ng tindahan, / nakaparada ang kariton / na gamit sa paghahatid.
 Nagsuot si Nestor / ng tsinelas / pagpasok niya sa bahay.
-Humiram si Mila / ng ruler / para gumuhit ng tuwid na linya.
-Iniwan ni Cely / ang isang puwesto / para sa kasama niya.
+Humiram si Mila / ng panukat / para gumuhit ng tuwid na linya.
+Nagtira si Cely / ng isang upuan / para sa kasama niya.
 Ibinalik ni Erwin / ang karayom / sa maliit nitong lalagyan.
 Sinalok ni Gilda / ang huling sandok ng sabaw / mula sa palayok.
 Sa may himpilan, / sumakay kami / sa bus na biyaheng bayan.
@@ -3471,7 +3458,7 @@ Kinalkal ni Anita / ang laman ng bag / sa paghahanap ng pamasahe.
 Dinampot ng bata / ang piraso ng tisa / sa tabi ng pisara.
 Binuksan ni Edgar / ang ilaw sa kusina / bago siya nagsimulang magluto.
 Tinusok ni Rina / ang nilagang kamote / gamit ang tinidor.
-Pinunasan ni Eddie / ang singaw sa salamin / gamit ang lumang bimpo.
+Pinunasan ni Eddie / ang namuong tubig sa salamin / gamit ang lumang bimpo.
 Inilipat ni Sana / ang mangkok ng prutas / sa kabilang dulo ng mesa.
 Binalikan ni Miro / ang tindahan / upang kunin ang nakalimutang supot.
 Pumili si Della / ng manipis na dyaket / para sa malamig na umaga.
@@ -3481,7 +3468,7 @@ Hinugot ni Oca / ang rolyo ng teyp / mula sa ilalim ng mga papel.
 Iniunat ni Aning / ang mga binti / matapos ang mahabang biyahe.
 Pagkatapos tumila ng ulan, / lumabas si Bess / para silipin ang tanim.
 Nagdala si Mando / ng maliit na bentilador / para sa mainit na silid.
-Binaligtad ni Vina / ang unan / para humiga sa malamig na bahagi.
+Binaligtad ni Vina / ang unan / para maihiga ang ulo sa malamig na bahagi.
 Habang nagluluto si Lilia, / naghihiwa si Cando / ng mga sibuyas.
 Nagsara si Gani / ng tarangkahan / pagkaraan niyang ipasok ang bisikleta.
 Sa may hagdan, / nag-iwan si Mimi / ng pares ng tuyong tsinelas.
@@ -3500,7 +3487,7 @@ Patunay na nakapagbayad na sa binili | resibo | resebo, risibo, recebo
 Lalagyan ng liham na gawa sa papel | sobre | sorbe, sobbre, sobrre
 Silid na mahihiraman ng aklat | aklatan | aklattan, alkalatan, aklatna
 Gusaling pinag-iimbakan ng maraming gamit | bodega | budega, bodiga, bodgea
-Bukas na lugar kung saan namimili ng sariwang pagkain | palengke | palenke, palingke, palegnke
+Lugar na maraming puwestong nagtitinda ng sariwang pagkain | palengke | palengkie, palingke, palegnke
 Malalim na sisidlang may hawakan na ginagamit sa pagluluto | kaserola | kasirola, kaserula, kaserloa
 Sisidlang ginagamit sa pagpapakulo ng tubig | takure | takrue, takore, takkure
 Maliit na panalok ng tubig na may hawakan | tabo | tabbo, taobbo, taabo
@@ -3521,7 +3508,7 @@ Maliit na sisidlang bahagi ng pantalon | bulsa | bulsah, bullsa, bulas
 Kabit na ipinapasok sa butas para isara ang polo | butones | butonnez, butoens, butonis
 Panakip sa kamay na may puwang para sa bawat daliri | guwantes | guwantez, guwanets, guwantis
 Damit na pang-itaas na may butones at kuwelyo | polo | pohlo, poolo, poloo
-Parisukat na telang itinatali sa ulo bilang panakip | bandana | bandanaa, badnana, bandanna
+Parisukat na telang itinatali sa ulo bilang panakip | bandana | bandanaa, badnana, bannada
 Palamuting isinusuot sa tainga | hikaw | hikaww, hikwa, hikkaw
 Palamuting isinusuot sa leeg | kuwintas | kuwintaz, kuwintsa, kuwtinas
 Palamuting isinusuot sa daliri | singsing | singsnig, singsinng, singsgin
@@ -3554,7 +3541,7 @@ Patak na namumuo sa malamig na damo sa umaga | hamog | hamug, hamogg, hamgo
 Kislap mula sa ulap na kadalasang may kasunod na kulog | kidlat | kedlat, kidalt, kidllat
 Dagundong na maririnig kapag kumidlat | kulog | kolog, kulogg, kulgo
 Makulay na arkong nakikita sa kalangitan pagkatapos umulan | bahaghari | bahagharri, bahagahri, bahgahari
-Larawang madilim na nabubuo kapag naharangan ang liwanag | anino | anenu, annino, aninno
+Madilim na hugis na nabubuo kapag naharangan ang liwanag | anino | anenu, annino, aninno
 Liwanag na nagmumula sa araw at tumatama sa isang lugar | sinag | sinnag, sinagg, singag
 Tunog na karaniwang ginagawa ng ibon | huni | honee, hone, huin
 Tunog ng hangin na pinadaan sa halos nakatikom na labi | sipol | sepol, sippol, siplo
@@ -3572,7 +3559,7 @@ Malalim na lungkot | lumbay | lombay, lumbayy, lumaby
 Pansamantalang paghinto sa gawain para makabawi ng lakas | pahinga | pahenga, pahigna, pahingaa
 Lugar na napagkasunduang pagkikitaan | tagpuan | tagpaun, tagpuann, tagpuaan
 Bahaging madaraanan sa ibabaw ng ilog para makatawid | tulay | tullay, tulayy, tualy
-Nakausling gilid ng kalsada para sa mga naglalakad | bangketa | bangkita, bangekta, bangketaa
+Daanan sa gilid ng kalsada na nakalaan sa mga naglalakad | bangketa | bangkita, bangekta, bangketaa
 Daanan sa loob ng gusali na nagdurugtong sa mga silid | pasilyo | pasillio, pasiylo, pasilyu
 Lugar na dinadaungan ng mga barko | pantalan | pantallan, pantaaln, pantalann
 Patag na lugar na tinatayuan ng mga nagtatanghal | entablado | intablado, entabaldo, entabladdo
@@ -3596,7 +3583,7 @@ Papel o kard na patunay na maaari nang pumasok o sumakay | tiket | teket, tikett
 Inuming karaniwang ginagawa sa pagbabad ng pinatuyong dahon sa mainit na tubig | tsaa | tsaah, tzaa, tsaea
 Pinatamis na pagkaing gawa sa kakaw | tsokolate | tsokolati, tsokloate, tsokollate
 Maliliit na butil na ipinangpapatamis sa inumin | asukal | asokal, asukall, asukla
-Manipis na salaming tumutulong na palakihin ang anyo ng maliliit na bagay | lente | lenti, leente, lentte
+Piraso ng salamin o plastik na nagpapalihis sa liwanag at maaaring magpalaki ng nakikitang anyo | lente | lenti, leente, lentte
 ''',
   'sprint': r'''
 # Maagang nagpunta si Nita sa palengke para bumili ng talong. Umuwi siyang may apat na talong sa bayong at nagluto siya ng torta.
@@ -4041,7 +4028,7 @@ suliranin, problema
 dahilan, sanhi
 resulta, kinalabasan
 pasiya, desisyon
-payo, tagubilin
+payo, mungkahi
 tungkulin, obligasyon
 paraan, pamamaraan
 balak, plano

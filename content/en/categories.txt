@@ -47,7 +47,7 @@ a tropical tree | coconut palm | birch, larch, fir
 a type of seaweed | kelp | cattail, pennyroyal, water lily
 a rock formed from cooled lava | basalt | chalk, sandstone, marble
 a form of precipitation | sleet | fog, wind, sunshine
-a landform shaped like a broad flat plateau | mesa | ravine, cave, valley
+a flat-topped landform with steep sides | mesa | ravine, cave, valley
 a place where a river meets the sea | estuary | glacier, crater, hilltop
 a body of water partly enclosed by land | bay | canal, waterfall, spring
 a landform made of windblown sand | dune | ridge of ice, cliff, pebble beach
@@ -60,7 +60,7 @@ a place to borrow books | public library | shoe shop, garage, post office
 a place to see live plays | theater | ice rink, pharmacy, laundromat
 a place to watch fish in tanks | aquarium | observatory, greenhouse, planetarium
 an aid for finding your way | map | calendar, cookbook, stopwatch
-a line that measures distance north or south of the equator | line of latitude | coastline, street grid, contour line
+an imaginary line that connects places the same distance north or south of the equator | line of latitude | coastline, street grid, contour line
 a unit of length | meter | second, liter, gram
 a unit of volume | gallon | inch, pound, hour
 a unit of time | minute | mile, hectare, quart
@@ -79,7 +79,7 @@ a bone in the chest | rib | kneecap, shinbone, jawbone
 a sense organ | tongue | kneecap, fingernail, shin
 a fastening for clothing | zipper | hem, cuff, collar
 a covering for the hands | mittens | slippers, leggings, earmuffs
-a garment worn around the waist | belt | scarf, tie, headband
+an accessory worn around the waist | belt | scarf, tie, headband
 a piece of protective sports gear | shin guard | scoreboard, whistle, goalpost
 a tool for joining paper | stapler | pencil sharpener, eraser, bookmark
 an item used to strain food | colander | tray, rolling pin, oven mitt
@@ -91,7 +91,7 @@ a surface for ironing clothes | ironing board | drying rack, shoe rack, laundry 
 a timepiece worn on the wrist | watch | cuff link, ring, pendant
 a piece of bedding | duvet | doormat, shower curtain, tablecloth
 a window covering | blinds | shelf, headboard, coat hook
-a light fixture that hangs from the ceiling | chandelier | flashlight, desk lamp, lantern
+a decorative light fixture with several lights that hangs from the ceiling | chandelier | flashlight, desk lamp, lantern
 an item for washing dishes by hand | sponge | dustpan, lint roller, mop
 a tool used to paint a wall | paint roller | whisk, peeler, ladle
 a decorative trim for gift wrapping | ribbon | gravel, putty, sandpaper
@@ -104,7 +104,7 @@ a dance performed in triple time | waltz | tango, swing, jive
 a swimming stroke | backstroke | cartwheel, pirouette, somersault
 a sport played with a shuttlecock | badminton | squash, volleyball, bowling
 a sport practiced on an ice rink | figure skating | water polo, rowing, surfing
-a board game piece | pawn | shuttlecock, domino tile, bowling pin
+a chess piece | pawn | shuttlecock, domino tile, bowling pin
 a punctuation mark used to end a question | question mark | apostrophe, hyphen, comma
 a word that names an action | sprint | carpet, cheerful, softly
 a word that describes a texture | velvety | yesterday, enormous, yellow

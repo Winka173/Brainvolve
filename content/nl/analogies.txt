@@ -1,6 +1,6 @@
 hand : handschoen :: voet : ? | sok | sjaal, riem, muts
 hoofd : pet :: middel : ? | ceintuur | oorbel, laars, bril
-trui : mouw :: broek : ? | pijp | kraag, manchet, boord
+trui : mouw :: broek : ? | pijp | kraag, strik, medaille
 schoen : veter :: jas : ? | rits | voering, zoom, zak
 bed : slaapkamer :: douche : ? | badkamer | woonkamer, zolder, hal
 auto : garage :: fiets : ? | fietsenstalling | perron, bushalte, jachthaven
@@ -40,7 +40,7 @@ schrijven : schrijver :: tekenen : ? | tekenaar | vertaler, lezer, luisteraar
 bakken : bakker :: metselen : ? | metselaar | stukadoor, schilder, loodgieter
 schrijver : boek :: componist : ? | muziekstuk | podium, instrument, microfoon
 bakker : brood :: imker : ? | honing | hooi, suiker, melk
-tandarts : gebit :: opticien : ? | bril | steunzool, beugel, pleister
+oogarts : ogen :: tandarts : ? | gebit | enkels, schouders, polsen
 leraar : klaslokaal :: laborant : ? | laboratorium | leeszaal, kleedkamer, loket
 acteur : toneel :: zwemmer : ? | zwembad | ijsbaan, fietspad, sporthal
 dirigent : orkest :: trainer : ? | sportploeg | publiek, koorbank, tribune
@@ -70,7 +70,7 @@ zaaien : zaad :: planten : ? | stekje | mest, hark, potgrond
 druif : rozijn :: pruim : ? | gedroogde pruim | pruimensap, pruimenjam, pruimengebak
 appel : appelmoes :: tomaat : ? | tomatenpuree | wortelsap, appelstroop, aardappelpuree
 pinda : pindakaas :: sesamzaad : ? | tahin | margarine, honing, mosterd
-vlas : linnen :: schaap : ? | wol | zijde, katoen, nylon
+vlasvezel : linnen :: schapenhaar : ? | wol | zijde, katoen, nylon
 bloem : boeket :: kraal : ? | kralenketting | knoop, broche, ritssluiting
 graankorrel : meel :: cacaoboon : ? | cacaopoeder | kokosrasp, poedersuiker, paneermeel
 aardappel : schillen :: erwt : ? | doppen | roosteren, zeven, raspen
@@ -104,7 +104,7 @@ leerling : school :: student : ? | universiteit | supermarkt, station, schouwbur
 schaken : schaakbord :: darten : ? | dartbord | dominosteen, speelkaart, sjoelbak
 schaatsen : ijsbaan :: tennissen : ? | tennisbaan | atletiekbaan, bowlingbaan, wielerbaan
 wedstrijd : scheidsrechter :: debat : ? | gespreksleider | lijnrechter, deelnemer, bezoeker
-voetbal : voet :: volleybal : ? | hand | mond, oor, hiel
+tennis : racket :: hockey : ? | stick | helm, net, schoen
 driehoek : drie :: vijfhoek : ? | vijf | vier, zes, acht
 vierkant : kubus :: cirkel : ? | bol | piramide, driehoek, vierhoek
 een half : één :: een kwart : ? | een half | een derde, een vijfde, een achtste

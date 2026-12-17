@@ -11,7 +11,7 @@ pampalasa na nagbibigay ng alat | patis | suka, pulot, harina ng bigas
 uri ng sitrus | dalandan | papaya, bayabas, atis
 halamang-ugat na nakakain | kamote | okra, ampalaya, sitaw
 isda | bangus | tahong, hipon, pusit
-kabibeng pahaba at madilim ang kulay | tahong | alimasag, pusit, dilis
+lamang-dagat na may pahaba at madilim na kabibe | tahong | alimasag, pusit, dilis
 pagkaing may palamang nakabalot sa manipis na balat | lumpia | lugaw, inihaw na mais, pinakuluang itlog
 sangkap na kulay kahel ang laman | karot | labanos, repolyo, bawang
 uri ng bigas na karaniwang ginagamit sa suman | malagkit | munggo, pinipig, dawa
@@ -25,7 +25,7 @@ hayop na may paikot na kabibe sa likod | suso | palaka, butiki, tipaklong
 insektong gumagawa ng pulot | bubuyog | langaw, salagubang, anay
 hayop na may tuka at balahibo na hindi nakalilipad | abestrus | kalapati, maya, lawin
 halamang may tinik na naiipunan ng tubig sa katawan | kaktus | pako, pandan, damong-dagat
-prutas na tumutubo nang kumpol sa isang piling | saging | santol, makopa, kamatsile
+prutas na magkakadikit ang mga bunga sa bawat piling | saging | santol, makopa, kamatsile
 halamang may hungkag na tangkay na madalas gawing bakod | kawayan | bayabas, gumamela, kamote
 halamang namumulaklak at may dahong lumulutang sa tubig | liryo ng tubig | sampagita, mirasol, santan
 pagbabago ng tubig tungo sa yelo | pagyeyelo | pagkulo, pagsingaw, pagkatunaw
@@ -41,7 +41,7 @@ yunit ng tagal | segundo | kilometro, mililitro, kilo
 bagay na umaakit ng bakal | magnet | goma, karton, kahoy
 materyal na malambot bago ihurno bilang palayok | luwad | marmol, tanso, salamin
 panukat ng temperatura | termometro | orasan, kompas, timbangan
-gamit na panggupit ng papel | gunting | burador, ruler, pandikit
+gamit na panggupit ng papel | gunting | burador, pamalo, pandikit
 gamit na pambutas sa dingding | barena | lagari, liha, liyabe
 gamit na pandilig | regadera | kalaykay, pala, kariton
 gamit na pangsala ng sabaw | salaan | sipit, sangkalan, sandok
@@ -66,7 +66,7 @@ bahagi ng katawan na nakaaamoy | ilong | dila, tainga, balikat
 bahagi ng katawan na ginagamit sa pagdinig | tainga | tuhod, pisngi, talampakan
 kasukasuan sa gitna ng braso | siko | bukung-bukong, balakang, tuhod
 bahagi ng mukha sa ibabaw ng mga mata | kilay | baba, labi, pisngi
-bahagi ng paa na nasa likod ng talampakan | sakong | tuhod, balikat, siko
+bahagi ng paa na nasa hulihan at nasa ilalim ng bukung-bukong | sakong | tuhod, balikat, siko
 taong nagtatahi ng damit bilang hanapbuhay | mananahi | barbero, panadero, tsuper
 taong naghahatid ng liham sa mga bahay | kartero | kusinero, karpintero, pintor
 taong gumagawa at nagtitinda ng tinapay | panadero | dentista, mekaniko, plomero
@@ -84,8 +84,8 @@ sasakyang umaandar sa riles | tren | bangka, traysikel, eroplano
 sasakyang lumulutang at ginagamitan ng sagwan | bangkang de-sagwan | tren, motorsiklo, kariton
 bahagi ng bahay na dinadaluyan ng tubig-ulan mula sa bubong | alulod | bintana, baitang, kisame
 bahaging iniikutan ng pinto kapag binubuksan | bisagra | kandado, trangka, hawakan
-kilos na ginagawa sa pagtawa | humagikgik | bumahing, humilik, humikab
-kilos na ginagawa sa mababang boses | bumulong | gumuhit, sumipol, pumalakpak
+kilos na tumutukoy sa mahina at pigil na pagtawa | humagikgik | bumahing, humilik, humikab
+kilos na ginagawa sa napakahinang boses | bumulong | gumuhit, sumipol, pumalakpak
 kilos na ginagawa gamit ang dalawang palad na pinagtatama | pumalakpak | kumindat, humalukipkip, tumango
 kilos na nagpapakita ng pagsang-ayon gamit ang ulo | tumango | umiling, pumadyak, kumaway
 kilos na mabilis na pagsara at pagbukas ng mga mata | kumurap | pumitik, sumulat, sumalok

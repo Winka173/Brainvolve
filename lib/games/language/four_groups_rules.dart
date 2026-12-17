@@ -53,7 +53,7 @@ final class FourGroupsDeck {
       ]);
 
   static const gameId = 'LAN18';
-  static const generatorVersion = 3;
+  static const generatorVersion = 4;
   static const maxSeed = SeededRandom.maxSeed;
 
   final WordLanguage language;

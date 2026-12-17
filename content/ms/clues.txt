@@ -4,7 +4,7 @@ Zana memerah tuala sehingga air keluar sebelum menjemurnya. Apakah maksud memera
 Lampu di anjung malap sehingga nombor rumah pun sukar dibaca. Apakah maksud malap? | kurang terang | mudah pecah, terlalu panas, berwarna-warni
 Jiran kami meraut hujung buluh dengan pisau sehingga runcing. Apakah maksud meraut? | mengikis supaya runcing | mengikat supaya kukuh, memanaskan sehingga lembut, membasuh hingga bersih
 Bahang dari ketuhar terasa pada muka saya sebaik sahaja pintunya dibuka. Apakah maksud bahang? | haba yang terasa | cahaya yang menyilaukan, udara yang sejuk, bau yang menyengat
-Dia menatang dulang dengan kedua-dua tapak tangan di bawahnya. Apakah maksud menatang? | membawa dengan tangan menyangga dari bawah | mengheret dengan seutas tali, mengangkat tinggi dengan sebelah tangan, membawa sambil menjinjing pemegang
+Dia menatang dulang dengan kedua-dua tapak tangan di bawahnya. Apakah maksud menatang? | membawa sesuatu dengan menyokongnya dari bawah menggunakan tapak tangan | mengheret dengan seutas tali, mengangkat tinggi dengan sebelah tangan, membawa sambil menjinjing pemegang
 Laluan itu berliku dan kami terpaksa membelok beberapa kali untuk sampai ke penghujungnya. Apakah maksud berliku? | mempunyai banyak selekoh | mempunyai banyak papan tanda, dilitupi air, semakin menanjak
 Benang itu kusut hingga Salmah terpaksa mencari hujungnya dalam gumpalan. Apakah maksud kusut? | bersimpul dan tidak teratur | tegang dan hampir putus, lembap selepas dibasuh, runcing pada hujungnya
 Dia menadah air hujan dengan baldi yang diletakkan di bawah cucur atap. Apakah maksud menadah? | menyambut titisan dengan bekas | membuang air dari dalam bekas, memindahkan air dengan pam, memanaskan air hingga mendidih
@@ -36,8 +36,8 @@ Kerana terlalu gopoh hendak keluar dia terlupa mengambil kunci. Apakah maksud go
 Jambatan itu kukuh dan tidak bergoyang walaupun dilalui beberapa orang serentak. Apakah maksud kukuh? | kuat dan tidak mudah goyah | berat dan sukar dibawa, panjang dan berliku, tinggi dan terlindung
 Bunyi enjin itu semakin sayup apabila bot bergerak menjauhi jeti. Apakah maksud sayup? | kedengaran samar dari jauh | kedengaran tajam dan nyaring, berulang pada selang tetap, berselang-seli antara dua nada
 Meja itu senget sehingga guli bergolek sendiri ke satu sisi. Apakah maksud senget? | condong ke sebelah | longgar pada sambungannya, berlubang di tengah, rendah pada semua sisi
-Air di dalam kuali itu merenih dengan gelembung kecil timbul perlahan-lahan. Apakah maksud merenih? | mendidih perlahan dengan api kecil | mendidih kuat hingga melimpah, membeku dari tepi, menjadi pekat selepas sejuk
-Cerun di belakang rumah cukup curam sehingga kami perlu berpaut pada susur ketika turun. Apakah maksud curam? | mempunyai kecerunan yang tajam | mempunyai permukaan yang licin, mempunyai laluan yang sempit, mempunyai banyak selekoh
+Kuah di dalam periuk itu mereneh dan gelembung kecil timbul di permukaannya. Apakah maksud mereneh? | mendidih perlahan dengan api kecil | mendidih kuat hingga melimpah, membeku dari tepi, menjadi pekat selepas sejuk
+Cerun di belakang rumah cukup curam sehingga kami perlu berpaut pada susur ketika turun. Apakah maksud curam? | sangat condong | mempunyai permukaan yang licin, mempunyai laluan yang sempit, mempunyai banyak selekoh
 Adunan itu sebati selepas dikacau hingga tiada lagi tompok tepung. Apakah maksud sebati? | tercampur rata | mengembang dengan cepat, garing pada bahagian luar, berketul-ketul di dalam
 Puan Lina membilang duit syiling itu satu demi satu sebelum memasukkannya ke dalam tabung. Apakah maksud membilang? | mengira jumlah | mencatat harga, menyukat isi padu, membandingkan saiz
 Kasut yang terletak di tengah laluan itu menghambat langkah orang yang mahu masuk. Apakah maksud menghambat? | menghalang kelancaran | memberikan arah, menarik perhatian, mempercepat pergerakan
@@ -58,7 +58,7 @@ Ketika lantai licin dia berpaut pada susur tangga supaya tidak tergelincir. Apak
 Air dalam parit bertakung kerana laluan keluarnya tersumbat. Apakah maksud bertakung? | terkumpul tanpa mengalir | mengalir semakin deras, menjadi kering serta-merta, masuk ke dalam tanah
 Walaupun perahunya kecil dia cekap mengemudikannya melalui laluan sempit tanpa tersangkut. Apakah maksud cekap? | mahir melakukan sesuatu dengan baik | berani mengambil risiko, lambat membuat keputusan, kerap meminta bantuan
 Ruang tamu menjadi lengang setelah semua tetamu pulang. Apakah maksud lengang? | sunyi kerana tiada atau kurang orang | sesak dengan orang ramai, sempit kerana penuh perabot, terang kerana banyak lampu
-Rasa limau itu begitu masam sehingga mukanya berkerut sebaik sahaja menggigitnya. Apakah maksud berkerut? | terbentuk lipatan atau garis | menjadi merah seluruhnya, tersentuh oleh sesuatu, hilang daripada pandangan
+Mukanya berkerut sebaik sahaja dia menggigit seulas limau yang masam. Apakah maksud berkerut? | terbentuk lipatan atau garis | menjadi merah seluruhnya, tersentuh oleh sesuatu, hilang daripada pandangan
 Kami menyusuri tebing sungai hingga sampai ke jambatan kecil. Apakah maksud menyusuri? | bergerak sepanjang tepi sesuatu | melintasi sesuatu dari satu sisi ke sisi lain, berpusing di tempat yang sama, meninggalkan laluan utama
 Pengayuh itu menghela nafas panjang setelah sampai di puncak bukit. Apakah maksud menghela nafas? | menarik nafas | menahan nafas, terbatuk kecil, mengeluarkan suara nyaring
 Isi buah itu lembik setelah dibiarkan terlalu lama dan terus hancur apabila ditekan. Apakah maksud lembik? | sangat lembut dan tidak pejal | kering dan mudah berderai, keras dan sukar dipotong, rangup dan mudah dipatahkan
@@ -74,7 +74,7 @@ Mereka bersiar-siar di taman tanpa tergesa-gesa sambil menikmati pemandangan. Ap
 Saya sangsi akan tarikh itu lalu menyemak semula jadual sebelum membeli tiket. Apakah maksud sangsi? | kurang yakin | amat yakin, tidak ambil peduli, sangat gembira
 Tudung periuk itu bergegar kerana wap menolaknya dari bawah berulang kali. Apakah maksud bergegar? | bergoncang dengan cepat | melekat dengan kuat, berpusing sehala, terangkat dan kekal di udara
 Ah Seng menebar jala hingga terbuka luas di atas permukaan air. Apakah maksud menebar? | melontar supaya terbentang | menarik hingga terkumpul, melipat supaya kemas, menggulung sambil mengikat
-Bekas itu lutsinar sehingga warna benang di dalamnya jelas kelihatan walaupun penutupnya ditutup. Apakah maksud lutsinar? | boleh dilihat melaluinya dengan jelas | boleh dimasuki air dari tepi, berkilat apabila disapu, berbentuk sama pada kedua-dua sisi
+Bekas itu lutsinar sehingga warna benang di dalamnya jelas kelihatan walaupun bekas itu bertutup. Apakah maksud lutsinar? | boleh dilihat melaluinya dengan jelas | boleh dimasuki air dari tepi, berkilat apabila disapu, berbentuk sama pada kedua-dua sisi
 Tapak kasut itu haus selepas dipakai bertahun-tahun hingga corak timbulnya hampir rata. Apakah maksud haus? | menipis kerana geseran atau penggunaan | mengecut kerana terkena panas, menjadi basah kerana direndam, melebar kerana ditarik
 Dari puncak bukit mereka nampak rumah-rumah kecil berselerak dengan jarak yang tidak tetap. Apakah maksud berselerak? | bertaburan tanpa susunan | berkumpul dalam satu barisan, tersusun pada jarak yang sama, bertindan antara satu sama lain
 Kakak membidas cadangan itu dan terus menerangkan beberapa kelemahan yang ditemuinya. Apakah maksud membidas? | menyanggah dengan tegas | menyokong dengan segera, meneliti secara senyap, menerima dengan senang hati
@@ -91,7 +91,7 @@ Air melimpah dari besen apabila parasnya melepasi bibir bekas itu. Apakah maksud
 Bau tengik keluar daripada botol minyak masak lama yang sudah rosak. Apakah maksud tengik? | berbau seperti minyak yang sudah rosak | berbau seperti gula hangus, berbau seperti tanah basah, berbau seperti daun segar
 Pokok renek itu hanya setinggi pinggang walaupun sudah matang. Apakah maksud renek? | rendah dan kecil | tinggi dan rimbun, jarang berbuah, tumbuh menjalar di tanah
 Mereka mengalas rak dengan kertas supaya permukaan kayunya tidak tercalar. Apakah maksud mengalas? | meletakkan lapik di atas permukaan | memindahkan barang ke rak atas, melicinkan kayu dengan kikir, menanggalkan kertas yang melekat
-Rak itu terhuyung-hayang ke kiri dan ke kanan apabila tersentuh. Apakah maksud terhuyung-hayang? | bergoyang dalam keadaan tidak stabil | berputar lancar pada satu paksi, meluncur laju ke hadapan, bersandar kukuh pada dinding
+Dia terhuyung-hayang ketika berjalan di atas geladak kapal yang bergoyang. Apakah maksud terhuyung-hayang? | bergoyang dalam keadaan tidak stabil | berputar lancar pada satu paksi, meluncur laju ke hadapan, bersandar kukuh pada dinding
 Elaun itu dibayar setiap bulan sebagai wang tambahan untuk menampung kos perjalanan. Apakah maksud elaun? | bayaran untuk menampung perbelanjaan tertentu | wang yang dipinjam daripada kenalan, potongan daripada harga asal, denda kerana lewat membayar
 Amin serik membeli kasut tanpa mencuba kerana kasut yang dibelinya dahulu terlalu sempit. Apakah maksud serik? | tidak mahu mengulangi sesuatu kerana pengalaman buruk | teringin mencuba semula kerana pernah berjaya, berasa malu untuk bertanya harga, terlalu gembira selepas membeli sesuatu
 Dia mencongak jumlah harga dua buku itu tanpa menggunakan kalkulator atau kertas. Apakah maksud mencongak? | mengira dalam fikiran | mengira dengan kalkulator, meneka tanpa mengira, membuat catatan perbelanjaan
@@ -106,5 +106,5 @@ Dia menggamit rakannya dengan melentikkan jari ke arah diri sendiri. Apakah maks
 Mulut mereka ternganga luas apabila melihat pelangi berkembar di sebalik bukit. Apakah maksud ternganga? | terbuka luas | tertutup rapat, bergerak ketika mengunyah, terangkat sedikit
 Bunyi ombak memecah kesunyian yang menyelimuti pantai pada awal pagi. Apakah maksud kesunyian? | keadaan yang sepi | keadaan yang sibuk, suasana yang sejuk, suasana yang gelap
 Dia bertatih di sepanjang sofa dengan langkah kecil yang belum stabil. Apakah maksud bertatih? | mula belajar berjalan | berjalan dengan langkah panjang, berlari sambil menghayun tangan, melompat dengan sebelah kaki
-Pasir di tepi pantai itu berkilau apabila disinari matahari. Apakah maksud berkilau? | memantulkan cahaya terang | menyerap air dengan cepat, berterbangan ditiup angin, bertukar warna selepas basah
+Pasir di tepi pantai itu berkilau apabila disinari matahari. Apakah maksud berkilau? | kelihatan berkilat apabila disinari cahaya | menyerap air dengan cepat, berterbangan ditiup angin, bertukar warna selepas basah
 Dia menggilap tombol pintu dengan kain hingga permukaannya berkilat. Apakah maksud menggilap? | menggosok supaya berkilat | mengikis hingga berlubang, menyapu supaya berdebu, menutup supaya terlindung

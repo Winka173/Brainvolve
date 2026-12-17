@@ -45,7 +45,7 @@ final class BrevityDeck {
     : items = List.unmodifiable([BrevityItem.parse(content(language).first)]);
 
   static const gameId = 'LAN19';
-  static const generatorVersion = 4;
+  static const generatorVersion = 5;
   static const maxSeed = SeededRandom.maxSeed;
 
   final WordLanguage language;

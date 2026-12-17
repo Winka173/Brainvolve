@@ -61,7 +61,7 @@ muziekteken voor stilte | rustteken | bassleutel, maatstreep, kruis
 muzikale dansvorm in driekwartsmaat | wals | mars, polka, tango
 balsport met een net | volleybal | schaken, boogschieten, roeien
 wintersport op ijs | curling | veldhockey, handbal, wielrennen
-turnonderdeel | evenwichtsbalk | discus, surfplank, tennisracket
+turntoestel | evenwichtsbalk | discus, surfplank, tennisracket
 atletiekonderdeel met een landingsbak | verspringen | hordenlopen, snelwandelen, estafette
 zwemslag | schoolslag | sprint, salto, opslag
 schaakstuk | loper | dominosteen, joker, dobbelsteen
@@ -71,7 +71,7 @@ digitale invoerapparatuur | toetsenbord | beeldscherm, luidspreker, projector
 opslagmedium | geheugenkaart | webcam, microfoon, koptelefoon
 leesteken | puntkomma | hoofdletter, alinea, lettergreep
 persoonlijk voornaamwoord | zij | onder, erg, ook
-telwoord | twaalf | weinig, blauw, lopen
+telwoord voor een exact aantal | twaalf | weinig, blauw, lopen
 tijdseenheid | minuut | gram, liter, meter
 lengtemaat | kilometer | hectare, kilogram, milliliter
 inhoudsmaat | centiliter | decimeter, duizendtal, kilogram

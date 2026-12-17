@@ -9,7 +9,7 @@ Prutas na maasim: kamias, kalamansi, santol, dayap
 Karaniwang sasakyang panlupa: dyip, bus, traysikel, kotse
 
 Gamit sa paglalaba: batya, sabong panlaba, sipit, sampayan
-Apat na bantas: kuwit, tuldok, tutuldok, kudlit
+Mga bantas: kuwit, tuldok, tutuldok, gitling
 Panghimagas na malamig: sorbetes, halo-halo, mais con yelo, buko pandan
 Karaniwang nararamdamang sintomas: sipon, ubo, lagnat, hilo
 
@@ -30,7 +30,7 @@ Pang-ayos ng buhok: suklay, pomada, gel, sipit
 
 Bahagi ng pinto: bisagra, seradura, hawakan, hamba
 Matamis na kakanin: sapin-sapin, kalamay, biko, kutsinta
-Mga puwesto sa paaralan: guro, punongguro, guwardiya, tagapayo
+Mga nagtatrabaho sa paaralan: guro, punongguro, guwardiya, tagapayo
 Hayop sa pastulan: baka, kalabaw, kambing, tupa
 
 Gamit sa pananahi: sinulid, didal, karayom, metro
@@ -40,18 +40,18 @@ Mga bilihang bukas: palengke, talipapa, tiyangge, puwesto
 
 Tumatakip sa katawan: dyaket, balabal, kapote, roba
 Halamang pampalasa: luya, luyang dilaw, tanglad, siling labuyo
-Mga kamag-anak sa kasal: biyenan, bayaw, hipag, manugang
+Mga kamag-anak sa bisa ng kasal: biyenan, bayaw, hipag, manugang
 Bahagi ng bisikleta: pedal, kadena, manibela, rayos
 
 Mga damit pang-itaas: blusa, polo, kamiseta, sando
 Hayop na pinagkukunan ng karne: baboy, baka, manok, kambing
 Apat na patinig: a, e, i, u
-Pook na may tubig: ilog, lawa, dagat, sapa
+Mga anyong-tubig: ilog, lawa, dagat, sapa
 
 Mga damit pang-ibaba: palda, pantalon, salawal, shorts
 Mga hulmahan ng pagkain: lyanera, molde ng puto, molde ng keyk, molde ng yelo
 Gawaing ginagawa sa bibig: ngumunguya, lumulunok, dumudura, humahalik
-Mga bulaklak na pantanim: sampagita, rosal, santan, gumamela
+Mga halamang namumulaklak sa hardin: sampagita, rosal, santan, gumamela
 
 Mga isinusuot sa ulo: sombrero, gora, turbante, salakot
 Pampaasim sa ulam: suka, sampalok, batwan, kamias
@@ -70,7 +70,7 @@ Mga dekorasyon sa dingding: kuwadro, poster, mural, tapiserya
 
 Tawag sa mga magulang: inay, itay, nanay, tatay
 Pangunahing galaw sa lupa: lakad, takbo, talon, gapang
-Mga lutong may mais: binatog, nilagang mais, popcorn, maja blanca
+Mga lutong may mais: binatog, nilagang mais, binusang mais, maja blanca
 Mga tunog ng hayop: tahol, tilaok, huni, unga
 
 Mga ninuno sa pamilya: lolo, lola, lolo sa tuhod, lola sa tuhod
@@ -85,7 +85,7 @@ Mga hugis sa papel: bilog, parisukat, parihaba, tatsulok
 
 Lalagyan ng inumin: tasa, pitsel, termos, baso
 Libangang gumagamit ng papel: origami, collage, paper cutting, paper mache
-Mga malalaking sasakyang panlupa: trak, bus, van, dyip
+Malalaking sasakyang panlupa: trak, bus, traktora, pison
 Hayop na gumagapang: butiki, ahas, bayawak, bulati
 
 Panghiwa sa kusina: kutsilyo, balisong, maliit na itak, kitchen shears
@@ -103,7 +103,7 @@ Mga maalat na panimpla: asin, patis, toyo, bagoong
 Mga gawain sa bahay: pamamalantsa, pamamalengke, paglilinis, paghuhugas
 Pasilidad para sa palakasan: gimnasio, oval, palanguyan, palaruan
 
-Mga oras ng pagkain: almusal, tanghalian, meryenda, hapunan
+Mga tawag sa pagkain ayon sa oras: almusal, tanghalian, meryenda, hapunan
 Sukat gamit ang katawan: dangkal, dipa, talampakan, hakbang
 Mga damit na panloob: kamison, kamiseta, salawal, sando
 Bahagi ng gitara: kuwerdas, fret, tulay, tuner
@@ -114,9 +114,9 @@ Mga tunog sa paligid: busina, kalabog, lagapak, dagundong
 Laruan na pinaiikot: trumpo, yo-yo, roleta, windmill
 
 Mga asignatura sa paaralan: matematika, agham, kasaysayan, Filipino
-Mga tindang pang-almusal: taho, lugaw, pandesal, champorado
+Mga tindang pang-almusal: taho, lugaw, pandesal, tsamporado
 Pampatakip ng lalagyan: takip, tansan, tapunan, selyo
-Mga tanawing tabing-dagat: alon, batuhan, buhangin, kabibe
+Mga nakikita sa tabing-dagat: alon, batuhan, buhangin, kabibe
 
 Mga gamit sa maleta: damit, medyas, tsinelas, suklay
 Mga lamang-ugat: kamote, gabi, kamoteng kahoy, ube
@@ -135,22 +135,22 @@ Pangunahing pandama: paningin, pang-amoy, pandinig, panlasa
 
 Tindahan ayon sa paninda: botika, panaderya, karniserya, talipapa
 Mga hayop na may sungay: kalabaw, kambing, usa, tupa
-Takbo ng tubig: agos, ragasa, alon, buhos
-Panglinis ng sahig: walis, basahan, mop, pandakot
+Mga galaw ng tubig: pag-agos, pagragasa, pag-alon, pagbuhos
+Panglinis ng sahig: walis, basahan, lampaso, pandakot
 
 Mga laman ng pitaka: lisensiya, ID, perang papel, barya
 Karaniwang isdang maliliit: dilis, biya, dulong, tawilis
-Mga uri ng ulap: cirrus, cumulus, stratus, nimbus
+Mga uri ng ulap: cirrus, cumulus, stratus, nimbostratus
 Mga gamit sa pagtugtog: piyano, plawta, tambol, biyolin
 
 Panukat ng oras: relo, orasan, stopwatch, hourglass
-Ibon na nangangaso: agila, lawin, kuwago, tagak
+Mga ibong mandaragit: agila, lawin, kuwago, palkon
 Mga may hawakang kasangkapan: pitsel, pala, tabo, palakol
 Mga bahagi ng paa: sakong, talampakan, bukung-bukong, hinlalaki
 
 Mga tawag sa kamag-anak: pamangkin, pinsan, tiya, tiyo
 Gulay na puwedeng igisa: monggo, sayote, sitaw, repolyo
-Mga sisidlang hinabi: bayong, bakol, buslo, basket
+Mga sisidlang hinabi: bayong, bakol, buslo, tiklis
 Panghiwalay sa trapiko: guhit, isla, kono, barikada
 
 Gamit sa pagmamarka: pananda, krayola, tisa, marker
@@ -160,7 +160,7 @@ Likas na anyong lupa: bundok, burol, kapatagan, lambak
 
 Panlinis ng bahay: detergent, bleach, disinfectant, glass cleaner
 Malalaking hayop sa dagat: pating, balyena, lumba-lumba, pawikan
-Mga papel sa paligsahan: atleta, hurado, reperi, tagasanay
+Mga tungkulin sa paligsahan: atleta, hurado, reperi, tagasanay
 Pampalapot sa pagluluto: arina, gawgaw, galapong, sago
 
 Pampainit ng katawan: dyaket, suwiter, kardigan, balabal
@@ -169,12 +169,12 @@ Mga bungang may buto: abokado, mangga, melokoton, duhat
 Maliliit na tunog: bulong, kaluskos, lagaslas, tikatik
 
 Mga guhit sa kalsada: gitnang guhit, tawiran, palaso, guhit-hinto
-Mga uri ng damo: kugon, talahib, bermuda, tanglad
+Mga uri ng damo: kugon, talahib, damong Bermuda, tanglad
 Mga sawsawang maanghang: sukang sili, toyong sili, bagoong sili, langis ng sili
 Mga galaw ng kamay: kaway, turo, palakpak, pitik
 
 Pampatakbo ng sasakyan: gasolina, krudo, baterya, kuryente
-Mga hugis na may bolyum: kubo, kono, silindro, espera
+Mga hugis na tatlong-dimensiyonal: kubo, kono, silindro, globo
 Mga meryendang pinirito: turon, maruya, karioka, banana cue
 Tanim na may mabangong dahon: pandan, tanglad, yerbabuena, romero
 
@@ -194,13 +194,13 @@ Nilulutong mula sa bigas: lugaw, biko, sinangag, puto
 Mga bahagi ng pelikula: eksena, diyalogo, tauhan, wakas
 
 Mga gamit sa hardin: asarol, pala, kalaykay, karit
-Mga bungang may himulmol: rambutan, milokoton, kiwi, mabolo
+Mga bungang may himulmol: rambutan, melokoton, prutas na kiwi, mabolo
 Mga larong nasa mesa: dama, ahedres, domino, sungka
 Mga planeta sa kalawakan: mundo, marte, benus, saturno
 
-Mga likidong panlinis: suka, sabong likido, bleach, peroxide
+Mga likidong panlinis: suka, sabong likido, pampaputi, alkohol
 Mga insektong naaakit sa ilaw: salagubang, gamu-gamo, kuliglig, tipaklong
-Mga inuming pampalamig: samalamig, sago't gulaman, buko juice, melon juice
+Mga inuming pampalamig: samalamig, sago't gulaman, tubig ng buko, katas ng melon
 Makikita sa bus: drayber, konduktor, pasahero, upuan
 
 Mga lalagyan sa kusina: garapon, bilao, banga, mangkok
@@ -213,8 +213,8 @@ Mga bahagi ng aklat: pabalat, pahina, paunang salita, talasalitaan
 Makikita sa pamilihan: puwesto, pasilyo, kahera, bodega
 Bahagi ng ibon: tuka, balahibo, pakpak, buntot
 
-Mga kubyertos sa pagkain: kutsara, tinidor, kutsilyo, chopsticks
-Mga larong may net: badminton, tenis, volleyball, sepak takraw
+Mga kubyertos sa pagkain: kutsara, tinidor, kutsilyo, kutsarita
+Mga larong may lambat: badminton, tenis, balibol, sepak takraw
 Pangkaraniwang lamang-dagat: pusit, tahong, hipon, alimasag
 Mga opisyal na dokumento: resibo, sertipiko, diploma, lisensiya
 
@@ -224,18 +224,18 @@ Makikita sa ilalim ng dagat: korales, perlas, damong-dagat, bituing-dagat
 Gawaing nakaupo sa mesa: pagbabasa, pagsusulat, pagguhit, pagbibilang
 
 Pampasarap na mabango: laurel, paminta, kanela, anis
-Sumasakay sa barko: kapitan, tripulante, pasahero, marinero
+Mga nasa barko: kapitan, marinero, pasahero, kusinero
 Mga lamang-loob ng tao: bituka, atay, lapay, bato
 Mga tunog ng kampana: ting, tong, ding, dong
 
 Mga gamit sa pamamalantsa: plantsa, plantsahan, pamwisik, almirol
-Mga pagkaing may masa: lumpia, siomai, empanada, siopao
+Mga pagkaing may balot na gawa sa harina: lumpia, siomai, empanada, siopao
 Mga anyong tubig sa panahon: hamog, ambon, ulan, niyebe
 Mga uri ng pangungusap: patanong, padamdam, pautos, pasalaysay
 
 Mga salita sa bilihan: tawad, hulugan, suki, diskuwento
 Mga lamang-dagat na may kabibi: talaba, tulya, halaan, tahong
-Hugis ng mga linya: tuwid, alon-alon, kurbado, zigzag
+Hugis ng mga linya: tuwid, alon-alon, kurbado, pasigsag
 Mga pasyalang may tuluyan: resort, kampuhan, hotel, bahay-bakasyun
 
 Madalas ihanda sa pista: pansit, lumpia, embutido, sapin-sapin
@@ -268,19 +268,19 @@ Mga halamang gumagapang: kalabasa, patola, sitaw, sigarilyas
 Mga bahagi ng sasakyan: preno, gulong, silinyador, klats
 Mga sayaw na pang-entablado: tinikling, singkil, maglalatik, pandanggo
 
-Malalaking lalagyan ng tubig: drum, tangke, galon, balde
-Mga piraso ng damit: manggas, kuwelyo, laylayan, butones
+Malalaking lalagyan ng tubig: bariles, tangke, galon, balde
+Mga bahagi ng damit: manggas, kuwelyo, laylayan, butones
 Mga tirahan ng hayop: kulungan, pugad, lungga, kuwadra
 Mga anyong lupang mataas: burol, bundok, bulkan, talampas
 
-Tinda sa tindahang bakal: pako, turnilyo, bisagra, kadena
+Tinda sa tindahan ng mga kasangkapang pambahay at pangkumpuni: pako, turnilyo, bisagra, kadena
 Mga inuming pang-almusal: kape, tsaa, kakaw, gatas
 Mga panghimagas na may gatas: pastilyas, yema, leche flan, sorbetes
 Mga ibon sa bukid: maya, tagak, pugo, kalapati
 
 Mga lutuang panghapag: adobo, sinigang, menudo, mechado
 Mga kulay ng bandila: pula, asul, dilaw, puti
-Paraan ng pagluto: prito, ihaw, laga, singaw
+Mga paraan ng pagluluto: pagprito, pag-ihaw, pagpapakulo, pagpapasingaw
 Mga kasukasuan ng katawan: siko, tuhod, balikat, pulsuhan
 
 Mga daanang patawid: tulay, tawirang tao, overpass, underpass
@@ -299,7 +299,7 @@ Libangang may tugtog: pagkanta, pagsayaw, pagtugtog, paghimig
 Mga isdang mabubuhay sa lawa: tilapya, karpa, hito, dalag
 
 Mga dinig sa kalsada: busina, sirena, kalabog, pito
-Mga parte ng bag: hawakan, bulsa, siper, strap
+Mga parte ng bag: hawakan, bulsa, siper, bretel
 Mga taba sa kusina: mantika, margarina, mantikilya, sebo
 Trabaho na kaharap ang mamimili: manlalako, tindera, kahera, weyter
 
@@ -318,7 +318,7 @@ Kanlungan sa ulan: payong, tolda, silong, bubong
 Mga bahagi ng kalsada: bangketa, kanal, tawiran, kanto
 Mga nakikilala sa restawran: kusinero, weyter, kahera, tagahugas
 
-Mga pagkaing karaniwang tinutuhog: isaw, fishball, kikiam, kwek-kwek
+Mga pagkaing karaniwang tinutuhog: isaw, bolang isda, kikiam, kwek-kwek
 Mga dalang pangtakbo: sapatos, stopwatch, numero, botelya
 Mga alagang may balahibo: pusa, hamster, aso, kuneho
 Mga ilaw sa loob: bombilya, lampara, ilawang mesa, ilawang kisame
@@ -336,10 +336,10 @@ Mga kasangkapan sa pagguhit: krayola, lapis, pastel, ruler
 Mga gawain sa paliguan: pagsasabon, pagbabanlaw, pagpupunas, pagsusuklay
 Mga bahagi ng maikling kuwento: tauhan, tagpuan, banghay, wakas
 Mga makikita sa balat: pekas, nunal, galos, peklat
-Mga halamang may tinik: rosas, cactus, bougainvillea, kalamansi
+Mga halamang may tinik: rosas, kaktus, bugambilya, kalamansi
 
 Mga nakasabit sa dingding: kalendaryo, orasan, larawan, salamin
-Mga larong de-koponan: basketbol, futbol, volleyball, softball
+Mga larong de-koponan: basketbol, putbol, balibol, sepak takraw
 Mga anyo ng tinapay: pandesal, panderegla, pan de leche, ensaymada
 Mga bahagi ng estasyon: riles, peron, tarangkahan, silid-hintayan
 
@@ -350,8 +350,8 @@ Mga nakasabit na bunga: niyog, papaya, bayabas, duhat
 
 Gawaing pampista sa baryo: parada, sayawan, kantahan, palaro
 Makukuhang gulay sa bukid: sitaw, kalabasa, malunggay, okra
-Mga pantapal sa malamig: kumot, dyaket, termal, suwiter
-Mga panlinis sa banyo: eskoba, bleach, mop, timba
+Mga pampainit ng katawan: kumot, dyaket, balabal, suwiter
+Mga panlinis sa banyo: eskoba, pampaputi, lampaso, timba
 
 Mga sangkap ng palamig: yelo, asukal, sago, pandan
 Mga laman ng pangunang lunas: bulak, benda, gasa, plaster
@@ -378,15 +378,15 @@ Mga karera sa paglangoy: freestyle, backstroke, breaststroke, butterfly
 Malalamig na panghimagas: halo-halo, sorbetes, ice candy, mais con yelo
 Mga hugis sa kuwaderno: tatsulok, parisukat, rombo, biluhaba
 
-Mga lamang-dagat na may sipit: alimango, alimasag, ulang, lobster
+Mga lamang-dagat na may matigas na baluti: alimango, alimasag, sugpo, pitik-pitik
 Mga bulaklak na mababango: sampagita, ilang-ilang, rosal, liryo
-Pantanggal ng dumi: espongha, basahan, brush, sabon
+Pantanggal ng dumi: espongha, basahan, eskoba, sabon
 Mga tawag sa kamag-anak: kapatid, pinsan, tiyahin, tiyuhin
 
 Mga bahagi ng payong: tela, hawakan, tadyang, tangkay
 Mga dinidikdik na pampalasa: bawang, luya, paminta, tanglad
 Mga buwan bago Mayo: Enero, Pebrero, Marso, Abril
-Mga palayaw sa magulang: mama, papa, nanay, tatay
+Mga tawag sa magulang: mama, papa, nanay, tatay
 
 Mga punong namumunga: santol, duhat, kaymito, mabolo
 Mga tulak na sasakyan: kariton, kareta, andador, trolley
@@ -403,13 +403,13 @@ Mga handaan sa pamilya: kaarawan, anibersaryo, pagtatapos, salu-salo
 Mga sukat sa resipi: tasa, kutsara, kutsarita, kurot
 Mga bahagi ng bahay: silong, kisame, pasamano, haligi
 
-Mga bahagi ng palay: uhay, butil, ipa, dayami
+Mga bahagi at tira ng palay: uhay, butil, ipa, dayami
 Mga imbakang may takip: garapon, lata, kahon, sisidlan
 Mga inilulubog sa sawsawan: lumpia, tokwa, siomai, kwek-kwek
 Mga tauhan sa biyahe: piloto, konduktor, tsuper, kapitan
 
 Mga gamit na tinutupi: banig, kumot, damit, mantel
-Mga prutas na pinatutuyo: ubas, datiles, igos, plum
+Mga prutas na pinatutuyo: ubas, datiles, igos, sirwelas
 Mga galaw ng manlalangoy: sipa, sagwan, sisid, lutang
 Mga tao sa kalsada: pedestrian, drayber, enforcer, manininda
 
@@ -419,7 +419,7 @@ Mga suot sa pulsuhan: pulseras, relo, wristband, bangle
 Mga prutas na may katas: pinya, pakwan, melon, dalandan
 
 Panggatong sa kalan: uling, tuyong kahoy, gaas, gasul
-Mga larong may goal: futbol, futsal, hockey, handball
+Mga larong may tarangkahang pinupuntirya: putbol, futsal, hoki, handbol
 Mga bahagi ng makinilya: teklado, rolyo, ribbon, baras
 Mga halamang may amoy: pandan, tanglad, yerbabuena, balanoy
 
@@ -443,14 +443,14 @@ Mga ginagawa sa labada: pagbababad, pagkuskos, pagpiga, pagsasampay
 Mga prutas na may dagta: langka, marang, santol, mangga
 Mga panandaliang pakiramdam: antok, gutom, uhaw, ginaw
 
-Mga hugis ng pasta: espageti, makaroni, penne, lasagna
+Mga uri ng pasta: espageti, makaroni, pene, lasanya
 Mga kagamitang pantanim: punlaan, pandilig, paso, pala
 Mga sasakyang pampubliko: bus, dyip, traysikel, tren
 Bahagi ng bibig: labi, ngalangala, gilagid, dila
 
 Mga pinipitas sa bakuran: sili, kalamansi, bayabas, malunggay
 Mga kagamitang panglarong de-gulong: scooter, roller skate, bisikleta, skateboard
-Mga karaniwang almusal: sinangag, champorado, pandesal, itlog
+Mga karaniwang almusal: sinangag, tsamporado, pandesal, itlog
 Gamit sa pagpapadala: sobre, selyo, kahon, balot
 
 Mga inilalatag sa higaan: kutson, sapin, kumot, kubrekama
@@ -460,10 +460,10 @@ Mga pampalamig sa pagkain: pridyider, freezer, cooler, yelo
 
 Mga telang pangdamit: seda, pelus, maong, lino
 Mga dahong ginagawang salad: letsugas, arugula, spinach, kale
-Bahagi ng punong niyog: puno, palapa, bunga, ugat
+Bahagi ng punong niyog: katawan, palapa, bunga, ugat
 Mga ginagawa sa hapag: sumubo, ngumunguya, lumulunok, uminom
 
-Mga sinasawsaw sa suka: chicharon, tokneneng, tokwa, lumpia
+Mga sinasawsaw sa suka: sitsaron, tokneneng, tokwa, lumpia
 Pangalan ng magkakasunod na araw: Lunes, Martes, Miyerkules, Huwebes
 Yari sa luwad: palayok, banga, laryo, paso
 Mga gamit sa tugtugang etniko: kulintang, agong, kubing, gangsa
@@ -479,7 +479,7 @@ Mga ibong nasa palayan: tikling, tagak, maya, kalapati
 Mga karamdaman sa tiyan: kabag, pagtatae, impatso, pagtitibi
 
 Mga itinitinda sa panaderya: hopia, monay, pandesal, ensaymada
-Mga mapusyaw na kulay: rosas, lila, krema, mint
+Mga mapusyaw na kulay: murang rosas, murang lila, krema, murang luntian
 Mga aksesorya sa kasuotan: brotsa, bandana, sinturon, pulseras
 Buhay sa bakawan: alimango, talangka, talaba, butete
 
@@ -491,7 +491,7 @@ Lalong nararamdaman sa tag-init: init, alinsangan, uhaw, banas
 Mga gamit sa pagpipinta: paleta, pinsel, pintura, kambas
 Mga bahagi ng insekto: ulo, dibdib, tiyan, antena
 Mga hintuan ng sasakyan: kanto, hintayan, terminal, estasyon
-Mga handa kapag may kaarawan: keyk, spaghetti, sorbetes, lumpia
+Mga handa kapag may kaarawan: keyk, espageti, sorbetes, lumpia
 
 Mga bahagi ng maong: bulsa, siper, laylayan, butones
 Mga tulang may sukat: tanaga, dalit, awit, korido
@@ -500,25 +500,25 @@ Mga insektong peste sa bahay: lamok, langaw, ipis, pulgas
 
 Mga sinasakyan sa lalawigan: habal-habal, kuliglig, traysikel, dyip
 Mga lutong may tokwa: tokwa't baboy, sisig na tokwa, adobong tokwa, pritong tokwa
-Mga kilos ng hangin: ihip, bugso, simoy, hagibis
+Mga galaw ng hangin: ihip, bugso, simoy, pag-ikot
 Mga bahagi ng pahina: pamagat, talababa, palugit, bilang-pahina
 
 Mga suot sa paa: bakya, medyas, bota, tsinelas
-Prutas na maitim ang balat: duhat, ubas, mangosteen, plum
+Mga prutas na maitim ang balat: duhat, maitim na ubas, mangostan, bignay
 Mga basurang nabubulok: balat ng ube, tirang kanin, dahon, balat ng itlog
-Mga lugar na nakatago: silong, lungga, kuweba, yungib
+Mga lugar na nakatago: silong, lungga, kuweba, tagong silid
 
 Gamit sa pagputol: gunting, lagari, itak, kuter
-Mga piyesa ng ahedres: hari, reyna, obispo, kabayo
+Mga piyesa ng ahedres: hari, reyna, alpil, kabayo
 Mga dekorasyon sa pista: banderitas, arko, lobo, telang makulay
 Mga alagang may pakpak: manok, loro, gansa, pato
 
-Mga daanan ng hininga: ilong, lalamunan, bronkyo, baga
-Mga maliliit na pagkaing maalat: kropek, chichirya, mani, pretzel
+Mga daluyan ng hangin sa katawan: ilong, trakea, bronkyo, bronkyolo
+Maliliit na pagkaing maalat: kropek, sitsaron, mani, butong pakwan
 Mga naglalako sa lansangan: magtataho, magbabalut, magmamani, magpuputo
 Mga pook sa kuwento: gubat, palasyo, kuweba, hardin
 
-Mga kayumangging pampalasa: kanela, anis, nutmeg, kumin
+Mga kayumangging pampalasa: kanela, anis, moskada, kumin
 Mga hugis sa papel: bilog, tatsulok, parisukat, biluhaba
 Mga inuming mainit: kape, salabat, tsaa, kakaw
 Mga malalakas na hangin: bagyo, buhawi, unos, sigwa
@@ -540,7 +540,7 @@ Mga ginagamit sa paggantsilyo: gantsilyo, sinulid, gunting, pantanda
 
 Mga bahagi ng pinto: bisagra, hawakan, trangka, susian
 Mga naririnig sa umaga: tilaok, huni, tahol, sipol
-Mga prutas sa salad: mansanas, ubas, peras, pinya
+Mga prutas sa ensalada: mansanas, ubas, peras, pinya
 Mga inuming hindi matamis: tubig, tsaa, kape, salabat
 
 Matatagpuan sa palaruan: seesaw, slide, swing, monkey bars
@@ -564,7 +564,7 @@ Pampalapot ng sarsa: arina, gawgaw, galapong, durog na mani
 Mga pagkaing niluto sa mantika: turon, maruya, kwek-kwek, lumpia
 
 Mga pasilidad sa barangay: barangay hall, health center, day care, covered court
-Mga pampatamis mula sa tubo: asukal na pula, panutsa, muscovado, molasses
+Mga pampatamis mula sa tubo: asukal na pula, panutsa, maskobado, pulot ng tubo
 Gumagawa ng damit: modista, mananahi, sastre, tagaburda
 Mga nakikita sa salu-salo: handa, bisita, regalo, lobo
 
@@ -576,11 +576,11 @@ Mga gamit sa heometriya: ruler, compass, protractor, set square
 Mga halamang may baging: sitaw, upo, patola, kalabasa
 Mga hiwa ng karneng baboy: liyempo, kasim, pigi, lomo
 Gawain sa silid-aklatan: magbasa, maghiram, magsauli, magsaliksik
-Mga bahagi ng pantalon: bewang, bulsa, siper, laylayan
+Mga bahagi ng pantalon: baywang, bulsa, siper, laylayan
 
 Bahagi ng tren: bagon, makina, pinto, bintana
 Mga produktong binilad: tuyong pusit, dilis, daing, pasas
-Mga buto ng katawan: bungo, tadyang, gulugod, balagat
+Mga bahagi ng kalansay: bungo, tadyang, gulugod, balagat
 Mga alagang nangingitlog: manok, pato, pugo, gansa
 
 Mga pampahid sa labi: lip balm, lipstick, lip gloss, lip tint
@@ -613,13 +613,13 @@ Mga inilalagay sa pansit: repolyo, karot, gisantes, sitaw
 Mga panukat ng haba: yarda, pulgada, sentimetro, metro
 Sinusulat sa kuwaderno: tala, takdang-aralin, burador, talaarawan
 
-Inilalatag sa kama: punda, kumot, sapin, kubrekama
+Inilalatag sa kama: kutson, kumot, sapin, kubrekama
 Mga larong pangkalsada: tumbang preso, luksong tinik, sipa, habulan
 Mga sangkap ng sawsawan: suka, sibuyas, kamatis, sili
 Mga lagayan ng damit: aparador, estante, kabinet, maleta
 
 Mga gusaling panglungsod: munisipyo, paaralan, ospital, sinehan
-Mga bahagi ng pagsulat: burador, balangkas, rebisyon, kopya
+Mga yugto ng pagsulat: pagbabalangkas, pagbuburador, pagrerebisa, pagwawasto
 Gamit sa paghahabi: karete, sinulid, habihan, panusok
 Mga madulas na ibabaw: yelo, salamin, baldosa, marmol
 
@@ -629,7 +629,7 @@ Mga bungang may tinik: durian, langka, guyabano, rambutan
 Mga gawaing may bilang: magdagdag, magbawas, maghati, magparami
 
 Mga tanim na ginagawang tsaa: tsaang gubat, tanglad, luya, yerbabuena
-Laman ng toolbox: martilyo, plais, liyabe, distornilyador
+Laman ng kahon ng kasangkapan: martilyo, plais, liyabe, distornilyador
 Mga marka sa balat: pekas, nunal, peklat, pantal
 Mga ulam na may sabaw: pochero, tinola, sinigang, nilaga
 
@@ -648,7 +648,7 @@ Mga tradisyonal na meryenda: biko, puto, suman, palitaw
 Mga hayop na may galamay: pugita, pusit, dikya, anemona
 Katulong sa pagkatuto: guro, kaklase, tutor, tagapayo
 
-Mga isinasabit sa rak: tuwalya, kapote, dyaket, sumbrero
+Mga isinasabit sa sabitan: tuwalya, kapote, dyaket, sumbrero
 Mga pagkaing kinakakamay: pandesal, lumpia, turon, siopao
 Mga bahagi ng orasan: segundero, minutero, orasero, mukha
 Mga bulkan sa Pilipinas: Mayon, Taal, Kanlaon, Bulusan
@@ -656,7 +656,7 @@ Mga bulkan sa Pilipinas: Mayon, Taal, Kanlaon, Bulusan
 Mga pook na may pananim: halamanan, bukirin, punlaan, taniman
 Mga tinda sa panaderya: mamon, kababayan, biskwit, hopia
 Mga bahagi ng balangkas: bungo, tadyang, gulugod, balakang
-Mga dinaraanan sa mall: pasilyo, eskalador, elevator, hagdan
+Mga dinaraanan sa sentrong pamilihan: pasilyo, eskalador, asensor, hagdan
 
 Mga nakikita sa dalampasigan: kabibe, alon, buhangin, pawikan
 Kasuotang mahaba: pantalon, saya, toga, balabal
@@ -668,13 +668,13 @@ Salitang naglalarawan ng amoy: mabango, mabaho, maanggo, masangsang
 Mga meryenda na maalat: kropek, kraker, mani, chicharon
 Mga tawag sa naglalakbay: turista, pasahero, biyahero, manlalakbay
 
-Mga halamang nabubuhay sa tubig: lotus, kangkong, water lily, kiyapo
+Mga halamang nabubuhay sa tubig: loto, kangkong, liryo ng tubig, kiyapo
 Karne mula sa ibon: pabo, pato, manok, pugo
 Mga kasuotang yari sa maong: dyaket, shorts, palda, pantalon
 Mga gawaing kasama ang kaibigan: kuwentuhan, piknik, tawanan, kantahan
 
 Mga sumasagot sa tawag: resepsiyonista, operator, sekretarya, ahente
-Nagbibigay ng malamig na lilim: puno, payong, silong, tolda
+Mga nagbibigay ng lilim: puno, payong, silong, tolda
 Mga tinapay na pangmeryenda: pandesal, monay, mamon, pandekoko
 Mga ugat na gulay: kamote, singkamas, karot, labanos
 
@@ -685,13 +685,13 @@ Mga isinusuot sa pagtulog: padyama, pantulog, roba, daster
 
 Mga ulam na may toyo: adobo, bistek, humba, estofado
 Mga katangian ng kalangitan: maulap, maaliwalas, makulimlim, mahamog
-Mga instrumentong de-kuwerdas: biyolin, biyola, tselo, kontrabaho
+Mga instrumentong de-kuwerdas: biyolin, biyola, tselo, kontrabaso
 Mga kilos sa pagbati: pakikipagkamay, kaway, halik, tango
 
 Pinagkukunan ng tubig: gripo, balon, bukal, tangke
 Mga dinaraanan sa bukid: pilapil, daang lupa, tulay, sapa
-Mga uri ng lagayan: basket, bayong, tampipi, bakol
-Prutas na pang-shake: mangga, melon, abokado, saging
+Mga uri ng lagayan: kaing, bayong, tampipi, bakol
+Mga prutas na ginagawang malamig na inuming may gatas: mangga, melon, abokado, saging
 
 Gamit sa pag-aalaga ng aso: tali, kuwelyo, pakainan, kulungan
 Mga gamit panlaba: batya, sabong panlaba, sipit, almirol
@@ -709,16 +709,16 @@ Mga prutas sa bakuran: bayabas, papaya, santol, duhat
 Mga kilos na may tunog: palakpak, padyak, sipol, pitik
 
 Mga sasakyan sa lalawigan: habal-habal, kuliglig, bisikleta, traktora
-Mga bahagi ng daliri: kuko, buko, dulo, kasukasuan
+Mga bahagi ng daliri: kuko, buko, dulo, balat
 Pampaasim sa sinigang: sampalok, kamias, bayabas, kalamansi
 Mga hugis ng kuwelyo: bilog, patulis, parisukat, hugis V
 
 Mga isdang pang-ihaw: bangus, dalag, hito, tambakol
 Mga nahuhulog sa puno: dahon, bunga, sanga, bulaklak
-Panulat na may tinta: bolpen, pluma, marker, gel pen
+Panulat na may tinta: bolpen, pluma, plumon, estilograpo
 Mga katangiang kailangan sa palakasan: tibay, liksi, bilis, lakas
 
-Mga marka sa baraha: puso, diyamante, klab, pala
+Mga marka sa baraha: puso, diyamante, trebol, espada
 Mga batang hayop: tuta, kuting, sisiw, bisiro
 Mga karaniwang pagbati: kumusta, mabuhay, magandang araw, magandang gabi
 Mga bahagi ng kariton: gulong, hawakan, ehe, kargahan
@@ -751,12 +751,12 @@ Mga kasangkapang pantugtog: biyolin, plawta, gitara, trombon
 Mga handog sa kaarawan: regalo, kard, bulaklak, keyk
 Mga nakikita sa palayan: pilapil, araro, palay, kalabaw
 Mga pangguhit na materyal: uling, lapis, pastel, tinta
-Mga pamatid-uhaw: tubig, salabat, buko juice, tsaa
+Mga pamatid-uhaw: tubig, salabat, tubig ng buko, tsaa
 
 Mga inihahandang pangkaarawan: keyk, pansit, lumpia, sorbetes
 Mga nasa tabing-dagat: talangka, kabibe, alon, buhangin
 Mga hinahalo sa sarsa: kamatis, bawang, suka, asin
-Mga gamit ng panadero: bandehado, oven, pangmasa, rolyo
+Mga gamit ng panadero: bandeha, hurno, pangmasa, rodilyo
 
 Mga nakikita sa palengke: tindera, mamimili, paninda, puwesto
 Mga panugtog na hinihipan: plawta, trumpeta, klarinete, trombon
@@ -765,21 +765,21 @@ Kulay ng hinog na prutas: dilaw, pula, lila, kahel
 
 Mga makikita sa daungan: pantalan, bapor, angkla, boya
 Mga pangalan ng hugis: tatsulok, biluhaba, rombo, parihaba
-Mga materyales sa muwebles: ratan, kawayan, narra, playwud
-Mga matamis na pamahagi: yema, pastilyas, polboron, hopia
+Mga materyales sa muwebles: yantok, kawayan, narra, playwud
+Mga matatamis na ipinamimigay: yema, pastilyas, polboron, hopia
 
 Mga pagkaing tinitinda sa lata: sardinas, karneng giling, corned beef, tuna flakes
-Mga halamang ginagawang tela: abaka, koton, ramie, pinya
+Mga halamang ginagawang tela: abaka, koton, rami, pinya
 Mga pantabing sa liwanag: kurtina, blinds, tolda, payong
 Mga lakad sa bakasyon: pamimingwit, pamamasyal, paglangoy, pamimitas
 
 Mga tanawin mula sa itaas: lambak, kapatagan, bundok, talampas
 Mga karaniwang meryenda: maruya, lumpia, pandesal, taho
-Mga tunog ng aso: kahol, ungol, alulong, impit
+Mga tunog ng aso: kahol, ungol, alulong, pag-iyak
 Mga isinusuot sa ehersisyo: jersey, shorts, medyas, bandana
 
 Mga gamit sa pangingisda: kawil, pain, lambat, bingwit
-Mga boses sa koro: soprano, alto, tenor, baho
+Mga boses sa koro: soprano, alto, tenor, bajo
 Mga isinusuot sa trabaho: apron, uniporme, ID, hairnet
 Mga lutong mula sa galapong: palitaw, kutsinta, bibingka, puto
 
@@ -790,7 +790,7 @@ Mga malutong na meryenda: mani, sitsaron, kropek, kraker
 
 Mga damit na pormal: barong, amerikana, blazer, terno
 Mga butil na nakakain: bigas, mais, munggo, gisantes
-Ibon na mahaba ang leeg: tagak, gansa, sisne, ostrich
+Ibon na mahaba ang leeg: tagak, gansa, sisne, abestrus
 Mga uri ng pintura: acrylic, watercolor, gouache, oil paint
 
 Mga bagay sa tag-init: abaniko, pamaypay, payong, salaming araw
@@ -799,7 +799,7 @@ Mga laruang pambakuran: sipa, holen, trumpo, yo-yo
 Mga lamang-ugat sa kusina: kamote, luya, ube, kamoteng kahoy
 
 Mga tawag sa tahanan: bahay, tirahan, silungan, tahanan
-Mga inilalagay sa burger: litsugas, kamatis, pipino, sibuyas
+Mga inilalagay sa hamburgesa: litsugas, kamatis, pipino, sibuyas
 Mga laro sa mesa: bilyar, dama, domino, sungka
 Mga bahagi ng utak: cerebrum, cerebellum, thalamus, brainstem
 
@@ -814,7 +814,7 @@ Mga bahagi ng hagdan: baitang, barandilya, tuntungan, pasamano
 Mga larong hindi de-koponan: hula hoop, takbuhan, luksong lubid, trumpo
 
 Mga pang-itaas na damit: polo, blusa, kamiseta, barong
-Mga hayop na maguhit: sebra, tigre, bubuyog, putakti
+Mga hayop na may guhit sa katawan: sebra, tigre, bubuyog, putakti
 Mga binusang meryenda: mais, pinipig, mani, monggo
 Mga gawaing pangkumpuni: pagpukpok, paghinang, pagkiskis, pagbarena
 
@@ -824,7 +824,7 @@ Gamit sa pagtimpla ng kape: salaan, takure, tasa, kutsarita
 Mga gawain sa papel: pagtupi, paggupit, pagdidikit, pagguhit
 
 Mga kinukunan sa kalikasan: bahaghari, kabundukan, talon, bukirin
-Mga ibon na hindi lumilipad: ostrich, emu, kiwi, pengguwin
+Mga ibon na hindi lumilipad: abestrus, emu, kiwi, pengguwin
 Makikita sa larong bowling: pin, bola, lane, sapatos
 Mga bahagi ng salamin: lente, tulay, bisagra, tangkay
 
@@ -841,7 +841,7 @@ Mga damdaming magaan: saya, tuwa, ligaya, galak
 Gawaing panglinis ng bakuran: pagwawalis, pagdadamo, pagpupulot, pagtatabas
 Mga kagamitan sa bangka: angkla, layag, sagwan, timon
 Mga inuming may gatas: milkshake, latte, kakaw, yogurt drink
-Mga gamit sa pisara: tisa, pamunas, marker, patungan
+Mga gamit sa pisara: tisa, pamunas, plumon, patungan
 
 Mga bahagi ng relo: mukha, strap, korona, segundero
 Sangkap sa halo-halo: sago, gulaman, kaong, nata de coco
@@ -850,8 +850,8 @@ Mga hakbang sa pananahi: paggupit, pagtatahi, pagmamarka, pagsukat
 
 Mga kilalang uri ng saging: saba, latundan, lakatan, senyorita
 Mga libangang pangsining: pagguhit, pagpipinta, pag-ukit, paghulma
-Matatagpuan sa klinika: timbangan, istetoskop, termometro, gasa
-Bahagi ng traysikel: sidecar, gulong, bubong, manibela
+Matatagpuan sa klinika: timbangan, estetoskop, termometro, gasa
+Bahagi ng traysikel: kabit na upuan, gulong, bubong, manibela
 
 Mga palatandaan ng sipon: bahing, singhot, baradong ilong, uhog
 Kakaning binubudburan ng niyog: kutsinta, palitaw, pichi-pichi, puto
@@ -861,7 +861,7 @@ Mga tumutubo sa puno: pugad na pako, lumot, orkidyas, bromelia
 Mga babasahing binubuklat: diyaryo, aklat, atlas, diksiyonaryo
 Mga libangan sa tubig: paglangoy, pagsagwan, pagsisid, pangingisda
 Mga lagayan ng pagkain: baunan, mangkok, kaserola, bandehado
-Mga binibili sa tindang bulaklak: rosal, liryo, orkidyas, gerbera
+Mga binibili sa tindahan ng bulaklak: rosal, liryo, orkidyas, gerbera
 
 Mga pasalubong mula sa bukid: itlog, kesong puti, suman, buko
 Mga bahagi sa halaman: binhi, dahon, tangkay, ugat
@@ -878,14 +878,14 @@ Mga tinda sa karinderya: kanin, menudo, paksiw, ginisang gulay
 Bahagi ng isang gulong: goma, rim, rayos, pito
 Mga nakikita sa ilog: pampang, batuhan, agos, talon
 
-Mga tumutubong butong gulay: sitaw, bataw, patani, gisantes
+Mga gulay na may nakakain na buto: sitaw, bataw, patani, gisantes
 Mga sangkap sa atsara: papaya, suka, karot, pasas
 Mga bahagi ng kasuotan: manggas, laylayan, siper, kuwelyo
 Mga gawain tuwing umaga: maghilamos, maligo, mag-almusal, magsipilyo
 
 Mga pangtabas sa halaman: karit, gunting-hardin, itak, lagari
-Makikita sa isang opisina: printer, mesa, kompyuter, papel
-Mga yunit ng dami: litro, mililitro, galon, pinta
+Makikita sa isang opisina: palimbagan, mesa, kompyuter, papel
+Mga yunit ng bolyum: litro, mililitro, galon, pinta
 Mga pagkaing may niyog: buko pie, kalamay, sapin-sapin, laing
 
 Mga bahagi ng pandinig: tainga, kanal, eardrum, cochlea
@@ -899,7 +899,7 @@ Mga gamit na de-gulong: traysikel, bisikleta, scooter, rollerblade
 Mga halamang mabango: sampagita, pandan, tanglad, ilang-ilang
 
 Mga bahagi ng kutsilyo: talim, dulo, hawakan, likod
-Mga pantanim na pangbakod: gumamela, santan, bougainvillea, kawayan
+Mga pantanim na pangbakod: gumamela, santan, bugambilya, kawayan
 Mga pagkaing may hipon: sinigang, ginataan, halabos, okoy
 Mga tawag sa dami: pares, dosena, tatluhan, isahan
 
@@ -938,7 +938,7 @@ Gamit sa pagpipinta: pinsel, paleta, kambas, easel
 Mga hugis na kurbado: bilog, habilog, singsing, gasuklay
 Kilos na walang imik: kindat, kaway, ngiti, tango
 
-Hugis na may kanto: parisukat, tatsulok, rombo, trapezoid
+Mga hugis na may kanto: parisukat, tatsulok, rombo, trapesoyde
 Tunog sa kusina: sitsit, kalansing, lagitik, kulo
 Bunga ng punongkahoy: mangga, santol, langka, atis
 Mga bahagi ng silid: pinto, dingding, kisame, sahig
@@ -961,11 +961,11 @@ Galaw sa tubig: langoy, sisid, sagwan, lutang
 Mga uring saging: saba, bungulan, latundan, lakatan
 Mga yunit ng oras: segundo, minuto, oras, araw
 Mga anyong lupa: bundok, burol, lambak, kapatagan
-Larong may bola: basketbol, balibol, putbol, tenis
+Mga larong may bola: basketbol, balibol, putbol, tenis
 
 Hulihang tunog na og: ilog, bilog, itlog, hulog
 Mga sisidlan ng tubig: banga, pitsel, batya, timba
-Mababangong uri ng bulaklak: sampaguita, ilang-ilang, dama de noche, rosal
+Mababangong uri ng bulaklak: sampagita, ilang-ilang, dama de noche, rosal
 Matatamis na kakanin: sapin-sapin, biko, kutsinta, suman
 
 Gamit sa pagkukumpuni ng tela: gunting, didal, aspile, karayom
@@ -973,7 +973,7 @@ Pagkaing binabalot sa dahon: suman, pastil, binutong, pinuso
 Mga uri ng ulap: cirrus, cumulus, stratus, altostratus
 Mga damdaming hindi kaayaaya: lungkot, kaba, inggit, inis
 
-Mga panakip sa ulo: sombrero, gora, turbante, helmet
+Mga panakip sa ulo: sombrero, gora, turbante, salakot
 Mga bahagi ng dahon: himaymay, talim, tangkay, gilid
 Hulihang tunog na od: likod, pagod, tuhod, bukod
 Mga materyal ng bintana: salamin, aluminyo, kahoy, bakal
@@ -983,8 +983,8 @@ Maliliit na bilang: isa, dalawa, tatlo, apat
 Mga gamit sa pagguhit: lapis, tisa, krayola, uling
 Mga pagkaing pinasingawan: puto, siomai, sapin-sapin, kutsinta
 
-Mga lalawigan sa Ilocos: Ilocos Norte, Ilocos Sur, La Union, Pangasinan
-Mga hudyat ng kamay: kaway, kumpas, turo, senyas
+Mga lalawigan sa Rehiyon ng Ilocos: Ilocos Norte, Ilocos Sur, La Union, Pangasinan
+Mga hudyat ng kamay: kaway, kumpas, turo, palakpak
 Mga putaheng may sabaw: sinigang, nilaga, bulalo, tinola
 Mga bagay na hinihipan: plauta, silbato, trumpeta, trombon
 
@@ -1000,7 +1000,7 @@ Mga produktong mula sa soya: taho, tokwa, gatas na soya, miso
 
 Mga lalawigan sa Calabarzon: Cavite, Laguna, Batangas, Quezon
 Mga gamit ng karpintero: lagari, katam, pait, martilyo
-Bilang bago mag-sampu: lima, anim, pito, walo
+Mga bilang mula lima hanggang walo: lima, anim, pito, walo
 Mga panangga sa ulan: kapote, bota, poncho, payong
 
 Mga pulo ng Mimaropa: Mindoro, Marinduque, Romblon, Palawan
@@ -1049,14 +1049,14 @@ Prutas na tumutubo sa puno: rambutan, lanzones, durian, mangostan
 Mga tingin at sulyap: silip, lingon, titig, sulyap
 
 Mga lungsod sa Mindanao: Davao, Cotabato, Zamboanga, Iligan
-Hulihang tunog na yo: radyo, yoyo, ensayo, kabayo
+Hulihang tunog na yo: radyo, yo-yo, ensayo, kabayo
 Mga tunog ng panahon: kulog, ugong, ihip, patak
-Mga sangkap ng haluhalo: gulaman, kaong, nata de coco, sago
+Mga sangkap ng halo-halo: gulaman, kaong, nata de coco, sago
 
 Mga pulo sa Batanes: Batan, Sabtang, Itbayat, Ivuhos
-Mga materyal na tela: denim, pelus, satin, lino
+Mga uri ng tela: maong, pelus, satin, lino
 Mga pagkaing may niyog: tupig, bukayo, espasol, bibingka
-Mga larong panloob: dama, sungka, ahedres, baraha
+Mga larong panloob: dama, sungka, ahedres, pusoy
 
 Mga pulo sa Luzon: Corregidor, Batan, Mindoro, Lubang
 Malalaking anyong tubig: look, golpo, karagatan, dagat
@@ -1066,7 +1066,7 @@ Magkasingkahulugan ng kalmado: matiwasay, panatag, payapa, relaks
 Mga bayan sa Pampanga: Porac, Guagua, Floridablanca, Arayat
 Mga kasangkapan sa pagsusukat: ruler, teyp, kaliper, iskwala
 Unang dalawang titik ay lu: luya, lubid, luwad, luha
-Hugis na lampas kuwadrilateral: pentagono, heksagono, heptagono, oktagono
+Mga hugis na may higit sa apat na gilid: pentagono, heksagono, heptagono, oktagono
 
 Mga lalawigan sa Luzon: Isabela, Nueva Ecija, Zambales, Rizal
 Mga uri ng bag: bayong, maleta, tampipi, mochila
@@ -1080,7 +1080,7 @@ Mga salitang may paki-: pakisara, pakibukas, pakiabot, pakikuha
 
 Mga ilog sa Pilipinas: Pasig, Agno, Pampanga, Marikina
 Mga produktong galing sa puno: dagta, troso, kusot, papel
-Mga damdaming may pag-aalala: balisa, tensiyon, pangamba, nerbiyos
+Mga damdaming may pag-aalala: pagkabalisa, tensiyon, pangamba, nerbiyos
 Tunog na likha ng tubig: lagaslas, tilamsik, patak, bulwak
 
 Mga kilalang bulkan: Mayon, Taal, Pinatubo, Kanlaon
@@ -1099,9 +1099,9 @@ Mga materyales sa lansangan: aspalto, graba, kongkreto, buhangin
 Mga kilos ng paningin: titig, silip, dungaw, lingon
 
 Mga lungsod sa Laguna: Biñan, Cabuyao, Calamba, Santa Rosa
-Mga gamit sa paghanda: kudkuran, dikdikan, tadtaran, pambalat
+Mga gamit sa paghahanda ng sangkap: kudkuran, dikdikan, tadtaran, pambalat
 May gitlaping -um-: tumakbo, lumakad, sumayaw, gumapang
-Meryendang may sawsawan: lumpia, siomai, kwek-kwek, fishball
+Meryendang may sawsawan: lumpia, siomai, kwek-kwek, bolang isda
 
 Mga pulo sa Palawan: Busuanga, Culion, Coron, Balabac
 Mga parte ng bulaklak: talulot, polen, pistilo, estamen
@@ -1128,7 +1128,7 @@ Mga uri ng kabibe: tahong, talaba, tulya, halaan
 Mga salitang inuulit nang buo: gabi-gabi, sunod-sunod, dahan-dahan, halo-halo
 Materyales sa pag-ukit: marmol, yelo, kahoy, luwad
 
-Mga larong may guhit: piko, patintero, tumbang preso, tsato
+Mga larong kalye na may guhit sa lupa: piko, patintero, tumbang preso, tatsing
 Mga putaheng isda: pangat, pinais, paksiw, tinapa
 Unang dalawang titik ay ki: kilay, kiliti, kislap, kisame
 Mga bahagi ng pantalon: laylayan, baywang, bulsa, siper
@@ -1140,7 +1140,7 @@ Hulihang tunog na aw: araw, sayaw, galaw, ilaw
 
 Mga lalawigan sa Gitnang Luzon: Aurora, Bulacan, Bataan, Pampanga
 Mga anyo ng niyog: buko, gata, latik, sapal
-Mga kulay mula sa bunga: dalandan, oliba, kahel, seresa
+Mga kulay mula sa bunga: kahel, luntiang oliba, pulang seresa, lilang duhat
 Mga bagay na may lente: kamera, mikroskopyo, binokular, teleskopyo
 
 Pistang dinarayo sa Pilipinas: Panagbenga, Kadayawan, MassKara, Lanzones
@@ -1154,12 +1154,12 @@ Mga telang hinabi: piña, inabel, t'nalak, hablon
 Unang dalawang titik ay du: dugo, dumi, dulo, duyan
 
 Mga bundok sa Mindanao: Apo, Kitanglad, Kalatungan, Matutum
-Materyales na hindi metal: goma, cork, kawayan, tela
+Materyales na hindi metal: goma, kork, kawayan, tela
 Mga tunog na napakabanayad: bulong, ungol, kaluskos, singhot
 Mga tinapay na karaniwan: pandesal, monay, ensaymada, pan de coco
 
 Mga munisipalidad sa Rizal: Angono, Binangonan, Cainta, Taytay
-Mga anyong kuwadrilateral: kuwadrado, rombo, parihaba, trapezoid
+Mga anyong kuwadrilateral: kuwadrado, rombo, parihaba, trapesoyde
 Kulay na hango sa hiyas: rubi, aquamarine, esmeralda, turkesa
 Mga galaw sa sayaw: indak, sayaw, kembot, padyak
 
@@ -1171,7 +1171,7 @@ Mga larong panggrupo: charades, taguan, patintero, agawang base
 Mga planetang batuhan: Merkuryo, Benus, Daigdig, Mars
 Mga bilang na pares: dalawa, apat, anim, walo
 Mga sangkap ng adobo: suka, toyo, bawang, paminta
-Galaw na may hataw: hampas, hagupit, pukpok, palo
+Mga kilos na may malakas na pagtama: hampas, hagupit, pukpok, palo
 
 Mga higanteng planeta: Hupiter, Saturno, Urano, Neptuno
 Mga sangkap ng ensalada: kamatis, sibuyas, pipino, letsugas
@@ -1181,15 +1181,15 @@ Mga dating sisidlan: banga, tapayan, tampipi, bayong
 Mga bahagi ng selula: nukleo, membrana, sitoplasma, ribosoma
 Hulihang tunog na it: bitbit, guhit, langit, awit
 Mga bunga sa baging: ubas, upo, patola, kalabasa
-Mga hugis na pasulok: heksagono, pentagono, oktagono, tatsulok
+Mga hugis na maraming sulok: heksagono, pentagono, oktagono, tatsulok
 
 Mga buto sa ulo: mandibula, maksila, frontal, parietal
 Maiikling tunog na ginagaya: klik, tik, blag, tok
 Mga pagkaing binalot sa masa: empanada, siopao, hopia, piyaya
 Mga gamit sa komunikasyon: pager, telegrama, telepono, radyo
 
-Mga daluyan ng dugo: arterya, bena, kapilaryo, aorta
-Mga woodwind sa orkestra: plauta, klarinete, oboe, fagot
+Mga daluyan ng dugo: arterya, bena, kapilaryo, arteriola
+Mga instrumentong de-hangin sa orkestra: plauta, klarinete, oboe, fagot
 Mga halamang pampalasa: balanoy, luya, luyang dilaw, tanglad
 Mga bilang na lampas sampu: onse, dose, trese, katorse
 
@@ -1198,7 +1198,7 @@ Mga gamit sa pagbuburda: bastidor, karayom, sinulid, didal
 Mga tawag sa taong mautak: tuso, wais, matalas, matalino
 Mga hiwa ng gulay: bilog, pakuwadrado, pahaba, pahilis
 
-Mga bahagi ng baga: bronkyo, bronkyolo, alveolo, pleura
+Mga bahagi ng baga: bronkyo, bronkyolo, alveolo, lobo ng baga
 Mga pampalasa sa kakanin: pandan, anis, banilya, kanela
 Mga gamit sa palimbagan: imprenta, tinta, papel, rolyo
 Unang dalawang titik ay li: liwanag, liham, libis, limot
@@ -1208,7 +1208,7 @@ Mga pasalitang epiko: Darangen, Hudhud, Ullalim, Hinilawod
 Mga gamit sa pagmamarka: tisa, plumon, lapis, pananda
 Mga kilos ng paa: padyak, sipà, hakbang, tingkayad
 
-Mga bahagi ng ngipin: ugat, enamel, dentina, pulpa
+Mga bahagi ng ngipin: ugat, esmalte, dentina, pulpa
 Mga tawag sa kamag-anak: tiyuhin, pinsan, apo, kapatid
 Mga galaw na mabilis: bulusok, karipas, sibad, hagibis
 Mga sisidlan na may hawakan: timba, tabo, tasa, pitsel
@@ -1216,9 +1216,9 @@ Mga sisidlan na may hawakan: timba, tabo, tasa, pitsel
 Mga bahagi ng ilong: butas, septum, tulay, dulo
 Mga pantig sa solfege: do, re, fa, la
 Mga prutas na maasim: dayap, kalamansi, kamias, sampalok
-Mga sisidlang hinabi: bayong, bilao, tampipi, basket
+Mga sisidlang hinabi: bayong, bilao, tampipi, bakol
 
-Mga bahagi ng puso: atrium, bentrikulo, balbula, perikardyo
+Mga bahagi ng puso: atriyo, bentrikulo, balbula, septum
 Mga yunit ng masa: gramo, kilo, libra, onsa
 Unang dalawang titik ay ta: talaba, takure, tabo, tapis
 Mga galaw sa sayaw: ikot, indak, padyak, kembot
@@ -1234,13 +1234,13 @@ Hulihang tunog na as: wagas, bigas, lakas, katas
 Mga muwebles sa bahay: mesa, silya, bangko, kama
 
 Mga yunit ng bolyum: litro, galon, mililitro, tasa
-Mga pandugtong na gamit: turnilyo, pako, rematse, staple
+Mga pangkabit na metal: turnilyo, pako, rematse, alambre
 Mga bungang pampaasim: kamias, sampalok, kalamansi, batuan
 Mga reaksiyon sa lungkot: humikbi, mapaluha, umiyak, dumaing
 
 Mga bahagi ng halaman: ugat, dahon, tangkay, bulaklak
 Mga kulay ng lupa: kayumanggi, okre, itim, abuhin
-Mga lumang laruan: trumpo, saranggola, holen, yoyo
+Mga lumang laruan: trumpo, saranggola, holen, yo-yo
 Mga salitang may ma-: malinis, mabango, matamis, maamo
 
 Mga gas sa atmospera: nitroheno, oksiheno, argon, neon
@@ -1254,9 +1254,9 @@ Unang dalawang titik ay pi: piraso, pilak, pino, piko
 Mga damdamin ng lungkot: dalamhati, hapis, lumbay, hinagpis
 
 Mga uri ng puwersa: grabidad, magnetismo, alitan, tensiyon
-Mga batong bulkaniko: basalt, andesite, obsidian, pumice
+Mga batong bulkaniko: basalto, andesita, obsidyano, batong buga
 Mga teknik sa pagbuburda: krus na tusok, tahing kadena, satin stitch, appliqué
-Mga kilos na palingon: lumingon, sumulyap, dumungaw, tumalikod
+Mga kilos na may paglingon o pagbaling ng tingin: lumingon, sumulyap, dumungaw, tumalikod
 
 Mga batong latak: apog, shale, sandstone, konglomerado
 Mga uri ng tinapay: monay, pandesal, panderegla, pan de coco
@@ -1264,7 +1264,7 @@ Unang dalawang titik ay ra: radyo, rasyon, rampa, rason
 Mga utos na pakisuyo: pakibasa, pakikuha, pakisara, pakiabot
 
 Mga bahagi ng mikroskopyo: lente, sipit, entablado, ilaw
-Mga sining na biswal: potograpiya, pagpipinta, paglililok, collage
+Mga sining na biswal: potograpiya, pagpipinta, paglililok, kolahe
 Meryendang may palaman: pan de coco, pan de regla, hopia, pianono
 Hulihang tunog na yo: tuyo, suyo, kabayo, malayo
 
@@ -1275,12 +1275,12 @@ Unang dalawang titik ay se: seda, selda, seresa, segundo
 
 Mga bahagi ng kalansay: bungo, tadyang, gulugod, balakang
 Mga gamit na de-kuryente: barena, plantsa, blender, bentilador
-Pagkaing isinasawsaw sa suka: okoy, chicharon, kwek-kwek, longganisa
+Mga pagkaing isinasawsaw sa suka: okoy, sitsaron, kwek-kwek, longganisa
 Hulihang tunog na ay: sabay, gabay, kulay, saklay
 
 Mga mineral sa pagkain: kalsiyum, potasyo, magnesiyo, sink
 Mga kulay sa bahaghari: pula, luntian, indigo, lila
-Mga pinipindot na instrumento: piyano, organo, akordiyon, keyboard
+Mga pinipindot na instrumento: piyano, organo, akordiyon, melodika
 Mga kilos na mabilis: kumaripas, sumibad, humarurot, rumagasa
 
 Mga lagay ng panahon: maambon, maulap, maaraw, mahangin
@@ -1289,7 +1289,7 @@ Mga prutas na maliliit: duhat, bignay, seresa, ubas
 Mga anyong pampanitikang bayan: alamat, pabula, bugtong, kasabihan
 
 Mga anyong tubig sa baybayin: look, golpo, kipot, estuwaryo
-Mga telang may himulmol: fleece, pelus, flannel, felt
+Mga telang may himulmol: pelus, pranela, korduroy, telang tuwalya
 Mga salitang may unlaping naka: nakaupo, nakatayo, nakahiga, nakaluhod
 Mga palamuting pangkatawan: hikaw, kuwintas, pulseras, singsing
 
@@ -1346,25 +1346,25 @@ Unang dalawang titik ay la: lababo, lamesa, lagnat, lason
 Mga teknik sa pagpipinta: patak, pahid, wisik, guhit
 Mga pigurang may mukha: maskara, manika, rebulto, papet
 Mga bahagi ng sapatos: suwelas, takong, sintas, dila
-Mga nahuhuli sa lambat: dilis, pusit, sardinas, hipon
+Mga nahuhuli sa lambat: galunggong, pusit, tamban, hipon
 
 Mga produktong yari sa papel: karton, kartolina, sobre, tisyu
 Gamit sa lumang paaralan: pisara, tisa, pambura, pantasa
 Hulihang tunog na ay: bantay, kulay, sabay, lakbay
-Mga galaw na padulas: dumulas, sumadsad, dumausdos, lumagapak
+Mga kilos na maaaring mangyari sa madulas na daan: dumulas, sumadsad, dumausdos, matumba
 
 Mga kasangkapang pinapanday: itak, piko, palakol, asarol
 Mga kulay ng dapithapon: lila, rosas, kahel, ginto
 Mga pantig sa solfege: do, mi, la, si
 Mga nilulutong sabaw na pansit: mami, lomi, batchoy, sotanghon
 
-Mga bagay sa lumang radyo: antena, dayal, speaker, baterya
+Mga bagay sa lumang radyo: antena, dayal, ispiker, baterya
 Mga gamit sa pagbukas: susi, abrelata, abrebotelya, pambukas
 Pagkaing kapares ng bagoong: kare-kare, singkamas, manggang hilaw, kamias
 Hulihang tunog na is: lapis, tamis, inis, linis
 
 Mga pagkaing may bawang: sinangag, adobo, salpicao, longganisa
-Mga operasyon sa aritmetika: dagdag, bawas, hati, multiplikasyon
+Mga operasyon sa aritmetika: pagdaragdag, pagbabawas, paghahati, pagpaparami
 Mga bahagi ng saranggola: balangkas, buntot, papel, pisi
 Damdamin sa magandang balita: galak, tuwa, ginhawa, ligaya
 
@@ -1373,17 +1373,17 @@ Mga galaw sa ehersisyo: unat, yuko, dapa, lundag
 Gamit sa pagtimpla ng kape: takure, salaan, gilingan, pitsel
 Mga gamit na natitiklop: payong, pamaypay, mapa, tolda
 
-Mga kagamitan sa lumang lampara: mitsa, tangke, tsimenea, gas
+Mga bahagi ng gasera: mitsa, tangke, tubong salamin, pihitan
 Mga materyal na pinapakinis: marmol, tanso, pilak, granayt
-Mga pagkaing may kanin: tapsilog, bangsilog, champorado, lugaw
+Mga pagkaing may kanin: tapsilog, bangsilog, tsamporado, lugaw
 Unang dalawang titik ay sa: sabon, saging, sako, salop
 
 Mga sasakyang hinihila noon: kalesa, karwahe, paragos, kariton
 Mga bahaging nasa mukha: kilay, labi, ilong, baba
-Mga uri ng triad: major, minor, diminished, augmented
+Mga uri ng akordeng tatluhan: mayor, menor, pinaliit, pinalaki
 Mga gulay na ugat: karot, labanos, singkamas, remolatsa
 
-Mga sisidlang hinabi: basket, bayong, tampipi, kaing
+Mga sisidlang hinabi: bakol, bayong, tampipi, kaing
 Mga instrumento sa martsa: trumpeta, trombon, tambol, simbal
 Mga kilos sa paglalakbay: umakyat, bumaba, tumawid, gumapang
 Unang dalawang titik ay bi: bintana, biyaya, bisagra, bisa
@@ -1395,11 +1395,11 @@ Mga kasangkapang may tulis: karit, tinidor, kalaykay, barena
 
 Mga panulat noon: pluma, lapis, tisa, uling
 Mga galaw ng mga daliri: pitik, kurot, pindot, kalabit
-Mga patungang malalapad: bilao, tray, bandeha, plato
+Mga patungang malalapad: bilao, bandeha, plato, sangkalan
 Mga pagkaing may gata: laing, bicol express, gising-gising, bilo-bilo
 
-Mga bahagi ng makinilya: tiklado, laso, rolyo, pingga
-Mga uri ng pinta: larawan, tanawin, abstrakto, mural
+Mga bahagi ng makinilya: teklado, laso, rolyo, pingga
+Mga uri ng ipinipintang larawan: larawan, tanawin, abstrakto, mural
 Mga ugat na nilalaga: kamote, ube, gabi, tugì
 Hulihang tunog na os: puspos, ubos, tapos, haplos
 
@@ -1415,7 +1415,7 @@ Mga larong pambata: taguan, siatong, piko, sipa
 
 Mga hugis na may kurba: pabilog, pabiluhaba, pakono, pasilindro
 Mga panukat ng oras: relo, orasan ng araw, kronometro, timer
-Mga tunog sa paglalakad: lagapak, yabag, kalabog, tapak
+Mga tunog sa paglalakad: lagapak, yabag, kalabog, yapak
 Mga sangkap ng bibingka: galapong, gata, keso, itlog na pula
 
 Mga bahagi ng plantsa: hawakan, suwelas, dial, kable
@@ -1423,15 +1423,15 @@ Mga tradisyonal na sawsawan: bagoong, patis, suka, toyo
 Mga bagay na pambalot: dahon, papel, tela, plastik
 Mga tunog mula sa pintuan: katok, langitngit, kalansing, lagabog
 
-Mga bahagi ng payong: hawakan, tadyang, tungkod, tela
-Mga sayaw sa entablado: ballet, hip-hop, jazz, tap
+Mga bahagi ng payong: hawakan, tadyang, tangkay, tela
+Mga sayaw sa entablado: bale, tinikling, singkil, maglalatik
 Mga pampatamis sa kusina: pulot, asukal, arnibal, panutsa
 Mga kilos sa paghinga: suminghot, humikab, huminga, suminghap
 
-Bahagi ng lumang relo: segundero, minutero, dial, korona
+Bahagi ng lumang relo: segundero, minutero, mukha ng relo, korona
 Mga ginagawang atsara: papaya, labanos, ampalaya, pipino
 Mga hugis na kurbado: bilog, habilog, gasuklay, disk
-Mga damdaming kaugnay ng paghanga: mangha, hanga, bighani, pagbilib
+Mga reaksiyon sa kahanga-hangang bagay: namangha, humanga, nabighani, napabilib
 
 Mga gamit sa pagbubungkal: asarol, pala, piko, araro
 Mga instrumentong may lamad: tambol, tamburin, bongo, timpani
@@ -1440,13 +1440,13 @@ Mga pansahog sa miswa: hipon, patola, bola-bola, sardinas
 
 Mga panghiwa ng gulay: pambalat, mandolina, kutsilyo, panggadgad
 Mga pintura sa telon: tempera, langis, akriliko, latex
-Mga salitang tumutukoy sa tag-araw: tag-init, maalinsangan, mainit, tirik
+Mga paglalarawan sa mainit na panahon: mainit, maalinsangan, napakaaraw, nakapapaso
 Hulihang tunog na aw: hilaw, sigaw, sayaw, ilaw
 
 Mga aparatong pampainit: kalan, pugon, heater, oven
 Mga dekorasyong nakasabit: parol, banderitas, karatula, bandila
 Mga pagkaing may malagkit: suman, palitaw, biko, puto bumbong
-Mga galaw sa pag-abot: unat, abot, tungkay, sungkit
+Mga galaw sa pag-abot: unat, abot, tingkayad, sungkit
 
 Mga uri ng seramika: porselana, stoneware, terakota, earthenware
 Mga kasuotan sa katutubong sayaw: tapis, baro, saya, salakot
@@ -1454,22 +1454,22 @@ Mga yunit ng oras: oras, minuto, linggo, buwan
 Mga kilos na palayo: lumayo, tumakas, umatras, humiwalay
 
 Mga bagay na pangsulat: bolpen, lapis, krayola, plumon
-Mga metal na pangkabit: pako, turnilyo, bolt, rematse
-Mga sangkap ng champorado: malagkit, tsokolate, gatas, asukal
+Mga metal na pangkabit: pako, turnilyo, perno, rematse
+Mga sangkap ng tsamporado: malagkit, tsokolate, gatas, asukal
 Mga salitang may ka-: kaedad, kasalo, kababayan, kaklase
 
-Mga bahagi ng tiklado: enter, shift, space bar, backspace
+Mga pindutan sa teklado: Enter, Shift, espasyo, Backspace
 Mga sangkap sa pansit: repolyo, karot, toge, bihon
 Mga guhit na sarado: rombo, bilog, parihaba, tatsulok
 Mga galaw ng likido: tumulo, umagos, umapaw, bumulwak
 
 Mga ginagamit sa hardin: pala, asarol, kalaykay, karit
 Mga instrumentong pantugtog: piyano, biyolin, plauta, gitara
-Mga salita para sa lamig: ginaw, lamig, presko, maginaw
+Mga salita para sa lamig: ginaw, lamig, panggiginaw, panlalamig
 Unang dalawang titik ay ha: harana, haraya, habol, halaman
 
-Mga disenyong may linya: guhit-guhit, kudlit, zigzag, dayagonal
-Mga bulaklak sa bakuran: gumamela, santan, kalachuchi, rosal
+Mga disenyong may linya: guhit-guhit, kudlit, pasigsag, dayagonal
+Mga bulaklak sa bakuran: gumamela, santan, kalatsutsi, rosal
 Mga anak ng hayop: biik, guya, sisiw, tuta
 Mga paggalaw nang pataas: umakyat, umangat, pumailanlang, umalsa
 
@@ -1493,9 +1493,9 @@ Mga ayos ng guhit: salit-salit, pahilis, paikot, patayo
 Mga nilulutong may sabaw: batchoy, lomi, mami, sopas
 Kilos na hindi sinasadya: madulas, matisod, mabangga, mahulog
 
-Mga uri ng de-gulong: bisikleta, traysikel, kariton, kotse
+Mga sasakyang de-gulong: bisikleta, traysikel, kariton, kotse
 Mga bahagi ng kaserola: takip, hawakan, ilalim, gilid
-Mga hugis na patag: bilog, tatsulok, rombo, habilog
+Mga hugis na patag: bilog, tatsulok, rombo, biluhaba
 Unang dalawang titik ay pa: pala, panyo, papel, paskil
 
 Mga sangkap ng sinukmani: malagkit, gata, latik, asukal
@@ -1521,11 +1521,11 @@ Mga tunog ng aso: tahol, alulong, ungol, angil
 Unang dalawang titik ay da: daga, dapa, damo, dahan
 Mga hugis na may kurba: gasuklay, puso, habilog, bilog
 Mga instrumentong de-kuwerdas: biyolin, alpa, gitara, ukulele
-Sining na may sinulid: burda, gantsilyo, habi, niting
+Mga sining na gumagamit ng sinulid: pagbuburda, paggagantsilyo, paghahabi, pagniniting
 
 Unang dalawang titik ay pu: puto, pula, puso, pukyutan
 Mga hangganan ng silid: sahig, kisame, dingding, pintuan
-Mga pampatamis sa kusina: asukal, panutsa, arnibal, muscovado
+Mga pampatamis sa kusina: asukal, panutsa, arnibal, maskobado
 Mga hudyat sa trapiko: busina, silbato, ilaw, karatula
 
 Unang dalawang titik ay ga: gabi, galon, gata, gasa
@@ -1534,7 +1534,7 @@ Mga gamit sa pangingisda: lambat, bingwit, baklad, bubo
 Mga hugis na may kurba: bilog, habilog, likaw, puso
 
 Unang dalawang titik ay pe: perlas, pechay, pera, pelikula
-Mga gamit sa himpilan: antena, kamera, mikropono, monitor
+Mga gamit sa himpilan: antena, kamera, mikropono, iskrin
 Mga kilos sa pag-iwas: umurong, umiwas, umilag, lumihis
 Mga sangkap ng kari: luyang dilaw, luya, kumin, kulantro
 
@@ -1546,7 +1546,7 @@ Mga damdamin ng pagkayamot: inis, irita, suya, yamot
 Unang dalawang titik ay ki: kilay, kisap, kiliti, kislap
 Mga halamang nasa tubigan: kangkong, loto, bakawan, nipa
 Tunog mula sa metal: kalansing, kalantog, ting, kalimpag
-Mga sukat sa pagluluto: kutsarita, kutsara, tasa, sangkurot
+Mga sukat sa pagluluto: kutsarita, kutsara, tasa, kurot
 
 Unang dalawang titik ay bu: bulak, bubong, buto, bukas
 Mga gamit sa paghahasa: hasaan, pinong bato, kikil, liha
@@ -1559,7 +1559,7 @@ Mga yunit ng temperatura: Celsius, Fahrenheit, kelvin, rankine
 Mga panakip sa mukha: maskara, belo, face shield, piring
 
 Unang dalawang titik ay ti: tinapay, tisa, tinali, timba
-Mga bahagi ng kuwintas: bato, kawit, kadena, sabitan
+Mga bahagi ng kuwintas: bato, kawit, kadena, palawit
 Mga tunog sa gabi: hilik, huni, tahol, kokak
 Mga bilang na pares: apat, anim, walo, sampu
 
@@ -1575,17 +1575,17 @@ Mga instrumentong mula sa Asya: koto, sitar, erhu, shamisen
 
 Hulihang tunog na ot: kulot, supot, kurot, takot
 Mga materyales na pang-atip: yero, aluminyo, tisa, nipa
-Mga gamit sa pagbubungkal: asarol, pala, araro, kalaykay
+Mga gamit sa pagbubungkal: asarol, pala, araro, suyod
 Mga palaman sa tinapay: mantikilya, keso, yema, palamang mani
 
 Hulihang tunog na is: bilis, anis, inis, panis
-Mga kasangkapan ng beterinaryo: hiringgilya, termometro, stethoscope, timbangan
+Mga kasangkapan ng beterinaryo: hiringgilya, termometro, estetoskop, timbangan
 Mga prutas na matamis: lanzones, rambutan, marang, kaimito
 Galaw ng palad: haplos, hipo, dampi, himas
 
 Hulihang tunog na os: kuskos, ubos, ayos, tapos
 Mga bahagi ng kabinet: istante, hawakan, bisagra, pinto
-Mga pagkaing de-lata: sardinas, giniling, tuna, mackerel
+Mga pagkaing de-lata: sardinas, giniling, tuna, alumahan
 Mga instrumentong hinihipan: plauta, harmonika, trombon, klarinete
 
 Hulihang tunog na ip: silip, isip, idlip, sikip
@@ -1600,7 +1600,7 @@ Mga kulay na madilim: uling, tsokolate, maroon, navy
 
 Mga pantukoy sa gamit: pantahi, pansulat, panggupit, pangkulay
 Mga prutas na binabalatan: mangga, rambutan, dalandan, durian
-Mga lutong may luya: tinola, pesang isda, arroz caldo, salabat
+Mga lutong may luya: tinola, pesang isda, arroz caldo, pesang manok
 Mga larong may pamato: tsato, piko, tumbang preso, holen
 
 Mga salitang may tag-: tag-ulan, tag-init, tagtuyot, taglamig
@@ -1621,7 +1621,7 @@ Mga bahagi ng balikat: deltoid, scapula, clavicle, acromion
 Mga salitang may hulaping -an: tambayan, paliguan, laruan, higaan
 Gamit sa bangkang kahoy: katig, sagwan, timon, layag
 Mga kulay na metaliko: pilak, ginto, tanso, bronse
-Sangkap sa fruit salad: mansanas, ubas, pinya, kaong
+Sangkap sa ensaladang prutas: mansanas, ubas, pinya, kaong
 
 Mga salitang may mala-: malasutla, malakristal, malasalamin, malaginto
 Mga pampalasa sa atsara: bawang, luya, sili, paminta
@@ -1655,11 +1655,11 @@ Mga hayop na dambuhala: elepante, balyena, hipopotamo, rinosero
 
 Mga salitang may maka-: makakalikasan, makalupa, makatao, makahayop
 Mga tunog ng kahoy: tok, lagitik, kalatok, langitngit
-Mga gulay na may liso: patani, munggo, gisantes, balatong
-Mga anyo ng kurba: arko, spiral, parabola, alon
+Mga butong gulay: patani, munggo, gisantes, garbansos
+Mga anyo ng kurba: arko, likaw, parabola, alon
 
 Mga salitang may pagka-: pagkapagod, pagkatuwa, pagkahiya, pagkagutom
-Mga panlaro sa mesa: baraha, dais, domino, ahedres
+Mga panlaro sa mesa: baraha, dado, domino, ahedres
 Mga bagay na pansala: lambat, salaan, saringan, tela
 Mga disenyong nakaukit: bulaklak, dahon, monograma, palaso
 
@@ -1683,7 +1683,7 @@ Mga sangkap sa ensalada: pipino, kamatis, letsugas, labanos
 Hulihang tunog na ap: ulap, sarap, harap, hanap
 Mga instrumentong may kuwerdas: alpa, biyola, tselo, gitara
 
-Mga isdang pang-alaga: karpa, goldfish, guppy, betta
+Mga isdang pang-alaga: karpa, isdang ginto, gupi, betta
 Mga pistang Pilipino: Kadayawan, Lanzones, Manggahan, Panagbenga
 Mga salitang may ka-: kaklase, kasapi, kakampi, kabahay
 Mga kilos na pabalik: bumalik, umurong, umatras, tumalikod
@@ -1694,9 +1694,9 @@ Unang dalawang titik ay pu: puwit, pusa, puso, pukol
 Mga bahagi ng damit: kuwelyo, manggas, butones, laylayan
 
 Mga bantas na ginagamit: kuwit, tutuldok, gitling, tuldok-kuwit
-Mga punong may mabangong bulaklak: ilang-ilang, champaca, kalachuchi, magnolya
+Mga punong may mabangong bulaklak: ilang-ilang, tsampaka, kalatsutsi, magnolya
 Mga solido sa heometriya: torus, kono, kubo, silindro
-Mga laruang may pisi: saranggola, trumpo, yoyo, papet
+Mga laruang may pisi: saranggola, trumpo, yo-yo, papet
 
 Mga bilis sa musika: largo, adagio, andante, presto
 Maliliit na sukat sa kusina: kutsarita, kutsara, tasa, kurot
@@ -1708,25 +1708,25 @@ Mga instrumentong de-arko: biyola, tselo, biyolin, kontrabaso
 Mga halamang may baging: ampalaya, sitaw, upo, patola
 Hulihang tunog na ap: ulap, hirap, yakap, sarap
 
-Mga isinusuot na alahas: hikaw, pulseras, kuwintas, brotse
+Mga isinusuot na alahas: hikaw, pulseras, kuwintas, brotsa
 Mga bagay na bilog: bilao, rolyo, gulong, disk
-Mga pagkain noong merienda: maruya, turon, banana cue, kamote cue
+Mga pagkaing pangmeryenda: maruya, turon, banana cue, kamote cue
 Mga pangamba sa dilim: sindak, kaba, kilabot, takot
 
 Mga organismong mikroskopiko: bakterya, amiba, lebadura, arkeya
 Kulay na mula sa pagkain: tsokolate, ube, kahel, mustasa
-Mga silid sa bahay: kusina, sala, silid, banyo
+Mga silid sa bahay: kusina, sala, silid-tulugan, banyo
 Mga tawag sa ingay: alingawngaw, ugong, dagundong, kalampag
 
-Mga yunit ng enerhiya: dyul, kaloriya, kilowat-oras, electronvolt
+Mga yunit ng enerhiya: dyul, kaloriya, kilowat-oras, elektronbolta
 Mga karaniwang larong pangkalsada: patintero, piko, tumbang preso, sipa
 Mga prutas na panghimagas: guyabano, pinya, kaimito, langka
 Mga uri ng papel: karton, kraft, manila paper, kartolina
 
-Mga bahagi ng binti: hita, tuhod, lulod, sakong
+Mga bahagi ng binti: hita, tuhod, lulod, guya
 Mga uri ng sining: pagguhit, paglililok, paghahabi, pagbuburda
 Mga pangalan ng buwan: Enero, Marso, Abril, Mayo
-Tunog ng malakas na agos: lagaslas, lagapak, tilamsik, dagundong
+Tunog ng malakas na agos: lagaslas, lagapak, ugong, dagundong
 
 Mga konsepto sa heometriya: linya, anggulo, punto, plano
 Mga instrumentong katutubo: gangsa, kubing, kulintang, kudyapi
@@ -1740,7 +1740,7 @@ Unang dalawang titik ay sa: sahig, sanga, sapi, sakit
 
 Mga gawang papel: taka, parol, origami, banderitas
 Mga bahagi ng sistemang pantunaw: esopago, sikmura, bituka, lapay
-Mga kulisap na tumatalon: pulgas, tipaklong, kuliglig, katydid
+Mga kulisap sa damuhan: tipaklong, kuliglig, tutubi, salagubang
 Mga putaheng may sarsa: kare-kare, menudo, afritada, mechado
 
 Mga salitang may paki-: pakiabot, pakibasa, pakisulat, pakikuha
@@ -1753,23 +1753,23 @@ Mga senyas sa musika: piano, forte, crescendo, ritardando
 Mga putaheng may gulay: ginisang pako, laing, pinakbet, dinengdeng
 Hulihang tunog na an: ulan, daan, unan, halaman
 
-Mga pamamaraan sa pagluluto: pakulo, prito, ihaw, singaw
+Mga paraan ng pagluluto: pagpapakulo, pagprito, pag-ihaw, pagpapasingaw
 Mga elemento ng tula: sukat, tugma, taludtod, saknong
 Mga kilos na palundag: dumamba, tumalon, lumukso, lumundag
 Mga materyales na likas: abaka, buli, yantok, lino
 
-Mga hugis na kuwadrilateral: parisukat, parihaba, rombo, trapezoid
-Mga bahagi ng maghapon: madaling-araw, umaga, tanghali, hapon
+Mga hugis na kuwadrilateral: parisukat, parihaba, rombo, trapesoyde
+Mga bahagi ng araw: madaling-araw, umaga, tanghali, hapon
 Mga gamit sa pagtahi: karayom, didal, sinulid, gunting
 Mga tunog na napuputol: tik-tak, klik, pitik, blag
 
 Mga kubyertos sa mesa: kutsara, tinidor, kutsilyo, kutsarita
 Mga salitang may ka-…-an: kabataan, katandaan, kagandahan, kabaitan
 Mga gulay na binhi: munggo, patani, garbansos, gisantes
-Mga bahagi ng mukha: tainga, mata, ilong, bibig
+Mga bahagi ng mukha: noo, mata, ilong, bibig
 
 Mga pang-ukit ng kahoy: pait, maso, gouge, kikil
-Mga kilos ng pagsunod: tumalima, sumunod, gumaya, tumugon
+Mga kilos na nagpapakita ng pagsunod: tumalima, tumupad, sumunod, magpaakay
 Mga bagay na umiikot: gulong, elisi, trumpo, roleta
 Mga pangalan ng damdamin: pangamba, galak, lumbay, hiya
 
@@ -1783,12 +1783,12 @@ Mga bagay na pandikit: teyp, kola, almirol, epoksi
 Pagkaing ibinabalot sa dahon: suman, tupig, pastil, tamales
 Mga kilos sa pagpapahinga: umupo, humiga, sumandal, humilata
 
-Mga halamang ugat: labanos, karot, singkamas, kamote
+Mga gulay na ugat: labanos, karot, singkamas, kamote
 Mga parte ng barong: kuwelyo, manggas, burda, butones
-Mga gamit noon sa pakikinig: gramopono, radyo, plaka, cassette
+Mga gamit noon sa pakikinig: gramopono, radyo, plaka, kaset
 Mga lugaw sa agahan: lugaw, goto, arroz caldo, champorado
 
-Mga pook sa baybayin: pantalan, dalampasigan, daungan, bahura
+Mga pook sa baybayin: pantalan, dalampasigan, daungan, look
 Mga kulay na mapusyaw: krema, rosas, murang asul, murang dilaw
 Mga pang-ayos ng halaman: pising panali, kawad, tukod, sipit
 Unang dalawang titik ay mo: moda, monay, modelo, motor
@@ -1803,7 +1803,7 @@ Mga butong pampalasa: kumin, anis, linga, mustasa
 Mga panangga sa liwanag: tabing, kurtina, tolda, payong
 Mga ibabaw na makinis: salamin, marmol, porselana, gres
 
-Mga instrumentong hinihipan: plauta, klarinete, oboe, recorder
+Mga instrumentong hinihipan: plauta, klarinete, oboe, plautang tuwid
 Mga yunit ng haba: sentimetro, metro, yarda, milya
 Mga babasahing inililimbag: pahayagan, polyeto, komiks, aklat
 Mga kilos na walang yabag: dumulas, gumapang, lumutang, lumipad
@@ -1814,11 +1814,11 @@ Mga digit sa desimal: sero, isa, dalawa, tatlo
 Mahahabang gamit sa bakuran: pala, asarol, kalaykay, palakol
 
 Mga pook na may puno: gubat, bakawan, kakahuyan, taniman
-Mga telang pambalot: lino, koton, seda, muslin
+Mga telang pambalot: lino, koton, seda, muselina
 Mga asal na may galang: pagmamano, pagyuko, pagpapaalam, pagbati
 Mga larong may habulan: agawang base, habulang taya, habulang tulos, habulang kulay
 
-Mga batong hiyas: topasyo, amatista, jade, rubi
+Mga batong hiyas: topasyo, amatista, hade, rubi
 Mga matinis na tunog: tili, sipol, sitsit, tiktik
 Mga lumang panggatong: uling, kahoy, gaas, kusot
 Mga prutas sa ensalada: pinya, mansanas, ubas, melon
@@ -1830,7 +1830,7 @@ Mga pandiwang palusong: lumusong, bumaba, pumanaog, dumausdos
 
 Mga pangalan ng nota: do, re, mi, fa
 Mga bahagi ng bulkang pumutok: bunganga, dalisdis, paanan, lagusan
-Mga gamit para sa masa: sangkalan, rolyo, mangkok, spatula
+Mga gamit para sa masa: sangkalan, rolyo, mangkok, espatula
 Mga kasuotang pananggalang: guwantes, helmet, botas, goggles
 
 Mga kulay na neutral: puti, abuhin, kayumanggi, krema
@@ -1838,12 +1838,12 @@ Mga galaw ng paa: sipa, padyak, hakbang, kaladkad
 Mga meryendang may saging: nilagang saba, maruya, turon, banana cue
 Mga gamit na katad: sinturon, pitaka, sapatos, pulseras
 
-Mga laro sa pista: palo sebo, pabitin, pukpok-palayok, karerang sako
+Mga laro sa pista: palo-sebo, pabitin, pukpok-palayok, karera sa sako
 Mga gamit na pangmusika: metronomo, batuta, diapason, mikropono
 May unlaping mala-: malarosas, malaginto, malasutla, malakristal
 Mga hugis na patag: gasuklay, tatsulok, parihaba, pentagono
 
-Mga awiting may tinig: oyayi, kundiman, harana, balada
+Mga uri ng awit: oyayi, kundiman, harana, balada
 Mga tanawin sa dalampasigan: buhanginan, look, bahura, bakawan
 Mga sangkap ng sawsawan: suka, toyo, sili, kalamansi
 Mga kilos na paakyat: umakyat, umahon, umangat, pumailanlang

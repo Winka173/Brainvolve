@@ -26,7 +26,7 @@ beroemd, befaamd
 bescheiden, nederig
 beslissen, besluiten
 bespreken, doornemen
-bestellen, orderen
+bestellen, een order plaatsen
 bestuderen, onderzoeken
 bevestigen, beamen
 bestuurder, chauffeur
@@ -47,7 +47,7 @@ buitengewoon, uitzonderlijk
 cadeau, geschenk
 checken, nakijken
 controle, inspectie
-dagelijks, alledaags
+dagelijks, elke dag
 dapper, moedig
 deelnemen, meedoen
 dennenappel, dennenkegel
@@ -97,7 +97,7 @@ grap, geintje
 griezelig, eng
 grootmoeder, oma
 grootvader, opa
-haasten, voortmaken
+zich haasten, voortmaken
 handig, behendig
 hartelijk, joviaal
 hachelijk, riskant

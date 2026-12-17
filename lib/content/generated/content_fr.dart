@@ -7,7 +7,7 @@ poussin : poule :: caneton : ? | cane | dinde, pintade, perdrix
 renard : terrier :: abeille domestique : ? | ruche | toile, étable, volière
 mouton : bêler :: cheval : ? | hennir | grogner, miauler, coasser
 sanglier : groin :: chien : ? | truffe | griffe, babine, coussinet
-poisson : nageoire :: libellule : ? | aile | antenne, abdomen, patte
+poisson en pleine nage : nageoire caudale :: libellule en vol : ? | aile | antenne, abdomen, patte
 renard : renarde :: cerf : ? | biche | faon, chèvre, jument
 chêne : gland :: noisetier : ? | noisette | noix, châtaigne, amande
 châtaigne : bogue :: petit pois : ? | cosse | noyau, calice, pépin
@@ -43,7 +43,7 @@ patineur : glisser :: rameur : ? | ramer | pédaler, courir, plonger
 visiteur d’un musée : billet d’entrée :: voyageur du métro : ? | titre de transport | ticket de caisse, carte de fidélité, carte postale
 clignotant : signaler un changement de direction :: feu stop : ? | signaler un freinage | éclairer la plaque, indiquer une marche arrière, marquer une priorité
 guitare : cordes :: trompette : ? | pistons | anche, archet, soufflet
-violon : archet :: tambour : ? | baguettes | pédales, touches, coulisse
+violon : archet :: tambour : ? | baguettes | anches, touches, coulisse
 partition : notes :: carte routière : ? | routes | horaires, titres, chapitres
 théâtre : comédien :: cirque : ? | acrobate | documentaliste, cadreur, huissier
 photographie : photographe :: sculpture : ? | sculpteur | chanteur, relieur, danseur
@@ -83,13 +83,13 @@ source : début du cours d’eau :: embouchure : ? | fin du cours d’eau | vers
 grêle : grêlon :: neige : ? | flocon | goutte, cristal de sel, glaçon de gouttière
 éclair : lumière :: tonnerre : ? | bruit | odeur, couleur, reflet
 football : ballon :: hockey sur glace : ? | palet | dé, frisbee, bouchon
-tennis : raquette :: aviron : ? | rame | pelle, canne, bâton de ski
+tennis : raquette :: aviron : ? | rame | pagaie double, canne à pêche, bâton de ski
 piscine : natation :: patinoire : ? | patinage | ski alpin, plongée, escalade
 basket-ball : panier :: tir à l’arc : ? | cible | filet de tennis, plot, ligne de touche
-rugby : ovale :: pétanque : ? | sphérique | cubique, conique, cylindrique
+ballon de rugby : ovale :: boule de pétanque : ? | sphérique | cubique, conique, cylindrique
 marathon : course à pied :: régate : ? | course de bateaux | course de vélos, course de chevaux, course de voitures
 judo : tatami :: escrime : ? | piste | terrain en terre battue, bassin, patinoire
-surf : planche :: luge : ? | traîneau | kayak, raquettes de neige, vélo
+surf : planche :: luge : ? | traîneau | kayak, raquettes à neige, vélo
 escalade : chaussons :: danse classique sur pointes : ? | pointes | bottes, palmes, sandales
 gardien de but : arrêter les tirs :: arbitre au football : ? | faire respecter les règles | remplacer un joueur, ramasser les ballons, marquer des buts
 oreille : boucle d’oreille :: poignet : ? | bracelet | collier, broche, ceinture
@@ -404,16 +404,16 @@ Nous sommes sortis *dehors pour prendre le frais.
 La grue a hissé la caisse *verticalement à la verticale.
 Le facteur est entré *dedans dans le hall.
 Elle s’est levée *debout pour mieux voir la scène.
-Nous réservons *d’avance les places pour le spectacle.
+Nous réservons *d’avance nos places plusieurs semaines avant le spectacle.
 La boutique offre *gratuitement des échantillons à l’entrée.
 Le club réserve *exclusivement cette salle aux adhérents.
 Les deux voisins s’entraident *mutuellement pour les courses.
-Peux-tu répéter *encore la dernière phrase ?
+Peux-tu répéter *oralement la dernière phrase à voix haute ?
 La réunion de lundi est reportée *ultérieurement à jeudi.
 Le compas sert à tracer des cercles *circulaires nets.
 Je remplis *entièrement le seau jusqu’au bord.
 Il a vidé *complètement le tiroir jusqu’au dernier trombone.
-Cette notice *explicative explique comment monter la table.
+La notice *écrite indique par écrit comment assembler la table.
 Les abeilles reviennent *ensemble par groupes à la ruche.
 Le train termine sa course au terminus *final de la ligne.
 Elle a payé un supplément *additionnel pour le bagage.
@@ -432,7 +432,7 @@ Je vais reculer *derrière pour te faire de la place.
 Le pont enjambe la rivière *transversalement d’une rive à l’autre.
 Les deux équipes coopèrent *ensemble sur ce projet.
 Les deux voisins discutent *ensemble l’un avec l’autre.
-Les trois collègues déjeuneront *collectivement tous ensemble sur la terrasse.
+Les trois collègues déjeuneront *collectivement tous les trois à la même table.
 René a réuni *ensemble tous les morceaux du puzzle.
 Lina a assemblé *ensemble les pièces du tabouret.
 Les deux diagonales se coupent *mutuellement en leur milieu.
@@ -440,7 +440,7 @@ Les moineaux se sont dispersés *séparément dans les arbres.
 Les enfants ont partagé *ensemble le reste du gâteau.
 Ce guide s’adresse exclusivement *uniquement aux débutants.
 Les billets sont vendus à l’unité *individuellement au guichet.
-Elles ont toutes *chacune reçu un exemplaire du livret.
+Chacune des participantes a *individuellement reçu son exemplaire du livret.
 Le service envoie *ensuite le reçu après chaque achat.
 Il faut recopier *textuellement le passage mot pour mot.
 Léo a transcrit *littéralement le dialogue sans changer un mot.
@@ -448,19 +448,19 @@ Le refrain revient *encore une deuxième fois après le couplet.
 La pluie reprendra *encore de nouveau en fin de journée.
 Les lettres se succèdent *consécutivement dans l’ordre alphabétique.
 Les dossiers sont triés *alphabétiquement par ordre alphabétique.
-Le jardin ferme exactement *précisément à midi.
+Le jardin ferme *précisément à midi, à la seconde près.
 Nous partirons à l’aube *matinale pour éviter les bouchons.
 Jules a chuchoté *doucement à voix basse dans le couloir.
 La neige a *entièrement fondu sans laisser de trace.
 Le brouillard a disparu *entièrement sans laisser de trace.
 La salle est *complètement vide de tout occupant.
-Je ferme parfois *occasionnellement la boutique plus tôt.
-L’atelier est ouvert uniquement *seulement le samedi.
+Certains jours, je ferme *occasionnellement la boutique plus tôt.
+L’atelier est ouvert *seulement le samedi à l’exclusion des autres jours.
 Il téléphone à sa sœur *quotidiennement tous les soirs.
 Il nous rend visite chaque lundi *hebdomadairement après son cours.
 Elle note *quotidiennement chaque jour ses heures de travail.
-Le paiement est mensualisé *mensuellement depuis janvier.
-La médiathèque prépare son bilan *annuel tous les ans en janvier.
+Depuis janvier, cette facture est payée *mensuellement tous les mois.
+Chaque année, la médiathèque prépare *annuellement son bilan en janvier.
 L’ascenseur est remonté *encore une deuxième fois à vide.
 Le technicien est repassé *ensuite après le déjeuner.
 Rentre *dedans avant que la pluie se mette à tomber.
@@ -468,43 +468,43 @@ Recule *derrière un peu pour dégager le passage.
 La barque s’éloigne *progressivement peu à peu du bord.
 Le facteur passe *quotidiennement tous les jours à la même heure.
 Le sentier se termine *finalement à l’aire de pique-nique.
-Nous avons *finalement fini par prendre le bus.
+Après plusieurs hésitations, nous avons *finalement fini par prendre le bus.
 La recette indique un repos *minimal d’au moins quatre heures.
-Ce mur mesure approximativement *environ trois mètres de haut.
-J’ai attendu presque *quasiment une heure devant le cabinet.
+Ce mur mesure *approximativement trois mètres, à quelques centimètres près.
+J’ai attendu *quasiment une heure : mon attente a duré cinquante-huit minutes.
 Le trajet dure environ *approximativement vingt minutes en tram.
 L’entrée coûte *exactement huit euros tout rond le dimanche.
 L’exposition ouvre seulement *uniquement le week-end en hiver.
 Le ticket donne droit à une seule *unique entrée.
 Lina a pris les deux derniers *ultimes fauteuils libres.
-Le plafond fixe une limite *maximale de huit inscriptions.
-Pour finir, le guide a raconté *finalement une anecdote.
+Le règlement fixe un plafond *maximal de huit inscriptions.
+Pour terminer la visite, le guide a raconté *finalement une anecdote.
 Nous commencerons *initialement par un tour du jardin.
 Elle a assisté à l’inauguration *inaugurale du nouveau local.
-Elle a anticipé *préalablement la hausse des commandes.
+Elle avait *préalablement anticipé la hausse des commandes dès le mois précédent.
 Mélanie a préparé sa pâte *préalablement la veille au soir.
-Marius a déjà *auparavant visité cet atelier la semaine dernière.
+Marius a découvert cet atelier *auparavant la semaine dernière.
 Les carnets sont classés *chronologiquement par date de publication.
 Ce pupitre *centenaire a cent ans cette année.
 Il roule *lentement à faible vitesse dans cette rue.
-Un énorme navire *immense est apparu à l’horizon.
+Un navire *immense aux dimensions gigantesques est apparu à l’horizon.
 Les bords de la feuille sont *légèrement un peu froissés.
 Le bouchon a refait surface *encore une seconde fois.
 Cet escalier *descendant descend jusqu’à la cave.
-L’étiquette est *solidement bien fixée sur le bocal.
+L’étiquette *adhésive tient au bocal grâce à sa face autocollante.
 Le manteau est doublé *intérieurement d’un tissu léger.
 Ce panier est tapissé *intérieurement de papier kraft.
 Maya a fermé le bocal *hermétiquement de façon étanche.
-On distingue *difficilement à peine le sommet dans la brume.
+Dans la brume, on distingue *difficilement le sommet avec beaucoup de peine.
 Le tissu est *complètement sec et sans la moindre trace d’humidité.
 Le carreau présente une fissure *visible que l’on voit de loin.
 Il n’y avait *absolument pas la moindre place libre dans la salle.
-Quelques *rares gouttes seulement sont tombées sur le toit.
+De fines gouttes *liquides de pluie tombaient sur le toit.
 Nous calculons *mentalement de tête le montant des courses.
 Sa montre affiche *visuellement l’heure sur un petit écran.
 La sorbetière fait refroidir *progressivement peu à peu la préparation.
 La bougie diffuse une lumière *lumineuse dans l’entrée.
-Vous devez nécessairement *obligatoirement présenter votre billet à l’entrée.
+Vous devez *obligatoirement présenter votre billet à l’entrée, comme l’exige le règlement.
 Les danseurs tournent *circulairement sur eux-mêmes au signal.
 Regarde *visuellement le dessin au bas de la page.
 Le sentier revient *finalement à son point de départ.
@@ -515,7 +515,7 @@ un légume-feuille | la laitue | la betterave, le navet, le radis
 une légumineuse | la lentille | le millet, le maïs, le riz
 une herbe aromatique | le basilic | la tulipe, la jonquille, le glaïeul
 un fromage à pâte persillée | le roquefort | le gouda, la mozzarella, le cantal
-une pâte alimentaire | la penne | le croûton, le chausson, la gaufre
+un type de pâtes alimentaires | les pennes | les croûtons, les chaussons, les gaufres
 un poisson d’eau douce | la truite | la sardine, le hareng, l’anchois
 un coquillage à deux valves | la moule | la crevette, le homard, le tourteau
 une boisson qui se prépare par infusion | la tisane | le jus d’orange, le lait, l’eau gazeuse
@@ -544,17 +544,17 @@ un instrument à cordes frottées | le violoncelle | la guitare, la harpe, la ma
 un instrument à anche | la clarinette | la flûte traversière, la trompette, le triangle
 un instrument à clavier | le clavecin | le cor, la contrebasse, le trombone
 une percussion munie de cymbalettes | le tambourin | le xylophone, le djembé, les maracas
-une voix aiguë de femme | le soprano | le baryton, la basse, le ténor
+le registre le plus aigu des voix féminines | le soprano | le baryton, la basse, le ténor
 un matériel d’enregistrement du son | le microphone | le pupitre, le métronome, le diapason
 une danse à trois temps | la valse | le tango, la samba, le cha-cha-cha
 une personne qui dirige un orchestre | le chef d’orchestre | le luthier, le machiniste, le costumier
-un texte destiné à être chanté dans un opéra | le livret | l’index, la préface, le sommaire
+le texte d’un opéra | le livret | l’index, la préface, le sommaire
 un signe de silence en musique | le soupir | la blanche, la croche, la ronde
 un sport de raquette pratiqué avec un volant | le badminton | le tennis, le squash, le ping-pong
 un sport collectif de ballon joué dans l’eau | le water-polo | le volley-ball, le rugby, le basket-ball
 une nage | la brasse | le slalom, le sprint, le dribble
 un agrès de gymnastique | la poutre | le portique de départ, le panier, le filet de but
-un accessoire pour plonger sous l’eau | le tuba | les bâtons de marche, les coudières, le brassard réfléchissant
+un accessoire pour respirer en nageant le visage dans l’eau | le tuba | les bâtons de marche, les coudières, le brassard réfléchissant
 une surface de jeu de tennis | la terre battue | le gravier de ballast, la moquette de salon, le sable mouvant
 une donnée mesurée à l’arrivée d’un sprint | le temps de course | la pointure, le tour de taille, le volume pulmonaire
 un équipement de cycliste | le cuissard | les gants de four, le kimono de judo, les palmes
@@ -578,7 +578,7 @@ un équipement qui règle le passage aux carrefours | le feu tricolore | la born
 une voie réservée aux vélos | la piste cyclable | la piste de ski, la voie ferrée, la piste d’atterrissage
 une pièce qui freine une roue de vélo | le patin de frein | la selle, la sonnette, le porte-bidon
 un document qui permet de voyager en train | le billet | la carte de cantine, le bon de livraison, le carnet de santé
-un bagage rigide pour les vêtements | la valise à coque | le filet à provisions, le panier à linge, la trousse souple
+un bagage rigide pour les vêtements | la valise rigide | le filet à provisions, le panier à linge, la trousse souple
 un terminal pour les passagers d’un ferry | la gare maritime | la gare routière, la gare de triage, la station de métro
 un métal | le cuivre | le granite, l’argile, le sable
 une roche volcanique | le basalte | le gypse, la craie, le grès
@@ -596,7 +596,7 @@ un adjectif de couleur | violet | tiède, vaste, souple
 un nom de sentiment agréable | le soulagement | la crainte, le regret, le dégoût
 un nom lié au toucher | la douceur | la lueur, le tintement, le parfum
 un verbe exprimant un déplacement à pied | trottiner | flotter, naviguer, planer
-un mot contenant la lettre œ | le cœur | le beurre, le feu, le bleu
+un mot contenant la ligature œ | le cœur | le beurre, le feu, le bleu
 un nombre ordinal | quatrième | quatre, quarante, quatre-vingts
 un pronom personnel | nous | demain, entre, selon
 une préposition | chez | bientôt, presque, parfois
@@ -623,8 +623,8 @@ une zone humide d’eau souvent stagnante | le marais | la dune, le talus, le pl
 ''',
   'clues': r'''
 Le tissu est rêche et gratte la peau quand on le frotte contre le bras. Que signifie « rêche » ? | rude au toucher | facile à froisser, doux comme de la soie, agréable à porter
-La couverture est moelleuse et forme un creux léger quand on s’y allonge. Que signifie « moelleuse » ? | douce et souple | raide et sèche, mince et dure, froide et humide
-La peinture est mate et ne brille même pas sous la lampe. Que signifie « mate » ? | sans brillant | très colorée, pleine de taches, encore collante
+La couverture est moelleuse et cède doucement sous les doigts. Que signifie « moelleuse » ? | douce et souple | raide et sèche, mince et dure, froide et humide
+La peinture est mate et ne brille même pas sous la lampe. Que signifie « mate » ? | sans éclat | très colorée, pleine de taches, encore collante
 La pâte est friable et tombe en miettes dès qu’on essaie de la couper. Que signifie « friable » ? | qui s’émiette facilement | qui colle aux doigts, qui fond vite, qui s’étire sans casser
 Le bois était gondolé et ne reposait plus à plat après avoir pris l’humidité. Que signifie « gondolé » ? | déformé en ondulations | peint en blanc, couvert de poussière, découpé en carrés
 La vitre est opaque et on ne distingue rien de l’autre côté. Que signifie « opaque » ? | qui bloque la lumière | qui se raye facilement, qui grossit les objets, qui laisse voir nettement
@@ -632,29 +632,29 @@ Le papier est translucide et laisse passer la lumière sans montrer les contours
 La dalle est poreuse et l’eau s’infiltre aussitôt dans ses minuscules trous. Que signifie « poreuse » ? | pleine de petits trous | couverte de peinture, parfaitement étanche, presque transparente
 Le sol est meuble et s’enfonce légèrement sous nos bottes. Que signifie « meuble » ici ? | peu compact | recouvert de bois, soigneusement balayé, parfaitement plat
 Le couvercle est hermétique et pas une goutte ne sort quand on retourne le bocal fermé. Que signifie « hermétique » ? | fermé de façon étanche | facile à dévisser, impossible à réutiliser, monté à l’envers
-On distingue un léger crachin contre la fenêtre et les gouttes sont presque aussi fines que du brouillard. Que signifie « crachin » ? | pluie très fine | vent fort, neige épaisse, soleil pâle
+Un léger crachin tombe dehors : de minuscules gouttes constellent la vitre. Que signifie « crachin » ? | pluie très fine | vent fort, neige épaisse, soleil pâle
 Au petit matin le givre dessine des cristaux blancs sur la vitre froide. Que signifie « givre » ? | dépôt de glace | vapeur chaude, trace de sel, couche de poussière
 Une bourrasque a retourné mon parapluie avant que le vent ne retombe. Que signifie « bourrasque » ? | coup de vent soudain | longue averse, petit nuage, rayon de soleil
 À l’orée du bois les premières branches s’avancent au-dessus du champ. Que signifie « orée » ? | bord d’un bois | milieu d’une prairie, sommet d’une colline, fond d’un ruisseau
 Nous quittons les rangées d’arbres et débouchons dans une clairière où l’herbe pousse au soleil. Que signifie « clairière » ? | espace sans arbres dans un bois | pente couverte de pins, ruisseau dans un champ, grotte éclairée
 Le chemin est escarpé et monte si fort qu’on avance par petits pas. Que signifie « escarpé » ? | très en pente | très large, bien éclairé, couvert de sable
 La rivière dessine un méandre autour du pré avant de reprendre sa direction. Que signifie « méandre » ? | courbe d’un cours d’eau | chute d’eau, pont sur une rivière, petite île
-En période d’étiage le niveau du ruisseau est si bas que les pierres affleurent. Que signifie « étiage » ? | période où l’eau atteint un niveau bas | période de crue, moment où l’eau gèle, saison des pluies
-La pluie restera éparse et seules quelques communes auront droit à une averse. Que signifie « éparse » ? | répartie sur quelques endroits | forte et continue, prévue pour la nuit, formée de grêlons
+En période d’étiage le niveau du ruisseau est si bas que les pierres affleurent. Que signifie « étiage » ? | niveau le plus bas d’un cours d’eau | période de crue, moment où l’eau gèle, saison des pluies
+Des averses éparses ne toucheront que quelques communes. Que signifie « éparses » ? | dispersées çà et là | fortes et continues, prévues pour la nuit, formées de grêlons
 Le chat se cache dans le taillis où de jeunes arbres serrés rendent le passage difficile. Que signifie « taillis » ? | ensemble serré d’arbustes ou de petits arbres | champ fraîchement fauché, tas de feuilles sèches, alignement de grands sapins
 Pense à tamiser la farine pour que les petits amas restent dans le tamis. Que signifie « tamiser » ? | faire passer à travers un tamis | cuire à feu vif, ajouter du liquide, pétrir à la main
 Il faut délayer la fécule dans un peu d’eau froide pour la disperser sans former de grumeaux. Que signifie « délayer » ? | mélanger à un liquide | faire griller à sec, passer au congélateur, retirer l’humidité
 Elle laisse mijoter le plat à feu doux pendant que les légumes deviennent tendres. Que signifie « mijoter » ? | cuire lentement à feu doux | faire dorer à feu vif, mélanger sans cuire, refroidir rapidement
 Pour pocher les poires elle les plonge dans un sirop qui frémit à peine. Que signifie « pocher » ? | cuire dans un liquide frémissant | cuire au four à sec, faire revenir dans l’huile, servir cru
 Elle veut gratiner le plat et le glisse sous le gril jusqu’à ce qu’une croûte dorée se forme. Que signifie « gratiner » ? | faire dorer la surface au four | cuire dans une casserole d’eau, réduire en purée, laisser refroidir
-Le caramel a figé sur le bord du plat et la couche devenue dure ne coule plus. Que signifie « figé » ? | devenu solide et immobile | dilué dans l’eau, devenu trop salé, pris une couleur claire
-On laisse macérer les fruits dans le sucre pour qu’ils rendent leur jus. Que signifie « macérer » ? | rester au contact d’un mélange pour s’en imprégner | griller sans matière grasse, être pelés avant la cuisson, durcir au congélateur
+Le caramel s’est figé sur le bord du plat et la couche devenue dure ne coule plus. Que signifie « figé » ? | devenu solide et immobile | dilué dans l’eau, devenu trop salé, pris une couleur claire
+On laisse macérer les fruits dans le sucre pour qu’ils rendent leur jus. Que signifie « macérer » ? | séjourner dans un liquide ou un mélange pour en extraire ou en absorber des substances | griller sans matière grasse, être pelés avant la cuisson, durcir au congélateur
 La cuisinière décide de ciseler la ciboulette en petits tronçons réguliers. Que signifie « ciseler » ? | couper finement | faire fondre, presser pour extraire le jus, rouler en boule
 Elle nappe le gâteau de chocolat jusqu’à ce qu’une couche fine recouvre le dessus. Que signifie « nappe » ici ? | recouvre d’une préparation | découpe en parts, retourne au four, pose sur un torchon
 Les œufs sont cassés dans le saladier et leurs coquilles vides restent sur la planche. Que signifie « coquilles » ? | enveloppes dures des œufs | jaunes d’œufs battus, ustensiles de cuisine, miettes du pain
 La directrice a ajourné la réunion et annoncé qu’elle se tiendrait la semaine suivante. Que signifie « ajourné » ? | reporté à plus tard | organisé plus tôt, rendu obligatoire, terminé en avance
 Pour avaliser le projet la responsable a donné son accord par écrit. Que signifie « avaliser » ? | approuver officiellement | modifier en secret, ranger par date, recopier mot à mot
-Le devis est provisoire et sera remplacé par un montant définitif après la visite. Que signifie « provisoire » ? | prévu pour un temps limité | fixé pour toujours, payé à l’avance, très avantageux
+Le devis est provisoire et sera remplacé par un devis définitif après la visite. Que signifie « provisoire » ? | prévu pour un temps limité | fixé pour toujours, payé à l’avance, très avantageux
 Le gardien donne des consignes succinctes et résume tout en deux phrases. Que signifie « succinctes » ? | très brèves | très sévères, très détaillées, très anciennes
 Le plan est exhaustif et recense toutes les salles sans exception. Que signifie « exhaustif » ? | qui couvre tous les éléments | qui néglige les détails, qui comporte des fautes, qui se plie facilement
 Le règlement est ambigu et deux personnes le lisent en y voyant des consignes différentes. Que signifie « ambigu » ? | qui admet plusieurs interprétations | qui donne des exemples, qui comporte un seul sens, qui concerne peu de personnes
@@ -690,7 +690,7 @@ Elle replie le bas du rideau et coud un ourlet pour que le bord ne s’effiloche
 Ce pantalon est ample et laisse beaucoup de place autour des jambes. Que signifie « ample » ? | large et peu ajusté | très court, difficile à enfiler, près du corps
 Le ruban est effiloché et des fils pendent à ses extrémités. Que signifie « effiloché » ? | dont les fils se détachent | dont la couleur a pâli, qui a été noué trop serré, qui a été découpé en rond
 Le manteau est doublé et on voit une deuxième épaisseur de tissu à l’intérieur. Que signifie « doublé » ici ? | garni d’une couche intérieure | allongé de plusieurs centimètres, muni de deux poches, vendu deux fois plus cher
-Le foulard est froissé et porte tous les plis du fond de la valise. Que signifie « froissé » ? | marqué de plis | percé de petits trous, décoloré par le soleil, soigneusement roulé
+Le foulard est froissé : il est resté roulé en boule au fond de la valise. Que signifie « froissé » ? | marqué de plis | percé de petits trous, décoloré par le soleil, soigneusement roulé
 Le pull bouloche et de petites boules de fibres apparaissent sous les bras. Que signifie « bouloche » ? | se couvre de petites boules de fibres | perd toute sa couleur, se rétrécit au lavage, se détend aux poignets
 Le menuisier rabote le chant de la porte en retirant une fine couche de bois. Que signifie « rabote » ? | aplanit en enlevant une couche | fixe avec des clous, recouvre de vernis, perce de part en part
 Elle consolide la chaise en ajoutant des équerres sous l’assise pour qu’elle ne bouge plus. Que signifie « consolide » ? | rend plus solide | rafraîchit la couleur, rend plus légère, démonte en pièces
@@ -698,7 +698,7 @@ Tu peux caler le meuble avec un morceau de bois glissé sous le pied trop court.
 On va colmater la fente du cadre avec du mastic pour arrêter le courant d’air. Que signifie « colmater » ? | boucher une ouverture | agrandir une ouverture, découper le bois, nettoyer au savon
 Le pinceau étale un vernis qui laisse une couche transparente sur le bois. Que signifie « vernis » ? | produit qui forme une couche protectrice | poudre qui absorbe l’humidité, outil qui sert à lisser le bois, poignée métallique
 Pour assembler les deux panneaux elle les solidarise avec des boulons afin qu’ils ne bougent plus l’un par rapport à l’autre. Que signifie « solidarise » ? | lie fermement ensemble | sépare avec un coin, place l’un au-dessus de l’autre sans les fixer, couvre de deux couleurs
-Le rail coulisse sans à-coups quand on fait glisser le tiroir. Que signifie « coulisse » ? | glisse dans un guide | tourne sur une charnière, se détache du mur, se replie en deux
+Le tiroir coulisse sans à-coups le long de ses rails. Que signifie « coulisse » ? | glisse dans un guide | tourne sur une charnière, se détache du mur, se replie en deux
 La vis est saillante et sa tête dépasse de la planche. Que signifie « saillante » ? | qui dépasse de la surface | entièrement cachée dans le bois, impossible à faire tourner, couverte de rouille
 Le tasseau est d’aplomb et le niveau confirme qu’il est bien vertical. Que signifie « d’aplomb » ici ? | parfaitement vertical | penché vers l’avant, parfaitement horizontal, trop court pour servir
 Le carrelage est disjoint et un espace s’est ouvert entre les carreaux. Que signifie « disjoint » ? | dont les éléments se sont séparés | dont les bords sont soudés, qui vient d’être lavé, qui brille sous la lumière
@@ -710,7 +710,7 @@ La voie est encombrée et les voitures n’avancent plus qu’au pas. Que signif
 Un panneau indique que cette impasse ne débouche sur aucune autre rue. Que signifie « impasse » ? | rue sans issue | rue parallèle, rue réservée aux taxis, route qui traverse une forêt
 La navette fait l’aller-retour entre le parking et le musée toute la journée. Que signifie « navette » ? | véhicule qui relie régulièrement deux lieux | machine qui imprime des billets, place où l’on gare des vélos, personne qui surveille les salles
 Le chemin est sinueux et contourne le petit bois par une suite de virages serrés. Que signifie « sinueux » ? | qui présente de nombreux virages | qui monte en ligne droite, qui longe une voie ferrée, qui traverse un terrain plat
-Le cycliste s’engage sur une passerelle étroite pour franchir le ruisseau. Que signifie « passerelle » ? | petit pont de passage | bande de stationnement, barrière de bois, bateau sans moteur
+Le cycliste s’engage sur une passerelle étroite pour franchir le ruisseau. Que signifie « passerelle » ? | pont étroit destiné aux piétons ou aux cyclistes | bande de stationnement, barrière de bois, bateau sans moteur
 Avant de partir elle note son itinéraire avec toutes les rues à suivre. Que signifie « itinéraire » ? | chemin prévu pour un trajet | heure prévue du départ, prix du déplacement, moyen de transport choisi
 La page est raturée et de longs traits barrent les mots remplacés. Que signifie « raturée » ? | couverte de mots barrés | entièrement vierge, imprimée en petit, abîmée par l’eau
 Le texte est illisible et même en approchant la feuille je ne distingue pas les lettres. Que signifie « illisible » ? | qu’on ne parvient pas à lire | dont le sens est évident, qu’on peut lire de loin, qui comporte peu de mots
@@ -728,7 +728,7 @@ La joueuse rattrape le volant in extremis juste avant qu’il ne touche le sol. 
 Le vélo a dérapé sur les feuilles mouillées et sa roue arrière a glissé de côté. Que signifie « dérapé » ? | perdu son adhérence | franchi une marche, roulé plus vite, suivi une ligne droite
 À mi-parcours les marcheurs ont déjà effectué la moitié du trajet. Que signifie « à mi-parcours » ? | à la moitié du trajet | au point de départ, au dernier virage, après l’arrivée
 À la fin de l’exercice ses mouvements sont saccadés et passent brusquement d’un arrêt à une accélération. Que signifie « saccadés » ? | effectués par à-coups | continus et réguliers, lents et précis, semblables à ceux d’un partenaire
-Le relais se fait à l’entrée du pont où un second coureur prend la suite du premier. Que signifie « relais » ici ? | passage d’une tâche à une autre personne | temps de repos entre deux essais, arrivée des deux coureurs ensemble, départ donné trop tôt
+Le relais se fait à l’entrée du pont, où le premier coureur passe le témoin au second. Que signifie « relais » ici ? | passage du témoin d’un coureur à un autre | temps de repos entre deux essais, arrivée des deux coureurs ensemble, départ donné trop tôt
 Une éclaircie permet aux marcheurs de voir enfin le soleil entre deux nuages. Que signifie « éclaircie » ? | moment où les nuages se dissipent | pluie soudaine et très forte, heure où le soleil se couche, brume persistante
 Le ballon est sous-gonflé et s’écrase contre le sol au lieu de rebondir franchement. Que signifie « sous-gonflé » ? | qui contient trop peu d’air | gonflé au maximum, rempli d’eau, recouvert de boue
 La patineuse enchaîne trois tours sans s’arrêter entre eux. Que signifie « enchaîne » ici ? | effectue à la suite | recommence depuis le début, exécute en marche arrière, interrompt à mi-chemin
@@ -747,7 +747,7 @@ Enveloppe de tissu dans laquelle on glisse un oreiller | taie | écharpe, chemis
 Endroit aménagé le long d’une voie ferrée pour monter dans un train | quai | aiguillage, tunnel, passage à niveau
 Voie réservée principalement à la circulation des vélos | piste cyclable | voie ferrée, passerelle, boulevard
 Partie d’une rue surélevée où circulent les piétons | trottoir | chaussée, accotement, rond-point
-Espace où les avions roulent avant de décoller et après avoir atterri | piste | hangar, terminal, passerelle
+Voie sur laquelle les avions décollent et atterrissent | piste | hangar, terminal, passerelle
 Ouverture pratiquée dans la coque ou la paroi d’un bateau pour laisser entrer la lumière | hublot | ancre, ponton, gouvernail
 Itinéraire provisoire qui contourne une portion de route fermée | déviation | bretelle, carrefour, impasse
 Véhicule sur rails qui circule généralement à la surface dans une ville | tramway | autobus, trolleybus, taxi
@@ -767,7 +767,7 @@ Poussière fine produite par les fleurs et nécessaire à leur reproduction | po
 Personne qui répare ou fabrique des chaussures | cordonnier | costumier, vitrier, serrurier
 Personne qui élève des abeilles pour récolter notamment leur miel | apiculteur | horticulteur, maraîcher, meunier
 Artisan qui façonne et cuit des objets en argile | potier | ébéniste, tapissier, miroitier
-Personne qui prépare de la farine en faisant moudre du grain | meunier | boulanger, grainetier, confiseur
+Personne dont le métier est de moudre le grain pour en faire de la farine | meunier | boulanger, grainetier, confiseur
 Personne dont le métier est de préparer et de vendre des bouquets | fleuriste | libraire, primeur, vannier
 Professionnel qui taille et pose des vitres | vitrier | plombier, couvreur, maçon
 Personne qui conduit un orchestre pendant un concert | chef d’orchestre | accordeur, luthier, régisseur
@@ -775,7 +775,7 @@ Artisan qui fabrique ou répare des instruments comme le violon | luthier | horl
 Personne qui crée des meubles en bois en apportant un soin particulier à leur finition | ébéniste | couvreur, carreleur, ferronnier
 Artisan spécialisé dans la fabrication d’objets en osier tressé | vannier | chapelier, faïencier, marbrier
 Ouvrage qui rassemble des cartes géographiques | atlas | dictionnaire, annuaire, almanach
-Petit livre dans lequel on note les rendez-vous à leurs dates | agenda | manuel, registre, catalogue
+Carnet ou calendrier dans lequel on inscrit ses rendez-vous | agenda | manuel, registre, catalogue
 Liste des termes spécialisés d’un ouvrage accompagnés de leur explication | glossaire | préface, index, bibliographie
 Texte placé au début d’un livre pour le présenter au lecteur | préface | épilogue, légende, dédicace
 Courte inscription qui explique ce que montre une image | légende | citation, marge, sommaire
@@ -795,7 +795,7 @@ Enlever la peau d’un fruit ou d’un légume | éplucher | hacher, écraser, r
 Réduire un aliment en petits filaments à l’aide d’une râpe | râper | napper, mouler, peler
 Travailler une pâte pour la rendre homogène et souple | pétrir | chemiser, saupoudrer, trancher
 Rendre solide un liquide en le refroidissant suffisamment | congeler | évaporer, dissoudre, filtrer
-Donner une forme plus courte à un vêtement en relevant son bord | raccourcir | élargir, amidonner, repriser
+Réduire la longueur d’un vêtement | raccourcir | élargir, amidonner, repriser
 Enlever les faux plis d’un tissu à l’aide d’un fer chaud | repasser | plier, rapiécer, broder
 Former des mailles avec du fil et des aiguilles | tricoter | teindre, lustrer, gaufrer
 Réparer un trou dans un vêtement en reconstituant le tissu avec du fil | repriser | découdre, piquer, plisser
@@ -806,7 +806,7 @@ Fixer une chose en l’entourant d’un lien serré par un nœud | nouer | limer
 Débarrasser une surface de l’eau qui la couvre à l’aide d’un linge | essuyer | asperger, vaporiser, tremper
 Instrument qui indique la température | thermomètre | baromètre, altimètre, chronomètre
 Instrument qui mesure la pression de l’air ambiant | baromètre | hygromètre, tachymètre, anémomètre
-Appareil qui minutie la durée exacte d’une course | chronomètre | métronome, décamètre, voltmètre
+Appareil qui mesure la durée d’une course | chronomètre | métronome, décamètre, voltmètre
 Instrument réglable qui bat la mesure à intervalles réguliers | métronome | diapason, microphone, accordéon
 Petit instrument à branches métalliques qui donne une note de référence quand on le fait vibrer | diapason | archet, sourdine, accordéon
 Instrument qui permet d’observer de près des éléments invisibles à l’œil nu | microscope | télescope, jumelles, boussole
@@ -815,14 +815,14 @@ Instrument d’orientation qui sert notamment à mesurer la hauteur d’un astre
 Appareil qui reproduit sur papier l’image d’un document | photocopieur | haut-parleur, destructeur de papier, routeur
 Appareil qui projette sur un écran une image venue d’une source vidéo | vidéoprojecteur | téléphone, scanner, micro
 Qui laisse passer la lumière et permet de voir nettement à travers | transparent | opaque, granuleux, épais
-Qui ne laisse pas passer la lumière | opaque | translucide, étanche, brillant
+Qui ne laisse pas passer la lumière | opaque | translucide, transparent, diaphane
 Qui ne laisse pas passer l’eau | imperméable | poreux, friable, fragile
 Qui contient de nombreux petits trous par lesquels un liquide peut passer | poreux | hermétique, lisse, compact
 Qui peut se tordre ou se plier facilement sans casser | souple | raide, cassant, rigide
 Qui se réduit facilement en miettes quand on le presse | friable | flexible, fibreux, gluant
 Qui reprend sa forme initiale après avoir été étiré | élastique | cassant, rigide, collant
 Qui est couvert de petites bosses semblables à des grains | granuleux | poli, uni, soyeux
-Dont la surface laisse facilement échapper ce qui s’y appuie | glissant | rugueux, collant, râpeux
+Sur lequel les pieds ou les pneus perdent facilement leur adhérence | glissant | rugueux, collant, râpeux
 Qui renvoie peu de lumière et ne présente pas de reflet brillant | mat | verni, lustré, miroitant
 Sentiment agréable qui suit la disparition d’une inquiétude | soulagement | jalousie, méfiance, ennui
 Chagrin de ne pas retrouver une époque ou un lieu que l’on a aimé | nostalgie | impatience, fierté, gratitude
@@ -1161,10 +1161,10 @@ Dans un rond-point, elle actionne son ___ droit avant de sortir. | clignotant | 
 Dans l’avion, je glisse mon sac sous le ___ du passager assis devant moi. | siège | quai, volant, coffre
 Pour traverser le fleuve avec leur voiture, ils embarquent sur le ___. | bac | radeau, canoë, pédalo
 À la médiathèque, je présente ma carte pour ___ un roman que je rendrai la semaine prochaine. | emprunter | relier, imprimer, traduire
-Je glisse un ___ entre les pages pour reprendre ma lecture au bon endroit. | marque-page | sous-main, presse-papier, protège-cahier
+Je glisse un ___ entre les pages pour reprendre ma lecture au bon endroit. | marque-page | sous-main, presse-papiers, protège-cahier
 Pour retrouver un chapitre et le numéro de sa première page, consulte la table des ___. | matières | mesures, températures, conversions
 La lettre est prête à poster, il ne manque que le ___ sur l’enveloppe. | timbre | trombone, carton, classeur
-Au dos du livre, un court ___ présente l’intrigue en quelques lignes. | résumé | index, sommaire, glossaire
+Au dos du livre, un ___ présente l’intrigue en quelques lignes. | résumé | index, sommaire, glossaire
 Pour effacer les traits de crayon, elle utilise une ___. | gomme | agrafe, plume, règle
 Elle maintient les feuilles ensemble avec un ___ qui ne laisse pas de trou. | trombone | compas, poinçon, perforateur
 On range les dossiers dans l’ordre ___ en suivant les lettres de A à Z. | alphabétique | chronologique, décroissant, numérique
@@ -1184,7 +1184,7 @@ Le musicien accorde sa guitare en réglant la tension des ___. | cordes | touche
 Pour jouer du violon, elle fait glisser l’___ sur les cordes. | archet | accordeur, onglet, amplificateur
 Le pianiste pose sa partition sur le ___ de l’instrument. | pupitre | pédalier, tabouret, clavier
 Le ___ donne des battements réguliers pour aider les élèves à garder le tempo. | métronome | micro, diapason, projecteur
-Dans la chorale, chaque chanteur suit sa voix sur la ___. | partition | estrade, coulisse, baguette
+Dans la chorale, chaque choriste suit sa partie sur la ___. | partition | estrade, coulisse, baguette
 Sur un piano, les touches produisent des sons de plus en plus ___ vers la droite. | aigus | graves, lents, feutrés
 Les cinq lignes d’une portée sont horizontales et ___. | parallèles | perpendiculaires, brisées, concentriques
 Le flûtiste prend une ___ avant d’attaquer la longue phrase musicale. | inspiration | répétition, mesure, croche
@@ -1193,7 +1193,7 @@ L’animateur parle dans un ___ pour que tout le public l’entende. | micro | �
 Au tennis, le ___ est tendu au milieu du court et la balle doit passer par-dessus. | filet | poteau, banc, tableau
 Avant de plonger, la nageuse ajuste ses ___ pour que l’eau ne lui entre pas dans les yeux. | lunettes | palmes, bouchons, flotteurs
 Avant de commencer sa course, il fait quelques exercices d’___. | échauffement | arrosage, éclairage, étiquetage
-Le compteur avance d’une unité à chaque pas que je fais avec mon ___. | podomètre | thermomètre, baromètre, voltmètre
+Mon ___ compte mes pas quand je marche. | podomètre | thermomètre, baromètre, voltmètre
 Sur un terrain de badminton, on frappe un ___ avec une raquette. | volant | palet, cerceau, disque
 La marcheuse serre les lacets de ses ___ avant de partir. | chaussures | moufles, lunettes, chaussettes
 Pour savoir en combien de secondes elle parcourt la distance, elle lance son ___. | chronomètre | podomètre, thermomètre, baromètre
@@ -1219,7 +1219,7 @@ Pour transporter les bouteilles sans qu’elles se cognent, elle les glisse dans
 Le marchand replie son ___ pour libérer la place du marché. | étal | ticket, tarif, panier
 Elle essaie le manteau dans une ___ d’essayage. | cabine | rampe, caisse, vitrine
 Les horaires sont collés sur la ___ vitrée que les clients poussent pour entrer. | porte | étagère, réserve, housse
-Il pousse un ___ à roulettes pour transporter ses courses jusqu’à la caisse. | chariot | panier repas, plateau repas, carton
+Il pousse un ___ à roulettes pour transporter ses courses jusqu’à la caisse. | chariot | tabouret, chevalet, portemanteau
 Pour lire un courriel sans agrandir toute la fenêtre, elle augmente la taille des ___. | caractères | câbles, touches, dossiers
 Il branche le chargeur pour recharger la ___ de son téléphone. | batterie | housse, lentille, coque
 Pour retrouver le document plus tard, elle le range dans un ___ sur son ordinateur. | dossier | bouton, câble, écran
@@ -1338,7 +1338,7 @@ Nous ferions le tour du lac si nous pourrions rester plus longtemps. | Nous feri
 Passez nous voir si vous aurez le temps demain. | Passez nous voir si vous avez le temps demain. | Passez nous voir si vous avez le temps dimanche., Passez nous voir si vous avoir le temps demain., Téléphonez-nous si vous avez le temps demain.
 Elle nous servirait de guide si elle connaîtrait le chemin. | Elle nous servirait de guide si elle connaissait le chemin. | Elle partirait seule si elle connaissait le sentier., Elle nous servirait de guide si elle connaître le chemin., Elle dessinerait un plan si elle connaissait le chemin.
 Je sortirais en sandales si le sol serait moins humide. | Je sortirais en sandales si le sol était moins humide. | Je sortirais pieds nus si le sol était moins humide., Je sortirais en sandales si le sol être moins humide., Je sortirais en baskets si le sol était sec.
-Ouvre-la si tu verras une boîte bleue. | Ouvre-la si tu vois une boîte bleue. | Ouvre-la si tu vois une boîte verte., Ouvre-la si tu voir une boîte bleue., Apporte-la si tu vois une boîte bleue.
+Ouvre la boîte bleue si tu la verras. | Ouvre la boîte bleue si tu la vois. | Ouvre la boîte verte si tu la vois., Ouvre la boîte bleue si tu la voir., Apporte la boîte bleue si tu la vois.
 La pièce serait plus claire si les fenêtres seraient plus grandes. | La pièce serait plus claire si les fenêtres étaient plus grandes. | La pièce serait plus claire si les murs étaient blancs., La pièce serait plus claire si les fenêtres être plus grandes., La pièce serait plus chaude si les fenêtres étaient plus grandes.
 Je ferais le portrait de mon chat si je saurais peindre. | Je ferais le portrait de mon chat si je savais peindre. | Je ferais le portrait de mon chien si je savais peindre., Je ferais le portrait de mon chat si je savoir peindre., Je peindrais un paysage si je savais peindre.
 Je pourrais vous céder la mienne si vous voudriez changer de place. | Je pourrais vous céder la mienne si vous vouliez changer de place. | Je pourrais vous réserver une autre chaise si vous vouliez changer de place., Je pourrais vous céder la mienne si vous vouloir changer de place., Je pourrais vous indiquer les sièges libres si vous vouliez changer de place.
@@ -1394,7 +1394,7 @@ Champignons comestibles: cèpe, morille, girolle, pleurote
 Services de santé: pédiatrie, radiologie, maternité, urgences
 Véhicules à deux roues: vélo, moto, scooter, mobylette
 
-Petits du bétail: veau, agneau, chevreau, porcelet
+Petits des animaux de la ferme: veau, agneau, chevreau, porcelet
 Verbes de calcul: additionner, soustraire, multiplier, diviser
 Condiments acides: vinaigre, citron, verjus, tamarin
 Revêtements de sol: parquet, carrelage, moquette, linoléum
@@ -1444,7 +1444,7 @@ Sièges pour une personne: chaise, tabouret, fauteuil, pouf
 Mammifères marins: dauphin, phoque, baleine, orque
 Moments de repos: vacances, sieste, pause, week-end
 
-Légumes à bulbe: ail, oignon, échalote, fenouil
+Alliacées en cuisine: ail, oignon, échalote, ciboulette
 Matières de vaisselle: faïence, porcelaine, verre, mélamine
 Signaux pour circuler: feu, flèche, balise, panneau
 Sports avec un ballon: football, handball, volley, basket
@@ -1471,7 +1471,7 @@ Pâtisseries individuelles: éclair, chouquette, financier, madeleine
 
 Éléments du lit: sommier, matelas, oreiller, couette
 Plantes aux fleurs parfumées: jasmin, lilas, lavande, gardénia
-Sauts de l’athlétisme: hauteur, longueur, perche, triple
+Sauts en athlétisme: hauteur, longueur, perche, triple saut
 Moyens de paiement: espèces, chèque, virement, carte
 
 Objets pour classer: classeur, chemise, pochette, intercalaire
@@ -1497,7 +1497,7 @@ Signes d’un rhume: éternuement, toux, congestion, reniflement
 Supports pour prendre note: carnet, calepin, bloc-notes, cahier
 Oiseaux qui nagent: manchot, grèbe, pingouin, cormoran
 Degrés d’humidité: sec, humide, moite, détrempé
-Épices en graines: cumin, fenouil, coriandre, carvi
+Épices et aromates en graines: cumin, fenouil, coriandre, carvi
 
 Repas de la journée: déjeuner, goûter, dîner, collation
 Espaces du stade: tribune, gradin, vestiaire, buvette
@@ -1509,7 +1509,7 @@ Roches de construction: calcaire, granite, grès, ardoise
 Fruits en grappe: raisin, groseille, cassis, sureau
 Fermetures de vêtements: bouton, pression, agrafe, glissière
 
-Accessoires autour du cou: écharpe, foulard, cravate, tour-de-cou
+Accessoires autour du cou: écharpe, foulard, cravate, tour de cou
 Fleurs en bouquet: rose, pivoine, gerbera, œillet
 Mots de la détente: repos, sieste, relaxation, calme
 Engins de chantier: pelleteuse, niveleuse, bulldozer, bétonnière
@@ -1521,7 +1521,7 @@ Parties de la jambe: genou, mollet, tibia, cheville
 
 Meubles de rangement: armoire, commode, étagère, bahut
 Animaux à grandes oreilles: lapin, lièvre, fennec, âne
-Animaux sans pattes: limace, escargot, orvet, lombric
+Animaux sans pattes: limace, méduse, orvet, lombric
 Pâtes de pâtisserie: brisée, sablée, feuilletée, filo
 
 Bateaux à voile: dériveur, sloop, goélette, ketch
@@ -1576,7 +1576,7 @@ Animaux à longue queue: lémurien, écureuil, singe, suricate
 
 Niveaux d’un immeuble: sous-sol, entresol, étage, combles
 Animaux à carapace: tortue, crabe, homard, tatou
-Termes de caisse: rendu, monnaie, ticket, total
+Termes de caisse: fond de caisse, monnaie, ticket, total
 Nettoyants pour les mains: savon, gel, mousse, lingette
 
 Véhicules de transport collectif: autobus, autocar, navette, minibus
@@ -1597,7 +1597,7 @@ Os du squelette: fémur, radius, sternum, clavicule
 Animaux de trait: bœuf, cheval, mule, âne
 Types de fermeture: loquet, verrou, targette, serrure
 Lieux pour acheter d’occasion: brocante, ressourcerie, friperie, dépôt-vente
-Desserts glacés: sorbet, granité, nougat-glacé, esquimau
+Desserts glacés: sorbet, granité, nougat glacé, esquimau
 
 Tenues pour le travail: blouse, tablier, salopette, uniforme
 Accessoires pour le thé: théière, infuseur, filtre, soucoupe
@@ -1631,7 +1631,7 @@ Hébergements de vacances: camping, bungalow, chalet, mobil-home
 
 Éléments de robinetterie: aérateur, joint, cartouche, bec
 Actions pendant une lecture: feuilleter, parcourir, relire, annoter
-Papillons colorés: machaon, monarque, piéride, paon-du-jour
+Papillons colorés: machaon, monarque, vulcain, paon-du-jour
 Textures de légumes crus: croquant, ferme, craquant, fibreux
 
 Vêtements des jambes: pantalon, bermuda, legging, jean
@@ -1664,13 +1664,13 @@ Métiers de la route: routier, chauffeur, livreur, moniteur
 Coupes de cheveux: carré, dégradé, mulet, frange
 Habitats des animaux sauvages: terrier, nid, tanière, gîte
 
-Ingrédients pour une mayonnaise: jaune, huile, sel, moutarde
+Ingrédients pour une mayonnaise: jaune d’œuf, huile, sel, moutarde
 Repères d’un cadran: aiguilles, index, chiffres, graduations
 Arbres des vergers: pêcher, prunier, poirier, abricotier
 Parties du dos: lombaires, omoplates, vertèbres, nuque
 
 Actions du déménagement: emballer, déplacer, charger, déballer
-Animaux à grands bois: cerf, élan, renne, daim
+Cervidés à bois: cerf, élan, renne, daim
 Plantes à feuilles grasses: aloès, crassula, joubarbe, kalanchoé
 Vêtements à bretelles: débardeur, salopette, marcel, caraco
 
@@ -1696,7 +1696,7 @@ Métiers des animaux: vétérinaire, toiletteur, éleveur, soigneur
 
 Matériel de musique: pupitre, diapason, métronome, partition
 Instruments du dentiste: sonde, turbine, miroir, fraise
-Féculents en tubercules: manioc, igname, taro, patate
+Féculents en tubercules: igname, taro, pomme de terre, topinambour
 Types de cols: roulé, cheminée, tunisien, claudine
 
 Coins calmes du jardin: tonnelle, pergola, gloriette, kiosque
@@ -1722,7 +1722,7 @@ Graines pour oiseaux: millet, alpiste, tournesol, chènevis
 Moyens de transport aériens: avion, planeur, montgolfière, hélicoptère
 Ustensiles du pâtissier: maryse, fouet, moule, douille
 Adjectifs exprimant le calme: serein, paisible, tranquille, détendu
-Fruits à picots: ramboutan, durian, anone, kiwano
+Fruits à picots: ramboutan, durian, corossol, kiwano
 
 Éléments d’un pull: encolure, manche, emmanchure, bord-côte
 Liquides de lavage: lessive, adoucissant, détachant, dégraissant
@@ -1790,7 +1790,7 @@ Mots du tennis: service, retour, volée, revers
 Animaux vivant en colonies: suricate, marmotte, manchot, castor
 
 Mots pour une fin: conclusion, dénouement, épilogue, terme
-Plantes grasses à épines: cactus, opuntia, mammillaria, échinopsis
+Cactus à épines: opuntia, mammillaria, échinopsis, ferocactus
 Accessoires de réparation cycliste: démonte-pneu, rustine, pompe, démonte-obus
 Commerces de vêtements: friperie, mercerie, chapellerie, bonneterie
 
@@ -1802,7 +1802,7 @@ Oiseaux migrateurs familiers: hirondelle, coucou, martinet, cigogne
 Gestes pour ranger: empiler, aligner, suspendre, plier
 Fournitures de géométrie: compas, rapporteur, équerre, règle
 Animaux à toison: mouton, alpaga, lama, vigogne
-Mots de l’accueil: bienvenue, bonjour, salut, coucou
+Mots de l’accueil: bienvenue, bonjour, salut, bonsoir
 
 Fruits souvent séchés: datte, figue, abricot, raisin
 Espaces autour d’un immeuble: cour, trottoir, jardin, parvis
@@ -1825,7 +1825,7 @@ Espaces pour les fleurs: plate-bande, bordure, massif, parterre
 Parties d’un oiseau: bec, aile, plume, croupion
 
 Mots des travaux scolaires: devoir, exposé, dictée, rédaction
-Types de pulls: chandail, cardigan, gilet, polaire
+Hauts chauds en maille ou en polaire: chandail, cardigan, gilet, polaire
 Neige et glace en montagne: congère, névé, sérac, glacier
 Ustensiles pour servir chaud: louche, pince, écumoire, spatule
 
@@ -1964,7 +1964,7 @@ Petits objets de mercerie: boucle, bobine, épingle, dé
 Plats avec du fromage: fondue, raclette, tartiflette, aligot
 Mots des vacances estivales: baignade, farniente, bronzage, canicule
 
-Mots des jours venteux: brise, rafale, bourrasque, coup-de-vent
+Mots des jours venteux: brise, rafale, bourrasque, coup de vent
 Parties d’une chemise: col, poignet, empiècement, boutonnière
 Plats avec des haricots: cassoulet, chili, feijoada, minestrone
 Petits travaux de peinture: poncer, enduire, peindre, vernir
@@ -2005,7 +2005,7 @@ Verbes des arts visuels: dessiner, peindre, modeler, graver
 Os du membre supérieur: humérus, radius, cubitus, scaphoïde
 
 Insectes qui construisent: abeille, guêpe, termite, fourmi
-Vocabulaire d’une réunion: agenda, compte-rendu, séance, participants
+Vocabulaire d’une réunion: ordre du jour, compte rendu, séance, participants
 Pièces du jeu d’échecs: roi, tour, cavalier, fou
 Éléments de la bouche: langue, palais, lèvre, gencive
 
@@ -2080,7 +2080,7 @@ Animaux des eaux froides: morse, narval, béluga, phoque
 Objets pour peser: balance, peson, pèse-lettre, pèse-personne
 
 Éléments du transport routier: carrefour, échangeur, péage, bretelle
-Matières pour la poterie: argile, grès, faïence, porcelaine
+Types de céramiques: argile, grès, faïence, porcelaine
 Verbes du repos: souffler, récupérer, décompresser, somnoler
 Parties de la main: pouce, index, majeur, auriculaire
 
@@ -2100,7 +2100,7 @@ Places pour s’asseoir: banquette, banc, strapontin, siège
 Légumes à racine comestible: céleri-rave, rutabaga, navet, salsifis
 
 Parties d’une route secondaire: bas-côté, fossé, chaussée, virage
-Animaux solitaires: lynx, blaireau, panda, loutre
+Animaux solitaires: lynx, léopard, panda, loutre
 Feuilles pour la salade: mâche, roquette, laitue, pourpier
 Mots de la photographie: cadrage, focale, exposition, contraste
 
@@ -2114,7 +2114,7 @@ Insectes des milieux aquatiques: libellule, éphémère, gerris, notonecte
 Éléments de l’appartement: entrée, séjour, balcon, buanderie
 Verbes autour d’un achat: choisir, comparer, payer, réclamer
 
-Mots d’un trajet routier: trajet, pause, embouteillage, arrêt
+Mots d’un trajet routier: départ, embouteillage, détour, pause
 Matériel pour jouer au tennis: balle, raquette, filet, cordage
 Objets pour coudre ou tricoter: aiguille, crochet, pelote, dé
 Motifs en céramique: rosace, spirale, damier, arabesque
@@ -2181,7 +2181,7 @@ Vêtements pour bébés: body, grenouillère, brassière, barboteuse
 
 Lieux où l’on soigne: cabinet, clinique, hôpital, dispensaire
 Préparations à l’huile d’olive: tapenade, olivade, anchoïade, pistou
-Formes de pluie: pluie, bruine, averse, ondée
+Formes de pluie: crachin, bruine, averse, ondée
 Sacs et bagages: fourre-tout, cabas, malle, sacoche
 
 Actions sur un clavier: saisir, effacer, valider, tabuler
@@ -2214,7 +2214,7 @@ Pâtisseries en pâte à choux: religieuse, chouquette, éclair, profiterole
 Bois pour les meubles: chêne, hêtre, merisier, teck
 Temps sec et chaud: chaleur, sécheresse, canicule, fournaise
 
-Éléments des freins cyclistes: frein, patin, disque, levier
+Éléments des freins cyclistes: étrier, patin, disque, levier
 Façons de préparer le café: filtrer, moudre, infuser, percoler
 Outils pour le dessin technique: té, règle, équerre, compas
 Parties d’une fontaine: bassin, vasque, jet, goulotte
@@ -2264,7 +2264,7 @@ Mammifères à longue queue: singe, genette, écureuil, rat
 Termes du pain au levain: rafraîchi, pousse, fermentation, grigne
 Rangs dans la fratrie: aîné, cadet, benjamin, puîné
 
-Outils des plantations: plantoir, transplantoir, jardinière, arrosoir
+Outils des plantations: plantoir, transplantoir, tarière, arrosoir
 Jeux à lancer: pétanque, palets, anneaux, fléchettes
 Produits issus du cacao: poudre, beurre, chocolat, grué
 Passages à vélo: voie, bande, piste, vélorue
@@ -2295,7 +2295,7 @@ Essences de menuiserie: chêne, noyer, hêtre, merisier
 Mesures de durée: seconde, minute, heure, semaine
 
 Cuivres à embouchure: trompette, trombone, tuba, cornet
-Reliefs côtiers: falaise, dune, estuaire, presqu’île
+Formes du littoral: falaise, dune, estuaire, presqu’île
 Traces du crayon: trait, hachure, esquisse, gribouillis
 Animaux à sabots: âne, zèbre, bison, poney
 
@@ -2341,7 +2341,7 @@ Riment avec mouche: bouche, louche, douche, souche
 
 Au potager en gousse: pois, fève, haricot, soja
 Ensembles de musiciens: duo, trio, quatuor, quintette
-Sur un clavier: espace, entrée, majuscule, échappement
+Sur un clavier: espace, entrée, tabulation, Échap
 Outils pour serrer: étau, serre-joint, tenaille, pince-étau
 
 Bruits du vent: sifflement, bruissement, mugissement, hurlement
@@ -2375,13 +2375,13 @@ Villes du Sénégal: Dakar, Saint-Louis, Thiès, Ziguinchor
 Formation en anti: antibuée, antichoc, antivol, antitache
 
 Plantes aromatiques: thym, romarin, basilic, ciboulette
-Pièces de domino: double blanc, double six, double deux, double trois
+Dominos doubles: double blanc, double six, double deux, double trois
 Forces en physique: poids, poussée, frottement, tension
 Riment avec salade: balade, cascade, façade, limonade
 
 Organes des plantes: feuille, bourgeon, racine, tige
 Villes de Romandie: Genève, Lausanne, Neuchâtel, Sion
-Cadrages en photographie: plongée, contre-plongée, plan serré, plan large
+Angles de prise de vue et cadrages: plongée, contre-plongée, plan serré, plan large
 Rires écrits: ha ha, hi hi, hé hé, ho ho
 
 Mesures d’angle: degré, radian, grade, tour complet
@@ -2411,7 +2411,7 @@ Riment avec miette: assiette, belette, fourchette, baguette
 
 Pièces d’une veste: revers, poche, doublure, bouton
 Formes de cabanes: tipi, igloo, hutte, yourte
-Dessiner par empreinte: gravure, estampe, linogravure, lithographie
+Procédés de réalisation d’estampes: gravure, estampe, linogravure, lithographie
 Épices en graines: cumin, fenouil, coriandre, carvi
 
 Gaz de l’air sec: azote, oxygène, argon, néon
@@ -2431,7 +2431,7 @@ Parties du visage: menton, tempe, pommette, narine
 
 Accessoires de dessin: fusain, estompe, sanguine, pastel
 Niveaux d’une maison: sous-sol, rez-de-jardin, étage, grenier
-Carnavals célèbres à: Nice, Dunkerque, Granville, Québec
+Villes aux carnavals célèbres: Nice, Dunkerque, Granville, Québec
 Riment avec joie: soie, oie, voie, proie
 
 Pièces d’un moulin: meule, trémie, auget, blutoir
@@ -2447,7 +2447,7 @@ Riment avec frisson: buisson, hérisson, nourrisson, poisson
 Métaux conducteurs: cuivre, aluminium, argent, or
 Pour les plantes en pot: terreau, soucoupe, tuteur, paillis
 Émotions de la peur: effroi, crainte, angoisse, appréhension
-Commencent par le son ch: chalet, chiffon, chardon, charbon
+Mots commençant par le son « ch »: chalet, chiffon, chardon, charbon
 
 À l’atelier du luthier: rabot, gouge, canif, varlope
 En été sur la plage: parasol, serviette, transat, seau
@@ -2535,7 +2535,7 @@ Dans la reliure: mors, tranchefile, gardes, tranche
 Caractéristiques du son: timbre, fréquence, intensité, durée
 
 Matières de vitrage: verre, acrylique, polycarbonate, silice
-Légumes à bulbe: ail, oignon, échalote, fenouil
+Alliacées en cuisine: ail, oignon, échalote, poireau
 Jeux de boules: bocce, pétanque, lyonnaise, bowling
 Termes de ponctuation: virgule, point, parenthèse, guillemet
 
@@ -2559,13 +2559,13 @@ Dans un télescope: oculaire, miroir concave, tube optique, monture
 Homophones de cent: sang, sans, sent, s’en
 Habits pour la pluie: ciré, imperméable, poncho, bottes
 
-Fleurs à bulbe: jacinthe, narcisse, crocus, perce-neige
+Fleurs de plantes à bulbe: jacinthe, narcisse, tulipe, perce-neige
 Appareils pour écouter: gramophone, baladeur, tourne-disque, magnétophone
-Outils pour nouer: crochet, navette, aiguille, fuseau
+Outils pour travailler le fil: crochet, navette, aiguille, fuseau
 Riment avec ressac: vrac, lac, hamac, sac
 
 En céramique: argile, faïence, grès, porcelaine
-Dans les cheveux: serre-tête, barrette, élastique, chouchou
+Accessoires pour attacher ou retenir les cheveux: serre-tête, barrette, élastique, chouchou
 Mots en arrière: arrière-cour, arrière-goût, arrière-plan, arrière-saison
 Préparations au chocolat: ganache, truffe, mousse, glaçage
 
@@ -2599,8 +2599,8 @@ Alliages du cuivre: laiton, bronze, maillechort, cupro-nickel
 Temps de la journée: aube, matin, midi, crépuscule
 Mots en co: cohabiter, coexister, copiloter, covoiturer
 
-Sols de revêtement: parquet, linoléum, jonc de mer, carrelage
-Récompenses du cinéma: palme d’or, lion d’or, ours d’or, césar
+Revêtements de sol: parquet, linoléum, jonc de mer, carrelage
+Récompenses du cinéma: Palme d’or, Lion d’or, Ours d’or, César
 Types de manches: raglan, ballon, gigot, kimono
 Riment avec danse: chance, anse, transe, balance
 
@@ -2624,7 +2624,7 @@ Graduations de longueurs: centimètre, millimètre, mètre, décimètre
 Pièces d’un escalier: marche, contremarche, limon, nez
 Riment avec fromage: plumage, bagage, image, rivage
 
-Départs en avion: roulage, décollage, montée, croisière
+Phases d’un vol: roulage, décollage, montée, croisière
 Outils de jardinage: binette, râteau, serfouette, sécateur
 Mots débutant par mal: malentendu, maladresse, malchance, malfaçon
 Cris de chiens: aboiement, jappement, grognement, gémissement
@@ -2644,7 +2644,7 @@ Outils à percussion: maillet, massette, marteau, mailoche
 Famille de la danse: danseur, danseuse, dansant, redanser
 Autour d’une comète: noyau, chevelure, queue de gaz, orbite
 
-Objets de boulier: cadre, tige, boule, traverse
+Éléments d’un boulier: cadre, tige, boule, traverse
 Matériaux de chantier: mortier, béton, enduit, plâtre
 Villes du Maroc: Rabat, Tanger, Fès, Marrakech
 Riment avec bocal: local, vocal, bancal, festival
@@ -2660,7 +2660,7 @@ Douceurs du Maghreb: makrout, baklava, ghribia, chebakia
 Mots en contre: contrepoids, contreplaqué, contresens, contretemps
 
 Métiers du livre: libraire, éditeur, relieur, typographe
-Linge de table: nappe, set, serviette, napperon
+Linge et accessoires de table: nappe, set de table, serviette, napperon
 Famille du verbe coudre: couture, couturier, découdre, recoudre
 Types de biomes: taïga, steppe, savane, toundra
 
@@ -2680,7 +2680,7 @@ Accessoires du nageur: bonnet, pince-nez, palmes, lunettes
 Fruits à pépins: pomme, poire, raisin, coing
 
 Sports d’hiver: ski de fond, curling, hockey, luge
-Sens du regard: œil, rétine, iris, pupille
+Œil et ses parties: œil, rétine, iris, pupille
 Riment avec dînette: chaussette, noisette, sonnette, omelette
 Ancêtres du stylo: stylet, calame, plume d’oie, porte-plume
 
@@ -2714,7 +2714,7 @@ Qualificatifs d’odeurs: rance, moisi, renfermé, fade
 Marques du pinceau: glacis, lavis, empâtement, aplat
 Verbes qui évoquent l’esquive: éviter, esquiver, éluder, contourner
 
-Au cœur du volcan: magma, cratère, cheminée, lave
+Vocabulaire du volcan: magma, cratère, cheminée, lave
 Recettes bretonnes: kouign-amann, far breton, kig ha farz, cotriade
 Étapes de la lessive: trempage, lavage, rinçage, essorage
 Riment avec flocon: cocon, faucon, balcon, flacon
@@ -2741,8 +2741,8 @@ Quatre rimes en ou: caillou, bijou, chou, genou
 
 Exemples de fossiles: ammonite, trilobite, bélemnite, bois pétrifié
 Théâtre d’ombres: silhouette, écran, contre-jour, projection
-Début du mot auto: autocollant, autographe, autoportrait, automobile
-Agiter dans tous les sens: secouer, remuer, balancer, brandir
+Mots commençant par auto: autocollant, autographe, autoportrait, automobile
+Agiter dans tous les sens: secouer, remuer, balancer, ballotter
 
 Paysages de montagne: alpage, col, glacier, sommet
 Pâtes à tarte: feuilletée, brisée, sablée, sucrée
@@ -2765,7 +2765,7 @@ Au jardin en hiver: voile de serre, paillage, châssis, cloche
 Formes de verre optique: biconvexe, biconcave, plan-convexe, plan-concave
 
 Remplissages de coussins: kapok, duvet, mousse, épeautre
-En plastique courant: PVC, polyéthylène, polystyrène, PET
+Plastiques courants: PVC, polyéthylène, polystyrène, PET
 Éléments d’une rivière: berge, lit, rive, affluent
 Riment avec clameur: rumeur, humeur, chaleur, vapeur
 
@@ -2785,8 +2785,8 @@ Poissons à long corps: anguille, congre, murène, lamproie
 Mots en demi: demi-tour, demi-lune, demi-heure, demi-finale
 
 Coffres et boîtes: coffre, cassette, malle, coffret
-De la main du peintre: palette, chevalet, godet, brosse
-Oiseaux sans vol: autruche, émeu, casoar, kiwi
+Matériel du peintre: palette, chevalet, godet, brosse
+Oiseaux incapables de voler: autruche, émeu, casoar, kiwi
 Riment avec cahier: clavier, tablier, soulier, encrier
 
 Unités de courant: ampère, milliampère, microampère, kiloampère
@@ -2806,7 +2806,7 @@ Verbes en re: refaire, relancer, repeindre, recoller
 
 Petits outils de mercerie: aiguille, épingle, crochet, passe-lacet
 Pièces musicales: sonate, nocturne, étude, caprice
-Enclos pour animaux: volière, clapier, étable, poulailler
+Abris et enclos pour animaux: volière, clapier, étable, poulailler
 Riment avec marée: purée, soirée, contrée, entrée
 
 Dans un casse-noix: charnière, levier, mâchoire, poignée
@@ -2839,7 +2839,7 @@ Outils de dessin noir: graphite, fusain, pierre noire, encre de Chine
 Longues durées du calendrier: décennie, siècle, millénaire, trimestre
 Verbes de l’arrivée: parvenir, accoster, débarquer, aborder
 
-Objets pour la photo: déclencheur, parasoleil, filtre photo, capuchon
+Objets pour la photo: déclencheur, pare-soleil, filtre photo, capuchon
 Formes chantées: canon, comptine, ballade, berceuse
 Sensation d’être tranquille: calme, quiétude, paix, détente
 Mots en micro: microclimat, microcosme, microscope, microfibre
@@ -2899,7 +2899,7 @@ Villes corses: Ajaccio, Bastia, Calvi, Corte
 Construction du tissu: chaîne, trame, lisière, fil
 Riment avec méduse: buse, ruse, muse, écluse
 
-Famille de la voix: vocal, vocalise, vocaliser, voisement
+Mots de la famille de « voix »: vocal, vocalise, vocaliser, voisement
 Outils de topographie: décamètre, théodolite, niveau optique, mire
 Récipients pour verser: pichet, verseuse, cruche, carafe
 Unités de pression: pascal, kilopascal, hectopascal, bar
@@ -2910,7 +2910,7 @@ Bacs de rangement: caisse, casier, bac, plateau
 Avec le préfixe dé: déplier, défaire, dénouer, dévisser
 
 Massifs de France: Morvan, Cévennes, Maures, Estérel
-Bouchées de fête: canapé, verrine, toast, bouchée
+Bouchées de fête: canapé, verrine, toast, gougère
 Parties du tablier: bavette, poche, ceinture, attache
 Riment avec navette: mouette, lunette, trompette, boulette
 
@@ -2961,7 +2961,7 @@ Verbes des trajectoires: dévier, bifurquer, obliquer, zigzaguer
 
 Préparation du papier: pâte, tamis, presse, séchage
 Nouilles japonaises: udon, soba, ramen, somen
-Atteindre les sommets: gravir, grimper, escalader, hisser
+Progression vers le haut: gravir, grimper, escalader, se hisser
 Jeux dans la cour: marelle, corde à sauter, chat perché, jeu du béret
 
 Seuil d’une maison: perron, paillasson, sonnette, poignée
@@ -3006,7 +3006,7 @@ Terminaisons en ture: clôture, bouture, rature, ceinture
 
 Décors de reliure: dorure, fleuron, filet, arabesque
 Galettes du monde: blini, injera, dosa, baghrir
-Bouger avec peine: clopiner, tituber, trimbaler, cahoter
+Avancer avec difficulté: clopiner, tituber, trébucher, cahoter
 Éléments d’un engrenage: dent, axe, pignon, crémaillère
 
 Mesure du temps: horloge, clepsydre, sablier, chronomètre
@@ -3020,13 +3020,13 @@ Multiples de mille: deux mille, trois mille, dix mille, cent mille
 Déplacements sur un escalier: monter, descendre, redescendre, remonter
 
 Genres en peinture: autoportrait, nature morte, paysage, marine
-Bruits du bricolage: martèlement, raclement, grincement, ponçage
+Bruits du bricolage: martèlement, raclement, grincement, crissement
 Liaisons par bateau: bac, traversier, navette, ferry
 Riment avec fraise: braise, glaise, chaise, falaise
 
 Pièces mécaniques circulaires: rondelle, joint torique, anneau, œillet
 Mots en quadri: quadrillage, quadrilatère, quadrimestre, quadripède
-Deux mots de couleur: bleu ciel, vert pomme, rose pâle, gris perle
+Noms de couleurs en deux mots: bleu ciel, vert pomme, rose pâle, gris perle
 Riment avec gourde: lourde, sourde, bourde, balourde
 
 Éclats dans le ciel: éclair, étoile filante, feu d’artifice, aurore polaire
@@ -3060,7 +3060,7 @@ Villes du Mali: Bamako, Ségou, Kayes, Sikasso
 Préfixe de répétition: relire, retaper, replanter, recoudre
 
 En laboratoire d’optique: lentille, prisme, laser, miroir
-Figures en cartes: roi, dame, valet, cavalier
+Figures du tarot: roi, dame, valet, cavalier
 Effets du vent: érosion, envol, dérive, dispersion
 Riment avec phrase: vase, case, base, extase
 
@@ -3077,7 +3077,7 @@ Riment avec aubergine: bobine, farine, vitrine, cabine
 Dessin d’une carte: légende, symbole, échelle, quadrillage
 Récipients pour jardiner: jardinière, pot, bac, suspension
 Plats à base de riz: pilaf, paella, risotto, jambalaya
-Mots commençant par hypo: hypoglycémie, hypotension, hypothermie, hypocalorie
+Mots commençant par hypo: hypoglycémie, hypotension, hypothermie, hypovitaminose
 
 Dans un meuble: étagère, porte, poignée, tiroir
 Régions du spectre: infrarouge, ultraviolet, visible, rayons X
@@ -3105,7 +3105,7 @@ Pâtisseries à pâte levée: brioche, kouglof, chinois, panettone
 Sentiments en attente: impatience, espoir, appréhension, confiance
 
 Petits bris de matière: éclat, brisure, fragment, esquille
-Famille de la glace: glacier, glaciaire, glacière, glaçon
+Mots de la famille de « glace »: glacier, glaciaire, glacière, glaçon
 Villes de Côte d’Ivoire: Abidjan, Bouaké, San-Pédro, Korhogo
 Tresses en coiffure: en épi, africaine, en couronne, française
 
@@ -3155,7 +3155,7 @@ Marchés de plein air: braderie, vide-grenier, foire, brocante
 Couleurs composées: bleu nuit, vert d’eau, rose bonbon, gris perle
 
 Changements d’état: fusion, ébullition, sublimation, condensation
-Tenues de ballet: tutu, justaucorps, chaussons, collant
+Tenues de ballet: tutu, justaucorps, chaussons, collants
 Secteurs de Québec: Limoilou, Beauport, Sillery, Charlesbourg
 Riment avec avenue: bienvenue, tenue, venue, retenue
 
@@ -3404,15 +3404,15 @@ Arthur a retenu / l’adresse / en la répétant trois fois.
 Le jour de la brocante, / des livres d’occasion / occupaient / tout le trottoir.
 Le vent / fait claquer / le store de la terrasse.
 Les pommes de terre / cuisent / dans une grande casserole.
-Après avoir fermé la fenêtre, / j’ai remis / la poignée en place.
+Après avoir fermé la fenêtre, / j’ai vérifié / que la poignée était bien rabattue.
 Sofia a laissé / refroidir la soupe / avant de la mixer.
 Cette lampe / éclaire / tout le plan de travail.
 Quand la salle se vide, / le gardien / éteint le projecteur.
 Le train de onze heures / s’arrête / dans toutes les gares.
 En retournant le coussin, / j’ai découvert / une tache d’encre.
-Le vent de la nuit / a couché / deux pots de basilic.
+Le vent de la nuit / a renversé / deux pots de basilic.
 À mesure que la pâte lève, / le torchon / se soulève.
-Les graines / germent / au fond du plateau.
+Les graines / germent / dans le bac à semis.
 Pour tenir le tissu bien droit, / Lila a placé / trois épingles.
 Avant de partir, / vérifie / que la porte est bien fermée.
 La mer / a déposé / de longs rubans d’algues / au pied des dunes.
@@ -3479,7 +3479,7 @@ Hugo a replié / le plan / pour le glisser / dans sa poche.
 Margot a partagé / la tarte / en huit parts.
 Le vieux réveil / retarde / de quelques minutes.
 Avant que la nuit tombe, / rentrons / les plantes fragiles.
-Les aiguilles du pin / crissent / sous nos semelles.
+Les aiguilles de pin / crissent / sous nos semelles.
 Le cadre du tableau / dépasse / légèrement du mur.
 Le souffle du ventilateur / fait trembler / le coin du journal.
 En rinçant sa tasse, / Joseph a remarqué / une petite fêlure.
@@ -3499,7 +3499,7 @@ Plaque fixée au mur sur laquelle on pose des objets | étagère | étagére, é
 Ouverture vitrée qui laisse entrer la lumière | fenêtre | fenètre, fennêtre, fenêtreu
 Petite ouverture qui permet de voir qui se tient derrière la porte | judas | judat, juda, judaz
 Objet portatif que l’on ouvre au-dessus de sa tête quand il pleut | parapluie | paraplui, parrapluie, parapluis
-Haut de vêtement boutonné sur le devant | chemise | chemize, chemmise, chemisse
+Vêtement à col généralement boutonné sur le devant | chemise | chemize, chemmise, chemisse
 Vêtement qu’on enfile par-dessus les autres pour sortir quand il fait froid | manteau | menteau, mantau, mantteau
 Pièce qu’on coud sur un vêtement et qu’on passe dans une fente pour le fermer | bouton | boutton, boutont, bouttonn
 Vêtement ample d’une seule pièce avec des bretelles et un pantalon | salopette | sallopette, salopete, saloppette
@@ -3516,24 +3516,24 @@ Agrume orange dont les quartiers se détachent facilement | clémentine | cléma
 Fruit du poirier | poire | poirre, poir, poireu
 Légume vert allongé généralement consommé cru en salade | concombre | conconbre, concommbre, comcombre
 Légume à peau généralement violette et brillante | aubergine | auberjine, auberginne, aubergeine
-Légume à bulbe blanc dont les tiges vertes sont surmontées de feuilles fines | fenouil | fenouille, fenouïl, fennouil
+Légume au goût anisé, à base blanche renflée et aux feuilles finement découpées | fenouil | fenouille, fenouïl, fennouil
 Mélange de fruits et de sucre que l’on fait cuire pour le conserver en pot | confiture | confitture, confiturre, konfiture
 Fine couche extérieure que l’on retire d’un agrume pour son arôme | zeste | zesste, zèste, zesteu
 Liquide épais et sucré fabriqué par les abeilles | miel | mielle, mïel, mièl
 Galette fine cuite à la poêle et que l’on peut garnir de sucre | crêpe | crépe, crèpe, crêppe
 Pain long et mince à la croûte dorée | baguette | baguète, baguete, bagguette
-Préparation sucrée de fruits cuits et réduits en morceaux fondants | compote | conpote, compotte, compaute
+Préparation à base de fruits cuits jusqu’à ce qu’ils soient tendres | compote | conpote, compotte, compaute
 Petit gâteau moelleux dont le moule rappelle une coquille | madeleine | madeleinne, madelaine, maddeleine
 Pâtisserie en demi-lune dont le feuilletage renferme souvent des pommes | chausson | chauson, chauçon, chaussonn
 Fromage italien à pâte filée souvent servi avec des tomates | mozzarella | mozarella, mozzarela, moszarella
-Graine jaune que l’on peut faire éclater pour la manger | maïs | maïss, maîs, mayïs
+Céréale dont certaines variétés donnent du pop-corn | maïs | maïss, maîs, mayïs
 Outil à long manche muni de dents pour réunir les feuilles mortes | râteau | râteu, ratteau, râtaud
 Instrument à deux lames pour couper les petites branches | sécateur | sécatteur, séquateur, sécateure
 Arbuste cultivé pour ses roses | rosier | rozier, rosié, rossier
 Grand arbre qui produit des glands | chêne | chaine, chène, chéne
 Arbre au tronc souvent blanc qui porte de petites feuilles triangulaires | bouleau | bouleaud, boulleau, boulaut
 Arbre souvent planté pour les fleurs parfumées que l’on prépare en tisane | tilleul | tileul, tilleule, tilheul
-Arbre dont les branches retombantes caractérisent la variété dite pleureuse | saule | saulle, saul, saulhe
+Arbre qui pousse souvent au bord de l’eau et dont une espèce est dite pleureuse | saule | saulle, saul, saulhe
 Petit végétal à feuilles piquantes et à tiges couvertes de poils urticants | ortie | hortie, orttie, ortiee
 Plante de sous-bois aux longues feuilles découpées | fougère | fougére, foujère, fouggère
 Fruit rouge dont les petits grains sont visibles à la surface | fraise | fraize, fraisse, fraizee
@@ -3553,10 +3553,10 @@ Ancien moyen de transport qui pouvait être tiré par des chevaux et transporter
 Siège que l’on suspend pour se balancer | balançoire | balancoire, ballançoire, balançoirre
 Véhicule à deux roues que l’on fait avancer en pédalant | bicyclette | biclycette, bicyclete, biciklette
 Planche à guidon montée sur deux roues qui avance à l’aide d’un pied ou d’un moteur | trottinette | trotinnette, trotinette, trottinete
-Véhicule à panneaux solaires qu’on envoie en orbite autour de la Terre | satellite | satelite, sattellite, satelitte
+Appareil qu’on place en orbite autour de la Terre pour observer sa surface ou relayer des communications | satellite | satelite, sattellite, satelitte
 Document officiel qui permet de prouver son identité lors d’un voyage à l’étranger | passeport | paseport, passepor, passepport
 Sac rectangulaire rigide ou souple conçu pour transporter des affaires en voyage | valise | vallise, valize, valisse
-Tarif qu’on paie pour pouvoir continuer sur certaines autoroutes | péage | péaje, peage, péagge
+Somme que l’on verse pour emprunter certaines autoroutes | péage | péaje, peage, péagge
 Femme chargée notamment d’accueillir les passagers à bord d’un avion | hôtesse | hotesse, hôtese, ôtesse
 Lieu où les avions décollent et atterrissent | aéroport | aéréport, aéreport, aèroport
 Espace naturel à la surface duquel croissent principalement des herbes | prairie | prairrie, prérie, prairi
@@ -3573,7 +3573,7 @@ Appuyer plusieurs fois sur une pâte pour lui donner une texture souple | pétri
 Débarrasser un légume de sa peau | éplucher | épplucher, épluché, épluchher
 Cuire longuement une préparation à feu doux | mijoter | mijotter, mijauter, mijoté
 Ajouter une fine couche de poudre sur un plat | saupoudrer | soupoudrer, saupoudré, saupoudrerre
-Se déplacer sans soulever les pieds comme sur une plaque de verglas | glisser | gliser, glisez, glisserr
+Se déplacer d’un mouvement continu sur une surface lisse | glisser | gliser, glisez, glisserr
 Augmenter la taille d’une image ou d’un texte | agrandir | aggrandir, agrandire, agranddir
 Donner de nouveau sa forme à un objet tordu | redresser | redreser, redrésser, redressé
 Fermer en utilisant une clé | verrouiller | verouiller, verrouier, vérouiller
@@ -3582,18 +3582,18 @@ Siège sans dossier ni accoudoirs | tabouret | tabourret, tabbouret, tabourett
 Qui reste ferme et ne change pas facilement de forme | rigide | rijide, riggide, rigidde
 Qui brille comme une surface polie | luisant | luizant, luissant, luisent
 Qui se casse facilement | fragile | frajile, fraggile, fragille
-Qui contient beaucoup d’eau sous forme de vapeur ou de gouttelettes | humide | umide, hummide, humidde
+Qui contient un peu d’eau ou est légèrement mouillé | humide | umide, hummide, humidde
 Qui présente de petites bosses au toucher | rugueux | rugueu, ruggeux, rugeux
 Qui possède une souplesse lui permettant de reprendre sa forme après étirement | élastique | élastik, élasttique, élasticque
 Qui aime découvrir des choses nouvelles | curieux | curieus, currieux, curieu
 Qui sait attendre avec calme | patient | passient, patiant, patien
 Sentiment de satisfaction pour une réussite personnelle | fierté | fiertée, fièrté, fiereté
-Plaisir que procure une chose inattendue | surprise | surprize, surpprise, surprisse
+Réaction à une chose inattendue | surprise | surprize, surpprise, surprisse
 Impression que le temps passe lentement faute d’occupation intéressante | ennui | ennuit, ennnui, annui
 Envie de continuer une activité avec plaisir et énergie | enthousiasme | enthousiassme, entousiasme, enthousiasmme
 Bruit produit en frappant des mains pour saluer une prestation | applaudissement | aplaudissement, applaudisement, applaudissment
 Son de deux ou plusieurs notes jouées ensemble | accord | acord, acordd, accor
-Petit bâton souple qui permet de faire vibrer les cordes d’un violon | archet | arché, archêt, archèt
+Baguette garnie de crins que l’on frotte sur les cordes d’un violon | archet | arché, archêt, archèt
 Appareil qui donne le tempo en produisant des battements réguliers | métronome | métronnome, métronomme, métrronome
 Texte musical où les notes sont écrites sur une portée | partition | partission, partision, parttition
 Groupe de chanteurs qui interprètent des morceaux ensemble | chorale | corrale, chorrale, chaurale

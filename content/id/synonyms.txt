@@ -21,7 +21,7 @@ angkuh, congkak, sombong
 anjuran, saran
 ambruk, roboh, runtuh
 aneka, beragam
-apik, rapi
+rapi, teratur
 area, daerah, wilayah
 arif, bijak, bijaksana
 arti, makna
@@ -33,7 +33,7 @@ ayah, bapak
 alinea, paragraf
 bagus, elok, indah
 bahagia, gembira, senang
-aroma, bau, semerbak
+aroma, bau
 bak, laksana, seperti
 bakal, calon
 bakat, talenta
@@ -76,8 +76,8 @@ cekatan, gesit, tangkas
 cemas, gelisah, khawatir
 cepat, lekas, segera
 cerdas, pandai, pintar
-ceria, riang
-ceruk, relung
+cakrawala, horizon
+ceruk, lekuk
 catur, empat
 cocok, sesuai
 contoh, misal
@@ -108,7 +108,7 @@ ember, timba
 empuk, lunak
 erat, akrab, karib
 evakuasi, pengungsian
-final, terakhir
+pamungkas, terakhir
 fragmen, penggalan, potongan
 fisik, jasmani
 frekuensi, kekerapan
@@ -121,7 +121,7 @@ gratis, cuma-cuma
 getol, giat
 gincu, lipstik
 goyah, limbung
-gubahan, aransemen
+gubahan musik, aransemen
 guna, faedah, manfaat
 gurau, kelakar
 habis, tandas, ludes
@@ -131,7 +131,7 @@ halaman, pekarangan
 halang, rintang
 halus, lembut
 hampa, kosong
-andal, tepercaya
+andal, dapat diandalkan
 himpun, kumpulkan
 harum, wangi
 haus, dahaga

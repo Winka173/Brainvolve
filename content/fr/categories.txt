@@ -3,7 +3,7 @@ un légume-feuille | la laitue | la betterave, le navet, le radis
 une légumineuse | la lentille | le millet, le maïs, le riz
 une herbe aromatique | le basilic | la tulipe, la jonquille, le glaïeul
 un fromage à pâte persillée | le roquefort | le gouda, la mozzarella, le cantal
-une pâte alimentaire | la penne | le croûton, le chausson, la gaufre
+un type de pâtes alimentaires | les pennes | les croûtons, les chaussons, les gaufres
 un poisson d’eau douce | la truite | la sardine, le hareng, l’anchois
 un coquillage à deux valves | la moule | la crevette, le homard, le tourteau
 une boisson qui se prépare par infusion | la tisane | le jus d’orange, le lait, l’eau gazeuse
@@ -32,17 +32,17 @@ un instrument à cordes frottées | le violoncelle | la guitare, la harpe, la ma
 un instrument à anche | la clarinette | la flûte traversière, la trompette, le triangle
 un instrument à clavier | le clavecin | le cor, la contrebasse, le trombone
 une percussion munie de cymbalettes | le tambourin | le xylophone, le djembé, les maracas
-une voix aiguë de femme | le soprano | le baryton, la basse, le ténor
+le registre le plus aigu des voix féminines | le soprano | le baryton, la basse, le ténor
 un matériel d’enregistrement du son | le microphone | le pupitre, le métronome, le diapason
 une danse à trois temps | la valse | le tango, la samba, le cha-cha-cha
 une personne qui dirige un orchestre | le chef d’orchestre | le luthier, le machiniste, le costumier
-un texte destiné à être chanté dans un opéra | le livret | l’index, la préface, le sommaire
+le texte d’un opéra | le livret | l’index, la préface, le sommaire
 un signe de silence en musique | le soupir | la blanche, la croche, la ronde
 un sport de raquette pratiqué avec un volant | le badminton | le tennis, le squash, le ping-pong
 un sport collectif de ballon joué dans l’eau | le water-polo | le volley-ball, le rugby, le basket-ball
 une nage | la brasse | le slalom, le sprint, le dribble
 un agrès de gymnastique | la poutre | le portique de départ, le panier, le filet de but
-un accessoire pour plonger sous l’eau | le tuba | les bâtons de marche, les coudières, le brassard réfléchissant
+un accessoire pour respirer en nageant le visage dans l’eau | le tuba | les bâtons de marche, les coudières, le brassard réfléchissant
 une surface de jeu de tennis | la terre battue | le gravier de ballast, la moquette de salon, le sable mouvant
 une donnée mesurée à l’arrivée d’un sprint | le temps de course | la pointure, le tour de taille, le volume pulmonaire
 un équipement de cycliste | le cuissard | les gants de four, le kimono de judo, les palmes
@@ -66,7 +66,7 @@ un équipement qui règle le passage aux carrefours | le feu tricolore | la born
 une voie réservée aux vélos | la piste cyclable | la piste de ski, la voie ferrée, la piste d’atterrissage
 une pièce qui freine une roue de vélo | le patin de frein | la selle, la sonnette, le porte-bidon
 un document qui permet de voyager en train | le billet | la carte de cantine, le bon de livraison, le carnet de santé
-un bagage rigide pour les vêtements | la valise à coque | le filet à provisions, le panier à linge, la trousse souple
+un bagage rigide pour les vêtements | la valise rigide | le filet à provisions, le panier à linge, la trousse souple
 un terminal pour les passagers d’un ferry | la gare maritime | la gare routière, la gare de triage, la station de métro
 un métal | le cuivre | le granite, l’argile, le sable
 une roche volcanique | le basalte | le gypse, la craie, le grès
@@ -84,7 +84,7 @@ un adjectif de couleur | violet | tiède, vaste, souple
 un nom de sentiment agréable | le soulagement | la crainte, le regret, le dégoût
 un nom lié au toucher | la douceur | la lueur, le tintement, le parfum
 un verbe exprimant un déplacement à pied | trottiner | flotter, naviguer, planer
-un mot contenant la lettre œ | le cœur | le beurre, le feu, le bleu
+un mot contenant la ligature œ | le cœur | le beurre, le feu, le bleu
 un nombre ordinal | quatrième | quatre, quarante, quatre-vingts
 un pronom personnel | nous | demain, entre, selon
 une préposition | chez | bientôt, presque, parfois

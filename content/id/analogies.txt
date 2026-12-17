@@ -17,7 +17,7 @@ buku : perpustakaan :: lukisan : ? | galeri seni | garasi, kamar mandi, stasiun 
 masinis : kereta :: nakhoda : ? | kapal | bus, pesawat, becak
 pilot : kokpit :: penyiar radio : ? | studio siaran | ruang ganti, ruang jahit, gudang beras
 apoteker : apotek :: montir : ? | bengkel | toko bunga, kebun teh, studio musik
-padi : sawah :: bandeng budidaya : ? | tambak | padang rumput, kandang, kebun
+padi : sawah :: bandeng yang dibudidayakan : ? | tambak | padang rumput, kandang, kebun
 merpati : piyik :: penyu : ? | tukik | berudu, jentik, belatung
 katak : berudu :: nyamuk : ? | jentik | piyik, pedet, tukik
 domba : wol :: ulat sutra : ? | sutra | rami, rotan, kapas
@@ -25,13 +25,13 @@ sapi : melenguh :: kuda : ? | meringkik | berkokok, mencicit, mengembik
 kucing : mengeong :: anjing : ? | menggonggong | berdecit, berkotek, menguak
 ikan : insang :: lumba-lumba : ? | paru-paru | tanduk, cangkang, antena
 burung : bulu :: ikan mas : ? | sisik | rambut, surai, tanduk
-itik : berenang :: ular : ? | melata | melompat, terbang, mengepak
+itik : berenang :: ular : ? | melata | terbang, mengepak, berderap
 lebah madu : madu :: ayam petelur : ? | telur | gula, tepung, garam
-sarang rangrang : daun :: sarang laba-laba : ? | benang sutra | kepingan batu, bulu domba, kulit jagung
+sarang semut rangrang : daun :: jaring laba-laba : ? | benang sutra | kepingan batu, bulu domba, kulit jagung
 kelapa : sabut :: jagung : ? | kelobot | duri, kelopak, sisik
 singkong : tape :: kedelai : ? | tempe | dodol durian, keripik pisang, manisan pala
 nira aren : gula aren :: daging kelapa : ? | santan | cuka, garam, tepung beras
-padi : beras :: gandum : ? | terigu | tapioka, pati jagung, tepung ketan
+gandum : terigu :: singkong : ? | tapioka | pati jagung, tepung ketan, tepung hunkwe
 ragi roti : adonan roti :: ragi tape : ? | ketan kukus | sambal matang, kerupuk goreng, es serut
 ketupat : daun kelapa muda :: lemper : ? | daun pisang | daun bayam, daun bawang, daun seledri
 selai nanas : nanas :: keripik pisang : ? | pisang | bengkuang, stroberi, pepaya
@@ -41,17 +41,17 @@ merebus : air mendidih :: menggoreng : ? | minyak panas | pasir kering, cuka din
 madu : manis :: jeruk nipis : ? | asam | gurih, asin, pedas
 bawang putih : siung :: petai : ? | papan | tangkai, rumpun, sisir
 pisang : sisir :: anggur : ? | tandan | keping, helai, batang
-buku : sampul :: ponsel : ? | pelindung ponsel | pulsa, nada dering, kartu memori
+buku : sampul :: bantal : ? | sarung bantal | pegas, kelambu, kaki ranjang
 surat : amplop :: kartu bank : ? | dompet | bantal, loyang, keset
 jari : cincin :: pergelangan tangan : ? | gelang | anting, bros, kalung
 telinga : mendengar :: hidung : ? | mencium | meraba, melihat, mengecap
 lidah : rasa :: mata : ? | warna | aroma, gema, tekstur
-bahu : persendian lengan :: panggul : ? | persendian tungkai | tulang telapak, persendian jari, persendian rahang
+siku : persendian lengan :: lutut : ? | persendian tungkai | persendian jari, persendian rahang, persendian leher
 siku : lengan :: lutut : ? | kaki | pipi, dada, leher
 helm : kepala :: celemek : ? | bagian depan badan | mata, telinga, tumit
 pijakan : tangga :: roda : ? | gerobak | topi, selimut, tirai
 kunci : gembok :: kata sandi : ? | akun | ember, sikat, cermin
-gagang : memegang :: roda : ? | menggelinding | melipat, menguap, menyala
+gagang pintu : digenggam :: pedal sepeda : ? | dikayuh | dilipat, ditiup, digantung
 pintu berayun : engsel :: laci geser : ? | rel | talang, antena, rantai
 kursi : duduk :: ranjang : ? | berbaring | menyulam, menyapu, menanak
 rak buku : buku :: rak sepatu : ? | sepatu | jam dinding, piring, gelas
@@ -88,7 +88,7 @@ bunga mekar : kuncup :: kupu-kupu dewasa : ? | kepompong | sisik, bulu, paruh
 fajar : pagi :: senja : ? | petang | siang, tengah malam, tengah hari
 detik : menit :: menit : ? | jam | tanggal, bulan, tahun
 hari : minggu :: bulan : ? | tahun | dasawarsa, abad, milenium
-tiga : segitiga :: lima : ? | segilima | lingkaran, persegi, segienam
+tiga : segitiga :: lima : ? | segi lima | lingkaran, persegi, segi enam
 persegi : empat sudut :: kubus : ? | delapan titik sudut | tiga titik sudut, lima titik sudut, dua titik sudut
 meter : panjang :: liter : ? | volume | waktu, suhu, gaya
 dwi : dua :: tri : ? | tiga | satu, empat, lima
@@ -104,7 +104,7 @@ kabut : jarak pandang berkurang :: gerimis : ? | jalanan menjadi basah | kaca me
 cair : membeku :: padat : ? | mencair | berembun, melarut, mengental
 fotosintesis : cahaya :: kincir angin : ? | angin | tanah, pupuk, akar
 uap air pada kaca dingin : mengembun :: kapur barus di dalam lemari : ? | menyublim | mendidih, mengendap, mengkristal
-bola basket : ring :: sepak bola : ? | gawang | net bulu tangkis, garis finis, jalur lari
+bola basket : keranjang :: bola sepak : ? | gawang | net bulu tangkis, garis finis, jalur lari
 bulu tangkis : kok :: tenis meja : ? | bola pingpong | bola basket, simpai, pelampung
 boling : pin :: bulu tangkis : ? | kok | papan selancar, sarung tangan, peluit
 lomba lari : garis finis :: lompat jauh : ? | bak pasir | gawang, papan pantul, tali net

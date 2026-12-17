@@ -39,7 +39,7 @@ Kawasan yang ditanda untuk permainan seperti badminton | gelanggang | pekarangan
 Orang yang memastikan peraturan dipatuhi semasa pertandingan | pengadil | jurulatih, penaja, penyokong
 Orang yang melatih pemain atau pasukan sukan | jurulatih | penjaga stor, pelari, jurugambar
 Pemain yang bertugas menghalang bola daripada masuk ke gol | penjaga gol | penyerang, pengadil, penyokong
-Objek ringan berbulu atau bersayap plastik yang dipukul dalam permainan badminton | bulu tangkis | bola boling, cakera, bola pingpong
+Objek ringan yang diperbuat daripada bulu atau bahan sintetik yang dipukul dalam permainan badminton | bulu tangkis | bola boling, cakera, bola pingpong
 Alat berjejaring dan bertangkai yang digunakan untuk memukul bola tenis | raket | bet, kayu hoki, sarung tangan
 Orang yang memeriksa dan membaiki kerosakan enjin | mekanik | juruwang, penyunting, tukang jahit
 Orang yang menerima bayaran daripada pelanggan di kaunter | juruwang | pembekal, pemandu, penjilid
@@ -72,7 +72,7 @@ Meramas adunan dengan tangan sehingga sebati dan licin | menguli | menebar, menj
 Memasak bahan berperisa dalam sedikit minyak sebelum dimasukkan bahan lain | menumis | menjerang, mengukus, merebus
 Memasak makanan dengan haba daripada wap air | mengukus | menyalai, menumis, menggoreng
 Memasak bahan di dalam air yang mendidih | merebus | memanggang, mengukus, menggoreng
-Memasak perlahan-lahan sehingga cecair menggelegak kecil | mereneh | menggaul, mencanai, mengisar
+Memasak perlahan-lahan dengan api kecil sehingga timbul gelembung kecil | mereneh | menggaul, mencanai, mengisar
 Membuang kulit luar buah yang boleh ditanggalkan | mengupas | merincih, meraut, menguli
 Memisahkan sekam daripada beras dengan melambungkannya di atas nyiru | menampi | menyukat, mengukus, menumbuk
 Menapis bahan kering melalui ayak supaya bahagian kasar tertinggal | mengayak | menyiram, menjerang, menyimpul

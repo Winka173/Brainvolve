@@ -11,14 +11,14 @@ Kuih yang dibungkus dengan daun pisang sebelum dikukus | lepat pisang | kuih ker
 Minuman panas | teh tarik | air batu campur, jeli kelapa, aiskrim
 Bijirin | gandum | kuaci, badam, gajus
 Ikan air tawar | patin | tongkol, tenggiri, kembung
-Hidupan laut bercangkerang dua | kupang | sotong, kurita, udang
+Hidupan laut bercangkerang dua | kupang | sotong, obor-obor, udang
 Burung yang tidak boleh terbang | burung unta | merpati, pipit, helang
 Mamalia yang boleh terbang | kelawar | layang-layang, merbah, enggang
 Reptilia | biawak | tenggiling, tikus, kodok
 Amfibia | salamander | tokek, cicak, ular
 Serangga yang menghasilkan madu | lebah | pepatung, belalang, rama-rama
 Haiwan berkaki lapan | labah-labah | cengkerik, semut, lipas
-Haiwan tanpa kaki | lintah | lipan, ulat beluncas, kalajengking
+Haiwan tanpa kaki | lintah | lipan, belalang, kalajengking
 Kucing besar liar | harimau | musang, anjing hutan, serigala
 Mamalia laut | dugong | jerung, pari, penyu
 Haiwan yang membawa anak dalam kantung | kanggaru | zirafah, zebra, badak
@@ -27,8 +27,8 @@ Organ deria penglihatan | mata | lidah, kulit, telinga
 Sendi di lengan | siku | lutut, buku lali, rahang
 Bahagian tumbuhan yang menyerap air dari tanah | akar | kelopak, bunga, buah
 Jenis buluh | buluh betung | pokok getah, pokok rambutan, pokok jambu
-Bunga yang tumbuh di permukaan kolam | teratai | bunga raya, bunga melur, bunga kenanga
-Buah berkulit duri tajam | durian | rambai, mata kucing, duku
+Tumbuhan berbunga yang hidup di kolam | teratai | bunga raya, bunga melur, bunga kenanga
+Buah yang kulitnya berduri tajam | durian | rambai, mata kucing, duku
 Pokok yang menghasilkan lateks komersial | pokok getah | pokok durian, pokok manggis, pokok rambutan
 Bentuk muka bumi pinggir laut | tanjung | kawah gunung berapi, bukit pasir gurun, lembah sungai pedalaman
 Aliran air semula jadi | sungai | kolam, tasik, telaga
@@ -58,7 +58,7 @@ Sukan yang menggunakan kayu melengkung untuk menguis bola | hoki padang | bola t
 Sukan air | terjun papan anjal | berbasikal, memanah, boling
 Acara larian pecut | 100 meter | lontar peluru, rejam lembing, lompat kijang
 Permainan tradisional dengan lubang dan buah kecil | congkak | galah panjang, gasing, sepak raga
-Permainan dengan buah raja dan permaisuri | catur | dam, congkak, batu seremban
+Permainan dengan buah raja dan menteri | catur | dam, congkak, batu seremban
 Permainan tradisional yang diterbangkan dengan tali | wau | gasing, congkak, batu seremban
 Kenderaan di atas landasan | kereta api | teksi, bas, motosikal
 Kenderaan air tanpa enjin | sampan dayung | feri bermotor, bot tunda, kapal kontena
@@ -81,7 +81,7 @@ Alat untuk mencabut paku | tukul kuku kambing | gergaji, berus cat, sepana
 Alat pengukur suhu | termometer | jam randik, neraca, kompas
 Alat yang menunjukkan arah utara | kompas | kanta, mikroskop, kalkulator
 Alat yang digunakan untuk melihat sel | mikroskop | teleskop, barometer, pembesar suara
-Peralatan untuk memasak nasi secara automatik | periuk nasi | penapis teh, teko, jug
+Peralatan untuk memasak nasi secara automatik | periuk nasi elektrik | penapis teh, teko, jag
 Peralatan untuk menyejukbekukan makanan | peti sejuk beku | ketuhar, pembakar roti, pengisar
 Benda untuk alas kepala ketika tidur | bantal | besen, baldi, bakul
 Pakaian yang disarung pada kaki | stoking | tali pinggang, topi, sarung tangan
@@ -91,7 +91,7 @@ Pakaian berlipat yang menutup kepala dalam busana Melayu | tengkolok | kain samp
 Barang kemas pada cuping telinga | anting-anting | gelang, cincin, tali pinggang
 Alat untuk melekatkan butang dengan benang | jarum | pembaris, pemadam, pengokot
 Bahan untuk menulis pada papan hitam | kapur | krayon, cat minyak, dakwat pen
-Bekalan untuk melekatkan kertas | gam | pembaris, pen penanda, pemadam
+Bahan untuk melekatkan kertas | gam | pembaris, pen penanda, pemadam
 Tanda untuk mengakhiri soalan | tanda soal | tanda seru, tanda kurung, tanda hubung
 Kata ganti nama diri pertama | saya | awak, dia, mereka
 Kata sendi nama | daripada | sebelah, bawah, selari

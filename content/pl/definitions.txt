@@ -13,7 +13,7 @@ Rząd drewnianych lub metalowych prętów chroniący przed upadkiem ze schodów 
 Naczynie na kostkę masła podawaną do posiłku. | maselniczka | solniczka, kompotierka, waza
 Miękka warstwa wyściełająca wnętrze płaszcza. | podszewka | lamówka, kieszeń, klapa
 Część ołówka pozostawiająca na papierze ślad podczas pisania. | grafit | lakier, obsadka, skuwka
-Ukształtowana przez wodę lub wiatr wyniosłość usypana z piasku. | wydma | urwisko, kotlina, mielizna
+Wzniesienie z piasku usypanego przez wiatr. | wydma | urwisko, kotlina, mielizna
 Miejsce w kinie lub teatrze wydzielone na pozostawienie okryć. | szatnia | scena, foyer, widownia
 Stopniowa zmiana barwy nieba przed wschodem słońca. | świt | zmierzch, północ, południe
 Nieckowate zagłębienie otoczone ze wszystkich stron wyższym terenem. | kotlina | dolina, płaskowyż, skarpa
@@ -21,28 +21,28 @@ Część lądu wysunięta w wodę i połączona z lądem po jednej stronie. | p�
 Osoba zajmująca się naprawą i dorabianiem obuwia. | szewc | kaletnik, cieśla, jubiler
 Podłużna część krosna przenosząca nić wątku między nitkami osnowy. | czółenko | dłuto, kołek, naparstek
 Metalowa końcówka na palec chroniąca go przy ręcznym szyciu. | naparstek | pierścionek, klamra, nasadka
-Wgłębienie w powierzchni gruntu wypełnione wodą po deszczu. | kałuża | strumień, źródło, potok
+Niewielkie skupisko wody stojącej na ziemi, zwykle po deszczu. | kałuża | strumień, źródło, potok
 Element ubrania zakrywający głowę i przyszyty przy szyi. | kaptur | beret, komin, opaska
 Nawijana osłona okna opuszczana z wałka zamocowanego nad szybą. | roleta | żaluzja, firanka, moskitiera
-Drobna siatka montowana w oknie by owady nie wlatywały do środka. | moskitiera | okiennica, żaluzja, szyba
+Drobna siatka montowana w oknie, by owady nie wlatywały do środka. | moskitiera | okiennica, żaluzja, szyba
 Narzędzie z metalową szczęką do przecinania cienkich żywych pędów. | sekator | kosa, grabie, motyka
 Mały zamykany woreczek do przechowywania drobiazgów lub porcji produktu. | saszetka | świecznik, dyfuzor, podkładka
 Przyrząd optyczny służący do obserwacji odległych obiektów astronomicznych. | teleskop | peryskop, termometr, barometr
-Rysunek przedstawiający uproszczony rozkład pomieszczeń na piętrze. | plan | panorama, portret, pejzaż
-Miejsce gdzie rzeka wpada do morza lub innej rzeki. | ujście | dorzecze, źródło, zakole
+Rysunek przedstawiający rozkład pomieszczeń na piętrze. | plan | panorama, portret, pejzaż
+Miejsce, gdzie rzeka wpada do morza lub innej rzeki. | ujście | dorzecze, źródło, zakole
 Płytkie miejsce pozwalające przejść lub przejechać przez rzekę. | bród | próg, wodospad, zakole
-Pionowy kanał którym dym z paleniska wydostaje się ponad dach. | komin | okap, piecyk, rynna
+Pionowy kanał, którym dym z paleniska wydostaje się ponad dach. | komin | okap, piecyk, rynna
 Naczynie z otworami w dnie do odlewania wody z ugotowanego makaronu. | durszlak | miska, rondel, dzbanek
 Płytkie naczynie podstawiane pod filiżankę. | spodek | talerz, brytfanna, taca
 Miejsce przy brzegu urządzone do cumowania małych łodzi. | przystań | latarnia, żuraw, mierzeja
 Część mapy zawierająca objaśnienia użytych na niej symboli. | legenda | tytuł, skala, przypis
-Osoba która kształtuje glinę i wypala z niej naczynia. | garncarz | murarz, dekarz, piekarz
+Osoba, która kształtuje glinę i wypala z niej naczynia. | garncarz | murarz, dekarz, piekarz
 Ręcznie obracany przyrząd do mielenia ziaren pieprzu. | młynek | moździerz, wyciskacz, sokowirówka
 Niska ścianka wzdłuż dachu zasłaniająca jego krawędź. | attyka | rynna, przypora, parapet
 Mały otwór w drzwiach pozwalający zobaczyć osobę na korytarzu. | wizjer | zasuwka, świetlik, dzwonek
 Narzędzie z długim trzonkiem i szeroką płaską częścią do przenoszenia ziemi lub śniegu. | łopata | tarka, sekator, forma
-Naczynie z pokrywką i uchem w którym zwykle zaparza się kilka filiżanek herbaty. | imbryk | mlecznik, dzban, kufel
-Zamykany schowek w meblu wysuwany do przodu na prowadnicach. | szuflada | półka, szafa, skrytka
+Naczynie z pokrywką i uchem, w którym zwykle zaparza się kilka filiżanek herbaty. | imbryk | mlecznik, dzban, kufel
+Wysuwany pojemnik wbudowany w mebel. | szuflada | półka, szafa, skrytka
 Przyrząd z ruchomymi ramionami do kreślenia okręgów. | cyrkiel | ekierka, linijka, kątownik
 Pozioma belka umieszczona bezpośrednio nad otworem drzwiowym i podtrzymująca ścianę nad nim. | nadproże | podokiennik, próg, cokół
 Otwór w suficie przepuszczający światło dzienne z góry. | świetlik | nawiewnik, wentylator, reflektor
@@ -53,40 +53,40 @@ Warstwa ziemi z gęstą siecią korzeni traw. | darń | kompost, glina, muł
 Młoda roślina przygotowana do posadzenia w innym miejscu. | sadzonka | szypułka, płatek, pąk
 Oświetlony punkt na wybrzeżu ułatwiający statkom ustalenie położenia nocą. | latarnia | boja, trap, reda
 Wąska deska mocowana u dołu ściany na styku z podłogą. | listwa | klepka, futryna, parapet
-Miejsce postoju dla statków osłonięte od fal i wiatru. | port | dok, stocznia, falochron
-Miejsce na drodze gdzie można zawrócić autobusem bez cofania. | pętla | zatoka, wiata, kładka
-Przedmiot zawieszony przy drzwiach którym stuka się zamiast naciskać dzwonek. | kołatka | klamka, wizjer, zasuwka
+Miejsce przy brzegu wyposażone w nabrzeża oraz urządzenia do obsługi statków i przeładunku towarów. | port | dok, stocznia, falochron
+Miejsce na drodze, gdzie można zawrócić autobusem bez cofania. | pętla | zatoka, wiata, kładka
+Przedmiot zawieszony przy drzwiach, którym stuka się zamiast naciskać dzwonek. | kołatka | klamka, wizjer, zasuwka
 Kuchenne narzędzie z główką na trzonku do rozbijania kotletów. | tłuczek | wałek, trzepaczka, ostrzałka
-Ogród w którym przeważają drzewa owocowe. | sad | szkółka, łąka, pastwisko
+Ogród, w którym przeważają drzewa owocowe. | sad | szkółka, łąka, pastwisko
 Mały zaokrąglony pagórek usypany przez kreta. | kopiec | koleina, bruzda, garb
 Dopasowane ochronne etui na okulary lub instrument. | futerał | kołczan, koszyk, kredens
 Miękkie posłanie zawieszone z obu końców nad ziemią. | hamak | leżak, materac, śpiwór
-Wyznaczony fragment jezdni na którym piesi mogą przechodzić na drugą stronę. | przejście | wysepka, podjazd, rampa
-Sypka substancja dostarczana przez kwiaty i przenoszona między nimi przez owady. | pyłek | nektar, żywica, wata
+Wyznaczony fragment jezdni, na którym piesi mogą przechodzić na drugą stronę. | przejście | wysepka, podjazd, rampa
+Sypka substancja wytwarzana przez kwiaty i przenoszona między nimi przez owady. | pyłek | nektar, żywica, wata
 Położona pod powierzchnią ziemi część organizmu grzyba zbudowana z gęstej sieci strzępek. | grzybnia | okrywa, kłącze, plecha
 Twarda zewnętrzna warstwa okrywająca pień drzewa. | kora | miazga, rdzeń, łyko
 Zagłębienie w łbie wkrętu do osadzenia końcówki wkrętaka. | gniazdo | gwint, trzpień, nakrętka
-Poziomy pręt w szafie na którym zawiesza się wieszaki z ubraniami. | drążek | rant, zawias, rygiel
+Poziomy pręt w szafie, na którym zawiesza się wieszaki z ubraniami. | drążek | rant, zawias, rygiel
 Konstrukcja wsparta na słupach osłaniająca przystanek przed deszczem. | wiata | peron, budka, zajezdnia
-Ozdobne obrzeże wykonane przez stolarza wokół obrazu. | rama | blejtram, passepartout, podobrazie
-Oszklone pomieszczenie ogrodowe w którym uprawia się rośliny ciepłolubne. | szklarnia | altana, drewutnia, piwnica
+Ozdobne obramowanie obrazu. | rama | blejtram, passepartout, podobrazie
+Oszklone pomieszczenie ogrodowe, w którym uprawia się rośliny ciepłolubne. | szklarnia | altana, drewutnia, piwnica
 Metalowy przyrząd do wyciągania gwoździ przez zaciskanie dwóch zakrzywionych szczęk. | obcęgi | pęseta, klucz, wkrętak
 Zawieszony nad płytą kuchenną sprzęt usuwający parę i zapachy. | okap | opiekacz, toster, czajnik
-Urządzenie do pieczenia potraw bezpośrednio nad żarem. | grill | piekarnik, palnik, ruszt
-Osoba która przygotowuje ozdobne kompozycje z kwiatów. | florysta | ogrodnik, sadownik, zielarz
+Urządzenie do przyrządzania potraw na ruszcie nad żarem. | grill | piekarnik, palnik, ruszt
+Osoba, która przygotowuje ozdobne kompozycje z kwiatów. | florysta | ogrodnik, sadownik, zielarz
 Przyrząd z namagnesowaną igłą wskazujący kierunki świata. | kompas | stoper, sekstant, niwelator
 Rurka doprowadzająca powietrze do ust pływaka patrzącego pod wodę tuż przy powierzchni. | fajka | maska, płetwa, okulary
 Podkładka pod gorący garnek wykonana z połączonych prętów i unosząca dno ponad blatem. | kratka | tacka, mata, pokrywka
 Papierowa osłona okładki książki z zagiętymi skrzydełkami. | obwoluta | wyklejka, zakładka, grzbiet
 Osoba zajmująca się produkcją i naprawą zegarków. | zegarmistrz | grawer, optyk, ślusarz
 Znacznik w książce pomagający wrócić do ostatniej czytanej strony. | zakładka | odsyłacz, paginacja, przypis
-Przyrząd do sprawdzania czy dana powierzchnia jest ustawiona poziomo. | poziomica | pion, suwmiarka, kątomierz
+Przyrząd do sprawdzania, czy dana powierzchnia jest ustawiona poziomo. | poziomica | pion, suwmiarka, kątomierz
 Tkanina o powierzchni z miękkich pętelek używana między innymi na ręczniki. | frotte | jedwab, tiul, batyst
 Wydrążone w ziemi podziemne schronienie zwierzęcia. | nora | barłóg, legowisko, buda
 Niski budynek na narzędzia i zapasy używane w ogrodzie. | szopa | altanka, domek, garaż
-Ręczny przyrząd z ostrzem wsuwanym pod zszywkę by rozgiąć ją i wyjąć z papieru. | rozszywacz | otwieracz, pisak, zszywacz
+Ręczny przyrząd z ostrzem wsuwanym pod zszywkę, by rozgiąć ją i wyjąć z papieru. | rozszywacz | otwieracz, pisak, zszywacz
 Drobna ozdoba na końcu sznurka złożona z luźno zwisających nitek. | chwost | koralik, sprzączka, cekin
-Człowiek obsługujący lokomotywę lub pociąg. | maszynista | konduktor, kontroler, dróżnik
+Osoba prowadząca lokomotywę lub pociąg. | maszynista | konduktor, kontroler, dróżnik
 Drobna ozdoba z otworem służąca do nawlekania na nić. | koralik | zawieszka, broszka, spinka
 Kartonowy pojemnik służący do przechowywania dokumentów w archiwum. | pudło | okładka, obwoluta, kieszonka
 Część pralki zatrzymująca włókna oraz drobne przedmioty przed pompą odpływową. | filtr | bęben, grzałka, programator
@@ -101,10 +101,10 @@ Nagłe drganie gruntu rejestrowane przez sejsmograf. | wstrząs | opad, poryw, w
 Niewielki mebel z kilkoma półkami przeznaczonymi na książki. | biblioteczka | komoda, kredens, kufer
 Urządzenie do utrwalania tekstu lub obrazu z komputera na papierze. | drukarka | skaner, projektor, monitor
 Niewielki owoc leszczyny zamknięty w twardej łupinie. | orzech | żołądź, szyszka, kasztan
-Gładka substancja służąca do natłuszczania skrzypiących części maszyn. | smar | lakier, cement, tynk
+Substancja zmniejszająca tarcie między ruchomymi częściami maszyn. | smar | lakier, cement, tynk
 Wewnętrzny dziedziniec między skrzydłami budynku. | patio | weranda, loggia, balkon
 Potwierdzenie zakupu wydrukowane przez kasę fiskalną. | paragon | etykieta, ulotka, cennik
-Wiązka zbóż ciętych i powiązanych razem po żniwach. | snop | kłos, plewa, zagon
-Pasek przyszyty do spodni ułatwiający przytrzymanie paska w talii. | szlufka | zakładka, lamówka, marszczenie
+Wiązka ściętych źdźbeł zboża. | snop | kłos, plewa, zagon
+Pętelka przyszyta do spodni, przez którą przewleka się pasek. | szlufka | zakładka, lamówka, marszczenie
 Niewielkie pasmo włosów skręcone w spiralę. | loczek | węzeł, supeł, frędzel
 Pas roślinności posadzony gęsto wzdłuż granicy działki. | żywopłot | rabata, grządka, skalniak

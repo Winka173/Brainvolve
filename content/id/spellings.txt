@@ -1,5 +1,5 @@
 Kegiatan atau kesibukan. | aktivitas | aktifitas, aktipitas, aktivtas
-Bahan kimia asal makanan yang diperlukan tubuh dalam jumlah kecil untuk menjaga kesehatan. | vitamin | fitamin, vitamim, vitamain
+Zat gizi yang diperlukan tubuh dalam jumlah kecil untuk menjaga kesehatan. | vitamin | fitamin, vitamim, vitamain
 Cara melihat atau menilai suatu persoalan. | perspektif | persfektif, perpektif, perspekif
 Garis yang melintasi titik pusat lingkaran dan menghubungkan dua titik pada kelilingnya. | diameter | diamater, diemeter, diametar
 Berhasil guna atau dapat mencapai hasil yang diinginkan. | efektif | efektip, epektif, efektiv
@@ -15,7 +15,7 @@ Orang yang melakukan perjalanan untuk berlibur. | wisatawan | wisatwan, wissataw
 Hal yang pernah dialami seseorang. | pengalaman | penggalaman, pengalamaan, pengalamman
 Kemungkinan timbulnya kerugian atau akibat buruk. | risiko | resiko, risko, risikko
 Catatan singkat mengenai jalannya rapat dan hal-hal yang dibicarakan. | notula | notulla, nottula, nothula
-Kedudukan yang menunjuk tanggung jawab seseorang dalam organisasi. | jabatan | jabbatan, jhabatan, jabatann
+Kedudukan yang menunjukkan tanggung jawab seseorang dalam organisasi. | jabatan | jabbatan, jhabatan, jabatann
 Tempat untuk mencoba dan meneliti sesuatu secara ilmiah. | laboratorium | labolatorium, laboratarium, labroratorium
 Alat untuk memainkan musik. | instrumen | intrumen, instrument, instrumenn
 Orang yang pekerjaannya mengambil foto. | fotografer | photografer, fotogrefer, fotograper
@@ -26,14 +26,14 @@ Tempat menarik yang biasa didatangi wisatawan. | objek wisata | obyek wisata, ob
 Unsur yang menyatakan siapa atau apa yang dibicarakan dalam kalimat. | subjek | subyek, subjec, subbjek
 Unsur kalimat yang menerangkan tindakan atau keadaan subjek. | predikat | predickat, predikkat, pridikat
 Ciri atau sifat yang membedakan watak seseorang. | karakter | kharakter, karackter, karakther
-Sesuatu yang memperlihatkan daya tarik dalam sebuah pertunjukan. | atraksi | atraxi, attraksi, atraxsi
+Aksi atau pertunjukan yang menarik perhatian penonton. | atraksi | atraxi, attraksi, atraxsi
 Kata atau rangkaian kata yang dipakai sebagai nama suatu karangan. | judul | jhudul, judull, juddul
 Bangunan besar berisi banyak toko dan tempat makan. | mal | mall, mahl, maall
 Gambar sederhana yang menunjukkan letak atau susunan ruangan. | denah | dennah, dhenah, denahh
 Kegiatan menjelajah atau meneliti tempat untuk memperoleh pengetahuan baru. | eksplorasi | ekplorasi, eskplorasi, explorasi
 Kunjungan singkat ke luar tempat kegiatan yang biasa untuk mengamati sesuatu. | ekskursi | excursi, ekkursi, eskursi
 Perhentian sementara dalam perjalanan sebelum menuju tempat lain. | transit | transitt, transid, tarnsit
-Lokasi datang dan berangkatnya pesawat terbang. | bandar udara | bandra udara, bandhar udara, bandar udhara
+Tempat pesawat terbang lepas landas dan mendarat. | bandar udara | bandra udara, bandhar udara, bandar udhara
 Pemberitahuan yang disampaikan kepada orang banyak. | pengumuman | penggumuman, pengummuman, penummuman
 Surat yang dikirim melalui sarana elektronik. | surel | surrel, shurel, suerel
 Pembicaraan untuk bertukar pikiran tentang suatu topik. | diskusi | diskussy, diskussi, diskusih
@@ -53,28 +53,28 @@ Dokumen yang membuktikan bahwa seseorang telah menyelesaikan pendidikan. | ijaza
 Permintaan resmi yang biasanya disampaikan secara tertulis. | permohonan | pemohonan, permohonann, permohonnan
 Persetujuan untuk melakukan sesuatu. | izin | ijin, izzin, izhin
 Orang yang mempunyai kecakapan tinggi dalam bidang tertentu. | ahli | akhli, ahlii, ahlli
-Berisi campuran air dalam jumlah cukup sehingga terasa agak basah. | lembap | lembab, lempab, lembaap
-Makanan rebus dari beras yang padat karena dibungkus daun pisang. | lontong | lonthong, lonttong, lontonng
+Mengandung sedikit air sehingga terasa agak basah. | lembap | lembab, lempab, lembaap
+Makanan berbentuk padat dari beras yang dibungkus daun pisang lalu direbus. | lontong | lonthong, lonttong, lontonng
 Umbi bertepung yang juga disebut ketela pohon. | singkong | singkkong, singkhong, sinkong
 Penganan dari tepung beras dan santan yang berisi pisang dan dibungkus daun. | nagasari | nagassari, naggasari, naghasari
 Makanan dari tepung yang dimasak dan dikeringkan agar mengembang saat digoreng. | kerupuk | krupuk, kerupok, kerupukk
-Ukuran jumlah panas atau dinginnya suatu benda. | temperatur | tempratur, temperature, temperratur
+Ukuran tingkat panas atau dingin suatu benda. | temperatur | tempratur, temperature, temperratur
 Penganan goreng dari ketan yang bagian luarnya biasanya ditaburi wijen. | onde-onde | ondeonde, onde onde, onnde-onde
 Cairan yang diperoleh dengan memeras daging buah. | sari buah | sari buhah, sarri buah, sari buwah
-Panganan yang dihidangkan untuk dimakan di antara jam makan utama. | kudapan | kuddapan, kudhapan, kudapann
+Penganan yang dihidangkan untuk dimakan di antara jam makan utama. | kudapan | kuddapan, kudhapan, kudapann
 Makanan dari adonan tepung yang biasanya berbentuk untaian panjang. | mi | mie, mii, myi
 Tempat tinggal banyak orang dalam satu bangunan yang dibagi menjadi unit-unit. | apartemen | apartment, apartement, appartemen
 Alat yang menangkap suara agar dapat direkam atau diperkeras. | mikrofon | microphone, mikrophon, mikrofone
 Sayuran berpolong hijau panjang yang sering ditumis. | buncis | bunciss, bunccis, boencis
 Buah beraroma tajam dengan kulit keras berduri dan daging yang lunak. | durian | duren, durrian, dhurian
-Hiasan yang dililitkan pada pergelangan tangan. | gelang | ghelang, gellang, gelangg
+Perhiasan berbentuk lingkaran yang dikenakan pada pergelangan tangan. | gelang | ghelang, gellang, gelangg
 Alas kaki dengan bagian atas yang umumnya terbuka. | sandal | sandall, sandhal, sanndal
 Kain lebar berbentuk tabung yang dikenakan dari pinggang ke bawah. | sarung | sarrung, sarungh, sharung
-Tas berpita bahu yang dipakai di punggung. | ransel | rangsel, ransell, rannsel
+Tas bertali bahu yang dipakai di punggung. | ransel | rangsel, ransell, rannsel
 Kain kedap air untuk menutupi barang atau membuat atap darurat. | terpal | terphal, terrpal, terppal
 Tegak lurus terhadap bidang datar. | vertikal | fertikal, vertickal, verticall
 Sejajar dengan permukaan air yang tenang. | horizontal | horisontal, horrizontal, horijontal
-Arah garis yang menghubungkan dua sudut yang berhadapan pada persegi. | diagonal | diagonnal, dyagonal, diaganal
+Garis yang menghubungkan dua titik sudut yang berhadapan pada persegi. | diagonal | diagonnal, dyagonal, diaganal
 Jangkauan dari bawah ke atas yang dinyatakan dalam satuan panjang. | tinggi | tingi, tingggi, thinggi
 Kemampuan mata untuk melihat. | penglihatan | pengelihatan, penglihatann, pengllihatan
 Benda yang mengitari benda langit lain atau alat buatan yang mengorbit Bumi. | satelit | satellite, sattelit, satelitt
@@ -95,7 +95,7 @@ Bukti pembayaran yang ditandatangani oleh penerima uang. | kuitansi | kwitansi, 
 Daftar tanggal dan hari yang dipakai untuk mengetahui waktu dalam setahun. | kalender | kalendar, kalendder, kalennder
 Benda yang memantulkan bayangan wajah dengan jelas. | cermin | chermin, cerrmin, cerminn
 Alat untuk mengambil foto atau merekam gambar bergerak. | kamera | camera, kammera, kamra
-Bentuk angka yang menunjukkan bagian dari seratus. | persen | percent, persent, perssen
+Satuan untuk menyatakan bagian per seratus. | persen | percent, persent, perssen
 Keterangan tentang keadaan atau peristiwa yang benar-benar terjadi. | fakta | facta, faktha, fackta
 Dasar atau tolok ukur untuk menilai sesuatu. | kriteria | kreteria, kritiria, kriteriya
 Cara teratur yang ditempuh untuk mencapai suatu tujuan. | metode | metoda, methode, mettode

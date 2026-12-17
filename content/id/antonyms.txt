@@ -19,7 +19,7 @@ menyimpan, membuang
 isi, kosongkan
 perbesar, perkecil
 memanjangkan, memendekkan
-mempertebal, menipiskan
+menebalkan, menipiskan
 percepat, perlambat
 kuatkan, lemahkan
 mengeringkan, membasahi
@@ -95,7 +95,7 @@ bising, senyap
 cepat, lambat
 awal, akhir
 dulu, sekarang
-pagi, petang
+terbit, terbenam
 siang, malam
 besok, kemarin
 sudah, belum
@@ -103,9 +103,9 @@ permanen, temporer
 baru, lama
 muda, tua
 modern, kuno
-tulen, palsu
+mayoritas, minoritas
 utuh, remuk
-lestari, punah
+tetap ada, punah
 aktif, pasif
 dinamis, statis
 abstrak, konkret
@@ -126,7 +126,7 @@ jujur, curang
 adil, sewenang-wenang
 baik, buruk
 benar, salah
-berani, penakut
+pemberani, penakut
 kuat, lemah
 tegar, rapuh
 sehat, sakit
@@ -137,11 +137,11 @@ sedih, gembira
 optimis, pesimis
 tenang, gelisah
 yakin, ragu
-santun, bengis
+kompak, tercerai-berai
 rela, terpaksa
 aman, berbahaya
 teratur, kacau
-tertib, semrawut
+terang-terangan, diam-diam
 sukarela, wajib
 setara, timpang
 seragam, beragam

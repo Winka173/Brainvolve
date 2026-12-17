@@ -5,7 +5,7 @@ cereali | orzo | sesamo, lupino, mandorla
 formaggi freschi | stracchino | pecorino stagionato, prosciutto cotto, tonno
 erbe aromatiche | maggiorana | cavolfiore, lattuga, radicchio
 ortaggi a foglia | spinacio | zucca, ravanello, peperone
-pasta lunga | linguine | fusilli, conchiglie, ditalini
+pasta lunga | linguine | orecchiette, conchiglie, ditalini
 ingredienti che fanno lievitare il pane | lievito madre | sale fino, olio, semi di papavero
 dolci al cucchiaio | budino | crostata, cantucci, grissini
 uccelli rapaci diurni | falco | merlo, oca, rondine
@@ -54,7 +54,7 @@ tessuti di origine animale | seta | cotone, lino, canapa
 accessori per tenere su i pantaloni | bretelle | foulard, gemelli, collana
 chiusure per giacche | cerniera lampo | orlo, colletto, polsino
 abiti da indossare per dormire | pigiama | impermeabile, tailleur, tuta da sci
-indumenti da portare in piscina | costume da bagno | cappotto, mantella, jeans
+indumenti da indossare per nuotare in piscina | costume da bagno | cappotto, mantella, jeans
 accessori da portare alle orecchie | orecchini | bracciali, cavigliere, spille
 parti della scarpa sotto il piede a contatto con il suolo | suola | linguetta, plantare, tomaia
 accessori che permettono di vedere sott’acqua | maschera subacquea | visiera da saldatore, mascherina antipolvere, mascherina da notte
@@ -72,20 +72,20 @@ strumenti a corde | violoncello | clarinetto, tromba, tamburo
 strumenti a fiato | oboe | arpa, viola, pianoforte
 strumenti a percussione | xilofono | flauto, chitarra, fisarmonica
 chi dirige un’orchestra | direttore | liutaio, accordatore, ballerino
-professioni che curano gli animali | veterinario | geometra, postino, archivista
-professioni che progettano edifici | architetto | farmacista, orologiaio, fotografo
+chi cura gli animali per professione | veterinario | geometra, postino, archivista
+chi progetta edifici per professione | architetto | farmacista, orologiaio, fotografo
 artigiani che fabbricano violini | liutaio | vasaio, fabbro, tappezziere
-mestieri che portano la posta | portalettere | muratore, cartolaio, pescivendolo
+chi consegna la posta per professione | portalettere | muratore, cartolaio, pescivendolo
 persone che pilotano un aeroplano | aviatori | palombari, macchinisti ferroviari, tramvieri
 artisti che scolpiscono la pietra | scultori | cantanti, doppiatori, pianisti
 sport praticati sul ghiaccio | pattinaggio artistico | canottaggio, surf, pallamano
 sport con racchetta | badminton | golf, equitazione, nuoto
 discipline dell’atletica con lanci | getto del peso | salto in lungo, staffetta, marcia
 sport che prevedono una rete tra i giocatori | pallavolo | rugby, bowling, ciclismo
-giochi con tessere numerate da puntini | domino | dama, scacchi, tris
+giochi con tessere su cui i numeri sono rappresentati da puntini | domino | dama, scacchi, tris
 giochi con pezzi chiamati alfieri | scacchi | bocce, lippa, campana
 sport praticati in acqua | nuoto sincronizzato | salto con l’asta, tiro con l’arco, salto triplo
-oggetti che i giocatori spingono nel curling | pietra | volano, birillo, disco da lancio
+oggetti che i giocatori fanno scivolare sul ghiaccio nel curling | pietra | volano, birillo, disco da lancio
 attrezzi per vogare | remi | pinne, sci, bastoncini
 protezioni per gli occhi in piscina | occhialini | cuffia, ciabatte, pinne
 unità di lunghezza | centimetro | litro, secondo, grammo

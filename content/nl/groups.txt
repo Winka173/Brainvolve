@@ -46,7 +46,7 @@ Fietsen voor een rit: bakfiets, vouwfiets, racefiets, stadsfiets
 Spullen in een badkamer: wastafel, douchekop, badmat, tandenborstel
 Handwerken met garen: breien, haken, borduren, punniken
 Vruchten van struiken: bosbes, braam, framboos, vlierbes
-Zachte vormen van regen: motregen, miezerregen, spetterbui, gespetter
+Woorden voor lichte regen: motregen, miezerregen, druilregen, gemiezer
 
 Onderdelen van een schoen: zool, tong, veter, hak
 Soorten straatverlichting: lantaarnpaal, gevelspot, grondspot, lichtmast
@@ -56,7 +56,7 @@ Kaartjes voor het reizen: dagkaart, retourtje, enkeltje, weekkaart
 Verblijven op vakantie: pension, vakantiehuis, jeugdherberg, strandhotel
 Groen in de straat: plantsoen, bloemenperk, groenstrook, boomspiegel
 Stemtypen in een koor: sopraan, alt, tenor, bas
-Afmetingen van een kamer: lengte, breedte, hoogte, oppervlakte
+Maten van een kamer: lengte, breedte, hoogte, oppervlakte
 
 Onderdelen van een fiets: trapas, kettingkast, snelbinder, bagagedrager
 Broodjes bij het ontbijt: pistolet, kadetje, croissant, bagel
@@ -89,7 +89,7 @@ Vakken over mens en samenleving: psychologie, sociologie, pedagogiek, antropolog
 Spullen voor het verpotten: potgrond, hydrokorrel, binnenpot, plantenschop
 
 Noten door het gebak: amandel, walnoot, hazelnoot, pecannoot
-Mensen op de radio: nieuwslezer, presentator, verslaggever, sidekick
+Bijdragers aan een radioprogramma: nieuwslezer, presentator, verslaggever, studiogast
 Onderdelen van een bed: matras, hoofdbord, lattenbodem, bedpoot
 Handelingen in een teksteditor: knippen, kopiëren, plakken, opslaan
 
@@ -209,7 +209,7 @@ Handelingen bij het schoonmaken: stofzuigen, dweilen, afstoffen, ramenlappen
 Water bij het boerenland: sloot, vaart, greppel, wetering
 
 Ruimte onder het dak: logeerzolder, vliering, bergzolder, zolderkamer
-Delen van een paddenstoel: hoed, lamellen, ring, zwamvlok
+Delen van het vruchtlichaam van een paddenstoel: hoed, lamellen, ring, steel
 Hartige lunchgerechten: tosti, uitsmijter, clubsandwich, panini
 Bij de atletiekbaan: hordes, startblok, werpring, landingsmat
 
@@ -221,7 +221,7 @@ Bewoners van een vijver: kikkervisje, karper, salamander, poelslak
 Gegevens over de wind: windstoot, windsnelheid, windrichting, windkracht
 Materialen voor een trui: kasjmier, katoen, mohair, acryl
 Op de speelplaats: klimrek, zandbak, glijbaan, duikelrek
-Gebak van de banketbakker: tompouce, moorkop, soezen, appelflap
+Gebak van de banketbakker: tompouce, slagroomsoes, appelflap, citroentaartje
 
 Spullen voor hardlopers: loopschoen, sporthorloge, hardloopshirt, startnummer
 Op een spoorwegstation: perronkap, spoorbord, kaartautomaat, stationsklok
@@ -303,7 +303,7 @@ Kanalen voor een bestelling: webwinkel, bestelapp, bestelzuil, telefoonlijn
 Uit de naaikamer: stofschaar, naaigaren, naaimachine, stofkrijt
 Op een muziekspeler: afspeellijst, volumeknop, pauzeknop, herhaalstand
 
-Onderdelen van een deur: kozijn, scharnier, klink, slotplaat
+Onderdelen van een deur: deurblad, scharnier, klink, slot
 Dieren met lange oren: ezel, haas, konijn, muildier
 Planten voor kruidenthee: citroenmelisse, pepermunt, rooibos, verbena
 Manieren om te lopen: kuieren, dribbelen, joggen, sprinten
@@ -429,7 +429,7 @@ Beroepen in de keuken: kok, souschef, keukenhulp, patissier
 Handelingen bij het opstaan: gapen, uitrekken, opstaan, aankleden
 
 Fietsen met ondersteuning: e-bike, e-tandem, e-bakfiets, e-vouwfiets
-Stevige stoffen voor meubels: velours, ribfluweel, meubelleer, canvas
+Bekleding voor meubels: velours, ribfluweel, meubelleer, canvas
 Schoonmaken in de keuken: ontvetten, ontkalken, afnemen, schrobben
 Zoete gerechten met appel: appelmoes, appelbeignet, appeltaart, appelcompote
 
@@ -439,11 +439,11 @@ Oefenen voor een dictee: spellen, overschrijven, nalezen, verbeteren
 Dieren uit het duin: zandhagedis, konijn, zandbij, duinslak
 
 Voorwerpen van een kapper: kam, haarschaar, föhn, tondeuse
-Gereedschap voor een metselaar: troffel, voegspijker, metseldraad, kuip
+Bij het metselen: troffel, voegspijker, metseldraad, speciekuip
 Verse zachte kaassoorten: ricotta, mozzarella, roomkaas, burrata
 Onderweg in heuvelachtig gebied: horizon, heuvelrug, dal, bergrug
 
-Kleding zonder lange pijpen: bermuda, hotpants, fietsbroek, korte broek
+Korte broeken voor verschillende toepassingen: bermuda, zwembroek, fietsbroek, hardloopshort
 Trekvogels in het voorjaar: ooievaar, koekoek, gierzwaluw, tjiftjaf
 Op een toetsenbord: escapetoets, pijltjestoets, enter, spatiebalk
 Gebakjes met een vulling: soes, éclair, moorkop, berlinerbol
@@ -495,7 +495,7 @@ Papier voor schoolwerk: werkblad, lesmap, werkboek, oefenschrift
 
 Meten in de keuken: maatbeker, weegschaal, maatkan, maatschep
 Vachtkleuren van paarden: schimmel, vos, bont, valk
-Bij het afhalen van pakketten: afhaalpunt, afhaalcode, tracknummer, klantnummer
+Bij het volgen en afhalen van pakketten: afhaalpunt, afhaalcode, zendingsnummer, bezorgstatus
 Veelgebruikte muurafwerking: latexverf, stucwerk, wandtegel, glasvlies
 
 Veelgebruikte knopen in touw: paalsteek, achtknoop, platte knoop, mastworp
@@ -576,7 +576,7 @@ Soorten vloer in huis: parket, laminaat, terrazzo, kurkvloer
 Op een stadskaart: straatnaam, symbool, legenda, schaalbalk
 Eigenschappen van keukenpapier: absorberend, scheurbaar, meerlaags, wegwerpbaar
 Wintersporten op sneeuw: skiën, langlaufen, snowboarden, rodelen
-Spieren in beweging: buigen, strekken, aanspannen, ontspannen
+Wat spieren kunnen doen: aanspannen, ontspannen, samentrekken, trillen
 
 Balkonplanten met bloemen: geranium, petunia, lobelia, begonia
 Duur van muzieknoten: hele noot, halve noot, kwartnoot, achtste noot
@@ -584,7 +584,7 @@ In een keukenlade: blikopener, knoflookpers, dunschiller, notenkraker
 Plekken in een station: perron, loket, tunnel, stationshal
 
 Lessen zonder klaslokaal: veldwerk, excursie, afstandsles, buitenles
-Broodsoorten met korrels: volkorenbrood, meergranenbol, mueslibrood, sesambrood
+Broodsoorten met granen en zaden: volkorenbrood, meergranenbol, mueslibrood, sesambrood
 Delen van een plantencel: celwand, celkern, celmembraan, vacuole
 Apparaten voor het kantoor: printer, scanner, bureautelefoon, papiershredder
 
@@ -598,19 +598,19 @@ Handelingen in een kas: opbinden, afharden, bestuiven, toppen
 Schakelen in een auto: koppeling, pook, vrijstand, achteruit
 Zacht licht voor binnen: nachtlampje, bedlamp, zoutlamp, theelicht
 
-Koekjes met granen: haverkoek, ontbijtkoek, mueslikoek, tarwebiscuit
+Koek met granen: haverkoek, ontbijtkoek, mueslikoek, tarwebiscuit
 Beroepen rond een woning: architect, aannemer, timmerman, makelaar
 Manieren van rustig bewegen: sluipen, slenteren, schuifelen, kuieren
 Met een naald: rijgen, stikken, zoomen, stoppen
 
-In een schoenendoos: veters, inlegzool, schoenlepel, schoenspanner
+Onderdelen en accessoires van schoenen: veter, inlegzool, schoenlepel, schoenspanner
 Open ruimten rond gebouwen: voortuin, achtertuin, binnenplaats, voorplein
 Aanwijzingen op verkeersborden: voorrang, inhaalverbod, stopverbod, omleiding
 Toppings voor een salade: crouton, pijnboompit, feta, olijf
 
 Lepels bij het koken: opscheplepel, sauslepel, schuimspaan, pollepel
 Rondes in een tennistoernooi: kwalificatie, achtste finale, kwartfinale, halve finale
-Bij buitenwater zwemmen: zwemboei, zwemtrap, zwemsteiger, zwemzone
+Bij zwemmen in open water: zwemboei, zwemtrap, zwemsteiger, zwemzone
 Boerderijdieren met hoeven: pony, geit, schaap, koe
 
 Schrijfwerk op papier: brief, verslag, gedicht, lijstje
@@ -641,11 +641,11 @@ Bewoners van een aquarium: guppy, neonvis, zwaarddrager, goudvis
 Vulling voor een hartige taart: geitenkaas, spinazie, spekreepjes, preiringen
 Precisiesporten met een bal: golf, bowling, snooker, bocce
 Vervoer met spierkracht: step, tandem, kano, skelter
-Bij de voordeur hangen: deurkrans, huisnummer, deurklopper, tochtgordijn
+Bij de voordeur: deurkrans, huisnummer, deurklopper, tochtgordijn
 
 Stof op de naaiplank: denim, fleece, organza, flanel
 Sappen van fruit: sinaasappelsap, appelsap, perensap, druivensap
-Delen van het middenoor: trommelvlies, aambeeld, stijgbeugel, hamer
+Trommelvlies en gehoorbeentjes: trommelvlies, aambeeld, stijgbeugel, hamer
 Bedden voor de tuin: plantbed, zaaibed, bloembed, moestuinbed
 
 Handelingen bij het sorteren: scheiden, groeperen, stapelen, rangschikken
@@ -674,7 +674,7 @@ Koolbladeren in de keuken: boerenkoolblad, spitskoolblad, wittekoolblad, rodekoo
 Klassieke ijsdesserts: ijstaart, ijscoupe, roomijs, sorbet
 
 Aan een horlogeband: horlogespeld, bandgaatje, gesp, bandlus
-Voorwerpen op een podium: lessenaar, microfoon, monitorspeaker, spot
+Voorwerpen op een podium: lessenaar, microfoon, podiummonitor, spot
 Zeewier op het bord: nori, zeesla, wakame, kombu
 Dieren die webben maken: kruisspin, huisspin, wielwebspin, trechterspin
 
@@ -696,17 +696,17 @@ Zoete sauzen voor ijs: karamelsaus, chocoladesaus, aardbeiensaus, toffeesaus
 Koel bewaren in huis: koelkast, vriezer, kelder, koelvak
 Op een rommelmarkt: kraam, koopjesbak, kleedje, prijslijst
 Spullen voor tafeltennis: batje, pingpongbal, speeltafel, pingpongnet
-Waternevel in de lucht: mistbank, grondmist, zeemist, motregen
+Soorten mist: grondmist, zeemist, stralingsmist, ijsmist
 
 Kleding in de was: shirt, slip, broek, nachthemd
 Vormen van getij: eb, vloed, springtij, doodtij
-Huisdier eten geven: voerzak, voerschep, voerbak, drinkbak
+Om een huisdier te voeren of water te geven: voerzak, voerschep, voerbak, drinkbak
 Licht regelen op school: zonwering, lichtknop, dimmer, verduistering
 
 Mechanismen met een veer: wasknijper, deurdranger, niettang, balpen
 Delen van het oog: hoornvlies, ooglens, netvlies, oogzenuw
 Op een muziekfestival: polsband, buitenpodium, festivalweide, blokkenschema
-Onderdelen van een naad: stiksel, rijggaren, naadtoeslag, zoom
+Woorden rond naden en zomen: stiksel, rijggaren, naadtoeslag, zoom
 
 Benamingen voor tuingrond: zandgrond, kleigrond, veengrond, leemgrond
 Kleine onderdelen in elektronica: diode, weerstand, transistor, condensator
@@ -718,7 +718,7 @@ Handgereedschap voor keramiek: mirette, lomer, snijdraad, kleispatel
 Warm op een broodje: rookworst, gehaktbal, hamburger, groenteburger
 Mensen in de kinderopvang: gastouder, oppas, groepsleider, peuterleidster
 
-In een regenbui: regendruppel, regenplas, plensbui, regenboog
+Rond een regenbui: regendruppel, regenplas, nat wegdek, regenboog
 Ontbijtgranen in een kom: muesli, granola, cornflakes, zemelen
 Mensen op een redactie: redacteur, vormgever, columnist, fotograaf
 Bijhouden van de boekhouding: inboeken, factureren, verrekenen, afschrijven
@@ -759,7 +759,7 @@ Op de informatiebalie: stadskaart, folderhouder, openingstijden, plattegrond
 Deegwaren met een vorm: lasagneblad, macaroni, tagliatelle, orecchiette
 
 Papieren rond je werk: loonstrook, contract, urenstaat, jaaropgave
-Krachtsport met gewichten: halter, kettlebell, dumbbell, gewichtsschijf
+Materiaal voor krachttraining: halterstang, kettlebell, halterbank, gewichtsschijf
 Naalden van een naaimachine: jeansnaald, tweelingnaald, stretchnaald, quiltnaald
 Buiten tussen de duinen: duinpan, duintop, duinpad, helmgras
 
@@ -808,7 +808,7 @@ Kledingtextiel van wol: loden, tweed, vilt, kamgaren
 Plekken bij een rivier: uiterwaard, krib, rivierduin, stroomdal
 Sluitingen aan een hek: grendel, schuifslot, haak, hangslot
 
-Verpakkingen van karton: eierdoos, schoendoos, fruittray, verzendkoker
+Verpakkingen van karton: eierdoos, schoendoos, fruitschaaltje, verzendkoker
 Snel van richting veranderen: zwenken, afslaan, omkeren, uitwijken
 Kaas met blauwe aders: roquefort, stilton, gorgonzola, danablu
 Spullen in de paardenstal: rosborstel, halster, hoefkrabber, strobed
@@ -831,7 +831,7 @@ Dingen onder een zadeldak: dakbalk, spant, gording, dakbeschot
 Onderdelen van een boodschappentas: draaglus, bodem, zijvak, naad
 Waar water wordt opgeslagen: regenton, reservoir, watertoren, waterkelder
 Tijdens het rijexamen: examinator, rijopdracht, noodstop, kijkgedrag
-Kleine voorwerpen om te tellen: fiche, telraam, telblokje, kralensnoer
+Hulpmiddelen om te tellen: fiche, telraam, telblokje, kralensnoer
 
 Broden met iets zoets: paasstol, krentenbol, rozijnenbrood, suikerbrood
 Leermiddelen bij taal: woordkaart, werkboek, woordenboek, taalschrift
@@ -849,7 +849,7 @@ Dingen bij de yogales: yogamat, zitkussen, deken, yogablok
 Rode groenten op tafel: radijs, rode biet, radicchio, rode paprika
 
 Hulpmiddelen bij het verven: verfroller, kwast, verfbak, afplaktape
-Voorwerpen in een aquarium: luchtpomp, waterfilter, bodemgrind, aquariumlamp
+In en rond een aquarium: luchtpomp, waterfilter, bodemgrind, aquariumlamp
 Keuzes bij een lunchzaak: dagsoep, clubsandwich, omelet, dagschotel
 Lichaamsdelen van een paard: manen, hoef, schoft, spronggewricht
 
@@ -860,7 +860,7 @@ Begrippen bij het vermenigvuldigen: factor, product, tafelsom, keersom
 
 Onder een naaldboom: dennenkegel, sparrenappel, naaldstrooisel, bosgrond
 Spullen uit een breimand: breinaald, wolbol, meetlint, stopnaald
-Bezigheden op het strand: zonnebaden, beachsoccer, vliegeren, pootjebaden
+Bezigheden op het strand: zonnebaden, strandvoetbal, vliegeren, pootjebaden
 Huisdieren aan het eten: knagen, likken, kauwen, schrokken
 
 Materiaal voor een tuinpad: tegels, kiezels, houtsnippers, boomschors
@@ -869,13 +869,13 @@ Activiteiten bij het handballen: stuiten, passen, vangen, werpen
 Hulpmiddelen bij revalidatie: looprek, kruk, oefenband, rollator
 
 Kleding van een doelman: keepersshirt, handschoen, lange sok, keepersbroek
-Reizen tussen de Wadden: veerpont, veerdam, getij, wadroute
+Reizen naar en tussen de Waddeneilanden: veerpont, veerdam, getij, wadroute
 Spullen bij een rijsttafel: rijstkom, rijstlepel, eetstokjes, sauskom
 Plantenverzorging in de zomer: begieten, sproeien, bijmesten, opbinden
 
 Tekeningen voor een woning: bouwtekening, doorsnede, gevelaanzicht, detailschets
-Aan een viool: strijkstok, snaren, stemschroef, klankkast
-Delen van de wervelkolom: halswervel, borstwervel, lendewervel, heiligbeen
+Onderdelen van een viool: toets, snaren, stemschroef, klankkast
+Delen van de wervelkolom: halswervel, borstwervel, lendenwervel, heiligbeen
 Plantendelen onder de grond: wortel, wortelstok, knol, bol
 
 Op een schoolbank: schrift, gum, potlood, boekenlegger
@@ -894,7 +894,7 @@ Op een weerkaart: isobaar, koufront, warmtefront, hogedrukgebied
 Onderdelen van een voet: hiel, teen, voetboog, wreef
 
 Bomen met eetbare noten: walnotenboom, tamme kastanje, amandelboom, hazelaar
-Vormen van beweegbare brug: draaibrug, ophaalbrug, hefbrug, rolbrug
+Soorten beweegbare bruggen: draaibrug, ophaalbrug, hefbrug, rolbrug
 Mensen in de keuken: chef, kok, afwasser, keukenhulp
 Handelingen bij een verkoop: prijzen, aanbieden, onderhandelen, afrekenen
 
@@ -918,14 +918,14 @@ Raambeslag om te sluiten: raamboom, espagnolet, raamgrendel, raamsluiting
 Spelletjes met balletjes: knikkeren, boccia, kegelspel, biljart
 Gedroogde specerijen in korrels: peperkorrel, korianderzaad, komijnzaad, mosterdzaad
 
-Verschillende broodkorsten: roggekorst, sesamkorst, maankorst, tijgerkorst
+Afwerkingen van een broodkorst: sesamzaad, maanzaad, havervlokken, tijgerpapje
 Op een autowiel: wieldop, velg, ventiel, wielbout
 Dierenvachten die warm houden: wintervacht, onderwol, dekhaar, dons
 Stadsgroen op een plein: plantenbak, leiboom, groenperkje, gevelgroen
 
 Nederlandse Waddeneilanden: Texel, Vlieland, Terschelling, Ameland
 Metalen voor constructies: staal, aluminium, gietijzer, titanium
-Witte pianotoetsen: c, d, e, f
+Notennamen van witte pianotoetsen: c, d, e, f
 Spelletjes op papier: galgje, zeeslag, sudoku, nonogram
 
 Steden in Vlaanderen: Antwerpen, Gent, Brugge, Leuven
@@ -939,7 +939,7 @@ Landen in Noord-Europa: Denemarken, Noorwegen, Zweden, Finland
 Materialen om te boetseren: klei, was, gips, deeg
 
 Havens in Nederland: Rotterdam, IJmuiden, Delfzijl, Harlingen
-Houten blaasinstrumenten: hobo, fagot, klarinet, dwarsfluit
+Houtblazers: hobo, fagot, klarinet, dwarsfluit
 Rijmt op acht: kracht, vracht, pracht, gracht
 Verkleinwoorden op etje: balletje, belletje, ringetje, dingetje
 
@@ -950,7 +950,7 @@ Blauwe kleurbenamingen: hemelsblauw, ijsblauw, kobaltblauw, staalblauw
 
 Provincies in België: Antwerpen, Limburg, Namen, Henegouwen
 Eetbare paddenstoelen: cantharel, shiitake, champignon, oesterzwam
-Krijgt ee in verleden tijd: bijten, glijden, krijgen, rijden
+ij wordt ee in de verleden tijd: bijten, glijden, krijgen, rijden
 Zitmeubels voor een werkplek: kniestoel, kruk, zadelstoel, balstoel
 
 Hoofdsteden in Europa: Parijs, Brussel, Oslo, Rome
@@ -1054,7 +1054,7 @@ Woorden met her: herdruk, herstart, herkansing, hergebruik
 Traditionele lastdieren: kameel, dromedaris, lama, ezel
 
 Oude rekenhulpmiddelen: telraam, rekenschijf, rekenliniaal, rekentabel
-Snaren op een basgitaar: e, a, d, g
+Open snaren van laag naar hoog op een viersnarige basgitaar: E, A, D, G
 Gevoelens bij onzekerheid: twijfel, onrust, spanning, bezorgdheid
 Rijmt op brein: plein, trein, klein, fijn
 
@@ -1134,7 +1134,7 @@ Begint met stam: stamgast, stamboom, stamppot, stamtafel
 Werkwoorden voor vogelgeluiden: koeren, kwaken, krassen, kwetteren
 
 Ruimtelijke vormen met ribben: kubus, prisma, piramide, balk
-Nederlandse gebakjes: tompouce, moorkop, mergpijp, appelflap
+Nederlandse gebakjes: tompouce, Bossche bol, mergpijpje, appelflap
 Tekenen met een lijn: schetsen, omlijnen, overtrekken, arceren
 Voortbewegen dicht bij de grond: kruipen, tijgeren, laagvliegen, sluipen
 
@@ -1144,7 +1144,7 @@ Rijmt op wal: bal, val, stal, knal
 Instrumenten met balg: accordeon, trekharmonica, bandoneon, concertina
 
 Eenheden uit de elektriciteitsleer: volt, ohm, ampère, watt
-Verbindingen bij houtwerk: deuvel, zwaluwstaart, penverbinding, lamel
+Houtverbindingen en hulpmiddelen ervoor: deuvel, zwaluwstaart, penverbinding, lamel
 Samenstellingen met blad: bladgoud, bladzijde, bladluis, bladmuziek
 Podiumspullen voor het hoofd: grime, masker, pruik, nepneus
 
@@ -1191,7 +1191,7 @@ Materiaal voor een werkblad: graniet, composiet, laminaat, terrazzo
 Delen van het oor: oorschelp, gehoorgang, trommelvlies, slakkenhuis
 Eetbare peulvruchten: kapucijner, kikkererwt, linze, bruine boon
 Woorden met over: overbuur, overjas, overname, overnachting
-Oude meetmaten voor lengte: el, duim, voet, vadem
+Oude lengtematen: el, duim, voet, vadem
 
 Onderdelen van het oog: iris, pupil, netvlies, hoornvlies
 Snacks uit de frituur: frikandel, kroket, bamischijf, kaassoufflé
@@ -1199,7 +1199,7 @@ Rijmt op boek: broek, hoek, doek, koek
 Noten met standaardduur: hele noot, halve noot, kwartnoot, achtste noot
 
 Organen voor de spijsvertering: maag, slokdarm, dunne darm, dikke darm
-Houwen of hakken in steen: reliëf, beeldnis, zuil, kapiteel
+Gebeeldhouwde elementen in een gebouw: reliëf, waterspuwer, zuil, kapiteel
 Woorden op baar: zichtbaar, deelbaar, houdbaar, leesbaar
 Geluiden van regen: tikken, kletteren, spatten, ruisen
 
@@ -1214,7 +1214,7 @@ Woorden met los: losgeld, losprijs, losbladig, losstaand
 Traditionele dakbedekkingen: riet, dakpan, leisteen, daklei
 
 Soorten tanden en kiezen: snijtand, hoektand, kleine kies, grote kies
-Tijdluiders voor de keuken: kookwekker, eierwekker, oventimer, zandloper
+Hulpmiddelen om de kooktijd bij te houden: kookwekker, oventimer, zandloper, stopwatch
 Rijmt op wei: klei, karwei, schilderij, brij
 In een vensterbanktuin: plantenpot, onderschotel, gieter, stekgrond
 
@@ -1351,7 +1351,7 @@ Klankfamilies in een orkest: strijkers, houtblazers, koperblazers, slagwerk
 Steden in Oost-Vlaanderen: Gent, Aalst, Ronse, Deinze
 Decoratietechnieken voor textiel: batik, tie-dye, ikat, borduren
 Woorden met school: schoolbord, schoolplein, schooltas, schoolbel
-Gevoelens bij eigen succes: trots, voldoening, zelfrespect, zelfvertrouwen
+Gevoelens bij eigen succes: trots, voldoening, opluchting, blijdschap
 
 Steden in de Kempen: Turnhout, Geel, Herentals, Mol
 Steken in een haakwerk: kettingsteek, losse, stokje, halve vaste
@@ -1371,7 +1371,7 @@ Zoete deeglekkernijen: krakeling, wafel, oliebol, donut
 Plaatsen op Terschelling: Midsland, Formerum, Lies, Hoorn
 Onderdelen van een hengel: dobber, molen, lijn, loodje
 Woorden op koop: verkoop, aankoop, miskoop, afkoop
-Schalen om af te meten: maatcilinder, maatglas, maatkan, maatfles
+Maatgerei voor vloeistoffen: maatcilinder, maatglas, maatkan, maatkolf
 
 Plaatsen op Texel: Den Burg, De Koog, Oudeschild, Oosterend
 Bij museumbeheer: depot, restaurator, inventaris, klimaatmeting
@@ -1386,7 +1386,7 @@ Spelvormen met een bal: trefbal, korfbal, lijnbal, handbal
 Kustplaatsen in Noord-Holland: Zandvoort, Callantsoog, Petten, Egmond aan Zee
 Gerechten met een bodem: quiche, pizza, vlaai, plaattaart
 Rijmt op zonneschijn: gordijn, konijn, festijn, fontein
-Met een spade graven: omspitten, uitgraven, afsteken, omscheppen
+Met een spade graven: omspitten, uitgraven, afsteken, uitdiepen
 
 Plaatsen in de Achterhoek: Aalten, Borculo, Ruurlo, Winterswijk
 Ritmes uit Brazilië: samba, bossa nova, choro, forró
@@ -1464,7 +1464,7 @@ Woorden die eindigen op gang: ingang, overgang, ondergang, zijgang
 Namen voor kleine gebakjes: madeleine, cupcake, soesje, tartelette
 
 Rivieren in Noord-Brabant: Dommel, Aa, Mark, Dintel
-Schepwerk op het strand: emmer, schop, zandvorm, schepnet
+Spullen voor zandkastelen: emmer, schepje, zandvorm, zeef
 Rijmt op negen: wegen, vegen, regen, bewegen
 Gevoelens bij een fout: spijt, schaamte, wroeging, gêne
 
@@ -1476,7 +1476,7 @@ Losse passen op ijs: overstappen, glijden, remmen, afzetten
 Op een oude landkaart: windroos, legenda, schaalstok, plaatsnaam
 Groene kruiden voor saus: basilicum, peterselie, kervel, bieslook
 Rijmt op ring: ding, ging, kring, spring
-Varianten van hoge schoenen: rijlaars, regenlaars, veterlaars, enkellaars
+Verschillende soorten laarzen: rijlaars, regenlaars, veterlaars, enkellaars
 
 Parken in Brussel: Warandepark, Jubelpark, Leopoldpark, Josaphatpark
 Op tafel bij het ontbijt: karaf, eierdop, botervloot, limonadeglas
@@ -1559,7 +1559,7 @@ Woorden met achter: achterdeur, achtertuin, achterbank, achterhoofd
 Gevoelens van groot geluk: extase, verrukking, jubel, blijdschap
 
 Veelhoeken vanaf vijf hoeken: vijfhoek, zeshoek, zevenhoek, achthoek
-Voor mengen met de hand: pollepel, spatel, garde, deegkrabber
+Voor mengen met de hand: pollepel, spatel, garde, vork
 Rijmt op mond: pond, stond, wond, gezond
 Klinkt bij een voertuig: claxon, sirene, motorgeronk, remgepiep
 
@@ -1676,7 +1676,7 @@ Deeg platter maken: uitrollen, aandrukken, pletten, platdrukken
 Activiteiten op Koningsdag: vrijmarkt, koekhappen, zaklopen, ringsteken
 Zuivere metalen uit de werkplaats: zink, nikkel, tin, aluminium
 Rijmt op droom: boom, loom, room, zoom
-Vormen van vindplaatsen: kuil, greppel, sleuf, put
+Uitgegraven vormen in de grond: kuil, greppel, sleuf, put
 
 Bij een carnavalsoptocht: confetti, nar, praalwagen, optochtlied
 Granen van de akker: tarwe, rogge, haver, gerst
@@ -1768,7 +1768,7 @@ Afwerking voor keramiek: glazuur, engobe, slib, pigment
 Rijmt op dans: kans, lans, krans, glans
 Werktuigen met een steel: hamer, pikhouweel, schop, schoffel
 
-In de opstelling van bowling: kegel, bowlingbal, aanloop, goot
+Bij een bowlingbaan: kegel, bowlingbal, aanloop, goot
 Soorten korrelige zoetmakers: kristalsuiker, rietsuiker, palmsuiker, poedersuiker
 Woorden met speel: speelplaats, speeldoos, speelkaart, speeltuin
 Geluiden bij onweer: gerommel, gedonder, geknetter, gekletter
@@ -1813,7 +1813,7 @@ Begrippen rond een zwerm: bijenkoningin, werkster, dar, zwermcel
 Woorden met tafel: tafelkleed, tafelmes, tafelpoot, tafelzout
 Manieren om te gaan zitten: neerploffen, plaatsnemen, neerstrijken, gaan zitten
 
-Traditioneel koel bewaren: ijskast, ijskelder, kelderraam, voorraadkelder
+Traditionele manieren om eten koel te bewaren: ijskast, ijskelder, voorraadkelder, kelderkast
 Bij een partijtje badminton: shuttle, racket, net, servicelijn
 Rijmt op zacht: vacht, kracht, nacht, pracht
 Gevoelens als iets tegenvalt: ontgoocheling, teleurstelling, desillusie, frustratie
@@ -1821,7 +1821,7 @@ Gevoelens als iets tegenvalt: ontgoocheling, teleurstelling, desillusie, frustra
 Blauwdrukken en vroege foto's: cyanotypie, daguerreotypie, tintype, calotypie
 Bescherming tijdens het klussen: stofmasker, spatbril, werkhandschoen, oordop
 Woorden met lijn: lijnbus, lijnvlucht, lijnzaad, lijntekening
-Bij het rollen van deeg: deegroller, werkmat, bloemstrooier, uitsteekvorm
+Bij het uitrollen en uitsteken van deeg: deegroller, werkmat, bloemstrooier, uitsteekvorm
 
 Houten speelgoed op wielen: loopfiets, loopwagen, trekauto, duwkar
 Gevoelens bij een compliment: trots, blijdschap, voldoening, verlegenheid

@@ -48,7 +48,7 @@ Champignons comestibles: cèpe, morille, girolle, pleurote
 Services de santé: pédiatrie, radiologie, maternité, urgences
 Véhicules à deux roues: vélo, moto, scooter, mobylette
 
-Petits du bétail: veau, agneau, chevreau, porcelet
+Petits des animaux de la ferme: veau, agneau, chevreau, porcelet
 Verbes de calcul: additionner, soustraire, multiplier, diviser
 Condiments acides: vinaigre, citron, verjus, tamarin
 Revêtements de sol: parquet, carrelage, moquette, linoléum
@@ -98,7 +98,7 @@ Sièges pour une personne: chaise, tabouret, fauteuil, pouf
 Mammifères marins: dauphin, phoque, baleine, orque
 Moments de repos: vacances, sieste, pause, week-end
 
-Légumes à bulbe: ail, oignon, échalote, fenouil
+Alliacées en cuisine: ail, oignon, échalote, ciboulette
 Matières de vaisselle: faïence, porcelaine, verre, mélamine
 Signaux pour circuler: feu, flèche, balise, panneau
 Sports avec un ballon: football, handball, volley, basket
@@ -125,7 +125,7 @@ Pâtisseries individuelles: éclair, chouquette, financier, madeleine
 
 Éléments du lit: sommier, matelas, oreiller, couette
 Plantes aux fleurs parfumées: jasmin, lilas, lavande, gardénia
-Sauts de l’athlétisme: hauteur, longueur, perche, triple
+Sauts en athlétisme: hauteur, longueur, perche, triple saut
 Moyens de paiement: espèces, chèque, virement, carte
 
 Objets pour classer: classeur, chemise, pochette, intercalaire
@@ -151,7 +151,7 @@ Signes d’un rhume: éternuement, toux, congestion, reniflement
 Supports pour prendre note: carnet, calepin, bloc-notes, cahier
 Oiseaux qui nagent: manchot, grèbe, pingouin, cormoran
 Degrés d’humidité: sec, humide, moite, détrempé
-Épices en graines: cumin, fenouil, coriandre, carvi
+Épices et aromates en graines: cumin, fenouil, coriandre, carvi
 
 Repas de la journée: déjeuner, goûter, dîner, collation
 Espaces du stade: tribune, gradin, vestiaire, buvette
@@ -163,7 +163,7 @@ Roches de construction: calcaire, granite, grès, ardoise
 Fruits en grappe: raisin, groseille, cassis, sureau
 Fermetures de vêtements: bouton, pression, agrafe, glissière
 
-Accessoires autour du cou: écharpe, foulard, cravate, tour-de-cou
+Accessoires autour du cou: écharpe, foulard, cravate, tour de cou
 Fleurs en bouquet: rose, pivoine, gerbera, œillet
 Mots de la détente: repos, sieste, relaxation, calme
 Engins de chantier: pelleteuse, niveleuse, bulldozer, bétonnière
@@ -175,7 +175,7 @@ Parties de la jambe: genou, mollet, tibia, cheville
 
 Meubles de rangement: armoire, commode, étagère, bahut
 Animaux à grandes oreilles: lapin, lièvre, fennec, âne
-Animaux sans pattes: limace, escargot, orvet, lombric
+Animaux sans pattes: limace, méduse, orvet, lombric
 Pâtes de pâtisserie: brisée, sablée, feuilletée, filo
 
 Bateaux à voile: dériveur, sloop, goélette, ketch
@@ -230,7 +230,7 @@ Animaux à longue queue: lémurien, écureuil, singe, suricate
 
 Niveaux d’un immeuble: sous-sol, entresol, étage, combles
 Animaux à carapace: tortue, crabe, homard, tatou
-Termes de caisse: rendu, monnaie, ticket, total
+Termes de caisse: fond de caisse, monnaie, ticket, total
 Nettoyants pour les mains: savon, gel, mousse, lingette
 
 Véhicules de transport collectif: autobus, autocar, navette, minibus
@@ -251,7 +251,7 @@ Os du squelette: fémur, radius, sternum, clavicule
 Animaux de trait: bœuf, cheval, mule, âne
 Types de fermeture: loquet, verrou, targette, serrure
 Lieux pour acheter d’occasion: brocante, ressourcerie, friperie, dépôt-vente
-Desserts glacés: sorbet, granité, nougat-glacé, esquimau
+Desserts glacés: sorbet, granité, nougat glacé, esquimau
 
 Tenues pour le travail: blouse, tablier, salopette, uniforme
 Accessoires pour le thé: théière, infuseur, filtre, soucoupe
@@ -285,7 +285,7 @@ Hébergements de vacances: camping, bungalow, chalet, mobil-home
 
 Éléments de robinetterie: aérateur, joint, cartouche, bec
 Actions pendant une lecture: feuilleter, parcourir, relire, annoter
-Papillons colorés: machaon, monarque, piéride, paon-du-jour
+Papillons colorés: machaon, monarque, vulcain, paon-du-jour
 Textures de légumes crus: croquant, ferme, craquant, fibreux
 
 Vêtements des jambes: pantalon, bermuda, legging, jean
@@ -318,13 +318,13 @@ Métiers de la route: routier, chauffeur, livreur, moniteur
 Coupes de cheveux: carré, dégradé, mulet, frange
 Habitats des animaux sauvages: terrier, nid, tanière, gîte
 
-Ingrédients pour une mayonnaise: jaune, huile, sel, moutarde
+Ingrédients pour une mayonnaise: jaune d’œuf, huile, sel, moutarde
 Repères d’un cadran: aiguilles, index, chiffres, graduations
 Arbres des vergers: pêcher, prunier, poirier, abricotier
 Parties du dos: lombaires, omoplates, vertèbres, nuque
 
 Actions du déménagement: emballer, déplacer, charger, déballer
-Animaux à grands bois: cerf, élan, renne, daim
+Cervidés à bois: cerf, élan, renne, daim
 Plantes à feuilles grasses: aloès, crassula, joubarbe, kalanchoé
 Vêtements à bretelles: débardeur, salopette, marcel, caraco
 
@@ -350,7 +350,7 @@ Métiers des animaux: vétérinaire, toiletteur, éleveur, soigneur
 
 Matériel de musique: pupitre, diapason, métronome, partition
 Instruments du dentiste: sonde, turbine, miroir, fraise
-Féculents en tubercules: manioc, igname, taro, patate
+Féculents en tubercules: igname, taro, pomme de terre, topinambour
 Types de cols: roulé, cheminée, tunisien, claudine
 
 Coins calmes du jardin: tonnelle, pergola, gloriette, kiosque
@@ -376,7 +376,7 @@ Graines pour oiseaux: millet, alpiste, tournesol, chènevis
 Moyens de transport aériens: avion, planeur, montgolfière, hélicoptère
 Ustensiles du pâtissier: maryse, fouet, moule, douille
 Adjectifs exprimant le calme: serein, paisible, tranquille, détendu
-Fruits à picots: ramboutan, durian, anone, kiwano
+Fruits à picots: ramboutan, durian, corossol, kiwano
 
 Éléments d’un pull: encolure, manche, emmanchure, bord-côte
 Liquides de lavage: lessive, adoucissant, détachant, dégraissant
@@ -444,7 +444,7 @@ Mots du tennis: service, retour, volée, revers
 Animaux vivant en colonies: suricate, marmotte, manchot, castor
 
 Mots pour une fin: conclusion, dénouement, épilogue, terme
-Plantes grasses à épines: cactus, opuntia, mammillaria, échinopsis
+Cactus à épines: opuntia, mammillaria, échinopsis, ferocactus
 Accessoires de réparation cycliste: démonte-pneu, rustine, pompe, démonte-obus
 Commerces de vêtements: friperie, mercerie, chapellerie, bonneterie
 
@@ -456,7 +456,7 @@ Oiseaux migrateurs familiers: hirondelle, coucou, martinet, cigogne
 Gestes pour ranger: empiler, aligner, suspendre, plier
 Fournitures de géométrie: compas, rapporteur, équerre, règle
 Animaux à toison: mouton, alpaga, lama, vigogne
-Mots de l’accueil: bienvenue, bonjour, salut, coucou
+Mots de l’accueil: bienvenue, bonjour, salut, bonsoir
 
 Fruits souvent séchés: datte, figue, abricot, raisin
 Espaces autour d’un immeuble: cour, trottoir, jardin, parvis
@@ -479,7 +479,7 @@ Espaces pour les fleurs: plate-bande, bordure, massif, parterre
 Parties d’un oiseau: bec, aile, plume, croupion
 
 Mots des travaux scolaires: devoir, exposé, dictée, rédaction
-Types de pulls: chandail, cardigan, gilet, polaire
+Hauts chauds en maille ou en polaire: chandail, cardigan, gilet, polaire
 Neige et glace en montagne: congère, névé, sérac, glacier
 Ustensiles pour servir chaud: louche, pince, écumoire, spatule
 
@@ -618,7 +618,7 @@ Petits objets de mercerie: boucle, bobine, épingle, dé
 Plats avec du fromage: fondue, raclette, tartiflette, aligot
 Mots des vacances estivales: baignade, farniente, bronzage, canicule
 
-Mots des jours venteux: brise, rafale, bourrasque, coup-de-vent
+Mots des jours venteux: brise, rafale, bourrasque, coup de vent
 Parties d’une chemise: col, poignet, empiècement, boutonnière
 Plats avec des haricots: cassoulet, chili, feijoada, minestrone
 Petits travaux de peinture: poncer, enduire, peindre, vernir
@@ -659,7 +659,7 @@ Verbes des arts visuels: dessiner, peindre, modeler, graver
 Os du membre supérieur: humérus, radius, cubitus, scaphoïde
 
 Insectes qui construisent: abeille, guêpe, termite, fourmi
-Vocabulaire d’une réunion: agenda, compte-rendu, séance, participants
+Vocabulaire d’une réunion: ordre du jour, compte rendu, séance, participants
 Pièces du jeu d’échecs: roi, tour, cavalier, fou
 Éléments de la bouche: langue, palais, lèvre, gencive
 
@@ -734,7 +734,7 @@ Animaux des eaux froides: morse, narval, béluga, phoque
 Objets pour peser: balance, peson, pèse-lettre, pèse-personne
 
 Éléments du transport routier: carrefour, échangeur, péage, bretelle
-Matières pour la poterie: argile, grès, faïence, porcelaine
+Types de céramiques: argile, grès, faïence, porcelaine
 Verbes du repos: souffler, récupérer, décompresser, somnoler
 Parties de la main: pouce, index, majeur, auriculaire
 
@@ -754,7 +754,7 @@ Places pour s’asseoir: banquette, banc, strapontin, siège
 Légumes à racine comestible: céleri-rave, rutabaga, navet, salsifis
 
 Parties d’une route secondaire: bas-côté, fossé, chaussée, virage
-Animaux solitaires: lynx, blaireau, panda, loutre
+Animaux solitaires: lynx, léopard, panda, loutre
 Feuilles pour la salade: mâche, roquette, laitue, pourpier
 Mots de la photographie: cadrage, focale, exposition, contraste
 
@@ -768,7 +768,7 @@ Insectes des milieux aquatiques: libellule, éphémère, gerris, notonecte
 Éléments de l’appartement: entrée, séjour, balcon, buanderie
 Verbes autour d’un achat: choisir, comparer, payer, réclamer
 
-Mots d’un trajet routier: trajet, pause, embouteillage, arrêt
+Mots d’un trajet routier: départ, embouteillage, détour, pause
 Matériel pour jouer au tennis: balle, raquette, filet, cordage
 Objets pour coudre ou tricoter: aiguille, crochet, pelote, dé
 Motifs en céramique: rosace, spirale, damier, arabesque
@@ -835,7 +835,7 @@ Vêtements pour bébés: body, grenouillère, brassière, barboteuse
 
 Lieux où l’on soigne: cabinet, clinique, hôpital, dispensaire
 Préparations à l’huile d’olive: tapenade, olivade, anchoïade, pistou
-Formes de pluie: pluie, bruine, averse, ondée
+Formes de pluie: crachin, bruine, averse, ondée
 Sacs et bagages: fourre-tout, cabas, malle, sacoche
 
 Actions sur un clavier: saisir, effacer, valider, tabuler
@@ -868,7 +868,7 @@ Pâtisseries en pâte à choux: religieuse, chouquette, éclair, profiterole
 Bois pour les meubles: chêne, hêtre, merisier, teck
 Temps sec et chaud: chaleur, sécheresse, canicule, fournaise
 
-Éléments des freins cyclistes: frein, patin, disque, levier
+Éléments des freins cyclistes: étrier, patin, disque, levier
 Façons de préparer le café: filtrer, moudre, infuser, percoler
 Outils pour le dessin technique: té, règle, équerre, compas
 Parties d’une fontaine: bassin, vasque, jet, goulotte
@@ -918,7 +918,7 @@ Mammifères à longue queue: singe, genette, écureuil, rat
 Termes du pain au levain: rafraîchi, pousse, fermentation, grigne
 Rangs dans la fratrie: aîné, cadet, benjamin, puîné
 
-Outils des plantations: plantoir, transplantoir, jardinière, arrosoir
+Outils des plantations: plantoir, transplantoir, tarière, arrosoir
 Jeux à lancer: pétanque, palets, anneaux, fléchettes
 Produits issus du cacao: poudre, beurre, chocolat, grué
 Passages à vélo: voie, bande, piste, vélorue
@@ -949,7 +949,7 @@ Essences de menuiserie: chêne, noyer, hêtre, merisier
 Mesures de durée: seconde, minute, heure, semaine
 
 Cuivres à embouchure: trompette, trombone, tuba, cornet
-Reliefs côtiers: falaise, dune, estuaire, presqu’île
+Formes du littoral: falaise, dune, estuaire, presqu’île
 Traces du crayon: trait, hachure, esquisse, gribouillis
 Animaux à sabots: âne, zèbre, bison, poney
 
@@ -995,7 +995,7 @@ Riment avec mouche: bouche, louche, douche, souche
 
 Au potager en gousse: pois, fève, haricot, soja
 Ensembles de musiciens: duo, trio, quatuor, quintette
-Sur un clavier: espace, entrée, majuscule, échappement
+Sur un clavier: espace, entrée, tabulation, Échap
 Outils pour serrer: étau, serre-joint, tenaille, pince-étau
 
 Bruits du vent: sifflement, bruissement, mugissement, hurlement
@@ -1029,13 +1029,13 @@ Villes du Sénégal: Dakar, Saint-Louis, Thiès, Ziguinchor
 Formation en anti: antibuée, antichoc, antivol, antitache
 
 Plantes aromatiques: thym, romarin, basilic, ciboulette
-Pièces de domino: double blanc, double six, double deux, double trois
+Dominos doubles: double blanc, double six, double deux, double trois
 Forces en physique: poids, poussée, frottement, tension
 Riment avec salade: balade, cascade, façade, limonade
 
 Organes des plantes: feuille, bourgeon, racine, tige
 Villes de Romandie: Genève, Lausanne, Neuchâtel, Sion
-Cadrages en photographie: plongée, contre-plongée, plan serré, plan large
+Angles de prise de vue et cadrages: plongée, contre-plongée, plan serré, plan large
 Rires écrits: ha ha, hi hi, hé hé, ho ho
 
 Mesures d’angle: degré, radian, grade, tour complet
@@ -1065,7 +1065,7 @@ Riment avec miette: assiette, belette, fourchette, baguette
 
 Pièces d’une veste: revers, poche, doublure, bouton
 Formes de cabanes: tipi, igloo, hutte, yourte
-Dessiner par empreinte: gravure, estampe, linogravure, lithographie
+Procédés de réalisation d’estampes: gravure, estampe, linogravure, lithographie
 Épices en graines: cumin, fenouil, coriandre, carvi
 
 Gaz de l’air sec: azote, oxygène, argon, néon
@@ -1085,7 +1085,7 @@ Parties du visage: menton, tempe, pommette, narine
 
 Accessoires de dessin: fusain, estompe, sanguine, pastel
 Niveaux d’une maison: sous-sol, rez-de-jardin, étage, grenier
-Carnavals célèbres à: Nice, Dunkerque, Granville, Québec
+Villes aux carnavals célèbres: Nice, Dunkerque, Granville, Québec
 Riment avec joie: soie, oie, voie, proie
 
 Pièces d’un moulin: meule, trémie, auget, blutoir
@@ -1101,7 +1101,7 @@ Riment avec frisson: buisson, hérisson, nourrisson, poisson
 Métaux conducteurs: cuivre, aluminium, argent, or
 Pour les plantes en pot: terreau, soucoupe, tuteur, paillis
 Émotions de la peur: effroi, crainte, angoisse, appréhension
-Commencent par le son ch: chalet, chiffon, chardon, charbon
+Mots commençant par le son « ch »: chalet, chiffon, chardon, charbon
 
 À l’atelier du luthier: rabot, gouge, canif, varlope
 En été sur la plage: parasol, serviette, transat, seau
@@ -1189,7 +1189,7 @@ Dans la reliure: mors, tranchefile, gardes, tranche
 Caractéristiques du son: timbre, fréquence, intensité, durée
 
 Matières de vitrage: verre, acrylique, polycarbonate, silice
-Légumes à bulbe: ail, oignon, échalote, fenouil
+Alliacées en cuisine: ail, oignon, échalote, poireau
 Jeux de boules: bocce, pétanque, lyonnaise, bowling
 Termes de ponctuation: virgule, point, parenthèse, guillemet
 
@@ -1213,13 +1213,13 @@ Dans un télescope: oculaire, miroir concave, tube optique, monture
 Homophones de cent: sang, sans, sent, s’en
 Habits pour la pluie: ciré, imperméable, poncho, bottes
 
-Fleurs à bulbe: jacinthe, narcisse, crocus, perce-neige
+Fleurs de plantes à bulbe: jacinthe, narcisse, tulipe, perce-neige
 Appareils pour écouter: gramophone, baladeur, tourne-disque, magnétophone
-Outils pour nouer: crochet, navette, aiguille, fuseau
+Outils pour travailler le fil: crochet, navette, aiguille, fuseau
 Riment avec ressac: vrac, lac, hamac, sac
 
 En céramique: argile, faïence, grès, porcelaine
-Dans les cheveux: serre-tête, barrette, élastique, chouchou
+Accessoires pour attacher ou retenir les cheveux: serre-tête, barrette, élastique, chouchou
 Mots en arrière: arrière-cour, arrière-goût, arrière-plan, arrière-saison
 Préparations au chocolat: ganache, truffe, mousse, glaçage
 
@@ -1253,8 +1253,8 @@ Alliages du cuivre: laiton, bronze, maillechort, cupro-nickel
 Temps de la journée: aube, matin, midi, crépuscule
 Mots en co: cohabiter, coexister, copiloter, covoiturer
 
-Sols de revêtement: parquet, linoléum, jonc de mer, carrelage
-Récompenses du cinéma: palme d’or, lion d’or, ours d’or, césar
+Revêtements de sol: parquet, linoléum, jonc de mer, carrelage
+Récompenses du cinéma: Palme d’or, Lion d’or, Ours d’or, César
 Types de manches: raglan, ballon, gigot, kimono
 Riment avec danse: chance, anse, transe, balance
 
@@ -1278,7 +1278,7 @@ Graduations de longueurs: centimètre, millimètre, mètre, décimètre
 Pièces d’un escalier: marche, contremarche, limon, nez
 Riment avec fromage: plumage, bagage, image, rivage
 
-Départs en avion: roulage, décollage, montée, croisière
+Phases d’un vol: roulage, décollage, montée, croisière
 Outils de jardinage: binette, râteau, serfouette, sécateur
 Mots débutant par mal: malentendu, maladresse, malchance, malfaçon
 Cris de chiens: aboiement, jappement, grognement, gémissement
@@ -1298,7 +1298,7 @@ Outils à percussion: maillet, massette, marteau, mailoche
 Famille de la danse: danseur, danseuse, dansant, redanser
 Autour d’une comète: noyau, chevelure, queue de gaz, orbite
 
-Objets de boulier: cadre, tige, boule, traverse
+Éléments d’un boulier: cadre, tige, boule, traverse
 Matériaux de chantier: mortier, béton, enduit, plâtre
 Villes du Maroc: Rabat, Tanger, Fès, Marrakech
 Riment avec bocal: local, vocal, bancal, festival
@@ -1314,7 +1314,7 @@ Douceurs du Maghreb: makrout, baklava, ghribia, chebakia
 Mots en contre: contrepoids, contreplaqué, contresens, contretemps
 
 Métiers du livre: libraire, éditeur, relieur, typographe
-Linge de table: nappe, set, serviette, napperon
+Linge et accessoires de table: nappe, set de table, serviette, napperon
 Famille du verbe coudre: couture, couturier, découdre, recoudre
 Types de biomes: taïga, steppe, savane, toundra
 
@@ -1334,7 +1334,7 @@ Accessoires du nageur: bonnet, pince-nez, palmes, lunettes
 Fruits à pépins: pomme, poire, raisin, coing
 
 Sports d’hiver: ski de fond, curling, hockey, luge
-Sens du regard: œil, rétine, iris, pupille
+Œil et ses parties: œil, rétine, iris, pupille
 Riment avec dînette: chaussette, noisette, sonnette, omelette
 Ancêtres du stylo: stylet, calame, plume d’oie, porte-plume
 
@@ -1368,7 +1368,7 @@ Qualificatifs d’odeurs: rance, moisi, renfermé, fade
 Marques du pinceau: glacis, lavis, empâtement, aplat
 Verbes qui évoquent l’esquive: éviter, esquiver, éluder, contourner
 
-Au cœur du volcan: magma, cratère, cheminée, lave
+Vocabulaire du volcan: magma, cratère, cheminée, lave
 Recettes bretonnes: kouign-amann, far breton, kig ha farz, cotriade
 Étapes de la lessive: trempage, lavage, rinçage, essorage
 Riment avec flocon: cocon, faucon, balcon, flacon
@@ -1395,8 +1395,8 @@ Quatre rimes en ou: caillou, bijou, chou, genou
 
 Exemples de fossiles: ammonite, trilobite, bélemnite, bois pétrifié
 Théâtre d’ombres: silhouette, écran, contre-jour, projection
-Début du mot auto: autocollant, autographe, autoportrait, automobile
-Agiter dans tous les sens: secouer, remuer, balancer, brandir
+Mots commençant par auto: autocollant, autographe, autoportrait, automobile
+Agiter dans tous les sens: secouer, remuer, balancer, ballotter
 
 Paysages de montagne: alpage, col, glacier, sommet
 Pâtes à tarte: feuilletée, brisée, sablée, sucrée
@@ -1419,7 +1419,7 @@ Au jardin en hiver: voile de serre, paillage, châssis, cloche
 Formes de verre optique: biconvexe, biconcave, plan-convexe, plan-concave
 
 Remplissages de coussins: kapok, duvet, mousse, épeautre
-En plastique courant: PVC, polyéthylène, polystyrène, PET
+Plastiques courants: PVC, polyéthylène, polystyrène, PET
 Éléments d’une rivière: berge, lit, rive, affluent
 Riment avec clameur: rumeur, humeur, chaleur, vapeur
 
@@ -1439,8 +1439,8 @@ Poissons à long corps: anguille, congre, murène, lamproie
 Mots en demi: demi-tour, demi-lune, demi-heure, demi-finale
 
 Coffres et boîtes: coffre, cassette, malle, coffret
-De la main du peintre: palette, chevalet, godet, brosse
-Oiseaux sans vol: autruche, émeu, casoar, kiwi
+Matériel du peintre: palette, chevalet, godet, brosse
+Oiseaux incapables de voler: autruche, émeu, casoar, kiwi
 Riment avec cahier: clavier, tablier, soulier, encrier
 
 Unités de courant: ampère, milliampère, microampère, kiloampère
@@ -1460,7 +1460,7 @@ Verbes en re: refaire, relancer, repeindre, recoller
 
 Petits outils de mercerie: aiguille, épingle, crochet, passe-lacet
 Pièces musicales: sonate, nocturne, étude, caprice
-Enclos pour animaux: volière, clapier, étable, poulailler
+Abris et enclos pour animaux: volière, clapier, étable, poulailler
 Riment avec marée: purée, soirée, contrée, entrée
 
 Dans un casse-noix: charnière, levier, mâchoire, poignée
@@ -1493,7 +1493,7 @@ Outils de dessin noir: graphite, fusain, pierre noire, encre de Chine
 Longues durées du calendrier: décennie, siècle, millénaire, trimestre
 Verbes de l’arrivée: parvenir, accoster, débarquer, aborder
 
-Objets pour la photo: déclencheur, parasoleil, filtre photo, capuchon
+Objets pour la photo: déclencheur, pare-soleil, filtre photo, capuchon
 Formes chantées: canon, comptine, ballade, berceuse
 Sensation d’être tranquille: calme, quiétude, paix, détente
 Mots en micro: microclimat, microcosme, microscope, microfibre
@@ -1553,7 +1553,7 @@ Villes corses: Ajaccio, Bastia, Calvi, Corte
 Construction du tissu: chaîne, trame, lisière, fil
 Riment avec méduse: buse, ruse, muse, écluse
 
-Famille de la voix: vocal, vocalise, vocaliser, voisement
+Mots de la famille de « voix »: vocal, vocalise, vocaliser, voisement
 Outils de topographie: décamètre, théodolite, niveau optique, mire
 Récipients pour verser: pichet, verseuse, cruche, carafe
 Unités de pression: pascal, kilopascal, hectopascal, bar
@@ -1564,7 +1564,7 @@ Bacs de rangement: caisse, casier, bac, plateau
 Avec le préfixe dé: déplier, défaire, dénouer, dévisser
 
 Massifs de France: Morvan, Cévennes, Maures, Estérel
-Bouchées de fête: canapé, verrine, toast, bouchée
+Bouchées de fête: canapé, verrine, toast, gougère
 Parties du tablier: bavette, poche, ceinture, attache
 Riment avec navette: mouette, lunette, trompette, boulette
 
@@ -1615,7 +1615,7 @@ Verbes des trajectoires: dévier, bifurquer, obliquer, zigzaguer
 
 Préparation du papier: pâte, tamis, presse, séchage
 Nouilles japonaises: udon, soba, ramen, somen
-Atteindre les sommets: gravir, grimper, escalader, hisser
+Progression vers le haut: gravir, grimper, escalader, se hisser
 Jeux dans la cour: marelle, corde à sauter, chat perché, jeu du béret
 
 Seuil d’une maison: perron, paillasson, sonnette, poignée
@@ -1660,7 +1660,7 @@ Terminaisons en ture: clôture, bouture, rature, ceinture
 
 Décors de reliure: dorure, fleuron, filet, arabesque
 Galettes du monde: blini, injera, dosa, baghrir
-Bouger avec peine: clopiner, tituber, trimbaler, cahoter
+Avancer avec difficulté: clopiner, tituber, trébucher, cahoter
 Éléments d’un engrenage: dent, axe, pignon, crémaillère
 
 Mesure du temps: horloge, clepsydre, sablier, chronomètre
@@ -1674,13 +1674,13 @@ Multiples de mille: deux mille, trois mille, dix mille, cent mille
 Déplacements sur un escalier: monter, descendre, redescendre, remonter
 
 Genres en peinture: autoportrait, nature morte, paysage, marine
-Bruits du bricolage: martèlement, raclement, grincement, ponçage
+Bruits du bricolage: martèlement, raclement, grincement, crissement
 Liaisons par bateau: bac, traversier, navette, ferry
 Riment avec fraise: braise, glaise, chaise, falaise
 
 Pièces mécaniques circulaires: rondelle, joint torique, anneau, œillet
 Mots en quadri: quadrillage, quadrilatère, quadrimestre, quadripède
-Deux mots de couleur: bleu ciel, vert pomme, rose pâle, gris perle
+Noms de couleurs en deux mots: bleu ciel, vert pomme, rose pâle, gris perle
 Riment avec gourde: lourde, sourde, bourde, balourde
 
 Éclats dans le ciel: éclair, étoile filante, feu d’artifice, aurore polaire
@@ -1714,7 +1714,7 @@ Villes du Mali: Bamako, Ségou, Kayes, Sikasso
 Préfixe de répétition: relire, retaper, replanter, recoudre
 
 En laboratoire d’optique: lentille, prisme, laser, miroir
-Figures en cartes: roi, dame, valet, cavalier
+Figures du tarot: roi, dame, valet, cavalier
 Effets du vent: érosion, envol, dérive, dispersion
 Riment avec phrase: vase, case, base, extase
 
@@ -1731,7 +1731,7 @@ Riment avec aubergine: bobine, farine, vitrine, cabine
 Dessin d’une carte: légende, symbole, échelle, quadrillage
 Récipients pour jardiner: jardinière, pot, bac, suspension
 Plats à base de riz: pilaf, paella, risotto, jambalaya
-Mots commençant par hypo: hypoglycémie, hypotension, hypothermie, hypocalorie
+Mots commençant par hypo: hypoglycémie, hypotension, hypothermie, hypovitaminose
 
 Dans un meuble: étagère, porte, poignée, tiroir
 Régions du spectre: infrarouge, ultraviolet, visible, rayons X
@@ -1759,7 +1759,7 @@ Pâtisseries à pâte levée: brioche, kouglof, chinois, panettone
 Sentiments en attente: impatience, espoir, appréhension, confiance
 
 Petits bris de matière: éclat, brisure, fragment, esquille
-Famille de la glace: glacier, glaciaire, glacière, glaçon
+Mots de la famille de « glace »: glacier, glaciaire, glacière, glaçon
 Villes de Côte d’Ivoire: Abidjan, Bouaké, San-Pédro, Korhogo
 Tresses en coiffure: en épi, africaine, en couronne, française
 
@@ -1809,7 +1809,7 @@ Marchés de plein air: braderie, vide-grenier, foire, brocante
 Couleurs composées: bleu nuit, vert d’eau, rose bonbon, gris perle
 
 Changements d’état: fusion, ébullition, sublimation, condensation
-Tenues de ballet: tutu, justaucorps, chaussons, collant
+Tenues de ballet: tutu, justaucorps, chaussons, collants
 Secteurs de Québec: Limoilou, Beauport, Sillery, Charlesbourg
 Riment avec avenue: bienvenue, tenue, venue, retenue
 

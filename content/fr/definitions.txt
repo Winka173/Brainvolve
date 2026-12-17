@@ -11,7 +11,7 @@ Enveloppe de tissu dans laquelle on glisse un oreiller | taie | écharpe, chemis
 Endroit aménagé le long d’une voie ferrée pour monter dans un train | quai | aiguillage, tunnel, passage à niveau
 Voie réservée principalement à la circulation des vélos | piste cyclable | voie ferrée, passerelle, boulevard
 Partie d’une rue surélevée où circulent les piétons | trottoir | chaussée, accotement, rond-point
-Espace où les avions roulent avant de décoller et après avoir atterri | piste | hangar, terminal, passerelle
+Voie sur laquelle les avions décollent et atterrissent | piste | hangar, terminal, passerelle
 Ouverture pratiquée dans la coque ou la paroi d’un bateau pour laisser entrer la lumière | hublot | ancre, ponton, gouvernail
 Itinéraire provisoire qui contourne une portion de route fermée | déviation | bretelle, carrefour, impasse
 Véhicule sur rails qui circule généralement à la surface dans une ville | tramway | autobus, trolleybus, taxi
@@ -31,7 +31,7 @@ Poussière fine produite par les fleurs et nécessaire à leur reproduction | po
 Personne qui répare ou fabrique des chaussures | cordonnier | costumier, vitrier, serrurier
 Personne qui élève des abeilles pour récolter notamment leur miel | apiculteur | horticulteur, maraîcher, meunier
 Artisan qui façonne et cuit des objets en argile | potier | ébéniste, tapissier, miroitier
-Personne qui prépare de la farine en faisant moudre du grain | meunier | boulanger, grainetier, confiseur
+Personne dont le métier est de moudre le grain pour en faire de la farine | meunier | boulanger, grainetier, confiseur
 Personne dont le métier est de préparer et de vendre des bouquets | fleuriste | libraire, primeur, vannier
 Professionnel qui taille et pose des vitres | vitrier | plombier, couvreur, maçon
 Personne qui conduit un orchestre pendant un concert | chef d’orchestre | accordeur, luthier, régisseur
@@ -39,7 +39,7 @@ Artisan qui fabrique ou répare des instruments comme le violon | luthier | horl
 Personne qui crée des meubles en bois en apportant un soin particulier à leur finition | ébéniste | couvreur, carreleur, ferronnier
 Artisan spécialisé dans la fabrication d’objets en osier tressé | vannier | chapelier, faïencier, marbrier
 Ouvrage qui rassemble des cartes géographiques | atlas | dictionnaire, annuaire, almanach
-Petit livre dans lequel on note les rendez-vous à leurs dates | agenda | manuel, registre, catalogue
+Carnet ou calendrier dans lequel on inscrit ses rendez-vous | agenda | manuel, registre, catalogue
 Liste des termes spécialisés d’un ouvrage accompagnés de leur explication | glossaire | préface, index, bibliographie
 Texte placé au début d’un livre pour le présenter au lecteur | préface | épilogue, légende, dédicace
 Courte inscription qui explique ce que montre une image | légende | citation, marge, sommaire
@@ -59,7 +59,7 @@ Enlever la peau d’un fruit ou d’un légume | éplucher | hacher, écraser, r
 Réduire un aliment en petits filaments à l’aide d’une râpe | râper | napper, mouler, peler
 Travailler une pâte pour la rendre homogène et souple | pétrir | chemiser, saupoudrer, trancher
 Rendre solide un liquide en le refroidissant suffisamment | congeler | évaporer, dissoudre, filtrer
-Donner une forme plus courte à un vêtement en relevant son bord | raccourcir | élargir, amidonner, repriser
+Réduire la longueur d’un vêtement | raccourcir | élargir, amidonner, repriser
 Enlever les faux plis d’un tissu à l’aide d’un fer chaud | repasser | plier, rapiécer, broder
 Former des mailles avec du fil et des aiguilles | tricoter | teindre, lustrer, gaufrer
 Réparer un trou dans un vêtement en reconstituant le tissu avec du fil | repriser | découdre, piquer, plisser
@@ -70,7 +70,7 @@ Fixer une chose en l’entourant d’un lien serré par un nœud | nouer | limer
 Débarrasser une surface de l’eau qui la couvre à l’aide d’un linge | essuyer | asperger, vaporiser, tremper
 Instrument qui indique la température | thermomètre | baromètre, altimètre, chronomètre
 Instrument qui mesure la pression de l’air ambiant | baromètre | hygromètre, tachymètre, anémomètre
-Appareil qui minutie la durée exacte d’une course | chronomètre | métronome, décamètre, voltmètre
+Appareil qui mesure la durée d’une course | chronomètre | métronome, décamètre, voltmètre
 Instrument réglable qui bat la mesure à intervalles réguliers | métronome | diapason, microphone, accordéon
 Petit instrument à branches métalliques qui donne une note de référence quand on le fait vibrer | diapason | archet, sourdine, accordéon
 Instrument qui permet d’observer de près des éléments invisibles à l’œil nu | microscope | télescope, jumelles, boussole
@@ -79,14 +79,14 @@ Instrument d’orientation qui sert notamment à mesurer la hauteur d’un astre
 Appareil qui reproduit sur papier l’image d’un document | photocopieur | haut-parleur, destructeur de papier, routeur
 Appareil qui projette sur un écran une image venue d’une source vidéo | vidéoprojecteur | téléphone, scanner, micro
 Qui laisse passer la lumière et permet de voir nettement à travers | transparent | opaque, granuleux, épais
-Qui ne laisse pas passer la lumière | opaque | translucide, étanche, brillant
+Qui ne laisse pas passer la lumière | opaque | translucide, transparent, diaphane
 Qui ne laisse pas passer l’eau | imperméable | poreux, friable, fragile
 Qui contient de nombreux petits trous par lesquels un liquide peut passer | poreux | hermétique, lisse, compact
 Qui peut se tordre ou se plier facilement sans casser | souple | raide, cassant, rigide
 Qui se réduit facilement en miettes quand on le presse | friable | flexible, fibreux, gluant
 Qui reprend sa forme initiale après avoir été étiré | élastique | cassant, rigide, collant
 Qui est couvert de petites bosses semblables à des grains | granuleux | poli, uni, soyeux
-Dont la surface laisse facilement échapper ce qui s’y appuie | glissant | rugueux, collant, râpeux
+Sur lequel les pieds ou les pneus perdent facilement leur adhérence | glissant | rugueux, collant, râpeux
 Qui renvoie peu de lumière et ne présente pas de reflet brillant | mat | verni, lustré, miroitant
 Sentiment agréable qui suit la disparition d’une inquiétude | soulagement | jalousie, méfiance, ennui
 Chagrin de ne pas retrouver une époque ou un lieu que l’on a aimé | nostalgie | impatience, fierté, gratitude

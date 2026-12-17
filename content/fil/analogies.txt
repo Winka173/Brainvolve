@@ -1,6 +1,6 @@
 aso : tuta :: pusa : ? | kuting | bulo, biik, sisiw
 kalabaw : bulo :: baboy : ? | biik | kuting, tuta, sisiw
-gitara : kinakalabit ang kuwerdas :: biyolin : ? | hinihila ang arko sa mga kuwerdas | hinihipan sa isang dulo, pinapalo ng pamalo, inaalog para tumunog
+gitara : kinakalabit ang kuwerdas :: biyolin : ? | ikinikiskis ang arko sa mga kuwerdas | hinihipan sa isang dulo, pinapalo ng pamalo, inaalog para tumunog
 manok : manukan :: kabayo : ? | kuwadra | palaisdaan, silid-aklatan, pantalan
 gatas : baka :: balahibo para sa lana : ? | tupa | kalapati, kuhol, pagong
 bubuyog : pulot :: gagamba : ? | sapot | pugad na putik, tumpok ng dahon, balat na may tinik
@@ -21,7 +21,7 @@ tinapay : panaderya :: gamot : ? | botika | talyer, bodega ng gulay, palaruan
 gunting : paggupit :: pambura : ? | pagbura | pagtupi, pagpinta, pagtahi
 sandok : pagsandok :: salaan : ? | pagsala | pagprito, paghiwa, pagbati
 pala : paghukay :: walis : ? | pagwawalis | pagpupunas, pagtatali, pagdidilig
-kudkuran : pagkayod :: pigaang pangkatas : ? | pagpiga | pagpapakulo, paghahalo, pagbabalat
+kudkuran : pagkayod :: pigaang pangprutas : ? | pagpiga | pagpapakulo, paghahalo, pagbabalat
 plantsa : pagtanggal ng gusot :: bentilador : ? | pagpapahangin | pagpapatamis, pagpapatigas, pagpapaalat
 termometro : temperatura :: timbangan : ? | bigat | haba, oras, bilis
 kompas : direksiyon :: orasan : ? | oras | temperatura, lalim, bigat
@@ -32,11 +32,11 @@ sinturon : hebilya :: sapatos na de-tali : ? | sintas | sipit ng damit, kandado,
 gunting : dalawang talim :: bisikleta : ? | dalawang gulong | dalawang hagdanan, dalawang bintana, dalawang susi
 susi : kandado :: pambukas ng lata : ? | lata | supot na tela, tubong goma, palayok
 aklat : pahina :: hagdan : ? | baitang | laylayan, sakong, hawakan
-kapote : ulan :: salamin sa araw : ? | silaw | hamog sa damo, batong nasa daan, alon sa dagat
+kapote : ulan :: salaming pang-araw : ? | silaw | hamog sa damo, batong nasa daan, alon sa dagat
 istante : aklat :: sabitan : ? | amerikana | sabaw, hamog, liwanag
 pitaka : pera :: kamalig : ? | ani | putik, disenyo, yelo
-bote : nakasara sa tansan :: sobre : ? | nakasara sa pandikit | nakatupi sa aparador, nakatali sa poste, nakasabit sa pako
-lapis : grapito :: kandila : ? | pagkit | sintas, tansan, bulaklak
+bote : tinatakpan ng tansan :: sobre : ? | sineselyuhan ng pandikit | nakatupi sa aparador, nakatali sa poste, nakasabit sa pako
+lapis : grapito :: kandila : ? | waks | sintas, tansan, bulaklak
 pamaypay na anahaw : dahon :: palayok : ? | luwad | tela, goma, karton
 panadero : panaderya :: barbero : ? | barberya | palaisdaan, sinehan, palayan
 mekaniko : nagkukumpuni ng sasakyan :: mananahi : ? | nagtatahi ng damit | nagtuturo ng sayaw, naggugupit ng buhok, nagtitinda ng isda
@@ -45,7 +45,7 @@ pintor : pinta :: eskultor : ? | eskultura | resibo, biskwit, tiket
 tsuper : sasakyang panlupa :: piloto : ? | sasakyang panghimpapawid | bangkang de-sagwan, bisikleta, kariton
 arkitekto : plano ng gusali :: kartograpo : ? | mapa | resipe, liham, kuwento
 dentista : ngipin :: barbero : ? | buhok | balat ng saging, sahig, gulong
-plomero : tubo :: elektrisyan : ? | kawad | pamunas, sinulid, panukat na tasa
+plomero : tubo :: elektrisista : ? | kawad | pamunas, sinulid, panukat na tasa
 panadero : pugon :: hardinero : ? | kalaykay | makinilya, takure, karayom sa pananahi
 magsasaka : palay :: mangingisda : ? | isda | luwad, tanso, kawayan
 luwad : palayok :: dahon ng pandan : ? | banig | salamin, kalderong bakal, takure
@@ -79,7 +79,7 @@ ligo : paliguan :: laro : ? | palaruan | hugasan, hagdanan, lutuan
 linis : maglinis :: tahi : ? | magtahi | gumupit, magbihis, tumayo
 ulan : maulan :: hangin : ? | mahangin | maulap, maalinsangan, mahalumigmig
 bubong : ibabaw ng bahay :: pundasyon : ? | ilalim ng bahay | bungad ng bintana, gitna ng pinto, kisame ng kuwarto
-metro : haba :: litro : ? | dami ng likido | bilis, temperatura, direksiyon
+metro : haba :: litro : ? | bolyum | bilis, temperatura, direksiyon
 kilogramo : isang libong gramo :: kilometro : ? | isang libong metro | isang daang metro, sampung metro, isang milyong metro
 minuto : animnapung segundo :: oras : ? | animnapung minuto | anim na minuto, sandaang minuto, labindalawang minuto
 isang linggo : pitong araw :: isang taon : ? | labindalawang buwan | apat na buwan, walong buwan, sampung buwan
@@ -105,6 +105,6 @@ nagugutom : kumain :: nauuhaw : ? | uminom | maupo, tumakbo, magsuklay
 ngiti : tuwa :: pagsimangot : ? | pagkayamot | pananabik, pagkagiliw, kapanatagan
 tahimik : payapa :: masaya : ? | maligaya | maingay, maluwag, pagal
 mabilis : matulin :: mabagal : ? | makupad | antukin, balisa, matipid
-kapitbahay : katabi ng bahay :: kaklase : ? | kasama sa klase | kasama sa bus, katabi sa palengke, kapatid sa ama
+kapitbahay : nakatira sa kalapit na bahay :: kaklase : ? | kasama sa klase | kasama sa bus, katabi sa palengke, kapatid sa ama
 larawang kuha ng litratista : kamera :: liham na sulat-kamay : ? | panulat | kaldero, busina, pihitan
 kurtina : bintana :: punda : ? | unan | aparador, sahig, salamin

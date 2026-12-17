@@ -4,7 +4,7 @@ doktor gigi : gigi :: pakar mata : ? | mata | telinga, hati, kulit
 tukang jahit : jarum :: tukang cat : ? | berus | pembaris, penebuk, penukul
 posmen : surat :: penghantar makanan : ? | makanan | perabot, alat ganti, kain
 pustakawan : buku :: penjaga zoo : ? | haiwan | artifak, setem, jubin
-jurugambar : kamera :: tukang kebun : ? | cangkul | stapler, termometer, mikrofon
+jurugambar : kamera :: tukang kebun : ? | cangkul | pengokot, termometer, mikrofon
 nelayan : ikan :: penternak lebah : ? | lebah | ulat, tebuan, belalang
 tukang paip : paip air :: juruelektrik : ? | pendawaian | longkang, tingkap, perabot
 pengadil : perlawanan :: konduktor : ? | persembahan orkestra | pameran lukisan, bengkel jahitan, pasar tani
@@ -14,7 +14,7 @@ jam : masa :: termometer : ? | suhu | jarak, jisim, isi padu
 penimbang : berat :: pita ukur : ? | panjang | suhu, masa, bunyi
 kompas : arah :: jam randik : ? | tempoh | tekanan, kelajuan, suhu
 teropong : objek jauh :: mikroskop : ? | objek amat kecil | objek terlalu terang, objek terlalu berat, objek terlalu panas
-mikrofon : bunyi :: kamera : ? | gambar | bau, rasa, suhu
+mikrofon : bunyi :: kamera : ? | cahaya | bau, rasa, suhu
 pen : menulis :: gunting : ? | menggunting | mengikat, menggam, mengukur
 penyapu : lantai :: berus gigi : ? | gigi | rambut, kuku, bibir
 sikat : rambut :: seterika : ? | pakaian | pinggan, tingkap, permaidani
@@ -29,7 +29,7 @@ sarung tilam : tilam :: sarung telefon : ? | telefon | tetikus, pembesar suara, 
 kotak pensel : pensel :: bekas kanta lekap : ? | kanta lekap | sikat, cermin mata, berus gigi
 rak kasut : kasut :: rak buku : ? | buku | pinggan, pasu, botol
 poket seluar : seluar :: laci meja : ? | meja | tikar, pemadam, tuala
-pintu : tombol :: laci : ? | pemegang | alas kaki, pengelap, engsel
+pintu : tombol :: laci : ? | pemegang | alas kaki, pengelap, baldi
 rumah : bumbung :: botol : ? | penutup botol | label, rak, dulang
 buku : halaman :: bangunan : ? | tingkat | lorong, perabot, lampu
 motosikal : hendal :: kereta : ? | stereng | tali sawat, bonet, pengelap cermin
@@ -53,7 +53,7 @@ gandum : tepung gandum :: beras : ? | tepung beras | serbuk koko, gula pasir, bi
 jagung : bertongkol :: pisang : ? | bertandan | berkelopak, berumbi, berduri
 bunga : kelopak :: daun : ? | urat | putik, debunga, isi buah
 pokok : akar :: rumah : ? | asas | tingkap, pintu, bumbung
-pokok kelapa : darat :: teratai : ? | kolam | gurun, gua, kawasan berais
+pokok bakau : paya bakau :: teratai : ? | kolam | gurun, gua, kawasan berais
 durian : duri :: kelapa : ? | sabut | sisik, bulu, taring
 udang : kulit keras :: ikan bersisik : ? | sisik | tanduk, bulu, sayap
 burung : sayap :: ikan : ? | sirip | tanduk, kaki, misai

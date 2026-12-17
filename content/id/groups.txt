@@ -3,7 +3,7 @@ Bumbu dapur: ketumbar, kunyit, kemiri, jintan
 Hewan bercangkang: siput, kura-kura, kerang, tiram
 Alat tulis: pensil, pulpen, spidol, krayon
 
-Wadah minum: gelas, cangkir, mug, tumbler
+Wadah minum: gelas, cangkir, mug, botol minum
 Kain bercorak tradisional: batik, songket, lurik, ulos
 Burung peliharaan: kenari, perkutut, murai, kakatua
 Pohon buah tropis: mangga, jambu, nangka, durian
@@ -20,7 +20,7 @@ Alat musik tiup: terompet, seruling, harmonika, klarinet
 
 Perlengkapan mengepel: kain pel, ember pel, kepala pel, pemeras pel
 Umbi untuk direbus: singkong, ubi jalar, talas, ganyong
-Jajanan kenyal manis: dodol, jenang, mochi, wajik
+Jajanan kenyal manis: dodol, jenang, moci, wajik
 Penanda waktu: jam dinding, arloji, kalender, jam pasir
 
 Bahan pembuat pagar: bambu, besi, batu bata, kawat
@@ -28,9 +28,9 @@ Bahan pembuat bubur: beras, sagu, havermut, tepung beras
 Alat untuk mengikat: tali rafia, karet gelang, tali kur, tali tambang
 Pelindung saat hujan: payung, jas hujan, bot hujan, tudung hujan
 
-Benda penghalang cahaya: tirai, vitrase, kerai, tabir
+Penutup jendela: tirai, vitrase, kerai, rana
 Makanan dari kedelai: tahu, tempe, tauco, kembang tahu
-Kaki empat peliharaan: kucing, anjing, kelinci, marmut
+Hewan peliharaan berkaki empat: kucing, anjing, kelinci, marmut
 Sayuran daun: kangkung, bayam, selada, sawi
 
 Tempat menyimpan uang: dompet, celengan, brankas, laci kasir
@@ -49,12 +49,12 @@ Kacang untuk dimakan: kacang tanah, kacang hijau, kacang merah, kacang polong
 Ciri kulit buah: berbintik, berlekuk, berlilin, berbulu
 
 Bagian lemari: pintu lemari, ambalan, rel laci, gantungan
-Alat penghancur bumbu: cobek, blender, chopper, ulekan
+Alat penghancur bumbu: cobek, blender, lumpang, ulekan
 Hidangan berbahan telur: telur dadar, telur balado, telur rebus, telur asin
 Bagian tubuh berkuku: ibu jari, jari telunjuk, kelingking, jari tengah
 
 Sumber aroma ruangan: bunga rampai, gel pewangi, diffuser, lilin aroma
-Lauk siap goreng: nugget, kaki naga, rolade, tempura
+Lauk siap goreng: naget, kaki naga, rolade, tempura
 Jenis penutup kepala: topi pet, kupluk, baret, bandana
 Bagian sapu: bulu sapu, gagang sapu, kepala sapu, kait sapu
 
@@ -66,7 +66,7 @@ Buah dengan bulir: jeruk manis, jeruk bali, jeruk nipis, jeruk limau
 Jajanan rasa gurih: pastel, risoles, lemper, arem-arem
 Masakan berkuah santan: opor, gulai, tongseng, sayur lodeh
 Kukis bercita rasa manis: nastar, lidah kucing, kue semprit, kue sagu
-Buah dalam rujak: bengkuang, kedondong, mangga muda, jambu air
+Bahan rujak buah: bengkuang, kedondong, mangga muda, jambu air
 
 Lauk ikan air tawar: lele, gurami, patin, mujair
 Rempah aromatik kering: cengkih, kayu manis, pala, kapulaga
@@ -83,7 +83,7 @@ Cara memasak dengan air: merebus, menyeduh, mengetim, memblansir
 Cara mengawetkan pangan: mengasinkan, mengeringkan, membekukan, mengalengkan
 Cara mengolah adonan: menguleni, menggilas, melipat, mencetak
 
-Ragam sambal nusantara: sambal matah, sambal bajak, sambal ijo, dabu-dabu
+Ragam sambal Nusantara: sambal matah, sambal bajak, sambal ijo, dabu-dabu
 Kudapan dari beras ketan: wajik, uli, rengginang, lemang
 Olahan buah manis: selai jambu, manisan pala, dodol durian, setup nanas
 Ragam kerupuk gurih: kerupuk udang, kerupuk ikan, kerupuk kulit, kerupuk bawang
@@ -108,9 +108,9 @@ Bagian pisau dapur: mata pisau, ujung pisau, gagang pisau, punggung pisau
 Jenis bantal rumah: bantal tidur, bantal leher, bantal duduk, bantal sofa
 Benda yang digulung: tikar, karpet, kabel, selang
 
-Isian semangkuk bakso: bola daging, bihun, tahu isi, mi kuning
+Isian semangkuk bakso: bakso sapi, bihun, tahu isi, mi kuning
 Bahan membuat acar: mentimun, cuka, wortel, bawang merah
-Taburan bubur ayam: bawang goreng, daun bawang, seledri iris, kedelai goreng
+Taburan bubur ayam: bawang goreng, cakwe iris, seledri iris, kedelai goreng
 Wadah untuk mengaduk: baskom, mangkuk adonan, wadah mixer, gelas blender
 
 Peralatan memanggang kue: oven, loyang, rak pendingin, cetakan kue
@@ -124,7 +124,7 @@ Gorengan dari pisang: pisang molen, pisang kipas, pisang cokelat, pisang karamel
 Hidangan dari jagung: jagung bakar, bubur jagung, jasuke, bakwan jagung
 
 Benda penyerap air: spons, lap kanebo, tisu, kapas
-Botol dengan pompa: botol losion, botol sampo, botol sabun, botol toner
+Wadah untuk produk perawatan pribadi: botol losion, botol sampo, botol sabun, botol toner
 Perlengkapan khusus tamu: sandal tamu, buku tamu, kartu tamu, handuk tamu
 Bahan untuk sekat: tripleks, gipsum, kaca buram, papan kayu
 
@@ -140,22 +140,22 @@ Minuman berbahan santan: es cendol, bajigur, cincau santan, es kopyor
 
 Buah berbiji keras: salak, alpukat, sawo, persik
 Buah dalam es buah: melon, blewah, semangka, pepaya
-Kulit yang dikupas: kulit bawang, kulit telur, kulit jeruk, kulit salak
-Sisa dari lauk: duri ikan, tulang ayam, kulit udang, cangkang siput
+Kulit dari bahan pangan: kulit bawang, kulit telur, kulit jeruk, kulit salak
+Bagian keras yang tersisa dari lauk: duri ikan, tulang ayam, kulit udang, cangkang siput
 
 Hidangan nasi bersantan: nasi uduk, nasi kuning, nasi liwet, nasi lemak
-Sayuran untuk gado-gado: tauge, kol, kacang panjang, kangkung
+Sayuran untuk gado-gado: taoge, kol, kacang panjang, kangkung
 Perlengkapan kotak bekal: tutup kedap, tas bekal, sekat kotak, sendok lipat
 Bahan kaldu dapur: tulang sapi, ceker ayam, kepala udang, kulit ayam
 
 Makanan kukus tradisional: putu ayu, bolu kukus, apem kukus, kue mangkuk
 Camilan dari mi: mi lidi, martabak mi, keripik mi, mi gulung
-Makanan berbahan jamur: sate jamur, pepes jamur, sup jamur, jamur krispi
+Makanan berbahan jamur: sate jamur, pepes jamur, sup jamur, jamur renyah
 Bahan penyedap segar: daun salam, daun jeruk, lengkuas, kencur
 
 Jenis gula dapur: gula batu, gula halus, gula palem, gula kelapa
 Buah pelengkap rujak: nanas muda, kedondong, jambu air, bengkuang
-Jenis keju umum: cheddar, mozzarella, parmesan, edam
+Jenis keju umum: keju biru, keju mozarela, keju parmesan, keju edam
 Bagian kompor gas: tungku, pemantik, kenop, tatakan api
 
 Olahan nasi dalam daun: ketupat, lontong, buras, arem-arem
@@ -163,9 +163,9 @@ Jajanan dari pisang: nagasari, sale pisang, lempeng pisang, keripik pisang
 Bumbu mi instan: bubuk kaldu, minyak bumbu, bubuk cabai, kecap kemasan
 Jenis botol minum: termos, botol sedot, botol lipat, botol olahraga
 
-Ragam soto daerah: soto lamongan, soto betawi, soto kudus, soto banjar
+Ragam soto daerah: soto Lamongan, soto Betawi, soto Kudus, soto Banjar
 Hidangan sup bening: sup ayam, sup makaroni, sup oyong, sup ikan
-Ragam sate daerah: sate madura, sate padang, sate maranggi, sate klatak
+Ragam sate daerah: sate Madura, sate Padang, sate maranggi, sate klatak
 Ragam nasi daerah: nasi jinggo, nasi kucing, nasi balap, nasi tutug
 
 Benda dengan sumbu: lilin aroma, lampu teplok, lampu sentir, kompor minyak
@@ -183,7 +183,7 @@ Aksesori pakaian formal: dasi, dasi kupu-kupu, manset, bros jas
 Pakaian untuk berenang: baju renang, celana renang, topi renang, kacamata kolam
 Pakaian untuk tidur: piama, daster, celana piama, kaus tidur
 
-Bagian atas kemeja: kerah, bahu kemeja, lengan, saku dada
+Bagian atas kemeja: kerah, bahu kemeja, kancing kerah, saku dada
 Corak pada kain: kotak-kotak, polkadot, garis loreng, motif bunga
 Cara menyambung kain: menjahit, menisik, mengobras, menjelujur
 Aksesori rambut: jepit rambut, ikat rambut, bando, tusuk konde
@@ -191,7 +191,7 @@ Aksesori rambut: jepit rambut, ikat rambut, bando, tusuk konde
 Pengait pada tas: karabiner, kait putar, gesper, kancing tekan
 Kain bahan baju: katun, linen, sutra, satin
 Pakaian dari denim: jaket denim, celana jin, rok denim, rompi denim
-Urusan pakaian di laundry: ditimbang, dicuci, disetrika, diantar
+Tahapan layanan penatu: ditimbang, dicuci, disetrika, diantar
 
 Aksesori untuk telinga: anting tusuk, anting bulat, anting rantai, anting jepit
 Barang di meja rias: sisir, bedak, lipstik, kuas pipi
@@ -200,8 +200,8 @@ Aksesori di pinggang: ikat pinggang, obi, sabuk lari, tas pinggang
 
 Sebutan untuk saudara: kakak, adik, saudara tiri, saudara kembar
 Orang tua dan mertua: ibu, ayah, ibu mertua, ayah mertua
-Sebutan kerabat laki-laki: paman, kakek, ipar laki-laki, kakek buyut
-Sebutan kerabat perempuan: bibi, nenek, ipar perempuan, nenek buyut
+Sebutan paman dan kakek: paman, kakek, paman buyut, kakek buyut
+Sebutan bibi dan nenek: bibi, nenek, bibi buyut, nenek buyut
 
 Perlengkapan bayi: popok, bedong, alas ompol, botol susu
 Mainan anak kecil: boneka, kerincing, mobil-mobilan, balok susun
@@ -213,7 +213,7 @@ Kegiatan menjaga kebersihan: sikat gigi, cuci kaki, cuci muka, keramas
 Tindakan saat bangun: membuka mata, mengucek mata, bangkit, menata bantal
 Gestur saat pamit: melambai, salim, kecup pipi, berjabat
 
-Pelajaran tentang hitungan: aljabar, geometri, aritmetika, statistika
+Cabang matematika: aljabar, geometri, aritmetika, statistika
 Barang untuk olahraga: raket, pelampung, bola basket, matras
 Bagian dalam buku: prakata, daftar isi, indeks, halaman
 Alat ukur di sekolah: penggaris, busur derajat, neraca, termometer
@@ -234,7 +234,7 @@ Peran di panggung: penari, dalang, pesulap, pemain drama
 Peran di kapal: nakhoda, mualim, juru mudi, juru mesin
 
 Dokumen untuk sekolah: rapor, ijazah, kartu pelajar, jadwal kelas
-Buku untuk berlatih: buku kotak, buku garis, buku gambar, buku musik
+Buku untuk berlatih: buku berpetak, buku bergaris, buku gambar, buku musik
 Barang di laboratorium: pipet, tabung reaksi, cawan petri, gelas ukur
 Bahan untuk prakarya: kertas lipat, plastisin, stik es krim, benang wol
 
@@ -244,13 +244,13 @@ Bentuk bangun datar: segitiga, persegi, trapesium, belah ketupat
 Satuan panjang metrik: milimeter, sentimeter, desimeter, kilometer
 
 Penyimpanan dokumen kantor: map, ordner, lemari arsip, kotak arsip
-Format file digital: jpeg, png, pdf, zip
+Format berkas digital: JPEG, PNG, PDF, ZIP
 Peralatan rapat daring: kamera web, mikrofon, penyuara, monitor
 Tanda akses bangunan: kartu masuk, gelang masuk, kartu tamu, stiker akses
 
 Bagian amplop surat: lipatan tutup, perekat, muka amplop, jendela alamat
 Awak angkutan umum: masinis, pramugari, nakhoda, kondektur
-Bagian gaji pekerja: upah pokok, tunjangan, lembur, bonus
+Bagian gaji pekerja: upah pokok, tunjangan, upah lembur, bonus
 Jadwal kerja harian: sif pagi, sif siang, sif sore, sif malam
 
 Pekerjaan di dapur: koki, pembuat roti, peracik kopi, pencuci piring
@@ -264,7 +264,7 @@ Kemasan untuk dibawa: kantong kertas, kantong kain, kotak karton, tas belanja
 Cara menurunkan harga: potongan harga, harga grosir, kupon diskon, cuci gudang
 
 Barang di toko kain: brokat, beludru, sifon, organza
-Barang di toko kue: bolu gulung, roti sobek, kue sus, brownies
+Barang di toko kue: bolu gulung, roti sobek, kue sus, brownis
 Barang di toko bangunan: semen, paku, pasir, keramik
 Barang di toko musik: gitar, piano, saksofon, kendang
 
@@ -361,7 +361,7 @@ Jenis buku rujukan: kamus, atlas, ensiklopedia, tesaurus
 Jenis kancing pakaian: kancing jepret, kancing kait, kancing kain, kancing jin
 Bahan pengisi jaket: bulu angsa, dakron, serat nilon, kapas
 Pelindung pengendara motor: helm, masker debu, sarung tangan, deker lutut
-Akhiran pada sebutan kerja: wartawan, budayawan, karyawan, sastrawan
+Sebutan orang berakhiran -wan: wartawan, budayawan, karyawan, sastrawan
 
 Kendaraan beroda dua: sepeda, motor, skuter, sepeda lipat
 Kendaraan di rel: trem, lokomotif, kereta barang, kereta cepat
@@ -376,10 +376,10 @@ Keterangan tiket kereta: nomor kursi, nomor kereta, nama stasiun, jam berangkat
 Kendaraan angkutan umum: angkot, bus kota, taksi, bajaj
 Kendaraan angkut barang: truk boks, mobil pikap, truk tangki, kereta kargo
 Kendaraan untuk proyek: ekskavator, buldoser, derek, mesin gilas
-Kendaraan di sawah: traktor, bajak sapi, mesin tanam, mesin panen
+Peralatan untuk mengolah sawah dan padi: traktor, bajak, mesin tanam, mesin panen
 
 Fasilitas di terminal: loket bus, peron bus, lajur bus, papan bus
-Fasilitas di bandara: landas pacu, menara kontrol, garbarata, sabuk bagasi
+Fasilitas di bandara: landasan pacu, menara kontrol, garbarata, sabuk bagasi
 Fasilitas di pelabuhan: dermaga, mercusuar, dok, tambatan
 Fasilitas di jalan tol: gerbang tol, lajur darurat, pagar tol, gardu tol
 
@@ -395,7 +395,7 @@ Bagian jalan layang: gelagar, tiang beton, pagar tepi, jalur menanjak
 
 Benda yang dikayuh: sepeda, becak, sepeda air, sepeda statis
 Perahu yang didayung: kano, kayak, sampan, biduk
-Alat dorong beroda: kereta bayi, gerobak, troli, kursi roda
+Alat beroda yang dapat didorong: kereta bayi, gerobak, troli, kursi roda
 Benda yang ditarik hewan: delman, pedati, sado, dokar
 
 Istilah arah mata angin: utara, selatan, timur, barat
@@ -406,7 +406,7 @@ Jenis permukaan jalan: aspal, beton, tanah, batu koral
 Cuaca dengan hujan: gerimis, hujan deras, hujan es, hujan lokal
 Jenis angin setempat: angin darat, angin laut, angin lembah, angin gunung
 Bentang alam pesisir: teluk, tanjung, tebing pantai, laguna
-Air di pegunungan: mata air, air terjun, danau kawah, sungai hulu
+Air di pegunungan: mata air, air terjun, danau kawah, hulu sungai
 
 Pengukuran kondisi cuaca: suhu udara, arah angin, curah hujan, tekanan udara
 Perlengkapan saat terik: topi, kacamata surya, tabir surya, payung pantai
@@ -414,7 +414,7 @@ Fase dan kejadian bulan: bulan sabit, bulan separuh, bulan purnama, gerhana bula
 Perubahan fisik air: mencair, membeku, menguap, mengembun
 
 Bagian gunung api: kawah, lereng, kaki gunung, puncak
-Benda ditopang angin: layang-layang, paralayang, balon udara, parasut
+Perlengkapan yang memanfaatkan aliran udara: layang-layang, paralayang, parasut, layang gantung
 Fenomena cahaya langit: pelangi, halo bulan, kilat, aurora
 Alat ukur cuaca: barometer, anemometer, termometer, ombrometer
 
@@ -428,22 +428,22 @@ Hewan laut berlengan: gurita, sotong, cumi-cumi, bintang laut
 Ikan berbentuk pipih: ikan sebelah, ikan lidah, pari manta, pari totol
 Mamalia di lautan: lumba-lumba, dugong, paus biru, paus bungkuk
 
-Burung kecil sekitar padi: pipit, bondol, gelatik, gereja
+Burung kecil sekitar padi: pipit, bondol, gelatik, burung gereja
 Burung yang berenang: penguin, bebek, angsa, pecuk
 Burung besar tak terbang: kasuari, emu, rhea, burung unta
-Burung peniru suara: beo, kakaktua, jalak, nuri
+Burung peniru suara: beo, kakatua, jalak, nuri
 
-Hewan pohon nokturnal: kelelawar, kukang, tarsius, burung hantu
+Hewan nokturnal yang sering dijumpai di pepohonan: kelelawar, kukang, tarsius, burung hantu
 Serangga pembentuk koloni: lebah madu, semut rangrang, rayap, tawon kertas
 Hewan bergerak melata: ular, cacing, lintah, belut
-Hewan berduri pelindung: landak, ekidna, bulu babi, ikan buntal
+Hewan berduri pelindung: landak, ekidna, bulu babi, ikan landak
 
 Hewan asli Arktik: beruang kutub, walrus, rubah arktik, narwal
 Hewan berkantung: kanguru, koala, walabi, wombat
 Unggas berkaki berselaput: bebek, angsa, mentok, belibis
-Hewan bercula: badak jawa, badak sumatra, badak india, badak putih
+Hewan bercula: badak Jawa, badak Sumatra, badak India, badak putih
 
-Ragam hewan ternak: sapi perah, kambing etawa, ayam petelur, domba garut
+Ragam hewan ternak: sapi perah, kambing etawa, ayam petelur, domba Garut
 Suara hewan: mengeong, menggonggong, mengembik, menguak
 Tempat hidup serangga: sarang lebah, sarang semut, sarang rayap, sarang tawon
 Bagian tubuh burung: paruh, jambul, sayap, tunggir
@@ -471,7 +471,7 @@ Tanaman dengan rimpang: temulawak, kunyit, temu kunci, lengkuas
 Tanaman yang merambat: sirih, markisa, anggur, pare
 Palem khas tropis: kelapa, pinang, nipah, lontar
 Tanaman pagar hias: teh-tehan, soka, pucuk merah, sinyo nakal
-Tanaman hias berumbi: dahlia, lili, gladiol, amarilis
+Tanaman hias yang tumbuh dari umbi atau akar menggembung: dahlia, lili, gladiol, amarilis
 
 Tanaman hias berbunga: petunia, kembang sepatu, anggrek, bugenvil
 Daun penyedap masakan: pandan, kemangi, daun kari, daun salam
@@ -488,12 +488,12 @@ Bentuk tepi daun: bergerigi, berlekuk, berombak, rata
 Bagian luar buah: kulit, tangkai, kelopak sisa, duri
 Pengganggu tanaman kebun: kutu daun, ulat, wereng, pengorok daun
 
-Jamur untuk dimasak: jamur tiram, jamur merang, kuping, enoki
+Jamur untuk dimasak: jamur tiram, jamur merang, jamur kuping, jamur enoki
 Rerumputan di halaman: rumput gajah, rumput jepang, rumput peking, rumput manila
 Palem penghias taman: palem kuning, palem kipas, palem putri, palem botol
 Paku penghias taman: suplir, paku tanduk, paku sarang, paku boston
 
-Kacang bercangkang keras: pistacio, kenari, makadamia, almon
+Kacang bercangkang keras: pistasio, kenari, makadamia, almon
 Pohon bergetah: karet, pinus, damar, jelutung
 Daun untuk membungkus: daun pisang, daun jati, daun kelapa, daun pandan
 Pohon habitat bakau: api-api, bakau merah, pedada, tancang
@@ -510,12 +510,12 @@ Bahan ikat tanaman: rafia, sabut, tali rami, pita lunak
 
 Sumber uap di dapur: kukusan, ketel mendidih, panci sup, penanak nasi
 Bentang alam berair: rawa, danau, sungai, kolam
-Bentuk daratan tepi laut: pulau karang, atol, semenanjung, tanjung
+Bentuk daratan tepi laut: semenanjung, tanjung, gosong pasir, tebing pantai
 Batu penghias taman: andesit, batu apung, batu kali, batu sikat
 
 Buah berkulit hijau: jambu biji, alpukat, kedondong, jeruk nipis
 Bunga hias merah: mawar merah, soka merah, amarilis merah, jengger ayam
-Bagian bibit tumbuhan: tunas, akar lembaga, kotiledon, kulit biji
+Bagian biji: bakal batang, akar lembaga, kotiledon, kulit biji
 Macam akar tanaman: akar tunjang, akar serabut, akar tunggang, akar napas
 
 Kendaraan beroda tiga: becak, bajaj, bemo, becak motor
@@ -545,11 +545,11 @@ Macam bentuk cangkang: spiral, kerucut, kipas, oval
 
 Mamalia kecil pengerat: marmut, tikus, hamster, gerbil
 Hewan bersurai: singa jantan, kuda, zebra, gnu
-Hewan dengan punuk: unta arab, unta baktria, zebu, sapi ongol
+Hewan dengan punuk: unta Arab, unta Baktria, zebu, bison
 Hewan berlapis sisik: trenggiling, kadal, ular, ikan mas
 
 Burung pemakan biji: pipit, kenari, merpati, tekukur
-Mamalia laut: paus, dugong, lumba-lumba, pesut
+Mamalia laut: paus, dugong, lumba-lumba, anjing laut
 Krustasea yang dimakan: udang, lobster, kepiting, rajungan
 Hewan bawah tanah: cacing tanah, orong-orong, uret, undur-undur
 
@@ -563,7 +563,7 @@ Bagian tungkai manusia: betis, tumit, tulang kering, tempurung
 Bagian batang tubuh: dada, pinggang, pusar, pinggul
 Bagian permukaan wajah: dagu, pipi, dahi, pelipis
 
-Macam gigi alami: gigi seri, gigi taring, geraham depan, geraham bungsu
+Jenis gigi tetap: gigi seri, gigi taring, geraham kecil, geraham besar
 Rambut di wajah: alis, bulu mata, kumis, janggut
 Nama jari tangan: jempol, telunjuk, jari manis, kelingking
 Nama bagian rambut: akar rambut, ujung rambut, batang rambut, belahan rambut
@@ -588,7 +588,7 @@ Keluhan saluran napas: batuk, pilek, bersin, hidung mampet
 Keluhan saluran cerna: mual, kembung, mulas, sembelit
 Keluhan di mata: mata kabur, mata merah, silau, belekan
 
-Bagian kursi dokter gigi: lampu periksa, sandaran, baki alat, selang isap
+Perlengkapan pada unit perawatan gigi: lampu periksa, sandaran, baki alat, selang isap
 Ukuran dalam pemeriksaan: berat badan, tinggi badan, lingkar lengan, lingkar perut
 Ruangan untuk pasien: ruang periksa, ruang rawat, ruang bersalin, ruang tunggu
 Profesi bidang kesehatan: dokter, perawat, bidan, apoteker
@@ -604,12 +604,12 @@ Olahraga di atas papan: selancar, papan luncur, seluncur salju, papan dayung
 Olahraga bola beregu: voli, sepak takraw, bola tangan, sepak bola
 
 Posisi dalam sepak bola: bek tengah, gelandang, penjaga gawang, penyerang
-Bidang lapangan sepak bola: kotak penalti, lingkar tengah, garis gawang, titik sudut
+Marka lapangan sepak bola: kotak penalti, lingkar tengah, garis gawang, titik sudut
 Perlengkapan pemain sepak bola: sepatu bola, kaus tim, kaus kaki bola, deker betis
 Alat yang dibawa wasit: bendera hakim, kartu kuning, kartu merah, peluit
 
 Gerakan dalam basket: menggiring, mengumpan, menembak, rebound
-Alat latihan di pusat kebugaran: treadmill, sepeda statis, mesin dayung, mesin elips
+Alat latihan di pusat kebugaran: mesin lari, sepeda statis, mesin dayung, mesin elips
 Perlengkapan tenis lapangan: raket tenis, bola tenis, net tenis, senar raket
 Bagian lapangan bulu tangkis: garis servis, kotak servis, garis belakang, area ganda
 
@@ -639,8 +639,8 @@ Kegiatan rekreasi bukit: mendaki, turun tebing, kemah bukit, lihat kabut
 Kegiatan rekreasi kota: wisata museum, menonton film, keliling mal, tur kuliner
 
 Bagian pada gitar: fret, lubang suara, jembatan gitar, kepala gitar
-Bagian pada biola: penggesek, penyangga dagu, pasak biola, ekor biola
-Bagian pada drum: membran, simpai drum, lug, baut penegang
+Bagian pada biola: jembatan biola, penyangga dagu, pasak biola, ekor biola
+Bagian pada drum: membran, simpai drum, dudukan baut, baut penegang
 Bagian pada seruling: lubang tiup, lubang jari, ujung suling, ruas suling
 
 Alat musik petik: kecapi, sasando, ukulele, harpa
@@ -655,7 +655,7 @@ Nama nada solmisasi: do, re, mi, fa
 
 Teknik memberi warna: mewarnai, mencelup, mengarsir, mengecat
 Perlengkapan melukis: kanvas, palet, kuas, cat minyak
-Perlengkapan cetak foto: kertas foto, kartrid tinta, printer foto, pemotong foto
+Perlengkapan cetak foto: kertas foto, kartrid tinta, pencetak foto, pemotong foto
 Bahan membuat anyaman: rotan, bilah bambu, pita pandan, serat lontar
 
 Bahan membuat patung: plastisin, tanah liat, lilin ukir, gips
@@ -674,14 +674,14 @@ Perlengkapan tenda: kain tenda, pasak tenda, tiang tenda, tali tenda
 Benda pelengkap piknik: tikar lipat, keranjang, kotak bekal, termos
 
 Teknik merajut dengan kait: tusuk rantai, rajut tunggal, rajut ganda, tusuk selip
-Hasil kerajinan kertas: origami, kolase kertas, kartu pop-up, bunga kertas
+Hasil kerajinan kertas: origami, kolase kertas, kartu timbul, bunga kertas
 Isian album koleksi: prangko, koin, kartu pos, lencana
 Media merekam musik: kaset, piringan hitam, cakram padat, pita magnetik
 
 Perlengkapan permainan dadu: dadu, gelas dadu, baki dadu, menara dadu
 Istilah dalam catur: skak, rokade, promosi pion, pat
 Permainan papan keluarga: halma, ludo, ular tangga, dam
-Pola pada kartu remi: sekop, hati, wajik, keriting
+Lambang pada kartu remi: sekop, hati, wajik, keriting
 
 Tema fotografi alam: air terjun, sawah, hutan, danau
 Tema fotografi makanan: roti, pecel, rendang, kue sus
@@ -710,7 +710,7 @@ Alas kaki menari: selop tari, sepatu balet, sepatu tap, sandal tari
 
 Kegiatan mengolah kain: membatik, menenun, menyulam, merenda
 Kegiatan mengolah tanah liat: menguleni, memilin, mencetak, membentuk
-Kegiatan mengolah surat: menyortir, membubuhi, mengarsip, mengeposkan
+Kegiatan mengolah surat: menyortir, memberi alamat, mengarsip, mengeposkan
 Kegiatan mengasuh bayi: menimang, menyusui, membedong, menyuapi
 
 Kerajinan dari bambu: tampah, besek, kukusan bambu, pagar bambu
@@ -719,7 +719,7 @@ Kerajinan dari kaca: kaca patri, manik kaca, wadah kaca, lampu kaca
 Kerajinan dari kertas: kipas kertas, hiasan kertas, bunga origami, wayang kertas
 
 Bagian kamera digital: tombol rana, layar kamera, dudukan lensa, slot kartu
-Alat melihat dari jauh: teropong, teleskop, binokular, monokular
+Alat melihat dari jauh: teleskop, binokular, monokular, periskop
 Perlengkapan mencatat alam: buku catatan, pensil mekanik, papan jepit, buku lapangan
 Aksesori burung peliharaan: sangkar, tenggeran, wadah biji, bak mandi
 
@@ -759,8 +759,8 @@ Jenis foto liburan: swafoto, foto grup, panorama, foto spontan
 Isi rencana perjalanan: jam berangkat, daftar tujuan, anggaran, rute pulang
 
 Mainan di taman: ayunan, perosotan, papan jungkit, komidi putar
-Petunjuk di peta wisata: skala peta, legenda, simbol, garis kontur
-Tanda di jalur wisata: panah arah, papan rute, patok jalur, marka jalur
+Unsur pada peta wisata: skala peta, legenda, simbol, garis kontur
+Tanda fisik di sepanjang jalur wisata: panah arah, papan rute, patok jalur, marka jalur
 Tempat bersantai terbuka: gazebo, teras, bale-bale, bangku taman
 
 Bagian kolam renang: pinggir kolam, saluran air, tangga kolam, dasar kolam
@@ -788,7 +788,7 @@ Bagian taman kota: air mancur, bangku, rumpun bunga, jalur taman
 Bagian kios pasar: etalase, terpal kios, rak dagang, pintu gulung
 Bagian atap gedung: talang, parapet, nok, saluran hujan
 
-Benda di jalur lari: penanda jarak, lajur lari, garis finis, garis mulai
+Unsur pada lintasan lari: penanda jarak, lajur lari, garis finis, garis mulai
 Rambu pembatas jalan: batas tinggi, batas lebar, batas berat, batas laju
 Lampu ruang publik: lampu jalan, lampu taman, lampu trotoar, lampu halte
 Barang di pusat daur ulang: kardus bekas, kertas koran, kaleng bekas, botol bekas
@@ -796,7 +796,7 @@ Barang di pusat daur ulang: kardus bekas, kertas koran, kaleng bekas, botol beka
 Bangunan pelayanan publik: kantor pos, klinik, kantor desa, kantor pajak
 Tempat isi ulang: depot air, stasiun cas, pom bensin, pangkalan gas
 Tempat untuk berkesenian: studio tari, studio musik, sanggar lukis, bengkel seni
-Tempat untuk memperbaiki: bengkel mobil, bengkel motor, reparasi jam, servis ponsel
+Tempat untuk memperbaiki: bengkel mobil, bengkel motor, bengkel jam, bengkel ponsel
 
 Pekerja angkutan kota: sopir bus, sopir taksi, sopir angkot, sopir bajaj
 Pekerja jualan keliling: penjual jamu, tukang bakso, tukang roti, pedagang tahu
@@ -806,7 +806,7 @@ Pekerja bangunan kota: tukang batu, tukang plester, tukang ubin, tukang cor
 Fasilitas ruang tunggu: bangku antre, dispenser, layar antrean, pojok baca
 Informasi pada kartu parkir: nomor polisi, jam masuk, kode lokasi, tarif awal
 Benda di meja resepsionis: bel meja, buku tamu, papan nama, kartu akses
-Benda di area parkir: palang parkir, marka parkir, meter parkir, patok parkir
+Perangkat tetap di area parkir: palang parkir, marka parkir, meter parkir, patok parkir
 
 Ruang terbuka permukiman: taman saku, halaman warga, lapang voli, lapang bola
 Penyebab suara jalan: klakson, mesin motor, peluit, sirene
@@ -838,7 +838,7 @@ Penerangan tanpa listrik: lampu teplok, lilin, obor, lampu sentir
 Bahan bakar dapur desa: kayu bakar, arang, briket, sekam padi
 Wadah angkut hasil kebun: bakul, keranjang, karung goni, peti buah
 
-Gerak saat mengolah gabah: menjemur, merontokkan, menampi, menggiling
+Tahapan dari padi panen hingga beras: menjemur, merontokkan, menampi, menggiling
 Tempat air di desa: sendang, sumur, pancuran, bak umum
 Perlengkapan jual hasil tani: karcis timbang, label harga, karung gabah, timbangan
 Bagian dari rumah panggung: tiang rumah, kolong, tangga depan, lantai papan
@@ -850,7 +850,7 @@ Tanaman penutup tanah: kacang hias, rumput mutiara, krokot, semanggi
 
 Hasil olahan susu: mentega, keju, yoghurt, susu bubuk
 Hasil olahan padi: tepung beras, bihun, kerupuk beras, berondong
-Hasil olahan kelapa: santan, minyak kelapa, nata de coco, kelapa parut
+Hasil olahan kelapa: santan, minyak kelapa, sari kelapa, kelapa parut
 Hasil olahan singkong: gaplek, getuk, tiwul, tapai singkong
 
 Perlengkapan ternak kambing: palung, tali tambat, sikat ternak, ember susu
@@ -860,7 +860,7 @@ Perlengkapan panen buah: galah petik, gunting petik, bakul buah, tangga kebun
 
 Tempat kegiatan warga: balai desa, pendopo, bale dusun, lapangan desa
 Bagian sistem irigasi: bendung, saluran primer, pintu sadap, saluran bagi
-Batas kawasan pertanian: pagar bambu, teras batu, parit, pematang
+Batas kawasan pertanian: pagar bambu, pagar hidup, patok batas, dinding batu
 Gedung logistik tani: gudang pupuk, gudang benih, gudang pakan, lumbung desa
 
 Unggas di halaman desa: ayam kampung, bebek, mentok, angsa
@@ -885,10 +885,10 @@ Fasilitas di sekitar taman: bangku taman, arena bermain, jalur joging, kolam hia
 
 Bagian rumah di depan: pagar depan, halaman, beranda, pintu depan
 Perlengkapan mencuci mobil: sampo mobil, spons mobil, lap mobil, selang air
-Aksesori hewan piaraan: kalung anjing, tali tuntun, kotak pasir, sisir hewan
+Perlengkapan hewan piaraan: kalung anjing, tali tuntun, kotak pasir, sisir hewan
 Bekal untuk mendaki: kacang sangrai, kurma, biskuit, cokelat
 
-Jenis wisata yang ditemani: tur kota, tur kuliner, tur museum, tur kebun
+Jenis tur wisata: tur kota, tur kuliner, tur museum, tur kebun
 Sebutan petugas wisata: pemandu wisata, penjaga loket, petugas wahana, kru wisata
 Bukti masuk wahana: tiket masuk, karcis sobek, gelang masuk, cap tangan
 Fasilitas informasi wisata: peta wisata, papan info, brosur, meja informasi
@@ -900,7 +900,7 @@ Perlengkapan pelindung panas: topi lebar, tabir surya, kacamata hitam, tirai mob
 
 Jajanan kantin goreng: tempe mendoan, tahu isi, bakwan, ubi goreng
 Pelengkap buku bacaan: sampul, pembatas buku, indeks, nomor halaman
-Bagian acara reuni: sambutan, foto bersama, permainan, tukar kabar
+Bagian acara reuni: sambutan, foto bersama, permainan, bertukar kabar
 Benda untuk arisan: daftar iuran, tabung undian, kertas nama, buku kas
 
 Kelengkapan kamar vila: handuk, selimut cadang, teko air, gantungan baju
@@ -966,7 +966,7 @@ Berakhir dengan api: sapi, tapi, rapi, berapi
 Bagian bunga lengkap: kelopak, mahkota, putik, benang sari
 Nama bilangan tingkat: pertama, kedua, ketiga, keempat
 Peralatan untuk menyulam: pembidang, jarum sulam, benang sulam, kain sulam
-Olahraga dengan raket: tenis, bulu tangkis, squash, padel
+Olahraga dengan raket: tenis, bulu tangkis, skuasy, padel
 
 Berakhir dengan atang: batang, datang, matang, mendatang
 Berakhir dengan anas: panas, nanas, ganas, memanas
@@ -990,7 +990,7 @@ Awan menurut bentuk: sirus, kumulus, stratus, kumulonimbus
 
 Curahan dari langit: gerimis, hujan deras, hujan es, salju
 Bagian utama sepeda: setang, sadel, pedal, rantai
-Unsur gerak dalam tari: ruang, waktu, tenaga, arah
+Aspek ruang, waktu, dan tenaga dalam tari: ruang, waktu, tenaga, arah
 Permainan anak tradisional: gasing, kelereng, egrang, petak umpet
 
 Diawali dengan lum: lumbung, lumba-lumba, lumut, lumrah
@@ -1001,7 +1001,7 @@ Diawali dengan tam: tambah, tambal, tamu, taman
 Benda angkasa alami: komet, asteroid, meteoroid, bintang
 Tempat menyaksikan pertunjukan: teater, auditorium, gedung konser, bioskop
 Permainan dengan papan: catur, halma, dam, congklak
-Alat membuat garis lurus: penggaris, mistar siku, mistar skala, mistar paralel
+Alat membuat garis lurus: mistar kayu, mistar siku, mistar baja, mistar sejajar
 
 Sumber cahaya buatan: lampion, senter, lilin, obor
 Tekstur saat diraba: licin, kesat, kasar, halus
@@ -1030,7 +1030,7 @@ Bagian pengikat sepatu: lidah sepatu, tali sepatu, lubang tali, gesper sepatu
 
 Serangga yang mengalami metamorfosis: nyamuk, lalat, kumbang, capung
 Cara menjalankan perahu: mendayung, mengayuh, menggalah, berlayar
-Alat pengukur waktu lama: jam pasir, jam matahari, jam air, jam bandul
+Alat pengukur waktu tradisional: jam pasir, jam matahari, jam air, jam bandul
 Nama warna bernuansa biru: nila, biru laut, biru baja, biru langit
 
 Burung yang makan ikan: pelikan, kormoran, raja udang, kuntul
@@ -1068,8 +1068,8 @@ Alat untuk mengolah kulit: jarum kulit, pelubang kulit, pisau seset, palu kayu
 Gerak di permukaan air: arus, pusaran, riak, alun
 Berakhir dengan ukur: cukur, ukur, syukur, terukur
 
-Awalan pe pembentuk profesi: pelukis, penjahit, penyair, penari
-Akhiran an pada makanan: asinan, manisan, gorengan, camilan
+Sebutan profesi dengan awalan pe- atau peN-: pelukis, penjahit, penyair, penari
+Nama makanan berakhiran -an: asinan, manisan, gorengan, camilan
 Kata ulang bunyi berganti: warna-warni, gerak-gerik, bolak-balik, seluk-beluk
 Kata ulang benda identik: buku-buku, gelas-gelas, laci-laci, pintu-pintu
 
@@ -1115,7 +1115,7 @@ Berakhir dengan urut: urut, turut, surut, menurut
 
 Sumber energi terbarukan: sinar matahari, panas bumi, angin, biomassa
 Ragam permukaan kertas: dof, mengilap, bertekstur, berlapis
-Tanda gembira di wajah: sumringah, berseri, tersenyum, mata berbinar
+Tanda gembira di wajah: semringah, berseri, tersenyum, mata berbinar
 Perlengkapan menulis dengan kapur: kapur tulis, papan tulis, lap papan, tatakan kapur
 
 Berakhir dengan ecut: pecut, kecut, melecut, terpecut
@@ -1134,7 +1134,7 @@ Wilayah di pinggir air: tepi danau, bantaran, pantai, tepian rawa
 Kata kerja gerak turun: turun, menuruni, menurun, melorot
 
 Hewan aktif pada malam hari: kelelawar, kukang, tarsius, musang
-Istilah dalam penulisan nada: kres, mol, natural, oktaf
+Istilah dalam penulisan nada: kres, mol, pugar, oktaf
 Perlengkapan menyeduh kopi: saringan kopi, penggiling, teko leher, alat seduh
 Keterangan tekstur makanan: renyah, garing, lembut, kenyal
 
@@ -1184,7 +1184,7 @@ Pola pada permukaan kain: lurik, polkadot, kotak-kotak, bunga-bunga
 Berakhir dengan ita: pita, kita, berita, cerita
 
 Pulau di Nusa Tenggara: Lombok, Sumbawa, Flores, Sumba
-Sajian khas Lombok: ayam taliwang, plecing, sate rembiga, beberuk
+Sajian khas Lombok: ayam taliwang, plecing, sate Rembiga, beberuk
 Peralatan untuk mengepel: gagang pel, kain pel, ember peras, lap lantai
 Tindakan membuka penutup: menyibak, menyingkap, menanggalkan, menguak
 
@@ -1220,7 +1220,7 @@ Berakhir dengan amu: jamu, tamu, kamu, bertamu
 
 Nama buah berawalan j: jambu biji, jeruk, jamblang, jambu air
 Nama hewan berawalan k: kancil, kelinci, kijang, kucing
-Nama perabot berawalan m: meja, mimbar, matras, meja rias
+Nama perabot berawalan m: meja, mimbar, meja makan, meja rias
 Nama profesi berawalan p: petani, pemandu, pustakawan, pilot
 
 Gunung di Jawa Barat: Burangrang, Papandayan, Gede, Pangrango
@@ -1243,8 +1243,8 @@ Hidangan khas Bali: nasi jinggo, ayam betutu, sate lilit, lawar
 Bentuk yang memiliki puncak: piramida, limas, kerucut, gunungan
 Satuan dengan awalan mili: milimeter, miligram, mililiter, milidetik
 
-Bahan kain dimulai huruf s: sutra, satin, sifon, songket
-Benda dapur dimulai huruf t: talenan, tirisan, timbangan, teko
+Kain berawalan huruf s: sutra, satin, sifon, songket
+Peralatan dapur berawalan huruf t: talenan, tapisan, timbangan, teko
 Kata sifat dimulai huruf r: rajin, rewel, riuh, renggang
 Gerak tangan diawali m: mengusap, menepuk, menggenggam, meraba
 
@@ -1286,7 +1286,7 @@ Kata berakhir dengan ukan: bukan, bentukan, lakukan, temukan
 Selat di perairan Indonesia: Sunda, Bali, Madura, Karimata
 Kebutuhan pengunjung di pantai: tabir surya, alas pantai, payung pantai, handuk
 Bahan lembaran untuk prakarya: kertas warna, lembar busa, kain flanel, karton tebal
-Gerak beralih dari tujuan: membelok, menikung, menyimpang, berbelok
+Gerak mengubah arah: membelok, menikung, menyimpang, berbelok
 
 Taman nasional di Jawa: Ujung Kulon, Baluran, Alas Purwo, Meru Betiri
 Perlengkapan untuk berkemah: tenda, pasak, matras, kantong tidur
@@ -1318,10 +1318,10 @@ Kegiatan membuat kostum: menggunting, menjahit, mengepas, menyemat
 Benda yang biasa dikibarkan: bendera, panji, umbul-umbul, pataka
 Nama warna bernuansa ungu: lembayung, ungu muda, ungu tua, ungu anggur
 
-Kata benda berawalan ter: teropong, termos, terpal, terompet
-Kata benda berawalan pel: peluit, pelana, pelampung, pelindung
-Kata benda berawalan sem: semangka, semut, sempoa, semanggi
-Kata benda berawalan ran: ranjang, rantai, ranting, rantang
+Kata benda yang dimulai dengan ter: teropong, termos, terpal, terompet
+Kata benda yang dimulai dengan pel: peluit, pelana, pelampung, pelindung
+Kata benda yang dimulai dengan sem: semangka, semut, sempoa, semanggi
+Kata benda yang dimulai dengan ran: ranjang, rantai, ranting, rantang
 
 Pertunjukan tradisional Betawi: lenong, ondel-ondel, tanjidor, topeng Betawi
 Jajanan khas Betawi: kue rangi, kue ape, kue cucur, kerak telor
@@ -1331,7 +1331,7 @@ Tiruan suara ayam: kukuruyuk, petok-petok, kotek, kokok
 Kesenian tradisional Jawa Barat: jaipong, wayang golek, kuda renggong, degung
 Alat untuk membuat adonan: baskom, pengocok, spatula, pengaduk
 Tempat pejalan kaki menyeberang: zebra cross, jembatan orang, pelican cross, terowongan
-Makna dekat dengan riang: gembira, ceria, girang, sukacita
+Makna dekat dengan riang: gembira, ceria, girang, bersukacita
 
 Kesenian dari Jawa Timur: ludruk, reog, jaranan, remo
 Alat dalam perangkat gamelan: saron, bonang, kenong, kempul
@@ -1344,7 +1344,7 @@ Cara mengamati dari kejauhan: mengintai, memandangi, meneropong, mengawasi
 Alat berkebun bergagang: cangkul, sekop, garpu kebun, garu
 
 Kata sambung pertentangan: tetapi, namun, sedangkan, melainkan
-Kata tunjuk tempat: di sini, di situ, di sana, di sebelah
+Ungkapan yang menunjukkan tempat: di sini, di situ, di sana, di sebelah
 Kata tanya dimulai huruf a: apa, apakah, adakah, apa saja
 Kata penanda perkiraan: sekitar, sekira, kira-kira, kurang lebih
 
@@ -1355,7 +1355,7 @@ Kata berawal dengan sor: sore, sorak, sorot, sorong
 
 Hidangan khas berbahan nasi: nasi uduk, nasi kuning, nasi kebuli, nasi goreng
 Macam sambal daerah: sambal matah, sambal ijo, sambal roa, sambal bajak
-Kue yang dikukus: putu ayu, bolu kukus, kue mangkok, kue lapis
+Kue yang dikukus: putu ayu, bolu kukus, kue mangkuk, kue lapis
 Minuman segar berisi es: es doger, es campur, es cincau, es cendol
 
 Permainan luar ruang beregu: gobak sodor, bentengan, tarik tambang, boy-boyan
@@ -1373,14 +1373,14 @@ Dimulai dengan pin: pintu, pinang, pintar, pinjam
 Dimulai dengan rat: rata, ratapan, ratu, ratakan
 Dimulai dengan dur: duri, durian, durasi, durinya
 
-Permainan memakai bola kecil: kasti, rounders, bekel, tenis meja
+Permainan memakai bola kecil: kasti, sofbol, bekel, tenis meja
 Olahan dari kelapa parut: serundeng, urap, geplak, kue sagon
 Bagian dasar jam mekanis: roda gigi, pegas utama, jarum jam, pelat angka
 Berakhir dengan apur: dapur, kapur, berkapur, mengapur
 
 Kreasi dari tanah liat: gerabah, kendi tanah, pot tanah, celengan
-Kota yang identik dengan batik: Pekalongan, Surakarta, Yogyakarta, Lasem
-Rasa saat dinanti orang: gugup, grogi, kikuk, canggung
+Daerah yang dikenal dengan batik: Pekalongan, Surakarta, Yogyakarta, Lasem
+Perasaan saat tidak percaya diri: gugup, grogi, kikuk, canggung
 Macam gerak berulang: berayun, bergoyang, mengangguk, menggeleng
 
 Alat musik bertuts: piano, organ, akordeon, pianika
@@ -1395,16 +1395,16 @@ Nama sayuran daun: kangkung, bayam, selada, sawi
 
 Akhiran kan pada perintah: bukakan, tutupkan, bawakan, serahkan
 Akhiran i pada perintah: penuhi, lengkapi, warnai, datangi
-Akhiran lah pada ajakan: marilah, duduklah, ikutlah, singgahlah
+Partikel -lah pada ajakan dan perintah: marilah, duduklah, ikutlah, singgahlah
 Akhiran nya penanda pemilik: rumahnya, tasnya, bukunya, sepedanya
 
 Alat musik pukul kulit: kendang, rebana, beduk, tifa
-Peralatan ukur untuk menjahit: pita ukur, mistar lurus, mistar kurva, mistar L
+Alat ukur dan mistar untuk menjahit: pita ukur, mistar lurus, mistar kurva, mistar L
 Jenis tenaga penggerak kendaraan: tenaga uap, tenaga listrik, tenaga surya, tenaga diesel
 Kata dengan awal bag: bagan, bagasi, bagus, bagi
 
 Alat musik petik berdawai: gitar, harpa, mandolin, ukulele
-Benda berbentuk tabung: kaleng susu, gulung tisu, gelas lurus, baterai AA
+Benda berbentuk tabung: kaleng susu, gulungan tisu, gelas lurus, baterai AA
 Kue bercita rasa asin: kastengel, pastel, risoles, sus ragut
 Bahan kaku untuk maket: karton, tripleks, gabus blok, papan busa
 
@@ -1415,7 +1415,7 @@ Kata dengan akhir akal: akal, nakal, bakal, berakal
 
 Alat musik tiup logam: trompet, trombon, tuba, kornet
 Jenis pengikat kayu: paku, sekrup, pasak kayu, lem kayu
-Benda pembuat bayang di halaman: kerai, kanopi, pohon rindang, parasol
+Peneduh halaman: kerai, kanopi, pohon rindang, parasol
 Sifat orang yang mudah bergaul: supel, ramah, luwes, terbuka
 
 Bunyi berawal dengan de: derit, derak, desing, dengung
@@ -1424,18 +1424,18 @@ Sapaan pendek keluarga: bunda, papa, mama, kakek
 Nama bangun datar: segitiga, persegi, trapesium, belah ketupat
 
 Alat musik pukul bernada: xilofon, marimba, vibrafon, kolintang
-Perlengkapan untuk mengepak: kardus, lakban, busa kemas, kertas kraft
+Perlengkapan untuk mengepak: kardus, lakban, busa kemas, kertas samson
 Camilan yang mengembang saat dimasak: berondong, rengginang, kerupuk, opak
 Dimulai dengan per: perut, perak, peron, perih
 
-Bagian pada set drum: snare, tom, simbal, pedal drum
+Bagian pada set drum: drum senar, tom, simbal, pedal drum
 Unsur pada lagu: melodi, harmoni, tempo, lirik
 Cara membuat makanan awet: diasinkan, dikeringkan, diasap, dibekukan
 Perasaan saat tujuan tercapai: lega, bangga, puas, gembira
 
 Tanda tempo dalam musik: largo, adagio, andante, allegro
-Penanda keras lembut musik: forte, piano, pianisimo, fortisimo
-Bagian susunan lagu populer: intro, bait, refrein, outro
+Penanda keras lembut musik: forte, piano, pianissimo, fortissimo
+Bagian susunan lagu populer: pembuka, bait, refrein, penutup
 Cara memainkan senar: memetik, menggesek, menggenjreng, membetot
 
 Alat tradisional bunyi logam: gong, kemanak, ceng-ceng, talempong
@@ -1455,7 +1455,7 @@ Benda berbentuk kerucut: tumpeng, corong, topi kerucut, unting-unting
 
 Nama jenis musik: keroncong, dangdut, jazz, rok
 Alat membentuk adonan: rol adonan, pemotong kue, cetakan pai, cetakan tart
-Teknik pewarnaan kain ikat: jumputan, ikat lungsi, ikat pakan, ikat ganda
+Teknik pewarnaan dengan ikatan: jumputan, ikat lungsi, ikat pakan, ikat ganda
 Kata dimulai dengan tin: tinta, tinjau, tinggi, tindih
 
 Perlengkapan merekam bunyi: mikrofon, peredam, perekam suara, penapis angin
@@ -1463,7 +1463,7 @@ Bagian perahu kecil: lunas, buritan, haluan, lambung
 Cara menata barang: menumpuk, merapikan, menjajar, mengurutkan
 Macam warna kecokelatan: cokelat tua, cokelat susu, sawo matang, cokelat kopi
 
-Alat musik yang dikocok: marakas, angklung, shaker, tamborin
+Alat musik yang dikocok: marakas, angklung, cabasa, tamborin
 Suara gejala alam: desau angin, debur ombak, gemuruh petir, rintik hujan
 Bentuk topi berdasarkan gaya: baret, fedora, kupluk, sombrero
 Macam ukuran pakaian: kecil, sedang, besar, ekstra besar
@@ -1475,7 +1475,7 @@ Diawali dengan as: asam, asap, asin, asah
 
 Benda bantu menggambar: kertas kalkir, kertas karbon, mal huruf, papan gambar
 Barang yang diputar saat dibuka: tutup botol, tutup stoples, tutup termos, tutup tabung
-Alat dapur berbentuk sendok: sendok es, sendok takar, sendok kayu, sendok sayur
+Alat dapur berbentuk sendok: sendok es krim, sendok takar, sendok kayu, sendok sayur
 Kata dimulai bunyi rap: rapat, rapor, rapel, rapuh
 
 Jenis gambar wajah: swafoto, potret, karikatur, sketsa wajah
@@ -1513,7 +1513,7 @@ Alat pemanggil dari jauh: bel, peluit, kentungan, lonceng
 Bahan dasar wajan: besi cor, aluminium, baja karbon, tembaga
 Kata dengan akhir aru: baru, haru, garu, menggaru
 
-Komponen dasar pena tinta: mata pena, badan pena, tutup pena, tabung tinta
+Komponen pena tinta isi ulang: mata pena, badan pena, tutup pena, tabung tinta
 Penyimpan tulisan masa lampau: tablet tanah, prasasti, gulungan, naskah lontar
 Nuansa warna cokelat: cokelat pucat, cokelat tua, cokelat muda, cokelat emas
 Bunyi renyah saat digigit: kres, kriuk, krek, kertak
@@ -1525,7 +1525,7 @@ Memuat huruf berurutan ua: buah, suar, ruang, tuang
 
 Barang dengan ritsleting: jaket, tas sekolah, dompet koin, koper
 Ragam masakan berbungkus kulit: lumpia, martabak, pastel, panada
-Bahan untuk menyambung kertas: lem batang, staples, klip kertas, selotip
+Perlengkapan untuk menyatukan lembaran kertas: lem batang, stapler, klip kertas, selotip
 Kata dimulai bunyi rim: rima, rimba, rimbun, rimpang
 
 Peralatan rumah tangga lama: setrika arang, lemari es batu, ulekan batu, sapu ijuk
@@ -1566,7 +1566,7 @@ Keluhan setelah bergerak jauh: letih, lelah, penat, capai
 Perlengkapan membungkus kado: kertas kado, pita, label hadiah, selotip
 Pengancing pakaian dan tas: kancing jepret, kait baju, kancing kait, ritsleting
 Bunyi keras yang mendadak: debam, gedebuk, gedebum, dentum
-Gerak membawa ke atas: mengangkat, mendongkrak, menaikkan, menderek
+Gerak membawa ke atas: mengangkat, mendongkrak, menaikkan, mengerek
 
 Alat musik bambu tradisional: angklung, calung, karinding, celempung
 Kata benda berawalan ke: keran, kerai, keping, keranjang
@@ -1575,7 +1575,7 @@ Benda yang terangkat oleh angin: layang-layang, layang naga, layang kotak, layan
 
 Benda identik dengan mesin tik: pita tinta, tuts huruf, rol kertas, tuas baris
 Sudut pandang pengambilan gambar: tampak atas, tampak bawah, tampak samping, tampak depan
-Kata untuk bau tak sedap: tengik, apek, langu, basi
+Kata untuk bau tak sedap: tengik, apek, langu, anyir
 Kata dengan akhir awan: awan, kawan, lawan, cawan
 
 Bagian botol kaca: leher botol, bibir botol, dasar botol, badan botol
@@ -1584,11 +1584,11 @@ Momen dalam sehari: dini hari, pagi, siang, petang
 Gerak benda kena guncangan: terayun, terguncang, tergoyang, bergetar
 
 Alat gambar untuk mewarnai: krayon, pensil warna, cat air, pastel minyak
-Plastik dalam sebutan umum: polietilena, polistirena, vinil, polipropilena
+Jenis bahan plastik: polietilena, polistirena, vinil, polipropilena
 Benda dengan bagian cembung: kubah, lampu bulat, lensa positif, tudung saji
 Dimulai dengan sab: sabar, sabun, sabit, sabak
 
-Alat untuk mencetak huruf: balok huruf, stempel huruf, cetakan huruf, stensil huruf
+Alat untuk mencetak atau menjiplak huruf: balok huruf, stempel huruf, cetakan huruf, stensil huruf
 Bahan penyusun kaca: pasir silika, abu soda, batu kapur, dolomit
 Bentuk lengkung pada bangunan: gerbang busur, kubah, lengkung pintu, atap lengkung
 Bunyi awal kata gel: gelas, gelap, geli, gelang
@@ -1596,10 +1596,10 @@ Bunyi awal kata gel: gelas, gelap, geli, gelang
 Kata kerja berawalan meng: mengayuh, mengolah, mengaduk, mengukir
 Kata kerja berawalan meny: menyapu, menyusun, menyeka, menyiram
 Kata kerja berawalan mem: memetik, memutar, membuat, memotong
-Bentuk awalan men: mendulang, menata, menaut, menerima
+Kata kerja berawalan men: mendulang, menata, menaut, menerima
 
 Bahan pewarna gambar: cat minyak, cat akrilik, cat air, cat poster
-Contoh benda dengan pegas: pulpen tekan, kasur pegas, jepit jemuran, peniti
+Contoh benda dengan pegas: pulpen tekan, kasur pegas, jepit jemuran, neraca pegas
 Bagian dari buku cetak: daftar isi, kata pengantar, indeks, glosarium
 Kata berakhir dengan alam: alam, malam, salam, dalam
 
@@ -1611,7 +1611,7 @@ Wadah pajangan di warung: kaleng biskuit, botol sirup, stoples permen, kotak rot
 Ragam tempat menjual barang: pasar, toko, kios, lapak
 Perlengkapan merawat sepatu: semir, sikat sepatu, kain semir, ganjal sepatu
 Penerangan dengan tenaga baterai: senter, lampu kepala, lampu sepeda, lentera LED
-Berakhir dengan ikat: ikat, sikat, pikat, terikat
+Berakhir dengan ikat: ikat, pikat, terikat, memikat
 
 Bilangan prima satu digit: dua, tiga, lima, tujuh
 Bangun datar bersisi empat: persegi, trapesium, jajargenjang, layang-layang
@@ -1625,8 +1625,8 @@ Kata berakhir dengan elah: belah, celah, telah, lelah
 
 Bilangan persegi sempurna: empat, sembilan, enam belas, dua puluh lima
 Jenis pecahan sehari-hari: setengah, sepertiga, seperempat, seperlima
-Pakaian khas untuk tidur: piyama, daster tidur, gaun tidur, baju tidur
-Gerak mendekati garis akhir: menyusul, menyalip, melesat, memacu
+Pakaian khas untuk tidur: piama, daster tidur, gaun tidur, baju tidur
+Upaya mempercepat laju atau mendahului lawan: menyusul, menyalip, melesat, memacu
 
 Bilangan genap di bawah delapan: nol, dua, empat, enam
 Istilah dalam pembagian: pembagi, terbagi, hasil bagi, sisa bagi
@@ -1644,9 +1644,9 @@ Peralatan dari bilah bambu: tampah, besek, kukusan bambu, kerai bambu
 Kata kerja gerak menyamping: menggeser, bergeser, menepi, menyamping
 
 Ragam pukulan bunyi pendek: tak, duk, plak, tok
-Ragam suara angin: deru angin, desir, desau, siur
+Ragam suara angin: deru angin, desir angin, desau angin, desis angin
 Ragam suara hewan: embik, cicit, aum, ringkik
-Ragam bunyi gesekan ringan: kerisik, kresek, gemerisik, gesek
+Ragam bunyi gesekan ringan: kerisik, kresek, gemerisik, desir daun
 
 Bilangan dengan awalan se: sepuluh, sebelas, seratus, seribu
 Ukuran panjang kurang dari meter: desimeter, nanometer, milimeter, mikrometer
@@ -1658,7 +1658,7 @@ Bilangan lima sampai delapan: lima, enam, tujuh, delapan
 Posisi setelah urutan pertama: kedua, ketiga, keempat, kelima
 Pecahan dimulai dengan seper: seperdua, sepertiga, seperlima, seperenam
 
-Bangun datar bersisi lurus: segitiga, persegi, segilima, segienam
+Bangun datar bersisi lurus: segitiga, persegi, segi lima, segi enam
 Teknik menggambar garis: arsir silang, arsir sejajar, garis kontur, garis bantu
 Bunyi dari gerak tangan: ketukan, tepukan, jentikan, petikan
 Keterangan kondisi kaca: bening, buram, retak, berembun
@@ -1684,7 +1684,7 @@ Perlengkapan mengarahkan perjalanan: kompas, peta jalan, penunjuk arah, papan pe
 Wadah dengan tutup rapat: stoples, tabung obat, termos, wadah vakum
 
 Logam murni yang lazim: aluminium, seng, timah, besi
-Logam hasil campuran: baja, kuningan, perunggu, solder timah
+Paduan logam: baja, kuningan, perunggu, solder timah
 Benda karet sehari-hari: gelang karet, sarung karet, balon, penghapus
 Alat kebersihan rumah: sapu, pel, kemoceng, pengki
 
@@ -1724,7 +1724,7 @@ Rima akhir umbang: kumbang, sumbang, tumbang, menyumbang
 Rima akhir ambang: ambang, tambang, lambang, terambang
 
 Benda dari tanah bakar: genteng, bata merah, gerabah, ubin terakota
-Alas berbahan kain: taplak, keset kain, seprai, alas meja
+Kain penutup permukaan: taplak, seprai, sarung bantal, tudung kain
 Perubahan saat terkena api: hangus, gosong, membara, menghitam
 Cara memindah benda: mendorong, menggeser, mengangkut, menjinjing
 
@@ -1739,9 +1739,9 @@ Bunyi benda berat jatuh: debuk, debum, gedebuk, degam
 Perlengkapan cahaya saat mati listrik: lampu darurat, senter, lilin, lentera LED
 
 Isi kotak alat tulis: pensil, pulpen, rautan, penghapus
-Arah badan ketika berbaring: telentang, telungkup, miring, meringkuk
+Posisi badan ketika berbaring: telentang, telungkup, miring, meringkuk
 Bahan olahan yang bersifat cair: sirup, kecap, minyak, santan
-Perasaan saat berjumpa kembali: rindu, haru, lega, bahagia
+Perasaan saat berjumpa kembali: terharu, terkejut, lega, bahagia
 
 Kata yang memuat huruf f: fauna, tafsir, sifon, sofa
 Kata yang memuat huruf z: zona, zebra, zigzag, zamrud
@@ -1753,7 +1753,7 @@ Perlengkapan merapikan rambut: jepit rambut, jepit lidi, bando, ikat rambut
 Verba mengalir dari wadah: menetes, merembes, menitik, tumpah
 Bunyi akhir kata ukur: ukur, cukur, bercukur, mencukur
 
-Peralatan mencetak lembaran: mesin cetak, rol tinta, plat cetak, rak kering
+Peralatan mencetak lembaran: mesin cetak, rol tinta, pelat cetak, rak pengering
 Perlengkapan olahraga dengan net: raket, kok, bola voli, bet
 Langkah menghemat ruang: menumpuk, melipat, mengepres, menggulung
 Kata berakhir dengan andi: mandi, sandi, candi, bermandi
@@ -1790,7 +1790,7 @@ Makna tak kunjung tenang: resah, gelisah, gundah, risau
 
 Rasa ketika menemukan sesuatu: heran, takjub, kagum, tercengang
 Reaksi di tenggorokan: cegukan, tersedak, berdeham, batuk
-Aksesori yang dikenakan di telinga: anting, giwang, sumbat telinga, fon telinga
+Benda yang dikenakan di telinga: anting, giwang, sumbat telinga, fon telinga
 Nama nuansa hitam: hitam arang, hitam legam, hitam pekat, hitam jelaga
 
 Hewan dengan akhiran ang: beruang, kijang, musang, udang
@@ -1816,14 +1816,14 @@ Kata yang berakhir uap: uap, suap, menguap, menyuap
 Rasa puas setelah usaha: bangga, puas, lega, senang
 Ucapan percakapan sopan: permisi, maaf, silakan, terima kasih
 Bahan dengan permukaan berserat: kardus, kain goni, kayu, papan serat
-Alat dapur dengan tutup: panci presto, wajan tutup, kukusan, panci sup
+Alat dapur dengan tutup: panci presto, wajan bertutup, kukusan, panci sup
 
 Jajanan dalam bungkus daun: clorot, arem-arem, kue bugis, lemper
 Tarian dengan properti khusus: tari piring, tari kipas, tari payung, tari topeng
 Cara mengikat ujung tali: menyimpul, membuhul, melilit, menalikan
 Tiruan bunyi jatuh ke air: cebur, byur, pluk, blung
 
-Sebutan untuk bunyi tinggi: desing, denging, dering, dengung
+Sebutan untuk bunyi nyaring: desing, denging, dering, pekik
 Perlengkapan di meja makan: taplak, alas piring, lap meja, tudung saji
 Wilayah di sisi gedung: beranda, koridor, selasar, serambi
 Ragam bahan berkilau: mika, foil, payet, kertas metalik
@@ -1843,7 +1843,7 @@ Kegiatan dengan sentuhan ringan: meraba, mengelus, menyentuh, membelai
 Rona yang mendekati cokelat: cokelat susu, cokelat muda, cokelat kopi, cokelat tua
 Berakhir dengan agar: pagar, agar, memagar, dipagar
 
-Berakhir dengan bunyi et: paket, dompet, raket, keset
-Berakhir dengan bunyi as: gelas, kipas, talas, beras
-Berakhir dengan bunyi ak: bedak, pasak, kerak, cetak
-Berakhir dengan bunyi ar: tikar, gitar, damar, pilar
+Dua huruf terakhir et: paket, dompet, raket, keset
+Dua huruf terakhir as: gelas, kipas, talas, beras
+Dua huruf terakhir ak: bedak, pasak, kerak, cetak
+Dua huruf terakhir ar: tikar, gitar, damar, pilar

@@ -24,7 +24,7 @@ Kleine weiße Blume mit gelber Mitte auf dem Rasen | Gänseblümchen | Genseblü
 Eine von mehreren Ausführungen derselben Sache | Variante | Varjante, Varriante, Wariante
 Muster aus betonten und unbetonten Schlägen in der Musik | Rhythmus | Rythmus, Rhytmus, Rytmus
 Große Gruppe für die gemeinsame Aufführung von Instrumentalmusik | Orchester | Orchesta, Orkester, Orchesther
-Mit einem leisen hohen Ton vibrieren | surren | suren, suhren, zurren
+Mit einem leisen hohen Ton vibrieren | surren | suren, suhren, surrhen
 Bild aus kleinen bunten Glasstücken | Glasmosaik | Glasmosaiik, Glasmossaik, Glasmosaick
 Blechblasinstrument mit Schalltrichter und meist drei Ventilen | Trompete | Trompette, Trommpete, Trompedde
 Den Klang oder das Hören betreffend | akustisch | akkustisch, akustich, ackustisch
@@ -38,7 +38,7 @@ Senkrechter Teil des Rahmens seitlich einer Türöffnung | Türpfosten | Türfos
 Stockwerk direkt unter den Dachschrägen | Dachgeschoss | Dachgeschohs, Dageschoss, Dachgeschos
 Stoffbahn vor einem Fenster | Vorhang | Vohrhang, Forhang, Vorhank
 Zur selben Zeit | gleichzeitig | gleichzeidig, gleichzeittig, gleichzaitig
-Gerät an der Haustür zum akustischen Anmelden eines Besuchs | Klingel | Klingell, Klinggel, Kliengel
+Gerät, mit dem sich Besuch an der Haustür bemerkbar macht | Klingel | Klingell, Klinggel, Kliengel
 Behälter zum Sammeln getragener Kleidung | Wäschekorb | Wäschkorb, Wäschekorp, Weschekorb
 Kurzer gestrickter Überzug für einen Fuß | Socke | Soke, Sogge, Sokke
 Wetterfeste Jacke zum Schutz vor Nässe | Regenjacke | Reegenjacke, Regenjake, Regenjakke
@@ -68,12 +68,12 @@ Dünne Schicht aus Eiskristallen auf Blättern | Reif | Raif, Reiff, Reiph
 Regen aus einer dichten Folge sehr feiner Tropfen | Nieselregen | Nisselregen, Niselregen, Niesellregen
 Flache Landschaft mit geringen Höhenunterschieden | Ebene | Ehbene, Eebene, Ebäne
 Plötzlich und ohne Vorwarnung | unvermittelt | unvermitelt, unvermitteld, unvermietelt
-Dunkler Umriss auf einer beleuchteten Fläche hinter einem Gegenstand | Schatten | Schaten, Schadden, Shatten
+Dunkler Bereich hinter einem Gegenstand, der das Licht abhält | Schatten | Schaten, Schadden, Shatten
 Aufmerksam und ohne Ablenkung bei der Sache | konzentriert | konzetriert, konzentrirt, konzenntiert
 Brett zum Abstoßen vor einem Sprung ins Wasser | Sprungbrett | Sprungbret, Sprunkbrett, Sprungbrätt
-Fester Griff zum Festhalten an einer Treppe | Handlauf | Hantlauf, Handlauff, Handlauv
+Durchgehende Stange zum Festhalten an einer Treppe | Handlauf | Hantlauf, Handlauff, Handlauv
 Stiel mit flachem Blatt zum Fortbewegen eines kleinen Boots | Paddel | Padel, Paddell, Paddäl
-Stark geneigt und mühsam hinaufzugehen | steil | stail, steihl, steill
+Stark nach oben oder unten geneigt | steil | stail, steihl, steill
 Wasserbecken zum Ziehen von Bahnen beim Sport | Schwimmbecken | Schwimbecken, Schwimmbeken, Schwimmbeggen
 Weiche Unterlage für Gymnastik am Boden | Turnmatte | Turnmate, Turnmadde, Turnmahte
 Bewegung einer Scheibe um ihre eigene Achse | Drehung | Dreung, Drehunk, Dreuhung
@@ -94,7 +94,7 @@ Aufstellung der zu zahlenden Beträge | Rechnung | Rechung, Rechnug, Rehnung
 Kleines Behältnis für Bargeld und Karten zum Mitnehmen | Geldbörse | Geltbörse, Geldböhrse, Geldbörrse
 Papierhülle zum Verschicken eines Briefes | Briefumschlag | Brifumschlag, Briefumschlak, Briefunschlag
 Breites Klebeband zum Verschließen von Versandkartons | Paketband | Packetband, Pakettband, Pakedband
-Fester Termin für eine Verabredung oder Besprechung | Termin | Termien, Terrmin, Tärmin
+Vereinbarter Zeitpunkt für ein Treffen | Termin | Termien, Terrmin, Tärmin
 Weitergegebene Information in schriftlicher oder mündlicher Form | Mitteilung | Mitteilunk, Miteilung, Mittteilung
 Aus diesem Grund | deswegen | desswegen, desweegen, deswegn
 Handwerkzeug zum Einschlagen von Nägeln | Hammer | Hamer, Hamma, Hahmer

@@ -1,4 +1,4 @@
-Instrumento que señala el norte mediante una aguja imantada. | brújula | balanza, termómetro, compás
+Instrumento que señala el norte mediante una aguja imantada. | brújula | balanza, termómetro, transportador
 Rama flexible de la vid que brota cada año. | sarmiento | tronco, raíz, corcho
 Pieza que protege la punta del dedo al coser. | dedal | hebilla, carrete, broche
 Lámina fina y translúcida que se usa para copiar un dibujo por transparencia. | papel vegetal | papel de lija, cartón corrugado, papel absorbente
@@ -50,7 +50,7 @@ Mamífero volador que tiene una membrana entre los dedos formando alas. | murci�
 Ave de patas largas y pico ancho curvado que suele tener plumaje rosado. | flamenco | gorrión, paloma, cuervo
 Insecto que sale de una oruga y suele tener grandes alas cubiertas de escamas. | mariposa | libélula, hormiga, pulga
 Insecto de alas transparentes y abdomen largo que vuela con frecuencia cerca del agua. | libélula | grillo, escarabajo, oruga
-Animal marino de cuerpo blando con ocho brazos provistos de ventosas. | pulpo | calamar, mejillón, cangrejo
+Animal marino de cuerpo blando con ocho brazos provistos de ventosas. | pulpo | medusa, mejillón, cangrejo
 Pez que nada erguido y tiene la cabeza parecida a la de un caballo. | caballito de mar | pez espada, lenguado, salmonete
 Reptil que cambia de color y mueve los ojos de forma independiente. | camaleón | boa, iguana, tortuga
 Cría del caballo desde que nace hasta que alcanza cierta edad. | potro | ternero, cordero, jabato
@@ -76,10 +76,10 @@ Instrumento de percusión con láminas de madera que se golpean con baquetas. | 
 Soporte con una superficie inclinada donde se coloca una partitura para leerla. | atril | pedal, estuche, batuta
 Vara corta que usa quien dirige una orquesta para marcar el ritmo. | batuta | arco, clavija, diapasón
 Persona que corrige el texto de una publicación antes de que salga. | corrector | lector, ilustrador, encuadernador
-Persona que se ocupa de cultivar y cuidar abejas. | apicultor | hortelano, pescador, florista
+Persona que se ocupa de criar y cuidar abejas. | apicultor | hortelano, pescador, florista
 Persona que fabrica vasijas con barro. | alfarero | vidriero, herrero, sastre
 Persona que diseña edificios y elabora sus planos. | arquitecto | relojero, zapatero, taxista
-Persona que interpreta de viva voz entre dos lenguas. | intérprete | locutor, narrador, calígrafo
+Persona que traduce oralmente lo que se dice en otra lengua. | intérprete | locutor, narrador, calígrafo
 Persona que confecciona prendas de vestir a medida como trajes y chaquetas. | sastre | barbero, tintorero, joyero
 Persona que repara el calzado. | zapatero | carpintero, ceramista, platero
 Pieza que se pega a un sobre como comprobante de pago del envío postal. | sello | remite, etiqueta de precio, membrete
@@ -105,6 +105,6 @@ Plataforma junto a las vías donde se espera la llegada del tren. | andén | vag
 Zona del puerto donde atracan los barcos para cargar y descargar. | muelle | faro, rompeolas, cabo
 Torre con una luz potente que orienta a los barcos desde la costa. | faro | boya, puente, malecón
 Camino estrecho que se abre entre plantas o terrenos naturales. | sendero | autopista, avenida, explanada
-Bolsa flexible que se llena de aire caliente para elevar una cesta con pasajeros. | globo aerostático | parapente, planeador, dirigible
+Aeronave que se eleva al calentar el aire dentro de su envoltura y suele llevar una cesta para los pasajeros. | globo aerostático | parapente, planeador, dirigible
 Viento fuerte y repentino que dura poco. | ráfaga | calma, marea, niebla
 Fin del plazo de validez de algo. | vencimiento | comienzo, anticipo, intervalo

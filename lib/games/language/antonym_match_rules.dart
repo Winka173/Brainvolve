@@ -45,7 +45,7 @@ final class AntonymMatchDeck {
   }
 
   static const gameId = 'LAN04';
-  static const generatorVersion = 4;
+  static const generatorVersion = 5;
   static const maxSeed = SeededRandom.maxSeed;
 
   final int seed;

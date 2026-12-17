@@ -1,13 +1,13 @@
 Auf dem Rückweg kehrten wir *wieder zum Parkplatz zurück.
 Für den Vortrag spricht Eva *mündlich ins Mikrofon.
 Die Einladung wurde *schriftlich auf Papier verschickt.
-Auf dem Kompass markiert der Pfeil die *nördliche Nordrichtung.
+Der Pfeil auf dem Kompass zeigt *nordwärts nach Norden.
 Die beiden Schienen verlaufen *nebeneinander parallel durch den Tunnel.
 Im Gefrierfach ist das Wasser zu *festem Eis erstarrt.
-Ich habe mir die Haare *trocken geföhnt.
+Ich habe mir die Haare *trocken geföhnt, bis sie ganz trocken waren.
 Die vier Ecken des *quadratischen Quadrats sind gleich weit vom Mittelpunkt entfernt.
 Die Holzkiste wurde aus *hölzernen Brettern gebaut.
-Sie hat den Namen *handschriftlich mit der Hand dazugeschrieben.
+Sie hat den Namen *handschriftlich von Hand ergänzt.
 Die Anzeige zeigt noch zwölf *verbleibende Minuten Restzeit.
 Die Teekanne war bis zum Rand *voll gefüllt.
 Das Licht ging *plötzlich schlagartig aus.
@@ -21,7 +21,7 @@ Die Schuhe passten mir *perfekt wie angegossen.
 Die Katze lag *reglos da und rührte sich nicht.
 Der Koffer ist *innen auf der Innenseite mit Stoff bezogen.
 Ein *kleiner Miniaturzug fährt durch die Modellstadt.
-Für das Foto rückte die Gruppe *näher zusammen.
+Für das Foto rückte die Gruppe *näher dicht zusammen.
 Wir haben *zusammen gemeinsam ein Beet angelegt.
 Nach der Pause ging die Vorstellung *wieder weiter.
 Meine Stoppuhr zeigte *exakt genau drei Minuten an.
@@ -57,8 +57,8 @@ Die Küche war *vollkommen restlos aufgeräumt.
 Das neue Fach misst *ungefähr etwa einen halben Meter.
 Sie hat *circa rund zehn Minuten auf die Bahn gewartet.
 Die Wandfarbe war *fast beinahe trocken.
-Die beiden *identischen Kopien stimmen bis ins Detail überein.
-Die *ebene Fläche ist frei von Unebenheiten.
+Die beiden *identischen Ausdrucke stimmen bis ins Detail überein.
+Die *ebene Fläche weist weder Erhebungen noch Vertiefungen auf.
 Im Hof standen die Räder *dicht eng beisammen.
 Mein Hund folgte mir *überall auf Schritt und Tritt.
 Der Text ist *laut vorzulesen.
@@ -87,14 +87,14 @@ Im leeren Fach war *überhaupt gar nichts mehr.
 Die Kartoffeln sind jetzt *fertig gegart und können auf den Tisch.
 Ich habe die Zusage *schriftlich per Brief erhalten.
 Das Heft hat *insgesamt alles in allem zwölf Seiten.
-Die beiden Handtücher waren *gleichfalls ebenfalls noch feucht.
+Das zweite Handtuch war *gleichfalls ebenfalls noch feucht.
 Wir konnten den Ausgang *mühelos ohne Mühe finden.
 Die neuen Öffnungszeiten gelten *jetzt ab sofort.
 Er hat die Kiste *allein ganz ohne Hilfe getragen.
 Die *geruchlose Farbe hat auch nach dem Öffnen keinen Geruch.
 Im Flur wurde *leise geflüstert und gewartet.
 An der Wand hängt ein *kreisrundes Schild in Kreisform.
-Die Matte ist aus *geflochtenem Flechtwerk und liegt im Flur.
+Im Flur liegt eine *geflochtene Matte aus Flechtwerk.
 Der Wind blies *westwärts in Richtung Westen.
 Die Nadeln sind *aufwärts nach oben gebogen.
 Die Mulde war *halb bis zur Hälfte mit Wasser gefüllt.
@@ -106,5 +106,5 @@ Das Protokoll enthält *ausschließlich nur die beschlossenen Änderungen.
 Die *ärmellose Weste hat keine Ärmel.
 Die Pflanzen sind *alle ausnahmslos gut angewachsen.
 Der Weg führt *direkt ohne Umweg zum Spielplatz.
-Die Stoppuhr ist nach Ablauf der Zeit *automatisch von selbst stehen geblieben.
+Der Countdown auf dem Timer endete bei null *automatisch von selbst.
 Ich ziehe die Zimmerpflanze *drinnen im Haus auf.

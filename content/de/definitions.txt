@@ -1,11 +1,11 @@
-Tiefer Löffel mit langem Stiel zum Auffüllen von Suppentellern | Kelle | Schneebesen, Nudelholz, Zange
+Tiefer Löffel mit langem Stiel zum Schöpfen von Suppe | Kelle | Schneebesen, Nudelholz, Zange
 Gefäß mit gelochtem Boden zum Abgießen von Nudeln | Sieb | Pfanne, Mörser, Krug
 Flache Unterlage zum gleichzeitigen Tragen mehrerer Tassen | Tablett | Topflappen, Vorratsglas, Brotkasten
 Kleidungsstück zum Schutz der Kleidung beim Kochen | Schürze | Weste, Bluse, Strickjacke
 Runder Stab zum Ausrollen von Teig | Nudelholz | Pfannenwender, Backpinsel, Teigschaber
 Werkzeug zum Auftrennen des Metalldeckels einer Konservendose | Dosenöffner | Backpinsel, Sparschäler, Pfeffermühle
 Kleines Tuch zum Abwischen von Mund und Fingern beim Essen | Serviette | Tischläufer, Platzset, Topflappen
-Gerät zum Zerkleinern von Käse an einer Fläche mit scharfen Öffnungen | Reibe | Obstmesser, Brotschneidemaschine, Sieb
+Gerät zum Zerkleinern von Käse durch Reiben an einer gelochten Fläche mit scharfen Kanten | Reibe | Obstmesser, Brotschneidemaschine, Sieb
 Flaches Metallblech für Plätzchen im Ofen | Backblech | Grillzange, Teigrolle, Suppentopf
 Harte Außenschicht eines gebackenen Brotes | Kruste | Krume, Füllung, Glasur
 Staufach für größeres Gepäck meist am Heck eines Autos | Kofferraum | Fußraum, Handschuhfach, Tank
@@ -17,7 +17,7 @@ Schiff zum regelmäßigen Transport von Menschen oder Fahrzeugen zwischen zwei U
 Fahrradteil zum Abstützen des Fußes beim Treten | Pedal | Sattel, Lenker, Gepäckträger
 Gestreifte Markierung auf der Fahrbahn für zu Fuß Gehende | Zebrastreifen | Mittelstreifen, Bordstein, Überholspur
 Strecke um eine gesperrte Straße herum | Umleitung | Sackgasse, Auffahrt, Parkbucht
-Halterung zum Abstellen eines Fahrrads ohne Anlehnen | Fahrradständer | Kettenschutz, Klingel, Vorderlicht
+Halterung zum Abstellen eines Fahrrads ohne dass es angelehnt werden muss | Fahrradständer | Kettenschutz, Klingel, Vorderlicht
 Schmaler Raum zwischen aneinandergrenzenden Fliesen | Fuge | Riemen, Schlaufe, Scharnier
 Bewegliches Verbindungsstück zwischen Türblatt und Rahmen | Scharnier | Türgriff, Schloss, Türstopper
 Weiches Polster für den Kopf im Bett | Kopfkissen | Bettlaken, Matratze, Wolldecke
@@ -64,7 +64,7 @@ Gerät zur Messung der Dauer eines Laufs vom Start bis ins Ziel | Stoppuhr | Sch
 Kleine Platte mit Stiel zum Zurückspielen des Balls beim Tischtennis | Schläger | Paddelboot, Federball, Spielfeld
 Markierte Strecke zwischen Start und Ziel bei einem Rennen | Rennstrecke | Tribüne, Umkleide, Schiedsgericht
 Abgetrennter Bereich im Schwimmbecken für jeweils eine Reihe Schwimmender | Schwimmbahn | Sprungbrett, Duschkabine, Einstiegstreppe
-Fester Griff an der Wand zum Festhalten beim Treppensteigen | Handlauf | Deckenbalken, Dachrinne, Fußleiste
+Durchgehende Stange zum Festhalten beim Treppensteigen | Handlauf | Deckenbalken, Dachrinne, Fußleiste
 Rad mit einer umlaufenden Rille zur Führung eines Seils | Seilrolle | Zahnrad, Kugellager, Speichenrad
 Riemen zum Tragen einer Tasche über einer Schulter | Schultergurt | Schnur, Manschette, Reißverschluss
 Karte mit Wegen und Höhenlinien für Touren zu Fuß | Wanderkarte | Sternkarte, Speisekarte, Bordkarte

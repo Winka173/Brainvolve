@@ -6,7 +6,7 @@ Butir air yang muncul pada permukaan dingin seperti daun pada pagi hari. | embun
 Lubang pada dinding yang biasanya dilengkapi kaca agar cahaya bisa masuk. | jendela | trotoar, cerobong, atap
 Alat berupa bilah berangka untuk mengukur panjang dan menarik garis lurus. | penggaris | jangka, busur derajat, kompas
 Perubahan air atau cairan lain menjadi uap. | penguapan | pembekuan, pengembunan, pencairan
-Gurat di kulit yang tertinggal setelah luka sembuh. | bekas luka | tahi lalat, bintik, urat
+Tanda pada kulit yang tertinggal setelah luka sembuh. | bekas luka | tahi lalat, bintik, urat
 Hewan berkaki delapan yang beberapa jenisnya membuat jaring. | laba-laba | semut, belalang, capung
 Kumpulan air yang luas dan dikelilingi daratan. | danau | sungai, selat, tanjung
 Daratan yang menjorok ke laut. | tanjung | teluk, lembah, selat
@@ -21,13 +21,13 @@ Tunas yang baru tumbuh dari biji yang mulai berkecambah. | kecambah | kelopak, p
 Alat untuk mengukur suhu. | termometer | barometer, meteran, neraca
 Alat untuk mengetahui arah dengan jarum yang menunjuk utara. | kompas | teropong, mikroskop, anemometer
 Alat dengan lensa untuk mengamati benda yang terlalu kecil untuk dilihat jelas dengan mata telanjang. | mikroskop | teleskop, proyektor, periskop
-Alat penyimpan panas atau dingin yang biasa dipakai untuk membawa minuman. | termos | ceret, gelas, mangkuk
+Wadah yang dapat menjaga suhu minuman agar tetap panas atau dingin. | termos | ceret, gelas, mangkuk
 Tas bertali panjang yang dipakai dengan menyilangkan talinya dari bahu ke sisi tubuh yang berlawanan. | tas selempang | koper, dompet, ransel
 Peralatan penyaring untuk memisahkan ampas dari cairan. | saringan | sarung tangan, tutup botol, pengaduk
 Kain yang digunakan untuk mengeringkan badan setelah mandi. | handuk | selimut, taplak, tirai
 Penutup lantai di dekat pintu untuk membersihkan alas kaki. | keset | gorden, seprai, sandaran
 Perlengkapan tempat tidur yang dipasang untuk menutupi kasur. | seprai | selimut, sarung bantal, kelambu
-Kain berjaring halus yang dipasang mengelilingi tempat tidur untuk menghalangi nyamuk. | kelambu | bedung, seprai, celemek
+Kain berjaring halus yang dipasang mengelilingi tempat tidur untuk menghalangi nyamuk. | kelambu | kain bedong, seprai, celemek
 Penutup dada dan bagian depan pakaian yang dikenakan saat memasak. | celemek | manset, selendang, ikat pinggang
 Bagian yang memungkinkan daun pintu berayun saat dibuka. | engsel | bel, kenop, kait
 Bagian kursi tempat punggung bersandar. | sandaran | dudukan, kaki kursi, roda kursi
@@ -67,7 +67,7 @@ Gambar yang menunjukkan kedudukan tempat-tempat di suatu wilayah. | peta | jadwa
 Tempat berlindung dari kain atau bahan lentur yang direntangkan pada tiang atau rangka. | tenda | pos, lumbung, kandang
 Kantong berlapis yang dapat dimasuki tubuh untuk tidur saat berkemah. | kantong tidur | jas hujan, kelambu, seprai
 Sepatu dengan roda kecil di bagian bawah untuk meluncur di permukaan yang rata. | sepatu roda | sepatu selam, sandal, sepatu bot
-Alat berjaring dengan gagang untuk memukul kok dalam bulu tangkis. | raket | bet, peluit, tongkat estafet
+Alat bergagang dengan jalinan senar untuk memukul kok dalam bulu tangkis. | raket | bet, peluit, tongkat estafet
 Gerakan memulai permainan bola voli dengan memukul bola dari belakang garis akhir. | servis | blok, umpan, sundulan
 Perlombaan beregu yang pesertanya bergantian menempuh bagian dari jarak perlombaan. | estafet | maraton, lompat jauh, jalan cepat
 Bagian sepeda yang diinjak kaki agar roda penggerak berputar. | pedal | sadel, setang, pelek
@@ -83,7 +83,7 @@ Wadah kecil untuk menyimpan uang tunai dan kartu. | dompet | map, rantang, penya
 Kertas bercetak yang menunjukkan rincian barang dan jumlah uang yang telah dibayar. | struk | brosur, undangan, formulir
 Daftar yang memuat jenis barang dan jumlah persediaan masing-masing. | daftar stok | buku tamu, daftar isi, daftar nilai
 Pengembalian sebagian uang kepada pembeli saat uang yang diserahkan melebihi harga belanja. | uang kembalian | uang muka, uang saku, uang sewa
-Pertemuan bersama untuk membicarakan dan memutuskan suatu hal. | rapat | pameran, pertunjukan, perlombaan
+Pertemuan untuk membicarakan dan memutuskan suatu hal. | rapat | pameran, pertunjukan, perlombaan
 Lembaran berisi kolom yang harus diisi dengan data tertentu. | formulir | poster, amplop, buletin
 Daftar nama orang yang hadir dalam suatu kegiatan. | daftar hadir | daftar harga, denah ruang, jadwal piket
 Pembagian waktu untuk berbagai kegiatan dalam suatu periode. | jadwal | alamat, denah, anggaran
@@ -91,17 +91,17 @@ Perkiraan pemasukan dan pengeluaran untuk kebutuhan tertentu. | anggaran | inven
 Orang yang mengurus koleksi dan melayani pengunjung perpustakaan. | pustakawan | kurir, montir, kasir
 Orang yang mengantarkan barang atau dokumen ke alamat tujuan. | kurir | perajin, penjaga loket, pemandu wisata
 Orang yang memperbaiki mesin atau kendaraan bermotor. | montir | penakar, nelayan, penyunting
-Orang yang pekerjaannya menerima pembayaran pembeli di toko. | kasir | pramusaji, penyiar, penata kebun
+Orang yang pekerjaannya menerima pembayaran dari pembeli di toko. | kasir | pramusaji, penyiar, penata kebun
 Orang yang menghidangkan makanan dan minuman kepada pengunjung rumah makan. | pramusaji | akuntan, fotografer, resepsionis
-Orang yang mengarahkan pengunjung hotel saat mereka mendaftar dan menerima kunci kamar. | resepsionis | kondektur, penyunting, penjual keliling
+Orang yang menerima tamu dan menangani pendaftaran mereka di meja depan hotel. | resepsionis | kondektur, penyunting, penjual keliling
 Tempat duduk panjang untuk beberapa orang. | bangku | lemari, peti, bufet
 Tempat untuk menggoreng yang biasanya berbentuk cekung dengan dasar lebar. | wajan | teko, rantang, baskom
 Alat runcing kecil dari kayu untuk membersihkan sisa makanan di sela gigi. | tusuk gigi | sumpit, sedotan, sendok takar
-Nasi yang dimasak dalam daun kelapa muda yang dianyam. | ketupat | lontong, lemper, bubur
+Beras yang dimasak dalam selongsong anyaman daun kelapa muda hingga padat. | ketupat | lontong, lemper, bubur
 Penganan berbahan ketan berisi suwiran daging dan biasanya dibungkus daun pisang. | lemper | serabi, klepon, nagasari
 Penganan bulat dari tepung ketan berisi gula merah dan berbalut kelapa parut. | klepon | getuk, risoles, onde-onde
 Makanan lunak dari beras yang dimasak dengan banyak air hingga mengental. | bubur | ketan bakar, rengginang, ketupat
-Sayuran mentah yang biasa disantap sebagai pelengkap bersama sambal. | lalapan | tumisan, urap, acar
+Sayuran mentah atau rebus yang biasa disantap sebagai pelengkap bersama sambal. | lalapan | tumisan, urap, acar
 Cairan hasil rebusan bahan seperti tulang atau sayuran yang dipakai sebagai dasar kuah. | kaldu | cuka, santan, kecap
 Cairan putih yang diperoleh dengan memeras kelapa parut. | santan | minyak kelapa, air kelapa, sari kedelai
 Rasa seperti pada jeruk nipis atau cuka. | asam | asin, gurih, manis

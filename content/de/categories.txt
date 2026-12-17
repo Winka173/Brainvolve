@@ -1,110 +1,110 @@
-Eine Zitrusfrucht | mandarine | mango, birne, banane
-Eine Hülsenfrucht | kichererbse | hafer, kürbis, feldsalat
-Ein Steinobst | aprikose | kiwi, apfel, himbeere
-Ein Wurzelgemüse | pastinake | brokkoli, zucchini, erbse
-Ein Blattgemüse | mangold | aubergine, paprika, haferflocke
-Ein Küchengewürz aus einer Rinde | zimt | muskat, senfkorn, kurkuma
-Ein Getreide | gerste | leinsamen, mohn, mandel
-Ein Speisepilz | pfifferling | thymian, kresse, sellerie
-Ein Milchprodukt | buttermilch | apfelsaft, haferdrink, gemüsebrühe
-Ein süßer Brotaufstrich aus eingekochtem Obst | erdbeerkonfitüre | hummus, frischkäse, erdnussmus
-Ein Teiggebäck | laugenbrötchen | obstsalat, vanillepudding, kartoffelpüree
-Ein Lebensmittel aus Algen | noriblatt | petersilie, passionsfrucht, haselnuss
-Ein Nadelbaum | lärche | buche, birke, esche
-Ein Laubbaum | ahorn | fichte, douglasie, kiefer
-Eine Rankpflanze | waldrebe | tulpe, rittersporn, löwenzahn
-Ein Frühblüher | schneeglöckchen | sonnenblume, herbstaster, dahlie
-Ein Pflanzenteil zur Wasseraufnahme aus dem Boden | wurzel | blüte, frucht, stängelspitze
-Ein Blütenteil | staubblatt | wurzelhaar, sprossachse, blattstiel
-Ein Tagfalter | zitronenfalter | hummel, libelle, marienkäfer
-Ein Spinnentier | zecke | ameise, heuschrecke, blattlaus
-Ein Krebstier | strandkrabbe | aal, tintenfisch, seenadel
-Ein Meeressäuger | seekuh | hering, seestern, rochen
-Ein Beuteltier | koala | panda, murmeltier, gürteltier
-Ein Nagetier | siebenschläfer | igel, fuchs, kaninchen
-Ein Reptil | gecko | kröte, aal, fledermaus
-Ein Amphibium | feuersalamander | blindschleiche, maulwurf, stichling
-Ein flugunfähiger Vogel | strauß | schwalbe, adler, sperling
-Ein Tier mit Geweih | rentier | mufflon, gemse, bergziege
-Ein Knochen des Arms | elle | schienbein, kniescheibe, wirbel
-Ein Sinnesorgan | auge | leber, knie, rippe
-Ein Gelenk | handgelenk | daumennagel, sehne, muskel
-Ein Landfahrzeug für viele Fahrgäste | straßenbahn | lieferwagen, lastendreirad, mähdrescher
-Ein Segelboot | segeljolle | tretboot, motorboot, ruderboot
-Eine Fläche zum Starten und Landen von Flugzeugen | landebahn | anlegesteg, bahnsteig, radweg
-Ein Bestandteil eines Fahrradantriebs | fahrradkette | sattel, reflektor, ständer
-Ein Fahrzeug ohne Räder | schlitten | roller, traktor, omnibus
-Ein Verkehrsmittel an einem Tragseil | seilbahn | draisine, ruderfähre, oberleitungsbus
-Ein Gerät zum Wischen eines Bodens | wischmopp | schuhbürste, kettensäge, rasenkantenschere
-Ein Küchenwerkzeug für gleichmäßig dünne Gemüsescheiben | gemüsehobel | knoblauchpresse, rührlöffel, kochzange
-Ein Werkzeug für Schrauben mit Sechskantkopf | maulschlüssel | hammer, pinsel, lötkolben
-Ein Gerät zum Messen von Zeit | stoppuhr | kompass, barometer, blutdruckmesser
-Ein Messgerät für Flüssigkeitsmengen | messbecher | küchenuhr, zollstock, federwaage
-Ein Gerät zum Messen von Niederschlag | regenmesser | thermometer, windfahne, sonnenuhr
-Ein Werkzeug zum Bohren | handbohrer | stechbeitel, sägebock, spachtel
-Ein Behälter für Blumensträuße | vase | salzstreuer, federmappe, brotdose
-Ein Schrank für Kleidung | kleiderschrank | sitzhocker, nachttisch, schuhbank
-Ein Sitzmöbel mit Rückenlehne | sessel | fußbank, schemel, nachtkästchen
-Ein Behälter zum Einfrieren von Lebensmitteln | gefrierdose | briefablage, papierkorb, blumentopf
-Ein Gerät zur Raumbeleuchtung | stehlampe | bügeleisen, lautsprecher, heizlüfter
-Ein Teil eines Fensters | fenstergriff | traufblech, fußleiste, deckenbalken
-Ein Teil eines Daches | dachziegel | türrahmen, parkettstab, wandregal
-Ein Schreibwarenartikel | radiergummi | schnürsenkel, kokosmatte, kleiderbügel
-Ein Teil eines Buches | buchrücken | tontopf, tischplatte, treppenwange
-Eine Längeneinheit | zentimeter | joule, hektar, liter
-Eine Masseneinheit | gramm | volt, grad, liter
-Eine Zeiteinheit | minute | meter, hektar, kilogramm
-Eine Flächeneinheit | quadratmeter | milliliter, zentner, watt
-Eine Währungseinheit | euro | knoten, hertz, dezibel
-Eine ebene geometrische Form | raute | kegel, pyramide, kugel
-Ein geometrischer Körper ohne Ecken | zylinder | würfel, pyramide, tetraeder
+Eine Zitrusfrucht | Mandarine | Mango, Birne, Banane
+Eine Hülsenfrucht | Kichererbse | Hafer, Kürbis, Feldsalat
+Eine Steinfrucht | Aprikose | Kiwi, Apfel, Himbeere
+Ein Wurzelgemüse | Pastinake | Brokkoli, Zucchini, Erbse
+Ein Blattgemüse | Mangold | Aubergine, Paprika, Haferflocke
+Ein Küchengewürz aus einer Rinde | Zimt | Muskat, Senfkorn, Kurkuma
+Ein Getreide | Gerste | Leinsamen, Mohn, Mandel
+Ein Speisepilz | Pfifferling | Thymian, Kresse, Sellerie
+Ein Milchprodukt | Buttermilch | Apfelsaft, Haferdrink, Gemüsebrühe
+Ein süßer Brotaufstrich aus eingekochtem Obst | Erdbeerkonfitüre | Hummus, Frischkäse, Erdnussmus
+Ein Gebäck | Laugenbrötchen | Obstsalat, Vanillepudding, Kartoffelpüree
+Ein Lebensmittel aus Algen | Noriblatt | Petersilie, Passionsfrucht, Haselnuss
+Ein Nadelbaum | Lärche | Buche, Birke, Esche
+Ein Laubbaum | Ahorn | Fichte, Douglasie, Kiefer
+Eine Rankpflanze | Waldrebe | Tulpe, Rittersporn, Löwenzahn
+Ein Frühblüher | Schneeglöckchen | Sonnenblume, Herbstaster, Dahlie
+Ein Pflanzenteil zur Wasseraufnahme aus dem Boden | Wurzel | Blüte, Frucht, Stängelspitze
+Ein Blütenteil | Staubblatt | Wurzelhaar, Sprossachse, Blattstiel
+Ein Tagfalter | Zitronenfalter | Hummel, Libelle, Marienkäfer
+Ein Spinnentier | Zecke | Ameise, Heuschrecke, Blattlaus
+Ein Krebstier | Strandkrabbe | Aal, Tintenfisch, Seenadel
+Ein Meeressäuger | Seekuh | Hering, Seestern, Rochen
+Ein Beuteltier | Koala | Panda, Murmeltier, Gürteltier
+Ein Nagetier | Siebenschläfer | Igel, Fuchs, Kaninchen
+Ein Reptil | Gecko | Kröte, Aal, Fledermaus
+Ein Amphibium | Feuersalamander | Blindschleiche, Maulwurf, Stichling
+Ein flugunfähiger Vogel | Strauß | Schwalbe, Adler, Sperling
+Ein Tier mit Geweih | Rentier | Mufflon, Gemse, Bergziege
+Ein Knochen des Arms | Elle | Schienbein, Kniescheibe, Wirbel
+Ein Sinnesorgan | Auge | Leber, Knie, Rippe
+Ein Gelenk | Handgelenk | Daumennagel, Sehne, Muskel
+Ein Landfahrzeug für viele Fahrgäste | Straßenbahn | Lieferwagen, Lastendreirad, Mähdrescher
+Ein Segelboot | Segeljolle | Tretboot, Motorboot, Ruderboot
+Eine Fläche zum Starten und Landen von Flugzeugen | Landebahn | Anlegesteg, Bahnsteig, Radweg
+Ein Bestandteil eines Fahrradantriebs | Fahrradkette | Sattel, Reflektor, Ständer
+Ein Fahrzeug ohne Räder | Schlitten | Roller, Traktor, Omnibus
+Ein Verkehrsmittel an einem Tragseil | Seilbahn | Draisine, Ruderfähre, Oberleitungsbus
+Ein Gerät zum Wischen eines Bodens | Wischmopp | Schuhbürste, Kettensäge, Rasenkantenschere
+Ein Küchenwerkzeug für gleichmäßig dünne Gemüsescheiben | Gemüsehobel | Knoblauchpresse, Rührlöffel, Kochzange
+Ein Werkzeug für Schrauben mit Sechskantkopf | Maulschlüssel | Hammer, Pinsel, Lötkolben
+Ein Gerät zum Messen von Zeit | Stoppuhr | Kompass, Barometer, Blutdruckmesser
+Ein Messgerät für Flüssigkeitsmengen | Messbecher | Küchenuhr, Zollstock, Federwaage
+Ein Gerät zum Messen von Niederschlag | Regenmesser | Thermometer, Windfahne, Sonnenuhr
+Ein Werkzeug zum Bohren | Handbohrer | Stechbeitel, Sägebock, Spachtel
+Ein Behälter für Blumensträuße | Vase | Salzstreuer, Federmappe, Brotdose
+Ein Schrank für Kleidung | Kleiderschrank | Sitzhocker, Nachttisch, Schuhbank
+Ein Sitzmöbel mit Rückenlehne | Sessel | Fußbank, Schemel, Nachtkästchen
+Ein Behälter zum Einfrieren von Lebensmitteln | Gefrierdose | Briefablage, Papierkorb, Blumentopf
+Ein Gerät zur Raumbeleuchtung | Stehlampe | Bügeleisen, Lautsprecher, Heizlüfter
+Ein Teil eines Fensters | Fenstergriff | Traufblech, Fußleiste, Deckenbalken
+Ein Teil eines Daches | Dachziegel | Türrahmen, Parkettstab, Wandregal
+Ein Schreibwarenartikel | Radiergummi | Schnürsenkel, Kokosmatte, Kleiderbügel
+Ein Teil eines Buches | Buchrücken | Tontopf, Tischplatte, Treppenwange
+Eine Längeneinheit | Zentimeter | Joule, Hektar, Liter
+Eine Masseneinheit | Gramm | Volt, Grad, Liter
+Eine Zeiteinheit | Minute | Meter, Hektar, Kilogramm
+Eine Flächeneinheit | Quadratmeter | Milliliter, Zentner, Watt
+Eine Währungseinheit | Euro | Knoten, Hertz, Dezibel
+Eine ebene geometrische Form | Raute | Kegel, Pyramide, Kugel
+Ein geometrischer Körper ohne Ecken | Zylinder | Würfel, Pyramide, Tetraeder
 Eine Primzahl | sieben | vier, acht, neun
-Ein Satzzeichen | ausrufezeichen | pfeil, herzsymbol, notenschlüssel
+Ein Satzzeichen | Ausrufezeichen | Pfeil, Herzsymbol, Notenschlüssel
 Ein Verb der Fortbewegung | schlendern | sortieren, erinnern, würzen
 Ein Adjektiv für eine Oberfläche | körnig | pünktlich, gerecht, geduldig
 Ein Adjektiv für ein Geräusch | schrill | krumm, klebrig, fleckig
-Ein Wort für eine Gefühlsregung | freude | wimper, richtung, gewicht
-Eine Hunderasse | dackel | pony, graugans, alpenmurmeltier
-Ein Verwandtschaftsbegriff | cousine | mitschülerin, nachbarin, vermieterin
-Ein Sportgerät für einen Rückschlagsport | badmintonschläger | hantel, turnring, kugelstoßkugel
-Ein Wintersport auf zwei Skiern | skilanglauf | rodeln, eislaufen, winterwandern
-Ein Schlaginstrument | tamburin | oboe, bratsche, blockflöte
-Ein Streichinstrument | cello | klarinette, becken, akkordeon
-Ein Blechblasinstrument | posaune | querflöte, fagott, saxofon
-Ein Holzblasinstrument mit Doppelrohrblatt | oboe | trompete, blockflöte, tuba
-Ein Zupfinstrument | harfe | pauke, flügelhorn, harmonika
-Ein Tasteninstrument | klavier | triangel, gong, didgeridoo
-Eine Stimmlage | sopran | auftakt, reim, silbe
-Ein Handarbeitswerkzeug mit Haken | häkelnadel | fingerhut, nähnadel, stickrahmen
-Ein typisches Material für Strickgarn | schafwolle | granit, schiefer, ton
-Ein Werkzeug zum Lösen von Nähstichen | nahttrenner | schneiderkreide, stecknadel, maßband
-Ein Verschluss an Kleidungsstücken | druckknopf | ärmelbündchen, saum, kragen
-Eine Schuhart | sandale | einlegesohle, schuhbürste, schuhregal
-Ein Wetterereignis mit Blitz und Donner | gewitter | waldlichtung, sandstrand, berggipfel
-Eine Form von Niederschlag | graupel | reif, tau, dunst
-Eine Geländeform am Meer | steilküste | dünengras, seegras, seerose
-Ein stehendes Gewässer | weiher | flussdelta, wildbach, mühlgraben
-Ein Gestein | granit | filz, pergament, zucker
-Ein Metall | kupfer | kalkstein, porzellan, keramik
-Ein Edelstein | saphir | kreide, kiefernharz, paraffin
-Ein Planet | neptun | mond, sonne, komet
-Eine Mondphase | vollmond | mondaufgang, mittag, dämmerung
-Ein Himmelskörper mit Schweif nahe der Sonne | komet | asteroidengürtel, raumstation, wolkenschleier
-Ein Beruf rund um Pflanzen | gärtnermeisterin | flugbegleiterin, uhrmacherin, übersetzerin
-Ein Beruf der Holzverarbeitung | tischler | glaser, bäcker, buchbinder
-Ein Beruf in einer Apotheke | apothekerin | raumausstatterin, straßenbauerin, elektrikerin
-Ein Beruf in der Backstube | konditor | optiker, geigenbauer, fliesenleger
-Ein Ort zum Ausleihen von Büchern | stadtbibliothek | sporthalle, schuhgeschäft, briefzentrum
-Ein Ort für eine Fahrzeugreparatur | autowerkstatt | lesesaal, lichtspielhaus, bahnhofshalle
-Ein Raum zum Vorführen von Filmen | kinosaal | lagerraum, umkleidekabine, kassenraum
-Ein Behälter für Postsachen | briefkasten | werkzeugkoffer, tonkrug, gewürzdose
-Eine vegetarische Hauptspeise | gemüselasagne | rinderroulade, matjesbrötchen, hühnersuppe
-Ein Tanz im Dreiertakt | walzer | polka, salsa, foxtrott
-Ein Text zur Anleitung beim Kochen | kochrezept | fahrplan, tagesordnung, mietvertrag
-Ein Abspielgerät für Schallplatten | plattenspieler | taschenrechner, filmprojektor, diascanner
-Ein Vervielfältigungsgerät für Papiervorlagen | kopierer | aktenvernichter, laminiergerät, locher
-Ein Instrument zum Betrachten winziger Dinge | mikroskop | gliedermaßstab, poliergerät, kompass
-Ein Zeichengerät für Kreise | zirkel | kohlepapier, schablonenmesser, wäscheklammer
-Ein Handwerkszeug zum Greifen mit zwei beweglichen Backen | kombizange | feile, handhobel, ziehklinge
-Ein Rückschlagspiel am Tisch | tischtennis | radball, curling, kegeln
-Eine Sprache mit Handzeichen und Mimik | gebärdensprache | nebelscheinwerfer, dampfbügeleisen, wasserrutsche
+Ein Wort für eine Gefühlsregung | Freude | Wimper, Richtung, Gewicht
+Eine Hunderasse | Dackel | Pony, Graugans, Alpenmurmeltier
+Ein Verwandtschaftsbegriff | Cousine | Mitschülerin, Nachbarin, Vermieterin
+Ein Sportgerät für einen Rückschlagsport | Badmintonschläger | Hantel, Turnring, Kugelstoßkugel
+Ein Wintersport auf zwei Skiern | Skilanglauf | Rodeln, Eislaufen, Winterwandern
+Ein Schlaginstrument | Tamburin | Oboe, Bratsche, Blockflöte
+Ein Streichinstrument | Cello | Klarinette, Becken, Akkordeon
+Ein Blechblasinstrument | Posaune | Querflöte, Fagott, Saxofon
+Ein Holzblasinstrument mit Doppelrohrblatt | Oboe | Trompete, Blockflöte, Tuba
+Ein Zupfinstrument | Harfe | Pauke, Flügelhorn, Harmonika
+Ein Tasteninstrument | Klavier | Triangel, Gong, Didgeridoo
+Eine Stimmlage | Sopran | Auftakt, Reim, Silbe
+Ein Handarbeitswerkzeug mit Haken | Häkelnadel | Fingerhut, Nähnadel, Stickrahmen
+Ein typisches Material für Strickgarn | Schafwolle | Granit, Schiefer, Ton
+Ein Werkzeug zum Lösen von Nähstichen | Nahttrenner | Schneiderkreide, Stecknadel, Maßband
+Ein Verschluss an Kleidungsstücken | Druckknopf | Ärmelbündchen, Saum, Kragen
+Eine Schuhart | Sandale | Einlegesohle, Schuhbürste, Schuhregal
+Ein Wetterereignis mit Blitz und Donner | Gewitter | Waldlichtung, Sandstrand, Berggipfel
+Eine Form von Niederschlag | Graupel | Reif, Tau, Dunst
+Eine Geländeform am Meer | Steilküste | Dünengras, Seegras, Seerose
+Ein stehendes Gewässer | Weiher | Flussdelta, Wildbach, Mühlgraben
+Ein Gestein | Granit | Filz, Pergament, Zucker
+Ein Metall | Kupfer | Kalkstein, Porzellan, Keramik
+Ein Edelstein | Saphir | Kreide, Kiefernharz, Paraffin
+Ein Planet | Neptun | Mond, Sonne, Komet
+Eine Mondphase | Vollmond | Mondaufgang, Mittag, Dämmerung
+Ein Himmelskörper mit Schweif nahe der Sonne | Komet | Asteroidengürtel, Raumstation, Wolkenschleier
+Ein Beruf rund um Pflanzen | Gärtnermeisterin | Flugbegleiterin, Uhrmacherin, Übersetzerin
+Ein Beruf der Holzverarbeitung | Tischler | Glaser, Bäcker, Uhrmacher
+Ein Beruf in einer Apotheke | Apothekerin | Raumausstatterin, Straßenbauerin, Elektrikerin
+Ein Beruf in der Backstube | Konditor | Optiker, Geigenbauer, Fliesenleger
+Ein Ort zum Ausleihen von Büchern | Stadtbibliothek | Sporthalle, Schuhgeschäft, Briefzentrum
+Ein Ort für eine Fahrzeugreparatur | Autowerkstatt | Lesesaal, Lichtspielhaus, Bahnhofshalle
+Ein Raum zum Vorführen von Filmen | Kinosaal | Lagerraum, Umkleidekabine, Kassenraum
+Ein Behälter für Postsachen | Briefkasten | Werkzeugkoffer, Tonkrug, Gewürzdose
+Eine vegetarische Hauptspeise | Gemüselasagne | Rinderroulade, Matjesbrötchen, Hühnersuppe
+Ein Tanz im Dreiertakt | Walzer | Polka, Salsa, Foxtrott
+Ein Text zur Anleitung beim Kochen | Kochrezept | Fahrplan, Tagesordnung, Mietvertrag
+Ein Abspielgerät für Schallplatten | Plattenspieler | Taschenrechner, Filmprojektor, Diascanner
+Ein Vervielfältigungsgerät für Papiervorlagen | Kopierer | Aktenvernichter, Laminiergerät, Locher
+Ein Instrument zum Betrachten winziger Dinge | Mikroskop | Gliedermaßstab, Poliergerät, Kompass
+Ein Zeichengerät für Kreise | Zirkel | Kohlepapier, Schablonenmesser, Wäscheklammer
+Ein Handwerkzeug zum Greifen mit zwei gegeneinander beweglichen Backen | Kombizange | Feile, Handhobel, Ziehklinge
+Ein Rückschlagspiel am Tisch | Tischtennis | Radball, Curling, Kegeln
+Eine Sprache, die vor allem mit Gebärden und Mimik ausgedrückt wird | Gebärdensprache | Lautsprache, Schriftsprache, Blindenschrift

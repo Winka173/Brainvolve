@@ -21,7 +21,7 @@ Parti della mano: pollice, unghia, palmo, nocca
 Frutti di bosco: mirtillo, lampone, mora, ribes
 Oggetti da scrivania: cucitrice, calcolatrice, portapenne, levapunti
 Luoghi per nuotare: piscina, lago, mare, laguna
-Parentele femminili: sorella, nonna, cugina, nipote
+Parentele femminili: sorella, nonna, cugina, zia
 
 Indicazioni per chi guida: stop, precedenza, senso unico, divieto
 Dolci al cucchiaio: tiramisù, budino, bavarese, panna cotta
@@ -34,7 +34,7 @@ Zone del volto: fronte, mento, guancia, tempia
 Voci di pagamento: acconto, saldo, rata, caparra
 
 Cotture senza forno: bollire, friggere, lessare, saltare
-Locali per spettacoli: teatro, cinema, auditorium, arena
+Luoghi per spettacoli: teatro, cinema, auditorium, arena
 Calzature aperte: sandali, infradito, zoccoli, ciabatte
 Fiori da bulbo: tulipano, narciso, giacinto, amarillide
 
@@ -55,11 +55,11 @@ Ortaggi da foglia: lattuga, bietola, spinacio, scarola
 
 Legumi comuni: fagiolo, cece, lenticchia, pisello
 Attrezzi per dipingere: pennello, spatola, rullo, aerografo
-Zone della stazione: binario, atrio, sottopasso, pensilina
+Elementi di una stazione ferroviaria: binario, atrio, sottopasso, pensilina
 Parti del piede: tallone, alluce, pianta, collo
 
 Soffi di vento: raffica, brezza, folata, refolo
-Capi da collo: sciarpa, foulard, cravatta, papillon
+Accessori da portare al collo: sciarpa, foulard, cravatta, papillon
 Attività con la carta: origami, collage, découpage, cartapesta
 Punti della strada: incrocio, rotonda, svincolo, bivio
 
@@ -88,12 +88,12 @@ Tagli di capelli: caschetto, scalato, mullet, rasato
 Elementi della pista: corsia, traguardo, cordolo, partenza
 Condimenti per insalata: olio, aceto, senape, citronette
 
-Correzione della vista: occhiali, lenti, montatura, diottria
+Componenti degli occhiali: lenti, montatura, stanghette, naselli
 Alberi da frutto: melo, pero, pesco, susino
 Aperture nella parete: finestra, porta, oblò, feritoia
 Giochi da tavolo: dama, scacchi, domino, tombola
 
-Dove si ripone: armadio, credenza, cassettiera, madia
+Mobili in cui riporre oggetti: armadio, credenza, cassettiera, madia
 Oggetti di palestra: manubri, bilanciere, tapis roulant, cyclette
 Voci della busta paga: stipendio, trattenuta, straordinario, contributo
 Zone della costa: lido, baia, promontorio, scogliera
@@ -180,7 +180,7 @@ Forme di terreno: collina, pianura, altopiano, vallata
 
 Attrezzatura da equitazione: sella, redini, briglie, sottopancia
 Professioni del suono: fonico, doppiatore, accordatore, cantante
-Verdure in baccello: fave, taccole, fagiolini, piselli
+Legumi i cui baccelli si raccolgono verdi: fave, taccole, fagiolini, piselli
 Parti dell’albero: fusto, radice, chioma, ramo
 
 Oggetti per apparecchiare: tovaglia, tovagliolo, sottopiatto, portapane
@@ -206,7 +206,7 @@ Mestieri del cibo: pasticciere, cuoco, pizzaiolo, macellaio
 Frutta spesso venduta essiccata: prugne, datteri, fichi, uvetta
 Strade tra edifici: corso, via, viale, vicolo
 Usi delle tende: oscurare, schermare, ombreggiare, arredare
-Accessori da banco: goniometro, compasso, righello, squadra
+Strumenti da disegno geometrico: goniometro, compasso, righello, squadra
 
 Lavori con ago e filo: imbastire, ricamare, orlare, rammendare
 Mezzi di città: autobus, filobus, taxi, tram
@@ -228,15 +228,15 @@ Cose che illuminano: torcia, candela, lampadina, lanterna
 Incarichi in albergo: portiere, receptionist, concierge, governante
 Sport con racchetta: tennis, padel, badminton, squash
 
-Oggetti da finestra: persiana, tapparella, zanzariera, davanzale
+Elementi e accessori della finestra: persiana, tapparella, zanzariera, davanzale
 Materie con calcoli: algebra, aritmetica, statistica, trigonometria
-Voci della musica: melodia, ritmo, armonia, timbro
+Elementi della musica: melodia, ritmo, armonia, timbro
 Piante delle zone aride: agave, aloe, opunzia, cereo
 
 Recipienti da forno: teglia, pirofila, tortiera, cocotte
 Interventi sulla viabilità: asfaltare, pedonalizzare, deviare, transennare
 Dettagli di un curriculum: recapito, formazione, competenze, esperienze
-Animali con aculei: istrice, echidna, riccio, tenrec
+Animali con aculei: istrice, echidna, riccio, tenrec striato
 
 Parti della camicia: colletto, polsino, taschino, cannoncino
 Piante rampicanti: edera, glicine, passiflora, vite
@@ -250,10 +250,10 @@ Spazi della scuola: aula, palestra, mensa, presidenza
 
 Pietre per gioielli: rubino, smeraldo, zaffiro, ametista
 Oggetti da ferramenta: bullone, vite, dado, rondella
-Verbi del nuoto: galleggiare, tuffarsi, sgambettare, immergersi
+Verbi legati al nuoto: galleggiare, tuffarsi, nuotare, immergersi
 Frutti a grappolo: uva, ribes, sambuco, sorbo
 
-Contenitori a chiusura ermetica: vasetto, barattolo, bottiglione, ampolla
+Recipienti di vetro: vasetto, barattolo, bottiglione, ampolla
 Voci del biglietto aereo: gate, imbarco, posto, volo
 Unità del tempo: secondo, minuto, ora, settimana
 Tipi di bosco: faggeta, pineta, querceto, lariceto
@@ -290,7 +290,7 @@ Veicoli da cantiere: ruspa, betoniera, escavatore, dumper
 
 Isolanti di origine vegetale: sughero, paglia, cellulosa, canapa
 Oggetti per profumare: essenza, diffusore, pot-pourri, candela
-Voci di biblioteca: catalogo, scaffale, prestito, tessera
+Termini della biblioteca: catalogo, scaffale, prestito, tessera
 Minestre da servire calde: zuppa, passato, vellutata, minestrone
 
 Chi vola per lavoro: pilota, copilota, hostess, steward
@@ -325,12 +325,12 @@ Nomi di itinerari: anello, traversata, variante, deviazione
 
 Abitudini del mattino: alzarsi, radersi, vestirsi, pettinarsi
 Elementi di un fiume: ansa, riva, foce, sorgente
-Abitanti dello stagno: rospo, tritone, biscia, rana
+Animali che frequentano gli stagni: rospo, tritone, biscia d’acqua, rana
 Strumenti a tastiera: pianoforte, organo, clavicembalo, celesta
 
 Accessori per le orecchie: orecchini, tappi, cuffie, paraorecchie
 Elementi della spiaggia: sabbia, battigia, duna, risacca
-Piogge di diversa intensità: pioggia, pioviggine, acquazzone, scroscio
+Parole per indicare la pioggia: pioviggine, acquazzone, scroscio, rovescio
 Bontà di pasticceria: bignè, cannoncino, meringa, sfogliatella
 
 Decorazioni di casa: festone, ghirlanda, quadro, centrotavola
@@ -341,7 +341,7 @@ Tipi di strada extraurbana: statale, provinciale, autostrada, tangenziale
 Crostacei da mercato: gambero, canocchia, mazzancolla, granseola
 Tessuti per tende: lino, voile, organza, velluto
 Parole della posta elettronica: allegato, mittente, oggetto, destinatario
-Materiali per decorare le unghie: smalto, adesivo, brillantini, top coat
+Materiali per decorare le unghie: smalto, adesivo, brillantini, strass
 
 Parti del divano: seduta, schienale, bracciolo, piedino
 Voci del conto: addebito, accredito, bonifico, versamento
@@ -351,7 +351,7 @@ Gusti di gelateria: crema, nocciola, pistacchio, fragola
 Quantità da ricetta: manciata, pizzico, cucchiaio, tazza
 Articoli per bambini piccoli: bavaglino, ciuccio, fasciatoio, sonaglio
 Infrastrutture dei porti: molo, banchina, darsena, frangiflutti
-Voci di un romanzo: narratore, capitoli, protagonista, vicenda
+Elementi di un romanzo: narratore, capitoli, protagonista, vicenda
 
 In cucina coi tuberi: sbucciare, schiacciare, grattugiare, affettare
 Utensili per aggiustare: cacciavite, martello, tenaglia, brugola
@@ -360,7 +360,7 @@ Fiori delle aiuole: viola, begonia, petunia, tagete
 
 Elementi della valigia: rotella, divisorio, maniglia, fodera
 Termini degli scacchi: arrocco, alfiere, pedone, scacco
-Volatili allevati per le uova: quaglia, gallina, anatra, oca
+Volatili da cortile: quaglia, gallina, anatra, oca
 Elementi del paesaggio carsico: dolina, grotta, inghiottitoio, stalattite
 
 Pulizia dei tessuti: sapone, smacchiatore, lisciva, percarbonato
@@ -369,7 +369,7 @@ Lavori di montagna: guida alpina, rifugista, pastore, malgaro
 Colture oleaginose: girasole, colza, olivo, arachide
 
 Rami della matematica: analisi, geometria, probabilità, algebra
-Ortaggi a bulbo: cipolla, aglio, scalogno, porro
+Ortaggi del genere Allium: cipolla, aglio, scalogno, porro
 Mezzi a due ruote: bici, moto, ciclomotore, monopattino
 Parentele maschili: fratello, zio, nonno, cugino
 
@@ -393,7 +393,7 @@ Parti dell’arto superiore: spalla, gomito, avambraccio, polso
 Specialità di corsa: maratona, mezzofondo, ostacoli, staffetta
 Gusti di gelato: vaniglia, nocciola, stracciatella, fiordilatte
 
-Elementi di copertura: tegola, coppo, colmo, pluviale
+Elementi di un tetto: tegola, coppo, colmo, scossalina
 Movimenti del mare: corrente, onda, marea, risacca
 Termini della cartoleria: risma, blocchetto, album, rubrica
 Paste da modellare: argilla, plastilina, pasta di sale, cartapesta
@@ -406,12 +406,12 @@ Canali per annunci: giornale, radio, bacheca, volantino
 Preparazioni di patate: purè, gnocchi, crocchette, rösti
 Verbi della potatura: sfoltire, spuntare, recidere, diradare
 Oggetti del lavandino: spazzolino, dentifricio, portasapone, collutorio
-Informazioni in stazione: tabellone, orologio, altoparlante, monitor
+Dispositivi informativi in stazione: tabellone, orologio, altoparlante, monitor
 
 Pelli lavorate: cuoio, scamosciato, nabuk, nappa
 Felini selvatici: lince, puma, ghepardo, leopardo
 Oggetti da picnic: cestino, termos, tovaglietta, borsa frigo
-Strutture del terrazzo: ringhiera, pavimento, parapetto, fioriera
+Parti fisse del terrazzo: ringhiera, pavimento, parapetto, soletta
 
 Stuzzichini salati: taralli, grissini, salatini, olive
 Mestieri del libro: libraio, tipografo, rilegatore, editore
@@ -448,7 +448,7 @@ Stanze d'albergo: singola, doppia, tripla, suite
 Supporti per disegnare: cartoncino, pergamena, foglio, tela
 Termini della ginnastica: capovolta, ribaltata, verticale, ruota
 
-Caldi accessori d’inverno: muffole, scaldacollo, berretto, scaldamani
+Accessori per tenersi al caldo: muffole, scaldacollo, berretto, scaldamani
 Rettili di piccola taglia: geco, lucertola, orbettino, ramarro
 Unità di lunghezza: millimetro, centimetro, metro, chilometro
 Ingredienti di un sugo: soffritto, passata, pelati, concentrato
@@ -458,7 +458,7 @@ Lavori dello spettacolo dal vivo: coreografo, macchinista, costumista, trovarobe
 Animali con piume vistose: pavone, fagiano, fenicottero, cacatua
 Cose da idraulico: sifone, raccordo, rubinetto, tubo
 
-Vento dai punti cardinali: tramontana, levante, ostro, ponente
+Venti dai punti cardinali: tramontana, levante, ostro, ponente
 Parti della scrivania: cassetto, maniglia, piano, traversa
 Dolci croccanti: torrone duro, cialda, croccante, cantuccio
 Tecniche a maglia: rasata, legaccio, coste, trecce
@@ -468,7 +468,7 @@ Scarpe senza lacci: ballerine, mocassini, sabot, pantofole
 Parti dell’apparato digerente: stomaco, esofago, duodeno, colon
 Salse da spalmare: hummus, tapenade, guacamole, ajvar
 
-Verbi del riordino: spolverare, riordinare, riporre, sgomberare
+Verbi del riordino: sistemare, riordinare, riporre, sgomberare
 Materiale per stampare: toner, cartuccia, risma, tamburo
 Oggetti del parco: altalena, scivolo, giostra, dondolo
 Superfici del tennis: terra rossa, erba, cemento, sintetico
@@ -476,7 +476,7 @@ Superfici del tennis: terra rossa, erba, cemento, sintetico
 Attività dell’orto: vangare, trapiantare, rincalzare, innaffiare
 Scolli per maglie: rotondo, a barchetta, quadrato, a V
 Carta per assorbire: carta cucina, fazzoletto, salvietta, tovagliolo
-Nodi per una corda: parlato, piano, savoia, gassa
+Nodi per una corda: parlato, piano, savoia, gassa d’amante
 
 Locali del commercio: panetteria, ferramenta, merceria, gioielleria
 Piccoli animali notturni: pipistrello, civetta, ghiro, falena
@@ -513,7 +513,7 @@ Tipi di cuciture: punto croce, imbastitura, sopraggitto, impuntura
 Elementi del tappeto: trama, ordito, vello, frangia
 Preparazione del campo: aratura, fresatura, erpicatura, rullatura
 
-Cibi delle mense: contorno, primo, secondo, dessert
+Portate di un pasto: contorno, primo, secondo, dessert
 Animali del fondale: stella marina, riccio marino, spugna, oloturia
 Riconoscimenti di gara: coppa, trofeo, medaglia, coccarda
 Elementi del volto: sopracciglio, pupilla, narice, zigomo
@@ -535,7 +535,7 @@ Passi della toeletta: insaponare, risciacquare, asciugare, pettinare
 
 Parti dei funghi: cappello, gambo, lamella, volva
 Strumenti da forno: mattarello, tarocco, stampino, gratella
-Fiere e mercatini: antiquariato, artigianato, modernariato, collezionismo
+Temi di fiere e mercatini: antiquariato, artigianato, modernariato, collezionismo
 Accessori per un compleanno: candeline, palloncini, festoni, piattini
 
 Forme di pane: baguette, rosetta, ciabatta, filone
@@ -554,7 +554,7 @@ Discipline sulla neve: slalom, snowboard, sci di fondo, slittino
 Legni per mobili chiari: betulla, acero, abete, faggio
 
 Parti del grembiule: pettorina, laccio, tasca, cintura
-Oggetti da disegno tecnico: tecnigrafo, compasso, curvilinee, normografo
+Strumenti da disegno tecnico: tecnigrafo, compasso, curvilineo, normografo
 Corsi d’acqua: torrente, ruscello, rio, fiume
 Preparazioni con le uova: frittata, omelette, occhio di bue, strapazzate
 
@@ -583,17 +583,17 @@ Parti dell’occhio: iride, cornea, retina, palpebra
 Mobili della cucina: pensile, credenza, madia, vetrinetta
 Cura del prato: rasatura, arieggiatura, irrigazione, bordatura
 
-Da controllare in bozze: refuso, accento, concordanza, maiuscola
+Da controllare in una bozza: refuso, accento, concordanza, maiuscola
 Fiori a campana: mughetto, campanula, digitale, fritillaria
 Pasti da asporto: piadina, panino, tramezzino, toast
 Stoviglie per il tè: teiera, lattiera, zuccheriera, tazzina
 
-Meccanismi d’orologio: molla, bilanciere, scappamento, rotore
+Componenti dei meccanismi degli orologi: molla, bilanciere, scappamento, rotore
 Elementi del lungomare: scalinata, belvedere, parapetto, caletta
 Tipi di cioccolato: fondente, bianco, al latte, gianduia
 Stoffe a pelo: velluto, ciniglia, peluche, fustagno
 
-Azioni dello sguardo: fissare, sbirciare, strizzare, scrutare
+Azioni dello sguardo: fissare, sbirciare, adocchiare, scrutare
 Dolci fritti tradizionali: chiacchiere, castagnole, graffe, frittelle
 Lavori nella sanità: fisioterapista, ostetrica, radiologo, oculista
 Arnesi del contadino: falce, zappa, forca, vanga
@@ -603,7 +603,7 @@ Parentele acquisite: genero, nuora, cognata, suocera
 Capi per uscire al freddo: scarponcini, sciarpa, cappotto, berretto
 Parti del palcoscenico: sipario, fondale, quinta, graticcia
 
-Movimenti di danza: piroetta, giro, salto, inchino
+Movimenti di danza: piroetta, plié, salto, chassé
 Contenitori termici: borraccia, termos, scaldavivande, borsa frigo
 Voci della cartina stradale: snodo, rampa, viadotto, uscita
 Fiori profumati: gelsomino, gardenia, fresia, lillà
@@ -634,7 +634,7 @@ Verbi del bucato a mano: ammollare, insaponare, sciacquare, strizzare
 Oggetti di piccola pelletteria: portamonete, portachiavi, portacarte, portafoglio
 
 Parti alte di una stanza: solaio, controsoffitto, volta, cassettoni
-Oggetti da giornalaio: quotidiano, settimanale, mensile, rivista
+Pubblicazioni vendute in edicola: quotidiano, settimanale, mensile, rivista
 Termini dell’arrampicata: appiglio, falesia, traverso, imbrago
 Lavorazioni a maglia: calare, aumentare, intrecciare, smagliare
 
@@ -648,7 +648,7 @@ Tipi di vetro per finestre: satinato, temprato, stratificato, retinato
 Coltivazioni in terrazza: pomodorino, peperoncino, basilico, menta
 Materiale per pattinare: ginocchiere, gomitiere, polsiere, rotelle
 
-Parti del computer: schermo, mouse, tastiera, processore
+Componenti di una postazione informatica: schermo, mouse, tastiera, processore
 Ingredienti da grattugiare: pecorino, noce moscata, scorza, rafano
 Verbi della salita: ascendere, scalare, inerpicarsi, arrampicarsi
 Oggetti che erogano acqua: rubinetto, doccetta, annaffiatoio, irrigatore
@@ -663,7 +663,7 @@ Accessori della cameretta: lampada, poster, peluche, lavagnetta
 Verdure da mettere sott’olio: melanzane, peperoni, carciofini, zucchine
 Parole della prova d’abito: ripresa, pince, orlo, misura
 
-Materiale per l’uncinetto: ago da lana, uncino, segnapunti, filato
+Materiale per lavorare all’uncinetto: ago da lana, uncinetto, segnapunti, filato
 Tipi di pozzo: artesiano, freatico, a carrucola, di drenaggio
 Volumi a scaffale: manuale, saggio, fumetto, romanzo
 Formati di pasta ripiena: ravioli, tortellini, agnolotti, cappelletti
@@ -673,7 +673,7 @@ Arredi per l’attesa: panca, portariviste, tavolino, poltroncina
 Emozioni piacevoli: gioia, sollievo, fiducia, gratitudine
 Sapori della granita: limone, mandorla, caffè, fragola
 
-Specie di ortensie: rampicante, paniculata, serrata, quercifolia
+Tipi di ortensia: rampicante, paniculata, serrata, quercifolia
 Tipi di finestre: abbaino, lucernario, bifora, trifora
 Scarichi dell’acqua: grondaia, canaletta, tombino, piletta
 Capi per il caldo: canotta, bermuda, pareo, prendisole
@@ -685,7 +685,7 @@ Insetti dal verso stridulo: grillo, cicala, tettigonia, cavalletta
 
 Articoli della merceria: cerniera, elastico, gros-grain, passamaneria
 Pesci d’acquario: guppy, scalare, neon, pesce rosso
-Cosa studia la grammatica: verbo, articolo, avverbio, pronome
+Parti del discorso: verbo, articolo, avverbio, pronome
 Sedute per rilassarsi: amaca, sdraio, poltrona, chaise longue
 
 Modi per cucinare le uova: sode, alla coque, in camicia, al tegamino
@@ -699,7 +699,7 @@ Barche a vela: catamarano, deriva, dinghy, trimarano
 Elementi su un tronco: corteccia, muschio, resina, licheni
 
 Strade per passeggiare: lungomare, passeggiata, portico, vialetto
-Scarpe con la zeppa: espadrillas, sandalo, sabot, zoccolo
+Calzature disponibili con la zeppa: espadrillas, sandalo, sabot, ciabatta
 Parti della colonna: base, fusto, capitello, plinto
 Azioni con il telecomando: accendere, spegnere, cambiare, silenziare
 
@@ -714,7 +714,7 @@ Ruoli al banco del mercato: fruttivendolo, pescivendolo, salumiere, fioraio
 Movimenti dell’acqua: gorgo, vortice, onda, risacca
 
 Compiti del corriere: ritirare, smistare, trasportare, consegnare
-Comandi sul volante: clacson, frecce, tergicristalli, abbaglianti
+Comandi azionabili dal posto di guida: clacson, frecce, tergicristalli, abbaglianti
 Punti cardinali: nord, sud, est, ovest
 Dolci alle mandorle: marzapane, amaretti, ricciarelli, mandorlato
 
@@ -810,8 +810,8 @@ Voci del calendario lavorativo: orario, pausa, turno, ferie
 
 Accessori da annodare: stringhe, cravatta, bandana, fazzoletto
 Elementi della fontana: vasca, getto, ugello, bordo
-Mestieri dell’assistenza animale: veterinario, toelettatore, educatore, maniscalco
-Punti di riferimento celesti: zenit, nadir, polo celeste, eclittica
+Mestieri a contatto con gli animali: veterinario, toelettatore, addestratore, maniscalco
+Punti di riferimento celesti: zenit, nadir, polo celeste, punto vernale
 
 Ortaggi verdi da cuocere: spinaci, bietole, cime di rapa, broccoletti
 Punti del trasporto urbano: fermata, interscambio, stazione, capolinea
@@ -830,7 +830,7 @@ Sport sulla sabbia: beach volley, beach soccer, sandboard, beach tennis
 
 Pietre per lastricare: porfido, basalto, pietra serena, ardesia
 Parole sullo scontrino: prezzo, totale, sconto, quantità
-Piante con spine: biancospino, prugnolo, rovo, rosa
+Piante con spine o aculei: biancospino, prugnolo, rovo, rosa
 Strumenti di taglio: forbici, taglierino, tagliafili, rotella
 
 Animali che fanno la muta: serpente, granchio, aragosta, cicala
@@ -845,13 +845,13 @@ Mestieri con lo scalpello: scultore, scalpellino, marmista, intagliatore
 
 Parti del termosifone: valvola, detentore, sfiato, elemento
 Semi delle carte francesi: cuori, quadri, fiori, picche
-Cotture in acqua: lessatura, bollitura, sbollentatura, bagnomaria
+Cotture per immersione in acqua: lessatura, bollitura, sbollentatura, sobbollitura
 Ruoli aeroportuali: controllore, addetto rampa, marshaller, addetto gate
 
 Preparazioni del latte: cagliata, panna, burro, mascarpone
 Accessori per leggere: lente, leggio, segnalibro, luce da libro
 Ruoli all’università: rettore, preside, docente, ricercatore
-Paesaggi con poca vegetazione: pietraia, deserto, tundra, steppa
+Paesaggi con pochi alberi: pietraia, deserto, tundra, steppa
 
 Parti della lavastoviglie: cestello, irroratore, filtro, vaschetta
 Verbi per le foto: sviluppare, stampare, ingrandire, esporre
@@ -893,7 +893,7 @@ Modelli di cappello: basco, bombetta, coppola, cilindro
 Cose del lungomare: passeggiata, lidi, chioschi, panchine
 Piccoli frutti esotici: litchi, kumquat, longan, rambutan
 
-Cose di una ricevuta: importo, data, causale, firma
+Dati riportati su una ricevuta: importo, data, causale, firma
 Occorrente per acquerelli: pennello, godet, tavolozza, carta ruvida
 Capi per bambini: scamiciato, tutù, vestitino, grembiulino
 Animali che rosicchiano: scoiattolo, castoro, criceto, cincillà
@@ -919,11 +919,11 @@ Voci del diario: data, luogo, titolo, annotazione
 Verbi per fare ordine: riordinare, raggruppare, riporre, sistemare
 
 Accessori per servire il gelato: cono, coppetta, paletta, cialda
-Manufatti al tornio: brocca, ciotola, anfora, orciolo
+Utensili del vasaio: tornio, stecca, miretta, filo da taglio
 Parti degli arti: braccio, gamba, mano, piede
 Voci di un circuito: curva, rettilineo, chicane, tornante
 
-Pianeti del sistema: Mercurio, Venere, Saturno, Nettuno
+Pianeti del sistema solare: Mercurio, Venere, Saturno, Nettuno
 Parti del fiore: petalo, sepalo, pistillo, stame
 Strumenti ad arco: violino, viola, violoncello, contrabbasso
 Forme di pasta: fusilli, penne, rigatoni, farfalle
@@ -1020,7 +1020,7 @@ Sillaba iniziale spi: spilla, spigolo, spina, spiedino
 
 Isole della Toscana: Elba, Capraia, Gorgona, Pianosa
 Fossili comuni: ammonite, trilobite, belemnite, crinoide
-Alterazioni della voce: raucedine, afonia, nasalità, falsetto
+Disturbi della voce: raucedine, afonia, disfonia, ipernasalità
 Rime con mattone: sapone, limone, bidone, bastone
 
 Città sulla Via Emilia: Piacenza, Parma, Modena, Bologna
@@ -1043,7 +1043,7 @@ Toni del viola: lilla, malva, glicine, ametista
 Supporti antichi di scrittura: pietra, papiro, pergamena, tavoletta
 Strumenti da disegno: matita, carboncino, pastello, pennarello
 
-Generi di nubi: cirro, cumulo, strato, altocumulo
+Generi di nubi: cirro, cumulo, cumulonembo, altocumulo
 Attrezzi per tagliare: sega, accetta, taglierino, tronchese
 Iniziano per stra: strada, straccio, strano, strappo
 Danze italiane: tarantella, pizzica, saltarello, tammurriata
@@ -1061,11 +1061,11 @@ Iniziano con sba: sbaglio, sbarco, sbadato, sbalzo
 Alberi con aghi: pino, larice, cedro, tasso
 Tracce lasciate passando: orma, impronta, scia, solco
 In vendita alla fiera: dolciumi, palloncini, giocattoli, bigiotteria
-Con la doppia f: baffo, caffè, soffitto, tuffo
+Con la doppia f: baffo, schiaffo, soffitto, tuffo
 
 Superfici per sport: ghiaccio, erba, tartan, cemento
 Figure degli scacchi: alfiere, cavallo, regina, torre
-Numeri della decina ottanta: ottantadue, ottantatré, ottantasei, ottantotto
+Numeri da ottanta a ottantanove: ottantadue, ottantatré, ottantasei, ottantotto
 Parole con chi: conchiglia, chitarra, chioma, chiocciola
 
 Emozioni di disagio: imbarazzo, vergogna, inquietudine, soggezione
@@ -1094,7 +1094,7 @@ Spettacoli musicali: recital, musical, concerto, operetta
 Suoni dell'acqua: gorgoglio, scroscio, sciabordio, gocciolio
 
 Misure di lunghezza: centimetro, miglio, spanna, chilometro
-Elementi allo stato gassoso: ossigeno, neon, argon, elio
+Elementi gassosi a temperatura ambiente: ossigeno, neon, argon, elio
 Toni del blu: cobalto, oltremare, indaco, zaffiro
 Rime con candela: mela, vela, tela, ragnatela
 
@@ -1109,19 +1109,19 @@ Spezie in cucina: cannella, curcuma, cumino, zenzero
 Stati di calma: quiete, pace, tranquillità, distensione
 
 Materiali per imballare: cartone, polistirolo, pluriball, cellophane
-Sagome con quattro punte: rombo, quadrato, rettangolo, aquilone
+Figure con quattro vertici: rombo, quadrato, rettangolo, deltoide
 Volano in stormi: storni, gru, oche, colombi
 Iniziano con spu: spuma, spuntino, spuntare, sputo
 
 Frutti con nocciolo: pesca, albicocca, susina, ciliegia
 Rumori secchi improvvisi: crac, schianto, schiocco, botto
 Colori pastello: celeste, lavanda, cipria, pervinca
-Verbi con prefisso tras: trasportare, trasferire, traslocare, trapiantare
+Verbi con il prefisso tras-: trasportare, trasferire, traslocare, trascrivere
 
 Rilievi appenninici: Terminillo, Cimone, Majella, Pollino
 Attività di cucito: rammendo, imbastitura, orlatura, ricamo
 Materiali da scultura: argilla, alabastro, gesso, granito
-Note tra mi e do: fa, sol, la, si
+Note tra mi e il do successivo: fa, sol, la, si
 
 Insetti con ali: vespa, mosca, libellula, falena
 Verbi per attraversare: guadare, varcare, oltrepassare, traghettare
@@ -1131,7 +1131,7 @@ Forme da biscotti: stella, cuore, fiore, omino
 Dolci di festa: panettone, colomba, pandoro, torrone
 Hanno la doppia z: tazza, pizza, mezzo, razzo
 Tecniche con colori liquidi: tempera, acrilico, gouache, olio
-Modi di ridere: ridacchiare, sghignazzare, sogghignare, sbellicarsi
+Modi di ridere: ridacchiare, sganasciarsi, sogghignare, sbellicarsi
 
 Parti del giradischi: piatto, puntina, braccio, testina
 Supporti audio del passato: vinile, musicassetta, bobina, cartuccia
@@ -1199,7 +1199,7 @@ Ripari all'aperto: tenda, gazebo, tettoia, pergola
 Hanno la doppia d: freddo, addetto, addome, addio
 
 Unità di misura elettriche: volt, ampere, ohm, watt
-Parole con accento finale: città, metà, caffè, virtù
+Parole con accento grafico finale: città, metà, caffè, virtù
 Utensili da forno: pala, stampo, teglia, griglia
 Scarti di falegnameria: segatura, truciolo, sfrido, scheggia
 
@@ -1218,7 +1218,7 @@ Monete del passato: lira, ducato, fiorino, zecchino
 Parti della serratura: cilindretto, scrocco, chiavistello, toppa
 Rime con parete: rete, sete, mete, monete
 
-Carte francesi per seme: cuori, quadri, fiori, picche
+Semi delle carte francesi: cuori, quadri, fiori, picche
 Legumi da cuocere: ceci, lenticchie, fave, cannellini
 Iniziano con pro: problema, profumo, progetto, promessa
 Motivi per tessuti: righe, pois, tartan, zigzag
@@ -1233,7 +1233,7 @@ Fiumi dell'Emilia: Enza, Taro, Trebbia, Secchia
 Sul quadrante dell'orologio: lancetta, tacca, cifra, indice
 Iniziano con bre: breccia, bretella, breve, brezza
 
-Nodi di uso nautico: parlato, savoia, gassa, bandiera
+Nodi di uso nautico: parlato, savoia, gassa d’amante, bandiera
 Tinte ispirate ai fiori: magnolia, fucsia, iris, pervinca
 Rime con grillo: birillo, mirtillo, spillo, squillo
 Percussioni di metallo: triangolo, piatti, campanaccio, gong
@@ -1264,7 +1264,7 @@ Creme da spalmare: burro, paté, hummus, marmellata
 Parole con zza: piazza, tazza, corazza, carrozza
 
 Acque che si muovono: torrente, fiume, ruscello, cascata
-Opere dipinte su parete: affresco, murale, graffito, quadratura
+Decorazioni sulle pareti: affresco, murale, graffito, quadratura
 Direzioni verticali: sopra, sotto, su, giù
 Finiscono con acchio: pistacchio, pennacchio, batacchio, spauracchio
 
@@ -1323,7 +1323,7 @@ Varietà di riso: arborio, carnaroli, vialone, baldo
 Manovre per evitare: schivare, scansare, aggirare, dribblare
 Con la doppia s: sasso, cassa, fossa, tosse
 
-Scoperte nel sottosuolo: geode, filone, falda, giacimento
+Formazioni e risorse del sottosuolo: geode, vena mineraria, falda, giacimento
 Fonti di profumo: incenso, pot-pourri, essenza, deodorante
 Apparecchi per registrare suoni: magnetofono, registratore, dittafono, fonografo
 Rime con sapone: timone, pallone, barbone, portone
@@ -1386,10 +1386,10 @@ Prodotti raccolti dall'apicoltore: miele, propoli, cera, polline
 Strumenti per pesare: stadera, bascula, bilancino, dinamometro
 Oggetti delle poste: bollo, francobollo, cartolina, busta
 Verbi di scivolamento: scivolare, slittare, pattinare, sdrucciolare
-Con la doppia l: gallo, ballo, giallo, callo
+Finiscono con allo: gallo, ballo, giallo, callo
 
 Meccanismi per aprire: pomello, maniglia, levetta, tirante
-Stadi degli insetti: uovo, larva, pupa, adulto
+Stadi della metamorfosi completa: uovo, larva, pupa, adulto
 Emozioni della lontananza: nostalgia, solitudine, malinconia, struggimento
 Rime con castagna: montagna, lavagna, campagna, lasagna
 
@@ -1423,7 +1423,7 @@ Accessori e parti del violino: ponticello, archetto, mentoniera, pirolo
 Finiscono con anza: distanza, stanza, danza, speranza
 Animali con antenne: farfalla, gambero, astice, scarabeo
 
-Località sul Garda: Sirmione, Salò, Riva, Bardolino
+Località sul Garda: Sirmione, Salò, Riva del Garda, Bardolino
 Unità di capacità: litro, decilitro, centilitro, millilitro
 Lampi di luce: flash, baleno, scintilla, bagliore
 Iniziano con sf: sfera, sforzo, sfoglia, sfondo
@@ -1435,12 +1435,12 @@ Movimenti nel ballo: casqué, plié, arabesque, chassé
 
 Velocità in musica: largo, adagio, andante, presto
 Finiture di un indumento: orlo, bordo, balza, bordura
-Porzioni di agrumi: spicchio, polpa, scorza, albedo
+Parti di un agrume: spicchio, polpa, scorza, albedo
 Termini con cq: acqua, acquario, acquisto, acquazzone
 
 Fasi della lavorazione del legno: sgrossatura, piallatura, levigatura, lucidatura
-Strumenti con lama: bisturi, temperino, rasoio, falcetto
-Nomi di colori: turchino, porpora, scarlatto, amaranto
+Strumenti con lama: bisturi, taglierino, rasoio, falcetto
+Nomi di colori: turchese, porpora, scarlatto, amaranto
 Rime con sassolino: giardino, vicino, canarino, mattino
 
 Oggetti da scrivania: fermacarte, portapenne, sottomano, schedario
@@ -1464,7 +1464,7 @@ Attività con racchetta: tennis, padel, squash, badminton
 Tinte tra rosso e blu: porpora, violetto, magenta, borgogna
 
 Confini naturali: mare, fiume, cresta, spartiacque
-Accessori del telaio: subbio, liccio, navetta, pettine
+Componenti del telaio per tessere: subbio, liccio, navetta, pettine
 Oggetti in aula d'arte: cavalletto, tavolozza, spatola, pennello
 Verbi della felicità: gioire, esultare, rallegrarsi, tripudiare
 
@@ -1510,7 +1510,7 @@ Rime con acquaio: telaio, notaio, guaio, cucchiaio
 
 Utensili da idraulico: sturalavello, pinza, filiera, tagliatubi
 Si cuociono nel guscio: uova, cozze, vongole, fasolari
-Nuvole di particelle: foschia, pulviscolo, fumo, spray
+Sospensioni di particelle nell’aria: foschia, pulviscolo, fumo, smog
 Con la doppia n: gonna, penna, sonno, panna
 
 Attrezzi per incidere: bulino, sgorbia, punta, pirografo
@@ -1591,7 +1591,7 @@ Stati di tensione: stress, ansia, agitazione, nervosismo
 Fiumi in Svizzera: Aare, Reuss, Limmat, Linth
 Oggetti con schermo: tablet, navigatore, smartphone, portatile
 Strumenti a membrana: bongo, darbuka, djembé, tamburello
-Parole con amb: ambulanza, ambiente, ambra, ambizione
+Iniziano con amb: ambulanza, ambiente, ambra, ambizione
 
 Corpi del sistema solare: asteroide, cometa, satellite, pianeta
 Elementi degli origami: piega, vertice, lembo, diagonale
@@ -1599,7 +1599,7 @@ Tessuti per tende: tulle, organza, voile, damasco
 Rime con quaderno: inverno, governo, interno, esterno
 
 Stadi di una pianta: seme, germoglio, plantula, pianta
-Hockey e pattinaggio: disco, mazza, pattino, balaustra
+Termini dell’hockey su ghiaccio: disco, mazza, pattino, balaustra
 Materiali elastomerici: caucciù, gomma, silicone, neoprene
 Iniziano con avam: avambraccio, avamposto, avamporto, avampiede
 
@@ -1619,9 +1619,9 @@ Parti di un ombrello: cupola, stecca, puntale, manico
 Finiscono con ero: fiero, nero, zero, vero
 
 Frutti del sottobosco: lampone, mirtillo, fragolina, mora
-Disegni su tessuto: batik, ikat, tie-dye, stampa
+Tecniche di decorazione dei tessuti: batik, ikat, tintura a nodi, stampa
 Balli in gruppo: quadriglia, sardana, sirtaki, girotondo
-Iniziano con sciol: sciolto, sciogliere, scioltezza, scioglimento
+Iniziano con scio: sciolto, sciogliere, scioltezza, scioglimento
 
 Monti della Svizzera: Pilatus, Rigi, Säntis, Cervino
 Connettivi di tempo: prima, poi, intanto, infine
@@ -1633,7 +1633,7 @@ Segni su una carta: reticolo, legenda, scala, toponimo
 Parti di una lampada: paralume, portalampada, interruttore, lampadina
 Verbi per tirare: trainare, trascinare, rimorchiare, strascicare
 
-Danza classica in teatro: tutù, scaldamuscoli, mezzepunte, calzamaglia
+Abbigliamento da danza classica: tutù, scaldamuscoli, mezzepunte, calzamaglia
 Ambienti delle terme: sauna, tepidario, frigidario, calidario
 Materiali da vetreria: silice, soda, calcare, potassa
 Iniziano con schi: schiena, schiuma, schiera, schizzo
@@ -1649,7 +1649,7 @@ Giocattoli da far muovere: birillo, trottola, yo-yo, biglia
 Finiscono con ore: fiore, vapore, attore, fervore
 
 Cibi delle sagre: polenta, caldarroste, arrosticini, porchetta
-Veicoli con ruote alte: calesse, carrozza, diligenza, biroccio
+Veicoli a trazione animale: calesse, carrozza, diligenza, biroccio
 Parti di una scala: gradino, corrimano, alzata, pianerottolo
 Rime con ballerina: vetrina, tendina, figurina, regina
 
@@ -1658,7 +1658,7 @@ Attrezzi per battere lamiera: incudine, mazzuolo, tasso, martello
 Parti di una pera: buccia, torsolo, seme, picciolo
 Rime con cotone: portone, barcone, torrone, piccione
 
-Passi di confine alpini: Brennero, Resia, Sempione, Monginevro
+Valichi alpini internazionali: Brennero, Resia, Sempione, Monginevro
 Preparazioni con farina di ceci: farinata, panelle, panissa, cecina
 Fissaggi per capelli: forcina, mollettina, fermaglio, elastico
 Hanno il gruppo nch: banchina, tronchetto, fianchi, panchina
@@ -1668,7 +1668,7 @@ Forme delle piastrelle: quadrata, esagonale, rettangolare, ottagonale
 Rumori del vento forte: ululato, fischio, sibilo, boato
 Iniziano con avvi: avvio, avviso, avviare, avvitare
 
-Mari attorno alla Grecia: Egeo, Ionio, Mediterraneo, Cretese
+Mari che bagnano la Grecia: Egeo, Ionio, mare di Creta, mar di Tracia
 Tinte di rossetto: nude, ciliegia, fragola, malva
 Qualità degli accordi: maggiore, minore, diminuito, aumentato
 Rime con cortile: fienile, barile, canile, campanile
@@ -1688,7 +1688,7 @@ Lagune italiane: Venezia, Grado, Marano, Orbetello
 Supporti storici per fotografie: lastra, pellicola, negativo, diapositiva
 Iniziano con pl: plastica, plettro, placca, plinto
 
-Strumenti per orientarsi: bussola, sestante, cartina, GPS
+Strumenti per orientarsi: bussola, sestante, girobussola, GPS
 Fatti di carta piegata: aeroplanino, ventaglio, barchetta, gru
 Rumori di legna accesa: crepitio, scoppiettio, sfrigolio, scricchiolio
 Rime con rocchetto: galletto, rametto, braccialetto, sacchetto
@@ -1698,7 +1698,7 @@ Animali da soma tradizionali: cavallo, mulo, asino, cammello
 Stoviglie per dessert: coppetta, forchettina, piattino, cucchiaino
 Hanno il gruppo mb: ombra, gamba, lembo, imbuto
 
-Parti del piede: tallone, alluce, caviglia, pianta
+Parti del piede: tallone, alluce, dorso, pianta
 Scale musicali modali: dorica, lidia, frigia, misolidia
 Rumori molto forti: botto, fragore, boato, schianto
 Rime con poltrona: corona, padrona, ladrona, dormigliona
@@ -1723,7 +1723,7 @@ Piccoli corsi d'acqua: ruscello, rio, rivolo, rigagnolo
 Oggetti da geometra: teodolite, stadia, rotella, treppiede
 Rime con balcone: falcone, barone, carbone, stanzone
 
-Tinte del rosa: confetto, salmone, antico, shocking
+Tinte del rosa: confetto, salmone, rosa antico, rosa ciclamino
 Pezzi da orologiaio: molla, ruotismo, bariletto, bilanciere
 Gare delle feste storiche: giostra, quintana, palio, regata
 Rime con pianura: frittura, serratura, scrittura, premura
@@ -1740,7 +1740,7 @@ Iniziano con sb: sbraitare, sbobinare, sbirciare, sbottonare
 
 Laghi alpini italiani: Braies, Carezza, Resia, Misurina
 Nodi di arrampicata: otto, prusik, barcaiolo, machard
-Verbi del naso: annusare, fiutare, odorare, sniffare
+Verbi usati per percepire gli odori: annusare, fiutare, odorare, sentire
 Iniziano con tac: tacco, tacca, tacchino, taccuino
 
 Attrezzi del rilegatore: pressa, pieghetta, cucitoio, tagliacarte
@@ -1780,7 +1780,7 @@ Oggetti con chiusura: lucchetto, fibbia, moschettone, cerniera
 
 Giochi di lancio: bocce, freccette, cornhole, pétanque
 Movimenti distinti delle dita: flettere, distendere, schioccare, incrociare
-Oggetti per il bagaglio: valigia, zaino, baule, borsone
+Contenitori da viaggio: valigia, zaino, baule, borsone
 Iniziano con trav: traversa, travetto, travaso, travaglio
 
 Località storiche del Friuli: Udine, Cividale, Palmanova, Aquileia
@@ -1794,14 +1794,14 @@ Segnali silenziosi d'intesa: occhiolino, cenno, ammicco, sorriso
 Iniziano con gri: grido, grillo, griglia, grigio
 
 Accessori dei vecchi scrittoi: calamaio, pennino, portapiuma, ceralacca
-Minerali usati come pigmenti: lapislazzuli, malachite, cinabro, ematite
+Materiali minerali usati come pigmenti: lapislazzuli, malachite, cinabro, ematite
 Verbi per avanzare: procedere, proseguire, camminare, progredire
 Hanno la doppia p: zuppa, zappa, pappa, tappeto
 
 Movimenti meccanici: rotazione, oscillazione, traslazione, vibrazione
 Figure geometriche concave: stella, chevron, freccia, falce
 Tipi di inchiostro: china, ferrogallico, indelebile, cancellabile
-Rime con soffione: girone, balcone, piccone, salmone
+Rime con banana: campana, fontana, settimana, collana
 
 Sedi di festival musicali: Sanremo, Spoleto, Perugia, Pesaro
 Forme dei bottoni: tondo, ovale, quadrato, bombato
@@ -1836,7 +1836,7 @@ Rime con medaglia: battaglia, tovaglia, frattaglia, avvisaglia
 Piatti a base di pane: panzanella, pancotto, frisella, bruschetta
 Stampati da affiggere: avviso, locandina, poster, manifesto
 Verbi delle onde: infrangersi, incresparsi, frangersi, spumeggiare
-Rime con scodella: ciambella, rotella, fontanella, pennichella
+Rime con ombrello: anello, fratello, mantello, cappello
 
 Località sul Lago di Como: Como, Lecco, Bellagio, Varenna
 Carta per lavori creativi: velina, crespa, lucida, millimetrata

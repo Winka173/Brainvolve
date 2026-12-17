@@ -7,7 +7,7 @@ owca : jagnię :: koń : ? | źrebię | kurczę, kaczątko, cielę
 gęś : gąsiątko :: kaczka : ? | kaczątko | koźlę, lwiątko, szczenię
 kura : kurnik :: koń : ? | stajnia | ul, gołębnik, mrowisko
 pszczoła : ul :: krowa : ? | obora | pasieka, wędzarnia, gołębnik
-bóbr : żeremie :: kret : ? | kretowisko | karmnik, gniazdo, akwarium
+bóbr : żeremie :: kret : ? | podziemny tunel | karmnik, gniazdo, akwarium
 pies : szczekać :: kot : ? | miauczeć | rżeć, gdakać, krakać
 krowa : muczeć :: koń : ? | rżeć | ćwierkać, syczeć, wyć
 kukułka : kukać :: wrona : ? | krakać | rechotać, muczeć, gdakać
@@ -48,7 +48,7 @@ pszczelarz : pasieka :: florysta : ? | kwiaciarnia | pływalnia, portiernia, hal
 aktor : grać :: dyrygent : ? | dyrygować | opalać się, sędziować, katalogować
 jabłko : sok jabłkowy :: śliwka : ? | sok śliwkowy | sok grejpfrutowy, sok gruszkowy, sok malinowy
 winogrono : rodzynka :: śliwka : ? | suszona śliwka | powidła śliwkowe, pestka śliwki, sok śliwkowy
-owies : płatki owsiane :: kukurydza : ? | płatki kukurydziane | mąka kukurydziana, kasza kukurydziana, olej kukurydziany
+owies : płatki owsiane :: kukurydza : ? | płatki kukurydziane | płatki ryżowe, płatki żytnie, płatki jęczmienne
 rzepak : olej rzepakowy :: oliwka : ? | oliwa | masło, śmietana, wosk
 jajko : jajecznica :: ziemniak : ? | placki ziemniaczane | szarlotka, omlet, kluski serowe
 zamrażanie wody : lód :: zamrażanie soku : ? | zamrożony sok | kompot, dżem, mus
@@ -104,11 +104,11 @@ uczeń : uczennica :: kuzyn : ? | kuzynka | kuzynostwo, kuzyni, kuzynem
 jeden : pierwszy :: dwa : ? | drugi | dwójka, podwójny, dwoje
 trzy : potrójny :: cztery : ? | poczwórny | czwarty, czworaki, czworo
 para : dwa :: tuzin : ? | dwanaście | sześć, dziesięć, dwadzieścia
-kilometr : metr :: kilogram : ? | gram | litr, kilometr, dekagram
+kilometr : metr :: kilogram : ? | gram | litr, kilometr, hektar
 trójkąt : trzy boki :: pięciokąt : ? | pięć boków | cztery boki, sześć boków, osiem boków
 kwadrat : pole :: sześcian : ? | objętość | gęstość, czas, temperatura
 kwadrat : cztery wierzchołki :: trójkąt : ? | trzy wierzchołki | dwa wierzchołki, pięć wierzchołków, sześć wierzchołków
-złotówka : grosz :: metr : ? | centymetr | milimetr, decymetr, kilometr
+złotówka : grosz :: metr : ? | centymetr | kilogram, sekunda, kilometr
 równik : szerokość geograficzna :: południk zerowy : ? | długość geograficzna | wysokość nad poziomem morza, głębokość oceanu, temperatura powietrza
 komar : owad :: krab : ? | skorupiak | ptak, gad, ryba
 marchew : korzeń :: kalafior : ? | kwiatostan | bulwa, owoc, kłącze
@@ -431,7 +431,7 @@ Osobiście *sam wypiekam chleb na rodzinne śniadania.
 Pod koniec zebrania podsumowaliśmy *krótko w skrócie ustalenia.
 Na początku *najpierw odmierzyłam mąkę na ciasto.
 Dodałam do zupy jeszcze *dodatkową szczyptę pieprzu.
-Na urodziny dostałam *podarowaną książkę o ptakach.
+Na urodziny dostałam w prezencie *podarowaną książkę o ptakach.
 Czasem *niekiedy chodzę na targ przed pracą.
 Ta sala służy wyłącznie *tylko do prób.
 Te dwie puszki wyglądają *identycznie tak samo.
@@ -456,14 +456,14 @@ Na wycieczkę zabrałam jedynie *tylko wodę i mapę.
 Mama wyjęła z pralki własne *swoje ręczniki.
 Za oknem dostrzegłam *niewielki mały ogród warzywny.
 Książki ułożyłam *alfabetycznie w kolejności alfabetycznej według nazwisk autorów.
-Każdego dnia *codziennie podlewamy doniczki na schodach.
+Każdego dnia *codziennie podlewamy kwiaty w doniczkach na schodach.
 Złożyłam ten regał *samodzielnie bez niczyjej pomocy.
 Z torby wypadł mój *własny zapasowy klucz.
 W pralce został tylko *wyłącznie jeden ręcznik.
 Na obrazku widać *kwadratową figurę w kształcie kwadratu.
 Zapisz *pisemnie nazwę ulicy na kartce.
 Ręcznik zwinęłam w *zwinięty rulon i schowałam do torby.
-Na zajęciach uszyłam lalkę *własnoręcznie bez niczyjej pomocy.
+Na zajęciach sama uszyłam lalkę *samodzielnie.
 Wykonaj pełny *całkowity obrót wokół własnej osi.
 Z przedpokoju dobiegł nas *słyszalny dźwięk dzwonka.
 Obrus jest *śnieżnobiały biały jak świeżo spadły śnieg.
@@ -473,7 +473,7 @@ Na skwerze rośnie *ogromny olbrzymi kasztan z rozłożystą koroną.
 Na wsi spędziliśmy *łącznie razem siedem dni.
 W piątek *nadal wciąż trwały zapisy na spacer.
 Wszyscy naraz *równocześnie podnieśli głowy znad książek.
-Dopiero w środę zebraliśmy się *razem w biurze.
+Dopiero w środę spotkaliśmy się *razem w biurze.
 Wpuszczono nas *wewnątrz do środka przed otwarciem wystawy.
 Złóż kartkę na dwie *równe połowy wzdłuż dłuższego boku.
 Wypisz *pisemnie na kartce najważniejsze punkty programu.
@@ -499,11 +499,11 @@ Zespół będzie współpracował *wspólnie przy organizacji wystawy.
 Na półce zostało tylko *zaledwie jedno wolne miejsce.
 Do sosu dodałam sok *wyciśnięty prosto z wyciskarki.
 Z wakacji przywiozłam *pamiątkowy magnes na pamiątkę.
-Przed wyjściem rozdałam *oddzielnie po kluczu każdemu domownikowi.
+Przed wyjściem wręczyłam każdemu domownikowi po jednym *pojedynczym kluczu.
 Lampę powieszono *wysoko tuż pod sufitem w przedpokoju.
 Obudziłam się *rankiem o siódmej rano.
 Na ostatniej stronie podano sumę *łączną wszystkich kosztów.
-W kolejce staliśmy *razem tuż obok siebie.
+W kolejce staliśmy *razem ramię w ramię.
 Po zdjęciu pokrywki zajrzałem *wewnątrz do garnka.
 Za oknem padała *deszczowa mżawka od samego rana.
 Wszystko ułożyło się pomyślnie *dobrze jeszcze przed wyjazdem.
@@ -524,7 +524,7 @@ produkt mleczny | kefir | pasztet warzywny, kasza, tofu
 ser pleśniowy | camembert | twaróg, jogurt, śmietana
 słodki wypiek drożdżowy | chałka | kisiel, budyń, galaretka
 zupa | pomidorowa | kopytka, naleśnik, zapiekanka
-rodzaj makaronu | świderki | pęczak, kuskus, otręby
+rodzaj makaronu | świderki | pęczak, kasza gryczana, otręby
 napój zwykle podawany na gorąco | herbata | lemoniada, kefir, koktajl lodowy
 sztuciec | widelec | talerz, salaterka, dzbanek
 naczynie do pieczenia | brytfanna | durszlak, pieprzniczka, cukiernica
@@ -544,7 +544,7 @@ młode owcy | jagnię | źrebię, cielę, koźlę
 drzewo iglaste | modrzew | wiąz, lipa, kasztanowiec
 drzewo liściaste | brzoza | świerk, sosna, jodła
 krzew owocowy | porzeczka | dąb, żyto, paproć
-kwiat o cebuli | tulipan | róża, hortensja, piwonia
+roślina cebulowa | tulipan | róża, hortensja, piwonia
 pnącze | bluszcz | rumianek, wrzos, cis
 naturalny zbiornik wód stojących | jezioro | potok, rzeka, kanał
 forma terenu | wąwóz | most, fontanna, chodnik
@@ -562,8 +562,8 @@ bryła geometryczna | sześcian | wycinek koła, romb, trójkąt
 czworokąt | trapez | okrąg, kula, stożek
 liczba parzysta | osiem | trzy, siedem, dziewięć
 znak interpunkcyjny | średnik | cyfra, sylaba, spacja
-samogłoska | ę | k, l, n
-spółgłoska | ł | a, e, u
+litera oznaczająca samogłoskę | ę | k, l, n
+litera oznaczająca spółgłoskę | ł | a, e, u
 słowo o trzech sylabach | kapelusz | stół, mostek, dom
 czasownik | liczyć | wynik, liczbowy, suma
 przymiotnik | śliski | ślisko, poślizg, ślizgać
@@ -586,7 +586,7 @@ osłona okienna | roleta | podnóżek, półka, narzuta
 część schodów | stopień | futryna, parapet, komin
 element instalacji odpływowej | syfon | klamka, karnisz, płytka podłogowa
 urządzenie do prania | pralka | lodówka, toster, odkurzacz
-narzędzie do odmierzania kątów | kątomierz | pędzel, sekator, młotek
+narzędzie do mierzenia kątów | kątomierz | pędzel, sekator, młotek
 przybór do pisania | długopis | temperówka, teczka, linijka
 przybór do malowania farbami | pędzel | zszywacz, gumka, spinacz
 przybór do szycia | igła | durszlak, kielnia, pęseta do brwi
@@ -629,22 +629,22 @@ Gałązki uginały się pod obfitym plonem i ledwo unosiły wszystkie śliwki. C
 Po zimowej przerwie ptaki powróciły nad staw w pierwszych dniach marca. Co oznacza powróciły? | przyleciały z powrotem | zaczęły budować gniazda, odleciały na północ, ukryły się między drzewami
 Rzadko zaglądam na strych i tylko raz na kilka miesięcy wchodzę tam po pudła. Co oznacza rzadko? | w dużych odstępach czasu | o świcie, po cichu, przy każdej okazji
 Woda w rondlu zawrzała. Po chwili cała jej powierzchnia była pełna bąbelków. Co oznacza zawrzała? | zaczęła się gotować | stała się mętna, wyciekła przez dno, zaczęła zamarzać
-Schody były strome i każdy krok szybko wynosił nas wyżej. Co oznacza strome? | biegnące mocno pod górę | wyłożone płytkami, długie i kręte, solidnie oświetlone
+Schody były strome i już po kilku stopniach znaleźliśmy się wysoko nad wejściem. Co oznacza strome? | biegnące pod dużym kątem | wyłożone płytkami, długie i kręte, solidnie oświetlone
 Zamówiliśmy skromny posiłek złożony tylko z zupy i kromki chleba. Co oznacza skromny? | niewielki i prosty | bardzo wystawny, wyjątkowo słony, przyrządzony na zimno
 W zwykłej glinie garncarz wyżłobił rowek cienkim patyczkiem. Co oznacza wyżłobił? | wyciął zagłębienie | wypełnił szczelinę, wysuszył na słońcu, pokrył farbą
 Krople deszczu stopniowo zlewały się na szybie w jedną strużkę. Co oznacza zlewały się? | łączyły się w całość | zamieniały się w parę, spadały osobno, zamarzały na krawędzi
 Pani na przystanku miała pokaźną torbę. Zmieściłaby w niej cztery duże poduszki. Co oznacza pokaźną? | wyjątkowo dużą | zrobioną na szydełku, zamykaną na suwak, lekką i cienką
 Sprawna wentylacja odprowadzała wilgotne powietrze na zewnątrz łazienki. Co oznacza odprowadzała? | usuwała w innym kierunku | ogrzewała do wrzenia, ochładzała na miejscu, zatrzymywała w środku
-Przy samym wejściu witrynę zasłaniała nieprzezroczysta folia i nie dało się zajrzeć do środka. Co oznacza nieprzezroczysta? | taka przez którą nic nie widać | odporna na deszcz, elastyczna w dotyku, przyklejona od zewnątrz
+Przy samym wejściu witrynę zasłaniała nieprzezroczysta folia i nie dało się zajrzeć do środka. Co oznacza nieprzezroczysta? | taka, przez którą nic nie widać | odporna na deszcz, elastyczna w dotyku, przyklejona od zewnątrz
 Z pokoju obok dobiegał stłumiony głos i przez zamknięte drzwi ledwo go było słychać. Co oznacza stłumiony? | przyciszony i niewyraźny | zbyt wysoki, melodyjny i czysty, bardzo donośny
 Ustawiliśmy kuwetę na obszernej macie wystającej na dobre pół metra z każdej strony. Co oznacza obszernej? | zajmującej dużo miejsca | wyjątkowo ciężkiej, szorstkiej w dotyku, poskładanej w kostkę
-Przy sprzątaniu w pośpiechu ominęłam kurz pod kanapą i zauważyłam go dopiero wieczorem. Co oznacza ominęłam? | zostawiłam bez uprzątnięcia | wytarłam do sucha, zebrałam odkurzaczem, przysypałam piaskiem
+Przy odkurzaniu w pośpiechu ominęłam miejsce pod kanapą. Dopiero wieczorem zauważyłam tam kurz. Co oznacza ominęłam? | pominęłam podczas sprzątania | wytarłam do sucha, zebrałam odkurzaczem, przysypałam piaskiem
 Ścieżka nikła między sosnami i w końcu zupełnie zniknęła z pola widzenia. Co oznacza nikła? | stopniowo przestawała być widoczna | stawała się coraz szersza, biegła w dół doliny, skręcała ostro w lewo
 Materiał był przewiewny i nawet w upał czułam pod koszulą każdy powiew. Co oznacza przewiewny? | przepuszczający powietrze | zatrzymujący wodę, mocno opinający ciało, utrzymujący ciepło
 Mimo suchej pogody trawa przy źródle była wilgotna i moczyła skarpetki. Co oznacza wilgotna? | lekko mokra | zupełnie sucha, bardzo twarda, rozgrzana od słońca
 Po obejrzeniu plakatów od razu upatrzyłam sobie ten z rowerem i wróciłam po niego następnego dnia. Co oznacza upatrzyłam? | wypatrzyłam i wybrałam | zostawiłam w prezencie, obejrzałam pobieżnie, oprawiłam w ramę
 Ziemia przy grządkach nasiąkła deszczem i zrobiła się ciężka od wody. Co oznacza nasiąkła? | wchłonęła w siebie wodę | pokryła się suchym kurzem, stwardniała na mrozie, popękała od słońca
-Zakładał futerał na okulary mozolnie i przez kilka minut poprawiał zbyt ciasne zapięcie. Co oznacza mozolnie? | powoli i z wysiłkiem | szybko i bez namysłu, spokojnie i bez kłopotu, odruchowo i lekko
+Mozolnie wkładał okulary do futerału i przez kilka minut poprawiał zbyt ciasne zapięcie. Co oznacza mozolnie? | powoli i z wysiłkiem | szybko i bez namysłu, spokojnie i bez kłopotu, odruchowo i lekko
 Nad doliną snuły się mgły i powoli przesuwały się między łąkami. Co oznacza snuły się? | przesuwały się powoli | unosiły się gwałtownie, znikały w jednej chwili, zmieniały się w grad
 Mimo długiego dnia i dwóch przesiadek zachowała pogodny nastrój i żartowała do samego końca podróży. Co oznacza pogodny? | wesoły i spokojny | zniecierpliwiony, przygnębiony, niezdecydowany
 Z wyborem terminu nie będę zwlekać i odpowiem jeszcze dziś. Co oznacza zwlekać? | odkładać sprawę na później | zmieniać raz ustaloną datę, przypominać o terminie, dzielić się decyzją
@@ -653,37 +653,37 @@ Rosołowi brakowało wyrazistości. Po dodaniu ziół smak stał się mocniejszy
 Zgubiłam wskazówki dojazdu i musiałam odtworzyć trasę z pamięci. Co oznacza odtworzyć? | ponownie ustalić przebieg | wymyślić inną drogę, zrezygnować z podróży, zatrzymać się w połowie
 W domu dach przeciekał i po każdym deszczu na poddaszu stawiano wiadro. Co oznacza przeciekał? | przepuszczał wodę | zatrzymywał śnieg, tłumił dźwięki, odprowadzał wodę rynną
 Patrzyłam na zarys domu i mimo mroku rozpoznawałam tylko kształt dachu oraz ścian. Co oznacza zarys? | widoczny kształt bez szczegółów | kolor elewacji, lista pomieszczeń, oświetlenie okien
-Ciasto wyjęte z pieca kruszyło się na tyle mocno że na desce zostały drobne okruchy. Co oznacza kruszyło się? | rozpadało się na kawałki | rosło na powierzchni, plamiło drewno, zmieniało się w płyn
+Ciasto wyjęte z pieca kruszyło się na tyle mocno, że na desce zostały drobne okruchy. Co oznacza kruszyło się? | rozpadało się na kawałki | rosło na powierzchni, plamiło drewno, zmieniało się w płyn
 Po drugiej stronie mostu droga rozwidlała się i trzeba było wybrać skręt w prawo albo lewo. Co oznacza rozwidlała się? | dzieliła się na odnogi | kończyła się nad rzeką, biegła cały czas prosto, nagle opadała
 Na widok kipiącego mleka odruchowo wyłączyłam palnik. Dopiero po chwili uświadomiłam sobie ten ruch. Co oznacza odruchowo? | automatycznie i bez namysłu | z wahaniem, według instrukcji, na czyjąś prośbę
-Aż do południa unosiła się gęsta mgła i zza okna ledwie było widać ogrodzenie. Co oznacza gęsta? | mocno ograniczająca widoczność | unosząca się tylko wysoko, pozostawiająca daleki widok, znikająca w ułamku chwili
+Aż do południa unosiła się gęsta mgła i przez okno ledwie było widać ogrodzenie. Co oznacza gęsta? | mocno ograniczająca widoczność | unosząca się tylko wysoko, pozostawiająca daleki widok, znikająca w ułamku chwili
 W rejestrze zanotowano każdy wydany sprzęt i można było sprawdzić wcześniejsze wpisy. Co oznacza rejestrze? | uporządkowanym wykazie | zamkniętym magazynie, instrukcji montażu, planie pomieszczeń
 Uciążliwy hałas remontu przez wiele godzin przeszkadzał nam w pracy. Co oznacza uciążliwy? | trudny do zniesienia | ledwo zauważalny, kojący, chwilowy i łagodny
-Muszę rozplątać splątany sznurek i znów zrobić z niego jedną prostą linkę. Co oznacza rozplątać? | rozdzielić to co się ze sobą splątało | związać w jeden węzeł, przeciąć w połowie, zwinąć ciasno
+Muszę rozplątać splątany sznurek i znów zrobić z niego jedną prostą linkę. Co oznacza rozplątać? | rozdzielić to, co się ze sobą splątało | związać w jeden węzeł, przeciąć w połowie, zwinąć ciasno
 Przy krawężniku zatrzymał się dostawca i w pośpiechu opróżnił bagażnik z pudeł. Co oznacza opróżnił? | wyjął całą zawartość | włożył dodatkowe rzeczy, zamknął na klucz, wytarł z zewnątrz
 Mój plecak okazał się pojemny. Bez trudu weszły do niego cztery grube książki. Co oznacza pojemny? | mieszczący dużo rzeczy | ciężki jeszcze przed pakowaniem, poręczny do mycia, twardy na całej powierzchni
 Rysa była ledwie dostrzegalna nawet po przysunięciu przedmiotu do lampy. Co oznacza dostrzegalna? | możliwa do zauważenia | wyczuwalna zapachem, widoczna tylko w odbiciu, prosta do usunięcia
 Wyjęłam ciasto z głębokiej formy i odkroiłam cienki plaster na próbę. Co oznacza odkroiłam? | oddzieliłam nożem | uformowałam w dłoniach, upiekłam ponownie, rozwałkowałam na płasko
 Na sąsiedniej ulicy są dwa identyczne domy nie do odróżnienia nawet po kolorze drzwi. Co oznacza identyczne? | dokładnie takie same | podobnej wysokości lecz w różnych kolorach, zwrócone w przeciwne strony, ozdobione w odmiennym stylu
-Podany koncert odbył się przed tygodniem. Ogłoszenie jest już nieaktualne. Co oznacza nieaktualne? | zawierające informacje które straciły ważność | zawierające informacje tajne, napisane z błędem w nazwie, skrócone do jednego zdania
+Zapowiadany koncert odbył się przed tygodniem. Ogłoszenie jest już nieaktualne. Co oznacza nieaktualne? | zawierające informacje, które straciły ważność | zawierające informacje tajne, napisane z błędem w nazwie, skrócone do jednego zdania
 Roztrzepany współlokator wyszedł po chleb i zapomniał kluczy oraz portfela. Co oznacza roztrzepany? | roztargniony i nieskupiony | cierpliwy i opanowany, skrupulatny i dokładny, nieufny wobec obcych
 Po przecięciu papieru krawędzie były poszarpane i pełne drobnych nierówności. Co oznacza poszarpane? | nierówne i częściowo naderwane | idealnie gładkie, pokryte lakierem, zwinięte w rulon
-Kiedy zabrakło prądu uruchomiliśmy awaryjne oświetlenie i zobaczyliśmy schody. Co oznacza awaryjne? | używane przy normalnie niedziałającym zasilaniu | włączane co dzień w południe, przeznaczone do dekorowania ścian, służące do czytania etykiet
+Kiedy zabrakło prądu, uruchomiliśmy awaryjne oświetlenie i zobaczyliśmy schody. Co oznacza awaryjne? | używane w razie przerwy w zwykłym zasilaniu | włączane co dzień w południe, przeznaczone do dekorowania ścian, służące do czytania etykiet
 Mysz błyskawicznie czmychnęła pod komodę i po chwili nie było jej widać. Co oznacza czmychnęła? | szybko uciekła | przycupnęła w miejscu, zasnęła na podłodze, spokojnie podeszła bliżej
 Dno rondla pokryło się nalotem w postaci cienkiej białej warstwy. Co oznacza nalotem? | warstwą czegoś osiadłą na powierzchni | głębokim zagłębieniem, zagiętą krawędzią, zaznaczonym obwodem
-Owoce na talerzu posegregowała według gatunku układając jabłka osobno i gruszki osobno. Co oznacza posegregowała? | podzieliła na grupy | zmiksowała na gładko, obrała ze skórki, wymieszała bez wybierania
+Owoce na talerzu posegregowała według gatunku, układając jabłka osobno i gruszki osobno. Co oznacza posegregowała? | podzieliła na grupy | zmiksowała na gładko, obrała ze skórki, wymieszała bez wybierania
 Z hasła na plakacie usuwaliśmy zbędne słowa i po wykreśleniu czterech tekst zachował sens. Co oznacza zbędne? | niepotrzebne | najważniejsze, wyjątkowo trudne, nieczytelnie zapisane
-Rękawy kończyły się przy palcach. Po przymiarce trzeba je było skrócić o trzy centymetry. Co oznacza skrócić? | zmniejszyć długość | zmniejszyć obwód, rozpruć całą rzecz, poszerzyć przy mankiecie
-Włosy po przeciągnięciu grzebieniem przestały się plątać i opadły swobodnie na ramiona. Co oznacza plątać? | zaczepiać jedne o drugie | wypadać garściami, rosnąć nierówno, tracić barwę
-Do usunięcia kleju użyłam zwilżonej ściereczki. Przed użyciem odcisnęłam z niej prawie całą wodę. Co oznacza zwilżonej? | lekko zmoczonej | mocno wyprasowanej, posypanej proszkiem, zawiniętej w rulon
+Rękawy sięgały aż do palców. Po przymiarce trzeba je było skrócić o trzy centymetry. Co oznacza skrócić? | zmniejszyć długość | zmniejszyć obwód, rozpruć całą rzecz, poszerzyć przy mankiecie
+Długie włosy plątały się na wietrze i trudno je było potem rozczesać. Co oznacza plątały się? | splatały się ze sobą | wypadały garściami, rosły nierówno, traciły barwę
+Do usunięcia kleju użyłam zwilżonej ściereczki. Przedtem lekko spryskałam ją wodą. Co oznacza zwilżonej? | lekko zmoczonej | mocno wyprasowanej, posypanej proszkiem, zawiniętej w rulon
 Po upadku zegarek działał bez zarzutu i wskazywał godzinę z taką samą dokładnością jak wcześniej. Co oznacza bez zarzutu? | całkowicie poprawnie | tylko od pewnej godziny, z niewielkim opóźnieniem, po dokładnym czyszczeniu
 Nadgryzłam jabłko. Na owocu został mały ślad po zębach. Co oznacza nadgryzłam? | odgryzłam niewielki kawałek | obrałam je w całości, pokroiłam na równe ćwiartki, przecięłam je wzdłuż
-Po wichurze omijaliśmy wykroty w miejscach gdzie drzewa przewróciły się i wyciągnęły korzenie z ziemi. Co oznacza wykroty? | doły po wyrwanych drzewach | rowy odprowadzające wodę, kopce mrowisk, wąskie schody w skale
+Po wichurze omijaliśmy wykroty w miejscach, gdzie drzewa przewróciły się i wyciągnęły korzenie z ziemi. Co oznacza wykroty? | doły po wyrwanych drzewach | rowy odprowadzające wodę, kopce mrowisk, wąskie schody w skale
 W pokoju zapadł półmrok i w resztkach światła ledwie można było czytać. Co oznacza półmrok? | słabe oświetlenie | całkowita ciemność, blask mocnych lamp, odbicie w lustrze
 Rzuciła przelotne spojrzenie na zegar i natychmiast wróciła wzrokiem do rozmówcy. Co oznacza przelotne? | bardzo krótkie | wyjątkowo uważne, długie i spokojne, ukradkowe spod zasłony
 Koc po praniu skurczył się i nie sięgał już brzegów łóżka. Co oznacza skurczył się? | zmniejszył rozmiary | zrobił się grubszy od spodu, stracił kolor, nasiąknął wodą
 Lód w szklance topniał i po chwili została tylko chłodna woda. Co oznacza topniał? | zamieniał się w ciecz wskutek ogrzania | mieszał się z piaskiem, oddawał wodę przez parowanie, tworzył nową warstwę lodu
-Na straganie kuszący zapach malin sprawił że zatrzymałam się z ochotą na koszyczek. Co oznacza kuszący? | budzący chęć skosztowania | ledwo wyczuwalny, drażniący i ostry, odstraszający
+Na straganie kuszący zapach malin sprawił, że zatrzymałam się i kupiłam koszyczek malin. Co oznacza kuszący? | budzący chęć skosztowania | ledwo wyczuwalny, drażniący i ostry, odstraszający
 Zimą w ogrodzie panowała cisza przerywana tylko pojedynczymi trelami ptaków. Co oznacza trelami? | melodyjnymi odgłosami | trzepotem skrzydeł, tupotem po śniegu, stukaniem w gałąź
 Szyba była zaparowana i z powodu drobnych kropelek trudno było spojrzeć na ulicę. Co oznacza zaparowana? | pokryta drobnymi kroplami skroplonej wody | zachlapana farbą, pęknięta w narożniku, oklejona matowym papierem
 Za pomocą grabi wygładziłam nierówności i ziemia utworzyła równą powierzchnię. Co oznacza wygładziłam? | wyrównałam | zagrabiłam w kopiec, podlałam obficie, posypałam nawozem
@@ -693,28 +693,28 @@ W sklepie wycofano ze sprzedaży przestarzały model zastąpiony kilka lat wcze�
 Pusty kosz był lekki i mogłam go unieść bez żadnego wysiłku. Co oznacza lekki? | o niewielkiej wadze | o gładkich ściankach, z poręcznym uchwytem, z jasnego drewna
 Przygasiłam lampę i w pokoju zrobiło się trochę ciemniej. Co oznacza przygasiłam? | zmniejszyłam jasność | zmieniłam kolor szkła, skierowałam światło wyżej, przełączyłam na pełną moc
 Na kocu rozłożyłam kwiaty w równych odstępach. Między kolejnymi kwiatami było po pięć centymetrów wolnego miejsca. Co oznacza odstępach? | wolnych przestrzeniach między rzeczami | zagięciach materiału, punktach oparcia, podobnych kierunkach
-Przerysowała kontur dłoni na papierze prowadząc ołówek dokładnie wzdłuż palców. Co oznacza kontur? | linię wyznaczającą zewnętrzny kształt | drobne rysy na skórze, przybliżone wymiary, miękki cień dłoni
-Przy głównym wejściu czekał tłum i wszystkie przejścia między ludźmi były zajęte. Co oznacza tłum? | duże zbiorowisko ludzi | grupa pracowników obsługi, wolne miejsce w hallu, kolejka licząca dwie osoby
+Przerysowała kontur dłoni na papierze, prowadząc ołówek dokładnie wokół palców. Co oznacza kontur? | linię wyznaczającą zewnętrzny kształt | drobne rysy na skórze, przybliżone wymiary, miękki cień dłoni
+Przy głównym wejściu czekał tłum i trudno było przedostać się do środka. Co oznacza tłum? | duże zbiorowisko ludzi | grupa pracowników obsługi, wolne miejsce w hallu, kolejka licząca dwie osoby
 Goście przestali mówić jednocześnie i zamieszanie przy kasie ustało. Co oznacza ustało? | skończyło się | przybrało na sile, przeniosło się na piętro, powróciło na chwilę
 Podwieczorek zjadłam na uboczu na ławce oddalonej od głównej alejki. Co oznacza na uboczu? | z dala od ruchliwego miejsca | na środku drogi, obok głównego wejścia, w największym skupisku ludzi
-Kuchenny blat miał matowe wykończenie i nie odbijał światła lampy. Co oznacza matowe? | bez połysku | chropowate i pęknięte, przejrzyste jak szkło, giętkie w dotyku
-W ciepłej wodzie kostka cukru rozpuściła się i po zamieszaniu nie widać już było kryształków. Co oznacza rozpuściła się? | zmieszała się z wodą tworząc jednolity płyn | osiadła na dnie w postaci piasku, stopiła się od suchego gorąca, zamieniła się w parę
+Kuchenny blat miał matowe wykończenie i nie błyszczał w świetle lampy. Co oznacza matowe? | bez połysku | chropowate i pęknięte, przejrzyste jak szkło, giętkie w dotyku
+W ciepłej wodzie kostka cukru rozpuściła się i po zamieszaniu nie widać już było kryształków. Co oznacza rozpuściła się? | zmieszała się z wodą, tworząc jednolity płyn | osiadła na dnie w postaci piasku, stopiła się od suchego gorąca, zamieniła się w parę
 Pani zahaczyła rękawem o klamkę i zatrzymała się w pół kroku. Co oznacza zahaczyła? | zaczepiła niechcący ubraniem | posmarowała powierzchnię, przesunęła coś w bok, otworzyła bez dotykania
-Na wąskiej trasie nie zdołaliśmy wyminąć stojącej ciężarówki i musieliśmy zawrócić. Co oznacza wyminąć? | przejechać obok przeszkody | przewieźć ładunek, zatrzymać po drodze, jechać tuż za pojazdem
+Na wąskiej trasie nie zdołaliśmy ominąć stojącej ciężarówki i musieliśmy zawrócić. Co oznacza ominąć? | przejechać obok przeszkody | przewieźć ładunek, zatrzymać po drodze, jechać tuż za pojazdem
 Lekki podmuch wiatru na chwilę poruszył gałązkami. Co oznacza podmuch? | krótki ruch powietrza | przelotny deszcz, drganie ziemi, błysk słońca
-Pracę nad albumem zwieńczyła okładka którą przykleiliśmy po zebraniu wszystkich stron. Co oznacza zwieńczyła? | zakończyła ostatnim elementem | przerwała na dłużej, utrudniła od początku, zainicjowała kolejny temat
+Pracę nad albumem zwieńczyło przyklejenie okładki. Co oznacza zwieńczyła? | zakończyła ostatnim elementem | przerwała na dłużej, utrudniła od początku, zainicjowała kolejny temat
 Pozwoliłam młodym pędom wybujać i po tygodniu sterczały wysoko nad donicą. Co oznacza wybujać? | wyrosnąć nadmiernie | wyschnąć od słońca, przyjąć się po przesadzeniu, rozkrzewić się przy ziemi
 Po żniwach za stodołą ciągnęły się ścierniska usiane krótkimi resztkami łodyg. Co oznacza ścierniska? | pola z resztkami ściętych łodyg | kupki wysuszonego siana, stogi przykryte plandeką, nieobsiane grządki
-Silnik cicho pomrukiwał i wydawał stały niski dźwięk. Co oznacza pomrukiwał? | wydawał ciche niskie odgłosy | gwizdał przenikliwie, terkotał nierówno i głośno, ucichł całkowicie
+Silnik cicho pomrukiwał i wydawał stały niski dźwięk. Co oznacza pomrukiwał? | wydawał ciche, niskie odgłosy | gwizdał przenikliwie, terkotał nierówno i głośno, ucichł całkowicie
 Pokój okazał się podłużny. Wzdłuż jednej ściany zmieściło się pięć regałów i tylko jeden wzdłuż drugiej. Co oznacza podłużny? | znacznie dłuższy niż szeroki | kwadratowy, zbudowany na planie koła, symetryczny we wszystkich kierunkach
 Opłukałam brudny kubek pod kranem i strumień wody zabrał resztki kakao. Co oznacza opłukałam? | obmyłam krótko wodą | wytarłam suchą szmatką, wyczyściłam samą mąką, wysuszyłam nad grzejnikiem
 Ranny autobus przejechał przez opustoszały rynek i nie minął ani jednego przechodnia. Co oznacza opustoszały? | pozbawiony ludzi | słabo oświetlony, zastawiony stoiskami, pełen pasażerów
 Tylko brzeg przypalonego ciasta pociemniał i zamiast złotego zrobił się prawie czarny. Co oznacza pociemniał? | nabrał ciemniejszego koloru | zaczął połyskiwać, dojrzał od środka, zrobił się jaśniejszy
 Przy śniadaniu nalał herbaty po brzegi i płyn sięgał samej krawędzi kubka. Co oznacza po brzegi? | do pełna | do połowy, do dna, z dużym zapasem miejsca
-W księgarni kartkowałam album szybko przekładając strony bez dłuższego czytania. Co oznacza kartkowałam? | przeglądałam przez przewracanie stron | przepisywałam ręcznie, oklejałam okładkę, rysowałam na marginesach
+W księgarni kartkowałam album, szybko przekładając strony bez dłuższego czytania. Co oznacza kartkowałam? | przeglądałam przez przewracanie stron | przepisywałam ręcznie, oklejałam okładkę, rysowałam na marginesach
 W czasie naprawy jadaliśmy na prowizorycznym stole zrobionym na kilka dni z deski i dwóch skrzynek. Co oznacza prowizorycznym? | wykonanym jako rozwiązanie tymczasowe | wyposażonym w liczne szuflady, zamówionym na wymiar, odpornym na słońce
 Po zetknięciu z wilgotnym chodnikiem podeszwy stały się śliskie i trudno było utrzymać równowagę. Co oznacza śliskie? | łatwo sunące po podłożu | z wyraźnym bieżnikiem, nagrzane od spodu, miękko wyścielone
-Koleżanka zręcznie nawlekła nić na igłę za pierwszym razem. Co oznacza zręcznie? | sprawnie i umiejętnie | głośno i nieuważnie, powoli z trudem, jedynie na próbę
+Koleżanka zręcznie nawlekła igłę za pierwszym razem. Co oznacza zręcznie? | sprawnie i umiejętnie | głośno i nieuważnie, powoli z trudem, jedynie na próbę
 Prawa kieszeń rozpruła się wzdłuż szwu i odpadła od materiału. Co oznacza rozpruła się? | rozeszła się na szwie | wyblakła pod słońcem, zmiękła po namoczeniu, zmarszczyła się od prasowania
 W kilku miejscach tynk odspoił się i odpadł płatami od cegieł. Co oznacza odspoił się? | oddzielił się od podłoża | przywarł jeszcze mocniej, wysechł bez zmian, wtopił się w mur
 Zeschnięte listki były tak kruche jak cienki opłatek i łamały się po dotknięciu. Co oznacza kruche? | łatwe do złamania | odporne na zginanie, grube i gumowate, mocno przytwierdzone do pnia
@@ -726,10 +726,10 @@ Gałąź była rozłożysta i jej boczne pędy wystawały daleko na obie strony.
 Przez wilgoć cukier w cukiernicy pozlepiał się w małe grudki. Co oznacza grudki? | drobne zbite bryłki | pęcherzyki powietrza, cienkie paseczki, pojedyncze kryształki
 Pobocze zarosło wysoką trawą i przestało być widoczne z drogi. Co oznacza zarosło? | pokryło się roślinami | osunęło się po deszczu, wyschło w upale, zostało wyrównane
 Na szybie po niedokładnym myciu zostały smugi przypominające długie ślady po ściereczce. Co oznacza smugi? | podłużne ślady | drobne wgniecenia, okrągłe oznaczenia, głębokie zadrapania
-Nowa torba po pierwszym szyciu wymagała poprawek przy nierównych szwach. Co oznacza poprawek? | zmian usuwających błędy | kilku dodatkowych egzemplarzy, kompletu ozdobnych guzików, zabezpieczenia od deszczu
-Po złożeniu grubej tkaniny łatwo było dostrzec zagniecenia tam gdzie przez lata leżała zgięta. Co oznacza zagniecenia? | ślady po zgięciach | plamy z atramentu, miejsca utkane inną nicią, naderwania przy brzegu
+Po uszyciu torby zauważyłam, że nierówne szwy wymagają poprawek. Co oznacza poprawek? | zmian usuwających błędy | kilku dodatkowych egzemplarzy, kompletu ozdobnych guzików, zabezpieczenia od deszczu
+Po rozłożeniu grubej tkaniny łatwo było dostrzec zagniecenia tam, gdzie przez lata leżała zgięta. Co oznacza zagniecenia? | ślady po zgięciach | plamy z atramentu, miejsca utkane inną nicią, naderwania przy brzegu
 Wybraliśmy zaciszny kąt w ogrodzie osłonięty od wiatru i odgłosów ulicy. Co oznacza zaciszny? | spokojny i osłonięty | odsłonięty z każdej strony, ruchliwy o tej porze, położony na skrzyżowaniu
-Wieczorem odłożyłam lekturę na stolik z zakładką na stronie sto drugiej. Co oznacza lekturę? | czytaną książkę | notatkę z zakupów, zaproszenie na spotkanie, bilet autobusowy
+Wieczorem zaznaczyłam w lekturze sto drugą stronę zakładką i odłożyłam książkę na stolik. Co oznacza lekturę? | czytaną książkę | notatkę z zakupów, zaproszenie na spotkanie, bilet autobusowy
 Po wykrojeniu pokrowca z dużego kawałka tkaniny na stole zostały skrawki. Co oznacza skrawki? | małe pozostałości po cięciu | pełne bele tkaniny, oznaczenia rozmiaru, kieszenie zapinane na zamek
 Wody w strumyku przybywało wraz z roztopami i każdego dnia sięgała wyżej. Co oznacza przybywało? | stawało się coraz więcej | powoli ubywało, spływało coraz wolniej, pozostawało bez zmian
 ''',
@@ -749,7 +749,7 @@ Rząd drewnianych lub metalowych prętów chroniący przed upadkiem ze schodów 
 Naczynie na kostkę masła podawaną do posiłku. | maselniczka | solniczka, kompotierka, waza
 Miękka warstwa wyściełająca wnętrze płaszcza. | podszewka | lamówka, kieszeń, klapa
 Część ołówka pozostawiająca na papierze ślad podczas pisania. | grafit | lakier, obsadka, skuwka
-Ukształtowana przez wodę lub wiatr wyniosłość usypana z piasku. | wydma | urwisko, kotlina, mielizna
+Wzniesienie z piasku usypanego przez wiatr. | wydma | urwisko, kotlina, mielizna
 Miejsce w kinie lub teatrze wydzielone na pozostawienie okryć. | szatnia | scena, foyer, widownia
 Stopniowa zmiana barwy nieba przed wschodem słońca. | świt | zmierzch, północ, południe
 Nieckowate zagłębienie otoczone ze wszystkich stron wyższym terenem. | kotlina | dolina, płaskowyż, skarpa
@@ -757,28 +757,28 @@ Część lądu wysunięta w wodę i połączona z lądem po jednej stronie. | p�
 Osoba zajmująca się naprawą i dorabianiem obuwia. | szewc | kaletnik, cieśla, jubiler
 Podłużna część krosna przenosząca nić wątku między nitkami osnowy. | czółenko | dłuto, kołek, naparstek
 Metalowa końcówka na palec chroniąca go przy ręcznym szyciu. | naparstek | pierścionek, klamra, nasadka
-Wgłębienie w powierzchni gruntu wypełnione wodą po deszczu. | kałuża | strumień, źródło, potok
+Niewielkie skupisko wody stojącej na ziemi, zwykle po deszczu. | kałuża | strumień, źródło, potok
 Element ubrania zakrywający głowę i przyszyty przy szyi. | kaptur | beret, komin, opaska
 Nawijana osłona okna opuszczana z wałka zamocowanego nad szybą. | roleta | żaluzja, firanka, moskitiera
-Drobna siatka montowana w oknie by owady nie wlatywały do środka. | moskitiera | okiennica, żaluzja, szyba
+Drobna siatka montowana w oknie, by owady nie wlatywały do środka. | moskitiera | okiennica, żaluzja, szyba
 Narzędzie z metalową szczęką do przecinania cienkich żywych pędów. | sekator | kosa, grabie, motyka
 Mały zamykany woreczek do przechowywania drobiazgów lub porcji produktu. | saszetka | świecznik, dyfuzor, podkładka
 Przyrząd optyczny służący do obserwacji odległych obiektów astronomicznych. | teleskop | peryskop, termometr, barometr
-Rysunek przedstawiający uproszczony rozkład pomieszczeń na piętrze. | plan | panorama, portret, pejzaż
-Miejsce gdzie rzeka wpada do morza lub innej rzeki. | ujście | dorzecze, źródło, zakole
+Rysunek przedstawiający rozkład pomieszczeń na piętrze. | plan | panorama, portret, pejzaż
+Miejsce, gdzie rzeka wpada do morza lub innej rzeki. | ujście | dorzecze, źródło, zakole
 Płytkie miejsce pozwalające przejść lub przejechać przez rzekę. | bród | próg, wodospad, zakole
-Pionowy kanał którym dym z paleniska wydostaje się ponad dach. | komin | okap, piecyk, rynna
+Pionowy kanał, którym dym z paleniska wydostaje się ponad dach. | komin | okap, piecyk, rynna
 Naczynie z otworami w dnie do odlewania wody z ugotowanego makaronu. | durszlak | miska, rondel, dzbanek
 Płytkie naczynie podstawiane pod filiżankę. | spodek | talerz, brytfanna, taca
 Miejsce przy brzegu urządzone do cumowania małych łodzi. | przystań | latarnia, żuraw, mierzeja
 Część mapy zawierająca objaśnienia użytych na niej symboli. | legenda | tytuł, skala, przypis
-Osoba która kształtuje glinę i wypala z niej naczynia. | garncarz | murarz, dekarz, piekarz
+Osoba, która kształtuje glinę i wypala z niej naczynia. | garncarz | murarz, dekarz, piekarz
 Ręcznie obracany przyrząd do mielenia ziaren pieprzu. | młynek | moździerz, wyciskacz, sokowirówka
 Niska ścianka wzdłuż dachu zasłaniająca jego krawędź. | attyka | rynna, przypora, parapet
 Mały otwór w drzwiach pozwalający zobaczyć osobę na korytarzu. | wizjer | zasuwka, świetlik, dzwonek
 Narzędzie z długim trzonkiem i szeroką płaską częścią do przenoszenia ziemi lub śniegu. | łopata | tarka, sekator, forma
-Naczynie z pokrywką i uchem w którym zwykle zaparza się kilka filiżanek herbaty. | imbryk | mlecznik, dzban, kufel
-Zamykany schowek w meblu wysuwany do przodu na prowadnicach. | szuflada | półka, szafa, skrytka
+Naczynie z pokrywką i uchem, w którym zwykle zaparza się kilka filiżanek herbaty. | imbryk | mlecznik, dzban, kufel
+Wysuwany pojemnik wbudowany w mebel. | szuflada | półka, szafa, skrytka
 Przyrząd z ruchomymi ramionami do kreślenia okręgów. | cyrkiel | ekierka, linijka, kątownik
 Pozioma belka umieszczona bezpośrednio nad otworem drzwiowym i podtrzymująca ścianę nad nim. | nadproże | podokiennik, próg, cokół
 Otwór w suficie przepuszczający światło dzienne z góry. | świetlik | nawiewnik, wentylator, reflektor
@@ -789,40 +789,40 @@ Warstwa ziemi z gęstą siecią korzeni traw. | darń | kompost, glina, muł
 Młoda roślina przygotowana do posadzenia w innym miejscu. | sadzonka | szypułka, płatek, pąk
 Oświetlony punkt na wybrzeżu ułatwiający statkom ustalenie położenia nocą. | latarnia | boja, trap, reda
 Wąska deska mocowana u dołu ściany na styku z podłogą. | listwa | klepka, futryna, parapet
-Miejsce postoju dla statków osłonięte od fal i wiatru. | port | dok, stocznia, falochron
-Miejsce na drodze gdzie można zawrócić autobusem bez cofania. | pętla | zatoka, wiata, kładka
-Przedmiot zawieszony przy drzwiach którym stuka się zamiast naciskać dzwonek. | kołatka | klamka, wizjer, zasuwka
+Miejsce przy brzegu wyposażone w nabrzeża oraz urządzenia do obsługi statków i przeładunku towarów. | port | dok, stocznia, falochron
+Miejsce na drodze, gdzie można zawrócić autobusem bez cofania. | pętla | zatoka, wiata, kładka
+Przedmiot zawieszony przy drzwiach, którym stuka się zamiast naciskać dzwonek. | kołatka | klamka, wizjer, zasuwka
 Kuchenne narzędzie z główką na trzonku do rozbijania kotletów. | tłuczek | wałek, trzepaczka, ostrzałka
-Ogród w którym przeważają drzewa owocowe. | sad | szkółka, łąka, pastwisko
+Ogród, w którym przeważają drzewa owocowe. | sad | szkółka, łąka, pastwisko
 Mały zaokrąglony pagórek usypany przez kreta. | kopiec | koleina, bruzda, garb
 Dopasowane ochronne etui na okulary lub instrument. | futerał | kołczan, koszyk, kredens
 Miękkie posłanie zawieszone z obu końców nad ziemią. | hamak | leżak, materac, śpiwór
-Wyznaczony fragment jezdni na którym piesi mogą przechodzić na drugą stronę. | przejście | wysepka, podjazd, rampa
-Sypka substancja dostarczana przez kwiaty i przenoszona między nimi przez owady. | pyłek | nektar, żywica, wata
+Wyznaczony fragment jezdni, na którym piesi mogą przechodzić na drugą stronę. | przejście | wysepka, podjazd, rampa
+Sypka substancja wytwarzana przez kwiaty i przenoszona między nimi przez owady. | pyłek | nektar, żywica, wata
 Położona pod powierzchnią ziemi część organizmu grzyba zbudowana z gęstej sieci strzępek. | grzybnia | okrywa, kłącze, plecha
 Twarda zewnętrzna warstwa okrywająca pień drzewa. | kora | miazga, rdzeń, łyko
 Zagłębienie w łbie wkrętu do osadzenia końcówki wkrętaka. | gniazdo | gwint, trzpień, nakrętka
-Poziomy pręt w szafie na którym zawiesza się wieszaki z ubraniami. | drążek | rant, zawias, rygiel
+Poziomy pręt w szafie, na którym zawiesza się wieszaki z ubraniami. | drążek | rant, zawias, rygiel
 Konstrukcja wsparta na słupach osłaniająca przystanek przed deszczem. | wiata | peron, budka, zajezdnia
-Ozdobne obrzeże wykonane przez stolarza wokół obrazu. | rama | blejtram, passepartout, podobrazie
-Oszklone pomieszczenie ogrodowe w którym uprawia się rośliny ciepłolubne. | szklarnia | altana, drewutnia, piwnica
+Ozdobne obramowanie obrazu. | rama | blejtram, passepartout, podobrazie
+Oszklone pomieszczenie ogrodowe, w którym uprawia się rośliny ciepłolubne. | szklarnia | altana, drewutnia, piwnica
 Metalowy przyrząd do wyciągania gwoździ przez zaciskanie dwóch zakrzywionych szczęk. | obcęgi | pęseta, klucz, wkrętak
 Zawieszony nad płytą kuchenną sprzęt usuwający parę i zapachy. | okap | opiekacz, toster, czajnik
-Urządzenie do pieczenia potraw bezpośrednio nad żarem. | grill | piekarnik, palnik, ruszt
-Osoba która przygotowuje ozdobne kompozycje z kwiatów. | florysta | ogrodnik, sadownik, zielarz
+Urządzenie do przyrządzania potraw na ruszcie nad żarem. | grill | piekarnik, palnik, ruszt
+Osoba, która przygotowuje ozdobne kompozycje z kwiatów. | florysta | ogrodnik, sadownik, zielarz
 Przyrząd z namagnesowaną igłą wskazujący kierunki świata. | kompas | stoper, sekstant, niwelator
 Rurka doprowadzająca powietrze do ust pływaka patrzącego pod wodę tuż przy powierzchni. | fajka | maska, płetwa, okulary
 Podkładka pod gorący garnek wykonana z połączonych prętów i unosząca dno ponad blatem. | kratka | tacka, mata, pokrywka
 Papierowa osłona okładki książki z zagiętymi skrzydełkami. | obwoluta | wyklejka, zakładka, grzbiet
 Osoba zajmująca się produkcją i naprawą zegarków. | zegarmistrz | grawer, optyk, ślusarz
 Znacznik w książce pomagający wrócić do ostatniej czytanej strony. | zakładka | odsyłacz, paginacja, przypis
-Przyrząd do sprawdzania czy dana powierzchnia jest ustawiona poziomo. | poziomica | pion, suwmiarka, kątomierz
+Przyrząd do sprawdzania, czy dana powierzchnia jest ustawiona poziomo. | poziomica | pion, suwmiarka, kątomierz
 Tkanina o powierzchni z miękkich pętelek używana między innymi na ręczniki. | frotte | jedwab, tiul, batyst
 Wydrążone w ziemi podziemne schronienie zwierzęcia. | nora | barłóg, legowisko, buda
 Niski budynek na narzędzia i zapasy używane w ogrodzie. | szopa | altanka, domek, garaż
-Ręczny przyrząd z ostrzem wsuwanym pod zszywkę by rozgiąć ją i wyjąć z papieru. | rozszywacz | otwieracz, pisak, zszywacz
+Ręczny przyrząd z ostrzem wsuwanym pod zszywkę, by rozgiąć ją i wyjąć z papieru. | rozszywacz | otwieracz, pisak, zszywacz
 Drobna ozdoba na końcu sznurka złożona z luźno zwisających nitek. | chwost | koralik, sprzączka, cekin
-Człowiek obsługujący lokomotywę lub pociąg. | maszynista | konduktor, kontroler, dróżnik
+Osoba prowadząca lokomotywę lub pociąg. | maszynista | konduktor, kontroler, dróżnik
 Drobna ozdoba z otworem służąca do nawlekania na nić. | koralik | zawieszka, broszka, spinka
 Kartonowy pojemnik służący do przechowywania dokumentów w archiwum. | pudło | okładka, obwoluta, kieszonka
 Część pralki zatrzymująca włókna oraz drobne przedmioty przed pompą odpływową. | filtr | bęben, grzałka, programator
@@ -837,11 +837,11 @@ Nagłe drganie gruntu rejestrowane przez sejsmograf. | wstrząs | opad, poryw, w
 Niewielki mebel z kilkoma półkami przeznaczonymi na książki. | biblioteczka | komoda, kredens, kufer
 Urządzenie do utrwalania tekstu lub obrazu z komputera na papierze. | drukarka | skaner, projektor, monitor
 Niewielki owoc leszczyny zamknięty w twardej łupinie. | orzech | żołądź, szyszka, kasztan
-Gładka substancja służąca do natłuszczania skrzypiących części maszyn. | smar | lakier, cement, tynk
+Substancja zmniejszająca tarcie między ruchomymi częściami maszyn. | smar | lakier, cement, tynk
 Wewnętrzny dziedziniec między skrzydłami budynku. | patio | weranda, loggia, balkon
 Potwierdzenie zakupu wydrukowane przez kasę fiskalną. | paragon | etykieta, ulotka, cennik
-Wiązka zbóż ciętych i powiązanych razem po żniwach. | snop | kłos, plewa, zagon
-Pasek przyszyty do spodni ułatwiający przytrzymanie paska w talii. | szlufka | zakładka, lamówka, marszczenie
+Wiązka ściętych źdźbeł zboża. | snop | kłos, plewa, zagon
+Pętelka przyszyta do spodni, przez którą przewleka się pasek. | szlufka | zakładka, lamówka, marszczenie
 Niewielkie pasmo włosów skręcone w spiralę. | loczek | węzeł, supeł, frędzel
 Pas roślinności posadzony gęsto wzdłuż granicy działki. | żywopłot | rabata, grządka, skalniak
 ''',
@@ -1132,7 +1132,7 @@ Uderzał w łebki gwoździ ___ i wbijał je równo w deskę. | młotkiem | pilni
 Kwiaciarka ułożyła frezje w bukiet i zawiązała na łodygach kokardę z atłasowej ___. | wstążki | gąbki, tacki, podkładki
 Przed odjazdem konduktor sprawdził mój ___. | bilet | paragon, przepis, klucz
 Na parkingu dla rowerów przypięłam ramę do stojaka stalową ___. | linką | pompką, śrubką, lampką
-Krawcowa nawlekła nić na ___ i przyszyła oderwany guzik. | igłę | taśmę, szpilkę, szpulkę
+Krawcowa przewlekła nić przez ucho ___ i przyszyła oderwany guzik. | igły | taśmy, szpilki, szpulki
 Podczas podlewania woda tryskała z dziurkowanej końcówki ___. | konewki | doniczki, grabi, łopatki
 Na deszczu wysunął drążek i rozłożył nad głową ___. | parasol | plecak, kalosz, szalik
 Wybiła pełna godzina i drewniana ___ wysunęła się z drzwiczek zegara i zakukała sześć razy. | kukułka | sowa, sójka, mewa
@@ -1146,11 +1146,11 @@ Z czajnika z wrzącą wodą wydobywała się ___. | para | piana, sadza, mąka
 Dołek na palik wykopał w twardej ziemi ___. | szpadlem | sekatorem, wałkiem, młynkiem
 Po przecięciu dojrzałej brzoskwini na pół wyjęłam z niej ___. | pestkę | łupinę, ogryzek, nać
 Do odczytania drobnego druku użyła szkła powiększającego z uchwytem. Wzięła do ręki ___. | lupę | lornetkę, poziomicę, miarkę
-Bez opadów trawę pokryły w nocy białe kryształki ___. | szronu | piasku, soli, popiołu
+Po bezchmurnej, mroźnej nocy źdźbła trawy pokryły się białymi kryształkami ___. | szronu | piasku, soli, popiołu
 Mechanik sprawdził ciśnienie w oponach za pomocą ___. | manometru | stopera, kompasu, kątomierza
-Po umyciu włosów wysuszyła je strumieniem ciepłego powietrza z ___. | suszarki | prostownicy, lokówki, maszynki
+Po umyciu włosów wysuszyła je strumieniem ciepłego powietrza z ___. | suszarki | grzebienia, ręcznika, lustra
 Wypożyczoną powieść trzeba oddać do ___ przed końcem miesiąca. | biblioteki | piekarni, kwiaciarni, pralni
-Nad horyzontem pojawiła się pierwsza ćwiartka ___. | Księżyca | tęczy, obłoku, śniegu
+Nad horyzontem widoczna była oświetlona w połowie tarcza ___. | Księżyca | tęczy, obłoku, śniegu
 Na rondzie kierowca włączył prawy ___ tuż przed zjazdem. | kierunkowskaz | wycieraczki, klakson, nawiew
 Zamiast czekać na windę wszedłem na piętro po ___. | schodach | korytarzu, balkonie, chodniku
 W okresie kwitnienia lip pszczoły zbierały z ich kwiatów słodki ___ na miód. | nektar | kompost, zakwas, piasek
@@ -1160,13 +1160,13 @@ Nalałam do dzbanka mleka aż do kreski z napisem 500 ml na ___. | podziałce | 
 Na końcu ołówka była mała ___ do ścierania śladów grafitu. | gumka | skuwka, stalówka, ostrzałka
 W lunecie dało się dostrzec pierścienie ___. | Saturna | chmury, komety, mgły
 Po wierceniu w ścianie wsunąłem w otwór plastikowy kołek ___. | rozporowy | przydrożny, zębaty, świetlny
-W upale papierki przykleiły się do środka roztopionych krówek z mleka i cukru. Trudno było oddzielić je od ___. | karmelu | kakao, maku, cynamonu
+W upale cukierki oblane lepką masą z palonego cukru przykleiły się do papierków. Trudno było oddzielić papierki od ___. | karmelu | kakao, maku, cynamonu
 Po malowaniu wypłukała długie włosie ___ i odłożyła go trzonkiem w dół. | pędzla | wałka, wiadra, fartucha
 Przed wyjściem na spacer zapinam psu smycz do kółka przy ___. | obroży | misce, budzie, kojcu
 Kartki spięłam zszywaczem biurowym przy pomocy jednej metalowej ___. | zszywki | naklejki, gumki, klamry
 Po pracy koparki wzdłuż płotu ciągnęło się podłużne zagłębienie. Powstał głęboki ___. | rów | trawnik, bruk, podest
 Podczas prażenia kukurydzy kolejne ziarna pękały i zmieniały się w ___. | popcorn | kaszę, makaron, otręby
-Na łodydze róży tuż pod liściem wystawał ostry ___. | kolec | pąk, kielich, płatek
+Z łodygi róży tuż pod liściem wystawał ostry ___. | kolec | pąk, kielich, płatek
 Spuściłem powietrze z nadmuchiwanej ___ pod głowę i złożyłem ją obok śpiwora. | poduszki | walizki, saszetki, kosmetyczki
 Kołdrę włożyłam do poszwy i zapięłam rząd ___. | guzików | szwów, pasów, mankietów
 Po wyłączeniu palnika zdjęłam pokrywkę z garnka i odcedziłam pierogi na ___. | durszlaku | półmisku, spodku, talerzu
@@ -1174,10 +1174,10 @@ Wiewiórka przycisnęła do pnia orzech i rozgryzła twardą ___. | skorupkę | 
 W południe cień drzewa padał na ___ i tworzył ciemną plamę na równo przystrzyżonej trawie. | trawnik | korzeń, gałąź, czubek
 W spisie treści odnalazłam tytuł rozdziału i obok niego numer ___. | strony | okładki, przypisu, wydania
 Po nocnym mrozie cienka warstwa wody w kałużach zamieniła się w ___. | lód | sok, pianę, błoto
-W razie utraty zasilania zegarek nadal działa dzięki małej ___. | baterii | sprężarce, diodzie, oprawie
-Po myjni wycieram wilgoć na bocznych oknach specjalną ściereczką do ___. | szyb | dywanów, opon, tapicerki
+W razie utraty zasilania zegar podłączony do gniazdka działa dalej dzięki małej ___. | baterii | sprężarce, diodzie, oprawie
+Po myjni wycieram boczne okna do sucha specjalną ściereczką do ___. | szyb | dywanów, opon, tapicerki
 Do chwytania gorących blach włożyła na dłonie grube kuchenne ___. | rękawice | skarpety, ściereczki, zasłony
-Kierowca autobusu wysunął spod drzwi pochyloną ___ dla osoby na wózku. | rampę | barierkę, poręcz, żaluzję
+Kierowca autobusu wysunął spod drzwi ___, żeby osoba na wózku mogła wjechać do środka. | rampę | barierkę, poręcz, żaluzję
 Po dokładnym wypłukaniu skrobi z ryżu spływająca z sita woda przestała być mleczna i stała się ___. | przejrzysta | mętna, słona, lepka
 Do puszki bez zawleczki użyłam ręcznego ___ z obrotowym ostrzem. | otwieracza | dziurkacza, zszywacza, zgniatacza
 Sypkie nasiona maku wysypały się z brązowej ___ po jej otwarciu. | makówki | gałązki, łodygi, szypułki
@@ -1201,12 +1201,12 @@ W zakrętce termosu pękła gumowa ___ i płyn zaczął wyciekać przy gwincie. 
 W prażonych ziarnach słonecznika najpierw rozłupuje się ___. | łuskę | okruszek, łyko, skórkę chleba
 Przed rozwieszeniem prania włączyłam dodatkowe ___ na najwyższych obrotach bębna. | wirowanie | namaczanie, płukanie, pranie wstępne
 Po wymieszaniu z wodą kryształki soli przestały być widoczne. Całkowicie się ___. | rozpuściły | osadziły, skropliły, rozsypały
-Na deskorolce obrócił się o pół obrotu i wylądował na czterech ___. | kółkach | narożnikach, hamulcach, osłonach
+Podskoczył na deskorolce, wykonał pół obrotu i wylądował na czterech ___. | kółkach | narożnikach, hamulcach, osłonach
 Do sprawdzenia kąta prostego między ścianą a blatem przyłożył metalowy ___. | kątownik | pion, ołówek, cyrkiel
 Po wymianie wkładki ___ stary klucz nie pasował do drzwi. | zamka | dzwonka, wizjera, szyby
 Czerwone oznaczenia na drzewach wskazywały dalszy przebieg pieszego ___. | szlaku | płotu, toru, krawężnika
 W małej kawiarni zamiast cukru do herbaty podają w słoiczku lipowy ___. | miód | sezam, pieprz, chrzan
-Na końcu dzianiny zamknęła ostatnie oczko i odcięła koniec ___. | włóczki | tkaniny, wstążki, podszewki
+Zamknęła ostatnie oczko dzianiny i odcięła nadmiar ___. | włóczki | tkaniny, wstążki, podszewki
 Drobny piasek wsypywał się do przedpokoju przez szczelinę pod ___. | drzwiami | sufitem, parapetem, kaloryferem
 W punkcie ksero poprosiłam o przeniesienie dokumentu z pliku na papier. Po chwili odebrałam ___. | wydruk | klucz, próbnik, pendrive
 Gęsto ułożone poziomice po jednej stronie góry oznaczały strome ___. | zbocze | jezioro, rozlewisko, mokradło
@@ -1217,7 +1217,7 @@ W starym albumie między kartkami znalazłam zasuszony liść z wyraźnymi ___. 
 Sikorki wydziobywały z drewnianego karmnika długie czarne ziarna ___. | słonecznika | rzodkiewki, maku, prosa
 Na kawałku tkaniny wyhaftowała litery kolorową ___. | muliną | gumą, jutą, skórą
 Po roztarciu kredy w palcach na skórze został biały ___. | pył | tłuszcz, sok, klej
-Po obtłuczeniu uszka w filiżance brakuje części jej ___. | uchwytu | spodu, kołnierza, wylewki
+Po upadku filiżanki odłamał się fragment jej ___. | uchwytu | spodu, kołnierza, wylewki
 Na noc wyciszył wszystkie powiadomienia oprócz porannego ___. | budzika | ekranu, zegara, licznika
 Na targu sprzedawca położył jabłka na ___ i zaczekał na wynik w kilogramach. | wadze | ladzie, podłodze, ławce
 Wiaderko pełne piasku podniosłam za ruchomą ___ umocowaną przy jego górnej krawędzi. | rączkę | pokrywkę, ściankę, podstawę
@@ -1226,7 +1226,7 @@ W lesie pod mchem znaleźliśmy borowika z dużym brązowym ___. | kapeluszem | 
 Wystający koniec śruby zabezpieczyłam od drugiej strony sześciokątną ___. | nakrętką | taśmą, nasadką, szpilką
 Dla osłony od wiatru rozstawiliśmy na plaży ___ z tkaniny rozpiętej między tyczkami. | parawan | kocyk, pled, dywanik
 Zasilacz telefonu podłącza się przewodem do portu ___. | ładowania | rozmów, muzyki, aparatu
-Szyjkę butelki zamknęła nakrętką dokręcaną po ___. | gwincie | kancie, rąbku, rowku
+Nakrętkę osadziłam na ___ szyjki butelki i dokręciłam do oporu. | gwincie | kancie, rąbku, rowku
 Papier na dno szuflady docięliśmy do jej wewnętrznych ___. | wymiarów | kolorów, uchwytów, etykiet
 Po płukaniu pędzla w słoiku drobinki farby utworzyły na dnie kolorowy ___. | osad | obłok, kurz, puch
 Świeże ogórki układam ciasno w słoju i zalewam je wodą z ___. | solą | cukrem pudrem, mlekiem, kakao
@@ -1257,11 +1257,11 @@ Trzy sale na drugim piętrze byli jeszcze wolne. | Trzy sale na drugim piętrze 
 Szklanki stali na wąskim parapecie. | Szklanki stały na wąskim parapecie. | Szklanki stała na wąskim parapecie., Szklanki stałem na wąskim parapecie., Szklanki pękły na wąskim parapecie.
 Ten formularz wypełnijcie samodzielnie i oddaj go w recepcji. | Ten formularz wypełnij samodzielnie i oddaj go w recepcji. | Ten formularz wypełnijmy samodzielnie i oddaj go w recepcji., Ten formularz wypełnię samodzielnie i oddaj go w recepcji., Ten formularz przeczytaj samodzielnie i oddaj go w recepcji.
 Oni zawsze zostawiam klucze na lodówce. | Oni zawsze zostawiają klucze na lodówce. | Oni zawsze zostawiacie klucze na lodówce., Oni zawsze zostawiasz klucze na lodówce., Oni zawsze gubią klucze na lodówce.
-Dlaczego wczoraj tak wcześnie wyszli z zajęć i ominęliście ćwiczenia? | Dlaczego wczoraj tak wcześnie wyszliście z zajęć i ominęliście ćwiczenia? | Dlaczego wczoraj tak wcześnie wyszliśmy z zajęć i ominęliście ćwiczenia?, Dlaczego wczoraj tak wcześnie wyszedłem z zajęć i ominęliście ćwiczenia?, Dlaczego wczoraj tak wcześnie wróciliście z zajęć i ominęliście ćwiczenia?
+Dlaczego wy wczoraj tak wcześnie wyszli z zajęć i ominęliście ćwiczenia? | Dlaczego wy wczoraj tak wcześnie wyszliście z zajęć i ominęliście ćwiczenia? | Dlaczego wy wczoraj tak wcześnie wyszliśmy z zajęć i ominęliście ćwiczenia?, Dlaczego wy wczoraj tak wcześnie wyszedłem z zajęć i ominęliście ćwiczenia?, Dlaczego wy wczoraj tak wcześnie wróciliście z zajęć i ominęliście ćwiczenia?
 Ja codziennie rano notujesz godzinę pierwszego odjazdu. | Ja codziennie rano notuję godzinę pierwszego odjazdu. | Ja codziennie rano notujecie godzinę pierwszego odjazdu., Ja codziennie rano notują godzinę pierwszego odjazdu., Ja codziennie rano sprawdzam godzinę pierwszego odjazdu.
 Czy to ty dopisał ten punkt i przesunąłeś następny o jedno miejsce? | Czy to ty dopisałeś ten punkt i przesunąłeś następny o jedno miejsce? | Czy to ty dopisałem ten punkt i przesunąłeś następny o jedno miejsce?, Czy to ty dopisali ten punkt i przesunąłeś następny o jedno miejsce?, Czy to ty dopisałam ten punkt i przesunąłeś następny o jedno miejsce?
 Mój brat i jego kolega zostały na hali jeszcze po treningu. | Mój brat i jego kolega zostali na hali jeszcze po treningu. | Mój brat i jego kolega został na hali jeszcze po treningu., Mój brat i jego kolega została na hali jeszcze po treningu., Mój brat i jego kolega wrócili na hali jeszcze po treningu.
-Po drodze kupiłyśmy mapę i wypożyczyliśmy dwa rowery. | Po drodze kupiliśmy mapę i wypożyczyliśmy dwa rowery. | Po drodze kupiłam mapę i wypożyczyłem dwa rowery., Po drodze kupiliście mapę i wypożyczyliście dwa rowery., Po drodze zgubiliśmy mapę i wypożyczyliśmy dwa rowery.
+My po drodze kupiłyśmy mapę i wypożyczyliśmy dwa rowery. | My po drodze kupiliśmy mapę i wypożyczyliśmy dwa rowery. | My po drodze kupiłam mapę i wypożyczyłem dwa rowery., My po drodze kupiliście mapę i wypożyczyliście dwa rowery., My po drodze zgubiliśmy mapę i wypożyczyliśmy dwa rowery.
 Moja siostra nigdy nie próbował suszonych moreli. | Moja siostra nigdy nie próbowała suszonych moreli. | Moja siostra nigdy nie próbowało suszonych moreli., Moja siostra nigdy nie próbowały suszonych moreli., Moja siostra nigdy nie kupowała suszonych moreli.
 Na ostatni koncert poszliśmy z dwiema koleżanki. | Na ostatni koncert poszliśmy z dwiema koleżankami. | Na ostatni koncert poszliśmy z dwiema koleżanek., Na ostatni koncert poszliśmy z dwiema koleżankom., Na ostatni koncert poszliśmy z trzema koleżankami.
 Widziałam pod stołem ten torbę. | Widziałam pod stołem tę torbę. | Widziałam pod stołem tej torbę., Widziałam pod stołem tym torbę., Widziałam pod stołem tę walizkę.
@@ -1291,7 +1291,7 @@ Pod nowe zdjęciem dopisała nazwę miejscowości. | Pod nowym zdjęciem dopisa�
 Przy tej ulicy nie ma żadnych sklepom. | Przy tej ulicy nie ma żadnych sklepów. | Przy tej ulicy nie ma żadnych sklepami., Przy tej ulicy nie ma żadnych sklepy., Przy tej ulicy nie ma żadnych przystanków.
 Posmaruj brzegi płatów ciasta białko. | Posmaruj brzegi płatów ciasta białkiem. | Posmaruj brzegi płatów ciasta białka., Posmaruj brzegi płatów ciasta białku., Posmaruj brzegi płatów ciasta masłem.
 Te małe pudełka służą do przechowywanie nasion. | Te małe pudełka służą do przechowywania nasion. | Te małe pudełka służą do przechowywaniem nasion., Te małe pudełka służą do przechowywaniu nasion., Te małe pudełka służą do przenoszenia nasion.
-Wczoraj oglądałam film i wyszedłem przed napisami. | Wczoraj oglądałem film i wyszedłem przed napisami. | Wczoraj oglądaliśmy film i wyszliśmy przed napisami., Wczoraj oglądaliście film i wyszliście przed napisami., Wczoraj oglądałem film i wyszedłem po napisach.
+Ja wczoraj oglądałam film i wyszedłem przed napisami. | Ja wczoraj oglądałem film i wyszedłem przed napisami. | Ja wczoraj oglądaliśmy film i wyszliśmy przed napisami., Ja wczoraj oglądaliście film i wyszliście przed napisami., Ja wczoraj oglądałem film i wyszedłem po napisach.
 Podczas wycieczki podziwiał widoki moja koleżanka z pracy. | Podczas wycieczki podziwiała widoki moja koleżanka z pracy. | Podczas wycieczki podziwiali widoki moja koleżanka z pracy., Podczas wycieczki podziwiało widoki moja koleżanka z pracy., Podczas wycieczki fotografowała widoki moja koleżanka z pracy.
 Pieczenie w dwóch formach przyspieszyli przygotowanie ciasta. | Pieczenie w dwóch formach przyspieszyło przygotowanie ciasta. | Pieczenie w dwóch formach przyspieszyła przygotowanie ciasta., Pieczenie w dwóch formach przyspieszyły przygotowanie ciasta., Pieczenie w dwóch formach opóźniło przygotowanie ciasta.
 Ja sam obiecaliśmy pomóc przy przeprowadzce. | Ja sam obiecałem pomóc przy przeprowadzce. | Ja sam obiecałaś pomóc przy przeprowadzce., Ja sam obiecaliście pomóc przy przeprowadzce., Ja sam obiecałem pomóc przy malowaniu.
@@ -1338,7 +1338,7 @@ Donice przez całą zimę stały między regałów. | Donice przez całą zimę 
 Zachwyciliśmy się barwy dojrzałych owoców. | Zachwyciliśmy się barwami dojrzałych owoców. | Zachwyciliśmy się barw dojrzałych owoców., Zachwyciliśmy się barwom dojrzałych owoców., Zachwyciliśmy się zapachem dojrzałych owoców.
 Brakuje mi jeszcze jeden podpis. | Brakuje mi jeszcze jednego podpisu. | Brakuje mi jeszcze jednemu podpisowi., Brakuje mi jeszcze jednym podpisem., Brakuje mi jeszcze dwóch podpisów.
 Przesunęłam ławę w stronę drzwiami. | Przesunęłam ławę w stronę drzwi. | Przesunęłam ławę w stronę drzwiom., Przesunęłam ławę w stronę drzwiach., Przesunęłam ławę w stronę okna.
-Z dwóch pomarańczy wycisnęłam sok i wypiłem pół szklanki. | Z dwóch pomarańczy wycisnąłem sok i wypiłem pół szklanki. | Z dwóch pomarańczy wycisnęłyśmy sok i wypiłem pół szklanki., Z dwóch pomarańczy wycisnęliście sok i wypiłem pół szklanki., Z dwóch pomarańczy rozlałem sok i wypiłem pół szklanki.
+Ja z dwóch pomarańczy wycisnęłam sok i wypiłem pół szklanki. | Ja z dwóch pomarańczy wycisnąłem sok i wypiłem pół szklanki. | Ja z dwóch pomarańczy wycisnęłyśmy sok i wypiłem pół szklanki., Ja z dwóch pomarańczy wycisnęliście sok i wypiłem pół szklanki., Ja z dwóch pomarańczy rozlałem sok i wypiłem pół szklanki.
 Czterej studentki oddały formularze rano. | Cztery studentki oddały formularze rano. | Cztery studentkom oddały formularze rano., Czterech studentkami oddały formularze rano., Trzy studentki oddały formularze rano.
 Poranne mgła zasłoniła brzeg jeziora. | Poranna mgła zasłoniła brzeg jeziora. | Porannej mgła zasłoniła brzeg jeziora., Porannym mgła zasłoniła brzeg jeziora., Wieczorna mgła zasłoniła brzeg jeziora.
 Za szklana drzwiami słychać było rozmowy. | Za szklanymi drzwiami słychać było rozmowy. | Za szklanych drzwiami słychać było rozmowy., Za szklanemu drzwiami słychać było rozmowy., Za drewnianymi drzwiami słychać było rozmowy.
@@ -1356,7 +1356,7 @@ Pokrycia podłogi: panele, parkiet, linoleum, gres
 
 Pomieszczenia w domu: kuchnia, łazienka, sypialnia, garderoba
 Owoce cytrusowe: cytryna, limonka, mandarynka, grejpfrut
-Zapięcia ubrań: guzik, nap, haftka, rzep
+Zapięcia ubrań: guzik, zatrzask, haftka, rzep
 Ptaki śpiewające: kos, słowik, skowronek, szpak
 
 Sprzęty do sprzątania: miotła, mop, odkurzacz, szufelka
@@ -1442,7 +1442,7 @@ Sprzęt fotograficzny: aparat, obiektyw, statyw, światłomierz
 Materiały izolujące ciepło: styropian, wełna, filc, pianka
 Apteczne opakowania: blister, fiolka, ampułka, saszetka
 Orzechy według rodzaju: laskowe, włoskie, nerkowce, pekany
-Określenia siły wiatru: słaby, porywisty, umiarkowany, silny
+Określenia siły wiatru: słaby, bardzo silny, umiarkowany, silny
 
 Pieczywo z piekarni: bagietka, kajzerka, grahamka, ciabatta
 Owoce pestkowe: brzoskwinia, morela, śliwka, nektarynka
@@ -1459,7 +1459,7 @@ Zioła do zupy: majeranek, lubczyk, pietruszka, koperek
 Formy do wypieków: blacha, tortownica, keksówka, kokilka
 Nazwy posiłków: śniadanie, obiad, podwieczorek, kolacja
 
-Rodzaje uprawianej cebuli: szalotka, dymka, cukrowa, siedmiolatka
+Rodzaje cebuli: szalotka, czerwona, cukrowa, siedmiolatka
 Sposoby obróbki kamienia: ciosanie, szlifowanie, polerowanie, łupanie
 Słodkie drożdżowe wypieki: brioszka, chałka, drożdżówka, buchta
 Ptaki nadmorskich plaż: mewa, sieweczka, rybitwa, ostrygojad
@@ -1519,9 +1519,9 @@ Desery podawane na zimno: galaretka, sorbet, mus, lody
 Formy terenu: kotlina, wąwóz, przełęcz, dolina
 Elementy rozkładanego stołu: blat, noga, prowadnica, wkładka
 
-Kawałki kurczaka: skrzydełko, udko, podudzie, pierś
+Kawałki kurczaka: skrzydełko, udo, podudzie, pierś
 Owoce suszone: rodzynki, daktyle, figi, morele
-Dodatki używane przy szyciu: kreda, szpilka, naparstek, prujka
+Przybory do szycia: kreda, szpilka, naparstek, prujka
 Ozdoby z papieru: kotylion, rozetka, wycinanka, girlanda
 
 Zupy z różnych stron: ramen, minestrone, chłodnik, kapuśniak
@@ -1531,7 +1531,7 @@ Materiały do budowy ścian: cegła, beton, pustak, silikat
 
 Sposoby spędzania soboty: gotowanie, zakupy, spacer, sprzątanie
 Pokolenia w rodzinie: dzieci, rodzice, dziadkowie, pradziadkowie
-Formy składania życzeń: telefon, sms, kartka, list
+Formy składania życzeń: telefon, SMS, kartka, list
 Wspólne rodzinne okazje: urodziny, imieniny, jubileusz, rocznica
 
 Rodzeństwo i kuzynostwo: brat, siostra, kuzyn, kuzynka
@@ -1572,7 +1572,7 @@ Sprzęty na sali gimnastycznej: drabinki, kozioł, materac, równoważnia
 Znaki przestankowe: kropka, przecinek, średnik, dwukropek
 Miary długości: milimetr, centymetr, metr, kilometr
 Sposoby okazania radości: uśmiech, śmiech, oklaski, podskoki
-Przyrządy do śrub: klucz, śrubokręt, wkrętarka, imbus
+Przyrządy do śrub: klucz nasadowy, śrubokręt, wkrętarka, imbus
 
 Sprawdzanie wiedzy: kartkówka, sprawdzian, egzamin, odpytywanie
 Książki z hasłami: słownik, leksykon, encyklopedia, glosariusz
@@ -1586,12 +1586,12 @@ Punkty obsługi samochodu: myjnia, wulkanizacja, serwis, lakiernia
 
 Tytuły po ukończeniu studiów: magister, licencjat, inżynier, lekarz
 Przybory do rysowania: węgiel, sangwina, pastel, grafit
-Przyrządy do pomiaru masy: odważnik, waga, bezmian, szalka
-Trasy przejścia przez rzekę: kładka, most, bród, prom
+Sprzęt i akcesoria do ważenia: odważnik, waga, bezmian, szalka
+Sposoby przeprawy przez rzekę: kładka, most, bród, prom
 
 Druki używane w biurze: formularz, wniosek, protokół, zaświadczenie
 Zawody związane z odzieżą: krawiec, szwaczka, hafciarka, modystka
-Przydatne w wysyłce listu: koperta, znaczek, adres, kod
+Potrzebne do wysłania listu: koperta, znaczek, adres, kod
 Pojęcia z prognozy pogody: zachmurzenie, temperatura, wilgotność, ciśnienie
 
 Używane do spinania kartek: spinacz, zszywacz, klips, skoroszyt
@@ -1610,7 +1610,7 @@ Zakręty i połączenia dróg: łuk, rondo, skrzyżowanie, rozjazd
 Odgłosy ptaków: ćwierkanie, gruchanie, krakanie, pohukiwanie
 
 Czynności przy plikach: zapisać, skopiować, usunąć, przenieść
-Urządzenia do odbioru dźwięku: słuchawki, głośnik, soundbar, kolumna
+Sprzęt do odtwarzania dźwięku: słuchawki, głośnik, soundbar, kolumna
 Akcesoria wspinaczkowe: lina, karabinek, uprząż, ekspres
 Wiosenne kwiaty w ogrodzie: prymulka, krokus, tulipan, narcyz
 
@@ -1647,7 +1647,7 @@ Różne rodzaje urlopu: wypoczynkowy, wychowawczy, bezpłatny, szkoleniowy
 Stoiska w hali targowej: wędliniarnia, piekarnia, cukiernia, garmażerka
 Położenie w instrukcjach: wyżej, niżej, bliżej, dalej
 Pojęcia z gry w kręgle: kręgiel, kula, tor, rzut
-Narzędzia do lutowania: lutownica, cyna, kalafonia, topnik
+Sprzęt i materiały do lutowania: lutownica, cyna, odsysacz, topnik
 
 Opakowania na napoje: kartonik, puszka, butelka, bidon
 Umiejętności dobrego sprzedawcy: słuchanie, doradzanie, negocjowanie, prezentowanie
@@ -1686,7 +1686,7 @@ Kosmetyki do kąpieli: olejek, płyn, mydło, żel
 
 Obsługa książek w bibliotece: katalogowanie, wypożyczanie, zwracanie, rezerwowanie
 Pracownicy obsługujący przesyłki: listonosz, kurier, sortowacz, spedytor
-Gatunki sałaty: masłowa, lodowa, rzymska, dębolistna
+Typy sałaty: masłowa, lodowa, rzymska, dębolistna
 Środki na zadrapania: plaster, opatrunek, gazik, bandaż
 
 Zawody związane z teatrem: reżyser, aktor, sufler, scenograf
@@ -1702,7 +1702,7 @@ Różne odmiany zup: jarzynowa, pomidorowa, ogórkowa, grzybowa
 Pracownicy przychodni: pediatra, pielęgniarka, internista, rejestratorka
 Zabawy słowne: kalambury, krzyżówka, rebus, anagram
 Czynności przy remoncie ściany: szpachlowanie, gruntowanie, gładzenie, malowanie
-Cechy dojrzałej śliwki: miękka, soczysta, słodka, fioletowa
+Cechy dojrzałej śliwki węgierki: miękka, soczysta, słodka, fioletowa
 
 Części ucha środkowego: błona, młoteczek, kowadełko, strzemiączko
 Usługi w punkcie ksero: skanowanie, bindowanie, laminowanie, kopiowanie
@@ -1747,7 +1747,7 @@ Zjawiska występujące przy mrozie: szron, szadź, gołoledź, zawieja
 Urządzenia dla pasażerów metra: kasownik, biletomat, winda, bramka
 Pomieszczenia na statku: kajuta, kambuz, maszynownia, ładownia
 Kierunki świata: północ, południe, wschód, zachód
-Przybory do mierzenia pogody: termometr, barometr, higrometr, anemometr
+Przyrządy meteorologiczne: termometr, barometr, higrometr, anemometr
 
 Rodzaje małych łodzi: kajak, kanu, ponton, żaglówka
 Elementy w kabinie auta: kierownica, zagłówek, pedał, schowek
@@ -1774,7 +1774,7 @@ Nazwy wiatrów: halny, bryza, pasat, monsun
 Zajęcia na wsi przy żniwach: koszenie, młócenie, prasowanie, zwożenie
 Elementy planu miasta: skala, legenda, siatka, symbole
 
-Wilgoć osiadająca na powierzchni: rosa, skropliny, szron, szadź
+Osady wodne i lodowe na powierzchniach: rosa, skropliny, szron, szadź
 Zjawiska podczas burzy: grzmot, błyskawica, piorun, ulewa
 Odcienie niebieskiego: błękit, granat, turkus, lazur
 Drzewa o białych kwiatach: robinia, grusza, jabłoń, czeremcha
@@ -1835,7 +1835,7 @@ Przybory do kompozycji florystycznych: gąbka, drut, taśma, rafia
 Części sprzętu namiotowego: tropik, stelaż, odciąg, śledź
 
 Białe warzywa korzeniowe: pietruszka, pasternak, seler, rzepa
-Barwy dojrzałych papryk: czerwona, zielona, żółta, pomarańczowa
+Kolory papryk sprzedawanych w sklepach: czerwona, zielona, żółta, pomarańczowa
 Drzewa o łuszczącej korze: brzoza, platan, sosna, wiśnia
 Sprzęt do podlewania: konewka, wąż, zraszacz, kroplownik
 
@@ -1862,21 +1862,21 @@ Prace z suchymi liśćmi: grabienie, zgarnianie, zamiatanie, kompostowanie
 Nadbrzeżne rośliny szuwarowe: trzcina, pałka, sitowie, tatarak
 Polne kwiaty: chaber, mak, rumianek, kąkol
 Osady nanoszone przez wodę: muł, ił, piasek, żwir
-Narzędzia do układania płytek: poziomica, paca, przecinarka, krzyżyki
+Sprzęt i akcesoria do układania płytek: poziomica, paca, przecinarka, krzyżyki
 
 Zioła używane do doprawiania: kminek, cząber, estragon, kolendra
 Pojemniki do wysiewu: doniczka, tacka, kuweta, skrzynka
 Ptaki spotykane nad rzeką: zimorodek, pliszka, brodziec, czapla
 Przyrządy do obserwacji: lornetka, luneta, lupa, teleskop
 
-Drzewa o oskrzydlonych nasionach: klon, jesion, wiąz, brzoza
+Drzewa o oskrzydlonych owocach: klon, jesion, wiąz, brzoza
 Nazwy skalnych minerałów: mika, kwarc, kalcyt, skaleń
-Obudowy kwiatów balkonowych: skrzynka, osłonka, doniczka, ampla
+Pojemniki na kwiaty balkonowe: skrzynka, osłonka, doniczka, ampla
 Przemiany stanów skupienia: parowanie, skraplanie, topnienie, zamarzanie
 
 Warzywa pnące się po tyczkach: fasola, groszek, ogórek, dynia
 Surowce z lasu na drobiazgi: drewno, kora, szyszka, żywica
-Ujęcia wody dla domu: studnia, odwiert, wodociąg, hydrofor
+Zaopatrzenie domu w wodę: studnia, wodomierz, wodociąg, hydrofor
 Przymiotniki opisujące wiatr: porywisty, przenikliwy, lodowaty, rześki
 
 Drzewa na mokrym podłożu: olsza, wierzba, topola, jesion
@@ -1890,7 +1890,7 @@ Trawy uprawiane na ziarno: proso, owies, żyto, kukurydza
 Prace przy chodniku: brukowanie, odśnieżanie, solenie, zamiatanie
 
 Modyfikacje korzeni roślin: spichrzowe, czepne, podporowe, oddechowe
-Warzywa z jadalnym kwiatostanem: brokuł, kalafior, karczoch, romanesco
+Warzywa z jadalnym kwiatostanem: brokuł, kalafior, karczoch, rapini
 Wiosenne prace z trawnikiem: grabienie, aeracja, wertykulacja, dosiewanie
 Prace przy malowaniu drewna: szlifowanie, odtłuszczanie, gruntowanie, lakierowanie
 
@@ -1947,9 +1947,9 @@ Zwierzęta noszące muszle: ślimak, omułek, ostryga, przegrzebek
 Ssaki z błoną pławną: wydra, bóbr, dziobak, piżmak
 Ptaki nurkujące po pokarm: kormoran, perkoz, alka, nur
 Elementy wystroju akwarium: żwirek, korzeń, kamień, kryjówka
-Przyrządy do warsztatu stolarskiego: hebel, dłuto, strug, ścisk
+Przyrządy do warsztatu stolarskiego: piła, dłuto, strug, ścisk
 
-Narządy widoczne na twarzy: oczy, nos, usta, uszy
+Widoczne części twarzy: oczy, nos, usta, policzki
 Palce ludzkiej dłoni: kciuk, wskazujący, środkowy, serdeczny
 Elementy klatki piersiowej: żebra, mostek, chrząstki, przepona
 Narządy w jamie brzusznej: wątroba, trzustka, żołądek, śledziona
@@ -1974,12 +1974,12 @@ Zmiany barwnikowe skóry: piegi, przebarwienia, plamy, znamiona
 Rzeczy do pielęgnacji paznokci: pilnik, cążki, polerka, obcinacz
 Czynności wykonywane ustami: ziewanie, żucie, przełykanie, mlaskanie
 
-Rodzaje zębów człowieka: siekacze, kły, przedtrzonowe, trzonowce
+Rodzaje zębów człowieka: siekacze, kły, przedtrzonowce, trzonowce
 Wyposażenie łazienki: wanna, umywalka, prysznic, bidet
 Materiały na oprawki okularów: tytan, stal, acetat, poliamid
 Odczuwane stany i potrzeby: głód, pragnienie, senność, zmęczenie
 
-Akcesoria do mycia zębów: szczoteczka, pasta, nić, irygator
+Akcesoria do higieny zębów: szczoteczka, pasta, nić, irygator
 Rzeczy do opatrywania skaleczeń: bandaż, plaster, gaza, kompres
 Pracownicy laboratorium: diagnosta, analityk, laborant, biochemik
 Aktywności piesze: spacer, marsz, trucht, bieg
@@ -2012,11 +2012,11 @@ Miejsca do treningu na lądzie: stadion, siłownia, boisko, bieżnia
 Sposoby przemieszczania pieszo: marsz, trucht, bieg, chód
 Nazwy chwytów w tenisie: kontynentalny, wschodni, zachodni, oburęczny
 Sprzęt zakładany na basen: czepek, okulary, kąpielówki, klapki
-Zwyczaje przy dekoracji sportowców: medal, dyplom, puchar, wieniec
+Nagrody wręczane sportowcom: medal, dyplom, puchar, wieniec
 
 Typy rowerów: szosowy, torowy, górski, miejski
 Pozycje w siatkówce: libero, środkowy, rozgrywający, atakujący
-Zimowe sporty ze ślizgiem: biathlon, saneczkarstwo, bobsleje, curling
+Zimowe dyscypliny olimpijskie: biathlon, saneczkarstwo, bobsleje, curling
 Sprzęt do gimnastyki: poręcze, kółka, drążek, równoważnia
 
 Ruchy podczas rozgrzewki: krążenia, wymachy, skłony, skręty
@@ -2170,7 +2170,7 @@ Sygnały ostrzegawcze na kąpielisku: flaga, gwizd, komunikat, syrena
 Miejsca na spacer po zmroku: promenada, deptak, bulwar, aleja
 
 Elementy pocztówki: ilustracja, pozdrowienia, adres, znaczek
-Przybory do orientacji w terenie: kompas, busola, lornetka, mapnik
+Przybory do orientacji w terenie: kompas, mapa, lornetka, mapnik
 Oznaczenia szlaków turystycznych: czerwony, niebieski, zielony, żółty
 Dodatki do posiłku w plenerze: chleb, masło, ogórki, musztarda
 
@@ -2197,7 +2197,7 @@ Materiały na nawierzchnie ulic: bruk, asfalt, kostka, beton
 Miejsca na formalności: urząd, sąd, starostwo, magistrat
 Punkty ze słodkim poczęstunkiem: lodziarnia, cukiernia, kawiarnia, gofrownia
 Elementy placu miejskiego: fontanna, pomnik, ławka, gazony
-Sposoby poruszania po mieście: pieszo, rowerem, tramwajem, metrem
+Sposoby poruszania się po mieście: pieszo, rowerem, tramwajem, metrem
 
 Budowle służące komunikacji: most, wiadukt, tunel, estakada
 Obiekty muzealne: eksponat, makieta, rzeźba, obraz
@@ -2230,7 +2230,7 @@ Prace przy zagrodzie: dojenie, karmienie, pojenie, strzyżenie
 Typy pokrycia wiejskich dachów: strzecha, gont, dachówka, blacha
 
 Pasze dla zwierząt gospodarskich: siano, kiszonka, śruta, otręby
-Naczynia na zebrane owoce: łubianka, skrzynka, wiaderko, koszyk
+Pojemniki na zebrane owoce: łubianka, skrzynka, wiaderko, koszyk
 Utwardzone drogi poza miastem: szosa, autostrada, ekspresówka, obwodnica
 Gatunki sów w Polsce: puszczyk, pójdźka, uszatka, płomykówka
 
@@ -2239,10 +2239,10 @@ Obrzeża pól i ogrodów: miedza, płot, żywopłot, mur
 Sprzęt do zbioru trawy: kosa, sierp, kosiarka, grabie
 Odgłosy wiejskiego podwórka: gdakanie, gęganie, rżenie, muczenie
 
-Maszyny doczepiane do traktora: brona, pług, siewnik, rozrzutnik
+Sprzęt doczepiany do traktora: brona, pług, siewnik, rozrzutnik
 Rodzaje dróg nieutwardzonych: gruntowa, żwirowa, polna, leśna
 Rośliny suszone w kuchni: tymianek, oregano, szałwia, cząber
-Pamiątki robione na szydełku: serwetka, obrus, podkładka, kołnierzyk
+Wyroby robione na szydełku: serwetka, obrus, podkładka, kołnierzyk
 
 Prace przy zbiorze jabłek: zrywanie, sortowanie, pakowanie, ważenie
 Siedziby dzikich pszczół: dziupla, barć, szczelina, norka
@@ -2259,15 +2259,15 @@ Wyposażenie studni: krąg, pokrywa, kołowrót, cebrzyk
 Nawozy z gospodarstwa: obornik, kompost, gnojówka, gnojowica
 Kwiaty siane pod oknem: malwa, nagietek, kosmos, cynia
 
-Miejsca dla owiec: owczarnia, koszar, zagroda, bacówka
+Miejsca dla owiec: owczarnia, koszar, zagroda, pastwisko
 Sery z górskiej tradycji: oscypek, bryndza, bundz, redykołka
 Sprzęt używany w pasiece: podkurzacz, miodarka, odsklepiacz, odstojnik
-Odcinki rzeki i strumienia: źródło, dopływ, zakole, ujście
+Elementy sieci rzecznej: źródło, dopływ, zakole, ujście
 
 Meble plecione z wikliny: fotel, krzesło, stolik, szezlong
 Zioła aromatyczne na działce: tymianek, lawenda, szałwia, cząber
 Części drewnianego płotu: przęsło, sztacheta, rygiel, słupek
-Słowa bliskie znaczeniowo świtowi: jutrzenka, brzask, świt, zaranie
+Słowa bliskie znaczeniowo świtowi: jutrzenka, brzask, poranek, zaranie
 
 Planety Układu Słonecznego: Merkury, Wenus, Mars, Neptun
 Drzewa z igłami: sosna, świerk, jodła, modrzew
@@ -2386,7 +2386,7 @@ Słowa zakończone na awa: ława, trawa, strawa, wrzawa
 
 Niskie rośliny leśnego runa: konwalia, borówka, paproć, zawilec
 Nazwy przyjemnych uczuć: ulga, wdzięczność, sympatia, duma
-Naczynia z serwisu obiadowego: spodek, waza, talerz, miska
+Naczynia z serwisu obiadowego: salaterka, waza, talerz, miska
 Wyrazy zawierające cztery sylaby: fotografka, astronomia, kaloryfer, harmonijka
 
 Wartości rytmiczne nut: cała, półnuta, ćwierćnuta, ósemka
@@ -2415,7 +2415,7 @@ Części zapinające ubranie: guzik, zatrzask, haftka, suwak
 Formy słowa iść: idę, idziesz, idziemy, idziecie
 
 Materiały na zimowe ubrania: wełna, polar, flanela, puch
-Polskie miasta nad Wartą: Konin, Sieradz, Poznań, Oborniki
+Polskie miasta nad Wartą: Konin, Sieradz, Poznań, Wronki
 Liczebniki oznaczające grupę osób: dwoje, troje, czworo, pięcioro
 Instrumenty smyczkowe: skrzypce, altówka, wiolonczela, kontrabas
 
@@ -2427,7 +2427,7 @@ Słowa z początkiem trz: trzeba, trzcina, trzask, trzewik
 Techniki ręcznego zdobienia tkanin: haft, batik, aplikacja, malowanie
 Obniżenia powierzchni terenu: dolina, kotlina, niecka, wąwóz
 Określenia grupy dwóch: para, dwójka, duet, dublet
-Dźwięki głosu człowieka: szept, gwizd, krzyk, śmiech
+Dźwięki wydawane przez człowieka: szept, gwizd, krzyk, śmiech
 
 Słodkie nadzienia do wypieków: powidła, marcepan, konfitura, marmolada
 Naturalne zjawiska świetlne: tęcza, błyskawica, zorza, halo
@@ -2449,7 +2449,7 @@ Przenośne naczynia na wodę: bidon, bukłak, manierka, termos
 Rzeczy spotykane w teatrze: kurtyna, scena, widownia, kulisy
 Słowa zaczynające się na strz: strzałka, strzęp, strzecha, strzemię
 
-Zjawiska związane z mrozem: gołoledź, szadź, szron, zamieć
+Zjawiska związane z mrozem: gołoledź, szadź, szron, przymrozek
 Ozdoby na przyjęcie: balon, serpentyna, girlanda, konfetti
 Słowa z przedrostkiem bez: bezkres, bezruch, bezdroże, bezsenność
 Sprzęt do ważenia: waga, bezmian, odważnik, ciężarek
@@ -2504,7 +2504,7 @@ Akcesoria do pakowania prezentu: wstążka, kokarda, papier, torebka
 Czasowniki powolnego ruchu: sunąć, pełzać, dryfować, człapać
 Nazwy jasnych neutralnych barw: kremowy, beżowy, perłowy, śmietankowy
 
-Nazwy typów zębów: siekacze, kły, przedtrzonowe, trzonowe
+Nazwy typów zębów: siekacze, kły, przedtrzonowce, trzonowce
 Rzeczy związane z drukiem: matryca, czcionka, toner, raster
 Festiwalowe występy na żywo: recital, koncert, spektakl, pokaz
 Rymują się ze słowem góra: chmura, rura, kura, dziura
@@ -2516,7 +2516,7 @@ Dźwięki małych ptaków: ćwierkanie, szczebiot, świergot, trel
 
 Nabiał do smarowania pieczywa: masło, serek, twarożek, bryndza
 Miasta Górnego Śląska: Zabrze, Katowice, Chorzów, Bytom
-Rodzaje obrazów według tematu: pejzaż, portret, weduta, maryna
+Rodzaje obrazów według tematu: portret, martwa natura, weduta, maryna
 Czasowniki z przedrostkiem nad: nadpisać, nadrukować, nadbudować, nadpłacić
 
 Jadalne części roślin: bulwa, liść, łodyga, korzeń
@@ -2542,7 +2542,7 @@ Skutki bardzo obfitych opadów: podtopienia, kałuże, rozlewiska, błoto
 Instrumenty dęte blaszane: trąbka, puzon, tuba, waltornia
 Gry wymagające piłki: siatkówka, koszykówka, futbol, szczypiorniak
 Naczynia do obróbki cieplnej: rondel, garnek, wok, brytfanna
-Rymują się ze słowem kładka: gładka, siatka, kratka, matka
+Rymują się ze słowem kładka: gładka, nakładka, zakładka, okładka
 
 Nazwy ciał niebieskich: gwiazda, księżyc, planeta, asteroida
 Ubrania wkładane przez głowę: koszulka, podkoszulek, golf, bezrękawnik
@@ -2587,7 +2587,7 @@ Wyrazy zakończone na ach: dach, piach, strach, gmach
 Przyrządy do pomiaru ciśnienia: barometr, manometr, ciśnieniomierz, wakuometr
 Gry z rakietą: tenis, squash, padel, badminton
 Dźwięki pochodzące od metalu: brzęk, dzwonienie, szczęk, pobrzękiwanie
-Ruch po powierzchni wody: płynąć, wiosłować, żeglować, kajakować
+Ruch po powierzchni wody: płynąć, wiosłować, żeglować, dryfować
 
 Są częścią układu oddechowego: krtań, tchawica, oskrzele, płuco
 Potrawy z ubitych jajek: omlet, suflet, beza, biszkopt
@@ -2684,7 +2684,7 @@ Surowce na przewiewną odzież: len, bawełna, bambus, wiskoza
 Przybory do wysłania listu: koperta, znaczek, papier, długopis
 Rymują się ze słowem las: pas, gaz, czas, głaz
 
-Przyrządy do pomiaru pogody: termometr, barometr, anemometr, deszczomierz
+Przyrządy meteorologiczne: termometr, barometr, anemometr, deszczomierz
 Miasta na polskich Mazurach: Giżycko, Mikołajki, Mrągowo, Ryn
 Grzyby o drzewnym siedlisku: boczniak, opieńka, hubiak, uszak
 Czasowniki z przedrostkiem na: narysować, napisać, namalować, naszkicować
@@ -2719,7 +2719,7 @@ Desery jedzone łyżeczką: kisiel, budyń, mus, galaretka
 Bryły z okrągłym przekrojem: kula, walec, stożek, torus
 Słowa z przedrostkiem pod: podbiec, podskoczyć, podjechać, podfrunąć
 
-Zegar słoneczny i wskazania: wskazówka, cień, podziałka, tarcza
+Elementy zegara słonecznego i jego wskazanie: wskazówka, cień, podziałka, tarcza
 Wydarzenia dla publiczności: wernisaż, premiera, recital, festiwal
 Przydomowe elementy zieleni: żywopłot, rabata, trawnik, klomb
 Rymują się ze słowem paczka: kaczka, taczka, praczka, śpiewaczka
@@ -2749,7 +2749,7 @@ Tradycyjne słodkie wyroby smażone: faworek, pączek, racuch, oponka
 Materiały budowlane po wypaleniu: cegła, szamot, klinkier, ceramika
 Zaczynają się głoską j: jarzębina, jabłoń, jagoda, jaskier
 
-Co zawiera cebula roślinna: łuski, pąk, piętka, korzenie
+Cebula wraz z korzeniami: łuski, pąk, piętka, korzenie
 Środki transportu po wodzie: kajak, tratwa, żaglówka, prom
 Określenia używane przy pomiarach: pion, poziom, kąt, średnica
 Rymują się ze słowem motek: płotek, psotek, pieszczotek, stokrotek
@@ -2831,7 +2831,7 @@ Czasowniki z przedrostkiem pod: podkreślić, podpisać, podrobić, podmalować
 
 Rośliny uprawiane dla ziarna: jęczmień, owies, proso, pszenica
 Dawne pojazdy konne: bryczka, powóz, landara, fiakier
-Przybory do rozdrabniania warzyw: tarka, szatkownica, mandolina, obieraczka
+Przybory do rozdrabniania warzyw: tarka, szatkownica, mandolina, rozdrabniacz
 Rymują się ze słowem sowa: mowa, głowa, podkowa, rozmowa
 
 Tłuste ryby morskie: śledź, makrela, sardynka, łosoś
@@ -2921,7 +2921,7 @@ Słowa kończące się na ur: mur, sznur, żur, kaptur
 
 Płazy żyjące w Polsce: traszka, ropucha, kumak, salamandra
 Ruchy wykonywane w tańcu: przytup, podskok, obrót, wymach
-Wzory powierzchni na naczyniach: grochy, paski, fale, kratka
+Wzory na naczyniach: grochy, paski, fale, kratka
 Przyrostek isko w rzeczownikach: kartoflisko, ściernisko, wrzosowisko, ognisko
 
 Przybory do wymieszania ciasta: trzepaczka, łopatka, mikser, łyżka
@@ -2939,7 +2939,7 @@ Owoce z ciepłych krajów: figa, daktyl, mango, granat
 Techniki pracy z farbą: lawowanie, laserunek, impast, tapowanie
 Słowa z przedrostkiem za: zaszumieć, zagwizdać, zabrzęczeć, zadudnić
 
-Widoczne części dłoni: kciuk, palec, paznokieć, knykieć
+Widoczne części dłoni: kciuk, śróddłoń, paznokieć, knykieć
 Miasta na polskim Podkarpaciu: Jasło, Krosno, Dębica, Rzeszów
 Terminy związane z elektrycznością: prąd, napięcie, opór, ładunek
 Nazwy zakończone na orek: worek, korek, wtorek, gąsiorek
@@ -2966,7 +2966,7 @@ Rymują się ze słowem mak: rak, znak, ptak, szlak
 
 Odmiany kamieni szlachetnych: rubin, szafir, szmaragd, topaz
 Nakrycia głowy na słońce: panama, kapelusz, daszek, chustka
-Maszyny do prac polowych: kombajn, ciągnik, przyczepa, siewnik
+Sprzęt do prac polowych: kombajn, ciągnik, przyczepa, siewnik
 Wyrazy kończące się na ół: stół, dół, wół, zespół
 
 Aromaty używane w słodyczach: wanilia, kakao, cynamon, kardamon
@@ -2996,7 +2996,7 @@ Słowa z przedrostkiem nie: niezgoda, nieład, niepokój, niewygoda
 
 Minerały w kolekcji: agat, ametyst, kwarc, turmalin
 Zespoły według liczby wykonawców: duet, trio, kwartet, kwintet
-Przybory do rysowania technicznego: krzywik, rapitograf, ekierka, cyrkiel
+Przybory do rysowania technicznego: krzywik, rapidograf, ekierka, cyrkiel
 Rymują się ze słowem otwarty: uparty, karty, żarty, warty
 
 Odczucia związane z temperaturą: chłód, mróz, upał, gorąc
@@ -3121,10 +3121,10 @@ Słowa z przedrostkiem prze: przestawić, przełożyć, przesunąć, przekręci�
 
 Zwierzęta aktywne także nocą: puszczyk, nocek, kuna, jeż
 Polskie miasta uzdrowiskowe: Krynica, Rabka, Iwonicz, Ciechocinek
-Elementy kanapowego zestawu: oparcie, poducha, podłokietnik, szezlong
+Elementy kanapowego zestawu: oparcie, poducha, podłokietnik, siedzisko
 Rymują się ze słowem beczka: świeczka, deseczka, miseczka, porzeczka
 
-Instrumenty z ustnikiem wargowym: trąbka, puzon, tuba, eufonium
+Instrumenty dęte blaszane: trąbka, puzon, tuba, eufonium
 Akcesoria potrzebne do żeglowania: liny, knaga, żagiel, kabestan
 Żywe emocje przy sporze: złość, irytacja, oburzenie, gniew
 Słowa kończące się na ura: brawura, procedura, faktura, struktura
@@ -3151,7 +3151,7 @@ Wyrazy zaczynające się na pod: poddasze, podłoga, podziemie, podcień
 
 Tańce w żywym tempie: polka, oberek, galop, twist
 Dawne szklane pojemniki: flakon, ampułka, fiolka, słój
-Przybory do szkolnej geometrii: cyrkiel, kątomierz, linijka, taśma
+Przybory do szkolnej geometrii: cyrkiel, kątomierz, linijka, ekierka
 Rymują się ze słowem lawa: ława, trawa, kawa, zabawa
 
 Papierowe formy sztuki: origami, wycinanka, wydzieranka, kolaż
@@ -3171,7 +3171,7 @@ Rymują się ze słowem dzień: cień, pień, sień, leń
 
 Widoczne części ciała koguta: grzebień, ogon, dziób, skrzydło
 Reakcje widowni słyszane w teatrze: śmiech, brawa, oklaski, wiwat
-Czasowniki o trudnym marszu: brnąć, grzęznąć, kluczyć, człapać
+Czasowniki o trudnym marszu: brnąć, grzęznąć, wlec się, człapać
 Handlowe stoiska i wyposażenie: kram, budka, kiosk, lada
 
 Nazwy form wykresów: liniowy, słupkowy, kołowy, punktowy
@@ -3418,7 +3418,7 @@ Możesz wybrać / dowolny kolor / z tej palety.
 Kiedy weszłam, / po lewej stronie / tuż pod oknem / zobaczyłam wolne krzesło. || Kiedy weszłam, / tuż pod oknem / po lewej stronie / zobaczyłam wolne krzesło.
 W lustrze zobaczyłam / ślad farby / na policzku.
 Nawet z daleka / dało się dostrzec / czerwony dach wieży.
-Przy oknie / postawiliśmy ławkę / do czytania.
+Przy oknie / postawiliśmy ławkę, / żeby mieć gdzie czytać.
 Marcin szukał / właściwego klucza / do tylnej furtki.
 Pokażę ci, / jak połączyć nogi / z blatem, / żeby stolik się nie chwiał.
 Z sufitu / zwisała wiązka / suszonych ziół.
@@ -3432,7 +3432,7 @@ Znajoma poleciła / nam przepis / na ciasto marchewkowe.
 Pod koniec / spaceru usiedliśmy / nad stawem.
 Dopiero przy wyjściu / zauważyłem brak / jednego guzika.
 W pudełku / zostały dwie / ostatnie kredki.
-Obok fotela / leżał kosz / pełen włóczki.
+Obok fotela / stał kosz / pełen włóczki.
 Moja siostra / uczy się / grać na flecie.
 Na środku / dywanu rozłożyliśmy / planszę do gry.
 Tym razem / ciasto wyrosło / aż po brzeg formy.
@@ -3446,7 +3446,7 @@ Nie mamy już / żadnych pustych / słoików.
 Tuż za zakrętem / zaczyna się stromy podjazd, / na którym zwykle / zsiadam z roweru.
 Marek zapytał, / czy może pożyczyć / moją pompkę.
 Zostawiłam w domu / okulary potrzebne / do czytania.
-Po zasunięciu rolety / w pokoju zrobiło się ciemniej, / ale pod parapetem / wciąż widać było / cienką smugę światła.
+Po opuszczeniu rolety / w pokoju zrobiło się ciemniej, / ale pod dolną krawędzią rolety / wciąż widać było / cienką smugę światła.
 Od rana w całym domu / czuć zapach / pieczonych jabłek.
 Trudno zgadnąć, / co kryje się / pod tą pokrywką.
 Zosia przykleiła / do pudełka kartkę / z nowym adresem, / bo stary napis / był już nieczytelny.
@@ -3493,13 +3493,13 @@ Duży ptak o długich nogach i czerwonym dziobie. | bocian | boćan, bocjan, boc
 Warzywo o pomarańczowym korzeniu. | marchew | marhew, marchef, marhef
 Posiłek jedzony zaraz po wstaniu. | śniadanie | śniadańe, sniadanie, śńadanie
 Kwiat często spotykany na łąkach z białymi płatkami i żółtym środkiem. | stokrotka | stokrodka, stogrotka, stokrottka
-Nasiona drzewa o charakterystycznej miseczce. | żołędzie | rzołędzie, żołendzie, żołęndzie
+Owoce dębu osadzone w charakterystycznych miseczkach. | żołędzie | rzołędzie, żołendzie, żołęndzie
 Kremowa pasta z ciecierzycy i sezamu. | hummus | chumus, humus, chummus
 Krzak z drobnymi białymi kwiatami o silnym zapachu. | jaśmin | jaszmin, jaźmin, jashmin
 Osłona okna nawijana na wałek. | roleta | rolleda, rolleta, rolletta
 Wielobarwny łuk powstający po deszczu. | tęcza | tencza, tęcża, tęncza
 Gotowany deser z mleka i mąki ziemniaczanej. | budyń | budyn, budyńń, budyńj
-Wąski pas jezdni przy jej krawędzi pozwalający zjechać z głównego pasa ruchu. | pobocze | pobocże, poboczee, pobotcze
+Pas terenu przylegający do jezdni. | pobocze | pobocże, poboczee, pobotcze
 Metalowy element podtrzymujący rower po zaparkowaniu. | podpórka | podpurka, potpurka, podbórka
 Pojazd poruszający się nad wodą na poduszce powietrznej. | poduszkowiec | podóżkowiec, podóśkowiec, poduszkowjec
 Ozdoba na szyję złożona z połączonych ogniw. | łańcuszek | łańcószek, łańcuzek, łancuszek
@@ -3519,12 +3519,12 @@ Brzeg drogi obok jezdni. | pobocze | pobocże, pobotsze, poboczee
 Lekkość i swoboda ruchów. | wdzięk | wdźięk, wdzienk, wdziąk
 Płat tkaniny na drzewcu noszony jako znak. | chorągiew | horągiew, chorongiew, chorągief
 Roztarty śnieg połączony z wodą i ziemią. | breja | breia, breya, brejja
-Mały walec na który nawija się nić. | szpulka | szpólka, szpullka, szpólkka
+Mały walec, na który nawija się nić. | szpulka | szpólka, szpullka, szpólkka
 Napój z owoców gotowanych w wodzie. | kompot | kąpot, kompott, kompod
 Masa małych pęcherzyków powstająca podczas mycia mydłem. | piana | pjana, pijana, pianna
 Miękka torba noszona na plecach. | plecak | plecakk, pleccak, plecag
 Płaskie naczynie do podawania potraw. | półmisek | pułmisek, półmissek, połmisek
-Roślina z jadalnymi łodygami o kwaśnym smaku. | rabarbar | rabarrbar, rabalbar, rambarbar
+Roślina z jadalnymi ogonkami liściowymi o kwaśnym smaku. | rabarbar | rabarrbar, rabalbar, rambarbar
 Jasny proszek otrzymywany ze zmielonego ziarna. | mąka | monka, mąnka, mąkka
 Rodzaj grubego papieru do produkcji pudełek. | tektura | tektóra, tegtura, tekturra
 Warzywo używane jako dodatek do obiadu. | jarzyna | jażyna, jarzinna, jażinna
@@ -3536,13 +3536,13 @@ Biały osad z kryształków lodu na roślinach. | szron | szrąn, szronn, srzon
 Wskaźnik temperatury używany za oknem. | termometr | termommetr, termmometr, termometrr
 Twardy fragment otaczający orzech. | łupina | łópina, łupinna, łupyna
 Lekka płaska łódź napędzana wiosłem o dwóch piórach. | kajak | kajakk, kaiak, kajack
-Zakład w którym wypieka się chleb. | piekarnia | piekarńa, pjekarnia, piegarnia
+Zakład, w którym wypieka się chleb. | piekarnia | piekarńa, pjekarnia, piegarnia
 Urządzenie do bezpiecznego przewożenia dziecka w aucie. | fotelik | fottelik, fotelic, fotellig
 Drobne kawałki szkła po stłuczeniu szklanki. | odłamki | otłamki, odłamci, odłammki
 Urządzenie do pomiaru ciśnienia atmosferycznego. | barometr | barommetr, barometrr, barrometr
-Sprzęty i urządzenia w które zaopatrzono pomieszczenie. | wyposażenie | wyposarzenie, wyposarzeńie, wyposażęnie
-Archiwalny tekst przepisany ze starego dokumentu w kilku egzemplarzach. | odpis | otpis, otpiss, odpiss
-Przytłumiony odgłos suszonych liści pod butem. | szelest | szelesst, szellest, szełest
+Sprzęty i urządzenia, w które zaopatrzono pomieszczenie. | wyposażenie | wyposarzenie, wyposarzeńie, wyposażęnie
+Kopia dokumentu sporządzona przez przepisanie jego treści. | odpis | otpis, otpiss, odpiss
+Przytłumiony odgłos suchych liści pod butem. | szelest | szelesst, szellest, szełest
 Skórzany lub gumowy spód buta. | podeszwa | podesfa, podeszffa, podesffa
 Właściwość pozwalająca określić masę substancji przypadającą na jednostkę objętości. | gęstość | genstość, gęstoźć, gęstosć
 Część koszuli wykładana wokół szyi. | kołnierz | kołnież, kolnierz, kołnieź
@@ -3553,10 +3553,10 @@ Pasmo nici do robienia swetra na drutach. | włóczka | włuczka, włódżka, w�
 Biały ser otrzymywany z mleka przez oddzielenie skrzepu od serwatki. | twaróg | tvaróg, twarug, tfaróg
 Doświadczenie polegające na sprawdzaniu czegoś w praktyce. | próba | pruba, prubba, próppa
 Osoba uprawiająca ogród warzywny i ozdobny. | ogrodnik | ogrotnik, ogrodnig, ogrodńik
-Zgoda wyrażona z zapałem na propozycję. | entuzjazm | entuzjasm, entuziazm, ęntuzjazm
+Silny zapał i ożywienie wywołane czymś, co się komuś podoba. | entuzjazm | entuzjasm, entuziazm, ęntuzjazm
 Substancja do mycia rąk sprzedawana między innymi w kostkach. | mydło | mytło, mydłło, mydlo
 Odcinek łączący dwa punkty okręgu i przechodzący przez środek. | średnica | srednica, średńica, śriednica
-Pasek papieru wkładany do książki żeby zaznaczyć stronę. | zakładka | zakłatka, zakladka, zakładdka
+Pasek papieru wkładany do książki, żeby zaznaczyć stronę. | zakładka | zakłatka, zakladka, zakładdka
 Zebrane i przechowywane dokumenty minionych lat. | archiwum | arhiwum, archiwóm, archiwumm
 Osoba zajmująca się dobieraniem opraw i wykonywaniem okularów. | optyk | obtyk, optykk, optik
 Człowiek obsługujący przyjezdnych w hotelowej recepcji. | recepcjonista | recepcionista, recępcjonista, recepcjoniśta
@@ -3577,7 +3577,7 @@ Płyta otrzymywana z kilku sklejonych cienkich warstw drewna. | sklejka | sklejc
 Przedmiot służący do upiększania wnętrza lub ubrania. | ozdoba | ozdobba, osdoba, ozdoppa
 Wielkie pomieszczenie z rzędami miejsc dla publiczności w teatrze. | widownia | widownja, widownya, widownńa
 Książka do przechowywania i oglądania zdjęć. | album | albóm, alpum, albumm
-Miejsce w którym liść łączy się z łodygą. | nasada | nasadda, nassada, nasaada
+Miejsce, w którym liść łączy się z łodygą. | nasada | nasadda, nassada, nasaada
 Dolna część otworu drzwiowego przy podłodze. | próg | prug, prók, prógg
 Przyrząd do odmierzania czasu przepływem piasku. | klepsydra | klepsidra, klepzydra, klepsydrra
 Pojemnik na ziemię służący do uprawy roślin w domu. | doniczka | dońiczka, donicżka, donićka
@@ -3589,14 +3589,14 @@ Krótko przycięty pas trawy przy wejściu do domu. | trawnik | trafnik, trawwni
 Bardzo drobne opady w postaci kropel wody. | mżawka | mrzawka, mżafka, mżaffka
 Siatkowa osłona okna lub łóżka chroniąca przed owadami. | moskitiera | moskittiera, moskitjera, moskitijera
 Własnoręcznie zapisane nazwisko pod dokumentem. | podpis | potpis, podpiss, podpiz
-Odwrócenie strony książki na drugą stronę. | przewrócenie | przewrucenie, pszewrócenie, przewrócennie
+Przeniesienie kartki książki z jednej strony na drugą podczas czytania. | przewrócenie | przewrucenie, pszewrócenie, przewrócennie
 Sypki związek mineralny używany do odlewania figur. | gips | gipps, gibbs, gibs
 Niewielka przerwa między przylegającymi częściami podłogi. | szczelina | szczelinna, szcżelina, szcelina
 Spotkanie przy muzyce i głośnych rozmowach w gronie znajomych. | przyjęcie | pszyjęcie, przyjencie, przyjęćie
-Rozłożyste drzewo którego owocami są żołędzie. | dąb | domb, dąp, dąmb
-Ciasto w kształcie zaokrąglonych muszelek. | magdalenka | makdalenka, magdalęka, magdalenkka
+Rozłożyste drzewo, którego owocami są żołędzie. | dąb | domb, dąp, dąmb
+Małe francuskie ciastko w kształcie muszelki. | magdalenka | makdalenka, magdalęka, magdalenkka
 Wystająca część czapki osłaniająca oczy przed słońcem. | daszek | daszeg, daszekk, daszegk
-Płaska długa płytka do sprawdzania czy półka nie opada. | poziomica | poziommica, pozjomica, poziomitsa
+Przyrząd z pęcherzykiem powietrza do sprawdzania, czy powierzchnia jest pozioma. | poziomica | poziommica, pozjomica, poziomitsa
 ''',
   'sprint': r'''
 # W czwartek przed pracą Ania oddała do biblioteki atlas ptaków. Na weekend wypożyczyła poradnik o uprawie ziół.

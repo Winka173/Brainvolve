@@ -1,7 +1,7 @@
 Für den Tee goss ich kochendes Wasser in die ___. | Tasse | Schublade, Socke, Brotdose
 Beim Backen las ich die Zutaten im ___ nach. | Rezept | Fahrplan, Mietvertrag, Wörterbuch
 Gegen das Anbrennen am Topfboden muss man die Suppe regelmäßig ___. | umrühren | einfrieren, sieben, abwiegen
-Die Banane hatte schon braune Flecken auf der Schale. Das Fruchtfleisch roch frisch und war noch ___. | essbar | gefroren, verschimmelt, verbrannt
+Die Banane hatte schon braune Flecken auf der Schale. Das Fruchtfleisch roch frisch und war noch ___. | essbar | verdorben, verschimmelt, verbrannt
 Die Waage zeigte für das Mehl genau ein ___ an. | Kilo | Meter, Liter, Grad
 Bei 180 Grad ließ ich den Kuchenteig im Ofen ___. | backen | auftauen, quellen, abkühlen
 Aus dem harten Brot wollte ich feine Brösel machen und musste es dafür ___. | reiben | schälen, häuten, entkernen
@@ -18,7 +18,7 @@ Für den Umstieg blieb kaum Zeit und wir liefen zum nächsten ___. | Bahnsteig |
 Das Navi meldete eine gesperrte Straße und zeigte eine ___ über das Nachbardorf an. | Umleitung | Sackgasse, Parklücke, Einfahrt
 Vor dem Rückwärtsfahren prüfte sie im ___ den Bereich hinter dem Auto. | Rückspiegel | Tankdeckel, Fußraum, Schalthebel
 Über den Zebrastreifen konnten die beiden die Straße gefahrlos ___. | überqueren | vermessen, pflastern, sperren
-Die Wäsche hing zum Trocknen auf der ___. | Leine | Spule, Rolle, Kette
+Die Wäsche hing zum Trocknen auf der ___. | Leine | Spule, Rolle, Nadel
 Ich drehte den ___ zu und das Wasser hörte auf zu laufen. | Hahn | Abfluss, Brausekopf, Wassereimer
 Der Schlüssel drehte sich im ___ und die Tür sprang auf. | Schloss | Griff, Scharnier, Rahmen
 Ich verteilte die weiße Farbe mit einer ___ gleichmäßig auf der Zimmerdecke. | Farbrolle | Fußmatte, Gießkanne, Schöpfkelle
@@ -48,7 +48,7 @@ Im Laden standen die Preise auf kleinen ___ direkt unter der Ware. | Schildern |
 Ich bezahlte am Automaten. Er druckte eine neue Fahrkarte und gab sie unten ___. | aus | zu, nach, ein
 Die Verkäuferin wog die Kartoffeln ab und ___ anschließend den Preis. | berechnete | belieferte, beantwortete, bereiste
 Das Paket war zu groß für den Briefschlitz. Ich musste es stattdessen am Schalter ___. | abgeben | einwerfen, falten, bügeln
-Der Besuch fiel aus. Im Kalender strich ich den ___ Termin durch. | abgesagten | bestätigten, dringenden, nachgeholten
+Der Besuch wurde abgesagt. Im Kalender strich ich den ___ Termin durch. | ausgefallenen | nachgeholten, verlegten, wahrgenommenen
 Die ___ hielt die losen Blätter zusammen und ließ sich wieder abziehen. | Büroklammer | Kreide, Lupe, Wasserwaage
 Am Ende des Gesprächs legte sie den Hörer ___. | auf | um, an, vor
 Für spätere Änderungen sollte man eine bearbeitbare Version der Datei ___. | speichern | löschen, schreddern, wegwerfen
@@ -72,7 +72,7 @@ Die Gitarre klang zu tief und sie musste ihre Saiten neu ___. | stimmen | pflege
 Hinten im Saal war die letzte Strophe kaum zu hören. Der Chor sang besonders ___. | leise | laut, kräftig, lautstark
 Das Zeichen auf dem Notenblatt steht für eine ___. An dieser Stelle erklingt kein Ton. | Pause | Melodie, Wiederholung, Betonung
 Am ___ spielte sie mit der linken Hand tiefe Töne und mit der rechten Hand die Melodie. | Klavier | Cello, Schlagzeug, Notenpult
-Im Kino wurde der Saal dunkel und auf der Leinwand begann der ___. | Film | Vorhang, Sitzplatz, Kartenverkauf
+Im Kino wurde das Licht gedimmt und der ___ begann. | Film | Vorhang, Sitzplatz, Kartenverkauf
 Für die Ausstellung hängte sie ihre gerahmten Drucke auf Augenhöhe an die ___. | Wand | Deckenlampe, Fußleiste, Zimmerdecke
 Die Keramikerin formte aus feuchtem ___ eine Schale. | Ton | Marmor, Glas, Eisen
 Ein Blick durchs Fernglas ließ die Vögel auf dem fernen Dach viel näher ___. | erscheinen | verschwinden, entkommen, einschlafen
@@ -89,7 +89,7 @@ Das Regal kam in Einzelteilen an. Sie schraubte alle Bretter zusammen und hat es
 Ich gab ihm mein Wort und hielt mein ___ ein. | Versprechen | Geständnis, Gerücht, Bedenken
 Nach dem Streit redeten wir in Ruhe miteinander. Wir gaben uns die Hand und ___ uns wieder. | vertrugen | verirrten, versteckten, verspäteten
 Ein kleiner ___ im Fahrradreifen ließ langsam Luft entweichen. | Riss | Fleck, Aufdruck, Farbton
-Bei leerem Akku blieb das Display des Geräts ___. | schwarz | beleuchtet, eingeschaltet, weiß
+Der Akku war leer und das Display leuchtete nicht mehr. Es blieb ___. | schwarz | beleuchtet, eingeschaltet, hinterleuchtet
 Das Fernglas beschlug beim Wechsel aus der Kälte in die warme Wohnung. Feuchtigkeit setzte sich auf den ___ ab. | Linsen | Tasten, Pedalen, Steckern
 Für Licht bei einem Stromausfall legte ich eine batteriebetriebene ___ bereit. | Taschenlampe | Gabel, Sanduhr, Fahrradklingel
 Das heiße Bügeleisen glättete die ___ im Hemd. | Falten | Knöpfe, Manschetten, Knopflöcher

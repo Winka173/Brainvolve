@@ -14,7 +14,7 @@ Waktu dalam sehari: dinihari, pagi, tengah hari, senja
 Ahli keluarga terdekat: bapa, ibu, abang, kakak
 
 Benda untuk mengelap: tuala, kain buruk, kain lap, tisu lembap
-Peralatan sukan raket: raket, kok badminton, bola tenis, tali raket
+Peralatan sukan raket: raket, bulu tangkis, bola tenis, tali raket
 Rasa asas makanan: manis, masin, masam, pahit
 Kerja menghasilkan makanan: cef, tukang roti, pembuat kek, pembuat kuih
 
@@ -50,18 +50,18 @@ Tanaman berumbi: ubi kayu, ubi keledek, keladi, sengkuang
 
 Bahagian dalam mulut: lidah, gusi, lelangit, gigi
 Alat membuka bungkusan: pembuka tin, pembuka botol, penarik gabus, pembuka surat
-Corak pada kain: polka dot, petak, jalur, paisli
+Corak pada kain: bintik polka, petak, jalur, paisli
 Bekas untuk kiriman pos: sampul pos, tiub pos, kotak kiriman, beg kurier
 
 Alat untuk menggaul bahan: spatula, sudip kayu, pemukul telur, pengadun
 Tempat menunggu kenderaan: perhentian, stesen, jeti, terminal
-Pokok hiasan berdaun corak: keladi hiasan, pokok puding, lidah jin, fitonia
+Pokok hiasan berdaun bercorak: keladi hiasan, pokok puding, lidah jin, fitonia
 Gelaran mengikut turutan adik-beradik: along, angah, alang, busu
 
 Bahagian sehelai baju: kolar, lengan, manset, kelepet
 Unggas di reban: ayam, puyuh, ayam belanda, ayam mutiara
 Alatan di bengkel: tukul, sepana, playar, ragum
-Benda pengikat rambut: getah rambut, cekak rambut, klip rambut, reben rambut
+Aksesori rambut: getah rambut, cekak rambut, klip rambut, reben rambut
 
 Operasi asas matematik: tambah, tolak, darab, bahagi
 Bentuk muka bumi: lembah, dataran, bukit, gaung
@@ -109,7 +109,7 @@ Barang untuk menyulam: benang sulam, jarum sulam, pemidang, kain sulam
 Gaya rambut biasa: tocang, sanggul, potongan bob, belah tepi
 
 Tanaman di kebun sayur: sawi, kangkung, kailan, bayam
-Dokumen urusan pekerjaan: resume, surat tawaran, surat cuti, slip gaji
+Dokumen urusan pekerjaan: resume, surat tawaran, borang cuti, slip gaji
 Barang dalam beg mandi: syampu, sabun, ubat gigi, berus gigi
 Kesan hujan pada permukaan: lopak air, jalan basah, kaca bertitis, rumput basah
 
@@ -171,12 +171,12 @@ Komponen pada laci: pemegang laci, rel laci, panel depan, alas laci
 Hidangan berkuah untuk sarapan: soto, mi sup, lontong, laksa
 Alat latihan muzik: metronom, penala, dirian not, buku not
 Barang pelindung daripada mentari: topi lebar, krim suria, payung suria, cermin gelap
-Penanda waktu di sekolah: loceng rehat, waktu balik, waktu masuk, waktu kelas
+Waktu dalam jadual sekolah: waktu rehat, waktu balik, waktu masuk, waktu kelas
 
 Bahagian tangan manusia: ibu jari, buku jari, tapak tangan, pergelangan
 Hiasan untuk bungkusan hadiah: reben, roset, pelekat hiasan, tali rafia
 Petugas di hotel: penyambut tamu, pembantu bilik, pembawa beg, pengurus hotel
-Tanaman untuk minuman: teh, kopi, koko, roselle
+Tanaman untuk minuman: teh, kopi, koko, rosel
 
 Sukan di gelanggang: skuasy, badminton, tenis, sepak takraw
 Sarapan ringkas di rumah: bijirin, oat segera, roti bakar, telur mata
@@ -214,7 +214,7 @@ Anggota untuk melangkah: paha, lutut, betis, buku lali
 Petugas di kedai: jurujual, juruwang, penyelia, jurupromosi
 
 Barang menggilap kasut: pengilat kasut, berus kasut, kain pengilat, span kasut
-Kaedah memasak dengan air: merebus, mengukus, mereneh, mencelur
+Kaedah memasak dengan air atau wap: merebus, mengukus, mereneh, mencelur
 Kenderaan darat beroda dua: motosikal, skuter, basikal, moped
 Buah kering untuk snek: kismis, kurma, prun, aprikot kering
 
@@ -246,7 +246,7 @@ Burung biasa di bandar: merpati, pipit, gagak, tiong
 Bekas makanan untuk berkelah: bekas sandwic, pinggan kertas, cawan plastik, kotak bekal
 Perincian jahitan pada pakaian: kelim, lisu pemadan, lubang butang, jahitan tepi
 Bahagian pada pokok pisang: jantung pisang, pelepah, umbut, tandan
-Istilah skor dalam sukan: seri, mata, jaringan, set
+Istilah keputusan atau pemarkahan dalam sukan: seri, mata, jaringan, set
 
 Bentuk permukaan bumi: tanjung, teluk, pulau, semenanjung
 Peralatan penyediaan kopi: turas kopi, pengisar kopi, teko kopi, cerek muncung
@@ -274,7 +274,7 @@ Dokumen untuk perjalanan: pasport, visa, pas berlepas, tiket tren
 Jenis lampu di rumah: lampu meja, lampu tidur, lampu siling, lampu dinding
 
 Makanan dicicah kuah kacang: sate, ketupat, nasi impit, cucur udang
-Cara menjaga kuku: potong kuku, kikir kuku, gilap kuku, bersih kuku
+Cara menjaga kuku: potong kuku, kikir kuku, gilap kuku, bersihkan kuku
 Peralatan bola tampar: bola tampar, jaring, tiang jaring, antena jaring
 Bahagian luar kereta: bampar, bonet, gril, cermin sisi
 
@@ -294,7 +294,7 @@ Bahan pembalut makanan: daun pisang, kertas minyak, kerajang, plastik lekap
 Bunyi haiwan peliharaan: ngeong, salakan, kicauan, dengkuran
 
 Jenis kerepek pasar: kerepek ubi, kerepek bawang, kerepek keladi, kerepek tempe
-Alat untuk menyatukan dokumen: kokot, pengikat fail, klip kertas, klip binder
+Alat untuk menyatukan dokumen: kokot, pengikat fail, klip kertas, klip lipat
 Haiwan penggali tanah: cacing tanah, anjing tanah, landak, tenggiling
 Bahagian utama payung: jejari, batang payung, pemegang, kanopi
 
@@ -386,7 +386,7 @@ Jenis cuti pekerja: cuti tahunan, cuti sakit, cuti kecemasan, cuti belajar
 Benda untuk mengelap: kain lap, tisu dapur, span lembap, kain kapas
 Hidangan berasaskan pulut: lemang, pulut panggang, seri muka, wajik
 Kelengkapan bersama telefon: fon telinga, pengecas, kabel data, sarung telefon
-Unit berat dan jisim: gram, kilogram, auns, paun
+Unit jisim: gram, kilogram, auns, paun
 
 Kata yang meniru bunyi: tik-tok, kokok, dentum, ciap-ciap
 Barang untuk memanggang: ketuhar, dulang bakar, rak ketuhar, sarung ketuhar
@@ -430,7 +430,7 @@ Kata tentang tanah tinggi: puncak, cerun, lereng, rabung
 
 Kad dalam dompet: kad pengenalan, kad bank, kad pelajar, kad keahlian
 Bahagian pada beg: pemegang, poket, tali galas, zip
-Bahan hiasan taman: batu hiasan, lampu taman, patung taman, air pancut
+Hiasan taman: batu hiasan, lampu taman, patung taman, air pancut
 Pekerjaan dalam kesihatan: doktor gigi, ahli farmasi, jururawat, pakar diet
 
 Pekerjaan dengan kenderaan: pemandu bas, juruterbang, kapten feri, pemandu teksi
@@ -470,7 +470,7 @@ Tempat berjalan santai: taman tasik, laluan pesisir, persiaran, taman botani
 
 Perisa aiskrim biasa: vanila, coklat, strawberi, pudina
 Haiwan moluska: sotong, siput, tiram, kupang
-Alatan pembentangan di pejabat: projektor, papan putih, skrin tayang, pen penanda
+Alatan pembentangan di pejabat: projektor, papan putih, skrin tayangan, pen penanda
 Penjagaan pokok dalam pasu: tukar pasu, gembur tanah, siram pokok, buang daun tua
 
 Jenis penutup tingkap: langsir, bidai kayu, bidai gulung, tirai renda
@@ -628,7 +628,7 @@ Produk dibuat daripada kayu: penyepit kayu, papan potong, senduk kayu, bingkai k
 Sayuran jenis akar: lobak merah, sengkuang, bit, lobak putih
 Bahagian gelanggang badminton: jaring, garisan servis, tiang jaring, petak servis
 
-Alat di bengkel jahit: patung jahit, roda surih, mesin jahit, seterika
+Kelengkapan di bengkel jahit: patung jahit, roda surih, mesin jahit, seterika
 Haiwan dibela untuk telurnya: ayam, itik, puyuh, angsa
 Nama buah beri: raspberi, strawberi, beri biru, mulberi
 Peralatan mengurut badan: kerusi urut, bola urut, penggelek urut, pad urut
@@ -804,7 +804,7 @@ Tanda pada papan cuaca: ikon matahari, ikon awan, ikon hujan, ikon petir
 Kedudukan ketika tidur: telentang, mengiring, meniarap, meringkuk
 
 Alat di bilik rawatan: stetoskop, termometer, pita ukur, penimbang
-Perisa minuman masam: asam boi, lemon, limau kasturi, roselle
+Bahan minuman yang memberi rasa masam: asam boi, lemon, limau kasturi, rosel
 Cara berjalan yang berbeza: berjengket, terhincut, terhuyung, berlenggang
 Tempat membeli bunga: pasar bunga, kedai bunga, nurseri, gerai bunga
 
@@ -819,7 +819,7 @@ Benda di papan kenyataan: poster, notis, jadual, risalah
 Kelengkapan pada lengan: pelindung siku, sarung lengan, gelang sukan, lilitan kapten
 
 Hidangan mi berkuah tempatan: mi kari, mi rebus, laksa utara, soto mi
-Aksesori untuk mengemaskan rambut: cekak, klip rambut, getah rambut, pin rambut
+Aksesori untuk mengemaskan rambut: cekak rambut, klip rambut, getah rambut, pin rambut
 Mainan untuk aktiviti air: baldi mainan, bot mainan, itik getah, roda air
 Pengangkutan untuk mengangkut hasil kebun: lori kebun, pikap, treler kebun, kereta sorong
 
@@ -895,7 +895,7 @@ Tempat mengisi masa lapang: taman, pawagam, galeri, gelanggang
 
 Perkara dicatat dalam resipi: sukatan, bahan, suhu ketuhar, masa memasak
 Kelengkapan keselamatan ketika berbasikal: topi keledar, lampu hadapan, loceng basikal, pemantul
-Jenis kayu pertukangan: jati, cengal, meranti, nyatoh
+Jenis kayu pertukangan: jati, cengal, meranti, nyatuh
 Unsur dalam muzik: irama, melodi, harmoni, nada
 
 Posisi badan ketika berehat: berbaring, menyandar, bersila, menelentang
@@ -934,7 +934,7 @@ Gas nadir: argon, neon, helium, kripton
 Kuih dibungkus daun: lepat pisang, tepung bungkus, nagasari, pulut inti
 
 Permainan guna papan: congkak, catur, dam, karom
-Cara bergerak di udara: melayang, terbang, menggelungsur, meluncur
+Cara bergerak di udara: melayang, terbang, menjunam, berlegar-legar
 Huruf vokal tunggal: a, e, i, u
 Sayur daripada akar: lobak merah, lobak putih, bit, sengkuang
 
@@ -951,10 +951,10 @@ Cara bergerak orang ramai: berarak, berbaris, beriringan, berduyun
 Teknik membentuk tembikar: teknik picit, teknik pilin, teknik keping, teknik putar
 Bunyi bahan rapuh patah: kertak, keretak, krek, keretup
 Kata berawalan di: disapu, dibasuh, dijemur, dikemas
-Planet gergasi suria: Musytari, Zuhal, Uranus, Neptun
+Planet gergasi dalam Sistem Suria: Musytari, Zuhal, Uranus, Neptun
 
 Bahagian pada basikal: pedal, rantai, hendal, pelana
-Kuih digoreng rangup: kuih siput, karipap, kuih tiram, cucur udang
+Kudapan yang digoreng hingga rangup: kuih siput, kerepek pisang, kuih tiram, rempeyek
 Kata bermula ca: cawan, cahaya, cacing, cabang
 Kata bermula ce: ceri, cerek, cekap, cepat
 
@@ -969,7 +969,7 @@ Bahan pengisi kusyen: span, sabut, kapas, lateks
 Gerak diulang berkali-kali: berulang-alik, berputar-putar, berkitar, mundar-mandir
 
 Gerakan secara berpusing: berputar, berpilin, berpusar, berligar
-Warna bernama buah: jingga, pic, zaitun, plum
+Warna yang dinamakan sempena buah: jingga, warna pic, hijau zaitun, merah ceri
 Alat menanda ukuran: pembaris, pita ukur, sesiku L, jangka tolok
 Ibu negeri utara: Kangar, Alor Setar, George Town, Ipoh
 
@@ -998,7 +998,7 @@ Bentuk dengan sudut: segi tiga, rombus, trapezium, oktagon
 Objek di angkasa: asteroid, komet, nebula, galaksi
 Jenis jus buah: jus mangga, jus epal, jus oren, jus nanas
 
-Perkakasan pada daun pintu: selak, kunci, engsel, palang
+Perkakasan pada pintu: selak, kunci, engsel, palang
 Alat muzik bertali petik: gambus, ukulele, mandolin, harpa
 Bentuk tinggalan tulisan: manuskrip, prasasti, catatan, surat lama
 Kata bermula ra: rakit, raga, rajin, rakan
@@ -1041,7 +1041,7 @@ Perasaan apabila keliru: bingung, buntu, keliru, terpinga-pinga
 Kata berakhir ut: rabut, karut, larut, serut
 Benda seakan bentuk kon: corong, skitel, kon aiskrim, topi pesta
 Hidangan berkuah santan: lodeh, gulai lemak, laksa lemak, opor ayam
-Alat mengikat bungkusan: tali rafia, pita pelekat, gelang getah, dawai ikat
+Bahan untuk mengikat atau mengedap bungkusan: tali rafia, pita pelekat, gelang getah, dawai ikat
 
 Bahagian dalam piano: dawai piano, tukul piano, peredam, papan gema
 Sifat kain selepas dicuci: bersih, lembap, renyuk, harum
@@ -1074,9 +1074,9 @@ Sifat suara kedengaran: garau, serak, nyaring, sengau
 Istilah dalam pecahan: pengangka, penyebut, palang pecahan, pecahan wajar
 
 Kata bermula ke: kelapa, kerusi, kedai, ketam
-Alat menyukat di dapur: cawan sukat, sudu sukat, penimbang, jag sukat
+Alat menyukat di dapur: cawan penyukat, sudu penyukat, penimbang, jag penyukat
 Kerpasan dari langit: gerimis, salji, hujan batu, hujan beku
-Motif hiasan geometri: chevron, jalur, grid, zigzag
+Motif hiasan geometri: jalur V, jalur selari, kekisi, garis zigzag
 
 Hidangan berasaskan ikan: keropok lekor, otak-otak, pais ikan, sata
 Posisi kaki sewaktu duduk: bersila, bersimpuh, berlunjur, bersilang kaki
@@ -1098,9 +1098,9 @@ Kata berakhir it: bukit, langit, sakit, sempit
 Pekan di Pahang: Bentong, Raub, Temerloh, Jerantut
 Haiwan jenis amfibia: katak, kodok, salamander, sesilia
 
-Bentuk garisan lukisan: lurus, beralun, melengkung, putus-putus
+Jenis garisan dalam lukisan: lurus, beralun, melengkung, putus-putus
 Kuih manis berinti: onde-onde, kuih koci, ketayap, badak berendam
-Alat berkait jam: pendulum, spring jam, gear jam, jarum jam
+Bahagian pada jam mekanik: bandul, pegas jam, gear jam, jarum jam
 Kata berakhir iku: siku, liku, bersiku, berliku
 
 Bahan untuk mewarna: krayon, pensel warna, cat poster, pen penanda
@@ -1123,7 +1123,7 @@ Proses perubahan jirim: peleburan, pembekuan, pemeluwapan, penyejatan
 Juadah sarapan Malaysia: roti canai, lontong, mi goreng, tosai
 Kata berakhir ah: mudah, indah, rendah, ramah
 
-Bentuk gubahan muzik: rondo, sonata, variasi, fug
+Bentuk gubahan muzik: rondo, sonata, variasi, fuga
 Benda geometri rata: bulatan, segi lima, rombus, bujur
 Kata dengan awalan pasca: pascabayar, pascatuai, pascaujian, pascasiswazah
 Bekas air tradisional: kendi, buyung, labu sayong, tempayan
@@ -1146,9 +1146,9 @@ Bahan anyaman tradisional: bilah buluh, rotan, mengkuang, daun pandan
 Makanan Sarawak terkenal: mi kolok, kek lapis, umai, manok pansoh
 Alat kerja tukang emas: kikir halus, angkup, tolok cincin, penimbang mini
 Kata bermula sa: sabun, sayang, sayur, sabar
-Kata kerja percikan air: menitis, merintik, memercik, merenjis
+Kata kerja berkaitan air yang tersebar: memercik, merenjis, menyembur, menyimbah
 
-Bunyi gulungan gendang: dentum, gedebuk, degap, dentam
+Bunyi hentakan yang kuat: dentum, gedebuk, gedebum, dentam
 Kata bermula bi: bibir, biji, bimbang, bintang
 Jenis gear utama: gear taji, gear heliks, gear kon, gear cacing
 Bahan pilihan untuk ukiran: kayu jati, batu kapur, sabun buku, lilin keras
@@ -1176,7 +1176,7 @@ Nyanyian mengikut bilangan: solo, duet, trio, kuartet
 Gerak ke tepi: menyisih, mengelak, menganjak, mengalih
 Alat ditiup dengan bibir: trombon, tuba, kornet, hon Perancis
 Bandar di Kelantan: Kota Bharu, Tanah Merah, Tumpat, Pasir Mas
-Nama logam berkilat: emas, perak, tembaga, gangsa
+Logam tulen yang berkilat: emas, perak, tembaga, platinum
 
 Bahan penebat elektrik: getah, mika, bakelit, porselin
 Teknik vokal nyanyian: falseto, yodel, vibrato, staccato
@@ -1205,7 +1205,7 @@ Kata berakhir asan: balasan, ulasan, alasan, bahasan
 
 Unit ukuran tenaga: joule, kalori, kilojoule, kilokalori
 Kata bermula ge: gelang, gelas, gerai, gerimis
-Gerak menggelinding di tanah: bergolek, berguling, mengguling, menggolek
+Kata kerja berkaitan gerakan bergolek: bergolek, berguling, menggulingkan, menggolekkan
 Kuih manis Kelantan: akok, jala mas, tahi itik, buah tanjung
 
 Kemasan pelindung kayu: lakuer, varnis, kemasan lilin, minyak kayu
@@ -1213,9 +1213,9 @@ Bahagian ruang persembahan: pentas, bilik salin, ruang penonton, sayap pentas
 Alat bantu mengangkat: pengumpil, takal, bicu, kren
 Kata bermula mu: muka, mulut, mudah, murah
 
-Peralatan pakaian lama: mesin jahit, gelendong, bidal, jarum tangan
+Alatan jahitan tradisional: jarum jahit, gelendong, bidal, gunting jahit
 Kata berakhir kata: kata, berkata, sekata, berkata-kata
-Bunyi nada logam: ting, tong, tang, teng
+Bunyi dentingan logam: ting, denting, gemerincing, kelentang
 Sumber serat tumbuhan: kapas, rami, jut, sisal
 
 Serangga yang bersayap: rama-rama, pepatung, belalang, kumbang
@@ -1300,7 +1300,7 @@ Pelarut atau penipis cat: air, turpentin, spirit mineral, tiner
 
 Seni kemasan dinding: mural, mozek, stensil, fresko
 Pulau sekitar Singapura: Sentosa, Pulau Ubin, Pulau Tekong, Pulau Semakau
-Unit berat metrik: miligram, gram, kilogram, tan
+Unit jisim metrik: miligram, gram, kilogram, tan
 Kata bermula ja: jagung, jahit, jarum, jambatan
 
 Jenis lukisan wajah: potret diri, profil, karikatur, siluet
@@ -1316,7 +1316,7 @@ Kata berakhir at: rapat, pekat, dekat, ketat
 Jenis artifak seramik: pasu, kendi, mangkuk, tempayan
 Kata berakhir aman: taman, zaman, laman, nyaman
 Nombor berakhir belas: sebelas, dua belas, tiga belas, empat belas
-Bunyi daripada enjin: mengaum, menderum, mendengung, berdesing
+Bunyi daripada enjin: auman, deruman, dengungan, desingan
 
 Kata rasa gembira: senang hati, suka hati, riang ria, berbesar hati
 Kegunaan logam timah: saduran tin, pateri lembut, aloi piuter, aloi gangsa
@@ -1331,11 +1331,11 @@ Nama pulau Thailand: Phuket, Ko Samui, Ko Lanta, Ko Chang
 Kata bermula mo: motor, mohon, modal, moden
 Bentuk berhujung tajam: bintang, anak panah, belah ketupat, segi tiga
 Sukan menggunakan kaki: sepak takraw, futsal, bola sepak, lumba lari
-Alatan origami asas: kertas warna, alas lipat, tulang lipat, klip kecil
+Keperluan untuk origami: kertas lipat, alas lipat, alat pelipat, rajah lipatan
 
 Bahagian gitar elektrik: tombol nada, soket kabel, pikap, suis pikap
 Motif batik berunsur bunga: bunga raya, bunga orkid, bunga kenanga, bunga melur
-Kata berakhir em: item, modem, sistem, stem
+Kata berakhir em: item, modem, sistem, teorem
 Gerak mengelilingi objek: mengitari, meronda, mengelilingi, mengorbit
 
 Kata berakhir ring: kering, piring, garing, jaring
@@ -1388,7 +1388,7 @@ Kata berakhir am: malam, garam, hitam, kolam
 Pekan di Pahang: Gambang, Kuala Lipis, Mentakab, Benta
 Aksesori pemain biola: busur, damar, alas bahu, alas dagu
 
-Bahagian pada mata: iris, pupil, kornea, retina
+Bahagian pada mata: iris, anak mata, kornea, retina
 Bahan untuk batik: lilin batik, pewarna, kain putih, damar
 Kata berakhir un: sabun, daun, tahun, kebun
 Gerak mulut berkomunikasi: tersenyum, bersiul, berbisik, berdeham
@@ -1403,7 +1403,7 @@ Alat menanda kayu: tolok tanda, sesiku, pensel tukang, kapur garis
 Kuih dengan kaedah kukus: pau, apam, putu piring, kuih lapis
 Kata bermula ja: jala, jarak, jagung, jahit
 
-Alat melihat objek jauh: binokular, teleskop, monokular, teodolit
+Alat optik untuk melihat objek jauh: binokular, teleskop, monokular, teropong bidik
 Tepian tempat berair: tebing, pesisir, pantai, gigi air
 Kata bermula ter: termos, teratai, terung, teres
 Bandar di Sumatera: Medan, Padang, Palembang, Pekanbaru
@@ -1448,19 +1448,19 @@ Tarian masyarakat Malaysia: ngajat, sumazau, sewang, joget
 Kata berakhir aji: kaji, gaji, saji, bergaji
 Fenomena cahaya siang: pelangi, halo suria, fatamorgana, bayang
 
-Buah kulit berduri: nanas, durian, sirsak, salak
-Kata berawalan ma: matahari, makanan, majalah, mangkuk
-Bahan fotografi awal: plat kaca, plat kering, plat basah, filem gulung
+Buah berkulit berduri: durian, durian belanda, salak, buah berangan
+Kata bermula ma: matahari, makanan, majalah, mangkuk
+Medium rakaman fotografi awal: plat perak, plat kaca, plat ferotip, filem gulung
 Gas berunsur karbon: metana, etana, propana, butana
 
 Bahan lapisan jalan: tar, asfalt, konkrit, batu turap
-Bahagian pembuat wau: rangka buluh, benang teraju, ekor wau, busur dengung
+Bahagian wau: rangka buluh, benang teraju, ekor wau, busur dengung
 Huruf tanpa garis lengkung: A, K, M, Z
 Kata berakhir arung: sarung, karung, warung, harung
 
-Kegunaan tali awal: mengikat, menambat, menarik, menggantung
+Kegunaan tali: mengikat, menambat, menarik, menggantung
 Kata berakhir aris: garis, waris, laris, baris
-Bentuk permukaan lensa: cembung, cekung, rata, melengkung
+Bentuk permukaan kanta: dwicembung, dwicekung, rata-cembung, rata-cekung
 Bunyi burung tanpa kata: ciap, kicau, decit, kuak
 
 Istilah arah di kapal: haluan, buritan, sisi kiri, sisi kanan
@@ -1486,7 +1486,7 @@ Jenis bantal berlainan isi: bantal kekabu, bantal kapas, bantal bulu, bantal spa
 Kata bermula sa: sabut, salur, sabak, sarung
 Istilah sebuah perjanjian: muafakat, sepakat, persetujuan, kata putus
 Alat untuk mengetuk: tukul kuku, penukul getah, tukul besi, tukul kayu
-Bahan tuangan arca: plaster, damar resin, simen, lilin
+Bahan tuangan arca: plaster, resin, simen, lilin
 
 Sungai di Sarawak: Rajang, Baram, Lupar, Limbang
 Jenis peralatan kaca: bikar, silinder sukat, botol reagen, tabung uji
@@ -1495,7 +1495,7 @@ Nasi berperisa tempatan: nasi kerabu, nasi dagang, nasi ulam, nasi lemak
 
 Kata berakhir ap: atap, asap, lelap, tahap
 Alat memahat arca: pahat rata, pahat lengkung, tukul kayu, kikir batu
-Bahagian pada bunga: kelopak, sepal, stamen, putik
+Bahagian pada bunga: kelopak, ranggi, benang sari, putik
 Bunyi air deras: deruan, gemuruh, desiran, deburan
 
 Kata kerja mengangkat: menjulang, menatang, mengangkat, mendukung
@@ -1511,7 +1511,7 @@ Alat untuk mengetatkan nat: sepana, kunci soket, sepana laras, kunci gelang
 Kata berakhir is: manis, nipis, tulis, garis
 Sungai di Semenanjung: Pahang, Perak, Muda, Bernam
 Jenis kayu tukangan: jati, meranti, cengal, nyatuh
-Simbol dalam muzik: klef, tanda rehat, garis bar, tanda ulangan
+Simbol dalam muzik: klef, tanda rehat, tanda palang, tanda ulangan
 
 Hidangan bersambal tempatan: sambal sotong, sambal udang, sambal petai, sambal tempe
 Kata berakhir ular: ular, menular, tertular, popular
@@ -1555,7 +1555,7 @@ Bahan buat tingkap: kaca, aluminium, kayu, keluli
 
 Gerak turun naik: melantun, mengangguk, melompat, menghenjut
 Bunga wangi halaman: melur, kenanga, cempaka, kemboja
-Bunyi angin perlahan: desau, desir, susur angin, deru angin
+Bunyi tiupan angin: desau, desir, siulan, deru
 Kata berakhir arap: harap, garap, sarap, mengharap
 
 Kategori lukisan seni: potret, landskap, alam benda, abstrak
@@ -1564,7 +1564,7 @@ Haiwan bertelur di air: katak, ikan keli, sotong, obor-obor
 Alat untuk membentuk tembikar: roda tembikar, dawai potong, span basah, rusuk kayu
 
 Pereka karya visual: pelukis, pengarca, jurufoto, pelakar
-Mimik ketika tertawa: tersenyum, tersengih, terkekeh, terbahak
+Reaksi ketika terhibur: tersenyum, tersengih, terkekeh, terbahak-bahak
 Benda yang mengembang: belon, doh roti, span basah, tilam angin
 Kata berakhir udah: sudah, mudah, ludah, sesudah
 
@@ -1578,13 +1578,13 @@ Gerak menuju ke atas: mendaki, memanjat, menaik, menanjak
 Tumbuhan kawasan bakau: api-api, perepat, nipah, tumu
 Alat muzik ditiup: suling, serunai, rekoder, harmonika
 
-Hiasan kertas sambutan: riben kertas, roset kertas, jalur kertas, konfeti
+Hiasan kertas untuk sambutan: reben kertas, roset kertas, jalur kertas, konfeti
 Kuih guna tepung pulut: kuih bom, puteri mandi, buah melaka, kuih koci
 Kata bermula lu: lulur, lutut, lupa, lubang
 Kata berkait kesal: sesal, terkilan, menyesal, kesalan
 
 Kata berakhir anda: anda, tanda, randa, ganda
-Alat ukur permukaan rata: aras buih, pembaris lurus, sesiku, tali ladung
+Alat memeriksa kedudukan atau jajaran: aras buih, pembaris lurus, sesiku, tali ladung
 Bentuk seperti tiub: straw, paip, seruling, hos
 Perasaan apabila malu: segan, malu, tersipu, serba salah
 
@@ -1604,8 +1604,8 @@ Bahagian mesin taip: tuil balik, reben dakwat, kekunci, penggelek
 Kata dengan awalan anti: antikarat, antibeku, antikulat, antiair
 
 Perasaan sebelum mencuba: teruja, gusar, waswas, gementar
-Kata berakhir adu: madu, padu, adu, seradu
-Sumber cahaya sebelum elektrik: damar, suluh, pelita, lilin
+Kata berakhir adu: madu, padu, adu, mengadu
+Sumber cahaya sebelum elektrik: jamung damar, suluh buluh, pelita, lilin
 Bentuk seperti sfera: guli, glob, bebola, bola boling
 
 Tindakan membawa benda: mengusung, memikul, menggalas, menjinjing
@@ -1633,7 +1633,7 @@ Gerak haiwan di tanah: melata, merayap, berjingkat, menerkam
 Benda teknologi komunikasi lama: telegraf, mesin teleks, telefon dail, radio dua hala
 Warna hitam dan putih: putih susu, hitam arang, putih gading, hitam legam
 
-Negara berjiran Malaysia: Thailand, Indonesia, Brunei, Singapura
+Negara jiran Malaysia: Thailand, Indonesia, Brunei, Singapura
 Bahan dari tanah liat: tembikar, seramik, porselin, terakota
 Alat memeriksa masa: jam pasir, jam air, jam matahari, jam randik
 Teknik lorekan pensel: lorek silang, lorek sehala, lorek bulat, lorek titik
@@ -1646,7 +1646,7 @@ Bentuk rentak muzik: rentak dua, rentak tiga, rentak empat, rentak enam
 Hiasan untuk pesta: belon, panji kecil, roset, reben
 Hasil kraf logam: dulang piuter, pasu tembaga, bros perak, loket emas
 Kata berakhir adan: badan, padan, sempadan, teladan
-Sukat cecair metrik: liter, mililiter, sentiliter, desiliter
+Unit isi padu metrik: liter, mililiter, sentiliter, desiliter
 
 Benda menyerupai silinder: tin susu, batang kapur, paip besi, bateri AA
 Kata bermula ke: kertas, kebun, kenal, ketat
@@ -1658,8 +1658,8 @@ Bandar di Pulau Pinang: Balik Pulau, Bayan Lepas, Butterworth, Kepala Batas
 Tona warna ungu: ungu terung, ungu nila, ungu lembayung, ungu muda
 Gerakan cepat ke depan: meluru, meluncur, memecut, memintas
 
-Kata dengan awalan pra: prasekolah, prakata, prabayar, prasyarat
-Jenis mi tempatan: kuetiau, mihun, suhun, mi kuning
+Kata dengan awalan pra: prasekolah, prabayar, prasyarat, prasiswazah
+Jenis mi tempatan: kuetiau, bihun, suhun, mi kuning
 Alat kerja jurufoto: kamera, tripod, denyar, pemantul
 Bahagian kaki burung: paha, betis, jari kaki, kuku
 
@@ -1676,17 +1676,17 @@ Bentuk permata potong: kusyen, titisan, puteri, marquise
 Istilah ukuran bulatan: jejari, diameter, lilitan, pi
 Kata kerja awalan meN: mewarna, menyikat, mencuci, mengelap
 Bahan kapal tradisional: kayu cengal, damar, sabut, tembaga
-Alat muzik berbilah: zilofon, marimba, metalofon, gambang
+Alat muzik berbilah: xilofon, marimba, metalofon, gambang
 
 Haiwan tidak bertulang belakang: sotong, obor-obor, cacing, siput
 Teknik seni cetak: cetak timbul, cetak datar, cetak dalam, cetak saring
 Kata berakhir us: khusus, terus, halus, urus
-Simbol arah pada peta: timur laut, barat laut, tenggara, barat daya
+Arah perantaraan pada peta: timur laut, barat laut, tenggara, barat daya
 
 Kata bermula ro: roda, rotan, rosak, roti
 Jenis sayur kekacang: kacang botor, kacang panjang, kacang buncis, kacang pis
 Alat muzik atas pentas: dram, bes, trompet, seruling
-Makanan berhidang berkuah: sup tulang, soto ayam, bakso, mi rebus
+Hidangan berkuah: sup tulang, soto ayam, bakso, mi rebus
 
 Benda berbentuk lingkar: spring, ubat nyamuk, cangkerang, gerudi ulir
 Aliran muzik biasa: keroncong, jazz, blues, klasik
@@ -1768,7 +1768,7 @@ Contoh mesin ringkas: tuas, takal, roda bergandar, baji
 Bahan penutup bumbung: zink, genting, rumbia, bitumen
 Kata berakhir ari: hari, tari, jari, lari
 
-Jenis kain nipis: voile, sifon, organza, muslin
+Jenis kain nipis: kain kasa, sifon, organza, muslin
 Kata bermula ra: rata, racik, rapat, rakus
 Kata ganda tentang bunyi: hiruk-pikuk, dentam-dentum, riuh-rendah, degap-degup
 Pekan pesisir barat: Klang, Lumut, Kuala Kedah, Port Dickson
@@ -1806,9 +1806,9 @@ Kata berawalan se: sekeping, secebis, sehelai, seutas
 Bahan lentur semula jadi: getah, rotan, kapas, sutera
 Kata berakhir isir: sisir, pesisir, menyisir, tersisir
 Alat mengukur sudut: protraktor, klinometer, goniometer, teodolit
-Gerak terapung di air: hanyut, terapung, berakit, belayar
+Cara bergerak di permukaan air: hanyut, berakit, belayar, mendayung
 
-Alat pengukur isipadu: pipet, buret, picagari, kelalang sukat
+Alat pengukur isi padu: pipet, buret, picagari, kelalang sukat
 Jajanan berasa manis: ais kacang, cendol, sagun, halwa betik
 Kerja menghasilkan bunyi: meniup, memetik, menggesek, mengetuk
 Kata berakhir us: lurus, kurus, halus, arus
@@ -1816,7 +1816,7 @@ Kata berakhir us: lurus, kurus, halus, arus
 Seni susun bahan: kolaj, mozek, montaj, pemasangan
 Kata bermula se: sejuk, semut, senja, serai
 Gerak menjulang ke atas: mendongak, menjengket, berdiri, melonjak
-Reka bentuk bekas minum: cawan, gelas, goblet, kole
+Jenis bekas minum: cawan, gelas, piala, kole
 
 Perasaan sesudah berehat: segar, ringan, lega, tenteram
 Jenis lampu tradisional: lantera, tanglung, pelita, fanus
@@ -1833,7 +1833,7 @@ Gerak membuka lipatan: mengurai, menghampar, membentang, mengembangkan
 Kain dipakai di pinggang: samping, kain pelikat, sarung, bengkung
 Alat seni cetak blok: blok ukir, penggelek, dakwat cetak, pengikis
 
-Bentuk ruang simpanan: almari, laci, peti, lokar
+Tempat menyimpan barang: almari, laci, peti, loker
 Bunyi dari tali: petikan, gesekan, sentilan, dengungan
 Kata berakhir ih: alih, pulih, pilih, kasih
 Hidangan mi berkuah: mi kari, mi sup, mi bandung, mi udang

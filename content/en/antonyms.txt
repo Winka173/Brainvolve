@@ -1,4 +1,4 @@
-absent, available
+absent, present
 abstract, concrete
 active, inactive
 add, subtract
@@ -30,10 +30,9 @@ best, worst
 better, worse
 bitter, sweet
 bland, flavorful
-boiled, raw
+cooked, raw
 bottom, top
 brighten, dim
-broad, slender
 busy, free
 capable, incapable
 care, neglect
@@ -56,14 +55,12 @@ constant, variable
 convex, concave
 cool, warm
 crease, flatten
-crooked, even
 crowded, deserted
 dawn, dusk
 decorated, plain
 debit, credit
 dependent, independent
 desirable, undesirable
-diagonal, orthogonal
 direct, indirect
 distinct, indistinct
 divide, multiply
@@ -71,7 +68,7 @@ domestic, foreign
 doubt, believe
 double, halve
 durable, flimsy
-elastic, rigid
+elastic, inelastic
 eligible, ineligible
 employed, unemployed
 encourage, discourage
@@ -86,7 +83,7 @@ familiar, unfamiliar
 flexible, inflexible
 float, sink
 fold, unfold
-forgetful, attentive
+forgetful, retentive
 formed, unformed
 fresh, stale
 frothy, flat

@@ -10,7 +10,7 @@ Plaque fixée au mur sur laquelle on pose des objets | étagère | étagére, é
 Ouverture vitrée qui laisse entrer la lumière | fenêtre | fenètre, fennêtre, fenêtreu
 Petite ouverture qui permet de voir qui se tient derrière la porte | judas | judat, juda, judaz
 Objet portatif que l’on ouvre au-dessus de sa tête quand il pleut | parapluie | paraplui, parrapluie, parapluis
-Haut de vêtement boutonné sur le devant | chemise | chemize, chemmise, chemisse
+Vêtement à col généralement boutonné sur le devant | chemise | chemize, chemmise, chemisse
 Vêtement qu’on enfile par-dessus les autres pour sortir quand il fait froid | manteau | menteau, mantau, mantteau
 Pièce qu’on coud sur un vêtement et qu’on passe dans une fente pour le fermer | bouton | boutton, boutont, bouttonn
 Vêtement ample d’une seule pièce avec des bretelles et un pantalon | salopette | sallopette, salopete, saloppette
@@ -27,24 +27,24 @@ Agrume orange dont les quartiers se détachent facilement | clémentine | cléma
 Fruit du poirier | poire | poirre, poir, poireu
 Légume vert allongé généralement consommé cru en salade | concombre | conconbre, concommbre, comcombre
 Légume à peau généralement violette et brillante | aubergine | auberjine, auberginne, aubergeine
-Légume à bulbe blanc dont les tiges vertes sont surmontées de feuilles fines | fenouil | fenouille, fenouïl, fennouil
+Légume au goût anisé, à base blanche renflée et aux feuilles finement découpées | fenouil | fenouille, fenouïl, fennouil
 Mélange de fruits et de sucre que l’on fait cuire pour le conserver en pot | confiture | confitture, confiturre, konfiture
 Fine couche extérieure que l’on retire d’un agrume pour son arôme | zeste | zesste, zèste, zesteu
 Liquide épais et sucré fabriqué par les abeilles | miel | mielle, mïel, mièl
 Galette fine cuite à la poêle et que l’on peut garnir de sucre | crêpe | crépe, crèpe, crêppe
 Pain long et mince à la croûte dorée | baguette | baguète, baguete, bagguette
-Préparation sucrée de fruits cuits et réduits en morceaux fondants | compote | conpote, compotte, compaute
+Préparation à base de fruits cuits jusqu’à ce qu’ils soient tendres | compote | conpote, compotte, compaute
 Petit gâteau moelleux dont le moule rappelle une coquille | madeleine | madeleinne, madelaine, maddeleine
 Pâtisserie en demi-lune dont le feuilletage renferme souvent des pommes | chausson | chauson, chauçon, chaussonn
 Fromage italien à pâte filée souvent servi avec des tomates | mozzarella | mozarella, mozzarela, moszarella
-Graine jaune que l’on peut faire éclater pour la manger | maïs | maïss, maîs, mayïs
+Céréale dont certaines variétés donnent du pop-corn | maïs | maïss, maîs, mayïs
 Outil à long manche muni de dents pour réunir les feuilles mortes | râteau | râteu, ratteau, râtaud
 Instrument à deux lames pour couper les petites branches | sécateur | sécatteur, séquateur, sécateure
 Arbuste cultivé pour ses roses | rosier | rozier, rosié, rossier
 Grand arbre qui produit des glands | chêne | chaine, chène, chéne
 Arbre au tronc souvent blanc qui porte de petites feuilles triangulaires | bouleau | bouleaud, boulleau, boulaut
 Arbre souvent planté pour les fleurs parfumées que l’on prépare en tisane | tilleul | tileul, tilleule, tilheul
-Arbre dont les branches retombantes caractérisent la variété dite pleureuse | saule | saulle, saul, saulhe
+Arbre qui pousse souvent au bord de l’eau et dont une espèce est dite pleureuse | saule | saulle, saul, saulhe
 Petit végétal à feuilles piquantes et à tiges couvertes de poils urticants | ortie | hortie, orttie, ortiee
 Plante de sous-bois aux longues feuilles découpées | fougère | fougére, foujère, fouggère
 Fruit rouge dont les petits grains sont visibles à la surface | fraise | fraize, fraisse, fraizee
@@ -64,10 +64,10 @@ Ancien moyen de transport qui pouvait être tiré par des chevaux et transporter
 Siège que l’on suspend pour se balancer | balançoire | balancoire, ballançoire, balançoirre
 Véhicule à deux roues que l’on fait avancer en pédalant | bicyclette | biclycette, bicyclete, biciklette
 Planche à guidon montée sur deux roues qui avance à l’aide d’un pied ou d’un moteur | trottinette | trotinnette, trotinette, trottinete
-Véhicule à panneaux solaires qu’on envoie en orbite autour de la Terre | satellite | satelite, sattellite, satelitte
+Appareil qu’on place en orbite autour de la Terre pour observer sa surface ou relayer des communications | satellite | satelite, sattellite, satelitte
 Document officiel qui permet de prouver son identité lors d’un voyage à l’étranger | passeport | paseport, passepor, passepport
 Sac rectangulaire rigide ou souple conçu pour transporter des affaires en voyage | valise | vallise, valize, valisse
-Tarif qu’on paie pour pouvoir continuer sur certaines autoroutes | péage | péaje, peage, péagge
+Somme que l’on verse pour emprunter certaines autoroutes | péage | péaje, peage, péagge
 Femme chargée notamment d’accueillir les passagers à bord d’un avion | hôtesse | hotesse, hôtese, ôtesse
 Lieu où les avions décollent et atterrissent | aéroport | aéréport, aéreport, aèroport
 Espace naturel à la surface duquel croissent principalement des herbes | prairie | prairrie, prérie, prairi
@@ -84,7 +84,7 @@ Appuyer plusieurs fois sur une pâte pour lui donner une texture souple | pétri
 Débarrasser un légume de sa peau | éplucher | épplucher, épluché, épluchher
 Cuire longuement une préparation à feu doux | mijoter | mijotter, mijauter, mijoté
 Ajouter une fine couche de poudre sur un plat | saupoudrer | soupoudrer, saupoudré, saupoudrerre
-Se déplacer sans soulever les pieds comme sur une plaque de verglas | glisser | gliser, glisez, glisserr
+Se déplacer d’un mouvement continu sur une surface lisse | glisser | gliser, glisez, glisserr
 Augmenter la taille d’une image ou d’un texte | agrandir | aggrandir, agrandire, agranddir
 Donner de nouveau sa forme à un objet tordu | redresser | redreser, redrésser, redressé
 Fermer en utilisant une clé | verrouiller | verouiller, verrouier, vérouiller
@@ -93,18 +93,18 @@ Siège sans dossier ni accoudoirs | tabouret | tabourret, tabbouret, tabourett
 Qui reste ferme et ne change pas facilement de forme | rigide | rijide, riggide, rigidde
 Qui brille comme une surface polie | luisant | luizant, luissant, luisent
 Qui se casse facilement | fragile | frajile, fraggile, fragille
-Qui contient beaucoup d’eau sous forme de vapeur ou de gouttelettes | humide | umide, hummide, humidde
+Qui contient un peu d’eau ou est légèrement mouillé | humide | umide, hummide, humidde
 Qui présente de petites bosses au toucher | rugueux | rugueu, ruggeux, rugeux
 Qui possède une souplesse lui permettant de reprendre sa forme après étirement | élastique | élastik, élasttique, élasticque
 Qui aime découvrir des choses nouvelles | curieux | curieus, currieux, curieu
 Qui sait attendre avec calme | patient | passient, patiant, patien
 Sentiment de satisfaction pour une réussite personnelle | fierté | fiertée, fièrté, fiereté
-Plaisir que procure une chose inattendue | surprise | surprize, surpprise, surprisse
+Réaction à une chose inattendue | surprise | surprize, surpprise, surprisse
 Impression que le temps passe lentement faute d’occupation intéressante | ennui | ennuit, ennnui, annui
 Envie de continuer une activité avec plaisir et énergie | enthousiasme | enthousiassme, entousiasme, enthousiasmme
 Bruit produit en frappant des mains pour saluer une prestation | applaudissement | aplaudissement, applaudisement, applaudissment
 Son de deux ou plusieurs notes jouées ensemble | accord | acord, acordd, accor
-Petit bâton souple qui permet de faire vibrer les cordes d’un violon | archet | arché, archêt, archèt
+Baguette garnie de crins que l’on frotte sur les cordes d’un violon | archet | arché, archêt, archèt
 Appareil qui donne le tempo en produisant des battements réguliers | métronome | métronnome, métronomme, métrronome
 Texte musical où les notes sont écrites sur une portée | partition | partission, partision, parttition
 Groupe de chanteurs qui interprètent des morceaux ensemble | chorale | corrale, chorrale, chaurale

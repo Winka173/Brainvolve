@@ -8,7 +8,7 @@ doktor gigi : gigi :: pakar mata : ? | mata | telinga, hati, kulit
 tukang jahit : jarum :: tukang cat : ? | berus | pembaris, penebuk, penukul
 posmen : surat :: penghantar makanan : ? | makanan | perabot, alat ganti, kain
 pustakawan : buku :: penjaga zoo : ? | haiwan | artifak, setem, jubin
-jurugambar : kamera :: tukang kebun : ? | cangkul | stapler, termometer, mikrofon
+jurugambar : kamera :: tukang kebun : ? | cangkul | pengokot, termometer, mikrofon
 nelayan : ikan :: penternak lebah : ? | lebah | ulat, tebuan, belalang
 tukang paip : paip air :: juruelektrik : ? | pendawaian | longkang, tingkap, perabot
 pengadil : perlawanan :: konduktor : ? | persembahan orkestra | pameran lukisan, bengkel jahitan, pasar tani
@@ -18,7 +18,7 @@ jam : masa :: termometer : ? | suhu | jarak, jisim, isi padu
 penimbang : berat :: pita ukur : ? | panjang | suhu, masa, bunyi
 kompas : arah :: jam randik : ? | tempoh | tekanan, kelajuan, suhu
 teropong : objek jauh :: mikroskop : ? | objek amat kecil | objek terlalu terang, objek terlalu berat, objek terlalu panas
-mikrofon : bunyi :: kamera : ? | gambar | bau, rasa, suhu
+mikrofon : bunyi :: kamera : ? | cahaya | bau, rasa, suhu
 pen : menulis :: gunting : ? | menggunting | mengikat, menggam, mengukur
 penyapu : lantai :: berus gigi : ? | gigi | rambut, kuku, bibir
 sikat : rambut :: seterika : ? | pakaian | pinggan, tingkap, permaidani
@@ -33,7 +33,7 @@ sarung tilam : tilam :: sarung telefon : ? | telefon | tetikus, pembesar suara, 
 kotak pensel : pensel :: bekas kanta lekap : ? | kanta lekap | sikat, cermin mata, berus gigi
 rak kasut : kasut :: rak buku : ? | buku | pinggan, pasu, botol
 poket seluar : seluar :: laci meja : ? | meja | tikar, pemadam, tuala
-pintu : tombol :: laci : ? | pemegang | alas kaki, pengelap, engsel
+pintu : tombol :: laci : ? | pemegang | alas kaki, pengelap, baldi
 rumah : bumbung :: botol : ? | penutup botol | label, rak, dulang
 buku : halaman :: bangunan : ? | tingkat | lorong, perabot, lampu
 motosikal : hendal :: kereta : ? | stereng | tali sawat, bonet, pengelap cermin
@@ -57,7 +57,7 @@ gandum : tepung gandum :: beras : ? | tepung beras | serbuk koko, gula pasir, bi
 jagung : bertongkol :: pisang : ? | bertandan | berkelopak, berumbi, berduri
 bunga : kelopak :: daun : ? | urat | putik, debunga, isi buah
 pokok : akar :: rumah : ? | asas | tingkap, pintu, bumbung
-pokok kelapa : darat :: teratai : ? | kolam | gurun, gua, kawasan berais
+pokok bakau : paya bakau :: teratai : ? | kolam | gurun, gua, kawasan berais
 durian : duri :: kelapa : ? | sabut | sisik, bulu, taring
 udang : kulit keras :: ikan bersisik : ? | sisik | tanduk, bulu, sayap
 burung : sayap :: ikan : ? | sirip | tanduk, kaki, misai
@@ -184,7 +184,7 @@ kuat, lemah
 rajin, malas
 bijak, bodoh
 amatur, profesional
-cekap, kekok
+mahir, kekok
 berani, takut
 tenang, cemas
 sabar, gopoh
@@ -201,8 +201,8 @@ ikhlas, pura-pura
 adil, berat sebelah
 cermat, cuai
 taat, ingkar
-setuju, menentang
-setia, khianat
+bersetuju, membantah
+setia, curang
 aman, kacau
 kawan, lawan
 perdamaian, persengketaan
@@ -210,7 +210,7 @@ asli, tiruan
 tulen, palsu
 betul, salah
 benar, dusta
-laku, luput
+sah, luput
 muncul, lenyap
 kelihatan, tersembunyi
 jelas, kabur
@@ -239,10 +239,10 @@ memasang, menanggalkan
 ikat, urai
 lipat, bentang
 gulung, hampar
-isi, buang
-kumpul, serak
+isi, kosongkan
+kumpulkan, taburkan
 implisit, eksplisit
-bina, roboh
+bina, robohkan
 tanam, cabut
 cantum, pisah
 timbul, tenggelam
@@ -259,7 +259,7 @@ benarkan, larang
 persetujuan, bantahan
 menang, kalah
 lulus, gagal
-terjumpa, kehilangan
+menjumpai, kehilangan
 ingat, lupa
 subjektif, objektif
 ketawa, menangis
@@ -404,11 +404,11 @@ Mira mengulang *semula soalan itu dengan perlahan.
 Dia mengulang ayat tadi *semula supaya semua orang mendengarnya.
 Pekerja itu mengulangi *semula arahan sebelum membuka pintu stor.
 Saya mengulang *lagi rakaman pendek itu buat kali kedua.
-Adik menyalin *semula alamat yang sama pada sampul baharu.
+Adik mengulang *semula alamat rumah ketika bercakap dengan penghantar barang.
 Amin menggolekkan bebola *bulat itu di atas dulang.
 Kami menyemak *semula senarai itu untuk kali kedua.
 Kami berjaya menyiapkan keseluruhan laporan itu *sepenuhnya sebelum tengah hari.
-Dua jam itu sama *waktunya selepas bateri kedua-duanya diganti.
+Kedua-dua jam itu berbunyi serentak *bersama selepas dilaraskan.
 Harga sepinggan nasi sama *nilainya di kedua-dua gerai.
 Kertas ini bulat *bentuknya dan berwarna merah.
 Bilangan kerusi itu genap *jumlahnya selepas dua kerusi ditambah.
@@ -420,19 +420,19 @@ Berat kotak itu hampir lima kilogram selepas *selesai dibungkus.
 Jaraknya kira-kira tiga kilometer *anggarannya dari stesen.
 Ketinggian pokok itu sekitar dua meter *anggarannya.
 Kedai itu menjual pelbagai *jenis roti pada waktu pagi.
-Saya perlukan sebiji kelapa tua untuk membuat inti *kelapa.
+Saya menggunakan isi *dalam kelapa tua untuk membuat inti kuih.
 Tukang jahit mengukur lebar kain dengan *menggunakan pita ukur.
 Di halaman itu masih ada sebatang *pohon pokok jambu.
 Aida nampak pantulan wajahnya *sendiri pada cermin lif.
-Kakak sudah *pun mengisi borang itu pagi tadi.
-Petugas sedang menyusun kerusi di atas pentas *sekarang.
+Kakak sudah mengisi borang itu secara lengkap *sepenuhnya.
+Petugas sedang menyusun kerusi di atas pentas pada ketika *waktu itu.
 Kedua-dua adik-beradik itu masing-masing membawa beg *sendiri.
-Ani dan jirannya saling membantu mengemas halaman *bersama.
+Ani dan jirannya bergotong-royong *bersama-sama membersihkan halaman.
 Kertas itu nipis *ketebalannya dan mudah koyak apabila dilipat.
 Aina mengangguk *kepalanya apabila diminta menunggu di luar.
-Dia menggeleng *kepala apabila ditanya sama ada dia lapar.
-Rafi menjeling *matanya ke arah jam dinding.
-Mei tersenyum tanpa disuruh oleh sesiapa *pun semasa bergambar.
+Dia menggeleng sebagai tanda *isyarat bahawa dia tidak bersetuju.
+Rafi menjeling sekilas *sebentar ke arah jam dinding.
+Mei tersenyum *sendiri tanpa disuruh sesiapa ketika bergambar.
 Pendaki itu bertepuk *tangan apabila rakannya tiba di puncak.
 Yusof melambai *tangan kepada adiknya dari tingkap bas.
 Penjaga kedai berbisik *perlahan agar pelanggan lain tidak mendengarnya.
@@ -440,29 +440,29 @@ Azim memecut *laju ketika menghampiri garisan penamat.
 Air itu sejuk *suhunya selepas ditambah ais.
 Lauk itu sangat pedas *rasanya walaupun cilinya sedikit.
 Udara di kebun itu sejuk *suhunya sejurus selepas hujan.
-Jam randik itu mengira *jumlah masa untuk setiap pusingan.
+Jam randik itu mengukur tempoh *masa setiap pusingan.
 Mira terlupa membawa kad pelajarnya *sendiri ke perpustakaan.
 Jiran saya tinggal di tingkat dua *bangunan pangsapuri itu.
 Para pelanggan *semua beratur di luar kedai pagi tadi.
 Dia membaca *semula perenggan itu buat kali kedua.
-Gelas itu retak *sedikit dengan rekahan halus di tepinya.
-Loceng itu berbunyi dua kali berturut-turut tanpa *sebarang sela.
+Ada retakan *rekahan halus pada bibir gelas itu.
+Loceng itu berbunyi dua kali berturut-turut tanpa sela *jeda.
 Dia masih ingat *lagi nama lorong di belakang sekolah.
 Kedua-dua bas itu tiba serentak *bersama di hentian.
-Kereta itu berhenti mengejut tanpa *sebarang amaran di hadapan pagar.
+Kereta itu berhenti secara tiba-tiba *mengejut di hadapan pagar.
 Ayah menolak troli dengan *menggunakan kedua-dua tangan.
 Fatimah mengesat peluh dari dahinya *sendiri dengan sapu tangan.
 Udara semakin sejuk *suhunya menjelang tengah malam.
 Keluarga Azim berhimpun *bersama di rumah nenek petang tadi.
-Hujan akhirnya *pun reda sebelum kami tiba di rumah.
+Hujan mula reda *berkurangan sebelum kami tiba di rumah.
 Baju itu muat *saiznya selepas bahagian pinggang dikecilkan.
 Kedai itu belum dibuka *lagi sejak awal pagi tadi.
 Suresh duduk seorang diri *bersendirian di perhentian bas.
 Jam dinding itu berbunyi tepat pada *waktu pukul lapan.
 Saya pulang ke rumah *semula selepas membeli roti.
 Hana berjalan seorang diri *sendirian ke kedai hujung lorong.
-Adik berjinjit di hujung jari *kaki untuk mencapai suis.
-Suara *laungan pengacara itu bergema di dalam dewan.
+Adik mendongak ke *atas untuk melihat jam di dinding.
+Suara pengacara itu bergema *semula di dalam dewan.
 Peniaga menyusun balang mengikut *turutan saiz dari kecil hingga besar.
 Kesemua lampu padam *belaka sebelum tren meninggalkan stesen.
 Kipas siling berpusing pada kelajuan *putaran paling rendah.
@@ -485,7 +485,7 @@ Isi betik itu manis *rasanya apabila sudah masak.
 Kopi itu pahit *rasanya tanpa tambahan gula.
 Farah berlari seorang diri *sendirian mengelilingi padang.
 Nenek memasang butang itu *sendiri tanpa bantuan sesiapa.
-Azlan duduk tanpa ditemani sesiapa *pun di bangku tepi tasik.
+Azlan duduk *bersendirian tanpa ditemani sesiapa di bangku tepi tasik.
 Di dalam stor cuma tinggal satu kerusi *sahaja.
 Hanya bas terakhir *sahaja berhenti di hadapan pasar.
 Cuma dua helai kertas *sahaja diperlukan untuk latihan ini.
@@ -500,7 +500,7 @@ Bayang pokok itu lebih panjang *ukurannya pada waktu petang.
 Dua pasang kasut itu putih *warnanya seperti baju kami.
 Saya menekan butang lif dengan jari telunjuk *tangan.
 Aina mendengar bunyi loceng dengan *menggunakan fon kepala.
-Tini membuka *semula penutup yang dipasangnya tadi untuk mengacau kuah.
+Tini mengulang *semula arahan itu sebelum mengacau kuah.
 Sulaman itu memaparkan bulatan *bulat yang saling bertindih.
 Mereka duduk diam *senyap semasa rakaman sedang dibuat.
 Faris melihat bulan purnama *penuh dari balkoni rumahnya.
@@ -523,14 +523,14 @@ Kuih yang dibungkus dengan daun pisang sebelum dikukus | lepat pisang | kuih ker
 Minuman panas | teh tarik | air batu campur, jeli kelapa, aiskrim
 Bijirin | gandum | kuaci, badam, gajus
 Ikan air tawar | patin | tongkol, tenggiri, kembung
-Hidupan laut bercangkerang dua | kupang | sotong, kurita, udang
+Hidupan laut bercangkerang dua | kupang | sotong, obor-obor, udang
 Burung yang tidak boleh terbang | burung unta | merpati, pipit, helang
 Mamalia yang boleh terbang | kelawar | layang-layang, merbah, enggang
 Reptilia | biawak | tenggiling, tikus, kodok
 Amfibia | salamander | tokek, cicak, ular
 Serangga yang menghasilkan madu | lebah | pepatung, belalang, rama-rama
 Haiwan berkaki lapan | labah-labah | cengkerik, semut, lipas
-Haiwan tanpa kaki | lintah | lipan, ulat beluncas, kalajengking
+Haiwan tanpa kaki | lintah | lipan, belalang, kalajengking
 Kucing besar liar | harimau | musang, anjing hutan, serigala
 Mamalia laut | dugong | jerung, pari, penyu
 Haiwan yang membawa anak dalam kantung | kanggaru | zirafah, zebra, badak
@@ -539,8 +539,8 @@ Organ deria penglihatan | mata | lidah, kulit, telinga
 Sendi di lengan | siku | lutut, buku lali, rahang
 Bahagian tumbuhan yang menyerap air dari tanah | akar | kelopak, bunga, buah
 Jenis buluh | buluh betung | pokok getah, pokok rambutan, pokok jambu
-Bunga yang tumbuh di permukaan kolam | teratai | bunga raya, bunga melur, bunga kenanga
-Buah berkulit duri tajam | durian | rambai, mata kucing, duku
+Tumbuhan berbunga yang hidup di kolam | teratai | bunga raya, bunga melur, bunga kenanga
+Buah yang kulitnya berduri tajam | durian | rambai, mata kucing, duku
 Pokok yang menghasilkan lateks komersial | pokok getah | pokok durian, pokok manggis, pokok rambutan
 Bentuk muka bumi pinggir laut | tanjung | kawah gunung berapi, bukit pasir gurun, lembah sungai pedalaman
 Aliran air semula jadi | sungai | kolam, tasik, telaga
@@ -570,7 +570,7 @@ Sukan yang menggunakan kayu melengkung untuk menguis bola | hoki padang | bola t
 Sukan air | terjun papan anjal | berbasikal, memanah, boling
 Acara larian pecut | 100 meter | lontar peluru, rejam lembing, lompat kijang
 Permainan tradisional dengan lubang dan buah kecil | congkak | galah panjang, gasing, sepak raga
-Permainan dengan buah raja dan permaisuri | catur | dam, congkak, batu seremban
+Permainan dengan buah raja dan menteri | catur | dam, congkak, batu seremban
 Permainan tradisional yang diterbangkan dengan tali | wau | gasing, congkak, batu seremban
 Kenderaan di atas landasan | kereta api | teksi, bas, motosikal
 Kenderaan air tanpa enjin | sampan dayung | feri bermotor, bot tunda, kapal kontena
@@ -593,7 +593,7 @@ Alat untuk mencabut paku | tukul kuku kambing | gergaji, berus cat, sepana
 Alat pengukur suhu | termometer | jam randik, neraca, kompas
 Alat yang menunjukkan arah utara | kompas | kanta, mikroskop, kalkulator
 Alat yang digunakan untuk melihat sel | mikroskop | teleskop, barometer, pembesar suara
-Peralatan untuk memasak nasi secara automatik | periuk nasi | penapis teh, teko, jug
+Peralatan untuk memasak nasi secara automatik | periuk nasi elektrik | penapis teh, teko, jag
 Peralatan untuk menyejukbekukan makanan | peti sejuk beku | ketuhar, pembakar roti, pengisar
 Benda untuk alas kepala ketika tidur | bantal | besen, baldi, bakul
 Pakaian yang disarung pada kaki | stoking | tali pinggang, topi, sarung tangan
@@ -603,7 +603,7 @@ Pakaian berlipat yang menutup kepala dalam busana Melayu | tengkolok | kain samp
 Barang kemas pada cuping telinga | anting-anting | gelang, cincin, tali pinggang
 Alat untuk melekatkan butang dengan benang | jarum | pembaris, pemadam, pengokot
 Bahan untuk menulis pada papan hitam | kapur | krayon, cat minyak, dakwat pen
-Bekalan untuk melekatkan kertas | gam | pembaris, pen penanda, pemadam
+Bahan untuk melekatkan kertas | gam | pembaris, pen penanda, pemadam
 Tanda untuk mengakhiri soalan | tanda soal | tanda seru, tanda kurung, tanda hubung
 Kata ganti nama diri pertama | saya | awak, dia, mereka
 Kata sendi nama | daripada | sebelah, bawah, selari
@@ -628,7 +628,7 @@ Zana memerah tuala sehingga air keluar sebelum menjemurnya. Apakah maksud memera
 Lampu di anjung malap sehingga nombor rumah pun sukar dibaca. Apakah maksud malap? | kurang terang | mudah pecah, terlalu panas, berwarna-warni
 Jiran kami meraut hujung buluh dengan pisau sehingga runcing. Apakah maksud meraut? | mengikis supaya runcing | mengikat supaya kukuh, memanaskan sehingga lembut, membasuh hingga bersih
 Bahang dari ketuhar terasa pada muka saya sebaik sahaja pintunya dibuka. Apakah maksud bahang? | haba yang terasa | cahaya yang menyilaukan, udara yang sejuk, bau yang menyengat
-Dia menatang dulang dengan kedua-dua tapak tangan di bawahnya. Apakah maksud menatang? | membawa dengan tangan menyangga dari bawah | mengheret dengan seutas tali, mengangkat tinggi dengan sebelah tangan, membawa sambil menjinjing pemegang
+Dia menatang dulang dengan kedua-dua tapak tangan di bawahnya. Apakah maksud menatang? | membawa sesuatu dengan menyokongnya dari bawah menggunakan tapak tangan | mengheret dengan seutas tali, mengangkat tinggi dengan sebelah tangan, membawa sambil menjinjing pemegang
 Laluan itu berliku dan kami terpaksa membelok beberapa kali untuk sampai ke penghujungnya. Apakah maksud berliku? | mempunyai banyak selekoh | mempunyai banyak papan tanda, dilitupi air, semakin menanjak
 Benang itu kusut hingga Salmah terpaksa mencari hujungnya dalam gumpalan. Apakah maksud kusut? | bersimpul dan tidak teratur | tegang dan hampir putus, lembap selepas dibasuh, runcing pada hujungnya
 Dia menadah air hujan dengan baldi yang diletakkan di bawah cucur atap. Apakah maksud menadah? | menyambut titisan dengan bekas | membuang air dari dalam bekas, memindahkan air dengan pam, memanaskan air hingga mendidih
@@ -660,8 +660,8 @@ Kerana terlalu gopoh hendak keluar dia terlupa mengambil kunci. Apakah maksud go
 Jambatan itu kukuh dan tidak bergoyang walaupun dilalui beberapa orang serentak. Apakah maksud kukuh? | kuat dan tidak mudah goyah | berat dan sukar dibawa, panjang dan berliku, tinggi dan terlindung
 Bunyi enjin itu semakin sayup apabila bot bergerak menjauhi jeti. Apakah maksud sayup? | kedengaran samar dari jauh | kedengaran tajam dan nyaring, berulang pada selang tetap, berselang-seli antara dua nada
 Meja itu senget sehingga guli bergolek sendiri ke satu sisi. Apakah maksud senget? | condong ke sebelah | longgar pada sambungannya, berlubang di tengah, rendah pada semua sisi
-Air di dalam kuali itu merenih dengan gelembung kecil timbul perlahan-lahan. Apakah maksud merenih? | mendidih perlahan dengan api kecil | mendidih kuat hingga melimpah, membeku dari tepi, menjadi pekat selepas sejuk
-Cerun di belakang rumah cukup curam sehingga kami perlu berpaut pada susur ketika turun. Apakah maksud curam? | mempunyai kecerunan yang tajam | mempunyai permukaan yang licin, mempunyai laluan yang sempit, mempunyai banyak selekoh
+Kuah di dalam periuk itu mereneh dan gelembung kecil timbul di permukaannya. Apakah maksud mereneh? | mendidih perlahan dengan api kecil | mendidih kuat hingga melimpah, membeku dari tepi, menjadi pekat selepas sejuk
+Cerun di belakang rumah cukup curam sehingga kami perlu berpaut pada susur ketika turun. Apakah maksud curam? | sangat condong | mempunyai permukaan yang licin, mempunyai laluan yang sempit, mempunyai banyak selekoh
 Adunan itu sebati selepas dikacau hingga tiada lagi tompok tepung. Apakah maksud sebati? | tercampur rata | mengembang dengan cepat, garing pada bahagian luar, berketul-ketul di dalam
 Puan Lina membilang duit syiling itu satu demi satu sebelum memasukkannya ke dalam tabung. Apakah maksud membilang? | mengira jumlah | mencatat harga, menyukat isi padu, membandingkan saiz
 Kasut yang terletak di tengah laluan itu menghambat langkah orang yang mahu masuk. Apakah maksud menghambat? | menghalang kelancaran | memberikan arah, menarik perhatian, mempercepat pergerakan
@@ -682,7 +682,7 @@ Ketika lantai licin dia berpaut pada susur tangga supaya tidak tergelincir. Apak
 Air dalam parit bertakung kerana laluan keluarnya tersumbat. Apakah maksud bertakung? | terkumpul tanpa mengalir | mengalir semakin deras, menjadi kering serta-merta, masuk ke dalam tanah
 Walaupun perahunya kecil dia cekap mengemudikannya melalui laluan sempit tanpa tersangkut. Apakah maksud cekap? | mahir melakukan sesuatu dengan baik | berani mengambil risiko, lambat membuat keputusan, kerap meminta bantuan
 Ruang tamu menjadi lengang setelah semua tetamu pulang. Apakah maksud lengang? | sunyi kerana tiada atau kurang orang | sesak dengan orang ramai, sempit kerana penuh perabot, terang kerana banyak lampu
-Rasa limau itu begitu masam sehingga mukanya berkerut sebaik sahaja menggigitnya. Apakah maksud berkerut? | terbentuk lipatan atau garis | menjadi merah seluruhnya, tersentuh oleh sesuatu, hilang daripada pandangan
+Mukanya berkerut sebaik sahaja dia menggigit seulas limau yang masam. Apakah maksud berkerut? | terbentuk lipatan atau garis | menjadi merah seluruhnya, tersentuh oleh sesuatu, hilang daripada pandangan
 Kami menyusuri tebing sungai hingga sampai ke jambatan kecil. Apakah maksud menyusuri? | bergerak sepanjang tepi sesuatu | melintasi sesuatu dari satu sisi ke sisi lain, berpusing di tempat yang sama, meninggalkan laluan utama
 Pengayuh itu menghela nafas panjang setelah sampai di puncak bukit. Apakah maksud menghela nafas? | menarik nafas | menahan nafas, terbatuk kecil, mengeluarkan suara nyaring
 Isi buah itu lembik setelah dibiarkan terlalu lama dan terus hancur apabila ditekan. Apakah maksud lembik? | sangat lembut dan tidak pejal | kering dan mudah berderai, keras dan sukar dipotong, rangup dan mudah dipatahkan
@@ -698,7 +698,7 @@ Mereka bersiar-siar di taman tanpa tergesa-gesa sambil menikmati pemandangan. Ap
 Saya sangsi akan tarikh itu lalu menyemak semula jadual sebelum membeli tiket. Apakah maksud sangsi? | kurang yakin | amat yakin, tidak ambil peduli, sangat gembira
 Tudung periuk itu bergegar kerana wap menolaknya dari bawah berulang kali. Apakah maksud bergegar? | bergoncang dengan cepat | melekat dengan kuat, berpusing sehala, terangkat dan kekal di udara
 Ah Seng menebar jala hingga terbuka luas di atas permukaan air. Apakah maksud menebar? | melontar supaya terbentang | menarik hingga terkumpul, melipat supaya kemas, menggulung sambil mengikat
-Bekas itu lutsinar sehingga warna benang di dalamnya jelas kelihatan walaupun penutupnya ditutup. Apakah maksud lutsinar? | boleh dilihat melaluinya dengan jelas | boleh dimasuki air dari tepi, berkilat apabila disapu, berbentuk sama pada kedua-dua sisi
+Bekas itu lutsinar sehingga warna benang di dalamnya jelas kelihatan walaupun bekas itu bertutup. Apakah maksud lutsinar? | boleh dilihat melaluinya dengan jelas | boleh dimasuki air dari tepi, berkilat apabila disapu, berbentuk sama pada kedua-dua sisi
 Tapak kasut itu haus selepas dipakai bertahun-tahun hingga corak timbulnya hampir rata. Apakah maksud haus? | menipis kerana geseran atau penggunaan | mengecut kerana terkena panas, menjadi basah kerana direndam, melebar kerana ditarik
 Dari puncak bukit mereka nampak rumah-rumah kecil berselerak dengan jarak yang tidak tetap. Apakah maksud berselerak? | bertaburan tanpa susunan | berkumpul dalam satu barisan, tersusun pada jarak yang sama, bertindan antara satu sama lain
 Kakak membidas cadangan itu dan terus menerangkan beberapa kelemahan yang ditemuinya. Apakah maksud membidas? | menyanggah dengan tegas | menyokong dengan segera, meneliti secara senyap, menerima dengan senang hati
@@ -715,7 +715,7 @@ Air melimpah dari besen apabila parasnya melepasi bibir bekas itu. Apakah maksud
 Bau tengik keluar daripada botol minyak masak lama yang sudah rosak. Apakah maksud tengik? | berbau seperti minyak yang sudah rosak | berbau seperti gula hangus, berbau seperti tanah basah, berbau seperti daun segar
 Pokok renek itu hanya setinggi pinggang walaupun sudah matang. Apakah maksud renek? | rendah dan kecil | tinggi dan rimbun, jarang berbuah, tumbuh menjalar di tanah
 Mereka mengalas rak dengan kertas supaya permukaan kayunya tidak tercalar. Apakah maksud mengalas? | meletakkan lapik di atas permukaan | memindahkan barang ke rak atas, melicinkan kayu dengan kikir, menanggalkan kertas yang melekat
-Rak itu terhuyung-hayang ke kiri dan ke kanan apabila tersentuh. Apakah maksud terhuyung-hayang? | bergoyang dalam keadaan tidak stabil | berputar lancar pada satu paksi, meluncur laju ke hadapan, bersandar kukuh pada dinding
+Dia terhuyung-hayang ketika berjalan di atas geladak kapal yang bergoyang. Apakah maksud terhuyung-hayang? | bergoyang dalam keadaan tidak stabil | berputar lancar pada satu paksi, meluncur laju ke hadapan, bersandar kukuh pada dinding
 Elaun itu dibayar setiap bulan sebagai wang tambahan untuk menampung kos perjalanan. Apakah maksud elaun? | bayaran untuk menampung perbelanjaan tertentu | wang yang dipinjam daripada kenalan, potongan daripada harga asal, denda kerana lewat membayar
 Amin serik membeli kasut tanpa mencuba kerana kasut yang dibelinya dahulu terlalu sempit. Apakah maksud serik? | tidak mahu mengulangi sesuatu kerana pengalaman buruk | teringin mencuba semula kerana pernah berjaya, berasa malu untuk bertanya harga, terlalu gembira selepas membeli sesuatu
 Dia mencongak jumlah harga dua buku itu tanpa menggunakan kalkulator atau kertas. Apakah maksud mencongak? | mengira dalam fikiran | mengira dengan kalkulator, meneka tanpa mengira, membuat catatan perbelanjaan
@@ -730,7 +730,7 @@ Dia menggamit rakannya dengan melentikkan jari ke arah diri sendiri. Apakah maks
 Mulut mereka ternganga luas apabila melihat pelangi berkembar di sebalik bukit. Apakah maksud ternganga? | terbuka luas | tertutup rapat, bergerak ketika mengunyah, terangkat sedikit
 Bunyi ombak memecah kesunyian yang menyelimuti pantai pada awal pagi. Apakah maksud kesunyian? | keadaan yang sepi | keadaan yang sibuk, suasana yang sejuk, suasana yang gelap
 Dia bertatih di sepanjang sofa dengan langkah kecil yang belum stabil. Apakah maksud bertatih? | mula belajar berjalan | berjalan dengan langkah panjang, berlari sambil menghayun tangan, melompat dengan sebelah kaki
-Pasir di tepi pantai itu berkilau apabila disinari matahari. Apakah maksud berkilau? | memantulkan cahaya terang | menyerap air dengan cepat, berterbangan ditiup angin, bertukar warna selepas basah
+Pasir di tepi pantai itu berkilau apabila disinari matahari. Apakah maksud berkilau? | kelihatan berkilat apabila disinari cahaya | menyerap air dengan cepat, berterbangan ditiup angin, bertukar warna selepas basah
 Dia menggilap tombol pintu dengan kain hingga permukaannya berkilat. Apakah maksud menggilap? | menggosok supaya berkilat | mengikis hingga berlubang, menyapu supaya berdebu, menutup supaya terlindung
 ''',
   'definitions': r'''
@@ -775,7 +775,7 @@ Kawasan yang ditanda untuk permainan seperti badminton | gelanggang | pekarangan
 Orang yang memastikan peraturan dipatuhi semasa pertandingan | pengadil | jurulatih, penaja, penyokong
 Orang yang melatih pemain atau pasukan sukan | jurulatih | penjaga stor, pelari, jurugambar
 Pemain yang bertugas menghalang bola daripada masuk ke gol | penjaga gol | penyerang, pengadil, penyokong
-Objek ringan berbulu atau bersayap plastik yang dipukul dalam permainan badminton | bulu tangkis | bola boling, cakera, bola pingpong
+Objek ringan yang diperbuat daripada bulu atau bahan sintetik yang dipukul dalam permainan badminton | bulu tangkis | bola boling, cakera, bola pingpong
 Alat berjejaring dan bertangkai yang digunakan untuk memukul bola tenis | raket | bet, kayu hoki, sarung tangan
 Orang yang memeriksa dan membaiki kerosakan enjin | mekanik | juruwang, penyunting, tukang jahit
 Orang yang menerima bayaran daripada pelanggan di kaunter | juruwang | pembekal, pemandu, penjilid
@@ -808,7 +808,7 @@ Meramas adunan dengan tangan sehingga sebati dan licin | menguli | menebar, menj
 Memasak bahan berperisa dalam sedikit minyak sebelum dimasukkan bahan lain | menumis | menjerang, mengukus, merebus
 Memasak makanan dengan haba daripada wap air | mengukus | menyalai, menumis, menggoreng
 Memasak bahan di dalam air yang mendidih | merebus | memanggang, mengukus, menggoreng
-Memasak perlahan-lahan sehingga cecair menggelegak kecil | mereneh | menggaul, mencanai, mengisar
+Memasak perlahan-lahan dengan api kecil sehingga timbul gelembung kecil | mereneh | menggaul, mencanai, mengisar
 Membuang kulit luar buah yang boleh ditanggalkan | mengupas | merincih, meraut, menguli
 Memisahkan sekam daripada beras dengan melambungkannya di atas nyiru | menampi | menyukat, mengukus, menumbuk
 Menapis bahan kering melalui ayak supaya bahagian kasar tertinggal | mengayak | menyiram, menjerang, menyimpul
@@ -1129,13 +1129,13 @@ Air begitu ___ sehingga kami dapat melihat batu kecil di dasar sungai. | jernih 
 Farah ___ halaman dengan penyapu lidi hingga semua daun kering terkumpul. | menyapu | menggulung, membilas, mengasah
 Mereka memasang ___ pada tingkap supaya nyamuk tidak dapat masuk. | jaring | baldi, selak, bantal
 Nina menekan suis kerana lampu di bilik itu masih ___. | padam | masak, cetek, tajam
-Angin petang membuat langsir nipis itu ___ ke dalam dan ke luar. | berkibar | berkarat, berkulat, bertunas
+Angin petang menyebabkan bendera di halaman ___ dengan kuat. | berkibar | berkarat, berkulat, bertunas
 Di kaunter tiket kami ___ mengikut giliran. | beratur | berkelah, menyelam, bersiul
 Atikah mengambil ___ untuk mengukur lebar kain. | pita ukur | senduk, pemadam, penyepit
 Penutup botol itu terlalu ___ sehingga sukar dipusing dengan tangan. | ketat | gebu, lapang, cetek
 Dia melukis garisan lurus menggunakan ___. | pembaris | penumbuk, kipas, tempayan
 Sebelum menanak nasi saya ___ beras sehingga air basuhannya agak jernih. | membilas | menjemur, menggoreng, memanggang
-Baju putih itu terkena kunyit lalu kelihatan tompok berwarna ___. | kuning | ungu, biru, kelabu
+Baju putih itu terkena kunyit lalu timbul tompok berwarna ___. | kuning | ungu, biru, kelabu
 Emak ___ hujung benang ke dalam lubang jarum. | memasukkan | melipat, menyental, menimbang
 Oleh sebab pokok itu tidak disiram sepanjang minggu daunnya mula ___. | layu | berkilat, melekit, membeku
 Kami meletakkan penyendal getah di bawah pintu supaya pintu itu tidak ___ ditiup angin. | terhempas | tertumpah, terbelah, terlerai
@@ -1146,9 +1146,9 @@ Mira ___ kain yang sudah kering sebelum menyimpannya di dalam laci. | melipat | 
 Kami menggunakan ___ untuk menampal semula gambar yang tertanggal. | gam | pasir, tepung, garam
 Amin menambah sedikit ___ pada sup yang kurang masin. | garam | yis, gula, susu
 Kerani itu meletakkan dokumen di dalam ___ supaya helaian tidak berselerak. | fail | periuk, lesung, penyiram
-Adunan roti ___ selepas dibiarkan seketika dengan yis. | mengembang | mengeras, menitis, mengarat
+Adunan roti ___ selepas yis dicampurkan dan doh dibiarkan seketika. | mengembang | mengeras, menitis, mengarat
 Apabila suhu cukup rendah air di dalam acuan itu ___. | membeku | mendidih, menyala, berkarat
-Bungkusan itu ___ sedikit kerana hujan terkena pada kertas pembalutnya. | basah | rangup, hening, bongkok
+Bungkusan itu ___ sedikit kerana kertas pembalutnya terkena air hujan. | basah | rangup, hening, bongkok
 Izzah ___ zip begnya supaya buku tidak terkeluar. | menutup | mengasah, menanak, mengayak
 Ikan di dalam akuarium itu terus ___ dari satu hujung ke hujung yang lain. | berenang | melompat tali, merangkak, menggelongsor
 Nenek menggunakan ___ dan alu untuk menumbuk bawang. | lesung | dulang, tempayan, penapis
@@ -1159,13 +1159,13 @@ Roti yang terlalu lama di dalam pembakar menjadi ___ dan hitam. | hangus | menta
 Tukang kebun ___ ranting yang terlalu panjang dengan gunting pangkas. | memangkas | menjerang, membalut, menyeberang
 Amir tidak perlu meneka suhu bilik kerana dia membawa ___. | termometer | kompas, pembaris, jam pasir
 Air dari paip yang tidak ditutup rapat masih ___ ke dalam besen. | menitis | berdebu, berkedut, melantun
-Ravi ___ tali kasutnya supaya tidak terpijak sendiri. | mengikat | mengisar, mengayak, menyeterika
+Ravi ___ tali kasutnya supaya dia tidak terpijak tali itu. | mengikat | mengisar, mengayak, menyeterika
 Kami meletakkan alas di bawah pasu untuk menadah ___ yang keluar dari lubang bawahnya selepas disiram. | air | kapas, sabut, kain
 Di permukaan daun itu ada titisan ___ pada awal pagi. | embun | garam, habuk, abu
 Penjual itu menggunakan penimbang untuk menentukan ___ buah mangga. | berat | warna, bau, suhu
 Kami berhenti di tepi jalan untuk ___ papan tanda yang menunjukkan arah ke pekan. | membaca | mengunyah, menguli, menjahit
-Kakak memasukkan benang ke dalam lubang jarum ___ sebelum membaiki kelim baju. | jahit | jam, kompas, penimbang
-Anak kucing itu ___ apabila terdengar plastik makanan dibuka. | mengiau | berkicau, mengembek, berkokok
+Kakak memasukkan benang ke dalam lubang ___ sebelum membaiki kelim baju. | jarum | pembaris, penimbang, gunting
+Anak kucing itu ___ apabila terdengar bunyi bungkusan makanannya dibuka. | mengiau | berkicau, mengembek, berkokok
 Kami menebuk lubang kecil pada penutup balang dengan alat yang ___. | tajam | gebu, lembut, empuk
 Kain lap itu perlu ___ kerana masih menitik selepas dicelup ke dalam air. | diperah | disikat, dipaku, diayak
 Bubur yang terlalu ___ dicairkan dengan sedikit air panas. | pekat | renggang, senyap, nyaring
@@ -1185,13 +1185,13 @@ Sup yang masih ___ dibiarkan sejuk sebelum dihidangkan. | panas | rapat, sunyi, 
 Sebelum keluar kami memastikan paip telah ditutup supaya air tidak terus ___. | mengalir | berakar, berkulat, beratur
 Kami meletakkan pinggan di atas ___ pengering supaya airnya menitis ke dalam singki. | rak | penapis, penutup, cawan
 Air mendidih di dalam cerek dan ___ keluar dari muncungnya. | wap | pasir, benih, jelaga
-Dia ___ seurat benang dengan gunting kecil. | menggunting | mencanai, menjerang, mengukus
+Dia ___ seutas benang dengan gunting kecil. | menggunting | mencanai, menjerang, mengukus
 Langit begitu ___ sehingga bintang dapat dilihat dengan jelas malam itu. | cerah | kelat, cetek, tumpul
 Untuk melembutkan kacang kering kami ___ kacang itu dalam air semalaman. | merendam | memanggang, menyidai, mengasah
 Jurugambar itu melaras ___ kamera sebelum mengambil gambar dekat. | fokus | simpulan, tombol pintu, laci
 Kami melangkah perlahan kerana lantai yang baru dimop itu masih ___. | licin | rangup, garing, bernyanyi
 Bendera itu ___ ditiup angin hingga lambangnya kelihatan jelas dari jauh. | berkibar | menggigil, membeku, berakar
-Tangan Laila ditutup dengan ___ tebal semasa dia mengeluarkan dulang panas dari ketuhar. | sarung tangan | alas meja, anak tudung, topi
+Laila memakai ___ tebal ketika mengeluarkan dulang panas dari ketuhar. | sarung tangan | alas meja, anak tudung, topi
 Suhu diukur dalam darjah dengan menggunakan ___. | termometer | jam randik, tolok hujan, penimbang
 Lukisan itu digantung pada dinding di dalam ___ kayu. | bingkai | gelas, corong, balang
 Kami menggunakan ___ untuk menuang air ke dalam botol yang bermulut kecil. | corong | pembaris, jarum, penyapu
@@ -1205,7 +1205,7 @@ Sebelum ditampal permukaan kepingan kayu itu ___ dengan kertas pasir supaya lici
 Air hujan ___ di dalam lubang di tengah jalan hingga terbentuk lopak. | bertakung | bercambah, berasap, berhabuk
 Untuk membersihkan gelas tinggi itu dia menggunakan ___ botol yang panjang. | berus | penutup, penyangkut, sarung
 Ketika pengacara bercakap dia memegang ___ supaya suaranya didengar di seluruh dewan. | mikrofon | kamera, termometer, kompas
-Ayah ___ daun pandan supaya muat di dalam periuk nasi. | menyimpul | memaku, mengepam, menggergaji
+Ayah ___ daun pandan supaya muat di dalam periuk nasi. | menyimpulkan | memaku, mengepam, menggergaji
 Potongan buah itu disimpan di dalam ___ agar kekal sejuk. | peti sejuk | rak kasut, laci meja, ketuhar
 Pokok dalam pasu kecil itu dipindahkan kerana ___ sudah tumbuh keluar dari lubang di bawah. | akarnya | bunganya, buahnya, pucuknya
 Abah membuka tingkap untuk membenarkan ___ masuk dan menyejukkan ruang tamu. | angin | kapur, kain, getah
@@ -1284,7 +1284,7 @@ Ruang tamu itu paling sangat luas antara semua bilik. | Ruang tamu itu paling lu
 Pasu ini ialah pasu yang paling tinggi sekali dalam set itu. | Pasu ini ialah pasu yang paling tinggi dalam set itu. | Pasu ini ialah pasu yang paling pendek dalam set itu., Pasu itu ialah pasu yang paling tinggi dalam set lain., Pasu ini ialah pasu yang kurang tinggi daripada pasu itu.
 Mereka membeli dua helai pisang di gerai. | Mereka membeli dua biji pisang di gerai. | Mereka membeli dua helai tikar di gerai., Mereka membeli dua ekor pisang di gerai., Mereka membeli dua biji epal di gerai.
 Dia meletakkan tiga helai pen di atas meja. | Dia meletakkan tiga batang pen di atas meja. | Dia meletakkan tiga helai kertas di atas meja., Dia meletakkan dua batang pen di atas meja., Dia meletakkan tiga ekor pen di atas meja.
-Di halaman ada seekor pokok mangga. | Di halaman ada sepohon pokok mangga. | Di halaman ada sepohon pokok rambutan., Di halaman ada dua pohon pokok mangga., Di halaman ada seutas pokok mangga.
+Di halaman ada seekor pokok mangga. | Di halaman ada sebatang pokok mangga. | Di halaman ada sebatang pokok rambutan., Di halaman ada dua batang pokok mangga., Di halaman ada seutas pokok mangga.
 Nenek menjahit tiga ekor alas meja. | Nenek menjahit tiga helai alas meja. | Nenek menjahit tiga helai sarung bantal., Nenek menjahit dua helai alas meja., Nenek menjahit tiga bilah alas meja.
 Kami membawa sehelai kereta sewa ke bengkel. | Kami membawa sebuah kereta sewa ke bengkel. | Kami mengambil sebuah kereta sewa dari bengkel., Kami membawa sebuah motosikal sewa ke bengkel., Kami membawa sebatang kereta sewa ke bengkel.
 Dia memetik sekaki mangga yang sudah masak. | Dia memetik sebiji mangga yang sudah masak. | Dia memetik sebiji mangga yang belum masak., Dia memetik sebiji jambu yang sudah masak., Dia memetik seutas mangga yang sudah masak.
@@ -1332,7 +1332,7 @@ Saya tidak pasti bilakah yang kelas itu akan bermula. | Saya tidak pasti bila ke
 Apakah yang nama kuih berinti kelapa itu? | Apakah nama kuih berinti kelapa itu? | Apakah harga kuih berinti kelapa itu?, Apakah inti kuih berbalut daun itu?, Apakah nama kuih berinti kacang itu?
 Ke manakah yang kamu hendak pergi selepas ini? | Ke manakah kamu hendak pergi selepas ini? | Dari manakah kamu datang sebelum ini?, Bilakah kamu hendak pergi ke sana?, Dengan siapakah kamu hendak pergi selepas ini?
 Berapa lamakah yang adunan itu perlu dibiarkan? | Berapa lamakah adunan itu perlu dibiarkan? | Berapa lamakah adunan itu perlu dikacau?, Apakah adunan itu perlu ditutup?, Berapa banyakkah tepung yang diperlukan?
-Buku yang manakah yang telah awak pilihkan supaya saya? | Buku yang manakah yang telah awak pilihkan untuk saya? | Buku yang manakah yang telah saya pilihkan untuk awak?, Buku yang manakah yang telah awak pulangkan kepada saya?, Buku yang manakah yang telah awak pilihkan untuk adik?
+Buku manakah yang telah awak pilihkan supaya saya? | Buku manakah yang telah awak pilihkan untuk saya? | Buku manakah yang telah saya pilihkan untuk awak?, Buku manakah yang telah awak pulangkan kepada saya?, Buku manakah yang telah awak pilihkan untuk adik?
 Kami tidak tahu berapakah yang harga kasut itu. | Kami tidak tahu berapa harga kasut itu. | Kami tidak tahu saiz kasut itu., Kami tahu berapa harga kasut itu., Kami tidak tahu berapa harga beg itu.
 Siapakah yang nama penjaga kaunter tadi? | Siapakah nama penjaga kaunter tadi? | Di manakah penjaga kaunter tadi?, Siapakah nama pelanggan di kaunter tadi?, Siapakah nama penjaga stor tadi?
 Di manakah kamu meletakkan beg itu di mana? | Di manakah kamu meletakkan beg itu? | Di manakah kamu meletakkan payung itu?, Bilakah kamu meletakkan beg itu di situ?, Di manakah saya meletakkan beg itu?
@@ -1360,7 +1360,7 @@ Waktu dalam sehari: dinihari, pagi, tengah hari, senja
 Ahli keluarga terdekat: bapa, ibu, abang, kakak
 
 Benda untuk mengelap: tuala, kain buruk, kain lap, tisu lembap
-Peralatan sukan raket: raket, kok badminton, bola tenis, tali raket
+Peralatan sukan raket: raket, bulu tangkis, bola tenis, tali raket
 Rasa asas makanan: manis, masin, masam, pahit
 Kerja menghasilkan makanan: cef, tukang roti, pembuat kek, pembuat kuih
 
@@ -1396,18 +1396,18 @@ Tanaman berumbi: ubi kayu, ubi keledek, keladi, sengkuang
 
 Bahagian dalam mulut: lidah, gusi, lelangit, gigi
 Alat membuka bungkusan: pembuka tin, pembuka botol, penarik gabus, pembuka surat
-Corak pada kain: polka dot, petak, jalur, paisli
+Corak pada kain: bintik polka, petak, jalur, paisli
 Bekas untuk kiriman pos: sampul pos, tiub pos, kotak kiriman, beg kurier
 
 Alat untuk menggaul bahan: spatula, sudip kayu, pemukul telur, pengadun
 Tempat menunggu kenderaan: perhentian, stesen, jeti, terminal
-Pokok hiasan berdaun corak: keladi hiasan, pokok puding, lidah jin, fitonia
+Pokok hiasan berdaun bercorak: keladi hiasan, pokok puding, lidah jin, fitonia
 Gelaran mengikut turutan adik-beradik: along, angah, alang, busu
 
 Bahagian sehelai baju: kolar, lengan, manset, kelepet
 Unggas di reban: ayam, puyuh, ayam belanda, ayam mutiara
 Alatan di bengkel: tukul, sepana, playar, ragum
-Benda pengikat rambut: getah rambut, cekak rambut, klip rambut, reben rambut
+Aksesori rambut: getah rambut, cekak rambut, klip rambut, reben rambut
 
 Operasi asas matematik: tambah, tolak, darab, bahagi
 Bentuk muka bumi: lembah, dataran, bukit, gaung
@@ -1455,7 +1455,7 @@ Barang untuk menyulam: benang sulam, jarum sulam, pemidang, kain sulam
 Gaya rambut biasa: tocang, sanggul, potongan bob, belah tepi
 
 Tanaman di kebun sayur: sawi, kangkung, kailan, bayam
-Dokumen urusan pekerjaan: resume, surat tawaran, surat cuti, slip gaji
+Dokumen urusan pekerjaan: resume, surat tawaran, borang cuti, slip gaji
 Barang dalam beg mandi: syampu, sabun, ubat gigi, berus gigi
 Kesan hujan pada permukaan: lopak air, jalan basah, kaca bertitis, rumput basah
 
@@ -1517,12 +1517,12 @@ Komponen pada laci: pemegang laci, rel laci, panel depan, alas laci
 Hidangan berkuah untuk sarapan: soto, mi sup, lontong, laksa
 Alat latihan muzik: metronom, penala, dirian not, buku not
 Barang pelindung daripada mentari: topi lebar, krim suria, payung suria, cermin gelap
-Penanda waktu di sekolah: loceng rehat, waktu balik, waktu masuk, waktu kelas
+Waktu dalam jadual sekolah: waktu rehat, waktu balik, waktu masuk, waktu kelas
 
 Bahagian tangan manusia: ibu jari, buku jari, tapak tangan, pergelangan
 Hiasan untuk bungkusan hadiah: reben, roset, pelekat hiasan, tali rafia
 Petugas di hotel: penyambut tamu, pembantu bilik, pembawa beg, pengurus hotel
-Tanaman untuk minuman: teh, kopi, koko, roselle
+Tanaman untuk minuman: teh, kopi, koko, rosel
 
 Sukan di gelanggang: skuasy, badminton, tenis, sepak takraw
 Sarapan ringkas di rumah: bijirin, oat segera, roti bakar, telur mata
@@ -1560,7 +1560,7 @@ Anggota untuk melangkah: paha, lutut, betis, buku lali
 Petugas di kedai: jurujual, juruwang, penyelia, jurupromosi
 
 Barang menggilap kasut: pengilat kasut, berus kasut, kain pengilat, span kasut
-Kaedah memasak dengan air: merebus, mengukus, mereneh, mencelur
+Kaedah memasak dengan air atau wap: merebus, mengukus, mereneh, mencelur
 Kenderaan darat beroda dua: motosikal, skuter, basikal, moped
 Buah kering untuk snek: kismis, kurma, prun, aprikot kering
 
@@ -1592,7 +1592,7 @@ Burung biasa di bandar: merpati, pipit, gagak, tiong
 Bekas makanan untuk berkelah: bekas sandwic, pinggan kertas, cawan plastik, kotak bekal
 Perincian jahitan pada pakaian: kelim, lisu pemadan, lubang butang, jahitan tepi
 Bahagian pada pokok pisang: jantung pisang, pelepah, umbut, tandan
-Istilah skor dalam sukan: seri, mata, jaringan, set
+Istilah keputusan atau pemarkahan dalam sukan: seri, mata, jaringan, set
 
 Bentuk permukaan bumi: tanjung, teluk, pulau, semenanjung
 Peralatan penyediaan kopi: turas kopi, pengisar kopi, teko kopi, cerek muncung
@@ -1620,7 +1620,7 @@ Dokumen untuk perjalanan: pasport, visa, pas berlepas, tiket tren
 Jenis lampu di rumah: lampu meja, lampu tidur, lampu siling, lampu dinding
 
 Makanan dicicah kuah kacang: sate, ketupat, nasi impit, cucur udang
-Cara menjaga kuku: potong kuku, kikir kuku, gilap kuku, bersih kuku
+Cara menjaga kuku: potong kuku, kikir kuku, gilap kuku, bersihkan kuku
 Peralatan bola tampar: bola tampar, jaring, tiang jaring, antena jaring
 Bahagian luar kereta: bampar, bonet, gril, cermin sisi
 
@@ -1640,7 +1640,7 @@ Bahan pembalut makanan: daun pisang, kertas minyak, kerajang, plastik lekap
 Bunyi haiwan peliharaan: ngeong, salakan, kicauan, dengkuran
 
 Jenis kerepek pasar: kerepek ubi, kerepek bawang, kerepek keladi, kerepek tempe
-Alat untuk menyatukan dokumen: kokot, pengikat fail, klip kertas, klip binder
+Alat untuk menyatukan dokumen: kokot, pengikat fail, klip kertas, klip lipat
 Haiwan penggali tanah: cacing tanah, anjing tanah, landak, tenggiling
 Bahagian utama payung: jejari, batang payung, pemegang, kanopi
 
@@ -1732,7 +1732,7 @@ Jenis cuti pekerja: cuti tahunan, cuti sakit, cuti kecemasan, cuti belajar
 Benda untuk mengelap: kain lap, tisu dapur, span lembap, kain kapas
 Hidangan berasaskan pulut: lemang, pulut panggang, seri muka, wajik
 Kelengkapan bersama telefon: fon telinga, pengecas, kabel data, sarung telefon
-Unit berat dan jisim: gram, kilogram, auns, paun
+Unit jisim: gram, kilogram, auns, paun
 
 Kata yang meniru bunyi: tik-tok, kokok, dentum, ciap-ciap
 Barang untuk memanggang: ketuhar, dulang bakar, rak ketuhar, sarung ketuhar
@@ -1776,7 +1776,7 @@ Kata tentang tanah tinggi: puncak, cerun, lereng, rabung
 
 Kad dalam dompet: kad pengenalan, kad bank, kad pelajar, kad keahlian
 Bahagian pada beg: pemegang, poket, tali galas, zip
-Bahan hiasan taman: batu hiasan, lampu taman, patung taman, air pancut
+Hiasan taman: batu hiasan, lampu taman, patung taman, air pancut
 Pekerjaan dalam kesihatan: doktor gigi, ahli farmasi, jururawat, pakar diet
 
 Pekerjaan dengan kenderaan: pemandu bas, juruterbang, kapten feri, pemandu teksi
@@ -1816,7 +1816,7 @@ Tempat berjalan santai: taman tasik, laluan pesisir, persiaran, taman botani
 
 Perisa aiskrim biasa: vanila, coklat, strawberi, pudina
 Haiwan moluska: sotong, siput, tiram, kupang
-Alatan pembentangan di pejabat: projektor, papan putih, skrin tayang, pen penanda
+Alatan pembentangan di pejabat: projektor, papan putih, skrin tayangan, pen penanda
 Penjagaan pokok dalam pasu: tukar pasu, gembur tanah, siram pokok, buang daun tua
 
 Jenis penutup tingkap: langsir, bidai kayu, bidai gulung, tirai renda
@@ -1974,7 +1974,7 @@ Produk dibuat daripada kayu: penyepit kayu, papan potong, senduk kayu, bingkai k
 Sayuran jenis akar: lobak merah, sengkuang, bit, lobak putih
 Bahagian gelanggang badminton: jaring, garisan servis, tiang jaring, petak servis
 
-Alat di bengkel jahit: patung jahit, roda surih, mesin jahit, seterika
+Kelengkapan di bengkel jahit: patung jahit, roda surih, mesin jahit, seterika
 Haiwan dibela untuk telurnya: ayam, itik, puyuh, angsa
 Nama buah beri: raspberi, strawberi, beri biru, mulberi
 Peralatan mengurut badan: kerusi urut, bola urut, penggelek urut, pad urut
@@ -2150,7 +2150,7 @@ Tanda pada papan cuaca: ikon matahari, ikon awan, ikon hujan, ikon petir
 Kedudukan ketika tidur: telentang, mengiring, meniarap, meringkuk
 
 Alat di bilik rawatan: stetoskop, termometer, pita ukur, penimbang
-Perisa minuman masam: asam boi, lemon, limau kasturi, roselle
+Bahan minuman yang memberi rasa masam: asam boi, lemon, limau kasturi, rosel
 Cara berjalan yang berbeza: berjengket, terhincut, terhuyung, berlenggang
 Tempat membeli bunga: pasar bunga, kedai bunga, nurseri, gerai bunga
 
@@ -2165,7 +2165,7 @@ Benda di papan kenyataan: poster, notis, jadual, risalah
 Kelengkapan pada lengan: pelindung siku, sarung lengan, gelang sukan, lilitan kapten
 
 Hidangan mi berkuah tempatan: mi kari, mi rebus, laksa utara, soto mi
-Aksesori untuk mengemaskan rambut: cekak, klip rambut, getah rambut, pin rambut
+Aksesori untuk mengemaskan rambut: cekak rambut, klip rambut, getah rambut, pin rambut
 Mainan untuk aktiviti air: baldi mainan, bot mainan, itik getah, roda air
 Pengangkutan untuk mengangkut hasil kebun: lori kebun, pikap, treler kebun, kereta sorong
 
@@ -2241,7 +2241,7 @@ Tempat mengisi masa lapang: taman, pawagam, galeri, gelanggang
 
 Perkara dicatat dalam resipi: sukatan, bahan, suhu ketuhar, masa memasak
 Kelengkapan keselamatan ketika berbasikal: topi keledar, lampu hadapan, loceng basikal, pemantul
-Jenis kayu pertukangan: jati, cengal, meranti, nyatoh
+Jenis kayu pertukangan: jati, cengal, meranti, nyatuh
 Unsur dalam muzik: irama, melodi, harmoni, nada
 
 Posisi badan ketika berehat: berbaring, menyandar, bersila, menelentang
@@ -2280,7 +2280,7 @@ Gas nadir: argon, neon, helium, kripton
 Kuih dibungkus daun: lepat pisang, tepung bungkus, nagasari, pulut inti
 
 Permainan guna papan: congkak, catur, dam, karom
-Cara bergerak di udara: melayang, terbang, menggelungsur, meluncur
+Cara bergerak di udara: melayang, terbang, menjunam, berlegar-legar
 Huruf vokal tunggal: a, e, i, u
 Sayur daripada akar: lobak merah, lobak putih, bit, sengkuang
 
@@ -2297,10 +2297,10 @@ Cara bergerak orang ramai: berarak, berbaris, beriringan, berduyun
 Teknik membentuk tembikar: teknik picit, teknik pilin, teknik keping, teknik putar
 Bunyi bahan rapuh patah: kertak, keretak, krek, keretup
 Kata berawalan di: disapu, dibasuh, dijemur, dikemas
-Planet gergasi suria: Musytari, Zuhal, Uranus, Neptun
+Planet gergasi dalam Sistem Suria: Musytari, Zuhal, Uranus, Neptun
 
 Bahagian pada basikal: pedal, rantai, hendal, pelana
-Kuih digoreng rangup: kuih siput, karipap, kuih tiram, cucur udang
+Kudapan yang digoreng hingga rangup: kuih siput, kerepek pisang, kuih tiram, rempeyek
 Kata bermula ca: cawan, cahaya, cacing, cabang
 Kata bermula ce: ceri, cerek, cekap, cepat
 
@@ -2315,7 +2315,7 @@ Bahan pengisi kusyen: span, sabut, kapas, lateks
 Gerak diulang berkali-kali: berulang-alik, berputar-putar, berkitar, mundar-mandir
 
 Gerakan secara berpusing: berputar, berpilin, berpusar, berligar
-Warna bernama buah: jingga, pic, zaitun, plum
+Warna yang dinamakan sempena buah: jingga, warna pic, hijau zaitun, merah ceri
 Alat menanda ukuran: pembaris, pita ukur, sesiku L, jangka tolok
 Ibu negeri utara: Kangar, Alor Setar, George Town, Ipoh
 
@@ -2344,7 +2344,7 @@ Bentuk dengan sudut: segi tiga, rombus, trapezium, oktagon
 Objek di angkasa: asteroid, komet, nebula, galaksi
 Jenis jus buah: jus mangga, jus epal, jus oren, jus nanas
 
-Perkakasan pada daun pintu: selak, kunci, engsel, palang
+Perkakasan pada pintu: selak, kunci, engsel, palang
 Alat muzik bertali petik: gambus, ukulele, mandolin, harpa
 Bentuk tinggalan tulisan: manuskrip, prasasti, catatan, surat lama
 Kata bermula ra: rakit, raga, rajin, rakan
@@ -2387,7 +2387,7 @@ Perasaan apabila keliru: bingung, buntu, keliru, terpinga-pinga
 Kata berakhir ut: rabut, karut, larut, serut
 Benda seakan bentuk kon: corong, skitel, kon aiskrim, topi pesta
 Hidangan berkuah santan: lodeh, gulai lemak, laksa lemak, opor ayam
-Alat mengikat bungkusan: tali rafia, pita pelekat, gelang getah, dawai ikat
+Bahan untuk mengikat atau mengedap bungkusan: tali rafia, pita pelekat, gelang getah, dawai ikat
 
 Bahagian dalam piano: dawai piano, tukul piano, peredam, papan gema
 Sifat kain selepas dicuci: bersih, lembap, renyuk, harum
@@ -2420,9 +2420,9 @@ Sifat suara kedengaran: garau, serak, nyaring, sengau
 Istilah dalam pecahan: pengangka, penyebut, palang pecahan, pecahan wajar
 
 Kata bermula ke: kelapa, kerusi, kedai, ketam
-Alat menyukat di dapur: cawan sukat, sudu sukat, penimbang, jag sukat
+Alat menyukat di dapur: cawan penyukat, sudu penyukat, penimbang, jag penyukat
 Kerpasan dari langit: gerimis, salji, hujan batu, hujan beku
-Motif hiasan geometri: chevron, jalur, grid, zigzag
+Motif hiasan geometri: jalur V, jalur selari, kekisi, garis zigzag
 
 Hidangan berasaskan ikan: keropok lekor, otak-otak, pais ikan, sata
 Posisi kaki sewaktu duduk: bersila, bersimpuh, berlunjur, bersilang kaki
@@ -2444,9 +2444,9 @@ Kata berakhir it: bukit, langit, sakit, sempit
 Pekan di Pahang: Bentong, Raub, Temerloh, Jerantut
 Haiwan jenis amfibia: katak, kodok, salamander, sesilia
 
-Bentuk garisan lukisan: lurus, beralun, melengkung, putus-putus
+Jenis garisan dalam lukisan: lurus, beralun, melengkung, putus-putus
 Kuih manis berinti: onde-onde, kuih koci, ketayap, badak berendam
-Alat berkait jam: pendulum, spring jam, gear jam, jarum jam
+Bahagian pada jam mekanik: bandul, pegas jam, gear jam, jarum jam
 Kata berakhir iku: siku, liku, bersiku, berliku
 
 Bahan untuk mewarna: krayon, pensel warna, cat poster, pen penanda
@@ -2469,7 +2469,7 @@ Proses perubahan jirim: peleburan, pembekuan, pemeluwapan, penyejatan
 Juadah sarapan Malaysia: roti canai, lontong, mi goreng, tosai
 Kata berakhir ah: mudah, indah, rendah, ramah
 
-Bentuk gubahan muzik: rondo, sonata, variasi, fug
+Bentuk gubahan muzik: rondo, sonata, variasi, fuga
 Benda geometri rata: bulatan, segi lima, rombus, bujur
 Kata dengan awalan pasca: pascabayar, pascatuai, pascaujian, pascasiswazah
 Bekas air tradisional: kendi, buyung, labu sayong, tempayan
@@ -2492,9 +2492,9 @@ Bahan anyaman tradisional: bilah buluh, rotan, mengkuang, daun pandan
 Makanan Sarawak terkenal: mi kolok, kek lapis, umai, manok pansoh
 Alat kerja tukang emas: kikir halus, angkup, tolok cincin, penimbang mini
 Kata bermula sa: sabun, sayang, sayur, sabar
-Kata kerja percikan air: menitis, merintik, memercik, merenjis
+Kata kerja berkaitan air yang tersebar: memercik, merenjis, menyembur, menyimbah
 
-Bunyi gulungan gendang: dentum, gedebuk, degap, dentam
+Bunyi hentakan yang kuat: dentum, gedebuk, gedebum, dentam
 Kata bermula bi: bibir, biji, bimbang, bintang
 Jenis gear utama: gear taji, gear heliks, gear kon, gear cacing
 Bahan pilihan untuk ukiran: kayu jati, batu kapur, sabun buku, lilin keras
@@ -2522,7 +2522,7 @@ Nyanyian mengikut bilangan: solo, duet, trio, kuartet
 Gerak ke tepi: menyisih, mengelak, menganjak, mengalih
 Alat ditiup dengan bibir: trombon, tuba, kornet, hon Perancis
 Bandar di Kelantan: Kota Bharu, Tanah Merah, Tumpat, Pasir Mas
-Nama logam berkilat: emas, perak, tembaga, gangsa
+Logam tulen yang berkilat: emas, perak, tembaga, platinum
 
 Bahan penebat elektrik: getah, mika, bakelit, porselin
 Teknik vokal nyanyian: falseto, yodel, vibrato, staccato
@@ -2551,7 +2551,7 @@ Kata berakhir asan: balasan, ulasan, alasan, bahasan
 
 Unit ukuran tenaga: joule, kalori, kilojoule, kilokalori
 Kata bermula ge: gelang, gelas, gerai, gerimis
-Gerak menggelinding di tanah: bergolek, berguling, mengguling, menggolek
+Kata kerja berkaitan gerakan bergolek: bergolek, berguling, menggulingkan, menggolekkan
 Kuih manis Kelantan: akok, jala mas, tahi itik, buah tanjung
 
 Kemasan pelindung kayu: lakuer, varnis, kemasan lilin, minyak kayu
@@ -2559,9 +2559,9 @@ Bahagian ruang persembahan: pentas, bilik salin, ruang penonton, sayap pentas
 Alat bantu mengangkat: pengumpil, takal, bicu, kren
 Kata bermula mu: muka, mulut, mudah, murah
 
-Peralatan pakaian lama: mesin jahit, gelendong, bidal, jarum tangan
+Alatan jahitan tradisional: jarum jahit, gelendong, bidal, gunting jahit
 Kata berakhir kata: kata, berkata, sekata, berkata-kata
-Bunyi nada logam: ting, tong, tang, teng
+Bunyi dentingan logam: ting, denting, gemerincing, kelentang
 Sumber serat tumbuhan: kapas, rami, jut, sisal
 
 Serangga yang bersayap: rama-rama, pepatung, belalang, kumbang
@@ -2646,7 +2646,7 @@ Pelarut atau penipis cat: air, turpentin, spirit mineral, tiner
 
 Seni kemasan dinding: mural, mozek, stensil, fresko
 Pulau sekitar Singapura: Sentosa, Pulau Ubin, Pulau Tekong, Pulau Semakau
-Unit berat metrik: miligram, gram, kilogram, tan
+Unit jisim metrik: miligram, gram, kilogram, tan
 Kata bermula ja: jagung, jahit, jarum, jambatan
 
 Jenis lukisan wajah: potret diri, profil, karikatur, siluet
@@ -2662,7 +2662,7 @@ Kata berakhir at: rapat, pekat, dekat, ketat
 Jenis artifak seramik: pasu, kendi, mangkuk, tempayan
 Kata berakhir aman: taman, zaman, laman, nyaman
 Nombor berakhir belas: sebelas, dua belas, tiga belas, empat belas
-Bunyi daripada enjin: mengaum, menderum, mendengung, berdesing
+Bunyi daripada enjin: auman, deruman, dengungan, desingan
 
 Kata rasa gembira: senang hati, suka hati, riang ria, berbesar hati
 Kegunaan logam timah: saduran tin, pateri lembut, aloi piuter, aloi gangsa
@@ -2677,11 +2677,11 @@ Nama pulau Thailand: Phuket, Ko Samui, Ko Lanta, Ko Chang
 Kata bermula mo: motor, mohon, modal, moden
 Bentuk berhujung tajam: bintang, anak panah, belah ketupat, segi tiga
 Sukan menggunakan kaki: sepak takraw, futsal, bola sepak, lumba lari
-Alatan origami asas: kertas warna, alas lipat, tulang lipat, klip kecil
+Keperluan untuk origami: kertas lipat, alas lipat, alat pelipat, rajah lipatan
 
 Bahagian gitar elektrik: tombol nada, soket kabel, pikap, suis pikap
 Motif batik berunsur bunga: bunga raya, bunga orkid, bunga kenanga, bunga melur
-Kata berakhir em: item, modem, sistem, stem
+Kata berakhir em: item, modem, sistem, teorem
 Gerak mengelilingi objek: mengitari, meronda, mengelilingi, mengorbit
 
 Kata berakhir ring: kering, piring, garing, jaring
@@ -2734,7 +2734,7 @@ Kata berakhir am: malam, garam, hitam, kolam
 Pekan di Pahang: Gambang, Kuala Lipis, Mentakab, Benta
 Aksesori pemain biola: busur, damar, alas bahu, alas dagu
 
-Bahagian pada mata: iris, pupil, kornea, retina
+Bahagian pada mata: iris, anak mata, kornea, retina
 Bahan untuk batik: lilin batik, pewarna, kain putih, damar
 Kata berakhir un: sabun, daun, tahun, kebun
 Gerak mulut berkomunikasi: tersenyum, bersiul, berbisik, berdeham
@@ -2749,7 +2749,7 @@ Alat menanda kayu: tolok tanda, sesiku, pensel tukang, kapur garis
 Kuih dengan kaedah kukus: pau, apam, putu piring, kuih lapis
 Kata bermula ja: jala, jarak, jagung, jahit
 
-Alat melihat objek jauh: binokular, teleskop, monokular, teodolit
+Alat optik untuk melihat objek jauh: binokular, teleskop, monokular, teropong bidik
 Tepian tempat berair: tebing, pesisir, pantai, gigi air
 Kata bermula ter: termos, teratai, terung, teres
 Bandar di Sumatera: Medan, Padang, Palembang, Pekanbaru
@@ -2794,19 +2794,19 @@ Tarian masyarakat Malaysia: ngajat, sumazau, sewang, joget
 Kata berakhir aji: kaji, gaji, saji, bergaji
 Fenomena cahaya siang: pelangi, halo suria, fatamorgana, bayang
 
-Buah kulit berduri: nanas, durian, sirsak, salak
-Kata berawalan ma: matahari, makanan, majalah, mangkuk
-Bahan fotografi awal: plat kaca, plat kering, plat basah, filem gulung
+Buah berkulit berduri: durian, durian belanda, salak, buah berangan
+Kata bermula ma: matahari, makanan, majalah, mangkuk
+Medium rakaman fotografi awal: plat perak, plat kaca, plat ferotip, filem gulung
 Gas berunsur karbon: metana, etana, propana, butana
 
 Bahan lapisan jalan: tar, asfalt, konkrit, batu turap
-Bahagian pembuat wau: rangka buluh, benang teraju, ekor wau, busur dengung
+Bahagian wau: rangka buluh, benang teraju, ekor wau, busur dengung
 Huruf tanpa garis lengkung: A, K, M, Z
 Kata berakhir arung: sarung, karung, warung, harung
 
-Kegunaan tali awal: mengikat, menambat, menarik, menggantung
+Kegunaan tali: mengikat, menambat, menarik, menggantung
 Kata berakhir aris: garis, waris, laris, baris
-Bentuk permukaan lensa: cembung, cekung, rata, melengkung
+Bentuk permukaan kanta: dwicembung, dwicekung, rata-cembung, rata-cekung
 Bunyi burung tanpa kata: ciap, kicau, decit, kuak
 
 Istilah arah di kapal: haluan, buritan, sisi kiri, sisi kanan
@@ -2832,7 +2832,7 @@ Jenis bantal berlainan isi: bantal kekabu, bantal kapas, bantal bulu, bantal spa
 Kata bermula sa: sabut, salur, sabak, sarung
 Istilah sebuah perjanjian: muafakat, sepakat, persetujuan, kata putus
 Alat untuk mengetuk: tukul kuku, penukul getah, tukul besi, tukul kayu
-Bahan tuangan arca: plaster, damar resin, simen, lilin
+Bahan tuangan arca: plaster, resin, simen, lilin
 
 Sungai di Sarawak: Rajang, Baram, Lupar, Limbang
 Jenis peralatan kaca: bikar, silinder sukat, botol reagen, tabung uji
@@ -2841,7 +2841,7 @@ Nasi berperisa tempatan: nasi kerabu, nasi dagang, nasi ulam, nasi lemak
 
 Kata berakhir ap: atap, asap, lelap, tahap
 Alat memahat arca: pahat rata, pahat lengkung, tukul kayu, kikir batu
-Bahagian pada bunga: kelopak, sepal, stamen, putik
+Bahagian pada bunga: kelopak, ranggi, benang sari, putik
 Bunyi air deras: deruan, gemuruh, desiran, deburan
 
 Kata kerja mengangkat: menjulang, menatang, mengangkat, mendukung
@@ -2857,7 +2857,7 @@ Alat untuk mengetatkan nat: sepana, kunci soket, sepana laras, kunci gelang
 Kata berakhir is: manis, nipis, tulis, garis
 Sungai di Semenanjung: Pahang, Perak, Muda, Bernam
 Jenis kayu tukangan: jati, meranti, cengal, nyatuh
-Simbol dalam muzik: klef, tanda rehat, garis bar, tanda ulangan
+Simbol dalam muzik: klef, tanda rehat, tanda palang, tanda ulangan
 
 Hidangan bersambal tempatan: sambal sotong, sambal udang, sambal petai, sambal tempe
 Kata berakhir ular: ular, menular, tertular, popular
@@ -2901,7 +2901,7 @@ Bahan buat tingkap: kaca, aluminium, kayu, keluli
 
 Gerak turun naik: melantun, mengangguk, melompat, menghenjut
 Bunga wangi halaman: melur, kenanga, cempaka, kemboja
-Bunyi angin perlahan: desau, desir, susur angin, deru angin
+Bunyi tiupan angin: desau, desir, siulan, deru
 Kata berakhir arap: harap, garap, sarap, mengharap
 
 Kategori lukisan seni: potret, landskap, alam benda, abstrak
@@ -2910,7 +2910,7 @@ Haiwan bertelur di air: katak, ikan keli, sotong, obor-obor
 Alat untuk membentuk tembikar: roda tembikar, dawai potong, span basah, rusuk kayu
 
 Pereka karya visual: pelukis, pengarca, jurufoto, pelakar
-Mimik ketika tertawa: tersenyum, tersengih, terkekeh, terbahak
+Reaksi ketika terhibur: tersenyum, tersengih, terkekeh, terbahak-bahak
 Benda yang mengembang: belon, doh roti, span basah, tilam angin
 Kata berakhir udah: sudah, mudah, ludah, sesudah
 
@@ -2924,13 +2924,13 @@ Gerak menuju ke atas: mendaki, memanjat, menaik, menanjak
 Tumbuhan kawasan bakau: api-api, perepat, nipah, tumu
 Alat muzik ditiup: suling, serunai, rekoder, harmonika
 
-Hiasan kertas sambutan: riben kertas, roset kertas, jalur kertas, konfeti
+Hiasan kertas untuk sambutan: reben kertas, roset kertas, jalur kertas, konfeti
 Kuih guna tepung pulut: kuih bom, puteri mandi, buah melaka, kuih koci
 Kata bermula lu: lulur, lutut, lupa, lubang
 Kata berkait kesal: sesal, terkilan, menyesal, kesalan
 
 Kata berakhir anda: anda, tanda, randa, ganda
-Alat ukur permukaan rata: aras buih, pembaris lurus, sesiku, tali ladung
+Alat memeriksa kedudukan atau jajaran: aras buih, pembaris lurus, sesiku, tali ladung
 Bentuk seperti tiub: straw, paip, seruling, hos
 Perasaan apabila malu: segan, malu, tersipu, serba salah
 
@@ -2950,8 +2950,8 @@ Bahagian mesin taip: tuil balik, reben dakwat, kekunci, penggelek
 Kata dengan awalan anti: antikarat, antibeku, antikulat, antiair
 
 Perasaan sebelum mencuba: teruja, gusar, waswas, gementar
-Kata berakhir adu: madu, padu, adu, seradu
-Sumber cahaya sebelum elektrik: damar, suluh, pelita, lilin
+Kata berakhir adu: madu, padu, adu, mengadu
+Sumber cahaya sebelum elektrik: jamung damar, suluh buluh, pelita, lilin
 Bentuk seperti sfera: guli, glob, bebola, bola boling
 
 Tindakan membawa benda: mengusung, memikul, menggalas, menjinjing
@@ -2979,7 +2979,7 @@ Gerak haiwan di tanah: melata, merayap, berjingkat, menerkam
 Benda teknologi komunikasi lama: telegraf, mesin teleks, telefon dail, radio dua hala
 Warna hitam dan putih: putih susu, hitam arang, putih gading, hitam legam
 
-Negara berjiran Malaysia: Thailand, Indonesia, Brunei, Singapura
+Negara jiran Malaysia: Thailand, Indonesia, Brunei, Singapura
 Bahan dari tanah liat: tembikar, seramik, porselin, terakota
 Alat memeriksa masa: jam pasir, jam air, jam matahari, jam randik
 Teknik lorekan pensel: lorek silang, lorek sehala, lorek bulat, lorek titik
@@ -2992,7 +2992,7 @@ Bentuk rentak muzik: rentak dua, rentak tiga, rentak empat, rentak enam
 Hiasan untuk pesta: belon, panji kecil, roset, reben
 Hasil kraf logam: dulang piuter, pasu tembaga, bros perak, loket emas
 Kata berakhir adan: badan, padan, sempadan, teladan
-Sukat cecair metrik: liter, mililiter, sentiliter, desiliter
+Unit isi padu metrik: liter, mililiter, sentiliter, desiliter
 
 Benda menyerupai silinder: tin susu, batang kapur, paip besi, bateri AA
 Kata bermula ke: kertas, kebun, kenal, ketat
@@ -3004,8 +3004,8 @@ Bandar di Pulau Pinang: Balik Pulau, Bayan Lepas, Butterworth, Kepala Batas
 Tona warna ungu: ungu terung, ungu nila, ungu lembayung, ungu muda
 Gerakan cepat ke depan: meluru, meluncur, memecut, memintas
 
-Kata dengan awalan pra: prasekolah, prakata, prabayar, prasyarat
-Jenis mi tempatan: kuetiau, mihun, suhun, mi kuning
+Kata dengan awalan pra: prasekolah, prabayar, prasyarat, prasiswazah
+Jenis mi tempatan: kuetiau, bihun, suhun, mi kuning
 Alat kerja jurufoto: kamera, tripod, denyar, pemantul
 Bahagian kaki burung: paha, betis, jari kaki, kuku
 
@@ -3022,17 +3022,17 @@ Bentuk permata potong: kusyen, titisan, puteri, marquise
 Istilah ukuran bulatan: jejari, diameter, lilitan, pi
 Kata kerja awalan meN: mewarna, menyikat, mencuci, mengelap
 Bahan kapal tradisional: kayu cengal, damar, sabut, tembaga
-Alat muzik berbilah: zilofon, marimba, metalofon, gambang
+Alat muzik berbilah: xilofon, marimba, metalofon, gambang
 
 Haiwan tidak bertulang belakang: sotong, obor-obor, cacing, siput
 Teknik seni cetak: cetak timbul, cetak datar, cetak dalam, cetak saring
 Kata berakhir us: khusus, terus, halus, urus
-Simbol arah pada peta: timur laut, barat laut, tenggara, barat daya
+Arah perantaraan pada peta: timur laut, barat laut, tenggara, barat daya
 
 Kata bermula ro: roda, rotan, rosak, roti
 Jenis sayur kekacang: kacang botor, kacang panjang, kacang buncis, kacang pis
 Alat muzik atas pentas: dram, bes, trompet, seruling
-Makanan berhidang berkuah: sup tulang, soto ayam, bakso, mi rebus
+Hidangan berkuah: sup tulang, soto ayam, bakso, mi rebus
 
 Benda berbentuk lingkar: spring, ubat nyamuk, cangkerang, gerudi ulir
 Aliran muzik biasa: keroncong, jazz, blues, klasik
@@ -3114,7 +3114,7 @@ Contoh mesin ringkas: tuas, takal, roda bergandar, baji
 Bahan penutup bumbung: zink, genting, rumbia, bitumen
 Kata berakhir ari: hari, tari, jari, lari
 
-Jenis kain nipis: voile, sifon, organza, muslin
+Jenis kain nipis: kain kasa, sifon, organza, muslin
 Kata bermula ra: rata, racik, rapat, rakus
 Kata ganda tentang bunyi: hiruk-pikuk, dentam-dentum, riuh-rendah, degap-degup
 Pekan pesisir barat: Klang, Lumut, Kuala Kedah, Port Dickson
@@ -3152,9 +3152,9 @@ Kata berawalan se: sekeping, secebis, sehelai, seutas
 Bahan lentur semula jadi: getah, rotan, kapas, sutera
 Kata berakhir isir: sisir, pesisir, menyisir, tersisir
 Alat mengukur sudut: protraktor, klinometer, goniometer, teodolit
-Gerak terapung di air: hanyut, terapung, berakit, belayar
+Cara bergerak di permukaan air: hanyut, berakit, belayar, mendayung
 
-Alat pengukur isipadu: pipet, buret, picagari, kelalang sukat
+Alat pengukur isi padu: pipet, buret, picagari, kelalang sukat
 Jajanan berasa manis: ais kacang, cendol, sagun, halwa betik
 Kerja menghasilkan bunyi: meniup, memetik, menggesek, mengetuk
 Kata berakhir us: lurus, kurus, halus, arus
@@ -3162,7 +3162,7 @@ Kata berakhir us: lurus, kurus, halus, arus
 Seni susun bahan: kolaj, mozek, montaj, pemasangan
 Kata bermula se: sejuk, semut, senja, serai
 Gerak menjulang ke atas: mendongak, menjengket, berdiri, melonjak
-Reka bentuk bekas minum: cawan, gelas, goblet, kole
+Jenis bekas minum: cawan, gelas, piala, kole
 
 Perasaan sesudah berehat: segar, ringan, lega, tenteram
 Jenis lampu tradisional: lantera, tanglung, pelita, fanus
@@ -3179,7 +3179,7 @@ Gerak membuka lipatan: mengurai, menghampar, membentang, mengembangkan
 Kain dipakai di pinggang: samping, kain pelikat, sarung, bengkung
 Alat seni cetak blok: blok ukir, penggelek, dakwat cetak, pengikis
 
-Bentuk ruang simpanan: almari, laci, peti, lokar
+Tempat menyimpan barang: almari, laci, peti, loker
 Bunyi dari tali: petikan, gesekan, sentilan, dengungan
 Kata berakhir ih: alih, pulih, pilih, kasih
 Hidangan mi berkuah: mi kari, mi sup, mi bandung, mi udang
@@ -3408,12 +3408,12 @@ Bunyi loceng di / hujung koridor menandakan / waktu rehat sudah bermula.
 Tayar belakang motosikal / yang tersadai itu / kelihatan kempis.
 Tiupan angin petang / menggoyangkan ranting kering / yang masih tersangkut.
 Abang menggunakan gunting / dapur untuk memotong / tali rafia.
-Ikan bilis itu / digoreng hingga rangup sebelum / sambal dimasukkan.
+Ikan bilis itu / digoreng hingga rangup sebelum / digaul dengan sambal.
 Awan gelap di / kaki langit mula / memenuhi ruang di atas bukit.
 Fatin menyelitkan penanda / buku di antara dua / halaman yang belum dibacanya.
 Pekebun itu hanya / memetik buah betik / yang sudah masak.
 Kami menyimpan alat / kebun di dalam pasu / yang sudah retak itu.
-Mekanik mengetatkan skru / yang longgar pada / pemegang motosikal.
+Mekanik mengetatkan skru / yang longgar pada / hendal motosikal.
 Adunan yang sudah / sebati itu boleh / dituang ke dalam loyang.
 Lampu isyarat di / hadapan sekolah baru / bertukar hijau.
 Ibu menuang air / suam ke dalam / cawan yang masih kosong.
@@ -3421,7 +3421,7 @@ Penumpang di hadapan / saya mengalihkan begnya supaya / saya dapat lalu.
 Beberapa helai daun / kari jatuh apabila / dahan itu digoncang.
 Murid-murid dari kelas / muzik beratur di / luar makmal.
 Sudu kayu yang / dicari Farah terselit / di celah pinggan.
-Kedai yang terletak / di hujung simpang itu / kehabisan telur sebelum tengah hari.
+Kedai yang terletak / di penjuru simpang itu / kehabisan telur sebelum tengah hari.
 Dahan pokok mangga / itu melentur kerana / sarat dengan buah.
 Juruteknik sedang memeriksa / soket yang tidak / berfungsi sejak pagi tadi.
 Benang putih itu / mudah dilihat apabila / diletakkan di atas kain gelap.
@@ -3440,7 +3440,7 @@ Jalan tanah merah / menjadi licin apabila / terkena hujan lebat.
 Anak pokok cili / perlu disiram apabila / tanahnya mula kering.
 Dina menggunakan span / lembut untuk menggosok / bekas plastik yang kotor.
 Bungkusan kain itu / terlalu besar untuk / dimasukkan ke dalam laci.
-Kipas siling yang / dipasang pada kelajuan paling / rendah itu berpusing perlahan.
+Kipas siling yang / dilaraskan pada kelajuan paling / rendah itu berpusing perlahan.
 Siti memusingkan tombol / paip sehingga air / berhenti mengalir.
 Tembikai yang sudah / dipotong boleh disimpan / di dalam peti sejuk.
 Jiran itu mengepam / tayar sebelum membawa / basikalnya keluar.
@@ -3479,7 +3479,7 @@ Jarum jam dinding / itu masih bergerak walaupun / baterinya sudah lemah.
 Langsir yang ditarik / oleh Hani tersangkut / pada selak tingkap.
 Puan Salmah menuang / lebihan kuah ke dalam / bekas bertutup.
 Bayi itu terus / lena walaupun terdengar bunyi / pintu depan ditutup.
-Kami memetik dua / tangkai daun kesum untuk / dimasukkan ke dalam kuah.
+Kami memetik dua / tangkai kesum untuk / dimasukkan ke dalam kuah.
 Penjaja menggunakan penyepit / panjang untuk mengambil / tauhu goreng.
 Pemandu bas tidak / dapat membelok kerana / sebuah kereta menghalang laluan.
 Faris menyandarkan penyapu / lidi pada dinding / belakang rumah.
@@ -3501,7 +3501,7 @@ Bahan yang dimasukkan ke dalam doh supaya doh naik | yis | yeast, yes, yiss
 Buah kuning yang berulas dan berkulit kasar serta bermata | nanas | nenas, ananas, nannas
 Amalan membersihkan ruang bersama secara beramai-ramai | gotong-royong | gotong royong, gotongroyong, gotong-royung
 Perasa daripada udang halus yang diperam | belacan | belachan, blacan, belachen
-Sayur kubis yang mengandungi banyak kuntum kecil berwarna hijau | brokoli | broccoli, brokkoli, brokolli
+Sayur dalam keluarga kubis yang mempunyai kuntum kecil berwarna hijau | brokoli | broccoli, brokkoli, brokolli
 Tumbuhan beraroma dengan rizom yang biasa dihiris untuk masakan atau minuman | halia | haliya, haliah, hallia
 Rempah yang memberi warna kuning kepada nasi dan lauk | kunyit | kunyet, kunjit, kunnyit
 Buah berkulit hijau atau ungu gelap dengan isi lembut yang berlemak | avokado | avocado, avokadoh, avokadoo
@@ -3512,7 +3512,7 @@ Kenderaan bergerabak yang bergerak di atas landasan | kereta api | keretapi, kre
 Kenderaan penumpang yang disewa dengan bayaran tambang | teksi | taxi, taksi, teksy
 Kapal yang membawa penumpang dan kenderaan menyeberangi perairan | feri | ferry, ferri, fery
 Alat untuk memperlahankan atau menghentikan kenderaan | brek | brake, break, breck
-Bahagian tempat kereta berhenti untuk membayar atau menambah nilai di lebuh raya | plaza tol | plaza toll, plasa tol, plazza tol
+Tempat di lebuh raya yang menempatkan lorong untuk membayar tol | plaza tol | plaza toll, plasa tol, plazza tol
 Bahan api cecair yang dijual untuk kegunaan kebanyakan kereta berenjin biasa | petrol | petrole, petroll, petrolel
 Alat keselamatan yang dipasang merentasi tubuh penumpang kereta | tali pinggang keledar | tali pingang keledar, tali pinggang kelidar, tali pinggang keledarr
 Penutup kepala keras untuk melindungi penunggang motosikal | topi keledar | topi kelidar, topi kel ed ar, toppi keledar
@@ -3536,7 +3536,7 @@ Orang yang memberi panduan atau cadangan berdasarkan kepakaran | penasihat | pen
 Bidang penyediaan dan pendispensan ubat | farmasi | pharmacy, farmasy, farmassi
 Tempat menjalankan ujian dan uji kaji | makmal | makhmal, makmall, mak mal
 Bilik yang dilengkapi alat dan bahan untuk menghasilkan rakaman | studio | sttudio, stuidio, studiyo
-Alat untuk merakam suara atau menguatkan suara di hadapan orang ramai | mikrofon | microphone, microfon, mikrophone
+Alat yang menangkap bunyi dan menukarkannya kepada isyarat untuk rakaman atau penguatan | mikrofon | microphone, microfon, mikrophone
 Alat untuk mengambil gambar | kamera | camera, kammera, kemera
 Alat untuk mengukur suhu | termometer | thermometer, termomiter, termometre
 Alat yang mengukur tekanan udara | barometer | baromiter, barrometer, barometre
@@ -3544,7 +3544,7 @@ Alat untuk melihat objek yang amat kecil | mikroskop | microscope, mikeroskop, m
 Alat untuk melihat objek yang sangat jauh seperti bintang | teleskop | telescope, teleksop, teliskop
 Alat untuk menayangkan imej pada permukaan seperti dinding putih | projektor | projector, proyektor, projektur
 Permukaan tempat imej pada komputer dipaparkan | skrin | screen, skreen, sekrin
-Mesin yang menghasilkan salinan bercetak dari komputer | pencetak | penchetak, pencettak, pencetaq
+Mesin yang menghasilkan salinan bercetak daripada fail komputer | pencetak | penchetak, pencettak, pencetaq
 Sumber tenaga mudah alih untuk jam dinding atau lampu suluh | bateri | battery, batery, batteri
 Alat yang biasa digunakan untuk menjalankan program dan memproses maklumat | komputer | computer, komputter, kompyuter
 Alat kawalan yang menggerakkan penuding pada skrin komputer | tetikus | tetikkus, tetikuss, tetikuz
@@ -3573,12 +3573,12 @@ Teks yang tertera pada skrin untuk menunjukkan dialog dalam video | sari kata | 
 Kumpulan orang yang menyanyi bersama mengikut bahagian suara | koir | choir, koyer, kowir
 Alat muzik yang biasanya mempunyai enam tali dan dipetik | gitar | guitar, gitter, gittar
 Alat muzik yang digesek dan lazimnya diletakkan di bawah dagu | biola | biyola, beeola, bioola
-Alat muzik hembusan kecil yang dimainkan dengan meniup atau menyedut udara | harmonika | harmonica, harmoneka, harmonnika
+Alat muzik tiupan kecil yang dimainkan dengan meniup atau menyedut udara | harmonika | harmonica, harmoneka, harmonnika
 Alat muzik bertali yang dimainkan dengan menekan kekunci hitam dan putih | piano | piyano, pianno, peano
 Alat muzik tiupan berbentuk tiub yang mempunyai lubang jari | seruling | seroling, serulling, seruleng
 Alat bertangkai berjejaring untuk memukul bola tenis | raket | racket, racquet, rakett
 Permainan yang menggunakan raket dan bulu tangkis | badminton | bedminton, badminten, badmintton
-Permainan melontarkan bola berat untuk menjatuhkan pin | boling | bowling, bolling, bolink
+Permainan menggolekkan bola berat untuk menjatuhkan pin | boling | bowling, bolling, bolink
 Latihan fizikal berirama yang lazimnya diiringi muzik | aerobik | aerobic, airobik, erobik
 Alat bercangkuk yang memegang pakaian dalam almari | penyangkut baju | penyankut baju, penyangkot baju, penyangkutt baju
 Alat yang digunakan untuk melicinkan pakaian berkedut | seterika | setrika, seterikka, saterika

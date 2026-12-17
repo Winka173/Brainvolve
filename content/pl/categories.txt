@@ -12,7 +12,7 @@ produkt mleczny | kefir | pasztet warzywny, kasza, tofu
 ser pleśniowy | camembert | twaróg, jogurt, śmietana
 słodki wypiek drożdżowy | chałka | kisiel, budyń, galaretka
 zupa | pomidorowa | kopytka, naleśnik, zapiekanka
-rodzaj makaronu | świderki | pęczak, kuskus, otręby
+rodzaj makaronu | świderki | pęczak, kasza gryczana, otręby
 napój zwykle podawany na gorąco | herbata | lemoniada, kefir, koktajl lodowy
 sztuciec | widelec | talerz, salaterka, dzbanek
 naczynie do pieczenia | brytfanna | durszlak, pieprzniczka, cukiernica
@@ -32,7 +32,7 @@ młode owcy | jagnię | źrebię, cielę, koźlę
 drzewo iglaste | modrzew | wiąz, lipa, kasztanowiec
 drzewo liściaste | brzoza | świerk, sosna, jodła
 krzew owocowy | porzeczka | dąb, żyto, paproć
-kwiat o cebuli | tulipan | róża, hortensja, piwonia
+roślina cebulowa | tulipan | róża, hortensja, piwonia
 pnącze | bluszcz | rumianek, wrzos, cis
 naturalny zbiornik wód stojących | jezioro | potok, rzeka, kanał
 forma terenu | wąwóz | most, fontanna, chodnik
@@ -50,8 +50,8 @@ bryła geometryczna | sześcian | wycinek koła, romb, trójkąt
 czworokąt | trapez | okrąg, kula, stożek
 liczba parzysta | osiem | trzy, siedem, dziewięć
 znak interpunkcyjny | średnik | cyfra, sylaba, spacja
-samogłoska | ę | k, l, n
-spółgłoska | ł | a, e, u
+litera oznaczająca samogłoskę | ę | k, l, n
+litera oznaczająca spółgłoskę | ł | a, e, u
 słowo o trzech sylabach | kapelusz | stół, mostek, dom
 czasownik | liczyć | wynik, liczbowy, suma
 przymiotnik | śliski | ślisko, poślizg, ślizgać
@@ -74,7 +74,7 @@ osłona okienna | roleta | podnóżek, półka, narzuta
 część schodów | stopień | futryna, parapet, komin
 element instalacji odpływowej | syfon | klamka, karnisz, płytka podłogowa
 urządzenie do prania | pralka | lodówka, toster, odkurzacz
-narzędzie do odmierzania kątów | kątomierz | pędzel, sekator, młotek
+narzędzie do mierzenia kątów | kątomierz | pędzel, sekator, młotek
 przybór do pisania | długopis | temperówka, teczka, linijka
 przybór do malowania farbami | pędzel | zszywacz, gumka, spinacz
 przybór do szycia | igła | durszlak, kielnia, pęseta do brwi

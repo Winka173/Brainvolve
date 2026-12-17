@@ -12,7 +12,7 @@ Bahan yang dimasukkan ke dalam doh supaya doh naik | yis | yeast, yes, yiss
 Buah kuning yang berulas dan berkulit kasar serta bermata | nanas | nenas, ananas, nannas
 Amalan membersihkan ruang bersama secara beramai-ramai | gotong-royong | gotong royong, gotongroyong, gotong-royung
 Perasa daripada udang halus yang diperam | belacan | belachan, blacan, belachen
-Sayur kubis yang mengandungi banyak kuntum kecil berwarna hijau | brokoli | broccoli, brokkoli, brokolli
+Sayur dalam keluarga kubis yang mempunyai kuntum kecil berwarna hijau | brokoli | broccoli, brokkoli, brokolli
 Tumbuhan beraroma dengan rizom yang biasa dihiris untuk masakan atau minuman | halia | haliya, haliah, hallia
 Rempah yang memberi warna kuning kepada nasi dan lauk | kunyit | kunyet, kunjit, kunnyit
 Buah berkulit hijau atau ungu gelap dengan isi lembut yang berlemak | avokado | avocado, avokadoh, avokadoo
@@ -23,7 +23,7 @@ Kenderaan bergerabak yang bergerak di atas landasan | kereta api | keretapi, kre
 Kenderaan penumpang yang disewa dengan bayaran tambang | teksi | taxi, taksi, teksy
 Kapal yang membawa penumpang dan kenderaan menyeberangi perairan | feri | ferry, ferri, fery
 Alat untuk memperlahankan atau menghentikan kenderaan | brek | brake, break, breck
-Bahagian tempat kereta berhenti untuk membayar atau menambah nilai di lebuh raya | plaza tol | plaza toll, plasa tol, plazza tol
+Tempat di lebuh raya yang menempatkan lorong untuk membayar tol | plaza tol | plaza toll, plasa tol, plazza tol
 Bahan api cecair yang dijual untuk kegunaan kebanyakan kereta berenjin biasa | petrol | petrole, petroll, petrolel
 Alat keselamatan yang dipasang merentasi tubuh penumpang kereta | tali pinggang keledar | tali pingang keledar, tali pinggang kelidar, tali pinggang keledarr
 Penutup kepala keras untuk melindungi penunggang motosikal | topi keledar | topi kelidar, topi kel ed ar, toppi keledar
@@ -47,7 +47,7 @@ Orang yang memberi panduan atau cadangan berdasarkan kepakaran | penasihat | pen
 Bidang penyediaan dan pendispensan ubat | farmasi | pharmacy, farmasy, farmassi
 Tempat menjalankan ujian dan uji kaji | makmal | makhmal, makmall, mak mal
 Bilik yang dilengkapi alat dan bahan untuk menghasilkan rakaman | studio | sttudio, stuidio, studiyo
-Alat untuk merakam suara atau menguatkan suara di hadapan orang ramai | mikrofon | microphone, microfon, mikrophone
+Alat yang menangkap bunyi dan menukarkannya kepada isyarat untuk rakaman atau penguatan | mikrofon | microphone, microfon, mikrophone
 Alat untuk mengambil gambar | kamera | camera, kammera, kemera
 Alat untuk mengukur suhu | termometer | thermometer, termomiter, termometre
 Alat yang mengukur tekanan udara | barometer | baromiter, barrometer, barometre
@@ -55,7 +55,7 @@ Alat untuk melihat objek yang amat kecil | mikroskop | microscope, mikeroskop, m
 Alat untuk melihat objek yang sangat jauh seperti bintang | teleskop | telescope, teleksop, teliskop
 Alat untuk menayangkan imej pada permukaan seperti dinding putih | projektor | projector, proyektor, projektur
 Permukaan tempat imej pada komputer dipaparkan | skrin | screen, skreen, sekrin
-Mesin yang menghasilkan salinan bercetak dari komputer | pencetak | penchetak, pencettak, pencetaq
+Mesin yang menghasilkan salinan bercetak daripada fail komputer | pencetak | penchetak, pencettak, pencetaq
 Sumber tenaga mudah alih untuk jam dinding atau lampu suluh | bateri | battery, batery, batteri
 Alat yang biasa digunakan untuk menjalankan program dan memproses maklumat | komputer | computer, komputter, kompyuter
 Alat kawalan yang menggerakkan penuding pada skrin komputer | tetikus | tetikkus, tetikuss, tetikuz
@@ -84,12 +84,12 @@ Teks yang tertera pada skrin untuk menunjukkan dialog dalam video | sari kata | 
 Kumpulan orang yang menyanyi bersama mengikut bahagian suara | koir | choir, koyer, kowir
 Alat muzik yang biasanya mempunyai enam tali dan dipetik | gitar | guitar, gitter, gittar
 Alat muzik yang digesek dan lazimnya diletakkan di bawah dagu | biola | biyola, beeola, bioola
-Alat muzik hembusan kecil yang dimainkan dengan meniup atau menyedut udara | harmonika | harmonica, harmoneka, harmonnika
+Alat muzik tiupan kecil yang dimainkan dengan meniup atau menyedut udara | harmonika | harmonica, harmoneka, harmonnika
 Alat muzik bertali yang dimainkan dengan menekan kekunci hitam dan putih | piano | piyano, pianno, peano
 Alat muzik tiupan berbentuk tiub yang mempunyai lubang jari | seruling | seroling, serulling, seruleng
 Alat bertangkai berjejaring untuk memukul bola tenis | raket | racket, racquet, rakett
 Permainan yang menggunakan raket dan bulu tangkis | badminton | bedminton, badminten, badmintton
-Permainan melontarkan bola berat untuk menjatuhkan pin | boling | bowling, bolling, bolink
+Permainan menggolekkan bola berat untuk menjatuhkan pin | boling | bowling, bolling, bolink
 Latihan fizikal berirama yang lazimnya diiringi muzik | aerobik | aerobic, airobik, erobik
 Alat bercangkuk yang memegang pakaian dalam almari | penyangkut baju | penyankut baju, penyangkot baju, penyangkutt baju
 Alat yang digunakan untuk melicinkan pakaian berkedut | seterika | setrika, seterikka, saterika

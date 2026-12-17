@@ -3,7 +3,7 @@ owca : jagnię :: koń : ? | źrebię | kurczę, kaczątko, cielę
 gęś : gąsiątko :: kaczka : ? | kaczątko | koźlę, lwiątko, szczenię
 kura : kurnik :: koń : ? | stajnia | ul, gołębnik, mrowisko
 pszczoła : ul :: krowa : ? | obora | pasieka, wędzarnia, gołębnik
-bóbr : żeremie :: kret : ? | kretowisko | karmnik, gniazdo, akwarium
+bóbr : żeremie :: kret : ? | podziemny tunel | karmnik, gniazdo, akwarium
 pies : szczekać :: kot : ? | miauczeć | rżeć, gdakać, krakać
 krowa : muczeć :: koń : ? | rżeć | ćwierkać, syczeć, wyć
 kukułka : kukać :: wrona : ? | krakać | rechotać, muczeć, gdakać
@@ -44,7 +44,7 @@ pszczelarz : pasieka :: florysta : ? | kwiaciarnia | pływalnia, portiernia, hal
 aktor : grać :: dyrygent : ? | dyrygować | opalać się, sędziować, katalogować
 jabłko : sok jabłkowy :: śliwka : ? | sok śliwkowy | sok grejpfrutowy, sok gruszkowy, sok malinowy
 winogrono : rodzynka :: śliwka : ? | suszona śliwka | powidła śliwkowe, pestka śliwki, sok śliwkowy
-owies : płatki owsiane :: kukurydza : ? | płatki kukurydziane | mąka kukurydziana, kasza kukurydziana, olej kukurydziany
+owies : płatki owsiane :: kukurydza : ? | płatki kukurydziane | płatki ryżowe, płatki żytnie, płatki jęczmienne
 rzepak : olej rzepakowy :: oliwka : ? | oliwa | masło, śmietana, wosk
 jajko : jajecznica :: ziemniak : ? | placki ziemniaczane | szarlotka, omlet, kluski serowe
 zamrażanie wody : lód :: zamrażanie soku : ? | zamrożony sok | kompot, dżem, mus
@@ -100,11 +100,11 @@ uczeń : uczennica :: kuzyn : ? | kuzynka | kuzynostwo, kuzyni, kuzynem
 jeden : pierwszy :: dwa : ? | drugi | dwójka, podwójny, dwoje
 trzy : potrójny :: cztery : ? | poczwórny | czwarty, czworaki, czworo
 para : dwa :: tuzin : ? | dwanaście | sześć, dziesięć, dwadzieścia
-kilometr : metr :: kilogram : ? | gram | litr, kilometr, dekagram
+kilometr : metr :: kilogram : ? | gram | litr, kilometr, hektar
 trójkąt : trzy boki :: pięciokąt : ? | pięć boków | cztery boki, sześć boków, osiem boków
 kwadrat : pole :: sześcian : ? | objętość | gęstość, czas, temperatura
 kwadrat : cztery wierzchołki :: trójkąt : ? | trzy wierzchołki | dwa wierzchołki, pięć wierzchołków, sześć wierzchołków
-złotówka : grosz :: metr : ? | centymetr | milimetr, decymetr, kilometr
+złotówka : grosz :: metr : ? | centymetr | kilogram, sekunda, kilometr
 równik : szerokość geograficzna :: południk zerowy : ? | długość geograficzna | wysokość nad poziomem morza, głębokość oceanu, temperatura powietrza
 komar : owad :: krab : ? | skorupiak | ptak, gad, ryba
 marchew : korzeń :: kalafior : ? | kwiatostan | bulwa, owoc, kłącze

@@ -12,7 +12,7 @@ Aan de kust hield de dijk het hoge ___ tegen. | water | zonlicht, zandpad, vogel
 De hond kwispelde zo hard dat zijn ___ tegen mijn been tikte. | staart | snuit, tong, vacht
 De wind blies het droge ___ van de boom over het terras. | blad | slokje, zandpad, dakraam
 Tussen de dunne takjes zag ik drie eieren in het ___. | nest | hol, web, spoor
-De kikker trok zijn lange ___ in en zette zich ermee af voor de volgende sprong. | achterpoten | voelsprieten, vleugels, snorharen
+Kort voor de sprong boog de kikker zijn lange ___. Daarna zette hij zich ermee af. | achterpoten | voelsprieten, vleugels, snorharen
 Uit de donkere wolk vielen de eerste druppels ___. | regen | licht, wind, zonneschijn
 Boven de berg verscheen na de bui een ___ in de vorm van een gekleurde boog. | regenboog | sneeuwvlok, wolkenlaag, bliksemflits
 De zon deed het ijs in het vogelbadje ___. | smelten | bevriezen, ontkiemen, stollen
@@ -24,11 +24,11 @@ Ik bekeek op de ___ welke straat ik moest nemen. | plattegrond | prijslijst, ver
 Bij de kassa kreeg ik een ___ waarop alle bedragen stonden. | bon | munt, folder, stempel
 Ze betaalde met een briefje van tien euro en kreeg twee euro ___ terug. | wisselgeld | korting, spaargeld, leengeld
 Door een lekke ___ kon hij niet verder fietsen. | band | bel, ketting, trapper
-Hij stak op de fiets zijn linkerarm uit om te laten zien dat hij links zou ___. | afslaan | terugtrappen, inhalen, stilstaan
+Hij stak op de fiets zijn linkerarm uit om te laten zien dat hij links zou ___. | afslaan | terugtrappen, afstappen, stilstaan
 De kapotte lantaarn ging pas weer branden toen de monteur de ___ had vervangen. | lamp | deurbel, waterkraan, vensterbank
 Bij de bagageband op het vliegveld wachtte ik tot mijn ___ voorbijkwam. | koffer | instapkaart, taxichauffeur, vluchtnummer
 In de lift drukte ik op de knop voor de bovenste ___. | verdieping | drempel, stoep, gevel
-Hij sneed de citroen doormidden en kneep het ___ boven de kom eruit. | sap | klokhuis, vruchtvlees, zaad
+Voor de limonade sneed hij een citroen doormidden en kneep hij het ___ eruit. | sap | klokhuis, steeltje, schijfje
 Ik schepte de soep met een ___ in de kommen. | soeplepel | vork, broodmes, deegschraper
 De bakker liet het deeg ___ tot het bijna twee keer zo groot was. | rijzen | invriezen, uitlekken, schiften
 De kok legde de gesneden groenten in een pan en zette die op het ___. | fornuis | vergiet, kaasmes, theeblad
@@ -46,7 +46,7 @@ Met een soepel ___ kon ik de omtrek van de ronde tafel meten. | meetlint | horlo
 Met een ___ klemde ze de natte sok aan de waslijn. | wasknijper | wasmand, strijkijzer, zeeppomp
 Door de smalle ___ tussen de dichte deur en de vloer kwam koude lucht naar binnen. | kier | klink, bel, verflaag
 Met de stofzuiger zoog hij alle ___ van het kleed. | kruimels | stoelen, vloertegels, boekenkasten
-Toen de kraan dicht zat hoorde ik nog steeds water ___ in de gootsteen. | druppelen | roosteren, schuren, rijpen
+Ook nadat ik de kraan had dichtgedraaid, hoorde ik nog water ___ in de gootsteen. | druppelen | roosteren, schuren, rijpen
 Bij het inpakken beschermde ik de glazen tegen stoten met een vel ___. | noppenfolie | schuurpapier, bakpapier, carbonpapier
 De fietser die als eerste over de ___ kwam won de wedstrijd. | finish | inschrijving, kleedkamer, startlijst
 Vanaf de tribune zagen we de keeper de bal met beide handen ___. | vangen | fluiten, schieten, passen
@@ -65,7 +65,7 @@ Omdat het buiten donker was kon ik zonder lamp de letters nauwelijks ___. | leze
 De fotograaf drukte op de knop om een ___ van het uitzicht te maken. | foto | wandeling, schetsboek, kaartspel
 Met één klik stuurde ze de e-mail naar de juiste ___. | ontvanger | afzender, bijlage, onderwerp
 Ik maakte het venster groter om de hele tabel op mijn ___ te kunnen zien. | scherm | muis, stekker, oplader
-Na het ___ tolde de munt door de lucht en viel met de kop boven op tafel. | opgooien | opmeten, afwassen, bewaren
+De scheidsrechter moest een munt ___ om te bepalen wie er mocht beginnen. | opgooien | opmeten, afwassen, bewaren
 Ik zette de reservekopie terug om het verdwenen bestand te ___. | herstellen | afdrukken, uitlenen, ondertekenen
 De presentator hield de ___ dicht bij zijn mond zodat iedereen hem kon horen. | microfoon | luidspreker, koptelefoon, mengtafel
 Omdat ik de grap zo leuk vond moest ik hardop ___. | lachen | geeuwen, niezen, fluisteren
@@ -87,7 +87,7 @@ Toen ik de stekker uit het stopcontact trok viel het apparaat meteen ___. | uit 
 Het tijdschrift komt eens per ___ uit en de editie van juni lag net in de winkel. | maand | uur, ochtendspits, middagpauze
 De timmerman gebruikte een ___ om te zien of de plank horizontaal lag. | waterpas | hamer, groefzaag, houtvijl
 Op de tegel zag ik het glimmende ___ van slijm dat de slak had achtergelaten. | spoor | ei, huis, blad
-Over de rivier lag een smalle ___ waarop we naar de andere oever wandelden. | brug | tunnel, steiger, vlonder
+Over de rivier lag een smalle ___ waarop we naar de andere oever wandelden. | brug | tunnel, steiger, fontein
 Mijn horloge loopt tien minuten achter dus ik moet het ___. | gelijkzetten | oppoetsen, inpakken, vastmaken
 Om de temperatuur van het water te meten gebruikte ik een ___. | thermometer | barometer, kompas, liniaal
 Ik maakte een stevige ___ in het touw zodat het bootje niet van de steiger kon afdrijven. | knoop | knip, snede, scheur
@@ -95,14 +95,14 @@ Ze veegde met een ___ de bladeren van het tuinpad. | bezem | harksteel, gieter, 
 Bij het zagen van de lat viel er ___ op de vloer. | zaagsel | kalksteen, folie, verf
 Met een ___ trok ze vanaf haar voorhoofd een rechte scheiding in haar natte haar. | kam | sleutelbos, spons, nagelvijl
 Voor stroom onderweg nam ik een opgeladen ___ mee voor mijn telefoon. | powerbank | verlengsnoer, stekkerdoos, wandcontactdoos
-Ik zocht bij elke losse sok de bijpassende sok en legde ze in ___. | paren | pakken, drietallen, bundels
+Ik zocht bij elke losse sok de bijpassende sok en legde ze in ___. | paren | stapels van drie, losse rijen, grote hopen
 Toen hij de lade opende rinkelden de losse ___ tegen elkaar. | sleutels | doeken, elastieken, potloden
 Door de wind draaiden de wieken van de ___. | molen | vuurtoren, sluis, schoorsteen
-Bij het rivierpontje wachten we tot de pont aan de steiger ___ en de klep laat zakken. | aanlegt | opstijgt, ontspoort, omkeert
+Bij het rivierpontje wachten we tot de pont aan de steiger ___ en de klep laat zakken. | aanlegt | opstijgt, ontspoort, wegvaart
 Met een ___ maakte ze kleine gaatjes in het papier voor de ringband. | perforator | nietmachine, papiersnijder, liniaal
 Met een ___ bepaalde hij waar het noorden lag. | kompas | zandloper, maatbeker, kalender
 Ik legde het deksel schuin op de pan zodat de ___ kon ontsnappen. | stoom | rijstkorrel, panbodem, pollepel
-Met gekleurde ___ tekenden de kinderen op de stoep en de bui spoelde alles weg. | krijtjes | stempels, potloden, knopen
+Met gekleurde ___ tekenden de kinderen op de stoep. De regen spoelde de tekeningen weg. | krijtjes | kurken, knopen, kralen
 De horlogemaker bekeek het kleine tandwiel door een ___. | loep | prisma, verrekijker, spiegel
 Bij een hoge golf sloeg het water over de ___ van de boot. | rand | kiel, schroef, kajuitvloer
 De rits bleef haken doordat er een stukje ___ van de voering tussen de tandjes zat. | stof | lucht, water, geluid

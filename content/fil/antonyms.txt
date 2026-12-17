@@ -38,7 +38,6 @@ bukang-liwayway, takipsilim
 araw, gabi
 umaga, hapon
 tanghali, hatinggabi
-maaga, atrasado
 kahapon, bukas
 nakaraan, hinaharap
 noon, ngayon
@@ -80,7 +79,6 @@ hayag, lihim
 tiyak, alanganin
 payak, masalimuot
 organisado, magulo
-maingay, matahimik
 pareho, magkaiba
 kalakasan, kahinaan
 magkakabit, magkakahiwalay
@@ -89,7 +87,7 @@ sobra, kulang
 marami, kaunti
 masagana, salat
 taos-puso, pakitang-tao
-kapaki-pakinabang, walang-silbi
+kapaki-pakinabang, walang silbi
 permanente, pansamantala
 matatag, mabuway
 mura, mahal

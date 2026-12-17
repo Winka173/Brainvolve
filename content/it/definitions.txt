@@ -31,7 +31,7 @@ Passaggio che consente di superare una catena montuosa | valico | abisso, radura
 Spazio privo di alberi all'interno di un bosco | radura | siepe, barriera, macchia
 Insieme dei rami e delle foglie di un albero | chioma | tronco, ceppo, corteccia
 Giovane pianta appena spuntata da un seme | germoglio | bulbo, tubero, pollone
-Piccola cavità del terreno dove si raccoglie acqua piovana | pozzanghera | ruscello, sorgente, cascata
+Piccolo accumulo d'acqua piovana in una depressione del terreno | pozzanghera | ruscello, sorgente, cascata
 Insieme di pesci della stessa specie che nuotano uniti | banco | sciame, gregge, colonia
 Insieme di api che si spostano in gruppo | sciame | mandria, branco, stormo
 Insieme di uccelli che volano in gruppo | stormo | nidiata, mandria, banco
@@ -57,7 +57,7 @@ Annotazione stampata in fondo a una pagina che chiarisce un passo del testo | no
 Segno ricurvo che apre o chiude un inciso | parentesi | trattino, asterisco, apostrofo
 Versione preliminare di un testo ancora da rivedere | bozza | ristampa, edizione, estratto
 Fascetta adesiva che reca il nome o il prezzo di un prodotto | etichetta | segnalibro, francobollo, cedolino
-Strada riservata alle biciclette | ciclabile | banchina, carreggiata, rotatoria
+Corsia o percorso riservato alle biciclette | pista ciclabile | banchina, carreggiata, rotatoria
 Spazio rialzato lungo il binario dove si aspetta il treno | marciapiede | sottopasso, pensilina, atrio
 Locale o sportello dove si comprano i biglietti | biglietteria | guardaroba, edicola, deposito
 Tettoia che ripara chi aspetta alla fermata | pensilina | panchina, transenna, cabina
@@ -70,7 +70,7 @@ Terreno su cui si pratica il gioco delle bocce | bocciodromo | velodromo, pattin
 Strumento a fiato ad ancia doppia usato nell'orchestra | oboe | flauto, tromba, trombone
 Gruppo musicale formato da quattro esecutori | quartetto | trio, duetto, quintetto
 Oggetto con cui si percuotono i tamburi | bacchetta | archetto, plettro, ancia
-Attrezzo portatile con gradini per raggiungere un ripiano alto | scala | sgabello, mensola, parapetto
+Attrezzo portatile con una serie di pioli per salire | scala | sgabello, mensola, parapetto
 Parte del violino su cui poggiano le corde prima di raggiungere la cordiera | ponticello | riccio, piolo, archetto
 Parte cantata che si ripete con le stesse parole dopo ciascuna strofa | ritornello | preludio, assolo, coda
 Insieme organizzato di persone che cantano simultaneamente | coro | orchestra, compagnia, platea
@@ -78,7 +78,7 @@ Gara in cui i partecipanti si passano il testimone | staffetta | slalom, maraton
 Sport in cui si fanno scivolare pietre di granito verso un bersaglio sul ghiaccio | curling | hockey, pattinaggio, slittino
 Suono acuto che l'arbitro produce soffiando in un piccolo strumento | fischio | applauso, rintocco, bagliore
 Girarsi da un fianco all'altro senza trovare una posizione comoda | rigirarsi | sedersi, stiracchiarsi, accovacciarsi
-Togliere il guscio a una noce per estrarne la parte commestibile | sgusciare | sgranare, sbucciare, sbriciolare
+Togliere il guscio a una noce per estrarne la parte commestibile | sgusciare | sgranare, affettare, sbriciolare
 Passare un ingrediente in polvere attraverso una rete sottile | setacciare | impastare, spalmare, glassare
 Mescolare un liquido con acqua per ridurne la concentrazione | diluire | addensare, emulsionare, congelare
 Aprire appena una porta lasciando soltanto uno spiraglio | socchiudere | sigillare, avvitare, martellare
@@ -92,7 +92,7 @@ Copiare un disegno seguendone le linee attraverso un foglio trasparente | ricalc
 Fissare con punti di filo provvisori prima della cucitura definitiva | imbastire | tessere, orlare, stirare
 Staccare i chicchi dalla pannocchia | sgranare | snocciolare, pelare, spellare
 Disporre una serie di eventi dal più lontano al più recente | ordinare | mescolare, duplicare, sparpagliare
-Che si può lavare senza rovinarlo | lavabile | portatile, pieghevole, riciclabile
+Che si può lavare senza che si rovini | lavabile | portatile, pieghevole, riciclabile
 Che lascia filtrare l'acqua attraverso piccoli fori | permeabile | opaco, rigido, ermetico
 Che si piega facilmente senza rompersi | flessibile | fragile, ruvido, massiccio
 Che non lascia passare la luce | opaco | brillante, trasparente, sottile
@@ -103,7 +103,7 @@ Che ha un odore piacevole e delicato | fragrante | insipido, untuoso, acerbo
 Che tende a sgretolarsi con facilità sotto i denti | friabile | filante, gommoso, cremoso
 Che ha poco sapore pur essendo commestibile | insipido | amaro, acidulo, sapido
 Non ancora giunto a maturazione come una pesca ancora dura | acerbo | secco, avariato, candito
-Che si può usare una volta sola prima di gettarlo | monouso | riutilizzabile, ricaricabile, reversibile
+Che si può usare una volta sola e poi va gettato | monouso | riutilizzabile, ricaricabile, reversibile
 Che si ripete ogni sette giorni | settimanale | giornaliero, mensile, annuale
 Che accade a intervalli non regolari | saltuario | quotidiano, puntuale, costante
 Che si può capovolgere e usare da entrambe le facce | reversibile | regolabile, estensibile, smontabile
