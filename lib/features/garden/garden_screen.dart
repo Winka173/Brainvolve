@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 
+import 'dart:math' as math;
+
+import '../../core/audio/haptics.dart';
 import '../../core/design/bv_kit.dart';
+import '../../core/design/finite_motion.dart';
+import '../../core/design/motion.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import 'garden_art.dart';
@@ -27,6 +32,14 @@ class _GardenScreenState extends State<GardenScreen> {
   bool _stale = false;
   bool _failed = false;
 
+  /// Items placed by the last save sprout once ([_sproutRun] restarts it).
+  var _sprouts = const <GardenPosition>{};
+  var _sproutRun = 0;
+
+  /// Tapping the pond sends one ripple ring.
+  GardenPosition? _rippleAt;
+  var _ripples = 0;
+
   @override
   void initState() {
     super.initState();
@@ -50,7 +63,15 @@ class _GardenScreenState extends State<GardenScreen> {
     try {
       final updated = await action();
       if (!mounted) return;
+      final before = _saved?.layout.placements.toSet();
       setState(() {
+        if (before != null) {
+          _sprouts = {
+            for (final placed in updated.layout.placements)
+              if (!before.contains(placed)) placed.anchor,
+          };
+          _sproutRun++;
+        }
         _saved = updated;
         _clearSelection();
       });
@@ -76,6 +97,10 @@ class _GardenScreenState extends State<GardenScreen> {
         _destination = position;
       } else {
         _selected = _saved!.layout.at(position);
+        if (_selected?.decor == GardenDecor.pond) {
+          _rippleAt = _selected!.anchor;
+          _ripples++;
+        }
       }
     });
   }
@@ -333,9 +358,20 @@ class _GardenScreenState extends State<GardenScreen> {
                         opacity: placing != null && actual == selected
                             ? .45
                             : 1,
-                        child: GardenArt(
-                          decor: actual!.decor,
-                          turned: actual.turned,
+                        child: RepaintBoundary(
+                          child: _sprouts.contains(cell)
+                              ? _Sprout(
+                                  key: ValueKey('sprout-$_sproutRun-$index'),
+                                  decor: actual!.decor,
+                                  turned: actual.turned,
+                                )
+                              : Breathe(
+                                  delay: Duration(milliseconds: 90 * index),
+                                  child: GardenArt(
+                                    decor: actual!.decor,
+                                    turned: actual.turned,
+                                  ),
+                                ),
                         ),
                       )
                     else if (actual?.decor == GardenDecor.pond)
@@ -350,6 +386,8 @@ class _GardenScreenState extends State<GardenScreen> {
                         opacity: .64,
                         child: GardenArt(decor: placing, turned: _turned),
                       ),
+                    if (_rippleAt == cell && actual?.anchor == cell)
+                      _Ripple(key: ValueKey('ripple-$_ripples')),
                   ],
                 ),
               ),
@@ -528,4 +566,124 @@ class _GardenScreenState extends State<GardenScreen> {
     GardenDecor.flowers => copy.gardenFlowers,
     GardenDecor.pond => copy.gardenPond,
   };
+}
+
+/// A freshly placed item grows from its base with an overshoot
+/// ([MotionToken.spatial]), flowers open their petals over 650 ms and a few
+/// soil specks puff out. Without celebrations it is simply there.
+class _Sprout extends StatefulWidget {
+  const _Sprout({super.key, required this.decor, required this.turned});
+
+  final GardenDecor decor;
+  final bool turned;
+
+  @override
+  State<_Sprout> createState() => _SproutState();
+}
+
+class _SproutState extends State<_Sprout> {
+  @override
+  void initState() {
+    super.initState();
+    Haptics.selection();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!Motion.celebrate(context)) {
+      return GardenArt(decor: widget.decor, turned: widget.turned);
+    }
+    final spatial = MotionToken.spatial;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: Motion.of(context, MotionToken.slowSpatial),
+      builder: (context, t, _) {
+        final grow = spatial.curve.transform(
+          (t * MotionToken.slowSpatial.ms / spatial.ms).clamp(0.0, 1.0),
+        );
+        return CustomPaint(
+          foregroundPainter: t < .5 ? _Dust(t / .5) : null,
+          child: Transform.scale(
+            scale: grow,
+            alignment: Alignment.bottomCenter,
+            child: GardenArt(
+              decor: widget.decor,
+              turned: widget.turned,
+              growth: Curves.easeOut.transform(t),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Six soil specks puffing out from the base and fading (300 ms).
+class _Dust extends CustomPainter {
+  const _Dust(this.t);
+
+  final double t;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final base = Offset(size.width / 2, size.height * .86);
+    final paint = Paint()
+      ..color = const Color(0xff8a6a4a).withValues(alpha: .7 * (1 - t));
+    for (var i = 0; i < 6; i++) {
+      final angle = math.pi + (i + .5) * math.pi / 6;
+      final reach = size.shortestSide * (.18 + .1 * (i % 2)) * t;
+      canvas.drawCircle(
+        base + Offset(math.cos(angle) * reach, math.sin(angle) * reach * .6),
+        size.shortestSide * .035 * (1 - t * .5),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Dust old) => old.t != t;
+}
+
+/// One ring spreading over the pond and fading (600 ms).
+class _Ripple extends StatelessWidget {
+  const _Ripple({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    if (!Motion.celebrate(context)) return const SizedBox.shrink();
+    return IgnorePointer(
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: 1),
+        duration: const Duration(milliseconds: 600),
+        curve: Curves.easeOutCubic,
+        builder: (context, t, _) => t >= 1
+            ? const SizedBox.shrink()
+            : CustomPaint(painter: _RipplePainter(t)),
+      ),
+    );
+  }
+}
+
+class _RipplePainter extends CustomPainter {
+  const _RipplePainter(this.t);
+
+  final double t;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: size.center(Offset.zero),
+        width: size.width * (.3 + 1.1 * t),
+        height: size.height * (.2 + .8 * t),
+      ),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.2 * (1 - t) + .6
+        ..color = const Color(0xffe2f3ee).withValues(alpha: .9 * (1 - t)),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_RipplePainter old) => old.t != t;
 }

@@ -5,22 +5,32 @@ import 'package:flutter/material.dart';
 import 'garden_layout.dart';
 
 class GardenArt extends StatelessWidget {
-  const GardenArt({super.key, required this.decor, this.turned = false});
+  const GardenArt({
+    super.key,
+    required this.decor,
+    this.turned = false,
+    this.growth = 1,
+  });
 
   final GardenDecor decor;
   final bool turned;
 
+  /// 0 to 1 while a freshly placed item grows: fern fronds unfurl and
+  /// flower stems rise and open their petals.
+  final double growth;
+
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
-    child: CustomPaint(painter: _GardenPainter(decor, turned)),
+    child: CustomPaint(painter: _GardenPainter(decor, turned, growth)),
   );
 }
 
 class _GardenPainter extends CustomPainter {
-  const _GardenPainter(this.decor, this.turned);
+  const _GardenPainter(this.decor, this.turned, this.growth);
 
   final GardenDecor decor;
   final bool turned;
+  final double growth;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -44,7 +54,8 @@ class _GardenPainter extends CustomPainter {
       case GardenDecor.fern:
         oval(-1, 22, 75, 34, const Color(0xff24372e).withValues(alpha: .24));
         for (final branch in [-1.0, -.5, 0.0, .5, 1.0]) {
-          final end = Offset(branch * 36, -31 + branch.abs() * 15);
+          final full = Offset(branch * 36, -31 + branch.abs() * 15);
+          final end = Offset.lerp(const Offset(0, 23), full, growth)!;
           final branchPath = Path()
             ..moveTo(0, 23)
             ..quadraticBezierTo(end.dx * .15, 3, end.dx, end.dy);
@@ -82,8 +93,13 @@ class _GardenPainter extends CustomPainter {
           ..color = const Color(0xff305d3a)
           ..strokeCap = StrokeCap.round
           ..strokeWidth = 3;
-        for (final stem in stems) {
-          canvas.drawLine(Offset(stem.dx * .54, 25), stem, paint);
+        // Stems rise over the first half of the growth, petals open after.
+        final rise = (growth * 2).clamp(0.0, 1.0);
+        final open = ((growth - .4) / .6).clamp(0.0, 1.0);
+        for (final (index, stem) in stems.indexed) {
+          final base = Offset(stem.dx * .54, 25);
+          stems[index] = Offset.lerp(base, stem, rise)!;
+          canvas.drawLine(base, stems[index], paint);
         }
         final colors = [
           const Color(0xffdc9a91),
@@ -91,13 +107,14 @@ class _GardenPainter extends CustomPainter {
           const Color(0xffc09abc),
         ];
         for (final (index, center) in stems.indexed) {
+          if (open == 0) continue;
           for (var petal = 0; petal < 5; petal++) {
             final angle = petal * math.pi * 2 / 5;
             oval(
-              center.dx + 7 * math.cos(angle),
-              center.dy + 7 * math.sin(angle),
-              11,
-              11,
+              center.dx + 7 * open * math.cos(angle),
+              center.dy + 7 * open * math.sin(angle),
+              11 * open,
+              11 * open,
               colors[index],
             );
           }
@@ -118,5 +135,7 @@ class _GardenPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_GardenPainter oldDelegate) =>
-      decor != oldDelegate.decor || turned != oldDelegate.turned;
+      decor != oldDelegate.decor ||
+      turned != oldDelegate.turned ||
+      growth != oldDelegate.growth;
 }
