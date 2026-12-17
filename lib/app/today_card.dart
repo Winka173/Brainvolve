@@ -371,9 +371,9 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
               ),
             ),
             // Dot sits on the card's top edge and reacts to taps.
-            Positioned(
+            PositionedDirectional(
               top: -40,
-              right: 18,
+              end: 18,
               child: ScrollSway(
                 child: Mascot(
                   // Pull-to-refresh makes Dot react again.

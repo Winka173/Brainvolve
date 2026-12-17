@@ -32,7 +32,7 @@ class SkillCarousel extends StatelessWidget {
             children: [
               for (final skill in SkillAxis.values)
                 Padding(
-                  padding: const EdgeInsets.only(right: 12),
+                  padding: const EdgeInsetsDirectional.only(end: 12),
                   child: PressScale(
                     child: Semantics(
                       button: true,
