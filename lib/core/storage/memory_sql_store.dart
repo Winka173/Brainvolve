@@ -2627,7 +2627,9 @@ final class _SessionDatabase extends GeneratedDatabase {
   /// Schema 17: every interface language may be saved (the table was
   /// created with only system, English and Vietnamese allowed).
   Future<void> _widenSettingsLanguages() async {
-    await customStatement('ALTER TABLE app_settings RENAME TO app_settings_old');
+    await customStatement(
+      'ALTER TABLE app_settings RENAME TO app_settings_old',
+    );
     await _createSettings();
     await customStatement('''
       INSERT INTO app_settings (id, language, appearance, reduce_motion,
