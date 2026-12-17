@@ -3866,5 +3866,6 @@
   "skillAboutNote": "Ipinapakita ng mga puntos kung kumusta ang paglalaro mo. Hindi ito medikal na sukatan o sukatan ng IQ.",
   "weeklyPuzzleTitle": "Puzzle ng linggo",
   "weeklyPuzzleBody": "{game}: iisang puzzle para sa lahat mula Lunes hanggang Linggo.",
-  "weeklyPuzzlePlay": "Laruin ang puzzle ng linggong ito"
+  "weeklyPuzzlePlay": "Laruin ang puzzle ng linggong ito",
+  "creditsWords": "Mga listahan ng salita"
 }

@@ -3868,5 +3868,6 @@
   "skillAboutNote": "Tes scores reflètent tes performances dans ces jeux. Ils ne servent à évaluer ni ta santé ni ton QI.",
   "weeklyPuzzleTitle": "Énigme de la semaine",
   "weeklyPuzzleBody": "{game} : la même énigme pour tout le monde du lundi au dimanche.",
-  "weeklyPuzzlePlay": "Jouer à l’énigme de la semaine"
+  "weeklyPuzzlePlay": "Jouer à l’énigme de la semaine",
+  "creditsWords": "Listes de mots"
 }

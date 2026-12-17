@@ -3866,5 +3866,6 @@
   "skillAboutNote": "Skor menunjukkan hasil bermainmu. Skor ini bukan ukuran medis atau IQ.",
   "weeklyPuzzleTitle": "Teka-teki minggu ini",
   "weeklyPuzzleBody": "{game}: teka-tekinya sama untuk semua orang dari Senin sampai Minggu.",
-  "weeklyPuzzlePlay": "Mainkan teka-teki minggu ini"
+  "weeklyPuzzlePlay": "Mainkan teka-teki minggu ini",
+  "creditsWords": "Daftar kata"
 }

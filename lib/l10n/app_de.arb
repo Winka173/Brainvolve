@@ -3868,5 +3868,6 @@
   "skillAboutNote": "Deine Ergebnisse zeigen, wie du in diesen Spielen abschneidest. Medizinische Befunde und IQ-Werte lassen sich daraus nicht ableiten.",
   "weeklyPuzzleTitle": "Rätsel der Woche",
   "weeklyPuzzleBody": "{game}: Von Montag bis Sonntag spielen alle dasselbe Rätsel.",
-  "weeklyPuzzlePlay": "Wochenrätsel spielen"
+  "weeklyPuzzlePlay": "Wochenrätsel spielen",
+  "creditsWords": "Wortlisten"
 }

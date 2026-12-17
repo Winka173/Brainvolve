@@ -3854,5 +3854,20 @@
   "achievementGamesTried": "Probeer {count} verschillende spellen",
   "mateInOnePickTwo": "Mat in twee: kies het witte stuk voor je eerste zet",
   "mateInOneReply": "Zwart antwoordde met {move}. Zet nu mat.",
-  "mateInOneTwoMoves": "Op Gevorderd is het mat in twee. Doe een zet, wacht op het antwoord van zwart en zet dan mat."
+  "mateInOneTwoMoves": "Op Gevorderd is het mat in twee. Doe een zet, wacht op het antwoord van zwart en zet dan mat.",
+  "skillAboutMemory": "Bij deze spellen onthoud je kort waar iets staat of welke reeksen, woorden en plaatjes je hebt gezien. Daarna haal je ze weer op uit je geheugen.",
+  "skillAboutLogic": "Bij deze spellen volg je stap voor stap de regels en streep je weg wat onmogelijk is, tot er één antwoord overblijft.",
+  "skillAboutAttention": "Bij deze spellen let je op het juiste detail en negeer je de rest, ook als er iets beweegt of verandert.",
+  "skillAboutMath": "Bij deze spellen werk je snel met getallen: je rekent uit je hoofd, schat, vergelijkt en lost getallenpuzzels op.",
+  "skillAboutSpatial": "Bij deze spellen stel je je vormen voor. Je draait en vouwt ze, kijkt wat waar past en zoekt je weg.",
+  "skillAboutSpeed": "Bij deze spellen kijk en beslis je snel. Je krijgt een beloning voor snelle, juiste antwoorden.",
+  "skillAboutLanguage": "Bij deze spellen ga je aan de slag met woordbetekenis, spelling, grammatica, lezen en woorden zoeken.",
+  "skillAboutProblemSolving": "Bij deze spellen denk je een paar zetten vooruit en zoek je een route naar het doel.",
+  "skillAboutPatterns": "Bij deze spellen ontdek je het patroon in een reeks, ritme of afbeelding en zet je het voort.",
+  "skillAboutMultitasking": "Bij deze spellen houd je meerdere dingen tegelijk in de gaten en wissel je ertussen.",
+  "skillAboutNote": "Je scores laten zien hoe je deze spellen speelt. Ze zeggen niets over je gezondheid of IQ.",
+  "weeklyPuzzleTitle": "Puzzel van de week",
+  "weeklyPuzzleBody": "{game}: van maandag tot en met zondag dezelfde puzzel voor iedereen.",
+  "weeklyPuzzlePlay": "Speel de weekpuzzel",
+  "creditsWords": "Woordenlijsten"
 }

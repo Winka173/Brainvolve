@@ -3866,5 +3866,6 @@
   "skillAboutNote": "Puanlar bu oyunlardaki performansını gösterir. Sağlık durumunu veya IQ düzeyini ölçmez.",
   "weeklyPuzzleTitle": "Haftanın bulmacası",
   "weeklyPuzzleBody": "{game}: Pazartesiden pazara herkes için aynı bulmaca.",
-  "weeklyPuzzlePlay": "Haftanın bulmacasını çöz"
+  "weeklyPuzzlePlay": "Haftanın bulmacasını çöz",
+  "creditsWords": "Kelime listeleri"
 }

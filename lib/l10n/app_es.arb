@@ -3868,5 +3868,6 @@
   "skillAboutNote": "Las puntuaciones reflejan tu desempeño en estos juegos. No sirven como evaluación médica ni miden el coeficiente intelectual.",
   "weeklyPuzzleTitle": "Reto de la semana",
   "weeklyPuzzleBody": "{game}: el mismo reto para todos, de lunes a domingo.",
-  "weeklyPuzzlePlay": "Jugar al reto de la semana"
+  "weeklyPuzzlePlay": "Jugar al reto de la semana",
+  "creditsWords": "Listas de palabras"
 }

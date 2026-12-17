@@ -10,7 +10,7 @@ build/l10n-jobs. `merge` checks every translated.json with the placeholder,
 ICU and protected-text checks of assemble.py and writes the ARB in English
 key order; strings that fail stay out (English fallback) and are listed.
 """
-import json, pathlib, sys
+import json, pathlib, re, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from assemble import LITERALS, syntax  # noqa: E402
@@ -61,9 +61,26 @@ def existing(locale):
     return {k: v for k, v in have.items() if not k.startswith("@")}
 
 
+EXTRA_PLURAL = re.compile(r"(?<![A-Za-z])(zero|one|two|few|many)\{")
+
+
+def without_extra_plurals(text):
+    """Drops CLDR plural branches (zero/one/two/few/many) that a language
+    such as Arabic needs but English does not, so the structure compares."""
+    while (m := EXTRA_PLURAL.search(text)):
+        depth, i = 0, m.end() - 1
+        while i < len(text):
+            depth += {"{": 1, "}": -1}.get(text[i], 0)
+            if depth == 0:
+                break
+            i += 1
+        text = text[:m.start()].rstrip() + " " + text[i + 1:].lstrip()
+    return text
+
+
 def ok(source, text):
     try:
-        if syntax(source) != syntax(text):
+        if syntax(source) != syntax(text) and                 syntax(source) != syntax(without_extra_plurals(text)):
             return False
     except ValueError:
         return False
