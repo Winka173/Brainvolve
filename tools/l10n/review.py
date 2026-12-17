@@ -37,6 +37,13 @@ def main(locales):
                 if len(words) >= 3 and not KEEP.search(v):
                     latin.append(k)
         long = [k for k, v in tr.items() if len(en.get(k, "")) >= 12 and len(strip(v)) > 2.2 * len(strip(en[k]))]
+        seen, clash = {}, []
+        for k, v in tr.items():
+            if k in en and "{" not in v:
+                other = seen.setdefault((k[:9], v), k)
+                if other != k and en[other] != en[k]:
+                    clash.append((other, k))
+        print(f"{locale}: identical labels for different strings {len(clash)} {clash[:2]}")
         print(f"{locale}: same-as-English {len(same)} {same[:4]} | English words {len(latin)} {latin[:3]} | over 2.2x {len(long)}")
 
 

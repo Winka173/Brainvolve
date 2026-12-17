@@ -3275,7 +3275,7 @@
   "challengeWeekNotPlayed": "Deze week nog niet gespeeld",
   "challengeWeekBest": "Beste score deze week: {score}/{maximum}",
   "challengeWeekPlay": "Speel weekuitdaging",
-  "challengeWeekReplay": "Speel opnieuw",
+  "challengeWeekReplay": "Weekuitdaging opnieuw spelen",
   "zenTitle": "Zen",
   "zenIntro": "Speel op je eigen tempo, zonder timer of deadline. Je score blijft gescheiden van scores met tijdslimiet.",
   "timeAttackTitle": "Tegen de klok",

@@ -3275,7 +3275,7 @@
   "challengeWeekNotPlayed": "На этой неделе ещё не сыграно",
   "challengeWeekBest": "Лучший балл за неделю: {score}/{maximum}",
   "challengeWeekPlay": "Сыграть на этой неделе",
-  "challengeWeekReplay": "Играть снова",
+  "challengeWeekReplay": "Пройти недельный вызов снова",
   "zenTitle": "Зен",
   "zenIntro": "Нет часов и нет срочности. Все игры здесь играются по твоему собственному темпу, и их результаты не учитываются в тайм-лимитах.",
   "timeAttackTitle": "Тайм-атака",

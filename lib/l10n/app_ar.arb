@@ -3275,7 +3275,7 @@
   "challengeWeekNotPlayed": "لم تلعب هذا الأسبوع بعد",
   "challengeWeekBest": "أفضل نتيجة هذا الأسبوع: {score}/{maximum}",
   "challengeWeekPlay": "العب تحدّي الأسبوع",
-  "challengeWeekReplay": "العب مجددًا",
+  "challengeWeekReplay": "العب تحدي الأسبوع مجددًا",
   "zenTitle": "استرخاء",
   "zenIntro": "العب على وتيرتك من دون مؤقّت أو مهلة. تُحفظ نتائج هذا الوضع بشكل منفصل عن نتائج اللعب الموقّت.",
   "timeAttackTitle": "سباق مع الوقت",

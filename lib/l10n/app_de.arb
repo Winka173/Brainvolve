@@ -3275,7 +3275,7 @@
   "challengeWeekNotPlayed": "Diese Woche noch nicht gespielt",
   "challengeWeekBest": "Bestpunktzahl der Woche: {score}/{maximum}",
   "challengeWeekPlay": "Wochenaufgabe spielen",
-  "challengeWeekReplay": "Noch mal spielen",
+  "challengeWeekReplay": "Wochen-Challenge erneut spielen",
   "zenTitle": "Zen",
   "zenIntro": "Spiele hier in deinem Tempo ohne Uhr und Zeitlimit. Die Ergebnisse werden getrennt von Spielen mit Zeitlimit gespeichert.",
   "timeAttackTitle": "Zeitjagd",
