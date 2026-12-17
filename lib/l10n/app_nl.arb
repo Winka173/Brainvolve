@@ -169,7 +169,7 @@
   "cardMatchSecond": "Kies een tweede kaart.",
   "cardMatchContinue": "Vervolg met paren matchen",
   "cardMatchSlot": "{state, select, hidden{Kaart {slot}, omsloten} matched{Kaart {slot}, {symbol}, gematcht} other{Kaart {slot}, {symbol}, zichtbaar}}",
-  "cardMatchSymbol": "{symbol, select, anchor{anchor} bolt{lichtningsblik} book{boek} brush{borstel} cloud{wolk} diamond{rond} bird{vogel} fish{vis} flower{bloem} key{slot} leaf{blad} moon{maan} mountain{bergen} plane{vliegtuig} star{ster} umbrella{paraplu} other{symbol}}",
+  "cardMatchSymbol": "{symbol, select, anchor{anker} bolt{bliksem} book{boek} brush{kwast} cloud{wolk} diamond{ruit} bird{vogel} fish{vis} flower{bloem} key{sleutel} leaf{blad} moon{maan} mountain{bergen} plane{vliegtuig} star{ster} umbrella{paraplu} other{symbool}}",
   "cardMatchResult": "Resultaten van Kaartenparen",
   "cardMatchLimit": "Dit bord heeft de pogingslimiet bereikt. Start een nieuw bord.",
   "sequenceTitle": "Reeks onthouden",

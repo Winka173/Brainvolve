@@ -38,7 +38,7 @@
   "quickMatchPair": "{first}와 {second}",
   "quickMatchCue": "샘플 {pair}",
   "quickMatchOption": "짝 {index}, {pair}",
-  "quickMatchSymbol": "{symbol, select, star{star} leaf{leaf} diamond{diamond} bolt{lightning} moon{moon} ring{ring} flag{flag} other{flower}}",
+  "quickMatchSymbol": "{symbol, select, star{별} leaf{나뭇잎} diamond{다이아몬드} bolt{번개} moon{달} ring{고리} flag{깃발} other{꽃}}",
   "quickMatchCorrect": "정답. 짝 {index}에는 두 기호가 있습니다.",
   "quickMatchWrong": "선택한 짝 {chosen}입니다. 짝 {index}에는 두 기호가 있습니다.",
   "quickMatchMedian": "중간 정답 반응 시간 {median}ms · {count} 측정됨",
