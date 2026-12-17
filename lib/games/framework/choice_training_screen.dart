@@ -794,10 +794,14 @@ class _ResultCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          for (final line in lines)
-            Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: Text(line, style: TextStyle(color: foreground)),
+          // Summary lines arrive one after another (55 ms apart).
+          for (final (i, line) in lines.indexed)
+            _Stagger(
+              index: i,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text(line, style: TextStyle(color: foreground)),
+              ),
             ),
           if (GameSkillScope.historyOf(context) case final load?)
             FutureBuilder(
@@ -1002,7 +1006,17 @@ class _Comparison extends StatelessWidget {
               child: SizedBox(
                 height: 36,
                 width: double.infinity,
-                child: CustomPaint(painter: _Sparkline(line, color)),
+                // The line draws itself left to right, then the newest
+                // point pops.
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(begin: Motion.still(context) ? 1 : 0, end: 1),
+                  duration: Motion.still(context)
+                      ? Duration.zero
+                      : Motion.of(context, MotionToken.slowSpatial),
+                  curve: Curves.easeOutCubic,
+                  builder: (context, t, _) =>
+                      CustomPaint(painter: _Sparkline(line, color, t)),
+                ),
               ),
             ),
           ],
@@ -1057,10 +1071,13 @@ void _celebrated(String id) {
 }
 
 class _Sparkline extends CustomPainter {
-  _Sparkline(this.values, this.color);
+  _Sparkline(this.values, this.color, [this.drawn = 1]);
 
   final List<int> values;
   final Color color;
+
+  /// How much of the line is drawn (0 to 1); the last 30 % pops the dot.
+  final double drawn;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1071,19 +1088,40 @@ class _Sparkline extends CustomPainter {
     for (var i = 1; i < values.length; i++) {
       path.lineTo(at(i).dx, at(i).dy);
     }
+    final reach = (drawn / .8).clamp(0.0, 1.0);
+    final shown = reach >= 1 ? path : _extract(path, reach);
     canvas.drawPath(
-      path,
+      shown,
       Paint()
         ..color = color
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2
         ..strokeCap = StrokeCap.round,
     );
-    canvas.drawCircle(at(values.length - 1), 4, Paint()..color = color);
+    if (drawn <= .7) return;
+    final pop = Curves.easeOutBack.transform(((drawn - .7) / .3).clamp(0, 1));
+    canvas.drawCircle(at(values.length - 1), 4 * pop, Paint()..color = color);
+  }
+
+  static Path _extract(Path path, double fraction) {
+    final out = Path();
+    final metrics = path.computeMetrics().toList();
+    final total = metrics.fold<double>(0, (sum, m) => sum + m.length);
+    var left = total * fraction;
+    for (final metric in metrics) {
+      if (left <= 0) break;
+      out.addPath(
+        metric.extractPath(0, left.clamp(0, metric.length)),
+        Offset.zero,
+      );
+      left -= metric.length;
+    }
+    return out;
   }
 
   @override
-  bool shouldRepaint(_Sparkline old) => old.values != values;
+  bool shouldRepaint(_Sparkline old) =>
+      old.values != values || old.drawn != drawn;
 }
 
 class ChoiceHeading extends StatelessWidget {
@@ -1096,4 +1134,37 @@ class ChoiceHeading extends StatelessWidget {
     header: true,
     child: Text(label, style: Theme.of(context).textTheme.headlineSmall),
   );
+}
+
+/// One result line sliding up and fading in, [index] × 55 ms after the
+/// card appears (effects tokens; still under reduced motion).
+class _Stagger extends StatelessWidget {
+  const _Stagger({required this.index, required this.child});
+
+  final int index;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (Motion.still(context)) return child;
+    final each = Motion.of(context, MotionToken.slowEffects).inMilliseconds;
+    final delay = 55 * index;
+    final total = delay + each;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: Duration(milliseconds: total),
+      builder: (context, t, child) {
+        final local = ((t * total - delay) / each).clamp(0.0, 1.0);
+        final eased = MotionToken.slowEffects.curve.transform(local);
+        return Opacity(
+          opacity: eased,
+          child: Transform.translate(
+            offset: Offset(0, 8 * (1 - eased)),
+            child: child,
+          ),
+        );
+      },
+      child: child,
+    );
+  }
 }
