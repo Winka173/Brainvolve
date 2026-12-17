@@ -1,0 +1,110 @@
+koyun : kuzu :: keçi : ? | oğlak | buzağı, tay, sıpa
+at : tay :: eşek : ? | sıpa | kuzu, enik, civciv
+inek : buzağı :: tavuk : ? | civciv | oğlak, malak, tay
+arı : kovan :: koyun : ? | ağıl | kümes, akvaryum, sera
+tavuk : kümes :: köpek : ? | kulübe | garaj, iskele, depo
+at : kişnemek :: kedi : ? | miyavlamak | havlamak, melemek, ötmek
+köpek : havlamak :: koyun : ? | melemek | kişnemek, miyavlamak, cıvıldamak
+balık : yüzgeç :: serçe : ? | kanat | anten, boynuz, toynak
+kuş : tüy :: balık : ? | pul | yele, pençe, kanat
+arı : bal :: inek : ? | süt | yün, yumurta, bal mumu
+kulak : işitmek :: burun : ? | koklamak | görmek, dokunmak, tatmak
+göz : görmek :: dil : ? | tatmak | işitmek, koklamak, yürümek
+el : eldiven :: ayak : ? | çorap | kravat, bere, kemer
+baş : şapka :: boyun : ? | atkı | bilezik, yüzük, eldiven
+bilek : bilezik :: parmak : ? | yüzük | kolye, kemer, toka
+yaz : kış :: ilkbahar : ? | sonbahar | ocak, haziran, temmuz
+ocak : şubat :: eylül : ? | ekim | ağustos, kasım, aralık
+pazartesi : salı :: perşembe : ? | cuma | pazar, çarşamba, cumartesi
+salı : pazartesi :: pazar : ? | cumartesi | çarşamba, cuma, perşembe
+ocak : yıl :: pazartesi : ? | hafta | saat, yüzyıl, mevsim
+dakika : saat :: ay : ? | yıl | gün, hafta, saniye
+saat : dakika :: dakika : ? | saniye | hafta, ay, gün
+gündüz : gece :: aydınlık : ? | karanlık | aydınlatma, parlaklık, sabah
+kuzey : güney :: doğu : ? | batı | kuzeydoğu, güneydoğu, kuzeybatı
+sağ : sol :: ön : ? | arka | ileri, üst, iç
+artmak : azalmak :: büyümek : ? | küçülmek | uzamak, genişlemek, çoğalmak
+başlamak : bitirmek :: açmak : ? | kapatmak | aralamak, genişletmek, başlatmak
+ıslak : kuru :: kirli : ? | temiz | tozlu, nemli, bulanık
+dar : geniş :: sığ : ? | derin | yüzeysel, düz, kısa
+sert : yumuşak :: ağır : ? | hafif | iri, katı, kalın
+cimri : cömert :: tembel : ? | çalışkan | uykulu, yorgun, sessiz
+konuk : misafir :: hediye : ? | armağan | paket, sürpriz, kurdele
+cevap : yanıt :: sözcük : ? | kelime | hece, harf, cümle
+sınav : imtihan :: görev : ? | vazife | sonuç, örnek, tarih
+şehir : kent :: ırmak : ? | nehir | deniz, göl, körfez
+elma : meyve :: havuç : ? | sebze | tahıl, baharat, baklagil
+buğday : tahıl :: mercimek : ? | baklagil | kuruyemiş, turunçgil, süt ürünü
+portakal : turunçgil :: badem : ? | kuruyemiş | baharat, tahıl, baklagil
+lale : çiçek :: çınar : ? | ağaç | mantar, yosun, sarmaşık
+hamsi : balık :: martı : ? | kuş | sürüngen, böcek, memeli
+kertenkele : sürüngen :: yarasa : ? | memeli | balık, böcek, kuş
+altın : metal :: pamuk : ? | lif | kayaç, alaşım, sıvı
+keman : telli çalgı :: klarnet : ? | üflemeli çalgı | vurmalı çalgı, tuşlu çalgı, yaylı çalgı
+piyano : tuş :: akordeon : ? | körük | baget, pena, arşe
+klasik kemençe : yay :: ud : ? | mızrap | tokmak, baget, körük
+ressam : fırça :: terzi : ? | iğne | kepçe, çapa, dürbün
+marangoz : rende :: bahçıvan : ? | tırmık | stetoskop, tef, pergel
+fırıncı : ekmek :: çömlekçi : ? | testi | perde, mercek, keman
+yazar : roman :: heykeltıraş : ? | heykel | şiir, makale, şarkı
+eczacı : eczane :: kütüphaneci : ? | kütüphane | fırın, iskele, otel
+öğretmen : okul :: bankacı : ? | banka | sera, müze, garaj
+laborant : laboratuvar :: gök bilimci : ? | gözlemevi | mandıra, postane, depo
+pilot : uçak :: makinist : ? | tren | feribot, kamyon, bisiklet
+taksi : şoför :: vapur : ? | kaptan | seyirci, jüri, hakem
+sinema : film :: konser salonu : ? | konser | duruşma, hasat, yarış
+stadyum : tribün :: sinema salonu : ? | koltuk sıraları | mutfak, ahır, pist
+havaalanı : pist :: tren istasyonu : ? | peron | balkon, antre, avlu
+tramvay : ray :: feribot : ? | deniz | asfalt, toprak, çakıl
+otomobil : garaj :: uçak : ? | hangar | kümes, kiler, sera
+bisiklet : pedal :: kayık : ? | kürek | fren, korna, sinyal
+otobüs : yolcu :: kamyon : ? | yük | yelken, ray, bilet
+valiz : giysi :: kalemlik : ? | kalem | yastık, şemsiye, pabuç
+zarf : mektup :: vazo : ? | çiçek | perde, tarak, terlik
+fotoğraf : albüm :: kitap : ? | kitaplık | fırın, lavanta, kaldırım
+sözlük : sözcük anlamı :: atlas : ? | harita | tarif, hikâye, şarkı
+kitap : sayfa :: zincir : ? | halka | perde, duvar, çivi
+cümle : sözcük :: sözcük : ? | harf | paragraf, başlık, sayfa
+ad : isim :: fiil : ? | eylem | nokta, bağlaç, hece
+soru : soru işareti :: ünlem cümlesi : ? | ünlem işareti | virgül, kısa çizgi, kesme işareti
+kronometre : süre :: termometre : ? | sıcaklık | uzaklık, ağırlık, hacim
+metre : uzunluk :: litre : ? | hacim | hız, zaman, akım
+kilogram : kütle :: saniye : ? | zaman | basınç, uzaklık, sıcaklık
+cetvel : düz çizgi :: pergel : ? | çember | nokta, kare, dikdörtgen
+kare : dört :: üçgen : ? | üç | iki, beş, altı
+altıgen : altı :: sekizgen : ? | sekiz | beş, yedi, dokuz
+çift : iki :: düzine : ? | on iki | altı, sekiz, on
+yarım : iki eş parçadan biri :: çeyrek : ? | dört eş parçadan biri | üç eş parçadan biri, beş eş parçadan biri, altı eş parçadan biri
+salatalık : turşu :: kayısı : ? | reçel | yoğurt, ayran, makarna
+üzüm : pekmez :: zeytin : ? | zeytinyağı | sirke ruhu, salça, tereyağı
+domates : salça :: süt : ? | yoğurt | bulgur, erişte, tahin
+serçe : yuva :: ipek böceği pupası : ? | koza | mağara, akvaryum, kümes
+buğday : un :: ayçiçeği : ? | yağ | nişasta, peynir, maya
+pamuk : havlu :: yün : ? | kazak | bardak, tencere, cetvel
+kil : testi :: cam : ? | kavanoz | yorgan, kemer, çuval
+hamur : merdane :: peynir : ? | rende | tel fırça, huni, dibek
+çorba : kepçe :: kesme şeker : ? | maşa | süzgeç, bıçak, oklava
+ekmek : dilim :: nar : ? | tane | çubuk, yaprak, halka
+çay : demlik :: kahve : ? | cezve | elek, tava, süzgeç
+tuz : tuzluk :: şeker : ? | şekerlik | tabak, çatal, tepsi
+süpürge : süpürmek :: ütü : ? | ütülemek | katlamak, sermek, dikmek
+makas : kesmek :: yapıştırıcı : ? | yapıştırmak | ölçmek, süzmek, elemek
+anahtar : kilit :: fiş : ? | priz | ampul, raf, kablo bağı
+gözlük : görmek :: işitme cihazı : ? | duymak | koklamak, tutmak, yürümek
+dürbün : uzak nesne :: mikroskop : ? | çok küçük nesne | çok ağır nesne, çok parlak nesne, çok sıcak nesne
+pusula : yön :: saat : ? | zaman | sıcaklık, uzaklık, ağırlık
+şemsiye : yağmur :: güneş gözlüğü : ? | güneş ışığı | rüzgâr, sis, kar
+futbol : kale :: basketbol : ? | pota | parkur, minder, bayrak
+tenis : raket :: golf : ? | sopa | forma, düdük, ağ
+yüzme : havuz :: buz pateni : ? | buz pisti | tenis kortu, saha, koşu bandı
+koşu : koşucu :: yüzme : ? | yüzücü | kürekçi, bisikletçi, kayakçı
+bale : dans :: opera : ? | müzik | resim, sinema, seramik
+oyuncu : rol :: şarkıcı : ? | şarkı | heykel, manzara, makale
+roman : bölüm :: oyun metni : ? | perde | dipnot, başlık, sayfa numarası
+kök : ağaç :: temel : ? | bina | bulut, rüzgâr, gölge
+ağaç : dal :: tarak : ? | diş | düğme, kapak, ip
+yaprak : dal :: dal : ? | gövde | tohum, meyve, taç yaprak
+yavru : hayvan :: fide : ? | bitki | mantar, taş, maden
+buharlaşma : sıvıdan gaza :: donma : ? | sıvıdan katıya | katıdan sıvıya, gazdan sıvıya, katıdan gaza
+erime : katıdan sıvıya :: yoğuşma : ? | gazdan sıvıya | sıvıdan katıya, sıvıdan gaza, katıdan gaza
+su : buz :: erimiş mum : ? | katı mum | cam, kömür, tuz

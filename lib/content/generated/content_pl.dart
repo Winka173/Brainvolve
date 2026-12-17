@@ -403,92 +403,92 @@ Po przerwie kontynuowaliśmy *dalej układanie puzzli przy stole.
 To był mój *własny pomysł na urządzenie balkonu.
 Ten szalik zrobiłam sama *własnoręcznie na drutach.
 Na spotkanie przyszliśmy *razem wspólnie z sąsiadami.
-Na drzwiach wisiała *papierowa kartka z zakazem wstępu.
+Ogłoszenie wydrukowano *drukiem na arkuszu czerwonego papieru.
 W marcu znów *ponownie otworzą czytelnię na piętrze.
 Przed zabawą przypomnę jeszcze raz *ponownie zasady.
-W drugiej rundzie powtórzyliśmy *ponownie to samo ćwiczenie.
+W drugiej rundzie powtórzyliśmy *ponownie ćwiczenie z piłką.
 Chcę *osobiście sama podziękować za te sadzonki.
 To zupełnie *całkowicie pusty karton po butach.
 Była to *autentycznie prawdziwa historia z naszego osiedla.
-Finałowy *ostatni koncert odbędzie się w niedzielę.
-Po zebraniu usłyszeliśmy *końcowe podsumowanie całego kursu.
+Ostatnie *finałowe spotkanie odbędzie się w niedzielę.
+Pod koniec kursu zrobiliśmy *końcowe podsumowanie wszystkich zajęć.
 Każdy uczestnik otrzymał darmowy *bezpłatny bilet na wystawę.
 Po remoncie nareszcie *wreszcie otworzyli basen przy szkole.
-Skrzynkę opróżniłam *całkowicie ze wszystkich starych listów.
-To urządzenie działa *bezgłośnie bez żadnego dźwięku.
+Na koniec opróżniłam skrzynkę *całkowicie do ostatniego listu.
+Przez całą noc wentylator pracował *bezgłośnie bez żadnego szumu.
 Na środku kartki narysuj *okrągłe koło wielkości spodka.
 Poszliśmy pieszo *piechotą do parku za torami.
 Stół miał *okrągły blat w kształcie koła.
 Rachunek za obiad podzieliliśmy *równo po połowie.
-Odsuń się *wstecz o krok od mokrej farby.
+Cofnij się *wstecz o dwa kroki.
 Na zdjęciu widać trzy *osobne oddzielne wyspy.
-Wrócił *ponownie do domu po zapomniane okulary.
+Po zapomniane okulary zawrócił *wstecz już przy bramie.
 Według planu trasa ma *łącznie razem osiem kilometrów.
-Na werandzie zapadła *absolutna cisza bez żadnego szmeru.
+Na werandzie zapadła *bezgłośna cisza po odjeździe gości.
 Do końca zostały zaledwie *tylko dwie strony.
-Zaparz herbatę w *gorącej wrzącej wodzie z czajnika.
-Gospodarz osobiście *sam przywitał nas przed wejściem.
+Zalej liście herbaty *gorącym wrzątkiem z czajnika.
+Osobiście *sam wypiekam chleb na rodzinne śniadania.
 Pod koniec zebrania podsumowaliśmy *krótko w skrócie ustalenia.
 Na początku *najpierw odmierzyłam mąkę na ciasto.
 Dodałam do zupy jeszcze *dodatkową szczyptę pieprzu.
-Dostałam w prezencie *podarowaną książkę o ptakach.
+Na urodziny dostałam *podarowaną książkę o ptakach.
 Czasem *niekiedy chodzę na targ przed pracą.
 Ta sala służy wyłącznie *tylko do prób.
-Wybrałem dwa zupełnie *całkiem różne odcienie zieleni.
+Te dwie puszki wyglądają *identycznie tak samo.
 Na rogu stoi *malutki maleńki stragan z kwiatami.
 Wchodzimy *dołem przez dolne wejście obok garażu.
 Po przerwie wznowiono *ponownie zajęcia na basenie.
 Narysuj *ręcznie odręczny szkic ustawienia mebli w pokoju.
 Ostatni *końcowy punkt programu to spacer po ogrodzie.
-Spisaliśmy adres na *papierowej kartce wyrwanej z zeszytu.
+Adres spisaliśmy *pisemnie na kartce wyrwanej z zeszytu.
 W sklepie podano przybliżoną *orientacyjną cenę naprawy.
 Staw zupełnie *całkowicie wysechł podczas długiego lata.
 Oba *dwa zeszyty położyłam jeden na drugim.
-Lustro przeniesiono w inne *nowe miejsce przy oknie.
+Szukam alternatywnego *innego sposobu na ułożenie tych płytek.
 W środku paczki znalazłam dwa *jednakowe identyczne kubki.
 Pociąg przyjechał punktualnie *dokładnie o wyznaczonej godzinie.
-Wszyscy *zgodnie jednogłośnie poparli pomysł wyjazdu.
+Wszyscy obecni *jednogłośnie poparli pomysł remontu.
 Dopisz jeszcze *dodatkowo numer mieszkania na kopercie.
-W styczniu woda w stawie zamarzła *lodem.
-Goście ustawili się w kolejce jeden za drugim *kolejno.
-Krótki *zwięzły opis zmieścił się w jednym zdaniu.
+W styczniu woda w stawie zamarzła *lodem po raz pierwszy.
+Goście ustawili się *kolejno jeden za drugim przy wejściu.
+Przygotowałam krótką *zwięzłą notatkę z najważniejszymi datami.
 Na wycieczkę zabrałam jedynie *tylko wodę i mapę.
 Mama wyjęła z pralki własne *swoje ręczniki.
 Za oknem dostrzegłam *niewielki mały ogród warzywny.
 Książki ułożyłam *alfabetycznie w kolejności alfabetycznej według nazwisk autorów.
 Każdego dnia *codziennie podlewamy doniczki na schodach.
-*Samodzielnie złożyłam ten regał bez niczyjej pomocy.
+Złożyłam ten regał *samodzielnie bez niczyjej pomocy.
 Z torby wypadł mój *własny zapasowy klucz.
 W pralce został tylko *wyłącznie jeden ręcznik.
-Na obrazku widać *kwadratową figurę o kształcie kwadratu.
-Zrób *wierną dokładną kopię tego rysunku ołówkiem.
+Na obrazku widać *kwadratową figurę w kształcie kwadratu.
+Zapisz *pisemnie nazwę ulicy na kartce.
 Ręcznik zwinęłam w *zwinięty rulon i schowałam do torby.
-Pustą butelkę bez zawartości *wewnątrz postaw obok zlewu.
+Na zajęciach uszyłam lalkę *własnoręcznie bez niczyjej pomocy.
 Wykonaj pełny *całkowity obrót wokół własnej osi.
-*Słyszalny dźwięk dzwonka dobiegł nas z przedpokoju.
+Z przedpokoju dobiegł nas *słyszalny dźwięk dzwonka.
 Obrus jest *śnieżnobiały biały jak świeżo spadły śnieg.
-To nasza wspólna decyzja podjęta *razem przy kolacji.
-Znamy już *wcześniej ogłoszone wczoraj wyniki konkursu.
+Decyzję podjęliśmy *wspólnie razem przy kolacji.
+Na tablicy przypomnę *ponownie datę jutrzejszego zebrania.
 Na skwerze rośnie *ogromny olbrzymi kasztan z rozłożystą koroną.
-Spędziłam tam cały *pełny tydzień bez przerwy.
+Na wsi spędziliśmy *łącznie razem siedem dni.
 W piątek *nadal wciąż trwały zapisy na spacer.
-Przy stole wszyscy naraz *jednocześnie zaczęli zadawać pytania.
-Dopiero w środę spotkaliśmy się *razem w biurze.
+Wszyscy naraz *równocześnie podnieśli głowy znad książek.
+Dopiero w środę zebraliśmy się *razem w biurze.
 Wpuszczono nas *wewnątrz do środka przed otwarciem wystawy.
-Kartkę zegnij na dwie *równe połowy wzdłuż dłuższego boku.
+Złóż kartkę na dwie *równe połowy wzdłuż dłuższego boku.
 Wypisz *pisemnie na kartce najważniejsze punkty programu.
-Wykład odwołano *całkowicie z powodu awarii oświetlenia.
-W obu skrzynkach leżały takie same *identyczne nakrętki.
-Ku mojemu *własnemu zdziwieniu w pokoju zastałam kota.
+Trzeba *obowiązkowo koniecznie zanieść formularz do sekretariatu.
+Obie nakrętki miały jednakowy *identyczny kształt.
+Niespodziewanie *nieoczekiwanie odezwał się dzwonek przy furtce.
 Ulewny *rzęsisty deszcz bębnił o dach altany.
 Rodzina zebrała się *razem przy kuchennym stole.
 Tablicę zawieszono tuż *bezpośrednio nad wejściem do świetlicy.
-Cały placek zjedliśmy *doszczętnie jeszcze przed południem.
-W kalendarzu zaznaczyłam coroczny *doroczny przegląd rowerów.
-Dokładna *precyzyjna miarka ułatwia odmierzanie małych porcji.
+Po śniadaniu zjedliśmy *doszczętnie całe ciasto.
+Ten przegląd odbywa się *corocznie raz w roku.
+Ta miarka pozwala dokładnie *precyzyjnie odmierzyć małą porcję.
 Wreszcie *nareszcie zniknęła plama na obrusie.
 Na tablicy widnieje plan zadań na *przyszły następny tydzień.
-Przyniosłam dodatkowy *nadprogramowy komplet serwetek na wszelki wypadek.
+Została mi zapasowa *rezerwowa para rękawiczek.
 Prześlij mi ten sam *identyczny plik jeszcze raz.
 Całkowicie *zupełnie zapomniałem o kartce zostawionej na parapecie.
 Cofnij się *wstecz do poprzedniej strony formularza.
@@ -497,13 +497,13 @@ Spojrzałam *wzrokiem na zegar wiszący nad drzwiami.
 Na chwilę *krótko przerwaliśmy czytanie z powodu hałasu.
 Zespół będzie współpracował *wspólnie przy organizacji wystawy.
 Na półce zostało tylko *zaledwie jedno wolne miejsce.
-Do herbaty wycisnęłam sok *wyciśnięty z połowy cytryny.
-Przywieźliśmy pamiątkowe pocztówki wydane *specjalnie z okazji jubileuszu klubu.
-Przed wyjściem rozdzieliłam *osobno klucze między domowników.
-Lampę powieszono *wysoko tuż pod samym sufitem.
-Obudziłam się o siódmej rano *rankiem.
-Na liście widnieje ogólna suma *łączna wszystkich kosztów.
-W kolejce staliśmy *blisko tuż obok siebie.
+Do sosu dodałam sok *wyciśnięty prosto z wyciskarki.
+Z wakacji przywiozłam *pamiątkowy magnes na pamiątkę.
+Przed wyjściem rozdałam *oddzielnie po kluczu każdemu domownikowi.
+Lampę powieszono *wysoko tuż pod sufitem w przedpokoju.
+Obudziłam się *rankiem o siódmej rano.
+Na ostatniej stronie podano sumę *łączną wszystkich kosztów.
+W kolejce staliśmy *razem tuż obok siebie.
 Po zdjęciu pokrywki zajrzałem *wewnątrz do garnka.
 Za oknem padała *deszczowa mżawka od samego rana.
 Wszystko ułożyło się pomyślnie *dobrze jeszcze przed wyjazdem.
@@ -3198,6 +3198,9 @@ Czasowniki związane z powrotem: wrócić, zawrócić, powrócić, wracać
 # Gdy Nina wysiadła z tramwaju, z parasoli przechodniów kapała woda. Jej telefon pokazywał drugą po południu, a biblioteka miała być otwarta od trzeciej.
 Co najpewniej padało tuż przed przyjazdem Niny? | deszcz | grad wielkości orzechów, suchy śnieg, pył niesiony wiatrem | z parasoli przechodniów kapała woda
 Ile czasu zostało do otwarcia biblioteki? | godzina | kwadrans, pół godziny, dwie godziny | telefon pokazywał drugą po południu, a biblioteka miała być otwarta od trzeciej
+# W budce przy ścieżce widać było cztery pisklęta z otwartymi dziobami. Dorosły ptak przyleciał z gąsienicą, wsunął ją do dzioba jednego z nich i odleciał.
+Dlaczego pisklęta najpewniej otwierały dzioby? | czekały na pokarm | próbowały naśladować śpiew, szykowały się do lotu, odstraszały dorosłego ptaka | pisklęta z otwartymi dziobami. Dorosły ptak przyleciał z gąsienicą, wsunął ją do dzioba jednego z nich
+Ile piskląt nie dostało pokarmu podczas tej wizyty? | trzy | żadnego, jedno, dwa | cztery pisklęta z otwartymi dziobami. Dorosły ptak przyleciał z gąsienicą, wsunął ją do dzioba jednego z nich i odleciał
 # W sklepie Emil przymierzył kurtkę i dwa razy podwinął mankiety. Przy kasie oddał banknot dwudziestozłotowy za czapkę z metką na piętnaście złotych.
 Co Emil zauważył przy przymierzaniu kurtki? | rękawy były za długie | suwak był zepsuty, kieszenie były za płytkie, kołnierz był za ciasny | dwa razy podwinął mankiety
 Ile reszty powinien dostać Emil? | pięć złotych | dwa złote, trzy złote, dziesięć złotych | oddał banknot dwudziestozłotowy za czapkę z metką na piętnaście złotych
@@ -3218,30 +3221,39 @@ Czego brakowało w oponie przed użyciem pompki? | powietrza | smaru, wody, bie�
 Co najpewniej działo się po odłączeniu pompki? | opona znowu traciła ciśnienie | obręcz sama się prostowała, koło obracało się szybciej, pompka zasysała wodę | kiedy Jagoda odłączyła pompkę, usłyszała syk
 # Przy wejściu na wystawę Iga podała bilet z wczorajszą datą. Kiedy tego samego dnia wróciła z właściwym biletem, po drodze z kasy obejrzała jeszcze dwa zdjęcia w holu.
 Czemu pierwszy bilet Igi mógł nie zostać przyjęty? | obowiązywał poprzedniego dnia | był zbyt duży, miał złą cenę, należał do innej osoby | Iga podała bilet z wczorajszą datą
-Czy Iga musiała wejść na wystawę, by obejrzeć jakiekolwiek prace? | można było coś obejrzeć już przed wejściem | wszystkie prace były za wejściem, pokazano je wyłącznie w kasie, hol służył wyłącznie jako przejście | po drodze z kasy obejrzała jeszcze dwa zdjęcia w holu
+Gdzie Iga mogła coś obejrzeć jeszcze przed wejściem na wystawę? | w przestrzeni między kasą a salą | za główną salą wystawową, na zewnątrz budynku, w magazynie wystawy | po drodze z kasy obejrzała jeszcze dwa zdjęcia w holu
 # W kolejce w piekarni stało pięć osób przed Andrzejem. Jedna osoba z początku kolejki odłożyła tackę i wyszła, zanim obsłużono kogokolwiek.
 Które miejsce zajmował początkowo Andrzej? | szóste | czwarte, piąte, siódme | W kolejce w piekarni stało pięć osób przed Andrzejem
 Który w kolejce był Andrzej po wyjściu klienta? | piąty | trzeci, szósty, siódmy | W kolejce w piekarni stało pięć osób przed Andrzejem. Jedna osoba z początku kolejki odłożyła tackę i wyszła
 # Na próbie chóru przed koncertem jedna osoba tylko poruszała ustami, a dyrygentka zawołała, że jej nie słyszy. W połowie utworu śpiewacy bez nut zwrócili się do osób z otwartymi śpiewnikami.
 Czego zabrakło, gdy ta osoba poruszała ustami? | słyszalnego głosu | ruchu dyrygentki, miejsca w sali, światła nad sceną | jedna osoba tylko poruszała ustami, a dyrygentka zawołała, że jej nie słyszy
 Do czego przydały się otwarte śpiewniki? | do sprawdzenia dalszego tekstu | do strojenia pianina, do liczenia miejsc, do wyciszenia sali | W połowie utworu śpiewacy bez nut zwrócili się do osób z otwartymi śpiewnikami
+# Ela podlała ziemię w doniczce i po minucie wylała nadmiar wody z podstawki. Potem przestawiła doniczkę z ciemnego kąta na parapet w słońcu.
+Co można wywnioskować o dnie doniczki? | przepuszcza wodę | jest w całości szczelne, leży bezpośrednio na ziemi, jest przymocowane do parapetu | Ela podlała ziemię w doniczce i po minucie wylała nadmiar wody z podstawki
+Co zyskała roślina po przestawieniu? | lepszy dostęp do światła | niższą temperaturę od mrozu, większą doniczkę, osłonę przed promieniami słońca | przestawiła doniczkę z ciemnego kąta na parapet w słońcu
 # Na tablicy w schronisku zapisano, że do jeziora idzie się godzinę w jedną stronę, a na polanę dwadzieścia minut. Łukasz musi wrócić pod schronisko za pięćdziesiąt minut i w obie strony będzie szedł tą samą drogą.
-Który cel spaceru zmieści się w czasie Łukasza? | miejsce oddalone o dwadzieścia minut | brzeg jeziora, oba miejsca po kolei, miejsce oddalone o godzinę | do jeziora idzie się godzinę w jedną stronę, a na polanę dwadzieścia minut. Łukasz musi wrócić pod schronisko za pięćdziesiąt minut
-Ile czasu Łukasz może spędzić na polanie przy marszu w podanym tempie? | dziesięć minut | dwadzieścia minut, pół godziny, czterdzieści minut | na polanę dwadzieścia minut. Łukasz musi wrócić pod schronisko za pięćdziesiąt minut i w obie strony będzie szedł tą samą drogą
+Który cel spaceru zmieści się w czasie Łukasza? | teren bez drzew na końcu krótszej trasy | brzeg jeziora, oba miejsca po kolei, żadne z podanych miejsc | do jeziora idzie się godzinę w jedną stronę, a na polanę dwadzieścia minut. Łukasz musi wrócić pod schronisko za pięćdziesiąt minut
+Ile czasu Łukasz może spędzić na polanie przy marszu w podanym tempie? | dziesięć minut | pięć minut, pół godziny, czterdzieści minut | na polanę dwadzieścia minut. Łukasz musi wrócić pod schronisko za pięćdziesiąt minut i w obie strony będzie szedł tą samą drogą
 # Z czajnika stojącego na blacie nie dochodził żaden dźwięk, choć włącznik był opuszczony, a wtyczka leżała obok gniazdka. Hania postawiła obok trzy filiżanki, po jednej dla każdego gościa.
 Dlaczego czajnik nie zaczął grzać? | nie miał zasilania | zabrakło pokrywki, stał na mokrym blacie, miał zbyt duży uchwyt | wtyczka leżała obok gniazdka
 Ilu gości spodziewała się Hania? | trojga | dwojga, czworga, pięciorga | trzy filiżanki, po jednej dla każdego gościa
 # W drodze do pracy Adam widział szron na trawie i swój oddech w powietrzu. Dotarł przed otwarciem piekarni i przez szybę patrzył, jak piekarz wyjmuje blachę z pieca.
 Jaki był poranek, sądząc po widoku trawnika? | mroźny | upalny, parny i gorący, łagodny i ciepły | Adam widział szron na trawie
 Co wskazywało, że w piekarni pracowano już przed otwarciem? | trwało pieczenie | sprzedawano już chleb, ustawiono kolejkę przy kasie, rozstawiono stoliki dla klientów | Dotarł przed otwarciem piekarni i przez szybę patrzył, jak piekarz wyjmuje blachę z pieca
+# W sali gimnastycznej złożono cztery pary rolek dla uczestników kursu. Obok instruktorka rozłożyła maty w miejscu, gdzie po ćwiczeniach uczestnicy mieli położyć się na plecach.
+Dla ilu osób wystarczy przygotowanych rolek? | dla czterech | dla dwóch, dla sześciu, dla ośmiu | cztery pary rolek dla uczestników kursu
+Do jakiej części zajęć przygotowano maty? | do ćwiczeń w pozycji leżącej | do jazdy po slalomie, do ćwiczenia hamowania na rolkach, do skoków przez przeszkody | instruktorka rozłożyła maty w miejscu, gdzie po ćwiczeniach uczestnicy mieli położyć się na plecach
+# Na zajęciach ceramiki uczeń wyjął jeszcze ciepły kubek z pieca w grubych rękawicach. Kiedy kubek wystygł, uczeń przykleił pod spodem naklejkę ze swoimi inicjałami.
+Przed czym chroniły rękawice podczas wyjmowania kubka? | przed wysoką temperaturą | przed wilgocią, przed pyłem z półki, przed farbą drukarską | wyjął jeszcze ciepły kubek z pieca w grubych rękawicach
+Jak uczeń może rozpoznać kubek wśród podobnych prac? | sprawdzić oznaczenie na dnie | poszukać rysy na uchu, porównać odcień szkliwa, sprawdzić liczbę pasków | uczeń przykleił pod spodem naklejkę ze swoimi inicjałami
 # Renata odmierzyła do ciasta dwie szklanki mąki, po czym postanowiła zrobić podwójną porcję według tej samej receptury. Z dwóch foremek wybrała tę, z której papier wystawał ponad brzegi, żeby mieć za co go złapać.
 Ile mąki potrzeba na podwójną porcję? | cztery szklanki | trzy szklanki, pięć szklanek, sześć szklanek | dwie szklanki mąki, po czym postanowiła zrobić podwójną porcję
 W czym pomoże papier podczas wyjmowania gotowego ciasta? | pozwoli je unieść z formy | zapobiegnie przypaleniu wierzchu, zastąpi wałek do ciasta, ułatwi podzielenie na równe porcje | papier wystawał ponad brzegi, żeby mieć za co go złapać
 # W kawiarni na stole zostały dwa nakrycia i jeden rachunek. Goście ustalili, że zapłacą po równo, a na rachunku widniało czterdzieści złotych.
 Dla ilu osób przygotowano stół? | dla dwojga | dla jednej osoby, dla trojga, dla czworga | na stole zostały dwa nakrycia
 Ile przypada do zapłaty na osobę? | dwadzieścia złotych | dziesięć złotych, piętnaście złotych, trzydzieści złotych | dwa nakrycia i jeden rachunek. Goście ustalili, że zapłacą po równo, a na rachunku widniało czterdzieści złotych
-# Gdy Bartek zobaczył kałużę przed drzwiami balkonowymi, sięgnął po ścierkę i zamknął rozwarte drzwi. Z kosza przy balkonie wyjął też poduszki, z których po ściśnięciu ciekła woda.
-Skąd najprawdopodobniej dostała się woda przed drzwi balkonowe? | z zewnątrz przez otwarte drzwi | z pralki w łazience, z kosza na papier, ze szklanki na stole | zobaczył kałużę przed drzwiami balkonowymi, sięgnął po ścierkę i zamknął rozwarte drzwi
+# Po ulewie Bartek zobaczył mokry pas na podłodze od uchylonych drzwi balkonowych aż po dywan. Z kosza na balkonie wyjął też poduszki, z których po ściśnięciu ciekła woda.
+Jak woda najprawdopodobniej dostała się do pokoju? | deszcz wpadł przez szparę od strony balkonu | wyciekła spod zlewu, spłynęła ze ściany, ktoś rozlał ją przy dywanie | Po ulewie Bartek zobaczył mokry pas na podłodze od uchylonych drzwi balkonowych aż po dywan
 Co trzeba zrobić z poduszkami przed położeniem ich na suchej kanapie? | wysuszyć je | napełnić je powietrzem, rozprasować ich pokrowce, włożyć do nich baterie | poduszki, z których po ściśnięciu ciekła woda
 # Na tablicy odjazdów przy kursie o piętnastej pojawiło się dwadzieścia minut opóźnienia. Pasażer wstał z ławki i przeszedł na peron trzeci, gdy pod numerem kursu zmieniono oznaczenie peronu z drugiego na trzeci.
 Na którą godzinę przesunął się odjazd? | na piętnastą dwadzieścia | na czternastą czterdzieści, na piętnastą dziesięć, na szesnastą | przy kursie o piętnastej pojawiło się dwadzieścia minut opóźnienia
@@ -3249,22 +3261,28 @@ Gdzie pasażer zgodnie z wcześniejszą informacją miał wsiąść? | przy pero
 # Na stawie kaczki chodziły po gładkiej powierzchni, choć latem w tym miejscu pływały. Przy brzegu ogrodnik owinął włókniną donicę, w której zimuje mały krzew.
 Co utrzymywało kaczki nad wodą? | warstwa lodu | drewniany pomost, płaska tratwa, liście na powierzchni | kaczki chodziły po gładkiej powierzchni, choć latem w tym miejscu pływały
 Po co ogrodnik owinął donicę? | żeby chronić korzenie przed zimnem | żeby szybciej wysuszyć ziemię, żeby korzenie miały więcej słońca, żeby zwiększyć średnicę dna | ogrodnik owinął włókniną donicę, w której zimuje mały krzew
+# Przed wejściem do sali Zuzia przyłożyła bilet do czytnika i zapaliło się zielone światło. Światła w sali przygasły, ludzie przerwali rozmowy, a kurtyna zaczęła się podnosić.
+Co oznaczała reakcja czytnika? | bilet został przyjęty | bilet zdążył stracić ważność, kasa została zamknięta, skaner nie dostał prądu | Zuzia przyłożyła bilet do czytnika i zapaliło się zielone światło
+Co najpewniej miało się zacząć? | przedstawienie | przerwa na kawę, zwiedzanie garderoby, liczenie biletów w kasie | Światła w sali przygasły, ludzie przerwali rozmowy, a kurtyna zaczęła się podnosić
 # Przy wytyczaniu grządki Borys ustawił dwa paliki i naciągnął między nimi sznurek. Na koniec wyściółkował świeżo podlane grządki słomą, bo zapowiadano kilka gorących dni.
 W czym pomoże napięty sznurek? | w wyznaczeniu prostej krawędzi | w odmierzaniu ilości wody, w sprawdzeniu wilgotności ziemi, w liczeniu dni do zbiorów | ustawił dwa paliki i naciągnął między nimi sznurek
 Po co Borys przykrył mokrą ziemię słomą przed upałem? | żeby ziemia wolniej wysychała | żeby gleba szybciej wyparowała, żeby wodę wymieszać ze słomą, żeby ułatwić spływ wody z grządki | wyściółkował świeżo podlane grządki słomą, bo zapowiadano kilka gorących dni
-# W pierwszym pudełku leżało pięć świeczek na tort, a w drugim cztery. Przed zapaleniem zabrano jedną z pierwszego pudełka i odłożono do szuflady.
-Ile świeczek było w obu pudełkach przed zmianą? | dziewięć | siedem, osiem, dziesięć | W pierwszym pudełku leżało pięć świeczek na tort, a w drugim cztery
-Jak przedstawiały się liczby świeczek w pudełkach po zmianie? | w obu było tyle samo | w pierwszym były dwie więcej, w drugim zostało o jedną więcej, pierwsze pudełko było puste | W pierwszym pudełku leżało pięć świeczek na tort, a w drugim cztery. Przed zapaleniem zabrano jedną z pierwszego pudełka i odłożono do szuflady
-# W piwnicy Jola ustawiła słoik z datą zbiorów sprzed dwóch lat na przodzie półki. Na tegorocznych przetworach sprawdziła, czy nakrętka nie ugina się pod palcem i nie klika.
-Który słoik zawiera starsze przetwory? | ten stojący z przodu | ten stojący z tyłu, oba z tej samej partii, ten bez daty | ustawiła słoik z datą zbiorów sprzed dwóch lat na przodzie półki
-Co Jola chciała sprawdzić przy drugim słoiku? | czy słoik jest szczelnie zamknięty | czy zawartość jest słodka, czy słoik zmieści się pod półką, czy etykieta jest czytelna | sprawdziła, czy nakrętka nie ugina się pod palcem i nie klika
+# W pudełku z niebieską pokrywką leżało pięć świeczek na tort, a w pudełku z białą pokrywką były cztery. Jedną świeczkę z niebieskiego pudełka odłożono do szuflady.
+Ile świeczek było razem przed odłożeniem jednej do szuflady? | dziewięć | siedem, osiem, dziesięć | W pudełku z niebieską pokrywką leżało pięć świeczek na tort, a w pudełku z białą pokrywką były cztery
+Jak po zmianie miała się liczba świeczek w niebieskim pudełku do liczby świeczek w białym? | w obu było tyle samo | w niebieskim były dwie więcej, w białym była o jedną więcej, niebieskie pudełko zostało puste | W pudełku z niebieską pokrywką leżało pięć świeczek na tort, a w pudełku z białą pokrywką były cztery. Jedną świeczkę z niebieskiego pudełka odłożono do szuflady
+# W piwnicy Jola przesunęła pod krawędź półki słoik z datą zbiorów sprzed dwóch lat. Na słoiku z tegorocznej partii nacisnęła palcem wieczko i nasłuchiwała, czy kliknie.
+Które przetwory zrobiono z wcześniejszych zbiorów? | te przy brzegu półki | te głębiej na półce, oba słoiki z tej samej partii, te z nakrętką bez etykiety | Jola przesunęła pod krawędź półki słoik z datą zbiorów sprzed dwóch lat. Na słoiku z tegorocznej partii
+Co Jola chciała sprawdzić przy drugim słoiku? | czy słoik jest szczelnie zamknięty | czy zawartość jest słodka, czy słoik zmieści się pod półką, czy etykieta jest czytelna | nacisnęła palcem wieczko i nasłuchiwała, czy kliknie
+# Po kilku minutach na karcie pamięci zabrakło miejsca, więc Robert skasował nieudane ujęcia. Przy następnym zdjęciu podparł aparat o murek i nacisnął spust po ustawieniu samowyzwalacza.
+Po co Robert usuwał ujęcia? | żeby odzyskać miejsce na nowe zdjęcia | żeby uporządkować zdjęcia według dat, żeby oszczędzić baterię, żeby zmienić ustawienia aparatu | na karcie pamięci zabrakło miejsca, więc Robert skasował nieudane ujęcia
+Co po naciśnięciu spustu umożliwił samowyzwalacz? | wykonanie zdjęcia z opóźnieniem | powiększenie karty pamięci, zmianę obiektywu w chwili zdjęcia, natychmiastowe drukowanie odbitki | nacisnął spust po ustawieniu samowyzwalacza
 # Marta czekała na przejściu, aż czerwona postać na sygnalizatorze zmieni się w zieloną. Po drugiej stronie zauważyła, że na wyświetlaczu tramwaju numer zastąpił napis Zjazd do zajezdni.
 Kiedy Marta mogła ruszyć przez ulicę? | po pojawieniu się sygnału zezwalającego pieszym na przejście | w chwili pojawienia się czerwonej postaci, dopiero po wyłączeniu sygnalizatora, dopiero po odjeździe tramwaju | czerwona postać na sygnalizatorze zmieni się w zieloną
 Co napis sugerował w sprawie kursu tramwaju? | tramwaj kończył zwykłą jazdę po linii | tramwaj rozpoczynał stały kurs do centrum, tramwaj jedzie bez przystanków do najbliższej pętli pasażerskiej, tramwaj zmienił się w autobus | na wyświetlaczu tramwaju numer zastąpił napis Zjazd do zajezdni
-# Po kolacji pozostały dwie porcje zupy, a Magda nalała jedną do pojemnika na jutrzejszy obiad. Pojemnik postawiła na najniższej półce w lodówce, obok termometru pokazującego cztery stopnie.
-Ile porcji Magda zostawiła poza pojemnikiem? | jedną | zero, dwie, trzy | pozostały dwie porcje zupy, a Magda nalała jedną do pojemnika
-Co można powiedzieć o temperaturze przy pojemniku? | była powyżej zera | była poniżej zera, wynosiła dokładnie zero, była pokojowa | w lodówce, obok termometru pokazującego cztery stopnie
-# Na kursie szycia Marysia zrobiła sześć oczek ściegu, zanim zauważyła, że nitka wysunęła się z igły. Przed następną próbą zrobiła supeł na wolnym końcu nawleczonej nitki.
+# Po kolacji zostały trzy porcje zupy, a Magda napełniła dwa pojemniki, przelewając do każdego po jednej porcji. Pojemniki ustawiła w lodówce obok termometru pokazującego cztery stopnie.
+Ile porcji zupy nadal było poza pojemnikami? | jedna | żadna, cztery porcje, pięć porcji | Po kolacji zostały trzy porcje zupy, a Magda napełniła dwa pojemniki, przelewając do każdego po jednej porcji
+Co można powiedzieć o temperaturze przy pojemnikach? | była powyżej zera | była poniżej zera, wynosiła dokładnie zero, była pokojowa | w lodówce obok termometru pokazującego cztery stopnie
+# Na kursie szycia Marysia kilka razy wbiła igłę w materiał, zanim zauważyła, że nitka wysunęła się z igły. Przed następną próbą zrobiła supeł na wolnym końcu nawleczonej nitki.
 Co trzeba było zrobić z nitką, żeby ponownie szyć? | przewlec ją przez ucho igły | przykleić ją do nożyczek, zamoczyć ją w wodzie, przeciąć tkaninę wzdłuż szwu | nitka wysunęła się z igły
 Do czego przyda się supeł na końcu nitki? | nie pozwoli nitce przejść do końca przez tkaninę | będzie ostrzyć igłę przy każdym wkłuciu, zapobiegnie fałdowaniu całej tkaniny, zmieni kolor szwu | zrobiła supeł na wolnym końcu nawleczonej nitki
 # W sobotę rano opiekun szklarni uchylił okna po tym, jak termometr pokazał trzydzieści pięć stopni. Wieczorem zamknął okna przed zapowiadanym nocnym ochłodzeniem.
@@ -3358,10 +3376,10 @@ Zenon
 ''',
   'sentences': r'''
 Na parapecie / stała doniczka / z bazylią.
-Ola wsunęła / pod talerz / papierową serwetkę.
+Ola uniosła talerz, / wsunęła pod niego / papierową serwetkę / i poprawiła sztućce. || Ola uniosła talerz, / papierową serwetkę / wsunęła pod niego / i poprawiła sztućce.
 Z tej mąki / upieczemy chleb / na zakwasie.
 Czy wiesz, / gdzie leży / mój notes?
-Zanim wyszliśmy, / Ala zamknęła / okno w kuchni.
+Zanim wyszliśmy, / Ala zamknęła / okno w kuchni, / a ja zgasiłam światło.
 Mam ochotę / na kromkę chleba / z miodem.
 Pod drzwiami / leżała koperta / bez znaczka.
 Poproszę kubek / ciepłej herbaty / z cytryną.
@@ -3378,14 +3396,14 @@ Z kieszeni / wypadł mu rachunek / za zakupy.
 Wieczorem przed snem / lubię przeczytać / kilka stron powieści.
 Chętnie pomogę / ci przenieść / ten regał.
 Przy kasie / czekała klientka / z pełnym koszykiem.
-Kto zostawił / na ławce parę / wełnianych rękawiczek?
+Kto zostawił / na ławce / przy wejściu do parku / parę wełnianych rękawiczek? || Kto zostawił / przy wejściu do parku / na ławce / parę wełnianych rękawiczek?
 W rogu pokoju / stoi lampa / z żółtym kloszem.
 Nie wiem, / dokąd prowadzi / ta ścieżka.
 Na końcu / korytarza wisiał obraz / w drewnianej ramie.
-Dziadek nauczył / mnie robić / naleśniki z serem.
+Dziadek nauczył mnie, / jak zrobić ciasto / na naleśniki / i kiedy przewrócić je na patelni.
 Rower miał / koszyk z przodu / i dzwonek przy kierownicy.
-Czekam na chwilę, / kiedy ucichnie / wiatr za oknem.
-Przypomnij mi, / żebym zabrała / ładowarkę do telefonu.
+Poczekajmy tutaj, / aż ucichnie wiatr, / bo przez ten szum / nic nie słyszę.
+Przypomnij mi, / żebym przed wyjściem / włożyła ładowarkę / do torby.
 Kot wskoczył / na stos / złożonych koców.
 Po drugiej stronie / ulicy otwarto / małą piekarnię.
 Dostałam w prezencie / zestaw kredek / do rysowania.
@@ -3393,22 +3411,22 @@ Nie zauważyłam, / że zaczęło / już padać.
 Asia odłożyła / łyżkę obok / słoika z dżemem.
 Z szafy wystawał / róg starego / obrusu w kratę.
 Na liściach / osiadły krople / porannej rosy.
-Proszę, włóż / te papiery / do zielonej teczki.
+Proszę, / włóż podpisane kartki / do zielonej teczki, / a resztę połóż / na biurku.
 W ogrodzie / zakwitły pierwsze / tulipany.
 Dzień zaczął się / od zapachu / świeżej kawy.
 Możesz wybrać / dowolny kolor / z tej palety.
-Dbam o to, / żeby na blacie / było dość miejsca.
+Kiedy weszłam, / po lewej stronie / tuż pod oknem / zobaczyłam wolne krzesło. || Kiedy weszłam, / tuż pod oknem / po lewej stronie / zobaczyłam wolne krzesło.
 W lustrze zobaczyłam / ślad farby / na policzku.
 Nawet z daleka / dało się dostrzec / czerwony dach wieży.
 Przy oknie / postawiliśmy ławkę / do czytania.
 Marcin szukał / właściwego klucza / do tylnej furtki.
-Pokażę ci, / jak złożyć / ten stolik.
+Pokażę ci, / jak połączyć nogi / z blatem, / żeby stolik się nie chwiał.
 Z sufitu / zwisała wiązka / suszonych ziół.
 Na tę okazję / założyłam sukienkę / w drobne grochy.
 Mam nadzieję, / że wystarczy / krzeseł dla wszystkich.
 Czy mogę / odłożyć torbę / pod wieszakiem?
 Wzięłam z półki / album ze zdjęciami / z wakacji.
-Przez szczelinę / pod drzwiami wpadał / chłodny wiatr.
+Przez szczelinę pod drzwiami / wpadało chłodne powietrze, / więc na progu / położyłam zwinięty ręcznik.
 Chciałbym wiedzieć, / kto dzwonił / przed obiadem.
 Znajoma poleciła / nam przepis / na ciasto marchewkowe.
 Pod koniec / spaceru usiedliśmy / nad stawem.
@@ -3418,20 +3436,20 @@ Obok fotela / leżał kosz / pełen włóczki.
 Moja siostra / uczy się / grać na flecie.
 Na środku / dywanu rozłożyliśmy / planszę do gry.
 Tym razem / ciasto wyrosło / aż po brzeg formy.
-Zaraz sprawdzę, / o której / odjeżdża pociąg.
-Po pół godzinie / na powierzchni naparu pojawiła się / cienka warstwa piany.
+Zaraz sprawdzę, / o której odjeżdża / ostatni pociąg, / żebyśmy zdążyli na stację.
+Po pół godzinie / na powierzchni naparu / pojawiła się cienka warstwa piany.
 Chciałam kupić / coś miękkiego / do siedzenia.
 Pies przyglądał się / liściom niesionym / przez wiatr.
 Na stole / brakowało jeszcze / jednej filiżanki.
 W czasie / przerwy wyszliśmy / na dziedziniec.
 Nie mamy już / żadnych pustych / słoików.
-Tuż za zakrętem / zaczyna się / stromy podjazd.
+Tuż za zakrętem / zaczyna się stromy podjazd, / na którym zwykle / zsiadam z roweru.
 Marek zapytał, / czy może pożyczyć / moją pompkę.
 Zostawiłam w domu / okulary potrzebne / do czytania.
-Po zasunięciu / rolety pokój / zrobił się ciemniejszy.
+Po zasunięciu rolety / w pokoju zrobiło się ciemniej, / ale pod parapetem / wciąż widać było / cienką smugę światła.
 Od rana w całym domu / czuć zapach / pieczonych jabłek.
 Trudno zgadnąć, / co kryje się / pod tą pokrywką.
-Zosia przykleiła / do pudełka kartkę / z adresem.
+Zosia przykleiła / do pudełka kartkę / z nowym adresem, / bo stary napis / był już nieczytelny.
 Na brzegu / jeziora rosła kępa / wysokich trzcin.
 Do podlewania / kwiatów używam / małej konewki.
 W oddali / mignęły światła / nadjeżdżającego tramwaju.
@@ -3440,22 +3458,22 @@ Nie musisz / zdejmować książek / z górnej półki.
 Daj znać, / kiedy będziesz / przed budynkiem.
 Za ramą / lustra znalazłem / wyblakłą pocztówkę.
 Po włączeniu / czajnika słychać / cichy szum.
-Szukam kogoś, / kto umie / nawlec nitkę.
+Szukam kogoś, / kto pomoże mi / nawlec igłę / i przyszyć guzik / do płaszcza.
 Na dnie / torby leżał / mały notes.
 Przed wejściem / do sali wyciszyłam / telefon.
 Myślę, że jutro / będę mieć / więcej czasu.
 Nad blatem / zamontowano półkę / na przyprawy.
-Kiedy pies mnie zobaczył, / natychmiast zaczął / machać ogonem.
-Szukamy chętnej osoby / do pomocy / przy pakowaniu.
+Kiedy pies mnie zobaczył, / podbiegł do furtki, / oparł łapy / o dolną deskę / i zaczął machać ogonem. || Kiedy pies mnie zobaczył, / podbiegł do furtki, / o dolną deskę / oparł łapy / i zaczął machać ogonem.
+Przyda nam się ktoś, / kto pomoże / w pakowaniu książek / do pudeł.
 Muszę kupić / zapas nici / w kilku kolorach.
 W końcu / przypomniałam sobie / numer mieszkania.
 Przy dźwiękach / muzyki łatwiej / mi się sprząta.
-Przy odmierzaniu / składników wystarczyła mu / zwykła łyżka.
+Odmierzył wszystkie składniki / zwykłą łyżką, / bo nie mógł znaleźć / kuchennej wagi.
 Szczeliny między kamieniami / zarosły kępkami / miękkiego mchu.
 Po chwili na szybie / pojawiły się drobne / krople wody.
 Popatrz, / jak szybko / topnieje śnieg.
 Wybieram się / do punktu / odbioru paczek.
-Joanna rozpoznała / sąsiadkę po / niebieskiej czapce.
+Joanna rozpoznała sąsiadkę / po niebieskiej czapce, / choć z daleka / nie widziała jeszcze / jej twarzy.
 Z kranu / kapała woda / prosto do wiadra.
 Lubię uczucie / ciepłego piasku / pod stopami.
 Za rogiem / znajdziesz kiosk / z biletami.
@@ -3465,7 +3483,7 @@ Nie zdążyliśmy / kupić biletów / na poranny seans.
 Przy starym / młynie zaczyna się / trasa spacerowa.
 Pomogło mi / powolne liczenie / do dziesięciu.
 Wystarczy zdjąć / papierową osłonkę / z każdej babeczki.
-Tuż przed snem słyszałam / dochodzący zza okna / szum deszczu.
+Tuż przed snem / usłyszałam za oknem / szum deszczu.
 Piotr zebrał / do fartucha garść / orzechów laskowych.
 ''',
   'spellings': r'''
@@ -3585,7 +3603,7 @@ Płaska długa płytka do sprawdzania czy półka nie opada. | poziomica | pozio
 Którego dnia Ania poszła do biblioteki? | w czwartek | we wtorek, w piątek, w sobotę
 Co Ania zwróciła do biblioteki? | atlas ptaków | zbiór opowiadań, album o górach, mapę miasta
 # Na piknik Paweł zabrał kanapki w fioletowym pudełku. Koc rozłożył pod kasztanowcem.
-Jaki kolor miało pudełko z kanapkami? | fioletowy | pomarańczowy, zielony, granatowy
+W czym Paweł przyniósł kanapki? | w fioletowym pudełku | w pomarańczowym pudełku, w zielonej torbie, w granatowym koszyku
 Pod jakim drzewem Paweł rozłożył koc? | pod kasztanowcem | pod brzozą, pod lipą, pod wierzbą
 # Na przystanku obok kina Basia wsiadła do autobusu numer osiem. Wysiadła przy pływalni.
 Gdzie Basia wsiadła do autobusu? | obok kina | obok apteki, przed ratuszem, przy dworcu
@@ -3599,48 +3617,84 @@ Jaki kształt miał stempel Haliny? | liścia | gwiazdy, serca, trójkąta
 # W piątkowe popołudnie Karol znalazł rękawiczki na murku przy wejściu do parku. Zaniósł je do dyżurki strażnika.
 Co Karol znalazł na murku? | rękawiczki | klucze, okulary, słuchawki
 Dokąd Karol zaniósł znalezisko? | do dyżurki strażnika | na przystanek, do kiosku, na pocztę
-# Na strychu u cioci Marta otworzyła zieloną walizkę. W środku leżał plik pocztówek znad morza.
+# Na strychu u cioci Marta znalazła zieloną walizkę. Pod paskiem w środku tkwiły pocztówki znad morza.
 Gdzie Marta znalazła walizkę? | na strychu | w piwnicy, w schowku, w garażu
 Co było w walizce Marty? | pocztówki znad morza | mapy szlaków, stare zeszyty, zdjęcia klasowe
-# W punkcie napraw Aneta oddała do zszycia pasek od torby. Umówiła się na odbiór w środę.
+# Na wieczorny spacer Kuba zabrał latarkę. Przy bramie spotkał sąsiadkę z psem na krótkiej smyczy.
+Co Kuba wziął na wieczorny spacer? | latarkę | parasol, aparat, termos
+Kogo Kuba spotkał przy bramie? | sąsiadkę z psem | dozorcę z miotłą, listonosza z torbą, rowerzystę z plecakiem
+# W punkcie napraw Aneta oddała do zszycia pasek od torby. Odbiór zaplanowano na środę.
 Co Aneta oddała do zszycia? | pasek od torby | kieszeń kurtki, mankiet koszuli, uchwyt plecaka
 Na jaki dzień Aneta umówiła się po odbiór? | na środę | na poniedziałek, na czwartek, na sobotę
+# W szklarni przy domu Witek posadził sześć krzaków pomidorów. Każdy krzak przywiązał sznurkiem do tyczki z bambusa.
+Ile krzaków pomidorów posadził Witek? | sześć | cztery, siedem, dziesięć
+Z czego były tyczki w szklarni Witka? | z bambusa | z metalu, z sosny, z plastiku
+# Iza wysłała babci kartkę z wakacji, na której narysowała latarnię morską. Znaczek kupiła w kiosku na rogu.
+Co przedstawiał rysunek na kartce Izy? | latarnię morską | żaglówkę, muszlę, molo
+Gdzie Iza kupiła znaczek? | w kiosku na rogu | na poczcie, w sklepie spożywczym, w księgarni
 # W sobotę na targu Marek wybrał trzy gruszki. Sprzedawczyni włożyła owoce do papierowej torebki.
 Ile gruszek kupował Marek? | trzy | dwie, cztery, pięć
 Do czego sprzedawczyni włożyła gruszki? | do papierowej torebki | do wytłaczanki, do płóciennego worka, do plastikowej siatki
+# Podczas wycieczki Leon wszedł na wieżę widokową. Z góry zauważył, że między polami wije się rzeka.
+Na jaki obiekt wszedł Leon? | na wieżę widokową | na nasyp kolejowy, na wiadukt, na taras kawiarni
+Co wiło się między polami? | rzeka | droga, linia torów, żywopłot
 # W poniedziałek o dziewiątej Ewa zaczęła lekcję gry na skrzypcach. Nauczyciel poprosił ją o powtórzenie początku melodii.
 O której zaczęła się lekcja Ewy? | o dziewiątej | o ósmej, o dziesiątej, o jedenastej
 Na jakim instrumencie uczy się grać Ewa? | na skrzypcach | na flecie, na gitarze, na pianinie
-# Na wystawie fotografii Oskar najdłużej oglądał zdjęcie oszronionego mostu. Podpis głosił, że zrobiono je w styczniu.
+# Na wystawie fotografii Oskar najdłużej oglądał zdjęcie, które przedstawiało oszroniony most. Podpis głosił, że zrobiono je w styczniu.
 Co przedstawiało zdjęcie oglądane najdłużej przez Oskara? | oszroniony most | górską chatę, pusty peron, zapisany mur
 W którym miesiącu zrobiono zdjęcie mostu? | w styczniu | w lutym, w marcu, w listopadzie
 # Zosia zostawiła ciasto do ostygnięcia na parapecie. Po godzinie przykryła je lnianą ściereczką.
 Gdzie Zosia studziła ciasto? | na parapecie | na stole, na balkonie, na kuchence
 Czym Zosia przykryła ciasto? | lnianą ściereczką | papierem do pieczenia, pokrywką, folią spożywczą
-# Po zajęciach z rysunku Janek został w świetlicy kwadrans dłużej. W tym czasie ostrzył kredki.
+# Przed remontem Kuba zdjął z drzwi klamkę z mosiądzu. Śrubki schował w pudełku po zapałkach.
+Z czego była zrobiona klamka? | z mosiądzu | z drewna, z aluminium, ze stali
+Gdzie Kuba schował śrubki? | w pudełku po zapałkach | w słoiku po dżemie, w woreczku, w kopercie
+# Na pchlim targu Dorota wypatrzyła budzik za dwanaście złotych. Jego szybka była pęknięta.
+Co było uszkodzone w budziku? | szybka | wskazówka, pokrętło, nóżka
+Ile kosztował budzik Doroty? | dwanaście złotych | osiem złotych, piętnaście złotych, dwadzieścia złotych
+# Po zajęciach z rysunku Janek przedłużył pobyt w świetlicy o kwadrans. W tym czasie ostrzył kredki.
 O ile dłużej Janek został w świetlicy? | o kwadrans | o pięć minut, o pół godziny, o godzinę
-Czym zajmował się Janek po lekcji rysunku? | ostrzył kredki | mył pędzle, składał sztalugę, ścierał tablicę
+Co Janek robił po lekcji rysunku? | ostrzył kredki | mył pędzle, składał sztalugę, ścierał tablicę
 # W schronisku górskim Kasia zamówiła zupę pomidorową. Usiadła przy oknie z widokiem na las.
 Jaką zupę zamówiła Kasia? | pomidorową | ogórkową, grzybową, cebulową
 Na co wychodziło okno obok Kasi? | na las | na potok, na stok narciarski, na parking
-# Na konkurs balkonowy Ula zgłosiła pelargonie. Przy doniczkach umieściła tabliczki z nazwami odmian.
+# Na konkurs balkonowy Ula zgłosiła pelargonie. Na tabliczkach przy doniczkach wpisała nazwy odmian.
 Jakie rośliny Ula zgłosiła na konkurs? | pelargonie | begonie, petunie, bratki
 Co było napisane na tabliczkach Uli? | nazwy odmian | daty sadzenia, ceny sadzonek, instrukcje podlewania
+# Rower, który Wojtek wybrał w wypożyczalni, miał trzy biegi. Pracownik dołożył do zamówienia kask.
+Ile biegów miał rower Wojtka? | trzy | dwa, pięć, siedem
+Co pracownik dołożył do zamówienia Wojtka? | kask | rękawiczki, pompkę, zapięcie
 # Na spotkanie klubu książki Agata upiekła ciasteczka owsiane. Przyniosła je w puszce w paski.
 Jakie ciasteczka upiekła Agata? | owsiane | maślane, kokosowe, migdałowe
-Jaki wzór miała puszka Agaty? | paski | kropki, kwiaty, kratkę
+W jakiej puszce Agata przyniosła ciasteczka? | w puszce w paski | w puszce w kropki, w puszce w kwiaty, w puszce w kratkę
+# Tematem pierwszego wykładu w sali na piętrze były chmury. Pod koniec prowadząca rozdała kartki z rysunkami obłoków.
+Gdzie odbył się pierwszy wykład? | w sali na piętrze | w holu, w czytelni, w sali na parterze
+Jaki był temat wykładu? | chmury | tęcze, wiatr, śnieg
+# Rafał zamówił ramkę na kwadratowy portret. Wybrał ramkę z jasnego drewna.
+Jaki kształt miało zdjęcie Rafała? | kwadratowy | prostokątny, owalny, okrągły
+Z czego była ramka Rafała? | z jasnego drewna | z ciemnego metalu, z białej ceramiki, z czarnego plastiku
 # W nocnym pociągu Milena zajęła miejsce przy przejściu. Z plecaka wyjęła cienki szal.
 Gdzie siedziała Milena w pociągu? | przy przejściu | przy oknie, przy drzwiach wagonu, w wagonie restauracyjnym
 Co Milena wyjęła z plecaka? | cienki szal | grubą czapkę, małą poduszkę, bawełnianą koszulę
 # Przed pierwszą grą w bule Filip przeczytał zasady na tablicy. Na próbę zagrał z dwiema koleżankami.
 Gdzie Filip znalazł zasady gry w bule? | na tablicy | w zeszycie, w gazecie, na opakowaniu
-Ile koleżanek grało z Filipem? | dwie | trzy, cztery, pięć
+Z iloma koleżankami zagrał Filip? | z dwiema | z trzema, z czterema, z pięcioma
+# Beata wysiała rzeżuchę na wacie zwilżonej wodą. Spodek postawiła przy oknie wychodzącym na wschód.
+Na czym Beata wysiała rzeżuchę? | na wacie | na piasku, na ziemi, na gazie
+Na którą stronę wychodziło okno obok spodka? | na wschód | na zachód, na południe, na północ
+# Przy długim stole w pracowni Igor dobrał nitkę do granatowego swetra. Dziurę znalazł przy lewym mankiecie.
+Jakiego koloru był cerowany sweter? | granatowego | beżowego, szarego, bordowego
+Gdzie Igor znalazł dziurę w swetrze? | przy lewym mankiecie | na plecach, przy kołnierzu, na prawym łokciu
 # Ewelina kupiła wejściówkę na sobotni seans o siedemnastej. W kasie poprosiła o miejsce w ostatnim rzędzie.
 O której miał się rozpocząć seans Eweliny? | o siedemnastej | o szesnastej, o osiemnastej, o dwudziestej
-W którym rzędzie Ewelina chciała usiąść? | w ostatnim | w pierwszym, w trzecim, w piątym
-# Ada zamówiła owocowy kompot do obiadu. Podano go w szklance z szerokim uchem.
+W którym rzędzie Ewelina chciała usiąść? | w ostatnim rzędzie | w pierwszym rzędzie, w trzecim rzędzie, w piątym rzędzie
+# Ada zamówiła owocowy kompot do obiadu. Podano go w szklance z uchem.
 Co Ada zamówiła do picia? | owocowy kompot | sok jabłkowy, wodę z miętą, czarną herbatę
 W jakim naczyniu podano napój Ady? | w szklance z uchem | w glinianym kubku, w porcelanowej filiżance, w metalowym dzbanku
+# W niedzielę Marcel sortował nasiona na następny sezon. Nasiona fasoli wsypał do słoika z nakrętką w kolorze czerwonym.
+Którego dnia Marcel sortował nasiona? | w niedzielę | we wtorek, w czwartek, w sobotę
+W jakim kolorze była nakrętka słoika z fasolą? | w kolorze czerwonym | w kolorze niebieskim, w kolorze zielonym, w kolorze żółtym
 ''',
   'stories': r'''
 # Na pierwszych zajęciach
@@ -3665,7 +3719,7 @@ W jakim naczyniu podano napój Ady? | w szklance z uchem | w glinianym kubku, w 
 > Kiedy wreszcie podjechał autobus, jego przednie drzwi otworzyły się z cichym sykiem.
 ? Jaką godzinę odczytała Hania? | 10.20 | 10.10; 10.40; 11.20
 ? Co wisiało pod wiatą? | plakat z rysunkiem bociana | mapa miasta; zdjęcie mostu; ogłoszenie o targu
-? Jaki dźwięk towarzyszył otwarciu drzwi? | cichym sykiem | głośnym trzaskiem; krótkim dzwonkiem; metalicznym zgrzytem
+? Z jakim dźwiękiem otworzyły się drzwi? | z cichym sykiem | z głośnym trzaskiem; z krótkim dzwonkiem; z metalicznym zgrzytem
 
 # Druga półka
 > Podczas porządków w spiżarni Mirek znalazł woreczek z goździkami.
@@ -3717,7 +3771,7 @@ W jakim naczyniu podano napój Ady? | w szklance z uchem | w glinianym kubku, w 
 
 # Torba na plażę
 > Do torby na plażę Ewa zapakowała ręcznik w paski.
-> Na wydmie znalazła miejsce w cieniu drewnianej osłony.
+> Na plaży usiadła w cieniu drewnianej osłony.
 > Po spacerze wzdłuż brzegu przyniosła jeden płaski kamyk.
 ? Co Ewa zapakowała do torby? | ręcznik w paski | koc w kratę; zieloną matę; biały szlafrok
 ? W cieniu czego usiadła Ewa? | drewnianej osłony | płóciennego daszku; sosny; dużego parasola
@@ -3785,7 +3839,7 @@ W jakim naczyniu podano napój Ady? | w szklance z uchem | w glinianym kubku, w 
 > Po pierwszym zdjęciu obróciła filiżankę uchem do okna.
 ? Co Ada rozłożyła na stole? | biały brystol | szary obrus; czarną matę; drewnianą podkładkę
 ? Gdzie Ada skierowała lampę? | w stronę ściany | w stronę sufitu; na parapet; pod stół
-? Ku czemu Ada obróciła ucho filiżanki? | do okna | do drzwi; do aparatu; do lampy
+? W którą stronę Ada obróciła ucho filiżanki? | do okna | do drzwi; do aparatu; do lampy
 
 # W ogródku działkowym
 > Szymon otworzył składzik kluczem z zieloną nasadką.
@@ -3798,10 +3852,10 @@ W jakim naczyniu podano napój Ady? | w szklance z uchem | w glinianym kubku, w 
 # W drodze na peron
 > Na dworcu Dorota sprawdziła numer wagonu zapisany na bilecie.
 > Przy schodach prowadzących na peron minęła zamknięty kiosk.
-> W wagonie wsunęła walizkę pod dolną półkę.
+> W wagonie wsunęła walizkę pod swoje siedzenie.
 ? Co Dorota sprawdziła na bilecie? | numer wagonu | godzinę przyjazdu; nazwę miasta; cenę przejazdu
 ? Co Dorota minęła przy schodach? | zamknięty kiosk | czynny punkt informacji; pustą kasę; automat z napojami
-? Gdzie Dorota wsunęła walizkę? | pod dolną półkę | na górny bagażnik; za fotel; pod stolik
+? Gdzie Dorota wsunęła walizkę? | pod swoje siedzenie | na górny bagażnik; za fotel; pod stolik
 
 # Rysunek zza okna
 > Na parapecie pracowni Marta ustawiła figurkę ptaka.
@@ -3825,7 +3879,7 @@ W jakim naczyniu podano napój Ady? | w szklance z uchem | w glinianym kubku, w 
 > Pocztówkę wrzucił do skrzynki obok wejścia na dworzec.
 ? Jaką pocztówkę kupił Kacper? | pocztówkę ze zdjęciem rynku | pocztówkę z widokiem na las; pocztówkę z rysunkiem kota; pocztówkę z panoramą gór
 ? Co Kacper wpisał na odwrocie? | adres kuzynki | datę powrotu; tytuł zdjęcia; numer telefonu
-? Dokąd Kacper wrzucił pocztówkę? | do skrzynki obok wejścia na dworzec | do skrzynki na rynku; przy okienku pocztowym; w kiosku przy peronie
+? Dokąd Kacper wrzucił pocztówkę? | do skrzynki obok wejścia na dworzec | do skrzynki na rynku; do worka listonosza; do skrzynki przy kiosku
 
 # Dwie kieszenie
 > Z przedniej kieszeni plecaka Natalia wyjęła mapę parku.
@@ -3871,14 +3925,14 @@ W jakim naczyniu podano napój Ady? | w szklance z uchem | w glinianym kubku, w 
 > Do galerii Michał przyniósł grafikę owiniętą szarym papierem.
 > Przy wejściu organizatorka wręczyła mu kartonik z numerem dwanaście.
 > Michał powiesił swoją pracę na ścianie naprzeciwko wysokiego okna.
-? Jak zapakowano grafikę Michała? | owiniętą szarym papierem | włożoną do białej koperty; zabezpieczoną folią; przywiązaną do kawałka drewna
+? Jak zapakowaną grafikę przyniósł Michał? | owiniętą szarym papierem | włożoną do białej koperty; zabezpieczoną folią; przywiązaną do kawałka drewna
 ? Jaki numer miał kartonik Michała? | dwanaście | sześć; dziewięć; piętnaście
 ? Gdzie Michał powiesił pracę? | na ścianie naprzeciwko wysokiego okna | za wejściem do galerii; w kącie przy ławce; obok drzwi na zaplecze
 
 # Spacer pod latarniami
 > Na wieczorny spacer Jola włożyła czapkę z pomponem.
 > Przy fontannie minęła rower oparty o ławkę.
-> Na ostatniej ulicy podniosła z chodnika zgubiony szalik.
+> W drodze powrotnej podniosła z chodnika zgubiony szalik.
 ? Co Jola włożyła na spacer? | czapkę z pomponem | kapelusz z rondem; płaszcz w kratę; rękawiczki z jednym palcem
 ? Co Jola minęła przy fontannie? | rower oparty o ławkę | hulajnogę opartą o mur; wózek schowany za krzewem; skuter przypięty do znaku
 ? Co Jola podniosła z chodnika? | zgubiony szalik | skórzaną rękawiczkę; złożoną mapę; tasiemkę

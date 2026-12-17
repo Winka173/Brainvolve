@@ -1,0 +1,272 @@
+The orchid label	Orkidenin isim kartı
+A greenhouse volunteer moved an orchid to the mist bench and left the name card behind. The staff need to know who moved it before they update the watering log.	Serada çalışan bir gönüllü, orkideyi sisleme tezgâhına taşıdı ama isim kartını geride bıraktı. Görevliler, sulama kaydını güncellemeden önce orkideyi kimin taşıdığını öğrenmek istiyor.
+Entry	Giriş
+East door	Doğu kapısı
+West door	Batı kapısı
+Carrier	Taşıma kabı
+Tray	Tepsi
+Basket	Sepet
+Token	Jeton
+Cedar	Sedir
+Pine	Çam
+Door log	Kapı kaydı
+The mover came through the east door.	Orkideyi taşıyan kişi doğu kapısından girdi.
+Bench attendant	Tezgâh görevlisi
+The orchid arrived on a tray.	Orkide tepsiyle getirildi.
+Checked tag	Jeton kontrolü
+The mover checked in with a cedar token.	Orkideyi taşıyan kişi, sedir ağacından bir jetonla giriş kaydı yaptırdı.
+A shifted atlas	Yeri değişen atlas
+An atlas intended for the print table reached the reading alcove. The librarian is tracing the handoff to correct the next delivery.	Baskı masasına götürülmesi gereken atlas okuma köşesine ulaştı. Kütüphane görevlisi, bir sonraki teslimatın doğru yere yapılması için atlasın kimden kime geçtiğini araştırıyor.
+Pickup	Alım yeri
+Oak desk	Meşe masa
+Return shelf	İade rafı
+Slip	Fiş
+Blue	Mavi
+White	Beyaz
+Cart	Taşıma arabası
+Short	Kısa
+Tall	Yüksek
+Desk tally	Masa kaydı
+The courier collected it from the oak desk.	Atlası taşıyan görevli onu meşe masadan aldı.
+Paper sleeve	Kâğıt kılıf
+The atlas kept its original blue slip.	Atlasın üzerindeki mavi fiş değiştirilmemişti.
+Aisle camera	Koridor kamerası
+Only the tall cart entered the alcove with the atlas.	Okuma köşesine atlasla giren tek araba yüksek olanıydı.
+A glaze test	Sır denemesi
+A studio shelf holds a test cup with an unfamiliar finish. The potters want to credit the maker on their firing chart.	Atölyenin rafında, yüzeyi alışılmışın dışında olan bir deneme fincanı var. Seramikçiler, fincanı yapan kişinin adını fırınlama çizelgesine yazmak istiyor.
+Clay	Kil
+Red	Kırmızı
+Ivory	Fildişi rengi
+Kiln rack	Fırın rafı
+Upper	Üst
+Lower	Alt
+Stamp	Damga
+Leaf	Yaprak
+Wave	Dalga
+Bare foot	Sırsız taban
+The unglazed base is red clay.	Sırsız taban kırmızı kilden yapılmış.
+Firing map	Fırın yerleşim şeması
+The test cup was unloaded from the upper rack.	Deneme fincanı üst raftan çıkarıldı.
+Maker’s mark	Usta damgası
+The stamp under the handle is a wave.	Kulpun altındaki damga dalga biçiminde.
+The ferry lantern	Vapur feneri
+A lantern meant for the landing is now hanging at the ticket booth. The team needs the person who relocated it to confirm the new closing checklist.	İskele için ayrılan fener şimdi bilet gişesinde asılı. Ekip, yeni kapanış kontrol listesini fenerin yerini değiştiren kişiye doğrulatmak istiyor.
+Shift	Vardiya
+Dawn	Gün doğumu
+Noon	Öğle
+Hook	Kanca
+Brass	Pirinç
+Iron	Demir
+Tie	Bağ ipi
+Cotton	Pamuk
+Jute	Jüt
+Clock sheet	Mesai çizelgesi
+The lantern was moved at dawn.	Fener gün doğumunda taşındı.
+Fitting invoice	Montaj faturası
+The fitted hook is brass.	Takılan kanca pirinçten yapılmış.
+Knot photo	Düğüm fotoğrafı
+The rope runner identified a cotton tie.	İplerden sorumlu görevli, bağ ipinin pamuktan olduğunu belirledi.
+The seed exchange	Tohum takası
+Winter beans were shelved with the spring stock. The seed library needs the handoff record before the exchange opens.	Kışlık fasulye tohumları baharlık tohumlarla aynı rafa kondu. Tohum kütüphanesinin takas başlamadan önce teslim kaydına ihtiyacı var.
+Box	Kutu
+Green	Yeşil
+Orange	Turuncu
+Label	Etiket
+Handwritten	El yazısıyla
+Stamped	Damgalı
+Shelf time	Rafa konma saati
+09:20	09:20
+10:10	10:10
+Seal	Paket bağı
+Twine	Sicim
+Paper strip	Kâğıt şerit
+Shelf note	Raf notu
+The packet arrived in a green box.	Paket yeşil kutuda geldi.
+Packet label	Paket etiketi
+The label is handwritten.	Etiket elle yazılmış.
+Handoff entry	Teslim kaydı
+The handoff was recorded at 09:20.	Teslim saat 09:20'de kayda geçti.
+Seal photo	Paket bağının fotoğrafı
+Twine is still wrapped around the packet.	Sicim hâlâ pakete sarılı.
+The unsigned poster	İmzasız afiş
+The river fair hung a hand-printed poster without its maker’s name. Four signed work records remain at the studio.	Nehir kıyısındaki şenlikte elle basılmış bir afiş, yapımcısının adı belirtilmeden asıldı. Atölyede dört imzalı iş kaydı duruyor.
+Paper	Kâğıt
+Cream	Krem
+Gray	Gri
+Ink	Mürekkep
+Indigo	Çivit mavisi
+Umber	Toprak kahverengisi
+Press	Baskı aracı
+Hand press	El presi
+Roller	Baskı silindiri
+Drying line	Kurutma ipi
+Window	Pencere
+Hall	Koridor
+Paper sample	Kâğıt örneği
+The blank margin is cream.	Boş kenar krem renginde.
+Ink swatch	Mürekkep örneği
+The pigment is the studio’s indigo.	Baskıda atölyeye ait çivit mavisi pigment kullanılmış.
+Print master	Baskı ustası
+The edge impression came from the hand press.	Kenardaki iz el presinden kalmış.
+Drying tag	Kurutma etiketi
+The drying tag names the window line.	Kurutma etiketinde pencere önündeki ip belirtilmiş.
+Clockwork bird	Kurmalı kuş
+A mechanical bird has a new spring. The conservator needs its repairer to confirm the interval between test runs.	Mekanik kuşa yeni bir yay takıldı. Koruma uzmanı, denemeler arasındaki süreyi kuşu onaran kişiye doğrulatmak istiyor.
+Spring	Yay
+Fine	İnce
+Heavy	Kalın
+Bench	Tezgâh
+Front	Ön
+Side	Yan
+Back	Arka
+Test length	Deneme süresi
+30 seconds	30 saniye
+60 seconds	60 saniye
+Padding	Koruyucu kaplama
+Felt	Keçe
+Cork	Mantar
+Parts list	Parça listesi
+The replacement was a fine spring.	Yeni takılan yay inceydi.
+Bench marshal	Tezgâh sorumlusu
+The bird was repaired at the front or side bench.	Kuş ön ya da yan tezgâhta onarıldı.
+Timer tape	Zamanlayıcı çıktısı
+The first run lasted 30 seconds.	İlk deneme 30 saniye sürdü.
+Packing sample	Kaplama örneği
+The work tray was lined with felt.	Çalışma tepsisinin içi keçeyle kaplıydı.
+A tide chart redraw	Yeniden çizilen gelgit grafiği
+The harbor classroom received a corrected tide chart without a signature. The instructor wants the author to explain the new readings.	Limandaki dersliğe düzeltilmiş ama imzasız bir gelgit grafiği ulaştı. Eğitmen, yeni ölçümleri grafiği çizen kişinin açıklamasını istiyor.
+Paper size	Kâğıt boyutu
+A3	A3
+A4	A4
+Reference	Ölçüm kaynağı
+Morning gauge	Sabah seviye ölçeri
+Evening gauge	Akşam seviye ölçeri
+Pencil	Kalem
+Graphite	Grafit
+Wax	Mum
+Delivery	Teslim yeri
+Map drawer	Harita çekmecesi
+Classroom desk	Derslik masası
+Sheet gauge	Kâğıt ölçümü
+The redraw is on A3 paper.	Grafik A3 kâğıda yeniden çizilmiş.
+Reading correction	Ölçüm düzeltmesi
+The revised points use the morning gauge.	Düzeltilen noktalar için sabah seviye ölçeri kullanıldı.
+Margin test	Kenar testi
+The marks were made with graphite.	İşaretler grafitle çizilmiş.
+Delivery tray	Teslim tepsisi
+The redraw was collected from the map drawer.	Grafiğin yeni çizimi harita çekmecesinden alındı.
+The observatory mount	Gözlemevindeki modelin bağlantı düzeneği
+Someone realigned the hand-cranked sky model before the demonstration. The instructor needs to confirm the adjustment with that worker.	Gösterimden önce biri elle çevrilen gökyüzü modelini yeniden hizaladı. Eğitmenin, yapılan ayarı bu çalışanla doğrulaması gerekiyor.
+Station	Çalışma yeri
+Dome	Kubbe
+Yard	Avlu
+Hex key	Altıgen anahtar
+Long	Uzun
+Mark	İşaret
+Checklist	Kontrol listesi
+Printed	Basılı
+Digital	Dijital
+Lens cover	Mercek kılıfı
+Velvet	Kadife
+Canvas	Kanvas
+Bell	Zil
+Single	Tek
+Double	Çift
+Floor log	Çalışma alanı kaydı
+The mount was adjusted inside the dome.	Bağlantı düzeneği kubbenin içinde ayarlandı.
+Tool check	Alet kontrolü
+The worker used the short hex key.	Çalışan kısa altıgen anahtarı kullandı.
+Witness pair	İki tanığın ifadesi
+The worker used the white mark or the printed checklist.	Çalışan beyaz işareti ya da basılı kontrol listesini kullandı.
+Cover and bell	Kılıf ve zil
+The cover was velvet, and the handoff used a single bell.	Kılıf kadifeydi ve teslim sırasında zil bir kez çalındı.
+Cover sample	Kılıf örneği
+The cover’s fabric is velvet.	Kılıfın kumaşı kadife.
+Puppet theatre cue	Kukla tiyatrosunda yeni işaret
+A new cue raises the paper moon in the final scene. The crew wants to find the person who rehearsed it and confirm the timing.	Final sahnesinde kâğıttan ay yeni bir işaretle yukarı kalkıyor. Ekip, bu işaretin provasını yapan kişiyi bulup zamanlamayı doğrulamak istiyor.
+Script	Oyun metni
+Green copy	Yeşil nüsha
+Red copy	Kırmızı nüsha
+Curtain left	Perdenin solu
+Curtain right	Perdenin sağı
+Signal	Sinyal
+Finger snap	Parmak şıklatma
+Wood tap	Tahtaya vurma
+Cord	Kordon
+Silver	Gümüş rengi
+Gold	Altın rengi
+Moon material	Ayın malzemesi
+Rice paper	Pirinç kâğıdı
+Tracing paper	Aydınger kâğıdı
+Desk key	Masa anahtarı
+Round	Yuvarlak
+Square	Kare
+Script tab	Metindeki ayraç
+The cue is written in the green copy.	İşaret yeşil nüshada yazıyor.
+Stage watcher	Sahne gözcüsü
+The rehearsing operator entered at curtain left.	Provayı yapan görevli perdenin solundan girdi.
+Sound or cord	Ses veya kordon
+The cue used a finger snap or a silver cord.	İşaret, parmak şıklatmayla ya da gümüş rengi bir kordonla verildi.
+Materials and key	Malzeme ve anahtar
+The moon was rice paper, and the desk key was round.	Ay pirinç kâğıdından yapılmıştı ve masa anahtarı yuvarlaktı.
+Key receipt	Anahtar teslim fişi
+The key checked out for this rehearsal was round.	Bu prova için teslim alınan anahtar yuvarlaktı.
+The ribbon gallery	Kurdele galerisi
+A woven ribbon was rotated to show a different edge. The gallery must identify the installer who measured the new angle.	Dokuma bir kurdele, farklı bir kenarı görünsün diye döndürüldü. Galeri, yeni açıyı ölçen montaj görevlisini bulmalı.
+Frame	Çerçeve
+Walnut	Ceviz
+Birch	Huş
+Angle	Açı
+30 degrees	30 derece
+45 degrees	45 derece
+Tool	Alet
+Protractor	Açıölçer
+Square rule	Gönye
+Record tag	Kayıt etiketi
+Cloth	Kumaş
+Card	Karton
+Lamp	Lamba
+Low	Alçakta
+High	Yüksekte
+Fastener	Sabitleyici
+Pin	İğne
+Clip	Klips
+Frame record	Çerçeve kaydı
+The installer worked on a walnut frame.	Montaj görevlisi ceviz ağacından bir çerçeveyle çalıştı.
+Angle mark	Açı işareti
+The final angle was 30 degrees.	Son açı 30 dereceydi.
+Tools or tag	Alet veya etiket
+The installer used a protractor or logged the work on cloth.	Montaj görevlisi açıölçer kullandı ya da işi kumaş etikete kaydetti.
+Photo details	Fotoğraf ayrıntıları
+The photo shows the low lamp and a pin fastener.	Fotoğrafta alçaktaki lamba ve bir sabitleme iğnesi görünüyor.
+Fastener drawer	Sabitleyici çekmecesi
+The matching fastener was filed with the pins.	Aranan sabitleyici iğnelerin arasına konmuştu.
+The music box trial	Müzik kutusu denemesi
+A music box plays a slower tune after a workshop trial. The curator wants the technician who logged the new tempo.	Atölyedeki denemenin ardından müzik kutusu daha yavaş bir ezgi çalıyor. Küratör, yeni tempoyu kayda geçiren teknisyeni bulmak istiyor.
+Test room	Deneme odası
+Quiet room	Sessiz oda
+Main hall	Ana salon
+Tempo	Tempo
+72 bpm	72 bpm
+84 bpm	84 bpm
+Oil	Yağ
+Light	İnce
+Medium	Orta
+Timing card	Zamanlama kartı
+Striped	Çizgili
+Plain	Desensiz
+Lid rest	Kapak desteği
+Wood	Ahşap
+Rubber	Kauçuk
+Meter	Ölçüm cihazı
+Analog	Analog
+Room booking	Oda rezervasyonu
+The trial happened in the quiet room.	Deneme sessiz odada yapıldı.
+Tempo sheet	Tempo çizelgesi
+The logged tempo was 72 bpm.	Tempo 72 bpm olarak kaydedildi.
+Oil or card	Yağ veya kart
+The trial used light oil or a striped timing card.	Denemede ince yağ ya da çizgili bir zamanlama kartı kullanıldı.
+Work photo	Çalışma fotoğrafı
+The lid rested on wood and the meter was analog.	Kapak ahşap bir desteğe oturuyordu ve ölçüm cihazı analogdu.
+Meter return	Ölçüm cihazının iadesi
+An analog meter was returned after the trial.	Denemeden sonra analog bir ölçüm cihazı iade edildi.

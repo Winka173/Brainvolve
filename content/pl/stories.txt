@@ -20,7 +20,7 @@
 > Kiedy wreszcie podjechał autobus, jego przednie drzwi otworzyły się z cichym sykiem.
 ? Jaką godzinę odczytała Hania? | 10.20 | 10.10; 10.40; 11.20
 ? Co wisiało pod wiatą? | plakat z rysunkiem bociana | mapa miasta; zdjęcie mostu; ogłoszenie o targu
-? Jaki dźwięk towarzyszył otwarciu drzwi? | cichym sykiem | głośnym trzaskiem; krótkim dzwonkiem; metalicznym zgrzytem
+? Z jakim dźwiękiem otworzyły się drzwi? | z cichym sykiem | z głośnym trzaskiem; z krótkim dzwonkiem; z metalicznym zgrzytem
 
 # Druga półka
 > Podczas porządków w spiżarni Mirek znalazł woreczek z goździkami.
@@ -72,7 +72,7 @@
 
 # Torba na plażę
 > Do torby na plażę Ewa zapakowała ręcznik w paski.
-> Na wydmie znalazła miejsce w cieniu drewnianej osłony.
+> Na plaży usiadła w cieniu drewnianej osłony.
 > Po spacerze wzdłuż brzegu przyniosła jeden płaski kamyk.
 ? Co Ewa zapakowała do torby? | ręcznik w paski | koc w kratę; zieloną matę; biały szlafrok
 ? W cieniu czego usiadła Ewa? | drewnianej osłony | płóciennego daszku; sosny; dużego parasola
@@ -140,7 +140,7 @@
 > Po pierwszym zdjęciu obróciła filiżankę uchem do okna.
 ? Co Ada rozłożyła na stole? | biały brystol | szary obrus; czarną matę; drewnianą podkładkę
 ? Gdzie Ada skierowała lampę? | w stronę ściany | w stronę sufitu; na parapet; pod stół
-? Ku czemu Ada obróciła ucho filiżanki? | do okna | do drzwi; do aparatu; do lampy
+? W którą stronę Ada obróciła ucho filiżanki? | do okna | do drzwi; do aparatu; do lampy
 
 # W ogródku działkowym
 > Szymon otworzył składzik kluczem z zieloną nasadką.
@@ -153,10 +153,10 @@
 # W drodze na peron
 > Na dworcu Dorota sprawdziła numer wagonu zapisany na bilecie.
 > Przy schodach prowadzących na peron minęła zamknięty kiosk.
-> W wagonie wsunęła walizkę pod dolną półkę.
+> W wagonie wsunęła walizkę pod swoje siedzenie.
 ? Co Dorota sprawdziła na bilecie? | numer wagonu | godzinę przyjazdu; nazwę miasta; cenę przejazdu
 ? Co Dorota minęła przy schodach? | zamknięty kiosk | czynny punkt informacji; pustą kasę; automat z napojami
-? Gdzie Dorota wsunęła walizkę? | pod dolną półkę | na górny bagażnik; za fotel; pod stolik
+? Gdzie Dorota wsunęła walizkę? | pod swoje siedzenie | na górny bagażnik; za fotel; pod stolik
 
 # Rysunek zza okna
 > Na parapecie pracowni Marta ustawiła figurkę ptaka.
@@ -180,7 +180,7 @@
 > Pocztówkę wrzucił do skrzynki obok wejścia na dworzec.
 ? Jaką pocztówkę kupił Kacper? | pocztówkę ze zdjęciem rynku | pocztówkę z widokiem na las; pocztówkę z rysunkiem kota; pocztówkę z panoramą gór
 ? Co Kacper wpisał na odwrocie? | adres kuzynki | datę powrotu; tytuł zdjęcia; numer telefonu
-? Dokąd Kacper wrzucił pocztówkę? | do skrzynki obok wejścia na dworzec | do skrzynki na rynku; przy okienku pocztowym; w kiosku przy peronie
+? Dokąd Kacper wrzucił pocztówkę? | do skrzynki obok wejścia na dworzec | do skrzynki na rynku; do worka listonosza; do skrzynki przy kiosku
 
 # Dwie kieszenie
 > Z przedniej kieszeni plecaka Natalia wyjęła mapę parku.
@@ -226,14 +226,14 @@
 > Do galerii Michał przyniósł grafikę owiniętą szarym papierem.
 > Przy wejściu organizatorka wręczyła mu kartonik z numerem dwanaście.
 > Michał powiesił swoją pracę na ścianie naprzeciwko wysokiego okna.
-? Jak zapakowano grafikę Michała? | owiniętą szarym papierem | włożoną do białej koperty; zabezpieczoną folią; przywiązaną do kawałka drewna
+? Jak zapakowaną grafikę przyniósł Michał? | owiniętą szarym papierem | włożoną do białej koperty; zabezpieczoną folią; przywiązaną do kawałka drewna
 ? Jaki numer miał kartonik Michała? | dwanaście | sześć; dziewięć; piętnaście
 ? Gdzie Michał powiesił pracę? | na ścianie naprzeciwko wysokiego okna | za wejściem do galerii; w kącie przy ławce; obok drzwi na zaplecze
 
 # Spacer pod latarniami
 > Na wieczorny spacer Jola włożyła czapkę z pomponem.
 > Przy fontannie minęła rower oparty o ławkę.
-> Na ostatniej ulicy podniosła z chodnika zgubiony szalik.
+> W drodze powrotnej podniosła z chodnika zgubiony szalik.
 ? Co Jola włożyła na spacer? | czapkę z pomponem | kapelusz z rondem; płaszcz w kratę; rękawiczki z jednym palcem
 ? Co Jola minęła przy fontannie? | rower oparty o ławkę | hulajnogę opartą o mur; wózek schowany za krzewem; skuter przypięty do znaku
 ? Co Jola podniosła z chodnika? | zgubiony szalik | skórzaną rękawiczkę; złożoną mapę; tasiemkę

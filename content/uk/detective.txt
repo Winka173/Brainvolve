@@ -1,0 +1,272 @@
+The orchid label	Етикетка орхідеї
+A greenhouse volunteer moved an orchid to the mist bench and left the name card behind. The staff need to know who moved it before they update the watering log.	Волонтер оранжереї переніс орхідею на стіл із розпилювачем і залишив картку з назвою на старому місці. Працівникам треба з’ясувати, хто її переніс, перш ніж оновити журнал поливу.
+Entry	Вхід
+East door	Східні двері
+West door	Західні двері
+Carrier	Тара
+Tray	Лоток
+Basket	Кошик
+Token	Жетон
+Cedar	Кедр
+Pine	Сосна
+Door log	Журнал входу
+The mover came through the east door.	Той, хто переніс орхідею, зайшов через східні двері.
+Bench attendant	Доглядач столу
+The orchid arrived on a tray.	Орхідею принесли на лотку.
+Checked tag	Перевірка жетона
+The mover checked in with a cedar token.	При вході пред’явили кедровий жетон.
+A shifted atlas	Атлас не на місці
+An atlas intended for the print table reached the reading alcove. The librarian is tracing the handoff to correct the next delivery.	Атлас, призначений для друкарського столу, доставили в читацький куточок. Бібліотекар з’ясовує, як його передали, щоб наступна доставка потрапила за призначенням.
+Pickup	Місце отримання
+Oak desk	Дубовий стіл
+Return shelf	Полиця для повернень
+Slip	Талон
+Blue	Синій
+White	Білий
+Cart	Візок
+Short	Малий
+Tall	Високий
+Desk tally	Запис видачі
+The courier collected it from the oak desk.	Кур’єр забрав атлас із дубового столу.
+Paper sleeve	Паперовий чохол
+The atlas kept its original blue slip.	При атласі залишився той самий синій талон.
+Aisle camera	Камера в проході
+Only the tall cart entered the alcove with the atlas.	З атласом до читацького куточка заїхав лише високий візок.
+A glaze test	Проба глазурі
+A studio shelf holds a test cup with an unfamiliar finish. The potters want to credit the maker on their firing chart.	На полиці майстерні стоїть пробна чашка з незвичним покриттям. Гончарі хочуть зазначити ім’я майстра в таблиці випалу.
+Clay	Глина
+Red	Червона
+Ivory	Кольору слонової кістки
+Kiln rack	Полиця в печі
+Upper	Верхня
+Lower	Нижня
+Stamp	Відбиток
+Leaf	Листок
+Wave	Хвиля
+Bare foot	Неглазуроване дно
+The unglazed base is red clay.	Неглазуроване дно зроблене з червоної глини.
+Firing map	Схема випалу
+The test cup was unloaded from the upper rack.	Пробну чашку зняли з верхньої полиці.
+Maker’s mark	Клеймо майстра
+The stamp under the handle is a wave.	Під ручкою є відбиток у формі хвилі.
+The ferry lantern	Ліхтар на переправі
+A lantern meant for the landing is now hanging at the ticket booth. The team needs the person who relocated it to confirm the new closing checklist.	Ліхтар для причалу тепер висить біля квиткової каси. Команді треба знайти того, хто його переніс, щоб ця людина підтвердила новий список дій перед закриттям.
+Shift	Зміна
+Dawn	Світанок
+Noon	Полудень
+Hook	Гачок
+Brass	Латунь
+Iron	Залізо
+Tie	Зав’язка
+Cotton	Бавовна
+Jute	Джут
+Clock sheet	Аркуш обліку часу
+The lantern was moved at dawn.	Ліхтар перенесли на світанку.
+Fitting invoice	Рахунок за фурнітуру
+The fitted hook is brass.	Встановлений гачок зроблений із латуні.
+Knot photo	Фото вузла
+The rope runner identified a cotton tie.	Працівник, який відповідає за мотузки, визначив, що зав’язка бавовняна.
+The seed exchange	Обмін насінням
+Winter beans were shelved with the spring stock. The seed library needs the handoff record before the exchange opens.	Насіння зимової квасолі поставили на полицю з весняними запасами. Бібліотеці насіння треба знайти запис про передачу до початку обміну.
+Box	Коробка
+Green	Зелений
+Orange	Помаранчевий
+Label	Етикетка
+Handwritten	Від руки
+Stamped	Штампом
+Shelf time	Час розміщення на полиці
+09:20	09:20
+10:10	10:10
+Seal	Чим запечатано
+Twine	Шпагат
+Paper strip	Паперова смужка
+Shelf note	Запис біля полиці
+The packet arrived in a green box.	Пакетик принесли в зеленій коробці.
+Packet label	Етикетка пакетика
+The label is handwritten.	Етикетку написано від руки.
+Handoff entry	Запис про передачу
+The handoff was recorded at 09:20.	Передачу зафіксували о 09:20.
+Seal photo	Фото запечатаного пакета
+Twine is still wrapped around the packet.	Пакетик досі обв’язаний шпагатом.
+The unsigned poster	Афіша без підпису
+The river fair hung a hand-printed poster without its maker’s name. Four signed work records remain at the studio.	На ярмарку біля річки повісили афішу ручного друку без імені автора. У майстерні залишилися чотири підписані записи про виконані роботи.
+Paper	Папір
+Cream	Кремовий
+Gray	Сірий
+Ink	Друкарська фарба
+Indigo	Індиго
+Umber	Умбра
+Press	Друкарський прес
+Hand press	Ручний прес
+Roller	Валик
+Drying line	Мотузка для сушіння
+Window	Біля вікна
+Hall	У коридорі
+Paper sample	Зразок паперу
+The blank margin is cream.	Незадруковане поле кремового кольору.
+Ink swatch	Зразок фарби
+The pigment is the studio’s indigo.	Фарба містить індиго, яким користується майстерня.
+Print master	Майстер друку
+The edge impression came from the hand press.	Відбиток на краю залишив ручний прес.
+Drying tag	Бірка сушіння
+The drying tag names the window line.	На бірці вказано мотузку біля вікна.
+Clockwork bird	Заводна пташка
+A mechanical bird has a new spring. The conservator needs its repairer to confirm the interval between test runs.	У механічної пташки нова пружина. Реставратору треба уточнити в того, хто її полагодив, інтервал між пробними запусками.
+Spring	Пружина
+Fine	Тонка
+Heavy	Товста
+Bench	Робочий стіл
+Front	Передній
+Side	Бічний
+Back	Задній
+Test length	Тривалість випробування
+30 seconds	30 секунд
+60 seconds	60 секунд
+Padding	Підкладка
+Felt	Повсть
+Cork	Корок
+Parts list	Список деталей
+The replacement was a fine spring.	На заміну поставили тонку пружину.
+Bench marshal	Відповідальний за робочі місця
+The bird was repaired at the front or side bench.	Пташку полагодили за переднім або бічним столом.
+Timer tape	Стрічка таймера
+The first run lasted 30 seconds.	Перший запуск тривав 30 секунд.
+Packing sample	Зразок пакувального матеріалу
+The work tray was lined with felt.	Робочий лоток вистелили повстю.
+A tide chart redraw	Оновлена схема припливів
+The harbor classroom received a corrected tide chart without a signature. The instructor wants the author to explain the new readings.	До класу в гавані надійшла виправлена схема припливів без підпису. Викладач хоче, щоб автор пояснив нові показники.
+Paper size	Формат паперу
+A3	A3
+A4	A4
+Reference	Джерело даних
+Morning gauge	Ранковий замір
+Evening gauge	Вечірній замір
+Pencil	Олівець
+Graphite	Графітовий
+Wax	Восковий
+Delivery	Доставка
+Map drawer	Шухляда для карт
+Classroom desk	Стіл у класі
+Sheet gauge	Вимірювання аркуша
+The redraw is on A3 paper.	Оновлену схему накреслено на папері формату A3.
+Reading correction	Уточнення показників
+The revised points use the morning gauge.	Виправлені точки нанесено за ранковим заміром.
+Margin test	Перевірка слідів на полях
+The marks were made with graphite.	Позначки зроблено графітовим олівцем.
+Delivery tray	Лоток для доставки
+The redraw was collected from the map drawer.	Оновлену схему забрали із шухляди для карт.
+The observatory mount	Кріплення в обсерваторії
+Someone realigned the hand-cranked sky model before the demonstration. The instructor needs to confirm the adjustment with that worker.	Перед демонстрацією хтось вирівняв модель неба, яку обертають ручкою. Викладачеві треба уточнити налаштування в того, хто це зробив.
+Station	Робоче місце
+Dome	Під куполом
+Yard	На подвір’ї
+Hex key	Шестигранний ключ
+Long	Довгий
+Mark	Мітка
+Checklist	Список перевірок
+Printed	Друкований
+Digital	Електронний
+Lens cover	Чохол для об’єктива
+Velvet	Оксамит
+Canvas	Парусина
+Bell	Дзвінок
+Single	Один сигнал
+Double	Два сигнали
+Floor log	Журнал робіт
+The mount was adjusted inside the dome.	Кріплення відрегулювали під куполом.
+Tool check	Перевірка інструментів
+The worker used the short hex key.	Працівник скористався коротким шестигранним ключем.
+Witness pair	Свідчення двох очевидців
+The worker used the white mark or the printed checklist.	Працівник орієнтувався на білу мітку або користувався друкованим списком перевірок.
+Cover and bell	Чохол і дзвінок
+The cover was velvet, and the handoff used a single bell.	Чохол був оксамитовий, а під час передачі дзвінок пролунав один раз.
+Cover sample	Зразок чохла
+The cover’s fabric is velvet.	Чохол пошито з оксамиту.
+Puppet theatre cue	Сигнал у ляльковому театрі
+A new cue raises the paper moon in the final scene. The crew wants to find the person who rehearsed it and confirm the timing.	За новим сигналом у фінальній сцені підіймається паперовий місяць. Театральна команда хоче знайти того, хто відпрацьовував цей сигнал, і уточнити, коли його подавати.
+Script	Сценарій
+Green copy	Зелений примірник
+Red copy	Червоний примірник
+Curtain left	Ліворуч від завіси
+Curtain right	Праворуч від завіси
+Signal	Сигнал
+Finger snap	Клацання пальцями
+Wood tap	Стук по дереву
+Cord	Шнур
+Silver	Сріблястий
+Gold	Золотистий
+Moon material	Матеріал місяця
+Rice paper	Рисовий папір
+Tracing paper	Калька
+Desk key	Ключ від стола
+Round	Круглий
+Square	Квадратний
+Script tab	Закладка в сценарії
+The cue is written in the green copy.	Сигнал записано в зеленому примірнику.
+Stage watcher	Спостерігач біля сцени
+The rehearsing operator entered at curtain left.	На репетиції оператор увійшов ліворуч від завіси.
+Sound or cord	Звук або шнур
+The cue used a finger snap or a silver cord.	Для сигналу використали клацання пальцями або сріблястий шнур.
+Materials and key	Матеріали й ключ
+The moon was rice paper, and the desk key was round.	Місяць був із рисового паперу, а ключ від стола був круглий.
+Key receipt	Квитанція про видачу ключа
+The key checked out for this rehearsal was round.	На цю репетицію видали круглий ключ.
+The ribbon gallery	Галерея стрічок
+A woven ribbon was rotated to show a different edge. The gallery must identify the installer who measured the new angle.	Ткану стрічку повернули, щоб показати інший її край. Працівникам галереї треба з’ясувати, хто з монтажників виміряв новий кут.
+Frame	Рама
+Walnut	Горіх
+Birch	Береза
+Angle	Кут
+30 degrees	30 градусів
+45 degrees	45 градусів
+Tool	Інструмент
+Protractor	Транспортир
+Square rule	Косинець
+Record tag	Бірка для запису
+Cloth	Тканина
+Card	Картка
+Lamp	Лампа
+Low	Низько
+High	Високо
+Fastener	Кріплення
+Pin	Шпилька
+Clip	Затискач
+Frame record	Запис про раму
+The installer worked on a walnut frame.	Монтажник працював із горіховою рамою.
+Angle mark	Позначка кута
+The final angle was 30 degrees.	Остаточний кут становив 30 градусів.
+Tools or tag	Інструмент або бірка
+The installer used a protractor or logged the work on cloth.	Монтажник скористався транспортиром або зробив запис про роботу на тканинній бірці.
+Photo details	Деталі на фото
+The photo shows the low lamp and a pin fastener.	На фото видно низько встановлену лампу й кріплення у вигляді шпильки.
+Fastener drawer	Шухляда з кріпленнями
+The matching fastener was filed with the pins.	Відповідне кріплення поклали до шпильок.
+The music box trial	Випробування музичної скриньки
+A music box plays a slower tune after a workshop trial. The curator wants the technician who logged the new tempo.	Після випробування в майстерні музична скринька грає мелодію повільніше. Куратор хоче знайти техніка, який записав новий темп.
+Test room	Приміщення для випробування
+Quiet room	Тиха кімната
+Main hall	Головна зала
+Tempo	Темп
+72 bpm	72 удари за хвилину
+84 bpm	84 удари за хвилину
+Oil	Олива
+Light	Малов’язка
+Medium	Середньої в’язкості
+Timing card	Картка хронометражу
+Striped	Смугаста
+Plain	Однотонна
+Lid rest	Підставка під кришку
+Wood	Дерево
+Rubber	Гума
+Meter	Вимірювальний прилад
+Analog	Аналоговий
+Room booking	Запис про бронювання
+The trial happened in the quiet room.	Випробування відбулося в тихій кімнаті.
+Tempo sheet	Бланк обліку темпу
+The logged tempo was 72 bpm.	Записаний темп становив 72 удари за хвилину.
+Oil or card	Олива або картка
+The trial used light oil or a striped timing card.	Під час випробування використали малов’язку оливу або смугасту картку хронометражу.
+Work photo	Фото з випробування
+The lid rested on wood and the meter was analog.	Кришка лежала на дерев’яній підставці, а вимірювальний прилад був аналоговий.
+Meter return	Повернення приладу
+An analog meter was returned after the trial.	Після випробування повернули аналоговий вимірювальний прилад.

@@ -1,0 +1,130 @@
+@young: şu hayvanın yavrusudur
+kuzu | koyun
+oğlak | keçi
+buzağı | inek
+tay | at
+sıpa | eşek
+malak | manda
+enik | köpek
+civciv | tavuk
+hindi palazı | hindi
+ördek yavrusu | ördek
+kaz yavrusu | kaz
+güvercin yavrusu | güvercin
+serçe yavrusu | serçe
+leylek yavrusu | leylek
+kuğu yavrusu | kuğu
+penguen yavrusu | penguen
+kedi yavrusu | kedi
+tavşan yavrusu | tavşan
+fil yavrusu | fil
+zürafa yavrusu | zürafa
+zebra yavrusu | zebra
+deve yavrusu | deve
+yunus yavrusu | yunus
+fok yavrusu | fok
+sincap yavrusu | sincap
+@home: şu yerde yaşar
+bal arısı | kovan
+tavuk | kümes
+at | ahır
+koyun | ağıl
+köpek | kulübe
+akvaryum balığı | akvaryum
+ipek böceği pupası | koza
+salyangoz | kabuk
+köstebek | yer altı tüneli
+leylek | çatıdaki yuva
+kunduz | dallardan yaptığı su kenarı yuvası
+mercan balığı | mercan resifi
+kaktüs | çöl
+nilüfer | gölet
+saz | bataklık
+hamsi | deniz
+sazan | göl
+alabalık | serin dere
+ren geyiği | tundra
+zürafa | savan
+kutup ayısı | Arktik
+imparator penguen | Antarktika
+kaşalot | açık okyanus
+orangutan | tropik yağmur ormanı
+dağ keçisi | kayalık yamaç
+@use: şu iş için kullanılır
+makas | kâğıt kesmek
+cetvel | düz çizgi çizmek
+silgi | kurşun kalem izini silmek
+kalemtıraş | kalemin ucunu açmak
+zımba | kâğıtları tutturmak
+süzgeç | makarnanın suyunu süzmek
+rende | peynir rendelemek
+kepçe | çorba servis etmek
+merdane | hamur açmak
+çırpıcı | yumurta çırpmak
+huni | dar ağızlı şişeye sıvı doldurmak
+terazi | kütle ölçmek
+termometre | sıcaklık ölçmek
+dürbün | uzaktaki nesneleri daha büyük görmek
+büyüteç | küçük ayrıntıları büyüterek görmek
+pusula | yön bulmak
+anahtar | kilit açmak
+ütü | kumaşın kırışıklığını gidermek
+süpürge | yerdeki tozu toplamak
+şemsiye | yağmurdan korunmak
+toka | saçı toplamak
+mandal | çamaşırı ipe tutturmak
+metronom | müzikte tempoyu tutmak
+kronometre | geçen süreyi ölçmek
+damlalık | sıvıyı küçük damlalar hâlinde aktarmak
+@source: şu malzemeden yapılır
+klasik hamam göbek taşı | mermer
+tahin helvası | tahin
+geleneksel dövme cezve | bakır
+yün kazak | yün
+pamuklu havlu | pamuk
+ince bulgur | buğday
+doğal ipek kumaş | ipek böceği kozası
+kösele taban | deri
+kargo kolisi | karton
+oyma kaşık | ahşap
+paslanmaz mutfak çatalı | çelik
+sade kayısı pestili | kayısı
+geleneksel telkâri broş | gümüş
+mutfak folyosu | alüminyum
+kefir | süt
+nar ekşisi | nar suyu
+esnek lastik conta | kauçuk
+doğal şişe tıpası | mantar meşesi kabuğu
+dut pekmezi | dut
+toprak testi | kil
+mısır nişastası | mısır
+portakal marmeladı | portakal
+dökme kaldırım bordürü | beton
+zeytinyağı | zeytin
+sade yağ | tereyağı
+@work: şu yerde çalışır
+öğretmen | okul
+eczacı | eczane
+fırıncı | fırın
+kütüphaneci | kütüphane
+berber | berber dükkânı
+garson | lokanta
+müze görevlisi | müze
+resepsiyonist | otel
+kasiyer | market
+laborant | laboratuvar
+ziraat işçisi | tarla
+bahçıvan | bahçe
+kurgu operatörü | kurgu odası
+diş hekimi | diş kliniği
+çömlekçi | çömlek atölyesi
+liman işçisi | liman
+gök bilimci | gözlemevi
+postacı | postane
+bilet gişesi görevlisi | gişe
+bale eğitmeni | dans stüdyosu
+nalbant | nalbant atölyesi
+boya ustası | boyahane
+banka memuru | banka
+matbaa operatörü | matbaa
+kabin memuru | uçak

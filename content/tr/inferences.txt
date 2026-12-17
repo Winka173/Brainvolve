@@ -1,0 +1,96 @@
+# Selin eve girer girmez sırılsıklam şemsiyesini açıp banyoya bıraktı. Pantolonunun paçalarından paspasa su damlıyordu.
+Selin dışarıda nasıl bir havaya yakalanmış? | Yağmurlu | Sisli, Kuru, Ayazlı | sırılsıklam şemsiyesini
+Paspas neden ıslanmış? | Selin'in giysisinden su aktığı için | Bir bardak devrildiği için, Paspas yıkandığı için, Kapı açık unutulduğu için | Pantolonunun paçalarından paspasa su damlıyordu
+# Efe mutfak saatine bakıp çantasını omzuna attı ve kahvaltısının yarısını sofrada bıraktı. Durağa vardığında binmek istediği otobüs çoktan köşeyi dönmüştü.
+Efe neden kahvaltısını yarıda bırakmış olabilir? | Vaktinin daraldığını fark etmiş | Artanları saklamak istemiş, Telefonla konuşmak istemiş, Sofrayı toplamak istemiş | mutfak saatine bakıp çantasını omzuna attı
+Efe durağa zamanında yetişmiş mi? | Hayır. Aracını kaçırmış | Evet tam kapılar açılırken gelmiş, Evet aracından önce gelmiş, Evet ilk yolcu olarak binmiş | binmek istediği otobüs çoktan köşeyi dönmüştü
+# Elif her sayfası dolu olan defterin sonuna uzun bir not eklemek istedi. Notu boş bir kâğıda yazıp arka kapağın içine yapıştırdı.
+Elif niçin ayrı bir kâğıt kullanmış? | Defterde yazacak yer kalmamış | Defteri yanında getirmemiş, Yazıyı birine postalamak istemiş, Kapağa resim çizmek istemiş | her sayfası dolu olan defterin
+Yapıştırıcı kullanması neyi kolaylaştırır? | Notu defterle bir arada tutmayı | Yazıyı silmeyi, Defterin sayfalarını çoğaltmayı, Notu uzaktan okumayı | arka kapağın içine yapıştırdı
+# Bora akşam eve döndüğünde dondurucunun kapağını aralık buldu. İçeride dik duran buz kalıbının her gözü sıvıyla doluydu.
+Dondurucuda saklanan buzlara ne olmuş? | Erimişler | Kalıptan taşmışlar, Yeni donmuşlar, Zemine dökülmüşler | buz kalıbının her gözü sıvıyla doluydu
+Hangi durum dondurucunun soğuk kalmasını zorlaştırmış olabilir? | İçeriye oda havası girmesi | Kalıbın dik durması, Odanın karanlık kalması, Rafın boş olması | dondurucunun kapağını aralık buldu
+# Ceren mağazanın kabininde pantolonu giyince kemerini son deliğine kadar sıktı. Ayağa kalktığında paçalar topuklarının altına girdi.
+Pantolonun beli Ceren'e nasıl gelmiş olabilir? | Bol | Dar, Sert, Tam ölçüsünde | kemerini son deliğine kadar sıktı
+Pantolonda hangi tadilat işe yarar? | Paçalarını kısaltmak | Paçalarını uzatmak, Ceplerini büyütmek, Düğmesini değiştirmek | paçalar topuklarının altına girdi
+# Doruk masanın kısa ayağının altına birkaç kat karton sıkıştırdı. Eliyle masaya bastırdığında bardaktaki su artık dalgalanmıyordu.
+Doruk kartonu yerleştirmeden önce masa nasıldı? | Dengesi bozuktu | Yüzeyi çizikti, Üzeri tozluydu, Ayakları gevşekti | masanın kısa ayağının altına
+Doruk yaptığı işin sonucundan ne anlayabilir? | Masa artık sallanmıyor | Bardak daha hafif, Karton ıslanmış, Masa daha geniş | bardaktaki su artık dalgalanmıyordu
+# Gün boyunca pencere önündeki saksıya su veren olmadı ve toprağı kupkuruydu. Nil eve gelince su verdi ve bir saat sonra sarkmış yapraklar doğruldu.
+Bitki en çok neye ihtiyaç duyuyormuş? | Sulanmaya | Budanmaya, Saksı değişimine, Daha az ışığa | toprağı kupkuruydu
+Yaprakların yeni görünümü neyi gösteriyor? | Bitki su aldıktan sonra toparlanmış | Bitki çiçek açmış, Toprak fazla ıslanmış, Bitkinin kökleri zarar görmüş | su verdi ve bir saat sonra sarkmış yapraklar doğruldu
+# Otelin kapısında Orhan valizinin fermuarını kapatırken oda kartı iç cebine kaydı. Kartı teslim etmesi istendiğinde valizini yeniden açtı.
+Orhan muhtemelen otele giriş mi yapıyordu yoksa otelden ayrılıyor muydu? | Konaklamasını bitiriyordu | Oda seçiyordu, Yeni kayıt yaptırıyordu, Birini ziyarete gelmişti | Kartı teslim etmesi istendiğinde
+Orhan valizi neden yeniden açmış? | Teslim edeceği kartı çıkarmak için | Fermuarı onarmak için, Temiz gömlek almak için, Valizi tartmak için | oda kartı iç cebine kaydı
+# Çiğdem makinenin başına geçince masanın üstündeki kumaş parçalarını kenarlarından tutturdu. İşini bitirip kumaşı çevirdiğinde dikişler içeride kaldı.
+Çiğdem hangi işi yapıyordu? | Kumaş dikiyordu | Kumaş boyuyordu, Kâğıt katlıyordu, Cam kesiyordu | dikişler içeride kaldı
+Çiğdem işe başlarken kumaşın hangi yüzünü dışa getirmiş olmalı? | Ters yüzünü | Desenli yüzünü, Bitmiş dış yüzünü, Ön yüzünü | kumaşı çevirdiğinde dikişler içeride kaldı
+# Şule merdivenden inerken iki eliyle dolu koliyi tutuyordu. Sahanlığa gelince koliyi yere koyup ancak o zaman cebindeki telefona uzandı.
+Şule merdivende neden telefonunu çıkaramamış? | Elleri doluymuş | Telefonu çekmiyormuş, Telefonu kapalıymış, Zil sesini duymamış | iki eliyle dolu koliyi tutuyordu
+Koliyi yere bırakmak Şule'ye ne sağlamış? | Elini serbest bırakmasını | Daha iyi aydınlatma, Daha küçük bir kutu, Daha güçlü telefon sinyali | koliyi yere koyup ancak o zaman cebindeki telefona uzandı
+# Birsen dolaptan çıkardığı kazakların arasında küçük delikler gördü. Katların arasına yeni güve kovucu keseler yerleştirdi.
+Birsen deliklere neyin yol açtığını düşünüyor olabilir? | Yünle beslenen böceklerin | Sıcak suyun, Paslı bir askının, Ağır bir ütünün | güve kovucu keseler
+Birsen bu keseleri hangi amaçla koymuş olabilir? | Yeni delikleri önlemek için | Kazakları daraltmak için, Delikleri dikmek için, Renkleri canlandırmak için | Katların arasına yeni güve kovucu keseler yerleştirdi
+# Sabah durakta bekleyenler şemsiyelerini kapatıp gökyüzüne baktı. Güneş vurunca kaldırımda biriken sular buharlaşmaya başladı.
+Bekleyenlerin şemsiyelerini kapatmasının olası nedeni nedir? | Yağışın durması | Yağışın hızlanması, Havanın kararması, Kaldırımın çökmesi | şemsiyelerini kapatıp
+Kaldırımdaki suyun azalmasını ne hızlandırmış? | Güneşin ısıtması | Yeni bir sağanak, Biriken kar, Geçen araçların gölgesi | Güneş vurunca kaldırımda biriken sular buharlaşmaya başladı
+# Yasemin fırının camından bakınca kekin bir yanının kızardığını gördü. Kalıbı yarım tur çevirip pişirmeyi sürdürdü.
+Fırının içindeki ısı nasıl dağılıyor olabilir? | Bir taraf daha çok ısınıyor | Her köşe aynı sıcaklıkta, Isı yalnızca tabana ulaşıyor, Fırının içi tümüyle soğuk | kekin bir yanının kızardığını
+Yasemin kalıbı niçin çevirmiş olabilir? | Kekin öbür yanına da benzer ısı vermek için | Keki kalıptan çıkarmak için, Fırını soğutmak için, Keki ortadan bölmek için | Kalıbı yarım tur çevirip pişirmeyi sürdürdü
+# Umut bit pazarından aldığı saatin arkasını açıp boş pil yuvasına yeni bir pil taktı. Saniye kolu o anda ilerlemeye başladı.
+Saatin başta çalışmamasının muhtemel sebebi neydi? | Güç kaynağı yoktu | Kadranı okunmuyordu, Camı kirliydi, İbresi ters takılmıştı | boş pil yuvasına
+Saatin içindeki mekanizma hakkında ne anlaşılır? | Pil takılınca çalışabiliyor | Kurma kolu olmadan çalışamıyor, Yalnızca alarm verebiliyor, Pili hiç kullanmıyor | Saniye kolu o anda ilerlemeye başladı
+# Gönül siparişi teslim alırken kutunun altını eliyle destekledi. Kutuyu masaya koyduğunda tabanı ayrıldı ve içindeki elmalar yuvarlandı.
+Gönül kutuyu taşırken nereden tutmakla doğru yapmış? | En dayanıksız yerinden desteklemiş | Elmaların saplarını tutmuş, Kutuyu üst kapağından kaldırmış, Kutuyu yanlarından sıkmış | kutunun altını eliyle destekledi
+Kutuyu tekrar kullanmak için hangi kısmı onarmalı? | Alt bölümü | Üst kapağı, Yan kulpları, Adres etiketi | tabanı ayrıldı
+# Meryem aynı boydaki iki kavanozu kaldırdı. Biri boş olduğu hâlde taş dolu öbürünü ancak iki eliyle kaldırabildi.
+Meryem'i daha çok zorlayan ne olmuş? | İçindeki taşların ağırlığı | İki kabın boylarının farklı olması, Boş kabın ağzının dar olması, Kapakların sıkı kapanması | taş dolu öbürünü ancak iki eliyle kaldırabildi
+Yalnızca dışarıdan bakıp bu iki kabın boyunu karşılaştırmak neyi anlamaya yetmez? | Hangisinin daha ağır olduğunu | Boylarının aynı olup olmadığını, Duruşlarının dik olup olmadığını, Yan yana olup olmadıklarını | aynı boydaki iki kavanozu kaldırdı. Biri boş olduğu hâlde taş dolu öbürünü ancak iki eliyle kaldırabildi
+# Arda lokantada elindeki kâsenin çatladığını fark etmeden içine çorba koydu. Altındaki peçete kısa sürede ıslandı.
+Peçetenin ıslanmasının en olası nedeni nedir? | Kâse sızdırıyor | Masaya su püskürtüldü, Peçete yıkandı, Tavan damlatıyor | kâsenin çatladığını
+Çorbanın masaya akmasını önlemek için en uygun çözüm nedir? | Sağlam bir kaba aktarmak | Kaşıkla karıştırmak, Daha fazla peçete sermek, Çorbayı yeniden ısıtmak | Altındaki peçete kısa sürede ıslandı
+# Özge soğuk sokaktan sıcak dükkâna girince gözlüğünün camları buğulandı. Etiketleri okuyabilmek için camların açılmasını bekledi.
+Özge gözlüğüyle içeri girmeden önce nasıl bir ortamdaymış? | Daha düşük sıcaklıktaki bir yerde | Aynı sıcaklıktaki bir yerde, Klima çalışmayan bir araçta, Daha sıcak bir odada | soğuk sokaktan sıcak dükkâna girince
+Özge neden etiketlere hemen bakmamış? | Net görebilmek için | Dükkânın açılması için, Parasını bulmak için, Gözlüğün sapını onarmak için | camların açılmasını bekledi
+# Nihat kütüphane kapısına geldiğinde ışıklar sönüktü ve görevli kapıyı dışarıdan kilitliyordu. Elindeki kitabı kapının yanındaki iade kutusuna bıraktı.
+Nihat neden kitabı gişeye götürmemiş olabilir? | Kütüphane kapanıyormuş | Kitap fazla ağırmış, Kitabın kapağı yırtıkmış, Gişe üst kattaymış | görevli kapıyı dışarıdan kilitliyordu
+Kutunun kapının yanında bulunması ne işe yarıyor? | İçeri girmeden kitap bırakmaya | Kitapları güneşte kurutmaya, Giriş kartı satmaya, Lambaları açmaya | kapının yanındaki iade kutusuna bıraktı
+# Sahra piknikten önce içeceğini buz torbasıyla birlikte yalıtımlı çantaya koydu. Yemek vakti geldiğinde buzun bir kısmı hâlâ duruyordu.
+Sahra buz torbasını hangi amaçla kullanmış olabilir? | İçeceğin serin kalması için | İçeceği tartmak için, Çantayı temizlemek için, Piknik yerini işaretlemek için | içeceğini buz torbasıyla birlikte yalıtımlı çantaya koydu
+Çantanın içi hakkında ne söylenebilir? | Buzun tamamını eritecek kadar ısınmamış | Dışarıdan daha sıcakmış, Bütün buzlar erimiş, Torba baştan beri boşmuş | buzun bir kısmı hâlâ duruyordu
+# Mahir bir kafede yan masadaki arkadaşını müzik yüzünden duyamıyordu. Görevli hoparlörün sesini kısınca arkadaşı aynı tonda konuştuğu hâlde sözleri anlaşılır oldu.
+Mahir'in başta arkadaşını duymasını ne engellemiş? | Ortamdaki gürültü | Aralarındaki duvar, Pencerenin kapalı olması, Arkadaşının dışarıda beklemesi | müzik yüzünden duyamıyordu
+Mahir hangi değişiklikten sonra konuşmayı anlayabildi? | Ortam daha sessiz olunca | Arkadaşı sesini yükseltince, Arkadaşı daha yavaş konuşunca, Mahir başka masaya geçince | Görevli hoparlörün sesini kısınca
+# Mine çekmecesindeki pilleri ayırmak için bir el feneri kullandı. Aynı fener bazı pillerle parlak ışık verirken bazılarıyla hiç yanmadı.
+Feneri yakmayan piller için en olası açıklama nedir? | Şarjları tükenmiş | Fazla ışık veriyorlar, Fenerin camını çiziyorlar, Feneri ısıtıyorlar | bazılarıyla hiç yanmadı
+Fenerin kendisinin arızalı olma ihtimalini hangi sonuç azaltıyor? | Bir kısım pille düzgün yanması | Çekmecede piller bulunması, Pillerin ayrılması, Denemenin evde yapılması | bazı pillerle parlak ışık verirken
+# Nevin sabah mayalı hamuru kabın yarısına kadar doldurdu. Bir süre sonra kabı örten bez hamurun baskısıyla yukarı doğru kabardı.
+Bekleme sırasında hamurun hacmi nasıl değişmiş? | Artmış | Azalmış, Aynı kalmış, Önce azalıp aynı düzeye dönmüş | bez hamurun baskısıyla yukarı doğru kabardı
+Nevin daha büyük bir kap kullansaydı ne için daha çok yer olurdu? | Hamurun yükselmesi için | Bezin kuruması için, Fırının ısınması için, Tezgâhın boşalması için | hamuru kabın yarısına kadar doldurdu. Bir süre sonra kabı örten bez hamurun baskısıyla yukarı doğru kabardı
+# Çamaşır ipindeki havlular rüzgârla savrulurken mandalsız olanı çimenlere düştü. İpin öbür ucunda iki mandalla tutturulan havlu yerinde kaldı.
+İlk havlunun düşmesini ne kolaylaştırmış? | İpe sabitlenmemesi | Öbüründen küçük olması, Güneşte kuruması, Önceden katlanması | mandalsız olanı çimenlere düştü
+İkinci havlunun yerinde kalmasında ne etkili olmuş? | İki noktadan tutulması | İpin ucunun yere değmesi, Havanın durgun olması, Çimenlerin kısa olması | iki mandalla tutturulan havlu yerinde kaldı
+# Ferhat aceleyle ince çay bardağına kaynar su döktü. Bardağın dış yüzeyindeki ince çizgi hızla büyüyünce su tepsiye sızdı.
+Bardağın üzerindeki çizgi aslında neymiş? | Bir çatlak | Bir renk şeridi, Bir su lekesi, Bir ölçü işareti | ince çizgi hızla büyüyünce su tepsiye sızdı
+Çizginin hızla büyümesine ne sebep olmuş olabilir? | Camın birden ısınması | Tepsinin geniş olması, Suyun yavaş soğuması, Masanın düz olması | ince çay bardağına kaynar su döktü
+# Serra mavi boyayı iki tabağa paylaştırdı. Bir tabaktaki boyaya beyaz ekleyince iki mavi tonunu yan yana görebildi.
+Beyaz boya karışımın tonunu nasıl değiştirmiş? | Daha açık yapmış | Daha koyu yapmış, Kırmızıya çevirmiş, Siyahlaştırmış | Bir tabaktaki boyaya beyaz ekleyince
+Serra boyanın bir kısmını neden ayrı bırakmış olabilir? | İlk rengi karşılaştırma için saklamak istemiş | İki tabağı da beyaza boyamak istemiş, Fırçayı yıkayacak su aramış, Boyayı tamamen tüketmek istemiş | iki mavi tonunu yan yana görebildi
+# Kıvanç sandalyeyi taşırken ayağını duvara sürttü. Sandalyeyi indirince duvarda yeni bir çizik gördü.
+Çizik en olası hangi yüzeydeydi? | Duvarın sandalyeye değen bölümünde | Zeminin sandalye altındaki kısmında, Kapının arka yüzünde, Tavanın köşesinde | ayağını duvara sürttü
+Benzer bir iz oluşmasını önlemek için sandalyeyi bir dahaki sefere nasıl taşıyabilir? | Duvarla arasında boşluk bırakarak | Sırtını duvara sürterek, Daha hızlı çevirerek, Duvara daha çok yaslayarak | ayağını duvara sürttü
+# Lavabonun altındaki kovanın dibinde sabah az miktarda su vardı. Ne zaman musluk açılsa gider borusunun birleştiği yerden kovaya damla düşüyordu.
+Kovanın dibindeki su büyük olasılıkla nereden geliyor? | Borudaki bir sızıntıdan | Islak bir süngerden, Açık bırakılmış bir şişeden, Pencereden giren yağmurdan | gider borusunun birleştiği yerden kovaya damla düşüyordu
+Lavabonun altına kova koymak ne işe yarıyor? | Zemine su yayılmasını azaltıyor | Gideri açıyor, Musluğun basıncını artırıyor, Boruyu onarıyor | kovaya damla düşüyordu
+# Özlem balkondaki sandalyesini sabah gölgeye çekti. Öğleye doğru sandalye hâlâ yerindeydi ama artık güneş alıyordu.
+Sandalye yerinden oynamadan nasıl güneşte kalmış olabilir? | Gölgenin yeri değişmiş | Sandalye güneşe doğru kaymış, Sandalyeyi biri çevirmiş, Balkon kapısı kapanmış | sandalye hâlâ yerindeydi ama artık güneş alıyordu
+Özlem sabah sandalyeyi niçin çekmiş olabilir? | Doğrudan güneşten kaçınmak için | Rengini değiştirmek için, Sandalyeyi kurutmak için, Balkonun manzarasını kapatmak için | sandalyesini sabah gölgeye çekti
+# Kargo görevlisi iki paketi aynı rafa koydu. Altına yumuşak dolgu yerleştirdiği paketin içinden hafif bir cam sesi geliyordu.
+Görevli dolgu koyduğu paketin içindekini nasıl değerlendiriyor olabilir? | Kolay kırılabilir | Suya dayanıklı, Kolay bükülebilir, Parçaları değiştirilebilir | paketin içinden hafif bir cam sesi geliyordu
+Dolgu paketi neye karşı korumaya yardımcı olur? | Rafa konurken oluşan sarsıntıya | Rafın renginin solmasına, Adres etiketinin okunmasına, Kutunun açılmasına | Altına yumuşak dolgu yerleştirdiği
+# Alper fotoğraf çekerken karşısındaki sokak lambası objektife doğrudan vuruyordu ve görüntüde parlak bir leke oluştu. Bir adım yana kayıp yeniden çektiğinde leke kayboldu.
+İlk karedeki lekenin olası kaynağı neydi? | Objektife gelen güçlü ışık | Fotoğraf makinesindeki eski pil, Yanlış tarih ayarı, Çekim yerindeki tozlu zemin | sokak lambası objektife doğrudan vuruyordu
+Alper ikinci çekimde neyi değiştirmiş oldu? | Kameranın ışığa göre konumunu | Lambanın yüksekliğini, Fotoğrafın baskı boyutunu, Sokak lambasının ampulünü | Bir adım yana kayıp yeniden çektiğinde leke kayboldu
+# Pınar söktüğü kitaplığın benzer görünen vidalarını üç ayrı bardağa ayırdı. Her bardağa vidaların çıktığı rafın numarasını yazdı.
+Pınar numaraları hangi iş için kullanacak olabilir? | Kitaplığı yeniden kurmak için | Bardakları fiyatlandırmak için, Rafları boyamak için, Vidaları yıkamak için | vidaların çıktığı rafın numarasını yazdı
+Vidaları karışık hâlde tek kaba koysaydı ne zorlaşırdı? | Hangi vidanın hangi rafa ait olduğunu bulmak | Rafları yerden kaldırmak, Bardakların yerini görmek, Kitapları okumak | benzer görünen vidalarını üç ayrı bardağa ayırdı

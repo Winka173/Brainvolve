@@ -1,0 +1,1849 @@
+Katı temizlik ürünleri: kalıp sabun, çamaşır sodası, sabun tozu, leke kalemi
+Çekmeceli mobilyalar: şifonyer, komodin, keson, konsol
+İlkokul etkinlikleri: heceleme, dikte, boyama, sayı sayma
+Sebze yemekleri: türlü, imambayıldı, musakka, kabak yemeği
+
+Piknik yiyecekleri: sandviç, kek, elma, kurabiye
+Küçük el çalgıları: marakas, kastanyet, zil, kaşık
+Kırlarda su kaynakları: dere, pınar, gölet, kuyu
+Havalimanı bölümleri: terminal, apron, bagaj alanı, uçuş kapısı
+
+Okulun ortak alanları: koridor, bahçe, kantin, spor salonu
+Toplu taşıma biletleri: abonman, öğrenci bileti, tek geçişlik, tam bilet
+Ağaçtan elde edilen malzemeler: kereste, kâğıt, talaş, kontrplak
+Tatlı baharatları: tarçın, vanilya, karanfil, kakule
+
+Üst giyim parçaları: bluz, kazak, gömlek, tişört
+Omurganın gövde bölgeleri: boyun, sırt, bel, kuyruk sokumu
+Tencere çeşitleri: düdüklü, döküm, çelik, emaye
+Küçük kent dükkânları: bakkal, berber, terzi, kırtasiye
+
+Güneşli havada kullanılanlar: güneş gözlüğü, şapka, güneşlik, güneş kremi
+Yoğurtlu yiyecekler: cacık, haydari, yoğurt çorbası, ayran aşı
+Su tesisatı parçaları: vana, dirsek, conta, sifon
+Alışverişte fiyat ifadeleri: indirim, kampanya, etiket, taksit
+
+Oyuncak çeşitleri: topaç, kukla, yapboz, misket
+Bulaşık işleri: durulamak, kurulamak, köpürtmek, yerleştirmek
+Yürüyüşte arazi engelleri: dik yamaç, çamur, kayşat, çalılık
+Burunda hissedilen kokular: yanık kokusu, çam kokusu, limon kokusu, sabun kokusu
+
+Fermantasyonla yapılan yiyecekler: yoğurt, turşu, kefir, tarhana
+Çalışma masası eşyaları: notluk, kalemlik, ataş kutusu, kâğıtlık
+Futbol sahası bölümleri: ceza alanı, orta yuvarlak, taç çizgisi, kale alanı
+İnce yazlık kumaşlar: vual, müslin, şifon, tülbent
+
+Yılın ilk ayları: ocak ayı, şubat, mart, nisan
+Kızartmada kullanılan yağlar: mısır özü yağı, kanola yağı, zeytinyağı, susam yağı
+Ahşap birleştirme parçaları: vida, kavela, çivi, zımba teli
+Büyük kedigiller: aslan, kaplan, leopar, jaguar
+
+Ödeme yapılan noktalar: gişe, vezne, kasa, ödeme bankosu
+Dış mekân zeminleri: asfalt, çakıl, toprak, kaldırım taşı
+Elle yenen hamur işleri: gözleme, katmer, pişi, lokma
+Perde çeşitleri: stor, fon perde, jaluzi, tül
+
+Küçük taneli meyveler: böğürtlen, ahududu, yaban mersini, frenk üzümü
+Alt kuşak akrabaları: oğul, kız, torun, yeğen
+Göz koruyucu donanım: yüz siperi, iş gözlüğü, kayak gözlüğü, yüzücü gözlüğü
+Yaya yolları: kaldırım, tretuvar, geçit, yaya köprüsü
+
+Küçük mutfak cihazları: blender, tost makinesi, su ısıtıcı, mikser
+Futbol mevkileri: kaleci, stoper, kanat, forvet
+Hafif esinti adları: meltem, yel, imbat, esinti
+Evde tutulan belgeler: tapu, kira kontratı, poliçe, abonelik formu
+
+Kahvaltı tabağındakiler: zeytin, yumurta, domates, salatalık
+Kuaför işlemleri: fön, perma, röfle, saç kesimi
+Bağlama ailesi çalgıları: bağlama, cura, divan sazı, çöğür
+Kentsel açık alanlar: meydan, bulvar, koru, mesire alanı
+
+Küçük deniz taşıtları: sandal, kano, kayık, şişme bot
+Evde yer kaplamaları: karo, rabıta, mantar, vinil
+Kâğıt çeşitleri: aydınger, zımpara, pelür, karton
+Sanat sergisinde yazılı bilgiler: eser adı, sanatçı adı, yapım yılı, pano metni
+
+Sağlık randevusu bölümleri: göz, cildiye, dahiliye, ortopedi
+Sepet örme malzemeleri: söğüt dalı, kamış, rafya, bambu
+Sofra sunum kapları: kayık tabak, salata kâsesi, sosluk, sunum tepsisi
+Demir yolu hizmetleri: banliyö, hızlı tren, gece treni, bölgesel tren
+
+İş yeri toplantı öğeleri: gündem, karar, söz sırası, sunum
+Tarlada yetişen tahıllar: yulaf, arpa, çavdar, buğday
+Ayakkabı bakım ürünleri: boya kremi, cila süngeri, çekecek, kalıp
+Gökyüzünün kızıl tonları: pembe, kızıl, turuncu, mercan rengi
+
+Hız bildiren zarflar: çabucak, hızla, süratle, tez elden
+Kolye parçaları: zincir, kolye ucu, klips, halka
+Sert kabuklu yemişler: pikan, kestane, fıstık, makademya
+Şehir dışı dinlenme yerleri: mola tesisi, çay bahçesi, piknik alanı, seyir noktası
+
+Düğmeli üst giysiler: hırka, yelek, ceket, gömlek
+Yaşam evreleri: bebeklik, çocukluk, ergenlik, yetişkinlik
+Günlük yapılacak ev işleri: çöp çıkarmak, toz almak, ütü yapmak, yatak toplamak
+Hızlı tren bilet seçenekleri: tam bilet, genç bilet, gidiş dönüş, tek yön
+
+Kapalı spor dalları: masa tenisi, badminton, squash, jimnastik
+Boyun aksesuarları: kolye, fular, kravat, papyon
+Taş döşeme desenleri: balıksırtı, dama, sepet örgüsü, yelpaze
+Kırsal su yapıları: çeşme, sarnıç, sulama kanalı, su değirmeni
+
+Beyaz eşya çeşitleri: buzdolabı, dondurucu, fırın, kurutucu
+Sınıf içi sözler: yoklama, ödev, sınav, not
+Konserve balıklar: ton balığı, sardalya, uskumru, somon
+Tırmanılabilen yerler: kaya, tepe, duvar, kule
+
+Evin elektrik donanımı: priz, sigorta, duy, buat
+Reçel meyveleri: vişne, ayva, incir, kayısı
+Koşu antrenmanı öğeleri: ısınma, tempo, tur, soğuma
+Kış uykusuna yatanlar: ayı, kirpi, dağ sıçanı, yarasa
+
+Tekstil ürün etiketleri: beden, lif oranı, ütü işareti, yıkama simgesi
+Kulakla ilgili bölümler: kulak memesi, kulak kepçesi, kulak zarı, kulak kanalı
+Köy hayvancılığı ürünleri: süt, yumurta, yapağı, keçi kılı
+Kıyı ulaşımı araçları: vapur, feribot, deniz otobüsü, motor
+
+Saksı bakımı işlemleri: sulamak, budamak, gübrelemek, ilaçlamak
+Mağaza görevleri: kasiyer, tezgâhtar, mağaza müdürü, paketçi
+Kütüphane materyalleri: roman, atlas, ansiklopedi, dergi
+İnsan vücudu ölçüleri: boy, kilo, bel çevresi, kalça çevresi
+
+Yağmurlu havada taşınanlar: şemsiye, yağmurluk, galoş, çizme
+Sofrada kullanılan örtüler: masa örtüsü, peçete, servis altlığı, runner
+Resim yapma yöntemleri: sulu boya, yağlı boya, guaj, karakalem
+Aile toplantısı sofralıkları: sarma, dolma, pilav, komposto
+
+İple yapılan işler: örgü, nakış, makrome, dikiş
+Mevsimlik tarla işleri: ekim, hasat, harman, sulama
+Uyku eşyaları: yatak, yorgan, pijama, uyku maskesi
+Tahıl ürünleri: pirinç, irmik, bulgur, un
+
+Alışverişte ödeme biçimleri: taksitli, peşin, vadeli, kaporalı
+Okul gezisi hazırlıkları: izin belgesi, gezi listesi, kumanya, otobüs
+Tost içine konanlar: kaşar, sucuk, salam, domates
+Açık hava etkinlikleri: kuş gözlemi, uçurtma uçurma, yürüyüş, balıkçılık
+
+Kışın hazırlanan sıcak yemekler: güveç, çorba, haşlama, kapuska
+Daire içindeki donanımlar: radyatör, interkom, korniş, panjur
+Voleybol terimleri: plase, manşet, smaç, libero
+Bahçede sık görülen kuşlar: serçe, saka, kumru, ispinoz
+
+Fırında kullanılan kaplar: tepsi, kek kalıbı, sufle kabı, fırın kabı
+Hava durumunun ölçümleri: sıcaklık, basınç, nem, rüzgâr hızı
+Kapalı mekân hobileri: boncuk işleme, modelcilik, kaligrafi, bulmaca
+Koyun için adlar: kuzu, koyun, koç, toklu
+
+Okuldaki kapılar: bahçe kapısı, sınıf kapısı, acil çıkış, ana giriş
+El bakım gereçleri: törpü, tırnak makası, el kremi, tırnak fırçası
+Tarımda yük taşıtları: saman römorku, yem römorku, su tankeri, kamyonet
+Armut çeşidi adları: akça, deveci, santa maria, naşi
+
+Kumsalda ayağa takılanlar: çakıl, deniz camı, kum, kabuk
+Ekmek arası yiyecekler: tantuni, döner, kokoreç, balık ekmek
+Kedi bakım eşyaları: kedi tarağı, mama kabı, kum kabı, taşıma kabı
+Halk müziği çalgıları: kaval, tulum, zurna, davul
+
+Pazar tezgâhı donanımı: baskül, kasa, branda, fiyat levhası
+Günün zaman dilimleri: şafak, kuşluk, öğle, ikindi
+Ağız içindeki yapılar: dil, damak, diş eti, küçük dil
+Gece giyim parçaları: gecelik, pijama, sabahlık, uyku çorabı
+
+Geri dönüşüm atıkları: gazete, cam şişe, karton, teneke kutu
+Evdeki ölçüm araçları: saat, termometre, sayaç, terazi
+Çay yerine demlenenler: ada çayı, papatya, rezene, melisa
+Çiftlikte süt verenler: inek, keçi, koyun, manda
+
+Turta içi meyveleri: armut, elma, vişne, yaban mersini
+Parmak adları: başparmak, serçe parmak, orta parmak, yüzük parmağı
+Karlı yolda kullanılanlar: kar zinciri, kış lastiği, kar küreği, buz kazıyıcı
+Çocuk kitabı türleri: öykü, masal, bilmece, tekerleme
+
+Karşılaşma sözleri: merhaba, selam, günaydın, iyi akşamlar
+Çit yapım malzemeleri: tel, demir, ahşap, kamış
+Şerbetli hamur tatlıları: baklava, şöbiyet, bülbül yuvası, saray sarması
+Spor yarışlarında ödüller: madalya, kupa, rozet, plaket
+
+Yumurta pişirme biçimleri: rafadan, kayısı kıvamı, katı haşlama, poşe
+Küçük onarım araçları: alyan, anahtar takımı, falçata, zımpara
+Şehir içi yol bölümleri: sokak, cadde, yokuş, çıkmaz
+Yüz bakımı ürünleri: nemlendirici, temizleyici, tonik, yüz maskesi
+
+Duş armatürü parçaları: duş başlığı, hortum, batarya, askı
+Kek harcına katılanlar: kabartma tozu, kakao, toz şeker, vanilin
+Şehir dışında yürüyüş alanları: yayla, vadi, kanyon, orman
+Çocuklukta oynanan taşlı oyunlar: dokuztaş, beştaş, üçtaş, mangala
+
+Valiz türleri: kabin valizi, körüklü valiz, sert valiz, bez valiz
+Güzel kokulu çiçekler: lavanta, yasemin, sümbül, gardenya
+Alışverişte iade terimleri: değişim, cayma süresi, para iadesi, iade fişi
+Çalışma süreleri: yarım gün, tam gün, vardiya, mesai
+
+Bahçe sınırları: tel örgü, taş duvar, tahta çit, çalı çiti
+Alışveriş arabası parçaları: sepet, tutamak, tekerlek, oturak
+Tırnak bakımı terimleri: oje, törpü, manikür, tırnak eti
+Günlük çorba malzemeleri: tel şehriye, tavuk suyu, salça, erişte
+
+Kahvaltılık peynirler: kaşar, tulum, lor, çökelek
+Kışlık aksesuarlar: atkı, bere, eldiven, kulaklık
+Şehir içi ulaşım: metro, tramvay, dolmuş, taksi
+Defter türleri: kareli, çizgili, spiralli, noktalı
+
+Sofra gereçleri: çatal, kaşık, tabak, bardak
+Yağış türleri: yağmur, kar, dolu, çisenti
+Evdeki odalar: salon, mutfak, banyo, antre
+Tenis terimleri: servis, vole, ralli, set
+
+Yatak takımı parçaları: çarşaf, yastık, yorgan, nevresim
+Kuru baklagiller: nohut, mercimek, fasulye, barbunya
+Demir yolu terimleri: travers, vagon, peron, lokomotif
+Evlilikle edinilen akrabalar: enişte, yenge, baldız, kayınpeder
+
+Temizlik gereçleri: süpürge, paspas, faraş, çekçek
+Taş çekirdekli meyveler: kayısı, erik, şeftali, kiraz
+Ayak giyimi: sandalet, çizme, terlik, bot
+Hayvan barınakları: ahır, kulübe, kümes, ağıl
+
+Duvar süsleri: tablo, poster, ayna, duvar saati
+Okul dersleri: matematik, tarih, coğrafya, fizik
+Dikiş gereçleri: makara, iğne, yüksük, mezura
+Deniz kıyısı şekilleri: koy, burun, körfez, yarımada
+
+Pazar yeşillikleri: maydanoz, dereotu, roka, tere
+Taşla oynanan oyunlar: satranç, tavla, domino, dama
+Yol güvenliği unsurları: orta refüj, kasis, yaya geçidi, dur levhası
+Dış giyim parçaları: kaban, mont, pardösü, trençkot
+
+Kolun bölümleri: omuz, dirsek, bilek, koltuk altı
+Fırından alınan hamur işleri: simit, poğaça, açma, börek
+Gıda satan esnaflar: sütçü, kuruyemişçi, manav, kasap
+Suda yapılan sporlar: yüzme, kürek, yelken, sörf
+
+Bahçe ağaçları: dut, incir, nar, ayva
+Giysi desenleri: ekose, puantiye, balıksırtı, şal deseni
+Oteldeki bölümler: lobi, resepsiyon, kat koridoru, otel odası
+Kokulandırıcı ürünler: parfüm, kolonya, vücut spreyi, oda spreyi
+
+Kurutulmuş meyve adları: kuru üzüm, kuru erik, kuru incir, kuru dut
+Yaşlı kuşak akrabaları: dede, nine, babaanne, anneanne
+Zemine serilenler: halı, kilim, yolluk, hasır
+Kıyıda görülen kuşlar: martı, karabatak, pelikan, balıkçıl
+
+Yazlık giysiler: şort, atlet, pareo, mayo
+Sıcak içecekler: salep, ıhlamur, kahve, çay
+Spor alanları: pist, kort, stadyum, havuz
+Resim malzemeleri: palet, fırça, tuval, pastel
+
+Pilsiz ışık kaynakları: gaz lambası, mum, meşale, çıra
+Gözün bölümleri: iris, kornea, retina, göz bebeği
+Ekmeğe sürülenler: reçel, bal, tereyağı, pekmez
+Kumsal eşyaları: şezlong, deniz yatağı, güneş kremi, plaj havlusu
+
+Mutfakta kullanılan ölçüler: litre, gram, çay kaşığı, su bardağı
+El işi hobileri: origami, kolaj, ebru, seramik
+Araç göstergeleri: hız, devir, yakıt, hararet
+Güzel kokulu mutfak otları: kekik, fesleğen, nane, biberiye
+
+Kapı donanımı: menteşe, tokmak, sürgü, kilit
+Soğuk kahvaltı içecekleri: süt, portakal suyu, elma suyu, ayran
+Halk oyunu türleri: zeybek, horon, halay, bar
+Doğa gezisi donanımı: pusula, dürbün, yağmurluk, matara
+
+Turşusu kurulanlar: kornişon, lahana, kelek, acur
+Ağaçta yaşayan hayvanlar: sincap, koala, ağaçkakan, orangutan
+Gömlek ayrıntıları: manşet, yaka, roba, düğme iliği
+Şehir hizmet binaları: belediye, postane, itfaiye binası, nikâh salonu
+
+Çorba çeşitleri: tarhana, ezogelin, yayla çorbası, düğün çorbası
+Banyo tekstili: bornoz, havlu, duş perdesi, banyo paspası
+Sağlık alanı çalışanları: eczacı, hemşire, hekim, fizyoterapist
+Mevsim adları: ilkbahar, yaz, sonbahar, kış
+
+Kumaş çeşitleri: keten, kadife, saten, poplin
+Kuruyemiş çeşitleri: fındık, ceviz, badem, kaju
+Tarlada yapılan işler: sürmek, ekmek, çapalamak, hasat etmek
+Sözlü anlatı türleri: masal, fıkra, anı, efsane
+
+Ayakkabı ayrıntıları: bağcık, topuk, taban, burun
+Yaylı çalgılar: keman, viyola, çello, kontrbas
+Tropik meyveler: ananas, muz, mango, papaya
+Pencere türleri: çatı penceresi, giyotin, kanatlı, sürme
+
+Saç bakımı gereçleri: tarak, toka, bigudi, saç kurutucu
+İş yeri belgeleri: izin formu, tutanak, dilekçe, bordro
+Balıkçı tezgâhı balıkları: lüfer, çipura, levrek, hamsi
+Tatil konaklama seçenekleri: otel, pansiyon, bungalov, karavan
+
+Çıtır atıştırmalıklar: kraker, grissini, galeta, cips
+Oturma mobilyaları: kanepe, tabure, sandalye, bank
+Soğuk hava belirtileri: kırağı, buzlanma, don, ayaz
+Basketbol hareketleri: turnike, smaç, ribaunt, blok
+
+Market ödeme araçları: nakit, banka kartı, kredi kartı, yemek kartı
+Saksı çiçekleri: sardunya, menekşe, orkide, begonya
+Mimik örnekleri: gülümseme, kaş çatma, göz kırpma, somurtma
+Mutfak kesme gereçleri: soyacak, bıçak, rende, mutfak makası
+
+İç mekân zeminleri: parke, seramik, mermer, laminat
+Kabak çeşitleri: bal kabağı, sakız kabağı, su kabağı, kestane kabağı
+Baharda açan çiçekler: lale, sümbül, nergis, çiğdem
+Tren yolculuğu terimleri: kuşet, kompartıman, ray, makinist
+
+Misafir ağırlama sözleri: hoş geldiniz, buyurun, afiyet olsun, yine bekleriz
+Fotoğraf makinesi parçaları: objektif, vizör, flaş, deklanşör
+İlk yardım malzemeleri: sargı bezi, gazlı bez, yara bandı, flaster
+Bitki kısımları: kök, dal, yaprak, tomurcuk
+
+Bebek eşyaları: kundak, emzik, biberon, beşik
+Evin dış bölümleri: çatı, balkon, teras, sundurma
+Pistte koşulan kısa mesafeler: yüz metre, iki yüz metre, dört yüz metre, altmış metre
+Sulak alan bitkileri: saz, kamış, nilüfer, hasır otu
+
+Hırdavat el aletleri: kerpeten, pense, tornavida, çekiç
+Turunçgil türleri: portakal, limon, mandalina, greyfurt
+Alışveriş belgeleri: fiş, fatura, ödeme dekontu, iade formu
+Doğa gezisi etkinlikleri: piknik, kuş gözlemi, kamp, doğa yürüyüşü
+
+Çamaşır asma gereçleri: mandal, askı, çamaşır ipi, kurutmalık
+Okulda çalışanlar: öğretmen, müdür, kütüphaneci, okul hemşiresi
+Kırmızı renk tonları: bordo, al, kızıl, kiremit rengi
+Toprak altında yetişenler: patates, turp, şalgam, pancar
+
+Sütlü tatlılar: sütlaç, keşkül, kazandibi, muhallebi
+Ev ısıtma araçları: petek, soba, kombi, şömine
+Orman memelileri: geyik, porsuk, vaşak, kurt
+Takımla oynanan sporlar: voleybol, hentbol, basketbol, futbol
+
+Fırın pişirme ayarları: alt ısıtma, üst ısıtma, fanlı pişirme, ızgara modu
+Tarımda kullanılan araçlar: traktör, balya makinesi, çapa makinesi, biçerdöver
+Renkli takı taşları: zümrüt, yakut, ametist, kehribar
+Kentte gezi durakları: müze, akvaryum, sergi salonu, seyir tepesi
+
+Diş bakımı ürünleri: diş ipi, diş fırçası, diş macunu, ağız gargarası
+Örgü malzemeleri: örgü şişi, tığ, yün, ilmek tutucu
+Kış sporları: kayak, buz pateni, körling, snowboard
+Yapraklı sebzeler: pazı, ıspanak, marul, semizotu
+
+Kahve yapma araçları: cezve, öğütücü, filtre, moka pot
+Anne babanın kardeşleri: hala, teyze, dayı, amca
+Harita öğeleri: ölçek, lejant, kuzey oku, koordinat
+Ağırlık ölçme araçları: baskül, kantar, terazi, el tartısı
+
+Çocuk parkı gereçleri: salıncak, kaydırak, tahterevalli, tırmanma ağı
+Evrak koyulanlar: klasör, dosya, zarf, poşet dosya
+Arıcılık ürünleri: petek balı, arı sütü, balmumu, propolis
+Kara yolu yapıları: tünel, kavşak, viyadük, üst geçit
+
+Salata tatlandırıcıları: zeytinyağı, sirke, nar ekşisi, hardal
+Ekranlı elektronikler: televizyon, tablet, dizüstü, telefon
+Kabuklu deniz ürünleri: midye, istiridye, yengeç, ıstakoz
+Aktarma yönü levhaları: çıkış, aktarma, peron, bilet gişesi
+
+Baklagil yemekleri: kuru fasulye, nohut yemeği, piyaz, humus
+Giysi dikim işleri: kalıp çıkarmak, sökmek, dikmek, teyellemek
+Spor salonu eşyaları: dambıl, koşu bandı, pilates topu, yoga matı
+Çiftlik kuşları: horoz, hindi, ördek, kaz
+
+Suya ilişkin sözcükler: damla, buhar, buz, köpük
+Bahçe el aletleri: çapa, tırmık, kürek, bel
+Taşınma malzemeleri: koli, koli bandı, balonlu naylon, kraft kâğıdı
+Saç kesimi biçimleri: küt, katlı, perçemli, kâküllü
+
+Kumsalda yapılan etkinlikler: güneşlenme, kumdan kale, plaj voleybolu, taş sektirme
+Buzdolabı bölümleri: sebzelik, dondurucu, yumurtalık, kapı rafı
+Okul çantasındakiler: kalemlik, silgi, cetvel, beslenme kabı
+Telli çalgılar: ud, mandolin, lavta, kopuz
+
+Mayalı hamur işleri: bazlama, pişi, pide, ekmek
+Giysi kapama parçaları: fermuar, çıtçıt, düğme, cırt bant
+Tren biletinde yazanlar: kalkış saati, varış yeri, koltuk no, vagon no
+Evcil küçük kemirgenler: hamster, kobay, çinçilla, gerbil
+
+Okul teneffüsü oyunları: seksek, saklambaç, körebe, yakalamaca
+Anadolu sofra yemekleri: mantı, keşkek, hünkârbeğendi, karnıyarık
+Bahçede rastlanan böcekler: kelebek, uğur böceği, yusufçuk, karınca
+El bileği aksesuarları: bilezik, bileklik, kol saati, spor bilekliği
+
+Örgü desenleri: haraşo, lastik, burgu, ajur
+Su sporu donanımı: palet, şnorkel, bone, can yeleği
+Yumurtalı kahvaltı yemekleri: omlet, menemen, çılbır, yumurta piyazı
+Semt pazarında görülenler: pazarcı, müşteri, hamal, simitçi
+
+Mutfakta dokular: gevrek, pütürlü, yumuşak, kıtır
+Yolculukta taşınan çantalar: bel çantası, el çantası, sırt çantası, omuz çantası
+Bitki çoğaltma yolları: çelikleme, aşılama, daldırma, tohumla ekim
+Tavan aydınlatmaları: avize, spot, panel lamba, sarkıt
+
+Yer bildiren ekli sözcükler: evde, okulda, parkta, köyde
+Kahve hazırlama biçimleri: espresso, filtre kahve, dibek kahvesi, sütlü kahve
+Evin su giderleri: lavabo, evye, süzgeç, oluk
+Örgüde yapılan işlemler: artırma, eksiltme, ilmek atma, kesme
+
+Ölçü ve boyut sıfatları: ince, geniş, dar, uzun
+Doğal arazi yükseltileri: tepe, dağ, sırt, tümsek
+Şekerleme çeşitleri: lokum, akide, nuga, krokan
+Okulda ölçülenler: devamsızlık, başarı, katılım, okuma hızı
+
+Tahta mutfak gereçleri: kepçe, oklava, spatula, servis kaşığı
+Kır yürüyüşü manzaraları: çayır, dere yatağı, koruluk, meyve bahçesi
+Kumaşta görülen kusurlar: sökük, delik, potluk, leke
+Randevu alma kanalları: telefon, internet, danışma, mobil uygulama
+
+Günlük mutfak fiilleri: yıkamak, süzmek, doğramak, karıştırmak
+Evcil hayvan sesleri: miyav, hav, cik, vak
+Ev dışı alışveriş yerleri: pazar, çarşı, pasaj, dükkân
+El işi süsleri: sim, pul, boncuk, payet
+
+Yılan dışındaki sürüngenler: kertenkele, bukalemun, iguana, timsah
+Oturma odası tekstili: koltuk şalı, kırlent, fon perde, koltuk örtüsü
+Haftanın ilk günleri: pazartesi, salı, çarşamba, perşembe
+Çerez tabağındaki taneler: leblebi, çekirdek, fıstık, kuru üzüm
+
+Sandalye türleri: sallanan, katlanır, döner, tekerlekli
+Yöresel ekmekler: yufka, bazlama, lavaş, tandır ekmeği
+Sınıfta yazı yazılan yüzeyler: tahta, defter, kâğıt, karton
+Ev hayvanı hareketleri: pati atmak, kuyruk sallama, tüy kabartma, gagalamak
+
+Günlük biriken çamaşırlar: çorap, içlik, iç çamaşırı, fanila
+Soğanlı bahçe süsleri: lale, zambak, nergis, sümbül
+Paket hazırlama araçları: balonlu naylon, koli bandı, ip, mukavva
+Futbol hakeminin gereçleri: düdük, kırmızı kart, sarı kart, bayrak
+
+Bakıma alınan bisiklet parçaları: fren, pedal, gidon, sele
+Gıda alışverişi yerleri: manav, bakkal, pazar, market
+Evde sık kullanılan yapıştırıcılar: tutkal, bant, silikon, macun
+Toprak rengi betimlemeleri: kızıl, boz, kum rengi, kahverengi
+
+Şerbetle buluşan tatlılar: revani, şekerpare, kalburabastı, lokma
+Köpeğin yürüyüş eşyaları: tasma, gezdirme ipi, ödül çantası, atık poşeti
+Balkon gölgelikleri: tente, şemsiye, panjur, stor
+Çalışma ortamı ekipmanları: yazıcı, tarayıcı, bilgisayar, projektör
+
+Zeytinyağlı dolma çeşitleri: biber dolması, yaprak sarması, kabak dolması, soğan dolması
+Mahalle yolu işaretleri: tek yön, dur, yol ver, girilmez
+Meyve ağacı bakım işleri: budama, aşılama, kök sulama, gübreleme
+İlk yardımda kullanılan örtüler: üçgen sargı, termal örtü, steril örtü, sargı bezi
+
+Müzik dinleme araçları: hoparlör, kulaklık, radyo, pikap
+Çamaşır bakım işlemleri: ıslatmak, sıkmak, asmak, ütülemek
+Sofraya konan soğuk içecekler: limonata, şerbet, maden suyu, meyve suyu
+İnşaat çalışanları: duvarcı, sıvacı, boyacı, kalıpçı
+
+Köyde üretim alanları: tarla, bostan, bağ, sera
+Beden duruşları: çömelme, uzanma, oturma, eğilme
+Faturada yazan bilgiler: tutar, vergi, son ödeme, abone no
+Kurabiye çeşitleri: un kurabiyesi, elmalı, tarçınlı, kakaolu
+
+İş yerinde çalışma düzenleri: hibrit, uzaktan, nöbetli, vardiyalı
+Baharat saklama kapları: kavanoz, teneke, baharatlık, cam tüp
+Aile ilişkisi durumları: bekâr, evli, nişanlı, sözlü
+Tatil yolculuğu belgeleri: kimlik, pasaport, vize, biniş kartı
+
+Koşarken giyilenler: koşu taytı, spor ayakkabı, koşu şortu, spor atleti
+Aracın dış parçaları: kaput, tampon, çamurluk, bagaj kapağı
+El emeği hobi ürünleri: seramik kâse, örgü sepet, bez bebek, boncuk kolye
+Koku belirten sıfatlar: keskin, isli, odunsu, çiçeksi
+
+Çiftçinin küçük el aletleri: orak, bağ makası, dal testeresi, toprak beli
+Evde abone olunan hizmetler: su, elektrik, doğal gaz, internet
+Mutfakta saklanan kuru gıdalar: makarna, erişte, tarhana, bulgur
+Kumaş üzerinde iz bırakanlar: tebeşir, sabun, kumaş kalemi, rulet
+
+Yazı biçimi özellikleri: italik, kalın, ince, tırnaklı
+Bitki büyüme evreleri: tohum, filiz, fide, fidan
+Denize girerken kullanılanlar: mayo, bone, yüzücü gözlüğü, kolluk
+İşletmede para kayıtları: gelir, gider, kasa defteri, masraf fişi
+
+Şehirdeki durak noktaları: otobüs durağı, taksi durağı, tramvay durağı, metro girişi
+Sebze doğrama biçimleri: halka, küp, jülyen, piyazlık
+Halı türleri: el dokuması, makine halısı, tüylü halı, parça halı
+Üst vücut egzersizleri: şınav, barfiks, omuz presi, kol bükme
+
+Yüzün bölümleri: alın, şakak, yanak, çene
+Dondurma sunumları: külahta, küpte, çubukta, kâsede
+Kuş evi parçaları: tüneme çubuğu, giriş deliği, çatı, taban tahtası
+Motorlu kara taşıtları: kamyon, minibüs, otomobil, motosiklet
+
+Yağmur suyu giderleri: oluk, mazgal, iniş borusu, drenaj kanalı
+Hamur işi toz malzemeleri: pudra şekeri, nişasta, un, vanilin
+Öğrenci kulüpleri: tiyatro, izcilik, robotik, münazara
+Kiralık ev ilanı bilgileri: kira, depozito, aidat, metrekare
+
+Tişört yaka biçimleri: bisiklet yaka, polo yaka, v yaka, kayık yaka
+Ufak ahşap işleri: oyma, kakma, torna, zımparalama
+Mutfak süzme gereçleri: tel süzgeç, kevgir, un eleği, süzme bezi
+Köydeki su işleri: su çekme, ark açma, depo doldurma, damla sulama
+
+Düdüklü tencere parçaları: kapak, emniyet valfi, kapak contası, tencere sapı
+Tatilde yapılan geziler: tekne turu, şehir turu, at gezisi, köy gezisi
+Spor parkındaki araçlar: barfiks demiri, mekik sehpası, denge tahtası, step tahtası
+Giyside kullanılan yünler: merinos, alpaka, kaşmir, angora
+
+Alışveriş sonu işlemleri: ödeme, paketleme, fiş kesme, puan yükleme
+Süs bitkisi yaprak biçimleri: kalpsi, oval, iğnemsi, mızraksı
+Dinlenmek için oturulanlar: sedir, divan, puf, koltuk
+Deniz omurgasızlarına örnekler: denizanası, deniz yıldızı, ahtapot, denizkestanesi
+
+Soğanla akraba sebzeler: pırasa, sarımsak, arpacık soğan, frenk soğanı
+Kitap bölümleri: ön söz, dizin, içindekiler, kaynakça
+Tren penceresi manzaraları: ova, tarla, dere, yamaç
+Topuklu ayakkabı türleri: dolgu, makara, ince topuk, platform
+
+Koruyucu iş donanımı: baret, iş tulumu, iş eldiveni, çelik bot
+Meyve ile yapılan içecekler: komposto, hoşaf, limonata, vişne suyu
+Mutfak tezgâhı malzemeleri: granit, kuvars, mermer, laminat
+Kukla çeşitleri: el kuklası, ipli kukla, gölge kuklası, çubuk kukla
+
+Dolap içi düzenleyiciler: raf ayırıcı, askılık, bölmeli kutu, hurç
+Hava olayı uyarıları: fırtına, dolu, yoğun sis, toz taşınımı
+Örgüde ip çeşitleri: pamuk ip, penye ip, yün ip, akrilik ip
+Mutfak dışında su kapları: suluk, matara, bidon, damacana
+
+Mutfakta ısı verme yolları: haşlamak, buğulamak, kavurmak, mühürlemek
+Pantolon kesimleri: boru paça, dar paça, geniş paça, düz kesim
+Kırsal yapı malzemeleri: kerpiç, taş, kireç, saman
+Uçuş öncesi işlemler: biletleme, bagaj teslimi, belge kontrolü, biniş
+
+Doğa gezisi gözlemleri: ayak izi, tüy, kozalak, çatlak kaya
+Evde su ısıtıcıları: termosifon, şofben, kombi, su ısıtıcı
+Kahve yanı tatlıları: lokum, çikolata, badem ezmesi, kurabiye
+Top sporları gereçleri: pota, kale filesi, raket, top pompası
+
+Balık pişirme yöntemleri: buğulama, ızgara, fırınlama, tava
+Ayakta giyilen spor araçları: palet, paten, kayak, krampon
+Çiçekçide aranjman gereçleri: kurdele, vazo, çiçek süngeri, ambalaj
+Maaş bordrosu kalemleri: brüt ücret, net ücret, prim, kesinti
+
+Kurutulmuş baharatlar: sumak, kimyon, zerdeçal, kişniş
+Toz temizlik ürünleri: deterjan, karbonat, çamaşır sodası, oksijen tozu
+Kapı açma gereçleri: anahtar, kumanda, kart, şifre
+Su gezisi rotaları: boğaz, kanal, göl, nehir
+
+Yazın toplanan sebzeler: salatalık, patlıcan, biber, bamya
+Dükkân cephesi öğeleri: tabela, vitrin, kepenk, açık levhası
+Bilet yol seçenekleri: gidiş dönüş, tek yön, aktarmalı, aktarmasız
+Sınıf etkinlik gereçleri: boya kalemi, karton, makas, yapıştırıcı
+
+Vücutta dıştan görülenler: saç, deri, tırnak, kaş
+Kumaştaki doğal hammaddeler: keten, pamuk, yün, ipek
+Sulu tarım araçları: fıskiye, damla borusu, hortum, pompa
+Tiyatro sahnesi öğeleri: perde, dekor, kulis, spot ışığı
+
+Okul kıyafetleri: okul önlüğü, pileli etek, okul forması, diz çorabı
+Meyve saklama yolları: kurutma, dondurma, konserve, vakumlama
+Bitkinin toprak üstü kısımları: gövde, çiçek, dal, yaprak
+Bitki çayı çeşitleri: rezene çayı, ısırgan çayı, zencefil çayı, kuşburnu çayı
+
+Küçük market sepetindekiler: gazete, pil, mendil, sakız
+Hentbol oyun terimleri: pivot, kale çizgisi, kale atışı, hızlı hücum
+Kat planı öğeleri: giriş, koridor, oda, merdiven
+Kış sebzeleri: kereviz, karnabahar, brokoli, pırasa
+
+Gündelik mutfak kokuları: kızarmış ekmek, sıcak kek, taze kahve, limon kabuğu
+Kırlardaki arazi türleri: bağ, bahçe, mera, tarla
+Aile fotoğrafı saklama yolları: albüm, çerçeve, arşiv, yedek disk
+Fayans bakım gereçleri: derz fırçası, kireç çözücü, silecek, mikrofiber bez
+
+Taşınabilir içme kapları: termos, matara, suluk, karton bardak
+Ayakkabı çeşitleri: babet, mokasen, espadril, oxford
+Evde kullanılan saatler: duvar saati, masa saati, çalar saat, guguklu saat
+Okul dışı öğrenme yolları: kurs, seminer, atölye, özel ders
+
+Bahçede kuşlara sunulanlar: yemlik, suluk, yem topu, yuvalık
+Çamaşır sepeti çeşitleri: hasır, plastik, kumaş, metal
+El işi düğümleri: kör düğüm, ilmek, fiyonk, çift düğüm
+Mahallede ekmek alınan yerler: fırın, büfe, bakkal, market
+
+Mutfakta tat sıfatları: ekşi, acı, tuzlu, tatlı
+Evin su kullanılan yerleri: lavabo, evye, duş, küvet
+Zaman bildiren zarflar: şimdi, sonra, önce, bugün
+Kışın evde oynanan oyunlar: tombala, okey, iskambil, kelime oyunu
+
+Gölge veren ağaçlar: çınar, ıhlamur, söğüt, kestane
+Halı üstünde olabilen lekeler: çamur, çay, mürekkep, boya
+Havaalanı iş kolları: pilot, yer hostesi, kabin memuru, yer görevlisi
+Cam mutfak eşyaları: sürahi, kavanoz, çay bardağı, cam kâse
+
+Spor öncesi hareketler: esneme, hafif koşu, eklem çevirme, ip atlama
+Tatil köyü hizmetleri: oda servisi, açık büfe, animasyon, çocuk kulübü
+Tıraş gereçleri: jilet, tıraş fırçası, tıraş köpüğü, tıraş aynası
+Toplu taşıma kartları: tam kart, öğrenci kartı, abonman kartı, indirimli kart
+
+Uzunluk ölçüsü birimleri: kilometre, metre, santimetre, milimetre
+Kıra uygun ayakkabılar: yürüyüş botu, dağ botu, lastik çizme, iş botu
+Tezgâh üstü kahvaltı kapları: reçellik, bal kabı, zeytinlik, tereyağlık
+Bahçede köklenen dallar: gül, yasemin, asma, sardunya
+
+Kızıl kabuklu meyveler: nar, kırmızı elma, vişne, kızılcık
+Sessiz hobiler: kitap okuma, resim çizme, mozaik yapma, nakış
+Dolabı kokulandıranlar: lavanta kesesi, sedir bloğu, kokulu sabun, gül kesesi
+Servise giren araç bölümleri: motor, şanzıman, egzoz, aks
+
+Kâğıda iz bırakan kalemler: kurşun kalem, dolma kalem, jel kalem, keçeli kalem
+Sofrada kullanılan baharat kapları: tuzluk, biberlik, değirmen, baharat kabı
+Günlük yürüyüş ölçüleri: adım sayısı, mesafe, tempo, süre
+İlkbaharda çiçeklenen ağaçlar: badem, kiraz, kayısı, şeftali
+
+Otobüs içi parçalar: tutacak, dur düğmesi, koltuk, cam tavan
+Tahta silme eşyaları: tahta silgisi, bez, sünger, tahta spreyi
+Doğada görülen manzaralar: gün batımı, gökkuşağı, şelale, çağlayan
+Giysi yıkama işaretleri: elde yıkama, kuru temizleme, ütüleme, kurutma
+
+İş yeri yazışmaları: duyuru, e-posta, davet, rapor
+Ekmeğin bölümleri: kabuk, iç, kenar, uç
+Köy meydanı yapıları: muhtarlık, çeşme, kahvehane, otobüs durağı
+Çadır donanımı parçaları: çadır kazığı, gergi ipi, sineklik, çadır direği
+
+Beslenme öğünleri: kahvaltı, öğle yemeği, ara öğün, akşam yemeği
+Spor ayakkabısı bağlama biçimleri: çapraz bağ, düz bağ, çift düğüm, fiyonk
+Dinlenme etkinlikleri: müzik dinleme, meditasyon, kestirme, esneme
+Kırsal arazi biçimleri: yayla, yamaç, sırt, vadi
+
+Günlük giyilen etekler: pileli, çan, kalem etek, kot etek
+Yüzme stilleri: serbest, sırtüstü, kurbağalama, kelebek
+Uçak kabinindeki bölümler: kabin dolabı, koridor, kolçak, katlanır masa
+Sanatsal baskı kalıpları: linolyum, ahşap blok, bakır levha, taş
+
+Serinleme araçları: klima, vantilatör, el yelpazesi, tavan fanı
+Basit kuş tüyü renkleri: beyaz, siyah, gri, sarı
+Meyve suyunun özellikleri: posalı, süzülmüş, taze sıkılmış, konsantre
+Çorap çeşitleri: patik, soket, dizaltı, külotlu çorap
+
+Evde beslenen kuşlar: muhabbet kuşu, kanarya, sultan kuşu, zebra ispinozu
+Yazı araçları: tükenmez, dolma kalem, keçeli kalem, uçlu kalem
+Balıktan yapılan yemekler: balık çorbası, balık köftesi, balık güveç, balık pilaki
+Araçla ilgili belgeler: ehliyet, ruhsat, muayene raporu, poliçe
+
+Tarla kuşları: keklik, bıldırcın, tarla kuşu, üveyik
+Yemekli buluşmalar: kahvaltı, beş çayı, akşam yemeği, öğle yemeği
+Çantadaki küçük kaplar: gözlük kabı, sabun kutusu, ilaç kutusu, bozukluk kabı
+Bina dış cephe parçaları: sıva, kaplama, söve, denizlik
+
+Cumartesi alışveriş işleri: liste yapmak, ürün seçmek, fiyat sormak, ödeme yapmak
+Kamp eşyası çantaları: sırt çantası, kuru çanta, eşya torbası, bel çantası
+Dudak hareketleri: büzme, ıslık, öpücük, üfleme
+Yağışsız hava durumları: açık, az bulutlu, bulutlu, sisli
+
+Teras yeşillikleri: fesleğen, biberiye, ada çayı, nane
+Tırmanma donanımı: emniyet kemeri, karabina, tırmanış ipi, tırmanış kaskı
+Ofis ağında kullanılanlar: modem, yönlendirici, kablo, erişim noktası
+Çocuk masası gereçleri: boya defteri, pastel boya, suluboya, oyun hamuru
+
+Tuzlu kuruyemiş çeşitleri: tuzlu kaju, tuzlu fıstık, tuzlu badem, tuzlu leblebi
+Köyde ulaşım yolları: patika, köy yolu, toprak yol, tarla yolu
+Sağlık muayenesi aletleri: tansiyon aleti, termometre, stetoskop, oksimetre
+Perdede kullanılan parçalar: korniş, perde halkası, perde kancası, perde bağı
+
+Tavada yapılan hamur işleri: krep, pankek, gözleme, akıtma
+Evrak yazışması bölümleri: ek, imza, hitap, konu
+Tekne bölümleri: güverte, kamara, dümen, borda
+Saksı toprağı bileşenleri: torf, perlit, kompost, ponza
+
+Yüz ifadeleriyle anlaşılanlar: şaşkınlık, sevinç, üzüntü, tedirginlik
+Alışveriş bütçesi kavramları: birikim, harcama, cep harçlığı, tasarruf
+Kır çiçekleri: gelincik, papatya, kantaron, sığırkuyruğu
+Spor çorabı özellikleri: ter emici, dikişsiz, havlu tabanlı, kaymaz
+
+Geleneksel el işleri: kilim dokuma, çini, oya, ahşap oyma
+Tatlı çeşitleri: şekerpare, aşure, zerde, kabak tatlısı
+Otobüs terminali bölümleri: yazıhane, bekleme salonu, otobüs peronu, bilet bankosu
+Mutfak çekmecesi bölmeleri: kaşıklık, çatallık, bıçaklık, kepçelik
+
+Kırda küçük su birikintileri: gölcük, gölet, su çukuru, birikinti
+El bakımı işlemleri: el yıkama, tırnak kesimi, törpüleme, nemlendirme
+Salon bitkileri: deve tabanı, kauçuk, potos, paşa kılıcı
+Pastane ürünleri: ekler, magnolya, supangle, profiterol
+
+Bacağın diz çevresi: diz kapağı, baldır, kaval kemiği, uyluk
+Bavulun iç parçaları: file cep, iç astar, iç kayış, fermuarlı cep
+Kumaş yıkama sıvıları: yumuşatıcı, leke çıkarıcı, sıvı deterjan, çamaşır suyu
+Elektrik faturasındaki bilgiler: sayaç no, tüketim, dönem, ödenecek tutar
+
+Kışın gökyüzü: kurşuni bulut, açık mavi, soluk güneş, kar bulutu
+Fırında baharatlanan sebzeler: havuç, patates, kabak, pancar
+Kumaş tamir malzemeleri: iplik, yama, tela, toplu iğne
+Eve gelince söylenenler: ben geldim, merhaba, selam, iyi akşamlar
+
+Deniz tatili gezileri: koy turu, tekne gezisi, dalış, kıyı yürüyüşü
+Evde kullanılan bezler: kurulama bezi, toz bezi, yer bezi, cam bezi
+Yaprak döken ağaçlar: kavak, kayın, meşe, huş
+Peynir yapımında kullanılanlar: süt, peynir mayası, tuz, peynir bezi
+
+Düzenli iş takip araçları: ajanda, takvim, çizelge, görev listesi
+Yük taşıma araçları: kamyonet, tır, panelvan, kamyon
+Sıcak mutfak kapları: tava, tencere, sahan, güveç
+Sofrada ekşi tat verenler: sumak, limon, sirke, koruk
+
+Göz rahatsızlığı belirtileri: batma, kaşıntı, kızarıklık, sulanma
+Ağaç yaprak türleri: iğne yaprak, geniş yaprak, bileşik yaprak, loplu yaprak
+Şehir içi taşıtları: banliyö treni, bisiklet, servis aracı, halk otobüsü
+Üst giyim yaka aksesuarları: broş, rozet, yaka iğnesi, yaka kartı
+
+Tarak biçimleri: geniş dişli, ince dişli, saplı tarak, kuyruklu tarak
+Bahçede toprağı örtenler: malç, çim, yer örtücü, çakıl
+El emeği hediye seçenekleri: örgü atkı, bez çanta, el yapımı kart, çini tabak
+Spor yarışında ölçülenler: derece, puan, süre, mesafe
+
+Bireysel salon sporları: jimnastik, squash, pilates, halter
+Mahallede hizmet verenler: anahtarcı, berber, kunduracı, terzi
+Uzun ömürlü mutfak gıdaları: erişte, salça, pekmez, irmik
+Kuş tanıma ipuçları: kanat açıklığı, gaga biçimi, uçuş deseni, ötüş
+
+Çiftlikte iş hayvanları: öküz, katır, at, eşek
+Evde oturulan köşeler: pencere önü, cumba, balkon köşesi, şömine başı
+Ölçü kabı türleri: ölçü kaşığı, ölçek, ölçü bardağı, ölçü sürahisi
+Otel çıkış işlemleri: oda kontrolü, fatura alımı, anahtar iadesi, hesap kapama
+
+Arkadaşlık ifadeleri: dost, arkadaş, yoldaş, sırdaş
+Yolculukta duyulan sesler: tren düdüğü, fren sesi, motor sesi, teker sesi
+Fırınlanmış tatlılar: elmalı turta, sufle, kurabiye, kek
+Tül perde renkleri: ekru, kırık beyaz, krem, bej
+
+Üst kuşak akrabaları: anneanne, dede, babaanne, büyük dede
+Salata tabağındaki sebzeler: domates, biber, salatalık, soğan
+Topla yapılan hareketler: sektirme, yuvarlama, şut, pas
+Yürüyüşte yer yön bilgisi: kuzey, güney, doğu, batı
+
+Tavuk kümesi bölümleri: tünek, folluk, yemlik, suluk
+Eski giysiyi değerlendirme yolları: bağış, takas, onarım, yeniden satış
+Okul merasim malzemeleri: kürsü, hoparlör, mikrofon, çiçek demeti
+Çikolatalı pastane ürünleri: brownie, mozaik pasta, kakaolu ekler, kakaolu rulo
+
+Evde duvara takılanlar: raf, askılık, aplik, pano
+Elde taşınan çalışma araçları: not defteri, hesap makinesi, tablet, kalem
+Örümceğimsilere örnek canlılar: örümcek, kene, akrep, akar
+İçme sütü çeşitleri: laktozsuz, yarım yağlı, keçi sütü, pastörize
+
+Mobilyalı daire eşyaları: koltuk takımı, yemek masası, baza, gardırop
+Şehir dışında çıkan bahar otları: kuzu kulağı, ebegümeci, madımak, ısırgan
+Gıda etiketindeki bilgiler: son kullanma, üretim tarihi, parti numarası, saklama koşulu
+Köprüde bulunan bölümler: kemer, ayak, korkuluk, tabliye
+
+Duruş çalışması hareketleri: duvar oturuşu, köprü, plank, çene çekme
+Çorba koyulan kaplar: çorbalık, kâse, çorba kupası, çukur tabak
+Sınav araç gereçleri: soru kitapçığı, cevap kâğıdı, silgi, uçlu kalem
+Doğada gölge oluşturanlar: ağaç, kaya, çalı, bulut
+
+Bisiklette güvenlik aksesuarları: kask, reflektör, bisiklet zili, far
+Tatlı hamur içleri: haşhaş ezmesi, ceviz ezmesi, fındık ezmesi, elma harcı
+Evde suyun akışını kesenler: vana, musluk, lavabo tıpası, stop valf
+Bahçede ayrılan bölgeler: çiçeklik, çim alan, sebze yatağı, fide sırası
+
+Beyaz eşya ayarları: ön yıkama, hızlı dondurma, sıkma, eko mod
+Ekmek dilimleme araçları: dilimleme teli, ekmek bıçağı, tırtıklı bıçak, ekmek makası
+Köyde üretilen el sanatları: sepetçilik, keçecilik, dokumacılık, çömlekçilik
+Voleybolda oyuncu mevkileri: pasör, libero, smaçör, orta oyuncu
+
+Kentte yeşil alanlar: semt parkı, kent ormanı, koru, millet bahçesi
+Bahar güneşi giysileri: ince hırka, rüzgârlık, kot ceket, ince mont
+Seyahat sonrası işler: valiz boşaltma, çamaşır yıkama, fotoğraf seçme, anıları yazma
+Çiğ yenebilen kök sebzeler: havuç, kırmızı turp, kereviz, pancar
+
+Yelkenli tekne donanımı: direk, bumba, ıskota, ana yelken
+Muhallebiye kıvam verenler: pirinç unu, un, nişasta, irmik
+Yüzde çıkan kıllar: kirpik, kaş, bıyık, sakal
+Kütüphane işlemleri: ödünç alma, iade, süre uzatma, üye kaydı
+
+Oturma gereci türleri: tabure, sandalye, bank, puf
+Arıların nektar topladıkları: akasya, yonca, kestane, ayçiçeği
+Ders çalışma yöntemleri: özet çıkarma, test çözme, sesli tekrar, kartla tekrar
+Patates hazırlama işleri: soymak, dilimlemek, ezmek, rendelemek
+
+Salatalık turşusu malzemeleri: kornişon, sirke, sarımsak, kaya tuzu
+Yön bulma yardımcıları: pusula, yol haritası, kutup yıldızı, yol levhası
+El yazısında noktalama: virgül, nokta, ünlem, soru işareti
+Kedinin çıkardığı sesler: miyavlama, mırlama, tıslama, hırlama
+
+Banyoda bulunan sabit eşyalar: lavabo, klozet, küvet, duşakabin
+Güneşte kurutulan meyveler: incir, kayısı, üzüm, erik
+Masa tenisi gereçleri: raket, file, pinpon topu, oyun masası
+Köpeğin öğrendiği komutlar: otur, bekle, gel, yat
+
+Kuşların vücut bölümleri: gaga, kanat, kuyruk, pençe
+Kumaş kesme araçları: terzi makası, iplik makası, döner kesici, zikzak makas
+Çarşıdaki gıda dükkânları: kasap, balıkçı, manav, mandıra
+Boya öncesi duvar işleri: kazıma, zımparalama, macun çekme, astarlama
+
+Çamaşır makinesi bölümleri: tambur, kapak, deterjan gözü, filtre
+Küçük kaplarda pişen tatlılar: sufle, fırın sütlaç, krem karamel, krem brüle
+Kar üstündeki izler: pati izi, kızak izi, kayak izi, bot izi
+İş görüşmesi konuları: deneyim, beceri, eğitim, ücret
+
+Perde asma parçaları: dübel, ray, perde ruleti, stoper
+Hastane tanı birimleri: radyoloji, patoloji, nükleer tıp, laboratuvar
+Kırmızı sebze çeşitleri: kapya biber, kırmızı lahana, pancar, kırmızı turp
+Müzik topluluğu türleri: koro, orkestra, bando, dörtlü
+
+Kahvaltılık hamur işleri: pişi, kete, açma, peynirli börek
+Sıvı sabunluk parçaları: pompa, emiş borusu, başlık, hazne
+Bebek taşıma gereçleri: kanguru, portbebe, bebek arabası, taşıma şalı
+Tarlada su dağıtma yolları: damlama, yağmurlama, karık sulama, tava sulama
+
+Araba gövde parçaları: tampon, kaput, marşpiyel, çamurluk
+Sokak aydınlatma parçaları: direk, armatür, ampul, lamba kolu
+Yüzme öğrenme gereçleri: yüzme tahtası, yüzme simidi, kolluk, yüzme kemeri
+Oyuncak bebek giysileri: minik etek, minik kazak, minik elbise, minik pantolon
+
+Pazardan alınan taze otlar: tere, roka, nane, dereotu
+Meyve saklama yöntemleri: serin saklama, kurutma, dondurma, konserve
+Fotoğraf çekim açıları: üst açı, alt açı, göz hizası, kuş bakışı
+Araba camı donanımı: silecek, cam fıskiyesi, cam düğmesi, buz çözücü
+
+Ekmek hamuru malzemeleri: un, su, tuz, maya
+Köy evinin ek yapıları: ahır, samanlık, odunluk, kümes
+Yürüyüş ayakkabısı parçaları: tabanlık, bağcık, dil, topuk
+Yağmurun bıraktığı izler: ıslak asfalt, su birikintisi, camda damla, yer çamuru
+
+Mutfakta çırpılan karışımlar: krema, yumurta akı, kek harcı, omlet harcı
+Otomobilde görüş yardımcıları: yan ayna, dikiz aynası, geri kamera, sis farı
+Boncuk dizme gereçleri: misina, boncuk iğnesi, kapama klipsi, halka
+Çam ağacının parçaları: iğne yaprak, kozalak, gövde, dal
+
+Spor sahası çizgileri: orta çizgi, kenar çizgisi, dip çizgisi, servis çizgisi
+Fincan servis takımı: fincan, fincan tabağı, şekerlik, sütlük
+Deniz kıyısı yapıları: iskele, mendirek, fener, rıhtım
+Dolap düzenleme işleri: katlamak, asmak, ayırmak, istiflemek
+
+Kurabiye biçimleri: yıldız, kalp, hilal, halka
+Lastik yanağındaki bilgiler: ebat, hız sınıfı, yük endeksi, üretim haftası
+Turist elindeki belgeler: kent haritası, gezi broşürü, giriş bileti, tur programı
+Çalışma masası çekmecesindekiler: ataş, raptiye, zımba teli, silgi
+
+Cam silme gereçleri: cam bezi, silecek, cam spreyi, kova
+Karda yapılan etkinlikler: kızak kayma, kayak, kar topu oyunu, kardan kale
+Sabah kişisel bakım işleri: yüz yıkama, saç tarama, diş fırçalama, tıraş olma
+Taze fasulye çeşitleri: ayşekadın, sırık fasulye, çalı fasulye, boncuk fasulye
+
+Evdeki pilli cihazlar: el feneri, kumanda, duvar saati, kablosuz fare
+Domatesle yapılan yiyecekler: menemen, ketçap, salça, domates sosu
+Evdeki merdiven bölümleri: basamak, sahanlık, trabzan, alın tahtası
+Şehirde sanat mekânları: galeri, konser salonu, sinema, opera binası
+
+Yazlık hasır ürünler: hasır şapka, hasır sepet, plaj çantası, hasır terlik
+Şerit biçimli makarnalar: erişte, fettuccine, tagliatelle, pappardelle
+Evcil hayvan bakımı: yem vermek, su tazelemek, tüy taramak, kafes silmek
+Tren istasyonu donanımı: turnike, varış panosu, bekleme bankı, bilet gişesi
+
+Mutfakta kaşık ölçüleri: çay kaşığı, tatlı kaşığı, yemek kaşığı, servis kaşığı
+Bakırcılıkta yapılan işler: dövme, kalaylama, parlatma, desen işleme
+Spor karşılaşması hakemleri: başhakem, çizgi hakemi, masa hakemi, video hakemi
+Elbisenin kumaş bölümleri: kol, etek, yaka, manşet
+
+Bahçedeki su bitkileri: nilüfer, su sümbülü, su irisi, su mercimeği
+Pencere çevresi parçaları: pencere kasası, cam çıtası, pervaz, denizlik
+Telefon simgeleri: pil, çekim çubuğu, zil, uçak
+Fırında pişen etli yemekler: güveç, tepsi kebabı, fırın köfte, etli musakka
+
+Müzedeki yazılı bilgiler: sergi adı, eser etiketi, yapım yılı, salon planı
+Kahve kavurma dereceleri: açık, orta, koyu, çok koyu
+Kıyıda görülen tekneler: gezi teknesi, yat, yelkenli, balıkçı motoru
+Spor sonrası toparlanma: su içmek, dinlenmek, soğuma, esneme
+
+Fermuarlı eşya örnekleri: kalemlik, valiz, mont, uyku tulumu
+Mutfakta kullanılan yağlar: tereyağı, zeytinyağı, mısır özü yağı, susam yağı
+En yakın kan akrabaları: anne, baba, oğul, kız
+Kar küreme gereçleri: kar küreği, kar üfleyici, kar bıçağı, buz kazıyıcı
+
+Yazı hatası düzelticileri: silgi, şerit daksil, silgi kalemi, sıvı daksil
+Kahverengi renk tonları: sütlü kahve, kestane rengi, tarçın rengi, kızıl kahve
+Kedinin vücut bölümleri: bıyık, pati, kuyruk, pençe
+Çay demleme donanımı: çaydanlık, demlik, çay süzgeci, çay kaşığı
+
+Elektrik kesintisi ışıkları: el feneri, akülü lamba, mum, kamp feneri
+Çocuklara örülen giysiler: patik, hırka, bere, yelek
+Yazlık meyve örnekleri: çilek, şeftali, kavun, karpuz
+Köyde süt işleme: sağım, süzme, mayalama, çalkalama
+
+Sebze pazarında tartılanlar: patlıcan, kabak, pırasa, kereviz
+Saatin görünen parçaları: kadran, akrep, yelkovan, saniye kolu
+Kışa hazırlanan araç parçaları: akü, silecek, kış lastiği, ısıtma sistemi
+Havuz suyu donanımı: filtre, pompa, su jeti, dip süzgeci
+
+Tarlayı işleyen araçlar: pulluk, tırmık, çapa makinesi, kültivatör
+Mutfakta sıcak tutanlar: termos, ısıtma tablası, termal çanta, yemek termosu
+Otelde oda seçenekleri: tek kişilik, çift kişilik, aile odası, süit
+Okulda yapılan ölçmeler: yazılı sınav, sözlü sınav, kısa sınav, seviye testi
+
+Balığın vücut bölümleri: solungaç, yüzgeç, pul, kuyruk
+Çorba üstü ekleri: kuru nane, kruton, pul biber, kıyma sosu
+Bisiklet bagaj aksesuarları: arka sepet, bagaj lastiği, yan çanta, bagaj filesi
+Pencere açma biçimleri: yana açılır, yukarı sürülür, içe devrilir, dışa açılır
+
+Ağaç gövdelerinde görülenler: kabuk, budak, reçine, yosun
+Otel odası tekstili: çarşaf, nevresim, yastık kılıfı, yatak örtüsü
+Kurye teslimat bilgileri: adres, alıcı adı, takip kodu, teslim saati
+Müzikte hız terimleri: adagio, andante, allegro, presto
+
+Sokakta yön levhaları: çıkmaz sokak, tek yön, dönüş yasağı, zorunlu yön
+Buzdolabında saklanan sütlüler: yoğurt, kefir, labne, krema
+Çatıda bulunan parçalar: kiremit, mahya, saçak, baca
+Bahçeye ekilen çiçekler: petunya, kadife çiçeği, begonya, vapur dumanı
+
+Kaykayın ana parçaları: tahta, tekerlek, aks, rulman
+Çorbaya katılan tahıllar: pirinç, bulgur, dövme buğday, arpa
+El aleti anahtarları: alyan, lokma anahtarı, ayarlı anahtar, boru anahtarı
+Suda yüzen kuşlar: kaz, ördek, kuğu, sakarmeke
+
+Sıcaktan korunma yolları: gölgede durmak, su içmek, şapka takmak, ince giyinmek
+Çamaşırdaki leke türleri: mürekkep, çamur lekesi, yağ lekesi, çimen lekesi
+Bağcılıkta yapılan işler: asma budama, bağ bozumu, sürgün alma, asma bağlama
+Kırtasiyede satılan kâğıtlar: fon kartonu, el işi kâğıdı, karbon kâğıdı, yağlı kâğıt
+
+Kek kalıbı şekilleri: yuvarlak, kare, baton, halka
+Harita üzerinde yer şekilleri: dağ, ova, plato, vadi
+Saç bağlama aksesuarları: lastik toka, mandal toka, tel toka, saç bandı
+Kapalı otopark donanımı: bariyer, bilet makinesi, ücret panosu, doluluk ışığı
+
+Yüz bakım aşamaları: temizleme, durulama, kurulama, nemlendirme
+Okul bahçesinde oyunlar: saklambaç, körebe, seksek, yakartop
+Yol boyunca konaklama: kamp alanı, pansiyon, motel, konukevi
+Peynirli börek biçimleri: sigara böreği, gül böreği, muska böreği, rulo börek
+
+Plajda kiralanan eşyalar: şezlong, plaj şemsiyesi, deniz yatağı, kano
+Yer silme gereçleri: yer bezi, paspas, kova, çekçek
+Zeytinin işlenme biçimleri: çizik, kırma, sele, salamura
+Müzik notası işaretleri: diyez, bemol, natürel, es
+
+Tarla sınırı öğeleri: hendek, çit, sınır taşı, taş duvar
+Çay sofrası kapları: çay bardağı, çay tabağı, şekerlik, sütlük
+Muayenede kaydedilen ölçüler: nabız, tansiyon, ateş, boy
+Giysilerde kapama türleri: çıtçıt, fermuar, düğme, agraf
+
+Yapboza başlama adımları: kutu açma, parça ayırma, kenar dizme, renge ayırma
+Kozalaklı ağaç örnekleri: çam, ladin, köknar, sedir
+Evin girişindeki eşyalar: ayakkabılık, portmanto, kapı paspası, anahtarlık
+Arabanın sıvı bakımı: motor yağı, fren hidroliği, cam suyu, antifriz
+
+Atölye ölçme gereçleri: gönye, kumpas, su terazisi, şerit metre
+Sütlü içecek çeşitleri: ayran, kefir, kakaolu süt, muzlu süt
+Futbol topuyla hareketler: pas, şut, top sürme, top sektirme
+Tatil çantası belgeleri: pasaport, kimlik, uçuş bileti, otel kuponu
+
+Laboratuvar örnekleri: kan, idrar, tükürük, dışkı
+Hamur tatlısı baharatları: tarçın, mahlep, kakule, vanilya
+Dağda kullanılan donanım: yürüyüş sopası, kafa lambası, pusula, kamp ocağı
+Örgüde yaka biçimleri: balıkçı yaka, v yaka, kayık yaka, yuvarlak yaka
+
+İç gezegenler: Merkür, Venüs, Dünya, Mars
+Yaylı çalgılar: keman, viyola, çello, kontrbas
+Yoğurtlu soğuk mezeler: cacık, haydari, atom, yoğurtlu havuç
+Çemberin temel öğeleri: merkez, yarıçap, çap, kiriş
+
+Karadeniz kıyısındaki iller: Sinop, Samsun, Ordu, Trabzon
+Pencereyi örtenler: perde, stor, jaluzi, panjur
+Dönerek hareket etme: dönmek, fırıldanmak, burulmak, dolanmak
+Ep ile bitenler: cep, sebep, talep, akrep
+
+Kayaç örnekleri: granit, bazalt, mermer, andezit
+Geleneksel çocuk oyunları: seksek, körebe, saklambaç, istop
+Sarının farklı tonları: limon sarısı, bal sarısı, hardal sarısı, saman sarısı
+Zarf üstündeki bilgiler: alıcı, gönderici, adres, posta kodu
+
+Uzunluk ölçü birimleri: milimetre, santimetre, metre, kilometre
+Halk oyunu türleri: horon, zeybek, halay, karşılama
+Su sesi taklitleri: şırıl şırıl, şıp şıp, şarıl şarıl, şap şap
+Es ile bitenler: kafes, nefes, heves, ses
+
+Eski yazı yüzeyleri: papirüs, parşömen, kil tablet, taş levha
+Notaları değiştiren işaretler: bemol, diyez, natürel, çift diyez
+Yürüyüş biçimi fiilleri: adımlamak, aksamak, sekelemek, sendelemek
+Bir meyvenin bölümleri: çekirdek, sap, kabuk, meyve eti
+
+Satranç taşı adları: piyon, kale, fil, vezir
+Dantel işi gereçleri: tığ, mekik, dantel ipi, örnek şeması
+Tak ile bitenler: ortak, yatak, batak, kontak
+Salataya giren yeşillikler: marul, roka, tere, semizotu
+
+Boğaz kıyısındaki semtler: Bebek, Ortaköy, Kanlıca, Çengelköy
+Müzikte tempo terimleri: largo, adagio, andante, presto
+Kaygıya yakın duygular: endişe, tedirginlik, huzursuzluk, tasa
+Kâğıt kesme araçları: giyotin, makas, maket bıçağı, kretuar
+
+Temel geometrik cisimler: küre, silindir, prizma, koni
+Hamura sarılan içler: kıyma, lor, ıspanak, patates
+Baskıyla çoğaltılan yayınlar: gazete, dergi, kitap, broşür
+Kir ile başlayanlar: kiraz, kirpi, kirli, kiracı
+
+Basınç ölçü birimleri: bar, paskal, atmosfer, torr
+Sanatsal baskı teknikleri: gravür, litografi, linol baskı, ağaç baskı
+Kurutularak saklanan meyveler: incir, dut, üzüm, kayısı
+Gıcırdayabilen eşyalar: menteşe, parke, yaylı yatak, koltuk
+
+Marmara kıyısındaki iller: Tekirdağ, Yalova, Kocaeli, Bursa
+Tuşlu çalgı örnekleri: piyano, org, klavsen, akordeon
+Camın olası nitelikleri: saydam, parlak, pürüzsüz, kırılgan
+Giysi ölçüsü adları: bel çevresi, kol boyu, omuz eni, paça boyu
+
+Gökkuşağında görülen renkler: mor, sarı, yeşil, turuncu
+Bacakları olmadan sürünenler: yılan, solucan, sülük, sümüklüböcek
+Filmli fotoğrafçılık terimleri: negatif, karanlık oda, agrandizör, film banyosu
+Işık ile bitenler: alışık, barışık, karışık, yapışık
+
+Akdeniz kıyısındaki iller: Antalya, Mersin, Adana, Hatay
+İçecek koyulan kaplar: sürahi, şişe, matara, termos
+Sahne sanatları: tiyatro, bale, opera, pandomim
+Öz ile bitenler: göz, söz, köz, çöz
+
+Basit devre elemanları: pil, anahtar, direnç, ampul
+Kahvaltılık hamur işleri: açma, simit, poğaça, bazlama
+Sevinç bildiren ünlemler: yaşasın, oh, yuppi, oley
+Atölyede ölçme araçları: kumpas, mezura, açıölçer, su terazisi
+
+Türkiye'deki göl adları: Eğirdir, Salda, Beyşehir, Sapanca
+Klasik gitar parçaları: burgular, perdeler, eşik, ses deliği
+Kokulu mutfak baharatları: tarçın, karanfil, zencefil, kakule
+Enek ile bitenler: gelenek, görenek, seçenek, benek
+
+Suyun hâl değişimleri: donma, erime, yoğuşma, buharlaşma
+Sıra bildiren sayılar: birinci, dördüncü, yedinci, onuncu
+Düz dokuma yaygılar: kilim, cicim, sumak, zili
+İkinci hecesi mak: ırmak, çomak, tokmak, yumak
+
+Doğu Anadolu illeri: Erzurum, Kars, Ağrı, Ardahan
+Pastel renk adları: pudra pembesi, su yeşili, bebek mavisi, lila
+Uçuş hareketi fiilleri: süzülmek, havalanmak, pike yapmak, kanat çırpmak
+Dondurma sunum biçimleri: külahta, çubukta, kupta, kâsede
+
+Elektriksiz aydınlatma araçları: mum, kandil, meşale, gaz lambası
+Azerbaycan mutfağından yemekler: piti, düşbere, dovğa, kükü
+Toprak karışımına katılanlar: humus, kum, perlit, torf
+Akıl ile bitenler: akıl, çakıl, takıl, yakıl
+
+Ağaç gövdesinin katmanları: öz odun, diri odun, kambiyum, dış kabuk
+Ritim çalgısı örnekleri: bendir, kastanyet, marakas, tef
+Sevinci andıran duygular: coşku, neşe, kıvanç, mutluluk
+Türk usulü şerbetliler: revani, şambali, tulumba, kalburabastı
+
+Ege kıyısındaki yarımadalar: Datça, Bodrum, Çeşme, Karaburun
+Geleneksel oya türleri: firkete oyası, iğne oyası, mekik oyası, boncuk oyası
+Kesir yazımının parçaları: pay, payda, kesir çizgisi, tam kısım
+Tı ile biten yansımalar: hışırtı, gıcırtı, cızırtı, çatırtı
+
+Esneyebilen malzeme örnekleri: kauçuk, lateks, silikon, elastan
+Yeşil kabuklu meyveler: misket limonu, yeşil erik, avokado, yeşil elma
+Kitap bölümlerinin adları: giriş, ön söz, son söz, kaynakça
+Arak ile bitenler: tarak, kurarak, arayarak, sorarak
+
+Yolcu treninin parçaları: lokomotif, vagon, tampon, kuplör
+Temel dikiş türleri: teyel, sürfile, zikzak dikiş, baskı dikişi
+Bileğe takılanlar: bilezik, kol saati, bileklik, künye
+Kumda kalan izler: ayak izi, teker izi, pati izi, kuş izi
+
+Ege Denizi adaları: Sakız, Midilli, Bozcaada, Gökçeada
+Kahve demleme gereçleri: cezve, moka pot, filtre hunisi, presli demlik
+Sahne dekoru elemanları: fon, paravan, platform, boyalı pano
+İt ile bitenler: simit, kilit, çeşit, geçit
+
+Sıcaklık ölçüm ölçekleri: Celsius, Fahrenheit, Kelvin, Rankine
+Çömlek üretiminin adımları: yoğurmak, çarkta çekmek, sırlamak, fırınlamak
+Mobilyalık ağaçlar: ceviz, kestane, maun, abanoz
+Spor karşılaşması terimleri: rakip, skor, hakem, mola
+
+Sarı çiçek açanlar: nergis, ayçiçeği, karahindiba, sarı çiğdem
+Eski ses kayıt ortamları: plak, kaset, ses silindiri, manyetik bant
+Toprakla çalışılan aletler: çapa, kazma, kürek, tırmık
+Kesinlik bildiren sözler: elbette, tabii, kuşkusuz, kesinlikle
+
+Gök cismi türleri: yıldız, uydu, gezegen, asteroit
+Karnavalda giyilenler: kostüm, maske, pelerin, tüylü taç
+Ahşap birleştirme gereçleri: vida, çivi, dübel, tutkal
+Uç ile bitenler: avuç, havuç, sonuç, oruç
+
+Türkiye'ye kıyısı olan denizler: Karadeniz, Marmara, Ege, Akdeniz
+Bakır üflemeli çalgılar: trompet, trombon, tuba, korno
+Uzunca oval yiyecekler: yumurta, badem, hurma, zeytin
+Örgü işi malzemeleri: şiş, yumak, ilmek ayracı, sıra sayacı
+
+Yüzdeyle belirtilen oranlar: indirim, faiz, nem oranı, kâr marjı
+Sudan aşağıya yönelmek: dalmak, batmak, dibe inmek, suya gömülmek
+Fotoğraf çekim ayarları: diyafram, enstantane, ISO, beyaz dengesi
+Yünlü kış giysileri: kazak, bere, atkı, eldiven
+
+Çiçeğin üreme yapıları: başçık, sapçık, dişicik, yumurtalık
+Kırmızının farklı tonları: bordo, al, narçiçeği, vişneçürüğü
+Aşureye katılan meyveler: kuru üzüm, kuru incir, kuru kayısı, elma
+Kareli zeminde oynananlar: satranç, dama, amiral battı, sudoku
+
+Soy gaz örnekleri: helyum, neon, argon, kripton
+Okyanusların bazı adları: Atlas, Pasifik, Hint, Arktik
+Tekstil elyafı bitkileri: pamuk, keten, kenevir, jüt
+Özlem ifade edenler: hasret, sıla özlemi, nostalji, gurbet acısı
+
+Marmara Denizi adaları: Avşa, Paşalimanı, Ekinlik, Marmara
+Sıvı süzme gereçleri: süzgeç, kevgir, tülbent, filtre
+Dönerek çalışan parçalar: pervane, kasnak, değirmen taşı, volan
+Son hecesi lik: bileklik, şenlik, serinlik, evcilik
+
+Aritmetiğin dört işlemi: toplama, çıkarma, çarpma, bölme
+Mürekkeple yazma gereçleri: divit, hokka, kurutma kâğıdı, dolmakalem
+Açık renk örnekleri: fildişi, kırık beyaz, buz mavisi, uçuk pembe
+Soğanlı süs bitkileri: sümbül, lale, nergis, muscari
+
+İğne yapraklı ağaçlar: sedir, göknar, ardıç, karaçam
+Derili vurmalı çalgılar: davul, darbuka, kudüm, bendir
+Düğümlenebilen gereçler: halat, kordon, ip, sicim
+İkinci harfi ı: kılıf, tırnak, sırça, mısır
+
+Toprak altında yetişen sebzeler: pancar, turp, havuç, kereviz
+Sıvı hacim birimleri: litre, desilitre, mililitre, santilitre
+Hayvan adlı desenler: balıksırtı, kazayağı, leopar, zebra
+Aşağı yönlü hareketler: inmek, alçalmak, dibe vurmak, düşmek
+
+Akarsularla oluşan şekiller: menderes, delta, vadi, kanyon
+Kesici el aletleri: testere, balta, kıl testere, yan keski
+Duygu adları: hüzün, öfke, hayret, neşe
+Uz ile bitenler: buz, tuz, muz, omuz
+
+Eski haberleşme araçları: telgraf, teleks, faks, çağrı cihazı
+Pikniğe götürülenler: piknik sepeti, uçurtma, su matarası, piknik örtüsü
+Kırılabilen ev eşyaları: cam bardak, fincan, fayans, ayna
+Nota yazısındaki çizgiler: porte, ek çizgi, ölçü çizgisi, bitiş çizgisi
+
+Yer altında rastlanan oluşumlar: mağara, sarkıt, dikit, yer altı gölü
+Kalın sesli çalgılar: fagot, bas gitar, kontrbas, tuba
+Uzaklaşma bildiren fiiller: uzaklaşmak, kaçmak, çekilmek, ayrılmak
+Eski uzunluk birimleri: arşın, endaze, kulaç, fersah
+
+Kıbrıs adasındaki yerleşimler: Girne, Lefke, İskele, Güzelyurt
+Resimde derinlik ipuçları: örtüşme, perspektif, gölgeleme, boyut farkı
+Lezzet bildiren sıfatlar: acı, tuzlu, tatlı, ekşi
+Küçük metal bağlantılar: somun, rondela, perçin, kopilya
+
+Ayla ilgili görünümler: yeni ay, dolunay, ay tutulması, hilal
+Fırınlanmış tatlılar: fırın sütlaç, revani, şambali, kadayıf
+Eski yazı masasında: kalemlik, mühür, hokka, mürekkep
+Arım ile bitenler: yarım, tarım, onarım, tasarım
+
+İç Ege illeri: Uşak, Kütahya, Afyonkarahisar, Denizli
+Cam üfleme aşamaları: ısıtmak, üflemek, biçim vermek, tavlamak
+Tahtalı klasik oyunlar: dama, tavla, satranç, mangala
+Tek heceli yansımalar: şak, pat, çat, tak
+
+Hava ölçüm cihazları: termometre, barometre, higrometre, anemometre
+Türk müziği makamları: rast, hicaz, uşşak, nihavent
+Çantada kullanılan kapamalar: fermuar, çıtçıt, cırt cırt, toka
+Tek heceli renkler: ak, boz, kır, al
+
+Sayının basamak adları: birler, onlar, yüzler, binler
+Yöresel pilav örnekleri: firik pilavı, perde pilavı, hamsili pilav, Özbek pilavı
+Kayarak yapılan sporlar: paten, buz pateni, snowboard, kayak
+Ek ile bitenler: etek, petek, yedek, köstek
+
+Bitki kökü terimleri: yan kök, kazık kök, saçak kök, emici tüy
+Öğrencinin kalem kutusunda: silgi, kalemtıraş, kalem, ataş
+Tek renk olmayanlar: benekli, alacalı, ebruli, kırçıllı
+Sakinliğe yakın hâller: huzur, dinginlik, sükûnet, ferahlık
+
+Mercekli görme araçları: dürbün, teleskop, mikroskop, büyüteç
+Tahta üflemeli çalgılar: flüt, obua, klarnet, fagot
+Kumaş dokusu sıfatları: kadifemsi, ipeksi, tüylü, pürüzlü
+Suda yaşayan kabuklular: yengeç, karides, ıstakoz, kerevit
+
+İpek böceğinin gelişimi: yumurta, larva, pupa, kelebek
+Madeni para özellikleri: tırtık, yüz, değer, kabartma
+Peynir çeşitlerinin adları: mihaliç, çeçil, lor, çökelek
+Emek ile bitenler: emek, yemek, demek, denemek
+
+Gece göğünde görülenler: dolunay, yıldız, uydu, meteor
+Ayakkabının bazı parçaları: topuk, taban, saya, bağcık
+Geleneksel süsleme sanatları: ebru, tezhip, minyatür, çinicilik
+Göz ile başlayanlar: gözlem, gözcü, gözlük, gözaltı
+
+Mekanik saat parçaları: zemberek, dişli, akrep, yelkovan
+Topla oynanan sporlar: tenis, voleybol, futbol, golf
+Kitap ciltleme malzemeleri: mukavva, cilt bezi, sicim, kitap tutkalı
+Uykulu ses ve hâller: esneme, mırıltı, horultu, uyuklama
+
+Güneydoğu Anadolu illeri: Siirt, Batman, Şanlıurfa, Mardin
+Geometrik dönüşüm örnekleri: yansıma, öteleme, dönme, ölçekleme
+Kaynayan tencerede görülenler: fokurdama, köpürme, buhar çıkışı, taşma
+Yaz ile başlayanlar: yazlık, yazıcı, yazgı, yazılım
+
+Sindirim kanalı bölümleri: mide, yemek borusu, ince bağırsak, kalın bağırsak
+Geleneksel Türk tatlıları: helva, lokum, baklava, pişmaniye
+Kapaklı mutfak kapları: sefer tası, saklama kabı, kavanoz, erzak kutusu
+Eş ile bitenler: güneş, ateş, güreş, kardeş
+
+Işığın maddeyle etkileşimi: yansıma, kırılma, soğurulma, saçılma
+Baleden gelen terimler: pliye, arabesk, piruet, relevé
+Tornavida uç biçimleri: düz, yıldız, alyan, kare
+Bahar sebzeleri: bakla, enginar, bezelye, kuşkonmaz
+
+Tarımda tahıl örnekleri: buğday, arpa, çavdar, yulaf
+Çalar saatin ayarları: saat, dakika, alarm, erteleme
+Duygu gösteren sıfatlar: üzgün, şaşkın, neşeli, öfkeli
+İlk hecesi taş: taşkın, taşlık, taşçı, taşlı
+
+Türkiye'deki bazı körfezler: Edremit, İzmit, İzmir, Saros
+Geleneksel çorba adları: mercimek, tarhana, ezogelin, yayla
+İki basamaklı kareler: on altı, yirmi beş, otuz altı, kırk dokuz
+Üstü kapalı spor alanları: spor salonu, squash kortu, buz pisti, kapalı havuz
+
+Gezegenlerde gözlemlenen ayrıntılar: halka, krater, bulut kuşağı, kutup başlığı
+Dize sonu uyak türleri: yarım uyak, tam uyak, zengin uyak, tunç uyak
+Süt içeren içecekler: ayran, kefir, sütlü kahve, salep
+Aşındırarak düzleyen gereçler: zımpara, törpü, eğe, ponza
+
+Yağış türü örnekleri: yağmur, kar, dolu, sulu kar
+Mavinin farklı tonları: gök mavisi, gece mavisi, bebek mavisi, petrol mavisi
+İğne yapraklıların ürünleri: çam sakızı, kozalak, çam fıstığı, çam kerestesi
+Aç ile bitenler: saç, taç, amaç, yamaç
+
+Gövde kemiklerinden bazıları: kaburga, köprücük, kürek kemiği, omur
+İlk dört nota: do, re, mi, fa
+Saplı mutfak gereçleri: kepçe, çırpıcı, spatula, rende
+İç ferahlatan hisler: minnet, rahatlama, umut, güven
+
+Azerbaycan şehir adları: Bakü, Gence, Şeki, Lenkeran
+Kumaşı bezeme yöntemleri: kanaviçe, suzeni, aplike, nakış
+Üzerine oturulan eşyalar: tabure, bank, sandalye, minder
+Ava ile bitenler: hava, tava, dava, bedava
+
+Geometride açı türleri: dar açı, dik açı, geniş açı, tam açı
+Dengede kalma hareketleri: tutunmak, yaslanmak, ayak açmak, kol açmak
+Deri cinslerine örnekler: rugan, süet, nubuk, kösele
+Piknikte yere serilenler: örtü, kilim, hasır, battaniye
+
+Ormanda alçak bitkiler: çalı, eğrelti, yosun, ot
+Bulut türlerinin adları: kümülüs, stratus, sirüs, nimbostratus
+Yuvarlak ekmek çeşitleri: bazlama, gobit, yuvarlak pide, yuvarlak somun
+Nca ile bitenler: kanca, gonca, yonca, karınca
+
+Karadeniz mutfağından tatlar: kuymak, hamsili pilav, mısır ekmeği, Laz böreği
+Gemide yön bildirenler: sancak, iskele, baş, kıç
+Zaman ölçü birimleri: saniye, dakika, saat, hafta
+Boya işine hazırlık malzemeleri: astar, tiner, macun, kâğıt bant
+
+Kıyıda görülen şekiller: falez, kumsal, koy, burun
+Sesin ölçülebilen özellikleri: süre, frekans, genlik, şiddet
+Buzdolabı içi bölümler: raf, sebzelik, yumurtalık, dondurucu
+Üm ile bitenler: üzüm, bölüm, gülüm, çözüm
+
+Gözün bazı bölümleri: iris, retina, kornea, göz bebeği
+Kumaş desenlerinin adları: şal deseni, çizgili, kareli, puantiyeli
+Tabak çanak malzemeleri: seramik, cam, melamin, ahşap
+Şaşkınlık bildiren ünlemler: hayda, aa, vay, yok artık
+
+Motorsuz kişisel taşıtlar: bisiklet, ayaklı skuter, kaykay, paten
+Kokulu mutfak otları: nane, kekik, biberiye, fesleğen
+Nota yazısındaki işaretler: sus, bağ, anahtar, tekrar işareti
+Ün ile bitenler: gün, dün, ün, tütün
+
+Çözeltiyle ilgili kavramlar: çözücü, çözünen, derişim, doygunluk
+Seramik süsleme yöntemleri: kabartma, kazıma, boyama, sıraltı
+Bağlama ailesi çalgıları: cura, tambura, bağlama, divan sazı
+Hız azaltma eylemleri: frenlemek, yavaşlamak, duraklamak, durmak
+
+Karadeniz kıyı kasabaları: Amasra, İnebolu, Akçakoca, Gerze
+Günün farklı vakitleri: sabah, öğle, akşam, gece
+Geleneksel eşya taşıyıcıları: heybe, dağarcık, torba, bohça
+Ani gürültü adları: patlama, çatırtı, gümbürtü, kütürtü
+
+Gaz ve buz devleri: Jüpiter, Satürn, Uranüs, Neptün
+Grinin farklı tonları: kül grisi, füme, kurşuni, duman grisi
+Masa üstü aydınlatmaları: klipsli lamba, kollu lamba, abajur, okuma lambası
+Al ile bitenler: final, sinyal, kaval, masal
+
+Ötücü kuş örnekleri: bülbül, ardıç kuşu, kanarya, ispinoz
+Kâğıda görüntü basanlar: fotokopi, yazıcı, baskı makinesi, mühür
+Yemeklik baklagil örnekleri: nohut, mercimek, fasulye, börülce
+Yön değiştirme eylemleri: sapmak, kıvrılmak, dönmek, geri dönmek
+
+Su alınabilen yerler: pınar, kuyu, çeşme, sarnıç
+İçli hamur yemekleri: mantı, hinkal, gözleme, ravioli
+Camdan yapılan eşyalar: vazo, kavanoz, akvaryum, pencere
+El ile bitenler: tel, sel, yel, bel
+
+Tartı aracı çeşitleri: kantar, el terazisi, baskül, cep terazisi
+Renk veren maddeler: pigment, boya, mürekkep, toner
+Ses yayın donanımı: hoparlör, amfi, ekolayzır, ses mikseri
+Düşme hareketi fiilleri: düşmek, yuvarlanmak, devrilmek, yıkılmak
+
+Geminin su altı bölümleri: omurga, dümen, salma, pervane
+Soğuk sunulan tatlılar: dondurma, parfe, kup, sorbe
+Çokyüzlünün temel öğeleri: köşe, ayrıt, yan yüz, taban
+Çiz ile başlayanlar: çizgi, çizim, çizik, çizmek
+
+Basit makine örnekleri: kaldıraç, makara, eğik düzlem, kama
+Tulum çalgısının parçaları: deri torba, ağızlık, kamış, nav
+İstek azalmasını anlatanlar: isteksizlik, bıkkınlık, bezginlik, yılgınlık
+Ap ile bitenler: kitap, dolap, kap, çorap
+
+İç Anadolu'nun bazı gölleri: Tuz Gölü, Mogan, Eymir, Akşehir
+Yere serilen eşyalar: halı, yolluk, paspas, kilim
+Resim yapma malzemeleri: pastel, sulu boya, guaj, füzen
+Nç ile bitenler: sevinç, kıvanç, gülünç, ödünç
+
+Orta kulakla ilgili yapılar: çekiç, örs, üzengi, östaki borusu
+Bahar şenliği etkinlikleri: uçurtma, oyun, konser, gösteri
+Emici temizlik ürünleri: havlu, sünger, kâğıt havlu, temizlik bezi
+At ile bitenler: saat, sanat, rahat, kanat
+
+Bitkinin besin depoları: soğan, yumru, rizom, tohum
+Yön bildiren sözcükler: ileri, geri, sağa, sola
+Sarma ve paketleme malzemeleri: folyo, jelatin, kraft kâğıdı, balonlu naylon
+Dak ile bitenler: dudak, bardak, kundak, budak
+
+Yıldızların görünen renkleri: beyaz, mavi, sarı, kırmızı
+Bisikletin aktarma parçaları: pedal, zincir, ruble, aynakol
+Yağlı boya gereçleri: palet, tuval, şövale, fırça
+Uzunlamasına dilimlenenler: salatalık, kabak, patlıcan, pırasa
+
+Hava durumu ölçütleri: nem, sıcaklık, rüzgâr, basınç
+Sözlü müzik biçimleri: türkü, şarkı, ninni, ağıt
+Çay servisi gereçleri: çay tabağı, çay bardağı, çay kaşığı, çay süzgeci
+İl ile bitenler: pil, zil, fil, dil
+
+Dört kenarı olanlar: kare, dikdörtgen, yamuk, paralelkenar
+Kuşların tipik davranışları: ötmek, tünemek, gagalamak, kanatlanmak
+Sokakta satılan tatlılar: lokma, pamuk şeker, halka tatlı, macun
+İm ile bitenler: kim, çim, kilim, dilim
+
+Çay işlemenin aşamaları: soldurma, kıvırma, oksidasyon, kurutma
+Yeşilin farklı tonları: zümrüt yeşili, yosun yeşili, su yeşili, haki
+Parçayı sıkıştıran gereçler: mengene, kelepçe, mandal, kıskaç
+İki heceli rakamlar: iki, altı, yedi, dokuz
+
+Dalda görülen yapılar: yaprak, tomurcuk, sürgün, meyve
+Müzikle yapılan danslar: vals, tango, rumba, samba
+Kitap ayıracı çeşitleri: kurdele ayraç, köşe ayracı, metal ayraç, deri ayraç
+Yalnız düz çizgili harfler: A, E, K, Z
+
+Gece etkin olan hayvanlar: yarasa, baykuş, porsuk, kirpi
+İrmikle yapılan tatlılar: revani, irmik helvası, şambali, irmik tatlısı
+Taş işleme araçları: murç, tokmak, keski, raspa
+İkiz ünsüzlü sözcükler: belli, affetmek, hisse, dikkat
+
+Diş bölümlerinin adları: mine, dentin, pulpa, kök
+Açık havada yapılan sporlar: yelken, kayak, oryantiring, sörf
+Şenlik el işi atölyeleri: bez baskı, kukla yapımı, sepet örme, yüz boyama
+Aş ile bitenler: taş, kaş, yaş, telaş
+
+Dağcılıkta kullanılan gereçler: krampon, karabina, emniyet kemeri, kask
+Duvar boyası uygulayıcıları: rulo, fırça, sünger, püskürtücü
+Bulgurla yapılan yemekler: kısır, içli köfte, çiğ köfte, bulgur pilavı
+Us ile bitenler: pus, sus, kâbus, fanus
+
+Dört mevsimin adları: ilkbahar, yaz, sonbahar, kış
+Geleneksel üflemeli çalgılar: zurna, mey, kaval, sipsi
+Döşeme kaplama türleri: karo, parke, laminat, mozaik
+Yaklaşma bildiren fiiller: yanaşmak, yaklaşmak, sokulmak, yanına gelmek
+
+Yılın ilk ayları: Ocak, Şubat, Mart, Nisan
+Beşi geçmeyen sayılar: sıfır, bir, üç, beş
+Eski yazı gereçleri: kamış kalem, hokka, divit, yazı levhası
+Sıra beklerken hissedilenler: sabırsızlık, sıkıntı, merak, gerginlik
+
+Evlerin yalıtım malzemeleri: cam yünü, taş yünü, strafor, mantar levha
+Nota aralığı adları: ikili, üçlü, dörtlü, oktav
+Kuru baklagil yemekleri: kuru fasulye, nohut yemeği, bakla yemeği, börülce piyazı
+Başı gök olanlar: gökdelen, gökyüzü, gökkuşağı, göktaşı
+
+Kutlamada ortamı süsleyenler: balon, flamalar, fiyonk, konfetiler
+Kütle ölçü birimleri: gram, kilogram, miligram, ton
+Kâğıt tutturma araçları: zımba, ataş, dosya klipsi, raptiye
+Alın ile başlayanlar: alınlık, alıntı, alınmak, alıngan
+
+Türkiye'den yayla adları: Ayder, Anzer, Perşembe, Pokut
+Ağaçtan elde edilenler: kereste, odun, reçine, mantar kabuğu
+Plakçaların bazı parçaları: tabla, iğne, ton kolu, pikap kartuşu
+Art ile başlayanlar: artmak, artçı, artış, art arda
+
+Volkanik kayaç örnekleri: obsidyen, bazalt, andezit, pomza
+Gölge oyunu gereçleri: tasvir, perde, ışık, oynatma çubuğu
+Sütle yapılan tatlılar: keşkül, kazandibi, tavukgöğsü, muhallebi
+Yukarı hareket eylemleri: yükselmek, tırmanmak, çıkmak, havalanmak
+
+Dört yaygın açı değeri: sıfır derece, otuz derece, altmış derece, doksan derece
+Mutfağın ısıya dayanıklı kapları: güveç, cam tepsi, fırın kabı, ramekin
+Plajda rastlanan eşyalar: şemsiye, şezlong, plaj havlusu, plaj çantası
+Ök ile bitenler: kök, çök, sök, dök
+
+Telleri parmakla çekilenler: gitar, ud, arp, lavta
+Kırmızı meyve örnekleri: çilek, kızılcık, frenk üzümü, ahududu
+Fileli top sporları: voleybol, tenis, masa tenisi, padel
+Uykulu olma hâlleri: dalgınlık, uyuşukluk, mahmurluk, sersemlik
+
+Karadeniz'de avlanan balıklar: hamsi, palamut, istavrit, mezgit
+Metal kesme araçları: demir makası, spiral, sac makası, boru kesici
+Rüzgârla yayılan tohumlar: karahindiba, akçaağaç, kavak, dişbudak
+İlk hecesi gül: güllük, gülmek, güldan, gülüş
+
+Ahşap mutfak gereçleri: oklava, tahta kaşık, tuzluk, kesme tahtası
+Geometrik çizim gereçleri: pergel, gönye, açıölçer, cetvel
+Kış sebzelerinden yemekler: kapuska, pırasa dolması, kereviz yemeği, ıspanak yemeği
+Nç ile biten sözcükler: genç, direnç, utanç, inanç
+
+Dünya'nın ana katmanları: kabuk, manto, dış çekirdek, iç çekirdek
+Pazarda tartılan sebzeler: domates, patates, soğan, kabak
+Sergi ziyaretinde görülenler: ziyaretçi, eser etiketi, salon, duvar yazısı
+Üt ile bitenler: süt, küt, öğüt, söğüt
+
+Tren istasyonunda görülenler: peron, bekleme salonu, gişe, turnike
+Metal süsleme teknikleri: telkâri, kakma, kabartma, savat
+Sıcak içilen içecekler: çay, kahve, ıhlamur, salep
+Çember boyunca hareketler: fır dönmek, tur atmak, dolanmak, daire çizmek
+
+Alan ölçü birimleri: ar, dekar, hektar, metrekare
+Filmli fotoğrafçılık malzemeleri: film şeridi, film makarası, negatif, slayt
+Kurutulmuş meyve çeşitleri: kuru erik, kuru kayısı, kuru dut, kuru incir
+Or ile bitenler: kor, mor, zor, spor
+
+Su üstünde yüzen taşıtlar: yelkenli, tekne, sal, kano
+Taş yontma gereçleri: murç, tokmak, keski, raspalar
+Dokuma kumaş desenleri: ekose, balıksırtı, çizgili, puantiyeli
+Dört heceli yansıma ikilemeleri: şakır şakır, takır tukur, fısır fısır, hışır hışır
+
+Saksıda yetişen mutfak otları: fesleğen, biberiye, nane, maydanoz
+Metal vurmalı çalgılar: zil, gong, üçgen, çan
+Art arda ünlülüler: aile, şair, daire, saat
+Eğimli çatının parçaları: mahya, oluk, saçak, kiremit
+
+Hayvan ayağıyla ilgili yapılar: pençe, toynak, pati, tırnak
+Ses kaydı aşamaları: prova, kayıt, miks, mastering
+Kahverengiye çalan renkler: toprak rengi, tarçın rengi, ceviz rengi, sütlü kahve
+Rak ile bitenler: yaprak, toprak, çırak, bayrak
+
+Ayın bazı evreleri: yeni ay, ilk dördün, dolunay, son dördün
+Turşusu kurulan sebzeler: salatalık, lahana, biber, sarımsak
+Yola çizilen işaretler: yaya geçidi, yol çizgisi, yön oku, dur çizgisi
+Yumuşak doku sıfatları: ipeksi, pelüş, kadifemsi, pamuksu
+
+İçme suyu kapları: bardak, sürahi, matara, şişe
+İnsanın ses aralıkları: soprano, alto, tenor, bas
+Elektronik giriş birimleri: klavye, fare, mikrofon, tarayıcı
+İş ile bitenler: iş, diş, gidiş, fiş
+
+İstanbul'un Prens Adaları: Büyükada, Heybeliada, Burgazada, Kınalıada
+Yeşile çalan renkler: haki, zeytin yeşili, fıstık yeşili, mint yeşili
+Ambalaj kapama parçaları: vidalı kapak, mantar tıpa, çekme halkası, mandallı kapak
+Un ile bitenler: un, sun, oyun, sabun
+
+Ahşap yüzey işlemeleri: oyma, kakma, yakma, cilalama
+Dörtlü müzik toplulukları: yaylı dörtlü, nefesli dörtlü, caz dörtlüsü, vokal dörtlü
+Ana yemek öncesi sunulanlar: meze, salata, çorba, ara sıcak
+İlk hecesi yol: yolcu, yoldaş, yolluk, yolculuk
+
+Kışa özgü olaylar: tipi, don, buzlanma, kar fırtınası
+Alışverişte düzenlenen belgeler: fiş, makbuz, fatura, irsaliye
+Isı yalıtım malzemeleri: mantar, cam yünü, taş yünü, strafor
+Iz ile bitenler: kız, hız, ağız, yıldız
+
+Göçmen kuş örnekleri: leylek, kırlangıç, turna, yaban kazı
+Sahne ses ekipmanı: mikrofon, hoparlör, mikser, amplifikatör
+Bahçelik süs bitkileri: ortanca, petunya, sardunya, camgüzeli
+Şaşkınlık ünlemi örnekleri: aa, vay, hayda, aman
+
+Atomun temel öğeleri: proton, nötron, elektron, çekirdek
+Geleneksel sokak tatları: halka tatlı, kestane, lokma, simit
+El fenerinin parçaları: pil, düğme, reflektör, gövde
+Urt ile bitenler: yurt, kurt, yoğurt, Bayburt
+
+Çıkarma işleminde geçenler: eksilen, çıkan, fark, eksi
+Kır kahvesindeki eşyalar: tabure, tavla, çay tepsisi, şekerlik
+Bisiklet tekerinin parçaları: lastik, jant, sibop, jant teli
+Ağa ile bitenler: ağa, bağa, dağa, sağa
+
+Eski çağların gereçleri: taş alet, kil kap, kemik iğne, hasır sepet
+Halk şiiri biçimleri: mani, koşma, semai, varsağı
+Karda kayan araçlar: kar kızağı, kayak, kar tahtası, kar tüpü
+Koni biçimli nesneler: külah, huni, trafik konisi, konik çadır
+
+Süt ürünü hazırlama: mayalama, süzme, çalkalama, olgunlaştırma
+Dikiş makinesi parçaları: masura, makara, iğne, mekik
+Mutlulukla ilişkili duygular: kıvanç, sevinç, hoşnutluk, memnuniyet
+Açık havada yapılanlar: park gezisi, kuş gözlemi, doğa yürüyüşü, böcek sayımı
+
+Yön bulma araçları: pusula, harita, GPS, sekstant
+İskambil kâğıdı türleri: kupa, karo, sinek, maça
+Edebî metin türleri: masal, roman, öykü, şiir
+Ok ile bitenler: tok, çok, yok, ok
+
+Yaprak kenarı biçimleri: düz kenarlı, dişli kenarlı, dilimli, dalgalı
+Kıbrıs mutfağından lezzetler: hellim, şeftali kebabı, pilavuna, kolokas
+Saydam nesneler: pencere camı, şeffaf dosya, akvaryum, cam bardak
+Konuşma biçimleri: fısıldama, mırıldanma, seslenme, haykırma
+
+Nehirde kullanılan taşıtlar: vapur, kano, kayık, feribot
+Dolma çeşitleri: kabak dolması, midye dolması, biber dolması, soğan dolması
+Beyaz çiçekli bitkiler: yasemin, zambak, beyaz gül, manolya
+Asa ile bitenler: kasa, masa, yasa, asa
+
+Su döngüsünün süreçleri: terleme, buharlaşma, yağış, sızma
+Sahne kostümü malzemeleri: payet, tül, kadife, saten
+Zemine işaret koyanlar: tebeşir, renkli bant, çizgi boyası, işaret spreyi
+Sessizce ilerleme biçimleri: süzülmek, sokulmak, usulca yürümek, sessiz gitmek
+
+Mora çalan renkler: erguvan, leylak, eflatun, mürdüm
+Elle döndürülen aletler: tornavida, el matkabı, el mikseri, el değirmeni
+Karada sürünen canlılar: sümüklüböcek, yılan, solucan, tırtıl
+Er ile bitenler: ser, ver, yer, ter
+
+Bir bütüne oranlar: yarım, çeyrek, üçte bir, beşte bir
+Halk oyunu adımları: çapraz adım, topuk vurma, sekme, diz kırma
+Suda şişen gıdalar: nohut, pirinç, bulgur, kuru fasulye
+Giysideki kapama parçaları: düğme, çıtçıt, fermuar, kopça
+
+Duvara asılabilen ölçerler: saat, barometre, termometre, nemölçer
+Metal baskı teknikleri: asitle oyma, kuru kazı, gravür, mezzotint
+Yağda kızaran hamurlar: sigara böreği, çibörek, pişi, lokma
+Iç ile bitenler: kırlangıç, kılıç, başlangıç, dalgıç
+
+Sandalye destek parçaları: ayak desteği, kolçak, bel desteği, başlık
+Tane ezen gereçler: değirmen, havan, dibek, tokmak
+Dairesel yolu izlemek: tur atmak, dolanmak, dolaşmak, çember çizmek
+Man ile bitenler: liman, saman, orman, zaman
+
+Elde kullanılan delme araçları: biz, el burgusu, delgeç, matkap
+Duyguların bedensel dışavurumu: kahkaha, gözyaşı, iç çekiş, çığlık
+Bağlamanın bazı parçaları: tekne, göğüs, sap, eşik
+Ark ile bitenler: park, fark, çark, ark
+
+Ahşabı korumak için sürülenler: yağ, vernik, cila, balmumu
+Şenlikteki sahne etkinlikleri: tiyatro, kukla oyunu, şiir dinletisi, koro
+Renk veren çiçekler: safran, kadife çiçeği, ebegümeci, gelincik
+Uç ile biten sözcükler: uç, suç, avuç, pabuç
+
+Türkiye'deki büyük akarsular: Kızılırmak, Yeşilırmak, Sakarya, Gediz
+Boya kalemi türleri: pastel boya, mum boya, kuru boya, keçeli boya
+Hareket edebilen oyuncaklar: topaç, yoyo, oyuncak tren, kurmalı araba
+Doku belirten sözcükler: yumuşak, pürüzlü, kaygan, tüylü
+
+Toprak türü örnekleri: killi, kumlu, tınlı, humuslu
+Türk halk müziği biçimleri: bozlak, uzun hava, türkü, deyiş
+Zeytinyağlı sebze yemekleri: yaprak sarma, imam bayıldı, taze fasulye, barbunya
+Eğen ile bitenler: beğen, leğen, değen, eğen
+
+Doğal dokuma lifleri: keten, ipek, yün, pamuk
+Triatlonla ilgili terimler: yüzme, bisiklet, koşu, geçiş alanı
+Okulda kullanılan yazı yüzeyleri: kara tahta, beyaz tahta, defter, pano
+Met ile bitenler: demet, zahmet, hizmet, kıymet
+
+Bir yıldan kısa süreler: ay, hafta, gün, saat
+Açık artırma terimleri: lot, açılış fiyatı, teklif, satış bedeli
+Masa lambasının parçaları: abajur başlığı, duy, kablo, fiş
+Patatesi pişirme yöntemleri: kızartma, haşlama, fırınlama, közleme
+
+Kare sayı örnekleri: dört, dokuz, on altı, yirmi beş
+Kolyeye dizilebilenler: boncuk, inci, akik, mercan
+Tablo asma gereçleri: askı teli, çivi, kanca, dübel
+Belirsizlik bildiren sözler: belki, galiba, sanırım, herhâlde
+
+Eski ev eşyaları: leğen, ibrik, güğüm, maşrapa
+Matbaacılıkta kullanılan araçlar: baskı kalıbı, dizgi kasası, rotatif, harf kalıbı
+Müzikte ses aralıkları: oktav, beşli, dörtlü, üçlü
+Em ile bitenler: nem, yem, dem, hem
+
+Temel tat örnekleri: ekşi, acı, tuzlu, umami
+Güneydoğu Anadolu'daki iller: Diyarbakır, Gaziantep, Adıyaman, Kilis
+Kapının metal parçaları: sürgü, kilit, kol, menteşe
+İlk hecesi kar: karga, kartal, karpuz, karınca
+
+Dört kenarlı eşyalar: kitap, telefon, bilet, havlu
+Akustikle ilgili kavramlar: yankı, çınlama, yalıtım, soğurma
+Suyla yapılan temizlik: durulama, yıkama, silme, ovma
+Şan ile bitenler: nişan, şan, tavşan, konuşan
+
+Salkımla hasat edilenler: üzüm, frenk üzümü, çeri domates, mürver
+Yüzey işleme yöntemleri: cilalama, parlatma, zımparalama, kaplama
+Müzede sergileme araçları: vitrin, kaide, çerçeve, sergi panosu
+Olu ile bitenler: dolu, kolu, yolu, solu
+
+Paket hazırlarken yapılanlar: saymak, istiflemek, hizalamak, bağlamak
+Ses kutulu telli çalgılar: gitar, ud, keman, kanun
+Kaynatılarak koyulaşan gıdalar: reçel, salça, pekmez, marmelat
+Uş ile bitenler: kuş, duş, yokuş, duruş
+
+Marmara'dan ilçe adları: İznik, Geyve, Şarköy, Lapseki
+Soluk pastel renkler: uçuk pembe, lavanta, açık bej, su yeşili
+Marangozun sabitleme gereçleri: işkence, mengene, kıskaç, kelepçe
+Bulunulan yerden çıkmak: fırlamak, sıvışmak, sıyrılmak, dışarı çıkmak
+
+Denizciliğin seyir işaretleri: fener, şamandıra, sis düdüğü, kanal işareti
+Kaşıkla yenebilen tatlılar: keşkül, sütlaç, muhallebi, dondurma
+Müzik prova gereçleri: mikrofon ayağı, amfi, nota sehpası, ses mikseri
+Ay ile bitenler: çay, yay, tay, ray
+
+Kukla oynatma türleri: el kuklası, parmak kuklası, ipli kukla, çubuklu kukla
+Dikiş kutusunda bulunanlar: yüksük, mezura, toplu iğne, iplik
+İsteksiz hâl adları: üşengeçlik, rehavet, miskinlik, hantallık
+Ayın yüzeyinde görülenler: krater, dağ, ova, yarık
+
+Dikdörtgen prizmaya benzeyenler: silgi, kibrit kutusu, tuğla, paket süt
+Pencere açma parçaları: pencere kolu, menteşe, mandal, sürgü
+Kış meyvesi örnekleri: ayva, mandalina, greyfurt, portakal
+İr ile bitenler: kir, bir, pir, emir
+
+Saat okuma ifadeleri: çeyrek geçe, buçuk, çeyrek kala, tam saat
+Çeyiz bohçasına konanlar: yazma, yemeni, havlu, patik
+Zeminde kullanılan taşlar: andezit, bazalt, granit, traverten
+Suyun hareket fiilleri: akmak, damlamak, sızmak, çağlamak
+
+Stadyumda görülenler: tribün, saha, skor tabelası, bilet gişesi
+Eski yazılı kayıt biçimleri: taş yazıt, papirüs tomarı, kil tablet, parşömen
+Maydanozgillere ait otlar: dereotu, kişniş, maydanoz, rezene
+Imcı ile bitenler: yapımcı, yayımcı, bakımcı, takımcı
+
+Yüzdeyle anlatılan oranlar: indirim, nem oranı, başarı oranı, yağ oranı
+Çizimde çizgi biçimleri: düz çizgi, eğri çizgi, kırık çizgi, dalgalı çizgi
+Kıymalı yemek adları: köfte, kıymalı pide, kıymalı börek, kıymalı mantı
+Dil ile başlayanlar: dilim, dilbilim, dilenci, dilek
+
+Suyu geçirmeyen malzemeler: lastik, mumlu bez, vinil, plastik
+Bahçenin yapısal öğeleri: çardak, duvar, çit, taş yol
+İple bağlanabilen şekiller: fiyonk, ilmek, düğüm, halka
+Ev ile başlayanlar: evli, evsiz, evcil, evrak
+
+Işık yayan kaynaklar: Güneş, ampul, mum, ateş böceği
+Optikle ilgili aygıtlar: mikroskop, periskop, teleskop, dürbün
+Kurabiye aroması verenler: tarçın, zencefil, vanilya, karanfil
+En ile bitenler: sen, ben, ten, tren
+
+Toprakta yaşayan hayvanlar: köstebek, kör fare, karınca, solucan
+Tuzlu fırın ürünleri: galeta, kraker, simit, tuzlu kurabiye
+Orkestranın yaptığı çalışmalar: akort, prova, deşifre, dinleti
+Yavaş ilerleme biçimleri: ağır yürümek, tıpış tıpış, ağır aksak, adım adım
+
+Mutfaktaki pişiriciler: ocak, fırın, ızgara, tost makinesi
+Ebru sanatının gereçleri: kitre, tekne, öd, biz
+Küçük toplu oyunlar: masa tenisi, golf, squash, bilardo
+Es ile biten sözcükler: fes, pes, stres, ekspres
+
+Bina yönlendirme yazıları: çıkış, giriş, danışma, asansör
+Kabuklu kuru yemişler: fındık, ceviz, badem, Antep fıstığı
+Atölye eşya düzenleyicileri: takım dolabı, raf, takım çantası, alet panosu
+Kıyaslamayla doğan duygular: kıskançlık, haset, imrenme, gıpta
+
+Dalga sörfü gereçleri: sörf tahtası, ayak bağı, dalış giysisi, sörf mumu
+Konserde duyulan çalgılar: arp, çello, trompet, piyano
+Elekten elenen malzemeler: un, irmik, pudra şekeri, kakao
+Şik ile bitenler: beşik, eşik, bitişik, değişik
+
+Doğanın yinelenen döngüleri: su döngüsü, kayaç döngüsü, azot döngüsü, karbon döngüsü
+Kültür şenliği etkinlikleri: halk dansı, gölge oyunu, ürün sergisi, şiir dinletisi
+Erzak saklama kapları: kavanoz, erzak kutusu, saklama kabı, yağ tenekesi
+Çak ile bitenler: alçak, kaçak, bıçak, uçak
+
+Simetrinin temel kavramları: eksen, eş parça, yansıma, ayna görüntüsü
+Bağlama akort düzenleri: bağlama düzeni, bozuk düzen, misket düzeni, müstezat
+Tatlılara konan kokular: vanilya, kakule, mahlep, tarçın
+Bir araya gelme: toplanmak, kümelenmek, birikmek, yığılmak
+
+Pirinçle hazırlanan yemekler: sütlaç, yaprak sarma, zerde, pilav
+Yerinde yapılan hareketler: esnemek, gerinmek, eğilmek, doğrulmak
+Dolmakalem gövde parçaları: kapak, uç, hazne, tutma yeri
+Ot ile bitenler: ot, not, kot, bot
+
+Zeybek giysisi öğeleri: cepken, şalvar, kuşak, çizme
+Çizim ölçeği kavramları: büyütme, küçültme, gerçek boyut, oranlama
+Üstünde diş olan araçlar: testere, tarak, tırmık, rende
+Üp ile bitenler: küp, tüp, öpüp, büyütüp
+
+Kuş tüyü türleri: kanat tüyü, kuyruk tüyü, hav tüyü, örtü tüyü
+Eski okul yazı gereçleri: yazı levhası, taş kalem, hokka, kamış kalem
+Acımsı mutfak yeşilleri: roka, radika, hindiba, tere
+Am ile bitenler: selam, tamam, salam, meram
+
+Taşla oynanan oyunlar: beştaş, dokuztaş, üçtaş, mangala
+Açık hava kutlaması sesleri: alkış, ıslık, tezahürat, kahkaha
+Malzemelerin fiziksel özellikleri: sertlik, esneklik, yoğunluk, dayanıklılık
+İlk hecesi bel: bellek, belli, belge, belde
+
+Mutfakta hazırlık fiilleri: yoğurmak, karıştırmak, rendelemek, süzmek
+Saatten küçük süreler: yarım saat, çeyrek saat, dakika, saniye
+Önü açık ayakkabılar: sandalet, terlik, parmak arası, plaj terliği
+Eden ile bitenler: beden, neden, etmeden, gitmeden
+
+Şenliklere ad veren ürünler: kiraz, portakal, lale, üzüm
+Telli çalgı parçaları: burgular, köprü, tel, kuyruk
+Resim yüzeyini hazırlayanlar: astar, macun, zımpara, spatula
+Yokuş yukarı hareketler: tırmanış, yükseliş, çıkış, yokuş çıkma
+
+Silikon mutfak eşyaları: pişirme matı, buz kalıbı, kek kalıbı, spatula
+Peynir çeşitlerinin adları: Abaza peyniri, tulum, kaşar, dil peyniri
+Yağmurda kullanılan eşyalar: şemsiye, yağmurluk, çizme, yağmur kılıfı
+Or ile biten sözcükler: motor, dekor, doktor, rekor
+
+Okyanus tabanı şekilleri: sırt, hendek, deniz dağı, derin ova
+Gösteri ilanı bilgileri: tarih, yer, saat, bilet bedeli
+Oyun parkındaki donatılar: tahterevalli, kaydırak, salıncak, tırmanma ağı
+Üz ile bitenler: yüz, düz, güz, üz
+
+Donmuş su biçimleri: kırağı, buz, kar, dolu
+Denizcilikte çalışan kişiler: kaptan, çarkçı, lostromo, miço
+Geometrik süsleme desenleri: baklava dilimi, zikzak, sarmal, dama deseni
+Kor ile başlayanlar: korku, korsan, kordon, koridor
+
+Bitkisel boya kaynakları: kına, soğan kabuğu, ceviz kabuğu, kökboya
+Karşı ağırlık kullanan düzenekler: vinç, asansör, baskül, açılır köprü
+Sokak müziği çalgıları: mızıka, akordeon, gitar, darbuka
+Ert ile bitenler: dert, sert, mert, fert
+
+Türkiye'nin güney sınır illeri: Hatay, Kilis, Mardin, Şırnak
+Ahşabı düzleyen gereçler: rende, sistire, zımpara, eğe
+Pişmiş topraktan eşyalar: testi, güveç, küp, saksı
+Yan ile başlayanlar: yansıma, yandaş, yancık, yanal
+
+Yüzme stillerinin adları: kurbağalama, kelebek, serbest, sırtüstü
+Baharat olarak tohumlar: hardal, kimyon, rezene, kişniş
+Ayakkabı bakım eşyaları: ayakkabı mumu, cila fırçası, çekecek, kalıp
+İlk hecesi kıl: kılçık, kıldan, kılmak, kılcal
+
+İri deniz memelileri: balina, mors, fok, denizineği
+Tuşlu eski araçlar: daktilo, tuşlu telefon, hesap makinesi, yazar kasa
+Geleneksel pişirme ocakları: tandır, taş fırın, odun fırını, kuzine
+Elik ile bitenler: çelik, delik, üyelik, senelik
+
+Toprağı koruma yöntemleri: teraslama, malçlama, ağaçlandırma, ekim nöbeti
+Vücuttaki eklem yerleri: dirsek, bilek, diz, omuz
+Keskin tiz sesler: ıslık, zil sesi, çığlık, siren
+Küçük fırın hamur işleri: açma, simit, poğaça, çörek
+
+Dönen oyuncak örnekleri: topaç, fırıldak, yoyo, rüzgâr gülü
+Kristalli mutfak maddeleri: tuz, şeker, limon tuzu, karbonat
+Kırtasiye için yapıştırıcılar: tutkal, şerit bant, sıvı zamk, yapışkan hamur
+Bahar meyvesi örnekleri: erik, çilek, yenidünya, çağla
+
+Ege mutfağının otları: şevketibostan, radika, cibez, arapsaçı
+Küçük küresel nesneler: misket, pinpon topu, boncuk, tenis topu
+Notaların zaman değerleri: birlik, ikilik, dörtlük, sekizlik
+Tü ile bitenler: örtü, ütü, kötü, dürtü
+
+Açık havada ölçülenler: rüzgâr hızı, yağış miktarı, hava basıncı, sıcaklık
+Cam kavanozda saklananlar: turşu, reçel, salça, pekmez
+Müzede çalışan kişiler: küratör, rehber, restoratör, konservatör
+İnç ile bitenler: pirinç, sevinç, bilinç, linç
+
+Kâğıdın günlük türleri: karton, kraft, kuşe, pelür
+Zıplama hareketi fiilleri: zıplamak, hoplamak, sıçramak, sekmek
+Oyuncu seçimi yapılan sanatlar: tiyatro, sinema, bale, opera
+İlk hecesi böl: bölge, bölme, bölüm, bölmek
+
+Cetvelle çizilebilenler: doğru, ışın, doğru parçası, kırık çizgi
+Serin tutan kaplar: termos, buzluk, soğutucu çanta, buz kovası
+Karagöz oyunu tipleri: Karagöz, Hacivat, Çelebi, Beberuhi
+Gece aydınlatma araçları: gece lambası, el feneri, aplik, ışıldak
+
+Geleneksel kış içecekleri: boza, salep, ıhlamur, kuşburnu çayı
+Halk müziğinde vurmalılar: tef, kaşık, davul, darbuka
+Yüzme gereçleri: deniz gözlüğü, palet, şnorkel, yüzücü bonesi
+Uk ile bitenler: oluk, soluk, tavuk, kabuk
+
+Atletizmde atlama dalları: uzun atlama, yüksek atlama, sırıkla atlama, üç adım atlama
+Tamirden kalan artıklar: moloz, talaş, kırpıntı, kırık cam
+Ol ile bitenler: yol, kol, sol, bol
+Kat kat hamur işleri: milföy, baklava, su böreği, katmer
+
+Tarihî Yarımada semtleri: Balat, Fener, Cibali, Kumkapı
+Gündelik takılar: küpe, kolye, bileklik, alyans
+Dilimlenerek sunulan tatlar: kek, börek, karpuz, peynir
+Un ile başlayanlar: unluk, unsuz, uncu, unutkan
+
+Bitkilerde eşeysiz çoğalma yolları: çelik, aşı, daldırma, ayırma
+Kâğıt asma gereçleri: mıknatıs, raptiye, mandal, askı klipsi
+Burukluğu çağrıştıran duygular: hüzün, özlem, keder, melankoli
+Sür ile başlayanlar: sürgün, sürme, sürdürmek, sürmek
+
+Merkezli şekil örnekleri: daire, çember, elips, küre
+Doğal taş örnekleri: traverten, kayrak, granit, kireç taşı
+Eski ev temizliği gereçleri: çalı süpürgesi, tokmak, sabun, leğen
+Kemençe ile çalınabilenler: horon havası, türkü, ezgi, oyun havası
+
+İnşaat harcı malzemeleri: kireç, kum, su, çimento
+Dış giyim örnekleri: yelek, hırka, mont, ceket
+Tahta oyuncak örnekleri: blok, topaç, yapboz, kukla
+Örgüde ölçülenler: sıra, ilmek, en, boy
+
+Fosilde korunabilen yapılar: yaprak izi, kabuk izi, diş, kemik
+Kahvaltı sunum gereçleri: yumurtalık, reçellik, peynir bıçağı, ekmek sepeti
+Yardımlaşmayı anlatan fiiller: desteklemek, paylaşmak, bağışlamak, el uzatmak
+Beş harfli aylar: nisan, mayıs, eylül, kasım
+
+Kentin yeşil alanları: park, koru, kent ormanı, botanik parkı
+Uçuşa ait sözcükler: kalkış, iniş, kanat, pist
+Ahşap koruyucular: vernik, balmumu, cila, bezir yağı
+Kaş ile başlayanlar: kaşık, kaşmir, kaşar, kaşımak
+
+Bakırdan yapılabilen kaplar: cezve, sahan, güğüm, tas
+İnsan bedeninin çıkardığı sesler: hapşırık, öksürük, hıçkırık, horultu
+Denklemin bazı öğeleri: bilinmeyen, katsayı, sabit terim, eşitlik
+Geometrik çokgen köşeleri: üç köşe, dört köşe, beş köşe, altı köşe
+
+Elektriği iyi ileten metaller: bakır, gümüş, altın, alüminyum
+Orman patikasında rastlananlar: kozalak, kuru dal, çürük kütük, ağaç kökü
+Geçmişin iletişim eşyaları: zarf, pul, kartpostal, mektup
+Şen ile başlayanlar: şenlik, şenlenmek, şenlendirmek, şenlikli
+
+Piknik alanı donatıları: çardak, masa, bank, çöp kutusu
+Tariflerde küçük ölçüler: bir damla, bir tutam, çay kaşığı, tatlı kaşığı
+Hızlı kaçışı anlatanlar: sıvışmak, tüymek, topuklamak, kaçmak
+On ile başlayanlar: onay, onarım, onur, ondalık
+
+Türkiye'nin volkanik dağları: Erciyes, Hasan Dağı, Nemrut, Tendürek
+Sanat eserini taşıyanlar: kaide, şövale, askı teli, çerçeve
+Kuş tüyü doldurulanlar: yastık, yorgan, mont, uyku tulumu
+Güm diye başlayanlar: gümüş, gümrük, gümbürtü, gümlemek
+
+Müzikte duraklama işaretleri: birlik sus, ikilik sus, dörtlük sus, sekizlik sus
+Tohumla yetişen çiçekler: kadife çiçeği, petunya, aslanağzı, zinya
+Toprağı delecek aletler: kazma, burgu, çapa, toprak sondası
+Viraj hareketi fiilleri: sapmak, dönmek, yönelmek, manevra yapmak
+
+İnce levha malzemeleri: kontrplak, mukavva, sac, pleksi
+Kahve fincanı parçaları: kulp, taban, ağız, gövde
+Gösteri sırasındaki sesler: yuhalama, alkış, ıslık, kahkaha
+Zihinde canlandırma fiilleri: hatırlamak, anımsamak, düşlemek, tasarlamak
+
+Sayımda kullanılan kümeler: çift, düzine, deste, takım
+Cam süsleme yöntemleri: boyama, gravür, kumlama, füzyon
+Doğu Anadolu'nun gölleri: Van Gölü, Hazar Gölü, Çıldır Gölü, Erçek Gölü
+Yüz ile başlayanlar: yüzgeç, yüzük, yüzbaşı, yüzey
+
+Yazlık konser mekânları: amfitiyatro, açık sahne, kent meydanı, kır bahçesi
+Ölçüye ilişkin mutfak sözleri: silme, tepeleme, bir tutam, yarım kepçe
+Sapıyla tutulan aletler: çekiç, tornavida, pense, testere
+Düz ile başlayanlar: düzlem, düzey, düzlük, düzgün
+
+Kayak pistinde görülenler: kayakçı, telesiyej, teleski, kar makinesi
+Islanınca kayganlaşabilenler: fayans, mermer, parke, cilalı taş
+Beğeni bildiren sözler: şahane, harika, nefis, enfes
+İt ile başlayanlar: itiraz, itibar, itmek, iteklemek
+
+Güneybatıdan körfez adları: Gökova, Hisarönü, Fethiye, Güllük
+Giyimde doğal dokular: süet, keten, ipek, yün
+Kuklayı oynatan öğeler: parmak, el, ip, çubuk
+Ses tınısı sıfatları: tok, ince, boğuk, parlak
+
+Temel çizgi türleri: kesikli çizgi, noktalı çizgi, dalgalı çizgi, zikzak çizgi
+Bağ bozumu işleri: salkım kesmek, üzüm toplamak, sepet taşımak, üzüm ezmek
+Farklı tür iş makineleri: kepçe, greyder, silindir, dozer
+İlik ile bitenler: ilik, delilik, iyilik, serilik
+
+Evdeki ince elekler: un eleği, çay süzgeci, baharat eleği, ince süzgeç
+Takvimde gösterilenler: gün, hafta, ay, yıl
+Çini süslemesinde görülenler: lale, karanfil, rozet, palmet
+Çap ile başlayanlar: çapraz, çapa, çapak, çapalamak
+
+Mahallede çocuk oyunu araçları: misket, ip, top, tebeşir
+Fırındaki pişme belirtileri: kabarma, kızarma, kabuklanma, buhar
+Yanardağdan çıkanlar: lav, volkanik kül, gaz, kaya parçaları
+Raz ile bitenler: kiraz, poyraz, biraz, çapraz
+
+Mor çiçek açabilenler: lavanta, menekşe, çiğdem, sümbül
+Deri işleme gereçleri: biz, deri bıçağı, zımba, delgeç
+Ses kaydı saklananlar: kaset, plak, disk, bellek
+Ayna önünde yapılanlar: taranmak, giyinmek, tıraş olmak, makyaj yapmak
+
+Mağara damlataşı biçimleri: sarkıt, dikit, sütun, perde
+Artistik buz pateni hareketleri: dönüş, kayış, sıçrayış, spiral
+Düğünlerde oynananlar: halay, çiftetelli, horon, zeybek
+Bir basamaklı çift sayılar: sıfır, iki, dört, altı
+
+Gece görülen ışıklar: ay ışığı, yıldız ışığı, sokak lambası, vitrin ışığı
+Süt işleme ürünleri: pıhtı, peynir altı, krema, tereyağı
+Giyside dikiş ayrıntıları: ilik, pens, etek ucu, paça
+Kara ile başlayanlar: karabatak, karabiber, karadut, karalahana
+
+Tohumları baharat olanlar: çemen, anason, kimyon, rezene
+İşlemeli bohça eşyaları: mendil, yazma, havlu, yemeni
+Kesmek için kullanılanlar: makas, falçata, bıçak, keski
+Sık geçen vurgular: üstelik, özellikle, mutlaka, kesinlikle

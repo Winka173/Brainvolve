@@ -2,7 +2,7 @@
 Którego dnia Ania poszła do biblioteki? | w czwartek | we wtorek, w piątek, w sobotę
 Co Ania zwróciła do biblioteki? | atlas ptaków | zbiór opowiadań, album o górach, mapę miasta
 # Na piknik Paweł zabrał kanapki w fioletowym pudełku. Koc rozłożył pod kasztanowcem.
-Jaki kolor miało pudełko z kanapkami? | fioletowy | pomarańczowy, zielony, granatowy
+W czym Paweł przyniósł kanapki? | w fioletowym pudełku | w pomarańczowym pudełku, w zielonej torbie, w granatowym koszyku
 Pod jakim drzewem Paweł rozłożył koc? | pod kasztanowcem | pod brzozą, pod lipą, pod wierzbą
 # Na przystanku obok kina Basia wsiadła do autobusu numer osiem. Wysiadła przy pływalni.
 Gdzie Basia wsiadła do autobusu? | obok kina | obok apteki, przed ratuszem, przy dworcu
@@ -16,45 +16,81 @@ Jaki kształt miał stempel Haliny? | liścia | gwiazdy, serca, trójkąta
 # W piątkowe popołudnie Karol znalazł rękawiczki na murku przy wejściu do parku. Zaniósł je do dyżurki strażnika.
 Co Karol znalazł na murku? | rękawiczki | klucze, okulary, słuchawki
 Dokąd Karol zaniósł znalezisko? | do dyżurki strażnika | na przystanek, do kiosku, na pocztę
-# Na strychu u cioci Marta otworzyła zieloną walizkę. W środku leżał plik pocztówek znad morza.
+# Na strychu u cioci Marta znalazła zieloną walizkę. Pod paskiem w środku tkwiły pocztówki znad morza.
 Gdzie Marta znalazła walizkę? | na strychu | w piwnicy, w schowku, w garażu
 Co było w walizce Marty? | pocztówki znad morza | mapy szlaków, stare zeszyty, zdjęcia klasowe
-# W punkcie napraw Aneta oddała do zszycia pasek od torby. Umówiła się na odbiór w środę.
+# Na wieczorny spacer Kuba zabrał latarkę. Przy bramie spotkał sąsiadkę z psem na krótkiej smyczy.
+Co Kuba wziął na wieczorny spacer? | latarkę | parasol, aparat, termos
+Kogo Kuba spotkał przy bramie? | sąsiadkę z psem | dozorcę z miotłą, listonosza z torbą, rowerzystę z plecakiem
+# W punkcie napraw Aneta oddała do zszycia pasek od torby. Odbiór zaplanowano na środę.
 Co Aneta oddała do zszycia? | pasek od torby | kieszeń kurtki, mankiet koszuli, uchwyt plecaka
 Na jaki dzień Aneta umówiła się po odbiór? | na środę | na poniedziałek, na czwartek, na sobotę
+# W szklarni przy domu Witek posadził sześć krzaków pomidorów. Każdy krzak przywiązał sznurkiem do tyczki z bambusa.
+Ile krzaków pomidorów posadził Witek? | sześć | cztery, siedem, dziesięć
+Z czego były tyczki w szklarni Witka? | z bambusa | z metalu, z sosny, z plastiku
+# Iza wysłała babci kartkę z wakacji, na której narysowała latarnię morską. Znaczek kupiła w kiosku na rogu.
+Co przedstawiał rysunek na kartce Izy? | latarnię morską | żaglówkę, muszlę, molo
+Gdzie Iza kupiła znaczek? | w kiosku na rogu | na poczcie, w sklepie spożywczym, w księgarni
 # W sobotę na targu Marek wybrał trzy gruszki. Sprzedawczyni włożyła owoce do papierowej torebki.
 Ile gruszek kupował Marek? | trzy | dwie, cztery, pięć
 Do czego sprzedawczyni włożyła gruszki? | do papierowej torebki | do wytłaczanki, do płóciennego worka, do plastikowej siatki
+# Podczas wycieczki Leon wszedł na wieżę widokową. Z góry zauważył, że między polami wije się rzeka.
+Na jaki obiekt wszedł Leon? | na wieżę widokową | na nasyp kolejowy, na wiadukt, na taras kawiarni
+Co wiło się między polami? | rzeka | droga, linia torów, żywopłot
 # W poniedziałek o dziewiątej Ewa zaczęła lekcję gry na skrzypcach. Nauczyciel poprosił ją o powtórzenie początku melodii.
 O której zaczęła się lekcja Ewy? | o dziewiątej | o ósmej, o dziesiątej, o jedenastej
 Na jakim instrumencie uczy się grać Ewa? | na skrzypcach | na flecie, na gitarze, na pianinie
-# Na wystawie fotografii Oskar najdłużej oglądał zdjęcie oszronionego mostu. Podpis głosił, że zrobiono je w styczniu.
+# Na wystawie fotografii Oskar najdłużej oglądał zdjęcie, które przedstawiało oszroniony most. Podpis głosił, że zrobiono je w styczniu.
 Co przedstawiało zdjęcie oglądane najdłużej przez Oskara? | oszroniony most | górską chatę, pusty peron, zapisany mur
 W którym miesiącu zrobiono zdjęcie mostu? | w styczniu | w lutym, w marcu, w listopadzie
 # Zosia zostawiła ciasto do ostygnięcia na parapecie. Po godzinie przykryła je lnianą ściereczką.
 Gdzie Zosia studziła ciasto? | na parapecie | na stole, na balkonie, na kuchence
 Czym Zosia przykryła ciasto? | lnianą ściereczką | papierem do pieczenia, pokrywką, folią spożywczą
-# Po zajęciach z rysunku Janek został w świetlicy kwadrans dłużej. W tym czasie ostrzył kredki.
+# Przed remontem Kuba zdjął z drzwi klamkę z mosiądzu. Śrubki schował w pudełku po zapałkach.
+Z czego była zrobiona klamka? | z mosiądzu | z drewna, z aluminium, ze stali
+Gdzie Kuba schował śrubki? | w pudełku po zapałkach | w słoiku po dżemie, w woreczku, w kopercie
+# Na pchlim targu Dorota wypatrzyła budzik za dwanaście złotych. Jego szybka była pęknięta.
+Co było uszkodzone w budziku? | szybka | wskazówka, pokrętło, nóżka
+Ile kosztował budzik Doroty? | dwanaście złotych | osiem złotych, piętnaście złotych, dwadzieścia złotych
+# Po zajęciach z rysunku Janek przedłużył pobyt w świetlicy o kwadrans. W tym czasie ostrzył kredki.
 O ile dłużej Janek został w świetlicy? | o kwadrans | o pięć minut, o pół godziny, o godzinę
-Czym zajmował się Janek po lekcji rysunku? | ostrzył kredki | mył pędzle, składał sztalugę, ścierał tablicę
+Co Janek robił po lekcji rysunku? | ostrzył kredki | mył pędzle, składał sztalugę, ścierał tablicę
 # W schronisku górskim Kasia zamówiła zupę pomidorową. Usiadła przy oknie z widokiem na las.
 Jaką zupę zamówiła Kasia? | pomidorową | ogórkową, grzybową, cebulową
 Na co wychodziło okno obok Kasi? | na las | na potok, na stok narciarski, na parking
-# Na konkurs balkonowy Ula zgłosiła pelargonie. Przy doniczkach umieściła tabliczki z nazwami odmian.
+# Na konkurs balkonowy Ula zgłosiła pelargonie. Na tabliczkach przy doniczkach wpisała nazwy odmian.
 Jakie rośliny Ula zgłosiła na konkurs? | pelargonie | begonie, petunie, bratki
 Co było napisane na tabliczkach Uli? | nazwy odmian | daty sadzenia, ceny sadzonek, instrukcje podlewania
+# Rower, który Wojtek wybrał w wypożyczalni, miał trzy biegi. Pracownik dołożył do zamówienia kask.
+Ile biegów miał rower Wojtka? | trzy | dwa, pięć, siedem
+Co pracownik dołożył do zamówienia Wojtka? | kask | rękawiczki, pompkę, zapięcie
 # Na spotkanie klubu książki Agata upiekła ciasteczka owsiane. Przyniosła je w puszce w paski.
 Jakie ciasteczka upiekła Agata? | owsiane | maślane, kokosowe, migdałowe
-Jaki wzór miała puszka Agaty? | paski | kropki, kwiaty, kratkę
+W jakiej puszce Agata przyniosła ciasteczka? | w puszce w paski | w puszce w kropki, w puszce w kwiaty, w puszce w kratkę
+# Tematem pierwszego wykładu w sali na piętrze były chmury. Pod koniec prowadząca rozdała kartki z rysunkami obłoków.
+Gdzie odbył się pierwszy wykład? | w sali na piętrze | w holu, w czytelni, w sali na parterze
+Jaki był temat wykładu? | chmury | tęcze, wiatr, śnieg
+# Rafał zamówił ramkę na kwadratowy portret. Wybrał ramkę z jasnego drewna.
+Jaki kształt miało zdjęcie Rafała? | kwadratowy | prostokątny, owalny, okrągły
+Z czego była ramka Rafała? | z jasnego drewna | z ciemnego metalu, z białej ceramiki, z czarnego plastiku
 # W nocnym pociągu Milena zajęła miejsce przy przejściu. Z plecaka wyjęła cienki szal.
 Gdzie siedziała Milena w pociągu? | przy przejściu | przy oknie, przy drzwiach wagonu, w wagonie restauracyjnym
 Co Milena wyjęła z plecaka? | cienki szal | grubą czapkę, małą poduszkę, bawełnianą koszulę
 # Przed pierwszą grą w bule Filip przeczytał zasady na tablicy. Na próbę zagrał z dwiema koleżankami.
 Gdzie Filip znalazł zasady gry w bule? | na tablicy | w zeszycie, w gazecie, na opakowaniu
-Ile koleżanek grało z Filipem? | dwie | trzy, cztery, pięć
+Z iloma koleżankami zagrał Filip? | z dwiema | z trzema, z czterema, z pięcioma
+# Beata wysiała rzeżuchę na wacie zwilżonej wodą. Spodek postawiła przy oknie wychodzącym na wschód.
+Na czym Beata wysiała rzeżuchę? | na wacie | na piasku, na ziemi, na gazie
+Na którą stronę wychodziło okno obok spodka? | na wschód | na zachód, na południe, na północ
+# Przy długim stole w pracowni Igor dobrał nitkę do granatowego swetra. Dziurę znalazł przy lewym mankiecie.
+Jakiego koloru był cerowany sweter? | granatowego | beżowego, szarego, bordowego
+Gdzie Igor znalazł dziurę w swetrze? | przy lewym mankiecie | na plecach, przy kołnierzu, na prawym łokciu
 # Ewelina kupiła wejściówkę na sobotni seans o siedemnastej. W kasie poprosiła o miejsce w ostatnim rzędzie.
 O której miał się rozpocząć seans Eweliny? | o siedemnastej | o szesnastej, o osiemnastej, o dwudziestej
-W którym rzędzie Ewelina chciała usiąść? | w ostatnim | w pierwszym, w trzecim, w piątym
-# Ada zamówiła owocowy kompot do obiadu. Podano go w szklance z szerokim uchem.
+W którym rzędzie Ewelina chciała usiąść? | w ostatnim rzędzie | w pierwszym rzędzie, w trzecim rzędzie, w piątym rzędzie
+# Ada zamówiła owocowy kompot do obiadu. Podano go w szklance z uchem.
 Co Ada zamówiła do picia? | owocowy kompot | sok jabłkowy, wodę z miętą, czarną herbatę
 W jakim naczyniu podano napój Ady? | w szklance z uchem | w glinianym kubku, w porcelanowej filiżance, w metalowym dzbanku
+# W niedzielę Marcel sortował nasiona na następny sezon. Nasiona fasoli wsypał do słoika z nakrętką w kolorze czerwonym.
+Którego dnia Marcel sortował nasiona? | w niedzielę | we wtorek, w czwartek, w sobotę
+W jakim kolorze była nakrętka słoika z fasolą? | w kolorze czerwonym | w kolorze niebieskim, w kolorze zielonym, w kolorze żółtym

@@ -1,0 +1,110 @@
+Kumaş üzerindeki kırışıklıkları ısıyla açmaya yarayan araç | ütü | fırın, ocak, saç kurutma makinesi
+Ayakkabının altında yere basan bölüm | taban | paça, yaka, manşet
+Toprağı kazmaya ve yerinden kaldırmaya yarayan geniş ağızlı saplı araç | kürek | balta, keser, orak
+Kapıyı menteşenin karşısındaki kenardan açık veya kapalı konuma getirmek için tutulan parça | kapı kolu | eşik, pervaz, kilit yuvası
+Şişe veya kavanozun ağzını kapatan parça | kapak | etiket, kulp, conta
+Birkaç giysiyi asmak için kullanılan ve üzerinde kancalar bulunan duvar eşyası | askılık | şamdan, çekmece, minder
+Üzerinde çalışmak için mutfağa ya da atölyeye kurulan düz yüzey | tezgâh | raf, kepenk, bölme
+Sıvıyı dar ağızlı bir kaba dökerken kullanılan koni biçimli araç | huni | torba, kepçe, güğüm
+Delikli yapısıyla sıvıyı katı parçalardan ayıran mutfak aracı | süzgeç | oklava, spatula, rende
+Şeker ya da baharat gibi ezilip toz hâline getirilecek maddelerin içine konduğu derin kap | havan | tas, sahan, sürahi
+Arazi ölçümünde yükseklik farkını saptamak için dik tutulan ölçekli sırık | mira | pergel, kronometre, pusula
+Gözlemcinin bulunduğu noktadan bakıldığında yerle göğün birleşir gibi göründüğü çizgi | ufuk | yamaç, ova, etek
+Güneş battıktan sonra ortalık tam kararmadan önceki yarı aydınlık | alaca karanlık | öğle vakti, gün doğumu, gece yarısı
+Soğuk gecelerde bitkilerin üzerinde oluşan ince buz kristalleri | kırağı | çiy, sis, dolu
+Yer yüzeyine yakın havada görüşü azaltan çok küçük su damlacıkları | sis | dolu, çiy, kırağı
+Kar yağışına şiddetli rüzgârın eşlik ettiği hava olayı | tipi | sağanak, ayaz, lodos
+Güneş ışığının havadaki su damlalarında kırılıp yansımasıyla görülen renkli yay | gökkuşağı | şimşek, dolunay, bulut
+İki dağ ya da tepe arasında uzanan alçak arazi parçası | vadi | yayla, kıyı, düzlük
+Akarsuyun yüksek bir yerden döküldüğü bölüm | şelale | kaynak, koy, havuz
+İki kara parçası arasında bulunan ve iki su kütlesini birbirine bağlayan doğal dar geçit | boğaz | yarımada, ova, akarsu
+Meyve ve sebze kabuğunu ince biçimde almaya yarayan alet | soyacak | ezici, çırpıcı, rende
+İpliğin üzerine sarıldığı ve ortası delik olan küçük silindir | makara | iğne, kopça, düğme
+İplikten ilmek almak için kullanılan kanca uçlu örgü aracı | tığ | makas, iğne, mekik
+Keskin kenarlardaki küçük çıkıntıları eğeleyerek gidermeye yarayan el aracı | eğe | mengene, çekiç, pense
+Kâğıtların bir köşesini küçük metal tellerle birleştiren araç | zımba | ataş, delgeç, mühür
+Daire veya yay çizmek için kullanılan iki kollu araç | pergel | gönye, cetvel, metre
+Kuzeyi gösteren ibresiyle yön bulmayı sağlayan araç | pusula | barometre, termometre, sayaç
+Küçük yazıları daha büyük gösteren mercekli araç | büyüteç | kulaklık, mıknatıs, anahtar
+Havadaki nem oranını ölçen alet | nemölçer | hızölçer, termometre, kronometre
+Bir işin ne kadar sürdüğünü başlangıçtan bitişe kadar ölçen saat | kronometre | takvim, zil, pusula
+Kasada yapılan alışverişten sonra müşteriye verilen ve fiyatları gösteren belge | fiş | etiket, makbuz koçanı, ilan
+Bir ödeme yapıldığını belgeleyen yazılı alındı | makbuz | broşür, form, davetiye
+Gönderilecek mektubun konduğu katlanmış kâğıt kılıf | zarf | defter, poşet, dosya
+Kâğıtları düzenli tutmak için kullanılan kapaklı kırtasiye eşyası | klasör | maket, çıta, zımba
+Kitapta okunan yeri işaretlemek için araya konan ince parça | ayraç | kapak, dipnot, etiket
+Yazılı bir metinde satır başından bir sonraki satır başına kadarki anlam birimi | paragraf | hece, dize, ek
+Metin içindeki bir noktayı açıklamak için sayfanın altına eklenen kısa not | dipnot | özet, giriş, başlık
+Bir sözcüğün tek solukta çıkarılan ve bir ünlü içeren ses birimi | hece | cümle, paragraf, dize
+Bir yazıyı ya da etkinliği tanıtan ve genellikle en üstte yer alan ad | başlık | dipnot, dizin, ön söz
+Kelimelerin anlamlarını alfabetik sırayla açıklayan kaynak | sözlük | atlas, takvim, ajanda
+Meyvelerin şekerle kaynatılıp koyulaştırılmasıyla hazırlanan yiyecek | reçel | turşu, yoğurt, tarhana
+Sebzelerin tuzlu veya sirkeli suda bekletilmesiyle hazırlanan yiyecek | turşu | salça, pekmez, komposto
+Üzüm ya da dut suyunun kaynatılıp koyulaştırılmasıyla yapılan tatlı şurup | pekmez | sirke, ayran, şerbet
+Yoğurdun suyla çırpılmasıyla elde edilen içecek | ayran | kefir, limonata, şıra
+İnce yufkadan yapılan ve iç harçla katlanıp pişirilen yemek | börek | pilav, hoşaf, köfte
+Meyvenin su ve şekerle kaynatılmasıyla yapılan sulu tatlı | komposto | muhallebi, helva, sakız
+Sebze veya meyvenin dışındaki soyulabilen koruyucu bölüm | kabuk | sap, çekirdek, damar
+Meyvenin içinde bulunup uygun koşullarda yeni bitki oluşturabilen parça | çekirdek | kabuk, çanak, yaprak
+Bir bitkinin toprağın altında kalan ve suyu emen bölümü | kök | tomurcuk, dal, gövde
+Bitkinin açılmadan önceki küçük çiçek taslağı | tomurcuk | meyve, tohum, sap
+Ağaç gövdesinden ayrılan odunsu uzantı | dal | çiçek, kök, çekirdek
+Kuşların uçmak için kullandığı çift organın her biri | kanat | gaga, kuyruk, ibik
+Atın ayağına çakılan ve tırnağı aşınmaya karşı koruyan eğri metal | nal | eyer, üzengi, dizgin
+Arıların balmumundan oluşturduğu çok gözlü yapı | petek | kovan kapağı, yuva girişi, arı sütü
+Balıkların suda ilerlemeye ve dengede kalmaya yarayan organı | yüzgeç | solungaç, pul, çene
+Kuşların vücudunu örten hafif yapıların her biri | tüy | kıl, pul, kabuk
+Yağmurlu havada su geçirmemesi için giyilen üstlük | yağmurluk | yelek, eşofman, pijama
+Boyna sarılan uzun ve dar giysi parçası | atkı | çorap, önlük, kolluk
+Gömleğin bileği saran bölümüne verilen ad | manşet | paça, yaka, cep
+Pantolonun her bacağında ayak bileğine yakın alt bölüm | paça | kemer, ilik, yaka
+Giyside düğmenin içinden geçirildiği küçük açıklık | ilik | dikiş, cep, prova
+Bir giysinin iç yüzüne dikilen ince kumaş | astar | yün, düğme, paça
+Belden bağlanarak mutfakta giysiyi lekelerden koruyan örtü | önlük | yelek, atkı, başlık
+Ayakkabıyı giyerken topuğun içeri kaymasını kolaylaştıran araç | çekecek | bağcık, toka, tabanlık
+Bir elektrik devresini açıp kapamaya yarayan parça | anahtar | zil, fiş, ampul
+Ampulün vidalanarak elektrik bağlantısının kurulduğu yuva | duy | zil, düğme, pil yuvası
+Bir odanın tavanından sarkan dekoratif aydınlatma aracı | avize | perde, korniş, radyatör
+Kışın iç mekânı ısıtmak için içinden sıcak su geçirilen metal panel | radyatör | buzdolabı, pervane, aspiratör
+Pencereleri dışarıdan tamamen kapatıp ışığı kesebilen ve yukarı toplanabilen sistem | panjur | sineklik, tül, denizlik
+Kapı ya da pencere kanadının dönebilmesi için çerçeveye bağlanan metal parça | menteşe | sürgü, halka, kilit
+Bir kapının alt kenarı boyunca yerde bulunan ve üzerinden geçilen bölüm | eşik | tavan, pervaz, kilit
+Bir yapıda yağmur suyunu çatıdan uzaklaştıran açık su kanalı | oluk | baca, küpeşte, sundurma
+Merdiven çıkarken elle tutunulan uzun destek | küpeşte | basamak, eşik, sahanlık
+Merdiven kolları arasında kalan düz dinlenme bölümü | sahanlık | rampa, kolon, basamak
+Üstü kapalı ve önü açık biçimde yapıya eklenen korunak | sundurma | eşik, çatı arası, bodrum
+Geminin su üstündeki düz ve açık döşemesi | güverte | yelken, dümen, iskele
+Tekneyi yerinde tutmak için suyun dibine bırakılan ağır parça | çapa | pervane, dümen, kürek
+Teknenin gideceği yönü belirlemek için kullanılan parça | dümen | küpeşte, güverte, çapa
+Rüzgârı tutarak tekneyi ilerleten geniş kumaş | yelken | halat, dümen, güverte
+Bir kıyıda vapurların yolcu indirip bindirdiği yapı | iskele | kavşak, tünel, geçit
+Otobüsün yolcu almak veya indirmek için durduğu yer | durak | kaldırım, gişe, depo
+Trenin ilerlemesini sağlayan paralel çelik şeritlerden her biri | ray | peron, tekerlek, travers
+Yolcuların trene binmek için beklediği yüksekçe alan | peron | gişe, vagon, ray
+Sokakta yayaların yürümesi için taşıt yolundan yükseltilmiş bölüm | kaldırım | kavşak, rampa, şerit
+Birden fazla yolun birleştiği veya kesiştiği yer | kavşak | refüj, banket, şarampol
+Taşıtlara ayrılmış karşı yönlerdeki yolları birbirinden ayıran bölüm | refüj | kaldırım, geçit, yokuş
+Bisiklette ayağın basıp döndürdüğü parça | pedal | sele, gidon, zincir
+Bisiklet sürerken ellerle tutulan ve ön tekerleğin yönünü değiştiren parça | gidon | pedal, sele, fren
+Bisiklette sürücünün üzerine oturduğu parça | sele | jant, gidon, zincir
+Tekerleğin lastiğinin oturduğu çember | jant | ruble, fren kolu, pedal
+Bir müzik eserinin çalınış hızını düzenli vuruşlarla gösteren aygıt | metronom | mikrofon, hoparlör, amfi
+Keman telleri üzerinde gezdirilerek ses çıkaran uzun ince araç | yay | pena, tokmak, üfleç
+Bir müzik sesinin yüksekliğini yazıyla gösteren işaret | nota | hece, harf, rakam
+İzleyicilerin önünde oyun veya müzik gösterisi yapılan yükseltilmiş yer | sahne | kulis, gişe, balkon
+Sanatçıların gösteri öncesi hazırlandığı sahne arkası bölümü | kulis | fuaye, salon, loca
+Bir etkinliğin yapıldığı salona girilmeden önce beklenen geniş alan | fuaye | kulis, sahne, kabin
+El ve kol hareketleriyle bir orkestranın çalmasını yöneten kişi | orkestra şefi | biletçi, dekorcu, seyirci
+Bir filmin veya oyunun baştan sona yazılmış olay ve konuşma metni | senaryo | afiş, program, eleştiri
+Sözcük kullanmadan beden hareketleriyle yapılan sahne gösterisi | pandomim | söyleşi, koro, opera
+Bir gösteri ya da törenin önceden yapılan denemesi | prova | duyuru, ara, açılış
+Eşya koymak için duvara ya da dolabın içine yatay olarak yerleştirilen tabla | raf | çekmece, menteşe, sürgü
+Kurutulmak üzere asılan çamaşırı ipe sıkıştıran araç | mandal | düğme, dübel, perçin
+Yazılı tarihleri gün ve ay sırasıyla gösteren düzen | takvim | harita, dizin, albüm
+Küçük miktarda suyu bitkinin dibine yönelterek dökmeye yarayan saplı kap | sulama kabı | kova kapağı, süzgeç, ölçü kaşığı
+Yere dökülmüş tozu süpürge yardımıyla içine topladığımız küçük saplı araç | faraş | sünger, paspas, fırça
+Bir kabı elde rahatça tutmaya yarayan dışa doğru çıkıntılı tutamak | kulp | dip, taban, ağız
+Kapının kapanmasını engellemek için kapı kanadının altına sıkıştırılan parça | kapı takozu | kapı zili, anahtar, menteşe
+Bir malzemeyi ufak parçalara ayırmak için pütürlü yüzeyine sürttüğümüz mutfak aracı | rende | huni, çırpıcı, kepçe
+Yufka açmak için kullanılan uzun ve ince silindir | oklava | maşa, kevgir, çırpıcı
+Bahçedeki yaprakları toplamak için ucunda sıralı dişler bulunan saplı alet | tırmık | kürek, budama makası, sulama kabı

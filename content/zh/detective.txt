@@ -1,0 +1,272 @@
+The orchid label	蘭花名牌
+A greenhouse volunteer moved an orchid to the mist bench and left the name card behind. The staff need to know who moved it before they update the watering log.	一位溫室志工把一株蘭花移到噴霧栽培台，卻把名牌留在原處。工作人員得先查明是誰移的，才能更新澆水紀錄。
+Entry	入口
+East door	東門
+West door	西門
+Carrier	搬運容器
+Tray	托盤
+Basket	籃子
+Token	登記牌
+Cedar	雪松木
+Pine	松木
+Door log	出入紀錄
+The mover came through the east door.	搬蘭花的人從東門進來。
+Bench attendant	栽培台管理員
+The orchid arrived on a tray.	蘭花是用托盤送來的。
+Checked tag	核對過的登記牌
+The mover checked in with a cedar token.	搬蘭花的人用雪松木登記牌報到。
+A shifted atlas	送錯地方的地圖集
+An atlas intended for the print table reached the reading alcove. The librarian is tracing the handoff to correct the next delivery.	一本原本要送到印刷桌的地圖集被送到了閱讀角。館員正在追查交接過程，好讓下次送對地方。
+Pickup	取件處
+Oak desk	橡木桌
+Return shelf	還書架
+Slip	紙條
+Blue	藍色
+White	白色
+Cart	推車
+Short	短型
+Tall	高型
+Desk tally	桌邊取件紀錄
+The courier collected it from the oak desk.	送件人是從橡木桌取走地圖集的。
+Paper sleeve	紙套
+The atlas kept its original blue slip.	地圖集仍夾著原來的藍色紙條。
+Aisle camera	走道監視器
+Only the tall cart entered the alcove with the atlas.	只有高型推車載著地圖集進了閱讀角。
+A glaze test	試釉杯
+A studio shelf holds a test cup with an unfamiliar finish. The potters want to credit the maker on their firing chart.	陶藝工作室的架上有一只試釉杯，釉面看起來很陌生。陶藝師們想在燒窯紀錄上註明製作者。
+Clay	陶土
+Red	紅色
+Ivory	象牙色
+Kiln rack	窯架
+Upper	上層
+Lower	下層
+Stamp	印記
+Leaf	葉子
+Wave	波浪
+Bare foot	未上釉的杯底
+The unglazed base is red clay.	沒上釉的杯底是紅色陶土。
+Firing map	燒窯配置圖
+The test cup was unloaded from the upper rack.	試釉杯是從窯架上層取下來的。
+Maker’s mark	製作者印記
+The stamp under the handle is a wave.	杯把下方蓋的是波浪印記。
+The ferry lantern	渡輪的提燈
+A lantern meant for the landing is now hanging at the ticket booth. The team needs the person who relocated it to confirm the new closing checklist.	原本要放在渡船碼頭的提燈，現在掛在售票亭。工作人員得找出搬燈的人，請對方確認新的收班檢查表。
+Shift	班次
+Dawn	清晨
+Noon	中午
+Hook	掛鉤
+Brass	黃銅
+Iron	鐵
+Tie	綁繩
+Cotton	棉
+Jute	黃麻
+Clock sheet	工時表
+The lantern was moved at dawn.	提燈是在清晨移的。
+Fitting invoice	配件發票
+The fitted hook is brass.	裝上的掛鉤是黃銅做的。
+Knot photo	繩結照片
+The rope runner identified a cotton tie.	負責繩索的人認出綁繩是棉繩。
+The seed exchange	種子交換會
+Winter beans were shelved with the spring stock. The seed library needs the handoff record before the exchange opens.	冬季的豆種和春季的種子一起上了架。種子圖書館得在交換會開始前找到交接紀錄。
+Box	盒子
+Green	綠色
+Orange	橘色
+Label	標籤
+Handwritten	手寫
+Stamped	蓋章
+Shelf time	上架時間
+09:20	09:20
+10:10	10:10
+Seal	封口
+Twine	細繩
+Paper strip	紙封條
+Shelf note	架上便條
+The packet arrived in a green box.	這包種子是用綠色盒子送來的。
+Packet label	種子包標籤
+The label is handwritten.	標籤是手寫的。
+Handoff entry	交接紀錄
+The handoff was recorded at 09:20.	交接登記的時間是 09:20。
+Seal photo	封口照片
+Twine is still wrapped around the packet.	細繩還纏在種子包上。
+The unsigned poster	未署名的海報
+The river fair hung a hand-printed poster without its maker’s name. Four signed work records remain at the studio.	河畔市集掛出一張手工印製的海報，上面沒有印製者的名字。工作室還留著四份有簽名的工作紀錄。
+Paper	紙張
+Cream	奶油色
+Gray	灰色
+Ink	油墨
+Indigo	靛藍色
+Umber	棕褐色
+Press	印刷工具
+Hand press	手動印刷機
+Roller	滾筒
+Drying line	晾紙繩
+Window	窗邊
+Hall	走廊
+Paper sample	紙張樣本
+The blank margin is cream.	空白的紙邊是奶油色。
+Ink swatch	油墨色樣
+The pigment is the studio’s indigo.	用的是工作室的靛藍色顏料。
+Print master	印刷師傅
+The edge impression came from the hand press.	邊緣的壓痕是手動印刷機留下的。
+Drying tag	晾紙標籤
+The drying tag names the window line.	晾紙標籤註明用的是窗邊那條繩。
+Clockwork bird	發條鳥
+A mechanical bird has a new spring. The conservator needs its repairer to confirm the interval between test runs.	一隻機械鳥換了新彈簧。文物修護員得找出維修的人，請對方確認兩次測試之間要隔多久。
+Spring	彈簧
+Fine	細
+Heavy	粗
+Bench	工作台
+Front	前方
+Side	側邊
+Back	後方
+Test length	測試時間
+30 seconds	30 秒
+60 seconds	60 秒
+Padding	襯墊
+Felt	毛氈
+Cork	軟木
+Parts list	零件清單
+The replacement was a fine spring.	換上的是細彈簧。
+Bench marshal	工作台管理員
+The bird was repaired at the front or side bench.	機械鳥是在前方或側邊的工作台修的。
+Timer tape	計時紙帶
+The first run lasted 30 seconds.	第一次測試持續了 30 秒。
+Packing sample	襯墊樣本
+The work tray was lined with felt.	工作托盤裡墊了毛氈。
+A tide chart redraw	重繪的潮汐圖
+The harbor classroom received a corrected tide chart without a signature. The instructor wants the author to explain the new readings.	港邊的教室收到一張修正過的潮汐圖，上面沒有署名。老師想請繪圖的人解釋新的讀數。
+Paper size	紙張尺寸
+A3	A3
+A4	A4
+Reference	參考資料
+Morning gauge	早上的潮位讀數
+Evening gauge	傍晚的潮位讀數
+Pencil	筆種
+Graphite	石墨
+Wax	蠟
+Delivery	送件位置
+Map drawer	地圖抽屜
+Classroom desk	教室桌上
+Sheet gauge	紙張尺寸量規
+The redraw is on A3 paper.	重繪的潮汐圖畫在 A3 紙上。
+Reading correction	讀數修正紀錄
+The revised points use the morning gauge.	修正後的標記點採用早上的潮位讀數。
+Margin test	頁邊筆跡測試
+The marks were made with graphite.	這些記號是用石墨畫的。
+Delivery tray	收件托盤
+The redraw was collected from the map drawer.	重繪的潮汐圖是從地圖抽屜拿到的。
+The observatory mount	天文臺的底座
+Someone realigned the hand-cranked sky model before the demonstration. The instructor needs to confirm the adjustment with that worker.	示範前，有人把手搖式星空模型重新對準。老師得找那位工作人員確認調整的情形。
+Station	作業地點
+Dome	圓頂室
+Yard	院子
+Hex key	內六角扳手
+Long	長型
+Mark	標記
+Checklist	檢查表
+Printed	紙本
+Digital	電子版
+Lens cover	鏡頭罩
+Velvet	天鵝絨
+Canvas	帆布
+Bell	鈴聲
+Single	一聲
+Double	兩聲
+Floor log	場地紀錄
+The mount was adjusted inside the dome.	底座是在圓頂室內調整的。
+Tool check	工具查核
+The worker used the short hex key.	工作人員用的是短型內六角扳手。
+Witness pair	兩名目擊者的證詞
+The worker used the white mark or the printed checklist.	工作人員用了白色標記或紙本檢查表。
+Cover and bell	鏡頭罩與鈴聲
+The cover was velvet, and the handoff used a single bell.	鏡頭罩是天鵝絨做的，交接時以一聲鈴響為信號。
+Cover sample	鏡頭罩布樣
+The cover’s fabric is velvet.	鏡頭罩的布料是天鵝絨。
+Puppet theatre cue	偶戲的提示信號
+A new cue raises the paper moon in the final scene. The crew wants to find the person who rehearsed it and confirm the timing.	最後一幕改用新的信號升起紙月亮。劇組想找出排練過這個信號的人，確認何時升起月亮。
+Script	劇本
+Green copy	綠色版
+Red copy	紅色版
+Curtain left	幕布左側
+Curtain right	幕布右側
+Signal	信號
+Finger snap	彈指
+Wood tap	敲木頭
+Cord	拉繩
+Silver	銀色
+Gold	金色
+Moon material	月亮材質
+Rice paper	宣紙
+Tracing paper	描圖紙
+Desk key	書桌鑰匙
+Round	圓形
+Square	方形
+Script tab	劇本索引標籤
+The cue is written in the green copy.	提示信號寫在綠色那本劇本上。
+Stage watcher	舞台觀察員
+The rehearsing operator entered at curtain left.	負責排練的人是從幕布左側進場的。
+Sound or cord	聲響或拉繩
+The cue used a finger snap or a silver cord.	提示信號是彈指聲或銀色拉繩。
+Materials and key	材質與鑰匙
+The moon was rice paper, and the desk key was round.	月亮是用宣紙做的，書桌鑰匙是圓形的。
+Key receipt	鑰匙借用單
+The key checked out for this rehearsal was round.	這次排練借出的是圓形鑰匙。
+The ribbon gallery	織帶展間
+A woven ribbon was rotated to show a different edge. The gallery must identify the installer who measured the new angle.	一條織帶轉了個角度，露出另一側的邊緣。展間得找出測量新角度的布展人員。
+Frame	展示框
+Walnut	胡桃木
+Birch	樺木
+Angle	角度
+30 degrees	30 度
+45 degrees	45 度
+Tool	工具
+Protractor	量角器
+Square rule	直角尺
+Record tag	紀錄標籤
+Cloth	布
+Card	卡片
+Lamp	燈
+Low	低處
+High	高處
+Fastener	固定件
+Pin	別針
+Clip	夾子
+Frame record	展示框紀錄
+The installer worked on a walnut frame.	布展人員用的是胡桃木框。
+Angle mark	角度標記
+The final angle was 30 degrees.	最後的角度是 30 度。
+Tools or tag	工具或標籤
+The installer used a protractor or logged the work on cloth.	布展人員用了量角器，或把作業情形記在布製標籤上。
+Photo details	照片細節
+The photo shows the low lamp and a pin fastener.	照片拍到了低處的燈和用來固定織帶的別針。
+Fastener drawer	固定件抽屜
+The matching fastener was filed with the pins.	相符的固定件收在別針那一格。
+The music box trial	音樂盒試奏
+A music box plays a slower tune after a workshop trial. The curator wants the technician who logged the new tempo.	音樂盒在工作室試奏後，播放的曲子變慢了。館方想找到記下新速度的技師。
+Test room	試奏地點
+Quiet room	靜室
+Main hall	大廳
+Tempo	速度
+72 bpm	每分鐘 72 拍
+84 bpm	每分鐘 84 拍
+Oil	潤滑油
+Light	低黏度
+Medium	中黏度
+Timing card	計時卡
+Striped	條紋
+Plain	素面
+Lid rest	盒蓋支墊
+Wood	木頭
+Rubber	橡膠
+Meter	儀表
+Analog	指針式
+Room booking	場地預約紀錄
+The trial happened in the quiet room.	試奏是在靜室進行的。
+Tempo sheet	速度紀錄表
+The logged tempo was 72 bpm.	記下的速度是每分鐘 72 拍。
+Oil or card	潤滑油或計時卡
+The trial used light oil or a striped timing card.	試奏用的是低黏度潤滑油或條紋計時卡。
+Work photo	作業照片
+The lid rested on wood and the meter was analog.	盒蓋墊在木頭上，儀表是指針式的。
+Meter return	儀表歸還紀錄
+An analog meter was returned after the trial.	試奏後歸還了一具指針式儀表。

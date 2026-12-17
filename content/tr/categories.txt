@@ -1,0 +1,110 @@
+Turunçgil | mandalina | avokado, armut, kiraz
+Yaprağı yenen sebze | pazı | havuç, turp, patlıcan
+Süt ürünü | yoğurt | bulgur, pekmez, sirke
+Baharat | kimyon | pirinç, mercimek, nişasta
+Kuruyemiş | fındık | domates, patates, karnabahar
+Baklagil | nohut | buğday, mısır, çavdar
+Tahıl | arpa | bezelye, bamya, pırasa
+Şerbetli tatlı | şekerpare | sütlaç, muhallebi, keşkül
+Çorba | tarhana çorbası | kısır, piyaz, cacık
+Hamur işi | poğaça | kuru fasulye, mercimek çorbası, çoban salatası
+Peynir çeşidi | tulum peyniri | ayran, tereyağı, kefir
+Kökü yenen sebze | kereviz kökü | salatalık, kabak, biber
+Çekirdekli meyve | erik | marul, ıspanak, roka
+Üzümden yapılan ürün | kuru üzüm | elma sirkesi, vişne reçeli, dut pekmezi
+Reçel çeşidi | ayva reçeli | zeytinyağı, un, irmik
+Meyve suyu | nar suyu | ayran, süt, maden suyu
+Ölçüm aracı | termometre | anahtarlık, sepet, askı
+Bahçe aleti | tırmık | oklava, zımba, kepçe
+Banyo eşyası | diş fırçası | tava, rende, merdane
+Yatak takımı parçası | çarşaf | perde, kilim, masa örtüsü
+Masa oyunu | tavla | yüzme, koşu, tırmanış
+Yazı aracı | dolma kalem | ataş, silgi, kalemtıraş
+Kesici mutfak aleti | bıçak | kevgir, huni, kepçe
+Ev tekstili | perde | tabak, bardak, çatal
+Aydınlatma aracı | el feneri | dürbün, alarm, vantilatör
+Yağmurda kullanılan giysi | yağmurluk | mayo, önlük, atlet
+Baş giysisi | bere | eldiven, çorap, kemer
+Ayakkabı çeşidi | sandalet | toka, fular, ceket
+Takı | bilezik | makas, mandal, süzgeç
+Kırtasiye malzemesi | dosya | yastık, tencere, paspas
+Temizlik malzemesi | deterjan | zarf, kravat, radyo
+Çocuk oyuncağı | çıngırak | matkap, törpü, anahtar
+Metal | bakır | mermer, kil, keten
+Doğal kumaş lifi | keten | naylon, polyester, akrilik
+Ağaç | ıhlamur | gelincik, papatya, menekşe
+Kozalaklı ağaç | çam | kavak, kestane, söğüt
+Yaprak döken ağaç | çınar | ladin, köknar, servi
+Orman mantarı | çam mantarı | yosun, sarmaşık, eğrelti
+Sulak alan bitkisi | saz | kaktüs, lavanta, kekik
+İlkbahar ayı | nisan | ağustos, ekim, ocak
+Yaz ayı | temmuz | aralık, şubat, mart
+Sonbahar ayı | kasım | haziran, mayıs, ocak
+Kış ayı | şubat | eylül, temmuz, nisan
+Hafta sonu günü | cumartesi | pazartesi, salı, perşembe
+Böcek | uğur böceği | solucan, salyangoz, midye
+Örümceğimsilerden biri | akrep | karınca, arı, çekirge
+Sürüngen | kertenkele | kurbağa, sazan, martı
+Amfibi | semender | kaplumbağa, alabalık, tavşan
+Deniz memelisi | yunus | hamsi, levrek, sardalya
+Tatlı su balığı | sazan | hamsi, palamut, sardalya
+Uçamayan kuş | deve kuşu | kırlangıç, leylek, güvercin
+Göçmen kuş | leylek | kedi, tilki, keçi
+Kümes hayvanı | hindi | eşek, keçi, at
+Kabuğu olan bir yumuşakça | midye | kelebek, sivrisinek, kertenkele
+Gece etkin bir memeli | yarasa | tavuk, arı, serçe
+Geviş getiren hayvan | koyun | at, eşek, tavşan
+Ağaç meyvesi | şeftali | karpuz, çilek, kavun
+Su kütlesi | göl | tepe, ova, plato
+Akarsu | dere | koy, lagün, gölet
+Yeryüzü şekli | vadi | dolu, sis, kırağı
+Deniz kıyısı şekli | burun | bulut, çiy, kırağı
+Gökyüzü olayı | gökkuşağı | deprem, gelgit, heyelan
+Yağış türü | dolu | sis, çiy, rüzgâr
+Rüzgâr adı | lodos | sağanak, kırağı, çiy
+Gök cismi | kuyruklu yıldız | uydu çanağı, dürbün, teleskop
+Gezegen | Satürn | Ay, Güneş, Samanyolu
+Doğal uydu | Ay | Mars, Venüs, Merkür
+Kara taşıtı | otobüs | kano, uçak, feribot
+Raylı ulaşım aracı | tramvay | minibüs, motosiklet, bisiklet
+Hava taşıtı | helikopter | çekici, yelkenli, metrobüs
+Deniz taşıtı | feribot | troleybüs, kamyon, planör
+Motorsuz kara taşıtı | bisiklet | taksi, otobüs, traktör
+Araç parçası | direksiyon | musluk, zarf, raf
+Trafikte kullanılan işaret | dur levhası | menü, fiyat etiketi, afiş
+Yolcu eşyası | valiz | çapa, vinç, çimento
+Tren durağının bölümü | peron | balkon, mutfak, banyo
+Havalimanı bölümü | pist | iskele, ağıl, sera
+Spor dalı | badminton | nakış, seramik, origami
+Takım sporu | voleybol | cirit atma, sırıkla atlama, halter
+Su sporu | kürek | eskrim, tenis, güreş
+Kış sporu | kayak | maraton, plaj voleybolu, kürek
+Raketle oynanan spor | squash | basketbol, hentbol, futbol
+Sporda kullanılan top | tenis topu | jant, makara, zil
+Telli çalgı | bağlama | ney, davul, klarnet
+Üflemeli çalgı | flüt | kanun, ud, tef
+Vurmalı çalgı | darbuka | keman, kaval, mandolin
+Tuşlu çalgı | piyano | saz, zurna, def
+Nota adı | sol | ölçü, akor, tempo
+Türk halk dansı | horon | tango, vals, samba
+Resim malzemesi | pastel boya | silikon, tel fırça, çimento
+Edebî düzyazı türü | deneme | vals, heykel, mozaik
+Süreli yayın | dergi | roman, afiş, kartpostal
+Meslek | marangoz | mezura, çekiç, talaş
+Sağlık mesleği | hemşire | terzi, çilingir, aşçı
+Bilim dalı | jeoloji | turnuva, manzara, tarif
+Çiçekçilikte kullanılan eşya | vazo | spatula, ekmeklik, oklava
+Postada kullanılan malzeme | zarf | maşa, kese, kavanoz
+Geometrik cisim | küp | üçgen, daire, yamuk
+Çokgen | beşgen | elips, çember, yay
+Uzunluk birimi | santimetre | saniye, gram, litre
+Kütle birimi | kilogram | metre, saat, derece
+Zaman birimi | dakika | ton, kilometre, mililitre
+Hacim birimi | litre | metre, gram, dakika
+Çift sayı | sekiz | bir, üç, yedi
+Tek sayı | dokuz | iki, dört, altı
+Asal sayı | on bir | dokuz, on, on iki
+Noktalama işareti | ünlem | hece, sözcük, paragraf
+Zıt anlamlı sözcük çifti | gece ve gündüz | masa ve sandalye, kaşık ve çatal, renk ve desen
+Duyu organı | kulak | dirsek, diz, omuz
+Yön adı | güney | yarın, yaz, akşam

@@ -1,0 +1,255 @@
+# Vapur İskelesinde
+> Aylin turnikeden geçerken elinde çizgili bir bez çanta vardı.
+> Bekleme salonunda yeşil bir banka oturdu.
+> Vapur yanaşırken suyun üzerinde beyaz bir martı alçaldı.
+? Aylin turnikeden geçerken elinde ne vardı? | çizgili bir bez çanta | kareli bir sırt çantası; deri bir cüzdan; hasır bir sepet
+? Bekleme salonunda Aylin nereye oturdu? | yeşil bir banka | taş bir basamağa; metal bir tabureye; kırmızı bir koltuğa
+? Vapur yanaşırken suya doğru hangi kuş alçaldı? | beyaz bir martı | gri bir güvercin; siyah bir karga; küçük bir serçe
+
+# Seramik Dersi
+> Bora tezgâhın üzerine ıslak bir sünger koydu.
+> Yaptığı kâsenin kenarına küçük üçgenler çizdi.
+> Ders bitince kâseyi alt rafa bıraktı.
+? Bora tezgâhın üzerine ne koydu? | ıslak bir sünger | tahta bir kaşık; temiz bir bez; boş bir bardak
+? Kâsenin kenarında hangi şekiller vardı? | küçük üçgenler | uzun çizgiler; iç içe halkalar; minik kareler
+? Bora kâseyi nereye bıraktı? | alt rafa | pencere önüne; masanın ortasına; kapaklı dolaba
+
+# Piknik Sofrası
+> Nermin çimenlere mavi bir örtü serdi.
+> Sepetten peynirli börek çıkardı.
+> Yemeğin ardından kabukları kâğıt torbaya topladı.
+? Nermin çimenlere ne serdi? | mavi bir örtü | kırmızı bir havlu; sarı bir kilim; kahverengi bir battaniye
+? Nermin sepetten ne çıkardı? | peynirli börek | patatesli poğaça; domatesli sandviç; cevizli kek
+? Kabukları nereye topladı? | kâğıt torbaya | cam kavanoza; boş sepete; derin tabağa
+
+# Gece Treni
+> Melih trene binerken kondüktöre karton bilet uzattı.
+> Kompartımanda montunu kapının arkasındaki askıya astı.
+> Gece tren ilk kez durduğunda camdan taş bir su deposu gördü.
+? Melih kondüktöre ne uzattı? | karton bilet | yolcu listesi; küçük bir fiş; kimlik kartı
+? Melih montunu nereye astı? | kapının arkasındaki askıya | pencere yanındaki kancaya; koridordaki çiviye; koltuğun arkasına
+? Tren ilk kez durduğunda Melih ne gördü? | taş bir su deposu | ahşap bir kulübe; dar bir köprü; büyük bir değirmen
+
+# Mahallede Takas
+> Suna takas masasına iki eski atlas bıraktı.
+> Karşı tezgâhta ahşap bir yapboz seçti.
+> Dönüşte aldığını bisikletinin sepetine koydu.
+? Suna takas masasına ne bıraktı? | iki eski atlas | üç gezi dergisi; bir şiir kitabı; dört masa takvimi
+? Karşı tezgâhta Suna ne seçti? | ahşap bir yapboz | metal bir cetvel; desenli bir fincan; kumaş bir kese
+? Suna aldığını nereye koydu? | bisikletinin sepetine | montunun cebine; pazar arabasına; aracın bagajına
+
+# Sera Gezisi
+> Sera görevlisi girişte sarı çizmeler dağıttı.
+> İlk sırada mor fesleğen yetişiyordu.
+> Çıkış kapısının yanında yuvarlak bir termometre asılıydı.
+? Görevli girişte ne dağıttı? | sarı çizmeler | beyaz önlükler; yeşil şapkalar; mavi eldivenler
+? Seranın ilk sırasında ne yetişiyordu? | mor fesleğen | kıvırcık marul; taze soğan; küçük biberler
+? Çıkış kapısının yanında ne asılıydı? | yuvarlak bir termometre | kare bir saat; tahta bir levha; ince bir cetvel
+
+# Sahafın Rafı
+> İpek kapı dibindeki sepette köy hikâyeleri aradı.
+> Rafların arasında kapağında yel değirmeni olan bir kitap buldu.
+> Sahaf kitabın arasına ince bir ayraç koydu.
+? İpek sepette ne aradı? | köy hikâyeleri | gezi rehberleri; yemek tarifleri; tiyatro metinleri
+? İpek'in bulduğu kitabın kapağında ne vardı? | yel değirmeni | deniz feneri; taş köprü; eski saat
+? Sahaf kitabın arasına ne koydu? | ince bir ayraç | kuru bir yaprak; küçük bir zarf; katlı bir harita
+
+# Çatıdaki Akşam
+> Kerem çatıya katlanır bir sandalye çıkardı.
+> Karşı yamacın üzerinde ince bir hilal belirdi.
+> Aşağı inerken merdiven ışığını ilk sahanlıkta söndürdü.
+? Kerem çatıya ne çıkardı? | katlanır bir sandalye | yün bir battaniye; piknik masası; tahta bir tabure
+? Karşı yamacın üzerinde ne belirdi? | ince bir hilal | parlak bir yıldız; kara bir bulut; soluk bir gökkuşağı
+? Kerem ışığı nerede söndürdü? | ilk sahanlıkta | çatı kapısında; apartman girişinde; son basamakta
+
+# Bisiklet Tamiri
+> Tamirci bisikleti ters çevirip kauçuk bir paspasın üstüne koydu.
+> Arka lastikten kısa bir tel çıkardı.
+> Deneme sürüşü için parkın etrafında bir tur attı.
+? Bisiklet neyin üstüne kondu? | kauçuk bir paspasın | yün bir battaniyenin; ahşap bir paletin; karton bir kutunun
+? Tamirci arka lastikten ne çıkardı? | kısa bir tel | cam parçası; sivri bir taş; kuru bir diken
+? Tamirci deneme sürüşünü nerede yaptı? | parkın etrafında | bisiklet yolunda; dükkânın önünde; avlunun içinde
+
+# Çorba Günü
+> Hale tencereye iki avuç mercimek koydu.
+> Çorbayı kısık ateşte pişirdi.
+> Sofrada çorbanın yanına kızarmış ekmek çıkardı.
+? Hale tencereye ne koydu? | iki avuç mercimek | bir fincan bulgur; bir bardak pirinç; üç kaşık un
+? Hale çorbayı nasıl pişirdi? | kısık ateşte | yüksek ateşte; sıcak fırında; elektrikli ızgarada
+? Hale çorbanın yanında ne servis etti? | kızarmış ekmek | limon dilimleri; tuzlu kraker; taze maydanoz
+
+# Sahne Provası
+> Dekor görevlisi sahnenin ortasına eski bir bavul bıraktı.
+> Prova başlarken kırmızı perde yarıya kadar açıldı.
+> İlk sahneden sonra balkondan kısa bir alkış duyuldu.
+? Sahnenin ortasına ne bırakıldı? | eski bir bavul | kırık bir saat; hasır bir sandalye; boş bir saksı
+? Prova başlarken ne açıldı? | kırmızı perde | yan kapı; dekor penceresi; ahşap kepenk
+? İlk sahneden sonra balkondan ne duyuldu? | kısa bir alkış | zil sesi; sandalye gıcırtısı; uzun bir ıslık
+
+# Bahçe Kapısı
+> Gökçe bahçe kapısının dökülen boyasını tel fırçayla kazıdı.
+> Kapının iki yüzünü açık maviye boyadı.
+> Kuruyan kapının tokmağına ince bir kurdele bağladı.
+? Gökçe boyayı neyle kazıdı? | tel fırçayla | ıslak bezle; bulaşık süngeriyle; zımpara kâğıdıyla
+? Kapı ne renge boyandı? | açık maviye | koyu yeşile; fildişine; kiremit rengine
+? Gökçe tokmağa ne bağladı? | ince bir kurdele | kısa bir ip; renkli bir mendil; küçük bir etiket
+
+# Dağ Yolunda
+> Aslı yürüyüşe çıkarken mataraya soğuk su doldurdu.
+> İlk molasını çamların altındaki düz kayanın üstünde verdi.
+> Zirveye yaklaşırken yokuşun solunda yabani kekik gördü.
+? Aslı mataraya ne koydu? | soğuk su | elma suyu; sıcak çay; ayran
+? Aslı ilk molasını nerede verdi? | düz kayanın üstünde | kesilmiş kütüğün üzerinde; tahta köprünün başında; taş duvarın dibinde
+? Aslı zirveye yaklaşırken hangi bitkiyi gördü? | yabani kekik | dağ nanesi; sarı papatya; kara çalı
+
+# Boş Kavanozlar
+> Banu yıkadığı kavanozları mutfak bezinin üstünde kuruttu.
+> Küçük kavanoza öğütülmüş kimyon doldurdu.
+> Etiketleri kapakların üzerine yapıştırdı.
+? Banu kavanozları nerede kuruttu? | mutfak bezinin üstünde | pencere önünde; bulaşık sepetinde; balkon rafında
+? Küçük kavanozun içine ne kondu? | öğütülmüş kimyon | dövülmüş karabiber; toz tarçın; ince tuz
+? Banu etiketleri nereye yapıştırdı? | kapakların üzerine | kavanozların altına; rafın kenarına; dolabın kapısına
+
+# Kasaba Postası
+> Postacı küçük paketin üzerine mor bir damga bastı.
+> Paketi kalın ipli torbaya koydu.
+> Teslim adresine kestane ağacının yanındaki patikadan ulaştı.
+? Paketin üzerine ne basıldı? | mor bir damga | yuvarlak bir mühür; mavi bir işaret; beyaz bir çıkartma
+? Paket hangi torbaya kondu? | kalın ipli torbaya | yeşil file torbaya; ince bez torbaya; fermuarlı torbaya
+? Postacı adrese hangi yoldan ulaştı? | kestane ağacının yanındaki patikadan | dereyi geçen köprüden; kahvenin önündeki sokaktan; avlunun arka kapısından
+
+# Yazlık Sinema
+> Bilet sırasının başında küçük bir tebeşir tahtası duruyordu.
+> Ayşe üçüncü sıradaki mavi mindere oturdu.
+> Film başlamadan önce hoparlörden piyano sesi geldi.
+? Bilet sırasının başında ne vardı? | küçük bir tebeşir tahtası | tahta bir sehpa; metal bir çerçeve; kumaş bir afiş
+? Ayşe nereye oturdu? | üçüncü sıradaki mavi mindere | en arkadaki kırmızı koltuğa; koridor başındaki sandalyeye; öndeki sarı mindere
+? Filmden önce hangi ses duyuldu? | piyano sesi | keman sesi; yağmur sesi; kuş sesi
+
+# Ada Gezisi
+> Deniz limandaki büfeden susamlı bir simit aldı.
+> Limandan sonra taş merdivenleri tırmandı.
+> Tepede küçük bir seyir defteri buldu.
+? Deniz büfeden ne aldı? | susamlı bir simit | zeytinli bir açma; kaşarlı tost; tahinli çörek
+? Deniz limandan sonra neyi tırmandı? | taş merdivenleri | yokuşlu bir sokağı; ahşap basamakları; kıvrımlı bir patikayı
+? Deniz tepede ne buldu? | küçük bir seyir defteri | renkli bir pusula; tahta bir dürbün; eski bir kartpostal
+
+# Mutfak Penceresi
+> Ferda pencerenin iç tarafına bakır bir saksı koydu.
+> Bir hafta sonra topraktan iki ince filiz çıktı.
+> Ferda filizlerin boyunu tahta cetvelle ölçtü.
+? Ferda pencerenin iç tarafına ne koydu? | bakır bir saksı | cam bir şişe; seramik bir vazo; teneke bir kutu
+? Bir hafta sonra topraktan ne çıktı? | iki ince filiz | üç sarı yaprak; tek bir tomurcuk; dört yeni dal
+? Ferda filizlerin boyunu neyle ölçtü? | tahta cetvelle | mezurayla; kâğıt şeritle; karton şablonla
+
+# Sabah Yüzüşü
+> Nil havuzun girişinde turuncu bone taktı.
+> Yüzmeden önce terliklerini metal dolaba koydu.
+> Havuzdan çıkınca omzuna kareli havlusunu attı.
+? Nil girişte ne taktı? | turuncu bone | mavi yüzücü gözlüğü; sarı kulak tıkacı; yeşil saç tokası
+? Nil terliklerini nereye koydu? | metal dolaba | ahşap sehpaya; duş kabinine; bez torbaya
+? Nil omzuna ne attı? | kareli havlusunu | yün şalını; çizgili tişörtünü; kapüşonlu montunu
+
+# Tavan Arasında
+> Cem tavan arasını el feneriyle aydınlattı.
+> Sandığın alt gözünde sararmış mektuplar vardı.
+> Mektupları aşağıya karton bir kutuyla indirdi.
+? Cem tavan arasını neyle aydınlattı? | el feneriyle | masa lambasıyla; kamp feneriyle; telefon ekranıyla
+? Sandığın alt gözünde ne vardı? | sararmış mektuplar | eski defterler; soluk fotoğraflar; işlemeli örtüler
+? Cem mektupları neyle indirdi? | karton bir kutuyla | hasır bir sepetle; kumaş bir çantayla; deri bir valizle
+
+# Yeni Düğme
+> Terzi müşteri için tezgâha kadife bir ceket yaydı.
+> Eksik düğmenin yerine sedef düğme seçti.
+> Ceketi teslim etmeden önce yakasını buharla düzeltti.
+? Terzi tezgâha ne yaydı? | kadife bir ceket | yün bir palto; keten bir pantolon; pamuklu bir önlük
+? Terzi hangi tür düğmeyi seçti? | sedef düğme | tahta düğme; metal çıtçıt; deri kopça
+? Terzi yakayı neyle düzeltti? | buharla | fırçayla; çengelli iğneyle; kuru bezle
+
+# Fırın Kuyruğu
+> Duru fırının önünde beşinci sırada bekledi.
+> Fırıncı tezgâha yuvarlak pideler dizdi.
+> Duru eve götüreceği pideyi bez torbasına koydu.
+? Duru sırada kaçıncıydı? | beşinci | ikinci; üçüncü; yedinci
+? Fırıncı tezgâha ne dizdi? | yuvarlak pideler | ince simitler; susamlı çörekler; uzun somunlar
+? Duru pideyi nereye koydu? | bez torbasına | hasır sepetine; kâğıt çantasına; karton kutusuna
+
+# İlk Kar
+> Sabah Okan pencere önündeki taze karda kedi izleri gördü.
+> Öğlene doğru apartmanın önünü plastik kürekle temizledi.
+> Eve dönünce ıslak eldivenlerini peteğe astı.
+? Okan karda ne gördü? | kedi izleri | kuş tüyleri; çam yaprakları; bisiklet izleri
+? Okan apartmanın önünü neyle temizledi? | plastik kürekle | tahta süpürgeyle; metal tırmıkla; uzun hortumla
+? Okan eldivenlerini nereye astı? | peteğe | kapı tokmağına; sandalye arkasına; perde çubuğuna
+
+# Elma Toplama
+> Neşe bahçede alçak dallardan kırmızı elmalar topladı.
+> Ezilmiş olanları ayrı bir kovaya koydu.
+> Sağlam elmaları kilerdeki tahta kasaya dizdi.
+? Neşe alçak dallardan ne topladı? | kırmızı elmalar | yeşil armutlar; sarı ayvalar; mor erikler
+? Ezilmiş meyveler nereye kondu? | ayrı bir kovaya | metal bir leğene; delikli bir sepete; derin bir tepsiye
+? Sağlam elmalar nereye dizildi? | kilerdeki tahta kasaya | mutfaktaki cam kaba; salondaki büfeye; balkondaki raflara
+
+# Bozulan Saat
+> Mete saati duvardan alıp mutfak masasına yatırdı.
+> Arka kapağı ince tornavidayla açtı.
+> Saati yeniden astığında akrep ikinin üzerine gelmişti.
+? Mete saati nereye yatırdı? | mutfak masasına | koridordaki rafa; salondaki kanepeye; balkon tezgâhına
+? Arka kapak neyle açıldı? | ince tornavidayla | kısa cetvelle; küçük kaşıkla; sivri makasla
+? Saat yeniden asıldığında akrep kadranda nereye gelmişti? | ikinin üzerine | üçün hizasına; altının üzerine; dokuzun hizasına
+
+# Atölye Köşesi
+> İnci yeni rafın ölçüsünü kâğıda kurşun kalemle çizdi.
+> Tahtaları iki kısa çiviyle birleştirdi.
+> Bitirdiği rafın üstüne boş saksılar dizdi.
+? İnci çizimi neyle yaptı? | kurşun kalemle | keçeli kalemle; mavi tebeşirle; kırmızı kalemle
+? Tahtaları neyle birleştirdi? | iki kısa çiviyle | dört uzun vidayla; bir tüp tutkalla; üç metal kancayla
+? İnci rafa ne dizdi? | boş saksılar | küçük kutular; katlı havlular; eski dergiler
+
+# Yağmurlu Durak
+> Yaren durağa gelirken lacivert şemsiye taşıyordu.
+> Durağın çatısından su damladığı için camın arkasına geçti.
+> Gelen otobüsün ön tabelasında istasyon yazıyordu.
+? Yaren ne taşıyordu? | lacivert şemsiye | turuncu yağmurluk; siyah çanta; yeşil baston
+? Yaren durakta nereye geçti? | camın arkasına | çatının ortasına; bankın ucuna; tabelanın altına
+? Otobüsün tabelasında hangi kelime yazıyordu? | istasyon | merkez; üniversite; liman
+
+# Tezgâhtaki Tepsi
+> Sibel tatlı için kayısıları ortadan ikiye böldü.
+> Meyveleri kenarlı bir tepsiye dizdi.
+> Fırından çıkarınca üzerlerine dövülmüş ceviz serpti.
+? Sibel kayısıları nasıl böldü? | ortadan ikiye | ince dilimlere; iri küplere; dört eşit parçaya
+? Meyveler neye dizildi? | kenarlı bir tepsiye | yuvarlak bir tabağa; derin bir kâseye; cam bir kavanoza
+? Pişen kayısıların üzerine ne serpildi? | dövülmüş ceviz | pudra şekeri; öğütülmüş fındık; toz tarçın
+
+# Kuş Gözlemi
+> Tuna gölet kıyısına küçük bir dürbün getirdi.
+> Sazların arasından iki ördek çıktı.
+> Eve dönerken gözlem defterine göletin krokisini çizdi.
+? Tuna gölet kıyısına ne getirdi? | küçük bir dürbün | ahşap bir tripod; büyük bir şemsiye; cam bir şişe
+? Sazların arasından ne çıktı? | iki ördek | üç kaz; dört serçe; bir leylek
+? Tuna defterine ne çizdi? | göletin krokisini | bir kuşun kanadını; yürüyüş yolunu; sazların gölgesini
+
+# Müze Avlusu
+> Seda müzeye girerken kapıdan katlanmış bir plan aldı.
+> Avlunun ortasında üstü yosun tutmuş bir çeşme vardı.
+> Çıkarken broşürünü girişin yanındaki kâğıt kutusuna bıraktı.
+? Seda kapıdan ne aldı? | katlanmış bir plan | renkli bir etiket; boş bir defter; sergi bileti
+? Müze avlusunun ortasında ne vardı? | üstü yosun tutmuş bir çeşme | taş bir masa; çatlak bir sütun; demir bir lamba
+? Seda broşürünü nereye bıraktı? | girişin yanındaki kâğıt kutusuna | avludaki çöp kovasına; bankın altına; bilet masasının üzerine
+
+# Parkta Sabah
+> Leyla koşuya başlarken kolundaki saatin kronometresini açtı.
+> Gölet kıyısında devrilmiş bir dalın üzerinden atladı.
+> Koşu bitince taş duvarın yanında su içti.
+? Leyla saatinin hangi özelliğini açtı? | kronometresini | alarmını; gece ışığını; adım sayacını
+? Leyla neyin üzerinden atladı? | devrilmiş bir dalın | çatlamış bir taşın; boş bir şişenin; ıslak bir bankın
+? Leyla nerede su içti? | taş duvarın yanında | parkın girişinde; çeşmenin altında; göletin kıyısında
+
+# Yeni Adres
+> Emre taşınma sabahı kapısına kâğıttan bir numara yapıştırdı.
+> İlk gelen koli kitaplarla doluydu.
+> Akşam boş kutuları koridorda üst üste koydu.
+? Emre kapısına ne yapıştırdı? | kâğıttan bir numara | metal bir plaka; tahta bir harf; renkli bir resim
+? İlk gelen koli neyle doluydu? | kitaplarla | tabaklarla; perdelerle; havlularla
+? Emre boş kutuları nerede üst üste koydu? | koridorda | balkonda; mutfakta; kilerde

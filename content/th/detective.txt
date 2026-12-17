@@ -1,0 +1,272 @@
+The orchid label	ป้ายชื่อกล้วยไม้
+A greenhouse volunteer moved an orchid to the mist bench and left the name card behind. The staff need to know who moved it before they update the watering log.	อาสาสมัครในเรือนเพาะชำย้ายกล้วยไม้ไปที่โต๊ะพ่นหมอก แต่ทิ้งป้ายชื่อไว้ที่เดิม เจ้าหน้าที่ต้องรู้ว่าใครย้ายก่อนจะปรับบันทึกการรดน้ำ
+Entry	ทางเข้า
+East door	ประตูฝั่งตะวันออก
+West door	ประตูฝั่งตะวันตก
+Carrier	ภาชนะขนย้าย
+Tray	ถาด
+Basket	ตะกร้า
+Token	เบี้ย
+Cedar	ไม้ซีดาร์
+Pine	ไม้สน
+Door log	บันทึกการเข้าออก
+The mover came through the east door.	คนที่ย้ายกล้วยไม้เข้าทางประตูฝั่งตะวันออก
+Bench attendant	ผู้ดูแลโต๊ะ
+The orchid arrived on a tray.	กล้วยไม้ถูกนำมาในถาด
+Checked tag	ป้ายลงทะเบียน
+The mover checked in with a cedar token.	คนที่ย้ายกล้วยไม้ใช้เบี้ยไม้ซีดาร์ลงทะเบียน
+A shifted atlas	หนังสือแผนที่ถูกส่งผิดที่
+An atlas intended for the print table reached the reading alcove. The librarian is tracing the handoff to correct the next delivery.	หนังสือแผนที่ที่ควรส่งไปโต๊ะพิมพ์กลับไปถึงมุมอ่านหนังสือ บรรณารักษ์กำลังตรวจสอบว่าใครรับส่งหนังสือ เพื่อให้การส่งครั้งหน้าถูกต้อง
+Pickup	จุดรับ
+Oak desk	โต๊ะไม้โอ๊ก
+Return shelf	ชั้นวางหนังสือคืน
+Slip	ใบแนบ
+Blue	สีฟ้า
+White	สีขาว
+Cart	รถเข็น
+Short	เตี้ย
+Tall	สูง
+Desk tally	ใบนับของที่โต๊ะ
+The courier collected it from the oak desk.	คนส่งของรับหนังสือจากโต๊ะไม้โอ๊ก
+Paper sleeve	ซองกระดาษ
+The atlas kept its original blue slip.	หนังสือแผนที่ยังมีใบแนบสีฟ้าใบเดิม
+Aisle camera	กล้องตรงทางเดิน
+Only the tall cart entered the alcove with the atlas.	มีเพียงรถเข็นทรงสูงที่นำหนังสือแผนที่เข้าไปในมุมอ่านหนังสือ
+A glaze test	ทดลองเคลือบถ้วย
+A studio shelf holds a test cup with an unfamiliar finish. The potters want to credit the maker on their firing chart.	บนชั้นในห้องทำเครื่องปั้นมีถ้วยทดลองที่ผิวเคลือบดูไม่คุ้นตา ช่างปั้นอยากลงชื่อคนทำไว้ในตารางเผา
+Clay	ดิน
+Red	สีแดง
+Ivory	สีงาช้าง
+Kiln rack	ชั้นวางในเตาเผา
+Upper	ชั้นบน
+Lower	ชั้นล่าง
+Stamp	ตราประทับ
+Leaf	รูปใบไม้
+Wave	รูปคลื่น
+Bare foot	ก้นถ้วยไม่เคลือบ
+The unglazed base is red clay.	ก้นถ้วยส่วนที่ไม่เคลือบเป็นดินสีแดง
+Firing map	ผังเตาเผา
+The test cup was unloaded from the upper rack.	ถ้วยทดลองถูกนำออกจากชั้นบน
+Maker’s mark	เครื่องหมายของช่าง
+The stamp under the handle is a wave.	ตราใต้หูถ้วยเป็นรูปคลื่น
+The ferry lantern	โคมไฟเรือข้ามฟาก
+A lantern meant for the landing is now hanging at the ticket booth. The team needs the person who relocated it to confirm the new closing checklist.	โคมไฟที่ควรอยู่ตรงจุดขึ้นลงเรือตอนนี้แขวนอยู่ที่ช่องขายตั๋ว ทีมงานต้องให้คนที่ย้ายโคมช่วยยืนยันรายการตรวจใหม่ก่อนปิดงาน
+Shift	กะ
+Dawn	รุ่งเช้า
+Noon	เที่ยงวัน
+Hook	ตะขอ
+Brass	ทองเหลือง
+Iron	เหล็ก
+Tie	เชือกผูก
+Cotton	ฝ้าย
+Jute	ปอกระเจา
+Clock sheet	ใบบันทึกเวลา
+The lantern was moved at dawn.	โคมไฟถูกย้ายตอนรุ่งเช้า
+Fitting invoice	ใบแจ้งหนี้ค่าอุปกรณ์ติดตั้ง
+The fitted hook is brass.	ตะขอที่ติดตั้งเป็นทองเหลือง
+Knot photo	ภาพปมเชือก
+The rope runner identified a cotton tie.	คนดูแลเชือกระบุว่าเป็นเชือกผูกที่ทำจากฝ้าย
+The seed exchange	งานแลกเมล็ดพันธุ์
+Winter beans were shelved with the spring stock. The seed library needs the handoff record before the exchange opens.	เมล็ดถั่วสำหรับปลูกหน้าหนาวถูกวางรวมกับเมล็ดพันธุ์สำหรับฤดูใบไม้ผลิ ห้องสมุดเมล็ดพันธุ์ต้องใช้บันทึกการส่งมอบก่อนเริ่มงานแลกเมล็ดพันธุ์
+Box	กล่อง
+Green	สีเขียว
+Orange	สีส้ม
+Label	ป้าย
+Handwritten	เขียนด้วยมือ
+Stamped	ประทับตรา
+Shelf time	เวลาขึ้นชั้น
+09:20	09:20
+10:10	10:10
+Seal	วัสดุปิดห่อ
+Twine	เชือกเส้นเล็ก
+Paper strip	แถบกระดาษ
+Shelf note	บันทึกบนชั้น
+The packet arrived in a green box.	ซองเมล็ดพันธุ์ถูกส่งมาในกล่องสีเขียว
+Packet label	ป้ายบนซอง
+The label is handwritten.	ป้ายเขียนด้วยมือ
+Handoff entry	บันทึกการส่งมอบ
+The handoff was recorded at 09:20.	มีการบันทึกการส่งมอบเวลา 09:20 น.
+Seal photo	ภาพวัสดุปิดห่อ
+Twine is still wrapped around the packet.	เชือกเส้นเล็กยังพันอยู่รอบซองเมล็ดพันธุ์
+The unsigned poster	โปสเตอร์ไร้ลายเซ็น
+The river fair hung a hand-printed poster without its maker’s name. Four signed work records remain at the studio.	งานรื่นเริงริมแม่น้ำแขวนโปสเตอร์พิมพ์มือที่ไม่มีชื่อคนทำ ในห้องพิมพ์ยังมีบันทึกงานที่เซ็นชื่อไว้สี่ฉบับ
+Paper	กระดาษ
+Cream	สีครีม
+Gray	สีเทา
+Ink	หมึก
+Indigo	สีคราม
+Umber	สีน้ำตาลดิน
+Press	อุปกรณ์พิมพ์
+Hand press	แท่นพิมพ์มือ
+Roller	ลูกกลิ้ง
+Drying line	ราวตาก
+Window	ริมหน้าต่าง
+Hall	โถงทางเดิน
+Paper sample	ตัวอย่างกระดาษ
+The blank margin is cream.	ขอบกระดาษส่วนที่เว้นว่างเป็นสีครีม
+Ink swatch	ตัวอย่างสีหมึก
+The pigment is the studio’s indigo.	สีที่ใช้คือสีครามของห้องพิมพ์
+Print master	ช่างพิมพ์
+The edge impression came from the hand press.	รอยกดตรงขอบมาจากแท่นพิมพ์มือ
+Drying tag	ป้ายราวตาก
+The drying tag names the window line.	ป้ายระบุว่าตากที่ราวริมหน้าต่าง
+Clockwork bird	นกกลไก
+A mechanical bird has a new spring. The conservator needs its repairer to confirm the interval between test runs.	นกกลไกเพิ่งเปลี่ยนสปริง ผู้ดูแลต้องให้คนที่ซ่อมยืนยันว่าการทดสอบแต่ละรอบเว้นช่วงนานเท่าไร
+Spring	สปริง
+Fine	เส้นเล็ก
+Heavy	เส้นหนา
+Bench	โต๊ะช่าง
+Front	ด้านหน้า
+Side	ด้านข้าง
+Back	ด้านหลัง
+Test length	ระยะเวลาทดสอบ
+30 seconds	30 วินาที
+60 seconds	60 วินาที
+Padding	วัสดุรอง
+Felt	ผ้าสักหลาด
+Cork	ไม้ก๊อก
+Parts list	รายการอะไหล่
+The replacement was a fine spring.	สปริงที่เปลี่ยนเข้าไปเป็นแบบเส้นเล็ก
+Bench marshal	ผู้ดูแลโต๊ะช่าง
+The bird was repaired at the front or side bench.	นกกลไกถูกซ่อมที่โต๊ะช่างด้านหน้าหรือด้านข้าง
+Timer tape	แถบบันทึกเวลา
+The first run lasted 30 seconds.	การทดสอบรอบแรกใช้เวลา 30 วินาที
+Packing sample	ตัวอย่างวัสดุรอง
+The work tray was lined with felt.	ถาดวางงานรองด้วยผ้าสักหลาด
+A tide chart redraw	แผนภูมิน้ำขึ้นน้ำลงฉบับแก้ไข
+The harbor classroom received a corrected tide chart without a signature. The instructor wants the author to explain the new readings.	ห้องเรียนที่ท่าเรือได้รับแผนภูมิน้ำขึ้นน้ำลงฉบับแก้ไขที่ไม่ได้ลงชื่อ ผู้สอนอยากให้คนที่แก้มาอธิบายค่าที่อ่านได้ใหม่
+Paper size	ขนาดกระดาษ
+A3	A3
+A4	A4
+Reference	แหล่งอ้างอิง
+Morning gauge	ค่าระดับน้ำช่วงเช้า
+Evening gauge	ค่าระดับน้ำช่วงเย็น
+Pencil	ดินสอ
+Graphite	ไส้กราไฟต์
+Wax	ไส้ไข
+Delivery	จุดส่ง
+Map drawer	ลิ้นชักแผนที่
+Classroom desk	โต๊ะในห้องเรียน
+Sheet gauge	ที่วัดขนาดกระดาษ
+The redraw is on A3 paper.	แผนภูมิฉบับแก้ไขอยู่บนกระดาษ A3
+Reading correction	ค่าที่แก้ไข
+The revised points use the morning gauge.	จุดที่แก้ไขอ้างอิงค่าระดับน้ำช่วงเช้า
+Margin test	ตรวจรอยที่ขอบกระดาษ
+The marks were made with graphite.	รอยขีดมาจากดินสอไส้กราไฟต์
+Delivery tray	ถาดรับเอกสาร
+The redraw was collected from the map drawer.	มีคนรับแผนภูมิฉบับแก้ไขจากลิ้นชักแผนที่
+The observatory mount	ฐานตั้งในหอดูดาว
+Someone realigned the hand-cranked sky model before the demonstration. The instructor needs to confirm the adjustment with that worker.	มีคนปรับแนวแบบจำลองท้องฟ้าแบบมือหมุนก่อนการสาธิต ผู้สอนต้องตรวจสอบการปรับตั้งกับคนที่ลงมือทำ
+Station	จุดปฏิบัติงาน
+Dome	โดม
+Yard	ลาน
+Hex key	ประแจหกเหลี่ยม
+Long	ด้ามยาว
+Mark	เครื่องหมาย
+Checklist	รายการตรวจ
+Printed	ฉบับพิมพ์
+Digital	ฉบับดิจิทัล
+Lens cover	ที่คลุมเลนส์
+Velvet	ผ้ากำมะหยี่
+Canvas	ผ้าใบ
+Bell	สัญญาณกระดิ่ง
+Single	หนึ่งครั้ง
+Double	สองครั้ง
+Floor log	บันทึกประจำพื้นที่
+The mount was adjusted inside the dome.	ฐานตั้งถูกปรับภายในโดม
+Tool check	ตรวจเครื่องมือ
+The worker used the short hex key.	คนที่ปรับฐานใช้ประแจหกเหลี่ยมด้ามสั้น
+Witness pair	คำให้การจากพยานสองคน
+The worker used the white mark or the printed checklist.	คนที่ปรับฐานใช้เครื่องหมายสีขาวหรือรายการตรวจฉบับพิมพ์
+Cover and bell	ที่คลุมและกระดิ่ง
+The cover was velvet, and the handoff used a single bell.	ที่คลุมเลนส์เป็นผ้ากำมะหยี่ และตอนส่งมอบมีการให้สัญญาณกระดิ่งหนึ่งครั้ง
+Cover sample	ตัวอย่างผ้าคลุม
+The cover’s fabric is velvet.	ผ้าที่ใช้คลุมเลนส์เป็นผ้ากำมะหยี่
+Puppet theatre cue	คิวการแสดงหุ่น
+A new cue raises the paper moon in the final scene. The crew wants to find the person who rehearsed it and confirm the timing.	มีคิวใหม่ให้ยกพระจันทร์กระดาษขึ้นในฉากสุดท้าย ทีมงานอยากรู้ว่าใครซ้อมคิวนี้ เพื่อยืนยันจังหวะให้ตรงกัน
+Script	บทการแสดง
+Green copy	ฉบับสีเขียว
+Red copy	ฉบับสีแดง
+Curtain left	ม่านฝั่งซ้าย
+Curtain right	ม่านฝั่งขวา
+Signal	สัญญาณ
+Finger snap	ดีดนิ้ว
+Wood tap	เคาะไม้
+Cord	เชือก
+Silver	สีเงิน
+Gold	สีทอง
+Moon material	วัสดุทำพระจันทร์
+Rice paper	กระดาษข้าว
+Tracing paper	กระดาษลอกลาย
+Desk key	กุญแจโต๊ะ
+Round	ทรงกลม
+Square	ทรงสี่เหลี่ยม
+Script tab	แถบคั่นบท
+The cue is written in the green copy.	คิวนี้เขียนไว้ในบทฉบับสีเขียว
+Stage watcher	ผู้สังเกตการณ์ข้างเวที
+The rehearsing operator entered at curtain left.	คนที่ซ้อมคิวเข้าทางม่านฝั่งซ้าย
+Sound or cord	เสียงหรือเชือก
+The cue used a finger snap or a silver cord.	คิวนี้ใช้เสียงดีดนิ้วหรือเชือกสีเงิน
+Materials and key	วัสดุและกุญแจ
+The moon was rice paper, and the desk key was round.	พระจันทร์ทำจากกระดาษข้าว และกุญแจโต๊ะเป็นทรงกลม
+Key receipt	ใบรับกุญแจ
+The key checked out for this rehearsal was round.	กุญแจที่เบิกไปใช้ซ้อมครั้งนี้เป็นทรงกลม
+The ribbon gallery	ริบบิ้นในห้องจัดแสดง
+A woven ribbon was rotated to show a different edge. The gallery must identify the installer who measured the new angle.	มีคนหมุนริบบิ้นทอให้เห็นขอบอีกด้าน ทางห้องจัดแสดงต้องหาว่าช่างติดตั้งคนไหนวัดมุมใหม่
+Frame	กรอบ
+Walnut	ไม้วอลนัต
+Birch	ไม้เบิร์ช
+Angle	มุม
+30 degrees	30 องศา
+45 degrees	45 องศา
+Tool	เครื่องมือ
+Protractor	ไม้โปรแทรกเตอร์
+Square rule	ไม้ฉาก
+Record tag	ป้ายบันทึก
+Cloth	ผ้า
+Card	กระดาษการ์ด
+Lamp	โคมไฟ
+Low	ตำแหน่งต่ำ
+High	ตำแหน่งสูง
+Fastener	ตัวยึด
+Pin	เข็มหมุด
+Clip	ตัวหนีบ
+Frame record	บันทึกกรอบ
+The installer worked on a walnut frame.	ช่างติดตั้งทำงานกับกรอบไม้วอลนัต
+Angle mark	รอยระบุมุม
+The final angle was 30 degrees.	มุมสุดท้ายอยู่ที่ 30 องศา
+Tools or tag	เครื่องมือหรือป้าย
+The installer used a protractor or logged the work on cloth.	ช่างติดตั้งใช้ไม้โปรแทรกเตอร์หรือบันทึกงานลงบนป้ายผ้า
+Photo details	รายละเอียดในภาพ
+The photo shows the low lamp and a pin fastener.	ในภาพเห็นโคมไฟที่อยู่ตำแหน่งต่ำและเข็มหมุดที่ใช้ยึด
+Fastener drawer	ลิ้นชักตัวยึด
+The matching fastener was filed with the pins.	ตัวยึดที่ตรงกันถูกเก็บรวมกับเข็มหมุด
+The music box trial	ทดสอบกล่องดนตรี
+A music box plays a slower tune after a workshop trial. The curator wants the technician who logged the new tempo.	กล่องดนตรีเล่นเพลงช้าลงหลังการทดสอบในห้องช่าง ภัณฑารักษ์ต้องการพบช่างที่บันทึกความเร็วใหม่ไว้
+Test room	ห้องทดสอบ
+Quiet room	ห้องเงียบ
+Main hall	โถงหลัก
+Tempo	ความเร็วของเพลง
+72 bpm	72 จังหวะต่อนาที
+84 bpm	84 จังหวะต่อนาที
+Oil	น้ำมัน
+Light	ความหนืดต่ำ
+Medium	ความหนืดปานกลาง
+Timing card	บัตรจับเวลา
+Striped	มีลายทาง
+Plain	ไม่มีลาย
+Lid rest	ที่รองฝา
+Wood	ไม้
+Rubber	ยาง
+Meter	เครื่องวัด
+Analog	แอนะล็อก
+Room booking	บันทึกการจองห้อง
+The trial happened in the quiet room.	การทดสอบจัดขึ้นในห้องเงียบ
+Tempo sheet	ใบบันทึกความเร็วเพลง
+The logged tempo was 72 bpm.	บันทึกระบุความเร็ว 72 จังหวะต่อนาที
+Oil or card	น้ำมันหรือบัตร
+The trial used light oil or a striped timing card.	การทดสอบใช้น้ำมันความหนืดต่ำหรือบัตรจับเวลาลายทาง
+Work photo	ภาพขณะทำงาน
+The lid rested on wood and the meter was analog.	ฝาวางอยู่บนที่รองไม้ และเครื่องวัดเป็นแบบแอนะล็อก
+Meter return	บันทึกคืนเครื่องวัด
+An analog meter was returned after the trial.	มีการคืนเครื่องวัดแบบแอนะล็อกหลังการทดสอบ

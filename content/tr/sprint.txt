@@ -1,0 +1,96 @@
+# Ece cumartesi sabahı mahalle pazarına gitti. Dönüşte bir kilo armut aldı ve meyveleri file çantasında taşıdı.
+Ece alışverişe haftanın hangi günü gitti? | cumartesi | salı, perşembe, cuma
+Ece hangi meyveyi aldı? | armut | şeftali, elma, erik
+# Apartmanın girişindeki posta kutuları pazartesi günü değiştirildi. Yeni kutuların üzerinde daire numaraları var.
+Posta kutuları ne zaman değiştirildi? | pazartesi günü | cuma günü, çarşamba günü, pazar günü
+Yeni kutuların üzerinde ne var? | daire numaraları | kiracı adları, renkli çıkartmalar, çiçek desenleri
+# Serkan öğle arasında sahafa uğradı. Vitrinden bir şehir rehberi alıp çantasının ön gözüne koydu.
+Serkan sahafta ne satın aldı? | şehir rehberi | öykü kitabı, sözlük, şiir dergisi
+Serkan aldığını nereye koydu? | çantasının ön gözüne | montunun iç cebine, bez torbasına, bisikletinin sepetine
+# Belediye atölyesinde akşamları seramik dersi veriliyor. İlk derste kursa gelenler kilden küçük bir kâse yaptı.
+Seramik dersi günün hangi saatlerinde veriliyor? | akşamları | sabahları, öğle saatlerinde, gece yarısı
+İlk derste kursta ne yapıldı? | küçük bir kâse | duvar süsü, çiçek saksısı, uzun bir vazo
+# Deniz kıyısındaki yürüyüş yolu tahta iskelede bitiyor. İskeleye varmadan hemen önce solda bir çeşme var.
+Yürüyüş yolu nerede bitiyor? | tahta iskelede | balıkçı barınağında, kumluk koyda, çay bahçesinde
+İskeleye varmadan hemen önce solda ne var? | çeşme | bank, bilet gişesi, büfe
+# Derya perşembe günü kütüphaneden iki dergi ödünç aldı. Dergileri gelecek hafta iade edecek.
+Derya kütüphaneden kaç dergi aldı? | iki | üç, dört, beş
+Derya dergileri ne zaman iade edecek? | gelecek hafta | yarın, gelecek ay, dönem sonunda
+# Zeynep balkondaki büyük saksıya fesleğen ekti. Tohumları eski bir sürahiyle suladı.
+Zeynep büyük saksıya ne ekti? | fesleğen | nane, kekik, maydanoz
+Zeynep tohumları neyle suladı? | eski bir sürahiyle | plastik bir kovayla, bir hortumla, bir şişeyle
+# Mahalledeki tamirci bugün kepengini saat onda açtı. İlk müşterinin bisikletine yeni bir zincir taktı.
+Tamirci dükkânı saat kaçta açtı? | onda | dokuzda, sekizde, on birde
+Bisiklette değiştirilen parça hangisiydi? | zincir | sele, zil, arka lastik
+# Kasabaya giden minibüs bugün köprüden önce durdu. Şoför yol kenarındaki fırına iki kasa ekmek bıraktı.
+Minibüs köprüye göre nerede durdu? | köprüden önce | köprünün ortasında, karşı kıyıda, köprünün altında
+Şoför fırına kaç kasa ekmek bıraktı? | iki | üç, beş, altı
+# Pelin çalışma masasının üstündeki lambanın ampulünü değiştirdi. Yedek ampulü mavi takım çantasında buldu.
+Pelin hangi lambanın ampulünü değiştirdi? | çalışma masasının üstündeki lambanın | koridordaki lambanın, mutfak tavanındaki lambanın, balkon kapısındaki lambanın
+Pelin yedek ampulü nerede buldu? | mavi takım çantasında | üst rafta, kilerdeki kutuda, şifonyerin çekmecesinde
+# Sinan bahçedeki dut ağacının altına üç minder serdi. Hava serinleyince kahvaltı sofrasını mutfakta kurdu.
+Sinan minderleri nereye serdi? | dut ağacının altına | asmanın dibine, verandaya, çardağın önüne
+Sinan kahvaltı sofrasını nerede kurdu? | mutfakta | salonda, balkonda, avluda
+# Kitap kulübü bu ay bir gezi yazısı okudu. Kulübün buluşması kütüphanenin ikinci katında yapıldı.
+Kitap kulübü bu ay ne okudu? | gezi yazısı | şiir seçkisi, günlük, tiyatro oyunu
+Kulüp nerede buluştu? | kütüphanenin ikinci katında | kütüphanenin bahçesinde, okulun toplantı salonunda, belediye avlusunda
+# Yağmur dinince Selim pencereyi açtı. Pencerenin önündeki korkuluğa bir serçe kondu.
+Selim pencereyi ne zaman açtı? | yağmur dinince | güneş batınca, uyandıktan hemen sonra, öğle yemeğinden önce
+Korkuluğa hangi kuş kondu? | serçe | kırlangıç, güvercin, saksağan
+# Gönüllüler parkta kuru yaprakları topladı. Topladıkları yaprakları yeşil bir el arabasıyla bahçenin arkasına taşıdılar.
+Gönüllüler parkta ne topladı? | kuru yaprakları | boş şişeleri, kozalakları, plastik kapakları
+Gönüllülerin kullandığı el arabası ne renkti? | yeşil | turuncu, gri, kırmızı
+# Funda mutfağa asmak için kare biçiminde bir saat aldı. Saatin açık renkli çerçevesi için ahşap kullanılmıştı.
+Funda'nın aldığı saat ne biçimindeydi? | kare | oval, yuvarlak, üçgen
+Saatin çerçevesi hangi malzemeden yapılmıştı? | ahşap | metal, plastik, seramik
+# Köy meydanında sabah kurulan tezgâhta keçi peyniri satılıyordu. Satıcı peyniri tarttıktan sonra yağlı kâğıda sardı.
+Köy meydanındaki tezgâhta hangi peynir satılıyordu? | keçi peyniri | tulum peyniri, dil peyniri, örgü peyniri
+Satıcı peyniri neye sardı? | yağlı kâğıda | kumaş keseye, karton kutuya, alüminyum folyoya
+# Fotoğraf sergisinin girişindeki resimde eski bir tren istasyonu vardı. Sergi ziyaretçilere saat altıya kadar açıktı.
+Serginin girişindeki resimde ne vardı? | eski bir tren istasyonu | taş bir köprü, çarşı meydanı, eski bir değirmen
+Sergi saat kaça kadar açıktı? | altıya | beşe, dörde, yediye
+# Otelin arka bahçesindeki taş yol küçük bir havuza çıkıyor. Havuzun yanında iki beyaz sandalye duruyor.
+Oteldeki taş yol nereye çıkıyor? | küçük bir havuza | bir çardağa, geniş bir terasa, otoparka
+Havuzun yanındaki sandalyeler ne renkti? | beyaz | siyah, sarı, yeşil
+# Anahtarını evde unutan Can apartmanın önünde komşusunu bekledi. Komşusu gelene kadar basamakta oturup gazete okudu.
+Can neyi evde unutmuştu? | anahtarını | telefonunu, cüzdanını, gözlüğünü
+Can beklerken ne okudu? | gazete | dergi, roman, broşür
+# Melis perdenin sökülen yerini lacivert iple dikti. İğneyi işi bitince küçük teneke kutuya kaldırdı.
+Melis ne renk ip kullandı? | lacivert | bej, pembe, kahverengi
+Melis iğneyi nereye kaldırdı? | küçük teneke kutuya | cam kavanoza, ahşap çekmeceye, dikiş sepetine
+# Sahil kasabasının pazarında turunç reçeli satılıyordu. Tezgâhtaki kavanozların kapaklarına kareli kumaş bağlanmıştı.
+Sahil kasabasının pazarında hangi reçel satılıyordu? | turunç reçeli | vişne reçeli, çilek reçeli, incir reçeli
+Kavanozların kapağındaki kumaşın deseni nasıldı? | kareli | çiçekli, çizgili, benekli
+# Mert yağmur başlamadan önce balkondaki çamaşırları topladı. Havluları koridordaki sepete bıraktı.
+Mert çamaşırları ne zaman topladı? | yağmur başlamadan önce | yağmur dindikten sonra, akşam karanlığında, öğle yemeğinin ardından
+Mert havluları nereye bıraktı? | koridordaki sepete | salondaki koltuğa, yatak odasındaki sandığa, banyodaki rafa
+# Aylin yeni defterinin ilk sayfasına haftalık alışveriş listesini yazdı. Defterin kapağına sarı bir lastik geçirdi.
+Aylin defterin ilk sayfasına ne yazdı? | haftalık alışveriş listesini | bir çorba tarifini, ders programını, yeni adresini
+Defterin kapağına takılan lastik ne renkti? | sarı | yeşil, mor, turuncu
+# Parktaki koşu grubu pazar günleri göletin yanında buluşuyor. Bu hafta ısınma hareketlerini dut ağacının gölgesinde yaptılar.
+Koşu grubu hangi gün buluşuyor? | pazar | cuma, salı, perşembe
+Grup bu hafta hangi ağacın altında ısındı? | dut | kestane, çınar, çam
+# Atölyenin camına öğleden sonra yeni bir duyuru asıldı. Duyuruda kumaş boyama kursunun cuma günü başlayacağı yazıyordu.
+Duyuru nereye asıldı? | atölyenin camına | kahvenin panosuna, kütüphanenin kapısına, okulun duvarına
+Cuma günü hangi kurs başlayacak? | kumaş boyama | ahşap oyma, örgü, fotoğrafçılık
+# Yasemin sabah kahvaltısı için yulaf lapası hazırladı. Üzerine ince ince doğranmış elma koydu.
+Yasemin kahvaltı için ne hazırladı? | yulaf lapası | peynirli börek, patatesli omlet, domatesli tost
+Yasemin kahvaltılığın üzerine ne koydu? | elma | ceviz, kuru üzüm, muz
+# Müzenin bahçesindeki taş çeşme geçen ay onarıldı. Çeşmenin iki yanında büyük toprak saksılar var.
+Bahçedeki çeşme ne zaman onarıldı? | geçen ay | geçen hafta, geçen yaz, bu sabah
+Çeşmenin iki yanında ne var? | büyük toprak saksılar | mermer banklar, ahşap tabelalar, döküm lambalar
+# Berk trende cam kenarında oturdu. Yolculuğun ilk yarısında kulaklıkla bir söyleşi dinledi.
+Berk'in koltuğu neredeydi? | cam kenarında | koridor kenarında, yemek vagonunda, kapının karşısında
+Berk yolculukta ne dinledi? | söyleşi | şiir, keman dinletisi, hava durumu
+# Mahalledeki takas günü spor salonunda yapıldı. Sema evden iki romanla çıkıp bir yapbozla döndü.
+Takas günü nerede yapıldı? | spor salonunda | okul bahçesinde, kütüphanede, toplum merkezinde
+Sema takas gününden neyle döndü? | yapbozla | yemek kitabıyla, masa lambasıyla, kalem kutusuyla
+# Terzi sabah ilk iş olarak gri pantolonun paçasını kısalttı. Pantolonu alan müşteri teslim fişini kasanın üzerine bıraktı.
+Terzi önce hangi renk pantolonla ilgilendi? | gri | mavi, siyah, kahverengi
+Müşteri kasanın üzerine ne bıraktı? | teslim fişini | bir kumaş örneğini, ölçü kâğıdını, bir düğmeyi
+# Tepedeki gözlem alanına on iki taş basamakla çıkılıyor. En üstteki korkuluğa takılan panoda kuşlar tanıtılıyor.
+Gözlem alanına çıkmak için kaç basamak var? | on iki | sekiz, dokuz, yirmi
+Korkuluktaki panoda neler tanıtılıyor? | kuşlar | ağaçlar, böcekler, çiçekler
+# Burcu akşam yemeği için mercimek çorbası pişirdi. Sofrada çorbanın yanına limon dilimleri koydu.
+Burcu hangi çorbayı pişirdi? | mercimek çorbası | tarhana çorbası, yayla çorbası, domates çorbası
+Burcu çorbanın yanına ne koydu? | limon dilimleri | kızarmış ekmek, yoğurt, yeşil soğan

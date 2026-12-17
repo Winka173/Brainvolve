@@ -1,0 +1,272 @@
+The orchid label	Табличка орхидеи
+A greenhouse volunteer moved an orchid to the mist bench and left the name card behind. The staff need to know who moved it before they update the watering log.	Волонтёр оранжереи перенёс орхидею на стол с распылителем и оставил табличку с названием на прежнем месте. Прежде чем обновить журнал полива, сотрудникам нужно выяснить, кто её перенёс.
+Entry	Вход
+East door	Восточная дверь
+West door	Западная дверь
+Carrier	Переноска
+Tray	Поднос
+Basket	Корзина
+Token	Жетон
+Cedar	Кедр
+Pine	Сосна
+Door log	Журнал входа
+The mover came through the east door.	Орхидею принесли через восточную дверь.
+Bench attendant	Дежурный у стола
+The orchid arrived on a tray.	Орхидею принесли на подносе.
+Checked tag	Проверка жетона
+The mover checked in with a cedar token.	При входе предъявили кедровый жетон.
+A shifted atlas	Атлас не на месте
+An atlas intended for the print table reached the reading alcove. The librarian is tracing the handoff to correct the next delivery.	Атлас, который ждали на столе для печатных работ, оказался в уголке для чтения. Библиотекарь выясняет, как его передали, чтобы в следующий раз его доставили куда нужно.
+Pickup	Место получения
+Oak desk	Дубовый стол
+Return shelf	Полка возврата
+Slip	Вкладыш
+Blue	Синий
+White	Белый
+Cart	Тележка
+Short	Низкая
+Tall	Высокая
+Desk tally	Учёт выдачи
+The courier collected it from the oak desk.	Курьер забрал атлас с дубового стола.
+Paper sleeve	Бумажная обложка
+The atlas kept its original blue slip.	В атласе остался исходный синий вкладыш.
+Aisle camera	Камера в проходе
+Only the tall cart entered the alcove with the atlas.	В уголок для чтения с атласом въехала только высокая тележка.
+A glaze test	Проба глазури
+A studio shelf holds a test cup with an unfamiliar finish. The potters want to credit the maker on their firing chart.	На полке мастерской стоит пробная чашка с необычным покрытием. Гончары хотят указать имя мастера в журнале обжига.
+Clay	Глина
+Red	Красная
+Ivory	Цвета слоновой кости
+Kiln rack	Полка печи
+Upper	Верхняя
+Lower	Нижняя
+Stamp	Клеймо
+Leaf	Лист
+Wave	Волна
+Bare foot	Донышко без глазури
+The unglazed base is red clay.	Донышко без глазури сделано из красной глины.
+Firing map	Схема обжига
+The test cup was unloaded from the upper rack.	Пробную чашку сняли с верхней полки печи.
+Maker’s mark	Клеймо мастера
+The stamp under the handle is a wave.	Под ручкой стоит клеймо в виде волны.
+The ferry lantern	Фонарь на переправе
+A lantern meant for the landing is now hanging at the ticket booth. The team needs the person who relocated it to confirm the new closing checklist.	Фонарь для причала теперь висит у билетной кассы. Сотрудникам нужно найти того, кто его перевесил, и согласовать с ним новый порядок закрытия.
+Shift	Смена
+Dawn	Рассвет
+Noon	Полдень
+Hook	Крючок
+Brass	Латунь
+Iron	Железо
+Tie	Завязка
+Cotton	Хлопок
+Jute	Джут
+Clock sheet	Табель
+The lantern was moved at dawn.	Фонарь перевесили на рассвете.
+Fitting invoice	Счёт за крепление
+The fitted hook is brass.	Установленный крючок сделан из латуни.
+Knot photo	Фото узла
+The rope runner identified a cotton tie.	Работник, который подаёт верёвки, опознал хлопковую завязку.
+The seed exchange	Обмен семенами
+Winter beans were shelved with the spring stock. The seed library needs the handoff record before the exchange opens.	Семена озимой фасоли положили на полку с весенними запасами. Библиотеке семян нужна запись о передаче до начала обмена.
+Box	Коробка
+Green	Зелёная
+Orange	Оранжевая
+Label	Этикетка
+Handwritten	Рукописная
+Stamped	Со штампом
+Shelf time	Время размещения на полке
+09:20	09:20
+10:10	10:10
+Seal	Чем запечатано
+Twine	Бечёвка
+Paper strip	Бумажная полоска
+Shelf note	Записка на полке
+The packet arrived in a green box.	Пакет с семенами принесли в зелёной коробке.
+Packet label	Этикетка пакета
+The label is handwritten.	Этикетка написана от руки.
+Handoff entry	Запись о передаче
+The handoff was recorded at 09:20.	Передачу записали в 09:20.
+Seal photo	Фото упаковки
+Twine is still wrapped around the packet.	Пакет всё ещё перевязан бечёвкой.
+The unsigned poster	Афиша без подписи
+The river fair hung a hand-printed poster without its maker’s name. Four signed work records remain at the studio.	На ярмарке у реки повесили афишу, отпечатанную вручную, без имени автора. В мастерской осталось четыре подписанные записи о работе.
+Paper	Бумага
+Cream	Кремовая
+Gray	Серая
+Ink	Краска
+Indigo	Индиго
+Umber	Умбра
+Press	Печатный инструмент
+Hand press	Ручной пресс
+Roller	Валик
+Drying line	Верёвка для сушки
+Window	У окна
+Hall	В коридоре
+Paper sample	Образец бумаги
+The blank margin is cream.	Чистое поле афиши кремового цвета.
+Ink swatch	Образец краски
+The pigment is the studio’s indigo.	Использовали индиго из запасов мастерской.
+Print master	Мастер печати
+The edge impression came from the hand press.	Оттиск у края оставлен ручным прессом.
+Drying tag	Бирка для сушки
+The drying tag names the window line.	На бирке указана верёвка у окна.
+Clockwork bird	Заводная птица
+A mechanical bird has a new spring. The conservator needs its repairer to confirm the interval between test runs.	Механической птице заменили пружину. Реставратору нужно уточнить у мастера интервал между пробными запусками.
+Spring	Пружина
+Fine	Тонкая
+Heavy	Толстая
+Bench	Верстак
+Front	Передний
+Side	Боковой
+Back	Задний
+Test length	Длительность пробы
+30 seconds	30 секунд
+60 seconds	60 секунд
+Padding	Подкладка
+Felt	Войлок
+Cork	Пробка
+Parts list	Список деталей
+The replacement was a fine spring.	На замену поставили тонкую пружину.
+Bench marshal	Дежурный в мастерской
+The bird was repaired at the front or side bench.	Птицу чинили за передним или боковым верстаком.
+Timer tape	Лента таймера
+The first run lasted 30 seconds.	Первый запуск длился 30 секунд.
+Packing sample	Образец подкладки
+The work tray was lined with felt.	Рабочий лоток выстлали войлоком.
+A tide chart redraw	Обновлённый график приливов
+The harbor classroom received a corrected tide chart without a signature. The instructor wants the author to explain the new readings.	В учебный класс при порту принесли исправленный график приливов без подписи. Преподаватель хочет, чтобы автор объяснил новые показания.
+Paper size	Формат бумаги
+A3	A3
+A4	A4
+Reference	Источник данных
+Morning gauge	Утренний замер
+Evening gauge	Вечерний замер
+Pencil	Карандаш
+Graphite	Графитовый
+Wax	Восковой
+Delivery	Место доставки
+Map drawer	Ящик для карт
+Classroom desk	Стол в классе
+Sheet gauge	Проверка формата
+The redraw is on A3 paper.	Обновлённый график начертили на бумаге формата A3.
+Reading correction	Поправка к показаниям
+The revised points use the morning gauge.	Исправленные точки нанесены по данным утреннего замера.
+Margin test	Проверка штрихов на полях
+The marks were made with graphite.	Штрихи сделаны графитовым карандашом.
+Delivery tray	Лоток для доставки
+The redraw was collected from the map drawer.	Обновлённый график забрали из ящика для карт.
+The observatory mount	Крепление в обсерватории
+Someone realigned the hand-cranked sky model before the demonstration. The instructor needs to confirm the adjustment with that worker.	Перед показом кто-то заново выровнял модель звёздного неба с ручным приводом. Преподавателю нужно уточнить у этого сотрудника, как он её настроил.
+Station	Место работы
+Dome	Под куполом
+Yard	Во дворе
+Hex key	Шестигранный ключ
+Long	Длинный
+Mark	Метка
+Checklist	Контрольный список
+Printed	Печатный
+Digital	Электронный
+Lens cover	Чехол объектива
+Velvet	Бархат
+Canvas	Парусина
+Bell	Звонок
+Single	Одинарный
+Double	Двойной
+Floor log	Журнал работ
+The mount was adjusted inside the dome.	Крепление отрегулировали под куполом.
+Tool check	Проверка инструмента
+The worker used the short hex key.	Сотрудник пользовался коротким шестигранным ключом.
+Witness pair	Показания двух свидетелей
+The worker used the white mark or the printed checklist.	Сотрудник пользовался белой меткой или печатным контрольным списком.
+Cover and bell	Чехол и звонок
+The cover was velvet, and the handoff used a single bell.	Чехол был бархатным, а при передаче прозвучал один звонок.
+Cover sample	Образец ткани чехла
+The cover’s fabric is velvet.	Чехол сшит из бархата.
+Puppet theatre cue	Сигнал в театре кукол
+A new cue raises the paper moon in the final scene. The crew wants to find the person who rehearsed it and confirm the timing.	В финальной сцене по новому сигналу поднимается бумажная луна. Труппа хочет найти того, кто репетировал этот момент, и уточнить время подачи сигнала.
+Script	Сценарий
+Green copy	Зелёный экземпляр
+Red copy	Красный экземпляр
+Curtain left	Слева от занавеса
+Curtain right	Справа от занавеса
+Signal	Сигнал
+Finger snap	Щелчок пальцами
+Wood tap	Стук по дереву
+Cord	Шнур
+Silver	Серебристый
+Gold	Золотистый
+Moon material	Материал луны
+Rice paper	Рисовая бумага
+Tracing paper	Калька
+Desk key	Ключ от стола
+Round	Круглый
+Square	Квадратный
+Script tab	Закладка в сценарии
+The cue is written in the green copy.	Сигнал записан в зелёном экземпляре.
+Stage watcher	Наблюдатель у сцены
+The rehearsing operator entered at curtain left.	Тот, кто репетировал этот момент, вошёл слева от занавеса.
+Sound or cord	Звук или шнур
+The cue used a finger snap or a silver cord.	Сигнал подали щелчком пальцев или с помощью серебристого шнура.
+Materials and key	Материал и ключ
+The moon was rice paper, and the desk key was round.	Луну сделали из рисовой бумаги. Ключ от стола был круглым.
+Key receipt	Расписка о выдаче ключа
+The key checked out for this rehearsal was round.	На эту репетицию выдали круглый ключ.
+The ribbon gallery	Лента в галерее
+A woven ribbon was rotated to show a different edge. The gallery must identify the installer who measured the new angle.	Тканую ленту повернули так, чтобы был виден другой край. Галерее нужно узнать, кто из монтажников измерил новый угол.
+Frame	Рама
+Walnut	Орех
+Birch	Берёза
+Angle	Угол
+30 degrees	30 градусов
+45 degrees	45 градусов
+Tool	Инструмент
+Protractor	Транспортир
+Square rule	Угольник
+Record tag	Бирка для записи
+Cloth	Ткань
+Card	Картон
+Lamp	Лампа
+Low	Низкая
+High	Высокая
+Fastener	Крепёж
+Pin	Булавка
+Clip	Зажим
+Frame record	Запись о раме
+The installer worked on a walnut frame.	Монтажник работал с рамой из ореха.
+Angle mark	Отметка угла
+The final angle was 30 degrees.	В итоге угол составил 30 градусов.
+Tools or tag	Инструмент или бирка
+The installer used a protractor or logged the work on cloth.	Монтажник пользовался транспортиром или сделал запись на тканевой бирке.
+Photo details	Детали на фото
+The photo shows the low lamp and a pin fastener.	На фото видны низкая лампа и булавка, которой закрепили ленту.
+Fastener drawer	Ящик с крепежом
+The matching fastener was filed with the pins.	Крепёж такого же типа хранился вместе с булавками.
+The music box trial	Проверка музыкальной шкатулки
+A music box plays a slower tune after a workshop trial. The curator wants the technician who logged the new tempo.	После проверки в мастерской музыкальная шкатулка играет мелодию медленнее. Хранитель хочет найти мастера, который записал новый темп.
+Test room	Место проверки
+Quiet room	Тихая комната
+Main hall	Главный зал
+Tempo	Темп
+72 bpm	72 удара в минуту
+84 bpm	84 удара в минуту
+Oil	Масло
+Light	Маловязкое
+Medium	Средней вязкости
+Timing card	Карточка замера
+Striped	В полоску
+Plain	Однотонная
+Lid rest	Подставка под крышку
+Wood	Дерево
+Rubber	Резина
+Meter	Измерительный прибор
+Analog	Аналоговый
+Room booking	Бронирование помещения
+The trial happened in the quiet room.	Проверку провели в тихой комнате.
+Tempo sheet	Лист замеров темпа
+The logged tempo was 72 bpm.	В листе записан темп 72 удара в минуту.
+Oil or card	Масло или карточка
+The trial used light oil or a striped timing card.	При проверке использовали маловязкое масло или полосатую карточку для замера.
+Work photo	Фото работы
+The lid rested on wood and the meter was analog.	Крышка лежала на деревянной подставке, а измерительный прибор был аналоговым.
+Meter return	Возврат прибора
+An analog meter was returned after the trial.	После проверки вернули аналоговый прибор.
