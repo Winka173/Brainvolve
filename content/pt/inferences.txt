@@ -1,0 +1,24 @@
+# Nina vestiu o casaco, pegou o guarda-chuva e olhou para as nuvens escuras pela janela.
+Que tempo Nina espera? | chuva | sol forte, calor, céu limpo | nuvens escuras
+Nina vai sair? | sim | não, ela vai dormir, ela acabou de chegar | vestiu o casaco
+# Léo bocejou, esfregou os olhos e apagou o abajur ao lado da cama.
+O que Léo vai fazer? | dormir | ir à escola, cozinhar, correr | apagou o abajur
+Como Léo se sente? | cansado | animado, bravo, com fome | bocejou
+# A mãe de Caio sorriu ao ver a cozinha limpa e os pratos empilhados perto da pia.
+Quem provavelmente limpou a cozinha? | Caio | uma faxineira, o vizinho, ninguém | cozinha limpa
+A mãe ficou contente? | sim | não, ela ficou brava, ela não reparou | sorriu
+# O cachorro ficou parado na porta com a coleira na boca, abanando o rabo.
+O que o cachorro quer? | passear | dormir, comer, tomar banho | a coleira na boca
+O cachorro está feliz? | sim | não, está com medo, está doente | abanando o rabo
+# Tomás calçou as luvas, enrolou um cachecol grosso e saiu na neve.
+Que estação é? | inverno | verão, primavera, outono | saiu na neve
+Está frio lá fora? | sim | não, está ameno, está muito quente | cachecol grosso
+# A mala da vovó estava pronta perto da porta e ela conferia a passagem toda hora.
+A vovó vai viajar? | sim | não, ela acabou de voltar, ela vai se mudar | mala da vovó estava pronta
+Ela está preocupada em perder a viagem? | sim | não, está calma, esqueceu a passagem | conferia a passagem
+# As velas estavam acesas, a mesa cheia de presentes e todos começaram a cantar.
+O que está acontecendo? | uma festa de aniversário | um casamento, uma aula, uma reunião | presentes
+As pessoas estão felizes? | sim | não, estão tristes, estão entediadas | começaram a cantar
+# O time pulava abraçado e gritava quando o juiz apitou o fim do jogo.
+O time ganhou ou perdeu? | ganhou | perdeu, empatou, desistiu | pulava abraçado
+O jogo terminou? | sim | não, está começando, está no intervalo | apitou o fim do jogo

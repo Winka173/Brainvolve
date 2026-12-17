@@ -1,0 +1,55 @@
+# A entrega cedo
+> Ao nascer do sol, Marta levou uma cesta de peras até a balsa.
+> O barqueiro pediu que ela deixasse a cesta ao lado de um banco de madeira.
+> Antes de embarcar, Marta comprou uma xícara de chá na banca do portão.
+? Que fruta havia na cesta? | peras | maçãs; ameixas; pêssegos
+? Onde Marta deixou a cesta? | um banco de madeira | um degrau de pedra; um poste de luz; um balcão de bilhetes
+? O que Marta comprou antes de embarcar? | uma xícara de chá | uma xícara de café; uma tigela de sopa; uma garrafa de suco
+
+# A pipa do Davi
+> No sábado, Davi fez uma pipa de papel de seda com o pai.
+> Eles colaram uma rabiola comprida de cor verde.
+> Davi soltou a pipa no campo perto da igreja.
+? Do que era feita a pipa? | papel de seda | plástico azul; tecido velho; folha de bananeira
+? Qual era a cor da rabiola? | verde | vermelha; amarela; roxa
+? Onde Davi soltou a pipa? | no campo perto da igreja | na laje de casa; na praia; no pátio da escola
+
+# O almoço de domingo
+> Domingo, a avó Lúcia preparou uma feijoada grande.
+> O tio Paulo trouxe uma travessa de farofa.
+> Depois do almoço, todos jogaram dominó na varanda.
+? O que a avó preparou? | uma feijoada | um churrasco; uma lasanha; uma moqueca
+? O que o tio Paulo trouxe? | farofa | salada; pudim; arroz
+? O que todos fizeram depois do almoço? | jogaram dominó | assistiram filme; dormiram; foram à praia
+
+# O gato sumido
+> De manhã, o gato Bigode desapareceu da casa de Clara.
+> Clara procurou pela rua e perguntou ao jornaleiro.
+> Bigode estava dormindo dentro de uma caixa de papelão na garagem.
+? Como se chama o gato? | Bigode | Mimi; Tigrão; Frajola
+? A quem Clara perguntou? | ao jornaleiro | à professora; ao porteiro; ao carteiro
+? Onde Bigode estava dormindo? | uma caixa de papelão na garagem | debaixo da cama; no telhado; dentro do armário
+
+# A festa junina
+> Em junho, a escola de Pedro fez uma festa junina no pátio.
+> Pedro dançou quadrilha vestido de caipira.
+> No fim da festa, ele comeu um pedaço de pamonha.
+? Onde foi a festa? | no pátio | no ginásio; na praça; no parque
+? Que dança Pedro dançou? | quadrilha | samba; forró; frevo
+? O que Pedro comeu no fim? | pamonha | pipoca; cocada; churros
+
+# O aquário do Lucas
+> Lucas ganhou um pequeno aquário e o colocou na estante do quarto.
+> No aquário vivem dois peixes dourados e uma planta verde.
+> Toda noite Lucas dá ração em flocos para os peixes.
+? Onde Lucas colocou o aquário? | na estante do quarto | na cozinha; na varanda; no banheiro
+? Quantos peixes dourados vivem no aquário? | dois peixes dourados | três peixes dourados; cinco peixes dourados; um peixe dourado
+? O que Lucas dá aos peixes? | ração em flocos | pão velho; arroz cozido; minhocas
+
+# O primeiro dia de aula
+> Hoje Sofia vestiu o uniforme novo para o primeiro dia de aula.
+> A mãe levou Sofia até a escola de bicicleta.
+> A professora deu a Sofia um lápis com borracha na ponta.
+? O que Sofia vestiu? | o uniforme novo | um vestido florido; um casaco vermelho; uma fantasia
+? Como Sofia foi à escola? | de bicicleta | de carro; de ônibus; a pé
+? O que a professora deu a Sofia? | um lápis | um caderno; uma caixa de lápis de cor; uma régua

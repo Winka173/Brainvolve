@@ -1,0 +1,99 @@
+Frutas: banana, manga, goiaba, caju
+Cores: azul, verde, roxo, laranja
+Animais da fazenda: vaca, porco, galinha, ovelha
+Partes do corpo: braço, joelho, ombro, pescoço
+
+Coisas da cozinha: panela, garfo, fogão, colher
+Coisas do quarto: cama, travesseiro, guarda-roupa, abajur
+Coisas do banheiro: toalha, sabonete, chuveiro, espelho
+Coisas da sala: sofá, tapete, televisão, estante
+
+Profissões: médico, bombeiro, padeiro, carteiro
+Esportes: futebol, vôlei, natação, basquete
+Instrumentos: violão, piano, flauta, bateria
+Meios de transporte: ônibus, trem, barco, avião
+
+Estações do ano: verão, inverno, outono, primavera
+Partes do dia: manhã, tarde, noite, madrugada
+Dias da semana: segunda, terça, sábado, domingo
+Meses: janeiro, março, julho, dezembro
+
+Bebidas: café, suco, chá, refrigerante
+Doces brasileiros: brigadeiro, beijinho, cocada, paçoca
+Comidas típicas: feijoada, coxinha, tapioca, acarajé
+Temperos: alho, cebola, cominho, pimenta
+
+Roupas de frio: casaco, cachecol, luva, gorro
+Roupas de praia: biquíni, sunga, canga, chinelo
+Calçados: sapato, bota, tênis, sandália
+Acessórios: óculos, relógio, colar, pulseira
+
+Animais da selva: onça, macaco, tucano, preguiça
+Animais do mar: baleia, golfinho, tubarão, polvo
+Insetos: formiga, abelha, mosca, besouro
+Aves: coruja, papagaio, beija-flor, gavião
+
+Coisas da escola: lápis, caderno, régua, borracha
+Matérias: matemática, história, geografia, ciências
+Pessoas da escola: professor, aluno, diretor, merendeira
+Lugares da escola: pátio, quadra, biblioteca, cantina
+
+Festas: carnaval, natal, réveillon, aniversário
+Festa junina: quadrilha, fogueira, pamonha, quentão
+Carnaval: fantasia, confete, serpentina, bloco
+Natal: presépio, panetone, presente, árvore
+
+Cidades do Brasil: Recife, Salvador, Manaus, Curitiba
+Rios do Brasil: Amazonas, Tietê, Paraná, Xingu
+Estados do Brasil: Bahia, Ceará, Goiás, Pará
+Biomas do Brasil: Cerrado, Caatinga, Pantanal, Pampa
+
+Coisas que voam: pipa, balão, avião, borboleta
+Coisas que flutuam: boia, barco, rolha, folha
+Coisas que rolam: bola, roda, gude, pneu
+Coisas que giram: pião, ventilador, roda gigante, hélice
+
+Sentimentos bons: alegria, carinho, gratidão, orgulho
+Sentimentos ruins: raiva, medo, ciúme, tristeza
+Jeitos de rir: gargalhar, sorrir, rir à toa, dar risada
+Jeitos de falar: sussurrar, gritar, cochichar, conversar
+
+Ferramentas: martelo, serrote, chave de fenda, alicate
+Material escolar de arte: tinta, pincel, cola, tesoura
+Utensílios de limpeza: vassoura, rodo, balde, pano
+Coisas de jardim: mangueira, regador, enxada, ancinho
+
+Clima: chuva, sol, vento, neblina
+Natureza: rio, montanha, floresta, cachoeira
+Céu: estrela, lua, nuvem, arco-íris
+Tempestade: raio, trovão, granizo, ventania
+
+Coisas redondas: moeda, prato, roda, laranja
+Coisas quadradas: janela, tabuleiro, azulejo, guardanapo
+Coisas compridas: cobra, trem, rio, corda
+Coisas pequenas: formiga, grão, botão, alfinete
+
+Brinquedos: boneca, pião, peteca, carrinho
+Brincadeiras: pique-esconde, amarelinha, pega-pega, queimada
+Jogos de mesa: dama, xadrez, dominó, baralho
+Jogos com bola: futebol, handebol, vôlei, tênis
+
+Sabores: doce, salgado, azedo, amargo
+Texturas: macio, áspero, liso, duro
+Temperaturas: quente, frio, morno, gelado
+Tamanhos: grande, pequeno, médio, enorme
+
+Lugares da cidade: praça, mercado, hospital, padaria
+Lugares de lazer: cinema, teatro, parque, museu
+Lugares de viagem: aeroporto, rodoviária, porto, estação
+Lugares de estudo: escola, faculdade, biblioteca, curso
+
+Família: mãe, pai, irmão, avó
+Família de longe: tio, prima, sobrinho, padrinho
+Pessoas próximas: vizinho, amigo, colega, parceiro
+Pessoas da rua: guarda, gari, feirante, motorista
+
+Coisas que brilham: estrela, diamante, vaga-lume, espelho
+Coisas que fazem barulho: sirene, tambor, buzina, trovão
+Coisas que cheiram bem: perfume, flor, café, bolo
+Coisas que pinicam: espinho, lã, barba, cacto

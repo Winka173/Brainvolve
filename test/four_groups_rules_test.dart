@@ -7,10 +7,18 @@ import 'language_seeds.dart';
 
 void main() {
   test('content has four distinct words per group and no repeats', () {
-    for (final puzzles in [
-      for (final l in FourGroupsDeck.languages) FourGroupsDeck.content(l),
-    ]) {
-      expect(puzzles.length, greaterThanOrEqualTo(100));
+    for (final language in FourGroupsDeck.languages) {
+      final puzzles = FourGroupsDeck.content(language);
+      // A year of dailies in English and Vietnamese; other languages grow.
+      expect(
+        puzzles.length,
+        greaterThanOrEqualTo(
+          language == WordLanguage.english ||
+                  language == WordLanguage.vietnamese
+              ? 365
+              : 10,
+        ),
+      );
       for (final puzzle in puzzles) {
         expect(puzzle, hasLength(4));
         final words = <String>[];

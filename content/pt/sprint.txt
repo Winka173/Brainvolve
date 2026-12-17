@@ -1,0 +1,36 @@
+# Ana leva o cachorro para passear todas as manhãs antes da escola. Hoje choveu, então ela levou um guarda-chuva e uma toalha.
+O que Ana levou por causa da chuva? | um guarda-chuva | uma bicicleta, um sanduíche, uma bola
+Quando Ana passeia com o cachorro? | todas as manhãs | todas as noites, nos fins de semana, ao meio-dia
+# A biblioteca do bairro abre às dez e fecha às seis. Aos domingos ela fica fechada, mas o jardim de leitura continua aberto.
+O que fica aberto aos domingos? | o jardim de leitura | a biblioteca, o café, o museu
+A que horas a biblioteca fecha? | às seis | às dez, ao meio-dia, às nove
+# Pedro plantou tomates em abril. Em julho, as plantas já estavam mais altas que ele e davam uma cesta cheia por semana.
+Quando Pedro plantou os tomates? | em abril | em julho, em maio, no inverno
+O que as plantas davam por semana? | uma cesta cheia | um saco vazio, uma caixa pequena, um prato
+# O ônibus escolar é amarelo e leva quarenta crianças. Ele sai da garagem às sete e chega à escola às sete e meia.
+Quantas crianças o ônibus leva? | quarenta | quatorze, cinquenta, trinta
+A que horas o ônibus chega à escola? | às sete e meia | às sete, às oito, às nove
+# Toda sexta-feira a família come pizza no jantar. O pai prepara a massa, Júlia coloca o queijo e Tiago escolhe a cobertura.
+Quem prepara a massa? | o pai | Júlia, Tiago, a mãe
+Quando a família come pizza? | toda sexta-feira | todo domingo, nos aniversários, toda segunda
+# A balsa atravessa a baía quatro vezes por dia. A primeira viagem é às oito da manhã e a última às seis da tarde.
+Quantas vezes a balsa atravessa por dia? | quatro vezes | duas vezes, seis vezes, uma vez
+Quando é a última viagem? | às seis da tarde | às oito da manhã, ao meio-dia, à meia-noite
+# Luísa achou um gatinho perdido na chuva. Ela o secou com uma toalha, deu leite e o chamou de Pipoca.
+Que nome Luísa deu ao gatinho? | Pipoca | Biscoito, Neve, Abóbora
+Com o que Luísa secou o gatinho? | uma toalha | um secador, um cobertor, um cachecol
+# A torre do relógio da cidade foi construída em 1902. O sino toca a cada hora e na véspera de Ano-Novo toca doze vezes à meia-noite.
+Quando a torre foi construída? | em 1902 | em 1920, em 2002, em 1802
+Com que frequência o sino toca? | a cada hora | a cada minuto, duas vezes por dia, uma vez por semana
+# Vovô Antônio cria abelhas no fundo do quintal. No outono, ele colhe o mel e dá um pote para cada vizinho.
+Onde vovô Antônio cria abelhas? | no fundo do quintal | no telhado, na cozinha, perto do rio
+O que ele dá para cada vizinho? | um pote de mel | uma cesta de ovos, um buquê de flores, um pão
+# O novo esqueleto de dinossauro do museu tem doze metros. Ele foi encontrado num deserto e levou dois anos para ser montado.
+Quanto mede o esqueleto? | doze metros | dois metros, vinte metros, sete metros
+Onde o esqueleto foi encontrado? | num deserto | numa floresta, no fundo do mar, numa montanha
+# Rafael ganhou uma bicicleta vermelha no aniversário. Ela tem uma cestinha na frente e uma campainha prateada.
+Qual é a cor da bicicleta? | vermelha | azul, verde, preta
+O que a bicicleta tem na frente? | uma cestinha | uma luz, uma bandeira, um espelho
+# A feira do bairro acontece às quartas-feiras. Dona Rosa vende frutas e o seu Jorge vende queijos da serra.
+Em que dia acontece a feira? | às quartas-feiras | aos domingos, às segundas, aos sábados
+O que o seu Jorge vende? | queijos da serra | frutas, flores, peixes

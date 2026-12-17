@@ -1,0 +1,30 @@
+uma fruta | manga | cenoura, cadeira, rio
+um animal | coelho | lápis, nuvem, pão
+uma cor | roxo | mesa, inverno, sapato
+um veículo | bicicleta | limão, montanha, música
+uma roupa | casaco | colher, floresta, número
+um instrumento musical | violão | martelo, ilha, queijo
+um pássaro | papagaio | nabo, escada, tapete
+um legume | abóbora | pombo, trompete, chinelo
+uma parte do corpo | cotovelo | pires, campo, tulipa
+uma ferramenta | martelo | pêssego, coruja, nuvem
+um planeta | Marte | bordo, cenoura, sofá
+um esporte | tênis | alface, espelho, chaleira
+uma bebida | limonada | pedra, jaqueta, besouro
+uma forma | triângulo | manteiga, filhote, chuva
+uma profissão | dentista | cereja, travesseiro, rio
+um cômodo da casa | cozinha | papagaio, martelo, maçã
+uma flor | margarida | chave inglesa, lagarto, tijolo
+um mês | outubro | vela, salmão, régua
+um inseto | besouro | cebola, pires, montanha
+um móvel | guarda-roupa | melão, pardal, trovão
+um fenômeno do tempo | garoa | colher, castelo, cenoura
+um peixe | salmão | tulipa, escada, almofada
+um metal | cobre | pinguim, alface, cobertor
+uma estação do ano | outono | cesta, girafa, lápis
+um utensílio de cozinha | panela | burro, cometa, suéter
+um sentimento | alegria | tijolo, chaleira, maçã
+uma cidade brasileira | Fortaleza | Amazonas, Pantanal, Atlântico
+um doce | brigadeiro | farofa, feijão, pastel
+um calçado | sandália | boné, cinto, luva
+um dia da semana | quinta | março, verão, noite

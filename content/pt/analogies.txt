@@ -1,0 +1,30 @@
+quente : frio :: alto : ? | baixo | largo, longe, cheio
+pássaro : ninho :: abelha : ? | colmeia | flor, mel, asa
+mão : luva :: pé : ? | meia | dedo, perna, chão
+filhote : cachorro :: gatinho : ? | gato | leite, rato, brinquedo
+caneta : escrever :: faca : ? | cortar | garfo, afiar, cozinha
+dia : noite :: verão : ? | inverno | sol, férias, praia
+vaca : leite :: galinha : ? | ovo | pena, fazenda, milho
+peixe : nadar :: pássaro : ? | voar | ninho, minhoca, árvore
+olho : ver :: ouvido : ? | ouvir | cabeça, som, sino
+professor : escola :: médico : ? | hospital | remédio, enfermeiro, paciente
+inverno : frio :: verão : ? | calor | praia, chuva, junho
+copo : beber :: prato : ? | comer | faca, lavar, redondo
+livro : ler :: canção : ? | cantar | piano, papel, alto
+cabeça : chapéu :: pé : ? | sapato | cabelo, pescoço, rosto
+cachorro : latir :: gato : ? | miar | leite, pelo, rabo
+manhã : café da manhã :: noite : ? | jantar | lua, sono, almoço
+carro : estrada :: barco : ? | água | vela, peixe, porto
+pintar : pincel :: escrever : ? | caneta | papel, carta, palavra
+semente : árvore :: ovo : ? | pintinho | casca, ninho, gema
+feliz : triste :: cedo : ? | tarde | logo, primeiro, manhã
+luva : mão :: meia : ? | pé | sapato, lã, joelho
+abelha : mel :: vaca : ? | leite | grama, fazenda, sino
+chave : fechadura :: bilhete : ? | trem | dinheiro, assento, papel
+chuva : guarda-chuva :: sol : ? | óculos escuros | nuvem, praia, calor
+padeiro : pão :: costureira : ? | roupa | tijolo, carro, sapato
+dedo : mão :: folha : ? | árvore | flor, raiz, terra
+grande : pequeno :: velho : ? | novo | alto, gordo, longe
+fogo : quente :: gelo : ? | frio | mole, morno, claro
+livro : biblioteca :: quadro : ? | museu | escola, fábrica, mercado
+lua : noite :: sol : ? | dia | tarde, estrela, nuvem

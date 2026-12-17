@@ -1,0 +1,45 @@
+@young: é o filhote de
+cachorrinho | cachorro
+gatinho | gato
+bezerro | vaca
+potro | cavalo
+pintinho | galinha
+cordeiro | ovelha
+girino | sapo
+leitão | porco
+@home: vive em
+abelha | colmeia
+aranha | teia
+cavalo | estábulo
+coelho | toca
+passarinho | ninho
+peixe | aquário
+formiga | formigueiro
+porco | chiqueiro
+@use: serve para
+tesoura | cortar
+caneta | escrever
+vassoura | varrer
+chave | abrir portas
+escada | subir
+agulha | costurar
+forno | assar
+guarda-chuva | proteger da chuva
+@source: é feito de
+pão | farinha
+queijo | leite
+papel | madeira
+vidro | areia
+vela | cera
+suéter | lã
+manteiga | creme
+suco de uva | uva
+@work: trabalha em
+médico | hospital
+professor | escola
+cozinheiro | cozinha
+fazendeiro | fazenda
+bibliotecário | biblioteca
+juiz | tribunal
+piloto | cabine
+padeiro | padaria
