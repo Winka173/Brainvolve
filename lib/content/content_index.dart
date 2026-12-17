@@ -50,7 +50,7 @@ enum ContentKey {
   /// Story Recall stories.
   stories,
 
-  /// Detective Logic translations: "English<TAB>translation" per line.
+  /// Detective Logic translations: `English<TAB>translation` per line.
   detective,
 }
 
