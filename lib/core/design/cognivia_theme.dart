@@ -62,6 +62,9 @@ ThemeData cogniviaTheme(
       'Noto Sans Arabic',
       'Noto Sans Devanagari',
       'Noto Sans Bengali',
+      'Noto Sans JP',
+      'Noto Sans KR',
+      'Noto Sans TC',
     ],
     // Transparent: every route sits on BvBackdrop (see BvPageTransitions).
     scaffoldBackgroundColor: Colors.transparent,

@@ -5844,6 +5844,51 @@
       "usedBy": [
         "app"
       ]
+    },
+    {
+      "id": "font.notosansjp.subset",
+      "path": "assets/fonts/NotoSansJP-Subset.ttf",
+      "sha256": "288896081a73ded7bcc3d88532f12a9724e360de0d17ac7167830a5e086f8417",
+      "author": "The Noto Project Authors",
+      "source": "https://github.com/google/fonts/blob/main/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf",
+      "license": "OFL-1.1",
+      "licensePath": "assets/fonts/OFL-NotoSansJP.txt",
+      "licenseSha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+      "provenance": "Subset with fontTools to the characters of the Japanese interface and game content (tools/asset_pipeline/subset_cjk.py)",
+      "review": "Generated 17 Dec 2026 so the offline web build shows CJK text without fetching fonts",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "font.notosanskr.subset",
+      "path": "assets/fonts/NotoSansKR-Subset.ttf",
+      "sha256": "828bac90ad839ac8ddb8c3e1a1b5b216334a09b8252499bc58ace57b1d817d5d",
+      "author": "The Noto Project Authors",
+      "source": "https://github.com/google/fonts/blob/main/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf",
+      "license": "OFL-1.1",
+      "licensePath": "assets/fonts/OFL-NotoSansKR.txt",
+      "licenseSha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+      "provenance": "Subset with fontTools to the characters of the Korean interface and game content (tools/asset_pipeline/subset_cjk.py)",
+      "review": "Generated 17 Dec 2026 so the offline web build shows CJK text without fetching fonts",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "font.notosanstc.subset",
+      "path": "assets/fonts/NotoSansTC-Subset.ttf",
+      "sha256": "e399705065b4bdb9ae5af46359d7aa5e800a420a37b45745aa047678f530075f",
+      "author": "The Noto Project Authors",
+      "source": "https://github.com/google/fonts/blob/main/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf",
+      "license": "OFL-1.1",
+      "licensePath": "assets/fonts/OFL-NotoSansTC.txt",
+      "licenseSha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+      "provenance": "Subset with fontTools to the characters of the Traditional Chinese interface and game content (tools/asset_pipeline/subset_cjk.py)",
+      "review": "Generated 17 Dec 2026 so the offline web build shows CJK text without fetching fonts",
+      "usedBy": [
+        "app"
+      ]
     }
   ]
 }

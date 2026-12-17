@@ -85,6 +85,15 @@ flutter:
     - family: Noto Sans Bengali
       fonts:
         - asset: assets/fonts/NotoSansBengali-Variable.ttf
+    - family: Noto Sans JP
+      fonts:
+        - asset: assets/fonts/NotoSansJP-Subset.ttf
+    - family: Noto Sans KR
+      fonts:
+        - asset: assets/fonts/NotoSansKR-Subset.ttf
+    - family: Noto Sans TC
+      fonts:
+        - asset: assets/fonts/NotoSansTC-Subset.ttf
     - family: Brainvolve Math Symbols
       fonts:
         - asset: assets/fonts/BrainvolveMathSymbols-Regular.ttf
