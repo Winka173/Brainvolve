@@ -35,27 +35,27 @@ Kitabın sonunda dört haritalar var. | Kitabın sonunda dört harita var. | Kit
 Durakta beş yolcular bekliyor. | Durakta beş yolcu bekliyor. | Durakta beş yolcuyu bekliyor., Durakta beş yolcuya bekliyor., Durakta beş yolcu ayakta duruyor.
 Kavanozun kapağına açtım. | Kavanozun kapağını açtım. | Kavanozun kapağında açtım., Kavanozun kapağından açtım., Kavanozun kapağını kapatmadım.
 Kedi koltuğun inip pencereye koştu. | Kedi koltuktan inip pencereye koştu. | Kedi koltuğa inip pencereye koştu., Kedi koltuğu inip pencereye koştu., Kedi koltukla inip pencereye koştu.
-Kursa kayıt olmak için formu gerekli bilgileri yazdım. | Kursa kayıt olmak için forma gerekli bilgileri yazdım. | Kursa kayıt olmak için formun gerekli bilgileri yazdım., Kursa kayıt olmak için formdan gerekli bilgileri yazdım., Kursa kayıt olmak için formdan gerekli bilgileri okudum.
+Kursa kaydolmak için formu gerekli bilgileri yazdım. | Kursa kaydolmak için forma gerekli bilgileri yazdım. | Kursa kaydolmak için formun gerekli bilgileri yazdım., Kursa kaydolmak için formda gerekli bilgilerin yazdım., Kursa kaydolmak için formdan gerekli bilgileri okudum.
 Toplantı bitince odanın çıktım. | Toplantı bitince odadan çıktım. | Toplantı bitince odaya çıktım., Toplantı bitince odayı çıktım., Toplantı bitince odaya döndüm.
 Yağmurdan kaçıp dükkânı girdik. | Yağmurdan kaçıp dükkâna girdik. | Yağmurdan kaçıp dükkânın girdik., Yağmurdan kaçıp dükkândan çıktık., Yağmurdan kaçıp dükkânla girdik.
 Apartmanın önünde arkadaşımda el salladım. | Apartmanın önünde arkadaşıma el salladım. | Apartmanın önünde arkadaşımı el salladım., Apartmanın önünde arkadaşımdan el salladım., Apartmanın önünde arkadaşıma gülümsedim.
 Postacı zarfın posta kutusuna bıraktı. | Postacı zarfı posta kutusuna bıraktı. | Postacı zarfa posta kutusuna bıraktı., Postacı zarfta posta kutusuna bıraktı., Postacı zarfı posta kutusundan aldı.
 Bavulu kapıya yanına çektik. | Bavulu kapının yanına çektik. | Bavulu kapıdan yanına çektik., Bavulu kapıyla yanına çektik., Bavulu kapının yanında bıraktık.
-Parmağımı soğuk suyu batırdım. | Parmağımı soğuk suya batırdım. | Parmağımı soğuk sudan batırdım., Parmağımı soğuk suda batırdım., Parmağımı soğuk sudan çıkardım.
+Parmağımı soğuk suyu batırdım. | Parmağımı soğuk suya batırdım. | Parmağımı soğuk sudan batırdım., Parmağımı soğuk suyun batırdım., Parmağımı soğuk sudan çıkardım.
 Bütün akşam kardeşimin sohbet ettik. | Bütün akşam kardeşimle sohbet ettik. | Bütün akşam kardeşime sohbet ettik., Bütün akşam kardeşimi sohbet ettik., Bütün akşam kardeşimle hiç konuşmadık.
-Masanın altında anahtarımı kılıfı duruyordu. | Masanın altında anahtarımın kılıfı duruyordu. | Masanın altında anahtarıma kılıfı duruyordu., Masanın altında anahtarımla kılıfı duruyordu., Masanın altında anahtarımın kılıfı kaybolmuş.
+Masanın altında gözlüğümü kılıfı duruyordu. | Masanın altında gözlüğümün kılıfı duruyordu. | Masanın altında gözlüğüme kılıfı duruyordu., Masanın altında gözlüğümle kılıfı duruyordu., Masanın altında gözlüğümün kılıfı yoktu.
 Bardağı yanlışlıkla masanın düşürdüm. | Bardağı yanlışlıkla masadan düşürdüm. | Bardağı yanlışlıkla masada düşürdüm., Bardağı yanlışlıkla masayı düşürdüm., Bardağı yanlışlıkla masada kırdım.
 Bisküviyi çaydan batırıp yedi. | Bisküviyi çaya batırıp yedi. | Bisküviyi çayın batırıp yedi., Bisküviyi çayla batırıp yedi., Bisküviyi çaya batırıp ufaladı.
 Çekmecedeki kalemin alıp çantama koydum. | Çekmecedeki kalemi alıp çantama koydum. | Çekmecedeki kalemle alıp çantama koydum., Çekmecedeki kalemde alıp çantama koydum., Çekmecedeki kalemi alıp masaya bıraktım.
 Bu sabah terzinin bir pantolon bıraktım. | Bu sabah terziye bir pantolon bıraktım. | Bu sabah terziyi bir pantolon bıraktım., Bu sabah terziden bir pantolon aldım., Bu sabah terziyle bir pantolon seçtim.
-Merdiven korkuluğu tutunarak yukarı çıktı. | Merdiven korkuluğuna tutunarak yukarı çıktı. | Merdiven korkuluğunda tutunarak yukarı çıktı., Merdiven korkuluğundan tutunarak yukarı çıktı., Merdiven korkuluğuna tutunarak indi.
+Merdiven korkuluğu tutunarak yukarı çıktı. | Merdiven korkuluğuna tutunarak yukarı çıktı. | Merdiven korkuluğunda tutunarak yukarı çıktı., Merdiven korkuluğunu tutunarak yukarı çıktı., Merdiven korkuluğuna tutunarak indi.
 Sıcak ekmeği fırının yeni çıkardım. | Sıcak ekmeği fırından yeni çıkardım. | Sıcak ekmeği fırına yeni koydum., Sıcak ekmeği fırında yeni dilimledim., Sıcak ekmeği fırını yeni çıkardım.
 Duvara astığımız tablonun bir adım geriden baktık. | Duvara astığımız tabloya bir adım geriden baktık. | Duvara astığımız tabloyu bir adım geriden baktık., Duvara astığımız tablodan bir adım geriden baktık., Duvara astığımız tabloya bir adım geriden bakmadık.
 Görevliden biletin aldıktan sonra içeri girdik. | Görevliden bileti aldıktan sonra içeri girdik. | Görevliden bilete aldıktan sonra içeri girdik., Görevliden biletle aldıktan sonra içeri girdik., Görevliden bileti aldıktan sonra geri verdik.
 Bir süredir kardeşimi haber alamadım. | Bir süredir kardeşimden haber alamadım. | Bir süredir kardeşime haber alamadım., Bir süredir kardeşimde haber alamadım., Bir süredir kardeşimden haber bekledim.
 Resimdeki ağacın daha yakından bak. | Resimdeki ağaca daha yakından bak. | Resimdeki ağaçtan daha yakından bak., Resimdeki ağaçla daha yakından bak., Resimdeki ağaca daha yakından bakma.
 Pikniğe giderken arabaya iki örtü vardı. | Pikniğe giderken arabada iki örtü vardı. | Pikniğe giderken arabadan iki örtü vardı., Pikniğe giderken arabanın iki örtü vardı., Pikniğe giderken arabaya iki örtü koyduk.
-Çay demlendiği onu bardaklara doldurduk. | Çay demlenince onu bardaklara doldurduk. | Çay demlenecek bardaklara doldurduk., Çay demlenmek bardaklara doldurduk., Çay soğuyunca bardakları yıkadık.
+Çay demlendiği bardaklara doldurduk. | Çay demlenince bardaklara doldurduk. | Çay demlenecek bardaklara doldurduk., Çay demlenmek bardaklara doldurduk., Çay soğuyunca bardakları yıkadık.
 Salatayı sofrayı koydu. | Salatayı sofraya koydu. | Salatayı sofranınki koydu., Salatayı sofrada koydu., Salatayı sofradan kaldırdı.
 Bulaşıkları dolabın kaldırdı. | Bulaşıkları dolaba kaldırdı. | Bulaşıkları dolabınki kaldırdı., Bulaşıkları dolapları kaldırdı., Bulaşıkları lavaboda yıkadı.
 Bu kumaşı makasın kestim. | Bu kumaşı makasla kestim. | Bu kumaşı makastan kestim., Bu kumaşı makası kestim., Bu kumaşı iğneyle diktim.
@@ -66,7 +66,7 @@ Dizüstü bilgisayarın ekranını çok parlaktı. | Dizüstü bilgisayarın ekr
 Pencerenin camında dikkatle sildim. | Pencerenin camını dikkatle sildim. | Pencerenin camına dikkatle sildim., Pencerenin camından dikkatle sildim., Pencerenin camını kırdım.
 Odanın tavanı küçük bir leke var. | Odanın tavanında küçük bir leke var. | Odanın tavanını küçük bir leke var., Odanın tavanına küçük bir leke var., Odanın tavanında küçük bir leke yok.
 Çantanın sapına kendi kendine koptu. | Çantanın sapı kendi kendine koptu. | Çantanın sapını kendi kendine koptu., Çantanın sapıyla kendi kendine koptu., Çantanın sapı kendi kendine kopmadı.
-Kedinin mamasıyla hiç kalmamış. | Kedinin maması hiç kalmamış. | Kedinin mamasından hiç kalmamış., Kedinin mamasına hiç kalmamış., Kedinin maması daha bitmemiş.
+Kedinin mamasıyla hiç kalmamış. | Kedinin maması hiç kalmamış. | Kedinin mamasını hiç kalmamış., Kedinin mamasına hiç kalmamış., Kedinin maması daha bitmemiş.
 Pazarın girişi bir çiçekçi var. | Pazarın girişinde bir çiçekçi var. | Pazarın girişini bir çiçekçi var., Pazarın girişine bir çiçekçi var., Pazarın girişinde bir eczane var.
 Kitabın sonuna beni şaşırttı. | Kitabın sonu beni şaşırttı. | Kitabın sonunun beni şaşırttı., Kitabın sonunu beni şaşırttı., Kitabın sonu beni şaşırtmadı.
 Bugün evden çıkmam önce pencereleri kapattım. | Bugün evden çıkmadan önce pencereleri kapattım. | Bugün evden çıktığı önce pencereleri kapattım., Bugün evden çıkmak önce pencereleri kapattım., Bugün evden çıkmadan önce pencereleri açtım.
@@ -88,17 +88,17 @@ Eve dönen zaman sana haber veririm. | Eve döndüğüm zaman sana haber veririm
 Keki fırından çıkarmak sonra dinlendirdim. | Keki fırından çıkardıktan sonra dinlendirdim. | Keki fırından çıkardık sonra dinlendirdim., Keki fırından çıkarayım sonra dinlendirdim., Keki fırından çıkardıktan sonra yedim.
 Otobüs biraz geç kalmak için toplantıya yetişemedik. | Otobüs biraz geç kaldığı için toplantıya yetişemedik. | Otobüs biraz geç kalması için toplantıya yetişemedik., Otobüs biraz geç kalacağım için toplantıya yetişemedik., Toplantı geç başladığı için otobüse yetişemedik.
 Kumaşı ütüleme dolaba kaldırdım. | Kumaşı ütüleyip dolaba kaldırdım. | Kumaşı ütüledi dolaba kaldırdım., Kumaşı ütüleyen dolaba kaldırdım., Kumaşı ütüleyip rafa serdim.
-Usta kapı kolunu değiştirme sorunu çözdü. | Usta kapı kolunu değiştirerek sorunu çözdü. | Usta kapı kolunu değiştirdi sorunu çözdü., Usta kapı kolunu değiştirmiş sorunu çözdü., Usta kapı kolunu söküp kapıyı boyadı.
+Usta kapı kolunu değiştirmeyi sorunu çözdü. | Usta kapı kolunu değiştirerek sorunu çözdü. | Usta kapı kolunu değiştirmek için sorunu çözdü., Usta kapı kolunu değiştirmişse sorunu çözdü., Usta kapı kolunu söküp kapıyı boyadı.
 Kediyi besle unutma. | Kediyi beslemeyi unutma. | Kediyi besleyeceğim unutma., Kediyi besleyen unutma., Kediyi beslemeyi unut.
 Her gün yürüdüğümüzü ona iyi geliyor. | Her gün yürümek ona iyi geliyor. | Her gün yürüyen ona iyi geliyor., Her gün yürümeye ona iyi geliyor., Haftada bir yürümek ona iyi geliyor.
-Defteri açan son sayfasına baktı. | Defteri açıp son sayfasına baktı. | Defteri açarkenki son sayfasına baktı., Defteri açtı son sayfasına baktı., Defteri açıp ilk sayfasına baktı.
+Defteri açmak son sayfasına baktı. | Defteri açıp son sayfasına baktı. | Defteri açarkenki son sayfasına baktı., Defteri açacak son sayfasına baktı., Defteri açıp ilk sayfasına baktı.
 Masaya oturmaya ellerimizi yıkadık. | Masaya oturmadan ellerimizi yıkadık. | Masaya oturmanı ellerimizi yıkadık., Masaya oturur ellerimizi yıkadık., Masaya oturmadan ellerimizi kurulamadık.
 Su kaynadı kadar bekledik. | Su kaynayana kadar bekledik. | Su kaynatır kadar bekledik., Su kaynasın kadar bekledik., Su kaynayana kadar beklemedik.
 Yeni açılan sergiyi gezmekte istiyoruz. | Yeni açılan sergiyi gezmek istiyoruz. | Yeni açılan sergiyi gezdi istiyoruz., Yeni açılan sergiyi gezen istiyoruz., Yeni açılan sergiyi gezmek istemiyoruz.
 Kutunun içini görmekti için kapağını açtı. | Kutunun içini görmek için kapağını açtı. | Kutunun içini görürüz için kapağını açtı., Kutunun içini görüyorduk için kapağını açtı., Kutunun içini gizlemek için kapağını kapattı.
 Pikniğe gitmemi vazgeçtik. | Pikniğe gitmekten vazgeçtik. | Pikniğe gidiyordu vazgeçtik., Pikniğe gidiyorsun vazgeçtik., Pikniğe gitmekten vazgeçmedik.
-Fırının kapağını açarsa önce saati kontrol et. | Fırının kapağını açmadan önce saati kontrol et. | Fırının kapağını açacak önce saati kontrol et., Fırının kapağını açıldı önce saati kontrol et., Fırının kapağını açmadan önce tarifi oku.
-Güne erken başlayan için alarmı kurdu. | Güne erken başlamak için alarmı kurdu. | Güne erken başladığı için alarmı kurdu., Güne erken başladık için alarmı kurdu., Güne erken başlamak için perdeleri açık bıraktı.
+Fırının kapağını açmak önce saati kontrol et. | Fırının kapağını açmadan önce saati kontrol et. | Fırının kapağını açacak önce saati kontrol et., Fırının kapağını açıldı önce saati kontrol et., Fırının kapağını açmadan önce tarifi oku.
+Erken kalkmayı için alarmı kurdu. | Erken kalkmak için alarmı kurdu. | Erken kalktığı için alarmı kurdu., Erken kalktık için alarmı kurdu., Erken kalkmak için perdeleri açık bıraktı.
 Vitrindeki fincana bakmak yanımdan geçtiğini fark edemedim. | Vitrindeki fincana baktığım için yanımdan geçtiğini fark edemedim. | Vitrindeki fincana bakarım yanımdan geçtiğini fark edemedim., Vitrindeki fincana baktığınız yanımdan geçtiğini fark edemedim., Vitrindeki fincana bakmadığım hâlde yanımdan geçtiğini fark edemedim.
 Sandalyeyi çekmesi pencerenin önüne koydum. | Sandalyeyi çekip pencerenin önüne koydum. | Sandalyeyi çeken pencerenin önüne koydum., Sandalyeyi çekelim pencerenin önüne koydum., Sandalyeyi çekip kapının önüne koydum.
 Yola çıkmak üzereyi kapıya yöneldi. | Yola çıkmak üzere kapıya yöneldi. | Yola çıkmak üzerinde kapıya yöneldi., Yola çıkmak üzerinden kapıya yöneldi., Yola çıkmak üzere pencereye yöneldi.

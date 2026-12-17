@@ -16,7 +16,7 @@ Peça que permite acender ou apagar uma lâmpada com um toque | interruptor | to
 Superfície horizontal na base da abertura de uma janela | peitoril | rodapé, degrau, corrimão
 Pedaço pequeno que se desprende do pão | migalha | caldo, lasca, semente
 Parte que reveste por fora uma fruta como a laranja | casca | polpa, caroço, gomo
-Folha colorida que forma parte de uma flor | pétala | raiz, caule, espinho
+Estrutura geralmente colorida que compõe a corola de uma flor | pétala | raiz, caule, espinho
 Parte achatada e cortante de uma faca | lâmina | cabo, rebite, ponta
 Suporte com vários ganchos para pendurar casacos ou chapéus | cabideiro | varal, biombo, gaveteiro
 Parte mais alta de um monte ou de uma montanha | cume | vale, vereda, foz
@@ -66,33 +66,33 @@ Caminho inclinado que liga dois níveis sem degraus | rampa | plataforma, escada
 Peça colocada sob um móvel para compensar um desnível | calço | pino, gancho, cabo
 Barra pequena movida com a mão para manter a porta fechada | ferrolho | cortina, dobradiça, batente
 Conjunto de objetos colocados um sobre o outro para formar uma coluna | pilha | fileira, camada, faixa
-Sequência de pessoas que esperam uma de cada vez para ser atendidas | fila | equipe, plateia, turma
+Pessoas dispostas uma atrás da outra à espera de atendimento | fila | equipe, plateia, turma
 Grupo de peixes que nadam juntos | cardume | bando, matilha, rebanho
 Grupo de cães que andam juntos | matilha | enxame, manada, cardume
 Grupo de abelhas que se deslocam juntas | enxame | ninhada, cardume, rebanho
 Filhotes de uma mesma fêmea que nasceram de uma só vez | ninhada | manada, tropa, bando
 Planta de caule macio cujas folhas podem ser usadas como tempero | erva | pitada, caldo, salmoura
-Pequena quantidade de tempero que se pega entre dois dedos | pitada | porção, camada, fatia
+Pequena quantidade de tempero que se pega entre dois dedos | pitada | camada, fatia, rodela
 Preparação líquida obtida pelo cozimento de legumes ou carne em água | caldo | farinha, massa, creme
 Pasta feita ao amassar alimentos cozidos até ficarem lisos | purê | torrada, salada, farofa
 Preparação que leva farinha de mandioca torrada com temperos | farofa | pamonha, polenta, pipoca
 Parte interna e dura de algumas frutas que abriga a semente | caroço | polpa, bagaço, casca
 Líquido que se obtém ao espremer frutas | suco | grude, farelo, resíduo
-Pão de origem francesa feito com massa folhada e tradicionalmente encurvado nas pontas | croissant | biscoito, mingau, bolo
+Produto de padaria feito com massa folhada fermentada e tradicionalmente moldado em meia-lua | croissant | biscoito, mingau, bolo
 Doce de frutas cozidas com açúcar que tem consistência gelatinosa | geleia | pudim, merengue, canjica
-Ação de transformar um alimento sólido em tiras usando um ralador | ralar | coar, sovar, fatiar
+Reduzir um alimento sólido a tiras ou partículas usando um ralador | ralar | coar, sovar, fatiar
 Apertar e dobrar a massa repetidas vezes para deixá-la elástica | sovar | grelhar, descascar, peneirar
 Separar a parte líquida da parte sólida fazendo passar por um filtro | coar | torrar, fatiar, raspar
 Cozinhar até a superfície ficar com uma cor parecida com ouro | dourar | dissolver, congelar, desfiar
 Soltar em fios um tecido ou um alimento cozido | desfiar | bater, picar, enrolar
-Recolher os frutos ou grãos depois de prontos no pé | colher | semear, podar, capinar
+Recolher frutos ou grãos maduros da planta | colher | semear, podar, capinar
 Cortar ramos de uma planta para controlar seu crescimento | podar | irrigar, adubar, transplantar
 Espalhar sementes na terra para que germinem | semear | colher, sachar, aparar
 Fornecer água ao solo por canais ou equipamentos | irrigar | capinar, enxertar, peneirar
 Fazer o ar entrar em um espaço para renová-lo | arejar | tampar, embalar, selar
 Remover os vincos de uma roupa com um ferro quente | passar | tingir, remendar, tricotar
 Usar linha e agulha para unir pedaços de tecido | costurar | dobrar, lavar, estampar
-Dobrar e costurar a ponta de uma roupa para fazer o acabamento | embainhar | desbotar, rasgar, franzir
+Dobrar e costurar a borda de uma roupa para dar acabamento | embainhar | desbotar, rasgar, franzir
 Fazer uma peça de tecido passando fios uns pelos outros no tear | tecer | polir, esculpir, fundir
 Alisar uma superfície até que brilhe | polir | manchar, descascar, enrugar
 Perder a cor original aos poucos pela exposição ao sol ou por lavagens | desbotar | engomar, cerzir, bordar
@@ -117,11 +117,11 @@ animal grande com tromba | elefante | girafa, camelo, zebra
 pessoa que cuida dos dentes | dentista | fazendeiro, pintor, piloto
 lugar onde vivem animais para visitação | zoológico | banco, padaria, escritório
 estação depois do verão | outono | primavera, inverno, meio-dia
-doce feito pelas abelhas | mel | manteiga, queijo, farinha
+Substância doce produzida pelas abelhas a partir do néctar das flores | mel | manteiga, queijo, farinha
 assento comprido para várias pessoas | banco | banquinho, prateleira, gaveta
 número depois do nove | dez | sete, doze, oito
 grande extensão de água salgada | oceano | lagoa, poça, riacho
-pessoa que escreve livros | escritor | ator, atleta, artista
+pessoa que escreve livros | escritor | carteiro, atleta, maquinista
 objeto para varrer o chão | vassoura | escada, martelo, chaleira
 lugar onde se assistem filmes | cinema | prisão, fábrica, templo
 o contrário do dia | noite | meio-dia, aurora, semana

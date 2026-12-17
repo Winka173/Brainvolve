@@ -21,18 +21,18 @@ Anfíbio | perereca | lagartixa, traíra, caracol
 Inseto | joaninha | aranha, carrapato, centopeia
 Aracnídeo | escorpião | vaga-lume, lacraia, grilo
 Crustáceo | siri | ostra, lula, estrela-do-mar
-Molusco com duas conchas | mexilhão | polvo, náutilo, caramujo
+Molusco com duas valvas | mexilhão | polvo, náutilo, caramujo
 Mamífero marinho | baleia | sardinha, arraia, moreia
 Peixe de água doce | pirarucu | cavalo-marinho, bacalhau, linguado
 Roedor | capivara | quati, tamanduá, tatu
 Felino | jaguatirica | anta, irara, preguiça
 Réptil com casco | tartaruga | cobra, lagarto, minhoca
-Animal que produz seda | bicho-da-seda | mosquito, cigarra, besouro
+Animal criado para produzir seda | bicho-da-seda | mosquito, cigarra, besouro
 Árvore frutífera | jabuticabeira | samambaia, violeta, capim
 Planta ornamental com espinhos | cacto | lírio, antúrio, orquídea
 Flor de jardim | margarida | almeirão, acelga, espinafre
 Parte subterrânea da planta | raiz | flor, folha, fruto
-Árvore de tronco fibroso típica de praia | coqueiro | araucária, ipê, amoreira
+Palmeira típica de praias tropicais | coqueiro | araucária, ipê, amoreira
 Fungo comestível | champignon | tofu, pepino, palmito
 Bioma brasileiro | caatinga | savana africana, floresta boreal, pradaria canadense
 Curso de água natural | riacho | poço, lagoa, açude
@@ -135,6 +135,6 @@ uma estação do ano | outono | cesta, girafa, lápis
 um utensílio de cozinha | panela | burro, cometa, suéter
 um sentimento | alegria | tijolo, chaleira, maçã
 uma cidade brasileira | Fortaleza | Amazonas, Pantanal, Atlântico
-um doce | brigadeiro | farofa, feijão, pastel
+um doce feito com leite condensado e chocolate | brigadeiro | farofa, feijão, pastel
 um calçado | sandália | boné, cinto, luva
 um dia da semana | quinta | março, verão, noite

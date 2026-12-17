@@ -25,10 +25,10 @@ livro : página :: filme : ? | cena | capa, capítulo, parágrafo
 palavra : letra :: frase : ? | palavra | vírgula, capa, rodapé
 constelação : estrela :: arquipélago : ? | ilha | rio, deserto, península
 cacho : uva :: buquê : ? | flor | galho, fruto, semente
-escada : degrau :: cerca de arame : ? | fio | elo, tijolo, grampo
+escada : degrau :: cerca de arame liso : ? | fio | viga, telha, tijolo
 colar de pérolas : pérola :: mosaico : ? | pastilha | carretel, moldura, pigmento
 corrente : elo :: parede de alvenaria : ? | tijolo | telha, janela, torneira
-casa : telhado :: caixa de sapatos : ? | tampa | cadarço, forro, fundo
+casa : telhado :: caixa de sapatos : ? | tampa | cadarço, forro, puxador
 carro : volante :: bicicleta : ? | guidão | pedal, selim, corrente
 bicicleta : ciclovia :: trem : ? | ferrovia | porto, túnel de vento, pista de pouso
 trem : trilhos :: teleférico : ? | cabo | estrada, trilha, calçada
@@ -59,7 +59,7 @@ liquidificador : lâmina :: máquina de costura : ? | agulha | tela, peneira, h�
 pilha : lanterna :: combustível : ? | motor | espelho, vidro, microfone
 interruptor : luz :: torneira : ? | água | sabão, vento, vapor
 sólido para líquido : derreter :: líquido para gás : ? | evaporar | sublimar, triturar, assar
-gás para líquido : condensar :: líquido para sólido : ? | congelar | torrar, carbonizar, fermentar
+gás para líquido : condensar :: líquido para sólido : ? | solidificar | torrar, carbonizar, fermentar
 gelo : sólido :: vapor de água : ? | gasoso | pastoso, líquido, granulado
 farinha de trigo : trigo :: fubá : ? | milho | arroz, feijão, cevada
 tofu : soja :: polvilho : ? | mandioca | abóbora, jiló, quiabo
@@ -111,7 +111,7 @@ escrever : escrito :: fazer : ? | feito | fazendo, faz, farei
 quente : frio :: alto : ? | baixo | largo, longe, cheio
 pássaro : ninho :: abelha : ? | colmeia | flor, mel, asa
 mão : luva :: pé : ? | meia | dedo, perna, chão
-filhote : cachorro :: gatinho : ? | gato | leite, rato, brinquedo
+bezerro : vaca :: gatinho : ? | gata | leite, rata, coelha
 caneta : escrever :: faca : ? | cortar | garfo, afiar, cozinha
 dia : noite :: verão : ? | inverno | sol, férias, praia
 vaca : leite :: galinha : ? | ovo | pena, fazenda, milho
@@ -129,7 +129,7 @@ semente : árvore :: ovo : ? | pintinho | casca, ninho, gema
 feliz : triste :: cedo : ? | tarde | logo, primeiro, manhã
 luva : mão :: meia : ? | pé | sapato, lã, joelho
 abelha : mel :: vaca : ? | leite | grama, fazenda, sino
-chave : fechadura :: bilhete : ? | trem | dinheiro, assento, papel
+chave : fechadura :: senha : ? | cofre eletrônico | dobradiça, maçaneta, campainha
 chuva : guarda-chuva :: sol : ? | óculos escuros | nuvem, praia, calor
 padeiro : pão :: costureira : ? | roupa | tijolo, carro, sapato
 dedo : mão :: folha : ? | árvore | flor, raiz, terra

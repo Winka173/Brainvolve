@@ -12,7 +12,7 @@ A planta / que você me deu / brotou de novo.
 Toda vez que chove, / a água entra / pela fresta da porta.
 Separei os livros / que quero doar / à biblioteca do bairro.
 O feijão / só ficou macio / depois de mais alguns minutos.
-A cortina / que dá para a rua / precisa de uma lavagem.
+A cortina / da janela que dá para a rua / precisa de uma lavagem.
 A moça / da banca de flores / guardou um vaso para mim.
 Meu colega / conhece um atalho / que evita a ladeira.
 A panela / é grande demais / para essa boca do fogão.
@@ -108,28 +108,28 @@ A passarela / termina bem em frente / ao mercado municipal.
 O embrulho / que parecia vazio / tinha um envelope no fundo.
 A lousa / ganhou uma moldura / feita de madeira reaproveitada.
 O pano / que usei para cobrir a massa / ficou polvilhado de farinha.
-o gato / dormiu / no sofá
+O gato / dormiu / no sofá.
 minha avó / faz bolo / todo domingo || todo domingo / minha avó / faz bolo
-as crianças / brincam / no parque
+As crianças / brincam / no parque.
 meu pai / lê o jornal / de manhã || de manhã / meu pai / lê o jornal
-o cachorro / correu / atrás da bola
-a professora / escreveu / no quadro
+O cachorro / correu / atrás da bola.
+A professora / escreveu / no quadro.
 nós / fomos / à praia / nas férias || nas férias / nós / fomos / à praia
-o trem / chega / às nove horas
+O trem / chega / às nove horas.
 ela / comprou / um vestido / azul
-os pássaros / cantam / nas árvores
+Os pássaros / cantam / nas árvores.
 meu irmão / joga futebol / aos sábados || aos sábados / meu irmão / joga futebol
 a menina / bebeu / um copo de leite
 o padeiro / faz pão / bem cedo || bem cedo / o padeiro / faz pão
-eu / estudo / na biblioteca
-a chuva / molhou / as roupas / no varal
+Eu / estudo / na biblioteca.
+A chuva / molhou as roupas / no varal.
 o médico / examinou / o paciente
-os amigos / jantaram / juntos
-o sol / nasce / no leste
-a mãe / preparou / uma sopa / quente
+Os amigos / jantaram / juntos.
+O sol / nasce / no leste.
+A mãe / preparou / uma sopa quente.
 o menino / desenhou / um barco
 o vento / derrubou / as folhas
-nós / plantamos / flores / no jardim
-o ônibus / parou / no ponto
-minha tia / mora / perto da praia
-o bebê / sorriu / para a mãe
+Nós / plantamos flores / no jardim.
+O ônibus / parou / no ponto.
+Minha tia / mora / perto da praia.
+O bebê / sorriu / para a mãe.

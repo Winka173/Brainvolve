@@ -24,7 +24,7 @@ Kesici mutfak aleti | bıçak | kevgir, huni, kepçe
 Ev tekstili | perde | tabak, bardak, çatal
 Aydınlatma aracı | el feneri | dürbün, alarm, vantilatör
 Yağmurda kullanılan giysi | yağmurluk | mayo, önlük, atlet
-Baş giysisi | bere | eldiven, çorap, kemer
+Başa takılan aksesuar | bere | eldiven, çorap, kemer
 Ayakkabı çeşidi | sandalet | toka, fular, ceket
 Takı | bilezik | makas, mandal, süzgeç
 Kırtasiye malzemesi | dosya | yastık, tencere, paspas
@@ -104,7 +104,7 @@ Hacim birimi | litre | metre, gram, dakika
 Çift sayı | sekiz | bir, üç, yedi
 Tek sayı | dokuz | iki, dört, altı
 Asal sayı | on bir | dokuz, on, on iki
-Noktalama işareti | ünlem | hece, sözcük, paragraf
+Noktalama işareti | ünlem işareti | hece, sözcük, paragraf
 Zıt anlamlı sözcük çifti | gece ve gündüz | masa ve sandalye, kaşık ve çatal, renk ve desen
 Duyu organı | kulak | dirsek, diz, omuz
 Yön adı | güney | yarın, yaz, akşam

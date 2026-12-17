@@ -31,7 +31,7 @@ permeável, impermeável
 solúvel, insolúvel
 reversível, irreversível
 removível, fixo
-renovável, esgotável
+renovável, não renovável
 quente, frio
 seco, molhado
 doce, amargo

@@ -45,7 +45,7 @@ hamsi : balık :: martı : ? | kuş | sürüngen, böcek, memeli
 kertenkele : sürüngen :: yarasa : ? | memeli | balık, böcek, kuş
 altın : metal :: pamuk : ? | lif | kayaç, alaşım, sıvı
 keman : telli çalgı :: klarnet : ? | üflemeli çalgı | vurmalı çalgı, tuşlu çalgı, yaylı çalgı
-piyano : tuş :: akordeon : ? | körük | baget, pena, arşe
+gitar : tel :: akordeon : ? | körük | baget, pena, arşe
 klasik kemençe : yay :: ud : ? | mızrap | tokmak, baget, körük
 ressam : fırça :: terzi : ? | iğne | kepçe, çapa, dürbün
 marangoz : rende :: bahçıvan : ? | tırmık | stetoskop, tef, pergel
@@ -426,35 +426,35 @@ Bize doğru yaklaşan *gelen otobüsün farları açıktı.
 Balkona açılan kapıyı tamamen *büsbütün kapatır mısın?
 Evden çıkmadan önce *evvel anahtarımı yanıma aldım.
 Soğuk suyu azar azar *peyderpey eklemek gerekiyor.
-Masanın örtüsünü değiştirip *yenileyip üzerine bir vazo koydum.
+Masanın örtüsünü hemen *derhal değiştirip üzerine bir vazo koydum.
 Bu sokaktan akşamları nadiren *seyrek araba geçer.
 Okuma grubunun ilk *birinci toplantısı cuma günü yapılacak.
-Kumaşın her iki *çift yüzünü de ütüledim.
-Su kaynayınca *fokurdayınca tencereyi ocaktan aldım.
+Kumaşın iki *çift yüzünü de ütüledim.
+Su kaynayınca *kaynadığında tencereyi ocaktan aldım.
 Ocağı kapatmayı bir an *lahza için unuttum.
 Usta taşların hepsini *tümünü avluda kesip biçti.
 Porselen fincanın kulpu aniden *birden koptu.
 İlk durakta sadece *yalnızca ben indim.
 Serin hava açık kapıdan içeri *içeriye doldu.
 Yoldaki çukur yağmurdan sonra *ardından suyla dolmuş.
-Gece yarısı *ortası üst kattan sesler geldi.
+Gece yarısı *yarısında üst kattan sesler geldi.
 Bu iş için sadece *yalnız birkaç dakikaya ihtiyacım var.
 Kapının önünde birden *ansızın durup arkasına baktı.
 Otobüs tam vaktinde *zamanında duraktan kalktı.
 Çay demlenince *demlendiğinde fincanları tepsiye dizdim.
-Bugünkü ders hemen hemen *yaklaşık bir saat sürdü.
+Bugünkü ders yaklaşık *tahminen bir saat sürdü.
 Bu odaya yılın *senenin en kısa gününde bile ışık giriyor.
 Duvarın dibindeki çiçekler sabahleyin *sabah sulandı.
 Yeni ölçüleri tekrar *tekrardan deftere yazdık.
-Bahçe kapısını iki defa *kez çalıp bekledi.
+Bahçe kapısına iki defa *kez vurup bekledi.
 Suyun üstünde *yüzeyinde birkaç kuru yaprak yüzüyordu.
 Eski evde bir zamanlar *eskiden tahta kepenkler vardı.
 Yolculuk *seyahat boyunca başımı cama dayayıp uyudum.
-Akşamları evdeki herkes *topluca aynı masada toplanır.
-Arka bahçedeki herkes *topluca aynı anda içeri girdi.
+Akşamları evdeki herkes *topluca aynı masanın etrafında bir araya gelir.
+Arka bahçedekiler hep *topluca birlikte içeri girdi.
 Pirinç önce *evvela yıkanır ve sonra tencereye alınır.
 Kışın bu tepeye nadiren *seyrek kar yağar.
-Tepsiyi alırken iki *çift elimle birden tuttum.
+Tepsiyi iki *çift elimle birden kaldırdım.
 Açık kalan pencereyi sonradan *bilahare fark ettik.
 Satıcı fazla aldığım fayansları *geri iade edebileceğimi söyledi.
 Kasada iki *adet ekmekle bir poşet süt kaldı.
@@ -463,7 +463,7 @@ Yolculuk öncesinde *önceden fenerin pillerini kontrol ettim.
 Kalabalık dağılınca iki arkadaş *birbiriyle buluştu.
 Yokuşta bisikletimden *aşağı inip yürümeye başladım.
 İki kardeş uzun bir ayrılıktan sonra *birbirine kavuştu.
-Toplantıya her hafta *düzenli katılırdı.
+Toplantıya her hafta *haftalık katılırdı.
 Tepsiyi masanın ortasına *merkezine kadar ittik.
 Boş kutunun içine *içerisine eski mektupları koyduk.
 Takım ilk *birinci maçında iki gol attı.
@@ -488,8 +488,8 @@ Gruptaki *bütün herkes bir soru sordu.
 Akşamki toplantı yaklaşık *tahminen kırk dakika sürdü.
 Sokağa *dışarı çıkınca ekmek kokusunu aldım.
 Konuklar karşılaşınca *karşılıklı el sıkışıp salona geçti.
-Bu dar girişten içeri *içeriye kolileri taşıdık.
-Usta delikleri birer birer *sırayla açtı.
+Bu dar girişten kolileri içeri *içeriye taşıdık.
+Usta delikleri sırayla *sırasıyla açtı.
 Servis gelmeden önce *evvel kapıda toplanırız.
 Defteri *tekrar bir kez daha açıp kontrol ettim.
 İki bisikletli kavşakta *birbirleriyle karşılaştı.
@@ -502,7 +502,7 @@ Ara verdiği okumaya *yeniden kaldığı yerden devam etti.
 Yeni taşınan komşular kapının önünde *birbirleriyle tanıştı.
 Pirinçleri tekrar *yeniden sudan geçirip süzdüm.
 İstasyona kadar *yanımda bana eşlik etti.
-Taşları teker teker *sırayla kovaya attım.
+Taşların hepsini *tümünü kovaya attım.
 Minderleri sırasıyla *sırayla sandalyelerin üzerine yerleştirdim.
 Çantanın fermuarını tamamen *büsbütün kapatır mısın?
 Eski dosyayı en sonunda *nihayet yenisiyle değiştirdim.
@@ -536,7 +536,7 @@ Kesici mutfak aleti | bıçak | kevgir, huni, kepçe
 Ev tekstili | perde | tabak, bardak, çatal
 Aydınlatma aracı | el feneri | dürbün, alarm, vantilatör
 Yağmurda kullanılan giysi | yağmurluk | mayo, önlük, atlet
-Baş giysisi | bere | eldiven, çorap, kemer
+Başa takılan aksesuar | bere | eldiven, çorap, kemer
 Ayakkabı çeşidi | sandalet | toka, fular, ceket
 Takı | bilezik | makas, mandal, süzgeç
 Kırtasiye malzemesi | dosya | yastık, tencere, paspas
@@ -616,20 +616,20 @@ Hacim birimi | litre | metre, gram, dakika
 Çift sayı | sekiz | bir, üç, yedi
 Tek sayı | dokuz | iki, dört, altı
 Asal sayı | on bir | dokuz, on, on iki
-Noktalama işareti | ünlem | hece, sözcük, paragraf
+Noktalama işareti | ünlem işareti | hece, sözcük, paragraf
 Zıt anlamlı sözcük çifti | gece ve gündüz | masa ve sandalye, kaşık ve çatal, renk ve desen
 Duyu organı | kulak | dirsek, diz, omuz
 Yön adı | güney | yarın, yaz, akşam
 ''',
   'clues': r'''
-Dik yamaç çok sarptı ve yolcular yukarı çıkarken sık sık durdu. Bu cümlede sarp ne demek? | tırmanılması güç | çiçeklerle dolu, geniş ve düz, suyun altında
+Yamaç o kadar sarptı ki yolcular yukarı çıkarken sık sık durdu. Bu cümlede sarp ne demek? | tırmanılması güç | çiçeklerle dolu, geniş ve düz, suyun altında
 Elif müsveddeye karaladığı notları sonra temiz bir kâğıda geçirdi. Bu cümlede müsvedde ne demek? | yazının ilk taslağı | posta makbuzu, imzalı dilekçe, basılı kitap
 Durağın tenha olduğunu görünce etrafta bekleyen kimsenin olmadığını fark ettik. Bu cümlede tenha ne demek? | az kişinin bulunduğu | çok gürültülü, yeni boyanmış, ışık alan
 Yoğun sis yüzünden uzaktaki evler silik görünüyordu ve hatlarını seçemiyorduk. Bu cümlede silik ne demek? | belirsiz görünen | yüksek sesli, çok sert, keskin kokulu
 Paketin içindeki kırılgan bardakları düşürmemek için kutuyu iki elimle taşıdım. Bu cümlede kırılgan ne demek? | kolay kırılan | su geçirmeyen, çok ağır, elle yapılmış
 Halı ıslak sayılmazdı ama hafif nemli olduğu için üzerine oturmadık. Bu cümlede nemli ne demek? | hafif ıslak | iyice kurumuş, güneşten solmuş, toz tutmuş
 Bu sade kazakta ne desen ne de süs vardı. Bu cümlede sade ne demek? | süssüz | pahalı, yırtık, dar
-Ayakkabımın tabanı pürüzlü olduğu için elimi gezdirince küçük çıkıntılar hissettim. Bu cümlede pürüzlü ne demek? | düzgün olmayan bir yüzeyi olan | sıcak tutan, su emen, içi boş olan
+Ayakkabımın tabanı pürüzlü olduğu için elimi üzerinde gezdirince küçük çıkıntılar hissettim. Bu cümlede pürüzlü ne demek? | düzgün olmayan bir yüzeyi olan | sıcak tutan, su emen, içi boş olan
 Bu kumaş esnek olduğu için çekince uzuyor ve bırakılınca eski biçimine dönüyor. Bu cümlede esnek ne demek? | biçim değiştirip eski hâline dönebilen | yıkanınca renk veren, kolay tutuşan, kesilince ufalanan
 Kapının gevşek vidası her açışta biraz daha oynuyordu. Bu cümlede gevşek ne demek? | sıkıca tutturulmamış | uzun süredir kullanılmayan, paslanmaz, fazla kalın
 Damlalığı hafifçe sıkınca şişeden yalnızca bir damla su çıktı. Bu cümlede damlalık ne demek? | sıvıyı damla damla veren araç | suyu kaynatan kap, suyu emen bez, sıvının sıcaklığını ölçen araç
@@ -637,22 +637,22 @@ Vazonun üstüne örttüğümüz ince örtü saydamdı ve vazonun deseni örtün
 Bir türlü silinmeyen lekenin kalıcı olduğunu anladık. Bu cümlede kalıcı ne demek? | uzun süre yok olmayan | henüz ortaya çıkmamış, zor görülen, bir anda büyüyen
 Kapı önündeki geçici rampa ertesi gün kaldırıldı. Bu cümlede geçici ne demek? | sınırlı bir süre kullanılan | taşınamayacak kadar ağır, yıllarca kalacak, girişe çok uzak
 Kavanozun kapağı mühürlüydü ve üzerindeki koruyucu şerit bozulmadan kapağı açmak mümkün değildi. Bu cümlede mühürlü ne demek? | açılmadığını gösteren işaretle kapatılmış | üzerine fiyat yazılmış, ağzına kadar doldurulmuş, dibi çatlamış
-Yolda beklerken kısa bir mola verip birer bardak su içtik ve yürümeye devam ettik. Bu cümlede mola ne demek? | işe veya harekete verilen ara | yol için ödenen ücret, beklenen haber, yürüyüşün başlangıç noktası
+Yürüyüş sırasında kısa bir mola verip birer bardak su içtik ve yürümeye devam ettik. Bu cümlede mola ne demek? | işe veya harekete verilen ara | yol için ödenen ücret, beklenen haber, yürüyüşün başlangıç noktası
 Derya adresi okumakta zorlanınca yazıyı daha okunaklı biçimde yeniden yazdım. Bu cümlede okunaklı ne demek? | kolay okunabilen | hızlı yazılmış, süslü biçimde çizilmiş, zor hatırlanan
-Fazla kahve koyduğum için içecek yoğun oldu ve tadı hemen hissedildi. Bu cümlede yoğun ne demek? | tadı güçlü | ılık, köpüksüz, şekerli
+Fazla kahve koyduğum için kahvenin tadı çok yoğun oldu. Bu cümlede yoğun ne demek? | belirgin ve güçlü | ılık, köpüksüz, şekerli
 Keki yaptığımız kap sığdı ve kenarlarının yüksekliği ancak iki parmak kadardı. Bu cümlede sığ ne demek? | derinliği az olan | ağzı kapalı, yüksekliği ayarlanabilen, biçimi yuvarlak
 Köşedeki eğreti rafı iki sandalyenin üzerine koymuştuk ve hafifçe dokununca bile oynuyordu. Bu cümlede eğreti ne demek? | sağlam biçimde yerleştirilmemiş | özel ölçüyle yapılmış, duvara gömülmüş, üstü cilalanmış
 Evdeki atıl çalışma masasını aylarca kimse kullanmadı. Bu cümlede atıl ne demek? | kullanılmadan duran | sık sık tamir edilen, ortak kullanılan, her gün temizlenen
 Dikişin eğri olduğunu anlayıp ipliği söktü ve kumaşı düz bir çizgi boyunca yeniden dikti. Bu cümlede eğri ne demek? | düz olmayan | koyu renkli, ince işlenmiş, yumuşak
 Çay demlenene kadar oyalanmak için elimdeki derginin sayfalarını çevirdim. Bu cümlede oyalanmak ne demek? | vakit geçirmek | çabucak bitirmek, ortamı temizlemek, sessiz kalmak
-Başta yürüyüşe gitmeyi istemedi ama hava açınca caydı ve bizimle gelmeye karar verdi. Bu cümlede caymak ne demek? | önceki kararından vazgeçmek | başkasından izin istemek, sözünü unutturmak, bir işe geç kalmak
+Başta yürüyüşe çıkmaya karar vermişti ama yağmur başlayınca bu kararından caydı. Bu cümlede caymak ne demek? | önceki kararından vazgeçmek | başkasından izin istemek, sözünü unutturmak, bir işe geç kalmak
 Komşu boş sandalyeyi duvara yanaştırdı ve arada boşluk kalmadı. Bu cümlede yanaştırmak ne demek? | yakınına getirmek | üzerine çıkmak, altına saklamak, ters çevirmek
 Ocaktaki çorba fokurdayınca yüzeyde iri kabarcıklar belirdi. Bu cümlede fokurdamak ne demek? | sesli biçimde kabarcıklar çıkararak kaynamak | karıştırılınca incelmek, soğuyup katılaşmak, kabın dibine yapışmak
 Boyayı inceltmek için biraz su ekleyince boya yüzeye daha kolay yayıldı. Bu cümlede inceltmek ne demek? | kıvamını daha akışkan yapmak | rengini koyulaştırmak, ısısını yükseltmek, hacmini ölçmek
-Elmayı ısırınca içinin gevrek olduğunu anladım çünkü kolayca çıtırdayarak kırıldı. Bu cümlede gevrek ne demek? | kolayca çıtırdayarak kırılan | ipek gibi yumuşak, yoğun kokulu, ağza yapışan
+Elmayı ısırınca çıtırdayışından ne kadar gevrek olduğunu anladım. Bu cümlede gevrek ne demek? | kolayca çıtırdayarak kırılan | ipek gibi yumuşak, yoğun kokulu, ağza yapışan
 Kalan börekleri pay ettik ve herkesin tabağına birer dilim koyduk. Bu cümlede pay etmek ne demek? | bölüp dağıtmak | daha sonra yemek üzere saklamak, para karşılığı satmak, yeniden fırına vermek
 Toplantıdaki tek aksaklık projektörün açılmamasıydı ve sunuma birkaç dakika geç başladık. Bu cümlede aksaklık ne demek? | işin düzenini bozan sorun | davet edilen konuk, tören öncesi prova, önceden verilen söz
-Musluğun etrafındaki birikinti aylarca kalan su damlalarından oluşmuştu. Bu cümlede birikinti ne demek? | zamanla toplanan madde | bir anda çıkan ses, yeni açılan delik, bez üzerindeki desen
+Musluğun çevresinde zamanla beyaz bir kireç birikintisi oluşmuştu. Bu cümlede birikinti ne demek? | zamanla toplanan madde | bir anda çıkan ses, yeni açılan delik, bez üzerindeki desen
 Filmin müziği o kadar tekdüzeydi ki baştan sona aynı üç nota aynı hızda tekrarlandı. Bu cümlede tekdüze ne demek? | çeşitlilik göstermeyen | çok renkli süslerle kaplı, uzaktan gelen, hızla değişen
 Kaygan zeminde sürekli ayağımız kaydığı için yavaş yürüdük. Bu cümlede kaygan ne demek? | üzerinde tutunmanın zor olduğu | kolay temizlenen, taşlarla döşenmiş, ıslanınca şişen
 Kavanozun dibinde tortu vardı ve sıvı durunca küçük parçacıkların çökeldiğini gördük. Bu cümlede tortu ne demek? | dibe çöken katı parçalar | yüzeyde oluşan köpük, kabın çatlak kenarı, sıvıdan yayılan koku
@@ -672,7 +672,7 @@ Bahçedeki çiçekler tomurcuk hâlindeydi ve henüz açmamıştı. Bu cümlede 
 Bu yamaç o kadar meyilliydi ki bırakılan top kendiliğinden aşağı yuvarlandı. Bu cümlede meyilli ne demek? | eğimli | kapalı, sisli, kuru
 Köprüden bakınca suyun ortasında dönerek ilerleyen bir girdap gördük. Bu cümlede girdap ne demek? | kendi çevresinde dönen su akımı | küçük kara parçası, kıyıya vuran köpük, gölün durgun bölümü
 Kurumuş yapraklar rüzgârla havalanıp avlunun dört yanına savruldu. Bu cümlede savrulmak ne demek? | bir etkiyle etrafa dağılmak | bulunduğu yere sıkıca yapışmak, ağır ağır batmak, aynı hizada durmak
-Arının peteğindeki küçük gözler birbirine bitişik altıgenler oluşturuyordu. Bu cümlede petek ne demek? | arının yaptığı çok gözlü yapı | arıların yuvadan giriş deliği, çiçeğin yaprak sapı, balı süzmek için kullanılan kap
+Kovandaki peteğin küçük gözleri birbirine bitişik altıgenler oluşturuyordu. Bu cümlede petek ne demek? | arıların yaptığı çok gözlü yapı | arıların yuvaya girdiği delik, çiçeğin yaprak sapı, balı süzmek için kullanılan kap
 Kuşun çalının içine yaptığı yuvada çırpı olarak kullandığı ince dallar vardı. Bu cümlede çırpı ne demek? | ince dal parçaları | yumuşak toprak yığını, tohum kabuğu, ıslak yosun
 Kertenkele taşların arasındaki yarığa girince dar açıklıkta gözden kayboldu. Bu cümlede yarık ne demek? | bir yüzeyde oluşan uzun açıklık | taşın üzerindeki renkli leke, yerdeki geniş düzlük, ağacın kabuğu
 Gökyüzü öğleden sonra puslandı ve ufuktaki tepeler ince bir sisin ardında kaldı. Bu cümlede puslanmak ne demek? | hafif sisle örtülmek | şiddetli rüzgârla sarsılmak, yeniden karla kaplanmak, güneşte parlamak
@@ -684,21 +684,21 @@ Bardakta su kalmayınca ablam sürahiden biraz daha ilave etti. Bu cümlede ilav
 Görevli bileti denetlemek için üzerindeki tarihi ve sefer numarasını kontrol etti. Bu cümlede denetlemek ne demek? | kurala uygunluğunu kontrol etmek | rastgele değiştirmek, gruplayıp paketlemek, tamamen iptal etmek
 Sıranın sonundaki kişi öne geçmedi ve sırası gelene dek beklemeyi yeğledi. Bu cümlede yeğlemek ne demek? | tercih etmek | buyur etmek, kolaylık sağlamak, yerini bildirmek
 Yazıcı çalışmayınca teslimden önceki son yarım saatte telaşa kapıldı ve aceleyle başka bir yazıcı aradı. Bu cümlede telaş ne demek? | aceleye yol açan kaygı | uzun süren neşe, derin merak, rahatlık hissi
-Davet haberine çok sevinen Aylin gülümsemesini gizleyemedi ve yüzündeki sevinç hemen belli oldu. Bu cümlede gizlemek ne demek? | belli etmemeye çalışmak | yüksek sesle anlatmak, dikkatle izlemek, daha sonra hatırlamak
-Deniz düşündüklerini dolandırmadan anlattı ve ne istediğini açıkça söyledi. Bu cümlede dolandırmadan ne demek? | sözü uzatmadan ve konuyu saptırmadan | çok alçak sesle, sayıları kullanarak, sırayı gözeterek
+Davet haberine çok sevinen Aylin gülümsemesini gizleyemedi ve yüzündeki sevinç hemen belli oldu. Bu cümlede gizlemek ne demek? | belli etmemek | yüksek sesle anlatmak, dikkatle izlemek, daha sonra hatırlamak
+Deniz lafı dolandırmadan konuştu ve ne istediğini açıkça söyledi. Bu cümlede lafı dolandırmadan ne demek? | sözü uzatmadan ve konuyu saptırmadan | çok alçak sesle, sayıları kullanarak, sırayı gözeterek
 Komşunun anlattıklarına kulak kabarttım çünkü hangi durakta beklemem gerektiğini duymak istiyordum. Bu cümlede kulak kabartmak ne demek? | duymak için dikkatle dinlemek | yanıt vermekten kaçınmak, birini konuşmaya çağırmak, ortamdan sessizce ayrılmak
-Kardeşim yeni bisikletiyle övünürken onun ne kadar hafif ve hızlı olduğunu anlatıp durdu. Bu cümlede övünmek ne demek? | kendi üstün gördüğü bir özelliği anlatmak | bir eksiğini gidermek, aldığı kararı değiştirmek, merak ettiği şeyi sormak
+Kardeşim yeni bisikletiyle övünürken onun ne kadar hafif ve hızlı olduğunu anlatıp durdu. Bu cümlede övünmek ne demek? | kendisiyle ya da kendisiyle ilgili bir şeyle gurur duyduğunu göstermek | bir eksiğini gidermek, aldığı kararı değiştirmek, merak ettiği şeyi sormak
 Geciken otobüs yüzünden huzursuzlanan yolcu saatine bakıp yerinde duramıyordu. Bu cümlede huzursuzlanmak ne demek? | tedirgin olmaya başlamak | uykuya dalmak, rahat bir yere oturmak, sevinçle beklemek
 Aynı oyunu tekrar oynamaktan usandı ve kutuyu kaldırıp başka bir oyun seçti. Bu cümlede usanmak ne demek? | tekrar yüzünden bıkmak | yeniden heves duymak, kuralları öğrenmek, beklemekten memnun olmak
 Nermin söz verince mutlaka gelirdi ve bu yüzden ona güvenirdik. Bu cümlede güvenmek ne demek? | birinin sözüne inanmak | birinden çekinmek, birine öfkelenmek, birini özlemek
-Sporcu çizgiye yaklaşınca adımlarını seyreltti ve artık eskisi kadar sık adım atmıyordu. Bu cümlede seyreltmek ne demek? | daha az sık hâle getirmek | hızla çoğaltmak, aynı tutmak, tersine çevirmek
+Bahçıvan bazı fideleri söküp aralarındaki boşluğu artırarak fideleri seyreltti. Bu cümlede seyreltmek ne demek? | aralarını açıp yoğunluğu azaltmak | hızla çoğaltmak, aynı tutmak, tersine çevirmek
 Hızlı yürüyen gruba yetişmek için adımlarımı sıklaştırdım. Bu cümlede sıklaştırmak ne demek? | daha sık yapmaya başlamak | aynı hızla sürdürmek, bütünüyle durdurmak, daha çok uzatmak
 Pencereyi azıcık araladı ve oluşan dar açıklıktan dışarı baktı. Bu cümlede aralamak ne demek? | biraz açmak | sonuna kadar kapatmak, yerine takmak, bütünüyle sökmek
-Terzi gömleğin omuzlarını düzeltirken önce üstünde bir prova yaptı. Bu cümlede prova ne demek? | uygunluğu görmek için yapılan deneme | kumaşı kesmeye yarayan alet, gömleği yıkama işlemi, düğme seçimi
+Terzi gömleğin omuzlarını düzeltmeden önce müşterisine gömleği giydirip prova yaptı. Bu cümlede prova ne demek? | uygunluğu görmek için yapılan deneme | kumaşı kesmeye yarayan alet, gömleği yıkama işlemi, düğme seçimi
 Kapalı havaya rağmen gönlümüzden sahile gitmek geçti ve sonunda yürüyüşe çıktık. Bu cümlede gönlünden geçmek ne demek? | bir şeyi yapmayı istemek | bir işi ertelemek, bir şeyi yanlış hatırlamak, bir kuralı uygulamak
 Karşıdaki bisikletli ansızın yön değiştirince kendimizi kenara attık. Bu cümlede ansızın ne demek? | beklenmedik bir anda | ağır ağır, uzun süre sonra, her seferinde
 En alt raftaki defteri almak için eğildi ve kapağını eliyle çekti. Bu cümlede eğilmek ne demek? | gövdeyi öne doğru bükmek | omuzları dik tutmak, yukarı sıçramak, geri adım atmak
-Usta ölçüleri deftere not düştü ki geri döndüğünde sayıları unutmasın. Bu cümlede not düşmek ne demek? | kısa bir bilgi yazmak | bir sayfayı koparmak, bir soruyu sesli sormak, sayıları toplamak
+Usta sipariş formuna kapının ölçüleriyle ilgili kısa bir not düştü. Bu cümlede not düşmek ne demek? | kısa bir bilgi yazmak | bir sayfayı koparmak, bir soruyu sesli sormak, sayıları toplamak
 Belediye otobüsünün güzergâhı değişince araç artık meydandan geçmemeye başladı. Bu cümlede güzergâh ne demek? | izlenen yol | dönüş saati, yolcu sayısı, durak levhası
 Vapur iskeleye yanaşırken mürettebat halatları hazırlıyordu. Bu cümlede mürettebat ne demek? | taşıtta görev yapan ekip | iskelede bekleyen yolcular, motorun parçaları, yükün konduğu bölmeler
 Tekne rıhtıma bağlanınca yolcular taş döşeli kıyı bölümüne çıktılar. Bu cümlede rıhtım ne demek? | geminin yanaştığı kıyı yapısı | denizin ortasındaki sığlık, geminin alt bölümü, kıyıdaki çalılık
@@ -707,18 +707,18 @@ Salonun akustiği iyi olduğu için fısıltı bile en arka sıradan duyulabiliy
 Müzisyenler yavaş başlayan ezginin temposunu parça ilerledikçe hızlandırdı. Bu cümlede tempo ne demek? | bir işin veya parçanın ilerleme hızı | sesin kalınlığı, çalgının yapıldığı malzeme, parçanın adı
 Konser için bando takımının repertuvarından sekiz parça seçildi. Bu cümlede repertuvar ne demek? | bir topluluğun çalabildiği eserlerin toplamı | gösterinin bilet fiyatı, çalgıların konduğu yer, prova takvimi
 Gösterinin sonunda salon alkışla çınladı ve ses duvarlardan dönüp yeniden duyuldu. Bu cümlede çınlamak ne demek? | güçlü ve yankılı sesle dolmak | sessizleşmek, ışıkları sönmek, seyircileri boşaltmak
-Oyunun ara bölümünde seyirciler fuayeye çıkıp salonun dışındaki geniş alanda bekledi. Bu cümlede fuaye ne demek? | gösteri salonunun girişindeki bekleme alanı | sahne altındaki depo, sanatçıların soyunma odası, biletin numaralı bölümü
+Oyuna ara verilince seyirciler fuayeye çıkıp salonun dışındaki geniş alanda bekledi. Bu cümlede fuaye ne demek? | gösteri salonunun girişindeki bekleme alanı | sahne altındaki depo, sanatçıların soyunma odası, biletin numaralı bölümü
 Gösterideki yeni dekor sahnenin bir bahçe gibi görünmesini sağladı. Bu cümlede dekor ne demek? | ortamı canlandıran sahne düzeni | oyuncuların konuşma sırası, gösterinin süresi, girişteki bilet denetimi
 Dedesinin anılarını derleyen Eda farklı defterlerdeki yazıları tek dosyada topladı. Bu cümlede derlemek ne demek? | farklı yerlerdeki parçaları bir araya getirmek | bütün yazıları silmek, defterleri raflara ayırmak, sayfaları numaralamak
 Emre ayrıntıların hepsini anlatmadı ve toplantının yalnızca özetini verdi. Bu cümlede özet ne demek? | önemli noktaları içeren kısa anlatım | ayrıntılı tutanak, davet saati, konuşmanın ilk sorusu
-Harita çok ayrıntılıydı ve üzerinde en küçük sokakların adı bile yazıyordu. Bu cümlede ayrıntılı ne demek? | ince noktaları da içeren | tek renkle basılmış, güncel olmayan, birkaç kez katlanmış
+Harita çok ayrıntılıydı ve üzerinde en küçük sokakların adı bile yazıyordu. Bu cümlede ayrıntılı ne demek? | küçük ayrıntıları da içeren | tek renkle basılmış, güncel olmayan, birkaç kez katlanmış
 Afişin kenarındaki ibare kütüphanenin pazar günleri kapalı olduğunu bildiriyordu. Bu cümlede ibare ne demek? | kısa yazılı ifade | kâğıda verilen renk, afişi tutan destek, üzeri boş alan
 Kasiyer tutarı fişin altına yazdı ve toplam ödemenin ne kadar olduğunu gösterdi. Bu cümlede tutar ne demek? | paranın hesaplanan miktarı | paranın basıldığı yer, alışveriş saati, ürünün boyutu
 Ürün ambalajı yırtılınca içindeki taneler rafa döküldü. Bu cümlede ambalaj ne demek? | ürünü saran koruyucu paket | eşyayı tartan alet, rafın kenarındaki boşluk, tezgâhın çekmecesi
-Keki iki pişirme kabına eşit miktarda paylaştırınca ikisinde de aynı yükseklikte hamur vardı. Bu cümlede miktar ne demek? | bir şeyin ölçülebilen niceliği | bir kabın dış görünüşü, bir yiyeceğin kokusu, bir yerin uzaklığı
+Kek hamurunu iki özdeş kalıba eşit miktarda paylaştırdım. Bu cümlede miktar ne demek? | bir şeyin ölçülebilen niceliği | bir kabın dış görünüşü, bir yiyeceğin kokusu, bir yerin uzaklığı
 Duvarın boyası güneşten solmuştu ve eskisi kadar canlı değildi. Bu cümlede solmak ne demek? | renginin canlılığını kaybetmek | parlaklaşmak, yeni renk kazanmak, çizilmek
 Bu kapağı yerine oturtmak için tırnaklarını yuvaya denk getirmelisin. Bu cümlede denk getirmek ne demek? | karşı karşıya gelecek biçimde ayarlamak | ayrı ayrı saklamak, iyice sıkmak, parçalara ayırmak
-Silindir biçimindeki kutuyu yan yatırınca yuvarlanmaya başladı. Bu cümlede silindir ne demek? | iki ucu daire biçiminde olan geometrik cisim | üç köşeli düz şekil, dört eş kenarlı şekil, her yanı eş kare olan cisim
+Silindir biçimindeki kutuyu yan yatırınca yuvarlanmaya başladı. Bu cümlede silindir ne demek? | iki ucu daire biçiminde olan geometrik cisim | üç köşeli düz şekil, dört eşit kenarlı şekil, yüzleri eş karelerden oluşan cisim
 Kartonun çapraz iki köşesine işaret koyup birinden diğerine çizgi çektim. Bu cümlede çapraz ne demek? | karşı köşeleri birleştiren yönde olan | aynı kenar üzerinde olan, çok kısa olan, ortası kesik olan
 Camdaki yansımada karşı evin pencereleri görünüyordu. Bu cümlede yansıma ne demek? | bir yüzeyden geri dönen ışığın oluşturduğu görüntü | cama kazınmış desen, pencerenin dış çerçevesi, camdaki toz tabakası
 Güneşte ısınan metal çubuk genleşti ve ölçtüğümüzde biraz uzadığını gördük. Bu cümlede genleşmek ne demek? | hacmi ya da boyu artmak | aniden çatlamak, rengini kaybetmek, eski uzunluğuna dönmek
@@ -728,10 +728,10 @@ Bitkiyi bir süre gözlemleyip yapraklarının hangi yöne döndüğünü her g�
 Düzeneği kurup akışın hızını ölçmek için boruları ve ölçü kabını bağladık. Bu cümlede düzenek ne demek? | belirli bir iş için kurulmuş parçalar bütünü | bir işlemin yazılı sonucu, işin verildiği tarih, malzemenin dış rengi
 Makasın iki kanadı arasındaki vida gevşeyince tutamaklar yalpalamaya başladı. Bu cümlede yalpalamak ne demek? | sağa sola dengesizce oynamak | sessizce kapanmak, aynı hızla dönmek, zamanla keskinleşmek
 Çorbanın kıvamı koyulaştı ve artık kepçeden eskisi kadar kolay akmıyordu. Bu cümlede kıvam ne demek? | bir karışımın akışkanlık durumu | bir yemeğin tuzluluk derecesi, kabın hacmi, bir yiyeceğin saklandığı yer
-Kaynayan tenceredeki su buharlaşıp azaldı ve kapağa damlacıklar toplandı. Bu cümlede buharlaşmak ne demek? | sıvı hâlden gaz hâline geçmek | suya tuz katmak, tencerenin dibine yapışmak, buz kristali oluşturmak
+Kaynayan tenceredeki su buharlaşıp azaldı ve kapağın iç yüzünde damlacıklar birikti. Bu cümlede buharlaşmak ne demek? | sıvı hâlden gaz hâline geçmek | suya tuz katmak, tencerenin dibine yapışmak, buz kristali oluşturmak
 Kekin üzerindeki ince tabaka ufalanıp küçük kırıntılara dönüştü. Bu cümlede ufalanmak ne demek? | küçük parçalara ayrılmak | baştan sona ıslanmak, yavaş yavaş kabarmak, birbirine yapışmak
 Tartıdaki rakam sabitlendi ve artık artıp azalmıyordu. Bu cümlede sabitlenmek ne demek? | değişmez duruma gelmek | yukarı doğru çıkmak, gizlenmek, ikiye katlanmak
-Pişirdiğimiz yemeğin tadına bakmak için hepimize birer numune verdiler. Bu cümlede numune ne demek? | örnek olarak alınan küçük parça | yemeğin tamamı için verilen ücret, yemeği pişiren kap, servisin yapıldığı masa
+Tadımda bize yeni bir peynir çeşidinden küçük birer numune verdiler. Bu cümlede numune ne demek? | örnek olarak alınan küçük parça | yemeğin tamamı için verilen ücret, yemeği pişiren kap, servisin yapıldığı masa
 ''',
   'definitions': r'''
 Kumaş üzerindeki kırışıklıkları ısıyla açmaya yarayan araç | ütü | fırın, ocak, saç kurutma makinesi
@@ -759,7 +759,7 @@ Meyve ve sebze kabuğunu ince biçimde almaya yarayan alet | soyacak | ezici, ç
 İplikten ilmek almak için kullanılan kanca uçlu örgü aracı | tığ | makas, iğne, mekik
 Keskin kenarlardaki küçük çıkıntıları eğeleyerek gidermeye yarayan el aracı | eğe | mengene, çekiç, pense
 Kâğıtların bir köşesini küçük metal tellerle birleştiren araç | zımba | ataş, delgeç, mühür
-Daire veya yay çizmek için kullanılan iki kollu araç | pergel | gönye, cetvel, metre
+Çember veya yay çizmek için kullanılan iki kollu araç | pergel | gönye, cetvel, metre
 Kuzeyi gösteren ibresiyle yön bulmayı sağlayan araç | pusula | barometre, termometre, sayaç
 Küçük yazıları daha büyük gösteren mercekli araç | büyüteç | kulaklık, mıknatıs, anahtar
 Havadaki nem oranını ölçen alet | nemölçer | hızölçer, termometre, kronometre
@@ -769,7 +769,7 @@ Bir ödeme yapıldığını belgeleyen yazılı alındı | makbuz | broşür, fo
 Gönderilecek mektubun konduğu katlanmış kâğıt kılıf | zarf | defter, poşet, dosya
 Kâğıtları düzenli tutmak için kullanılan kapaklı kırtasiye eşyası | klasör | maket, çıta, zımba
 Kitapta okunan yeri işaretlemek için araya konan ince parça | ayraç | kapak, dipnot, etiket
-Yazılı bir metinde satır başından bir sonraki satır başına kadarki anlam birimi | paragraf | hece, dize, ek
+Bir düşünce etrafında gelişen ve ayrı bir satır başıyla başlayan yazı bölümü | paragraf | hece, dize, ek
 Metin içindeki bir noktayı açıklamak için sayfanın altına eklenen kısa not | dipnot | özet, giriş, başlık
 Bir sözcüğün tek solukta çıkarılan ve bir ünlü içeren ses birimi | hece | cümle, paragraf, dize
 Bir yazıyı ya da etkinliği tanıtan ve genellikle en üstte yer alan ad | başlık | dipnot, dizin, ön söz
@@ -788,7 +788,7 @@ Ağaç gövdesinden ayrılan odunsu uzantı | dal | çiçek, kök, çekirdek
 Kuşların uçmak için kullandığı çift organın her biri | kanat | gaga, kuyruk, ibik
 Atın ayağına çakılan ve tırnağı aşınmaya karşı koruyan eğri metal | nal | eyer, üzengi, dizgin
 Arıların balmumundan oluşturduğu çok gözlü yapı | petek | kovan kapağı, yuva girişi, arı sütü
-Balıkların suda ilerlemeye ve dengede kalmaya yarayan organı | yüzgeç | solungaç, pul, çene
+Balıkların suda ilerlemesine ve dengede kalmasına yarayan organı | yüzgeç | solungaç, pul, çene
 Kuşların vücudunu örten hafif yapıların her biri | tüy | kıl, pul, kabuk
 Yağmurlu havada su geçirmemesi için giyilen üstlük | yağmurluk | yelek, eşofman, pijama
 Boyna sarılan uzun ve dar giysi parçası | atkı | çorap, önlük, kolluk
@@ -820,18 +820,18 @@ Yolcuların trene binmek için beklediği yüksekçe alan | peron | gişe, vagon
 Sokakta yayaların yürümesi için taşıt yolundan yükseltilmiş bölüm | kaldırım | kavşak, rampa, şerit
 Birden fazla yolun birleştiği veya kesiştiği yer | kavşak | refüj, banket, şarampol
 Taşıtlara ayrılmış karşı yönlerdeki yolları birbirinden ayıran bölüm | refüj | kaldırım, geçit, yokuş
-Bisiklette ayağın basıp döndürdüğü parça | pedal | sele, gidon, zincir
+Bisiklette ayağın basarak döndürdüğü parça | pedal | sele, gidon, zincir
 Bisiklet sürerken ellerle tutulan ve ön tekerleğin yönünü değiştiren parça | gidon | pedal, sele, fren
 Bisiklette sürücünün üzerine oturduğu parça | sele | jant, gidon, zincir
-Tekerleğin lastiğinin oturduğu çember | jant | ruble, fren kolu, pedal
+Lastiğin üzerine takıldığı tekerlek parçası | jant | ruble, fren kolu, pedal
 Bir müzik eserinin çalınış hızını düzenli vuruşlarla gösteren aygıt | metronom | mikrofon, hoparlör, amfi
 Keman telleri üzerinde gezdirilerek ses çıkaran uzun ince araç | yay | pena, tokmak, üfleç
-Bir müzik sesinin yüksekliğini yazıyla gösteren işaret | nota | hece, harf, rakam
+Bir müzik sesinin perdesini ve süresini gösteren işaret | nota | hece, harf, rakam
 İzleyicilerin önünde oyun veya müzik gösterisi yapılan yükseltilmiş yer | sahne | kulis, gişe, balkon
 Sanatçıların gösteri öncesi hazırlandığı sahne arkası bölümü | kulis | fuaye, salon, loca
 Bir etkinliğin yapıldığı salona girilmeden önce beklenen geniş alan | fuaye | kulis, sahne, kabin
 El ve kol hareketleriyle bir orkestranın çalmasını yöneten kişi | orkestra şefi | biletçi, dekorcu, seyirci
-Bir filmin veya oyunun baştan sona yazılmış olay ve konuşma metni | senaryo | afiş, program, eleştiri
+Bir filmin sahnelerini, olaylarını ve konuşmalarını içeren metin | senaryo | afiş, program, eleştiri
 Sözcük kullanmadan beden hareketleriyle yapılan sahne gösterisi | pandomim | söyleşi, koro, opera
 Bir gösteri ya da törenin önceden yapılan denemesi | prova | duyuru, ara, açılış
 Eşya koymak için duvara ya da dolabın içine yatay olarak yerleştirilen tabla | raf | çekmece, menteşe, sürgü
@@ -1125,7 +1125,7 @@ Zarfı açmadan önce üzerindeki ___ okudum. | adresi | kokuyu, ağırlığı, 
 Saksıdaki toprak kuruyunca çiçeği ___. | suladım | ütüledim, rendeledim, mühürledim
 Fırından çıkardığım sıcak tepsiyi tutmak için ___ taktım. | eldiven | kemer, kolye, gözlük
 Ayakkabım ayağımdan çıkmasın diye ___ bağladım. | bağcığını | topuğunu, tabanını, astarını
-Duvardaki tablonun zemine paralel olup olmadığını ___ ile kontrol ettim. | su terazisi | mutfak tartısı, kronometre, termometre
+Duvardaki tablonun üst kenarının yatay olup olmadığını ___ ile kontrol ettim. | su terazisi | mutfak tartısı, kronometre, termometre
 Çorbanın tuzunun eksik olup olmadığını anlamak için bir kaşık alıp ___ baktım. | tadına | uzunluğuna, gölgesine, genişliğine
 Hangi otobüsün geleceğini öğrenmek için ___ numarasına baktım. | hat | kapı, ayak, dolap
 Kar yağınca arabayı çalıştırmadan önce camdaki karı ___ temizledim. | fırçayla | bardakla, cetvelle, yastıkla
@@ -1141,7 +1141,7 @@ Balkona saçtığım yemleri serçeler tek tek ___. | gagaladı | biçti, demled
 Anonsu kaçırmamak için konuşmayı kesip ___ verdik. | kulak | omuz, dirsek, topuk
 İpin ucuna bir ___ attım ki boncuklar kayıp düşmesin. | düğüm | kıymık, çizik, leke
 Montun fermuarı sıkışınca kumaşı aradan dikkatlice ___. | çıkardım | haşladım, kuruttum, cilaladım
-Pilavın tane tane olması için pirinci suyu berraklaşana kadar ___. | yıkadım | soyup doğradım, dövüp eledim, rendeledim
+Pilavın tane tane olması için pirinci yıkama suyu berraklaşana kadar ___. | yıkadım | soyup doğradım, dövüp eledim, rendeledim
 Piknikte yere serdiğimiz ___ üzerine oturduk. | örtünün | sürahinin, mandalın, kepçenin
 Radyo cızırtı yapınca frekansı düğmeyi çevirerek ___. | ayarladım | dinlendirdim, mühürledim, katladım
 Merdivende dengemi kaybetmemek için ___ tutundum. | korkuluğa | perdeye, anahtara, ampule
@@ -1153,13 +1153,13 @@ Hamur fazla cıvık olunca kıvamını toparlamak için biraz daha ___ ekledim. 
 İki ahşap parçayı birbirine vidalamak için ___ aldım. | tornavida | süzgeç, oklava, makas
 Buzlu yolda kaymamak için adımlarımı ___ attım. | dikkatlice | susayarak, uyuklayarak, sendeleyerek
 Eski fotoğrafları yıpranmasın diye bir ___ yerleştirdim. | albüme | musluğa, saksıya, tencereye
-Çantanın ağırlığını kilogram cinsinden öğrenmek için onu ___. | tarttım | kokladım, katladım, saydım
+Çantanın kütlesini kilogram cinsinden öğrenmek için onu ___. | tarttım | kokladım, katladım, saydım
 Islak çamaşırları ipe asarken uçlarını ___ tutturdum. | mandalla | mıknatısla, düdükle, sabunla
 Fasulyeler yumuşayıp pişince tencerenin altındaki ateşi ___. | söndürdüm | çizdim, böldüm, taradım
 Şişenin ağzı dar olduğu için suyu içine dökerken ___ kullandım. | huni | kalemtıraş, tarak, çivi
 Pencereyi açınca esen rüzgâr yerdeki kâğıtları ___. | savurdu | kavurdu, rendeledi, ütüledi
 Deniz kıyısında kayalara çarpan ___ beyaz köpükler çıkardı. | dalgalar | yosunlar, gölgeler, çakıllar
-Müzisyen çalmaya başlamadan önce gitarının tellerini ___ etti. | akort | teslim, davet, takip
+Müzisyen çalmaya başlamadan önce gitarını ___ etti. | akort | teslim, davet, takip
 Kurabiyenin yanmaması için fırının ___ ayarladım. | sıcaklığını | rengini, kapağını, telini
 Evden çıkmadan önce kapıyı ___ kilitledim. | anahtarla | askıyla, cetvelle, fenerle
 Otobüs hareket etmeden hemen önce son yolcu arka kapıdan ___. | bindi | taşındı, serpildi, sürüklendi
@@ -1196,12 +1196,12 @@ Güneş batınca gökyüzünün rengi kızıla ___. | döndü | sindi, sıktı, 
 Peynirin daha uzun süre taze kalması için onu ___ sakladım. | buzdolabında | kaloriferde, fırında, balkondaki güneşte
 Köpeğin kabı boşalınca içine taze su ___. | doldurdum | rendeledim, diktim, sürdüm
 Fidanı dikerken önce kürekle küçük bir ___ açtım. | çukur | kumaş, düğüm, pencere
-Tansiyon ölçerken manşeti dirseğimin yukarısına yani üst ___ sardı. | koluma | ayakkabıma, saçıma, şapkama
+Hemşire tansiyonumu ölçmek için manşeti ___ sardı. | koluma | ayakkabıma, saçıma, şapkama
 Tezgâhtaki limonların suyunu tarif için ___. | sıktım | kazıdım, taradım, astım
 Yazının üstünü çizmek yerine yanlış harfi ___ sildim. | silgiyle | kalemtıraşla, makasla, yapıştırıcıyla
 Kedinin boynundaki küçük zil yürüdükçe ___. | çınlıyordu | donuyordu, sökülüyordu, sararıyordu
 Toprak yola yağmur yağınca ayakkabılarımız ___ içinde kaldı. | çamur | kül, un, talaş
-Çatal ve kaşıkları açıkta bırakmayıp mutfaktaki çekmecenin ___ sakladım. | içinde | dışında, sapında, kapağında
+Çatal ve kaşıkları açıkta bırakmayıp mutfaktaki çekmecenin ___ sakladım. | içinde | sapında, camında, tekerleğinde
 Eriyen buzların suyu bardaktan ___ masaya yayıldı. | taşıp | donup, kuruyup, sertleşip
 Asansör bozulunca üçüncü kata ___ çıktık. | merdivenle | sandalla, kepçeyle, kepenkle
 Sabah güneşinin ışığı iki perdenin ___ içeri sızdı. | arasından | kokusundan, deseninden, ağırlığından
@@ -1212,7 +1212,7 @@ Kaplumbağa ürkünce başını kabuğunun içine ___. | çekti | ekti, döktü,
 Uykusu gelen çocuk ağzını kocaman açıp ___. | esnedi | sıçradı, süründü, alkışladı
 Eve dönerken ayakkabımın altına yapışan sakızı ___ zorunda kaldım. | kazımak | kaynatmak, sulamak, çimlendirmek
 Cam kavanoz yere düşünce küçük parçalara ___. | ayrıldı | boyandı, karardı, sarıldı
-Resim yaparken fırçamdaki boyayı değiştirmeden önce fırçayı suda ___. | duruladım | sivrilttim, törpüledim, biledim
+Resim yaparken başka bir renge geçmeden önce fırçayı suda ___. | duruladım | sivrilttim, törpüledim, biledim
 Soğanı doğrarken gözlerim ___ ve yaşarmaya başladı. | yandı | kaşındıysa, kapandıktan, yanacaksa
 Ağır kutuyu yere çarpmaması için yavaşça ___ indirdik. | zemine | tavana, buluta, havaya
 Balonun ağzını açık bırakınca içindeki hava ___. | boşaldı | kabuklandı, karardı, pıhtılaştı
@@ -1225,7 +1225,7 @@ Kuşlar güneş doğarken ağaçların dallarında ___ başladı. | ötmeye | er
 Ekmek pişerken kabuğu kızardı ve mutfağa mis gibi bir koku ___. | yayıldı | büküldü, törpülendi, örüldü
 Rüzgâr yön değiştirince yelkeni tekrar ___. | ayarladık | haşladık, eledik, çırptık
 Sokak lambasının ışığı geceleri odaya girmesin diye pencereye koyu renk bir ___ astık. | perde | suluk, tabure, terlik
-Fayansın yerinden oynamış olduğunu üstüne basınca ___ fark ettim. | kıpırdamasından | parlamasından, renginden, kokusundan
+Fayansın gevşediğini, üzerine bastığımda ___ anladım. | kıpırdamasından | parlamasından, renginden, kokusundan
 Testereyle kestikten sonra tahtanın üzerindeki ___ fırçayla temizledim. | talaşı | buzu, kumu, kırağıyı
 Kum saati ters çevrilince kum taneleri alt hazneye doğru ___. | akmaya başladı | çoğalmaya başladı, erimeye başladı, genişlemeye başladı
 Taze demlenen çayın koyuluğunu azaltmak için bardağa sıcak su ___. | ekledim | böldüm, dondurdum, süpürdüm
@@ -1269,27 +1269,27 @@ Kitabın sonunda dört haritalar var. | Kitabın sonunda dört harita var. | Kit
 Durakta beş yolcular bekliyor. | Durakta beş yolcu bekliyor. | Durakta beş yolcuyu bekliyor., Durakta beş yolcuya bekliyor., Durakta beş yolcu ayakta duruyor.
 Kavanozun kapağına açtım. | Kavanozun kapağını açtım. | Kavanozun kapağında açtım., Kavanozun kapağından açtım., Kavanozun kapağını kapatmadım.
 Kedi koltuğun inip pencereye koştu. | Kedi koltuktan inip pencereye koştu. | Kedi koltuğa inip pencereye koştu., Kedi koltuğu inip pencereye koştu., Kedi koltukla inip pencereye koştu.
-Kursa kayıt olmak için formu gerekli bilgileri yazdım. | Kursa kayıt olmak için forma gerekli bilgileri yazdım. | Kursa kayıt olmak için formun gerekli bilgileri yazdım., Kursa kayıt olmak için formdan gerekli bilgileri yazdım., Kursa kayıt olmak için formdan gerekli bilgileri okudum.
+Kursa kaydolmak için formu gerekli bilgileri yazdım. | Kursa kaydolmak için forma gerekli bilgileri yazdım. | Kursa kaydolmak için formun gerekli bilgileri yazdım., Kursa kaydolmak için formda gerekli bilgilerin yazdım., Kursa kaydolmak için formdan gerekli bilgileri okudum.
 Toplantı bitince odanın çıktım. | Toplantı bitince odadan çıktım. | Toplantı bitince odaya çıktım., Toplantı bitince odayı çıktım., Toplantı bitince odaya döndüm.
 Yağmurdan kaçıp dükkânı girdik. | Yağmurdan kaçıp dükkâna girdik. | Yağmurdan kaçıp dükkânın girdik., Yağmurdan kaçıp dükkândan çıktık., Yağmurdan kaçıp dükkânla girdik.
 Apartmanın önünde arkadaşımda el salladım. | Apartmanın önünde arkadaşıma el salladım. | Apartmanın önünde arkadaşımı el salladım., Apartmanın önünde arkadaşımdan el salladım., Apartmanın önünde arkadaşıma gülümsedim.
 Postacı zarfın posta kutusuna bıraktı. | Postacı zarfı posta kutusuna bıraktı. | Postacı zarfa posta kutusuna bıraktı., Postacı zarfta posta kutusuna bıraktı., Postacı zarfı posta kutusundan aldı.
 Bavulu kapıya yanına çektik. | Bavulu kapının yanına çektik. | Bavulu kapıdan yanına çektik., Bavulu kapıyla yanına çektik., Bavulu kapının yanında bıraktık.
-Parmağımı soğuk suyu batırdım. | Parmağımı soğuk suya batırdım. | Parmağımı soğuk sudan batırdım., Parmağımı soğuk suda batırdım., Parmağımı soğuk sudan çıkardım.
+Parmağımı soğuk suyu batırdım. | Parmağımı soğuk suya batırdım. | Parmağımı soğuk sudan batırdım., Parmağımı soğuk suyun batırdım., Parmağımı soğuk sudan çıkardım.
 Bütün akşam kardeşimin sohbet ettik. | Bütün akşam kardeşimle sohbet ettik. | Bütün akşam kardeşime sohbet ettik., Bütün akşam kardeşimi sohbet ettik., Bütün akşam kardeşimle hiç konuşmadık.
-Masanın altında anahtarımı kılıfı duruyordu. | Masanın altında anahtarımın kılıfı duruyordu. | Masanın altında anahtarıma kılıfı duruyordu., Masanın altında anahtarımla kılıfı duruyordu., Masanın altında anahtarımın kılıfı kaybolmuş.
+Masanın altında gözlüğümü kılıfı duruyordu. | Masanın altında gözlüğümün kılıfı duruyordu. | Masanın altında gözlüğüme kılıfı duruyordu., Masanın altında gözlüğümle kılıfı duruyordu., Masanın altında gözlüğümün kılıfı yoktu.
 Bardağı yanlışlıkla masanın düşürdüm. | Bardağı yanlışlıkla masadan düşürdüm. | Bardağı yanlışlıkla masada düşürdüm., Bardağı yanlışlıkla masayı düşürdüm., Bardağı yanlışlıkla masada kırdım.
 Bisküviyi çaydan batırıp yedi. | Bisküviyi çaya batırıp yedi. | Bisküviyi çayın batırıp yedi., Bisküviyi çayla batırıp yedi., Bisküviyi çaya batırıp ufaladı.
 Çekmecedeki kalemin alıp çantama koydum. | Çekmecedeki kalemi alıp çantama koydum. | Çekmecedeki kalemle alıp çantama koydum., Çekmecedeki kalemde alıp çantama koydum., Çekmecedeki kalemi alıp masaya bıraktım.
 Bu sabah terzinin bir pantolon bıraktım. | Bu sabah terziye bir pantolon bıraktım. | Bu sabah terziyi bir pantolon bıraktım., Bu sabah terziden bir pantolon aldım., Bu sabah terziyle bir pantolon seçtim.
-Merdiven korkuluğu tutunarak yukarı çıktı. | Merdiven korkuluğuna tutunarak yukarı çıktı. | Merdiven korkuluğunda tutunarak yukarı çıktı., Merdiven korkuluğundan tutunarak yukarı çıktı., Merdiven korkuluğuna tutunarak indi.
+Merdiven korkuluğu tutunarak yukarı çıktı. | Merdiven korkuluğuna tutunarak yukarı çıktı. | Merdiven korkuluğunda tutunarak yukarı çıktı., Merdiven korkuluğunu tutunarak yukarı çıktı., Merdiven korkuluğuna tutunarak indi.
 Sıcak ekmeği fırının yeni çıkardım. | Sıcak ekmeği fırından yeni çıkardım. | Sıcak ekmeği fırına yeni koydum., Sıcak ekmeği fırında yeni dilimledim., Sıcak ekmeği fırını yeni çıkardım.
 Duvara astığımız tablonun bir adım geriden baktık. | Duvara astığımız tabloya bir adım geriden baktık. | Duvara astığımız tabloyu bir adım geriden baktık., Duvara astığımız tablodan bir adım geriden baktık., Duvara astığımız tabloya bir adım geriden bakmadık.
 Görevliden biletin aldıktan sonra içeri girdik. | Görevliden bileti aldıktan sonra içeri girdik. | Görevliden bilete aldıktan sonra içeri girdik., Görevliden biletle aldıktan sonra içeri girdik., Görevliden bileti aldıktan sonra geri verdik.
 Bir süredir kardeşimi haber alamadım. | Bir süredir kardeşimden haber alamadım. | Bir süredir kardeşime haber alamadım., Bir süredir kardeşimde haber alamadım., Bir süredir kardeşimden haber bekledim.
 Resimdeki ağacın daha yakından bak. | Resimdeki ağaca daha yakından bak. | Resimdeki ağaçtan daha yakından bak., Resimdeki ağaçla daha yakından bak., Resimdeki ağaca daha yakından bakma.
 Pikniğe giderken arabaya iki örtü vardı. | Pikniğe giderken arabada iki örtü vardı. | Pikniğe giderken arabadan iki örtü vardı., Pikniğe giderken arabanın iki örtü vardı., Pikniğe giderken arabaya iki örtü koyduk.
-Çay demlendiği onu bardaklara doldurduk. | Çay demlenince onu bardaklara doldurduk. | Çay demlenecek bardaklara doldurduk., Çay demlenmek bardaklara doldurduk., Çay soğuyunca bardakları yıkadık.
+Çay demlendiği bardaklara doldurduk. | Çay demlenince bardaklara doldurduk. | Çay demlenecek bardaklara doldurduk., Çay demlenmek bardaklara doldurduk., Çay soğuyunca bardakları yıkadık.
 Salatayı sofrayı koydu. | Salatayı sofraya koydu. | Salatayı sofranınki koydu., Salatayı sofrada koydu., Salatayı sofradan kaldırdı.
 Bulaşıkları dolabın kaldırdı. | Bulaşıkları dolaba kaldırdı. | Bulaşıkları dolabınki kaldırdı., Bulaşıkları dolapları kaldırdı., Bulaşıkları lavaboda yıkadı.
 Bu kumaşı makasın kestim. | Bu kumaşı makasla kestim. | Bu kumaşı makastan kestim., Bu kumaşı makası kestim., Bu kumaşı iğneyle diktim.
@@ -1300,7 +1300,7 @@ Dizüstü bilgisayarın ekranını çok parlaktı. | Dizüstü bilgisayarın ekr
 Pencerenin camında dikkatle sildim. | Pencerenin camını dikkatle sildim. | Pencerenin camına dikkatle sildim., Pencerenin camından dikkatle sildim., Pencerenin camını kırdım.
 Odanın tavanı küçük bir leke var. | Odanın tavanında küçük bir leke var. | Odanın tavanını küçük bir leke var., Odanın tavanına küçük bir leke var., Odanın tavanında küçük bir leke yok.
 Çantanın sapına kendi kendine koptu. | Çantanın sapı kendi kendine koptu. | Çantanın sapını kendi kendine koptu., Çantanın sapıyla kendi kendine koptu., Çantanın sapı kendi kendine kopmadı.
-Kedinin mamasıyla hiç kalmamış. | Kedinin maması hiç kalmamış. | Kedinin mamasından hiç kalmamış., Kedinin mamasına hiç kalmamış., Kedinin maması daha bitmemiş.
+Kedinin mamasıyla hiç kalmamış. | Kedinin maması hiç kalmamış. | Kedinin mamasını hiç kalmamış., Kedinin mamasına hiç kalmamış., Kedinin maması daha bitmemiş.
 Pazarın girişi bir çiçekçi var. | Pazarın girişinde bir çiçekçi var. | Pazarın girişini bir çiçekçi var., Pazarın girişine bir çiçekçi var., Pazarın girişinde bir eczane var.
 Kitabın sonuna beni şaşırttı. | Kitabın sonu beni şaşırttı. | Kitabın sonunun beni şaşırttı., Kitabın sonunu beni şaşırttı., Kitabın sonu beni şaşırtmadı.
 Bugün evden çıkmam önce pencereleri kapattım. | Bugün evden çıkmadan önce pencereleri kapattım. | Bugün evden çıktığı önce pencereleri kapattım., Bugün evden çıkmak önce pencereleri kapattım., Bugün evden çıkmadan önce pencereleri açtım.
@@ -1322,17 +1322,17 @@ Eve dönen zaman sana haber veririm. | Eve döndüğüm zaman sana haber veririm
 Keki fırından çıkarmak sonra dinlendirdim. | Keki fırından çıkardıktan sonra dinlendirdim. | Keki fırından çıkardık sonra dinlendirdim., Keki fırından çıkarayım sonra dinlendirdim., Keki fırından çıkardıktan sonra yedim.
 Otobüs biraz geç kalmak için toplantıya yetişemedik. | Otobüs biraz geç kaldığı için toplantıya yetişemedik. | Otobüs biraz geç kalması için toplantıya yetişemedik., Otobüs biraz geç kalacağım için toplantıya yetişemedik., Toplantı geç başladığı için otobüse yetişemedik.
 Kumaşı ütüleme dolaba kaldırdım. | Kumaşı ütüleyip dolaba kaldırdım. | Kumaşı ütüledi dolaba kaldırdım., Kumaşı ütüleyen dolaba kaldırdım., Kumaşı ütüleyip rafa serdim.
-Usta kapı kolunu değiştirme sorunu çözdü. | Usta kapı kolunu değiştirerek sorunu çözdü. | Usta kapı kolunu değiştirdi sorunu çözdü., Usta kapı kolunu değiştirmiş sorunu çözdü., Usta kapı kolunu söküp kapıyı boyadı.
+Usta kapı kolunu değiştirmeyi sorunu çözdü. | Usta kapı kolunu değiştirerek sorunu çözdü. | Usta kapı kolunu değiştirmek için sorunu çözdü., Usta kapı kolunu değiştirmişse sorunu çözdü., Usta kapı kolunu söküp kapıyı boyadı.
 Kediyi besle unutma. | Kediyi beslemeyi unutma. | Kediyi besleyeceğim unutma., Kediyi besleyen unutma., Kediyi beslemeyi unut.
 Her gün yürüdüğümüzü ona iyi geliyor. | Her gün yürümek ona iyi geliyor. | Her gün yürüyen ona iyi geliyor., Her gün yürümeye ona iyi geliyor., Haftada bir yürümek ona iyi geliyor.
-Defteri açan son sayfasına baktı. | Defteri açıp son sayfasına baktı. | Defteri açarkenki son sayfasına baktı., Defteri açtı son sayfasına baktı., Defteri açıp ilk sayfasına baktı.
+Defteri açmak son sayfasına baktı. | Defteri açıp son sayfasına baktı. | Defteri açarkenki son sayfasına baktı., Defteri açacak son sayfasına baktı., Defteri açıp ilk sayfasına baktı.
 Masaya oturmaya ellerimizi yıkadık. | Masaya oturmadan ellerimizi yıkadık. | Masaya oturmanı ellerimizi yıkadık., Masaya oturur ellerimizi yıkadık., Masaya oturmadan ellerimizi kurulamadık.
 Su kaynadı kadar bekledik. | Su kaynayana kadar bekledik. | Su kaynatır kadar bekledik., Su kaynasın kadar bekledik., Su kaynayana kadar beklemedik.
 Yeni açılan sergiyi gezmekte istiyoruz. | Yeni açılan sergiyi gezmek istiyoruz. | Yeni açılan sergiyi gezdi istiyoruz., Yeni açılan sergiyi gezen istiyoruz., Yeni açılan sergiyi gezmek istemiyoruz.
 Kutunun içini görmekti için kapağını açtı. | Kutunun içini görmek için kapağını açtı. | Kutunun içini görürüz için kapağını açtı., Kutunun içini görüyorduk için kapağını açtı., Kutunun içini gizlemek için kapağını kapattı.
 Pikniğe gitmemi vazgeçtik. | Pikniğe gitmekten vazgeçtik. | Pikniğe gidiyordu vazgeçtik., Pikniğe gidiyorsun vazgeçtik., Pikniğe gitmekten vazgeçmedik.
-Fırının kapağını açarsa önce saati kontrol et. | Fırının kapağını açmadan önce saati kontrol et. | Fırının kapağını açacak önce saati kontrol et., Fırının kapağını açıldı önce saati kontrol et., Fırının kapağını açmadan önce tarifi oku.
-Güne erken başlayan için alarmı kurdu. | Güne erken başlamak için alarmı kurdu. | Güne erken başladığı için alarmı kurdu., Güne erken başladık için alarmı kurdu., Güne erken başlamak için perdeleri açık bıraktı.
+Fırının kapağını açmak önce saati kontrol et. | Fırının kapağını açmadan önce saati kontrol et. | Fırının kapağını açacak önce saati kontrol et., Fırının kapağını açıldı önce saati kontrol et., Fırının kapağını açmadan önce tarifi oku.
+Erken kalkmayı için alarmı kurdu. | Erken kalkmak için alarmı kurdu. | Erken kalktığı için alarmı kurdu., Erken kalktık için alarmı kurdu., Erken kalkmak için perdeleri açık bıraktı.
 Vitrindeki fincana bakmak yanımdan geçtiğini fark edemedim. | Vitrindeki fincana baktığım için yanımdan geçtiğini fark edemedim. | Vitrindeki fincana bakarım yanımdan geçtiğini fark edemedim., Vitrindeki fincana baktığınız yanımdan geçtiğini fark edemedim., Vitrindeki fincana bakmadığım hâlde yanımdan geçtiğini fark edemedim.
 Sandalyeyi çekmesi pencerenin önüne koydum. | Sandalyeyi çekip pencerenin önüne koydum. | Sandalyeyi çeken pencerenin önüne koydum., Sandalyeyi çekelim pencerenin önüne koydum., Sandalyeyi çekip kapının önüne koydum.
 Yola çıkmak üzereyi kapıya yöneldi. | Yola çıkmak üzere kapıya yöneldi. | Yola çıkmak üzerinde kapıya yöneldi., Yola çıkmak üzerinden kapıya yöneldi., Yola çıkmak üzere pencereye yöneldi.
@@ -1355,12 +1355,12 @@ Kırlarda su kaynakları: dere, pınar, gölet, kuyu
 Havalimanı bölümleri: terminal, apron, bagaj alanı, uçuş kapısı
 
 Okulun ortak alanları: koridor, bahçe, kantin, spor salonu
-Toplu taşıma biletleri: abonman, öğrenci bileti, tek geçişlik, tam bilet
+Toplu taşıma biletleri: abonman, öğrenci bileti, tek biniş, tam bilet
 Ağaçtan elde edilen malzemeler: kereste, kâğıt, talaş, kontrplak
 Tatlı baharatları: tarçın, vanilya, karanfil, kakule
 
 Üst giyim parçaları: bluz, kazak, gömlek, tişört
-Omurganın gövde bölgeleri: boyun, sırt, bel, kuyruk sokumu
+Omurga bölgeleri: boyun, sırt, bel, kuyruk sokumu
 Tencere çeşitleri: düdüklü, döküm, çelik, emaye
 Küçük kent dükkânları: bakkal, berber, terzi, kırtasiye
 
@@ -1392,11 +1392,11 @@ Perde çeşitleri: stor, fon perde, jaluzi, tül
 Küçük taneli meyveler: böğürtlen, ahududu, yaban mersini, frenk üzümü
 Alt kuşak akrabaları: oğul, kız, torun, yeğen
 Göz koruyucu donanım: yüz siperi, iş gözlüğü, kayak gözlüğü, yüzücü gözlüğü
-Yaya yolları: kaldırım, tretuvar, geçit, yaya köprüsü
+Yayalara ayrılan ulaşım alanları: kaldırım, yaya geçidi, yaya köprüsü, yaya yolu
 
-Küçük mutfak cihazları: blender, tost makinesi, su ısıtıcı, mikser
+Küçük mutfak cihazları: el blenderi, tost makinesi, su ısıtıcısı, mikser
 Futbol mevkileri: kaleci, stoper, kanat, forvet
-Hafif esinti adları: meltem, yel, imbat, esinti
+Rüzgâr ve esinti adları: meltem, yel, imbat, sam yeli
 Evde tutulan belgeler: tapu, kira kontratı, poliçe, abonelik formu
 
 Kahvaltı tabağındakiler: zeytin, yumurta, domates, salatalık
@@ -1406,7 +1406,7 @@ Kentsel açık alanlar: meydan, bulvar, koru, mesire alanı
 
 Küçük deniz taşıtları: sandal, kano, kayık, şişme bot
 Evde yer kaplamaları: karo, rabıta, mantar, vinil
-Kâğıt çeşitleri: aydınger, zımpara, pelür, karton
+Kâğıt çeşitleri: aydınger, kuşe kâğıt, pelür, karton
 Sanat sergisinde yazılı bilgiler: eser adı, sanatçı adı, yapım yılı, pano metni
 
 Sağlık randevusu bölümleri: göz, cildiye, dahiliye, ortopedi
@@ -1416,18 +1416,18 @@ Demir yolu hizmetleri: banliyö, hızlı tren, gece treni, bölgesel tren
 
 İş yeri toplantı öğeleri: gündem, karar, söz sırası, sunum
 Tarlada yetişen tahıllar: yulaf, arpa, çavdar, buğday
-Ayakkabı bakım ürünleri: boya kremi, cila süngeri, çekecek, kalıp
+Ayakkabı bakım gereçleri: boya kremi, cila süngeri, cila fırçası, kalıp
 Gökyüzünün kızıl tonları: pembe, kızıl, turuncu, mercan rengi
 
 Hız bildiren zarflar: çabucak, hızla, süratle, tez elden
 Kolye parçaları: zincir, kolye ucu, klips, halka
-Sert kabuklu yemişler: pikan, kestane, fıstık, makademya
+Sert kabuklu yemişler: pikan cevizi, kestane, Antep fıstığı, makademya
 Şehir dışı dinlenme yerleri: mola tesisi, çay bahçesi, piknik alanı, seyir noktası
 
 Düğmeli üst giysiler: hırka, yelek, ceket, gömlek
 Yaşam evreleri: bebeklik, çocukluk, ergenlik, yetişkinlik
 Günlük yapılacak ev işleri: çöp çıkarmak, toz almak, ütü yapmak, yatak toplamak
-Hızlı tren bilet seçenekleri: tam bilet, genç bilet, gidiş dönüş, tek yön
+Hızlı tren bilet seçenekleri: tam bilet, genç bileti, gidiş dönüş, tek yön
 
 Kapalı spor dalları: masa tenisi, badminton, squash, jimnastik
 Boyun aksesuarları: kolye, fular, kravat, papyon
@@ -1454,8 +1454,8 @@ Mağaza görevleri: kasiyer, tezgâhtar, mağaza müdürü, paketçi
 Kütüphane materyalleri: roman, atlas, ansiklopedi, dergi
 İnsan vücudu ölçüleri: boy, kilo, bel çevresi, kalça çevresi
 
-Yağmurlu havada taşınanlar: şemsiye, yağmurluk, galoş, çizme
-Sofrada kullanılan örtüler: masa örtüsü, peçete, servis altlığı, runner
+Yağmurlu havada kullanılanlar: şemsiye, yağmurluk, galoş, çizme
+Sofrada kullanılan örtüler: masa örtüsü, peçete, servis altlığı, masa şeridi
 Resim yapma yöntemleri: sulu boya, yağlı boya, guaj, karakalem
 Aile toplantısı sofralıkları: sarma, dolma, pilav, komposto
 
@@ -1475,7 +1475,7 @@ Voleybol terimleri: plase, manşet, smaç, libero
 Bahçede sık görülen kuşlar: serçe, saka, kumru, ispinoz
 
 Fırında kullanılan kaplar: tepsi, kek kalıbı, sufle kabı, fırın kabı
-Hava durumunun ölçümleri: sıcaklık, basınç, nem, rüzgâr hızı
+Hava durumu ölçümleri: sıcaklık, basınç, nem, rüzgâr hızı
 Kapalı mekân hobileri: boncuk işleme, modelcilik, kaligrafi, bulmaca
 Koyun için adlar: kuzu, koyun, koç, toklu
 
@@ -1484,7 +1484,7 @@ El bakım gereçleri: törpü, tırnak makası, el kremi, tırnak fırçası
 Tarımda yük taşıtları: saman römorku, yem römorku, su tankeri, kamyonet
 Armut çeşidi adları: akça, deveci, santa maria, naşi
 
-Kumsalda ayağa takılanlar: çakıl, deniz camı, kum, kabuk
+Kumsalda ayağa takılabilenler: çakıl, deniz kabuğu, yosun, deniz camı
 Ekmek arası yiyecekler: tantuni, döner, kokoreç, balık ekmek
 Kedi bakım eşyaları: kedi tarağı, mama kabı, kum kabı, taşıma kabı
 Halk müziği çalgıları: kaval, tulum, zurna, davul
@@ -1509,7 +1509,7 @@ Karşılaşma sözleri: merhaba, selam, günaydın, iyi akşamlar
 Şerbetli hamur tatlıları: baklava, şöbiyet, bülbül yuvası, saray sarması
 Spor yarışlarında ödüller: madalya, kupa, rozet, plaket
 
-Yumurta pişirme biçimleri: rafadan, kayısı kıvamı, katı haşlama, poşe
+Yumurta pişirme biçimleri: rafadan, kayısı, katı haşlama, poşe
 Küçük onarım araçları: alyan, anahtar takımı, falçata, zımpara
 Şehir içi yol bölümleri: sokak, cadde, yokuş, çıkmaz
 Yüz bakımı ürünleri: nemlendirici, temizleyici, tonik, yüz maskesi
@@ -1555,7 +1555,7 @@ Dikiş gereçleri: makara, iğne, yüksük, mezura
 Deniz kıyısı şekilleri: koy, burun, körfez, yarımada
 
 Pazar yeşillikleri: maydanoz, dereotu, roka, tere
-Taşla oynanan oyunlar: satranç, tavla, domino, dama
+Oyun tahtası üzerinde oynanan oyunlar: satranç, tavla, mangala, dama
 Yol güvenliği unsurları: orta refüj, kasis, yaya geçidi, dur levhası
 Dış giyim parçaları: kaban, mont, pardösü, trençkot
 
@@ -1627,7 +1627,7 @@ Basketbol hareketleri: turnike, smaç, ribaunt, blok
 Market ödeme araçları: nakit, banka kartı, kredi kartı, yemek kartı
 Saksı çiçekleri: sardunya, menekşe, orkide, begonya
 Mimik örnekleri: gülümseme, kaş çatma, göz kırpma, somurtma
-Mutfak kesme gereçleri: soyacak, bıçak, rende, mutfak makası
+Mutfakta kesme ve parçalama gereçleri: soyacak, bıçak, rende, mutfak makası
 
 İç mekân zeminleri: parke, seramik, mermer, laminat
 Kabak çeşitleri: bal kabağı, sakız kabağı, su kabağı, kestane kabağı
@@ -1661,28 +1661,28 @@ Takımla oynanan sporlar: voleybol, hentbol, basketbol, futbol
 
 Fırın pişirme ayarları: alt ısıtma, üst ısıtma, fanlı pişirme, ızgara modu
 Tarımda kullanılan araçlar: traktör, balya makinesi, çapa makinesi, biçerdöver
-Renkli takı taşları: zümrüt, yakut, ametist, kehribar
+Renkli takı malzemeleri: zümrüt, yakut, ametist, kehribar
 Kentte gezi durakları: müze, akvaryum, sergi salonu, seyir tepesi
 
 Diş bakımı ürünleri: diş ipi, diş fırçası, diş macunu, ağız gargarası
 Örgü malzemeleri: örgü şişi, tığ, yün, ilmek tutucu
-Kış sporları: kayak, buz pateni, körling, snowboard
+Kış sporları: kayak, buz pateni, körling, kızak yarışı
 Yapraklı sebzeler: pazı, ıspanak, marul, semizotu
 
-Kahve yapma araçları: cezve, öğütücü, filtre, moka pot
+Kahve yapma araçları: cezve, öğütücü, filtre, moka demliği
 Anne babanın kardeşleri: hala, teyze, dayı, amca
 Harita öğeleri: ölçek, lejant, kuzey oku, koordinat
 Ağırlık ölçme araçları: baskül, kantar, terazi, el tartısı
 
 Çocuk parkı gereçleri: salıncak, kaydırak, tahterevalli, tırmanma ağı
 Evrak koyulanlar: klasör, dosya, zarf, poşet dosya
-Arıcılık ürünleri: petek balı, arı sütü, balmumu, propolis
+Arıcılık ürünleri: petek balı, arı sütü, bal mumu, propolis
 Kara yolu yapıları: tünel, kavşak, viyadük, üst geçit
 
 Salata tatlandırıcıları: zeytinyağı, sirke, nar ekşisi, hardal
-Ekranlı elektronikler: televizyon, tablet, dizüstü, telefon
+Ekranlı elektronik cihazlar: televizyon, tablet, dizüstü, cep telefonu
 Kabuklu deniz ürünleri: midye, istiridye, yengeç, ıstakoz
-Aktarma yönü levhaları: çıkış, aktarma, peron, bilet gişesi
+İstasyon içi yönlendirme levhaları: çıkış, aktarma, peron, bilet gişesi
 
 Baklagil yemekleri: kuru fasulye, nohut yemeği, piyaz, humus
 Giysi dikim işleri: kalıp çıkarmak, sökmek, dikmek, teyellemek
@@ -1694,7 +1694,7 @@ Bahçe el aletleri: çapa, tırmık, kürek, bel
 Taşınma malzemeleri: koli, koli bandı, balonlu naylon, kraft kâğıdı
 Saç kesimi biçimleri: küt, katlı, perçemli, kâküllü
 
-Kumsalda yapılan etkinlikler: güneşlenme, kumdan kale, plaj voleybolu, taş sektirme
+Kumsalda yapılan etkinlikler: güneşlenme, kumdan kale, plaj voleybolu, yürüyüş
 Buzdolabı bölümleri: sebzelik, dondurucu, yumurtalık, kapı rafı
 Okul çantasındakiler: kalemlik, silgi, cetvel, beslenme kabı
 Telli çalgılar: ud, mandolin, lavta, kopuz
@@ -1747,7 +1747,7 @@ Haftanın ilk günleri: pazartesi, salı, çarşamba, perşembe
 Sandalye türleri: sallanan, katlanır, döner, tekerlekli
 Yöresel ekmekler: yufka, bazlama, lavaş, tandır ekmeği
 Sınıfta yazı yazılan yüzeyler: tahta, defter, kâğıt, karton
-Ev hayvanı hareketleri: pati atmak, kuyruk sallama, tüy kabartma, gagalamak
+Evcil hayvan hareketleri: pati atma, kuyruk sallama, tüy kabartma, gagalama
 
 Günlük biriken çamaşırlar: çorap, içlik, iç çamaşırı, fanila
 Soğanlı bahçe süsleri: lale, zambak, nergis, sümbül
@@ -1756,7 +1756,7 @@ Futbol hakeminin gereçleri: düdük, kırmızı kart, sarı kart, bayrak
 
 Bakıma alınan bisiklet parçaları: fren, pedal, gidon, sele
 Gıda alışverişi yerleri: manav, bakkal, pazar, market
-Evde sık kullanılan yapıştırıcılar: tutkal, bant, silikon, macun
+Evde sık kullanılan yapıştırıcılar: tutkal, bant, silikon, yapışkan hamur
 Toprak rengi betimlemeleri: kızıl, boz, kum rengi, kahverengi
 
 Şerbetle buluşan tatlılar: revani, şekerpare, kalburabastı, lokma
@@ -1781,7 +1781,7 @@ Kurabiye çeşitleri: un kurabiyesi, elmalı, tarçınlı, kakaolu
 
 İş yerinde çalışma düzenleri: hibrit, uzaktan, nöbetli, vardiyalı
 Baharat saklama kapları: kavanoz, teneke, baharatlık, cam tüp
-Aile ilişkisi durumları: bekâr, evli, nişanlı, sözlü
+Medeni hâl ve ilişki durumları: bekâr, evli, nişanlı, sözlü
 Tatil yolculuğu belgeleri: kimlik, pasaport, vize, biniş kartı
 
 Koşarken giyilenler: koşu taytı, spor ayakkabı, koşu şortu, spor atleti
@@ -1805,7 +1805,7 @@ Halı türleri: el dokuması, makine halısı, tüylü halı, parça halı
 Üst vücut egzersizleri: şınav, barfiks, omuz presi, kol bükme
 
 Yüzün bölümleri: alın, şakak, yanak, çene
-Dondurma sunumları: külahta, küpte, çubukta, kâsede
+Dondurma sunumları: külahta, kupta, çubukta, kâsede
 Kuş evi parçaları: tüneme çubuğu, giriş deliği, çatı, taban tahtası
 Motorlu kara taşıtları: kamyon, minibüs, otomobil, motosiklet
 
@@ -1814,7 +1814,7 @@ Hamur işi toz malzemeleri: pudra şekeri, nişasta, un, vanilin
 Öğrenci kulüpleri: tiyatro, izcilik, robotik, münazara
 Kiralık ev ilanı bilgileri: kira, depozito, aidat, metrekare
 
-Tişört yaka biçimleri: bisiklet yaka, polo yaka, v yaka, kayık yaka
+Tişört yaka biçimleri: bisiklet yaka, polo yaka, V yaka, kayık yaka
 Ufak ahşap işleri: oyma, kakma, torna, zımparalama
 Mutfak süzme gereçleri: tel süzgeç, kevgir, un eleği, süzme bezi
 Köydeki su işleri: su çekme, ark açma, depo doldurma, damla sulama
@@ -1825,7 +1825,7 @@ Spor parkındaki araçlar: barfiks demiri, mekik sehpası, denge tahtası, step 
 Giyside kullanılan yünler: merinos, alpaka, kaşmir, angora
 
 Alışveriş sonu işlemleri: ödeme, paketleme, fiş kesme, puan yükleme
-Süs bitkisi yaprak biçimleri: kalpsi, oval, iğnemsi, mızraksı
+Süs bitkilerinde yaprak biçimleri: kalp biçimli, oval, iğne biçimli, mızrak biçimli
 Dinlenmek için oturulanlar: sedir, divan, puf, koltuk
 Deniz omurgasızlarına örnekler: denizanası, deniz yıldızı, ahtapot, denizkestanesi
 
@@ -1850,7 +1850,7 @@ Kırsal yapı malzemeleri: kerpiç, taş, kireç, saman
 Uçuş öncesi işlemler: biletleme, bagaj teslimi, belge kontrolü, biniş
 
 Doğa gezisi gözlemleri: ayak izi, tüy, kozalak, çatlak kaya
-Evde su ısıtıcıları: termosifon, şofben, kombi, su ısıtıcı
+Evde su ısıtan cihazlar: termosifon, şofben, kombi, su ısıtıcısı
 Kahve yanı tatlıları: lokum, çikolata, badem ezmesi, kurabiye
 Top sporları gereçleri: pota, kale filesi, raket, top pompası
 
@@ -1861,18 +1861,18 @@ Maaş bordrosu kalemleri: brüt ücret, net ücret, prim, kesinti
 
 Kurutulmuş baharatlar: sumak, kimyon, zerdeçal, kişniş
 Toz temizlik ürünleri: deterjan, karbonat, çamaşır sodası, oksijen tozu
-Kapı açma gereçleri: anahtar, kumanda, kart, şifre
+Kapı açma araçları ve yöntemleri: anahtar, kumanda, kart, şifre
 Su gezisi rotaları: boğaz, kanal, göl, nehir
 
 Yazın toplanan sebzeler: salatalık, patlıcan, biber, bamya
 Dükkân cephesi öğeleri: tabela, vitrin, kepenk, açık levhası
-Bilet yol seçenekleri: gidiş dönüş, tek yön, aktarmalı, aktarmasız
+Yolculuk bileti seçenekleri: gidiş dönüş, tek yön, aktarmalı, aktarmasız
 Sınıf etkinlik gereçleri: boya kalemi, karton, makas, yapıştırıcı
 
 Vücutta dıştan görülenler: saç, deri, tırnak, kaş
 Kumaştaki doğal hammaddeler: keten, pamuk, yün, ipek
 Sulu tarım araçları: fıskiye, damla borusu, hortum, pompa
-Tiyatro sahnesi öğeleri: perde, dekor, kulis, spot ışığı
+Tiyatro sahnesi öğeleri: perde, dekor, sahne zemini, spot ışığı
 
 Okul kıyafetleri: okul önlüğü, pileli etek, okul forması, diz çorabı
 Meyve saklama yolları: kurutma, dondurma, konserve, vakumlama
@@ -1884,13 +1884,13 @@ Hentbol oyun terimleri: pivot, kale çizgisi, kale atışı, hızlı hücum
 Kat planı öğeleri: giriş, koridor, oda, merdiven
 Kış sebzeleri: kereviz, karnabahar, brokoli, pırasa
 
-Gündelik mutfak kokuları: kızarmış ekmek, sıcak kek, taze kahve, limon kabuğu
+Mutfakta kokusuyla tanınanlar: kızarmış ekmek, sıcak kek, taze kahve, limon kabuğu
 Kırlardaki arazi türleri: bağ, bahçe, mera, tarla
 Aile fotoğrafı saklama yolları: albüm, çerçeve, arşiv, yedek disk
 Fayans bakım gereçleri: derz fırçası, kireç çözücü, silecek, mikrofiber bez
 
 Taşınabilir içme kapları: termos, matara, suluk, karton bardak
-Ayakkabı çeşitleri: babet, mokasen, espadril, oxford
+Ayakkabı çeşitleri: babet, mokasen, espadril, postal
 Evde kullanılan saatler: duvar saati, masa saati, çalar saat, guguklu saat
 Okul dışı öğrenme yolları: kurs, seminer, atölye, özel ders
 
@@ -1900,13 +1900,13 @@ El işi düğümleri: kör düğüm, ilmek, fiyonk, çift düğüm
 Mahallede ekmek alınan yerler: fırın, büfe, bakkal, market
 
 Mutfakta tat sıfatları: ekşi, acı, tuzlu, tatlı
-Evin su kullanılan yerleri: lavabo, evye, duş, küvet
+Evde su kullanılan donatılar: lavabo, evye, duş, küvet
 Zaman bildiren zarflar: şimdi, sonra, önce, bugün
 Kışın evde oynanan oyunlar: tombala, okey, iskambil, kelime oyunu
 
 Gölge veren ağaçlar: çınar, ıhlamur, söğüt, kestane
 Halı üstünde olabilen lekeler: çamur, çay, mürekkep, boya
-Havaalanı iş kolları: pilot, yer hostesi, kabin memuru, yer görevlisi
+Havalimanında verilen hizmetler: bagaj taşıma, bilet satışı, güvenlik, gümrük
 Cam mutfak eşyaları: sürahi, kavanoz, çay bardağı, cam kâse
 
 Spor öncesi hareketler: esneme, hafif koşu, eklem çevirme, ip atlama
@@ -1917,7 +1917,7 @@ Toplu taşıma kartları: tam kart, öğrenci kartı, abonman kartı, indirimli 
 Uzunluk ölçüsü birimleri: kilometre, metre, santimetre, milimetre
 Kıra uygun ayakkabılar: yürüyüş botu, dağ botu, lastik çizme, iş botu
 Tezgâh üstü kahvaltı kapları: reçellik, bal kabı, zeytinlik, tereyağlık
-Bahçede köklenen dallar: gül, yasemin, asma, sardunya
+Daldan çoğaltılabilen bitkiler: gül, yasemin, asma, sardunya
 
 Kızıl kabuklu meyveler: nar, kırmızı elma, vişne, kızılcık
 Sessiz hobiler: kitap okuma, resim çizme, mozaik yapma, nakış
@@ -1930,9 +1930,9 @@ Günlük yürüyüş ölçüleri: adım sayısı, mesafe, tempo, süre
 İlkbaharda çiçeklenen ağaçlar: badem, kiraz, kayısı, şeftali
 
 Otobüs içi parçalar: tutacak, dur düğmesi, koltuk, cam tavan
-Tahta silme eşyaları: tahta silgisi, bez, sünger, tahta spreyi
+Yazı tahtası temizleme gereçleri: tahta silgisi, bez, sünger, tahta spreyi
 Doğada görülen manzaralar: gün batımı, gökkuşağı, şelale, çağlayan
-Giysi yıkama işaretleri: elde yıkama, kuru temizleme, ütüleme, kurutma
+Giysi bakım işaretleri: elde yıkama, kuru temizleme, ütüleme, kurutma
 
 İş yeri yazışmaları: duyuru, e-posta, davet, rapor
 Ekmeğin bölümleri: kabuk, iç, kenar, uç
@@ -1952,16 +1952,16 @@ Sanatsal baskı kalıpları: linolyum, ahşap blok, bakır levha, taş
 Serinleme araçları: klima, vantilatör, el yelpazesi, tavan fanı
 Basit kuş tüyü renkleri: beyaz, siyah, gri, sarı
 Meyve suyunun özellikleri: posalı, süzülmüş, taze sıkılmış, konsantre
-Çorap çeşitleri: patik, soket, dizaltı, külotlu çorap
+Çorap çeşitleri: patik çorap, soket çorap, diz altı çorap, külotlu çorap
 
 Evde beslenen kuşlar: muhabbet kuşu, kanarya, sultan kuşu, zebra ispinozu
 Yazı araçları: tükenmez, dolma kalem, keçeli kalem, uçlu kalem
-Balıktan yapılan yemekler: balık çorbası, balık köftesi, balık güveç, balık pilaki
+Balık yemekleri: balık çorbası, balık köftesi, balık güveci, balık pilakisi
 Araçla ilgili belgeler: ehliyet, ruhsat, muayene raporu, poliçe
 
 Tarla kuşları: keklik, bıldırcın, tarla kuşu, üveyik
 Yemekli buluşmalar: kahvaltı, beş çayı, akşam yemeği, öğle yemeği
-Çantadaki küçük kaplar: gözlük kabı, sabun kutusu, ilaç kutusu, bozukluk kabı
+Çantada taşınabilen küçük kutular: gözlük kutusu, sabun kutusu, ilaç kutusu, takı kutusu
 Bina dış cephe parçaları: sıva, kaplama, söve, denizlik
 
 Cumartesi alışveriş işleri: liste yapmak, ürün seçmek, fiyat sormak, ödeme yapmak
@@ -1972,7 +1972,7 @@ Yağışsız hava durumları: açık, az bulutlu, bulutlu, sisli
 Teras yeşillikleri: fesleğen, biberiye, ada çayı, nane
 Tırmanma donanımı: emniyet kemeri, karabina, tırmanış ipi, tırmanış kaskı
 Ofis ağında kullanılanlar: modem, yönlendirici, kablo, erişim noktası
-Çocuk masası gereçleri: boya defteri, pastel boya, suluboya, oyun hamuru
+Çocuk masası gereçleri: boyama defteri, pastel boya, sulu boya, oyun hamuru
 
 Tuzlu kuruyemiş çeşitleri: tuzlu kaju, tuzlu fıstık, tuzlu badem, tuzlu leblebi
 Köyde ulaşım yolları: patika, köy yolu, toprak yol, tarla yolu
@@ -1992,19 +1992,19 @@ Spor çorabı özellikleri: ter emici, dikişsiz, havlu tabanlı, kaymaz
 Geleneksel el işleri: kilim dokuma, çini, oya, ahşap oyma
 Tatlı çeşitleri: şekerpare, aşure, zerde, kabak tatlısı
 Otobüs terminali bölümleri: yazıhane, bekleme salonu, otobüs peronu, bilet bankosu
-Mutfak çekmecesi bölmeleri: kaşıklık, çatallık, bıçaklık, kepçelik
+Mutfak çekmecesi bölümleri: kaşıklık, çatallık, bıçaklık, kepçelik
 
 Kırda küçük su birikintileri: gölcük, gölet, su çukuru, birikinti
 El bakımı işlemleri: el yıkama, tırnak kesimi, törpüleme, nemlendirme
 Salon bitkileri: deve tabanı, kauçuk, potos, paşa kılıcı
 Pastane ürünleri: ekler, magnolya, supangle, profiterol
 
-Bacağın diz çevresi: diz kapağı, baldır, kaval kemiği, uyluk
+Bacakta bulunan yapılar: diz kapağı, baldır, kaval kemiği, uyluk
 Bavulun iç parçaları: file cep, iç astar, iç kayış, fermuarlı cep
 Kumaş yıkama sıvıları: yumuşatıcı, leke çıkarıcı, sıvı deterjan, çamaşır suyu
 Elektrik faturasındaki bilgiler: sayaç no, tüketim, dönem, ödenecek tutar
 
-Kışın gökyüzü: kurşuni bulut, açık mavi, soluk güneş, kar bulutu
+Kışın gökyüzünde görülenler: kurşuni bulut, soluk güneş, kar bulutu, sis
 Fırında baharatlanan sebzeler: havuç, patates, kabak, pancar
 Kumaş tamir malzemeleri: iplik, yama, tela, toplu iğne
 Eve gelince söylenenler: ben geldim, merhaba, selam, iyi akşamlar
@@ -2016,7 +2016,7 @@ Peynir yapımında kullanılanlar: süt, peynir mayası, tuz, peynir bezi
 
 Düzenli iş takip araçları: ajanda, takvim, çizelge, görev listesi
 Yük taşıma araçları: kamyonet, tır, panelvan, kamyon
-Sıcak mutfak kapları: tava, tencere, sahan, güveç
+Pişirme kapları: tava, tencere, sahan, güveç
 Sofrada ekşi tat verenler: sumak, limon, sirke, koruk
 
 Göz rahatsızlığı belirtileri: batma, kaşıntı, kızarıklık, sulanma
@@ -2025,7 +2025,7 @@ Ağaç yaprak türleri: iğne yaprak, geniş yaprak, bileşik yaprak, loplu yapr
 Üst giyim yaka aksesuarları: broş, rozet, yaka iğnesi, yaka kartı
 
 Tarak biçimleri: geniş dişli, ince dişli, saplı tarak, kuyruklu tarak
-Bahçede toprağı örtenler: malç, çim, yer örtücü, çakıl
+Bahçede toprağı örtenler: malç, çim, yonca, çakıl
 El emeği hediye seçenekleri: örgü atkı, bez çanta, el yapımı kart, çini tabak
 Spor yarışında ölçülenler: derece, puan, süre, mesafe
 
@@ -2036,7 +2036,7 @@ Kuş tanıma ipuçları: kanat açıklığı, gaga biçimi, uçuş deseni, ötü
 
 Çiftlikte iş hayvanları: öküz, katır, at, eşek
 Evde oturulan köşeler: pencere önü, cumba, balkon köşesi, şömine başı
-Ölçü kabı türleri: ölçü kaşığı, ölçek, ölçü bardağı, ölçü sürahisi
+Mutfakta ölçü kapları: ölçü kaşığı, ölçek, ölçü bardağı, ölçü sürahisi
 Otel çıkış işlemleri: oda kontrolü, fatura alımı, anahtar iadesi, hesap kapama
 
 Arkadaşlık ifadeleri: dost, arkadaş, yoldaş, sırdaş
@@ -2047,12 +2047,12 @@ Tül perde renkleri: ekru, kırık beyaz, krem, bej
 Üst kuşak akrabaları: anneanne, dede, babaanne, büyük dede
 Salata tabağındaki sebzeler: domates, biber, salatalık, soğan
 Topla yapılan hareketler: sektirme, yuvarlama, şut, pas
-Yürüyüşte yer yön bilgisi: kuzey, güney, doğu, batı
+Ana yönler: kuzey, güney, doğu, batı
 
-Tavuk kümesi bölümleri: tünek, folluk, yemlik, suluk
+Tavuk kümesi donanımı: tünek, folluk, yemlik, suluk
 Eski giysiyi değerlendirme yolları: bağış, takas, onarım, yeniden satış
 Okul merasim malzemeleri: kürsü, hoparlör, mikrofon, çiçek demeti
-Çikolatalı pastane ürünleri: brownie, mozaik pasta, kakaolu ekler, kakaolu rulo
+Kakaolu pastane ürünleri: kakaolu kek, mozaik pasta, kakaolu ekler, kakaolu rulo
 
 Evde duvara takılanlar: raf, askılık, aplik, pano
 Elde taşınan çalışma araçları: not defteri, hesap makinesi, tablet, kalem
@@ -2061,11 +2061,11 @@ Elde taşınan çalışma araçları: not defteri, hesap makinesi, tablet, kalem
 
 Mobilyalı daire eşyaları: koltuk takımı, yemek masası, baza, gardırop
 Şehir dışında çıkan bahar otları: kuzu kulağı, ebegümeci, madımak, ısırgan
-Gıda etiketindeki bilgiler: son kullanma, üretim tarihi, parti numarası, saklama koşulu
+Gıda etiketindeki bilgiler: ürün adı, üretim tarihi, parti numarası, saklama koşulu
 Köprüde bulunan bölümler: kemer, ayak, korkuluk, tabliye
 
-Duruş çalışması hareketleri: duvar oturuşu, köprü, plank, çene çekme
-Çorba koyulan kaplar: çorbalık, kâse, çorba kupası, çukur tabak
+Duruş egzersizleri: duvar oturuşu, köprü, ön kol desteği, çene çekme
+Çorba servis kapları: çorbalık, kâse, çorba kupası, çukur tabak
 Sınav araç gereçleri: soru kitapçığı, cevap kâğıdı, silgi, uçlu kalem
 Doğada gölge oluşturanlar: ağaç, kaya, çalı, bulut
 
@@ -2076,11 +2076,11 @@ Bahçede ayrılan bölgeler: çiçeklik, çim alan, sebze yatağı, fide sıras�
 
 Beyaz eşya ayarları: ön yıkama, hızlı dondurma, sıkma, eko mod
 Ekmek dilimleme araçları: dilimleme teli, ekmek bıçağı, tırtıklı bıçak, ekmek makası
-Köyde üretilen el sanatları: sepetçilik, keçecilik, dokumacılık, çömlekçilik
+Köylerde sürdürülen el sanatları: sepetçilik, keçecilik, dokumacılık, çömlekçilik
 Voleybolda oyuncu mevkileri: pasör, libero, smaçör, orta oyuncu
 
 Kentte yeşil alanlar: semt parkı, kent ormanı, koru, millet bahçesi
-Bahar güneşi giysileri: ince hırka, rüzgârlık, kot ceket, ince mont
+Serin bahar günlerinde giyilenler: ince hırka, rüzgârlık, kot ceket, ince mont
 Seyahat sonrası işler: valiz boşaltma, çamaşır yıkama, fotoğraf seçme, anıları yazma
 Çiğ yenebilen kök sebzeler: havuç, kırmızı turp, kereviz, pancar
 
@@ -2095,7 +2095,7 @@ Ders çalışma yöntemleri: özet çıkarma, test çözme, sesli tekrar, kartla
 Patates hazırlama işleri: soymak, dilimlemek, ezmek, rendelemek
 
 Salatalık turşusu malzemeleri: kornişon, sirke, sarımsak, kaya tuzu
-Yön bulma yardımcıları: pusula, yol haritası, kutup yıldızı, yol levhası
+Yön bulma yardımcıları: pusula, yol haritası, Kutup Yıldızı, yol levhası
 El yazısında noktalama: virgül, nokta, ünlem, soru işareti
 Kedinin çıkardığı sesler: miyavlama, mırlama, tıslama, hırlama
 
@@ -2137,15 +2137,15 @@ Araba camı donanımı: silecek, cam fıskiyesi, cam düğmesi, buz çözücü
 Ekmek hamuru malzemeleri: un, su, tuz, maya
 Köy evinin ek yapıları: ahır, samanlık, odunluk, kümes
 Yürüyüş ayakkabısı parçaları: tabanlık, bağcık, dil, topuk
-Yağmurun bıraktığı izler: ıslak asfalt, su birikintisi, camda damla, yer çamuru
+Yağmurun bıraktığı izler: ıslak asfalt, su birikintisi, su damlaları, çamur
 
 Mutfakta çırpılan karışımlar: krema, yumurta akı, kek harcı, omlet harcı
-Otomobilde görüş yardımcıları: yan ayna, dikiz aynası, geri kamera, sis farı
+Otomobilde görüş yardımcıları: yan ayna, dikiz aynası, geri kamerası, sis farı
 Boncuk dizme gereçleri: misina, boncuk iğnesi, kapama klipsi, halka
 Çam ağacının parçaları: iğne yaprak, kozalak, gövde, dal
 
 Spor sahası çizgileri: orta çizgi, kenar çizgisi, dip çizgisi, servis çizgisi
-Fincan servis takımı: fincan, fincan tabağı, şekerlik, sütlük
+Çay ve kahve servis parçaları: fincan, fincan tabağı, şekerlik, sütlük
 Deniz kıyısı yapıları: iskele, mendirek, fener, rıhtım
 Dolap düzenleme işleri: katlamak, asmak, ayırmak, istiflemek
 
@@ -2155,7 +2155,7 @@ Turist elindeki belgeler: kent haritası, gezi broşürü, giriş bileti, tur pr
 Çalışma masası çekmecesindekiler: ataş, raptiye, zımba teli, silgi
 
 Cam silme gereçleri: cam bezi, silecek, cam spreyi, kova
-Karda yapılan etkinlikler: kızak kayma, kayak, kar topu oyunu, kardan kale
+Karda yapılan etkinlikler: kızakla kayma, kayak, kartopu oynama, kardan kale
 Sabah kişisel bakım işleri: yüz yıkama, saç tarama, diş fırçalama, tıraş olma
 Taze fasulye çeşitleri: ayşekadın, sırık fasulye, çalı fasulye, boncuk fasulye
 
@@ -2164,12 +2164,12 @@ Domatesle yapılan yiyecekler: menemen, ketçap, salça, domates sosu
 Evdeki merdiven bölümleri: basamak, sahanlık, trabzan, alın tahtası
 Şehirde sanat mekânları: galeri, konser salonu, sinema, opera binası
 
-Yazlık hasır ürünler: hasır şapka, hasır sepet, plaj çantası, hasır terlik
+Yazlık hasır ürünler: hasır şapka, hasır sepet, hasır çanta, hasır terlik
 Şerit biçimli makarnalar: erişte, fettuccine, tagliatelle, pappardelle
 Evcil hayvan bakımı: yem vermek, su tazelemek, tüy taramak, kafes silmek
 Tren istasyonu donanımı: turnike, varış panosu, bekleme bankı, bilet gişesi
 
-Mutfakta kaşık ölçüleri: çay kaşığı, tatlı kaşığı, yemek kaşığı, servis kaşığı
+Mutfakta kaşık ölçüleri: yarım kaşık, çay kaşığı, tatlı kaşığı, yemek kaşığı
 Bakırcılıkta yapılan işler: dövme, kalaylama, parlatma, desen işleme
 Spor karşılaşması hakemleri: başhakem, çizgi hakemi, masa hakemi, video hakemi
 Elbisenin kumaş bölümleri: kol, etek, yaka, manşet
@@ -2197,7 +2197,7 @@ Kedinin vücut bölümleri: bıyık, pati, kuyruk, pençe
 Elektrik kesintisi ışıkları: el feneri, akülü lamba, mum, kamp feneri
 Çocuklara örülen giysiler: patik, hırka, bere, yelek
 Yazlık meyve örnekleri: çilek, şeftali, kavun, karpuz
-Köyde süt işleme: sağım, süzme, mayalama, çalkalama
+Köyde süt işleme: süzme, mayalama, çalkalama, kaynatma
 
 Sebze pazarında tartılanlar: patlıcan, kabak, pırasa, kereviz
 Saatin görünen parçaları: kadran, akrep, yelkovan, saniye kolu
@@ -2247,7 +2247,7 @@ Peynirli börek biçimleri: sigara böreği, gül böreği, muska böreği, rulo
 Plajda kiralanan eşyalar: şezlong, plaj şemsiyesi, deniz yatağı, kano
 Yer silme gereçleri: yer bezi, paspas, kova, çekçek
 Zeytinin işlenme biçimleri: çizik, kırma, sele, salamura
-Müzik notası işaretleri: diyez, bemol, natürel, es
+Müzik yazısındaki işaretler: diyez, bemol, natürel, sus işareti
 
 Tarla sınırı öğeleri: hendek, çit, sınır taşı, taş duvar
 Çay sofrası kapları: çay bardağı, çay tabağı, şekerlik, sütlük
@@ -2267,7 +2267,7 @@ Tatil çantası belgeleri: pasaport, kimlik, uçuş bileti, otel kuponu
 Laboratuvar örnekleri: kan, idrar, tükürük, dışkı
 Hamur tatlısı baharatları: tarçın, mahlep, kakule, vanilya
 Dağda kullanılan donanım: yürüyüş sopası, kafa lambası, pusula, kamp ocağı
-Örgüde yaka biçimleri: balıkçı yaka, v yaka, kayık yaka, yuvarlak yaka
+Örgüde yaka biçimleri: balıkçı yaka, V yaka, kayık yaka, yuvarlak yaka
 
 İç gezegenler: Merkür, Venüs, Dünya, Mars
 Yaylı çalgılar: keman, viyola, çello, kontrbas
@@ -2361,7 +2361,7 @@ Türk usulü şerbetliler: revani, şambali, tulumba, kalburabastı
 
 Ege kıyısındaki yarımadalar: Datça, Bodrum, Çeşme, Karaburun
 Geleneksel oya türleri: firkete oyası, iğne oyası, mekik oyası, boncuk oyası
-Kesir yazımının parçaları: pay, payda, kesir çizgisi, tam kısım
+Kesir ve tam sayılı kesir yazımının parçaları: pay, payda, kesir çizgisi, tam kısım
 Tı ile biten yansımalar: hışırtı, gıcırtı, cızırtı, çatırtı
 
 Esneyebilen malzeme örnekleri: kauçuk, lateks, silikon, elastan
@@ -2375,7 +2375,7 @@ Bileğe takılanlar: bilezik, kol saati, bileklik, künye
 Kumda kalan izler: ayak izi, teker izi, pati izi, kuş izi
 
 Ege Denizi adaları: Sakız, Midilli, Bozcaada, Gökçeada
-Kahve demleme gereçleri: cezve, moka pot, filtre hunisi, presli demlik
+Kahve demleme gereçleri: cezve, moka demliği, filtre hunisi, presli demlik
 Sahne dekoru elemanları: fon, paravan, platform, boyalı pano
 İt ile bitenler: simit, kilit, çeşit, geçit
 
@@ -2385,7 +2385,7 @@ Mobilyalık ağaçlar: ceviz, kestane, maun, abanoz
 Spor karşılaşması terimleri: rakip, skor, hakem, mola
 
 Sarı çiçek açanlar: nergis, ayçiçeği, karahindiba, sarı çiğdem
-Eski ses kayıt ortamları: plak, kaset, ses silindiri, manyetik bant
+Eski ses kayıt ortamları: plak, kaset, ses silindiri, tel makarası
 Toprakla çalışılan aletler: çapa, kazma, kürek, tırmık
 Kesinlik bildiren sözler: elbette, tabii, kuşkusuz, kesinlikle
 
@@ -2400,14 +2400,14 @@ Uzunca oval yiyecekler: yumurta, badem, hurma, zeytin
 Örgü işi malzemeleri: şiş, yumak, ilmek ayracı, sıra sayacı
 
 Yüzdeyle belirtilen oranlar: indirim, faiz, nem oranı, kâr marjı
-Sudan aşağıya yönelmek: dalmak, batmak, dibe inmek, suya gömülmek
+Suda aşağıya yönelmek: dalmak, batmak, dibe inmek, suya gömülmek
 Fotoğraf çekim ayarları: diyafram, enstantane, ISO, beyaz dengesi
 Yünlü kış giysileri: kazak, bere, atkı, eldiven
 
 Çiçeğin üreme yapıları: başçık, sapçık, dişicik, yumurtalık
 Kırmızının farklı tonları: bordo, al, narçiçeği, vişneçürüğü
 Aşureye katılan meyveler: kuru üzüm, kuru incir, kuru kayısı, elma
-Kareli zeminde oynananlar: satranç, dama, amiral battı, sudoku
+Kareli zeminde oynanan oyunlar: satranç, dama, amiral battı, reversi
 
 Soy gaz örnekleri: helyum, neon, argon, kripton
 Okyanusların bazı adları: Atlas, Pasifik, Hint, Arktik
@@ -2417,12 +2417,12 @@ Tekstil elyafı bitkileri: pamuk, keten, kenevir, jüt
 Marmara Denizi adaları: Avşa, Paşalimanı, Ekinlik, Marmara
 Sıvı süzme gereçleri: süzgeç, kevgir, tülbent, filtre
 Dönerek çalışan parçalar: pervane, kasnak, değirmen taşı, volan
-Son hecesi lik: bileklik, şenlik, serinlik, evcilik
+Son hecesi lik: bileklik, şenlik, serinlik, güzellik
 
 Aritmetiğin dört işlemi: toplama, çıkarma, çarpma, bölme
-Mürekkeple yazma gereçleri: divit, hokka, kurutma kâğıdı, dolmakalem
+Mürekkeple yazma gereçleri: divit, hokka, kurutma kâğıdı, dolma kalem
 Açık renk örnekleri: fildişi, kırık beyaz, buz mavisi, uçuk pembe
-Soğanlı süs bitkileri: sümbül, lale, nergis, muscari
+Soğanlı süs bitkileri: sümbül, lale, nergis, misk sümbülü
 
 İğne yapraklı ağaçlar: sedir, göknar, ardıç, karaçam
 Derili vurmalı çalgılar: davul, darbuka, kudüm, bendir
@@ -2454,14 +2454,14 @@ Resimde derinlik ipuçları: örtüşme, perspektif, gölgeleme, boyut farkı
 Lezzet bildiren sıfatlar: acı, tuzlu, tatlı, ekşi
 Küçük metal bağlantılar: somun, rondela, perçin, kopilya
 
-Ayla ilgili görünümler: yeni ay, dolunay, ay tutulması, hilal
+Ayın evreleri: yeni ay, dolunay, ilk dördün, son dördün
 Fırınlanmış tatlılar: fırın sütlaç, revani, şambali, kadayıf
 Eski yazı masasında: kalemlik, mühür, hokka, mürekkep
 Arım ile bitenler: yarım, tarım, onarım, tasarım
 
 İç Ege illeri: Uşak, Kütahya, Afyonkarahisar, Denizli
 Cam üfleme aşamaları: ısıtmak, üflemek, biçim vermek, tavlamak
-Tahtalı klasik oyunlar: dama, tavla, satranç, mangala
+Oyun tahtası üzerinde oynanan klasik oyunlar: dama, tavla, satranç, mangala
 Tek heceli yansımalar: şak, pat, çat, tak
 
 Hava ölçüm cihazları: termometre, barometre, higrometre, anemometre
@@ -2471,7 +2471,7 @@ Tek heceli renkler: ak, boz, kır, al
 
 Sayının basamak adları: birler, onlar, yüzler, binler
 Yöresel pilav örnekleri: firik pilavı, perde pilavı, hamsili pilav, Özbek pilavı
-Kayarak yapılan sporlar: paten, buz pateni, snowboard, kayak
+Kayarak yapılan sporlar: buz pateni, kar tahtası, kayak, kızak yarışı
 Ek ile bitenler: etek, petek, yedek, köstek
 
 Bitki kökü terimleri: yan kök, kazık kök, saçak kök, emici tüy
@@ -2485,7 +2485,7 @@ Kumaş dokusu sıfatları: kadifemsi, ipeksi, tüylü, pürüzlü
 Suda yaşayan kabuklular: yengeç, karides, ıstakoz, kerevit
 
 İpek böceğinin gelişimi: yumurta, larva, pupa, kelebek
-Madeni para özellikleri: tırtık, yüz, değer, kabartma
+Madenî para özellikleri: tırtık, yüz, değer, kabartma
 Peynir çeşitlerinin adları: mihaliç, çeçil, lor, çökelek
 Emek ile bitenler: emek, yemek, demek, denemek
 
@@ -2510,7 +2510,7 @@ Kapaklı mutfak kapları: sefer tası, saklama kabı, kavanoz, erzak kutusu
 Eş ile bitenler: güneş, ateş, güreş, kardeş
 
 Işığın maddeyle etkileşimi: yansıma, kırılma, soğurulma, saçılma
-Baleden gelen terimler: pliye, arabesk, piruet, relevé
+Klasik bale terimleri: pliye, arabesk, piruet, röleve
 Tornavida uç biçimleri: düz, yıldız, alyan, kare
 Bahar sebzeleri: bakla, enginar, bezelye, kuşkonmaz
 
@@ -2534,7 +2534,7 @@ Mavinin farklı tonları: gök mavisi, gece mavisi, bebek mavisi, petrol mavisi
 İğne yapraklıların ürünleri: çam sakızı, kozalak, çam fıstığı, çam kerestesi
 Aç ile bitenler: saç, taç, amaç, yamaç
 
-Gövde kemiklerinden bazıları: kaburga, köprücük, kürek kemiği, omur
+Gövde ve omuz kuşağı kemikleri: kaburga, köprücük, kürek kemiği, omur
 İlk dört nota: do, re, mi, fa
 Saplı mutfak gereçleri: kepçe, çırpıcı, spatula, rende
 İç ferahlatan hisler: minnet, rahatlama, umut, güven
@@ -2547,9 +2547,9 @@ Ava ile bitenler: hava, tava, dava, bedava
 Geometride açı türleri: dar açı, dik açı, geniş açı, tam açı
 Dengede kalma hareketleri: tutunmak, yaslanmak, ayak açmak, kol açmak
 Deri cinslerine örnekler: rugan, süet, nubuk, kösele
-Piknikte yere serilenler: örtü, kilim, hasır, battaniye
+Piknikte yere serilenler: piknik örtüsü, kilim, hasır, battaniye
 
-Ormanda alçak bitkiler: çalı, eğrelti, yosun, ot
+Ormanın zeminine yakın yetişenler: çalı, eğrelti, yosun, ot
 Bulut türlerinin adları: kümülüs, stratus, sirüs, nimbostratus
 Yuvarlak ekmek çeşitleri: bazlama, gobit, yuvarlak pide, yuvarlak somun
 Nca ile bitenler: kanca, gonca, yonca, karınca
@@ -2561,7 +2561,7 @@ Boya işine hazırlık malzemeleri: astar, tiner, macun, kâğıt bant
 
 Kıyıda görülen şekiller: falez, kumsal, koy, burun
 Sesin ölçülebilen özellikleri: süre, frekans, genlik, şiddet
-Buzdolabı içi bölümler: raf, sebzelik, yumurtalık, dondurucu
+Buzdolabının iç bölümleri: raf, sebzelik, yumurtalık, dondurucu
 Üm ile bitenler: üzüm, bölüm, gülüm, çözüm
 
 Gözün bazı bölümleri: iris, retina, kornea, göz bebeği
@@ -2595,7 +2595,7 @@ Yemeklik baklagil örnekleri: nohut, mercimek, fasulye, börülce
 Yön değiştirme eylemleri: sapmak, kıvrılmak, dönmek, geri dönmek
 
 Su alınabilen yerler: pınar, kuyu, çeşme, sarnıç
-İçli hamur yemekleri: mantı, hinkal, gözleme, ravioli
+İçli hamur yemekleri: mantı, hinkal, gözleme, çibörek
 Camdan yapılan eşyalar: vazo, kavanoz, akvaryum, pencere
 El ile bitenler: tel, sel, yel, bel
 
@@ -2620,7 +2620,7 @@ Resim yapma malzemeleri: pastel, sulu boya, guaj, füzen
 Nç ile bitenler: sevinç, kıvanç, gülünç, ödünç
 
 Orta kulakla ilgili yapılar: çekiç, örs, üzengi, östaki borusu
-Bahar şenliği etkinlikleri: uçurtma, oyun, konser, gösteri
+Bahar şenliği etkinlikleri: uçurtma uçurma, halk oyunu, konser, gösteri
 Emici temizlik ürünleri: havlu, sünger, kâğıt havlu, temizlik bezi
 At ile bitenler: saat, sanat, rahat, kanat
 
@@ -2641,7 +2641,7 @@ Sözlü müzik biçimleri: türkü, şarkı, ninni, ağıt
 
 Dört kenarı olanlar: kare, dikdörtgen, yamuk, paralelkenar
 Kuşların tipik davranışları: ötmek, tünemek, gagalamak, kanatlanmak
-Sokakta satılan tatlılar: lokma, pamuk şeker, halka tatlı, macun
+Sokakta satılan tatlılar: lokma, pamuk şeker, halka tatlısı, macun
 İm ile bitenler: kim, çim, kilim, dilim
 
 Çay işlemenin aşamaları: soldurma, kıvırma, oksidasyon, kurutma
@@ -2674,7 +2674,7 @@ Geleneksel üflemeli çalgılar: zurna, mey, kaval, sipsi
 Döşeme kaplama türleri: karo, parke, laminat, mozaik
 Yaklaşma bildiren fiiller: yanaşmak, yaklaşmak, sokulmak, yanına gelmek
 
-Yılın ilk ayları: Ocak, Şubat, Mart, Nisan
+Yılın ilk ayları: ocak, şubat, mart, nisan
 Beşi geçmeyen sayılar: sıfır, bir, üç, beş
 Eski yazı gereçleri: kamış kalem, hokka, divit, yazı levhası
 Sıra beklerken hissedilenler: sabırsızlık, sıkıntı, merak, gerginlik
@@ -2690,7 +2690,7 @@ Kâğıt tutturma araçları: zımba, ataş, dosya klipsi, raptiye
 Alın ile başlayanlar: alınlık, alıntı, alınmak, alıngan
 
 Türkiye'den yayla adları: Ayder, Anzer, Perşembe, Pokut
-Ağaçtan elde edilenler: kereste, odun, reçine, mantar kabuğu
+Ağaçtan elde edilenler: kereste, odun, reçine, mantar levha
 Plakçaların bazı parçaları: tabla, iğne, ton kolu, pikap kartuşu
 Art ile başlayanlar: artmak, artçı, artış, art arda
 
@@ -2700,18 +2700,18 @@ Sütle yapılan tatlılar: keşkül, kazandibi, tavukgöğsü, muhallebi
 Yukarı hareket eylemleri: yükselmek, tırmanmak, çıkmak, havalanmak
 
 Dört yaygın açı değeri: sıfır derece, otuz derece, altmış derece, doksan derece
-Mutfağın ısıya dayanıklı kapları: güveç, cam tepsi, fırın kabı, ramekin
+Isıya dayanıklı mutfak kapları: güveç, cam tepsi, fırın kabı, sufle kabı
 Plajda rastlanan eşyalar: şemsiye, şezlong, plaj havlusu, plaj çantası
 Ök ile bitenler: kök, çök, sök, dök
 
-Telleri parmakla çekilenler: gitar, ud, arp, lavta
+Telleri çekilerek çalınan çalgılar: gitar, ud, arp, lavta
 Kırmızı meyve örnekleri: çilek, kızılcık, frenk üzümü, ahududu
 Fileli top sporları: voleybol, tenis, masa tenisi, padel
 Uykulu olma hâlleri: dalgınlık, uyuşukluk, mahmurluk, sersemlik
 
 Karadeniz'de avlanan balıklar: hamsi, palamut, istavrit, mezgit
 Metal kesme araçları: demir makası, spiral, sac makası, boru kesici
-Rüzgârla yayılan tohumlar: karahindiba, akçaağaç, kavak, dişbudak
+Tohumları rüzgârla yayılan bitkiler: karahindiba, akçaağaç, kavak, dişbudak
 İlk hecesi gül: güllük, gülmek, güldan, gülüş
 
 Ahşap mutfak gereçleri: oklava, tahta kaşık, tuzluk, kesme tahtası
@@ -2735,7 +2735,7 @@ Kurutulmuş meyve çeşitleri: kuru erik, kuru kayısı, kuru dut, kuru incir
 Or ile bitenler: kor, mor, zor, spor
 
 Su üstünde yüzen taşıtlar: yelkenli, tekne, sal, kano
-Taş yontma gereçleri: murç, tokmak, keski, raspalar
+Taş yontma gereçleri: murç, tokmak, keski, raspa
 Dokuma kumaş desenleri: ekose, balıksırtı, çizgili, puantiyeli
 Dört heceli yansıma ikilemeleri: şakır şakır, takır tukur, fısır fısır, hışır hışır
 
@@ -2745,7 +2745,7 @@ Art arda ünlülüler: aile, şair, daire, saat
 Eğimli çatının parçaları: mahya, oluk, saçak, kiremit
 
 Hayvan ayağıyla ilgili yapılar: pençe, toynak, pati, tırnak
-Ses kaydı aşamaları: prova, kayıt, miks, mastering
+Ses kaydı ve prodüksiyon aşamaları: prova, kayıt, miksaj, son düzenleme
 Kahverengiye çalan renkler: toprak rengi, tarçın rengi, ceviz rengi, sütlü kahve
 Rak ile bitenler: yaprak, toprak, çırak, bayrak
 
@@ -2755,7 +2755,7 @@ Yola çizilen işaretler: yaya geçidi, yol çizgisi, yön oku, dur çizgisi
 Yumuşak doku sıfatları: ipeksi, pelüş, kadifemsi, pamuksu
 
 İçme suyu kapları: bardak, sürahi, matara, şişe
-İnsanın ses aralıkları: soprano, alto, tenor, bas
+İnsan sesi türleri: soprano, alto, tenor, bas
 Elektronik giriş birimleri: klavye, fare, mikrofon, tarayıcı
 İş ile bitenler: iş, diş, gidiş, fiş
 
@@ -2780,18 +2780,18 @@ Bahçelik süs bitkileri: ortanca, petunya, sardunya, camgüzeli
 Şaşkınlık ünlemi örnekleri: aa, vay, hayda, aman
 
 Atomun temel öğeleri: proton, nötron, elektron, çekirdek
-Geleneksel sokak tatları: halka tatlı, kestane, lokma, simit
+Geleneksel sokak lezzetleri: halka tatlısı, közde kestane, lokma, simit
 El fenerinin parçaları: pil, düğme, reflektör, gövde
 Urt ile bitenler: yurt, kurt, yoğurt, Bayburt
 
 Çıkarma işleminde geçenler: eksilen, çıkan, fark, eksi
 Kır kahvesindeki eşyalar: tabure, tavla, çay tepsisi, şekerlik
-Bisiklet tekerinin parçaları: lastik, jant, sibop, jant teli
+Bisiklet tekerinin parçaları: lastik, jant, supap, jant teli
 Ağa ile bitenler: ağa, bağa, dağa, sağa
 
 Eski çağların gereçleri: taş alet, kil kap, kemik iğne, hasır sepet
 Halk şiiri biçimleri: mani, koşma, semai, varsağı
-Karda kayan araçlar: kar kızağı, kayak, kar tahtası, kar tüpü
+Karda kayan araçlar: kar kızağı, kayak, kar tahtası, kar simidi
 Koni biçimli nesneler: külah, huni, trafik konisi, konik çadır
 
 Süt ürünü hazırlama: mayalama, süzme, çalkalama, olgunlaştırma
@@ -2817,7 +2817,7 @@ Asa ile bitenler: kasa, masa, yasa, asa
 Su döngüsünün süreçleri: terleme, buharlaşma, yağış, sızma
 Sahne kostümü malzemeleri: payet, tül, kadife, saten
 Zemine işaret koyanlar: tebeşir, renkli bant, çizgi boyası, işaret spreyi
-Sessizce ilerleme biçimleri: süzülmek, sokulmak, usulca yürümek, sessiz gitmek
+Sessizce ilerleme biçimleri: süzülmek, sokulmak, usulca yürümek, sinsice gitmek
 
 Mora çalan renkler: erguvan, leylak, eflatun, mürdüm
 Elle döndürülen aletler: tornavida, el matkabı, el mikseri, el değirmeni
@@ -2830,7 +2830,7 @@ Suda şişen gıdalar: nohut, pirinç, bulgur, kuru fasulye
 Giysideki kapama parçaları: düğme, çıtçıt, fermuar, kopça
 
 Duvara asılabilen ölçerler: saat, barometre, termometre, nemölçer
-Metal baskı teknikleri: asitle oyma, kuru kazı, gravür, mezzotint
+Metal plaka baskı teknikleri: asitle oyma, kuru kazı, akuatin, mezzotint
 Yağda kızaran hamurlar: sigara böreği, çibörek, pişi, lokma
 Iç ile bitenler: kırlangıç, kılıç, başlangıç, dalgıç
 
@@ -2850,13 +2850,13 @@ Renk veren çiçekler: safran, kadife çiçeği, ebegümeci, gelincik
 Uç ile biten sözcükler: uç, suç, avuç, pabuç
 
 Türkiye'deki büyük akarsular: Kızılırmak, Yeşilırmak, Sakarya, Gediz
-Boya kalemi türleri: pastel boya, mum boya, kuru boya, keçeli boya
+Boya kalemi türleri: pastel boya, mum boya, kuru boya, keçeli kalem
 Hareket edebilen oyuncaklar: topaç, yoyo, oyuncak tren, kurmalı araba
 Doku belirten sözcükler: yumuşak, pürüzlü, kaygan, tüylü
 
 Toprak türü örnekleri: killi, kumlu, tınlı, humuslu
 Türk halk müziği biçimleri: bozlak, uzun hava, türkü, deyiş
-Zeytinyağlı sebze yemekleri: yaprak sarma, imam bayıldı, taze fasulye, barbunya
+Zeytinyağlı sebze yemekleri: yaprak sarması, imambayıldı, enginar, barbunya
 Eğen ile bitenler: beğen, leğen, değen, eğen
 
 Doğal dokuma lifleri: keten, ipek, yün, pamuk
@@ -2882,7 +2882,7 @@ Em ile bitenler: nem, yem, dem, hem
 Temel tat örnekleri: ekşi, acı, tuzlu, umami
 Güneydoğu Anadolu'daki iller: Diyarbakır, Gaziantep, Adıyaman, Kilis
 Kapının metal parçaları: sürgü, kilit, kol, menteşe
-İlk hecesi kar: karga, kartal, karpuz, karınca
+İlk hecesi kar: karga, kartal, karpuz, karlı
 
 Dört kenarlı eşyalar: kitap, telefon, bilet, havlu
 Akustikle ilgili kavramlar: yankı, çınlama, yalıtım, soğurma
@@ -2909,7 +2909,7 @@ Kaşıkla yenebilen tatlılar: keşkül, sütlaç, muhallebi, dondurma
 Müzik prova gereçleri: mikrofon ayağı, amfi, nota sehpası, ses mikseri
 Ay ile bitenler: çay, yay, tay, ray
 
-Kukla oynatma türleri: el kuklası, parmak kuklası, ipli kukla, çubuklu kukla
+Kukla türleri: el kuklası, parmak kuklası, ipli kukla, çubuk kukla
 Dikiş kutusunda bulunanlar: yüksük, mezura, toplu iğne, iplik
 İsteksiz hâl adları: üşengeçlik, rehavet, miskinlik, hantallık
 Ayın yüzeyinde görülenler: krater, dağ, ova, yarık
@@ -2925,7 +2925,7 @@ Zeminde kullanılan taşlar: andezit, bazalt, granit, traverten
 Suyun hareket fiilleri: akmak, damlamak, sızmak, çağlamak
 
 Stadyumda görülenler: tribün, saha, skor tabelası, bilet gişesi
-Eski yazılı kayıt biçimleri: taş yazıt, papirüs tomarı, kil tablet, parşömen
+Eski yazı yüzeyleri: taş yazıt, papirüs tomarı, kil tablet, parşömen
 Maydanozgillere ait otlar: dereotu, kişniş, maydanoz, rezene
 Imcı ile bitenler: yapımcı, yayımcı, bakımcı, takımcı
 
@@ -2936,7 +2936,7 @@ Dil ile başlayanlar: dilim, dilbilim, dilenci, dilek
 
 Suyu geçirmeyen malzemeler: lastik, mumlu bez, vinil, plastik
 Bahçenin yapısal öğeleri: çardak, duvar, çit, taş yol
-İple bağlanabilen şekiller: fiyonk, ilmek, düğüm, halka
+İple yapılabilen biçimler: fiyonk, ilmek, düğüm, halka
 Ev ile başlayanlar: evli, evsiz, evcil, evrak
 
 Işık yayan kaynaklar: Güneş, ampul, mum, ateş böceği
@@ -2946,11 +2946,11 @@ En ile bitenler: sen, ben, ten, tren
 
 Toprakta yaşayan hayvanlar: köstebek, kör fare, karınca, solucan
 Tuzlu fırın ürünleri: galeta, kraker, simit, tuzlu kurabiye
-Orkestranın yaptığı çalışmalar: akort, prova, deşifre, dinleti
+Orkestra hazırlıkları: akort, prova, deşifre, ses kontrolü
 Yavaş ilerleme biçimleri: ağır yürümek, tıpış tıpış, ağır aksak, adım adım
 
 Mutfaktaki pişiriciler: ocak, fırın, ızgara, tost makinesi
-Ebru sanatının gereçleri: kitre, tekne, öd, biz
+Ebru sanatının gereç ve malzemeleri: kitre, ebru teknesi, öd, biz
 Küçük toplu oyunlar: masa tenisi, golf, squash, bilardo
 Es ile biten sözcükler: fes, pes, stres, ekspres
 
@@ -2976,7 +2976,7 @@ Bir araya gelme: toplanmak, kümelenmek, birikmek, yığılmak
 
 Pirinçle hazırlanan yemekler: sütlaç, yaprak sarma, zerde, pilav
 Yerinde yapılan hareketler: esnemek, gerinmek, eğilmek, doğrulmak
-Dolmakalem gövde parçaları: kapak, uç, hazne, tutma yeri
+Dolma kalemin parçaları: kapak, uç, hazne, tutma yeri
 Ot ile bitenler: ot, not, kot, bot
 
 Zeybek giysisi öğeleri: cepken, şalvar, kuşak, çizme
@@ -3034,9 +3034,9 @@ Baharat olarak tohumlar: hardal, kimyon, rezene, kişniş
 Ayakkabı bakım eşyaları: ayakkabı mumu, cila fırçası, çekecek, kalıp
 İlk hecesi kıl: kılçık, kıldan, kılmak, kılcal
 
-İri deniz memelileri: balina, mors, fok, denizineği
+İri deniz memelileri: balina, mors, fok, deniz aslanı
 Tuşlu eski araçlar: daktilo, tuşlu telefon, hesap makinesi, yazar kasa
-Geleneksel pişirme ocakları: tandır, taş fırın, odun fırını, kuzine
+Geleneksel pişirme araçları: tandır, taş fırın, mangal, kuzine
 Elik ile bitenler: çelik, delik, üyelik, senelik
 
 Toprağı koruma yöntemleri: teraslama, malçlama, ağaçlandırma, ekim nöbeti
@@ -3084,7 +3084,7 @@ Gündelik takılar: küpe, kolye, bileklik, alyans
 Dilimlenerek sunulan tatlar: kek, börek, karpuz, peynir
 Un ile başlayanlar: unluk, unsuz, uncu, unutkan
 
-Bitkilerde eşeysiz çoğalma yolları: çelik, aşı, daldırma, ayırma
+Bitkilerde eşeysiz çoğaltma yolları: çelikleme, aşılama, daldırma, ayırma
 Kâğıt asma gereçleri: mıknatıs, raptiye, mandal, askı klipsi
 Burukluğu çağrıştıran duygular: hüzün, özlem, keder, melankoli
 Sür ile başlayanlar: sürgün, sürme, sürdürmek, sürmek
@@ -3097,7 +3097,7 @@ Kemençe ile çalınabilenler: horon havası, türkü, ezgi, oyun havası
 İnşaat harcı malzemeleri: kireç, kum, su, çimento
 Dış giyim örnekleri: yelek, hırka, mont, ceket
 Tahta oyuncak örnekleri: blok, topaç, yapboz, kukla
-Örgüde ölçülenler: sıra, ilmek, en, boy
+Örgüde sayılanlar ve ölçülenler: sıra sayısı, ilmek sayısı, en, boy
 
 Fosilde korunabilen yapılar: yaprak izi, kabuk izi, diş, kemik
 Kahvaltı sunum gereçleri: yumurtalık, reçellik, peynir bıçağı, ekmek sepeti
@@ -3112,7 +3112,7 @@ Kaş ile başlayanlar: kaşık, kaşmir, kaşar, kaşımak
 Bakırdan yapılabilen kaplar: cezve, sahan, güğüm, tas
 İnsan bedeninin çıkardığı sesler: hapşırık, öksürük, hıçkırık, horultu
 Denklemin bazı öğeleri: bilinmeyen, katsayı, sabit terim, eşitlik
-Geometrik çokgen köşeleri: üç köşe, dört köşe, beş köşe, altı köşe
+Köşe sayısıyla tanımlanan çokgenler: üçgen, dörtgen, beşgen, altıgen
 
 Elektriği iyi ileten metaller: bakır, gümüş, altın, alüminyum
 Orman patikasında rastlananlar: kozalak, kuru dal, çürük kütük, ağaç kökü
@@ -3126,8 +3126,8 @@ On ile başlayanlar: onay, onarım, onur, ondalık
 
 Türkiye'nin volkanik dağları: Erciyes, Hasan Dağı, Nemrut, Tendürek
 Sanat eserini taşıyanlar: kaide, şövale, askı teli, çerçeve
-Kuş tüyü doldurulanlar: yastık, yorgan, mont, uyku tulumu
-Güm diye başlayanlar: gümüş, gümrük, gümbürtü, gümlemek
+Kuş tüyüyle doldurulabilenler: yastık, yorgan, mont, uyku tulumu
+Güm ile başlayanlar: gümüş, gümrük, gümbürtü, gümlemek
 
 Müzikte duraklama işaretleri: birlik sus, ikilik sus, dörtlük sus, sekizlik sus
 Tohumla yetişen çiçekler: kadife çiçeği, petunya, aslanağzı, zinya
@@ -3154,7 +3154,7 @@ Islanınca kayganlaşabilenler: fayans, mermer, parke, cilalı taş
 Beğeni bildiren sözler: şahane, harika, nefis, enfes
 İt ile başlayanlar: itiraz, itibar, itmek, iteklemek
 
-Güneybatıdan körfez adları: Gökova, Hisarönü, Fethiye, Güllük
+Güneybatı Anadolu'daki körfezler: Gökova, Hisarönü, Fethiye, Güllük
 Giyimde doğal dokular: süet, keten, ipek, yün
 Kuklayı oynatan öğeler: parmak, el, ip, çubuk
 Ses tınısı sıfatları: tok, ince, boğuk, parlak
@@ -3176,7 +3176,7 @@ Raz ile bitenler: kiraz, poyraz, biraz, çapraz
 
 Mor çiçek açabilenler: lavanta, menekşe, çiğdem, sümbül
 Deri işleme gereçleri: biz, deri bıçağı, zımba, delgeç
-Ses kaydı saklananlar: kaset, plak, disk, bellek
+Ses kaydı saklanabilen ortamlar: kaset, plak, optik disk, bellek kartı
 Ayna önünde yapılanlar: taranmak, giyinmek, tıraş olmak, makyaj yapmak
 
 Mağara damlataşı biçimleri: sarkıt, dikit, sütun, perde
@@ -3185,7 +3185,7 @@ Düğünlerde oynananlar: halay, çiftetelli, horon, zeybek
 Bir basamaklı çift sayılar: sıfır, iki, dört, altı
 
 Gece görülen ışıklar: ay ışığı, yıldız ışığı, sokak lambası, vitrin ışığı
-Süt işleme ürünleri: pıhtı, peynir altı, krema, tereyağı
+Süt işleme ürünleri: yoğurt, süt pıhtısı, krema, tereyağı
 Giyside dikiş ayrıntıları: ilik, pens, etek ucu, paça
 Kara ile başlayanlar: karabatak, karabiber, karadut, karalahana
 
@@ -3388,14 +3388,14 @@ Yokuşun başındaki / dut ağacının gölgesi / kaldırımın yarısını kapl
 Uzun süredir aradığım / çizgili defter geçen hafta / kitaplığın arkasından çıktı.
 Pazardan aldığımız / yeşil eriklerin çekirdeklerini / bahçenin bir köşesine gömdük.
 Göl kenarındaki / yürüyüş yolunun sonuna / yeni bir çeşme yapılmış.
-Yağmurdan sonra oluşan / küçük su birikintisinin / üstünde gökyüzü görünüyordu.
+Yağmurdan sonra oluşan / küçük su birikintisinin / yüzeyine gökyüzü yansıyordu.
 Dolabın en üst / rafındaki yün battaniyeyi / yıkamak için indirdim.
 Komşunun balkonundan / sarkan domates dalları / bizim pencereye kadar uzandı.
 Kış boyunca biriktirdiğim kumaşlarla / bu hafta / evde / iki yastık kılıfı diktim. || Kış boyunca biriktirdiğim kumaşlarla / evde / bu hafta / iki yastık kılıfı diktim.
 Güvercinlerin konduğu / çatının kiremitleri / güneşte kızıl görünüyordu.
 Sabahın erken / saatlerinde yağan yağmur / öğleye doğru dindi.
 Eski fotoğrafların arasından / çıkan kartpostalın ön yüzünde / küçük bir deniz feneri vardı.
-Saksının altında kalan / yuvarlak ıslak izi / bir bezle sildim.
+Saksının altında kalan / yuvarlak su izini / bir bezle sildim.
 Tezgâhın arkasında duran / cam şişenin kapağı / yere düşüp yuvarlandı.
 Sokağın en dar / yerinde karşılaşan iki / bisikletli birbirine yol verdi.
 Çekmecenin arkasına sıkışan / zarfı cetvelin ucuyla / kendime doğru çektim.
@@ -3407,7 +3407,7 @@ Salondaki büyük / masanın ayaklarından biri / ötekilerden biraz kısa.
 Bahçenin duvarına dayadığımız / tahta merdivenin en üst / basamağı gevşemiş.
 Sabah bindiğim otobüsün / arka camına bir / yaprak yapışmıştı.
 Uzaktan küçük görünen / tepenin yamacında / geniş bir çayır var.
-Her hafta uğradığım / manavın önüne bugün / koca bir balkabağı koymuşlar.
+Her hafta uğradığım / manavın önüne bugün / koca bir bal kabağı koymuşlar.
 Akşamüstü açan / sarı çiçeklerin taç yaprakları / gece serinliğinde kapandı.
 Kumaşın kıvrımına takılan / iğnenin ucunu ancak / ışığa tutunca gördüm.
 Köşedeki saha boşalınca / boyası silinmiş / çizgileri yeniden boyadılar.
@@ -3417,12 +3417,12 @@ Sergide en çok / ilgimi çeken resimde / mor bir şemsiye vardı.
 Mutfak masasının üstünde / unuttuğum alışveriş listesi / defterin arasına kaymış.
 Pazar çantasından çıkan / maydanoz demetini su dolu / bir bardağa koydum.
 Dün akşam üzerimize / örttüğümüz ince battaniye / sabaha karşı yetmedi.
-Ev sahibinin kapıya / bıraktığı yeni paspas / eşiğe tam oturdu.
+Ev sahibinin kapının önüne / bıraktığı yeni paspas / tam eşik genişliğindeydi.
 Taş köprünün altından / akan derenin sesi / yoldan bile duyuluyordu.
 Pencereye vuran / dalların sesiyle / güneş doğmadan uyandım.
 Yağmura yakalanınca / sığındığımız sundurmanın saçağından / kaldırıma su damlıyordu.
 Vapurdan inerken / önümde yürüyen kadının / atkısı yere düştü.
-Yeni aldığım suluboya / kutusunun içinden / ince uçlu bir fırça çıktı.
+Yeni aldığım sulu boya / kutusunun içinden / ince uçlu bir fırça çıktı.
 Çamaşır ipinin ucundaki / mandal kuvvetli rüzgârda / bahçenin öbür ucuna uçtu.
 Dağ yolunun ilk / virajında duran tabelanın / yazısı neredeyse silinmiş.
 Balkonun demirlerine / tırmanan sarmaşığın ilk / yaprakları bu hafta çıktı.
@@ -3452,7 +3452,7 @@ Mahalleye yeni gelen / kitapçı kasanın yanına / bir okuma köşesi hazırlam
 Komşunun verdiği / ayvaların bir kısmını / reçel yapmak için ayırdım.
 Gece boyunca açık / kalan koridor ışığını / sabah evden çıkarken söndürdüm.
 Servis tabağının kenarına / dizdiğim salatalık dilimleri / sofraya renk kattı.
-Kısa sürede toplanan / bulutların arasından / ince bir güneş ışığı sızdı.
+Kısa sürede toplanan / bulutların arasından / ince bir ışık huzmesi sızdı.
 Parkın tenha köşesindeki / bankta otururken / yaprakların hışırtısını dinledim.
 Bahçede bulduğumuz düz taşları / öğleden sonra / yolun kenarına / dizdik. || Bahçede bulduğumuz düz taşları / yolun kenarına / öğleden sonra / dizdik.
 Otobüs durağının camındaki / afişin alt köşesi / yağmurda kıvrılmış.
@@ -3469,7 +3469,7 @@ Masanın bir kenarına / iliştirdiğim notu / kutuyu kaldırınca gördü.
 Sabah servisine yetişmek / için yan sokağın / sonuna kadar koştuk.
 Yıkayıp astığımız / perdelerin beyazı / güneşte daha da belirginleşti.
 Karton kutunun dibinde / biriken renkli kalemleri / uçlarına göre ayırdım.
-Yeni yaptığım / limonatanın sürahisini / buzdolabının alt rafına koydum.
+Yeni yaptığım limonatayı / cam sürahiye doldurup / buzdolabının alt rafına koydum.
 Çatıdan inen yağmur / borusunun ağzına / kuru bir dal sıkışmış.
 Kasabanın pazar yerine / çıkan kısa yol / iki bahçenin arasından geçiyor.
 Yün atkının ucundaki / söküğü evde bulduğum / mavi iple diktim.
@@ -3491,7 +3491,7 @@ Yemeği taşımak için / kullandığımız derin kabın / kapağı diğer çekm
 Grafit uçla yazı yazmaya yarayan kalem | kurşun kalem | kurşunkalem, kurşun kalm, kurşum kalem
 İç çamaşırı ve giysi yıkamakta kullanılan ürün | deterjan | detarjan, deterjen, detarjen
 Çatal ve kaşıkların yanında kullanılan kesme aracı | bıçak | bıcak, biçak, bıçah
-Saçları cilt hizasına kadar kısaltan işlem | tıraş | traş, tıras, tiraş
+Saç veya sakalı kesip düzeltme işi | tıraş | traş, tıras, tiraş
 Kalemin ucunu açan alet | kalemtıraş | kalemtraş, kalem tıraş, kalem traş
 Bir kişinin gelir ve gider planı | bütçe | büçe, bütce, büdçe
 Yol boyunca yerleşimleri gösteren çizim | harita | haritta, harıta, harite
@@ -3501,12 +3501,12 @@ Konuşan kişiden uzakta gösterilen yer | orada | orda, ora da, o rada
 Durmadan ve aralıksız anlamına gelen söz | sürekli | süreklli, surekli, süreklı
 Bir eserin basılı ya da dijital örneği | nüsha | nusha, nüşa, nüsğa
 Banka işlemlerinde kimlik doğrulamaya yarayan gizli sayı ya da söz | şifre | sifre, şifire, şifere
-Daha önce sözü edilen yer | şurada | şurda, şu rada, şura da
+Şu noktada, şu yerde anlamındaki söz | şurada | şurda, şu rada, şura da
 Küçük çocukların oynadığı nesnelerin genel adı | oyuncak | oyunçak, oyuncağ, oynucak
 Ayakkabının üstünde bağlanan ip | bağcık | bağçık, bagcık, baacık
 Birdenbire çıkan ve kısa süren şiddetli yağmur | sağanak | sağnak, saganak, sağğanak
 Yağıştan sonra görülebilen renkli gök yayı | gökkuşağı | gök kuşağı, gökkuşagı, göküşağı
-Dünyanın çevresini ya da bir konuyu topluca gösteren haritalar kitabı | atlas | attlas, atlass, atlaş
+Dünyanın tamamını, bir bölgesini ya da belli bir konuyu haritalarla gösteren kitap | atlas | attlas, atlass, atlaş
 Rüzgârın savurduğu karla görüşü azaltan hava olayı | tipi | tipı, tippi, tipii
 Küçük çocukların süt içtiği emzikli şişe | biberon | bibiron, biberonn, bibberon
 Tahinden de yararlanılarak hazırlanan nohut ezmesi | humus | hummus, hümus, humuss
@@ -3521,7 +3521,7 @@ Bitkinin toprak yüzüne yeni çıkan körpe kısmı | filiz | fıliz, fliiz, fi
 Gece yüzeylerde oluşan ince buz kristalleri | kırağı | kıragı, kıraığ, kıraği
 Bir akarsuyun yüksekten döküldüğü yer | şelale | selale, şellale, şelâlle
 Bütün nesneleri ya da konuları kapsayan ifade | her şey | herşey, hersey, her şeyy
-Gök gürültüsüyle birlikte görülen ışık | şimşek | şimsek, şimşeh, simşek
+Atmosferdeki elektrik boşalmasının oluşturduğu parlak ışık | şimşek | şimsek, şimşeh, simşek
 Canlıların yaşadığı doğal çevre | habitat | habidat, habittat, habıtat
 Yoldan geçmeyi sağlayan kemerli ya da düz yapı | köprü | köpru, körpü, koprü
 Şu anda gerçekleşen anı belirtmek için kullanılan söz | şu an | şuan, suan, şuann
@@ -3533,14 +3533,14 @@ Ritim tutmaya yarayan düzenli vuruş cihazı | metronom | metranom, metronomm, 
 Birlikte çalan çalgıcılardan oluşan müzik topluluğu | orkestra | orkesıtra, orkestıra, orkesta
 Kumaş ve iplikle ilgili üretim alanı | tekstil | tekistil, textil, tekstill
 Bir durumun nedenini veya nasıl olduğunu anlatan ifade | açıklama | açıklamma, acıklama, açklama
-Bir şeyi hesaba katmadan öyle bile olsa anlamındaki söz | rağmen | ramen, ragmen, rahmen
+Bir engel ya da karşıt durum olsa da bir şeyin gerçekleştiğini bildiren söz | rağmen | ramen, ragmen, rahmen
 Bir durum ilk kez gerçekleştiğinde kullanılan söz | ilk defa | ilkdefa, ilk deffa, ilik defa
 Bir toplantıda konuşulacak konuların bütünü | gündem | gundem, gümdem, günndem
 Yazının başında içeriği tanıtan ad | başlık | baslık, başlik, başşlık
 Yavaş ve düzenli biçimde anlamına gelen söz | adım adım | adımadım, adım-adım, adim adim
 Konuşurken fark edilen yöresel ya da yabancı söyleyiş | aksan | aksann, akzan, akssan
 Gözlük camının oturduğu bölüm | çerçeve | çerçewe, çerçive, cerçeve
-Yazıda konuşmaların aktarıldığı işaret | tırnak | tirnak, tırnag, tırrnak
+Doğrudan aktarılan sözün başına ve sonuna konan noktalama işareti | tırnak işareti | tirnak işareti, tırnakişareti, tırrnak işareti
 Bir mektubun konduğu kâğıt kılıf | zarf | zarff, zarrf, zaarf
 Belirli bir tarihte yapılacak işin not edildiği defter | ajanda | acanda, ajaanda, ajjanda
 Genellikle duvara asılan büyük duyuru kâğıdı | afiş | afis, affiş, afişş
@@ -3550,7 +3550,7 @@ Vagonları çeken demir yolu taşıtı | lokomotif | lokomativ, lokomotıf, loko
 Rüzgârı tutup tekneyi ilerleten geniş bez | yelken | yelkenn, yelgen, yellken
 İnsanların yüzmek için gittiği kumluk kıyı | plaj | pilaj, pılaj, pllaj
 Birini doğum günü ya da başka etkinliğe çağıran yazı | davetiye | daveetiye, davetye, davettiye
-Kışı evinde geçirmek için biriktirilen yiyecek | erzak | ersak, errzak, erzakk
+Gerektiğinde kullanılmak üzere biriktirilen yiyecek | erzak | ersak, errzak, erzakk
 Yemeğe koku ve tat vermek için kullanılan yeşil yapraklı bitki | maydanoz | maydonoz, maydanos, maydenoz
 Sert kabuğunun içinde iki loplu içi olan yemiş | ceviz | cevız, cevis, cevizz
 Bir kimsenin duyduğu derin ilgi | merak | merakk, meerak, meirak
@@ -3595,7 +3595,7 @@ Bir toplantının nerede ve ne zaman olacağını bildiren kısa yazı | duyuru 
 Eksik veya yanlış olanı yeniden doğru duruma getirme | düzeltme | duzeltme, düzeltmme, düzelttme
 Zarar görmüş bir şeyi yeniden kullanılabilir duruma getirme | onarım | onarim, onarrım, onaarım
 Gaz hâlindeki bir maddenin sıvıya dönüşmesi | yoğuşma | yoğunşma, yoguşma, yoğuşmma
-Bir işi yapmadığı için duyduğu üzüntü | pişmanlık | pişmanlik, pişmannlık, pismanlık
+Yaptığı veya yapmadığı bir şeyden dolayı kişinin duyduğu üzüntü | pişmanlık | pişmanlik, pişmannlık, pismanlık
 Bir işi özenle ve dikkatle yapma niteliği | titizlik | tittizlik, titzilik, titizllik
 ''',
   'sprint': r'''

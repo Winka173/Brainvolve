@@ -22,7 +22,7 @@ Instrumento para observar objetos muito distantes no céu | telescópio | telesc
 Aparelho que mede a temperatura | termômetro | termometro, termômentro, térmometro
 Instrumento que mede intervalos de tempo com precisão | cronômetro | cronometro, cronómentro, crônometro
 Instrumento que indica a direção do norte magnético | bússola | bussola, búçola, bussóla
-Aparelho usado para aumentar a intensidade da voz | microfone | micrófone, microfoni, micofone
+Aparelho que capta a voz e a transforma em sinal elétrico | microfone | micrófone, microfoni, micofone
 Aparelho que movimenta o ar para refrescar um ambiente | ventilador | ventillador, ventelador, vetilador
 Ato de tirar o gelo acumulado no congelador | descongelamento | desconjelamento, descomgelamento, descongelamemto
 Recipiente onde se põe água para ferver | chaleira | xaleira, chalera, chaleíra
@@ -37,7 +37,7 @@ Peça que sustenta a porta e permite que ela gire | dobradiça | dobradissa, dob
 Peça pela qual se abre uma porta com a mão | maçaneta | massaneta, mazaneta, macaneta
 Peça para trancar uma porta com chave | fechadura | fexadura, fechaddura, feixadura
 Componente que abre ou fecha o circuito de uma lâmpada | interruptor | interuptor, enteruptor, interruputor
-Ato de religar o contato entre aparelhos | reconexão | reconecsão, reconeção, reconessão
+Ato de voltar a estabelecer uma conexão | reconexão | reconecsão, reconeção, reconessão
 Peça da pia pela qual sai água | torneira | tornêra, tornera, torneíra
 Passagem feita para os trens circularem | ferrovia | ferovia, ferro via, ferrovía
 Veículo coletivo que circula pela rua e faz paradas | ônibus | onibus, ônibuz, ónibus
@@ -50,10 +50,10 @@ Passagem coberta por terra ou rocha | túnel | tunel, tunél, tunélh
 Barra que serve de apoio para as mãos ao subir uma escada | corrimão | corimão, corrimâo, corrinmão
 Pequeno degrau ou faixa na base de uma porta | soleira | solêra, solleira, soleíra
 Instalação onde se guardam e emprestam livros | biblioteca | bibioteca, bibloteca, bibliotéca
-Profissão de quem instala e conserta vidros | vidraceiro | vidrasseiro, vidrasseyro, vidraseiro
+Profissional que instala e substitui vidros | vidraceiro | vidrasseiro, vidrasseyro, vidraseiro
 Profissional que prepara pães | padeiro | padêro, padero, padeíro
-Profissão de quem conserta e faz chaves | chaveiro | xaveiro, chaverio, chavero
-Profissão de quem trabalha com instalações elétricas | eletricista | eletrissista, eletrisista, eletrecista
+Profissional que faz cópias de chaves e conserta fechaduras | chaveiro | xaveiro, chaverio, chavero
+Profissional que trabalha com instalações elétricas | eletricista | eletrissista, eletrisista, eletrecista
 Lugar em que se guardam alimentos e utensílios | despensa | dispensa, despença, despenssa
 Móvel em que se guardam roupas dobradas ou em cabides | guarda-roupa | guardaroupa, guarda roupa, guada-roupa
 Espaço aberto e coberto junto à frente de uma casa | varanda | varamda, barranda, varânda
@@ -83,10 +83,10 @@ Parte de trás do pé | calcanhar | caucanhar, calcanar, calcanharr
 Pequeno conjunto de fios de cabelo separado do restante | mecha | mexa, mêcha, metcha
 Aparelho que seca o cabelo com ar quente | secador | seccador, sescador, secadôr
 Ato de pôr as coisas em ordem | arrumação | arumação, arrumassão, arrumasão
-Aquilo que deve ser cumprido a tempo | compromisso | comprimisso, compromiço, compromizo
+Obrigação que uma pessoa assume | compromisso | comprimisso, compromiço, compromizo
 Ato de marcar uma atividade para depois | adiamento | adeamento, adiammento, adyamento
 Registro dos dias e meses de um ano | calendário | calendario, caléndario, calemdário
-Ato de comparecer ao local combinado | presença | presensa, prezensa, prezença
+Condição de quem compareceu a uma aula ou reunião | presença | presensa, prezensa, prezença
 Qualidade de chegar na hora combinada | pontualidade | pontuallidade, pontualidáde, pontualídade
 Conjunto de tarefas que se repetem no dia a dia | rotina | rutina, rrotina, rotína
 Espaço de tempo entre duas atividades | intervalo | interválo, intervalho, entervalo
@@ -108,8 +108,8 @@ Possibilidade que se pode escolher em lugar de outra | alternativa | alternatív
 Colaboração com outra pessoa para alcançar um objetivo comum | parceria | parseria, parseira, parcería
 Encontro em que várias pessoas discutem um assunto | reunião | reuniâo, reuniao, rreunião
 Inseto que passa pela forma de lagarta antes de desenvolver asas geralmente coloridas | borboleta | borbolheta, borbuleta, borboletta
-algo muito importante e preciso | necessário | nescessário, necesário, nessessário
-receber de alguém | receber | recever, resseber, receeber
+aquilo que faz falta ou precisa ser feito | necessário | nescessário, necesário, nessessário
+passar a ter algo que outra pessoa enviou ou entregou | receber | recever, resseber, receeber
 lugar onde se mora | endereço | enderesso, endereso, enderêço
 sumir de vista | desaparecer | dezaparecer, desaparesser, dessaparecer
 parte de cima da casa | telhado | telhádo, telado, telhadu
@@ -129,12 +129,12 @@ peça para cobrir os pés | sapato | çapato, sapatu, zapato
 grande quantidade de água salgada | oceano | ociano, osseano, oceâno
 objeto para escrever | caneta | caneeta, canetta, kaneta
 aparelho para falar à distância | telefone | telefoni, telephone, telefône
-muito feliz | alegria | alegrïa, alegría, alegrea
+sentimento de contentamento | alegria | alegrïa, alegría, alegrea
 fruta amarela e comprida | banana | bananna, bannana, banâna
 lugar com muitas árvores | floresta | froresta, florestta, florêsta
 pessoa que mora ao lado | vizinho | visinho, vizinhu, vezinho
 número que vem depois de dez | onze | onse, honze, ônze
-parte do rosto para cheirar | nariz | naris, narís, naríz
-sentimento de falta de alguém | saudade | saudadi, sodade, saudáde
+parte do rosto onde ficam as narinas | nariz | naris, narís, naríz
+sentimento que surge quando sentimos falta de alguém | saudade | saudadi, sauddade, saudáde
 peixe muito grande | tubarão | tubarao, tuburão, tubarãu
 mês das festas juninas | junho | junhu, jùnho, junio

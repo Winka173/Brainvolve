@@ -41,7 +41,7 @@ hamsi : balık :: martı : ? | kuş | sürüngen, böcek, memeli
 kertenkele : sürüngen :: yarasa : ? | memeli | balık, böcek, kuş
 altın : metal :: pamuk : ? | lif | kayaç, alaşım, sıvı
 keman : telli çalgı :: klarnet : ? | üflemeli çalgı | vurmalı çalgı, tuşlu çalgı, yaylı çalgı
-piyano : tuş :: akordeon : ? | körük | baget, pena, arşe
+gitar : tel :: akordeon : ? | körük | baget, pena, arşe
 klasik kemençe : yay :: ud : ? | mızrap | tokmak, baget, körük
 ressam : fırça :: terzi : ? | iğne | kepçe, çapa, dürbün
 marangoz : rende :: bahçıvan : ? | tırmık | stetoskop, tef, pergel

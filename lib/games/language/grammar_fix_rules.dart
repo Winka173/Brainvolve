@@ -53,7 +53,7 @@ final class GrammarFixDeck {
   }
 
   static const gameId = 'LAN12';
-  static const generatorVersion = 4;
+  static const generatorVersion = 5;
   static const maxSeed = SeededRandom.maxSeed;
 
   final int seed;

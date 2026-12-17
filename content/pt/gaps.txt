@@ -86,12 +86,12 @@ Ela ralou a cenoura até obter tiras bem ___. | finas | líquidas, esféricas, m
 Quando a garrafa caiu a rolha saiu e a água ___. | derramou | brotou, endureceu, enferrujou
 A costura ficou torta porque o tecido ___ de lado sob a agulha. | escorregou | cochilou, miou, germinou
 Depois de cada uso o jardineiro enrola a ___ para evitar dobras. | mangueira | pá, enxada, tesoura
-Peguei a pá para recolher as ___ que se soltaram quando cortei o pão. | migalhas | etiquetas, frutas, sementes
+Peguei a pá de lixo para recolher as ___ que caíram no chão quando cortei o pão. | migalhas | etiquetas, frutas, sementes
 As folhas secas ___ sob os pés enquanto eu andava. | estalavam | descongelavam, amadureciam, floresciam
 O toque do sinal avisou que o intervalo havia ___. | terminado | miado, descascado, espirrado
 O balão estourou e os pedacinhos de ___ caíram no chão. | borracha | vidro, granito, louça
 A pintura da placa descascou e ficou difícil ___ o nome da rua. | ler | regar, pesar, dobrar
-A lasanha dourou por cima mas o centro ainda estava ___ e precisou de mais tempo no forno. | frio | tostado, queimado, torrado
+A lasanha dourou por cima, mas o centro ainda estava ___ e precisou de mais tempo no forno. | frio | tostado, queimado, torrado
 O balde se soltou da corda e foi parar no fundo do ___. | poço | armário, vaso, envelope
 A gaveta só fechou quando retirei o lápis que estava ___. | atravessado | molhado, pintado, numerado
 A escova de dentes ficou velha e perdeu várias ___. | cerdas | escamas, pétalas, penas
@@ -101,12 +101,12 @@ O ruído do motor sumiu quando o motorista girou a chave e ___ o carro. | deslig
 Em vez de abrir para fora a porta corre para o lado sobre um ___. | trilho | tapete, batente, espelho
 Antes de guardar a sacola apoiei os itens mais pesados no fundo para que ficassem por ___ dos mais frágeis. | baixo | cima, dentro, trás
 A fita ficou presa no papel porque o lado ___ estava virado para baixo. | adesivo | colorido, brilhante, numerado
-A água gelada embaçou o lado de fora do ___ transparente. | copo | guardanapo, garfo, prato
+A água gelada embaçou o lado de fora do ___ transparente. | copo | guardanapo, garfo, pegador
 Ao levantar a caixa pela primeira vez percebi que ela pesava mais do que eu ___. | imaginava | mastigava, costurava, pendurava
 A planta ficou com as folhas caídas porque passou vários dias sem receber ___. | água | verniz, farinha, tinta
 O pão de ontem recuperou a crocância depois de alguns minutos no ___ quente. | forno | congelador, armário, escorredor
 A câmera ficou apoiada no tripé para a imagem não ___. | tremer | derreter, enferrujar, fermentar
-Depois do banho ela pendurou a ___ aberta para secar. | toalha | escova, sabonete, torneira
+Depois do banho ela estendeu a ___ no varal para secar. | toalha | escova, sabonete, torneira
 A caixa de som ficou muda quando o cabo se soltou da ___. | entrada | moldura, prateleira, etiqueta
 Coloquei o leite de volta na ___ para mantê-lo gelado. | geladeira | estante, gaveta, mochila
 Ela vestiu um ___ quente porque estava frio. | casaco | chinelo, colher, escada
@@ -114,7 +114,7 @@ Precisamos de uma ___ para cortar o papel. | tesoura | panela, almofada, chaleir
 O bebê está cansado e vai ___. | dormir | nadar, dirigir, cozinhar
 Ele abriu o ___ para se proteger da chuva. | guarda-chuva | sofá, caderno, forno
 Por favor, apague a ___ quando sair do quarto. | luz | chuva, mesa, lição
-Escovamos os ___ antes de dormir. | dentes | sapatos, pratos, livros
+Escovamos os ___ antes de dormir para evitar cáries. | dentes | sapatos, pratos, livros
 O ___ latiu para o carteiro. | cachorro | abajur, rio, céu
 Preciso da ___ para abrir a porta. | chave | colher, almofada, cenoura
 Ela bebeu um copo de ___ depois de correr. | água | areia, papel, lã
@@ -125,11 +125,11 @@ Eu uso ___ para enxergar o quadro. | óculos | luvas, botas, brincos
 O sorvete derreteu no ___ forte. | sol | gelo, frio, inverno
 O ___ canta na árvore. | passarinho | tijolo, garrafa, balde
 O ônibus parou no ___. | ponto | rio, céu, teto
-A professora escreveu no ___. | quadro | teto, chão, prato
+A professora escreveu no ___ para que a turma copiasse a lição. | quadro | teto, armário, prato
 Lavamos as mãos com água e ___. | sabão | açúcar, farinha, areia
 O avião pousou no ___. | aeroporto | mercado, jardim, banheiro
 Meu irmão joga ___ no parque. | futebol | panela, cama, livro
-A ___ está cheia de estrelas hoje. | noite | sopa, mala, cadeira
+A ___ está estrelada hoje. | noite | sopa, mala, cadeira
 Plantamos sementes no ___. | jardim | armário, fogão, carro
 O ___ apagou o incêndio. | bombeiro | padeiro, pintor, cantor
 Coloquei a carta no ___. | envelope | forno, sapato, prato

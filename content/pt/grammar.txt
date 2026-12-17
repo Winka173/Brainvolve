@@ -15,8 +15,8 @@ Eu e minha irmã pegou o primeiro ônibus. | Eu e minha irmã pegamos o primeiro
 A poltrona e a estante estava perto da porta. | A poltrona e a estante estavam perto da porta. | A poltrona e a estante estávamos perto da porta., A poltrona e a estante estavas perto da porta., A poltrona e a estante estáveis perto da porta.
 O cheiro das flores invadiram a sala. | O cheiro das flores invadiu a sala. | O cheiro das flores invadiste a sala., O cheiro das flores invadi a sala., O cheiro das flores invadimos a sala.
 O carteiro e a síndica conversava na portaria. | O carteiro e a síndica conversavam na portaria. | O carteiro e a síndica conversávamos na portaria., O carteiro e a síndica conversavas na portaria., O carteiro e a síndica conversáveis na portaria.
-Os botões do controle funciona sem pilhas. | Os botões do controle funcionam sem pilhas. | Os botões do controle funciono sem pilhas., Os botões do controle funcionamos sem pilhas., Os botões do controle funcionas sem pilhas.
-Só tu reparei na troca das placas. | Só tu reparaste na troca das placas. | Só tu reparamos na troca das placas., Só tu repararam na troca das placas., Só tu reparou na troca das placas.
+Os botões do controle funciona normalmente. | Os botões do controle funcionam normalmente. | Os botões do controle funciono normalmente., Os botões do controle funcionamos normalmente., Os botões do controle funcionas normalmente.
+Só tu reparei na troca das placas. | Só tu reparaste na troca das placas. | Só tu reparamos na troca das placas., Só tu repararam na troca das placas., Só tu reparáveis na troca das placas.
 Eu e meus colegas voltou juntos da feira. | Eu e meus colegas voltamos juntos da feira. | Eu e meus colegas voltaste juntos da feira., Eu e meus colegas voltaram juntos da feira., Eu e meus colegas voltastes juntos da feira.
 Aquela toalha branco ficou no varal. | Aquela toalha branca ficou no varal. | Aquela toalha brancos ficou no varal., Aquela toalha brancas ficou no varal., Aquela toalha pretas ficou no varal.
 O piso ficou molhadas perto da pia. | O piso ficou molhado perto da pia. | O piso ficou molhada perto da pia., O piso ficou molhados perto da pia., O piso ficou umedecidas perto da pia.
@@ -37,7 +37,7 @@ Duas janelas ficaram aberto a noite inteira. | Duas janelas ficaram abertas a no
 O lençol está dobrada sobre a cama. | O lençol está dobrado sobre a cama. | O lençol está dobrados sobre a cama., O lençol está dobradas sobre a cama., O lençol está esticadas sobre a cama.
 As lâmpadas queimado foram retiradas. | As lâmpadas queimadas foram retiradas. | As lâmpadas queimada foram retiradas., As lâmpadas queimados foram retiradas., As lâmpadas aceso foram retiradas.
 A massa ficou pegajoso depois que adicionei água. | A massa ficou pegajosa depois que adicionei água. | A massa ficou pegajosos depois que adicionei água., A massa ficou pegajosas depois que adicionei água., A massa ficou secos depois que adicionei água.
-Os lápis estão apontada para o desenho. | Os lápis estão apontados para o desenho. | Os lápis estão apontado para o desenho., Os lápis estão apontadas para o desenho., Os lápis estão afiada para o desenho.
+Os lápis já estão apontada. | Os lápis já estão apontados. | Os lápis já estão apontado., Os lápis já estão apontadas., Os lápis já estão afiada.
 As gaveta foram esvaziadas ontem. | As gavetas foram esvaziadas ontem. | As gavetão foram esvaziadas ontem., As gavetões foram esvaziadas ontem., As gaveteiro foram esvaziadas ontem.
 O cartões está dentro do envelope. | O cartão está dentro do envelope. | O cartas está dentro do envelope., O cartolina está dentro do envelope., O cartazes está dentro do envelope.
 Os tapete da sala foram lavados. | Os tapetes da sala foram lavados. | Os tapetinho da sala foram lavados., Os passadeira da sala foram lavados., Os carpete da sala foram lavados.
@@ -59,12 +59,12 @@ Daqui a pouco farão um ano que me mudei. | Daqui a pouco fará um ano que me mu
 No sábado chovemos a tarde inteira. | No sábado choveu a tarde inteira. | No sábado choveram a tarde inteira., No sábado choveste a tarde inteira., No sábado chovi a tarde inteira.
 Na serra nevaram duas vezes naquele mês. | Na serra nevou duas vezes naquele mês. | Na serra nevamos duas vezes naquele mês., Na serra nevaste duas vezes naquele mês., Na serra nevei duas vezes naquele mês.
 Vou entregar a encomenda quando eu ver o porteiro amanhã. | Vou entregar a encomenda quando eu vir o porteiro amanhã. | Vou entregar a encomenda quando eu vi o porteiro amanhã., Vou entregar a encomenda quando eu vejo o porteiro amanhã., Vou entregar a encomenda quando eu visse o porteiro amanhã.
-Ainda iremos juntas à feira se ela vir cedo amanhã. | Ainda iremos juntas à feira se ela vier cedo amanhã. | Ainda iremos juntas à feira se ela veio cedo amanhã., Ainda iremos juntas à feira se ela vem cedo amanhã., Ainda iremos juntas à feira se ela vinha cedo amanhã.
+Ainda iremos juntas à feira se ela vir cedo amanhã. | Ainda iremos juntas à feira se ela vier cedo amanhã. | Ainda iremos juntas à feira se ela veio cedo amanhã., Ainda iremos juntas à feira se ela vindo cedo amanhã., Ainda iremos juntas à feira se ela vinha cedo amanhã.
 Tu podes entregar o texto assim que o rever amanhã. | Tu podes entregar o texto assim que o revires amanhã. | Tu podes entregar o texto assim que o revês amanhã., Tu podes entregar o texto assim que o reviste amanhã., Tu podes entregar o texto assim que o reveres amanhã.
 Passaremos na papelaria quando nós iremos ao centro amanhã. | Passaremos na papelaria quando nós formos ao centro amanhã. | Passaremos na papelaria quando nós fomos ao centro amanhã., Passaremos na papelaria quando nós éramos ao centro amanhã., Passaremos na papelaria quando nós fôramos ao centro amanhã.
 Eu aviso você assim que a chave aparece amanhã. | Eu aviso você assim que a chave aparecer amanhã. | Eu aviso você assim que a chave aparecendo amanhã., Eu aviso você assim que a chave apareceu amanhã., Eu aviso você assim que a chave aparecida amanhã.
 Vamos passar no mercado se nós tivemos tempo amanhã. | Vamos passar no mercado se nós tivermos tempo amanhã. | Vamos passar no mercado se nós tínhamos tempo amanhã., Vamos passar no mercado se nós tiveram tempo amanhã., Vamos passar no mercado se nós tiverdes tempo amanhã.
-Você pode ligar o timer quando pôr a água no fogo daqui a pouco. | Você pode ligar o timer quando puser a água no fogo daqui a pouco. | Você pode ligar o timer quando punha a água no fogo daqui a pouco., Você pode ligar o timer quando pôs a água no fogo daqui a pouco., Você pode ligar o timer quando pondo a água no fogo daqui a pouco.
+Você pode ligar o temporizador quando pôr a água no fogo daqui a pouco. | Você pode ligar o temporizador quando puser a água no fogo daqui a pouco. | Você pode ligar o temporizador quando punha a água no fogo daqui a pouco., Você pode ligar o temporizador quando pôs a água no fogo daqui a pouco., Você pode ligar o temporizador quando pondo a água no fogo daqui a pouco.
 A entrega chegará cedo se o carteiro manter o horário na semana que vem. | A entrega chegará cedo se o carteiro mantiver o horário na semana que vem. | A entrega chegará cedo se o carteiro manteve o horário na semana que vem., A entrega chegará cedo se o carteiro mantinha o horário na semana que vem., A entrega chegará cedo se o carteiro mantendo o horário na semana que vem.
 Começaremos as compras assim que vocês fizer a lista amanhã. | Começaremos as compras assim que vocês fizerem a lista amanhã. | Começaremos as compras assim que vocês fez a lista amanhã., Começaremos as compras assim que vocês fazendo a lista amanhã., Começaremos as compras assim que vocês fizestes a lista amanhã.
 Espero que vocês vêm cedo amanhã. | Espero que vocês venham cedo amanhã. | Espero que vocês veio cedo amanhã., Espero que vocês vindes cedo amanhã., Espero que vocês vim cedo amanhã.
@@ -81,19 +81,19 @@ Gostaria que tu trouxesse teu caderno amanhã. | Gostaria que tu trouxesses teu 
 Este envelope é para eu. | Este envelope é para mim. | Este envelope é para me., Este envelope é para lhe., Este envelope é para se.
 Separei as peças para mim montar a luminária. | Separei as peças para eu montar a luminária. | Separei as peças para me montar a luminária., Separei as peças para lhe montar a luminária., Separei as peças para comigo montar a luminária.
 Entre eu e você sempre houve respeito. | Entre mim e você sempre houve respeito. | Entre me e você sempre houve respeito., Entre lhe e você sempre houve respeito., Entre se e você sempre houve respeito.
-Leve o mapa com eu quando sair de casa. | Leve o mapa com você quando sair de casa. | Leve o mapa com te quando sair de casa., Leve o mapa com lhe quando sair de casa., Leve o mapa com me quando sair de casa.
+Posso levar o mapa com eu? | Posso levar o mapa comigo? | Posso levar o mapa com me?, Posso levar o mapa com mim?, Posso levar o mapa com lhe?
 O presente é para tu. | O presente é para ti. | O presente é para te., O presente é para lhe., O presente é para se.
 Há um lugar entre tu e o corredor. | Há um lugar entre ti e o corredor. | Há um lugar entre te e o corredor., Há um lugar entre se e o corredor., Há um lugar entre lhe e o corredor.
 Guarde um ingresso para me na bilheteria. | Guarde um ingresso para mim na bilheteria. | Guarde um ingresso para lhe na bilheteria., Guarde um ingresso para se na bilheteria., Guarde um ingresso para te na bilheteria.
-Ela colocou o banco à disposição para mim alcançar a prateleira. | Ela colocou o banco à disposição para eu alcançar a prateleira. | Ela colocou o banco à disposição para me alcançar a prateleira., Ela colocou o banco à disposição para lhe alcançar a prateleira., Ela colocou o banco à disposição para conosco alcançar a prateleira.
-A instrutora trouxe uma amostra para mim testar antes da compra. | A instrutora trouxe uma amostra para eu testar antes da compra. | A instrutora trouxe uma amostra para me testar antes da compra., A instrutora trouxe uma amostra para lhe testar antes da compra., A instrutora trouxe uma amostra para comigo testar antes da compra.
+Ela colocou um banco perto da estante para mim alcançar a prateleira. | Ela colocou um banco perto da estante para eu alcançar a prateleira. | Ela colocou um banco perto da estante para mim alcançarem a prateleira., Ela colocou um banco perto da estante para eu alcançarmos a prateleira., Ela colocou um banco perto da estante para comigo alcançar a prateleira.
+A instrutora trouxe uma amostra para mim testar antes da compra. | A instrutora trouxe uma amostra para eu testar antes da compra. | A instrutora trouxe uma amostra para eu testarmos antes da compra., A instrutora trouxe uma amostra para eu testarem antes da compra., A instrutora trouxe uma amostra para comigo testar antes da compra.
 Reservaram a sala para eu duas ensaiarmos. | Reservaram a sala para nós duas ensaiarmos. | Reservaram a sala para nos duas ensaiarmos., Reservaram a sala para lhe duas ensaiarmos., Reservaram a sala para se duas ensaiarmos.
 Preciso em um envelope maior. | Preciso de um envelope maior. | Preciso a um envelope maior., Preciso ao um envelope maior., Preciso na um envelope maior.
 Ela gosta o cheiro de grama cortada. | Ela gosta do cheiro de grama cortada. | Ela gosta ao cheiro de grama cortada., Ela gosta no cheiro de grama cortada., Ela gosta pelo cheiro de grama cortada.
 O acabamento depende com qualidade da madeira. | O acabamento depende da qualidade da madeira. | O acabamento depende pela qualidade da madeira., O acabamento depende na qualidade da madeira., O acabamento depende à qualidade da madeira.
 A nova mesa pertence de zelador. | A nova mesa pertence ao zelador. | A nova mesa pertence do zelador., A nova mesa pertence no zelador., A nova mesa pertence com zelador.
 Esta tampa serve da garrafa menor. | Esta tampa serve para a garrafa menor. | Esta tampa serve pela da garrafa menor., Esta tampa serve na da garrafa menor., Esta tampa serve com a da garrafa menor.
-O funcionário discordou na estimativa que fizemos. | O funcionário discordou da estimativa que fizemos. | O funcionário discordou pela estimativa que fizemos., O funcionário discordou com a estimativa que fizemos., O funcionário discordou à estimativa que fizemos.
+O funcionário discordou na estimativa que fizemos. | O funcionário discordou da estimativa que fizemos. | O funcionário discordou pela estimativa que fizemos., O funcionário discordou sob a estimativa que fizemos., O funcionário discordou à estimativa que fizemos.
 Contamos ao seu apoio para terminar a mudança. | Contamos com o seu apoio para terminar a mudança. | Contamos do seu apoio para terminar a mudança., Contamos no seu apoio para terminar a mudança., Contamos pelo seu apoio para terminar a mudança.
 Eles abriram mão com último horário disponível. | Eles abriram mão do último horário disponível. | Eles abriram mão no último horário disponível., Eles abriram mão pelo último horário disponível., Eles abriram mão ao último horário disponível.
 A orientação da bibliotecária consistiu duas etapas bem simples. | A orientação da bibliotecária consistiu em duas etapas bem simples. | A orientação da bibliotecária consistiu para duas etapas bem simples., A orientação da bibliotecária consistiu nas de duas etapas bem simples., A orientação da bibliotecária consistiu sobre duas etapas bem simples.
@@ -108,32 +108,32 @@ O material ficou ao lado o balcão. | O material ficou ao lado do balcão. | O m
 Anotei o endereço do prédio que moro. | Anotei o endereço do prédio em que moro. | Anotei o endereço do prédio por que moro., Anotei o endereço do prédio de que moro., Anotei o endereço do prédio a que moro.
 Esta é a ferramenta de que apertei os parafusos. | Esta é a ferramenta com que apertei os parafusos. | Esta é a ferramenta na qual apertei os parafusos., Esta é a ferramenta para que apertei os parafusos., Esta é a ferramenta sobre a qual apertei os parafusos.
 O apartamento aonde moramos tem uma varanda. | O apartamento onde moramos tem uma varanda. | O apartamento de onde moramos tem uma varanda., O apartamento por onde moramos tem uma varanda., O apartamento para onde moramos tem uma varanda.
-Ela vai na escola todo dia. | Ela vai à escola todo dia. | Ela vão à escola todo dia., Ela ir à escola todo dia., Ela vai a escolas todo dia.
+Ela vai à escolas todo dia. | Ela vai à escola todo dia. | Ela vão à escola todo dia., Ela ir à escola todo dia., Ela vai ao escola todo dia.
 Nós vai ao parque amanhã. | Nós vamos ao parque amanhã. | Nós vão ao parque amanhã., Nós ir ao parque amanhã., Nós indo ao parque amanhã.
 Os menino jogam bola. | Os meninos jogam bola. | Os menino joga bola., O meninos jogam bola., Os meninas jogam bola.
 Eu fazi o dever ontem. | Eu fiz o dever ontem. | Eu faço o dever ontem., Eu fez o dever ontem., Eu fazendo o dever ontem.
-Ele não sabe nada de nada não. | Ele não sabe nada. | Ele sabe nada não., Ele não sabe não nada., Não ele sabe nada.
+Ele não sabem nada sobre o assunto. | Ele não sabe nada sobre o assunto. | Ele não sabemos nada sobre o assunto., Ele não sabermos nada sobre o assunto., Ele não saberdes nada sobre o assunto.
 A casa é muito bonito. | A casa é muito bonita. | A casa são muito bonita., A casa é muito bonitos., As casa é muito bonita.
 Fazem dois anos que moro aqui. | Faz dois anos que moro aqui. | Fazendo dois anos que moro aqui., Faz dois anos que moramos aqui eu., Fez dois anos que moro aqui eu.
 Tem muitas pessoa na festa. | Tem muitas pessoas na festa. | Tem muita pessoas na festa., Tem muitos pessoas na festa., Tem muitas pessoa nas festa.
 Eu gosto mais melhor de chocolate. | Eu gosto mais de chocolate. | Eu gosto melhor mais de chocolate., Eu mais gosto melhor de chocolate., Eu gosto de mais melhor chocolate.
 Meu irmão é mais alto do que eu sou mais. | Meu irmão é mais alto do que eu. | Meu irmão é mais alto mais do que eu., Meu irmão mais é alto do que eu sou., Meu irmão é alto mais do que eu.
 Eles estava cansados. | Eles estavam cansados. | Eles estava cansado., Ele estavam cansados., Eles estando cansados.
-Ontem eu vou ao cinema. | Ontem eu fui ao cinema. | Ontem eu irei ao cinema., Ontem eu ia indo ao cinema., Ontem eu vamos ao cinema.
+Ontem eu vou ao cinema. | Ontem eu fui ao cinema. | Ontem eu iremos ao cinema., Ontem eu foste ao cinema., Ontem eu vamos ao cinema.
 Amanhã nós fomos à praia. | Amanhã nós iremos à praia. | Amanhã nós foram à praia., Amanhã nós fui à praia., Amanhã nós ido à praia.
 Ela comprou duas pão. | Ela comprou dois pães. | Ela comprou dois pão., Ela comprou duas pães., Ela comprou dois pãos.
-Me empresta o lápis seu. | Me empresta o seu lápis. | Me empresta seu o lápis., Empresta me o lápis seu., Me o empresta seu lápis.
-Quando eu chegar, eu te ligo te. | Quando eu chegar eu te ligo. | Quando eu chegar te te ligo., Quando chegar eu ligo te eu., Eu te quando chegar ligo.
+Você podemos me emprestar o seu lápis? | Você pode me emprestar o seu lápis? | Você podem me emprestar o seu lápis?, Você podes me emprestar o seu lápis?, Você pode me emprestando o seu lápis?
+Quando eu chegar, eu te ligo te. | Quando eu chegar, eu te ligo. | Quando eu chegar te te ligo., Quando chegar eu ligo te eu., Eu te quando chegar ligo.
 O livro que eu li ele era ótimo. | O livro que eu li era ótimo. | O livro eu li que era ótimo., O livro que li eu ele era ótimo., Que o livro eu li era ótimo.
 As menina está brincando. | As meninas estão brincando. | As menina estão brincando., A meninas está brincando., As meninas está brincando.
-Nós se encontramos na praça. | Nós nos encontramos na praça. | Nós te encontramos na praça., Nós lhe encontramos na praça., Nós encontramos se na praça.
+Nós se encontramos na praça. | Nós nos encontramos na praça. | Nós se encontraram na praça., Nós te encontrou na praça., Nós encontramos se na praça.
 Eu tenho fome muito. | Eu tenho muita fome. | Eu tenho muito fome., Eu muita tenho fome., Eu tenho fomes muitas.
 Ela sempre chega atrasado. | Ela sempre chega atrasada. | Ela sempre chegam atrasada., Ela sempre chega atrasados., Elas sempre chega atrasada.
 Vocês viu o jogo? | Vocês viram o jogo? | Vocês vimos o jogo?, Vocês vendo o jogo?, Vocês vê o jogo?
 Os carro são novos. | Os carros são novos. | O carros são novos., Os carro é novos., Os carros é novo.
 A gente vamos sair. | A gente vai sair. | A gente vão sair., A gente ir sair., A gente indo sair.
 Eu não fiz nenhum erro nenhum. | Eu não fiz nenhum erro. | Eu fiz nenhum erro não nenhum., Eu não nenhum fiz erro., Nenhum eu não fiz erro.
-O cachorro dele é muito bravo dele. | O cachorro dele é muito bravo. | O cachorro é dele muito bravo dele., Dele o cachorro é muito bravo., O cachorro dele dele é muito bravo.
+O cachorro dele é muito bravo dele. | O cachorro dele é muito bravo. | O cachorro dele são muito bravo., O cachorro dele é muito bravas., O cachorro dele muito é bravo é.
 Ela é a mais melhor aluna. | Ela é a melhor aluna. | Ela é a mais boa aluna., Ela é melhor a aluna., Ela é a melhores aluna.
 Choveu muito ontem a noite. | Choveu muito ontem à noite. | Choveu muito ontem às noite., Choveu muito ontem a noites., Chovem muito ontem à noite.
 Eles vai viajar nas férias. | Eles vão viajar nas férias. | Eles vamos viajar nas férias., Eles ir viajar nas férias., Ele vão viajar nas férias.

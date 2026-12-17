@@ -3,7 +3,7 @@ Zarfı açmadan önce üzerindeki ___ okudum. | adresi | kokuyu, ağırlığı, 
 Saksıdaki toprak kuruyunca çiçeği ___. | suladım | ütüledim, rendeledim, mühürledim
 Fırından çıkardığım sıcak tepsiyi tutmak için ___ taktım. | eldiven | kemer, kolye, gözlük
 Ayakkabım ayağımdan çıkmasın diye ___ bağladım. | bağcığını | topuğunu, tabanını, astarını
-Duvardaki tablonun zemine paralel olup olmadığını ___ ile kontrol ettim. | su terazisi | mutfak tartısı, kronometre, termometre
+Duvardaki tablonun üst kenarının yatay olup olmadığını ___ ile kontrol ettim. | su terazisi | mutfak tartısı, kronometre, termometre
 Çorbanın tuzunun eksik olup olmadığını anlamak için bir kaşık alıp ___ baktım. | tadına | uzunluğuna, gölgesine, genişliğine
 Hangi otobüsün geleceğini öğrenmek için ___ numarasına baktım. | hat | kapı, ayak, dolap
 Kar yağınca arabayı çalıştırmadan önce camdaki karı ___ temizledim. | fırçayla | bardakla, cetvelle, yastıkla
@@ -19,7 +19,7 @@ Balkona saçtığım yemleri serçeler tek tek ___. | gagaladı | biçti, demled
 Anonsu kaçırmamak için konuşmayı kesip ___ verdik. | kulak | omuz, dirsek, topuk
 İpin ucuna bir ___ attım ki boncuklar kayıp düşmesin. | düğüm | kıymık, çizik, leke
 Montun fermuarı sıkışınca kumaşı aradan dikkatlice ___. | çıkardım | haşladım, kuruttum, cilaladım
-Pilavın tane tane olması için pirinci suyu berraklaşana kadar ___. | yıkadım | soyup doğradım, dövüp eledim, rendeledim
+Pilavın tane tane olması için pirinci yıkama suyu berraklaşana kadar ___. | yıkadım | soyup doğradım, dövüp eledim, rendeledim
 Piknikte yere serdiğimiz ___ üzerine oturduk. | örtünün | sürahinin, mandalın, kepçenin
 Radyo cızırtı yapınca frekansı düğmeyi çevirerek ___. | ayarladım | dinlendirdim, mühürledim, katladım
 Merdivende dengemi kaybetmemek için ___ tutundum. | korkuluğa | perdeye, anahtara, ampule
@@ -31,13 +31,13 @@ Hamur fazla cıvık olunca kıvamını toparlamak için biraz daha ___ ekledim. 
 İki ahşap parçayı birbirine vidalamak için ___ aldım. | tornavida | süzgeç, oklava, makas
 Buzlu yolda kaymamak için adımlarımı ___ attım. | dikkatlice | susayarak, uyuklayarak, sendeleyerek
 Eski fotoğrafları yıpranmasın diye bir ___ yerleştirdim. | albüme | musluğa, saksıya, tencereye
-Çantanın ağırlığını kilogram cinsinden öğrenmek için onu ___. | tarttım | kokladım, katladım, saydım
+Çantanın kütlesini kilogram cinsinden öğrenmek için onu ___. | tarttım | kokladım, katladım, saydım
 Islak çamaşırları ipe asarken uçlarını ___ tutturdum. | mandalla | mıknatısla, düdükle, sabunla
 Fasulyeler yumuşayıp pişince tencerenin altındaki ateşi ___. | söndürdüm | çizdim, böldüm, taradım
 Şişenin ağzı dar olduğu için suyu içine dökerken ___ kullandım. | huni | kalemtıraş, tarak, çivi
 Pencereyi açınca esen rüzgâr yerdeki kâğıtları ___. | savurdu | kavurdu, rendeledi, ütüledi
 Deniz kıyısında kayalara çarpan ___ beyaz köpükler çıkardı. | dalgalar | yosunlar, gölgeler, çakıllar
-Müzisyen çalmaya başlamadan önce gitarının tellerini ___ etti. | akort | teslim, davet, takip
+Müzisyen çalmaya başlamadan önce gitarını ___ etti. | akort | teslim, davet, takip
 Kurabiyenin yanmaması için fırının ___ ayarladım. | sıcaklığını | rengini, kapağını, telini
 Evden çıkmadan önce kapıyı ___ kilitledim. | anahtarla | askıyla, cetvelle, fenerle
 Otobüs hareket etmeden hemen önce son yolcu arka kapıdan ___. | bindi | taşındı, serpildi, sürüklendi
@@ -74,12 +74,12 @@ Güneş batınca gökyüzünün rengi kızıla ___. | döndü | sindi, sıktı, 
 Peynirin daha uzun süre taze kalması için onu ___ sakladım. | buzdolabında | kaloriferde, fırında, balkondaki güneşte
 Köpeğin kabı boşalınca içine taze su ___. | doldurdum | rendeledim, diktim, sürdüm
 Fidanı dikerken önce kürekle küçük bir ___ açtım. | çukur | kumaş, düğüm, pencere
-Tansiyon ölçerken manşeti dirseğimin yukarısına yani üst ___ sardı. | koluma | ayakkabıma, saçıma, şapkama
+Hemşire tansiyonumu ölçmek için manşeti ___ sardı. | koluma | ayakkabıma, saçıma, şapkama
 Tezgâhtaki limonların suyunu tarif için ___. | sıktım | kazıdım, taradım, astım
 Yazının üstünü çizmek yerine yanlış harfi ___ sildim. | silgiyle | kalemtıraşla, makasla, yapıştırıcıyla
 Kedinin boynundaki küçük zil yürüdükçe ___. | çınlıyordu | donuyordu, sökülüyordu, sararıyordu
 Toprak yola yağmur yağınca ayakkabılarımız ___ içinde kaldı. | çamur | kül, un, talaş
-Çatal ve kaşıkları açıkta bırakmayıp mutfaktaki çekmecenin ___ sakladım. | içinde | dışında, sapında, kapağında
+Çatal ve kaşıkları açıkta bırakmayıp mutfaktaki çekmecenin ___ sakladım. | içinde | sapında, camında, tekerleğinde
 Eriyen buzların suyu bardaktan ___ masaya yayıldı. | taşıp | donup, kuruyup, sertleşip
 Asansör bozulunca üçüncü kata ___ çıktık. | merdivenle | sandalla, kepçeyle, kepenkle
 Sabah güneşinin ışığı iki perdenin ___ içeri sızdı. | arasından | kokusundan, deseninden, ağırlığından
@@ -90,7 +90,7 @@ Kaplumbağa ürkünce başını kabuğunun içine ___. | çekti | ekti, döktü,
 Uykusu gelen çocuk ağzını kocaman açıp ___. | esnedi | sıçradı, süründü, alkışladı
 Eve dönerken ayakkabımın altına yapışan sakızı ___ zorunda kaldım. | kazımak | kaynatmak, sulamak, çimlendirmek
 Cam kavanoz yere düşünce küçük parçalara ___. | ayrıldı | boyandı, karardı, sarıldı
-Resim yaparken fırçamdaki boyayı değiştirmeden önce fırçayı suda ___. | duruladım | sivrilttim, törpüledim, biledim
+Resim yaparken başka bir renge geçmeden önce fırçayı suda ___. | duruladım | sivrilttim, törpüledim, biledim
 Soğanı doğrarken gözlerim ___ ve yaşarmaya başladı. | yandı | kaşındıysa, kapandıktan, yanacaksa
 Ağır kutuyu yere çarpmaması için yavaşça ___ indirdik. | zemine | tavana, buluta, havaya
 Balonun ağzını açık bırakınca içindeki hava ___. | boşaldı | kabuklandı, karardı, pıhtılaştı
@@ -103,7 +103,7 @@ Kuşlar güneş doğarken ağaçların dallarında ___ başladı. | ötmeye | er
 Ekmek pişerken kabuğu kızardı ve mutfağa mis gibi bir koku ___. | yayıldı | büküldü, törpülendi, örüldü
 Rüzgâr yön değiştirince yelkeni tekrar ___. | ayarladık | haşladık, eledik, çırptık
 Sokak lambasının ışığı geceleri odaya girmesin diye pencereye koyu renk bir ___ astık. | perde | suluk, tabure, terlik
-Fayansın yerinden oynamış olduğunu üstüne basınca ___ fark ettim. | kıpırdamasından | parlamasından, renginden, kokusundan
+Fayansın gevşediğini, üzerine bastığımda ___ anladım. | kıpırdamasından | parlamasından, renginden, kokusundan
 Testereyle kestikten sonra tahtanın üzerindeki ___ fırçayla temizledim. | talaşı | buzu, kumu, kırağıyı
 Kum saati ters çevrilince kum taneleri alt hazneye doğru ___. | akmaya başladı | çoğalmaya başladı, erimeye başladı, genişlemeye başladı
 Taze demlenen çayın koyuluğunu azaltmak için bardağa sıcak su ___. | ekledim | böldüm, dondurdum, süpürdüm

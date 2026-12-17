@@ -23,7 +23,7 @@ Meyve ve sebze kabuğunu ince biçimde almaya yarayan alet | soyacak | ezici, ç
 İplikten ilmek almak için kullanılan kanca uçlu örgü aracı | tığ | makas, iğne, mekik
 Keskin kenarlardaki küçük çıkıntıları eğeleyerek gidermeye yarayan el aracı | eğe | mengene, çekiç, pense
 Kâğıtların bir köşesini küçük metal tellerle birleştiren araç | zımba | ataş, delgeç, mühür
-Daire veya yay çizmek için kullanılan iki kollu araç | pergel | gönye, cetvel, metre
+Çember veya yay çizmek için kullanılan iki kollu araç | pergel | gönye, cetvel, metre
 Kuzeyi gösteren ibresiyle yön bulmayı sağlayan araç | pusula | barometre, termometre, sayaç
 Küçük yazıları daha büyük gösteren mercekli araç | büyüteç | kulaklık, mıknatıs, anahtar
 Havadaki nem oranını ölçen alet | nemölçer | hızölçer, termometre, kronometre
@@ -33,7 +33,7 @@ Bir ödeme yapıldığını belgeleyen yazılı alındı | makbuz | broşür, fo
 Gönderilecek mektubun konduğu katlanmış kâğıt kılıf | zarf | defter, poşet, dosya
 Kâğıtları düzenli tutmak için kullanılan kapaklı kırtasiye eşyası | klasör | maket, çıta, zımba
 Kitapta okunan yeri işaretlemek için araya konan ince parça | ayraç | kapak, dipnot, etiket
-Yazılı bir metinde satır başından bir sonraki satır başına kadarki anlam birimi | paragraf | hece, dize, ek
+Bir düşünce etrafında gelişen ve ayrı bir satır başıyla başlayan yazı bölümü | paragraf | hece, dize, ek
 Metin içindeki bir noktayı açıklamak için sayfanın altına eklenen kısa not | dipnot | özet, giriş, başlık
 Bir sözcüğün tek solukta çıkarılan ve bir ünlü içeren ses birimi | hece | cümle, paragraf, dize
 Bir yazıyı ya da etkinliği tanıtan ve genellikle en üstte yer alan ad | başlık | dipnot, dizin, ön söz
@@ -52,7 +52,7 @@ Ağaç gövdesinden ayrılan odunsu uzantı | dal | çiçek, kök, çekirdek
 Kuşların uçmak için kullandığı çift organın her biri | kanat | gaga, kuyruk, ibik
 Atın ayağına çakılan ve tırnağı aşınmaya karşı koruyan eğri metal | nal | eyer, üzengi, dizgin
 Arıların balmumundan oluşturduğu çok gözlü yapı | petek | kovan kapağı, yuva girişi, arı sütü
-Balıkların suda ilerlemeye ve dengede kalmaya yarayan organı | yüzgeç | solungaç, pul, çene
+Balıkların suda ilerlemesine ve dengede kalmasına yarayan organı | yüzgeç | solungaç, pul, çene
 Kuşların vücudunu örten hafif yapıların her biri | tüy | kıl, pul, kabuk
 Yağmurlu havada su geçirmemesi için giyilen üstlük | yağmurluk | yelek, eşofman, pijama
 Boyna sarılan uzun ve dar giysi parçası | atkı | çorap, önlük, kolluk
@@ -84,18 +84,18 @@ Yolcuların trene binmek için beklediği yüksekçe alan | peron | gişe, vagon
 Sokakta yayaların yürümesi için taşıt yolundan yükseltilmiş bölüm | kaldırım | kavşak, rampa, şerit
 Birden fazla yolun birleştiği veya kesiştiği yer | kavşak | refüj, banket, şarampol
 Taşıtlara ayrılmış karşı yönlerdeki yolları birbirinden ayıran bölüm | refüj | kaldırım, geçit, yokuş
-Bisiklette ayağın basıp döndürdüğü parça | pedal | sele, gidon, zincir
+Bisiklette ayağın basarak döndürdüğü parça | pedal | sele, gidon, zincir
 Bisiklet sürerken ellerle tutulan ve ön tekerleğin yönünü değiştiren parça | gidon | pedal, sele, fren
 Bisiklette sürücünün üzerine oturduğu parça | sele | jant, gidon, zincir
-Tekerleğin lastiğinin oturduğu çember | jant | ruble, fren kolu, pedal
+Lastiğin üzerine takıldığı tekerlek parçası | jant | ruble, fren kolu, pedal
 Bir müzik eserinin çalınış hızını düzenli vuruşlarla gösteren aygıt | metronom | mikrofon, hoparlör, amfi
 Keman telleri üzerinde gezdirilerek ses çıkaran uzun ince araç | yay | pena, tokmak, üfleç
-Bir müzik sesinin yüksekliğini yazıyla gösteren işaret | nota | hece, harf, rakam
+Bir müzik sesinin perdesini ve süresini gösteren işaret | nota | hece, harf, rakam
 İzleyicilerin önünde oyun veya müzik gösterisi yapılan yükseltilmiş yer | sahne | kulis, gişe, balkon
 Sanatçıların gösteri öncesi hazırlandığı sahne arkası bölümü | kulis | fuaye, salon, loca
 Bir etkinliğin yapıldığı salona girilmeden önce beklenen geniş alan | fuaye | kulis, sahne, kabin
 El ve kol hareketleriyle bir orkestranın çalmasını yöneten kişi | orkestra şefi | biletçi, dekorcu, seyirci
-Bir filmin veya oyunun baştan sona yazılmış olay ve konuşma metni | senaryo | afiş, program, eleştiri
+Bir filmin sahnelerini, olaylarını ve konuşmalarını içeren metin | senaryo | afiş, program, eleştiri
 Sözcük kullanmadan beden hareketleriyle yapılan sahne gösterisi | pandomim | söyleşi, koro, opera
 Bir gösteri ya da törenin önceden yapılan denemesi | prova | duyuru, ara, açılış
 Eşya koymak için duvara ya da dolabın içine yatay olarak yerleştirilen tabla | raf | çekmece, menteşe, sürgü

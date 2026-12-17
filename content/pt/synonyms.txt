@@ -152,7 +152,7 @@ pequeno, miúdo
 casa, lar
 carro, automóvel
 falar, dizer
-burro, tolo
+tolo, insensato
 limpo, asseado
 sujo, imundo
 rico, abastado
