@@ -2,7 +2,7 @@
 
 ## Current state
 
-December 17 2026 (round 7, languages): the interface ships in 24 languages and the 26 word games plus Detective Logic have content in 23 languages (`content/<code>/`, generated into `lib/content/generated/`; pipeline in `tools/content/` and `tools/l10n/`). CJK, Thai, Arabic, Devanagari and Bengali fonts are bundled (CJK as subsets, rebuild with `tools/asset_pipeline/subset_cjk.py`); the web build makes no external requests. Full suite: 1071 passing. All new text awaits native review.
+December 17 2026 (round 7, languages): the interface ships in 24 languages and the 26 word games plus Detective Logic have content in 23 languages (`content/<code>/`, generated into `lib/content/generated/`; pipeline in `tools/content/` and `tools/l10n/`). CJK, Thai, Arabic, Devanagari and Bengali fonts are bundled (CJK as subsets, rebuild with `tools/asset_pipeline/subset_cjk.py`); the web build makes no external requests. Full suite: 1076 passing. All new text had one machine review pass (tools/content/review_jobs.py) and still awaits native review.
 
 December 16 2026: the catalog has 185 games (155 from the spec plus 30 approved expansion games in `docs/CATALOG_EXPANSION.md`), 25 free and 160 premium. Full suite: 1046 passing; analyzer clean. Round 6 added content (larger word lists, 100+ Four Groups puzzles per language, more items for the language games, mate in two, a weekly puzzle on free games). Release decision is still no-go; the owner-only gates below are unchanged.
 

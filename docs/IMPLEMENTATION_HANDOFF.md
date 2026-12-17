@@ -7,7 +7,7 @@
 | Phạm vi | Trạng thái |
 | --- | --- |
 | Catalog trong manifest | **185 cơ chế chơi** (155 theo đặc tả + 30 trò mở rộng ghi trong `docs/CATALOG_EXPANSION.md`): **25 trò miễn phí** (Word Grid và Nonogram thay Anagram và Odd One Out) và **160 trò premium**. Còn **0 cơ chế chưa có trong mã**. |
-| Bộ kiểm thử | **1071 test pass** trong full suite ngày 17/12/2026 (sau đợt đa ngôn ngữ round 7); `flutter analyze` không còn lỗi. |
+| Bộ kiểm thử | **1076 test pass** trong full suite ngày 17/12/2026 (sau đợt đa ngôn ngữ round 7); `flutter analyze` không còn lỗi. |
 | Phát hành | **No-go, 0 trò đạt nghiệm thu production.** Cơ chế chơi, trạng thái quyền truy cập và nghiệm thu production là ba số riêng trong manifest. |
 | Phần đã có đủ cơ chế theo họ | Memory 20/20, Logic 20/20, Attention 15/15, Mathematics 20/20, Spatial 15/15, Processing Speed 10/10, Pattern 15/15, Problem Solving 15/15, Multitasking 10/10. Language 15/15. |
 
