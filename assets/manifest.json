@@ -5878,7 +5878,7 @@
     {
       "id": "font.notosanstc.subset",
       "path": "assets/fonts/NotoSansTC-Subset.ttf",
-      "sha256": "e399705065b4bdb9ae5af46359d7aa5e800a420a37b45745aa047678f530075f",
+      "sha256": "2404aa34bedcb65a354c1c5a9c6105e9e7f47c06d2d92c91e9050cc0c241ae69",
       "author": "The Noto Project Authors",
       "source": "https://github.com/google/fonts/blob/main/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf",
       "license": "OFL-1.1",
