@@ -688,6 +688,8 @@ class _QuickAdditionScreenState
           ],
           const SizedBox(height: 16),
           FilledButton(
+            // Enter on a hardware keyboard carries on after the answer is shown.
+            autofocus: true,
             onPressed: _next,
             child: Text(
               _practice
