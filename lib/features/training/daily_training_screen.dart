@@ -5,6 +5,7 @@ import '../../games/framework/game_definition.dart';
 import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'daily_training.dart';
+import 'daily_training_clock.dart';
 import 'training_suggestion_card.dart';
 import '../../core/design/bv_kit.dart';
 import '../../core/design/game_thumbnail.dart';
@@ -19,12 +20,14 @@ class DailyTrainingScreen extends StatefulWidget {
     required this.openGame,
     required this.openAssessment,
     this.settings = const AppSettings(),
+    this.now = DateTime.now,
   });
 
   final DailyTrainingStore store;
   final Widget Function(GameDefinition) openGame;
   final ValueChanged<BuildContext> openAssessment;
   final AppSettings settings;
+  final DateTime Function() now;
 
   @override
   State<DailyTrainingScreen> createState() => _DailyTrainingScreenState();
@@ -32,11 +35,29 @@ class DailyTrainingScreen extends StatefulWidget {
 
 class _DailyTrainingScreenState extends State<DailyTrainingScreen> {
   late Future<DailyTrainingPlan> _plan = _load();
+  late final DailyTrainingClock _clock;
   bool _working = false;
   String? _message;
 
+  @override
+  void initState() {
+    super.initState();
+    _clock = DailyTrainingClock(() => widget.now(), () {
+      setState(() {
+        _plan = _load();
+        _message = null;
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _clock.dispose();
+    super.dispose();
+  }
+
   Future<DailyTrainingPlan> _load() =>
-      widget.store.loadDailyTraining(DateTime.now());
+      widget.store.loadDailyTraining(widget.now());
 
   Future<void> _act(DailyActivity entry, {DailyActivityEdit? edit}) async {
     if (_working) return;

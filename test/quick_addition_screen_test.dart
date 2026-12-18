@@ -100,6 +100,7 @@ void main() {
     final theme = Theme.of(tester.element(input));
 
     expect(tester.widget<TextField>(input).focusNode!.hasPrimaryFocus, isTrue);
+    expect(tester.testTextInput.isVisible, isTrue);
     tester.testTextInput.enterText('0');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
@@ -107,9 +108,11 @@ void main() {
     expect(wrong, findsOneWidget);
     expect(tester.widget<Text>(wrong).style!.color, theme.colorScheme.error);
     expect(find.byIcon(Icons.cancel_rounded), findsOneWidget);
+    expect(tester.testTextInput.isVisible, isFalse);
 
     await press(tester, copy.next);
     expect(tester.widget<TextField>(input).focusNode!.hasPrimaryFocus, isTrue);
+    expect(tester.testTextInput.isVisible, isTrue);
     final sum = deck.questions[1].answer;
     tester.testTextInput.enterText('$sum');
     await tester.testTextInput.receiveAction(TextInputAction.done);

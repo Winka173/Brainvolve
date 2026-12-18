@@ -226,7 +226,11 @@ class _QuickAdditionScreenState
           _graded == null &&
           _pending == null) {
         _trainingTime.start();
-        _inputFocus.requestFocus();
+        // Start the input connection even if the remounted field already
+        // regained focus while the previous round's keyboard was closing.
+        _inputFocus.context
+            ?.findAncestorStateOfType<EditableTextState>()
+            ?.requestKeyboard();
       }
     });
   }
@@ -639,7 +643,6 @@ class _QuickAdditionScreenState
           ],
           TextField(
             key: const ValueKey('addition-answer'),
-            autofocus: true,
             controller: _input,
             focusNode: _inputFocus,
             readOnly: storageLocked || _pending != null,

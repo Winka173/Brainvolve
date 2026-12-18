@@ -35,6 +35,8 @@ void main() {
     DailyTrainingPlan today, {
     List<HistoryEntry> recent = const [],
     ValueChanged<SkillAxis>? openSkill,
+    DateTime Function()? now,
+    Future<DailyTrainingPlan> Function(DateTime)? loadToday,
   }) => tester.pumpWidget(
     MaterialApp(
       navigatorObservers: [homeRouteObserver],
@@ -44,18 +46,44 @@ void main() {
         body: SingleChildScrollView(
           child: TodayCard(
             key: ObjectKey(today),
-            loadToday: (_) async => today,
+            loadToday: loadToday ?? (_) async => today,
             recent: () async => recent,
             openDaily: () {},
             openChallenge: null,
             openQuick: () {},
             openSkill: openSkill ?? (_) {},
-            now: () => day,
+            now: now ?? () => day,
           ),
         ),
       ),
     ),
   );
+
+  testWidgets('Today reloads its plan when the app resumes on a new day', (
+    tester,
+  ) async {
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    var current = day;
+    final loaded = <DateTime>[];
+    await pump(
+      tester,
+      plan(const []),
+      now: () => current,
+      loadToday: (date) async {
+        loaded.add(date);
+        return DailyTrainingPlan(
+          day: DailyTrainingPlan.calendarDay(date),
+          activities: const [],
+        );
+      },
+    );
+    await tester.pumpAndSettle();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    current = DateTime(day.year, day.month, day.day + 1, 9);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    expect(loaded, [day, current]);
+  });
 
   testWidgets('the button follows the day: start, continue, done', (
     tester,

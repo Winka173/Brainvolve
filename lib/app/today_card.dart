@@ -10,6 +10,7 @@ import '../core/design/game_thumbnail.dart';
 import '../core/platform/home_widget_sync.dart';
 import '../core/storage/game_history.dart';
 import '../features/training/daily_training.dart';
+import '../features/training/daily_training_clock.dart';
 import '../games/framework/game_definition.dart';
 import '../l10n/game_copy.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -62,6 +63,8 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
   var _arrivals = 0;
   SkillAxis? _suggestion;
   var _loading = false;
+  var _reloadForNewDay = false;
+  late final DailyTrainingClock _clock;
 
   /// The finished day's cards lie in a neat stack with a seal on it; the
   /// first time each day they slide together and Dot cheers.
@@ -74,6 +77,13 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
   @override
   void initState() {
     super.initState();
+    _clock = DailyTrainingClock(() => _now, () {
+      if (_loading) {
+        _reloadForNewDay = true;
+      } else {
+        _load();
+      }
+    });
     homeRefreshTick.addListener(_load);
     _load();
   }
@@ -87,6 +97,7 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
 
   @override
   void dispose() {
+    _clock.dispose();
     homeRefreshTick.removeListener(_load);
     homeRouteObserver.unsubscribe(this);
     super.dispose();
@@ -101,19 +112,21 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
     try {
       final plan = await widget.loadToday(_now);
       final recent = await widget.recent();
-      if (!mounted) return;
-      final before = _plan?.activities.where((a) => a.closed).length;
+      if (!mounted || _reloadForNewDay) return;
+      final before = _plan?.day == plan.day
+          ? _plan!.activities.where((a) => a.closed).length
+          : null;
       final after = plan.activities.where((a) => a.closed).length;
       final dayDone =
           plan.activities.isNotEmpty && after == plan.activities.length;
-      final day = '${DailyTrainingPlan.calendarDay(_now)}';
+      final day = '${plan.day}';
       final finishing =
           dayDone &&
           before != null &&
           after > before &&
           await MomentMemory.read(dayCompleteKey) != day;
       if (finishing) await MomentMemory.write(dayCompleteKey, day);
-      if (!mounted) return;
+      if (!mounted || _reloadForNewDay) return;
       if (before != null && after > before) {
         // The finished game's art flies back into the day's progress ring.
         final game = plan.activities.lastWhere((a) => a.closed).game;
@@ -175,6 +188,10 @@ class _TodayCardState extends State<TodayCard> with RouteAware {
       // The card falls back to its static form if storage is unavailable.
     } finally {
       _loading = false;
+      if (mounted && _reloadForNewDay) {
+        _reloadForNewDay = false;
+        _load();
+      }
     }
   }
 
