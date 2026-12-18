@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/audio/feedback_audio.dart';
@@ -74,15 +73,6 @@ class _QuickAdditionScreenState
         ? store
         : null;
   }
-
-  bool get _keyboardFirst =>
-      kIsWeb ||
-      switch (defaultTargetPlatform) {
-        TargetPlatform.linux ||
-        TargetPlatform.macOS ||
-        TargetPlatform.windows => true,
-        _ => false,
-      };
 
   @override
   void initState() {
@@ -236,7 +226,7 @@ class _QuickAdditionScreenState
           _graded == null &&
           _pending == null) {
         _trainingTime.start();
-        if (_keyboardFirst) _inputFocus.requestFocus();
+        _inputFocus.requestFocus();
       }
     });
   }
@@ -338,27 +328,23 @@ class _QuickAdditionScreenState
 
   Future<void> _leave(AppLocalizations copy) async {
     if (!_inProgress || _leaving || storageBusy) return;
-    if (_session != null) {
-      _leaving = true;
-      await _pause();
-      if (!mounted) return;
-      _leaving = false;
-      if (!storageBusy && saveStatus == null) Navigator.pop(context);
-      return;
-    }
     _leaving = true;
     final wasPaused = _stage == _Stage.paused;
     await _pause();
     if (!mounted) return;
+    if (_session != null && saveStatus != null) {
+      _leaving = false;
+      return;
+    }
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(copy.quitTitle),
-        content: Text(copy.quitBody),
+        title: Text(copy.leaveGameTitle),
+        content: Text(_session == null ? copy.quitBody : copy.leaveSavedBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text(copy.keepPlaying),
+            child: Text(copy.leaveGameStay),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
@@ -371,9 +357,8 @@ class _QuickAdditionScreenState
     _leaving = false;
     if (confirmed == true) {
       Navigator.pop(context);
-    } else if (!wasPaused &&
-        WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
-      setState(() => _stage = _Stage.question);
+    } else if (!wasPaused) {
+      _resume();
     }
   }
 
@@ -410,11 +395,7 @@ class _QuickAdditionScreenState
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return PopScope<void>(
-      canPop:
-          !storageBusy &&
-          (!_inProgress ||
-              (_session != null &&
-                  (_stage == _Stage.paused || _session!.activeMs == null))),
+      canPop: !storageBusy && !_inProgress,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _leave(copy);
       },
@@ -658,7 +639,7 @@ class _QuickAdditionScreenState
           ],
           TextField(
             key: const ValueKey('addition-answer'),
-            autofocus: _keyboardFirst,
+            autofocus: true,
             controller: _input,
             focusNode: _inputFocus,
             readOnly: storageLocked || _pending != null,
@@ -688,19 +669,7 @@ class _QuickAdditionScreenState
               child: Text(copy.addSkip),
             ),
         ] else ...[
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              widget.assessment
-                  ? copy.addAssessmentRecorded
-                  : graded.correct
-                  ? copy.addCorrect(question.answer)
-                  : graded.response == null
-                  ? copy.addSkipped(question.answer)
-                  : copy.addIncorrect(question.answer),
-              style: theme.textTheme.titleLarge,
-            ),
-          ),
+          Semantics(liveRegion: true, child: _answerReview(copy, graded)),
           if (!widget.assessment &&
               question.second >= 10 &&
               question.second % 10 != 0) ...[
@@ -726,6 +695,35 @@ class _QuickAdditionScreenState
             ),
           ),
         ],
+      ],
+    );
+  }
+
+  Widget _answerReview(AppLocalizations copy, AdditionResult graded) {
+    final theme = Theme.of(context);
+    final style = theme.textTheme.titleLarge;
+    if (widget.assessment) {
+      return Text(copy.addAssessmentRecorded, style: style);
+    }
+    final sum = graded.question.answer;
+    if (graded.response == null) {
+      return Text(copy.addSkipped(sum), style: style);
+    }
+    final colors = theme.colorScheme;
+    final color = graded.correct ? colors.primary : colors.error;
+    return Row(
+      children: [
+        Icon(
+          graded.correct ? Icons.check_circle_rounded : Icons.cancel_rounded,
+          color: color,
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            graded.correct ? copy.addCorrect(sum) : copy.addIncorrect(sum),
+            style: style?.copyWith(color: color),
+          ),
+        ),
       ],
     );
   }

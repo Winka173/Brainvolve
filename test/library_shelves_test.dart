@@ -38,4 +38,54 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('New only marks unplayed games and refreshes after returning', (
+    tester,
+  ) async {
+    final copy = lookupAppLocalizations(const Locale('en'));
+    const played = GameDefinition.logic;
+    const unplayed = GameDefinition.addition;
+    final history = [played];
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: GameLibraryScreen(
+          recent: () async => List.of(history),
+          openGame: (game) => Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                onPressed: () {
+                  history.insert(0, game);
+                  Navigator.pop(context);
+                },
+                child: const Text('Finish game'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    Future<void> search(GameDefinition game) async {
+      await tester.enterText(find.byType(TextField), game.id);
+      await tester.pumpAndSettle();
+    }
+
+    await search(played);
+    expect(find.text(played.title(copy)), findsOneWidget);
+    expect(find.text(copy.libraryNew), findsNothing);
+
+    await search(unplayed);
+    expect(find.text(copy.libraryNew), findsOneWidget);
+    final tile = find.text(unplayed.title(copy));
+    await tester.ensureVisible(tile);
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Finish game'));
+    await tester.pumpAndSettle();
+    expect(tile, findsOneWidget);
+    expect(find.text(copy.libraryNew), findsNothing);
+  });
 }

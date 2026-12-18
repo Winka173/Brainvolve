@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../app/today_card.dart';
@@ -10,7 +12,7 @@ import 'streak.dart';
 import '../../core/design/rive_art.dart';
 
 /// The streak on home: a flame and the day count; tapping opens the
-/// calendar of played days and the rest-day rules.
+/// calendar of played days and the next milestone.
 class StreakPill extends StatefulWidget {
   const StreakPill({super.key, required this.activity, this.now});
 
@@ -26,6 +28,9 @@ class _StreakPillState extends State<StreakPill> with RouteAware {
   StreakSummary? _streak;
   final _pillKey = GlobalKey();
   var _arrivals = 0;
+  var _loadRequest = 0;
+  late final AppLifecycleListener _lifecycle;
+  Timer? _midnight;
 
   DateTime get _now => widget.now?.call() ?? DateTime.now();
 
@@ -33,7 +38,8 @@ class _StreakPillState extends State<StreakPill> with RouteAware {
   void initState() {
     super.initState();
     homeRefreshTick.addListener(_load);
-    _load();
+    _lifecycle = AppLifecycleListener(onResume: _refreshDate);
+    _refreshDate();
   }
 
   @override
@@ -45,6 +51,8 @@ class _StreakPillState extends State<StreakPill> with RouteAware {
 
   @override
   void dispose() {
+    _midnight?.cancel();
+    _lifecycle.dispose();
     homeRefreshTick.removeListener(_load);
     homeRouteObserver.unsubscribe(this);
     super.dispose();
@@ -53,14 +61,23 @@ class _StreakPillState extends State<StreakPill> with RouteAware {
   @override
   void didPopNext() => _load();
 
+  void _refreshDate() {
+    final now = _now;
+    final tomorrow = DateTime(now.year, now.month, now.day + 1);
+    _midnight?.cancel();
+    _midnight = Timer(tomorrow.difference(now), _refreshDate);
+    _load();
+  }
+
   Future<void> _load() async {
+    final request = ++_loadRequest;
     try {
       final days = await widget.activity(_now);
       final played = [
         for (final day in days)
           if (day.completions > 0) day.date,
       ];
-      if (!mounted) return;
+      if (!mounted || request != _loadRequest) return;
       final streak = computeStreak(played, _now);
       final before = _streak?.days;
       if (before != null && streak.days > before && mounted) {
@@ -185,8 +202,8 @@ class _StreakSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final days = {for (final d in played) DateTime(d.year, d.month, d.day)};
-    final today = DateTime(now.year, now.month, now.day);
+    final days = {for (final d in played) DateTime.utc(d.year, d.month, d.day)};
+    final today = DateTime.utc(now.year, now.month, now.day);
     // Twelve Monday-start weeks ending with this one.
     final start = today.subtract(
       Duration(days: today.weekday - DateTime.monday + 7 * 11),
@@ -208,7 +225,13 @@ class _StreakSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 6),
-            Text(streak.doneToday ? copy.streakDoneToday : copy.streakAtRisk),
+            Text(
+              streak.doneToday
+                  ? copy.streakDoneToday
+                  : streak.days == 0
+                  ? copy.streakStart
+                  : copy.streakAtRisk,
+            ),
             if (streak.milestone case final m?) ...[
               const SizedBox(height: 12),
               // Celebrate only on the day the milestone is reached.
@@ -272,10 +295,8 @@ class _StreakSheet extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 16),
-            Text(copy.streakRestRule(restsPerWeek - streak.restsUsedThisWeek)),
             if (next.isNotEmpty) ...[
-              const SizedBox(height: 8),
+              const SizedBox(height: 16),
               Text(copy.streakNext(next.first - streak.days, next.first)),
             ],
           ],

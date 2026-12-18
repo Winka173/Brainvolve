@@ -581,6 +581,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
             recent: () async => (await widget.historyStore.completedHistory(
               limit: 100,
             )).entries,
+            recentGames: _recentGames,
             openQuick: switch (widget.dailyChallengeStore) {
               final seeded? => (context) => _push(
                 context,
@@ -653,8 +654,17 @@ class _CogniviaAppState extends State<CogniviaApp> {
   int _seed(int maximum) => Random().nextInt(maximum) + 1;
 
   Future<List<GameDefinition>> _recentGames() async {
-    final page = await widget.historyStore.completedHistory(limit: 60);
-    return {for (final entry in page.entries) entry.game}.toList();
+    final played = <GameDefinition>{};
+    HistoryCursor? after;
+    do {
+      final page = await widget.historyStore.completedHistory(
+        after: after,
+        limit: 100,
+      );
+      played.addAll(page.entries.map((entry) => entry.game));
+      after = page.next;
+    } while (after != null && played.length < GameDefinition.values.length);
+    return played.toList();
   }
 
   Widget _screenForGame(GameDefinition game, {int? seed, bool? timed}) =>
@@ -980,6 +990,7 @@ class _Home extends StatelessWidget {
     required this.settingsBusy,
     required this.loadToday,
     required this.recent,
+    required this.recentGames,
     required this.allHistory,
     required this.activity,
     this.openQuick,
@@ -1002,6 +1013,7 @@ class _Home extends StatelessWidget {
   final bool premiumUnlocked;
   final Future<DailyTrainingPlan> Function(DateTime day) loadToday;
   final Future<List<HistoryEntry>> Function() recent;
+  final Future<List<GameDefinition>> Function() recentGames;
   final Future<List<HistoryEntry>> Function() allHistory;
   final ValueChanged<BuildContext>? openQuick;
   final Future<List<HistoryActivityDay>> Function(DateTime asOf) activity;
@@ -1022,6 +1034,7 @@ class _Home extends StatelessWidget {
                   builder: (_) => GameLibraryScreen(
                     openGame: openGame,
                     premiumUnlocked: premiumUnlocked,
+                    recent: recentGames,
                   ),
                 ),
               );

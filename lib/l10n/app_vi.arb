@@ -619,7 +619,7 @@
   "addInvalid": "Nhập một số nguyên gồm 1 đến 4 chữ số.",
   "addSkip": "Bỏ qua câu này",
   "addCorrect": "Chính xác. Tổng là {sum}.",
-  "addIncorrect": "Tổng đúng là {sum}.",
+  "addIncorrect": "Chưa đúng. Tổng đúng là {sum}.",
   "addSkipped": "Đã bỏ qua. Tổng là {sum}.",
   "addExplain": "Tách {number} thành {tens} và {ones}, rồi lần lượt cộng từng phần.",
   "addSummary": "Đúng {correct}/{total} câu · Bỏ qua {skipped} câu",
@@ -3869,5 +3869,8 @@
   "weeklyPuzzleTitle": "Câu đố của tuần",
   "weeklyPuzzleBody": "{game}: cùng một đề cho mọi người từ thứ hai tới chủ nhật.",
   "weeklyPuzzlePlay": "Chơi câu đố của tuần",
+  "leaveGameTitle": "Rời trò chơi này?",
+  "leaveGameStay": "Ở lại",
+  "streakStart": "Hoàn thành một trò chơi hôm nay để bắt đầu chuỗi.",
   "creditsWords": "Danh sách từ"
 }

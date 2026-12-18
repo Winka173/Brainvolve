@@ -37,7 +37,7 @@ class GameLibraryScreen extends StatefulWidget {
   /// Opens with this skill already filtered, e.g. from a home suggestion.
   final SkillAxis? initialSkill;
 
-  /// Most recently played games, newest first.
+  /// All games with a completed session, ordered by most recent completion.
   final Future<List<GameDefinition>> Function()? recent;
 
   /// Favourite game ids, kept on the device.
@@ -55,18 +55,36 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
   final _query = TextEditingController();
   late SkillAxis? _skill = widget.initialSkill;
   var _recent = const <GameDefinition>[];
+  var _historyLoaded = false;
+  var _historyRequest = 0;
   var _favourites = <String>{};
   var _sort = _LibrarySort.catalog;
 
   @override
   void initState() {
     super.initState();
-    widget.recent?.call().then((games) {
-      if (mounted) setState(() => _recent = games);
-    });
+    _loadRecent();
     widget.loadFavourites?.call().then((ids) {
       if (mounted) setState(() => _favourites = ids);
     });
+  }
+
+  Future<void> _loadRecent() async {
+    final recent = widget.recent;
+    if (recent == null) return;
+    final request = ++_historyRequest;
+    try {
+      final games = await recent();
+      if (!mounted || request != _historyRequest) return;
+      setState(() {
+        _recent = games;
+        _historyLoaded = true;
+      });
+    } on Exception {
+      // A missing history result cannot tell us which games are new.
+    } on StateError {
+      // The store may be closing.
+    }
   }
 
   final _shelfKey = GlobalKey();
@@ -121,9 +139,12 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
     _untimed = false;
   });
 
-  void _launch(GameDefinition game) => Navigator.of(
-    context,
-  ).push(MaterialPageRoute<void>(builder: (_) => widget.openGame(game)));
+  Future<void> _launch(GameDefinition game) async {
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => widget.openGame(game)));
+    if (mounted) await _loadRecent();
+  }
 
   Future<void> _chooseSkill(AppLocalizations copy) async {
     final brightness = Theme.of(context).brightness;
@@ -394,8 +415,11 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                                                   game: games[i],
                                                   favourite: _favourites
                                                       .contains(games[i].id),
-                                                  played: recentOrder
-                                                      .containsKey(games[i]),
+                                                  isNew:
+                                                      _historyLoaded &&
+                                                      !recentOrder.containsKey(
+                                                        games[i],
+                                                      ),
                                                   onLongPress:
                                                       widget.saveFavourites ==
                                                           null
@@ -527,7 +551,7 @@ class _LibraryCard extends StatelessWidget {
     required this.locked,
     required this.onTap,
     this.favourite = false,
-    this.played = true,
+    this.isNew = false,
     this.freeThisWeek = false,
     this.onLongPress,
   });
@@ -536,7 +560,7 @@ class _LibraryCard extends StatelessWidget {
   final bool locked;
   final VoidCallback onTap;
   final bool favourite;
-  final bool played;
+  final bool isNew;
   final bool freeThisWeek;
   final VoidCallback? onLongPress;
 
@@ -578,7 +602,7 @@ class _LibraryCard extends StatelessWidget {
                         shadows: [Shadow(blurRadius: 6)],
                       ),
                     ),
-                  if (!played && !locked)
+                  if (isNew && !locked)
                     Positioned(
                       bottom: 8,
                       left: 8,

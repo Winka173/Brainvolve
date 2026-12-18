@@ -1,6 +1,5 @@
 import 'package:cognivia/app/cognivia_app.dart';
-import 'dart:typed_data';
-
+import 'package:cognivia/app/primary_navigation.dart';
 import 'package:cognivia/core/design/cognivia_theme.dart';
 import 'package:cognivia/core/storage/app_settings.dart';
 import 'package:cognivia/core/storage/backup_files.dart';
@@ -13,6 +12,8 @@ import 'package:cognivia/games/framework/game_definition.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The redesigned screens at the hardest supported layout: 320 px wide,
@@ -24,6 +25,78 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   }
+
+  testWidgets('Vietnamese bottom labels stay on one line at 200% text', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.runAsync(() async {
+      final fonts = FontLoader('Be Vietnam Pro');
+      for (final weight in ['Regular', 'SemiBold', 'ExtraBold']) {
+        fonts.addFont(rootBundle.load('assets/fonts/BeVietnamPro-$weight.ttf'));
+      }
+      await fonts.load();
+    });
+    const empty = SizedBox.shrink();
+    final copy = lookupAppLocalizations(const Locale('vi'));
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('vi'),
+        theme: cogniviaTheme(Brightness.light),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: PrimaryNavigation(
+          home: empty,
+          train: () => empty,
+          games: () => empty,
+          insights: () => empty,
+          journey: () => empty,
+        ),
+      ),
+    );
+    final journey = find.text(copy.journeyTitle);
+    for (final width in [350.0, 390.0, 768.0]) {
+      tester.view.physicalSize = Size(width, 900);
+      await tester.pumpAndSettle();
+      await tester.tap(journey);
+      await tester.pumpAndSettle();
+
+      final labels = [
+        copy.navHome,
+        copy.navTrain,
+        copy.gameLibrary,
+        copy.navInsights,
+        copy.journeyTitle,
+      ];
+      for (final (i, label) in labels.indexed) {
+        final finder = find.text(label);
+        final paragraph = tester.renderObject<RenderParagraph>(finder);
+        final boxes = paragraph.getBoxesForSelection(
+          TextSelection(baseOffset: 0, extentOffset: label.length),
+        );
+        expect(
+          boxes.map((box) => box.top).toSet(),
+          hasLength(1),
+          reason:
+              '$label at $width px (${paragraph.size}, '
+              'intrinsic width ${paragraph.getMaxIntrinsicWidth(80)})',
+        );
+        expect(
+          tester.getTopLeft(finder).dx,
+          greaterThanOrEqualTo(width * i / 5),
+        );
+        expect(
+          tester.getTopRight(finder).dx,
+          lessThanOrEqualTo(width * (i + 1) / 5),
+        );
+      }
+      expect(tester.takeException(), isNull);
+    }
+  });
 
   for (final (label, highContrast) in [
     ('dark', false),

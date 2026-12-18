@@ -913,7 +913,7 @@
   "addSkip": "Skip this question",
   "addCorrect": "Correct. The sum is {sum}.",
   "@addCorrect": {"placeholders": {"sum": {"type": "int"}}},
-  "addIncorrect": "The correct sum is {sum}.",
+  "addIncorrect": "Incorrect. The correct sum is {sum}.",
   "@addIncorrect": {"placeholders": {"sum": {"type": "int"}}},
   "addSkipped": "Skipped. The sum is {sum}.",
   "@addSkipped": {"placeholders": {"sum": {"type": "int"}}},
@@ -12528,5 +12528,8 @@
     }
   },
   "weeklyPuzzlePlay": "Play this week's puzzle",
+  "leaveGameTitle": "Leave this game?",
+  "leaveGameStay": "Stay",
+  "streakStart": "Finish one game today to start a streak.",
   "creditsWords": "Word lists"
 }

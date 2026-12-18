@@ -43,7 +43,7 @@ void main() {
 
   final input = find.byKey(const ValueKey('addition-answer'));
 
-  testWidgets('leaving a scored question checkpoints visible time', (
+  testWidgets('system Back offers Stay or Leave and checkpoints visible time', (
     tester,
   ) async {
     var ticks = 0;
@@ -74,11 +74,50 @@ void main() {
     await press(tester, 'Open Quick Addition');
     await press(tester, 'Start session');
     ticks += 1700;
-    await tester.tap(find.byTooltip('Back'));
+    await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
+    expect(find.text('Leave this game?'), findsOneWidget);
+    ticks += 30000;
+    await press(tester, 'Stay');
+    expect(find.text('Round 1 of 12'), findsOneWidget);
+    expect(tester.widget<TextField>(input).focusNode!.hasPrimaryFocus, isTrue);
+    ticks += 300;
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    await press(tester, 'Leave');
     expect(find.text('Open Quick Addition'), findsOneWidget);
-    expect((await store.activeAddition())!.activeMs, 1700);
+    expect((await store.activeAddition())!.activeMs, 2000);
     expect((await store.activeAddition())!.revision, 0);
+  });
+
+  testWidgets('each round focuses input and gives distinct answer feedback', (
+    tester,
+  ) async {
+    await open(tester, const Locale('vi'));
+    final copy = lookupAppLocalizations(const Locale('vi'));
+    await press(tester, copy.start);
+    final deck = (await store.activeAddition())!.replay().deck;
+    final theme = Theme.of(tester.element(input));
+
+    expect(tester.widget<TextField>(input).focusNode!.hasPrimaryFocus, isTrue);
+    tester.testTextInput.enterText('0');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    final wrong = find.text(copy.addIncorrect(deck.questions[0].answer));
+    expect(wrong, findsOneWidget);
+    expect(tester.widget<Text>(wrong).style!.color, theme.colorScheme.error);
+    expect(find.byIcon(Icons.cancel_rounded), findsOneWidget);
+
+    await press(tester, copy.next);
+    expect(tester.widget<TextField>(input).focusNode!.hasPrimaryFocus, isTrue);
+    final sum = deck.questions[1].answer;
+    tester.testTextInput.enterText('$sum');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    final right = find.text(copy.addCorrect(sum));
+    expect(right, findsOneWidget);
+    expect(tester.widget<Text>(right).style!.color, theme.colorScheme.primary);
+    expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
   });
 
   testWidgets('ordinary active time stops on pause, feedback and background', (

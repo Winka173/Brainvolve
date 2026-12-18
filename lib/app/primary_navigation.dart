@@ -61,7 +61,9 @@ class _PrimaryNavigationState extends State<PrimaryNavigation> {
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     // Tablets and desktops use a side rail; phones keep the bottom bar.
-    final wide = MediaQuery.sizeOf(context).width >= 840;
+    final width = MediaQuery.sizeOf(context).width;
+    final wide = width >= 840;
+    final labelStyle = NavigationBarTheme.of(context).labelTextStyle;
     final items = [
       (Icons.home_outlined, Icons.home_rounded, copy.navHome),
       (Icons.today_outlined, Icons.today_rounded, copy.navTrain),
@@ -166,33 +168,43 @@ class _PrimaryNavigationState extends State<PrimaryNavigation> {
                       borderRadius: const BorderRadius.vertical(
                         top: Radius.circular(28),
                       ),
-                      child: NavigationBar(
-                        backgroundColor: Colors.transparent,
-                        height: _compact ? 62 : null,
-                        animationDuration: Motion.of(
-                          context,
-                          MotionToken.effects,
-                        ),
-                        selectedIndex: _selected.index,
-                        onDestinationSelected: _select,
-                        labelBehavior:
-                            _compact || MediaQuery.sizeOf(context).width < 350
-                            ? NavigationDestinationLabelBehavior
-                                  .onlyShowSelected
-                            : NavigationDestinationLabelBehavior.alwaysShow,
-                        destinations: [
-                          for (final (i, (icon, selected, label))
-                              in items.indexed)
-                            NavigationDestination(
-                              icon: Icon(icon),
-                              selectedIcon: _NavIcon(
-                                index: i,
-                                tick: _taps,
-                                child: Icon(selected),
+                      child: MediaQuery.withClampedTextScaling(
+                        maxScaleFactor: 1,
+                        child: NavigationBar(
+                          backgroundColor: Colors.transparent,
+                          labelPadding: EdgeInsets.zero,
+                          labelTextStyle: width < 400 && labelStyle != null
+                              ? WidgetStateProperty.resolveWith(
+                                  (states) => labelStyle
+                                      .resolve(states)
+                                      ?.copyWith(fontSize: 11),
+                                )
+                              : null,
+                          height: _compact ? 62 : null,
+                          animationDuration: Motion.of(
+                            context,
+                            MotionToken.effects,
+                          ),
+                          selectedIndex: _selected.index,
+                          onDestinationSelected: _select,
+                          labelBehavior: _compact || width < 350
+                              ? NavigationDestinationLabelBehavior
+                                    .onlyShowSelected
+                              : NavigationDestinationLabelBehavior.alwaysShow,
+                          destinations: [
+                            for (final (i, (icon, selected, label))
+                                in items.indexed)
+                              NavigationDestination(
+                                icon: Icon(icon),
+                                selectedIcon: _NavIcon(
+                                  index: i,
+                                  tick: _taps,
+                                  child: Icon(selected),
+                                ),
+                                label: label,
                               ),
-                              label: label,
-                            ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),
