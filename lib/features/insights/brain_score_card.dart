@@ -48,38 +48,40 @@ class _BrainScoreCardState extends State<BrainScoreCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              runSpacing: 8,
               children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        copy.brainScoreTitle,
-                        style: theme.textTheme.titleMedium,
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      copy.brainScoreTitle,
+                      style: theme.textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${score.value}',
+                      style: theme.textTheme.displaySmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: theme.colorScheme.primary,
                       ),
-                      const SizedBox(height: 4),
+                      semanticsLabel: copy.brainScoreTitle,
+                    ),
+                    if (score.weeklyChange != 0)
                       Text(
-                        '${score.value}',
-                        style: theme.textTheme.displaySmall?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: theme.colorScheme.primary,
+                        score.weeklyChange > 0
+                            ? copy.brainScoreWeeklyUp(score.weeklyChange)
+                            : copy.brainScoreWeeklyDown(-score.weeklyChange),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: score.weeklyChange > 0
+                              ? const Color(0xFF2E7D32)
+                              : theme.colorScheme.error,
                         ),
-                        semanticsLabel: copy.brainScoreTitle,
                       ),
-                      if (score.weeklyChange != 0)
-                        Text(
-                          score.weeklyChange > 0
-                              ? copy.brainScoreWeeklyUp(score.weeklyChange)
-                              : copy.brainScoreWeeklyDown(-score.weeklyChange),
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: score.weeklyChange > 0
-                                ? const Color(0xFF2E7D32)
-                                : theme.colorScheme.error,
-                          ),
-                        ),
-                    ],
-                  ),
+                  ],
                 ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
