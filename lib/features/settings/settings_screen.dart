@@ -1,3 +1,5 @@
+import '../../core/cloud/cloud_account.dart';
+import '../cloud/cloud_screen.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/audio/feedback_audio.dart';
@@ -292,6 +294,17 @@ class SettingsScreen extends StatelessWidget {
                       color: Theme.of(context).colorScheme.secondary,
                       onTap: () => openBackup(context),
                     ),
+                    if (CloudAccount.instance case final cloud?)
+                      BvSheetOption(
+                        icon: Icons.cloud_outlined,
+                        label: copy.cloudTitle,
+                        color: Theme.of(context).colorScheme.primary,
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => CloudScreen(account: cloud),
+                          ),
+                        ),
+                      ),
                     BvSheetOption(
                       icon: Icons.favorite_outline_rounded,
                       label: copy.settingsCredits,

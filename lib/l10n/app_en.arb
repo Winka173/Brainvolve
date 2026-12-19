@@ -16621,5 +16621,23 @@
         "type": "int"
       }
     }
-  }
+  },
+  "cloudTitle": "Cloud account",
+  "cloudNotConfigured": "Cloud sync is not available in this build.",
+  "cloudSignInTitle": "Back up your progress",
+  "cloudSignInBody": "Sign in with a one-time email code to sync progress across devices. Optional: everything works offline without an account.",
+  "cloudEmailLabel": "Email",
+  "cloudCodeLabel": "Code from email",
+  "cloudSendCode": "Send code",
+  "cloudVerifyCode": "Sign in",
+  "cloudSendFailed": "Could not send the code. Check the address and try again.",
+  "cloudCodeFailed": "The code did not work. Try again.",
+  "cloudSignedInAs": "Signed in",
+  "cloudSyncNow": "Sync now",
+  "cloudSyncFailed": "Sync failed. Try again later.",
+  "cloudSignOut": "Sign out",
+  "cloudDeleteTitle": "Delete account",
+  "cloudDeleteBody": "Deleting removes the account and all cloud data. Local progress on this device is kept.",
+  "cloudDeleteConfirm": "Really delete the account and all cloud data? This cannot be undone.",
+  "cloudDeleteFailed": "Deletion failed. Try again later."
 }

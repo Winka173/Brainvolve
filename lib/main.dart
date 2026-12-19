@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import 'app/cognivia_app.dart';
+import 'core/cloud/cloud_account.dart';
 import 'core/audio/game_music.dart';
 import 'core/audio/haptics.dart';
 import 'core/design/moment_memory.dart';
@@ -19,6 +20,7 @@ import 'core/storage/progress_database_native.dart'
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   startRive();
+  CloudAccount.boot();
   final store = MemorySqlStore.open(openProgressDatabase);
   ReviewPrompt.loadText = store.loadAppText;
   ReviewPrompt.saveText = store.saveAppText;
