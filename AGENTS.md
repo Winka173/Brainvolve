@@ -162,3 +162,14 @@ Order: (1) enum + content index + picker for N languages + tests; (2) open-data 
 
 ## Known doc gaps
 The spec (§04) asks for `docs/PRODUCT_SPEC.md`, `ARCHITECTURE.md`, `IMPLEMENTATION_STATUS.md`, `DECISIONS.md` and `KNOWN_LIMITATIONS.md`. None of them exist yet. Until they do, status lives in the handoff, the audit and the manifest.
+
+## Round 8 (owner, Dec 2026): Brinzo-style features + backend
+Owner reviewed a competitor's store shots (Downloads) and asked to do everything except store screenshots:
+1. Overall brain score + tiers (Beginner/Intermediate/Advanced/Expert, "N points to next"), +this week, daily score chart 7d/30d/all.
+2. Numbered levels 1-999 for puzzle games (seeded, rising difficulty, saved progress); consider drag-block shape-fill puzzle if none exists.
+3. Result screen: percentile estimate ("faster than about X%" from published norms, labelled estimate; later server data), New personal best badge, best/rounds/history.
+4. Puzzle play aids: moves vs par, one-line rule on board, fill % progress, hint/restart in top bar.
+5. Word Grid: "N words hidden · 4+ letters" counter, wooden tile look.
+Backend: optional account + background sync + anonymous score distributions for percentiles; follow how sibling projects (e.g. C:\Users\Winka\Projects\miyori*) did their backend.
+Backend reference (Miyori, C:\Users\Winka\Projects\Miyori): Supabase via supabase_flutter 2.18.3 (+ firebase_messaging only for push). Config through --dart-define keys (SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SIGN_IN_METHODS, PRIVACY_URL, TERMS_URL, product IDs) with a committed example JSON and a local JSON (--dart-define-from-file). lib/core/cloud_account.dart: Supabase.initialize, email OTP + signInWithOAuth; lib/ui/cloud_account_deletion.dart. supabase/: config.toml, migrations/*.sql (private schema, `revoke all ... from anon, authenticated`, client writes only through security-definer RPCs, no direct table access), functions/ (Deno edge functions: delete-account, verify-purchase). Brainvolve plan: same pattern: schema brainvolve_cloud (profiles, history sync by revision cursor, anonymous score histograms per game/tier/age band), RPCs push_history/pull_history/submit_scores/get_distribution, edge function delete-brainvolve-account; app works fully without config (cloud off when URL empty).
+Order: 1 brain score+tiers+chart -> 2 numbered levels -> 3 result percentile/PB -> 4 puzzle aids -> 5 Word Grid counter -> backend (account, sync, distributions).
