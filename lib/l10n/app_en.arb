@@ -16653,5 +16653,13 @@
       }
     }
   },
-  "cloudRestoreEmpty": "No cloud backup yet."
+  "cloudRestoreEmpty": "No cloud backup yet.",
+  "resultBeatsPlayers": "Better than about {pct}% of players",
+  "@resultBeatsPlayers": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -146,7 +146,7 @@ begin
   select count(*), count(*) filter (where s.share < for_share)
     into total, below
     from brainvolve_cloud.score_entries s
-    where s.game = for_game and s.tier = for_tier;
+    where s.game = for_game and (for_tier = 'all' or s.tier = for_tier);
   return jsonb_build_object(
     'samples', total,
     'beats', case when total = 0 then null else below::real / total end);

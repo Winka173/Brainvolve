@@ -147,6 +147,9 @@ class _CloudScreenState extends State<CloudScreen> {
                       _message = null;
                     });
                     final outcome = await account.sync!.push();
+                    if (outcome is CloudSyncPushed) {
+                      await account.sync!.submitRecentScores();
+                    }
                     if (!mounted) return;
                     setState(() {
                       _busy = false;

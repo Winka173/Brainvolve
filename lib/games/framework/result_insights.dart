@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../core/cloud/cloud_account.dart';
 import '../../core/storage/game_history.dart';
 import '../../core/storage/history_scope.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -36,7 +37,13 @@ class ResultInsights extends StatelessWidget {
       builder: (context, snap) {
         final entries = snap.data;
         if (entries == null) return const SizedBox.shrink();
-        return _insights(context, entries);
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _insights(context, entries),
+            _PercentileLine(game: game, share: score / maximum),
+          ],
+        );
       },
     );
   }
@@ -172,6 +179,44 @@ class ResultInsights extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: children,
       ),
+    );
+  }
+}
+
+/// "Better than about X% of players", shown only once the server has at
+/// least twenty sessions for this game. Falls back to nothing offline or
+/// below the sample floor - never a fabricated number.
+class _PercentileLine extends StatelessWidget {
+  const _PercentileLine({required this.game, required this.share});
+
+  final GameDefinition game;
+  final double share;
+
+  @override
+  Widget build(BuildContext context) {
+    final account = CloudAccount.instance;
+    if (account == null || !account.signedIn) return const SizedBox.shrink();
+    return FutureBuilder<({double beats, int samples})?>(
+      future: account.percentile(game.id, 'all', share),
+      builder: (context, snap) {
+        final result = snap.data;
+        if (result == null || result.samples < 20) {
+          return const SizedBox.shrink();
+        }
+        final pct = (result.beats * 100).round().clamp(1, 99);
+        return Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              AppLocalizations.of(context).resultBeatsPlayers(pct),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.primary,
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

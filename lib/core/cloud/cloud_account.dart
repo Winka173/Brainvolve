@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../storage/game_history.dart';
 import '../storage/progress_backup.dart';
 import 'cloud_config.dart';
 import 'cloud_sync.dart';
@@ -29,6 +30,8 @@ class CloudAccount extends ChangeNotifier {
   /// Boots Supabase once at startup when dart-defines are present. Safe to
   /// call in every case; a no-op without configuration.
   static Future<CloudAccount?> boot([ProgressBackupStore? backupStore]) async {
+    // note: backupStore doubles as the history and watermark source in the
+    // production wiring (MemorySqlStore implements all three roles).
     if (_instance != null) return _instance;
     if (!brainvolveCloudConfigured()) return null;
     await Supabase.initialize(
@@ -36,7 +39,16 @@ class CloudAccount extends ChangeNotifier {
       publishableKey: brainvolveSupabaseKey,
     );
     _instance = CloudAccount._(Supabase.instance.client)
-      .._backupStore = backupStore;
+      .._backupStore = backupStore
+      .._historyStore = backupStore is GameHistoryStore
+          ? backupStore as GameHistoryStore
+          : null
+      .._marks = backupStore != null
+          ? (
+              load: (backupStore as dynamic).loadAppText,
+              save: (backupStore as dynamic).saveAppText,
+            )
+          : null;
     _instance!._client.auth.onAuthStateChange.listen(
       (_) => _instance!._refresh(),
     );
@@ -50,10 +62,23 @@ class CloudAccount extends ChangeNotifier {
 
   final SupabaseClient _client;
   ProgressBackupStore? _backupStore;
+  GameHistoryStore? _historyStore;
+  dynamic _marks;
 
   /// Backup sync bound to the store passed at boot, when available.
-  CloudSync? get sync =>
-      _backupStore == null ? null : CloudSync(_backupStore!, this);
+  CloudSync? get sync => _backupStore == null
+      ? null
+      : CloudSync(
+          _backupStore!,
+          this,
+          history: _historyStore,
+          watermarkStore: _marks == null
+              ? null
+              : (
+                  load: _marks.load as Future<String?> Function(String),
+                  save: _marks.save as Future<void> Function(String, String),
+                ),
+        );
 
   var _status = brainvolveCloudConfigured() || _instance != null
       ? CloudStatus.signedOut

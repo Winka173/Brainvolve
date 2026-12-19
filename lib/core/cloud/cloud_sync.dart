@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../storage/game_history.dart';
 import '../storage/progress_backup.dart';
 import 'cloud_account.dart';
 
@@ -30,10 +31,19 @@ final class CloudSyncFailed implements CloudSyncOutcome {
 }
 
 class CloudSync {
-  CloudSync(this.store, this.account);
+  CloudSync(this.store, this.account, {this.history, this.watermarkStore});
 
   final ProgressBackupStore store;
   final CloudAccount account;
+
+  /// Optional score-event plumbing: history source plus a watermark store
+  /// (`loadAppText`/`saveAppText` shaped) tracking what was already sent.
+  final GameHistoryStore? history;
+  final ({
+    Future<String?> Function(String key) load,
+    Future<void> Function(String key, String value) save,
+  })?
+  watermarkStore;
 
   Map<String, Object?> _wrap(ProgressBackup backup) => {
     'kind': 'brainvolve-backup',
@@ -60,6 +70,40 @@ class CloudSync {
       return CloudSyncFailed(const BackupTooLarge());
     } on Object catch (error) {
       return CloudSyncFailed(error);
+    }
+  }
+
+  /// Submit finished-session scores since the last watermark. Shares only;
+  /// no content data leaves the device. Returns how many were sent.
+  Future<int> submitRecentScores() async {
+    final source = history;
+    final marks = watermarkStore;
+    if (source == null || marks == null || !account.signedIn) return 0;
+    try {
+      final entries = await source.historyForExport();
+      final watermark = DateTime.tryParse(
+        await marks.load('scores_watermark') ?? '',
+      );
+      final fresh = [
+        for (final e in entries)
+          if (e.maximum > 0 &&
+              (watermark == null || e.completedAt.isAfter(watermark)))
+            {
+              'game': e.game.id,
+              'tier': e.tier,
+              'share': e.score / e.maximum,
+              'playedAt': e.completedAt.toUtc().toIso8601String(),
+            },
+      ];
+      if (fresh.isEmpty) return 0;
+      await account.submitScores(fresh.take(50).toList());
+      final newest = entries
+          .map((e) => e.completedAt)
+          .reduce((a, b) => a.isAfter(b) ? a : b);
+      await marks.save('scores_watermark', newest.toIso8601String());
+      return fresh.length;
+    } on Object {
+      return 0;
     }
   }
 

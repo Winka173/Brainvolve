@@ -4009,5 +4009,13 @@
       }
     }
   },
-  "cloudRestoreEmpty": "Chưa có bản sao lưu trên cloud."
+  "cloudRestoreEmpty": "Chưa có bản sao lưu trên cloud.",
+  "resultBeatsPlayers": "Tốt hơn khoảng {pct}% người chơi",
+  "@resultBeatsPlayers": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  }
 }
