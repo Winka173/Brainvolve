@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/puzzle_levels.dart';
 import 'futoshiki_screen.dart' show latinConflict, latinDigit, latinLabel;
 import 'grid_puzzle.dart';
 import 'grid_puzzle_board.dart';
@@ -13,10 +14,12 @@ class SkyscrapersScreen extends StatelessWidget {
     super.key,
     required this.initialSeed,
     required this.store,
+    this.levelStore,
   });
 
   final int initialSeed;
   final SkyscrapersStore store;
+  final PuzzleLevelStore? levelStore;
 
   @override
   Widget build(BuildContext context) {
@@ -27,6 +30,8 @@ class SkyscrapersScreen extends StatelessWidget {
       SkyscrapersConflict
     >(
       initialSeed: initialSeed,
+      levelStore: levelStore,
+      levelGameId: SkyscrapersDeck.gameId,
       title: copy.skyscrapersTitle,
       introduction: copy.skyscrapersIntro,
       resultTitle: copy.skyscrapersResult,

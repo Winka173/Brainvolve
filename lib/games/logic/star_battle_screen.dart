@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/puzzle_levels.dart';
 import 'grid_puzzle.dart';
 import 'grid_puzzle_board.dart';
 import 'star_battle_rules.dart';
@@ -12,10 +13,12 @@ class StarBattleScreen extends StatelessWidget {
     super.key,
     required this.initialSeed,
     required this.store,
+    this.levelStore,
   });
 
   final int initialSeed;
   final StarBattleStore store;
+  final PuzzleLevelStore? levelStore;
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +29,8 @@ class StarBattleScreen extends StatelessWidget {
       StarBattleConflict
     >(
       initialSeed: initialSeed,
+      levelStore: levelStore,
+      levelGameId: StarBattleDeck.gameId,
       title: copy.starBattleTitle,
       introduction: copy.starBattleIntro,
       resultTitle: copy.starBattleResult,

@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../games/framework/expansion_game_store.dart';
 import '../games/framework/game_definition.dart';
+import '../games/framework/puzzle_levels.dart';
 import '../games/attention/attention_switch_screen.dart';
 import '../games/attention/difference_hunt_screen.dart';
 import '../games/attention/focus_shift_screen.dart';
@@ -171,6 +172,7 @@ Widget premiumGameScreen(
   GameDefinition game, {
   required int seed,
   required ExpansionGameStore store,
+  PuzzleLevelStore? levelStore,
 }) => switch (game.id) {
   'ATT04' => MovingTargetScreen(initialSeed: seed, store: store),
   'ATT05' => DifferenceHuntScreen(initialSeed: seed, store: store),
@@ -207,7 +209,11 @@ Widget premiumGameScreen(
   'LAN21' => LetterHiveScreen(initialSeed: seed, store: store),
   'LAN22' => MiniCrosswordScreen(initialSeed: seed, store: store),
   'LAN23' => ThemeSearchScreen(initialSeed: seed, store: store),
-  'LOG21' => NonogramScreen(initialSeed: seed, store: store),
+  'LOG21' => NonogramScreen(
+    initialSeed: seed,
+    store: store,
+    levelStore: levelStore,
+  ),
   'LOG03' => SymbolSequenceScreen(initialSeed: seed, store: store),
   'LOG05' => TruthLiesScreen(initialSeed: seed, store: store),
   'LOG07' => ConstraintPuzzleScreen(initialSeed: seed, store: store),
@@ -280,13 +286,25 @@ Widget premiumGameScreen(
   'PAT15' => MultiAttributeScreen(initialSeed: seed, store: store),
   'PRB03' => PipeConnectScreen(initialSeed: seed, store: store),
   'PRB04' => FlowNetworkScreen(initialSeed: seed, store: store),
-  'PRB05' => SokobanScreen(initialSeed: seed, store: store),
-  'PRB06' => UnblockScreen(initialSeed: seed, store: store),
+  'PRB05' => SokobanScreen(
+    initialSeed: seed,
+    store: store,
+    levelStore: levelStore,
+  ),
+  'PRB06' => UnblockScreen(
+    initialSeed: seed,
+    store: store,
+    levelStore: levelStore,
+  ),
   'PRB07' => ResourcePlannerScreen(initialSeed: seed, store: store),
   'PRB08' => RouteOptimizerScreen(initialSeed: seed, store: store),
   'PRB09' => BridgeBuilderScreen(initialSeed: seed, store: store),
   'PRB10' => CircuitPuzzleScreen(initialSeed: seed, store: store),
-  'PRB11' => SlidingPuzzleScreen(initialSeed: seed, store: store),
+  'PRB11' => SlidingPuzzleScreen(
+    initialSeed: seed,
+    store: store,
+    levelStore: levelStore,
+  ),
   'PRB12' => TrafficControlScreen(initialSeed: seed, store: store),
   'PRB13' => GearPuzzleScreen(initialSeed: seed, store: store),
   'PRB14' => ChainReactionScreen(initialSeed: seed, store: store),
@@ -315,12 +333,32 @@ Widget premiumGameScreen(
   'LOG22' => LogicMinesScreen(initialSeed: seed, store: store),
   'LOG23' => TakuzuScreen(initialSeed: seed, store: store),
   'LOG24' => FutoshikiScreen(initialSeed: seed, store: store),
-  'LOG25' => SkyscrapersScreen(initialSeed: seed, store: store),
-  'LOG26' => AkariScreen(initialSeed: seed, store: store),
-  'LOG27' => KenKenScreen(initialSeed: seed, store: store),
-  'LOG28' => StarBattleScreen(initialSeed: seed, store: store),
+  'LOG25' => SkyscrapersScreen(
+    initialSeed: seed,
+    store: store,
+    levelStore: levelStore,
+  ),
+  'LOG26' => AkariScreen(
+    initialSeed: seed,
+    store: store,
+    levelStore: levelStore,
+  ),
+  'LOG27' => KenKenScreen(
+    initialSeed: seed,
+    store: store,
+    levelStore: levelStore,
+  ),
+  'LOG28' => StarBattleScreen(
+    initialSeed: seed,
+    store: store,
+    levelStore: levelStore,
+  ),
   'LOG29' => MateInOneScreen(initialSeed: seed, store: store),
-  'PRB16' => LightsOutScreen(initialSeed: seed, store: store),
+  'PRB16' => LightsOutScreen(
+    initialSeed: seed,
+    store: store,
+    levelStore: levelStore,
+  ),
   'MAT21' => TileMergeScreen(initialSeed: seed, store: store),
   'MAT22' => DotEstimateScreen(initialSeed: seed, store: store),
   'MAT23' => MoreOrLessScreen(initialSeed: seed, store: store),
@@ -331,7 +369,11 @@ Widget premiumGameScreen(
   'MEM22' => NoRepeatScreen(initialSeed: seed, store: store),
   'PAT16' => DrumBeatScreen(initialSeed: seed, store: store),
   'SPA16' => TowerStackScreen(initialSeed: seed, store: store),
-  'PRB18' => NumberLinkScreen(initialSeed: seed, store: store),
+  'PRB18' => NumberLinkScreen(
+    initialSeed: seed,
+    store: store,
+    levelStore: levelStore,
+  ),
   'PRB17' => FlightPathScreen(initialSeed: seed, store: store),
   _ when game == GameDefinition.objectRecall => ObjectRecallScreen(
     initialSeed: seed,

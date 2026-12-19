@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/puzzle_levels.dart';
 import 'number_link_rules.dart';
 import 'number_link_session.dart';
 
@@ -12,10 +13,12 @@ class NumberLinkScreen extends StatelessWidget {
     super.key,
     required this.initialSeed,
     required this.store,
+    this.levelStore,
   });
 
   final int initialSeed;
   final NumberLinkStore store;
+  final PuzzleLevelStore? levelStore;
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +29,8 @@ class NumberLinkScreen extends StatelessWidget {
       NumberLinkConflict
     >(
       initialSeed: initialSeed,
+      levelStore: levelStore,
+      levelGameId: NumberLinkDeck.gameId,
       title: copy.numberLinkTitle,
       introduction: copy.numberLinkIntro,
       resultTitle: copy.numberLinkResult,

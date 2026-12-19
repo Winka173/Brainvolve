@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/design/motion.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/puzzle_levels.dart';
 import 'grid_puzzle.dart';
 import 'grid_puzzle_board.dart';
 import 'nonogram_rules.dart';
@@ -13,16 +14,20 @@ class NonogramScreen extends StatelessWidget {
     super.key,
     required this.initialSeed,
     required this.store,
+    this.levelStore,
   });
 
   final int initialSeed;
   final NonogramStore store;
+  final PuzzleLevelStore? levelStore;
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return ChoiceTrainingScreen<NonogramRun, NonogramSession, NonogramConflict>(
       initialSeed: initialSeed,
+      levelStore: levelStore,
+      levelGameId: NonogramDeck.gameId,
       title: copy.nonogramTitle,
       introduction: copy.nonogramIntro,
       resultTitle: copy.nonogramResult,

@@ -137,8 +137,9 @@ final class WordBoard {
   ];
 
   /// Whether [language] has an everyday word list for the word games.
-  static bool supports(WordLanguage language) =>
-      _supported[language] ??= commonWords(language).length >= 200 && () {
+  static bool supports(WordLanguage language) => _supported[language] ??=
+      commonWords(language).length >= 200 &&
+      () {
         try {
           _catalogue(language);
           return true;

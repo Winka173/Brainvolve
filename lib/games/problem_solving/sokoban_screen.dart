@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/puzzle_levels.dart';
 import 'sokoban_rules.dart';
 import 'sokoban_session.dart';
 import '../../core/design/motion.dart';
@@ -17,16 +18,20 @@ class SokobanScreen extends StatelessWidget {
     super.key,
     required this.initialSeed,
     required this.store,
+    this.levelStore,
   });
 
   final int initialSeed;
   final SokobanStore store;
+  final PuzzleLevelStore? levelStore;
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return ChoiceTrainingScreen<SokobanRun, SokobanSession, SokobanConflict>(
       initialSeed: initialSeed,
+      levelStore: levelStore,
+      levelGameId: SokobanDeck.gameId,
       title: copy.sokobanTitle,
       introduction: copy.sokobanIntro,
       resultTitle: copy.sokobanResult,

@@ -20,6 +20,8 @@ import '../../core/design/skill_palette.dart';
 import '../../core/storage/game_history.dart';
 import 'active_training_clock.dart';
 import 'choice_run.dart';
+import 'puzzle_level_ui.dart';
+import 'puzzle_levels.dart';
 import 'seeded_random.dart';
 import 'session_storage_notice.dart';
 import 'session_storage_state.dart';
@@ -60,6 +62,8 @@ class ChoiceTrainingScreen<
     this.responseAction,
     this.advanceLabel,
     this.showRoundProgress = true,
+    this.levelStore,
+    this.levelGameId,
   });
 
   final int initialSeed;
@@ -80,6 +84,11 @@ class ChoiceTrainingScreen<
   final String Function(AppLocalizations, R)? advanceLabel;
   final bool showRoundProgress;
 
+  /// Numbered-level progress store and the game key it uses. When both are
+  /// present the setup stage offers a Levels mode beside free play.
+  final PuzzleLevelStore? levelStore;
+  final String? levelGameId;
+
   @override
   State<ChoiceTrainingScreen<R, S, C>> createState() =>
       _ChoiceTrainingScreenState<R, S, C>();
@@ -97,6 +106,11 @@ class _ChoiceTrainingScreenState<
   late int _seed = widget.initialSeed;
   var _stage = _Stage.setup;
   var _tier = 0;
+  var _levelMode = false;
+  var _level = 1;
+  var _completedLevels = <int>{};
+  var _levelsLoaded = false;
+  var _levelRecorded = false;
   bool _practice = false;
   bool _freshCue = false;
   Stopwatch? _latency;
@@ -161,6 +175,10 @@ class _ChoiceTrainingScreenState<
   }, opening: true);
 
   Future<void> _start() => _write(() async {
+    if (_levelMode) {
+      _tier = puzzleTierIndex(_level, 3);
+      _seed = puzzleSeed(_level);
+    }
     final session = await widget.actions.start(_seed, _tier);
     if (!mounted) return;
     setState(() {
@@ -191,6 +209,25 @@ class _ChoiceTrainingScreenState<
   }
 
   /// Scrolls back to the top; longer distances take a little longer.
+  bool get _levelsOn => widget.levelStore != null && widget.levelGameId != null;
+
+  Future<void> _loadLevels() async {
+    if (!_levelsOn || _levelsLoaded) return;
+    final done = await widget.levelStore!.loadPuzzleLevels(widget.levelGameId!);
+    if (!mounted) return;
+    setState(() {
+      _completedLevels = done;
+      _levelsLoaded = true;
+    });
+  }
+
+  void _recordLevel() {
+    if (!_levelMode || _practice || _levelRecorded || !_levelsOn) return;
+    _levelRecorded = true;
+    _completedLevels = {..._completedLevels, _level};
+    widget.levelStore!.completePuzzleLevel(widget.levelGameId!, _level);
+  }
+
   void _top() {
     if (!_scroll.hasClients) return;
     final duration = Motion.forDistance(context, _scroll.offset);
@@ -253,6 +290,7 @@ class _ChoiceTrainingScreenState<
       setState(() {
         _run = saved.replay();
         if (saved.completedMs != null) {
+          _recordLevel();
           _active = null;
           _latest = saved;
           _stage = _Stage.puzzle;
@@ -611,21 +649,45 @@ class _ChoiceTrainingScreenState<
         buildExtra(context, locked),
         const SizedBox(height: 18),
       ],
-      ChoiceHeading(copy.difficulty),
-      const SizedBox(height: 8),
-      Wrap(
-        spacing: 8,
-        children: [
-          for (final (index, label) in tiers.indexed)
-            ChoiceChip(
-              selected: _tier == index,
-              label: Text(label),
-              onSelected: locked ? null : (_) => setState(() => _tier = index),
-            ),
-        ],
+      if (_levelsOn) ...[
+        Builder(
+          builder: (context) {
+            _loadLevels();
+            return const SizedBox.shrink();
+          },
+        ),
+        PuzzleModePicker(
+          levelMode: _levelMode,
+          level: _level,
+          doneCount: _completedLevels.length,
+          openLevel: highestOpenLevel(_completedLevels),
+          locked: locked,
+          onModeChanged: (mode) => setState(() => _levelMode = mode),
+          onLevelChanged: (level) => setState(() => _level = level),
+        ),
+        const SizedBox(height: 14),
+      ],
+      if (!_levelMode) ...[
+        ChoiceHeading(copy.difficulty),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final (index, label) in tiers.indexed)
+              ChoiceChip(
+                selected: _tier == index,
+                label: Text(label),
+                onSelected: locked
+                    ? null
+                    : (_) => setState(() => _tier = index),
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
+      ],
+      Text(
+        widget.tierDescription(_levelMode ? puzzleTierIndex(_level, 3) : _tier),
       ),
-      const SizedBox(height: 12),
-      Text(widget.tierDescription(_tier)),
       const SizedBox(height: 16),
       FilledButton(onPressed: locked ? null : _start, child: Text(copy.start)),
       const SizedBox(height: 8),
@@ -668,10 +730,12 @@ class _ChoiceTrainingScreenState<
     final run = _run!;
     final exhausted = _active?.canEdit == false;
     return [
-      if (_practice || widget.showRoundProgress)
+      if (_practice || widget.showRoundProgress || _levelMode)
         Text(
           _practice
               ? copy.practice
+              : _levelMode
+              ? '${copy.puzzleLevel(_level)} · ${copy.sequenceRound(run.round + 1, run.roundCount)}'
               : copy.sequenceRound(run.round + 1, run.roundCount),
         ),
       const SizedBox(height: 8),
@@ -730,14 +794,19 @@ class _ChoiceTrainingScreenState<
         onPressed: storageLocked
             ? null
             : () {
-                _seed = _seed % SeededRandom.maxSeed + 1;
+                if (_levelMode && _level < puzzleLevelCount) {
+                  _level++;
+                  _levelRecorded = false;
+                } else {
+                  _seed = _seed % SeededRandom.maxSeed + 1;
+                }
                 _start();
               },
         icon: const NudgeIcon(
           kind: NudgeKind.turn,
           child: Icon(Icons.replay_rounded),
         ),
-        label: Text(copy.resultPlayAgain),
+        label: Text(_levelMode ? copy.puzzleNextLevel : copy.resultPlayAgain),
       ),
       const SizedBox(height: 8),
       OutlinedButton(

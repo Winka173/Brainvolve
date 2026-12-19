@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/puzzle_levels.dart';
 import 'sliding_puzzle_rules.dart';
 import 'sliding_puzzle_session.dart';
 import 'sokoban_screen.dart' show SwipeMoves;
@@ -12,10 +13,12 @@ class SlidingPuzzleScreen extends StatelessWidget {
     super.key,
     required this.initialSeed,
     required this.store,
+    this.levelStore,
   });
 
   final int initialSeed;
   final SlidingPuzzleStore store;
+  final PuzzleLevelStore? levelStore;
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +29,8 @@ class SlidingPuzzleScreen extends StatelessWidget {
       SlidingPuzzleConflict
     >(
       initialSeed: initialSeed,
+      levelStore: levelStore,
+      levelGameId: SlidingPuzzleDeck.gameId,
       title: copy.slidingPuzzleTitle,
       introduction: copy.slidingPuzzleIntro,
       resultTitle: copy.slidingPuzzleResult,

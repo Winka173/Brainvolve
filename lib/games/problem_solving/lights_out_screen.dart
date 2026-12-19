@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/puzzle_levels.dart';
 import 'lights_out_rules.dart';
 import 'lights_out_session.dart';
 
@@ -12,10 +13,12 @@ class LightsOutScreen extends StatelessWidget {
     super.key,
     required this.initialSeed,
     required this.store,
+    this.levelStore,
   });
 
   final int initialSeed;
   final LightsOutStore store;
+  final PuzzleLevelStore? levelStore;
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +29,8 @@ class LightsOutScreen extends StatelessWidget {
       LightsOutConflict
     >(
       initialSeed: initialSeed,
+      levelStore: levelStore,
+      levelGameId: LightsOutDeck.gameId,
       title: copy.lightsOutTitle,
       introduction: copy.lightsOutIntro,
       resultTitle: copy.lightsOutResult,

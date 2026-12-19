@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/puzzle_levels.dart';
 import 'futoshiki_screen.dart' show latinConflict, latinLabel;
 import 'grid_puzzle.dart';
 import 'grid_puzzle_board.dart';
@@ -13,16 +14,20 @@ class KenKenScreen extends StatelessWidget {
     super.key,
     required this.initialSeed,
     required this.store,
+    this.levelStore,
   });
 
   final int initialSeed;
   final KenKenStore store;
+  final PuzzleLevelStore? levelStore;
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return ChoiceTrainingScreen<KenKenRun, KenKenSession, KenKenConflict>(
       initialSeed: initialSeed,
+      levelStore: levelStore,
+      levelGameId: KenKenDeck.gameId,
       title: copy.kenKenTitle,
       introduction: copy.kenKenIntro,
       resultTitle: copy.kenKenResult,

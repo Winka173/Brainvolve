@@ -695,6 +695,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
         game,
         seed: pick(SeededRandom.maxSeed),
         store: widget.expansionStore,
+        levelStore: widget.puzzleLevelStore,
       );
     }
     if (game.access == GameAccess.premium) {
@@ -705,6 +706,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
           game,
           seed: pick(SeededRandom.maxSeed),
           store: widget.expansionStore,
+          levelStore: widget.puzzleLevelStore,
         );
       }
       return PremiumGameLockedScreen(game: game, premium: premium);

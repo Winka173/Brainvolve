@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/puzzle_levels.dart';
 import 'akari_rules.dart';
 import 'akari_session.dart';
 import 'grid_puzzle.dart';
@@ -12,16 +13,20 @@ class AkariScreen extends StatelessWidget {
     super.key,
     required this.initialSeed,
     required this.store,
+    this.levelStore,
   });
 
   final int initialSeed;
   final AkariStore store;
+  final PuzzleLevelStore? levelStore;
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return ChoiceTrainingScreen<AkariRun, AkariSession, AkariConflict>(
       initialSeed: initialSeed,
+      levelStore: levelStore,
+      levelGameId: AkariDeck.gameId,
       title: copy.akariTitle,
       introduction: copy.akariIntro,
       resultTitle: copy.akariResult,

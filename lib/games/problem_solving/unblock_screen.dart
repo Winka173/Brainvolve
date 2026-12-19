@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
+import '../framework/puzzle_levels.dart';
 import 'sokoban_rules.dart' show Move;
 import 'sokoban_screen.dart' show ArrowKeys, SwipeMoves;
 import 'unblock_rules.dart';
@@ -15,16 +16,20 @@ class UnblockScreen extends StatelessWidget {
     super.key,
     required this.initialSeed,
     required this.store,
+    this.levelStore,
   });
 
   final int initialSeed;
   final UnblockStore store;
+  final PuzzleLevelStore? levelStore;
 
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return ChoiceTrainingScreen<UnblockRun, UnblockSession, UnblockConflict>(
       initialSeed: initialSeed,
+      levelStore: levelStore,
+      levelGameId: UnblockDeck.gameId,
       title: copy.unblockTitle,
       introduction: copy.unblockIntro,
       resultTitle: copy.unblockResult,
