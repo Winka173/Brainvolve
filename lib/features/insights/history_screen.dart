@@ -8,6 +8,7 @@ import '../../core/storage/game_history.dart';
 import '../../games/framework/game_definition.dart';
 import '../../l10n/game_copy.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'brain_score_card.dart';
 import 'history_entry_card.dart';
 import 'history_export_screen.dart';
 import 'personal_records_screen.dart';
@@ -202,6 +203,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                           children: [
                             BvPageHeader(title: copy.navInsights),
                             const SizedBox(height: 4),
+                            BrainScoreCard(store: widget.store),
                             tools,
                           ],
                         )

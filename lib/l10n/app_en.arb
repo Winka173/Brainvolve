@@ -3,159 +3,579 @@
   "shapeSequencePlay": "Play Shape Sequence",
   "shapeSequenceIntro": "Follow the repeating pattern and choose the next tile. Shape, quantity and fill can change together.",
   "shapeSequenceScope": "{rounds} rounds · {traits} changing traits",
-  "@shapeSequenceScope": {"placeholders":{"rounds":{"type":"int"},"traits":{"type":"int"}}},
+  "@shapeSequenceScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "traits": {
+        "type": "int"
+      }
+    }
+  },
   "shapeSequencePrompt": "Which tile comes next?",
   "shapeSequenceRhythm": "{rhythm, select, alternating{Two tiles alternate.} cycle{A group of three tiles repeats.} doubled{Each of three tiles appears twice before the pattern repeats.} other{Three tiles appear in order and then in reverse.}}",
-  "@shapeSequenceRhythm": {"placeholders":{"rhythm":{"type":"String"}}},
+  "@shapeSequenceRhythm": {
+    "placeholders": {
+      "rhythm": {
+        "type": "String"
+      }
+    }
+  },
   "shapeSequenceShown": "Position {position}, {detail}",
-  "@shapeSequenceShown": {"placeholders":{"position":{"type":"int"},"detail":{"type":"String"}}},
+  "@shapeSequenceShown": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
   "shapeSequenceMissing": "Next tile, missing",
   "shapeSequenceOption": "Option {position}, {detail}",
-  "@shapeSequenceOption": {"placeholders":{"position":{"type":"int"},"detail":{"type":"String"}}},
+  "@shapeSequenceOption": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
   "shapeSequenceRight": "Correct. Option {position} follows the pattern.",
-  "@shapeSequenceRight": {"placeholders":{"position":{"type":"int"}}},
+  "@shapeSequenceRight": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
   "shapeSequenceWrong": "You chose option {chosen}. Option {answer} follows the pattern.",
-  "@shapeSequenceWrong": {"placeholders":{"chosen":{"type":"int"},"answer":{"type":"int"}}},
+  "@shapeSequenceWrong": {
+    "placeholders": {
+      "chosen": {
+        "type": "int"
+      },
+      "answer": {
+        "type": "int"
+      }
+    }
+  },
   "shapeSequenceWhy": "The pattern returns to {detail}.",
-  "@shapeSequenceWhy": {"placeholders":{"detail":{"type":"String"}}},
+  "@shapeSequenceWhy": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
   "shapeSequenceResult": "Shape Sequence results",
   "hanoiTitle": "Tower of Hanoi",
   "hanoiPlay": "Play Tower of Hanoi",
   "hanoiIntro": "Move the entire stack to the flagged peg. Move only the top disk and keep smaller disks above larger ones.",
   "hanoiTier": "{disks} disks · best possible {minimum} moves",
-  "@hanoiTier": {"placeholders":{"disks":{"type":"int"},"minimum":{"type":"int"}}},
+  "@hanoiTier": {
+    "placeholders": {
+      "disks": {
+        "type": "int"
+      },
+      "minimum": {
+        "type": "int"
+      }
+    }
+  },
   "hanoiPrepare": "Move the stack to peg {peg}",
-  "@hanoiPrepare": {"placeholders":{"peg":{"type":"int"}}},
+  "@hanoiPrepare": {
+    "placeholders": {
+      "peg": {
+        "type": "int"
+      }
+    }
+  },
   "hanoiScoreDetails": "{moves} moves · minimum {minimum} · {undos} undone",
-  "@hanoiScoreDetails": {"placeholders":{"moves":{"type":"int"},"minimum":{"type":"int"},"undos":{"type":"int"}}},
+  "@hanoiScoreDetails": {
+    "placeholders": {
+      "moves": {
+        "type": "int"
+      },
+      "minimum": {
+        "type": "int"
+      },
+      "undos": {
+        "type": "int"
+      }
+    }
+  },
   "hanoiPickSource": "Choose a peg with a disk.",
   "hanoiPickDestination": "Choose a destination for the top disk.",
   "hanoiIllegal": "A larger disk cannot sit on a smaller one.",
   "hanoiSolved": "All disks reached the goal.",
   "hanoiUndo": "Undo last move",
   "hanoiPeg": "Peg {position}, {description}",
-  "@hanoiPeg": {"placeholders":{"position":{"type":"int"},"description":{"type":"String"}}},
+  "@hanoiPeg": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "description": {
+        "type": "String"
+      }
+    }
+  },
   "hanoiEmpty": "empty",
   "hanoiStack": "bottom to top {disks}",
-  "@hanoiStack": {"placeholders":{"disks":{"type":"String"}}},
+  "@hanoiStack": {
+    "placeholders": {
+      "disks": {
+        "type": "String"
+      }
+    }
+  },
   "hanoiGoalSuffix": ", goal",
   "hanoiResult": "Tower of Hanoi results",
   "quickMatchTitle": "Quick Match",
   "quickMatchPlay": "Play Quick Match",
   "quickMatchIntro": "Find the same two symbols as quickly as you can. Accuracy and response time are reported separately.",
   "quickMatchScope": "{rounds} rounds · {options} pairs per round",
-  "@quickMatchScope": {"placeholders":{"rounds":{"type":"int"},"options":{"type":"int"}}},
+  "@quickMatchScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "options": {
+        "type": "int"
+      }
+    }
+  },
   "quickMatchPrompt": "Find the matching pair",
   "quickMatchOrderHint": "The symbols can appear in either order.",
   "quickMatchPair": "{first} and {second}",
-  "@quickMatchPair": {"placeholders":{"first":{"type":"String"},"second":{"type":"String"}}},
+  "@quickMatchPair": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
   "quickMatchCue": "Sample {pair}",
-  "@quickMatchCue": {"placeholders":{"pair":{"type":"String"}}},
+  "@quickMatchCue": {
+    "placeholders": {
+      "pair": {
+        "type": "String"
+      }
+    }
+  },
   "quickMatchOption": "Pair {index}, {pair}",
-  "@quickMatchOption": {"placeholders":{"index":{"type":"int"},"pair":{"type":"String"}}},
+  "@quickMatchOption": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "pair": {
+        "type": "String"
+      }
+    }
+  },
   "quickMatchSymbol": "{symbol, select, star{star} leaf{leaf} diamond{diamond} bolt{lightning} moon{moon} ring{ring} flag{flag} other{flower}}",
-  "@quickMatchSymbol": {"placeholders":{"symbol":{"type":"String"}}},
+  "@quickMatchSymbol": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
   "quickMatchCorrect": "Correct. Pair {index} has both symbols.",
-  "@quickMatchCorrect": {"placeholders":{"index":{"type":"int"}}},
+  "@quickMatchCorrect": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "quickMatchWrong": "You chose pair {chosen}. Pair {index} has both symbols.",
-  "@quickMatchWrong": {"placeholders":{"chosen":{"type":"int"},"index":{"type":"int"}}},
+  "@quickMatchWrong": {
+    "placeholders": {
+      "chosen": {
+        "type": "int"
+      },
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "quickMatchMedian": "Median correct response {median} ms · {count} measured",
-  "@quickMatchMedian": {"placeholders":{"median":{"type":"int"},"count":{"type":"int"}}},
+  "@quickMatchMedian": {
+    "placeholders": {
+      "median": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "quickMatchNoTiming": "No uninterrupted correct responses were timed.",
   "quickMatchResult": "Quick Match results",
   "cubeTitle": "Cube Counting",
   "cubePlay": "Play Cube Counting",
   "cubeIntro": "Count every cube in the structure. Rotate it or inspect individual layers to see cubes hidden behind others.",
   "cubeScope": "{rounds} structures · {side} × {side} base · up to {height} layers",
-  "@cubeScope": {"placeholders":{"rounds":{"type":"int"},"side":{"type":"int"},"height":{"type":"int"}}},
+  "@cubeScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "side": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
   "cubePrompt": "How many cubes are in the structure?",
   "cubeLayersHelp": "Count each occupied square once in each layer.",
   "cubeWhole": "Whole structure",
   "cubeLayer": "Layer {layer}",
-  "@cubeLayer": {"placeholders":{"layer":{"type":"int"}}},
+  "@cubeLayer": {
+    "placeholders": {
+      "layer": {
+        "type": "int"
+      }
+    }
+  },
   "cubeRotate": "Rotate structure",
   "cubeWholeDescription": "Whole structure with a {side} by {side} base and {height} layers",
-  "@cubeWholeDescription": {"placeholders":{"side":{"type":"int"},"height":{"type":"int"}}},
+  "@cubeWholeDescription": {
+    "placeholders": {
+      "side": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
   "cubeLayerDescription": "Layer {layer} occupied cells {cells}",
-  "@cubeLayerDescription": {"placeholders":{"layer":{"type":"int"},"cells":{"type":"String"}}},
+  "@cubeLayerDescription": {
+    "placeholders": {
+      "layer": {
+        "type": "int"
+      },
+      "cells": {
+        "type": "String"
+      }
+    }
+  },
   "cubeCell": "row {row} column {column}",
-  "@cubeCell": {"placeholders":{"row":{"type":"int"},"column":{"type":"int"}}},
+  "@cubeCell": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
   "cubeRight": "Correct. The structure contains {answer} cubes.",
-  "@cubeRight": {"placeholders":{"answer":{"type":"int"}}},
+  "@cubeRight": {
+    "placeholders": {
+      "answer": {
+        "type": "int"
+      }
+    }
+  },
   "cubeReview": "You chose {chosen}. The structure contains {answer} cubes.",
-  "@cubeReview": {"placeholders":{"chosen":{"type":"int"},"answer":{"type":"int"}}},
+  "@cubeReview": {
+    "placeholders": {
+      "chosen": {
+        "type": "int"
+      },
+      "answer": {
+        "type": "int"
+      }
+    }
+  },
   "cubeExplanation": "Cubes by layer {counts} = {answer}",
-  "@cubeExplanation": {"placeholders":{"counts":{"type":"String"},"answer":{"type":"int"}}},
+  "@cubeExplanation": {
+    "placeholders": {
+      "counts": {
+        "type": "String"
+      },
+      "answer": {
+        "type": "int"
+      }
+    }
+  },
   "cubeResult": "Cube Counting results",
   "multiplicationTitle": "Multiplication Rush",
   "multiplicationPlay": "Play Multiplication Rush",
   "multiplicationIntro": "Enter each product to build a streak of correct answers. The factors grow as you move through a deck.",
   "multiplicationScope": "{rounds} products · factors up to {maximum}",
-  "@multiplicationScope": {"placeholders":{"rounds":{"type":"int"},"maximum":{"type":"int"}}},
+  "@multiplicationScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      }
+    }
+  },
   "multiplicationPrompt": "What is the product?",
   "multiplicationEquation": "{left} times {right}",
-  "@multiplicationEquation": {"placeholders":{"left":{"type":"int"},"right":{"type":"int"}}},
+  "@multiplicationEquation": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "right": {
+        "type": "int"
+      }
+    }
+  },
   "multiplicationStreak": "Streak {current} · Best {best}",
-  "@multiplicationStreak": {"placeholders":{"current":{"type":"int"},"best":{"type":"int"}}},
+  "@multiplicationStreak": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "best": {
+        "type": "int"
+      }
+    }
+  },
   "multiplicationInput": "Enter the product",
   "multiplicationSkip": "Skip this product",
   "multiplicationRight": "Correct. {solution}",
-  "@multiplicationRight": {"placeholders":{"solution":{"type":"String"}}},
+  "@multiplicationRight": {
+    "placeholders": {
+      "solution": {
+        "type": "String"
+      }
+    }
+  },
   "multiplicationSkipped": "Skipped. {solution}",
-  "@multiplicationSkipped": {"placeholders":{"solution":{"type":"String"}}},
+  "@multiplicationSkipped": {
+    "placeholders": {
+      "solution": {
+        "type": "String"
+      }
+    }
+  },
   "multiplicationReview": "You entered {value}. {solution}",
-  "@multiplicationReview": {"placeholders":{"value":{"type":"int"},"solution":{"type":"String"}}},
+  "@multiplicationReview": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "solution": {
+        "type": "String"
+      }
+    }
+  },
   "multiplicationResult": "Multiplication Rush results",
   "multiplicationSummary": "{correct} correct · {misses} missed · {skips} skipped · Best streak {best}",
-  "@multiplicationSummary": {"placeholders":{"correct":{"type":"int"},"misses":{"type":"int"},"skips":{"type":"int"},"best":{"type":"int"}}},
+  "@multiplicationSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "misses": {
+        "type": "int"
+      },
+      "skips": {
+        "type": "int"
+      },
+      "best": {
+        "type": "int"
+      }
+    }
+  },
   "subtractionTitle": "Quick Subtraction",
   "subtractionPlay": "Play Quick Subtraction",
   "subtractionIntro": "Find each difference. Larger numbers introduce borrowing, and some problems have a negative answer.",
   "subtractionScope": "{rounds} problems · numbers up to {maximum} · {negative} negative answers",
-  "@subtractionScope": {"placeholders":{"rounds":{"type":"int"},"maximum":{"type":"int"},"negative":{"type":"int"}}},
+  "@subtractionScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      },
+      "negative": {
+        "type": "int"
+      }
+    }
+  },
   "subtractionPrompt": "Choose the difference",
   "subtractionEquation": "{left} minus {right}",
-  "@subtractionEquation": {"placeholders":{"left":{"type":"int"},"right":{"type":"int"}}},
+  "@subtractionEquation": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "right": {
+        "type": "int"
+      }
+    }
+  },
   "subtractionRight": "Correct. {solution}",
-  "@subtractionRight": {"placeholders":{"solution":{"type":"String"}}},
+  "@subtractionRight": {
+    "placeholders": {
+      "solution": {
+        "type": "String"
+      }
+    }
+  },
   "subtractionReview": "You chose {chosen}. {solution}",
-  "@subtractionReview": {"placeholders":{"chosen":{"type":"int"},"solution":{"type":"String"}}},
+  "@subtractionReview": {
+    "placeholders": {
+      "chosen": {
+        "type": "int"
+      },
+      "solution": {
+        "type": "String"
+      }
+    }
+  },
   "subtractionNegative": "Subtracting a larger number gives a negative result.",
   "subtractionBorrow": "{count, plural, =1{This calculation borrows once.} other{This calculation borrows {count} times.}}",
-  "@subtractionBorrow": {"placeholders":{"count":{"type":"int"}}},
+  "@subtractionBorrow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "subtractionResult": "Quick Subtraction results",
   "visualSearchTitle": "Visual Search",
   "visualSearchPlay": "Play Visual Search",
   "visualSearchIntro": "Find the one tile with exactly the same filled cells as the sample. Each tile has the same number of filled cells.",
   "visualSearchPrompt": "Find the exact match",
   "visualSearchGlyph": "filled positions {positions}",
-  "@visualSearchGlyph": {"placeholders":{"positions":{"type":"String"}}},
+  "@visualSearchGlyph": {
+    "placeholders": {
+      "positions": {
+        "type": "String"
+      }
+    }
+  },
   "visualSearchReference": "Sample {description}",
-  "@visualSearchReference": {"placeholders":{"description":{"type":"String"}}},
+  "@visualSearchReference": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
   "visualSearchTile": "Tile {position}, {description}",
-  "@visualSearchTile": {"placeholders":{"position":{"type":"int"},"description":{"type":"String"}}},
+  "@visualSearchTile": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "description": {
+        "type": "String"
+      }
+    }
+  },
   "visualSearchRight": "Correct. Tile {position} matches the sample.",
-  "@visualSearchRight": {"placeholders":{"position":{"type":"int"}}},
+  "@visualSearchRight": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
   "visualSearchReview": "You chose tile {choice}. Tile {answer} matches the sample.",
-  "@visualSearchReview": {"placeholders":{"choice":{"type":"int"},"answer":{"type":"int"}}},
+  "@visualSearchReview": {
+    "placeholders": {
+      "choice": {
+        "type": "int"
+      },
+      "answer": {
+        "type": "int"
+      }
+    }
+  },
   "visualSearchResult": "Visual Search results",
   "focusTargetTitle": "Focus Target",
   "focusTargetPlay": "Play Focus Target",
   "focusTargetIntro": "Keep the sample in view and select every tile that matches the requested traits. Some tiles match only part of the sample.",
   "focusTargetSize": "{rounds} rounds · {tiles} tiles per round",
-  "@focusTargetSize": {"placeholders":{"rounds":{"type":"int"},"tiles":{"type":"int"}}},
+  "@focusTargetSize": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "tiles": {
+        "type": "int"
+      }
+    }
+  },
   "focusTargetPrompt": "Find every match",
   "focusTargetRule": "{cue, select, shapeQuantity{Match shape and quantity. Fill can vary.} shapeFill{Match shape and fill. Quantity can vary.} quantityFill{Match quantity and fill. Shape can vary.} other{Match shape, quantity and fill.}}",
-  "@focusTargetRule": {"placeholders":{"cue":{"type":"String"}}},
+  "@focusTargetRule": {
+    "placeholders": {
+      "cue": {
+        "type": "String"
+      }
+    }
+  },
   "focusTargetReference": "Sample {detail}",
-  "@focusTargetReference": {"placeholders":{"detail":{"type":"String"}}},
+  "@focusTargetReference": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
   "focusTargetSample": "Sample",
   "focusTargetHits": "{hits} of {total} targets found",
-  "@focusTargetHits": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@focusTargetHits": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "focusTargetSelected": "{picked} of {total} tiles selected",
-  "@focusTargetSelected": {"placeholders":{"picked":{"type":"int"},"total":{"type":"int"}}},
+  "@focusTargetSelected": {
+    "placeholders": {
+      "picked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "focusTargetTile": "Tile {position}, {detail}{state}",
-  "@focusTargetTile": {"placeholders":{"position":{"type":"int"},"detail":{"type":"String"},"state":{"type":"String"}}},
+  "@focusTargetTile": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "detail": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
   "focusTargetMatch": ", matching target",
   "focusTargetMismatch": ", incorrect selection",
   "focusTargetPicked": ", selected",
@@ -164,10 +584,25 @@
   "sudokuPlay": "Play Mini Sudoku",
   "sudokuIntro": "Fill every row, column and outlined box with each number exactly once. The bold numbers are fixed clues.",
   "sudokuSize": "{size} × {size}",
-  "@sudokuSize": {"placeholders":{"size":{"type":"int"}}},
+  "@sudokuSize": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
   "sudokuScoreHelp": "Start with 100 points. An incorrect entry costs 2 points and a hint costs 8.",
   "sudokuProgress": "{filled} of {total} cells filled",
-  "@sudokuProgress": {"placeholders":{"filled":{"type":"int"},"total":{"type":"int"}}},
+  "@sudokuProgress": {
+    "placeholders": {
+      "filled": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "sudokuPracticeHelp": "Use the missing numbers in the first two rows to complete this board.",
   "sudokuSelect": "Select an editable cell to enter a number.",
   "savedBoardMoveLimit": "This saved board reached its move limit. You can discard it and start a fresh board.",
@@ -176,133 +611,439 @@
   "sudokuHint": "Fill selected cell",
   "sudokuScroll": "Scroll sideways to reach the entire grid.",
   "sudokuCell": "Row {row}, column {column}, {description}",
-  "@sudokuCell": {"placeholders":{"row":{"type":"int"},"column":{"type":"int"},"description":{"type":"String"}}},
+  "@sudokuCell": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "description": {
+        "type": "String"
+      }
+    }
+  },
   "sudokuFixed": "fixed {digit}",
-  "@sudokuFixed": {"placeholders":{"digit":{"type":"int"}}},
+  "@sudokuFixed": {
+    "placeholders": {
+      "digit": {
+        "type": "int"
+      }
+    }
+  },
   "sudokuFixedConflict": "fixed {digit}, conflicting entry nearby",
-  "@sudokuFixedConflict": {"placeholders":{"digit":{"type":"int"}}},
+  "@sudokuFixedConflict": {
+    "placeholders": {
+      "digit": {
+        "type": "int"
+      }
+    }
+  },
   "sudokuConflict": "entered {digit}, conflicts",
-  "@sudokuConflict": {"placeholders":{"digit":{"type":"int"}}},
+  "@sudokuConflict": {
+    "placeholders": {
+      "digit": {
+        "type": "int"
+      }
+    }
+  },
   "sudokuDigit": "entered {digit}",
-  "@sudokuDigit": {"placeholders":{"digit":{"type":"int"}}},
+  "@sudokuDigit": {
+    "placeholders": {
+      "digit": {
+        "type": "int"
+      }
+    }
+  },
   "sudokuNotes": "pencil marks {digits}",
-  "@sudokuNotes": {"placeholders":{"digits":{"type":"String"}}},
+  "@sudokuNotes": {
+    "placeholders": {
+      "digits": {
+        "type": "String"
+      }
+    }
+  },
   "sudokuEmpty": "empty",
   "sudokuPracticeSolved": "Practice solved",
   "sudokuResult": "Mini Sudoku results",
   "sudokuResultCounts": "Incorrect entries {mistakes} · Hints used {hints}",
-  "@sudokuResultCounts": {"placeholders":{"mistakes":{"type":"int"},"hints":{"type":"int"}}},
+  "@sudokuResultCounts": {
+    "placeholders": {
+      "mistakes": {
+        "type": "int"
+      },
+      "hints": {
+        "type": "int"
+      }
+    }
+  },
   "oddTitle": "Odd One Out",
   "oddPlay": "Play Odd One Out",
   "oddIntro": "Find the one tile that breaks a property shared by all the others. Each board has one outlier.",
   "oddScope": "{rounds} rounds · {tiles} tiles per board",
-  "@oddScope": {"placeholders":{"rounds":{"type":"int"},"tiles":{"type":"int"}}},
+  "@oddScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "tiles": {
+        "type": "int"
+      }
+    }
+  },
   "oddHeading": "Find the outlier",
   "oddCompareTwo": "Compare the shapes and how many symbols each tile has.",
   "oddCompareThree": "Compare shape, quantity and fill across the tiles.",
   "oddTile": "Tile {position}, {detail}",
-  "@oddTile": {"placeholders":{"position":{"type":"int"},"detail":{"type":"String"}}},
+  "@oddTile": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
   "oddRight": "Correct. Tile {position} is the outlier.",
-  "@oddRight": {"placeholders":{"position":{"type":"int"}}},
+  "@oddRight": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
   "oddReview": "You chose tile {chosen}. Tile {position} is the outlier.",
-  "@oddReview": {"placeholders":{"chosen":{"type":"int"},"position":{"type":"int"}}},
+  "@oddReview": {
+    "placeholders": {
+      "chosen": {
+        "type": "int"
+      },
+      "position": {
+        "type": "int"
+      }
+    }
+  },
   "oddExplanation": "{trait, select, shape{All the other tiles use the same shape.} quantity{All the other tiles contain the same number of symbols.} other{All the other tiles use the same fill.}}",
-  "@oddExplanation": {"placeholders":{"trait":{"type":"String"}}},
+  "@oddExplanation": {
+    "placeholders": {
+      "trait": {
+        "type": "String"
+      }
+    }
+  },
   "oddResult": "Odd One Out results",
   "numberSequenceTitle": "Number Sequence",
   "numberSequencePlay": "Play Number Sequence",
   "numberSequenceIntro": "Use the rule and the terms shown to find the next number in the sequence.",
   "numberSequenceScope": "{rounds} rounds · {rules} rule families",
-  "@numberSequenceScope": {"placeholders":{"rounds":{"type":"int"},"rules":{"type":"int"}}},
+  "@numberSequenceScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "rules": {
+        "type": "int"
+      }
+    }
+  },
   "numberSequencePrompt": "Which number comes next?",
   "numberSequenceRule": "{rule, select, constantStep{Add or subtract the same amount each time.} constantRatio{Multiply by the same factor each time.} alternatingSteps{Two steps alternate. Find the one that comes next.} changingStep{The step between numbers increases by the same amount each time.} multiplyAndAdd{Multiply, then add. Both values stay the same at each step.} other{Odd and even positions each follow their own constant step.}}",
-  "@numberSequenceRule": {"placeholders":{"rule":{"type":"String"}}},
+  "@numberSequenceRule": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
   "numberSequenceShown": "Shown terms {terms}",
-  "@numberSequenceShown": {"placeholders":{"terms":{"type":"String"}}},
+  "@numberSequenceShown": {
+    "placeholders": {
+      "terms": {
+        "type": "String"
+      }
+    }
+  },
   "numberSequenceFeedback": "You chose {selected}. The correct term is {answer}.",
-  "@numberSequenceFeedback": {"placeholders":{"selected":{"type":"int"},"answer":{"type":"int"}}},
+  "@numberSequenceFeedback": {
+    "placeholders": {
+      "selected": {
+        "type": "int"
+      },
+      "answer": {
+        "type": "int"
+      }
+    }
+  },
   "numberSequenceRight": "Correct. The next term is {answer}.",
-  "@numberSequenceRight": {"placeholders":{"answer":{"type":"int"}}},
+  "@numberSequenceRight": {
+    "placeholders": {
+      "answer": {
+        "type": "int"
+      }
+    }
+  },
   "numberSequenceExplanation": "The calculation for the next term is {calculation}.",
-  "@numberSequenceExplanation": {"placeholders":{"calculation":{"type":"String"}}},
+  "@numberSequenceExplanation": {
+    "placeholders": {
+      "calculation": {
+        "type": "String"
+      }
+    }
+  },
   "numberSequenceResult": "Number Sequence results",
   "choiceCorrectCount": "{correct} of {total} answers correct",
-  "@choiceCorrectCount": {"placeholders":{"correct":{"type":"int"},"total":{"type":"int"}}},
+  "@choiceCorrectCount": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "cardMatchTitle": "Card Match",
   "cardMatchPlay": "Play Card Match",
   "cardMatchIntro": "Turn over two cards at a time. Remember their positions and find every matching pair in as few attempts as possible.",
   "cardMatchSize": "{pairs} pairs · {columns} columns",
-  "@cardMatchSize": {"placeholders":{"pairs":{"type":"int"},"columns":{"type":"int"}}},
+  "@cardMatchSize": {
+    "placeholders": {
+      "pairs": {
+        "type": "int"
+      },
+      "columns": {
+        "type": "int"
+      }
+    }
+  },
   "cardMatchFound": "{found} of {total} pairs found",
-  "@cardMatchFound": {"placeholders":{"found":{"type":"int"},"total":{"type":"int"}}},
+  "@cardMatchFound": {
+    "placeholders": {
+      "found": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "cardMatchAttempts": "{count, plural, =1{1 attempt} other{{count} attempts}}",
-  "@cardMatchAttempts": {"placeholders":{"count":{"type":"int"}}},
+  "@cardMatchAttempts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "cardMatchHit": "Pair found",
   "cardMatchMiss": "These cards are different",
   "cardMatchFirst": "Choose the first card.",
   "cardMatchSecond": "Choose a second card.",
   "cardMatchContinue": "Continue matching",
   "cardMatchSlot": "{state, select, hidden{Card {slot}, face down} matched{Card {slot}, {symbol}, matched} other{Card {slot}, {symbol}, face up}}",
-  "@cardMatchSlot": {"placeholders":{"slot":{"type":"int"},"symbol":{"type":"String"},"state":{"type":"String"}}},
+  "@cardMatchSlot": {
+    "placeholders": {
+      "slot": {
+        "type": "int"
+      },
+      "symbol": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
   "cardMatchSymbol": "{symbol, select, anchor{anchor} bolt{lightning} book{book} brush{brush} cloud{cloud} diamond{diamond} bird{bird} fish{fish} flower{flower} key{key} leaf{leaf} moon{moon} mountain{mountains} plane{plane} star{star} umbrella{umbrella} other{symbol}}",
-  "@cardMatchSymbol": {"placeholders":{"symbol":{"type":"String"}}},
+  "@cardMatchSymbol": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
   "cardMatchResult": "Card Match results",
   "cardMatchLimit": "This board reached the attempt limit. You can start a new board.",
   "sequenceTitle": "Sequence Recall",
   "sequencePlay": "Play Sequence Recall",
   "sequenceIntro": "Watch one number at a time, then enter the numbers in the same order. A number can appear more than once.",
   "sequenceTier": "{rounds} rounds · numbers from 1 to {alphabet}",
-  "@sequenceTier": {"placeholders":{"rounds":{"type":"int"},"alphabet":{"type":"int"}}},
+  "@sequenceTier": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "alphabet": {
+        "type": "int"
+      }
+    }
+  },
   "sequenceSuggested": "Try {tier} based on your last session",
-  "@sequenceSuggested": {"placeholders":{"tier":{"type":"String"}}},
+  "@sequenceSuggested": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
   "sequencePace": "Display pace",
   "sequenceManual": "Self-paced",
   "sequenceAutomatic": "Automatic",
   "sequenceRound": "Round {current} of {total}",
-  "@sequenceRound": {"placeholders":{"current":{"type":"int"},"total":{"type":"int"}}},
+  "@sequenceRound": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "sequenceObserve": "Remember the order",
   "sequenceCuePosition": "Number {current} of {total}",
-  "@sequenceCuePosition": {"placeholders":{"current":{"type":"int"},"total":{"type":"int"}}},
+  "@sequenceCuePosition": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "sequenceCue": "Position {current} of {total}: {digit}",
-  "@sequenceCue": {"placeholders":{"digit":{"type":"int"},"current":{"type":"int"},"total":{"type":"int"}}},
+  "@sequenceCue": {
+    "placeholders": {
+      "digit": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "sequenceNextCue": "Show next number",
   "sequenceRecall": "Recall the sequence",
   "sequenceRecallHelp": "Enter all {count} numbers in order.",
-  "@sequenceRecallHelp": {"placeholders":{"count":{"type":"int"}}},
+  "@sequenceRecallHelp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "sequenceEntered": "{entered} of {total} numbers entered",
-  "@sequenceEntered": {"placeholders":{"entered":{"type":"int"},"total":{"type":"int"}}},
+  "@sequenceEntered": {
+    "placeholders": {
+      "entered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "sequenceUndo": "Undo last number",
   "sequenceCorrect": "{correct} of {total} positions correct",
-  "@sequenceCorrect": {"placeholders":{"correct":{"type":"int"},"total":{"type":"int"}}},
+  "@sequenceCorrect": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "sequenceExpected": "Correct sequence",
   "sequenceNextRound": "Next round",
   "sequenceResult": "Sequence Recall results",
   "sequencePerfect": "{correct} of {total} rounds fully correct",
-  "@sequencePerfect": {"placeholders":{"correct":{"type":"int"},"total":{"type":"int"}}},
+  "@sequencePerfect": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "sequenceNew": "Set up a new session",
   "@@locale": "en",
   "storyRecallTitle": "Story Recall",
   "storyRecallPlay": "Play Story Recall",
   "storyRecallIntro": "Read a short fictional story, then answer questions about it from memory.",
   "storyRecallScope": "{rounds} stories · {questions, plural, one{1 question} other{{questions} questions}} per story · {seconds, plural, one{1 second hidden} other{{seconds} seconds hidden}}",
-  "@storyRecallScope": {"placeholders":{"rounds":{"type":"int"},"questions":{"type":"int"},"seconds":{"type":"int"}}},
+  "@storyRecallScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "questions": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "storyRecallHide": "Hide the story",
   "storyRecallHidden": "Story hidden",
   "storyRecallWait": "Think back to the details you read.",
   "storyRecallReady": "The questions are ready.",
   "storyRecallAsk": "Show the questions",
   "storyRecallQuestion": "Question {current} of {total}",
-  "@storyRecallQuestion": {"placeholders":{"current":{"type":"int"},"total":{"type":"int"}}},
+  "@storyRecallQuestion": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "storyRecallSelected": "You chose {answer}.",
-  "@storyRecallSelected": {"placeholders":{"answer":{"type":"String"}}},
+  "@storyRecallSelected": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
   "storyRecallAnswer": "Correct answer · {answer}",
-  "@storyRecallAnswer": {"placeholders":{"answer":{"type":"String"}}},
+  "@storyRecallAnswer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
   "storyRecallResult": "Story Recall results",
   "symbolRecallTitle": "Symbol Recall",
   "symbolRecallPlay": "Play Symbol Recall",
   "symbolRecallIntro": "Study the symbols. Then decide which ones you saw and which ones are new.",
   "symbolRecallScope": "{rounds} rounds · study {studied} symbols · classify {items}",
-  "@symbolRecallScope": {"placeholders":{"rounds":{"type":"int"},"studied":{"type":"int"},"items":{"type":"int"}}},
+  "@symbolRecallScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "studied": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      }
+    }
+  },
   "symbolRecallStudy": "Study these symbols",
   "symbolRecallStudyHint": "Remember both the outline and the mark inside. The symbols will hide automatically.",
   "symbolRecallHidden": "Symbols hidden",
@@ -310,43 +1051,145 @@
   "symbolRecallPrompt": "Did you see this symbol?",
   "symbolRecallAll": "All symbols classified",
   "symbolRecallProgress": "{answered} of {total} classified",
-  "@symbolRecallProgress": {"placeholders":{"answered":{"type":"int"},"total":{"type":"int"}}},
+  "@symbolRecallProgress": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "symbolRecallSeen": "Seen before",
   "symbolRecallNew": "New symbol",
   "symbolRecallCheck": "Check classifications",
   "symbolRecallUndo": "Undo last classification",
   "symbolRecallGrade": "{hits} of {total} symbols classified correctly",
-  "@symbolRecallGrade": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@symbolRecallGrade": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "symbolRecallShape": "{shape, select, ring{Ring} spike{Triangle} square{Square} rhombus{Diamond} cross{Cross} other{Arch}}",
-  "@symbolRecallShape": {"placeholders":{"shape":{"type":"String"}}},
+  "@symbolRecallShape": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
   "symbolRecallDetail": "{detail, select, dot{a dot} split{two staggered dashes} other{a diagonal slash}}",
-  "@symbolRecallDetail": {"placeholders":{"detail":{"type":"String"}}},
+  "@symbolRecallDetail": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
   "symbolRecallDescribe": "{shape} with {detail}",
-  "@symbolRecallDescribe": {"placeholders":{"shape":{"type":"String"},"detail":{"type":"String"}}},
+  "@symbolRecallDescribe": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
   "symbolRecallReview": "{result, select, correct{Correct} other{Incorrect}} · {status}",
-  "@symbolRecallReview": {"placeholders":{"result":{"type":"String"},"status":{"type":"String"}}},
+  "@symbolRecallReview": {
+    "placeholders": {
+      "result": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "symbolRecallResult": "Symbol Recall results",
   "reverseSequenceTitle": "Reverse Sequence",
   "reverseSequencePlay": "Play Reverse Sequence",
   "reverseSequenceIntro": "Watch the digits one at a time, then enter them from last to first.",
   "reverseSequenceScope": "{rounds} rounds · {shortest}–{longest} digits",
-  "@reverseSequenceScope": {"placeholders":{"rounds":{"type":"int"},"shortest":{"type":"int"},"longest":{"type":"int"}}},
+  "@reverseSequenceScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "shortest": {
+        "type": "int"
+      },
+      "longest": {
+        "type": "int"
+      }
+    }
+  },
   "reverseSequenceWatch": "Watch the digits",
   "reverseSequenceCueProgress": "Digit {current} of {total}",
-  "@reverseSequenceCueProgress": {"placeholders":{"current":{"type":"int"},"total":{"type":"int"}}},
+  "@reverseSequenceCueProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "reverseSequenceDigit": "Digit {value}",
-  "@reverseSequenceDigit": {"placeholders":{"value":{"type":"int"}}},
+  "@reverseSequenceDigit": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "reverseSequenceEnter": "Enter in reverse order",
   "reverseSequenceHint": "Start with the last digit you saw.",
   "reverseSequenceCount": "{chosen} of {total} entered",
-  "@reverseSequenceCount": {"placeholders":{"chosen":{"type":"int"},"total":{"type":"int"}}},
+  "@reverseSequenceCount": {
+    "placeholders": {
+      "chosen": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "reverseSequencePosition": "Position {position} · {value}",
-  "@reverseSequencePosition": {"placeholders":{"position":{"type":"int"},"value":{"type":"int"}}},
+  "@reverseSequencePosition": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "reverseSequenceCheck": "Check reverse order",
   "reverseSequenceUndo": "Remove last digit",
   "reverseSequenceContinue": "Continue playback",
   "reverseSequenceGrade": "{hits} of {total} positions correct",
-  "@reverseSequenceGrade": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@reverseSequenceGrade": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "reverseSequenceOriginal": "Shown order",
   "reverseSequenceExpected": "Correct reverse order",
   "reverseSequenceEntered": "Your order",
@@ -355,27 +1198,90 @@
   "flashMemoryPlay": "Play Flash Memory",
   "flashMemoryIntro": "Study a short scene, then answer one question about what you saw.",
   "flashMemoryScope": "{rounds} rounds · {count} object groups per scene",
-  "@flashMemoryScope": {"placeholders":{"rounds":{"type":"int"},"count":{"type":"int"}}},
+  "@flashMemoryScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "flashMemoryStudy": "Study the scene",
   "flashMemoryStudyHint": "Notice the quantity, markings and where each group rests.",
   "flashMemoryConcealed": "Scene hidden",
   "flashMemoryContinue": "Continue to the question",
   "flashMemoryPrompt": "{attribute, select, quantity{How many were in this group? {object}} mark{What was marked on this group? {object}} other{What was this group resting on? {object}}}",
-  "@flashMemoryPrompt": {"placeholders":{"attribute":{"type":"String"},"object":{"type":"String"}}},
+  "@flashMemoryPrompt": {
+    "placeholders": {
+      "attribute": {
+        "type": "String"
+      },
+      "object": {
+        "type": "String"
+      }
+    }
+  },
   "flashMemoryQuantity": "{count, plural, one{1 object} other{{count} objects}}",
-  "@flashMemoryQuantity": {"placeholders":{"count":{"type":"int"}}},
+  "@flashMemoryQuantity": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "flashMemorySetting": "{setting, select, plain{Plain surface} tray{Tray} other{Shelf}}",
-  "@flashMemorySetting": {"placeholders":{"setting":{"type":"String"}}},
+  "@flashMemorySetting": {
+    "placeholders": {
+      "setting": {
+        "type": "String"
+      }
+    }
+  },
   "flashMemoryObserved": "{family} · {quantity} · {mark} · {setting}",
-  "@flashMemoryObserved": {"placeholders":{"family":{"type":"String"},"quantity":{"type":"int"},"mark":{"type":"String"},"setting":{"type":"String"}}},
+  "@flashMemoryObserved": {
+    "placeholders": {
+      "family": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "int"
+      },
+      "mark": {
+        "type": "String"
+      },
+      "setting": {
+        "type": "String"
+      }
+    }
+  },
   "flashMemoryCorrect": "Correct answer · {value}",
-  "@flashMemoryCorrect": {"placeholders":{"value":{"type":"String"}}},
+  "@flashMemoryCorrect": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "flashMemoryResult": "Flash Memory results",
   "hiddenObjectsTitle": "Hidden Objects",
   "hiddenObjectsPlay": "Play Hidden Objects",
   "hiddenObjectsIntro": "Learn where each object is placed, then put the objects back in their original squares.",
   "hiddenObjectsScope": "{rounds} rounds · {side} × {side} grid · {objects} objects",
-  "@hiddenObjectsScope": {"placeholders":{"rounds":{"type":"int"},"side":{"type":"int"},"objects":{"type":"int"}}},
+  "@hiddenObjectsScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "side": {
+        "type": "int"
+      },
+      "objects": {
+        "type": "int"
+      }
+    }
+  },
   "hiddenObjectsStudy": "Study the object locations",
   "hiddenObjectsStudyHint": "Notice which square holds each object. Hide the grid when you are ready.",
   "hiddenObjectsHide": "Hide the grid",
@@ -386,50 +1292,164 @@
   "hiddenObjectsLocate": "Where was this object?",
   "hiddenObjectsAllLocated": "All objects placed",
   "hiddenObjectsProgress": "{entered} of {total} objects placed",
-  "@hiddenObjectsProgress": {"placeholders":{"entered":{"type":"int"},"total":{"type":"int"}}},
+  "@hiddenObjectsProgress": {
+    "placeholders": {
+      "entered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "hiddenObjectsAt": "{object} · {coordinate}",
-  "@hiddenObjectsAt": {"placeholders":{"object":{"type":"String"},"coordinate":{"type":"String"}}},
+  "@hiddenObjectsAt": {
+    "placeholders": {
+      "object": {
+        "type": "String"
+      },
+      "coordinate": {
+        "type": "String"
+      }
+    }
+  },
   "hiddenObjectsCheck": "Check locations",
   "hiddenObjectsUndo": "Undo last placement",
   "hiddenObjectsGrade": "{hits} of {total} locations correct",
-  "@hiddenObjectsGrade": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@hiddenObjectsGrade": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "hiddenObjectsCorrectLocations": "Original locations",
   "hiddenObjectsRight": "{object} was in the right square.",
-  "@hiddenObjectsRight": {"placeholders":{"object":{"type":"String"}}},
+  "@hiddenObjectsRight": {
+    "placeholders": {
+      "object": {
+        "type": "String"
+      }
+    }
+  },
   "hiddenObjectsWrong": "You placed {object} at {coordinate}.",
-  "@hiddenObjectsWrong": {"placeholders":{"object":{"type":"String"},"coordinate":{"type":"String"}}},
+  "@hiddenObjectsWrong": {
+    "placeholders": {
+      "object": {
+        "type": "String"
+      },
+      "coordinate": {
+        "type": "String"
+      }
+    }
+  },
   "hiddenObjectsResult": "Hidden Objects results",
   "memoryPathTitle": "Memory Path",
   "memoryPathPlay": "Play Memory Path",
   "memoryPathIntro": "Study the route. When it disappears, follow it from the flag through adjacent squares.",
   "memoryPathScope": "{rounds} rounds · {size} × {size} grid · {steps} steps to recall",
-  "@memoryPathScope": {"placeholders":{"rounds":{"type":"int"},"size":{"type":"int"},"steps":{"type":"int"}}},
+  "@memoryPathScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      },
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
   "memoryPathObserve": "Study the route",
   "memoryPathObserveHint": "Follow the numbered steps from the flag. The route will hide automatically.",
   "memoryPathHidden": "Route hidden",
   "memoryPathContinue": "Continue to recall",
   "memoryPathTrace": "Trace the route from the flag",
   "memoryPathProgress": "{entered} of {total} steps entered",
-  "@memoryPathProgress": {"placeholders":{"entered":{"type":"int"},"total":{"type":"int"}}},
+  "@memoryPathProgress": {
+    "placeholders": {
+      "entered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "memoryPathCoordinate": "Row {row}, column {column}",
-  "@memoryPathCoordinate": {"placeholders":{"row":{"type":"int"},"column":{"type":"int"}}},
+  "@memoryPathCoordinate": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
   "memoryPathKnown": "Step {step} · {coordinate}",
-  "@memoryPathKnown": {"placeholders":{"step":{"type":"int"},"coordinate":{"type":"String"}}},
+  "@memoryPathKnown": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "coordinate": {
+        "type": "String"
+      }
+    }
+  },
   "memoryPathObstacle": "Blocked · {coordinate}",
-  "@memoryPathObstacle": {"placeholders":{"coordinate":{"type":"String"}}},
+  "@memoryPathObstacle": {
+    "placeholders": {
+      "coordinate": {
+        "type": "String"
+      }
+    }
+  },
   "memoryPathCheck": "Check route",
   "memoryPathUndo": "Undo last step",
   "memoryPathGrade": "{hits} of {total} steps correct",
-  "@memoryPathGrade": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@memoryPathGrade": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "memoryPathExpected": "Correct route",
   "memoryPathYourRoute": "Your route · {route}",
-  "@memoryPathYourRoute": {"placeholders":{"route":{"type":"String"}}},
+  "@memoryPathYourRoute": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
   "memoryPathResult": "Memory Path results",
   "soundMemoryTitle": "Sound Memory",
   "soundMemoryPlay": "Play Sound Memory",
   "soundMemoryIntro": "Remember the order of the pitches and play them back. A pitch can repeat.",
   "soundMemoryScope": "{rounds} rounds · {shortest}–{longest} pitches",
-  "@soundMemoryScope": {"placeholders":{"rounds":{"type":"int"},"shortest":{"type":"int"},"longest":{"type":"int"}}},
+  "@soundMemoryScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "shortest": {
+        "type": "int"
+      },
+      "longest": {
+        "type": "int"
+      }
+    }
+  },
   "soundMemoryPresentation": "Cue mode",
   "soundMemoryVisual": "Watch pitch bars",
   "soundMemoryAudio": "Listen to tones",
@@ -440,18 +1460,60 @@
   "soundMemoryListen": "Listen to the sequence",
   "soundMemoryWatch": "Watch the pitch sequence",
   "soundMemoryCueProgress": "Cue {current} of {total}",
-  "@soundMemoryCueProgress": {"placeholders":{"current":{"type":"int"},"total":{"type":"int"}}},
+  "@soundMemoryCueProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "soundMemoryPitch": "Pitch {rank}",
-  "@soundMemoryPitch": {"placeholders":{"rank":{"type":"int"}}},
+  "@soundMemoryPitch": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
   "soundMemoryPosition": "Position {position} · Pitch {rank}",
-  "@soundMemoryPosition": {"placeholders":{"position":{"type":"int"},"rank":{"type":"int"}}},
+  "@soundMemoryPosition": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
   "soundMemoryRebuild": "Rebuild the pitch order",
   "soundMemoryCount": "{chosen} of {total} selected",
-  "@soundMemoryCount": {"placeholders":{"chosen":{"type":"int"},"total":{"type":"int"}}},
+  "@soundMemoryCount": {
+    "placeholders": {
+      "chosen": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "soundMemoryCheck": "Check pitches",
   "soundMemoryUndo": "Remove last pitch",
   "soundMemoryGrade": "{hits} of {total} pitches correct",
-  "@soundMemoryGrade": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@soundMemoryGrade": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "soundMemoryRetry": "Retry this tone",
   "soundMemoryContinue": "Continue playback",
   "soundMemoryExpected": "Correct order",
@@ -461,7 +1523,19 @@
   "faceNamePlay": "Play Face & Name",
   "faceNameIntroduction": "Study each illustrated portrait with its name, then match the portraits to their names from memory.",
   "faceNameScope": "{rounds} rounds · {pairs} portraits · {seconds, plural, one{1 second hidden} other{{seconds} seconds hidden}}",
-  "@faceNameScope": {"placeholders":{"rounds":{"type":"int"},"pairs":{"type":"int"},"seconds":{"type":"int"}}},
+  "@faceNameScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "pairs": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "faceNameStudy": "Learn the names",
   "faceNameStudyHint": "Notice the hair and accessories. Hide the portraits when you are ready.",
   "faceNameHide": "Hide portraits",
@@ -472,73 +1546,256 @@
   "faceNamePrompt": "Which name matches this face?",
   "faceNameAllChosen": "All portraits assigned",
   "faceNameProgress": "{matched} of {total} assigned",
-  "@faceNameProgress": {"placeholders":{"matched":{"type":"int"},"total":{"type":"int"}}},
+  "@faceNameProgress": {
+    "placeholders": {
+      "matched": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "faceNameUndo": "Undo last assignment",
   "faceNameCheck": "Check assignments",
   "faceNameHits": "{hits} of {total} names matched",
-  "@faceNameHits": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@faceNameHits": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "faceNameResult": "Face & Name results",
   "faceNameHair": "{hair, select, bob{a bob haircut} crop{cropped hair} curls{curly hair} bun{a bun} other{wavy hair}}",
-  "@faceNameHair": {"placeholders":{"hair":{"type":"String"}}},
+  "@faceNameHair": {
+    "placeholders": {
+      "hair": {
+        "type": "String"
+      }
+    }
+  },
   "faceNameAccessory": "{accessory, select, glasses{round glasses} earrings{earrings} headband{a headband} other{a scarf}}",
-  "@faceNameAccessory": {"placeholders":{"accessory":{"type":"String"}}},
+  "@faceNameAccessory": {
+    "placeholders": {
+      "accessory": {
+        "type": "String"
+      }
+    }
+  },
   "faceNameDescribe": "Portrait with {hair} and {accessory}",
-  "@faceNameDescribe": {"placeholders":{"hair":{"type":"String"},"accessory":{"type":"String"}}},
+  "@faceNameDescribe": {
+    "placeholders": {
+      "hair": {
+        "type": "String"
+      },
+      "accessory": {
+        "type": "String"
+      }
+    }
+  },
   "faceNameProfile": "{portrait}. Name {name}",
-  "@faceNameProfile": {"placeholders":{"portrait":{"type":"String"},"name":{"type":"String"}}},
+  "@faceNameProfile": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "faceNameMatch": "Correct match",
   "faceNameGuessed": "You chose {name}",
-  "@faceNameGuessed": {"placeholders":{"name":{"type":"String"}}},
+  "@faceNameGuessed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "colorRecallTitle": "Color Recall",
   "colorRecallPlay": "Play Color Recall",
   "colorRecallIntro": "Watch the colored symbols, then choose them in the same order. A symbol may repeat.",
   "colorRecallScope": "{rounds} rounds · {shortest}–{longest} cues",
-  "@colorRecallScope": {"placeholders":{"rounds":{"type":"int"},"shortest":{"type":"int"},"longest":{"type":"int"}}},
+  "@colorRecallScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "shortest": {
+        "type": "int"
+      },
+      "longest": {
+        "type": "int"
+      }
+    }
+  },
   "colorRecallWatch": "Watch the sequence",
   "colorRecallCueProgress": "Cue {current} of {total}",
-  "@colorRecallCueProgress": {"placeholders":{"current":{"type":"int"},"total":{"type":"int"}}},
+  "@colorRecallCueProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "colorRecallPosition": "Position {position} · {symbol}",
-  "@colorRecallPosition": {"placeholders":{"position":{"type":"int"},"symbol":{"type":"String"}}},
+  "@colorRecallPosition": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
   "colorRecallSymbol": "{symbol, select, sun{Gold sun} moon{Violet moon} leaf{Green leaf} drop{Blue drop} star{Pink star} other{Red diamond}}",
-  "@colorRecallSymbol": {"placeholders":{"symbol":{"type":"String"}}},
+  "@colorRecallSymbol": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
   "colorRecallContinue": "Continue playback",
   "colorRecallEnter": "Rebuild the sequence",
   "colorRecallCount": "{chosen} of {total} selected",
-  "@colorRecallCount": {"placeholders":{"chosen":{"type":"int"},"total":{"type":"int"}}},
+  "@colorRecallCount": {
+    "placeholders": {
+      "chosen": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "colorRecallCheck": "Check sequence",
   "colorRecallUndo": "Remove last symbol",
   "colorRecallGrade": "{hits} of {total} positions correct",
-  "@colorRecallGrade": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@colorRecallGrade": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "colorRecallCorrectSequence": "Correct order",
   "colorRecallYourSequence": "Your order",
   "colorRecallResult": "Color Recall results",
   "colorRecallTotals": "{hits} of {total} positions correct · {perfect} of {rounds} exact rounds",
-  "@colorRecallTotals": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"},"perfect":{"type":"int"},"rounds":{"type":"int"}}},
+  "@colorRecallTotals": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "perfect": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
   "numberRecallTitle": "Number Recall",
   "numberRecallPlay": "Play Number Recall",
   "numberRecallIntro": "Memorize the grouped digits, then enter them in the same order. Keep any zeros at the beginning.",
   "numberRecallScope": "{rounds} rounds · {shortest}–{longest} digits",
-  "@numberRecallScope": {"placeholders":{"rounds":{"type":"int"},"shortest":{"type":"int"},"longest":{"type":"int"}}},
+  "@numberRecallScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "shortest": {
+        "type": "int"
+      },
+      "longest": {
+        "type": "int"
+      }
+    }
+  },
   "numberRecallStudy": "Remember these digits",
   "numberRecallExposure": "The digits will hide automatically.",
   "numberRecallCue": "Digits {groups}",
-  "@numberRecallCue": {"placeholders":{"groups":{"type":"String"}}},
+  "@numberRecallCue": {
+    "placeholders": {
+      "groups": {
+        "type": "String"
+      }
+    }
+  },
   "numberRecallHidden": "Digits hidden",
   "numberRecallContinue": "Continue to recall",
   "numberRecallEnter": "Enter the digits in order",
   "numberRecallLength": "Enter all {length} digits without spaces.",
-  "@numberRecallLength": {"placeholders":{"length":{"type":"int"}}},
+  "@numberRecallLength": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
   "numberRecallInput": "Digits you remember",
   "numberRecallCheck": "Check digits",
   "numberRecallGrade": "{hits} of {total} digits correct",
-  "@numberRecallGrade": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@numberRecallGrade": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "numberRecallExpected": "Correct digits · {groups}",
-  "@numberRecallExpected": {"placeholders":{"groups":{"type":"String"}}},
+  "@numberRecallExpected": {
+    "placeholders": {
+      "groups": {
+        "type": "String"
+      }
+    }
+  },
   "numberRecallEntered": "Your digits · {groups}",
-  "@numberRecallEntered": {"placeholders":{"groups":{"type":"String"}}},
+  "@numberRecallEntered": {
+    "placeholders": {
+      "groups": {
+        "type": "String"
+      }
+    }
+  },
   "numberRecallResult": "Number Recall results",
   "numberRecallTotals": "{hits} of {total} digits correct · {perfect} of {rounds} exact rounds",
-  "@numberRecallTotals": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"},"perfect":{"type":"int"},"rounds":{"type":"int"}}},
+  "@numberRecallTotals": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "perfect": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
   "gamePremiumLocked": "Premium · Locked",
   "gamePremiumUnavailable": "This game is part of Brainvolve Premium. The 25 free games stay open to everyone.",
   "gameBackToLibrary": "Back to games",
@@ -546,7 +1803,19 @@
   "objectRecallPlay": "Play Object Recall",
   "objectRecallIntro": "Study a set of illustrated objects. After they are hidden, find the exact ones you saw. The markings matter.",
   "objectRecallScope": "{rounds} rounds · {count} objects to remember · {seconds, plural, one{1 second hidden} other{{seconds} seconds hidden}}",
-  "@objectRecallScope": {"placeholders":{"rounds":{"type":"int"},"count":{"type":"int"},"seconds":{"type":"int"}}},
+  "@objectRecallScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "objectRecallStudy": "Study these objects",
   "objectRecallObserveHint": "Remember each object and the mark on it. Hide the cards when you are ready.",
   "objectRecallHide": "Hide objects",
@@ -556,64 +1825,211 @@
   "objectRecallReveal": "Show options",
   "objectRecallRecognize": "Which objects did you see?",
   "objectRecallSelection": "{selected} of {total} selected",
-  "@objectRecallSelection": {"placeholders":{"selected":{"type":"int"},"total":{"type":"int"}}},
+  "@objectRecallSelection": {
+    "placeholders": {
+      "selected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "objectRecallCheck": "Check selection",
   "objectRecallHits": "{hits} of {total} objects recognized",
-  "@objectRecallHits": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@objectRecallHits": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "objectRecallResult": "Object Recall results",
   "objectRecallFamily": "{family, select, cup{Cup} boat{Boat} lantern{Lantern} kite{Kite} leaf{Leaf} fish{Fish} car{Car} other{Cap}}",
-  "@objectRecallFamily": {"placeholders":{"family":{"type":"String"}}},
+  "@objectRecallFamily": {
+    "placeholders": {
+      "family": {
+        "type": "String"
+      }
+    }
+  },
   "objectRecallMark": "{mark, select, bars{two stripes} dots{three dots} other{a chevron}}",
-  "@objectRecallMark": {"placeholders":{"mark":{"type":"String"}}},
+  "@objectRecallMark": {
+    "placeholders": {
+      "mark": {
+        "type": "String"
+      }
+    }
+  },
   "objectRecallDescription": "{family} with {mark}",
-  "@objectRecallDescription": {"placeholders":{"family":{"type":"String"},"mark":{"type":"String"}}},
+  "@objectRecallDescription": {
+    "placeholders": {
+      "family": {
+        "type": "String"
+      },
+      "mark": {
+        "type": "String"
+      }
+    }
+  },
   "objectRecallReviewed": "{description} · {status, select, seen{shown earlier} other{new object}}",
-  "@objectRecallReviewed": {"placeholders":{"description":{"type":"String"},"status":{"type":"String"}}},
+  "@objectRecallReviewed": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "anagramTitle": "Anagram",
   "anagramPlay": "Play Anagram",
   "anagramIntro": "Use every letter once to make a word. Some sets of letters have more than one accepted answer.",
   "anagramScope": "{rounds} rounds · {shortest}–{longest} letters per word",
-  "@anagramScope": {"placeholders":{"rounds":{"type":"int"},"shortest":{"type":"int"},"longest":{"type":"int"}}},
+  "@anagramScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "shortest": {
+        "type": "int"
+      },
+      "longest": {
+        "type": "int"
+      }
+    }
+  },
   "anagramScopeSingle": "{rounds} rounds · {length} letters per word",
-  "@anagramScopeSingle": {"placeholders":{"rounds":{"type":"int"},"length":{"type":"int"}}},
+  "@anagramScopeSingle": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      }
+    }
+  },
   "anagramEnglish": "English words",
   "anagramVietnamese": "Vietnamese words",
   "anagramYourWord": "Your word",
   "anagramEmpty": "No letters selected",
   "anagramWord": "Selected word: {word}",
-  "@anagramWord": {"placeholders":{"word":{"type":"String"}}},
+  "@anagramWord": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
   "anagramAvailable": "Available letters",
   "anagramSelect": "Select tile {position}: {letter}",
-  "@anagramSelect": {"placeholders":{"position":{"type":"int"},"letter":{"type":"String"}}},
+  "@anagramSelect": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
   "anagramRemove": "Remove letter {position}: {letter}",
-  "@anagramRemove": {"placeholders":{"position":{"type":"int"},"letter":{"type":"String"}}},
+  "@anagramRemove": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
   "anagramCheck": "Check word",
   "anagramClear": "Clear word",
   "anagramRight": "That word fits.",
   "anagramWrong": "No match for that word.",
   "anagramAnswers": "Answers: {words}",
-  "@anagramAnswers": {"placeholders":{"words":{"type":"String"}}},
+  "@anagramAnswers": {
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
   "anagramResult": "Anagram results",
   "taskSwitchingTitle": "Task Switching",
   "taskSwitchingPlay": "Play Task Switching",
   "taskSwitchingIntro": "Classify each number using the rule on its card. The rule switches between even or odd and comparison with 10.",
   "taskSwitchingScope": "{rounds} rounds · {switches} rule changes",
-  "@taskSwitchingScope": {"placeholders":{"rounds":{"type":"int"},"switches":{"type":"int"}}},
+  "@taskSwitchingScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "switches": {
+        "type": "int"
+      }
+    }
+  },
   "taskSwitchingParity": "Even or odd?",
   "taskSwitchingMagnitude": "Compare with 10",
   "taskSwitchingCue": "{rule} · Number {number}",
-  "@taskSwitchingCue": {"placeholders":{"rule":{"type":"String"},"number":{"type":"int"}}},
+  "@taskSwitchingCue": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "taskSwitchingEven": "Even",
   "taskSwitchingOdd": "Odd",
   "taskSwitchingLower": "Below 10",
   "taskSwitchingHigher": "Above 10",
   "taskSwitchingRight": "Correct. {answer}.",
-  "@taskSwitchingRight": {"placeholders":{"answer":{"type":"String"}}},
+  "@taskSwitchingRight": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
   "taskSwitchingWrong": "You chose {choice}. The correct answer is {answer}.",
-  "@taskSwitchingWrong": {"placeholders":{"choice":{"type":"String"},"answer":{"type":"String"}}},
+  "@taskSwitchingWrong": {
+    "placeholders": {
+      "choice": {
+        "type": "String"
+      },
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
   "taskSwitchingResult": "Task Switching results",
   "taskSwitchingBreakdown": "Rule changed: {switchCorrect}/{switchTotal} correct · Same rule: {repeatCorrect}/{repeatTotal} correct",
-  "@taskSwitchingBreakdown": {"placeholders":{"switchCorrect":{"type":"int"},"switchTotal":{"type":"int"},"repeatCorrect":{"type":"int"},"repeatTotal":{"type":"int"}}},
+  "@taskSwitchingBreakdown": {
+    "placeholders": {
+      "switchCorrect": {
+        "type": "int"
+      },
+      "switchTotal": {
+        "type": "int"
+      },
+      "repeatCorrect": {
+        "type": "int"
+      },
+      "repeatTotal": {
+        "type": "int"
+      }
+    }
+  },
   "brand": "Brainvolve",
   "menuTitle": "Menu",
   "language": "Language",
@@ -777,7 +2193,13 @@
   "colorTitle": "Color Conflict",
   "addAssessmentTitle": "Arithmetic assessment",
   "addAssessmentConditions": "{rounds} Starter questions · self-paced",
-  "@addAssessmentConditions": {"placeholders": {"rounds": {"type": "int"}}},
+  "@addAssessmentConditions": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
   "addAssessmentInstructions": "Take this free assessment if you want a starting point for addition. You can skip questions, pause, or return later. Your score appears at the end.",
   "addAssessmentLimits": "The score describes this exercise. Practice and device differences can affect results. It is not a clinical assessment.",
   "addAssessmentStart": "Start assessment",
@@ -787,7 +2209,13 @@
   "addAssessmentRetake": "Retake assessment",
   "addAssessmentOverview": "Back to assessment overview",
   "backupAssessmentCount": "{count, plural, =1{1 arithmetic assessment attempt} other{{count} arithmetic assessment attempts}}",
-  "@backupAssessmentCount": {"placeholders": {"count": {"type": "int"}}},
+  "@backupAssessmentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupAssessmentReplace": "The file’s arithmetic assessment attempts will replace your local assessment attempts.",
   "addTitle": "Quick Addition",
   "rotationTitle": "Mental Rotation",
@@ -797,7 +2225,16 @@
   "waterPlay": "Play Water Sort",
   "waterIntro": "Pour between tubes until each color fills its own tube. You can pour into an empty tube or onto a matching top layer if there’s room.",
   "waterDifficulty": "{colors} colors, {capacity} layers per full tube, and two extra tubes.",
-  "@waterDifficulty": {"placeholders": {"colors": {"type": "int"}, "capacity": {"type": "int"}}},
+  "@waterDifficulty": {
+    "placeholders": {
+      "colors": {
+        "type": "int"
+      },
+      "capacity": {
+        "type": "int"
+      }
+    }
+  },
   "waterCircle": "circle",
   "waterDiamond": "diamond",
   "waterTriangle": "triangle",
@@ -805,141 +2242,445 @@
   "waterStar": "star",
   "waterEmpty": "empty",
   "waterTubeLabel": "Tube {number}: {layers}",
-  "@waterTubeLabel": {"placeholders": {"number": {"type": "int"}, "layers": {"type": "String"}}},
+  "@waterTubeLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "layers": {
+        "type": "String"
+      }
+    }
+  },
   "waterMoves": "Pours: {moves}",
-  "@waterMoves": {"placeholders": {"moves": {"type": "int"}}},
+  "@waterMoves": {
+    "placeholders": {
+      "moves": {
+        "type": "int"
+      }
+    }
+  },
   "waterChooseSource": "Choose a tube to pour from.",
   "waterFrom": "Choose a tube to receive the top layer from tube {number}.",
-  "@waterFrom": {"placeholders": {"number": {"type": "int"}}},
+  "@waterFrom": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "waterEmptySource": "Choose a tube that contains liquid.",
   "waterBlocked": "Choose an empty tube or one with a matching top layer and room.",
   "waterPoured": "Poured {amount, plural, =1{one layer} other{{amount} layers}}.",
-  "@waterPoured": {"placeholders": {"amount": {"type": "int"}}},
+  "@waterPoured": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
   "waterUndone": "The previous pour was undone.",
   "waterUndo": "Undo pour",
   "waterRestart": "Restart puzzle",
   "waterRestartHelp": "Start again from the original arrangement and reset the pour count.",
   "waterSolved": "All colors sorted",
   "waterRestored": "Puzzle restored after {moves, plural, =0{no pours} =1{one pour} other{{moves} pours}}.",
-  "@waterRestored": {"placeholders": {"moves": {"type": "int"}}},
+  "@waterRestored": {
+    "placeholders": {
+      "moves": {
+        "type": "int"
+      }
+    }
+  },
   "waterHistoryLimit": "This puzzle reached its saved move limit. Restart the puzzle to make more moves.",
   "retrySavingProgress": "Retry saving progress",
   "waterPracticeHelp": "Tube descriptions list layers from bottom to top. The shape on each layer identifies its color. This puzzle stays out of your score history.",
   "waterResult": "{moves} pours used · Reference solution: {reference} pours",
-  "@waterResult": {"placeholders": {"moves": {"type": "int"}, "reference": {"type": "int"}}},
+  "@waterResult": {
+    "placeholders": {
+      "moves": {
+        "type": "int"
+      },
+      "reference": {
+        "type": "int"
+      }
+    }
+  },
   "wordPlay": "Play Word Builder",
   "wordIntro": "Select tiles in order to make words. Each tile can be used once in a word. Valid entries come from the game’s word list.",
   "wordLanguage": "Word language",
   "wordGoal": "Find {goal} words of at least {minimum} letters.",
-  "@wordGoal": {"placeholders": {"goal": {"type": "int"}, "minimum": {"type": "int"}}},
+  "@wordGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "int"
+      },
+      "minimum": {
+        "type": "int"
+      }
+    }
+  },
   "wordBuildHere": "Select tiles to build a word",
   "wordTile": "Tile {index} {letter}",
-  "@wordTile": {"placeholders": {"index": {"type": "int"}, "letter": {"type": "String"}}},
+  "@wordTile": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
   "wordRemoveTile": "Remove tile {index} {letter}",
-  "@wordRemoveTile": {"placeholders": {"index": {"type": "int"}, "letter": {"type": "String"}}},
+  "@wordRemoveTile": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
   "wordSubmit": "Check word",
   "wordClear": "Clear word",
   "wordReview": "Finish this tray",
   "wordAccepted": "Accepted {word}",
-  "@wordAccepted": {"placeholders": {"word": {"type": "String"}}},
+  "@wordAccepted": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
   "wordTooShort": "Use at least {minimum} letters.",
-  "@wordTooShort": {"placeholders": {"minimum": {"type": "int"}}},
+  "@wordTooShort": {
+    "placeholders": {
+      "minimum": {
+        "type": "int"
+      }
+    }
+  },
   "wordRepeated": "You already found that word.",
   "wordUnknown": "That word is outside the game’s current word list.",
   "wordFound": "{count} of {goal} words found",
-  "@wordFound": {"placeholders": {"count": {"type": "int"}, "goal": {"type": "int"}}},
+  "@wordFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
   "wordOtherWords": "Other words from this tray",
   "wordRestored": "Tray {round} restored with {count, plural, =0{no saved words} =1{one saved word} other{{count} saved words}}.",
-  "@wordRestored": {"placeholders": {"round": {"type": "int"}, "count": {"type": "int"}}},
+  "@wordRestored": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "reactionPlay": "Play Reaction Tap",
   "reactionIntro": "Wait for the play symbol and tap as soon as it appears. A response before the signal counts as a false start.",
   "reactionTierInfo": "{rounds} trials with {seconds} seconds to respond to each signal.",
-  "@reactionTierInfo": {"placeholders": {"rounds": {"type": "int"}, "seconds": {"type": "num", "format": "decimalPattern"}}},
+  "@reactionTierInfo": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "reactionReady": "Get ready",
   "reactionRestarted": "Start this trial again",
   "reactionRestored": "Your saved session has {count, plural, =0{no recorded trials} =1{one recorded trial} other{{count} recorded trials}}.",
-  "@reactionRestored": {"placeholders": {"count": {"type": "int"}}},
+  "@reactionRestored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "reactionControls": "Tap the panel or press Space or Enter when it says Tap now.",
   "reactionPracticeHelp": "The practice signal stays on until you respond. This trial stays out of your session score.",
   "reactionBegin": "Begin trial",
   "reactionWait": "Wait for the signal",
   "reactionGo": "Tap now",
   "reactionHit": "Response in {milliseconds} ms",
-  "@reactionHit": {"placeholders": {"milliseconds": {"type": "int", "format": "decimalPattern"}}},
+  "@reactionHit": {
+    "placeholders": {
+      "milliseconds": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "reactionEarly": "False start",
   "reactionMissed": "Response window ended",
   "reactionTryAgain": "Wait for the play symbol before you respond.",
   "reactionBreakdown": "{hits} on time · {early} false starts · {missed} missed",
-  "@reactionBreakdown": {"placeholders": {"hits": {"type": "int"}, "early": {"type": "int"}, "missed": {"type": "int"}}},
+  "@reactionBreakdown": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "early": {
+        "type": "int"
+      },
+      "missed": {
+        "type": "int"
+      }
+    }
+  },
   "reactionMedian": "Median response time: {milliseconds} ms",
-  "@reactionMedian": {"placeholders": {"milliseconds": {"type": "int", "format": "decimalPattern"}}},
+  "@reactionMedian": {
+    "placeholders": {
+      "milliseconds": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "reactionNoTime": "There were no on-time responses to measure.",
   "rotationPlay": "Play Mental Rotation",
   "rotationIntro": "Choose the shape you can turn to match the reference. Reflecting a shape can change how its parts fit together.",
   "rotationDifficulty": "{rounds} puzzles with {cells} tiles per shape.",
-  "@rotationDifficulty": {"placeholders": {"rounds": {"type": "int"}, "cells": {"type": "int"}}},
+  "@rotationDifficulty": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "cells": {
+        "type": "int"
+      }
+    }
+  },
   "rotationReference": "Reference shape",
   "rotationChoose": "Which shape matches after turning?",
   "rotationShapeRow": "Row {row} has tiles in columns {columns}.",
-  "@rotationShapeRow": {"placeholders": {"row": {"type": "int"}, "columns": {"type": "String"}}},
+  "@rotationShapeRow": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "columns": {
+        "type": "String"
+      }
+    }
+  },
   "rotationOption": "Option {letter}",
-  "@rotationOption": {"placeholders": {"letter": {"type": "String"}}},
+  "@rotationOption": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
   "rotationCorrect": "That shape matches.",
   "rotationWrong": "Option {letter} matches the reference.",
-  "@rotationWrong": {"placeholders": {"letter": {"type": "String"}}},
+  "@rotationWrong": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
   "rotationTurned": "Turn {degrees}° {direction}",
-  "@rotationTurned": {"placeholders": {"degrees": {"type": "int"}, "direction": {"type": "String"}}},
+  "@rotationTurned": {
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      },
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
   "rotationClockwise": "clockwise",
   "rotationCounterclockwise": "counterclockwise",
   "rotationMatch": "Match",
   "rotationSelected": "Your choice",
   "rotationScore": "{correct} of {total} shapes matched",
   "rotationRestored": "Your saved session has {count, plural, =0{no completed puzzles} =1{one completed puzzle} other{{count} completed puzzles}}.",
-  "@rotationRestored": {"placeholders": {"count": {"type": "int"}}},
-  "@rotationScore": {"placeholders": {"correct": {"type": "int"}, "total": {"type": "int"}}},
+  "@rotationRestored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@rotationScore": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "addPlay": "Play Quick Addition",
   "addIntro": "Add the two numbers and enter their sum. Larger numbers and more carries make later levels harder.",
   "addDifficultyUp": "You answered at least 90% correctly on each of {count} recent decks at the same difficulty. Try {tier} next.",
-  "@addDifficultyUp": {"placeholders": {"count": {"type": "int"}, "tier": {"type": "String"}}},
+  "@addDifficultyUp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
   "addDifficultyDown": "You answered half or fewer correctly on each of {count} recent decks at the same difficulty. Try {tier} for your next session.",
-  "@addDifficultyDown": {"placeholders": {"count": {"type": "int"}, "tier": {"type": "String"}}},
+  "@addDifficultyDown": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
   "addApplyDifficulty": "Use suggested difficulty",
   "addDifficultyHint": "{rounds} questions with {digits, plural, =1{one-digit numbers} other{{digits}-digit numbers}}.",
-  "@addDifficultyHint": {"placeholders": {"digits": {"type": "int"}, "rounds": {"type": "int"}}},
+  "@addDifficultyHint": {
+    "placeholders": {
+      "digits": {
+        "type": "int"
+      },
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
   "addEquation": "Calculate {first} plus {second}",
-  "@addEquation": {"placeholders": {"first": {"type": "int"}, "second": {"type": "int"}}},
+  "@addEquation": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
   "addAnswer": "Your answer",
   "addInvalid": "Enter a whole number with 1 to 4 digits.",
   "addSkip": "Skip this question",
   "addCorrect": "Correct. The sum is {sum}.",
-  "@addCorrect": {"placeholders": {"sum": {"type": "int"}}},
+  "@addCorrect": {
+    "placeholders": {
+      "sum": {
+        "type": "int"
+      }
+    }
+  },
   "addIncorrect": "Incorrect. The correct sum is {sum}.",
-  "@addIncorrect": {"placeholders": {"sum": {"type": "int"}}},
+  "@addIncorrect": {
+    "placeholders": {
+      "sum": {
+        "type": "int"
+      }
+    }
+  },
   "addSkipped": "Skipped. The sum is {sum}.",
-  "@addSkipped": {"placeholders": {"sum": {"type": "int"}}},
+  "@addSkipped": {
+    "placeholders": {
+      "sum": {
+        "type": "int"
+      }
+    }
+  },
   "addExplain": "Split {number} into {tens} and {ones}, then add those parts one at a time.",
-  "@addExplain": {"placeholders": {"number": {"type": "int"}, "tens": {"type": "int"}, "ones": {"type": "int"}}},
+  "@addExplain": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "tens": {
+        "type": "int"
+      },
+      "ones": {
+        "type": "int"
+      }
+    }
+  },
   "addSummary": "{correct} of {total} correct · {skipped} skipped",
-  "@addSummary": {"placeholders": {"correct": {"type": "int"}, "total": {"type": "int"}, "skipped": {"type": "int"}}},
+  "@addSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
   "sessionOnlyResult": "This result stays available during the current session.",
   "addRestored": "Your saved session has {count, plural, =0{no completed questions} =1{one completed question} other{{count} completed questions}}.",
-  "@addRestored": {"placeholders": {"count": {"type": "int"}}},
+  "@addRestored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "playAnotherSession": "Play another session",
   "changeDifficulty": "Change difficulty",
   "colorPlay": "Play Color Conflict",
   "colorIntro": "The word on the card and its ink can disagree. Each instruction tells you whether to match the ink or read the word.",
   "colorTimed": "Timed responses",
   "colorTimedHelp": "{seconds} seconds per card.",
-  "@colorTimedHelp": {"placeholders": {"seconds": {"type": "num", "format": "decimalPattern"}}},
+  "@colorTimedHelp": {
+    "placeholders": {
+      "seconds": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "colorUntimedHelp": "Take as long as you need for each card.",
   "colorShapeCues": "Shape cues",
   "colorShapeHelp": "Show a matching shape beside the word to identify its ink.",
   "colorStart": "Start game",
   "colorExamples": "Try two examples",
   "colorExampleRound": "Example {current} of {total}",
-  "@colorExampleRound": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "@colorExampleRound": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "colorRound": "Card {current} of {total}",
-  "@colorRound": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "@colorRound": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "colorRed": "Red",
   "colorBlue": "Blue",
   "colorGreen": "Green",
@@ -947,27 +2688,82 @@
   "colorMatchInk": "Match the ink color",
   "colorMatchWord": "Match the written word",
   "colorStimulus": "Word: {word}. Ink: {ink}.",
-  "@colorStimulus": {"placeholders": {"word": {"type": "String"}, "ink": {"type": "String"}}},
+  "@colorStimulus": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "ink": {
+        "type": "String"
+      }
+    }
+  },
   "colorCorrect": "Correct",
   "colorTimeout": "Time is up. The answer was {answer}.",
-  "@colorTimeout": {"placeholders": {"answer": {"type": "String"}}},
+  "@colorTimeout": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
   "colorTryOther": "The matching answer was {answer}.",
-  "@colorTryOther": {"placeholders": {"answer": {"type": "String"}}},
+  "@colorTryOther": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
   "colorNextExample": "Next example",
   "colorNext": "Next card",
   "colorShowResults": "See results",
   "colorResults": "Session results",
   "colorRestored": "Your saved session has {count, plural, =0{no answered cards} =1{one answered card} other{{count} answered cards}}.",
-  "@colorRestored": {"placeholders": {"count": {"type": "int"}}},
+  "@colorRestored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "retrySaveAnswer": "Retry saving answer",
   "colorInAppScore": "In-app score: {score}/100",
-  "@colorInAppScore": {"placeholders": {"score": {"type": "int"}}},
+  "@colorInAppScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
   "colorAccuracy": "{correct} of {total} correct",
-  "@colorAccuracy": {"placeholders": {"correct": {"type": "int"}, "total": {"type": "int"}}},
+  "@colorAccuracy": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "colorTimeouts": "Cards timed out: {count}",
-  "@colorTimeouts": {"placeholders": {"count": {"type": "int"}}},
+  "@colorTimeouts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "colorMedian": "Median correct response: {milliseconds} ms",
-  "@colorMedian": {"placeholders": {"milliseconds": {"type": "int", "format": "decimalPattern"}}},
+  "@colorMedian": {
+    "placeholders": {
+      "milliseconds": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "colorNoTime": "No uninterrupted correct responses to time.",
   "colorResultLocal": "This game keeps results for the current session only.",
   "colorPlayAgain": "Play again",
@@ -1122,7 +2918,13 @@
   "backupGameScope": "Games in this file",
   "backupReplaceScoped": "This replaces the saved rounds and results for the games shown in the backup preview.",
   "backupUnfinishedCount": "Includes {count} unfinished sessions",
-  "@backupUnfinishedCount": {"placeholders": {"count": {"type": "int"}}},
+  "@backupUnfinishedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupPrivacy": "Backup files contain your unencrypted play history and saved rounds. Keep them somewhere private.",
   "backupPrepare": "Prepare backup file",
   "backupSave": "Save backup file",
@@ -1476,14 +3278,32 @@
   "setupDuration": "Preferred time per session",
   "setupNoPreference": "No preference",
   "setupMinutes": "{minutes} minutes",
-  "@setupMinutes": {"placeholders": {"minutes": {"type": "int"}}},
+  "@setupMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "setupAccessibility": "Accessibility preferences",
   "setupScoreHelp": "Scores describe your play in each game. Practice and device differences can affect results. The scores can’t measure health or diagnose a condition.",
   "setupSuggestedGame": "Suggested free game",
   "setupGoalDescription": "You chose {goal} as your focus.",
-  "@setupGoalDescription": {"placeholders": {"goal": {"type": "String"}}},
+  "@setupGoalDescription": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
   "setupTimeDescription": "Aim for {minutes} minutes per session.",
-  "@setupTimeDescription": {"placeholders": {"minutes": {"type": "int"}}},
+  "@setupTimeDescription": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "setupDone": "Finish setup",
   "setupSkip": "Skip setup",
   "activityTitle": "Training activity",
@@ -1493,16 +3313,56 @@
   "activityLocalDates": "Dates use your current time zone.",
   "activityRetry": "Reload activity",
   "activityWindow": "Last {days} days",
-  "@activityWindow": {"placeholders": {"days": {"type": "int"}}},
+  "@activityWindow": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "activityEmpty": "No sessions were completed in this period.",
   "activitySessionsTotal": "{count, plural, one{1 session in this period} other{{count} sessions in this period}}",
-  "@activitySessionsTotal": {"placeholders": {"count": {"type": "int"}}},
+  "@activitySessionsTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "activityDays": "{count, plural, one{1 active day} other{{count} active days}}",
-  "@activityDays": {"placeholders": {"count": {"type": "int"}}},
+  "@activityDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "activityActiveTime": "Active time · {minutes} min {seconds} sec",
-  "@activityActiveTime": {"placeholders": {"minutes": {"type": "int", "format": "decimalPattern"}, "seconds": {"type": "int", "format": "decimalPattern"}}},
+  "@activityActiveTime": {
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "seconds": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "activityTimeCoverage": "Measured in {measured} of {completed, plural, one{1 completed session} other{{completed} completed sessions}}.",
-  "@activityTimeCoverage": {"placeholders": {"measured": {"type": "int", "format": "decimalPattern"}, "completed": {"type": "int", "format": "decimalPattern"}}},
+  "@activityTimeCoverage": {
+    "placeholders": {
+      "measured": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "completed": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "activityTimeUnavailable": "Active time unavailable",
   "activityTimeMissing": "None of these sessions recorded active time.",
   "historyTitle": "Session history",
@@ -1676,14 +3536,25 @@
   "historyPersonalBests": "Personal bests",
   "historyScoringVersion": "Scoring version {version}",
   "@historyScoringVersion": {
-    "placeholders": {"version": {"type": "int"}}
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
   },
   "historyPersonalBestEmpty": "Complete a scored session to set a personal best for this game.",
   "historyShapeCues": "Shape cues",
   "historyInkOnly": "Ink only",
   "historyExport": "Export history",
   "historyExportCount": "{count, plural, one{1 completed session} other{{count} completed sessions}}",
-  "@historyExportCount": {"placeholders": {"count": {"type": "int", "format": "decimalPattern"}}},
+  "@historyExportCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "historyExportHelp": "Download completed scores and session details. Use Progress backup to move saved gameplay to another device.",
   "historyExportCsv": "Save CSV",
   "historyExportJson": "Save JSON",
@@ -1692,7 +3563,14 @@
   "historyExportFailed": "The history file could not be saved.",
   "historyExportTooLarge": "This history exceeds the file limit. Choose one game in Session history and try again.",
   "historyExportPart": "Part {part}",
-  "@historyExportPart": {"placeholders": {"part": {"type": "int", "format": "decimalPattern"}}},
+  "@historyExportPart": {
+    "placeholders": {
+      "part": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "historyExportPartsHelp": "Save each numbered file before continuing. Use the same format for every part to keep a complete copy.",
   "historyExportLastPartHelp": "This is the last part. Use the same format as your earlier files.",
   "historyExportNext": "Next part",
@@ -1702,17 +3580,44 @@
   "dailyIntro": "Play at your own pace. You can skip or replace any activity.",
   "dailyClosed": "Today’s plan is finished.",
   "dailyProgress": "{completed} completed · {skipped} skipped",
-  "@dailyProgress": {"placeholders": {"completed": {"type": "int"}, "skipped": {"type": "int"}}},
+  "@dailyProgress": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
   "dailyCompleted": "Completed",
   "dailyPlay": "Play",
   "dailySkipped": "Skipped",
   "dailyResumeGame": "Resume {game}",
-  "@dailyResumeGame": {"placeholders": {"game": {"type": "String"}}},
+  "@dailyResumeGame": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
   "dailySkipGame": "Skip {game}",
   "dailySkip": "Skip",
-  "@dailySkipGame": {"placeholders": {"game": {"type": "String"}}},
+  "@dailySkipGame": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
   "dailyReplaceGame": "Replace {game}",
-  "@dailyReplaceGame": {"placeholders": {"game": {"type": "String"}}},
+  "@dailyReplaceGame": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
   "dailyReplace": "Replace",
   "dailyLoading": "Loading Daily Training",
   "dailyLoadFailed": "The training plan could not be opened.",
@@ -1720,7 +3625,16 @@
   "dailyChanged": "The training plan changed. Check the refreshed activities.",
   "dailyActiveConflict": "A saved session is already open for this game. Finish it in Free Play or replace this activity.",
   "backupProgressionCounts": "Daily plans {plans} · Journey records {rewards}",
-  "@backupProgressionCounts": {"placeholders": {"plans": {"type": "int"}, "rewards": {"type": "int"}}},
+  "@backupProgressionCounts": {
+    "placeholders": {
+      "plans": {
+        "type": "int"
+      },
+      "rewards": {
+        "type": "int"
+      }
+    }
+  },
   "backupProgressionMerge": "Merge keeps edited local plans and adds eligible Journey records within the daily XP limit.",
   "backupProgressionReplace": "The file’s Daily Training plans will replace your local plans. Journey XP already earned on this device is kept.",
   "backupResetTitle": "Reset local progress",
@@ -1733,7 +3647,19 @@
   "wordRecallIntro": "Study a list until you’re ready. Once it disappears, enter as many words as you can remember, in any order.",
   "wordRecallResult": "Word Recall results",
   "wordRecallScope": "{rounds} lists · {words} words per list · {delay} sec before recall",
-  "@wordRecallScope": {"placeholders":{"rounds":{"type":"int"},"words":{"type":"int"},"delay":{"type":"int"}}},
+  "@wordRecallScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "words": {
+        "type": "int"
+      },
+      "delay": {
+        "type": "int"
+      }
+    }
+  },
   "wordRecallStudy": "Study the words",
   "wordRecallStudyHelp": "Read each word and pay attention to its spelling.",
   "wordRecallHide": "Hide words",
@@ -1743,18 +3669,48 @@
   "wordRecallStart": "Start recalling",
   "wordRecallEnter": "Enter the words you remember",
   "wordRecallSlots": "{used} of {total} entries filled",
-  "@wordRecallSlots": {"placeholders":{"used":{"type":"int"},"total":{"type":"int"}}},
+  "@wordRecallSlots": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "wordRecallField": "One word",
   "wordRecallAdd": "Add word",
   "wordRecallGrade": "Check list",
   "wordRecallInvalid": "Enter one word with up to eight letters.",
   "wordRecallDuplicate": "You’ve already entered this word.",
   "wordRecallCount": "{hits} of {total} words recalled",
-  "@wordRecallCount": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@wordRecallCount": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "wordRecallRecalled": "Recalled · {word}",
-  "@wordRecallRecalled": {"placeholders":{"word":{"type":"String"}}},
+  "@wordRecallRecalled": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
   "wordRecallMissed": "Missed · {word}",
-  "@wordRecallMissed": {"placeholders":{"word":{"type":"String"}}},
+  "@wordRecallMissed": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
   "wordRecallSubmitted": "Your entries",
   "wordRecallNone": "No words entered.",
   "dualMemoryTitle": "Dual Memory",
@@ -1762,7 +3718,19 @@
   "dualMemoryIntro": "Each tag has a shape and a number. After the cards disappear, match both details to the same tag.",
   "dualMemoryResult": "Dual Memory results",
   "dualMemoryScope": "{rounds} boards · {tags} pairs per board · {delay} sec before recall",
-  "@dualMemoryScope": {"placeholders":{"rounds":{"type":"int"},"tags":{"type":"int"},"delay":{"type":"int"}}},
+  "@dualMemoryScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "tags": {
+        "type": "int"
+      },
+      "delay": {
+        "type": "int"
+      }
+    }
+  },
   "dualMemoryStudy": "Study the tagged pairs",
   "dualMemoryStudyHelp": "Read the tag above each pair. Remember which shape and number belong together under that tag.",
   "dualMemoryHide": "Hide the pairs",
@@ -1771,19 +3739,70 @@
   "dualMemoryReady": "Ready to recall.",
   "dualMemoryStart": "Show the tags",
   "dualMemoryPrompt": "Tag {current} of {total}",
-  "@dualMemoryPrompt": {"placeholders":{"current":{"type":"int"},"total":{"type":"int"}}},
+  "@dualMemoryPrompt": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "dualMemoryAsk": "Which pair belongs to tag {tag}?",
-  "@dualMemoryAsk": {"placeholders":{"tag":{"type":"String"}}},
+  "@dualMemoryAsk": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "dualMemoryTag": "Tag {tag}",
-  "@dualMemoryTag": {"placeholders":{"tag":{"type":"String"}}},
+  "@dualMemoryTag": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "dualMemoryPair": "{shape}, number {badge}",
-  "@dualMemoryPair": {"placeholders":{"shape":{"type":"String"},"badge":{"type":"int"}}},
+  "@dualMemoryPair": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      },
+      "badge": {
+        "type": "int"
+      }
+    }
+  },
   "dualMemoryCount": "{hits} of {total} pairs correct",
-  "@dualMemoryCount": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@dualMemoryCount": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "dualMemorySelected": "You chose · {pair}",
-  "@dualMemorySelected": {"placeholders":{"pair":{"type":"String"}}},
+  "@dualMemorySelected": {
+    "placeholders": {
+      "pair": {
+        "type": "String"
+      }
+    }
+  },
   "dualMemoryExpected": "Correct pair · {pair}",
-  "@dualMemoryExpected": {"placeholders":{"pair":{"type":"String"}}},
+  "@dualMemoryExpected": {
+    "placeholders": {
+      "pair": {
+        "type": "String"
+      }
+    }
+  },
   "dualMemoryCircle": "Circle",
   "dualMemorySquare": "Square",
   "dualMemoryTriangle": "Triangle",
@@ -1795,7 +3814,22 @@
   "visualSnapshotIntro": "Study a scene, then rebuild it from memory. Put each object in its original square and face it in its original direction.",
   "visualSnapshotResult": "Visual Snapshot results",
   "visualSnapshotScope": "{rounds} scenes · {side} by {side} grid · {objects} objects · {degrees}° turns",
-  "@visualSnapshotScope": {"placeholders":{"rounds":{"type":"int"},"side":{"type":"int"},"objects":{"type":"int"},"degrees":{"type":"int"}}},
+  "@visualSnapshotScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "side": {
+        "type": "int"
+      },
+      "objects": {
+        "type": "int"
+      },
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
   "visualSnapshotStudy": "Study the scene",
   "visualSnapshotStudyHelp": "Remember each square and the direction of the small arrow beside each object.",
   "visualSnapshotHide": "Hide the scene",
@@ -1805,24 +3839,90 @@
   "visualSnapshotStart": "Rebuild the scene",
   "visualSnapshotBuild": "Arrange the objects",
   "visualSnapshotProgress": "{placed} of {total} objects placed",
-  "@visualSnapshotProgress": {"placeholders":{"placed":{"type":"int"},"total":{"type":"int"}}},
+  "@visualSnapshotProgress": {
+    "placeholders": {
+      "placed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "visualSnapshotPlace": "{object} selected. Choose an empty square.",
-  "@visualSnapshotPlace": {"placeholders":{"object":{"type":"String"}}},
+  "@visualSnapshotPlace": {
+    "placeholders": {
+      "object": {
+        "type": "String"
+      }
+    }
+  },
   "visualSnapshotMove": "{object} faces {direction}. Rotate it or choose a new square.",
-  "@visualSnapshotMove": {"placeholders":{"object":{"type":"String"},"direction":{"type":"String"}}},
+  "@visualSnapshotMove": {
+    "placeholders": {
+      "object": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
   "visualSnapshotLeft": "Rotate left",
   "visualSnapshotRight": "Rotate right",
   "visualSnapshotFlip": "Turn around",
   "visualSnapshotCheck": "Check scene",
   "visualSnapshotGrade": "{hits} of {total} objects in the exact pose",
-  "@visualSnapshotGrade": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@visualSnapshotGrade": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "visualSnapshotOriginal": "Original scene",
   "visualSnapshotCorrection": "{object} · Your pose: {entered}. Original: {expected}.",
-  "@visualSnapshotCorrection": {"placeholders":{"object":{"type":"String"},"entered":{"type":"String"},"expected":{"type":"String"}}},
+  "@visualSnapshotCorrection": {
+    "placeholders": {
+      "object": {
+        "type": "String"
+      },
+      "entered": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
   "visualSnapshotObjectAt": "{object} · {coordinate} · facing {direction}",
-  "@visualSnapshotObjectAt": {"placeholders":{"object":{"type":"String"},"coordinate":{"type":"String"},"direction":{"type":"String"}}},
+  "@visualSnapshotObjectAt": {
+    "placeholders": {
+      "object": {
+        "type": "String"
+      },
+      "coordinate": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
   "visualSnapshotLocation": "{coordinate}, facing {direction}",
-  "@visualSnapshotLocation": {"placeholders":{"coordinate":{"type":"String"},"direction":{"type":"String"}}},
+  "@visualSnapshotLocation": {
+    "placeholders": {
+      "coordinate": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
   "visualSnapshotArrow": "Arrow",
   "visualSnapshotBoat": "Boat",
   "visualSnapshotKey": "Key",
@@ -1839,7 +3939,22 @@
   "locationRecallIntro": "Study the landmarks on a map. After the pins disappear, return each landmark to its original site.",
   "locationRecallResult": "Location Recall results",
   "locationRecallScope": "{rounds} maps · {sites} sites · {marks} landmarks per map · {delay} sec before recall",
-  "@locationRecallScope": {"placeholders":{"rounds":{"type":"int"},"sites":{"type":"int"},"marks":{"type":"int"},"delay":{"type":"int"}}},
+  "@locationRecallScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "sites": {
+        "type": "int"
+      },
+      "marks": {
+        "type": "int"
+      },
+      "delay": {
+        "type": "int"
+      }
+    }
+  },
   "locationRecallStudy": "Study the map",
   "locationRecallStudyHelp": "Use the river, trails and terrain to remember where each landmark belongs.",
   "locationRecallHide": "Hide the map",
@@ -1849,18 +3964,63 @@
   "locationRecallStart": "Show the empty map",
   "locationRecallLocate": "Return the landmarks",
   "locationRecallFind": "Place {landmark}",
-  "@locationRecallFind": {"placeholders":{"landmark":{"type":"String"}}},
+  "@locationRecallFind": {
+    "placeholders": {
+      "landmark": {
+        "type": "String"
+      }
+    }
+  },
   "locationRecallProgress": "{placed} of {total} landmarks placed",
-  "@locationRecallProgress": {"placeholders":{"placed":{"type":"int"},"total":{"type":"int"}}},
+  "@locationRecallProgress": {
+    "placeholders": {
+      "placed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "locationRecallCheck": "Check landmarks",
   "locationRecallUndo": "Undo last placement",
   "locationRecallGrade": "{hits} of {total} landmarks correctly placed",
-  "@locationRecallGrade": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@locationRecallGrade": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "locationRecallOriginal": "Original locations",
   "locationRecallAt": "{landmark} · {site}",
-  "@locationRecallAt": {"placeholders":{"landmark":{"type":"String"},"site":{"type":"String"}}},
+  "@locationRecallAt": {
+    "placeholders": {
+      "landmark": {
+        "type": "String"
+      },
+      "site": {
+        "type": "String"
+      }
+    }
+  },
   "locationRecallCorrection": "{landmark} · Your choice: {entered}. Original: {expected}.",
-  "@locationRecallCorrection": {"placeholders":{"landmark":{"type":"String"},"entered":{"type":"String"},"expected":{"type":"String"}}},
+  "@locationRecallCorrection": {
+    "placeholders": {
+      "landmark": {
+        "type": "String"
+      },
+      "entered": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
   "locationRecallObservatory": "Observatory",
   "locationRecallMill": "Mill",
   "locationRecallInn": "Inn",
@@ -1886,7 +4046,22 @@
   "memoryMatrixIntro": "Study a matrix of patterned shapes. After it disappears, mark the positions, then add the shapes and textures.",
   "memoryMatrixResult": "Memory Matrix results",
   "memoryMatrixScope": "{rounds} boards · {side} by {side} grid · {tiles} tiles · {seconds} sec to study",
-  "@memoryMatrixScope": {"placeholders":{"rounds":{"type":"int"},"side":{"type":"int"},"tiles":{"type":"int"},"seconds":{"type":"int"}}},
+  "@memoryMatrixScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "side": {
+        "type": "int"
+      },
+      "tiles": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "memoryMatrixStudy": "Study the matrix",
   "memoryMatrixStudyHelp": "Remember which squares contain tiles, then remember each tile’s shape and texture.",
   "memoryMatrixHidden": "Matrix hidden",
@@ -1897,25 +4072,100 @@
   "memoryMatrixTextures": "Add the textures",
   "memoryMatrixLayerHelp": "Choose an attribute, then apply it to any marked square. You can change a selection before continuing.",
   "memoryMatrixLayerCount": "{filled} of {total} complete",
-  "@memoryMatrixLayerCount": {"placeholders":{"filled":{"type":"int"},"total":{"type":"int"}}},
+  "@memoryMatrixLayerCount": {
+    "placeholders": {
+      "filled": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "memoryMatrixNextShapes": "Continue to shapes",
   "memoryMatrixNextTextures": "Continue to textures",
   "memoryMatrixCheck": "Check matrix",
   "memoryMatrixCount": "{hits} of {total} exact tiles",
-  "@memoryMatrixCount": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@memoryMatrixCount": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "memoryMatrixPositionScore": "{hits} of {total} positions found",
-  "@memoryMatrixPositionScore": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@memoryMatrixPositionScore": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "memoryMatrixOriginal": "Original matrix",
   "memoryMatrixTile": "{position} · {shape}, {texture}",
-  "@memoryMatrixTile": {"placeholders":{"position":{"type":"String"},"shape":{"type":"String"},"texture":{"type":"String"}}},
+  "@memoryMatrixTile": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "shape": {
+        "type": "String"
+      },
+      "texture": {
+        "type": "String"
+      }
+    }
+  },
   "memoryMatrixShaped": "{position} · {shape}",
-  "@memoryMatrixShaped": {"placeholders":{"position":{"type":"String"},"shape":{"type":"String"}}},
+  "@memoryMatrixShaped": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
   "memoryMatrixMarked": "{position} · marked",
-  "@memoryMatrixMarked": {"placeholders":{"position":{"type":"String"}}},
+  "@memoryMatrixMarked": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      }
+    }
+  },
   "memoryMatrixCorrection": "{position} · Your tile: {entered}. Original: {expected}.",
-  "@memoryMatrixCorrection": {"placeholders":{"position":{"type":"String"},"entered":{"type":"String"},"expected":{"type":"String"}}},
+  "@memoryMatrixCorrection": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "entered": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
   "memoryMatrixPair": "{shape}, {texture}",
-  "@memoryMatrixPair": {"placeholders":{"shape":{"type":"String"},"texture":{"type":"String"}}},
+  "@memoryMatrixPair": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      },
+      "texture": {
+        "type": "String"
+      }
+    }
+  },
   "memoryMatrixEmpty": "empty",
   "memoryMatrixOutline": "Outline",
   "memoryMatrixStripes": "Stripes",
@@ -1926,41 +4176,137 @@
   "nBackIntro": "Watch the cues one at a time. Compare each new cue with the one shown the specified number of steps earlier. Answer before the next cue arrives.",
   "nBackResult": "N-Back results",
   "nBackScope": "{distance}-back · {trials} scored cues · {channels}",
-  "@nBackScope": {"placeholders":{"distance":{"type":"int"},"trials":{"type":"int"},"channels":{"type":"String"}}},
+  "@nBackScope": {
+    "placeholders": {
+      "distance": {
+        "type": "int"
+      },
+      "trials": {
+        "type": "int"
+      },
+      "channels": {
+        "type": "String"
+      }
+    }
+  },
   "nBackSingle": "shape",
   "nBackDual": "shape and position",
   "nBackReview": "Comparison results",
   "nBackScoreDescription": "The score gives equal weight to identifying matches and rejecting different cues. A missed response earns no credit.",
   "nBackDecisionScore": "{hits} of {total} correct decisions",
-  "@nBackDecisionScore": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@nBackDecisionScore": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "nBackWarmup": "Warm-up cue {current} of {total}",
-  "@nBackWarmup": {"placeholders":{"current":{"type":"int"},"total":{"type":"int"}}},
+  "@nBackWarmup": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "nBackTrial": "Cue {current} of {total}",
-  "@nBackTrial": {"placeholders":{"current":{"type":"int"},"total":{"type":"int"}}},
+  "@nBackTrial": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "nBackObserve": "Watch this cue. Answers start after the warm-up.",
   "nBackCompare": "{distance, plural, one{Compare with the cue one step earlier.} other{Compare with the cue {distance} steps earlier.}}",
-  "@nBackCompare": {"placeholders":{"distance":{"type":"int"}}},
+  "@nBackCompare": {
+    "placeholders": {
+      "distance": {
+        "type": "int"
+      }
+    }
+  },
   "nBackMoving": "Preparing the next cue",
   "nBackShape": "Shape",
   "nBackPosition": "Position",
   "nBackSame": "Same",
   "nBackDifferent": "Different",
   "nBackSameNamed": "{channel} · Same",
-  "@nBackSameNamed": {"placeholders":{"channel":{"type":"String"}}},
+  "@nBackSameNamed": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      }
+    }
+  },
   "nBackDifferentNamed": "{channel} · Different",
-  "@nBackDifferentNamed": {"placeholders":{"channel":{"type":"String"}}},
+  "@nBackDifferentNamed": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      }
+    }
+  },
   "nBackSameSaved": "Saved as same",
   "nBackDifferentSaved": "Saved as different",
   "nBackMatches": "Matches found · {hits}/{total}",
-  "@nBackMatches": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@nBackMatches": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "nBackNonMatches": "Different cues rejected · {hits}/{total}",
-  "@nBackNonMatches": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@nBackNonMatches": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "nBackMissed": "Missed responses · {missed}",
-  "@nBackMissed": {"placeholders":{"missed":{"type":"int"}}},
+  "@nBackMissed": {
+    "placeholders": {
+      "missed": {
+        "type": "int"
+      }
+    }
+  },
   "nBackCueShape": "Cue · {shape}",
-  "@nBackCueShape": {"placeholders":{"shape":{"type":"String"}}},
+  "@nBackCueShape": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
   "nBackCueAt": "Cue · {shape} · {position}",
-  "@nBackCueAt": {"placeholders":{"shape":{"type":"String"},"position":{"type":"String"}}},
+  "@nBackCueAt": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      },
+      "position": {
+        "type": "String"
+      }
+    }
+  },
   "nBackUpperLeft": "top left",
   "nBackUpperRight": "top right",
   "nBackLowerLeft": "bottom left",
@@ -1970,26 +4316,89 @@
   "symbolSequenceIntro": "Infer how the shape, heading and fill change between symbols. Follow the repeating set of transformations to find the next symbol.",
   "symbolSequenceResult": "Symbol Sequence results",
   "symbolSequenceScope": "{rounds} sequences · {steps} repeating transformation steps",
-  "@symbolSequenceScope": {"placeholders":{"rounds":{"type":"int"},"steps":{"type":"int"}}},
+  "@symbolSequenceScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
   "symbolSequencePrompt": "Which symbol comes next?",
   "symbolSequencePattern": "{steps, plural, one{The same transformation repeats each step.} other{The transformations repeat every {steps} steps.}}",
-  "@symbolSequencePattern": {"placeholders":{"steps":{"type":"int"}}},
+  "@symbolSequencePattern": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
   "symbolSequenceCycle": "Shape order is circle, square, triangle, diamond, then circle again.",
   "symbolSequenceShown": "Symbol {position} · {traits}",
-  "@symbolSequenceShown": {"placeholders":{"position":{"type":"int"},"traits":{"type":"String"}}},
+  "@symbolSequenceShown": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "traits": {
+        "type": "String"
+      }
+    }
+  },
   "symbolSequenceMissing": "Next symbol",
   "symbolSequenceTraits": "{shape}, {fill}, pointing {direction}",
-  "@symbolSequenceTraits": {"placeholders":{"shape":{"type":"String"},"fill":{"type":"String"},"direction":{"type":"String"}}},
+  "@symbolSequenceTraits": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      },
+      "fill": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
   "symbolSequenceRight": "Correct transformation",
   "symbolSequenceWrong": "Compare the transformation",
   "symbolSequenceSelected": "Your symbol · {traits}",
-  "@symbolSequenceSelected": {"placeholders":{"traits":{"type":"String"}}},
+  "@symbolSequenceSelected": {
+    "placeholders": {
+      "traits": {
+        "type": "String"
+      }
+    }
+  },
   "symbolSequenceExpected": "Next symbol · {traits}",
-  "@symbolSequenceExpected": {"placeholders":{"traits":{"type":"String"}}},
+  "@symbolSequenceExpected": {
+    "placeholders": {
+      "traits": {
+        "type": "String"
+      }
+    }
+  },
   "symbolSequenceOperation": "Step {step} · {operation}",
-  "@symbolSequenceOperation": {"placeholders":{"step":{"type":"int"},"operation":{"type":"String"}}},
+  "@symbolSequenceOperation": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "operation": {
+        "type": "String"
+      }
+    }
+  },
   "symbolSequenceApplied": "Next transformation · {operation}",
-  "@symbolSequenceApplied": {"placeholders":{"operation":{"type":"String"}}},
+  "@symbolSequenceApplied": {
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      }
+    }
+  },
   "symbolSequenceShapeNext": "advance one shape",
   "symbolSequenceShapePrevious": "go back one shape",
   "symbolSequenceTurnRight": "turn right 90 degrees",
@@ -2001,90 +4410,339 @@
   "truthLiesIntro": "Every truthful speaker makes a true statement. Every liar makes a false statement. Assign the only roles that fit all the statements.",
   "truthLiesResult": "Truth & Lies results",
   "truthLiesScope": "{rounds} puzzles · {speakers} speakers per puzzle",
-  "@truthLiesScope": {"placeholders":{"rounds":{"type":"int"},"speakers":{"type":"int"}}},
+  "@truthLiesScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "speakers": {
+        "type": "int"
+      }
+    }
+  },
   "truthLiesPrompt": "Who is telling the truth?",
   "truthLiesProgress": "{assigned} of {total} roles assigned",
-  "@truthLiesProgress": {"placeholders":{"assigned":{"type":"int"},"total":{"type":"int"}}},
+  "@truthLiesProgress": {
+    "placeholders": {
+      "assigned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "truthLiesGrade": "{hits} of {total} roles correct",
-  "@truthLiesGrade": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@truthLiesGrade": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "truthLiesReviewHelp": "Each statement’s truth value follows from the correct roles.",
   "truthLiesLanguageHelp": "How to read the statements",
   "truthLiesOrHelp": "“At least one” includes the case where both speakers are truthful.",
   "truthLiesIfHelp": "An “if … then …” statement is false only when the first part is true and the second part is false.",
   "truthLiesCheck": "Check roles",
   "truthLiesSpeaker": "Speaker {speaker}",
-  "@truthLiesSpeaker": {"placeholders":{"speaker":{"type":"String"}}},
+  "@truthLiesSpeaker": {
+    "placeholders": {
+      "speaker": {
+        "type": "String"
+      }
+    }
+  },
   "truthLiesHonest": "Truthful",
   "truthLiesLiar": "Liar",
   "truthLiesRoleFor": "Speaker {speaker} · {role}",
-  "@truthLiesRoleFor": {"placeholders":{"speaker":{"type":"String"},"role":{"type":"String"}}},
+  "@truthLiesRoleFor": {
+    "placeholders": {
+      "speaker": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
   "truthLiesExpectedRole": "Correct role · {role}",
-  "@truthLiesExpectedRole": {"placeholders":{"role":{"type":"String"}}},
+  "@truthLiesExpectedRole": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
   "truthLiesYourRole": "Your choice · {role}",
-  "@truthLiesYourRole": {"placeholders":{"role":{"type":"String"}}},
+  "@truthLiesYourRole": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
   "truthLiesStatementTrue": "This statement is true.",
   "truthLiesStatementFalse": "This statement is false.",
   "truthLiesSaysTruthful": "{a} is truthful.",
-  "@truthLiesSaysTruthful": {"placeholders":{"a":{"type":"String"}}},
+  "@truthLiesSaysTruthful": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
   "truthLiesSaysLiar": "{a} is a liar.",
-  "@truthLiesSaysLiar": {"placeholders":{"a":{"type":"String"}}},
+  "@truthLiesSaysLiar": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
   "truthLiesSaysBoth": "Both {a} and {b} are truthful.",
-  "@truthLiesSaysBoth": {"placeholders":{"a":{"type":"String"},"b":{"type":"String"}}},
+  "@truthLiesSaysBoth": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
   "truthLiesSaysEither": "At least one of {a} and {b} is truthful.",
-  "@truthLiesSaysEither": {"placeholders":{"a":{"type":"String"},"b":{"type":"String"}}},
+  "@truthLiesSaysEither": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
   "truthLiesSaysOne": "Exactly one of {a} and {b} is truthful.",
-  "@truthLiesSaysOne": {"placeholders":{"a":{"type":"String"},"b":{"type":"String"}}},
+  "@truthLiesSaysOne": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
   "truthLiesSaysNeither": "Neither {a} nor {b} is truthful.",
-  "@truthLiesSaysNeither": {"placeholders":{"a":{"type":"String"},"b":{"type":"String"}}},
+  "@truthLiesSaysNeither": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
   "truthLiesSaysIf": "If {a} is truthful, then {b} is truthful.",
-  "@truthLiesSaysIf": {"placeholders":{"a":{"type":"String"},"b":{"type":"String"}}},
+  "@truthLiesSaysIf": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
   "constraintPuzzleTitle": "Constraint Puzzle",
   "constraintPuzzlePlay": "Play Constraint Puzzle",
   "constraintPuzzleIntro": "Arrange the lettered tiles from first to last so every clue holds. One arrangement satisfies them all.",
   "constraintPuzzleResult": "Constraint Puzzle results",
   "constraintPuzzleScope": "{rounds} puzzles · {items} tiles per puzzle",
-  "@constraintPuzzleScope": {"placeholders":{"rounds":{"type":"int"},"items":{"type":"int"}}},
+  "@constraintPuzzleScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      }
+    }
+  },
   "constraintPuzzleArrange": "Arrange the tiles",
   "constraintPuzzleHelp": "Choose a tile, then a slot. Moving a placed tile onto another placed tile swaps them.",
   "constraintPuzzleProgress": "{placed} of {total} tiles placed",
-  "@constraintPuzzleProgress": {"placeholders":{"placed":{"type":"int"},"total":{"type":"int"}}},
+  "@constraintPuzzleProgress": {
+    "placeholders": {
+      "placed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "constraintPuzzleTile": "Tile {tile}",
-  "@constraintPuzzleTile": {"placeholders":{"tile":{"type":"String"}}},
+  "@constraintPuzzleTile": {
+    "placeholders": {
+      "tile": {
+        "type": "String"
+      }
+    }
+  },
   "constraintPuzzleSelected": "Tile {tile} selected",
-  "@constraintPuzzleSelected": {"placeholders":{"tile":{"type":"String"}}},
+  "@constraintPuzzleSelected": {
+    "placeholders": {
+      "tile": {
+        "type": "String"
+      }
+    }
+  },
   "constraintPuzzleEmpty": "Slot {slot} · empty",
-  "@constraintPuzzleEmpty": {"placeholders":{"slot":{"type":"int"}}},
+  "@constraintPuzzleEmpty": {
+    "placeholders": {
+      "slot": {
+        "type": "int"
+      }
+    }
+  },
   "constraintPuzzleOccupied": "Slot {slot} · {tile}",
-  "@constraintPuzzleOccupied": {"placeholders":{"slot":{"type":"int"},"tile":{"type":"String"}}},
+  "@constraintPuzzleOccupied": {
+    "placeholders": {
+      "slot": {
+        "type": "int"
+      },
+      "tile": {
+        "type": "String"
+      }
+    }
+  },
   "constraintPuzzleCheck": "Check arrangement",
   "constraintPuzzleGrade": "{hits} of {total} tiles correctly placed",
-  "@constraintPuzzleGrade": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@constraintPuzzleGrade": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "constraintPuzzleSolution": "Correct arrangement",
   "constraintPuzzleSatisfied": "Satisfied · {clue}",
-  "@constraintPuzzleSatisfied": {"placeholders":{"clue":{"type":"String"}}},
+  "@constraintPuzzleSatisfied": {
+    "placeholders": {
+      "clue": {
+        "type": "String"
+      }
+    }
+  },
   "constraintPuzzleViolated": "Violated · {clue}",
-  "@constraintPuzzleViolated": {"placeholders":{"clue":{"type":"String"}}},
+  "@constraintPuzzleViolated": {
+    "placeholders": {
+      "clue": {
+        "type": "String"
+      }
+    }
+  },
   "constraintPuzzleEarlier": "{a} comes before {b}.",
-  "@constraintPuzzleEarlier": {"placeholders":{"a":{"type":"String"},"b":{"type":"String"}}},
+  "@constraintPuzzleEarlier": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
   "constraintPuzzleJustBefore": "{a} is immediately before {b}.",
-  "@constraintPuzzleJustBefore": {"placeholders":{"a":{"type":"String"},"b":{"type":"String"}}},
+  "@constraintPuzzleJustBefore": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
   "constraintPuzzleBeside": "{a} is next to {b}.",
-  "@constraintPuzzleBeside": {"placeholders":{"a":{"type":"String"},"b":{"type":"String"}}},
+  "@constraintPuzzleBeside": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
   "constraintPuzzleApart": "{a} and {b} have at least one tile between them.",
-  "@constraintPuzzleApart": {"placeholders":{"a":{"type":"String"},"b":{"type":"String"}}},
+  "@constraintPuzzleApart": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
   "constraintPuzzleBetween": "{a} is somewhere between {b} and {c}.",
-  "@constraintPuzzleBetween": {"placeholders":{"a":{"type":"String"},"b":{"type":"String"},"c":{"type":"String"}}},
+  "@constraintPuzzleBetween": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      }
+    }
+  },
   "constraintPuzzleEdge": "{a} occupies either the first or the last slot.",
-  "@constraintPuzzleEdge": {"placeholders":{"a":{"type":"String"}}},
+  "@constraintPuzzleEdge": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
   "codeBreakerTitle": "Code Breaker",
   "codeBreakerPlay": "Play Code Breaker",
   "codeBreakerIntro": "Deduce the hidden code from the opening clues and the feedback after each guess. Cracking it in fewer guesses earns a higher score.",
   "codeBreakerResult": "Code Breaker results",
   "codeBreakerScope": "{length} positions · {alphabet} symbols · {attempts} guesses",
-  "@codeBreakerScope": {"placeholders":{"length":{"type":"int"},"alphabet":{"type":"int"},"attempts":{"type":"int"}}},
+  "@codeBreakerScope": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      },
+      "alphabet": {
+        "type": "int"
+      },
+      "attempts": {
+        "type": "int"
+      }
+    }
+  },
   "codeBreakerPrompt": "Build a guess",
   "codeBreakerRemaining": "{remaining} guesses remaining",
-  "@codeBreakerRemaining": {"placeholders":{"remaining":{"type":"int"}}},
+  "@codeBreakerRemaining": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
   "codeBreakerRepeats": "A symbol can appear more than once.",
   "codeBreakerUnique": "Each symbol can appear only once.",
   "codeBreakerDuplicate": "This code already has feedback. Change a symbol before submitting.",
@@ -2093,75 +4751,264 @@
   "codeBreakerClues": "Opening clues",
   "codeBreakerHint": "Exact counts symbols in the right position. Misplaced counts remaining symbols in a different position.",
   "codeBreakerOpening": "Clue {index}",
-  "@codeBreakerOpening": {"placeholders":{"index":{"type":"int"}}},
+  "@codeBreakerOpening": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "codeBreakerHistory": "Your guesses",
   "codeBreakerGuess": "Guess {index}",
-  "@codeBreakerGuess": {"placeholders":{"index":{"type":"int"}}},
+  "@codeBreakerGuess": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "codeBreakerClueCode": "{label} · {code}",
-  "@codeBreakerClueCode": {"placeholders":{"label":{"type":"String"},"code":{"type":"String"}}},
+  "@codeBreakerClueCode": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "codeBreakerExact": "Exact · {count}",
-  "@codeBreakerExact": {"placeholders":{"count":{"type":"int"}}},
+  "@codeBreakerExact": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "codeBreakerMisplaced": "Misplaced · {count}",
-  "@codeBreakerMisplaced": {"placeholders":{"count":{"type":"int"}}},
+  "@codeBreakerMisplaced": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "codeBreakerDraft": "Current guess · {code}",
-  "@codeBreakerDraft": {"placeholders":{"code":{"type":"String"}}},
+  "@codeBreakerDraft": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "codeBreakerEmptyDraft": "Empty guess",
   "codeBreakerAdd": "Add {symbol}",
-  "@codeBreakerAdd": {"placeholders":{"symbol":{"type":"String"}}},
+  "@codeBreakerAdd": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
   "codeBreakerSolved": "Code cracked",
   "codeBreakerFailed": "No guesses left",
   "codeBreakerRevealed": "Secret code · {code}",
-  "@codeBreakerRevealed": {"placeholders":{"code":{"type":"String"}}},
+  "@codeBreakerRevealed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "codeBreakerUsed": "{used} of {total} guesses used",
-  "@codeBreakerUsed": {"placeholders":{"used":{"type":"int"},"total":{"type":"int"}}},
+  "@codeBreakerUsed": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "balanceLogicTitle": "Balance Logic",
   "balanceLogicPlay": "Play Balance Logic",
   "balanceLogicIntro": "Infer the weight of the lettered pieces from balanced scales. Each letter has the same weight wherever it appears.",
   "balanceLogicResult": "Balance Logic results",
   "balanceLogicScope": "{rounds} puzzles · {symbols} unknown weights · up to {maximum} units",
-  "@balanceLogicScope": {"placeholders":{"rounds":{"type":"int"},"symbols":{"type":"int"},"maximum":{"type":"int"}}},
+  "@balanceLogicScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "symbols": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      }
+    }
+  },
   "balanceLogicPrompt": "How much does {symbol} weigh?",
-  "@balanceLogicPrompt": {"placeholders":{"symbol":{"type":"String"}}},
+  "@balanceLogicPrompt": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
   "balanceLogicInstructions": "Both sides of each scale have equal weight. The numbered pieces show their weight in units.",
   "balanceLogicUnits": "{count, plural, one{1 unit} other{{count} units}}",
-  "@balanceLogicUnits": {"placeholders":{"count":{"type":"int"}}},
+  "@balanceLogicUnits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "balanceLogicEquation": "Left · {left}. Right · {right}.",
-  "@balanceLogicEquation": {"placeholders":{"left":{"type":"String"},"right":{"type":"String"}}},
+  "@balanceLogicEquation": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "balanceLogicVerified": "Each side weighs {weight}.",
-  "@balanceLogicVerified": {"placeholders":{"weight":{"type":"String"}}},
+  "@balanceLogicVerified": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
   "balanceLogicExpected": "{symbol} weighs {weight}",
-  "@balanceLogicExpected": {"placeholders":{"symbol":{"type":"String"},"weight":{"type":"String"}}},
+  "@balanceLogicExpected": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      },
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
   "balanceLogicAnswer": "You chose · {weight}",
-  "@balanceLogicAnswer": {"placeholders":{"weight":{"type":"String"}}},
+  "@balanceLogicAnswer": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
   "balanceLogicSolvedWeight": "{symbol} = {count}",
-  "@balanceLogicSolvedWeight": {"placeholders":{"symbol":{"type":"String"},"count":{"type":"int"}}},
+  "@balanceLogicSolvedWeight": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "orderPuzzleTitle": "Order Puzzle",
   "orderPuzzlePlay": "Play Order Puzzle",
   "orderPuzzleIntro": "Reorder the exhibits to satisfy every precedence clue. Some exhibits may swap places without breaking a clue.",
   "orderPuzzleResult": "Order Puzzle results",
   "orderPuzzleScope": "{rounds} orders · {items} exhibits per puzzle",
-  "@orderPuzzleScope": {"placeholders":{"rounds":{"type":"int"},"items":{"type":"int"}}},
+  "@orderPuzzleScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      }
+    }
+  },
   "orderPuzzleArrange": "Reorder the exhibits",
   "orderPuzzleRules": "Move exhibits up or down. Every order that satisfies the clues is accepted.",
   "orderPuzzleGrade": "{hits} of {total} clues satisfied",
-  "@orderPuzzleGrade": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@orderPuzzleGrade": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "orderPuzzleAccepted": "Your order satisfies every clue.",
   "orderPuzzleReview": "Review the clues your order broke.",
   "orderPuzzleSatisfied": "Satisfied · {clue}",
-  "@orderPuzzleSatisfied": {"placeholders":{"clue":{"type":"String"}}},
+  "@orderPuzzleSatisfied": {
+    "placeholders": {
+      "clue": {
+        "type": "String"
+      }
+    }
+  },
   "orderPuzzleViolated": "Violated · {clue}",
-  "@orderPuzzleViolated": {"placeholders":{"clue":{"type":"String"}}},
+  "@orderPuzzleViolated": {
+    "placeholders": {
+      "clue": {
+        "type": "String"
+      }
+    }
+  },
   "orderPuzzleExample": "One valid order · {order}",
-  "@orderPuzzleExample": {"placeholders":{"order":{"type":"String"}}},
+  "@orderPuzzleExample": {
+    "placeholders": {
+      "order": {
+        "type": "String"
+      }
+    }
+  },
   "orderPuzzleCheck": "Check order",
   "orderPuzzleBefore": "{first} must come before {second}.",
-  "@orderPuzzleBefore": {"placeholders":{"first":{"type":"String"},"second":{"type":"String"}}},
+  "@orderPuzzleBefore": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
   "orderPuzzleAt": "Position {position} · {item}",
-  "@orderPuzzleAt": {"placeholders":{"position":{"type":"int"},"item":{"type":"String"}}},
+  "@orderPuzzleAt": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
   "orderPuzzleUp": "Move {item} up",
-  "@orderPuzzleUp": {"placeholders":{"item":{"type":"String"}}},
+  "@orderPuzzleUp": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
   "orderPuzzleDown": "Move {item} down",
-  "@orderPuzzleDown": {"placeholders":{"item":{"type":"String"}}},
+  "@orderPuzzleDown": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
   "orderPuzzleMeteorite": "Meteorite",
   "orderPuzzleFossil": "Fossil",
   "orderPuzzleShell": "Seashell",
@@ -2173,20 +5020,92 @@
   "focusShiftResult": "Focus Shift results",
   "focusShiftIntro": "Choose the card matching the current attribute. Read the cue each round, especially when the criterion changes.",
   "focusShiftScope": "{rounds} rounds · {rules} criteria · {switches} switches",
-  "@focusShiftScope": {"placeholders":{"rounds":{"type":"int"},"rules":{"type":"int"},"switches":{"type":"int"}}},
+  "@focusShiftScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "rules": {
+        "type": "int"
+      },
+      "switches": {
+        "type": "int"
+      }
+    }
+  },
   "focusShiftBreakdown": "Switched · {changed}/{switches}. Repeated or first · {steady}/{repeats}.",
-  "@focusShiftBreakdown": {"placeholders":{"changed":{"type":"int"},"switches":{"type":"int"},"steady":{"type":"int"},"repeats":{"type":"int"}}},
+  "@focusShiftBreakdown": {
+    "placeholders": {
+      "changed": {
+        "type": "int"
+      },
+      "switches": {
+        "type": "int"
+      },
+      "steady": {
+        "type": "int"
+      },
+      "repeats": {
+        "type": "int"
+      }
+    }
+  },
   "focusShiftMatch": "Match {rule} · {value}",
-  "@focusShiftMatch": {"placeholders":{"rule":{"type":"String"},"value":{"type":"String"}}},
+  "@focusShiftMatch": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "focusShiftChanged": "Criterion changed",
   "focusShiftAnswer": "Answer · Card {card}",
-  "@focusShiftAnswer": {"placeholders":{"card":{"type":"int"}}},
+  "@focusShiftAnswer": {
+    "placeholders": {
+      "card": {
+        "type": "int"
+      }
+    }
+  },
   "focusShiftOldMatch": "Your card matched the previous criterion · {rule} = {value}.",
-  "@focusShiftOldMatch": {"placeholders":{"rule":{"type":"String"},"value":{"type":"String"}}},
+  "@focusShiftOldMatch": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "focusShiftCard": "Card {number}",
-  "@focusShiftCard": {"placeholders":{"number":{"type":"int"}}},
+  "@focusShiftCard": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "focusShiftAttributes": "{shape} · {texture} · Quantity {quantity} · Frame {frame}",
-  "@focusShiftAttributes": {"placeholders":{"shape":{"type":"String"},"texture":{"type":"String"},"quantity":{"type":"int"},"frame":{"type":"String"}}},
+  "@focusShiftAttributes": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      },
+      "texture": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "int"
+      },
+      "frame": {
+        "type": "String"
+      }
+    }
+  },
   "focusShiftCorrectPicked": "Correct choice",
   "focusShiftCorrect": "Correct card",
   "focusShiftIncorrect": "Incorrect choice",
@@ -2195,25 +5114,83 @@
   "symbolScannerResult": "Symbol Scanner results",
   "symbolScannerIntro": "Find every copy of the target symbol across several rows. Some rows have no matches. Wrong marks and missed targets lower your score.",
   "symbolScannerScope": "{rounds} panels · {rows} rows · {cells} symbols per row",
-  "@symbolScannerScope": {"placeholders":{"rounds":{"type":"int"},"rows":{"type":"int"},"cells":{"type":"int"}}},
+  "@symbolScannerScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "int"
+      },
+      "cells": {
+        "type": "int"
+      }
+    }
+  },
   "symbolScannerGrade": "{hits} found · {missed} missed · {extra, plural, =1{1 wrong mark} other{{extra} wrong marks}}",
-  "@symbolScannerGrade": {"placeholders":{"hits":{"type":"int"},"missed":{"type":"int"},"extra":{"type":"int"}}},
+  "@symbolScannerGrade": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "missed": {
+        "type": "int"
+      },
+      "extra": {
+        "type": "int"
+      }
+    }
+  },
   "symbolScannerMode": "Row pace",
   "symbolScannerTimed": "Timed rows",
   "symbolScannerSelfPaced": "Self-paced rows",
   "symbolScannerTarget": "Target symbol",
   "symbolScannerBegin": "Begin scanning",
   "symbolScannerTimedHelp": "Each row closes after {seconds} seconds.",
-  "@symbolScannerTimedHelp": {"placeholders":{"seconds":{"type":"double","format":"decimalPattern"}}},
+  "@symbolScannerTimedHelp": {
+    "placeholders": {
+      "seconds": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "symbolScannerReview": "Review the scanned rows",
   "symbolScannerLine": "Row {current} of {total}",
-  "@symbolScannerLine": {"placeholders":{"current":{"type":"int"},"total":{"type":"int"}}},
+  "@symbolScannerLine": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "symbolScannerCheck": "Finish scanning",
   "symbolScannerNext": "Next row",
   "symbolScannerCell": "Symbol {index} · {glyph}",
-  "@symbolScannerCell": {"placeholders":{"index":{"type":"int"},"glyph":{"type":"String"}}},
+  "@symbolScannerCell": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "glyph": {
+        "type": "String"
+      }
+    }
+  },
   "symbolScannerReviewed": "{cell} · {status}",
-  "@symbolScannerReviewed": {"placeholders":{"cell":{"type":"String"},"status":{"type":"String"}}},
+  "@symbolScannerReviewed": {
+    "placeholders": {
+      "cell": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "symbolScannerHit": "Target found",
   "symbolScannerMissed": "Target missed",
   "symbolScannerMistake": "Wrong mark",
@@ -2223,71 +5200,245 @@
   "differenceHuntResult": "Difference Hunt results",
   "differenceHuntIntro": "Compare the same locations in two garden scenes. Mark each location that changed. You can select a location in either scene.",
   "differenceHuntScope": "{rounds} scenes · {changes} changes · {locations} locations",
-  "@differenceHuntScope": {"placeholders":{"rounds":{"type":"int"},"changes":{"type":"int"},"locations":{"type":"int"}}},
+  "@differenceHuntScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "changes": {
+        "type": "int"
+      },
+      "locations": {
+        "type": "int"
+      }
+    }
+  },
   "differenceHuntGrade": "{hits}/{total} differences found",
-  "@differenceHuntGrade": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@differenceHuntGrade": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "differenceHuntCompare": "Compare the garden scenes",
   "differenceHuntSelected": "{count}/{total} locations marked",
-  "@differenceHuntSelected": {"placeholders":{"count":{"type":"int"},"total":{"type":"int"}}},
+  "@differenceHuntSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "differenceHuntFirst": "Scene A",
   "differenceHuntSecond": "Scene B",
   "differenceHuntChanged": "{location} · Changed from {before} to {after}.",
-  "@differenceHuntChanged": {"placeholders":{"location":{"type":"String"},"before":{"type":"String"},"after":{"type":"String"}}},
+  "@differenceHuntChanged": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
   "differenceHuntCheck": "Check differences",
   "differenceHuntCell": "{scene} · {location} · {detail}",
-  "@differenceHuntCell": {"placeholders":{"scene":{"type":"String"},"location":{"type":"String"},"detail":{"type":"String"}}},
+  "@differenceHuntCell": {
+    "placeholders": {
+      "scene": {
+        "type": "String"
+      },
+      "location": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
   "differenceHuntReviewCell": "{cell} · {status}",
-  "@differenceHuntReviewCell": {"placeholders":{"cell":{"type":"String"},"status":{"type":"String"}}},
+  "@differenceHuntReviewCell": {
+    "placeholders": {
+      "cell": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "differenceHuntFound": "Difference found",
   "differenceHuntMissed": "Difference missed",
   "differenceHuntExtra": "Incorrect selection",
   "differenceHuntUnchanged": "Unchanged",
   "differenceHuntEmpty": "Empty patch",
   "differenceHuntFlowers": "{count, plural, =1{1 flower} other{{count} flowers}}",
-  "@differenceHuntFlowers": {"placeholders":{"count":{"type":"int"}}},
+  "@differenceHuntFlowers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "differenceHuntStones": "{count, plural, =1{1 stone} other{{count} stones}}",
-  "@differenceHuntStones": {"placeholders":{"count":{"type":"int"}}},
+  "@differenceHuntStones": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "differenceHuntMushrooms": "{count, plural, =1{Mushroom with 1 spot} other{Mushroom with {count} spots}}",
-  "@differenceHuntMushrooms": {"placeholders":{"count":{"type":"int"}}},
+  "@differenceHuntMushrooms": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "differenceHuntLantern": "{count, plural, =1{Lantern with 1 slit} other{Lantern with {count} slits}}",
-  "@differenceHuntLantern": {"placeholders":{"count":{"type":"int"}}},
+  "@differenceHuntLantern": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "differenceHuntReeds": "{count, plural, =1{1 reed} other{{count} reeds}}",
-  "@differenceHuntReeds": {"placeholders":{"count":{"type":"int"}}},
+  "@differenceHuntReeds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "differenceHuntPond": "{count, plural, =1{Pond with 1 lily pad} other{Pond with {count} lily pads}}",
-  "@differenceHuntPond": {"placeholders":{"count":{"type":"int"}}},
+  "@differenceHuntPond": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "movingTargetTitle": "Moving Target",
   "movingTargetPlay": "Play Moving Target",
   "movingTargetResult": "Moving Target results",
   "movingTargetIntro": "Remember the marked objects. The markings disappear before the objects move. Select where the same objects land.",
   "movingTargetScope": "{rounds} rounds · Track {targets} of {objects} objects",
-  "@movingTargetScope": {"placeholders":{"rounds":{"type":"int"},"targets":{"type":"int"},"objects":{"type":"int"}}},
+  "@movingTargetScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "targets": {
+        "type": "int"
+      },
+      "objects": {
+        "type": "int"
+      }
+    }
+  },
   "movingTargetGrade": "{hits}/{total} targets found",
-  "@movingTargetGrade": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@movingTargetGrade": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "movingTargetMode": "Tracking mode",
   "movingTargetMotion": "Continuous motion",
   "movingTargetSteps": "Step by step",
   "movingTargetStudy": "Remember the marked objects",
   "movingTargetMarked": "Marked starting positions · {positions}",
-  "@movingTargetMarked": {"placeholders":{"positions":{"type":"String"}}},
+  "@movingTargetMarked": {
+    "placeholders": {
+      "positions": {
+        "type": "String"
+      }
+    }
+  },
   "movingTargetStart": "Hide marks and start",
   "movingTargetTrack": "Follow the moving objects",
   "movingTargetSettled": "The objects have stopped",
   "movingTargetSwapHeading": "Swaps shown · {current}/{total}",
-  "@movingTargetSwapHeading": {"placeholders":{"current":{"type":"int"},"total":{"type":"int"}}},
+  "@movingTargetSwapHeading": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "movingTargetSwapped": "{first} and {second} swapped places.",
-  "@movingTargetSwapped": {"placeholders":{"first":{"type":"String"},"second":{"type":"String"}}},
+  "@movingTargetSwapped": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
   "movingTargetStepHelp": "Each step names the two positions that swap. The marks stay hidden.",
   "movingTargetNextSwap": "Show next swap",
   "movingTargetChoose": "Choose tracked positions",
   "movingTargetAnswer": "Targets finished at {positions}.",
-  "@movingTargetAnswer": {"placeholders":{"positions":{"type":"String"}}},
+  "@movingTargetAnswer": {
+    "placeholders": {
+      "positions": {
+        "type": "String"
+      }
+    }
+  },
   "movingTargetSelected": "{count}/{total} positions selected",
-  "@movingTargetSelected": {"placeholders":{"count":{"type":"int"},"total":{"type":"int"}}},
+  "@movingTargetSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "movingTargetCheck": "Check positions",
   "movingTargetSlot": "Position {location}",
-  "@movingTargetSlot": {"placeholders":{"location":{"type":"String"}}},
+  "@movingTargetSlot": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
   "movingTargetReviewedSlot": "{location} · {status}",
-  "@movingTargetReviewedSlot": {"placeholders":{"location":{"type":"String"},"status":{"type":"String"}}},
+  "@movingTargetReviewedSlot": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "movingTargetMatched": "Target found",
   "movingTargetMissed": "Target missed",
   "movingTargetExtra": "Incorrect selection",
@@ -2297,172 +5448,616 @@
   "detectiveLogicResult": "Detective Logic results",
   "detectiveLogicIntro": "Identify the person who fits all the evidence. A correct verdict earns 50 points. A shortest proof earns the remaining 50.",
   "detectiveLogicScope": "{rounds} cases · {suspects} people per case",
-  "@detectiveLogicScope": {"placeholders":{"rounds":{"type":"int"},"suspects":{"type":"int"}}},
+  "@detectiveLogicScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "suspects": {
+        "type": "int"
+      }
+    }
+  },
   "detectiveLogicCompleted": "{solved}/{total} correct verdicts",
-  "@detectiveLogicCompleted": {"placeholders":{"solved":{"type":"int"},"total":{"type":"int"}}},
+  "@detectiveLogicCompleted": {
+    "placeholders": {
+      "solved": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "detectiveLogicVerdict": "Conclusion · {name} · {score}/100",
-  "@detectiveLogicVerdict": {"placeholders":{"name":{"type":"String"},"score":{"type":"int"}}},
+  "@detectiveLogicVerdict": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  },
   "detectiveLogicYourVerdict": "You chose {name}.",
-  "@detectiveLogicYourVerdict": {"placeholders":{"name":{"type":"String"}}},
+  "@detectiveLogicYourVerdict": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "detectiveLogicProofSupported": "Your citations identify one person.",
   "detectiveLogicProofWeak": "Your citations still allow these people · {people}.",
-  "@detectiveLogicProofWeak": {"placeholders":{"people":{"type":"String"}}},
+  "@detectiveLogicProofWeak": {
+    "placeholders": {
+      "people": {
+        "type": "String"
+      }
+    }
+  },
   "detectiveLogicExampleProof": "Shortest proof · {count} clues. {evidence}.",
-  "@detectiveLogicExampleProof": {"placeholders":{"count":{"type":"int"},"evidence":{"type":"String"}}},
+  "@detectiveLogicExampleProof": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "evidence": {
+        "type": "String"
+      }
+    }
+  },
   "detectiveLogicEvidence": "Evidence",
   "detectiveLogicCitePrompt": "Select the clues that prove your answer. {count} selected.",
-  "@detectiveLogicCitePrompt": {"placeholders":{"count":{"type":"int"}}},
+  "@detectiveLogicCitePrompt": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "detectiveLogicEvidenceName": "Evidence {number} · {source}",
-  "@detectiveLogicEvidenceName": {"placeholders":{"number":{"type":"int"},"source":{"type":"String"}}},
+  "@detectiveLogicEvidenceName": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
   "detectiveLogicFact": "{key} = {value}",
-  "@detectiveLogicFact": {"placeholders":{"key":{"type":"String"},"value":{"type":"String"}}},
+  "@detectiveLogicFact": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "detectiveLogicOneRule": "Requires · {facts}",
-  "@detectiveLogicOneRule": {"placeholders":{"facts":{"type":"String"}}},
+  "@detectiveLogicOneRule": {
+    "placeholders": {
+      "facts": {
+        "type": "String"
+      }
+    }
+  },
   "detectiveLogicAnyRule": "Any of · {facts}",
-  "@detectiveLogicAnyRule": {"placeholders":{"facts":{"type":"String"}}},
+  "@detectiveLogicAnyRule": {
+    "placeholders": {
+      "facts": {
+        "type": "String"
+      }
+    }
+  },
   "detectiveLogicAllRule": "All of · {facts}",
-  "@detectiveLogicAllRule": {"placeholders":{"facts":{"type":"String"}}},
+  "@detectiveLogicAllRule": {
+    "placeholders": {
+      "facts": {
+        "type": "String"
+      }
+    }
+  },
   "detectiveLogicCited": "Cited",
   "detectiveLogicDossiers": "People in the case",
   "detectiveLogicDossier": "Dossier {name}",
-  "@detectiveLogicDossier": {"placeholders":{"name":{"type":"String"}}},
+  "@detectiveLogicDossier": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "detectiveLogicMatches": "Matches all the evidence.",
   "detectiveLogicExcluded": "Ruled out by {evidence}.",
-  "@detectiveLogicExcluded": {"placeholders":{"evidence":{"type":"String"}}},
+  "@detectiveLogicExcluded": {
+    "placeholders": {
+      "evidence": {
+        "type": "String"
+      }
+    }
+  },
   "detectiveLogicCheck": "Check verdict",
   "ruleDiscoveryTitle": "Rule Discovery",
   "ruleDiscoveryPlay": "Play Rule Discovery",
   "ruleDiscoveryResult": "Rule Discovery results",
   "ruleDiscoveryIntro": "Compare the examples to infer a hidden rule. Decide whether each new card fits that same rule.",
   "ruleDiscoveryScope": "{rounds} rule sets · {traits} attributes · {probes} new cards each",
-  "@ruleDiscoveryScope": {"placeholders":{"rounds":{"type":"int"},"traits":{"type":"int"},"probes":{"type":"int"}}},
+  "@ruleDiscoveryScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "traits": {
+        "type": "int"
+      },
+      "probes": {
+        "type": "int"
+      }
+    }
+  },
   "ruleDiscoveryGrade": "{hits}/{total} cards classified correctly",
-  "@ruleDiscoveryGrade": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@ruleDiscoveryGrade": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "ruleDiscoveryExamples": "Labeled examples",
   "ruleDiscoveryStarterRules": "The rule checks one attribute.",
   "ruleDiscoveryStandardRules": "The rule checks two attributes. It requires both values or at least one.",
   "ruleDiscoveryAdvancedRules": "The rule checks two or three attributes. It needs both of two, at least one of two, exactly one of two, or at least two of three.",
   "ruleDiscoveryExample": "Example {index} · {status}",
-  "@ruleDiscoveryExample": {"placeholders":{"index":{"type":"int"},"status":{"type":"String"}}},
+  "@ruleDiscoveryExample": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "ruleDiscoveryUnknown": "New card {index}",
-  "@ruleDiscoveryUnknown": {"placeholders":{"index":{"type":"int"}}},
+  "@ruleDiscoveryUnknown": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "ruleDiscoveryClassify": "Classify new cards",
   "ruleDiscoveryClassifyItem": "Card {index} · {status}",
-  "@ruleDiscoveryClassifyItem": {"placeholders":{"index":{"type":"int"},"status":{"type":"String"}}},
+  "@ruleDiscoveryClassifyItem": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "ruleDiscoveryCheck": "Check classifications",
   "ruleDiscoveryFits": "Fits",
   "ruleDiscoveryDoesNotFit": "Does not fit",
   "ruleDiscoverySolution": "Hidden rule",
   "ruleDiscoveryReview": "Correct · {expected}. You chose · {picked}.",
-  "@ruleDiscoveryReview": {"placeholders":{"expected":{"type":"String"},"picked":{"type":"String"}}},
+  "@ruleDiscoveryReview": {
+    "placeholders": {
+      "expected": {
+        "type": "String"
+      },
+      "picked": {
+        "type": "String"
+      }
+    }
+  },
   "ruleDiscoveryFrame": "Frame",
   "ruleDiscoverySingle": "Single",
   "ruleDiscoveryDouble": "Double",
   "ruleDiscoveryBadge": "Badge",
   "ruleDiscoveryOne": "Require {a}.",
-  "@ruleDiscoveryOne": {"placeholders":{"a":{"type":"String"}}},
+  "@ruleDiscoveryOne": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
   "ruleDiscoveryBoth": "Require both. {a} · {b}.",
-  "@ruleDiscoveryBoth": {"placeholders":{"a":{"type":"String"},"b":{"type":"String"}}},
+  "@ruleDiscoveryBoth": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
   "ruleDiscoveryEither": "Require at least one. {a} · {b}.",
-  "@ruleDiscoveryEither": {"placeholders":{"a":{"type":"String"},"b":{"type":"String"}}},
+  "@ruleDiscoveryEither": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
   "ruleDiscoveryExactlyOne": "Require exactly one. {a} · {b}.",
-  "@ruleDiscoveryExactlyOne": {"placeholders":{"a":{"type":"String"},"b":{"type":"String"}}},
+  "@ruleDiscoveryExactlyOne": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
   "ruleDiscoveryMajority": "Require at least two. {a} · {b} · {c}.",
-  "@ruleDiscoveryMajority": {"placeholders":{"a":{"type":"String"},"b":{"type":"String"},"c":{"type":"String"}}},
+  "@ruleDiscoveryMajority": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      }
+    }
+  },
   "dominoLogicTitle": "Domino Logic",
   "dominoLogicPlay": "Play Domino Logic",
   "dominoLogicResult": "Domino Logic results",
   "dominoLogicIntro": "Cover the board with dominoes. Match the corner numbers and follow each rule between touching squares. You can place a tile horizontally or vertically.",
   "dominoLogicScope": "{rounds} boards · {columns} × {rows} grid",
-  "@dominoLogicScope": {"placeholders":{"rounds":{"type":"int"},"columns":{"type":"int"},"rows":{"type":"int"}}},
+  "@dominoLogicScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "columns": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "int"
+      }
+    }
+  },
   "dominoLogicGrade": "{hits}/{total} clues satisfied",
-  "@dominoLogicGrade": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@dominoLogicGrade": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "dominoLogicBoard": "Domino board",
   "dominoLogicTray": "Dominoes",
   "dominoLogicLegend": "Equals signs require equal pips. Not-equal signs require different pips. Corner numbers are fixed targets.",
   "dominoLogicPickTile": "Choose a domino from the tray.",
   "dominoLogicPickFirst": "Place {first} first and {second} second.",
-  "@dominoLogicPickFirst": {"placeholders":{"first":{"type":"int"},"second":{"type":"int"}}},
+  "@dominoLogicPickFirst": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
   "dominoLogicPickSecond": "First half on {cell}. Place {pips} in a touching empty square.",
-  "@dominoLogicPickSecond": {"placeholders":{"cell":{"type":"String"},"pips":{"type":"int"}}},
+  "@dominoLogicPickSecond": {
+    "placeholders": {
+      "cell": {
+        "type": "String"
+      },
+      "pips": {
+        "type": "int"
+      }
+    }
+  },
   "dominoLogicTile": "Tile {number} · {first} and {second}",
-  "@dominoLogicTile": {"placeholders":{"number":{"type":"int"},"first":{"type":"int"},"second":{"type":"int"}}},
+  "@dominoLogicTile": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
   "dominoLogicFlip": "Flip domino",
   "dominoLogicCancel": "Cancel placement",
   "dominoLogicUndo": "Remove last domino",
   "dominoLogicCheck": "Check board",
   "dominoLogicPlaced": "{placed}/{total} tiles placed",
-  "@dominoLogicPlaced": {"placeholders":{"placed":{"type":"int"},"total":{"type":"int"}}},
+  "@dominoLogicPlaced": {
+    "placeholders": {
+      "placed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "dominoLogicEqual": "{first} and {second} require equal pips",
-  "@dominoLogicEqual": {"placeholders":{"first":{"type":"String"},"second":{"type":"String"}}},
+  "@dominoLogicEqual": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
   "dominoLogicDifferent": "{first} and {second} require different pips",
-  "@dominoLogicDifferent": {"placeholders":{"first":{"type":"String"},"second":{"type":"String"}}},
+  "@dominoLogicDifferent": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
   "dominoLogicMismatch": "{rule} · Mismatch",
-  "@dominoLogicMismatch": {"placeholders":{"rule":{"type":"String"}}},
+  "@dominoLogicMismatch": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
   "dominoLogicCell": "{cell} · {target} · {current}",
-  "@dominoLogicCell": {"placeholders":{"cell":{"type":"String"},"target":{"type":"String"},"current":{"type":"String"}}},
+  "@dominoLogicCell": {
+    "placeholders": {
+      "cell": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
   "dominoLogicTarget": "Target {pips}",
-  "@dominoLogicTarget": {"placeholders":{"pips":{"type":"int"}}},
+  "@dominoLogicTarget": {
+    "placeholders": {
+      "pips": {
+        "type": "int"
+      }
+    }
+  },
   "dominoLogicNoTarget": "No target",
   "dominoLogicEmpty": "Empty",
   "dominoLogicPips": "Pips {pips}",
-  "@dominoLogicPips": {"placeholders":{"pips":{"type":"int"}}},
+  "@dominoLogicPips": {
+    "placeholders": {
+      "pips": {
+        "type": "int"
+      }
+    }
+  },
   "knightsTourTitle": "Knight’s Tour",
   "knightsTourPlay": "Play Knight’s Tour",
   "knightsTourIntro": "Move the knight two squares one way and one square perpendicular to it. Visit each open square once. Undo returns the knight and keeps the move cost.",
   "knightsTourResult": "Knight’s Tour results",
   "knightsTourScope": "{rounds} boards · {columns} × {rows} · {cells} open squares",
-  "@knightsTourScope": {"placeholders":{"rounds":{"type":"int"},"columns":{"type":"int"},"rows":{"type":"int"},"cells":{"type":"int"}}},
+  "@knightsTourScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "columns": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "int"
+      },
+      "cells": {
+        "type": "int"
+      }
+    }
+  },
   "knightsTourCompleted": "{rounds} tours completed",
-  "@knightsTourCompleted": {"placeholders":{"rounds":{"type":"int"}}},
+  "@knightsTourCompleted": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
   "knightsTourBoard": "Tour board",
   "knightsTourVisited": "Visited {used}/{total} squares",
-  "@knightsTourVisited": {"placeholders":{"used":{"type":"int"},"total":{"type":"int"}}},
+  "@knightsTourVisited": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "knightsTourEffort": "Moves taken · {used}. Uninterrupted route · {minimum}",
-  "@knightsTourEffort": {"placeholders":{"used":{"type":"int"},"minimum":{"type":"int"}}},
+  "@knightsTourEffort": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "minimum": {
+        "type": "int"
+      }
+    }
+  },
   "knightsTourCleared": "Tour completed · {score}/100",
-  "@knightsTourCleared": {"placeholders":{"score":{"type":"int"}}},
+  "@knightsTourCleared": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
   "knightsTourDeadEnd": "No legal moves. Undo a move to try another route.",
   "knightsTourLegend": "Dots mark legal moves. Crosses mark blocked squares.",
   "knightsTourUndo": "Undo last move",
   "knightsTourHere": "Knight here · visit {step}",
-  "@knightsTourHere": {"placeholders":{"step":{"type":"int"}}},
+  "@knightsTourHere": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
   "knightsTourTrail": "Visited · step {step}",
-  "@knightsTourTrail": {"placeholders":{"step":{"type":"int"}}},
+  "@knightsTourTrail": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
   "knightsTourBlocked": "Blocked",
   "knightsTourLegal": "Legal move",
   "knightsTourOpen": "Open",
   "knightsTourSquare": "{cell} · {state}",
-  "@knightsTourSquare": {"placeholders":{"cell":{"type":"String"},"state":{"type":"String"}}},
+  "@knightsTourSquare": {
+    "placeholders": {
+      "cell": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
   "riverCrossingTitle": "River Crossing",
   "riverCrossingPlay": "Play River Crossing",
   "riverCrossingResult": "River Crossing results",
   "riverCrossingIntro": "Take every passenger across. The ferry operator can travel alone. Keep incompatible passengers apart whenever their bank is unsupervised. Only completed crossings count toward your score, including trips you undo.",
   "riverCrossingScope": "{rounds} crossings · {passengers} passengers · {seats} seats",
-  "@riverCrossingScope": {"placeholders":{"rounds":{"type":"int"},"passengers":{"type":"int"},"seats":{"type":"int"}}},
+  "@riverCrossingScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "passengers": {
+        "type": "int"
+      },
+      "seats": {
+        "type": "int"
+      }
+    }
+  },
   "riverCrossingCompleted": "{rounds} boards cleared",
-  "@riverCrossingCompleted": {"placeholders":{"rounds":{"type":"int"}}},
+  "@riverCrossingCompleted": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
   "riverCrossingMap": "Ferry map",
   "riverCrossingNear": "Near bank",
   "riverCrossingFar": "Far bank",
   "riverCrossingPassengers": "Passengers · {names}",
-  "@riverCrossingPassengers": {"placeholders":{"names":{"type":"String"}}},
+  "@riverCrossingPassengers": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "riverCrossingFerry": "Ferry at {bank} · Seats {loaded}/{seats}",
-  "@riverCrossingFerry": {"placeholders":{"bank":{"type":"String"},"loaded":{"type":"int"},"seats":{"type":"int"}}},
+  "@riverCrossingFerry": {
+    "placeholders": {
+      "bank": {
+        "type": "String"
+      },
+      "loaded": {
+        "type": "int"
+      },
+      "seats": {
+        "type": "int"
+      }
+    }
+  },
   "riverCrossingNoPassengers": "none",
   "riverCrossingEffort": "Trips taken · {used}. Shortest route · {minimum}",
-  "@riverCrossingEffort": {"placeholders":{"used":{"type":"int"},"minimum":{"type":"int"}}},
+  "@riverCrossingEffort": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "minimum": {
+        "type": "int"
+      }
+    }
+  },
   "riverCrossingArrived": "Everyone arrived · {score}/100",
-  "@riverCrossingArrived": {"placeholders":{"score":{"type":"int"}}},
+  "@riverCrossingArrived": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
   "riverCrossingUnsafe": "Cannot leave {first} with {second} unsupervised.",
-  "@riverCrossingUnsafe": {"placeholders":{"first":{"type":"String"},"second":{"type":"String"}}},
+  "@riverCrossingUnsafe": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
   "riverCrossingEmptyTrip": "Cross with no passengers",
   "riverCrossingCross": "Cross with selected passengers",
   "riverCrossingUndo": "Undo last trip",
   "riverCrossingSafety": "Safety rules",
   "riverCrossingRule": "Each pair needs the operator on the same bank if both stay behind.",
   "riverCrossingPair": "Keep apart · {first} and {second}",
-  "@riverCrossingPair": {"placeholders":{"first":{"type":"String"},"second":{"type":"String"}}},
+  "@riverCrossingPair": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
   "riverCrossingMoss": "Moss",
   "riverCrossingClover": "Clover",
   "riverCrossingFern": "Fern",
@@ -2474,14 +6069,44 @@
   "shapeDeductionIntro": "Use all the clues to reconstruct a hidden design. Choose one value for each attribute.",
   "shapeDeductionResult": "Shape Deduction results",
   "shapeDeductionScope": "{rounds} designs · {traits} attributes · {options} options each",
-  "@shapeDeductionScope": {"placeholders":{"rounds":{"type":"int"},"traits":{"type":"int"},"options":{"type":"int"}}},
+  "@shapeDeductionScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "traits": {
+        "type": "int"
+      },
+      "options": {
+        "type": "int"
+      }
+    }
+  },
   "shapeDeductionClues": "Clues",
   "shapeDeductionClue": "Clue {index} · {statement}",
-  "@shapeDeductionClue": {"placeholders":{"index":{"type":"int"},"statement":{"type":"String"}}},
+  "@shapeDeductionClue": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "statement": {
+        "type": "String"
+      }
+    }
+  },
   "shapeDeductionBuild": "Build the design",
   "shapeDeductionSolution": "Solved design",
   "shapeDeductionHits": "{hits}/{total} attributes correct",
-  "@shapeDeductionHits": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@shapeDeductionHits": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "shapeDeductionCheck": "Check design",
   "shapeDeductionShape": "Shape",
   "shapeDeductionTexture": "Texture",
@@ -2492,49 +6117,178 @@
   "shapeDeductionLarge": "Large",
   "shapeDeductionXL": "Extra large",
   "shapeDeductionControl": "{trait} = {option}",
-  "@shapeDeductionControl": {"placeholders":{"trait":{"type":"String"},"option":{"type":"String"}}},
+  "@shapeDeductionControl": {
+    "placeholders": {
+      "trait": {
+        "type": "String"
+      },
+      "option": {
+        "type": "String"
+      }
+    }
+  },
   "shapeDeductionReview": "{trait} · Correct {expected} · You chose {picked}.",
-  "@shapeDeductionReview": {"placeholders":{"trait":{"type":"String"},"expected":{"type":"String"},"picked":{"type":"String"}}},
+  "@shapeDeductionReview": {
+    "placeholders": {
+      "trait": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      },
+      "picked": {
+        "type": "String"
+      }
+    }
+  },
   "shapeDeductionExactlyOne": "Exactly one is true. {left} · {right}.",
-  "@shapeDeductionExactlyOne": {"placeholders":{"left":{"type":"String"},"right":{"type":"String"}}},
+  "@shapeDeductionExactlyOne": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "shapeDeductionNeither": "Neither is true. {left} · {right}.",
-  "@shapeDeductionNeither": {"placeholders":{"left":{"type":"String"},"right":{"type":"String"}}},
+  "@shapeDeductionNeither": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "shapeDeductionImplies": "If {left}, then {right}.",
-  "@shapeDeductionImplies": {"placeholders":{"left":{"type":"String"},"right":{"type":"String"}}},
+  "@shapeDeductionImplies": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "shapeDeductionEquivalent": "Both statements are true or both are false. {left} · {right}.",
-  "@shapeDeductionEquivalent": {"placeholders":{"left":{"type":"String"},"right":{"type":"String"}}},
+  "@shapeDeductionEquivalent": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "setTheoryTitle": "Set Theory",
   "setTheoryPlay": "Play Set Theory",
   "setTheoryIntro": "Use the listed sets to evaluate the expression. Select every element in the result.",
   "setTheoryResult": "Set Theory results",
   "setTheoryScope": "{rounds} rounds · {sets} sets · {elements} elements",
-  "@setTheoryScope": {"placeholders":{"rounds":{"type":"int"},"sets":{"type":"int"},"elements":{"type":"int"}}},
+  "@setTheoryScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "sets": {
+        "type": "int"
+      },
+      "elements": {
+        "type": "int"
+      }
+    }
+  },
   "setTheoryQuestion": "Which elements belong to the result?",
   "setTheoryExpression": "Expression · {formula} · {description}",
-  "@setTheoryExpression": {"placeholders":{"formula":{"type":"String"},"description":{"type":"String"}}},
+  "@setTheoryExpression": {
+    "placeholders": {
+      "formula": {
+        "type": "String"
+      },
+      "description": {
+        "type": "String"
+      }
+    }
+  },
   "setTheoryLegend": "Set notation",
   "setTheoryUniverse": "U contains every element shown in the selection area.",
   "setTheorySelection": "Select the result set",
   "setTheorySelectedCount": "{count} selected",
-  "@setTheorySelectedCount": {"placeholders":{"count":{"type":"int"}}},
+  "@setTheorySelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "setTheoryExpected": "Correct set · {set}",
-  "@setTheoryExpected": {"placeholders":{"set":{"type":"String"}}},
+  "@setTheoryExpected": {
+    "placeholders": {
+      "set": {
+        "type": "String"
+      }
+    }
+  },
   "setTheoryChosen": "You selected · {set}",
-  "@setTheoryChosen": {"placeholders":{"set":{"type":"String"}}},
+  "@setTheoryChosen": {
+    "placeholders": {
+      "set": {
+        "type": "String"
+      }
+    }
+  },
   "setTheoryCheck": "Check set",
   "setTheoryElement": "Element {element}",
-  "@setTheoryElement": {"placeholders":{"element":{"type":"int"}}},
+  "@setTheoryElement": {
+    "placeholders": {
+      "element": {
+        "type": "int"
+      }
+    }
+  },
   "setTheoryFeedback": "Element {element} · {status}",
-  "@setTheoryFeedback": {"placeholders":{"element":{"type":"int"},"status":{"type":"String"}}},
+  "@setTheoryFeedback": {
+    "placeholders": {
+      "element": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "setTheoryIncluded": "Correctly included",
   "setTheoryExtra": "Extra",
   "setTheoryMissing": "Missing",
   "setTheoryExcluded": "Correctly excluded",
   "setTheoryEmpty": "∅",
   "setTheoryOperation": "({left} {operator} {right})",
-  "@setTheoryOperation": {"placeholders":{"left":{"type":"String"},"operator":{"type":"String"},"right":{"type":"String"}}},
+  "@setTheoryOperation": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "operator": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "setTheoryComplementOf": "(complement of {set})",
-  "@setTheoryComplementOf": {"placeholders":{"set":{"type":"String"}}},
+  "@setTheoryComplementOf": {
+    "placeholders": {
+      "set": {
+        "type": "String"
+      }
+    }
+  },
   "setTheoryUnion": "union",
   "setTheoryIntersection": "intersection",
   "setTheoryDifference": "minus",
@@ -2548,34 +6302,127 @@
   "logicGatesIntro": "Wire logic gates to match the target table. Connect the output, then check every input combination.",
   "logicGatesResult": "Logic Gates results",
   "logicGatesScope": "{rounds} boards · {inputs} inputs · {budget} gates",
-  "@logicGatesScope": {"placeholders":{"rounds":{"type":"int"},"inputs":{"type":"int"},"budget":{"type":"int"}}},
+  "@logicGatesScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "inputs": {
+        "type": "int"
+      },
+      "budget": {
+        "type": "int"
+      }
+    }
+  },
   "logicGatesTruthTable": "Truth table",
   "logicGatesCircuit": "Circuit",
   "logicGatesBudget": "{used} of {total} gates placed",
-  "@logicGatesBudget": {"placeholders":{"used":{"type":"int"},"total":{"type":"int"}}},
+  "@logicGatesBudget": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "logicGatesEquation": "{signal} = {kind}({inputs})",
-  "@logicGatesEquation": {"placeholders":{"signal":{"type":"String"},"kind":{"type":"String"},"inputs":{"type":"String"}}},
+  "@logicGatesEquation": {
+    "placeholders": {
+      "signal": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      },
+      "inputs": {
+        "type": "String"
+      }
+    }
+  },
   "logicGatesOutputFrom": "Output from {signal}",
-  "@logicGatesOutputFrom": {"placeholders":{"signal":{"type":"String"}}},
+  "@logicGatesOutputFrom": {
+    "placeholders": {
+      "signal": {
+        "type": "String"
+      }
+    }
+  },
   "logicGatesPickOutput": "Choose a signal for the output.",
   "logicGatesPickFirst": "Choose the first signal for {kind}.",
-  "@logicGatesPickFirst": {"placeholders":{"kind":{"type":"String"}}},
+  "@logicGatesPickFirst": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "logicGatesPickSecond": "Choose the second signal for {kind}. First signal · {signal}",
-  "@logicGatesPickSecond": {"placeholders":{"kind":{"type":"String"},"signal":{"type":"String"}}},
+  "@logicGatesPickSecond": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "signal": {
+        "type": "String"
+      }
+    }
+  },
   "logicGatesCancelWire": "Cancel connection",
   "logicGatesAdd": "Add {kind}",
-  "@logicGatesAdd": {"placeholders":{"kind":{"type":"String"}}},
+  "@logicGatesAdd": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "logicGatesChooseOutput": "Connect output",
   "logicGatesUndo": "Remove last gate",
   "logicGatesCheck": "Check circuit",
   "logicGatesMatches": "{matched}/{total} rows match",
-  "@logicGatesMatches": {"placeholders":{"matched":{"type":"int"},"total":{"type":"int"}}},
+  "@logicGatesMatches": {
+    "placeholders": {
+      "matched": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "logicGatesTarget": "Target",
   "logicGatesActual": "Output",
   "logicGatesTargetRow": "{inputs} · Target {target}",
-  "@logicGatesTargetRow": {"placeholders":{"inputs":{"type":"String"},"target":{"type":"String"}}},
+  "@logicGatesTargetRow": {
+    "placeholders": {
+      "inputs": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
   "logicGatesGradedRow": "{inputs} · Target {target} · Output {actual} · {status}",
-  "@logicGatesGradedRow": {"placeholders":{"inputs":{"type":"String"},"target":{"type":"String"},"actual":{"type":"String"},"status":{"type":"String"}}},
+  "@logicGatesGradedRow": {
+    "placeholders": {
+      "inputs": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "logicGatesMatched": "Match",
   "logicGatesMissed": "Mismatch",
   "booleanChallengeTitle": "Boolean Challenge",
@@ -2583,17 +6430,47 @@
   "booleanChallengeIntro": "Use the given values to evaluate an expression. Start with the innermost parentheses.",
   "booleanChallengeResult": "Boolean Challenge results",
   "booleanChallengeScope": "{rounds} rounds · {variables} variables",
-  "@booleanChallengeScope": {"placeholders":{"rounds":{"type":"int"},"variables":{"type":"int"}}},
+  "@booleanChallengeScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "variables": {
+        "type": "int"
+      }
+    }
+  },
   "booleanChallengeQuestion": "Is the expression true or false?",
   "booleanChallengeValue": "{expression} = {value}",
-  "@booleanChallengeValue": {"placeholders":{"expression":{"type":"String"},"value":{"type":"String"}}},
+  "@booleanChallengeValue": {
+    "placeholders": {
+      "expression": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "booleanChallengeRules": "Operator rules",
   "booleanChallengeXorHelp": "XOR is true when exactly one side is true.",
   "booleanChallengeImpliesHelp": "IMPLIES is false only when the first side is true and the second is false.",
   "booleanChallengeExpected": "Correct result · {value}",
-  "@booleanChallengeExpected": {"placeholders":{"value":{"type":"String"}}},
+  "@booleanChallengeExpected": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "booleanChallengePicked": "You chose · {value}",
-  "@booleanChallengePicked": {"placeholders":{"value":{"type":"String"}}},
+  "@booleanChallengePicked": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "booleanChallengeTrue": "True",
   "booleanChallengeFalse": "False",
   "booleanChallengeAnd": "AND",
@@ -2606,20 +6483,74 @@
   "deductionCardsIntro": "Use each new clue to eliminate every card that cannot be the target.",
   "deductionCardsResult": "Deduction Cards results",
   "deductionCardsScope": "{rounds} puzzles · {cards} cards · {clues} clues per puzzle",
-  "@deductionCardsScope": {"placeholders":{"rounds":{"type":"int"},"cards":{"type":"int"},"clues":{"type":"int"}}},
+  "@deductionCardsScope": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "cards": {
+        "type": "int"
+      },
+      "clues": {
+        "type": "int"
+      }
+    }
+  },
   "deductionCardsClueTitle": "Clue {current} of {total}",
-  "@deductionCardsClueTitle": {"placeholders":{"current":{"type":"int"},"total":{"type":"int"}}},
+  "@deductionCardsClueTitle": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "deductionCardsGrade": "{hits} of {total} decisions correct",
-  "@deductionCardsGrade": {"placeholders":{"hits":{"type":"int"},"total":{"type":"int"}}},
+  "@deductionCardsGrade": {
+    "placeholders": {
+      "hits": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "deductionCardsProgress": "{selected} of {total} cards marked",
-  "@deductionCardsProgress": {"placeholders":{"selected":{"type":"int"},"total":{"type":"int"}}},
+  "@deductionCardsProgress": {
+    "placeholders": {
+      "selected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "deductionCardsNext": "Next clue",
   "deductionCardsCheck": "Check eliminations",
   "deductionCardsTarget": "Target card · {traits}",
-  "@deductionCardsTarget": {"placeholders":{"traits":{"type":"String"}}},
+  "@deductionCardsTarget": {
+    "placeholders": {
+      "traits": {
+        "type": "String"
+      }
+    }
+  },
   "deductionCardsContinueHelp": "The next clue uses the cards that satisfy this one.",
   "deductionCardsCard": "Card {index} · {traits}",
-  "@deductionCardsCard": {"placeholders":{"index":{"type":"int"},"traits":{"type":"String"}}},
+  "@deductionCardsCard": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "traits": {
+        "type": "String"
+      }
+    }
+  },
   "deductionCardsKept": "Kept",
   "deductionCardsShouldKeep": "Keep this card",
   "deductionCardsEliminated": "Eliminated",
@@ -2627,17 +6558,65 @@
   "deductionCardsSingle": "single",
   "deductionCardsDouble": "double",
   "deductionCardsTraits": "{quantity} × {shape} · {texture} · {frame} frame",
-  "@deductionCardsTraits": {"placeholders":{"quantity":{"type":"int"},"shape":{"type":"String"},"texture":{"type":"String"},"frame":{"type":"String"}}},
+  "@deductionCardsTraits": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      },
+      "shape": {
+        "type": "String"
+      },
+      "texture": {
+        "type": "String"
+      },
+      "frame": {
+        "type": "String"
+      }
+    }
+  },
   "deductionCardsShape": "Keep cards with the {shape} shape.",
-  "@deductionCardsShape": {"placeholders":{"shape":{"type":"String"}}},
+  "@deductionCardsShape": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
   "deductionCardsQuantity": "Keep cards with exactly {quantity} symbols.",
-  "@deductionCardsQuantity": {"placeholders":{"quantity":{"type":"int"}}},
+  "@deductionCardsQuantity": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
   "deductionCardsTexture": "Keep cards with the {texture} texture.",
-  "@deductionCardsTexture": {"placeholders":{"texture":{"type":"String"}}},
+  "@deductionCardsTexture": {
+    "placeholders": {
+      "texture": {
+        "type": "String"
+      }
+    }
+  },
   "deductionCardsExcludeFrame": "Eliminate cards with a {frame} frame.",
-  "@deductionCardsExcludeFrame": {"placeholders":{"frame":{"type":"String"}}},
+  "@deductionCardsExcludeFrame": {
+    "placeholders": {
+      "frame": {
+        "type": "String"
+      }
+    }
+  },
   "deductionCardsEither": "Keep cards showing {shape} or a {frame} frame. A card with both also qualifies.",
-  "@deductionCardsEither": {"placeholders":{"shape":{"type":"String"},"frame":{"type":"String"}}},
+  "@deductionCardsEither": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      },
+      "frame": {
+        "type": "String"
+      }
+    }
+  },
   "navHome": "Home",
   "navTrain": "Train",
   "navInsights": "Insights",
@@ -4309,8 +8288,12 @@
   "estimationTerminatingExact": "{fraction} (exactly {decimal})",
   "@estimationTerminatingExact": {
     "placeholders": {
-      "fraction": {"type": "String"},
-      "decimal": {"type": "String"}
+      "fraction": {
+        "type": "String"
+      },
+      "decimal": {
+        "type": "String"
+      }
     }
   },
   "@estimationMixedExact": {
@@ -4809,7 +8792,9 @@
   "primeHunterMarkedNumber": "Number {value} · marked",
   "@primeHunterMarkedNumber": {
     "placeholders": {
-      "value": {"type": "int"}
+      "value": {
+        "type": "int"
+      }
     }
   },
   "@primeHunterNumber": {
@@ -12532,5 +16517,41 @@
   "leaveGameStay": "Stay",
   "leaveRoundBody": "Progress in this round is lost.",
   "streakStart": "Finish one game today to start a streak.",
-  "creditsWords": "Word lists"
+  "creditsWords": "Word lists",
+  "brainScoreTitle": "Brain Score",
+  "brainTierBeginner": "Beginner",
+  "brainTierIntermediate": "Intermediate",
+  "brainTierAdvanced": "Advanced",
+  "brainTierExpert": "Expert",
+  "brainScorePointsToNext": "{count} points to next tier",
+  "@brainScorePointsToNext": {
+    "description": "points to next tier",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "brainScoreWeeklyUp": "+{count} this week",
+  "@brainScoreWeeklyUp": {
+    "description": "weekly increase",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "brainScoreWeeklyDown": "-{count} this week",
+  "@brainScoreWeeklyDown": {
+    "description": "weekly decrease",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "brainScoreLast7d": "7D",
+  "brainScoreLast30d": "30D",
+  "brainScoreAllTime": "All",
+  "brainScoreNote": "A practice score from your sessions in this app, not an IQ or medical measure."
 }

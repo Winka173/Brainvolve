@@ -3873,5 +3873,41 @@
   "leaveGameStay": "Ở lại",
   "leaveRoundBody": "Tiến độ trong vòng này sẽ mất.",
   "streakStart": "Hoàn thành một trò chơi hôm nay để bắt đầu chuỗi.",
-  "creditsWords": "Danh sách từ"
+  "creditsWords": "Danh sách từ",
+  "brainScoreTitle": "Điểm não",
+  "brainTierBeginner": "Mới bắt đầu",
+  "brainTierIntermediate": "Trung cấp",
+  "brainTierAdvanced": "Nâng cao",
+  "brainTierExpert": "Chuyên gia",
+  "brainScorePointsToNext": "Còn {count} điểm lên bậc tiếp theo",
+  "@brainScorePointsToNext": {
+    "description": "diem len bac",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "brainScoreWeeklyUp": "+{count} tuần này",
+  "@brainScoreWeeklyUp": {
+    "description": "tang tuan",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "brainScoreWeeklyDown": "-{count} tuần này",
+  "@brainScoreWeeklyDown": {
+    "description": "giam tuan",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "brainScoreLast7d": "7N",
+  "brainScoreLast30d": "30N",
+  "brainScoreAllTime": "Tất cả",
+  "brainScoreNote": "Điểm luyện tập từ các buổi chơi trong app, không phải chỉ số IQ hay y khoa."
 }
