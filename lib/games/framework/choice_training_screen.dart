@@ -65,6 +65,7 @@ class ChoiceTrainingScreen<
     this.showRoundProgress = true,
     this.levelStore,
     this.levelGameId,
+    this.ruleLine,
   });
 
   final int initialSeed;
@@ -89,6 +90,9 @@ class ChoiceTrainingScreen<
   /// present the setup stage offers a Levels mode beside free play.
   final PuzzleLevelStore? levelStore;
   final String? levelGameId;
+
+  /// One-line rule reminder shown above the board while playing.
+  final String? Function(AppLocalizations copy)? ruleLine;
 
   @override
   State<ChoiceTrainingScreen<R, S, C>> createState() =>
@@ -755,6 +759,19 @@ class _ChoiceTrainingScreenState<
           child: Align(
             alignment: AlignmentDirectional.centerStart,
             child: FirstTapHint(label: copy.firstTapHint),
+          ),
+        ),
+      if (widget.ruleLine?.call(copy) case final rule?)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              rule,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.outline,
+              ),
+            ),
           ),
         ),
       AnswerFeedback(

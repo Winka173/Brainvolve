@@ -31,6 +31,7 @@ class LightsOutScreen extends StatelessWidget {
       initialSeed: initialSeed,
       levelStore: levelStore,
       levelGameId: LightsOutDeck.gameId,
+      ruleLine: (copy) => copy.ruleLightsOut,
       title: copy.lightsOutTitle,
       introduction: copy.lightsOutIntro,
       resultTitle: copy.lightsOutResult,

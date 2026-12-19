@@ -3947,5 +3947,24 @@
     }
   },
   "resultAsUsual": "Ngang mức thường",
-  "resultRecentRuns": "10 buổi gần nhất"
+  "resultRecentRuns": "10 buổi gần nhất",
+  "ruleWaterSort": "Mỗi ống một màu",
+  "ruleLightsOut": "Bấm một ô sẽ lật ô đó và các ô kề",
+  "ruleNonogram": "Tô ô theo gợi ý của hàng và cột",
+  "ruleAkari": "Thắp sáng mọi ô; hai đèn không nhìn thấy nhau",
+  "ruleSkyscrapers": "Mỗi hàng và cột có đủ các độ cao một lần",
+  "ruleKenKen": "Mỗi chuồng phải đạt kết quả bằng phép tính cho sẵn",
+  "ruleStarBattle": "Đặt sao không chạm nhau, kể cả chéo",
+  "ruleNumberLink": "Nối từng cặp số, đường không cắt nhau",
+  "ruleSokoban": "Đẩy hết thùng vào vị trí đích",
+  "ruleUnblock": "Trượt xe để giải phóng xe đỏ",
+  "ruleSlidingPuzzle": "Xếp ô theo thứ tự bằng cách trượt vào chỗ trống",
+  "parOnly": "Chuẩn {par}",
+  "@parOnly": {
+    "placeholders": {
+      "par": {
+        "type": "int"
+      }
+    }
+  }
 }

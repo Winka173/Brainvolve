@@ -630,9 +630,24 @@ class _WaterSortScreenState
             if (_levelMode && !_practice)
               Text(copy.puzzleLevel(_level), style: theme.textTheme.labelLarge),
             Text(copy.waterMoves(run.moves), style: theme.textTheme.labelLarge),
+            if (!_practice)
+              Text(
+                copy.parOnly(run.puzzle.solution.length),
+                style: theme.textTheme.labelLarge,
+              ),
           ],
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 4),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(
+            copy.ruleWaterSort,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.outline,
+            ),
+          ),
+        ),
+        const SizedBox(height: 6),
         LayoutBuilder(
           builder: (context, constraints) {
             final available = (constraints.maxWidth / 86).floor().clamp(

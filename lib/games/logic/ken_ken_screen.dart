@@ -28,6 +28,7 @@ class KenKenScreen extends StatelessWidget {
       initialSeed: initialSeed,
       levelStore: levelStore,
       levelGameId: KenKenDeck.gameId,
+      ruleLine: (copy) => copy.ruleKenKen,
       title: copy.kenKenTitle,
       introduction: copy.kenKenIntro,
       resultTitle: copy.kenKenResult,

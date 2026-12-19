@@ -27,6 +27,7 @@ class AkariScreen extends StatelessWidget {
       initialSeed: initialSeed,
       levelStore: levelStore,
       levelGameId: AkariDeck.gameId,
+      ruleLine: (copy) => copy.ruleAkari,
       title: copy.akariTitle,
       introduction: copy.akariIntro,
       resultTitle: copy.akariResult,

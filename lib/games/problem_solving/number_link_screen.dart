@@ -31,6 +31,7 @@ class NumberLinkScreen extends StatelessWidget {
       initialSeed: initialSeed,
       levelStore: levelStore,
       levelGameId: NumberLinkDeck.gameId,
+      ruleLine: (copy) => copy.ruleNumberLink,
       title: copy.numberLinkTitle,
       introduction: copy.numberLinkIntro,
       resultTitle: copy.numberLinkResult,

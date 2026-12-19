@@ -32,6 +32,7 @@ class SokobanScreen extends StatelessWidget {
       initialSeed: initialSeed,
       levelStore: levelStore,
       levelGameId: SokobanDeck.gameId,
+      ruleLine: (copy) => copy.ruleSokoban,
       title: copy.sokobanTitle,
       introduction: copy.sokobanIntro,
       resultTitle: copy.sokobanResult,

@@ -30,6 +30,7 @@ class UnblockScreen extends StatelessWidget {
       initialSeed: initialSeed,
       levelStore: levelStore,
       levelGameId: UnblockDeck.gameId,
+      ruleLine: (copy) => copy.ruleUnblock,
       title: copy.unblockTitle,
       introduction: copy.unblockIntro,
       resultTitle: copy.unblockResult,

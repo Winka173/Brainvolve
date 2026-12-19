@@ -32,6 +32,7 @@ class SkyscrapersScreen extends StatelessWidget {
       initialSeed: initialSeed,
       levelStore: levelStore,
       levelGameId: SkyscrapersDeck.gameId,
+      ruleLine: (copy) => copy.ruleSkyscrapers,
       title: copy.skyscrapersTitle,
       introduction: copy.skyscrapersIntro,
       resultTitle: copy.skyscrapersResult,

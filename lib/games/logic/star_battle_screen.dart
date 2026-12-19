@@ -31,6 +31,7 @@ class StarBattleScreen extends StatelessWidget {
       initialSeed: initialSeed,
       levelStore: levelStore,
       levelGameId: StarBattleDeck.gameId,
+      ruleLine: (copy) => copy.ruleStarBattle,
       title: copy.starBattleTitle,
       introduction: copy.starBattleIntro,
       resultTitle: copy.starBattleResult,

@@ -31,6 +31,7 @@ class SlidingPuzzleScreen extends StatelessWidget {
       initialSeed: initialSeed,
       levelStore: levelStore,
       levelGameId: SlidingPuzzleDeck.gameId,
+      ruleLine: (copy) => copy.ruleSlidingPuzzle,
       title: copy.slidingPuzzleTitle,
       introduction: copy.slidingPuzzleIntro,
       resultTitle: copy.slidingPuzzleResult,

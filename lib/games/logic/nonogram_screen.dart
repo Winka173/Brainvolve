@@ -28,6 +28,7 @@ class NonogramScreen extends StatelessWidget {
       initialSeed: initialSeed,
       levelStore: levelStore,
       levelGameId: NonogramDeck.gameId,
+      ruleLine: (copy) => copy.ruleNonogram,
       title: copy.nonogramTitle,
       introduction: copy.nonogramIntro,
       resultTitle: copy.nonogramResult,

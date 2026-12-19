@@ -16591,5 +16591,24 @@
     }
   },
   "resultAsUsual": "About your usual",
-  "resultRecentRuns": "Your last 10 sessions"
+  "resultRecentRuns": "Your last 10 sessions",
+  "ruleWaterSort": "One colour per tube",
+  "ruleLightsOut": "Pressing a cell flips it and its neighbours",
+  "ruleNonogram": "Fill cells to match the row and column clues",
+  "ruleAkari": "Light every square; no two lamps see each other",
+  "ruleSkyscrapers": "Each row and column holds every height once",
+  "ruleKenKen": "Cages must reach their target with the given operation",
+  "ruleStarBattle": "Place stars so none touch, even diagonally",
+  "ruleNumberLink": "Join each pair without crossing paths",
+  "ruleSokoban": "Push every crate onto a target",
+  "ruleUnblock": "Slide cars to free the red one",
+  "ruleSlidingPuzzle": "Order the tiles by sliding them into the gap",
+  "parOnly": "Par {par}",
+  "@parOnly": {
+    "placeholders": {
+      "par": {
+        "type": "int"
+      }
+    }
+  }
 }
