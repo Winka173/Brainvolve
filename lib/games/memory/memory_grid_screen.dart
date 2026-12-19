@@ -8,6 +8,7 @@ import '../../core/design/game_thumbnail.dart';
 import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/round_review_action.dart';
 import '../framework/active_training_clock.dart';
 import '../framework/session_storage_state.dart';
 import '../framework/session_pause_panel.dart';
@@ -345,6 +346,17 @@ class _MemoryGridScreenState
     _schedulePreview();
   }
 
+  Widget _reviewAction(AppLocalizations copy) => RoundReviewAction(
+    button: FilledButton(
+      onPressed: _advance,
+      child: Text(
+        _practice
+            ? copy.practiceDone
+            : (_run!.isComplete ? copy.viewResults : copy.next),
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
@@ -369,13 +381,16 @@ class _MemoryGridScreenState
             const SizedBox(width: 8),
           ],
         ),
+        bottomNavigationBar: !_paused && _phase == _Phase.feedback
+            ? _reviewAction(copy)
+            : null,
         body: SafeArea(
           top: false,
-          child: LayoutBuilder(
-            builder: (context, constraints) {
+          child: Builder(
+            builder: (context) {
               final showingBoard = _isPlaying && !_paused;
               final top = showingBoard
-                  ? (constraints.maxHeight * 0.08).clamp(12.0, 72.0)
+                  ? (MediaQuery.sizeOf(context).height * 0.08).clamp(12.0, 72.0)
                   : 12.0;
               return Align(
                 alignment: showingBoard
@@ -614,15 +629,6 @@ class _MemoryGridScreenState
                 feedback.falsePositives,
               ),
               style: theme.textTheme.titleMedium,
-            ),
-          ),
-          const SizedBox(height: 10),
-          FilledButton(
-            onPressed: _advance,
-            child: Text(
-              _practice
-                  ? copy.practiceDone
-                  : (_run!.isComplete ? copy.viewResults : copy.next),
             ),
           ),
         ],

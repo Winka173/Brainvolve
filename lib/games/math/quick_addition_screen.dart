@@ -6,6 +6,7 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/round_review_action.dart';
 import '../framework/active_training_clock.dart';
 import '../framework/session_pause_panel.dart';
 import '../framework/session_storage_notice.dart';
@@ -395,6 +396,21 @@ class _QuickAdditionScreenState
     });
   }
 
+  Widget _reviewAction(AppLocalizations copy) => RoundReviewAction(
+    button: FilledButton(
+      // Enter on a hardware keyboard carries on after the answer is shown.
+      autofocus: true,
+      onPressed: _next,
+      child: Text(
+        _practice
+            ? copy.practiceDone
+            : _run!.complete
+            ? copy.viewResults
+            : copy.next,
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
@@ -417,6 +433,9 @@ class _QuickAdditionScreenState
               ),
           ],
         ),
+        bottomNavigationBar: _stage == _Stage.question && _graded != null
+            ? _reviewAction(copy)
+            : null,
         body: SafeArea(
           top: false,
           child: Center(
@@ -686,19 +705,6 @@ class _QuickAdditionScreenState
               style: theme.textTheme.bodyLarge,
             ),
           ],
-          const SizedBox(height: 16),
-          FilledButton(
-            // Enter on a hardware keyboard carries on after the answer is shown.
-            autofocus: true,
-            onPressed: _next,
-            child: Text(
-              _practice
-                  ? copy.practiceDone
-                  : run!.complete
-                  ? copy.viewResults
-                  : copy.next,
-            ),
-          ),
         ],
       ],
     );

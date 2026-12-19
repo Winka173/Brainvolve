@@ -9,6 +9,7 @@ import '../../core/audio/feedback_cue.dart';
 import 'package:flutter/services.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/round_review_action.dart';
 import '../framework/active_training_clock.dart';
 import '../framework/session_pause_panel.dart';
 import '../framework/session_storage_notice.dart';
@@ -411,6 +412,19 @@ class _ReactionTapScreenState
     });
   }
 
+  Widget _reviewAction(AppLocalizations copy) => RoundReviewAction(
+    button: FilledButton(
+      onPressed: _next,
+      child: Text(
+        _practice
+            ? copy.practiceDone
+            : _run!.complete
+            ? copy.viewResults
+            : copy.next,
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
@@ -435,6 +449,9 @@ class _ReactionTapScreenState
               ),
           ],
         ),
+        bottomNavigationBar: _stage == _Stage.feedback
+            ? _reviewAction(copy)
+            : null,
         body: SafeArea(
           top: false,
           child: Center(
@@ -684,17 +701,6 @@ class _ReactionTapScreenState
           const SizedBox(height: 8),
           Text(copy.reactionTryAgain),
         ],
-        const SizedBox(height: 16),
-        FilledButton(
-          onPressed: _next,
-          child: Text(
-            _practice
-                ? copy.practiceDone
-                : _run!.complete
-                ? copy.viewResults
-                : copy.next,
-          ),
-        ),
       ],
     );
   }

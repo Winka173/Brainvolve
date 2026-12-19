@@ -111,8 +111,15 @@ void main() {
       findsOneWidget,
     );
     await click(tester, option(3));
-    await tester.ensureVisible(find.text(copy.next));
+    final next = find.text(copy.next).hitTestable();
+    expect(next, findsOneWidget);
+    expect(
+      find.ancestor(of: next, matching: find.byType(Scrollable)),
+      findsNothing,
+    );
+    await tester.tap(next);
     await tester.pumpAndSettle();
+    expect(next, findsNothing);
     expect(tester.takeException(), isNull);
     handle.dispose();
   });

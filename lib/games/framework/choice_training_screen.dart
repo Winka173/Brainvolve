@@ -14,6 +14,7 @@ import '../../core/design/game_thumbnail.dart';
 import '../../core/design/finite_motion.dart';
 import '../../core/design/motion.dart';
 import '../../core/platform/review_prompt.dart';
+import 'round_review_action.dart';
 import 'answer_feedback.dart';
 import '../../core/design/skill_palette.dart';
 import '../../core/storage/game_history.dart';
@@ -411,6 +412,35 @@ class _ChoiceTrainingScreenState<
     return false;
   }
 
+  Widget _reviewAction(AppLocalizations copy, bool locked) {
+    final run = _run!;
+    return RoundReviewAction(
+      button: FilledButton(
+        autofocus: true,
+        onPressed: locked
+            ? null
+            : () {
+                if (_practice && run.complete) {
+                  _setup();
+                } else if (run.complete) {
+                  setState(() => _stage = _Stage.result);
+                  _top();
+                  FeedbackAudio.play(context, FeedbackCue.complete);
+                } else {
+                  _act(ChoiceRun.advanceAction);
+                }
+              },
+        child: Text(
+          _practice && run.complete
+              ? copy.practiceDone
+              : run.complete
+              ? copy.viewResults
+              : widget.advanceLabel?.call(copy, run) ?? copy.sequenceNextRound,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
@@ -497,6 +527,12 @@ class _ChoiceTrainingScreenState<
               ),
           ],
         ),
+        bottomNavigationBar:
+            _stage == _Stage.puzzle &&
+                _run?.reviewing == true &&
+                _active?.canEdit != false
+            ? _reviewAction(copy, locked)
+            : null,
         body: SafeArea(
           child: Align(
             alignment: Alignment.topCenter,
@@ -672,33 +708,6 @@ class _ChoiceTrainingScreenState<
           ),
         ),
       ),
-      if (run.reviewing && !exhausted) ...[
-        const SizedBox(height: 16),
-        FilledButton(
-          autofocus: true,
-          onPressed: locked
-              ? null
-              : () {
-                  if (_practice && run.complete) {
-                    _setup();
-                  } else if (run.complete) {
-                    setState(() => _stage = _Stage.result);
-                    _top();
-                    FeedbackAudio.play(context, FeedbackCue.complete);
-                  } else {
-                    _act(ChoiceRun.advanceAction);
-                  }
-                },
-          child: Text(
-            _practice && run.complete
-                ? copy.practiceDone
-                : run.complete
-                ? copy.viewResults
-                : widget.advanceLabel?.call(copy, run) ??
-                      copy.sequenceNextRound,
-          ),
-        ),
-      ],
     ];
   }
 

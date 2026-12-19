@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/round_review_action.dart';
 import '../framework/active_training_clock.dart';
 import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
@@ -260,6 +261,32 @@ class _SequenceRecallScreenState
     });
   }
 
+  Widget _reviewAction(AppLocalizations copy, bool locked) => RoundReviewAction(
+    button: FilledButton(
+      autofocus: true,
+      onPressed: locked
+          ? null
+          : () {
+              if (_practice) {
+                _setupAgain();
+              } else if (_run!.phase == SequencePhase.complete) {
+                setState(() => _stage = _Stage.result);
+                _top();
+                FeedbackAudio.play(context, FeedbackCue.complete);
+              } else {
+                _act(SequenceRun.nextRound);
+              }
+            },
+      child: Text(
+        _practice
+            ? copy.practiceDone
+            : _run!.phase == SequencePhase.complete
+            ? copy.viewResults
+            : copy.sequenceNextRound,
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
@@ -282,6 +309,12 @@ class _SequenceRecallScreenState
               ),
           ],
         ),
+        bottomNavigationBar:
+            _stage == _Stage.playing &&
+                (_run?.phase == SequencePhase.review ||
+                    _run?.phase == SequencePhase.complete)
+            ? _reviewAction(copy, locked)
+            : null,
         body: SafeArea(
           child: Align(
             alignment: Alignment.topCenter,
@@ -476,7 +509,7 @@ class _SequenceRecallScreenState
       if (run.phase == SequencePhase.recall) ..._recall(copy, run, locked),
       if (run.phase == SequencePhase.review ||
           run.phase == SequencePhase.complete)
-        ..._review(copy, run, locked),
+        ..._review(copy, run),
     ]);
   }
 
@@ -613,8 +646,7 @@ class _SequenceRecallScreenState
     ],
   );
 
-  List<Widget> _review(AppLocalizations copy, SequenceRun run, bool locked) {
-    final last = run.phase == SequencePhase.complete;
+  List<Widget> _review(AppLocalizations copy, SequenceRun run) {
     return [
       _heading(copy.review),
       const SizedBox(height: 8),
@@ -628,30 +660,6 @@ class _SequenceRecallScreenState
       const SizedBox(height: 8),
       Text(copy.sequenceExpected),
       _tokens(run.sequence),
-      const SizedBox(height: 12),
-      FilledButton(
-        autofocus: true,
-        onPressed: locked
-            ? null
-            : () {
-                if (_practice) {
-                  _setupAgain();
-                } else if (last) {
-                  setState(() => _stage = _Stage.result);
-                  _top();
-                  FeedbackAudio.play(context, FeedbackCue.complete);
-                } else {
-                  _act(SequenceRun.nextRound);
-                }
-              },
-        child: Text(
-          _practice
-              ? copy.practiceDone
-              : last
-              ? copy.viewResults
-              : copy.sequenceNextRound,
-        ),
-      ),
     ];
   }
 

@@ -4,6 +4,7 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/round_review_action.dart';
 import '../framework/active_training_clock.dart';
 import '../framework/session_pause_panel.dart';
 import '../framework/session_storage_notice.dart';
@@ -251,6 +252,19 @@ class _PatternMatrixScreenState
     });
   }
 
+  Widget _reviewAction(AppLocalizations copy, bool locked) => RoundReviewAction(
+    button: FilledButton(
+      onPressed: locked ? null : _advance,
+      child: Text(
+        _run == null
+            ? copy.practiceDone
+            : _run!.complete
+            ? copy.viewResults
+            : copy.next,
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
@@ -272,6 +286,9 @@ class _PatternMatrixScreenState
               ),
           ],
         ),
+        bottomNavigationBar: _stage == _Stage.puzzle && _grade != null
+            ? _reviewAction(copy, locked)
+            : null,
         body: SafeArea(
           child: Align(
             alignment: Alignment.topCenter,
@@ -443,20 +460,7 @@ class _PatternMatrixScreenState
                 ),
         ),
         const SizedBox(height: 12),
-        if (grade != null)
-          Center(
-            child: FilledButton(
-              onPressed: locked ? null : _advance,
-              child: Text(
-                _run == null
-                    ? copy.practiceDone
-                    : _run!.complete
-                    ? copy.viewResults
-                    : copy.next,
-              ),
-            ),
-          )
-        else ...[
+        if (grade == null) ...[
           TextButton.icon(
             onPressed: () => setState(() => _showRules = !_showRules),
             icon: Icon(_showRules ? Icons.expand_less : Icons.expand_more),

@@ -4,6 +4,7 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/round_review_action.dart';
 import '../framework/active_training_clock.dart';
 import '../framework/session_pause_panel.dart';
 import '../framework/session_storage_notice.dart';
@@ -394,6 +395,19 @@ class _WordBuilderScreenState
     });
   }
 
+  Widget _reviewAction(AppLocalizations copy) => RoundReviewAction(
+    button: FilledButton(
+      onPressed: storageLocked || _pending != null ? null : _next,
+      child: Text(
+        _practice
+            ? copy.practiceDone
+            : _answered + 1 == _tier.rounds
+            ? copy.viewResults
+            : copy.next,
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
@@ -418,6 +432,9 @@ class _WordBuilderScreenState
               ),
           ],
         ),
+        bottomNavigationBar: _stage == _Stage.review
+            ? _reviewAction(copy)
+            : null,
         body: SafeArea(
           top: false,
           child: Align(
@@ -716,17 +733,6 @@ class _WordBuilderScreenState
             ],
           ),
         ],
-        const SizedBox(height: 18),
-        FilledButton(
-          onPressed: storageLocked || _pending != null ? null : _next,
-          child: Text(
-            _practice
-                ? copy.practiceDone
-                : _answered + 1 == _tier.rounds
-                ? copy.viewResults
-                : copy.next,
-          ),
-        ),
       ],
     );
   }

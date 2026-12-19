@@ -7,6 +7,7 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/round_review_action.dart';
 import '../framework/active_training_clock.dart';
 import '../framework/session_pause_panel.dart';
 import '../framework/session_storage_notice.dart';
@@ -356,6 +357,19 @@ class _DualTaskScreenState
     });
   }
 
+  Widget _reviewAction(AppLocalizations copy) => RoundReviewAction(
+    button: FilledButton(
+      onPressed: _advance,
+      child: Text(
+        _practice
+            ? copy.practiceDone
+            : _run!.complete
+            ? copy.viewResults
+            : copy.next,
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
@@ -378,6 +392,9 @@ class _DualTaskScreenState
               ),
           ],
         ),
+        bottomNavigationBar: _stage == _Stage.active && _grade != null
+            ? _reviewAction(copy)
+            : null,
         body: SafeArea(
           child: Align(
             alignment: Alignment.topCenter,
@@ -524,21 +541,6 @@ class _DualTaskScreenState
           review: grade,
           onAnswer: _answer,
         ),
-        if (grade != null) ...[
-          const SizedBox(height: 14),
-          Center(
-            child: FilledButton(
-              onPressed: _advance,
-              child: Text(
-                _practice
-                    ? copy.practiceDone
-                    : run.complete
-                    ? copy.viewResults
-                    : copy.next,
-              ),
-            ),
-          ),
-        ],
       ],
     );
   }

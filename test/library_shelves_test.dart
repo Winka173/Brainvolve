@@ -6,6 +6,45 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets(
+    'Games search stays visible at 200% and filters localized titles and skills',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(360, 740));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      const locale = Locale('vi');
+      final copy = lookupAppLocalizations(locale);
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: locale,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: GameLibraryScreen(openGame: (_) => const SizedBox()),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final search = find.byType(TextField).hitTestable();
+      expect(search, findsOneWidget);
+      expect(
+        tester.widget<TextField>(search).decoration!.labelText,
+        copy.gameSearch,
+      );
+      await tester.drag(find.byType(ListView).first, const Offset(0, -500));
+      await tester.pumpAndSettle();
+      expect(search, findsOneWidget);
+
+      final game = GameDefinition.addition;
+      for (final query in [game.title(copy), game.primary.label(copy)]) {
+        await tester.enterText(search, query);
+        await tester.pumpAndSettle();
+        expect(find.text(copy.gameSearchEmpty), findsNothing);
+        expect(find.text(GameDefinition.memory.title(copy)), findsNothing);
+        expect(find.text(game.title(copy)), findsWidgets);
+      }
+    },
+  );
+
   testWidgets('favourites and recents appear and long-press saves', (
     tester,
   ) async {

@@ -6,6 +6,7 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../framework/round_review_action.dart';
 import '../framework/active_training_clock.dart';
 import '../framework/session_pause_panel.dart';
 import '../framework/session_storage_notice.dart';
@@ -317,6 +318,19 @@ class _MentalRotationScreenState
     });
   }
 
+  Widget _reviewAction(AppLocalizations copy) => RoundReviewAction(
+    button: FilledButton(
+      onPressed: _next,
+      child: Text(
+        _practice
+            ? copy.practiceDone
+            : _run!.complete
+            ? copy.viewResults
+            : copy.next,
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
@@ -341,6 +355,9 @@ class _MentalRotationScreenState
               ),
           ],
         ),
+        bottomNavigationBar: _stage == _Stage.puzzle && _grade != null
+            ? _reviewAction(copy)
+            : null,
         body: SafeArea(
           top: false,
           child: Center(
@@ -509,19 +526,6 @@ class _MentalRotationScreenState
             );
           },
         ),
-        if (grade != null) ...[
-          const SizedBox(height: 14),
-          FilledButton(
-            onPressed: _next,
-            child: Text(
-              _practice
-                  ? copy.practiceDone
-                  : _run!.complete
-                  ? copy.viewResults
-                  : copy.next,
-            ),
-          ),
-        ],
       ],
     );
   }
