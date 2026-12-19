@@ -1,0 +1,177 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+
+import '../../core/storage/game_history.dart';
+import '../../core/storage/history_scope.dart';
+import '../../l10n/generated/app_localizations.dart';
+import 'game_definition.dart';
+
+/// Result-screen comparison block: a personal-best badge, a sparkline of the
+/// last ten sessions and a sentence comparing with the player's own average.
+/// All comparisons use the score share (score / maximum), so they are fair
+/// across difficulty tiers.
+///
+/// Comparisons are against the player's own history only. A percentile
+/// against other people needs the server distributions and arrives with the
+/// backend; nothing here is a fabricated population number.
+class ResultInsights extends StatelessWidget {
+  const ResultInsights({
+    required this.game,
+    required this.score,
+    required this.maximum,
+    super.key,
+  });
+
+  final GameDefinition game;
+  final int score;
+  final int maximum;
+
+  @override
+  Widget build(BuildContext context) {
+    final store = HistoryScope.of(context);
+    if (store == null || maximum <= 0) return const SizedBox.shrink();
+    return FutureBuilder<List<HistoryEntry>>(
+      future: store.historyForExport(game: game),
+      builder: (context, snap) {
+        final entries = snap.data;
+        if (entries == null) return const SizedBox.shrink();
+        return _insights(context, entries);
+      },
+    );
+  }
+
+  /// Entries that look like the run being shown: same numbers, finished in
+  /// the last fifteen minutes. They are excluded from the "usual" baseline so
+  /// a personal best compares against earlier play, not against itself.
+  static bool looksCurrent(
+    HistoryEntry e,
+    int score,
+    int maximum,
+    DateTime now,
+  ) =>
+      e.score == score &&
+      e.maximum == maximum &&
+      now.difference(e.completedAt.toLocal()).inMinutes.abs() <= 15;
+
+  static bool isNewBest(
+    List<HistoryEntry> entries,
+    int score,
+    int maximum,
+    DateTime now,
+  ) {
+    if (maximum <= 0 || entries.isEmpty) return false;
+    final share = score / maximum;
+    for (final e in entries) {
+      if (e.maximum <= 0) continue;
+      if (looksCurrent(e, score, maximum, now)) continue;
+      if (e.score / e.maximum >= share) return false;
+    }
+    return entries.any((e) => !looksCurrent(e, score, maximum, now));
+  }
+
+  Widget _insights(BuildContext context, List<HistoryEntry> entries) {
+    final copy = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final now = DateTime.now();
+    final share = score / maximum;
+    final earlier = [
+      for (final e in entries)
+        if (e.maximum > 0 && !looksCurrent(e, score, maximum, now)) e,
+    ];
+    final best = isNewBest(entries, score, maximum, now);
+    final recent =
+        (entries.toList()
+              ..sort((a, b) => a.completedAt.compareTo(b.completedAt)))
+            .reversed
+            .take(10)
+            .toList()
+            .reversed
+            .toList();
+    final children = <Widget>[];
+    if (best) {
+      children.add(
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Chip(
+            avatar: const Icon(Icons.emoji_events_rounded, size: 18),
+            label: Text(copy.resultNewBest),
+            backgroundColor: const Color(0xFFFFF3C4),
+          ),
+        ),
+      );
+    }
+    if (recent.length >= 2) {
+      children.add(
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(
+            copy.resultRecentRuns,
+            style: theme.textTheme.labelMedium,
+          ),
+        ),
+      );
+      children.add(
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: SizedBox(
+            height: 34,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                for (final e in recent)
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 1.5),
+                      child: Container(
+                        height: math.max(
+                          4.0,
+                          (e.maximum <= 0 ? 0.0 : e.score / e.maximum) * 34,
+                        ),
+                        decoration: BoxDecoration(
+                          color: e.score == score && e.maximum == maximum
+                              ? theme.colorScheme.primary
+                              : theme.colorScheme.primary.withValues(
+                                  alpha: 0.35,
+                                ),
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+    if (earlier.length >= 3) {
+      final meanShare =
+          earlier.map((e) => e.score / e.maximum).reduce((a, b) => a + b) /
+          earlier.length;
+      final diff = meanShare > 0
+          ? ((share - meanShare) / meanShare * 100)
+          : 0.0;
+      final pct = diff.abs().round();
+      final text = pct < 5
+          ? copy.resultAsUsual
+          : diff > 0
+          ? copy.resultAboveUsual(pct)
+          : copy.resultBelowUsual(pct);
+      children.add(
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(text, style: theme.textTheme.bodySmall),
+        ),
+      );
+    }
+    if (children.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
+      ),
+    );
+  }
+}

@@ -22,6 +22,7 @@ import 'active_training_clock.dart';
 import 'choice_run.dart';
 import 'puzzle_level_ui.dart';
 import 'puzzle_levels.dart';
+import 'result_insights.dart';
 import 'seeded_random.dart';
 import 'session_storage_notice.dart';
 import 'session_storage_state.dart';
@@ -787,6 +788,8 @@ class _ChoiceTrainingScreenState<
           ?widget.resultDetail?.call(copy, run, (_active ?? _latest)?.activeMs),
         ],
       ),
+      if (GameSkillScope.gameOf(context) case final insightsGame?)
+        ResultInsights(game: insightsGame, score: run.points, maximum: 100),
       const SizedBox(height: 18),
       // One tap to go again at the same level; the setup screen stays one
       // button away for changing it.

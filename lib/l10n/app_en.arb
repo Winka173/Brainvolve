@@ -16572,5 +16572,24 @@
   },
   "puzzleNextLevel": "Next level",
   "puzzleFreePlay": "Free play",
-  "puzzleLevelPlay": "Levels"
+  "puzzleLevelPlay": "Levels",
+  "resultNewBest": "New personal best!",
+  "resultAboveUsual": "{pct}% above your usual",
+  "@resultAboveUsual": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "resultBelowUsual": "{pct}% below your usual",
+  "@resultBelowUsual": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "resultAsUsual": "About your usual",
+  "resultRecentRuns": "Your last 10 sessions"
 }

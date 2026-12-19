@@ -11,6 +11,7 @@ import '../core/design/cognivia_theme.dart';
 import '../core/storage/app_settings.dart';
 import '../core/storage/backup_files.dart';
 import '../core/storage/game_history.dart';
+import '../core/storage/history_scope.dart';
 import '../core/storage/progress_backup.dart';
 import '../core/audio/haptics.dart';
 import '../core/design/game_thumbnail.dart';
@@ -549,7 +550,10 @@ class _CogniviaAppState extends State<CogniviaApp> {
             ),
             child: FeedbackAudio(
               enabled: settings.soundEffects,
-              child: child ?? const SizedBox.shrink(),
+              child: HistoryScope(
+                store: widget.historyStore,
+                child: child ?? const SizedBox.shrink(),
+              ),
             ),
           );
         },

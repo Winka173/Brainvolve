@@ -3928,5 +3928,24 @@
   },
   "puzzleNextLevel": "Màn tiếp",
   "puzzleFreePlay": "Tự do",
-  "puzzleLevelPlay": "Theo màn"
+  "puzzleLevelPlay": "Theo màn",
+  "resultNewBest": "Kỷ lục mới!",
+  "resultAboveUsual": "Cao hơn mức thường {pct}%",
+  "@resultAboveUsual": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "resultBelowUsual": "Thấp hơn mức thường {pct}%",
+  "@resultBelowUsual": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "resultAsUsual": "Ngang mức thường",
+  "resultRecentRuns": "10 buổi gần nhất"
 }

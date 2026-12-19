@@ -14,6 +14,8 @@ import '../framework/session_score_card.dart';
 import '../framework/session_start_actions.dart';
 import '../framework/puzzle_level_ui.dart';
 import '../framework/puzzle_levels.dart';
+import '../framework/game_definition.dart';
+import '../framework/result_insights.dart';
 import '../framework/tier_picker.dart';
 import 'water_sort_rules.dart';
 import 'water_sort_session.dart';
@@ -800,6 +802,11 @@ class _WaterSortScreenState
           details: [
             Text(copy.waterResult(run.moves, run.puzzle.solution.length)),
           ],
+        ),
+        ResultInsights(
+          game: GameDefinition.water,
+          score: run.points,
+          maximum: 100,
         ),
         const SizedBox(height: 12),
         if (_temporary) ...[
