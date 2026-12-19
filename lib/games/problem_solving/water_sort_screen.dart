@@ -12,6 +12,7 @@ import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
 import '../framework/session_score_card.dart';
 import '../framework/session_start_actions.dart';
+import '../framework/puzzle_level_ui.dart';
 import '../framework/puzzle_levels.dart';
 import '../framework/tier_picker.dart';
 import 'water_sort_rules.dart';
@@ -539,45 +540,18 @@ class _WaterSortScreenState
               return const SizedBox.shrink();
             },
           ),
-          SegmentedButton<bool>(
-            segments: [
-              ButtonSegment(value: false, label: Text(copy.puzzleFreePlay)),
-              ButtonSegment(value: true, label: Text(copy.puzzleLevelPlay)),
-            ],
-            selected: {_levelMode},
-            showSelectedIcon: false,
-            onSelectionChanged: storageLocked
-                ? null
-                : (picked) => setState(() => _levelMode = picked.first),
+          PuzzleModePicker(
+            levelMode: _levelMode,
+            level: _level,
+            doneCount: _completedLevels.length,
+            openLevel: highestOpenLevel(_completedLevels),
+            locked: storageLocked,
+            onModeChanged: (mode) => setState(() => _levelMode = mode),
+            onLevelChanged: (level) => setState(() => _level = level),
           ),
           const SizedBox(height: 10),
         ],
-        if (_levelMode) ...[
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              IconButton(
-                icon: const Icon(Icons.chevron_left_rounded),
-                onPressed: _level > 1 ? () => setState(() => _level--) : null,
-              ),
-              Text(
-                copy.puzzleLevel(_level),
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              IconButton(
-                icon: const Icon(Icons.chevron_right_rounded),
-                onPressed: _level < highestOpenLevel(_completedLevels)
-                    ? () => setState(() => _level++)
-                    : null,
-              ),
-            ],
-          ),
-          Text(
-            copy.puzzleLevelsDone(_completedLevels.length),
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-        ] else ...[
+        if (!_levelMode) ...[
           TierPicker(
             values: WaterTier.values,
             selected: _tier,
