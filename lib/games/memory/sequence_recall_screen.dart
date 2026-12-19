@@ -210,13 +210,42 @@ class _SequenceRecallScreenState
     _continuePlay();
   }
 
-  Future<void> _leave() async {
-    if (_leaving || storageLocked || _stage != _Stage.playing) return;
-    _leaving = true;
+  bool get _roundInProgress =>
+      _stage == _Stage.playing && _run!.phase != SequencePhase.complete;
+
+  Future<void> _leave(AppLocalizations copy) async {
+    if (_leaving || storageLocked || !_roundInProgress) return;
+    setState(() => _leaving = true);
     await _pause();
     if (!mounted) return;
-    _leaving = false;
-    if (saveStatus == null) Navigator.pop(context);
+    if (saveStatus != null) {
+      setState(() => _leaving = false);
+      return;
+    }
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(copy.quitTitle),
+        content: Text(_practice ? copy.leaveRoundBody : copy.leaveSavedBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(copy.leaveGameStay),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(copy.quit),
+          ),
+        ],
+      ),
+    );
+    if (!mounted) return;
+    setState(() => _leaving = false);
+    if (confirmed == true) {
+      Navigator.pop(context);
+    } else {
+      _resume();
+    }
   }
 
   void _setupAgain() {
@@ -292,9 +321,9 @@ class _SequenceRecallScreenState
     final copy = AppLocalizations.of(context);
     final locked = storageLocked;
     return PopScope<void>(
-      canPop: !locked && (_stage != _Stage.playing || _active == null),
+      canPop: !locked && !_leaving && !_roundInProgress,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _leave();
+        if (!didPop) unawaited(_leave(copy));
       },
       child: Scaffold(
         appBar: AppBar(
