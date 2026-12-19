@@ -77,6 +77,24 @@ mixin _CompletedGameHistoryStore
     );
   });
 
+  /// Numbered puzzle levels (1 to 999) finished for one game, in `app_state`.
+  Future<Set<int>> loadPuzzleLevels(String game) async =>
+      PuzzleLevelProgressCodec.decode(await loadAppText('levels.$game'));
+
+  Future<void> completePuzzleLevel(String game, int level) => _transaction((
+    db,
+  ) async {
+    final done = await loadPuzzleLevels(game);
+    done.add(level);
+    await db.customStatement(
+      '''
+          INSERT INTO app_state (key, value) VALUES (?, ?)
+          ON CONFLICT (key) DO UPDATE SET value = excluded.value
+          ''',
+      ['text.levels.$game', jsonEncode(PuzzleLevelProgressCodec.encode(done))],
+    );
+  });
+
   /// A short text preference kept in `app_state`, e.g. the effects level.
   Future<String?> loadAppText(String key) async {
     final db = await _connect();
