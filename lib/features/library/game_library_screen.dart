@@ -597,6 +597,44 @@ class _LibraryCard extends StatelessWidget {
     final copy = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final skill = game.primary.colors(theme.brightness);
+    final compact = MediaQuery.textScalerOf(context).scale(14) > 22;
+    final status = locked
+        ? copy.gamePremiumLocked
+        : freeThisWeek
+        ? copy.premiumFreeThisWeek
+        : game.primary.label(copy);
+    final labels = Padding(
+      padding: compact
+          ? const EdgeInsets.symmetric(horizontal: 12, vertical: 6)
+          : const EdgeInsets.fromLTRB(12, 10, 12, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            game.title(copy),
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w700,
+              height: 1.2,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              CircleAvatar(radius: 4, backgroundColor: skill.glow),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  compact && isNew && !locked
+                      ? '$status · ${copy.libraryNew}'
+                      : status,
+                  style: theme.textTheme.labelSmall?.copyWith(color: skill.ink),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
     // Not clipped: the art's subject rises past the card's top edge.
     return Material(
       color: theme.colorScheme.surfaceContainerLowest,
@@ -605,111 +643,94 @@ class _LibraryCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(22),
         onTap: onTap,
         onLongPress: onLongPress,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        child: Flex(
+          direction: compact ? Axis.horizontal : Axis.vertical,
+          crossAxisAlignment: compact
+              ? CrossAxisAlignment.center
+              : CrossAxisAlignment.stretch,
           children: [
-            AspectRatio(
-              aspectRatio: 1.25,
-              child: Stack(
-                clipBehavior: Clip.none,
-                fit: StackFit.expand,
-                children: [
-                  Hero(
-                    tag: 'art-${game.id}',
-                    createRectTween: artHeroArc,
-                    child: PopOutArt(game: game),
-                  ),
-                  if (favourite)
-                    const Positioned(
-                      top: 8,
-                      left: 8,
-                      child: Icon(
-                        Icons.favorite_rounded,
-                        color: Colors.white,
-                        size: 22,
-                        shadows: [Shadow(blurRadius: 6)],
-                      ),
+            ConstrainedBox(
+              constraints: compact
+                  ? const BoxConstraints.tightFor(width: 72)
+                  : const BoxConstraints(),
+              child: AspectRatio(
+                aspectRatio: 1.25,
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  fit: StackFit.expand,
+                  children: [
+                    Hero(
+                      tag: 'art-${game.id}',
+                      createRectTween: artHeroArc,
+                      child: PopOutArt(game: game),
                     ),
-                  if (isNew && !locked)
-                    Positioned(
-                      bottom: 8,
-                      left: 8,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 3,
-                        ),
-                        decoration: BoxDecoration(
+                    if (favourite)
+                      const Positioned(
+                        top: 8,
+                        left: 8,
+                        child: Icon(
+                          Icons.favorite_rounded,
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(99),
-                        ),
-                        child: Text(
-                          AppLocalizations.of(context).libraryNew,
-                          style: const TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w800,
-                            color: Color(0xff312e81),
-                          ),
+                          size: 22,
+                          shadows: [Shadow(blurRadius: 6)],
                         ),
                       ),
-                    ),
-                  // The lock hangs off the corner and swings once.
-                  if (locked)
-                    Positioned(
-                      top: -6,
-                      right: -6,
-                      child: Swing(
+                    if (!compact && isNew && !locked)
+                      Positioned(
+                        bottom: 8,
+                        left: 8,
                         child: Container(
-                          padding: const EdgeInsets.all(6),
-                          decoration: const BoxDecoration(
-                            color: Color(0x73000000),
-                            shape: BoxShape.circle,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
                           ),
-                          child: const Icon(
-                            Icons.lock_rounded,
-                            size: 16,
+                          decoration: BoxDecoration(
                             color: Colors.white,
+                            borderRadius: BorderRadius.circular(99),
+                          ),
+                          child: Text(
+                            AppLocalizations.of(context).libraryNew,
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w800,
+                              color: Color(0xff312e81),
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    game.title(copy),
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      height: 1.2,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Row(
-                    children: [
-                      CircleAvatar(radius: 4, backgroundColor: skill.glow),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: Text(
-                          locked
-                              ? copy.gamePremiumLocked
-                              : freeThisWeek
-                              ? copy.premiumFreeThisWeek
-                              : game.primary.label(copy),
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: skill.ink,
+                    // The lock hangs off the corner and swings once.
+                    if (locked)
+                      Positioned(
+                        top: -6,
+                        right: -6,
+                        child: Swing(
+                          child: Container(
+                            padding: const EdgeInsets.all(6),
+                            decoration: const BoxDecoration(
+                              color: Color(0x73000000),
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(
+                              Icons.lock_rounded,
+                              size: 16,
+                              color: Colors.white,
+                            ),
                           ),
                         ),
                       ),
-                    ],
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
+            if (compact)
+              Expanded(
+                child: MediaQuery.withClampedTextScaling(
+                  maxScaleFactor: 1.6,
+                  child: labels,
+                ),
+              )
+            else
+              labels,
           ],
         ),
       ),

@@ -1,11 +1,70 @@
+import 'package:cognivia/core/design/cognivia_theme.dart';
 import 'package:cognivia/features/library/game_library_screen.dart';
 import 'package:cognivia/games/framework/game_definition.dart';
 import 'package:cognivia/l10n/game_copy.dart';
 import 'package:cognivia/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('three complete game cards fit on a 360×800 phone at 200%', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.runAsync(() async {
+      final fonts = FontLoader('Be Vietnam Pro');
+      for (final weight in [
+        'Regular',
+        'Medium',
+        'SemiBold',
+        'Bold',
+        'ExtraBold',
+      ]) {
+        fonts.addFont(rootBundle.load('assets/fonts/BeVietnamPro-$weight.ttf'));
+      }
+      await fonts.load();
+    });
+    final copy = lookupAppLocalizations(const Locale('en'));
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: cogniviaTheme(Brightness.light),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: TextScaler.linear(2)),
+          child: child!,
+        ),
+        home: Scaffold(
+          bottomNavigationBar: const SizedBox(height: 80),
+          body: GameLibraryScreen(
+            recent: () async => [],
+            openGame: (_) => const SizedBox(),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final visibleList = tester.getRect(find.byType(ListView).first);
+    final firstGames = GameDefinition.values
+        .where((game) => game.access == GameAccess.free)
+        .take(3);
+    for (final game in firstGames) {
+      final card = find.ancestor(
+        of: find.text(game.title(copy)),
+        matching: find.byType(InkWell),
+      );
+      expect(card, findsOneWidget);
+      final bounds = tester.getRect(card);
+      expect(bounds.top, greaterThanOrEqualTo(visibleList.top));
+      expect(bounds.bottom, lessThanOrEqualTo(visibleList.bottom));
+    }
+  });
+
   testWidgets(
     'Games search stays visible at 200% and filters localized titles and skills',
     (tester) async {
