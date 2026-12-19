@@ -3966,5 +3966,16 @@
         "type": "int"
       }
     }
+  },
+  "wordGridHidden": "{count} từ đang ẩn · từ {min} chữ cái",
+  "@wordGridHidden": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
   }
 }

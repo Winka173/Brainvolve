@@ -16610,5 +16610,16 @@
         "type": "int"
       }
     }
+  },
+  "wordGridHidden": "{count} words hidden · {min}+ letters",
+  "@wordGridHidden": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
   }
 }

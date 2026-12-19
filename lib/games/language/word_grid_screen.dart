@@ -80,6 +80,15 @@ List<Widget> _board(
   };
   return [
     ChoiceHeading(copy.wordGridFound(found.length, run.tier.goal)),
+    Text(
+      copy.wordGridHidden(
+        run.board.words.length,
+        run.tier.minimum(run.deck.language),
+      ),
+      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+        color: Theme.of(context).colorScheme.outline,
+      ),
+    ),
     const SizedBox(height: 8),
     Semantics(
       liveRegion: true,
