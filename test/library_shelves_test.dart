@@ -65,6 +65,59 @@ void main() {
     }
   });
 
+  testWidgets('Vietnamese filters scroll in one row at 200%', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    const locale = Locale('vi');
+    final copy = lookupAppLocalizations(locale);
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: locale,
+        theme: cogniviaTheme(Brightness.light),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          bottomNavigationBar: const SizedBox(height: 80),
+          body: GameLibraryScreen(openGame: (_) => const SizedBox()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final skill = find.widgetWithText(ActionChip, copy.gameSkillFilter);
+    final untimed = find.widgetWithText(FilterChip, copy.gameUntimedFilter);
+    final practice = find.widgetWithText(FilterChip, copy.gamePracticeFilter);
+    final filters = find.ancestor(
+      of: skill,
+      matching: find.byWidgetPredicate(
+        (widget) =>
+            widget is Scrollable && widget.axisDirection == AxisDirection.right,
+      ),
+    );
+    expect(filters, findsOneWidget);
+    expect(tester.getCenter(untimed).dy, tester.getCenter(skill).dy);
+    expect(tester.getCenter(practice).dy, tester.getCenter(skill).dy);
+    expect(
+      tester.getSize(untimed).width,
+      lessThanOrEqualTo(tester.getSize(filters).width),
+    );
+
+    final firstGame = find.text(GameDefinition.memory.title(copy));
+    expect(firstGame.hitTestable(), findsOneWidget);
+    expect(tester.getTopLeft(firstGame).dy, lessThan(320));
+
+    await tester.drag(filters, const Offset(-600, 0));
+    await tester.pumpAndSettle();
+    expect(practice.hitTestable(), findsOneWidget);
+    await tester.tap(practice);
+    await tester.pumpAndSettle();
+    expect(tester.widget<FilterChip>(practice).selected, isTrue);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'Games search stays visible at 200% and filters localized titles and skills',
     (tester) async {

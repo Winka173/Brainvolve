@@ -284,30 +284,55 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                                 key: _shelfKey,
                                 child: BvPageHeader(title: copy.gameLibrary),
                               ),
-                            Wrap(
-                              spacing: 8,
-                              runSpacing: 5,
-                              children: [
-                                ActionChip(
-                                  avatar: const Icon(Icons.tune_rounded),
-                                  label: Text(
-                                    _skill?.label(copy) ?? copy.gameSkillFilter,
+                            LayoutBuilder(
+                              builder: (context, bounds) =>
+                                  SingleChildScrollView(
+                                    scrollDirection: Axis.horizontal,
+                                    child: Row(
+                                      spacing: 8,
+                                      children: [
+                                        for (final chip in [
+                                          ActionChip(
+                                            avatar: const Icon(
+                                              Icons.tune_rounded,
+                                            ),
+                                            label: Text(
+                                              _skill?.label(copy) ??
+                                                  copy.gameSkillFilter,
+                                              softWrap: true,
+                                            ),
+                                            onPressed: () => _chooseSkill(copy),
+                                          ),
+                                          FilterChip(
+                                            label: Text(
+                                              copy.gameUntimedFilter,
+                                              softWrap: true,
+                                            ),
+                                            selected: _untimed,
+                                            onSelected: (value) => setState(
+                                              () => _untimed = value,
+                                            ),
+                                          ),
+                                          FilterChip(
+                                            label: Text(
+                                              copy.gamePracticeFilter,
+                                              softWrap: true,
+                                            ),
+                                            selected: _practice,
+                                            onSelected: (value) => setState(
+                                              () => _practice = value,
+                                            ),
+                                          ),
+                                        ])
+                                          ConstrainedBox(
+                                            constraints: BoxConstraints(
+                                              maxWidth: bounds.maxWidth,
+                                            ),
+                                            child: chip,
+                                          ),
+                                      ],
+                                    ),
                                   ),
-                                  onPressed: () => _chooseSkill(copy),
-                                ),
-                                FilterChip(
-                                  label: Text(copy.gameUntimedFilter),
-                                  selected: _untimed,
-                                  onSelected: (value) =>
-                                      setState(() => _untimed = value),
-                                ),
-                                FilterChip(
-                                  label: Text(copy.gamePracticeFilter),
-                                  selected: _practice,
-                                  onSelected: (value) =>
-                                      setState(() => _practice = value),
-                                ),
-                              ],
                             ),
                             const SizedBox(height: 12),
                             if (browsing && favourites.isNotEmpty)
