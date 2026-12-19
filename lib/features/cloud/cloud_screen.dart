@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/cloud/cloud_account.dart';
 import '../../core/cloud/cloud_config.dart';
+import '../../core/cloud/cloud_sync.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 /// Optional cloud account: sign in with an email code, back up progress,
@@ -138,16 +139,74 @@ class _CloudScreenState extends State<CloudScreen> {
           ),
           const SizedBox(height: 12),
           FilledButton.icon(
-            onPressed: _busy
+            onPressed: _busy || account.sync == null
                 ? null
-                : () => _run(() async {
-                    // The sync action is wired by the embedding app through
-                    // the backup screen; here we expose the raw operations.
-                    final pulled = await account.pullSnapshot();
-                    return pulled != null || account.revision >= 0;
-                  }, copy.cloudSyncFailed),
-            icon: const Icon(Icons.sync_rounded),
-            label: Text(copy.cloudSyncNow),
+                : () async {
+                    setState(() {
+                      _busy = true;
+                      _message = null;
+                    });
+                    final outcome = await account.sync!.push();
+                    if (!mounted) return;
+                    setState(() {
+                      _busy = false;
+                      _message = switch (outcome) {
+                        CloudSyncPushed() => copy.cloudSyncDone,
+                        CloudSyncConflict() => copy.cloudSyncConflict,
+                        CloudSyncFailed() => copy.cloudSyncFailed,
+                        _ => copy.cloudSyncFailed,
+                      };
+                    });
+                  },
+            icon: const Icon(Icons.cloud_upload_outlined),
+            label: Text(copy.cloudBackupNow),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: _busy || account.sync == null
+                ? null
+                : () async {
+                    final confirmed = await showDialog<bool>(
+                      context: context,
+                      builder: (context) => AlertDialog(
+                        title: Text(copy.cloudRestoreTitle),
+                        content: Text(copy.cloudRestoreConfirm),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(context, false),
+                            child: Text(
+                              MaterialLocalizations.of(
+                                context,
+                              ).cancelButtonLabel,
+                            ),
+                          ),
+                          FilledButton(
+                            onPressed: () => Navigator.pop(context, true),
+                            child: Text(copy.cloudRestoreTitle),
+                          ),
+                        ],
+                      ),
+                    );
+                    if (confirmed != true || !mounted) return;
+                    setState(() {
+                      _busy = true;
+                      _message = null;
+                    });
+                    final outcome = await account.sync!.restore();
+                    if (!mounted) return;
+                    setState(() {
+                      _busy = false;
+                      _message = switch (outcome) {
+                        CloudSyncRestored(:final report) =>
+                          copy.cloudRestoreDone(report.added + report.updated),
+                        CloudSyncEmpty() => copy.cloudRestoreEmpty,
+                        CloudSyncFailed() => copy.cloudSyncFailed,
+                        _ => copy.cloudSyncFailed,
+                      };
+                    });
+                  },
+            icon: const Icon(Icons.cloud_download_outlined),
+            label: Text(copy.cloudRestoreTitle),
           ),
           const SizedBox(height: 8),
           OutlinedButton(

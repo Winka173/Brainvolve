@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../storage/progress_backup.dart';
 import 'cloud_config.dart';
+import 'cloud_sync.dart';
 
 /// The optional cloud account. Brainvolve is offline-first: everything works
 /// without sign-in, SQLite on the device stays the source of truth, and the
@@ -26,14 +28,15 @@ class CloudAccount extends ChangeNotifier {
 
   /// Boots Supabase once at startup when dart-defines are present. Safe to
   /// call in every case; a no-op without configuration.
-  static Future<CloudAccount?> boot() async {
+  static Future<CloudAccount?> boot([ProgressBackupStore? backupStore]) async {
     if (_instance != null) return _instance;
     if (!brainvolveCloudConfigured()) return null;
     await Supabase.initialize(
       url: brainvolveSupabaseUrl,
-      anonKey: brainvolveSupabaseKey,
+      publishableKey: brainvolveSupabaseKey,
     );
-    _instance = CloudAccount._(Supabase.instance.client);
+    _instance = CloudAccount._(Supabase.instance.client)
+      .._backupStore = backupStore;
     _instance!._client.auth.onAuthStateChange.listen(
       (_) => _instance!._refresh(),
     );
@@ -46,6 +49,11 @@ class CloudAccount extends ChangeNotifier {
   static CloudAccount around(SupabaseClient client) => CloudAccount._(client);
 
   final SupabaseClient _client;
+  ProgressBackupStore? _backupStore;
+
+  /// Backup sync bound to the store passed at boot, when available.
+  CloudSync? get sync =>
+      _backupStore == null ? null : CloudSync(_backupStore!, this);
 
   var _status = brainvolveCloudConfigured() || _instance != null
       ? CloudStatus.signedOut

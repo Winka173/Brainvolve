@@ -3995,5 +3995,19 @@
   "cloudDeleteTitle": "Xóa tài khoản",
   "cloudDeleteBody": "Xóa sẽ gỡ tài khoản và toàn bộ dữ liệu cloud. Tiến trình trên máy này vẫn giữ nguyên.",
   "cloudDeleteConfirm": "Thật sự xóa tài khoản và mọi dữ liệu cloud? Không thể hoàn tác.",
-  "cloudDeleteFailed": "Xóa thất bại. Thử lại sau."
+  "cloudDeleteFailed": "Xóa thất bại. Thử lại sau.",
+  "cloudBackupNow": "Sao lưu ngay",
+  "cloudSyncDone": "Đã tải bản sao lưu lên.",
+  "cloudSyncConflict": "Bản trên cloud mới hơn hoặc từ máy khác. Hãy khôi phục trước nếu muốn tiếp tục ở đó.",
+  "cloudRestoreTitle": "Khôi phục từ cloud",
+  "cloudRestoreConfirm": "Trộn bản sao lưu cloud vào máy này? Các buổi chơi trên máy vẫn giữ nguyên.",
+  "cloudRestoreDone": "Đã khôi phục {count} mục.",
+  "@cloudRestoreDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cloudRestoreEmpty": "Chưa có bản sao lưu trên cloud."
 }

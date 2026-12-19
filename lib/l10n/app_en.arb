@@ -16639,5 +16639,19 @@
   "cloudDeleteTitle": "Delete account",
   "cloudDeleteBody": "Deleting removes the account and all cloud data. Local progress on this device is kept.",
   "cloudDeleteConfirm": "Really delete the account and all cloud data? This cannot be undone.",
-  "cloudDeleteFailed": "Deletion failed. Try again later."
+  "cloudDeleteFailed": "Deletion failed. Try again later.",
+  "cloudBackupNow": "Back up now",
+  "cloudSyncDone": "Backup uploaded.",
+  "cloudSyncConflict": "The cloud copy is newer or from another device. Restore it first if you want to continue there.",
+  "cloudRestoreTitle": "Restore from cloud",
+  "cloudRestoreConfirm": "Merge the cloud backup into this device? Your local sessions are kept.",
+  "cloudRestoreDone": "Restored {count} entries.",
+  "@cloudRestoreDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cloudRestoreEmpty": "No cloud backup yet."
 }

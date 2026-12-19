@@ -20,8 +20,8 @@ import 'core/storage/progress_database_native.dart'
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   startRive();
-  CloudAccount.boot();
   final store = MemorySqlStore.open(openProgressDatabase);
+  CloudAccount.boot(store);
   ReviewPrompt.loadText = store.loadAppText;
   ReviewPrompt.saveText = store.saveAppText;
   MomentMemory.load = store.loadAppText;
