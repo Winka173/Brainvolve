@@ -44,6 +44,12 @@ int highestOpenLevel(Iterable<int> completed) {
   return open;
 }
 
+/// Storage for numbered-level progress, implemented by the SQL history store.
+abstract interface class PuzzleLevelStore {
+  Future<Set<int>> loadPuzzleLevels(String game);
+  Future<void> completePuzzleLevel(String game, int level);
+}
+
 /// Completed levels per game, packed in one JSON value in `app_state`
 /// (`levels.<gameId>`), so no schema change is needed.
 class PuzzleLevelProgressCodec {

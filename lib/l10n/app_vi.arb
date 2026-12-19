@@ -3909,5 +3909,24 @@
   "brainScoreLast7d": "7N",
   "brainScoreLast30d": "30N",
   "brainScoreAllTime": "Tất cả",
-  "brainScoreNote": "Điểm luyện tập từ các buổi chơi trong app, không phải chỉ số IQ hay y khoa."
+  "brainScoreNote": "Điểm luyện tập từ các buổi chơi trong app, không phải chỉ số IQ hay y khoa.",
+  "puzzleLevel": "Màn {n}",
+  "@puzzleLevel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "puzzleLevelsDone": "Đã xong {n}/999",
+  "@puzzleLevelsDone": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "puzzleNextLevel": "Màn tiếp",
+  "puzzleFreePlay": "Tự do",
+  "puzzleLevelPlay": "Theo màn"
 }

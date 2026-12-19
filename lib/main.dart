@@ -77,6 +77,7 @@ void main() {
       dualStore: store,
       settingsStore: store,
       historyStore: store,
+      puzzleLevelStore: store,
       gardenStore: store,
       trainingProgressStore: store,
       dailyTrainingStore: store,

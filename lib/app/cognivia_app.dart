@@ -1,3 +1,4 @@
+import '../games/framework/puzzle_levels.dart';
 import 'dart:async';
 import 'dart:math';
 
@@ -133,6 +134,7 @@ class CogniviaApp extends StatefulWidget {
     required this.dualStore,
     required this.settingsStore,
     required this.historyStore,
+    this.puzzleLevelStore,
     required this.gardenStore,
     required this.trainingProgressStore,
     required this.dailyTrainingStore,
@@ -158,6 +160,7 @@ class CogniviaApp extends StatefulWidget {
   final DualSessionStore dualStore;
   final AppSettingsStore settingsStore;
   final GameHistoryStore historyStore;
+  final PuzzleLevelStore? puzzleLevelStore;
   final GardenStore gardenStore;
   final TrainingProgressStore trainingProgressStore;
   final DailyTrainingStore dailyTrainingStore;
@@ -739,6 +742,7 @@ class _CogniviaAppState extends State<CogniviaApp> {
       GameDefinition.water => WaterSortScreen(
         initialSeed: pick(WaterPuzzle.maxSeed),
         store: widget.waterStore,
+        levelStore: widget.puzzleLevelStore,
       ),
       GameDefinition.matrix => PatternMatrixScreen(
         initialSeed: pick(PatternPuzzle.maxSeed),

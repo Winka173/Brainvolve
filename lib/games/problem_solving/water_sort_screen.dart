@@ -12,6 +12,7 @@ import '../framework/session_storage_notice.dart';
 import '../framework/session_storage_state.dart';
 import '../framework/session_score_card.dart';
 import '../framework/session_start_actions.dart';
+import '../framework/puzzle_levels.dart';
 import '../framework/tier_picker.dart';
 import 'water_sort_rules.dart';
 import 'water_sort_session.dart';
@@ -30,11 +31,13 @@ class WaterSortScreen extends StatefulWidget {
     required this.initialSeed,
     required this.store,
     this.elapsedMilliseconds,
+    this.levelStore,
   });
 
   final int initialSeed;
   final WaterSessionStore store;
   final int Function()? elapsedMilliseconds;
+  final PuzzleLevelStore? levelStore;
 
   @override
   State<WaterSortScreen> createState() => _WaterSortScreenState();
@@ -48,6 +51,11 @@ class _WaterSortScreenState
     elapsedMilliseconds: widget.elapsedMilliseconds,
   );
   WaterTier _tier = WaterTier.starter;
+  bool _levelMode = false;
+  int _level = 1;
+  Set<int> _completedLevels = {};
+  bool _levelsLoaded = false;
+  bool _levelRecorded = false;
   _Stage _stage = _Stage.setup;
   WaterRun? _run;
   int? _selected;
@@ -109,6 +117,26 @@ class _WaterSortScreenState
     _stage = _Stage.setup;
   }
 
+  Future<void> _loadLevels() async {
+    final store = widget.levelStore;
+    if (store == null || _levelsLoaded) return;
+    final done = await store.loadPuzzleLevels(WaterPuzzle.gameId);
+    if (!mounted) return;
+    setState(() {
+      _completedLevels = done;
+      _levelsLoaded = true;
+    });
+  }
+
+  void _recordLevel() {
+    if (!_levelMode || _practice || _levelRecorded) return;
+    final store = widget.levelStore;
+    if (store == null) return;
+    _levelRecorded = true;
+    _completedLevels = {..._completedLevels, _level};
+    store.completePuzzleLevel(WaterPuzzle.gameId, _level);
+  }
+
   void _apply(WaterSession session) {
     _session = session;
     _trainingTime.restore(session.activeMs);
@@ -122,7 +150,12 @@ class _WaterSortScreenState
   }
 
   Future<void> _start({bool practice = false, bool freshSeed = false}) async {
-    final seed = freshSeed
+    if (_levelMode && !practice) {
+      _tier =
+          WaterTier.values[puzzleTierIndex(_level, WaterTier.values.length)];
+      _seed = puzzleSeed(_level);
+    }
+    final seed = freshSeed && !_levelMode
         ? (_seed - 1 + 104729) % WaterPuzzle.maxSeed + 1
         : _seed;
     if (practice || _temporary) {
@@ -252,6 +285,7 @@ class _WaterSortScreenState
   void _playSolved(WaterAction action) {
     if (action is WaterPour && _stage == _Stage.puzzle && _run!.board.solved) {
       FeedbackAudio.play(context, FeedbackCue.complete);
+      _recordLevel();
     }
   }
 
@@ -498,14 +532,74 @@ class _WaterSortScreenState
           ),
         ),
         const SizedBox(height: 18),
-        TierPicker(
-          values: WaterTier.values,
-          selected: _tier,
-          locked: storageLocked,
-          onSelected: (tier) => setState(() => _tier = tier),
-        ),
+        if (widget.levelStore != null) ...[
+          Builder(
+            builder: (context) {
+              _loadLevels();
+              return const SizedBox.shrink();
+            },
+          ),
+          SegmentedButton<bool>(
+            segments: [
+              ButtonSegment(value: false, label: Text(copy.puzzleFreePlay)),
+              ButtonSegment(value: true, label: Text(copy.puzzleLevelPlay)),
+            ],
+            selected: {_levelMode},
+            showSelectedIcon: false,
+            onSelectionChanged: storageLocked
+                ? null
+                : (picked) => setState(() => _levelMode = picked.first),
+          ),
+          const SizedBox(height: 10),
+        ],
+        if (_levelMode) ...[
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              IconButton(
+                icon: const Icon(Icons.chevron_left_rounded),
+                onPressed: _level > 1 ? () => setState(() => _level--) : null,
+              ),
+              Text(
+                copy.puzzleLevel(_level),
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              IconButton(
+                icon: const Icon(Icons.chevron_right_rounded),
+                onPressed: _level < highestOpenLevel(_completedLevels)
+                    ? () => setState(() => _level++)
+                    : null,
+              ),
+            ],
+          ),
+          Text(
+            copy.puzzleLevelsDone(_completedLevels.length),
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ] else ...[
+          TierPicker(
+            values: WaterTier.values,
+            selected: _tier,
+            locked: storageLocked,
+            onSelected: (tier) => setState(() => _tier = tier),
+          ),
+        ],
         const SizedBox(height: 8),
-        Text(copy.waterDifficulty(_tier.colors, _tier.capacity)),
+        Text(
+          copy.waterDifficulty(
+            _levelMode
+                ? WaterTier
+                      .values[puzzleTierIndex(_level, WaterTier.values.length)]
+                      .colors
+                : _tier.colors,
+            _levelMode
+                ? WaterTier
+                      .values[puzzleTierIndex(_level, WaterTier.values.length)]
+                      .capacity
+                : _tier.capacity,
+          ),
+        ),
         const SizedBox(height: 14),
         SessionStartActions(
           locked: storageLocked,
@@ -557,6 +651,8 @@ class _WaterSortScreenState
           children: [
             if (_practice)
               Text(copy.practice, style: theme.textTheme.labelLarge),
+            if (_levelMode && !_practice)
+              Text(copy.puzzleLevel(_level), style: theme.textTheme.labelLarge),
             Text(copy.waterMoves(run.moves), style: theme.textTheme.labelLarge),
           ],
         ),
@@ -737,8 +833,20 @@ class _WaterSortScreenState
           const SizedBox(height: 14),
         ],
         FilledButton(
-          onPressed: storageLocked ? null : () => _start(freshSeed: true),
-          child: Text(copy.logicNext),
+          onPressed: storageLocked
+              ? null
+              : () {
+                  if (_levelMode && _level < puzzleLevelCount) {
+                    setState(() {
+                      _level++;
+                      _levelRecorded = false;
+                    });
+                    _start();
+                  } else {
+                    _start(freshSeed: true);
+                  }
+                },
+          child: Text(_levelMode ? copy.puzzleNextLevel : copy.logicNext),
         ),
         const SizedBox(height: 8),
         OutlinedButton(

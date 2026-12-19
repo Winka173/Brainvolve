@@ -16553,5 +16553,24 @@
   "brainScoreLast7d": "7D",
   "brainScoreLast30d": "30D",
   "brainScoreAllTime": "All",
-  "brainScoreNote": "A practice score from your sessions in this app, not an IQ or medical measure."
+  "brainScoreNote": "A practice score from your sessions in this app, not an IQ or medical measure.",
+  "puzzleLevel": "Level {n}",
+  "@puzzleLevel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "puzzleLevelsDone": "{n} of 999 done",
+  "@puzzleLevelsDone": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "puzzleNextLevel": "Next level",
+  "puzzleFreePlay": "Free play",
+  "puzzleLevelPlay": "Levels"
 }

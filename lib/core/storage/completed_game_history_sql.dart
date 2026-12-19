@@ -1,7 +1,11 @@
 part of 'memory_sql_store.dart';
 
 mixin _CompletedGameHistoryStore
-    implements GameHistoryStore, DailyChallengeStore, EntitlementCache {
+    implements
+        GameHistoryStore,
+        DailyChallengeStore,
+        EntitlementCache,
+        PuzzleLevelStore {
   static const _referenceActiveMs =
       '''
     CASE WHEN game IN ('${AdditionDeck.gameId}', '${LogicPuzzle.gameId}',
@@ -78,9 +82,11 @@ mixin _CompletedGameHistoryStore
   });
 
   /// Numbered puzzle levels (1 to 999) finished for one game, in `app_state`.
+  @override
   Future<Set<int>> loadPuzzleLevels(String game) async =>
       PuzzleLevelProgressCodec.decode(await loadAppText('levels.$game'));
 
+  @override
   Future<void> completePuzzleLevel(String game, int level) => _transaction((
     db,
   ) async {
