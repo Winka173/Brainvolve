@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../framework/board_kit.dart';
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
@@ -60,11 +61,34 @@ class PatternBoard extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: missing ? colors.primaryContainer : colors.surface,
-              border: missing ? Border.all(color: colors.primary) : null,
+              border: missing
+                  ? Border.all(color: colors.primary, width: reveal ? 2.5 : 1)
+                  : null,
+              boxShadow: missing && reveal
+                  ? [
+                      BoxShadow(
+                        color: colors.primary.withValues(alpha: .4),
+                        blurRadius: 12,
+                      ),
+                    ]
+                  : null,
               borderRadius: BorderRadius.circular(13),
             ),
+            // The blank beats a few times; on reveal the answer drops into
+            // it with a pop.
             child: tile == null
-                ? Icon(Icons.question_mark_rounded, color: foreground)
+                ? BlankPulse(
+                    child: Icon(Icons.question_mark_rounded, color: foreground),
+                  )
+                : missing
+                ? PopIn(
+                    key: const ValueKey('revealed-answer'),
+                    child: PatternGlyphs(
+                      tile: tile,
+                      color: foreground,
+                      usesMark: puzzle.usesMark,
+                    ),
+                  )
                 : PatternGlyphs(
                     tile: tile,
                     color: foreground,
