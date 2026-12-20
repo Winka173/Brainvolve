@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
@@ -111,12 +113,26 @@ class ColorConflictBoard extends StatelessWidget {
                       size: 30,
                       color: pigment,
                     ),
-                  Text(
-                    word,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.displayMedium?.copyWith(
-                      color: pigment,
-                      fontWeight: FontWeight.w800,
+                  // The ink blooms behind the word as it appears.
+                  TweenAnimationBuilder<double>(
+                    key: ValueKey((word, pigment)),
+                    tween: Tween(
+                      begin: MediaQuery.disableAnimationsOf(context) ? 1 : 0,
+                      end: 1,
+                    ),
+                    duration: const Duration(milliseconds: 420),
+                    curve: Curves.easeOutCubic,
+                    builder: (context, t, child) => CustomPaint(
+                      painter: _InkBloom(color: pigment, t: t),
+                      child: child,
+                    ),
+                    child: Text(
+                      word,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.displayMedium?.copyWith(
+                        color: pigment,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                   ),
                 ],
@@ -217,4 +233,42 @@ class ColorConflictBoard extends StatelessWidget {
       ],
     );
   }
+}
+
+/// A soft ink blot that spreads behind the word, with a few droplets.
+class _InkBloom extends CustomPainter {
+  const _InkBloom({required this.color, required this.t});
+
+  final Color color;
+  final double t;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (t <= 0) return;
+    final centre = size.center(Offset.zero);
+    final paint = Paint()
+      ..color = color.withValues(alpha: .16 * (1.2 - t * .4))
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 10);
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: centre,
+        width: (size.width + 40) * t,
+        height: (size.height + 18) * t,
+      ),
+      paint,
+    );
+    final drop = Paint()..color = color.withValues(alpha: .28 * (1 - t * .5));
+    for (var i = 0; i < 5; i++) {
+      final a = i * 1.26 + .3;
+      final r = (size.width / 2 + 10) * t;
+      canvas.drawCircle(
+        centre + Offset(r * .9 * math.cos(a), r * .35 * math.sin(a)),
+        2.5 + (i % 2) * 1.5,
+        drop,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_InkBloom old) => old.t != t || old.color != color;
 }

@@ -727,6 +727,9 @@ class _ReactionTapScreenState
           style: theme.textTheme.labelLarge,
         ),
         const SizedBox(height: 12),
+        if (grade.kind == ReactionOutcome.hit)
+          Center(child: _SpeedBadge(ms: grade.elapsed!.inMilliseconds)),
+        const SizedBox(height: 8),
         Semantics(
           liveRegion: true,
           child: Text(message, style: theme.textTheme.headlineMedium),
@@ -792,6 +795,64 @@ class _ReactionTapScreenState
           child: Text(copy.changeDifficulty),
         ),
       ],
+    );
+  }
+}
+
+/// The reaction time as a big badge: green when quick, amber when average,
+/// red when slow; it pops in and the bolt flashes once.
+class _SpeedBadge extends StatelessWidget {
+  const _SpeedBadge({required this.ms});
+
+  final int ms;
+
+  @override
+  Widget build(BuildContext context) {
+    final colour = ms < 280
+        ? const Color(0xff16a34a)
+        : ms < 420
+        ? const Color(0xfff59e0b)
+        : const Color(0xffdc2626);
+    return ExcludeSemantics(
+      child: PopIn(
+        key: ValueKey(ms),
+        // Large text shrinks the badge instead of overflowing.
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(40),
+              gradient: LinearGradient(
+                colors: [Color.lerp(colour, Colors.white, .25)!, colour],
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: colour.withValues(alpha: .45),
+                  blurRadius: 18,
+                  offset: const Offset(0, 6),
+                ),
+              ],
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.bolt_rounded, color: Colors.white, size: 32),
+                const SizedBox(width: 4),
+                Text(
+                  '$ms ms',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 32,
+                    fontWeight: FontWeight.w900,
+                    fontFeatures: [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
