@@ -3935,5 +3935,11 @@
   "cloudRestoreDone": "Відновлено записів: {count}.",
   "cloudRestoreEmpty": "У хмарі ще немає резервної копії.",
   "resultBeatsPlayers": "Ваш результат кращий, ніж приблизно у {pct}% гравців",
-  "puzzleSortedPercent": "Відсортовано {pct}%"
+  "puzzleSortedPercent": "Відсортовано {pct}%",
+  "comboNice": "Гарно!",
+  "comboGreat": "Чудово!",
+  "comboSuper": "Неймовірно!",
+  "goCue": "Старт!",
+  "finalRound": "Останній раунд!",
+  "resultOptimal": "Оптимально! Рівно стільки ходів, скільки потрібно"
 }

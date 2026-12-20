@@ -3933,5 +3933,11 @@
   "cloudRestoreDone": "{count} प्रविष्टियाँ बहाल की गईं।",
   "cloudRestoreEmpty": "अभी तक क्लाउड पर कोई बैकअप नहीं है।",
   "resultBeatsPlayers": "लगभग {pct}% खिलाड़ियों से बेहतर",
-  "puzzleSortedPercent": "{pct}% क्रम में लगाए गए"
+  "puzzleSortedPercent": "{pct}% क्रम में लगाए गए",
+  "comboNice": "बढ़िया!",
+  "comboGreat": "शानदार!",
+  "comboSuper": "कमाल!",
+  "goCue": "शुरू!",
+  "finalRound": "आखिरी राउंड!",
+  "resultOptimal": "बेहतरीन! तय चालों में हल किया"
 }

@@ -3935,5 +3935,11 @@
   "cloudRestoreDone": "Liczba przywróconych wpisów: {count}.",
   "cloudRestoreEmpty": "W chmurze nie ma jeszcze kopii zapasowej.",
   "resultBeatsPlayers": "Wynik lepszy niż u około {pct}% graczy",
-  "puzzleSortedPercent": "Posortowano {pct}%"
+  "puzzleSortedPercent": "Posortowano {pct}%",
+  "comboNice": "Ładnie!",
+  "comboGreat": "Świetnie!",
+  "comboSuper": "Rewelacja!",
+  "goCue": "Start!",
+  "finalRound": "Ostatnia runda!",
+  "resultOptimal": "Idealnie! Tyle ruchów, ile trzeba"
 }

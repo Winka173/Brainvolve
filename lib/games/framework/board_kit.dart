@@ -734,3 +734,43 @@ class ShineSweep extends StatelessWidget {
     );
   }
 }
+
+/// Glows once around its child after a short pause, as an invitation.
+class InviteGlow extends StatelessWidget {
+  const InviteGlow({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (Motion.still(context)) return child;
+    final glow =
+        GameSkillScope.maybeOf(
+          context,
+        )?.colors(Theme.of(context).brightness).glow ??
+        Theme.of(context).colorScheme.primary;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 2200),
+      builder: (context, t, child) {
+        final local = ((t - .55) / .45).clamp(0.0, 1.0);
+        final pulse = math.sin(local * math.pi);
+        return DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: [
+              if (pulse > 0)
+                BoxShadow(
+                  color: glow.withValues(alpha: .55 * pulse),
+                  blurRadius: 18 * pulse,
+                  spreadRadius: 2 * pulse,
+                ),
+            ],
+          ),
+          child: child,
+        );
+      },
+      child: child,
+    );
+  }
+}

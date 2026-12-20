@@ -3935,5 +3935,11 @@
   "cloudRestoreDone": "กู้คืนแล้ว {count} รายการ",
   "cloudRestoreEmpty": "ยังไม่มีข้อมูลสำรองบนคลาวด์",
   "resultBeatsPlayers": "ทำได้ดีกว่าผู้เล่นประมาณ {pct}%",
-  "puzzleSortedPercent": "เรียงแล้ว {pct}%"
+  "puzzleSortedPercent": "เรียงแล้ว {pct}%",
+  "comboNice": "ดีเลย!",
+  "comboGreat": "เยี่ยมมาก!",
+  "comboSuper": "สุดยอด!",
+  "goCue": "เริ่ม!",
+  "finalRound": "รอบสุดท้าย!",
+  "resultOptimal": "ยอดเยี่ยม! ใช้จำนวนครั้งพอดีกับเกณฑ์"
 }

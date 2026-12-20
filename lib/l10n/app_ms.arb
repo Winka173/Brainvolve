@@ -3933,5 +3933,11 @@
   "cloudRestoreDone": "{count} entri berjaya dipulihkan.",
   "cloudRestoreEmpty": "Belum ada sandaran di awan.",
   "resultBeatsPlayers": "Lebih baik daripada kira-kira {pct}% pemain",
-  "puzzleSortedPercent": "{pct}% telah diisih"
+  "puzzleSortedPercent": "{pct}% telah diisih",
+  "comboNice": "Bagus!",
+  "comboGreat": "Hebat!",
+  "comboSuper": "Luar biasa!",
+  "goCue": "Mula!",
+  "finalRound": "Pusingan terakhir!",
+  "resultOptimal": "Optimum! Selesai mengikut par"
 }

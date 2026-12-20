@@ -16673,5 +16673,7 @@
   "comboNice": "Nice!",
   "comboGreat": "Great!",
   "comboSuper": "Amazing!",
-  "goCue": "Go!"
+  "goCue": "Go!",
+  "finalRound": "Final round!",
+  "resultOptimal": "Optimal! Solved in par"
 }

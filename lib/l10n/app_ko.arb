@@ -3935,5 +3935,11 @@
   "cloudRestoreDone": "항목 {count}개를 복원했어요.",
   "cloudRestoreEmpty": "아직 클라우드 백업이 없어요.",
   "resultBeatsPlayers": "전체 플레이어 중 약 {pct}%보다 좋은 성적을 거뒀어요",
-  "puzzleSortedPercent": "{pct}% 정렬 완료"
+  "puzzleSortedPercent": "{pct}% 정렬 완료",
+  "comboNice": "좋아요!",
+  "comboGreat": "잘했어요!",
+  "comboSuper": "대단해요!",
+  "goCue": "시작!",
+  "finalRound": "마지막 라운드!",
+  "resultOptimal": "완벽해요! 최소 횟수로 풀었어요"
 }

@@ -771,6 +771,21 @@ class _ChoiceTrainingScreenState<
             context,
           ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
         ),
+      if (!_practice &&
+          widget.showRoundProgress &&
+          run.roundCount > 2 &&
+          run.round == run.roundCount - 1 &&
+          !run.reviewing)
+        Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Text(
+            copy.finalRound,
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+              fontWeight: FontWeight.w900,
+              color: const Color(0xffea580c),
+            ),
+          ),
+        ),
       if (!_practice && widget.showRoundProgress) ...[
         const SizedBox(height: 6),
         Row(
@@ -922,23 +937,26 @@ class _ChoiceTrainingScreenState<
       const SizedBox(height: 18),
       // One tap to go again at the same level; the setup screen stays one
       // button away for changing it.
-      FilledButton.icon(
-        onPressed: storageLocked
-            ? null
-            : () {
-                if (_levelMode && _level < puzzleLevelCount) {
-                  _level++;
-                  _levelRecorded = false;
-                } else {
-                  _seed = _seed % SeededRandom.maxSeed + 1;
-                }
-                _start();
-              },
-        icon: const NudgeIcon(
-          kind: NudgeKind.turn,
-          child: Icon(Icons.replay_rounded),
+      // After a moment the main button glows once to invite another go.
+      InviteGlow(
+        child: FilledButton.icon(
+          onPressed: storageLocked
+              ? null
+              : () {
+                  if (_levelMode && _level < puzzleLevelCount) {
+                    _level++;
+                    _levelRecorded = false;
+                  } else {
+                    _seed = _seed % SeededRandom.maxSeed + 1;
+                  }
+                  _start();
+                },
+          icon: const NudgeIcon(
+            kind: NudgeKind.turn,
+            child: Icon(Icons.replay_rounded),
+          ),
+          label: Text(_levelMode ? copy.puzzleNextLevel : copy.resultPlayAgain),
         ),
-        label: Text(_levelMode ? copy.puzzleNextLevel : copy.resultPlayAgain),
       ),
       const SizedBox(height: 8),
       OutlinedButton(

@@ -480,8 +480,23 @@ class _CardMatchScreenState
         child: AnimatedSwitcher(
           duration: MediaQuery.disableAnimationsOf(context)
               ? Duration.zero
-              : const Duration(milliseconds: 140),
+              : const Duration(milliseconds: 280),
           layoutBuilder: (current, _) => current ?? const SizedBox.shrink(),
+          // The new face turns in from edge-on, like a card being flipped.
+          transitionBuilder: (child, animation) => AnimatedBuilder(
+            animation: animation,
+            child: child,
+            builder: (context, child) {
+              final t = Curves.easeOutBack.transform(animation.value);
+              return Transform(
+                alignment: Alignment.center,
+                transform: Matrix4.identity()
+                  ..setEntry(3, 2, .002)
+                  ..rotateY((1 - t) * 1.5708),
+                child: child,
+              );
+            },
+          ),
           child: Row(
             key: ValueKey((revealed, matched)),
             mainAxisSize: MainAxisSize.min,

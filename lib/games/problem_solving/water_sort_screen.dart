@@ -850,6 +850,27 @@ class _WaterSortScreenState
           tone: ScoreCardTone.tertiary,
           details: [
             Text(copy.waterResult(run.moves, run.puzzle.solution.length)),
+            if (run.board.solved && run.moves <= run.puzzle.solution.length)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.verified_rounded,
+                      color: Color(0xfff59e0b),
+                      size: 20,
+                    ),
+                    const SizedBox(width: 4),
+                    Flexible(
+                      child: Text(
+                        copy.resultOptimal,
+                        style: const TextStyle(fontWeight: FontWeight.w900),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
           ],
         ),
         ResultInsights(

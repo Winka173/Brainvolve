@@ -3935,5 +3935,11 @@
   "cloudRestoreDone": "Registros restaurados: {count}.",
   "cloudRestoreEmpty": "Aún no hay ninguna copia de seguridad en la nube.",
   "resultBeatsPlayers": "Superaste aproximadamente al {pct}% de los jugadores",
-  "puzzleSortedPercent": "{pct}% ordenado"
+  "puzzleSortedPercent": "{pct}% ordenado",
+  "comboNice": "¡Bien!",
+  "comboGreat": "¡Genial!",
+  "comboSuper": "¡Increíble!",
+  "goCue": "¡Ya!",
+  "finalRound": "¡Última ronda!",
+  "resultOptimal": "¡Perfecto! Lo resolviste en el número óptimo de movimientos"
 }

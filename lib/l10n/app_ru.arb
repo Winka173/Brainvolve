@@ -3935,5 +3935,11 @@
   "cloudRestoreDone": "Восстановлено записей: {count}.",
   "cloudRestoreEmpty": "В облаке пока нет резервной копии.",
   "resultBeatsPlayers": "Ваш результат лучше, чем примерно у {pct}% игроков",
-  "puzzleSortedPercent": "Отсортировано {pct}%"
+  "puzzleSortedPercent": "Отсортировано {pct}%",
+  "comboNice": "Здорово!",
+  "comboGreat": "Отлично!",
+  "comboSuper": "Потрясающе!",
+  "goCue": "Старт!",
+  "finalRound": "Последний раунд!",
+  "resultOptimal": "Оптимально! Решено за минимальное число ходов"
 }

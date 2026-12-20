@@ -3935,5 +3935,11 @@
   "cloudRestoreDone": "Herstelde items: {count}",
   "cloudRestoreEmpty": "Er is nog geen back-up in de cloud.",
   "resultBeatsPlayers": "Beter dan ongeveer {pct}% van de spelers",
-  "puzzleSortedPercent": "{pct}% gesorteerd"
+  "puzzleSortedPercent": "{pct}% gesorteerd",
+  "comboNice": "Goed zo!",
+  "comboGreat": "Geweldig!",
+  "comboSuper": "Fantastisch!",
+  "goCue": "Start!",
+  "finalRound": "Laatste ronde!",
+  "resultOptimal": "Perfect! Opgelost in par"
 }

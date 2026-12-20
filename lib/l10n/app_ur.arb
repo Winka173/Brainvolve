@@ -3933,5 +3933,11 @@
   "cloudRestoreDone": "بحال شدہ اندراجات کی تعداد {count} ہے۔",
   "cloudRestoreEmpty": "کلاؤڈ پر ابھی کوئی بیک اپ نہیں ہے۔",
   "resultBeatsPlayers": "تقریباً {pct}% کھلاڑیوں سے بہتر",
-  "puzzleSortedPercent": "{pct}% ترتیب دے دیا گیا"
+  "puzzleSortedPercent": "{pct}% ترتیب دے دیا گیا",
+  "comboNice": "خوب!",
+  "comboGreat": "بہت خوب!",
+  "comboSuper": "زبردست!",
+  "goCue": "شروع کریں!",
+  "finalRound": "آخری راؤنڈ!",
+  "resultOptimal": "بہترین! مقررہ چالوں میں حل کر لیا"
 }

@@ -3933,5 +3933,11 @@
   "cloudRestoreDone": "{count} tala ang naibalik.",
   "cloudRestoreEmpty": "Wala pang backup sa cloud.",
   "resultBeatsPlayers": "Mas mahusay ka kaysa sa humigit-kumulang {pct}% ng mga manlalaro",
-  "puzzleSortedPercent": "{pct}% ang naayos"
+  "puzzleSortedPercent": "{pct}% ang naayos",
+  "comboNice": "Ayos!",
+  "comboGreat": "Ang galing!",
+  "comboSuper": "Ang husay mo!",
+  "goCue": "Sige!",
+  "finalRound": "Huling round!",
+  "resultOptimal": "Perpekto! Nalutas nang sakto sa par"
 }

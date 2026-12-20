@@ -169,7 +169,38 @@ class ResultInsights extends StatelessWidget {
       children.add(
         Align(
           alignment: AlignmentDirectional.centerStart,
-          child: Text(text, style: theme.textTheme.bodySmall),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (pct >= 5)
+                TweenAnimationBuilder<double>(
+                  tween: Tween(begin: Motion.still(context) ? 1 : 0, end: 1),
+                  duration: const Duration(milliseconds: 500),
+                  curve: Curves.easeOutBack,
+                  builder: (context, t, child) => Transform.translate(
+                    offset: Offset(0, (diff > 0 ? 6 : -6) * (1 - t)),
+                    child: Opacity(opacity: t.clamp(0.0, 1.0), child: child),
+                  ),
+                  child: Icon(
+                    diff > 0
+                        ? Icons.arrow_upward_rounded
+                        : Icons.arrow_downward_rounded,
+                    size: 18,
+                    color: diff > 0
+                        ? const Color(0xff16a34a)
+                        : const Color(0xffdc2626),
+                  ),
+                ),
+              Flexible(
+                child: Text(
+                  text,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    fontWeight: pct >= 5 ? FontWeight.w700 : null,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       );
     }

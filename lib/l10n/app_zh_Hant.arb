@@ -3935,5 +3935,11 @@
   "cloudRestoreDone": "已還原 {count} 筆紀錄。",
   "cloudRestoreEmpty": "尚無雲端備份。",
   "resultBeatsPlayers": "表現優於約 {pct}% 的玩家",
-  "puzzleSortedPercent": "已排序 {pct}%"
+  "puzzleSortedPercent": "已排序 {pct}%",
+  "comboNice": "不錯！",
+  "comboGreat": "太棒了！",
+  "comboSuper": "太厲害了！",
+  "goCue": "開始！",
+  "finalRound": "最後一回合！",
+  "resultOptimal": "最佳解！剛好用標準步數解開了"
 }

@@ -3933,5 +3933,11 @@
   "cloudRestoreDone": "{count}টি এন্ট্রি পুনরুদ্ধার করা হয়েছে।",
   "cloudRestoreEmpty": "ক্লাউডে এখনও কোনো ব্যাকআপ নেই।",
   "resultBeatsPlayers": "প্রায় {pct}% খেলোয়াড়ের চেয়ে ভালো করেছেন",
-  "puzzleSortedPercent": "{pct}% সাজানো হয়েছে"
+  "puzzleSortedPercent": "{pct}% সাজানো হয়েছে",
+  "comboNice": "বেশ!",
+  "comboGreat": "দারুণ!",
+  "comboSuper": "অসাধারণ!",
+  "goCue": "শুরু!",
+  "finalRound": "শেষ রাউন্ড!",
+  "resultOptimal": "নিখুঁত! নির্ধারিত চালেই সমাধান করেছেন"
 }

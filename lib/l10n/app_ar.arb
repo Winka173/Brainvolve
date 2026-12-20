@@ -3933,5 +3933,11 @@
   "cloudRestoreDone": "عدد السجلات المستعادة: {count}.",
   "cloudRestoreEmpty": "لا توجد نسخة احتياطية سحابية بعد.",
   "resultBeatsPlayers": "أداؤك أفضل من أداء نحو {pct}% من اللاعبين",
-  "puzzleSortedPercent": "تم فرز {pct}%"
+  "puzzleSortedPercent": "تم فرز {pct}%",
+  "comboNice": "أحسنت!",
+  "comboGreat": "رائع!",
+  "comboSuper": "مذهل!",
+  "goCue": "ابدأ!",
+  "finalRound": "الجولة الأخيرة!",
+  "resultOptimal": "حل مثالي! أنجزته بالعدد المحدد من الحركات"
 }

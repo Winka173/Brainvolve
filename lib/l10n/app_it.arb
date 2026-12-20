@@ -3935,5 +3935,11 @@
   "cloudRestoreDone": "Voci ripristinate: {count}.",
   "cloudRestoreEmpty": "Ancora nessun backup nel cloud.",
   "resultBeatsPlayers": "Hai fatto meglio di circa il {pct}% dei giocatori",
-  "puzzleSortedPercent": "In ordine: {pct}%"
+  "puzzleSortedPercent": "In ordine: {pct}%",
+  "comboNice": "Bene!",
+  "comboGreat": "Ottimo!",
+  "comboSuper": "Fantastico!",
+  "goCue": "Via!",
+  "finalRound": "Ultimo round!",
+  "resultOptimal": "Perfetto! Risolto nel numero di mosse previsto"
 }

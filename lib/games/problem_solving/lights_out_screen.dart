@@ -110,22 +110,58 @@ List<Widget> _board(
                         onTap: input == null
                             ? null
                             : () => input(LightsOutRun.pressAction(i)),
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 180),
-                          margin: const EdgeInsets.all(4),
-                          decoration: BoxDecoration(
-                            color: run.lights[i]
-                                ? const Color(0xfffde047)
-                                : const Color(0xff334155),
-                            borderRadius: BorderRadius.circular(12),
-                            boxShadow: run.lights[i]
-                                ? const [
-                                    BoxShadow(
-                                      color: Color(0x99facc15),
-                                      blurRadius: 14,
+                        // Each flip pops the cell once; lit cells are
+                        // bulbs with a hot centre and a halo.
+                        child: TweenAnimationBuilder<double>(
+                          key: ValueKey((i, run.lights[i])),
+                          tween: Tween(
+                            begin: MediaQuery.disableAnimationsOf(context)
+                                ? 1
+                                : .82,
+                            end: 1,
+                          ),
+                          duration: const Duration(milliseconds: 320),
+                          curve: Curves.easeOutBack,
+                          builder: (context, scale, child) =>
+                              Transform.scale(scale: scale, child: child),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 180),
+                            margin: const EdgeInsets.all(4),
+                            decoration: BoxDecoration(
+                              gradient: run.lights[i]
+                                  ? const RadialGradient(
+                                      colors: [
+                                        Color(0xfffffbe0),
+                                        Color(0xfffde047),
+                                        Color(0xfff59e0b),
+                                      ],
+                                      stops: [0, .55, 1],
+                                    )
+                                  : const LinearGradient(
+                                      begin: Alignment.topCenter,
+                                      end: Alignment.bottomCenter,
+                                      colors: [
+                                        Color(0xff3b4a60),
+                                        Color(0xff253043),
+                                      ],
                                     ),
-                                  ]
-                                : null,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: run.lights[i]
+                                    ? const Color(0xfffff3b0)
+                                    : const Color(0xff4b5b73),
+                                width: 1.5,
+                              ),
+                              boxShadow: run.lights[i]
+                                  ? const [
+                                      BoxShadow(
+                                        color: Color(0xaafacc15),
+                                        blurRadius: 18,
+                                        spreadRadius: 1,
+                                      ),
+                                    ]
+                                  : null,
+                            ),
                           ),
                         ),
                       ),

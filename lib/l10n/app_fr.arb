@@ -3935,5 +3935,11 @@
   "cloudRestoreDone": "Entrées restaurées : {count}",
   "cloudRestoreEmpty": "Aucune sauvegarde dans le cloud pour le moment.",
   "resultBeatsPlayers": "Mieux qu’environ {pct} % des joueurs",
-  "puzzleSortedPercent": "Trié à {pct} %"
+  "puzzleSortedPercent": "Trié à {pct} %",
+  "comboNice": "Bien joué !",
+  "comboGreat": "Super !",
+  "comboSuper": "Incroyable !",
+  "goCue": "C’est parti !",
+  "finalRound": "Dernière manche !",
+  "resultOptimal": "Parfait ! Résolu en un minimum de coups"
 }

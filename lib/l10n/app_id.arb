@@ -3933,5 +3933,11 @@
   "cloudRestoreDone": "{count} entri berhasil dipulihkan.",
   "cloudRestoreEmpty": "Belum ada cadangan di cloud.",
   "resultBeatsPlayers": "Lebih baik dari sekitar {pct}% pemain",
-  "puzzleSortedPercent": "Sudah diurutkan {pct}%"
+  "puzzleSortedPercent": "Sudah diurutkan {pct}%",
+  "comboNice": "Bagus!",
+  "comboGreat": "Hebat!",
+  "comboSuper": "Luar biasa!",
+  "goCue": "Mulai!",
+  "finalRound": "Babak terakhir!",
+  "resultOptimal": "Optimal! Selesai sesuai par"
 }

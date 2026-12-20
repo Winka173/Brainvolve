@@ -3933,5 +3933,11 @@
   "cloudRestoreDone": "{count} kayıt geri yüklendi.",
   "cloudRestoreEmpty": "Henüz bulutta yedek yok.",
   "resultBeatsPlayers": "Oyuncuların yaklaşık %{pct} kadarından daha iyi",
-  "puzzleSortedPercent": "%{pct} sıralandı"
+  "puzzleSortedPercent": "%{pct} sıralandı",
+  "comboNice": "Güzel!",
+  "comboGreat": "Harika!",
+  "comboSuper": "İnanılmaz!",
+  "goCue": "Başla!",
+  "finalRound": "Son tur!",
+  "resultOptimal": "Kusursuz! Hedeflenen hamle sayısında çözdün"
 }

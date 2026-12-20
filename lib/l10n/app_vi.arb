@@ -4029,5 +4029,7 @@
   "comboNice": "Hay!",
   "comboGreat": "Tuyệt!",
   "comboSuper": "Siêu đỉnh!",
-  "goCue": "Bắt đầu!"
+  "goCue": "Bắt đầu!",
+  "finalRound": "Vòng cuối!",
+  "resultOptimal": "Tối ưu! Đạt đúng số nước chuẩn"
 }
