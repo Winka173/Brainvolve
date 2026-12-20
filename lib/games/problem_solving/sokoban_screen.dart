@@ -207,14 +207,36 @@ class _Square extends StatelessWidget {
     final wall = level.walls.contains(cell);
     final goal = level.goals.contains(cell);
     final box = run.boxes.contains(cell);
+    // Materials: brick walls, tiled floor, wooden crates; a crate on a
+    // goal turns gold and glows.
     return Container(
       width: 40,
       height: 40,
       margin: const EdgeInsets.all(.5),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: wall ? colors.onSurfaceVariant : colors.surfaceContainerLow,
-        border: goal ? Border.all(color: colors.tertiary, width: 3) : null,
+        gradient: wall
+            ? const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xffb45f3c), Color(0xff7c3a22)],
+              )
+            : LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  colors.surfaceContainerLow,
+                  colors.surfaceContainerHigh,
+                ],
+              ),
+        border: goal
+            ? Border.all(color: colors.tertiary, width: 3)
+            : wall
+            ? const Border(
+                top: BorderSide(color: Color(0xffd9a07f), width: 1.5),
+                bottom: BorderSide(color: Color(0xff5a2614), width: 2),
+              )
+            : null,
       ),
       child: box
           ? Container(
@@ -222,18 +244,58 @@ class _Square extends StatelessWidget {
               height: 30,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: goal ? colors.primary : colors.secondaryContainer,
-                border: Border.all(color: colors.outline),
-                borderRadius: BorderRadius.circular(4),
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: goal
+                      ? const [Color(0xffffe066), Color(0xfff59e0b)]
+                      : const [Color(0xffe8b87a), Color(0xffb07a3c)],
+                ),
+                border: Border.all(
+                  color: goal
+                      ? const Color(0xffb45309)
+                      : const Color(0xff7a4f1d),
+                  width: 1.5,
+                ),
+                borderRadius: BorderRadius.circular(5),
+                boxShadow: [
+                  BoxShadow(
+                    color: goal
+                        ? const Color(0x99f59e0b)
+                        : const Color(0x40000000),
+                    blurRadius: goal ? 10 : 3,
+                    offset: Offset(0, goal ? 0 : 2),
+                  ),
+                ],
               ),
               child: Icon(
-                goal ? Icons.check : Icons.inventory_2_outlined,
+                goal ? Icons.check_rounded : Icons.inventory_2_outlined,
                 size: 18,
-                color: goal ? colors.onPrimary : colors.onSecondaryContainer,
+                color: goal ? const Color(0xff5c3a00) : const Color(0xff4a2e0c),
               ),
             )
           : cell == run.player
-          ? Icon(Icons.person, color: colors.primary, size: 28)
+          ? Container(
+              width: 30,
+              height: 30,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  center: const Alignment(-.3, -.4),
+                  colors: [
+                    Color.lerp(colors.primary, Colors.white, .4)!,
+                    colors.primary,
+                  ],
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: colors.primary.withValues(alpha: .4),
+                    blurRadius: 6,
+                  ),
+                ],
+              ),
+              child: Icon(Icons.person, color: colors.onPrimary, size: 20),
+            )
           : null,
     );
   }
