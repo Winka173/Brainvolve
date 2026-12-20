@@ -261,14 +261,33 @@ class _PathPainter extends CustomPainter {
       for (final c in path.skip(1)) {
         line.lineTo(centre(c).dx, centre(c).dy);
       }
+      final colour = _pairColours[(pair - 1) % _pairColours.length];
+      // A glowing tube: soft halo, the wire itself, then a bright core.
       canvas.drawPath(
         line,
         Paint()
-          ..color = _pairColours[(pair - 1) % _pairColours.length].withValues(
-            alpha: .75,
-          )
+          ..color = colour.withValues(alpha: .35)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = cell * .5
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
+      );
+      canvas.drawPath(
+        line,
+        Paint()
+          ..color = colour.withValues(alpha: .9)
           ..style = PaintingStyle.stroke
           ..strokeWidth = cell * .32
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round,
+      );
+      canvas.drawPath(
+        line,
+        Paint()
+          ..color = Colors.white.withValues(alpha: .45)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = cell * .08
           ..strokeCap = StrokeCap.round
           ..strokeJoin = StrokeJoin.round,
       );

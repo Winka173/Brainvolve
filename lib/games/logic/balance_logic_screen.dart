@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
@@ -174,9 +176,20 @@ class _BalanceCard extends StatelessWidget {
                       Expanded(child: _pan(right)),
                     ],
                   ),
-                  CustomPaint(
-                    size: const Size(double.infinity, 32),
-                    painter: _Beam(colors.outline),
+                  // The beam sways once and settles level, like a real scale.
+                  TweenAnimationBuilder<double>(
+                    tween: Tween(
+                      begin: MediaQuery.disableAnimationsOf(context) ? 1 : 0,
+                      end: 1,
+                    ),
+                    duration: const Duration(milliseconds: 700),
+                    builder: (context, t, _) => CustomPaint(
+                      size: const Size(double.infinity, 32),
+                      painter: _Beam(
+                        colors.outline,
+                        sway: .12 * math.sin(t * math.pi * 3) * (1 - t),
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -242,39 +255,85 @@ class _MassTile extends StatelessWidget {
 }
 
 class _Beam extends CustomPainter {
-  const _Beam(this.color);
+  const _Beam(this.color, {this.sway = 0});
 
   final Color color;
+
+  /// Beam tilt in radians (positive tips the right pan down).
+  final double sway;
+
+  static const _brass = [
+    Color(0xfffde68a),
+    Color(0xffd4a017),
+    Color(0xff9a6b00),
+  ];
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = size.width / 2;
-    final left = size.width * .22;
-    final right = size.width * .78;
-    final ink = Paint()
-      ..color = color
-      ..strokeWidth = 1.6
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round
-      ..style = PaintingStyle.stroke;
-    final arms = Path()
-      ..moveTo(left - 19, 3)
-      ..lineTo(left + 19, 3)
-      ..moveTo(right - 19, 3)
-      ..lineTo(right + 19, 3)
-      ..moveTo(left, 3)
-      ..lineTo(left, 11)
-      ..lineTo(right, 11)
-      ..lineTo(right, 3)
-      ..moveTo(center, 11)
-      ..lineTo(center - 9, 28)
-      ..lineTo(center + 9, 28)
+    final half = size.width * .28;
+    // Fulcrum: a solid brass wedge.
+    final stand = Path()
+      ..moveTo(center, 9)
+      ..lineTo(center - 11, 30)
+      ..lineTo(center + 11, 30)
       ..close();
-    canvas.drawPath(arms, ink);
+    canvas.drawPath(
+      stand,
+      Paint()
+        ..shader = const LinearGradient(
+          colors: _brass,
+        ).createShader(Rect.fromLTWH(center - 11, 9, 22, 21)),
+    );
+    canvas.save();
+    canvas.translate(center, 9);
+    canvas.rotate(sway);
+    // Beam: a rounded brass bar with a highlight.
+    final bar = RRect.fromRectAndRadius(
+      Rect.fromLTWH(-half, -3, half * 2, 6),
+      const Radius.circular(3),
+    );
+    canvas.drawRRect(
+      bar,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: _brass,
+        ).createShader(bar.outerRect),
+    );
+    canvas.drawCircle(Offset.zero, 4, Paint()..color = const Color(0xff7a5200));
+    // Pans hang level from each end.
+    for (final x in [-half, half]) {
+      canvas.save();
+      canvas.translate(x, 0);
+      canvas.rotate(-sway);
+      final strings = Paint()
+        ..color = color
+        ..strokeWidth = 1.2;
+      canvas.drawLine(Offset.zero, const Offset(-14, -6), strings);
+      canvas.drawLine(Offset.zero, const Offset(14, -6), strings);
+      final pan = Path()
+        ..moveTo(-20, -7)
+        ..quadraticBezierTo(0, -1, 20, -7)
+        ..lineTo(18, -9)
+        ..lineTo(-18, -9)
+        ..close();
+      canvas.drawPath(
+        pan,
+        Paint()
+          ..shader = const LinearGradient(
+            colors: _brass,
+          ).createShader(const Rect.fromLTWH(-20, -9, 40, 8)),
+      );
+      canvas.restore();
+    }
+    canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_Beam oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(_Beam oldDelegate) =>
+      oldDelegate.color != color || oldDelegate.sway != sway;
 }
 
 String _symbol(int index) => String.fromCharCode(65 + index);

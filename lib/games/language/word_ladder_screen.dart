@@ -77,15 +77,22 @@ List<Widget> _board(
         color: target ? scheme.tertiaryContainer : scheme.primaryContainer,
         borderRadius: BorderRadius.circular(12),
       ),
-      child: Text(
-        word.toUpperCase(),
-        textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-          fontWeight: FontWeight.w800,
-          letterSpacing: 4,
-          color: target
-              ? scheme.onTertiaryContainer
-              : scheme.onPrimaryContainer,
+      // Departure-board letters: each flips down in turn.
+      child: Semantics(
+        label: word.toUpperCase(),
+        excludeSemantics: true,
+        child: Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 4,
+          children: [
+            for (final (i, letter) in word.toUpperCase().characters.indexed)
+              _Flap(
+                letter: letter,
+                index: i,
+                still: Motion.still(context) || target,
+                face: target ? scheme.tertiary : const Color(0xff1f2937),
+              ),
+          ],
         ),
       ),
     );
@@ -143,4 +150,76 @@ List<Widget> _board(
         ),
     ],
   ];
+}
+
+/// One split-flap letter: a dark card with a hinge line that flips down
+/// into place once, a little after the letter before it.
+class _Flap extends StatelessWidget {
+  const _Flap({
+    required this.letter,
+    required this.index,
+    required this.still,
+    required this.face,
+  });
+
+  final String letter;
+  final int index;
+  final bool still;
+  final Color face;
+
+  @override
+  Widget build(BuildContext context) {
+    final card = Container(
+      width: 30,
+      height: 38,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(6),
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color.lerp(face, Colors.white, .12)!, face],
+          stops: const [.5, .5],
+        ),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x40000000),
+            blurRadius: 3,
+            offset: Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Text(
+            letter,
+            style: const TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.w900,
+              fontSize: 20,
+            ),
+          ),
+          Container(height: 1, color: Colors.black.withValues(alpha: .45)),
+        ],
+      ),
+    );
+    if (still) return card;
+    final delay = 60 * index;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: Duration(milliseconds: 280 + delay),
+      builder: (context, t, child) {
+        final local = ((t * (280 + delay) - delay) / 280).clamp(0.0, 1.0);
+        return Transform(
+          alignment: Alignment.topCenter,
+          transform: Matrix4.identity()
+            ..setEntry(3, 2, .004)
+            ..rotateX((1 - Curves.easeOutBack.transform(local)) * -1.4),
+          child: child,
+        );
+      },
+      child: card,
+    );
+  }
 }

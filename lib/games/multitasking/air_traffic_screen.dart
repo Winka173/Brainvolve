@@ -184,12 +184,30 @@ class _AirPainter extends CustomPainter {
     final unit = size.width / space.size;
     Offset centre((int, int) cell) =>
         Offset((cell.$2 + .5) * unit, (cell.$1 + .5) * unit);
+    // Radar scope: a deep panel, faint grid and range rings.
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(14)),
+      Paint()
+        ..shader = RadialGradient(
+          colors: [
+            Color.lerp(colors.primaryContainer, colors.surface, .3)!,
+            colors.surfaceContainerHigh,
+          ],
+        ).createShader(Offset.zero & size),
+    );
     final grid = Paint()
-      ..color = colors.outlineVariant
+      ..color = colors.outlineVariant.withValues(alpha: .6)
       ..style = PaintingStyle.stroke;
     for (var i = 0; i <= space.size; i++) {
       canvas.drawLine(Offset(i * unit, 0), Offset(i * unit, size.height), grid);
       canvas.drawLine(Offset(0, i * unit), Offset(size.width, i * unit), grid);
+    }
+    final rings = Paint()
+      ..color = colors.primary.withValues(alpha: .12)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5;
+    for (var r = 1; r <= 3; r++) {
+      canvas.drawCircle(size.center(Offset.zero), size.width * r / 6.5, rings);
     }
     final conflict = run.conflict;
     if (conflict != null) {
@@ -197,6 +215,14 @@ class _AirPainter extends CustomPainter {
         centre(conflict.cell),
         unit * .45,
         Paint()..color = colors.errorContainer,
+      );
+      canvas.drawCircle(
+        centre(conflict.cell),
+        unit * .55,
+        Paint()
+          ..color = colors.error
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.5,
       );
     }
     final palette = [
@@ -208,10 +234,24 @@ class _AirPainter extends CustomPainter {
     ];
     for (final (i, plane) in space.planes.indexed) {
       final path = plane.path(space.size);
-      final paint = Paint()
-        ..color = palette[i % palette.length].withValues(alpha: .6)
-        ..strokeWidth = 4;
-      canvas.drawLine(centre(path.first), centre(path.last), paint);
+      final colour = palette[i % palette.length];
+      // The planned route is dashed; flown distance is a fading contrail.
+      final from = centre(path.first), to = centre(path.last);
+      final route = Paint()
+        ..color = colour.withValues(alpha: .45)
+        ..strokeWidth = 3
+        ..strokeCap = StrokeCap.round;
+      final length = (to - from).distance;
+      if (length > 0) {
+        final dir = (to - from) / length;
+        for (var d = 0.0; d < length; d += 12) {
+          canvas.drawLine(
+            from + dir * d,
+            from + dir * (d + 6).clamp(0, length),
+            route,
+          );
+        }
+      }
       final text = TextPainter(
         text: TextSpan(
           text: '${planeName(i)}${run.holds[i] > 0 ? '+${run.holds[i]}' : ''}',
@@ -225,11 +265,30 @@ class _AirPainter extends CustomPainter {
       )..layout();
       final at = tick == null ? path.first : space.at(i, tick!, run.holds);
       if (at == null) continue;
+      final here = centre(at);
+      if (here != from) {
+        canvas.drawLine(
+          from,
+          here,
+          Paint()
+            ..shader = LinearGradient(
+              colors: [
+                colour.withValues(alpha: 0),
+                colour.withValues(alpha: .7),
+              ],
+            ).createShader(Rect.fromPoints(from, here))
+            ..strokeWidth = 5
+            ..strokeCap = StrokeCap.round,
+        );
+      }
       canvas.drawCircle(
-        centre(at),
-        unit * .38,
-        Paint()..color = palette[i % palette.length],
+        here,
+        unit * .5,
+        Paint()
+          ..color = colour.withValues(alpha: .35)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
       );
+      canvas.drawCircle(here, unit * .38, Paint()..color = colour);
       text.paint(canvas, centre(at) - Offset(text.width / 2, text.height / 2));
     }
   }
