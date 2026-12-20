@@ -162,13 +162,23 @@ class _DotPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    // Glossy marbles; no motion, since the dots are only shown briefly and
+    // every millisecond of viewing time counts.
     final step = size.width / 20;
-    final paint = Paint()..color = colour;
+    final r = step * .35;
+    final light = Color.lerp(colour, Colors.white, .55)!;
+    final shade = Paint()..color = Colors.black.withValues(alpha: .12);
     for (final c in cells) {
+      final centre = Offset((c % 20 + .5) * step, (c ~/ 20 + .5) * step);
+      canvas.drawCircle(centre + Offset(0, r * .25), r, shade);
       canvas.drawCircle(
-        Offset((c % 20 + .5) * step, (c ~/ 20 + .5) * step),
-        step * .35,
-        paint,
+        centre,
+        r,
+        Paint()
+          ..shader = RadialGradient(
+            center: const Alignment(-.4, -.4),
+            colors: [light, colour],
+          ).createShader(Rect.fromCircle(center: centre, radius: r)),
       );
     }
   }

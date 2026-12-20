@@ -179,6 +179,7 @@ Widget _option(
         fit: StackFit.expand,
         children: [
           _Glyph(mask: mask, color: ink),
+          if (right) const Positioned.fill(child: _Reticle()),
           if (right || wrong)
             Positioned(
               top: 0,
@@ -242,4 +243,52 @@ class _GlyphPainter extends CustomPainter {
   @override
   bool shouldRepaint(_GlyphPainter oldDelegate) =>
       oldDelegate.mask != mask || oldDelegate.color != color;
+}
+
+/// A targeting ring that closes in on the found tile, once.
+class _Reticle extends StatelessWidget {
+  const _Reticle();
+
+  @override
+  Widget build(BuildContext context) {
+    final colour = Theme.of(context).colorScheme.primary;
+    return IgnorePointer(
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(
+          begin: MediaQuery.disableAnimationsOf(context) ? 1 : 0,
+          end: 1,
+        ),
+        duration: const Duration(milliseconds: 420),
+        curve: Curves.easeOutCubic,
+        builder: (context, t, _) =>
+            CustomPaint(painter: _ReticlePainter(t, colour)),
+      ),
+    );
+  }
+}
+
+class _ReticlePainter extends CustomPainter {
+  const _ReticlePainter(this.t, this.colour);
+
+  final double t;
+  final Color colour;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final r = size.shortestSide * (.95 - .5 * t);
+    final paint = Paint()
+      ..color = colour.withValues(alpha: .35 + .5 * t)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.2;
+    canvas.drawCircle(c, r, paint);
+    for (var i = 0; i < 4; i++) {
+      final a = i * 1.5708;
+      final dir = Offset(math.cos(a), math.sin(a));
+      canvas.drawLine(c + dir * (r - 4), c + dir * (r + 5), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_ReticlePainter old) => old.t != t;
 }
