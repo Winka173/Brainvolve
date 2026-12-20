@@ -86,7 +86,8 @@ class CreditsScreen extends StatelessWidget {
       source: 'github.com/google/fonts',
     ),
     (
-      what: 'Noto Sans Thai, Arabic, Devanagari, Bengali, JP, KR and TC (subsets)',
+      what:
+          'Noto Sans Thai, Arabic, Devanagari, Bengali, JP, KR and TC (subsets)',
       author: 'The Noto Project Authors',
       licence: 'SIL Open Font License 1.1',
       source: 'github.com/google/fonts',

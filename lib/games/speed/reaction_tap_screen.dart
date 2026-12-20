@@ -480,11 +480,13 @@ class _ReactionTapScreenState
                         _Stage.setup => _setup(copy),
                         _Stage.ready => _ready(copy),
                         _Stage.trial => BoardSkin(
+                          feel: true,
                           skill: GameSkillScope.maybeOf(context),
                           child: _target(copy),
                         ),
                         _Stage.saving => const SizedBox.shrink(),
                         _Stage.feedback => BoardSkin(
+                          feel: true,
                           skill: GameSkillScope.maybeOf(context),
                           child: _response(copy),
                         ),

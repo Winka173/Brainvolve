@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../core/audio/feedback_audio.dart';
+import '../../l10n/generated/app_localizations.dart';
 import '../../core/design/motion.dart';
 
 /// One-shot effects drawn where the player touched the board. Each plays
@@ -626,4 +628,113 @@ class _EndPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_EndPainter old) => old.t != t;
+}
+
+/// The answer effects of the shared choice screens (touch bursts, cracks,
+/// combo meter, milestone words) for custom game screens that grade on
+/// their own: it listens to [FeedbackAudio.outcome] while mounted.
+class FeelLayer extends StatefulWidget {
+  const FeelLayer({required this.child, required this.color, super.key});
+
+  final Widget child;
+  final Color color;
+
+  @override
+  State<FeelLayer> createState() => _FeelLayerState();
+}
+
+class _FeelLayerState extends State<FeelLayer> {
+  static final _stack = <_FeelLayerState>[];
+  Offset? _tap;
+  final _bursts = <Widget>[];
+  var _id = 0;
+  var _combo = 0;
+  var _broken = 0;
+  String? _word;
+
+  @override
+  void initState() {
+    super.initState();
+    _stack.add(this);
+    FeedbackAudio.onOutcome = _route;
+  }
+
+  static void _route(bool correct) {
+    if (_stack.isNotEmpty) _stack.last._react(correct);
+  }
+
+  @override
+  void dispose() {
+    _stack.remove(this);
+    if (_stack.isEmpty) FeedbackAudio.onOutcome = null;
+    super.dispose();
+  }
+
+  void _react(bool correct) {
+    if (!mounted) return;
+    _broken = correct ? 0 : _combo;
+    _combo = correct ? _combo + 1 : 0;
+    if (!Motion.celebrate(context)) return;
+    final box = context.findRenderObject() as RenderBox?;
+    final origin = _tap ?? box?.size.center(Offset.zero) ?? Offset.zero;
+    final copy = AppLocalizations.of(context);
+    setState(() {
+      if (_bursts.length > 5) _bursts.removeAt(0);
+      _bursts.add(
+        Positioned.fill(
+          key: ValueKey(_id++),
+          child: TouchBurst(
+            origin: origin,
+            color: widget.color,
+            correct: correct,
+            strength: math.min(1 + _combo / 4, 3),
+          ),
+        ),
+      );
+      _word = correct && _combo >= 5 && _combo % 5 == 0
+          ? (_combo >= 15
+                ? copy.comboSuper
+                : _combo >= 10
+                ? copy.comboGreat
+                : copy.comboNice)
+          : null;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => Listener(
+    onPointerDown: (event) => _tap = event.localPosition,
+    child: Stack(
+      clipBehavior: Clip.none,
+      children: [
+        widget.child,
+        ..._bursts,
+        if (_word case final word?)
+          Positioned(
+            top: 40,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: MilestoneWord(
+                key: ValueKey(_combo),
+                word: word,
+                color: widget.color,
+              ),
+            ),
+          ),
+        if (Motion.celebrate(context) && (_combo >= 2 || _broken >= 3))
+          Positioned(
+            top: -12,
+            right: 4,
+            child: IgnorePointer(
+              child: ComboMeter(
+                combo: _combo,
+                broken: _broken,
+                color: widget.color,
+              ),
+            ),
+          ),
+      ],
+    ),
+  );
 }

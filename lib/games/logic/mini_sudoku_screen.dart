@@ -302,6 +302,7 @@ class _MiniSudokuScreenState
                       _Stage.setup => _options(copy, locked),
                       _Stage.playing => [
                         BoardSkin(
+                          feel: true,
                           skill: GameSkillScope.maybeOf(context),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,

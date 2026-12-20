@@ -421,6 +421,7 @@ class _DualTaskScreenState
                     switch (_stage) {
                       _Stage.setup => _setup(copy),
                       _Stage.active => BoardSkin(
+                        feel: true,
                         skill: GameSkillScope.maybeOf(context),
                         child: _active(copy),
                       ),

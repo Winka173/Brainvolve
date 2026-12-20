@@ -32,8 +32,14 @@ class FeedbackAudio extends InheritedWidget {
     }
   }
 
-  static void outcome(BuildContext context, {required bool correct}) =>
-      play(context, correct ? FeedbackCue.correct : FeedbackCue.review);
+  /// Listener for graded answers (the board effects layer of the custom
+  /// game screens). Called whether or not sound is on.
+  static void Function(bool correct)? onOutcome;
+
+  static void outcome(BuildContext context, {required bool correct}) {
+    onOutcome?.call(correct);
+    play(context, correct ? FeedbackCue.correct : FeedbackCue.review);
+  }
 
   static void silenceEnabledGame(BuildContext context) {
     if (context.getInheritedWidgetOfExactType<FeedbackAudio>()?.enabled ==

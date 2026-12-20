@@ -497,10 +497,12 @@ class _ColorConflictScreenState
                       switch (_stage) {
                         _Stage.setup => _setup(copy),
                         _Stage.example => BoardSkin(
+                          feel: true,
                           skill: GameSkillScope.maybeOf(context),
                           child: _board(copy, example: true),
                         ),
                         _Stage.prompt => BoardSkin(
+                          feel: true,
                           skill: GameSkillScope.maybeOf(context),
                           child: _board(copy, example: false),
                         ),

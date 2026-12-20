@@ -485,6 +485,7 @@ class _QuickAdditionScreenState
                       switch (_stage) {
                         _Stage.setup => _setup(copy),
                         _Stage.question => BoardSkin(
+                          feel: true,
                           skill: GameSkillScope.maybeOf(context),
                           child: _question(copy),
                         ),

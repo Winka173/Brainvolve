@@ -766,8 +766,9 @@ final class MemorySqlStore
         if (AppStateBackup.shareable(row.read<String>('key')))
           row.read<String>('key'): row.read<String>('value'),
     };
-    // Always present (possibly empty), so every new backup is v19.
-    return AppStateBackup(entries);
+    // Like the other documents, the format only rises to v19 when there is
+    // something to carry.
+    return entries.isEmpty ? null : AppStateBackup(entries);
   }
 
   /// Replace drops this device's shareable rows first; merge keeps local

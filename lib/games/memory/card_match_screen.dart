@@ -278,6 +278,7 @@ class _CardMatchScreenState
                       _CardStage.setup => _options(copy, locked),
                       _CardStage.board => [
                         BoardSkin(
+                          feel: true,
                           skill: GameSkillScope.maybeOf(context),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,

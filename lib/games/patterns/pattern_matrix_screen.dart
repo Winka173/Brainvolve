@@ -317,6 +317,7 @@ class _PatternMatrixScreenState
                     switch (_stage) {
                       _Stage.setup => _setup(copy, locked),
                       _Stage.puzzle => BoardSkin(
+                        feel: true,
                         skill: GameSkillScope.maybeOf(context),
                         child: _puzzle(copy, locked),
                       ),

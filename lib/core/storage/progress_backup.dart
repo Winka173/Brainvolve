@@ -1771,7 +1771,12 @@ final class ProgressBackup {
   }
 
   static const format = 'cognivia-progress';
-  static const latestVersion = appStateVersion;
+  /// The version of a plain export (no app-state document).
+  static const latestVersion = expandedCatalogVersion;
+
+  /// The newest version this build reads and writes; exports carrying the
+  /// app-state document use it.
+  static const supportedVersion = appStateVersion;
   static const appStateVersion = 19;
   static const expandedCatalogVersion = 18;
   static const dualTimeVersion = 17;
@@ -2526,7 +2531,7 @@ final class ProgressBackup {
     if (envelope['format'] != format ||
         version is! int ||
         version < 1 ||
-        version > latestVersion ||
+        version > supportedVersion ||
         payload is! String) {
       throw const FormatException('Unsupported backup format.');
     }
@@ -4131,7 +4136,7 @@ final class ProgressBackupSet {
       throw const FormatException('Backup parts are missing.');
     }
     if (version! < ProgressBackup.scopedVersion ||
-        version > ProgressBackup.latestVersion) {
+        version > ProgressBackup.supportedVersion) {
       throw const FormatException('Unsupported backup format.');
     }
     final ordered = [for (var i = 0; i < count!; i++) parts[i]!];

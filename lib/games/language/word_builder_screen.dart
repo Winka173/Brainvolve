@@ -462,10 +462,12 @@ class _WordBuilderScreenState
                       switch (_stage) {
                         _Stage.setup => _setup(copy),
                         _Stage.tray => BoardSkin(
+                          feel: true,
                           skill: GameSkillScope.maybeOf(context),
                           child: _tray(copy),
                         ),
                         _Stage.review => BoardSkin(
+                          feel: true,
                           skill: GameSkillScope.maybeOf(context),
                           child: _review(copy),
                         ),

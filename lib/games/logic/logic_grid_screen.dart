@@ -420,6 +420,7 @@ class _LogicGridScreenState
                         KeyedSubtree(
                           key: ValueKey(_teaching ? _practiceStep : 2),
                           child: BoardSkin(
+                            feel: true,
                             skill: GameSkillScope.maybeOf(context),
                             child: _board(
                               copy,

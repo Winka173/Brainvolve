@@ -310,6 +310,7 @@ class _MemoryGridScreenState
         _feedback = feedback;
         _phase = _Phase.feedback;
       });
+      FeedbackAudio.onOutcome?.call(feedback.points == 100);
       FeedbackAudio.play(context, cue);
       return;
     }
@@ -330,6 +331,7 @@ class _MemoryGridScreenState
         _feedback = feedback;
         _phase = _Phase.feedback;
       });
+      FeedbackAudio.onOutcome?.call(feedback.points == 100);
       if (_appInForeground && !_paused) FeedbackAudio.play(context, cue);
       if (saved.isComplete && saved.selfPaced) {
         unawaited(_refreshRecommendation());
@@ -414,6 +416,7 @@ class _MemoryGridScreenState
                             _Phase.preview ||
                             _Phase.recall ||
                             _Phase.feedback => BoardSkin(
+                              feel: true,
                               skill: GameSkillScope.maybeOf(context),
                               child: _round(copy),
                             ),

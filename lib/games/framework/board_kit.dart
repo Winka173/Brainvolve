@@ -10,6 +10,7 @@ import '../../core/audio/feedback_audio.dart';
 import '../../core/design/motion.dart';
 import '../../core/design/skill_palette.dart';
 import 'game_definition.dart';
+import 'play_effects.dart';
 
 /// The "candy" skin every shared game board wears. It works by theme, so the
 /// ~130 boards built from Material buttons and chips change without being
@@ -27,12 +28,16 @@ class BoardSkin extends StatelessWidget {
     required this.child,
     this.skill,
     this.tray = true,
+    this.feel = false,
     super.key,
   });
 
   final Widget child;
   final SkillAxis? skill;
   final bool tray;
+
+  /// Adds answer effects driven by FeedbackAudio.outcome (custom screens).
+  final bool feel;
 
   /// True below a [BoardSkin]; headings use it to switch to prompt cards.
   static BoardSkinData? of(BuildContext context) =>
@@ -126,6 +131,7 @@ class BoardSkin extends StatelessWidget {
       ),
       child: _BoardScope(data: data, child: child),
     );
+    if (feel) content = FeelLayer(color: c.glow, child: content);
     if (tray) {
       content = BoardTray(colors: c, dark: dark, skill: axis, child: content);
     }
