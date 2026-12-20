@@ -92,4 +92,38 @@ void main() {
     final off = style.foregroundColor!.resolve({WidgetState.disabled})!;
     expect(off.a, lessThan(on.a * .5));
   });
+
+  testWidgets('picked/right tiles keep readable text in every skill colour', (
+    tester,
+  ) async {
+    for (final brightness in Brightness.values) {
+      for (final skill in SkillAxis.values) {
+        late ColorScheme scheme;
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeData(brightness: brightness),
+            home: BoardSkin(
+              skill: skill,
+              child: Builder(
+                builder: (context) {
+                  scheme = Theme.of(context).colorScheme;
+                  return const SizedBox();
+                },
+              ),
+            ),
+          ),
+        );
+        expect(
+          _contrast(scheme.onPrimaryContainer, scheme.primaryContainer),
+          greaterThan(4.5),
+          reason: '$skill $brightness',
+        );
+        expect(
+          _contrast(scheme.onErrorContainer, scheme.errorContainer),
+          greaterThan(4.5),
+          reason: '$skill $brightness error',
+        );
+      }
+    }
+  });
 }

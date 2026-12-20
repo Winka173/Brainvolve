@@ -100,8 +100,19 @@ class BoardSkin extends StatelessWidget {
           CandyGloss(states: states, edge: c.deep, strong: true, child: child),
       foregroundBuilder: _sink,
     );
+    // Inside a board, the "picked / right" container is a clear skill
+    // colour rather than a pale lavender that blends into neutral tiles.
+    final scheme = base.colorScheme.copyWith(
+      primaryContainer: dark
+          ? Color.lerp(c.deep, c.glow, .28)
+          : Color.lerp(c.glow, Colors.white, .55),
+      onPrimaryContainer: dark ? Colors.white : c.deep,
+      errorContainer: dark ? const Color(0xff7f1d1d) : const Color(0xfffecaca),
+      onErrorContainer: dark ? Colors.white : const Color(0xff7f1d1d),
+    );
     Widget content = Theme(
       data: base.copyWith(
+        colorScheme: scheme,
         outlinedButtonTheme: OutlinedButtonThemeData(style: outlined),
         filledButtonTheme: FilledButtonThemeData(style: filled),
         chipTheme: base.chipTheme.copyWith(
