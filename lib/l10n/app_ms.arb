@@ -3695,7 +3695,9 @@
   "tileMergePlay": "Gelongsor dan gabungkan jubin bernilai sama untuk mencapai sasaran",
   "quickChoiceRight": "Betul!",
   "quickChoiceWrong": "Kurang tepat. Jawapan betul sudah ditandakan.",
+  "dotEstimateTitle": "Anggaran Titik",
   "dotEstimateIntro": "Sekumpulan titik muncul seketika. Tanpa mengira satu demi satu, pilih nombor yang paling hampir dengan bilangan titik tadi.",
+  "dotEstimateResult": "Anggaran Titik selesai",
   "dotEstimateScope": "{rounds} kumpulan dengan {least} hingga {most} titik, dipaparkan selama {seconds} s",
   "dotEstimatePrompt": "Berapa titik yang anda nampak tadi?",
   "dotEstimateShown": "{count} titik pada skrin",
@@ -3942,5 +3944,6 @@
   "resultOptimal": "Optimum! Selesai mengikut par",
   "fastCue": "Pantas!",
   "levelUnlocked": "Tahap {n} dibuka",
-  "levelMilestone": "Sasaran tercapai!"
+  "levelMilestone": "Sasaran tercapai!",
+  "puzzleProgressPercent": "Kemajuan {pct}%"
 }

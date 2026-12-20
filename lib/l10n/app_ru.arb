@@ -3944,5 +3944,6 @@
   "resultOptimal": "Оптимально! Решено за минимальное число ходов",
   "fastCue": "Быстрее!",
   "levelUnlocked": "Уровень {n} открыт",
-  "levelMilestone": "Новый рубеж взят!"
+  "levelMilestone": "Новый рубеж взят!",
+  "puzzleProgressPercent": "Прогресс {pct}%"
 }

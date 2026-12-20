@@ -3695,7 +3695,9 @@
   "tileMergePlay": "Geser dan gabungkan ubin bernilai sama untuk mencapai target",
   "quickChoiceRight": "Benar!",
   "quickChoiceWrong": "Kurang tepat. Jawaban yang benar sudah ditandai.",
+  "dotEstimateTitle": "Tebak Titik",
   "dotEstimateIntro": "Sekumpulan titik muncul sekilas. Tanpa menghitung satu per satu, pilih angka yang paling mendekati jumlah titik tadi.",
+  "dotEstimateResult": "Tebak Titik selesai",
   "dotEstimateScope": "{rounds} kelompok, masing-masing berisi {least}–{most} titik dan tampil selama {seconds} detik",
   "dotEstimatePrompt": "Ada berapa titik tadi?",
   "dotEstimateShown": "{count} titik di layar",
@@ -3942,5 +3944,6 @@
   "resultOptimal": "Optimal! Selesai sesuai par",
   "fastCue": "Cepat!",
   "levelUnlocked": "Level {n} terbuka",
-  "levelMilestone": "Target tercapai!"
+  "levelMilestone": "Target tercapai!",
+  "puzzleProgressPercent": "Kemajuan {pct}%"
 }

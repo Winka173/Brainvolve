@@ -3944,5 +3944,6 @@
   "resultOptimal": "お見事！最短手数でクリア",
   "fastCue": "速い！",
   "levelUnlocked": "レベル{n}が解放されました",
-  "levelMilestone": "目標達成！"
+  "levelMilestone": "目標達成！",
+  "puzzleProgressPercent": "進捗率 {pct}%"
 }

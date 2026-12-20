@@ -3944,5 +3944,6 @@
   "resultOptimal": "Parfait ! Résolu en un minimum de coups",
   "fastCue": "Vite !",
   "levelUnlocked": "Niveau {n} débloqué",
-  "levelMilestone": "Cap franchi !"
+  "levelMilestone": "Cap franchi !",
+  "puzzleProgressPercent": "Progression : {pct} %"
 }

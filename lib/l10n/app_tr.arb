@@ -3695,7 +3695,9 @@
   "tileMergePlay": "Aynı sayıdaki taşları kaydırıp birleştirerek hedefe ulaş",
   "quickChoiceRight": "Doğru!",
   "quickChoiceWrong": "Doğru cevap işaretlendi.",
+  "dotEstimateTitle": "Nokta Tahmini",
   "dotEstimateIntro": "Ekranda kısa süreliğine bir nokta kümesi belirir. Noktaları tek tek saymadan gerçek sayıya en yakın seçeneği işaretle.",
+  "dotEstimateResult": "Nokta Tahmini tamamlandı",
   "dotEstimateScope": "{rounds} küme · Küme başına {least}–{most} nokta · Gösterim süresi {seconds} sn",
   "dotEstimatePrompt": "Kaç nokta vardı?",
   "dotEstimateShown": "Ekranda {count} nokta var",
@@ -3942,5 +3944,6 @@
   "resultOptimal": "Kusursuz! Hedeflenen hamle sayısında çözdün",
   "fastCue": "Çok hızlı!",
   "levelUnlocked": "{n}. seviye açıldı",
-  "levelMilestone": "Bir dönüm noktasına ulaştın!"
+  "levelMilestone": "Bir dönüm noktasına ulaştın!",
+  "puzzleProgressPercent": "İlerleme %{pct}"
 }

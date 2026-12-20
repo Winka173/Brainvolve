@@ -3944,5 +3944,6 @@
   "resultOptimal": "Idealnie! Tyle ruchów, ile trzeba",
   "fastCue": "Szybko!",
   "levelUnlocked": "Odblokowano poziom {n}",
-  "levelMilestone": "Osi?gni?to kamie? milowy!"
+  "levelMilestone": "Osi?gni?to kamie? milowy!",
+  "puzzleProgressPercent": "Postęp {pct}%"
 }

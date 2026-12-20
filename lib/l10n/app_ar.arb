@@ -3695,7 +3695,9 @@
   "tileMergePlay": "حرّك البلاطات المتساوية وادمجها لتكوّن البلاطة المطلوبة",
   "quickChoiceRight": "صحيح!",
   "quickChoiceWrong": "إجابة غير صحيحة. الإجابة الصحيحة معلّمة.",
+  "dotEstimateTitle": "تقدير النقاط",
   "dotEstimateIntro": "تظهر مجموعة من النقاط للحظة. اختر أقرب عدد إلى ما رأيته من دون عدّ النقاط واحدةً واحدة.",
+  "dotEstimateResult": "اكتمل تقدير النقاط",
   "dotEstimateScope": "عدد المجموعات: {rounds} · النقاط في كل مجموعة: من {least} إلى {most} · مدة العرض بالثواني: {seconds}",
   "dotEstimatePrompt": "كم نقطة ظهرت؟",
   "dotEstimateShown": "عدد النقاط على الشاشة: {count}",
@@ -3942,5 +3944,6 @@
   "resultOptimal": "حل مثالي! أنجزته بالعدد المحدد من الحركات",
   "fastCue": "بسرعة!",
   "levelUnlocked": "فتحت المستوى {n}",
-  "levelMilestone": "حققت إنجازًا جديدًا!"
+  "levelMilestone": "حققت إنجازًا جديدًا!",
+  "puzzleProgressPercent": "التقدم {pct}%"
 }

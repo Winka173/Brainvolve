@@ -3944,5 +3944,6 @@
   "resultOptimal": "Оптимально! Рівно стільки ходів, скільки потрібно",
   "fastCue": "Швидко!",
   "levelUnlocked": "Рівень {n} розблоковано",
-  "levelMilestone": "Досягнуто нової віхи!"
+  "levelMilestone": "Досягнуто нової віхи!",
+  "puzzleProgressPercent": "Прогрес {pct}%"
 }

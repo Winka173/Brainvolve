@@ -3944,5 +3944,6 @@
   "resultOptimal": "¡Perfecto! Lo resolviste en el número óptimo de movimientos",
   "fastCue": "¡Rápido!",
   "levelUnlocked": "Nivel {n} desbloqueado",
-  "levelMilestone": "¡Hito alcanzado!"
+  "levelMilestone": "¡Hito alcanzado!",
+  "puzzleProgressPercent": "Progreso {pct}%"
 }

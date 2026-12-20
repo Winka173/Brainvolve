@@ -3695,7 +3695,9 @@
   "tileMergePlay": "একই মানের টাইল সরিয়ে মিলিয়ে লক্ষ্য মানে পৌঁছান",
   "quickChoiceRight": "ঠিক!",
   "quickChoiceWrong": "এটা ঠিক হয়নি। সঠিক উত্তরটি চিহ্নিত করা হয়েছে।",
+  "dotEstimateTitle": "বিন্দু অনুমান",
   "dotEstimateIntro": "একঝাঁক বিন্দু এক মুহূর্তের জন্য দেখা যাবে। গুনে না দেখে, মোট বিন্দুর সংখ্যার সবচেয়ে কাছাকাছি উত্তরটি বাছুন।",
+  "dotEstimateResult": "বিন্দু অনুমান সম্পূর্ণ",
   "dotEstimateScope": "{rounds} ঝাঁক বিন্দু। প্রতি ঝাঁকে {least} থেকে {most}টি বিন্দু, {seconds} সেকেন্ডের জন্য দেখা যাবে।",
   "dotEstimatePrompt": "কতটি বিন্দু ছিল?",
   "dotEstimateShown": "পর্দায় {count}টি বিন্দু",
@@ -3942,5 +3944,6 @@
   "resultOptimal": "নিখুঁত! নির্ধারিত চালেই সমাধান করেছেন",
   "fastCue": "দ্রুত!",
   "levelUnlocked": "লেভেল {n} আনলক হয়েছে",
-  "levelMilestone": "মাইলফলক ছুঁয়েছেন!"
+  "levelMilestone": "মাইলফলক ছুঁয়েছেন!",
+  "puzzleProgressPercent": "অগ্রগতি {pct}%"
 }

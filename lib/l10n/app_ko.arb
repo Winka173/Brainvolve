@@ -3944,5 +3944,6 @@
   "resultOptimal": "완벽해요! 최소 횟수로 풀었어요",
   "fastCue": "빠르네요!",
   "levelUnlocked": "레벨 {n} 잠금 해제",
-  "levelMilestone": "목표 달성!"
+  "levelMilestone": "목표 달성!",
+  "puzzleProgressPercent": "진행률 {pct}%"
 }

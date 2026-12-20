@@ -3944,5 +3944,6 @@
   "resultOptimal": "Perfect! Opgelost in par",
   "fastCue": "Snel!",
   "levelUnlocked": "Level {n} ontgrendeld",
-  "levelMilestone": "Mijlpaal bereikt!"
+  "levelMilestone": "Mijlpaal bereikt!",
+  "puzzleProgressPercent": "Voortgang {pct}%"
 }

@@ -3695,7 +3695,9 @@
   "tileMergePlay": "एक जैसी टाइलें खिसकाकर मिलाएँ और लक्ष्य तक पहुँचें",
   "quickChoiceRight": "सही!",
   "quickChoiceWrong": "बस थोड़ा चूक गए। सही जवाब पर निशान लगा है।",
+  "dotEstimateTitle": "बिंदु अनुमान",
   "dotEstimateIntro": "कुछ पल के लिए बिंदुओं का एक समूह दिखेगा। एक-एक बिंदु गिने बिना, कुल संख्या के सबसे करीब वाला जवाब चुनें।",
+  "dotEstimateResult": "बिंदु अनुमान पूरा हुआ",
   "dotEstimateScope": "{rounds} बार {least} से {most} बिंदु, हर बार {seconds} सेकंड के लिए",
   "dotEstimatePrompt": "कितने बिंदु थे?",
   "dotEstimateShown": "स्क्रीन पर {count} बिंदु",
@@ -3942,5 +3944,6 @@
   "resultOptimal": "बेहतरीन! तय चालों में हल किया",
   "fastCue": "तेज़!",
   "levelUnlocked": "लेवल {n} अनलॉक हुआ",
-  "levelMilestone": "मुकाम हासिल किया!"
+  "levelMilestone": "मुकाम हासिल किया!",
+  "puzzleProgressPercent": "प्रगति {pct}%"
 }

@@ -3695,7 +3695,9 @@
   "tileMergePlay": "Iusog at pagsamahin ang magkakaparehong tile para maabot ang target",
   "quickChoiceRight": "Tama!",
   "quickChoiceWrong": "Subok ulit sa susunod. Minarkahan ang tamang sagot.",
+  "dotEstimateTitle": "Hula ng Tuldok",
   "dotEstimateIntro": "Sandaling lilitaw ang isang kumpol ng mga tuldok. Piliin ang numerong pinakamalapit sa dami ng tuldok nang hindi binibilang ang mga ito isa-isa.",
+  "dotEstimateResult": "Tapos na ang Hula ng Tuldok",
   "dotEstimateScope": "{rounds} na kumpol · {least}–{most} tuldok bawat kumpol · makikita nang {seconds} s",
   "dotEstimatePrompt": "Ilang tuldok ang nakita mo?",
   "dotEstimateShown": "{count} tuldok sa screen",
@@ -3942,5 +3944,6 @@
   "resultOptimal": "Perpekto! Nalutas nang sakto sa par",
   "fastCue": "Ang bilis!",
   "levelUnlocked": "Na-unlock ang Level {n}",
-  "levelMilestone": "Naabot mo ang isang milestone!"
+  "levelMilestone": "Naabot mo ang isang milestone!",
+  "puzzleProgressPercent": "Pag-usad {pct}%"
 }

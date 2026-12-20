@@ -3944,5 +3944,6 @@
   "resultOptimal": "最佳解！剛好用標準步數解開了",
   "fastCue": "快！",
   "levelUnlocked": "已解鎖第 {n} 關",
-  "levelMilestone": "達成里程碑！"
+  "levelMilestone": "達成里程碑！",
+  "puzzleProgressPercent": "進度 {pct}%"
 }

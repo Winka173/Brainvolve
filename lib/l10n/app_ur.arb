@@ -3695,7 +3695,9 @@
   "tileMergePlay": "ایک جیسے اعداد والی ٹائلیں سرکا کر ملائیں اور مطلوبہ عدد بنائیں",
   "quickChoiceRight": "درست!",
   "quickChoiceWrong": "جواب درست نہیں۔ درست جواب پر نشان لگا ہے۔",
+  "dotEstimateTitle": "نقطوں کا اندازہ",
   "dotEstimateIntro": "نقطوں کا ایک گروپ لمحہ بھر کے لیے دکھائی دیتا ہے۔ نقطے ایک ایک کر کے گنے بغیر وہ عدد چنیں جو ان کی تعداد کے سب سے قریب ہو۔",
+  "dotEstimateResult": "نقطوں کا اندازہ مکمل",
   "dotEstimateScope": "نقطوں کے {rounds} گروپ، ہر گروپ میں {least} سے {most} نقطے۔ ہر گروپ {seconds} سیکنڈ تک دکھائی دے گا۔",
   "dotEstimatePrompt": "کتنے نقطے تھے؟",
   "dotEstimateShown": "اسکرین پر {count} نقطے",
@@ -3942,5 +3944,6 @@
   "resultOptimal": "بہترین! مقررہ چالوں میں حل کر لیا",
   "fastCue": "کیا تیزی ہے!",
   "levelUnlocked": "لیول {n} کھل گیا",
-  "levelMilestone": "سنگِ میل عبور کر لیا!"
+  "levelMilestone": "سنگِ میل عبور کر لیا!",
+  "puzzleProgressPercent": "پیش رفت {pct}%"
 }

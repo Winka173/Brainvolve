@@ -3944,5 +3944,6 @@
   "resultOptimal": "ยอดเยี่ยม! ใช้จำนวนครั้งพอดีกับเกณฑ์",
   "fastCue": "เร็วเข้า!",
   "levelUnlocked": "ปลดล็อกเลเวล {n} แล้ว",
-  "levelMilestone": "ถึงเป้าหมายแล้ว!"
+  "levelMilestone": "ถึงเป้าหมายแล้ว!",
+  "puzzleProgressPercent": "ความคืบหน้า {pct}%"
 }
