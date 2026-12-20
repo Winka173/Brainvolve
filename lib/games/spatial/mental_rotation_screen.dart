@@ -592,8 +592,42 @@ class _MentalRotationScreenState
                       duration: const Duration(milliseconds: 360),
                       curve: Curves.easeInOutCubic,
                       child: figure,
-                      builder: (context, angle, child) =>
-                          Transform.rotate(angle: angle, child: child),
+                      // The piece lifts and tips towards the viewer while it
+                      // turns, then sets down flat.
+                      builder: (context, angle, child) {
+                        final full = turn * math.pi / 2;
+                        final p = full == 0
+                            ? 1.0
+                            : (angle / full).clamp(0.0, 1.0);
+                        final lift = math.sin(p * math.pi);
+                        return Transform(
+                          alignment: Alignment.center,
+                          transform: Matrix4.identity()
+                            ..setEntry(3, 2, .002)
+                            ..rotateX(.5 * lift)
+                            ..rotateZ(angle)
+                            ..scaleByDouble(
+                              1 + .12 * lift,
+                              1 + .12 * lift,
+                              1,
+                              1,
+                            ),
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              boxShadow: [
+                                BoxShadow(
+                                  color: colors.shadow.withValues(
+                                    alpha: .18 * lift,
+                                  ),
+                                  blurRadius: 16 * lift,
+                                  offset: Offset(0, 10 * lift),
+                                ),
+                              ],
+                            ),
+                            child: child,
+                          ),
+                        );
+                      },
                     )
                   : reveal
                   ? RotationDiagram(

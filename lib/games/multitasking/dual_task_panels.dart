@@ -65,12 +65,32 @@ class DualPanels extends StatelessWidget {
         : (spatial ? grade.spatial : grade.number)
         ? copy.dualRight
         : copy.dualWrong;
-    return Container(
+    // Each channel has its own colour so the two halves never blur
+    // together; the half showing a signal glows.
+    final hue = spatial ? const Color(0xff14b8a6) : const Color(0xff8b5cf6);
+    final live = isVisible && attempt == null;
+    return AnimatedContainer(
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : const Duration(milliseconds: 220),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerLow,
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color.lerp(colors.surfaceContainerLow, hue, .10)!,
+            Color.lerp(colors.surfaceContainerLow, hue, .22)!,
+          ],
+        ),
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: colors.outlineVariant),
+        border: Border.all(
+          color: live ? hue : hue.withValues(alpha: .35),
+          width: live ? 2.5 : 1.5,
+        ),
+        boxShadow: live
+            ? [BoxShadow(color: hue.withValues(alpha: .35), blurRadius: 14)]
+            : null,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
