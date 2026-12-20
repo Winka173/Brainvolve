@@ -16,6 +16,7 @@ class SessionStartActions extends StatelessWidget {
     this.onLastResult,
     this.startLabel,
     this.tutorialLabel,
+    this.showStart = true,
   });
 
   /// Disables every button while storage is busy or needs attention.
@@ -36,19 +37,24 @@ class SessionStartActions extends StatelessWidget {
   /// Defaults to the plain tutorial label.
   final String? tutorialLabel;
 
+  /// False when the screen pins its own start button (a phone on its side).
+  final bool showStart;
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        FilledButton(
-          onPressed: locked ? null : (temporary ? onTemporary : onStart),
-          child: Text(
-            temporary ? copy.logicTemporary : startLabel ?? copy.start,
+        if (showStart) ...[
+          FilledButton(
+            onPressed: locked ? null : (temporary ? onTemporary : onStart),
+            child: Text(
+              temporary ? copy.logicTemporary : startLabel ?? copy.start,
+            ),
           ),
-        ),
-        const SizedBox(height: 8),
+          const SizedBox(height: 8),
+        ],
         OutlinedButton(
           onPressed: locked ? null : onTutorial,
           child: Text(tutorialLabel ?? copy.tutorial),

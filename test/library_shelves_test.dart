@@ -236,6 +236,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Finish game'));
     await tester.pumpAndSettle();
+    // Coming back clears the old search and leaves no keyboard focus.
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller!.text,
+      '',
+    );
+    await search(unplayed);
     expect(tile, findsOneWidget);
     expect(find.text(copy.libraryNew), findsNothing);
   });

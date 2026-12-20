@@ -438,6 +438,29 @@ class _QuickAdditionScreenState
         ),
         bottomNavigationBar: _stage == _Stage.question && _graded != null
             ? _reviewAction(copy)
+            : _pinStart()
+            ? SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 6, 24, 8),
+                  child: FilledButton(
+                    onPressed: storageLocked
+                        ? null
+                        : () {
+                            if (saveStatus == SessionSaveStatus.unavailable ||
+                                _temporary) {
+                              _temporary = true;
+                              clearStorageNotice();
+                            }
+                            _start();
+                          },
+                    child: Text(
+                      saveStatus == SessionSaveStatus.unavailable || _temporary
+                          ? copy.logicTemporary
+                          : copy.start,
+                    ),
+                  ),
+                ),
+              )
             : null,
         body: SafeArea(
           top: false,
@@ -491,6 +514,13 @@ class _QuickAdditionScreenState
     ),
   );
 
+  /// A phone on its side pins Start under the scrolling setup.
+  bool _pinStart() =>
+      _stage == _Stage.setup &&
+      !widget.assessment &&
+      !storageBusy &&
+      MediaQuery.sizeOf(context).height < 500;
+
   Widget _setup(AppLocalizations copy) {
     if (widget.assessment) return _assessmentSetup(copy);
     final theme = Theme.of(context);
@@ -533,6 +563,7 @@ class _QuickAdditionScreenState
           _difficultySuggestion(copy, suggestion),
         const SizedBox(height: 16),
         SessionStartActions(
+          showStart: !_pinStart(),
           locked: storageLocked,
           temporary: saveStatus == SessionSaveStatus.unavailable || _temporary,
           onStart: _start,

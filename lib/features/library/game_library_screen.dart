@@ -140,10 +140,15 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
   });
 
   Future<void> _launch(GameDefinition game) async {
+    // The keyboard stays down on the way back, and the old search is gone.
+    FocusManager.instance.primaryFocus?.unfocus();
     await Navigator.of(
       context,
     ).push(MaterialPageRoute<void>(builder: (_) => widget.openGame(game)));
-    if (mounted) await _loadRecent();
+    if (!mounted) return;
+    FocusManager.instance.primaryFocus?.unfocus();
+    setState(_query.clear);
+    await _loadRecent();
   }
 
   Future<void> _chooseSkill(AppLocalizations copy) async {
@@ -230,6 +235,41 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
     ];
     final tint = _skill?.colors(Theme.of(context).brightness).tint;
     final filterKey = '$_skill|$_practice|$_untimed|$_sort|$search';
+    final compact = MediaQuery.sizeOf(context).height < 500;
+    final chipsRow = LayoutBuilder(
+      builder: (context, bounds) => SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          spacing: 8,
+          children: [
+            for (final chip in [
+              ActionChip(
+                avatar: const Icon(Icons.tune_rounded),
+                label: Text(
+                  _skill?.label(copy) ?? copy.gameSkillFilter,
+                  softWrap: true,
+                ),
+                onPressed: () => _chooseSkill(copy),
+              ),
+              FilterChip(
+                label: Text(copy.gameUntimedFilter, softWrap: true),
+                selected: _untimed,
+                onSelected: (value) => setState(() => _untimed = value),
+              ),
+              FilterChip(
+                label: Text(copy.gamePracticeFilter, softWrap: true),
+                selected: _practice,
+                onSelected: (value) => setState(() => _practice = value),
+              ),
+            ])
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: bounds.maxWidth),
+                child: chip,
+              ),
+          ],
+        ),
+      ),
+    );
     // Choosing a skill washes the page in its colour.
     return AnimatedContainer(
       duration: Motion.of(context, MotionToken.slowEffects),
@@ -251,23 +291,55 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                 children: [
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                    child: TextField(
-                      controller: _query,
-                      onChanged: (_) => setState(() {}),
-                      textInputAction: TextInputAction.search,
-                      decoration: InputDecoration(
-                        labelText: copy.gameSearch,
-                        filled: true,
-                        prefixIcon: const Icon(Icons.search_rounded),
-                        suffixIcon: _query.text.isEmpty
-                            ? null
-                            : IconButton(
-                                tooltip: copy.gameSearchClear,
-                                onPressed: () => setState(_query.clear),
-                                icon: const Icon(Icons.close_rounded),
+                    child: compact
+                        ? Row(
+                            spacing: 12,
+                            children: [
+                              Expanded(
+                                flex: 2,
+                                child: TextField(
+                                  controller: _query,
+                                  onChanged: (_) => setState(() {}),
+                                  textInputAction: TextInputAction.search,
+                                  decoration: InputDecoration(
+                                    labelText: copy.gameSearch,
+                                    filled: true,
+                                    prefixIcon: const Icon(
+                                      Icons.search_rounded,
+                                    ),
+                                    suffixIcon: _query.text.isEmpty
+                                        ? null
+                                        : IconButton(
+                                            tooltip: copy.gameSearchClear,
+                                            onPressed: () =>
+                                                setState(_query.clear),
+                                            icon: const Icon(
+                                              Icons.close_rounded,
+                                            ),
+                                          ),
+                                  ),
+                                ),
                               ),
-                      ),
-                    ),
+                              Expanded(flex: 3, child: chipsRow),
+                            ],
+                          )
+                        : TextField(
+                            controller: _query,
+                            onChanged: (_) => setState(() {}),
+                            textInputAction: TextInputAction.search,
+                            decoration: InputDecoration(
+                              labelText: copy.gameSearch,
+                              filled: true,
+                              prefixIcon: const Icon(Icons.search_rounded),
+                              suffixIcon: _query.text.isEmpty
+                                  ? null
+                                  : IconButton(
+                                      tooltip: copy.gameSearchClear,
+                                      onPressed: () => setState(_query.clear),
+                                      icon: const Icon(Icons.close_rounded),
+                                    ),
+                            ),
+                          ),
                   ),
                   Expanded(
                     child: Listener(
@@ -285,57 +357,8 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                                 key: _shelfKey,
                                 child: BvPageHeader(title: copy.gameLibrary),
                               ),
-                            LayoutBuilder(
-                              builder: (context, bounds) =>
-                                  SingleChildScrollView(
-                                    scrollDirection: Axis.horizontal,
-                                    child: Row(
-                                      spacing: 8,
-                                      children: [
-                                        for (final chip in [
-                                          ActionChip(
-                                            avatar: const Icon(
-                                              Icons.tune_rounded,
-                                            ),
-                                            label: Text(
-                                              _skill?.label(copy) ??
-                                                  copy.gameSkillFilter,
-                                              softWrap: true,
-                                            ),
-                                            onPressed: () => _chooseSkill(copy),
-                                          ),
-                                          FilterChip(
-                                            label: Text(
-                                              copy.gameUntimedFilter,
-                                              softWrap: true,
-                                            ),
-                                            selected: _untimed,
-                                            onSelected: (value) => setState(
-                                              () => _untimed = value,
-                                            ),
-                                          ),
-                                          FilterChip(
-                                            label: Text(
-                                              copy.gamePracticeFilter,
-                                              softWrap: true,
-                                            ),
-                                            selected: _practice,
-                                            onSelected: (value) => setState(
-                                              () => _practice = value,
-                                            ),
-                                          ),
-                                        ])
-                                          ConstrainedBox(
-                                            constraints: BoxConstraints(
-                                              maxWidth: bounds.maxWidth,
-                                            ),
-                                            child: chip,
-                                          ),
-                                      ],
-                                    ),
-                                  ),
-                            ),
-                            const SizedBox(height: 12),
+                            if (!compact) chipsRow,
+                            if (!compact) const SizedBox(height: 12),
                             if (browsing && favourites.isNotEmpty)
                               _Shelf(
                                 title: copy.libraryFavourites,
