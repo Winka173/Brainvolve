@@ -229,12 +229,12 @@ class _SequenceRecallScreenState
         content: Text(_practice ? copy.leaveRoundBody : copy.leaveSavedBody),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(copy.leaveGameStay),
-          ),
-          FilledButton(
             onPressed: () => Navigator.pop(context, true),
             child: Text(copy.quit),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(copy.leaveGameStay),
           ),
         ],
       ),

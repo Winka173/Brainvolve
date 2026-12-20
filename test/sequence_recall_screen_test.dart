@@ -92,6 +92,7 @@ void main() {
         find.text('Your saved rounds will be available when you return.'),
         findsOneWidget,
       );
+      expect(find.widgetWithText(FilledButton, 'Stay'), findsOneWidget);
       await press(tester, 'Stay');
       expect(cue, findsOneWidget);
 

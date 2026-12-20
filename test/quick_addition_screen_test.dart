@@ -78,6 +78,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Leave this game?'), findsOneWidget);
     ticks += 30000;
+    expect(find.widgetWithText(FilledButton, 'Stay'), findsOneWidget);
     await press(tester, 'Stay');
     expect(find.text('Round 1 of 12'), findsOneWidget);
     expect(tester.widget<TextField>(input).focusNode!.hasPrimaryFocus, isTrue);
