@@ -54,10 +54,15 @@ Without them the cloud is disabled and nothing in the UI changes.
   fake server that mirrors the RPC semantics: restart persistence, second
   device conflict -> restore -> push, per-account revisions, corrupt snapshot,
   score watermark, auto-backup throttle and conflict pause.
-- SQL side: parsed with libpg_query (pglast 8.8), every PL/pgSQL body included.
-  It has NOT been executed against Postgres yet (no Postgres/Supabase CLI on
-  the dev machine). First owner step: `supabase start` + `supabase db reset`
-  locally, then call each RPC once as an authenticated user.
+- SQL side: executed on real Postgres (PGlite 0.6.2, Postgres in WASM; no
+  Docker on the dev machine) by `supabase/tests/rpc_check.mjs`, with a small
+  stand-in for Supabase's `auth.users`, `auth.uid()` and roles. 18 checks:
+  optimistic push/pull and conflicts, per-account isolation, signed-out
+  refusal, score validation (bad date/share skipped, future clamped, >50
+  refused, 9th batch/min refused without error), per-player percentile,
+  anon denied, direct table read/write denied for authenticated, purge.
+  Run: `mkdir -p build/sqltest && (cd build/sqltest && npm i @electric-sql/pglite@0.6.2) && PGLITE_DIR=build/sqltest node supabase/tests/rpc_check.mjs`.
+  Still worth one run on real Supabase (`npx supabase start` needs Docker).
 
 ## Follow-ups (not done yet)
 - Google/Apple OAuth (needs store + Supabase provider config).
