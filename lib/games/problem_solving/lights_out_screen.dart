@@ -31,6 +31,12 @@ class LightsOutScreen extends StatelessWidget {
       initialSeed: initialSeed,
       levelStore: levelStore,
       levelGameId: LightsOutDeck.gameId,
+      progress: (run) {
+        final start = run.board.lights.where((on) => on).length;
+        if (start == 0) return null;
+        return 1 - run.lights.where((on) => on).length / start;
+      },
+      par: (run) => run.board.fewest,
       levelDifficulty: (seed, tier) => LightsOutDeck(
         seed: seed,
         tier: LightsOutTier.values[tier],

@@ -16685,5 +16685,13 @@
       }
     }
   },
-  "levelMilestone": "Milestone reached!"
+  "levelMilestone": "Milestone reached!",
+  "puzzleProgressPercent": "Progress {pct}%",
+  "@puzzleProgressPercent": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  }
 }

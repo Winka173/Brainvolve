@@ -69,6 +69,8 @@ class ChoiceTrainingScreen<
     this.levelGameId,
     this.ruleLine,
     this.levelDifficulty,
+    this.progress,
+    this.par,
   });
 
   final int initialSeed;
@@ -100,6 +102,12 @@ class ChoiceTrainingScreen<
   /// How hard a seed is at a tier (bigger is harder), so numbered levels
   /// climb inside each tier as well as between tiers.
   final double Function(int seed, int tier)? levelDifficulty;
+
+  /// How much of the current board is solved (0-1), shown as a bar.
+  final double? Function(R run)? progress;
+
+  /// The fewest moves for the current board, shown as "Par N".
+  final int? Function(R run)? par;
 
   @override
   State<ChoiceTrainingScreen<R, S, C>> createState() =>
@@ -875,6 +883,19 @@ class _ChoiceTrainingScreenState<
             child: FirstTapHint(label: copy.firstTapHint),
           ),
         ),
+      if (!_practice && !run.reviewing)
+        if (widget.progress?.call(run) case final done?)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: PuzzleProgressBar(
+              value: done,
+              label: copy.puzzleProgressPercent((done * 100).round()),
+              trailing: switch (widget.par?.call(run)) {
+                final par? => copy.parOnly(par),
+                null => null,
+              },
+            ),
+          ),
       if (widget.ruleLine?.call(copy) case final rule?)
         Padding(
           padding: const EdgeInsets.only(bottom: 8),

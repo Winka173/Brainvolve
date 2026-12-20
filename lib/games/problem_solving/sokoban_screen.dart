@@ -32,6 +32,9 @@ class SokobanScreen extends StatelessWidget {
       initialSeed: initialSeed,
       levelStore: levelStore,
       levelGameId: SokobanDeck.gameId,
+      progress: (run) => run.boxes.isEmpty
+          ? null
+          : run.boxes.where(run.level.goals.contains).length / run.boxes.length,
       levelDifficulty: (seed, tier) =>
           SokobanDeck(
             seed: seed,

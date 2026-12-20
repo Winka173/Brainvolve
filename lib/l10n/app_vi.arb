@@ -4041,5 +4041,13 @@
       }
     }
   },
-  "levelMilestone": "Đạt mốc mới!"
+  "levelMilestone": "Đạt mốc mới!",
+  "puzzleProgressPercent": "Tiến độ {pct}%",
+  "@puzzleProgressPercent": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -1131,3 +1131,80 @@ class BlankPulse extends StatelessWidget {
     );
   }
 }
+
+/// A slim gradient progress bar with a label (and an optional par on the
+/// right) for puzzle boards; it eases to each new value.
+class PuzzleProgressBar extends StatelessWidget {
+  const PuzzleProgressBar({
+    required this.value,
+    required this.label,
+    this.trailing,
+    super.key,
+  });
+
+  final double value;
+  final String label;
+  final String? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final glow =
+        GameSkillScope.maybeOf(context)?.colors(theme.brightness).glow ??
+        theme.colorScheme.primary;
+    return Semantics(
+      label: [label, ?trailing].join(', '),
+      excludeSemantics: true,
+      child: Row(
+        children: [
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(5),
+              child: SizedBox(
+                height: 8,
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(end: value.clamp(0.0, 1.0)),
+                  duration: Motion.still(context)
+                      ? Duration.zero
+                      : const Duration(milliseconds: 320),
+                  curve: Curves.easeOutCubic,
+                  builder: (context, v, _) => Stack(
+                    children: [
+                      Positioned.fill(
+                        child: ColoredBox(color: glow.withValues(alpha: .15)),
+                      ),
+                      FractionallySizedBox(
+                        widthFactor: v,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: [
+                                glow,
+                                Color.lerp(glow, const Color(0xffffd54a), .5)!,
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Text(label, style: theme.textTheme.labelMedium),
+          if (trailing case final text?) ...[
+            const SizedBox(width: 8),
+            Text(
+              text,
+              style: theme.textTheme.labelMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
