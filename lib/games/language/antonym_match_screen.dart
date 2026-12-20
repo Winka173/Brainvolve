@@ -106,6 +106,12 @@ class _AntonymBoard extends StatelessWidget {
                     : run.reviewing && i == run.selected
                     ? colors.errorContainer
                     : null,
+                disabledBackgroundColor:
+                    run.reviewing && i == question.answerIndex
+                    ? colors.primaryContainer
+                    : run.reviewing && i == run.selected
+                    ? colors.errorContainer
+                    : null,
               ),
               onPressed: run.canApply(LanguageChoiceRun.answerAction(i))
                   ? () => submit(LanguageChoiceRun.answerAction(i))

@@ -50,8 +50,10 @@ class BoardSkin extends StatelessWidget {
     );
     final outlined = ButtonStyle(
       backgroundColor: WidgetStateProperty.resolveWith(
+        // Once graded, untouched options go neutral, so the right (and the
+        // wrong) answer is the only colour left on the board.
         (states) => states.contains(WidgetState.disabled)
-            ? face.withValues(alpha: .45)
+            ? base.colorScheme.surfaceContainerHighest.withValues(alpha: .55)
             : face,
       ),
       foregroundColor: WidgetStateProperty.resolveWith(
