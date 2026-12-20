@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/answer_feedback.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
@@ -98,25 +99,30 @@ class _AntonymBoard extends StatelessWidget {
         for (final (i, choice) in question.choices.indexed)
           Padding(
             padding: const EdgeInsets.only(bottom: 6),
-            child: OutlinedButton(
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size(0, 48),
-                backgroundColor: run.reviewing && i == question.answerIndex
-                    ? colors.primaryContainer
-                    : run.reviewing && i == run.selected
-                    ? colors.errorContainer
+            child: ChoiceMark(
+              reviewing: run.reviewing,
+              answer: i == question.answerIndex,
+              chosen: i == run.selected,
+              child: OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(0, 48),
+                  backgroundColor: run.reviewing && i == question.answerIndex
+                      ? colors.primaryContainer
+                      : run.reviewing && i == run.selected
+                      ? colors.errorContainer
+                      : null,
+                  disabledBackgroundColor:
+                      run.reviewing && i == question.answerIndex
+                      ? colors.primaryContainer
+                      : run.reviewing && i == run.selected
+                      ? colors.errorContainer
+                      : null,
+                ),
+                onPressed: run.canApply(LanguageChoiceRun.answerAction(i))
+                    ? () => submit(LanguageChoiceRun.answerAction(i))
                     : null,
-                disabledBackgroundColor:
-                    run.reviewing && i == question.answerIndex
-                    ? colors.primaryContainer
-                    : run.reviewing && i == run.selected
-                    ? colors.errorContainer
-                    : null,
+                child: Text('${i + 1}. $choice', textAlign: TextAlign.center),
               ),
-              onPressed: run.canApply(LanguageChoiceRun.answerAction(i))
-                  ? () => submit(LanguageChoiceRun.answerAction(i))
-                  : null,
-              child: Text('${i + 1}. $choice', textAlign: TextAlign.center),
             ),
           ),
         if (run.reviewing)

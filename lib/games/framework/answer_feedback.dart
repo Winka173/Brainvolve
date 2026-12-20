@@ -492,8 +492,10 @@ class _ChoiceMarkState extends State<ChoiceMark> {
         ? const Color(0xff15803d)
         : Theme.of(context).colorScheme.error;
     final still = Motion.still(context);
+    // Passthrough keeps the option's own width (full-width rows stay full).
     Widget marked = Stack(
       clipBehavior: Clip.none,
+      fit: StackFit.passthrough,
       children: [
         DecoratedBox(
           position: DecorationPosition.foreground,
