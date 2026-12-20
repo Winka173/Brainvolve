@@ -23,10 +23,14 @@ void main() {
     expect(find.text(copy.sessionScore), findsOneWidget);
     expect(find.text(copy.scoreCount(75, 100)), findsOneWidget);
     expect(find.text('9 of 12 correct'), findsOneWidget);
+    // The card's gradient starts from the tone colour.
     Color background() =>
         ((tester.widget<Container>(find.byType(Container).first).decoration
-                as BoxDecoration?)
-            ?.color)!;
+                        as BoxDecoration?)
+                    ?.gradient
+                as LinearGradient?)!
+            .colors
+            .first;
     expect(background(), theme.colorScheme.secondaryContainer);
 
     await pump(
