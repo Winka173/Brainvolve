@@ -1,6 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/design/motion.dart';
+import '../../core/design/skill_palette.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'buffered_round_input.dart';
 import 'choice_training_screen.dart';
@@ -248,24 +252,103 @@ class DeadlineBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final glow =
+        GameSkillScope.maybeOf(
+          context,
+        )?.colors(Theme.of(context).brightness).glow ??
+        colors.primary;
     final total = remaining.inMilliseconds;
+    final still = Motion.still(context);
     return ExcludeSemantics(
       child: TweenAnimationBuilder<double>(
         tween: Tween(begin: 1, end: 0),
         duration: remaining,
         builder: (context, value, _) {
-          final urgent = value * total < 3000;
-          return ClipRRect(
-            borderRadius: BorderRadius.circular(99),
-            child: LinearProgressIndicator(
-              value: value,
-              minHeight: 6,
-              color: urgent ? colors.error : colors.primary,
-              backgroundColor: colors.surfaceContainerLow,
+          final left = value * total;
+          final urgent = left < 3000;
+          // The last three seconds beat once per second, driven by the
+          // same countdown, so no extra clock runs.
+          final beat = urgent && !still
+              ? (1 - (left % 1000) / 1000).clamp(0.0, 1.0)
+              : 0.0;
+          final pulse = Curves.easeOut.transform(1 - beat);
+          return SizedBox(
+            height: 12,
+            child: CustomPaint(
+              painter: _DeadlinePainter(
+                value: value,
+                urgent: urgent,
+                pulse: urgent ? pulse : 0,
+                glow: glow,
+                track: colors.surfaceContainerHighest,
+                danger: colors.error,
+              ),
             ),
           );
         },
       ),
     );
   }
+}
+
+class _DeadlinePainter extends CustomPainter {
+  const _DeadlinePainter({
+    required this.value,
+    required this.urgent,
+    required this.pulse,
+    required this.glow,
+    required this.track,
+    required this.danger,
+  });
+
+  final double value;
+  final bool urgent;
+  final double pulse;
+  final Color glow;
+  final Color track;
+  final Color danger;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final h = 7 + 3 * pulse;
+    final top = (size.height - h) / 2;
+    final radius = Radius.circular(h / 2);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(Rect.fromLTWH(0, top, size.width, h), radius),
+      Paint()..color = track,
+    );
+    final w = size.width * value.clamp(0.0, 1.0);
+    if (w <= 0) return;
+    final bar = Rect.fromLTWH(0, top, w, h);
+    final colors = urgent
+        ? [danger, Color.lerp(danger, const Color(0xffffb020), .5)!]
+        : [glow, Color.lerp(glow, const Color(0xffffd54a), .55)!];
+    if (urgent && pulse > 0) {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(bar.inflate(3 * pulse), radius),
+        Paint()
+          ..color = danger.withValues(alpha: .35 * pulse)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
+      );
+    }
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(bar, radius),
+      Paint()
+        ..shader = LinearGradient(
+          colors: colors,
+        ).createShader(Rect.fromLTWH(0, 0, size.width, size.height)),
+    );
+    // Gloss strip on the upper half.
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(2, top + 1, math.max(0, w - 4), h * .38),
+        radius,
+      ),
+      Paint()..color = Colors.white.withValues(alpha: .35),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_DeadlinePainter old) =>
+      old.value != value || old.pulse != pulse || old.urgent != urgent;
 }

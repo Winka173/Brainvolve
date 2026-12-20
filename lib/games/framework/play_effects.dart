@@ -1,0 +1,530 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+
+import '../../core/design/motion.dart';
+
+/// One-shot effects drawn where the player touched the board. Each plays
+/// once and removes itself; none runs on its own clock.
+
+/// Rings, sparks and a "+1" from the touch point on a right answer; a red
+/// ring and short cracks on a wrong one.
+class TouchBurst extends StatefulWidget {
+  const TouchBurst({
+    required this.origin,
+    required this.color,
+    required this.correct,
+    required this.strength,
+    super.key,
+  });
+
+  final Offset origin;
+  final Color color;
+  final bool correct;
+
+  /// 1 for a single answer, rising with the combo (capped at 3).
+  final double strength;
+
+  @override
+  State<TouchBurst> createState() => _TouchBurstState();
+}
+
+class _TouchBurstState extends State<TouchBurst>
+    with SingleTickerProviderStateMixin {
+  late final _t = AnimationController(
+    vsync: this,
+    duration: Duration(milliseconds: widget.correct ? 720 : 520),
+  )..forward();
+
+  @override
+  void dispose() {
+    _t.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: AnimatedBuilder(
+      animation: _t,
+      builder: (context, _) => _t.isCompleted
+          ? const SizedBox.shrink()
+          : CustomPaint(
+              size: Size.infinite,
+              painter: _BurstPainter(
+                t: _t.value,
+                origin: widget.origin,
+                color: widget.color,
+                correct: widget.correct,
+                strength: widget.strength,
+              ),
+            ),
+    ),
+  );
+}
+
+class _BurstPainter extends CustomPainter {
+  const _BurstPainter({
+    required this.t,
+    required this.origin,
+    required this.color,
+    required this.correct,
+    required this.strength,
+  });
+
+  final double t;
+  final Offset origin;
+  final Color color;
+  final bool correct;
+  final double strength;
+
+  static const _gold = Color(0xffffc800);
+  static const _miss = Color(0xffef4444);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final ease = Curves.easeOutCubic.transform(t);
+    final fade = (1 - t).clamp(0.0, 1.0);
+    if (!correct) {
+      _ring(canvas, 46 * ease, _miss.withValues(alpha: .7 * fade), 4 * fade);
+      final crack = Paint()
+        ..color = _miss.withValues(alpha: .85 * fade)
+        ..strokeWidth = 2.4
+        ..strokeCap = StrokeCap.round
+        ..style = PaintingStyle.stroke;
+      final grow = Curves.easeOut.transform((t * 2.2).clamp(0.0, 1.0));
+      for (var i = 0; i < 5; i++) {
+        final a = i / 5 * math.pi * 2 + .4;
+        final len = (18 + (i * 7) % 13) * grow;
+        final mid = origin + Offset(math.cos(a), math.sin(a)) * len * .55;
+        final bend = Offset(math.cos(a + .6), math.sin(a + .6)) * 4;
+        final path = Path()
+          ..moveTo(origin.dx, origin.dy)
+          ..lineTo(mid.dx + bend.dx, mid.dy + bend.dy)
+          ..lineTo(
+            origin.dx + math.cos(a) * len,
+            origin.dy + math.sin(a) * len,
+          );
+        canvas.drawPath(path, crack);
+      }
+      return;
+    }
+    // Two expanding rings, the second one later and wider.
+    _ring(
+      canvas,
+      30 + 40 * strength * ease,
+      color.withValues(alpha: .55 * fade),
+      5 * fade,
+    );
+    if (t > .15) {
+      final t2 = ((t - .15) / .85).clamp(0.0, 1.0);
+      _ring(
+        canvas,
+        20 + 70 * strength * Curves.easeOut.transform(t2),
+        _gold.withValues(alpha: .45 * (1 - t2)),
+        3 * (1 - t2),
+      );
+    }
+    // Sparks thrown out with a little gravity.
+    final count = (10 + 6 * strength).round();
+    final dot = Paint();
+    for (var i = 0; i < count; i++) {
+      final a = i / count * math.pi * 2 + (i.isEven ? .2 : -.1);
+      final speed = 60 + (i * 37 % 50) * strength;
+      final p =
+          origin +
+          Offset(math.cos(a), math.sin(a)) * speed * ease +
+          Offset(0, 40 * t * t);
+      dot.color = (i % 3 == 0 ? _gold : color).withValues(alpha: fade);
+      final r = (i.isEven ? 3.6 : 2.4) * (1 - t * .6);
+      if (i % 4 == 0) {
+        _star(canvas, p, r * 1.6, dot);
+      } else {
+        canvas.drawCircle(p, r, dot);
+      }
+    }
+    // "+1" rising from the touch.
+    final rise = Curves.easeOutBack.transform((t * 1.4).clamp(0.0, 1.0));
+    final text = TextPainter(
+      text: TextSpan(
+        text: '+1',
+        style: TextStyle(
+          fontSize: 22 + 4 * strength,
+          fontWeight: FontWeight.w900,
+          color: color.withValues(alpha: fade),
+          shadows: [
+            Shadow(
+              color: Colors.white.withValues(alpha: fade),
+              blurRadius: 0,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    text.paint(
+      canvas,
+      origin - Offset(text.width / 2, 34 + 34 * rise) + const Offset(14, 0),
+    );
+  }
+
+  void _ring(Canvas canvas, double radius, Color color, double width) {
+    if (width <= 0) return;
+    canvas.drawCircle(
+      origin,
+      radius,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = width
+        ..color = color,
+    );
+  }
+
+  void _star(Canvas canvas, Offset c, double r, Paint paint) {
+    final path = Path();
+    for (var i = 0; i < 8; i++) {
+      final a = i * math.pi / 4;
+      final rr = i.isEven ? r : r * .4;
+      final p = c + Offset(math.cos(a), math.sin(a)) * rr;
+      i == 0 ? path.moveTo(p.dx, p.dy) : path.lineTo(p.dx, p.dy);
+    }
+    canvas.drawPath(path..close(), paint);
+  }
+
+  @override
+  bool shouldRepaint(_BurstPainter old) => old.t != t;
+}
+
+/// Small glowing orbs that fly from a global point to a target widget, like
+/// match-3 pieces flying to the score. Inserted into the overlay; removes
+/// itself when done.
+void flyOrbs({
+  required BuildContext context,
+  required Offset from,
+  required GlobalKey target,
+  required Color color,
+  int count = 5,
+  VoidCallback? onArrive,
+}) {
+  if (Motion.still(context)) {
+    onArrive?.call();
+    return;
+  }
+  final overlay = Overlay.maybeOf(context);
+  final box = target.currentContext?.findRenderObject() as RenderBox?;
+  if (overlay == null || box == null || !box.attached) {
+    onArrive?.call();
+    return;
+  }
+  final overlayBox = overlay.context.findRenderObject() as RenderBox?;
+  if (overlayBox == null) return;
+  final to = overlayBox.globalToLocal(
+    box.localToGlobal(box.size.center(Offset.zero)),
+  );
+  final start = overlayBox.globalToLocal(from);
+  late final OverlayEntry entry;
+  entry = OverlayEntry(
+    builder: (_) => _Orbs(
+      from: start,
+      to: to,
+      color: color,
+      count: count,
+      onDone: () {
+        entry.remove();
+        onArrive?.call();
+      },
+    ),
+  );
+  overlay.insert(entry);
+}
+
+class _Orbs extends StatefulWidget {
+  const _Orbs({
+    required this.from,
+    required this.to,
+    required this.color,
+    required this.count,
+    required this.onDone,
+  });
+
+  final Offset from;
+  final Offset to;
+  final Color color;
+  final int count;
+  final VoidCallback onDone;
+
+  @override
+  State<_Orbs> createState() => _OrbsState();
+}
+
+class _OrbsState extends State<_Orbs> with SingleTickerProviderStateMixin {
+  late final _t = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 650),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _t.forward().whenComplete(() {
+      if (mounted) widget.onDone();
+    });
+  }
+
+  @override
+  void dispose() {
+    _t.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: AnimatedBuilder(
+      animation: _t,
+      builder: (context, _) => CustomPaint(
+        size: Size.infinite,
+        painter: _OrbPainter(
+          t: _t.value,
+          from: widget.from,
+          to: widget.to,
+          color: widget.color,
+          count: widget.count,
+        ),
+      ),
+    ),
+  );
+}
+
+class _OrbPainter extends CustomPainter {
+  const _OrbPainter({
+    required this.t,
+    required this.from,
+    required this.to,
+    required this.color,
+    required this.count,
+  });
+
+  final double t;
+  final Offset from;
+  final Offset to;
+  final Color color;
+  final int count;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final glow = Paint()
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5);
+    final core = Paint();
+    for (var i = 0; i < count; i++) {
+      // Each orb leaves a little later and arcs on its own side.
+      final local = ((t - i * .06) / (1 - count * .06)).clamp(0.0, 1.0);
+      if (local <= 0 || local >= 1) continue;
+      final e = Curves.easeInCubic.transform(local);
+      final side = (i.isEven ? 1 : -1) * (30 + i * 9.0);
+      final mid = Offset.lerp(from, to, .5)! + Offset(side, -60);
+      final a = Offset.lerp(from, mid, e)!;
+      final b = Offset.lerp(mid, to, e)!;
+      final p = Offset.lerp(a, b, e)!;
+      final r = 5.5 * (1 - e * .45);
+      glow.color = color.withValues(alpha: .55);
+      canvas.drawCircle(p, r * 1.9, glow);
+      core.color = Color.lerp(Colors.white, color, .35)!;
+      canvas.drawCircle(p, r, core);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_OrbPainter old) => old.t != t;
+}
+
+/// A short word in big outlined letters that pops in and drifts up, for
+/// combo milestones. Plays once.
+class MilestoneWord extends StatelessWidget {
+  const MilestoneWord({required this.word, required this.color, super.key});
+
+  final String word;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 1100),
+      builder: (context, t, _) {
+        final pop = Curves.elasticOut.transform((t * 1.8).clamp(0.0, 1.0));
+        final fade = t < .7 ? 1.0 : (1 - (t - .7) / .3);
+        return Opacity(
+          opacity: fade.clamp(0.0, 1.0),
+          child: Transform.translate(
+            offset: Offset(0, -24 * t),
+            child: Transform.rotate(
+              angle: -.06,
+              child: Transform.scale(
+                scale: .4 + .6 * pop,
+                child: _OutlinedWord(word: word, color: color),
+              ),
+            ),
+          ),
+        );
+      },
+    ),
+  );
+}
+
+class _OutlinedWord extends StatelessWidget {
+  const _OutlinedWord({required this.word, required this.color});
+
+  final String word;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final base = Theme.of(context).textTheme.displaySmall?.copyWith(
+      fontWeight: FontWeight.w900,
+      letterSpacing: .5,
+    );
+    return Stack(
+      children: [
+        Text(
+          word,
+          style: base?.copyWith(
+            foreground: Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 7
+              ..strokeJoin = StrokeJoin.round
+              ..color = Colors.white,
+          ),
+        ),
+        Text(
+          word,
+          style: base?.copyWith(
+            foreground: Paint()
+              ..shader = LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [const Color(0xffffd54a), color],
+              ).createShader(const Rect.fromLTWH(0, 0, 0, 44)),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// A combo meter: a pill that grows warmer and bigger with the streak and
+/// shatters into falling pieces when the streak breaks.
+class ComboMeter extends StatelessWidget {
+  const ComboMeter({
+    required this.combo,
+    required this.broken,
+    required this.color,
+    super.key,
+  });
+
+  final int combo;
+
+  /// The streak just ended at this value (0 when it did not).
+  final int broken;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    if (broken >= 3) return _Shatter(count: broken, color: color);
+    if (combo < 2) return const SizedBox.shrink();
+    final heat = ((combo - 2) / 8).clamp(0.0, 1.0);
+    final hot = Color.lerp(color, const Color(0xffff5a1f), heat)!;
+    return TweenAnimationBuilder<double>(
+      key: ValueKey(combo),
+      tween: Tween(begin: 1.35, end: 1),
+      duration: const Duration(milliseconds: 380),
+      curve: Curves.easeOutBack,
+      builder: (context, scale, child) =>
+          Transform.scale(scale: scale, child: child),
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 10 + 4 * heat, vertical: 4),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          gradient: LinearGradient(colors: [const Color(0xffffc800), hot]),
+          boxShadow: [
+            BoxShadow(
+              color: hot.withValues(alpha: .35 + .35 * heat),
+              blurRadius: 8 + 10 * heat,
+            ),
+          ],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.local_fire_department_rounded,
+              size: 16 + 4 * heat,
+              color: Colors.white,
+            ),
+            const SizedBox(width: 3),
+            Text(
+              '×$combo',
+              style: TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.w900,
+                fontSize: 14 + 3 * heat,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Shatter extends StatelessWidget {
+  const _Shatter({required this.count, required this.color});
+
+  final int count;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 700),
+      builder: (context, t, _) => t >= 1
+          ? const SizedBox.shrink()
+          : CustomPaint(
+              size: const Size(64, 26),
+              painter: _ShardPainter(t: t, color: color),
+            ),
+    ),
+  );
+}
+
+class _ShardPainter extends CustomPainter {
+  const _ShardPainter({required this.t, required this.color});
+
+  final double t;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..color = color.withValues(alpha: 1 - t);
+    for (var i = 0; i < 6; i++) {
+      final x = size.width * (i + .5) / 6;
+      final fall = 70 * t * t * (1 + i % 3 * .3);
+      final drift = (i - 2.5) * 14 * t;
+      canvas.save();
+      canvas.translate(x + drift, size.height / 2 + fall);
+      canvas.rotate((i.isEven ? 1 : -1) * t * 3);
+      canvas.drawPath(
+        Path()
+          ..moveTo(-6, -5)
+          ..lineTo(6, -3)
+          ..lineTo(2, 6)
+          ..close(),
+        paint,
+      );
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(_ShardPainter old) => old.t != t;
+}

@@ -8,6 +8,7 @@ import '../../core/design/skill_palette.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../core/design/finite_motion.dart';
 import '../../core/design/motion.dart';
+import 'play_effects.dart';
 
 /// Shared "game feel" around a board. When an answer is graded it bounces
 /// and sparks in the skill colour (right) or shakes briefly (wrong), each
@@ -21,12 +22,18 @@ class AnswerFeedback extends StatefulWidget {
     required this.reviewing,
     required this.correct,
     required this.child,
+    this.flyTarget,
+    this.onOrbsArrived,
   });
 
   final int round;
   final bool reviewing;
   final bool correct;
   final Widget child;
+
+  /// Where right-answer orbs fly to (a score counter), if any.
+  final GlobalKey? flyTarget;
+  final VoidCallback? onOrbsArrived;
 
   @override
   State<AnswerFeedback> createState() => _AnswerFeedbackState();
@@ -40,6 +47,12 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
   );
   var _wasCorrect = false;
   var _combo = 0;
+  var _broken = 0;
+  Offset? _tapLocal;
+  Offset? _tapGlobal;
+  final _bursts = <Widget>[];
+  var _burstId = 0;
+  String? _milestone;
   Timer? _idle;
   var _idleTick = 0;
 
@@ -68,11 +81,76 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
     if (widget.reviewing != old.reviewing || widget.round != old.round) {
       _armIdle();
     }
+    if (widget.round != old.round) {
+      _bursts.clear();
+      _milestone = null;
+      _broken = 0;
+      _tapLocal = null;
+      _tapGlobal = null;
+    }
     if (widget.reviewing && !old.reviewing) {
       _wasCorrect = widget.correct;
+      _broken = widget.correct ? 0 : _combo;
       _combo = widget.correct ? _combo + 1 : 0;
       widget.correct ? Haptics.success() : Haptics.miss();
       if (!Motion.still(context)) _hit.forward(from: 0);
+      _celebrateAnswer();
+    }
+  }
+
+  void _celebrateAnswer() {
+    if (!Motion.celebrate(context)) {
+      if (widget.correct) widget.onOrbsArrived?.call();
+      return;
+    }
+    final glow =
+        GameSkillScope.maybeOf(
+          context,
+        )?.colors(Theme.of(context).brightness).glow ??
+        Theme.of(context).colorScheme.primary;
+    final box = context.findRenderObject() as RenderBox?;
+    final origin =
+        _tapLocal ?? (box == null ? Offset.zero : box.size.center(Offset.zero));
+    _bursts.add(
+      Positioned.fill(
+        key: ValueKey(_burstId++),
+        child: TouchBurst(
+          origin: origin,
+          color: glow,
+          correct: widget.correct,
+          strength: math.min(1 + _combo / 4, 3),
+        ),
+      ),
+    );
+    if (widget.correct && _combo >= 5 && _combo % 5 == 0) {
+      final copy = AppLocalizations.of(context);
+      _milestone = _combo >= 15
+          ? copy.comboSuper
+          : _combo >= 10
+          ? copy.comboGreat
+          : copy.comboNice;
+    }
+    if (widget.correct) {
+      final target = widget.flyTarget;
+      final from =
+          _tapGlobal ??
+          box?.localToGlobal(box.size.center(Offset.zero)) ??
+          Offset.zero;
+      if (target == null) {
+        widget.onOrbsArrived?.call();
+      } else {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) return;
+          flyOrbs(
+            context: context,
+            from: from,
+            target: target,
+            color: glow,
+            count: math.min(3 + _combo, 8),
+            onArrive: widget.onOrbsArrived,
+          );
+        });
+      }
     }
   }
 
@@ -102,6 +180,8 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
             : 1.0;
         final dx = moving && !_wasCorrect
             ? 9 * math.sin(t * math.pi * 6) * (1 - t)
+            : moving && _wasCorrect && _combo >= 10 && _combo % 10 == 0
+            ? 5 * math.sin(t * math.pi * 8) * (1 - t)
             : 0.0;
         return Transform(
           alignment: Alignment.center,
@@ -111,7 +191,11 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
         );
       },
       child: Listener(
-        onPointerDown: (_) => _armIdle(),
+        onPointerDown: (event) {
+          _armIdle();
+          _tapLocal = event.localPosition;
+          _tapGlobal = event.position;
+        },
         child: TweenAnimationBuilder<double>(
           key: ValueKey(_idleTick),
           tween: Tween(begin: _idleTick == 0 ? 1 : 0, end: 1),
@@ -178,6 +262,41 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
               ),
             ),
           ),
+        // A wrong answer flashes the board edge red once.
+        if (widget.reviewing && !_wasCorrect)
+          Positioned.fill(
+            child: IgnorePointer(
+              child: TweenAnimationBuilder<double>(
+                key: ValueKey(widget.round),
+                tween: Tween(begin: 1, end: 0),
+                duration: Motion.of(context, MotionToken.slowEffects) * 2,
+                builder: (context, t, _) => DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(16),
+                    color: const Color(0xffef4444).withValues(alpha: .07 * t),
+                    border: Border.all(
+                      color: const Color(0xffef4444).withValues(alpha: t),
+                      width: 3,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ..._bursts,
+        if (_milestone case final word? when celebrate && widget.reviewing)
+          Positioned(
+            top: 40,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: MilestoneWord(
+                key: ValueKey(_combo),
+                word: word,
+                color: glow,
+              ),
+            ),
+          ),
         // Every fifth right answer in a row gets a short cheer.
         if (celebrate && widget.reviewing && _combo >= 5 && _combo % 5 == 0)
           Positioned(
@@ -192,11 +311,17 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
               ),
             ),
           ),
-        if (_combo >= 3 && widget.reviewing && _combo % 5 != 0)
+        if (celebrate && (_combo >= 2 || _broken >= 3))
           Positioned(
-            top: -6,
-            right: 0,
-            child: _ComboBadge(count: _combo, color: glow),
+            top: -12,
+            right: 4,
+            child: IgnorePointer(
+              child: ComboMeter(
+                combo: _combo,
+                broken: widget.reviewing ? _broken : 0,
+                color: glow,
+              ),
+            ),
           ),
       ],
     );

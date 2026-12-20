@@ -16669,5 +16669,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "comboNice": "Nice!",
+  "comboGreat": "Great!",
+  "comboSuper": "Amazing!",
+  "goCue": "Go!"
 }

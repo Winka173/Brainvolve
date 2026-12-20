@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/design/motion.dart';
@@ -443,6 +444,56 @@ class RoundDots extends StatelessWidget {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// Right answers so far, as a small pill that bumps each time orbs land.
+class ScorePill extends StatelessWidget {
+  const ScorePill({required this.count, required this.bumps, super.key});
+
+  final int count;
+  final ValueListenable<int> bumps;
+
+  @override
+  Widget build(BuildContext context) {
+    final skill = GameSkillScope.maybeOf(
+      context,
+    )?.colors(Theme.of(context).brightness);
+    final glow = skill?.glow ?? Theme.of(context).colorScheme.primary;
+    return ValueListenableBuilder<int>(
+      valueListenable: bumps,
+      builder: (context, bump, child) => TweenAnimationBuilder<double>(
+        key: ValueKey(bump),
+        tween: Tween(begin: bump == 0 ? 1 : 1.3, end: 1),
+        duration: const Duration(milliseconds: 320),
+        curve: Curves.easeOutBack,
+        builder: (context, scale, child) =>
+            Transform.scale(scale: scale, child: child),
+        child: child,
+      ),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          color: glow.withValues(alpha: .16),
+          border: Border.all(color: glow.withValues(alpha: .5)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.check_circle_rounded, size: 16, color: glow),
+            const SizedBox(width: 4),
+            Text(
+              '$count',
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                fontWeight: FontWeight.w900,
+                color: skill?.ink,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

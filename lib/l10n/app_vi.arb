@@ -4025,5 +4025,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "comboNice": "Hay!",
+  "comboGreat": "Tuyệt!",
+  "comboSuper": "Siêu đỉnh!",
+  "goCue": "Bắt đầu!"
 }

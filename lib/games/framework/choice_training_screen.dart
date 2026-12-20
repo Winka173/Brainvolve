@@ -21,6 +21,7 @@ import '../../core/storage/game_history.dart';
 import 'active_training_clock.dart';
 import 'choice_run.dart';
 import 'board_kit.dart';
+import 'play_effects.dart';
 import 'puzzle_level_ui.dart';
 import 'puzzle_levels.dart';
 import 'result_insights.dart';
@@ -114,6 +115,9 @@ class _ChoiceTrainingScreenState<
   var _tier = 0;
   var _levelMode = false;
   final _roundResults = <int, bool>{};
+  final _scoreKey = GlobalKey();
+  final _orbArrivals = ValueNotifier<int>(0);
+  var _goTick = 0;
   var _level = 1;
   var _completedLevels = <int>{};
   var _levelsLoaded = false;
@@ -151,6 +155,7 @@ class _ChoiceTrainingScreenState<
     _clock.stop();
     _latency?.stop();
     _scroll.dispose();
+    _orbArrivals.dispose();
     super.dispose();
   }
 
@@ -201,6 +206,7 @@ class _ChoiceTrainingScreenState<
       _clock.restore(session.activeMs);
       _stage = fresh && _foreground ? _Stage.puzzle : _Stage.paused;
       _freshCue = _stage == _Stage.puzzle;
+      if (_stage == _Stage.puzzle && session.revision == 0) _goTick++;
     });
     _top();
     _startClock();
@@ -753,10 +759,21 @@ class _ChoiceTrainingScreenState<
         ),
       if (!_practice && widget.showRoundProgress) ...[
         const SizedBox(height: 6),
-        RoundDots(
-          round: run.round,
-          count: run.roundCount,
-          results: _roundResults,
+        Row(
+          children: [
+            Expanded(
+              child: RoundDots(
+                round: run.round,
+                count: run.roundCount,
+                results: _roundResults,
+              ),
+            ),
+            ScorePill(
+              key: _scoreKey,
+              count: _roundResults.values.where((right) => right).length,
+              bumps: _orbArrivals,
+            ),
+          ],
         ),
       ],
       const SizedBox(height: 8),
@@ -790,28 +807,56 @@ class _ChoiceTrainingScreenState<
             ),
           ),
         ),
-      AnswerFeedback(
-        round: run.round,
-        reviewing: run.reviewing,
-        correct: run.correct,
-        // The board repaints alone while feedback effects animate around it.
-        child: RepaintBoundary(
-          child: BoardSkin(
-            skill: GameSkillScope.maybeOf(context),
-            child: Builder(
-              // A fresh context below the skin, so headings and buttons the
-              // board builds pick up the board theme.
-              builder: (context) => Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: widget.buildBoard(
-                  context,
-                  run,
-                  locked || exhausted || run.reviewing ? null : _act,
+      Stack(
+        clipBehavior: Clip.none,
+        children: [
+          AnswerFeedback(
+            round: run.round,
+            reviewing: run.reviewing,
+            correct: run.correct,
+            flyTarget: !_practice && widget.showRoundProgress
+                ? _scoreKey
+                : null,
+            onOrbsArrived: () => _orbArrivals.value++,
+            // The board repaints alone while feedback effects animate around it.
+            child: RepaintBoundary(
+              child: BoardSkin(
+                skill: GameSkillScope.maybeOf(context),
+                child: Builder(
+                  // A fresh context below the skin, so headings and buttons the
+                  // board builds pick up the board theme.
+                  builder: (context) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: widget.buildBoard(
+                      context,
+                      run,
+                      locked || exhausted || run.reviewing ? null : _act,
+                    ),
+                  ),
                 ),
               ),
             ),
           ),
-        ),
+          // A short "Go!" over the first board of a fresh session.
+          if (_goTick > 0 &&
+              run.round == 0 &&
+              !run.reviewing &&
+              !_practice &&
+              Motion.celebrate(context))
+            Positioned.fill(
+              child: Center(
+                child: MilestoneWord(
+                  key: ValueKey(_goTick),
+                  word: copy.goCue,
+                  color:
+                      GameSkillScope.maybeOf(
+                        context,
+                      )?.colors(Theme.of(context).brightness).glow ??
+                      Theme.of(context).colorScheme.primary,
+                ),
+              ),
+            ),
+        ],
       ),
     ];
   }

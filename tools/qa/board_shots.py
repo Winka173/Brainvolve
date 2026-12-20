@@ -23,6 +23,8 @@ def main():
     parser.add_argument("--tag", default="shot")
     parser.add_argument("--games", default=",".join(GAMES))
     parser.add_argument("--dark", action="store_true")
+    parser.add_argument("--tap", action="store_true",
+                        help="also tap an answer and capture the effect mid-flight")
     args = parser.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -48,6 +50,19 @@ def main():
                         english.first.click()
                         page.wait_for_timeout(900)
                     page.screenshot(path=str(out / f"{args.tag}-{game}.png"))
+                    if args.tap:
+                        skip = {"Pause", "Help", "Back", "Rules", "Settings"}
+                        buttons = page.get_by_role("button")
+                        for i in range(buttons.count()):
+                            b = buttons.nth(i)
+                            name = (b.get_attribute("aria-label") or b.inner_text() or "").strip()
+                            if name and name not in skip and b.is_enabled() and b.bounding_box() and b.bounding_box()["y"] > 260:
+                                b.click()
+                                break
+                        page.wait_for_timeout(170)
+                        page.screenshot(path=str(out / f"{args.tag}-{game}-tap1.png"))
+                        page.wait_for_timeout(250)
+                        page.screenshot(path=str(out / f"{args.tag}-{game}-tap2.png"))
                     print("shot", game)
                 except Exception as error:  # noqa: BLE001
                     page.screenshot(path=str(out / f"{args.tag}-{game}-fail.png"))
