@@ -387,6 +387,7 @@ import '../../features/journey/training_progress.dart';
 import '../../features/training/daily_training.dart';
 import 'app_settings.dart';
 import 'game_history.dart';
+import 'app_state_backup.dart';
 import 'progress_backup.dart';
 import 'progression_backup.dart';
 
@@ -752,8 +753,51 @@ final class MemorySqlStore
       garden: await _exportGarden(db),
       progression: await _exportProgression(db),
       additionAssessments: assessment.isEmpty ? null : assessment,
+      appState: await _exportAppState(db),
     );
   });
+
+  static Future<AppStateBackup?> _exportAppState(_SessionDatabase db) async {
+    final rows = await db
+        .customSelect('SELECT key, value FROM app_state ORDER BY key')
+        .get();
+    final entries = {
+      for (final row in rows)
+        if (AppStateBackup.shareable(row.read<String>('key')))
+          row.read<String>('key'): row.read<String>('value'),
+    };
+    // Always present (possibly empty), so every new backup is v19.
+    return AppStateBackup(entries);
+  }
+
+  /// Replace drops this device's shareable rows first; merge keeps local
+  /// settings and unions level progress and favourites.
+  static Future<void> _restoreAppState(
+    _SessionDatabase db,
+    AppStateBackup backup,
+    RestoreMode mode,
+  ) async {
+    final local = {
+      for (final row
+          in await db.customSelect('SELECT key, value FROM app_state').get())
+        row.read<String>('key'): row.read<String>('value'),
+    };
+    if (mode == RestoreMode.replace) {
+      for (final key in local.keys.where(AppStateBackup.shareable)) {
+        await db.customStatement('DELETE FROM app_state WHERE key = ?', [key]);
+      }
+      local.clear();
+    }
+    for (final MapEntry(:key, :value) in backup.entries.entries) {
+      await db.customStatement(
+        '''
+        INSERT INTO app_state (key, value) VALUES (?, ?)
+        ON CONFLICT (key) DO UPDATE SET value = excluded.value
+        ''',
+        [key, AppStateBackup.merge(key, local[key], value)],
+      );
+    }
+  }
 
   @override
   Future<void> resetLocalProgress() => _transaction((db) async {
@@ -1890,6 +1934,9 @@ final class MemorySqlStore
     }
     if (backup.progression case final progression?) {
       await _restoreProgression(db, progression, mode);
+    }
+    if (backup.appState case final appState?) {
+      await _restoreAppState(db, appState, mode);
     }
     await _creditOlderCompletions(db);
     await _reconcileDailyActivities(db);

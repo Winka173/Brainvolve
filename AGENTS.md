@@ -11,7 +11,7 @@ Use targeted search. Do not re-read the whole repo or the 55 KB spec; read only 
 
 ## Stack
 - Flutter 3.44.9 / Dart 3.12.2 (verified baseline). Dependencies are pinned in `pubspec.yaml` with `flutter_lints`.
-- Persistence: drift 2.35.4, SQLite on native (`progress_database_native.dart`) and a separate Web implementation (`progress_database_web.dart`). Backup format is v18.
+- Persistence: drift 2.35.4, SQLite on native (`progress_database_native.dart`) and a separate Web implementation (`progress_database_web.dart`). Backup format is v19 (v19 adds the app_state document: level progress, favourites, comfort settings; premium and cloud bookkeeping stay local).
 - l10n: EN and VI ARB files in `lib/l10n/`, plus `lib/l10n/game_copy.dart`. `lib/l10n/generated/` is git-ignored, so run `flutter gen-l10n` after any ARB edit.
 - There is no Riverpod and no Flame in the code yet, although the spec suggests both. Check `pubspec.yaml` before you assume a package.
 - QA tooling: Python 3.11 + Playwright (`tools/qa/*_smoke.py`), Dart replay validators (`tools/validation/`), asset scripts (`tools/asset_pipeline/`).

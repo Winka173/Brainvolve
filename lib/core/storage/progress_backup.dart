@@ -375,6 +375,7 @@ import '../../games/speed/quick_match_rules.dart';
 import '../../games/speed/quick_match_session.dart';
 import '../../games/speed/reaction_tap_rules.dart';
 import '../../games/speed/reaction_tap_session.dart';
+import 'app_state_backup.dart';
 import 'progression_backup.dart';
 
 typedef ProgressEntry = ({MemorySession session, int? completedMs});
@@ -590,6 +591,7 @@ final class ProgressBackup {
     GardenBackup? garden,
     ProgressionBackup? progression,
     Iterable<AdditionSession>? additionAssessments,
+    AppStateBackup? appState,
   }) : this._(
          entries,
          logicSessions,
@@ -779,6 +781,7 @@ final class ProgressBackup {
          garden: garden,
          progression: progression,
          additionAssessments: additionAssessments,
+         appState: appState,
          scoped:
              additionSessions != null ||
              rotationSessions != null ||
@@ -964,7 +967,8 @@ final class ProgressBackup {
              flightPathSessions != null ||
              garden != null ||
              progression != null ||
-             additionAssessments != null,
+             additionAssessments != null ||
+             appState != null,
        );
 
   ProgressBackup._(
@@ -1157,6 +1161,7 @@ final class ProgressBackup {
     this.garden,
     this.progression,
     Iterable<AdditionSession>? additionAssessments,
+    this.appState,
   }) : entries = List.unmodifiable(entries),
        additionAssessments = additionAssessments == null
            ? null
@@ -1766,7 +1771,8 @@ final class ProgressBackup {
   }
 
   static const format = 'cognivia-progress';
-  static const latestVersion = expandedCatalogVersion;
+  static const latestVersion = appStateVersion;
+  static const appStateVersion = 19;
   static const expandedCatalogVersion = 18;
   static const dualTimeVersion = 17;
   static const patternTimeVersion = 16;
@@ -2167,6 +2173,9 @@ final class ProgressBackup {
   final GardenBackup? garden;
   final ProgressionBackup? progression;
   final List<AdditionSession>? additionAssessments;
+
+  /// Level progress, favourites and comfort settings (v19).
+  final AppStateBackup? appState;
   final bool _scoped;
   late final bool _hasMemoryTime = entries.any(
     (entry) => entry.session.activeMs != null,
@@ -2376,7 +2385,9 @@ final class ProgressBackup {
     FlightPathDeck.gameId: ?flightPathSessions,
   };
 
-  int get version => _referenceGames.keys.any(_expansionGames.contains)
+  int get version => appState != null
+      ? appStateVersion
+      : _referenceGames.keys.any(_expansionGames.contains)
       ? expandedCatalogVersion
       : _hasDualTime
       ? dualTimeVersion
@@ -2490,6 +2501,7 @@ final class ProgressBackup {
               if (garden case final document?) 'garden': document.toJson(),
               if (progression case final document?)
                 'progression': document.toJson(),
+              if (appState case final document?) 'appState': document.toJson(),
               if (additionAssessments case final sessions?)
                 'assessment': {
                   'version': AdditionAssessment.version,
@@ -2534,6 +2546,7 @@ final class ProgressBackup {
     final GardenBackup? garden;
     final ProgressionBackup? progression;
     final List<AdditionSession>? additionAssessments;
+    final AppStateBackup? appState;
     final Set<String> games;
     final Object? data;
     if (scoped) {
@@ -2552,13 +2565,19 @@ final class ProgressBackup {
           (version >= memoryTimeVersion &&
               decoded is Map &&
               decoded.containsKey('assessment'));
+      final hasAppState =
+          version >= appStateVersion &&
+          decoded is Map &&
+          decoded.containsKey('appState');
       final scope = _record(decoded, {
         'games',
         'sessions',
         if (hasGarden) 'garden',
         if (hasProgression) 'progression',
         if (hasAssessment) 'assessment',
+        if (hasAppState) 'appState',
       });
+      appState = hasAppState ? AppStateBackup.decode(scope['appState']) : null;
       garden = hasGarden ? GardenBackup.decode(scope['garden']) : null;
       progression = hasProgression
           ? ProgressionBackup.decode(scope['progression'])
@@ -2576,7 +2595,9 @@ final class ProgressBackup {
       }
       games = listed.cast<String>().toSet();
       final expanded = games.any(_expansionGames.contains);
-      if (expanded != (version >= expandedCatalogVersion)) {
+      // From v19 the version may rise for the app-state document alone.
+      if (version < appStateVersion &&
+          expanded != (version >= expandedCatalogVersion)) {
         throw const FormatException('Unexpected expansion game scope.');
       }
       data = scope['sessions'];
@@ -2584,6 +2605,7 @@ final class ProgressBackup {
       garden = null;
       progression = null;
       additionAssessments = null;
+      appState = null;
       games = {
         MemorySession.gameId,
         if (version >= 2) LogicPuzzle.gameId,
@@ -3871,6 +3893,7 @@ final class ProgressBackup {
       garden: garden,
       progression: progression,
       additionAssessments: additionAssessments,
+      appState: appState,
     );
   }
 

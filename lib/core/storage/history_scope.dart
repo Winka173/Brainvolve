@@ -6,11 +6,7 @@ import 'game_history.dart';
 /// shell, so result screens can compare with past sessions without threading
 /// the store through every game constructor.
 class HistoryScope extends InheritedWidget {
-  const HistoryScope({
-    required this.store,
-    required super.child,
-    super.key,
-  });
+  const HistoryScope({required this.store, required super.child, super.key});
 
   final GameHistoryStore store;
 
