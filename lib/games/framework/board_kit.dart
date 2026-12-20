@@ -1087,3 +1087,24 @@ class _AuroraPainter extends CustomPainter {
   @override
   bool shouldRepaint(_AuroraPainter old) => old.time != time;
 }
+
+/// Beats a few times to point at the blank to fill, then rests.
+class BlankPulse extends StatelessWidget {
+  const BlankPulse({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (Motion.still(context)) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 900),
+      builder: (context, t, child) => Transform.scale(
+        scale: 1 + .22 * math.sin(t * math.pi * 3).abs() * (1 - t),
+        child: child,
+      ),
+      child: child,
+    );
+  }
+}

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/board_kit.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/answer_feedback.dart';
 import '../framework/choice_training_screen.dart';
@@ -117,7 +118,12 @@ List<Widget> _board(
               border: Border.all(color: colors.primary),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(Icons.question_mark, color: colors.onPrimaryContainer),
+            child: BlankPulse(
+              child: Icon(
+                Icons.question_mark,
+                color: colors.onPrimaryContainer,
+              ),
+            ),
           ),
         ),
       ],
