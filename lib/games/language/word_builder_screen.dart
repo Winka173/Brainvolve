@@ -635,6 +635,12 @@ class _WordBuilderScreenState
                     ? null
                     : () => _pick(index),
                 style: OutlinedButton.styleFrom(
+                  backgroundColor: const Color(0xfff6dcaa),
+                  disabledBackgroundColor: const Color(
+                    0xfff6dcaa,
+                  ).withValues(alpha: .4),
+                  foregroundColor: const Color(0xff5b3a12),
+                  side: const BorderSide(color: Color(0xffc9934d), width: 1.5),
                   minimumSize: const Size(54, 56),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 10,
@@ -649,7 +655,9 @@ class _WordBuilderScreenState
                   child: ExcludeSemantics(
                     child: Text(
                       value.toUpperCase(),
-                      style: theme.textTheme.titleLarge,
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w900,
+                      ),
                     ),
                   ),
                 ),

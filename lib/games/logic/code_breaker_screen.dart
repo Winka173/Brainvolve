@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/board_kit.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import 'code_breaker_rules.dart';
@@ -155,17 +156,46 @@ class _Draft extends StatelessWidget {
               width: 47,
               height: 51,
               alignment: Alignment.center,
+              // Filled slots are glossy beads that pop in; empty ones are
+              // sunken sockets.
               decoration: BoxDecoration(
-                color: slot < code.length
-                    ? colors.primaryContainer
-                    : colors.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: colors.outlineVariant),
+                gradient: slot < code.length
+                    ? RadialGradient(
+                        center: const Alignment(-.35, -.45),
+                        colors: [
+                          Color.lerp(colors.primary, Colors.white, .55)!,
+                          colors.primary,
+                        ],
+                      )
+                    : null,
+                color: slot < code.length ? null : colors.surfaceContainerLow,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(
+                  color: slot < code.length
+                      ? Color.lerp(colors.primary, Colors.black, .2)!
+                      : colors.outlineVariant,
+                  width: 1.5,
+                ),
+                boxShadow: slot < code.length
+                    ? [
+                        BoxShadow(
+                          color: colors.primary.withValues(alpha: .35),
+                          blurRadius: 8,
+                          offset: const Offset(0, 3),
+                        ),
+                      ]
+                    : null,
               ),
               child: slot < code.length
-                  ? Text(
-                      code[slot].toUpperCase(),
-                      style: Theme.of(context).textTheme.titleLarge,
+                  ? PopIn(
+                      key: ValueKey((slot, code[slot])),
+                      child: Text(
+                        code[slot].toUpperCase(),
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: colors.onPrimary,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
                     )
                   : Icon(
                       Icons.horizontal_rule_rounded,
