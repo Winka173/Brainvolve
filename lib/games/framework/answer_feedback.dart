@@ -219,14 +219,19 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
             alignment: Alignment.topCenter,
             children: [...previous, ?current],
           ),
+          // The next board drops in from above and settles; the old one
+          // fades out where it was.
           transitionBuilder: (child, animation) => FadeTransition(
             opacity: animation,
             child: SlideTransition(
               position: Tween(
-                begin: const Offset(.08, 0),
+                begin: const Offset(0, -.06),
                 end: Offset.zero,
               ).animate(animation),
-              child: child,
+              child: ScaleTransition(
+                scale: Tween(begin: .94, end: 1.0).animate(animation),
+                child: child,
+              ),
             ),
           ),
           child: KeyedSubtree(key: ValueKey(widget.round), child: board),

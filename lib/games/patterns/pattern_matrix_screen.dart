@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/design/skill_palette.dart';
+import '../framework/board_kit.dart';
 import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
@@ -314,7 +316,10 @@ class _PatternMatrixScreenState
                       ),
                     switch (_stage) {
                       _Stage.setup => _setup(copy, locked),
-                      _Stage.puzzle => _puzzle(copy, locked),
+                      _Stage.puzzle => BoardSkin(
+                        skill: GameSkillScope.maybeOf(context),
+                        child: _puzzle(copy, locked),
+                      ),
                       _Stage.paused => _paused(copy, locked),
                       _Stage.result => _result(copy),
                     },

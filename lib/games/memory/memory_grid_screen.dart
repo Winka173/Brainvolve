@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../framework/board_kit.dart';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -412,7 +413,10 @@ class _MemoryGridScreenState
                             _Phase.setup => _setup(copy),
                             _Phase.preview ||
                             _Phase.recall ||
-                            _Phase.feedback => _round(copy),
+                            _Phase.feedback => BoardSkin(
+                              skill: GameSkillScope.maybeOf(context),
+                              child: _round(copy),
+                            ),
                             _Phase.results => _results(copy),
                           },
                   ),

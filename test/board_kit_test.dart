@@ -71,4 +71,25 @@ void main() {
     await tester.pumpWidget(dots(1));
     expect(find.byType(AnimatedContainer), findsNothing);
   });
+
+  testWidgets('disabled buttons look disabled inside a skin', (tester) async {
+    late BuildContext inner;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: BoardSkin(
+          skill: SkillAxis.problemSolving,
+          child: Builder(
+            builder: (context) {
+              inner = context;
+              return const SizedBox();
+            },
+          ),
+        ),
+      ),
+    );
+    final style = Theme.of(inner).outlinedButtonTheme.style!;
+    final on = style.foregroundColor!.resolve({})!;
+    final off = style.foregroundColor!.resolve({WidgetState.disabled})!;
+    expect(off.a, lessThan(on.a * .5));
+  });
 }

@@ -1,4 +1,6 @@
 import 'dart:async';
+import '../../core/design/skill_palette.dart';
+import '../framework/board_kit.dart';
 import 'dart:math';
 
 import 'package:flutter/gestures.dart';
@@ -477,9 +479,15 @@ class _ReactionTapScreenState
                       switch (_stage) {
                         _Stage.setup => _setup(copy),
                         _Stage.ready => _ready(copy),
-                        _Stage.trial => _target(copy),
+                        _Stage.trial => BoardSkin(
+                          skill: GameSkillScope.maybeOf(context),
+                          child: _target(copy),
+                        ),
                         _Stage.saving => const SizedBox.shrink(),
-                        _Stage.feedback => _response(copy),
+                        _Stage.feedback => BoardSkin(
+                          skill: GameSkillScope.maybeOf(context),
+                          child: _response(copy),
+                        ),
                         _Stage.paused => _paused(copy),
                         _Stage.result => _result(copy),
                       },

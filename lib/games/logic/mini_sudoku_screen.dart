@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import '../../core/design/skill_palette.dart';
+import '../framework/board_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -298,7 +300,15 @@ class _MiniSudokuScreenState
                     const SizedBox(height: 12),
                     ...switch (_stage) {
                       _Stage.setup => _options(copy, locked),
-                      _Stage.playing => _board(copy, locked),
+                      _Stage.playing => [
+                        BoardSkin(
+                          skill: GameSkillScope.maybeOf(context),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: _board(copy, locked),
+                          ),
+                        ),
+                      ],
                       _Stage.paused => _paused(copy, locked),
                       _Stage.result => _result(copy),
                     },

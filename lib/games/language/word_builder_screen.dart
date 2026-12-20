@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/design/skill_palette.dart';
+import '../framework/board_kit.dart';
 import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 
@@ -459,8 +461,14 @@ class _WordBuilderScreenState
                     else
                       switch (_stage) {
                         _Stage.setup => _setup(copy),
-                        _Stage.tray => _tray(copy),
-                        _Stage.review => _review(copy),
+                        _Stage.tray => BoardSkin(
+                          skill: GameSkillScope.maybeOf(context),
+                          child: _tray(copy),
+                        ),
+                        _Stage.review => BoardSkin(
+                          skill: GameSkillScope.maybeOf(context),
+                          child: _review(copy),
+                        ),
                         _Stage.paused => _paused(copy),
                         _Stage.result => _result(copy),
                       },

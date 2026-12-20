@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import '../../core/design/skill_palette.dart';
+import '../framework/board_kit.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/audio/feedback_audio.dart';
@@ -494,8 +496,14 @@ class _ColorConflictScreenState
                     else
                       switch (_stage) {
                         _Stage.setup => _setup(copy),
-                        _Stage.example => _board(copy, example: true),
-                        _Stage.prompt => _board(copy, example: false),
+                        _Stage.example => BoardSkin(
+                          skill: GameSkillScope.maybeOf(context),
+                          child: _board(copy, example: true),
+                        ),
+                        _Stage.prompt => BoardSkin(
+                          skill: GameSkillScope.maybeOf(context),
+                          child: _board(copy, example: false),
+                        ),
                         _Stage.pause => _pausePanel(copy),
                         _Stage.result => _result(copy),
                       },

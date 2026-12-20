@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import '../../core/design/skill_palette.dart';
+import '../framework/board_kit.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/audio/feedback_audio.dart';
@@ -457,7 +459,10 @@ class _QuickAdditionScreenState
                     else
                       switch (_stage) {
                         _Stage.setup => _setup(copy),
-                        _Stage.question => _question(copy),
+                        _Stage.question => BoardSkin(
+                          skill: GameSkillScope.maybeOf(context),
+                          child: _question(copy),
+                        ),
                         _Stage.paused => _pauseView(copy),
                         _Stage.results => _results(copy),
                       },

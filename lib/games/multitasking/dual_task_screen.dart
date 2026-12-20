@@ -1,4 +1,6 @@
 import 'dart:async';
+import '../../core/design/skill_palette.dart';
+import '../framework/board_kit.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -418,7 +420,10 @@ class _DualTaskScreenState
                       ),
                     switch (_stage) {
                       _Stage.setup => _setup(copy),
-                      _Stage.active => _active(copy),
+                      _Stage.active => BoardSkin(
+                        skill: GameSkillScope.maybeOf(context),
+                        child: _active(copy),
+                      ),
                       _Stage.paused => _paused(copy),
                       _Stage.result => _result(copy),
                     },

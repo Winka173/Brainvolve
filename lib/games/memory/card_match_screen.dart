@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/design/skill_palette.dart';
+import '../framework/board_kit.dart';
 import '../../core/audio/feedback_audio.dart';
 import '../../core/audio/feedback_cue.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -274,7 +276,15 @@ class _CardMatchScreenState
                     const SizedBox(height: 12),
                     ...switch (_stage) {
                       _CardStage.setup => _options(copy, locked),
-                      _CardStage.board => _board(copy, locked),
+                      _CardStage.board => [
+                        BoardSkin(
+                          skill: GameSkillScope.maybeOf(context),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: _board(copy, locked),
+                          ),
+                        ),
+                      ],
                       _CardStage.paused => _paused(copy, locked),
                       _CardStage.result => _results(copy),
                     },

@@ -4,6 +4,7 @@ python -X utf8 tools/qa/board_shots.py --build build/qa-board-preview-web --out 
 """
 import argparse
 import functools
+import re
 import threading
 from http.server import ThreadingHTTPServer
 from pathlib import Path
@@ -41,9 +42,9 @@ def main():
                     locale="en-US", entry=entry,
                 )
                 try:
-                    start = page.get_by_role("button", name="Start session", exact=True)
-                    start.wait_for(timeout=20000)
-                    start.click()
+                    start = page.get_by_role("button", name=re.compile(r"^Start"))
+                    start.first.wait_for(timeout=20000)
+                    start.first.click()
                     page.wait_for_timeout(1500)
                     english = page.get_by_role("button", name="English", exact=True)
                     if english.count():

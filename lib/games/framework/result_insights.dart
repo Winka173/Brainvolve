@@ -3,9 +3,11 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../core/cloud/cloud_account.dart';
+import '../../core/design/motion.dart';
 import '../../core/storage/game_history.dart';
 import '../../core/storage/history_scope.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'board_kit.dart';
 import 'game_definition.dart';
 
 /// Result-screen comparison block: a personal-best badge, a sparkline of the
@@ -100,10 +102,9 @@ class ResultInsights extends StatelessWidget {
       children.add(
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
-          child: Chip(
-            avatar: const Icon(Icons.emoji_events_rounded, size: 18),
-            label: Text(copy.resultNewBest),
-            backgroundColor: const Color(0xFFFFF3C4),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: _BestRibbon(label: copy.resultNewBest),
           ),
         ),
       );
@@ -219,4 +220,61 @@ class _PercentileLine extends StatelessWidget {
       },
     );
   }
+}
+
+/// A gold ribbon that drops in with a bounce and catches the light once.
+class _BestRibbon extends StatelessWidget {
+  const _BestRibbon({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+    tween: Tween(begin: Motion.still(context) ? 1 : 0, end: 1),
+    duration: const Duration(milliseconds: 700),
+    curve: Curves.bounceOut,
+    builder: (context, t, child) => Transform.translate(
+      offset: Offset(0, -18 * (1 - t)),
+      child: Opacity(opacity: t.clamp(0.0, 1.0), child: child),
+    ),
+    child: ShineSweep(
+      radius: 12,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          gradient: const LinearGradient(
+            colors: [Color(0xffffd54a), Color(0xfff59e0b)],
+          ),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x55f59e0b),
+              blurRadius: 10,
+              offset: Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(
+              Icons.emoji_events_rounded,
+              size: 20,
+              color: Color(0xff5c3a00),
+            ),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                label,
+                style: const TextStyle(
+                  color: Color(0xff5c3a00),
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }

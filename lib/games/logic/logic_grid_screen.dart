@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import '../../core/design/skill_palette.dart';
+import '../framework/board_kit.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/audio/feedback_audio.dart';
@@ -417,7 +419,14 @@ class _LogicGridScreenState
                       else
                         KeyedSubtree(
                           key: ValueKey(_teaching ? _practiceStep : 2),
-                          child: _board(copy, puzzle, viewport.maxWidth >= 840),
+                          child: BoardSkin(
+                            skill: GameSkillScope.maybeOf(context),
+                            child: _board(
+                              copy,
+                              puzzle,
+                              viewport.maxWidth >= 840,
+                            ),
+                          ),
                         ),
                     ],
                   ),

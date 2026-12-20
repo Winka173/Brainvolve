@@ -729,6 +729,8 @@ class _ChoiceTrainingScreenState<
   }
 
   List<Widget> _paused(AppLocalizations copy, bool locked) => [
+    const _PauseBadge(),
+    const SizedBox(height: 12),
     ChoiceHeading(copy.paused),
     const SizedBox(height: 8),
     if (widget.showRoundProgress)
@@ -827,11 +829,23 @@ class _ChoiceTrainingScreenState<
                   // board builds pick up the board theme.
                   builder: (context) => Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: widget.buildBoard(
-                      context,
-                      run,
-                      locked || exhausted || run.reviewing ? null : _act,
-                    ),
+                    children: [
+                      for (final (i, part)
+                          in widget
+                              .buildBoard(
+                                context,
+                                run,
+                                locked || exhausted || run.reviewing
+                                    ? null
+                                    : _act,
+                              )
+                              .indexed)
+                        // Keyed parts carry their own lifecycle (timers, flips) and
+                        // stay exactly as built; the rest fade up in turn.
+                        part.key != null
+                            ? part
+                            : _Stagger(index: i, child: part),
+                    ],
                   ),
                 ),
               ),
@@ -940,26 +954,55 @@ class _ResultCard extends StatelessWidget {
     final skill = GameSkillScope.maybeOf(context)?.colors(theme.brightness);
     final background = skill?.tint ?? theme.colorScheme.primaryContainer;
     final foreground = skill?.ink ?? theme.colorScheme.onPrimaryContainer;
+    final glow = skill?.glow ?? theme.colorScheme.primary;
     final card = Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: background,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [background, Color.lerp(background, glow, .18)!],
+        ),
         borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: glow.withValues(alpha: .3)),
+        boxShadow: [
+          BoxShadow(
+            color: glow.withValues(alpha: .25),
+            blurRadius: 20,
+            offset: const Offset(0, 8),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _CountUp(
-            points: points,
-            builder: (value) => Text(
-              copy.colorInAppScore(value),
-              style: theme.textTheme.headlineMedium?.copyWith(
-                color: foreground,
-                fontFeatures: const [FontFeature.tabularFigures()],
+          Row(
+            children: [
+              ScoreRing(points: points, color: glow),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _CountUp(
+                      points: points,
+                      builder: (value) => Text(
+                        copy.colorInAppScore(value),
+                        style: theme.textTheme.headlineSmall?.copyWith(
+                          color: foreground,
+                          fontWeight: FontWeight.w800,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    ResultStars(points: points),
+                  ],
+                ),
               ),
-            ),
+            ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
           // Summary lines arrive one after another (55 ms apart).
           for (final (i, line) in lines.indexed)
             _Stagger(
@@ -988,7 +1031,7 @@ class _ResultCard extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          card,
+          ShineSweep(radius: 24, child: card),
           Positioned(
             bottom: -26,
             right: 16,
@@ -1334,6 +1377,46 @@ class _Stagger extends StatelessWidget {
         );
       },
       child: child,
+    );
+  }
+}
+
+/// A big pause symbol in a soft skill-coloured disc that pops in once.
+class _PauseBadge extends StatelessWidget {
+  const _PauseBadge();
+
+  @override
+  Widget build(BuildContext context) {
+    final glow =
+        GameSkillScope.maybeOf(
+          context,
+        )?.colors(Theme.of(context).brightness).glow ??
+        Theme.of(context).colorScheme.primary;
+    return ExcludeSemantics(
+      child: Center(
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: Motion.still(context) ? 1 : 0, end: 1),
+          duration: const Duration(milliseconds: 520),
+          curve: Curves.elasticOut,
+          builder: (context, t, child) =>
+              Transform.scale(scale: .5 + .5 * t, child: child),
+          child: Container(
+            width: 88,
+            height: 88,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: RadialGradient(
+                colors: [
+                  glow.withValues(alpha: .35),
+                  glow.withValues(alpha: .1),
+                ],
+              ),
+              border: Border.all(color: glow.withValues(alpha: .5), width: 2),
+            ),
+            child: Icon(Icons.pause_rounded, size: 52, color: glow),
+          ),
+        ),
+      ),
     );
   }
 }
