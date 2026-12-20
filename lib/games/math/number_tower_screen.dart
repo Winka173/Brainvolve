@@ -204,10 +204,34 @@ class _TowerCell extends StatelessWidget {
         container: true,
         excludeSemantics: true,
         label: label,
+        // Given numbers are carved blocks: a bevelled top edge and a darker
+        // base, so the pyramid reads as a stacked tower.
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: colors.surfaceContainerHighest,
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color.lerp(colors.surfaceContainerHighest, Colors.white, .35)!,
+                colors.surfaceContainerHighest,
+                Color.lerp(colors.surfaceContainerHighest, colors.shadow, .12)!,
+              ],
+              stops: const [0, .55, 1],
+            ),
             borderRadius: BorderRadius.circular(7),
+            border: Border(
+              bottom: BorderSide(
+                color: colors.outline.withValues(alpha: .6),
+                width: 3,
+              ),
+            ),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x22000000),
+                blurRadius: 3,
+                offset: Offset(0, 2),
+              ),
+            ],
           ),
           child: Padding(
             padding: const EdgeInsets.all(4),

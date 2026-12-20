@@ -72,6 +72,10 @@ class CubeStructurePainter extends CustomPainter {
         ], colors.surfaceContainerHighest);
       }
     }
+    final base = colors.primaryContainer;
+    final top = Color.lerp(base, Colors.white, .45)!;
+    final left = base;
+    final right = Color.lerp(base, colors.primary, .38)!;
     for (var depth = 0; depth <= 2 * (side - 1); depth++) {
       for (var row = 0; row < side; row++) {
         final col = depth - row;
@@ -85,9 +89,10 @@ class CubeStructurePainter extends CustomPainter {
           final e = project(col + 1, row, z - 1);
           final f = project(col + 1, row + 1, z - 1);
           final g = project(col, row + 1, z - 1);
-          face([d, c, f, g], colors.secondaryContainer);
-          face([b, c, f, e], colors.tertiaryContainer);
-          face([a, b, c, d], colors.primaryContainer);
+          // One light from the upper left: bright top, mid left, dark right.
+          face([d, c, f, g], left);
+          face([b, c, f, e], right);
+          face([a, b, c, d], top);
         }
       }
     }
