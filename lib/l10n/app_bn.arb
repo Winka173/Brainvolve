@@ -3939,5 +3939,8 @@
   "comboSuper": "অসাধারণ!",
   "goCue": "শুরু!",
   "finalRound": "শেষ রাউন্ড!",
-  "resultOptimal": "নিখুঁত! নির্ধারিত চালেই সমাধান করেছেন"
+  "resultOptimal": "নিখুঁত! নির্ধারিত চালেই সমাধান করেছেন",
+  "fastCue": "দ্রুত!",
+  "levelUnlocked": "লেভেল {n} আনলক হয়েছে",
+  "levelMilestone": "মাইলফলক ছুঁয়েছেন!"
 }

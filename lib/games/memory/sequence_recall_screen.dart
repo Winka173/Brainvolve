@@ -578,11 +578,25 @@ class _SequenceRecallScreenState
                     : const Duration(milliseconds: 120),
                 layoutBuilder: (current, _) =>
                     current ?? const SizedBox.shrink(),
+                transitionBuilder: (child, animation) => ScaleTransition(
+                  scale: CurvedAnimation(
+                    parent: animation,
+                    curve: Curves.easeOutBack,
+                  ),
+                  child: FadeTransition(opacity: animation, child: child),
+                ),
                 child: Text(
                   run.currentCue.toString(),
                   key: ValueKey(run.cueIndex),
                   style: theme.textTheme.displayMedium?.copyWith(
                     color: theme.colorScheme.onPrimaryContainer,
+                    fontWeight: FontWeight.w900,
+                    shadows: [
+                      Shadow(
+                        color: theme.colorScheme.primary.withValues(alpha: .5),
+                        blurRadius: 16,
+                      ),
+                    ],
                   ),
                 ),
               ),

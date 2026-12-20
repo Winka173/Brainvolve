@@ -673,15 +673,32 @@ class _QuickAdditionScreenState
           alignment: Alignment.center,
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: colors.tertiaryContainer,
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                colors.tertiaryContainer,
+                Color.lerp(colors.tertiaryContainer, colors.tertiary, .25)!,
+              ],
+            ),
             borderRadius: BorderRadius.circular(22),
+            boxShadow: [
+              BoxShadow(
+                color: colors.tertiary.withValues(alpha: .25),
+                blurRadius: 14,
+                offset: const Offset(0, 6),
+              ),
+            ],
           ),
-          child: Text(
-            '${question.first} + ${question.second}',
-            textAlign: TextAlign.center,
-            style: theme.textTheme.displayMedium?.copyWith(
-              color: colors.onTertiaryContainer,
-              fontWeight: FontWeight.w800,
+          child: PopIn(
+            key: ValueKey(question),
+            child: Text(
+              '${question.first} + ${question.second}',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.displayMedium?.copyWith(
+                color: colors.onTertiaryContainer,
+                fontWeight: FontWeight.w800,
+              ),
             ),
           ),
         ),

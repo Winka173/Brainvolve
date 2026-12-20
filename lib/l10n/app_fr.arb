@@ -3941,5 +3941,8 @@
   "comboSuper": "Incroyable !",
   "goCue": "C’est parti !",
   "finalRound": "Dernière manche !",
-  "resultOptimal": "Parfait ! Résolu en un minimum de coups"
+  "resultOptimal": "Parfait ! Résolu en un minimum de coups",
+  "fastCue": "Vite !",
+  "levelUnlocked": "Niveau {n} débloqué",
+  "levelMilestone": "Cap franchi !"
 }

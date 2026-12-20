@@ -3941,5 +3941,8 @@
   "comboSuper": "Fantastico!",
   "goCue": "Via!",
   "finalRound": "Ultimo round!",
-  "resultOptimal": "Perfetto! Risolto nel numero di mosse previsto"
+  "resultOptimal": "Perfetto! Risolto nel numero di mosse previsto",
+  "fastCue": "Presto!",
+  "levelUnlocked": "Livello {n} sbloccato",
+  "levelMilestone": "Traguardo raggiunto!"
 }

@@ -16675,5 +16675,15 @@
   "comboSuper": "Amazing!",
   "goCue": "Go!",
   "finalRound": "Final round!",
-  "resultOptimal": "Optimal! Solved in par"
+  "resultOptimal": "Optimal! Solved in par",
+  "fastCue": "Fast!",
+  "levelUnlocked": "Level {n} unlocked",
+  "@levelUnlocked": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "levelMilestone": "Milestone reached!"
 }

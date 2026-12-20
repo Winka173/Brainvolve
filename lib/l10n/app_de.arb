@@ -3941,5 +3941,8 @@
   "comboSuper": "Fantastisch!",
   "goCue": "Los!",
   "finalRound": "Letzte Runde!",
-  "resultOptimal": "Optimal! Mit der vorgegebenen Zugzahl gelöst"
+  "resultOptimal": "Optimal! Mit der vorgegebenen Zugzahl gelöst",
+  "fastCue": "Schnell!",
+  "levelUnlocked": "Level {n} freigeschaltet",
+  "levelMilestone": "Meilenstein erreicht!"
 }

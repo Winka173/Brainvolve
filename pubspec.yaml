@@ -41,6 +41,8 @@ dev_dependencies:
 flutter:
   generate: true
   uses-material-design: true
+  shaders:
+    - shaders/aurora.frag
   assets:
     - assets/fonts/OFL-Roboto.txt
     - assets/fonts/OFL-NotoSansMath.txt

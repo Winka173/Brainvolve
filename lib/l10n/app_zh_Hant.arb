@@ -3941,5 +3941,8 @@
   "comboSuper": "太厲害了！",
   "goCue": "開始！",
   "finalRound": "最後一回合！",
-  "resultOptimal": "最佳解！剛好用標準步數解開了"
+  "resultOptimal": "最佳解！剛好用標準步數解開了",
+  "fastCue": "快！",
+  "levelUnlocked": "已解鎖第 {n} 關",
+  "levelMilestone": "達成里程碑！"
 }

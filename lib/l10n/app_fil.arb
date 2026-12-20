@@ -3939,5 +3939,8 @@
   "comboSuper": "Ang husay mo!",
   "goCue": "Sige!",
   "finalRound": "Huling round!",
-  "resultOptimal": "Perpekto! Nalutas nang sakto sa par"
+  "resultOptimal": "Perpekto! Nalutas nang sakto sa par",
+  "fastCue": "Ang bilis!",
+  "levelUnlocked": "Na-unlock ang Level {n}",
+  "levelMilestone": "Naabot mo ang isang milestone!"
 }

@@ -118,6 +118,9 @@ class _ChoiceTrainingScreenState<
   final _scoreKey = GlobalKey();
   final _orbArrivals = ValueNotifier<int>(0);
   var _goTick = 0;
+  var _dotIdle = 0;
+  final _latencies = <int>[];
+  var _fastCandidate = false;
 
   /// Right answers in a row up to the latest graded round.
   int _streak() {
@@ -199,6 +202,7 @@ class _ChoiceTrainingScreenState<
 
   Future<void> _start() => _write(() async {
     _roundResults.clear();
+    _latencies.clear();
     if (_levelMode) {
       _tier = puzzleTierIndex(_level, 3);
       _seed = puzzleSeed(_level);
@@ -225,6 +229,7 @@ class _ChoiceTrainingScreenState<
 
   void _startPractice() {
     _roundResults.clear();
+    _latencies.clear();
     setState(() {
       clearStorageNotice();
       _practice = true;
@@ -307,6 +312,14 @@ class _ChoiceTrainingScreenState<
     final elapsed = _clock.stop()!;
     final advancing = action == ChoiceRun.advanceAction;
     final latency = _finishLatency();
+    if (!advancing && latency != null) {
+      // "Fast" means well under this player's own median so far.
+      final sorted = [..._latencies]..sort();
+      _fastCandidate =
+          sorted.length >= 3 && latency < sorted[sorted.length ~/ 2] * .65;
+      _latencies.add(latency);
+    }
+
     final recorded = advancing
         ? action
         : widget.responseAction?.call(action, latency) ?? action;
@@ -803,7 +816,7 @@ class _ChoiceTrainingScreenState<
                 child: ExcludeSemantics(
                   child: Mascot(
                     // Remounting per answer makes Dot react exactly once.
-                    key: ValueKey((run.round, run.reviewing)),
+                    key: ValueKey((run.round, run.reviewing, _dotIdle)),
                     mood: !run.reviewing
                         ? MascotMood.attention
                         : !run.correct
@@ -864,7 +877,12 @@ class _ChoiceTrainingScreenState<
             flyTarget: !_practice && widget.showRoundProgress
                 ? _scoreKey
                 : null,
-            onOrbsArrived: () => _orbArrivals.value++,
+            fast: _fastCandidate,
+            onIdle: () => setState(() => _dotIdle++),
+            onOrbsArrived: () {
+              _orbArrivals.value++;
+              if (mounted) FeedbackAudio.drum(context, hit: false);
+            },
             // The board repaints alone while feedback effects animate around it.
             child: RepaintBoundary(
               child: BoardSkin(
@@ -904,9 +922,9 @@ class _ChoiceTrainingScreenState<
               Motion.celebrate(context))
             Positioned.fill(
               child: Center(
-                child: MilestoneWord(
+                child: CountdownCue(
                   key: ValueKey(_goTick),
-                  word: copy.goCue,
+                  go: copy.goCue,
                   color:
                       GameSkillScope.maybeOf(
                         context,
@@ -934,6 +952,8 @@ class _ChoiceTrainingScreenState<
       ),
       if (GameSkillScope.gameOf(context) case final insightsGame?)
         ResultInsights(game: insightsGame, score: run.points, maximum: 100),
+      if (_levelMode && _levelRecorded && _level < puzzleLevelCount)
+        _UnlockBanner(next: _level + 1, milestone: _level % 10 == 0),
       const SizedBox(height: 18),
       // One tap to go again at the same level; the setup screen stays one
       // button away for changing it.
@@ -1080,6 +1100,29 @@ class _ResultCard extends StatelessWidget {
         clipBehavior: Clip.none,
         children: [
           ShineSweep(radius: 24, child: card),
+          Positioned.fill(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: AuroraOverlay(color: glow),
+            ),
+          ),
+          if (GameSkillScope.gameOf(context) case final art?)
+            Positioned(
+              top: 10,
+              right: 10,
+              width: 78,
+              height: 78,
+              child: IgnorePointer(
+                child: ExcludeSemantics(
+                  child: Opacity(
+                    opacity: .22,
+                    child: GameThumbnail(game: art, radius: 18),
+                  ),
+                ),
+              ),
+            ),
+          if (Motion.celebrate(context))
+            Positioned.fill(child: SessionEndBurst(color: glow)),
           Positioned(
             bottom: -26,
             right: 16,
@@ -1099,7 +1142,7 @@ class _ResultCard extends StatelessWidget {
     // A perfect score is the one result that gets confetti: the code-drawn
     // burst plus, with the Rive runtime, "Confetti Animation" by
     // sergeyz-GVQH4 (CC BY 4.0) for a couple of seconds.
-    if (points != 100) return withDot;
+    if (points < 90) return withDot;
     return CelebrationBurst(
       child: Stack(
         clipBehavior: Clip.none,
@@ -1466,5 +1509,75 @@ class _PauseBadge extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// "Level N unlocked": a lock shakes, springs open and the next level pops;
+/// every tenth level adds a milestone cheer and confetti.
+class _UnlockBanner extends StatelessWidget {
+  const _UnlockBanner({required this.next, required this.milestone});
+
+  final int next;
+  final bool milestone;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = AppLocalizations.of(context);
+    final glow =
+        GameSkillScope.maybeOf(
+          context,
+        )?.colors(Theme.of(context).brightness).glow ??
+        Theme.of(context).colorScheme.primary;
+    final still = Motion.still(context);
+    Widget banner = TweenAnimationBuilder<double>(
+      tween: Tween(begin: still ? 1 : 0, end: 1),
+      duration: const Duration(milliseconds: 900),
+      builder: (context, t, _) {
+        final open = t > .5;
+        final shake = open ? 0.0 : math.sin(t * math.pi * 10) * .25;
+        final pop = open
+            ? Curves.elasticOut.transform(((t - .5) / .5).clamp(0.0, 1.0))
+            : 0.0;
+        return Container(
+          margin: const EdgeInsets.only(top: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            color: glow.withValues(alpha: .14),
+            border: Border.all(color: glow.withValues(alpha: .45)),
+          ),
+          child: Row(
+            children: [
+              Transform.rotate(
+                angle: shake,
+                child: Transform.scale(
+                  scale: open ? .8 + .4 * pop : 1,
+                  child: Icon(
+                    open ? Icons.lock_open_rounded : Icons.lock_rounded,
+                    color: open ? const Color(0xfff59e0b) : glow,
+                    size: 28,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  milestone
+                      ? '${copy.levelMilestone} ${copy.levelUnlocked(next)}'
+                      : copy.levelUnlocked(next),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+    if (milestone && Motion.celebrate(context)) {
+      banner = CelebrationBurst(child: banner);
+    }
+    return banner;
   }
 }

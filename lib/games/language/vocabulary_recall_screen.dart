@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../framework/board_kit.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/buffered_round_input.dart';
 import '../framework/choice_training_screen.dart';
@@ -121,6 +122,10 @@ class _DefinitionBoard extends StatelessWidget {
           ),
         if (run.reviewing)
           Text(copy.vocabularyRecallAnswer(question.item.answer)),
+        if (run.reviewing) ...[
+          const SizedBox(height: 8),
+          LetterTiles(word: question.item.answer, correct: run.correct),
+        ],
       ],
     );
   }

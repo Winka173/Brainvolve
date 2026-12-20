@@ -3941,5 +3941,8 @@
   "comboSuper": "대단해요!",
   "goCue": "시작!",
   "finalRound": "마지막 라운드!",
-  "resultOptimal": "완벽해요! 최소 횟수로 풀었어요"
+  "resultOptimal": "완벽해요! 최소 횟수로 풀었어요",
+  "fastCue": "빠르네요!",
+  "levelUnlocked": "레벨 {n} 잠금 해제",
+  "levelMilestone": "목표 달성!"
 }

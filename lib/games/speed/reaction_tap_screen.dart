@@ -649,6 +649,31 @@ class _ReactionTapScreenState
                   padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
                     color: go ? colors.primary : colors.secondaryContainer,
+                    gradient: RadialGradient(
+                      radius: 1.1,
+                      colors: go
+                          ? [
+                              Color.lerp(colors.primary, Colors.white, .25)!,
+                              colors.primary,
+                            ]
+                          : [
+                              colors.secondaryContainer,
+                              Color.lerp(
+                                colors.secondaryContainer,
+                                colors.secondary,
+                                .18,
+                              )!,
+                            ],
+                    ),
+                    boxShadow: go
+                        ? [
+                            BoxShadow(
+                              color: colors.primary.withValues(alpha: .5),
+                              blurRadius: 26,
+                              spreadRadius: 2,
+                            ),
+                          ]
+                        : null,
                     border: Border.all(
                       color: _focused
                           ? colors.onSurface

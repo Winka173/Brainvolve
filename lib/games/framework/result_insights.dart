@@ -127,22 +127,32 @@ class ResultInsights extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                for (final e in recent)
+                for (final (i, e) in recent.indexed)
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 1.5),
-                      child: Container(
-                        height: math.max(
-                          4.0,
-                          (e.maximum <= 0 ? 0.0 : e.score / e.maximum) * 34,
+                      child: TweenAnimationBuilder<double>(
+                        tween: Tween(
+                          begin: Motion.still(context) ? 1 : 0,
+                          end: 1,
                         ),
-                        decoration: BoxDecoration(
-                          color: e.score == score && e.maximum == maximum
-                              ? theme.colorScheme.primary
-                              : theme.colorScheme.primary.withValues(
-                                  alpha: 0.35,
-                                ),
-                          borderRadius: BorderRadius.circular(2),
+                        duration: Duration(milliseconds: 300 + 45 * i),
+                        curve: Curves.easeOutBack,
+                        builder: (context, grow, child) => Container(
+                          height: math.max(
+                            4.0,
+                            (e.maximum <= 0 ? 0.0 : e.score / e.maximum) *
+                                34 *
+                                grow.clamp(0.0, 1.05),
+                          ),
+                          decoration: BoxDecoration(
+                            color: e.score == score && e.maximum == maximum
+                                ? theme.colorScheme.primary
+                                : theme.colorScheme.primary.withValues(
+                                    alpha: 0.35,
+                                  ),
+                            borderRadius: BorderRadius.circular(2),
+                          ),
                         ),
                       ),
                     ),

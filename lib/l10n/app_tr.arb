@@ -3939,5 +3939,8 @@
   "comboSuper": "İnanılmaz!",
   "goCue": "Başla!",
   "finalRound": "Son tur!",
-  "resultOptimal": "Kusursuz! Hedeflenen hamle sayısında çözdün"
+  "resultOptimal": "Kusursuz! Hedeflenen hamle sayısında çözdün",
+  "fastCue": "Çok hızlı!",
+  "levelUnlocked": "{n}. seviye açıldı",
+  "levelMilestone": "Bir dönüm noktasına ulaştın!"
 }

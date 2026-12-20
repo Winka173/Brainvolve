@@ -24,7 +24,15 @@ class AnswerFeedback extends StatefulWidget {
     required this.child,
     this.flyTarget,
     this.onOrbsArrived,
+    this.fast = false,
+    this.onIdle,
   });
+
+  /// The answer came much quicker than this player's usual pace.
+  final bool fast;
+
+  /// Called when the idle nudge fires (no touch for eight seconds).
+  final VoidCallback? onIdle;
 
   final int round;
   final bool reviewing;
@@ -65,6 +73,7 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
     _idle = Timer(const Duration(seconds: 8), () {
       if (mounted && !widget.reviewing && Motion.celebrate(context)) {
         setState(() => _idleTick++);
+        widget.onIdle?.call();
       }
     });
   }
@@ -93,7 +102,25 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
       _broken = widget.correct ? 0 : _combo;
       _combo = widget.correct ? _combo + 1 : 0;
       widget.correct ? Haptics.success() : Haptics.miss();
-      if (!Motion.still(context)) _hit.forward(from: 0);
+      // A quick right answer gets a second, lighter tick.
+      if (widget.correct && widget.fast) {
+        Future<void>.delayed(
+          const Duration(milliseconds: 90),
+          Haptics.selection,
+        );
+      }
+      if (!Motion.still(context)) {
+        // Hit-stop: a big milestone holds the pop for a beat first.
+        final hold = widget.correct && _combo >= 10 && _combo % 10 == 0;
+        if (hold) {
+          _hit.value = .25;
+          Future<void>.delayed(const Duration(milliseconds: 80), () {
+            if (mounted) _hit.forward(from: .25);
+          });
+        } else {
+          _hit.forward(from: 0);
+        }
+      }
       _celebrateAnswer();
     }
   }
@@ -111,6 +138,19 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
     final box = context.findRenderObject() as RenderBox?;
     final origin =
         _tapLocal ?? (box == null ? Offset.zero : box.size.center(Offset.zero));
+    if (widget.correct && widget.fast) {
+      _bursts.add(
+        Positioned(
+          key: ValueKey(_burstId++),
+          left: origin.dx - 60,
+          top: origin.dy - 70,
+          width: 120,
+          child: Center(
+            child: _FastLabel(text: AppLocalizations.of(context).fastCue),
+          ),
+        ),
+      );
+    }
     _bursts.add(
       Positioned.fill(
         key: ValueKey(_burstId++),
@@ -580,4 +620,52 @@ class _PointerArrow extends CustomPainter {
 
   @override
   bool shouldRepaint(_PointerArrow old) => old.t != t || old.target != target;
+}
+
+/// "Fast!" rising from a quick right answer, once.
+class _FastLabel extends StatelessWidget {
+  const _FastLabel({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 650),
+      builder: (context, t, _) => Opacity(
+        opacity: (t < .7 ? 1.0 : 1 - (t - .7) / .3).clamp(0.0, 1.0),
+        child: Transform.translate(
+          offset: Offset(0, -26 * t),
+          child: Transform.scale(
+            scale:
+                .6 +
+                .4 * Curves.elasticOut.transform((t * 1.6).clamp(0.0, 1.0)),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                gradient: const LinearGradient(
+                  colors: [Color(0xff22d3ee), Color(0xff6366f1)],
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.bolt_rounded, size: 16, color: Colors.white),
+                  Text(
+                    text,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 }

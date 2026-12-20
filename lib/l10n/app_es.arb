@@ -3941,5 +3941,8 @@
   "comboSuper": "¡Increíble!",
   "goCue": "¡Ya!",
   "finalRound": "¡Última ronda!",
-  "resultOptimal": "¡Perfecto! Lo resolviste en el número óptimo de movimientos"
+  "resultOptimal": "¡Perfecto! Lo resolviste en el número óptimo de movimientos",
+  "fastCue": "¡Rápido!",
+  "levelUnlocked": "Nivel {n} desbloqueado",
+  "levelMilestone": "¡Hito alcanzado!"
 }

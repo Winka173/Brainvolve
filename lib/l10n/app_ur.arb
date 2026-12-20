@@ -3939,5 +3939,8 @@
   "comboSuper": "زبردست!",
   "goCue": "شروع کریں!",
   "finalRound": "آخری راؤنڈ!",
-  "resultOptimal": "بہترین! مقررہ چالوں میں حل کر لیا"
+  "resultOptimal": "بہترین! مقررہ چالوں میں حل کر لیا",
+  "fastCue": "کیا تیزی ہے!",
+  "levelUnlocked": "لیول {n} کھل گیا",
+  "levelMilestone": "سنگِ میل عبور کر لیا!"
 }

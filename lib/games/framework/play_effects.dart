@@ -528,3 +528,102 @@ class _ShardPainter extends CustomPainter {
   @override
   bool shouldRepaint(_ShardPainter old) => old.t != t;
 }
+
+/// "3", "2", "1" and then the go word, popping in turn within about a second
+/// over the first board. Decoration only: the board is live throughout.
+class CountdownCue extends StatelessWidget {
+  const CountdownCue({required this.go, required this.color, super.key});
+
+  final String go;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 1100),
+      builder: (context, t, _) {
+        if (t >= 1) return const SizedBox.shrink();
+        const marks = [.16, .32, .48];
+        final index = marks.indexWhere((m) => t < m);
+        final start = index <= 0 ? 0.0 : marks[index - 1];
+        final end = index < 0 ? 1.0 : marks[index];
+        final local =
+            ((t - (index < 0 ? .48 : start)) /
+                    ((index < 0 ? 1.0 : end) - (index < 0 ? .48 : start)))
+                .clamp(0.0, 1.0);
+        final word = index < 0 ? go : '${3 - index}';
+        final pop = Curves.easeOutBack.transform((local * 2).clamp(0.0, 1.0));
+        final fade = index < 0 && local > .6 ? 1 - (local - .6) / .4 : 1.0;
+        return Opacity(
+          opacity: fade.clamp(0.0, 1.0),
+          child: Transform.scale(
+            scale: .5 + .7 * pop,
+            child: _OutlinedWord(word: word, color: color),
+          ),
+        );
+      },
+    ),
+  );
+}
+
+/// Shards in the skill colour flying out once from the middle, when a
+/// session ends and the result card takes the board's place.
+class SessionEndBurst extends StatelessWidget {
+  const SessionEndBurst({required this.color, super.key});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 750),
+      builder: (context, t, _) => t >= 1
+          ? const SizedBox.shrink()
+          : CustomPaint(
+              size: Size.infinite,
+              painter: _EndPainter(t: t, color: color),
+            ),
+    ),
+  );
+}
+
+class _EndPainter extends CustomPainter {
+  const _EndPainter({required this.t, required this.color});
+
+  final double t;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final centre = Offset(size.width / 2, math.min(size.height / 2, 120));
+    final e = Curves.easeOutCubic.transform(t);
+    final paint = Paint();
+    for (var i = 0; i < 22; i++) {
+      final a = i / 22 * math.pi * 2;
+      final dist = (90 + (i * 53 % 70)) * e;
+      final p =
+          centre +
+          Offset(math.cos(a), math.sin(a)) * dist +
+          Offset(0, 60 * t * t);
+      paint.color = (i % 3 == 0 ? const Color(0xffffc800) : color).withValues(
+        alpha: 1 - t,
+      );
+      canvas.save();
+      canvas.translate(p.dx, p.dy);
+      canvas.rotate(a + t * 4);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          const Rect.fromLTWH(-6, -3, 12, 6),
+          const Radius.circular(2),
+        ),
+        paint,
+      );
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(_EndPainter old) => old.t != t;
+}

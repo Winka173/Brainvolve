@@ -3941,5 +3941,8 @@
   "comboSuper": "最高！",
   "goCue": "スタート！",
   "finalRound": "最終ラウンド！",
-  "resultOptimal": "お見事！最短手数でクリア"
+  "resultOptimal": "お見事！最短手数でクリア",
+  "fastCue": "速い！",
+  "levelUnlocked": "レベル{n}が解放されました",
+  "levelMilestone": "目標達成！"
 }

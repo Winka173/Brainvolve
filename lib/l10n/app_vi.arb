@@ -4031,5 +4031,15 @@
   "comboSuper": "Siêu đỉnh!",
   "goCue": "Bắt đầu!",
   "finalRound": "Vòng cuối!",
-  "resultOptimal": "Tối ưu! Đạt đúng số nước chuẩn"
+  "resultOptimal": "Tối ưu! Đạt đúng số nước chuẩn",
+  "fastCue": "Nhanh!",
+  "levelUnlocked": "Đã mở màn {n}",
+  "@levelUnlocked": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "levelMilestone": "Đạt mốc mới!"
 }

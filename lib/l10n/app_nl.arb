@@ -3941,5 +3941,8 @@
   "comboSuper": "Fantastisch!",
   "goCue": "Start!",
   "finalRound": "Laatste ronde!",
-  "resultOptimal": "Perfect! Opgelost in par"
+  "resultOptimal": "Perfect! Opgelost in par",
+  "fastCue": "Snel!",
+  "levelUnlocked": "Level {n} ontgrendeld",
+  "levelMilestone": "Mijlpaal bereikt!"
 }

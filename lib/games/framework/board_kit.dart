@@ -1,8 +1,12 @@
+import 'dart:async';
 import 'dart:math' as math;
+
+import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../../core/audio/feedback_audio.dart';
 import '../../core/design/motion.dart';
 import '../../core/design/skill_palette.dart';
 import 'game_definition.dart';
@@ -122,7 +126,9 @@ class BoardSkin extends StatelessWidget {
       ),
       child: _BoardScope(data: data, child: child),
     );
-    if (tray) content = BoardTray(colors: c, dark: dark, child: content);
+    if (tray) {
+      content = BoardTray(colors: c, dark: dark, skill: axis, child: content);
+    }
     return content;
   }
 
@@ -287,9 +293,12 @@ class BoardTray extends StatelessWidget {
     required this.colors,
     required this.dark,
     required this.child,
+    this.skill = SkillAxis.logic,
     super.key,
   });
 
+  /// Picks the tray's motif: each skill family has its own.
+  final SkillAxis skill;
   final SkillColors colors;
   final bool dark;
   final Widget child;
@@ -341,7 +350,10 @@ class BoardTray extends StatelessWidget {
         ],
       ),
       child: CustomPaint(
-        painter: _DotPattern(colors.glow.withValues(alpha: dark ? .07 : .09)),
+        painter: _SkillPattern(
+          skill,
+          colors.glow.withValues(alpha: dark ? .08 : .11),
+        ),
         // Narrow phones and large text keep nearly all the width.
         child: LayoutBuilder(
           builder: (context, constraints) => Padding(
@@ -354,28 +366,117 @@ class BoardTray extends StatelessWidget {
   }
 }
 
-class _DotPattern extends CustomPainter {
-  const _DotPattern(this.color);
+/// A faint repeating motif per skill family: stars for memory, plus signs
+/// for maths, rings for attention, cubes for spatial, sparks for speed,
+/// tiles for language, dots for problem solving, triangles for patterns,
+/// waves for multitasking and a dotted grid for logic.
+class _SkillPattern extends CustomPainter {
+  const _SkillPattern(this.skill, this.color);
+
+  final SkillAxis skill;
   final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = color;
+    final fill = Paint()..color = color;
+    final line = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4
+      ..strokeCap = StrokeCap.round;
     canvas.save();
     canvas.clipRRect(
       RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(24)),
     );
-    for (var y = 9.0; y < size.height; y += 18) {
-      final shift = (y ~/ 18).isEven ? 0.0 : 9.0;
-      for (var x = 9.0 + shift; x < size.width; x += 18) {
-        canvas.drawCircle(Offset(x, y), 1.6, paint);
+    const step = 26.0;
+    var row = 0;
+    for (var y = step / 2; y < size.height; y += step, row++) {
+      final shift = row.isEven ? 0.0 : step / 2;
+      for (var x = step / 2 + shift; x < size.width; x += step) {
+        final c = Offset(x, y);
+        switch (skill) {
+          case SkillAxis.memory:
+            final path = Path();
+            for (var i = 0; i < 8; i++) {
+              final a = i * math.pi / 4;
+              final r = i.isEven ? 4.0 : 1.4;
+              final p = c + Offset(math.cos(a), math.sin(a)) * r;
+              i == 0 ? path.moveTo(p.dx, p.dy) : path.lineTo(p.dx, p.dy);
+            }
+            canvas.drawPath(path..close(), fill);
+          case SkillAxis.math:
+            canvas.drawLine(
+              c - const Offset(3.5, 0),
+              c + const Offset(3.5, 0),
+              line,
+            );
+            if (row.isEven) {
+              canvas.drawLine(
+                c - const Offset(0, 3.5),
+                c + const Offset(0, 3.5),
+                line,
+              );
+            }
+          case SkillAxis.attention:
+            canvas.drawCircle(c, 4, line);
+            canvas.drawCircle(c, 1.2, fill);
+          case SkillAxis.spatial:
+            final path = Path()
+              ..moveTo(c.dx, c.dy - 4.5)
+              ..lineTo(c.dx + 4, c.dy - 2.2)
+              ..lineTo(c.dx + 4, c.dy + 2.2)
+              ..lineTo(c.dx, c.dy + 4.5)
+              ..lineTo(c.dx - 4, c.dy + 2.2)
+              ..lineTo(c.dx - 4, c.dy - 2.2)
+              ..close()
+              ..moveTo(c.dx, c.dy)
+              ..lineTo(c.dx, c.dy + 4.5)
+              ..moveTo(c.dx, c.dy)
+              ..lineTo(c.dx - 4, c.dy - 2.2)
+              ..moveTo(c.dx, c.dy)
+              ..lineTo(c.dx + 4, c.dy - 2.2);
+            canvas.drawPath(path, line..strokeWidth = 1);
+          case SkillAxis.speed:
+            final path = Path()
+              ..moveTo(c.dx + 1.5, c.dy - 5)
+              ..lineTo(c.dx - 2, c.dy + .5)
+              ..lineTo(c.dx + 1, c.dy + .5)
+              ..lineTo(c.dx - 1.5, c.dy + 5);
+            canvas.drawPath(path, line);
+          case SkillAxis.language:
+            canvas.drawRRect(
+              RRect.fromRectAndRadius(
+                Rect.fromCenter(center: c, width: 7, height: 8),
+                const Radius.circular(2),
+              ),
+              line..strokeWidth = 1.1,
+            );
+          case SkillAxis.problemSolving:
+            canvas.drawCircle(c, row.isEven ? 2.6 : 1.5, fill);
+          case SkillAxis.patterns:
+            final up = (x ~/ step + row).isEven;
+            final path = Path()
+              ..moveTo(c.dx, c.dy + (up ? -3.5 : 3.5))
+              ..lineTo(c.dx + 4, c.dy + (up ? 3 : -3))
+              ..lineTo(c.dx - 4, c.dy + (up ? 3 : -3))
+              ..close();
+            canvas.drawPath(path, fill);
+          case SkillAxis.multitasking:
+            final path = Path()..moveTo(c.dx - 6, c.dy);
+            path.quadraticBezierTo(c.dx - 3, c.dy - 3, c.dx, c.dy);
+            path.quadraticBezierTo(c.dx + 3, c.dy + 3, c.dx + 6, c.dy);
+            canvas.drawPath(path, line);
+          case SkillAxis.logic:
+            canvas.drawCircle(c, 1.6, fill);
+        }
       }
     }
     canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_DotPattern old) => old.color != color;
+  bool shouldRepaint(_SkillPattern old) =>
+      old.color != color || old.skill != skill;
 }
 
 /// The question inside a board, as a coloured card: deep skill colour with
@@ -621,7 +722,7 @@ class _RingPainter extends CustomPainter {
 
 /// One to three stars for a result (40, 70 and 90 points), each popping in
 /// after the last.
-class ResultStars extends StatelessWidget {
+class ResultStars extends StatefulWidget {
   const ResultStars({required this.points, super.key});
 
   final int points;
@@ -635,8 +736,38 @@ class ResultStars extends StatelessWidget {
       : 0;
 
   @override
+  State<ResultStars> createState() => _ResultStarsState();
+}
+
+class _ResultStarsState extends State<ResultStars> {
+  final _timers = <Timer>[];
+
+  int get points => widget.points;
+
+  @override
+  void initState() {
+    super.initState();
+    // A drum hit as each earned star lands.
+    for (var i = 0; i < ResultStars.earned(points); i++) {
+      _timers.add(
+        Timer(Duration(milliseconds: 260 + 180 * i), () {
+          if (mounted) FeedbackAudio.drum(context, hit: true);
+        }),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final timer in _timers) {
+      timer.cancel();
+    }
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final count = earned(points);
+    final count = ResultStars.earned(points);
     final still = Motion.still(context);
     final empty = Theme.of(context).colorScheme.outlineVariant;
     return ExcludeSemantics(
@@ -773,4 +904,186 @@ class InviteGlow extends StatelessWidget {
       child: child,
     );
   }
+}
+
+/// A word laid out as wooden letter tiles that pop in one after another,
+/// green-tinted when right and amber when it is the answer to learn.
+class LetterTiles extends StatelessWidget {
+  const LetterTiles({required this.word, required this.correct, super.key});
+
+  final String word;
+  final bool correct;
+
+  @override
+  Widget build(BuildContext context) {
+    final letters = word.characters.toList();
+    final still = Motion.still(context);
+    final edge = correct ? const Color(0xff15803d) : const Color(0xffb45309);
+    return ExcludeSemantics(
+      child: Wrap(
+        spacing: 4,
+        runSpacing: 4,
+        children: [
+          for (final (i, letter) in letters.indexed)
+            if (letter.trim().isEmpty)
+              const SizedBox(width: 10)
+            else
+              TweenAnimationBuilder<double>(
+                tween: Tween(begin: still ? 1 : 0, end: 1),
+                duration: Duration(
+                  milliseconds: still ? 0 : 260 + 50 * math.min(i, 14),
+                ),
+                builder: (context, t, child) {
+                  final local =
+                      ((t * (260 + 50 * math.min(i, 14)) -
+                                  50 * math.min(i, 14)) /
+                              260)
+                          .clamp(0.0, 1.0);
+                  return Transform.translate(
+                    offset: Offset(0, -10 * (1 - local)),
+                    child: Transform.scale(
+                      scale: Curves.easeOutBack.transform(local),
+                      child: child,
+                    ),
+                  );
+                },
+                child: Container(
+                  width: 30,
+                  height: 34,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(7),
+                    gradient: const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Color(0xfffbe3b8), Color(0xffe9c07a)],
+                    ),
+                    border: Border(bottom: BorderSide(color: edge, width: 3)),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Color(0x33000000),
+                        blurRadius: 3,
+                        offset: Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: Text(
+                    letter.toUpperCase(),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w900,
+                      fontSize: 17,
+                      color: Color(0xff5b3a12),
+                    ),
+                  ),
+                ),
+              ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Pops its child in with a little overshoot each time its key changes
+/// (a new question, a new cue). Short, so timed boards are unaffected.
+class PopIn extends StatelessWidget {
+  const PopIn({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (Motion.still(context)) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 360),
+      curve: Curves.easeOutBack,
+      builder: (context, t, child) => Transform.scale(
+        scale: .7 + .3 * t,
+        child: Opacity(opacity: t.clamp(0.0, 1.0), child: child),
+      ),
+      child: child,
+    );
+  }
+}
+
+/// A GLSL aurora (shaders/aurora.frag) drifting once over a card. Loads
+/// lazily; when shaders are unavailable (some test hosts) nothing is drawn.
+class AuroraOverlay extends StatefulWidget {
+  const AuroraOverlay({required this.color, super.key});
+
+  final Color color;
+
+  static Future<ui.FragmentProgram?>? _program;
+
+  @override
+  State<AuroraOverlay> createState() => _AuroraOverlayState();
+}
+
+class _AuroraOverlayState extends State<AuroraOverlay> {
+  ui.FragmentProgram? _loaded;
+
+  @override
+  void initState() {
+    super.initState();
+    AuroraOverlay._program ??= ui.FragmentProgram.fromAsset(
+      'shaders/aurora.frag',
+    ).then<ui.FragmentProgram?>((p) => p, onError: (_) => null);
+    AuroraOverlay._program!.then((program) {
+      if (mounted && program != null) setState(() => _loaded = program);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final program = _loaded;
+    if (program == null || Motion.still(context)) {
+      return const SizedBox.shrink();
+    }
+    return IgnorePointer(
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: 1),
+        duration: const Duration(milliseconds: 2600),
+        builder: (context, t, _) => CustomPaint(
+          size: Size.infinite,
+          painter: _AuroraPainter(
+            shader: program.fragmentShader(),
+            time: t * 3,
+            fade: math.sin(t * math.pi),
+            color: widget.color,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _AuroraPainter extends CustomPainter {
+  _AuroraPainter({
+    required this.shader,
+    required this.time,
+    required this.fade,
+    required this.color,
+  });
+
+  final ui.FragmentShader shader;
+  final double time;
+  final double fade;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.isEmpty || fade <= 0) return;
+    shader
+      ..setFloat(0, size.width)
+      ..setFloat(1, size.height)
+      ..setFloat(2, time)
+      ..setFloat(3, color.r)
+      ..setFloat(4, color.g)
+      ..setFloat(5, color.b)
+      ..setFloat(6, .55 * fade);
+    canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
+  }
+
+  @override
+  bool shouldRepaint(_AuroraPainter old) => old.time != time;
 }

@@ -546,6 +546,11 @@ class _MiniSudokuScreenState
       _ => copy.sudokuEmpty,
     };
     void select() => setState(() => _cell = cell);
+    final strong =
+        GameSkillScope.maybeOf(
+          context,
+        )?.colors(Theme.of(context).brightness).deep ??
+        colors.outline;
     return Semantics(
       label: copy.sudokuCell(row + 1, column + 1, description),
       button: true,
@@ -559,22 +564,35 @@ class _MiniSudokuScreenState
         child: DecoratedBox(
           position: DecorationPosition.foreground,
           decoration: BoxDecoration(
+            // Box edges are thick and in the skill colour; cell lines are
+            // hairlines, so the boxes read at a glance.
             border: Border(
               top: BorderSide(
-                width: row % size.boxRows == 0 ? 1.5 : 0.5,
-                color: colors.outline,
+                width: row % size.boxRows == 0 ? 2.5 : 0.5,
+                color: row % size.boxRows == 0 ? strong : colors.outlineVariant,
               ),
               left: BorderSide(
-                width: column % size.boxColumns == 0 ? 1.5 : 0.5,
-                color: colors.outline,
+                width: column % size.boxColumns == 0 ? 2.5 : 0.5,
+                color: column % size.boxColumns == 0
+                    ? strong
+                    : colors.outlineVariant,
               ),
               right: column == size.side - 1
-                  ? BorderSide(width: 1.5, color: colors.outline)
+                  ? BorderSide(width: 2.5, color: strong)
                   : BorderSide.none,
               bottom: row == size.side - 1
-                  ? BorderSide(width: 1.5, color: colors.outline)
+                  ? BorderSide(width: 2.5, color: strong)
                   : BorderSide.none,
             ),
+            boxShadow: chosen
+                ? [
+                    BoxShadow(
+                      color: strong.withValues(alpha: .45),
+                      blurRadius: 8,
+                      blurStyle: BlurStyle.inner,
+                    ),
+                  ]
+                : null,
           ),
           child: Material(
             color: conflict

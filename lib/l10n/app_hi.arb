@@ -3939,5 +3939,8 @@
   "comboSuper": "कमाल!",
   "goCue": "शुरू!",
   "finalRound": "आखिरी राउंड!",
-  "resultOptimal": "बेहतरीन! तय चालों में हल किया"
+  "resultOptimal": "बेहतरीन! तय चालों में हल किया",
+  "fastCue": "तेज़!",
+  "levelUnlocked": "लेवल {n} अनलॉक हुआ",
+  "levelMilestone": "मुकाम हासिल किया!"
 }

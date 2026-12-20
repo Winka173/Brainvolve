@@ -3939,5 +3939,8 @@
   "comboSuper": "Luar biasa!",
   "goCue": "Mulai!",
   "finalRound": "Babak terakhir!",
-  "resultOptimal": "Optimal! Selesai sesuai par"
+  "resultOptimal": "Optimal! Selesai sesuai par",
+  "fastCue": "Cepat!",
+  "levelUnlocked": "Level {n} terbuka",
+  "levelMilestone": "Target tercapai!"
 }
