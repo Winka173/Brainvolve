@@ -1,0 +1,74 @@
+import 'dart:math' as math;
+
+import 'package:cognivia/core/design/skill_palette.dart';
+import 'package:cognivia/games/framework/board_kit.dart';
+import 'package:cognivia/games/framework/game_definition.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+double _contrast(Color a, Color b) {
+  final la = a.computeLuminance(), lb = b.computeLuminance();
+  return (math.max(la, lb) + .05) / (math.min(la, lb) + .05);
+}
+
+void main() {
+  test('prompt card text stays readable on every skill colour', () {
+    for (final skill in SkillAxis.values) {
+      for (final brightness in Brightness.values) {
+        final c = skill.colors(brightness);
+        final mid = Color.lerp(c.deep, c.glow, .5)!;
+        expect(
+          _contrast(Colors.white, c.deep),
+          greaterThan(7),
+          reason: '$skill',
+        );
+        expect(_contrast(Colors.white, mid), greaterThan(3), reason: '$skill');
+      }
+    }
+  });
+
+  testWidgets(
+    'headings inside a skin become prompt cards; buttons still work',
+    (tester) async {
+      var taps = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: BoardSkin(
+              skill: SkillAxis.math,
+              child: Builder(
+                builder: (context) => Column(
+                  children: [
+                    if (BoardSkin.of(context) case final skin?)
+                      PromptCard(label: 'Q', data: skin),
+                    OutlinedButton(
+                      onPressed: () => taps++,
+                      child: const Text('A'),
+                    ),
+                    const FilledButton(onPressed: null, child: Text('Check')),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(find.byType(PromptCard), findsOneWidget);
+      expect(find.byType(BoardTray), findsOneWidget);
+      await tester.tap(find.text('A'));
+      expect(taps, 1);
+    },
+  );
+
+  testWidgets('round dots mark results and hide for single rounds', (
+    tester,
+  ) async {
+    Widget dots(int count) => MaterialApp(
+      home: RoundDots(round: 1, count: count, results: const {0: true}),
+    );
+    await tester.pumpWidget(dots(5));
+    expect(find.byType(AnimatedContainer), findsNWidgets(5));
+    await tester.pumpWidget(dots(1));
+    expect(find.byType(AnimatedContainer), findsNothing);
+  });
+}

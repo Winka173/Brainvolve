@@ -20,6 +20,7 @@ import '../../core/design/skill_palette.dart';
 import '../../core/storage/game_history.dart';
 import 'active_training_clock.dart';
 import 'choice_run.dart';
+import 'board_kit.dart';
 import 'puzzle_level_ui.dart';
 import 'puzzle_levels.dart';
 import 'result_insights.dart';
@@ -112,6 +113,7 @@ class _ChoiceTrainingScreenState<
   var _stage = _Stage.setup;
   var _tier = 0;
   var _levelMode = false;
+  final _roundResults = <int, bool>{};
   var _level = 1;
   var _completedLevels = <int>{};
   var _levelsLoaded = false;
@@ -180,6 +182,7 @@ class _ChoiceTrainingScreenState<
   }, opening: true);
 
   Future<void> _start() => _write(() async {
+    _roundResults.clear();
     if (_levelMode) {
       _tier = puzzleTierIndex(_level, 3);
       _seed = puzzleSeed(_level);
@@ -204,6 +207,7 @@ class _ChoiceTrainingScreenState<
   });
 
   void _startPractice() {
+    _roundResults.clear();
     setState(() {
       clearStorageNotice();
       _practice = true;
@@ -734,6 +738,7 @@ class _ChoiceTrainingScreenState<
   List<Widget> _puzzle(AppLocalizations copy, bool locked) {
     final run = _run!;
     final exhausted = _active?.canEdit == false;
+    if (run.reviewing) _roundResults[run.round] = run.correct;
     return [
       if (_practice || widget.showRoundProgress || _levelMode)
         Text(
@@ -742,7 +747,18 @@ class _ChoiceTrainingScreenState<
               : _levelMode
               ? '${copy.puzzleLevel(_level)} · ${copy.sequenceRound(run.round + 1, run.roundCount)}'
               : copy.sequenceRound(run.round + 1, run.roundCount),
+          style: Theme.of(
+            context,
+          ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
         ),
+      if (!_practice && widget.showRoundProgress) ...[
+        const SizedBox(height: 6),
+        RoundDots(
+          round: run.round,
+          count: run.roundCount,
+          results: _roundResults,
+        ),
+      ],
       const SizedBox(height: 8),
       if (exhausted) ...[
         Text(copy.savedBoardMoveLimit),
@@ -780,12 +796,19 @@ class _ChoiceTrainingScreenState<
         correct: run.correct,
         // The board repaints alone while feedback effects animate around it.
         child: RepaintBoundary(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: widget.buildBoard(
-              context,
-              run,
-              locked || exhausted || run.reviewing ? null : _act,
+          child: BoardSkin(
+            skill: GameSkillScope.maybeOf(context),
+            child: Builder(
+              // A fresh context below the skin, so headings and buttons the
+              // board builds pick up the board theme.
+              builder: (context) => Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: widget.buildBoard(
+                  context,
+                  run,
+                  locked || exhausted || run.reviewing ? null : _act,
+                ),
+              ),
             ),
           ),
         ),
@@ -1230,7 +1253,10 @@ class ChoiceHeading extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     header: true,
-    child: Text(label, style: Theme.of(context).textTheme.headlineSmall),
+    child: switch (BoardSkin.of(context)) {
+      final skin? => PromptCard(label: label, data: skin),
+      null => Text(label, style: Theme.of(context).textTheme.headlineSmall),
+    },
   );
 }
 
