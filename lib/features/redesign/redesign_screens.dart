@@ -525,12 +525,16 @@ class _LibraryPreviewState extends State<LibraryPreview> {
                   ),
                 ),
                 const SizedBox(height: 14),
-                SearchBar(
-                  hintText: copy.gameSearch,
-                  leading: const Icon(Icons.search_rounded),
-                  elevation: const WidgetStatePropertyAll(0),
-                  backgroundColor: WidgetStatePropertyAll(
-                    theme.colorScheme.surfaceContainerLowest,
+                Semantics(
+                  container: true,
+                  label: copy.gameSearch,
+                  child: SearchBar(
+                    hintText: copy.gameSearch,
+                    leading: const Icon(Icons.search_rounded),
+                    elevation: const WidgetStatePropertyAll(0),
+                    backgroundColor: WidgetStatePropertyAll(
+                      theme.colorScheme.surfaceContainerLowest,
+                    ),
                   ),
                 ),
               ],

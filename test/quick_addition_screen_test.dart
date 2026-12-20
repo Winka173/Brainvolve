@@ -291,8 +291,9 @@ void main() {
   testWidgets(
     'landscape phone with the keypad up still shows the whole equation',
     (tester) async {
-      await tester.binding.setSurfaceSize(const Size(800, 360));
-      addTearDown(() => tester.binding.setSurfaceSize(null));
+      tester.view.physicalSize = const Size(800, 360);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
       await open(tester, const Locale('en'));
       await press(tester, lookupAppLocalizations(const Locale('en')).start);
       tester.view.viewInsets = const FakeViewPadding(bottom: 190);
@@ -306,6 +307,14 @@ void main() {
       // Above the keypad (bottom 190 px of 360) and inside the body.
       expect(box.top, greaterThanOrEqualTo(0));
       expect(box.bottom, lessThanOrEqualTo(360 - 190));
+      // Check and Skip stay above the keypad too, and Check is one line.
+      final en = lookupAppLocalizations(const Locale('en'));
+      for (final label in [en.check, en.addSkip]) {
+        final r = tester.getRect(find.text(label));
+        expect(r.top, greaterThanOrEqualTo(0), reason: label);
+        expect(r.bottom, lessThanOrEqualTo(360 - 190), reason: label);
+      }
+      expect(tester.getSize(find.text(en.check)).height, lessThan(24));
       expect(tester.takeException(), isNull);
     },
   );

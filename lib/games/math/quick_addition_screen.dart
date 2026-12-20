@@ -714,45 +714,50 @@ class _QuickAdditionScreenState
     final rest = <Widget>[
       if (graded == null) ...[
         if (_practice) ...[Text(copy.practiceNote), const SizedBox(height: 12)],
-        TextField(
-          key: const ValueKey('addition-answer'),
-          controller: _input,
-          focusNode: _inputFocus,
-          readOnly: storageLocked || _pending != null,
-          keyboardType: TextInputType.number,
-          textInputAction: TextInputAction.done,
-          onEditingComplete: _respond,
-          onChanged: (_) {
-            if (_invalid) setState(() => _invalid = false);
-          },
-          decoration: InputDecoration(
-            isDense: short,
-            labelText: copy.addAnswer,
-            errorText: _invalid ? copy.addInvalid : null,
-          ),
-        ),
-        SizedBox(height: short ? 8 : 14),
+        _answerField(copy, short),
+        SizedBox(height: short ? 4 : 14),
         if (short)
-          // Check and Skip side by side: one row instead of two, so the
-          // answer column stays short beside the question.
+          // On its side Check and Skip share one row under the answer; the
+          // label never wraps (it shrinks first), so the question, the
+          // answer and both buttons stay in view above the keypad.
           Row(
             children: [
               Expanded(
                 child: FilledButton(
+                  key: const ValueKey('addition-check'),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(96, 40),
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                  ),
                   onPressed: storageLocked || _pending != null
                       ? null
                       : _respond,
-                  child: Text(
-                    widget.assessment ? copy.addAssessmentSubmit : copy.check,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      widget.assessment ? copy.addAssessmentSubmit : copy.check,
+                      maxLines: 1,
+                      softWrap: false,
+                    ),
                   ),
                 ),
               ),
               if (!_practice)
-                TextButton(
-                  onPressed: storageLocked || _pending != null
-                      ? null
-                      : () => _respond(skip: true),
-                  child: Text(copy.addSkip),
+                Flexible(
+                  child: TextButton(
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(48, 40),
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                    onPressed: storageLocked || _pending != null
+                        ? null
+                        : () => _respond(skip: true),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(copy.addSkip, maxLines: 1, softWrap: false),
+                    ),
+                  ),
                 ),
             ],
           )
@@ -794,14 +799,17 @@ class _QuickAdditionScreenState
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(label, style: theme.textTheme.labelLarge),
-          const SizedBox(height: 4),
+          if (MediaQuery.viewInsetsOf(context).bottom == 0) ...[
+            Text(label, style: theme.textTheme.labelLarge),
+            const SizedBox(height: 4),
+          ],
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Expanded(child: card),
+              Expanded(flex: 2, child: card),
               const SizedBox(width: 16),
               Expanded(
+                flex: 3,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: rest,
@@ -823,6 +831,24 @@ class _QuickAdditionScreenState
       ],
     );
   }
+
+  Widget _answerField(AppLocalizations copy, bool short) => TextField(
+    key: const ValueKey('addition-answer'),
+    controller: _input,
+    focusNode: _inputFocus,
+    readOnly: storageLocked || _pending != null,
+    keyboardType: TextInputType.number,
+    textInputAction: TextInputAction.done,
+    onEditingComplete: _respond,
+    onChanged: (_) {
+      if (_invalid) setState(() => _invalid = false);
+    },
+    decoration: InputDecoration(
+      isDense: short,
+      labelText: copy.addAnswer,
+      errorText: _invalid ? copy.addInvalid : null,
+    ),
+  );
 
   Widget _answerReview(AppLocalizations copy, AdditionResult graded) {
     final theme = Theme.of(context);
