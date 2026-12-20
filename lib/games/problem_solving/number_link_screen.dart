@@ -31,6 +31,14 @@ class NumberLinkScreen extends StatelessWidget {
       initialSeed: initialSeed,
       levelStore: levelStore,
       levelGameId: NumberLinkDeck.gameId,
+      levelDifficulty: (seed, tier) =>
+          NumberLinkDeck(seed: seed, tier: NumberLinkTier.values[tier]).puzzles
+              .fold<int>(
+                0,
+                (sum, p) =>
+                    sum + p.solution.fold<int>(0, (s, path) => s + path.length),
+              )
+              .toDouble(),
       ruleLine: (copy) => copy.ruleNumberLink,
       title: copy.numberLinkTitle,
       introduction: copy.numberLinkIntro,

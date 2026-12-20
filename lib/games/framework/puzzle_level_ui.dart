@@ -13,6 +13,8 @@ class PuzzleModePicker extends StatelessWidget {
     required this.doneCount,
     required this.openLevel,
     this.done = const {},
+    this.stars = const {},
+
     required this.locked,
     required this.onModeChanged,
     required this.onLevelChanged,
@@ -26,6 +28,10 @@ class PuzzleModePicker extends StatelessWidget {
 
   /// Finished levels, for the map.
   final Set<int> done;
+
+  /// Best stars per finished level.
+  final Map<int, int> stars;
+
   final bool locked;
   final ValueChanged<bool> onModeChanged;
   final ValueChanged<int> onLevelChanged;
@@ -75,6 +81,7 @@ class PuzzleModePicker extends StatelessWidget {
             selected: level,
             open: openLevel,
             done: done,
+            stars: stars,
             locked: locked,
             onSelect: onLevelChanged,
           ),

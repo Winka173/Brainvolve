@@ -28,6 +28,14 @@ class KenKenScreen extends StatelessWidget {
       initialSeed: initialSeed,
       levelStore: levelStore,
       levelGameId: KenKenDeck.gameId,
+      levelDifficulty: (seed, tier) =>
+          KenKenDeck(
+            seed: seed,
+            tier: KenKenTier.values[tier],
+          ).puzzles.fold<double>(
+            0,
+            (sum, p) => sum + p.size * p.size / p.cages.length,
+          ),
       ruleLine: (copy) => copy.ruleKenKen,
       title: copy.kenKenTitle,
       introduction: copy.kenKenIntro,

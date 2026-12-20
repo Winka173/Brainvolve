@@ -59,6 +59,7 @@ class _WaterSortScreenState
   bool _levelMode = false;
   int _level = 1;
   Set<int> _completedLevels = {};
+  Map<int, int> _levelStars = {};
   bool _levelsLoaded = false;
   bool _levelRecorded = false;
   _Stage _stage = _Stage.setup;
@@ -126,9 +127,11 @@ class _WaterSortScreenState
     final store = widget.levelStore;
     if (store == null || _levelsLoaded) return;
     final done = await store.loadPuzzleLevels(WaterPuzzle.gameId);
+    final stars = await store.loadLevelStars(WaterPuzzle.gameId);
     if (!mounted) return;
     setState(() {
       _completedLevels = done;
+      _levelStars = stars;
       _levelsLoaded = true;
     });
   }
@@ -139,7 +142,11 @@ class _WaterSortScreenState
     if (store == null) return;
     _levelRecorded = true;
     _completedLevels = {..._completedLevels, _level};
-    store.completePuzzleLevel(WaterPuzzle.gameId, _level);
+    final stars = ResultStars.earned(_run?.points ?? 0);
+    if (stars > (_levelStars[_level] ?? 0)) {
+      _levelStars = {..._levelStars, _level: stars};
+    }
+    store.completePuzzleLevel(WaterPuzzle.gameId, _level, stars: stars);
   }
 
   void _apply(WaterSession session) {
@@ -158,7 +165,14 @@ class _WaterSortScreenState
     if (_levelMode && !practice) {
       _tier =
           WaterTier.values[puzzleTierIndex(_level, WaterTier.values.length)];
-      _seed = puzzleSeed(_level);
+      _seed = rampedPuzzleSeed(
+        _level,
+        WaterTier.values.length,
+        (seed, tier) => WaterPuzzle.generate(
+          seed: seed,
+          tier: WaterTier.values[tier],
+        ).solution.length.toDouble(),
+      );
     }
     final seed = freshSeed && !_levelMode
         ? (_seed - 1 + 104729) % WaterPuzzle.maxSeed + 1
@@ -555,6 +569,7 @@ class _WaterSortScreenState
             doneCount: _completedLevels.length,
             openLevel: highestOpenLevel(_completedLevels),
             done: _completedLevels,
+            stars: _levelStars,
             locked: storageLocked,
             onModeChanged: (mode) => setState(() => _levelMode = mode),
             onLevelChanged: (level) => setState(() => _level = level),

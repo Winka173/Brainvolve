@@ -18,8 +18,12 @@ class LevelMap extends StatefulWidget {
     required this.done,
     required this.onSelect,
     this.locked = false,
+    this.stars = const {},
     super.key,
   });
+
+  /// Best stars per finished level (0-3).
+  final Map<int, int> stars;
 
   final int selected;
   final int open;
@@ -124,6 +128,7 @@ class _LevelMapState extends State<LevelMap> {
                         level: level,
                         label: copy.puzzleLevel(level),
                         done: widget.done.contains(level),
+                        stars: widget.stars[level] ?? 0,
                         open: level <= widget.open,
                         selected: level == widget.selected,
                         milestone: level % 10 == 0,
@@ -208,7 +213,10 @@ class _Stop extends StatelessWidget {
     required this.milestone,
     required this.color,
     required this.onTap,
+    this.stars = 0,
   });
+
+  final int stars;
 
   final int level;
   final String label;
@@ -289,7 +297,34 @@ class _Stop extends StatelessWidget {
       onTap: onTap,
       child: GestureDetector(
         onTap: onTap,
-        child: SizedBox(width: 44, height: 44, child: Center(child: stop)),
+        child: SizedBox(
+          width: 44,
+          height: 44,
+          child: Stack(
+            clipBehavior: Clip.none,
+            alignment: Alignment.center,
+            children: [
+              stop,
+              if (done && stars > 0)
+                Positioned(
+                  bottom: -9,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (var i = 0; i < 3; i++)
+                        Icon(
+                          Icons.star_rounded,
+                          size: 11,
+                          color: i < stars
+                              ? const Color(0xffffb800)
+                              : const Color(0x55000000),
+                        ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
       ),
     );
   }

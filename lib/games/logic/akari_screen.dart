@@ -27,6 +27,10 @@ class AkariScreen extends StatelessWidget {
       initialSeed: initialSeed,
       levelStore: levelStore,
       levelGameId: AkariDeck.gameId,
+      levelDifficulty: (seed, tier) => AkariDeck(
+        seed: seed,
+        tier: AkariTier.values[tier],
+      ).puzzles.fold<int>(0, (sum, p) => sum + p.solution.length).toDouble(),
       ruleLine: (copy) => copy.ruleAkari,
       title: copy.akariTitle,
       introduction: copy.akariIntro,

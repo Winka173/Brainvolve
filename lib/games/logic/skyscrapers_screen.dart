@@ -32,6 +32,11 @@ class SkyscrapersScreen extends StatelessWidget {
       initialSeed: initialSeed,
       levelStore: levelStore,
       levelGameId: SkyscrapersDeck.gameId,
+      levelDifficulty: (seed, tier) =>
+          -SkyscrapersDeck(seed: seed, tier: SkyscrapersTier.values[tier])
+              .puzzles
+              .fold<int>(0, (sum, p) => sum + p.givens.whereType<int>().length)
+              .toDouble(),
       ruleLine: (copy) => copy.ruleSkyscrapers,
       title: copy.skyscrapersTitle,
       introduction: copy.skyscrapersIntro,

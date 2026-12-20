@@ -30,6 +30,10 @@ class UnblockScreen extends StatelessWidget {
       initialSeed: initialSeed,
       levelStore: levelStore,
       levelGameId: UnblockDeck.gameId,
+      levelDifficulty: (seed, tier) => UnblockDeck(
+        seed: seed,
+        tier: UnblockTier.values[tier],
+      ).puzzles.fold<int>(0, (sum, p) => sum + p.blocks.length).toDouble(),
       ruleLine: (copy) => copy.ruleUnblock,
       title: copy.unblockTitle,
       introduction: copy.unblockIntro,

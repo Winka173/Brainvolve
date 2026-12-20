@@ -31,6 +31,10 @@ class LightsOutScreen extends StatelessWidget {
       initialSeed: initialSeed,
       levelStore: levelStore,
       levelGameId: LightsOutDeck.gameId,
+      levelDifficulty: (seed, tier) => LightsOutDeck(
+        seed: seed,
+        tier: LightsOutTier.values[tier],
+      ).boards.fold<int>(0, (sum, b) => sum + b.fewest).toDouble(),
       ruleLine: (copy) => copy.ruleLightsOut,
       title: copy.lightsOutTitle,
       introduction: copy.lightsOutIntro,

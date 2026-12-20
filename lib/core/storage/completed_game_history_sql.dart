@@ -87,19 +87,29 @@ mixin _CompletedGameHistoryStore
       PuzzleLevelProgressCodec.decode(await loadAppText('levels.$game'));
 
   @override
-  Future<void> completePuzzleLevel(String game, int level) => _transaction((
-    db,
-  ) async {
-    final done = await loadPuzzleLevels(game);
-    done.add(level);
-    await db.customStatement(
-      '''
-          INSERT INTO app_state (key, value) VALUES (?, ?)
-          ON CONFLICT (key) DO UPDATE SET value = excluded.value
-          ''',
-      ['text.levels.$game', jsonEncode(PuzzleLevelProgressCodec.encode(done))],
-    );
-  });
+  Future<void> completePuzzleLevel(String game, int level, {int stars = 0}) =>
+      _transaction((db) async {
+        final done = await loadPuzzleLevels(game);
+        done.add(level);
+        final best = await loadLevelStars(game);
+        if (stars > (best[level] ?? 0)) best[level] = stars.clamp(0, 3);
+        for (final (key, value) in [
+          ('text.levels.$game', PuzzleLevelProgressCodec.encode(done)),
+          ('text.levelstars.$game', LevelStarsCodec.encode(best)),
+        ]) {
+          await db.customStatement(
+            '''
+            INSERT INTO app_state (key, value) VALUES (?, ?)
+            ON CONFLICT (key) DO UPDATE SET value = excluded.value
+            ''',
+            [key, jsonEncode(value)],
+          );
+        }
+      });
+
+  @override
+  Future<Map<int, int>> loadLevelStars(String game) async =>
+      LevelStarsCodec.decode(await loadAppText('levelstars.$game'));
 
   /// A short text preference kept in `app_state`, e.g. the effects level.
   Future<String?> loadAppText(String key) async {

@@ -33,6 +33,45 @@ int puzzleTierIndex(int level, int count) {
   return idx.clamp(0, count - 1);
 }
 
+/// How far [level] sits inside its tier, 0 (just entered) to 1 (about to
+/// move up), on the same ramp as [puzzleTierIndex].
+double puzzleProgressInTier(int level, int count) {
+  if (count <= 1) return (puzzleRamp(level)).clamp(0.0, 1.0);
+  final position = puzzleRamp(level) * (count - 1);
+  final index = position.round();
+  return (position - (index - .5)).clamp(0.0, 1.0);
+}
+
+/// Candidates tried per level when a game can measure puzzle difficulty.
+const puzzleCandidates = 8;
+
+/// The seed for [level] when the game can [measure] how hard a seed is at
+/// a tier (bigger is harder): eight seeded candidates are ranked and the one
+/// at the level's position inside its tier is picked, so difficulty climbs
+/// level by level instead of jumping only between tiers. Deterministic.
+int rampedPuzzleSeed(
+  int level,
+  int tierCount,
+  double Function(int seed, int tier)? measure,
+) {
+  if (measure == null) return puzzleSeed(level);
+  final tier = puzzleTierIndex(level, tierCount);
+  final candidates = [
+    for (var k = 0; k < puzzleCandidates; k++)
+      (level * puzzleCandidates + k) * 2654435761 % SeededRandom.maxSeed + 1,
+  ];
+  final ranked =
+      [for (final seed in candidates) (seed: seed, hard: measure(seed, tier))]
+        ..sort(
+          (a, b) => a.hard.compareTo(b.hard) != 0
+              ? a.hard.compareTo(b.hard)
+              : a.seed.compareTo(b.seed),
+        );
+  final at = (puzzleProgressInTier(level, tierCount) * (ranked.length - 1))
+      .round();
+  return ranked[at].seed;
+}
+
 /// Highest level the player may open: the first unfinished level. Level 1 is
 /// always open; finishing a level opens the next.
 int highestOpenLevel(Iterable<int> completed) {
@@ -47,7 +86,40 @@ int highestOpenLevel(Iterable<int> completed) {
 /// Storage for numbered-level progress, implemented by the SQL history store.
 abstract interface class PuzzleLevelStore {
   Future<Set<int>> loadPuzzleLevels(String game);
-  Future<void> completePuzzleLevel(String game, int level);
+
+  /// Records a finished level; [stars] (0-3) keeps the best result.
+  Future<void> completePuzzleLevel(String game, int level, {int stars = 0});
+
+  /// Best stars per finished level.
+  Future<Map<int, int>> loadLevelStars(String game);
+}
+
+/// Best stars per level, as a JSON object in `app_state`
+/// (`levelstars.<gameId>`).
+abstract final class LevelStarsCodec {
+  static Map<int, int> decode(String? json) {
+    if (json == null) return {};
+    try {
+      final value = jsonDecode(json);
+      if (value is! Map) return {};
+      return {
+        for (final MapEntry(:key, :value) in value.entries)
+          if (int.tryParse('$key') case final level?
+              when level >= 1 &&
+                  level <= puzzleLevelCount &&
+                  value is int &&
+                  value >= 0 &&
+                  value <= 3)
+            level: value,
+      };
+    } on FormatException {
+      return {};
+    }
+  }
+
+  static String encode(Map<int, int> stars) => jsonEncode({
+    for (final level in stars.keys.toList()..sort()) '$level': stars[level],
+  });
 }
 
 /// Completed levels per game, packed in one JSON value in `app_state`

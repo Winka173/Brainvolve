@@ -68,6 +68,7 @@ class ChoiceTrainingScreen<
     this.levelStore,
     this.levelGameId,
     this.ruleLine,
+    this.levelDifficulty,
   });
 
   final int initialSeed;
@@ -95,6 +96,10 @@ class ChoiceTrainingScreen<
 
   /// One-line rule reminder shown above the board while playing.
   final String? Function(AppLocalizations copy)? ruleLine;
+
+  /// How hard a seed is at a tier (bigger is harder), so numbered levels
+  /// climb inside each tier as well as between tiers.
+  final double Function(int seed, int tier)? levelDifficulty;
 
   @override
   State<ChoiceTrainingScreen<R, S, C>> createState() =>
@@ -134,6 +139,7 @@ class _ChoiceTrainingScreenState<
 
   var _level = 1;
   var _completedLevels = <int>{};
+  var _levelStars = <int, int>{};
   var _levelsLoaded = false;
   var _levelRecorded = false;
   bool _practice = false;
@@ -205,7 +211,7 @@ class _ChoiceTrainingScreenState<
     _latencies.clear();
     if (_levelMode) {
       _tier = puzzleTierIndex(_level, 3);
-      _seed = puzzleSeed(_level);
+      _seed = rampedPuzzleSeed(_level, 3, widget.levelDifficulty);
     }
     final session = await widget.actions.start(_seed, _tier);
     if (!mounted) return;
@@ -245,9 +251,11 @@ class _ChoiceTrainingScreenState<
   Future<void> _loadLevels() async {
     if (!_levelsOn || _levelsLoaded) return;
     final done = await widget.levelStore!.loadPuzzleLevels(widget.levelGameId!);
+    final stars = await widget.levelStore!.loadLevelStars(widget.levelGameId!);
     if (!mounted) return;
     setState(() {
       _completedLevels = done;
+      _levelStars = stars;
       _levelsLoaded = true;
     });
   }
@@ -256,7 +264,15 @@ class _ChoiceTrainingScreenState<
     if (!_levelMode || _practice || _levelRecorded || !_levelsOn) return;
     _levelRecorded = true;
     _completedLevels = {..._completedLevels, _level};
-    widget.levelStore!.completePuzzleLevel(widget.levelGameId!, _level);
+    final stars = ResultStars.earned(_run?.points ?? 0);
+    if (stars > (_levelStars[_level] ?? 0)) {
+      _levelStars = {..._levelStars, _level: stars};
+    }
+    widget.levelStore!.completePuzzleLevel(
+      widget.levelGameId!,
+      _level,
+      stars: stars,
+    );
   }
 
   void _top() {
@@ -705,6 +721,7 @@ class _ChoiceTrainingScreenState<
           doneCount: _completedLevels.length,
           openLevel: highestOpenLevel(_completedLevels),
           done: _completedLevels,
+          stars: _levelStars,
           locked: locked,
           onModeChanged: (mode) => setState(() => _levelMode = mode),
           onLevelChanged: (level) => setState(() => _level = level),

@@ -1771,6 +1771,7 @@ final class ProgressBackup {
   }
 
   static const format = 'cognivia-progress';
+
   /// The version of a plain export (no app-state document).
   static const latestVersion = expandedCatalogVersion;
 

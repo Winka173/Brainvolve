@@ -32,6 +32,17 @@ class SokobanScreen extends StatelessWidget {
       initialSeed: initialSeed,
       levelStore: levelStore,
       levelGameId: SokobanDeck.gameId,
+      levelDifficulty: (seed, tier) =>
+          SokobanDeck(
+            seed: seed,
+            tier: SokobanTier.values[tier],
+          ).levels.fold<double>(
+            0,
+            (sum, l) =>
+                sum +
+                l.boxes.length * 10 +
+                (l.size * l.size - l.walls.length) / 4,
+          ),
       ruleLine: (copy) => copy.ruleSokoban,
       title: copy.sokobanTitle,
       introduction: copy.sokobanIntro,

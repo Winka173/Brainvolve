@@ -18,11 +18,7 @@ void main() {
       MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: WaterSortScreen(
-          initialSeed: 2,
-          store: store,
-          levelStore: store,
-        ),
+        home: WaterSortScreen(initialSeed: 2, store: store, levelStore: store),
       ),
     );
     await tester.pumpAndSettle();
@@ -50,9 +46,16 @@ void main() {
     expect(find.text('Level 1'), findsWidgets);
 
     await click(tester, find.text('Start puzzle'));
-    final tier =
-        WaterTier.values[puzzleTierIndex(1, WaterTier.values.length)];
-    final puzzle = WaterPuzzle.generate(seed: puzzleSeed(1), tier: tier);
+    final tier = WaterTier.values[puzzleTierIndex(1, WaterTier.values.length)];
+    final seed = rampedPuzzleSeed(
+      1,
+      WaterTier.values.length,
+      (seed, tier) => WaterPuzzle.generate(
+        seed: seed,
+        tier: WaterTier.values[tier],
+      ).solution.length.toDouble(),
+    );
+    final puzzle = WaterPuzzle.generate(seed: seed, tier: tier);
     // The board matches the level seed exactly.
     expect(find.text('Level 1'), findsWidgets);
     for (final move in puzzle.solution) {
@@ -63,7 +66,10 @@ void main() {
     await click(tester, find.text('See results'));
     expect(find.text('Next level'), findsOneWidget);
     expect(await store.loadPuzzleLevels(WaterPuzzle.gameId), {1});
-    expect(find.text('1 of 999 done'), findsNothing); // progress text is setup-only
+    expect(
+      find.text('1 of 999 done'),
+      findsNothing,
+    ); // progress text is setup-only
 
     // Next level starts level 2 with its own seed.
     await click(tester, find.text('Next level'));

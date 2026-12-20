@@ -21,6 +21,7 @@ final class AppStateBackup {
   static bool shareable(String key) =>
       key == 'favourites' ||
       key.startsWith('text.levels.') ||
+      key.startsWith('text.levelstars.') ||
       key == 'text.effects_level' ||
       key == 'flag.haptics' ||
       key == 'flag.game_music' ||
@@ -71,6 +72,7 @@ final class AppStateBackup {
   /// Lists may be stored directly or wrapped in a JSON string (text rows).
   static String merge(String key, String? local, String incoming) {
     if (local == null) return incoming;
+    if (key.startsWith('text.levelstars.')) return _bestStars(local, incoming);
     if (!unionKey(key)) return local;
     (List<Object?>?, bool) unwrap(String raw) {
       final value = jsonDecode(raw);
@@ -96,5 +98,32 @@ final class AppStateBackup {
     }
     final list = jsonEncode(union);
     return wrapped ? jsonEncode(list) : list;
+  }
+
+  /// Level stars from both sides, keeping the better result per level.
+  static String _bestStars(String local, String incoming) {
+    Map<String, Object?> read(String raw) {
+      final outer = jsonDecode(raw);
+      final inner = outer is String ? jsonDecode(outer) : outer;
+      return inner is Map ? inner.cast<String, Object?>() : {};
+    }
+
+    try {
+      final a = read(local), b = read(incoming);
+      final best = <String, int>{
+        for (final key in {...a.keys, ...b.keys})
+          key: [
+            a[key],
+            b[key],
+          ].whereType<int>().fold(0, (m, v) => v > m ? v : m),
+      };
+      final keys = best.keys.toList()
+        ..sort(
+          (x, y) => (int.tryParse(x) ?? 0).compareTo(int.tryParse(y) ?? 0),
+        );
+      return jsonEncode(jsonEncode({for (final k in keys) k: best[k]}));
+    } on FormatException {
+      return local;
+    }
   }
 }
