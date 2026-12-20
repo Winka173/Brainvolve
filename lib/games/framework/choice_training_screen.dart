@@ -315,8 +315,12 @@ class _ChoiceTrainingScreenState<
     if (!advancing && latency != null) {
       // "Fast" means well under this player's own median so far.
       final sorted = [..._latencies]..sort();
+      // Only timed games (they record response times) praise speed; in
+      // puzzles, taking time to think is the point.
       _fastCandidate =
-          sorted.length >= 3 && latency < sorted[sorted.length ~/ 2] * .65;
+          widget.responseAction != null &&
+          sorted.length >= 3 &&
+          latency < sorted[sorted.length ~/ 2] * .65;
       _latencies.add(latency);
     }
 

@@ -549,20 +549,24 @@ class RoundDots extends StatelessWidget {
       child: Wrap(
         spacing: 4,
         runSpacing: 4,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           for (var i = 0; i < count; i++)
+            // Finished rounds carry a tick or a cross as well as a colour,
+            // so they read without colour vision.
             AnimatedContainer(
               duration: still
                   ? Duration.zero
                   : const Duration(milliseconds: 260),
               curve: Curves.easeOutBack,
-              width: i == round ? 22 : 9,
-              height: 9,
+              width: i == round ? 22 : (results[i] != null ? 15 : 9),
+              height: results[i] != null ? 15 : 9,
+              alignment: Alignment.center,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(5),
+                borderRadius: BorderRadius.circular(8),
                 color: switch (results[i]) {
-                  true => const Color(0xff22c55e),
-                  false => const Color(0xffef4444),
+                  true => const Color(0xff16a34a),
+                  false => const Color(0xffdc2626),
                   null => i == round ? glow : Colors.transparent,
                 },
                 border: Border.all(
@@ -572,6 +576,19 @@ class RoundDots extends StatelessWidget {
                   width: 1.5,
                 ),
               ),
+              child: switch (results[i]) {
+                true => const Icon(
+                  Icons.check_rounded,
+                  size: 11,
+                  color: Colors.white,
+                ),
+                false => const Icon(
+                  Icons.close_rounded,
+                  size: 11,
+                  color: Colors.white,
+                ),
+                null => null,
+              },
             ),
         ],
       ),
