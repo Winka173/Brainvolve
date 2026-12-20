@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/design/motion.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import 'river_crossing_rules.dart';
@@ -76,36 +77,56 @@ List<Widget> _board(
     _Bank(arrival: false, run: run, activate: act),
     Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
+      // The river: blue water with a few waves; the boat sits at the bank
+      // it is moored at and glides across when it sails.
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: colors.secondaryContainer,
+          gradient: const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xff7dd3fc), Color(0xff0284c7)],
+          ),
           borderRadius: BorderRadius.circular(12),
         ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          child: Wrap(
-            spacing: 9,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              ExcludeSemantics(
-                child: Icon(
-                  Icons.directions_boat_outlined,
-                  color: colors.onSecondaryContainer,
+        child: CustomPaint(
+          painter: const _Waves(),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ExcludeSemantics(
+                  child: AnimatedAlign(
+                    duration: Motion.of(context, MotionToken.slowSpatial),
+                    curve: Curves.easeInOutCubic,
+                    alignment: ferryAtArrival
+                        ? Alignment.centerRight
+                        : Alignment.centerLeft,
+                    child: const Icon(
+                      Icons.sailing_rounded,
+                      size: 30,
+                      color: Colors.white,
+                      shadows: [
+                        Shadow(color: Color(0x66000000), blurRadius: 4),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
-              Text(
-                copy.riverCrossingFerry(
-                  ferryAtArrival
-                      ? copy.riverCrossingFar
-                      : copy.riverCrossingNear,
-                  selecting.length,
-                  puzzle.tier.seats,
+                Text(
+                  copy.riverCrossingFerry(
+                    ferryAtArrival
+                        ? copy.riverCrossingFar
+                        : copy.riverCrossingNear,
+                    selecting.length,
+                    puzzle.tier.seats,
+                  ),
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
-                style: theme.textTheme.titleSmall?.copyWith(
-                  color: colors.onSecondaryContainer,
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -194,9 +215,16 @@ class _Bank extends StatelessWidget {
         ? copy.riverCrossingNoPassengers
         : here.map((index) => _name(copy, index)).join(', ');
     return DecoratedBox(
+      // A grassy bank.
       decoration: BoxDecoration(
-        color: colors.surfaceContainerLow,
-        border: Border.all(color: colors.outlineVariant),
+        gradient: LinearGradient(
+          begin: arrival ? Alignment.bottomCenter : Alignment.topCenter,
+          end: arrival ? Alignment.topCenter : Alignment.bottomCenter,
+          colors: theme.brightness == Brightness.dark
+              ? const [Color(0xff14532d), Color(0xff1f3a2a)]
+              : const [Color(0xffdcfce7), Color(0xffbbf7d0)],
+        ),
+        border: Border.all(color: const Color(0xff4ade80)),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Padding(
@@ -268,3 +296,29 @@ String _name(AppLocalizations copy, int passenger) => switch (passenger) {
   4 => copy.riverCrossingBramble,
   _ => copy.riverCrossingReed,
 };
+
+class _Waves extends CustomPainter {
+  const _Waves();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = Colors.white.withValues(alpha: .35)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.6
+      ..strokeCap = StrokeCap.round;
+    for (var row = 0; row < 3; row++) {
+      final y = size.height * (.25 + row * .28);
+      for (var x = (row.isEven ? 8.0 : 24.0); x < size.width - 12; x += 34) {
+        final path = Path()
+          ..moveTo(x, y)
+          ..quadraticBezierTo(x + 4, y - 3, x + 8, y)
+          ..quadraticBezierTo(x + 12, y + 3, x + 16, y);
+        canvas.drawPath(path, paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Waves old) => false;
+}

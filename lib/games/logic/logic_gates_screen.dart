@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/design/motion.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../framework/choice_training_screen.dart';
 import 'logic_gates_rules.dart';
@@ -82,9 +83,10 @@ List<Widget> _board(
     Text(copy.logicGatesBudget(gates.length, tier.budget)),
     for (final (index, gate) in gates.indexed)
       Padding(
-        padding: const EdgeInsets.only(top: 5),
-        child: Text(
-          copy.logicGatesEquation(
+        padding: const EdgeInsets.only(top: 6),
+        child: _GateChip(
+          index: index,
+          label: copy.logicGatesEquation(
             _signal(tier, tier.inputs + index),
             _kind(copy, gate.kind),
             [
@@ -282,3 +284,103 @@ String _kind(AppLocalizations copy, LogicGateKind kind) => switch (kind) {
   LogicGateKind.or => copy.booleanChallengeOr,
   LogicGateKind.xor => copy.booleanChallengeXor,
 };
+
+/// A gate as a circuit-board chip: a lit LED, the equation in light text
+/// and a pulse of current that runs once along the trace beneath it.
+class _GateChip extends StatelessWidget {
+  const _GateChip({required this.index, required this.label});
+
+  final int index;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final still = Motion.still(context);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        gradient: const LinearGradient(
+          colors: [Color(0xff0f3d2e), Color(0xff14532d)],
+        ),
+        border: Border.all(color: const Color(0xff22c55e), width: 1),
+      ),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 10,
+                height: 10,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Color(0xff4ade80),
+                  boxShadow: [
+                    BoxShadow(color: Color(0xaa4ade80), blurRadius: 8),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  label,
+                  style: const TextStyle(
+                    color: Color(0xffdcfce7),
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: -8,
+            height: 6,
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(begin: still ? 1 : 0, end: 1),
+              duration: Duration(milliseconds: 650 + 120 * index),
+              builder: (context, t, _) => CustomPaint(
+                painter: _Trace(
+                  ((t * (650 + 120 * index) - 120 * index) / 650).clamp(0, 1),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Trace extends CustomPainter {
+  const _Trace(this.t);
+
+  final double t;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final y = size.height / 2;
+    canvas.drawLine(
+      Offset(0, y),
+      Offset(size.width, y),
+      Paint()
+        ..color = const Color(0x6622c55e)
+        ..strokeWidth = 2,
+    );
+    if (t <= 0 || t >= 1) return;
+    final x = size.width * t;
+    canvas.drawCircle(
+      Offset(x, y),
+      6,
+      Paint()
+        ..color = const Color(0x8886efac)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
+    );
+    canvas.drawCircle(Offset(x, y), 2.5, Paint()..color = Colors.white);
+  }
+
+  @override
+  bool shouldRepaint(_Trace old) => old.t != t;
+}
