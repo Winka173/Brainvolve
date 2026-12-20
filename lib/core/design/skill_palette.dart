@@ -13,7 +13,7 @@ extension SkillPalette on SkillAxis {
       SkillAxis.memory => (const Color(0xff8b5cf6), const Color(0xff3b1d78)),
       SkillAxis.logic => (const Color(0xff3b82f6), const Color(0xff13336e)),
       SkillAxis.attention => (const Color(0xfff97316), const Color(0xff6b2408)),
-      SkillAxis.math => (const Color(0xffeab308), const Color(0xff5c4300)),
+      SkillAxis.math => (const Color(0xffeab308), const Color(0xff7a3f00)),
       SkillAxis.spatial => (const Color(0xff14b8a6), const Color(0xff0b4a43)),
       SkillAxis.speed => (const Color(0xffef4444), const Color(0xff6e1313)),
       SkillAxis.language => (const Color(0xffec4899), const Color(0xff6b1440)),

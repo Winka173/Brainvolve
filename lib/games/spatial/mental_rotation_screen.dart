@@ -613,20 +613,7 @@ class _MentalRotationScreenState
                               1,
                               1,
                             ),
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              boxShadow: [
-                                BoxShadow(
-                                  color: colors.shadow.withValues(
-                                    alpha: .18 * lift,
-                                  ),
-                                  blurRadius: 16 * lift,
-                                  offset: Offset(0, 10 * lift),
-                                ),
-                              ],
-                            ),
-                            child: child,
-                          ),
+                          child: child,
                         );
                       },
                     )
