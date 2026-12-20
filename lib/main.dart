@@ -21,7 +21,11 @@ void main() {
   WidgetsFlutterBinding.ensureInitialized();
   startRive();
   final store = MemorySqlStore.open(openProgressDatabase);
-  CloudAccount.boot(store);
+  CloudAccount.boot(
+    backup: store,
+    history: store,
+    marks: (load: store.loadAppText, save: store.saveAppText),
+  );
   ReviewPrompt.loadText = store.loadAppText;
   ReviewPrompt.saveText = store.saveAppText;
   MomentMemory.load = store.loadAppText;

@@ -130,6 +130,14 @@ class _CloudScreenState extends State<CloudScreen> {
               child: Text(copy.cloudSendCode),
             ),
         ] else ...[
+          if (account.needsRestore)
+            Card(
+              color: theme.colorScheme.tertiaryContainer,
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text(copy.cloudSyncConflict),
+              ),
+            ),
           Card(
             child: ListTile(
               leading: const Icon(Icons.cloud_done_outlined),

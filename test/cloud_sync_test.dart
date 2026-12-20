@@ -184,6 +184,39 @@ void main() {
     expect(server.scores, hasLength(3));
   });
 
+  test(
+    'auto backup throttles, then pauses on conflict until restore',
+    () async {
+      final server = _FakeServer();
+      final history = _History()
+        ..entries.add(_played(DateTime.utc(2026, 12, 1), 70));
+      final account = await CloudAccount.signedInForTest(
+        rpc: server.call,
+        marks: _marks({}),
+        backup: store,
+        history: history,
+      );
+      final t0 = DateTime(2026, 12, 20, 10);
+      await account.autoBackup(now: t0);
+      expect(server.revision, 1);
+      expect(server.scores, hasLength(1));
+      await account.autoBackup(now: t0.add(const Duration(minutes: 5)));
+      expect(server.revision, 1, reason: 'throttled inside ten minutes');
+
+      server.revision = 7; // another device pushed meanwhile
+      await account.autoBackup(now: t0.add(const Duration(minutes: 11)));
+      expect(account.needsRestore, isTrue);
+      expect(server.revision, 7, reason: 'never overwrites the other device');
+      await account.autoBackup(now: t0.add(const Duration(minutes: 30)));
+      expect(server.revision, 7);
+
+      expect(await account.sync!.restore(), isA<CloudSyncRestored>());
+      expect(account.needsRestore, isFalse);
+      await account.autoBackup(now: t0.add(const Duration(minutes: 45)));
+      expect(server.revision, 8);
+    },
+  );
+
   test('outcome types stay distinct for the UI', () {
     expect(CloudSyncConflict(), isNot(isA<CloudSyncFailed>()));
     expect(const CloudSyncPushed(3).revision, 3);

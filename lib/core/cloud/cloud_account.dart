@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../storage/game_history.dart';
@@ -35,35 +35,28 @@ class CloudAccount extends ChangeNotifier {
 
   /// Boots Supabase once at startup when dart-defines are present. Safe to
   /// call in every case; a no-op without configuration.
-  static Future<CloudAccount?> boot([ProgressBackupStore? backupStore]) async {
-    // note: backupStore doubles as the history and watermark source in the
-    // production wiring (MemorySqlStore implements all three roles).
+  static Future<CloudAccount?> boot({
+    ProgressBackupStore? backup,
+    GameHistoryStore? history,
+    CloudMarks? marks,
+  }) async {
     if (_instance != null) return _instance;
     if (!brainvolveCloudConfigured()) return null;
     await Supabase.initialize(
       url: brainvolveSupabaseUrl,
       publishableKey: brainvolveSupabaseKey,
     );
-    _instance = CloudAccount._(Supabase.instance.client)
-      .._backupStore = backupStore
-      .._historyStore = backupStore is GameHistoryStore
-          ? backupStore as GameHistoryStore
-          : null
-      .._marks = backupStore != null
-          ? (
-              load:
-                  (backupStore as dynamic).loadAppText
-                      as Future<String?> Function(String),
-              save:
-                  (backupStore as dynamic).saveAppText
-                      as Future<void> Function(String, String),
-            )
-          : null;
-    _instance!._client.auth.onAuthStateChange.listen(
-      (_) => _instance!._refresh(),
+    final account = _instance = CloudAccount._(Supabase.instance.client)
+      .._backupStore = backup
+      .._historyStore = history
+      .._marks = marks;
+    account._client.auth.onAuthStateChange.listen((_) => account._refresh());
+    // Best-effort backup whenever the app leaves the screen.
+    account._lifecycle = AppLifecycleListener(
+      onHide: () => unawaited(account.autoBackup()),
     );
-    _instance!._refresh();
-    return _instance;
+    account._refresh();
+    return account;
   }
 
   /// Test seam: build around any client without touching the singleton.
@@ -77,12 +70,16 @@ class CloudAccount extends ChangeNotifier {
     required Future<Object?> Function(String fn, Map<String, Object?>? params)
     rpc,
     CloudMarks? marks,
+    ProgressBackupStore? backup,
+    GameHistoryStore? history,
     String userId = 'test-user',
   }) async {
     final account =
         CloudAccount._(SupabaseClient('http://127.0.0.1:1', 'test-key'))
           .._rpcOverride = rpc
           .._marks = marks
+          .._backupStore = backup
+          .._historyStore = history
           .._status = CloudStatus.signedIn
           .._userId = userId;
     await account._loadRevision(userId);
@@ -100,6 +97,47 @@ class CloudAccount extends ChangeNotifier {
 
   final SupabaseClient _client;
   ProgressBackupStore? _backupStore;
+  AppLifecycleListener? _lifecycle;
+  DateTime? _lastAutoBackup;
+  var _autoRunning = false;
+  var _needsRestore = false;
+
+  /// The cloud holds a backup this device has not merged yet (another
+  /// device pushed). Automatic backup pauses until the user restores, so
+  /// the other device's progress is never overwritten.
+  bool get needsRestore => _needsRestore;
+
+  /// Push and submit scores, at most every ten minutes, never over a
+  /// conflict. Called when the app is hidden; safe to call any time.
+  Future<void> autoBackup({DateTime? now}) async {
+    final at = now ?? DateTime.now();
+    final sync = this.sync;
+    if (!signedIn || sync == null || _needsRestore || _autoRunning) return;
+    final last = _lastAutoBackup;
+    if (last != null && at.difference(last) < const Duration(minutes: 10)) {
+      return;
+    }
+    _autoRunning = true;
+    _lastAutoBackup = at;
+    try {
+      final outcome = await sync.push();
+      if (outcome is CloudSyncConflict) {
+        _needsRestore = true;
+        notifyListeners();
+      } else if (outcome is CloudSyncPushed) {
+        await sync.submitRecentScores();
+      }
+    } finally {
+      _autoRunning = false;
+    }
+  }
+
+  @override
+  void dispose() {
+    _lifecycle?.dispose();
+    super.dispose();
+  }
+
   GameHistoryStore? _historyStore;
   CloudMarks? _marks;
   String? _userId;
@@ -234,7 +272,10 @@ class CloudAccount extends ChangeNotifier {
 
   /// Record that local progress now includes the cloud snapshot at
   /// [revision], so the next push builds on it instead of conflicting.
-  Future<void> adoptRevision(int revision) => _remember(revision);
+  Future<void> adoptRevision(int revision) {
+    _needsRestore = false;
+    return _remember(revision);
+  }
 
   /// Pull the cloud snapshot, or null when none exists.
   Future<({int revision, Map<String, Object?> payload})?> pullSnapshot() async {
