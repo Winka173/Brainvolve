@@ -397,6 +397,7 @@ class _ColorConflictScreenState
         content: Text(copy.quitBody),
         actions: [
           TextButton(
+            autofocus: true,
             onPressed: () => Navigator.pop(context),
             child: Text(copy.keepPlaying),
           ),

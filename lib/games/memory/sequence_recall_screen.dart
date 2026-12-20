@@ -233,6 +233,7 @@ class _SequenceRecallScreenState
             child: Text(copy.quit),
           ),
           FilledButton(
+            autofocus: true,
             onPressed: () => Navigator.pop(context, false),
             child: Text(copy.leaveGameStay),
           ),

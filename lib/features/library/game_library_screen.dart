@@ -279,7 +279,8 @@ class _GameLibraryScreenState extends State<GameLibraryScreen> {
                               ScrollViewKeyboardDismissBehavior.onDrag,
                           padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
                           children: [
-                            if (!(ModalRoute.of(context)?.canPop ?? false))
+                            if (!(ModalRoute.of(context)?.canPop ?? false) &&
+                                MediaQuery.sizeOf(context).height >= 500)
                               KeyedSubtree(
                                 key: _shelfKey,
                                 child: BvPageHeader(title: copy.gameLibrary),

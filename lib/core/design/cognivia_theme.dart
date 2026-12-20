@@ -100,13 +100,25 @@ ThemeData cogniviaTheme(
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
-      style: FilledButton.styleFrom(
-        minimumSize: const Size(48, 54),
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-        elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-        textStyle: typography.labelLarge?.copyWith(fontWeight: FontWeight.w700),
-      ),
+      style:
+          FilledButton.styleFrom(
+            minimumSize: const Size(48, 54),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+            elevation: 0,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+            ),
+            textStyle: typography.labelLarge?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ).copyWith(
+            // Keyboard focus is a ring, never only a faint tint.
+            side: WidgetStateProperty.resolveWith(
+              (states) => states.contains(WidgetState.focused)
+                  ? BorderSide(color: colors.primary, width: 3)
+                  : null,
+            ),
+          ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
@@ -117,11 +129,23 @@ ThemeData cogniviaTheme(
       ),
     ),
     textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(
-        minimumSize: const Size(48, 48),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        textStyle: typography.labelLarge?.copyWith(fontWeight: FontWeight.w700),
-      ),
+      style:
+          TextButton.styleFrom(
+            minimumSize: const Size(48, 48),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+            textStyle: typography.labelLarge?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ).copyWith(
+            // Keyboard focus is a ring, never only a faint tint.
+            side: WidgetStateProperty.resolveWith(
+              (states) => states.contains(WidgetState.focused)
+                  ? BorderSide(color: colors.primary, width: 3)
+                  : null,
+            ),
+          ),
     ),
     iconButtonTheme: IconButtonThemeData(
       style: IconButton.styleFrom(

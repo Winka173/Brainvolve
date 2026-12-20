@@ -265,6 +265,7 @@ class _MentalRotationScreenState
         content: Text(copy.quitBody),
         actions: [
           TextButton(
+            autofocus: true,
             onPressed: () => Navigator.pop(context, false),
             child: Text(copy.keepPlaying),
           ),

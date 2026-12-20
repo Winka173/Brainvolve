@@ -352,6 +352,7 @@ class _QuickAdditionScreenState
             child: Text(copy.quit),
           ),
           FilledButton(
+            autofocus: true,
             onPressed: () => Navigator.pop(context, false),
             child: Text(copy.leaveGameStay),
           ),
@@ -627,85 +628,111 @@ class _QuickAdditionScreenState
             run!.answered + (graded == null ? 1 : 0),
             run.deck.questions.length,
           );
+    final short = MediaQuery.sizeOf(context).height < 500;
+    final card = Semantics(
+      header: true,
+      label: copy.addEquation(question.first, question.second),
+      child: ExcludeSemantics(
+        child: Container(
+          alignment: Alignment.center,
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: colors.tertiaryContainer,
+            borderRadius: BorderRadius.circular(22),
+          ),
+          child: Text(
+            '${question.first} + ${question.second}',
+            textAlign: TextAlign.center,
+            style: theme.textTheme.displayMedium?.copyWith(
+              color: colors.onTertiaryContainer,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ),
+      ),
+    );
+    final rest = <Widget>[
+      if (graded == null) ...[
+        if (_practice) ...[Text(copy.practiceNote), const SizedBox(height: 12)],
+        TextField(
+          key: const ValueKey('addition-answer'),
+          controller: _input,
+          focusNode: _inputFocus,
+          readOnly: storageLocked || _pending != null,
+          keyboardType: TextInputType.number,
+          textInputAction: TextInputAction.done,
+          onEditingComplete: _respond,
+          onChanged: (_) {
+            if (_invalid) setState(() => _invalid = false);
+          },
+          decoration: InputDecoration(
+            labelText: copy.addAnswer,
+            errorText: _invalid ? copy.addInvalid : null,
+          ),
+        ),
+        const SizedBox(height: 14),
+        FilledButton(
+          onPressed: storageLocked || _pending != null ? null : _respond,
+          child: Text(
+            widget.assessment ? copy.addAssessmentSubmit : copy.check,
+          ),
+        ),
+        if (!_practice)
+          TextButton(
+            onPressed: storageLocked || _pending != null
+                ? null
+                : () => _respond(skip: true),
+            child: Text(copy.addSkip),
+          ),
+      ] else ...[
+        Semantics(liveRegion: true, child: _answerReview(copy, graded)),
+        if (!widget.assessment &&
+            question.second >= 10 &&
+            question.second % 10 != 0) ...[
+          const SizedBox(height: 8),
+          Text(
+            copy.addExplain(
+              question.second,
+              question.second ~/ 10 * 10,
+              question.second % 10,
+            ),
+            style: theme.textTheme.bodyLarge,
+          ),
+        ],
+      ],
+    ];
+    // A phone on its side: the question sits beside the answer, so the
+    // keyboard never hides it.
+    if (short) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(label, style: theme.textTheme.labelLarge),
+          const SizedBox(height: 8),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: card),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: rest,
+                ),
+              ),
+            ],
+          ),
+        ],
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(label, style: theme.textTheme.labelLarge),
         const SizedBox(height: 8),
-        Semantics(
-          header: true,
-          label: copy.addEquation(question.first, question.second),
-          child: ExcludeSemantics(
-            child: Container(
-              alignment: Alignment.center,
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: colors.tertiaryContainer,
-                borderRadius: BorderRadius.circular(22),
-              ),
-              child: Text(
-                '${question.first} + ${question.second}',
-                textAlign: TextAlign.center,
-                style: theme.textTheme.displayMedium?.copyWith(
-                  color: colors.onTertiaryContainer,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ),
-          ),
-        ),
+        card,
         const SizedBox(height: 16),
-        if (graded == null) ...[
-          if (_practice) ...[
-            Text(copy.practiceNote),
-            const SizedBox(height: 12),
-          ],
-          TextField(
-            key: const ValueKey('addition-answer'),
-            controller: _input,
-            focusNode: _inputFocus,
-            readOnly: storageLocked || _pending != null,
-            keyboardType: TextInputType.number,
-            textInputAction: TextInputAction.done,
-            onEditingComplete: _respond,
-            onChanged: (_) {
-              if (_invalid) setState(() => _invalid = false);
-            },
-            decoration: InputDecoration(
-              labelText: copy.addAnswer,
-              errorText: _invalid ? copy.addInvalid : null,
-            ),
-          ),
-          const SizedBox(height: 14),
-          FilledButton(
-            onPressed: storageLocked || _pending != null ? null : _respond,
-            child: Text(
-              widget.assessment ? copy.addAssessmentSubmit : copy.check,
-            ),
-          ),
-          if (!_practice)
-            TextButton(
-              onPressed: storageLocked || _pending != null
-                  ? null
-                  : () => _respond(skip: true),
-              child: Text(copy.addSkip),
-            ),
-        ] else ...[
-          Semantics(liveRegion: true, child: _answerReview(copy, graded)),
-          if (!widget.assessment &&
-              question.second >= 10 &&
-              question.second % 10 != 0) ...[
-            const SizedBox(height: 8),
-            Text(
-              copy.addExplain(
-                question.second,
-                question.second ~/ 10 * 10,
-                question.second % 10,
-              ),
-              style: theme.textTheme.bodyLarge,
-            ),
-          ],
-        ],
+        ...rest,
       ],
     );
   }

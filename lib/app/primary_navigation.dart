@@ -63,6 +63,8 @@ class _PrimaryNavigationState extends State<PrimaryNavigation> {
     // Tablets and desktops use a side rail; phones keep the bottom bar.
     final width = MediaQuery.sizeOf(context).width;
     final wide = width >= 840;
+    // A phone on its side keeps a slim bar so the page has the room.
+    final short = MediaQuery.sizeOf(context).height < 500;
     final labelStyle = NavigationBarTheme.of(context).labelTextStyle;
     final items = [
       (Icons.home_outlined, Icons.home_rounded, copy.navHome),
@@ -180,14 +182,14 @@ class _PrimaryNavigationState extends State<PrimaryNavigation> {
                                       ?.copyWith(fontSize: 11),
                                 )
                               : null,
-                          height: _compact ? 62 : null,
+                          height: short ? 52 : (_compact ? 62 : null),
                           animationDuration: Motion.of(
                             context,
                             MotionToken.effects,
                           ),
                           selectedIndex: _selected.index,
                           onDestinationSelected: _select,
-                          labelBehavior: _compact || width < 350
+                          labelBehavior: _compact || short || width < 350
                               ? NavigationDestinationLabelBehavior
                                     .onlyShowSelected
                               : NavigationDestinationLabelBehavior.alwaysShow,

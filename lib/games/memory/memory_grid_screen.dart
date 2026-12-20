@@ -264,6 +264,7 @@ class _MemoryGridScreenState
         content: Text(removesSession ? copy.quitBody : copy.leaveSavedBody),
         actions: [
           TextButton(
+            autofocus: true,
             onPressed: () => Navigator.pop(context, false),
             child: Text(copy.keepPlaying),
           ),
