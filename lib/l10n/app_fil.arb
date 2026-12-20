@@ -3932,5 +3932,6 @@
   "cloudRestoreConfirm": "Pagsamahin ang backup sa cloud at ang data sa device na ito? Mananatili ang mga session mo sa device na ito.",
   "cloudRestoreDone": "{count} tala ang naibalik.",
   "cloudRestoreEmpty": "Wala pang backup sa cloud.",
-  "resultBeatsPlayers": "Mas mahusay ka kaysa sa humigit-kumulang {pct}% ng mga manlalaro"
+  "resultBeatsPlayers": "Mas mahusay ka kaysa sa humigit-kumulang {pct}% ng mga manlalaro",
+  "puzzleSortedPercent": "{pct}% ang naayos"
 }

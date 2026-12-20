@@ -3934,5 +3934,6 @@
   "cloudRestoreConfirm": "Vuoi unire i dati del backup nel cloud a quelli su questo dispositivo? Le sessioni locali verranno conservate.",
   "cloudRestoreDone": "Voci ripristinate: {count}.",
   "cloudRestoreEmpty": "Ancora nessun backup nel cloud.",
-  "resultBeatsPlayers": "Hai fatto meglio di circa il {pct}% dei giocatori"
+  "resultBeatsPlayers": "Hai fatto meglio di circa il {pct}% dei giocatori",
+  "puzzleSortedPercent": "In ordine: {pct}%"
 }

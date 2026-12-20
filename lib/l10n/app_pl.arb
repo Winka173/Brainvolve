@@ -3934,5 +3934,6 @@
   "cloudRestoreConfirm": "Połączyć dane z kopii w chmurze z danymi na tym urządzeniu? Lokalne sesje zostaną zachowane.",
   "cloudRestoreDone": "Liczba przywróconych wpisów: {count}.",
   "cloudRestoreEmpty": "W chmurze nie ma jeszcze kopii zapasowej.",
-  "resultBeatsPlayers": "Wynik lepszy niż u około {pct}% graczy"
+  "resultBeatsPlayers": "Wynik lepszy niż u około {pct}% graczy",
+  "puzzleSortedPercent": "Posortowano {pct}%"
 }

@@ -125,4 +125,27 @@ void main() {
       expect(run.points, 98);
     },
   );
+
+  test('progress counts finished colours and reaches 1 when solved', () {
+    for (final tier in WaterTier.values) {
+      for (var seed = 1; seed <= 200; seed++) {
+        final puzzle = WaterPuzzle.generate(seed: seed, tier: tier);
+        final run = WaterRun(puzzle);
+        expect(run.board.progress, lessThan(1.0), reason: '$tier $seed');
+        for (final move in puzzle.solution) {
+          run.pour(move);
+          final board = run.board;
+          // Independent count: colours whose every unit sits in one full tube.
+          final colours = {for (final t in board.tubes) ...t};
+          final finished = colours.where(
+            (c) => board.tubes.any(
+              (t) => t.length == board.capacity && t.every((x) => x == c),
+            ),
+          );
+          expect(board.progress, finished.length / colours.length);
+        }
+        expect(run.board.progress, 1.0);
+      }
+    }
+  });
 }

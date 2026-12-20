@@ -3934,5 +3934,6 @@
   "cloudRestoreConfirm": "Fusionner la sauvegarde du cloud avec les données de cet appareil ? Vos séances locales seront conservées.",
   "cloudRestoreDone": "Entrées restaurées : {count}",
   "cloudRestoreEmpty": "Aucune sauvegarde dans le cloud pour le moment.",
-  "resultBeatsPlayers": "Mieux qu’environ {pct} % des joueurs"
+  "resultBeatsPlayers": "Mieux qu’environ {pct} % des joueurs",
+  "puzzleSortedPercent": "Trié à {pct} %"
 }

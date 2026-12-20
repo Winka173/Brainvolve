@@ -33,6 +33,20 @@ final class WaterBoard {
         (tube.length == capacity && tube.every((color) => color == tube.first)),
   );
 
+  /// Share of colours already finished (a full tube of one colour), 0 to 1.
+  double get progress {
+    final colours = tubes.fold(0, (sum, tube) => sum + tube.length) ~/ capacity;
+    if (colours == 0) return 1;
+    final done = tubes
+        .where(
+          (tube) =>
+              tube.length == capacity &&
+              tube.every((color) => color == tube.first),
+        )
+        .length;
+    return done / colours;
+  }
+
   late final _unordered = (tubes.map((tube) => tube.join()).toList()..sort())
       .join('|');
 

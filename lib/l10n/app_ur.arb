@@ -3932,5 +3932,6 @@
   "cloudRestoreConfirm": "کلاؤڈ بیک اپ کو اس ڈیوائس کے ڈیٹا میں شامل کریں؟ اس ڈیوائس پر آپ کے سیشن محفوظ رہیں گے۔",
   "cloudRestoreDone": "بحال شدہ اندراجات کی تعداد {count} ہے۔",
   "cloudRestoreEmpty": "کلاؤڈ پر ابھی کوئی بیک اپ نہیں ہے۔",
-  "resultBeatsPlayers": "تقریباً {pct}% کھلاڑیوں سے بہتر"
+  "resultBeatsPlayers": "تقریباً {pct}% کھلاڑیوں سے بہتر",
+  "puzzleSortedPercent": "{pct}% ترتیب دے دیا گیا"
 }

@@ -3934,5 +3934,6 @@
   "cloudRestoreConfirm": "要將雲端備份合併到這台裝置嗎？裝置上的訓練紀錄會保留。",
   "cloudRestoreDone": "已還原 {count} 筆紀錄。",
   "cloudRestoreEmpty": "尚無雲端備份。",
-  "resultBeatsPlayers": "表現優於約 {pct}% 的玩家"
+  "resultBeatsPlayers": "表現優於約 {pct}% 的玩家",
+  "puzzleSortedPercent": "已排序 {pct}%"
 }

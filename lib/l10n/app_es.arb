@@ -3934,5 +3934,6 @@
   "cloudRestoreConfirm": "¿Combinar la copia de la nube con los datos de este dispositivo? Conservarás tus sesiones locales.",
   "cloudRestoreDone": "Registros restaurados: {count}.",
   "cloudRestoreEmpty": "Aún no hay ninguna copia de seguridad en la nube.",
-  "resultBeatsPlayers": "Superaste aproximadamente al {pct}% de los jugadores"
+  "resultBeatsPlayers": "Superaste aproximadamente al {pct}% de los jugadores",
+  "puzzleSortedPercent": "{pct}% ordenado"
 }

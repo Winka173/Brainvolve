@@ -3932,5 +3932,6 @@
   "cloudRestoreConfirm": "क्लाउड बैकअप को इस डिवाइस के डेटा के साथ मिलाएँ? इस डिवाइस पर आपके मौजूदा सत्र बने रहेंगे।",
   "cloudRestoreDone": "{count} प्रविष्टियाँ बहाल की गईं।",
   "cloudRestoreEmpty": "अभी तक क्लाउड पर कोई बैकअप नहीं है।",
-  "resultBeatsPlayers": "लगभग {pct}% खिलाड़ियों से बेहतर"
+  "resultBeatsPlayers": "लगभग {pct}% खिलाड़ियों से बेहतर",
+  "puzzleSortedPercent": "{pct}% क्रम में लगाए गए"
 }

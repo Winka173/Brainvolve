@@ -3934,5 +3934,6 @@
   "cloudRestoreConfirm": "Об’єднати дані з хмарної копії з даними на цьому пристрої? Локальні сеанси збережуться.",
   "cloudRestoreDone": "Відновлено записів: {count}.",
   "cloudRestoreEmpty": "У хмарі ще немає резервної копії.",
-  "resultBeatsPlayers": "Ваш результат кращий, ніж приблизно у {pct}% гравців"
+  "resultBeatsPlayers": "Ваш результат кращий, ніж приблизно у {pct}% гравців",
+  "puzzleSortedPercent": "Відсортовано {pct}%"
 }

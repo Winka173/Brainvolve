@@ -4017,5 +4017,13 @@
         "type": "int"
       }
     }
+  },
+  "puzzleSortedPercent": "Đã xếp {pct}%",
+  "@puzzleSortedPercent": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
   }
 }

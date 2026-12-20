@@ -647,6 +647,33 @@ class _WaterSortScreenState
             ),
           ),
         ),
+        if (!_practice) ...[
+          const SizedBox(height: 6),
+          Semantics(
+            label: copy.puzzleSortedPercent((board.progress * 100).round()),
+            excludeSemantics: true,
+            child: Row(
+              children: [
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: TweenAnimationBuilder<double>(
+                      tween: Tween(end: board.progress),
+                      duration: const Duration(milliseconds: 300),
+                      builder: (context, value, _) =>
+                          LinearProgressIndicator(value: value, minHeight: 6),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  copy.puzzleSortedPercent((board.progress * 100).round()),
+                  style: theme.textTheme.labelMedium,
+                ),
+              ],
+            ),
+          ),
+        ],
         const SizedBox(height: 6),
         LayoutBuilder(
           builder: (context, constraints) {

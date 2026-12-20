@@ -3934,5 +3934,6 @@
   "cloudRestoreConfirm": "รวมข้อมูลสำรองบนคลาวด์เข้ากับข้อมูลในอุปกรณ์นี้ไหม? ประวัติการเล่นในเครื่องจะยังอยู่",
   "cloudRestoreDone": "กู้คืนแล้ว {count} รายการ",
   "cloudRestoreEmpty": "ยังไม่มีข้อมูลสำรองบนคลาวด์",
-  "resultBeatsPlayers": "ทำได้ดีกว่าผู้เล่นประมาณ {pct}%"
+  "resultBeatsPlayers": "ทำได้ดีกว่าผู้เล่นประมาณ {pct}%",
+  "puzzleSortedPercent": "เรียงแล้ว {pct}%"
 }

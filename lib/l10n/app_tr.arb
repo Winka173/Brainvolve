@@ -3932,5 +3932,6 @@
   "cloudRestoreConfirm": "Buluttaki yedeği bu cihazdaki verilerle birleştirmek istiyor musun? Bu cihazdaki oturumların korunur.",
   "cloudRestoreDone": "{count} kayıt geri yüklendi.",
   "cloudRestoreEmpty": "Henüz bulutta yedek yok.",
-  "resultBeatsPlayers": "Oyuncuların yaklaşık %{pct} kadarından daha iyi"
+  "resultBeatsPlayers": "Oyuncuların yaklaşık %{pct} kadarından daha iyi",
+  "puzzleSortedPercent": "%{pct} sıralandı"
 }

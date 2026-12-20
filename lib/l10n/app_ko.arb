@@ -3934,5 +3934,6 @@
   "cloudRestoreConfirm": "클라우드 백업을 이 기기의 기록과 합칠까요? 이 기기의 훈련 기록은 유지돼요.",
   "cloudRestoreDone": "항목 {count}개를 복원했어요.",
   "cloudRestoreEmpty": "아직 클라우드 백업이 없어요.",
-  "resultBeatsPlayers": "전체 플레이어 중 약 {pct}%보다 좋은 성적을 거뒀어요"
+  "resultBeatsPlayers": "전체 플레이어 중 약 {pct}%보다 좋은 성적을 거뒀어요",
+  "puzzleSortedPercent": "{pct}% 정렬 완료"
 }

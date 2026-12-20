@@ -3934,5 +3934,6 @@
   "cloudRestoreConfirm": "クラウドのバックアップをこの端末のデータと統合しますか？この端末のセッションは残ります。",
   "cloudRestoreDone": "{count}件のデータを復元しました。",
   "cloudRestoreEmpty": "クラウドにはまだバックアップがありません。",
-  "resultBeatsPlayers": "プレイヤーの約{pct}%を上回りました"
+  "resultBeatsPlayers": "プレイヤーの約{pct}%を上回りました",
+  "puzzleSortedPercent": "並べ替え完了 {pct}%"
 }

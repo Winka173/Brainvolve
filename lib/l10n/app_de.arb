@@ -3934,5 +3934,6 @@
   "cloudRestoreConfirm": "Die Sicherung aus der Cloud mit den Daten auf diesem Gerät zusammenführen? Deine lokalen Trainingseinheiten bleiben erhalten.",
   "cloudRestoreDone": "Wiederhergestellte Einträge: {count}",
   "cloudRestoreEmpty": "Noch keine Sicherung in der Cloud.",
-  "resultBeatsPlayers": "Besser als etwa {pct}% aller Spieler"
+  "resultBeatsPlayers": "Besser als etwa {pct}% aller Spieler",
+  "puzzleSortedPercent": "{pct}% sortiert"
 }

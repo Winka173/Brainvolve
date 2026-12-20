@@ -3932,5 +3932,6 @@
   "cloudRestoreConfirm": "Gabungkan cadangan di cloud dengan data di perangkat ini? Sesi di perangkat ini tetap tersimpan.",
   "cloudRestoreDone": "{count} entri berhasil dipulihkan.",
   "cloudRestoreEmpty": "Belum ada cadangan di cloud.",
-  "resultBeatsPlayers": "Lebih baik dari sekitar {pct}% pemain"
+  "resultBeatsPlayers": "Lebih baik dari sekitar {pct}% pemain",
+  "puzzleSortedPercent": "Sudah diurutkan {pct}%"
 }

@@ -16661,5 +16661,13 @@
         "type": "int"
       }
     }
+  },
+  "puzzleSortedPercent": "Sorted {pct}%",
+  "@puzzleSortedPercent": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
   }
 }

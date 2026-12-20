@@ -3932,5 +3932,6 @@
   "cloudRestoreConfirm": "هل تريد دمج النسخة الاحتياطية السحابية مع بيانات هذا الجهاز؟ ستبقى جلساتك المحلية محفوظة.",
   "cloudRestoreDone": "عدد السجلات المستعادة: {count}.",
   "cloudRestoreEmpty": "لا توجد نسخة احتياطية سحابية بعد.",
-  "resultBeatsPlayers": "أداؤك أفضل من أداء نحو {pct}% من اللاعبين"
+  "resultBeatsPlayers": "أداؤك أفضل من أداء نحو {pct}% من اللاعبين",
+  "puzzleSortedPercent": "تم فرز {pct}%"
 }
