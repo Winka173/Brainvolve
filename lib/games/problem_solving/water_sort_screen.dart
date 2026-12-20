@@ -553,6 +553,7 @@ class _WaterSortScreenState
             level: _level,
             doneCount: _completedLevels.length,
             openLevel: highestOpenLevel(_completedLevels),
+            done: _completedLevels,
             locked: storageLocked,
             onModeChanged: (mode) => setState(() => _levelMode = mode),
             onLevelChanged: (level) => setState(() => _level = level),

@@ -118,6 +118,17 @@ class _ChoiceTrainingScreenState<
   final _scoreKey = GlobalKey();
   final _orbArrivals = ValueNotifier<int>(0);
   var _goTick = 0;
+
+  /// Right answers in a row up to the latest graded round.
+  int _streak() {
+    var streak = 0;
+    for (var i = _run?.round ?? 0; i >= 0; i--) {
+      if (_roundResults[i] != true) break;
+      streak++;
+    }
+    return streak;
+  }
+
   var _level = 1;
   var _completedLevels = <int>{};
   var _levelsLoaded = false;
@@ -676,6 +687,7 @@ class _ChoiceTrainingScreenState<
           level: _level,
           doneCount: _completedLevels.length,
           openLevel: highestOpenLevel(_completedLevels),
+          done: _completedLevels,
           locked: locked,
           onModeChanged: (mode) => setState(() => _levelMode = mode),
           onLevelChanged: (level) => setState(() => _level = level),
@@ -770,6 +782,24 @@ class _ChoiceTrainingScreenState<
                 results: _roundResults,
               ),
             ),
+            if (Motion.celebrate(context))
+              Padding(
+                padding: const EdgeInsets.only(right: 6),
+                child: ExcludeSemantics(
+                  child: Mascot(
+                    // Remounting per answer makes Dot react exactly once.
+                    key: ValueKey((run.round, run.reviewing)),
+                    mood: !run.reviewing
+                        ? MascotMood.attention
+                        : !run.correct
+                        ? MascotMood.sad
+                        : _streak() >= 5
+                        ? MascotMood.cheer
+                        : MascotMood.happy,
+                    size: 34,
+                  ),
+                ),
+              ),
             ScorePill(
               key: _scoreKey,
               count: _roundResults.values.where((right) => right).length,

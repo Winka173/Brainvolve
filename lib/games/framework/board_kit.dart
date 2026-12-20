@@ -302,6 +302,27 @@ class BoardTray extends StatelessWidget {
     final bottom = dark
         ? Color.lerp(colors.deep, const Color(0xff0b0d12), .7)!
         : Color.lerp(colors.glow, Colors.white, .82)!;
+    // A still pool of light at the top left gives the tray some depth.
+    // (No moving light: long decorative motion would overlap the timed
+    // exposure of memory boards.)
+    return DecoratedBox(
+      position: DecorationPosition.foreground,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        gradient: RadialGradient(
+          center: const Alignment(-.8, -.9),
+          radius: .9,
+          colors: [
+            Colors.white.withValues(alpha: dark ? .05 : .2),
+            Colors.white.withValues(alpha: 0),
+          ],
+        ),
+      ),
+      child: _trayBody(top, bottom),
+    );
+  }
+
+  Widget _trayBody(Color top, Color bottom) {
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),

@@ -72,5 +72,5 @@ Widget _screen(GameDefinition game, MemorySqlStore store) => switch (game) {
     initialTimed: false,
     store: store,
   ),
-  _ => premiumGameScreen(game, seed: 7, store: store),
+  _ => premiumGameScreen(game, seed: 7, store: store, levelStore: store),
 };

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import 'level_map.dart';
 
 /// Shared Free play / Levels picker for seeded puzzle games. In level mode it
 /// shows the level stepper and the completion count; the per-game tier picker
@@ -11,6 +12,7 @@ class PuzzleModePicker extends StatelessWidget {
     required this.level,
     required this.doneCount,
     required this.openLevel,
+    this.done = const {},
     required this.locked,
     required this.onModeChanged,
     required this.onLevelChanged,
@@ -21,6 +23,9 @@ class PuzzleModePicker extends StatelessWidget {
   final int level;
   final int doneCount;
   final int openLevel;
+
+  /// Finished levels, for the map.
+  final Set<int> done;
   final bool locked;
   final ValueChanged<bool> onModeChanged;
   final ValueChanged<int> onLevelChanged;
@@ -65,6 +70,15 @@ class PuzzleModePicker extends StatelessWidget {
               ),
             ],
           ),
+          const SizedBox(height: 6),
+          LevelMap(
+            selected: level,
+            open: openLevel,
+            done: done,
+            locked: locked,
+            onSelect: onLevelChanged,
+          ),
+          const SizedBox(height: 6),
           Text(
             copy.puzzleLevelsDone(doneCount),
             textAlign: TextAlign.center,
