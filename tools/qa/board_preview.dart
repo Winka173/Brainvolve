@@ -22,16 +22,43 @@ import 'package:cognivia/games/speed/reaction_tap_screen.dart';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 
 import 'package:cognivia/core/storage/progress_database_native.dart'
     if (dart.library.js_interop) 'package:cognivia/core/storage/progress_database_web.dart';
 
 void main() {
-  if (!kDebugMode) throw StateError('Debug builds only.');
+  if (kReleaseMode) throw StateError('Debug or profile builds only.');
   WidgetsFlutterBinding.ensureInitialized();
   final store = MemorySqlStore.open(openProgressDatabase);
   final query = Uri.base.queryParameters;
-  final game = GameDefinition.byId[query['game'] ?? 'LOG04']!;
+  // On Android there is no URL: --dart-define=BOARD_GAME=PRB16.
+  const defined = String.fromEnvironment('BOARD_GAME');
+  final game = GameDefinition
+      .byId[query['game'] ?? (defined.isEmpty ? 'LOG04' : defined)]!;
+  // Frame timing to logcat in profile builds: "FRAMES n build p90 raster p90".
+  if (kProfileMode) {
+    final builds = <int>[], rasters = <int>[];
+    SchedulerBinding.instance.addTimingsCallback((timings) {
+      for (final t in timings) {
+        builds.add(t.buildDuration.inMicroseconds);
+        rasters.add(t.rasterDuration.inMicroseconds);
+      }
+      if (builds.length >= 120) {
+        int p90(List<int> v) => (v..sort())[(v.length * .9).floor()];
+        final slow = [
+          for (var i = 0; i < builds.length; i++)
+            if (builds[i] + rasters[i] > 16667) i,
+        ].length;
+        debugPrint(
+          'FRAMES ${builds.length} build_p90_us ${p90(builds)} '
+          'raster_p90_us ${p90(rasters)} over16ms $slow',
+        );
+        builds.clear();
+        rasters.clear();
+      }
+    });
+  }
   final dark = query['dark'] == '1';
   runApp(
     MaterialApp(
