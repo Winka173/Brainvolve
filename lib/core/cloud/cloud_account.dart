@@ -17,6 +17,12 @@ import 'cloud_sync.dart';
 ///   user action so a silent overwrite can never destroy local progress;
 /// - score events carry no identity beyond the account id and exist only to
 ///   compute percentile distributions.
+/// Small text key/value persistence (the app_state table in production).
+typedef CloudMarks = ({
+  Future<String?> Function(String key) load,
+  Future<void> Function(String key, String value) save,
+});
+
 enum CloudStatus { disabled, signedOut, signingIn, signedIn }
 
 class CloudAccount extends ChangeNotifier {
@@ -45,8 +51,12 @@ class CloudAccount extends ChangeNotifier {
           : null
       .._marks = backupStore != null
           ? (
-              load: (backupStore as dynamic).loadAppText,
-              save: (backupStore as dynamic).saveAppText,
+              load:
+                  (backupStore as dynamic).loadAppText
+                      as Future<String?> Function(String),
+              save:
+                  (backupStore as dynamic).saveAppText
+                      as Future<void> Function(String, String),
             )
           : null;
     _instance!._client.auth.onAuthStateChange.listen(
@@ -60,10 +70,39 @@ class CloudAccount extends ChangeNotifier {
   @visibleForTesting
   static CloudAccount around(SupabaseClient client) => CloudAccount._(client);
 
+  /// Test seam: a signed-in account whose RPCs go to [rpc] instead of the
+  /// network, with [marks] as its key/value store.
+  @visibleForTesting
+  static Future<CloudAccount> signedInForTest({
+    required Future<Object?> Function(String fn, Map<String, Object?>? params)
+    rpc,
+    CloudMarks? marks,
+    String userId = 'test-user',
+  }) async {
+    final account =
+        CloudAccount._(SupabaseClient('http://127.0.0.1:1', 'test-key'))
+          .._rpcOverride = rpc
+          .._marks = marks
+          .._status = CloudStatus.signedIn
+          .._userId = userId;
+    await account._loadRevision(userId);
+    return account;
+  }
+
+  Future<Object?> Function(String fn, Map<String, Object?>? params)?
+  _rpcOverride;
+
+  Future<Object?> _call(String fn, [Map<String, Object?>? params]) async {
+    final override = _rpcOverride;
+    if (override != null) return override(fn, params);
+    return await _client.rpc(fn, params: params);
+  }
+
   final SupabaseClient _client;
   ProgressBackupStore? _backupStore;
   GameHistoryStore? _historyStore;
-  dynamic _marks;
+  CloudMarks? _marks;
+  String? _userId;
 
   /// Backup sync bound to the store passed at boot, when available.
   CloudSync? get sync => _backupStore == null
@@ -72,12 +111,7 @@ class CloudAccount extends ChangeNotifier {
           _backupStore!,
           this,
           history: _historyStore,
-          watermarkStore: _marks == null
-              ? null
-              : (
-                  load: _marks.load as Future<String?> Function(String),
-                  save: _marks.save as Future<void> Function(String, String),
-                ),
+          watermarkStore: _marks,
         );
 
   var _status = brainvolveCloudConfigured() || _instance != null
@@ -108,8 +142,34 @@ class CloudAccount extends ChangeNotifier {
     } else {
       _status = CloudStatus.signedIn;
       _email = user.email;
+      if (_userId != user.id) {
+        _userId = user.id;
+        _revision = 0;
+        unawaited(_loadRevision(user.id));
+      }
     }
     notifyListeners();
+  }
+
+  // The last server revision this device has seen, per account, so a push
+  // after an app restart is not mistaken for a conflict.
+  Future<void> _loadRevision(String userId) async {
+    final stored = int.tryParse(
+      await _marks?.load('cloud_revision.$userId') ?? '',
+    );
+    if (stored != null && _userId == userId) {
+      _revision = stored;
+      notifyListeners();
+    }
+  }
+
+  Future<void> _remember(int revision) async {
+    _revision = revision;
+    notifyListeners();
+    final userId = _userId;
+    if (userId != null) {
+      await _marks?.save('cloud_revision.$userId', '$revision');
+    }
   }
 
   /// Sends a one-time sign-in code to the address. Returns true when the
@@ -145,6 +205,7 @@ class CloudAccount extends ChangeNotifier {
   Future<void> signOut() async {
     await _client.auth.signOut();
     _revision = 0;
+    _userId = null;
     _refresh();
   }
 
@@ -155,18 +216,14 @@ class CloudAccount extends ChangeNotifier {
   Future<int?> pushSnapshot(Map<String, Object?> payload) async {
     if (!signedIn) return null;
     try {
-      final result = await _client.rpc(
-        'brainvolve_sync_push',
-        params: {'payload': payload, 'expected_revision': _revision},
-      );
-      if (result is int) {
-        if (result == 0 || result > _revision) {
-          if (result == 0) return 0;
-          _revision = result;
-          notifyListeners();
-          return result;
-        }
-        return 0;
+      final result = await _call('brainvolve_sync_push', {
+        'payload': payload,
+        'expected_revision': _revision,
+      });
+      // The RPC returns null when the server revision differs (conflict).
+      if (result is int && result > _revision) {
+        await _remember(result);
+        return result;
       }
       return 0;
     } on Object catch (error) {
@@ -175,18 +232,20 @@ class CloudAccount extends ChangeNotifier {
     }
   }
 
+  /// Record that local progress now includes the cloud snapshot at
+  /// [revision], so the next push builds on it instead of conflicting.
+  Future<void> adoptRevision(int revision) => _remember(revision);
+
   /// Pull the cloud snapshot, or null when none exists.
   Future<({int revision, Map<String, Object?> payload})?> pullSnapshot() async {
     if (!signedIn) return null;
     try {
-      final result = await _client.rpc('brainvolve_sync_pull');
+      final result = await _call('brainvolve_sync_pull');
       if (result is Map) {
         final payload = result['payload'];
         if (payload is Map) {
-          return (
-            revision: (result['revision'] as num).toInt(),
-            payload: payload.cast<String, Object?>(),
-          );
+          final revision = (result['revision'] as num).toInt();
+          return (revision: revision, payload: payload.cast<String, Object?>());
         }
       }
       return null;
@@ -200,10 +259,7 @@ class CloudAccount extends ChangeNotifier {
   Future<void> submitScores(List<Map<String, Object?>> entries) async {
     if (!signedIn || entries.isEmpty) return;
     try {
-      await _client.rpc(
-        'brainvolve_submit_scores',
-        params: {'entries': entries},
-      );
+      await _call('brainvolve_submit_scores', {'entries': entries});
     } on Object catch (error) {
       _lastError = error;
     }
@@ -218,10 +274,11 @@ class CloudAccount extends ChangeNotifier {
   ) async {
     if (!signedIn) return null;
     try {
-      final result = await _client.rpc(
-        'brainvolve_percentile',
-        params: {'for_game': game, 'for_tier': tier, 'for_share': share},
-      );
+      final result = await _call('brainvolve_percentile', {
+        'for_game': game,
+        'for_tier': tier,
+        'for_share': share,
+      });
       if (result is Map && result['beats'] != null) {
         return (
           beats: (result['beats'] as num).toDouble(),

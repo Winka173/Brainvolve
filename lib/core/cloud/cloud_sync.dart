@@ -39,11 +39,7 @@ class CloudSync {
   /// Optional score-event plumbing: history source plus a watermark store
   /// (`loadAppText`/`saveAppText` shaped) tracking what was already sent.
   final GameHistoryStore? history;
-  final ({
-    Future<String?> Function(String key) load,
-    Future<void> Function(String key, String value) save,
-  })?
-  watermarkStore;
+  final CloudMarks? watermarkStore;
 
   Map<String, Object?> _wrap(ProgressBackup backup) => {
     'kind': 'brainvolve-backup',
@@ -117,6 +113,7 @@ class CloudSync {
       if (snapshot == null) return CloudSyncEmpty();
       final backup = _unwrap(snapshot.payload);
       final report = await store.restoreProgress(backup, mode);
+      await account.adoptRevision(snapshot.revision);
       return CloudSyncRestored(report);
     } on Object catch (error) {
       return CloudSyncFailed(error);
