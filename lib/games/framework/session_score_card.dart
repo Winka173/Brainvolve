@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../core/design/motion.dart';
 import '../../core/design/skill_palette.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'board_kit.dart';
+import 'play_effects.dart';
 
 /// Which colour pair of the theme a game's result card uses.
 enum ScoreCardTone { secondary, tertiary }
@@ -45,11 +47,24 @@ class SessionScoreCard extends StatelessWidget {
       ),
     };
     final fraction = maximum == 0 ? 0.0 : (points / maximum).clamp(0.0, 1.0);
-    return Container(
+    final glow = skill?.glow ?? foreground;
+    final card = Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: background,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [background, Color.lerp(background, glow, .18)!],
+        ),
         borderRadius: BorderRadius.circular(28),
+        border: Border.all(color: glow.withValues(alpha: .3)),
+        boxShadow: [
+          BoxShadow(
+            color: glow.withValues(alpha: .25),
+            blurRadius: 20,
+            offset: const Offset(0, 8),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -92,6 +107,8 @@ class SessionScoreCard extends StatelessWidget {
                         fontWeight: FontWeight.w900,
                       ),
                     ),
+                    const SizedBox(height: 4),
+                    ResultStars(points: (fraction * 100).round()),
                   ],
                 ),
               ),
@@ -101,6 +118,21 @@ class SessionScoreCard extends StatelessWidget {
           ...details,
         ],
       ),
+    );
+    // Shine, aurora and a burst of shards, like the shared result card.
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        ShineSweep(radius: 28, child: card),
+        Positioned.fill(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(28),
+            child: AuroraOverlay(color: glow),
+          ),
+        ),
+        if (Motion.celebrate(context))
+          Positioned.fill(child: SessionEndBurst(color: glow)),
+      ],
     );
   }
 }

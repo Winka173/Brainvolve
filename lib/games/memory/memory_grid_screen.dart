@@ -713,38 +713,60 @@ class _MemoryGridScreenState
           child: Text(copy.summary, style: theme.textTheme.headlineMedium),
         ),
         const SizedBox(height: 20),
-        Container(
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            color: colors.primaryContainer,
-            borderRadius: BorderRadius.circular(24),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                copy.sessionScore,
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: colors.onPrimaryContainer,
+        ShineSweep(
+          radius: 24,
+          child: Container(
+            padding: const EdgeInsets.all(24),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  colors.primaryContainer,
+                  Color.lerp(colors.primaryContainer, colors.primary, .18)!,
+                ],
+              ),
+              borderRadius: BorderRadius.circular(24),
+              boxShadow: [
+                BoxShadow(
+                  color: colors.primary.withValues(alpha: .25),
+                  blurRadius: 20,
+                  offset: const Offset(0, 8),
                 ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                copy.scoreCount(run.score, MemoryRun.roundCount * 100),
-                style: theme.textTheme.displaySmall?.copyWith(
-                  color: colors.onPrimaryContainer,
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  copy.sessionScore,
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: colors.onPrimaryContainer,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 18),
-              _metric(copy.summaryFound, copy.outOf(run.hits, run.targetCount)),
-              const SizedBox(height: 8),
-              _metric(
-                copy.summaryExtras,
-                MaterialLocalizations.of(
-                  context,
-                ).formatDecimal(run.falsePositives),
-              ),
-            ],
+                const SizedBox(height: 6),
+                Text(
+                  copy.scoreCount(run.score, MemoryRun.roundCount * 100),
+                  style: theme.textTheme.displaySmall?.copyWith(
+                    color: colors.onPrimaryContainer,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                ResultStars(points: run.score ~/ MemoryRun.roundCount),
+                const SizedBox(height: 18),
+                _metric(
+                  copy.summaryFound,
+                  copy.outOf(run.hits, run.targetCount),
+                ),
+                const SizedBox(height: 8),
+                _metric(
+                  copy.summaryExtras,
+                  MaterialLocalizations.of(
+                    context,
+                  ).formatDecimal(run.falsePositives),
+                ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 20),
