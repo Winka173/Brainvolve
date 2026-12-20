@@ -34,16 +34,32 @@ Without them the cloud is disabled and nothing in the UI changes.
    the publishable key is safe to ship (RPC-only schema).
 
 ## Design decisions
-- Sync push is automatic once signed in; restore is ALWAYS an explicit user
-  action so a silent overwrite can never destroy local progress.
-- Percentile needs >= 20 samples per game+tier before the client shows it.
-- Score events carry only account id + game + tier + share; no content data.
+- Backup runs automatically when the app is hidden (at most every 10 min) and
+  from "Back up now". Restore is ALWAYS an explicit user action.
+- Optimistic concurrency: the device remembers the last server revision per
+  account (app_state `cloud_revision.<user>`). If another device pushed in
+  between, the push is refused, automatic backup pauses and the cloud screen
+  asks the user to restore (merge) first. Nothing is ever silently overwritten.
+- `brainvolve_sync_push` is a single atomic INSERT/UPDATE guarded by the
+  expected revision, so concurrent pushes cannot both win.
+- Score events: account id + game + tier + share + time only. Sent after each
+  successful backup, from a watermark (app_state `scores_watermark`).
+- Percentile = share of *players* beaten; each account counts once (its average)
+  so one account cannot skew it. Shown only with >= 20 players; nothing offline.
+- Rate limit: 8 score batches/minute/account, 50 entries per batch; a bad
+  timestamp skips one entry, not the batch; future times are clamped to now.
+
+## Verification status
+- Dart side: `test/cloud_sync_test.dart` (8 tests) runs the client against a
+  fake server that mirrors the RPC semantics: restart persistence, second
+  device conflict -> restore -> push, per-account revisions, corrupt snapshot,
+  score watermark, auto-backup throttle and conflict pause.
+- SQL side: parsed with libpg_query (pglast 8.8), every PL/pgSQL body included.
+  It has NOT been executed against Postgres yet (no Postgres/Supabase CLI on
+  the dev machine). First owner step: `supabase start` + `supabase db reset`
+  locally, then call each RPC once as an authenticated user.
 
 ## Follow-ups (not done yet)
-- Auto-sync engine: push after sessions complete (debounced), restore flow in
-  cloud screen wired to the v18 backup import.
-- Score submission hook: submit new history entries since last watermark
-  (app_state `scores_watermark`), then percentile line in ResultInsights when
-  samples >= 20.
 - Google/Apple OAuth (needs store + Supabase provider config).
 - Privacy policy update + store data-safety forms (owner).
+- Confirm the API gateway accepts ~6 MB request bodies for the largest backups.

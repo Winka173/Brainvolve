@@ -12,7 +12,8 @@ revoke all on schema brainvolve_cloud from public, anon, authenticated;
 create table brainvolve_cloud.progress_snapshots (
   account_id uuid primary key references auth.users on delete cascade,
   revision integer not null check (revision > 0),
-  payload jsonb not null check (octet_length(payload::text) <= 1048576),
+  -- 6 MiB: the app's largest single-file backup (4 MiB) after base64.
+  payload jsonb not null check (octet_length(payload::text) <= 6291456),
   updated_at timestamptz not null default now()
 );
 
@@ -30,11 +31,12 @@ create table brainvolve_cloud.score_entries (
 create index brainvolve_scores_distribution
   on brainvolve_cloud.score_entries (game, tier, share);
 
--- Rate limiting for score submission: at most one batch per minute.
+-- Rate limiting for score submission: at most eight batches per minute.
+-- The counter saturates at 9 so an over-limit call is refused, not an error.
 create table brainvolve_cloud.submit_windows (
   account_id uuid primary key references auth.users on delete cascade,
   window_started timestamptz not null default now(),
-  batches smallint not null check (batches between 1 and 8)
+  batches smallint not null check (batches between 1 and 9)
 );
 
 alter table brainvolve_cloud.progress_snapshots enable row level security;
@@ -42,34 +44,35 @@ alter table brainvolve_cloud.score_entries enable row level security;
 alter table brainvolve_cloud.submit_windows enable row level security;
 
 -- Push the newest snapshot. Returns the new revision, or null when the
--- server already holds a newer one (the caller then pulls and merges).
+-- server holds a different revision (the caller restores first, then pushes).
+-- Both paths are single atomic statements, so two concurrent pushes with the
+-- same expected revision can never both succeed.
 create or replace function public.brainvolve_sync_push(
   payload jsonb,
   expected_revision integer
 ) returns integer
 language plpgsql security definer set search_path = brainvolve_cloud as $$
 declare
-  current_revision integer;
+  next_revision integer;
 begin
   if auth.uid() is null then return null; end if;
-  select revision into current_revision
-    from brainvolve_cloud.progress_snapshots
-    where account_id = auth.uid();
-  if current_revision is null then
-    if expected_revision <> 0 then return null; end if;
+  if expected_revision = 0 then
     insert into brainvolve_cloud.progress_snapshots (account_id, revision, payload)
-      values (auth.uid(), 1, payload);
-    return 1;
+      values (auth.uid(), 1, brainvolve_sync_push.payload)
+      on conflict (account_id) do nothing
+      returning revision into next_revision;
+    return next_revision;
   end if;
-  if current_revision <> expected_revision then return null; end if;
-  update brainvolve_cloud.progress_snapshots
-    set revision = current_revision + 1, payload = brainvolve_sync_push.payload, updated_at = now()
-    where account_id = auth.uid();
-  return current_revision + 1;
+  update brainvolve_cloud.progress_snapshots s
+    set revision = s.revision + 1,
+        payload = brainvolve_sync_push.payload,
+        updated_at = now()
+    where s.account_id = auth.uid() and s.revision = expected_revision
+    returning s.revision into next_revision;
+  return next_revision;
 end;
 $$;
 
--- Pull the newest snapshot; null when none exists yet.
 create or replace function public.brainvolve_sync_pull()
 returns jsonb
 language plpgsql security definer set search_path = brainvolve_cloud as $$
@@ -105,7 +108,7 @@ begin
           then now() else brainvolve_cloud.submit_windows.window_started end,
       batches = case
         when brainvolve_cloud.submit_windows.window_started < now() - interval '1 minute'
-          then 1 else brainvolve_cloud.submit_windows.batches + 1 end;
+          then 1 else least(brainvolve_cloud.submit_windows.batches + 1, 9) end;
   if (select batches from brainvolve_cloud.submit_windows
       where account_id = auth.uid()) > 8 then
     return 0;
@@ -116,25 +119,32 @@ begin
        and jsonb_typeof(entry->'game') = 'string'
        and jsonb_typeof(entry->'tier') = 'string'
        and jsonb_typeof(entry->'share') = 'number'
+       and jsonb_typeof(entry->'playedAt') = 'string'
        and (entry->>'share')::real between 0 and 1 then
-      insert into brainvolve_cloud.score_entries
-        (account_id, game, tier, share, played_at)
-        values (
-          auth.uid(),
-          left(entry->>'game', 16),
-          left(entry->>'tier', 16),
-          (entry->>'share')::real,
-          (entry->>'playedAt')::timestamptz);
-      inserted := inserted + 1;
+      -- One malformed timestamp skips that entry, not the whole batch.
+      begin
+        insert into brainvolve_cloud.score_entries
+          (account_id, game, tier, share, played_at)
+          values (
+            auth.uid(),
+            left(entry->>'game', 16),
+            left(entry->>'tier', 16),
+            (entry->>'share')::real,
+            least((entry->>'playedAt')::timestamptz, now()));
+        inserted := inserted + 1;
+      exception when invalid_datetime_format or datetime_field_overflow then
+        null;
+      end;
     end if;
   end loop;
   return inserted;
 end;
 $$;
 
--- The fraction of players this score beats, 0..1, plus the sample size.
--- Needs at least 20 samples before it means anything; the client hides the
--- comparison below that.
+-- The fraction of players this score beats, 0..1, plus how many players
+-- that is. Each account counts once (its average share), so one account
+-- submitting many sessions cannot skew the distribution. The client hides the
+-- comparison below twenty players.
 create or replace function public.brainvolve_percentile(
   for_game text, for_tier text, for_share real
 ) returns jsonb
@@ -143,10 +153,14 @@ declare
   total integer;
   below integer;
 begin
-  select count(*), count(*) filter (where s.share < for_share)
+  select count(*), count(*) filter (where p.share < for_share)
     into total, below
-    from brainvolve_cloud.score_entries s
-    where s.game = for_game and (for_tier = 'all' or s.tier = for_tier);
+    from (
+      select avg(s.share) as share
+        from brainvolve_cloud.score_entries s
+        where s.game = for_game and (for_tier = 'all' or s.tier = for_tier)
+        group by s.account_id
+    ) p;
   return jsonb_build_object(
     'samples', total,
     'beats', case when total = 0 then null else below::real / total end);
