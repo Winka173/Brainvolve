@@ -288,6 +288,28 @@ void main() {
     },
   );
 
+  testWidgets(
+    'landscape phone with the keypad up still shows the whole equation',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(800, 360));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await open(tester, const Locale('en'));
+      await press(tester, lookupAppLocalizations(const Locale('en')).start);
+      tester.view.viewInsets = const FakeViewPadding(bottom: 190);
+      addTearDown(tester.view.resetViewInsets);
+      await tester.pumpAndSettle();
+      final card = find.byWidgetPredicate(
+        (w) => w is Text && RegExp(r'^\d+ \+ \d+$').hasMatch(w.data ?? ''),
+      );
+      expect(card, findsOneWidget);
+      final box = tester.getRect(card);
+      // Above the keypad (bottom 190 px of 360) and inside the body.
+      expect(box.top, greaterThanOrEqualTo(0));
+      expect(box.bottom, lessThanOrEqualTo(360 - 190));
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('Vietnamese difficulty guidance fits at 200 percent', (
     tester,
   ) async {

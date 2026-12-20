@@ -468,7 +468,9 @@ class _QuickAdditionScreenState
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 570),
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(24, 14, 24, 28),
+                padding: MediaQuery.sizeOf(context).height < 500
+                    ? const EdgeInsets.fromLTRB(24, 4, 24, 8)
+                    : const EdgeInsets.fromLTRB(24, 14, 24, 28),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -671,7 +673,7 @@ class _QuickAdditionScreenState
       child: ExcludeSemantics(
         child: Container(
           alignment: Alignment.center,
-          padding: const EdgeInsets.all(20),
+          padding: EdgeInsets.all(short ? 8 : 20),
           decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topLeft,
@@ -695,10 +697,14 @@ class _QuickAdditionScreenState
             child: Text(
               '${question.first} + ${question.second}',
               textAlign: TextAlign.center,
-              style: theme.textTheme.displayMedium?.copyWith(
-                color: colors.onTertiaryContainer,
-                fontWeight: FontWeight.w800,
-              ),
+              style:
+                  (short
+                          ? theme.textTheme.headlineLarge
+                          : theme.textTheme.displayMedium)
+                      ?.copyWith(
+                        color: colors.onTertiaryContainer,
+                        fontWeight: FontWeight.w800,
+                      ),
             ),
           ),
         ),
@@ -719,24 +725,51 @@ class _QuickAdditionScreenState
             if (_invalid) setState(() => _invalid = false);
           },
           decoration: InputDecoration(
+            isDense: short,
             labelText: copy.addAnswer,
             errorText: _invalid ? copy.addInvalid : null,
           ),
         ),
-        const SizedBox(height: 14),
-        FilledButton(
-          onPressed: storageLocked || _pending != null ? null : _respond,
-          child: Text(
-            widget.assessment ? copy.addAssessmentSubmit : copy.check,
+        SizedBox(height: short ? 8 : 14),
+        if (short)
+          // Check and Skip side by side: one row instead of two, so the
+          // answer column stays short beside the question.
+          Row(
+            children: [
+              Expanded(
+                child: FilledButton(
+                  onPressed: storageLocked || _pending != null
+                      ? null
+                      : _respond,
+                  child: Text(
+                    widget.assessment ? copy.addAssessmentSubmit : copy.check,
+                  ),
+                ),
+              ),
+              if (!_practice)
+                TextButton(
+                  onPressed: storageLocked || _pending != null
+                      ? null
+                      : () => _respond(skip: true),
+                  child: Text(copy.addSkip),
+                ),
+            ],
+          )
+        else ...[
+          FilledButton(
+            onPressed: storageLocked || _pending != null ? null : _respond,
+            child: Text(
+              widget.assessment ? copy.addAssessmentSubmit : copy.check,
+            ),
           ),
-        ),
-        if (!_practice)
-          TextButton(
-            onPressed: storageLocked || _pending != null
-                ? null
-                : () => _respond(skip: true),
-            child: Text(copy.addSkip),
-          ),
+          if (!_practice)
+            TextButton(
+              onPressed: storageLocked || _pending != null
+                  ? null
+                  : () => _respond(skip: true),
+              child: Text(copy.addSkip),
+            ),
+        ],
       ] else ...[
         Semantics(liveRegion: true, child: _answerReview(copy, graded)),
         if (!widget.assessment &&
@@ -761,9 +794,9 @@ class _QuickAdditionScreenState
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(label, style: theme.textTheme.labelLarge),
-          const SizedBox(height: 8),
+          const SizedBox(height: 4),
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Expanded(child: card),
               const SizedBox(width: 16),
