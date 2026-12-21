@@ -267,3 +267,5 @@ Waves, commit each: W1 board kit (candy answer buttons via ButtonStyle.backgroun
 - R14 phone video: phone-odd-one-out.mp4 done (menu y=204,408,606,804,1008,1206 x=540; LOG04 start 1453, tiles x284/788 y1013/1283, next 2250).
 - R14 phone video: phone-synonym-match.mp4 done (LAN03 start 1530, English 743, options y 922/1066/1206).
 - R14 phone videos done: phone-odd-one-out, phone-synonym-match, phone-lights-out (evidence/videos). Emulator reset+killed.
+- Videos BROKEN (pulled before screenrecord finished, no moov atom). Fix: stop with 'adb shell pkill -INT screenrecord' then wait until 'pidof screenrecord' empty, then pull; verify moov atom. Broken files moved to evidence/videos/broken.
+- Phone videos re-recorded and verified (moov present): phone-odd-one-out 32s, phone-synonym-match 35s, phone-lights-out 24s. Script: brainvolve-qa-evidence/record_phone.sh (clean stop).
