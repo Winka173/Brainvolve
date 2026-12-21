@@ -247,3 +247,4 @@ Waves, commit each: W1 board kit (candy answer buttons via ButtonStyle.backgroun
 - R12: C12/C13 done (ChoiceMark flash/shake, universal colours), C14 progress bar done. NEXT: C15 Dot thinking pose, E20 sounds, E21 Enter/Space, D17/19 kids mode, full suite, sweep+videos.
 - R12: C15 Dot thinking mood done (MascotMood.thinking). NEXT: E20 sounds (check miss.wav vs review cue), E21 Enter/Space continue, D17/19 kids mode, full suite, sweep+videos.
 - R12: E20 done (miss.wav soft bong, manifest updated, validate_assets OK). NEXT: E21 Enter/Space continue, D17/19 kids mode, full suite, sweep+videos.
+- R12: E21 done. NEXT: D17/D19 kids mode (setting flag 'kids_mode' via saveAppFlag; in ChoiceTrainingScreen: wrong answer -> allow one retry before reveal? needs rules support; minimal: no timer (force untimed pace), bigger text (MediaQuery textScaler x1.15), scores marked practice-like so not PB/brain score).
