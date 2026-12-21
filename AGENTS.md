@@ -253,3 +253,4 @@ Waves, commit each: W1 board kit (candy answer buttons via ButtonStyle.backgroun
 - R12 D17/D19 done (retry, hint, untimed, 115% text, exclusions + test/kids_mode_test.dart). NEXT: translate settingsKidsMode/Help, kidsTryAgain, kidsModeResult; kids-mode in 13 custom screens? (they keep own timers; documented as not covered unless time); D18 TTS skipped (needs new package); full suite; sweep + videos.
 - R12: kids-mode strings translated for all locales (hand-written for 11 locales after Codex 'no credits'). NEXT: full suite, web sweep (evidence dir), videos of feedback sheet, final report.
 - R12: full suite 1145 pass. NEXT: web shots of sheet (evidence/web, tag r12), menu APK videos, report.
+- R12: web shots OK (evidence/r12_sheet.png). NEXT: menu APK videos (odd-one-out-r12, synonym-match-r12), report.
