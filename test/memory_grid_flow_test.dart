@@ -404,6 +404,27 @@ void main() {
     expect(find.text('500 / 500'), findsOneWidget);
   });
 
+  testWidgets(
+    'practice opens at its top after setup was scrolled (1.8x text)',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(360, 640));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      tester.platformDispatcher.textScaleFactorTestValue = 1.8;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await openGame(tester, store);
+      await press(tester, 'Try a practice round');
+      final scroll = tester.state<ScrollableState>(
+        find
+            .descendant(
+              of: find.byType(MemoryGridScreen),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      expect(scroll.position.pixels, 0);
+    },
+  );
+
   testWidgets('practice gives explanations and returns to setup', (
     tester,
   ) async {
