@@ -276,3 +276,4 @@ Waves, commit each: W1 board kit (candy answer buttons via ButtonStyle.backgroun
 - R15 committed. NEXT: full suite, phone shots full-res self-check (overflow), re-measure coordinates (board centred) and re-record phone videos with clean stop, report.
 - R15: full suite 1146 pass. NEXT: phone videos (coords changed: re-measure).
 - R15: gap animated + frozen while reviewing. Phone coords (after gap): LOG04 tiles x284/788 y~1328/1598; LAN03 English ~1242, options ~1291/1431/1575 - re-verify after rebuild.
+- R15: fixed negative progress label; phone videos re-recorded OK (record_phone.sh coords updated: next 2169). NEXT: re-record lights-out after fix? then report.
