@@ -55,8 +55,11 @@ ThemeData cogniviaTheme(
         );
   final theme = ThemeData(
     colorScheme: colors,
-    fontFamily: readable ? 'Lexend' : 'Be Vietnam Pro',
+    // Rounded, playful Nunito everywhere (Lexend when the reading-friendly
+    // font is on); Baloo 2 for headings and big numbers, below.
+    fontFamily: readable ? 'Lexend' : 'Nunito',
     fontFamilyFallback: const [
+      'Nunito',
       'Roboto',
       'Noto Sans Thai',
       'Noto Sans Arabic',
@@ -72,9 +75,27 @@ ThemeData cogniviaTheme(
     materialTapTargetSize: MaterialTapTargetSize.padded,
     focusColor: highContrast ? colors.primary.withValues(alpha: .28) : null,
   );
-  final typography = theme.textTheme.apply(
+  final base = theme.textTheme.apply(
     bodyColor: colors.onSurface,
     displayColor: colors.onSurface,
+  );
+  // Chunky Baloo 2 for display, headline and title styles (Nunito covers
+  // Cyrillic and other scripts Baloo 2 lacks via the fallback list).
+  TextStyle? display(TextStyle? style) => readable
+      ? style
+      : style?.copyWith(
+          fontFamily: 'Baloo 2',
+          fontFamilyFallback: const ['Nunito', 'Roboto'],
+        );
+  final typography = base.copyWith(
+    displayLarge: display(base.displayLarge),
+    displayMedium: display(base.displayMedium),
+    displaySmall: display(base.displaySmall),
+    headlineLarge: display(base.headlineLarge),
+    headlineMedium: display(base.headlineMedium),
+    headlineSmall: display(base.headlineSmall),
+    titleLarge: display(base.titleLarge),
+    titleMedium: display(base.titleMedium),
   );
   return theme.copyWith(
     textTheme: typography.copyWith(

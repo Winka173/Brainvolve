@@ -35,11 +35,13 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await tester.runAsync(() async {
-      final fonts = FontLoader('Be Vietnam Pro');
-      for (final weight in ['Regular', 'SemiBold', 'ExtraBold']) {
-        fonts.addFont(rootBundle.load('assets/fonts/BeVietnamPro-$weight.ttf'));
-      }
-      await fonts.load();
+      // Measure with the app's real fonts.
+      await (FontLoader(
+        'Nunito',
+      )..addFont(rootBundle.load('assets/fonts/Nunito-Variable.ttf'))).load();
+      await (FontLoader(
+        'Baloo 2',
+      )..addFont(rootBundle.load('assets/fonts/Baloo2-Variable.ttf'))).load();
     });
     const empty = SizedBox.shrink();
     final copy = lookupAppLocalizations(const Locale('vi'));

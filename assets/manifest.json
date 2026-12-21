@@ -5887,6 +5887,36 @@
       "usedBy": [
         "app"
       ]
+    },
+    {
+      "id": "font.nunito.variable",
+      "path": "assets/fonts/Nunito-Variable.ttf",
+      "sha256": "bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207",
+      "author": "The Nunito Project Authors",
+      "source": "https://github.com/google/fonts/blob/ba5b6e57f9ba/ofl/nunito/Nunito%5Bwght%5D.ttf",
+      "license": "OFL-1.1",
+      "licensePath": "assets/fonts/OFL-Nunito.txt",
+      "licenseSha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+      "provenance": "Unmodified upstream variable font",
+      "review": "Rounded body font; covers Vietnamese and Cyrillic (checked with fontTools).",
+      "usedBy": [
+        "app"
+      ]
+    },
+    {
+      "id": "font.baloo2.variable",
+      "path": "assets/fonts/Baloo2-Variable.ttf",
+      "sha256": "d47a6852548059b1db49a1319d06d499d546c3fa2237cf9eee9c43c8abb025c2",
+      "author": "The Baloo 2 Project Authors",
+      "source": "https://github.com/google/fonts/blob/ba5b6e57f9ba/ofl/baloo2/Baloo2%5Bwght%5D.ttf",
+      "license": "OFL-1.1",
+      "licensePath": "assets/fonts/OFL-Baloo2.txt",
+      "licenseSha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
+      "provenance": "Unmodified upstream variable font",
+      "review": "Chunky rounded display font for headings and big numbers; covers Vietnamese (no Cyrillic, falls back to Nunito).",
+      "usedBy": [
+        "app"
+      ]
     }
   ]
 }

@@ -74,6 +74,18 @@ class CreditsScreen extends StatelessWidget {
 
   static const _fonts = <_Credit>[
     (
+      what: 'Nunito',
+      author: 'The Nunito Project Authors',
+      licence: 'SIL Open Font License 1.1',
+      source: 'github.com/google/fonts',
+    ),
+    (
+      what: 'Baloo 2',
+      author: 'The Baloo 2 Project Authors',
+      licence: 'SIL Open Font License 1.1',
+      source: 'github.com/google/fonts',
+    ),
+    (
       what: 'Be Vietnam Pro',
       author: 'The Be Vietnam Pro Project Authors',
       licence: 'SIL Open Font License 1.1',

@@ -22,7 +22,7 @@ ThemeData redesignTheme(Brightness brightness) {
   final base = ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
-    fontFamily: 'Be Vietnam Pro',
+    fontFamily: 'Nunito',
     scaffoldBackgroundColor: scheme.surface,
   );
   final text = base.textTheme;
@@ -46,7 +46,7 @@ ThemeData redesignTheme(Brightness brightness) {
         minimumSize: const Size(64, 56),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         textStyle: const TextStyle(
-          fontFamily: 'Be Vietnam Pro',
+          fontFamily: 'Nunito',
           fontWeight: FontWeight.w700,
           fontSize: 16,
         ),

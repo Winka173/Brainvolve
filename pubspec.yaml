@@ -60,6 +60,12 @@ flutter:
     - assets/art/brand/streak/
     - assets/rive/
   fonts:
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito-Variable.ttf
+    - family: Baloo 2
+      fonts:
+        - asset: assets/fonts/Baloo2-Variable.ttf
     - family: Lexend
       fonts:
         - asset: assets/fonts/Lexend-Variable.ttf

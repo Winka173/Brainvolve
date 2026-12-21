@@ -15,17 +15,13 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.runAsync(() async {
-      final fonts = FontLoader('Be Vietnam Pro');
-      for (final weight in [
-        'Regular',
-        'Medium',
-        'SemiBold',
-        'Bold',
-        'ExtraBold',
-      ]) {
-        fonts.addFont(rootBundle.load('assets/fonts/BeVietnamPro-$weight.ttf'));
-      }
-      await fonts.load();
+      // Measure with the app's real fonts.
+      await (FontLoader(
+        'Nunito',
+      )..addFont(rootBundle.load('assets/fonts/Nunito-Variable.ttf'))).load();
+      await (FontLoader(
+        'Baloo 2',
+      )..addFont(rootBundle.load('assets/fonts/Baloo2-Variable.ttf'))).load();
     });
     final copy = lookupAppLocalizations(const Locale('en'));
     await tester.pumpWidget(
