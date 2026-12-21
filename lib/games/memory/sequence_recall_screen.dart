@@ -294,6 +294,16 @@ class _SequenceRecallScreenState
   }
 
   Widget _reviewAction(AppLocalizations copy, bool locked) => RoundReviewAction(
+    outcome: _run == null
+        ? null
+        : _run!.lastCorrect == _run!.sequence.length
+        ? RoundOutcome.right
+        : RoundOutcome.wrong,
+    title: _run == null
+        ? null
+        : _run!.lastCorrect == _run!.sequence.length
+        ? copy.praise1
+        : copy.miss1,
     button: FilledButton(
       autofocus: true,
       onPressed: locked
