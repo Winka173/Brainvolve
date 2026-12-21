@@ -269,3 +269,4 @@ Waves, commit each: W1 board kit (candy answer buttons via ButtonStyle.backgroun
 - R14 phone videos done: phone-odd-one-out, phone-synonym-match, phone-lights-out (evidence/videos). Emulator reset+killed.
 - Videos BROKEN (pulled before screenrecord finished, no moov atom). Fix: stop with 'adb shell pkill -INT screenrecord' then wait until 'pidof screenrecord' empty, then pull; verify moov atom. Broken files moved to evidence/videos/broken.
 - Phone videos re-recorded and verified (moov present): phone-odd-one-out 32s, phone-synonym-match 35s, phone-lights-out 24s. Script: brainvolve-qa-evidence/record_phone.sh (clean stop).
+- R15 (owner): remove section frames (BoardTray bg/border/pattern, PromptCard box) - looked like nested boxes; text overflowed because tray padding was 3px on phones. Headings become plain big skill-coloured text, colour lives in candy tiles. Must self-check full-res phone shots for overflow before reporting.
