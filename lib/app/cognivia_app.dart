@@ -1,4 +1,5 @@
 import '../games/framework/puzzle_levels.dart';
+import '../core/design/kids_mode.dart';
 import 'dart:async';
 import 'dart:math';
 
@@ -496,7 +497,12 @@ class _CogniviaAppState extends State<CogniviaApp> {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: Listenable.merge([_settings, readableFont, ?widget.premium]),
+    listenable: Listenable.merge([
+      _settings,
+      readableFont,
+      kidsMode,
+      ?widget.premium,
+    ]),
     builder: (context, _) {
       final settings = _settings.values;
       return MaterialApp(
@@ -542,11 +548,17 @@ class _CogniviaAppState extends State<CogniviaApp> {
             data: device.copyWith(
               disableAnimations:
                   device.disableAnimations || settings.reduceMotion,
-              textScaler: settings.textSize == AppTextSize.system
+              // Kids mode reads at least 115% so young players see clearly.
+              textScaler: switch (settings.textSize == AppTextSize.system
                   ? device.textScaler
                   : device.textScaler.clamp(
                       minScaleFactor: settings.textSize.multiplier,
-                    ),
+                    )) {
+                final scaler when kidsMode.value => scaler.clamp(
+                  minScaleFactor: 1.15,
+                ),
+                final scaler => scaler,
+              },
             ),
             child: FeedbackAudio(
               enabled: settings.soundEffects,

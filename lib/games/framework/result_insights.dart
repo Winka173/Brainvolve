@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../../core/design/kids_mode.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/cloud/cloud_account.dart';
@@ -37,7 +38,10 @@ class ResultInsights extends StatelessWidget {
     return FutureBuilder<List<HistoryEntry>>(
       future: store.historyForExport(game: game),
       builder: (context, snap) {
-        final entries = snap.data;
+        // Kids-mode sessions stay out of bests and averages.
+        final entries = snap.data
+            ?.where((e) => !isKidsSession(e.game.id, e.id))
+            .toList();
         if (entries == null) return const SizedBox.shrink();
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

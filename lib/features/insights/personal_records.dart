@@ -1,4 +1,5 @@
 import '../../core/storage/game_history.dart';
+import '../../core/design/kids_mode.dart';
 import '../../games/framework/game_definition.dart';
 
 typedef ScoreGroup = ({
@@ -35,6 +36,7 @@ Future<List<HistoryEntry>> personalRecords(
       if (entry.game != game) {
         throw const FormatException('Unexpected game history.');
       }
+      if (isKidsSession(entry.game.id, entry.id)) continue;
       final group = scoreGroup(entry);
       final current = best[group];
       if (current == null || entry.score > current.score) best[group] = entry;

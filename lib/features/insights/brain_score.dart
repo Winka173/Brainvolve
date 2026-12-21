@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../../core/design/kids_mode.dart';
 import '../../core/storage/game_history.dart';
 import '../../games/framework/game_definition.dart';
 
@@ -86,7 +87,12 @@ BrainTier brainTierOf(int value) {
   return tier;
 }
 
-BrainScore brainScore(List<HistoryEntry> history, {DateTime? now}) {
+BrainScore brainScore(List<HistoryEntry> all, {DateTime? now}) {
+  // Kids-mode sessions allow a second try, so they never count here.
+  final history = [
+    for (final e in all)
+      if (!isKidsSession(e.game.id, e.id)) e,
+  ];
   final at = now ?? DateTime.now();
   final skills = skillScores(history, asOf: at);
   final value = _overall(skills);

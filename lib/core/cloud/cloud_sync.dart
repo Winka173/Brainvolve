@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../design/kids_mode.dart';
 import '../storage/game_history.dart';
 import '../storage/progress_backup.dart';
 import 'cloud_account.dart';
@@ -83,6 +84,7 @@ class CloudSync {
       final fresh = [
         for (final e in entries)
           if (e.maximum > 0 &&
+              !isKidsSession(e.game.id, e.id) &&
               (watermark == null || e.completedAt.isAfter(watermark)))
             {
               'game': e.game.id,
