@@ -217,3 +217,4 @@ Waves, commit each: W1 board kit (candy answer buttons via ButtonStyle.backgroun
 - R11: kid-friendly effects committed (confetti, soft miss puffs, Dot 42). Next: build menu APK, record videos per game to brainvolve-qa-evidence/videos.
 - R11 videos so far in brainvolve-qa-evidence/videos: odd-one-out.mp4, lights-out.mp4, tile-merge.mp4 (menu APK, emulator 5558 HandyTest_Tablet2, 2560x1600; menu items y=160,312,464,616,768,920 x=1280; scale thumb*4). Remaining: water sort (616), LAN03 (768), sokoban (920); then rerun sweep, full suite, report.
 - R11 videos done: odd-one-out, lights-out, tile-merge, water-sort, synonym-match (brainvolve-qa-evidence/videos). Next: sokoban video (menu y=920), rerun sweep -> review sheets, full suite, report.
+- R11: 6 videos done incl sokoban; emulator 5558 killed. Next: pass-3 sweep (web build into evidence/web3, out sweep3), full suite, final report.
