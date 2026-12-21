@@ -3953,5 +3953,9 @@
   "praiseStreak5": "Inarrestabile!",
   "miss1": "Quasi! Guarda meglio.",
   "miss2": "Ci sei quasi. La prossima andrà bene!",
-  "timeUp": "Tempo scaduto!"
+  "timeUp": "Tempo scaduto!",
+  "settingsKidsMode": "Modalità bambini",
+  "settingsKidsModeHelp": "Un tentativo in più prima di vedere la risposta, nessun limite di tempo per rispondere e testo più grande. I punti ottenuti in modalità bambini non contano per i record personali né per il punteggio cerebrale.",
+  "kidsTryAgain": "Riprova! Hai ancora un tentativo.",
+  "kidsModeResult": "Modalità bambini"
 }

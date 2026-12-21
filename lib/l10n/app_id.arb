@@ -3953,5 +3953,9 @@
   "praiseStreak5": "Tak terhentikan!",
   "miss1": "Hampir! Coba lihat lagi.",
   "miss2": "Belum tepat. Yang berikutnya pasti bisa!",
-  "timeUp": "Waktu habis!"
+  "timeUp": "Waktu habis!",
+  "settingsKidsMode": "Mode anak",
+  "settingsKidsModeHelp": "Kamu bisa mencoba sekali lagi sebelum jawaban muncul. Tidak ada batas waktu untuk menjawab dan teks lebih besar. Skor di mode anak tidak dihitung dalam rekor pribadi maupun skor otak.",
+  "kidsTryAgain": "Coba lagi! Kamu masih punya satu kesempatan.",
+  "kidsModeResult": "Mode anak"
 }

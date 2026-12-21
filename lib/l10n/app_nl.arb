@@ -3953,5 +3953,9 @@
   "praiseStreak5": "Je bent niet te stoppen!",
   "miss1": "Bijna! Kijk nog eens goed.",
   "miss2": "Net mis. De volgende lukt vast!",
-  "timeUp": "De tijd is om!"
+  "timeUp": "De tijd is om!",
+  "settingsKidsMode": "Kindermodus",
+  "settingsKidsModeHelp": "Je krijgt een extra poging voordat je het antwoord ziet. Er is geen tijdslimiet en de tekst is groter. Scores in de kindermodus tellen niet mee voor je persoonlijke records of je breinscore.",
+  "kidsTryAgain": "Probeer het nog eens! Je hebt nog één poging.",
+  "kidsModeResult": "Kindermodus"
 }

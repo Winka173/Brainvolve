@@ -3953,5 +3953,9 @@
   "praiseStreak5": "Rien ne t’arrête !",
   "miss1": "Presque ! Regarde encore une fois.",
   "miss2": "Pas tout à fait. La prochaine fois, ce sera la bonne !",
-  "timeUp": "Temps écoulé !"
+  "timeUp": "Temps écoulé !",
+  "settingsKidsMode": "Mode enfant",
+  "settingsKidsModeHelp": "Un essai de plus avant de voir la réponse, sans limite de temps et avec un texte plus grand. Les scores du mode enfant ne comptent ni pour les records personnels ni pour le score cérébral.",
+  "kidsTryAgain": "Réessaie ! Il te reste un essai.",
+  "kidsModeResult": "Mode enfant"
 }

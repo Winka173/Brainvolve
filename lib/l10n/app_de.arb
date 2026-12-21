@@ -3953,5 +3953,9 @@
   "praiseStreak5": "Du bist nicht zu stoppen!",
   "miss1": "Fast! Schau noch mal hin.",
   "miss2": "Nicht ganz. Beim nächsten Mal klappt’s!",
-  "timeUp": "Die Zeit ist um!"
+  "timeUp": "Die Zeit ist um!",
+  "settingsKidsMode": "Kindermodus",
+  "settingsKidsModeHelp": "Du hast einen zusätzlichen Versuch, bevor die Lösung erscheint. Du hast unbegrenzt Zeit und der Text ist größer. Ergebnisse im Kindermodus zählen weder für deine persönlichen Rekorde noch für deinen Gehirnscore.",
+  "kidsTryAgain": "Versuch’s noch mal! Du hast noch einen Versuch.",
+  "kidsModeResult": "Kindermodus"
 }

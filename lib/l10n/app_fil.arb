@@ -3953,5 +3953,9 @@
   "praiseStreak5": "Walang makakapigil sa ’yo!",
   "miss1": "Muntik na! Tingnan mo ulit.",
   "miss2": "Hindi pa tama. Kaya mo ’yan sa susunod!",
-  "timeUp": "Tapos na ang oras!"
+  "timeUp": "Tapos na ang oras!",
+  "settingsKidsMode": "Para sa mga bata",
+  "settingsKidsModeHelp": "Puwede kang sumubok ulit bago ipakita ang sagot. Walang timer sa pagsagot at mas malaki ang teksto. Hindi maaapektuhan ng mga puntos dito ang mga personal mong rekord at marka sa pagsasanay ng utak.",
+  "kidsTryAgain": "Subukan ulit! May isa ka pang pagkakataon.",
+  "kidsModeResult": "Para sa mga bata"
 }

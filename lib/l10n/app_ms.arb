@@ -3953,5 +3953,9 @@
   "praiseStreak5": "Tak dapat dihalang!",
   "miss1": "Hampir betul! Cuba lihat semula.",
   "miss2": "Belum tepat. Yang seterusnya pasti boleh!",
-  "timeUp": "Masa tamat!"
+  "timeUp": "Masa tamat!",
+  "settingsKidsMode": "Mod kanak-kanak",
+  "settingsKidsModeHelp": "Cuba sekali lagi sebelum jawapan dipaparkan. Tiada had masa untuk menjawab dan teks lebih besar. Skor dalam mod kanak-kanak tidak diambil kira untuk rekod peribadi atau skor otak.",
+  "kidsTryAgain": "Cuba lagi! Ada satu lagi peluang.",
+  "kidsModeResult": "Mod kanak-kanak"
 }

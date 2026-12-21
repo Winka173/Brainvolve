@@ -3953,5 +3953,9 @@
   "praiseStreak5": "¡Imparable!",
   "miss1": "¡Casi! Mira otra vez.",
   "miss2": "Esta vez no. ¡A la próxima aciertas!",
-  "timeUp": "¡Se acabó el tiempo!"
+  "timeUp": "¡Se acabó el tiempo!",
+  "settingsKidsMode": "Modo infantil",
+  "settingsKidsModeHelp": "Tienes un intento más antes de ver la respuesta, sin límite de tiempo y con letra más grande. Las puntuaciones del modo infantil no cuentan para tus récords personales ni para tu puntuación cerebral.",
+  "kidsTryAgain": "¡Inténtalo de nuevo! Te queda un intento.",
+  "kidsModeResult": "Modo infantil"
 }
