@@ -616,7 +616,8 @@ class _ChoiceTrainingScreenState<
 
   /// Sets the board gap so the board sits in the middle of the free space.
   void _measureGap() {
-    if (!mounted || !_centred) return;
+    // Keep the board still while an answer is being reviewed.
+    if (!mounted || !_centred || (_run?.reviewing ?? false)) return;
     final box = _contentKey.currentContext?.findRenderObject() as RenderBox?;
     if (box == null || !box.hasSize) return;
     final content = box.size.height - _boardGap;
@@ -1074,7 +1075,14 @@ class _ChoiceTrainingScreenState<
         ),
       // Candy Pop: a measured gap centres the board in the space below the
       // round header, instead of leaving the lower half of the screen empty.
-      if (_centred && _boardGap > 0) SizedBox(height: _boardGap),
+      if (_centred)
+        AnimatedContainer(
+          duration: Motion.still(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 240),
+          curve: Curves.easeOutCubic,
+          height: _boardGap,
+        ),
       Stack(
         clipBehavior: Clip.none,
         children: [
