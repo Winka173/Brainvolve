@@ -416,6 +416,18 @@ class _ReactionTapScreenState
   }
 
   Widget _reviewAction(AppLocalizations copy) => RoundReviewAction(
+    outcome: switch (_feedback?.kind) {
+      ReactionOutcome.hit => RoundOutcome.right,
+      ReactionOutcome.early => RoundOutcome.wrong,
+      ReactionOutcome.missed => RoundOutcome.timeUp,
+      null => null,
+    },
+    title: switch (_feedback?.kind) {
+      ReactionOutcome.hit => copy.praise1,
+      ReactionOutcome.early => copy.miss1,
+      ReactionOutcome.missed => copy.timeUp,
+      null => null,
+    },
     button: FilledButton(
       onPressed: _next,
       child: Text(
