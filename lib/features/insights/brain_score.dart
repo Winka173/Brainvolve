@@ -90,9 +90,13 @@ BrainScore brainScore(List<HistoryEntry> history, {DateTime? now}) {
   final at = now ?? DateTime.now();
   final skills = skillScores(history, asOf: at);
   final value = _overall(skills);
-  final before = _overall(
-    skillScores(history, asOf: at.subtract(const Duration(days: 7))),
+  final skillsBefore = skillScores(
+    history,
+    asOf: at.subtract(const Duration(days: 7)),
   );
+  // Nothing played a week ago: there is no baseline, so no weekly change
+  // (otherwise the first session would read as "+score this week").
+  final before = skillsBefore.isEmpty ? value : _overall(skillsBefore);
   final tier = brainTierOf(value);
   final next = tier == BrainTier.expert
       ? null

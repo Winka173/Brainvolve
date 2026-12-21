@@ -48,6 +48,10 @@ class _QuickAdditionScreenState
   Timer? _inactiveTimer;
   final _input = TextEditingController();
   final _inputFocus = FocusNode();
+  // The field moves between layouts (inline row / column) on rotation; a
+  // global key reparents it so its keyboard connection survives and the
+  // first tap does not close the restored keyboard.
+  final _answerKey = GlobalKey();
   late final _trainingTime = ActiveTrainingClock(
     elapsedMilliseconds: widget.elapsedMilliseconds,
   );
@@ -862,7 +866,10 @@ class _QuickAdditionScreenState
     );
   }
 
-  Widget _answerField(AppLocalizations copy, bool short) => TextField(
+  Widget _answerField(AppLocalizations copy, bool short) =>
+      KeyedSubtree(key: _answerKey, child: _answerTextField(copy, short));
+
+  Widget _answerTextField(AppLocalizations copy, bool short) => TextField(
     key: const ValueKey('addition-answer'),
     controller: _input,
     focusNode: _inputFocus,

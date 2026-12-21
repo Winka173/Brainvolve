@@ -140,6 +140,21 @@ void main() {
     expect(find.text('Check answer'), findsOneWidget);
   });
 
+  testWidgets('the answer field keeps its state when the layout turns inline', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(800, 360);
+    addTearDown(tester.view.reset);
+    await open(tester, const Locale('en'));
+    await press(tester, 'Start session');
+    final field = tester.state(find.byType(EditableText));
+    tester.view.viewInsets = const FakeViewPadding(bottom: 200);
+    addTearDown(tester.view.resetViewInsets);
+    await tester.pumpAndSettle();
+    expect(tester.state(find.byType(EditableText)), same(field));
+  });
+
   testWidgets('a real inactive spell pauses and Resume works at once', (
     tester,
   ) async {

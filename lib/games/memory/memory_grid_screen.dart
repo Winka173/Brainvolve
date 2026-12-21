@@ -71,6 +71,7 @@ class _MemoryGridScreenState
   bool get _appInForeground =>
       WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
   bool get _saving => storageBusy && _phase != _Phase.loading;
+  static const _minStudy = Duration(seconds: 2);
   bool get _timed => !_practice && !_selfPaced;
 
   @override
@@ -220,7 +221,9 @@ class _MemoryGridScreenState
     if (_phase == _Phase.preview && _clock.isRunning) {
       _clock.stop();
       final remaining = _remaining - _clock.elapsed;
-      _remaining = remaining.isNegative ? Duration.zero : remaining;
+      // A pause (or restore) never leaves the marks for less than the
+      // minimum study time: they stay at least two seconds after Resume.
+      _remaining = remaining < _minStudy ? _minStudy : remaining;
     }
     final activeMs = _trainingTime.stop();
     setState(() => _paused = true);

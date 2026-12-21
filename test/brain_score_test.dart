@@ -64,6 +64,13 @@ void main() {
     expect(score.weeklyChange, greaterThan(0));
   });
 
+  test('first week has no baseline: weekly change is zero', () {
+    final skill = gameFor(SkillAxis.values.first);
+    final score = brainScore([_entry(skill, now, 25)], now: now);
+    expect(score.value, greaterThan(0));
+    expect(score.weeklyChange, 0);
+  });
+
   test('daily scores average each day and respect the window', () {
     final g = gameFor(SkillAxis.values.first);
     final history = [

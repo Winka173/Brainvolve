@@ -451,6 +451,24 @@ void main() {
     expect(readTargets(9), isEmpty);
   });
 
+  testWidgets('marks stay at least two seconds after a late pause and Resume', (
+    tester,
+  ) async {
+    await openGame(tester, store);
+    await press(tester, 'Start session');
+    await tester.pump(const Duration(milliseconds: 1700));
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    await tester.pump();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+    await tester.tap(labelled('Resume'));
+    await tester.pump();
+    await tester.pump();
+    expect(readTargets(9), hasLength(3));
+    await tester.pump(const Duration(milliseconds: 1900));
+    expect(readTargets(9), hasLength(3));
+  });
+
   testWidgets('leaving a session requires explicit confirmation', (
     tester,
   ) async {
