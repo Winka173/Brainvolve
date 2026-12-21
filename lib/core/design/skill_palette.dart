@@ -75,6 +75,10 @@ class GameSkillScope extends InheritedWidget {
 
 /// Gives every screen under it the skill's colours in the app bar and
 /// progress bars, so each game feels like its own room.
+/// Games on the "Candy Pop" look (full-screen skill background, candy
+/// tiles). Prototype set reviewed with the owner before rollout.
+const candyPopGameIds = {'LOG04', 'LAN03', 'PRB16'};
+
 class SkillTheme extends StatelessWidget {
   const SkillTheme({super.key, required this.skill, required this.child});
 
@@ -85,8 +89,19 @@ class SkillTheme extends StatelessWidget {
   Widget build(BuildContext context) {
     final base = Theme.of(context);
     final c = skill.colors(base.brightness);
+    // On a Candy Pop background, secondary text uses the main ink so it
+    // keeps 4.5:1 on the saturated colour.
+    final candy =
+        candyPopGameIds.contains(GameSkillScope.gameOf(context)?.id) &&
+        !MediaQuery.highContrastOf(context);
     return Theme(
       data: base.copyWith(
+        colorScheme: candy
+            ? base.colorScheme.copyWith(
+                onSurfaceVariant: base.colorScheme.onSurface,
+                outline: base.colorScheme.onSurface.withValues(alpha: .8),
+              )
+            : null,
         appBarTheme: base.appBarTheme.copyWith(
           backgroundColor: c.tint,
           foregroundColor: c.ink,

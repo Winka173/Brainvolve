@@ -601,6 +601,47 @@ class _ChoiceTrainingScreenState<
     );
   }
 
+  final _contentKey = GlobalKey();
+  double _viewportHeight = 0;
+  double _boardGap = 0;
+
+  /// Records the visible height for [_measureGap]; adds no minimum height.
+  double _trackViewport(double height) {
+    _viewportHeight = height;
+    if (_centred) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _measureGap());
+    }
+    return 0;
+  }
+
+  /// Sets the board gap so the board sits in the middle of the free space.
+  void _measureGap() {
+    if (!mounted || !_centred) return;
+    final box = _contentKey.currentContext?.findRenderObject() as RenderBox?;
+    if (box == null || !box.hasSize) return;
+    final content = box.size.height - _boardGap;
+    final target = ((_viewportHeight - 50 - content) * .45).clamp(0.0, 400.0);
+    if ((target - _boardGap).abs() > 4) setState(() => _boardGap = target);
+  }
+
+  /// Candy Pop boards are centred vertically while a question is shown.
+  bool get _centred =>
+      _stage == _Stage.puzzle &&
+      BoardSkin.candyPopGames.contains(GameSkillScope.gameOf(context)?.id);
+
+  /// Candy Pop games play on a full-screen skill-coloured background.
+  Widget _playBackdrop(Widget child) {
+    final game = GameSkillScope.gameOf(context);
+    final skill = GameSkillScope.maybeOf(context);
+    if (_stage != _Stage.puzzle ||
+        skill == null ||
+        !BoardSkin.candyPopGames.contains(game?.id) ||
+        MediaQuery.highContrastOf(context)) {
+      return child;
+    }
+    return CandyBackdrop(skill: skill, child: child);
+  }
+
   @override
   Widget build(BuildContext context) {
     final copy = AppLocalizations.of(context);
@@ -693,59 +734,76 @@ class _ChoiceTrainingScreenState<
                 _active?.canEdit != false
             ? _reviewAction(copy, locked)
             : null,
-        body: SafeArea(
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 580),
-              child: SingleChildScrollView(
-                controller: _scroll,
-                padding: const EdgeInsets.fromLTRB(16, 18, 16, 32),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (storageBusy)
-                      const ExcludeSemantics(
-                        child: LinearProgressIndicator(minHeight: 2),
-                      )
-                    else
-                      const SizedBox(height: 2),
-                    if (saveStatus case final status?)
-                      SessionStorageNotice(
-                        status: status,
-                        reload: _load,
-                        retry: retryStoredSession,
-                      ),
-                    const SizedBox(height: 12),
-                    // Stages morph into each other: the finished board
-                    // shrinks away as the score card grows in.
-                    AnimatedSwitcher(
-                      duration: Motion.of(context, MotionToken.spatial),
-                      switchInCurve: Motion.curve(context, MotionToken.spatial),
-                      switchOutCurve: Curves.easeIn,
-                      layoutBuilder: (current, previous) => Stack(
-                        alignment: Alignment.topCenter,
-                        children: [...previous, ?current],
-                      ),
-                      transitionBuilder: (child, animation) => FadeTransition(
-                        opacity: animation,
-                        child: ScaleTransition(
-                          scale: Tween(begin: .92, end: 1.0).animate(animation),
-                          child: child,
-                        ),
+        body: _playBackdrop(
+          SafeArea(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 580),
+                child: LayoutBuilder(
+                  builder: (context, viewport) => SingleChildScrollView(
+                    controller: _scroll,
+                    padding: const EdgeInsets.fromLTRB(16, 18, 16, 32),
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: _trackViewport(viewport.maxHeight),
                       ),
                       child: Column(
-                        key: ValueKey(_stage),
+                        key: _contentKey,
                         crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: switch (_stage) {
-                          _Stage.setup => _options(copy, locked),
-                          _Stage.puzzle => _puzzle(copy, locked),
-                          _Stage.paused => _paused(copy, locked),
-                          _Stage.result => _result(copy),
-                        },
+                        children: [
+                          if (storageBusy)
+                            const ExcludeSemantics(
+                              child: LinearProgressIndicator(minHeight: 2),
+                            )
+                          else
+                            const SizedBox(height: 2),
+                          if (saveStatus case final status?)
+                            SessionStorageNotice(
+                              status: status,
+                              reload: _load,
+                              retry: retryStoredSession,
+                            ),
+                          const SizedBox(height: 12),
+                          // Stages morph into each other: the finished board
+                          // shrinks away as the score card grows in.
+                          AnimatedSwitcher(
+                            duration: Motion.of(context, MotionToken.spatial),
+                            switchInCurve: Motion.curve(
+                              context,
+                              MotionToken.spatial,
+                            ),
+                            switchOutCurve: Curves.easeIn,
+                            layoutBuilder: (current, previous) => Stack(
+                              alignment: Alignment.topCenter,
+                              children: [...previous, ?current],
+                            ),
+                            transitionBuilder: (child, animation) =>
+                                FadeTransition(
+                                  opacity: animation,
+                                  child: ScaleTransition(
+                                    scale: Tween(
+                                      begin: .92,
+                                      end: 1.0,
+                                    ).animate(animation),
+                                    child: child,
+                                  ),
+                                ),
+                            child: Column(
+                              key: ValueKey(_stage),
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: switch (_stage) {
+                                _Stage.setup => _options(copy, locked),
+                                _Stage.puzzle => _puzzle(copy, locked),
+                                _Stage.paused => _paused(copy, locked),
+                                _Stage.result => _result(copy),
+                              },
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -1014,6 +1072,9 @@ class _ChoiceTrainingScreenState<
             ),
           ),
         ),
+      // Candy Pop: a measured gap centres the board in the space below the
+      // round header, instead of leaving the lower half of the screen empty.
+      if (_centred && _boardGap > 0) SizedBox(height: _boardGap),
       Stack(
         clipBehavior: Clip.none,
         children: [

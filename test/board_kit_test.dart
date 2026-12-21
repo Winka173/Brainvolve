@@ -54,7 +54,8 @@ void main() {
         ),
       );
       expect(find.byType(PromptCard), findsOneWidget);
-      expect(find.byType(BoardTray), findsOneWidget);
+      // No frame around the board (owner, R15): colour lives in the tiles.
+      expect(find.byType(BoardTray), findsNothing);
       await tester.tap(find.text('A'));
       expect(taps, 1);
     },

@@ -39,7 +39,7 @@ class BoardSkin extends StatelessWidget {
 
   /// Games on the "Candy Pop" look (deep board, bright glossy candy tiles,
   /// springy presses). Prototype set; the owner reviews before rollout.
-  static const candyPopGames = {'LOG04', 'LAN03', 'PRB16'};
+  static const candyPopGames = candyPopGameIds;
 
   @override
   Widget build(BuildContext context) {
@@ -88,11 +88,12 @@ class BoardSkin extends StatelessWidget {
         ),
       ),
       shape: shape,
-      minimumSize: const WidgetStatePropertyAll(Size(48, 48)),
+      minimumSize: WidgetStatePropertyAll(Size(48, candy ? 60 : 48)),
       elevation: candy ? const WidgetStatePropertyAll(0) : _lift,
       shadowColor: WidgetStatePropertyAll(c.glow.withValues(alpha: .5)),
       textStyle: WidgetStatePropertyAll(
-        base.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+        (candy ? base.textTheme.titleMedium : base.textTheme.labelLarge)
+            ?.copyWith(fontWeight: FontWeight.w800),
       ),
       backgroundBuilder: (context, states, child) => candy
           ? CandySpring(
@@ -199,15 +200,8 @@ class BoardSkin extends StatelessWidget {
       child: _BoardScope(data: data, child: child),
     );
     if (feel) content = FeelLayer(color: c.glow, child: content);
-    if (tray) {
-      content = BoardTray(
-        colors: c,
-        dark: dark,
-        skill: axis,
-        candy: candy,
-        child: content,
-      );
-    }
+    // No frame around the board: colour lives in the candy tiles, and
+    // text keeps the page's own margins (a tray squeezed it on phones).
     return content;
   }
 
@@ -438,11 +432,6 @@ class _GlossPainter extends CustomPainter {
           ],
         ).createShader(shine),
     );
-    canvas.drawCircle(
-      Offset(size.width * .16, size.height * .2),
-      math.min(5, size.shortestSide * .07),
-      Paint()..color = Colors.white,
-    );
   }
 
   @override
@@ -671,30 +660,15 @@ class PromptCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = data.colors;
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [c.deep, Color.lerp(c.deep, c.glow, .5)!],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: c.deep.withValues(alpha: .28),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
+    // A plain, chunky heading in the skill colour: no box around it.
+    return Padding(
+      padding: const EdgeInsets.only(top: 4, bottom: 2),
       child: Text(
         label,
-        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-          color: Colors.white,
+        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+          color: data.dark ? Color.lerp(c.glow, Colors.white, .35) : c.deep,
           fontWeight: FontWeight.w800,
-          height: 1.2,
+          height: 1.15,
         ),
       ),
     );
@@ -767,6 +741,40 @@ class _CandySpringState extends State<CandySpring> {
         );
       },
       child: child,
+    );
+  }
+}
+
+/// Candy Pop play background: the whole screen in the skill colour (light
+/// enough for the page's dark text) with the family's motif, so the board
+/// needs no frame of its own.
+class CandyBackdrop extends StatelessWidget {
+  const CandyBackdrop({required this.skill, required this.child, super.key});
+
+  final SkillAxis skill;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final c = skill.colors(theme.brightness);
+    final ink = theme.colorScheme.onSurface;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [candyTray(c, ink, lift: .25), candyTray(c, ink)],
+        ),
+      ),
+      child: CustomPaint(
+        painter: _SkillPattern(
+          skill,
+          (theme.brightness == Brightness.dark ? Colors.white : c.deep)
+              .withValues(alpha: .07),
+        ),
+        child: child,
+      ),
     );
   }
 }
