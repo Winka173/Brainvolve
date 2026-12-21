@@ -9,6 +9,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../core/design/finite_motion.dart';
 import '../../core/design/motion.dart';
 import 'play_effects.dart';
+import 'round_review_action.dart';
 
 /// Shared "game feel" around a board. When an answer is graded it bounces
 /// and sparks in the skill colour (right) or shakes briefly (wrong), each
@@ -488,9 +489,10 @@ class _ChoiceMarkState extends State<ChoiceMark> {
     if (!widget.reviewing || (!answer && !chosen)) return widget.child;
     if (answer) WidgetsBinding.instance.addPostFrameCallback((_) => _publish());
     final copy = AppLocalizations.of(context);
+    // The same right/wrong colours as the feedback sheet, in every game.
     final color = answer
-        ? const Color(0xff15803d)
-        : Theme.of(context).colorScheme.error;
+        ? RoundReviewAction.rightDeep
+        : RoundReviewAction.wrongDeep;
     final still = Motion.still(context);
     // Passthrough keeps the option's own width (full-width rows stay full).
     Widget marked = Stack(
@@ -529,15 +531,44 @@ class _ChoiceMarkState extends State<ChoiceMark> {
         duration: const Duration(milliseconds: 420),
         builder: (context, t, child) {
           final hop = math.sin(t * math.pi);
+          // Two green flashes around the right option.
+          final flash = math.pow(math.sin(t * math.pi * 2), 2).toDouble();
           return Transform.translate(
             offset: Offset(0, -8 * hop),
-            child: Transform.scale(scale: 1 + .06 * hop, child: child),
+            child: Transform.scale(
+              scale: 1 + .06 * hop,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(14),
+                  boxShadow: [
+                    BoxShadow(
+                      color: RoundReviewAction.right.withValues(
+                        alpha: .55 * flash,
+                      ),
+                      blurRadius: 16 * flash,
+                      spreadRadius: 2 * flash,
+                    ),
+                  ],
+                ),
+                child: child,
+              ),
+            ),
           );
         },
         child: marked,
       );
     }
     if (chosen && !answer && !still) {
+      // The wrong pick shakes once before the arrow points the way.
+      marked = TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: 1),
+        duration: const Duration(milliseconds: 380),
+        builder: (context, t, child) => Transform.translate(
+          offset: Offset(6 * math.sin(t * math.pi * 5) * (1 - t), 0),
+          child: child,
+        ),
+        child: marked,
+      );
       marked = ValueListenableBuilder<Offset?>(
         valueListenable: _answerCentre,
         builder: (context, target, child) => target == null
@@ -551,7 +582,7 @@ class _ChoiceMarkState extends State<ChoiceMark> {
                     context: context,
                     target: target,
                     t: t,
-                    color: const Color(0xff15803d),
+                    color: RoundReviewAction.rightDeep,
                   ),
                   child: child,
                 ),
