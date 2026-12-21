@@ -274,3 +274,5 @@ Waves, commit each: W1 board kit (candy answer buttons via ButtonStyle.backgroun
 - R15 progress (uncommitted): CandyBackdrop full-bleed in ChoiceTrainingScreen._playBackdrop, no tray, PromptCard = plain heading, tiles 60px titleMedium, _centred vertical centring, SkillTheme onSurfaceVariant=onSurface for candy (candyPopGameIds in skill_palette.dart). NEXT: shots full-res check, tests, commit.
 - R15: HUD top + measured _boardGap centres the board (ChoiceTrainingScreen _trackViewport/_measureGap). NEXT: shots, tests, commit.
 - R15 committed. NEXT: full suite, phone shots full-res self-check (overflow), re-measure coordinates (board centred) and re-record phone videos with clean stop, report.
+- R15: full suite 1146 pass. NEXT: phone videos (coords changed: re-measure).
+- R15: gap animated + frozen while reviewing. Phone coords (after gap): LOG04 tiles x284/788 y~1328/1598; LAN03 English ~1242, options ~1291/1431/1575 - re-verify after rebuild.
