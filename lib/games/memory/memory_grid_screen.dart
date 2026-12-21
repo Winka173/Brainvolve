@@ -357,6 +357,14 @@ class _MemoryGridScreenState
   }
 
   Widget _reviewAction(AppLocalizations copy) => RoundReviewAction(
+    outcome: switch (_feedback) {
+      final f? => f.points == 100 ? RoundOutcome.right : RoundOutcome.wrong,
+      null => null,
+    },
+    title: switch (_feedback) {
+      final f? => f.points == 100 ? copy.praise1 : copy.miss1,
+      null => null,
+    },
     button: FilledButton(
       onPressed: _advance,
       child: Text(
