@@ -241,3 +241,4 @@ Waves, commit each: W1 board kit (candy answer buttons via ButtonStyle.backgroun
 - R12: A5 timeUp done (TimedChoiceRun.lastExpired). NEXT: run timed screen tests, then B11/C12-16/E20-21/D17,19, translate, full suite, sweep+videos.
 - R12: timed tests pass after A5. NEXT: translate praise1-3/praiseStreak3,5/miss1-2/timeUp (l10n pipeline), C/E/D items, full suite, sweep+videos.
 - R12: praise/miss/timeUp translated (23 locales). NEXT: C12-16, E20-21, D17/19, full suite, sweep+videos.
+- R12 resume: next is C14 smooth round progress bar (board_progress.dart RoundDots -> add a thin animated bar under dots, value=(round+ (reviewing?1:0))/count).
