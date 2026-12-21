@@ -264,3 +264,6 @@ Waves, commit each: W1 board kit (candy answer buttons via ButtonStyle.backgroun
 - R14: fonts done (Nunito body, Baloo 2 display via cogniviaTheme display(); redesign_theme -> Nunito; tests load real fonts). NEXT: candy check/cross marks (CandyMark painter) replacing Icons.check/close in RoundReviewAction badge, ChoiceMark, RoundDots; then phone-mode video (adb wm size 1080x2400 density 420 on 5558, reset after).
 - R14: CandyMarks font (U+E000 tick, U+E001 cross; CandyIcons in lib/games/framework/candy_mark.dart) replaced Icons.check*/close*/cancel* in lib/games. NEXT: full suite, web shots, phone-mode videos (adb -s emulator-5558 shell wm size 1080x2400 && wm density 420; reset with 'wm size reset' + 'wm density reset').
 - R14: full suite 1146 pass, font1_sheet.png OK. NEXT: phone-mode videos.
+- R14 phone video: phone-odd-one-out.mp4 done (menu y=204,408,606,804,1008,1206 x=540; LOG04 start 1453, tiles x284/788 y1013/1283, next 2250).
+- R14 phone video: phone-synonym-match.mp4 done (LAN03 start 1530, English 743, options y 922/1066/1206).
+- R14 phone videos done: phone-odd-one-out, phone-synonym-match, phone-lights-out (evidence/videos). Emulator reset+killed.
