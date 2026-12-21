@@ -80,34 +80,27 @@ class _BurstPainter extends CustomPainter {
   final double strength;
 
   static const _gold = Color(0xffffc800);
-  static const _miss = Color(0xffef4444);
 
   @override
   void paint(Canvas canvas, Size size) {
     final ease = Curves.easeOutCubic.transform(t);
     final fade = (1 - t).clamp(0.0, 1.0);
     if (!correct) {
-      _ring(canvas, 46 * ease, _miss.withValues(alpha: .7 * fade), 4 * fade);
-      final crack = Paint()
-        ..color = _miss.withValues(alpha: .85 * fade)
-        ..strokeWidth = 2.4
-        ..strokeCap = StrokeCap.round
-        ..style = PaintingStyle.stroke;
-      final grow = Curves.easeOut.transform((t * 2.2).clamp(0.0, 1.0));
-      for (var i = 0; i < 5; i++) {
-        final a = i / 5 * math.pi * 2 + .4;
-        final len = (18 + (i * 7) % 13) * grow;
-        final mid = origin + Offset(math.cos(a), math.sin(a)) * len * .55;
-        final bend = Offset(math.cos(a + .6), math.sin(a + .6)) * 4;
-        final path = Path()
-          ..moveTo(origin.dx, origin.dy)
-          ..lineTo(mid.dx + bend.dx, mid.dy + bend.dy)
-          ..lineTo(
-            origin.dx + math.cos(a) * len,
-            origin.dy + math.sin(a) * len,
-          );
-        canvas.drawPath(path, crack);
+      // Gentle for young players: soft puffs drift up, no cracks.
+      final puff = Paint()
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4);
+      for (var i = 0; i < 6; i++) {
+        final a = -math.pi / 2 + (i - 2.5) * .45;
+        final p = origin + Offset(math.cos(a), math.sin(a)) * 34 * ease;
+        puff.color = const Color(0xff94a3b8).withValues(alpha: .45 * fade);
+        canvas.drawCircle(p, 7 + 5 * ease, puff);
       }
+      _ring(
+        canvas,
+        30 * ease,
+        const Color(0xfffb923c).withValues(alpha: .5 * fade),
+        3 * fade,
+      );
       return;
     }
     // Two expanding rings, the second one later and wider.
@@ -144,13 +137,39 @@ class _BurstPainter extends CustomPainter {
         canvas.drawCircle(p, r, dot);
       }
     }
+    // Confetti: bright paper bits tumbling out and falling.
+    const confetti = [
+      Color(0xffef4444),
+      Color(0xfff59e0b),
+      Color(0xff22c55e),
+      Color(0xff3b82f6),
+      Color(0xffa855f7),
+      Color(0xffec4899),
+    ];
+    final bits = (8 + 4 * strength).round();
+    for (var i = 0; i < bits; i++) {
+      final a = -math.pi / 2 + (i / bits - .5) * 2.6;
+      final speed = 70.0 + (i * 29 % 40);
+      final p =
+          origin +
+          Offset(math.cos(a), math.sin(a)) * speed * ease +
+          Offset(0, 120 * t * t);
+      canvas.save();
+      canvas.translate(p.dx, p.dy);
+      canvas.rotate(t * 8 + i);
+      canvas.drawRect(
+        const Rect.fromLTWH(-4, -2, 8, 4),
+        Paint()..color = confetti[i % confetti.length].withValues(alpha: fade),
+      );
+      canvas.restore();
+    }
     // "+1" rising from the touch.
     final rise = Curves.easeOutBack.transform((t * 1.4).clamp(0.0, 1.0));
     final text = TextPainter(
       text: TextSpan(
         text: '+1',
         style: TextStyle(
-          fontSize: 22 + 4 * strength,
+          fontSize: 28 + 5 * strength,
           fontWeight: FontWeight.w900,
           color: color.withValues(alpha: fade),
           shadows: [

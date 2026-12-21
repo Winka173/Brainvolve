@@ -34,8 +34,13 @@ void main() {
   final query = Uri.base.queryParameters;
   // On Android there is no URL: --dart-define=BOARD_GAME=PRB16.
   const defined = String.fromEnvironment('BOARD_GAME');
-  final game = GameDefinition
-      .byId[query['game'] ?? (defined.isEmpty ? 'LOG04' : defined)]!;
+  final id = query['game'] ?? (defined.isEmpty ? 'LOG04' : defined);
+  // BOARD_GAME=menu: a list of showcase games, for screen recordings.
+  if (id == 'menu') {
+    runApp(_MenuApp(store: store));
+    return;
+  }
+  final game = GameDefinition.byId[id]!;
   // Frame timing to logcat in profile builds: "FRAMES n build p90 raster p90".
   if (kProfileMode) {
     final builds = <int>[], rasters = <int>[];
@@ -101,3 +106,52 @@ Widget _screen(GameDefinition game, MemorySqlStore store) => switch (game) {
   ),
   _ => premiumGameScreen(game, seed: 7, store: store, levelStore: store),
 };
+
+Widget _scoped(GameDefinition game, MemorySqlStore store) => GameSkillScope(
+  skill: game.primary,
+  game: game,
+  child: SkillTheme(skill: game.primary, child: _screen(game, store)),
+);
+
+const _showcase = ['LOG04', 'PRB16', 'MAT21', 'PRB02', 'LAN03', 'PRB05'];
+
+class _MenuApp extends StatelessWidget {
+  const _MenuApp({required this.store});
+
+  final MemorySqlStore store;
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    debugShowCheckedModeBanner: false,
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    theme: cogniviaTheme(Brightness.light),
+    home: Builder(
+      builder: (context) => Scaffold(
+        body: SafeArea(
+          child: ListView(
+            padding: const EdgeInsets.all(24),
+            children: [
+              for (final id in _showcase)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: FilledButton(
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(64),
+                    ),
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) =>
+                            _scoped(GameDefinition.byId[id]!, store),
+                      ),
+                    ),
+                    child: Text(id),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}

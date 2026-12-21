@@ -219,7 +219,7 @@ class _AnswerFeedbackState extends State<AnswerFeedback>
             ? 1 + .035 * math.sin(math.pi * t) * (1 - t * .4)
             : 1.0;
         final dx = moving && !_wasCorrect
-            ? 9 * math.sin(t * math.pi * 6) * (1 - t)
+            ? 5 * math.sin(t * math.pi * 4) * (1 - t)
             : moving && _wasCorrect && _combo >= 10 && _combo % 10 == 0
             ? 5 * math.sin(t * math.pi * 8) * (1 - t)
             : 0.0;
