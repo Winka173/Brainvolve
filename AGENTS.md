@@ -209,3 +209,4 @@ Waves, commit each: W1 board kit (candy answer buttons via ButtonStyle.backgroun
 - R10 sweep reviewed all 6 sheets (build/sweep/sheet1-6.png). Fixed: language right/wrong colours, neutral graded options, maths deep 0xff7a3f00, mental-rotation shadow. Remaining: final full suite + report.
 - R10 COMPLETE (full suite 1131 pass). Sweep evidence build/sweep/, Android video build/board-shots/feel-odd-one-out.mp4. Emulator 5558 (mine) shut down; worktree removed.
 - QA evidence lives OUTSIDE the repo at C:/Users/Winka/Projects/brainvolve-qa-evidence (build/ gets cleaned by other agents). Sweep: START_TIMEOUT=60000 python -X utf8 tools/qa/board_shots.py --build <E>/web --out <E>/sweep2 --tag s --tap --games $(paste -sd, <E>/all_ids.txt)
+- R10 replay review: review1-3 done (fixed Tile Merge colours). Remaining review4-6 in brainvolve-qa-evidence.
