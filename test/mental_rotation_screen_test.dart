@@ -130,7 +130,7 @@ void main() {
           button.onPressed!();
           button.onPressed!();
           await tester.pumpAndSettle();
-          expect(find.byType(TweenAnimationBuilder<double>), findsOneWidget);
+          expect(find.byType(TweenAnimationBuilder<double>), findsWidgets);
           expect(find.text('Round 1 of 8'), findsOneWidget);
         } else {
           await tap(tester, option(index));

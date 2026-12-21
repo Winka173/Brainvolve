@@ -322,6 +322,14 @@ class _MentalRotationScreenState
   }
 
   Widget _reviewAction(AppLocalizations copy) => RoundReviewAction(
+    outcome: switch (_grade) {
+      final g? => g.correct ? RoundOutcome.right : RoundOutcome.wrong,
+      null => null,
+    },
+    title: switch (_grade) {
+      final g? => g.correct ? copy.praise1 : copy.miss1,
+      null => null,
+    },
     button: FilledButton(
       onPressed: _next,
       child: Text(
