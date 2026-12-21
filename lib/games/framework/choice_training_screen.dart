@@ -882,7 +882,7 @@ class _ChoiceTrainingScreenState<
                     mood: !run.reviewing
                         ? MascotMood.attention
                         : !run.correct
-                        ? MascotMood.sad
+                        ? MascotMood.thinking
                         : _streak() >= 5
                         ? MascotMood.cheer
                         : MascotMood.happy,

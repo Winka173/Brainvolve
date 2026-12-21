@@ -7,7 +7,7 @@ import '../../l10n/generated/app_localizations.dart';
 import 'motion.dart';
 import 'rive_art.dart';
 
-enum MascotMood { hello, happy, cheer, sad, attention }
+enum MascotMood { hello, happy, cheer, sad, attention, thinking }
 
 /// "Dot", an abstract rounded shape with two eyes, drawn in code to match
 /// the Flat Candy art. It reacts once when it appears, its eyes follow the
@@ -146,7 +146,7 @@ class _MascotState extends State<Mascot> {
             MascotMood.hello => 2,
             MascotMood.happy || MascotMood.cheer => 1,
             MascotMood.sad => 4,
-            MascotMood.attention => 9,
+            MascotMood.attention || MascotMood.thinking => 9,
           },
         },
         booleans: const {'accents': true},
@@ -268,7 +268,10 @@ class _MascotPainter extends CustomPainter {
     // One reaction: hello tilts, happy hops, cheer jumps twice.
     final wave = math.sin(t * math.pi * (mood == MascotMood.cheer ? 2 : 1));
     final lift = switch (mood) {
-      MascotMood.hello || MascotMood.sad || MascotMood.attention => 0.0,
+      MascotMood.hello ||
+      MascotMood.sad ||
+      MascotMood.attention ||
+      MascotMood.thinking => 0.0,
       MascotMood.happy => wave.abs() * s * .1,
       MascotMood.cheer => wave.abs() * s * .16,
     };
@@ -301,14 +304,16 @@ class _MascotPainter extends CustomPainter {
     for (final x in [-s * .14, s * .14]) {
       if (mood == MascotMood.hello ||
           mood == MascotMood.sad ||
-          mood == MascotMood.attention) {
+          mood == MascotMood.attention ||
+          mood == MascotMood.thinking) {
         canvas.drawCircle(
           Offset(x, -s * .04),
           s * .07,
           Paint()..color = Colors.white,
         );
         canvas.drawCircle(
-          Offset(x, -s * .04) + gaze,
+          Offset(x, -s * .04) +
+              (mood == MascotMood.thinking ? Offset(s * .025, -s * .03) : gaze),
           s * .035,
           Paint()..color = const Color(0xff1e1b4b),
         );
@@ -322,6 +327,25 @@ class _MascotPainter extends CustomPainter {
           eye,
         );
       }
+    }
+    if (mood == MascotMood.thinking) {
+      // Thinking, not sad: a small flat mouth and thought dots rising.
+      canvas.drawLine(
+        Offset(-s * .06, s * .14),
+        Offset(s * .06, s * .14),
+        eye..strokeWidth = s * .05,
+      );
+      final dot = Paint()..color = const Color(0xff818cf8);
+      for (var i = 0; i < 3; i++) {
+        final appear = ((t * 3) - i).clamp(0.0, 1.0);
+        canvas.drawCircle(
+          Offset(s * (.3 + i * .08), -s * (.32 + i * .1)),
+          s * (.03 + i * .012) * appear,
+          dot,
+        );
+      }
+      canvas.restore();
+      return;
     }
     canvas.drawArc(
       Rect.fromCircle(center: Offset(0, s * .08), radius: s * .1),
