@@ -244,3 +244,4 @@ Waves, commit each: W1 board kit (candy answer buttons via ButtonStyle.backgroun
 - R12 resume: next is C14 smooth round progress bar (board_progress.dart RoundDots -> add a thin animated bar under dots, value=(round+ (reviewing?1:0))/count).
 - R12: C14 progress bar added under RoundDots (uncommitted tests). NEXT: run screen tests, then C12/C13/C15, E20-21, D17/19, full suite, sweep+videos.
 - R12: first 50 screen tests pass with progress bar. NEXT: remaining screen tests (tail -n +51), C12/C13/C15, E20-21, D17/19, full suite, sweep+videos.
+- R12: C12/C13 done (ChoiceMark flash/shake, universal colours), C14 progress bar done. NEXT: C15 Dot thinking pose, E20 sounds, E21 Enter/Space, D17/19 kids mode, full suite, sweep+videos.
