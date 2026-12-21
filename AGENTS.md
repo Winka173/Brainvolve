@@ -230,3 +230,4 @@ Waves, commit each: W1 board kit (candy answer buttons via ButtonStyle.backgroun
 - R12 next: sequence_recall(296), word_builder(401), memory_grid(359), dual_task(362), reaction_tap(418) _reviewAction need outcome/title; find each screen's correctness field (grep 'correct' near feedback).
 - R12: memory_grid sheet done. Remaining: sequence_recall, word_builder, dual_task, reaction_tap.
 - R12: sequence_recall sheet done. Remaining custom: word_builder(401), dual_task(362), reaction_tap(418); then A5 timeUp, A6 dark contrast test, B, C, E, D, translate, full suite, videos.
+- R12 dual_task: _grade is DualGrade? (fields spatial/number bools); reaction_tap: _feedback?.kind == ReactionOutcome.hit. Add sheets there next.
