@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+
+import '../../core/design/motion.dart';
 import '../../core/design/skill_palette.dart';
 import 'game_definition.dart';
 import 'play_effects.dart';
@@ -35,14 +37,24 @@ class BoardSkin extends StatelessWidget {
   static BoardSkinData? of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<_BoardScope>()?.data;
 
+  /// Games on the "Candy Pop" look (deep board, bright glossy candy tiles,
+  /// springy presses). Prototype set; the owner reviews before rollout.
+  static const candyPopGames = {'LOG04', 'LAN03', 'PRB16'};
+
   @override
   Widget build(BuildContext context) {
     final base = Theme.of(context);
     final axis = skill ?? SkillAxis.logic;
     final c = axis.colors(base.brightness);
     final dark = base.brightness == Brightness.dark;
-    final data = BoardSkinData(colors: c, dark: dark);
-    final face = dark
+    final candy =
+        candyPopGames.contains(GameSkillScope.gameOf(context)?.id) &&
+        !MediaQuery.highContrastOf(context);
+    final data = BoardSkinData(colors: c, dark: dark, candy: candy);
+    final jelly = candyJelly(c);
+    final face = candy
+        ? jelly
+        : dark
         ? Color.lerp(c.deep, const Color(0xff1b2030), .55)!
         : Color.lerp(c.glow, Colors.white, .9)!;
     final shape = WidgetStatePropertyAll<OutlinedBorder>(
@@ -53,12 +65,18 @@ class BoardSkin extends StatelessWidget {
         // Once graded, untouched options go neutral, so the right (and the
         // wrong) answer is the only colour left on the board.
         (states) => states.contains(WidgetState.disabled)
-            ? base.colorScheme.surfaceContainerHighest.withValues(alpha: .55)
+            ? (candy
+                  ? Colors.white.withValues(alpha: .3)
+                  : base.colorScheme.surfaceContainerHighest.withValues(
+                      alpha: .55,
+                    ))
             : face,
       ),
       foregroundColor: WidgetStateProperty.resolveWith(
         (states) => states.contains(WidgetState.disabled)
-            ? c.ink.withValues(alpha: .38)
+            ? (candy ? Colors.white : c.ink.withValues(alpha: .38))
+            : candy
+            ? Colors.white
             : c.ink,
       ),
       side: WidgetStateProperty.resolveWith(
@@ -71,14 +89,28 @@ class BoardSkin extends StatelessWidget {
       ),
       shape: shape,
       minimumSize: const WidgetStatePropertyAll(Size(48, 48)),
-      elevation: _lift,
+      elevation: candy ? const WidgetStatePropertyAll(0) : _lift,
       shadowColor: WidgetStatePropertyAll(c.glow.withValues(alpha: .5)),
       textStyle: WidgetStatePropertyAll(
         base.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
       ),
-      backgroundBuilder: (context, states, child) =>
-          CandyGloss(states: states, edge: c.deep, wash: c.glow, child: child),
-      foregroundBuilder: _sink,
+      backgroundBuilder: (context, states, child) => candy
+          ? CandySpring(
+              states: states,
+              child: CandyGloss(
+                states: states,
+                edge: c.deep,
+                candy: true,
+                child: child,
+              ),
+            )
+          : CandyGloss(
+              states: states,
+              edge: c.deep,
+              wash: c.glow,
+              child: child,
+            ),
+      foregroundBuilder: candy ? null : _sink,
     );
     final filled = ButtonStyle(
       backgroundColor: WidgetStateProperty.resolveWith(
@@ -98,13 +130,28 @@ class BoardSkin extends StatelessWidget {
       textStyle: WidgetStatePropertyAll(
         base.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w800),
       ),
-      backgroundBuilder: (context, states, child) =>
-          CandyGloss(states: states, edge: c.deep, strong: true, child: child),
-      foregroundBuilder: _sink,
+      backgroundBuilder: (context, states, child) => candy
+          ? CandySpring(
+              states: states,
+              child: CandyGloss(
+                states: states,
+                edge: c.deep,
+                strong: true,
+                candy: true,
+                child: child,
+              ),
+            )
+          : CandyGloss(
+              states: states,
+              edge: c.deep,
+              strong: true,
+              child: child,
+            ),
+      foregroundBuilder: candy ? null : _sink,
     );
     // Inside a board, the "picked / right" container is a clear skill
     // colour rather than a pale lavender that blends into neutral tiles.
-    final scheme = base.colorScheme.copyWith(
+    final plain = base.colorScheme.copyWith(
       primaryContainer: dark
           ? Color.lerp(c.deep, c.glow, .28)
           : Color.lerp(c.glow, Colors.white, .55),
@@ -112,9 +159,24 @@ class BoardSkin extends StatelessWidget {
       errorContainer: dark ? const Color(0xff7f1d1d) : const Color(0xfffecaca),
       onErrorContainer: dark ? Colors.white : const Color(0xff7f1d1d),
     );
+    // Tiles keep light faces with dark ink (they are the candy); only text
+    // and lines drawn straight on the deep board turn light.
+    // Candy Pop: buttons are jelly sweets with white ink (button themes
+    // resolve inside the board). Text on the board keeps the page's dark ink,
+    // so the tray is a saturated colour light enough for it. Right and wrong
+    // are deep green and deep red jellies with white ink.
+    final scheme = candy
+        ? plain.copyWith(
+            primaryContainer: candyRight,
+            onPrimaryContainer: Colors.white,
+            errorContainer: candyWrong,
+            onErrorContainer: Colors.white,
+          )
+        : plain;
     Widget content = Theme(
       data: base.copyWith(
         colorScheme: scheme,
+
         outlinedButtonTheme: OutlinedButtonThemeData(style: outlined),
         filledButtonTheme: FilledButtonThemeData(style: filled),
         chipTheme: base.chipTheme.copyWith(
@@ -138,7 +200,13 @@ class BoardSkin extends StatelessWidget {
     );
     if (feel) content = FeelLayer(color: c.glow, child: content);
     if (tray) {
-      content = BoardTray(colors: c, dark: dark, skill: axis, child: content);
+      content = BoardTray(
+        colors: c,
+        dark: dark,
+        skill: axis,
+        candy: candy,
+        child: content,
+      );
     }
     return content;
   }
@@ -163,14 +231,51 @@ class BoardSkin extends StatelessWidget {
   }
 }
 
+/// Candy Pop right and wrong jellies (white text reads at 4.5:1 or more).
+const candyRight = Color(0xff2f7a00);
+const candyWrong = Color(0xffc0392b);
+
+/// The Candy Pop tray: the skill colour as saturated as it can be while the
+/// page's dark [ink] still reads on it at 4.5:1.
+Color candyTray(SkillColors c, Color ink, {double lift = 0}) {
+  final li = ink.computeLuminance();
+  // Dark ink: lighten towards white. Light ink (dark mode): deepen.
+  final light = li > .4;
+  for (var t = lift; t < 1; t += .05) {
+    final colour = Color.lerp(c.glow, light ? Colors.black : Colors.white, t)!;
+    final lc = colour.computeLuminance();
+    final ratio = light ? (li + .05) / (lc + .05) : (lc + .05) / (li + .05);
+    if (ratio >= 4.5) return colour;
+  }
+  return light ? Colors.black : Colors.white;
+}
+
+/// The jelly-sweet colour for Candy Pop tiles: the skill colour, deepened
+/// just enough that white text on it reaches 4.5:1.
+Color candyJelly(SkillColors c) {
+  for (var t = .2; t < 1; t += .05) {
+    final colour = Color.lerp(c.glow, c.deep, t)!;
+    final l = colour.computeLuminance();
+    if (1.05 / (l + .05) >= 4.5) return colour;
+  }
+  return c.deep;
+}
+
 /// White or near-black, whichever reads on a bright skill colour.
 Color _onGlow(Color glow) =>
     glow.computeLuminance() > .45 ? const Color(0xff1f1300) : Colors.white;
 
 final class BoardSkinData {
-  const BoardSkinData({required this.colors, required this.dark});
+  const BoardSkinData({
+    required this.colors,
+    required this.dark,
+    this.candy = false,
+  });
   final SkillColors colors;
   final bool dark;
+
+  /// The "Candy Pop" look: deep board, bright candy tiles.
+  final bool candy;
 }
 
 class _BoardScope extends InheritedWidget {
@@ -188,10 +293,14 @@ class CandyGloss extends StatelessWidget {
     required this.states,
     required this.edge,
     this.strong = false,
+    this.candy = false,
     this.wash,
     this.child,
     super.key,
   });
+
+  /// Candy Pop: a thick coloured ledge and a big oval shine.
+  final bool candy;
 
   /// A faint skill tint over enabled buttons, so neutral faces chosen by a
   /// game still read as part of the coloured board. Off once graded
@@ -211,6 +320,7 @@ class CandyGloss extends StatelessWidget {
       hovered: states.contains(WidgetState.hovered),
       edge: edge,
       strong: strong,
+      candy: candy,
       wash: wash,
     ),
     child: child,
@@ -224,9 +334,11 @@ class _GlossPainter extends CustomPainter {
     required this.hovered,
     required this.edge,
     required this.strong,
+    this.candy = false,
     this.wash,
   });
 
+  final bool candy;
   final Color? wash;
 
   final bool pressed;
@@ -245,6 +357,11 @@ class _GlossPainter extends CustomPainter {
     canvas.clipRRect(r);
     if (wash case final tint? when !disabled) {
       canvas.drawRect(rect, Paint()..color = tint.withValues(alpha: .1));
+    }
+    if (candy) {
+      _candy(canvas, size, rect, r);
+      canvas.restore();
+      return;
     }
     // Bottom lip: a darker band the face appears to stand on.
     final lip = pressed ? 1.5 : 4.0;
@@ -287,8 +404,50 @@ class _GlossPainter extends CustomPainter {
     canvas.restore();
   }
 
+  /// A hard-candy sweet: thick ledge in the board colour, an inner rim and a
+  /// big soft oval of light across the top.
+  void _candy(Canvas canvas, Size size, Rect rect, RRect r) {
+    final ledge = pressed ? 2.0 : 6.0;
+    canvas.drawRect(
+      Rect.fromLTRB(0, size.height - ledge, size.width, size.height),
+      Paint()..color = edge.withValues(alpha: disabled ? .18 : .55),
+    );
+    canvas.drawRRect(
+      r.deflate(1.5),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..color = Colors.white.withValues(alpha: disabled ? .2 : .7),
+    );
+    if (disabled) return;
+    final shine = Rect.fromLTWH(
+      size.width * .08,
+      size.height * .06,
+      size.width * .84,
+      size.height * .38,
+    );
+    canvas.drawOval(
+      shine,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.white.withValues(alpha: hovered ? .95 : .8),
+            Colors.white.withValues(alpha: 0),
+          ],
+        ).createShader(shine),
+    );
+    canvas.drawCircle(
+      Offset(size.width * .16, size.height * .2),
+      math.min(5, size.shortestSide * .07),
+      Paint()..color = Colors.white,
+    );
+  }
+
   @override
   bool shouldRepaint(_GlossPainter old) =>
+      old.candy != candy ||
       old.pressed != pressed ||
       old.disabled != disabled ||
       old.hovered != hovered ||
@@ -305,8 +464,12 @@ class BoardTray extends StatelessWidget {
     required this.dark,
     required this.child,
     this.skill = SkillAxis.logic,
+    this.candy = false,
     super.key,
   });
+
+  /// Candy Pop: a deep, saturated board so bright candy tiles pop.
+  final bool candy;
 
   /// Picks the tray's motif: each skill family has its own.
   final SkillAxis skill;
@@ -316,10 +479,15 @@ class BoardTray extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final top = dark
+    final ink = Theme.of(context).colorScheme.onSurface;
+    final top = candy
+        ? candyTray(colors, ink, lift: .2)
+        : dark
         ? Color.lerp(colors.deep, const Color(0xff11141c), .45)!
         : Color.lerp(colors.glow, Colors.white, .93)!;
-    final bottom = dark
+    final bottom = candy
+        ? candyTray(colors, ink)
+        : dark
         ? Color.lerp(colors.deep, const Color(0xff0b0d12), .7)!
         : Color.lerp(colors.glow, Colors.white, .82)!;
     // A still pool of light at the top left gives the tray some depth.
@@ -363,7 +531,9 @@ class BoardTray extends StatelessWidget {
       child: CustomPaint(
         painter: _SkillPattern(
           skill,
-          colors.glow.withValues(alpha: dark ? .08 : .11),
+          candy
+              ? Colors.white.withValues(alpha: .09)
+              : colors.glow.withValues(alpha: dark ? .08 : .11),
         ),
         // Narrow phones and large text keep nearly all the width.
         child: LayoutBuilder(
@@ -527,6 +697,76 @@ class PromptCard extends StatelessWidget {
           height: 1.2,
         ),
       ),
+    );
+  }
+}
+
+/// A candy that squashes while pressed and springs back past its size when
+/// released, then settles; hovering lifts it a little. All finite.
+class CandySpring extends StatefulWidget {
+  const CandySpring({required this.states, required this.child, super.key});
+
+  final Set<WidgetState> states;
+  final Widget? child;
+
+  @override
+  State<CandySpring> createState() => _CandySpringState();
+}
+
+class _CandySpringState extends State<CandySpring> {
+  var _wasPressed = false;
+  var _release = 0;
+
+  @override
+  void didUpdateWidget(CandySpring old) {
+    super.didUpdateWidget(old);
+    final pressed = widget.states.contains(WidgetState.pressed);
+    if (_wasPressed && !pressed) _release++;
+    _wasPressed = pressed;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final child = widget.child ?? const SizedBox.shrink();
+    if (Motion.still(context) || widget.states.contains(WidgetState.disabled)) {
+      return child;
+    }
+    final pressed = widget.states.contains(WidgetState.pressed);
+    final hovered = widget.states.contains(WidgetState.hovered);
+    if (pressed) {
+      return TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: 1),
+        duration: const Duration(milliseconds: 90),
+        curve: Curves.easeOut,
+        builder: (context, t, c) => Transform(
+          alignment: Alignment.bottomCenter,
+          transform: Matrix4.diagonal3Values(1 + .05 * t, 1 - .08 * t, 1),
+          child: c,
+        ),
+        child: child,
+      );
+    }
+    return TweenAnimationBuilder<double>(
+      key: ValueKey(_release),
+      tween: Tween(begin: _release == 0 ? 1 : 0, end: 1),
+      duration: const Duration(milliseconds: 420),
+      builder: (context, t, c) {
+        // Damped spring: overshoot tall, then a smaller squash, then rest.
+        final wobble = math.sin(t * math.pi * 3) * (1 - t);
+        return Transform.translate(
+          offset: Offset(0, hovered ? -2 : 0),
+          child: Transform(
+            alignment: Alignment.bottomCenter,
+            transform: Matrix4.diagonal3Values(
+              1 - .05 * wobble,
+              1 + .08 * wobble,
+              1,
+            ),
+            child: c,
+          ),
+        );
+      },
+      child: child,
     );
   }
 }

@@ -126,4 +126,27 @@ void main() {
       }
     }
   });
+
+  test('Candy Pop colours keep text readable for every skill', () {
+    for (final skill in SkillAxis.values) {
+      for (final brightness in Brightness.values) {
+        final c = skill.colors(brightness);
+        final ink = brightness == Brightness.light
+            ? const Color(0xff1b1b1f)
+            : const Color(0xffe4e1e6);
+        expect(
+          _contrast(ink, candyTray(c, ink)),
+          greaterThanOrEqualTo(4.5),
+          reason: '$skill $brightness tray',
+        );
+        expect(
+          _contrast(Colors.white, candyJelly(c)),
+          greaterThanOrEqualTo(4.5),
+          reason: '$skill $brightness jelly',
+        );
+      }
+    }
+    expect(_contrast(Colors.white, candyRight), greaterThanOrEqualTo(4.5));
+    expect(_contrast(Colors.white, candyWrong), greaterThanOrEqualTo(4.5));
+  });
 }
