@@ -852,10 +852,24 @@ class _ChoiceTrainingScreenState<
         Row(
           children: [
             Expanded(
-              child: RoundDots(
-                round: run.round,
-                count: run.roundCount,
-                results: _roundResults,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  RoundDots(
+                    round: run.round,
+                    count: run.roundCount,
+                    results: _roundResults,
+                  ),
+                  const SizedBox(height: 6),
+                  // Session progress only ever moves forward, right or wrong.
+                  PuzzleProgressBar(
+                    value: run.roundCount == 0
+                        ? 0
+                        : (run.round + (run.reviewing ? 1 : 0)) /
+                              run.roundCount,
+                    label: '',
+                  ),
+                ],
               ),
             ),
             if (Motion.celebrate(context))
