@@ -3945,5 +3945,13 @@
   "fastCue": "Çok hızlı!",
   "levelUnlocked": "{n}. seviye açıldı",
   "levelMilestone": "Bir dönüm noktasına ulaştın!",
-  "puzzleProgressPercent": "İlerleme %{pct}"
+  "puzzleProgressPercent": "İlerleme %{pct}",
+  "praise1": "Harika!",
+  "praise2": "Doğru!",
+  "praise3": "İyi iş çıkardın!",
+  "praiseStreak3": "Çok iyi gidiyorsun!",
+  "praiseStreak5": "Seni kimse durduramaz!",
+  "miss1": "Az kaldı! Bir daha bak.",
+  "miss2": "Bu sefer olmadı. Bir sonrakini bilirsin!",
+  "timeUp": "Süre doldu!"
 }

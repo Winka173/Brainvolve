@@ -3945,5 +3945,13 @@
   "fastCue": "Ang bilis!",
   "levelUnlocked": "Na-unlock ang Level {n}",
   "levelMilestone": "Naabot mo ang isang milestone!",
-  "puzzleProgressPercent": "Pag-usad {pct}%"
+  "puzzleProgressPercent": "Pag-usad {pct}%",
+  "praise1": "Ang galing!",
+  "praise2": "Tama!",
+  "praise3": "Mahusay!",
+  "praiseStreak3": "Sunod-sunod ang tama mo!",
+  "praiseStreak5": "Walang makakapigil sa ’yo!",
+  "miss1": "Muntik na! Tingnan mo ulit.",
+  "miss2": "Hindi pa tama. Kaya mo ’yan sa susunod!",
+  "timeUp": "Tapos na ang oras!"
 }

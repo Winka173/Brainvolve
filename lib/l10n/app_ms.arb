@@ -3945,5 +3945,13 @@
   "fastCue": "Pantas!",
   "levelUnlocked": "Tahap {n} dibuka",
   "levelMilestone": "Sasaran tercapai!",
-  "puzzleProgressPercent": "Kemajuan {pct}%"
+  "puzzleProgressPercent": "Kemajuan {pct}%",
+  "praise1": "Hebat!",
+  "praise2": "Betul!",
+  "praise3": "Syabas!",
+  "praiseStreak3": "Teruskan rentak ini!",
+  "praiseStreak5": "Tak dapat dihalang!",
+  "miss1": "Hampir betul! Cuba lihat semula.",
+  "miss2": "Belum tepat. Yang seterusnya pasti boleh!",
+  "timeUp": "Masa tamat!"
 }

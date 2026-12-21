@@ -3945,5 +3945,13 @@
   "fastCue": "빠르네요!",
   "levelUnlocked": "레벨 {n} 잠금 해제",
   "levelMilestone": "목표 달성!",
-  "puzzleProgressPercent": "진행률 {pct}%"
+  "puzzleProgressPercent": "진행률 {pct}%",
+  "praise1": "대단해요!",
+  "praise2": "정답이에요!",
+  "praise3": "잘했어요!",
+  "praiseStreak3": "기세가 좋아요!",
+  "praiseStreak5": "거침없어요!",
+  "miss1": "거의 맞았어요! 다시 한번 살펴봐요.",
+  "miss2": "아쉬워요. 다음엔 맞힐 수 있어요!",
+  "timeUp": "시간이 다 됐어요!"
 }

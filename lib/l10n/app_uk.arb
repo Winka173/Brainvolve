@@ -3945,5 +3945,13 @@
   "fastCue": "Швидко!",
   "levelUnlocked": "Рівень {n} розблоковано",
   "levelMilestone": "Досягнуто нової віхи!",
-  "puzzleProgressPercent": "Прогрес {pct}%"
+  "puzzleProgressPercent": "Прогрес {pct}%",
+  "praise1": "Чудово!",
+  "praise2": "Правильно!",
+  "praise3": "Гарна робота!",
+  "praiseStreak3": "Так тримати!",
+  "praiseStreak5": "Тебе не спинити!",
+  "miss1": "Майже! Поглянь ще раз.",
+  "miss2": "Не зовсім. Наступного разу вийде!",
+  "timeUp": "Час вийшов!"
 }

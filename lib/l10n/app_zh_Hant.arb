@@ -3945,5 +3945,13 @@
   "fastCue": "快！",
   "levelUnlocked": "已解鎖第 {n} 關",
   "levelMilestone": "達成里程碑！",
-  "puzzleProgressPercent": "進度 {pct}%"
+  "puzzleProgressPercent": "進度 {pct}%",
+  "praise1": "太棒了！",
+  "praise2": "答對了！",
+  "praise3": "做得好！",
+  "praiseStreak3": "手感正好！",
+  "praiseStreak5": "勢不可擋！",
+  "miss1": "差一點！再看一下。",
+  "miss2": "差一點，下題一定行！",
+  "timeUp": "時間到！"
 }

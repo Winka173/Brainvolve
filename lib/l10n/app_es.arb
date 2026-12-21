@@ -3945,5 +3945,13 @@
   "fastCue": "¡Rápido!",
   "levelUnlocked": "Nivel {n} desbloqueado",
   "levelMilestone": "¡Hito alcanzado!",
-  "puzzleProgressPercent": "Progreso {pct}%"
+  "puzzleProgressPercent": "Progreso {pct}%",
+  "praise1": "¡Genial!",
+  "praise2": "¡Correcto!",
+  "praise3": "¡Buen trabajo!",
+  "praiseStreak3": "¡Estás en racha!",
+  "praiseStreak5": "¡Imparable!",
+  "miss1": "¡Casi! Mira otra vez.",
+  "miss2": "Esta vez no. ¡A la próxima aciertas!",
+  "timeUp": "¡Se acabó el tiempo!"
 }

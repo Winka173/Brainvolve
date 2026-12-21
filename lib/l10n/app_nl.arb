@@ -3945,5 +3945,13 @@
   "fastCue": "Snel!",
   "levelUnlocked": "Level {n} ontgrendeld",
   "levelMilestone": "Mijlpaal bereikt!",
-  "puzzleProgressPercent": "Voortgang {pct}%"
+  "puzzleProgressPercent": "Voortgang {pct}%",
+  "praise1": "Super!",
+  "praise2": "Helemaal goed!",
+  "praise3": "Mooi gedaan!",
+  "praiseStreak3": "Je bent op dreef!",
+  "praiseStreak5": "Je bent niet te stoppen!",
+  "miss1": "Bijna! Kijk nog eens goed.",
+  "miss2": "Net mis. De volgende lukt vast!",
+  "timeUp": "De tijd is om!"
 }

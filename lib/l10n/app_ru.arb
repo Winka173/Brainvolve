@@ -3945,5 +3945,13 @@
   "fastCue": "Быстрее!",
   "levelUnlocked": "Уровень {n} открыт",
   "levelMilestone": "Новый рубеж взят!",
-  "puzzleProgressPercent": "Прогресс {pct}%"
+  "puzzleProgressPercent": "Прогресс {pct}%",
+  "praise1": "Отлично!",
+  "praise2": "Верно!",
+  "praise3": "Здорово!",
+  "praiseStreak3": "Так держать!",
+  "praiseStreak5": "Тебя не остановить!",
+  "miss1": "Почти! Посмотри ещё раз.",
+  "miss2": "Чуть-чуть не хватило. В следующий раз получится!",
+  "timeUp": "Время вышло!"
 }

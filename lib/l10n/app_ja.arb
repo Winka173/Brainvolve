@@ -3945,5 +3945,13 @@
   "fastCue": "速い！",
   "levelUnlocked": "レベル{n}が解放されました",
   "levelMilestone": "目標達成！",
-  "puzzleProgressPercent": "進捗率 {pct}%"
+  "puzzleProgressPercent": "進捗率 {pct}%",
+  "praise1": "すごい！",
+  "praise2": "正解！",
+  "praise3": "よくできました！",
+  "praiseStreak3": "その調子！",
+  "praiseStreak5": "もう止まらない！",
+  "miss1": "惜しい！もう一度よく見てみよう。",
+  "miss2": "残念。次はきっとできるよ！",
+  "timeUp": "時間切れ！"
 }

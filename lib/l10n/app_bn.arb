@@ -3945,5 +3945,13 @@
   "fastCue": "দ্রুত!",
   "levelUnlocked": "লেভেল {n} আনলক হয়েছে",
   "levelMilestone": "মাইলফলক ছুঁয়েছেন!",
-  "puzzleProgressPercent": "অগ্রগতি {pct}%"
+  "puzzleProgressPercent": "অগ্রগতি {pct}%",
+  "praise1": "দারুণ!",
+  "praise2": "একদম ঠিক!",
+  "praise3": "খুব ভালো করেছেন!",
+  "praiseStreak3": "টানা দারুণ খেলছেন!",
+  "praiseStreak5": "আপনাকে থামায় কে!",
+  "miss1": "প্রায় হয়ে গিয়েছিল! আরেকবার দেখুন।",
+  "miss2": "একটু ভুল হয়েছে। পরেরটা ঠিকই পারবেন!",
+  "timeUp": "সময় শেষ!"
 }

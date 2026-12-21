@@ -3945,5 +3945,13 @@
   "fastCue": "بسرعة!",
   "levelUnlocked": "فتحت المستوى {n}",
   "levelMilestone": "حققت إنجازًا جديدًا!",
-  "puzzleProgressPercent": "التقدم {pct}%"
+  "puzzleProgressPercent": "التقدم {pct}%",
+  "praise1": "رائع!",
+  "praise2": "صحيح!",
+  "praise3": "أحسنت!",
+  "praiseStreak3": "إجابة صحيحة تلو الأخرى!",
+  "praiseStreak5": "لا شيء يوقفك!",
+  "miss1": "كدت تصيب! ألقِ نظرة أخرى.",
+  "miss2": "لم تُصب هذه المرة. ستنجح في التالية!",
+  "timeUp": "انتهى الوقت!"
 }

@@ -3945,5 +3945,13 @@
   "fastCue": "Cepat!",
   "levelUnlocked": "Level {n} terbuka",
   "levelMilestone": "Target tercapai!",
-  "puzzleProgressPercent": "Kemajuan {pct}%"
+  "puzzleProgressPercent": "Kemajuan {pct}%",
+  "praise1": "Hebat!",
+  "praise2": "Benar!",
+  "praise3": "Kerja bagus!",
+  "praiseStreak3": "Makin jago!",
+  "praiseStreak5": "Tak terhentikan!",
+  "miss1": "Hampir! Coba lihat lagi.",
+  "miss2": "Belum tepat. Yang berikutnya pasti bisa!",
+  "timeUp": "Waktu habis!"
 }

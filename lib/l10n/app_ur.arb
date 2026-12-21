@@ -3945,5 +3945,13 @@
   "fastCue": "کیا تیزی ہے!",
   "levelUnlocked": "لیول {n} کھل گیا",
   "levelMilestone": "سنگِ میل عبور کر لیا!",
-  "puzzleProgressPercent": "پیش رفت {pct}%"
+  "puzzleProgressPercent": "پیش رفت {pct}%",
+  "praise1": "زبردست!",
+  "praise2": "بالکل صحیح!",
+  "praise3": "شاباش!",
+  "praiseStreak3": "واہ، ایک کے بعد ایک صحیح جواب!",
+  "praiseStreak5": "اب آپ کو کون روک سکتا ہے!",
+  "miss1": "بس ذرا سی کسر رہ گئی! دوبارہ دیکھیں۔",
+  "miss2": "یہ جواب صحیح نہیں تھا۔ اگلی بار ضرور کامیاب ہوں گے!",
+  "timeUp": "وقت ختم!"
 }

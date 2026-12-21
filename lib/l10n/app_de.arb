@@ -3945,5 +3945,13 @@
   "fastCue": "Schnell!",
   "levelUnlocked": "Level {n} freigeschaltet",
   "levelMilestone": "Meilenstein erreicht!",
-  "puzzleProgressPercent": "Fortschritt {pct}%"
+  "puzzleProgressPercent": "Fortschritt {pct}%",
+  "praise1": "Super!",
+  "praise2": "Richtig!",
+  "praise3": "Gut gemacht!",
+  "praiseStreak3": "Du hast einen Lauf!",
+  "praiseStreak5": "Du bist nicht zu stoppen!",
+  "miss1": "Fast! Schau noch mal hin.",
+  "miss2": "Nicht ganz. Beim nächsten Mal klappt’s!",
+  "timeUp": "Die Zeit ist um!"
 }

@@ -3945,5 +3945,13 @@
   "fastCue": "तेज़!",
   "levelUnlocked": "लेवल {n} अनलॉक हुआ",
   "levelMilestone": "मुकाम हासिल किया!",
-  "puzzleProgressPercent": "प्रगति {pct}%"
+  "puzzleProgressPercent": "प्रगति {pct}%",
+  "praise1": "शानदार!",
+  "praise2": "बिल्कुल सही!",
+  "praise3": "शाबाश!",
+  "praiseStreak3": "वाह, लगातार सही जवाब!",
+  "praiseStreak5": "आपको कोई रोक नहीं सकता!",
+  "miss1": "बस थोड़ा चूके! एक बार फिर देखें।",
+  "miss2": "इस बार चूक गए। अगली बार ज़रूर सही जवाब देंगे!",
+  "timeUp": "समय खत्म!"
 }

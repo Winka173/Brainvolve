@@ -3945,5 +3945,13 @@
   "fastCue": "เร็วเข้า!",
   "levelUnlocked": "ปลดล็อกเลเวล {n} แล้ว",
   "levelMilestone": "ถึงเป้าหมายแล้ว!",
-  "puzzleProgressPercent": "ความคืบหน้า {pct}%"
+  "puzzleProgressPercent": "ความคืบหน้า {pct}%",
+  "praise1": "เยี่ยมเลย!",
+  "praise2": "ถูกต้อง!",
+  "praise3": "ทำได้ดีมาก!",
+  "praiseStreak3": "กำลังเข้าฟอร์มเลย!",
+  "praiseStreak5": "แรงไม่หยุดเลย!",
+  "miss1": "เกือบแล้ว! ลองดูอีกทีนะ",
+  "miss2": "ยังไม่ถูกนะ ข้อต่อไปทำได้แน่!",
+  "timeUp": "หมดเวลา!"
 }
